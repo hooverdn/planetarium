@@ -1,3 +1,6 @@
+// Based on
+//  https://www.sitepoint.com/building-custom-right-click-context-menu-javascript/
+
 var initContextMenu = function() {
     "use strict";
 
@@ -100,7 +103,6 @@ var initContextMenu = function() {
         contextListener();
         clickListener();
         keyupListener();
-        //resizeListener();
         
         var acc = document.getElementsByClassName("accordion");
         var i;
@@ -160,14 +162,6 @@ var initContextMenu = function() {
 
     function menuItemListener( link ) {
         toggleMenuOff();
-    }
-    
-
-    function resizeListener() {
-        window.onresize = function (e) {
-            var menu = document.querySelector('#controls');
-            menu.style.display = "none";
-        }
     }
     
     init();
