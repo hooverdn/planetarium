@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Planetarium Introduction</title>
+
+    <style>
+      body {
+        margin: 100px;
+        font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>A Planetarium Implemented in WebGL and three.js</h1>
+
+    <p>
+    The idea of implementing a planetarium using a 3-D graphics system
+    is an obvious one.
+    <ul>
+      <li>Put the "fixed" stars far away at positions given in a star catalog.</li>
+      <li>Put the Sun in the middle.</li>
+      <li>Compute the heliocentric positions of the planets and our Moon.</li>
+      <li>Put a "camera" at the observer's location on Earth and let
+        the observer point it in the desired direction.</li>
+      <li>Let the 3-D system do the rest.</li>
+    </ul>
+    With WebGL, this can be done on a web page that anybody can access;
+    and, with the three.js library, the 3-D part of the programming is relatively
+    easy.
+    </p>
+    <p>
+      Using this application is supposed to be like looking at the night
+      sky&ndash;even when it is daytime in the app. 
+    </p>
+    
+    <h2>Requirements and Recommendations</h2>
+
+    <ul>
+      <li>
+        You need a browser that supports HTML5 and WebGL (so the
+        system needs to support OpenGL).  A reasonably recent
+        middle-of-the-line graphics processor should do&mdash;that is
+        all I have.  I have tried current Firefox, Chrome, and IE 11.
+        Firefox and Chrome are best.
+      </li>
+      <li>
+        A reasonably high-definition monitor should suffice, but the
+        higher definition the better.  A big UHD TV is excellent!
+      </li>
+    </ul>
+
+    <h2>Quick Start</h2>
+
+    <p>
+      By all means <a href="heliocentric.html">Enter the
+        Planetarium</a>.  But note:
+      <ul>
+        <li>
+          Right-clicking anywhere will bring up a control panel.
+        </li>
+        <li>
+          Dismiss the control panel by clicking somewhere off of it.
+        </li>
+        <li>
+          You can drag the control panel by its top line.
+        </li>
+        <li>
+          Besides the obvious sliders, select boxes, etc., anything
+          that changes color when you mouse-over it can be clicked on
+          with some effect or other.
+        </li>
+        <li>
+          If you put the mouse on any heavenly body a "tooltip" should
+          appear telling you what it is and its position.
+        </li>
+        <li>
+          Computational requirements of the planetarium are low, so
+          it should not be a problem if you want to full-screen
+          (usually F11) the browser window it is in and use it as a
+          live background.
+      </ul>
+
+      <b>Exercise</b>:  View the total eclipse of the Sun visible in the
+      continental US, Aug. 21, 2017.
+
+      
+    <h2>Controls and Settings in Detail</h2>
+
+    All settings except View/Zoom are saved so that if you reload the
+    page, or close it and then revisit it some time later, it will be
+    in the same state.
+    
+    <h3>Viewer Location</h3>
+    To use the star map, first enter the latitude and longitude of
+    the location you want to view from.  If you want to be in a
+    particular place, any map web site will tell you its coordinates.
+
+    <h3>View</h3>
+
+    <p>
+      <b>Elevation</b> (altitude) and <b>Rotation</b> (azimuth)
+      determine the direction of view.
+    </p>
+    <p>
+      <b>Zoom</b> magnifies everything and thereby reduces the field of
+      view, like using a telescope.
+    </p>
+    <p>
+      <b>Lines</b>, when <b>ON</b> displays reference lines of right ascension
+      and declination, as well as the ecliptic.
+      <ul>
+        <li>
+          Lines of right ascension are spaced 15 degrees (one hour) apart,
+          lines of declination 10 degrees apart.  The lines are not
+          labeled, but you can mouse-over a nearby object to find
+          what a line represents.
+        </li>
+        <li>
+          The equator and 0&deg; and 180&deg; meridians are in
+          gold, the ecliptic in magenta.
+        </li>
+        <li>
+          The reason that the lines of right ascension, the equator,
+          and the ecliptic appear as straight lines is that they are
+          all great circles.  Lines of declination other than the
+          equator look curved because they are not great circles.
+        </li>
+      </ul>
+    </p>
+
+    
+    <h3>Time</h3>
+
+    <p>
+      <b>Time Currently Set</b> shows the current date and time of the
+      app in format YYYY-MM-DD hh:mm:ss.sss.
+    <p>
+     If <b>Use Real Time</b> is enabled and you click it, the time
+      will be set to your computer's current time in GMT/UTC.  If you
+      are already at the current system time, which requires that the
+      clock be running, this line will be disabled.
+    </p>
+    <p>
+      If the next line says <b>Stop Clock</b>, then the clock is
+      running and the display will be updated every 15 seconds to
+      reflect the (simulated) rotation of the earth and <b>Time
+        Currently Set</b> will also reflect the change.
+    </p>
+    <p>
+      If that line says <b>Start Clock</b>, then the clock isn't
+      running and the display will not change until you click on the
+      line to start the clock.
+    </p>
+    <p>
+      If you <b>Start Clock</b> and then click <b>Use Real Time</b>,
+      the app will understand that you want to observe the heavens as
+      they appear in real time.  If you leave the app and come back
+      later, it will assume that that is what you still want to do and
+      will display the sky as it looks then.
+    </p>
+
+    <h3>Stars</h3>
+    <p>
+      For the Planetarium, current technology has two shortcomings:
+      <ul>
+        <li>
+          Monitor resolution is far lower than that of the sky.
+        </li>
+        <li>
+          Pixels have a maximum brightness that is not very high at all.
+        </li>
+      </ul>
+      We try to compensate for these shortcomings by providing size
+      and brightness settings for you to use according to taste.  I
+      don't have any scientific basis for recommending particular
+      settings.
+    </p>
+
+    <p>
+      <b>Base Radius</b>.  If "Brightness Boost" is 1, a white magnitude
+      0 star will be represented by a disk of this radius and color
+      rgb(1.0, 1.0, 1.0) (equivalently 0xFFFFFF).  Stars that are
+      brighter will have a bigger radius so amount of light emitted on
+      screen is equivalently bigger than that of the maginitude 0 star.
+    </p>
+    <p>
+      Stars that are dimmer than magnitude 0 will just be dimmer.
+      Stars that are not white will have their size or brightness
+      boosted by a factor of 3*max(r, g, b)/(r + g + b).
+    </p>
+    <p>
+      <b>Brightness Boost</b> is a number by which to multiply the
+      brightness of stars before computing the radius and
+      RGB components to use for it.
+    </p>
+
+    <p>
+      We derive a color for each star from the B &ndash; V value given
+      for it in the star catalog we use.  The <b>Color level</b>
+      value determines how intense this color will be.  A value of 0
+      means all stars are white.  At 10, colors are very striking.  In
+      between, reds and yellows are noticeable but blues tend to just
+      look a bit dim.
+    </p>
+    
+    <h3>Planets</h3>
+
+    <p>
+      Planets are modeled as spheres orbiting the Sun.  Their diameters
+      are scaled from their actual diameters and the orbital positions
+      are computed using their Keplerian orbital elements.  Their light
+      is the Sun's light reflecting off them.
+    </p>
+    <p>
+      Sun and Moon are treated as planets, but differently from the
+      others because they appear much larger in the sky and because
+      the Sun shines.  Likewise Earth is a planet, but a rather
+      different one because we are on it.
+    </p>
+
+    <p>
+      <b>Planet Magnification</b> multiplies the apparent size of
+      planets other than the Sun, Moon, and Earth&mdash;you won't see
+      much without magnifying the planets and you won't see Uranus and
+      Neptune at all unless you turn magnification way up.  Moderate
+      magnifications will also let you make out the phases of Venus
+      and Mercury.
+    </p>
+    <p>
+      <b>Planet Color</b> has four options: Green, Blue, White, and Natural.  These
+      do not apply to Sun, Moon, or Earth, which always have a natural
+      color.
+      <ul>
+        <li>
+          <b>Green</b>.  There are no green stars, so this makes the
+          planets easy to pick out.  This is the default.
+        </li>
+        <li>
+          <b>Blue</b> makes the planets light blue.  If you are
+          red-green color-blind, try setting the Color Level for stars
+          to 0 and using this option.
+        </li>
+        <li>
+          <b>White</b>.
+        </li>
+        <li>
+          <b>Natural</b> means that the planet has a color that I
+          have determined, by hand, from photographs, to be the
+          "average color" of the planet.  (If anyone knows of any
+          scientifically determined "mean colors" of planets,
+          expressed in any color model, I would like very much to
+          hear about it.)
+        </li>
+      </ul>
+    </p>
+    <p>
+      <b>Sun/Moon Magnification</b>.  At their real size Sun and
+      Moon look too small&mdash;although they look big in the sky,
+      but each subtends only half a degree.  The default magnification
+      of 5 seems about right for normal use.  If Mercury is near the
+      Sun but in front of it, turning up the Sun/Moon magnification may help
+      find Mercury as a small speck on the Sun.
+    </p>
+    <p>
+      <b>Sun Brightness</b>.  How to set the brightness of the Sun is
+      art rather than science.  A level of 5 or 10 seems reasonable.
+      This will make the Moon and planets brighter, but only to a
+      certain degree, since the maximum value of 1.0 for each RGB
+      component still applies to them.
+    </p>
+
+    
+    <h2>Methods and Background</h2>
+
+    <h3>Stars</h3>
+
+    <p>
+      Most star data comes from the 2017 US Naval Observatory
+      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html">Table of Bright Stars</a>.
+    </p>
+    <p>
+      We convert star magnitudes to brightness according to the
+      formula in the
+      Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)">Magnitude</a>
+      article.  Converting the brightness number to screen values is a
+      matter of judgement which depends on the value chosen for a
+      reference brightness.
+    </p>
+    <p>
+      Star colors are derived from the <i>B &ndash; V</i>&thinsp; color index of
+      the star using a rough method derived from the table in a
+      Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate">Ask
+      an Astronomer</a> answer.  I would be happy to know a better
+      way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
+      color index, so we could use a method that relies on both.
+    </p>
+    <p>
+      Most common names of stars come from the
+      Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars">Proper
+        Names of Stars</a> article.
+    <p>
+    
+    <h3>Planets</h3>
+
+    <p>
+      For planets other than the Sun (which is at the origin) and Moon,
+      positions are computed from their Keplerian elements as given
+      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf">Keplerian
+        Elements for Approximate Positions of the Major Planets</a> by
+      E. M. Standish, using the methods described in that paper.
+    </p>
+    <p>
+      The main reason for computing planet positions instead of
+      getting them from ephemerides is that we want positions in
+      space rather than in the Earth's sky.  A second is to avoid
+      dependencies on other sites.
+    </p>
+    <p>
+      Although we do compute the right ascension and declination of
+      planets to display in their tooltip description, we actually set
+      their position in the solar system using their
+      heliocentric ecliptic coordinates and then tilt the solar system
+      by the J2000 obliquity of the Earth and then tilt the Earth back
+      so that its north pole points to the celestial north pole.
+    </p>
+    <p>
+      The orbit Moon around the Earth is much more difficult to compute,
+      because the Moon is subject to gravitational pull of both Earth
+      and Sun, to the influence of the tides, and to much else.  I have
+      borrowed Javascript code to do this from
+      mgvez's <a href="https://github.com/mgvez/planet-positions">Planet
+        Positions</a> project, which was itself translated from Matlab
+      code by David Eagle, based in turn on programs in <i>Lunar Tables
+        and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
+      Chapront-Touz&eacute; and Jean Chapront.
+    </p>
+    <p>
+      Radii of planets are taken
+      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA
+        planetary fact sheets</a>.
+    </p>
+    <br>
+    &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
+    
+  </body>
+</html>
+
+
+  
