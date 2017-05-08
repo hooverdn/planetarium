@@ -26,8 +26,8 @@
 var defaultSettings = {
     location: {
         planet: "earth",
-        latitude: 37.3842108,
-        longitude: -122.0439688,
+        latitude: 37.4,
+        longitude: -122.0,
     },
     view: {
         elevation: 25,
@@ -36,10 +36,10 @@ var defaultSettings = {
         lines: true,
     },
     planets: {
-        planetmag: 6,
+        planetmag: 40,
         planetcolor: 'green',
         sunmoonmag: 5,
-        sunbrightness: 5,
+        sunbrightness: 10,
     },
     stars: {
         starradius: 1,
