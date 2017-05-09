@@ -219,7 +219,7 @@ Star.prototype.starNames = {
     Ori: {
         alpha: 'Betelgeuse',
         beta: 'Rigel',
-        gamma: 'Bellatrix',
+        gamma: 'Bellatrix, "Xena Warrior Princess"',
         delta: 'Mintaka',
         epsilon: 'Alnilam',
         zeta: 'Alnitak',

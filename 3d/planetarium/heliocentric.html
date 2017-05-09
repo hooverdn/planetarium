@@ -252,7 +252,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </table>
         </span>
         <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
-        <span class="option" id="stop-clock" onclick="toggleClock()">Stop Clock </span>
+
+        <table class="nonoption" style="width: 100%;">
+          <tr>
+            <td>
+              Time Rate
+            </td>
+            <td>
+              <input type="number" class="d2" id="time-rate" min="-60" max="60" step="1"
+                     onchange="updateTimeRate('time', 'time-rate')"
+                     >
+            </td>
+            <td>
+            <input type="button" class="option" id="rate-1"
+                       onclick="updateTimeRate('time', 'rate-1')"
+                       value="1"  style="padding: 0px 1em;"></td>
+            <td>
+            <input type="button" class="option" id="rate-0"
+                       onclick="updateTimeRate('time', 'rate-0')"
+                       value="0"  style="padding: 0px 1em;"></td>
+          </tr>
+        </table>
         <span class="option" onclick="restoreTimeDefaults()">Restore Time Defaults</span>
       </div>
 
@@ -1217,7 +1237,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function timeUpdate() { setTimeValues(); refresh(); }
         ssettings.addListener('time', 'realtime', timeUpdate);
-        ssettings.addListener('time', 'running', timeUpdate);
+        ssettings.addListener('time', 'rate', timeUpdate);
         ssettings.addListener('time', 'timeset', timeUpdate);
         ssettings.addListener('time', 'restore', timeUpdate);
 

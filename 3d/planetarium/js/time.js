@@ -26,36 +26,25 @@
 
 // If clockStarted is 0, clock is stopped; if clockStarted is
 // undefined, clock is started now.
-var Time = function (baseTime, running) {
+var Time = function (baseTime, rate) {
     this.baseTime = baseTime || Date.now();
-    this.clockStarted = (running || typeof running == 'undefined') ? Date.now() : 0;
+    this.rate = rate;
+    this.clockStarted = Date.now();
 };
 
 Time.prototype = {};
 
 Time.prototype.constructor = Time;
 
-Time.prototype.stop = function () {
-    if (this.clockStarted) {
-        this.baseTime += Date.now() - this.clockStarted;
-        this.clockStarted = 0;
-    }
-};
+Time.prototype.setRate = function(rate) {
+    var now = Date.now();
+    this.baseTime += this.rate * (now - this.clockStarted);
+    this.clockStarted = now;
+    this.rate = rate;
+}
 
-Time.prototype.start = function (initialTime) {
-    this.clockStarted = Date.now();
-    if (initialTime) {
-        this.baseTime = initialTime;
-    }
-};
-
-Time.prototype.toggle = function () {
-    if (this.clockStarted) {
-        this.baseTime += Date.now() - this.clockStarted;
-        this.clockStarted = 0;
-    } else {
-        this.clockStarted = Date.now();
-    }
+Time.prototype.getRate = function() {
+    return this.rate;
 }
 
 Time.prototype.increment = function (timeChange) {
@@ -63,18 +52,12 @@ Time.prototype.increment = function (timeChange) {
 };
 
 Time.prototype.getTime = function () {
-    if (this.clockStarted) {
-        return this.baseTime + (Date.now() - this.clockStarted);
-    } else {
-        return this.baseTime;
-    }
+    return this.baseTime + this.rate * (Date.now() - this.clockStarted);
 };
 
 Time.prototype.setTime = function (newTime) {
     this.baseTime = newTime;
-    if (this.clockStarted != 0) {
-        this.clockStarted = Date.now();
-    }
+    this.clockStarted = Date.now();
 };
 
 Time.prototype.incrementTime = function (timeMod) {

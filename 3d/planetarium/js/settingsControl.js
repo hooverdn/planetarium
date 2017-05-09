@@ -48,7 +48,7 @@ var defaultSettings = {
     },
     time: {
         realtime: true,
-        running: true,
+        rate: 1,
         timeset: 0,
     },
 };
@@ -56,10 +56,10 @@ var defaultSettings = {
 var ssettings = new SSettings(defaultSettings, 'settings');
 var time;
 if (ssettings.get('time', 'realtime')) {
-    time = new Time(Date.now(), ssettings.get('time', 'running'));
+    time = new Time(Date.now(), ssettings.get('time', 'rate'));
 } else {
     time = new Time(ssettings.get('time', 'timeset'),
-                    ssettings.get('time', 'running'));
+                    ssettings.get('time', 'rate'));
 }
 
 function updateNumber(section, item, type1, type2) {
@@ -107,6 +107,15 @@ function setViewValues() {
     setBoolean('view', 'lines'); 
 }
 
+function updateTimeRate(section, item) {
+    var val = parseInt(document.getElementById(item).value);
+    time.setRate(val);
+    if (val != 1) {
+        ssettings.set('time', 'realtime', false);
+    }
+    ssettings.set('time', 'rate', val);
+}
+
 function intToString(number, minDigits) {
     var str = '' + number;
     for (var ct = minDigits - str.length; ct > 0; ct--) {
@@ -115,19 +124,11 @@ function intToString(number, minDigits) {
     return str;
 }
 
-function toggleClock() {
-    time.toggle();
-    document.getElementById('stop-clock').innerHTML =
-        time.clockStarted ? 'Stop Clock' : 'Start Clock';
-    if (!time.clockStarted) {
-        ssettings.set('time', 'realtime', false);
-    }
-    ssettings.set('time', 'running', !!time.clockStarted);
-}
-
 function realTime() {
+    time.setRate(1);
     time.setTime(Date.now());
     ssettings.set('time', 'realtime', true);
+    ssettings.set('time', 'rate', 1);
     setTimeValues();
 }
 
@@ -153,9 +154,8 @@ function enableOptionElement(elem, enabled) {
 function setTimeValues() {
     
     enableOptionElement(document.getElementById('real-time'),
-                        !(ssettings.get('time', 'realtime') && time.clockStarted));
-    document.getElementById('stop-clock').innerHTML =
-        time.clockStarted ? 'Stop Clock' : 'Start Clock';
+                        !(ssettings.get('time', 'realtime') && time.getRate() == 1));
+    document.getElementById('time-rate').value = time.getRate();
     
     var datetime = new Date(time.getTime());
 
@@ -219,22 +219,36 @@ function restoreLocationDefaults() {
     ssettings.restoreDefaults('location');
     setLocationValues();
 }
+
 function restoreViewDefaults() {
     ssettings.restoreDefaults('view');
     setViewValues();
 }
+
 function restoreTimeDefaults() {
     ssettings.restoreDefaults('time');
+
+    time.setRate(ssettings.get('time', 'rate'));
+
+    if (ssettings.get('time', 'realtime')) {
+        time.setTime(Date.now);
+    } else {
+        time.setTime('time', 'timeset');
+    }
+        
     setTimeValues();
 }
+
 function restoreStarDefaults() {
     ssettings.restoreDefaults('stars');
     setStarValues();
 }
+
 function restorePlanetDefaults() {
     ssettings.restoreDefaults('planets');
     setPlanetValues();
 }
+
 function restoreAllDefaults() {
     restoreViewDefaults();
     restoreTimeDefaults();
