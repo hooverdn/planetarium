@@ -27,7 +27,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <html>
 
 <head>
-  <title>Dogulean Planetarium</title>
+  <title>Planetarium</title>
 
   <link rel="stylesheet" href="css/controlstyle.css">
 
@@ -808,7 +808,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     new THREE.MeshBasicMaterial({
                         side: THREE.FrontSide,
                     });
-                material.color = new THREE.Color(bvToColor(0.656, ssettings.get('stars', 'colorlevel')));
+                // always use color level 5 for sun because it doesn't refresh with stars
+                material.color = new THREE.Color(bvToColor(0.656, 5));
                 var radius = planet.radius * unit * ssettings.get('planets', 'sunmoonmag');
                 if (!mesh || radius != mesh.geometry.radius) {
                     if (geom) {

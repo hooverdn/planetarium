@@ -3,15 +3,25 @@
   <head>
     <title>Planetarium Introduction</title>
 
-    <style>
-      body {
-        margin: 100px;
-        font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
-      }
-    </style>
+    <link rel="stylesheet" href="/css/text.css">
   </head>
 
   <body>
+    <div class="header">
+      <div class="topleft">
+        &nbsp;
+      </div>
+      <div class="topright">
+        <a href="../../index.html">Top</a><br>
+        2-D<br>
+        <a href="../index.html">3-D</a><br>
+        <a href="heliocentric.html">Enter the Planetarium</a>
+      </div>
+      <div class="topcenter">
+        <img src="/images/dogtooth-55-50.png">
+      </div>
+    </div>
+    
     <h1>A Planetarium Implemented in WebGL and three.js</h1>
 
     <p>
@@ -38,8 +48,8 @@
 
     <ul>
       <li>
-        You need a browser that supports HTML5 and WebGL (so the
-        system needs to support OpenGL).  A reasonably recent
+        You need a browser that supports HTML5 and WebGL,so the
+        system needs to support OpenGL.  A reasonably recent
         middle-of-the-line graphics processor should do&mdash;that is
         all I have.  I have tried current Firefox, Chrome, and IE 11.
         Firefox and Chrome are best.
@@ -136,28 +146,16 @@
       <b>Time Currently Set</b> shows the current date and time of the
       app in format YYYY-MM-DD hh:mm:ss.sss.
     <p>
-     If <b>Use Real Time</b> is enabled and you click it, the time
-      will be set to your computer's current time in GMT/UTC.  If you
-      are already at the current system time, which requires that the
-      clock be running, this line will be disabled.
+     If <b>Use Real Time</b> is enabled and you click it, the app will
+      start using the time your computer's current time as its
+      internal time will be set to your computer's current time in
+      GMT/UTC and the time rate will be set to 1.  If you are already
+      on real time, this line will be disabled.
     </p>
     <p>
-      If the next line says <b>Stop Clock</b>, then the clock is
-      running and the display will be updated every 15 seconds to
-      reflect the (simulated) rotation of the earth and <b>Time
-        Currently Set</b> will also reflect the change.
-    </p>
-    <p>
-      If that line says <b>Start Clock</b>, then the clock isn't
-      running and the display will not change until you click on the
-      line to start the clock.
-    </p>
-    <p>
-      If you <b>Start Clock</b> and then click <b>Use Real Time</b>,
-      the app will understand that you want to observe the heavens as
-      they appear in real time.  If you leave the app and come back
-      later, it will assume that that is what you still want to do and
-      will display the sky as it looks then.
+      The clock <b>Rate</b> can be set to any number from -60 (clock
+      runs one minute per real second backwards) to 60 (one minute per
+      real second forward.
     </p>
 
     <h3>Stars</h3>
@@ -343,8 +341,35 @@
     <br>
     &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
     
+    <footer class="footer">
+      <div>
+        <img src="/images/dogtooth-55-50.png">
+      </div>
+      <div>
+        <script>
+          var a = 'd';
+          var h = 'z';
+          var d = 'u';
+          var t3 = '6';
+          var c = 'g';
+          var f = 'e';
+          var t4 = '4';
+          var b = 'o';
+          var e = 'l';
+          var t1 = '&';
+          var g = 'e';
+          var m = "gmail";
+          var n = "com";
+          var t2 = '#';
+          document.write(a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          + m + '.' + n + '<br/>');
+        </script>
+      </div>
+    </footer>
+    <script type="text/javascript">
+        document.addEventListener( "contextmenu", function (e) {
+            e.preventDefault();
+        });
+    </script>
   </body>
 </html>
-
-
-  
