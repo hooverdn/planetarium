@@ -1,7 +1,7 @@
 // Based on
 //  https://www.sitepoint.com/building-custom-right-click-context-menu-javascript/
 
-var initContextMenu = function() {
+var initContextMenu = function(otherControl) {
     "use strict";
 
     //
@@ -10,13 +10,15 @@ var initContextMenu = function() {
 
     function clickInsideElement( e, className ) {
         var el = e.srcElement || e.target;
-        
-        if ( el.classList.contains(className) ) {
-            return el;
-        } else {
-            while ( el = el.parentNode ) {
-                if ( el.classList && el.classList.contains(className) ) {
-                    return el;
+
+        if (!!el) {
+            if ( el.classList.contains(className) ) {
+                return el;
+            } else {
+                while ( el = el.parentNode ) {
+                    if ( el.classList && el.classList.contains(className) ) {
+                        return el;
+                    }
                 }
             }
         }
@@ -127,6 +129,7 @@ var initContextMenu = function() {
     function contextListener() {
         document.addEventListener( "contextmenu", function (e) {
             e.preventDefault();
+            otherControl.disable();
             var menu = document.querySelector('#controls');
             positionMenu(e, menu);
             if (menu.style.display === "block") {
@@ -140,6 +143,7 @@ var initContextMenu = function() {
     function toggleMenuOff() {
         var menu = document.querySelector('#controls');
         menu.style.display = "none";
+        otherControl.enable();
     }
     
     function clickListener() {

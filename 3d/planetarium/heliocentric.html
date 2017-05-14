@@ -33,8 +33,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
   <script type="text/javascript" src="js/three.js/three.min.js"></script>
-  <script type="text/javascript" src="js/three.js/TrackballControls.js"></script> 
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
+  <script type="text/javascript" src="js/CameraControl.js"></script> 
   <script type="text/javascript" src="js/utils.js"></script>
   <script type="text/javascript" src="js/stardata.js"></script>
   <script type="text/javascript" src="js/time.js"></script>
@@ -441,13 +441,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     function drop(ev) {
         ev.preventDefault();
-        var vals = ev.dataTransfer.getData("text").split(',');
-        // are "units" always 2 chars?
-        //var data = ev.dataTransfer.getData("text");
-        var dragged = document.getElementById(vals[0]);
-        dragged.style.left = (ev.clientX - vals[1]) + 'px';
-        dragged.style.top = (ev.clientY - vals[2]) + 'px';
+        var text = ev.dataTransfer.getData("text");
+        if (text) {
+            // control panel being dropped
+            var vals = text.split(',');
+            // are "units" always 2 chars?
+            //var data = ev.dataTransfer.getData("text");
+            var dragged = document.getElementById(vals[0]);
+            dragged.style.left = (ev.clientX - vals[1]) + 'px';
+            dragged.style.top = (ev.clientY - vals[2]) + 'px';
+        }
     }
+
 
     // once everything is loaded, we run our Three.js stuff.
     function init() {
@@ -507,17 +512,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //plane.position.y = earth.mesh.geometry.parameters.radius + 0.0002;
         setCameraPosition();
 
-        // var trackballControls = new THREE.TrackballControls(camera);
-
-        // trackballControls.rotateSpeed = 1.0;
-        // trackballControls.zoomSpeed = 1.0;
-        // trackballControls.panSpeed = 1.0;
-        // trackballControls.staticMoving = true;
-        // trackballControls.enabled = true;
-		// trackballControls.keys = [ 65, 83, 68 ];
-        // trackballControls.addEventListener('change', render);
-        
-
         function setLatLong(obj, latitude, longitude, unixtime) {
             unixtime = unixtime || time.getTime();
             latitude = Math.PI/2 - radians(latitude);
@@ -551,7 +545,33 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                radians(ssettings.get('view', 'elevation')),
                radians(ssettings.get('view', 'rotation')));
         camera.updateProjectionMatrix();
-    
+
+        var cameraControl = new CameraControl(camera, ssettings);
+        cameraControl.startCallback = function () {
+            var angles = {};
+            angles.elevation = ssettings.get('view', 'elevation');
+            angles.rotation = ssettings.get('view', 'rotation');
+            return angles;
+        }
+        cameraControl.changeCallback = function (elevation, rotation) {
+            if (elevation > 89) {
+                elevation = 89;
+            } else if (elevation < 25) {
+                elevation = 25;
+            } else {
+                elevation = Math.round(elevation * 10)/10;
+            }
+            rotation = (Math.round(rotation * 10)/10);
+            if (rotation > 180) {
+                rotation -= 360;
+            } else if (rotation < -180) {
+                rotation += 360;
+            }
+            ssettings.set('view', 'elevation', elevation);
+            ssettings.set('view', 'rotation', rotation);
+
+        }
+
         // add the output of the renderer to the html element
         document.getElementById("WebGL-output").appendChild(renderer.domElement);
 
@@ -1079,7 +1099,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 			renderer.setSize( window.innerWidth, window.innerHeight );
 
-			//trackballControls.handleResize();
+			cameraControl.handleResize();
 
 			render();
 
@@ -1159,7 +1179,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
         }
                                                                  
-        initContextMenu();
+        initContextMenu(cameraControl);
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));

@@ -130,7 +130,7 @@ Star.prototype.getDataString = function () {
     data += '; RA: ' + roundTo2(this.longitude) + '&deg;, D: ' +
         roundTo2(this.latitude) + '&deg;';
     if (this.magnitude) {
-        data += '; Magnitude: ' + this.magnitude;
+        data += '; mag: ' + this.magnitude;
     }
     return data;
 };
