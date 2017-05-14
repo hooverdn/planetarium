@@ -20,12 +20,16 @@ var CameraControl = function ( camera, settings ) {
     this.enabled = true;
     this.callback = null;
     window.addEventListener( 'mousedown', mousedown, false );
+    window.addEventListener( 'touchstart', touchstart, false );
 
     _this = this;
     this.dispose = function() {
         window.removeEventListener( 'mousedown', mousedown, false );
         window.removeEventListener( 'mousemove', mousemove, false );
         window.removeEventListener( 'mouseup', mouseup, false );
+        window.removeEventListener( 'touchstart', touchstart, false );
+        window.removeEventListener( 'touchmove', touchmove, false );
+        window.removeEventListener( 'touchend', touchend, false );
     };
 
     function mousedown( event ) {
@@ -45,16 +49,37 @@ var CameraControl = function ( camera, settings ) {
 	    document.addEventListener( 'mouseup', mouseup, false );
     }
 
-    function reportChange( event ) {
+    function touchstart( event ) {
+        if ( _this.enabled === false ) return;
+
+        switch ( event.touches.length ) {
+
+        case 1:
+            _this.startX = event.touches[ 0 ].pageX;
+            _this.startY = event.touches[ 0 ].pageY;
+
+            var angles = _this.startCallback();
+            _this.startElevation = angles.elevation;
+            _this.startRotation = angles.rotation;
+        
+            document.addEventListener( 'touchmove', touchmove, false );
+	        document.addEventListener( 'touchend', touchend, false );
+            break;
+
+        default:
+            break;
+        }
+    }
+    
+    function reportChange( x, y ) {
         if (_this.changeCallback) {
-            var angles = _this.getAngleChange( event.pageX, event.pageY );
+            var angles = _this.getAngleChange( x, y );
             _this.changeCallback(angles.elevation + _this.startElevation,
                                  angles.rotation + _this.startRotation);
         }
     }
     
 	function mouseup( event ) {
-
 		if ( _this.enabled === false ) return;
 
 		event.preventDefault();
@@ -62,8 +87,16 @@ var CameraControl = function ( camera, settings ) {
 
 		document.removeEventListener( 'mousemove', mousemove );
 		document.removeEventListener( 'mouseup', mouseup );
+	}
 
-        //reportChange( event );
+	function touchend( event ) {
+		if ( _this.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
+
+		document.removeEventListener( 'touchmove', touchmove );
+		document.removeEventListener( 'touchend', touchend );
 	}
 
     function mousemove( event ) {
@@ -72,13 +105,32 @@ var CameraControl = function ( camera, settings ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-        reportChange( event );
+        reportChange( event.pageX, event.pageY );
+    }
+
+    function touchmove( event ) {
+        if ( _this.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
+
+        switch ( event.touches.length ) {
+
+        case 1:
+            reportChange( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
+            break;
+
+        default:
+            break;
+        }
     }
 
     this.disable = function () {
         this.enabled = false;
 		document.removeEventListener( 'mousemove', mousemove );
 		document.removeEventListener( 'mouseup', mouseup );
+		document.removeEventListener( 'touchmove', touchmove );
+		document.removeEventListener( 'touchend', touchend );
     }
 
     this.enable = function () {
