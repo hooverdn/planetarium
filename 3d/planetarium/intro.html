@@ -67,6 +67,10 @@
         Planetarium</a>.  But note:
       <ul>
         <li>
+          You can change the direction of view by dragging the mouse.
+          On a tablet, you can do this using touch instead of a mouse.
+        </li>
+        <li>
           Right-clicking anywhere will bring up a control panel.
         </li>
         <li>
@@ -110,7 +114,10 @@
 
     <p>
       <b>Elevation</b> (altitude) and <b>Rotation</b> (azimuth)
-      determine the direction of view.
+      determine the direction of view.  Dragging the mouse has the
+      same effect&mdash;a drag changes elevation by an angle
+      determined by the vertical part of the drag, rotation by the
+      horizontal part.
     </p>
     <p>
       <b>Zoom</b> magnifies everything and thereby reduces the field of
@@ -268,6 +275,32 @@
       component still applies to them.
     </p>
 
+    <h2>Using a Tablet</h2>
+
+    I didn't design the planetarium to run on a tablet, but it does
+    run, not well, but ok, on my cheap little Android tablet whose
+    graphics are not terribly good.  (I am not saying that Android
+    tablets in general are cheap, but mine is.)
+
+    <p>
+      I have implemented touch (instead of mouse drag) to change the
+      direction of view and that makes it more or less usable.
+    </p>
+    <p>
+      Things that do not work well on my tablet:
+      <ul>
+        <li>
+          Touching a star (hover) to see what it is.
+        </li>
+        <li>
+          Dragging the control panel around.
+        </li>
+        <li>
+          Full-screening the planetarium is tricky (an Android quirk).
+        </li>
+      </ul>
+      You will probably have a better tablet and should have better results.
+    </p>
     
     <h2>Methods and Background</h2>
 
