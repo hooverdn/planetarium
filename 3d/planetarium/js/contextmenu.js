@@ -11,12 +11,12 @@ var initContextMenu = function(otherControl) {
     function clickInsideElement( e, className ) {
         var el = e.srcElement || e.target;
 
-        if (!!el) {
+        if (!!el && el.classList) {
             if ( el.classList.contains(className) ) {
                 return el;
             } else {
                 while ( el = el.parentNode ) {
-                    if ( el.classList && el.classList.contains(className) ) {
+                    if ( !!el && el.classList && el.classList.contains(className) ) {
                         return el;
                     }
                 }
