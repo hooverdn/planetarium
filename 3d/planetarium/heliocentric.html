@@ -474,8 +474,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         cameraGroup.add(camera);
         scene.add(cameraGroup);
 
-        // create a render and set the size
-        var renderer = new THREE.WebGLRenderer();
+        // Create a render and set the size.
+        // Use logarithmic depth buffer to fix problem of lines in
+        // front of stars or sun.
+        var renderer = new THREE.WebGLRenderer(
+            { logarithmicDepthBuffer: true }
+        );
         renderer.setClearColor(new THREE.Color(0x000000, 1.0));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.gammaInput = true;
