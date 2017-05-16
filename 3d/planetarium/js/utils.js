@@ -38,3 +38,12 @@ var cosd = function(degrees) { return Math.cos(radians(degrees)); };
 var sind = function(degrees) { return Math.sin(radians(degrees)); };
 var acosd = function(x) { return degrees(Math.acos(x)); };
 var asind = function(y) { return degrees(Math.asin(y)); };
+
+
+function roundTo1(num) {
+    return Math.round(num * 10)/10;
+}
+
+function roundTo2(num) {
+    return Math.round(num * 100)/100;
+}

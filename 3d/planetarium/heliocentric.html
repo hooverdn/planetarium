@@ -130,6 +130,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
+        <span class="option" id="default-view" onclick="restoreLocationDefaults()">Set From Geolocation</span>
       </div>
     
       <span class="accordion">View</span>
@@ -995,10 +996,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //     trackballControls.update();
         // }
 
-        loadTexture();
+        loadEarthTexture();
         loadFont();
 
-        function loadTexture() {
+        function loadEarthTexture() {
             var loader = new THREE.TextureLoader();
             loader.load('js/three.js/textures/land_ocean_ice_cloud_2048.jpg',
                         function (texture) {

@@ -79,9 +79,6 @@ var greekAlpha = {
     omega: '\u03C9',
 };
 
-function roundTo2(num) {
-    return Math.round(num * 100)/100;
-}
 
 var Star = function(values) {
     if (values) {

@@ -26,8 +26,8 @@
 var defaultSettings = {
     location: {
         planet: "earth",
-        latitude: 37.4,
-        longitude: -122.0,
+        latitude: 500,
+        longitude: 500,
     },
     view: {
         elevation: 25,
@@ -95,9 +95,40 @@ function setBoolean(section, item) {
 }
 
 function setLocationValues() {
+    var latitude = ssettings.get('location', 'latitude');
+    var longitude = ssettings.get('location', 'longitude');
+    if (latitude == 500 || longitude == 500) {
+        // geolocate
+        if (navigator && navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+            return;
+        }
+        // use backup values
+        ssettings.set('location', 'latitude', 37.4);
+        ssettings.set('location', 'longitude', -122.0);
+    } else {
+        document.getElementById('latitude-range').value = latitude;
+        document.getElementById('latitude-number').value = latitude;
+        document.getElementById('longitude-range').value = longitude;
+        document.getElementById('longitude-number').value = longitude;
+    }
+
     //setValue('location', 'planet');
-    setNumber('location', 'latitude');
-    setNumber('location', 'longitude');
+
+    function successCallback( position ) {
+        ssettings.set('location', 'latitude', roundTo1(position.coords.latitude) );
+        ssettings.set('location', 'longitude', roundTo1(position.coords.longitude) );
+        setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
+        setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+    }
+    
+    function errorCallback() {
+        // set backup values
+        ssettings.set('location', 'latitude', 37.4);
+        ssettings.set('location', 'longitude', -122.0);
+        setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
+        setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+    }
 }
 
 function setViewValues() {
