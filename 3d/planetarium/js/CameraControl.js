@@ -93,7 +93,6 @@ var CameraControl = function ( camera, settings ) {
 		if ( _this.enabled === false ) return;
 
 		event.preventDefault();
-		event.stopPropagation();
 
 		document.removeEventListener( 'touchmove', touchmove );
 		document.removeEventListener( 'touchend', touchend );

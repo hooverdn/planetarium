@@ -47,3 +47,11 @@ function roundTo1(num) {
 function roundTo2(num) {
     return Math.round(num * 100)/100;
 }
+
+function clamp( x, min, max ) {
+
+    if ( x === undefined ) { return undefined; }
+
+    return x < min ? min : ( x > max ? max : x );
+
+}
