@@ -34,7 +34,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <script type="text/javascript" src="js/three.js/three.min.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
-  <script type="text/javascript" src="js/CameraControl.js"></script> 
+  <script type="text/javascript" src="js/CameraControl.js"></script>
+  <script type="text/javascript" src="js/DeviceOrientationControls.js"></script>
   <script type="text/javascript" src="js/utils.js"></script>
   <script type="text/javascript" src="js/stardata.js"></script>
   <script type="text/javascript" src="js/time.js"></script>
@@ -579,16 +580,60 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setNumber('view', 'rotation');
         }
 
+        function docCallback( alpha, beta, gamma, orient ) {
+            if ( alpha === undefined || beta === undefined ) {
+
+                alert("Device orientation not supported.");
+                return;
+
+            }
+
+            if ( navigator && navigator.geolocation ) {
+                navigator.geolocation.getCurrentPosition(
+                    orientView, 
+                    function () { alert( 'Geolocation not available - cannot orient view' ); }
+                );
+            } else {
+                alert( 'Geolocation not available' );
+            }
+            
+            function orientView( position ) {
+                var heading = position.coords.heading;
+                if ( heading === undefined ) {
+                    alert( 'Compass bearing not available &ndash; cannot orient view' );
+                }                    
+                alpha = heading - 90 - alpha;
+                beta = clamp( beta, 15, 89);
+            
+                alert( 'docCallback( ' + alpha + ', ' + beta + ', ' + gamma +
+                       ', ' + orient + '), heading ' + heading );
+                ssettings.set('view', 'elevation', beta);
+                ssettings.set('view', 'rotation', alpha );
+            }
+        }
+        var doControl = new THREE.DeviceOrientationControls( docCallback );
+        var lastTap = 0;
+        window.addEventListener('touchend', function(event) {
+            var currentTime = new Date().getTime();
+            var tapLength = currentTime - lastTap;
+            if (tapLength < 500 && tapLength > 0) {
+                doControl.update();
+                refresh();
+                event.preventDefault();
+            }
+            lastTap = currentTime;
+        });
+                                           
         // add the output of the renderer to the html element
         document.getElementById("WebGL-output").appendChild(renderer.domElement);
 
         renderer.domElement.addEventListener( 'mousemove', onDocumentMouseMove, false );
+        //renderer.domElement.addEventListener( 'touchend', onDocumentMouseMove, false );
 
         window.addEventListener( 'resize', onWindowResize, false );
 
         // call the render function
         refreshSeries();
-        //animate();
 
         function addStars () {
             for (var idx = 0; idx < stardata.length; idx++) {
@@ -990,11 +1035,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             // setting time will trigger a refresh
             setTimeout(refreshSeries, 15000);
         }
-        
-        // function animate() {
-        //     requestAnimationFrame( animate );
-        //     trackballControls.update();
-        // }
 
         loadEarthTexture();
         loadFont();
@@ -1114,8 +1154,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function onDocumentMouseMove( event ) {
             //event.preventDefault();
-			mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
-			mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+            var rect = renderer.domElement.getBoundingClientRect();
+			mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
+			mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
 
             raycaster.setFromCamera(mouse, camera);
             msg.innerHTML = '';
