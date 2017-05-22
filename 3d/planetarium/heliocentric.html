@@ -498,8 +498,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         solarSystem.rotateOnAxis(xaxis, radians(j2000obliquity));
 
+        var unixtime = time.getTime();
         addStars();
-        addPlanets(time.getTime());
+        addPlanets(unixtime);
         createBands();
         if (ssettings.get('view', 'lines')) {
             addBands();
@@ -515,7 +516,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // from putting camera underground.
         camera.position.y = earth.mesh.geometry.parameters.radius + 0.0005;
         //plane.position.y = earth.mesh.geometry.parameters.radius + 0.0002;
-        setCameraPosition();
+        setCameraPosition(unixtime);
 
         function setLatLong(obj, latitude, longitude, unixtime) {
             unixtime = unixtime || time.getTime();
@@ -588,7 +589,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         // call the render function
         refreshSeries();
-        //animate();
 
         function addStars () {
             for (var idx = 0; idx < stardata.length; idx++) {
@@ -690,24 +690,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
          *  update camera position to take account of rotation of
          *  earth.
          */
-        function setCameraPosition(unixtime) {
+        function setCameraPosition( unixtime ) {
+            // move everything so earth is at the center - that
+            // makes camera manipulation easier
             var pos = new THREE.Vector3();
-            //var pos = earth.mesh.position;
             scene.updateMatrixWorld();
             pos.setFromMatrixPosition(earth.mesh.matrixWorld);
-            // iterate to try to damp underflow-ish error when moving 
-            for (var idx = 0; pos.length() > 0.0002 && idx < 10; idx++) {
-                group.position.x -= pos.x;
-                group.position.y -= pos.y;
-                group.position.z -= pos.z;
-                scene.updateMatrixWorld();
-                pos.setFromMatrixPosition(earth.mesh.matrixWorld);
-            }
-            //group.position.x = - pos.x;
-            //group.position.y = - pos.y;
-            //group.position.z = - pos.z;
+            group.position.sub(pos);
+
             setLatLong(cameraGroup, ssettings.get('location', 'latitude'),
-                       ssettings.get('location', 'longitude'));
+                       ssettings.get('location', 'longitude'), unixtime);
         }
 
         // Crudely derived from list of B - V and corresponding colors.
@@ -991,13 +983,33 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setTimeout(refreshSeries, 15000);
         }
         
-        // function animate() {
-        //     requestAnimationFrame( animate );
-        //     trackballControls.update();
-        // }
-
         loadEarthTexture();
         loadFont();
+        loadMilkyWayTexture();
+
+        function loadMilkyWayTexture() {
+            var loader = new THREE.TextureLoader();
+            //var image = 'images/2000px-MessierStarChart.svg.png';
+            var image = 'images/MilkyWayRev.png';
+            loader.load( image, function (texture) {
+                if (texture) {
+                    var radius = distance + unit;
+                    var shellGeom =
+                        new THREE.SphereBufferGeometry(radius, 180, 180);
+                    var shellMaterial =
+                        new THREE.MeshBasicMaterial({
+                            map: texture,
+                            transparent: true,
+                            opacity: 0.05,
+                            side: THREE.BackSide,
+                        });
+                    var shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
+                    shellMesh.rotateOnAxis(yaxis, Math.PI);
+                    scene.add(shellMesh);
+                    render();
+                }
+            } );
+        }
 
         function loadEarthTexture() {
             var loader = new THREE.TextureLoader();
@@ -1113,9 +1125,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		}
 
         function onDocumentMouseMove( event ) {
-            //event.preventDefault();
-			mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
-			mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+
+            var rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
+			mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
 
             raycaster.setFromCamera(mouse, camera);
             msg.innerHTML = '';
