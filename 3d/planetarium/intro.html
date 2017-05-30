@@ -26,11 +26,12 @@
 
     <p>
     The idea of implementing a planetarium using a 3-D graphics system
-    is an obvious one.
+    is an obvious one.  We do it this way:
     <ul>
       <li>Put the "fixed" stars far away at positions given in a star catalog.</li>
       <li>Put the Sun in the middle.</li>
-      <li>Compute the heliocentric positions of the planets and our Moon.</li>
+      <li>Compute the heliocentric positions of the planets and the
+        geocentric position of our Moon.</li>
       <li>Put a "camera" at the observer's location on Earth and let
         the observer point it in the desired direction.</li>
       <li>Let the 3-D system do the rest.</li>
@@ -55,8 +56,8 @@
         Firefox and Chrome are best.
       </li>
       <li>
-        A reasonably high-definition monitor should suffice, but the
-        higher definition the better.  A big UHD TV is excellent!
+        A reasonably high-definition monitor should suffice, but
+        higher definition is better.  A big UHD TV is excellent!
       </li>
     </ul>
 
@@ -86,7 +87,7 @@
         </li>
         <li>
           If you put the mouse on any heavenly body a "tooltip" should
-          appear telling you what it is and its position.
+          appear, telling you what it is and its position.
         </li>
         <li>
           Computational requirements of the planetarium are low, so
@@ -163,10 +164,19 @@
     <p>
       The clock <b>Rate</b> can be set to any number from -60 (clock
       runs one minute per real second backwards) to 60 (one minute per
-      real second forward.
+      real second forward).
+      <ul>
+        <li> The "1" button will set the rate to 1 ("normal" passage
+        of time) and the "0" button will set the rate to 0, stopping
+        the clock.
+    </p>
+    <p>
+      Real time is the default.
     </p>
 
     <h3>Stars</h3>
+    <p>
+      We model stars as disks, placed far away in the "sphere of fixed stars".
     <p>
       For the Planetarium, current technology has two shortcomings:
       <ul>
@@ -178,16 +188,16 @@
         </li>
       </ul>
       We try to compensate for these shortcomings by providing size
-      and brightness settings for you to use according to taste.  I
-      don't have any scientific basis for recommending particular
-      settings.
+      and brightness settings for you to use according to taste.  At
+      present, I don't have any scientific basis for recommending
+      particular settings.
     </p>
 
     <p>
       <b>Base Radius</b>.  If "Brightness Boost" is 1, a white magnitude
-      0 star will be represented by a disk of this radius and color
+      0 star will be represented by a disk of radius 1 and color
       rgb(1.0, 1.0, 1.0) (equivalently 0xFFFFFF).  Stars that are
-      brighter will have a bigger radius so amount of light emitted on
+      brighter will have a bigger radius so the amount of light emitted on
       screen is equivalently bigger than that of the maginitude 0 star.
     </p>
     <p>
@@ -203,9 +213,9 @@
 
     <p>
       We derive a color for each star from the B &ndash; V value given
-      for it in the star catalog we use.  The <b>Color level</b>
-      value determines how intense this color will be.  A value of 0
-      means all stars are white.  At 10, colors are very striking.  In
+      for it in the star catalog we use.  The <b>Color level</b> value
+      determines how intense this color will be.  A level of 0 means
+      all stars are white.  At level 10, colors are very striking.  In
       between, reds and yellows are noticeable but blues tend to just
       look a bit dim.
     </p>
@@ -213,7 +223,7 @@
     <h3>Planets</h3>
 
     <p>
-      Planets are modeled as spheres orbiting the Sun.  Their diameters
+      We model planets as spheres orbiting the Sun.  Their diameters
       are scaled from their actual diameters and the orbital positions
       are computed using their Keplerian orbital elements.  Their light
       is the Sun's light reflecting off them.
@@ -221,8 +231,9 @@
     <p>
       Sun and Moon are treated as planets, but differently from the
       others because they appear much larger in the sky and because
-      the Sun shines.  Likewise Earth is a planet, but a rather
-      different one because we are on it.
+      the Sun shines.  The Earth is a planet, too, but a rather
+      different one because we are on it and have to take account of
+      its inclination and rotation.
     </p>
 
     <p>
@@ -248,15 +259,14 @@
           to 0 and using this option.
         </li>
         <li>
-          <b>White</b>.
+          <b>White</b>, the  brightest.
         </li>
         <li>
-          <b>Natural</b> means that the planet has a color that I
-          have determined, by hand, from photographs, to be the
-          "average color" of the planet.  (If anyone knows of any
-          scientifically determined "mean colors" of planets,
-          expressed in any color model, I would like very much to
-          hear about it.)
+          <b>Natural</b> means that the planet has a color that I have
+          determined, by hand, from photographs, to be the "average
+          color" of the planet.  (If anyone knows of any
+          scientifically determined "mean colors" of planets, I would
+          like very much to hear about it.)
         </li>
       </ul>
     </p>
@@ -276,32 +286,69 @@
       component still applies to them.
     </p>
 
-    <h2>Using a Tablet</h2>
-
-    I didn't design the planetarium to run on a tablet, but it does
-    run, not well, but ok, on my cheap little Android tablet whose
-    graphics are not terribly good.  (I am not saying that Android
-    tablets in general are cheap, but mine is.)
+    <h2>Using a Touch-Based Device</h2>
 
     <p>
-      I have implemented touch (instead of mouse drag) to change the
-      direction of view and that makes it more or less usable.
+    That is, using a tablet or smartphone that has a touchscreen
+    instead of a mouse. This is a work in progress.
+    </p>
+    <ul>
+      <li>
+        I have only used it on Android.
+      </li>
+      <li>
+        Both Firefox and Chrome work and you can navigate in the view
+        by dragging your finger.
+      </li>
+      <li>
+        A long touch will bring up the Controls context menu, but it
+        is rather awkward to use, though the browsers give some help
+        with this.
+      </li>
+      <li>
+        Touching a star (hover) to see what it is does not work very
+        well.
+      </li>
+      <li>
+        Neither does dragging the Controls menu around, though that
+        does not seem so useful on this sort of device anyway.
+      </li>
+      <li>
+        Using geolocation (GPS) to set the viewer's location currently
+        works with Firefox, but not with recent versions of Chrome (50
+        or later).  That is because Chrome allows only https sites to
+        use geolocation.  Eventually I will get around to setting that
+        up.
+    </ul>
+    <p>
+    So far, you can take a tablet outside to see what you might be
+    seeing if you lived in a place with a clear, dark sky, instead of
+    in a hazy light-polluted city, but unless you are already familiar
+    with the constellations, the planetarium, on a tablet, doesn't yet
+    help you find out what you are looking at.
     </p>
     <p>
-      Things that do not work well on my tablet:
-      <ul>
-        <li>
-          Touching a star (hover) to see what it is.
-        </li>
-        <li>
-          Dragging the control panel around.
-        </li>
-        <li>
-          Full-screening the planetarium is tricky (an Android quirk).
-        </li>
-      </ul>
-      You will probably have a better tablet and should have better results.
+      (To be continued&hellip;)
     </p>
+
+    <h2>Issues and Limitations</h2>
+
+    <ul>
+      <li>
+        Objects are distorted (stretched), especially near the edges of the
+        screen.  This is due to the nature of the projection of the model onto
+        the screen,
+      </li>
+      <li>
+        So far, Messier objects (nebulae) are not represented.
+      </li>
+      <li>
+        Refraction effects near the horizon are not modeled.
+      </li>
+      <li>
+        Oblateness of the earth is not modeled.
+      </li>
+    </ul>
     
     <h2>Methods and Background</h2>
 
@@ -309,12 +356,13 @@
 
     <p>
       Most star data comes from the 2017 US Naval Observatory
-      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html">Table of Bright Stars</a>.
+      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html" target="_blank">Table of Bright Stars</a>.
     </p>
     <p>
       We convert star magnitudes to brightness according to the
       formula in the
-      Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)">Magnitude</a>
+      Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)"
+      target="_blank">Magnitude</a>
       article.  Converting the brightness number to screen values is a
       matter of judgement which depends on the value chosen for a
       reference brightness.
@@ -322,14 +370,16 @@
     <p>
       Star colors are derived from the <i>B &ndash; V</i>&thinsp; color index of
       the star using a rough method derived from the table in a
-      Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate">Ask
+      Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate"
+      target="_blank">Ask
       an Astronomer</a> answer.  I would be happy to know a better
       way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
       color index, so we could use a method that relies on both.
     </p>
     <p>
       Most common names of stars come from the
-      Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars">Proper
+      Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
+      target="_blank">Proper
         Names of Stars</a> article.
     <p>
     
@@ -338,7 +388,7 @@
     <p>
       For planets other than the Sun (which is at the origin) and Moon,
       positions are computed from their Keplerian elements as given
-      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf">Keplerian
+      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf" target="_blank">Keplerian
         Elements for Approximate Positions of the Major Planets</a> by
       E. M. Standish, using the methods described in that paper.
     </p>
@@ -361,7 +411,7 @@
       because the Moon is subject to gravitational pull of both Earth
       and Sun, to the influence of the tides, and to much else.  I have
       borrowed Javascript code to do this from
-      mgvez's <a href="https://github.com/mgvez/planet-positions">Planet
+      mgvez's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
         Positions</a> project, which was itself translated from Matlab
       code by David Eagle, based in turn on programs in <i>Lunar Tables
         and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
@@ -369,10 +419,21 @@
     </p>
     <p>
       Radii of planets are taken
-      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA
+      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
         planetary fact sheets</a>.
     </p>
-    <br>
+    <p>
+      The diagram of the <a href="images/MilkyWayRev.png"
+      target="_blank">Milky Way</a> is adapted from a
+      <a href="https://commons.wikimedia.org/wiki/File:MessierStarChart.svg"
+      target="_blank">Messier objects chart</a> by Jim Cornmell,
+      licensed under the
+      <a href="https://en.wikipedia.org/wiki/Creative_Commons"
+      target="_blank">Creative Commons</a>
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+      target="_blank">Attribution-Share Alike 3.0
+      Unported</a> license, so that file is subject to the same license.
+    <br><br>
     &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
     
     <footer class="footer">
