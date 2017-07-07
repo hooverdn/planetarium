@@ -10,6 +10,7 @@ var rotateAroundQuaternion = function(obj, q, p) {
     var pos = p || obj.position.clone();
     obj.position.sub(pos);
     obj.setRotationFromQuaternion(q);
+    //obj.quaternion.multiply(q);
     obj.position.add(pos);
 };
 
@@ -56,3 +57,35 @@ function clamp( x, min, max ) {
 
 }
 
+/**
+ *  From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
+ */
+function toScreenPosition( obj, camera, renderer ) {
+
+    var vector = new THREE.Vector3();
+
+    obj.updateMatrixWorld();
+    vector.setFromMatrixPosition(obj.matrixWorld);
+
+    return worldCoordsToScreen( vector, camera, renderer );
+
+};
+
+function worldCoordsToScreen( vector, camera, renderer ) {
+
+    vector.project(camera);
+
+    var widthHalf = 0.5*renderer.context.canvas.width;
+    var heightHalf = 0.5*renderer.context.canvas.height;
+
+    vector.x = ( vector.x * widthHalf ) + widthHalf;
+    vector.y = - ( vector.y * heightHalf ) + heightHalf;
+
+    return { 
+
+        x: vector.x,
+        y: vector.y
+
+    };
+
+}

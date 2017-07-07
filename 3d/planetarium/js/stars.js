@@ -111,14 +111,31 @@ Star.prototype.getLongName = function () {
     var longName = '';
 
     longName += this.getGreekLetter() || this.desigNo || ('Bright Star #' + this.bsNo);
-    longName += ' ' + this.getConstellationName(1); // genitive form of constell
+    longName += ' ' + this.getConstellationName('gen'); // genitive form of constell
             
-    var starName = this.getName();
+    var starName = this.getCommonName();
     if (starName) {
         longName += ' (' + starName + ')';
     }
     
     return longName;
+};
+
+Star.prototype.getShortName = function () {
+
+    //var shortName = '';
+
+    //var shortName = this.getGreekLetter() || this.desigNo || ( 'BS' + this.bsNo );
+    var shortName = greekAlpha[ this.letter ] || '';// || this.desigNo || ( 'BS' + this.bsNo );
+    //shortName += ( this.constell ? ' ' + this.constell : '' );
+            
+    var starName = this.getCommonName();
+    if (starName) {
+        shortName += '&thinsp;(' + starName + ')';
+    }
+    
+    return shortName;
+    
 };
 
 Star.prototype.getDataString = function () {
@@ -277,7 +294,8 @@ Star.prototype.starNames = {
     },
 };
 
-Star.prototype.getName = function () {
+// Get the star's common name, if there is one.
+Star.prototype.getCommonName = function () {
     var letter = this.letter || this.desigNo;
     if (this.constell) {
         var constellStars = this.starNames[this.constell];
@@ -286,104 +304,128 @@ Star.prototype.getName = function () {
     return undefined;
 }
 
-Star.prototype.constellationNames = {
+function h2c( hue) {
+
+    return 'hsl(' + hue + ',100%,75%)';
+
+}
+
+
+var hue = 0;
+function nextColor() {
+    hue += 208; // 180 + 28
+    hue %= 360;
+    
+    return h2c( hue );
+}
+
+var constellations = {
     // [ nominative, genitive ]
-    And: ['Andromeda', 'Andromedae'],
-    Ant: ['Antlia', 'Antliae'],
-    Aps: ['Apus', 'Apodis'],
-    Aqr: ['Aquarius', 'Aquarii'],
-    Aql: ['Aquila', 'Aquilae'],
-    Ara: ['Ara', 'Arae'],
-    Ari: ['Aries', 'Arietis'],
-    Aur: ['Auriga', 'Aurigae'],
-    Boo: ['Bo&#xf6;tes', 'Bo&#xf6;tis'],
-    Cae: ['Caelum', 'Caeli'],
-    Cam: ['Camelopardalis', 'Camelopardalis'],
-    Cnc: ['Cancer', 'Cancri'],
-    CVn: ['Canes Venatici', 'Canum Venaticorum'],
-    CMa: ['Canis Major', 'Canis Majoris'],
-    CMi: ['Canis Minor', 'Canis Minoris'],
-    Cap: ['Capricornus', 'Capricorni'],
-    Car: ['Carina', 'Carinae'],
-    Cas: ['Cassiopeia', 'Cassiopeiae'],
-    Cen: ['Centaurus', 'Centauri'],
-    Cep: ['Cepheus', 'Cephei'],
-    Cet: ['Cetus', 'Ceti'],
-    Cha: ['Chamaeleon', 'Chamaeleontis'],
-    Cir: ['Circinus', 'Circini'],
-    Col: ['Columba', 'Columbae'],
-    Com: ['Coma Berenices', 'Comae Berenices'],
-    CrA: ['Corona Australis', 'Coronae Australis'],
-    CrB: ['Corona Borealis', 'Coronae Borealis'],
-    Crv: ['Corvus', 'Corvi'],
-    Crt: ['Crater', 'Crateris'],
-    Cru: ['Crux', 'Crucis'],
-    Cyg: ['Cygnus', 'Cygni'],
-    Del: ['Delphinus', 'Delphini'],
-    Dor: ['Dorado', 'Doradus'],
-    Dra: ['Draco', 'Draconis'],
-    Equ: ['Equuleus', 'Equulei'],
-    Eri: ['Eridanus', 'Eridani'],
-    For: ['Fornax', 'Forancis'],
-    Gem: ['Gemini', 'Geminorum'],
-    Gru: ['Grus', 'Gruis'],
-    Her: ['Hercules', 'Herculis'],
-    Hor: ['Horologium', 'Horologii'],
-    Hya: ['Hydra', 'Hydrae'],
-    Hyi: ['Hydrus', 'Hydri'],
-    Ind: ['Indus', 'Indi'],
-    Lac: ['Lacerta', 'Lacertae'],
-    Leo: ['Leo', 'Leonis'],
-    LMi: ['Leo Minor', 'Leonis Minoris'],
-    Lep: ['Lepus', 'Leporis'],
-    Lib: ['Libra', 'Librae'],
-    Lup: ['Lupus', 'Lupi'],
-    Lyn: ['Lynx', 'Lyncis'],
-    Lyr: ['Lyra', 'Lyrae'],
-    Men: ['Mensa', 'Mensae'],
-    Mic: ['Microscopium', 'Microscopii'],
-    Mon: ['Monoceros', 'Monocerotis'],
-    Mus: ['Musca', 'Muscae'],
-    Nor: ['Norma', 'Normae'],
-    Oct: ['Octans', 'Octantis'],
-    Oph: ['Ophiuchus', 'Ophiuchi'],
-    Ori: ['Orion', 'Orionis'],
-    Pav: ['Pavo', 'Pavonis'],
-    Peg: ['Pegasus', 'Pegasi'],
-    Per: ['Perseus', 'Persei'],
-    Phe: ['Phoenix', 'Phoenicis'],
-    Pic: ['Pictor', 'Pictoris'],
-    Psc: ['Pisces', 'Piscium'],
-    PsA: ['Piscis Austrinus', 'Piscis Austrini'],
-    Pup: ['Puppis', 'Puppis'],
-    Pyx: ['Pyxis', 'Pyxidis'],
-    Ret: ['Reticulum', 'Reticuli'],
-    Sge: ['Sagitta', 'Sagittae'],
-    Sgr: ['Sagittarius', 'Sagittarii'],
-    Sco: ['Scorpius', 'Scorpii'],
-    Scl: ['Sculptor', 'Sculptoris'],
-    Sct: ['Scutum', 'Scuti'],
-    Ser: ['Serpens', 'Serpentis'],
-    Sex: ['Sextans', 'Sextantis'],
-    Tau: ['Taurus', 'Tauri'],
-    Tel: ['Telescopium', 'Telescopii'],
-    Tri: ['Triangulum', 'Trianguli'],
-    TrA: ['Triangulum Australe', 'Trianguli Austalis'],
-    Tuc: ['Tucana', 'Tucanae'],
-    UMa: ['Ursa Major', 'Ursae Majoris'],
-    UMi: ['Ursa Minor', 'Ursae Minoris'],
-    Vel: ['Vela', 'Velorum'],
-    Vir: ['Virgo', 'Virginis'],
-    Vol: ['Volans', 'Volantis'],
-    Vul: ['Vulpecula', 'Vulpeculae'],
+    And: { abbr: 'And', nom: 'Andromeda', gen: 'Andromedae', color: nextColor() },
+    Ant: { abbr: 'Ant', nom: ' Antlia', gen: 'Antliae', color: nextColor() },
+    Aps: { abbr: 'Aps', nom: ' Apus', gen: 'Apodis', color: nextColor() },
+    Aqr: { abbr: 'Aqr', nom: ' Aquarius', gen: 'Aquarii', color: nextColor() },
+    Aql: { abbr: 'Aql', nom: ' Aquila', gen: 'Aquilae', color: nextColor() },
+    Ara: { abbr: 'Ara', nom: ' Ara', gen: 'Arae', color: nextColor() },
+    Ari: { abbr: 'Ari', nom: ' Aries', gen: 'Arietis', color: nextColor() },
+    Aur: { abbr: 'Aur', nom: ' Auriga', gen: 'Aurigae', color: nextColor() },
+    Boo: { abbr: 'Boo', nom: ' Bo&#xf6;tes', gen: 'Bo&#xf6;tis', color: nextColor() },
+    Cae: { abbr: 'Cae', nom: ' Caelum', gen: 'Caeli', color: nextColor() },
+    Cam: { abbr: 'Cam', nom: ' Camelopardalis', gen: 'Camelopardalis', color: nextColor() },
+    Cnc: { abbr: 'Cnc', nom: ' Cancer', gen: 'Cancri', color: nextColor() },
+    CVn: { abbr: 'CVn', nom: ' Canes Venatici', gen: 'Canum Venaticorum', color: nextColor() },
+    CMa: { abbr: 'CMa', nom: ' Canis Major', gen: 'Canis Majoris', color: nextColor() },
+    CMi: { abbr: 'CMi', nom: ' Canis Minor', gen: 'Canis Minoris', color: nextColor() },
+    Cap: { abbr: 'Cap', nom: ' Capricornus', gen: 'Capricorni', color: nextColor() },
+    Car: { abbr: 'Car', nom: ' Carina', gen: 'Carinae', color: nextColor() },
+    Cas: { abbr: 'Cas', nom: ' Cassiopeia', gen: 'Cassiopeiae', color: nextColor() },
+    Cen: { abbr: 'Cen', nom: ' Centaurus', gen: 'Centauri', color: nextColor() },
+    Cep: { abbr: 'Cep', nom: ' Cepheus', gen: 'Cephei', color: nextColor() },
+    Cet: { abbr: 'Cet', nom: ' Cetus', gen: 'Ceti', color: nextColor() },
+    Cha: { abbr: 'Cha', nom: ' Chamaeleon', gen: 'Chamaeleontis', color: nextColor() },
+    Cir: { abbr: 'Cir', nom: ' Circinus', gen: 'Circini', color: nextColor() },
+    Col: { abbr: 'Col', nom: ' Columba', gen: 'Columbae', color: nextColor() },
+    Com: { abbr: 'Com', nom: ' Coma Berenices', gen: 'Comae Berenices', color: nextColor() },
+    CrA: { abbr: 'CrA', nom: ' Corona Australis', gen: 'Coronae Australis', color: nextColor() },
+    CrB: { abbr: 'CrB', nom: ' Corona Borealis', gen: 'Coronae Borealis', color: nextColor() },
+    Crv: { abbr: 'Crv', nom: ' Corvus', gen: 'Corvi', color: nextColor() },
+    Crt: { abbr: 'Crt', nom: ' Crater', gen: 'Crateris', color: nextColor() },
+    Cru: { abbr: 'Cru', nom: ' Crux', gen: 'Crucis', color: nextColor() },
+    Cyg: { abbr: 'Cyg', nom: ' Cygnus', gen: 'Cygni', color: nextColor() },
+    Del: { abbr: 'Del', nom: ' Delphinus', gen: 'Delphini', color: nextColor() },
+    Dor: { abbr: 'Dor', nom: ' Dorado', gen: 'Doradus', color: nextColor() },
+    Dra: { abbr: 'Dra', nom: ' Draco', gen: 'Draconis', color: nextColor() },
+    Equ: { abbr: 'Equ', nom: ' Equuleus', gen: 'Equulei', color: nextColor() },
+    Eri: { abbr: 'Eri', nom: ' Eridanus', gen: 'Eridani', color: nextColor() },
+    For: { abbr: 'For', nom: ' Fornax', gen: 'Forancis', color: nextColor() },
+    Gem: { abbr: 'Gem', nom: ' Gemini', gen: 'Geminorum', color: nextColor() },
+    Gru: { abbr: 'Gru', nom: ' Grus', gen: 'Gruis', color: nextColor() },
+    Her: { abbr: 'Her', nom: ' Hercules', gen: 'Herculis', color: nextColor() },
+    Hor: { abbr: 'Hor', nom: ' Horologium', gen: 'Horologii', color: nextColor() },
+    Hya: { abbr: 'Hya', nom: ' Hydra', gen: 'Hydrae', color: nextColor() },
+    Hyi: { abbr: 'Hyi', nom: ' Hydrus', gen: 'Hydri', color: nextColor() },
+    Ind: { abbr: 'Ind', nom: ' Indus', gen: 'Indi', color: nextColor() },
+    Lac: { abbr: 'Lac', nom: ' Lacerta', gen: 'Lacertae', color: nextColor() },
+    Leo: { abbr: 'Leo', nom: ' Leo', gen: 'Leonis', color: nextColor() },
+    LMi: { abbr: 'LMi', nom: ' Leo Minor', gen: 'Leonis Minoris', color: nextColor() },
+    Lep: { abbr: 'Lep', nom: ' Lepus', gen: 'Leporis', color: nextColor() },
+    Lib: { abbr: 'Lib', nom: ' Libra', gen: 'Librae', color: nextColor() },
+    Lup: { abbr: 'Lup', nom: ' Lupus', gen: 'Lupi', color: nextColor() },
+    Lyn: { abbr: 'Lyn', nom: ' Lynx', gen: 'Lyncis', color: nextColor() },
+    Lyr: { abbr: 'Lyr', nom: ' Lyra', gen: 'Lyrae', color: nextColor() },
+    Men: { abbr: 'Men', nom: ' Mensa', gen: 'Mensae', color: nextColor() },
+    Mic: { abbr: 'Mic', nom: ' Microscopium', gen: 'Microscopii', color: nextColor() },
+    Mon: { abbr: 'Mon', nom: ' Monoceros', gen: 'Monocerotis', color: nextColor() },
+    Mus: { abbr: 'Mus', nom: ' Musca', gen: 'Muscae', color: nextColor() },
+    Nor: { abbr: 'Nor', nom: ' Norma', gen: 'Normae', color: nextColor() },
+    Oct: { abbr: 'Oct', nom: ' Octans', gen: 'Octantis', color: nextColor() },
+    Oph: { abbr: 'Oph', nom: ' Ophiuchus', gen: 'Ophiuchi', color: nextColor() },
+    Ori: { abbr: 'Ori', nom: ' Orion', gen: 'Orionis', color: nextColor() },
+    Pav: { abbr: 'Pav', nom: ' Pavo', gen: 'Pavonis', color: nextColor() },
+    Peg: { abbr: 'Peg', nom: ' Pegasus', gen: 'Pegasi', color: nextColor() },
+    Per: { abbr: 'Per', nom: ' Perseus', gen: 'Persei', color: nextColor() },
+    Phe: { abbr: 'Phe', nom: ' Phoenix', gen: 'Phoenicis', color: nextColor() },
+    Pic: { abbr: 'Pic', nom: ' Pictor', gen: 'Pictoris', color: nextColor() },
+    Psc: { abbr: 'Psc', nom: ' Pisces', gen: 'Piscium', color: nextColor() },
+    PsA: { abbr: 'PsA', nom: ' Piscis Austrinus', gen: 'Piscis Austrini', color: nextColor() },
+    Pup: { abbr: 'Pup', nom: ' Puppis', gen: 'Puppis', color: nextColor() },
+    Pyx: { abbr: 'Pyx', nom: ' Pyxis', gen: 'Pyxidis', color: nextColor() },
+    Ret: { abbr: 'Ret', nom: ' Reticulum', gen: 'Reticuli', color: nextColor() },
+    Sge: { abbr: 'Sge', nom: ' Sagitta', gen: 'Sagittae', color: nextColor() },
+    Sgr: { abbr: 'Sgr', nom: ' Sagittarius', gen: 'Sagittarii', color: nextColor() },
+    Sco: { abbr: 'Sco', nom: ' Scorpius', gen: 'Scorpii', color: nextColor() },
+    Scl: { abbr: 'Scl', nom: ' Sculptor', gen: 'Sculptoris', color: nextColor() },
+    Sct: { abbr: 'Sct', nom: ' Scutum', gen: 'Scuti', color: nextColor() },
+    Ser: { abbr: 'Ser', nom: ' Serpens', gen: 'Serpentis', color: nextColor() },
+    Sex: { abbr: 'Sex', nom: ' Sextans', gen: 'Sextantis', color: nextColor() },
+    Tau: { abbr: 'Tau', nom: ' Taurus', gen: 'Tauri', color: nextColor() },
+    Tel: { abbr: 'Tel', nom: ' Telescopium', gen: 'Telescopii', color: nextColor() },
+    Tri: { abbr: 'Tri', nom: ' Triangulum', gen: 'Trianguli', color: nextColor() },
+    TrA: { abbr: 'TrA', nom: ' Triangulum Australe', gen: 'Trianguli Austalis', color: nextColor() },
+    Tuc: { abbr: 'Tuc', nom: ' Tucana', gen: 'Tucanae', color: nextColor() },
+    UMa: { abbr: 'UMa', nom: ' Ursa Major', gen: 'Ursae Majoris', color: nextColor() },
+    UMi: { abbr: 'UMi', nom: ' Ursa Minor', gen: 'Ursae Minoris', color: nextColor() },
+    Vel: { abbr: 'Vel', nom: ' Vela', gen: 'Velorum', color: nextColor() },
+    Vir: { abbr: 'Vir', nom: ' Virgo', gen: 'Virginis', color: nextColor() },
+    Vol: { abbr: 'Vol', nom: ' Volans', gen: 'Volantis', color: nextColor() },
+    Vul: { abbr: 'Vul', nom: ' Vulpecula', gen: 'Vulpeculae', color: nextColor() },
 };
 
 Star.prototype.getConstellationName = function (idx) {
     if (this.constell) {
-        var name = this.constellationNames[this.constell][idx];
+        var name = constellations[this.constell][idx];
         return name ? name : this.constell;
     } else {
         return 'No constellation';
     }
 }
-    
+
+
+var grey = new THREE.Color( 0x7f7f7f );
+Star.prototype.getConstellationColor = function () {
+    if ( this.constell ) {
+        return constellations[ this.constell ].color;
+    } else {
+        return grey;
+    }
+}

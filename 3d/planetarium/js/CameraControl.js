@@ -1,6 +1,6 @@
 /**
  *  Based on TrackballControls in three.js, but the aim is find how to
- *  rotation the camera horizontally or vertically about its own
+ *  rotate the camera horizontally or vertically about its own
  *  position so that the point at the start of a mouse drag will move
  *  to the point where the drag ends.
  *

@@ -32,7 +32,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <link rel="stylesheet" href="css/controlstyle.css">
 
 
-  <script type="text/javascript" src="js/three.js/three.min.js"></script>
+  <script type="text/javascript" src="js/three.js/three.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
   <script type="text/javascript" src="js/CameraControl.js"></script> 
   <script type="text/javascript" src="js/utils.js"></script>
@@ -45,6 +45,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/settings.js"></script>
   <script type="text/javascript" src="js/settingsControl.js"></script>
   <script type="text/javascript" src="js/contextmenu.js"></script>
+  <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
 
   <style>
     body {
@@ -55,13 +56,37 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
     div#msg {
       position: absolute;
+      z-index: 995;
+      opacity: 0;
+      transition:opacity 0.2s ease-out;
+      color: silver;
+      background: black;// midnightblue;
+      //border: 1px solid purple;
+      padding: 2px 4px 2px 4px;
+      pointer-events:none;
+    }
+    div.starInfo {
+      position: absolute;
       z-index: 990;
       opacity: 0;
-      transition:opacity 0.4s ease-out;
-      color: silver;
-      background: midnightblue;
-      border: 1px solid purple;
+      transition:opacity 0.2s ease-out;
+      color: grey;
+      background: transparent; //rgba(0, 0, 0,0);//midnightblue;
+      //border: 1px solid purple;
       padding: 2px 4px 2px 4px;
+      pointer-events:none;
+    }
+    div.constellInfo {
+      position: absolute;
+      z-index: 985;
+      opacity: 0;
+      transition:opacity 0.2s ease-out;
+      color: grey;
+      background: transparent; //rgba(0, 0, 0,0);//midnightblue;
+      //border: 1px solid purple;
+      padding: 2px 4px 2px 4px;
+      pointer-events:none;
+      font: 40px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
   </style>
 </head>
@@ -467,6 +492,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
         var distance = 500.0*unit;  
+        var shellRadius = distance + unit;
 
         var cameraGroup = new THREE.Group();
         var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight,
@@ -485,6 +511,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         renderer.gammaInput = true;
         renderer.gammaOutput = true;
 
+        var constellationDisplay = new ConstellationDisplay( camera, renderer );
+        
+        var infoTextGroup = new THREE.Group();
         var group = new THREE.Group();
         scene.add(group);
         var solarSystem = new THREE.Group();
@@ -498,6 +527,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         solarSystem.rotateOnAxis(xaxis, radians(j2000obliquity));
 
         var unixtime = time.getTime();
+        initializeConstellations();
         addStars();
         addPlanets(unixtime);
         createBands();
@@ -578,17 +608,68 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setNumber('view', 'elevation');
             setNumber('view', 'rotation');
         }
+        cameraControl.disable();
 
         // add the output of the renderer to the html element
         document.getElementById("WebGL-output").appendChild(renderer.domElement);
 
+        renderer.domElement.addEventListener( 'mousedown', onDocumentMouseDown, false );
         renderer.domElement.addEventListener( 'mousemove', onDocumentMouseMove, false );
+        renderer.domElement.addEventListener( 'mouseup', onDocumentMouseUp, false );
+
+        window.addEventListener( 'touchstart', onDocumentTouchStart, false );
+        window.addEventListener( 'touchend', onDocumentTouchEnd, false );
 
         window.addEventListener( 'resize', onWindowResize, false );
 
         // call the render function
         refreshSeries();
 
+        function initializeConstellations() {
+
+            var point = new THREE.Vector3();
+            var spherical = new THREE.Spherical();
+            var constell;
+            
+            for (var idx = 0; idx < stardata.length; idx++) {
+                var star = stardata[idx];
+                if ( star.constell ) {
+
+                    spherical.set( shellRadius,
+                                   (90 - star.latitude) * Math.PI/180,
+                                   (star.longitude - 270) * Math.PI/180 );
+                    point.setFromSpherical( spherical );
+
+                    constell = constellations[ star.constell ];
+                    constell.stars = constell.stars || [];
+                    constell.stars.push( star );
+
+                    if ( constell.barycenter ) {
+                        constell.barycenter.add( point );
+                    } else {
+                        constell.barycenter = point.clone();
+                    }
+                    
+                    if ( constell.box ) {
+
+                        constell.box.expandByPoint( point );
+
+                    } else {
+                    
+                        constell.box = new THREE.Box3( point.clone(), point.clone() );
+
+                    }
+                }
+            }
+
+            for ( var idx = 0; idx < constellations.length; idx++ ) {
+
+                constell = constellations[ idx ];
+                constell.barycenter.multiplyScalar( 1 / constell.stars.length );
+
+            }
+        }
+        
         function addStars () {
             for (var idx = 0; idx < stardata.length; idx++) {
                 var star = stardata[idx].star;
@@ -675,6 +756,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setCameraPosition(unixtime);
         }
 
+        var starFont;
         function redraw () {
             // only remove existing stars on case-by-case basis
             addStars();
@@ -745,7 +827,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var baseBrightness = ssettings.get('stars', 'starbrightness');
             var brightness = star.brightness;                 
             var mesh = star.mesh;
-
+            var starTextMesh = star.textMesh;
+            
             var noMesh = !mesh;
             var color = bvToColor(star.b_v, ssettings.get('stars', 'colorlevel'));
             var intrinsicBrightness = (color.r + color.g + color.b)/3.0;
@@ -755,6 +838,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     group.remove(mesh);
                     disposeGeometryAndMaterial(mesh);
                     star.mesh = null;
+                }
+                if (starTextMesh) {
+                    infoTextGroup.remove(starTextMesh); 
+                    disposeGeometryAndMaterial(starTextMesh);
+                    star.text = null;
                 }
                 return;
             }
@@ -783,7 +871,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 var z = - dist * Math.sin(theta) * Math.sin(phi);
                 mesh.position.set(x, y, z);
                 mesh.lookAt(origin);
-                group.add(mesh);
+                group.add(mesh);             
             } else {
                 // can we just replace the geometry?
                 if (mesh.geometry.parameters.radius != radius) {
@@ -808,6 +896,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
             star.mesh = mesh;
             mesh.star = star;
+
         }
 
         function createPlanet(planet) {
@@ -963,6 +1052,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 bandsShowing = false;
             }
         }
+
+        function addConstellations(ra, decl) {
+
+        }
         
         function render() {
             renderer.render(scene, camera);
@@ -986,15 +1079,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         loadFont();
         loadMilkyWayTexture();
 
+        var shellMesh;
         function loadMilkyWayTexture() {
             var loader = new THREE.TextureLoader();
             //var image = 'images/2000px-MessierStarChart.svg.png';
             var image = 'images/MilkyWayRev.png';
             loader.load( image, function (texture) {
                 if (texture) {
-                    var radius = distance + unit;
                     var shellGeom =
-                        new THREE.SphereBufferGeometry(radius, 180, 180);
+                        new THREE.SphereBufferGeometry(shellRadius, 180, 180);
                     var shellMaterial =
                         new THREE.MeshBasicMaterial({
                             map: texture,
@@ -1002,7 +1095,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                             opacity: 0.05,
                             side: THREE.BackSide,
                         });
-                    var shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
+                    shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
                     shellMesh.rotateOnAxis(yaxis, Math.PI);
                     scene.add(shellMesh);
                     render();
@@ -1034,6 +1127,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             loader.load('js/three.js/fonts/helvetiker_regular.typeface.json',
                         function ( font ) {
                             if (font) {
+                                starFont = font;
+                                redraw();
                                 displayText( font );
                             }
                         });
@@ -1123,6 +1218,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 		}
 
+        var eventX;
+        var eventY;
+        function onDocumentMouseDown( event ) {
+
+            eventX = event.clientX;
+            eventY = event.clientY;
+
+            constellationDisplay.clearDisplay();
+
+        }
+
+        function onDocumentTouchStart( event ) {
+
+            switch ( event.touches.length ) {
+
+            case 1:
+                eventX = event.touches[0].pageX;
+                eventY = event.touches[0].pageY;
+
+                constellationDisplay.clearDisplay();
+                break;
+
+            default:
+                break;
+
+            }
+        }
+
         function onDocumentMouseMove( event ) {
 
             var rect = renderer.domElement.getBoundingClientRect();
@@ -1192,11 +1315,110 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 } else {
                     msg.style.top = (event.clientY + 16) + 'px';
                 }
-                msg.style.opacity = 1;
+                msg.style.opacity = 0.6;
             } else {
                 msg.style.opacity = 0;
             }
         }
+
+
+        var displayOn = false;
+        function onDocumentMouseUp( event ) {
+                
+            mouseUp( event.clientX, event.clientY );
+
+        }
+
+        function onDocumentTouchEnd( event ) {
+
+            switch ( event.touches.length ) {
+
+            case 1:
+                mouseUp( event.touches[0].pageX,
+                         event.touches[0].pageY );
+                break;
+
+            default:
+                break;
+
+            }
+        }
+
+        function mouseUp( posX, posY ) {
+
+            constellationDisplay.clearDisplay();
+
+            var dist = Math.sqrt(
+                (eventX - posX)*(eventX - posX) +
+                    (eventY - posY)*(eventY - posY)
+            );
+
+            if ( dist > 5 || displayOn ) {
+                displayOn = false;
+                return;
+            }
+            displayOn = true;
+            
+            var rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ( ( posX - rect.left ) / rect.width ) * 2 - 1;
+			mouse.y = - ( ( posY - rect.top ) / rect.height ) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+
+            var intersections = raycaster.intersectObject(shellMesh);
+
+            
+            //if (msg.innerHTML === '') {
+                var spherical = new THREE.Spherical();
+                var pos = intersections[0].point;
+                spherical.setFromVector3(pos);
+
+                var ra = 270 + spherical.theta * 180/Math.PI;
+                if (ra < 0) ra += 360;
+                if (ra > 360) ra -= 360;
+
+                var decl = 90 - spherical.phi * 180/Math.PI;
+                
+                //msg.innerHTML = 'RA = ' + ra + ', Decl = ' + decl;
+                //msg.innerHTML += '<br>';
+            var point = new THREE.Vector2( ra, decl );
+
+                for ( var cstl in constellations ) {
+                    if ( constellations.hasOwnProperty( cstl ) ) {
+                        var constell = constellations[ cstl ];
+                        //if ( constell.box.distanceToPoint( pos ) < 100*unit) {
+                        if ( constell.box.containsPoint( pos ) ) {
+                            //msg.innerHTML += ' ' + constell.nom;
+
+                            constellationDisplay.displayConstellation( constell );
+
+                        }
+                    }
+                }
+            //console.log( msg.innerHTML );
+            //} else {
+              //  msg.innerHTML = '';
+            //}
+
+            // if (msg.innerHTML != '') {
+            //     var msgWidth = msg.offsetWidth + 4;
+            //     var msgHeight = msg.offsetHeight + 4;
+
+            //     if ( window.innerWidth - (event.clientX + 0) < msgWidth ) {
+            //         msg.style.left = (window.innerWidth - msgWidth) + 'px';
+            //     } else {
+            //         msg.style.left = (event.clientX + 8) + 'px';
+            //     }
+            //     if ( window.innerHeight - (event.clientY + 16) < msgHeight ) {
+            //         msg.style.top = (window.innerHeight - msgHeight) + 'px';
+            //     } else {
+            //         msg.style.top = (event.clientY + 16) + 'px';
+            //     }
+            //     msg.style.opacity = 1;
+            // } else {
+            //     msg.style.opacity = 0;
+            // }
+        }
+        
                                                                  
         initContextMenu(cameraControl);
         initValues();
