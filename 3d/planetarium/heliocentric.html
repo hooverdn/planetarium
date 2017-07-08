@@ -511,7 +511,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         renderer.gammaInput = true;
         renderer.gammaOutput = true;
 
-        var constellationDisplay = new ConstellationDisplay( camera, renderer );
+        var constellationDisplay = new ConstellationDisplay( camera, renderer, distance );
         
         var infoTextGroup = new THREE.Group();
         var group = new THREE.Group();
@@ -1065,6 +1065,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
             render();
+            displayConstellations( downX, downY );
         }
 
         function refreshSeries() {
@@ -1084,23 +1085,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var loader = new THREE.TextureLoader();
             //var image = 'images/2000px-MessierStarChart.svg.png';
             var image = 'images/MilkyWayRev.png';
-            loader.load( image, function (texture) {
+            var texture = loader.load( image, function (texture) {
                 if (texture) {
-                    var shellGeom =
-                        new THREE.SphereBufferGeometry(shellRadius, 180, 180);
-                    var shellMaterial =
-                        new THREE.MeshBasicMaterial({
-                            map: texture,
-                            transparent: true,
-                            opacity: 0.05,
-                            side: THREE.BackSide,
-                        });
-                    shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
-                    shellMesh.rotateOnAxis(yaxis, Math.PI);
-                    scene.add(shellMesh);
                     render();
                 }
             } );
+            
+            var shellGeom =
+                new THREE.SphereBufferGeometry(shellRadius, 180, 180);
+            var shellMaterial =
+                new THREE.MeshBasicMaterial({
+                    map: texture,
+                    transparent: true,
+                    opacity: 0.05,
+                    side: THREE.BackSide,
+                });
+            shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
+            shellMesh.rotateOnAxis(yaxis, Math.PI);
+            scene.add(shellMesh);
+
         }
 
         function loadEarthTexture() {
@@ -1218,12 +1221,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 		}
 
-        var eventX;
-        var eventY;
+        var prevX = 0;
+        var prevY = 0;
+        var downX = 0;
+        var downY = 0;
         function onDocumentMouseDown( event ) {
 
-            eventX = event.clientX;
-            eventY = event.clientY;
+            prevX = downX;
+            prevY = downY;
+            
+            downX = event.clientX;
+            downY = event.clientY;
 
             constellationDisplay.clearDisplay();
 
@@ -1234,8 +1242,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             switch ( event.touches.length ) {
 
             case 1:
-                eventX = event.touches[0].pageX;
-                eventY = event.touches[0].pageY;
+                downX = event.touches[0].pageX;
+                downY = event.touches[0].pageY;
 
                 constellationDisplay.clearDisplay();
                 break;
@@ -1322,7 +1330,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
 
 
-        var displayOn = false;
+        var displayMax = 5;
+        var displayOn = 0;
         function onDocumentMouseUp( event ) {
                 
             mouseUp( event.clientX, event.clientY );
@@ -1346,18 +1355,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function mouseUp( posX, posY ) {
 
-            constellationDisplay.clearDisplay();
-
             var dist = Math.sqrt(
-                (eventX - posX)*(eventX - posX) +
-                    (eventY - posY)*(eventY - posY)
+                (downX - posX)*(downX - posX) +
+                    (downY - posY)*(downY - posY)
             );
 
-            if ( dist > 5 || displayOn ) {
-                displayOn = false;
-                return;
+            var distPrev = Math.sqrt(
+                (prevX - posX)*(prevX - posX) +
+                    (prevY - posY)*(prevY - posY)
+            );
+
+            if ( dist > 5 ) {
+
+                displayOn = 0;
+
+            } else if ( !displayOn || ( displayOn && distPrev < 50 ) ) {
+
+                displayOn = ( displayOn + 1 ) % displayMax;
+
             }
-            displayOn = true;
+
+            displayConstellations( posX, posY );
+
+        }
+
+        
+        function displayConstellations( posX, posY ) {
+
+            constellationDisplay.clearDisplay();
+
+            if ( displayOn === 0 ) return;
             
             var rect = renderer.domElement.getBoundingClientRect();
             mouse.x = ( ( posX - rect.left ) / rect.width ) * 2 - 1;
@@ -1382,18 +1409,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 //msg.innerHTML += '<br>';
             var point = new THREE.Vector2( ra, decl );
 
-                for ( var cstl in constellations ) {
-                    if ( constellations.hasOwnProperty( cstl ) ) {
-                        var constell = constellations[ cstl ];
-                        //if ( constell.box.distanceToPoint( pos ) < 100*unit) {
-                        if ( constell.box.containsPoint( pos ) ) {
-                            //msg.innerHTML += ' ' + constell.nom;
+            for ( var cstl in constellations ) {
+                if ( constellations.hasOwnProperty( cstl ) ) {
+                    var constell = constellations[ cstl ];
+                    if ( constell.box.distanceToPoint( pos ) < 100*unit) {
+                        //if ( constell.box.containsPoint( pos ) ) {
+                        //msg.innerHTML += ' ' + constell.nom;
 
-                            constellationDisplay.displayConstellation( constell );
-
-                        }
+                        constellationDisplay.displayConstellation( constell, displayOn );
+                        
                     }
                 }
+            }
+
+            constellationDisplay.displayPlanetInfo( mercury, 'lime' );
+            constellationDisplay.displayPlanetInfo( venus, 'lime' );
+            constellationDisplay.displayPlanetInfo( mars, 'lime' );
+            constellationDisplay.displayPlanetInfo( jupiter, 'lime' );
+            constellationDisplay.displayPlanetInfo( saturn, 'lime' );
+            constellationDisplay.displayPlanetInfo( uranus, 'lime' );
+            constellationDisplay.displayPlanetInfo( neptune, 'lime' );
+            
             //console.log( msg.innerHTML );
             //} else {
               //  msg.innerHTML = '';

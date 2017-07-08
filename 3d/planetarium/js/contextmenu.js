@@ -152,6 +152,8 @@ var initContextMenu = function(otherControl) {
 
             if ( !clickeElIsLink ) {
                 toggleMenuOff();
+                e.preventDefault();
+                e.stopPropagation();               
             }
         });
     }

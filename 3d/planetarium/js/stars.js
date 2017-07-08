@@ -131,11 +131,18 @@ Star.prototype.getShortName = function () {
             
     var starName = this.getCommonName();
     if (starName) {
-        shortName += '&thinsp;(' + starName + ')';
+        shortName += ' ' + starName;
+        //shortName += '&thinsp;(' + starName + ')';
     }
     
     return shortName;
     
+};
+
+Star.prototype.getLetter = function () {
+
+    return this.getGreekLetter() || this.desigNo || ('Bright Star #' + this.bsNo);
+
 };
 
 Star.prototype.getDataString = function () {
@@ -233,7 +240,7 @@ Star.prototype.starNames = {
     Ori: {
         alpha: 'Betelgeuse',
         beta: 'Rigel',
-        gamma: 'Bellatrix, "Xena Warrior Princess"',
+        gamma: 'Bellatrix',
         delta: 'Mintaka',
         epsilon: 'Alnilam',
         zeta: 'Alnitak',
@@ -292,6 +299,31 @@ Star.prototype.starNames = {
     Vir: {
         alpha: 'Spica',
     },
+};
+
+Star.prototype.starExplan = {
+
+    Aql: {
+        alpha: 'Summer Triangle',
+    },
+    CMa: {
+        alpha: 'Dog Star',
+    },
+    Cyg: {
+        alpha: 'Tail, Summer Triangle',
+    },
+    Lyr: {
+        alpha: 'Summer Triangle',
+    },
+    Ori: {
+        gamma: 'Xena Warrior Princess',
+    },
+};
+
+Star.prototype.starGroups = {
+
+    
+
 };
 
 // Get the star's common name, if there is one.

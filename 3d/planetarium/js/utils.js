@@ -81,11 +81,17 @@ function worldCoordsToScreen( vector, camera, renderer ) {
     vector.x = ( vector.x * widthHalf ) + widthHalf;
     vector.y = - ( vector.y * heightHalf ) + heightHalf;
 
-    return { 
+    if ( vector.x >= 0 && vector.y >= 0 &&
+         vector.x < 2* widthHalf && vector.y < 2 * heightHalf ) {
 
-        x: vector.x,
-        y: vector.y
+        return { 
+            x: vector.x,
+            y: vector.y
+        };
 
-    };
+    } else {
 
+        return null;
+
+    }
 }
