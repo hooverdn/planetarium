@@ -71,6 +71,7 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
     this.starDivs = new ElemStore('div', 'starInfo', parent, 80);
     this.constellDivs = new ElemStore('div', 'constellInfo', parent, 20);
 
+    this.frustum = new THREE.Frustum();
 };
 
 
@@ -109,14 +110,10 @@ ConstellationDisplay.prototype = {
 
     displayConstellation: function ( constell, displayType ) {
 
-        // A hack: assuming the constellation barycenter is really in
-        // world coordinates.
-        var coords = worldCoordsToScreen( constell.barycenter.clone(),
-                                          this.camera, this.renderer );
-        if ( !coords ) return;
-
+        if ( !this.frustum.intersectsBox( constell.box ) ) return;
+        
         // XXX: should we sort stars by letter?
-
+        var starDisplayed = false;
         for ( var idx = 0; idx < constell.stars.length; idx++ ) {
 
             var stardata = constell.stars[ idx ];
@@ -124,31 +121,47 @@ ConstellationDisplay.prototype = {
 
             if ( star && star.mesh ) {
 
-                this.displayStarInfo( star, constell.color, displayType );
+                starDisplayed =
+                    this.displayStarInfo( star, constell.color, displayType ) ||
+                    starDisplayed;
 
             }
         }
 
-        // display constellation name
-        var div = this.constellDivs.get();
-        div.innerHTML = constell.nom;
-        div.style.opacity = 0.2;
-        div.style.color = constell.color;
+        if ( starDisplayed ) {
 
-        div.style.left = ( coords.x - div.clientWidth / 2 ) + 'px';
-        div.style.top = ( coords.y - div.clientHeight / 2 ) + 'px';
+            // A hack: assuming the constellation barycenter is really in
+            // world coordinates.
+            // If any stars *were* displayed, move into frustum.
+            if ( !this.frustum.containsPoint( constell.barycenter ) ) return;
 
-        console.log( div.innerHTML +
-                     ' (' + div.style.left +
-                     ', ' + div.style.top + ')' );
+            var coords = worldCoordsToScreen( constell.barycenter.clone(),
+                                              this.camera, this.renderer );
+            if ( !coords ) return;
 
+            // display constellation name
+            var div = this.constellDivs.get();
+            div.innerHTML = constell.nom;
+            div.style.opacity = 0.3;
+            div.style.color = constell.color;
+
+            div.style.left = ( coords.x - div.clientWidth / 2 ) + 'px';
+            div.style.top = ( coords.y - div.clientHeight / 2 ) + 'px';
+
+            console.log( div.innerHTML +
+                         ' (' + div.style.left +
+                         ', ' + div.style.top + ')' );
+
+        }
     },
 
 
     displayStarInfo: function ( star, color, displayType ) {
 
+        if ( !this.frustum.containsPoint( star.mesh.position ) ) return false;
+
         var coords = toScreenPosition( star.mesh, this.camera, this.renderer );
-        if ( !coords ) return;
+        if ( !coords ) return false;
 
 
         //var label = star.getShortName();
@@ -161,7 +174,7 @@ ConstellationDisplay.prototype = {
         //     break;
 
         case 1:
-            label = star.magnitude < 3.99 ? star.getShortName() : '';
+            label = star.magnitude <= 4 ? star.getShortName() : '';
             //label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
             break;
 
@@ -175,6 +188,11 @@ ConstellationDisplay.prototype = {
 
         case 4:
             label = star.getLetter();
+            break;
+
+        case 5:
+            label = star.bsNo;
+            color = 'grey';
             break;
 
         }
@@ -199,10 +217,20 @@ ConstellationDisplay.prototype = {
                          ' (' + div.style.left +
                          ', ' + div.style.top + ')' );
 
+            return true;
+
         }
+
+        return false;
+
     },
 
     displayPlanetInfo: function ( planet, color ) {
+
+        var vector = new THREE.Vector3();
+        planet.mesh.updateMatrixWorld();
+        vector.setFromMatrixPosition(planet.mesh.matrixWorld);
+        if ( !this.frustum.containsPoint( vector ) ) return false;
 
         var coords = toScreenPosition( planet.mesh, this.camera, this.renderer );
 
@@ -233,4 +261,15 @@ ConstellationDisplay.prototype = {
                      ', ' + div.style.top + '), adj ' + adj );
 
     },
+
+    updateFrustum: function () {
+
+        this.frustum.setFromMatrix(
+            new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix,
+                                                 this.camera.matrixWorldInverse)
+        );  
+
+    },
+
+
 };

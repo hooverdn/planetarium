@@ -86,7 +86,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       //border: 1px solid purple;
       padding: 2px 4px 2px 4px;
       pointer-events:none;
-      font: 40px "Lucida Grande", Helvetica, Arial, sans-serif;
+      font: 30px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
   </style>
 </head>
@@ -633,7 +633,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             
             for (var idx = 0; idx < stardata.length; idx++) {
                 var star = stardata[idx];
-                if ( star.constell ) {
+                //if ( star.constell ) {
 
                     spherical.set( shellRadius,
                                    (90 - star.latitude) * Math.PI/180,
@@ -659,14 +659,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                         constell.box = new THREE.Box3( point.clone(), point.clone() );
 
                     }
-                }
+                //}
             }
 
-            for ( var idx = 0; idx < constellations.length; idx++ ) {
-
-                constell = constellations[ idx ];
-                constell.barycenter.multiplyScalar( 1 / constell.stars.length );
-
+            for ( var cstl in constellations ) {
+                if ( constellations.hasOwnProperty( cstl ) ) {
+                    constell = constellations[ cstl ];
+                    constell.barycenter.multiplyScalar( 1 / constell.stars.length );
+                }
             }
         }
         
@@ -1233,7 +1233,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             downX = event.clientX;
             downY = event.clientY;
 
-            constellationDisplay.clearDisplay();
+            //constellationDisplay.clearDisplay();
 
         }
 
@@ -1331,7 +1331,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
         var displayMax = 5;
-        var displayOn = 0;
+        var displayMode = 0;
         function onDocumentMouseUp( event ) {
                 
             mouseUp( event.clientX, event.clientY );
@@ -1360,18 +1360,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     (downY - posY)*(downY - posY)
             );
 
-            var distPrev = Math.sqrt(
-                (prevX - posX)*(prevX - posX) +
-                    (prevY - posY)*(prevY - posY)
-            );
+            // var distPrev = Math.sqrt(
+            //     (prevX - posX)*(prevX - posX) +
+            //         (prevY - posY)*(prevY - posY)
+            // );
 
-            if ( dist > 5 ) {
+            // if ( dist > 5 ) {
 
-                displayOn = 0;
+            //     displayMode = 0;
 
-            } else if ( !displayOn || ( displayOn && distPrev < 50 ) ) {
+            // } else if ( !displayMode || ( displayMode && distPrev < 50 ) ) {
 
-                displayOn = ( displayOn + 1 ) % displayMax;
+            if (dist < 5) {
+
+                displayMode = ( displayMode + 1 ) % displayMax;
 
             }
 
@@ -1384,41 +1386,43 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             constellationDisplay.clearDisplay();
 
-            if ( displayOn === 0 ) return;
+            if ( displayMode === 0 ) return;
             
-            var rect = renderer.domElement.getBoundingClientRect();
-            mouse.x = ( ( posX - rect.left ) / rect.width ) * 2 - 1;
-			mouse.y = - ( ( posY - rect.top ) / rect.height ) * 2 + 1;
-            raycaster.setFromCamera(mouse, camera);
+            // var rect = renderer.domElement.getBoundingClientRect();
+            // mouse.x = ( ( posX - rect.left ) / rect.width ) * 2 - 1;
+			// mouse.y = - ( ( posY - rect.top ) / rect.height ) * 2 + 1;
+            // raycaster.setFromCamera(mouse, camera);
 
-            var intersections = raycaster.intersectObject(shellMesh);
+            // var intersections = raycaster.intersectObject(shellMesh);
 
             
-            //if (msg.innerHTML === '') {
-                var spherical = new THREE.Spherical();
-                var pos = intersections[0].point;
-                spherical.setFromVector3(pos);
+            // //if (msg.innerHTML === '') {
+            //     var spherical = new THREE.Spherical();
+            //     var pos = intersections[0].point;
+            //     spherical.setFromVector3(pos);
 
-                var ra = 270 + spherical.theta * 180/Math.PI;
-                if (ra < 0) ra += 360;
-                if (ra > 360) ra -= 360;
+            //     var ra = 270 + spherical.theta * 180/Math.PI;
+            //     if (ra < 0) ra += 360;
+            //     if (ra > 360) ra -= 360;
 
-                var decl = 90 - spherical.phi * 180/Math.PI;
+            //     var decl = 90 - spherical.phi * 180/Math.PI;
                 
-                //msg.innerHTML = 'RA = ' + ra + ', Decl = ' + decl;
-                //msg.innerHTML += '<br>';
-            var point = new THREE.Vector2( ra, decl );
+            //     //msg.innerHTML = 'RA = ' + ra + ', Decl = ' + decl;
+            //     //msg.innerHTML += '<br>';
+            // var point = new THREE.Vector2( ra, decl );
+
+            constellationDisplay.updateFrustum();
 
             for ( var cstl in constellations ) {
                 if ( constellations.hasOwnProperty( cstl ) ) {
                     var constell = constellations[ cstl ];
-                    if ( constell.box.distanceToPoint( pos ) < 100*unit) {
+                    //if ( constell.box.distanceToPoint( pos ) < 100*unit) {
                         //if ( constell.box.containsPoint( pos ) ) {
                         //msg.innerHTML += ' ' + constell.nom;
 
-                        constellationDisplay.displayConstellation( constell, displayOn );
+                    constellationDisplay.displayConstellation( constell, displayMode );
                         
-                    }
+                    //}
                 }
             }
 

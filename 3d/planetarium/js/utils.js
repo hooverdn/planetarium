@@ -73,6 +73,10 @@ function toScreenPosition( obj, camera, renderer ) {
 
 function worldCoordsToScreen( vector, camera, renderer ) {
 
+    //camera.updateMatrix();
+    //camera.updateMatrixWorld();
+    //camera.matrixWorldInverse.getInverse( camera.matrixWorld );
+    
     vector.project(camera);
 
     var widthHalf = 0.5*renderer.context.canvas.width;
