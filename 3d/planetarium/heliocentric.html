@@ -73,7 +73,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
-      padding: 2px 4px 2px 4px;
+      padding: 0px 1px 0px 1px;
       pointer-events:none;
     }
     div.constellInfo {
@@ -487,11 +487,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var bandsShowing = false;
 
         var origin = new THREE.Vector3(0, 0, 0);
-        var unit = 10000;  // stands for 1 AU
 
         var scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
-        var distance = 500.0*unit;  
         var shellRadius = distance + unit;
 
         var cameraGroup = new THREE.Group();
@@ -822,7 +820,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         
         function createFixedStar (star) {
-            var dist = distance;
+
             var baseRadius = ssettings.get('stars', 'starradius')*unit;
             var baseBrightness = ssettings.get('stars', 'starbrightness');
             var brightness = star.brightness;                 
@@ -866,9 +864,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 mesh = new THREE.Mesh(geom, material);
                 var theta = star.longitude * Math.PI/180;
                 var phi = (90 - star.latitude) * Math.PI/180;
-                var x = dist * Math.cos(theta) * Math.sin(phi);
-                var y = dist * Math.cos(phi);
-                var z = - dist * Math.sin(theta) * Math.sin(phi);
+                var x = distance * Math.cos(theta) * Math.sin(phi);
+                var y = distance * Math.cos(phi);
+                var z = - distance * Math.sin(theta) * Math.sin(phi);
                 mesh.position.set(x, y, z);
                 mesh.lookAt(origin);
                 group.add(mesh);             
@@ -883,9 +881,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     mesh = new THREE.Mesh(geom, mesh.material);
                     var theta = star.longitude * Math.PI/180;
                     var phi = (90 - star.latitude) * Math.PI/180;
-                    var x = dist * Math.cos(theta) * Math.sin(phi);
-                    var y = dist * Math.cos(phi);
-                    var z = - dist * Math.sin(theta) * Math.sin(phi);
+                    var x = distance * Math.cos(theta) * Math.sin(phi);
+                    var y = distance * Math.cos(phi);
+                    var z = - distance * Math.sin(theta) * Math.sin(phi);
                     mesh.position.set(x, y, z);
                     // lookAt takes a position in world space - origin ends
                     // up being the center of Earth
@@ -1053,10 +1051,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
         }
 
-        function addConstellations(ra, decl) {
-
-        }
-        
         function render() {
             renderer.render(scene, camera);
         }
@@ -1065,7 +1059,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
             render();
-            displayConstellations( downX, downY );
+            constellationDisplay.displayConstellations();
         }
 
         function refreshSeries() {
@@ -1330,8 +1324,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
 
 
-        var displayMax = 5;
-        var displayMode = 0;
         function onDocumentMouseUp( event ) {
                 
             mouseUp( event.clientX, event.clientY );
@@ -1373,93 +1365,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             if (dist < 5) {
 
-                displayMode = ( displayMode + 1 ) % displayMax;
+                constellationDisplay.nextDisplayMode();
 
             }
 
-            displayConstellations( posX, posY );
+            constellationDisplay.displayConstellations();
 
         }
-
-        
-        function displayConstellations( posX, posY ) {
-
-            constellationDisplay.clearDisplay();
-
-            if ( displayMode === 0 ) return;
-            
-            // var rect = renderer.domElement.getBoundingClientRect();
-            // mouse.x = ( ( posX - rect.left ) / rect.width ) * 2 - 1;
-			// mouse.y = - ( ( posY - rect.top ) / rect.height ) * 2 + 1;
-            // raycaster.setFromCamera(mouse, camera);
-
-            // var intersections = raycaster.intersectObject(shellMesh);
-
-            
-            // //if (msg.innerHTML === '') {
-            //     var spherical = new THREE.Spherical();
-            //     var pos = intersections[0].point;
-            //     spherical.setFromVector3(pos);
-
-            //     var ra = 270 + spherical.theta * 180/Math.PI;
-            //     if (ra < 0) ra += 360;
-            //     if (ra > 360) ra -= 360;
-
-            //     var decl = 90 - spherical.phi * 180/Math.PI;
-                
-            //     //msg.innerHTML = 'RA = ' + ra + ', Decl = ' + decl;
-            //     //msg.innerHTML += '<br>';
-            // var point = new THREE.Vector2( ra, decl );
-
-            constellationDisplay.updateFrustum();
-
-            for ( var cstl in constellations ) {
-                if ( constellations.hasOwnProperty( cstl ) ) {
-                    var constell = constellations[ cstl ];
-                    //if ( constell.box.distanceToPoint( pos ) < 100*unit) {
-                        //if ( constell.box.containsPoint( pos ) ) {
-                        //msg.innerHTML += ' ' + constell.nom;
-
-                    constellationDisplay.displayConstellation( constell, displayMode );
-                        
-                    //}
-                }
-            }
-
-            constellationDisplay.displayPlanetInfo( mercury, 'lime' );
-            constellationDisplay.displayPlanetInfo( venus, 'lime' );
-            constellationDisplay.displayPlanetInfo( mars, 'lime' );
-            constellationDisplay.displayPlanetInfo( jupiter, 'lime' );
-            constellationDisplay.displayPlanetInfo( saturn, 'lime' );
-            constellationDisplay.displayPlanetInfo( uranus, 'lime' );
-            constellationDisplay.displayPlanetInfo( neptune, 'lime' );
-            
-            //console.log( msg.innerHTML );
-            //} else {
-              //  msg.innerHTML = '';
-            //}
-
-            // if (msg.innerHTML != '') {
-            //     var msgWidth = msg.offsetWidth + 4;
-            //     var msgHeight = msg.offsetHeight + 4;
-
-            //     if ( window.innerWidth - (event.clientX + 0) < msgWidth ) {
-            //         msg.style.left = (window.innerWidth - msgWidth) + 'px';
-            //     } else {
-            //         msg.style.left = (event.clientX + 8) + 'px';
-            //     }
-            //     if ( window.innerHeight - (event.clientY + 16) < msgHeight ) {
-            //         msg.style.top = (window.innerHeight - msgHeight) + 'px';
-            //     } else {
-            //         msg.style.top = (event.clientY + 16) + 'px';
-            //     }
-            //     msg.style.opacity = 1;
-            // } else {
-            //     msg.style.opacity = 0;
-            // }
-        }
-        
-                                                                 
+                                                        
         initContextMenu(cameraControl);
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {

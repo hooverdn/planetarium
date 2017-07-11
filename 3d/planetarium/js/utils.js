@@ -88,10 +88,7 @@ function worldCoordsToScreen( vector, camera, renderer ) {
     if ( vector.x >= 0 && vector.y >= 0 &&
          vector.x < 2* widthHalf && vector.y < 2 * heightHalf ) {
 
-        return { 
-            x: vector.x,
-            y: vector.y
-        };
+        return new THREE.Vector2( vector.x, vector.y );
 
     } else {
 
@@ -99,3 +96,16 @@ function worldCoordsToScreen( vector, camera, renderer ) {
 
     }
 }
+
+function makeBox( x, y, w, h, box ) {
+
+    box = box || new THREE.Box2();
+    box.min.x = x;
+    box.min.y = y;
+    box.max.x = x + w;
+    box.max.y = y + h;
+    return box;
+
+}
+
+var sqrt2 = Math.sqrt( 2 );

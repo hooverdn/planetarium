@@ -24,6 +24,28 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+var unit = 10000;  // stands for 1 AU
+var distance = 500.0*unit;
+
+function getStarPosition( ra, decl, point ) {
+
+    var theta = ra * Math.PI/180;
+    var phi = ( 90 - decl ) * Math.PI/180;
+    var x = distance * Math.cos( theta ) * Math.sin( phi );
+    var y = distance * Math.cos( phi );
+    var z = - distance * Math.sin( theta ) * Math.sin( phi );
+
+    point = point || new THREE.Vector3();
+
+    point.x = x;
+    point.y = y;
+    point.z = z;
+
+    return point;
+
+}
+
+
 var greekAlpha = {
     Alpha: '\u0391',
     Beta: '\u0392',
@@ -104,7 +126,9 @@ Star.prototype.getGreekLetter = function () {
         //superscript = superscript.slice(2, superscript.length - 1);
     //    letter = letter.slice(0, idx);
     //}
-    return (greekAlpha[letter] || letter);// + (superscript && ('(' + superscript + ')')); 
+    //return (greekAlpha[letter] || letter);// + (superscript && ('(' + superscript + ')'));
+    
+    return greekAlpha[ letter ];
 };
 
 Star.prototype.getLongName = function () {
@@ -126,7 +150,7 @@ Star.prototype.getShortName = function () {
     //var shortName = '';
 
     //var shortName = this.getGreekLetter() || this.desigNo || ( 'BS' + this.bsNo );
-    var shortName = greekAlpha[ this.letter ] || '';// || this.desigNo || ( 'BS' + this.bsNo );
+    var shortName = greekAlpha[ this.letter ] || this.desigNo;// || ( 'BS' + this.bsNo );
     //shortName += ( this.constell ? ' ' + this.constell : '' );
             
     var starName = this.getCommonName();
@@ -148,14 +172,8 @@ Star.prototype.getBrightStarNumber = function () {
 
 Star.prototype.getLetter = function () {
 
-    var letter = this.getGreekLetter() || this.desigNo;
-    if ( !letter ) {
-
-        letter = this.getBrightStarNumber();
-
-    }
-
-    return letter
+    return this.getGreekLetter() || this.desigNo;
+    // || this.getBrightStarNumber();
 
 };
 
@@ -397,7 +415,8 @@ var constellations = {
     CVn: { abbr: 'CVn', nom: 'Canes Venatici', gen: 'Canum Venaticorum',
            color: color4, explan: 'Hunting Dogs' },
     CMa: { abbr: 'CMa', nom: 'Canis Major', gen: 'Canis Majoris',
-           color: color5, explan: 'Greater Dog' },
+           color: color5, explan: 'Greater Dog',
+           labelLoc: [ [ 98, -26], [ 109.5, -21.5 ] ] },
     CMi: { abbr: 'CMi', nom: 'Canis Minor', gen: 'Canis Minoris',
            color: color6, explan: 'Lesser Dog' },
     Cap: { abbr: 'Cap', nom: 'Capricornus', gen: 'Capricorni', color: color7 },
@@ -418,7 +437,7 @@ var constellations = {
     CrA: { abbr: 'CrA', nom: 'Corona Australis', gen: 'Coronae Australis',
            color: color1, explan: 'Southern Crown' },
     CrB: { abbr: 'CrB', nom: 'Corona Borealis', gen: 'Coronae Borealis',
-           color: color2, explan: 'Northern Crown' },
+           color: color4, explan: 'Northern Crown' },
     Crv: { abbr: 'Crv', nom: 'Corvus', gen: 'Corvi', color: color3,
            explan: 'Crow' },
     Crt: { abbr: 'Crt', nom: 'Crater', gen: 'Crateris', color: color4,
@@ -453,7 +472,7 @@ var constellations = {
     LMi: { abbr: 'LMi', nom: 'Leo Minor', gen: 'Leonis Minoris',
            color: color7, explan: 'Lesser Lion' },
     Lep: { abbr: 'Lep', nom: 'Lepus', gen: 'Leporis', color: color6,
-           explan: 'Hare' },
+           explan: 'Hare', labelLoc: [ [ 83, -14.5 ] ]  },
     Lib: { abbr: 'Lib', nom: 'Libra', gen: 'Librae', color: color7 },
     Lup: { abbr: 'Lup', nom: 'Lupus', gen: 'Lupi', color: color0,
            explan: 'Wolf' },
@@ -463,7 +482,8 @@ var constellations = {
            explan: 'Table' },
     Mic: { abbr: 'Mic', nom: 'Microscopium', gen: 'Microscopii', color: color4 },
     Mon: { abbr: 'Mon', nom: 'Monoceros', gen: 'Monocerotis', color: color0,
-           explan: 'Unicorn' },
+           explan: 'Unicorn',
+           labelLoc: [ [ 109, -10 ], [ 109, 3 ] ] },
     Mus: { abbr: 'Mus', nom: 'Musca', gen: 'Muscae', color: color6,
            explan: 'Fly' },
     Nor: { abbr: 'Nor', nom: 'Norma', gen: 'Normae', color: color2,
@@ -471,7 +491,8 @@ var constellations = {
     Oct: { abbr: 'Oct', nom: 'Octans', gen: 'Octantis', color: color7 },
     Oph: { abbr: 'Oph', nom: 'Ophiuchus', gen: 'Ophiuchi', color: color1,
            explan: 'Snake Handler' },
-    Ori: { abbr: 'Ori', nom: 'Orion', gen: 'Orionis', color: color2 },
+    Ori: { abbr: 'Ori', nom: 'Orion', gen: 'Orionis', color: color2,
+           labelLoc: [ [ 80, 13 ], [ 87, 4.5 ], [ 82, -11 ] ]},
     Pav: { abbr: 'Pav', nom: 'Pavo', gen: 'Pavonis', color: color4,
            explan: 'Peacock' },
     Peg: { abbr: 'Peg', nom: 'Pegasus', gen: 'Pegasi', color: color4 },
@@ -489,7 +510,7 @@ var constellations = {
            explan: 'Compass' },
     Ret: { abbr: 'Ret', nom: 'Reticulum', gen: 'Reticuli', color: color4,
            explan: 'Crosshairs' },
-    Sge: { abbr: 'Sge', nom: 'Sagitta', gen: 'Sagittae', color: color5,
+    Sge: { abbr: 'Sge', nom: 'Sagitta', gen: 'Sagittae', color: color6,
            explan: 'Arrow'},
     Sgr: { abbr: 'Sgr', nom: 'Sagittarius', gen: 'Sagittarii', color: color6 },
     Sco: { abbr: 'Sco', nom: 'Scorpius', gen: 'Scorpii', color: color7 },
@@ -512,7 +533,7 @@ var constellations = {
     Vir: { abbr: 'Vir', nom: 'Virgo', gen: 'Virginis', color: color4 },
     Vol: { abbr: 'Vol', nom: 'Volans', gen: 'Volantis', color: color6,
            explan: 'Flying Fish' },
-    Vul: { abbr: 'Vul', nom: 'Vulpecula', gen: 'Vulpeculae', color: color6,
+    Vul: { abbr: 'Vul', nom: 'Vulpecula', gen: 'Vulpeculae', color: color5,
            explan: 'Fox Cub' },
     // No constellation
     '': { abbr: '', nom: '', gen: '', color: 'grey' },

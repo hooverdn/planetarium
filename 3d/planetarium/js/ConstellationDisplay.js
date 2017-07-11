@@ -6,7 +6,6 @@ var ElemStore = function ( elemType, elemClass, parent, ct ) {
     this.parent = parent;
 
     this.elems = [];
-    this.elemCt = 0;
 
     for ( var idx = 0; idx < ct; idx++ ) {
 
@@ -51,12 +50,45 @@ ElemStore.prototype = {
 
             elem = this.elems[ idx ];
             elem.style.opacity = 0;
-
+            delete elem.neighbors;
+            delete elem.adj;
+            delete elem.coords;
+            delete elem.box;
         }
 
         this.elemCt = 0;
 
     },
+
+    // elems are neighbors if their labels could touch the
+    areNeighbors: function ( div1, div2 ) {
+
+        if ( div1 === div2 ) return false;
+        
+        var dist = Math.sqrt( Math.pow( div1.coords.x - div2.coords.x, 2 ) +
+                              Math.pow( div1.coords.y - div2.coords.y, 2 ) );
+
+        return dist < ( div1.adj + div1.clientWidth + div1.clientHeight +
+                        div2.adj + div2.clientWidth + div2.clientHeight );
+
+    },
+    
+    findNeighbors: function ( div ) {
+
+        div.neighbors = [];
+
+        var div2;
+        for ( idx = 0; idx < this.elemCt; idx++ ) {
+
+            div2 = this.elems[ idx ];
+            if ( this.areNeighbors( div, div2 ) ) {
+
+                div.neighbors.push( div2 );
+                div2.neighbors.push( div );
+
+            }                                    
+        }
+    }
 
 };
 
@@ -66,7 +98,8 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
     this.camera = camera;
     this.renderer = renderer;
     this.starDistance = starDistance;
-
+    this.displayMode = 0;
+    
     var parent = document.getElementById( "WebGL-output" );
     this.starDivs = new ElemStore('div', 'starInfo', parent, 80);
     this.constellDivs = new ElemStore('div', 'constellInfo', parent, 20);
@@ -77,6 +110,26 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
 
 ConstellationDisplay.prototype = {
 
+    noDisplay: 0,
+    shortNames: 1,
+    greekLetters: 2,
+    all: 3,
+    bsNos: 4,
+    greekLettersBright: 5,
+    displayModeMax: 4,
+
+    displayOff: function () {
+
+        return this.displayMode === this.noDisplay;
+
+    },
+
+    nextDisplayMode: function () {
+        
+        this.displayMode = ( this.displayMode + 1 ) % this.displayModeMax;
+
+    },
+    
     getInfoDiv: function () {
 
         this.starDivs.get();
@@ -108,7 +161,39 @@ ConstellationDisplay.prototype = {
 
     },
 
-    displayConstellation: function ( constell, displayType ) {
+    displayConstellations: function () {
+
+        this.clearDisplay();
+
+        if ( this.displayOff() ) return;
+
+        this.updateFrustum();
+
+        // planets
+        this.tryAddPlanetInfo( mercury, 'lime' );
+        this.tryAddPlanetInfo( venus, 'lime' );
+        this.tryAddPlanetInfo( mars, 'lime' );
+        this.tryAddPlanetInfo( jupiter, 'lime' );
+        this.tryAddPlanetInfo( saturn, 'lime' );
+        this.tryAddPlanetInfo( uranus, 'lime' );
+        this.tryAddPlanetInfo( neptune, 'lime' );
+        
+        var displayed = [];
+        for ( var cstl in constellations ) {
+
+            if ( constellations.hasOwnProperty( cstl ) ) {
+
+                var constell = constellations[ cstl ];
+                this.checkConstellationDisplay( constell );
+
+            }
+        }
+
+        this.displayStarLabels();
+
+    },
+
+    checkConstellationDisplay: function ( constell ) {
 
         if ( !this.frustum.intersectsBox( constell.box ) ) return;
         
@@ -122,7 +207,7 @@ ConstellationDisplay.prototype = {
             if ( star && star.mesh ) {
 
                 starDisplayed =
-                    this.displayStarInfo( star, constell.color, displayType ) ||
+                    this.tryAddStarInfo( star, constell.color ) ||
                     starDisplayed;
 
             }
@@ -133,9 +218,28 @@ ConstellationDisplay.prototype = {
             // A hack: assuming the constellation barycenter is really in
             // world coordinates.
             // If any stars *were* displayed, move into frustum.
-            if ( !this.frustum.containsPoint( constell.barycenter ) ) return;
+            var point;
+            var location;
+            var locations = constell.labelLoc;// constell.barycenter ];
 
-            var coords = worldCoordsToScreen( constell.barycenter.clone(),
+            if ( locations ) {
+                
+                for ( var idx = 0; idx < locations.length; idx++ ) {
+
+                    point = getStarPosition( locations[ idx ][ 0 ],
+                                             locations[ idx ][ 1 ] );
+                    if ( this.frustum.containsPoint( point ) ) {
+
+                        location = point;
+                        break;
+                    
+                    }
+                }
+            }
+
+            if ( !location ) return;
+            
+            var coords = worldCoordsToScreen( location,
                                               this.camera, this.renderer );
             if ( !coords ) return;
 
@@ -156,7 +260,7 @@ ConstellationDisplay.prototype = {
     },
 
 
-    displayStarInfo: function ( star, color, displayType ) {
+    tryAddStarInfo: function ( star, color ) {
 
         if ( !this.frustum.containsPoint( star.mesh.position ) ) return false;
 
@@ -167,30 +271,30 @@ ConstellationDisplay.prototype = {
         //var label = star.getShortName();
         var label;
 
-        switch (displayType) {
+        switch ( this.displayMode ) {
 
         // case 1: 
         //     label = star.getCommonName();
         //     break;
 
-        case 1:
+        case this.shortNames:
             label = star.magnitude <= 4 ? star.getShortName() : '';
             //label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
             break;
 
-        case 2:
+        case this.greekLettersBright:
             label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
             break;
 
-        case 3:
+        case this.greekLetters:
             label = greekAlpha[star.letter];
             break;
 
-        case 4:
+        case this.all:
             label = star.getLetter();
             break;
 
-        case 5:
+        case this.bsNumbers:
             label = star.bsNo;
             color = 'grey';
             break;
@@ -203,20 +307,15 @@ ConstellationDisplay.prototype = {
 
             //div.innerHTML = star.getShortName();
             div.innerHTML = label;
-            div.style.opacity = 0.6;
             div.style.color = color;
     
             // I don't know why 1000, but it works well.  
-            var adj = star.mesh.geometry.parameters.radius / this.starDistance * this.camera.zoom * 1000;
-            //var adj = Math.ceil( Math.sqrt( star.brightness * 12*2 ) );
-            div.style.left = (coords.x + adj + 2) + 'px';
-            div.style.top = (coords.y - div.clientHeight/2) + 'px';
-            //console.log(div.innerHTML + ' ' + star.brightness + ' ' + adj );
+            var adj = 1 + star.mesh.geometry.parameters.radius / this.starDistance * this.camera.zoom * 1000;
 
-            console.log( div.innerHTML +
-                         ' (' + div.style.left +
-                         ', ' + div.style.top + ')' );
+            div.coords = coords;
+            div.adj = adj;
 
+            this.starDivs.findNeighbors( div );
             return true;
 
         }
@@ -225,7 +324,7 @@ ConstellationDisplay.prototype = {
 
     },
 
-    displayPlanetInfo: function ( planet, color ) {
+    tryAddPlanetInfo: function ( planet, color ) {
 
         var vector = new THREE.Vector3();
         planet.mesh.updateMatrixWorld();
@@ -248,20 +347,150 @@ ConstellationDisplay.prototype = {
         var div = this.starDivs.get();
 
         div.innerHTML = label;
-        div.style.opacity = 0.6;
         div.style.color = color;
-    
             
-        div.style.left = (coords.x + adj) + 'px';
-        div.style.top = (coords.y - div.clientHeight/2) + 'px';
-        //console.log(div.innerHTML + ' ' + star.brightness + ' ' + adj );
+        div.coords = coords;
+        div.adj = adj + 2;
 
-        console.log( div.innerHTML +
-                     ' (' + div.style.left +
-                     ', ' + div.style.top + '), adj ' + adj );
+        this.starDivs.findNeighbors( div );
+ 
+    },
+
+    checkNeighbors: function ( div, box ) {
+
+        var div2;
+        
+        for ( var idx = 0; idx < div.neighbors.length; idx++ ) {
+
+            div2 = div.neighbors[idx];
+            if ( div !== div2 ) {
+
+                if ( box.distanceToPoint( div2.coords ) < div2.adj ||
+                     ( div2.box && box.intersectsBox( div2.box ) ) ) {
+
+                    return false;
+
+                }
+            }
+        }
+
+        return true;
+        
+    },
+    
+    makeLabelBox: function ( div, position, box ) {
+
+        switch ( position ) {
+
+        case 0:
+            // to immediate right
+            return makeBox( div.coords.x + div.adj,
+                            div.coords.y - div.clientHeight/2,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 1:
+            // to right and below
+            return makeBox( div.coords.x + div.adj / sqrt2,
+                            div.coords.y,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 2:
+            // to right and above
+            return makeBox( div.coords.x + div.adj / sqrt2,
+                            div.coords.y - div.clientHeight + div.adj / sqrt2,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 3:
+            // starts directly below
+            return makeBox( div.coords.x,
+                            div.coords.y + div.adj,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 4:
+            // starts directly above
+            return makeBox( div.coords.x,
+                            div.coords.y + div.adj - div.clientHeight,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 5:
+            // centered below
+            return makeBox( div.coords.x - div.clientWidth / 2,
+                            div.coords.y, // + div.adj,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 6:
+            // centered above
+            return makeBox( div.coords.x - div.clientWidth / 2,
+                            div.coords.y - div.adj - div.clientHeight,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 7:
+            // to left
+            return makeBox( div.coords.x - div.adj - div.clientWidth,
+                            div.coords.y - div.clientHeight / 2,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 8:
+            // to left below
+            return makeBox( div.coords.x - div.clientWidth,
+                            div.coords.y + div.adj / sqrt2,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        case 9:
+            // to left above
+            return makeBox( div.coords.x - div.clientWidth,
+                            div.coords.y - div.clientHeight - div.adj / sqrt2,
+                            div.clientWidth, div.clientHeight,
+                            box );
+
+        }
+        
+    },
+
+    adjustAndDisplayLabel: function( div ) {
+
+        var box;
+        
+        // for each position, it overlaps any neighbor
+        for ( var idx = 0; idx < 10; idx++ ) {
+
+            box = this.makeLabelBox( div, idx, box );
+            if ( this.checkNeighbors( div, box ) ) {
+
+                break;
+
+            }
+        }
+
+        div.box = box;
+        div.style.left = box.min.x + 'px';
+        div.style.top = box.min.y + 'px';
+        div.style.opacity = 0.6;
 
     },
 
+    // actually, *planets* and stars
+    displayStarLabels: function() {
+
+        var elems = this.starDivs.elems;
+        var ct = this.starDivs.elemCt;
+        
+        for ( var idx = 0; idx < ct; idx++ ) {
+
+            this.adjustAndDisplayLabel( elems[ idx ] );
+
+        }
+    },
+    
     updateFrustum: function () {
 
         this.frustum.setFromMatrix(
