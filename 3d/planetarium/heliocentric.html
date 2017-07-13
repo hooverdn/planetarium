@@ -167,13 +167,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Elevation
             </td>
             <td>
-              <input type="range" id="elevation-range" min="15" max="89" step=".1"
+              <input type="range" id="elevation-range" min="0" max="89" step=".1"
                      oninput="updateNumber('view', 'elevation', 'range', 'number')"
                      onchange="updateNumber('view', 'elevation', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="elevation-number" min="15" max="89" step=".1"
+              <input type="number" class="d4" id="elevation-number" min="0" max="89" step=".1"
                      oninput="updateNumber('view', 'elevation', 'number', 'range')"
                      onchange="updateNumber('view', 'elevation', 'number', 'range')"
                      >
@@ -486,6 +486,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		var mouse = new THREE.Vector2();
         var bands = [];
         var bandsShowing = false;
+        var fov = 60;
 
         var origin = new THREE.Vector3(0, 0, 0);
 
@@ -494,7 +495,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var shellRadius = distance + unit;
 
         var cameraGroup = new THREE.Group();
-        var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight,
+        var camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight,
                                                  0.0001, distance + 10*unit);
         cameraGroup.add(camera);
         scene.add(cameraGroup);
@@ -590,8 +591,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         cameraControl.changeCallback = function (elevation, rotation) {
             if (elevation > 89) {
                 elevation = 89;
-            } else if (elevation < 15) {
-                elevation = 15;
+            } else if ( elevation < 0 ) {
+                elevation = 0;
             } else {
                 elevation = Math.round(elevation * 10)/10;
             }
