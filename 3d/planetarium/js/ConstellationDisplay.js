@@ -146,7 +146,7 @@ DisplayItem.prototype = {
             item = this.neighbors[ idx ];
 
             // how enough from neighbor star, beyond the minimum
-            if ( withUnlabeled || item.box ) {
+            if ( withUnlabeled || item.div ) {
                 
                 distance = Math.min( distance, box.distanceToPoint( item.coords ) - item.adj );
 
@@ -190,17 +190,13 @@ DisplayItem.prototype = {
         var box;
         var boxIdx = -1;
         var dist = -20;
-        var ascentAdj = stringAscends( this.div.innerHTML ) ? 0 : 2;
-        var descentAdj = stringDescends( this.div.innerHTML ) ? 0 : -2;
+        var ascentAdj = stringAscends( this.div.innerHTML ) ? 0 : 5;
+        var descentAdj = stringDescends( this.div.innerHTML ) ? 0 : 3;
 
         // find position most distant from neighbors
         for ( var idx = 0; idx < 10; idx++ ) {
 
-            box = this.makeLabelBox( idx, box );
-
-            // adjust for no ascender or no descender
-            box.min.y += ascentAdj;
-            box.max.y += descentAdj;
+            box = this.makeLabelBox( idx, box, ascentAdj, descentAdj );
 
             var newDist = this.checkNeighbors( box, withUnlabeled );
 
@@ -214,7 +210,7 @@ DisplayItem.prototype = {
 
         if ( dist > 0 ) {
 
-            this.box = this.makeLabelBox( boxIdx, box );
+            this.box = this.makeLabelBox( boxIdx, box, ascentAdj, descentAdj );
             this.div.style.left = box.min.x + 'px';
             this.div.style.top = box.min.y + 'px';
             this.div.style.opacity = 0.6;
@@ -232,80 +228,82 @@ DisplayItem.prototype = {
         }
     },
 
-    makeLabelBox: function ( positionId, box ) {
+    makeLabelBox: function ( positionId, box, ascentAdj, descentAdj ) {
 
         var div = this.div;
+        var htAdj = ascentAdj + descentAdj;
+        var divHeight = div.clientHeight - htAdj;
         
         switch ( positionId ) {
 
         case 0:
             // to immediate right
             return makeBox( this.coords.x + this.adj,
-                            this.coords.y - div.clientHeight/2,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - div.clientHeight/2 + ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         case 1:
             // to right and below
             return makeBox( this.coords.x + this.adj / sqrt2,
-                            this.coords.y,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         case 2:
             // to right and above
             return makeBox( this.coords.x + this.adj / sqrt2,
-                            this.coords.y - div.clientHeight - this.adj / sqrt2,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - divHeight - this.adj / sqrt2 ,
+                            div.clientWidth, divHeight,
                             box );
 
         case 3:
             // starts directly below
             return makeBox( this.coords.x,
-                            this.coords.y + this.adj,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y + this.adj - ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         case 4:
             // starts directly above
             return makeBox( this.coords.x,
-                            this.coords.y + this.adj - div.clientHeight,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y + this.adj - divHeight,
+                            div.clientWidth, divHeight,
                             box );
 
         case 5:
             // centered below
             return makeBox( this.coords.x - div.clientWidth / 2,
-                            this.coords.y + this.adj,
+                            this.coords.y + this.adj - ascentAdj,
                             div.clientWidth, div.clientHeight,
                             box );
 
         case 6:
             // centered above
             return makeBox( this.coords.x - div.clientWidth / 2,
-                            this.coords.y - this.adj - div.clientHeight,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - this.adj - divHeight,
+                            div.clientWidth, divHeight,
                             box );
 
         case 7:
             // to left
             return makeBox( this.coords.x - this.adj - div.clientWidth,
-                            this.coords.y - div.clientHeight / 2,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - div.clientHeight / 2 + ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         case 8:
             // to left below
             return makeBox( this.coords.x - div.clientWidth,
-                            this.coords.y + this.adj / sqrt2,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y + this.adj / sqrt2 - ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         case 9:
             // to left above
             return makeBox( this.coords.x - div.clientWidth,
-                            this.coords.y - div.clientHeight - this.adj / sqrt2,
-                            div.clientWidth, div.clientHeight,
+                            this.coords.y - div.clientHeight - this.adj / sqrt2 + ascentAdj,
+                            div.clientWidth, divHeight,
                             box );
 
         }
