@@ -46,62 +46,6 @@ function getStarPosition( ra, decl, point ) {
 }
 
 
-var greekAlpha = {
-    Alpha: '\u0391',
-    Beta: '\u0392',
-    Gamma: '\u0393',
-    Delta: '\u0394',
-    Epsilon: '\u0395',
-    Zeta: '\u0396',
-    Eta: '\u0397',
-    Theta: '\u0398',
-    Iota: '\u0399',
-    Kappa: '\u039A',
-    Lambda: '\u039B',
-    Mu: '\u039C',
-    Nu: '\u039D',
-    Xi: '\u039E',
-    Omicron: '\u039F',
-    Pi: '\u03A0',
-    Rho: '\u03A1',
-    Sigma: '\u03A3',
-    Tau: '\u03A4',
-    Upsilon: '\u03A5',
-    upsih: '\u03D2',
-    Phi: '\u03A6',
-    Chi: '\u03A7',
-    Psi: '\u03A8',
-    Omega: '\u03A9',
-    alpha: '\u03B1',
-    beta: '\u03B2',
-    gamma: '\u03B3',
-    delta: '\u03B4',
-    epsilon: '\u03B5',
-    zeta: '\u03B6',
-    eta: '\u03B7',
-    theta: '\u03B8',
-    thetasym:	'\u03D1',
-    iota: '\u03B9',
-    kappa: '\u03BA',
-    lambda: '\u03BB',
-    mu: '\u03BC',
-    nu: '\u03BD',
-    xi: '\u03BE',
-    omicron: '\u03BF',
-    pi: '\u03C0',
-    piv: '\u03D6',
-    rho: '\u03C1',
-    sigmaf: '\u03C2',
-    sigma: '\u03C3',
-    tau: '\u03C4',
-    upsilon: '\u03C5',
-    phi: '\u03C6',
-    chi: '\u03C7',
-    psi: '\u03C8',
-    omega: '\u03C9',
-};
-
-
 var Star = function(values) {
     if (values) {
         Object.assign(this, values);
@@ -172,8 +116,7 @@ Star.prototype.getBrightStarNumber = function () {
 
 Star.prototype.getLetter = function () {
 
-    return this.getGreekLetter() || this.desigNo;
-    // || this.getBrightStarNumber();
+    return this.getGreekLetter() || this.desigNo || this.getBrightStarNumber();
 
 };
 
@@ -374,20 +317,14 @@ Star.prototype.getCommonName = function () {
     return undefined;
 }
 
-function h2c( hue) {
-
-    return 'hsl(' + hue + ',100%,75%)';
-
-}
-
-var color0 = 'hsl(0,100%,75%)';
-var color1 = 'hsl(45,100%,75%)';
-var color2 = 'hsl(90,100%,75%)';
-var color3 = 'hsl(135,100%,75%)';
-var color4 = 'hsl(180,100%,75%)';
-var color5 = 'hsl(225,100%,75%)';
-var color6 = 'hsl(270,100%,75%)';
-var color7 = 'hsl(315,100%,75%)';
+var color0 = 'hsl(0,100%,65%)';
+var color1 = 'hsl(45,100%,65%)';
+var color2 = 'hsl(90,100%,65%)';
+var color3 = 'hsl(135,100%,65%)';
+var color4 = 'hsl(180,100%,65%)';
+var color5 = 'hsl(225,100%,65%)';
+var color6 = 'hsl(270,100%,65%)';
+var color7 = 'hsl(315,100%,65%)';
 
 var constellations = {
     // [ nominative, genitive ]
@@ -473,7 +410,7 @@ var constellations = {
            color: color7, explan: 'Lesser Lion' },
     Lep: { abbr: 'Lep', nom: 'Lepus', gen: 'Leporis', color: color6,
            explan: 'Hare', labelLoc: [ [ 83, -14.5 ] ]  },
-    Lib: { abbr: 'Lib', nom: 'Libra', gen: 'Librae', color: color7 },
+    Lib: { abbr: 'Lib', nom: 'Libra', gen: 'Librae', color: color6 },
     Lup: { abbr: 'Lup', nom: 'Lupus', gen: 'Lupi', color: color0,
            explan: 'Wolf' },
     Lyn: { abbr: 'Lyn', nom: 'Lynx', gen: 'Lyncis', color: color1 },

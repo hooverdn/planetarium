@@ -36,8 +36,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
   <script type="text/javascript" src="js/CameraControl.js"></script> 
   <script type="text/javascript" src="js/utils.js"></script>
-  <script type="text/javascript" src="js/stardata.js"></script>
+  <script type="text/javascript" src="js/starsByConstellation.js"></script>
   <script type="text/javascript" src="js/time.js"></script>
+  <script type="text/javascript" src="js/text.js"></script>
   <script type="text/javascript" src="js/stars.js"></script>
   <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
   <script type="text/javascript" src="js/planets.js"></script>
@@ -73,7 +74,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
-      padding: 0px 1px 0px 1px;
+      padding: 0px 0px 0px 0px;
       pointer-events:none;
     }
     div.constellInfo {
@@ -589,8 +590,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         cameraControl.changeCallback = function (elevation, rotation) {
             if (elevation > 89) {
                 elevation = 89;
-            } else if (elevation < 25) {
-                elevation = 25;
+            } else if (elevation < 15) {
+                elevation = 15;
             } else {
                 elevation = Math.round(elevation * 10)/10;
             }
@@ -628,54 +629,63 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var point = new THREE.Vector3();
             var spherical = new THREE.Spherical();
             var constell;
-            
-            for (var idx = 0; idx < stardata.length; idx++) {
-                var star = stardata[idx];
-                //if ( star.constell ) {
 
-                    spherical.set( shellRadius,
-                                   (90 - star.latitude) * Math.PI/180,
-                                   (star.longitude - 270) * Math.PI/180 );
-                    point.setFromSpherical( spherical );
+            for ( cnstl in constellations ) {
+                if ( constellations.hasOwnProperty( cnstl ) ) {
 
-                    constell = constellations[ star.constell ];
-                    constell.stars = constell.stars || [];
-                    constell.stars.push( star );
+                    var constell = constellations[ cnstl ];
+                    var stardata = starsByConstellation[ cnstl ];
+                    constell.stars = stardata;
 
-                    if ( constell.barycenter ) {
-                        constell.barycenter.add( point );
-                    } else {
-                        constell.barycenter = point.clone();
-                    }
+                    for (var idx = 0; idx < stardata.length; idx++) {
+                        var star = stardata[idx];
+
+                        spherical.set( shellRadius,
+                                       (90 - star.latitude) * Math.PI/180,
+                                       (star.longitude - 270) * Math.PI/180 );
+                        point.setFromSpherical( spherical );
+
+                        if ( constell.barycenter ) {
+                            constell.barycenter.add( point );
+                        } else {
+                            constell.barycenter = point.clone();
+                        }
                     
-                    if ( constell.box ) {
+                        if ( constell.box ) {
 
-                        constell.box.expandByPoint( point );
+                            constell.box.expandByPoint( point );
 
-                    } else {
+                        } else {
                     
-                        constell.box = new THREE.Box3( point.clone(), point.clone() );
+                            constell.box = new THREE.Box3( point.clone(), point.clone() );
 
+                        }
                     }
-                //}
-            }
 
-            for ( var cstl in constellations ) {
-                if ( constellations.hasOwnProperty( cstl ) ) {
-                    constell = constellations[ cstl ];
                     constell.barycenter.multiplyScalar( 1 / constell.stars.length );
+                    
                 }
             }
         }
         
         function addStars () {
-            for (var idx = 0; idx < stardata.length; idx++) {
-                var star = stardata[idx].star;
-                if (!stardata[idx].star) {
-                    stardata[idx].star = new Star(stardata[idx]);
-                }
-                createFixedStar(stardata[idx].star);
 
+            for ( constell in constellations ) {
+                if ( constellations.hasOwnProperty( constell ) ) {
+
+                    var stardata = constellations[ constell ].stars;
+                    
+                    for (var idx = 0; idx < stardata.length; idx++) {
+                        
+                        var star = stardata[idx].star;
+                        if (!stardata[idx].star) {
+                            
+                            stardata[idx].star = new Star(stardata[idx]);
+                        }
+                        createFixedStar(stardata[idx].star);
+
+                    }
+                }
                 // debug
                 //msg.innerHTML += '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + star.getDataString();
 
@@ -1407,8 +1417,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ssettings.addListener('view', 'zoom', function (val) {
             camera.zoom = val;
             camera.updateProjectionMatrix();
-            redraw();
-            render();
+            //redraw();
+            //render();
+            refresh();
         });
         ssettings.addListener('view', 'lines', function (val) {
             if (val) {
