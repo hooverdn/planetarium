@@ -60,14 +60,24 @@ function clamp( x, min, max ) {
 /**
  *  From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
  */
-function toScreenPosition( obj, camera, renderer ) {
+
+function getProjectedCoordinates( obj, camera ) {
 
     var vector = new THREE.Vector3();
 
     obj.updateMatrixWorld();
     vector.setFromMatrixPosition(obj.matrixWorld);
 
-    return worldCoordsToScreen( vector, camera, renderer );
+    vector.project( camera );
+
+    return vector;
+
+}
+    
+function toScreenPosition( obj, camera, renderer ) {
+
+    var vector = getProjectedCoordinates( obj, camera );
+    return projectedCoordinatesToScreen( vector, renderer );
 
 };
 
@@ -77,18 +87,24 @@ function worldCoordsToScreen( vector, camera, renderer ) {
     //camera.updateMatrixWorld();
     //camera.matrixWorldInverse.getInverse( camera.matrixWorld );
     
-    vector.project(camera);
+    vector.project( camera );
+
+    projectedCoordinatesToScreen( vector, renderer );
+
+}
+
+function projectedCoordinatesToScreen( vector, renderer ) {
 
     var widthHalf = 0.5*renderer.context.canvas.width;
     var heightHalf = 0.5*renderer.context.canvas.height;
 
-    vector.x = ( vector.x * widthHalf ) + widthHalf;
-    vector.y = - ( vector.y * heightHalf ) + heightHalf;
+    var vector2 = new THREE.Vector2( ( vector.x * widthHalf ) + widthHalf,
+                                     - ( vector.y * heightHalf ) + heightHalf );
+                               
+    if ( vector2.x >= 0 && vector2.y >= 0 &&
+         vector2.x < 2* widthHalf && vector2.y < 2 * heightHalf ) {
 
-    if ( vector.x >= 0 && vector.y >= 0 &&
-         vector.x < 2* widthHalf && vector.y < 2 * heightHalf ) {
-
-        return new THREE.Vector2( vector.x, vector.y );
+        return vector2;
 
     } else {
 
@@ -109,3 +125,13 @@ function makeBox( x, y, w, h, box ) {
 }
 
 var sqrt2 = Math.sqrt( 2 );
+
+
+/**
+ *  Return a random integer in [0, n).
+ */
+function randomInt( n ) {
+
+    return n === 1 ? 0 : Math.floor( n * Math.random() );
+
+}

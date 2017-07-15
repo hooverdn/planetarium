@@ -138,7 +138,7 @@ DisplayItem.prototype = {
     checkNeighbors: function ( box, withUnlabeled ) {
 
         var pt = new THREE.Vector2();
-        var distance = 50; // "far enough", and a value for "no neighbors"
+        var distance = 20; // "far enough", and a value for "no neighbors"
         var item;
         
         for ( var idx = 0; idx < this.neighbors.length; idx++ ) {
@@ -325,6 +325,7 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
     this.constellDivs = new ElemStore('div', 'constellInfo', parent, 20);
 
     this.frustum = new THREE.Frustum();
+    this.raycaster = new THREE.Raycaster();
 };
 
 
@@ -417,6 +418,12 @@ ConstellationDisplay.prototype = {
 
     checkConstellationDisplay: function ( constell ) {
 
+        var box = new THREE.Box2();
+        box.min.x = constell.box.min.x;
+        box.min.y = constell.box.min.y;
+        box.max.x = constell.box.max.x;
+        box.max.y = constell.box.max.y;
+        
         if ( !this.frustum.intersectsBox( constell.box ) ) return;
         
         // XXX: should we sort stars by letter?
@@ -484,11 +491,42 @@ ConstellationDisplay.prototype = {
 
     tryAddStarInfo: function ( star, color ) {
 
+        // First, check that the star is on screen and
+        // that nothing is in front of it.
+        
         if ( !this.frustum.containsPoint( star.mesh.position ) ) return false;
 
-        var coords = toScreenPosition( star.mesh, this.camera, this.renderer );
+        var vector = getProjectedCoordinates( star.mesh, this.camera );
+        var coords = projectedCoordinatesToScreen( vector, this.renderer );
         if ( !coords ) return false;
 
+        this.raycaster.setFromCamera( vector, this.camera );
+        
+        var intersections = this.raycaster.intersectObjects(
+            [ earth.mesh, sun.mesh, moon.mesh,
+              mercury.mesh, venus.mesh, mars.mesh, jupiter.mesh,
+              saturn.mesh, uranus.mesh, neptune.mesh,
+              star.mesh ]
+        );
+        if ( intersections[ 0 ].object !== star.mesh ) return false;
+        // var coords = toScreenPosition( star.mesh, this.camera, this.renderer );
+        // if ( !coords ) return false;
+
+        // var vector = new THREE.Vector3();
+        // vector.setFromMatrixPosition(star.mesh.matrixWorld);
+        // vector.project( this.camera );
+        // this.raycaster.setFromCamera( vector, this.camera );
+        
+        // var intersections = this.raycaster.intersectObjects(
+        //     [ earth.mesh, sun.mesh, moon.mesh,
+        //       mercury.mesh, venus.mesh, mars.mesh, jupiter.mesh,
+        //       saturn.mesh, uranus.mesh, neptune.mesh,
+        //       star.mesh ]
+        // );
+        // if ( intersections[ 0 ].object !== star.mesh )
+        //     return false;
+
+        
         // I don't know why 1000, but it works well.
         var adj = 3 + ( star.mesh.geometry.parameters.radius / this.starDistance ) *
             this.camera.zoom * 1000;
@@ -560,8 +598,16 @@ ConstellationDisplay.prototype = {
 
         if ( !this.frustum.containsPoint( vector ) ) return;
 
-        var coords = toScreenPosition( planet.mesh, this.camera, this.renderer );
+        vector.project( this.camera );
+        var coords = projectedCoordinatesToScreen( vector, this.renderer );
         if ( !coords ) return;
+
+        this.raycaster.setFromCamera( vector, this.camera );
+        
+        var intersections = this.raycaster.intersectObjects(
+            [ earth.mesh, sun.mesh, moon.mesh, planet.mesh ]
+        );
+        if ( intersections[ 0 ].object !== planet.mesh ) return false;
 
         // planet.distance is in AU = 10000
         var adj = planet.mesh.geometry.parameters.radius / (planet.distance * 8);

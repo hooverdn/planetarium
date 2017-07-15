@@ -304,7 +304,7 @@ var saturn = new Planet(
 var uranus = new Planet(
     'Uranus',
     50724,                  // volumetric mean diameter in km
-    0x00a0a0,
+    0x0087d5,               // from http://maps.jpl.nasa.gov/uranus.html
      19.18916464,  -0.00196176, // a
       0.04725744,   0.00004397, // e
       0.77263783,  -0.00242939, // I

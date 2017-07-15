@@ -39,6 +39,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/starsByConstellation.js"></script>
   <script type="text/javascript" src="js/time.js"></script>
   <script type="text/javascript" src="js/text.js"></script>
+  <script type="text/javascript" src="js/constellations.js"></script>
   <script type="text/javascript" src="js/stars.js"></script>
   <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
   <script type="text/javascript" src="js/planets.js"></script>
@@ -74,7 +75,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
-      padding: 0px 0px 0px 0px;
+      padding: 0px 1px 0px 1px;
       pointer-events:none;
     }
     div.constellInfo {
@@ -527,7 +528,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         solarSystem.rotateOnAxis(xaxis, radians(j2000obliquity));
 
         var unixtime = time.getTime();
-        initializeConstellations();
         addStars();
         addPlanets(unixtime);
         createBands();
@@ -625,49 +625,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // call the render function
         refreshSeries();
 
-        function initializeConstellations() {
-
-            var point = new THREE.Vector3();
-            var spherical = new THREE.Spherical();
-            var constell;
-
-            for ( cnstl in constellations ) {
-                if ( constellations.hasOwnProperty( cnstl ) ) {
-
-                    var constell = constellations[ cnstl ];
-                    var stardata = starsByConstellation[ cnstl ];
-                    constell.stars = stardata;
-
-                    for (var idx = 0; idx < stardata.length; idx++) {
-                        var star = stardata[idx];
-
-                        spherical.set( shellRadius,
-                                       (90 - star.latitude) * Math.PI/180,
-                                       (star.longitude - 270) * Math.PI/180 );
-                        point.setFromSpherical( spherical );
-
-                        if ( constell.barycenter ) {
-                            constell.barycenter.add( point );
-                        } else {
-                            constell.barycenter = point.clone();
-                        }
-                    
-                        if ( constell.box ) {
-
-                            constell.box.expandByPoint( point );
-
-                        } else {
-                    
-                            constell.box = new THREE.Box3( point.clone(), point.clone() );
-
-                        }
-                    }
-
-                    constell.barycenter.multiplyScalar( 1 / constell.stars.length );
-                    
-                }
-            }
-        }
         
         function addStars () {
 
