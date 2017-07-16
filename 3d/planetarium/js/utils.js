@@ -89,7 +89,7 @@ function worldCoordsToScreen( vector, camera, renderer ) {
     
     vector.project( camera );
 
-    projectedCoordinatesToScreen( vector, renderer );
+    return projectedCoordinatesToScreen( vector, renderer );
 
 }
 

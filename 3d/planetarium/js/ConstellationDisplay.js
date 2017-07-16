@@ -426,8 +426,8 @@ ConstellationDisplay.prototype = {
         
         if ( !this.frustum.intersectsBox( constell.box ) ) return;
         
-        // XXX: should we sort stars by letter?
-        var starDisplayed = false;
+        var starCount = 0;
+        var namePosition = new THREE.Vector2( 0, 0 );
         for ( var idx = 0; idx < constell.stars.length; idx++ ) {
 
             var stardata = constell.stars[ idx ];
@@ -435,51 +435,40 @@ ConstellationDisplay.prototype = {
 
             if ( star && star.mesh ) {
 
-                starDisplayed =
-                    this.tryAddStarInfo( star, constell.color ) ||
-                    starDisplayed;
+                var nextStar = this.tryAddStarInfo( star, constell.color );
+                if ( nextStar ) {
 
+                    starCount++;
+                    namePosition.add( nextStar.coords );
+                    
+                }
             }
         }
 
-        if ( starDisplayed ) {
-
-            // A hack: assuming the constellation barycenter is really in
-            // world coordinates.
-            // If any stars *were* displayed, move into frustum.
-            var point;
-            var location;
-            var locations = constell.labelLoc;// constell.barycenter ];
-
-            if ( locations ) {
-                
-                for ( var idx = 0; idx < locations.length; idx++ ) {
-
-                    point = getStarPosition( locations[ idx ][ 0 ],
-                                             locations[ idx ][ 1 ] );
-                    if ( this.frustum.containsPoint( point ) ) {
-
-                        location = point;
-                        break;
-                    
-                    }
-                }
-            }
-
-            if ( !location ) return;
+        if ( starCount > 0 ) {
             
-            var coords = worldCoordsToScreen( location,
-                                              this.camera, this.renderer );
-            if ( !coords ) return;
+            // Center constellation name on the
+            // barycenter of its stars on screen.
+            // Need to adjust this to avoid labels and labeled stars,
+            // especially those with names.  And maybe don't move it
+            // as we step through the degrees of labeling.
+            namePosition.divideScalar( starCount );
 
-            // display constellation name
             var div = this.constellDivs.get();
             div.innerHTML = constell.nom;
             div.style.opacity = 0.3;
             div.style.color = constell.color;
 
-            div.style.left = ( coords.x - div.clientWidth / 2 ) + 'px';
-            div.style.top = ( coords.y - div.clientHeight / 2 ) + 'px';
+            div.style.left = ( namePosition.x - div.clientWidth/2 )  + 'px';
+            if ( starCount == 1 ) {
+
+                // so it doesn't go right on top of the star
+                div.style.top = ( namePosition.y ) + 'px';
+
+            } else {
+
+                div.style.top = ( namePosition.y - div.clientHeight/2 ) + 'px';
+            }
 
             console.log( div.innerHTML +
                          ' (' + div.style.left +
@@ -494,7 +483,7 @@ ConstellationDisplay.prototype = {
         // First, check that the star is on screen and
         // that nothing is in front of it.
         
-        if ( !this.frustum.containsPoint( star.mesh.position ) ) return false;
+        if ( !this.frustum.containsPoint( star.mesh.position ) ) return null;
 
         var vector = getProjectedCoordinates( star.mesh, this.camera );
         var coords = projectedCoordinatesToScreen( vector, this.renderer );
@@ -508,7 +497,7 @@ ConstellationDisplay.prototype = {
               saturn.mesh, uranus.mesh, neptune.mesh,
               star.mesh ]
         );
-        if ( intersections[ 0 ].object !== star.mesh ) return false;
+        if ( intersections[ 0 ].object !== star.mesh ) return null;
         // var coords = toScreenPosition( star.mesh, this.camera, this.renderer );
         // if ( !coords ) return false;
 
@@ -527,9 +516,9 @@ ConstellationDisplay.prototype = {
         //     return false;
 
         
-        // I don't know why 1000, but it works well.
+        // I don't know why 800, but it works well.
         var adj = 3 + ( star.mesh.geometry.parameters.radius / this.starDistance ) *
-            this.camera.zoom * 1000;
+            this.camera.zoom * 800;
         var displayItem = new DisplayItem( star, coords, adj );
         
         //var label = star.getShortName();
@@ -579,12 +568,12 @@ ConstellationDisplay.prototype = {
             displayItem.div.style.color = color;
             displayItem.findNeighbors();
 
-            return true;
+            return displayItem;
 
         } else {
 
             displayItem.findNeighbors();
-            return false;
+            return null;
 
         }
     },
