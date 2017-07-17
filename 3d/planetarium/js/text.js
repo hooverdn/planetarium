@@ -82,7 +82,7 @@ function charDescends( ch ) {
 
     //ch === 'g' || ch === 'j' || ch === 'p' || ch === 'q' || ch === 'y' ||
     return ch === greekAlpha.beta || ch === greekAlpha.gamma ||
-        ch === greekAlpha.zeta || ch === greekAlpha.eta ||
+        ch === greekAlpha.zeta || ch === greekAlpha.eta || ch === greekAlpha.mu ||
         ch === greekAlpha.xi || ch === greekAlpha.rho ||
         ch === greekAlpha.phi || ch === greekAlpha.chi || ch === greekAlpha.psi;
 

@@ -1189,14 +1189,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var downY = 0;
         function onDocumentMouseDown( event ) {
 
-            prevX = downX;
-            prevY = downY;
+            if (event.button == 0 && event.buttons == 1 && !contextMenu.menuOn() ) {
             
-            downX = event.clientX;
-            downY = event.clientY;
+                prevX = downX;
+                prevY = downY;
 
-            //constellationDisplay.clearDisplay();
+                downX = event.clientX;
+                downY = event.clientY;
 
+                constellationDisplay.disable();
+
+            }
         }
 
         function onDocumentTouchStart( event ) {
@@ -1315,6 +1318,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function mouseUp( posX, posY ) {
 
+            if ( contextMenu.menuOn() ) return;
+            
             var dist = Math.sqrt(
                 (downX - posX)*(downX - posX) +
                     (downY - posY)*(downY - posY)
@@ -1337,11 +1342,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             }
 
+            constellationDisplay.enable();
             constellationDisplay.displayConstellations();
 
         }
                                                         
-        initContextMenu(cameraControl);
+        var contextMenu = initContextMenu(cameraControl);
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));

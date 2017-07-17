@@ -319,6 +319,7 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
     this.renderer = renderer;
     this.starDistance = starDistance;
     this.displayMode = 0;
+    this.enabled = true;
     
     var parent = document.getElementById( "WebGL-output" );
     this.starDivs = new ElemStore('div', 'starInfo', parent, 80);
@@ -384,7 +385,22 @@ ConstellationDisplay.prototype = {
 
     },
 
+    disable: function () {
+
+        this.enabled = false;
+        this.clearDisplay();
+
+    },
+
+    enable: function () {
+
+        this.enabled = true;
+
+    },
+
     displayConstellations: function () {
+
+        if ( !this.enabled ) return;
 
         this.clearDisplay();
 
@@ -435,7 +451,7 @@ ConstellationDisplay.prototype = {
 
             if ( star && star.mesh ) {
 
-                var nextStar = this.tryAddStarInfo( star, constell.color );
+                var nextStar = this.tryAddStarInfo( star, colors[ constell.color ] );
                 if ( nextStar ) {
 
                     starCount++;
@@ -457,7 +473,7 @@ ConstellationDisplay.prototype = {
             var div = this.constellDivs.get();
             div.innerHTML = constell.nom;
             div.style.opacity = 0.3;
-            div.style.color = constell.color;
+            div.style.color = colors[ constell.color ];
 
             div.style.left = ( namePosition.x - div.clientWidth/2 )  + 'px';
             if ( starCount == 1 ) {

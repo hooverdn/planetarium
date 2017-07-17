@@ -175,6 +175,7 @@ Star.prototype.starNames = {
     },
     Cet: {
         alpha: 'Menkar',
+        omicron: 'Mira',
     },
     CrB: {
         alpha: 'Alphecca',

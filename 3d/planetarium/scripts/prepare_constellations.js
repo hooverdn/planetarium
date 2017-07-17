@@ -53,7 +53,6 @@ var constellations = {
            neighbors: [ 'Com', 'UMa', ] },
     CMa: { abbr: 'CMa', nom: 'Canis Major', gen: 'Canis Majoris',
            explan: 'Greater Dog',
-           labelLoc: [ [ 98, -26], [ 109.5, -21.5 ], ],
            neighbors: [ 'Col', 'Mon', 'Lep', 'Ori', 'Pup', ] },
     CMi: { abbr: 'CMi', nom: 'Canis Minor', gen: 'Canis Minoris',
            explan: 'Lesser Dog',
@@ -143,7 +142,7 @@ var constellations = {
            explan: 'Lesser Lion',
            neighbors: [ 'Lyn', 'UMa' ] },
     Lep: { abbr: 'Lep', nom: 'Lepus', gen: 'Leporis',
-           explan: 'Hare', labelLoc: [ [ 83, -14.5 ] ],
+           explan: 'Hare',
            neighbors: [ 'Ori' ] },
     Lib: { abbr: 'Lib', nom: 'Libra', gen: 'Librae',
            neighbors: [ 'Lup', 'Oph', 'Sco', 'Ser', 'Vir', ] },
@@ -160,7 +159,7 @@ var constellations = {
     Mic: { abbr: 'Mic', nom: 'Microscopium', gen: 'Microscopii',
            neighbors: [ 'PsA', 'Sgr', ] },
     Mon: { abbr: 'Mon', nom: 'Monoceros', gen: 'Monocerotis',
-           explan: 'One-Horned Rhinoceros', labelLoc: [ [ 109, -10 ], [ 109, 3 ] ],
+           explan: 'One-Horned Rhinoceros',
            neighbors: [ 'Ori', 'Pup' ] },
     Mus: { abbr: 'Mus', nom: 'Musca', gen: 'Muscae',
            explan: 'Fly',
@@ -174,7 +173,6 @@ var constellations = {
            explan: 'Snake Handler',
            neighbors: [ 'Sco', 'Sct', 'Ser', 'Sgr' ] },
     Ori: { abbr: 'Ori', nom: 'Orion', gen: 'Orionis',
-           labelLoc: [ [ 80, 13 ], [ 87, 4.5 ], [ 82, -11 ] ],
            neighbors: [ 'Tau', ], },
     Pav: { abbr: 'Pav', nom: 'Pavo', gen: 'Pavonis',
            explan: 'Peacock',
@@ -189,8 +187,7 @@ var constellations = {
            explan: 'Painter',
            neighbors: [ 'Pup', 'Vol' ], },
     Psc: { abbr: 'Psc', nom: 'Pisces', gen: 'Piscium',
-           explan: 'Fishes', neighbors: [],
-           labelLoc: [ [ 16, 12 ] ], },
+           explan: 'Fishes', neighbors: [], },
     PsA: { abbr: 'PsA', nom: 'Piscis Austrinus', gen: 'Piscis Austrini',
            explan: 'Southern Fish',
            neighbors: [ 'Scl' ] },
@@ -253,7 +250,7 @@ var colors = [
 var colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
 
 var noConstellation = { abbr: '', nom: '', gen: '',
-                        color: colors[ colorCandidates.length ] };
+                        color: colorCandidates.length };
 
 
 function compare( const1, const2 ) {
@@ -296,7 +293,7 @@ function colorConstellations() {
         constellation = constellationList[ idx ];
 
         colorNo = constellation.colors[ randomInt( constellation.colors.length ) ];
-        constellation.color = colors[ colorNo ];
+        constellation.color = colorNo;
         delete constellation.colors;
         
         neighbors = constellation.neighbors;

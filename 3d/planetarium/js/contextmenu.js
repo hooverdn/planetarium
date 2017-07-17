@@ -99,6 +99,7 @@ var initContextMenu = function(otherControl) {
 
     var windowWidth;
     var windowHeight;
+    var menu = document.querySelector('#controls');
     
     
     function init() {
@@ -130,7 +131,6 @@ var initContextMenu = function(otherControl) {
         document.addEventListener( "contextmenu", function (e) {
             e.preventDefault();
             otherControl.disable();
-            var menu = document.querySelector('#controls');
             positionMenu(e, menu);
             if (menu.style.display === "block") {
                 menu.style.display = "none";
@@ -155,7 +155,7 @@ var initContextMenu = function(otherControl) {
                 e.preventDefault();
                 e.stopPropagation();               
             }
-        });
+        }, true);
     }
 
     function keyupListener() {
@@ -169,6 +169,14 @@ var initContextMenu = function(otherControl) {
     function menuItemListener( link ) {
         toggleMenuOff();
     }
+
+    function menuOn() {
+
+        return menu.style.display === "block";
+
+    }
     
     init();
+
+    return { menuOn: menuOn };
 };
