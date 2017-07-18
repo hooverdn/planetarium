@@ -12441,7 +12441,7 @@ var constellations = {
     },
     "Ser": {
         "abbr": "Ser",
-        "nom": "Serpens",
+        "nom": "Serpens Caput",
         "gen": "Serpentis",
         "color": 3,
         "stars": [
@@ -12456,16 +12456,6 @@ var constellations = {
                 "bsNo": "5854"
             },
             {
-                "longitude": 275.5541666666667,
-                "latitude": -2.8930555555555557,
-                "magnitude": 3.23,
-                "b_v": 0.94,
-                "letter": "eta",
-                "constell": "Ser",
-                "desigNo": "58",
-                "bsNo": "6869"
-            },
-            {
                 "longitude": 237.63375,
                 "latitude": -3.4827777777777778,
                 "magnitude": 3.54,
@@ -12474,16 +12464,6 @@ var constellations = {
                 "constell": "Ser",
                 "desigNo": "32",
                 "bsNo": "5881"
-            },
-            {
-                "longitude": 264.6475,
-                "latitude": -15.408055555555556,
-                "magnitude": 3.54,
-                "b_v": 0.26,
-                "letter": "xi",
-                "constell": "Ser",
-                "desigNo": "55",
-                "bsNo": "6561"
             },
             {
                 "longitude": 236.74916666666667,
@@ -12536,26 +12516,6 @@ var constellations = {
                 "bsNo": "5879"
             },
             {
-                "longitude": 265.5995833333333,
-                "latitude": -12.883333333333333,
-                "magnitude": 4.24,
-                "b_v": 0.09,
-                "letter": "omicron",
-                "constell": "Ser",
-                "desigNo": "56",
-                "bsNo": "6581"
-            },
-            {
-                "longitude": 260.4533333333333,
-                "latitude": -12.863333333333333,
-                "magnitude": 4.32,
-                "b_v": 0.04,
-                "letter": "nu",
-                "constell": "Ser",
-                "desigNo": "53",
-                "bsNo": "6446"
-            },
-            {
                 "longitude": 236.82333333333332,
                 "latitude": 7.299166666666666,
                 "magnitude": 4.42,
@@ -12564,16 +12524,6 @@ var constellations = {
                 "constell": "Ser",
                 "desigNo": "27",
                 "bsNo": "5868"
-            },
-            {
-                "longitude": 284.2725,
-                "latitude": 4.2275,
-                "magnitude": 4.62,
-                "b_v": 0.16,
-                "letter": "theta",
-                "constell": "Ser",
-                "desigNo": "63",
-                "bsNo": "7141"
             },
             {
                 "longitude": 245.74,
@@ -12604,15 +12554,83 @@ var constellations = {
                 "desigNo": "3",
                 "bsNo": "5675"
             },
+        ],
+        "box": {
+            "min": {
+                "x": -3273977.667513757,
+                "y": -1331115.2305671289
+            },
+            "max": {
+                "x": 1231774.2478220728,
+                "y": 1555542.3051194504
+            }
+        }
+    },
+    "SrC": {
+        "abbr": "Ser",
+        "nom": "Serpens Cauda",
+        "gen": "Serpentis",
+        "color": 3,
+        "stars": [
+            {
+                "longitude": 275.5541666666667,
+                "latitude": -2.8930555555555557,
+                "magnitude": 3.23,
+                "b_v": 0.94,
+                "letter": "eta",
+                "constell": "SrC",
+                "desigNo": "58",
+                "bsNo": "6869"
+            },
+            {
+                "longitude": 264.6475,
+                "latitude": -15.408055555555556,
+                "magnitude": 3.54,
+                "b_v": 0.26,
+                "letter": "xi",
+                "constell": "SrC",
+                "desigNo": "55",
+                "bsNo": "6561"
+            },
+            {
+                "longitude": 265.5995833333333,
+                "latitude": -12.883333333333333,
+                "magnitude": 4.24,
+                "b_v": 0.09,
+                "letter": "omicron",
+                "constell": "SrC",
+                "desigNo": "56",
+                "bsNo": "6581"
+            },
+            {
+                "longitude": 260.4533333333333,
+                "latitude": -12.863333333333333,
+                "magnitude": 4.32,
+                "b_v": 0.04,
+                "letter": "nu",
+                "constell": "SrC",
+                "desigNo": "53",
+                "bsNo": "6446"
+            },
+            {
+                "longitude": 284.2725,
+                "latitude": 4.2275,
+                "magnitude": 4.62,
+                "b_v": 0.16,
+                "letter": "theta",
+                "constell": "SrC",
+                "desigNo": "63",
+                "bsNo": "7141"
+            },
             {
                 "longitude": 277.6483333333333,
                 "latitude": -1.972777777777778,
                 "magnitude": 5.38,
                 "b_v": 0.96,
-                "constell": "Ser",
+                "constell": "SrC",
                 "desigNo": "60",
                 "bsNo": "6935"
-            }
+            },
         ],
         "box": {
             "min": {

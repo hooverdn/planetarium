@@ -42,7 +42,7 @@ var constellations = {
            neighbors: [ 'Com', 'CrB', 'CVn', 'Dra', 'Her', 'Ser', 'UMa', 'Vir', ] },
     Cae: { abbr: 'Cae', nom: 'Caelum', gen: 'Caeli',
            explan: 'Sky',
-           neighbors: [ 'Col', 'Dor', 'Eri', 'For', 'Lep', 'Pic' ] },
+           neighbors: [ 'Col', 'Dor', 'Eri', 'For', 'Hor', 'Lep', 'Pic' ] },
     Cam: { abbr: 'Cam', nom: 'Camelopardalis', gen: 'Camelopardalis',
            explan: 'Giraffe',
            neighbors: [ 'Cas', 'Lyn', 'Per', 'UMi' ] },
@@ -192,7 +192,7 @@ var constellations = {
            explan: 'Southern Fish',
            neighbors: [ 'Scl' ] },
     Pup: { abbr: 'Pup', nom: 'Puppis', gen: 'Puppis',
-           explan: 'Poopdeck', neighbors: [ 'Pyx', 'Vol' ] },
+           explan: 'Poopdeck', neighbors: [ 'Pyx', 'Vel', 'Vol' ] },
     Pyx: { abbr: 'Pyx', nom: 'Pyxis', gen: 'Pyxidis',
            explan: 'Compass', neighbors: [ 'Vel' ], },
     Ret: { abbr: 'Ret', nom: 'Reticulum', gen: 'Reticuli',
@@ -233,19 +233,6 @@ var constellations = {
            explan: 'Fox Cub', neighbors: [], },
 };
 
-var colors = [
-
-    'hsl(0,50%,65%)',
-    'hsl(60,60%,65%)',
-    'hsl(120,70%,65%)',
-    'hsl(180,80%,65%)',
-    'hsl(240,90%,65%)',
-    'hsl(300,100%,65%)',
-    //'hsl(270,100%,65%)',
-    //'hsl(315,100%,65%)',
-    'grey',
-
-];
 
 var colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
 

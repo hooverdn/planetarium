@@ -45,15 +45,10 @@ ElemStore.prototype = {
 
     clearDisplay: function () {
 
-        var elem;
-        for ( var idx = 0; idx < this.elemCt; idx ++ ) {
+        for ( var idx = 0; idx < this.elemCt; idx++ ) {
 
-            elem = this.elems[ idx ];
-            elem.style.opacity = 0;
-            delete elem.neighbors;
-            delete elem.adj;
-            delete elem.coords;
-            delete elem.box;
+            this.elems[ idx ].style.opacity = 0;
+
         }
 
         this.elemCt = 0;
@@ -80,6 +75,16 @@ DisplayItem.prototype = {
 
     items: [],
 
+    clearDisplay: function () {
+        
+        delete this.neighbors;
+        delete this.adj;
+        delete this.coords;
+        delete this.box;
+        delete this.bbox;
+
+    },
+    
     clientWidth: function () { return this.div ? this.div.clientWidth : 0; },
 
     clientHeight: function () { return this.div ? this.div.clientHeight : 0; },
@@ -92,11 +97,13 @@ DisplayItem.prototype = {
 
         if ( !this.div && !otherItem.div ) return false;
         
-        var dist = this.coords.distanceTo( otherItem.coords );
+        var xDist = Math.abs( this.coords.x - otherItem.coords.x );
+        var yDist = Math.abs( this.coords.y - otherItem.coords.y );
 
-        return dist < ( 2 * this.adj + this.clientWidth() + this.clientHeight() +
-                        2 * otherItem.adj + otherItem.clientWidth() +
-                        otherItem.clientHeight() );
+        return xDist < ( this.adj + this.clientWidth() +
+                         otherItem.adj + otherItem.clientWidth() ) &&
+            yDist < ( this.adj + this.clientHeight() +
+                      otherItem.adj + otherItem.clientHeight() );
 
     },
     
@@ -145,7 +152,7 @@ DisplayItem.prototype = {
 
             item = this.neighbors[ idx ];
 
-            // how enough from neighbor star, beyond the minimum
+            // how far from neighbor star, beyond the minimum
             if ( withUnlabeled || item.div ) {
                 
                 distance = Math.min( distance, box.distanceToPoint( item.coords ) - item.adj );
@@ -310,6 +317,241 @@ DisplayItem.prototype = {
         
     },
 
+    boundingBox: function () {
+
+        if ( this.bbox ) return this.bbox;
+
+        if ( !this.box ) return null;
+        
+        
+        var min = new THREE.Vector2( this.coords.x - this.adj,
+                                     this.coords.y - this.adj );
+        var max = new THREE.Vector2( this.coords.x + this.adj,
+                                     this.coords.y + this.adj );
+
+        this.bbox = new THREE.Box2( min, max );
+
+        this.bbox.union( this.box );
+
+        return this.bbox;
+
+    },
+    
+};
+
+var ConstellationItem = function( defaultPosition, div ) {
+
+    this.coords = defaultPosition;
+    this.div = div;
+
+    this.initBox = new THREE.Box2();
+    this.initBox.setFromCenterAndSize(
+        defaultPosition,
+        new THREE.Vector2( 3 * div.clientWidth, 5 * div.clientHeight )
+    );
+    
+    this.items.push( this );
+
+};
+
+ConstellationItem.prototype = {
+
+    items: [],
+    
+    clearDisplay: function () {
+        
+        this.div.style.opacity = 0;
+        delete this.coords;
+        delete this.bbox;
+        delete this.initBox;
+
+    },
+
+    boundingBox: function () { return this.bbox; },
+
+    isNeighbor: function ( item ) {
+
+        var bbox = item.boundingBox();
+        
+        return bbox && this.initBox.intersectsBox( bbox );
+
+    },
+
+    divideBox: function (ourBox, theirBox, boxList ) {
+
+        var boxList = boxList || [];
+        var newBox;
+
+        if ( !ourBox.intersectsBox( theirBox ) ) {
+
+            boxList.push( ourBox );
+            return;
+
+        }
+             
+        
+        if ( theirBox.min.x - ourBox.min.x >= this.div.clientWidth ) {
+
+            newBox = ourBox.clone();
+            newBox.max.x = theirBox.min.x;
+            boxList.push( newBox );
+
+        }
+
+        if ( ourBox.max.x - theirBox.max.x >= this.div.clientWidth ) {
+
+            newBox = ourBox.clone();
+            newBox.min.x = theirBox.max.x;
+            boxList.push( newBox );
+
+        }
+
+        if ( theirBox.min.y - ourBox.min.y >= this.div.clientHeight ) {
+
+            newBox = ourBox.clone();
+            newBox.max.y = theirBox.min.y;
+            boxList.push( newBox );
+
+        }
+
+        if ( ourBox.max.y - theirBox.max.y >= this.div.clientHeight ) {
+
+            newBox = ourBox.clone();
+            newBox.min.y = theirBox.max.y;
+            boxList.push( newBox );
+
+        }
+
+        return boxList;
+    },
+    
+    // findNeighbors: function () {
+
+    //     var item;
+    //     var items = DisplayItem.prototype.items;
+    //     for ( var idx = 0; idx < items.length; idx++ ) {
+
+    //         item = items[ idx ];
+    //         if ( this.starIsNeighbor( item ) ) {
+
+    //             this.neighbors.push( item );
+
+    //         }
+    //     }
+    // },
+
+
+    checkNeighbor: function ( item, boxList ) {
+
+        var itemBBox = item.boundingBox();
+        var newBoxList = [];
+
+        for ( var idx = 0; idx < boxList.length; idx++ ) {
+
+            this.divideBox( boxList[ idx ], itemBBox, newBoxList );
+            
+        }
+        
+        return newBoxList;
+    },
+    
+    checkNeighbors: function( box ) {
+
+        // start with the given box
+        var boxList = [ box ];
+        var item;
+
+        // just go through everything - we will figure out which are
+        // real neighbors as we go
+        var items = DisplayItem.prototype.items;
+        
+        for ( var idx = 0; idx < items.length && boxList.length > 0; idx++ ) {
+
+            item = items[ idx ];
+            if ( this.isNeighbor( item ) ) {
+
+                boxList = this.checkNeighbor( item, boxList );
+
+            }
+        }
+
+        var items = ConstellationItem.prototype.items;
+
+        for ( var idx = 0; idx < items.length && boxList.length > 0; idx++ ) {
+
+            item = items[ idx ];
+            if ( item !== this && this.isNeighbor( item ) ) {
+
+                boxList = this.checkNeighbor( item, boxList );
+
+            }
+        }
+
+        return boxList;
+        
+    },
+
+
+    adjustAndDisplayLabel: function () {
+
+        if ( this.div.innerHTML === 'Scutum' ) {
+            console.log('Scutum');
+        }
+        if ( this.div.innerHTML === 'Serpens Cauda' ) {
+            console.log('Serpens C');
+        }
+
+        
+        var boxList = this.checkNeighbors( this.initBox );
+        
+        if ( boxList.length > 0 ) {
+
+            var tmpCenter;
+            var tmpDist;
+            var center;
+            var dist = 10000; //
+
+            // choose the box that is best in some sense
+            // on this try, that means closest to the original center.
+
+            for ( var idx = 0; idx < boxList.length; idx++ ) {
+
+                tmpCenter = boxList[ idx ].getCenter();
+                tmpDist = tmpCenter.distanceTo( this.coords );
+
+                if ( tmpDist < dist ) {
+
+                    dist = tmpDist;
+                    center = tmpCenter;
+                    
+                }
+            }
+
+            
+            // center the div on the "best center" that we have found
+            this.div.style.left = (center.x - this.div.clientWidth / 2) + 'px';
+            this.div.style.top = (center.y - this.div.clientHeight / 2) + 'px';
+            this.bbox = new THREE.Box2();
+            this.bbox.setFromCenterAndSize(
+                center,
+                new THREE.Vector2( this.div.clientWidth, this.div.clientHeight )
+            );
+
+        } else {
+
+            this.div.style.left = ( this.coords.x - this.div.clientWidth / 2 ) + 'px';
+            this.div.style.top = ( this.coords.y - this.div.clientHeight / 2 ) + 'px';
+            this.bbox = new THREE.Box2();
+            this.bbox.setFromCenterAndSize(
+                this.coords,
+                new THREE.Vector2( this.div.clientWidth, this.div.clientHeight )
+            );
+
+        }
+
+        this.div.style.opacity = 0.35;
+        
+    },
 };
 
 
@@ -341,6 +583,15 @@ ConstellationDisplay.prototype = {
     greekLetters: 6,
     displayModeMax: 4,
 
+    constellationDisplayOn: function() {
+
+        return this.displayMode === this.shortNames ||
+            this.displayMode === this.greekOrBright ||
+            this.displayMode === this.greekLettersBright ||
+            this.displayMode === this.greekLetters;
+
+    },
+    
     displayOff: function () {
 
         return this.displayMode === this.noDisplay;
@@ -367,20 +618,33 @@ ConstellationDisplay.prototype = {
 
     clearDisplay: function () {
 
-        DisplayItem.prototype.items = [];
-        this.starDivs.clearDisplay();
-        this.constellDivs.clearDisplay();
+        this.clearStarInfoDisplay();
+        this.clearConstellInfoDisplay();
 
     },
     
     clearStarInfoDisplay: function () {
 
+        var items = DisplayItem.prototype.items;
+        for ( var idx = 0; idx < items.length; idx++ ) {
+
+            items[ idx ].clearDisplay();
+
+        }
+        DisplayItem.prototype.items = [];
         this.starDivs.clearDisplay();
 
     },
 
     clearConstellInfoDisplay: function () {
 
+        var items = ConstellationItem.prototype.items;
+        for ( var idx = 0; idx < items.length; idx++ ) {
+
+            items[ idx ].clearDisplay();
+
+        }
+        ConstellationItem.prototype.items = [];
         this.constellDivs.clearDisplay();
 
     },
@@ -421,15 +685,19 @@ ConstellationDisplay.prototype = {
         for ( var cstl in constellations ) {
 
             if ( constellations.hasOwnProperty( cstl ) ) {
-                //var cstl = 'Tau';
+                //var cstl = 'SrC';
                 var constell = constellations[ cstl ];
                 this.checkConstellationDisplay( constell );
+
+                //         var cstl = 'Sct';
+                // var constell = constellations[ cstl ];
+                // this.checkConstellationDisplay( constell );
 
             }
         }
 
         this.displayStarLabels();
-
+        this.displayConstellationLabels();
     },
 
     checkConstellationDisplay: function ( constell ) {
@@ -461,7 +729,7 @@ ConstellationDisplay.prototype = {
             }
         }
 
-        if ( starCount > 0 ) {
+        if ( starCount > 0 && this.constellationDisplayOn() ) {
             
             // Center constellation name on the
             // barycenter of its stars on screen.
@@ -472,23 +740,9 @@ ConstellationDisplay.prototype = {
 
             var div = this.constellDivs.get();
             div.innerHTML = constell.nom;
-            div.style.opacity = 0.3;
             div.style.color = colors[ constell.color ];
 
-            div.style.left = ( namePosition.x - div.clientWidth/2 )  + 'px';
-            if ( starCount == 1 ) {
-
-                // so it doesn't go right on top of the star
-                div.style.top = ( namePosition.y ) + 'px';
-
-            } else {
-
-                div.style.top = ( namePosition.y - div.clientHeight/2 ) + 'px';
-            }
-
-            console.log( div.innerHTML +
-                         ' (' + div.style.left +
-                         ', ' + div.style.top + ')' );
+            new ConstellationItem( namePosition, div );
 
         }
     },
@@ -648,7 +902,20 @@ ConstellationDisplay.prototype = {
 
         }
     },
-    
+
+    displayConstellationLabels: function() {
+
+        if ( !this.constellationDisplayOn() ) return;
+
+        var items = ConstellationItem.prototype.items;
+        
+        for ( var idx = 0; idx < items.length; idx++ ) {
+
+            items[ idx ].adjustAndDisplayLabel() ;
+
+        }
+    },
+
     updateFrustum: function () {
 
         this.frustum.setFromMatrix(
