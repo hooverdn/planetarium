@@ -549,7 +549,7 @@ ConstellationItem.prototype = {
 
         }
 
-        this.div.style.opacity = 0.35;
+        this.div.style.opacity = 0.4;
         
     },
 };

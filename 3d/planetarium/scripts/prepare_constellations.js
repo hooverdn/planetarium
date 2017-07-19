@@ -130,9 +130,9 @@ var constellations = {
            neighbors: [ 'Leo', 'Lib', 'Mon', 'Sex', 'Vir' ] },
     Hyi: { abbr: 'Hyi', nom: 'Hydrus', gen: 'Hydri',
            explan: 'Water Snake',
-           neighbors: [ 'Oct', 'Phe', 'Ret', 'Tuc', ] },
+           neighbors: [ 'Men', 'Oct', 'Phe', 'Ret', 'Tuc', ] },
     Ind: { abbr: 'Ind', nom: 'Indus', gen: 'Indi',
-           neighbors: [ 'Mic', 'Pav', 'Sgr', ] },
+           neighbors: [ 'Mic', 'Pav', 'Sgr', 'Tel', ] },
     Lac: { abbr: 'Lac', nom: 'Lacerta', gen: 'Lacertae',
            explan: 'Lizard',
            neighbors: [ 'Peg', ] },
@@ -207,8 +207,9 @@ var constellations = {
            neighbors: [], },
     Sct: { abbr: 'Sct', nom: 'Scutum', gen: 'Scuti',
            explan: 'Shield', neighbors: [ 'Ser' ], },
-    Ser: { abbr: 'Ser', nom: 'Serpens', gen: 'Serpentis',
+    Ser: { abbr: 'Ser', nom: 'Serpens Caput', gen: 'Serpentis',
            neighbors: [ 'Vir', 'Vul' ], },
+    SrC: { abbr: 'SrC', nom: 'Serpens Cauda', gen: 'Serpentis', },
     Sex: { abbr: 'Sex', nom: 'Sextans', gen: 'Sextantis',
            neighbors: [ 'Vir', ], },
     Tau: { abbr: 'Tau', nom: 'Taurus', gen: 'Tauri', neighbors: [], },
@@ -266,8 +267,13 @@ function colorConstellations() {
     
     for ( cstl in constellations ) {
 
-        constellations[ cstl ].colors = colorCandidates.slice( 0 );
-        constellationList.push( constellations[ cstl ] );
+        if ( cstl !== 'SrC' ) {
+            // serpens cauda will get the same color as serpens (caput)
+            // - neighbors of Ser are neighbors of either
+            constellations[ cstl ].colors = colorCandidates.slice( 0 );
+            constellationList.push( constellations[ cstl ] );
+
+        }
     }
 
     constellationList.sort( compare );
@@ -299,6 +305,8 @@ function colorConstellations() {
             }
         }
     }
+
+    constellations.SrC.color = constellations.Ser.color;
     
     return true;
 }
@@ -356,20 +364,23 @@ if ( found ) {
     }
 
     var fs = require( 'fs' );
-    fs.writeFile( process.argv[ 2 ],
-                  JSON.stringify( constellations, undefined, 4 ),
-                  function ( err ) {
 
-        if ( err ) {
+    var writer = fs.createWriteStream( process.argv[ 2 ] );
 
-            console.log( err );
+    writer.write( 'var colors = [\n\n' );
+    writer.write( "     'hsl(0,50%,80%)',\n" );
+    writer.write( "     'hsl(60,60%,70%)',\n" );
+    writer.write( "     'hsl(120,70%,65%)',\n" );
+    writer.write( "     'hsl(180,80%,65%)',\n" );
+    writer.write( "     'hsl(240,100%,80%)',\n" );
+    writer.write( "     'hsl(300,90%,75%)',\n" );
+    writer.write( "     'grey',\n\n" );
+    writer.write( '];\n\n' );
 
-        } else {
+    writer.write( 'var constellations =\n' );
+    writer.write( JSON.stringify( constellations, undefined, 4 ) );
 
-            console.log( 'Done' );
+    writer.end( '' );
 
-        }
-
-    } );
-    
+    writer.on( 'finish', () => { console.log( 'finished ' ); } );
 }

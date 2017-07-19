@@ -111,6 +111,13 @@ var processStarData = function(star) {
     stardatum.constell = star.constell;
     stardatum.desigNo = star.desigNo;
     stardatum.bsNo = star.bsNo;
+
+    if ( stardatum.constell === 'Ser' && stardatum.longitude > 255 ) {
+        
+        stardatum.constell = 'SrC';
+
+    }
+    
     return stardatum;
 };
 
@@ -121,8 +128,6 @@ lr.on('error', function (err) {
 lr.on('line', function (line) {
     var star = parseLine(line);
     var stardatum = processStarData(star);
-    console.log(JSON.stringify(star));
-    console.log(JSON.stringify(stardatum));
     
     stars.push(star);
 
@@ -137,15 +142,40 @@ lr.on('line', function (line) {
 });
 
 lr.on('end', function () {
+
 	// All lines are read, file is closed now.
+    
     var fs = require('fs');
     // brightstar_2017.json
     fs.writeFile(process.argv[3], JSON.stringify(stars), function (err) {
-        if (err) console.log(err);
+
+        if (err) { console.log(err); return; }
         console.log('Done writing ' + process.argv[3] + '.');
-        fs.writeFile(process.argv[4], JSON.stringify( starsByConstellation ), function (err) {
-            if (err) console.log(err);
-            console.log('Done writing ' + process.argv[4] + '.');
+
+        fs.open( process.argv[4], 'w', function ( err, fd ) {
+
+            if (err) { console.log(err); return; }
+
+            fs.write( fd, 'var starsByConstellation = ', function ( err ) {
+
+                if (err) { console.log(err); return; }
+                
+                fs.write( fd, JSON.stringify( starsByConstellation, undefined, 4 ), function (err) {
+                    if (err) console.log(err);
+
+                    fs.write( fd, ';\n\nmodule.exports = starsByConstellation;', function (err) {
+
+                        if (err) console.log(err);
+
+                        fs.close( fd, function ( err ) {
+
+                            if (err) console.log(err);
+                            console.log('Done writing ' + process.argv[4] + '.');
+
+                        });
+                    });
+                });
+            });
         });
     });
 });

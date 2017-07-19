@@ -1,23 +1,22 @@
 var colors = [
 
-    'hsl(0,50%,65%)',
-    'hsl(60,60%,65%)',
-    'hsl(120,70%,65%)',
-    'hsl(180,80%,65%)',
-    'hsl(240,90%,65%)',
-    'hsl(300,100%,65%)',
-    //'hsl(270,100%,65%)',
-    //'hsl(315,100%,65%)',
-    'grey',
+     'hsl(0,50%,80%)',
+     'hsl(60,60%,70%)',
+     'hsl(120,70%,65%)',
+     'hsl(180,80%,65%)',
+     'hsl(240,100%,80%)',
+     'hsl(300,90%,75%)',
+     'grey',
 
 ];
 
-var constellations = {
+var constellations =
+{
     "And": {
         "abbr": "And",
         "nom": "Andromeda",
         "gen": "Andromedae",
-        "color": 0,
+        "color": 5,
         "stars": [
             {
                 "longitude": 2.3241666666666667,
@@ -283,7 +282,7 @@ var constellations = {
         "nom": "Antlia",
         "gen": "Antliae",
         "explan": "Pump",
-        "color": 5,
+        "color": 0,
         "stars": [
             {
                 "longitude": 156.98875,
@@ -451,7 +450,7 @@ var constellations = {
         "nom": "Aquarius",
         "gen": "Aquarii",
         "explan": "Water Bearer",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 323.1195833333333,
@@ -782,7 +781,7 @@ var constellations = {
         "nom": "Aquila",
         "gen": "Aquilae",
         "explan": "Eagle",
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 297.9091666666667,
@@ -1014,7 +1013,7 @@ var constellations = {
         "nom": "Ara",
         "gen": "Arae",
         "explan": "Altar",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 261.68958333333336,
@@ -1122,7 +1121,7 @@ var constellations = {
         "abbr": "Ari",
         "nom": "Aries",
         "gen": "Arietis",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 32.04083333333333,
@@ -1720,7 +1719,7 @@ var constellations = {
         "nom": "Caelum",
         "gen": "Caeli",
         "explan": "Sky",
-        "color": 4,
+        "color": 3,
         "stars": [
             {
                 "longitude": 70.28166666666667,
@@ -1769,7 +1768,7 @@ var constellations = {
         "nom": "Camelopardalis",
         "gen": "Camelopardalis",
         "explan": "Giraffe",
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 76.24541666666667,
@@ -1882,7 +1881,7 @@ var constellations = {
         "abbr": "Cnc",
         "nom": "Cancer",
         "gen": "Cancri",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 124.36583333333333,
@@ -2001,7 +2000,7 @@ var constellations = {
         "nom": "Canes Venatici",
         "gen": "Canum Venaticorum",
         "explan": "Hunting Dogs",
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 194.21083333333334,
@@ -2097,7 +2096,7 @@ var constellations = {
         "nom": "Canis Major",
         "gen": "Canis Majoris",
         "explan": "Greater Dog",
-        "color": 2,
+        "color": 1,
         "stars": [
             {
                 "longitude": 101.47833333333334,
@@ -2326,7 +2325,7 @@ var constellations = {
         "nom": "Canis Minor",
         "gen": "Canis Minoris",
         "explan": "Lesser Dog",
-        "color": 5,
+        "color": 1,
         "stars": [
             {
                 "longitude": 115.05458333333333,
@@ -2569,7 +2568,7 @@ var constellations = {
         "nom": "Carina",
         "gen": "Carinae",
         "explan": "Keel",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 96.085,
@@ -2777,7 +2776,7 @@ var constellations = {
         "abbr": "Cas",
         "nom": "Cassiopeia",
         "gen": "Cassiopeiae",
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 14.444583333333334,
@@ -2982,7 +2981,7 @@ var constellations = {
         "abbr": "Cen",
         "nom": "Centaurus",
         "gen": "Centauri",
-        "color": 5,
+        "color": 4,
         "stars": [
             {
                 "longitude": 220.20125,
@@ -3299,7 +3298,7 @@ var constellations = {
         "abbr": "Cep",
         "nom": "Cepheus",
         "gen": "Cephei",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 319.74916666666667,
@@ -3561,7 +3560,7 @@ var constellations = {
         "nom": "Cetus",
         "gen": "Ceti",
         "explan": "Sea Monster",
-        "color": 2,
+        "color": 4,
         "stars": [
             {
                 "longitude": 11.116666666666667,
@@ -3854,7 +3853,7 @@ var constellations = {
         "abbr": "Cha",
         "nom": "Chamaeleon",
         "gen": "Chamaeleontis",
-        "color": 4,
+        "color": 3,
         "stars": [
             {
                 "longitude": 124.51208333333334,
@@ -3933,7 +3932,7 @@ var constellations = {
         "nom": "Circinus",
         "gen": "Circini",
         "explan": "Compasses",
-        "color": 3,
+        "color": 2,
         "stars": [
             {
                 "longitude": 220.98541666666668,
@@ -3982,7 +3981,7 @@ var constellations = {
         "nom": "Columba",
         "gen": "Columbae",
         "explan": "Dove",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 85.07083333333334,
@@ -4156,7 +4155,7 @@ var constellations = {
         "nom": "Corona Australis",
         "gen": "Coronae Australis",
         "explan": "Southern Crown",
-        "color": 5,
+        "color": 3,
         "stars": [
             {
                 "longitude": 287.8075,
@@ -4215,7 +4214,7 @@ var constellations = {
         "nom": "Corona Borealis",
         "gen": "Coronae Borealis",
         "explan": "Northern Crown",
-        "color": 2,
+        "color": 0,
         "stars": [
             {
                 "longitude": 233.8575,
@@ -4324,7 +4323,7 @@ var constellations = {
         "nom": "Corvus",
         "gen": "Corvi",
         "explan": "Crow",
-        "color": 0,
+        "color": 4,
         "stars": [
             {
                 "longitude": 184.17708333333334,
@@ -4403,7 +4402,7 @@ var constellations = {
         "nom": "Crater",
         "gen": "Crateris",
         "explan": "Mixing Bowl",
-        "color": 3,
+        "color": 1,
         "stars": [
             {
                 "longitude": 170.05416666666667,
@@ -4611,7 +4610,7 @@ var constellations = {
         "nom": "Cygnus",
         "gen": "Cygni",
         "explan": "Swan",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 310.50708333333336,
@@ -5016,7 +5015,7 @@ var constellations = {
         "nom": "Delphinus",
         "gen": "Delphini",
         "explan": "Dolphin",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 309.5925,
@@ -5094,7 +5093,7 @@ var constellations = {
         "abbr": "Dor",
         "nom": "Dorado",
         "gen": "Doradus",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 68.59416666666667,
@@ -5193,7 +5192,7 @@ var constellations = {
         "nom": "Draco",
         "gen": "Draconis",
         "explan": "Dragon",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 269.25333333333333,
@@ -5573,7 +5572,7 @@ var constellations = {
         "abbr": "Eri",
         "nom": "Eridanus",
         "gen": "Eridani",
-        "color": 3,
+        "color": 2,
         "stars": [
             {
                 "longitude": 24.590833333333332,
@@ -5946,7 +5945,7 @@ var constellations = {
         "nom": "Fornax",
         "gen": "Fornacis",
         "explan": "Furnace",
-        "color": 5,
+        "color": 0,
         "stars": [
             {
                 "longitude": 48.205,
@@ -6024,7 +6023,7 @@ var constellations = {
         "abbr": "Gem",
         "nom": "Gemini",
         "gen": "Geminorum",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 116.59625,
@@ -6319,7 +6318,7 @@ var constellations = {
         "nom": "Grus",
         "gen": "Gruis",
         "explan": "Crane",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 332.33208333333334,
@@ -6447,7 +6446,7 @@ var constellations = {
         "abbr": "Her",
         "nom": "Hercules",
         "gen": "Herculis",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 247.74333333333334,
@@ -6804,7 +6803,7 @@ var constellations = {
         "nom": "Horologium",
         "gen": "Horologii",
         "explan": "Clock",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 63.645833333333336,
@@ -6882,7 +6881,7 @@ var constellations = {
         "abbr": "Hya",
         "nom": "Hydra",
         "gen": "Hydrae",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 142.11166666666668,
@@ -7312,7 +7311,7 @@ var constellations = {
         "abbr": "Ind",
         "nom": "Indus",
         "gen": "Indi",
-        "color": 0,
+        "color": 5,
         "stars": [
             {
                 "longitude": 309.6975,
@@ -7401,7 +7400,7 @@ var constellations = {
         "nom": "Lacerta",
         "gen": "Lacertae",
         "explan": "Lizard",
-        "color": 5,
+        "color": 2,
         "stars": [
             {
                 "longitude": 338.00416666666666,
@@ -7493,7 +7492,7 @@ var constellations = {
         "abbr": "Leo",
         "nom": "Leo",
         "gen": "Leonis",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 152.32541666666665,
@@ -7824,7 +7823,7 @@ var constellations = {
         "nom": "Leo Minor",
         "gen": "Leonis Minoris",
         "explan": "Lesser Lion",
-        "color": 3,
+        "color": 0,
         "stars": [
             {
                 "longitude": 163.57166666666666,
@@ -7926,7 +7925,7 @@ var constellations = {
         "nom": "Lepus",
         "gen": "Leporis",
         "explan": "Hare",
-        "color": 0,
+        "color": 5,
         "stars": [
             {
                 "longitude": 83.37583333333333,
@@ -8064,7 +8063,7 @@ var constellations = {
         "abbr": "Lib",
         "nom": "Libra",
         "gen": "Librae",
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 229.48791666666668,
@@ -8250,7 +8249,7 @@ var constellations = {
         "nom": "Lupus",
         "gen": "Lupi",
         "explan": "Wolf",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 220.77541666666667,
@@ -8496,7 +8495,7 @@ var constellations = {
         "abbr": "Lyn",
         "nom": "Lynx",
         "gen": "Lyncis",
-        "color": 4,
+        "color": 3,
         "stars": [
             {
                 "longitude": 140.52916666666667,
@@ -8606,7 +8605,7 @@ var constellations = {
         "abbr": "Lyr",
         "nom": "Lyra",
         "gen": "Lyrae",
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 279.3829166666667,
@@ -8725,7 +8724,7 @@ var constellations = {
         "nom": "Mensa",
         "gen": "Mensae",
         "explan": "Table",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 92.42958333333333,
@@ -8773,7 +8772,7 @@ var constellations = {
         "abbr": "Mic",
         "nom": "Microscopium",
         "gen": "Microscopii",
-        "color": 5,
+        "color": 4,
         "stars": [
             {
                 "longitude": 315.59,
@@ -8993,7 +8992,7 @@ var constellations = {
         "nom": "Musca",
         "gen": "Muscae",
         "explan": "Fly",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 189.56166666666667,
@@ -9082,7 +9081,7 @@ var constellations = {
         "nom": "Norma",
         "gen": "Normae",
         "explan": "Set Square",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 245.28916666666666,
@@ -9140,7 +9139,7 @@ var constellations = {
         "abbr": "Oct",
         "nom": "Octans",
         "gen": "Octantis",
-        "color": 5,
+        "color": 4,
         "stars": [
             {
                 "longitude": 325.84041666666667,
@@ -9269,7 +9268,7 @@ var constellations = {
         "nom": "Ophiuchus",
         "gen": "Ophiuchi",
         "explan": "Snake Handler",
-        "color": 2,
+        "color": 0,
         "stars": [
             {
                 "longitude": 263.93666666666667,
@@ -9557,7 +9556,7 @@ var constellations = {
         "abbr": "Ori",
         "nom": "Orion",
         "gen": "Orionis",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 78.845,
@@ -9920,7 +9919,7 @@ var constellations = {
         "nom": "Pavo",
         "gen": "Pavonis",
         "explan": "Peacock",
-        "color": 3,
+        "color": 2,
         "stars": [
             {
                 "longitude": 306.7554166666667,
@@ -10058,7 +10057,7 @@ var constellations = {
         "abbr": "Peg",
         "nom": "Pegasus",
         "gen": "Pegasi",
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 326.26125,
@@ -10648,7 +10647,7 @@ var constellations = {
         "abbr": "Phe",
         "nom": "Phoenix",
         "gen": "Phoenicis",
-        "color": 2,
+        "color": 4,
         "stars": [
             {
                 "longitude": 6.786666666666667,
@@ -10817,7 +10816,7 @@ var constellations = {
         "nom": "Pictor",
         "gen": "Pictoris",
         "explan": "Painter",
-        "color": 5,
+        "color": 1,
         "stars": [
             {
                 "longitude": 102.0925,
@@ -10896,7 +10895,7 @@ var constellations = {
         "nom": "Pisces",
         "gen": "Piscium",
         "explan": "Fishes",
-        "color": 5,
+        "color": 0,
         "stars": [
             {
                 "longitude": 23.105833333333333,
@@ -11287,7 +11286,7 @@ var constellations = {
         "nom": "Puppis",
         "gen": "Puppis",
         "explan": "Poopdeck",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 121.05,
@@ -11501,7 +11500,7 @@ var constellations = {
         "nom": "Pyxis",
         "gen": "Pyxidis",
         "explan": "Compass",
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 131.07416666666666,
@@ -11560,7 +11559,7 @@ var constellations = {
         "nom": "Reticulum",
         "gen": "Reticuli",
         "explan": "Crosshairs",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 63.663333333333334,
@@ -11613,6 +11612,16 @@ var constellations = {
                 "bsNo": "1083"
             },
             {
+                "longitude": 60.22416666666667,
+                "latitude": -62.159166666666664,
+                "magnitude": null,
+                "b_v": 1.5,
+                "letter": "gamma",
+                "constell": "Ret",
+                "desigNo": "",
+                "bsNo": "1264"
+            },
+            {
                 "longitude": 65.52041666666666,
                 "latitude": -63.34527777777778,
                 "magnitude": 5.24,
@@ -11639,7 +11648,7 @@ var constellations = {
         "nom": "Sagitta",
         "gen": "Sagittae",
         "explan": "Arrow",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 299.88375,
@@ -11706,7 +11715,7 @@ var constellations = {
         "abbr": "Sgr",
         "nom": "Sagittarius",
         "gen": "Sagittarii",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 276.3333333333333,
@@ -12018,7 +12027,7 @@ var constellations = {
         "abbr": "Sco",
         "nom": "Scorpius",
         "gen": "Scorpii",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 247.62083333333334,
@@ -12246,7 +12255,7 @@ var constellations = {
         "abbr": "Scl",
         "nom": "Sculptor",
         "gen": "Sculptoris",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 14.862083333333333,
@@ -12365,7 +12374,7 @@ var constellations = {
         "nom": "Scutum",
         "gen": "Scuti",
         "explan": "Shield",
-        "color": 5,
+        "color": 3,
         "stars": [
             {
                 "longitude": 279.04,
@@ -12443,7 +12452,7 @@ var constellations = {
         "abbr": "Ser",
         "nom": "Serpens Caput",
         "gen": "Serpentis",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 236.28291666666667,
@@ -12553,24 +12562,24 @@ var constellations = {
                 "constell": "Ser",
                 "desigNo": "3",
                 "bsNo": "5675"
-            },
+            }
         ],
         "box": {
             "min": {
                 "x": -3273977.667513757,
-                "y": -1331115.2305671289
+                "y": -304350.04987869115
             },
             "max": {
-                "x": 1231774.2478220728,
+                "x": -2058191.910693775,
                 "y": 1555542.3051194504
             }
         }
     },
     "SrC": {
-        "abbr": "Ser",
+        "abbr": "SrC",
         "nom": "Serpens Cauda",
         "gen": "Serpentis",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 275.5541666666667,
@@ -12630,16 +12639,16 @@ var constellations = {
                 "constell": "SrC",
                 "desigNo": "60",
                 "bsNo": "6935"
-            },
+            }
         ],
         "box": {
             "min": {
-                "x": -3273977.667513757,
+                "x": -810060.1462354927,
                 "y": -1331115.2305671289
             },
             "max": {
                 "x": 1231774.2478220728,
-                "y": 1555542.3051194504
+                "y": 369321.4949492038
             }
         }
     },
@@ -12647,7 +12656,7 @@ var constellations = {
         "abbr": "Sex",
         "nom": "Sextans",
         "gen": "Sextantis",
-        "color": 1,
+        "color": 2,
         "stars": [
             {
                 "longitude": 152.20833333333334,
@@ -12695,7 +12704,7 @@ var constellations = {
         "abbr": "Tau",
         "nom": "Taurus",
         "gen": "Tauri",
-        "color": 0,
+        "color": 3,
         "stars": [
             {
                 "longitude": 69.23166666666667,
@@ -13117,7 +13126,7 @@ var constellations = {
         "abbr": "Tel",
         "nom": "Telescopium",
         "gen": "Telescopii",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 277.0675,
@@ -13205,7 +13214,7 @@ var constellations = {
         "abbr": "Tri",
         "nom": "Triangulum",
         "gen": "Trianguli",
-        "color": 5,
+        "color": 3,
         "stars": [
             {
                 "longitude": 32.64791666666667,
@@ -13271,7 +13280,7 @@ var constellations = {
         "abbr": "TrA",
         "nom": "Triangulum Australe",
         "gen": "Trianguli Austalis",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 252.63333333333333,
@@ -13349,7 +13358,7 @@ var constellations = {
         "abbr": "Tuc",
         "nom": "Tucana",
         "gen": "Tucanae",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 334.92125,
@@ -13448,7 +13457,7 @@ var constellations = {
         "nom": "Ursa Major",
         "gen": "Ursae Majoris",
         "explan": "Greater Bear, Big Dipper, Seven Stars",
-        "color": 2,
+        "color": 4,
         "stars": [
             {
                 "longitude": 193.69875,
@@ -13756,7 +13765,7 @@ var constellations = {
         "nom": "Ursa Minor",
         "gen": "Ursae Minoris",
         "explan": "Lesser Bear, Little Dipper",
-        "color": 5,
+        "color": 1,
         "stars": [
             {
                 "longitude": 43.403333333333336,
@@ -13882,7 +13891,7 @@ var constellations = {
         "nom": "Vela",
         "gen": "Velorum",
         "explan": "Sails",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 122.51791666666666,
@@ -13980,7 +13989,7 @@ var constellations = {
         "abbr": "Vir",
         "nom": "Virgo",
         "gen": "Virginis",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 201.52916666666667,
@@ -14311,7 +14320,7 @@ var constellations = {
         "nom": "Volans",
         "gen": "Volantis",
         "explan": "Flying Fish",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 126.48041666666667,
@@ -14400,7 +14409,7 @@ var constellations = {
         "nom": "Vulpecula",
         "gen": "Vulpeculae",
         "explan": "Fox Cub",
-        "color": 4,
+        "color": 0,
         "stars": [
             {
                 "longitude": 292.35833333333335,
