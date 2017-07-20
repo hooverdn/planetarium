@@ -64,6 +64,9 @@ var CameraControl = function ( camera, settings ) {
         
             document.addEventListener( 'touchmove', touchmove, false );
 	        document.addEventListener( 'touchend', touchend, false );
+
+		    event.preventDefault();
+		    event.stopPropagation();
             break;
 
         default:

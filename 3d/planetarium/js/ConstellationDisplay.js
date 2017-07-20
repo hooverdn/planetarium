@@ -274,7 +274,7 @@ DisplayItem.prototype = {
         case 4:
             // starts directly above
             return makeBox( this.coords.x,
-                            this.coords.y + this.adj - divHeight,
+                            this.coords.y - this.adj - divHeight,
                             div.clientWidth, divHeight,
                             box );
 
@@ -549,7 +549,7 @@ ConstellationItem.prototype = {
 
         }
 
-        this.div.style.opacity = 0.4;
+        this.div.style.opacity = 0.6;
         
     },
 };
@@ -585,10 +585,12 @@ ConstellationDisplay.prototype = {
 
     constellationDisplayOn: function() {
 
-        return this.displayMode === this.shortNames ||
-            this.displayMode === this.greekOrBright ||
-            this.displayMode === this.greekLettersBright ||
-            this.displayMode === this.greekLetters;
+        return true;
+
+        // return this.displayMode === this.shortNames ||
+        //     this.displayMode === this.greekOrBright ||
+        //     this.displayMode === this.greekLettersBright ||
+        //     this.displayMode === this.greekLetters;
 
     },
     
@@ -740,6 +742,14 @@ ConstellationDisplay.prototype = {
 
             var div = this.constellDivs.get();
             div.innerHTML = constell.nom;
+            if ( this.displayMode === this.shortNames && constell.explan ) {
+
+                div.innerHTML +=
+                    '<br><span class="explan">' +
+                    constell.explan + '</span>';
+
+            }
+            
             div.style.color = colors[ constell.color ];
 
             new ConstellationItem( namePosition, div );
@@ -801,12 +811,14 @@ ConstellationDisplay.prototype = {
         //     break;
 
         case this.shortNames:
-            label = star.magnitude <= 4 ? star.getShortName() : '';
+            label =
+                ( star.magnitude <= 4.1 || star.getCommonName() ) ?
+                star.getShortName() : '';
             //label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
             break;
 
         case this.greekLettersBright:
-            label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
+            label = star.magnitude <= 4.1 ? greekAlpha[star.letter] : '';
             break;
 
         case this.greekLetters:

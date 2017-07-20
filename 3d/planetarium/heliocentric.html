@@ -74,7 +74,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
-      padding: 0px 1px 0px 1px;
+      padding: 1px 1px 1px 1px;
       pointer-events:none;
     }
     div.constellInfo {
@@ -85,9 +85,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
+      text-align: center;
       padding: 8px 8px 8px 8px;
       pointer-events:none;
       font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
+    }
+    span.explan {
+      font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+      padding: 0px 0px 0px 0px;
     }
   </style>
 </head>
@@ -444,6 +449,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </div>
       
       <span class="option" onclick="restoreAllDefaults()">Restore All Defaults</span>
+      <span class="option" onclick="dismissContextMenu()">Dismiss</span>
     </div>
   </div>
 </div>
@@ -607,7 +613,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setNumber('view', 'elevation');
             setNumber('view', 'rotation');
         }
-        cameraControl.disable();
+        //cameraControl.disable();
 
         // add the output of the renderer to the html element
         document.getElementById("WebGL-output").appendChild(renderer.domElement);
@@ -1206,10 +1212,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             switch ( event.touches.length ) {
 
             case 1:
+                prevX = downX;
+                prevY = downY;
                 downX = event.touches[0].pageX;
                 downY = event.touches[0].pageY;
 
-                constellationDisplay.clearDisplay();
+                constellationDisplay.disable();
                 break;
 
             default:
@@ -1226,27 +1234,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             raycaster.setFromCamera(mouse, camera);
             msg.innerHTML = '';
-            var intersections = raycaster.intersectObjects(group.children);
+
             var displayed = {};
-
-            for (var idx = 0; idx < intersections.length; idx++) {
-                if (!displayed[intersections[idx]] &&
-                    intersections[idx].object.star) {
-                    if (msg.innerHTML != '') {
-                        msg.innerHTML += '<br>';
-                    }
-                    msg.innerHTML += intersections[idx].object.star.getDataString();
-                    // for debugging:  + ' ' +  intersections[idx].distance;
-                    displayed[intersections[idx]] = true;
-
-                    // for debugging:
-                // } else {
-                //     if (msg.innerHTML != '') {
-                //         msg.innerHTML += '<br>';
-                //     }
-                //     //msg.innerHTML += "other object " + intersections[idx].distance;
-                }
-            }
 
             intersections = raycaster.intersectObjects(solarSystem.children);
             var unixtime = time.getTime();
@@ -1270,6 +1259,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     // for debugging: + ' ' +  intersections[idx].distance;
                         
                     displayed[intersections[idx]] = true;
+                }
+            }
+
+            var intersections = raycaster.intersectObjects(group.children);
+
+            for (var idx = 0; idx < intersections.length; idx++) {
+                if (!displayed[intersections[idx]] &&
+                    intersections[idx].object.star) {
+                    if (msg.innerHTML != '') {
+                        msg.innerHTML += '<br>';
+                    }
+                    msg.innerHTML += intersections[idx].object.star.getDataString();
+                    // for debugging:  + ' ' +  intersections[idx].distance;
+                    displayed[intersections[idx]] = true;
+
+                    // for debugging:
+                // } else {
+                //     if (msg.innerHTML != '') {
+                //         msg.innerHTML += '<br>';
+                //     }
+                //     //msg.innerHTML += "other object " + intersections[idx].distance;
                 }
             }
 
@@ -1346,7 +1356,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         }
                                                         
-        var contextMenu = initContextMenu(cameraControl);
+        contextMenu = initContextMenu(cameraControl);
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));

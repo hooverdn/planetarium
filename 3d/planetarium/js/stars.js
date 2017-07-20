@@ -52,7 +52,8 @@ var Star = function(values) {
         if (this.magnitude) {
             this.brightness = Math.pow(10, -(this.magnitude + 1.44)/2.5);
         } else {
-            console.log('star without magnitude');
+            console.log('star without magnitude: ' +
+                        this.letter + ' ' + this.constell );
         }
     }
 }

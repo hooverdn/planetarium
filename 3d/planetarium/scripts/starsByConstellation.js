@@ -4723,6 +4723,16 @@ var starsByConstellation = {
             "bsNo": "1355"
         },
         {
+            "longitude": 60.22416666666667,
+            "latitude": -62.159166666666664,
+            "magnitude": 4.5,
+            "b_v": 1.5,
+            "letter": "gamma",
+            "constell": "Ret",
+            "desigNo": "",
+            "bsNo": "1264"
+        },
+        {
             "longitude": 59.75666666666667,
             "latitude": -61.35111111111111,
             "magnitude": 4.56,
@@ -4741,16 +4751,6 @@ var starsByConstellation = {
             "constell": "Ret",
             "desigNo": "",
             "bsNo": "1083"
-        },
-        {
-            "longitude": 60.22416666666667,
-            "latitude": -62.159166666666664,
-            "magnitude": null,
-            "b_v": 1.5,
-            "letter": "gamma",
-            "constell": "Ret",
-            "desigNo": "",
-            "bsNo": "1264"
         },
         {
             "longitude": 65.52041666666666,

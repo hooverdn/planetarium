@@ -178,5 +178,16 @@ var initContextMenu = function(otherControl) {
     
     init();
 
-    return { menuOn: menuOn };
+    return {
+        menuOn: menuOn,
+        menuOff: toggleMenuOff
+    };
+};
+
+var contextMenu;
+
+function dismissContextMenu() {
+
+    contextMenu.menuOff();
+
 };
