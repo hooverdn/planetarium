@@ -58,14 +58,38 @@ ElemStore.prototype = {
 };
 
 
-var DisplayItem = function ( star, coords, adj, zoom ) {
+var DisplayItem = function ( star, coords, adj, div, windowBox ) {
 
     this.star = star;
     this.coords = coords;
+    this.adj = adj;
 
+    this.littleBox = new THREE.Box2();
+    this.littleBox.setFromCenterAndSize(
+        this.coords,
+        new THREE.Vector2( 2 * this.adj, 2 * this.adj )
+    );
+                
+    if ( div ) {
+
+        this.div = div;
+        this.width = div.clientWidth;
+        this.height = div.clientHeight -
+            ( ( stringAscends( this.div.innerHTML ) ? 0 : 5 ) +
+              ( stringDescends( this.div.innerHTML ) ? 0 : 3 ) );
+
+        this.initBox = new THREE.Box2();
+        this.initBox.setFromCenterAndSize(
+            this.coords,
+            new THREE.Vector2( 2 * ( this.width + this.adj ),
+                               2 * ( this.height + this.adj ) )
+        );
+        this.initBox.intersect( windowBox );
+
+    }
+    
     this.items.push( this );
 
-    this.adj = adj;
 
 };
 
@@ -88,7 +112,55 @@ DisplayItem.prototype = {
     clientWidth: function () { return this.div ? this.div.clientWidth : 0; },
 
     clientHeight: function () { return this.div ? this.div.clientHeight : 0; },
-    
+
+    divideBox: function (ourBox, theirBox, boxList ) {
+
+        var boxList = boxList || [];
+        var newBox;
+
+        if ( !ourBox.intersectsBox( theirBox ) ) {
+
+            boxList.push( ourBox );
+            return boxList;
+
+        }
+             
+        
+        if ( theirBox.min.x - ourBox.min.x >= this.width ) {
+
+            newBox = ourBox.clone();
+            newBox.max.x = theirBox.min.x;
+            boxList.push( newBox );
+
+        }
+
+        if ( ourBox.max.x - theirBox.max.x >= this.width ) {
+
+            newBox = ourBox.clone();
+            newBox.min.x = theirBox.max.x;
+            boxList.push( newBox );
+
+        }
+
+        if ( theirBox.min.y - ourBox.min.y >= this.height ) {
+
+            newBox = ourBox.clone();
+            newBox.max.y = theirBox.min.y;
+            boxList.push( newBox );
+
+        }
+
+        if ( ourBox.max.y - theirBox.max.y >= this.height ) {
+
+            newBox = ourBox.clone();
+            newBox.min.y = theirBox.max.y;
+            boxList.push( newBox );
+
+        }
+
+        return boxList;
+    },
+
     // elems are neighbors if their labels could possible touch each
     // other or come close to respective stars
     isNeighbor: function ( otherItem ) {
@@ -97,133 +169,138 @@ DisplayItem.prototype = {
 
         if ( !this.div && !otherItem.div ) return false;
         
-        var xDist = Math.abs( this.coords.x - otherItem.coords.x );
-        var yDist = Math.abs( this.coords.y - otherItem.coords.y );
+        var bbox = otherItem.boundingBox();
+        
+        return bbox && this.initBox.intersectsBox( bbox );
 
-        return xDist < ( this.adj + this.clientWidth() +
-                         otherItem.adj + otherItem.clientWidth() ) &&
-            yDist < ( this.adj + this.clientHeight() +
-                      otherItem.adj + otherItem.clientHeight() );
+    },
 
+    checkNeighbor: function ( item, boxList ) {
+
+        var itemBBox = item.boundingBox();
+        var newBoxList = [];
+
+        for ( var idx = 0; idx < boxList.length; idx++ ) {
+
+            this.divideBox( boxList[ idx ], itemBBox, newBoxList );
+            
+        }
+        
+        return newBoxList;
     },
     
-    findNeighbors: function () {
-
-        var hasDiv = !!this.div;
-        
-        if ( hasDiv ) {
-            
-            this.neighbors = [];
-
-        }
-
-        var item;
-        for ( var idx = 0; idx < this.items.length; idx++ ) {
-
-            item = this.items[ idx ];
-            if ( this.isNeighbor( item ) ) {
-
-                // if you don't have a div, it doesn't matter who
-                // your neighbors are, only that you should be
-                // counted as a neighbor of any that have a div.
-                
-                if ( hasDiv ) {
-
-                    this.neighbors.push( item );
-
-                }
-
-                if ( item.div ) {
-
-                    item.neighbors.push( this );
-
-                }
-            }
-        }
-    },
-
     checkNeighbors: function ( box, withUnlabeled ) {
 
-        var pt = new THREE.Vector2();
-        var distance = 20; // "far enough", and a value for "no neighbors"
-        var item;
+        // start by dividing the given box using a box around our center
+        var boxList = this.divideBox( box, this.littleBox, [] );
         
-        for ( var idx = 0; idx < this.neighbors.length; idx++ ) {
+        // just go through everything - we will figure out which are
+        // real neighbors as we go
+        var item;
+        var items = DisplayItem.prototype.items;
+        
+        for ( var idx = 0; idx < items.length && boxList.length > 0; idx++ ) {
 
-            item = this.neighbors[ idx ];
+            item = items[ idx ];
+            if ( this.isNeighbor( item ) && ( withUnlabeled || item.div ) ) {
 
-            // how far from neighbor star, beyond the minimum
-            if ( withUnlabeled || item.div ) {
-                
-                distance = Math.min( distance, box.distanceToPoint( item.coords ) - item.adj );
+                boxList = this.checkNeighbor( item, boxList );
 
-            }
-            
-            if ( distance > 0 && item.box ) {
-
-                if ( box.intersectsBox( item.box ) ) {
-
-                    return -1;
-
-                } else {
-
-                    distance = Math.min( distance,
-                                         box.distanceToPoint( item.box.min ) );
-                    distance = Math.min( distance,
-                                         box.distanceToPoint( item.box.max ) );
-
-                    pt.x = item.box.max.x;
-                    pt.y = item.box.min.y;
-                    distance = Math.min( distance,
-                                         box.distanceToPoint( pt ) );
-
-                    pt.x = item.box.min.x;
-                    pt.y = item.box.max.y;
-                    distance = Math.min( distance,
-                                         box.distanceToPoint( pt ) );
-
-                }
             }
         }
 
-        return distance;
+        return boxList;
 
     },
 
     adjustAndDisplayLabel: function( withUnlabeled ) {
 
         if ( !this.div ) return;
+
+        var boxList = this.checkNeighbors( this.initBox, withUnlabeled );
         
-        var box;
-        var boxIdx = -1;
-        var dist = -20;
-        var ascentAdj = stringAscends( this.div.innerHTML ) ? 0 : 5;
-        var descentAdj = stringDescends( this.div.innerHTML ) ? 0 : 3;
+        if ( boxList.length > 0 ) {
 
-        // find position most distant from neighbors
-        for ( var idx = 0; idx < 10; idx++ ) {
+            var tmpDist;
+            var box;
+            var dist = 10000; //
 
-            box = this.makeLabelBox( idx, box, ascentAdj, descentAdj );
+            // choose the box that is best in some sense
+            // on this try, that means closest to star or planet's coordinates.
 
-            var newDist = this.checkNeighbors( box, withUnlabeled );
+            for ( var idx = 0; idx < boxList.length; idx++ ) {
 
-            if (newDist > dist ) {
+                tmpDist = boxList[ idx ].distanceToPoint( this.coords );
 
-                dist = newDist;
-                boxIdx = idx;
+                // the requiring a 0.1 improvement stabilizes label positions
+                if ( tmpDist + 0.1 < dist ) {
+
+                    dist = tmpDist;
+                    box = boxList[ idx ];
+
+                }
+            }
+
+            // make a box around where the label should go
+            var clamped = box.clampPoint( this.coords );
+
+            if ( clamped.x === box.min.x || clamped.x === box.max.x ) {
+
+                // x on one side - if right, adjust
+                if ( clamped.x === box.max.x ) {
+
+                    clamped.x -= this.width;
+
+                }
+
+                // try to center the y
+                clamped.y -= this.height / 2;
+                clamped.y = Math.min( clamped.y, box.max.y - this.height );
+                clamped.y = Math.max( clamped.y, box.min.y );
+
+            } else if ( clamped.y === box.min.y || clamped.y === box.max.y ) {
+
+                // y on top or bottom - if bottom, adjust
+                if ( clamped.y === box.max.y ) {
+
+                    clamped.y -= this.height;
+
+                }
+
+                // fit x
+                clamped.x = Math.min( clamped.x, box.max.x - this.width );
+                clamped.x = Math.max( clamped.x, box.min.x );
+
+            } else {
+
+                // coords point in the box - do both adjustments
+                clamped.x = Math.min( clamped.x, box.max.x - this.width );
+                clamped.x = Math.max( clamped.x, box.min.x );
+                
+                clamped.y -= this.height / 2;
+                clamped.y = Math.min( clamped.y, box.max.y - this.height );
+                clamped.y = Math.max( clamped.y, box.min.y );
 
             }
-        }
+            
+            clamped.y -= ( stringAscends( this.div.innerHTML ) ? 0 : 5 );
 
-        if ( dist > 0 ) {
-
-            this.box = this.makeLabelBox( boxIdx, box, ascentAdj, descentAdj );
-            this.div.style.left = box.min.x + 'px';
-            this.div.style.top = box.min.y + 'px';
+            this.div.style.left = clamped.x + 'px';
+            this.div.style.top = clamped.y + 'px';
             this.div.style.opacity = 0.6;
+
+            this.bbox = new THREE.Box2(
+                clamped,
+                new THREE.Vector2( clamped.x + this.width,
+                                   clamped.y + this.height )
+            );
+
+            this.bbox.union( this.littleBox );
+
             return true;
             
         } else {
+
             // debug
             console.log( 'Label doesn\'t fit: ' + this.div.innerHTML +
                          '(' + this.coords.x + ', ' + this.coords.y + ')' );
@@ -232,96 +309,16 @@ DisplayItem.prototype = {
             //this.div.style.top = box.min.y + 'px';
             //this.div.style.opacity = 0.6;
             return false;
+
         }
     },
 
-    makeLabelBox: function ( positionId, box, ascentAdj, descentAdj ) {
-
-        var div = this.div;
-        var htAdj = ascentAdj + descentAdj;
-        var divHeight = div.clientHeight - htAdj;
-        
-        switch ( positionId ) {
-
-        case 0:
-            // to immediate right
-            return makeBox( this.coords.x + this.adj,
-                            this.coords.y - div.clientHeight/2 + ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 1:
-            // to right and below
-            return makeBox( this.coords.x + this.adj / sqrt2,
-                            this.coords.y - ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 2:
-            // to right and above
-            return makeBox( this.coords.x + this.adj / sqrt2,
-                            this.coords.y - divHeight - this.adj / sqrt2 ,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 3:
-            // starts directly below
-            return makeBox( this.coords.x,
-                            this.coords.y + this.adj - ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 4:
-            // starts directly above
-            return makeBox( this.coords.x,
-                            this.coords.y - this.adj - divHeight,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 5:
-            // centered below
-            return makeBox( this.coords.x - div.clientWidth / 2,
-                            this.coords.y + this.adj - ascentAdj,
-                            div.clientWidth, div.clientHeight,
-                            box );
-
-        case 6:
-            // centered above
-            return makeBox( this.coords.x - div.clientWidth / 2,
-                            this.coords.y - this.adj - divHeight,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 7:
-            // to left
-            return makeBox( this.coords.x - this.adj - div.clientWidth,
-                            this.coords.y - div.clientHeight / 2 + ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 8:
-            // to left below
-            return makeBox( this.coords.x - div.clientWidth,
-                            this.coords.y + this.adj / sqrt2 - ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        case 9:
-            // to left above
-            return makeBox( this.coords.x - div.clientWidth,
-                            this.coords.y - div.clientHeight - this.adj / sqrt2 + ascentAdj,
-                            div.clientWidth, divHeight,
-                            box );
-
-        }
-        
-    },
 
     boundingBox: function () {
 
         if ( this.bbox ) return this.bbox;
 
-        if ( !this.box ) return null;
+        if ( !this.box ) return this.littleBox;
         
         
         var min = new THREE.Vector2( this.coords.x - this.adj,
@@ -339,17 +336,21 @@ DisplayItem.prototype = {
     
 };
 
-var ConstellationItem = function( defaultPosition, div ) {
+var ConstellationItem = function( defaultPosition, div, windowBox ) {
 
     this.coords = defaultPosition;
     this.div = div;
+    this.width = this.div.clientWidth;
+    this.height = this.div.clientHeight;
 
     this.initBox = new THREE.Box2();
     this.initBox.setFromCenterAndSize(
         defaultPosition,
         new THREE.Vector2( 3 * div.clientWidth, 5 * div.clientHeight )
     );
-    
+
+    this.initBox.intersect( windowBox );
+
     this.items.push( this );
 
 };
@@ -373,7 +374,7 @@ ConstellationItem.prototype = {
 
         var bbox = item.boundingBox();
         
-        return bbox && this.initBox.intersectsBox( bbox );
+        return item.div && bbox && this.initBox.intersectsBox( bbox );
 
     },
 
@@ -494,21 +495,12 @@ ConstellationItem.prototype = {
 
     adjustAndDisplayLabel: function () {
 
-        if ( this.div.innerHTML === 'Scutum' ) {
-            console.log('Scutum');
-        }
-        if ( this.div.innerHTML === 'Serpens Cauda' ) {
-            console.log('Serpens C');
-        }
-
-        
         var boxList = this.checkNeighbors( this.initBox );
         
         if ( boxList.length > 0 ) {
 
-            var tmpCenter;
             var tmpDist;
-            var center;
+            var box;
             var dist = 10000; //
 
             // choose the box that is best in some sense
@@ -516,27 +508,69 @@ ConstellationItem.prototype = {
 
             for ( var idx = 0; idx < boxList.length; idx++ ) {
 
-                tmpCenter = boxList[ idx ].getCenter();
-                tmpDist = tmpCenter.distanceTo( this.coords );
+                tmpDist = boxList[ idx ].distanceToPoint( this.coords );
 
-                if ( tmpDist < dist ) {
+                // the requiring a 0.1 improvement stabilizes label positions
+                if ( tmpDist + 0.1 < dist ) {
 
                     dist = tmpDist;
-                    center = tmpCenter;
+                    box = boxList[ idx ];
                     
                 }
             }
 
-            
-            // center the div on the "best center" that we have found
-            this.div.style.left = (center.x - this.div.clientWidth / 2) + 'px';
-            this.div.style.top = (center.y - this.div.clientHeight / 2) + 'px';
-            this.bbox = new THREE.Box2();
-            this.bbox.setFromCenterAndSize(
-                center,
-                new THREE.Vector2( this.div.clientWidth, this.div.clientHeight )
-            );
 
+            // make a box around where the label should go
+            var clamped = box.clampPoint( this.coords );
+
+            if ( clamped.x === box.min.x || clamped.x === box.max.x ) {
+
+                // x on one side - if right, adjust
+                if ( clamped.x === box.max.x ) {
+
+                    clamped.x -= this.width;
+
+                }
+
+                // try to center the y
+                clamped.y -= this.height / 2;
+                clamped.y = Math.min( clamped.y, box.max.y - this.height );
+                clamped.y = Math.max( clamped.y, box.min.y );
+
+            } else if ( clamped.y === box.min.y || clamped.y === box.max.y ) {
+
+                // y on top or bottom - if bottom, adjust
+                if ( clamped.y === box.max.y ) {
+
+                    clamped.y -= this.height;
+
+                }
+
+                // fit x
+                clamped.x = Math.min( clamped.x, box.max.x - this.width );
+                clamped.x = Math.max( clamped.x, box.min.x );
+
+            } else {
+
+                // coords point in the box - do both adjustments
+                clamped.x = Math.min( clamped.x, box.max.x - this.width );
+                clamped.x = Math.max( clamped.x, box.min.x );
+                
+                clamped.y -= this.height / 2;
+                clamped.y = Math.min( clamped.y, box.max.y - this.height );
+                clamped.y = Math.max( clamped.y, box.min.y );
+
+            }
+            
+            this.div.style.left = clamped.x + 'px';
+            this.div.style.top = clamped.y + 'px';
+
+            this.bbox = new THREE.Box2(
+                clamped,
+                new THREE.Vector2( clamped.x + this.width,
+                                   clamped.y + this.height )
+            );
+            
         } else {
 
             this.div.style.left = ( this.coords.x - this.div.clientWidth / 2 ) + 'px';
@@ -559,6 +593,12 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
 
     this.camera = camera;
     this.renderer = renderer;
+    this.windowBox = new THREE.Box2(
+        new THREE.Vector2( 0, 0 ),
+        new THREE.Vector2( renderer.context.canvas.width,
+                           renderer.context.canvas.height )
+    );
+
     this.starDistance = starDistance;
     this.displayMode = 0;
     this.enabled = true;
@@ -675,6 +715,9 @@ ConstellationDisplay.prototype = {
         this.updateFrustum();
 
         // planets
+        
+        this.tryAddPlanetInfo( sun, null );
+        this.tryAddPlanetInfo( moon, null );
         this.tryAddPlanetInfo( mercury, 'lime' );
         this.tryAddPlanetInfo( venus, 'lime' );
         this.tryAddPlanetInfo( mars, 'lime' );
@@ -687,13 +730,10 @@ ConstellationDisplay.prototype = {
         for ( var cstl in constellations ) {
 
             if ( constellations.hasOwnProperty( cstl ) ) {
-                //var cstl = 'SrC';
+
+                //var cstl = 'Cnc';
                 var constell = constellations[ cstl ];
                 this.checkConstellationDisplay( constell );
-
-                //         var cstl = 'Sct';
-                // var constell = constellations[ cstl ];
-                // this.checkConstellationDisplay( constell );
 
             }
         }
@@ -752,7 +792,7 @@ ConstellationDisplay.prototype = {
             
             div.style.color = colors[ constell.color ];
 
-            new ConstellationItem( namePosition, div );
+            new ConstellationItem( namePosition, div, this.windowBox );
 
         }
     },
@@ -799,7 +839,6 @@ ConstellationDisplay.prototype = {
         // I don't know why 800, but it works well.
         var adj = 3 + ( star.mesh.geometry.parameters.radius / this.starDistance ) *
             this.camera.zoom * 800;
-        var displayItem = new DisplayItem( star, coords, adj );
         
         //var label = star.getShortName();
         var label;
@@ -843,18 +882,19 @@ ConstellationDisplay.prototype = {
 
         if ( label ) {
 
-            displayItem.div = this.starDivs.get();
+            var div = this.starDivs.get();
 
-            //div.innerHTML = star.getShortName();
-            displayItem.div.innerHTML = label;
-            displayItem.div.style.color = color;
-            displayItem.findNeighbors();
+            div.innerHTML = label;
+            div.style.color = color;
+
+            var displayItem = new DisplayItem( star, coords, adj, div,
+                                               this.windowBox );
 
             return displayItem;
 
         } else {
 
-            displayItem.findNeighbors();
+            var displayItem = new DisplayItem( star, coords, adj );
             return null;
 
         }
@@ -887,16 +927,25 @@ ConstellationDisplay.prototype = {
         if ( adj < .5 ) {
             return;
         }
-        
-        var displayItem = new DisplayItem( planet, coords, adj );
-        
-        var label = planet.getName();
-        displayItem.div = this.starDivs.get();
 
-        displayItem.div.innerHTML = label;
-        displayItem.div.style.color = color;
+        // a bit of a hack - no color = no display of name
+        if ( color ) {
+
+            var label = planet.getName();
+            var div = this.starDivs.get();
+
+            div.innerHTML = label;
+            div.style.color = color;
             
-        displayItem.findNeighbors();
+            var displayItem = new DisplayItem( planet, coords, adj, div,
+                                               this.windowBox );
+
+        } else {
+
+            // Sun, Moon - no display
+            var displayItem = new DisplayItem( planet, coords, adj );
+
+        }
  
     },
     
