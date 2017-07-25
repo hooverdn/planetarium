@@ -96,11 +96,12 @@ DisplayItem.prototype = {
     clearDisplay: function () {
 
         if ( this.div ) {
-            
+
             this.div.opacity = 0;
             this.div.innerHTML = null;
             delete this.div.style.top;
             delete this.div.style.left;;
+            this.div = null;
 
         }
         
@@ -289,7 +290,7 @@ DisplayItem.prototype = {
 
             this.div.style.left = clamped.x + 'px';
             this.div.style.top = clamped.y + 'px';
-            this.div.style.opacity = 0.4;
+            this.div.style.opacity = 0.5;
 
             this.bbox = new THREE.Box2(
                 clamped,
@@ -306,10 +307,8 @@ DisplayItem.prototype = {
             // debug
             console.log( 'Label doesn\'t fit: ' + this.div.innerHTML +
                          '(' + this.coords.x + ', ' + this.coords.y + ')' );
-            //this.box = this.makeLabelBox( 0, box );
-            //this.div.style.left = box.min.x + 'px';
-            //this.div.style.top = box.min.y + 'px';
-            //this.div.style.opacity = 0.6;
+            if ( !withUnlabeled ) this.clearDisplay();
+
             return false;
 
         }
@@ -370,6 +369,7 @@ ConstellationItem.prototype = {
         delete this.coords;
         delete this.bbox;
         delete this.initBox;
+        this.div = null;
 
     },
 
@@ -676,6 +676,7 @@ ConstellationDisplay.prototype = {
         for ( var idx = 0; idx < items.length; idx++ ) {
 
             items[ idx ].clearDisplay();
+            items[ idx ] = null;
 
         }
         DisplayItem.prototype.items = [];
@@ -689,6 +690,7 @@ ConstellationDisplay.prototype = {
         for ( var idx = 0; idx < items.length; idx++ ) {
 
             items[ idx ].clearDisplay();
+            items[ idx ] = null;
 
         }
         ConstellationItem.prototype.items = [];
@@ -758,6 +760,7 @@ ConstellationDisplay.prototype = {
         if ( !this.frustum.intersectsBox( constell.box ) ) return;
         
         var starCount = 0;
+        var labeledStarCount = 0;
         var namePosition = new THREE.Vector2( 0, 0 );
         for ( var idx = 0; idx < constell.stars.length; idx++ ) {
 
@@ -771,12 +774,14 @@ ConstellationDisplay.prototype = {
 
                     starCount++;
                     namePosition.add( nextStar.coords );
+
+                    if ( nextStar.div ) labeledStarCount++;
                     
                 }
             }
         }
 
-        if ( starCount > 0 && this.constellationDisplayOn() ) {
+        if ( labeledStarCount > 0 && this.constellationDisplayOn() ) {
             
             // Center constellation name on the
             // barycenter of its stars on screen.
@@ -812,7 +817,7 @@ ConstellationDisplay.prototype = {
 
         var vector = getProjectedCoordinates( star.mesh, this.camera );
         var coords = projectedCoordinatesToScreen( vector, this.renderer );
-        if ( !coords ) return false;
+        if ( !coords ) return null;
 
         this.raycaster.setFromCamera( vector, this.camera );
         
@@ -900,15 +905,14 @@ ConstellationDisplay.prototype = {
 
             var displayItem = new DisplayItem( star, coords, adj, div,
                                                this.windowBox );
-
-            return displayItem;
-
         } else {
 
             var displayItem = new DisplayItem( star, coords, adj );
-            return null;
 
         }
+
+        return displayItem;
+
     },
 
     tryAddPlanetInfo: function ( planet, color ) {
