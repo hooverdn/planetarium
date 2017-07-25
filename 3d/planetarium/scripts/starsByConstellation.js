@@ -5850,16 +5850,6 @@ var starsByConstellation = {
             "bsNo": "2891"
         },
         {
-            "longitude": 113.92875,
-            "latitude": 31.848888888888887,
-            "magnitude": 1.58,
-            "b_v": 0.03,
-            "letter": "alpha",
-            "constell": "Gem",
-            "desigNo": "66",
-            "bsNo": "2890"
-        },
-        {
             "longitude": 99.68041666666667,
             "latitude": 16.38277777777778,
             "magnitude": 1.93,
@@ -8763,16 +8753,6 @@ var starsByConstellation = {
     ],
     "Cen": [
         {
-            "longitude": 220.20125,
-            "latitude": -60.907222222222224,
-            "magnitude": -0.01,
-            "b_v": 0.71,
-            "letter": "alpha",
-            "constell": "Cen",
-            "desigNo": "",
-            "bsNo": "5459"
-        },
-        {
             "longitude": 211.26833333333335,
             "latitude": -60.45666666666667,
             "magnitude": 0.61,
@@ -8785,8 +8765,8 @@ var starsByConstellation = {
         {
             "longitude": 220.19958333333332,
             "latitude": -60.906388888888884,
-            "magnitude": 1.35,
-            "b_v": 0.9,
+            "magnitude": -0.28289897828286925,
+            "b_v": 0.7522273676712311,
             "letter": "alpha",
             "constell": "Cen",
             "desigNo": "",
@@ -9469,16 +9449,6 @@ var starsByConstellation = {
             "constell": "Vir",
             "desigNo": "29",
             "bsNo": "4825"
-        },
-        {
-            "longitude": 190.63708333333332,
-            "latitude": -1.544722222222222,
-            "magnitude": 2.74,
-            "b_v": 0.37,
-            "letter": "gamma",
-            "constell": "Vir",
-            "desigNo": "29",
-            "bsNo": "4826"
         },
         {
             "longitude": 195.76208333333332,
@@ -11473,8 +11443,8 @@ var starsByConstellation = {
         {
             "longitude": 241.61416666666668,
             "latitude": -19.851944444444445,
-            "magnitude": 2.56,
-            "b_v": -0.07,
+            "magnitude": 2.4409584688195083,
+            "b_v": -0.06480777633977997,
             "letter": "beta",
             "constell": "Sco",
             "desigNo": "8",
@@ -11609,16 +11579,6 @@ var starsByConstellation = {
             "constell": "Sco",
             "desigNo": "10",
             "bsNo": "5997"
-        },
-        {
-            "longitude": 241.61541666666668,
-            "latitude": -19.848333333333333,
-            "magnitude": 4.9,
-            "b_v": -0.02,
-            "letter": "beta",
-            "constell": "Sco",
-            "desigNo": "8",
-            "bsNo": "5985"
         }
     ],
     "Nor": [

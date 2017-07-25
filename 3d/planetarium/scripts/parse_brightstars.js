@@ -126,6 +126,9 @@ lr.on('error', function (err) {
 });
 
 lr.on('line', function (line) {
+
+    if ( line.startsWith( '//' ) ) return; // commented out
+    
     var star = parseLine(line);
     var stardatum = processStarData(star);
     
@@ -146,33 +149,28 @@ lr.on('end', function () {
 	// All lines are read, file is closed now.
     
     var fs = require('fs');
-    // brightstar_2017.json
-    fs.writeFile(process.argv[3], JSON.stringify(stars), function (err) {
+
+    // starsByConstellation.js
+    fs.open( process.argv[ 3 ], 'w', function ( err, fd ) {
 
         if (err) { console.log(err); return; }
-        console.log('Done writing ' + process.argv[3] + '.');
 
-        fs.open( process.argv[4], 'w', function ( err, fd ) {
+        fs.write( fd, 'var starsByConstellation = ', function ( err ) {
 
             if (err) { console.log(err); return; }
-
-            fs.write( fd, 'var starsByConstellation = ', function ( err ) {
-
-                if (err) { console.log(err); return; }
                 
-                fs.write( fd, JSON.stringify( starsByConstellation, undefined, 4 ), function (err) {
+            fs.write( fd, JSON.stringify( starsByConstellation, undefined, 4 ), function (err) {
+                if (err) console.log(err);
+
+                fs.write( fd, ';\n\nmodule.exports = starsByConstellation;', function (err) {
+
                     if (err) console.log(err);
 
-                    fs.write( fd, ';\n\nmodule.exports = starsByConstellation;', function (err) {
+                    fs.close( fd, function ( err ) {
 
                         if (err) console.log(err);
+                        console.log('Done writing ' + process.argv[ 3 ] + '.');
 
-                        fs.close( fd, function ( err ) {
-
-                            if (err) console.log(err);
-                            console.log('Done writing ' + process.argv[4] + '.');
-
-                        });
                     });
                 });
             });
@@ -181,9 +179,53 @@ lr.on('end', function () {
 });
 
 
+/**
+ *  Merge the new star datum into the old, summing brightness and
+ *  making a weighted average of the B-V's.
+ */
+function mergeStarTo( newDatum, oldDatum ) {
+    console.log('');
+    console.log( oldDatum.constell + ' ' + oldDatum.letter );
+    console.log( 'oldDatum mag ' + oldDatum.magnitude + ', b_v ' + oldDatum.b_v );
+    console.log( 'newDatum mag ' + newDatum.magnitude + ', b_v ' + newDatum.b_v );
+
+    var oldBrightness = Math.pow(10, -(oldDatum.magnitude + 1.44)/2.5);
+    var newBrightness = Math.pow(10, -(newDatum.magnitude + 1.44)/2.5);
+    var combinedBrightness = oldBrightness + newBrightness;
+
+    oldDatum.magnitude = - Math.log10( combinedBrightness ) * 2.5 - 1.44;
+
+    oldDatum.b_v =
+        ( oldBrightness * oldDatum.b_v + newBrightness * newDatum.b_v ) /
+        combinedBrightness;
+
+    console.log( 'combined mag ' + oldDatum.magnitude + ', b_v ' + oldDatum.b_v );
+}
+    
+
+
 function insert( stardatum, starList ) {
 
-    for ( var idx = 0; idx < starList.length; idx++ ){
+    // First, is there already a star in the list with the same letter
+    // and so close that we won't be able to separate them visually?
+    // If so, merge it with that - no need to insert.
+    
+    var merged = false;
+    var idx;
+    var stardatum1;
+    for ( idx = 0; idx < starList.length; idx++ ) {
+
+        stardatum1 = starList[ idx ];
+        if ( stardatum.letter && stardatum.letter == stardatum1.letter &&
+             stardatum.latitude - stardatum1.latitude < 0.01 &&
+             stardatum.longitude - stardatum1.longitude < 0.01 ) {
+
+            mergeStarTo( stardatum, stardatum1 );
+            return;
+        }
+    }   
+    
+    for ( idx = 0; idx < starList.length; idx++ ){
 
         if ( stardatum.magnitude < starList[ idx ].magnitude ) {
 

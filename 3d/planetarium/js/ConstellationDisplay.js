@@ -45,12 +45,6 @@ ElemStore.prototype = {
 
     clearDisplay: function () {
 
-        for ( var idx = 0; idx < this.elemCt; idx++ ) {
-
-            this.elems[ idx ].style.opacity = 0;
-
-        }
-
         this.elemCt = 0;
 
     },
@@ -81,8 +75,8 @@ var DisplayItem = function ( star, coords, adj, div, windowBox ) {
         this.initBox = new THREE.Box2();
         this.initBox.setFromCenterAndSize(
             this.coords,
-            new THREE.Vector2( 2 * ( this.width + this.adj ),
-                               2 * ( this.height + this.adj ) )
+            new THREE.Vector2( 2.3 * ( this.width + this.adj ),
+                               2.3 * ( this.height + this.adj ) )
         );
         this.initBox.intersect( windowBox );
 
@@ -100,6 +94,15 @@ DisplayItem.prototype = {
     items: [],
 
     clearDisplay: function () {
+
+        if ( this.div ) {
+            
+            this.div.opacity = 0;
+            this.div.innerHTML = null;
+            delete this.div.style.top;
+            delete this.div.style.left;;
+
+        }
         
         delete this.neighbors;
         delete this.adj;
@@ -125,7 +128,6 @@ DisplayItem.prototype = {
 
         }
              
-        
         if ( theirBox.min.x - ourBox.min.x >= this.width ) {
 
             newBox = ourBox.clone();
@@ -223,7 +225,7 @@ DisplayItem.prototype = {
 
             var tmpDist;
             var box;
-            var dist = 10000; //
+            var dist = 10000;
 
             // choose the box that is best in some sense
             // on this try, that means closest to star or planet's coordinates.
@@ -287,7 +289,7 @@ DisplayItem.prototype = {
 
             this.div.style.left = clamped.x + 'px';
             this.div.style.top = clamped.y + 'px';
-            this.div.style.opacity = 0.6;
+            this.div.style.opacity = 0.4;
 
             this.bbox = new THREE.Box2(
                 clamped,
@@ -346,7 +348,7 @@ var ConstellationItem = function( defaultPosition, div, windowBox ) {
     this.initBox = new THREE.Box2();
     this.initBox.setFromCenterAndSize(
         defaultPosition,
-        new THREE.Vector2( 3 * div.clientWidth, 5 * div.clientHeight )
+        new THREE.Vector2( 3.3 * div.clientWidth, 5.3 * div.clientHeight )
     );
 
     this.initBox.intersect( windowBox );
@@ -362,6 +364,9 @@ ConstellationItem.prototype = {
     clearDisplay: function () {
         
         this.div.style.opacity = 0;
+        this.div.innerHTML = null;
+        delete this.div.style.top;
+        delete this.div.style.left;
         delete this.coords;
         delete this.bbox;
         delete this.initBox;
@@ -501,7 +506,7 @@ ConstellationItem.prototype = {
 
             var tmpDist;
             var box;
-            var dist = 10000; //
+            var dist = 10000;
 
             // choose the box that is best in some sense
             // on this try, that means closest to the original center.
@@ -583,7 +588,7 @@ ConstellationItem.prototype = {
 
         }
 
-        this.div.style.opacity = 0.6;
+        this.div.style.opacity = 0.3;
         
     },
 };
@@ -616,12 +621,12 @@ ConstellationDisplay.prototype = {
 
     noDisplay: 0,
     shortNames: 1,
-    greekOrBright: 2,
-    all: 3,
+    all: 2,
+    greekOrBright: 3,
     bsNos: 4,
     greekLettersBright: 5,
     greekLetters: 6,
-    displayModeMax: 4,
+    displayModeMax: 3,
 
     constellationDisplayOn: function() {
 
@@ -731,7 +736,7 @@ ConstellationDisplay.prototype = {
 
             if ( constellations.hasOwnProperty( cstl ) ) {
 
-                //var cstl = 'Cnc';
+                //var cstl = 'Vir';
                 var constell = constellations[ cstl ];
                 this.checkConstellationDisplay( constell );
 
@@ -781,14 +786,14 @@ ConstellationDisplay.prototype = {
             namePosition.divideScalar( starCount );
 
             var div = this.constellDivs.get();
-            div.innerHTML = constell.nom;
-            if ( this.displayMode === this.shortNames && constell.explan ) {
+            div.innerHTML = constell.nom.replace( ' ', '<br>' );
+            // if ( this.displayMode === this.shortNames && constell.explan ) {
 
-                div.innerHTML +=
-                    '<br><span class="explan">' +
-                    constell.explan + '</span>';
+            //     div.innerHTML +=
+            //         '<br><span class="explan">' +
+            //         constell.explan + '</span>';
 
-            }
+            // }
             
             div.style.color = colors[ constell.color ];
 
@@ -817,7 +822,13 @@ ConstellationDisplay.prototype = {
               saturn.mesh, uranus.mesh, neptune.mesh,
               star.mesh ]
         );
-        if ( intersections[ 0 ].object !== star.mesh ) return null;
+        if ( intersections.length === 0 ||
+             intersections[ 0 ].object !== star.mesh ) {
+
+            return null;
+
+        }
+
         // var coords = toScreenPosition( star.mesh, this.camera, this.renderer );
         // if ( !coords ) return false;
 
@@ -851,13 +862,13 @@ ConstellationDisplay.prototype = {
 
         case this.shortNames:
             label =
-                ( star.magnitude <= 4.1 || star.getCommonName() ) ?
+                ( star.magnitude <= 3.9 || star.getWellKnownName() ) ?
                 star.getShortName() : '';
             //label = star.magnitude <= 4 ? greekAlpha[star.letter] : '';
             break;
 
         case this.greekLettersBright:
-            label = star.magnitude <= 4.1 ? greekAlpha[star.letter] : '';
+            label = star.magnitude <= 3.9 ? greekAlpha[star.letter] : '';
             break;
 
         case this.greekLetters:
@@ -866,7 +877,7 @@ ConstellationDisplay.prototype = {
 
         case this.greekOrBright:
             label = greekAlpha[star.letter] ||
-                (star.magnitude <= 4 ? star.getLetter() : '');
+                (star.magnitude <= 3.9 ? star.getLetter() : '');
             break;
 
         case this.all:
@@ -918,7 +929,12 @@ ConstellationDisplay.prototype = {
         var intersections = this.raycaster.intersectObjects(
             [ earth.mesh, sun.mesh, moon.mesh, planet.mesh ]
         );
-        if ( intersections[ 0 ].object !== planet.mesh ) return false;
+        if ( intersections.length === 0 ||
+             intersections[ 0 ].object !== planet.mesh ) {
+
+            return false;
+
+        }
 
         // planet.distance is in AU = 10000
         var adj = planet.mesh.geometry.parameters.radius / (planet.distance * 8);

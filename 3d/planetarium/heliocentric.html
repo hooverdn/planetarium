@@ -47,6 +47,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/settingsControl.js"></script>
   <script type="text/javascript" src="js/contextmenu.js"></script>
   <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
+  <script type="text/javascript" src="js/screenfull.min.js"></script>
 
   <style>
     body {
@@ -74,8 +75,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       color: grey;
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
-      padding: 1px 1px 1px 1px;
+      padding: 1px 2px 1px 2px;
       pointer-events:none;
+      font: 16px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
     div.constellInfo {
       position: absolute;
@@ -86,9 +88,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
       text-align: center;
-      padding: 8px 8px 8px 8px;
+      padding: 16px 16px 16px 16px;
       pointer-events:none;
-      font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
+      font: 22px "Lucida Grande", Helvetica, Arial, italic sans-serif;
     }
     span.explan {
       font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
@@ -102,6 +104,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <div id="msg"></div>
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
+    <span class="option" id="default-view" onclick="toggleFullScreen()">Toggle Full Screen</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
@@ -454,7 +457,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 </div>
 
-<!-- Javascript code that runs our Three.js examples -->
 <script type="text/javascript">
     function allowDrop(ev) {
         ev.preventDefault();
@@ -488,6 +490,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     // once everything is loaded, we run our Three.js stuff.
     function init() {
+
+        //alert( navigator.userAgent );
+
+        // Disable mouse events because touch events generate them,
+        // and we don't want duplicates.  This is a very rough test.
+        var disableMouseEvents = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
+            navigator.userAgent.indexOf( 'Android' ) >= 0;
+
+        // Another rough test for "should we request full-screen?
+        var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
+            navigator.userAgent.indexOf( 'Android' ) >= 0;
+
+        if ( requestFullScreen ) {
+
+            // this should be like context menu, but with only
+            // "set full screen" and "dismiss"
+        }
+        
         var raycaster = new THREE.Raycaster();
 		var mouse = new THREE.Vector2();
         var bands = [];
@@ -615,17 +635,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         //cameraControl.disable();
 
+        var options1 = { passive: false };
+        var options = { capture: true, passive: false };
+        
         // add the output of the renderer to the html element
         document.getElementById("WebGL-output").appendChild(renderer.domElement);
 
-        renderer.domElement.addEventListener( 'mousedown', onDocumentMouseDown, false );
-        renderer.domElement.addEventListener( 'mousemove', onDocumentMouseMove, false );
-        renderer.domElement.addEventListener( 'mouseup', onDocumentMouseUp, false );
+        if ( !disableMouseEvents ) {
+            
+            document.addEventListener( 'mousedown', onDocumentMouseDown );
+            document.addEventListener( 'mousemove', onDocumentMouseMove );
+            document.addEventListener( 'mouseup', onDocumentMouseUp );
 
-        window.addEventListener( 'touchstart', onDocumentTouchStart, false );
-        window.addEventListener( 'touchend', onDocumentTouchEnd, false );
+        }
+        
+        document.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
+        document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
-        window.addEventListener( 'resize', onWindowResize, false );
+        window.addEventListener( 'resize', onWindowResize );
 
         // call the render function
         refreshSeries();
@@ -1194,6 +1221,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var downY = 0;
         function onDocumentMouseDown( event ) {
 
+            if ( disableMouseEvents ) return;
+            
             if (event.button == 0 && event.buttons == 1 && !contextMenu.menuOn() ) {
             
                 prevX = downX;
@@ -1209,13 +1238,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function onDocumentTouchStart( event ) {
 
-            switch ( event.touches.length ) {
+            var touches = event.changedTouches || event.touches;
+
+            switch ( touches.length ) {
 
             case 1:
                 prevX = downX;
                 prevY = downY;
-                downX = event.touches[0].pageX;
-                downY = event.touches[0].pageY;
+                downX = touches[0].pageX;
+                downY = touches[0].pageY;
 
                 constellationDisplay.disable();
                 break;
@@ -1227,6 +1258,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
 
         function onDocumentMouseMove( event ) {
+
+            if ( disableMouseEvents ) return;
 
             var rect = renderer.domElement.getBoundingClientRect();
             mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -1305,18 +1338,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
         function onDocumentMouseUp( event ) {
-                
+
+            if ( disableMouseEvents ) return;
+
             mouseUp( event.clientX, event.clientY );
 
         }
 
+        //var lastTouch;
         function onDocumentTouchEnd( event ) {
 
-            switch ( event.touches.length ) {
+            var touches = event.changedTouches || event.touches;
+
+            console.log( 'touches.length ' + touches.length );
+            console.log( 'onDocumentTouchEnd, touches = (' +
+                         touches[0].pageX + ', ' + touches[0].pageY +')' );
+
+            switch ( touches.length ) {
 
             case 1:
-                mouseUp( event.touches[0].pageX,
-                         event.touches[0].pageY );
+                mouseUp( touches[0].pageX,
+                         touches[0].pageY );
                 break;
 
             default:
@@ -1345,7 +1387,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             // } else if ( !displayMode || ( displayMode && distPrev < 50 ) ) {
 
-            if (dist < 5) {
+            if (dist < 10) {
 
                 constellationDisplay.nextDisplayMode();
 
@@ -1361,19 +1403,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));
             camera.updateProjectionMatrix();
-            render();
+            refresh();
         });
         ssettings.addListener('location', 'longitude', function (e) {
             setLatLong(cameraGroup, ssettings.get('location', 'latitude'), e);
             camera.updateProjectionMatrix();
-            render();
+            refresh();
         });
         ssettings.addListener('location', 'restore', function (e) {
             setLatLong(cameraGroup,
                        ssettings.get('location', 'latitude'),
                        ssettings.get('location', 'longitude'));
             camera.updateProjectionMatrix();
-            render();
+            refresh();
         });
         ssettings.addListener('view', 'elevation', function (elev) {
             rotate(camera,

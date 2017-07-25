@@ -246,6 +246,16 @@ function initValues() {
     setPlanetValues();
 }
 
+function toggleFullScreen() {
+
+    if ( screenfull.enabled ) {
+
+            screenfull.toggle();
+
+        }
+
+}
+
 function restoreLocationDefaults() {
     ssettings.restoreDefaults('location');
     setLocationValues();

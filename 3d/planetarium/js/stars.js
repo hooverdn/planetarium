@@ -98,7 +98,7 @@ Star.prototype.getShortName = function () {
     var shortName = greekAlpha[ this.letter ] || this.desigNo;// || ( 'BS' + this.bsNo );
     //shortName += ( this.constell ? ' ' + this.constell : '' );
             
-    var starName = this.getCommonName();
+    var starName = this.getWellKnownName();
     if (starName) {
         shortName += ' ' + starName;
         //shortName += '&thinsp;(' + starName + ')';
@@ -278,6 +278,94 @@ Star.prototype.starNames = {
     },
 };
 
+Star.prototype.wellKnownStarNames = {
+    And: {
+        alpha: 'Alpheratz',
+    },
+    Aql: {
+        alpha: 'Altair',
+    },
+    Ari: {
+        alpha: 'Hamal',
+    },
+    Aur: {
+        alpha: 'Capella',
+    },
+    Boo: {
+        alpha: 'Arcturus',
+    },
+    CMa: {
+        alpha: 'Sirius',
+    },
+    CMi: {
+        alpha: 'Procyon',
+    },
+    CVn: {
+        alpha: 'Cor Caroli',
+    },
+    Car: {
+        alpha: 'Canopus',
+    },
+    Cen: {
+        alpha: 'Rigil Kentaurus',
+    },
+    Cet: {
+        omicron: 'Mira',
+    },
+    CrB: {
+        alpha: 'Alphecca',
+    },
+    Cyg: {
+        alpha: 'Deneb',
+        beta: 'Albireo',
+    },
+    Gem: {
+        alpha: 'Castor',
+        beta: 'Pollux',
+    },
+    Her: {
+        alpha: 'Ras Algethi',
+    },
+    Leo: {
+        alpha: 'Regulus',
+        beta: 'Denebola',
+    },
+    Lyr: {
+        alpha: 'Vega',
+    },
+    Ori: {
+        alpha: 'Betelgeuse',
+        beta: 'Rigel',
+        gamma: 'Bellatrix',
+    },
+    Per: {
+        beta: 'Algol',
+    },
+    PsA: {
+        alpha: 'Fomalhaut',
+    },
+    Sco: {
+        alpha: 'Antares',
+    },
+    Tau: {
+        alpha: 'Aldebaran',
+        beta: 'Elnath',
+        eta: 'Alcyone',
+        '20': 'Maia',
+        '21': 'Asterope',
+        '22': 'Sterope',
+        '23': 'Merope',
+        '27': 'Atlas',
+        '28': 'Pleione',
+    },
+    UMi: {
+        alpha: 'Polaris',
+    },
+    Vir: {
+        alpha: 'Spica',
+    },
+};
+
 Star.prototype.starExplan = {
 
     Aql: {
@@ -314,6 +402,15 @@ Star.prototype.getCommonName = function () {
     var letter = this.letter || this.desigNo;
     if (this.constell) {
         var constellStars = this.starNames[this.constell];
+        return constellStars && constellStars[letter];
+    }
+    return undefined;
+}
+
+Star.prototype.getWellKnownName = function () {
+    var letter = this.letter || this.desigNo;
+    if (this.constell) {
+        var constellStars = this.wellKnownStarNames[this.constell];
         return constellStars && constellStars[letter];
     }
     return undefined;

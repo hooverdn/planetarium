@@ -19,17 +19,17 @@ var CameraControl = function ( camera, settings ) {
     this.height = window.innerHeight;
     this.enabled = true;
     this.callback = null;
-    window.addEventListener( 'mousedown', mousedown, false );
-    window.addEventListener( 'touchstart', touchstart, false );
+    document.addEventListener( 'mousedown', mousedown, { passive: false } );
+    document.addEventListener( 'touchstart', touchstart, { passive: false } );
 
     _this = this;
     this.dispose = function() {
-        window.removeEventListener( 'mousedown', mousedown, false );
-        window.removeEventListener( 'mousemove', mousemove, false );
-        window.removeEventListener( 'mouseup', mouseup, false );
-        window.removeEventListener( 'touchstart', touchstart, false );
-        window.removeEventListener( 'touchmove', touchmove, false );
-        window.removeEventListener( 'touchend', touchend, false );
+        document.removeEventListener( 'mousedown', mousedown, false );
+        document.removeEventListener( 'mousemove', mousemove, false );
+        document.removeEventListener( 'mouseup', mouseup, false );
+        document.removeEventListener( 'touchstart', touchstart, false );
+        document.removeEventListener( 'touchmove', touchmove, false );
+        document.removeEventListener( 'touchend', touchend, false );
     };
 
     function mousedown( event ) {
@@ -45,8 +45,8 @@ var CameraControl = function ( camera, settings ) {
         _this.startElevation = angles.elevation;
         _this.startRotation = angles.rotation;
         
-        document.addEventListener( 'mousemove', mousemove, false );
-	    document.addEventListener( 'mouseup', mouseup, false );
+        document.addEventListener( 'mousemove', mousemove, { passive: false } );
+	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
     }
 
     function touchstart( event ) {
@@ -62,11 +62,9 @@ var CameraControl = function ( camera, settings ) {
             _this.startElevation = angles.elevation;
             _this.startRotation = angles.rotation;
         
-            document.addEventListener( 'touchmove', touchmove, false );
-	        document.addEventListener( 'touchend', touchend, false );
+            document.addEventListener( 'touchmove', touchmove, { passive: false } );
+	        document.addEventListener( 'touchend', touchend, { passive: false } );
 
-		    event.preventDefault();
-		    event.stopPropagation();
             break;
 
         default:
@@ -86,7 +84,6 @@ var CameraControl = function ( camera, settings ) {
 		if ( _this.enabled === false ) return;
 
 		event.preventDefault();
-		event.stopPropagation();
 
 		document.removeEventListener( 'mousemove', mousemove );
 		document.removeEventListener( 'mouseup', mouseup );
@@ -94,8 +91,6 @@ var CameraControl = function ( camera, settings ) {
 
 	function touchend( event ) {
 		if ( _this.enabled === false ) return;
-
-		event.preventDefault();
 
 		document.removeEventListener( 'touchmove', touchmove );
 		document.removeEventListener( 'touchend', touchend );
@@ -113,12 +108,12 @@ var CameraControl = function ( camera, settings ) {
     function touchmove( event ) {
         if ( _this.enabled === false ) return;
 
-		event.preventDefault();
-		event.stopPropagation();
-
         switch ( event.touches.length ) {
 
         case 1:
+            event.preventDefault();
+            event.stopPropagation();
+
             reportChange( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
             break;
 

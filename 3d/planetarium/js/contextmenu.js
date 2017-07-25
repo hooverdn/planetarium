@@ -137,7 +137,7 @@ var initContextMenu = function(otherControl) {
             } else {
                 menu.style.display = "block";
             }
-        });
+        }, true);
     }
     
     function toggleMenuOff() {
@@ -155,7 +155,7 @@ var initContextMenu = function(otherControl) {
                 e.preventDefault();
                 e.stopPropagation();               
             }
-        }, true);
+        }, true );
     }
 
     function keyupListener() {
