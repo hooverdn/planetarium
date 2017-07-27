@@ -28,6 +28,7 @@ var defaultSettings = {
         planet: "earth",
         latitude: 500,
         longitude: 500,
+        compassCorrection: 0,
     },
     view: {
         elevation: 25,
@@ -120,6 +121,8 @@ function setLocationValues() {
         ssettings.set('location', 'longitude', roundTo1(position.coords.longitude) );
         setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
         setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+
+        requestCompassCorrection();
     }
     
     function errorCallback() {
@@ -250,9 +253,47 @@ function toggleFullScreen() {
 
     if ( screenfull.enabled ) {
 
-            screenfull.toggle();
+        screenfull.toggle();
 
-        }
+    }
+
+}
+
+function showFullScreenMenu() {
+
+    var menu = document.querySelector('#fullscreen');
+
+    //menu.style.alignSelf = "center";
+    menu.style.left = '0';
+    menu.style.right = '0';
+    menu.style.top = '0';
+    menu.style.bottom = '0';
+    menu.style.margin = 'auto';
+    menu.style.height = '180px';
+    menu.style.width = '200px';
+    menu.style.display = "block";
+
+}
+
+function dismissFullScreenMenu( event ) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    var menu = document.querySelector('#fullscreen');
+    menu.style.display = "none";
+
+}
+
+function requestFullScreen( event ) {
+
+    dismissFullScreenMenu( event );
+    
+    if (screenfull.enabled) {
+
+        screenfull.request();
+
+    }
 
 }
 
@@ -295,4 +336,92 @@ function restoreAllDefaults() {
     restoreTimeDefaults();
     restoreStarDefaults();
     restorePlanetDefaults();
+}
+
+var compassHeading = 0;
+var compassEnabled = true;
+var sighting;
+var compassCorrection = ssettings.get( 'location', 'compassCorrection' );
+
+function takeSighting( event ) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    sighting = compassHeading;
+    //compassEnabled = false;
+    alert( 'sighting: ' + sighting + ', correction: ' + compassCorrection );
+}
+
+
+function adjustCompassHeading( event ) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    var rotation = ssettings.get( 'view', 'rotation' );
+    compassCorrection += rotation - sighting;
+    compassCorrection %= 360;
+    if ( compassCorrection > 180 ) compassCorrection -= 360;
+    if ( compassCorrection < -180 ) compassCorrection += 360;
+    ssettings.set( 'location', 'compassCorrection', compassCorrection );
+
+    alert( 'correction:: ' + compassCorrection );
+}
+
+var useCompass = false;
+
+function requestCompassCorrection() {
+
+    if ( !useCompass ) { return; }
+
+    var httpRequest = new XMLHttpRequest();
+
+    httpRequest.onreadystatechange = handleCompassCorrection;
+
+    httpRequest.open( 'POST', 'https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination', true );
+    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    httpRequest.send('browserRequest=true&lat1=37.4&lat1Hemisphere=N&lon1=122&lon1Hemisphere=W&model=WMM&startYear=2017&startMonth=7&startDay=27&resultFormat=xml');
+
+    function handleCompassCorrection() {
+
+        if (httpRequest.readyState === XMLHttpRequest.DONE) {
+
+            if (httpRequest.status === 200) {
+
+                var doc = httpRequest.responseXML;
+                var xpathResult =
+                    doc.evaluate( '//declination', doc, null, XPathResult.NUMBER_TYPE, null);
+                if ( xpathResult && !xpathResult.invalidIteratorState && xpathResult.resultType === XPathResult.NUMBER_TYPE ) {
+                    
+                    setCompassCorrection( xpathResult.numberValue );
+                    ssettings.set( 'location', 'compassCorrection', compassCorrection );
+
+                    console.log( 'Compass correction: ' + compassCorrection );
+                    return;
+                } 
+            }
+
+            // log any error
+            console.log( 'Compass correction request failed:' +
+                         ' status: ' + httpRequest.status +
+                         ', responseText ' + httpRequest.responseText );
+
+            clearCompassCorrection();
+    
+        }
+    }
+}
+
+function setCompassCorrection( angle ) {
+
+    compassCorrection = angle;
+    ssettings.set( 'location', 'compassCorrection', compassCorrection );
+
+}
+
+function clearCompassCorrection() {
+
+    setCompassCorrection( 0 );
+
 }

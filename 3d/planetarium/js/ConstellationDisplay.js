@@ -646,8 +646,10 @@ ConstellationDisplay.prototype = {
     },
 
     nextDisplayMode: function () {
-        
-        this.displayMode = ( this.displayMode + 1 ) % this.displayModeMax;
+
+        var modeMax = this.displayModeMax ;
+        if ( useCompass ) modeMax--;
+        this.displayMode = ( this.displayMode + 1 ) % modeMax;
 
     },
     

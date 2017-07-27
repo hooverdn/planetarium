@@ -376,9 +376,9 @@ if ( found ) {
     var writer = fs.createWriteStream( process.argv[ 2 ] );
 
     writer.write( 'var colors = [\n\n' );
-    writer.write( "     'hsl(0,50%,80%)',\n" );
+    writer.write( "     'hsl(0,70%,80%)',\n" );
     writer.write( "     'hsl(60,60%,70%)',\n" );
-    writer.write( "     'hsl(120,70%,65%)',\n" );
+    writer.write( "     'hsl(120,50%,65%)',\n" );
     writer.write( "     'hsl(180,80%,65%)',\n" );
     writer.write( "     'hsl(240,100%,80%)',\n" );
     writer.write( "     'hsl(300,90%,75%)',\n" );

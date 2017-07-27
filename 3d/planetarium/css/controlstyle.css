@@ -7,22 +7,22 @@ div#container {
     border: 1px solid purple;
 }
 
-div#controls {
+div.controls {
     position: absolute;
     z-index: 999;
     //color: blue;
     background-color: #d8d8ff; //lightblue;
     border: 2px solid royalblue;
-    padding: 2px 4px 2px 4px;
+    padding: 4px 4px 4px 4px;
     display: none;  
 }
 
-div#controls span {
+div.controls span {
     padding: 4px 16px;
     text-decoration: none;
 }
 
-div#controls .heading {
+div.controls .heading {
     display: block;
     color: white;
     background-color: midnightblue;

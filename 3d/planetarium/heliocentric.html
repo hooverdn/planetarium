@@ -88,7 +88,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       background: transparent; //rgba(0, 0, 0,0);//midnightblue;
       //border: 1px solid purple;
       text-align: center;
-      padding: 16px 16px 16px 16px;
+      padding: 8px 8px 8px 8px;
       pointer-events:none;
       font: 22px "Lucida Grande", Helvetica, Arial, italic sans-serif;
     }
@@ -102,9 +102,51 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <!-- Div which will hold the Output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
   <div id="msg"></div>
+  <!--  
+  <div style="border-left:1px white solid; position:absolute;
+  left:50%; height:50%;, z-index:999;"></div>
+  <div style="position: absolute; left:0%; top: 50%; background:
+              white;">
+    <ul>
+      <li>
+        Point the line at the top of the screen at some heavenly
+        body you recognize, such as the middle of the Sun or Moon.
+      </li>
+      <li>
+        Press this button:
+            <button onclick="takeSighting( event )">Take Sighting</button>
+      </li>
+      <li>
+        Now you have taken the sighting&mdash;you do not need to hold
+        your device steady any more.
+      </li>
+      <li>
+        Touch-drag the screen until the on-screen image of that body
+        lies on the line.  For Sun or moon, get the line as close as
+        you can get it to the middle.
+      </li>
+      <li> If happy, press this button:
+        <button onclick="adjustCompassHeading( event )">Adjust Compass Heading</button>
+      </li>
+      <li>
+        If unhappy, <button onclick="clearSighting( evnet)">Start
+        Over</button> or <button onclick="quitCompassAdjustment()">Quit</button>.
+
+      </li>
+    </ul>
+  </div>
+-->
+</div>
+  <div id="fullscreen" class="controls">
+    <span class="heading">Set Full Screen?</span>
+    <span class="option"
+      onclick="requestFullScreen( event )">Yes, Set Full Screen</span>
+    <span class="option" onclick="dismissFullScreenMenu( event )">No Thanks</span>
+
+  </div>
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
-    <span class="option" id="default-view" onclick="toggleFullScreen()">Toggle Full Screen</span>
+    <span id="togglefullscreen" class="option" onclick="toggleFullScreen()">Toggle Full Screen</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
@@ -164,7 +206,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
-        <span class="option" id="default-view" onclick="restoreLocationDefaults()">Set From Geolocation</span>
+        <span class="option" onclick="restoreLocationDefaults()">Set From Geolocation</span>
       </div>
     
       <span class="accordion">View</span>
@@ -230,7 +272,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
-        <span class="option" id="default-view" onclick="restoreViewDefaults()">Restore View Defaults</span>
+        <span class="option" onclick="restoreViewDefaults()">Restore View Defaults</span>
       </div>
     
       <span class="accordion">Time</span>
@@ -502,13 +544,28 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
             navigator.userAgent.indexOf( 'Android' ) >= 0;
 
-        if ( requestFullScreen ) {
+        // if ( requestFullScreen && screenfull.enabled ) {
 
-            // this should be like context menu, but with only
-            // "set full screen" and "dismiss"
-        }
+        //     if ( !screenfull.isFullScreen ) {
+
+        //         showFullScreenMenu();
+
+        //     }
+
+        //     // this should be like context menu, but with only
+        //     // "set full screen" and "dismiss"
+        //     window.addEventListener( 'focus', function ( event ) {
+
+        //         if ( !screenfull.isFullScreen ) {
+
+        //             showFullScreenMenu();
+        //         }
+        //     });
+
+        // }
 
         if ( 'ondeviceorientationabsolute' in window ) {
+            useCompass = true;
             window.addEventListener('deviceorientationabsolute', deviceOrientationHandler, false);
         }
 
@@ -637,8 +694,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setNumber('view', 'elevation');
             setNumber('view', 'rotation');
         }
-        //cameraControl.disable();
+        if ( useCompass ) {
+            
+            cameraControl.disable();
 
+        }
+        
         var options1 = { passive: false };
         var options = { capture: true, passive: false };
         
@@ -1060,10 +1121,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
 
         function refresh() {
+
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
             render();
             constellationDisplay.displayConstellations();
+            
         }
 
         function refreshSeries() {
@@ -1396,13 +1459,44 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 constellationDisplay.nextDisplayMode();
 
             }
+            if ( useCompass ) {
+                
+                if ( constellationDisplay.displayOff() ) {
+                    
+                    cameraControl.disable();
 
+                } else {
+
+                    cameraControl.enable();
+
+                }
+            }
             constellationDisplay.enable();
             constellationDisplay.displayConstellations();
 
         }
                                                         
-        contextMenu = initContextMenu(cameraControl);
+        contextMenu = initContextMenu(
+            
+            function () {
+
+                cameraControl.disable();
+                //constellationDisplay.disable();
+
+            },
+            function () {
+                
+                if ( !useCompass || !constellationDisplay.displayOff() ) {
+                    
+                    cameraControl.enable();
+
+                }
+                constellationDisplay.enable();
+                constellationDisplay.displayConstellations();
+
+            }
+        );
+        
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));
@@ -1486,26 +1580,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ssettings.addListener('time', 'timeset', timeUpdate);
         ssettings.addListener('time', 'restore', timeUpdate);
 
-        var lastAlpha = -1000;
-        var lastBeta = -1000;
+        // var lastAlpha = -1000;
+        // var lastBeta = -1000;
         function deviceOrientationHandler( e ) {
 
             if ( e.alpha && e.beta &&
-                 ( Math.abs( e.alpha - lastAlpha ) > 5 ||
-                   Math.abs( e.beta - lastBeta ) > 5 ) ) {
+                 ( !constellationDisplay ||  constellationDisplay.displayOff() ) ) {
 
-                lastAlpha = e.alpha;
-                lastBeta = e.beta;
+                var compassHeading = ( 360 - e.alpha + compassCorrection ) % 360;
+                if ( compassHeading > 180 ) compassHeading -= 360;
+                if ( compassHeading < -180 ) compassHeading += 360;
 
-                var heading = 360 - e.alpha;
-                if ( heading > 180 ) heading -= 360;
+                // if ( Math.abs( e.alpha - lastAlpha ) > 1.5 ||
+                //      Math.abs( e.beta - lastBeta ) > 1.5 ) {
 
-                var alt = e.beta;
-                if ( alt < 0 ) alt = 0;
-                if ( alt > 89 ) alt = 89;
-                ssettings.set( 'view', 'rotation', heading );
-                ssettings.set( 'view', 'elevation', alt );
+                    lastAlpha = e.alpha;
+                    lastBeta = e.beta;
 
+                    var alt = e.beta;
+                    if ( alt < 0 ) alt = 0;
+                    if ( alt > 89 ) alt = 89;
+                    ssettings.set( 'view', 'rotation', compassHeading );
+                    ssettings.set( 'view', 'elevation', alt );
+
+                // }
             }
         }
     }
