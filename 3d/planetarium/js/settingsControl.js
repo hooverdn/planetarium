@@ -369,7 +369,9 @@ function adjustCompassHeading( event ) {
     alert( 'correction:: ' + compassCorrection );
 }
 
-var useCompass = false;
+var needAlphaAdjustment = true;
+var compassHeading;
+var alphaAdjustment = 0;
 
 function requestCompassCorrection() {
 
@@ -423,5 +425,17 @@ function setCompassCorrection( angle ) {
 function clearCompassCorrection() {
 
     setCompassCorrection( 0 );
+
+}
+
+function setTrueNorth() {
+
+    alphaAdjustment = lastAlpha;
+
+}
+
+function setDirectionFromCompass() {
+
+    needAlphaAdjustment = true;
 
 }

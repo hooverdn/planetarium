@@ -29,7 +29,7 @@ var constellations = {
            neighbors: [ 'Aql', 'Cap', 'Cet', 'Equ', 'Peg', 'PsA', 'Scl', ] },
     Aql: { abbr: 'Aql', nom: 'Aquila', gen: 'Aquilae',
            explan: 'Eagle',
-           neighbors: [ 'Cap', 'Del', 'Equ', 'Her', 'Ser', 'Sge', 'Vul', ] },
+           neighbors: [ 'Cap', 'Del', 'Equ', 'Her', 'Sct', 'Ser', 'Sge', 'Vul', ] },
     Ara: { abbr: 'Ara', nom: 'Ara', gen: 'Arae',
            explan: 'Altar',
            neighbors: [ 'Cir', 'Nor', 'Pav', 'Sco', 'Tel', 'TrA',  ] },

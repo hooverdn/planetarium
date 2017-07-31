@@ -112,7 +112,7 @@ var CameraControl = function ( camera, settings ) {
 
         case 1:
             event.preventDefault();
-            event.stopPropagation();
+            //event.stopPropagation();
 
             reportChange( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
             break;

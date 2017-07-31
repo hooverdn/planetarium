@@ -142,11 +142,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <span class="option"
       onclick="requestFullScreen( event )">Yes, Set Full Screen</span>
     <span class="option" onclick="dismissFullScreenMenu( event )">No Thanks</span>
-
   </div>
+
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
     <span id="togglefullscreen" class="option" onclick="toggleFullScreen()">Toggle Full Screen</span>
+    <span id="setTrueNorth" class="option" onclick="setTrueNorth()">Set True North</span>
+    <span id="setDirectionFromCompass" class="option" onclick="setDirectionFromCompass()">Set Direction From Compass</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
@@ -541,8 +543,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Android' ) >= 0;
 
         // Another rough test for "should we request full-screen?"
-        var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
-            navigator.userAgent.indexOf( 'Android' ) >= 0;
+        // var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
+        //     navigator.userAgent.indexOf( 'Android' ) >= 0;
+
+
+        var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
         // if ( requestFullScreen && screenfull.enabled ) {
 
@@ -564,9 +569,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         // }
 
+        var useDeviceOrientation = false;
+        if ( 'ondeviceorientation' in window ||
+             ( isApple && window.DeviceOrientationEvent ) ) {
+            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
+        }
+
         if ( 'ondeviceorientationabsolute' in window ) {
-            useCompass = true;
-            window.addEventListener('deviceorientationabsolute', deviceOrientationHandler, false);
+            window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
         }
 
         var raycaster = new THREE.Raycaster();
@@ -593,7 +603,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var renderer = new THREE.WebGLRenderer(
             { logarithmicDepthBuffer: true }
         );
-        renderer.setClearColor(new THREE.Color(0x000000, 1.0));
+        renderer.setClearColor(new THREE.Color(0x000000, 1.0), 0 );
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.gammaInput = true;
         renderer.gammaOutput = true;
@@ -693,9 +703,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             setNumber('view', 'elevation');
             setNumber('view', 'rotation');
+
         }
-        if ( useCompass ) {
-            
+        if ( useDeviceOrientation ) {
+
             cameraControl.disable();
 
         }
@@ -715,6 +726,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         
         document.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
+        document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
         document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
         window.addEventListener( 'resize', onWindowResize );
@@ -1303,6 +1315,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
         }
 
+        var contextTimeout = null;
         function onDocumentTouchStart( event ) {
 
             var touches = event.changedTouches || event.touches;
@@ -1316,6 +1329,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 downY = touches[0].pageY;
 
                 constellationDisplay.disable();
+
+                if ( isApple ) {
+
+                    contextTimeout = setTimeout(
+                        function () {
+
+                            contextMenu.listener( { x: downX, y: downY } ); },
+                        500 );
+
+                }
+                
                 break;
 
             default:
@@ -1412,6 +1436,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         }
 
+        function onDocumentTouchMove( event ) {
+            
+            if ( isApple && contextTimeout ) {
+
+                clearTimeout( contextTimeout );
+
+            }
+        }
+
         //var lastTouch;
         function onDocumentTouchEnd( event ) {
 
@@ -1426,6 +1459,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             case 1:
                 mouseUp( touches[0].pageX,
                          touches[0].pageY );
+
+                if ( isApple && contextTimeout ) {
+
+                    clearTimeout( contextTimeout );
+
+                }
+                
+
                 break;
 
             default:
@@ -1454,23 +1495,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             // } else if ( !displayMode || ( displayMode && distPrev < 50 ) ) {
 
-            if (dist < 10) {
+            if ( dist < 3 ) {
 
                 constellationDisplay.nextDisplayMode();
 
             }
-            if ( useCompass ) {
-                
-                if ( constellationDisplay.displayOff() ) {
-                    
-                    cameraControl.disable();
 
-                } else {
-
-                    cameraControl.enable();
-
-                }
-            }
             constellationDisplay.enable();
             constellationDisplay.displayConstellations();
 
@@ -1485,8 +1515,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             },
             function () {
-                
-                if ( !useCompass || !constellationDisplay.displayOff() ) {
+
+                if ( !useDeviceOrientation ) {
                     
                     cameraControl.enable();
 
@@ -1582,29 +1612,66 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         // var lastAlpha = -1000;
         // var lastBeta = -1000;
+
+        function absoluteOrientationHandler( e ) {
+
+            useDeviceOrientation = true;
+            cameraControl.disable;
+
+            compassHeading = 360 - e.alpha + compassCorrection;
+            //console.log( 'compassHeading ' + compassHeading ); 
+
+        }
+
         function deviceOrientationHandler( e ) {
 
-            if ( e.alpha && e.beta &&
-                 ( !constellationDisplay ||  constellationDisplay.displayOff() ) ) {
+            // we can't really tell if we are going to get device
+            // orientation events until we get them
 
-                var compassHeading = ( 360 - e.alpha + compassCorrection ) % 360;
-                if ( compassHeading > 180 ) compassHeading -= 360;
-                if ( compassHeading < -180 ) compassHeading += 360;
+            useDeviceOrientation = true;
+            cameraControl.disable;
+            
+            var rawAlpha = 360 - e.alpha;
 
-                // if ( Math.abs( e.alpha - lastAlpha ) > 1.5 ||
-                //      Math.abs( e.beta - lastBeta ) > 1.5 ) {
+            if ( isApple && e.webkitCompassHeading && needAlphaAdjustment ) {
 
-                    lastAlpha = e.alpha;
-                    lastBeta = e.beta;
+                alphaAdjustment = e.alpha - e.webkitCompassHeading + compassCorrection;
+                needAlphaAdjustment = false;
 
-                    var alt = e.beta;
-                    if ( alt < 0 ) alt = 0;
-                    if ( alt > 89 ) alt = 89;
-                    ssettings.set( 'view', 'rotation', compassHeading );
-                    ssettings.set( 'view', 'elevation', alt );
+            } else if ( compassHeading && needAlphaAdjustment ) {
 
-                // }
+                alphaAdjustment = compassHeading - rawAlpha;
+                needAlphaAdjustment = false;
+                console.log('compassHeading ' + compassHeading +
+                            ', rawAlpha ' + rawAlpha +
+                            ', adjustment ' + alphaAdjustment );
+
             }
+
+            var trueAlpha = rawAlpha + alphaAdjustment;
+            // console.log( 'compassHeading ' + compassHeading +
+            //              ', rawAlpha ' + rawAlpha +
+            //              ', adjustment ' + alphaAdjustment + 
+            //              ', trueAlpha ' + trueAlpha ); 
+
+            
+            var trueAlpha = trueAlpha % 360;
+            if ( trueAlpha > 180 ) trueAlpha -= 360;
+            if ( trueAlpha < -180 ) trueAlpha += 360;
+
+            // console.log( 'final true alpha ' + trueAlpha );
+            // if ( Math.abs( e.alpha - lastAlpha ) > 1.5 ||
+            //      Math.abs( e.beta - lastBeta ) > 1.5 ) {
+
+            lastAlpha = e.alpha;
+            lastBeta = e.beta;
+
+            var alt = e.beta;
+            if ( alt < 0 ) alt = 0;
+            if ( alt > 89 ) alt = 89;
+            ssettings.set( 'view', 'rotation', trueAlpha );
+            ssettings.set( 'view', 'elevation', alt );
+
         }
     }
 

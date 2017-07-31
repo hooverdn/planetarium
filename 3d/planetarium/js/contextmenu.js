@@ -48,8 +48,8 @@ var initContextMenu = function( onVisible, onInvisible) {
         };
     }
 
-    function positionMenu(e, menu) {
-        clickCoords = getPosition(e);
+    function positionMenu(clickCoords, menu) {
+
         clickCoordsX = clickCoords.x;
         clickCoordsY = clickCoords.y;
 
@@ -127,18 +127,34 @@ var initContextMenu = function( onVisible, onInvisible) {
         }
     }
 
+    var listener = function (e) {
+        
+        if (e ) e.preventDefault();
+
+        listener2( getPosition( e ) );
+
+    }
+
+    var listener2 = function ( clickCoords ) {
+
+        positionMenu(clickCoords, menu);
+        if (menu.style.display === "block") {
+
+            menu.style.display = "none";
+            onInvisible();
+
+        } else {
+
+            onVisible();
+            menu.style.display = "block";
+
+        }
+    }
+
     function contextListener() {
-        document.addEventListener( "contextmenu", function (e) {
-            e.preventDefault();
-            positionMenu(e, menu);
-            if (menu.style.display === "block") {
-                menu.style.display = "none";
-                onInvisible();
-            } else {
-                onVisible();
-                menu.style.display = "block";
-            }
-        }, true);
+
+        document.addEventListener( "contextmenu", listener, true);
+
     }
     
     function toggleMenuOff() {
@@ -146,17 +162,34 @@ var initContextMenu = function( onVisible, onInvisible) {
         menu.style.display = "none";
         onInvisible();
     }
+
+    function isMobileApple() {
+
+        var userAgent = navigator.userAgent;
+
+        return userAgent.indexOf( 'Mac OS X' ) >= 0 &&
+            userAgent.indexOf( 'Mobile' ) >= 0;
+
+
+    }
     
     function clickListener() {
-        document.addEventListener( 'click', function (e) {
-            var clickeElIsLink = clickInsideElement( e, 'controls' );
+        document.addEventListener(
+            isMobileApple() ? 'touchstart' : 'click',
+            function (e) {
 
-            if ( !clickeElIsLink && menuOn() ) {
-                toggleMenuOff();
-                e.preventDefault();
-                e.stopPropagation();               
-            }
-        }, true );
+                var touches = e.changedTouches || e.touches;
+
+                if ( touches && touches.length !== 1 ) return;
+
+                var clickeElIsLink = clickInsideElement( e, 'controls' );
+
+                if ( !clickeElIsLink && menuOn() ) {
+                    toggleMenuOff();
+                    e.preventDefault();
+                    e.stopPropagation();               
+                }
+            }, true );
     }
 
     function keyupListener() {
@@ -181,7 +214,8 @@ var initContextMenu = function( onVisible, onInvisible) {
 
     return {
         menuOn: menuOn,
-        menuOff: toggleMenuOff
+        menuOff: toggleMenuOff,
+        listener: listener2,
     };
 };
 
