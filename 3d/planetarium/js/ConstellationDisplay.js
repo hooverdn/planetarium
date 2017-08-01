@@ -337,51 +337,90 @@ DisplayItem.prototype = {
     
 };
 
-var ConstellationItem = function( defaultPosition, div, windowBox ) {
+var ConstellationItem = function( constell, div ) {
 
-    this.coords = defaultPosition;
+    this.constell = constell;
+
     this.div = div;
-    this.width = this.div.clientWidth;
-    this.height = this.div.clientHeight;
+    this.div.style.color = colors[ constell.color ];    
+    this.div.innerHTML = constell.nom.replace( ' ', '<br>' );
+    
+    this.dims = new THREE.Vector2( this.div.clientWidth, this.div.clientHeight );
 
-    this.initBox = new THREE.Box2();
-    this.initBox.setFromCenterAndSize(
-        defaultPosition,
-        new THREE.Vector2( 3.3 * div.clientWidth, 5.3 * div.clientHeight )
-    );
+    // when no display, clientWidth and clientHeight are 0
+    this.div.style.display = 'none';
 
-    this.initBox.intersect( windowBox );
+    this.boxList = [];
 
     this.items.push( this );
+    this.itemMap[ this.constell.abbr ] = this;
+
+    this.starCount = 0;
+    this.labeledCount = 0;
 
 };
 
 ConstellationItem.prototype = {
 
     items: [],
+    itemMap: {},
+
+    finalizeBoxList: function( windowBox ) {
+
+        var box;
+        for ( var idx = this.boxList.length - 1; idx >= 0; idx-- ) {
+
+            box = this.boxList[idx];
+            box.intersect( windowBox );
+
+            if ( box.max.x - box.min.x < this.dims.x ||
+                 box.max.y - box.min.y < this.dims.y ) {
+
+                // box too small, discard
+                this.boxList.splice( idx, 1 );
+
+            }
+        }
+    },
+
+    addStar: function( starElem ) {
+
+        this.starCount++;
+        if ( starElem.div ) {
+
+            this.labeledStarCount++;
+
+            var starBox = new THREE.Box2();
+            starBox.expandByPoint( starElem.coords );
+            starBox.expandByScalar( 2 * starElem.adj );
+            starBox.expandByVector( this.dims );
+            this.boxList.push( starBox );
+
+        }
+
+    },
     
     clearDisplay: function () {
         
-        this.div.style.opacity = 0;
-        this.div.innerHTML = null;
-        delete this.div.style.top;
-        delete this.div.style.left;
-        delete this.coords;
-        delete this.bbox;
-        delete this.initBox;
-        this.div = null;
+        this.div.style.display = 'none';
+        //delete this.div.style.top;
+        //delete this.div.style.left;
+        this.boxList = [];
+        this.starCount = 0;
+        this.labeledStarCount = 0;
+        //this.div = null;
 
     },
 
     boundingBox: function () { return this.bbox; },
 
-    isNeighbor: function ( item ) {
+    // isNeighbor: function ( item ) {
 
-        var bbox = item.boundingBox();
+    //     var bbox = item.boundingBox();
         
-        return item.div && bbox && this.initBox.intersectsBox( bbox );
+    //     return item.div && bbox && this.initBox.intersectsBox( bbox );
 
-    },
+    // },
 
     divideBox: function (ourBox, theirBox, boxList ) {
 
@@ -396,7 +435,7 @@ ConstellationItem.prototype = {
         }
              
         
-        if ( theirBox.min.x - ourBox.min.x >= this.div.clientWidth ) {
+        if ( theirBox.min.x - ourBox.min.x >= this.dims.x ) {
 
             newBox = ourBox.clone();
             newBox.max.x = theirBox.min.x;
@@ -404,7 +443,7 @@ ConstellationItem.prototype = {
 
         }
 
-        if ( ourBox.max.x - theirBox.max.x >= this.div.clientWidth ) {
+        if ( ourBox.max.x - theirBox.max.x >= this.dims.x ) {
 
             newBox = ourBox.clone();
             newBox.min.x = theirBox.max.x;
@@ -412,7 +451,7 @@ ConstellationItem.prototype = {
 
         }
 
-        if ( theirBox.min.y - ourBox.min.y >= this.div.clientHeight ) {
+        if ( theirBox.min.y - ourBox.min.y >= this.dims.y ) {
 
             newBox = ourBox.clone();
             newBox.max.y = theirBox.min.y;
@@ -420,7 +459,7 @@ ConstellationItem.prototype = {
 
         }
 
-        if ( ourBox.max.y - theirBox.max.y >= this.div.clientHeight ) {
+        if ( ourBox.max.y - theirBox.max.y >= this.dims.y ) {
 
             newBox = ourBox.clone();
             newBox.min.y = theirBox.max.y;
@@ -449,7 +488,11 @@ ConstellationItem.prototype = {
 
     checkNeighbor: function ( item, boxList ) {
 
+        if ( !item.div ) return boxList;
+        
         var itemBBox = item.boundingBox();
+        if ( !itemBBox ) return boxList;
+
         var newBoxList = [];
 
         for ( var idx = 0; idx < boxList.length; idx++ ) {
@@ -461,10 +504,8 @@ ConstellationItem.prototype = {
         return newBoxList;
     },
     
-    checkNeighbors: function( box ) {
+    checkNeighbors: function( boxList ) {
 
-        // start with the given box
-        var boxList = [ box ];
         var item;
 
         // just go through everything - we will figure out which are
@@ -474,11 +515,8 @@ ConstellationItem.prototype = {
         for ( var idx = 0; idx < items.length && boxList.length > 0; idx++ ) {
 
             item = items[ idx ];
-            if ( this.isNeighbor( item ) ) {
+            boxList = this.checkNeighbor( item, boxList );
 
-                boxList = this.checkNeighbor( item, boxList );
-
-            }
         }
 
         var items = ConstellationItem.prototype.items;
@@ -486,7 +524,7 @@ ConstellationItem.prototype = {
         for ( var idx = 0; idx < items.length && boxList.length > 0; idx++ ) {
 
             item = items[ idx ];
-            if ( item !== this && this.isNeighbor( item ) ) {
+            if ( item !== this ) {
 
                 boxList = this.checkNeighbor( item, boxList );
 
@@ -500,94 +538,104 @@ ConstellationItem.prototype = {
 
     adjustAndDisplayLabel: function () {
 
-        var boxList = this.checkNeighbors( this.initBox );
-        
-        if ( boxList.length > 0 ) {
+        if ( this.labeledStarCount === 0 ) {
 
-            var tmpDist;
-            var box;
-            var dist = 10000;
-
-            // choose the box that is best in some sense
-            // on this try, that means closest to the original center.
-
-            for ( var idx = 0; idx < boxList.length; idx++ ) {
-
-                tmpDist = boxList[ idx ].distanceToPoint( this.coords );
-
-                // the requiring a 0.1 improvement stabilizes label positions
-                if ( tmpDist + 0.1 < dist ) {
-
-                    dist = tmpDist;
-                    box = boxList[ idx ];
-                    
-                }
-            }
-
-
-            // make a box around where the label should go
-            var clamped = box.clampPoint( this.coords );
-
-            if ( clamped.x === box.min.x || clamped.x === box.max.x ) {
-
-                // x on one side - if right, adjust
-                if ( clamped.x === box.max.x ) {
-
-                    clamped.x -= this.width;
-
-                }
-
-                // try to center the y
-                clamped.y -= this.height / 2;
-                clamped.y = Math.min( clamped.y, box.max.y - this.height );
-                clamped.y = Math.max( clamped.y, box.min.y );
-
-            } else if ( clamped.y === box.min.y || clamped.y === box.max.y ) {
-
-                // y on top or bottom - if bottom, adjust
-                if ( clamped.y === box.max.y ) {
-
-                    clamped.y -= this.height;
-
-                }
-
-                // fit x
-                clamped.x = Math.min( clamped.x, box.max.x - this.width );
-                clamped.x = Math.max( clamped.x, box.min.x );
-
-            } else {
-
-                // coords point in the box - do both adjustments
-                clamped.x = Math.min( clamped.x, box.max.x - this.width );
-                clamped.x = Math.max( clamped.x, box.min.x );
-                
-                clamped.y -= this.height / 2;
-                clamped.y = Math.min( clamped.y, box.max.y - this.height );
-                clamped.y = Math.max( clamped.y, box.min.y );
-
-            }
-            
-            this.div.style.left = clamped.x + 'px';
-            this.div.style.top = clamped.y + 'px';
-
-            this.bbox = new THREE.Box2(
-                clamped,
-                new THREE.Vector2( clamped.x + this.width,
-                                   clamped.y + this.height )
-            );
-            
-        } else {
-
-            this.div.style.left = ( this.coords.x - this.div.clientWidth / 2 ) + 'px';
-            this.div.style.top = ( this.coords.y - this.div.clientHeight / 2 ) + 'px';
-            this.bbox = new THREE.Box2();
-            this.bbox.setFromCenterAndSize(
-                this.coords,
-                new THREE.Vector2( this.div.clientWidth, this.div.clientHeight )
-            );
+            // constellation has no labeled stars on screen,
+            // no display this time, no need
+            // to match prev label location next time
+            delete this.coords;
+            return;
 
         }
 
+        var boxList = this.checkNeighbors( this.boxList );
+        
+        if ( boxList.length > 0 ) {
+
+            var tmpDist, tmpBuf;
+            var box, tmpBox;
+            var buf = -1;
+            var dist = 10000;
+            var shortList = [];
+            var boxAdj = new THREE.Vector2( -this.dims.x/2, -this.dims.y/2 );
+            
+            // choose the box that is best in some sense
+            // on this try, that means:
+            // 1) contains or close to previous location
+            // 2) biggest and therefore has more room for
+            //    the same location to be valid next time.
+
+            for ( var idx = 0; idx < boxList.length; idx++ ) {
+
+                // shrink box and look for nearest center of label
+                tmpBox = boxList[ idx ].expandByVector( boxAdj );
+                if ( this.coords ) {
+                    
+                    tmpDist = boxList[ idx ].distanceToPoint( this.coords );
+                    if ( tmpDist < dist ) {
+
+                        box = tmpBox;
+
+                    }
+
+                } else {
+
+                    // no prev position
+                    tmpBuf = Math.min( tmpBox.max.x - tmpBox.min.x + boxAdj.x,
+                                       tmpBox.max.y - tmpBox.min.y + boxAdj.y );
+
+                    if ( tmpBuf < buf ) {
+                        
+                        buf = tmpBuf;
+                        box = tmpBox;
+
+                    }
+                }
+            }
+
+
+            var clamped
+            if ( this.coords ) {
+
+                // move prev position into the box
+                clamped = box.clampPoint( this.coords );
+
+            } else {
+
+                // use the center of the new box
+                clamped = box.getCenter();
+                
+            }
+            
+            // clamped should now be at intended center of label -
+            // move to top left
+            this.div.style.left = ( clamped.x + boxAdj.x ) + 'px';
+            this.div.style.top = ( clamped.y + boxAdj.y ) + 'px';
+
+            this.bbox = new THREE.Box2(
+                clamped,
+                new THREE.Vector2( clamped.x + this.dims.width,
+                                   clamped.y + this.dims.height )
+            );
+
+            // set coords to center of label
+            this.coords = clamped;            
+            
+        } else {
+
+            console.log( 'no room for constellation label ' + this.constell.nom );
+            // if ( this.coords ) {
+            //     this.div.style.left = ( this.coords.x - this.div.clientWidth / 2 ) + 'px';
+            //     this.div.style.top = ( this.coords.y - this.div.clientHeight / 2 ) + 'px';
+            //     this.bbox = new THREE.Box2();
+            //     this.bbox.setFromCenterAndSize(
+            //         this.coords,
+            //         new THREE.Vector2( this.div.clientWidth, this.div.clientHeight )
+            //     );
+            // }
+        }
+
+        this.div.style.display = 'block';
         this.div.style.opacity = 0.3;
         
     },
@@ -614,6 +662,15 @@ var ConstellationDisplay = function ( camera, renderer, starDistance ) {
 
     this.frustum = new THREE.Frustum();
     this.raycaster = new THREE.Raycaster();
+
+    for ( var cstl in constellations ) {
+
+        if ( constellations.hasOwnProperty( cstl ) ) {
+
+            new ConstellationItem( constellations[ cstl ], this.constellDivs.get() );
+
+        }
+    }
 };
 
 
@@ -691,11 +748,8 @@ ConstellationDisplay.prototype = {
         for ( var idx = 0; idx < items.length; idx++ ) {
 
             items[ idx ].clearDisplay();
-            items[ idx ] = null;
 
         }
-        ConstellationItem.prototype.items = [];
-        this.constellDivs.clearDisplay();
 
     },
 
@@ -735,34 +789,23 @@ ConstellationDisplay.prototype = {
         this.tryAddPlanetInfo( neptune, 'lime' );
         
         var displayed = [];
-        for ( var cstl in constellations ) {
+        for ( var idx = 0; idx < ConstellationItem.prototype.items.length; idx++ ) {
 
-            if ( constellations.hasOwnProperty( cstl ) ) {
+            this.checkConstellationDisplay( ConstellationItem.prototype.items[ idx ] );
 
-                //var cstl = 'Vir';
-                var constell = constellations[ cstl ];
-                this.checkConstellationDisplay( constell );
-
-            }
         }
 
         this.displayStarLabels();
         this.displayConstellationLabels();
     },
 
-    checkConstellationDisplay: function ( constell ) {
+    checkConstellationDisplay: function ( constellItem ) {
 
-        var box = new THREE.Box2();
-        box.min.x = constell.box.min.x;
-        box.min.y = constell.box.min.y;
-        box.max.x = constell.box.max.x;
-        box.max.y = constell.box.max.y;
-        
+        //if ( constellItem.constell.abbr !== 'CVn' ) return;
+
+        var constell = constellItem.constell;
         if ( !this.frustum.intersectsBox( constell.box ) ) return;
-        
-        var starCount = 0;
-        var labeledStarCount = 0;
-        var namePosition = new THREE.Vector2( 0, 0 );
+
         for ( var idx = 0; idx < constell.stars.length; idx++ ) {
 
             var stardata = constell.stars[ idx ];
@@ -771,41 +814,15 @@ ConstellationDisplay.prototype = {
             if ( star && star.mesh ) {
 
                 var nextStar = this.tryAddStarInfo( star, colors[ constell.color ] );
-                if ( nextStar ) {
+                if ( nextStar && this.constellationDisplayOn() ) {
 
-                    starCount++;
-                    namePosition.add( nextStar.coords );
+                    constellItem.addStar( nextStar );
 
-                    if ( nextStar.div ) labeledStarCount++;
-                    
                 }
             }
         }
 
-        if ( labeledStarCount > 0 && this.constellationDisplayOn() ) {
-            
-            // Center constellation name on the
-            // barycenter of its stars on screen.
-            // Need to adjust this to avoid labels and labeled stars,
-            // especially those with names.  And maybe don't move it
-            // as we step through the degrees of labeling.
-            namePosition.divideScalar( starCount );
-
-            var div = this.constellDivs.get();
-            div.innerHTML = constell.nom.replace( ' ', '<br>' );
-            // if ( this.displayMode === this.shortNames && constell.explan ) {
-
-            //     div.innerHTML +=
-            //         '<br><span class="explan">' +
-            //         constell.explan + '</span>';
-
-            // }
-            
-            div.style.color = colors[ constell.color ];
-
-            new ConstellationItem( namePosition, div, this.windowBox );
-
-        }
+        constellItem.finalizeBoxList( this.windowBox );
     },
 
 
