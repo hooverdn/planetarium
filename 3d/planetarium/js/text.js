@@ -68,7 +68,7 @@ function charAscends( ch ) {
         ( '0' <= ch && ch <= '9' ) ||
             ch === greekAlpha.beta || ch === greekAlpha.delta ||
             ch === greekAlpha.zeta || ch === greekAlpha.theta ||
-            ch === greekAlpha.lambda || ch === greekAlpha.chi );
+            ch === greekAlpha.lambda || ch === greekAlpha.xi || ch === greekAlpha.chi );
 
 }
 

@@ -1151,6 +1151,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         
         loadEarthTexture();
         loadFont();
+        // sprites on background don't appear
+        // if we load the milky way texture as it stands
         loadMilkyWayTexture();
 
         var shellMesh;
@@ -1610,8 +1612,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ssettings.addListener('time', 'timeset', timeUpdate);
         ssettings.addListener('time', 'restore', timeUpdate);
 
-        // var lastAlpha = -1000;
-        // var lastBeta = -1000;
+        var lastTrueAlpha = -1000;
+        var lastBeta = -1000;
 
         function absoluteOrientationHandler( e ) {
 
@@ -1660,18 +1662,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             if ( trueAlpha < -180 ) trueAlpha += 360;
 
             // console.log( 'final true alpha ' + trueAlpha );
-            // if ( Math.abs( e.alpha - lastAlpha ) > 1.5 ||
-            //      Math.abs( e.beta - lastBeta ) > 1.5 ) {
+            if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
+                 Math.abs( e.beta - lastBeta ) > 1 ) {
 
-            lastAlpha = e.alpha;
-            lastBeta = e.beta;
+                lastTrueAlpha = e.alpha;
+                lastBeta = e.beta;
 
-            var alt = e.beta;
-            if ( alt < 0 ) alt = 0;
-            if ( alt > 89 ) alt = 89;
-            ssettings.set( 'view', 'rotation', trueAlpha );
-            ssettings.set( 'view', 'elevation', alt );
+                var alt = e.beta;
+                if ( alt < 0 ) alt = 0;
+                if ( alt > 89 ) alt = 89;
+                ssettings.set( 'view', 'rotation', trueAlpha );
+                ssettings.set( 'view', 'elevation', alt );
 
+            }
         }
     }
 
