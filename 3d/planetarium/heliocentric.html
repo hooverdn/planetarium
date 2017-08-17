@@ -589,7 +589,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         var scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
-        var shellRadius = distance + unit;
+        var shellRadius = distance * 1.0003; // + 5 * unit;
 
         var cameraGroup = new THREE.Group();
         var camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight,
@@ -608,11 +608,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         renderer.gammaInput = true;
         renderer.gammaOutput = true;
 
-        var constellationDisplay = new ConstellationDisplay( camera, renderer, distance );
-        
         var infoTextGroup = new THREE.Group();
         var group = new THREE.Group();
         scene.add(group);
+
         var solarSystem = new THREE.Group();
         group.add(solarSystem);
         var pointLight = new THREE.PointLight(0xffffff,
@@ -634,6 +633,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // set earth back so pole points to declination 90 degrees.
         rotateAroundAxisAngle(earth.mesh, xaxis, -radians(j2000obliquity));
 
+        var constellationDisplay = new ConstellationDisplay( scene, infoTextGroup, camera, renderer, distance );
+        
         // either do this or put zoom in settings and do the converse assignment
         ssettings.set('view', 'zoom', camera.zoom);
         // position camera on earth
@@ -852,7 +853,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var pos = new THREE.Vector3();
             scene.updateMatrixWorld();
             pos.setFromMatrixPosition(earth.mesh.matrixWorld);
-            group.position.sub(pos);
+            group.position.sub( pos );
+            infoTextGroup.position.sub( pos );
 
             setLatLong(cameraGroup, ssettings.get('location', 'latitude'),
                        ssettings.get('location', 'longitude'), unixtime);
@@ -907,6 +909,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var noMesh = !mesh;
             var color = bvToColor(star.b_v, ssettings.get('stars', 'colorlevel'));
             var intrinsicBrightness = (color.r + color.g + color.b)/3.0;
+            // why does camera.zoom need to be here?
+            // twice, apparently for area
             brightness *= baseBrightness * camera.zoom * camera.zoom/intrinsicBrightness;
             if (brightness < 0.01) {
                 if (mesh) {
@@ -941,12 +945,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 mesh = new THREE.Mesh(geom, material);
                 var theta = star.longitude * Math.PI/180;
                 var phi = (90 - star.latitude) * Math.PI/180;
-                var x = distance * Math.cos(theta) * Math.sin(phi);
-                var y = distance * Math.cos(phi);
-                var z = - distance * Math.sin(theta) * Math.sin(phi);
-                mesh.position.set(x, y, z);
+                star.spherical =
+                    new THREE.Spherical( distance, phi, Math.PI/2 + theta );
+                mesh.position.setFromSpherical( star.spherical );
                 mesh.lookAt(origin);
-                group.add(mesh);             
+                group.add(mesh);
+                //if ( star.constell === 'UMi' ) {
+
+                // var label =
+                //     ( star.magnitude <= 3.9 || star.getWellKnownName() ) ?
+                //     star.getShortName() : '';
+                // // var label = star.getLetter();
+                // var sprite = createStarInfoSprite( star, mesh, label );
+                // if ( sprite ) {
+                //     var sDistance = distance + unit/10 +
+                //         (label.length > 2 ? unit/10 : 0 );
+                //     x = sDistance * Math.cos( theta ) * Math.sin(phi);
+                //     y = sDistance * Math.cos(phi + Math.PI/160 );
+                //     z = - sDistance * Math.sin( theta ) * Math.sin(phi + Math.PI/160);
+
+                //     sprite.position.set( x, y, z );
+                //     sprite.scale.multiplyScalar( unit/2.5 );
+                //     scene.add( sprite );
+                // }
+                //}
             } else {
                 // can we just replace the geometry?
                 if (mesh.geometry.parameters.radius != radius) {
@@ -958,10 +980,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     mesh = new THREE.Mesh(geom, mesh.material);
                     var theta = star.longitude * Math.PI/180;
                     var phi = (90 - star.latitude) * Math.PI/180;
-                    var x = distance * Math.cos(theta) * Math.sin(phi);
-                    var y = distance * Math.cos(phi);
-                    var z = - distance * Math.sin(theta) * Math.sin(phi);
-                    mesh.position.set(x, y, z);
+                    star.spherical =
+                        new THREE.Spherical( distance, phi, Math.PI/2 + theta );
+                    mesh.position.setFromSpherical( star.spherical );
                     // lookAt takes a position in world space - origin ends
                     // up being the center of Earth
                     mesh.lookAt(origin);  
@@ -1137,7 +1158,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
             render();
-            constellationDisplay.displayConstellations();
+            //constellationDisplay.displayConstellations();
             
         }
 
@@ -1153,7 +1174,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         loadFont();
         // sprites on background don't appear
         // if we load the milky way texture as it stands
-        loadMilkyWayTexture();
+        // loadMilkyWayTexture();
 
         var shellMesh;
         function loadMilkyWayTexture() {
@@ -1312,7 +1333,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 downX = event.clientX;
                 downY = event.clientY;
 
-                constellationDisplay.disable();
+                //constellationDisplay.disable();
 
             }
         }
@@ -1330,7 +1351,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 downX = touches[0].pageX;
                 downY = touches[0].pageY;
 
-                constellationDisplay.disable();
+                //constellationDisplay.disable();
 
                 if ( isApple ) {
 
@@ -1500,11 +1521,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             if ( dist < 3 ) {
 
                 constellationDisplay.nextDisplayMode();
-
+                refresh();
             }
 
-            constellationDisplay.enable();
-            constellationDisplay.displayConstellations();
+            //constellationDisplay.enable();
+            //constellationDisplay.displayConstellations();
 
         }
                                                         
@@ -1523,8 +1544,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     cameraControl.enable();
 
                 }
-                constellationDisplay.enable();
-                constellationDisplay.displayConstellations();
+                //constellationDisplay.enable();
+                //constellationDisplay.displayConstellations();
 
             }
         );

@@ -113,6 +113,30 @@ function projectedCoordinatesToScreen( vector, renderer ) {
     }
 }
 
+function screenCoordsToWorld( coords, camera, renderer, len ) {
+
+    var vector = screenCoordinatesToProjected( coords, renderer, new THREE.Vector3() );
+
+    vector.z = -1;
+    vector.unproject( camera );
+    vector.normalize().multiplyScalar( len );
+
+    return vector;
+
+}
+
+function screenCoordinatesToProjected( coords, renderer, vector ) {
+
+    var widthHalf = 0.5*renderer.context.canvas.width;
+    var heightHalf = 0.5*renderer.context.canvas.height;
+
+    var vector = vector || new THREE.Vector2();
+    vector.set( ( coords.x - widthHalf ) / widthHalf,
+                - ( coords.y - heightHalf ) / heightHalf );
+
+    return vector;
+}
+
 function makeBox( x, y, w, h, box ) {
 
     box = box || new THREE.Box2();
