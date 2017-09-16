@@ -46,6 +46,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/settings.js"></script>
   <script type="text/javascript" src="js/settingsControl.js"></script>
   <script type="text/javascript" src="js/contextmenu.js"></script>
+  <script type="text/javascript" src="js/geometry.js"></script>
   <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
   <script type="text/javascript" src="js/screenfull.min.js"></script>
 
@@ -531,6 +532,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
     }
 
+    var constellationDisplay;
 
     // once everything is loaded, we run our Three.js stuff.
     function init() {
@@ -585,8 +587,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var bandsShowing = false;
         var fov = 60;
 
-        var origin = new THREE.Vector3(0, 0, 0);
-
         var scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
         var shellRadius = distance * 1.0003; // + 5 * unit;
@@ -608,9 +608,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         renderer.gammaInput = true;
         renderer.gammaOutput = true;
 
-        var infoTextGroup = new THREE.Group();
         var group = new THREE.Group();
-        scene.add(group);
+        scene.add( group );
+        var infoTextGroup = new THREE.Group();
+        group.add( infoTextGroup );
 
         var solarSystem = new THREE.Group();
         group.add(solarSystem);
@@ -622,9 +623,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         solarSystem.rotateOnAxis(xaxis, radians(j2000obliquity));
 
+        constellationDisplay = new ConstellationDisplay( infoTextGroup );
+        
         var unixtime = time.getTime();
         addStars();
         addPlanets(unixtime);
+        constellationDisplay.addConstellationLabels();
+
         createBands();
         if (ssettings.get('view', 'lines')) {
             addBands();
@@ -633,8 +638,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // set earth back so pole points to declination 90 degrees.
         rotateAroundAxisAngle(earth.mesh, xaxis, -radians(j2000obliquity));
 
-        var constellationDisplay = new ConstellationDisplay( scene, infoTextGroup, camera, renderer, distance );
-        
         // either do this or put zoom in settings and do the converse assignment
         ssettings.set('view', 'zoom', camera.zoom);
         // position camera on earth
@@ -738,6 +741,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         
         function addStars () {
 
+            var star;
+            
             for ( constell in constellations ) {
                 if ( constellations.hasOwnProperty( constell ) ) {
 
@@ -745,18 +750,42 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     
                     for (var idx = 0; idx < stardata.length; idx++) {
                         
-                        var star = stardata[idx].star;
+                        star = stardata[idx].star;
                         if (!stardata[idx].star) {
                             
-                            stardata[idx].star = new Star(stardata[idx]);
+                            stardata[idx].star = new Star(stardata[ idx ]);
+                            stardata[idx].star.stardata = stardata[ idx ];
+                            constellationDisplay.addLabelsToStar( stardata[idx].star );
+
                         }
                         createFixedStar(stardata[idx].star);
+
 
                     }
                 }
                 // debug
                 //msg.innerHTML += '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + star.getDataString();
 
+            }
+
+            for ( constell in constellations ) {
+                if ( constellations.hasOwnProperty( constell ) ) {
+
+                    var stardata = constellations[ constell ].stars;
+                    
+                    for (var idx = 0; idx < stardata.length; idx++) {
+
+                        star = stardata[ idx ].star;
+
+                        // we can't do this till all the stars have been created;
+                        // only label stars that appear
+                        if ( star.mesh ) {
+                            
+                            constellationDisplay.tryAddStarLabels( star );
+
+                        }
+                    }
+                }
             }
         }
 
@@ -854,7 +883,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             scene.updateMatrixWorld();
             pos.setFromMatrixPosition(earth.mesh.matrixWorld);
             group.position.sub( pos );
-            infoTextGroup.position.sub( pos );
 
             setLatLong(cameraGroup, ssettings.get('location', 'latitude'),
                        ssettings.get('location', 'longitude'), unixtime);
@@ -918,11 +946,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     disposeGeometryAndMaterial(mesh);
                     star.mesh = null;
                 }
-                if (starTextMesh) {
-                    infoTextGroup.remove(starTextMesh); 
-                    disposeGeometryAndMaterial(starTextMesh);
-                    star.text = null;
-                }
+                constellationDisplay.removeStarLabels( star );
                 return;
             }
             var radius = baseRadius/camera.zoom;
@@ -950,6 +974,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 mesh.position.setFromSpherical( star.spherical );
                 mesh.lookAt(origin);
                 group.add(mesh);
+                star.mesh = mesh;
                 //if ( star.constell === 'UMi' ) {
 
                 // var label =
@@ -987,10 +1012,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     // up being the center of Earth
                     mesh.lookAt(origin);  
                     group.add(mesh);
+                    star.mesh = mesh;
                 }
                 mesh.material.color = color.multiplyScalar(brightness);
             }
-            star.mesh = mesh;
             mesh.star = star;
 
         }

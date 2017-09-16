@@ -432,6 +432,18 @@ Star.prototype.getConstellationName = function (idx) {
     }
 }
 
+Star.prototype.getNameColor = function () {
+
+    if ( this.constell ) {
+
+        return colors[ constellations[ this.constell ].color ];
+
+    } else {
+
+        return colors[ colors.length - 1 ];
+
+    }
+}
 
 var grey = new THREE.Color( 0x7f7f7f );
 Star.prototype.getConstellationColor = function () {

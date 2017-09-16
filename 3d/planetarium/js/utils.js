@@ -1,3 +1,5 @@
+var origin = new THREE.Vector3(0, 0, 0);
+
 var xaxis = new THREE.Vector3(1, 0, 0);
 var yaxis = new THREE.Vector3(0, 1, 0);
 var zaxis = new THREE.Vector3(0, 0, 1);
@@ -21,6 +23,7 @@ var rotateAroundAxisAngle = function(obj, axis, angle, p) {
     var pos = p || obj.position.clone();
     obj.position.sub(pos);
     obj.setRotationFromAxisAngle(axis, angle);
+    //obj.rotateOnAxis(axis, angle);
     obj.position.add(pos);
 };
 
