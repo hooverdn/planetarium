@@ -375,7 +375,7 @@ var alphaAdjustment = 0;
 
 function requestCompassCorrection() {
 
-    if ( !useCompass ) { return; }
+    //if ( !useCompass ) { return; }
 
     var httpRequest = new XMLHttpRequest();
 

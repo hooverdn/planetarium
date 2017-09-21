@@ -112,12 +112,6 @@ var processStarData = function(star) {
     stardatum.desigNo = star.desigNo;
     stardatum.bsNo = star.bsNo;
 
-    if ( stardatum.constell === 'Ser' && stardatum.longitude > 255 ) {
-        
-        stardatum.constell = 'SrC';
-
-    }
-    
     return stardatum;
 };
 

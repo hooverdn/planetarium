@@ -116,13 +116,12 @@ function projectedCoordinatesToScreen( vector, renderer ) {
     }
 }
 
-function screenCoordsToWorld( coords, camera, renderer, len ) {
+function screenCoordsToWorld( coords, camera, renderer ) {
 
     var vector = screenCoordinatesToProjected( coords, renderer, new THREE.Vector3() );
 
     vector.z = -1;
     vector.unproject( camera );
-    vector.normalize().multiplyScalar( len );
 
     return vector;
 
@@ -138,6 +137,17 @@ function screenCoordinatesToProjected( coords, renderer, vector ) {
                 - ( coords.y - heightHalf ) / heightHalf );
 
     return vector;
+}
+
+/**
+ *  Find a world unit vector that points "up" on the screen.
+ */
+function findScreenUpDirection( camera, renderer ) {
+
+    var start = screenCoordsToWorld( { x: 100, y: 200 }, camera, renderer );
+    var end = screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer );
+
+    return end.sub( start ).normalize();
 }
 
 function makeBox( x, y, w, h, box ) {

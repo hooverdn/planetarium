@@ -99,7 +99,9 @@ Planet.prototype = {}; // Object.create(Star.prototype);
 Planet.prototype.constructor = Planet;
 
 Planet.prototype.getName = function () { return this.name; };
-    
+
+Planet.prototype.getShortName = Planet.prototype.getName;
+
 Planet.prototype.getLongName = function () { return this.name; };
     
 Planet.prototype.solveKeplerEquation = function(M, e) {

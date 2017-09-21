@@ -615,6 +615,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         var solarSystem = new THREE.Group();
         group.add(solarSystem);
+        var planetInfoGroup = new THREE.Group();
+        planetInfoGroup.visible = false;
+        solarSystem.add( planetInfoGroup );
         var pointLight = new THREE.PointLight(0xffffff,
                                               ssettings.get('planets', 'sunbrightness'),
                                               distance - unit,
@@ -623,7 +626,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         solarSystem.rotateOnAxis(xaxis, radians(j2000obliquity));
 
-        constellationDisplay = new ConstellationDisplay( infoTextGroup );
+        constellationDisplay =
+            new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
         
         var unixtime = time.getTime();
         addStars();
@@ -741,8 +745,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         
         function addStars () {
 
+            var constell;
             var star;
-            
+
             for ( constell in constellations ) {
                 if ( constellations.hasOwnProperty( constell ) ) {
 
@@ -763,13 +768,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                     }
                 }
-                // debug
-                //msg.innerHTML += '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + star.getDataString();
-
             }
 
+            constellationDisplay.setUpDirection();
             for ( constell in constellations ) {
                 if ( constellations.hasOwnProperty( constell ) ) {
+                //if ( constell === 'Gem' ) {
 
                     var stardata = constellations[ constell ].stars;
                     
@@ -795,6 +799,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             if (center) {
                 planet.mesh.position.add(center);
             }
+
+            planet.spherical = new THREE.Spherical();
+            //planet.mesh.updateMatrixWorld();
+            var pos = planet.mesh.position;
+                //new THREE.Vector3().setFromMatrixPosition( planet.mesh.matrixWorld );
+            planet.spherical.setFromVector3( pos );
+
         }
 
         function addPlanets(unixtime) {
@@ -806,9 +817,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             createPlanet(mercury);
             solarSystem.add(mercury.mesh);
+            constellationDisplay.addLabelToPlanet( mercury );
             
             createPlanet(venus);
             solarSystem.add(venus.mesh);
+            constellationDisplay.addLabelToPlanet( venus );
  
             createPlanet(earth);
             solarSystem.add(earth.mesh);
@@ -823,18 +836,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             createPlanet(mars);
             solarSystem.add(mars.mesh);
+            constellationDisplay.addLabelToPlanet( mars );
 
             createPlanet(jupiter);
             solarSystem.add(jupiter.mesh);
+            constellationDisplay.addLabelToPlanet( jupiter );
 
             createPlanet(saturn);
             solarSystem.add(saturn.mesh);
+            constellationDisplay.addLabelToPlanet( saturn );
 
             createPlanet(uranus);
             solarSystem.add(uranus.mesh);
+            constellationDisplay.addLabelToPlanet( uranus );
 
             createPlanet(neptune);
             solarSystem.add(neptune.mesh);
+            constellationDisplay.addLabelToPlanet( neptune );
 
             refreshPlanets(unixtime);
         }
@@ -859,6 +877,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             
             // earth has moved - reset camera position
             setCameraPosition(unixtime);
+
+            constellationDisplay.tryAddPlanetLabel( mercury );
+            constellationDisplay.tryAddPlanetLabel( venus );
+            constellationDisplay.tryAddPlanetLabel( mars );
+            constellationDisplay.tryAddPlanetLabel( jupiter );
+            constellationDisplay.tryAddPlanetLabel( saturn );
+            constellationDisplay.tryAddPlanetLabel( uranus );
+            constellationDisplay.tryAddPlanetLabel( neptune );
+
         }
 
         var starFont;
@@ -1110,7 +1137,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 side: THREE.BackSide,
             });
 
-            var radius = distance + 5*unit;
+            var radius = distance * 1.2;
             
             // lines of longitude
             // 0 and 180 degrees
@@ -1183,7 +1210,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
             render();
-            //constellationDisplay.displayConstellations();
             
         }
 
@@ -1532,25 +1558,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     (downY - posY)*(downY - posY)
             );
 
-            // var distPrev = Math.sqrt(
-            //     (prevX - posX)*(prevX - posX) +
-            //         (prevY - posY)*(prevY - posY)
-            // );
-
-            // if ( dist > 5 ) {
-
-            //     displayMode = 0;
-
-            // } else if ( !displayMode || ( displayMode && distPrev < 50 ) ) {
-
             if ( dist < 3 ) {
 
                 constellationDisplay.nextDisplayMode();
                 refresh();
             }
-
-            //constellationDisplay.enable();
-            //constellationDisplay.displayConstellations();
 
         }
                                                         
@@ -1569,8 +1581,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     cameraControl.enable();
 
                 }
-                //constellationDisplay.enable();
-                //constellationDisplay.displayConstellations();
 
             }
         );
