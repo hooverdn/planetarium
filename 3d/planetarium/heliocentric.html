@@ -764,8 +764,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                         }
                         createFixedStar(stardata[idx].star);
-
-
+ 
                     }
                 }
             }
@@ -773,7 +772,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             constellationDisplay.setUpDirection();
             for ( constell in constellations ) {
                 if ( constellations.hasOwnProperty( constell ) ) {
-                //if ( constell === 'Gem' ) {
+                //if ( constell === 'Lyr' ) {
 
                     var stardata = constellations[ constell ].stars;
                     
@@ -786,6 +785,43 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                         if ( star.mesh ) {
                             
                             constellationDisplay.tryAddStarLabels( star );
+
+                        }
+                    }
+                }
+            }
+        }
+
+        function refreshPlanetLabels() {
+
+            constellationDisplay.setUpDirection();
+
+            constellationDisplay.tryAddPlanetLabel( mercury );
+            constellationDisplay.tryAddPlanetLabel( venus );
+            constellationDisplay.tryAddPlanetLabel( mars );
+            constellationDisplay.tryAddPlanetLabel( jupiter );
+            constellationDisplay.tryAddPlanetLabel( saturn );
+            constellationDisplay.tryAddPlanetLabel( uranus );
+            constellationDisplay.tryAddPlanetLabel( neptune );
+        }
+        
+        function refreshStarLabels() {
+            
+            for ( constell in constellations ) {
+                if ( constellations.hasOwnProperty( constell ) ) {
+                //if ( constell === 'Lyr' ) {
+
+                    var stardata = constellations[ constell ].stars;
+                    
+                    for (var idx = 0; idx < stardata.length; idx++) {
+
+                        star = stardata[ idx ].star;
+
+                        // we can't do this till all the stars have been created;
+                        // only label stars that appear
+                        if ( star.mesh ) {
+                            
+                            constellationDisplay.orientStarLabels( star );
 
                         }
                     }
@@ -877,14 +913,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             
             // earth has moved - reset camera position
             setCameraPosition(unixtime);
-
-            constellationDisplay.tryAddPlanetLabel( mercury );
-            constellationDisplay.tryAddPlanetLabel( venus );
-            constellationDisplay.tryAddPlanetLabel( mars );
-            constellationDisplay.tryAddPlanetLabel( jupiter );
-            constellationDisplay.tryAddPlanetLabel( saturn );
-            constellationDisplay.tryAddPlanetLabel( uranus );
-            constellationDisplay.tryAddPlanetLabel( neptune );
 
         }
 
@@ -1209,6 +1237,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
+            refreshPlanetLabels();
+            refreshStarLabels();
             render();
             
         }

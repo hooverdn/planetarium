@@ -73,7 +73,7 @@ function createLabelPlane( color, label, fontSize, opacity, split ) {
     var labels = split ? label.split( ' ' ) : [ label ];
 
     fontSize = fontSize || 24;
-    opacity = opacity || ( baseOpacity - 0.25 );
+    opacity = opacity || ( baseOpacity );
     //color.multiplyScalar( opacity );
     var font = fontSize + "px sans-serif";
     
@@ -169,16 +169,18 @@ function createLabel( color, label, fontSize, opacity, split, scaleFactor ) {
     
     if ( label.length <= 2 ) {
 
-        obj = createLabelSprite( color, label, fontSize, opacity, split );
+        //obj = createLabelSprite( color, label, fontSize, opacity, split );
+        obj = createLabelPlane( color, label, fontSize, opacity, split );
 
     } else {
 
-        obj = createLabelPlane( color, label, fontSize, opacity, scaleFactor, split );
+        obj = createLabelPlane( color, label, fontSize, opacity, split );
 
     }
 
     if (obj) obj.label = label;
     return obj;
+
 }
 
 /**
@@ -733,6 +735,28 @@ ConstellationDisplay.prototype = {
         }
     },
 
+    orientStarLabels: function ( star ) {
+
+        if ( star.letterLabel && star.shortNameLabel === star.letterLabel ) {
+
+            this.orientStarLabel( star, 'letterLabel' );
+            
+        } else {
+
+            if ( star.shortNameLabel ) {
+            
+                this.orientStarLabel( star, 'shortNameLabel' );
+
+            }
+
+            if ( star.letterLabel ) {
+
+                this.orientStarLabel( star, 'letterLabel' );
+
+            }
+        }
+    },
+
     tryAddStarLabel: function ( star, labelName, labelGroup ) {
 
         var arcList = this.checkStarNeighbors( star,
@@ -786,14 +810,7 @@ ConstellationDisplay.prototype = {
             star[ labelName ].position.setFromSpherical( star[ labelName ].spherical );
             labelGroup.add( star[ labelName ] );
 
-            if ( !star[ labelName ].isSprite ) {
-
-                star[ labelName ].up.copy( this.up );
-
-                var axis = star.mesh.position.clone().sub( star[ labelName ].position).normalize();
-                star[ labelName ].up.projectOnPlane( axis ).normalize();//applyAxisAngle( axis, angle );
-                star[ labelName ].lookAt( origin );
-            }
+            this.orientStarLabel( star, labelName );
             return true;
 
         } else {
@@ -801,6 +818,23 @@ ConstellationDisplay.prototype = {
             console.log( 'No room for star label ' +
                          star.getShortName() + ', ' + labelName );
             return false;
+
+        }
+    },
+
+    orientStarLabel: function ( star, labelName ) {
+
+        if ( !star[ labelName ].isSprite ) {
+
+            star[ labelName ].up.copy( this.up );
+
+            if ( star[ labelName ].label.length > 2 ) {
+
+                var axis = star.mesh.position.clone().sub( star[ labelName ].position).normalize();
+                star[ labelName ].up.projectOnPlane( axis ).normalize();//applyAxisAngle( axis, angle );
+
+            }
+            star[ labelName ].lookAt( this.camera.position );
 
         }
     },
@@ -813,7 +847,6 @@ ConstellationDisplay.prototype = {
             
             setScaleFactor( planet.shortNameLabel, planet.distance*unit/1200 );
             this.tryAddStarLabel( planet, 'shortNameLabel', this.planetInfoGroup );
-
                  
         }
 
