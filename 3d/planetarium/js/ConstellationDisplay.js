@@ -63,6 +63,77 @@ function createLabelSprite( color, label, fontSize, opacity, split ) {
 
 }
 
+var textureCache = {};
+
+function getTextureData( labels, fontSize, opacity ) {
+
+    var font = fontSize + "px sans-serif";
+    var key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
+
+    var textureData = textureCache[ key ];
+
+    if ( !textureData ) {
+
+        var canvas = document.createElement('canvas');
+	    var context = canvas.getContext('2d');
+
+        context.font = font;
+
+        var ascends =  stringAscends( labels );
+        var descends = stringDescends( labels );
+
+        var coascent = ascends ? 0 : fontSize/8;
+        var codescent = descends ? 0 : fontSize/8;
+        var descent = descends ? fontSize/8 : 0;
+        var lineHeight = fontSize * 8/6 - coascent - codescent;
+
+        var height = labels.length * lineHeight;
+        var width = 0;
+        var metrics;
+        var idx;
+        for ( idx = 0; idx < labels.length; idx++ ) {
+
+            metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
+            width = Math.max( width, metrics.width );
+
+        }
+
+        canvas.width = Math.pow( 2, Math.ceil( Math.log2( width ) ) );
+        canvas.height = Math.pow( 2, Math.ceil( Math.log2( height ) ) );
+        htOffset = ( canvas.height - height ) / 2;
+    
+        context.font = font;
+        context.textAlign = 'center';
+        context.fillStyle = 'rgb(' +
+            Math.round( 255 * opacity ) + ',' +
+            Math.round( 255 * opacity ) + ',' +
+            Math.round( 255 * opacity ) + ')';
+
+        for ( idx = 0; idx < labels.length; idx++ ) {
+
+            context.fillText(
+                labels[ idx ],
+                canvas.width/2,
+                htOffset + ( idx + 1 ) * lineHeight - descent - fontSize/4
+            );
+
+        }
+
+        textureData = {
+
+            texture: new THREE.CanvasTexture( canvas ),
+            width: width,
+            height: height
+
+        };
+
+        textureCache[ key ] = textureData;
+    }
+
+    return textureData;
+
+}
+
 function createLabelPlane( color, label, fontSize, opacity, split ) {
 
     if ( !label ) return null;
@@ -72,73 +143,27 @@ function createLabelPlane( color, label, fontSize, opacity, split ) {
 
     var labels = split ? label.split( ' ' ) : [ label ];
 
-    fontSize = fontSize || 24;
+    fontSize = fontSize || 24;    
     opacity = opacity || ( baseOpacity );
     //color.multiplyScalar( opacity );
-    var font = fontSize + "px sans-serif";
+
+    var textureData = getTextureData( labels, fontSize, opacity );
+    var texture = textureData.texture;
     
-    var canvas = document.createElement('canvas');
-	var context = canvas.getContext('2d');
-
-    context.font = font;
-    
-    var coascent = stringAscends( label ) ? 0 : fontSize/8;
-    var codescent = stringDescends( label ) ? 0 : fontSize/8;
-    var descent = stringDescends( label ) ? fontSize/8 : 0;
-    var lineHeight = fontSize * 8/6 - coascent - codescent;
-
-    var height = labels.length * lineHeight;
-    var width = 0;
-    var metrics;
-    var idx;
-    for ( idx = 0; idx < labels.length; idx++ ) {
-
-        metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
-        width = Math.max( width, metrics.width );
-
-    }
-
-    canvas.width = Math.pow( 2, Math.ceil( Math.log2( width ) ) );
-    canvas.height = Math.pow( 2, Math.ceil( Math.log2( height ) ) );
-    htOffset = ( canvas.height - height ) / 2;
-    
-    context.font = font;
-    context.textAlign = 'center';
-    //opacity = Math.round( opacity * 255 );
-    //context.fillStyle = 'rgb(' + opacity + ',' + opacity + ',' + opacity + ')';
-    context.fillStyle = 'rgb(' +
-        Math.round( 255 * opacity ) + ',' +
-        Math.round( 255 * opacity ) + ',' +
-        Math.round( 255 * opacity ) + ')';
-    //context.fillStyle = '#' + color.getHexString(); //'rgb(' + color.r + ',' + color.g + ',' + color.b + ')';
-    //console.log( context.fillStyle );
-
-    //context.fillText( label, context.width/2, canvas.height - descent - fontSize/4 ); 
-    for ( idx = 0; idx < labels.length; idx++ ) {
-
-        context.fillText(
-            labels[ idx ],
-            canvas.width/2,
-            htOffset + ( idx + 1 ) * lineHeight - descent - fontSize/4
-        );
-
-    }
-
-    var texture = new THREE.CanvasTexture( canvas );
-
 	var material = new THREE.MeshBasicMaterial(
 
 		{ alphaMap: texture,
           transparent: true,
-          opacity: opacity,
           color: color,
-          side: THREE.DoubleSide }
+          side: THREE.FrontSide }
 
     );
 	var geometry = new THREE.PlaneBufferGeometry( 1, 1 );
     var mesh = new THREE.Mesh( geometry, material );
+    var width = textureData.width;
+    var height = textureData.height;
     mesh.radius = Math.sqrt( width * width + height * height ) / 2;
-    mesh.scale.set( canvas.width, canvas.height, 1 );
+    mesh.scale.set( texture.image.width, texture.image.height, 1 );
     mesh.scaleFactor = 1;
     
     return mesh;

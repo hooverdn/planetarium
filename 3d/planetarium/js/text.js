@@ -93,14 +93,37 @@ function charDescends( ch ) {
 // both ascenders and descenders - they *will* have ascenders as there
 // will either be a numerical identifier or a capitalized name.
 
-function stringAscends( str ) {
+function stringAscends( strs ) {
 
-    return str.length > 1 || charAscends( str );
+    switch (strs.length) {
 
+    case 0:
+        return false;
+
+    case 1: 
+        var str = strs[ 0 ];
+        return str.length > 1 || charAscends( str );
+
+    default:
+        return true;
+
+    }
 }
 
-function stringDescends( str ) {
+function stringDescends( strs ) {
 
-    return str.length > 1 || charDescends( str );
+    switch (strs.length) {
 
+    case 0:
+        return false;
+
+    case 1: 
+        var str = strs[ 0 ];
+        return str.length > 1 || charDescends( str );
+
+    default:
+        return true;
+
+    }
 }
+
