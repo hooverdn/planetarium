@@ -806,12 +806,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         
         function refreshStarLabels() {
-            
+
             for ( constell in constellations ) {
+
                 if ( constellations.hasOwnProperty( constell ) ) {
                 //if ( constell === 'Lyr' ) {
 
-                    var stardata = constellations[ constell ].stars;
+                    var constellation = constellations[ constell ];
+                    constellationDisplay.orientConstellationLabels( constellation );
+                    var stardata = constellation.stars;
                     
                     for (var idx = 0; idx < stardata.length; idx++) {
 
@@ -838,9 +841,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             planet.spherical = new THREE.Spherical();
             //planet.mesh.updateMatrixWorld();
-            var pos = planet.mesh.position;
+            var pos = planet.mesh.position.clone();
                 //new THREE.Vector3().setFromMatrixPosition( planet.mesh.matrixWorld );
-            planet.spherical.setFromVector3( pos );
+            planet.spherical.setFromVector3( pos.sub( camera.position ) );
 
         }
 

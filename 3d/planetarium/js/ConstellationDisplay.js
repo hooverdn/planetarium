@@ -377,8 +377,16 @@ var ConstellationDisplay = function ( infoTextGroup, planetInfoGroup,
 
     this.displayGroups = [];
     this.shortNameGroup = new THREE.Group();
-    this.letterGroup = new THREE.Group();
     this.commonGroup = new THREE.Group();
+    this.letterGroup = new THREE.Group();
+    this.letterGroup.visible = false;
+    this.shortNameGroup.visible = false;
+    this.commonGroup.visible = false;
+    this.infoTextGroup.add( this.commonGroup );
+    this.infoTextGroup.add( this.letterGroup );
+    this.infoTextGroup.add( this.shortNameGroup );
+    
+
     this.planetInfoGroup = planetInfoGroup;
     this.displayGroups.push( this.shortNameGroup );
     this.displayGroups.push( this.letterGroup );
@@ -421,19 +429,19 @@ ConstellationDisplay.prototype = {
 
             if ( this.displayMode === idx + 1 ) {
 
-                this.infoTextGroup.add( this.displayGroups[ idx ] );
-                this.infoTextGroup.add( this.commonGroup );
+                this.displayGroups[ idx ].visible = true;
+                this.commonGroup.visible = true;
                 this.planetInfoGroup.visible = true;
 
             } else {
                 
-                this.infoTextGroup.remove( this.displayGroups[ idx ] );
+                this.displayGroups[ idx ].visible = false;
 
             }
         }
         if ( this.displayOff() ) {
 
-            this.infoTextGroup.remove( this.commonGroup );
+            this.commonGroup.visible = false;
             this.planetInfoGroup.visible = false;
 
         }
@@ -467,9 +475,26 @@ ConstellationDisplay.prototype = {
 
     checkStarNeighbors: function ( star1, arcList, labelName ) {
 
+        var planets = [ earth, sun, moon, mercury, venus, mars,
+                        jupiter, saturn, uranus, neptune ];
+        for ( var idx = 0; idx < planets.length; idx++ ) {
+
+            var planet = planets[ idx ];
+            
+            if ( planet.spherical ) {
+
+                arcList = this.checkStarNeighbor1( star1, arcList, labelName, planet );
+
+                if ( arcList.length === 0 ) {
+
+                    return arcList;
+
+                }
+            }
+        }
+        
         var constell;
         for ( var cstl in constellations ) {
-
 
             // XXX: just check constellations adjacent to star's constellation?
             
@@ -482,67 +507,78 @@ ConstellationDisplay.prototype = {
                     var stardata = constell.stars[ idx ];
                     var star = stardata.star;
 
-                    if ( star && star.mesh && star !== star1 ) {
+                    arcList = this.checkStarNeighbor1( star1, arcList, labelName, star );
 
-                        arcList = this.checkStarNeighbor(
-                            star1,
-                            arcList,
-                            labelName,
-                            star.mesh.position,
-                            star.spherical,
-                            star.mesh.geometry.parameters.radius
-                        );
+                    if ( arcList.length === 0 ) {
 
-                        if ( star[ labelName ] && star[ labelName ].spherical ) {
+                        return arcList;
 
-                            // label has been positioned
-                            if ( star[ labelName ].height ) {
-
-                                // label is long text in a fixed rectangle
-                                // label is in a "spherical" sprite
-                                arcList = this.checkStarNeighborBox(
-
-                                    star1,
-                                    arcList,
-                                    labelName,
-                                    star[ labelName ].position,
-                                    star[ labelName ].spherical,
-                                    star[ labelName ].radius,
-                                    star[ labelName ].width,
-                                    star[ labelName ].height,
-                                    star[ labelName ].angle,
-                                
-                                );
-                                
-                            } else {
-
-                                // label is in a "spherical" sprite
-                                arcList = this.checkStarNeighbor(
-
-                                    star1,
-                                    arcList,
-                                    labelName,
-                                    star[ labelName ].position,
-                                    star[ labelName ].spherical,
-                                    star[ labelName ].radius,
-                                
-                                );
-
-                            }
-                            
-                        }
                     }
-
-                    if ( arcList.length === 0 )
-                        return [];
-
                 }
             }
         }
 
         return arcList;
+
     },
 
+    checkStarNeighbor1: function ( star1, arcList, labelName, star ) {
+
+        if ( star && star.mesh && star !== star1 ) {
+
+            arcList = this.checkStarNeighbor(
+                star1,
+                arcList,
+                labelName,
+                star.mesh.position,
+                star.spherical,
+                star.mesh.geometry.parameters.radius
+            );
+
+            if ( star[ labelName ] && star[ labelName ].spherical ) {
+
+                // label has been positioned
+                if ( star[ labelName ].height ) {
+
+                    // label is long text in a fixed rectangle
+                    // label is in a "spherical" sprite
+                    arcList = this.checkStarNeighborBox(
+
+                        star1,
+                        arcList,
+                        labelName,
+                        star[ labelName ].position,
+                        star[ labelName ].spherical,
+                        star[ labelName ].radius,
+                        star[ labelName ].width,
+                        star[ labelName ].height,
+                        star[ labelName ].angle,
+                                
+                    );
+                                
+                } else {
+
+                    // label is in a "spherical" sprite
+                    arcList = this.checkStarNeighbor(
+
+                        star1,
+                        arcList,
+                        labelName,
+                        star[ labelName ].position,
+                        star[ labelName ].spherical,
+                        star[ labelName ].radius,
+                                
+                    );
+
+                }
+
+            }
+        }
+
+        return arcList;
+
+    },
+    
     checkStarNeighbor: function (
 
         star1, arcList, labelName,
@@ -788,6 +824,17 @@ ConstellationDisplay.prototype = {
                                                [ { left: 0, right: twoPi } ],
                                                labelName );
 
+        if ( arcList.length === 0 && labelName === 'shortNameLabel' ) {
+
+            // if short label not ok, try putting letter instead.
+            star.shortNameLabel = createLabel( star.getNameColor(),
+                                               star.letterLabel.label );
+            arcList = this.checkStarNeighbors( star,
+                                               [ { left: 0, right: twoPi } ],
+                                               labelName );
+
+        }
+
         if ( arcList.length > 0 ) {
 
             // first, rejoin any intervals split at 0, 2pi
@@ -864,6 +911,24 @@ ConstellationDisplay.prototype = {
         }
     },
 
+    orientConstellationLabels: function ( constellation ) {
+
+        var labelObjs = constellation.labelObjs;
+        if ( !labelObjs ) return;
+        var labelObj;
+        for ( var idx = 0; idx < labelObjs.length; idx++ ) {
+
+            labelObj = labelObjs[ idx ];
+
+            //if ( !labelObj.isSprite ) {
+
+                labelObj.up.copy( this.up );
+                labelObj.lookAt( this.camera.position );
+
+            //}
+        }
+    },
+    
     tryAddPlanetLabel: function ( planet ) {
 
         this.planetInfoGroup.remove( planet.shortNameLabel );
@@ -895,7 +960,7 @@ ConstellationDisplay.prototype = {
     addConstellationLabels: function() {
 
         var constell;
-        var sprite, spritePos;
+        var labelObj, labelPos;
         var split = true;
         
         for ( var cstl in constellations ) {
@@ -903,37 +968,39 @@ ConstellationDisplay.prototype = {
             if ( cstl !== '' && constellations.hasOwnProperty( cstl ) ) {
 
                 constell = constellations[ cstl ];
-                constell.sprites = [];
+                constell.labelObjs = [];
 
-                for ( var idx = 0; idx < constell.spritePos.length; idx++ ) {
+                for ( var idx = 0; idx < constell.labelPos.length; idx++ ) {
 
-                    spritePos = constell.spritePos[ idx ];
-                    sprite = createLabelSprite(
+                    labelPos = constell.labelPos[ idx ];
+                    labelObj = createLabelPlane(
                     
                         colors[ constell.color ],
                         constell.nom,
-                        28,
+                        30,
                         baseOpacity - 0.2,
                         split
 
                     );
-                    setScaleFactor( sprite, unit / 2.5 );
+                    setScaleFactor( labelObj, unit / 2.5 );
 
-                    sprite.spherical = new THREE.Spherical(
+                    labelObj.spherical = new THREE.Spherical(
 
                         distance * 1.0002,
-                        radians( 90 - spritePos.latitude ),
-                        radians( 90 + spritePos.longitude )
+                        radians( 90 - labelPos.latitude ),
+                        radians( 90 + labelPos.longitude )
 
                     );
 
-                    sprite.position.setFromSpherical( sprite.spherical );
+                    labelObj.position.setFromSpherical( labelObj.spherical );
 
-                    this.commonGroup.add( sprite );
+                    this.commonGroup.add( labelObj );
 
-                    constell.sprites.push( sprite );
+                    constell.labelObjs.push( labelObj );
 
                 }
+                this.orientConstellationLabels( constell );
+
             }
         }
     },
