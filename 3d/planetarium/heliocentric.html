@@ -586,7 +586,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         // }
 
-        var useDeviceOrientation = false;
+        //var useDeviceOrientation = false;
         if ( 'ondeviceorientationabsolute' in window ) {
 
             window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
@@ -731,11 +731,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             setNumber('view', 'rotation');
 
         }
-        if ( useDeviceOrientation ) {
+        // if ( useDeviceOrientation ) {
 
-            cameraControl.disable();
+        //     cameraControl.disable();
 
-        }
+        // }
         
         var options1 = { passive: false };
         var options = { capture: true, passive: false };
@@ -1709,11 +1709,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             },
             function () {
 
-                if ( !useDeviceOrientation ) {
+                //if ( !useDeviceOrientation ) {
                     
                     cameraControl.enable();
 
-                }
+                //}
 
             }
         );

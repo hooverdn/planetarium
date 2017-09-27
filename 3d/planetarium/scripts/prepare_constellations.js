@@ -51,7 +51,7 @@ var constellations = {
            explan: 'Ploughman',
            neighbors: [ 'Com', 'CrB', 'CVn', 'Dra', 'Her', 'Ser', 'UMa', 'Vir', ] },
     Cae: { abbr: 'Cae', nom: 'Caelum', gen: 'Caeli',
-           labelPos: [ { latitude: -38, longitude: 66 } ],
+           labelPos: [ { latitude: -42, longitude: 76 } ],
            explan: 'Sky',
            neighbors: [ 'Col', 'Dor', 'Eri', 'For', 'Hor', 'Lep', 'Pic' ] },
     Cam: { abbr: 'Cam', nom: 'Camelopardalis', gen: 'Camelopardalis',
@@ -105,7 +105,7 @@ var constellations = {
     Col: { abbr: 'Col', nom: 'Columba', gen: 'Columbae',
            labelPos: [ { latitude: -30, longitude: 90 } ],
            explan: 'Dove',
-           neighbors: [ 'Dor', 'Lep', 'Pic', 'Pup' ] },
+           neighbors: [ 'Dor', 'Eri', 'Lep', 'Pic', 'Pup' ] },
     Com: { abbr: 'Com', nom: 'Coma Berenices', gen: 'Comae Berenices',
            labelPos: [ { latitude: 22, longitude: 195 } ],
            explan: 'Berenice\'s Hair',
@@ -193,7 +193,7 @@ var constellations = {
            labelPos: [ { latitude: 17, longitude: 160 } ],
            neighbors: [ 'LMi', 'Lyn', 'Sex', 'UMa', 'Vir', ] },
     LMi: { abbr: 'LMi', nom: 'Leo Minor', gen: 'Leonis Minoris',
-           labelPos: [ { latitude: 36, longitude: 150 } ],
+           labelPos: [ { latitude: 33, longitude: 157 } ],
            explan: 'Lesser Lion',
            neighbors: [ 'Lyn', 'UMa' ] },
     Lep: { abbr: 'Lep', nom: 'Lepus', gen: 'Leporis',
@@ -462,12 +462,12 @@ if ( found ) {
     var writer = fs.createWriteStream( process.argv[ 2 ] );
 
     writer.write( 'var colors = [\n\n' );
-    writer.write( "     'hsl(0,70%,80%)',\n" );
-    writer.write( "     'hsl(60,60%,70%)',\n" );
-    writer.write( "     'hsl(120,50%,65%)',\n" );
-    writer.write( "     'hsl(180,80%,65%)',\n" );
-    writer.write( "     'hsl(240,100%,80%)',\n" );
-    writer.write( "     'hsl(300,90%,75%)',\n" );
+    writer.write( "     'hsl(0,100%,65%)',\n" );
+    writer.write( "     'hsl(60,100%,65%)',\n" );
+    writer.write( "     'hsl(120,100%,65%)',\n" );
+    writer.write( "     'hsl(180,100%,65%)',\n" );
+    writer.write( "     'hsl(240,100%,65%)',\n" );
+    writer.write( "     'hsl(300,100%,65%)',\n" );
     writer.write( "     'grey',\n\n" );
     writer.write( '];\n\n' );
 
