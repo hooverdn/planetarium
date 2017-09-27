@@ -95,13 +95,18 @@ function setBoolean(section, item) {
     document.getElementById(item).value = value ? 'true' : 'false';
 }
 
+var devicePosition;
 function setLocationValues() {
     var latitude = ssettings.get('location', 'latitude');
     var longitude = ssettings.get('location', 'longitude');
     if (latitude == 500 || longitude == 500) {
         // geolocate
         if (navigator && navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+            if (devicePosition) {
+                successCallback(devicePosition);
+            } else {
+                navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+            }
             return;
         }
         // use backup values
@@ -428,9 +433,13 @@ function clearCompassCorrection() {
 
 }
 
+var lastTrueAlpha = -1000;
+var lastBeta = -1000;
+
 function setTrueNorth() {
 
-    alphaAdjustment = lastAlpha;
+    alphaAdjustment = lastTrueAlpha;
+    needAlphaAdjustment = false;
 
 }
 

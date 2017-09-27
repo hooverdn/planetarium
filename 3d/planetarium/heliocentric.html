@@ -32,9 +32,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <link rel="stylesheet" href="css/controlstyle.css">
 
 
+  <!--<script src="http://10.0.0.5:8888/target/target-script-min.js"></script>-->
+
   <script type="text/javascript" src="js/three.js/three.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
-  <script type="text/javascript" src="js/CameraControl.js"></script> 
+  <script type="text/javascript" src="js/CameraControl.js"></script>
   <script type="text/javascript" src="js/utils.js"></script>
   <script type="text/javascript" src="js/time.js"></script>
   <script type="text/javascript" src="js/text.js"></script>
@@ -503,6 +505,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </div>
 
 <script type="text/javascript">
+
     function allowDrop(ev) {
         ev.preventDefault();
     }
@@ -541,8 +544,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         // Disable mouse events because touch events generate them,
         // and we don't want duplicates.  This is a very rough test.
-        var disableMouseEvents = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
-            navigator.userAgent.indexOf( 'Android' ) >= 0;
+        var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+        var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
+        var disableMouseEvents = isMobile || isAndroid;
+
 
         // Another rough test for "should we request full-screen?"
         // var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
@@ -551,6 +556,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
+        if ( isApple && isMobile ) {
+
+            // declared at end of contextmenu.js
+            contextMenu = document.getElementById( 'controls' );
+            contextMenu.style.width = '100%';
+            contextMenu.style.height = '100%';
+            contextMenu.style[ 'font-size' ] = '48pt';
+
+        }
+        
         // if ( requestFullScreen && screenfull.enabled ) {
 
         //     if ( !screenfull.isFullScreen ) {
@@ -572,13 +587,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // }
 
         var useDeviceOrientation = false;
-        if ( 'ondeviceorientation' in window ||
-             ( isApple && window.DeviceOrientationEvent ) ) {
-            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
-        }
-
         if ( 'ondeviceorientationabsolute' in window ) {
+
             window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
+
+        } else if ( 'ondeviceorientation' in window ||
+                    ( isApple && window.DeviceOrientationEvent ) ) {
+
+            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
+
         }
 
         var raycaster = new THREE.Raycaster();
@@ -630,8 +647,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
         
         var unixtime = time.getTime();
-        addStars();
         addPlanets(unixtime);
+        addStars();
         constellationDisplay.addConstellationLabels();
 
         createBands();
@@ -693,6 +710,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             return angles;
         }
         cameraControl.changeCallback = function (elevation, rotation) {
+
             if (elevation > 89) {
                 elevation = 89;
             } else if ( elevation < 0 ) {
@@ -723,7 +741,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var options = { capture: true, passive: false };
         
         // add the output of the renderer to the html element
-        document.getElementById("WebGL-output").appendChild(renderer.domElement);
+        var webglDiv = document.getElementById("WebGL-output");
+        // this helps with iOS
+        webglDiv.style.width = '100%';
+        webglDiv.style.height = '100%';
+
+        webglDiv.appendChild(renderer.domElement);
+        
 
         if ( !disableMouseEvents ) {
             
@@ -749,6 +773,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var star;
 
             for ( constell in constellations ) {
+
                 if ( constellations.hasOwnProperty( constell ) ) {
 
                     var stardata = constellations[ constell ].stars;
@@ -764,7 +789,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                         }
                         createFixedStar(stardata[idx].star);
- 
+
                     }
                 }
             }
@@ -1253,7 +1278,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             // setting time will trigger a refresh
             setTimeout(refreshSeries, 15000);
         }
-        
+
         loadEarthTexture();
         loadFont();
         // sprites on background don't appear
@@ -1422,11 +1447,35 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
         }
 
+        var savedTouches = [];
+        var initialDistance = 0;
+        var initialZoom = 0;
+        
         var contextTimeout = null;
         function onDocumentTouchStart( event ) {
 
             var touches = event.changedTouches || event.touches;
 
+            for ( var idx = 0; idx < touches.length; idx++ ) {
+
+                console.log( 'onDocumentTouchStart, touches = (' +
+                             touches[idx].pageX + ', ' + touches[idx].pageY +')' );
+                savedTouches.push( touches[ idx ] );
+
+            }
+            if ( savedTouches.length === 2 ) {
+
+                var diffX = savedTouches[ 0 ].pageX - savedTouches[ 1 ].pageX;
+                var diffY = savedTouches[ 0 ].pageY - savedTouches[ 1 ].pageY;
+
+                initialDistance = Math.sqrt( diffX * diffX + diffY * diffY );
+                initialZoom = ssettings.get( 'view', 'zoom' );
+                console.log( 'touchstart, initialDistance ' + initialDistance +
+                             ', initialZoom ' + initialZoom );
+                             
+
+            }
+            
             switch ( touches.length ) {
 
             case 1:
@@ -1435,9 +1484,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 downX = touches[0].pageX;
                 downY = touches[0].pageY;
 
-                //constellationDisplay.disable();
+                break;
 
-                if ( isApple ) {
+            default:
+                break;
+
+            }
+
+            if ( isApple ) {
+
+                if ( savedTouches.length === 1 ) {
 
                     contextTimeout = setTimeout(
                         function () {
@@ -1445,14 +1501,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                             contextMenu.listener( { x: downX, y: downY } ); },
                         500 );
 
+                } else if ( contextTimeout ) {
+
+                    clearTimeout( contextTimeout );
+                    contextTimeout = null;
+
                 }
-                
-                break;
-
-            default:
-                break;
-
             }
+                
+            ev.preventDefault();
+            ev.stopProgagation();
+
         }
 
         function onDocumentMouseMove( event ) {
@@ -1545,11 +1604,45 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         function onDocumentTouchMove( event ) {
             
-            if ( isApple && contextTimeout ) {
+            var touches = event.changedTouches || event.touches;
 
-                clearTimeout( contextTimeout );
+            if ( touches.length === 2 ) {
 
+                var diffX = touches[ 0 ].pageX - touches[ 1 ].pageX;
+                var diffY = touches[ 0 ].pageY - touches[ 1 ].pageY;
+
+                var dist = Math.sqrt( diffX * diffX + diffY * diffY );
+
+                var zoom = initialZoom * ( dist / initialDistance );
+                setNumber( 'view', 'zoom', zoom );
+                ssettings.set( 'view', 'zoom', zoom );
+
+                console.log( 'touchmove, dist ' + dist + ', zoom ' +
+                             initialZoom * ( dist / initialDistance ) );
+                ev.preventDefault();
+                ev.stopProgagation();
+
+                if ( isApple && contextTimeout ) {
+
+                    clearTimeout( contextTimeout );
+                    contextTimeout = null;
+
+                }
+
+            } else if ( isApple && touches.length === 1 ) {
+
+                if ( touches[ 0 ].pageX - downX > 5 ||
+                     touches[ 0 ].pageY - downY > 5 ) {
+
+                    clearTimeout( contextTimeout );
+                    contextTimeout = null;
+
+                }
             }
+
+            ev.preventDefault();
+            ev.stopProgagation();
+
         }
 
         //var lastTouch;
@@ -1558,8 +1651,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             var touches = event.changedTouches || event.touches;
 
             console.log( 'touches.length ' + touches.length );
-            console.log( 'onDocumentTouchEnd, touches = (' +
-                         touches[0].pageX + ', ' + touches[0].pageY +')' );
+            for ( var idx = 0; idx < touches.length; idx++ ) {
+
+                savedTouches.pop();
+                
+            }
 
             switch ( touches.length ) {
 
@@ -1580,6 +1676,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 break;
 
             }
+
+            ev.preventDefault();
+            ev.stopProgagation();
+
         }
 
         function mouseUp( posX, posY ) {
@@ -1701,12 +1801,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ssettings.addListener('time', 'timeset', timeUpdate);
         ssettings.addListener('time', 'restore', timeUpdate);
 
-        var lastTrueAlpha = -1000;
-        var lastBeta = -1000;
-
         function absoluteOrientationHandler( e ) {
 
-            useDeviceOrientation = true;
+            //useDeviceOrientation = true;
             cameraControl.disable;
 
             compassHeading = 360 - e.alpha + compassCorrection;
@@ -1719,7 +1816,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             // we can't really tell if we are going to get device
             // orientation events until we get them
 
-            useDeviceOrientation = true;
+            //useDeviceOrientation = true;
             cameraControl.disable;
             
             var rawAlpha = 360 - e.alpha;

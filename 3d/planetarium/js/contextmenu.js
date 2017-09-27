@@ -59,16 +59,29 @@ var initContextMenu = function( onVisible, onInvisible) {
         windowWidth = window.innerWidth;
         windowHeight = window.innerHeight;
 
-        if ( (windowWidth - clickCoordsX) < menuWidth ) {
-            menu.style.left = windowWidth - menuWidth + 'px';
+        // we should look at screen size among other things to decide how to do the menu
+        var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+        var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+
+        if ( isMobile && isApple ) {
+
+            menu.style.left = '0px';
+            menu.style.top = '0px';
+
         } else {
-            menu.style.left = (clickCoordsX - 15) + 'px';
+            
+            if ( (windowWidth - clickCoordsX) < menuWidth ) {
+                menu.style.left = windowWidth - menuWidth + 'px';
+            } else {
+                menu.style.left = (clickCoordsX - 15) + 'px';
+            }
+            if ( (windowHeight - clickCoordsY) < menuHeight ) {
+                menu.style.top = windowHeight - menuHeight + 'px';
+            } else {
+                menu.style.top = (clickCoordsY - 15) + 'px';
+            }
         }
-        if ( (windowHeight - clickCoordsY) < menuHeight ) {
-            menu.style.top = windowHeight - menuHeight + 'px';
-        } else {
-            menu.style.top = (clickCoordsY - 15) + 'px';
-        }
+
     }
 
     

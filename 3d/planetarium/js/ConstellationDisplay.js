@@ -356,7 +356,7 @@ function removeArcInList( arc, arcList ) {
         return arcList;
 
     }
-    
+
     var newList = [];
     for ( var idx = 0; idx < arcList.length; idx++ ) {
 
@@ -386,14 +386,13 @@ var ConstellationDisplay = function ( infoTextGroup, planetInfoGroup,
     this.infoTextGroup.add( this.letterGroup );
     this.infoTextGroup.add( this.shortNameGroup );
     
-
     this.planetInfoGroup = planetInfoGroup;
     this.displayGroups.push( this.shortNameGroup );
     this.displayGroups.push( this.letterGroup );
     
     this.displayMode = 0;
     this.enabled = true;
-    
+
 };
 
 
