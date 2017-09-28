@@ -591,8 +591,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
 
-        } else if ( 'ondeviceorientation' in window ||
-                    ( isApple && window.DeviceOrientationEvent ) ) {
+        }
+
+        if ( 'ondeviceorientation' in window ||
+             ( isApple && window.DeviceOrientationEvent ) ) {
 
             window.addEventListener('deviceorientation', deviceOrientationHandler, false);
 
@@ -1508,9 +1510,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                 }
             }
-                
-            ev.preventDefault();
-            ev.stopProgagation();
 
         }
 
@@ -1640,9 +1639,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 }
             }
 
-            ev.preventDefault();
-            ev.stopProgagation();
-
         }
 
         //var lastTouch;
@@ -1677,9 +1673,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             }
 
-            ev.preventDefault();
-            ev.stopProgagation();
-
         }
 
         function mouseUp( posX, posY ) {
@@ -1691,7 +1684,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     (downY - posY)*(downY - posY)
             );
 
-            if ( dist < 3 ) {
+            console.log( 'mouseUp, dist ' + dist );
+            if ( dist < 10 ) {
 
                 constellationDisplay.nextDisplayMode();
                 refresh();
