@@ -551,7 +551,7 @@ ConstellationDisplay.prototype = {
                         star[ labelName ].radius,
                         star[ labelName ].width,
                         star[ labelName ].height,
-                        star[ labelName ].angle,
+                        star[ labelName ].angle
                                 
                     );
                                 
@@ -565,7 +565,7 @@ ConstellationDisplay.prototype = {
                         labelName,
                         star[ labelName ].position,
                         star[ labelName ].spherical,
-                        star[ labelName ].radius,
+                        star[ labelName ].radius
                                 
                     );
 
@@ -581,7 +581,7 @@ ConstellationDisplay.prototype = {
     checkStarNeighbor: function (
 
         star1, arcList, labelName,
-        position, spherical, radius,
+        position, spherical, radius
 
     ) {
 
@@ -636,7 +636,7 @@ ConstellationDisplay.prototype = {
 
         star1, arcList, labelName,
         position, spherical, radius,
-        angle, width, height,
+        angle, width, height
 
     ) {
 
@@ -873,7 +873,7 @@ ConstellationDisplay.prototype = {
 
                 star.spherical.radius * 1.0001,
                 phi,
-                theta,
+                theta
 
             );
 
