@@ -318,7 +318,7 @@ function restoreTimeDefaults() {
     time.setRate(ssettings.get('time', 'rate'));
 
     if (ssettings.get('time', 'realtime')) {
-        time.setTime(Date.now);
+        time.setTime(Date.now());
     } else {
         time.setTime('time', 'timeset');
     }
