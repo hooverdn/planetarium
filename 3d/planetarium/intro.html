@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Planetarium Introduction</title>
+    <title>About The Planetarium</title>
 
     <link rel="stylesheet" href="/css/text.css">
   </head>
@@ -21,7 +21,8 @@
         <img src="/images/dogtooth-55-50.png">
       </div>
     </div>
-    
+
+    <div id="desktop" style="display:none" >
     <h1>A Planetarium or Star Map Implemented in WebGL and three.js</h1>
 
     <p>
@@ -434,6 +435,88 @@
       target="_blank">Attribution-Share Alike 3.0
       Unported</a> license, so that file is subject to the same license.
     <br><br>
+    </div>
+    <div id="mobile" style="display:none;">
+    <h1>Planetarium On a Mobile Device</h1>
+
+    The point of using the planetarium on a mobile device is that you
+    can take it outside when you look at the stars and see what you
+    are looking at.
+    <ol>
+      <li>
+        Browser: Use Chrome, Opera, or Safari.  (Mobile Firefox seems too slow.)
+      </li>
+      <li>
+        When you open the planetarium, a settings menu will
+        appear.
+      </li>
+      <li>
+        You can get this menu at any time by touching the screen for
+        about a second.
+      </li>
+      <li>
+        Dismiss the settings menu by touching "Dismiss" or by touching
+        a part of the screen off the menu.
+      </li>
+    </ol>
+    <h3>Key items on the Menu</h3>
+    <ol>
+      <li>
+        Your location.  Touch "Set Location From GPS" whenever you
+        use the planetarium far enough from your last location that it
+        matters.  This should work on all current mobile phones, but
+        not on an iPod Touch.  If
+        it doesn't work, you can touch "Viewer Location" and set it
+        manually, if you know your approximate latitude and longitude.
+      </li>
+      <li>
+        If your phone supports device orientation control, the view
+        will show the part of the sky that the end of your phone
+        is pointing at, <i>if</i> the planetarium knows which way
+        north is.
+        <ul>
+          <li>
+            If your phone has a compass, the planetarium will
+            automatically find the direction it is pointing from that
+            when the planetarium opens.  But you may want to re-set it
+            from time to time.            
+          </li>
+          <li>
+            If your phone doesn't have a compass (e.g. if it is an
+            iPod touch), point the end of your phone north
+            (e.g. toward the north star) and press "Set True North".
+            This is usually more accurate than the compass anyway.
+          </li>
+        </ul>
+      </li>
+      <li>
+        "Toggle Full Screen".  On Android, this will get rid of the
+        address bar at the top, or else get it back when you want to
+        leave the page or reload.
+      </li>
+    </ol>
+    Other items on the menu are also available on the desktop.  It is
+    best to try them out there.
+
+    <h3>Labeling Stars</h3>
+    The planetarium can show three levels of star labels.
+    Touch the screen to change levels.
+    <ol>
+      <li>
+        Level 0: no labels.
+      </li>
+      <li>
+        Level 1 (on when the planetarium opens): Names of well-known
+        stars, letters for fairly bright stars.  You should be able to
+        make out the shapes of constellations.
+      </li>
+      <li>
+        Level 2: Letters for most stars.
+      </li>
+    </ol>
+    </div>
+
+    <br><br>
     &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
     
     <footer class="footer">
@@ -465,6 +548,20 @@
         document.addEventListener( "contextmenu", function (e) {
             e.preventDefault();
         });
+        window.onload = function () {
+
+            var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+            if ( isMobile ) {
+
+                document.getElementById( 'mobile' ).style.display = "block";
+
+            } else {
+
+                document.getElementById( 'desktop' ).style.display = "block";
+
+            }
+        };
+
     </script>
   </body>
 </html>

@@ -149,9 +149,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
-    <span id="togglefullscreen" class="option" onclick="toggleFullScreen()">Toggle Full Screen</span>
+    <span id="toggleFullScreen" class="option" onclick="toggleFullScreen()">Toggle Full Screen</span>
     <span id="setTrueNorth" class="option" onclick="setTrueNorth()">Set True North</span>
     <span id="setDirectionFromCompass" class="option" onclick="setDirectionFromCompass()">Set Direction From Compass</span>
+    <span id="setLocationFromGeo" class="option" onclick="restoreLocationDefaults()">Set View Location From GPS</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
@@ -556,14 +557,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
-        if ( isApple && isMobile ) {
+        if ( !isMobile ) {
+
+            document.getElementById( 'toggleFullScreen' ).style.display = 'none';
+            document.getElementById( 'setTrueNorth' ).style.display = 'none';
+            document.getElementById( 'setDirectionFromCompass' ).style.display = 'none';
+            document.getElementById( 'setLocationFromGeo' ).style.display = 'none';
+
+        }
+    
+        if ( isMobile ) {
 
             // declared at end of contextmenu.js
             contextMenu = document.getElementById( 'controls' );
-            contextMenu.style.width = '100%';
-            contextMenu.style.height = '100%';
-            contextMenu.style[ 'font-size' ] = '48pt';
+            contextMenu.style.width = 'auto';
+            contextMenu.style.height = 'auto';
+            contextMenu.style[ 'font-size' ] = '28pt';
 
+
+            if ( isApple ) {
+
+                document.getElementById( 'toggleFullScreen' ).style.display = 'none';
+
+            }
         }
         
         // if ( requestFullScreen && screenfull.enabled ) {
@@ -647,7 +663,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         constellationDisplay =
             new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
-        
+
+        // star with short name labels on mobile
+        if ( isMobile ) constellationDisplay.nextDisplayMode();
         var unixtime = time.getTime();
         addPlanets(unixtime);
         addStars();
@@ -1474,10 +1492,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 initialZoom = ssettings.get( 'view', 'zoom' );
                 console.log( 'touchstart, initialDistance ' + initialDistance +
                              ', initialZoom ' + initialZoom );
-                             
 
             }
-            
+
             switch ( touches.length ) {
 
             case 1:
@@ -1711,7 +1728,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             }
         );
-        
+        if ( isMobile ) {
+
+            contextMenu.listener( { x: 10, y: 10 } );
+
+        }
+
         initValues();
         ssettings.addListener('location', 'latitude', function (e) {
             setLatLong(cameraGroup, e, ssettings.get('location', 'longitude'));
