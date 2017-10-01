@@ -24,12 +24,12 @@ var CameraControl = function ( camera, settings ) {
 
     _this = this;
     this.dispose = function() {
-        document.removeEventListener( 'mousedown', mousedown, false );
-        document.removeEventListener( 'mousemove', mousemove, false );
-        document.removeEventListener( 'mouseup', mouseup, false );
-        document.removeEventListener( 'touchstart', touchstart, false );
-        document.removeEventListener( 'touchmove', touchmove, false );
-        document.removeEventListener( 'touchend', touchend, false );
+        document.removeEventListener( 'mousedown', mousedown, { passive: false } );
+        document.removeEventListener( 'mousemove', mousemove, { passive: false } );
+        document.removeEventListener( 'mouseup', mouseup, { passive: false } );
+        document.removeEventListener( 'touchstart', touchstart, { passive: false } );
+        document.removeEventListener( 'touchmove', touchmove, { passive: false } );
+        document.removeEventListener( 'touchend', touchend, { passive: false } );
     };
 
     function mousedown( event ) {
@@ -45,7 +45,6 @@ var CameraControl = function ( camera, settings ) {
         _this.startElevation = angles.elevation;
         _this.startRotation = angles.rotation;
 
-        mousemoveListener = mousemove;
         document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
     }
@@ -81,25 +80,21 @@ var CameraControl = function ( camera, settings ) {
         }
     }
 
-    // This is a workaround for an apparent problem with IE that
-    // removing mousemove listener doesn't work.
-    var mousemoveListener = null;
-
 	function mouseup( event ) {
 		if ( _this.enabled === false ) return;
 
 		event.preventDefault();
 
-        mousemoveListener = null;
-		document.removeEventListener( 'mousemove', mousemove );
-		document.removeEventListener( 'mouseup', mouseup );
+        // IE needs the parameter for remove to work.
+		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
+		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
 	}
 
 	function touchend( event ) {
 		if ( _this.enabled === false ) return;
 
-		document.removeEventListener( 'touchmove', touchmove );
-		document.removeEventListener( 'touchend', touchend );
+		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
+		document.removeEventListener( 'touchend', touchend, { passive: false } );
 	}
 
     function mousemove( event ) {
@@ -108,11 +103,8 @@ var CameraControl = function ( camera, settings ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-        if ( mousemoveListener ) {
-            
-            reportChange( event.pageX, event.pageY );
+        reportChange( event.pageX, event.pageY );
 
-        }
     }
 
     function touchmove( event ) {
@@ -134,10 +126,10 @@ var CameraControl = function ( camera, settings ) {
 
     this.disable = function () {
         this.enabled = false;
-		document.removeEventListener( 'mousemove', mousemove );
-		document.removeEventListener( 'mouseup', mouseup );
-		document.removeEventListener( 'touchmove', touchmove );
-		document.removeEventListener( 'touchend', touchend );
+		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
+		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
+		document.removeEventListener( 'touchend', touchend, { passive: false } );
     }
 
     this.enable = function () {
