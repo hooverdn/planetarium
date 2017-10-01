@@ -1951,7 +1951,7 @@ var constellations =
         "labelPos": [
             {
                 "latitude": 14,
-                "longitude": 115
+                "longitude": 127
             }
         ],
         "color": 1,

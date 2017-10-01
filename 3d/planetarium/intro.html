@@ -23,38 +23,43 @@
     </div>
 
     <div id="desktop" style="display:none" >
-    <h1>A Planetarium or Star Map Implemented in WebGL and three.js</h1>
+    <h1>The Dogulean Planetarium</h1>
+
+    <h2>New In This Version</h2>
+
+    This version adds two features meant to make the planetarium a
+    useful tool to use on a mobile device, to identify stars and
+    planets when you are actually looking at the stars.
 
     <p>
-    The idea of implementing a planetarium using a 3-D graphics system
-    is an obvious one.  We do it this way:
-    <ul>
-      <li>Put the "fixed" stars far away at positions given in a star catalog.</li>
-      <li>Put the Sun in the middle.</li>
-      <li>Compute the heliocentric positions of the planets and the
-        geocentric position of our Moon.</li>
-      <li>Put a "camera" at the observer's location on Earth and let
-        the observer point it in the desired direction.</li>
-      <li>Let the 3-D system do the rest.</li>
-    </ul>
-    With WebGL, this can be done on a web page that anybody can access;
-    and, with the three.js library, the 3-D part of the programming is relatively
-    easy.
+      <b>Labels for constellations, stars, and planets.</b>  The
+      existing method of identifying objects in the planetarium is to
+      hold the mouse over them, but that doesn't work on a touch-based
+      device.  Now, left-clicking or touching the screen will cycle
+      through three levels of labeling (none, some, a lot).
+      Constellations are color-coded.
     </p>
+    <p>Labels also work for non-mobile devices.</p>
     <p>
-      Using this application is supposed to be like looking at the night
-      sky&ndash;even when it is daytime in the app. 
+      <b>Device orientation.</b>  On a mobile devices, if the
+      planetarium knows the direction the device is pointing, it will
+      show that part of the sky.  (If it doesn't know the direction,
+      dragging on the screen will still change the view.)
     </p>
+
+    <h2>On Laptop or Desktop</h2>
     
-    <h2>Requirements and Recommendations</h2>
+    <h3>Requirements and Recommendations</h3>
 
     <ul>
       <li>
         You need a browser that supports HTML5 and WebGL,so the
         system needs to support OpenGL.  A reasonably recent
-        middle-of-the-line graphics processor should do&mdash;that is
-        all I have.  I have tried current Firefox, Chrome, and IE 11.
-        Firefox and Chrome are best.
+        middle-of-the-line graphics processor should do.
+      </li>
+      <li>
+        Firefox, Chrome, Opera, and
+        IE 11 are all ok on Windows or Linux.  Chrome and Opera are best.  
       </li>
       <li>
         A reasonably high-definition monitor should suffice, but
@@ -62,21 +67,21 @@
       </li>
     </ul>
 
-    <h2>Quick Start</h2>
+    <h3>Quick Start</h3>
 
     <p>
-      By all means <a href="heliocentric.html">Enter the
-        Planetarium</a>.  But note:
+      By all means just <a href="heliocentric.html">Enter the
+        Planetarium</a> and try things out.  But note:
       <ul>
         <li>
           You can change the direction of view by dragging the mouse.
-          On a tablet, you can do this using touch instead of a mouse.
         </li>
         <li>
           Right-clicking anywhere will bring up a control panel.
         </li>
         <li>
-          Dismiss the control panel by clicking somewhere off of it.
+          Dismiss the control panel by clicking "Dismiss" or by
+          clicking somewhere off of it.
         </li>
         <li>
           You can drag the control panel by its top line.
@@ -91,29 +96,32 @@
           appear, telling you what it is and its position.
         </li>
         <li>
-          Computational requirements of the planetarium are low, so
-          it should not be a problem if you want to full-screen
-          (usually F11) the browser window it is in and use it as a
-          live background.
+          Left clicking on the screen cycles through constellation,
+          star, and planet labels.
+          <ul>
+            <li>No labels.
+            <li>Planet names, constellation names, names of well-known
+              stars, letters of fairly bright stars.
+            <li>Planet names, constellation names, letters of most
+              stars.
+          </ul>
+        </li>
       </ul>
 
-      <b>Exercise</b>:  View the total eclipse of the Sun visible in the
-      continental US, Aug. 21, 2017.
 
-      
-    <h2>Controls and Settings in Detail</h2>
+    <h3>Controls and Settings in Detail</h3>
 
     All settings except View/Zoom are saved so that if you reload the
     page, or close it and then revisit it some time later, it will be
     in the same state.
     
-    <h3>Viewer Location</h3>
+    <h4>Viewer Location</h4>
     By default, the Planetarium will try to use the HTML5 geolocate
     function to set your latitude and longitude.  If you want to be in
     some other place, any map web site will tell you its coordinates
     and you can enter them manually.
 
-    <h3>View</h3>
+    <h4>View</h4>
 
     <p>
       <b>Elevation</b> (altitude) and <b>Rotation</b> (azimuth)
@@ -150,7 +158,7 @@
     </p>
 
     
-    <h3>Time</h3>
+    <h4>Time</h4>
 
     <p>
       <b>Time Currently Set</b> shows the current date and time of the
@@ -169,13 +177,14 @@
       <ul>
         <li> The "1" button will set the rate to 1 ("normal" passage
         of time) and the "0" button will set the rate to 0, stopping
-        the clock.
+          the clock.
+      </ul>
     </p>
     <p>
       Real time is the default.
     </p>
 
-    <h3>Stars</h3>
+    <h4>Stars</h4>
     <p>
       We model stars as disks, placed far away in the "sphere of fixed stars".
     <p>
@@ -221,7 +230,7 @@
       look a bit dim.
     </p>
     
-    <h3>Planets</h3>
+    <h4>Planets</h4>
 
     <p>
       We model planets as spheres orbiting the Sun.  Their diameters
@@ -287,50 +296,87 @@
       component still applies to them.
     </p>
 
-    <h2>Using a Touch-Based Device</h2>
+    <h3>The Planetarium On a Mobile Device</h3>
 
-    <p>
-    That is, using a tablet or smartphone that has a touchscreen
-    instead of a mouse. This is a work in progress.
-    </p>
-    <ul>
+    The point of using the Planetarium on a mobile device is that you
+    can take it outside to and see what stars there are.
+
+    <h4>The Basics</h4>
+
+    <p>Platforms: I moderately recent, middle-of-the-line or better
+        smartphone or tablet should do.  I have tried Android and iOS.
+        Android is better for the Planetarium.
+    <p>Browser: Use Chrome, Opera, or Safari.  (Mobile Firefox seems too slow.)
+    <p>When you open the Planetarium, a settings menu will
+      appear.
+    <p>You can get this menu at any time by touching the screen for
+      about a second.
+    <p>Dismiss the settings menu by touching "Dismiss" or by touching
+      a part of the screen off the menu.
+
+    <h4>Key items on the Menu</h4>
+    <ol>
       <li>
-        I have only used it on Android.
+        Your location.  Touch "Set Location From GPS" whenever you
+        use the Planetarium far enough from your last location that it
+        matters.  This should work on all current mobile phones, but
+        not on an iPod Touch.  If
+        it doesn't work, you can touch "Viewer Location" and set it
+        manually, if you know your approximate latitude and longitude.
       </li>
       <li>
-        Both Firefox and Chrome work and you can navigate in the view
-        by dragging your finger.
+        If your phone supports device orientation control, the view
+        will show the part of the sky that the end of your phone
+        is pointing at, <i>if</i> the Planetarium knows which way
+        north is.
+        <ul>
+          <li>
+            If your phone has a compass, the Planetarium will
+            automatically find the direction it is pointing from that
+            when the Planetarium opens.  If you think that the
+            Planetarium's direction seems off, you may want to re-set
+            it.
+          </li>
+          <li>
+            If your phone doesn't have a compass (e.g. if it is an
+            iPod touch), point the end of your phone north
+            (e.g. toward the north star) and press "Set True North".
+            This is usually more accurate than the compass anyway.
+          </li>
+        </ul>
       </li>
       <li>
-        A long touch will bring up the Controls context menu, but it
-        is rather awkward to use, though the browsers give some help
-        with this.
+        "Toggle Full Screen".  On Android, this will get rid of the
+        address bar at the top, or else get it back when you want to
+        leave the page or reload.
+      </li>
+    </ol>
+    The other items on the menu are the ones available on the
+    desktop.  You probably don't want to fiddle a lot with the menu on
+    a small screen, but if you are familiar with the menu, you might
+    want to use it now and then.
+
+    <p><b>Note:</b>  On iOS, sliders and data entry boxes on submenus
+    of the settings menu are very small (I don't yet know why), but
+    the system enlarges them if you touch them.
+
+    <h4>Labeling Stars</h4>
+    The Planetarium can show three levels of star labels.
+    Touch the screen to change levels.
+    <ol>
+      <li>
+        Level 0: no labels.
       </li>
       <li>
-        Touching a star (hover) to see what it is does not work very
-        well.
+        Level 1 (the default on mobile devices): Names of well-known
+        stars, letters for fairly bright stars.  You should be able to
+        make out the shapes of constellations.
       </li>
       <li>
-        Neither does dragging the Controls menu around, though that
-        does not seem so useful on this sort of device anyway.
+        Level 2: Letters for most stars.
       </li>
-      <li>
-        Using geolocation (GPS) to set the viewer's location currently
-        works with Firefox, but not with recent versions of Chrome (50
-        or later).  That is because Chrome allows only https sites to
-        use geolocation.  Eventually I will get around to setting that
-        up.
-    </ul>
-    <p>
-    So far, you can take a tablet outside to see what you might be
-    seeing if you lived in a place with a clear, dark sky, instead of
-    in a hazy light-polluted city, but unless you are already familiar
-    with the constellations, the planetarium, on a tablet, doesn't yet
-    help you find out what you are looking at.
-    </p>
-    <p>
-      (To be continued&hellip;)
-    </p>
+    </ol>
+
 
     <h2>Issues and Limitations</h2>
 
@@ -352,6 +398,35 @@
     </ul>
     
     <h2>Methods and Background</h2>
+
+    <h3>A Planetarium or Star Map Implemented in WebGL and three.js</h3>
+
+    <p>
+    The idea of implementing a planetarium using a 3-D graphics system
+    is an obvious one.  We do it this way:
+    <ul>
+      <li>Put the "fixed" stars far away at positions given in a star catalog.</li>
+      <li>Put the Sun in the middle.</li>
+      <li>Compute the heliocentric positions of the planets and the
+        geocentric position of our Moon.</li>
+      <li>Put a "camera" at the observer's location on Earth and let
+        the observer point it in the desired direction.</li>
+      <li>Let the 3-D system do the rest.</li>
+    </ul>
+    The model must be much the same as Kepler's model of the solar
+    system, and the method of computing the positions of the planets
+    is just a modernization of his in which the parameters change with
+    time.
+    </p>
+    <p>
+      With WebGL, this can be done on a web page that anybody can access;
+      and, with the three.js library, the 3-D part of the programming is relatively
+      easy.
+    </p>
+    <p>
+      Using this application is supposed to be like looking at the night
+      sky&ndash;even when it is daytime in the app. 
+    </p>
 
     <h3>Stars</h3>
 
@@ -423,6 +498,7 @@
       from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
         planetary fact sheets</a>.
     </p>
+    <!--
     <p>
       The diagram of the <a href="images/MilkyWayRev.png"
       target="_blank">Milky Way</a> is adapted from a
@@ -434,20 +510,25 @@
       <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en"
       target="_blank">Attribution-Share Alike 3.0
       Unported</a> license, so that file is subject to the same license.
-    <br><br>
+      -->
     </div>
     <div id="mobile" style="display:none;">
-    <h1>Planetarium On a Mobile Device</h1>
+    <h1>On a Mobile Device</h1>
 
-    The point of using the planetarium on a mobile device is that you
-    can take it outside when you look at the stars and see what you
-    are looking at.
+    The point of using the Planetarium on a mobile device is that you
+    can take it outside to see what the stars are.
+    <p>After the planetarium page loads, an internet
+    connection is not necessary.
     <ol>
+      <li>
+        Platforms: I have tried Android and iOS.  Android is better
+        for the Planetarium.
+      </li>
       <li>
         Browser: Use Chrome, Opera, or Safari.  (Mobile Firefox seems too slow.)
       </li>
       <li>
-        When you open the planetarium, a settings menu will
+        When you open the Planetarium, a settings menu will
         appear.
       </li>
       <li>
@@ -463,7 +544,7 @@
     <ol>
       <li>
         Your location.  Touch "Set Location From GPS" whenever you
-        use the planetarium far enough from your last location that it
+        use the Planetarium far enough from your last location that it
         matters.  This should work on all current mobile phones, but
         not on an iPod Touch.  If
         it doesn't work, you can touch "Viewer Location" and set it
@@ -472,13 +553,13 @@
       <li>
         If your phone supports device orientation control, the view
         will show the part of the sky that the end of your phone
-        is pointing at, <i>if</i> the planetarium knows which way
+        is pointing at, <i>if</i> the Planetarium knows which way
         north is.
         <ul>
           <li>
-            If your phone has a compass, the planetarium will
+            If your phone has a compass, the Planetarium will
             automatically find the direction it is pointing from that
-            when the planetarium opens.  But you may want to re-set it
+            when the Planetarium opens.  But you may want to re-set it
             from time to time.            
           </li>
           <li>
@@ -495,18 +576,18 @@
         leave the page or reload.
       </li>
     </ol>
-    Other items on the menu are also available on the desktop.  It is
+    The other items on the menu are the ones available on the desktop.  It is
     best to try them out there.
 
     <h3>Labeling Stars</h3>
-    The planetarium can show three levels of star labels.
+    The Planetarium can show three levels of star labels.
     Touch the screen to change levels.
     <ol>
       <li>
         Level 0: no labels.
       </li>
       <li>
-        Level 1 (on when the planetarium opens): Names of well-known
+        Level 1 (on when the Planetarium opens): Names of well-known
         stars, letters for fairly bright stars.  You should be able to
         make out the shapes of constellations.
       </li>
@@ -516,7 +597,7 @@
     </ol>
     </div>
 
-    <br><br>
+    <br>
     &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
     
     <footer class="footer">
@@ -553,6 +634,7 @@
             var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
             if ( isMobile ) {
 
+                document.body.style[ 'font-size' ] = '28px';
                 document.getElementById( 'mobile' ).style.display = "block";
 
             } else {

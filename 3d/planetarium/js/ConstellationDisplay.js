@@ -1,5 +1,17 @@
 var baseOpacity = 0.9;
 
+var log2 = Math.log2;
+if ( !log2 ) {
+
+    var log_2 = Math.log( 2 );
+    log2 = function ( x ) {
+
+        return Math.log( x ) / log_2;
+
+    };
+
+}
+
 function createLabelSprite( color, label, fontSize, opacity, split ) {
 
     if ( !label ) return null;
@@ -31,8 +43,8 @@ function createLabelSprite( color, label, fontSize, opacity, split ) {
 
     }
 
-    canvas.width = Math.pow( 2, Math.ceil( Math.log2( width ) ) );
-    canvas.height = Math.pow( 2, Math.ceil( Math.log2( height ) ) );
+    canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
+    canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
     htOffset = ( canvas.height - height ) / 2;
     
     context.font = font;
@@ -98,8 +110,8 @@ function getTextureData( labels, fontSize, opacity ) {
 
         }
 
-        canvas.width = Math.pow( 2, Math.ceil( Math.log2( width ) ) );
-        canvas.height = Math.pow( 2, Math.ceil( Math.log2( height ) ) );
+        canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
+        canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
         htOffset = ( canvas.height - height ) / 2;
     
         context.font = font;

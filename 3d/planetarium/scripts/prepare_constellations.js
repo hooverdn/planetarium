@@ -60,7 +60,7 @@ var constellations = {
            explan: 'Giraffe',
            neighbors: [ 'Cas', 'Cep', 'Lyn', 'Per', 'UMi', 'UMa' ] },
     Cnc: { abbr: 'Cnc', nom: 'Cancer', gen: 'Cancri',
-           labelPos: [ { latitude: 14, longitude: 115 } ],
+           labelPos: [ { latitude: 14, longitude: 127 } ],
            neighbors: [ 'CMi', 'Gem', 'Hya', 'Leo', 'Lyn', ] },
     CVn: { abbr: 'CVn', nom: 'Canes Venatici', gen: 'Canum Venaticorum',
            labelPos: [ { latitude: 40, longitude: -175 } ],

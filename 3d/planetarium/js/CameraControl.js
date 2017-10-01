@@ -44,7 +44,8 @@ var CameraControl = function ( camera, settings ) {
         var angles = _this.startCallback();
         _this.startElevation = angles.elevation;
         _this.startRotation = angles.rotation;
-        
+
+        mousemoveListener = mousemove;
         document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
     }
@@ -79,12 +80,17 @@ var CameraControl = function ( camera, settings ) {
                                  angles.rotation + _this.startRotation);
         }
     }
-    
+
+    // This is a workaround for an apparent problem with IE that
+    // removing mousemove listener doesn't work.
+    var mousemoveListener = null;
+
 	function mouseup( event ) {
 		if ( _this.enabled === false ) return;
 
 		event.preventDefault();
 
+        mousemoveListener = null;
 		document.removeEventListener( 'mousemove', mousemove );
 		document.removeEventListener( 'mouseup', mouseup );
 	}
@@ -102,7 +108,11 @@ var CameraControl = function ( camera, settings ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-        reportChange( event.pageX, event.pageY );
+        if ( mousemoveListener ) {
+            
+            reportChange( event.pageX, event.pageY );
+
+        }
     }
 
     function touchmove( event ) {

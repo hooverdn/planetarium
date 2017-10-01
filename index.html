@@ -89,6 +89,16 @@
         document.addEventListener( "contextmenu", function (e) {
             e.preventDefault();
         });
+
+        window.onload = function () {
+
+            var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+            if ( isMobile ) {
+
+                document.body.style[ 'font-size' ] = '28px';
+
+            }
+        };
     </script>
   </body>
 </html>

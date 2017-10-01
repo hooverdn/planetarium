@@ -503,7 +503,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="option" onclick="dismissContextMenu()">Dismiss</span>
     </div>
   </div>
-</div>
 
 <script type="text/javascript">
 
@@ -603,19 +602,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         // }
 
         //var useDeviceOrientation = false;
-        if ( 'ondeviceorientationabsolute' in window ) {
+        
+        // We need this check because otherwise we get an "elevation 0" event on
+        // webkit browsers.
+        if ( isMobile ) {
 
-            window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
+            if ( 'ondeviceorientationabsolute' in window ) {
 
+                window.addEventListener('deviceorientationabsolute', absoluteOrientationHandler, false);
+
+            }
+
+            if ( 'ondeviceorientation' in window ||
+                 ( isApple && window.DeviceOrientationEvent ) ) {
+
+                window.addEventListener('deviceorientation', deviceOrientationHandler, false);
+
+            }
         }
-
-        if ( 'ondeviceorientation' in window ||
-             ( isApple && window.DeviceOrientationEvent ) ) {
-
-            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
-
-        }
-
+        
         var raycaster = new THREE.Raycaster();
 		var mouse = new THREE.Vector2();
         var bands = [];
@@ -689,6 +694,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         setCameraPosition(unixtime);
 
         function setLatLong(obj, latitude, longitude, unixtime) {
+
             unixtime = unixtime || time.getTime();
             latitude = Math.PI/2 - radians(latitude);
             longitude += siderealTimeAtGreenwichDegrees(unixtime);
@@ -702,6 +708,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             q2.setFromAxisAngle(axis, -latitude); // why is it '-' ?
             q1.premultiply(q2);
             obj.setRotationFromQuaternion(q1);
+
         }
 
         function rotate(obj, elevation, rotation) {
@@ -770,10 +777,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         
 
         if ( !disableMouseEvents ) {
-            
-            document.addEventListener( 'mousedown', onDocumentMouseDown );
-            document.addEventListener( 'mousemove', onDocumentMouseMove );
-            document.addEventListener( 'mouseup', onDocumentMouseUp );
+
+            // "options1" is needed for IE.
+            document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
+            document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
+            document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 
         }
         
@@ -791,11 +799,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             var constell;
             var star;
+            var constellList = [];
 
             for ( constell in constellations ) {
 
                 if ( constellations.hasOwnProperty( constell ) ) {
 
+                    constellList.push( constell );
                     var stardata = constellations[ constell ].stars;
                     
                     for (var idx = 0; idx < stardata.length; idx++) {
@@ -814,27 +824,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 }
             }
 
+            var constellIdx = 0;
+            setTimeout(refreshSeries, 15000);
             constellationDisplay.setUpDirection();
-            for ( constell in constellations ) {
-                if ( constellations.hasOwnProperty( constell ) ) {
-                //if ( constell === 'Lyr' ) {
+            function addConstellLabel() {
 
-                    var stardata = constellations[ constell ].stars;
+                var constell = constellList[ constellIdx++ ];
+                var stardata = constellations[ constell ].stars;
                     
-                    for (var idx = 0; idx < stardata.length; idx++) {
+                for (var idx = 0; idx < stardata.length; idx++) {
 
-                        star = stardata[ idx ].star;
+                    star = stardata[ idx ].star;
 
-                        // we can't do this till all the stars have been created;
-                        // only label stars that appear
-                        if ( star.mesh ) {
+                    // we can't do this till all the stars have been created;
+                    // only label stars that appear
+                    if ( star.mesh ) {
                             
-                            constellationDisplay.tryAddStarLabels( star );
+                        constellationDisplay.tryAddStarLabels( star );
 
-                        }
                     }
                 }
+                if ( idx < constellList.length ) {
+
+                    setTimeout( addConstellLabel, 1 );
+                    render();
+
+                }
             }
+            setTimeout( addConstellLabel, 1 );
         }
 
         function refreshPlanetLabels() {
@@ -1462,8 +1479,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 downX = event.clientX;
                 downY = event.clientY;
 
-                //constellationDisplay.disable();
-
             }
         }
 
@@ -1478,8 +1493,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             for ( var idx = 0; idx < touches.length; idx++ ) {
 
-                console.log( 'onDocumentTouchStart, touches = (' +
-                             touches[idx].pageX + ', ' + touches[idx].pageY +')' );
                 savedTouches.push( touches[ idx ] );
 
             }
@@ -1490,8 +1503,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                 initialDistance = Math.sqrt( diffX * diffX + diffY * diffY );
                 initialZoom = ssettings.get( 'view', 'zoom' );
-                console.log( 'touchstart, initialDistance ' + initialDistance +
-                             ', initialZoom ' + initialZoom );
 
             }
 
@@ -1633,8 +1644,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 setNumber( 'view', 'zoom', zoom );
                 ssettings.set( 'view', 'zoom', zoom );
 
-                console.log( 'touchmove, dist ' + dist + ', zoom ' +
-                             initialZoom * ( dist / initialDistance ) );
                 ev.preventDefault();
                 ev.stopProgagation();
 
@@ -1663,7 +1672,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             var touches = event.changedTouches || event.touches;
 
-            console.log( 'touches.length ' + touches.length );
             for ( var idx = 0; idx < touches.length; idx++ ) {
 
                 savedTouches.pop();
@@ -1701,11 +1709,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     (downY - posY)*(downY - posY)
             );
 
-            console.log( 'mouseUp, dist ' + dist );
             if ( dist < 10 ) {
 
                 constellationDisplay.nextDisplayMode();
                 refresh();
+
             }
 
         }
@@ -1728,6 +1736,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             }
         );
+        
         if ( isMobile ) {
 
             contextMenu.listener( { x: 10, y: 10 } );
@@ -1846,9 +1855,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                 alphaAdjustment = compassHeading - rawAlpha;
                 needAlphaAdjustment = false;
-                console.log('compassHeading ' + compassHeading +
-                            ', rawAlpha ' + rawAlpha +
-                            ', adjustment ' + alphaAdjustment );
+                // console.log('compassHeading ' + compassHeading +
+                //             ', rawAlpha ' + rawAlpha +
+                //             ', adjustment ' + alphaAdjustment );
 
             }
 
