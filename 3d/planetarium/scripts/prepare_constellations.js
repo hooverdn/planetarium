@@ -47,7 +47,7 @@ var constellations = {
            labelPos: [ { latitude: 46, longitude: 97 } ],
            explan: 'Charioteer',
            neighbors: [ 'Cam', 'Gem', 'Lyn', 'Per', 'Tau', ] },
-    Boo: { abbr: 'Boo', nom: 'Bo\u00f6tes', gen: 'Bo&#xf6;tis',
+    Boo: { abbr: 'Boo', nom: 'Bo\xf6tes', gen: 'Bo\xf6tis',
            labelPos: [ { latitude: 30, longitude: 213 } ],
            explan: 'Ploughman',
            neighbors: [ 'Com', 'CrB', 'CVn', 'Dra', 'Her', 'Ser', 'UMa', 'Vir', ] },
