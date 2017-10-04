@@ -165,7 +165,7 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
 			spherical.theta = Math.max( scope.minAzimuthAngle, Math.min( scope.maxAzimuthAngle, spherical.theta ) );
 
 			// restrict phi to be between desired limits
-			spherical.phi = Math.max( scope.minPolarAngle, Math.min( scope.maxPolarAngle, spherical.phi ) );
+			//spherical.phi = Math.max( scope.minPolarAngle, Math.min( scope.maxPolarAngle, spherical.phi ) );
 
 			spherical.makeSafe();
 
@@ -295,33 +295,40 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
 
     var rotateByQuaternion = function ( obj, q, p ) {
 
-        var pos = p || obj.position.clone();
-        obj.position.sub(pos);
-        obj.quaternion.multiply(q);
-        obj.position.add(pos);
+        //var pos = p || obj.position.clone();
+        //obj.position.sub(pos);
+        obj.quaternion.premultiply(q);
+        //obj.position.add(pos);
 
     };
 
-    
+
+    var pos = new THREE.Vector3();
     var v1 = new THREE.Vector3();
     var v2 = new THREE.Vector3();
     var q = new THREE.Quaternion();
     
     function rotate( rotatable, start, end ) {
 
-        var pos = rotatable.group.position;
-        v1.subVectors( start, pos ).normalize();
-        v2.subVectors( end, pos ).normalize();
+        rotatable.group.updateMatrixWorld();
+        pos.setFromMatrixPosition(rotatable.group.matrixWorld);
+
+        v1.subVectors( start, pos );
+        v1.normalize();
+        v2.subVectors( end, pos );
+        v2.normalize();
 
         q.setFromUnitVectors( v1, v2 );
+        var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
+        if (sinHalfAngle > 1/(2 << 62)) {
+        
+            rotateByQuaternion( rotatable.group, q );
 
+            return true;
         
-        rotateByQuaternion( rotatable.group, q );
-        //rotatable.group.quaternion.multiply( q );
-        // rotate the end vector in case we save it
-        start.applyQuaternion( q );
-        //end.applyQuaternion( q );
-        
+        }
+        return false;
+
     }
 
 	function rotateLeft( angle ) {
@@ -494,19 +501,20 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
         } else if ( spot.target === scope.rotationTarget ) {
 
 		    rotateEnd.copy( spot.point );
-		   
+
 		    var element = scope.domElement === document
                 ? scope.domElement.body
                 : scope.domElement;
 
 		    // rotating across whole screen goes 360 degrees around
-		    rotate( scope.rotationTarget, rotateStart, rotateEnd );
+		    if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
 
-		    //rotateStart.copy( rotateEnd );
+		        rotateStart.copy( rotateEnd );
+		        scope.update();
+		        //scope.dispatchEvent( changeEvent );
 
-		    scope.update();
-		    //scope.dispatchEvent( changeEvent );
-
+            }
+            
         } else {
             
             // new rotation target - like handleMouseDownRotate
@@ -567,7 +575,7 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
 
 	function handleMouseWheel( event ) {
 
-		console.log( 'handleMouseWheel' );
+		//console.log( 'handleMouseWheel' );
 
 		if ( event.deltaY < 0 ) {
 
@@ -746,7 +754,7 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
             
             return {
                 target: rotatable,
-                point: rotatable.sphere.worldToLocal( intersections[0].point )
+                point: intersections[0].point
             };
 
         } else {
