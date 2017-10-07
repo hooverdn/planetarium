@@ -309,7 +309,6 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
     
     function rotate( rotatable, start, end ) {
 
-        rotatable.group.updateMatrixWorld();
         var pos = rotatable.group.position;
 
         v1.subVectors( start, pos );
