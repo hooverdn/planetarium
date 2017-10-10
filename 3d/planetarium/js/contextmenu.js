@@ -1,7 +1,7 @@
 // Based on
 //  https://www.sitepoint.com/building-custom-right-click-context-menu-javascript/
 
-var initContextMenu = function( onVisible, onInvisible) {
+var initContextMenu = function( onActivate, onDeactivate) {
     "use strict";
 
     //
@@ -154,11 +154,14 @@ var initContextMenu = function( onVisible, onInvisible) {
         if (menu.style.display === "block") {
 
             menu.style.display = "none";
-            onInvisible();
+            menu.removeEventListener( 'mouseenter', onActivate, { passive: false } );
+		    menu.removeEventListener( 'mouseleave', onDeactivate, { passive: false } );
+            onDeactivate();
 
         } else {
 
-            onVisible();
+            menu.addEventListener( 'mouseenter', onActivate, { passive: false } );
+		    menu.addEventListener( 'mouseleave', onDeactivate, { passive: false } );
             menu.style.display = "block";
 
         }
@@ -171,9 +174,14 @@ var initContextMenu = function( onVisible, onInvisible) {
     }
     
     function toggleMenuOff() {
+
         var menu = document.querySelector('#controls');
         menu.style.display = "none";
-        onInvisible();
+        menu.removeEventListener( 'mouseenter', onActivate, { passive: false } );
+		menu.removeEventListener( 'mouseleave', onDeactivate, { passive: false } );
+        onDeactivate();
+        //console.log( 'toggleMenuOff' );
+
     }
 
     function isMobileApple() {
@@ -197,11 +205,11 @@ var initContextMenu = function( onVisible, onInvisible) {
 
                 var clickeElIsLink = clickInsideElement( e, 'controls' );
 
-                if ( !clickeElIsLink && menuOn() ) {
-                    toggleMenuOff();
-                    e.preventDefault();
-                    e.stopPropagation();               
-                }
+                // if ( !clickeElIsLink && menuOn() ) {
+                //     toggleMenuOff();
+                //     e.preventDefault();
+                //     e.stopPropagation();               
+                // }
             }, true );
     }
 

@@ -23,6 +23,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 
 <!DOCTYPE html>
+<meta charset="UTF-8">
 
 <html>
 
@@ -56,44 +57,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
       margin: 0;
-        overflow: hidden;
-        font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
     div#msg {
       position: absolute;
       z-index: 995;
       opacity: 0;
-      transition:opacity 0.2s ease-out;
+      transition:opacity 1.0s ease-out;
       color: silver;
-      background: black;// midnightblue;
-      //border: 1px solid purple;
+      background: midnightblue;
+      border: 1px solid purple;
       padding: 2px 4px 2px 4px;
       pointer-events:none;
-    }
-    div.starInfo {
-      position: absolute;
-      z-index: 990;
-      opacity: 0;
-      transition:opacity 0.2s ease-out;
-      color: grey;
-      background: transparent; //rgba(0, 0, 0,0);//midnightblue;
-      //border: 1px solid purple;
-      padding: 1px 2px 1px 2px;
-      pointer-events:none;
-      font: 16px "Lucida Grande", Helvetica, Arial, sans-serif;
-    }
-    div.constellInfo {
-      position: absolute;
-      z-index: 985;
-      opacity: 0;
-      transition:opacity 0.2s ease-out;
-      color: grey;
-      background: transparent; //rgba(0, 0, 0,0);//midnightblue;
-      //border: 1px solid purple;
-      text-align: center;
-      padding: 8px 8px 8px 8px;
-      pointer-events:none;
-      font: 22px "Lucida Grande", Helvetica, Arial, italic sans-serif;
     }
     span.explan {
       font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
@@ -104,47 +80,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <body>
   <!-- Div which will hold the Output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <div id="msg"></div>
-  <!--  
-  <div style="border-left:1px white solid; position:absolute;
-  left:50%; height:50%;, z-index:999;"></div>
-  <div style="position: absolute; left:0%; top: 50%; background:
-              white;">
-    <ul>
-      <li>
-        Point the line at the top of the screen at some heavenly
-        body you recognize, such as the middle of the Sun or Moon.
-      </li>
-      <li>
-        Press this button:
-            <button onclick="takeSighting( event )">Take Sighting</button>
-      </li>
-      <li>
-        Now you have taken the sighting&mdash;you do not need to hold
-        your device steady any more.
-      </li>
-      <li>
-        Touch-drag the screen until the on-screen image of that body
-        lies on the line.  For Sun or moon, get the line as close as
-        you can get it to the middle.
-      </li>
-      <li> If happy, press this button:
-        <button onclick="adjustCompassHeading( event )">Adjust Compass Heading</button>
-      </li>
-      <li>
-        If unhappy, <button onclick="clearSighting( evnet)">Start
-        Over</button> or <button onclick="quitCompassAdjustment()">Quit</button>.
-
-      </li>
-    </ul>
-  </div>
--->
-</div>
-  <div id="fullscreen" class="controls">
-    <span class="heading">Set Full Screen?</span>
-    <span class="option"
-      onclick="requestFullScreen( event )">Yes, Set Full Screen</span>
-    <span class="option" onclick="dismissFullScreenMenu( event )">No Thanks</span>
+    <div id="msg"></div>
   </div>
 
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
@@ -700,28 +636,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             longitude += siderealTimeAtGreenwichDegrees(unixtime);
             longitude = radians(longitude);
 
-            var q1 = new THREE.Quaternion();
-            var q2 = new THREE.Quaternion();
-            q1.setFromAxisAngle(yaxis, longitude);
-            var axis = zaxis.clone();
-            axis.applyQuaternion(q1);
-            q2.setFromAxisAngle(axis, -latitude); // why is it '-' ?
-            q1.premultiply(q2);
-            obj.setRotationFromQuaternion(q1);
+            var euler =
+                new THREE.Euler( 0, longitude, -latitude );
+
+            obj.setRotationFromEuler( euler );
 
         }
 
         function rotate(obj, elevation, rotation) {
             var q1 = new THREE.Quaternion();
-            var q2 = new THREE.Quaternion();
-            q1.setFromAxisAngle(yaxis, -rotation + Math.PI / 2);
-            var axis = xaxis.clone();
-            axis.applyQuaternion(q1);
-            q2.setFromAxisAngle(axis, elevation);
-            q1.premultiply(q2);
-            rotateAroundQuaternion(obj, q1);
+            var euler =
+                new THREE.Euler( elevation,
+                                 -rotation + Math.PI/2,
+                                 0,
+                                 'YXZ' );
+
+            // assumes center at origin
+            obj.setRotationFromEuler( euler );
+
         }
-        
+
         setLatLong(cameraGroup, ssettings.get('location', 'latitude'),
                    ssettings.get('location', 'longitude'));
         rotate(camera,
@@ -1554,7 +1488,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             var displayed = {};
 
-            intersections = raycaster.intersectObjects(solarSystem.children);
+            var intersections = raycaster.intersectObjects(solarSystem.children);
             var unixtime = time.getTime();
             for (var idx = 0; idx < intersections.length; idx++) {
                 if (!displayed[intersections[idx]]) {
@@ -1579,7 +1513,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 }
             }
 
-            var intersections = raycaster.intersectObjects(group.children);
+            intersections = raycaster.intersectObjects(group.children);
 
             for (var idx = 0; idx < intersections.length; idx++) {
                 if (!displayed[intersections[idx]] &&

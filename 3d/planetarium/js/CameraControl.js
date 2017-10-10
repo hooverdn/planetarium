@@ -7,9 +7,8 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-var CameraControl = function ( camera, settings ) {
+var CameraControl = function ( camera ) {
     this.camera = camera;
-    this.settings = settings;
     this.enabled = true;
     this.startX = 0;
     this.startY = 0;

@@ -27,6 +27,28 @@ var rotateAroundAxisAngle = function(obj, axis, angle, p) {
     obj.position.add(pos);
 };
 
+var quaternionToEuler = function( q, order ) {
+
+    order = order || 'XYZ';
+    var euler = new THREE.Euler( 0, 0, 0, 'YXZ' );
+    euler.setFromQuaternion( q );
+    return euler;
+
+}
+
+var getQuaternion = function ( ctr, start, end, q ) {
+
+    var v1 = new THREE.Vector3().subVectors( start, ctr );
+    v1.normalize();
+    
+    var v2 = new THREE.Vector3().subVectors( end, ctr );
+    v2.normalize();
+
+    q = q || new THREE.Quaternion();
+    
+    return q.setFromUnitVectors( v1, v2 );
+    
+};
 
 var radians = function(degrees) {
     return Math.PI * (degrees/180);
@@ -137,6 +159,7 @@ function screenCoordinatesToProjected( coords, renderer, vector ) {
                 - ( coords.y - heightHalf ) / heightHalf );
 
     return vector;
+
 }
 
 /**
