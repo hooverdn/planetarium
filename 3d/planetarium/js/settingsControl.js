@@ -28,7 +28,6 @@ var defaultSettings = {
         planet: "earth",
         latitude: 500,
         longitude: 500,
-        compassCorrection: 0,
     },
     view: {
         elevation: 25,
