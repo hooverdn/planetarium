@@ -1,0 +1,343 @@
+<!--
+(MIT License)
+Copyright 2017  Douglas N. Hoover
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Planetarium &ndash; Mobile</title>
+
+    <script>
+        var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+        var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
+        var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+        var disableMouseEvents = isMobile || isAndroid;
+
+        if ( isApple ) {
+
+            document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
+
+        } else {
+
+            document.write( '<link rel="stylesheet" href="/css/text.css">' );
+
+        }
+    </script>
+
+    <script type="text/javascript" src="js/three.js/three.min.js"></script>
+    <script type="text/javascript" src="js/three.js/Detector.js"></script>
+    <script type="text/javascript" src="js/CameraControl.js"></script>
+    <script type="text/javascript" src="js/utils.js"></script>
+    <script type="text/javascript" src="js/time.js"></script>
+    <script type="text/javascript" src="js/text.js"></script>
+    <script type="text/javascript" src="js/constellations.js"></script>
+    <script type="text/javascript" src="js/stars.js"></script>
+    <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
+    <script type="text/javascript" src="js/planets.js"></script>
+
+    <script type="text/javascript" src="js/screenfull.js"></script>
+    <script type="text/javascript" src="js/settings.js"></script>
+    <script type="text/javascript" src="js/settingsControl.js"></script>
+    <script type="text/javascript" src="js/contextmenu.js"></script>
+    <script type="text/javascript" src="js/geometry.js"></script>
+    <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
+
+    <style>
+      body {
+        /* set margin to 0 and overflow to hidden, to go fullscreen */
+        margin: 0;
+        overflow: hidden;
+        font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+      }
+
+      #body_div {
+        display:none;
+        margin: 10px;
+        overflow: scroll;
+        height: 100%;
+      }
+
+      #settings {
+          display: none;
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: auto;
+          height: auto;
+          z-index: 995;
+          color: silver;
+          background: midnightblue;
+          border: 1px solid purple;
+          padding: 2px 4px 2px 4px;
+      }
+    </style>
+
+  </head>
+
+  <body>
+
+    <div id='body_div'>
+      <h2>Preliminary Setup For Mobile</h2>
+
+      <a id="continue">Continue</a>
+
+      <p id="fullscreen">
+        <input id="fullscreen" type="button" value="Toggle Fullscreen Mode">
+      </p>
+
+      View direction:
+      <div id="view" style="display:none;">
+        <p>Each time you enter the planetarium, either:
+          <table>
+            <tr><td>
+                Automatically detect direction of North from device compass:
+              </td>
+              <td>
+                <input id="useCompass" type="radio" value="true" name="direction">
+            </td></tr>
+            <tr><td>
+                Or be prompted for direction:
+              </td>
+              <td>
+                <input id="pointNorth" type="radio" value="false" name="direction">
+            </td></tr>
+          </table>
+        </p>
+        <p>
+          <table>
+            <tr><td>
+                Let device orientation determine what part of the
+                sky to show.
+              </td>
+              <td>
+                <input name="view" id="useDoc" type="radio">
+            </td></tr>
+            <tr><td>
+                Set the direction of view manually by dragging one
+                finger on the screen.
+              </td>
+              <td>
+                <input name="view" id="useDrag" type="radio">
+            </td></tr>
+          </table>
+        </p>
+      </div>
+      <div id="no_view">
+        Change the direction of view by dragging one finger on the screen.
+      </div>
+
+      <p>
+        Location:
+        <table>
+          <tr><td>
+              Set location from geolocation (GPS) each time the planetarium opens.
+              You may need to approve this each time.
+            </td>
+            <td>
+              <input name="location" id="useGeoLoc" type="radio" >
+          </td></tr>
+          <tr><td>
+              Manually set location, below.
+            </td>
+            <td>
+              <input name="location" id="useManual" type="radio" >
+          </td></tr>
+          <tr><td>
+              <table>
+                <tr>
+                  <td>
+                    Latitude
+                  </td>
+              <!-- We are duplicating onchange with oninput because IE (11)
+                   does not support the latter, at least for sliders, but
+                   onchange works as expected for oninput.
+                -->
+                  <td>
+                    <input type="range" id="latitude-range" min="-90" max="90" step=".1"
+                       oninput="updateNumber('location', 'latitude', 'range', 'number')"
+                       onchange="updateNumber('location', 'latitude', 'range', 'number')"
+                           >
+                  </td>
+                  <td>
+                    <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
+                           oninput="updateNumber('location', 'latitude', 'number', 'range')"
+                           onchange="updateNumber('location', 'latitude', 'number', 'range')"
+                           >
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Longitude
+                  </td>
+                  <td>
+                    <input type="range" id="longitude-range" min="-180" max="180" step=".1"
+                           oninput="updateNumber('location', 'longitude', 'range', 'number')"
+                           onchange="updateNumber('location', 'longitude', 'range', 'number')"
+                           >
+                  </td>
+                  <td>
+                    <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
+                           oninput="updateNumber('location', 'longitude', 'number', 'range')"
+                           onchange="updateNumber('location', 'longitude', 'number', 'range')"
+                           >
+                  </td>
+                </tr>
+              </table>
+          </td></tr>
+        </table>
+
+    </div>
+
+    <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <div id="msg"></div>
+      <button id="settings">Settings</div>
+    </div>
+
+    <script>
+
+      window.onload = function () {
+
+          setLocationValues();
+
+          var click = 'click';
+          
+          if ( isApple ) {
+
+              document.getElementById( 'fullscreen' ).style.display = 'none';
+              
+          } else {
+
+              var fullscreenElem = document.getElementById( 'fullscreen' );
+              fullscreenElem.addEventListener(
+                  click,
+                  function () {
+
+                      toggleFullScreen();
+
+                  }
+              );
+                                 
+          }
+
+          if ( 'ondeviceorientationabsolute' in window ) {
+
+              window.addEventListener('deviceorientationabsolute', function ( e ) {
+
+                  document.getElementById( "
+
+              }, false);
+
+          }
+
+        if ( 'ondeviceorientation' in window ||
+             ( isApple && window.DeviceOrientationEvent ) ) {
+
+            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
+
+      }
+      
+          var useCompass = ssettings.get( 'mobile', 'useCompass' );
+          var useCompassElem = document.getElementById( 'useCompass' );
+          var pointNorthElem = document.getElementById( 'pointNorth' );
+          
+          useCompassElem.checked = useCompass;
+          pointNorthElem.checked = !useCompass;
+
+          useCompassElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useCompass', useCompassElem.checked );
+
+          } );
+
+          pointNorthElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useCompass', useCompassElem.checked );
+
+          } );
+
+          var useDoc = ssettings.get( 'mobile', 'useDoc' );
+          var useDocElem = document.getElementById( 'useDoc' );
+          var useDragElem = document.getElementById( 'useDrag' );
+          useDocElem.checked = useDoc;
+          useDragElem.checked = !useDoc;
+
+          useDocElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useDoc', useDocElem.checked );
+
+          } );
+          useDragElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useDoc', useDocElem.checked );
+
+          } );
+
+          var useGeoLoc = ssettings.get( 'mobile', 'useGeoLoc' );
+          var useGeoLocElem = document.getElementById( 'useGeoLoc' );
+          useGeoLocElem.checked = useGeoLoc;
+          var useManualElem = document.getElementById( 'useManual' );
+          useManualElem.checked = !useGeoLoc;
+
+          useGeoLocElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useGeoLoc', useGeoLocElem.checked );
+              console.log( 'useGeoLoc ' + ssettings.get( 'mobile', 'useGeoLoc' ) );
+
+          } );
+          useManualElem.addEventListener( click, function () {
+
+              ssettings.set( 'mobile', 'useGeoLoc', useGeoLocElem.checked );
+              console.log( 'useGeoLoc ' + ssettings.get( 'mobile', 'useGeoLoc' ) );
+
+          } );
+
+          document.getElementById( 'continue' ).addEventListener(
+
+              click,
+              function () {
+
+                  var body_div = document.getElementById( 'body_div' )
+                  body_div.style.display = 'none';
+
+                  var settings = document.getElementById( 'settings' );
+                  
+                  settings.addEventListener( click, function () {
+                      settings.removeEventListener( click, this );
+                      settings.style.display = 'none';
+                      body_div.style.display = 'block';
+                  });
+
+                  settings.style.display = 'block';
+
+              }
+          );
+          
+          document.getElementById( 'body_div' ).style.display = 'block';
+          init();
+
+      };
+    </script>
+    <script src="js/planetarium.js"></script>
+    
+  </body>
+</html>
