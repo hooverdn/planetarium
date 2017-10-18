@@ -1,27 +1,28 @@
 'use_strict';
 
 /*
- * Copyright 2017  Douglas N. Hoover
- * 
- * Permission is hereby granted, free of charge, to any person obtaining
- * a copy of this software and associated documentation files (the
- * "Software"), to deal in the Software without restriction, including
- * without limitation the rights to use, copy, modify, merge, publish,
- * distribute, sublicense, and/or sell copies of the Software, and to
- * permit persons to whom the Software is furnished to do so, subject to
- * the following conditions:
- * 
- * The above copyright notice and this permission notice shall be
- * included in all copies or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
- * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
- * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
- * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
- * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
- * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
+(MIT License)
+Copyright 2017  Douglas N. Hoover
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
 
 var defaultSettings = {
     location: {
@@ -72,8 +73,12 @@ function updateNumber(section, item, type1, type2) {
 
 function setNumber(section, item) {
     var value = ssettings.get(section, item);
-    document.getElementById(item + '-range').value = value;
-    document.getElementById(item + '-number').value = value;
+
+    var range = document.getElementById(item + '-range');
+    if ( range ) range.value = value;
+
+    var number = document.getElementById(item + '-number');
+    if ( number ) document.getElementById(item + '-number').value = value;
 }
 
 function updateValue(section, item) {
@@ -82,7 +87,8 @@ function updateValue(section, item) {
 
 function setValue(section, item) {
     var value = ssettings.get(section, item);
-    document.getElementById(item).value = value;
+    var elem = document.getElementById(item);
+    if ( elem ) elem.value = value;
 }
 
 function updateBoolean(section, item) {
@@ -91,7 +97,8 @@ function updateBoolean(section, item) {
 
 function setBoolean(section, item) {
     var value = ssettings.get(section, item);
-    document.getElementById(item).value = value ? 'true' : 'false';
+    var elem = document.getElementById(item);
+    if ( elem ) elem.value = value ? 'true' : 'false';
 }
 
 var devicePosition;
@@ -120,22 +127,23 @@ function setLocationValues() {
 
     //setValue('location', 'planet');
 
-    function successCallback( position ) {
-        ssettings.set('location', 'latitude', roundTo1(position.coords.latitude) );
-        ssettings.set('location', 'longitude', roundTo1(position.coords.longitude) );
-        setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
-        setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+}
 
-        requestCompassCorrection();
-    }
-    
-    function errorCallback() {
-        // set backup values
-        ssettings.set('location', 'latitude', 37.4);
-        ssettings.set('location', 'longitude', -122.0);
-        setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
-        setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
-    }
+function successCallback( position ) {
+    ssettings.set('location', 'latitude', roundTo1(position.coords.latitude) );
+    ssettings.set('location', 'longitude', roundTo1(position.coords.longitude) );
+    setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
+    setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+
+    requestCompassCorrection();
+}
+
+function errorCallback() {
+    // set backup values
+    ssettings.set('location', 'latitude', 37.4);
+    ssettings.set('location', 'longitude', -122.0);
+    setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
+    setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
 }
 
 function setViewValues() {
@@ -190,27 +198,29 @@ function enableOptionElement(elem, enabled) {
 }
 
 function setTimeValues() {
-    
-    enableOptionElement(document.getElementById('real-time'),
-                        !(ssettings.get('time', 'realtime') && time.getRate() == 1));
-    document.getElementById('time-rate').value = time.getRate();
-    
-    var datetime = new Date(time.getTime());
+    if ( document.getElementById('real-time') ) {
+        enableOptionElement(document.getElementById('real-time'),
+                            !(ssettings.get('time', 'realtime') && time.getRate() == 1));
+        document.getElementById('time-rate').value = time.getRate();
 
-    document.getElementById('datetime-year').innerHTML =
-        intToString(datetime.getUTCFullYear(), 4);
-    document.getElementById('datetime-month').innerHTML =
-        intToString(datetime.getUTCMonth() + 1, 2);
-    document.getElementById('datetime-date').innerHTML =
-        intToString(datetime.getUTCDate(), 2);
-    document.getElementById('datetime-hours').innerHTML =
-        intToString(datetime.getUTCHours(), 2);
-    document.getElementById('datetime-minutes').innerHTML =
-        intToString(datetime.getUTCMinutes(), 2);
-    document.getElementById('datetime-seconds').innerHTML =
-        intToString(datetime.getUTCSeconds(), 2);
-    document.getElementById('datetime-millis').innerHTML =
-        intToString(datetime.getUTCMilliseconds(), 3);
+        var datetime = new Date(time.getTime());
+
+        document.getElementById('datetime-year').innerHTML =
+            intToString(datetime.getUTCFullYear(), 4);
+        document.getElementById('datetime-month').innerHTML =
+            intToString(datetime.getUTCMonth() + 1, 2);
+        document.getElementById('datetime-date').innerHTML =
+            intToString(datetime.getUTCDate(), 2);
+        document.getElementById('datetime-hours').innerHTML =
+            intToString(datetime.getUTCHours(), 2);
+        document.getElementById('datetime-minutes').innerHTML =
+            intToString(datetime.getUTCMinutes(), 2);
+        document.getElementById('datetime-seconds').innerHTML =
+            intToString(datetime.getUTCSeconds(), 2);
+        document.getElementById('datetime-millis').innerHTML =
+            intToString(datetime.getUTCMilliseconds(), 3);
+
+    }
 }
 
 function setStarValues() {
@@ -227,6 +237,9 @@ function setPlanetValues() {
 }
 
 function setPlanetLocations(unixtime) {
+
+    if ( !isMobile ) return;
+
     document.getElementById('sun-location').innerHTML
         = sun.getDataString(unixtime);
     document.getElementById('moon-location').innerHTML
@@ -346,35 +359,24 @@ var compassHeading = 0;
 var compassEnabled = true;
 var sighting;
 var compassCorrection = ssettings.get( 'location', 'compassCorrection' );
+compassCorrection = compassCorrection === undefined ? 0 : compassCorrection;
 
-function takeSighting( event ) {
+// function adjustCompassHeading( event ) {
 
-    event.preventDefault();
-    event.stopPropagation();
+//     event.preventDefault();
+//     event.stopPropagation();
 
-    sighting = compassHeading;
-    //compassEnabled = false;
-    alert( 'sighting: ' + sighting + ', correction: ' + compassCorrection );
-}
+//     var rotation = ssettings.get( 'view', 'rotation' );
+//     compassCorrection += rotation - sighting;
+//     compassCorrection %= 360;
+//     if ( compassCorrection > 180 ) compassCorrection -= 360;
+//     if ( compassCorrection < -180 ) compassCorrection += 360;
+//     ssettings.set( 'location', 'compassCorrection', compassCorrection );
 
-
-function adjustCompassHeading( event ) {
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    var rotation = ssettings.get( 'view', 'rotation' );
-    compassCorrection += rotation - sighting;
-    compassCorrection %= 360;
-    if ( compassCorrection > 180 ) compassCorrection -= 360;
-    if ( compassCorrection < -180 ) compassCorrection += 360;
-    ssettings.set( 'location', 'compassCorrection', compassCorrection );
-
-    alert( 'correction:: ' + compassCorrection );
-}
+//     alert( 'correction:: ' + compassCorrection );
+// }
 
 var needAlphaAdjustment = true;
-var compassHeading;
 var alphaAdjustment = 0;
 
 function requestCompassCorrection() {
@@ -399,9 +401,8 @@ function requestCompassCorrection() {
                 var xpathResult =
                     doc.evaluate( '//declination', doc, null, XPathResult.NUMBER_TYPE, null);
                 if ( xpathResult && !xpathResult.invalidIteratorState && xpathResult.resultType === XPathResult.NUMBER_TYPE ) {
-                    
+
                     setCompassCorrection( xpathResult.numberValue );
-                    ssettings.set( 'location', 'compassCorrection', compassCorrection );
 
                     console.log( 'Compass correction: ' + compassCorrection );
                     return;

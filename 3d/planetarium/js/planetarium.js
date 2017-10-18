@@ -1,16 +1,45 @@
+/*
+ * (MIT License)
+ * Copyright 2017  Douglas N. Hoover
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+var settingsElem = null;
+var disablePPointerEvents = false;
+var cameraControl;
 var constellationDisplay;
+var noDOC = false;
+
+function isInElem( elem, pageX, pageY ) {
+
+    if ( !elem ) return false;
+
+    var domRect = elem.getBoundingClientRect();
+    return domRect.x <= pageX && pageX <= domRect.x + domRect.width &&
+        domRect.y <= pageY && pageY <= domRect.y + domRect.height;
+
+}
 
 // once everything is loaded, we run our Three.js stuff.
 function init() {
-
-    var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-    var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
-    var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-
-    // Disable mouse events because touch events generate them,
-    // and we don't want duplicates.  This is a very rough test.
-    var disableMouseEvents = isMobile || isAndroid;
-
 
     // Another rough test for "should we request full-screen?"
     // var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
@@ -18,15 +47,6 @@ function init() {
 
 
 
-    if ( !isMobile ) {
-
-        document.getElementById( 'toggleFullScreen' ).style.display = 'none';
-        document.getElementById( 'setTrueNorth' ).style.display = 'none';
-        document.getElementById( 'setDirectionFromCompass' ).style.display = 'none';
-        document.getElementById( 'setLocationFromGeo' ).style.display = 'none';
-
-    }
-    
     // if ( isMobile ) {
 
     //     // declared at end of contextmenu.js
@@ -189,7 +209,7 @@ function init() {
            radians(ssettings.get('view', 'rotation')));
     camera.updateProjectionMatrix();
 
-    var cameraControl = new CameraControl(camera, renderer);
+    cameraControl = new CameraControl(camera, renderer);
     cameraControl.startCallback = function () {
         var angles = {};
         angles.elevation = ssettings.get('view', 'elevation');
@@ -285,7 +305,6 @@ function init() {
         }
 
         var constellIdx = 0;
-        setTimeout(refreshSeries, 15000);
         constellationDisplay.setUpDirection();
         function addConstellLabel() {
 
@@ -434,7 +453,11 @@ function init() {
         setPlanetPosition(uranus, unixtime);
         setPlanetPosition(neptune, unixtime);
 
-        setPlanetLocations(unixtime);
+        if ( !isMobile ) {
+            
+            setPlanetLocations(unixtime);
+
+        }
         
         // earth has moved - reset camera position
         setCameraPosition(unixtime);
@@ -760,22 +783,47 @@ function init() {
 
     function refresh() {
 
-        var timeNow = time.getTime();
-        refreshPlanets(timeNow);
-        refreshPlanetLabels();
-        refreshStarLabels();
-        render();
-        
+        if ( !disablePPointerEvents ) {
+
+            var timeNow = time.getTime();
+            refreshPlanets(timeNow);
+            refreshPlanetLabels();
+            refreshStarLabels();
+            render();
+
+        }
     }
 
+    var refreshTurnedOn = true;
     function refreshSeries() {
-        // XXX Restore!!
-        var timeNow = time.getTime();
-        ssettings.set('time', 'timeset', timeNow);
-        // setting time will trigger a refresh
-        setTimeout(refreshSeries, 15000);
+
+        if ( document.hidden ) {
+
+            refreshTurnedOn = false;
+
+        }
+        
+        if ( refreshTurnedOn ) {
+
+            // XXX Restore!!
+            var timeNow = time.getTime();
+            ssettings.set('time', 'timeset', timeNow);
+            // setting time will trigger a refresh
+            setTimeout(refreshSeries, 15000);
+
+        }
     }
 
+    document.addEventListener( 'visibilitychange', function ( ev ) {
+
+        if ( !document.hidden && !refreshTurnedOn ) {
+
+            refreshTurnedOn = true;
+            refreshSeries();
+
+        }
+    }, false );
+    
     loadEarthTexture();
     loadFont();
     // sprites on background don't appear
@@ -948,7 +996,8 @@ function init() {
 
         if ( disableMouseEvents ) return;
         
-        if (event.button == 0 && event.buttons == 1 && !contextMenu.menuOn() ) {
+        if (event.button == 0 && event.buttons == 1 &&
+            ( !contextMenu || !contextMenu.menuOn() ) ) {
             
             prevX = downX;
             prevY = downY;
@@ -965,6 +1014,8 @@ function init() {
     
     //var contextTimeout = null;
     function onDocumentTouchStart( event ) {
+
+        if ( disablePPointerEvents ) return;
 
         var touches = event.changedTouches || event.touches;
 
@@ -986,6 +1037,9 @@ function init() {
         switch ( touches.length ) {
 
         case 1:
+            if ( isInElem( settingsElem, touches[0].pageX, touches[0].pageY ) )
+                return;
+
             prevX = downX;
             prevY = downY;
             downX = touches[0].pageX;
@@ -1091,7 +1145,7 @@ function init() {
             } else {
                 msg.style.top = (event.clientY + 16) + 'px';
             }
-            msg.style.opacity = 0.6;
+            msg.style.opacity = 0.8;
         } else {
             msg.style.opacity = 0;
         }
@@ -1106,11 +1160,18 @@ function init() {
 
     }
 
-    function onDocumentTouchMove( event ) {
+    function onDocumentTouchMove( ev ) {
         
-        var touches = event.changedTouches || event.touches;
+        if ( disablePPointerEvents ) return;
 
-        if ( touches.length === 2 ) {
+        var touches = ev.changedTouches || ev.touches;
+
+        if ( touches.length === 1 &&
+             isInElem( settingsElem, touches[0].pageX, touches[0].pageY ) ) {
+
+            return;
+
+        } else if ( touches.length === 2 ) {
 
             var diffX = touches[ 0 ].pageX - touches[ 1 ].pageX;
             var diffY = touches[ 0 ].pageY - touches[ 1 ].pageY;
@@ -1122,7 +1183,7 @@ function init() {
             ssettings.set( 'view', 'zoom', zoom );
 
             ev.preventDefault();
-            ev.stopProgagation();
+            ev.stopPropagation();
 
             // if ( isApple && contextTimeout ) {
 
@@ -1147,6 +1208,8 @@ function init() {
     //var lastTouch;
     function onDocumentTouchEnd( event ) {
 
+        if ( disablePPointerEvents ) return;
+
         var touches = event.changedTouches || event.touches;
 
         for ( var idx = 0; idx < touches.length; idx++ ) {
@@ -1158,6 +1221,10 @@ function init() {
         switch ( touches.length ) {
 
         case 1:
+
+            if ( isInElem( settingsElem, touches[0].pageX, touches[0].pageY ) )
+                return;
+
             mouseUp( touches[0].pageX,
                      touches[0].pageY );
 
@@ -1179,7 +1246,7 @@ function init() {
 
     function mouseUp( posX, posY ) {
 
-        if ( contextMenu.menuOn() ) return;
+        if ( contextMenu && contextMenu.menuOn() ) return;
         
         var dist = Math.sqrt(
             (downX - posX)*(downX - posX) +
@@ -1301,17 +1368,22 @@ function init() {
     ssettings.addListener('time', 'timeset', timeUpdate);
     ssettings.addListener('time', 'restore', timeUpdate);
 
+
     function absoluteOrientationHandler( e ) {
 
+        if ( noDOC ) return;
+        
         //useDeviceOrientation = true;
         cameraControl.disable;
 
         compassHeading = 360 - e.alpha + compassCorrection;
-        //console.log( 'compassHeading ' + compassHeading ); 
 
     }
 
+
     function deviceOrientationHandler( e ) {
+
+        if ( noDOC ) return;
 
         // we can't really tell if we are going to get device
         // orientation events until we get them
@@ -1330,24 +1402,15 @@ function init() {
 
             alphaAdjustment = compassHeading - rawAlpha;
             needAlphaAdjustment = false;
-            // console.log('compassHeading ' + compassHeading +
-            //             ', rawAlpha ' + rawAlpha +
-            //             ', adjustment ' + alphaAdjustment );
 
         }
 
         var trueAlpha = rawAlpha + alphaAdjustment;
-        // console.log( 'compassHeading ' + compassHeading +
-        //              ', rawAlpha ' + rawAlpha +
-        //              ', adjustment ' + alphaAdjustment + 
-        //              ', trueAlpha ' + trueAlpha ); 
-
         
         var trueAlpha = trueAlpha % 360;
         if ( trueAlpha > 180 ) trueAlpha -= 360;
         if ( trueAlpha < -180 ) trueAlpha += 360;
 
-        // console.log( 'final true alpha ' + trueAlpha );
         if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
              Math.abs( e.beta - lastBeta ) > 1 ) {
 
@@ -1362,14 +1425,5 @@ function init() {
 
         }
     }
-}
-
-if (Detector.webgl) {
-    window.onload = init;
-} else {
-    window.onload = function () {
-        var warning = Detector.getWebGLErrorMessage();
-        document.getElementById("WebGL-output").appendChild(warning);
-    };
 }
 

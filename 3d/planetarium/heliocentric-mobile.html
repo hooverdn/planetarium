@@ -25,21 +25,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <!DOCTYPE html>
 <html>
   <head>
+ 
+    <meta name="viewport" content="width=device-width,
+                                   initial-scale=1, maximum-scale=1, minimal-ui">
+
     <title>Planetarium &ndash; Mobile</title>
 
+    <link rel="stylesheet" href="css/controlstyle-mobile.css">
     <script>
-        var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-        var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
+        var isMobile =
+            navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
+            navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
         var disableMouseEvents = isMobile || isAndroid;
+        var useDoc = false;
 
         if ( isApple ) {
 
             document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
+            document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js"><\/script>' );
 
         } else {
 
-            document.write( '<link rel="stylesheet" href="/css/text.css">' );
+            document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
 
         }
     </script>
@@ -66,14 +74,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       body {
         /* set margin to 0 and overflow to hidden, to go fullscreen */
         margin: 0;
-        overflow: hidden;
+        overflow: scroll;
         font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
       }
 
       #body_div {
         display:none;
-        margin: 10px;
+        margin: 0px;
         overflow: scroll;
+        width: 100%;
         height: 100%;
       }
 
@@ -85,82 +94,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           width: auto;
           height: auto;
           z-index: 995;
-          color: silver;
-          background: midnightblue;
-          border: 1px solid purple;
-          padding: 2px 4px 2px 4px;
+          //color: silver;
+          //background: midnightblue;
+          //border: 1px solid purple;
+          //padding: 2px 4px 2px 4px;
       }
+      div#msg {
+          position: absolute;
+          z-index: 995;
+          padding: 2px 4px 2px 4px;
+          left: 0;
+          top: 0;
+          width: auto;
+          height: auto;
+    }
     </style>
 
   </head>
 
-  <body>
+  <body id="body">
 
-    <div id='body_div'>
-      <h2>Preliminary Setup For Mobile</h2>
-
-      <a id="continue">Continue</a>
-
-      <p id="fullscreen">
-        <input id="fullscreen" type="button" value="Toggle Fullscreen Mode">
-      </p>
-
-      View direction:
-      <div id="view" style="display:none;">
-        <p>Each time you enter the planetarium, either:
-          <table>
-            <tr><td>
-                Automatically detect direction of North from device compass:
-              </td>
-              <td>
-                <input id="useCompass" type="radio" value="true" name="direction">
-            </td></tr>
-            <tr><td>
-                Or be prompted for direction:
-              </td>
-              <td>
-                <input id="pointNorth" type="radio" value="false" name="direction">
-            </td></tr>
-          </table>
-        </p>
-        <p>
-          <table>
-            <tr><td>
-                Let device orientation determine what part of the
-                sky to show.
-              </td>
-              <td>
-                <input name="view" id="useDoc" type="radio">
-            </td></tr>
-            <tr><td>
-                Set the direction of view manually by dragging one
-                finger on the screen.
-              </td>
-              <td>
-                <input name="view" id="useDrag" type="radio">
-            </td></tr>
-          </table>
-        </p>
-      </div>
-      <div id="no_view">
-        Change the direction of view by dragging one finger on the screen.
-      </div>
+    <div id="body_div" class="controls">
+      <span class="heading">Mobile Setup</span>
 
       <p>
-        Location:
-        <table>
-          <tr><td>
-              Set location from geolocation (GPS) each time the planetarium opens.
-              You may need to approve this each time.
-            </td>
-            <td>
-              <input name="location" id="useGeoLoc" type="radio" >
-          </td></tr>
-          <tr><td>
-              Manually set location, below.
-            </td>
-            <td>
-              <input name="location" id="useManual" type="radio" >
+        <input id="continue" type="button" value="Done Set-Up">
+      </p>
+
+      <span class="accordion">Location</span>
+
+        <div id="geolocate_div" style="display:none">
+          <input id="geolocate" type="button" value="Use Geolocation (GPS)">
+        </div>
+          
+          Manually set location:
           </td></tr>
           <tr><td>
               <table>
@@ -206,11 +173,49 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td></tr>
         </table>
 
+      View direction:
+      <div id="view_div" style="display:none;">
+        <p>
+          <table>
+            <tr><td>
+                Follow device orientation:
+              </td><td>
+                <input name="view" id="useDoc" type="radio" checked>
+            </td></tr>
+            <tr><td>
+                Change view direction by dragging one
+                finger on screen.
+              </td><td>
+                <input name="view" id="useDrag" type="radio">
+            </td></tr>
+          </table>
+    </p>
+    <p>
+        Set Compass Heading
+          <table>
+            <tr id="compass" style="display:none"><td>
+              </td><td>
+                <input id="useCompass" type="button"
+                       value="Use Device Compass">
+            </td></tr>
+            <tr><td>
+                Point device North and press:
+              </td><td>
+                <input id="pointNorth" type="button"
+                       value="Set North Manually">
+            </td></tr>
+          </table>
+        </p>
+      </div>
+      <div id="no_view">
+        Change the direction of view by dragging one finger on the screen.
+      </div>
+
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
       <div id="msg"></div>
-      <button id="settings">Settings</div>
+      <input type="button" id='settings' value="Set-Up">
     </div>
 
     <script>
@@ -220,119 +225,176 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           setLocationValues();
 
           var click = 'click';
+          settingsElem = document.getElementById( 'settings' );
+
           
-          if ( isApple ) {
+          document.getElementById( 'continue' ).addEventListener(
 
-              document.getElementById( 'fullscreen' ).style.display = 'none';
-              
-          } else {
+              click,
+              function ( ev ) {
 
-              var fullscreenElem = document.getElementById( 'fullscreen' );
-              fullscreenElem.addEventListener(
-                  click,
-                  function () {
+                  ev.stopPropagation();
+                  ev.preventDefault();
 
-                      toggleFullScreen();
+                  if ( isApple ) {
+
+                      window.scrollTo(0,1);
+
+                  } else {
+                      
+                      screenfull.request();
 
                   }
-              );
-                                 
+
+                  var body = document.getElementById( 'body' );
+                  body.style.overflow = 'hide';
+                  
+                  var body_div = document.getElementById( 'body_div' )
+                  body_div.style.display = 'none';
+                  disablePPointerEvents = false;
+                  if ( cameraControl ) cameraControl.enable();
+
+                  settingsElem.addEventListener( click, function ( ev ) {
+
+                      if ( cameraControl ) cameraControl.disable();
+                      ev.preventDefault();
+                      ev.stopPropagation();
+
+                      if ( !isApple ) {
+
+                          screenfull.exit();
+
+                      }
+
+                      settingsElem.style.display = 'none';
+                      body_div.style.display = 'block';
+                      disablePPointerEvents = true;
+                      body.style.overflow = 'scroll';
+
+                  }, { once: true } );
+
+                  settingsElem.style.display = 'block';
+
+              },
+              false
+          );
+          
+
+          var hasDOC = false;
+          var hasGeoLoc = false;
+          function tryUseCompassAndDoc() {
+
+              if ( hasGeoLoc && hasDOC ) {
+
+                  document.getElementById( 'view_div' ).style.display = 'block';
+
+              }
+              
           }
 
           if ( 'ondeviceorientationabsolute' in window ) {
 
               window.addEventListener('deviceorientationabsolute', function ( e ) {
+              
+                  document.getElementById( "compass" ).style.display = "block";
 
-                  document.getElementById( "
-
-              }, false);
+              }, { once: true } );
 
           }
 
-        if ( 'ondeviceorientation' in window ||
-             ( isApple && window.DeviceOrientationEvent ) ) {
+          if ( 'ondeviceorientation' in window ||
+               ( isApple && window.DeviceOrientationEvent ) ) {
 
-            window.addEventListener('deviceorientation', deviceOrientationHandler, false);
+              function handler ( ev ) {
 
-      }
+                  if ( isApple && ev.webkitCompassHeading ) {
+
+                      document.getElementById( "compass" ).style.display = "block";
+
+                  }
+
+                  if ( ev.alpha !== null ) {
+                  
+                      document.getElementById( "view_div" ).style.display = "block";
+                      document.getElementById( "no_view" ).style.display = "none";
+                      hasDOC = true;
+                      tryUseCompassAndDoc();
+                      window.removeEventListener( 'deviceorientation', handler, false );
+
+                  }
+
+              }
+              window.addEventListener( 'deviceorientation', handler, false );
+                                     
+          }
       
           var useCompass = ssettings.get( 'mobile', 'useCompass' );
           var useCompassElem = document.getElementById( 'useCompass' );
           var pointNorthElem = document.getElementById( 'pointNorth' );
-          
+
           useCompassElem.checked = useCompass;
           pointNorthElem.checked = !useCompass;
 
-          useCompassElem.addEventListener( click, function () {
+          useCompassElem.addEventListener( click, function ( ev ) {
 
-              ssettings.set( 'mobile', 'useCompass', useCompassElem.checked );
-
-          } );
-
-          pointNorthElem.addEventListener( click, function () {
-
-              ssettings.set( 'mobile', 'useCompass', useCompassElem.checked );
+              ev.stopPropagation();
+              needAlphaAdjustment = true;
 
           } );
 
-          var useDoc = ssettings.get( 'mobile', 'useDoc' );
+          pointNorthElem.addEventListener( click, function ( ev ) {
+
+              ev.stopPropagation();
+              setTrueNorth();
+
+          } );
+
           var useDocElem = document.getElementById( 'useDoc' );
           var useDragElem = document.getElementById( 'useDrag' );
-          useDocElem.checked = useDoc;
-          useDragElem.checked = !useDoc;
+          useDocElem.addEventListener( click, function ( ev ) {
 
-          useDocElem.addEventListener( click, function () {
-
-              ssettings.set( 'mobile', 'useDoc', useDocElem.checked );
+              ev.stopPropagation();
+              noDOC = false;
 
           } );
-          useDragElem.addEventListener( click, function () {
+          useDragElem.addEventListener( click, function ( ev ) {
 
-              ssettings.set( 'mobile', 'useDoc', useDocElem.checked );
-
-          } );
-
-          var useGeoLoc = ssettings.get( 'mobile', 'useGeoLoc' );
-          var useGeoLocElem = document.getElementById( 'useGeoLoc' );
-          useGeoLocElem.checked = useGeoLoc;
-          var useManualElem = document.getElementById( 'useManual' );
-          useManualElem.checked = !useGeoLoc;
-
-          useGeoLocElem.addEventListener( click, function () {
-
-              ssettings.set( 'mobile', 'useGeoLoc', useGeoLocElem.checked );
-              console.log( 'useGeoLoc ' + ssettings.get( 'mobile', 'useGeoLoc' ) );
-
-          } );
-          useManualElem.addEventListener( click, function () {
-
-              ssettings.set( 'mobile', 'useGeoLoc', useGeoLocElem.checked );
-              console.log( 'useGeoLoc ' + ssettings.get( 'mobile', 'useGeoLoc' ) );
+              ev.stopPropagation();
+              noDOC = true;
 
           } );
 
-          document.getElementById( 'continue' ).addEventListener(
+          if ( navigator.geolocation ) {
 
-              click,
-              function () {
+              var geolocateDiv = document.getElementById( 'geolocate_div' );
+              geolocateDiv.style.display = 'block';
 
-                  var body_div = document.getElementById( 'body_div' )
-                  body_div.style.display = 'none';
+              var geolocateElem = document.getElementById( 'geolocate' );
+              geolocateElem.addEventListener( click, function ( ev ) {
 
-                  var settings = document.getElementById( 'settings' );
-                  
-                  settings.addEventListener( click, function () {
-                      settings.removeEventListener( click, this );
-                      settings.style.display = 'none';
-                      body_div.style.display = 'block';
-                  });
+                  ev.stopPropagation();
+                  navigator.geolocation.getCurrentPosition(
 
-                  settings.style.display = 'block';
+                      function ( position ) {
+                          successCallback( position );
+                          hasGeoLoc = true;
+                          tryUseCompassAndDoc();
+                      },
+                      errorCallback
+                  );
 
-              }
-          );
-          
+              } );
+          }
+
+          disablePPointerEvents = true;
           document.getElementById( 'body_div' ).style.display = 'block';
+
+          document.addEventListener( 'click', function ( ev ) {
+
+              ev.stopPropagation();
+
+          }, false );
+          document.getElementById( 'body_div' ).focus();
           init();
 
       };

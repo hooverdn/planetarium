@@ -51,7 +51,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script type="text/javascript" src="js/contextmenu.js"></script>
   <script type="text/javascript" src="js/geometry.js"></script>
   <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
-  <script type="text/javascript" src="js/screenfull.min.js"></script>
 
   <style>
     body {
@@ -85,10 +84,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
-    <span id="toggleFullScreen" class="option" onclick="toggleFullScreen()">Toggle Full Screen</span>
-    <span id="setTrueNorth" class="option" onclick="setTrueNorth()">Set True North</span>
-    <span id="setDirectionFromCompass" class="option" onclick="setDirectionFromCompass()">Set Direction From Compass</span>
-    <span id="setLocationFromGeo" class="option" onclick="restoreLocationDefaults()">Set Viewer Location From GPS</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
@@ -470,9 +465,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             dragged.style.top = (ev.clientY - vals[2]) + 'px';
         }
     }
+
+    // If we are on this page, these should all be false.
+    var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+    var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
+    var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+
+    // Disable mouse events because touch events generate them,
+    // and we don't want duplicates.  This is a very rough test.
+    var disableMouseEvents = isMobile || isAndroid;
+
 </script>
 
 <script src="js/planetarium.js"></script>
+
+<script>
+    if (Detector.webgl) {
+        window.onload = init;
+    } else {
+        window.onload = function () {
+            var warning = Detector.getWebGLErrorMessage();
+            document.getElementById("WebGL-output").appendChild(warning);
+        };
+    }
+</script>
 
 </body>
 </html>
