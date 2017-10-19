@@ -31,17 +31,20 @@ div.controls .heading {
 .control {
     display: none;
     //color: blue;
-    background-color: #c0c0ff; //honeydew; //lightgreen;
+    background-color: #d0d0ff; //honeydew; //lightgreen;
     border: 1px solid blue;
     padding: 2px 4px 2px 4px;
 }
 
 .accordion {
+    margin: 4px
     padding: 4px 16px;
     display: block;
     color: black;
     transition: 0.2s;
     cursor: pointer;
+    background-color: #c0c0ff;
+    border: 1px solid #d0d0ff;
 }
 
 .accordion.active, .accordion:hover {
@@ -70,7 +73,7 @@ input.option, input.nonoption {
 }
 
 input[type=button] {
-  margin: 10px;
+  margin: 0px;
   width: auto;
   border: 1px solid #777;
   background-color: #c0c0ff;
@@ -84,10 +87,10 @@ input[type=button]:active {
   background-color: #7070ff;
 }
 
-input[type=radio] {
-    background-color: #c0c0ff;
-    color: #c0c0ff;
-}
+//input[type=radio] {
+//    background-color: #c0c0ff;
+//    color: #c0c0ff;
+//}
 
 select {
     margin: 10px 10px 10px auto;

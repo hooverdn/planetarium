@@ -102,7 +102,7 @@ function init() {
 
         }
     }
-    
+
     var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
     var bands = [];
@@ -116,7 +116,11 @@ function init() {
     var cameraGroup = new THREE.Group();
     var camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight,
                                              0.0001, distance + 10*unit);
+    var cameraHelper = new THREE.Object3D();
+    cameraHelper.visible = false;
+    camera.helper = cameraHelper;
     cameraGroup.add(camera);
+    cameraGroup.add(cameraHelper);
     scene.add(cameraGroup);
 
     // Create a render and set the size.
@@ -210,12 +214,16 @@ function init() {
     camera.updateProjectionMatrix();
 
     cameraControl = new CameraControl(camera, renderer);
+
     cameraControl.startCallback = function () {
+
         var angles = {};
         angles.elevation = ssettings.get('view', 'elevation');
         angles.rotation = ssettings.get('view', 'rotation');
         return angles;
+
     }
+
     cameraControl.changeCallback = function (elevation, rotation) {
 
         if (elevation > 89) {
@@ -1262,28 +1270,24 @@ function init() {
 
     }
     
-    if ( !isMobile ) {
-
-        contextMenu = initContextMenu(
+    contextMenu = initContextMenu(
             
-            function () {
+        function () {
 
-                cameraControl.disable();
-                //constellationDisplay.disable();
+            cameraControl.disable();
+            //constellationDisplay.disable();
 
-            },
-            function () {
+        },
+        function () {
 
-                //if ( !useDeviceOrientation ) {
+            //if ( !useDeviceOrientation ) {
                 
-                cameraControl.enable();
+            cameraControl.enable();
 
-                //}
+            //}
 
             }
         );
-
-    }
 
     initValues();
     ssettings.addListener('location', 'latitude', function (e) {

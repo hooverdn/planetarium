@@ -7,8 +7,9 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-var CameraControl = function ( camera ) {
+var CameraControl = function ( camera, renderer ) {
     this.camera = camera;
+    this.renderer = renderer;
     this.enabled = true;
     this.startX = 0;
     this.startY = 0;
@@ -142,9 +143,22 @@ CameraControl.prototype.handleResize = function () {
 };
 
 CameraControl.prototype.getAngleChange = function (currX, currY) {
-    return {
+
+    this.camera.helper.position.copy( this.camera.position );
+    this.camera.helper.position.multiplyScalar( 10000 );
+    var vector = toScreenPosition( this.camera.helper, this.camera, this.renderer );
+    
+    deltaAngle = {
         elevation: (currY - this.startY)*this.camera.fov/this.height,
         rotation: - (currX - this.startX)*this.camera.fov/this.height,
     };
+    if ( vector !== null && vector.y > ( currY + this.startY ) / 2 ) {
+
+        deltaAngle.rotation *= -1;
+
+    }
+
+    return deltaAngle;
+
 };
 

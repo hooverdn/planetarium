@@ -37,8 +37,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-        var disableMouseEvents = isMobile || isAndroid;
+        var disableMouseEvents = isMobile;
         var useDoc = false;
+        var disablePPointerEvents = false;
+
+        var click = isApple || !isMobile ? 'click' : 'touchend';
+        
 
         if ( isApple ) {
 
@@ -66,7 +70,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <script type="text/javascript" src="js/screenfull.js"></script>
     <script type="text/javascript" src="js/settings.js"></script>
     <script type="text/javascript" src="js/settingsControl.js"></script>
-    <script type="text/javascript" src="js/contextmenu.js"></script>
+    <script type="text/javascript" src="js/contextmenu-mobile.js"></script>
     <script type="text/javascript" src="js/geometry.js"></script>
     <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
 
@@ -122,15 +126,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </p>
 
       <span class="accordion">Location</span>
-
-        <div id="geolocate_div" style="display:none">
-          <input id="geolocate" type="button" value="Use Geolocation (GPS)">
-        </div>
-          
-          Manually set location:
-          </td></tr>
-          <tr><td>
-              <table>
+      <div id="location" class="control">
+          <script>
+              if ( navigator.geolocation ) {
+                  document.write( '<div class="option">' +
+                                  '<input id="geolocate" type="button" value="Set From Geolocation">' +
+                                  '</div>' );
+              }
+          </script>
+          <div class='option'>
+            Manually set location:
+            <table class="nonoption">
                 <tr>
                   <td>
                     Latitude
@@ -170,47 +176,257 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   </td>
                 </tr>
               </table>
-          </td></tr>
-        </table>
+            </div>
+      </div>
 
-      View direction:
-      <div id="view_div" style="display:none;">
-        <p>
+      <span class="accordion">Navigation</span>
+      <div id="view_div" class="control">
           <table>
             <tr><td>
-                Follow device orientation:
-              </td><td>
                 <input name="view" id="useDoc" type="radio" checked>
+                Just point your device.
             </td></tr>
             <tr><td>
-                Change view direction by dragging one
-                finger on screen.
-              </td><td>
-                <input name="view" id="useDrag" type="radio">
+                <input name="view" id="useDrag" type="radio"> Drag one finger on screen.
+                
             </td></tr>
           </table>
-    </p>
-    <p>
-        Set Compass Heading
-          <table>
-            <tr id="compass" style="display:none"><td>
-              </td><td>
-                <input id="useCompass" type="button"
-                       value="Use Device Compass">
-            </td></tr>
-            <tr><td>
-                Point device North and press:
-              </td><td>
-                <input id="pointNorth" type="button"
-                       value="Set North Manually">
-            </td></tr>
-          </table>
-        </p>
+          <span class="accordion">Compass Heading</span>
+          <div id="compass" class="control">
+            <div>
+              <input id="useCompass" type="button"
+                     value="Use Device Compass">
+            </div>
+            <div>
+              Point Device North And Press 
+              <input id="pointNorth" type="button"
+                     value="Here">
+            </div>
+            <div id="no_view">
+              Change the direction of view by dragging one finger on the screen.
+            </div>
+          </div>
       </div>
-      <div id="no_view">
-        Change the direction of view by dragging one finger on the screen.
+      <span class="accordion">Time</span>
+      <div id="time" class="control">
+        <span id="current-time">Time Currently Set (UTC/GMT)</span>
+        <span class="nonoption">
+        <table>
+          <tr>
+            <td> <input type="button" class="option" onclick="changeTime({years: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({months: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({days: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({hours: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({minutes: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({seconds: 1})" value="+"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({millis: 1})" value="+"></td>
+          </tr>
+          <tr>
+            <td id="datetime-year"></td>
+            <td>&ndash;</td>
+            <td id="datetime-month"></td>
+            <td>&ndash;</td>
+            <td id="datetime-date"></td>
+            <td>&nbsp;</td>
+            <td id="datetime-hours"></td>
+            <td>:</td>
+            <td id="datetime-minutes"></td>
+            <td>:</td>
+            <td id="datetime-seconds"></td>
+            <td>.</td>
+            <td id="datetime-millis"></td>
+            
+          </tr>
+          <tr>
+            <td> <input type="button" class="option" onclick="changeTime({years: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({months: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({days: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({hours: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({minutes: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({seconds: -1})" value="&ndash;"></td>
+            <td></td>
+            <td> <input type="button" class="option" onclick="changeTime({millis: -1})" value="&ndash;"></td>
+          </tr>
+        </table>
+        </span>
+        <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
+
+        <table class="nonoption" style="width: 100%;">
+          <tr>
+            <td>
+              Time Rate
+            </td>
+            <td>
+              <input type="number" class="d2" id="time-rate" min="-60" max="60" step="1"
+                     onchange="updateTimeRate('time', 'time-rate')"
+                     >
+            </td>
+            <td>
+            <input type="button" class="option" id="rate-1"
+                       onclick="updateTimeRate('time', 'rate-1')"
+                       value="1"  style="padding: 0px 1em;"></td>
+            <td>
+            <input type="button" class="option" id="rate-0"
+                       onclick="updateTimeRate('time', 'rate-0')"
+                       value="0"  style="padding: 0px 1em;"></td>
+          </tr>
+        </table>
       </div>
 
+      <span class="accordion">Stars</span>
+      <div id="stars" class="control">
+        <table class="nonoption">
+          <tr>
+            <td>
+              Base Radius
+            </td>
+            <td>
+              <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
+                     oninput="updateNumber('stars', 'starradius', 'range', 'number')"
+                     onchange="updateNumber('stars', 'starradius', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
+                     oninput="updateNumber('stars', 'starradius', 'number', 'range')"
+                     onchange="updateNumber('stars', 'starradius', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Brightness Boost
+            </td>
+            <td>
+              <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
+                     oninput="updateNumber('stars', 'starbrightness', 'range', 'number')"
+                     onchange="updateNumber('stars', 'starbrightness', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
+                     oninput="updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     onchange="updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Color Level
+            </td>
+            <td>
+              <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
+                     oninput="updateNumber('stars', 'colorlevel', 'range', 'number')"
+                     onchange="updateNumber('stars', 'colorlevel', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
+                     oninput="updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     onchange="updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+        </table>
+        <span class="option" onclick="restoreStarDefaults()">Restore Star Defaults</span>
+      </div>
+      
+      <span class="accordion">Planets</span>
+      <div id="planets" class="control">
+        <table class="nonoption">
+          <tr>
+            <td>
+              Planet Magnification
+            </td>
+            <td>
+              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
+                     oninput="updateNumber('planets', 'planetmag', 'range', 'number')"
+                     onchange="updateNumber('planets', 'planetmag', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
+                     oninput="updateNumber('planets', 'planetmag', 'number', 'range')"
+                     onchange="updateNumber('planets', 'planetmag', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Planet Color
+            </td>
+            <td>
+              <select id="planetcolor" onchange="updateValue('planets', 'planetcolor')">
+                <option value="green">Green
+                <option value="blue">Blue
+                <option value="white">White
+                <option value="natural">Natural
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Sun/Moon Magnification
+            </td>
+            <td>
+              <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"
+                     oninput="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
+                     onchange="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
+                     oninput="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     onchange="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Sun Brightness
+            </td>
+            <td>
+              <input type="range" id="sunbrightness-range" min="1" max="10" step=".1"
+                     oninput="updateNumber('planets', 'sunbrightness', 'range', 'number')"
+                     onchange="updateNumber('planets', 'sunbrightness', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
+                     oninput="updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     onchange="updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+        </table>
+        <span class="option accordion">Planet Positions</span>
+        <div id="planet-location" class="control">
+          <span class="nonoption" id="sun-location"></span>
+          <span class="nonoption" id="moon-location"></span>
+          <span class="nonoption" id="mercury-location"></span>
+          <span class="nonoption" id="venus-location"></span>
+          <span class="nonoption" id="mars-location"></span>
+          <span class="nonoption" id="jupiter-location"></span>
+          <span class="nonoption" id="saturn-location"></span>
+          <span class="nonoption" id="uranus-location"></span>
+          <span class="nonoption" id="neptune-location"></span>
+        </div>
+        <span class="option" onclick="restorePlanetDefaults()">Restore Planet Defaults</span>
+      </div>
+      
+      <span class="option" onclick="restoreAllDefaults()">Restore All Defaults</span>
+      <span class="option" onclick="dismissContextMenu()">Dismiss</span>
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
@@ -220,13 +436,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     <script>
 
-      window.onload = function () {
+        window.onload = function () {
 
           setLocationValues();
 
-          var click = 'click';
           settingsElem = document.getElementById( 'settings' );
-
           
           document.getElementById( 'continue' ).addEventListener(
 
@@ -247,7 +461,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   }
 
                   var body = document.getElementById( 'body' );
-                  body.style.overflow = 'hide';
+                  body.style.overflow = 'hidden';
                   
                   var body_div = document.getElementById( 'body_div' )
                   body_div.style.display = 'none';
@@ -366,9 +580,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
           if ( navigator.geolocation ) {
 
-              var geolocateDiv = document.getElementById( 'geolocate_div' );
-              geolocateDiv.style.display = 'block';
-
               var geolocateElem = document.getElementById( 'geolocate' );
               geolocateElem.addEventListener( click, function ( ev ) {
 
@@ -389,7 +600,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           disablePPointerEvents = true;
           document.getElementById( 'body_div' ).style.display = 'block';
 
-          document.addEventListener( 'click', function ( ev ) {
+          document.addEventListener( click, function ( ev ) {
 
               ev.stopPropagation();
 
