@@ -75,8 +75,11 @@ var CameraControl = function ( camera, renderer ) {
     function reportChange( x, y ) {
         if (_this.changeCallback) {
             var angles = _this.getAngleChange( x, y );
-            _this.changeCallback(angles.elevation + _this.startElevation,
-                                 angles.rotation + _this.startRotation);
+            _this.startElevation += angles.elevation;
+            _this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), -89 );
+            _this.startRotation += angles.rotation;
+            _this.startRotation %= 360;
+            _this.changeCallback( _this.startElevation, _this.startRotation );
         }
     }
 
@@ -157,6 +160,8 @@ CameraControl.prototype.getAngleChange = function (currX, currY) {
         deltaAngle.rotation *= -1;
 
     }
+    this.startX = currX;
+    this.startY = currY;
 
     return deltaAngle;
 
