@@ -76,7 +76,7 @@ var CameraControl = function ( camera, renderer ) {
         if (_this.changeCallback) {
             var angles = _this.getAngleChange( x, y );
             _this.startElevation += angles.elevation;
-            _this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), -89 );
+            _this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), 0 );
             _this.startRotation += angles.rotation;
             _this.startRotation %= 360;
             _this.changeCallback( _this.startElevation, _this.startRotation );
