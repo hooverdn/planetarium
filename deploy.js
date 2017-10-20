@@ -46,7 +46,7 @@ function copyFiles( err ) {
 
     for ( idx = 0; idx < files.length; idx++ ) { 
 
-        fs.copy( key + files[ idx ], destDir + key + files[ idx ],
+        fs.copy( key + files[ idx ], destDir + key + files[ idx ], { replace: true },
                  (err) => {
                      if (err) {
                          console.log( 'error ' + err + ' copying ' + files[idx]);
