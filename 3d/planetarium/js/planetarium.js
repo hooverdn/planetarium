@@ -1030,6 +1030,7 @@ function init() {
     function onDocumentTouchStart( event ) {
 
         if ( disablePPointerEvents ) return;
+        event.preventDefault();
 
         var touches = event.changedTouches || event.touches;
 

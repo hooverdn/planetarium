@@ -37,7 +37,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-        var disableMouseEvents = isMobile;
+        var isSafari = navigator.userAgent.indexOf( 'Safari' ) >= 0;
+        var disableMouseEvents = isMobile && !isSafari;
         var useDoc = false;
         var disablePPointerEvents = false;
 
@@ -203,7 +204,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </div>
       <span class="accordion">Compass Heading</span>
       <div id="compass" class="control" style="display:block;">
-        <div>
+        <div id="useCompass_div" style="display:none">
           <input id="useCompass" type="button"
                  value="Use Device Compass">
         <br>Or
@@ -516,7 +517,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
               window.addEventListener('deviceorientationabsolute', function ( e ) {
               
-                  document.getElementById( "compass" ).style.display = "block";
+                  document.getElementById( "useCompass_div" ).style.display = "block";
 
               }, { once: true } );
 
@@ -529,7 +530,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
                   if ( isApple && ev.webkitCompassHeading ) {
 
-                      document.getElementById( "compass" ).style.display = "block";
+                      document.getElementById( "useCompass_div" ).style.display = "block";
 
                   }
 
