@@ -61,7 +61,7 @@ var CameraControl = function ( camera, renderer ) {
             var angles = _this.startCallback();
             _this.startElevation = angles.elevation;
             _this.startRotation = angles.rotation;
-        
+
             document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
 

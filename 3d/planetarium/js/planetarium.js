@@ -23,7 +23,6 @@
  */
 
 var settingsElem = null;
-var disablePPointerEvents = false;
 var cameraControl;
 var constellationDisplay;
 var noDOC = false;
@@ -271,8 +270,19 @@ function init() {
         document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
         document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 
+    } else {
+
+        document.addEventListener( 'click', function ( ev ) {
+
+            if ( !disablePPointerEvents ) {
+                console.log( 'stop click propag 1' );
+                ev.stopPropagation();
+                ev.preventDefault();
+            }
+            
+        }, options1 );
     }
-    
+
     document.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
     document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
     document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
@@ -461,11 +471,7 @@ function init() {
         setPlanetPosition(uranus, unixtime);
         setPlanetPosition(neptune, unixtime);
 
-        if ( !isMobile ) {
-            
-            setPlanetLocations(unixtime);
-
-        }
+        setPlanetLocations(unixtime);
         
         // earth has moved - reset camera position
         setCameraPosition(unixtime);
@@ -1218,13 +1224,9 @@ function init() {
 
         if ( disablePPointerEvents ) return;
 
+        savedTouches.length = 0;
+
         var touches = event.changedTouches || event.touches;
-
-        for ( var idx = 0; idx < touches.length; idx++ ) {
-
-            savedTouches.pop();
-            
-        }
 
         switch ( touches.length ) {
 

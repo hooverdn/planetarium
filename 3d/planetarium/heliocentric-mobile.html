@@ -41,7 +41,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var useDoc = false;
         var disablePPointerEvents = false;
 
-        var click = isApple || !isMobile ? 'click' : 'touchend';
+        //var click = isApple || !isMobile ? 'click' : 'touchend';
+        var click = 'touchend';
         
 
         if ( isApple ) {
@@ -87,7 +88,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         margin: 0px;
         overflow: scroll;
         width: 100%;
-        height: 100%;
+        height: auto;
       }
 
       #settings {
@@ -98,6 +99,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           width: auto;
           height: auto;
           z-index: 995;
+          background-color: #9090ff;
           //color: silver;
           //background: midnightblue;
           //border: 1px solid purple;
@@ -121,12 +123,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div id="body_div" class="controls">
       <span class="heading">Mobile Setup</span>
 
+      <p>Drag two fingers to scroll this menu.</p>
       <p>
         <input id="continue" type="button" value="Done Set-Up">
       </p>
 
       <span class="accordion">Location</span>
-      <div id="location" class="control">
+      <div id="location" class="control" style="display:block">
           <script>
               if ( navigator.geolocation ) {
                   document.write( '<div class="option">' +
@@ -180,33 +183,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </div>
 
       <span class="accordion">Navigation</span>
-      <div id="view_div" class="control">
+      <div class="control" style="display:block;">
+        <div id="view_div" style="display:none">
           <table>
             <tr><td>
-                <input name="view" id="useDoc" type="radio" checked>
+                <input name="view" id="useDoc" onclick="useDoc(event)"
+                       type="radio" checked>
                 Just point your device.
             </td></tr>
             <tr><td>
-                <input name="view" id="useDrag" type="radio"> Drag one finger on screen.
-                
+                <input name="view" id="useDrag" onclick="useDrag(event)" type="radio">
+                Drag one finger on planetarium screen.
             </td></tr>
           </table>
-          <span class="accordion">Compass Heading</span>
-          <div id="compass" class="control">
-            <div>
-              <input id="useCompass" type="button"
-                     value="Use Device Compass">
-            </div>
-            <div>
-              Point Device North And Press 
-              <input id="pointNorth" type="button"
-                     value="Here">
-            </div>
-            <div id="no_view">
-              Change the direction of view by dragging one finger on the screen.
-            </div>
-          </div>
+        </div>
+        <div id="no_view">
+          Navigate by dragging one finger on the screen.
+        </div>
       </div>
+      <span class="accordion">Compass Heading</span>
+      <div id="compass" class="control" style="display:block;">
+        <div>
+          <input id="useCompass" type="button"
+                 value="Use Device Compass">
+        <br>Or
+        </div>
+        <div>
+          <input id="pointNorth" type="button"
+                 value="Point Device North And Press ">
+        </div>
+       </div>
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
@@ -426,7 +432,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </div>
       
       <span class="option" onclick="restoreAllDefaults()">Restore All Defaults</span>
-      <span class="option" onclick="dismissContextMenu()">Dismiss</span>
+      <!--<span class="option" onclick="dismissContextMenu()">Dismiss</span>-->
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
@@ -563,21 +569,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
           } );
 
-          var useDocElem = document.getElementById( 'useDoc' );
-          var useDragElem = document.getElementById( 'useDrag' );
-          useDocElem.addEventListener( click, function ( ev ) {
-
-              ev.stopPropagation();
-              noDOC = false;
-
-          } );
-          useDragElem.addEventListener( click, function ( ev ) {
-
-              ev.stopPropagation();
-              noDOC = true;
-
-          } );
-
           if ( navigator.geolocation ) {
 
               var geolocateElem = document.getElementById( 'geolocate' );
@@ -600,15 +591,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           disablePPointerEvents = true;
           document.getElementById( 'body_div' ).style.display = 'block';
 
-          document.addEventListener( click, function ( ev ) {
-
-              ev.stopPropagation();
-
-          }, false );
           document.getElementById( 'body_div' ).focus();
           init();
 
       };
+
+      function useDoc( ev ) {
+
+          console.log( 'use doc' );
+          ev.stopPropagation();
+          noDOC = false;
+
+      }
+
+      function useDrag( ev ) {
+
+          console.log( 'use drag' );
+          ev.stopPropagation();
+          noDOC = true;
+
+      }
+
     </script>
     <script src="js/planetarium.js"></script>
     
