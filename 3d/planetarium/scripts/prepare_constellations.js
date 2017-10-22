@@ -387,7 +387,7 @@ function colorConstellations() {
         delete constellation.colors;
         
         neighbors = constellation.neighbors;
-        for ( var jdx = 0; jdx < neighbors.length; jdx++ ) {
+        for ( jdx = 0; jdx < neighbors.length; jdx++ ) {
 
             neighbor = constellations[ neighbors[ jdx ] ];
             kdx = neighbor.colors.indexOf( colorNo );
@@ -419,7 +419,7 @@ for ( idx = 0; idx < 100 && !found; idx++ ) {
 
 if ( found ) {
 
-    for ( abbr in constellations ) {
+    for ( var abbr in constellations ) {
 
         delete constellations[ abbr ].neighbors;
 
@@ -433,11 +433,11 @@ if ( found ) {
     var constell;
     var box;
 
-    for ( cnstl in constellations ) {
+    for ( var cnstl in constellations ) {
         if ( constellations.hasOwnProperty( cnstl ) ) {
 
             box = new THREE.Box3();
-            var constell = constellations[ cnstl ];
+            constell = constellations[ cnstl ];
             var stardata = starsByConstellation[ cnstl ];
             constell.stars = stardata;
 

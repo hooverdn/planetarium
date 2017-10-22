@@ -15,7 +15,7 @@ var Rotatable = function ( group, radius ) {
 
     group.add( this.sphere );
     
-}
+};
 
 Rotatable.prototype.constructor = Rotatable;
 

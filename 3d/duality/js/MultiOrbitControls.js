@@ -270,7 +270,7 @@ THREE.MultiOrbitControls = function ( camera, domElement, rotatables ) {
 
     var rotateStart = new THREE.Vector3();
     var rotateEnd = new THREE.Vector3();
-    var rotateDelta = new THREE.Vector3();
+    //var rotateDelta = new THREE.Vector3();
 
     var panStart = new THREE.Vector2();
     var panEnd = new THREE.Vector2();

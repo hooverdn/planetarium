@@ -3,18 +3,18 @@
 var DualPair = function ( primaryGeom, dualGeom ) {
 
     var primaryMaterial = new THREE.MeshLambertMaterial( {
-		color: 0x156289,
-		emissive: 0x072534,
-		side: THREE.FrontSide,
-		shading: THREE.FlatShading,
+        color: 0x156289,
+        emissive: 0x072534,
+        side: THREE.FrontSide,
+        shading: THREE.FlatShading,
         transparent: true,
         opacity: 0.5
     } );
     var dualMaterial = new THREE.MeshLambertMaterial( {
-		color: 0xea9d76,
-		emissive: 0x52d444,
-		side: THREE.FrontSide,
-		shading: THREE.FlatShading,
+        color: 0xea9d76,
+        emissive: 0x52d444,
+        side: THREE.FrontSide,
+        shading: THREE.FlatShading,
         transparent: true,
         opacity: 0.6
     } );
@@ -67,8 +67,8 @@ DualPair.prototype.setScale = function ( primaryScale, dualScale ) {
 
 DualPair.prototype.rotatePrimary = function ( x, y, z ) {
     this.primaryGroup.rotation.set( x, y, z );
-}
+};
 
 DualPair.prototype.rotateDual = function ( x, y, z ) {
     this.dualGroup.rotation.set( x, y, z );
-}
+};

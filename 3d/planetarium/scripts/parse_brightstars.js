@@ -4,9 +4,8 @@ var lr = new LineByLineReader(process.argv[2]); // 'brightstar_2017.txt'
 
 // list of stars
 var stars = [];
-var stardata = []
 
-var starsByConstellation = {}
+var starsByConstellation = {};
 
 var parseLetter = function(letter) {
     var start = (letter.startsWith('$\\') && 2) || (letter.startsWith('$') && 1) || 0;
@@ -21,7 +20,7 @@ var parseLetter = function(letter) {
 };
 
 var parseBsNo = function(text) {
-    idx = text.indexOf('\\hspace');
+    var idx = text.indexOf('\\hspace');
     if (idx != -1) {
         text = text.substr(0, idx);
     }
@@ -72,10 +71,10 @@ var parseDecl = function(decl) {
     var s = decl.charAt(0);
     var sgn = s == '-' ? -1 : 1;
     decl = decl.substr(1).trim();
-    parts = decl.split(' ');
-    degrees = parseInt(parts[0]);
-    min = parseInt(parts[1]);
-    sec = parseFloat(parts[2]);
+    var parts = decl.split(' ');
+    var degrees = parseInt(parts[0]);
+    var min = parseInt(parts[1]);
+    var sec = parseFloat(parts[2]);
     var lat = sgn * (degrees + min/60 + sec/3600);
     
     return lat;
@@ -92,7 +91,7 @@ var parseMagnitude = function(mag) {
         mag = mag.substring(3);
     }
     mag = sgn * parseFloat(mag);
-    return mag
+    return mag;
 };
 
 var parseB_V = function(b_v) {
@@ -117,6 +116,7 @@ var processStarData = function(star) {
 
 lr.on('error', function (err) {
 	// 'err' contains error object
+    console.error( JSON.stringify( err ) );
 });
 
 lr.on('line', function (line) {
@@ -204,7 +204,6 @@ function insert( stardatum, starList ) {
     // and so close that we won't be able to separate them visually?
     // If so, merge it with that - no need to insert.
     
-    var merged = false;
     var idx;
     var stardatum1;
     for ( idx = 0; idx < starList.length; idx++ ) {
