@@ -275,7 +275,6 @@ function init() {
         document.addEventListener( 'click', function ( ev ) {
 
             if ( !disablePPointerEvents ) {
-                console.log( 'stop click propag 1' );
                 ev.stopPropagation();
                 ev.preventDefault();
             }
@@ -290,6 +289,7 @@ function init() {
     window.addEventListener( 'resize', onWindowResize );
 
     // call the render function
+    var refreshTurnedOn = true;
     refreshSeries();
 
     
@@ -808,7 +808,6 @@ function init() {
         }
     }
 
-    var refreshTurnedOn = true;
     function refreshSeries() {
 
         if ( document.hidden ) {
