@@ -129,18 +129,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <input id="continue" type="button" value="Done Set-Up">
       </p>
 
-      <span class="accordion">Location</span>
+      <span class="accordion active">Location</span>
       <div id="location" class="control" style="display:block">
           <script>
               if ( navigator.geolocation ) {
-                  document.write( '<div class="option">' +
+                  document.write( '<div class="nonoption">' +
                                   '<input id="geolocate" type="button" value="Set From Geolocation">' +
                                   '</div>' );
               }
           </script>
-          <div class='option'>
+          <div class="nonoption">
             Manually set location:
-            <table class="nonoption">
+            <table>
                 <tr>
                   <td>
                     Latitude
@@ -183,7 +183,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </div>
       </div>
 
-      <span class="accordion">Navigation</span>
+      <span class="accordion active">Navigation</span>
       <div class="control" style="display:block;">
         <div id="view_div" style="display:none">
           <table>
@@ -202,7 +202,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           Navigate by dragging one finger on the screen.
         </div>
       </div>
-      <span class="accordion">Compass Heading</span>
+      <span class="accordion active">Compass Heading</span>
       <div id="compass" class="control" style="display:block;">
         <div id="useCompass_div" style="display:none">
           <input id="useCompass" type="button"
