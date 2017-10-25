@@ -90,8 +90,6 @@ var initContextMenu = function( onActivate, onDeactivate) {
     var contextMenuClassName = "context-menu";
     var contextMenuItemClassName = "context-menu__item";
     var contextMenuLinkClassName = "context-menu__link";
-    var contextMenuActive = "context-menu--active";
-
     
     var taskItemClassName = 'task';
     var taskItemInContext;
@@ -140,7 +138,7 @@ var initContextMenu = function( onActivate, onDeactivate) {
     }
 
     var listener = function (e) {
-        
+
         if (e ) e.preventDefault();
 
         listener2( getPosition( e ) );

@@ -65,10 +65,17 @@ if (ssettings.get('time', 'realtime')) {
 
 function updateNumber(section, item, type1, type2) {
     var input = document.getElementById(item + '-' + type1);
-    var disp = document.getElementById(item + '-' + type2);
-    disp.value = input.value;
 
-    ssettings.set(section, item, parseFloat(input.value));
+    if ( input ) {
+        var disp = document.getElementById(item + '-' + type2);
+        if ( disp ) {
+
+            disp.value = input.value;
+
+        }
+        ssettings.set(section, item, parseFloat(input.value));
+
+    }
 }
 
 function setNumber(section, item) {
@@ -119,9 +126,11 @@ function setLocationValues() {
         ssettings.set('location', 'latitude', 37.4);
         ssettings.set('location', 'longitude', -122.0);
     } else {
-        document.getElementById('latitude-range').value = latitude;
+        var latRange = document.getElementById('latitude-range');
+        if ( latRange ) latRange.value = latitude;
         document.getElementById('latitude-number').value = latitude;
-        document.getElementById('longitude-range').value = longitude;
+        var longRange = document.getElementById('longitude-range');
+        if ( longRange ) longRange.value = longitude;
         document.getElementById('longitude-number').value = longitude;
     }
 

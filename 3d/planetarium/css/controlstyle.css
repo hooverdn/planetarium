@@ -22,6 +22,10 @@ div.controls span {
     text-decoration: none;
 }
 
+.timetable td {
+    text-align: center;
+}
+
 div.controls .heading {
     display: block;
     color: white;

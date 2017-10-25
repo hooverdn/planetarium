@@ -1009,8 +1009,9 @@ function init() {
 
         if ( disableMouseEvents ) return;
         
-        if (event.button == 0 && event.buttons == 1 &&
-            ( !contextMenu || !contextMenu.menuOn() ) ) {
+        if (event.button == 0 && event.buttons == 1 ) {
+               // &&
+            //( !contextMenu || !contextMenu.menuOn() ) ) {
             
             prevX = downX;
             prevY = downY;
@@ -1088,7 +1089,7 @@ function init() {
 
     function onDocumentMouseMove( event ) {
 
-        if ( disableMouseEvents ) return;
+        if ( disableMouseEvents || disablePPointerEvents ) return;
 
         var rect = renderer.domElement.getBoundingClientRect();
         mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -1256,7 +1257,7 @@ function init() {
 
     function mouseUp( posX, posY ) {
 
-        if ( contextMenu && contextMenu.menuOn() ) return;
+        //if ( contextMenu && contextMenu.menuOn() ) return;
         
         var dist = Math.sqrt(
             (downX - posX)*(downX - posX) +

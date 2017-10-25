@@ -37,6 +37,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+        var isIOS = isApple && isMobile;
         var isSafari = navigator.userAgent.indexOf( 'Safari' ) >= 0;
         var disableMouseEvents = isMobile && !isSafari;
         var useDoc = false;
@@ -46,16 +47,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var click = 'touchend';
         
 
-        if ( isApple ) {
+        // if ( isIOS ) {
 
-            document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
-            document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js"><\/script>' );
+        //     document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
+        //     document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js"><\/script>' );
 
-        } else {
+        // } else {
 
-            document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
+        //     document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
 
-        }
+        // }
     </script>
 
     <script type="text/javascript" src="js/three.js/three.min.js"></script>
@@ -95,8 +96,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       #settings {
           display: none;
           position: absolute;
-          left: 0;
-          top: 0;
+          left: 5;
+          top: 10;
           width: auto;
           height: auto;
           z-index: 995;
@@ -145,20 +146,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   <td>
                     Latitude
                   </td>
-              <!-- We are duplicating onchange with oninput because IE (11)
-                   does not support the latter, at least for sliders, but
-                   onchange works as expected for oninput.
-                -->
-                  <td>
-                    <input type="range" id="latitude-range" min="-90" max="90" step=".1"
-                       oninput="updateNumber('location', 'latitude', 'range', 'number')"
-                       onchange="updateNumber('location', 'latitude', 'range', 'number')"
-                           >
-                  </td>
+                  <!-- We are duplicating onchange with oninput because IE (11)
+                       does not support the latter, at least for sliders, but
+                       onchange works as expected for oninput.
+                    -->
+                  <script>
+                    if ( !isIOS ) {
+                        document.write( '<td>' +
+                                        '<input type="range" id="latitude-range" min="-90" max="90" step=".1" ' +
+                                        'oninput="console.log(\'oninput\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
+                                        'onchange="console.log(\'onchange\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
+                                        '> ' +
+                                        '</td>' );
+                    }
+                  </script>
                   <td>
                     <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
-                           oninput="updateNumber('location', 'latitude', 'number', 'range')"
-                           onchange="updateNumber('location', 'latitude', 'number', 'range')"
+                           oninput="updateNumber('location', 'latitude', 'number', 'range');"
+                           onchange="updateNumber('location', 'latitude', 'number', 'range');"
                            >
                   </td>
                 </tr>
@@ -166,12 +171,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   <td>
                     Longitude
                   </td>
-                  <td>
-                    <input type="range" id="longitude-range" min="-180" max="180" step=".1"
-                           oninput="updateNumber('location', 'longitude', 'range', 'number')"
-                           onchange="updateNumber('location', 'longitude', 'range', 'number')"
-                           >
-                  </td>
+                  <script>
+                    if ( !isIOS ) {
+                        document.write( '<td>' +
+                                        '<input type="range" id="longitude-range" min="-180" max="180" step=".1" ' +
+                                        'oninput="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
+                                        'onchange="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
+                                        '>' +
+                                        '</td>' );
+                    }
+                  </script>
                   <td>
                     <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
                            oninput="updateNumber('location', 'longitude', 'number', 'range')"
@@ -218,7 +227,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
         <span class="nonoption">
-        <table>
+        <table class="timetable">
           <tr>
             <td> <input type="button" class="option" onclick="changeTime({years: 1})" value="+"></td>
             <td></td>
@@ -298,12 +307,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Base Radius
             </td>
-            <td>
-              <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
-                     oninput="updateNumber('stars', 'starradius', 'range', 'number')"
-                     onchange="updateNumber('stars', 'starradius', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              if ( !isIOS ) {
+                  document.write( '<td>' +
+                                  '<input type="range" id="starradius-range" min="0.2" max="5" step=".1" ' +
+                                  'oninput="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' +
+                                  'onchange="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' + 
+                                  '>' +
+                                  '</td>' );
+              }
+            </script>
             <td>
               <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
                      oninput="updateNumber('stars', 'starradius', 'number', 'range')"
@@ -315,12 +328,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Brightness Boost
             </td>
-            <td>
-              <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
-                     oninput="updateNumber('stars', 'starbrightness', 'range', 'number')"
-                     onchange="updateNumber('stars', 'starbrightness', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              if ( !isIOS ) {
+                  document.write(
+                      '<td>' +
+                          '<input type="range" id="starbrightness-range" min="1.0" max="50" step=".1" ' +
+                          'oninput="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
+                          'onchange="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
+                          '>' +
+                          '</td>'
+                  );
+              }
+            </script>
             <td>
               <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
                      oninput="updateNumber('stars', 'starbrightness', 'number', 'range')"
@@ -332,12 +351,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Color Level
             </td>
-            <td>
-              <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
-                     oninput="updateNumber('stars', 'colorlevel', 'range', 'number')"
-                     onchange="updateNumber('stars', 'colorlevel', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              if ( ! isIOS ) {
+                  document.write( 
+                      '<td>' +
+                          '<input type="range" id="colorlevel-range" min="0" max="10" step=".1" ' +
+                          'oninput="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' +
+                          'onchange="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' + 
+                          '>' +
+                          '</td>'
+                  );
+              }
+            </script>
             <td>
               <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
                      oninput="updateNumber('stars', 'colorlevel', 'number', 'range')"
@@ -356,12 +381,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Planet Magnification
             </td>
-            <td>
-              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
-                     oninput="updateNumber('planets', 'planetmag', 'range', 'number')"
-                     onchange="updateNumber('planets', 'planetmag', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              document.write(
+                  '<td>' +
+                      '<input type="range" id="planetmag-range" min="1" max="200" step=".1" ' +
+                      'oninput="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
+                      'onchange="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
+                      '>' +
+                      '</td>'
+              );
+            </script>
             <td>
               <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
                      oninput="updateNumber('planets', 'planetmag', 'number', 'range')"
@@ -386,12 +415,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Sun/Moon Magnification
             </td>
-            <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
-                     onchange="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              if ( !isIOS ) {
+                  document.write(
+                      '<td>' +
+                      '<input type="range" id="sunmoonmag-range" min="1" max="10" step=".1" ' +
+                      'oninput="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
+                      'onchange="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
+                      '>' +
+                      '</td>'
+                  );
+              }
+            </script>
             <td>
               <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
                      oninput="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
@@ -403,12 +438,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               Sun Brightness
             </td>
-            <td>
-              <input type="range" id="sunbrightness-range" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunbrightness', 'range', 'number')"
-                     onchange="updateNumber('planets', 'sunbrightness', 'range', 'number')"
-                     >
-            </td>
+            <script>
+              if ( !isIOS ) {
+                  document.write(
+                      '<td>' +
+                          '<input type="range" id="sunbrightness-range" min="1" max="10" step=".1" ' +
+                          'oninput="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
+                          'onchange="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
+                          '>' +
+                          '</td>'
+                  );
+              }
+            </script>
             <td>
               <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
                      oninput="updateNumber('planets', 'sunbrightness', 'number', 'range')"
@@ -445,11 +486,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         window.onload = function () {
 
-          setLocationValues();
+            setLocationValues();
 
-          settingsElem = document.getElementById( 'settings' );
-          
-          document.getElementById( 'continue' ).addEventListener(
+            settingsElem = document.getElementById( 'settings' );
+
+            document.getElementById( 'continue' ).addEventListener(
 
               click,
               function ( ev ) {
@@ -457,7 +498,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   ev.stopPropagation();
                   ev.preventDefault();
 
-                  if ( isApple ) {
+                  if ( isIOS ) {
 
                       window.scrollTo(0,1);
 
@@ -481,7 +522,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                       ev.preventDefault();
                       ev.stopPropagation();
 
-                      if ( !isApple ) {
+                      if ( !isIOS ) {
 
                           screenfull.exit();
 
@@ -524,11 +565,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           }
 
           if ( 'ondeviceorientation' in window ||
-               ( isApple && window.DeviceOrientationEvent ) ) {
+               ( isIOS && window.DeviceOrientationEvent ) ) {
 
               function handler ( ev ) {
 
-                  if ( isApple && ev.webkitCompassHeading ) {
+                  if ( isIOS && ev.webkitCompassHeading ) {
 
                       document.getElementById( "useCompass_div" ).style.display = "block";
 
@@ -615,6 +656,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     </script>
     <script src="js/planetarium.js"></script>
-    
+
   </body>
 </html>

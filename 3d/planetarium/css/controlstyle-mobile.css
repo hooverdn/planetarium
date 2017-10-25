@@ -21,6 +21,15 @@ div.controls span {
     text-decoration: none;
 }
 
+.timetable td {
+    text-align: center;
+}
+
+.timetable td input[type=button] {
+    margin: auto;
+    display: block;
+}
+
 div.controls .heading {
     display: block;
     color: white;
@@ -73,6 +82,7 @@ input.option, input.nonoption {
 }
 
 input[type=button] {
+  -webkit-appearance: none;
   margin: 0px;
   width: auto;
   border: 1px solid #777;
