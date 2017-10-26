@@ -124,7 +124,12 @@ var initContextMenu = function( onActivate, onDeactivate) {
         var i;
 
         for (i = 0; i < acc.length; i++) {
-            acc[i].onclick = function(){
+
+            acc[i].addEventListener( 'click', function( event ) {
+
+                event.stopPropagation();
+                event.preventDefault();
+
                 /* Toggle between adding and removing the "active" class,
                    to highlight the button that controls the panel */
                 this.classList.toggle("active");
@@ -136,7 +141,7 @@ var initContextMenu = function( onActivate, onDeactivate) {
                 } else {
                     panel.style.display = "block";
                 }
-            }
+            }, { passive: false } );
         }
     }
 
@@ -196,7 +201,7 @@ var initContextMenu = function( onActivate, onDeactivate) {
     
     function clickListener() {
         document.addEventListener(
-            isMobileApple() ? 'touchstart' : 'click',
+
             function (e) {
 
                 var touches = e.changedTouches || e.touches;

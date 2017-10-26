@@ -38,8 +38,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
         var isIOS = isApple && isMobile;
-        var isSafari = navigator.userAgent.indexOf( 'Safari' ) >= 0;
-        var disableMouseEvents = isMobile && !isSafari;
+        var disableMouseEvents = isMobile;
         var useDoc = false;
         var disablePPointerEvents = false;
 
@@ -107,15 +106,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           //border: 1px solid purple;
           //padding: 2px 4px 2px 4px;
       }
-      div#msg {
-          position: absolute;
-          z-index: 995;
-          padding: 2px 4px 2px 4px;
-          left: 0;
-          top: 0;
-          width: auto;
-          height: auto;
-    }
     </style>
 
   </head>
@@ -125,7 +115,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div id="body_div" class="controls">
       <span class="heading">Mobile Setup</span>
 
-      <p>Drag two fingers to scroll this menu.</p>
       <p>
         <input id="continue" type="button" value="Done Set-Up">
       </p>
@@ -136,7 +125,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               if ( navigator.geolocation ) {
                   document.write( '<div class="nonoption">' +
                                   '<input id="geolocate" type="button" value="Set From Geolocation">' +
-                                  '</div>' );
+                                  '<\/div>' );
               }
           </script>
           <div class="nonoption">
@@ -157,7 +146,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                                         'oninput="console.log(\'oninput\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
                                         'onchange="console.log(\'onchange\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
                                         '> ' +
-                                        '</td>' );
+                                        '<\/td>' );
                     }
                   </script>
                   <td>
@@ -178,7 +167,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                                         'oninput="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
                                         'onchange="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
                                         '>' +
-                                        '</td>' );
+                                        '<\/td>' );
                     }
                   </script>
                   <td>
@@ -226,7 +215,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
-        <span class="nonoption">
+        <div class="nonoption">
         <table class="timetable">
           <tr>
             <td> <input type="button" class="option" onclick="changeTime({years: 1})" value="+"></td>
@@ -275,7 +264,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td> <input type="button" class="option" onclick="changeTime({millis: -1})" value="&ndash;"></td>
           </tr>
         </table>
-        </span>
+        </div>
         <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
 
         <table class="nonoption" style="width: 100%;">
@@ -314,7 +303,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                                   'oninput="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' +
                                   'onchange="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' + 
                                   '>' +
-                                  '</td>' );
+                                  '<\/td>' );
               }
             </script>
             <td>
@@ -336,7 +325,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                           'oninput="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
                           'onchange="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
                           '>' +
-                          '</td>'
+                          '<\/td>'
                   );
               }
             </script>
@@ -359,7 +348,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                           'oninput="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' +
                           'onchange="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' + 
                           '>' +
-                          '</td>'
+                          '<\/td>'
                   );
               }
             </script>
@@ -388,7 +377,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                       'oninput="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
                       'onchange="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
                       '>' +
-                      '</td>'
+                      '<\/td>'
               );
             </script>
             <td>
@@ -423,7 +412,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                       'oninput="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
                       'onchange="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
                       '>' +
-                      '</td>'
+                      '<\/td>'
                   );
               }
             </script>
@@ -446,7 +435,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                           'oninput="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
                           'onchange="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
                           '>' +
-                          '</td>'
+                          '<\/td>'
                   );
               }
             </script>
@@ -458,6 +447,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
+        <!--
         <span class="option accordion">Planet Positions</span>
         <div id="planet-location" class="control">
           <span class="nonoption" id="sun-location"></span>
@@ -470,6 +460,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <span class="nonoption" id="uranus-location"></span>
           <span class="nonoption" id="neptune-location"></span>
         </div>
+        -->
         <span class="option" onclick="restorePlanetDefaults()">Restore Planet Defaults</span>
       </div>
       
@@ -478,7 +469,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <div id="msg"></div>
       <input type="button" id='settings' value="Set-Up">
     </div>
 
@@ -533,7 +523,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                       disablePPointerEvents = true;
                       body.style.overflow = 'scroll';
 
-                  }, { once: true } );
+                  }, { once: true, passive: false } );
 
                   settingsElem.style.display = 'block';
 
@@ -635,6 +625,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
           document.getElementById( 'body_div' ).focus();
           init();
+          if ( cameraControl ) cameraControl.disable();
 
       };
 

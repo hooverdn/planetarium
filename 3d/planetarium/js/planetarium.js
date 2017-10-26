@@ -471,8 +471,12 @@ function init() {
         setPlanetPosition(uranus, unixtime);
         setPlanetPosition(neptune, unixtime);
 
-        setPlanetLocations(unixtime);
-        
+        if ( !isMobile ) {
+
+            setPlanetLocations(unixtime);
+
+        }
+
         // earth has moved - reset camera position
         setCameraPosition(unixtime);
 
@@ -1007,7 +1011,7 @@ function init() {
     var downY = 0;
     function onDocumentMouseDown( event ) {
 
-        if ( disableMouseEvents ) return;
+        if ( disableMouseEvents || disablePPointerEvents ) return;
         
         if (event.button == 0 && event.buttons == 1 ) {
                // &&
@@ -1169,8 +1173,7 @@ function init() {
 
     function onDocumentMouseUp( event ) {
 
-        if ( disableMouseEvents ) return;
-
+        if ( disableMouseEvents || disablePPointerEvents ) return;
         mouseUp( event.clientX, event.clientY );
 
     }
@@ -1266,6 +1269,7 @@ function init() {
 
         if ( dist < 10 ) {
 
+            console.log( 'nextDisplayMode' );
             constellationDisplay.nextDisplayMode();
             refresh();
 
@@ -1278,6 +1282,7 @@ function init() {
         function () {
 
             cameraControl.disable();
+            disablePPointerEvents = true;
             //constellationDisplay.disable();
 
         },
@@ -1286,6 +1291,7 @@ function init() {
             //if ( !useDeviceOrientation ) {
                 
             cameraControl.enable();
+            disablePPointerEvents = false;
 
             //}
 
@@ -1381,7 +1387,7 @@ function init() {
         if ( noDOC ) return;
         
         //useDeviceOrientation = true;
-        cameraControl.disable;
+        //cameraControl.disable();
 
         compassHeading = 360 - e.alpha + compassCorrection;
 
@@ -1396,7 +1402,7 @@ function init() {
         // orientation events until we get them
 
         //useDeviceOrientation = true;
-        cameraControl.disable;
+        //cameraControl.disable();
         
         var rawAlpha = 360 - e.alpha;
 
