@@ -51,6 +51,7 @@ var defaultSettings = {
         realtime: true,
         rate: 1,
         timeset: 0,
+        stopped: false,
     },
 };
 
@@ -60,7 +61,8 @@ if (ssettings.get('time', 'realtime')) {
     time = new Time(Date.now(), ssettings.get('time', 'rate'));
 } else {
     time = new Time(ssettings.get('time', 'timeset'),
-                    ssettings.get('time', 'rate'));
+                    ssettings.get('time', 'rate'),
+                    ssettings.get('time', 'stopped'));
 }
 
 function updateNumber(section, item, type1, type2) {
@@ -163,12 +165,28 @@ function setViewValues() {
 }
 
 function updateTimeRate(section, item) {
-    var val = parseInt(document.getElementById(item).value);
+    var val;
+    if (typeof item === 'number') {
+        val = item;
+    } else {
+        val = parseInt(document.getElementById(item).value);
+    }
     time.setRate(val);
     if (val != 1) {
         ssettings.set('time', 'realtime', false);
     }
     ssettings.set('time', 'rate', val);
+}
+
+function toggleTimeStopped() {
+    if ( time.stopped ) {
+        time.start();
+    } else {
+        time.stop();
+        ssettings.set('time', 'realtime', false);
+    }
+    ssettings.set('time', 'stopped', time.stopped);
+    setTimeValues();
 }
 
 function intToString(number, minDigits) {
@@ -181,9 +199,11 @@ function intToString(number, minDigits) {
 
 function realTime() {
     time.setRate(1);
+    time.start();
     time.setTime(Date.now());
     ssettings.set('time', 'realtime', true);
     ssettings.set('time', 'rate', 1);
+    ssettings.set('time', 'stopped', false);
     setTimeValues();
 }
 
@@ -209,7 +229,8 @@ function enableOptionElement(elem, enabled) {
 function setTimeValues() {
     if ( document.getElementById('real-time') ) {
         enableOptionElement(document.getElementById('real-time'),
-                            !(ssettings.get('time', 'realtime') && time.getRate() == 1));
+                            !(ssettings.get('time', 'realtime') &&
+                              time.getRate() == 1 && !time.stopped) );
         document.getElementById('time-rate').value = time.getRate();
 
         var datetime = new Date(time.getTime());
@@ -229,6 +250,11 @@ function setTimeValues() {
         document.getElementById('datetime-millis').innerHTML =
             intToString(datetime.getUTCMilliseconds(), 3);
 
+        document.getElementById('toggle-clock').value =
+            time.stopped ? 'Start Clock' : 'Stop Clock';
+        document.getElementById('clock-state').innerHTML =
+             time.stopped ? 'Clock is Stopped' : 'Clock is Started';
+           
     }
 }
 

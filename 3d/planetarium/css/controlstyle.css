@@ -73,6 +73,24 @@ input.option, input.nonoption {
   cursor: pointer;  
 }
 
+input[type=button] {
+  -webkit-appearance: none;
+  //margin: 6px;
+  width: auto;
+  border: 1px solid #777;
+  //background-color: #c0c0ff;
+  padding: 4px 4px 4px 4px;
+  font-size: 18px;
+  font-weight: normal;
+  //cursor: pointer;
+  text-align: center;
+  align: center;
+}
+
+input[type=button]:active {
+  background-color: #7070ff;
+}
+
 select {
     margin: 10px 10px 10px auto;
     border: none;

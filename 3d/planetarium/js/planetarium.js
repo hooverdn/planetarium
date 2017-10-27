@@ -1011,8 +1011,8 @@ function init() {
     var downY = 0;
     function onDocumentMouseDown( event ) {
 
-        if ( disableMouseEvents || disablePPointerEvents ) return;
-        
+        if ( disablePPointerEvents || event.button !== 0 ) return;
+
         if (event.button == 0 && event.buttons == 1 ) {
                // &&
             //( !contextMenu || !contextMenu.menuOn() ) ) {
@@ -1093,7 +1093,7 @@ function init() {
 
     function onDocumentMouseMove( event ) {
 
-        if ( disableMouseEvents || disablePPointerEvents ) return;
+        if ( disablePPointerEvents || event.button !== 0 ) return;
 
         var rect = renderer.domElement.getBoundingClientRect();
         mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -1173,7 +1173,7 @@ function init() {
 
     function onDocumentMouseUp( event ) {
 
-        if ( disableMouseEvents || disablePPointerEvents ) return;
+        if ( disablePPointerEvents || event.button !== 0 ) return;
         mouseUp( event.clientX, event.clientY );
 
     }
@@ -1269,7 +1269,6 @@ function init() {
 
         if ( dist < 10 ) {
 
-            console.log( 'nextDisplayMode' );
             constellationDisplay.nextDisplayMode();
             refresh();
 

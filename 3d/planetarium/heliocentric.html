@@ -215,8 +215,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
-        <span class="nonoption">
-    <table class="timetable">
+        <div class="nonoption">
+        <table class="timetable">
           <tr>
             <td> <input type="button" class="option" onclick="changeTime({years: 1})" value="+"></td>
             <td></td>
@@ -264,27 +264,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td> <input type="button" class="option" onclick="changeTime({millis: -1})" value="&ndash;"></td>
           </tr>
         </table>
-        </span>
+        </div>
         <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
 
         <table class="nonoption" style="width: 100%;">
           <tr>
-            <td>
+            <td style="width:5em;">
               Time Rate
             </td>
             <td>
-              <input type="number" class="d2" id="time-rate" min="-60" max="60" step="1"
+              <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
                      onchange="updateTimeRate('time', 'time-rate')"
                      >
             </td>
             <td>
-            <input type="button" class="option" id="rate-1"
-                       onclick="updateTimeRate('time', 'rate-1')"
-                       value="1"  style="padding: 0px 1em;"></td>
+              <input type="button" class="option"  style="align:right;" id="rate-1"
+                     onclick="updateTimeRate('time', 1)"
+                     value="Set Rate To 1">
+            </td>
+          </tr>
+          <tr>
+            <td id="clock-state" colspan="2">
+              Clock is Started
+            </td>
             <td>
-            <input type="button" class="option" id="rate-0"
-                       onclick="updateTimeRate('time', 'rate-0')"
-                       value="0"  style="padding: 0px 1em;"></td>
+              <input type="button" class="option" id="toggle-clock"
+                     onclick="toggleTimeStopped()"
+                     value="Stop Clock">
+            </td>
           </tr>
         </table>
       </div>
