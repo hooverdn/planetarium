@@ -46,16 +46,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var click = 'touchend';
         
 
-        // if ( isIOS ) {
-
-        //     document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
-        //     document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js"><\/script>' );
-
-        // } else {
-
-        //     document.write( '<link rel="stylesheet" href="/css/text-mobile.css">' );
-
-        // }
+        //if ( isIOS ) {
+        //    document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js/#ipodt"><\/script>' );
+        //}
     </script>
 
     <script type="text/javascript" src="js/three.js/three.min.js"></script>
@@ -122,7 +115,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="accordion active">Location</span>
       <div id="location" class="control" style="display:block">
           <script>
-              if ( navigator.geolocation ) {
+              if ( navigator.geolocation && navigator.geolocation.getCurrentPosition ) {
                   document.write( '<div class="nonoption">' +
                                   '<input id="geolocate" type="button" value="Set From Geolocation">' +
                                   '<\/div>' );
@@ -535,6 +528,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   }, { once: true, passive: false } );
 
                   settingsElem.style.display = 'block';
+                  refresh();
 
               },
               false

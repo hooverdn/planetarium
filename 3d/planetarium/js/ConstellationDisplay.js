@@ -1012,7 +1012,7 @@ ConstellationDisplay.prototype = {
                     
                         colors[ constell.color ],
                         constell.nom,
-                        30,
+                        32,
                         baseOpacity - 0.2,
                         split
 

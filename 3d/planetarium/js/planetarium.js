@@ -801,7 +801,7 @@ function init() {
 
     function refresh() {
 
-        if ( !disablePPointerEvents ) {
+        if ( !(isMobile && disablePPointerEvents) ) {
 
             var timeNow = time.getTime();
             refreshPlanets(timeNow);
