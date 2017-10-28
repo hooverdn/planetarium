@@ -26,6 +26,7 @@
 <body>
   <script type="text/javascript" src="js/three.js/three.min.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
+  <script type="text/javascript" src="js/three.js/OrbitControls.js"></script>
   <script src="js/MultiOrbitControls.js"></script>
   <script src="js/DualPair.js"></script>
   <script src="js/Rotatable.js"></script>
@@ -48,7 +49,6 @@
         var container = document.getElementById( 'webgl' );
         var height = window.innerHeight;// - text.clientHeight;
         var width = window.innerWidth;
-        console.log( 'width ' + width + ', height ' + height ); 
         
 		var camera;
         if ( width > height ) {
@@ -139,14 +139,19 @@
         dodecaIcosa.rotateDual( Math.PI/2, 0, 0 );
         dodecaIcosa.addToScene( scene );
 
-        var orbit = new THREE.MultiOrbitControls(
+        var rotationControl = new THREE.MultiRotationControl(
             camera,
             renderer.domElement,
             [ new Rotatable( tetraTetra.group, 8 ),
               new Rotatable( cubeOcta.group, 8 ),
               new Rotatable( dodecaIcosa.group, 8 ) ]
         );
-        orbit.addEventListener( 'change', render );            
+        rotationControl.addEventListener( 'change', render );      
+
+        var orbitControls =
+            new THREE.OrbitControls( camera, renderer.domElement );
+        orbitControls.addEventListener( 'change', render );
+        orbitControls.enableRotate = false;
 
         window.addEventListener( 'resize', onWindowResize, false );
 
@@ -211,7 +216,6 @@
 
             }
 
-            console.log( 'width ' + width + ', height ' + height ); 
            	camera.aspect = width / height;
 			camera.updateProjectionMatrix();
 
