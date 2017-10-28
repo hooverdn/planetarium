@@ -18,12 +18,12 @@ var constellations =
         "gen": "Andromedae",
         "labelPos": [
             {
-                "latitude": 29,
-                "longitude": 6
+                "latitude": 36.5,
+                "longitude": -2
             }
         ],
         "explan": "&AElig;thiopian Princess<br>To be Eaten by Cetus",
-        "color": 5,
+        "color": 4,
         "stars": [
             {
                 "longitude": 2.3241666666666667,
@@ -295,7 +295,7 @@ var constellations =
             }
         ],
         "explan": "Ship's Pump",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 156.98875,
@@ -380,7 +380,7 @@ var constellations =
             }
         ],
         "explan": "Bird of Paradise",
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 222.52916666666667,
@@ -475,7 +475,7 @@ var constellations =
             }
         ],
         "explan": "Water Bearer",
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 323.1195833333333,
@@ -812,7 +812,7 @@ var constellations =
             }
         ],
         "explan": "Eagle",
-        "color": 5,
+        "color": 0,
         "stars": [
             {
                 "longitude": 297.9091666666667,
@@ -1050,7 +1050,7 @@ var constellations =
             }
         ],
         "explan": "Altar",
-        "color": 5,
+        "color": 1,
         "stars": [
             {
                 "longitude": 261.68958333333336,
@@ -1160,11 +1160,11 @@ var constellations =
         "gen": "Arietis",
         "labelPos": [
             {
-                "latitude": 18,
-                "longitude": 50
+                "latitude": 20,
+                "longitude": 35
             }
         ],
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 32.04083333333333,
@@ -1277,7 +1277,7 @@ var constellations =
             }
         ],
         "explan": "Charioteer",
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 79.49625,
@@ -1510,7 +1510,7 @@ var constellations =
             }
         ],
         "explan": "Ploughman",
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 214.115,
@@ -1775,12 +1775,12 @@ var constellations =
         "gen": "Caeli",
         "labelPos": [
             {
-                "latitude": -42,
+                "latitude": -42.2,
                 "longitude": 76
             }
         ],
         "explan": "Sky",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 70.28166666666667,
@@ -1835,7 +1835,7 @@ var constellations =
             }
         ],
         "explan": "Giraffe",
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 76.24541666666667,
@@ -1954,7 +1954,7 @@ var constellations =
                 "longitude": 127
             }
         ],
-        "color": 0,
+        "color": 4,
         "stars": [
             {
                 "longitude": 124.36583333333333,
@@ -2079,7 +2079,7 @@ var constellations =
             }
         ],
         "explan": "Hunting Dogs",
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 194.21083333333334,
@@ -2416,7 +2416,7 @@ var constellations =
             }
         ],
         "explan": "Orion's Smaller Hunting Dog",
-        "color": 4,
+        "color": 3,
         "stars": [
             {
                 "longitude": 115.05458333333333,
@@ -2498,7 +2498,7 @@ var constellations =
                 "longitude": -32
             }
         ],
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 327.00125,
@@ -2671,7 +2671,7 @@ var constellations =
             }
         ],
         "explan": "Keel",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 96.085,
@@ -2886,7 +2886,7 @@ var constellations =
             }
         ],
         "explan": "&AElig;thiopian Queen<br>Andromeda's Mother",
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 14.444583333333334,
@@ -3093,11 +3093,15 @@ var constellations =
         "gen": "Centauri",
         "labelPos": [
             {
-                "latitude": -52.5,
-                "longitude": -160
+                "latitude": -55.5,
+                "longitude": -147
+            },
+            {
+                "latitude": -44,
+                "longitude": -164
             }
         ],
-        "color": 5,
+        "color": 0,
         "stars": [
             {
                 "longitude": 211.26833333333335,
@@ -3411,7 +3415,7 @@ var constellations =
             }
         ],
         "explan": "&AElig;thiopian King<br>Andromeda's Father",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 319.74916666666667,
@@ -3978,7 +3982,7 @@ var constellations =
                 "longitude": 160
             }
         ],
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 124.51208333333334,
@@ -4063,7 +4067,7 @@ var constellations =
             }
         ],
         "explan": "Compasses",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 220.98541666666668,
@@ -4118,7 +4122,7 @@ var constellations =
             }
         ],
         "explan": "Dove",
-        "color": 0,
+        "color": 4,
         "stars": [
             {
                 "longitude": 85.07083333333334,
@@ -4223,7 +4227,7 @@ var constellations =
             }
         ],
         "explan": "Berenice's Hair",
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 198.17208333333335,
@@ -4304,7 +4308,7 @@ var constellations =
             }
         ],
         "explan": "Southern Crown",
-        "color": 3,
+        "color": 0,
         "stars": [
             {
                 "longitude": 287.8075,
@@ -4369,7 +4373,7 @@ var constellations =
             }
         ],
         "explan": "Northern Crown",
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 233.8575,
@@ -4484,7 +4488,7 @@ var constellations =
             }
         ],
         "explan": "Crow or Raven",
-        "color": 0,
+        "color": 4,
         "stars": [
             {
                 "longitude": 184.17708333333334,
@@ -4569,7 +4573,7 @@ var constellations =
             }
         ],
         "explan": "Cup",
-        "color": 3,
+        "color": 1,
         "stars": [
             {
                 "longitude": 170.05416666666667,
@@ -4669,12 +4673,12 @@ var constellations =
         "gen": "Crucis",
         "labelPos": [
             {
-                "latitude": -62,
+                "latitude": -62.5,
                 "longitude": 197
             }
         ],
         "explan": "Cross",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 186.89625,
@@ -4789,7 +4793,7 @@ var constellations =
             }
         ],
         "explan": "Swan",
-        "color": 0,
+        "color": 3,
         "stars": [
             {
                 "longitude": 310.50708333333336,
@@ -5200,7 +5204,7 @@ var constellations =
             }
         ],
         "explan": "Dolphin",
-        "color": 1,
+        "color": 4,
         "stars": [
             {
                 "longitude": 309.5925,
@@ -5281,10 +5285,10 @@ var constellations =
         "labelPos": [
             {
                 "latitude": -65,
-                "longitude": 92
+                "longitude": 95
             }
         ],
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 68.59416666666667,
@@ -5393,7 +5397,7 @@ var constellations =
             }
         ],
         "explan": "Dragon",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 269.25333333333333,
@@ -5731,7 +5735,7 @@ var constellations =
             }
         ],
         "explan": "Foal",
-        "color": 3,
+        "color": 1,
         "stars": [
             {
                 "longitude": 319.1745833333333,
@@ -5790,7 +5794,7 @@ var constellations =
             }
         ],
         "explan": "Mythical River",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 24.590833333333332,
@@ -6169,7 +6173,7 @@ var constellations =
             }
         ],
         "explan": "Furnace",
-        "color": 5,
+        "color": 3,
         "stars": [
             {
                 "longitude": 48.205,
@@ -6253,7 +6257,7 @@ var constellations =
                 "longitude": 103
             }
         ],
-        "color": 2,
+        "color": 1,
         "stars": [
             {
                 "longitude": 116.59625,
@@ -6678,7 +6682,7 @@ var constellations =
                 "longitude": 264
             }
         ],
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 247.74333333333334,
@@ -7041,7 +7045,7 @@ var constellations =
             }
         ],
         "explan": "Clock",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 63.645833333333336,
@@ -7130,7 +7134,7 @@ var constellations =
             }
         ],
         "explan": "Many-Headed<br>Swamp Serpent",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 142.11166666666668,
@@ -7443,12 +7447,12 @@ var constellations =
         "gen": "Hydri",
         "labelPos": [
             {
-                "latitude": -78,
+                "latitude": -77,
                 "longitude": 28
             }
         ],
         "explan": "Water Snake",
-        "color": 5,
+        "color": 1,
         "stars": [
             {
                 "longitude": 6.661666666666667,
@@ -7572,7 +7576,7 @@ var constellations =
                 "longitude": 322
             }
         ],
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 309.6975,
@@ -7765,7 +7769,7 @@ var constellations =
                 "longitude": 160
             }
         ],
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 152.32541666666665,
@@ -8102,7 +8106,7 @@ var constellations =
             }
         ],
         "explan": "Lesser Lion",
-        "color": 3,
+        "color": 5,
         "stars": [
             {
                 "longitude": 163.57166666666666,
@@ -8210,7 +8214,7 @@ var constellations =
             }
         ],
         "explan": "Hare",
-        "color": 5,
+        "color": 2,
         "stars": [
             {
                 "longitude": 83.37583333333333,
@@ -8350,7 +8354,7 @@ var constellations =
         "gen": "Librae",
         "labelPos": [
             {
-                "latitude": -22,
+                "latitude": -22.5,
                 "longitude": 228
             }
         ],
@@ -8546,7 +8550,7 @@ var constellations =
             }
         ],
         "explan": "Wolf",
-        "color": 0,
+        "color": 3,
         "stars": [
             {
                 "longitude": 220.77541666666667,
@@ -8798,7 +8802,7 @@ var constellations =
                 "longitude": 137
             }
         ],
-        "color": 5,
+        "color": 2,
         "stars": [
             {
                 "longitude": 140.52916666666667,
@@ -8914,7 +8918,7 @@ var constellations =
                 "longitude": 278
             }
         ],
-        "color": 3,
+        "color": 0,
         "stars": [
             {
                 "longitude": 279.3829166666667,
@@ -9035,11 +9039,11 @@ var constellations =
         "labelPos": [
             {
                 "latitude": -73,
-                "longitude": 82
+                "longitude": 86
             }
         ],
         "explan": "Table",
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 92.42958333333333,
@@ -9093,7 +9097,7 @@ var constellations =
                 "longitude": -49
             }
         ],
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 315.59,
@@ -9168,7 +9172,7 @@ var constellations =
             }
         ],
         "explan": "One-Horned Rhino",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 115.52083333333333,
@@ -9320,12 +9324,12 @@ var constellations =
         "gen": "Muscae",
         "labelPos": [
             {
-                "latitude": -72,
-                "longitude": -177
+                "latitude": -71,
+                "longitude": -177.5
             }
         ],
         "explan": "Fly",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 189.56166666666667,
@@ -9420,7 +9424,7 @@ var constellations =
             }
         ],
         "explan": "Set Square",
-        "color": 4,
+        "color": 2,
         "stars": [
             {
                 "longitude": 245.28916666666666,
@@ -9484,7 +9488,7 @@ var constellations =
                 "longitude": -50
             }
         ],
-        "color": 4,
+        "color": 5,
         "stars": [
             {
                 "longitude": 325.84041666666667,
@@ -9619,7 +9623,7 @@ var constellations =
             }
         ],
         "explan": "Snake Handler",
-        "color": 1,
+        "color": 2,
         "stars": [
             {
                 "longitude": 263.93666666666667,
@@ -10278,12 +10282,12 @@ var constellations =
         "gen": "Pavonis",
         "labelPos": [
             {
-                "latitude": -68,
+                "latitude": -69,
                 "longitude": -62
             }
         ],
         "explan": "Peacock",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 306.7554166666667,
@@ -10734,7 +10738,7 @@ var constellations =
             }
         ],
         "explan": "Andromeda's Rescuer",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 51.39541666666667,
@@ -11031,7 +11035,7 @@ var constellations =
                 "longitude": 13
             }
         ],
-        "color": 2,
+        "color": 4,
         "stars": [
             {
                 "longitude": 6.786666666666667,
@@ -11201,12 +11205,12 @@ var constellations =
         "gen": "Pictoris",
         "labelPos": [
             {
-                "latitude": -60,
-                "longitude": 90
+                "latitude": -53.5,
+                "longitude": 87
             }
         ],
         "explan": "Painter",
-        "color": 3,
+        "color": 1,
         "stars": [
             {
                 "longitude": 102.0925,
@@ -11286,12 +11290,12 @@ var constellations =
         "gen": "Piscium",
         "labelPos": [
             {
-                "latitude": 12,
-                "longitude": 15
+                "latitude": 2,
+                "longitude": 25
             }
         ],
         "explan": "Fishes",
-        "color": 4,
+        "color": 1,
         "stars": [
             {
                 "longitude": 23.105833333333333,
@@ -11914,7 +11918,7 @@ var constellations =
             }
         ],
         "explan": "Compass",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 131.07416666666666,
@@ -11974,12 +11978,12 @@ var constellations =
         "gen": "Reticuli",
         "labelPos": [
             {
-                "latitude": -66,
-                "longitude": 65
+                "latitude": -68,
+                "longitude": 62
             }
         ],
         "explan": "Crosshairs",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 63.663333333333334,
@@ -12074,7 +12078,7 @@ var constellations =
             }
         ],
         "explan": "Arrow",
-        "color": 3,
+        "color": 2,
         "stars": [
             {
                 "longitude": 299.88375,
@@ -12148,7 +12152,7 @@ var constellations =
             }
         ],
         "explan": "Archer",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 276.3333333333333,
@@ -12466,7 +12470,7 @@ var constellations =
                 "longitude": 255
             }
         ],
-        "color": 3,
+        "color": 0,
         "stars": [
             {
                 "longitude": 247.62083333333334,
@@ -12690,7 +12694,7 @@ var constellations =
                 "longitude": 2
             }
         ],
-        "color": 3,
+        "color": 1,
         "stars": [
             {
                 "longitude": 14.862083333333333,
@@ -12815,7 +12819,7 @@ var constellations =
             }
         ],
         "explan": "Shield",
-        "color": 3,
+        "color": 4,
         "stars": [
             {
                 "longitude": 279.04,
@@ -12904,7 +12908,7 @@ var constellations =
             }
         ],
         "explan": "Serpent's Head",
-        "color": 0,
+        "color": 1,
         "stars": [
             {
                 "longitude": 236.28291666666667,
@@ -13096,7 +13100,7 @@ var constellations =
                 "longitude": 160
             }
         ],
-        "color": 5,
+        "color": 2,
         "stars": [
             {
                 "longitude": 152.20833333333334,
@@ -13151,7 +13155,7 @@ var constellations =
             }
         ],
         "explan": "Bull, Protecting<br>Pleiades from Orion",
-        "color": 5,
+        "color": 3,
         "stars": [
             {
                 "longitude": 69.23166666666667,
@@ -13575,11 +13579,11 @@ var constellations =
         "gen": "Telescopii",
         "labelPos": [
             {
-                "latitude": -55,
-                "longitude": 288
+                "latitude": -57.7,
+                "longitude": 290
             }
         ],
-        "color": 1,
+        "color": 3,
         "stars": [
             {
                 "longitude": 277.0675,
@@ -13669,11 +13673,11 @@ var constellations =
         "gen": "Trianguli",
         "labelPos": [
             {
-                "latitude": 35,
-                "longitude": 28
+                "latitude": 33.5,
+                "longitude": 27
             }
         ],
-        "color": 4,
+        "color": 2,
         "stars": [
             {
                 "longitude": 32.64791666666667,
@@ -13746,7 +13750,7 @@ var constellations =
             }
         ],
         "explan": "Southern Triangle",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 252.63333333333333,
@@ -13935,7 +13939,7 @@ var constellations =
             }
         ],
         "explan": "Greater Bear",
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 193.69875,
@@ -14249,7 +14253,7 @@ var constellations =
             }
         ],
         "explan": "Lesser Bear, Little Dipper",
-        "color": 3,
+        "color": 2,
         "stars": [
             {
                 "longitude": 43.403333333333336,
@@ -14381,7 +14385,7 @@ var constellations =
             }
         ],
         "explan": "Sails",
-        "color": 2,
+        "color": 3,
         "stars": [
             {
                 "longitude": 122.51791666666666,
@@ -14485,7 +14489,7 @@ var constellations =
                 "longitude": -157
             }
         ],
-        "color": 1,
+        "color": 0,
         "stars": [
             {
                 "longitude": 201.52916666666667,
@@ -14812,7 +14816,7 @@ var constellations =
             }
         ],
         "explan": "Flying Fish",
-        "color": 0,
+        "color": 2,
         "stars": [
             {
                 "longitude": 126.48041666666667,
@@ -14902,12 +14906,12 @@ var constellations =
         "gen": "Vulpeculae",
         "labelPos": [
             {
-                "latitude": 23,
-                "longitude": 288
+                "latitude": 24,
+                "longitude": 290
             }
         ],
         "explan": "Fox Cub",
-        "color": 2,
+        "color": 5,
         "stars": [
             {
                 "longitude": 292.35833333333335,
