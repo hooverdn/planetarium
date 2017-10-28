@@ -299,7 +299,7 @@ var constellations = {
                         { latitude: -15, longitude: 270 } ],
            explan: 'Serpent\'s Head', neighbors: [ 'Vir', 'Vul' ], },
     Sex: { abbr: 'Sex', nom: 'Sextans', gen: 'Sextantis',
-           labelPos: [ { latitude: -6, longitude: 160 } ],
+           labelPos: [ { latitude: -6.5, longitude: 159 } ],
            neighbors: [ 'Vir', ], },
     Tau: { abbr: 'Tau', nom: 'Taurus', gen: 'Tauri', neighbors: [],
            labelPos: [ { latitude: 20, longitude: 80 } ],
