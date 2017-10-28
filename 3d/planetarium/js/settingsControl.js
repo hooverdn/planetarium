@@ -87,7 +87,7 @@ function setNumber(section, item) {
     if ( range ) range.value = value;
 
     var number = document.getElementById(item + '-number');
-    if ( number ) document.getElementById(item + '-number').value = value;
+    if ( number ) number.value = value;
 }
 
 function updateValue(section, item) {

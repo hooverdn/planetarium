@@ -136,8 +136,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     if ( !isIOS ) {
                         document.write( '<td>' +
                                         '<input type="range" id="latitude-range" min="-90" max="90" step=".1" ' +
-                                        'oninput="console.log(\'oninput\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
-                                        'onchange="console.log(\'onchange\');updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
+                                        'oninput="updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
+                                        'onchange="updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
                                         '> ' +
                                         '<\/td>' );
                     }
@@ -634,7 +634,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
       function useDoc( ev ) {
 
-          console.log( 'use doc' );
           ev.stopPropagation();
           noDOC = false;
 
@@ -642,7 +641,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
       function useDrag( ev ) {
 
-          console.log( 'use drag' );
           ev.stopPropagation();
           noDOC = true;
 

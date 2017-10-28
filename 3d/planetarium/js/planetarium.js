@@ -26,6 +26,7 @@ var settingsElem = null;
 var cameraControl;
 var constellationDisplay;
 var noDOC = false;
+var refresh = null;
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -799,7 +800,7 @@ function init() {
         renderer.render(scene, camera);
     }
 
-    function refresh() {
+    refresh = function() {
 
         if ( !(isMobile && disablePPointerEvents) ) {
 
@@ -1196,7 +1197,8 @@ function init() {
 
             var dist = Math.sqrt( diffX * diffX + diffY * diffY );
 
-            var zoom = initialZoom * ( dist / initialDistance );
+            // The Math.sqrt really helps keep zoom under control!
+            var zoom = initialZoom * Math.sqrt( dist / initialDistance );
             setNumber( 'view', 'zoom', zoom );
             ssettings.set( 'view', 'zoom', zoom );
 
