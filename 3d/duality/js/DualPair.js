@@ -5,7 +5,7 @@ var DualPair = function ( primaryGeom, dualGeom ) {
     var primaryMaterial = new THREE.MeshLambertMaterial( {
         color: 0x156289,
         emissive: 0x072534,
-        side: THREE.FrontSide,
+        side: THREE.DoubleSide,
         shading: THREE.FlatShading,
         transparent: true,
         opacity: 0.5
@@ -13,7 +13,7 @@ var DualPair = function ( primaryGeom, dualGeom ) {
     var dualMaterial = new THREE.MeshLambertMaterial( {
         color: 0xea9d76,
         emissive: 0x52d444,
-        side: THREE.FrontSide,
+        side: THREE.DoubleSide,
         shading: THREE.FlatShading,
         transparent: true,
         opacity: 0.6

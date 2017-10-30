@@ -69,7 +69,7 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
     
     function rotate( rotatable, start, end ) {
 
-        var pos = rotatable.group.position;
+        var pos = rotatable.position;
 
         v1.subVectors( start, pos );
         v1.normalize();
@@ -80,7 +80,7 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
         var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
         if (sinHalfAngle > 1/(2 << 62)) {
         
-            rotatable.group.quaternion.premultiply( q );
+            rotatable.quaternion.premultiply( q );
             return true;
         
         }
@@ -210,17 +210,18 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
     function getIntersection( raycaster, rotatable ) {
 
-        var intersection, pos;
-        var intersections = raycaster.intersectObject( rotatable.sphere, false );
+        var intersections = raycaster.intersectObject( rotatable, false );
         
         if ( intersections.length > 0 ) {
 
             var point = intersections[0].point;
-            rotatable.group.parent.worldToLocal( point );
+            rotatable.parent.worldToLocal( point );
 
             return {
+
                 target: rotatable,
                 point: point
+
             };
 
         } else {

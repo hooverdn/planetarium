@@ -109,13 +109,20 @@ function clamp( x, min, max ) {
  *  From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
  */
 
-function getProjectedCoordinates( obj, camera ) {
+function getWorldCoordinates( obj, vector ) {
 
-    var vector = new THREE.Vector3();
+    vector = vector || new THREE.Vector3();
 
     obj.updateMatrixWorld();
     vector.setFromMatrixPosition(obj.matrixWorld);
 
+    return vector;
+
+}
+
+function getProjectedCoordinates( obj, camera, vector ) {
+
+    vector = getWorldCoordinates( obj, vector );
     vector.project( camera );
 
     return vector;

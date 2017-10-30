@@ -27,7 +27,7 @@
   <script type="text/javascript" src="js/three.js/three.min.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
   <script type="text/javascript" src="js/three.js/OrbitControls.js"></script>
-  <script src="js/MultiOrbitControls.js"></script>
+  <script src="js/MultiRotationControl.js"></script>
   <script src="js/DualPair.js"></script>
   <script src="js/Rotatable.js"></script>
   <div id='webgl' class='webgl'></div>
@@ -142,9 +142,9 @@
         var rotationControl = new THREE.MultiRotationControl(
             camera,
             renderer.domElement,
-            [ new Rotatable( tetraTetra.group, 8 ),
-              new Rotatable( cubeOcta.group, 8 ),
-              new Rotatable( dodecaIcosa.group, 8 ) ]
+            [ new Rotatable( tetraTetra.group, 8 ).sphere,
+              new Rotatable( cubeOcta.group, 8 ).sphere,
+              new Rotatable( dodecaIcosa.group, 8 ).sphere ]
         );
         rotationControl.addEventListener( 'change', render );      
 
@@ -181,11 +181,20 @@
         }
 
 
+        var animating = false;
         function animate() {
 
-            scaleAll();
-            render();
-            requestAnimationFrame(animate);
+            if ( !document.hidden ) {
+
+                scaleAll();
+                render();
+                requestAnimationFrame(animate);
+
+            } else {
+
+                animating = false;
+
+            }
 
         }
 
@@ -221,6 +230,16 @@
 
 			renderer.setSize( width, height );
 		}
+
+        document.addEventListener( 'visibilitychange', function ( ev ) {
+
+            if ( !document.hidden && !animating ) {
+
+                animating = true;;
+                animate();
+
+            }
+        }, false );
 
     }
 

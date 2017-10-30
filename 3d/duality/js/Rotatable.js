@@ -6,14 +6,37 @@
  *  mouse or touch.
  */
 
-var Rotatable = function ( group, radius ) {
+function getWorldCoordinates( obj, vector ) {
 
-    this.group = group;
+    vector = vector || new THREE.Vector3();
+
+    obj.updateMatrixWorld();
+    vector.setFromMatrixPosition(obj.matrixWorld);
+
+    return vector;
+
+}
+
+
+var Rotatable = function ( rotated, radius ) {
+
+    this.rotated = rotated;
 
     var sphereGeometry = new THREE.SphereBufferGeometry( radius, 64, 64 );
     this.sphere = new THREE.Mesh( sphereGeometry, this.material );
+    this.sphere.position.copy( rotated.position );
 
-    group.add( this.sphere );
+    var sphere = this.sphere;
+    function onQuaternionChange() {
+
+        rotated.quaternion.copy( sphere.quaternion );
+
+    }
+
+    this.sphere.quaternion.onChange( onQuaternionChange );
+
+    rotated.parent.add( this.sphere );
+
     
 };
 
