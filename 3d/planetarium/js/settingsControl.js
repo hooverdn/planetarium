@@ -143,18 +143,14 @@ function setLocationValues() {
 function successCallback( position ) {
     ssettings.set('location', 'latitude', roundTo1(position.coords.latitude) );
     ssettings.set('location', 'longitude', roundTo1(position.coords.longitude) );
-    setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
-    setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+    setNumber('location', 'latitude');
+    setNumber('location', 'longitude');
 
     requestCompassCorrection();
 }
 
 function errorCallback() {
-    // set backup values
-    ssettings.set('location', 'latitude', 37.4);
-    ssettings.set('location', 'longitude', -122.0);
-    setNumber('location', 'latitude', roundTo1(position.coords.latitude) );
-    setNumber('location', 'longitude', roundTo1(position.coords.longitude) );
+    // no change
 }
 
 function setViewValues() {

@@ -116,7 +116,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <div id="location" class="control" style="display:block">
           <script>
               if ( navigator.geolocation && navigator.geolocation.getCurrentPosition ) {
-                  document.write( '<div class="nonoption">' +
+                  document.write( '<div id="geolocate_div" class="nonoption">' +
                                   '<input id="geolocate" type="button" value="Set From Geolocation">' +
                                   '<\/div>' );
               }
@@ -607,7 +607,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           if ( navigator.geolocation ) {
 
               var geolocateElem = document.getElementById( 'geolocate' );
-              geolocateElem.addEventListener( click, function ( ev ) {
+              geolocateElem.addEventListener( 'click', function ( ev ) {
 
                   ev.stopPropagation();
                   navigator.geolocation.getCurrentPosition(
@@ -617,7 +617,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                           hasGeoLoc = true;
                           tryUseCompassAndDoc();
                       },
-                      errorCallback
+                      function (error) {
+                          document.getElementById('geolocate_div').innerHTML =
+                              'Geolocation failed: ' + error.message;
+                      }
                   );
 
               } );
