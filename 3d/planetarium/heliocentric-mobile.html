@@ -53,6 +53,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     <script type="text/javascript" src="js/three.js/three.min.js"></script>
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
+    <script type="text/javascript" src="js/ZoomControl.js"></script>
     <script type="text/javascript" src="js/CameraControl.js"></script>
     <script type="text/javascript" src="js/utils.js"></script>
     <script type="text/javascript" src="js/time.js"></script>
@@ -507,10 +508,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   body_div.style.display = 'none';
                   disablePPointerEvents = false;
                   if ( cameraControl ) cameraControl.enable();
+                  if ( zoomControl ) zoomControl.enable();
 
                   settingsElem.addEventListener( click, function ( ev ) {
 
                       if ( cameraControl ) cameraControl.disable();
+                      if ( zoomControl ) zoomControl.disable();
                       ev.preventDefault();
                       ev.stopPropagation();
 
@@ -632,6 +635,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           document.getElementById( 'body_div' ).focus();
           init();
           if ( cameraControl ) cameraControl.disable();
+          if ( zoomControl ) zoomControl.disable();
 
       };
 

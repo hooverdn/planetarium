@@ -16,7 +16,7 @@ var tree = {
     'css': [ 'text.css', 'text-mobile.css' ],
     'images': [ 'dogtooth-55-50.png' ],
     '3d/duality': [ 'duality.html', 'duality2.html' ],
-    '3d/duality/js': [ 'DualPair.js', 'MultiOrbitControls.js', 'Rotatable.js' ],
+    '3d/duality/js': [ 'DualPair.js', 'MultiRotationControl.js', 'Rotatable.js' ],
     '3d/planetarium': [ 'heliocentric.html', 'heliocentric-mobile.html', 'intro.html' ],
     '3d/planetarium/css': [ 'controlstyle.css', 'controlstyle-mobile.css' ],
     '3d/planetarium/js': [ 'CameraControl.js', 'ConstellationDisplay.js', 'constellations.js',
@@ -24,7 +24,7 @@ var tree = {
                            'geometry.js', 'MoonRealOrbit.js', 'planetarium.js',
                            'planets.js', 'screenfull.min.js', 'settings.js',
                            'settingsControl.js', 'stars.js', 'text.js', 'time.js',
-                           'utils.js' ]
+                           'utils.js', 'ZoomControl.js' ]
 };
 
 function copyFiles( err ) {

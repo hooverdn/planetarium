@@ -120,7 +120,10 @@ function setLocationValues() {
             if (devicePosition) {
                 successCallback(devicePosition);
             } else {
-                navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+                navigator.geolocation.getCurrentPosition(
+                    successCallback,
+                    errorCallback
+                );
             }
             return;
         }

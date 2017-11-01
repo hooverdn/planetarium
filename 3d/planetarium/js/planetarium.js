@@ -24,6 +24,7 @@
 
 var settingsElem = null;
 var cameraControl;
+var zoomControl;
 var constellationDisplay;
 var noDOC = false;
 var refresh = null;
@@ -246,11 +247,17 @@ function init() {
         setNumber('view', 'rotation');
 
     }
-    // if ( useDeviceOrientation ) {
 
-    //     cameraControl.disable();
+    zoomControl = new THREE.ZoomControl( renderer.domElement );
 
-    // }
+    zoomControl.zoomCallback = function ( scale ) {
+
+        var zoom = scale * ssettings.get( 'view', 'zoom' );
+        zoom = Math.max( Math.min( zoom, 10 ), 0.5 );
+        setNumber( 'view', 'zoom', zoom );
+        ssettings.set( 'view', 'zoom', zoom );
+
+    };
     
     var options1 = { passive: false };
     var options = { capture: true, passive: false };
@@ -1027,32 +1034,13 @@ function init() {
         }
     }
 
-    var savedTouches = [];
-    var initialDistance = 0;
-    var initialZoom = 0;
-    
-    //var contextTimeout = null;
+
     function onDocumentTouchStart( event ) {
 
         if ( disablePPointerEvents ) return;
         event.preventDefault();
 
         var touches = event.changedTouches || event.touches;
-
-        for ( var idx = 0; idx < touches.length; idx++ ) {
-
-            savedTouches.push( touches[ idx ] );
-
-        }
-        if ( savedTouches.length === 2 ) {
-
-            var diffX = savedTouches[ 0 ].pageX - savedTouches[ 1 ].pageX;
-            var diffY = savedTouches[ 0 ].pageY - savedTouches[ 1 ].pageY;
-
-            initialDistance = Math.sqrt( diffX * diffX + diffY * diffY );
-            initialZoom = ssettings.get( 'view', 'zoom' );
-
-        }
 
         switch ( touches.length ) {
 
@@ -1071,24 +1059,6 @@ function init() {
             break;
 
         }
-
-        // if ( isApple ) {
-
-        //     if ( savedTouches.length === 1 ) {
-
-        //         contextTimeout = setTimeout(
-        //             function () {
-
-        //                 contextMenu.listener( { x: downX, y: downY } ); },
-        //             500 );
-
-        //     } else if ( contextTimeout ) {
-
-        //         clearTimeout( contextTimeout );
-        //         contextTimeout = null;
-
-        //     }
-        // }
 
     }
 
@@ -1109,17 +1079,10 @@ function init() {
         var unixtime = time.getTime();
         for (var idx = 0; idx < intersections.length; idx++) {
             if (!displayed[intersections[idx]]) {
-                //var text = intersections[idx].object.planet.getDataString();
-                var planet = intersections[idx].object.planet;
-                //var pos = planet.mesh.position.clone();
-                //scene.updateMatrixWorld();
-                //pos.setFromMatrixPosition(planet.mesh.matrixWorld);
 
+                var planet = intersections[idx].object.planet;
                 var text = planet.getDataString(unixtime);
-                //planet.name +
-                //    ' distance ' + roundTo2(pos.length()) + ', diameter ' +
-                //    roundTo2(2 * planet.mesh.geometry.parameters.radius);
-                //' (' + pos.x + ', ' + pos.y + ', ' + pos.z + ')';
+
                 if (msg.innerHTML != '') {
                     msg.innerHTML += '<br>';
                 }
@@ -1190,47 +1153,14 @@ function init() {
 
             return;
 
-        } else if ( touches.length === 2 ) {
-
-            var diffX = touches[ 0 ].pageX - touches[ 1 ].pageX;
-            var diffY = touches[ 0 ].pageY - touches[ 1 ].pageY;
-
-            var dist = Math.sqrt( diffX * diffX + diffY * diffY );
-
-            // The Math.sqrt really helps keep zoom under control!
-            var zoom = initialZoom * Math.sqrt( dist / initialDistance );
-            setNumber( 'view', 'zoom', zoom );
-            ssettings.set( 'view', 'zoom', zoom );
-
-            ev.preventDefault();
-            ev.stopPropagation();
-
-            // if ( isApple && contextTimeout ) {
-
-            //     clearTimeout( contextTimeout );
-            //     contextTimeout = null;
-
-            // }
-
-            // } else if ( isApple && touches.length === 1 ) {
-
-            //     if ( touches[ 0 ].pageX - downX > 5 ||
-            //          touches[ 0 ].pageY - downY > 5 ) {
-
-            //         clearTimeout( contextTimeout );
-            //         contextTimeout = null;
-
-            //     }
         }
 
     }
 
-    //var lastTouch;
+
     function onDocumentTouchEnd( event ) {
 
         if ( disablePPointerEvents ) return;
-
-        savedTouches.length = 0;
 
         var touches = event.changedTouches || event.touches;
 
@@ -1240,17 +1170,8 @@ function init() {
 
             if ( isInElem( settingsElem, touches[0].pageX, touches[0].pageY ) )
                 return;
-
             mouseUp( touches[0].pageX,
                      touches[0].pageY );
-
-            // if ( isApple && contextTimeout ) {
-
-            //     clearTimeout( contextTimeout );
-
-            // }
-            
-
             break;
 
         default:
@@ -1262,8 +1183,6 @@ function init() {
 
     function mouseUp( posX, posY ) {
 
-        //if ( contextMenu && contextMenu.menuOn() ) return;
-        
         var dist = Math.sqrt(
             (downX - posX)*(downX - posX) +
                 (downY - posY)*(downY - posY)
@@ -1284,20 +1203,15 @@ function init() {
 
             cameraControl.disable();
             disablePPointerEvents = true;
-            //constellationDisplay.disable();
 
         },
         function () {
 
-            //if ( !useDeviceOrientation ) {
-                
             cameraControl.enable();
             disablePPointerEvents = false;
 
-            //}
-
-            }
-        );
+        }
+    );
 
     initValues();
     ssettings.addListener('location', 'latitude', function (e) {
@@ -1402,9 +1316,6 @@ function init() {
         // we can't really tell if we are going to get device
         // orientation events until we get them
 
-        //useDeviceOrientation = true;
-        //cameraControl.disable();
-        
         var rawAlpha = 360 - e.alpha;
 
         if ( isApple && e.webkitCompassHeading && needAlphaAdjustment ) {

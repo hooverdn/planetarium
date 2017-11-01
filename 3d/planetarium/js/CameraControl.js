@@ -34,6 +34,7 @@ var CameraControl = function ( camera, renderer ) {
 
     function mousedown( event ) {
         if ( _this.enabled === false ) return;
+        if ( event.button != THREE.MOUSE.LEFT ) return;
 
         event.preventDefault();
         event.stopPropagation();
@@ -85,6 +86,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	function mouseup( event ) {
 		if ( _this.enabled === false ) return;
+        if ( event.button != THREE.MOUSE.LEFT ) return;
 
 		event.preventDefault();
 
@@ -102,6 +104,7 @@ var CameraControl = function ( camera, renderer ) {
 
     function mousemove( event ) {
         if ( _this.enabled === false ) return;
+        if ( event.button != THREE.MOUSE.LEFT ) return;
 
 		event.preventDefault();
 		event.stopPropagation();
