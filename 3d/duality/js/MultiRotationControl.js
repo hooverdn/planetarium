@@ -17,11 +17,11 @@
 // updates.
 
 
-THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
+THREE.MultiRotationControl = function ( camera, domElement, objects ) {
 
     this.camera = camera;
     this.domElement = ( domElement !== undefined ) ? domElement : document;
-    this.rotatables = rotatables;
+    this.objects = objects;
     
     this.raycaster = new THREE.Raycaster();
     
@@ -67,9 +67,9 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
     var v2 = new THREE.Vector3();
     var q = new THREE.Quaternion();
     
-    function rotate( rotatable, start, end ) {
+    function rotate( object, start, end ) {
 
-        var pos = rotatable.position;
+        var pos = object.position;
 
         v1.subVectors( start, pos );
         v1.normalize();
@@ -80,7 +80,7 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
         var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
         if (sinHalfAngle > 1/(2 << 62)) {
         
-            rotatable.quaternion.premultiply( q );
+            object.quaternion.premultiply( q );
             return true;
         
         }
@@ -208,25 +208,26 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
     }
 
-    function getIntersection( raycaster, rotatable ) {
+    function getIntersection( raycaster, objects ) {
 
-        var intersections = raycaster.intersectObject( rotatable, false );
+        var intersections = raycaster.intersectObjects( objects, false );
         
         if ( intersections.length > 0 ) {
 
+            var object = intersections[0].object;
             var point = intersections[0].point;
-            rotatable.parent.worldToLocal( point );
+            object.parent.worldToLocal( point );
 
             return {
 
-                target: rotatable,
+                target: object,
                 point: point
 
             };
 
         } else {
 
-        return null;
+            return null;
         
         }
 
@@ -247,35 +248,20 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
         var intersectionData;
 
         // if there is an old target and we still intersect it, keep it
-        if ( scope.rotationTarget ) {
+        // should we? or just go to whatever we intersect now?
+        // if ( scope.rotationTarget ) {
 
-            intersectionData = getIntersection( scope.raycaster, scope.rotationTarget );
-            if ( intersectionData ) {
+        //     intersectionData = getIntersection( scope.raycaster,
+        //                                         [ scope.rotationTarget ] );
+        //     if ( intersectionData ) {
 
-                return intersectionData;
+        //         return intersectionData;
                 
-            }
+        //     }
 
-        }
-        
-        for ( var idx = 0; idx < scope.rotatables.length; idx++ ) {
-
-            var rotatable = scope.rotatables[idx];
-            // already tried current rotation target, skip it here
-            if ( rotatable !== scope.rotationTarget ) {
+        // }
                 
-                intersectionData = getIntersection( scope.raycaster, rotatable );
-                if ( intersectionData ) {
-
-                    return intersectionData;
-
-                }
-                
-            }
-
-        }
-
-        return null;
+        return getIntersection( scope.raycaster, objects );
         
     }
 
@@ -288,10 +274,9 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
         if ( scope.enabled === false ) return;
 
-        event.preventDefault();
-
         if ( event.button == scope.mouseButton ) {
 
+            event.preventDefault();
             event.stopPropagation();
             controlActive = true;
             handleMouseDownRotate( event );
@@ -308,10 +293,9 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
         if ( scope.enabled === false ) return;
 
-        event.preventDefault();
-
         if ( controlActive ) {
 
+            event.preventDefault();
             handleMouseMoveRotate( event );
 
         }
@@ -342,6 +326,9 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
             case 1: // one-fingered touch: rotate
 
+                event.preventDefault();
+                event.stopPropagation();
+
                 handleTouchStartRotate( event );
                 controlActive = true;
                 scope.dispatchEvent( startEvent );
@@ -360,12 +347,12 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
         if ( scope.enabled === false ) return;
 
-        event.preventDefault();
-        event.stopPropagation();
-
         switch ( event.touches.length ) {
 
             case 1: // one-fingered touch: rotate
+
+                event.preventDefault();
+                event.stopPropagation();
 
                 if ( !controlActive ) return; // is this needed?...
 
@@ -393,25 +380,11 @@ THREE.MultiRotationControl = function ( camera, domElement, rotatables ) {
 
     }
 
-    function onContextMenu( event ) {
-
-        event.preventDefault();
-
-    }
-
-    //
-
-    scope.domElement.addEventListener( 'contextmenu', onContextMenu, false );
-
     scope.domElement.addEventListener( 'mousedown', onMouseDown, false );
 
     scope.domElement.addEventListener( 'touchstart', onTouchStart, false );
     scope.domElement.addEventListener( 'touchend', onTouchEnd, false );
     scope.domElement.addEventListener( 'touchmove', onTouchMove, false );
-
-    // force an update at start
-
-    //this.update();
 
 };
 

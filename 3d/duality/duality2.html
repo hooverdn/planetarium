@@ -27,7 +27,10 @@
   <script type="text/javascript" src="js/three.js/three.min.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
   <script type="text/javascript" src="js/three.js/OrbitControls.js"></script>
+  <script src="js/utils.js"></script>
   <script src="js/MultiRotationControl.js"></script>
+  <script src="js/MultiDistanceControl.js"></script>
+  <script src="js/MultiDirectionControl.js"></script>
   <script src="js/DualPair.js"></script>
   <script src="js/Rotatable.js"></script>
   <div id='webgl' class='webgl'></div>
@@ -139,19 +142,36 @@
         dodecaIcosa.rotateDual( Math.PI/2, 0, 0 );
         dodecaIcosa.addToScene( scene );
 
+        var controlledObjects =
+            [ new Rotatable( tetraTetra.group, 8 ).sphere,
+              new Rotatable( cubeOcta.group, 8 ).sphere,
+              new Rotatable( dodecaIcosa.group, 8 ).sphere ];
+        
         var rotationControl = new THREE.MultiRotationControl(
             camera,
             renderer.domElement,
-            [ new Rotatable( tetraTetra.group, 8 ).sphere,
-              new Rotatable( cubeOcta.group, 8 ).sphere,
-              new Rotatable( dodecaIcosa.group, 8 ).sphere ]
+            controlledObjects
         );
-        rotationControl.addEventListener( 'change', render );      
+        rotationControl.addEventListener( 'change', render );
 
-        var orbitControls =
-            new THREE.OrbitControls( camera, renderer.domElement );
-        orbitControls.addEventListener( 'change', render );
-        orbitControls.enableRotate = false;
+        var distanceControl =  new THREE.MultiDistanceControl(
+            camera,
+            renderer.domElement,
+            controlledObjects
+        );
+        distanceControl.addEventListener( 'change', render );
+
+        var directionControl =  new THREE.MultiDirectionControl(
+            camera,
+            renderer,
+            controlledObjects
+        );
+        directionControl.addEventListener( 'change', render );
+
+        // var orbitControls =
+        //     new THREE.OrbitControls( camera, renderer.domElement );
+        // orbitControls.addEventListener( 'change', render );
+        // orbitControls.enableRotate = false;
 
         window.addEventListener( 'resize', onWindowResize, false );
 
