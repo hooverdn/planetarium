@@ -28,9 +28,10 @@
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
   <script type="text/javascript" src="js/three.js/OrbitControls.js"></script>
   <script src="js/utils.js"></script>
-  <script src="js/MultiRotationControl.js"></script>
-  <script src="js/MultiDistanceControl.js"></script>
-  <script src="js/MultiDirectionControl.js"></script>
+  <script src="js/MultiObjectControl.js"></script>
+  <script src="js/RotationControl.js"></script>
+  <script src="js/DistanceControl.js"></script>
+  <script src="js/DirectionControl.js"></script>
   <script src="js/DualPair.js"></script>
   <script src="js/Rotatable.js"></script>
   <div id='webgl' class='webgl'></div>
@@ -146,31 +147,36 @@
             [ new Rotatable( tetraTetra.group, 8 ).sphere,
               new Rotatable( cubeOcta.group, 8 ).sphere,
               new Rotatable( dodecaIcosa.group, 8 ).sphere ];
+
+        var objectControl = new THREE.MultiObjectControl(
+            camera, 
+            renderer.domElement,
+            controlledObjects
+        );
+        var rotationControl = new THREE.RotationControl();
+        //rotationControl.addEventListener( 'change', render );
+
+        objectControl.addMouseControl( THREE.MOUSE.LEFT, rotationControl );
+        objectControl.addTouchControl( 1, rotationControl );
         
-        var rotationControl = new THREE.MultiRotationControl(
-            camera,
-            renderer.domElement,
-            controlledObjects
-        );
-        rotationControl.addEventListener( 'change', render );
-
-        var distanceControl =  new THREE.MultiDistanceControl(
-            camera,
-            renderer.domElement,
-            controlledObjects
-        );
+        var distanceControl =  new THREE.DistanceControl( camera );
         distanceControl.addEventListener( 'change', render );
+        objectControl.addMouseControl( THREE.MOUSE.MIDDLE, distanceControl );
+        objectControl.addTouchControl( 2, distanceControl );
+        objectControl.addWheelControl( distanceControl );
+        
 
-        var directionControl =  new THREE.MultiDirectionControl(
-            camera,
-            renderer,
-            controlledObjects
-        );
+        var directionControl =  new THREE.DirectionControl( camera, renderer );
         directionControl.addEventListener( 'change', render );
+        objectControl.addMouseControl( THREE.MOUSE.RIGHT, directionControl );
+        objectControl.addTouchControl( 3, directionControl );
 
-        // var orbitControls =
-        //     new THREE.OrbitControls( camera, renderer.domElement );
-        // orbitControls.addEventListener( 'change', render );
+        // Mouse or touch event not on an object will trigger OrbitControls.
+        // On laptop, we seem to get OrbitControls anyway.  Is that because
+        // some kind of mouse event is going through, too?
+        //var orbitControls =
+        //    new THREE.OrbitControls( camera, renderer.domElement );
+        //orbitControls.addEventListener( 'change', render );
         // orbitControls.enableRotate = false;
 
         window.addEventListener( 'resize', onWindowResize, false );
