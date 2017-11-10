@@ -5,9 +5,9 @@
 // doguleez: This control is meant as a replacement for the rotation
 // control in OrbitControls.js in case you want to rotate a number of
 // individual objects individually instead of orbiting the camera
-// around a target.  The handling of listeners is considerably boiled
+// around a target.	 The handling of listeners is considerably boiled
 // down from what OrbitControls.js does, since we only have one
-// control.  If you want to use the panning and dollying/zooming
+// control.	 If you want to use the panning and dollying/zooming
 // aspect of OrbitControls in connection with this control, you can -
 // just OrbitControls.enableRotate to false.
 
@@ -19,158 +19,158 @@
 
 THREE.RotationControl = function () {
 
-    // Set to false to disable this control
-    this.enabled = true;
+	// Set to false to disable this control
+	this.enabled = true;
 
-    //
-    // public methods
-    //
+	//
+	// internals
+	//
 
-    //
-    // internals
-    //
+	var scope = this;
 
-    var scope = this;
+	var changeEvent = { type: 'change' };
+	var startEvent = { type: 'start' };
+	var endEvent = { type: 'end' };
 
-    var changeEvent = { type: 'change' };
-    var startEvent = { type: 'start' };
-    var endEvent = { type: 'end' };
+	var rotateStart = new THREE.Vector3();
+	var rotateEnd = new THREE.Vector3();
 
-    var controlActive = false;
+	var v1 = new THREE.Vector3();
+	var v2 = new THREE.Vector3();
+	var q = new THREE.Quaternion();
 
-    var rotateStart = new THREE.Vector3();
-    var rotateEnd = new THREE.Vector3();
+	function rotate( object, start, end ) {
 
-    var v1 = new THREE.Vector3();
-    var v2 = new THREE.Vector3();
-    var q = new THREE.Quaternion();
-    
-    function rotate( object, start, end ) {
+		var pos = object.position;
 
-        var pos = object.position;
+		v1.subVectors( start, pos );
+		v1.normalize();
+		v2.subVectors( end, pos );
+		v2.normalize();
 
-        v1.subVectors( start, pos );
-        v1.normalize();
-        v2.subVectors( end, pos );
-        v2.normalize();
+		q.setFromUnitVectors( v1, v2 );
+		var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
+		if ( sinHalfAngle > 1 / ( 2 << 62 ) ) {
 
-        q.setFromUnitVectors( v1, v2 );
-        var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
-        if (sinHalfAngle > 1/(2 << 62)) {
-        
-            object.quaternion.premultiply( q );
-            return true;
-        
-        }
+			object.quaternion.premultiply( q );
+			return true;
 
-        return false;
+		}
 
-    }
+		return false;
 
-    //
-    // event callbacks - update the camera state
-    //
+	}
 
-    this.mousedownHandler = function ( event, targets ) {
 
-        var spot = targets[ 0 ];
-        scope.rotationTarget = spot.object;
+	//
+	// event callbacks - update the camera state
+	//
 
-        if ( scope.rotationTarget != null ) {
-            
-            rotateStart.copy( spot.point );
+	this.mousedownHandler = function ( event, targets ) {
 
-        }
-    }
+		var spot = targets[ 0 ];
+		scope.rotationTarget = spot.object;
 
-    this.mousemoveHandler = function ( event, targets ) {
+		if ( scope.rotationTarget != null ) {
 
-        if ( targets.length === 0 ) {
+			rotateStart.copy( spot.point );
 
-            scope.rotationTarget = null;
+		}
 
-        } else {
+	};
 
-            var spot = targets[ 0 ];
-            if ( spot.object === scope.rotationTarget ) {
 
-                rotateEnd.copy( spot.point );
+	this.mousemoveHandler = function ( event, targets ) {
 
-                if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+		if ( targets.length === 0 ) {
 
-                    rotateStart.copy( rotateEnd );
-                    //scope.update();
-                    scope.dispatchEvent( changeEvent );
+			scope.rotationTarget = null;
 
-                }
-            
-            } else {
-            
-                scope.rotationTarget = spot.object;            
-                rotateStart.copy( spot.point );
+		} else {
 
-            }
+			var spot = targets[ 0 ];
+			if ( spot.object === scope.rotationTarget ) {
 
-        }
+				rotateEnd.copy( spot.point );
 
-    }
+				if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
 
-    this.mouseupHandler = function ( event ) {
+					rotateStart.copy( rotateEnd );
+					//scope.update();
+					scope.dispatchEvent( changeEvent );
 
-        scope.rotationTarget = null;
+				}
 
-    }
+			} else {
 
-    this.touchstartHandler = function ( event, targets ) {
+				scope.rotationTarget = spot.object;
+				rotateStart.copy( spot.point );
 
-        if ( targets.length > 0 && scope.rotationTarget != null ) {
-            
-            rotateStart.copy( targets[ 0 ].point );
+			}
 
-        }
+		}
 
-    }
+	};
 
-    this.touchmoveHandler = function ( event, targets ) {
+	this.mouseupHandler = function ( event ) {
 
-        if ( targets.length === 0 ) {
+		scope.rotationTarget = null;
 
-            scope.rotationTarget = null;
+	};
 
-        } else {
 
-            var spot = targets[ 0 ];
-            
-            if ( spot.object === scope.rotationTarget ) {
+	this.touchstartHandler = function ( event, targets ) {
 
-                rotateEnd.copy( spot.point );
-           
-                // rotating across whole screen goes 360 degrees around
-                if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+		if ( targets.length > 0 && scope.rotationTarget != null ) {
 
-                    rotateStart.copy( rotateEnd );
-                    //scope.update();
-                    scope.dispatchEvent( changeEvent );
+			rotateStart.copy( targets[ 0 ].point );
 
-                }
+		}
 
-            } else {
-            
-                // new target
-                scope.rotationTarget = spot.object;            
-                rotateStart.copy( spot.point );
+	};
 
-            }
 
-        }
+	this.touchmoveHandler = function ( event, targets ) {
 
-    }
+		if ( targets.length === 0 ) {
 
-    this.touchendHandler = function ( event ) {
+			scope.rotationTarget = null;
 
-        scope.target = null;
+		} else {
 
-    }
+			var spot = targets[ 0 ];
+
+			if ( spot.object === scope.rotationTarget ) {
+
+				rotateEnd.copy( spot.point );
+
+				// rotating across whole screen goes 360 degrees around
+				if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+
+					rotateStart.copy( rotateEnd );
+					//scope.update();
+					scope.dispatchEvent( changeEvent );
+
+				}
+
+			} else {
+
+				// new target
+				scope.rotationTarget = spot.object;
+				rotateStart.copy( spot.point );
+
+			}
+
+		}
+
+	};
+
+
+	this.touchendHandler = function ( event ) {
+
+		scope.target = null;
+
+	};
 
 };
 

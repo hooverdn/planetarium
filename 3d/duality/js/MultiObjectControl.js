@@ -5,9 +5,9 @@
 // doguleez: This control is meant as a replacement for the rotation
 // control in OrbitControls.js in case you want to rotate a number of
 // individual objects individually instead of orbiting the camera
-// around a target.  The handling of listeners is considerably boiled
+// around a target.	 The handling of listeners is considerably boiled
 // down from what OrbitControls.js does, since we only have one
-// control.  If you want to use the panning and dollying/zooming
+// control.	 If you want to use the panning and dollying/zooming
 // aspect of OrbitControls in connection with this control, you can -
 // just OrbitControls.enableRotate to false.
 
@@ -19,200 +19,200 @@
 
 THREE.MultiObjectControl = function ( camera, domElement, objects ) {
 
-    this.camera = camera;
-    this.domElement = ( domElement !== undefined ) ? domElement : document;
-    this.objects = objects || [];
-    this.activeObject = null;
-    this.mouseControls = [ [], [], [], [] ];
-    this.mouseControlCount = 0;
-    this.touchControls = [ [], [], [] ];
-    this.wheelControls = [];
+	this.camera = camera;
+	this.domElement = ( domElement !== undefined ) ? domElement : document;
+	this.objects = objects || [];
+	this.activeObject = null;
+	this.mouseControls = [[], [], [], []];
+	this.mouseControlCount = 0;
+	this.touchControls = [[], [], []];
+	this.wheelControls = [];
 
-    this.raycaster = new THREE.Raycaster();
+	this.raycaster = new THREE.Raycaster();
 
-    this.enabled = true;
-    
-    //
-    // public methods
-    //
+	this.enabled = true;
 
-    this.dispose = function () {
+	//
+	// public methods
+	//
 
-        scope.domElement.removeEventListener( 'mousedown', onMouseEvent, false );
-        scope.domElement.removeEventListener( 'mousemove', onMouseEvent, false );
-        scope.domElement.removeEventListener( 'mouseup', onMouseEvent, false );
+	this.dispose = function () {
 
-        scope.domElement.removeEventListener( 'wheel', onMouseWheel, false );
+		scope.domElement.removeEventListener( 'mousedown', onMouseEvent, false );
+		scope.domElement.removeEventListener( 'mousemove', onMouseEvent, false );
+		scope.domElement.removeEventListener( 'mouseup', onMouseEvent, false );
 
-        scope.domElement.removeEventListener( 'touchstart', onTouchEvent, false );
-        scope.domElement.removeEventListener( 'touchmove', onTouchEvent, false );
-        scope.domElement.removeEventListener( 'touchend', onTouchEvent, false );
+		scope.domElement.removeEventListener( 'wheel', onMouseWheel, false );
 
-    };
+		scope.domElement.removeEventListener( 'touchstart', onTouchEvent, false );
+		scope.domElement.removeEventListener( 'touchmove', onTouchEvent, false );
+		scope.domElement.removeEventListener( 'touchend', onTouchEvent, false );
 
-    //
-    // internals
-    //
+	};
 
-    var scope = this;
+	//
+	// internals
+	//
 
-    var mouse = new THREE.Vector2();
+	var scope = this;
 
-    function getTargets( clientX, clientY ) {
+	var mouse = new THREE.Vector2();
 
-        var element = scope.domElement === document ? scope.domElement.body : scope.domElement;
-        var rect = element.getBoundingClientRect();
+	function getTargets( clientX, clientY ) {
 
-        mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
-        mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+		var element = scope.domElement === document ? scope.domElement.body : scope.domElement;
+		var rect = element.getBoundingClientRect();
 
-        scope.raycaster.setFromCamera(mouse, scope.camera);
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
-        return scope.raycaster.intersectObjects( objects, false );
+		scope.raycaster.setFromCamera( mouse, scope.camera );
 
-    }
+		return scope.raycaster.intersectObjects( objects, false );
 
-    var empty = [];
-    function getButtonControls( buttons ) {
+	}
 
-        switch ( buttons ) {
+	var empty = [];
+	function getButtonControls( buttons ) {
 
-        case 1: return scope.mouseControls[ THREE.MOUSE.LEFT ];
+		switch ( buttons ) {
 
-        case 2: return scope.mouseControls[ THREE.MOUSE.RIGHT ];
+			case 1: return scope.mouseControls[ THREE.MOUSE.LEFT ];
 
-        case 4: return scope.mouseControls[ THREE.MOUSE.MIDDLE ];
+			case 2: return scope.mouseControls[ THREE.MOUSE.RIGHT ];
 
-        default: return empty;
+			case 4: return scope.mouseControls[ THREE.MOUSE.MIDDLE ];
 
-        }
+			default: return empty;
 
-    }
+		}
 
-    var pointerCursor = 'pointer';
-    var defaultCursor = 'default'
-    
-    function onMouseEvent( event ) {
+	}
 
-        if ( scope.enabled === false || scope.mouseControlCount === 0 ) return;
+	var pointerCursor = 'pointer';
+	var defaultCursor = 'default';
 
-        var targets = getTargets( event.clientX, event.clientY );
+	function onMouseEvent( event ) {
 
-        if ( targets.length > 0 ) {
+		if ( scope.enabled === false || scope.mouseControlCount === 0 ) return;
 
-            scope.domElement.style.cursor = pointerCursor;
+		var targets = getTargets( event.clientX, event.clientY );
 
-        } else {
+		if ( targets.length > 0 ) {
 
-            scope.domElement.style.cursor = defaultCursor;
-            // should we send empty target list to any controls?
-            return;
+			scope.domElement.style.cursor = pointerCursor;
 
-        }
+		} else {
 
-        var controls = getButtonControls( event.buttons );
-        var len = controls.length;
+			scope.domElement.style.cursor = defaultCursor;
+			// should we send empty target list to any controls?
+			return;
 
-        if ( len > 0 ) {
+		}
 
-            event.preventDefault();
-            event.stopPropagation();
-            var targets = getTargets( event.clientX, event.clientY );
+		var controls = getButtonControls( event.buttons );
+		var len = controls.length;
 
-            if ( targets.length > 0 ) {
+		if ( len > 0 ) {
 
-                scope.domElement.style.cursor = 'pointer';
+			event.preventDefault();
+			event.stopPropagation();
+			var targets = getTargets( event.clientX, event.clientY );
 
-                var cont = true;
-                for ( var idx = 0; idx < len && cont; idx++ ) {
+			if ( targets.length > 0 ) {
 
-                    cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
+				scope.domElement.style.cursor = 'pointer';
 
-                }
+				var cont = true;
+				for ( var idx = 0; idx < len && cont; idx ++ ) {
 
-            }
+					cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
-        }
+				}
 
-    }
+			}
 
-    function onTouchEvent( event ) {
+		}
 
-        if ( scope.enabled === false || event.touches.length === 0) return;
+	}
 
-        var touches = event.touches.length - 1;
-        var controls = scope.touchControls[ touches ];
-        var len = controls.length;
+	function onTouchEvent( event ) {
 
-        if ( len > 0 ) {
+		if ( scope.enabled === false || event.touches.length === 0 ) return;
 
-            event.preventDefault();
-            event.stopPropagation();
-            // use touches / 2 so we get middle touch in case of 3-finger touch
-            // how many touches are supported?
-            var targets = getTargets(
-                event.touches[ Math.floor( touches / 2 ) ].clientX,
-                event.touches[ Math.floor( touches / 2 ) ].clientY
-            );
+		var touches = event.touches.length - 1;
+		var controls = scope.touchControls[ touches ];
+		var len = controls.length;
 
-            if ( targets.length > 0 ) {
+		if ( len > 0 ) {
 
-                var cont = true;
-                for ( var idx = 0; idx < len && cont; idx++ ) {
+			event.preventDefault();
+			event.stopPropagation();
+			// use touches / 2 so we get middle touch in case of 3-finger touch
+			// how many touches are supported?
+			var targets = getTargets(
+				event.touches[ Math.floor( touches / 2 ) ].clientX,
+				event.touches[ Math.floor( touches / 2 ) ].clientY
+			);
 
-                    cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
+			if ( targets.length > 0 ) {
 
-                }
+				var cont = true;
+				for ( var idx = 0; idx < len && cont; idx ++ ) {
 
-            }
+					cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
-        }
+				}
 
-    }
+			}
 
-    function onMouseWheel( event ) {
+		}
 
-        if ( scope.enabled === false ) return;
+	}
 
-        var controls = scope.wheelControls;
-        var len = controls.length;
+	function onMouseWheel( event ) {
 
-        if ( len > 0 ) {
+		if ( scope.enabled === false ) return;
 
-            event.preventDefault();
-            event.stopPropagation();
-            var targets = getTargets( event.clientX, event.clientY );
+		var controls = scope.wheelControls;
+		var len = controls.length;
 
-            if ( targets.length > 0 ) {
+		if ( len > 0 ) {
 
-                scope.domElement.style.cursor = 'pointer';
+			event.preventDefault();
+			event.stopPropagation();
+			var targets = getTargets( event.clientX, event.clientY );
 
-                var cont = true;
-                for ( var idx = 0; idx < len && cont; idx++ ) {
+			if ( targets.length > 0 ) {
 
-                    cont = controls[ idx ].mousewheelHandler( event, targets );
+				scope.domElement.style.cursor = 'pointer';
 
-                }
+				var cont = true;
+				for ( var idx = 0; idx < len && cont; idx ++ ) {
 
-            } else {
+					cont = controls[ idx ].mousewheelHandler( event, targets );
 
-                scope.domElement.style.cursor = 'default';
+				}
 
-            }
+			} else {
 
-        }
+				scope.domElement.style.cursor = 'default';
 
-    }
+			}
 
-    scope.domElement.addEventListener( 'mousedown', onMouseEvent, false );
-    scope.domElement.addEventListener( 'mousemove', onMouseEvent, false );
-    scope.domElement.addEventListener( 'mouseup', onMouseEvent, false );
+		}
 
-    scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
+	}
 
-    scope.domElement.addEventListener( 'touchstart', onTouchEvent, false );
-    scope.domElement.addEventListener( 'touchend', onTouchEvent, false );
-    scope.domElement.addEventListener( 'touchmove', onTouchEvent, false );
+	scope.domElement.addEventListener( 'mousedown', onMouseEvent, false );
+	scope.domElement.addEventListener( 'mousemove', onMouseEvent, false );
+	scope.domElement.addEventListener( 'mouseup', onMouseEvent, false );
+
+	scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
+
+	scope.domElement.addEventListener( 'touchstart', onTouchEvent, false );
+	scope.domElement.addEventListener( 'touchend', onTouchEvent, false );
+	scope.domElement.addEventListener( 'touchmove', onTouchEvent, false );
 
 };
 
@@ -220,93 +220,93 @@ THREE.MultiObjectControl.prototype = Object.create( Object.prototype );
 THREE.MultiObjectControl.prototype.constructor = THREE.MultiObjectControl;
 
 THREE.MultiObjectControl.prototype.addMouseControl =
-    function( buttonNo, control ) {
+	function ( buttonNo, control ) {
 
-        this.mouseControls[ buttonNo ].push( control );
-        this.mouseControlCount++;
+		this.mouseControls[ buttonNo ].push( control );
+		this.mouseControlCount ++;
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.addTouchControl =
-    function( touchCount, control ) {
+	function ( touchCount, control ) {
 
-        this.touchControls[ touchCount - 1 ].push( control );
+		this.touchControls[ touchCount - 1 ].push( control );
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.addWheelControl =
-    function( control ) {
+	function ( control ) {
 
-        this.wheelControls.push( control );
+		this.wheelControls.push( control );
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.removeMouseControl =
-    function( buttonNo, control ) {
+	function ( buttonNo, control ) {
 
-        var controls =  this.mouseControls[ buttonNo ];
-        this.mouseControlCount -= controls.length;
-        
-        for ( var idx = controls.indexOf( control );
-              idx !== -1;
-              idx = controls.indexOf( control ) ) {
+		var controls =	this.mouseControls[ buttonNo ];
+		this.mouseControlCount -= controls.length;
 
-            controls.splice( idx, 1 );
+		for ( var idx = controls.indexOf( control );
+			  idx !== - 1;
+			  idx = controls.indexOf( control ) ) {
 
-        }
+			controls.splice( idx, 1 );
 
-        this.mouseControlCount += controls.length;
-        
-    };
+		}
+
+		this.mouseControlCount += controls.length;
+
+	};
 
 THREE.MultiObjectControl.prototype.removeTouchControl =
-    function( touchCount, control ) {
+	function ( touchCount, control ) {
 
-        var controls =  this.touchControls[ touchCount - 1 ];
+		var controls =	this.touchControls[ touchCount - 1 ];
 
-        for ( var idx = controls.indexOf( control );
-              idx !== -1;
-              idx = controls.indexOf( control ) ) {
+		for ( var idx = controls.indexOf( control );
+			  idx !== - 1;
+			  idx = controls.indexOf( control ) ) {
 
-            controls.splice( idx, 1 );
+			controls.splice( idx, 1 );
 
-        }
+		}
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.removeWheelControl =
-    function( control ) {
+	function ( control ) {
 
-        var controls =  this.wheelControls;
+		var controls =	this.wheelControls;
 
-        for ( var idx = controls.indexOf( control );
-              idx !== -1;
-              idx = controls.indexOf( control ) ) {
+		for ( var idx = controls.indexOf( control );
+			  idx !== - 1;
+			  idx = controls.indexOf( control ) ) {
 
-            controls.splice( idx, 1 );
+			controls.splice( idx, 1 );
 
-        }
+		}
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.addObject =
-    function ( object ) {
+	function ( object ) {
 
-        this.objects.push( object );
+		this.objects.push( object );
 
-    };
+	};
 
 THREE.MultiObjectControl.prototype.removeObject =
-    function( object ) {
+	function ( object ) {
 
-        var objects =  this.objects;
+		var objects = this.objects;
 
-        for ( var idx = objects.indexOf( object );
-              idx !== -1;
-              idx = objects.indexOf( object ) ) {
+		for ( var idx = objects.indexOf( object );
+			  idx !== - 1;
+			  idx = objects.indexOf( object ) ) {
 
-            objects.splice( idx, 1 );
+			objects.splice( idx, 1 );
 
-        }
+		}
 
-    };
+	};
