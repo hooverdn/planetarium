@@ -77,6 +77,8 @@ THREE.RotationControl = function () {
 
 		}
 
+		return false;
+
 	};
 
 
@@ -110,11 +112,14 @@ THREE.RotationControl = function () {
 
 		}
 
+		return false;
+
 	};
 
 	this.mouseupHandler = function ( event ) {
 
 		scope.rotationTarget = null;
+		return false;
 
 	};
 
@@ -126,6 +131,8 @@ THREE.RotationControl = function () {
 			rotateStart.copy( targets[ 0 ].point );
 
 		}
+
+		return false;
 
 	};
 
@@ -163,12 +170,16 @@ THREE.RotationControl = function () {
 
 		}
 
+		return false;
+
 	};
 
 
 	this.touchendHandler = function ( event ) {
 
 		scope.target = null;
+
+		return false;
 
 	};
 

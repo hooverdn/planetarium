@@ -123,10 +123,10 @@ THREE.MultiObjectControl = function ( camera, domElement, objects ) {
 
 				scope.domElement.style.cursor = 'pointer';
 
-				var cont = true;
-				for ( var idx = 0; idx < len && cont; idx ++ ) {
+				var stop = false;
+				for ( var idx = 0; idx < len && !stop; idx ++ ) {
 
-					cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
+					stop = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
 				}
 
@@ -157,10 +157,10 @@ THREE.MultiObjectControl = function ( camera, domElement, objects ) {
 
 			if ( targets.length > 0 ) {
 
-				var cont = true;
-				for ( var idx = 0; idx < len && cont; idx ++ ) {
+				var stop = false;
+				for ( var idx = 0; idx < len && !stop; idx ++ ) {
 
-					cont = controls[ idx ][ event.type + 'Handler' ]( event, targets );
+					stop = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
 				}
 
@@ -187,10 +187,10 @@ THREE.MultiObjectControl = function ( camera, domElement, objects ) {
 
 				scope.domElement.style.cursor = 'pointer';
 
-				var cont = true;
-				for ( var idx = 0; idx < len && cont; idx ++ ) {
+				var stop = false;
+				for ( var idx = 0; idx < len && !stop; idx ++ ) {
 
-					cont = controls[ idx ].mousewheelHandler( event, targets );
+					stop = controls[ idx ].mousewheelHandler( event, targets );
 
 				}
 

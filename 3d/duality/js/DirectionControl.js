@@ -76,6 +76,8 @@ THREE.DirectionControl = function ( camera, renderer ) {
 
 		}
 
+		return false;
+
 	};
 
 
@@ -111,11 +113,15 @@ THREE.DirectionControl = function ( camera, renderer ) {
 
 		}
 
+		return false;
+
 	};
 
 	this.mouseupHandler = function ( event ) {
 
 		scope.target = null;
+
+		return false;
 
 	};
 
@@ -136,6 +142,8 @@ THREE.DirectionControl = function ( camera, renderer ) {
 			startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
 
 		}
+
+		return false;
 
 	};
 
@@ -176,12 +184,16 @@ THREE.DirectionControl = function ( camera, renderer ) {
 
 		}
 
+		return false;
+
 	};
 
 
 	this.touchendHandler = function ( event ) {
 
 		scope.target = null;
+
+		return false;
 
 	};
 

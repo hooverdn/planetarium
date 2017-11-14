@@ -75,6 +75,8 @@ THREE.DistanceControl = function ( camera ) {
 
 		}
 
+		return false;
+
 	};
 
 	this.mousemoveHandler = function ( event, targets ) {
@@ -108,11 +110,15 @@ THREE.DistanceControl = function ( camera ) {
 
 		}
 
+		return false;
+
 	};
 
 	this.mouseupHandler = function ( event ) {
 
 		scope.target = null;
+
+		return false;
 
 	};
 
@@ -134,6 +140,8 @@ THREE.DistanceControl = function ( camera ) {
 			startPos.set( 0, - temp2.length() );
 
 		}
+
+		return false;
 
 	};
 
@@ -172,12 +180,16 @@ THREE.DistanceControl = function ( camera ) {
 
 		}
 
+		return false;
+
 	};
 
 
 	this.touchendHandler = function ( event ) {
 
 		scope.target = null;
+
+		return false;
 
 	};
 
@@ -202,6 +214,8 @@ THREE.DistanceControl = function ( camera ) {
 			stretchDistance( target.object, scale );
 
 		}
+
+		return false;
 
 	};
 
