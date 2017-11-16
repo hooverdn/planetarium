@@ -17,174 +17,178 @@
 // updates.
 
 
-THREE.RotationControl = function () {
+class RotationControl extends THREE.EventDispatcher {
 
-	// Set to false to disable this control
-	this.enabled = true;
+	constructor() {
 
-	//
-	// internals
-	//
+		super();
 
-	var scope = this;
+		// Set to false to disable this control
+		this.enabled = true;
 
-	var changeEvent = { type: 'change' };
-	var startEvent = { type: 'start' };
-	var endEvent = { type: 'end' };
+		//
+		// internals
+		//
 
-	var rotateStart = new THREE.Vector3();
-	var rotateEnd = new THREE.Vector3();
+		var scope = this;
 
-	var v1 = new THREE.Vector3();
-	var v2 = new THREE.Vector3();
-	var q = new THREE.Quaternion();
+		var changeEvent = { type: 'change' };
+		var startEvent = { type: 'start' };
+		var endEvent = { type: 'end' };
 
-	function rotate( object, start, end ) {
+		var rotateStart = new THREE.Vector3();
+		var rotateEnd = new THREE.Vector3();
 
-		var pos = object.position;
+		var v1 = new THREE.Vector3();
+		var v2 = new THREE.Vector3();
+		var q = new THREE.Quaternion();
 
-		v1.subVectors( start, pos );
-		v1.normalize();
-		v2.subVectors( end, pos );
-		v2.normalize();
+		function rotate( object, start, end ) {
 
-		q.setFromUnitVectors( v1, v2 );
-		var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
-		if ( sinHalfAngle > 1 / ( 2 << 62 ) ) {
+			var pos = object.position;
 
-			object.quaternion.premultiply( q );
-			return true;
+			v1.subVectors( start, pos );
+			v1.normalize();
+			v2.subVectors( end, pos );
+			v2.normalize();
+
+			q.setFromUnitVectors( v1, v2 );
+			var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
+			if ( sinHalfAngle > 1 / ( 2 << 62 ) ) {
+
+				object.quaternion.premultiply( q );
+				return true;
+
+			}
+
+			return false;
 
 		}
 
-		return false;
+
+		//
+		// event callbacks - update the camera state
+		//
+
+		this.mousedownHandler = function ( event, targets ) {
+
+			var spot = targets[ 0 ];
+			scope.rotationTarget = spot.object;
+
+			if ( scope.rotationTarget != null ) {
+
+				rotateStart.copy( spot.point );
+
+			}
+
+			return false;
+
+		};
+
+
+		this.mousemoveHandler = function ( event, targets ) {
+
+			if ( targets.length === 0 ) {
+
+				scope.rotationTarget = null;
+
+			} else {
+
+				var spot = targets[ 0 ];
+				if ( spot.object === scope.rotationTarget ) {
+
+					rotateEnd.copy( spot.point );
+
+					if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+
+						rotateStart.copy( rotateEnd );
+						//scope.update();
+						scope.dispatchEvent( changeEvent );
+
+					}
+
+				} else {
+
+					scope.rotationTarget = spot.object;
+					rotateStart.copy( spot.point );
+
+				}
+
+			}
+
+			return false;
+
+		};
+
+		this.mouseupHandler = function ( event ) {
+
+			scope.rotationTarget = null;
+			return false;
+
+		};
+
+
+		this.touchstartHandler = function ( event, targets ) {
+
+			if ( targets.length > 0 && scope.rotationTarget != null ) {
+
+				rotateStart.copy( targets[ 0 ].point );
+
+			}
+
+			return false;
+
+		};
+
+
+		this.touchmoveHandler = function ( event, targets ) {
+
+			if ( targets.length === 0 ) {
+
+				scope.rotationTarget = null;
+
+			} else {
+
+				var spot = targets[ 0 ];
+
+				if ( spot.object === scope.rotationTarget ) {
+
+					rotateEnd.copy( spot.point );
+
+					// rotating across whole screen goes 360 degrees around
+					if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+
+						rotateStart.copy( rotateEnd );
+						//scope.update();
+						scope.dispatchEvent( changeEvent );
+
+					}
+
+				} else {
+
+					// new target
+					scope.rotationTarget = spot.object;
+					rotateStart.copy( spot.point );
+
+				}
+
+			}
+
+			return false;
+
+		};
+
+
+		this.touchendHandler = function ( event ) {
+
+			scope.target = null;
+
+			return false;
+
+		};
 
 	}
 
+}
 
-	//
-	// event callbacks - update the camera state
-	//
-
-	this.mousedownHandler = function ( event, targets ) {
-
-		var spot = targets[ 0 ];
-		scope.rotationTarget = spot.object;
-
-		if ( scope.rotationTarget != null ) {
-
-			rotateStart.copy( spot.point );
-
-		}
-
-		return false;
-
-	};
-
-
-	this.mousemoveHandler = function ( event, targets ) {
-
-		if ( targets.length === 0 ) {
-
-			scope.rotationTarget = null;
-
-		} else {
-
-			var spot = targets[ 0 ];
-			if ( spot.object === scope.rotationTarget ) {
-
-				rotateEnd.copy( spot.point );
-
-				if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
-
-					rotateStart.copy( rotateEnd );
-					//scope.update();
-					scope.dispatchEvent( changeEvent );
-
-				}
-
-			} else {
-
-				scope.rotationTarget = spot.object;
-				rotateStart.copy( spot.point );
-
-			}
-
-		}
-
-		return false;
-
-	};
-
-	this.mouseupHandler = function ( event ) {
-
-		scope.rotationTarget = null;
-		return false;
-
-	};
-
-
-	this.touchstartHandler = function ( event, targets ) {
-
-		if ( targets.length > 0 && scope.rotationTarget != null ) {
-
-			rotateStart.copy( targets[ 0 ].point );
-
-		}
-
-		return false;
-
-	};
-
-
-	this.touchmoveHandler = function ( event, targets ) {
-
-		if ( targets.length === 0 ) {
-
-			scope.rotationTarget = null;
-
-		} else {
-
-			var spot = targets[ 0 ];
-
-			if ( spot.object === scope.rotationTarget ) {
-
-				rotateEnd.copy( spot.point );
-
-				// rotating across whole screen goes 360 degrees around
-				if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
-
-					rotateStart.copy( rotateEnd );
-					//scope.update();
-					scope.dispatchEvent( changeEvent );
-
-				}
-
-			} else {
-
-				// new target
-				scope.rotationTarget = spot.object;
-				rotateStart.copy( spot.point );
-
-			}
-
-		}
-
-		return false;
-
-	};
-
-
-	this.touchendHandler = function ( event ) {
-
-		scope.target = null;
-
-		return false;
-
-	};
-
-};
-
-THREE.RotationControl.prototype = Object.create( THREE.EventDispatcher.prototype );
-THREE.RotationControl.prototype.constructor = THREE.MultiRotationControl;
-
+export default RotationControl;

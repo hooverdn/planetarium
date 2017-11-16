@@ -1,0 +1,24 @@
+{
+  "name": "object-controls",
+  "version": "0.0.0",
+  "description": "A master control that will apply sub-controls to an object that the mouse is over or that is being touched.",
+  "main": "build/js/object-controls.min.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/hooverdn/object-controls.git"
+  },
+  "keywords": [
+    "three.js",
+    "controls"
+  ],
+  "author": "Doug Hoover <doguleez@gmail.com> (@dawguleez)",
+  "license": "ISC",
+  "homepage": "https://github.com/hooverdn/object-controls#readme",
+  "devDependencies": {
+    "rollup": "^0.51.5"
+  },
+  "dependencies": {}
+}

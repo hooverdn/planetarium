@@ -1,6 +1,12 @@
 
 
 //import { webgl, getWebGLErrorMessage } from './three.js/Detector.js';
+import MultiObjectControl from './controls/MultiObjectControl';
+import DirectionControl from './controls/DirectionControl';
+import DistanceControl from './controls/DistanceControl';
+import RotationControl from './controls/RotationControl';
+
+
 
 var fov = 28;
 var origin = new THREE.Vector3( 0, 0, 0 );
@@ -110,25 +116,25 @@ function init() {
 		  new Rotatable( cubeOcta.group, 8 ).sphere,
 		  new Rotatable( dodecaIcosa.group, 8 ).sphere ];
 
-	var objectControl = new THREE.MultiObjectControl(
+	var objectControl = new MultiObjectControl(
 		camera,
 		renderer.domElement,
 		controlledObjects
 	);
-	var rotationControl = new THREE.RotationControl();
+	var rotationControl = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
 	objectControl.addMouseControl( THREE.MOUSE.LEFT, rotationControl );
 	objectControl.addTouchControl( 1, rotationControl );
 
-	var distanceControl = new THREE.DistanceControl( camera );
+	var distanceControl = new DistanceControl( camera );
 	distanceControl.addEventListener( 'change', render );
 	objectControl.addMouseControl( THREE.MOUSE.MIDDLE, distanceControl );
 	objectControl.addTouchControl( 2, distanceControl );
 	objectControl.addWheelControl( distanceControl );
 
 
-	var directionControl = new THREE.DirectionControl( camera, renderer );
+	var directionControl = new DirectionControl( camera, renderer );
 	directionControl.addEventListener( 'change', render );
 	objectControl.addMouseControl( THREE.MOUSE.RIGHT, directionControl );
 	objectControl.addTouchControl( 3, directionControl );
