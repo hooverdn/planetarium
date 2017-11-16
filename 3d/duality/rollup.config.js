@@ -1,7 +1,7 @@
 export default {
-	input: 'src/main.js',
+	input: 'src/object-controls.js',
 	output: {
-		file: 'build/js/main.min.js',
-		format: 'iife',
+		file: 'build/js/object-controls.min.js',
+		format: 'es',
 	},
 };

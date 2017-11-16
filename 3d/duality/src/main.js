@@ -1,11 +1,15 @@
 
 
 //import { webgl, getWebGLErrorMessage } from './three.js/Detector.js';
-import MultiObjectControl from './controls/MultiObjectControl';
-import DirectionControl from './controls/DirectionControl';
-import DistanceControl from './controls/DistanceControl';
-import RotationControl from './controls/RotationControl';
+import {
 
+	MultiObjectControl,
+	DirectionControl,
+	DistanceControl,
+	RotationControl,
+	MOUSE_BUTTONS,
+
+} from '../build/js/object-controls.min.js';
 
 
 var fov = 28;
@@ -124,19 +128,23 @@ function init() {
 	var rotationControl = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
-	objectControl.addMouseControl( THREE.MOUSE.LEFT, rotationControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+								   rotationControl );
 	objectControl.addTouchControl( 1, rotationControl );
 
 	var distanceControl = new DistanceControl( camera );
 	distanceControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( THREE.MOUSE.MIDDLE, distanceControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceControl );
 	objectControl.addTouchControl( 2, distanceControl );
 	objectControl.addWheelControl( distanceControl );
 
 
 	var directionControl = new DirectionControl( camera, renderer );
 	directionControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( THREE.MOUSE.RIGHT, directionControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+								   directionControl );
 	objectControl.addTouchControl( 3, directionControl );
 
 	// Mouse or touch event not on an object will trigger OrbitControls.

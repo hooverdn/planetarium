@@ -16,6 +16,27 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
+
+export const MOUSE_BUTTONS = {
+
+	// Official names
+	PRIMARY: 1,
+	SECONDARY: 2,
+	AUXILIARY: 4,
+	FOURTH: 8,
+	FIFTH: 16,
+
+	// Common names
+	LEFT: 1,
+	RIGHT: 2,
+	MIDDLE: 4,
+	WHEEL: 4,
+	BACK: 8,
+	FORWARD: 16,
+
+};
+
+
 class MultiObjectControl {
 	
 	constructor ( camera, domElement, objects ) {
@@ -24,8 +45,7 @@ class MultiObjectControl {
 		this.domElement = ( domElement !== undefined ) ? domElement : document;
 		this.objects = objects || [];
 		this.activeObject = null;
-		this.mouseControls = [[], [], [], []];
-		this.mouseControlCount = 0;
+		this.mouseControls = [];
 		this.touchControls = [[], [], []];
 		this.wheelControls = [];
 
@@ -73,32 +93,21 @@ class MultiObjectControl {
 
 		}
 
-		var empty = [];
-		function getButtonControls( buttons ) {
 
-			switch ( buttons ) {
-
-			case 1: return scope.mouseControls[ THREE.MOUSE.LEFT ];
-
-			case 2: return scope.mouseControls[ THREE.MOUSE.RIGHT ];
-
-			case 4: return scope.mouseControls[ THREE.MOUSE.MIDDLE ];
-
-			default: return empty;
-
-			}
-
-		}
-
+		const empty = [];
 		var pointerCursor = 'pointer';
 		var defaultCursor = 'default';
 
 		function onMouseEvent( event ) {
 
-			if ( scope.enabled === false || scope.mouseControlCount === 0 ) return;
+			if ( scope.enabled === false ) {
+
+				scope.domElement.style.cursor = defaultCursor;
+				return;
+
+			}
 
 			var targets = getTargets( event.clientX, event.clientY );
-
 			if ( targets.length > 0 ) {
 
 				scope.domElement.style.cursor = pointerCursor;
@@ -111,7 +120,8 @@ class MultiObjectControl {
 
 			}
 
-			var controls = getButtonControls( event.buttons );
+			var buttons = event.buttons;
+			var controls = scope.mouseControls[ buttons ] || empty;
 			var len = controls.length;
 
 			if ( len > 0 ) {
@@ -217,10 +227,15 @@ class MultiObjectControl {
 
 	}
 
-	addMouseControl( buttonNo, control ) {
+	addMouseControl( buttons, control ) {
 
-		this.mouseControls[ buttonNo ].push( control );
-		this.mouseControlCount ++;
+		if ( !this.mouseControls[ buttons ] ) {
+
+			this.mouseControls[ buttons ] = []; 
+
+		}
+
+		this.mouseControls[ buttons ].push( control );
 
 	}
 
@@ -236,20 +251,21 @@ class MultiObjectControl {
 
 	}
 
-	removeMouseControl( buttonNo, control ) {
+	removeMouseControl( buttons, control ) {
 
-		var controls =	this.mouseControls[ buttonNo ];
-		this.mouseControlCount -= controls.length;
+		var controls =	this.mouseControls[ buttons ];
 
-		for ( var idx = controls.indexOf( control );
-			  idx !== - 1;
-			  idx = controls.indexOf( control ) ) {
+		if ( controls ) {
 
-			controls.splice( idx, 1 );
+			for ( var idx = controls.indexOf( control );
+				  idx !== - 1;
+				  idx = controls.indexOf( control ) ) {
+
+				controls.splice( idx, 1 );
+
+			}
 
 		}
-
-		this.mouseControlCount += controls.length;
 
 	}
 
