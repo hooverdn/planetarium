@@ -30,7 +30,7 @@ class DistanceControl extends THREE.EventDispatcher {
 
 		var v1 = new THREE.Vector3();
 
-		function changeDistance( object, start, end, rate ) {
+		function changeDistance( object, point, start, end, rate ) {
 
 			rate = rate || 1;
 			v1.subVectors( end, start );
@@ -39,7 +39,7 @@ class DistanceControl extends THREE.EventDispatcher {
 
 				var scale = getScale( rate );
 				if ( v1.y > 0 ) scale = 1 / scale;
-				stretchDistance( object, scale );
+				stretchDistance( object, point, scale );
 
 				return true;
 
@@ -50,12 +50,28 @@ class DistanceControl extends THREE.EventDispatcher {
 		}
 
 		var stretchVector = new THREE.Vector3();
-		function stretchDistance( object, factor ) {
+		var diffVector =  new THREE.Vector3();
+		var newPoint =  new THREE.Vector3();
+		var newPosition =  new THREE.Vector3();
+		function stretchDistance( object, point, factor ) {
 
 			stretchVector.subVectors( object.position, scope.camera.position );
+			diffVector.copy( stretchVector );
 			stretchVector.multiplyScalar( factor );
-			object.position.addVectors( stretchVector, scope.camera.position );
-			scope.dispatchEvent( changeEvent );
+
+			diffVector.sub( stretchVector );
+
+			// The position to which the raycaster point will be moved.
+			newPoint.subVectors( point, diffVector );
+			newPosition.addVectors( stretchVector, scope.camera.position );
+			
+			var frustum = computeCameraFrustum( camera );
+			if ( frustum.containsPoint( newPoint ) && frustum.containsPoint( newPosition ) ) {
+
+				object.position.copy( newPosition );
+				scope.dispatchEvent( changeEvent );
+
+			}
 
 		}
 
@@ -96,7 +112,7 @@ class DistanceControl extends THREE.EventDispatcher {
 
 					endPos.set( event.clientX, event.clientY );
 
-					if ( changeDistance( scope.target, startPos, endPos, 2 ) ) {
+					if ( changeDistance( scope.target, spot.point, startPos, endPos, 2 ) ) {
 
 						startPos.copy( endPos );
 						scope.dispatchEvent( changeEvent );
@@ -165,7 +181,7 @@ class DistanceControl extends THREE.EventDispatcher {
 							   event.touches[ 0 ].pageY - event.touches[ 1 ].pageY );
 					endPos.set( 0, - temp2.length() );
 
-					if ( changeDistance( scope.target, startPos, endPos ) ) {
+					if ( changeDistance( scope.target, spot.point, startPos, endPos ) ) {
 
 						startPos.copy( endPos );
 						scope.dispatchEvent( changeEvent );
@@ -214,7 +230,7 @@ class DistanceControl extends THREE.EventDispatcher {
 
 				var scale = getScale();
 				if ( event.deltaY < 0 ) scale = 1 / scale;
-				stretchDistance( target.object, scale );
+				stretchDistance( target.object, target.point, scale );
 
 			}
 
@@ -222,7 +238,13 @@ class DistanceControl extends THREE.EventDispatcher {
 
 		};
 
-	};
+		this.reset = function () {
+
+			scope.target = null;
+
+		};
+
+	}
 
 }
 

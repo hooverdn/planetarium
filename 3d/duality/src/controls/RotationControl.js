@@ -73,9 +73,9 @@ class RotationControl extends THREE.EventDispatcher {
 		this.mousedownHandler = function ( event, targets ) {
 
 			var spot = targets[ 0 ];
-			scope.rotationTarget = spot.object;
+			scope.target = spot.object;
 
-			if ( scope.rotationTarget != null ) {
+			if ( scope.target != null ) {
 
 				rotateStart.copy( spot.point );
 
@@ -90,16 +90,16 @@ class RotationControl extends THREE.EventDispatcher {
 
 			if ( targets.length === 0 ) {
 
-				scope.rotationTarget = null;
+				scope.target = null;
 
 			} else {
 
 				var spot = targets[ 0 ];
-				if ( spot.object === scope.rotationTarget ) {
+				if ( spot.object === scope.target ) {
 
 					rotateEnd.copy( spot.point );
 
-					if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+					if ( rotate( scope.target, rotateStart, rotateEnd ) ) {
 
 						rotateStart.copy( rotateEnd );
 						//scope.update();
@@ -109,7 +109,7 @@ class RotationControl extends THREE.EventDispatcher {
 
 				} else {
 
-					scope.rotationTarget = spot.object;
+					scope.target = spot.object;
 					rotateStart.copy( spot.point );
 
 				}
@@ -122,7 +122,7 @@ class RotationControl extends THREE.EventDispatcher {
 
 		this.mouseupHandler = function ( event ) {
 
-			scope.rotationTarget = null;
+			scope.target = null;
 			return false;
 
 		};
@@ -130,7 +130,7 @@ class RotationControl extends THREE.EventDispatcher {
 
 		this.touchstartHandler = function ( event, targets ) {
 
-			if ( targets.length > 0 && scope.rotationTarget != null ) {
+			if ( targets.length > 0 && scope.target != null ) {
 
 				rotateStart.copy( targets[ 0 ].point );
 
@@ -145,18 +145,18 @@ class RotationControl extends THREE.EventDispatcher {
 
 			if ( targets.length === 0 ) {
 
-				scope.rotationTarget = null;
+				scope.target = null;
 
 			} else {
 
 				var spot = targets[ 0 ];
 
-				if ( spot.object === scope.rotationTarget ) {
+				if ( spot.object === scope.target ) {
 
 					rotateEnd.copy( spot.point );
 
 					// rotating across whole screen goes 360 degrees around
-					if ( rotate( scope.rotationTarget, rotateStart, rotateEnd ) ) {
+					if ( rotate( scope.target, rotateStart, rotateEnd ) ) {
 
 						rotateStart.copy( rotateEnd );
 						//scope.update();
@@ -167,7 +167,7 @@ class RotationControl extends THREE.EventDispatcher {
 				} else {
 
 					// new target
-					scope.rotationTarget = spot.object;
+					scope.target = spot.object;
 					rotateStart.copy( spot.point );
 
 				}
@@ -184,6 +184,12 @@ class RotationControl extends THREE.EventDispatcher {
 			scope.target = null;
 
 			return false;
+
+		};
+
+		this.reset = function () {
+
+			scope.target = null;
 
 		};
 

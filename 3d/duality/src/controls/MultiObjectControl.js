@@ -44,7 +44,6 @@ class MultiObjectControl {
 		this.camera = camera;
 		this.domElement = ( domElement !== undefined ) ? domElement : document;
 		this.objects = objects || [];
-		this.activeObject = null;
 		this.mouseControls = [];
 		this.touchControls = [[], [], []];
 		this.wheelControls = [];
@@ -62,6 +61,7 @@ class MultiObjectControl {
 			scope.domElement.removeEventListener( 'mousedown', onMouseEvent, false );
 			scope.domElement.removeEventListener( 'mousemove', onMouseEvent, false );
 			scope.domElement.removeEventListener( 'mouseup', onMouseEvent, false );
+			scope.domElement.removeEventListener( 'mouseout', resetAllControls, false );
 
 			scope.domElement.removeEventListener( 'wheel', onMouseWheel, false );
 
@@ -93,6 +93,47 @@ class MultiObjectControl {
 
 		}
 
+		function resetAllControls() {
+
+			var idx, jdx;
+			var controls;
+
+			for ( idx = 0; idx < scope.mouseControls; idx ++ ) {
+
+				controls = scope.mouseControls[ idx ];
+					
+				if ( controls ) {
+
+					for ( jdx = 0; jdx < controls.length; jdx ++ ) {
+
+						controls[ jdx ].reset();
+
+					}
+
+				}
+
+			}
+
+			for ( idx = 0; idx < scope.touchControls.length; idx ++ ) {
+
+				controls = scope.touchControls[ idx ];
+
+				for ( jdx = 0; jdx < controls.length; jdx ++ ) {
+
+					controls[ jdx ].reset();
+
+				}
+
+			}
+
+			for ( jdx = 0; jdx < scope.wheelControls.length; jdx ++ ) {
+
+				scope.wheelControls[ jdx ].reset();
+
+			}
+
+		}
+
 
 		const empty = [];
 		var pointerCursor = 'pointer';
@@ -115,6 +156,8 @@ class MultiObjectControl {
 			} else {
 
 				scope.domElement.style.cursor = defaultCursor;
+				resetAllControls();
+
 				// should we send empty target list to any controls?
 				return;
 
@@ -175,6 +218,10 @@ class MultiObjectControl {
 
 					}
 
+				} else {
+
+					resetAllControls();
+
 				}
 
 			}
@@ -218,6 +265,7 @@ class MultiObjectControl {
 		scope.domElement.addEventListener( 'mousedown', onMouseEvent, false );
 		scope.domElement.addEventListener( 'mousemove', onMouseEvent, false );
 		scope.domElement.addEventListener( 'mouseup', onMouseEvent, false );
+		scope.domElement.addEventListener( 'mouseout', resetAllControls, false );
 
 		scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
 

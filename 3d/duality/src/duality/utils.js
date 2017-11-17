@@ -259,3 +259,28 @@ function randomInt( n ) {
 	return n === 1 ? 0 : Math.floor( n * Math.random() );
 
 }
+
+
+function computeCameraFrustum( camera, frustum ) {
+
+	frustum = frustum || new THREE.Frustum();
+	
+	camera.updateMatrix(); // make sure camera's local matrix is updated
+	camera.updateMatrixWorld(); // make sure camera's world matrix is updated
+	camera.matrixWorldInverse.getInverse( camera.matrixWorld );
+
+	frustum.setFromMatrix(
+
+		new THREE.Matrix4().multiplyMatrices(
+
+			camera.projectionMatrix,
+			camera.matrixWorldInverse
+
+		)
+
+	);
+
+	return frustum;
+
+}
+

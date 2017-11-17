@@ -34,7 +34,6 @@ var Rotatable = function ( rotated, radius ) {
 
 	rotated.parent.add( this.sphere );
 
-
 };
 
 Rotatable.prototype.constructor = Rotatable;

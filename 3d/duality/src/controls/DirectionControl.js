@@ -201,7 +201,13 @@ class DirectionControl extends THREE.EventDispatcher {
 
 		};
 
-	};
+		this.reset = function () {
+
+			scope.target = null;
+
+		};
+
+	}
 
 }
 
