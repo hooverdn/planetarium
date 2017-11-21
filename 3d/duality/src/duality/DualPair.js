@@ -55,9 +55,9 @@ DualPair.prototype.setPosition = function ( x, y, z ) {
 
 };
 
-DualPair.prototype.addToScene = function ( scene ) {
+DualPair.prototype.addTo = function ( object ) {
 
-	scene.add( this.group );
+	object.add( this.group );
 
 };
 

@@ -49,13 +49,18 @@ class DistanceControl extends THREE.EventDispatcher {
 
 		}
 
+		var objectWorld = new THREE.Vector3();
+		var cameraWorld = new THREE.Vector3();
 		var stretchVector = new THREE.Vector3();
 		var diffVector =  new THREE.Vector3();
 		var newPoint =  new THREE.Vector3();
 		var newPosition =  new THREE.Vector3();
 		function stretchDistance( object, point, factor ) {
 
-			stretchVector.subVectors( object.position, scope.camera.position );
+			// Convert to world coords; point is already in world coords.
+			getWorldCoordinates( object, objectWorld );
+			getWorldCoordinates( scope.camera, cameraWorld );
+			stretchVector.subVectors( objectWorld, cameraWorld );
 			diffVector.copy( stretchVector );
 			stretchVector.multiplyScalar( factor );
 
@@ -63,12 +68,12 @@ class DistanceControl extends THREE.EventDispatcher {
 
 			// The position to which the raycaster point will be moved.
 			newPoint.subVectors( point, diffVector );
-			newPosition.addVectors( stretchVector, scope.camera.position );
+			newPosition.addVectors( stretchVector, cameraWorld );
 			
 			var frustum = computeCameraFrustum( camera );
 			if ( frustum.containsPoint( newPoint ) && frustum.containsPoint( newPosition ) ) {
 
-				object.position.copy( newPosition );
+				setWorldCoordinates( object, newPosition );
 				scope.dispatchEvent( changeEvent );
 
 			}

@@ -39,6 +39,8 @@ class RotationControl extends THREE.EventDispatcher {
 		var rotateStart = new THREE.Vector3();
 		var rotateEnd = new THREE.Vector3();
 
+		var startLocal = new THREE.Vector3();
+		var endLocal = new THREE.Vector3();
 		var v1 = new THREE.Vector3();
 		var v2 = new THREE.Vector3();
 		var q = new THREE.Quaternion();
@@ -47,9 +49,13 @@ class RotationControl extends THREE.EventDispatcher {
 
 			var pos = object.position;
 
-			v1.subVectors( start, pos );
+			// convert start and end to object-local
+			worldCoordinatesToLocal( object, start, startLocal );
+			worldCoordinatesToLocal( object, end, endLocal );
+			
+			v1.subVectors( startLocal, pos );
 			v1.normalize();
-			v2.subVectors( end, pos );
+			v2.subVectors( endLocal, pos );
 			v2.normalize();
 
 			q.setFromUnitVectors( v1, v2 );

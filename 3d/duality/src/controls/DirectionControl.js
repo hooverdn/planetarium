@@ -35,14 +35,19 @@ class DirectionControl extends THREE.EventDispatcher {
 		var s1 = new THREE.Spherical();
 		var s2 = new THREE.Spherical();
 
+		var objectWorld = new THREE.Vector3();
+		var cameraWorld = new THREE.Vector3();
+		
 		function changeDirection( camera, object, start, end, scale ) {
 
 			scale = scale || 1;
-			var pos = camera.position;
 
-			v0.subVectors( object.position, pos );
-			v1.subVectors( start, pos );
-			v2.subVectors( end, pos );
+			getWorldCoordinates( object, objectWorld );
+			getWorldCoordinates( camera, cameraWorld );
+
+			v0.subVectors( objectWorld, cameraWorld );
+			v1.subVectors( start, cameraWorld );
+			v2.subVectors( end, cameraWorld );
 
 			s0.setFromVector3( v0 );
 			s1.setFromVector3( v1 );
@@ -51,8 +56,9 @@ class DirectionControl extends THREE.EventDispatcher {
 			s0.phi += scale * ( s2.phi - s1.phi );
 			s0.theta += scale * ( s2.theta - s1.theta );
 
-			object.position.setFromSpherical( s0 );
-			object.position.add( pos );
+			objectWorld.setFromSpherical( s0 );
+			objectWorld.add( cameraWorld );
+			setWorldCoordinates( object, objectWorld );
 
 			return true;
 

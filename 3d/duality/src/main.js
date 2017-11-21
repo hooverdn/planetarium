@@ -45,6 +45,9 @@ function init() {
 		);
 
 	}
+	var cameraGroup = new THREE.Group();
+	cameraGroup.position.y = 70;
+	camera.position.y = -60;
 	camera.position.z = 70;
 	camera.lookAt( origin );
 
@@ -72,9 +75,15 @@ function init() {
 		new THREE.TetrahedronBufferGeometry( 7 )
 	);
 
+	var tetraGroup = new THREE.Group();
+	tetraGroup.add( tetraTetra.group );
+
 	if ( width > height ) {
 
-		tetraTetra.setPosition( - 19, 0, 0 );
+		tetraGroup.rotation.x = Math.PI/8;
+		tetraGroup.position.x = -5;
+		tetraGroup.position.y = 5;
+		tetraTetra.setPosition( - 14, 0, 5 );
 
 	} else {
 
@@ -83,7 +92,8 @@ function init() {
 	}
 
 	tetraTetra.rotateDual( Math.PI / 2, 0, 0 );
-	tetraTetra.addToScene( scene );
+	//tetraTetra.addTo( scene );
+	scene.add( tetraGroup );
 
 	var cubeOcta = new DualPair(
 		new THREE.BoxBufferGeometry( 12, 12, 12 ),
@@ -93,7 +103,7 @@ function init() {
 	cubeOcta.setPosition( 0, 0, 0 );
 	cubeOcta.rotatePrimary( Math.PI / 8, 0, 0 );
 	cubeOcta.rotateDual( Math.PI / 8, 0, 0 );
-	cubeOcta.addToScene( scene );
+	cubeOcta.addTo( scene );
 
 	var dodecaIcosa = new DualPair(
 
@@ -113,7 +123,7 @@ function init() {
 	}
 
 	dodecaIcosa.rotateDual( Math.PI / 2, 0, 0 );
-	dodecaIcosa.addToScene( scene );
+	dodecaIcosa.addTo( scene );
 
 	var controlledObjects =
 		[ new Rotatable( tetraTetra.group, 8 ).sphere,

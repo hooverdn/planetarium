@@ -152,6 +152,23 @@ function getWorldCoordinates( obj, vector ) {
 
 }
 
+function setWorldCoordinates( obj, world ) {
+
+	obj.parent.updateMatrixWorld();
+	obj.position.copy( world );
+	obj.position.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
+
+}
+
+function worldCoordinatesToLocal( obj, world, local ) {
+
+	local = local || new THREE.Vector3();
+	local.copy( world );
+
+	local.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
+
+}
+
 function getProjectedCoordinates( obj, camera, vector ) {
 
 	vector = getWorldCoordinates( obj, vector );
