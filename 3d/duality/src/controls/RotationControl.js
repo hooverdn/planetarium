@@ -16,6 +16,11 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
+import {
+
+	worldCoordinatesToLocal,
+
+} from './SWLUtils';
 
 class RotationControl extends THREE.EventDispatcher {
 

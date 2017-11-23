@@ -18,7 +18,14 @@
   "license": "ISC",
   "homepage": "https://github.com/hooverdn/object-controls#readme",
   "devDependencies": {
-    "rollup": "^0.51.5"
+    "babel-core": "^6.26.0",
+    "babel-plugin-external-helpers": "^6.22.0",
+    "babel-preset-env": "^1.6.1",
+    "jsdoc": "^3.5.5",
+    "rollup": "^0.51.5",
+    "rollup-plugin-babel": "^3.0.2"
   },
-  "dependencies": {}
+  "dependencies": {
+    "marked": "^0.3.6"
+  }
 }

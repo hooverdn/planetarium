@@ -2,6 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
+import { getWorldCoordinates, setWorldCoordinates, screenCoordsToWorld, } from './SWLUtils';
 
 class DirectionControl extends THREE.EventDispatcher {
 

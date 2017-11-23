@@ -1,7 +1,17 @@
+
+import {
+
+	getWorldCoordinates,
+	setWorldCoordinates,
+	screenCoordsToWorld,
+	computeCameraFrustum,
+
+} from './SWLUtils';
+
+
 /**
  * @author doguleez / http://www.doguleez.com
  */
-
 class DistanceControl extends THREE.EventDispatcher {
 	
 	constructor( camera ) {

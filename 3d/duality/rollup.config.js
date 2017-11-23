@@ -1,7 +1,14 @@
 export default {
 	input: 'src/object-controls.js',
-	output: {
-		file: 'build/js/object-controls.min.js',
-		format: 'es',
-	},
+	output: [
+		{
+			format: 'umd',
+			name: 'OCONTROLS',
+			file: 'build/object-controls.js'
+		},
+		{
+			file: 'build/js/object-controls.module.js',
+			format: 'es',
+		},
+	],
 };

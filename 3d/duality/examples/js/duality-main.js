@@ -8,9 +8,11 @@ import {
 	DistanceControl,
 	RotationControl,
 	MOUSE_BUTTONS,
+	ControlledObjectWrapper,
 
-} from '../build/js/object-controls.min.js';
+} from '../../build/js/object-controls.module.js';
 
+import DualPair from './DualPair.js';
 
 var fov = 28;
 var origin = new THREE.Vector3( 0, 0, 0 );
@@ -47,8 +49,12 @@ function init() {
 	}
 	var cameraGroup = new THREE.Group();
 	cameraGroup.position.y = 70;
-	camera.position.y = -60;
-	camera.position.z = 70;
+	cameraGroup.position.z = -70;
+	scene.add( cameraGroup );
+
+	camera.position.y = -125;
+	camera.position.z = 130;
+	cameraGroup.add( camera );
 	camera.lookAt( origin );
 
 	var renderer = new THREE.WebGLRenderer( { antialias: true } );
@@ -126,9 +132,9 @@ function init() {
 	dodecaIcosa.addTo( scene );
 
 	var controlledObjects =
-		[ new Rotatable( tetraTetra.group, 8 ).sphere,
-		  new Rotatable( cubeOcta.group, 8 ).sphere,
-		  new Rotatable( dodecaIcosa.group, 8 ).sphere ];
+		[ new ControlledObjectWrapper( tetraTetra.group, 8 ).sphere,
+		  new ControlledObjectWrapper( cubeOcta.group, 8 ).sphere,
+		  new ControlledObjectWrapper( dodecaIcosa.group, 8 ).sphere ];
 
 	var objectControl = new MultiObjectControl(
 		camera,

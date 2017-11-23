@@ -21,126 +21,12 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-var origin = new THREE.Vector3( 0, 0, 0 );
-
-var xaxis = new THREE.Vector3( 1, 0, 0 );
-var yaxis = new THREE.Vector3( 0, 1, 0 );
-var zaxis = new THREE.Vector3( 0, 0, 1 );
-
-
-/**
- *	Rotate the object around the given point using the unit quaternion.
- */
-var rotateAroundQuaternion = function ( obj, q, p ) {
-
-	var pos = p || obj.position.clone();
-	obj.position.sub( pos );
-	obj.setRotationFromQuaternion( q );
-	obj.position.add( pos );
-
-};
-
-/**
- *	Rotate the object around the given point using the given angle and axis.
- */
-var rotateAroundAxisAngle = function ( obj, axis, angle, p ) {
-
-	var pos = p || obj.position.clone();
-	obj.position.sub( pos );
-	obj.setRotationFromAxisAngle( axis, angle );
-	obj.position.add( pos );
-
-};
-
-var quaternionToEuler = function ( q, order ) {
-
-	order = order || 'XYZ';
-	var euler = new THREE.Euler( 0, 0, 0, 'YXZ' );
-	euler.setFromQuaternion( q );
-	return euler;
-
-};
-
-var getQuaternion = function ( ctr, start, end, q ) {
-
-	var v1 = new THREE.Vector3().subVectors( start, ctr );
-	v1.normalize();
-
-	var v2 = new THREE.Vector3().subVectors( end, ctr );
-	v2.normalize();
-
-	q = q || new THREE.Quaternion();
-
-	return q.setFromUnitVectors( v1, v2 );
-
-};
-
-var radians = function ( degrees ) {
-
-	return ( Math.PI * degrees ) / 180;
-
-};
-
-var degrees = function ( radians ) {
-
-	return ( 180 * radians ) / Math.PI;
-
-};
-
-
-// cos, sin, etc. in degrees
-var cosd = function ( degrees ) {
-
-	return Math.cos( radians( degrees ) );
-
-};
-
-var sind = function ( degrees ) {
-
-	return Math.sin( radians( degrees ) );
-
-};
-
-var acosd = function ( x ) {
-
-	return degrees( Math.acos( x ) );
-
-};
-
-var asind = function ( y ) {
-
-	return degrees( Math.asin( y ) );
-
-};
-
-function roundTo1( num ) {
-
-	return Math.round( num * 10 ) / 10;
-
-}
-
-function roundTo2( num ) {
-
-	return Math.round( num * 100 ) / 100;
-
-}
-
-function clamp( x, min, max ) {
-
-	if ( x === undefined ) {
-
-		return undefined;
-
-	}
-
-	return x < min ? min : ( x > max ? max : x );
-
-}
 
 /**
  *	From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
+ *
+ *  <p>Using obj.getWorldPosition() does not work.
  */
-
 function getWorldCoordinates( obj, vector ) {
 
 	vector = vector || new THREE.Vector3();
@@ -151,6 +37,16 @@ function getWorldCoordinates( obj, vector ) {
 	return vector;
 
 }
+
+// function getWorldCoordinates( obj, world ) {
+
+// 	world = world || new THREE.Vector3();
+// 	obj.parent.updateMatrixWorld();
+
+// 	return obj.getWorldPosition( world );
+
+// }
+
 
 function setWorldCoordinates( obj, world ) {
 
@@ -165,7 +61,10 @@ function worldCoordinatesToLocal( obj, world, local ) {
 	local = local || new THREE.Vector3();
 	local.copy( world );
 
+	obj.parent.updateMatrixWorld();
 	local.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
+
+	// obj.worldToLocal( local ) does not seem to work properly
 
 }
 
@@ -242,41 +141,6 @@ function screenCoordinatesToProjected( coords, renderer, vector ) {
 
 }
 
-/**
- *	Find a world unit vector that points "up" on the screen.
- */
-function findScreenUpDirection( camera, renderer ) {
-
-	var start = screenCoordsToWorld( { x: 100, y: 200 }, camera, renderer );
-	var end = screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer );
-
-	return end.sub( start ).normalize();
-
-}
-
-function makeBox( x, y, w, h, box ) {
-
-	box = box || new THREE.Box2();
-	box.min.x = x;
-	box.min.y = y;
-	box.max.x = x + w;
-	box.max.y = y + h;
-	return box;
-
-}
-
-var sqrt2 = Math.sqrt( 2 );
-
-
-/**
- *	Return a random integer in [0, n).
- */
-function randomInt( n ) {
-
-	return n === 1 ? 0 : Math.floor( n * Math.random() );
-
-}
-
 
 function computeCameraFrustum( camera, frustum ) {
 
@@ -301,3 +165,16 @@ function computeCameraFrustum( camera, frustum ) {
 
 }
 
+export {
+
+	getWorldCoordinates,
+	setWorldCoordinates,
+	worldCoordinatesToLocal,
+	getProjectedCoordinates,
+	toScreenPosition,
+	worldCoordsToScreen,
+	projectedCoordinatesToScreen,
+	screenCoordsToWorld,
+	computeCameraFrustum,
+
+};

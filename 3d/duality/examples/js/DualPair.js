@@ -1,8 +1,8 @@
 
 
-var DualPair = function ( primaryGeom, dualGeom ) {
+function DualPair ( primaryGeom, dualGeom ) {
 
-	var primaryMaterial = new THREE.MeshLambertMaterial( {
+	const primaryMaterial = new THREE.MeshLambertMaterial( {
 		color: 0x156289,
 		emissive: 0x072534,
 		side: THREE.DoubleSide,
@@ -10,7 +10,7 @@ var DualPair = function ( primaryGeom, dualGeom ) {
 		transparent: true,
 		opacity: 0.5
 	} );
-	var dualMaterial = new THREE.MeshLambertMaterial( {
+	const dualMaterial = new THREE.MeshLambertMaterial( {
 		color: 0xea9d76,
 		emissive: 0x52d444,
 		side: THREE.DoubleSide,
@@ -19,15 +19,15 @@ var DualPair = function ( primaryGeom, dualGeom ) {
 		opacity: 0.6
 	} );
 
-	var primaryMesh = new THREE.Mesh( primaryGeom, primaryMaterial );
-	var primaryLines = makeEdgeLines( primaryGeom, 0xffff00 );
+	const primaryMesh = new THREE.Mesh( primaryGeom, primaryMaterial );
+	const primaryLines = makeEdgeLines( primaryGeom, 0xffff00 );
 	this.primaryGroup = new THREE.Group();
 	this.primaryGroup.add( primaryMesh );
 	this.primaryGroup.add( primaryLines );
 
 
-	var dualMesh = new THREE.Mesh( dualGeom, dualMaterial );
-	var dualLines = makeEdgeLines( dualGeom, 0xff00ff );
+	const dualMesh = new THREE.Mesh( dualGeom, dualMaterial );
+	const dualLines = makeEdgeLines( dualGeom, 0xff00ff );
 	this.dualGroup = new THREE.Group();
 	this.dualGroup.add( dualMesh );
 	this.dualGroup.add( dualLines );
@@ -39,8 +39,8 @@ var DualPair = function ( primaryGeom, dualGeom ) {
 
 	function makeEdgeLines( geometry, color ) {
 
-		var edges = new THREE.EdgesGeometry( geometry );
-		var lineMaterial = new THREE.LineBasicMaterial( { color: color } );
+		const edges = new THREE.EdgesGeometry( geometry );
+		const lineMaterial = new THREE.LineBasicMaterial( { color: color } );
 		return new THREE.LineSegments( edges, lineMaterial );
 
 	}
@@ -79,3 +79,6 @@ DualPair.prototype.rotateDual = function ( x, y, z ) {
 	this.dualGroup.rotation.set( x, y, z );
 
 };
+
+
+export default DualPair;
