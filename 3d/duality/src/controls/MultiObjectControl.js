@@ -38,8 +38,8 @@ export const MOUSE_BUTTONS = {
 
 
 class MultiObjectControl {
-	
-	constructor ( camera, domElement, objects ) {
+
+	constructor( camera, domElement, objects ) {
 
 		this.camera = camera;
 		this.domElement = ( domElement !== undefined ) ? domElement : document;
@@ -101,7 +101,7 @@ class MultiObjectControl {
 			for ( idx = 0; idx < scope.mouseControls; idx ++ ) {
 
 				controls = scope.mouseControls[ idx ];
-					
+
 				if ( controls ) {
 
 					for ( jdx = 0; jdx < controls.length; jdx ++ ) {
@@ -178,7 +178,7 @@ class MultiObjectControl {
 					scope.domElement.style.cursor = 'pointer';
 
 					var stop = false;
-					for ( var idx = 0; idx < len && !stop; idx ++ ) {
+					for ( var idx = 0; idx < len && ! stop; idx ++ ) {
 
 						stop = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
@@ -212,7 +212,7 @@ class MultiObjectControl {
 				if ( targets.length > 0 ) {
 
 					var stop = false;
-					for ( var idx = 0; idx < len && !stop; idx ++ ) {
+					for ( var idx = 0; idx < len && ! stop; idx ++ ) {
 
 						stop = controls[ idx ][ event.type + 'Handler' ]( event, targets );
 
@@ -246,7 +246,7 @@ class MultiObjectControl {
 					scope.domElement.style.cursor = 'pointer';
 
 					var stop = false;
-					for ( var idx = 0; idx < len && !stop; idx ++ ) {
+					for ( var idx = 0; idx < len && ! stop; idx ++ ) {
 
 						stop = controls[ idx ].mousewheelHandler( event, targets );
 
@@ -277,9 +277,9 @@ class MultiObjectControl {
 
 	addMouseControl( buttons, control ) {
 
-		if ( !this.mouseControls[ buttons ] ) {
+		if ( ! this.mouseControls[ buttons ] ) {
 
-			this.mouseControls[ buttons ] = []; 
+			this.mouseControls[ buttons ] = [];
 
 		}
 

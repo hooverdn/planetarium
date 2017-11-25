@@ -49,10 +49,10 @@ function init() {
 	}
 	var cameraGroup = new THREE.Group();
 	cameraGroup.position.y = 70;
-	cameraGroup.position.z = -70;
+	cameraGroup.position.z = - 70;
 	scene.add( cameraGroup );
 
-	camera.position.y = -125;
+	camera.position.y = - 125;
 	camera.position.z = 130;
 	cameraGroup.add( camera );
 	camera.lookAt( origin );
@@ -86,8 +86,8 @@ function init() {
 
 	if ( width > height ) {
 
-		tetraGroup.rotation.x = Math.PI/8;
-		tetraGroup.position.x = -5;
+		tetraGroup.rotation.x = Math.PI / 8;
+		tetraGroup.position.x = - 5;
 		tetraGroup.position.y = 5;
 		tetraTetra.setPosition( - 14, 0, 5 );
 
@@ -163,17 +163,6 @@ function init() {
 								   directionControl );
 	objectControl.addTouchControl( 3, directionControl );
 
-	// Mouse or touch event not on an object will trigger OrbitControls.
-	// On laptop, we seem to get OrbitControls anyway.	Is that because
-	// some kind of mouse event is going through, too?
-	//var orbitControls =
-	//	  new THREE.OrbitControls( camera, renderer.domElement );
-	//orbitControls.addEventListener( 'change', render );
-	// orbitControls.enableRotate = false;
-
-	window.addEventListener( 'resize', onWindowResize, false );
-
-
 	var tcos = Math.cos( 2 * Math.PI / 3 );
 
 	animate();
@@ -182,17 +171,19 @@ function init() {
 	function scaleAll() {
 
 		var elapsedTime = clock.getElapsedTime();
-		var cosTime = Math.cos( elapsedTime / 2 );
+		var cosTime1 = Math.cos( elapsedTime / 2 );
+		var cosTime2 = Math.cos( 3 * elapsedTime / ( 2 * Math.PI ) );
+		var cosTime3 = Math.cos( Math.E * elapsedTime / ( 2 * Math.PI ) );
 
-		var tscalePrimary = ( 1 + tcos ) * ( 1 + cosTime ) - tcos;
-		var tscaleDual = ( 1 + tcos ) * ( 1 - cosTime ) - tcos;
+		var tscalePrimary = ( 1 + tcos ) * ( 1 + cosTime1 ) - tcos;
+		var tscaleDual = ( 1 + tcos ) * ( 1 - cosTime1 ) - tcos;
 		tetraTetra.setScale( tscalePrimary, tscaleDual );
 
 
-		var coScalePrimary = ( 1 / Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime ) / 2 + 1;
-		var coScaleDual = ( Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime ) / 2 + 1;
+		var coScalePrimary = ( 1 / Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
+		var coScaleDual = ( Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
 		cubeOcta.setScale( coScalePrimary, coScaleDual );
-		dodecaIcosa.setScale( 1 + cosTime / 8, 1 - cosTime / 8 );
+		dodecaIcosa.setScale( 1 + cosTime3 / 8, 1 - cosTime3 / 8 );
 
 	}
 
@@ -222,32 +213,6 @@ function init() {
 	}
 
 
-	function onWindowResize() {
-
-		var height = window.innerHeight;// - text.clientHeight;
-		var width = window.innerWidth;// - text.clientHeight;
-
-		if ( width > height ) {
-
-			tetraTetra.setPosition( - 19, 0, 0 ); // - width / fov, 0, 0);
-			dodecaIcosa.setPosition( 19, 0, 0 ); // width / fov, 0, 0);
-			camera.fov = Math.max( fov, 48 * height / width );
-
-		} else {
-
-			tetraTetra.setPosition( 0, - 19, 0 ); // - width / fov, 0, 0);
-			dodecaIcosa.setPosition( 0, 19, 0 ); // width / fov, 0, 0);
-			camera.fov = Math.max( fov * height / width, 48 );
-
-		}
-
-		camera.aspect = width / height;
-		camera.updateProjectionMatrix();
-
-		renderer.setSize( width, height );
-
-	}
-
 	document.addEventListener( 'visibilitychange', function () {
 
 		if ( ! document.hidden && ! animating ) {
@@ -270,13 +235,13 @@ if ( Detector.webgl ) {
 	window.onload = function () {
 
 		var warning = Detector.getWebGLErrorMessage();
-		document.getElementById( "webgl" ).appendChild( warning );
+		document.getElementById( 'webgl' ).appendChild( warning );
 
 	};
 
 }
 
-document.addEventListener( "contextmenu", function ( e ) {
+document.addEventListener( 'contextmenu', function ( e ) {
 
 	e.preventDefault();
 

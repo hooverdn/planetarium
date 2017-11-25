@@ -23,30 +23,13 @@
 
 
 /**
- *	From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
- *
- *  <p>Using obj.getWorldPosition() does not work.
+ *	This is here to match setWorldCoordinates.
  */
 function getWorldCoordinates( obj, vector ) {
 
-	vector = vector || new THREE.Vector3();
-
-	obj.updateMatrixWorld();
-	vector.setFromMatrixPosition( obj.matrixWorld );
-
-	return vector;
+	return obj.getWorldPosition( vector );
 
 }
-
-// function getWorldCoordinates( obj, world ) {
-
-// 	world = world || new THREE.Vector3();
-// 	obj.parent.updateMatrixWorld();
-
-// 	return obj.getWorldPosition( world );
-
-// }
-
 
 function setWorldCoordinates( obj, world ) {
 
@@ -62,9 +45,7 @@ function worldCoordinatesToLocal( obj, world, local ) {
 	local.copy( world );
 
 	obj.parent.updateMatrixWorld();
-	local.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
-
-	// obj.worldToLocal( local ) does not seem to work properly
+	obj.parent.worldToLocal( local );
 
 }
 
@@ -134,8 +115,12 @@ function screenCoordinatesToProjected( coords, renderer, vector ) {
 	var heightHalf = 0.5 * renderer.context.canvas.height;
 
 	var vector = vector || new THREE.Vector2();
-	vector.set( ( coords.x - widthHalf ) / widthHalf,
-				- ( coords.y - heightHalf ) / heightHalf );
+	vector.set(
+
+		( coords.x - widthHalf ) / widthHalf,
+		- ( coords.y - heightHalf ) / heightHalf
+
+	);
 
 	return vector;
 
@@ -145,7 +130,7 @@ function screenCoordinatesToProjected( coords, renderer, vector ) {
 function computeCameraFrustum( camera, frustum ) {
 
 	frustum = frustum || new THREE.Frustum();
-	
+
 	camera.updateMatrix(); // make sure camera's local matrix is updated
 	camera.updateMatrixWorld(); // make sure camera's world matrix is updated
 	camera.matrixWorldInverse.getInverse( camera.matrixWorld );

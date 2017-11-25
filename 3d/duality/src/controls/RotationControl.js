@@ -57,7 +57,7 @@ class RotationControl extends THREE.EventDispatcher {
 			// convert start and end to object-local
 			worldCoordinatesToLocal( object, start, startLocal );
 			worldCoordinatesToLocal( object, end, endLocal );
-			
+
 			v1.subVectors( startLocal, pos );
 			v1.normalize();
 			v2.subVectors( endLocal, pos );

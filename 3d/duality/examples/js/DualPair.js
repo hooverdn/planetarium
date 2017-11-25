@@ -1,22 +1,24 @@
 
 
-function DualPair ( primaryGeom, dualGeom ) {
+function DualPair( primaryGeom, dualGeom ) {
 
 	const primaryMaterial = new THREE.MeshLambertMaterial( {
+
 		color: 0x156289,
 		emissive: 0x072534,
-		side: THREE.DoubleSide,
+		side: THREE.FrontSide,
 		shading: THREE.FlatShading,
-		transparent: true,
-		opacity: 0.5
+		transparent: false,
+
 	} );
 	const dualMaterial = new THREE.MeshLambertMaterial( {
+
 		color: 0xea9d76,
 		emissive: 0x52d444,
-		side: THREE.DoubleSide,
+		side: THREE.FrontSide,
 		shading: THREE.FlatShading,
-		transparent: true,
-		opacity: 0.6
+		transparent: false,
+
 	} );
 
 	const primaryMesh = new THREE.Mesh( primaryGeom, primaryMaterial );
@@ -45,7 +47,7 @@ function DualPair ( primaryGeom, dualGeom ) {
 
 	}
 
-};
+}
 
 DualPair.prototype.constructor = DualPair;
 

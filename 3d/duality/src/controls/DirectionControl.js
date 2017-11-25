@@ -38,7 +38,7 @@ class DirectionControl extends THREE.EventDispatcher {
 
 		var objectWorld = new THREE.Vector3();
 		var cameraWorld = new THREE.Vector3();
-		
+
 		function changeDirection( camera, object, start, end, scale ) {
 
 			scale = scale || 1;
@@ -171,8 +171,7 @@ class DirectionControl extends THREE.EventDispatcher {
 
 				if ( spot.object === scope.target ) {
 
-					tempV2.set( event.touches[ 1 ].pageX,
-								event.touches[ 1 ].pageY );
+					tempV2.set( event.touches[ 1 ].pageX, event.touches[ 1 ].pageY );
 					endPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
 
 					if ( changeDirection( scope.camera, scope.target,

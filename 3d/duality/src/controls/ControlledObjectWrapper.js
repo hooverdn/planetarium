@@ -26,7 +26,7 @@ class ControlledObjectWrapper {
 	 *  a related sphere will be controlled by any object controllers
 	 *  that we want to use on the given object.
 	 *
-	 *  @param {THREE.Object3D} object &ndash; the object to control.  
+	 *  @param {THREE.Object3D} object &ndash; the object to control.
 	 *
 	 *  @param {number} radius &ndash; the radius of the transparent
 	 *  sphere to create, through which <code>object</code> will be
@@ -49,7 +49,7 @@ class ControlledObjectWrapper {
 		this.sphere.position.copy( object.position );
 
 		var sphere = this.sphere;
-		
+
 		function copyPositionAndRotation() {
 
 			object.position.copy( sphere.position );

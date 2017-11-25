@@ -3,7 +3,6 @@ import {
 
 	getWorldCoordinates,
 	setWorldCoordinates,
-	screenCoordsToWorld,
 	computeCameraFrustum,
 
 } from './SWLUtils';
@@ -13,7 +12,7 @@ import {
  * @author doguleez / http://www.doguleez.com
  */
 class DistanceControl extends THREE.EventDispatcher {
-	
+
 	constructor( camera ) {
 
 		super();
@@ -62,9 +61,9 @@ class DistanceControl extends THREE.EventDispatcher {
 		var objectWorld = new THREE.Vector3();
 		var cameraWorld = new THREE.Vector3();
 		var stretchVector = new THREE.Vector3();
-		var diffVector =  new THREE.Vector3();
-		var newPoint =  new THREE.Vector3();
-		var newPosition =  new THREE.Vector3();
+		var diffVector = new THREE.Vector3();
+		var newPoint = new THREE.Vector3();
+		var newPosition = new THREE.Vector3();
 		function stretchDistance( object, point, factor ) {
 
 			// Convert to world coords; point is already in world coords.
@@ -79,7 +78,7 @@ class DistanceControl extends THREE.EventDispatcher {
 			// The position to which the raycaster point will be moved.
 			newPoint.subVectors( point, diffVector );
 			newPosition.addVectors( stretchVector, cameraWorld );
-			
+
 			var frustum = computeCameraFrustum( camera );
 			if ( frustum.containsPoint( newPoint ) && frustum.containsPoint( newPosition ) ) {
 

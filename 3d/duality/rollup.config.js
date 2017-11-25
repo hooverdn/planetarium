@@ -1,3 +1,5 @@
+import eslint from 'rollup-plugin-eslint';
+
 export default {
 	input: 'src/object-controls.js',
 	output: [
@@ -10,5 +12,12 @@ export default {
 			file: 'build/js/object-controls.module.js',
 			format: 'es',
 		},
+	],
+	plugins: [
+		eslint({
+			exclude: [
+				'src/styles/**',
+			]
+		}),
 	],
 };
