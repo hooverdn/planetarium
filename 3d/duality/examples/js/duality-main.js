@@ -27,7 +27,11 @@ function init() {
 	var height = window.innerHeight;// - text.clientHeight;
 	var width = window.innerWidth;
 
+	var cameraGroup = new THREE.Group();
+	cameraGroup.position.z = 70;
+	scene.add( cameraGroup );
 	var camera;
+
 	if ( width > height ) {
 
 		camera = new THREE.PerspectiveCamera(
@@ -47,13 +51,7 @@ function init() {
 		);
 
 	}
-	var cameraGroup = new THREE.Group();
-	cameraGroup.position.y = 70;
-	cameraGroup.position.z = - 70;
-	scene.add( cameraGroup );
 
-	camera.position.y = - 125;
-	camera.position.z = 130;
 	cameraGroup.add( camera );
 	camera.lookAt( origin );
 
@@ -93,7 +91,10 @@ function init() {
 
 	} else {
 
-		tetraTetra.setPosition( 0, - 19, 0 );
+		tetraGroup.rotation.x = Math.PI / 8;
+		tetraGroup.position.x = - 5;
+		tetraGroup.position.y = 5;
+		tetraTetra.setPosition( 5, - 24, 0 );
 
 	}
 
@@ -224,6 +225,18 @@ function init() {
 
 	}, false );
 
+	function onWindowResize() {
+		
+        camera.aspect = window.innerWidth / window.innerHeight;
+		camera.updateProjectionMatrix();
+
+		renderer.setSize( window.innerWidth, window.innerHeight );
+
+	}
+
+	window.addEventListener( 'resize', onWindowResize );
+
+
 }
 
 if ( Detector.webgl ) {
@@ -246,3 +259,4 @@ document.addEventListener( 'contextmenu', function ( e ) {
 	e.preventDefault();
 
 } );
+

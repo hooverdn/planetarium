@@ -148,7 +148,7 @@ class DirectionControl extends THREE.EventDispatcher {
 				var spot = targets[ 0 ];
 				scope.target = spot.object;
 
-				tempV2.set( event.touches[ 1 ].clientX, event.touches[ 1 ].clientY );
+				tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 
 				startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
 
@@ -171,11 +171,11 @@ class DirectionControl extends THREE.EventDispatcher {
 
 				if ( spot.object === scope.target ) {
 
-					tempV2.set( event.touches[ 1 ].pageX, event.touches[ 1 ].pageY );
+					tempV2.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
 					endPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
 
 					if ( changeDirection( scope.camera, scope.target,
-										  startPos, endPos, 2 ) ) {
+										  startPos, endPos, 4 ) ) {
 
 						startPos.copy( endPos );
 						scope.dispatchEvent( changeEvent );
@@ -187,7 +187,7 @@ class DirectionControl extends THREE.EventDispatcher {
 					// new target
 					scope.target = spot.object;
 
-					tempV2.set( event.touches[ 1 ].clientX, event.touches[ 1 ].clientY );
+					tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 					startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
 
 				}
