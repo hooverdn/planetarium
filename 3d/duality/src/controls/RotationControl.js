@@ -16,11 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-import {
-
-	worldCoordinatesToLocal,
-
-} from './SWLUtils';
+import SWLUtils from './SWLUtils';
 
 class RotationControl extends THREE.EventDispatcher {
 
@@ -55,8 +51,8 @@ class RotationControl extends THREE.EventDispatcher {
 			var pos = object.position;
 
 			// convert start and end to object-local
-			worldCoordinatesToLocal( object, start, startLocal );
-			worldCoordinatesToLocal( object, end, endLocal );
+			SWLUtils.worldCoordinatesToLocal( object, start, startLocal );
+			SWLUtils.worldCoordinatesToLocal( object, end, endLocal );
 
 			v1.subVectors( startLocal, pos );
 			v1.normalize();

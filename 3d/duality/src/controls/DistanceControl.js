@@ -1,11 +1,5 @@
 
-import {
-
-	getWorldCoordinates,
-	setWorldCoordinates,
-	computeCameraFrustum,
-
-} from './SWLUtils';
+import SWLUtils from './SWLUtils';
 
 
 /**
@@ -64,11 +58,13 @@ class DistanceControl extends THREE.EventDispatcher {
 		var diffVector = new THREE.Vector3();
 		var newPoint = new THREE.Vector3();
 		var newPosition = new THREE.Vector3();
+		var frustum = new THREE.Frustum();
+
 		function stretchDistance( object, point, factor ) {
 
 			// Convert to world coords; point is already in world coords.
-			getWorldCoordinates( object, objectWorld );
-			getWorldCoordinates( scope.camera, cameraWorld );
+			SWLUtils.getWorldCoordinates( object, objectWorld );
+			SWLUtils.getWorldCoordinates( scope.camera, cameraWorld );
 			stretchVector.subVectors( objectWorld, cameraWorld );
 			diffVector.copy( stretchVector );
 			stretchVector.multiplyScalar( factor );
@@ -79,15 +75,16 @@ class DistanceControl extends THREE.EventDispatcher {
 			newPoint.subVectors( point, diffVector );
 			newPosition.addVectors( stretchVector, cameraWorld );
 
-			var frustum = computeCameraFrustum( camera );
+			SWLUtils.computeCameraFrustum( camera, frustum );
 			if ( frustum.containsPoint( newPoint ) && frustum.containsPoint( newPosition ) ) {
 
-				setWorldCoordinates( object, newPosition );
+				SWLUtils.setWorldCoordinates( object, newPosition );
 				scope.dispatchEvent( changeEvent );
 
 			}
 
 		}
+
 
 		//
 		// event callbacks - update the camera state

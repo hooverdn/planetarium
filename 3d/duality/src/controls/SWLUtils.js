@@ -21,145 +21,285 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-
 /**
- *	This is here to match setWorldCoordinates.
+ *  Screen-World-Local Utilities
+ *
+ *  <p>Utilities to help convert between screen, projected, world and
+ *  local coordinates in Three.js.
  */
-function getWorldCoordinates( obj, vector ) {
+const SWLUtils = {
 
-	return obj.getWorldPosition( vector );
+	/**
+	 *  Get the position of <code>obj</code> in world coordinates.
+	 *
+	 *	This is here to parallel setWorldCoordinates&mdash;it just
+	 *	wraps <code>obj.getWorldPosition.
+	 *
+	 *  @param {THREE.Object3D} obj - get the position of this <code>THREE.Object32</code>.
+	 *  @param {THREE.Vector3} [world=new THREE.Vector3()] -
+	 *  <code>THREE.Vector3</code> in which to return the world
+	 *  coordinates.
+	 *
+	 *  @returns {THREE.Vector3} the position of <code>obj</code> in
+	 *  world coordinates.
+	 */
+	getWorldCoordinates: function ( obj, world ) {
 
-}
+		return obj.getWorldPosition( world );
 
-function setWorldCoordinates( obj, world ) {
+	},
 
-	obj.parent.updateMatrixWorld();
-	obj.position.copy( world );
-	obj.position.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
+	/**
+	 *  Get the position of <code>obj</code> using a vector in world coordinates.
+	 *
+	 *  @param {THREE.Object3D} obj - set the position of this <code>THREE.Object32</code>.
+	 *  @param {THREE.Vector3} world - the world coordinates to set.
+	 *
+	 */
+	setWorldCoordinates: function ( obj, world ) {
 
-}
+		obj.parent.updateMatrixWorld();
+		obj.position.copy( world );
+		obj.position.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
 
-function worldCoordinatesToLocal( obj, world, local ) {
+	},
 
-	local = local || new THREE.Vector3();
-	local.copy( world );
+	/**
+     *  Convert a vector in world coordinates to local coordinates for
+     *  the given object's parent.
+	 *
+	 *  @param {THREE.Object3D} obj - convert to local coordinates for this object's parent.
+	 *  @param {THREE.Vector3} world - coordinates to convert.
+	 *  @param {THREE.Vector3} [local=new THREE.Vector3()] - vector into which to return
+	 *  the conversion of <code>world</code> to <code>obj</code>-local
+	 *  coordinates.
+	 *
+	 *  @returns {THREE.Vector3} a vector containing the
+	 *  <code>obj</code>-local conversion of <code>world</code>.
+     */
+	worldCoordinatesToLocal: function ( obj, world, local ) {
 
-	obj.parent.updateMatrixWorld();
-	obj.parent.worldToLocal( local );
+		local = local || new THREE.Vector3();
+		local.copy( world );
 
-}
+		obj.parent.updateMatrixWorld();
+		obj.parent.worldToLocal( local );
 
-function getProjectedCoordinates( obj, camera, vector ) {
+		return local;
 
-	vector = getWorldCoordinates( obj, vector );
-	vector.project( camera );
+	},
 
-	return vector;
+	/**
+	 *  Return the position of <code>obj</code> projected onto <code>camera</code>'s
+	 *  near plane.
+	 *
+	 *  @param {THREE.Vector3} [vector=new THREE.Vector3()] - vector
+	 *  into which to store the projection.
+	 *
+	 *  @returns {THREE.Vector3}
+	 */
+	getProjectedCoordinates: function ( obj, camera, vector ) {
 
-}
+		vector = vector || new THREE.Vector3();
+		vector = this.getWorldCoordinates( obj, vector );
+		vector.project( camera );
 
-function toScreenPosition( obj, camera, renderer ) {
+		return vector;
 
-	var vector = getProjectedCoordinates( obj, camera );
-	return projectedCoordinatesToScreen( vector, renderer );
+	},
 
-}
+	/**
+	 *  Convert a point on the camera's near plane to the point on the
+	 *  screen, in <code>renderer.domElement</code> to which the
+	 *  renderer will map it.
+	 *
+	 *  @param {THREE.Vector3()} vector - point on the camera's near plane.
+	 *  @param {THREE.WebGLRenderer} renderer
+	 *  @param {THREE.Vector2()} [screen=new THREE.Vector2()] - vector
+	 *  in which the screen coordinates will be returned.  Its
+	 *  coordinates will be set to <code>undefined</code> if
+	 *  <code>vector</code> does not render to a point in
+	 *  <code>renderer.domElement</code>.
+	 *
+	 *  @returns {THREE.Vector2()} the screen coordinates to which
+	 *  <code>vector</code> will be rendered, or <code>null</code> if
+	 *  <code>vector</code> does not render to a point in
+	 *  <code>render.domElement</code>.
+	 *
+	 */
+	projectedCoordinatesToScreen: function ( vector, renderer, screen ) {
 
-function worldCoordsToScreen( vector, camera, renderer ) {
+		var widthHalf = 0.5 * renderer.context.canvas.width;
+		var heightHalf = 0.5 * renderer.context.canvas.height;
 
-	//camera.updateMatrix();
-	//camera.updateMatrixWorld();
-	//camera.matrixWorldInverse.getInverse( camera.matrixWorld );
+		screen = screen || new THREE.Vector2();
 
-	vector.project( camera );
+		screen.x = ( vector.x * widthHalf ) + widthHalf;
+		screen.y = 	- ( vector.y * heightHalf ) + heightHalf;
 
-	return projectedCoordinatesToScreen( vector, renderer );
+		if ( screen.x >= 0 && screen.y >= 0 &&
+			 screen.x < 2 * widthHalf && screen.y < 2 * heightHalf ) {
 
-}
+			return screen;
 
-function projectedCoordinatesToScreen( vector, renderer ) {
+		} else {
 
-	var widthHalf = 0.5 * renderer.context.canvas.width;
-	var heightHalf = 0.5 * renderer.context.canvas.height;
+			screen.set( undefined, undefined );
+			return null;
 
-	var vector2 = new THREE.Vector2( ( vector.x * widthHalf ) + widthHalf,
-									 - ( vector.y * heightHalf ) + heightHalf );
+		}
 
-	if ( vector2.x >= 0 && vector2.y >= 0 &&
-		 vector2.x < 2 * widthHalf && vector2.y < 2 * heightHalf ) {
-
-		return vector2;
-
-	} else {
-
-		return null;
-
-	}
-
-}
-
-function screenCoordsToWorld( coords, camera, renderer ) {
-
-	var vector = screenCoordinatesToProjected( coords, renderer, new THREE.Vector3() );
-
-	vector.z = - 1;
-	vector.unproject( camera );
-
-	return vector;
-
-}
-
-function screenCoordinatesToProjected( coords, renderer, vector ) {
-
-	var widthHalf = 0.5 * renderer.context.canvas.width;
-	var heightHalf = 0.5 * renderer.context.canvas.height;
-
-	var vector = vector || new THREE.Vector2();
-	vector.set(
-
-		( coords.x - widthHalf ) / widthHalf,
-		- ( coords.y - heightHalf ) / heightHalf
-
-	);
-
-	return vector;
-
-}
+	},
 
 
-function computeCameraFrustum( camera, frustum ) {
+	/**
+	 *  Find the position on screen to which an object will be
+	 *  rendered.
+	 *
+	 *  @param {THREE.Object3D} obj
+	 *  @param {THREE.PerspectiveCamera} camera
+	 *  @param {THREE.WebGLRenderer} renderer
+	 *  @param {THREE.Vector2} [screen=new THREE.Vector2] point on
+	 *  screen to which <code>obj.position</code> will be rendered.
+	 *  Its coordinates will be set to undefined if
+	 *  <code>obj.position</code> will not be rendered on screen.
+	 *
+	 *  @returns {THREE.Vector2()} the point on screen to which
+	 *  <code>obj.position</code> will be rendered, or
+	 *  <code>null</code> if it will not be rendered on screen.
+	 */
+	toScreenPosition: function ( obj, camera, renderer, screen ) {
 
-	frustum = frustum || new THREE.Frustum();
+		this.getProjectedCoordinates( obj, camera, projected );
+		return this.projectedCoordinatesToScreen( projected, renderer, screen );
 
-	camera.updateMatrix(); // make sure camera's local matrix is updated
-	camera.updateMatrixWorld(); // make sure camera's world matrix is updated
-	camera.matrixWorldInverse.getInverse( camera.matrixWorld );
+	},
 
-	frustum.setFromMatrix(
+	/**
+	 *  Map a vector representing the world coordinates of a point to
+	 *  the point on the screen to which it will be rendered.
+	 *
+	 *  @param {THREE.Vector3} point - a vector representing the
+	 *  world coordinates of a point in three dimensional space.
+	 *  @param {THREE.PerspectiveCamera} camera
+	 *  @param {THREE.WebGLRenderer} renderer
+	 *  @param {THREE.Vector2} [screen=new THREE.Vector2()] - a vector
+	 *  into which to store the screen coordinates to which
+	 *  <code>point</code> will be rendered.  Its coordinates will be
+	 *  set to <code>undefined</code> if the point does not render on screen.
+	 *
+	 *  @returns {THREE.Vector2} a vector containing the screen
+	 *  coordinates to which <code>point</code> will be rendered, or
+	 *  <code>null</code> if the point will not be rendered on screen.
+	 */
+	worldCoordsToScreen: function ( point, camera, renderer, screen ) {
 
-		new THREE.Matrix4().multiplyMatrices(
+		point.project( camera );
 
-			camera.projectionMatrix,
-			camera.matrixWorldInverse
+		return this.projectedCoordinatesToScreen( point, renderer, screen );
 
-		)
+	},
 
-	);
 
-	return frustum;
+	/**
+	 *  Convert a pair of screen coordinates to a point containing the
+	 *  projected coordinates on the near camera plane that would render to it (0
+	 *  for the z-coordinate).
+	 *
+	 *  @param {THREE.Vector2} screen
+	 *  @param {THREE.WebGLRenderer} renderer
+	 *  @param {THREE.Vector3} [projected=new THREE.Vector3()] -
+	 *  vector in which to store the projected coordinates.
+	 *
+	 *  @returns {THREE.Vector3} a vector containing the projected
+	 *  coordinates.
+	 */
+	screenCoordinatesToProjected: function ( screen, renderer, projected ) {
 
-}
+		var widthHalf = 0.5 * renderer.context.canvas.width;
+		var heightHalf = 0.5 * renderer.context.canvas.height;
 
-export {
+		var projected = projected || new THREE.Vector3();
+		projected.set(
 
-	getWorldCoordinates,
-	setWorldCoordinates,
-	worldCoordinatesToLocal,
-	getProjectedCoordinates,
-	toScreenPosition,
-	worldCoordsToScreen,
-	projectedCoordinatesToScreen,
-	screenCoordsToWorld,
-	computeCameraFrustum,
+			( screen.x - widthHalf ) / widthHalf,
+			- ( screen.y - heightHalf ) / heightHalf,
+			0
+
+		);
+
+		return projected;
+
+	},
+
+
+	/**
+	 *  Convert a point rendered to screen back to a point in world
+	 *  coordinates on either the near or far plane of the camera.
+	 *
+	 *  @param {object} coords - relative coordinates of a point in
+	 *  <code>renderer.domElement</code>.
+	 *  @param {THREE.WebGLRenderer} renderer
+	 *  @param {THREE.PerspectiveCamera} camera
+	 *  @param {number} [plane=-1] - which plane to project
+	 *  onto&mdash;the far plane if 1, otherwise the near plane.
+	 *  @param {THREE.Vector3} [vector = new THREE.Vector3()] - vector
+	 *  in which to return the computed coordinates.
+	 *
+	 *  @returns the position in world coordinates corresponding to
+	 *  the input screen coordinates.
+	 *
+	 */
+	screenCoordsToWorld: function ( coords, renderer, camera, vector, plane ) {
+
+		vector = vector || new THREE.Vector3();
+		this.screenCoordinatesToProjected( coords, renderer, vector );
+
+		vector.z = plane === 1 ? 1 : - 1;
+		vector.unproject( camera );
+
+		return vector;
+
+	},
+
+
+	/**
+	 *  Return the frustum of a perspective camera.
+	 *
+	 *  @param {THREE.PerspectiveCamera} camera
+	 *  @param {THREE.Frustum} [frustum=new Three.Frustum()] - the frustum
+	 *  that will be returned.
+	 *
+	 *  @returns {THREE.Frustum}
+	 */
+	computeCameraFrustum: function ( camera, frustum ) {
+
+		frustum = frustum || new THREE.Frustum();
+
+		camera.updateMatrix(); // make sure camera's local matrix is updated
+		camera.updateMatrixWorld(); // make sure camera's world matrix is updated
+		camera.matrixWorldInverse.getInverse( camera.matrixWorld );
+
+		frustum.setFromMatrix(
+
+			new THREE.Matrix4().multiplyMatrices(
+
+				camera.projectionMatrix,
+				camera.matrixWorldInverse
+
+			)
+
+		);
+
+		return frustum;
+
+	},
 
 };
+
+// Temporary variable in which to compute projected coordinates in
+// toScreenPosition.
+let projected = new THREE.Vector3();
+
+
+export default SWLUtils;

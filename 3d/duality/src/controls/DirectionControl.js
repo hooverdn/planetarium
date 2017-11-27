@@ -2,7 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import { getWorldCoordinates, setWorldCoordinates, screenCoordsToWorld, } from './SWLUtils';
+import SWLUtils from './SWLUtils';
 
 class DirectionControl extends THREE.EventDispatcher {
 
@@ -43,8 +43,8 @@ class DirectionControl extends THREE.EventDispatcher {
 
 			scale = scale || 1;
 
-			getWorldCoordinates( object, objectWorld );
-			getWorldCoordinates( camera, cameraWorld );
+			SWLUtils.getWorldCoordinates( object, objectWorld );
+			SWLUtils.getWorldCoordinates( camera, cameraWorld );
 
 			v0.subVectors( objectWorld, cameraWorld );
 			v1.subVectors( start, cameraWorld );
@@ -59,7 +59,7 @@ class DirectionControl extends THREE.EventDispatcher {
 
 			objectWorld.setFromSpherical( s0 );
 			objectWorld.add( cameraWorld );
-			setWorldCoordinates( object, objectWorld );
+			SWLUtils.setWorldCoordinates( object, objectWorld );
 
 			return true;
 
@@ -83,7 +83,7 @@ class DirectionControl extends THREE.EventDispatcher {
 				var spot = targets[ 0 ];
 				scope.target = spot.object;
 				tempV2.set( event.clientX, event.clientY );
-				startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+				SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
 
 			}
 
@@ -104,7 +104,7 @@ class DirectionControl extends THREE.EventDispatcher {
 				if ( spot.object === scope.target ) {
 
 					tempV2.set( event.clientX, event.clientY );
-					endPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, endPos );
 
 					if ( changeDirection( scope.camera, scope.target, startPos, endPos ) ) {
 
@@ -118,7 +118,7 @@ class DirectionControl extends THREE.EventDispatcher {
 					// new target
 					scope.target = spot.object;
 					tempV2.set( event.clientX, event.clientY );
-					startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
 
 				}
 
@@ -150,7 +150,7 @@ class DirectionControl extends THREE.EventDispatcher {
 
 				tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 
-				startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+				SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
 
 			}
 
@@ -172,7 +172,7 @@ class DirectionControl extends THREE.EventDispatcher {
 				if ( spot.object === scope.target ) {
 
 					tempV2.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
-					endPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, endPos );
 
 					if ( changeDirection( scope.camera, scope.target,
 										  startPos, endPos, 4 ) ) {
@@ -188,7 +188,7 @@ class DirectionControl extends THREE.EventDispatcher {
 					scope.target = spot.object;
 
 					tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
-					startPos.copy( screenCoordsToWorld( tempV2, scope.camera, scope.renderer ) );
+					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
 
 				}
 
