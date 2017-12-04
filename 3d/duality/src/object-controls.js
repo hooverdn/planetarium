@@ -1,13 +1,13 @@
-import MultiObjectControl from './controls/MultiObjectControl';
+import ObjectControlManager from './controls/ObjectControlManager';
 import DirectionControl from './controls/DirectionControl';
 import DistanceControl from './controls/DistanceControl';
 import RotationControl from './controls/RotationControl';
-import { MOUSE_BUTTONS } from './controls/MultiObjectControl';
+import { MOUSE_BUTTONS } from './controls/ObjectControlManager';
 import ControlledObjectWrapper from './controls/ControlledObjectWrapper';
 
 export {
 
-	MultiObjectControl,
+	ObjectControlManager,
 	DirectionControl,
 	DistanceControl,
 	RotationControl,

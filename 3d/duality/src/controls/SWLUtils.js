@@ -43,7 +43,7 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} the position of <code>obj</code> in
 	 *  world coordinates.
 	 */
-	getWorldCoordinates: function ( obj, world ) {
+	getWorldCoordinates: function ( obj, world = new THREE.Vector3() ) {
 
 		return obj.getWorldPosition( world );
 
@@ -77,9 +77,8 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} a vector containing the
 	 *  <code>obj</code>-local conversion of <code>world</code>.
      */
-	worldCoordinatesToLocal: function ( obj, world, local ) {
+	worldCoordinatesToLocal: function ( obj, world, local = new THREE.Vector3() ) {
 
-		local = local || new THREE.Vector3();
 		local.copy( world );
 
 		obj.parent.updateMatrixWorld();
@@ -98,9 +97,8 @@ const SWLUtils = {
 	 *
 	 *  @returns {THREE.Vector3}
 	 */
-	getProjectedCoordinates: function ( obj, camera, vector ) {
+	getProjectedCoordinates: function ( obj, camera, vector = new THREE.Vector3() ) {
 
-		vector = vector || new THREE.Vector3();
 		vector = this.getWorldCoordinates( obj, vector );
 		vector.project( camera );
 
@@ -127,12 +125,10 @@ const SWLUtils = {
 	 *  <code>render.domElement</code>.
 	 *
 	 */
-	projectedCoordinatesToScreen: function ( vector, renderer, screen ) {
+	projectedCoordinatesToScreen: function ( vector, renderer, screen = new THREE.Vector2() ) {
 
 		var widthHalf = 0.5 * renderer.context.canvas.width;
 		var heightHalf = 0.5 * renderer.context.canvas.height;
-
-		screen = screen || new THREE.Vector2();
 
 		screen.x = ( vector.x * widthHalf ) + widthHalf;
 		screen.y = 	- ( vector.y * heightHalf ) + heightHalf;
@@ -168,7 +164,7 @@ const SWLUtils = {
 	 *  <code>obj.position</code> will be rendered, or
 	 *  <code>null</code> if it will not be rendered on screen.
 	 */
-	toScreenPosition: function ( obj, camera, renderer, screen ) {
+	toScreenPosition: function ( obj, camera, renderer, screen = new THREE.Vector2() ) {
 
 		this.getProjectedCoordinates( obj, camera, projected );
 		return this.projectedCoordinatesToScreen( projected, renderer, screen );
@@ -192,7 +188,7 @@ const SWLUtils = {
 	 *  coordinates to which <code>point</code> will be rendered, or
 	 *  <code>null</code> if the point will not be rendered on screen.
 	 */
-	worldCoordsToScreen: function ( point, camera, renderer, screen ) {
+	worldCoordsToScreen: function ( point, camera, renderer, screen = new THREE.Vector2() ) {
 
 		point.project( camera );
 
@@ -214,12 +210,11 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} a vector containing the projected
 	 *  coordinates.
 	 */
-	screenCoordinatesToProjected: function ( screen, renderer, projected ) {
+	screenCoordinatesToProjected: function ( screen, renderer, projected = new THREE.Vector3() ) {
 
 		var widthHalf = 0.5 * renderer.context.canvas.width;
 		var heightHalf = 0.5 * renderer.context.canvas.height;
 
-		var projected = projected || new THREE.Vector3();
 		projected.set(
 
 			( screen.x - widthHalf ) / widthHalf,
@@ -250,12 +245,19 @@ const SWLUtils = {
 	 *  the input screen coordinates.
 	 *
 	 */
-	screenCoordsToWorld: function ( coords, renderer, camera, vector, plane ) {
+	screenCoordsToWorld: function (
 
-		vector = vector || new THREE.Vector3();
+		coords,
+		renderer,
+		camera,
+		vector = new THREE.Vector3(),
+		plane = - 1
+
+	) {
+
 		this.screenCoordinatesToProjected( coords, renderer, vector );
 
-		vector.z = plane === 1 ? 1 : - 1;
+		vector.z = plane;
 		vector.unproject( camera );
 
 		return vector;
@@ -272,9 +274,7 @@ const SWLUtils = {
 	 *
 	 *  @returns {THREE.Frustum}
 	 */
-	computeCameraFrustum: function ( camera, frustum ) {
-
-		frustum = frustum || new THREE.Frustum();
+	computeCameraFrustum: function ( camera, frustum = new THREE.Frustum() ) {
 
 		camera.updateMatrix(); // make sure camera's local matrix is updated
 		camera.updateMatrixWorld(); // make sure camera's world matrix is updated

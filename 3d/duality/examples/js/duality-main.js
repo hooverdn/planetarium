@@ -3,7 +3,7 @@
 //import { webgl, getWebGLErrorMessage } from './three.js/Detector.js';
 import {
 
-	MultiObjectControl,
+	ObjectControlManager,
 	DirectionControl,
 	DistanceControl,
 	RotationControl,
@@ -137,7 +137,7 @@ function init() {
 		  new ControlledObjectWrapper( cubeOcta.group, 8 ).sphere,
 		  new ControlledObjectWrapper( dodecaIcosa.group, 8 ).sphere ];
 
-	var objectControl = new MultiObjectControl(
+	var objectControl = new ObjectControlManager(
 		camera,
 		renderer.domElement,
 		controlledObjects

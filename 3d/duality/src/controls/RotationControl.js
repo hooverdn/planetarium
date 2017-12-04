@@ -31,174 +31,172 @@ class RotationControl extends THREE.EventDispatcher {
 		// internals
 		//
 
-		var scope = this;
+		this._rotateStart = new THREE.Vector3();
+		this._rotateEnd = new THREE.Vector3();
 
-		var changeEvent = { type: 'change' };
-		var startEvent = { type: 'start' };
-		var endEvent = { type: 'end' };
+		// these are essentially temporary variables so we don't
+		// always have to create and destroy them
+		this._startLocal = new THREE.Vector3();
+		this._endLocal = new THREE.Vector3();
+		this._v1 = new THREE.Vector3();
+		this._v2 = new THREE.Vector3();
+		this._q = new THREE.Quaternion();
 
-		var rotateStart = new THREE.Vector3();
-		var rotateEnd = new THREE.Vector3();
+	}
 
-		var startLocal = new THREE.Vector3();
-		var endLocal = new THREE.Vector3();
-		var v1 = new THREE.Vector3();
-		var v2 = new THREE.Vector3();
-		var q = new THREE.Quaternion();
+	// internal
 
-		function rotate( object, start, end ) {
+	_rotate( object, start, end ) {
 
-			var pos = object.position;
+		let pos = object.position;
 
-			// convert start and end to object-local
-			SWLUtils.worldCoordinatesToLocal( object, start, startLocal );
-			SWLUtils.worldCoordinatesToLocal( object, end, endLocal );
+		// convert start and end to object-local
+		SWLUtils.worldCoordinatesToLocal( object, start, this._startLocal );
+		SWLUtils.worldCoordinatesToLocal( object, end, this._endLocal );
 
-			v1.subVectors( startLocal, pos );
-			v1.normalize();
-			v2.subVectors( endLocal, pos );
-			v2.normalize();
+		this._v1.subVectors( this._startLocal, pos );
+		this._v1.normalize();
+		this._v2.subVectors( this._endLocal, pos );
+		this._v2.normalize();
 
-			q.setFromUnitVectors( v1, v2 );
-			var sinHalfAngle = Math.sqrt( 1 - q.w * q.w );
-			if ( sinHalfAngle > 1 / ( 2 << 62 ) ) {
+		this._q.setFromUnitVectors( this._v1, this._v2 );
+		var sinHalfAngle = Math.sqrt( 1 - this._q.w * this._q.w );
+		if ( sinHalfAngle > 1 / ( 2 << 62 ) ) {
 
-				object.quaternion.premultiply( q );
-				return true;
-
-			}
-
-			return false;
+			object.quaternion.premultiply( this._q );
+			return true;
 
 		}
 
+		return false;
 
-		//
-		// event callbacks - update the camera state
-		//
+	}
 
-		this.mousedownHandler = function ( event, targets ) {
+
+	mousedownHandler( event, targets ) {
+
+		if ( ! this.enabled ) return false;
+
+		var spot = targets[ 0 ];
+		this._target = spot.object;
+
+		if ( this._target != null ) {
+
+			this._rotateStart.copy( spot.point );
+
+		}
+
+		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+		return false;
+
+	}
+
+
+	mousemoveHandler( event, targets ) {
+
+		if ( targets.length === 0 ) {
+
+			this._target = null;
+
+		} else {
 
 			var spot = targets[ 0 ];
-			scope.target = spot.object;
+			if ( spot.object === this._target ) {
 
-			if ( scope.target != null ) {
+				this._rotateEnd.copy( spot.point );
 
-				rotateStart.copy( spot.point );
+				if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
 
-			}
-
-			return false;
-
-		};
-
-
-		this.mousemoveHandler = function ( event, targets ) {
-
-			if ( targets.length === 0 ) {
-
-				scope.target = null;
-
-			} else {
-
-				var spot = targets[ 0 ];
-				if ( spot.object === scope.target ) {
-
-					rotateEnd.copy( spot.point );
-
-					if ( rotate( scope.target, rotateStart, rotateEnd ) ) {
-
-						rotateStart.copy( rotateEnd );
-						//scope.update();
-						scope.dispatchEvent( changeEvent );
-
-					}
-
-				} else {
-
-					scope.target = spot.object;
-					rotateStart.copy( spot.point );
+					this._rotateStart.copy( this._rotateEnd );
+					this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
 
 				}
 
-			}
-
-			return false;
-
-		};
-
-		this.mouseupHandler = function ( event ) {
-
-			scope.target = null;
-			return false;
-
-		};
-
-
-		this.touchstartHandler = function ( event, targets ) {
-
-			if ( targets.length > 0 && scope.target != null ) {
-
-				rotateStart.copy( targets[ 0 ].point );
-
-			}
-
-			return false;
-
-		};
-
-
-		this.touchmoveHandler = function ( event, targets ) {
-
-			if ( targets.length === 0 ) {
-
-				scope.target = null;
-
 			} else {
 
-				var spot = targets[ 0 ];
+				this._target = spot.object;
+				this._rotateStart.copy( spot.point );
 
-				if ( spot.object === scope.target ) {
+			}
 
-					rotateEnd.copy( spot.point );
+		}
 
-					// rotating across whole screen goes 360 degrees around
-					if ( rotate( scope.target, rotateStart, rotateEnd ) ) {
+		return false;
 
-						rotateStart.copy( rotateEnd );
-						//scope.update();
-						scope.dispatchEvent( changeEvent );
+	}
 
-					}
+	/**
+	 *  Same as <code>mousedownHandler</code>.
+	 */
+	mouseupHandler( event ) {
 
-				} else {
+		return this.mousedownHandler( event );
 
-					// new target
-					scope.target = spot.object;
-					rotateStart.copy( spot.point );
+	}
+
+
+	touchstartHandler( event, targets ) {
+
+		if ( targets.length > 0 ) {
+
+			this._target = targets[ 0 ].object;
+			this._rotateStart.copy( targets[ 0 ].point );
+
+		}
+
+		return false;
+
+	}
+
+
+	touchmoveHandler( event, targets ) {
+
+		if ( targets.length === 0 ) {
+
+			this._target = null;
+
+		} else {
+
+			var spot = targets[ 0 ];
+
+			if ( spot.object === this._target ) {
+
+				this._rotateEnd.copy( spot.point );
+
+				// rotating across whole screen goes 360 degrees around
+				if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
+
+					this._rotateStart.copy( this._rotateEnd );
+					this.notify( 'change ', this._targets[ 0 ] );
 
 				}
 
+			} else {
+
+				// new target
+				this._target = spot.object;
+				this._rotateStart.copy( spot.point );
+
 			}
 
-			return false;
+		}
 
-		};
+		return false;
+
+	}
 
 
-		this.touchendHandler = function ( event ) {
+	touchendHandler( event ) {
 
-			scope.target = null;
+		return this.touchstartHandler( event );
 
-			return false;
+	}
 
-		};
+	reset() {
 
-		this.reset = function () {
-
-			scope.target = null;
-
-		};
+		this._target = null;
+		this._rotateStart.set( 0, 0, 0 );
+		this._rotateEnd.set( 0, 0, 0 );
 
 	}
 
