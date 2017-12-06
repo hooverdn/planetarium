@@ -18,6 +18,11 @@
 
 import SWLUtils from './SWLUtils';
 
+/**
+ *  Control to rotate an object by dragging mouse or touch over it.
+ *  The goal is to rotate the object so that the same point on the
+ *  object stays under the mouse or touch.
+ */
 class RotationControl extends THREE.EventDispatcher {
 
 	constructor() {
@@ -31,11 +36,12 @@ class RotationControl extends THREE.EventDispatcher {
 		// internals
 		//
 
+		this._target = null;
 		this._rotateStart = new THREE.Vector3();
-		this._rotateEnd = new THREE.Vector3();
 
 		// these are essentially temporary variables so we don't
 		// always have to create and destroy them
+		this._rotateEnd = new THREE.Vector3();
 		this._startLocal = new THREE.Vector3();
 		this._endLocal = new THREE.Vector3();
 		this._v1 = new THREE.Vector3();
@@ -46,6 +52,28 @@ class RotationControl extends THREE.EventDispatcher {
 
 	// internal
 
+	/**
+	 *  Rotate the object by the angle between <code>start</code> and
+	 *  <code>end</code> positions, in polar coordinates.  The object
+	 *  will be rotated so that the unit vector from
+	 *  <code>object.position</code> toward <code>start</code> is
+	 *  moved to the unit vector from <code>object.position</code>
+	 *  toward <code>end</code>.
+	 *
+	 *  <p>Unless the rotation is too small, in which case it will be
+	 *  skipped and this method will return false.  In that case, the
+	 *  calling code is expected to save the <code>start</code> point
+	 *  and try again later if the desired <code>end</code> point
+	 *  changes.
+	 *
+	 *  @param object {THREE.Object3D} - the object to rotate.
+	 *  @param start {THREE.Vector3} - starting point of the rotation.
+	 *  @param end {THREE.Vector3} - ending point of the rotation.
+	 *
+	 *  @returns {boolean} <code>true</code> if the object is actually
+	 *  rotated, <code>false</code> if the implied rotation is too
+	 *  small to be worth making.
+	 */
 	_rotate( object, start, end ) {
 
 		let pos = object.position;
@@ -73,51 +101,92 @@ class RotationControl extends THREE.EventDispatcher {
 	}
 
 
+	/**
+	 *  Set the first object (object nearest the camera) in an array
+	 *  of raycaster intersections as the object to be rotated and use
+	 *  the point at which the ray intersects it as the starting point
+	 *  of a potential rotation.  Dispatch an event <code>{ type:
+	 *  'start', objects: [ object ] }</code> indicating that this
+	 *  object is now the targeted object of this control.
+	 *
+	 *  <p>Does nothing if the control is not enabled.
+	 *
+	 *  @param event {MouseEvent} - the event being handled.  Not used.
+	 *  @param targets {Object[]} - a nonempty array of raycaster intersections.
+	 *
+	 *  @returns <code>false</code>.
+	 */
 	mousedownHandler( event, targets ) {
 
 		if ( ! this.enabled ) return false;
 
 		var spot = targets[ 0 ];
 		this._target = spot.object;
-
-		if ( this._target != null ) {
-
-			this._rotateStart.copy( spot.point );
-
-		}
+		this._rotateStart.copy( spot.point );
 
 		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
 		return false;
 
 	}
 
+	/**
+	 *  What the control does is determined by the object and point in
+	 *  first member of <code>targets</code>, which is a list of
+	 *  raycaster intersections.
+	 *
+	 *  <ol>
 
+	 *    <li> If the object is the same as the currently controlled
+	 *      object, then we attempt to rotate the object from the
+	 *      saved starting point to the current point.  If the
+	 *      rotation is done, an event of type "change" for this
+	 *      object is dispatched and the current point becomes the
+	 *      starting point for the next rotation.  If the rotation is
+	 *      not done, we leave the starting point unchanged and send
+	 *      no events.
+	 *
+	 *    <li> If the object is different from the one currently
+	 *      controlled, then the new object becomes the controlled
+	 *      object and the new point the starting point for a future
+	 *      rotation.an "end" event is sent for the old object and a
+	 *      "start" event for the new one.
+	 *
+	 *  </ol>
+	 *
+	 *  @param event {MouseEvent} - the event being handled.  Not used.
+	 *  @param targets {Object[]} - an array of raycaster
+	 *  intersections.  The 3-D object in the first (nearest)
+	 *  intersection is taken as the object to be controlled and the
+	 *  position in that intersection as the point to use as the end
+	 *  point of the current rotation or the start point of the next
+	 *  one.
+	 *
+	 *  @returns <code>false</code>.
+	 */
 	mousemoveHandler( event, targets ) {
 
-		if ( targets.length === 0 ) {
+		var spot = targets[ 0 ];
+		if ( spot.object === this._target ) {
 
-			this._target = null;
+			this._rotateEnd.copy( spot.point );
+
+			if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
+
+				this._rotateStart.copy( this._rotateEnd );
+				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
+
+			}
 
 		} else {
 
-			var spot = targets[ 0 ];
-			if ( spot.object === this._target ) {
+			if ( this._target ) {
 
-				this._rotateEnd.copy( spot.point );
-
-				if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
-
-					this._rotateStart.copy( this._rotateEnd );
-					this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
-
-				}
-
-			} else {
-
-				this._target = spot.object;
-				this._rotateStart.copy( spot.point );
+				this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
 
 			}
+			this._target = spot.object;
+			this._rotateStart.copy( spot.point );
+			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
 
 		}
 
@@ -126,77 +195,70 @@ class RotationControl extends THREE.EventDispatcher {
 	}
 
 	/**
+	 *  Same as <code>mousedownHandler</code>.  This control is in a
+	 *  control set that has newly become active so we initialize the
+ 	 *  controlled object and starting point.
+	 *
+	 *  @returns <code>false</code>.
+	 */
+	mouseupHandler( event, targets ) {
+
+		return this.mousedownHandler( event, targets );
+
+	}
+
+
+	// For this type of rotation, the necessary information is all in
+	// the targets, so mouse and touch events are handled the same
+	// way.
+
+
+	/**
 	 *  Same as <code>mousedownHandler</code>.
 	 */
-	mouseupHandler( event ) {
-
-		return this.mousedownHandler( event );
-
-	}
-
-
 	touchstartHandler( event, targets ) {
 
-		if ( targets.length > 0 ) {
-
-			this._target = targets[ 0 ].object;
-			this._rotateStart.copy( targets[ 0 ].point );
-
-		}
-
-		return false;
+		return this.mousedownHandler( event, targets );
 
 	}
 
 
+	/**
+	 *  Same as <code>mousemoveHandler</code>.
+	 */
 	touchmoveHandler( event, targets ) {
 
-		if ( targets.length === 0 ) {
+		return this.mousemoveHandler( event, targets );
 
-			this._target = null;
+	}
 
-		} else {
+	/**
+	 *  Same as <code>mouseupHandler</code>.
+	 */
+	touchendHandler( event, targets ) {
 
-			var spot = targets[ 0 ];
+		return this.touchstartHandler( event, targets );
 
-			if ( spot.object === this._target ) {
+	}
 
-				this._rotateEnd.copy( spot.point );
+	/**
+	 *  Called when this control is in a control set that becomes
+	 *  inactive due to a change of mouse buttons or touches.
+	 *
+	 *  <code>The currently controlled object and the rotation
+	 *  starting point are cleared. An "end" event for the controlled
+	 *  object is dispatched.
+	 */
+	reset() {
 
-				// rotating across whole screen goes 360 degrees around
-				if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
+		if ( this._target ) {
 
-					this._rotateStart.copy( this._rotateEnd );
-					this.notify( 'change ', this._targets[ 0 ] );
-
-				}
-
-			} else {
-
-				// new target
-				this._target = spot.object;
-				this._rotateStart.copy( spot.point );
-
-			}
+			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
 
 		}
-
-		return false;
-
-	}
-
-
-	touchendHandler( event ) {
-
-		return this.touchstartHandler( event );
-
-	}
-
-	reset() {
 
 		this._target = null;
 		this._rotateStart.set( 0, 0, 0 );
-		this._rotateEnd.set( 0, 0, 0 );
 
 	}
 

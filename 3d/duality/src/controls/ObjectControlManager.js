@@ -156,6 +156,10 @@ class ObjectControlManager {
 		 */
 		this.onTouchEvent = function ( event ) {
 
+			// If event.touches.length is 0, no TouchEvent controller
+			// should be triggered because none should be registered
+			// for 0 touches.
+
 			let len = event.touches.length;
 			scope._onEvent(
 
@@ -176,7 +180,7 @@ class ObjectControlManager {
 		 *  @param {WheelEvent} event - the event to handle.
 		 */
 
-		this.onMouseWheel = function ( event ) {
+		this.onWheelEvent = function ( event ) {
 
 			scope._onEvent( event, event.clientX, event.clientY, 'wheel', 0 );
 
@@ -210,7 +214,7 @@ class ObjectControlManager {
 		this._domElement.addEventListener( 'mouseup', this.onMouseEvent, false );
 		this._domElement.addEventListener( 'mouseout', this._resetCurrentControls, false );
 
-		this._domElement.addEventListener( 'wheel', this.onMouseWheel, false );
+		this._domElement.addEventListener( 'wheel', this.onWheelEvent, false );
 
 		this._domElement.addEventListener( 'touchstart', this.onTouchEvent, false );
 		this._domElement.addEventListener( 'touchend', this.onTouchEvent, false );
@@ -232,7 +236,7 @@ class ObjectControlManager {
 		this._domElement.removeEventListener( 'mouseup', this.onMouseEvent, false );
 		this._domElement.removeEventListener( 'mouseout', this._resetAllControls, false );
 
-		this._domElement.removeEventListener( 'wheel', this.onMouseWheel, false );
+		this._domElement.removeEventListener( 'wheel', this.onWheelEvent, false );
 
 		this._domElement.removeEventListener( 'touchstart', this.onTouchEvent, false );
 		this._domElement.removeEventListener( 'touchmove', this.onTouchEvent, false );
@@ -292,11 +296,20 @@ class ObjectControlManager {
 	 *  set of buttons pressed.
 	 *
 	 *  @param {number} - the number of fingers that must be touching
-	 *  (<code>TouchEvent.touches/length</code>) for these controls to handle a
-	 *  <code>TouchEvent</code>.
+	 *  (<code>TouchEvent.touches/length</code>) for these controls to
+	 *  handle a <code>TouchEvent</code>.  Must be positive.
+	 *  TouchEvents with 0 touches can only happen as touchend events.
+	 *  They will trigger a control state reset, but no control
+	 *  action.
 	 *  @param {TouchControl[]} controls - the controls being added.
 	 */
 	addTouchControl( touchCount, ...controls ) {
+
+		if ( touchCount < 0 ) {
+
+			throw new Error( 'touchCount nonpositive in addTouchControl' );
+
+		}
 
 		this._addControls( 'touch', touchCount, controls );
 

@@ -4,6 +4,10 @@
 
 import SWLUtils from './SWLUtils';
 
+/**
+ *  Control to change an object's position by rotating it around the
+ *  camera, without changing the distance.
+ */
 class DirectionControl extends THREE.EventDispatcher {
 
 	constructor( camera, renderer ) {
@@ -13,205 +17,178 @@ class DirectionControl extends THREE.EventDispatcher {
 		this.camera = camera;
 		this.renderer = renderer;
 
-		// Set to false to disable this control
+		// Set this variable to false to disable this control
 		this.enabled = true;
 
 		//
-		// internals
+		// Internals
 		//
 
-		var scope = this;
+		this._target = null;
+		this._startPos = new THREE.Vector3();
 
-		var changeEvent = { type: 'change' };
-		var startEvent = { type: 'start' };
-		var endEvent = { type: 'end' };
+		// Temporaries created once here so we don't need to create
+		// them everytime we need to use them.
+		this._endPos = new THREE.Vector3();
 
-		var startPos = new THREE.Vector3();
-		var endPos = new THREE.Vector3();
+		this._v0 = new THREE.Vector3();
+		this._v1 = new THREE.Vector3();
+		this._v2 = new THREE.Vector3();
+		this._s0 = new THREE.Spherical();
+		this._s1 = new THREE.Spherical();
+		this._s2 = new THREE.Spherical();
+		//this._tempV2 = new THREE.Vector2();
 
-		var v0 = new THREE.Vector3();
-		var v1 = new THREE.Vector3();
-		var v2 = new THREE.Vector3();
-		var s0 = new THREE.Spherical();
-		var s1 = new THREE.Spherical();
-		var s2 = new THREE.Spherical();
+		this._objectWorld = new THREE.Vector3();
+		this._cameraWorld = new THREE.Vector3();
 
-		var objectWorld = new THREE.Vector3();
-		var cameraWorld = new THREE.Vector3();
+	}
 
-		function changeDirection( camera, object, start, end, scale ) {
+	/**
+	 *  Draw a ray from the <code>camera</code> through the point
+	 *  <code>start</code> to the <code>object</code>.  Move
+	 *  <code>object<code> so that the ray from the
+	 *  <code>camera</code> through <code>start</code> to some point
+	 *  <code>p</code> on <code>object</code> goes through
+	 *  <code>end</code> instead of <code>start</code>.  The rotation
+	 *  of <code>object</code> and its distance from the
+	 *  <code>camera</code> do not change.
+	 *
+	 *  @param camera {THREE.PerspectiveCamera} - we change the
+	 *  direction to the <code>object</code> from the camera.
+	 *  @param object {THREE.Object3D} - the object to move.
+	 *  @param start {THREE.Vector3} - the starting direction from the
+	 *  <code>camera</code> to the <code>object</code>, in world
+	 *  coordinates.
+	 *  @param end {THREE.Vector3} - the ending direction from the
+	 *  <code>camera</code> to the <code>object</code>, in world
+	 *  coordinates.
+	 */
+	_changeDirection( camera, object, start, end, scale ) {
 
-			scale = scale || 1;
+		scale = scale || 1;
 
-			SWLUtils.getWorldCoordinates( object, objectWorld );
-			SWLUtils.getWorldCoordinates( camera, cameraWorld );
+		SWLUtils.getWorldCoordinates( object, this._objectWorld );
+		SWLUtils.getWorldCoordinates( camera, this._cameraWorld );
 
-			v0.subVectors( objectWorld, cameraWorld );
-			v1.subVectors( start, cameraWorld );
-			v2.subVectors( end, cameraWorld );
+		this._v0.subVectors( this._objectWorld, this._cameraWorld );
+		this._v1.subVectors( start, this._cameraWorld );
+		this._v2.subVectors( end, this._cameraWorld );
 
-			s0.setFromVector3( v0 );
-			s1.setFromVector3( v1 );
-			s2.setFromVector3( v2 );
+		this._s0.setFromVector3( this._v0 );
+		this._s1.setFromVector3( this._v1 );
+		this._s2.setFromVector3( this._v2 );
 
-			s0.phi += scale * ( s2.phi - s1.phi );
-			s0.theta += scale * ( s2.theta - s1.theta );
+		this._s0.phi += scale * ( this._s2.phi - this._s1.phi );
+		this._s0.theta += scale * ( this._s2.theta - this._s1.theta );
 
-			objectWorld.setFromSpherical( s0 );
-			objectWorld.add( cameraWorld );
-			SWLUtils.setWorldCoordinates( object, objectWorld );
+		this._objectWorld.setFromSpherical( this._s0 );
+		this._objectWorld.add( this._cameraWorld );
+		SWLUtils.setWorldCoordinates( object, this._objectWorld );
 
-			return true;
+		return true;
+
+	}
+
+	mousedownHandler( event, targets ) {
+
+		if ( ! this.enabled ) return false;
+
+		let spot = targets[ 0 ];
+		this._target = spot.object;
+		//this._tempV2.set( event.clientX, event.clientY );
+		//SWLUtils.screenCoordsToWorld( this._tempV2, this.renderer, this.camera, this._startPos );
+		this._startPos.copy( spot.point );
+
+		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+		return false;
+
+	}
+
+	mousemoveHandler( event, targets ) {
+
+		let spot = targets[ 0 ];
+		if ( spot.object === this._target ) {
+
+			//this._tempV2.set( event.clientX, event.clientY );
+			//SWLUtils.screenCoordsToWorld( this._tempV2, this.renderer, this.camera, this._endPos );
+			this._endPos.copy( spot.point );
+
+			if ( this._changeDirection( this.camera, this._target, this._startPos, this._endPos ) ) {
+
+				this._startPos.copy( this._endPos );
+				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
+
+			}
+
+		} else {
+
+			if ( this._target ) {
+
+				this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
+
+			}
+
+			// new target
+			this._target = spot.object;
+			//this._tempV2.set( event.clientX, event.clientY );
+			//SWLUtils.screenCoordsToWorld( this._tempV2, this.renderer, this.camera, this._startPos );
+			this._startPos.copy( spot.point );
+
+			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
 
 		}
 
+		return false;
 
-		//
-		// event callbacks - update the camera state
-		//
+	}
 
-		var tempV2 = new THREE.Vector2();
 
-		this.mousedownHandler = function ( event, targets ) {
+	mouseupHandler( event, targets ) {
 
-			if ( targets.length === 0 ) {
+		return this.mousedownHandler( event, targets );
 
-				scope.target = null;
+	}
 
-			} else {
 
-				var spot = targets[ 0 ];
-				scope.target = spot.object;
-				tempV2.set( event.clientX, event.clientY );
-				SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
+	touchstartHandler( event, targets ) {
 
-			}
+		return this.touchstartHandler( event, targets );
 
-			return false;
+	}
 
-		};
 
+	touchmoveHandler( event, targets ) {
 
-		this.mousemoveHandler = function ( event, targets ) {
+		return this.mousemoveHandler( event, targets );
 
-			if ( targets.length === 0 ) {
+	}
 
-				scope.target = null;
 
-			} else {
+	touchendHandler( event, targets ) {
 
-				var spot = targets[ 0 ];
-				if ( spot.object === scope.target ) {
+		return this.touchstartHandler( event, targets );
 
-					tempV2.set( event.clientX, event.clientY );
-					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, endPos );
+	}
 
-					if ( changeDirection( scope.camera, scope.target, startPos, endPos ) ) {
+	/**
+	 *  Called when this control is in a control set that becomes
+	 *  inactive due to a change of mouse buttons or touches.
+	 *
+	 *  <code>The currently controlled object and the rotation
+	 *  starting point are cleared. An "end" event for the controlled
+	 *  object is dispatched.
+	 */
+	reset() {
 
-						startPos.copy( endPos );
-						scope.dispatchEvent( changeEvent );
+		if ( this._target ) {
 
-					}
+			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
 
-				} else {
+		}
 
-					// new target
-					scope.target = spot.object;
-					tempV2.set( event.clientX, event.clientY );
-					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
-
-				}
-
-			}
-
-			return false;
-
-		};
-
-		this.mouseupHandler = function ( event ) {
-
-			scope.target = null;
-
-			return false;
-
-		};
-
-
-		this.touchstartHandler = function ( event, targets ) {
-
-			if ( targets.length === 0 ) {
-
-				scope.target = null;
-
-			} else {
-
-				var spot = targets[ 0 ];
-				scope.target = spot.object;
-
-				tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
-
-				SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
-
-			}
-
-			return false;
-
-		};
-
-
-		this.touchmoveHandler = function ( event, targets ) {
-
-			if ( targets.length === 0 ) {
-
-				scope.target = null;
-
-			} else {
-
-				var spot = targets[ 0 ];
-
-				if ( spot.object === scope.target ) {
-
-					tempV2.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
-					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, endPos );
-
-					if ( changeDirection( scope.camera, scope.target,
-										  startPos, endPos, 4 ) ) {
-
-						startPos.copy( endPos );
-						scope.dispatchEvent( changeEvent );
-
-					}
-
-				} else {
-
-					// new target
-					scope.target = spot.object;
-
-					tempV2.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
-					SWLUtils.screenCoordsToWorld( tempV2, scope.renderer, scope.camera, startPos );
-
-				}
-
-			}
-
-			return false;
-
-		};
-
-
-		this.touchendHandler = function ( event ) {
-
-			scope.target = null;
-
-			return false;
-
-		};
-
-		this.reset = function () {
-
-			scope.target = null;
-
-		};
+		this._target = null;
+		this._startPos.set( 0, 0, 0 );
 
 	}
 

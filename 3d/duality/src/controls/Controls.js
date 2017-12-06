@@ -15,8 +15,7 @@
 
 
 /**
- *  Create a class with methods for handling mouse down, move and up
- *  events.
+ *  A class with methods for handling mouse down, move and up events.
  */
 class MouseControl {
 
@@ -123,18 +122,6 @@ class MouseControl {
 /**
  *  Class with methods for handling touch start, move and end
  *  events.
- *
- *  The implementation of methods in this class will usually be
- *  exactly the same as in MouseControl, except that
- *  <code>MouseEvent</code> is replaced by <code>TouchEvent</code> and
- *  <code>event.buttons</code> by <code>event.touches.length</code>
- *  and <code>( event.clientX, event.clientY )</code> by <code>(
- *  event.touches[ 0 ].clientX, event.touches[ 0 ].clientY )</code>.
- *
- *  <p>The reason for giving two separate classes is that typically a
- *  pointer-based control will implement the methods of both
- *  MouseControl and TouchControl, so it is to have different names
- *  for the methods.
  */
 class TouchControl extends THREE.EventDispatcher {
 
