@@ -6,12 +6,12 @@ export default {
 		{
 			format: 'umd',
 			name: 'OCONTROLS',
-			file: 'build/object-controls.js'
+			file: 'build/js/object-controls.js'
 		},
 		{
 			file: 'build/js/object-controls.module.js',
 			format: 'es',
-		},
+		}
 	],
 	plugins: [
 		eslint({

@@ -3,10 +3,22 @@
   "version": "0.0.0",
   "description": "A master control that will apply sub-controls to an object that the mouse is over or that is being touched.",
   "main": "build/js/object-controls.min.js",
+  "jsnext:main": "build/js/object-controls-module.js",
+  "module": "build/js/object-controls-module.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "test"
+  },
+  "eslintConfig": {
+    "extends": "mdcs"
+  },
   "scripts": {
-    "lib": "rollup -c --watch",
-    "main": "rollup -c rollup.config.duality.js --watch",
-    "watch": "npm-run-all --parallel lib main",
+    "lib": "rollup -c",
+    "main": "rollup -c rollup.config.duality.js",
+    "libdev": "rollup -c -m inline --watch",
+    "maindev": "rollup -c rollup.config.duality.js -m inline --watch",
+    "watch": "npm-run-all --parallel libdev maindev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -24,8 +36,11 @@
     "babel-core": "^6.26.0",
     "babel-plugin-external-helpers": "^6.22.0",
     "babel-preset-env": "^1.6.1",
+    "chai": "^4.1.2",
+    "cheerio": "^1.0.0-rc.2",
     "eslint-config-mdcs": "^4.2.2",
     "jsdoc": "^3.5.5",
+    "mocha": "^4.0.1",
     "npm-run-all": "^4.1.2",
     "rollup": "^0.51.5",
     "rollup-plugin-babel": "^3.0.2",
