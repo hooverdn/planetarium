@@ -5,7 +5,9 @@ import {
 
 	ObjectControlManager,
 	DirectionControl,
-	DistanceControl,
+	DistanceMouseControl,
+	DistanceTouchControl,
+	DistanceWheelControl,
 	RotationControl,
 	MOUSE_BUTTONS,
 	ControlledObjectWrapper,
@@ -19,18 +21,18 @@ var origin = new THREE.Vector3( 0, 0, 0 );
 
 function init() {
 
-	var clock = new THREE.Clock();
-	var scene = new THREE.Scene();
+	const clock = new THREE.Clock();
+	const scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x3f3f3f );
-	//var text = document.getElementById( 'text' );
-	var container = document.getElementById( 'webgl' );
-	var height = window.innerHeight;// - text.clientHeight;
-	var width = window.innerWidth;
+	//const text = document.getElementById( 'text' );
+	const container = document.getElementById( 'webgl' );
+	let height = window.innerHeight;// - text.clientHeight;
+	let width = window.innerWidth;
 
-	var cameraGroup = new THREE.Group();
+	const cameraGroup = new THREE.Group();
 	cameraGroup.position.z = 70;
 	scene.add( cameraGroup );
-	var camera;
+	let camera;
 
 	if ( width > height ) {
 
@@ -55,13 +57,13 @@ function init() {
 	cameraGroup.add( camera );
 	camera.lookAt( origin );
 
-	var renderer = new THREE.WebGLRenderer( { antialias: true } );
+	const renderer = new THREE.WebGLRenderer( { antialias: true } );
 	renderer.setPixelRatio( window.devicePixelRatio );
 	renderer.setSize( width, height );
 	renderer.setClearColor( 0x000000, 1 );
 	container.appendChild( renderer.domElement );
 
-	var lights = [];
+	const lights = [];
 	lights[ 0 ] = new THREE.PointLight( 0xffffff, 1, 0 );
 	lights[ 1 ] = new THREE.PointLight( 0xffffff, 1, 0 );
 	lights[ 2 ] = new THREE.PointLight( 0xffffff, 1, 0 );
@@ -74,12 +76,12 @@ function init() {
 	scene.add( lights[ 1 ] );
 	scene.add( lights[ 2 ] );
 
-	var tetraTetra = new DualPair(
+	const tetraTetra = new DualPair(
 		new THREE.TetrahedronBufferGeometry( 7 ),
 		new THREE.TetrahedronBufferGeometry( 7 )
 	);
 
-	var tetraGroup = new THREE.Group();
+	const tetraGroup = new THREE.Group();
 	tetraGroup.add( tetraTetra.group );
 
 	if ( width > height ) {
@@ -102,7 +104,7 @@ function init() {
 	//tetraTetra.addTo( scene );
 	scene.add( tetraGroup );
 
-	var cubeOcta = new DualPair(
+	const cubeOcta = new DualPair(
 		new THREE.BoxBufferGeometry( 12, 12, 12 ),
 		new THREE.OctahedronBufferGeometry( 6 )
 	);
@@ -112,7 +114,7 @@ function init() {
 	cubeOcta.rotateDual( Math.PI / 8, 0, 0 );
 	cubeOcta.addTo( scene );
 
-	var dodecaIcosa = new DualPair(
+	const dodecaIcosa = new DualPair(
 
 		new THREE.DodecahedronBufferGeometry( 8 ),
 		new THREE.IcosahedronBufferGeometry( 8 )
@@ -132,64 +134,72 @@ function init() {
 	dodecaIcosa.rotateDual( Math.PI / 2, 0, 0 );
 	dodecaIcosa.addTo( scene );
 
-	var controlledObjects =
+	const controlledObjects =
 		[ new ControlledObjectWrapper( tetraTetra.group, 8 ).sphere,
 		  new ControlledObjectWrapper( cubeOcta.group, 8 ).sphere,
 		  new ControlledObjectWrapper( dodecaIcosa.group, 8 ).sphere ];
 
-	var objectControl = new ObjectControlManager(
+	const objectControl = new ObjectControlManager(
 		camera,
 		renderer.domElement,
 		controlledObjects
 	);
-	var rotationControl = new RotationControl();
+	const rotationControlMouse = new RotationControl();
+	const rotationControlTouch = new RotationControl();
+	const rotationControlMouse2 = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
-	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControl );
+	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControlMouse );
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   rotationControl );
-	objectControl.addTouchControl( 1, rotationControl );
+								   rotationControlMouse2 );
+	objectControl.addTouchControl( 1, rotationControlTouch );
 
-	var distanceControl = new DistanceControl( camera );
-	distanceControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceControl );
-	objectControl.addTouchControl( 2, distanceControl );
-	objectControl.addWheelControl( distanceControl );
+	const distanceMouseControl = new DistanceMouseControl( camera );
+	const distanceTouchControl = new DistanceTouchControl( camera );
+	const distanceWheelControl = new DistanceWheelControl( camera );
+	//distanceMouseControl.addEventListener( 'change', render );
+	//distanceTouchControl.addEventListener( 'change', render );
+	//distanceWheelControl.addEventListener( 'change', render );
+	objectControl.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceMouseControl );
+	objectControl.addTouchControl( 2, distanceTouchControl );
+	objectControl.addWheelControl( distanceWheelControl );
 
 
-	var directionControl = new DirectionControl( camera, renderer );
-	directionControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControl );
+	const directionControlMouse = new DirectionControl( camera, renderer );
+	const directionControlMouse2 = new DirectionControl( camera, renderer );
+	const directionControlTouch = new DirectionControl( camera, renderer );
+	//directionControl.addEventListener( 'change', render );
+	objectControl.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControlMouse );
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   directionControl );
-	objectControl.addTouchControl( 3, directionControl );
+								   directionControlMouse2 );
+	objectControl.addTouchControl( 3, directionControlTouch );
 
-	var tcos = Math.cos( 2 * Math.PI / 3 );
+	let tcos = Math.cos( 2 * Math.PI / 3 );
 
 	animate();
 
 
 	function scaleAll() {
 
-		var elapsedTime = clock.getElapsedTime();
-		var cosTime1 = Math.cos( elapsedTime / 2 );
-		var cosTime2 = Math.cos( 3 * elapsedTime / ( 2 * Math.PI ) );
-		var cosTime3 = Math.cos( Math.E * elapsedTime / ( 2 * Math.PI ) );
+		const elapsedTime = clock.getElapsedTime();
+		const cosTime1 = Math.cos( elapsedTime / 2 );
+		const cosTime2 = Math.cos( 3 * elapsedTime / ( 2 * Math.PI ) );
+		const cosTime3 = Math.cos( Math.E * elapsedTime / ( 2 * Math.PI ) );
 
-		var tscalePrimary = ( 1 + tcos ) * ( 1 + cosTime1 ) - tcos;
-		var tscaleDual = ( 1 + tcos ) * ( 1 - cosTime1 ) - tcos;
+		const tscalePrimary = ( 1 + tcos ) * ( 1 + cosTime1 ) - tcos;
+		const tscaleDual = ( 1 + tcos ) * ( 1 - cosTime1 ) - tcos;
 		tetraTetra.setScale( tscalePrimary, tscaleDual );
 
 
-		var coScalePrimary = ( 1 / Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
-		var coScaleDual = ( Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
+		const coScalePrimary = ( 1 / Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
+		const coScaleDual = ( Math.sqrt( 3 ) - 1 ) * ( 1 - cosTime2 ) / 2 + 1;
 		cubeOcta.setScale( coScalePrimary, coScaleDual );
 		dodecaIcosa.setScale( 1 + cosTime3 / 8, 1 - cosTime3 / 8 );
 
 	}
 
 
-	var animating = false;
+	let animating = false;
 	function animate() {
 
 		if ( ! document.hidden ) {
@@ -247,7 +257,7 @@ if ( Detector.webgl ) {
 
 	window.onload = function () {
 
-		var warning = Detector.getWebGLErrorMessage();
+		const warning = Detector.getWebGLErrorMessage();
 		document.getElementById( 'webgl' ).appendChild( warning );
 
 	};

@@ -16,6 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
+import ObjectControl from './ObjectControl';
 import SWLUtils from './SWLUtils';
 
 /**
@@ -23,7 +24,7 @@ import SWLUtils from './SWLUtils';
  *  The goal is to rotate the object so that the same point on the
  *  object stays under the mouse or touch.
  */
-class RotationControl extends THREE.EventDispatcher {
+class RotationControl extends ObjectControl {
 
 	constructor() {
 
@@ -112,15 +113,15 @@ class RotationControl extends THREE.EventDispatcher {
 	 *  <p>Does nothing if the control is not enabled.
 	 *
 	 *  @param event {MouseEvent} - the event being handled.  Not used.
-	 *  @param targets {Object[]} - a nonempty array of raycaster intersections.
+	 *  @param intersections {Object[]} - a nonempty array of raycaster intersections.
 	 *
 	 *  @returns <code>false</code>.
 	 */
-	mousedownHandler( event, targets ) {
+	startHandler( event, intersections ) {
 
 		if ( ! this.enabled ) return false;
 
-		var spot = targets[ 0 ];
+		var spot = intersections[ 0 ];
 		this._target = spot.object;
 		this._rotateStart.copy( spot.point );
 
@@ -131,7 +132,7 @@ class RotationControl extends THREE.EventDispatcher {
 
 	/**
 	 *  What the control does is determined by the object and point in
-	 *  first member of <code>targets</code>, which is a list of
+	 *  first member of <code>intersections</code>, which is a list of
 	 *  raycaster intersections.
 	 *
 	 *  <ol>
@@ -154,7 +155,7 @@ class RotationControl extends THREE.EventDispatcher {
 	 *  </ol>
 	 *
 	 *  @param event {MouseEvent} - the event being handled.  Not used.
-	 *  @param targets {Object[]} - an array of raycaster
+	 *  @param intersections {Object[]} - an array of raycaster
 	 *  intersections.  The 3-D object in the first (nearest)
 	 *  intersection is taken as the object to be controlled and the
 	 *  position in that intersection as the point to use as the end
@@ -163,9 +164,9 @@ class RotationControl extends THREE.EventDispatcher {
 	 *
 	 *  @returns <code>false</code>.
 	 */
-	mousemoveHandler( event, targets ) {
+	changeHandler( event, intersections ) {
 
-		var spot = targets[ 0 ];
+		var spot = intersections[ 0 ];
 		if ( spot.object === this._target ) {
 
 			this._rotateEnd.copy( spot.point );
@@ -194,52 +195,6 @@ class RotationControl extends THREE.EventDispatcher {
 
 	}
 
-	/**
-	 *  Same as <code>mousedownHandler</code>.  This control is in a
-	 *  control set that has newly become active so we initialize the
- 	 *  controlled object and starting point.
-	 *
-	 *  @returns <code>false</code>.
-	 */
-	mouseupHandler( event, targets ) {
-
-		return this.mousedownHandler( event, targets );
-
-	}
-
-
-	// For this type of rotation, the necessary information is all in
-	// the targets, so mouse and touch events are handled the same
-	// way.
-
-
-	/**
-	 *  Same as <code>mousedownHandler</code>.
-	 */
-	touchstartHandler( event, targets ) {
-
-		return this.mousedownHandler( event, targets );
-
-	}
-
-
-	/**
-	 *  Same as <code>mousemoveHandler</code>.
-	 */
-	touchmoveHandler( event, targets ) {
-
-		return this.mousemoveHandler( event, targets );
-
-	}
-
-	/**
-	 *  Same as <code>mouseupHandler</code>.
-	 */
-	touchendHandler( event, targets ) {
-
-		return this.touchstartHandler( event, targets );
-
-	}
 
 	/**
 	 *  Called when this control is in a control set that becomes
@@ -249,7 +204,7 @@ class RotationControl extends THREE.EventDispatcher {
 	 *  starting point are cleared. An "end" event for the controlled
 	 *  object is dispatched.
 	 */
-	reset() {
+	endHandler( event ) {
 
 		if ( this._target ) {
 

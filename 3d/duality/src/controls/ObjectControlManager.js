@@ -97,13 +97,14 @@ class ObjectControlManager {
 	 *  @param domElement - the DOM element on which to listen for
 	 *  events.  Typically this will be the renderer's
 	 *  <code>domElement</code>.
-	 *  @param {Array} - array of <code>THREE.Object32</code> that
-	 *  will be manipulated by this control's subcontrols.  Each
-	 *  object must be detectable by a <code>THREE.Raycaster</code>.
-	 *  If you want to manipulate an object that is not, such as a
-	 *  group, wrap it in a <code>ControlledObjectWrapper</code> and
-	 *  use the wrappers <code>sphere</code> element in this list of
-	 *  controlled objects.
+	 *  @param {Array} - array of <code>THREE.Object32</code> target
+	 *  objects that will be manipulated by this control's
+	 *  subcontrols.  Each object must be detectable by a
+	 *  <code>THREE.Raycaster</code>.  If you want to manipulate an
+	 *  object that is not, such as a group, wrap it in a
+	 *  <code>ControlledObjectWrapper</code> and use the wrappers
+	 *  <code>sphere</code> element in this list of controlled
+	 *  objects.
 	 */
 	constructor( camera, domElement, objects ) {
 
@@ -136,6 +137,21 @@ class ObjectControlManager {
 		let scope = this;
 
 		/**
+		 *  Handler for events that should clear the state of ("end")
+		 *  all controls in the active control set.
+		 *
+		 *  @param {MouseEvent} event - the event to handle.
+		 */
+		this.onCancelEvent = function ( event ) {
+
+			// there are supposed to be no "cancel" event handlers
+			//scope._onEvent( event, event.clientX, event.clientY, 'cancel', 0 );
+			scope._signalCurrentControls( 'endHandler', event, null );
+			scope._currentControls = null;
+
+		};
+
+		/**
 		 *  Use mouse controls for <code>event.buttons</code> to handle the
 		 *  event, controlling objects under the mouse point.
 		 *
@@ -143,6 +159,7 @@ class ObjectControlManager {
 		 */
 		this.onMouseEvent = function ( event ) {
 
+			console.log( 'event type ' + event.type + ', button ' + event.button + ', buttons ' + event.buttons );
 			scope._onEvent( event, event.clientX, event.clientY, 'mouse', event.buttons );
 
 		};
@@ -179,7 +196,6 @@ class ObjectControlManager {
 		 *
 		 *  @param {WheelEvent} event - the event to handle.
 		 */
-
 		this.onWheelEvent = function ( event ) {
 
 			scope._onEvent( event, event.clientX, event.clientY, 'wheel', 0 );
@@ -188,37 +204,40 @@ class ObjectControlManager {
 
 
 		/**
-		 *  Call reset on all controls in the control set most recently used.
+		 *  Send an event, with intersections, to all controls in the
+		 *  current control set, calling the method indicated by
+		 *  <code>handler</code>.
+		 *
+		 *  @param handler - Name of the handler method to call on each control.
+		 *  @param event - The event.
+		 *  @param intersections - The raycaster intersections for the
+		 *  target objects under the pointer when the event occurred.
 		 */
-		this._resetCurrentControls = function () {
+		this._signalCurrentControls = function ( handler, event, intersections ) {
 
 			let idx;
-			let controls = scope._currentControls;
+			const controls = scope._currentControls;
+			const len = controls ? controls.length : 0;
 
-			if ( controls ) {
+			for ( let idx = 0; idx < len; idx ++ ) {
 
-				for ( idx = 0; idx < controls.length; idx ++ ) {
-
-					controls[ idx ].reset();
-
-				}
+				controls[ idx ][ handler ]( event, intersections );
 
 			}
-
-			scope._currentControls = null;
 
 		};
 
 		this._domElement.addEventListener( 'mousedown', this.onMouseEvent, false );
 		this._domElement.addEventListener( 'mousemove', this.onMouseEvent, false );
 		this._domElement.addEventListener( 'mouseup', this.onMouseEvent, false );
-		this._domElement.addEventListener( 'mouseout', this._resetCurrentControls, false );
+		this._domElement.addEventListener( 'mouseout', this.onCancelEvent, false );
 
 		this._domElement.addEventListener( 'wheel', this.onWheelEvent, false );
 
 		this._domElement.addEventListener( 'touchstart', this.onTouchEvent, false );
 		this._domElement.addEventListener( 'touchend', this.onTouchEvent, false );
 		this._domElement.addEventListener( 'touchmove', this.onTouchEvent, false );
+		this._domElement.addEventListener( 'touchcancel', this.onTouchEvent, false );
 
 	}
 
@@ -234,7 +253,7 @@ class ObjectControlManager {
 		this._domElement.removeEventListener( 'mousedown', this.onMouseEvent, false );
 		this._domElement.removeEventListener( 'mousemove', this.onMouseEvent, false );
 		this._domElement.removeEventListener( 'mouseup', this.onMouseEvent, false );
-		this._domElement.removeEventListener( 'mouseout', this._resetAllControls, false );
+		this._domElement.removeEventListener( 'mouseout', this.onCancelEvent, false );
 
 		this._domElement.removeEventListener( 'wheel', this.onWheelEvent, false );
 
@@ -252,10 +271,7 @@ class ObjectControlManager {
      *  codes for the required mouse buttons, ORed together.  If
      *  'touch', the number of fingers that must be touching.  If
      *  'wheel', the number 0.
-	 *  @param {Object[]} - the controls to manage.  Must be implement
-	 *  <code>MouseControl</code> interface if category is 'mouse',
-	 *  <code>TouchControl</code> if 'touch',
-	 *  <code>WheelControl</code> if 'wheel'.
+	 *  @param {ObjectControl[]} - The controls to manage.
 	 */
 	_addControls( category, num, controls ) {
 
@@ -283,7 +299,7 @@ class ObjectControlManager {
 	 *  (as used by <code>MouseEvent.buttons</code>) that must be
 	 *  pressed for these controls to handle a
 	 *  <code>MouseEvent</code>.
-	 *  @param {MouseControl[]} controls - the controls being added.
+	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
 	addMouseControl( buttons, ...controls ) {
 
@@ -301,7 +317,7 @@ class ObjectControlManager {
 	 *  TouchEvents with 0 touches can only happen as touchend events.
 	 *  They will trigger a control state reset, but no control
 	 *  action.
-	 *  @param {TouchControl[]} controls - the controls being added.
+	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
 	addTouchControl( touchCount, ...controls ) {
 
@@ -322,7 +338,7 @@ class ObjectControlManager {
 	 *  @param {number} - the number of fingers that must be touching
 	 *  (<code>TouchEvent.touches/length</code>) for these controls to handle a
 	 *  <code>TouchEvent</code>.
-	 *  @param {TouchControl[]} controls - the controls being added.
+	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
 	addWheelControl( ...controls ) {
 
@@ -363,7 +379,7 @@ class ObjectControlManager {
 	 *
 	 *  @param {number} buttons - value of MouseEvent.buttons
 	 *  corresponding to the list of controls to be used.
-	 *  @param {MouseControl} control - the control to be removed.
+	 *  @param {ObjectControl} control - the control to be removed.
 	 */
 	removeMouseControl( buttons, control ) {
 
@@ -380,7 +396,7 @@ class ObjectControlManager {
 	 *  of controls that handle touches with <code>touchCount</code>
 	 *  fingers touching the screen.  corresponding to the list of
 	 *  controls to be used.
-	 *  @param {TouchControl} control - the control to be removed.
+	 *  @param {ObjectControl} control - the control to be removed.
 	 */
 	removeTouchControl( touchCount, control ) {
 
@@ -394,7 +410,7 @@ class ObjectControlManager {
 	 *  wheel events.  If the control is not on the list, nothing will
 	 *  happen.
 	 *
-	 *  @param {WheelControl} control - the control to be removed.
+	 *  @param {ObjectControl} control - the control to be removed.
 	 */
 	removeWheelControl( control ) {
 
@@ -450,7 +466,7 @@ class ObjectControlManager {
 	 *  projections onto the screen contain the given screen
 	 *  coordinates.
 	 */
-	_getTargets( clientX, clientY ) {
+	_getIntersections( clientX, clientY ) {
 
 		let element = this._domElement === document ? this._domElement.body : this._domElement;
 		let rect = element.getBoundingClientRect();
@@ -479,17 +495,15 @@ class ObjectControlManager {
 
 		}
 
-		let targets = this._getTargets( clientX, clientY );
-		if ( targets.length > 0 ) {
+		let intersections = this._getIntersections( clientX, clientY );
+		if ( intersections.length > 0 ) {
 
 			this._domElement.style.cursor = pointerCursor;
 
 		} else {
 
 			this._domElement.style.cursor = defaultCursor;
-			this._resetCurrentControls();
-
-			// should we send empty target list to any controls?
+			this._signalCurrentControls( 'endHandler', event, intersections );
 			return;
 
 		}
@@ -499,8 +513,10 @@ class ObjectControlManager {
 
 		if ( controls !== this._currentControls ) {
 
-			this._resetCurrentControls();
+			this._signalCurrentControls( 'endHandler', event, intersections, true );
 			this._currentControls = controls;
+			this._signalCurrentControls( 'startHandler', event, intersections );
+			return;
 
 		}
 
@@ -511,12 +527,7 @@ class ObjectControlManager {
 			event.preventDefault();
 			event.stopPropagation();
 
-			let stop = false;
-			for ( let idx = 0; idx < len && ! stop; idx ++ ) {
-
-				stop = controls[ idx ][ event.type + 'Handler' ]( event, targets );
-
-			}
+			this._signalCurrentControls( 'changeHandler', event, intersections );
 
 		}
 

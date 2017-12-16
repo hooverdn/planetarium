@@ -17,6 +17,101 @@
 /**
  *  A class with methods for handling mouse down, move and up events.
  */
+class ObjectControl {
+
+	/**
+	 *  Signal the control that it is in the new control set when the
+	 *  ObjectControlManager changes control sets.
+	 *
+	 *  <p>Normally a call to this method will cause the controller to
+	 *  remember something about the event in its state and to add
+	 *  some or all of the objects in the intersections to the
+	 *  control's set of controlled objects.
+	 *
+	 *  <p>The controller will dispatch an event of the form
+	 *  <code>{ type: 'start', objects: Object3D[] }</code>, where the
+	 *  <code>objects</code> field will be an array of all objects taken
+	 *  under control.  A listener could use the
+	 *  events to highlight or show the position or rotation of the
+	 *  objects taken under control.
+	 *
+	 *  @param {MouseEvent} event - a mouse down event.
+	 *  @param intersections - an array of intersections returned
+	 *  by <code>THREE.Raycaster.intersectObjects()</code>.
+	 *
+	 *  @returns {boolean} <code>true</code> (stop) if we should
+	 *  stop processing this instance of the event using controls
+	 *  in our list, <code>false if we should continue.
+	 */
+	startHandler( event, intersections ) {
+
+		return false;
+
+	}
+
+
+	/**
+	 *  Handle an event that indicates a change in a pointer or wheel
+	 *  value.  Typically this change in value will trigger some
+	 *  change in the properties of the objects under control.
+	 *
+	 *  <p>A call to this method will dispatch an event of the form
+	 *  <code>{ type: 'change', objects: Object3D[] }</code>.
+	 *
+	 *  <p>If some of the objects under control are not contained in
+	 *  the intersections passed to thie method, an 'end' event is
+	 *  sent for them and they are removed from the set of objects
+	 *  under control.  If any new objects appear among the
+	 *  intersections, they <i>may</i> be taken under control as in
+	 *  <code>mousedownHandler</code> and a 'start' event is sent
+	 *  for those that are taken under control.
+	 *
+	 *  @param {MouseEvent} event - a mouse move event.
+	 *  @param intersections - an array of intersections returned
+	 *  by <code>THREE.Raycaster.intersectObjects()</code>.
+	 *
+	 *  @returns {boolean} <code>true</code> (stop) if we should
+	 *  stop processing this instance of the event using controls
+	 *  in our list, <code>false if we should continue.
+	 */
+	changeHandler( event, intersections ) {
+
+		return false;
+
+	}
+
+
+	/**
+	 *  Notify the control that it is leaving the active control set.
+	 *  Usually the control will just reset itself to its initial
+	 *  state, but the event that causes it to leave the control set
+	 *  and the intersections are provided in case the control should
+	 *  finalize its actions somehow.
+	 *  
+	 *  <p>This method will be called on each control in the old
+	 *  control set before startHandler is called on the controls in
+	 *  the new control set.
+	 *
+	 *  <p>If there are any objects under control, send an event
+	 *  <code>{ type: 'end', objects: Object3D[] }</code> where the
+	 *  <code>objects</code> field is an array of all objects
+	 *  under control.
+	 *
+	 *  @param {UIEvent} event - The event that is causing this
+	 *  control to leave the control set.  Normally <code>event</code>
+	 *  will be either a <code>mouseup</code> or <code>mouseout</code>
+	 *  <code>MouseEvent</code> or a <code>touchend</code>
+	 *  <code>TouchEvent</code>.
+	 */
+	endHandler( event, intersections ) {}
+
+}
+
+
+
+/**
+ *  A class with methods for handling mouse down, move and up events.
+ */
 class MouseControl {
 
 	/**
