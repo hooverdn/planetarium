@@ -119,40 +119,29 @@ class RotationControl extends ObjectControl {
 	 */
 	startHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return false;
+		if ( ! this.enabled ) return;
 
 		var spot = intersections[ 0 ];
 		this._target = spot.object;
 		this._rotateStart.copy( spot.point );
 
 		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
-		return false;
 
 	}
 
 	/**
-	 *  What the control does is determined by the object and point in
-	 *  first member of <code>intersections</code>, which is a list of
-	 *  raycaster intersections.
+	 *  If this control is not enabled or if there is no target, to nothing.
 	 *
-	 *  <ol>
-
-	 *    <li> If the object is the same as the currently controlled
-	 *      object, then we attempt to rotate the object from the
-	 *      saved starting point to the current point.  If the
-	 *      rotation is done, an event of type "change" for this
-	 *      object is dispatched and the current point becomes the
-	 *      starting point for the next rotation.  If the rotation is
-	 *      not done, we leave the starting point unchanged and send
-	 *      no events.
+	 *  Otherwise, if the object is the same as the currently
+	 *  controlled object, then we attempt to rotate the object from
+	 *  the saved starting point to the current point.  If the
+	 *  rotation is done, an event of type "change" for this object is
+	 *  dispatched and the current point becomes the starting point
+	 *  for the next rotation.  If the rotation is not done, we leave
+	 *  the starting point unchanged and send no events.
 	 *
-	 *    <li> If the object is different from the one currently
-	 *      controlled, then the new object becomes the controlled
-	 *      object and the new point the starting point for a future
-	 *      rotation.an "end" event is sent for the old object and a
-	 *      "start" event for the new one.
-	 *
-	 *  </ol>
+	 *  <p> If the object is different from the one currently
+	 *  controlled, call the <code>endHandler</code>.
 	 *
 	 *  @param event {MouseEvent} - the event being handled.  Not used.
 	 *  @param intersections {Object[]} - an array of raycaster
@@ -165,6 +154,8 @@ class RotationControl extends ObjectControl {
 	 *  @returns <code>false</code>.
 	 */
 	changeHandler( event, intersections ) {
+
+		if ( ! this.enabled || this._target === null ) return false;
 
 		var spot = intersections[ 0 ];
 		if ( spot.object === this._target ) {
@@ -180,14 +171,7 @@ class RotationControl extends ObjectControl {
 
 		} else {
 
-			if ( this._target ) {
-
-				this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-			}
-			this._target = spot.object;
-			this._rotateStart.copy( spot.point );
-			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+			this.endHandler( event );
 
 		}
 

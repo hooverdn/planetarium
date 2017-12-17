@@ -94,9 +94,11 @@ class ObjectControlManager {
 	 *  @param {THREE.PerspectiveCamera} camera - the camera will be
 	 *  to initialize a raycaster to determine which objects, if any
 	 *  are under the mouse pointer or touch.
+	 *
 	 *  @param domElement - the DOM element on which to listen for
 	 *  events.  Typically this will be the renderer's
 	 *  <code>domElement</code>.
+	 *
 	 *  @param {Array} - array of <code>THREE.Object32</code> target
 	 *  objects that will be manipulated by this control's
 	 *  subcontrols.  Each object must be detectable by a
@@ -159,7 +161,6 @@ class ObjectControlManager {
 		 */
 		this.onMouseEvent = function ( event ) {
 
-			console.log( 'event type ' + event.type + ', button ' + event.button + ', buttons ' + event.buttons );
 			scope._onEvent( event, event.clientX, event.clientY, 'mouse', event.buttons );
 
 		};
@@ -215,7 +216,6 @@ class ObjectControlManager {
 		 */
 		this._signalCurrentControls = function ( handler, event, intersections ) {
 
-			let idx;
 			const controls = scope._currentControls;
 			const len = controls ? controls.length : 0;
 
@@ -528,6 +528,85 @@ class ObjectControlManager {
 			event.stopPropagation();
 
 			this._signalCurrentControls( 'changeHandler', event, intersections );
+
+		}
+
+	}
+
+	/**
+	 *  Convenience method to add an event listener to all the
+	 *  controls currently being managed.
+	 *
+	 *  @param {string} eventType The type of the event.  Should be
+	 *  "start", "change", or "end".
+	 *  @param listener An event listener, that is a function taking
+	 *  an event as an argument.
+	 *  @param [options] The options to use when calling
+	 *  <code>addEventListener</code>.
+	 */
+	addEventListener( eventType, listener, options ) {
+
+		for ( let key in this._controls ) {
+
+			if ( this._controls.hasOwnProperty( key ) ) {
+
+				for ( let idx = 0; idx < this._controls[ key ].length; idx ++ ) {
+
+					let controls = this._controls[ key ][ idx ];
+					if ( controls ) {
+
+						for ( let jdx = 0; jdx < controls.length; jdx ++ ) {
+
+							controls[ jdx ].addEventListener( eventType, listener, options );
+
+						}
+
+					}
+
+				}
+
+			}
+
+		}
+
+	}
+
+
+	/**
+	 *  Convenience method to remove an event listener from all
+	 *  controls currently being managed.
+	 *
+	 *  @param {string} eventType The type of the event.  Should be
+	 *  "start", "change", or "end".
+	 *  @param listener An event listener, that is a function taking
+	 *  an event as an argument.
+	 *  @param [options] The options to use when calling
+	 *  <code>removeEventListener</code>.  For compatibility with all
+	 *  browsers, these should be the same as the options used when
+	 *  the listener was added.
+	 */
+	removeEventListener( eventType, listener, options ) {
+
+		for ( let key in this._controls ) {
+
+			if ( this._controls.hasOwnProperty( key ) ) {
+
+				for ( let idx = 1; idx < this._controls[ key ].length; idx ++ ) {
+
+					let controls = this._controls[ key ][ idx ];
+					if ( controls ) {
+
+						for ( let jdx = 0; jdx < controls.length; jdx ++ ) {
+
+							controls[ jdx ].removeEventListener( eventType, listener, options );
+
+						}
+
+					}
+
+				}
+
+			}
 
 		}
 

@@ -117,23 +117,15 @@ class DirectionControl extends ObjectControl {
 	}
 
 	/**
-	 *  If this control is enabled:
+	 *  If this control is npt emabled, do nothing.
 	 *
-	 *  <ul>
+	 *  <p>Otherwise, if the object in the first intersection is the same as the
+	 *  target, rotate it around the camera by the angle between the
+	 *  vector from the camera to the start position and the vector
+	 *  from the camera to this new intersection point.  Emit a change
+	 *  event for the target.
 	 *
-	 *    <li>If the object in the first intersection is not same as
-	 *    the current target, set that object as the current target
-	 *    and set the intersection point as the start position, as in
-	 *    <code>startHandler</code>.  Emit an end event for the old
-	 *    target and a start event for the new one.
-	 *
-	 *    <li>If the object in the first intersection is the same as
-	 *    the target, rotate it around the camera by the angle between
-	 *    the vector from the camera to the start position and the
-	 *    vector from the camera to this new intersection point.  Emit
-	 *    a change event for the target.
-	 *
-	 *  </ul>
+	 *  <p>Otherwise call the <code>endHandler</code>.
 	 *
 	 *  @param {Object[]} intersections Array of raycaster
 	 *  intersections for possible target objects.  Must be defined
@@ -141,7 +133,7 @@ class DirectionControl extends ObjectControl {
 	 */
 	changeHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return;
+		if ( ! this.enabled || this._target === null ) return;
 
 		let spot = intersections[ 0 ];
 		if ( spot.object === this._target ) {
@@ -157,17 +149,7 @@ class DirectionControl extends ObjectControl {
 
 		} else {
 
-			if ( this._target ) {
-
-				this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-			}
-
-			// new target
-			this._target = spot.object;
-			this._startPos.copy( spot.point );
-
-			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+			this.endHandler( event );
 
 		}
 

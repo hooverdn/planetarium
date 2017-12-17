@@ -134,10 +134,20 @@ function init() {
 	dodecaIcosa.rotateDual( Math.PI / 2, 0, 0 );
 	dodecaIcosa.addTo( scene );
 
-	const controlledObjects =
-		[ new ControlledObjectWrapper( tetraTetra.group, 8 ).sphere,
-		  new ControlledObjectWrapper( cubeOcta.group, 8 ).sphere,
-		  new ControlledObjectWrapper( dodecaIcosa.group, 8 ).sphere ];
+	const controlledObjectWrappers = [
+
+		new ControlledObjectWrapper( tetraTetra.group, 8, 0xffff7f ),
+		new ControlledObjectWrapper( cubeOcta.group, 8, 0xffff7f ),
+		new ControlledObjectWrapper( dodecaIcosa.group, 8, 0xffff7f )
+
+	];
+
+
+	const controlledObjects = controlledObjectWrappers.map(	function ( wrapper ) {
+
+		return wrapper.sphere;
+
+	} );
 
 	const objectControl = new ObjectControlManager(
 		camera,
@@ -145,14 +155,12 @@ function init() {
 		controlledObjects
 	);
 	const rotationControlMouse = new RotationControl();
-	const rotationControlTouch = new RotationControl();
-	const rotationControlMouse2 = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControlMouse );
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   rotationControlMouse2 );
-	objectControl.addTouchControl( 1, rotationControlTouch );
+								   rotationControlMouse );
+	objectControl.addTouchControl( 1, rotationControlMouse );
 
 	const distanceMouseControl = new DistanceMouseControl( camera );
 	const distanceTouchControl = new DistanceTouchControl( camera );
@@ -166,13 +174,19 @@ function init() {
 
 
 	const directionControlMouse = new DirectionControl( camera, renderer );
-	const directionControlMouse2 = new DirectionControl( camera, renderer );
-	const directionControlTouch = new DirectionControl( camera, renderer );
 	//directionControl.addEventListener( 'change', render );
 	objectControl.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControlMouse );
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   directionControlMouse2 );
-	objectControl.addTouchControl( 3, directionControlTouch );
+								   directionControlMouse );
+	objectControl.addTouchControl( 3, directionControlMouse );
+
+	for ( let idx = 0; idx < controlledObjectWrappers.length; idx ++ ) {
+
+		let wrapper = controlledObjectWrappers[ idx ];
+		objectControl.addEventListener( 'start', wrapper.startListener, false );
+		objectControl.addEventListener( 'end', wrapper.endListener, false );
+
+	}
 
 	let tcos = Math.cos( 2 * Math.PI / 3 );
 

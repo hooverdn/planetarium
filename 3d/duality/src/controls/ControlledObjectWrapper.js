@@ -33,22 +33,34 @@ class ControlledObjectWrapper {
 	 *  controlled.  The center of the sphere will be the position of
 	 *  <code>object</code>.
 	 */
-	constructor( object, radius ) {
+	constructor( object, radius, sphereColor ) {
 
 		/** @member { THREE.Object32 } &ndash; THREE.Object32 to be controlled. */
 		this.object = object;
 
-		var sphereGeometry = new THREE.SphereBufferGeometry( radius, 8, 8 );
+		// Geometry and material for transparent sphere.
+
+		// The two 32's are to make the sphere look good if made
+		// visible as a highlight.  For practical use, 8 will do.
+		const sphereGeometry = new THREE.SphereBufferGeometry( radius, 32, 32 );
+		this._material =
+			new THREE.MeshBasicMaterial( {
+
+				color: sphereColor,
+				transparent: true,
+				opacity: 0.0
+
+			} );
 
 		/**
 		 *  @member { THREE.Mesh } &ndash; &ndash; The transparent
 		 *  sphere that stands as proxy for <code>this.object</code>
 		 *  to a control.
 		 */
-		this.sphere = new THREE.Mesh( sphereGeometry, ControlledObjectWrapper.material );
+		this.sphere = new THREE.Mesh( sphereGeometry, this._material );
 		this.sphere.position.copy( object.position );
 
-		var sphere = this.sphere;
+		const sphere = this.sphere;
 
 		function copyPositionAndRotation() {
 
@@ -65,14 +77,52 @@ class ControlledObjectWrapper {
 
 		object.parent.add( this.sphere );
 
+		const scope = this;
+
+		/**
+		 *  Make our sphere partly opaque on receiving a start event
+		 *  in which our sphere appears on the object list.
+		 */
+		this.startListener = function ( event ) {
+
+			if ( ! event.objects || ! Array.isArray( event.objects ) ) return;
+
+			for ( let idx = 0; idx < event.objects.length; idx ++ ) {
+
+				if ( event.objects[ idx ] === scope.sphere ) {
+
+					scope._material.opacity = 0.3;
+					break;
+
+				}
+
+			}
+
+		};
+
+		/**
+		 *  Make our sphere fully transparent on receiving an end
+		 *  event in which our sphere appears on the object list.
+		 */
+		this.endListener = function ( event ) {
+
+			if ( ! event.objects || ! Array.isArray( event.objects ) ) return;
+
+			for ( let idx = 0; idx < event.objects.length; idx ++ ) {
+
+				if ( event.objects[ idx ] === scope.sphere ) {
+
+					scope._material.opacity = 0.0;
+					break;
+
+				}
+
+			}
+
+		};
+
 	}
 
 }
-
-/**
- *  Material to use for the transparent spheres.
- */
-ControlledObjectWrapper.material =
-	new THREE.MeshBasicMaterial( { transparent: true, opacity: 0.0 } );
 
 export default ControlledObjectWrapper;

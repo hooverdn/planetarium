@@ -118,8 +118,15 @@ class DistanceControl extends ObjectControl {
 
 	/**
 	 *  Set the target to <code>null</code> on leaving the control.
+	 *  Emit an end event.
 	 */
 	endHandler() {
+
+		if ( this._target ) {
+
+			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
+
+		}
 
 		this._target = null;
 
@@ -175,25 +182,18 @@ class DistanceMouseControl extends DistanceControl {
 	}
 
 	/**
-	 *  If this control is not enabled, do nothing.  Otherwise:
+	 *  If this control is not enabled, do nothing.
 	 *
-	 *  <ul>
+	 *  <p>Otherwise, if the object in the first intersection is the same
+	 *  as the target, scale the vector from the camera to the target
+	 *  by the square of the standard factor, either down (toward) if
+	 *  the mouse movement was up (y coordinate increased) or up
+	 *  (away) if the mouse movement was down (y coordinate
+	 *  decreased).  Record the current mouse position as the starting
+	 *  point for the next change event.  Emit a change event for the
+	 *  target.
 	 *
-	 *    <li> If the object in the first intersection is the same as
-	 *    the target, scale the vector from the camera to the target
-	 *    by the square of the standard factor, either down (toward)
-	 *    if the mouse movement was up (y coordinate increased) or up
-	 *    (away) if the mouse movement was down (y coordinate
-	 *    decreased).  Record the current mouse position as the
-	 *    starting point for the next change event.  Emit a change
-	 *    event for the target.
-	 *
-	 *    <li>Otherwise set the object in the first intersection as
-	 *    the new target.  Emit an end event for the old target and a
-	 *    start event for the new one.  Record the current mouse
-	 *    position as the starting point for the next change event.
-	 *
-	 *  </ul>
+	 *  <p>Otherwise call the end handler.
 	 *
 	 *  @param {MouseEvent} A mouse move event.
 	 *  @param {Object[]} An array or raycaster intersections
@@ -202,7 +202,7 @@ class DistanceMouseControl extends DistanceControl {
 	 */
 	changeHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return;
+		if ( ! this.enabled || this._target === null ) return;
 
 		let spot = intersections[ 0 ];
 
@@ -219,16 +219,9 @@ class DistanceMouseControl extends DistanceControl {
 
 		} else {
 
-			// new target
-			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-			this._target = spot.object;
-			this._startPos.set( event.clientX, event.clientY );
-			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+			this.endHandler( event );
 
 		}
-
-		return false;
 
 	}
 
@@ -283,17 +276,15 @@ class DistanceTouchControl extends DistanceControl {
 	}
 
 	/**
-	 *  If this control is not enabled, do nothing.  Otherwise:
+	 *  If this control is not enabled, do nothing.
 	 *
-	 *  If the object in the first intersection is not the same as the
-	 *  current target, send an end event for the old target and then
-	 *  proceed as in <code>startHandler</code>.
+	 *  <p>Otherwise, if the object in the first intersection is the
+	 *  same as the current target, find the distance between the
+	 *  first two touches and scale the distance from the camera
+	 *  either up or down, depending on whether the distance between
+	 *  touches has increased or decreased.  Emit a change event.
 	 *
-	 *  If the object in the first intersection is the same as the
-	 *  current target, find the distance between the first two
-	 *  touches and scale the distance from the camera either up or
-	 *  down, depending on whether the distance between touches has
-	 *  increased or decreased.  Emit a change event.
+	 *  <p>Otherwise call the <code>endHandler</code>.
 	 *
 	 *  @param {TouchEvent} event Must be a touch event with at least
 	 *  two touches.
@@ -370,8 +361,10 @@ class DistanceWheelControl extends DistanceControl {
 	}
 
 	/**
-	 *  Scale the vector from the camera to the object in the first
-	 *  intersection up or down by the value returned by
+	 *  If this control is npt emabled, do nothing.
+	 *
+	 *  Otherwise, scale the vector from the camera to the object in
+	 *  the first intersection up or down by the value returned by
 	 *  <code>getScale</code>, provided that the stretch leaves the
 	 *  intersection point inside the camera frustum.
 	 *
