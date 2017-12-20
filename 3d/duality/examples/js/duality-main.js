@@ -11,6 +11,8 @@ import {
 	RotationControl,
 	MOUSE_BUTTONS,
 	ControlledObjectWrapper,
+	CameraMoveControl,
+	CameraDistanceControl,
 
 } from '../../build/js/object-controls.module.js';
 
@@ -179,6 +181,22 @@ function init() {
 	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
 								   directionControlMouse );
 	objectControl.addTouchControl( 3, directionControlMouse );
+
+	const cameraMoveControl = new CameraMoveControl( camera, renderer );
+	objectControl.addMouseControl(
+
+		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.RIGHT,
+		cameraMoveControl
+
+	);
+
+	const cameraDistanceControl = new CameraDistanceControl( camera, renderer );
+	objectControl.addMouseControl(
+
+		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT,
+		cameraDistanceControl
+
+	);
 
 	for ( let idx = 0; idx < controlledObjectWrappers.length; idx ++ ) {
 

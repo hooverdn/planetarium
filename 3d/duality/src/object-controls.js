@@ -5,6 +5,8 @@ import { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
 	from './controls/DistanceControl';
 import RotationControl from './controls/RotationControl';
 import ControlledObjectWrapper from './controls/ControlledObjectWrapper';
+import CameraMoveControl from './controls/CameraMoveControl';
+import CameraDistanceControl from './controls/CameraDistanceControl';
 
 export {
 
@@ -16,5 +18,7 @@ export {
 	DistanceTouchControl,
 	DistanceWheelControl,
 	ControlledObjectWrapper,
+	CameraMoveControl,
+	CameraDistanceControl,
 
 };

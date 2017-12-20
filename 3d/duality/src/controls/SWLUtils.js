@@ -22,9 +22,8 @@
  */
 
 /**
- *  Screen-World-Local Utilities
- *
- *  <p>Utilities to help convert between screen, projected, world and
+ *  @namespace SWLUtils
+ *  Utilities to help convert between screen, projected, world and
  *  local coordinates in Three.js.
  */
 const SWLUtils = {
@@ -245,7 +244,7 @@ const SWLUtils = {
 	 *  the input screen coordinates.
 	 *
 	 */
-	screenCoordsToWorld: function (
+	screenCoordinatesToWorld: function (
 
 		coords,
 		renderer,

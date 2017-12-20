@@ -18,6 +18,7 @@
 
 
 /**
+ *  @namespace MOUSE_BUTTONS
  *  Codes for mouse buttons as used by MouseEvent.buttons.
  */
 export const MOUSE_BUTTONS = {
@@ -114,6 +115,13 @@ class ObjectControlManager {
 		this._domElement = domElement;
 		this._objects = objects || [];
 		this._controls = {
+
+			mouse: [],
+			touch: [],
+			wheel: []
+
+		};
+		this._targetlessControls = {
 
 			mouse: [],
 			touch: [],
@@ -291,6 +299,24 @@ class ObjectControlManager {
 
 	}
 
+	_addTargetlessControls( category, num, controls ) {
+
+		let controlCat = this._targetlessControls[ category ];
+		if ( ! controlCat[ num ] ) {
+
+			controlCat[ num ] = [];
+
+		}
+
+		// XXX: reset all the controls here ?
+		for ( let idx = 0; idx < controls.length; idx ++ ) {
+
+			controlCat[ num ].push( controls[ idx ] );
+
+		}
+
+	}
+
 	/**
 	 *  Append a list of controls to handle mouse events with the given
 	 *  set of buttons pressed.
@@ -304,6 +330,12 @@ class ObjectControlManager {
 	addMouseControl( buttons, ...controls ) {
 
 		this._addControls( 'mouse', buttons, controls );
+
+	}
+
+	addTargetlessMouseControl( buttons, ...controls ) {
+
+		this._addTargetlessControls( 'mouse', buttons, controls );
 
 	}
 
@@ -503,19 +535,27 @@ class ObjectControlManager {
 		} else {
 
 			this._domElement.style.cursor = defaultCursor;
-			this._signalCurrentControls( 'endHandler', event, intersections );
-			return;
+			//return;
 
 		}
 
-		let controlCat = this._controls[ category ];
+		let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
+		//let controlFamily = this._controls;
+		let controlCat = controlFamily[ category ];
 		let controls = controlCat ? controlCat[ num ] || null : null;
 
 		if ( controls !== this._currentControls ) {
 
 			this._signalCurrentControls( 'endHandler', event, intersections, true );
 			this._currentControls = controls;
-			this._signalCurrentControls( 'startHandler', event, intersections );
+
+			if ( [ 'mousedown', 'touchstart', 'wheel' ].includes( event.type ) ) {
+
+				event.preventDefault();
+				event.stopPropagation();
+				this._signalCurrentControls( 'startHandler', event, intersections );
+
+			}
 			return;
 
 		}

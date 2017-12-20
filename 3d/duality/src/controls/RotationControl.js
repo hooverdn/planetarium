@@ -16,7 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-import ObjectControl from './ObjectControl';
+import SingleObjectControl from './SingleObjectControl';
 import SWLUtils from './SWLUtils';
 
 /**
@@ -24,20 +24,16 @@ import SWLUtils from './SWLUtils';
  *  The goal is to rotate the object so that the same point on the
  *  object stays under the mouse or touch.
  */
-class RotationControl extends ObjectControl {
+class RotationControl extends SingleObjectControl {
 
 	constructor() {
 
-		super();
-
-		// Set to false to disable this control
-		this.enabled = true;
+		super( true );
 
 		//
 		// internals
 		//
 
-		this._target = null;
 		this._rotateStart = new THREE.Vector3();
 
 		// these are essentially temporary variables so we don't
@@ -117,15 +113,10 @@ class RotationControl extends ObjectControl {
 	 *
 	 *  @returns <code>false</code>.
 	 */
-	startHandler( event, intersections ) {
+	_doStart( event, intersection ) {
 
-		if ( ! this.enabled ) return;
-
-		var spot = intersections[ 0 ];
-		this._target = spot.object;
-		this._rotateStart.copy( spot.point );
-
-		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+		this._rotateStart.copy( intersection.point );
+		return true;
 
 	}
 
@@ -153,51 +144,21 @@ class RotationControl extends ObjectControl {
 	 *
 	 *  @returns <code>false</code>.
 	 */
-	changeHandler( event, intersections ) {
+	_doChange( event, intersection ) {
 
-		if ( ! this.enabled || this._target === null ) return false;
+		this._rotateEnd.copy( intersection.point );
 
-		var spot = intersections[ 0 ];
-		if ( spot.object === this._target ) {
+		if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
 
-			this._rotateEnd.copy( spot.point );
+			this._rotateStart.copy( this._rotateEnd );
+			return true;
 
-			if ( this._rotate( this._target, this._rotateStart, this._rotateEnd ) ) {
-
-				this._rotateStart.copy( this._rotateEnd );
-				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
-
-			}
 
 		} else {
 
-			this.endHandler( event );
+			return false;
 
 		}
-
-		return false;
-
-	}
-
-
-	/**
-	 *  Called when this control is in a control set that becomes
-	 *  inactive due to a change of mouse buttons or touches.
-	 *
-	 *  <code>The currently controlled object and the rotation
-	 *  starting point are cleared. An "end" event for the controlled
-	 *  object is dispatched.
-	 */
-	endHandler( event ) {
-
-		if ( this._target ) {
-
-			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-		}
-
-		this._target = null;
-		this._rotateStart.set( 0, 0, 0 );
 
 	}
 

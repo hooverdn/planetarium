@@ -26,23 +26,30 @@ class ControlledObjectWrapper {
 	 *  a related sphere will be controlled by any object controllers
 	 *  that we want to use on the given object.
 	 *
-	 *  @param {THREE.Object3D} object &ndash; the object to control.
+	 *  @param {THREE.Object3D} object The object to control.
 	 *
-	 *  @param {number} radius &ndash; the radius of the transparent
+	 *  @param {number} radius The radius of the transparent
 	 *  sphere to create, through which <code>object</code> will be
 	 *  controlled.  The center of the sphere will be the position of
 	 *  <code>object</code>.
 	 */
-	constructor( object, radius, sphereColor ) {
+	constructor( object, radius, sphereColor, sphereSections ) {
 
-		/** @member { THREE.Object32 } &ndash; THREE.Object32 to be controlled. */
+		/** @member {THREE.Object3D} THREE.Object3D to be controlled. */
 		this.object = object;
 
 		// Geometry and material for transparent sphere.
 
-		// The two 32's are to make the sphere look good if made
-		// visible as a highlight.  For practical use, 8 will do.
-		const sphereGeometry = new THREE.SphereBufferGeometry( radius, 32, 32 );
+		// The two 12's are to make the sphere look reasonably good if
+		// made visible as a highlight.  For practical use, 8 will do.
+		sphereSections = sphereSections || 12;
+		const sphereGeometry = new THREE.SphereBufferGeometry(
+
+			radius,
+			sphereSections,
+			sphereSections
+
+		);
 		this._material =
 			new THREE.MeshBasicMaterial( {
 

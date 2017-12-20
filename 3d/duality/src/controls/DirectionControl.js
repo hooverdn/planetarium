@@ -2,7 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import ObjectControl from './ObjectControl';
+import SingleObjectControl from './SingleObjectControl';
 import SWLUtils from './SWLUtils';
 
 /**
@@ -11,7 +11,7 @@ import SWLUtils from './SWLUtils';
  *  touch).  It works by changing the direction from the camera to the
  *  target according to how the pointer moves.
  */
-class DirectionControl extends ObjectControl {
+class DirectionControl extends SingleObjectControl {
 
 	/**
 	 *  Constructor.
@@ -21,12 +21,9 @@ class DirectionControl extends ObjectControl {
 	 */
 	constructor( camera ) {
 
-		super();
+		super( true );
 
 		this._camera = camera;
-
-		// Set this variable to false to disable this control
-		this.enabled = true;
 
 		//
 		// Internals
@@ -103,16 +100,11 @@ class DirectionControl extends ObjectControl {
 	 *  intersections for possible target objects.  Must be defined
 	 *  and nonempty.
 	 */
-	startHandler( event, intersections ) {
+	_doStart( event, intersection ) {
 
-		if ( ! this.enabled ) return;
+		this._startPos.copy( intersection.point );
 
-		let spot = intersections[ 0 ];
-		this._target = spot.object;
-
-		this._startPos.copy( spot.point );
-
-		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+		return true;
 
 	}
 
@@ -131,51 +123,20 @@ class DirectionControl extends ObjectControl {
 	 *  intersections for possible target objects.  Must be defined
 	 *  and nonempty.
 	 */
-	changeHandler( event, intersections ) {
+	_doChange( event, intersection ) {
 
-		if ( ! this.enabled || this._target === null ) return;
+		this._endPos.copy( intersection.point );
 
-		let spot = intersections[ 0 ];
-		if ( spot.object === this._target ) {
+		if ( this._changeDirection() ) {
 
-			this._endPos.copy( spot.point );
-
-			if ( this._changeDirection() ) {
-
-				this._startPos.copy( this._endPos );
-				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
-
-			}
+			this._startPos.copy( this._endPos );
+			return true;
 
 		} else {
 
-			this.endHandler( event );
+			return false;
 
 		}
-
-	}
-
-
-	/**
-	 *  Called when this control is in a control set that becomes
-	 *  inactive due to a change of mouse buttons or touches.
-	 *
-	 *  <code>The currently controlled object and the rotation
-	 *  starting point are cleared. An "end" event for the controlled
-	 *  object is dispatched.
-	 */
-	endHandler() {
-
-		if ( ! this.enabled ) return;
-
-		if ( this._target ) {
-
-			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-		}
-
-		this._target = null;
-		this._startPos.set( 0, 0, 0 );
 
 	}
 

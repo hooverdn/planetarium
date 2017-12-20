@@ -1,9 +1,8 @@
 /*
- *  We don't actually use this class&mdash;they are here to
- *  indicate the interfaces that a control must implement to be
- *  registered as a MouseControl, TouchControl or WheelControl in
- *  ObjectControlManager.  If this were Java, these would be declared
- *  as <code>interface</code>s and they would be the types of
+ *  This class indicates the interfaces that a control must implement
+ *  to be registered as a MouseControl, TouchControl or WheelControl
+ *  in ObjectControlManager.  If this were Java, these would be
+ *  declared as <code>interface</code>s and they would be the types of
  *  arguments to <code>ObjectControlManager.addMouseControl</code>,
  *  etc.
  *

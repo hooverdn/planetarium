@@ -1,16 +1,16 @@
 
-import ObjectControl from './ObjectControl';
+import SingleObjectControl from './SingleObjectControl';
 import SWLUtils from './SWLUtils';
 
 
 /**
  * @author doguleez / http://www.doguleez.com
  */
-class DistanceControl extends ObjectControl {
+class DistanceControl extends SingleObjectControl {
 
 	constructor( camera ) {
 
-		super();
+		super( true );
 
 		this.camera = camera;
 
@@ -48,9 +48,8 @@ class DistanceControl extends ObjectControl {
 
 			let scale = this.getScale( rate );
 			if ( this._v1.y > 0 ) scale = 1 / scale;
-			this.stretchDistance( object, point, scale );
 
-			return true;
+			return this.stretchDistance( object, point, scale );
 
 		}
 
@@ -98,7 +97,11 @@ class DistanceControl extends ObjectControl {
 		if ( this._frustum.containsPoint( this._newPoint ) && this._frustum.containsPoint( this._newPosition ) ) {
 
 			SWLUtils.setWorldCoordinates( object, this._newPosition );
-			this.dispatchEvent( { type: 'change', objects: [ object ] } );
+			return true;
+
+		} else {
+
+			return false;
 
 		}
 
@@ -113,22 +116,6 @@ class DistanceControl extends ObjectControl {
 
 		rate = rate || 1.0;
 		return Math.pow( 0.95, rate );
-
-	}
-
-	/**
-	 *  Set the target to <code>null</code> on leaving the control.
-	 *  Emit an end event.
-	 */
-	endHandler() {
-
-		if ( this._target ) {
-
-			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-		}
-
-		this._target = null;
 
 	}
 
@@ -166,18 +153,11 @@ class DistanceMouseControl extends DistanceControl {
 	 *  indicating the controllable objects under the mouse.  Must be
 	 *  defined and nonempty.
 	 */
-	startHandler( event, intersections ) {
-
-		if ( ! this.enabled ) return;
-
-		let spot = intersections[ 0 ];
-		this._target = spot.object;
+	_doStart( event, intersection ) {
 
 		this._startPos.set( event.clientX, event.clientY );
 
-		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
-
-		return false;
+		return true;
 
 	}
 
@@ -200,26 +180,18 @@ class DistanceMouseControl extends DistanceControl {
 	 *  indicating the controllable objects under the mouse.  Must be
 	 *  defined and nonempty.
 	 */
-	changeHandler( event, intersections ) {
+	_doChange( event, intersection ) {
 
-		if ( ! this.enabled || this._target === null ) return;
+		this._endPos.set( event.clientX, event.clientY );
 
-		let spot = intersections[ 0 ];
+		if ( this.changeDistance( this._target, intersection.point, this._startPos, this._endPos, 2 ) ) {
 
-		if ( spot.object === this._target ) {
-
-			this._endPos.set( event.clientX, event.clientY );
-
-			if ( this.changeDistance( this._target, spot.point, this._startPos, this._endPos, 2 ) ) {
-
-				this._startPos.copy( this._endPos );
-				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
-
-			}
+			this._startPos.copy( this._endPos );
+			return true;
 
 		} else {
 
-			this.endHandler( event );
+			return false;
 
 		}
 
@@ -257,21 +229,14 @@ class DistanceTouchControl extends DistanceControl {
 	 *  intersections for possible target objects.  Must be defined
 	 *  and nonempty.
 	 */
-	startHandler( event, intersections ) {
-
-		if ( ! this.enabled ) return;
-
-		const spot = intersections[ 0 ];
-		this._target = spot.object;
+	_doStart( event, intersection ) {
 
 		this._temp2.set( event.touches[ 0 ].pageX - event.touches[ 1 ].pageX,
 						 event.touches[ 0 ].pageY - event.touches[ 1 ].pageY );
 
 		this._startPos.set( 0, - this._temp2.length() );
 
-		this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
-
-		return false;
+		return true;
 
 	}
 
@@ -293,38 +258,22 @@ class DistanceTouchControl extends DistanceControl {
 	 *  intersections for possible target objects.  Must be defined
 	 *  and nonempty.
 	 */
-	changeHandler( event, intersections ) {
+	_doChange( event, intersection ) {
 
-		if ( ! this.enabled ) return;
+		this._temp2.set( event.touches[ 0 ].pageX - event.touches[ 1 ].pageX,
+						 event.touches[ 0 ].pageY - event.touches[ 1 ].pageY );
+		this._endPos.set( 0, - this._temp2.length() );
 
-		const spot = intersections[ 0 ];
+		if ( this.changeDistance( this._target, intersection.point, this._startPos, this._endPos, 1.5 ) ) {
 
-		if ( spot.object === this._target ) {
-
-			this._temp2.set( event.touches[ 0 ].pageX - event.touches[ 1 ].pageX,
-							 event.touches[ 0 ].pageY - event.touches[ 1 ].pageY );
-			this._endPos.set( 0, - this._temp2.length() );
-
-			if ( this.changeDistance( this._target, spot.point, this._startPos, this._endPos, 1.5 ) ) {
-
-				this._startPos.copy( this._endPos );
-				this.dispatchEvent( { type: 'change', objects: [ this._target ] } );
-
-			}
+			this._startPos.copy( this._endPos );
+			return true;
 
 		} else {
 
-			this.dispatchEvent( { type: 'end', objects: [ this._target ] } );
-
-			// new target
-			this._target = spot.object;
-			this._startPos.set( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
-
-			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+			return false;
 
 		}
-
-		return false;
 
 	}
 
@@ -333,7 +282,10 @@ class DistanceTouchControl extends DistanceControl {
 
 /**
  *  Control to scale the distance between its target object and the
- *  camera using mouse wheel events..
+ *  camera using mouse wheel events.
+ *
+ *  <p>The wheel control does use a target the way other controls do,
+ *  so it isn't really appropriate to send start and end events, so we will just override the <code>startHandler</code> and <code>changeHandler</code>, since we still want to in
  */
 class DistanceWheelControl extends DistanceControl {
 
@@ -378,12 +330,18 @@ class DistanceWheelControl extends DistanceControl {
 		if ( ! this.enabled ) return;
 
 		let intersection = intersections[ 0 ];
+		let target = intersection.object;
 
 		if ( event.deltaY !== 0 ) {
 
 			let scale = this.getScale();
 			if ( event.deltaY < 0 ) scale = 1 / scale;
-			this.stretchDistance( intersection.object, intersection.point, scale );
+
+			if ( this.stretchDistance( target, intersection.point, scale ) ) {
+
+				this.dispatchEvent( { type: 'change', objects: [ target ] } );
+
+			}
 
 		}
 
