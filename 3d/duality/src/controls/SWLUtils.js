@@ -301,4 +301,4 @@ const SWLUtils = {
 let projected = new THREE.Vector3();
 
 
-export default SWLUtils;
+export { SWLUtils };

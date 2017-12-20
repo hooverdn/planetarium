@@ -2,8 +2,8 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import SingleObjectControl from './SingleObjectControl';
-import SWLUtils from './SWLUtils';
+import { SingleObjectControl } from './SingleObjectControl';
+import { SWLUtils } from './SWLUtils';
 
 /**
  *  Control to move a target object relative to the camera based on
@@ -128,4 +128,4 @@ class CameraMoveControl extends SingleObjectControl {
 
 }
 
-export default CameraMoveControl;
+export { CameraMoveControl };

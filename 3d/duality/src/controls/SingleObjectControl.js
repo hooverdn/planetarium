@@ -1,3 +1,5 @@
+import { ObjectControl } from './ObjectControl';
+
 /*
  *  We use this class to
  *  indicate the interfaces that a control must implement to be
@@ -17,7 +19,7 @@
 /**
  *  A class with methods for handling mouse down, move and up events.
  */
-class SingleObjectControl extends THREE.EventDispatcher {
+class SingleObjectControl extends ObjectControl {
 
 	/**
 	 *  Constructor
@@ -226,4 +228,4 @@ class SingleObjectControl extends THREE.EventDispatcher {
 }
 
 
-export default SingleObjectControl;
+export { SingleObjectControl };

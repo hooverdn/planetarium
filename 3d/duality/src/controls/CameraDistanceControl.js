@@ -1,6 +1,6 @@
 
-import SingleObjectControl from './SingleObjectControl';
-import SWLUtils from './SWLUtils';
+import { SingleObjectControl } from './SingleObjectControl';
+import { SWLUtils } from './SWLUtils';
 
 
 /**
@@ -176,4 +176,4 @@ class CameraDistanceControl extends SingleObjectControl {
 
 }
 
-export default CameraDistanceControl;
+export { CameraDistanceControl };

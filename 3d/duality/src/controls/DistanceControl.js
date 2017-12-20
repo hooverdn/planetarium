@@ -1,6 +1,6 @@
 
-import SingleObjectControl from './SingleObjectControl';
-import SWLUtils from './SWLUtils';
+import { SingleObjectControl } from './SingleObjectControl';
+import { SWLUtils } from './SWLUtils';
 
 
 /**

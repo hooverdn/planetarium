@@ -113,4 +113,4 @@ class ObjectControl extends THREE.EventDispatcher {
 }
 
 
-export default ObjectControl;
+export { ObjectControl };

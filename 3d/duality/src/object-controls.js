@@ -1,12 +1,12 @@
-import ObjectControlManager from './controls/ObjectControlManager';
+import { ObjectControlManager } from './controls/ObjectControlManager';
 import { MOUSE_BUTTONS } from './controls/ObjectControlManager';
-import DirectionControl from './controls/DirectionControl';
+import { DirectionControl } from './controls/DirectionControl';
 import { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
 	from './controls/DistanceControl';
-import RotationControl from './controls/RotationControl';
-import ControlledObjectWrapper from './controls/ControlledObjectWrapper';
-import CameraMoveControl from './controls/CameraMoveControl';
-import CameraDistanceControl from './controls/CameraDistanceControl';
+import { RotationControl } from './controls/RotationControl';
+import { ControlledObjectWrapper } from './controls/ControlledObjectWrapper';
+import { CameraMoveControl } from './controls/CameraMoveControl';
+import { CameraDistanceControl } from './controls/CameraDistanceControl';
 
 export {
 

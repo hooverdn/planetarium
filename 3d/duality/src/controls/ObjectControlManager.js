@@ -654,4 +654,4 @@ class ObjectControlManager {
 
 }
 
-export default ObjectControlManager;
+export { ObjectControlManager };

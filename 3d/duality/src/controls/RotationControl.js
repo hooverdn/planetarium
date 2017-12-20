@@ -16,8 +16,8 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-import SingleObjectControl from './SingleObjectControl';
-import SWLUtils from './SWLUtils';
+import { SingleObjectControl } from './SingleObjectControl';
+import { SWLUtils } from './SWLUtils';
 
 /**
  *  Control to rotate an object by dragging mouse or touch over it.
@@ -164,4 +164,4 @@ class RotationControl extends SingleObjectControl {
 
 }
 
-export default RotationControl;
+export { RotationControl };
