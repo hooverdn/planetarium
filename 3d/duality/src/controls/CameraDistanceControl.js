@@ -29,13 +29,10 @@ class CameraDistanceControl extends SingleObjectControl {
 		this._v1 = new THREE.Vector3();
 
 		this._objectWorld = new THREE.Vector3();
+		this._cameraLocal = new THREE.Vector3();
 		this._cameraWorld = new THREE.Vector3();
 		this._stretchVector = new THREE.Vector3();
-		//this._diffVector = new THREE.Vector3();
-		this._newPoint = new THREE.Vector3();
-		this._newPosition = new THREE.Vector3();
 		this._frustum = new THREE.Frustum();
-		this._temp2 = new THREE.Vector2();
 
 	}
 
@@ -48,9 +45,8 @@ class CameraDistanceControl extends SingleObjectControl {
 
 			let scale = this.getScale( rate );
 			if ( this._v1.y > 0 ) scale = 1 / scale;
-			this._stretchDistance( object, point, scale );
+			return this._stretchDistance( object, point, scale );
 
-			return true;
 
 		}
 
@@ -81,25 +77,25 @@ class CameraDistanceControl extends SingleObjectControl {
 	_stretchDistance( object, point, factor ) {
 
 		// Convert to world coords; point is already in world coords.
+		this._cameraLocal.copy( this.camera.position );
 		SWLUtils.getWorldCoordinates( object, this._objectWorld );
 		SWLUtils.getWorldCoordinates( this.camera, this._cameraWorld );
 		this._stretchVector.subVectors( this._objectWorld, this._cameraWorld );
 		this._stretchVector.multiplyScalar( factor );
 
-
-		// New position of camera.
-		this._newPosition.addVectors( this._stretchVector, this._objectWorld );
-
-		// The position to which the raycaster point will be moved.
-		this._newPoint.subVectors( point, this._objectWorld );
-		this._newPoint.add( this._newPosition );
-
+		// new camera position
+		this._cameraWorld.subVectors( this._objectWorld, this._stretchVector );
+		SWLUtils.setWorldCoordinates( this.camera, this._cameraWorld );
 		SWLUtils.computeCameraFrustum( this.camera, this._frustum );
-		if ( this._frustum.containsPoint( this._newPoint ) && this._frustum.containsPoint( this._newPosition ) ) {
+		if ( this._frustum.containsPoint( point ) && this._frustum.containsPoint( this._objectWorld ) ) {
 
-			this._cameraWorld.subVectors( this._objectWorld, this._stretchVector );
-			SWLUtils.setWorldCoordinates( this.camera, this._cameraWorld );
-			this.dispatchEvent( { type: 'change', objects: [ object ] } );
+			return true;
+
+		} else {
+
+			// restore old camera position
+			this.camera.position.copy( this._cameraLocal );
+			return false;
 
 		}
 
@@ -161,16 +157,13 @@ class CameraDistanceControl extends SingleObjectControl {
 		console.log( 'doChange' );
 		this._endPos.set( event.clientX, event.clientY );
 
-		if ( this._changeDistance( this._target, intersection.point, this._startPos, this._endPos, 2 ) ) {
+		let success = this._changeDistance( this._target, intersection.point, this._startPos, this._endPos, 2 );
 
-			this._startPos.copy( this._endPos );
-			return true;
+		// update start pos regardless of success, because non-success
+		// means "no move", not "too small to bother".
+		this._startPos.copy( this._endPos );
 
-		} else {
-
-			return false;
-
-		}
+		return success;
 
 	}
 
