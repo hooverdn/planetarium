@@ -7,6 +7,7 @@ import { RotationControl } from './controls/RotationControl';
 import { ControlledObjectWrapper } from './controls/ControlledObjectWrapper';
 import { CameraMoveControl } from './controls/CameraMoveControl';
 import { CameraDistanceControl } from './controls/CameraDistanceControl';
+import { CameraRotationControl } from './controls/CameraRotationControl';
 
 export {
 
@@ -20,5 +21,6 @@ export {
 	ControlledObjectWrapper,
 	CameraMoveControl,
 	CameraDistanceControl,
+	CameraRotationControl,
 
 };

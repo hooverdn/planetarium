@@ -21,7 +21,7 @@ class CameraMoveControl extends SingleObjectControl {
 	 */
 	constructor( camera ) {
 
-		super();
+		super( true );
 
 		this._camera = camera;
 
@@ -69,17 +69,40 @@ class CameraMoveControl extends SingleObjectControl {
 	 *  Move the current target by adding these angles to its current
 	 *  spherical angles relative to the camera.
 	 */
+	// _changeDirection() {
+
+	// 	SWLUtils.getWorldCoordinates( this._target, this._targetWorld );
+	// 	SWLUtils.getWorldCoordinates( this._camera, this._cameraWorld );
+
+	// 	this._v0.subVectors( this._endPos, this._startPos );
+	// 	this._v1.subVectors( this._targetWorld, this._cameraWorld ).normalize();
+	// 	this._v0.projectOnPlane( this._v1 );
+
+	// 	this._v0.multiplyScalar( 1.5 );
+	// 	this._cameraWorld.sub( this._v0 );
+	// 	SWLUtils.setWorldCoordinates( this._camera, this._cameraWorld );
+
+	// 	return true;
+
+	// }
 	_changeDirection() {
 
 		SWLUtils.getWorldCoordinates( this._target, this._targetWorld );
 		SWLUtils.getWorldCoordinates( this._camera, this._cameraWorld );
 
-		this._v0.subVectors( this._endPos, this._startPos );
-		this._v1.subVectors( this._targetWorld, this._cameraWorld ).normalize();
-		this._v0.projectOnPlane( this._v1 );
+		this._v0.subVectors( this._cameraWorld, this._targetWorld );
+		this._v1.subVectors( this._cameraWorld, this._startPos );
+		this._v2.subVectors( this._cameraWorld, this._endPos );
 
-		this._v0.multiplyScalar( 1.5 );
-		this._cameraWorld.sub( this._v0 );
+		this._s0.setFromVector3( this._v0 );
+		this._s1.setFromVector3( this._v1 );
+		this._s2.setFromVector3( this._v2 );
+
+		this._s0.phi += this._s2.phi - this._s1.phi;
+		this._s0.theta += this._s2.theta - this._s1.theta;
+
+		this._cameraWorld.setFromSpherical( this._s0 );
+		this._cameraWorld.add( this._targetWorld );
 		SWLUtils.setWorldCoordinates( this._camera, this._cameraWorld );
 
 		return true;
@@ -121,6 +144,9 @@ class CameraMoveControl extends SingleObjectControl {
 	_doChange( event, intersection ) {
 
 		this._endPos.copy( intersection.point );
+
+		// _startPos should have moved to approximately _endPos.  Do
+		// we need to adjust _startPos at all?
 
 		return this._changeDirection();
 

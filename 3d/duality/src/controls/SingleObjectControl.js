@@ -37,7 +37,7 @@ class SingleObjectControl extends ObjectControl {
 		 *  target as long as it is under the mouse, even if it is
 		 *  behind other objects.
 		 */
-		this._allowNonTop = !! allowNonTop;
+		this._allowNonTop = allowNonTop === undefined ? true : !! allowNonTop;
 
 		/**
 		 *  @member enabled
