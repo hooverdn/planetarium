@@ -16,30 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-
-/**
- *  @namespace MOUSE_BUTTONS
- *  Codes for mouse buttons as used by MouseEvent.buttons.
- */
-export const MOUSE_BUTTONS = {
-
-	// Official names
-	PRIMARY: 1,
-	SECONDARY: 2,
-	AUXILIARY: 4,
-	FOURTH: 8,
-	FIFTH: 16,
-
-	// Common names
-	LEFT: 1,
-	RIGHT: 2,
-	MIDDLE: 4,
-	WHEEL: 4,
-	BACK: 8,
-	FORWARD: 16,
-
-};
-
+import { MOUSE_BUTTONS } from '../utils/PointerUtils.js';
 
 const pointerCursor = 'pointer';
 const defaultCursor = 'default';
@@ -539,8 +516,8 @@ class ObjectControlManager {
 
 		}
 
-		let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
-		//let controlFamily = this._controls;
+		//let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
+		let controlFamily = this._controls;
 		let controlCat = controlFamily[ category ];
 		let controls = controlCat ? controlCat[ num ] || null : null;
 

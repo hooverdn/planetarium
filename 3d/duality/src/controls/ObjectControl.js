@@ -19,6 +19,18 @@
 class ObjectControl extends THREE.EventDispatcher {
 
 	/**
+	 *  @param {boolean} [enabled=true] Whether this control will
+	 *  start off being enabled.
+	 */
+	constructor( enabled ) {
+
+		super();
+
+		this.enabled = enabled === undefined ? true : !! enabled;
+
+	}
+
+	/**
 	 *  Signal the control that it is in the new control set when the
 	 *  ObjectControlManager changes control sets.
 	 *

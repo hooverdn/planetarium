@@ -3,7 +3,7 @@
  */
 
 import { SingleObjectControl } from './SingleObjectControl';
-import { SWLUtils } from './SWLUtils';
+import { SWLUtils } from '../utils/SWLUtils';
 
 /**
  *  Control to move a target object relative to the camera based on

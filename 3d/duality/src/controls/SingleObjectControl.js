@@ -27,10 +27,12 @@ class SingleObjectControl extends ObjectControl {
 	 *  @param {boolean} [allowNonTop=true] If true, the control will
 	 *  continue to control its target even if it is behind other
 	 *  objects.
+	 *  @param {boolean} [enabled=true] Whether the control will be
+	 *  enabled initially.
 	 */
-	constructor( allowNonTop ) {
+	constructor( allowNonTop, enabled ) {
 
-		super();
+		super( enabled );
 
 		/**
 		 *  @member _allowNonTop If true, continue controlling the
@@ -38,12 +40,6 @@ class SingleObjectControl extends ObjectControl {
 		 *  behind other objects.
 		 */
 		this._allowNonTop = allowNonTop === undefined ? true : !! allowNonTop;
-
-		/**
-		 *  @member enabled
-		 *  Whether this control is enabled.
-		 */
-		this.enabled = true;
 
 		/**
 		 *  @member _target
@@ -80,7 +76,7 @@ class SingleObjectControl extends ObjectControl {
 	 */
 	startHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return;
+		if ( ! this.enabled || intersections.length === 0 ) return;
 
 		let intersection = intersections[ 0 ];
 		this._target = intersection.object;
@@ -135,7 +131,8 @@ class SingleObjectControl extends ObjectControl {
 		if ( ! this.enabled || this._target === null ) return;
 
 		const len = intersections.length;
-
+		if ( len === 0 ) return endHandler( event );
+		
 		let idx = 0;
 		let found = this._target === intersections[ 0 ].object;
 

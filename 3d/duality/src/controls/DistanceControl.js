@@ -1,6 +1,6 @@
 
 import { SingleObjectControl } from './SingleObjectControl';
-import { SWLUtils } from './SWLUtils';
+import { SWLUtils } from '../utils/SWLUtils';
 
 
 /**
@@ -153,7 +153,7 @@ class DistanceMouseControl extends DistanceControl {
 	 *  indicating the controllable objects under the mouse.  Must be
 	 *  defined and nonempty.
 	 */
-	_doStart( event, intersection ) {
+	_doStart( event /* , intersection */ ) {
 
 		this._startPos.set( event.clientX, event.clientY );
 
@@ -229,7 +229,7 @@ class DistanceTouchControl extends DistanceControl {
 	 *  intersections for possible target objects.  Must be defined
 	 *  and nonempty.
 	 */
-	_doStart( event, intersection ) {
+	_doStart( event /*, intersection */ ) {
 
 		this._temp2.set( event.touches[ 0 ].pageX - event.touches[ 1 ].pageX,
 						 event.touches[ 0 ].pageY - event.touches[ 1 ].pageY );
@@ -327,7 +327,7 @@ class DistanceWheelControl extends DistanceControl {
 	 */
 	changeHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return;
+		if ( ! this.enabled || intersections.length === 0 ) return;
 
 		let intersection = intersections[ 0 ];
 		let target = intersection.object;

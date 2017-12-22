@@ -1,5 +1,5 @@
+import { MOUSE_BUTTONS } from './utils/PointerUtils';
 import { ObjectControlManager } from './controls/ObjectControlManager';
-import { MOUSE_BUTTONS } from './controls/ObjectControlManager';
 import { DirectionControl } from './controls/DirectionControl';
 import { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
 	from './controls/DistanceControl';

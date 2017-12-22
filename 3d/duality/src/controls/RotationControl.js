@@ -17,7 +17,7 @@
 // updates.
 
 import { SingleObjectControl } from './SingleObjectControl';
-import { SWLUtils } from './SWLUtils';
+import { SWLUtils } from '../utils/SWLUtils';
 
 /**
  *  Control to rotate an object by dragging mouse or touch over it.
