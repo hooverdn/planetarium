@@ -120,7 +120,11 @@ class ObjectControl extends THREE.EventDispatcher {
 	 *  <code>MouseEvent</code> or a <code>touchend</code>
 	 *  <code>TouchEvent</code>.
 	 */
-	endHandler( event ) {}
+	endHandler( event ) {
+
+		return false;
+
+	}
 
 }
 

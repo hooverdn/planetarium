@@ -126,7 +126,6 @@ class CameraDistanceControl extends SingleObjectControl {
 	 */
 	_doStart( event ) {
 
-		console.log( 'doStart' );
 		this._startPos.set( event.clientX, event.clientY );
 
 		return true;
@@ -154,7 +153,6 @@ class CameraDistanceControl extends SingleObjectControl {
 	 */
 	_doChange( event, intersection ) {
 
-		console.log( 'doChange' );
 		this._endPos.set( event.clientX, event.clientY );
 
 		let success = this._changeDistance( this._target, intersection.point, this._startPos, this._endPos, 2 );

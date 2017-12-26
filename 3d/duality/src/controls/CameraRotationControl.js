@@ -2,16 +2,17 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import { SingleObjectControl } from './SingleObjectControl';
-import { SWLUtils } from './SWLUtils';
+import { TargetlessControl } from './TargetlessControl';
+import { SWLUtils } from '../utils/SWLUtils';
+import { POINTER } from '../utils/PointerUtils';
 
 /**
- *  Control to move a target object relative to the camera based on
- *  change in pointer position (position of the mouse or of the first
- *  touch).  It works by changing the direction from the camera to the
- *  target according to how the pointer moves.
+ *  Control to rotate the camera based on change of object relative to
+ *  the camera based on change in pointer position (position of the
+ *  mouse or of the first touch).  It works by rotating
+ *  the camera in by the negative in the change in direction to the pointer.
  */
-class CameraRotationControl extends SingleObjectControl {
+class CameraRotationControl extends TargetlessControl {
 
 	/**
 	 *  Constructor.
@@ -19,42 +20,24 @@ class CameraRotationControl extends SingleObjectControl {
 	 *  @param {THREE.PerspectiveCamera} camera The camera around
 	 *  which the target object will be rotated.
 	 */
-	constructor( camera ) {
+	constructor( camera, renderer ) {
 
 		super( true );
 
 		this._camera = camera;
-
-		// Set this variable to false to disable this control
-		this.enabled = true;
+		this._renderer = renderer;
 
 		//
 		// Internals
 		//
 
-		// Target object
-		this._target = null;
-
 		// Start position for a move - projection of position of
 		// previous event on target.
-		this._startPos = new THREE.Vector3();
-
-		// Temporaries created once here so we don't need to create
-		// them everytime we need to use them.
+		this._startPos = new THREE.Vector2();
 
 		// End position of a move, world coordinates (projection of
 		// event position on target at time of move.
-		this._endPos = new THREE.Vector3();
-
-		// Vector from camera to target, move start position, and move
-		// end position, world coordinatese.
-		this._q = new THREE.Quaternion();
-		this._v1 = new THREE.Vector3();
-		this._v2 = new THREE.Vector3();
-
-		// World coordinates of target and camera.
-		this._targetWorld = new THREE.Vector3();
-		this._cameraWorld = new THREE.Vector3();
+		this._endPos = new THREE.Vector2();
 
 	}
 
@@ -80,61 +63,110 @@ class CameraRotationControl extends SingleObjectControl {
 	// 	return true;
 
 	// }
-	_rotateCamera() {
 
-		SWLUtils.worldCoordinatesToLocal( this._camera, this._startPos, this._v1 );
-		SWLUtils.worldCoordinatesToLocal( this._camera, this._endPos, this._v2 );
-		this._v1.sub( this._camera.position ).normalize();
-		this._v2.sub( this._camera.position ).normalize();
-		this._q.setFromUnitVectors( this._v2, this._v1 );
 
-		this._camera.quaternion.premultiply( this._q );
+	/**
+	 *  Save the intersection point as the start position for a future
+	 *  move.
+	 *
+	 *  @param {Event} event The event being handled (not used).
+	 *  @param {Object} intersection The raycaster intersection of the
+	 *  event position with the control target.
+	 *
+	 *  @return {boolean} Whether the operation succeeded.  Always true.
+	 */
+	_doStart( event ) {
+
+		POINTER.getEventPosition( event, this._startPos );
 		return true;
 
 	}
 
 	/**
-	 *  It this control is enabled, set the object in the first
-	 *  (zero-th) intersection as the target and set the intersection
-	 *  point as the start position for a future move.  Send a start
-	 *  event for this new target.
+	 *  Rotate the camera by the angle between the vectors
+	 *  camera-start point and camera-current point.  Optionally
+	 *  restrain the rotation so that the camera is always pointing up
+	 *  (no roll) and never goes beyond straight up or straight down.
 	 *
-	 *  @param {Object[]} intersections Array of raycaster
-	 *  intersections for possible target objects.  Must be defined
-	 *  and nonempty.
+	 *  @param {Event} event The event being handled (not used).
+	 *  @param {Object} intersection The raycaster intersection
+	 *  indicating the point under the mouse on the target object.
+	 *
+	 *  @return {boolean} Whether a rotation actually took place.
 	 */
-	_doStart( event, intersection ) {
+	_doChange( event ) {
 
-		this._startPos.copy( intersection.point );
-		return true;
 
-	}
-
-	/**
-	 *  If this control is npt emabled, do nothing.
-	 *
-	 *  <p>Otherwise, if the object in the first intersection is the same as the
-	 *  target, rotate it around the camera by the angle between the
-	 *  vector from the camera to the start position and the vector
-	 *  from the camera to this new intersection point.  Emit a change
-	 *  event for the target.
-	 *
-	 *  <p>Otherwise call the <code>endHandler</code>.
-	 *
-	 *  @param {Object[]} intersections Array of raycaster
-	 *  intersections for possible target objects.  Must be defined
-	 *  and nonempty.
-	 */
-	_doChange( event, intersection ) {
-
-		this._endPos.copy( intersection.point );
+		POINTER.getEventPosition( event, this._endPos );
 		let success = this._rotateCamera();
 
-		//this._startPos.copy( this._endPos );
+		this._startPos.copy( this._endPos );
 		return success;
 
 	}
 
 }
+
+CameraRotationControl.prototype._rotateCamera = function () {
+
+	// Local variables for _rotateCamera - persistent so we don't have
+	// to re-create them each time.
+
+	let q = new THREE.Quaternion();
+	let startUnprojected = new THREE.Vector3();
+	let endUnprojected = new THREE.Vector3();
+
+	return function () {
+
+		SWLUtils.screenCoordinatesToWorld(
+
+			this._startPos,
+			this._renderer,
+			this._camera,
+			startUnprojected
+
+		);
+
+		SWLUtils.screenCoordinatesToWorld(
+
+			this._endPos,
+			this._renderer,
+			this._camera,
+			endUnprojected
+
+		);
+
+		SWLUtils.worldCoordinatesToLocal(
+
+			this._camera,
+			startUnprojected,
+			startUnprojected
+
+		);
+
+		SWLUtils.worldCoordinatesToLocal(
+
+			this._camera,
+			endUnprojected,
+			endUnprojected
+
+		);
+
+		startUnprojected.sub( this._camera.position ).normalize();
+		endUnprojected.sub( this._camera.position ).normalize();
+		q.setFromUnitVectors( endUnprojected, startUnprojected );
+
+		this._camera.quaternion.premultiply( q );
+
+		// keep camera pointing up by eliminating roll
+		// XXX: should this be optional?
+		this._camera.rotation.z = 0;
+		return true;
+
+	};
+
+}();
+
+
 
 export { CameraRotationControl };

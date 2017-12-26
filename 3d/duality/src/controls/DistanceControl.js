@@ -306,9 +306,10 @@ class DistanceWheelControl extends DistanceControl {
 	 */
 	startHandler( event, intersections ) {
 
-		if ( ! this.enabled ) return;
+		if ( ! this.enabled ) return false;
 
 		this.changeHandler( event, intersections );
+		return true;
 
 	}
 
@@ -327,7 +328,7 @@ class DistanceWheelControl extends DistanceControl {
 	 */
 	changeHandler( event, intersections ) {
 
-		if ( ! this.enabled || intersections.length === 0 ) return;
+		if ( ! this.enabled || intersections.length === 0 ) return false;
 
 		let intersection = intersections[ 0 ];
 		let target = intersection.object;
@@ -345,7 +346,7 @@ class DistanceWheelControl extends DistanceControl {
 
 		}
 
-		return false;
+		return true;
 
 	}
 

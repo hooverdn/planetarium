@@ -66,6 +66,7 @@ class TargetlessControl extends ObjectControl {
 
 			this._isActive = true;
 			this.dispatchEvent( { type: 'start', objects: [] } );
+			return true;
 
 		}
 
@@ -111,6 +112,7 @@ class TargetlessControl extends ObjectControl {
 		if ( this._doChange( event ) ) {
 
 			this.dispatchEvent( { type: 'change', objects: [] } );
+			return true;
 
 		}
 
@@ -155,6 +157,7 @@ class TargetlessControl extends ObjectControl {
 
 		this._isActive = false;
 		this._doEnd();
+		return this._isActive;
 
 	}
 

@@ -16,8 +16,6 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-import { MOUSE_BUTTONS } from '../utils/PointerUtils.js';
-
 const pointerCursor = 'pointer';
 const defaultCursor = 'default';
 
@@ -203,12 +201,17 @@ class ObjectControlManager {
 
 			const controls = scope._currentControls;
 			const len = controls ? controls.length : 0;
-
+			let haveActiveControl = false;
 			for ( let idx = 0; idx < len; idx ++ ) {
 
-				controls[ idx ][ handler ]( event, intersections );
+				haveActiveControl =
+					controls[ idx ][ handler ]( event, intersections ) ||
+					haveActiveControl;
 
 			}
+
+			// return whether a control is active
+			return haveActiveControl;
 
 		};
 
@@ -505,16 +508,6 @@ class ObjectControlManager {
 		}
 
 		let intersections = this._getIntersections( clientX, clientY );
-		if ( intersections.length > 0 ) {
-
-			this._domElement.style.cursor = pointerCursor;
-
-		} else {
-
-			this._domElement.style.cursor = defaultCursor;
-			//return;
-
-		}
 
 		//let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
 		let controlFamily = this._controls;
@@ -528,11 +521,25 @@ class ObjectControlManager {
 
 			if ( [ 'mousedown', 'touchstart', 'wheel' ].includes( event.type ) ) {
 
-				event.preventDefault();
-				event.stopPropagation();
-				this._signalCurrentControls( 'startHandler', event, intersections );
+				if ( this._signalCurrentControls( 'startHandler', event, intersections ) ) {
+
+					// one of our controls is active
+					event.preventDefault();
+					event.stopPropagation();
+
+					if ( [ 'mousedown', 'touchstart' ].includes( event.type ) ) {
+
+						this._domElement.style.cursor = pointerCursor;
+
+					}
+
+					return;
+
+				}
 
 			}
+
+			this._domElement.style.cursor = defaultCursor;
 			return;
 
 		}
@@ -541,10 +548,22 @@ class ObjectControlManager {
 
 		if ( len > 0 ) {
 
-			event.preventDefault();
-			event.stopPropagation();
+			if ( this._signalCurrentControls( 'changeHandler', event, intersections ) ) {
 
-			this._signalCurrentControls( 'changeHandler', event, intersections );
+				// one of our controls is active
+				event.preventDefault();
+				event.stopPropagation();
+				//this._domElement.style.cursor = pointerCursor;
+
+			} else {
+
+				this._domElement.style.cursor = defaultCursor;
+
+			}
+
+		} else {
+
+			this._domElement.style.cursor = defaultCursor;
 
 		}
 

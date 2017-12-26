@@ -76,7 +76,7 @@ class SingleObjectControl extends ObjectControl {
 	 */
 	startHandler( event, intersections ) {
 
-		if ( ! this.enabled || intersections.length === 0 ) return;
+		if ( ! this.enabled || intersections.length === 0 ) return false;
 
 		let intersection = intersections[ 0 ];
 		this._target = intersection.object;
@@ -84,14 +84,14 @@ class SingleObjectControl extends ObjectControl {
 		if ( this._doStart( event, intersection ) ) {
 
 			this.dispatchEvent( { type: 'start', objects: [ this._target ] } );
+			return true;
 
 		} else {
 
 			this._target = null;
+			return false;
 
 		}
-
-		return false;
 
 	}
 
@@ -128,11 +128,11 @@ class SingleObjectControl extends ObjectControl {
 	 */
 	changeHandler( event, intersections ) {
 
-		if ( ! this.enabled || this._target === null ) return;
+		if ( ! this.enabled || this._target === null ) return false;
 
 		const len = intersections.length;
-		if ( len === 0 ) return endHandler( event );
-		
+		if ( len === 0 ) return this.endHandler( event );
+
 		let idx = 0;
 		let found = this._target === intersections[ 0 ].object;
 
@@ -165,7 +165,7 @@ class SingleObjectControl extends ObjectControl {
 
 		}
 
-		return false;
+		return found;
 
 	}
 
@@ -212,6 +212,7 @@ class SingleObjectControl extends ObjectControl {
 		}
 
 		this._target = null;
+		return false;
 
 	}
 
