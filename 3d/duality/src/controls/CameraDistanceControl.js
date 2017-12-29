@@ -1,16 +1,16 @@
 
-import { SingleObjectControl } from './SingleObjectControl';
+import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
 
 /**
  * @author doguleez / http://www.doguleez.com
  */
-class CameraDistanceControl extends SingleObjectControl {
+class CameraDistanceControl extends SingleTargetControl {
 
 	constructor( camera ) {
 
-		super( true );
+		super( [ 'mouse' ], true );
 
 		this.camera = camera;
 

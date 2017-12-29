@@ -16,7 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
-import { SingleObjectControl } from './SingleObjectControl';
+import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
 /**
@@ -24,11 +24,11 @@ import { SWLUtils } from '../utils/SWLUtils';
  *  The goal is to rotate the object so that the same point on the
  *  object stays under the mouse or touch.
  */
-class RotationControl extends SingleObjectControl {
+class RotationControl extends SingleTargetControl {
 
 	constructor() {
 
-		super( true );
+		super( [ 'mouse', 'touch' ], true );
 
 		//
 		// internals

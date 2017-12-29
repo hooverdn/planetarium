@@ -1,16 +1,16 @@
 
-import { SingleObjectControl } from './SingleObjectControl';
+import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
 
 /**
  * @author doguleez / http://www.doguleez.com
  */
-class DistanceControl extends SingleObjectControl {
+class DistanceControl extends SingleTargetControl {
 
-	constructor( camera ) {
+	constructor( controlCategories, camera ) {
 
-		super( true );
+		super( controlCategories, true );
 
 		this.camera = camera;
 
@@ -138,7 +138,7 @@ class DistanceMouseControl extends DistanceControl {
 	 */
 	constructor( camera ) {
 
-		super( camera );
+		super( [ 'mouse' ], camera );
 
 	}
 
@@ -210,7 +210,7 @@ class DistanceTouchControl extends DistanceControl {
 
 	constructor( camera ) {
 
-		super( camera );
+		super( [ 'touch' ], camera );
 
 	}
 
@@ -297,7 +297,7 @@ class DistanceWheelControl extends DistanceControl {
 	 */
 	constructor( camera ) {
 
-		super( camera );
+		super( [ 'wheel' ], camera );
 
 	}
 

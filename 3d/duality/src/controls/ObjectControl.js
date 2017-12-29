@@ -19,13 +19,19 @@
 class ObjectControl extends THREE.EventDispatcher {
 
 	/**
+	 *
+	 *  @param {string[]} eventCategories Which event categories this
+	 *  control supports.  These will be things like "mouse", "touch",
+	 *  or "wheel" and are used by the master control to decide
+	 *  whether a control can be added as a mouse, touch, or wheel
+	 *  control, or any kind of control that may be added later.
 	 *  @param {boolean} [enabled=true] Whether this control will
 	 *  start off being enabled.
 	 */
-	constructor( enabled ) {
+	constructor( eventCategories, enabled ) {
 
 		super();
-
+		this.eventCategories = eventCategories.slice();
 		this.enabled = enabled === undefined ? true : !! enabled;
 
 	}
@@ -123,6 +129,31 @@ class ObjectControl extends THREE.EventDispatcher {
 	endHandler( event ) {
 
 		return false;
+
+	}
+
+	supportsEventCategory( eventCategory ) {
+
+		return this.eventCategories.indexOf( eventCategory ) >= 0;
+
+	}
+
+	supportsEvent( event ) {
+
+		let eventType = event.type;
+		let categories = this.eventCategories;
+
+		for ( let idx = 0; idx < categories; idx ++ ) {
+
+			if ( eventType.indexOf( categories[ idx ] ) === 0 ) {
+
+				return true;
+
+			}
+
+		}
+
+		return true;
 
 	}
 

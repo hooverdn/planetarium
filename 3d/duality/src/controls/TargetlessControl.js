@@ -26,9 +26,9 @@ class TargetlessControl extends ObjectControl {
 	 *
 	 *  @param {boolean} [enabled=true] Whether the control will be enabled initially.
 	 */
-	constructor( enabled ) {
+	constructor( controlCategories, enabled ) {
 
-		super( enabled );
+		super( controlCategories, enabled );
 		this._isActive = false;
 
 	}

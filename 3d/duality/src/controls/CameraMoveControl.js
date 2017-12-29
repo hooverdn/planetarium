@@ -2,7 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import { SingleObjectControl } from './SingleObjectControl';
+import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
 /**
@@ -11,7 +11,7 @@ import { SWLUtils } from '../utils/SWLUtils';
  *  touch).  It works by changing the direction from the camera to the
  *  target according to how the pointer moves.
  */
-class CameraMoveControl extends SingleObjectControl {
+class CameraMoveControl extends SingleTargetControl {
 
 	/**
 	 *  Constructor.
@@ -21,7 +21,7 @@ class CameraMoveControl extends SingleObjectControl {
 	 */
 	constructor( camera ) {
 
-		super( true );
+		super( [ 'mouse' ], true );
 
 		this._camera = camera;
 

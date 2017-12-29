@@ -2,6 +2,8 @@
  * @author doguleez / http://www.doguleez.com
  */
 
+import { InvalidArgumentException } from './utils/PointerUtils';
+
 // doguleez: This control is meant as a replacement for the rotation
 // control in OrbitControls.js in case you want to rotate a number of
 // individual objects individually instead of orbiting the camera
@@ -51,7 +53,7 @@ const defaultCursor = 'default';
  *  <p>The subcontrols gathered in this aggregator are expected to
  *  move the objects rather than the camera, but it is possible to
  *  combine object controls with other controls like TrackballControls
- *  or OrbitControls, as the ObjectControlManager will not stop
+ *  or OrbitControls, as the ControlManager will not stop
  *  propagation unless the control list for the category of event that
  *  has occurred is nonempty and there are target objects under the
  *  mouse or touch.  To avoid confusion on the part of the user, it
@@ -62,7 +64,7 @@ const defaultCursor = 'default';
  *  <code>clientY</code>) of <code>event.touch[ 0 ] is used to
  *  determine which objects are affected.
  */
-class ObjectControlManager {
+class ControlManager {
 
 	/**
 	 *  Constructor.
@@ -234,7 +236,7 @@ class ObjectControlManager {
 	//
 
 	/**
-	 *  Remove all event listeners when done with this <code>ObjectControlManager</code>.
+	 *  Remove all event listeners when done with this <code>ControlManager</code>.
 	 */
 	dispose() {
 
@@ -260,8 +262,23 @@ class ObjectControlManager {
      *  'touch', the number of fingers that must be touching.  If
      *  'wheel', the number 0.
 	 *  @param {ObjectControl[]} - The controls to manage.
+	 *  @throws {InvalidArgumentException} If any of the controls does
+	 *  not support event category <code>category</code>.  No controls
+	 *  will be added.
 	 */
 	_addControls( category, num, controls ) {
+
+		const len = controls.length;
+
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			if ( ! controls[ idx ].supportsEventCategory( category ) ) {
+
+				throw new InvalidArgumentException( controls[ idx ].constructor.name + ' does not support event category ' + category );
+
+			}
+
+		}
 
 		let controlCat = this._controls[ category ];
 		if ( ! controlCat[ num ] ) {
@@ -271,7 +288,7 @@ class ObjectControlManager {
 		}
 
 		// XXX: reset all the controls here ?
-		for ( let idx = 0; idx < controls.length; idx ++ ) {
+		for ( let idx = 0; idx < len; idx ++ ) {
 
 			controlCat[ num ].push( controls[ idx ] );
 
@@ -650,4 +667,4 @@ class ObjectControlManager {
 
 }
 
-export { ObjectControlManager };
+export { ControlManager };

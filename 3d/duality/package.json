@@ -1,6 +1,6 @@
 {
   "name": "object-controls",
-  "version": "0.0.0",
+  "version": "0.00.001",
   "description": "A master control that will apply sub-controls to an object that the mouse is over or that is being touched.",
   "main": "build/js/object-controls.min.js",
   "jsnext:main": "build/js/object-controls-module.js",

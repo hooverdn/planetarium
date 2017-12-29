@@ -11,6 +11,14 @@ class InvalidArgumentException extends Error {
 
 }
 
+const EVENT_CATEGORIES = [
+
+	'mouse',
+	'touch',
+	'wheel'
+
+];
+
 
 /**
  *  @namespace MOUSE_BUTTONS
@@ -91,4 +99,11 @@ const POINTER = {
 
 };
 
-export { InvalidArgumentException, MOUSE_BUTTONS, POINTER };
+export {
+
+	InvalidArgumentException,
+	EVENT_CATEGORIES,
+	MOUSE_BUTTONS,
+	POINTER
+
+};

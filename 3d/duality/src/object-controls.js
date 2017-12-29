@@ -1,5 +1,5 @@
-import { MOUSE_BUTTONS } from './utils/PointerUtils';
-import { ObjectControlManager } from './controls/ObjectControlManager';
+import { EVENT_CATEGORIES, MOUSE_BUTTONS } from './utils/PointerUtils';
+import { ControlManager } from './ControlManager';
 import { DirectionControl } from './controls/DirectionControl';
 import { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
 	from './controls/DistanceControl';
@@ -8,10 +8,12 @@ import { ControlledObjectWrapper } from './controls/ControlledObjectWrapper';
 import { CameraMoveControl } from './controls/CameraMoveControl';
 import { CameraDistanceControl } from './controls/CameraDistanceControl';
 import { CameraRotationControl } from './controls/CameraRotationControl';
+import { CameraZoomControl } from './controls/CameraZoomControl';
 
 export {
 
-	ObjectControlManager,
+	ControlManager,
+	EVENT_CATEGORIES,
 	MOUSE_BUTTONS,
 	RotationControl,
 	DirectionControl,
@@ -22,5 +24,6 @@ export {
 	CameraMoveControl,
 	CameraDistanceControl,
 	CameraRotationControl,
+	CameraZoomControl,
 
 };

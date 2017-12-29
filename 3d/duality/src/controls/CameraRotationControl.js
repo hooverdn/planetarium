@@ -22,7 +22,7 @@ class CameraRotationControl extends TargetlessControl {
 	 */
 	constructor( camera, renderer ) {
 
-		super( true );
+		super( [ 'mouse' ], true );
 
 		this._camera = camera;
 		this._renderer = renderer;

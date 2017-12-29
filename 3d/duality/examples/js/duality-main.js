@@ -3,7 +3,7 @@
 //import { webgl, getWebGLErrorMessage } from './three.js/Detector.js';
 import {
 
-	ObjectControlManager,
+	ControlManager,
 	DirectionControl,
 	DistanceMouseControl,
 	DistanceTouchControl,
@@ -14,6 +14,7 @@ import {
 	CameraMoveControl,
 	CameraDistanceControl,
 	CameraRotationControl,
+	CameraZoomControl,
 
 } from '../../build/js/object-controls.module.js';
 
@@ -152,18 +153,18 @@ function init() {
 
 	} );
 
-	const objectControl = new ObjectControlManager(
+	const controlManager = new ControlManager(
 		camera,
 		renderer.domElement,
 		controlledObjects
 	);
-	const rotationControlMouse = new RotationControl();
+	const rotationControl = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
-	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControlMouse );
-	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   rotationControlMouse );
-	objectControl.addTouchControl( 1, rotationControlMouse );
+	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControl );
+	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+								   rotationControl );
+	controlManager.addTouchControl( 1, rotationControl );
 
 	const distanceMouseControl = new DistanceMouseControl( camera );
 	const distanceTouchControl = new DistanceTouchControl( camera );
@@ -171,36 +172,36 @@ function init() {
 	//distanceMouseControl.addEventListener( 'change', render );
 	//distanceTouchControl.addEventListener( 'change', render );
 	//distanceWheelControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceMouseControl );
-	objectControl.addTouchControl( 2, distanceTouchControl );
-	objectControl.addWheelControl( distanceWheelControl );
+	controlManager.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceMouseControl );
+	controlManager.addTouchControl( 2, distanceTouchControl );
+	controlManager.addWheelControl( distanceWheelControl );
 
 
 	const directionControlMouse = new DirectionControl( camera, renderer );
 	//directionControl.addEventListener( 'change', render );
-	objectControl.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControlMouse );
-	objectControl.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+	controlManager.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControlMouse );
+	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
 								   directionControlMouse );
-	objectControl.addTouchControl( 3, directionControlMouse );
+	controlManager.addTouchControl( 3, directionControlMouse );
 
 	const cameraMoveControl = new CameraMoveControl( camera, renderer );
-	objectControl.addMouseControl(
+	controlManager.addMouseControl(
 
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.RIGHT,
 		cameraMoveControl
 
 	);
 
-	const cameraDistanceControl = new CameraDistanceControl( camera, renderer );
-	objectControl.addMouseControl(
+	const cameraZoomControl = new CameraZoomControl( camera, 0.1, 20 );
+	controlManager.addMouseControl(
 
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT,
-		cameraDistanceControl
+		cameraZoomControl
 
 	);
 
 	const cameraRotationControl = new CameraRotationControl( camera, renderer );
-	objectControl.addMouseControl(
+	controlManager.addMouseControl(
 
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
 		cameraRotationControl
@@ -210,8 +211,8 @@ function init() {
 	for ( let idx = 0; idx < controlledObjectWrappers.length; idx ++ ) {
 
 		let wrapper = controlledObjectWrappers[ idx ];
-		objectControl.addEventListener( 'start', wrapper.startListener, false );
-		objectControl.addEventListener( 'end', wrapper.endListener, false );
+		controlManager.addEventListener( 'start', wrapper.startListener, false );
+		controlManager.addEventListener( 'end', wrapper.endListener, false );
 
 	}
 

@@ -19,7 +19,7 @@ import { ObjectControl } from './ObjectControl';
 /**
  *  A class with methods for handling mouse down, move and up events.
  */
-class SingleObjectControl extends ObjectControl {
+class SingleTargetControl extends ObjectControl {
 
 	/**
 	 *  Constructor
@@ -30,9 +30,9 @@ class SingleObjectControl extends ObjectControl {
 	 *  @param {boolean} [enabled=true] Whether the control will be
 	 *  enabled initially.
 	 */
-	constructor( allowNonTop, enabled ) {
+	constructor( controlCategories, allowNonTop, enabled ) {
 
-		super( enabled );
+		super( controlCategories, enabled );
 
 		/**
 		 *  @member _allowNonTop If true, continue controlling the
@@ -226,4 +226,4 @@ class SingleObjectControl extends ObjectControl {
 }
 
 
-export { SingleObjectControl };
+export { SingleTargetControl };
