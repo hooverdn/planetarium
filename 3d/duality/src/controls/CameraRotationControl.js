@@ -20,12 +20,15 @@ class CameraRotationControl extends TargetlessControl {
 	 *  @param {THREE.PerspectiveCamera} camera The camera around
 	 *  which the target object will be rotated.
 	 */
-	constructor( camera, renderer ) {
+	constructor( camera, screenWidth, screenHeight, noRoll, noLoop ) {
 
 		super( [ 'mouse' ], true );
 
 		this._camera = camera;
-		this._renderer = renderer;
+		this._screenWidth = screenWidth;
+		this._screenHeight = screenHeight;
+		this._noRoll = noRoll === undefined ? true : !! noRoll;
+		this._noLoop = noLoop === undefined ? true : !! noLoop;
 
 		//
 		// Internals
@@ -121,7 +124,8 @@ CameraRotationControl.prototype._rotateCamera = function () {
 		SWLUtils.screenCoordinatesToWorld(
 
 			this._startPos,
-			this._renderer,
+			this._screenWidth,
+			this._screenHeight,
 			this._camera,
 			startUnprojected
 
@@ -130,7 +134,8 @@ CameraRotationControl.prototype._rotateCamera = function () {
 		SWLUtils.screenCoordinatesToWorld(
 
 			this._endPos,
-			this._renderer,
+			this._screenWidth,
+			this._screenHeight,
 			this._camera,
 			endUnprojected
 
@@ -160,7 +165,19 @@ CameraRotationControl.prototype._rotateCamera = function () {
 
 		// keep camera pointing up by eliminating roll
 		// XXX: should this be optional?
-		this._camera.rotation.z = 0;
+		if ( this._noRoll ) {
+
+			this._camera.rotation.z = 0;
+
+		}
+		if ( this._noLoop ) {
+
+			let rx = this._camera.rotation.x;
+			this._camera.rotation.x =
+				Math.min( Math.max( rx, - 0.999 * Math.PI / 2 ), 0.999 * Math.PI / 2 );
+
+		}
+
 		return true;
 
 	};

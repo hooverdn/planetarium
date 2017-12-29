@@ -124,10 +124,10 @@ const SWLUtils = {
 	 *  <code>render.domElement</code>.
 	 *
 	 */
-	projectedCoordinatesToScreen: function ( vector, renderer, screen = new THREE.Vector2() ) {
+	projectedCoordinatesToScreen: function ( vector, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
 
-		var widthHalf = 0.5 * renderer.context.canvas.width;
-		var heightHalf = 0.5 * renderer.context.canvas.height;
+		var widthHalf = 0.5 * screenWidth;
+		var heightHalf = 0.5 * screenHeight;
 
 		screen.x = ( vector.x * widthHalf ) + widthHalf;
 		screen.y = 	- ( vector.y * heightHalf ) + heightHalf;
@@ -163,10 +163,10 @@ const SWLUtils = {
 	 *  <code>obj.position</code> will be rendered, or
 	 *  <code>null</code> if it will not be rendered on screen.
 	 */
-	toScreenPosition: function ( obj, camera, renderer, screen = new THREE.Vector2() ) {
+	toScreenPosition: function ( obj, camera, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
 
 		this.getProjectedCoordinates( obj, camera, projected );
-		return this.projectedCoordinatesToScreen( projected, renderer, screen );
+		return this.projectedCoordinatesToScreen( projected, screenWidth, screenHeight, screen );
 
 	},
 
@@ -187,11 +187,11 @@ const SWLUtils = {
 	 *  coordinates to which <code>point</code> will be rendered, or
 	 *  <code>null</code> if the point will not be rendered on screen.
 	 */
-	worldCoordsToScreen: function ( point, camera, renderer, screen = new THREE.Vector2() ) {
+	worldCoordsToScreen: function ( point, camera, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
 
 		point.project( camera );
 
-		return this.projectedCoordinatesToScreen( point, renderer, screen );
+		return this.projectedCoordinatesToScreen( point, screenWidth, screenHeight, screen );
 
 	},
 
@@ -209,10 +209,10 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} a vector containing the projected
 	 *  coordinates.
 	 */
-	screenCoordinatesToProjected: function ( screen, renderer, projected = new THREE.Vector3() ) {
+	screenCoordinatesToProjected: function ( screen, screenWidth, screenHeight, projected = new THREE.Vector3() ) {
 
-		var widthHalf = 0.5 * renderer.context.canvas.width;
-		var heightHalf = 0.5 * renderer.context.canvas.height;
+		var widthHalf = 0.5 * screenWidth;
+		var heightHalf = 0.5 * screenHeight;
 
 		projected.set(
 
@@ -247,14 +247,15 @@ const SWLUtils = {
 	screenCoordinatesToWorld: function (
 
 		coords,
-		renderer,
+		screenWidth,
+		screenHeight,
 		camera,
 		vector = new THREE.Vector3(),
 		plane = - 1
 
 	) {
 
-		this.screenCoordinatesToProjected( coords, renderer, vector );
+		this.screenCoordinatesToProjected( coords, screenWidth, screenHeight, vector );
 
 		vector.z = plane;
 		vector.unproject( camera );

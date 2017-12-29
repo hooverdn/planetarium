@@ -15,8 +15,6 @@ class CameraZoomControl extends TargetlessControl {
 		this.minZoom = minZoom;
 		this.maxZoom = maxZoom;
 
-		console.log( 'Zoom constr camera zoom ' + this.camera.zoom );
-
 		//
 		// internals
 		//
@@ -36,7 +34,7 @@ class CameraZoomControl extends TargetlessControl {
 		if ( this._delta.y !== 0 ) {
 
 			let scale = this.getScale( rate );
-			if ( this._delta.y > 0 ) scale = 1 / scale;
+			if ( this._delta.y < 0 ) scale = 1 / scale;
 			return this._changeZoom1( scale );
 
 
@@ -58,7 +56,6 @@ class CameraZoomControl extends TargetlessControl {
 	 */
 	_changeZoom1( factor ) {
 
-		console.log( 'changeZoom camera zoom ' + this.camera.zoom );
 		let zoom = factor * this.camera.zoom;
 		zoom = Math.max( Math.min( zoom, this.maxZoom ), this.minZoom );
 

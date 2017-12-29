@@ -200,7 +200,10 @@ function init() {
 
 	);
 
-	const cameraRotationControl = new CameraRotationControl( camera, renderer );
+	let screenWidth = renderer.domElement.clientWidth;
+	let screenHeight = renderer.domElement.clientHeight;
+	const cameraRotationControl =
+		  new CameraRotationControl( camera, screenWidth, screenHeight );
 	controlManager.addMouseControl(
 
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,

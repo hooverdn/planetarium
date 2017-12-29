@@ -107,7 +107,7 @@ class TargetlessControl extends ObjectControl {
 	 */
 	changeHandler( event /* , intersections */ ) {
 
-		if ( ! this.enabled && this._isActive ) return;
+		if ( ! ( this.enabled && this._isActive ) ) return;
 
 		if ( this._doChange( event ) ) {
 
