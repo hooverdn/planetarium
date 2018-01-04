@@ -35,24 +35,54 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <!--<script src="http://10.0.0.5:8888/target/target-script-min.js"></script>-->
 
-  <script type="text/javascript" src="js/three.js/three.min.js"></script>
+  <script type="text/javascript">
+
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+
+    function drag(ev) {
+        var left = ev.target.style.left;
+        var top = ev.target.style.top;
+        // units have to be px
+        left = left ? left.substr(0, left.length - 2) : 0;
+        top = top ? top.substr(0, top.length - 2) : 0;
+        var dispX = ev.clientX - left;
+        var dispY = ev.clientY - top;
+        ev.dataTransfer.setData("text", ev.target.id + ',' + dispX + ',' + dispY);
+    }
+
+    function drop(ev) {
+        ev.preventDefault();
+        var text = ev.dataTransfer.getData("text");
+        if (text) {
+            // control panel being dropped
+            var vals = text.split(',');
+            // are "units" always 2 chars?
+            //var data = ev.dataTransfer.getData("text");
+            var dragged = document.getElementById(vals[0]);
+            dragged.style.left = (ev.clientX - vals[1]) + 'px';
+            dragged.style.top = (ev.clientY - vals[2]) + 'px';
+        }
+    }
+
+    // If we are on this page, these should all be false.
+    var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+    var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
+    var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+
+    // Disable mouse events because touch events generate them,
+    // and we don't want duplicates.  This is a very rough test.
+    var disableMouseEvents = isMobile || isAndroid;
+    var disablePPointerEvents = false;
+
+  </script>
+
+  <script type="text/javascript" src="js/three.js/three.js"></script>
   <script type="text/javascript" src="js/three.js/Detector.js"></script>
-  <script type="text/javascript" src="js/CameraControl.js"></script>
-  <script type="text/javascript" src="js/ZoomControl.js"></script>
-  <script type="text/javascript" src="js/utils.js"></script>
-  <script type="text/javascript" src="js/time.js"></script>
-  <script type="text/javascript" src="js/text.js"></script>
-  <script type="text/javascript" src="js/constellations.js"></script>
-  <script type="text/javascript" src="js/stars.js"></script>
-  <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
-  <script type="text/javascript" src="js/planets.js"></script>
 
-  <script type="text/javascript" src="js/settings.js"></script>
-  <script type="text/javascript" src="js/settingsControl.js"></script>
-  <script type="text/javascript" src="js/contextmenu.js"></script>
-  <script type="text/javascript" src="js/geometry.js"></script>
-  <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
-
+  <script src="src/js/planetarium.js" type="module"></script>
+  
   <style>
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
@@ -442,62 +472,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="option" onclick="dismissContextMenu()">Dismiss</span>
     </div>
   </div>
-
-<script type="text/javascript">
-
-    function allowDrop(ev) {
-        ev.preventDefault();
-    }
-
-    function drag(ev) {
-        var left = ev.target.style.left;
-        var top = ev.target.style.top;
-        // units have to be px
-        left = left ? left.substr(0, left.length - 2) : 0;
-        top = top ? top.substr(0, top.length - 2) : 0;
-        var dispX = ev.clientX - left;
-        var dispY = ev.clientY - top;
-        ev.dataTransfer.setData("text", ev.target.id + ',' + dispX + ',' + dispY);
-    }
-
-    function drop(ev) {
-        ev.preventDefault();
-        var text = ev.dataTransfer.getData("text");
-        if (text) {
-            // control panel being dropped
-            var vals = text.split(',');
-            // are "units" always 2 chars?
-            //var data = ev.dataTransfer.getData("text");
-            var dragged = document.getElementById(vals[0]);
-            dragged.style.left = (ev.clientX - vals[1]) + 'px';
-            dragged.style.top = (ev.clientY - vals[2]) + 'px';
-        }
-    }
-
-    // If we are on this page, these should all be false.
-    var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-    var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
-    var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-
-    // Disable mouse events because touch events generate them,
-    // and we don't want duplicates.  This is a very rough test.
-    var disableMouseEvents = isMobile || isAndroid;
-    var disablePPointerEvents = false;
-
-</script>
-
-<script src="js/planetarium.js"></script>
-
-<script>
-    if (Detector.webgl) {
-        window.onload = init;
-    } else {
-        window.onload = function () {
-            var warning = Detector.getWebGLErrorMessage();
-            document.getElementById("WebGL-output").appendChild(warning);
-        };
-    }
-</script>
 
 </body>
 </html>

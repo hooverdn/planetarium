@@ -137,7 +137,7 @@ var constellations = {
            explan: 'Swan',
            neighbors: [ 'Del', 'Dra', 'Lac', 'Lyr', 'Peg', 'Sge', 'Vul', ] },
     Del: { abbr: 'Del', nom: 'Delphinus', gen: 'Delphini',
-           labelPos: [ { latitude: 13, longitude: 315 } ],
+           labelPos: [ { latitude: 15, longitude: 316.5 } ],
            explan: 'Dolphin',
            neighbors: [ 'Equ', 'Peg', 'Sge', 'Vul' ] },
     Dor: { abbr: 'Dor', nom: 'Dorado', gen: 'Doradus',
@@ -149,7 +149,7 @@ var constellations = {
            explan: 'Dragon',
            neighbors: [ 'Her', 'Lyr', 'UMa', 'UMi', ] },
     Equ: { abbr: 'Equ', nom: 'Equuleus', gen: 'Equulei',
-           labelPos: [ { latitude: 5, longitude: 317 } ],
+           labelPos: [ { latitude: 6, longitude: 315 } ],
            explan: 'Foal',
            neighbors: [ 'Peg', ] },
     Eri: { abbr: 'Eri', nom: 'Eridanus', gen: 'Eridani',
@@ -475,7 +475,9 @@ if ( found ) {
     writer.write( '];\n\n' );
 
     writer.write( 'var constellations =\n' );
-    writer.write( JSON.stringify( constellations, undefined, 4 ) );
+    writer.write( JSON.stringify( constellations, undefined, '\t' ) );
+	writer.write( ';\n\n' );
+	writer.write( 'export { colors, constellations };\n' );
 
     writer.end( '' );
 

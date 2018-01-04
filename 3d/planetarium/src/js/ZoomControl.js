@@ -15,7 +15,7 @@
 
 THREE.ZoomControl = function ( domElement ) {
 
-    
+
 	this.domElement = domElement || document;
 
 	// Set to false to disable this control
@@ -28,8 +28,8 @@ THREE.ZoomControl = function ( domElement ) {
 	// Mouse button
 	this.mouseButton = THREE.MOUSE.MIDDLE;
 
-    this.active = false;
-    
+	this.active = false;
+
 	//
 	// public methods
 	//
@@ -61,8 +61,8 @@ THREE.ZoomControl = function ( domElement ) {
 	var zoomDelta = new THREE.Vector2();
 
 	function getZoomScale( rate ) {
-        
-        rate = rate || scope.zoomSpeed;
+
+		rate = rate || scope.zoomSpeed;
 		return Math.pow( 0.95, rate );
 
 	}
@@ -83,14 +83,14 @@ THREE.ZoomControl = function ( domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
-        if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
+		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
-            var scale = getZoomScale();
-            scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+			var scale = getZoomScale();
+			scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
 
-        }
+		}
 
-        zoomStart.copy( zoomEnd );
+		zoomStart.copy( zoomEnd );
 
 	}
 
@@ -98,12 +98,12 @@ THREE.ZoomControl = function ( domElement ) {
 
 	function handleMouseWheel( event ) {
 
-        if ( scope.zoomCallback && event.deltaY !== 0 ) {
+		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
-            var scale = getZoomScale();
-            scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+			var scale = getZoomScale();
+			scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
 
-        }
+		}
 
 	}
 
@@ -130,19 +130,19 @@ THREE.ZoomControl = function ( domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
-        if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
+		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
-            var scale = getZoomScale( 1.5 );
-            scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+			var scale = getZoomScale( 1.5 );
+			scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
 
-        }
+		}
 
 		zoomStart.copy( zoomEnd );
 
 	}
 
 	function handleTouchEnd( event ) {
-    }
+	}
 
 	//
 	// event handlers - FSM: listen for events and reset state
@@ -152,12 +152,12 @@ THREE.ZoomControl = function ( domElement ) {
 
 		if ( scope.enabled === false ) return;
 		if ( scope.enableZoom === false ) return;
-        if ( event.button !== scope.mouseButton ) return;
+		if ( event.button !== scope.mouseButton ) return;
 
 		event.preventDefault();
 
-        handleMouseDownZoom( event );
-        scope.active = true;
+		handleMouseDownZoom( event );
+		scope.active = true;
 
 		document.addEventListener( 'mousemove', onMouseMove, false );
 		document.addEventListener( 'mouseup', onMouseUp, false );
@@ -168,7 +168,7 @@ THREE.ZoomControl = function ( domElement ) {
 
 		if ( scope.enabled === false ) return;
 		if ( scope.enableZoom === false ) return;
-        //if ( event.button !== scope.mouseButton ) return;
+		//if ( event.button !== scope.mouseButton ) return;
 		if ( scope.active === false ) return;
 
 		event.preventDefault();
@@ -186,7 +186,7 @@ THREE.ZoomControl = function ( domElement ) {
 		document.removeEventListener( 'mousemove', onMouseMove, false );
 		document.removeEventListener( 'mouseup', onMouseUp, false );
 
-        scope.active = false;
+		scope.active = false;
 
 	}
 
@@ -209,19 +209,19 @@ THREE.ZoomControl = function ( domElement ) {
 
 		switch ( event.touches.length ) {
 
-			case 2:
+		case 2:
 
-				if ( scope.enableZoom === false ) return;
+			if ( scope.enableZoom === false ) return;
 
-				handleTouchStartZoom( event );
+			handleTouchStartZoom( event );
 
 		    	scope.active = true;
 
-				break;
+			break;
 
-			default:
+		default:
 
-				scope.active = false;
+			scope.active = false;
 
 		}
 
@@ -235,13 +235,13 @@ THREE.ZoomControl = function ( domElement ) {
 
 		switch ( event.touches.length ) {
 
-			case 2:
+		case 2:
 			    event.preventDefault();
 			    event.stopPropagation();
-				handleTouchMoveZoom( event );
-				break;
+			handleTouchMoveZoom( event );
+			break;
 
-			default:
+		default:
 				//scope.active = false;
 
 		}
@@ -270,5 +270,16 @@ THREE.ZoomControl = function ( domElement ) {
 THREE.ZoomControl.prototype = Object.create( THREE.EventDispatcher.prototype );
 THREE.ZoomControl.prototype.constructor = THREE.ZoomControl;
 
-THREE.ZoomControl.prototype.enable = function () { this.enabled = true; };
-THREE.ZoomControl.prototype.disable = function () { this.enabled = false; };
+THREE.ZoomControl.prototype.enable = function () {
+
+	this.enabled = true;
+
+};
+THREE.ZoomControl.prototype.disable = function () {
+
+	this.enabled = false;
+
+};
+
+
+export default THREE.ZoomControl;
