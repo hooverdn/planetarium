@@ -1,0 +1,43 @@
+{
+  "name": "plantarium",
+  "version": "0.00.001",
+  "description": "A star and planet map implemented using three.js.",
+  "main": "js/planetarium.min.js",
+  "jsnext:main": "js/planetarium-module.js",
+  "eslintConfig": {
+    "extends": "mdcs"
+  },
+  "scripts": {
+    "main": "rollup -c",
+    "watch": "rollup -c --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/hooverdn/planetarium.git"
+  },
+  "keywords": [
+    "three.js",
+    "planetarium",
+    "starmap"
+  ],
+  "author": "Doug Hoover <doguleez@gmail.com> (@dawguleez)",
+  "license": "ISC",
+  "homepage": "https://github.com/hooverdn/planetarium#readme",
+  "devDependencies": {
+    "babel-core": "^6.26.0",
+    "babel-plugin-external-helpers": "^6.22.0",
+    "babel-preset-env": "^1.6.1",
+    "eslint-config-mdcs": "^4.2.2",
+    "jsdoc": "^3.5.5",
+    "npm-run-all": "^4.1.2",
+    "rollup": "^0.51.5",
+    "rollup-plugin-babel": "^3.0.2",
+    "rollup-plugin-eslint": "^4.0.0",
+    "rollup-plugin-uglify": "^2.0.1",
+    "rollup-watch": "^4.3.1"
+  },
+  "dependencies": {
+    "marked": "^0.3.6"
+  }
+}
