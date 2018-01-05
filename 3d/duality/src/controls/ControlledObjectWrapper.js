@@ -1,3 +1,5 @@
+import { SphereBufferGeometry, MeshBasicMaterial, Mesh } from 'three.js';
+
 /**
  *	Class to wrap an object we want to control using one or more of our object
  *	controls, so that the object actually being controlled is a
@@ -43,7 +45,7 @@ class ControlledObjectWrapper {
 		// The two 12's are to make the sphere look reasonably good if
 		// made visible as a highlight.  For practical use, 8 will do.
 		sphereSections = sphereSections || 12;
-		const sphereGeometry = new THREE.SphereBufferGeometry(
+		const sphereGeometry = new SphereBufferGeometry(
 
 			radius,
 			sphereSections,
@@ -51,7 +53,7 @@ class ControlledObjectWrapper {
 
 		);
 		this._material =
-			new THREE.MeshBasicMaterial( {
+			new MeshBasicMaterial( {
 
 				color: sphereColor,
 				transparent: true,
@@ -64,7 +66,7 @@ class ControlledObjectWrapper {
 		 *  sphere that stands as proxy for <code>this.object</code>
 		 *  to a control.
 		 */
-		this.sphere = new THREE.Mesh( sphereGeometry, this._material );
+		this.sphere = new Mesh( sphereGeometry, this._material );
 		this.sphere.position.copy( object.position );
 
 		const sphere = this.sphere;

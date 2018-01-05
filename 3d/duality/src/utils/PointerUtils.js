@@ -1,3 +1,4 @@
+import { Vector2 } from 'three.js';
 
 
 class InvalidArgumentException extends Error {
@@ -92,7 +93,7 @@ const POINTER = {
 
 		}
 
-		pos = pos || new THREE.Vector2();
+		pos = pos || new Vector2();
     	pos.set( posX, posY );
 
 	}

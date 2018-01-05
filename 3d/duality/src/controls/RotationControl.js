@@ -16,6 +16,7 @@
 // touch events they should use, the framework signaling overall
 // updates.
 
+import { Quaternion, Vector3 } from 'three.js';
 import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
@@ -34,16 +35,16 @@ class RotationControl extends SingleTargetControl {
 		// internals
 		//
 
-		this._rotateStart = new THREE.Vector3();
+		this._rotateStart = new Vector3();
 
 		// these are essentially temporary variables so we don't
 		// always have to create and destroy them
-		this._rotateEnd = new THREE.Vector3();
-		this._startLocal = new THREE.Vector3();
-		this._endLocal = new THREE.Vector3();
-		this._v1 = new THREE.Vector3();
-		this._v2 = new THREE.Vector3();
-		this._q = new THREE.Quaternion();
+		this._rotateEnd = new Vector3();
+		this._startLocal = new Vector3();
+		this._endLocal = new Vector3();
+		this._v1 = new Vector3();
+		this._v2 = new Vector3();
+		this._q = new Quaternion();
 
 	}
 

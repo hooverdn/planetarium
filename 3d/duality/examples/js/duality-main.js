@@ -1,6 +1,24 @@
 
+import {
 
-//import { webgl, getWebGLErrorMessage } from './three.js/Detector.js';
+	Clock,
+	Color,
+	Group,
+	PerspectiveCamera,
+	PointLight,
+	Scene,
+	Vector3,
+	WebGLRenderer,
+
+	TetrahedronBufferGeometry,
+	BoxBufferGeometry,
+	OctahedronBufferGeometry,
+	DodecahedronBufferGeometry,
+	IcosahedronBufferGeometry,
+
+} from 'three.js';
+
+import { webgl, getWebGLErrorMessage } from 'Detector';
 import {
 
 	ControlManager,
@@ -16,31 +34,31 @@ import {
 	CameraRotationControl,
 	CameraZoomControl,
 
-} from '../../build/js/object-controls.module.js';
+} from 'object-controls';
 
 import DualPair from './DualPair.js';
 
 var fov = 28;
-var origin = new THREE.Vector3( 0, 0, 0 );
+var origin = new Vector3( 0, 0, 0 );
 
 function init() {
 
-	const clock = new THREE.Clock();
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color( 0x3f3f3f );
+	const clock = new Clock();
+	const scene = new Scene();
+	scene.background = new Color( 0x3f3f3f );
 	//const text = document.getElementById( 'text' );
 	const container = document.getElementById( 'webgl' );
 	let height = window.innerHeight;// - text.clientHeight;
 	let width = window.innerWidth;
 
-	const cameraGroup = new THREE.Group();
+	const cameraGroup = new Group();
 	cameraGroup.position.z = 70;
 	scene.add( cameraGroup );
 	let camera;
 
 	if ( width > height ) {
 
-		camera = new THREE.PerspectiveCamera(
+		camera = new PerspectiveCamera(
 			Math.max( fov, 48 * height / width ),
 			width / height,
 			0.1,
@@ -49,7 +67,7 @@ function init() {
 
 	} else {
 
-		camera = new THREE.PerspectiveCamera(
+		camera = new PerspectiveCamera(
 			Math.max( fov * height / width, 48 ),
 			width / height,
 			0.1,
@@ -61,16 +79,16 @@ function init() {
 	cameraGroup.add( camera );
 	camera.lookAt( origin );
 
-	const renderer = new THREE.WebGLRenderer( { antialias: true } );
+	const renderer = new WebGLRenderer( { antialias: true } );
 	renderer.setPixelRatio( window.devicePixelRatio );
 	renderer.setSize( width, height );
 	renderer.setClearColor( 0x000000, 1 );
 	container.appendChild( renderer.domElement );
 
 	const lights = [];
-	lights[ 0 ] = new THREE.PointLight( 0xffffff, 1, 0 );
-	lights[ 1 ] = new THREE.PointLight( 0xffffff, 1, 0 );
-	lights[ 2 ] = new THREE.PointLight( 0xffffff, 1, 0 );
+	lights[ 0 ] = new PointLight( 0xffffff, 1, 0 );
+	lights[ 1 ] = new PointLight( 0xffffff, 1, 0 );
+	lights[ 2 ] = new PointLight( 0xffffff, 1, 0 );
 
 	lights[ 0 ].position.set( 0, 200, 0 );
 	lights[ 1 ].position.set( 100, 200, 100 );
@@ -81,11 +99,11 @@ function init() {
 	scene.add( lights[ 2 ] );
 
 	const tetraTetra = new DualPair(
-		new THREE.TetrahedronBufferGeometry( 7 ),
-		new THREE.TetrahedronBufferGeometry( 7 )
+		new TetrahedronBufferGeometry( 7 ),
+		new TetrahedronBufferGeometry( 7 )
 	);
 
-	const tetraGroup = new THREE.Group();
+	const tetraGroup = new Group();
 	tetraGroup.add( tetraTetra.group );
 
 	if ( width > height ) {
@@ -109,8 +127,8 @@ function init() {
 	scene.add( tetraGroup );
 
 	const cubeOcta = new DualPair(
-		new THREE.BoxBufferGeometry( 12, 12, 12 ),
-		new THREE.OctahedronBufferGeometry( 6 )
+		new BoxBufferGeometry( 12, 12, 12 ),
+		new OctahedronBufferGeometry( 6 )
 	);
 
 	cubeOcta.setPosition( 0, 0, 0 );
@@ -120,8 +138,8 @@ function init() {
 
 	const dodecaIcosa = new DualPair(
 
-		new THREE.DodecahedronBufferGeometry( 8 ),
-		new THREE.IcosahedronBufferGeometry( 8 )
+		new DodecahedronBufferGeometry( 8 ),
+		new IcosahedronBufferGeometry( 8 )
 
 	);
 
@@ -294,7 +312,7 @@ function init() {
 
 }
 
-if ( Detector.webgl ) {
+if ( webgl ) {
 
 	window.onload = init;
 
@@ -302,7 +320,7 @@ if ( Detector.webgl ) {
 
 	window.onload = function () {
 
-		const warning = Detector.getWebGLErrorMessage();
+		const warning = getWebGLErrorMessage();
 		document.getElementById( 'webgl' ).appendChild( warning );
 
 	};

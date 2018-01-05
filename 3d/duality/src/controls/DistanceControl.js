@@ -1,4 +1,5 @@
 
+import { Frustum, Raycaster, Vector2, Vector3 } from 'three.js';
 import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
@@ -14,7 +15,7 @@ class DistanceControl extends SingleTargetControl {
 
 		this.camera = camera;
 
-		this.raycaster = new THREE.Raycaster();
+		this.raycaster = new Raycaster();
 
 		// Set to false to disable this control
 		this.enabled = true;
@@ -23,19 +24,19 @@ class DistanceControl extends SingleTargetControl {
 		// internals
 		//
 
-		this._startPos = new THREE.Vector2();
-		this._endPos = new THREE.Vector2();
+		this._startPos = new Vector2();
+		this._endPos = new Vector2();
 
-		this._v1 = new THREE.Vector3();
+		this._v1 = new Vector3();
 
-		this._objectWorld = new THREE.Vector3();
-		this._cameraWorld = new THREE.Vector3();
-		this._stretchVector = new THREE.Vector3();
-		//this._diffVector = new THREE.Vector3();
-		this._newPoint = new THREE.Vector3();
-		this._newPosition = new THREE.Vector3();
-		this._frustum = new THREE.Frustum();
-		this._temp2 = new THREE.Vector2();
+		this._objectWorld = new Vector3();
+		this._cameraWorld = new Vector3();
+		this._stretchVector = new Vector3();
+		//this._diffVector = new Vector3();
+		this._newPoint = new Vector3();
+		this._newPosition = new Vector3();
+		this._frustum = new Frustum();
+		this._temp2 = new Vector2();
 
 	}
 

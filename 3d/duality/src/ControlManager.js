@@ -2,6 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
+import { Raycaster, Vector2 } from 'three.js';
 import { InvalidArgumentException } from './utils/PointerUtils';
 
 // doguleez: This control is meant as a replacement for the rotation
@@ -110,11 +111,11 @@ class ControlManager {
 		this._prevButtons = 0;
 		this._prevTouches = 0;
 
-		this._raycaster = new THREE.Raycaster();
+		this._raycaster = new Raycaster();
 
 		this.enabled = true;
 
-		this._mouse = new THREE.Vector2();
+		this._mouse = new Vector2();
 
 
 		// Define event handlers here, not to keep them truly private,

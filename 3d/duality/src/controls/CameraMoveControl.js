@@ -2,6 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
+import { Spherical, Vector3 } from 'three.js';
 import { SingleTargetControl } from './SingleTargetControl';
 import { SWLUtils } from '../utils/SWLUtils';
 
@@ -37,29 +38,29 @@ class CameraMoveControl extends SingleTargetControl {
 
 		// Start position for a move - projection of position of
 		// previous event on target.
-		this._startPos = new THREE.Vector3();
+		this._startPos = new Vector3();
 
 		// Temporaries created once here so we don't need to create
 		// them everytime we need to use them.
 
 		// End position of a move, world coordinates (projection of
 		// event position on target at time of move.
-		this._endPos = new THREE.Vector3();
+		this._endPos = new Vector3();
 
 		// Vector from camera to target, move start position, and move
 		// end position, world coordinatese.
-		this._v0 = new THREE.Vector3();
-		this._v1 = new THREE.Vector3();
-		this._v2 = new THREE.Vector3();
+		this._v0 = new Vector3();
+		this._v1 = new Vector3();
+		this._v2 = new Vector3();
 
 		// Spherical coordinates for _v1, _v2, _v3.
-		this._s0 = new THREE.Spherical();
-		this._s1 = new THREE.Spherical();
-		this._s2 = new THREE.Spherical();
+		this._s0 = new Spherical();
+		this._s1 = new Spherical();
+		this._s2 = new Spherical();
 
 		// World coordinates of target and camera.
-		this._targetWorld = new THREE.Vector3();
-		this._cameraWorld = new THREE.Vector3();
+		this._targetWorld = new Vector3();
+		this._cameraWorld = new Vector3();
 
 	}
 

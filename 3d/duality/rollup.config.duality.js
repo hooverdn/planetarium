@@ -3,6 +3,12 @@ import eslint from 'rollup-plugin-eslint';
 import uglify from 'rollup-plugin-uglify';
 
 export default {
+	external: [ 'three.js', 'Detector' ],
+	globals: {
+		'three.js': 'THREE',
+		'Detector': 'Detector',
+		'object-controls': 'OCONTROLS'
+	},
 	input: 'examples/js/duality-main.js',
 	output: [
 		{
@@ -14,6 +20,7 @@ export default {
 		eslint({
 			exclude: [
 				'src/styles/**',
+				'build/js/object-controls.module.js',
 			]
 		}),
 		babel({

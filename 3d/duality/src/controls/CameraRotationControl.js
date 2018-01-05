@@ -2,6 +2,7 @@
  * @author doguleez / http://www.doguleez.com
  */
 
+import { Quaternion, Vector2, Vector3 } from 'three.js';
 import { TargetlessControl } from './TargetlessControl';
 import { SWLUtils } from '../utils/SWLUtils';
 import { POINTER } from '../utils/PointerUtils';
@@ -36,11 +37,11 @@ class CameraRotationControl extends TargetlessControl {
 
 		// Start position for a move - projection of position of
 		// previous event on target.
-		this._startPos = new THREE.Vector2();
+		this._startPos = new Vector2();
 
 		// End position of a move, world coordinates (projection of
 		// event position on target at time of move.
-		this._endPos = new THREE.Vector2();
+		this._endPos = new Vector2();
 
 	}
 
@@ -115,9 +116,9 @@ CameraRotationControl.prototype._rotateCamera = function () {
 	// Local variables for _rotateCamera - persistent so we don't have
 	// to re-create them each time.
 
-	let q = new THREE.Quaternion();
-	let startUnprojected = new THREE.Vector3();
-	let endUnprojected = new THREE.Vector3();
+	let q = new Quaternion();
+	let startUnprojected = new Vector3();
+	let endUnprojected = new Vector3();
 
 	return function () {
 

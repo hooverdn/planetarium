@@ -1,3 +1,6 @@
+import { EventDispatcher } from 'three.js';
+
+
 /*
  *  This class indicates the interfaces that a control must implement
  *  to be registered as a MouseControl, TouchControl or WheelControl
@@ -16,7 +19,7 @@
 /**
  *  A class with methods for handling mouse down, move and up events.
  */
-class ObjectControl extends THREE.EventDispatcher {
+class ObjectControl extends EventDispatcher {
 
 	/**
 	 *

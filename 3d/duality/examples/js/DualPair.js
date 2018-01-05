@@ -1,3 +1,6 @@
+
+import { EdgesGeometry, FrontSide, FlatShading, Group, LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial } from 'three.js';
+
 /**
  *  An way to group two Make meshes for two geometries with two different, but fixed,
  *  materials and put them together in a group.  Draw lines of different but fixed
@@ -12,48 +15,48 @@ class DualPair {
 	constructor( primaryGeom, dualGeom ) {
 
 		const primaryMaterial =
-			  new THREE.MeshLambertMaterial( {
+			  new MeshLambertMaterial( {
 
 				  color: 0x156289,
 				  emissive: 0x072534,
-				  side: THREE.FrontSide,
-				  shading: THREE.FlatShading,
+				  side: FrontSide,
+				  shading: FlatShading,
 				  transparent: false,
 
 			  } );
 
 		const dualMaterial =
-			  new THREE.MeshLambertMaterial( {
+			  new MeshLambertMaterial( {
 
 				  color: 0xea9d76,
 				  emissive: 0x52d444,
-				  side: THREE.FrontSide,
-				  shading: THREE.FlatShading,
+				  side: FrontSide,
+				  shading: FlatShading,
 				  transparent: false,
 
 			  } );
 
-		const primaryMesh = new THREE.Mesh( primaryGeom, primaryMaterial );
+		const primaryMesh = new Mesh( primaryGeom, primaryMaterial );
 		const primaryLines = makeEdgeLines( primaryGeom, 0xffff00 );
-		this.primaryGroup = new THREE.Group();
+		this.primaryGroup = new Group();
 		this.primaryGroup.add( primaryMesh );
 		this.primaryGroup.add( primaryLines );
 
-		const dualMesh = new THREE.Mesh( dualGeom, dualMaterial );
+		const dualMesh = new Mesh( dualGeom, dualMaterial );
 		const dualLines = makeEdgeLines( dualGeom, 0xff00ff );
-		this.dualGroup = new THREE.Group();
+		this.dualGroup = new Group();
 		this.dualGroup.add( dualMesh );
 		this.dualGroup.add( dualLines );
 
-		this.group = new THREE.Group();
+		this.group = new Group();
 		this.group.add( this.primaryGroup );
 		this.group.add( this.dualGroup );
 
 		function makeEdgeLines( geometry, color ) {
 
-			const edges = new THREE.EdgesGeometry( geometry );
-			const lineMaterial = new THREE.LineBasicMaterial( { color: color } );
-			return new THREE.LineSegments( edges, lineMaterial );
+			const edges = new EdgesGeometry( geometry );
+			const lineMaterial = new LineBasicMaterial( { color: color } );
+			return new LineSegments( edges, lineMaterial );
 
 		}
 

@@ -21,6 +21,8 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { Frustum, Matrix4, Vector2, Vector3 } from 'three.js';
+
 /**
  *  @namespace SWLUtils
  *  Utilities to help convert between screen, projected, world and
@@ -42,7 +44,7 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} the position of <code>obj</code> in
 	 *  world coordinates.
 	 */
-	getWorldCoordinates: function ( obj, world = new THREE.Vector3() ) {
+	getWorldCoordinates: function ( obj, world = new Vector3() ) {
 
 		return obj.getWorldPosition( world );
 
@@ -59,7 +61,7 @@ const SWLUtils = {
 
 		obj.parent.updateMatrixWorld();
 		obj.position.copy( world );
-		obj.position.applyMatrix4( new THREE.Matrix4().getInverse( obj.parent.matrixWorld ) );
+		obj.position.applyMatrix4( new Matrix4().getInverse( obj.parent.matrixWorld ) );
 
 	},
 
@@ -76,7 +78,7 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} a vector containing the
 	 *  <code>obj</code>-local conversion of <code>world</code>.
      */
-	worldCoordinatesToLocal: function ( obj, world, local = new THREE.Vector3() ) {
+	worldCoordinatesToLocal: function ( obj, world, local = new Vector3() ) {
 
 		local.copy( world );
 
@@ -96,7 +98,7 @@ const SWLUtils = {
 	 *
 	 *  @returns {THREE.Vector3}
 	 */
-	getProjectedCoordinates: function ( obj, camera, vector = new THREE.Vector3() ) {
+	getProjectedCoordinates: function ( obj, camera, vector = new Vector3() ) {
 
 		vector = this.getWorldCoordinates( obj, vector );
 		vector.project( camera );
@@ -124,7 +126,7 @@ const SWLUtils = {
 	 *  <code>render.domElement</code>.
 	 *
 	 */
-	projectedCoordinatesToScreen: function ( vector, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
+	projectedCoordinatesToScreen: function ( vector, screenWidth, screenHeight, screen = new Vector2() ) {
 
 		var widthHalf = 0.5 * screenWidth;
 		var heightHalf = 0.5 * screenHeight;
@@ -163,7 +165,7 @@ const SWLUtils = {
 	 *  <code>obj.position</code> will be rendered, or
 	 *  <code>null</code> if it will not be rendered on screen.
 	 */
-	toScreenPosition: function ( obj, camera, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
+	toScreenPosition: function ( obj, camera, screenWidth, screenHeight, screen = new Vector2() ) {
 
 		this.getProjectedCoordinates( obj, camera, projected );
 		return this.projectedCoordinatesToScreen( projected, screenWidth, screenHeight, screen );
@@ -187,7 +189,7 @@ const SWLUtils = {
 	 *  coordinates to which <code>point</code> will be rendered, or
 	 *  <code>null</code> if the point will not be rendered on screen.
 	 */
-	worldCoordsToScreen: function ( point, camera, screenWidth, screenHeight, screen = new THREE.Vector2() ) {
+	worldCoordsToScreen: function ( point, camera, screenWidth, screenHeight, screen = new Vector2() ) {
 
 		point.project( camera );
 
@@ -209,7 +211,7 @@ const SWLUtils = {
 	 *  @returns {THREE.Vector3} a vector containing the projected
 	 *  coordinates.
 	 */
-	screenCoordinatesToProjected: function ( screen, screenWidth, screenHeight, projected = new THREE.Vector3() ) {
+	screenCoordinatesToProjected: function ( screen, screenWidth, screenHeight, projected = new Vector3() ) {
 
 		var widthHalf = 0.5 * screenWidth;
 		var heightHalf = 0.5 * screenHeight;
@@ -250,7 +252,7 @@ const SWLUtils = {
 		screenWidth,
 		screenHeight,
 		camera,
-		vector = new THREE.Vector3(),
+		vector = new Vector3(),
 		plane = - 1
 
 	) {
@@ -274,7 +276,7 @@ const SWLUtils = {
 	 *
 	 *  @returns {THREE.Frustum}
 	 */
-	computeCameraFrustum: function ( camera, frustum = new THREE.Frustum() ) {
+	computeCameraFrustum: function ( camera, frustum = new Frustum() ) {
 
 		camera.updateMatrix(); // make sure camera's local matrix is updated
 		camera.updateMatrixWorld(); // make sure camera's world matrix is updated
@@ -282,7 +284,7 @@ const SWLUtils = {
 
 		frustum.setFromMatrix(
 
-			new THREE.Matrix4().multiplyMatrices(
+			new Matrix4().multiplyMatrices(
 
 				camera.projectionMatrix,
 				camera.matrixWorldInverse
@@ -299,7 +301,7 @@ const SWLUtils = {
 
 // Temporary variable in which to compute projected coordinates in
 // toScreenPosition.
-let projected = new THREE.Vector3();
+let projected = new Vector3();
 
 
 export { SWLUtils };

@@ -1,3 +1,5 @@
+import { EventDispatcher } from 'three.js';
+
 /*
  *  We don't actually use these classes&mdash;they are here to
  *  indicate the interfaces that a control must implement to be
@@ -311,7 +313,7 @@ class TouchControl extends THREE.EventDispatcher {
 }
 
 
-class WheelControl extends THREE.ObjectDispatcher {
+class WheelControl extends THREE.EventDispatcher {
 
 	/**
 	 *  Handle a mouse wheel event when the mouse is over the

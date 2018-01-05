@@ -1,4 +1,5 @@
 
+import { Vector2 } from 'three.js';
 import { TargetlessControl } from './TargetlessControl';
 
 
@@ -19,10 +20,10 @@ class CameraZoomControl extends TargetlessControl {
 		// internals
 		//
 
-		this._startPos = new THREE.Vector2();
-		this._endPos = new THREE.Vector2();
+		this._startPos = new Vector2();
+		this._endPos = new Vector2();
 
-		this._delta = new THREE.Vector2();
+		this._delta = new Vector2();
 
 	}
 
