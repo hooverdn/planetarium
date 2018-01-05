@@ -13,7 +13,9 @@
 //    Zoom - middle mouse, or mousewheel / touch: two finger spread or squish
 //    Pan - right mouse, or arrow keys / touch: three finger swipe
 
-THREE.ZoomControl = function ( domElement ) {
+import { MOUSE, Vector2, EventDispatcher } from 'three.js';
+
+let ZoomControl = function ( domElement ) {
 
 
 	this.domElement = domElement || document;
@@ -26,7 +28,7 @@ THREE.ZoomControl = function ( domElement ) {
 	this.zoomSpeed = 1.0;
 
 	// Mouse button
-	this.mouseButton = THREE.MOUSE.MIDDLE;
+	this.mouseButton = MOUSE.MIDDLE;
 
 	this.active = false;
 
@@ -56,9 +58,9 @@ THREE.ZoomControl = function ( domElement ) {
 
 	var zoomChanged = false;
 
-	var zoomStart = new THREE.Vector2();
-	var zoomEnd = new THREE.Vector2();
-	var zoomDelta = new THREE.Vector2();
+	var zoomStart = new Vector2();
+	var zoomEnd = new Vector2();
+	var zoomDelta = new Vector2();
 
 	function getZoomScale( rate ) {
 
@@ -267,19 +269,19 @@ THREE.ZoomControl = function ( domElement ) {
 
 };
 
-THREE.ZoomControl.prototype = Object.create( THREE.EventDispatcher.prototype );
-THREE.ZoomControl.prototype.constructor = THREE.ZoomControl;
+ZoomControl.prototype = Object.create( EventDispatcher.prototype );
+ZoomControl.prototype.constructor = ZoomControl;
 
-THREE.ZoomControl.prototype.enable = function () {
+ZoomControl.prototype.enable = function () {
 
 	this.enabled = true;
 
 };
-THREE.ZoomControl.prototype.disable = function () {
+ZoomControl.prototype.disable = function () {
 
 	this.enabled = false;
 
 };
 
 
-export default THREE.ZoomControl;
+export default ZoomControl;

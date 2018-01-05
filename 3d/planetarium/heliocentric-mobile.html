@@ -40,7 +40,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var isIOS = isApple && isMobile;
         var disableMouseEvents = isMobile;
         var useDoc = false;
-        var disablePPointerEvents = false;
+        // intentionally global
+        disablePPointerEvents = false;
 
         //var click = isApple || !isMobile ? 'click' : 'touchend';
         var click = 'touchend';
@@ -53,22 +54,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     <script type="text/javascript" src="js/three.js/three.min.js"></script>
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
-    <script type="text/javascript" src="js/ZoomControl.js"></script>
-    <script type="text/javascript" src="js/CameraControl.js"></script>
-    <script type="text/javascript" src="js/utils.js"></script>
-    <script type="text/javascript" src="js/time.js"></script>
-    <script type="text/javascript" src="js/text.js"></script>
-    <script type="text/javascript" src="js/constellations.js"></script>
-    <script type="text/javascript" src="js/stars.js"></script>
-    <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
-    <script type="text/javascript" src="js/planets.js"></script>
-
     <script type="text/javascript" src="js/screenfull.min.js"></script>
-    <script type="text/javascript" src="js/settings.js"></script>
-    <script type="text/javascript" src="js/settingsControl.js"></script>
-    <script type="text/javascript" src="js/contextmenu-mobile.js"></script>
-    <script type="text/javascript" src="js/geometry.js"></script>
-    <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
+
+	<script src="js/planetarium.umd.js"></script>
 
     <style>
       body {
@@ -654,7 +642,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
 
     </script>
-    <script src="js/planetarium.js"></script>
 
   </body>
 </html>

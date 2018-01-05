@@ -3,6 +3,11 @@ import eslint from 'rollup-plugin-eslint';
 import uglify from 'rollup-plugin-uglify';
 
 export default {
+	external: [ 'three.js' ],
+	globals: {
+		'three.js': 'THREE',
+		'Detector': 'Detector',
+	},
 	input: 'src/js/planetarium.js',
 	output: [
 		{

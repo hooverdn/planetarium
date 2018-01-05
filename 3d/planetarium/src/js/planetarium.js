@@ -22,6 +22,8 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import * as THREE from 'three.js';
+import { webgl, getWebGLErrorMessage } from 'Detector';
 import {
 
 	ssettings,
@@ -52,10 +54,10 @@ import { initContextMenu } from './ContextMenu.js';
 
 import ZoomControl from './ZoomControl.js';
 
-let xaxis = Utils.xaxis;
-let yaxis = Utils.yaxis;
-let zaxis = Utils.zaxis;
-let origin = Utils.origin;
+const xaxis = Utils.xaxis;
+const yaxis = Utils.yaxis;
+const zaxis = Utils.zaxis;
+const origin = Utils.origin;
 
 const radians = Utils.radians;
 
@@ -69,8 +71,6 @@ let cameraControl = null;
 let zoomControl;
 let constellationDisplay;
 let refresh = null;
-
-let msg = document.getElementById( 'msg' );
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -1218,6 +1218,9 @@ function init() {
 		mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
 
 		raycaster.setFromCamera( mouse, camera );
+
+		let msg = document.getElementById( 'msg' );
+
 		msg.innerHTML = '';
 
 		var displayed = {};
@@ -1508,7 +1511,7 @@ function init() {
 
 }
 
-if ( Detector.webgl ) {
+if ( webgl ) {
 
 	window.onload = init;
 
@@ -1516,7 +1519,7 @@ if ( Detector.webgl ) {
 
 	window.onload = function () {
 
-		var warning = Detector.getWebGLErrorMessage();
+		var warning = getWebGLErrorMessage();
 		document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 	};

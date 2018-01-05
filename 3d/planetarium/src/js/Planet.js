@@ -22,6 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { Vector3 } from 'three.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
 
@@ -191,7 +192,7 @@ Planet.prototype.keplerEclipticCoords = function ( unixtime, T ) {
         ( - sind( omega ) * sind( oMega ) + cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
 	var zecl = sind( omega ) * sind( i ) * xpr + cosd( omega ) * sind( i ) * ypr;
-	this.ecl = new THREE.Vector3( xecl, yecl, zecl );
+	this.ecl = new Vector3( xecl, yecl, zecl );
 
 };
 
@@ -417,7 +418,7 @@ moon.keplerEclipticCoords = function ( unixtime, T ) {
         ( - sind( omega ) * sind( oMega ) + cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
 	var zecl = sind( omega ) * sind( i ) * xpr + cosd( omega ) * sind( i ) * ypr;
-	this.ecl = new THREE.Vector3( xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+	this.ecl = new Vector3( xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
 
 };
 

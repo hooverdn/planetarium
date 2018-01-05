@@ -3,43 +3,48 @@
 
 var contextMenu;
 
-var initContextMenu = function ( onActivate, onDeactivate ) {
+// we should look at screen size among other things to decide how to do the menu
+// do we need an "Android" clause as heliocentric-mobile.html?
+var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
-	'use strict';
+
+
+var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	//
 	// Helper Functions
 	//
 
-	function clickInsideElement( e, className ) {
+	// function clickInsideElement( e, className ) {
 
-		var el = e.srcElement || e.target;
+	// 	var el = e.srcElement || e.target;
 
-		if ( !! el && el.classList ) {
+	// 	if ( !! el && el.classList ) {
 
-			if ( el.classList.contains( className ) ) {
+	// 		if ( el.classList.contains( className ) ) {
 
-				return el;
+	// 			return el;
 
-			} else {
+	// 		} else {
 
-				while ( el = el.parentNode ) {
+	// 			while ( el = el.parentNode ) {
 
-					if ( !! el && el.classList && el.classList.contains( className ) ) {
+	// 				if ( !! el && el.classList && el.classList.contains( className ) ) {
 
-						return el;
+	// 					return el;
 
-					}
+	// 				}
 
-				}
+	// 			}
 
-			}
+	// 		}
 
-		}
+	// 	}
 
-		return false;
+	// 	return false;
 
-	}
+	// }
 
 	function getPosition( e ) {
 
@@ -80,10 +85,6 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 		windowWidth = window.innerWidth;
 		windowHeight = window.innerHeight;
 
-		// we should look at screen size among other things to decide how to do the menu
-		var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-		var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-
 		if ( isMobile && isApple ) {
 
 			menu.style.left = '0px';
@@ -119,24 +120,12 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 	// Core Functions
 	//
 
-	var contextMenuClassName = 'context-menu';
-	var contextMenuItemClassName = 'context-menu__item';
-	var contextMenuLinkClassName = 'context-menu__link';
-
-	var taskItemClassName = 'task';
-	var taskItemInContext;
-
-	var clickCoords;
 	var clickCoordsX;
 	var clickCoordsY;
 
 	//var menuItems = menu.querySelectorAll(".context-menu_item");
-	var menuState = 0;
 	var menuWidth;
 	var menuHeight;
-	var menuPosition;
-	var menuPositionX;
-	var menuPositionY;
 
 	var windowWidth;
 	var windowHeight;
@@ -145,10 +134,13 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function init() {
 
-		contextListener();
-		clickListener();
-		keyupListener();
+		if ( ! isMobile ) {
 
+			contextListener();
+			clickListener();
+			keyupListener();
+
+		}
 		var acc = document.getElementsByClassName( 'accordion' );
 		var i;
 
@@ -217,22 +209,11 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function toggleMenuOff() {
 
-		var menu = document.querySelector( '#controls' );
 		menu.style.display = 'none';
 		menu.removeEventListener( 'mouseenter', onActivate, { passive: false } );
 		menu.removeEventListener( 'mouseleave', onDeactivate, { passive: false } );
 		onDeactivate();
 		//console.log( 'toggleMenuOff' );
-
-	}
-
-	function isMobileApple() {
-
-		var userAgent = navigator.userAgent;
-
-		return userAgent.indexOf( 'Mac OS X' ) >= 0 &&
-            userAgent.indexOf( 'Mobile' ) >= 0;
-
 
 	}
 
@@ -246,7 +227,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 				if ( touches && touches.length !== 1 ) return;
 
-				var clickeElIsLink = clickInsideElement( e, 'controls' );
+				//var clickeElIsLink = clickInsideElement( e, 'controls' );
 
 				// if ( !clickeElIsLink && menuOn() ) {
 				//     toggleMenuOff();
@@ -272,15 +253,9 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	function menuItemListener( link ) {
-
-		toggleMenuOff();
-
-	}
-
 	function menuOn() {
 
-		return menu.style.display === 'block';
+		return isMobile ? window.disablePPointerEvents : menu.style.display === 'block';
 
 	}
 

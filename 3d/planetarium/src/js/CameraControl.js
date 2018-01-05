@@ -7,6 +7,7 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
+import { MOUSE } from 'three.js';
 import Utils from './Utils.js';
 
 var CameraControl = function ( camera, renderer ) {
@@ -40,7 +41,7 @@ var CameraControl = function ( camera, renderer ) {
 	function mousedown( event ) {
 
 		if ( _this.enabled === false ) return;
-		if ( event.button != THREE.MOUSE.LEFT ) return;
+		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
 		event.stopPropagation();
@@ -101,7 +102,7 @@ var CameraControl = function ( camera, renderer ) {
 	function mouseup( event ) {
 
 		if ( _this.enabled === false ) return;
-		if ( event.button != THREE.MOUSE.LEFT ) return;
+		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
 
@@ -123,7 +124,7 @@ var CameraControl = function ( camera, renderer ) {
 	function mousemove( event ) {
 
 		if ( _this.enabled === false ) return;
-		if ( event.button != THREE.MOUSE.LEFT ) return;
+		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
 		event.stopPropagation();

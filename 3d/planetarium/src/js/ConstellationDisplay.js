@@ -22,6 +22,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+import * as THREE from 'three.js';
 import {
 
 	sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune,
@@ -55,68 +56,69 @@ if ( ! log2 ) {
 
 }
 
-function createLabelSprite( color, label, fontSize, opacity, split ) {
 
-	if ( ! label ) return null;
+// function createLabelSprite( color, label, fontSize, opacity, split ) {
 
-	var labels = split ? label.split( ' ' ) : [ label ];
+// 	if ( ! label ) return null;
 
-	fontSize = fontSize || 24;
-	opacity = opacity || baseOpacity;
-	var font = fontSize + 'px sans-serif';
+// 	var labels = split ? label.split( ' ' ) : [ label ];
 
-	var canvas = document.createElement( 'canvas' );
-	var context = canvas.getContext( '2d' );
+// 	fontSize = fontSize || 24;
+// 	opacity = opacity || baseOpacity;
+// 	var font = fontSize + 'px sans-serif';
 
-	context.font = font;
+// 	var canvas = document.createElement( 'canvas' );
+// 	var context = canvas.getContext( '2d' );
 
-	var coascent = stringAscends( label ) ? 0 : fontSize / 8;
-	var codescent = stringDescends( label ) ? 0 : fontSize / 8;
-	var descent = stringDescends( label ) ? fontSize / 8 : 0;
-	var lineHeight = fontSize * 8 / 6 - coascent - codescent;
+// 	context.font = font;
 
-	var height = labels.length * lineHeight;
-	var width = 0;
-	var metrics;
-	var idx;
-	for ( idx = 0; idx < labels.length; idx ++ ) {
+// 	var coascent = stringAscends( label ) ? 0 : fontSize / 8;
+// 	var codescent = stringDescends( label ) ? 0 : fontSize / 8;
+// 	var descent = stringDescends( label ) ? fontSize / 8 : 0;
+// 	var lineHeight = fontSize * 8 / 6 - coascent - codescent;
 
-		metrics = context.measureText( labels[ idx ] );
-		width = Math.max( width, metrics.width );
+// 	var height = labels.length * lineHeight;
+// 	var width = 0;
+// 	var metrics;
+// 	var idx;
+// 	for ( idx = 0; idx < labels.length; idx ++ ) {
 
-	}
+// 		metrics = context.measureText( labels[ idx ] );
+// 		width = Math.max( width, metrics.width );
 
-	canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
-	canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
-	let htOffset = ( canvas.height - height ) / 2;
+// 	}
 
-	context.font = font;
-	context.textAlign = 'center';
-	context.fillStyle = 'rgb(255, 255, 255)';
-	//context.fillText( label, context.width/2, canvas.height - descent - fontSize/4 );
-	for ( idx = 0; idx < labels.length; idx ++ ) {
+// 	canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
+// 	canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
+// 	let htOffset = ( canvas.height - height ) / 2;
 
-		context.fillText(
-			labels[ idx ],
-			canvas.width / 2,
-			htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
-		);
+// 	context.font = font;
+// 	context.textAlign = 'center';
+// 	context.fillStyle = 'rgb(255, 255, 255)';
+// 	//context.fillText( label, context.width/2, canvas.height - descent - fontSize/4 );
+// 	for ( idx = 0; idx < labels.length; idx ++ ) {
 
-	}
+// 		context.fillText(
+// 			labels[ idx ],
+// 			canvas.width / 2,
+// 			htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
+// 		);
 
-	var texture = new THREE.CanvasTexture( canvas );
+// 	}
 
-	var spriteMaterial = new THREE.SpriteMaterial(
-		{ map: texture, color: color, opacity: opacity, side: THREE.FrontSide } );
-	var sprite = new THREE.Sprite( spriteMaterial );
-	sprite.scale.set( canvas.width, canvas.height, 1 );
-	sprite.width = width;
-	sprite.height = height;
-	sprite.radius = height / 2;
+// 	var texture = new THREE.CanvasTexture( canvas );
 
-	return sprite;
+// 	var spriteMaterial = new THREE.SpriteMaterial(
+// 		{ map: texture, color: color, opacity: opacity, side: THREE.FrontSide } );
+// 	var sprite = new THREE.Sprite( spriteMaterial );
+// 	sprite.scale.set( canvas.width, canvas.height, 1 );
+// 	sprite.width = width;
+// 	sprite.height = height;
+// 	sprite.radius = height / 2;
 
-}
+// 	return sprite;
+
+// }
 
 var textureCache = {};
 
@@ -427,59 +429,48 @@ function removeArcInList( arc, arcList ) {
 }
 
 
-var ConstellationDisplay = function ( infoTextGroup, planetInfoGroup,
-	camera, renderer ) {
+class ConstellationDisplay {
 
-	this.infoTextGroup = infoTextGroup;
-	this.camera = camera;
-	this.renderer = renderer;
+	constructor( infoTextGroup, planetInfoGroup, camera, renderer ) {
 
-	this.displayGroups = [];
-	this.shortNameGroup = new THREE.Group();
-	this.commonGroup = new THREE.Group();
-	this.letterGroup = new THREE.Group();
-	this.letterGroup.visible = false;
-	this.shortNameGroup.visible = false;
-	this.commonGroup.visible = false;
-	this.infoTextGroup.add( this.commonGroup );
-	this.infoTextGroup.add( this.letterGroup );
-	this.infoTextGroup.add( this.shortNameGroup );
+		this.infoTextGroup = infoTextGroup;
+		this.camera = camera;
+		this.renderer = renderer;
 
-	this.planetInfoGroup = planetInfoGroup;
-	this.displayGroups.push( this.shortNameGroup );
-	this.displayGroups.push( this.letterGroup );
+		this.displayGroups = [];
+		this.shortNameGroup = new THREE.Group();
+		this.commonGroup = new THREE.Group();
+		this.letterGroup = new THREE.Group();
+		this.letterGroup.visible = false;
+		this.shortNameGroup.visible = false;
+		this.commonGroup.visible = false;
+		this.infoTextGroup.add( this.commonGroup );
+		this.infoTextGroup.add( this.letterGroup );
+		this.infoTextGroup.add( this.shortNameGroup );
 
-	this.displayMode = 0;
-	this.enabled = true;
+		this.planetInfoGroup = planetInfoGroup;
+		this.displayGroups.push( this.shortNameGroup );
+		this.displayGroups.push( this.letterGroup );
 
-};
+		this.displayMode = 0;
+		this.enabled = true;
 
+	}
 
-ConstellationDisplay.prototype = {
-
-	noDisplay: 0,
-	shortNames: 1,
-	all: 2,
-	greekOrBright: 3,
-	bsNos: 4,
-	greekLettersBright: 5,
-	greekLetters: 6,
-	displayModeMax: 3,
-
-	constellationDisplayOn: function () {
+	constellationDisplayOn() {
 
 		// Always show constellation names when display on.
 		return true;
 
-	},
+	}
 
-	displayOff: function () {
+	displayOff() {
 
 		return this.displayMode === this.noDisplay;
 
-	},
+	}
 
-	nextDisplayMode: function () {
+	nextDisplayMode() {
 
 		this.displayMode = ( this.displayMode + 1 ) % this.displayModeMax;
 
@@ -505,10 +496,10 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
 
-	disable: function () {
+	disable() {
 
 		this.enabled = false;
 		this.displayMode = 0;
@@ -519,24 +510,35 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	enable: function () {
+	enable() {
 
 		this.enabled = true;
 
-	},
+	}
 
-	setUpDirection: function () {
+	setUpDirection() {
 
 		this.up = Utils.findScreenUpDirection( this.camera, this.renderer );
 
-	},
+	}
 
-	checkStarNeighbors: function ( star1, arcList, labelName ) {
+	checkStarNeighbors( star1, arcList, labelName ) {
 
-		var planets = [ earth, sun, moon, mercury, venus, mars,
-			jupiter, saturn, uranus, neptune ];
+		var planets = [
+			earth,
+			sun,
+			moon,
+			mercury,
+			venus,
+			mars,
+			jupiter,
+			saturn,
+			uranus,
+			neptune
+		];
+
 		for ( var idx = 0; idx < planets.length; idx ++ ) {
 
 			var planet = planets[ idx ];
@@ -586,9 +588,9 @@ ConstellationDisplay.prototype = {
 
 		return arcList;
 
-	},
+	}
 
-	checkStarNeighbor1: function ( star1, arcList, labelName, star ) {
+	checkStarNeighbor1( star1, arcList, labelName, star ) {
 
 		if ( star && star.mesh && star !== star1 ) {
 
@@ -644,9 +646,9 @@ ConstellationDisplay.prototype = {
 
 		return arcList;
 
-	},
+	}
 
-	checkStarNeighbor: function (
+	checkStarNeighbor(
 
 		star1, arcList, labelName,
 		position, spherical, radius
@@ -698,10 +700,10 @@ ConstellationDisplay.prototype = {
 
 		return arcList;
 
-	},
+	}
 
 
-	checkStarNeighborBox: function (
+	checkStarNeighborBox(
 
 		star1, arcList, labelName,
 		position, spherical, radius,
@@ -741,10 +743,10 @@ ConstellationDisplay.prototype = {
 		arcList = removeArcInList( arc, arcList );
 		return arcList;
 
-	},
+	}
 
 
-	addLabelsToStar: function ( star ) {
+	addLabelsToStar( star ) {
 
 		var letter = greekAlpha[ star.letter ] ||
             ( star.magnitude <= 3.9 ? star.getLetter() : '' );
@@ -771,9 +773,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	addLabelToPlanet: function ( planet ) {
+	addLabelToPlanet( planet ) {
 
 		if ( ! planet.shortNameLabel ) {
 
@@ -781,9 +783,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	removeStarLabels: function ( star ) {
+	removeStarLabels( star ) {
 
 		if ( star.shortNameLabel ) {
 
@@ -794,9 +796,9 @@ ConstellationDisplay.prototype = {
 		this.letterGroup.remove( star.letterLabel );
 		this.commonGroup.remove( star.letterLabel );
 
-	},
+	}
 
-	fuseArcs: function ( arcList ) {
+	fuseArcs( arcList ) {
 
 		// Note: angle pi seem to be due north - shouldn't it be west?
 		var zeroStart, twoPiEnd;
@@ -842,9 +844,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	tryAddStarLabels: function ( star ) {
+	tryAddStarLabels( star ) {
 
 		if ( star.letterLabel && star.shortNameLabel === star.letterLabel ) {
 
@@ -862,15 +864,15 @@ ConstellationDisplay.prototype = {
 			if ( star.letterLabel ) {
 
 				this.tryAddStarLabel( star, 'letterLabel',
-					added ? this.letterGroup : this.commonGroup );
+									  added ? this.letterGroup : this.commonGroup );
 
 			}
 
 		}
 
-	},
+	}
 
-	orientStarLabels: function ( star ) {
+	orientStarLabels( star ) {
 
 		if ( star.letterLabel && star.shortNameLabel === star.letterLabel ) {
 
@@ -892,22 +894,22 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	tryAddStarLabel: function ( star, labelName, labelGroup ) {
+	tryAddStarLabel( star, labelName, labelGroup ) {
 
 		var arcList = this.checkStarNeighbors( star,
-			[ { left: 0, right: twoPi } ],
-			labelName );
+											   [ { left: 0, right: twoPi } ],
+											   labelName );
 
 		if ( arcList.length === 0 && labelName === 'shortNameLabel' ) {
 
 			// if short label not ok, try putting letter instead.
 			star.shortNameLabel = createLabel( star.getNameColor(),
-				star.letterLabel.label );
+											   star.letterLabel.label );
 			arcList = this.checkStarNeighbors( star,
-				[ { left: 0, right: twoPi } ],
-				labelName );
+											   [ { left: 0, right: twoPi } ],
+											   labelName );
 
 		}
 
@@ -970,9 +972,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	orientStarLabel: function ( star, labelName ) {
+	orientStarLabel( star, labelName ) {
 
 		if ( ! star[ labelName ].isSprite ) {
 
@@ -988,9 +990,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	orientConstellationLabels: function ( constellation ) {
+	orientConstellationLabels( constellation ) {
 
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
@@ -1008,9 +1010,9 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	tryAddPlanetLabel: function ( planet ) {
+	tryAddPlanetLabel( planet ) {
 
 		this.planetInfoGroup.remove( planet.shortNameLabel );
 
@@ -1021,10 +1023,10 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
 	// actually, *planets* and stars
-	// displayStarLabels: function () {
+	// displayStarLabels() {
 
 	// 	var items = DisplayItem.prototype.items;
 
@@ -1037,9 +1039,9 @@ ConstellationDisplay.prototype = {
 
 	// 	}
 
-	// },
+	// }
 
-	addConstellationLabels: function () {
+	addConstellationLabels() {
 
 		var constell;
 		var labelObj, labelPos;
@@ -1087,18 +1089,34 @@ ConstellationDisplay.prototype = {
 
 		}
 
-	},
+	}
 
-	updateFrustum: function () {
+	updateFrustum() {
 
 		this.frustum.setFromMatrix(
 			new THREE.Matrix4().multiplyMatrices( this.camera.projectionMatrix,
-				this.camera.matrixWorldInverse )
+												  this.camera.matrixWorldInverse )
 		);
 
-	},
+	}
 
+}
 
-};
+Object.assign(
+	ConstellationDisplay.prototype,
+	{
+
+		noDisplay: 0,
+		shortNames: 1,
+		all: 2,
+		greekOrBright: 3,
+		bsNos: 4,
+		greekLettersBright: 5,
+		greekLetters: 6,
+		displayModeMax: 3,
+
+	}
+);
+
 
 export default ConstellationDisplay;

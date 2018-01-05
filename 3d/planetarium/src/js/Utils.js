@@ -21,6 +21,15 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import {
+
+	Box2 as Box2,
+	Vector2 as Vector2,
+	Vector3 as Vector3,
+	Euler as Euler,
+	Quaternion as Quaternion
+
+} from 'three.js';
 
 class Utils {
 
@@ -55,7 +64,7 @@ class Utils {
 	static quaternionToEuler( q, order ) {
 
 		order = order || 'XYZ';
-		var euler = new THREE.Euler( 0, 0, 0, order );
+		var euler = new Euler( 0, 0, 0, order );
 		euler.setFromQuaternion( q );
 		return euler;
 
@@ -63,13 +72,13 @@ class Utils {
 
 	static getQuaternion( ctr, start, end, q ) {
 
-		var v1 = new THREE.Vector3().subVectors( start, ctr );
+		var v1 = new Vector3().subVectors( start, ctr );
 		v1.normalize();
 
-		var v2 = new THREE.Vector3().subVectors( end, ctr );
+		var v2 = new Vector3().subVectors( end, ctr );
 		v2.normalize();
 
-		q = q || new THREE.Quaternion();
+		q = q || new Quaternion();
 
 		return q.setFromUnitVectors( v1, v2 );
 
@@ -140,7 +149,7 @@ class Utils {
 
 	static getWorldCoordinates( obj, vector ) {
 
-		vector = vector || new THREE.Vector3();
+		vector = vector || new Vector3();
 
 		obj.updateMatrixWorld();
 		vector.setFromMatrixPosition( obj.matrixWorld );
@@ -182,7 +191,7 @@ class Utils {
 		var widthHalf = 0.5 * renderer.context.canvas.width;
 		var heightHalf = 0.5 * renderer.context.canvas.height;
 
-		var vector2 = new THREE.Vector2( ( vector.x * widthHalf ) + widthHalf,
+		var vector2 = new Vector2( ( vector.x * widthHalf ) + widthHalf,
 										 - ( vector.y * heightHalf ) + heightHalf );
 
 		if ( vector2.x >= 0 && vector2.y >= 0 &&
@@ -200,7 +209,7 @@ class Utils {
 
 	static screenCoordsToWorld( coords, camera, renderer ) {
 
-		var vector = Utils.screenCoordinatesToProjected( coords, renderer, new THREE.Vector3() );
+		var vector = Utils.screenCoordinatesToProjected( coords, renderer, new Vector3() );
 
 		vector.z = - 1;
 		vector.unproject( camera );
@@ -214,7 +223,7 @@ class Utils {
 		var widthHalf = 0.5 * renderer.domElement.clientWidth;
 		var heightHalf = 0.5 * renderer.domElement.clientHeight;
 
-		var vector = vector || new THREE.Vector2();
+		var vector = vector || new Vector2();
 		vector.set(
 
 			( coords.x - widthHalf ) / widthHalf,
@@ -240,7 +249,7 @@ class Utils {
 
 	static makeBox( x, y, w, h, box ) {
 
-		box = box || new THREE.Box2();
+		box = box || new Box2();
 		box.min.x = x;
 		box.min.y = y;
 		box.max.x = x + w;
@@ -265,11 +274,11 @@ class Utils {
 
 Utils.sqrt2 = Math.sqrt( 2 );
 
-Utils.origin = new THREE.Vector3( 0, 0, 0 );
+Utils.origin = new Vector3( 0, 0, 0 );
 
-Utils.xaxis = new THREE.Vector3( 1, 0, 0 );
-Utils.yaxis = new THREE.Vector3( 0, 1, 0 );
-Utils.zaxis = new THREE.Vector3( 0, 0, 1 );
+Utils.xaxis = new Vector3( 1, 0, 0 );
+Utils.yaxis = new Vector3( 0, 1, 0 );
+Utils.zaxis = new Vector3( 0, 0, 1 );
 
 
 export default Utils;
