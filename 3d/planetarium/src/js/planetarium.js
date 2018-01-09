@@ -38,14 +38,13 @@ import {
 
 import Utils from './Utils.js';
 import {
-
-	sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune,
 	j2000obliquity,
 	siderealTimeAtGreenwichDegrees,
+	sun, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon
+} from './DecoratedPlanet.js';
 
-} from './Planet.js';
-import Star from './Star.js';
 import { unit, distance } from './Star.js';
+import DecoratedStar from './DecoratedStar';
 
 import { constellations } from './constellations.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
@@ -57,7 +56,6 @@ import ZoomControl from './ZoomControl.js';
 const xaxis = Utils.xaxis;
 const yaxis = Utils.yaxis;
 const zaxis = Utils.zaxis;
-const origin = Utils.origin;
 
 const radians = Utils.radians;
 
@@ -71,6 +69,7 @@ let cameraControl = null;
 let zoomControl;
 let constellationDisplay;
 let refresh = null;
+let pos = new THREE.Vector3();
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -151,6 +150,7 @@ function init() {
 	cameraGroup.add( cameraHelper );
 	scene.add( cameraGroup );
 
+
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
 	// front of stars or sun.
@@ -205,8 +205,7 @@ function init() {
 	// position camera on earth
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
-	camera.position.y = earth.mesh.geometry.parameters.radius + 0.0005;
-	//plane.position.y = earth.mesh.geometry.parameters.radius + 0.0002;
+	camera.position.y = earth.radius * unit + 0.0005;
 	setCameraPosition( unixtime );
 
 	function setLatLong( obj, latitude, longitude, unixtime ) {
@@ -346,8 +345,12 @@ function init() {
 	function addStars() {
 
 		var constell;
-		var star;
 		var constellList = [];
+
+		const zoom = ssettings.get( 'view', 'zoom' );
+		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
+		const baseRadius = ssettings.get( 'stars', 'starradius' );
+		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
 
 		for ( constell in constellations ) {
 
@@ -358,15 +361,38 @@ function init() {
 
 				for ( var idx = 0; idx < stardata.length; idx ++ ) {
 
-					star = stardata[ idx ].star;
 					if ( ! stardata[ idx ].star ) {
 
-						stardata[ idx ].star = new Star( stardata[ idx ] );
+						stardata[ idx ].star =
+							new DecoratedStar( stardata[ idx ],
+											   zoom,
+											   colorLevel,
+											   baseBrightness,
+											   baseRadius
+											 );
 						stardata[ idx ].star.stardata = stardata[ idx ];
 						constellationDisplay.addLabelsToStar( stardata[ idx ].star );
 
+					} else {
+
+						stardata[ idx ].star.updateBrightnessAndRadius(
+							zoom,
+							colorLevel,
+							baseBrightness,
+							baseRadius
+						);
+
 					}
-					createFixedStar( stardata[ idx ].star );
+
+					if ( stardata[ idx ].star.radius < .01 ) {
+
+						stardata[ idx ].star.removeFromGroup();
+
+					} else {
+
+						stardata[ idx ].star.addToGroup( group );
+
+					}
 
 				}
 
@@ -383,7 +409,7 @@ function init() {
 
 			for ( var idx = 0; idx < stardata.length; idx ++ ) {
 
-				star = stardata[ idx ].star;
+				let star = stardata[ idx ].star;
 
 				// we can't do this till all the stars have been created;
 				// only label stars that appear
@@ -452,67 +478,40 @@ function init() {
 
 	}
 
-	function setPlanetPosition( planet, unixtime, center ) {
-
-		var pos = planet.getPosition( unit, unixtime );
-		planet.mesh.position.set( pos.x, pos.z, - pos.y );
-		if ( center ) {
-
-			planet.mesh.position.add( center );
-
-		}
-
-		planet.spherical = new THREE.Spherical();
-		//planet.mesh.updateMatrixWorld();
-		var pos = planet.mesh.position.clone();
-		//new THREE.Vector3().setFromMatrixPosition( planet.mesh.matrixWorld );
-		planet.spherical.setFromVector3( pos.sub( camera.position ) );
-
-	}
 
 	function addPlanets( unixtime ) {
 
 		// planets
 
-		createPlanet( sun, true );
 		solarSystem.add( sun.mesh );
 
-		createPlanet( mercury );
 		solarSystem.add( mercury.mesh );
 		constellationDisplay.addLabelToPlanet( mercury );
 
-		createPlanet( venus );
 		solarSystem.add( venus.mesh );
 		constellationDisplay.addLabelToPlanet( venus );
 
-		createPlanet( earth );
 		solarSystem.add( earth.mesh );
 		earth.mesh.material.emissive = new THREE.Color( 0x010101 );
 		earth.mesh.material.emissiveIntensity = 1;
 		earth.mesh.material.side = THREE.FrontSide;
 
-		createPlanet( moon );
 		solarSystem.add( moon.mesh );
 		moon.mesh.material.emissive = new THREE.Color( 0x010101 );
 		moon.mesh.material.emissiveIntensity = 1;
 
-		createPlanet( mars );
 		solarSystem.add( mars.mesh );
 		constellationDisplay.addLabelToPlanet( mars );
 
-		createPlanet( jupiter );
 		solarSystem.add( jupiter.mesh );
 		constellationDisplay.addLabelToPlanet( jupiter );
 
-		createPlanet( saturn );
 		solarSystem.add( saturn.mesh );
 		constellationDisplay.addLabelToPlanet( saturn );
 
-		createPlanet( uranus );
 		solarSystem.add( uranus.mesh );
 		constellationDisplay.addLabelToPlanet( uranus );
 
-		createPlanet( neptune );
 		solarSystem.add( neptune.mesh );
 		constellationDisplay.addLabelToPlanet( neptune );
 
@@ -525,21 +524,20 @@ function init() {
 		unixtime = unixtime || time.getTime();
 
 		// planets
-		setPlanetPosition( mercury, unixtime );
-		setPlanetPosition( venus, unixtime );
-		setPlanetPosition( earth, unixtime );
-		setPlanetPosition( moon, unixtime );
-		// should the follow be earth world position?
-		//moon.mesh.lookAt(earth.mesh.position);
-		setPlanetPosition( mars, unixtime );
-		setPlanetPosition( jupiter, unixtime );
-		setPlanetPosition( saturn, unixtime );
-		setPlanetPosition( uranus, unixtime );
-		setPlanetPosition( neptune, unixtime );
+		mercury.updatePosition( unixtime );
+		venus.updatePosition( unixtime );
+		earth.updatePosition( unixtime );
+		moon.updatePosition( unixtime );
+		mars.updatePosition( unixtime );
+		jupiter.updatePosition( unixtime );
+		saturn.updatePosition( unixtime );
+		uranus.updatePosition( unixtime );
+		neptune.updatePosition( unixtime );
 
 		if ( ! isMobile ) {
 
-			setPlanetLocations( unixtime );
+			getPositionInSolarSystem( camera, pos );
+			setPlanetLocations( unixtime, pos );
 
 		}
 
@@ -559,6 +557,18 @@ function init() {
 
 	}
 
+	function getPositionInSolarSystem( obj, local = new THREE.Vector3() ) {
+
+		obj.parent.updateMatrixWorld();
+		obj.getWorldPosition( local );
+
+		solarSystem.updateMatrixWorld();
+		solarSystem.worldToLocal( local );
+
+		return local;
+
+	}
+
 	/**
      *  Set position of group so camera is still on earth, and
      *  update camera position to take account of rotation of
@@ -568,9 +578,11 @@ function init() {
 
 		// move everything so earth is at the center - that
 		// makes camera manipulation easier
-		var pos = new THREE.Vector3();
+
 		scene.updateMatrixWorld();
-		pos.setFromMatrixPosition( earth.mesh.matrixWorld );
+		solarSystem.updateMatrixWorld();
+
+		earth.mesh.getWorldPosition( pos );
 		group.position.sub( pos );
 
 		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
@@ -578,263 +590,6 @@ function init() {
 
 	}
 
-	// Crudely derived from list of B - V and corresponding colors.
-	function bvToColor( b_v, level ) {
-
-		var min = 1.0 - level / 10;
-		var comin = 1.0 - min;
-		var r, g, b;
-		if ( b_v < - 0.33 ) {
-
-			r = g = min;
-			b = 1.0;
-
-		} else if ( b_v <= .20 ) {
-
-			// blue (-0.33) to white (0.20)
-			b = 1.0;
-			r = g = 1.0 - comin * ( .20 - b_v ) / .53;
-
-		} else if ( b_v <= .60 ) {
-
-			// white (0.20) to yellow (0.68)
-			r = g = 1.0;
-			b = 1.0 + comin * ( 0.20 - b_v ) / 0.48;
-
-		} else if ( b_v <= 1.64 ) {
-
-			// yellow (0.68) to red
-			b = min;
-			g = 1.0 + comin * ( 0.68 - b_v ) / 0.94;
-			r = 1.0;
-
-		} else {
-
-			b = min;
-			g = min;
-			r = 1.0;
-
-		}
-		return new THREE.Color( r, g, b );
-
-	}
-
-	function disposeGeometryAndMaterial( mesh ) {
-
-		var geom = mesh.geometry;
-		mesh.geometry = null;
-		geom.dispose();
-		var material = mesh.material;
-		mesh.material = null;
-		material.dispose();
-
-	}
-
-	function createFixedStar( star ) {
-
-		var baseRadius = ssettings.get( 'stars', 'starradius' ) * unit;
-		var baseBrightness = ssettings.get( 'stars', 'starbrightness' );
-		var brightness = star.brightness;
-		var mesh = star.mesh;
-
-		var noMesh = ! mesh;
-		var color = bvToColor( star.b_v, ssettings.get( 'stars', 'colorlevel' ) );
-		var intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
-		// why does camera.zoom need to be here?
-		// twice, apparently for area
-		brightness *= baseBrightness * camera.zoom * camera.zoom / intrinsicBrightness;
-		if ( brightness < 0.01 ) {
-
-			if ( mesh ) {
-
-				group.remove( mesh );
-				disposeGeometryAndMaterial( mesh );
-				star.mesh = null;
-
-			}
-			constellationDisplay.removeStarLabels( star );
-			return;
-
-		}
-		var radius = baseRadius / camera.zoom;
-		// if brightness is bigger than limit for emissive intensity,
-		// increase radius so intensity * area == pi * brightness.
-		if ( brightness > 1.0 ) {
-
-			radius *= Math.sqrt( brightness );
-			brightness = 1.0;
-
-		}
-
-		if ( noMesh ) {
-
-			var geom = new THREE.CircleBufferGeometry( radius, 16 );
-			var material = new THREE.MeshBasicMaterial( {
-				color: color.multiplyScalar( brightness ),
-				//emissive: color.multiplyScalar(brightness),
-				//emissiveIntensity: 1.0,
-				lights: false,
-				side: THREE.FrontSide,
-			} );
-			mesh = new THREE.Mesh( geom, material );
-			var theta = star.longitude * Math.PI / 180;
-			var phi = ( 90 - star.latitude ) * Math.PI / 180;
-			star.spherical =
-                new THREE.Spherical( distance, phi, Math.PI / 2 + theta );
-			mesh.position.setFromSpherical( star.spherical );
-			mesh.lookAt( origin );
-			group.add( mesh );
-			star.mesh = mesh;
-			//if ( star.constell === 'UMi' ) {
-
-			// var label =
-			//     ( star.magnitude <= 3.9 || star.getWellKnownName() ) ?
-			//     star.getShortName() : '';
-			// // var label = star.getLetter();
-			// var sprite = createStarInfoSprite( star, mesh, label );
-			// if ( sprite ) {
-			//     var sDistance = distance + unit/10 +
-			//         (label.length > 2 ? unit/10 : 0 );
-			//     x = sDistance * Math.cos( theta ) * Math.sin(phi);
-			//     y = sDistance * Math.cos(phi + Math.PI/160 );
-			//     z = - sDistance * Math.sin( theta ) * Math.sin(phi + Math.PI/160);
-
-			//     sprite.position.set( x, y, z );
-			//     sprite.scale.multiplyScalar( unit/2.5 );
-			//     scene.add( sprite );
-			// }
-			//}
-
-		} else {
-
-			// can we just replace the geometry?
-			if ( mesh.geometry.parameters.radius != radius ) {
-
-				group.remove( mesh );
-				mesh.geometry.dispose();
-				mesh.geometry = null;
-
-				var geom = new THREE.CircleBufferGeometry( radius, 16 );
-				mesh = new THREE.Mesh( geom, mesh.material );
-				var theta = star.longitude * Math.PI / 180;
-				var phi = ( 90 - star.latitude ) * Math.PI / 180;
-				star.spherical =
-                    new THREE.Spherical( distance, phi, Math.PI / 2 + theta );
-				mesh.position.setFromSpherical( star.spherical );
-				// lookAt takes a position in world space - origin ends
-				// up being the center of Earth
-				mesh.lookAt( origin );
-				group.add( mesh );
-				star.mesh = mesh;
-
-			}
-			mesh.material.color = color.multiplyScalar( brightness );
-
-		}
-		mesh.star = star;
-
-	}
-
-	function createPlanet( planet ) {
-
-		var mesh = planet.mesh;
-		var geom = null;
-		var material = null;
-		if ( mesh ) {
-
-			solarSystem.remove( mesh );
-			geom = mesh.geometry;
-			material = mesh.material;
-
-		}
-
-		if ( planet.name == 'Sun' ) {
-
-			// if it is the sun, color level and magnification can change
-			material = material ||
-                new THREE.MeshBasicMaterial( {
-                	side: THREE.FrontSide,
-                } );
-			// always use color level 5 for sun because it doesn't refresh with stars
-			material.color = new THREE.Color( bvToColor( 0.656, 5 ) );
-			var radius = planet.radius * unit * ssettings.get( 'planets', 'sunmoonmag' );
-			if ( ! mesh || radius != mesh.geometry.radius ) {
-
-				if ( geom ) {
-
-					geom.dispose();
-
-				}
-				geom = new THREE.SphereBufferGeometry( radius, 180, 180 );
-				mesh = new THREE.Mesh( geom, material );
-
-			}
-			// else keep the old mesh, with modified material
-
-		} else {
-
-			var colorType = ssettings.get( 'planets', 'planetcolor' );
-			var color;
-			switch ( colorType ) {
-
-			case 'green':
-				color = 0x00ff00;
-				break;
-
-			case 'blue':
-				color = 0x1010ff;
-				break;
-
-			case 'white':
-				color = 0xffffff;
-				break;
-
-			case 'natural':
-				color = planet.color;
-				break;
-
-			}
-			if ( planet.name == 'Moon' || planet.name == 'Earth' ) {
-
-				color = planet.color;
-
-			}
-			material = material || new THREE.MeshLambertMaterial( {
-				side: THREE.FrontSide,
-				//wireframe: true,
-				emissive: 0x020202,
-				emissiveIntensity: 1.0,
-			} );
-			material.color = new THREE.Color( color );
-
-			var radius = planet.radius * unit;
-			if ( planet.name === 'Moon' ) {
-
-				radius *= ssettings.get( 'planets', 'sunmoonmag' );
-
-			} else if ( planet.name !== 'Earth' ) {
-
-				radius *= ssettings.get( 'planets', 'planetmag' );
-
-			}
-			if ( ! mesh || mesh.geometry.parameters.radius != radius ) {
-
-				if ( geom ) {
-
-					geom.dispose();
-
-				}
-				geom = new THREE.SphereBufferGeometry( radius, 180, 180 );
-				mesh = new THREE.Mesh( geom, material );
-
-			}
-			// else keep the old mesh
-
-		}
-		planet.mesh = mesh;
-		mesh.planet = planet;
-
-	}
 
 	function createBands() {
 
@@ -1070,7 +825,7 @@ function init() {
 			transparent: true,
 			opacity: 0.5,
 		} );
-		var height = earth.mesh.geometry.parameters.radius;
+		var height = earth.radius * unit;
 
 		// Zenith marker
 		// var tgPlus = new THREE.TextGeometry( '+', {
@@ -1227,12 +982,17 @@ function init() {
 
 		var intersections = raycaster.intersectObjects( solarSystem.children );
 		var unixtime = time.getTime();
+		if ( intersections.length > 0 ) {
+
+			getPositionInSolarSystem( camera, pos );
+
+		}
 		for ( var idx = 0; idx < intersections.length; idx ++ ) {
 
 			if ( ! displayed[ intersections[ idx ] ] ) {
 
 				var planet = intersections[ idx ].object.planet;
-				var text = planet.getDataString( unixtime );
+				var text = planet.getDataString( unixtime, pos );
 
 				if ( msg.innerHTML != '' ) {
 
@@ -1465,7 +1225,7 @@ function init() {
 		}
 		camera.zoom = ssettings.get( 'view', 'zoom' );
 		camera.updateProjectionMatrix();
-		redraw();
+		//redraw();
 		render();
 
 	} );
@@ -1525,4 +1285,3 @@ if ( webgl ) {
 	};
 
 }
-

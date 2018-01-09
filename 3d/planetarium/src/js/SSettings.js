@@ -215,4 +215,37 @@ class SSettings {
 
 }
 
-export { SSettings };
+var defaultSettings = {
+	location: {
+		planet: 'earth',
+		latitude: 500,
+		longitude: 500,
+	},
+	view: {
+		elevation: 25,
+		rotation: 0,
+		zoom: 1,
+		lines: true,
+	},
+	planets: {
+		planetmag: 40,
+		planetcolor: 'green',
+		sunmoonmag: 5,
+		sunbrightness: 10,
+	},
+	stars: {
+		starradius: 1,
+		starbrightness: 20,
+		colorlevel: 3,
+	},
+	time: {
+		realtime: true,
+		rate: 1,
+		timeset: 0,
+		stopped: false,
+	},
+};
+
+const ssettings = new SSettings( defaultSettings, 'settings' );
+
+export { SSettings, ssettings };

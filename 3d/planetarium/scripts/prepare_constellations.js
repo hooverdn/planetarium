@@ -471,7 +471,8 @@ if ( found ) {
     writer.write( "     'hsl(180,100%,65%)',\n" );
     writer.write( "     'hsl(240,100%,65%)',\n" );
     writer.write( "     'hsl(300,100%,65%)',\n" );
-    writer.write( "     'grey',\n\n" );
+    writer.write( "     'green',\n" );  // for planets
+    writer.write( "     'grey',\n\n" ); // for stars without constellation
     writer.write( '];\n\n' );
 
     writer.write( 'var constellations =\n' );

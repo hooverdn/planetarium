@@ -131,7 +131,7 @@ class Utils {
 
 	static roundTo2( num ) {
 
-		Math.round( num * 100 ) / 100;
+		return Math.round( num * 100 ) / 100;
 
 	}
 

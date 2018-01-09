@@ -24,7 +24,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
 import Utils from './Utils.js';
-import { SSettings } from './SSettings.js';
+import { ssettings } from './SSettings.js';
+
 import Time from './Time.js';
 import {
 
@@ -39,46 +40,13 @@ import {
 	uranus,
 	neptune
 
-} from './Planet.js';
+} from './DecoratedPlanet.js';
 
 let isMobile = window.isMobile;
 let screenfull = window.screenfull;
 
-var defaultSettings = {
-	location: {
-		planet: 'earth',
-		latitude: 500,
-		longitude: 500,
-	},
-	view: {
-		elevation: 25,
-		rotation: 0,
-		zoom: 1,
-		lines: true,
-	},
-	planets: {
-		planetmag: 40,
-		planetcolor: 'green',
-		sunmoonmag: 5,
-		sunbrightness: 10,
-	},
-	stars: {
-		starradius: 1,
-		starbrightness: 20,
-		colorlevel: 3,
-	},
-	time: {
-		realtime: true,
-		rate: 1,
-		timeset: 0,
-		stopped: false,
-	},
-};
-
-var ssettings;
 var time;
-ssettings = new SSettings( defaultSettings, 'settings' );
-time;
+
 if ( ssettings.get( 'time', 'realtime' ) ) {
 
 	time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
@@ -371,25 +339,29 @@ function setPlanetValues() {
 
 }
 
-function setPlanetLocations( unixtime ) {
+function setPlanetLocations( unixtime, fromPosition ) {
 
-	if ( ! isMobile ) return;
+	// Mobile does not have table of planet data.
+	if ( isMobile ) return;
 
 	document.getElementById( 'sun-location' ).innerHTML
-        = sun.getDataString( unixtime );
+        = sun.getDataString( unixtime, fromPosition );
 	document.getElementById( 'moon-location' ).innerHTML
-        = moon.getDataString( unixtime );
+        = moon.getDataString( unixtime, fromPosition );
 	document.getElementById( 'mercury-location' ).innerHTML
-        = mercury.getDataString( unixtime );
+        = mercury.getDataString( unixtime, fromPosition );
 	document.getElementById( 'venus-location' ).innerHTML
-        = venus.getDataString( unixtime );
+        = venus.getDataString( unixtime, fromPosition );
 	document.getElementById( 'mars-location' ).innerHTML
-        = mars.getDataString( unixtime );
+        = mars.getDataString( unixtime, fromPosition );
 	document.getElementById( 'jupiter-location' ).innerHTML
-        = jupiter.getDataString( unixtime );
-	document.getElementById( 'saturn-location' ).innerHTML = saturn.getDataString( unixtime );
-	document.getElementById( 'uranus-location' ).innerHTML = uranus.getDataString( unixtime );
-	document.getElementById( 'neptune-location' ).innerHTML = neptune.getDataString( unixtime );
+        = jupiter.getDataString( unixtime, fromPosition );
+	document.getElementById( 'saturn-location' ).innerHTML
+		= saturn.getDataString( unixtime, fromPosition );
+	document.getElementById( 'uranus-location' ).innerHTML
+		= uranus.getDataString( unixtime, fromPosition );
+	document.getElementById( 'neptune-location' ).innerHTML
+		= neptune.getDataString( unixtime, fromPosition );
 
 }
 

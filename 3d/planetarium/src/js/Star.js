@@ -197,15 +197,15 @@ class Star {
 
 	}
 
-	getNameColor() {
+	getNameColorCode() {
 
 		if ( this.constell ) {
 
-			return colors[ constellations[ this.constell ].color ];
+			return constellations[ this.constell ].color;
 
 		} else {
 
-			return colors[ colors.length - 1 ];
+			return colors.length - 1;
 
 		}
 

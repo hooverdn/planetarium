@@ -27,7 +27,7 @@ import {
 
 	sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune,
 
-} from './Planet.js';
+} from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
 import { constellations, colors } from './constellations.js';
@@ -122,32 +122,32 @@ if ( ! log2 ) {
 
 var textureCache = {};
 
-function getTextureData( labels, fontSize, opacity ) {
+function getTextureData( labels, fontSize, opacity, colorCode ) {
 
-	var font = fontSize + 'px sans-serif';
-	var key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
+	let font = fontSize + 'px sans-serif';
+	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
-	var textureData = textureCache[ key ];
+	let textureData = textureCache[ key ];
 
 	if ( ! textureData ) {
 
-		var canvas = document.createElement( 'canvas' );
-	    var context = canvas.getContext( '2d' );
+		let canvas = document.createElement( 'canvas' );
+	    let context = canvas.getContext( '2d' );
 
 		context.font = font;
 
-		var ascends = stringAscends( labels );
-		var descends = stringDescends( labels );
+		let ascends = stringAscends( labels );
+		let descends = stringDescends( labels );
 
-		var coascent = ascends ? 0 : fontSize / 8;
-		var codescent = descends ? 0 : fontSize / 8;
-		var descent = descends ? fontSize / 8 : 0;
-		var lineHeight = fontSize * 8 / 6 - coascent - codescent;
+		let coascent = ascends ? 0 : fontSize / 8;
+		let codescent = descends ? 0 : fontSize / 8;
+		let descent = descends ? fontSize / 8 : 0;
+		let lineHeight = fontSize * 8 / 6 - coascent - codescent;
 
-		var height = labels.length * lineHeight;
-		var width = 0;
-		var metrics;
-		var idx;
+		let height = labels.length * lineHeight;
+		let width = 0;
+		let metrics;
+		let idx;
 		for ( idx = 0; idx < labels.length; idx ++ ) {
 
 			metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
@@ -180,7 +180,8 @@ function getTextureData( labels, fontSize, opacity ) {
 
 			texture: new THREE.CanvasTexture( canvas ),
 			width: width,
-			height: height
+			height: height,
+			materials: []
 
 		};
 
@@ -188,38 +189,48 @@ function getTextureData( labels, fontSize, opacity ) {
 
 	}
 
+	let material = textureData.materials[ colorCode ];
+
+	if ( ! material ) {
+
+		let texture = textureData.texture;
+		let color = new THREE.Color( colors[ colorCode ] );
+
+		let material = new THREE.MeshBasicMaterial(
+
+			{ alphaMap: texture,
+			  transparent: true,
+			  color: color,
+			  side: THREE.FrontSide }
+
+		);
+
+		textureData.materials[ colorCode ] = material;
+
+	}
+
 	return textureData;
 
 }
 
-function createLabelPlane( color, label, fontSize, opacity, split ) {
+
+const geometry = new THREE.PlaneBufferGeometry( 1, 1 );
+function createLabelPlane( colorCode, label, fontSize, opacity, split ) {
 
 	if ( ! label ) return null;
 
-	// first check if it is a string
-	color = new THREE.Color( color );
-
-	var labels = split ? label.split( ' ' ) : [ label ];
+	let labels = split ? label.split( ' ' ) : [ label ];
 
 	fontSize = fontSize || 24;
-	opacity = opacity || ( baseOpacity );
+	opacity = opacity || baseOpacity;
 	//color.multiplyScalar( opacity );
 
-	var textureData = getTextureData( labels, fontSize, opacity );
-	var texture = textureData.texture;
-
-	var material = new THREE.MeshBasicMaterial(
-
-		{ alphaMap: texture,
-			transparent: true,
-			color: color,
-			side: THREE.FrontSide }
-
-	);
-	var geometry = new THREE.PlaneBufferGeometry( 1, 1 );
-	var mesh = new THREE.Mesh( geometry, material );
-	var width = textureData.width;
-	var height = textureData.height;
+	let textureData = getTextureData( labels, fontSize, opacity, colorCode );
+	let texture = textureData.texture;
+	let material = textureData.materials[ colorCode ];
+	let mesh = new THREE.Mesh( geometry, material );
+	let width = textureData.width;
+	let height = textureData.height;
 	mesh.radius = Math.sqrt( width * width + height * height ) / 2;
 	mesh.scale.set( texture.image.width, texture.image.height, 1 );
 	mesh.scaleFactor = 1;
@@ -232,7 +243,7 @@ function setScaleFactor( mesh, scaleFactor ) {
 
 	if ( ! mesh ) return;
 
-	var oldFactor = mesh.scaleFactor || 1;
+	let oldFactor = mesh.scaleFactor || 1;
 
 	mesh.scale.multiplyScalar( scaleFactor / oldFactor );
 	mesh.width = mesh.width * scaleFactor / oldFactor;
@@ -248,7 +259,7 @@ function setScaleFactor( mesh, scaleFactor ) {
 
 function createLabel( color, label, fontSize, opacity, split /*, scaleFactor */ ) {
 
-	var obj;
+	let obj;
 
 	if ( label.length <= 2 ) {
 
@@ -301,14 +312,14 @@ function findAngleCircles( r1, r2, d ) {
 
 	}
 
-	var r1sq = r1 * r1;
+	let r1sq = r1 * r1;
 
 	// (x, y) point of intersection
 	// x^2 + y^2 = r1^2
 	// (d - x)^2 + y^2 = r2^2
 	// Substitute y^2 = r1^2 - x^2 in second equation and simplify to get:
-	var x = ( d * d + r1sq - r2 * r2 ) / ( 2 * d );
-	var y = Math.sqrt( r1sq - x * x );
+	let x = ( d * d + r1sq - r2 * r2 ) / ( 2 * d );
+	let y = Math.sqrt( r1sq - x * x );
 
 	return Math.asin( y / r1 );
 
@@ -325,7 +336,7 @@ function findAngleCircles( r1, r2, d ) {
  */
 function findRectangleAngle( len, width, r, d ) {
 
-	var hw = width / 2;
+	let hw = width / 2;
 
 	if ( d > Math.sqrt( len * len + hw * hw ) + r ) {
 
@@ -345,7 +356,7 @@ function angle( phi, theta ) {
 
 }
 
-var twoPi = 2 * Math.PI;
+const twoPi = 2 * Math.PI;
 
 /**
  *  Remove newInt from oldInt and put any resulting nonempty pieces on
@@ -600,7 +611,7 @@ class ConstellationDisplay {
 				labelName,
 				star.mesh.position,
 				star.spherical,
-				star.mesh.geometry.parameters.radius
+				star.radius
 			);
 
 			if ( star[ labelName ] && star[ labelName ].spherical ) {
@@ -663,13 +674,13 @@ class ConstellationDisplay {
 
 		if ( label.height ) {
 
-			var len = star1.mesh.geometry.parameters.radius + label.width;
+			var len = star1.radius + label.width;
 			var width = label.height;
 			halfArc = findRectangleAngle( len, width, radius, dist );
 
 		} else {
 
-			var r1 = star1.mesh.geometry.parameters.radius * 1.2 + label.radius;
+			var r1 = star1.radius * 1.2 + label.radius;
 			var r2 = radius * 1.2 + label.radius;
 			halfArc = findAngleCircles( r1, r2, dist );
 
@@ -718,9 +729,9 @@ class ConstellationDisplay {
 			arc = Geometry.findExcludedAngles(
 
 				star1.mesh.position,
-				star1.mesh.geometry.parameters.radius +
+				star1.radius +
                     star1[ labelName ].width,
-				star1.mesh.geometry.parameters.radius,
+				star1.radius,
 				position, angle, width, height
 
 			);
@@ -731,7 +742,7 @@ class ConstellationDisplay {
 			arc = Geometry.findExcludedAngles(
 
 				star1.mesh.position,
-				star1.mesh.geometry.parameters.radius +
+				star1.radius +
                     star1[ labelName ].radius,
 				star1[ labelName ].radius,
 				position, angle, width, height
@@ -751,10 +762,10 @@ class ConstellationDisplay {
 		var letter = greekAlpha[ star.letter ] ||
             ( star.magnitude <= 3.9 ? star.getLetter() : '' );
 		//star.getLetter();
-		var color = star.getNameColor();
+		var colorCode = star.getNameColorCode();
 		if ( letter ) {
 
-			star.letterLabel = createLabel( color, letter );
+			star.letterLabel = createLabel( colorCode, letter );
 			setScaleFactor( star.letterLabel, unit / 2.5 );
 
 		}
@@ -768,7 +779,7 @@ class ConstellationDisplay {
 
 		} else {
 
-			star.shortNameLabel = createLabel( color, shortName );
+			star.shortNameLabel = createLabel( colorCode, shortName );
 			setScaleFactor( star.shortNameLabel, unit / 2.5 );
 
 		}
@@ -779,7 +790,8 @@ class ConstellationDisplay {
 
 		if ( ! planet.shortNameLabel ) {
 
-			planet.shortNameLabel = createLabel( 'green', planet.getName() );
+			// colors.length - 2 is 'green' for planets
+			planet.shortNameLabel = createLabel( colors.length - 2, planet.getName() );
 
 		}
 
@@ -905,7 +917,7 @@ class ConstellationDisplay {
 		if ( arcList.length === 0 && labelName === 'shortNameLabel' ) {
 
 			// if short label not ok, try putting letter instead.
-			star.shortNameLabel = createLabel( star.getNameColor(),
+			star.shortNameLabel = createLabel( star.getNameColorCode(),
 											   star.letterLabel.label );
 			arcList = this.checkStarNeighbors( star,
 											   [ { left: 0, right: twoPi } ],
@@ -934,7 +946,7 @@ class ConstellationDisplay {
 
 			}
 
-			var r = star.mesh.geometry.parameters.radius + star[ labelName ].radius;
+			var r = star.radius + star[ labelName ].radius;
 			r /= star.spherical.radius * 1.0001;
 
 			var angle = ( arc.right + arc.left ) / 2;
@@ -1016,7 +1028,7 @@ class ConstellationDisplay {
 
 		this.planetInfoGroup.remove( planet.shortNameLabel );
 
-		if ( planet.mesh.geometry.parameters.radius >= planet.distance * 4 ) {
+		if ( planet.mesh.scale.x >= planet.distance * 4 ) {
 
 			setScaleFactor( planet.shortNameLabel, planet.distance * unit / 1200 );
 			this.tryAddStarLabel( planet, 'shortNameLabel', this.planetInfoGroup );
@@ -1059,7 +1071,7 @@ class ConstellationDisplay {
 					labelPos = constell.labelPos[ idx ];
 					labelObj = createLabelPlane(
 
-						colors[ constell.color ],
+						constell.color,
 						constell.nom,
 						32,
 						baseOpacity - 0.2,
