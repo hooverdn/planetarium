@@ -218,7 +218,7 @@ function init() {
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
 	earth.group.add( cameraGroup );
-	camera.position.y = earth.radius * unit + 0.0005;
+	camera.position.y = earth.radius + 0.0005;
 	setCameraPosition( unixtime );
 	camera.updateProjectionMatrix();
 	earth.group.updateMatrixWorld();
@@ -824,7 +824,7 @@ function init() {
 			transparent: true,
 			opacity: 0.5,
 		} );
-		var height = earth.radius * unit;
+		var height = earth.radius;
 
 		// Zenith marker
 		// var tgPlus = new THREE.TextGeometry( '+', {
@@ -1271,7 +1271,6 @@ function init() {
 	function timeUpdate() {
 
 		setTimeValues(); refresh();
-		console.log( 'timeUpdate refresh' );
 
 	}
 	ssettings.addListener( 'time', 'realtime', timeUpdate );

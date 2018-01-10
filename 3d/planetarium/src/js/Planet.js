@@ -179,7 +179,7 @@ class Planet {
 
 	}
 
-	getPosition( unit, unixtime, pos ) {
+	getPosition( unixtime, pos ) {
 
 		this.keplerEclipticCoords( unixtime );
 
@@ -192,7 +192,6 @@ class Planet {
 			pos = this.ecl.clone();
 
 		}
-		pos.multiplyScalar( unit );
 		return pos;
 
 	}
@@ -402,7 +401,7 @@ function earth_keplerEclipticCoords( unixtime, T ) {
 
 // moon.ecl is relative to earth, but getPosition returns ecl relative
 // to Sun.
-function moon_getPosition( unit, unixtime, pos ) {
+function moon_getPosition( unixtime, pos ) {
 
 	earth.keplerEclipticCoords( unixtime ); // also computes our keplerEclipticCoords
 	if ( pos ) {
@@ -416,7 +415,6 @@ function moon_getPosition( unit, unixtime, pos ) {
 	}
 
 	pos.add( earth.ecl );
-	pos.multiplyScalar( unit );
 	return pos;
 
 }

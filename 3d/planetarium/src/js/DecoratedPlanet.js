@@ -36,14 +36,15 @@ const qtmp = new Quaternion();
 const stmp = new Spherical();
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
 
-class DecoratedPlanet extends Planet {
+class DecoratedPlanet {
 
 	/**
 	 *  Is there a better way to get camera for position?
 	 */
 	constructor( properties, parent ) {
 
-		super( properties );
+		this.planet = new Planet( properties );
+		this.name = this.planet.getName();
 
 		let material;
 
@@ -67,6 +68,7 @@ class DecoratedPlanet extends Planet {
 		this.mesh.planet = this;
 		this.group = new Group();
 		this.group.add( this.mesh );
+		this.position = this.group.position;
 
 		this.spherical = new Spherical();
 
@@ -80,6 +82,13 @@ class DecoratedPlanet extends Planet {
 		}
 
 	}
+
+	getName() {
+
+		return this.name;
+
+	}
+
 
 	setParent( parent ) {
 
@@ -164,29 +173,30 @@ class DecoratedPlanet extends Planet {
 
 	updateRadius() {
 
-		let radius = this.radius * unit;
+		this.radius = this.planet.radius * unit;
 
 		switch ( this.name ) {
 
 		case 'Sun':
 		case 'Moon':
 
-			radius *= ssettings.get( 'planets', 'sunmoonmag' );
+			this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
 			break;
 
 		case 'Earth':
 
+			// "home planet" not affected by planet magnification
 			break;
 
 		default:
 
-			radius *= ssettings.get( 'planets', 'planetmag' );
+			this.radius *= ssettings.get( 'planets', 'planetmag' );
 
 		}
 
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
-		this.mesh.scale.set( radius, radius, radius );
+		this.mesh.scale.set( this.radius, this.radius, this.radius );
 
 	}
 
@@ -202,7 +212,7 @@ class DecoratedPlanet extends Planet {
 		}
 
 		// rotation
-		let rotation = Utils.radians( this.getRotationDegrees( unixtime ) );
+		let rotation = Utils.radians( this.planet.getRotationDegrees( unixtime ) );
 		this.group.position.set( 0, 0, 0 );
 		this.group.setRotationFromAxisAngle( Utils.yaxis,
 											 rotation );
@@ -214,11 +224,9 @@ class DecoratedPlanet extends Planet {
 		}
 
 		// position
-		this.getPosition( unit, unixtime, tmp );
+		this.planet.getPosition( unixtime, tmp );
 		this.group.position.set( tmp.x, tmp.z, - tmp.y );
-
-		this.group.parent.updateMatrixWorld();
-		let world = this.group.getWorldPosition();
+		this.group.position.multiplyScalar( unit );
 
 	}
 
