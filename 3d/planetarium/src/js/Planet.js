@@ -62,19 +62,6 @@ var julianCenturiesSinceJ2000 = function ( unixtime ) {
 
 };
 
-var siderealTimeAtGreenwichDegrees = function ( unixtime ) {
-
-	var millisSinceJ2000 = unixtime - j2000_millis;
-
-	var nj = millisSinceJ2000 / millisPerDay;
-	var gmstHours = 18.697374558 + 24.06570982441908 * nj;
-	//gmst %= 24;
-	var gmstDays = gmstHours / 24;
-	let gmst = ( gmstDays - Math.floor( gmstDays ) ) * 24;
-
-	return gmst * 15 - 0.2682; // empirical correction to degrees from testing
-
-};
 
 let tmp = new Vector3();
 
@@ -129,7 +116,9 @@ class Planet {
 		var e_deg = degrees( e );
 		var E = M + e_deg * sind( M );
 
-		while ( true ) {
+		// Avoid infinite loop on failure to converge - helps if
+		// called with invalid elements.
+		for ( let idx = 0; idx < 100; idx ++ ) {
 
 			var dM = M - ( E - e_deg * sind( E ) );
 			// paper has just e in the next, but that must be wrong
@@ -208,6 +197,23 @@ class Planet {
 
 	}
 
+	getRotationDegrees( unixtime ) {
+
+		if ( this.rotationRate ) {
+
+			var millisSinceJ2000 = unixtime - j2000_millis;
+
+			var nj = millisSinceJ2000 / millisPerDay;
+			var gmstHours = 24.06570982441908 * nj;
+
+			return ( gmstHours * this.rotationRate + this.rotationAtJ2000 ) % 360;
+
+		}
+
+		return 0;
+
+	}
+
 }
 
 Planet.kepler_eq_tol = 0.000001;
@@ -243,7 +249,12 @@ const planetInfo = [
 	{
 		name: 'Earth',
 		diamKM: 12756, // diameter in km
-		color: 0x151d65 //0x6b7084,                 // color in hex; est. albedo 0.30
+		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
+		celestialPole: { ra: 0, decl: 90 }, //     celestial north pole, degrees
+		rotationRate: 15, //                       degrees per earth hour
+		// initial rotation at epoch
+		rotationAtJ2000: 18.697374558 * 15 - 0.2682,
+		obliquity: j2000obliquity
 		// the rest can be undefined
 	},
 	{
@@ -414,6 +425,5 @@ function moon_getPosition( unit, unixtime, pos ) {
 export {
 	Planet,
 	planetInfo,
-	siderealTimeAtGreenwichDegrees,
-	j2000obliquity,
+	j2000obliquity
 };

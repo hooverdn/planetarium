@@ -39,7 +39,6 @@ import {
 import Utils from './Utils.js';
 import {
 	j2000obliquity,
-	siderealTimeAtGreenwichDegrees,
 	sun, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon
 } from './DecoratedPlanet.js';
 
@@ -70,6 +69,19 @@ let zoomControl;
 let constellationDisplay;
 let refresh = null;
 let pos = new THREE.Vector3();
+
+let planetMeshes = [
+	sun.mesh,
+	mercury.mesh,
+	venus.mesh,
+	earth.mesh,
+	mars.mesh,
+	jupiter.mesh,
+	saturn.mesh,
+	uranus.mesh,
+	neptune.mesh,
+	moon.mesh
+];
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -141,6 +153,7 @@ function init() {
 	//var shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
 	var cameraGroup = new THREE.Group();
+	cameraGroup.name = 'cameraGroup';
 	var camera = new THREE.PerspectiveCamera( fov, window.innerWidth / window.innerHeight,
 		0.0001, distance + 10 * unit );
 	var cameraHelper = new THREE.Object3D();
@@ -148,8 +161,6 @@ function init() {
 	camera.helper = cameraHelper;
 	cameraGroup.add( camera );
 	cameraGroup.add( cameraHelper );
-	scene.add( cameraGroup );
-
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
@@ -163,13 +174,17 @@ function init() {
 	renderer.gammaOutput = true;
 
 	var group = new THREE.Group();
+	group.name = 'group';
 	scene.add( group );
 	var infoTextGroup = new THREE.Group();
+	infoTextGroup.name = 'infoTextGroup';
 	group.add( infoTextGroup );
 
 	var solarSystem = new THREE.Group();
+	solarSystem.name = 'solarSystem';
 	group.add( solarSystem );
 	var planetInfoGroup = new THREE.Group();
+	planetInfoGroup.name = 'planetInfoGroup';
 	planetInfoGroup.visible = false;
 	solarSystem.add( planetInfoGroup );
 	var pointLight = new THREE.PointLight( 0xffffff,
@@ -197,22 +212,20 @@ function init() {
 
 	}
 
-	// set earth back so pole points to declination 90 degrees.
-	Utils.rotateAroundAxisAngle( earth.mesh, xaxis, - radians( j2000obliquity ) );
-
 	// either do this or put zoom in settings and do the converse assignment
 	ssettings.set( 'view', 'zoom', camera.zoom );
 	// position camera on earth
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
+	earth.group.add( cameraGroup );
 	camera.position.y = earth.radius * unit + 0.0005;
 	setCameraPosition( unixtime );
+	camera.updateProjectionMatrix();
+	earth.group.updateMatrixWorld();
 
-	function setLatLong( obj, latitude, longitude, unixtime ) {
+	function setLatLong( obj, latitude, longitude ) {
 
-		unixtime = unixtime || time.getTime();
 		latitude = Math.PI / 2 - radians( latitude );
-		longitude += siderealTimeAtGreenwichDegrees( unixtime );
 		longitude = radians( longitude );
 
 		var euler =
@@ -481,38 +494,36 @@ function init() {
 
 	function addPlanets( unixtime ) {
 
-		// planets
+		sun.setParent( solarSystem );
 
-		solarSystem.add( sun.mesh );
-
-		solarSystem.add( mercury.mesh );
+		mercury.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( mercury );
 
-		solarSystem.add( venus.mesh );
+		venus.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( venus );
 
-		solarSystem.add( earth.mesh );
+		earth.setParent( solarSystem );
 		earth.mesh.material.emissive = new THREE.Color( 0x010101 );
 		earth.mesh.material.emissiveIntensity = 1;
 		earth.mesh.material.side = THREE.FrontSide;
 
-		solarSystem.add( moon.mesh );
+		moon.setParent( solarSystem );
 		moon.mesh.material.emissive = new THREE.Color( 0x010101 );
 		moon.mesh.material.emissiveIntensity = 1;
 
-		solarSystem.add( mars.mesh );
+		mars.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( mars );
 
-		solarSystem.add( jupiter.mesh );
+		jupiter.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( jupiter );
 
-		solarSystem.add( saturn.mesh );
+		saturn.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( saturn );
 
-		solarSystem.add( uranus.mesh );
+		uranus.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( uranus );
 
-		solarSystem.add( neptune.mesh );
+		neptune.setParent( solarSystem );
 		constellationDisplay.addLabelToPlanet( neptune );
 
 		refreshPlanets( unixtime );
@@ -524,15 +535,15 @@ function init() {
 		unixtime = unixtime || time.getTime();
 
 		// planets
-		mercury.updatePosition( unixtime );
-		venus.updatePosition( unixtime );
-		earth.updatePosition( unixtime );
-		moon.updatePosition( unixtime );
-		mars.updatePosition( unixtime );
-		jupiter.updatePosition( unixtime );
-		saturn.updatePosition( unixtime );
-		uranus.updatePosition( unixtime );
-		neptune.updatePosition( unixtime );
+		mercury.updatePositionAndRotation( unixtime );
+		venus.updatePositionAndRotation( unixtime );
+		earth.updatePositionAndRotation( unixtime );
+		moon.updatePositionAndRotation( unixtime );
+		mars.updatePositionAndRotation( unixtime );
+		jupiter.updatePositionAndRotation( unixtime );
+		saturn.updatePositionAndRotation( unixtime );
+		uranus.updatePositionAndRotation( unixtime );
+		neptune.updatePositionAndRotation( unixtime );
 
 		if ( ! isMobile ) {
 
@@ -541,9 +552,6 @@ function init() {
 
 		}
 
-		// earth has moved - reset camera position
-		setCameraPosition( unixtime );
-
 	}
 
 	function redraw() {
@@ -551,7 +559,7 @@ function init() {
 		// only remove existing stars on case-by-case basis
 		addStars();
 		var unixtime = time.getTime();
-		addPlanets( unixtime );
+		redrawPlanets( unixtime );
 
 		setCameraPosition( unixtime );
 
@@ -574,19 +582,10 @@ function init() {
      *  update camera position to take account of rotation of
      *  earth.
      */
-	function setCameraPosition( unixtime ) {
-
-		// move everything so earth is at the center - that
-		// makes camera manipulation easier
-
-		scene.updateMatrixWorld();
-		solarSystem.updateMatrixWorld();
-
-		earth.mesh.getWorldPosition( pos );
-		group.position.sub( pos );
+	function setCameraPosition() {
 
 		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
-			ssettings.get( 'location', 'longitude' ), unixtime );
+			ssettings.get( 'location', 'longitude' ) );
 
 	}
 
@@ -980,7 +979,7 @@ function init() {
 
 		var displayed = {};
 
-		var intersections = raycaster.intersectObjects( solarSystem.children );
+		var intersections = raycaster.intersectObjects( planetMeshes );
 		var unixtime = time.getTime();
 		if ( intersections.length > 0 ) {
 
@@ -1243,7 +1242,18 @@ function init() {
 
 	function redrawPlanets() {
 
-		addPlanets(); render();
+		sun.updateRadius();
+		mercury.updateRadius();
+		venus.updateRadius();
+		earth.updateRadius();
+		moon.updateRadius();
+		mars.updateRadius();
+		jupiter.updateRadius();
+		saturn.updateRadius();
+		uranus.updateRadius();
+		neptune.updateRadius();
+		refreshPlanets();
+		render();
 
 	}
 	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );

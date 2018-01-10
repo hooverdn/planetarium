@@ -3,9 +3,11 @@ import {
 
 	Color,
 	FrontSide,
+	Group,
 	Mesh,
 	MeshBasicMaterial,
 	MeshLambertMaterial,
+	Quaternion,
 	SphereBufferGeometry,
 	Spherical,
 	Vector3,
@@ -26,11 +28,12 @@ import { unit } from './Star.js';
 import {
 	Planet,
 	planetInfo,
-	siderealTimeAtGreenwichDegrees,
 	j2000obliquity,
 } from './Planet.js';
 
 const tmp = new Vector3();
+const qtmp = new Quaternion();
+const stmp = new Spherical();
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
 
 class DecoratedPlanet extends Planet {
@@ -38,7 +41,7 @@ class DecoratedPlanet extends Planet {
 	/**
 	 *  Is there a better way to get camera for position?
 	 */
-	constructor( properties ) {
+	constructor( properties, parent ) {
 
 		super( properties );
 
@@ -62,11 +65,49 @@ class DecoratedPlanet extends Planet {
 
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.planet = this;
+		this.group = new Group();
+		this.group.add( this.mesh );
 
 		this.spherical = new Spherical();
 
 		this.updateColor();
 		this.updateRadius();
+
+		if ( parent ) {
+
+			this.setParent( parent );
+
+		}
+
+	}
+
+	setParent( parent ) {
+
+		if ( this.group.parent ) {
+
+			this.group.parent.remove( this.group );
+
+		}
+
+		parent.add( this.group );
+		this.group.updateMatrixWorld();
+
+		if ( this.celestialPole ) {
+
+			stmp.set( 1.0,
+					  Math.PI / 2 - Utils.radians( this.celestialPole.decl ),
+					  - Utils.radians( this.celestialPole.ra ) );
+			tmp.setFromSpherical( stmp );
+			this.group.updateMatrixWorld();
+
+			// rotate group so y-axis points to celestial north pole
+			this.q = this.group.parent.getWorldQuaternion().conjugate();
+			Utils.getQuaternion( Utils.origin, tmp, Utils.yaxis, qtmp );
+			this.q.premultiply( qtmp );
+
+		}
+
+		this.updatePositionAndRotation();
 
 	}
 
@@ -143,22 +184,44 @@ class DecoratedPlanet extends Planet {
 
 		}
 
+		// I thought of scaling the group instead of the mesh, but
+		// then the camera does not see the stars.
 		this.mesh.scale.set( radius, radius, radius );
 
 	}
 
-	updatePosition( unixtime, center ) {
+	updatePositionAndRotation( unixtime ) {
 
-		this.getPosition( unit, unixtime, tmp );
-		this.mesh.position.set( tmp.x, tmp.z, - tmp.y );
+		if ( this.name === 'Sun' ) {
 
-		if ( center ) {
-
-			this.mesh.position.add( center );
+			// Sun has no Kepler orbital elements and rotates at
+			// different rates at different latitudes, so don't try to
+			// model it.
+			return;
 
 		}
 
+		// rotation
+		let rotation = Utils.radians( this.getRotationDegrees( unixtime ) );
+		this.group.position.set( 0, 0, 0 );
+		this.group.setRotationFromAxisAngle( Utils.yaxis,
+											 rotation );
+
+		if ( this.q ) {
+
+			this.group.quaternion.premultiply( this.q );
+
+		}
+
+		// position
+		this.getPosition( unit, unixtime, tmp );
+		this.group.position.set( tmp.x, tmp.z, - tmp.y );
+
+		this.group.parent.updateMatrixWorld();
+		let world = this.group.getWorldPosition();
+
 	}
+
 
 	/**
 	 *  Return a data string showing name, RA, declination, and
@@ -178,11 +241,9 @@ class DecoratedPlanet extends Planet {
 
 		}
 
-		this.updatePosition( unixtime );
-		//this.keplerEphemeris( unixtime );
+		this.updatePositionAndRotation( unixtime );
+		tmp.subVectors( this.group.position, fromPosition );
 
-		//this.mesh.updateMatrixWorld();
-		tmp.subVectors( this.mesh.position, fromPosition );
 		// Is obliquity tilt of Home Planet or tilt of Earth-based coord system from
 		// ecliptic-based system
 		// (We have to undo the permutation of coordinates we did above
@@ -224,7 +285,6 @@ let moon = new DecoratedPlanet( planetInfo[ idx ++ ] );
 
 export default DecoratedPlanet;
 export {
-	siderealTimeAtGreenwichDegrees,
 	j2000obliquity,
 	sun, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon
 };
