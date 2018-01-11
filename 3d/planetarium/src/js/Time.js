@@ -127,7 +127,7 @@ Time.prototype.incrementTime = function ( timeMod ) {
 
 		// normalize months and years
 		years += months / 12;
-		months = months % 12;
+		months = ( months + 12 ) % 12; // because we want -1 -> 11
 
 		date.setUTCFullYear( years );
 		date.setUTCMonth( months );
