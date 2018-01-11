@@ -222,8 +222,8 @@ Planet.kepler_eq_tol = 0.000001;
 // a in astronomical units = mean distance ctr earth to ctr sun
 // Should avg of color components = albedo?
 
-const planetInfo = [
-	{
+const planetInfo = {
+	mercury: {
 		name: 'Mercury',
 		diamKM: 4879, // diam in km
 		color: 0x635e58, // color in hex; albedo 0.06
@@ -234,7 +234,7 @@ const planetInfo = [
 		obar_0: 77.45779628, obar_dot: 0.16047689, // omega_bar
 		oMega_0: 48.33076593, oMega_dot: - 0.12534081 // Omega
 	},
-	{
+	venus: {
 		name: 'Venus',
 		diamKM: 12104, // diam in km
 		color: 0xf9d77d, // color in hex; albedo 0.75
@@ -245,7 +245,7 @@ const planetInfo = [
 		obar_0: 131.60246718, obar_dot: 0.00268329, // omega_bar149597870.700
 		oMega_0: 76.67984255, oMega_dot: - 0.27769418 // Omega
 	},
-	{
+	earth: {
 		name: 'Earth',
 		diamKM: 12756, // diameter in km
 		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
@@ -256,7 +256,7 @@ const planetInfo = [
 		obliquity: j2000obliquity
 		// the rest can be undefined
 	},
-	{
+	mars: {
 		name: 'Mars',
 		diamKM: 6792, // diameter in km
 		color: 0x795b34, // color in hex, albedo 0.12
@@ -270,7 +270,7 @@ const planetInfo = [
 
 	// Don't need extra fields for now, since
 	// we are just using Table 2, valid 1800-2050.
-	{
+	jupiter: {
 		name: 'Jupiter',
 		diamKM: 142984, // diameter in km
 		color: 0xc84b90, // color in hex, albedo 0.52
@@ -285,7 +285,7 @@ const planetInfo = [
 		s: - 0.35635438, // s
 		f: 38.35125000 // f
 	},
-	{
+	saturn: {
 		name: 'Saturn',
 		diamKM: 120536, // diameter in km
 		color: 0xb89f76, // color in hex; albedo 0.47
@@ -296,7 +296,7 @@ const planetInfo = [
 		obar_0: 92.59887831, obar_dot: - 0.41897216, // omega_bar
 		oMega_0: 113.66242448, oMega_dot: - 0.28867794 // Omega
 	},
-	{
+	uranus: {
 		name: 'Uranus',
 		diamKM: 50724, // volumetric mean diameter in km
 		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
@@ -307,7 +307,7 @@ const planetInfo = [
 		obar_0: 170.95427630, obar_dot: 0.40805281, // omega_bar
 		oMega_0: 74.01692503, oMega_dot: 0.04240589 // Omega
 	},
-	{
+	neptune: {
 		name: 'Neptune',
 		diamKM: 49266, // volumetric mean diameter in km
 		color: 0x2fa0ff,
@@ -318,7 +318,7 @@ const planetInfo = [
 		obar_0: 44.96476227, obar_dot: - 0.32241464, // omega_bar
 		oMega_0: 131.78422574, oMega_dot: - 0.00508664 // Omega
 	},
-	{
+	sun: {
 		name: 'Sun',
 		diamKM: 1391400,
 		color: 0xffff00,
@@ -331,7 +331,7 @@ const planetInfo = [
 		b_v: 0.656,
 		luminosity: 382.8e24, // Joules/sec. = watts
 	},
-	{
+	moon: {
 		name: 'Moon',
 		diamKM: 3474,
 		color: 0x251e25,

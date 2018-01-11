@@ -278,17 +278,16 @@ class DecoratedPlanet {
 
 }
 
-let idx = 0;
-let mercury = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let venus = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let earth = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let mars = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let jupiter = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let saturn = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let uranus = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let neptune = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let sun = new DecoratedPlanet( planetInfo[ idx ++ ] );
-let moon = new DecoratedPlanet( planetInfo[ idx ++ ] );
+let mercury = new DecoratedPlanet( planetInfo.mercury );
+let venus = new DecoratedPlanet( planetInfo.venus );
+let earth = new DecoratedPlanet( planetInfo.earth  );
+let mars = new DecoratedPlanet( planetInfo.mars );
+let jupiter = new DecoratedPlanet( planetInfo.jupiter );
+let saturn = new DecoratedPlanet( planetInfo.saturn );
+let uranus = new DecoratedPlanet( planetInfo.uranus );
+let neptune = new DecoratedPlanet( planetInfo.neptune );
+let sun = new DecoratedPlanet( planetInfo.sun );
+let moon = new DecoratedPlanet( planetInfo.moon );
 
 
 export default DecoratedPlanet;
