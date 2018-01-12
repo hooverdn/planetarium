@@ -23,11 +23,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
 import * as THREE from 'three.js';
-import {
-
-	sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune,
-
-} from './DecoratedPlanet.js';
+import { planets } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
 import { constellations, colors } from './constellations.js';
@@ -537,30 +533,19 @@ class ConstellationDisplay {
 
 	checkStarNeighbors( star1, arcList, labelName ) {
 
-		var planets = [
-			earth,
-			sun,
-			moon,
-			mercury,
-			venus,
-			mars,
-			jupiter,
-			saturn,
-			uranus,
-			neptune
-		];
+		for ( let planet in planets ) {
 
-		for ( var idx = 0; idx < planets.length; idx ++ ) {
+			if ( planets.hasOwnProperty( planet ) ) {
 
-			var planet = planets[ idx ];
+				if ( planet.spherical ) {
 
-			if ( planet.spherical ) {
+					arcList = this.checkStarNeighbor1( star1, arcList, labelName, planet );
 
-				arcList = this.checkStarNeighbor1( star1, arcList, labelName, planet );
+					if ( arcList.length === 0 ) {
 
-				if ( arcList.length === 0 ) {
+						return arcList;
 
-					return arcList;
+					}
 
 				}
 

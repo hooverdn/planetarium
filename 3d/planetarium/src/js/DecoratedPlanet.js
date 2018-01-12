@@ -10,6 +10,7 @@ import {
 	Quaternion,
 	SphereBufferGeometry,
 	Spherical,
+	TextureLoader,
 	Vector3,
 
 } from 'three.js';
@@ -56,7 +57,7 @@ class DecoratedPlanet {
 
 		} else {
 
-			material = material || new MeshLambertMaterial( {
+			material = new MeshLambertMaterial( {
 				side: FrontSide,
 				emissive: 0x020202,
 				emissiveIntensity: 1.0,
@@ -66,14 +67,18 @@ class DecoratedPlanet {
 
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.planet = this;
-		this.group = new Group();
+		this.posGroup = new Group(); // position group
+		this.group = new Group(); //    rotation group
+		this.posGroup.add( this.group );
 		this.group.add( this.mesh );
-		this.position = this.group.position;
+		this.position = this.posGroup.position;
 
 		this.spherical = new Spherical();
 
 		this.updateColor();
 		this.updateRadius();
+
+		this.tryLoadTexture();
 
 		if ( parent ) {
 
@@ -92,25 +97,29 @@ class DecoratedPlanet {
 
 	setParent( parent ) {
 
-		if ( this.group.parent ) {
+		if ( this.posGroup.parent ) {
 
-			this.group.parent.remove( this.group );
+			this.posGroup.parent.remove( this.posGroup );
 
 		}
 
-		parent.add( this.group );
-		this.group.updateMatrixWorld();
+		parent.add( this.posGroup );
+		parent.updateMatrixWorld();
 
-		if ( this.celestialPole ) {
+		if ( this.planet.celestialPole ) {
 
+			// I don't know why we need the Math.PI/2 for RA, since we
+			// don't need it for data string, below, but we need it to
+			// get the Moon's celestial pole in the right place.
 			stmp.set( 1.0,
-					  Math.PI / 2 - Utils.radians( this.celestialPole.decl ),
-					  - Utils.radians( this.celestialPole.ra ) );
+					  Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
+					  - Math.PI / 2 + Utils.radians( this.planet.celestialPole.ra ) );
 			tmp.setFromSpherical( stmp );
-			this.group.updateMatrixWorld();
 
 			// rotate group so y-axis points to celestial north pole
-			this.q = this.group.parent.getWorldQuaternion().conjugate();
+			// no need to clone since getWorldQuaternion() creates a new quaternion.
+			this.q = parent.getWorldQuaternion();
+			this.q.conjugate();
 			Utils.getQuaternion( Utils.origin, tmp, Utils.yaxis, qtmp );
 			this.q.premultiply( qtmp );
 
@@ -134,12 +143,12 @@ class DecoratedPlanet {
 
 		case 'Moon':
 		case 'Earth':
-
-			// Earth here should be "home planet", or maybe we should
-			// *add* the home planet.  Using own color should mean
-			// using a texture if there is one.
-			color = this.color;
 			break;
+		// 	// Earth here should be "home planet", or maybe we should
+		// 	// *add* the home planet.  Using own color should mean
+		// 	// using a texture if there is one.
+		// 	color = this.color;
+		// 	break;
 
 		default:
 
@@ -175,22 +184,46 @@ class DecoratedPlanet {
 
 		this.radius = this.planet.radius * unit;
 
-		switch ( this.name ) {
+		// home planet does not get magnified.
+		if ( this !== DecoratedPlanet.homePlanet ) {
 
-		case 'Sun':
-		case 'Moon':
+			switch ( this.name ) {
 
-			this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
-			break;
+			case 'Sun':
+				this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
+				break;
 
-		case 'Earth':
+			case 'Moon':
+				if ( DecoratedPlanet.homePlanet &&
+					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
 
-			// "home planet" not affected by planet magnification
-			break;
+					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
 
-		default:
+				} else {
 
-			this.radius *= ssettings.get( 'planets', 'planetmag' );
+					this.radius *= ssettings.get( 'planets', 'planetmag' );
+
+				}
+				break;
+
+			case 'Earth':
+				if ( DecoratedPlanet.homePlanet &&
+					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
+
+					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
+
+				} else {
+
+					this.radius *= ssettings.get( 'planets', 'planetmag' );
+
+				}
+				break;
+
+			default:
+
+				this.radius *= ssettings.get( 'planets', 'planetmag' );
+
+			}
 
 		}
 
@@ -213,7 +246,6 @@ class DecoratedPlanet {
 
 		// rotation
 		let rotation = Utils.radians( this.planet.getRotationDegrees( unixtime ) );
-		this.group.position.set( 0, 0, 0 );
 		this.group.setRotationFromAxisAngle( Utils.yaxis,
 											 rotation );
 
@@ -225,8 +257,9 @@ class DecoratedPlanet {
 
 		// position
 		this.planet.getPosition( unixtime, tmp );
-		this.group.position.set( tmp.x, tmp.z, - tmp.y );
-		this.group.position.multiplyScalar( unit );
+		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
+		this.posGroup.position.multiplyScalar( unit );
+		this.position = this.posGroup.position;
 
 	}
 
@@ -243,14 +276,14 @@ class DecoratedPlanet {
 	getDataString( unixtime, fromPosition ) {
 
 		// home planet
-		if ( this.name === 'Earth' ) {
+		if ( this === DecoratedPlanet.homePlanet ) {
 
 			return this.name;
 
 		}
 
 		this.updatePositionAndRotation( unixtime );
-		tmp.subVectors( this.group.position, fromPosition );
+		tmp.subVectors( this.posGroup.position, fromPosition );
 
 		// Is obliquity tilt of Home Planet or tilt of Earth-based coord system from
 		// ecliptic-based system
@@ -276,22 +309,102 @@ class DecoratedPlanet {
 	}
 
 
+
+	tryLoadTexture() {
+
+		const textureRecord = textures[ this.name ];
+		if ( textureRecord ) {
+
+			const loader = new TextureLoader();
+			const self = this;
+			loader.load(
+				textureRecord.path,
+
+				// onload
+				function ( texture ) {
+
+					console.log( 'loaded texture for ' + self.name );
+					console.log( textureRecord.path + ', ' + textureRecord );
+					// self.group.remove( self.mesh );
+					// disposeMesh( self.mesh );
+					// let material = new MeshLambertMaterial( {
+					// 	side: FrontSide,
+					// 	emissive: 0x020202,
+					// 	emissiveIntensity: 1.0,
+					// 	map: texture,
+					// 	needsUpdate: true
+					// } );
+					// self.mesh = new Mesh( planetGeom, material );
+					// self.mesh.planet = self;
+					self.mesh.material.map = texture;
+					self.mesh.material.needsUpdate = true;
+					self.mesh.rotation.y = Utils.radians( textureRecord.rotationDegrees );
+
+				},
+
+				// onprogress
+				function ( progress ) {
+
+					console.log( 'Loading for ' + self.name +
+								 ', total ' + progress.total +
+								 ', loaded ' + progress.total );
+
+				},
+
+				// onerror
+				function ( error ) {
+
+					console.log( 'error ' + JSON.stringify( error ) );
+
+				}
+			);
+
+		}
+		return !! textureRecord;
+
+	}
+
 }
 
-let mercury = new DecoratedPlanet( planetInfo.mercury );
-let venus = new DecoratedPlanet( planetInfo.venus );
-let earth = new DecoratedPlanet( planetInfo.earth  );
-let mars = new DecoratedPlanet( planetInfo.mars );
-let jupiter = new DecoratedPlanet( planetInfo.jupiter );
-let saturn = new DecoratedPlanet( planetInfo.saturn );
-let uranus = new DecoratedPlanet( planetInfo.uranus );
-let neptune = new DecoratedPlanet( planetInfo.neptune );
-let sun = new DecoratedPlanet( planetInfo.sun );
-let moon = new DecoratedPlanet( planetInfo.moon );
+function disposeMesh( mesh ) {
 
+	mesh.geometry = null;
+	var material = mesh.material;
+	mesh.material = null;
+	material.dispose();
+
+}
+
+const textures = {
+	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0 },
+	// no suitable image of venus clouds
+	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
+			   rotationDegrees: 0 },
+	'Moon': { path: 'images/moon_color.jpg', rotationDegrees: 180 },
+	'Mars': { path: 'images/mars_1k_color.jpg',
+			  normal: 'images/mars_1k_normal.jpg',
+			  rotationDegrees: 0 },
+	'Jupiter': { path: 'images/jupiter2_4k.jpg', rotationDegrees: 0 },
+	'Saturn': { path: 'images/saturnmap.jpg', rotationDegrees: 0 },
+	'Uranus': { path: 'images/uranusmapthumb.jpg', rotationDegrees: 0 },
+	'Neptune': { path: 'images/neptunemapthumb.jpg', rotationDegrees: 0 },
+};
+
+const planets = {
+	mercury: new DecoratedPlanet( planetInfo.mercury ),
+	venus: new DecoratedPlanet( planetInfo.venus ),
+	earth: new DecoratedPlanet( planetInfo.earth ),
+	mars: new DecoratedPlanet( planetInfo.mars ),
+	jupiter: new DecoratedPlanet( planetInfo.jupiter ),
+	saturn: new DecoratedPlanet( planetInfo.saturn ),
+	uranus: new DecoratedPlanet( planetInfo.uranus ),
+	neptune: new DecoratedPlanet( planetInfo.neptune ),
+	sun: new DecoratedPlanet( planetInfo.sun ),
+	moon: new DecoratedPlanet( planetInfo.moon ),
+};
 
 export default DecoratedPlanet;
 export {
 	j2000obliquity,
-	sun, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon
+	planets
 };

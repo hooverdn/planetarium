@@ -37,9 +37,9 @@ import {
 } from './settingsControl.js';
 
 import Utils from './Utils.js';
-import {
+import DecoratedPlanet, {
 	j2000obliquity,
-	sun, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon
+	planets,
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
@@ -67,10 +67,21 @@ let settingsElem = null;
 let cameraControl = null;
 let zoomControl;
 let constellationDisplay;
-let refresh = null;
-let pos = new THREE.Vector3();
 
-let planetMeshes = [
+const pos = new THREE.Vector3();
+
+const sun = planets.sun;
+const mercury = planets.mercury;
+const venus = planets.venus;
+const earth = planets.earth;
+const moon = planets.moon;
+const mars = planets.mars;
+const jupiter = planets.jupiter;
+const saturn = planets.saturn;
+const uranus = planets.uranus;
+const neptune = planets.neptune;
+
+const planetMeshes = [
 	sun.mesh,
 	mercury.mesh,
 	venus.mesh,
@@ -155,7 +166,7 @@ function init() {
 	var cameraGroup = new THREE.Group();
 	cameraGroup.name = 'cameraGroup';
 	var camera = new THREE.PerspectiveCamera( fov, window.innerWidth / window.innerHeight,
-		0.0001, distance + 10 * unit );
+		0.00001, distance + 10 * unit );
 	var cameraHelper = new THREE.Object3D();
 	cameraHelper.visible = false;
 	camera.helper = cameraHelper;
@@ -217,11 +228,30 @@ function init() {
 	// position camera on earth
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
-	earth.group.add( cameraGroup );
-	camera.position.y = earth.radius + 0.0005;
-	setCameraPosition( unixtime );
-	camera.updateProjectionMatrix();
-	earth.group.updateMatrixWorld();
+
+	setHomePlanet( ssettings.get( 'location', 'planet' ) );
+
+	function setHomePlanet( planetName ) {
+
+		let planet = planets[ planetName ];
+		let oldHomePlanet = DecoratedPlanet.homePlanet;
+		planet.group.add( cameraGroup );
+		camera.position.set( 0, planet.radius * 1.00005, 0 ); // in camera group
+		planet.group.updateMatrixWorld();
+		DecoratedPlanet.homePlanet = planet;
+		planet.updateRadius();
+		planet.updateColor();
+		if ( oldHomePlanet ) {
+
+			oldHomePlanet.updateRadius();
+			oldHomePlanet.updateColor();
+
+		}
+		setCameraPosition();
+		camera.updateProjectionMatrix();
+		refresh();
+
+	}
 
 	function setLatLong( obj, latitude, longitude ) {
 
@@ -494,41 +524,26 @@ function init() {
 
 	function addPlanets( unixtime ) {
 
-		sun.setParent( solarSystem );
+		let homePlanet = DecoratedPlanet.homePlanet;
 
-		mercury.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( mercury );
+		for ( let planetName in planets ) {
 
-		venus.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( venus );
+			let planet = planets[ planetName ];
 
-		earth.setParent( solarSystem );
-		earth.mesh.material.emissive = new THREE.Color( 0x010101 );
-		earth.mesh.material.emissiveIntensity = 1;
-		earth.mesh.material.side = THREE.FrontSide;
+			planet.setParent( solarSystem );
+			if ( planet !== sun && planet !== homePlanet &&
+				 ! ( planet === moon && homePlanet === earth ) ) {
 
-		moon.setParent( solarSystem );
-		moon.mesh.material.emissive = new THREE.Color( 0x010101 );
-		moon.mesh.material.emissiveIntensity = 1;
+				constellationDisplay.addLabelToPlanet( planet );
 
-		mars.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( mars );
+			}
 
-		jupiter.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( jupiter );
-
-		saturn.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( saturn );
-
-		uranus.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( uranus );
-
-		neptune.setParent( solarSystem );
-		constellationDisplay.addLabelToPlanet( neptune );
+		}
 
 		refreshPlanets( unixtime );
 
 	}
+
 
 	function refreshPlanets( unixtime ) {
 
@@ -548,7 +563,7 @@ function init() {
 		if ( ! isMobile ) {
 
 			getPositionInSolarSystem( camera, pos );
-			setPlanetLocations( unixtime, pos );
+			setPlanetLocations( unixtime, pos, DecoratedPlanet.homePlanet );
 
 		}
 
@@ -561,7 +576,7 @@ function init() {
 		var unixtime = time.getTime();
 		redrawPlanets( unixtime );
 
-		setCameraPosition( unixtime );
+		setCameraPosition();
 
 	}
 
@@ -694,7 +709,7 @@ function init() {
 
 	}
 
-	refresh = function () {
+	function refresh() {
 
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
@@ -706,7 +721,7 @@ function init() {
 
 		}
 
-	};
+	}
 
 	function refreshSeries() {
 
@@ -743,7 +758,6 @@ function init() {
 
 	}, false );
 
-	loadEarthTexture();
 	loadFont();
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
@@ -777,28 +791,6 @@ function init() {
 
 	// }
 
-	function loadEarthTexture() {
-
-		var loader = new THREE.TextureLoader();
-		loader.load( 'js/three.js/textures/land_ocean_ice_cloud_2048.jpg',
-			function ( texture ) {
-
-				earth.mesh.material.map = texture;
-				earth.mesh.material.needsUpdate = true;
-				//earth.mesh.material.overdraw = 0.5;
-				render();
-
-			} );
-		// need to rotate moon to face earth else this won't look right
-		// loader.load('EarthAndMoon3D/EarthAndMoon3D/moon_color.jpg',
-		//             function (texture) {
-		//                 moon.mesh.material.map = texture;
-		//                 moon.mesh.material.needsUpdate = true;
-		//                 //earth.mesh.material.overdraw = 0.5;
-		//                 render();
-		//             });
-
-	}
 
 	function loadFont() {
 
@@ -824,7 +816,7 @@ function init() {
 			transparent: true,
 			opacity: 0.5,
 		} );
-		var height = earth.radius;
+		var height = DecoratedPlanet.homePlanet.radius;
 
 		// Zenith marker
 		// var tgPlus = new THREE.TextGeometry( '+', {
@@ -1146,6 +1138,11 @@ function init() {
 		}
 	);
 
+	ssettings.addListener( 'location', 'planet', function () {
+
+		setHomePlanet( ssettings.get( 'location', 'planet' ) );
+
+	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
 		setLatLong( cameraGroup, e, ssettings.get( 'location', 'longitude' ) );
@@ -1256,8 +1253,25 @@ function init() {
 		render();
 
 	}
+	function updatePlanetColor() {
+
+		sun.updateColor();
+		mercury.updateColor();
+		venus.updateColor();
+		earth.updateColor();
+		moon.updateColor();
+		mars.updateColor();
+		jupiter.updateColor();
+		saturn.updateColor();
+		uranus.updateColor();
+		neptune.updateColor();
+		refreshPlanets();
+		render();
+
+	}
+
 	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'planetcolor', redrawPlanets );
+	ssettings.addListener( 'planets', 'planetcolor', updatePlanetColor );
 	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',
 		function ( val ) {

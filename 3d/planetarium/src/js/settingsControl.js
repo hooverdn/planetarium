@@ -29,16 +29,7 @@ import { ssettings } from './SSettings.js';
 import Time from './Time.js';
 import {
 
-	sun,
-	mercury,
-	venus,
-	//earth,
-	moon,
-	mars,
-	jupiter,
-	saturn,
-	uranus,
-	neptune
+	planets,
 
 } from './DecoratedPlanet.js';
 
@@ -165,7 +156,7 @@ function setLocationValues() {
 
 	}
 
-	//setValue('location', 'planet');
+	setValue( 'location', 'planet' );
 
 }
 
@@ -339,31 +330,43 @@ function setPlanetValues() {
 
 }
 
-function setPlanetLocations( unixtime, fromPosition ) {
+
+function setPlanetLocations( unixtime, fromPosition, homePlanet ) {
 
 	// Mobile does not have table of planet data.
 	if ( isMobile ) return;
 
-	document.getElementById( 'sun-location' ).innerHTML
-        = sun.getDataString( unixtime, fromPosition );
-	document.getElementById( 'moon-location' ).innerHTML
-        = moon.getDataString( unixtime, fromPosition );
-	document.getElementById( 'mercury-location' ).innerHTML
-        = mercury.getDataString( unixtime, fromPosition );
-	document.getElementById( 'venus-location' ).innerHTML
-        = venus.getDataString( unixtime, fromPosition );
-	document.getElementById( 'mars-location' ).innerHTML
-        = mars.getDataString( unixtime, fromPosition );
-	document.getElementById( 'jupiter-location' ).innerHTML
-        = jupiter.getDataString( unixtime, fromPosition );
-	document.getElementById( 'saturn-location' ).innerHTML
-		= saturn.getDataString( unixtime, fromPosition );
-	document.getElementById( 'uranus-location' ).innerHTML
-		= uranus.getDataString( unixtime, fromPosition );
-	document.getElementById( 'neptune-location' ).innerHTML
-		= neptune.getDataString( unixtime, fromPosition );
+	for ( let planetName in planets ) {
+
+		if ( planets.hasOwnProperty( planetName ) ) {
+
+			let element = document.getElementById( planetName + '-location' );
+			let element2 = document.getElementById( planetName + '-hp' );
+			let planet = planets[ planetName ];
+			if ( planet !== homePlanet ) {
+
+				element.style.display = 'block';
+				element.innerHTML
+					= planet.getDataString( unixtime, fromPosition );
+				element2.style.display = 'block';
+
+			} else {
+
+				element.style.display = 'none';
+				element2.style.display = 'none';
+
+				let elementGeo = document.getElementById( 'geolocate' );
+				elementGeo.style.display =
+					planetName === 'earth' ? 'block' : 'none';
+
+			}
+
+		}
+
+	}
 
 }
+
 
 function initValues() {
 

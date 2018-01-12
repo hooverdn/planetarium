@@ -23,11 +23,12 @@
 
 import {
 
-	Box2 as Box2,
-	Vector2 as Vector2,
-	Vector3 as Vector3,
-	Euler as Euler,
-	Quaternion as Quaternion
+	Box2,
+	Spherical,
+	Vector2,
+	Vector3,
+	Euler,
+	Quaternion,
 
 } from 'three.js';
 
@@ -265,6 +266,29 @@ class Utils {
 	static randomInt( n ) {
 
 		return n === 1 ? 0 : Math.floor( n * Math.random() );
+
+	}
+
+
+	// For debugging, mainly
+	static printWorldOrientationAndPosition( obj, name ) {
+
+		obj.parent.updateMatrixWorld();
+		let wpos = obj.getWorldPosition();
+		let wq = obj.getWorldQuaternion();
+		let yaxis = Utils.yaxis.clone();
+		yaxis.applyQuaternion( wq );
+
+		let ws = new Spherical().setFromVector3( yaxis );
+
+		let msg = name ? name + ': ' : '';
+		msg += 'world position: (' +
+			Utils.roundTo2( wpos.x ) + ', ' +
+			Utils.roundTo2( wpos.y ) + ', ' +
+			Utils.roundTo2( wpos.z ) + '), ' +
+			'axis: RA ' + Utils.degrees( ws.theta ) +
+			', D ' + ( 90 - Utils.degrees( ws.phi ) );
+		console.log( msg );
 
 	}
 

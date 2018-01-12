@@ -221,18 +221,24 @@ Planet.kepler_eq_tol = 0.000001;
 // Planets:
 // a in astronomical units = mean distance ctr earth to ctr sun
 // Should avg of color components = albedo?
+// Orbital poles from https://en.wikipedia.org/wiki/Orbital_pole
 
 const planetInfo = {
 	mercury: {
 		name: 'Mercury',
 		diamKM: 4879, // diam in km
 		color: 0x635e58, // color in hex; albedo 0.06
+		// orbital elements
 		a_0: 0.38709927, a_dot: 0.00000037, // a
 		e_0: 0.20563593, e_dot: 0.00001906, // e
 		i_0: 7.00497902, i_dot: - 0.00594749, // I
 		l_0: 252.25032350, l_dot: 149472.67411175, // L
 		obar_0: 77.45779628, obar_dot: 0.16047689, // omega_bar
-		oMega_0: 48.33076593, oMega_dot: - 0.12534081 // Omega
+		oMega_0: 48.33076593, oMega_dot: - 0.12534081, // Omega
+		// rotation
+		celestialPole: { ra: 281.01, decl: 61.41 },
+		rotationRate: 360 / 1407.6,
+		rotationAtJ2000: 0,
 	},
 	venus: {
 		name: 'Venus',
@@ -243,18 +249,22 @@ const planetInfo = {
 		i_0: 3.39467605, i_dot: - 0.00078890, // I
 		l_0: 181.97909950, l_dot: 58517.81538729, // L
 		obar_0: 131.60246718, obar_dot: 0.00268329, // omega_bar149597870.700
-		oMega_0: 76.67984255, oMega_dot: - 0.27769418 // Omega
+		oMega_0: 76.67984255, oMega_dot: - 0.27769418, // Omega
+		// rotation
+		celestialPole: { ra: 272.76, decl: 67.16 },
+		rotationRate: - 360 / 5832.5,
+		rotationAtJ2000: 0,
 	},
 	earth: {
 		name: 'Earth',
 		diamKM: 12756, // diameter in km
 		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
+		// orbital elements undefined
+		// rotation
 		celestialPole: { ra: 0, decl: 90 }, //     celestial north pole, degrees
 		rotationRate: 15, //                       degrees per earth hour
 		// initial rotation at epoch
 		rotationAtJ2000: 18.697374558 * 15 - 0.2682,
-		obliquity: j2000obliquity
-		// the rest can be undefined
 	},
 	mars: {
 		name: 'Mars',
@@ -265,7 +275,11 @@ const planetInfo = {
 		i_0: 1.84969142, i_dot: - 0.00813131, // I
 		l_0: - 4.55343205, l_dot: 19140.30268499, // L
 		obar_0: - 23.94362959, obar_dot: 0.44441088, // omega_bar
-		oMega_0: 49.55953891, oMega_dot: - 0.29257343 // Omega
+		oMega_0: 49.55953891, oMega_dot: - 0.29257343, // Omega
+		// rotation
+		celestialPole: { ra: 317.68, decl: 52.89 },
+		rotationRate: 360 / 24.6,
+		rotationAtJ2000: 0,
 	},
 
 	// Don't need extra fields for now, since
@@ -283,7 +297,11 @@ const planetInfo = {
 		b: - 0.00012452, // b
 		c: 0.06064060, // c
 		s: - 0.35635438, // s
-		f: 38.35125000 // f
+		f: 38.35125000, // f
+		// rotation
+		celestialPole: { ra: 268.06, decl: 64.50 },
+		rotationRate: 360 / 9.9,
+		rotationAtJ2000: 0,
 	},
 	saturn: {
 		name: 'Saturn',
@@ -294,7 +312,11 @@ const planetInfo = {
 		i_0: 2.48599187, i_dot: 0.00193609, // I
 		l_0: 49.95424423, l_dot: 1222.49362201, // L
 		obar_0: 92.59887831, obar_dot: - 0.41897216, // omega_bar
-		oMega_0: 113.66242448, oMega_dot: - 0.28867794 // Omega
+		oMega_0: 113.66242448, oMega_dot: - 0.28867794, // Omega
+		// rotation
+		celestialPole: { ra: 40.60, decl: 83.54 },
+		rotationRate: 360 / 10.7,
+		rotationAtJ2000: 0,
 	},
 	uranus: {
 		name: 'Uranus',
@@ -305,7 +327,11 @@ const planetInfo = {
 		i_0: 0.77263783, i_dot: - 0.00242939, // I
 		l_0: 313.23810451, l_dot: 428.48202785, // L
 		obar_0: 170.95427630, obar_dot: 0.40805281, // omega_bar
-		oMega_0: 74.01692503, oMega_dot: 0.04240589 // Omega
+		oMega_0: 74.01692503, oMega_dot: 0.04240589, // Omega
+		// rotation
+		celestialPole: { ra: 257.31, decl: - 15.18 },
+		rotationRate: - 360 / 17.2,
+		rotationAtJ2000: 0,
 	},
 	neptune: {
 		name: 'Neptune',
@@ -316,7 +342,11 @@ const planetInfo = {
 		i_0: 1.77004347, i_dot: 0.00035372, // I
 		l_0: - 55.12002969, l_dot: 218.45945325, // L
 		obar_0: 44.96476227, obar_dot: - 0.32241464, // omega_bar
-		oMega_0: 131.78422574, oMega_dot: - 0.00508664 // Omega
+		oMega_0: 131.78422574, oMega_dot: - 0.00508664, // Omega
+		// rotation
+		celestialPole: { ra: 299.36, decl: 43.46 },
+		rotationRate: 360 / 16.1,
+		rotationAtJ2000: 0,
 	},
 	sun: {
 		name: 'Sun',
@@ -335,8 +365,13 @@ const planetInfo = {
 		name: 'Moon',
 		diamKM: 3474,
 		color: 0x251e25,
+		// rotation
+		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		rotationRate: 360 / 655.71984,
+		rotationAtJ2000: 0,
 	},
-];
+
+};
 
 // Used internally to compute coords of earth and moon.
 let earth_moon = new Planet( {
