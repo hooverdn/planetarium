@@ -27,25 +27,7 @@ import Utils from './Utils.js';
 import { colors, constellations } from './constellations.js';
 
 const unit = 10000;	 // stands for 1 AU
-const distance = 500.0 * unit;
-
-function getStarPosition( ra, decl, point ) {
-
-	var theta = ra * Math.PI / 180;
-	var phi = ( 90 - decl ) * Math.PI / 180;
-	var x = distance * Math.cos( theta ) * Math.sin( phi );
-	var y = distance * Math.cos( phi );
-	var z = - distance * Math.sin( theta ) * Math.sin( phi );
-
-	point = point || new THREE.Vector3();
-
-	point.x = x;
-	point.y = y;
-	point.z = z;
-
-	return point;
-
-}
+const distance = 500000.0 * unit;
 
 
 class Star {

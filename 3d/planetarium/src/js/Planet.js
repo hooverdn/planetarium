@@ -71,6 +71,8 @@ class Planet {
 
 		Object.assign( this, planetInfoItem );
 		this.radius = this.diamKM / ( 2 * AU );
+		this.eqRadius /= AU;
+		this.polarRadius /= AU;
 		this.ecl = new Vector3();
 
 		// Special cases - moon orbit is relative to earth and earth is
@@ -227,6 +229,8 @@ const planetInfo = {
 	mercury: {
 		name: 'Mercury',
 		diamKM: 4879, // diam in km
+		polarRadius: 2439.7, // km
+		eqRadius: 2439.7, // km
 		color: 0x635e58, // color in hex; albedo 0.06
 		// orbital elements
 		a_0: 0.38709927, a_dot: 0.00000037, // a
@@ -243,6 +247,8 @@ const planetInfo = {
 	venus: {
 		name: 'Venus',
 		diamKM: 12104, // diam in km
+		polarRadius: 6051.8,
+		eqRadius: 6051.8,
 		color: 0xf9d77d, // color in hex; albedo 0.75
 		a_0: 0.72333566, a_dot: 0.00000390, // a
 		e_0: 0.00677672, e_dot: - 0.00004107, // e
@@ -258,6 +264,8 @@ const planetInfo = {
 	earth: {
 		name: 'Earth',
 		diamKM: 12756, // diameter in km
+		polarRadius: 6356.752,
+		eqRadius: 6378.137,
 		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
 		// orbital elements undefined
 		// rotation
@@ -268,6 +276,8 @@ const planetInfo = {
 	},
 	mars: {
 		name: 'Mars',
+		polarRadius: 3376.2,
+		eqRadius: 3396.2,
 		diamKM: 6792, // diameter in km
 		color: 0x795b34, // color in hex, albedo 0.12
 		a_0: 1.52371034, a_dot: 0.00001847, // a
@@ -287,6 +297,8 @@ const planetInfo = {
 	jupiter: {
 		name: 'Jupiter',
 		diamKM: 142984, // diameter in km
+		polarRadius: 66854,
+		eqRadius: 71492,
 		color: 0xc84b90, // color in hex, albedo 0.52
 		a_0: 5.20288700, a_dot: - 0.00011607, // a
 		e_0: 0.04838624, e_dot: - 0.00013253, // e
@@ -306,6 +318,8 @@ const planetInfo = {
 	saturn: {
 		name: 'Saturn',
 		diamKM: 120536, // diameter in km
+		polarRadius: 54364,
+		eqRadius: 60268,
 		color: 0xb89f76, // color in hex; albedo 0.47
 		a_0: 9.53667594, a_dot: - 0.00125060, // a
 		e_0: 0.05386179, e_dot: - 0.00050991, // e
@@ -321,6 +335,8 @@ const planetInfo = {
 	uranus: {
 		name: 'Uranus',
 		diamKM: 50724, // volumetric mean diameter in km
+		polarRadius: 24973,
+		eqRadius: 25559,
 		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
 		a_0: 19.18916464, a_dot: - 0.00196176, // a
 		e_0: 0.04725744, e_dot: 0.00004397, // e
@@ -336,6 +352,8 @@ const planetInfo = {
 	neptune: {
 		name: 'Neptune',
 		diamKM: 49266, // volumetric mean diameter in km
+		polarRadius: 24341,
+		eqRadius: 24764,
 		color: 0x2fa0ff,
 		a_0: 30.06992276, a_dot: 0.00026291, // a
 		e_0: 0.00859048, e_dot: 0.00005105, // e
@@ -351,6 +369,8 @@ const planetInfo = {
 	sun: {
 		name: 'Sun',
 		diamKM: 1391400,
+		polarRadius: 695700,
+		eqRadius: 695700,
 		color: 0xffff00,
 		a_0: 0.0, a_dot: 0.0, // a
 		e_0: 0.0, e_dot: 0.0, // e
@@ -360,10 +380,16 @@ const planetInfo = {
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega - long of ascending node
 		b_v: 0.656,
 		luminosity: 382.8e24, // Joules/sec. = watts
+		celestialPole: { ra: 286.13, decl: 63.87 },
+		rotationRate: 360 / ( 25.05 * 24 ),
+		rotationAtJ2000: 0,
+
 	},
 	moon: {
 		name: 'Moon',
 		diamKM: 3474,
+		polarRadius: 1736.0,
+		eqRadius: 1738.1,
 		color: 0x251e25,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
@@ -458,5 +484,7 @@ function moon_getPosition( unixtime, pos ) {
 export {
 	Planet,
 	planetInfo,
-	j2000obliquity
+	j2000obliquity,
+	earth_moon,
+	julianCenturiesSinceJ2000,
 };

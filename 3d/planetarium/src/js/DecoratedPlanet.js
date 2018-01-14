@@ -7,7 +7,6 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	MeshLambertMaterial,
-	Quaternion,
 	SphereBufferGeometry,
 	Spherical,
 	TextureLoader,
@@ -30,10 +29,12 @@ import {
 	Planet,
 	planetInfo,
 	j2000obliquity,
+	earth_moon,
+	julianCenturiesSinceJ2000,
 } from './Planet.js';
 
 const tmp = new Vector3();
-const qtmp = new Quaternion();
+const tmp2 = new Vector3();
 const stmp = new Spherical();
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
 
@@ -67,12 +68,10 @@ class DecoratedPlanet {
 
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.planet = this;
-		this.posGroup = new Group(); // position group
 		this.group = new Group(); //    rotation group
-		this.posGroup.add( this.group );
 		this.group.add( this.mesh );
-		this.position = this.posGroup.position;
-
+		this.posGroup = this.group;//new Group(); // position group
+		//this.posGroup.add( this.group );
 		this.spherical = new Spherical();
 
 		this.updateColor();
@@ -85,6 +84,39 @@ class DecoratedPlanet {
 			this.setParent( parent );
 
 		}
+
+	}
+
+	computeOrbitalPole( unixtime, sph ) {
+
+		let planet = this.planet;
+		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {
+
+			// can't compute for earth and moon, so use the barycenter
+			planet = earth_moon;
+
+		}
+
+		sph = sph || new Spherical();
+
+		let T = julianCenturiesSinceJ2000( unixtime );
+
+		// RAAN
+		let oMega = planet.oMega_0 + planet.oMega_dot * T;
+
+		// Inclination
+		let i = planet.i_0 + planet.i_dot * T;
+
+		// Ascending node
+		stmp.set( 1, Math.PI / 2, Utils.radians( oMega ) - Math.PI / 2 );
+		tmp.setFromSpherical( stmp );
+
+		tmp2.copy( Utils.yaxis );
+		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
+		this.posGroup.parent.localToWorld( tmp2 );
+		sph.setFromVector3( tmp2 );
+
+		return sph;
 
 	}
 
@@ -111,17 +143,23 @@ class DecoratedPlanet {
 			// I don't know why we need the Math.PI/2 for RA, since we
 			// don't need it for data string, below, but we need it to
 			// get the Moon's celestial pole in the right place.
-			stmp.set( 1.0,
-					  Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
-					  - Math.PI / 2 + Utils.radians( this.planet.celestialPole.ra ) );
-			tmp.setFromSpherical( stmp );
+			this.northPole = new Spherical();
+
+			// Compute quaternion that will rotate the group so that
+			// local y-axis moves to local north pole.
+			this.northPole.set(
+				1.0,
+				Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
+				Utils.radians( this.planet.celestialPole.ra ) + Math.PI / 2
+			);
+			tmp.setFromSpherical( this.northPole );
+			parent.worldToLocal( tmp );
 
 			// rotate group so y-axis points to celestial north pole
 			// no need to clone since getWorldQuaternion() creates a new quaternion.
-			this.q = parent.getWorldQuaternion();
-			this.q.conjugate();
-			Utils.getQuaternion( Utils.origin, tmp, Utils.yaxis, qtmp );
-			this.q.premultiply( qtmp );
+			this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
+
+			stmp.setFromVector3( parent.localToWorld( Utils.yaxis.clone().applyQuaternion( this.q ) ) );
 
 		}
 
@@ -141,9 +179,9 @@ class DecoratedPlanet {
 			color = bvToColor( 0.656, 5 );
 			break;
 
-		case 'Moon':
-		case 'Earth':
-			break;
+		//case 'Moon':
+		//case 'Earth':
+		//	break;
 		// 	// Earth here should be "home planet", or maybe we should
 		// 	// *add* the home planet.  Using own color should mean
 		// 	// using a texture if there is one.
@@ -156,19 +194,26 @@ class DecoratedPlanet {
 			switch ( colorType ) {
 
 			case 'green':
+				this.mesh.material.map = null;
+				this.mesh.material.needsUpdate = true;
 				color = 0x00ff00;
 				break;
 
 			case 'blue':
+				this.mesh.material.map = null;
+				this.mesh.material.needsUpdate = true;
 				color = 0x1010ff;
 				break;
 
 			case 'white':
+				this.mesh.material.map = null;
+				this.mesh.material.needsUpdate = true;
 				color = 0xffffff;
 				break;
 
 			case 'natural':
-				// again, this should be texture if there is one
+				if ( this.textureOrOwnColor() ) return; // successfully set texture
+				// no texture
 				color = this.color;
 				break;
 
@@ -180,9 +225,32 @@ class DecoratedPlanet {
 
 	}
 
+	textureOrOwnColor() {
+
+		if ( this.textureData ) {
+
+			if ( ! this.mesh.material.texture ) {
+
+				this.mesh.material.map = this.textureData.texture;
+				this.mesh.material.needsUpdate = true;
+				this.mesh.rotation.y = Utils.radians( this.textureData.rotationDegrees );
+				this.mesh.material.color = null;
+
+			}
+
+			return true;
+
+		}
+
+		return false;
+
+	}
+
 	updateRadius() {
 
 		this.radius = this.planet.radius * unit;
+		this.eqRadius = this.planet.eqRadius * unit;
+		this.polarRadius = this.planet.polarRadius * unit;
 
 		// home planet does not get magnified.
 		if ( this !== DecoratedPlanet.homePlanet ) {
@@ -191,6 +259,8 @@ class DecoratedPlanet {
 
 			case 'Sun':
 				this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
+				this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+				this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
 				break;
 
 			case 'Moon':
@@ -198,10 +268,14 @@ class DecoratedPlanet {
 					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
 
 					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
 
 				} else {
 
 					this.radius *= ssettings.get( 'planets', 'planetmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
 
 				}
 				break;
@@ -211,10 +285,14 @@ class DecoratedPlanet {
 					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
 
 					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
 
 				} else {
 
 					this.radius *= ssettings.get( 'planets', 'planetmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
+					this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
 
 				}
 				break;
@@ -222,6 +300,8 @@ class DecoratedPlanet {
 			default:
 
 				this.radius *= ssettings.get( 'planets', 'planetmag' );
+				this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
+				this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
 
 			}
 
@@ -229,20 +309,11 @@ class DecoratedPlanet {
 
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
-		this.mesh.scale.set( this.radius, this.radius, this.radius );
+		this.mesh.scale.set( this.eqRadius, this.polarRadius, this.eqRadius );
 
 	}
 
 	updatePositionAndRotation( unixtime ) {
-
-		if ( this.name === 'Sun' ) {
-
-			// Sun has no Kepler orbital elements and rotates at
-			// different rates at different latitudes, so don't try to
-			// model it.
-			return;
-
-		}
 
 		// rotation
 		let rotation = Utils.radians( this.planet.getRotationDegrees( unixtime ) );
@@ -259,10 +330,16 @@ class DecoratedPlanet {
 		this.planet.getPosition( unixtime, tmp );
 		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
 		this.posGroup.position.multiplyScalar( unit );
-		this.position = this.posGroup.position;
 
 	}
 
+	getPosition( pos ) {
+
+		pos = pos || new Vector3();
+		pos.copy( this.group.position );
+		return pos;
+
+	}
 
 	/**
 	 *  Return a data string showing name, RA, declination, and
@@ -323,22 +400,9 @@ class DecoratedPlanet {
 				// onload
 				function ( texture ) {
 
-					console.log( 'loaded texture for ' + self.name );
-					console.log( textureRecord.path + ', ' + textureRecord );
-					// self.group.remove( self.mesh );
-					// disposeMesh( self.mesh );
-					// let material = new MeshLambertMaterial( {
-					// 	side: FrontSide,
-					// 	emissive: 0x020202,
-					// 	emissiveIntensity: 1.0,
-					// 	map: texture,
-					// 	needsUpdate: true
-					// } );
-					// self.mesh = new Mesh( planetGeom, material );
-					// self.mesh.planet = self;
-					self.mesh.material.map = texture;
-					self.mesh.material.needsUpdate = true;
-					self.mesh.rotation.y = Utils.radians( textureRecord.rotationDegrees );
+					self.textureData = { texture: texture,
+										 rotationDegrees: textureRecord.rotationDegrees };
+					self.updateColor();
 
 				},
 
@@ -366,14 +430,6 @@ class DecoratedPlanet {
 
 }
 
-function disposeMesh( mesh ) {
-
-	mesh.geometry = null;
-	var material = mesh.material;
-	mesh.material = null;
-	material.dispose();
-
-}
 
 const textures = {
 	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0 },

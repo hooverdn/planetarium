@@ -292,6 +292,27 @@ class Utils {
 
 	}
 
+	/**
+	 *  Convert astronomical coordinates to spherical as used in three.js.
+	 *
+	 *  @param sph The Spherical object to set.  If undefined, a new
+	 *  one will be created and returned.
+	 *
+	 *  @param dist Distance in whatever units.
+	 *  @param decl Declination in degrees.
+	 *  @param ra  Right ascendence in degrees.
+	 *  @returns The spherical object that has been set.
+	 */
+	static astroToSpherical( dist, decl, ra, sph ) {
+
+		sph = sph || new Spherical();
+		sph.set( dist,
+				 Math.PI / 2 - Utils.radians( decl ),
+				 Utils.radians( ra ) - Math.PI / 2 );
+		return sph;
+
+	}
+
 }
 
 // Constants

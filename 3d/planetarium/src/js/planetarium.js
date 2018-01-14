@@ -36,6 +36,8 @@ import {
 
 } from './settingsControl.js';
 
+import Bands from './Bands.js';
+
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
@@ -53,8 +55,6 @@ import { initContextMenu } from './ContextMenu.js';
 import ZoomControl from './ZoomControl.js';
 
 const xaxis = Utils.xaxis;
-const yaxis = Utils.yaxis;
-const zaxis = Utils.zaxis;
 
 const radians = Utils.radians;
 
@@ -69,6 +69,7 @@ let zoomControl;
 let constellationDisplay;
 
 const pos = new THREE.Vector3();
+const sph = new THREE.Spherical();
 
 const sun = planets.sun;
 const mercury = planets.mercury;
@@ -155,8 +156,6 @@ function init() {
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
-	var bands = [];
-	var bandsShowing = false;
 	var fov = 60;
 
 	var scene = new THREE.Scene();
@@ -216,12 +215,8 @@ function init() {
 	addStars();
 	constellationDisplay.addConstellationLabels();
 
-	createBands();
-	if ( ssettings.get( 'view', 'lines' ) ) {
-
-		addBands();
-
-	}
+	let bands = new Bands( group );
+	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
 	// either do this or put zoom in settings and do the converse assignment
 	ssettings.set( 'view', 'zoom', camera.zoom );
@@ -236,7 +231,7 @@ function init() {
 		let planet = planets[ planetName ];
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 		planet.group.add( cameraGroup );
-		camera.position.set( 0, planet.radius * 1.00005, 0 ); // in camera group
+		camera.position.set( 0, planet.radius + 0.5 * camera.near, 0 ); // in camera group
 		planet.group.updateMatrixWorld();
 		DecoratedPlanet.homePlanet = planet;
 		planet.updateRadius();
@@ -247,6 +242,9 @@ function init() {
 			oldHomePlanet.updateColor();
 
 		}
+		bands.orientBands( planet.northPole.phi, planet.northPole.theta );
+		DecoratedPlanet.homePlanet.computeOrbitalPole( unixtime, sph );
+		bands.orientEcliptic( sph.phi, sph.theta );
 		setCameraPosition();
 		camera.updateProjectionMatrix();
 		refresh();
@@ -392,7 +390,7 @@ function init() {
 
 		const zoom = ssettings.get( 'view', 'zoom' );
 		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
-		const baseRadius = ssettings.get( 'stars', 'starradius' );
+		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
 		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
 
 		for ( constell in constellations ) {
@@ -601,105 +599,6 @@ function init() {
 
 		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
 			ssettings.get( 'location', 'longitude' ) );
-
-	}
-
-
-	function createBands() {
-
-		var bandMaterial = new THREE.MeshBasicMaterial( {
-			color: 0x080808,
-			transparent: false,
-			side: THREE.BackSide,
-		} );
-		var specialBandMaterial = new THREE.MeshBasicMaterial( {
-			color: 0x111100,
-			transparent: false,
-			side: THREE.BackSide,
-		} );
-
-		var radius = distance * 1.2;
-
-		// lines of longitude
-		// 0 and 180 degrees
-		createBand( radius, zaxis.clone(), specialBandMaterial );
-
-		var axis = null;
-		for ( var idx = 15; idx < 180; idx += 15 ) {
-
-			axis = zaxis.clone().applyAxisAngle( yaxis, idx * Math.PI / 180 );
-			createBand( radius, axis, bandMaterial );
-
-		}
-
-		// lines of latitude
-		for ( var idx = 1; idx < 18; idx ++ ) {
-
-			var phi = idx * Math.PI / 18;
-			createBand( radius * Math.sin( phi ), yaxis,
-				idx == 9 ? specialBandMaterial : bandMaterial,
-				new THREE.Vector3( 0, radius * Math.cos( phi ), 0 ) );
-
-		}
-
-		// ecliptic
-		var eclipticMaterial = new THREE.MeshBasicMaterial( {
-			color: 0x110011,
-			transparent: false,
-			side: THREE.BackSide,
-		} );
-		var eclipticMesh = createBand( radius, yaxis, eclipticMaterial );
-		eclipticMesh.rotateOnAxis( xaxis, radians( j2000obliquity ) );
-
-	}
-
-	function createBand( radius, axis, material, position ) {
-
-		var p1 = axis.clone().multiplyScalar( - .3 * unit );
-		var p2 = axis.clone().multiplyScalar( .3 * unit );
-
-		var tubeGeom = new THREE.TubeBufferGeometry(
-			new THREE.LineCurve3( p1, p2 ),
-			1, radius, 64
-		);
-		var mesh = new THREE.Mesh( tubeGeom, material );
-		if ( position ) {
-
-			mesh.position.set( position.x, position.y, position.z );
-
-		}
-		bands.push( mesh );
-		return mesh;
-
-	}
-
-	function addBands() {
-
-		if ( ! bandsShowing ) {
-
-			for ( var idx = 0; idx < bands.length; idx ++ ) {
-
-				group.add( bands[ idx ] );
-
-			}
-			bandsShowing = true;
-
-		}
-
-	}
-
-	function removeBands() {
-
-		if ( bandsShowing ) {
-
-			for ( var idx = 0; idx < bands.length; idx ++ ) {
-
-				group.remove( bands[ idx ] );
-
-			}
-			bandsShowing = false;
-
-		}
 
 	}
 
@@ -1193,15 +1092,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'lines', function ( val ) {
 
-		if ( val ) {
-
-			addBands();
-
-		} else {
-
-			removeBands();
-
-		}
+		bands.setVisible( val );
 		render();
 
 	} );
@@ -1210,15 +1101,8 @@ function init() {
 		rotate( camera,
 			radians( ssettings.get( 'view', 'elevation' ) ),
 			radians( ssettings.get( 'view', 'rotation' ) ) );
-		if ( ssettings.get( 'view', 'lines' ) ) {
+		bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
-			addBands();
-
-		} else {
-
-			removeBands();
-
-		}
 		camera.zoom = ssettings.get( 'view', 'zoom' );
 		camera.updateProjectionMatrix();
 		//redraw();
@@ -1232,6 +1116,7 @@ function init() {
 		render();
 
 	}
+	ssettings.addListener( 'view', 'zoom', redrawStars );
 	ssettings.addListener( 'stars', 'starradius', redrawStars );
 	ssettings.addListener( 'stars', 'starbrightness', redrawStars );
 	ssettings.addListener( 'stars', 'colorlevel', redrawStars );
