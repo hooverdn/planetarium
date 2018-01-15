@@ -216,13 +216,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Zoom
             </td>
             <td>
-              <input type="range" id="zoom-range" min="0.5" max="10" step=".1"
+              <input type="range" id="zoom-range" min="0.5" max="50" step=".1"
                      oninput="updateNumber('view', 'zoom', 'range', 'number')"
                      onchange="updateNumber('view', 'zoom', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="zoom-number" min="0.5" max="10" step=".1"
+              <input type="number" class="d4" id="zoom-number" min="0.5" max="50" step=".1"
                      oninput="updateNumber('view', 'zoom', 'number', 'range')"
                      onchange="updateNumber('view', 'zoom', 'number', 'range')"
                      >
@@ -437,7 +437,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Sun Brightness
             </td>
             <td>
-              <input type="range" id="sunbrightness-range" min="1" max="10" step=".1"
+              <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
                      oninput="updateNumber('planets', 'sunbrightness', 'range', 'number')"
                      onchange="updateNumber('planets', 'sunbrightness', 'range', 'number')"
                      >

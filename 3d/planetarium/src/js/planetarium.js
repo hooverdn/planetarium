@@ -164,13 +164,19 @@ function init() {
 
 	var cameraGroup = new THREE.Group();
 	cameraGroup.name = 'cameraGroup';
+	// To move the camera and the NESW markers together.
+	let cameraInnerGroup = new THREE.Group();
+	cameraGroup.add( cameraInnerGroup );
 	var camera = new THREE.PerspectiveCamera( fov, window.innerWidth / window.innerHeight,
-		0.00001, distance + 10 * unit );
+											  0.00001, distance + 10 * unit );
+	// We get snapback problems dragging the view if we don't put the
+	// camera up a bit (!?)
+	camera.position.set( 0, 5 * camera.near, 0 );
 	var cameraHelper = new THREE.Object3D();
 	cameraHelper.visible = false;
 	camera.helper = cameraHelper;
-	cameraGroup.add( camera );
-	cameraGroup.add( cameraHelper );
+	cameraInnerGroup.add( camera );
+	cameraInnerGroup.add( cameraHelper );
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
@@ -230,16 +236,45 @@ function init() {
 
 		let planet = planets[ planetName ];
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
-		planet.group.add( cameraGroup );
-		camera.position.set( 0, planet.radius + 0.5 * camera.near, 0 ); // in camera group
-		planet.group.updateMatrixWorld();
 		DecoratedPlanet.homePlanet = planet;
 		planet.updateRadius();
 		planet.updateColor();
+		switch ( planet.name ) {
+
+		case 'Earth':
+			planets.moon.updateRadius();
+			break;
+
+		case 'Moon':
+			planets.earth.updateRadius();
+			break;
+
+		default:
+			break;
+
+		}
+
+		planet.group.add( cameraGroup );
+		cameraInnerGroup.position.set( 0, planet.eqRadius * 1.001, 0 );
+		planet.group.updateMatrixWorld();
 		if ( oldHomePlanet ) {
 
 			oldHomePlanet.updateRadius();
 			oldHomePlanet.updateColor();
+			switch ( oldHomePlanet.name ) {
+
+			case 'Earth':
+				planets.moon.updateRadius();
+				break;
+
+			case 'Moon':
+				planets.earth.updateRadius();
+				break;
+
+			default:
+				break;
+
+			}
 
 		}
 		bands.orientBands( planet.northPole.phi, planet.northPole.theta );
@@ -332,7 +367,7 @@ function init() {
 	zoomControl.zoomCallback = function ( scale ) {
 
 		var zoom = scale * ssettings.get( 'view', 'zoom' );
-		zoom = Math.max( Math.min( zoom, 10 ), 0.5 );
+		zoom = Math.max( Math.min( zoom, 50 ), 0.5 );
 		setNumber( 'view', 'zoom', zoom );
 		ssettings.set( 'view', 'zoom', zoom );
 
@@ -355,6 +390,7 @@ function init() {
 		// "options1" is needed for IE.
 		document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
+		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 
 	} else {
@@ -715,7 +751,6 @@ function init() {
 			transparent: true,
 			opacity: 0.5,
 		} );
-		var height = DecoratedPlanet.homePlanet.radius;
 
 		// Zenith marker
 		// var tgPlus = new THREE.TextGeometry( '+', {
@@ -727,10 +762,10 @@ function init() {
 		// var bBox = new THREE.Box3().setFromObject( tmPlus );
 		// console.log( 'zenith bbox ' + JSON.stringify( bBox ) );
 		// tmPlus.position.x = - 0.5 * ( bBox.max.x - bBox.min.x );
-		// tmPlus.position.y = height + 5;
+		// tmPlus.position.y = 5;
 		// tmPlus.position.z = - 0.5 * ( bBox.max.z - bBox.min.z );
 		// tmPlus.lookAt(camera.position);
-		// cameraGroup.add(tmPlus);
+		// cameraInnerGroup.add(tmPlus);
 
 		var tgE = new THREE.TextGeometry( 'E', {
 			font: font,
@@ -738,11 +773,11 @@ function init() {
 			height: 0.1
 		} );
 		var tmE = new THREE.Mesh( tgE, material );
-		tmE.position.x = 0;
-		tmE.position.y = height;
+		tmE.position.x = - 0.035;
+		tmE.position.y = 0;
 		tmE.position.z = - 5;
 		tmE.lookAt( camera.position );
-		cameraGroup.add( tmE );
+		cameraInnerGroup.add( tmE );
 
 		var tgN = new THREE.TextGeometry( 'N', {
 			font: font,
@@ -751,10 +786,10 @@ function init() {
 		} );
 		var tmN = new THREE.Mesh( tgN, material );
 		tmN.position.x = - 5;
-		tmN.position.y = height;
-		tmN.position.z = 0;
+		tmN.position.y = 0;
+		tmN.position.z = 0.04;
 		tmN.lookAt( camera.position );
-		cameraGroup.add( tmN );
+		cameraInnerGroup.add( tmN );
 
 		var tgW = new THREE.TextGeometry( 'W', {
 			font: font,
@@ -762,11 +797,11 @@ function init() {
 			height: 0.1
 		} );
 		var tmW = new THREE.Mesh( tgW, material );
-		tmW.position.x = 0;
-		tmW.position.y = height;
+		tmW.position.x = 0.055;
+		tmW.position.y = 0;
 		tmW.position.z = 5;
 		tmW.lookAt( camera.position );
-		cameraGroup.add( tmW );
+		cameraInnerGroup.add( tmW );
 
 		var tgS = new THREE.TextGeometry( 'S', {
 			font: font,
@@ -775,10 +810,10 @@ function init() {
 		} );
 		var tmS = new THREE.Mesh( tgS, material );
 		tmS.position.x = 5;
-		tmS.position.y = height;
-		tmS.position.z = 0;
+		tmS.position.y = 0;
+		tmS.position.z = - 0.03;
 		tmS.lookAt( camera.position );
-		cameraGroup.add( tmS );
+		cameraInnerGroup.add( tmS );
 
 		var nameGeom = new THREE.TextGeometry(
 			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
@@ -788,10 +823,10 @@ function init() {
 			} );
 		var nameMesh = new THREE.Mesh( nameGeom, material );
 		nameMesh.position.x = - 0.22;
-		nameMesh.position.y = height * 0.66;
+		nameMesh.position.y = - 0.15;
 		nameMesh.position.z = - 5;
 		nameMesh.lookAt( camera.position );
-		cameraGroup.add( nameMesh );
+		cameraInnerGroup.add( nameMesh );
 
 		render();
 
@@ -949,15 +984,22 @@ function init() {
 
 			}
 			msg.style.opacity = 0.8;
+			msg.style.display = '';
 
 		} else {
 
-			msg.style.opacity = 0;
+			msg.style.display = 'none';
 
 		}
 
 	}
 
+	function onDocumentMouseOut() {
+
+		let msg = document.getElementById( 'msg' );
+		msg.style.display = 'none';
+
+	}
 
 	function onDocumentMouseUp( event ) {
 

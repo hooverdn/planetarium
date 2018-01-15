@@ -274,8 +274,8 @@ class DecoratedPlanet {
 				} else {
 
 					this.radius *= ssettings.get( 'planets', 'planetmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
+					this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
 
 				}
 				break;
@@ -286,7 +286,7 @@ class DecoratedPlanet {
 
 					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
 					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
 
 				} else {
 
@@ -306,6 +306,8 @@ class DecoratedPlanet {
 			}
 
 		}
+
+
 
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
