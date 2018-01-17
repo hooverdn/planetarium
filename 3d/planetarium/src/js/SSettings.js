@@ -220,6 +220,7 @@ var defaultSettings = {
 		planet: 'earth',
 		latitude: 500,
 		longitude: 500,
+		altitude: 1,
 	},
 	view: {
 		elevation: 25,

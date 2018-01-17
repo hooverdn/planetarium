@@ -147,20 +147,12 @@ class Bands {
 
 	orientBands( phi, theta ) {
 
-		console.log( 'orientBands ' + Utils.degrees( phi ) + ', ' + Utils.degrees( theta ) );
-		//sph.set( 1, phi, theta );
-		//tmp.setFromSpherical( sph );
-		//Utils.getQuaternion( Utils.origin, tmp, Utils.yaxis, this._bandGroup.quaternion );
 		this._bandGroup.rotation.set( 0, theta + Math.PI / 2, phi );
 
 	}
 
 	orientEcliptic( phi, theta ) {
 
-		console.log( 'orientEcliptic ' + Utils.degrees( phi ) + ', ' + Utils.degrees( theta ) );
-		//sph.set( 1, phi, theta );
-		//tmp.setFromSpherical( sph );
-		//Utils.getQuaternion( Utils.origin, tmp, Utils.yaxis, this._eclipticMesh.quaternion );
 		this._eclipticMesh.rotation.set( 0, theta - Math.PI / 2, - phi );
 
 	}

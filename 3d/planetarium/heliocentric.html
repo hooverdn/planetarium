@@ -170,6 +170,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
+          <tr>
+            <td>
+              Altitude
+            </td>
+            <td>
+              <input type="range" id="altitude-range" min="1" max="10" step=".1"
+                     oninput="updateNumber('location', 'altitude', 'range', 'number')"
+                     onchange="updateNumber('location', 'altitude', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="altitude-number" min="1" max="10" step=".1"
+                     oninput="updateNumber('location', 'altitude', 'number', 'range')"
+                     onchange="updateNumber('location', 'altitude', 'number', 'range')"
+                     >
+            </td>
+          </tr>
         </table>
         <span class="option" onclick="restoreLocationDefaults()" id="geolocate">Set From Geolocation</span>
       </div>
@@ -182,13 +199,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Elevation
             </td>
             <td>
-              <input type="range" id="elevation-range" min="0" max="89" step=".1"
+              <input type="range" id="elevation-range" min="-89" max="89" step=".1"
                      oninput="updateNumber('view', 'elevation', 'range', 'number')"
                      onchange="updateNumber('view', 'elevation', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="elevation-number" min="0" max="89" step=".1"
+              <input type="number" class="d4" id="elevation-number" min="-89" max="89" step=".1"
                      oninput="updateNumber('view', 'elevation', 'number', 'range')"
                      onchange="updateNumber('view', 'elevation', 'number', 'range')"
                      >

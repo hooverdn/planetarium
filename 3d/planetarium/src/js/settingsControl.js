@@ -121,6 +121,7 @@ function setLocationValues() {
 
 	var latitude = ssettings.get( 'location', 'latitude' );
 	var longitude = ssettings.get( 'location', 'longitude' );
+	var altitude = ssettings.get( 'location', 'altitude' );
 	if ( latitude == 500 || longitude == 500 ) {
 
 		// geolocate
@@ -153,6 +154,9 @@ function setLocationValues() {
 		var longRange = document.getElementById( 'longitude-range' );
 		if ( longRange ) longRange.value = longitude;
 		document.getElementById( 'longitude-number' ).value = longitude;
+		var altRange = document.getElementById( 'altitude-range' );
+		if ( altRange ) altRange.value = altitude;
+		document.getElementById( 'altitude-number' ).value = altitude;
 
 	}
 
@@ -164,8 +168,10 @@ function successCallback( position ) {
 
 	ssettings.set( 'location', 'latitude', Utils.roundTo1( position.coords.latitude ) );
 	ssettings.set( 'location', 'longitude', Utils.roundTo1( position.coords.longitude ) );
+	ssettings.set( 'location', 'altitude', Utils.roundTo1( position.coords.altitude ) );
 	setNumber( 'location', 'latitude' );
 	setNumber( 'location', 'longitude' );
+	setNumber( 'location', 'altitude' );
 
 	requestCompassCorrection();
 

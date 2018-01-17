@@ -487,4 +487,5 @@ export {
 	j2000obliquity,
 	earth_moon,
 	julianCenturiesSinceJ2000,
+	AU,
 };

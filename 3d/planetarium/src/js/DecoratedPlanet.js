@@ -2,11 +2,14 @@
 import {
 
 	Color,
+	DoubleSide,
 	FrontSide,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
 	MeshLambertMaterial,
+	//MeshPhongMaterial,
+	RingBufferGeometry,
 	SphereBufferGeometry,
 	Spherical,
 	TextureLoader,
@@ -31,6 +34,7 @@ import {
 	j2000obliquity,
 	earth_moon,
 	julianCenturiesSinceJ2000,
+	AU,
 } from './Planet.js';
 
 const tmp = new Vector3();
@@ -56,22 +60,67 @@ class DecoratedPlanet {
 				side: FrontSide,
 			} );
 
+		// } else if ( textures[ this.name ] && textures[ this.name ].normal ) {
+
+		// 	material = new MeshPhongMaterial( {
+		// 		side: FrontSide,
+		// 		emissive: 0x010101,
+		// 		emissiveIntensity: 0.1,
+		// 		shininess: 0,
+		// 		reflectivity: 0,
+		// 	} );
+
+
+		} else if ( this.name === 'Moon' ) {
+
+			material = new MeshLambertMaterial( {
+				side: FrontSide,
+				emissive: 0x010101,
+				emissiveIntensity: 0.1,
+			} );
+
 		} else {
 
 			material = new MeshLambertMaterial( {
 				side: FrontSide,
-				emissive: 0x020202,
-				emissiveIntensity: 1.0,
 			} );
 
 		}
 
 		this.mesh = new Mesh( planetGeom, material );
+		switch ( this.name ) {
+
+		case 'Earth':
+		case 'Saturn':
+		case 'Moon':
+			this.mesh.castShadow = true;
+			this.mesh.receiveShadow = true;
+			break;
+
+		default:
+			break;
+
+		}
 		this.mesh.planet = this;
 		this.group = new Group(); //    rotation group
-		this.group.add( this.mesh );
 		this.posGroup = this.group;//new Group(); // position group
 		//this.posGroup.add( this.group );
+		this.group.add( this.mesh );
+
+		if ( this.name === 'Saturn' ) {
+
+			this.rings = [];
+			//let ringMaterial = createRingMaterial();
+			const segs = 1;
+			for ( let idx = 0; idx < segs; idx ++ ) {
+
+				let ringMesh = createRingMesh( /*ringMaterial,*/ segs, idx );
+				this.rings.push( ringMesh );
+				this.posGroup.add( ringMesh );
+
+			}
+
+		}
 		this.spherical = new Spherical();
 
 		this.updateColor();
@@ -179,14 +228,14 @@ class DecoratedPlanet {
 			color = bvToColor( 0.656, 5 );
 			break;
 
-		//case 'Moon':
-		//case 'Earth':
-		//	break;
-		// 	// Earth here should be "home planet", or maybe we should
-		// 	// *add* the home planet.  Using own color should mean
-		// 	// using a texture if there is one.
-		// 	color = this.color;
-		// 	break;
+			//case 'Moon':
+			//case 'Earth':
+			//	break;
+			// 	// Earth here should be "home planet", or maybe we should
+			// 	// *add* the home planet.  Using own color should mean
+			// 	// using a texture if there is one.
+			// 	color = this.color;
+			// 	break;
 
 		default:
 
@@ -232,6 +281,11 @@ class DecoratedPlanet {
 			if ( ! this.mesh.material.texture ) {
 
 				this.mesh.material.map = this.textureData.texture;
+				if ( this.textureData.normal ) {
+
+					this.mesh.material.normalMap = this.textureData.normal;
+
+				}
 				this.mesh.material.needsUpdate = true;
 				this.mesh.rotation.y = Utils.radians( this.textureData.rotationDegrees );
 				this.mesh.material.color = null;
@@ -251,6 +305,7 @@ class DecoratedPlanet {
 		this.radius = this.planet.radius * unit;
 		this.eqRadius = this.planet.eqRadius * unit;
 		this.polarRadius = this.planet.polarRadius * unit;
+		let startRadius = this.eqRadius;
 
 		// home planet does not get magnified.
 		if ( this !== DecoratedPlanet.homePlanet ) {
@@ -312,6 +367,20 @@ class DecoratedPlanet {
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
 		this.mesh.scale.set( this.eqRadius, this.polarRadius, this.eqRadius );
+
+		if ( this.rings ) {
+
+			for ( let idx = 0; idx < this.rings.length; idx ++ ) {
+
+				this.rings[ idx ].scale.set(
+					this.eqRadius / startRadius,
+					this.eqRadius / startRadius,
+					this.eqRadius / startRadius
+				);
+
+			}
+
+		}
 
 	}
 
@@ -406,6 +475,38 @@ class DecoratedPlanet {
 										 rotationDegrees: textureRecord.rotationDegrees };
 					self.updateColor();
 
+
+					if ( textureRecord.normal ) {
+
+						console.log( 'try loading normal map' );
+						loader.load( textureRecord.normal,
+									 function ( normalMap ) {
+
+										 console.log( 'loaded normal map' );
+										 self.textureData.normal = normalMap;
+										 self.updateColor();
+
+									 },
+									 function ( progress ) {
+
+										 console.log( 'Loading for ' + self.name +
+													  ', total ' + progress.total +
+													  ', loaded ' + progress.total );
+
+									 },
+									 // onerror
+									 function ( error ) {
+
+										 console.log( 'error loading ' +
+													  textureRecord.normal + ': ' +
+													  JSON.stringify( error ) );
+
+									 }
+
+								   );
+
+					}
+
 				},
 
 				// onprogress
@@ -460,6 +561,87 @@ const planets = {
 	sun: new DecoratedPlanet( planetInfo.sun ),
 	moon: new DecoratedPlanet( planetInfo.moon ),
 };
+
+
+// for saturn
+function createRingMesh( segs, idx ) {
+
+	const arc = ( 2 * Math.PI ) / segs;
+	const ringGeom = new RingBufferGeometry(
+		( 74500 / AU ) * unit,
+		//( 136780 / AU ) * unit,
+		( 140220 / AU ) * unit,
+		180 / segs, 8,
+		idx * arc, arc
+	);
+
+	let material = createRingMaterial( ringGeom );
+
+	const mesh = new Mesh( ringGeom, material );
+	//mesh.castShadow = true;
+	mesh.receiveShadow = true;
+	mesh.rotation.x = Math.PI / 2;
+
+	return mesh;
+
+}
+
+
+function createRingMaterial( ringGeom ) {
+
+	const material = new MeshLambertMaterial( {
+		side: DoubleSide,
+		transparent: false,
+	} );
+
+	const loader = new TextureLoader();
+
+	loader.load(
+		'images/saturnringcolorthumb.jpg',
+		function ( texture ) {
+
+			//texture.wrapT = RepeatWrapping;
+			//texture.repeat = new Vector2( 1, 180 );
+			material.map = texture;
+
+			loader.load(
+				'images/saturnringpatternthumb.gif',
+				function ( alpha ) {
+
+					//alpha.wrapS = RepeatWrapping;
+					//alpha.repeat = new Vector2( 180, 1 );
+					material.alphaMap = alpha;
+
+					var uvs = ringGeom.attributes.uv.array;
+					// loop and initialization taken from RingBufferGeometry
+					var phiSegments = ringGeom.parameters.phiSegments || 1;
+					var thetaSegments = ringGeom.parameters.thetaSegments || 3;
+					thetaSegments = Math.max( 3, thetaSegments );
+					for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
+
+						for ( var i = 0; i <= thetaSegments; i ++ ) {
+
+							uvs[ c ++ ] = i / thetaSegments,
+							uvs[ c ++ ] = j / phiSegments;
+
+						}
+
+					}
+
+					material.needsUpdate = true;
+
+				}
+
+			);
+
+		}
+
+	);
+
+	return material;
+
+}
+
 
 export default DecoratedPlanet;
 export {

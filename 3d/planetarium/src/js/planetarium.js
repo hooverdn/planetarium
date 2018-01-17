@@ -188,6 +188,9 @@ function init() {
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.gammaInput = true;
 	renderer.gammaOutput = true;
+	renderer.physicallyCorrectLights = true;
+	//renderer.shadowMap.enabled = true;
+	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
 	var group = new THREE.Group();
 	group.name = 'group';
@@ -203,10 +206,17 @@ function init() {
 	planetInfoGroup.name = 'planetInfoGroup';
 	planetInfoGroup.visible = false;
 	solarSystem.add( planetInfoGroup );
-	var pointLight = new THREE.PointLight( 0xffffff,
+	var pointLight = new THREE.PointLight(
+		0xffffff,
 		ssettings.get( 'planets', 'sunbrightness' ),
 		distance - unit,
-		2 );
+		2
+	);
+	// pointLight.castShadow = true;
+	// pointLight.shadow.mapSize.width = 2048; //1024; // default 512
+	// pointLight.shadow.mapSize.height = 2048; //1024; // default 512
+	// pointLight.shadow.camera.near = camera.near;
+	// pointLight.shadow.camera.far = 500 * unit;
 	solarSystem.add( pointLight );
 
 	solarSystem.rotateOnAxis( xaxis, radians( j2000obliquity ) );
@@ -255,7 +265,11 @@ function init() {
 		}
 
 		planet.group.add( cameraGroup );
-		cameraInnerGroup.position.set( 0, planet.eqRadius * 1.001, 0 );
+		cameraInnerGroup.position.set(
+			0,
+			ssettings.get( 'location', 'altitude' ) * planet.eqRadius * 1.001,
+			0
+		);
 		planet.group.updateMatrixWorld();
 		if ( oldHomePlanet ) {
 
@@ -335,9 +349,9 @@ function init() {
 
 			elevation = 89;
 
-		} else if ( elevation < 0 ) {
+		} else if ( elevation < - 89 ) {
 
-			elevation = 0;
+			elevation = - 89;
 
 		} else {
 
@@ -1095,6 +1109,21 @@ function init() {
 
 		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ), e );
 		camera.updateProjectionMatrix();
+		refresh();
+
+	} );
+	ssettings.addListener( 'location', 'altitude', function ( /* e */ ) {
+
+		let planet = DecoratedPlanet.homePlanet;
+		if ( planet ) {
+
+			cameraInnerGroup.position.set(
+				0,
+				ssettings.get( 'location', 'altitude' ) * planet.eqRadius * 1.001,
+				0
+			);
+
+		}
 		refresh();
 
 	} );
