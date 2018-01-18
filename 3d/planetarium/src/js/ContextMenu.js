@@ -137,7 +137,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 		if ( ! isMobile ) {
 
 			contextListener();
-			clickListener();
+			//clickListener();
 			keyupListener();
 
 		}

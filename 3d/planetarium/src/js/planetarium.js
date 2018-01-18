@@ -1156,6 +1156,7 @@ function init() {
 
 		camera.zoom = val;
 		camera.updateProjectionMatrix();
+		bands.setZoom( val );
 		//redraw();
 		//render();
 		refresh();

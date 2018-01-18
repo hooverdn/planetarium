@@ -168,10 +168,8 @@ function successCallback( position ) {
 
 	ssettings.set( 'location', 'latitude', Utils.roundTo1( position.coords.latitude ) );
 	ssettings.set( 'location', 'longitude', Utils.roundTo1( position.coords.longitude ) );
-	ssettings.set( 'location', 'altitude', Utils.roundTo1( position.coords.altitude ) );
 	setNumber( 'location', 'latitude' );
 	setNumber( 'location', 'longitude' );
-	setNumber( 'location', 'altitude' );
 
 	requestCompassCorrection();
 

@@ -3,31 +3,19 @@ import {
 
 	BackSide,
 	Group,
-	TubeBufferGeometry,
-	LineCurve3,
+	CylinderBufferGeometry,
 	Mesh,
 	MeshBasicMaterial,
-	//Spherical,
 	Vector3,
 
 } from 'three.js';
 
-import Utils from './Utils.js';
-
 import { unit, distance } from './Star.js';
-
-let p1 = Utils.yaxis.clone().multiplyScalar( - 300 * unit );
-let p2 = Utils.yaxis.clone().multiplyScalar( 300 * unit );
 
 let radius = distance * 1.2;
 
-let tubeGeom = new TubeBufferGeometry(
-	new LineCurve3( p1, p2 ),
-	1, 1, 64
-);
+let bandGeom = new CylinderBufferGeometry( 1, 1, 600 * unit, 128, 1, true );
 
-//let tmp = new Vector3();
-//let sph = new Spherical();
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
@@ -62,6 +50,30 @@ class Bands {
 			//this.parent.remove( this._earthEcliptic );
 
 		}
+		this.visible = visible;
+
+	}
+
+	static _zoomBand( zoom, band ) {
+
+		band.scale.copy( band.bands_baseScale );
+		band.scale.y /= zoom;
+
+	}
+
+	setZoom( zoom ) {
+
+		let bands = this._bandGroup.children;
+		let len = bands.length;
+
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			Bands._zoomBand( zoom, bands[ idx ] );
+
+		}
+
+		Bands._zoomBand( zoom, this._eclipticMesh );
+		console.log( 'zoom ' + zoom + ', len ' + len );
 
 	}
 
@@ -85,6 +97,7 @@ class Bands {
 		let band = this._createBand( radius,
 									 Math.PI / 2, 0,
 									 specialBandMaterial );
+		band.bands_baseScale = band.scale.clone();
 		this._bandGroup.add( band );
 
 		for ( var idx = 15; idx < 180; idx += 15 ) {
@@ -92,6 +105,7 @@ class Bands {
 			band = this._createBand( radius,
 									 Math.PI / 2, idx * Math.PI / 180,
 									 bandMaterial );
+			band.bands_baseScale = band.scale.clone();
 			this._bandGroup.add( band );
 
 		}
@@ -104,6 +118,7 @@ class Bands {
 									 idx == 9 ? specialBandMaterial : bandMaterial,
 									 new Vector3( 0, radius * Math.cos( phi ), 0 ) );
 			band.scale.y /= Math.sin( phi );
+			band.bands_baseScale = band.scale.clone();
 			this._bandGroup.add( band );
 
 		}
@@ -121,14 +136,18 @@ class Bands {
 
 	_createBand( radius, phi, theta, material, position ) {
 
-		var mesh = new Mesh( tubeGeom, material );
+		var mesh = new Mesh( bandGeom, material );
+		mesh.rotation.set( 0, theta - Math.PI / 2, phi );
 		mesh.scale.set( radius, 1, radius );
 		if ( position ) {
 
 			mesh.position.copy( position );
 
+		} else {
+
+			mesh.position.set( 0, - 300 * unit, 0 );
+
 		}
-		mesh.rotation.set( 0, theta - Math.PI / 2, phi );
 		return mesh;
 
 	}
@@ -142,6 +161,7 @@ class Bands {
 		} );
 
 		this._eclipticMesh = this._createBand( radius, 0, 0, eclipticMaterial );
+		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
 
 	}
 
