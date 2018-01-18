@@ -73,6 +73,12 @@ class Planet {
 		this.radius = this.diamKM / ( 2 * AU );
 		this.eqRadius /= AU;
 		this.polarRadius /= AU;
+		if ( this.rings ) {
+
+			this.rings.innerRadius /= AU;
+			this.rings.outerRadius /= AU;
+
+		}
 		this.ecl = new Vector3();
 
 		// Special cases - moon orbit is relative to earth and earth is
@@ -331,6 +337,7 @@ const planetInfo = {
 		celestialPole: { ra: 40.60, decl: 83.54 },
 		rotationRate: 360 / 10.7,
 		rotationAtJ2000: 0,
+		rings: { innerRadius: 74500, outerRadius: 140220 }, // in KM
 	},
 	uranus: {
 		name: 'Uranus',
@@ -487,5 +494,4 @@ export {
 	j2000obliquity,
 	earth_moon,
 	julianCenturiesSinceJ2000,
-	AU,
 };

@@ -34,7 +34,6 @@ import {
 	j2000obliquity,
 	earth_moon,
 	julianCenturiesSinceJ2000,
-	AU,
 } from './Planet.js';
 
 const tmp = new Vector3();
@@ -107,18 +106,10 @@ class DecoratedPlanet {
 		//this.posGroup.add( this.group );
 		this.group.add( this.mesh );
 
-		if ( this.name === 'Saturn' ) {
+		if ( this.planet.rings ) {
 
-			this.rings = [];
-			//let ringMaterial = createRingMaterial();
-			const segs = 1;
-			for ( let idx = 0; idx < segs; idx ++ ) {
-
-				let ringMesh = createRingMesh( /*ringMaterial,*/ segs, idx );
-				this.rings.push( ringMesh );
-				this.posGroup.add( ringMesh );
-
-			}
+			this.ringMesh = this.createRingMesh();
+			this.posGroup.add( this.ringMesh );
 
 		}
 		this.spherical = new Spherical();
@@ -368,17 +359,13 @@ class DecoratedPlanet {
 		// then the camera does not see the stars.
 		this.mesh.scale.set( this.eqRadius, this.polarRadius, this.eqRadius );
 
-		if ( this.rings ) {
+		if ( this.ringMesh ) {
 
-			for ( let idx = 0; idx < this.rings.length; idx ++ ) {
-
-				this.rings[ idx ].scale.set(
-					this.eqRadius / startRadius,
-					this.eqRadius / startRadius,
-					this.eqRadius / startRadius
-				);
-
-			}
+			this.ringMesh.scale.set(
+				this.eqRadius / startRadius,
+				this.eqRadius / startRadius,
+				this.eqRadius / startRadius
+			);
 
 		}
 
@@ -531,10 +518,81 @@ class DecoratedPlanet {
 
 	}
 
+	createRingMesh() {
+
+		const ringGeom = new RingBufferGeometry(
+			this.planet.rings.innerRadius * unit,
+			this.planet.rings.outerRadius * unit,
+			180, 1
+		);
+
+		var uvs = ringGeom.attributes.uv.array;
+
+		// loop and initialization taken from RingBufferGeometry
+		var phiSegments = ringGeom.parameters.phiSegments || 8;
+		var thetaSegments = ringGeom.parameters.thetaSegments || 8;
+
+		for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
+
+			for ( var i = 0; i <= thetaSegments; i ++ ) {
+
+				uvs[ c ++ ] = i / thetaSegments,
+				uvs[ c ++ ] = j / phiSegments;
+
+			}
+
+		}
+
+		const material = this.createRingMaterial();
+
+		const mesh = new Mesh( ringGeom, material );
+		//mesh.castShadow = true;
+		//mesh.receiveShadow = true;
+		mesh.rotation.x = Math.PI / 2;
+
+		return mesh;
+
+	}
+
+	createRingMaterial() {
+
+		const material = new MeshLambertMaterial( {
+			side: DoubleSide,
+			transparent: true,
+			opacity: 1.0,
+		} );
+
+		const loader = new TextureLoader();
+		const rings = textures[ this.name ].rings;
+
+		loader.load(
+			rings.map,
+			function ( texture ) {
+
+				material.map = texture;
+
+				loader.load(
+					rings.alphaMap,
+					function ( alpha ) {
+
+						material.alphaMap = alpha;
+						material.needsUpdate = true;
+
+					}
+				);
+
+			}
+
+		);
+
+		return material;
+
+	}
+
 }
 
 
-const textures = {
+var textures = {
 	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0 },
 	// no suitable image of venus clouds
 	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
@@ -544,7 +602,13 @@ const textures = {
 			  normal: 'images/mars_1k_normal.jpg',
 			  rotationDegrees: 0 },
 	'Jupiter': { path: 'images/jupiter2_4k.jpg', rotationDegrees: 0 },
-	'Saturn': { path: 'images/saturnmap.jpg', rotationDegrees: 0 },
+	'Saturn': {
+		path: 'images/saturnmap.jpg', rotationDegrees: 0,
+		rings: {
+			map: 'images/saturnringcolorthumb.jpg',
+			alphaMap: 'images/saturnringpatternthumb.gif'
+		},
+	},
 	'Uranus': { path: 'images/uranusmapthumb.jpg', rotationDegrees: 0 },
 	'Neptune': { path: 'images/neptunemapthumb.jpg', rotationDegrees: 0 },
 };
@@ -561,86 +625,6 @@ const planets = {
 	sun: new DecoratedPlanet( planetInfo.sun ),
 	moon: new DecoratedPlanet( planetInfo.moon ),
 };
-
-
-// for saturn
-function createRingMesh( segs, idx ) {
-
-	const arc = ( 2 * Math.PI ) / segs;
-	const ringGeom = new RingBufferGeometry(
-		( 74500 / AU ) * unit,
-		//( 136780 / AU ) * unit,
-		( 140220 / AU ) * unit,
-		180 / segs, 8,
-		idx * arc, arc
-	);
-
-	let material = createRingMaterial( ringGeom );
-
-	const mesh = new Mesh( ringGeom, material );
-	//mesh.castShadow = true;
-	mesh.receiveShadow = true;
-	mesh.rotation.x = Math.PI / 2;
-
-	return mesh;
-
-}
-
-
-function createRingMaterial( ringGeom ) {
-
-	const material = new MeshLambertMaterial( {
-		side: DoubleSide,
-		transparent: false,
-	} );
-
-	const loader = new TextureLoader();
-
-	loader.load(
-		'images/saturnringcolorthumb.jpg',
-		function ( texture ) {
-
-			//texture.wrapT = RepeatWrapping;
-			//texture.repeat = new Vector2( 1, 180 );
-			material.map = texture;
-
-			loader.load(
-				'images/saturnringpatternthumb.gif',
-				function ( alpha ) {
-
-					//alpha.wrapS = RepeatWrapping;
-					//alpha.repeat = new Vector2( 180, 1 );
-					material.alphaMap = alpha;
-
-					var uvs = ringGeom.attributes.uv.array;
-					// loop and initialization taken from RingBufferGeometry
-					var phiSegments = ringGeom.parameters.phiSegments || 1;
-					var thetaSegments = ringGeom.parameters.thetaSegments || 3;
-					thetaSegments = Math.max( 3, thetaSegments );
-					for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
-
-						for ( var i = 0; i <= thetaSegments; i ++ ) {
-
-							uvs[ c ++ ] = i / thetaSegments,
-							uvs[ c ++ ] = j / phiSegments;
-
-						}
-
-					}
-
-					material.needsUpdate = true;
-
-				}
-
-			);
-
-		}
-
-	);
-
-	return material;
-
-}
 
 
 export default DecoratedPlanet;

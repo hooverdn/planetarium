@@ -73,7 +73,6 @@ class Bands {
 		}
 
 		Bands._zoomBand( zoom, this._eclipticMesh );
-		console.log( 'zoom ' + zoom + ', len ' + len );
 
 	}
 
