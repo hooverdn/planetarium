@@ -38,6 +38,7 @@ import {
 
 import DualPair from './DualPair.js';
 
+const noflags = ControlManager.noflags;
 var fov = 28;
 var origin = new Vector3( 0, 0, 0 );
 
@@ -179,10 +180,13 @@ function init() {
 	const rotationControl = new RotationControl();
 	//rotationControl.addEventListener( 'change', render );
 
-	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT, rotationControl );
-	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   rotationControl );
-	controlManager.addTouchControl( 1, rotationControl );
+	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT, noflags, rotationControl );
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+		noflags,
+		rotationControl
+	);
+	controlManager.addTouchControl( 1, noflags, rotationControl );
 
 	const distanceMouseControl = new DistanceMouseControl( camera );
 	const distanceTouchControl = new DistanceTouchControl( camera );
@@ -190,32 +194,37 @@ function init() {
 	//distanceMouseControl.addEventListener( 'change', render );
 	//distanceTouchControl.addEventListener( 'change', render );
 	//distanceWheelControl.addEventListener( 'change', render );
-	controlManager.addMouseControl( MOUSE_BUTTONS.WHEEL, distanceMouseControl );
-	controlManager.addTouchControl( 2, distanceTouchControl );
-	controlManager.addWheelControl( distanceWheelControl );
+	controlManager.addMouseControl( MOUSE_BUTTONS.WHEEL, noflags, distanceMouseControl );
+	controlManager.addTouchControl( 2, noflags, distanceTouchControl );
+	controlManager.addWheelControl( noflags, distanceWheelControl );
 
 
 	const directionControlMouse = new DirectionControl( camera, renderer );
 	//directionControl.addEventListener( 'change', render );
-	controlManager.addMouseControl( MOUSE_BUTTONS.RIGHT, directionControlMouse );
-	controlManager.addMouseControl( MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
-								   directionControlMouse );
-	controlManager.addTouchControl( 3, directionControlMouse );
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.RIGHT,
+		noflags,
+		directionControlMouse
+	);
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+		noflags,
+		directionControlMouse
+	);
+	controlManager.addTouchControl( 3, noflags, directionControlMouse );
 
 	const cameraMoveControl = new CameraMoveControl( camera, renderer );
 	controlManager.addMouseControl(
-
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.RIGHT,
+		noflags,
 		cameraMoveControl
-
 	);
 
 	const cameraZoomControl = new CameraZoomControl( camera, 0.1, 20 );
 	controlManager.addMouseControl(
-
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT,
+		noflags,
 		cameraZoomControl
-
 	);
 
 	let screenWidth = renderer.domElement.clientWidth;
@@ -223,10 +232,9 @@ function init() {
 	const cameraRotationControl =
 		  new CameraRotationControl( camera, screenWidth, screenHeight );
 	controlManager.addMouseControl(
-
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
+		noflags,
 		cameraRotationControl
-
 	);
 
 	for ( let idx = 0; idx < controlledObjectWrappers.length; idx ++ ) {

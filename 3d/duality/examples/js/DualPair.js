@@ -20,7 +20,7 @@ class DualPair {
 				  color: 0x156289,
 				  emissive: 0x072534,
 				  side: FrontSide,
-				  shading: FlatShading,
+				  flatShading: FlatShading,
 				  transparent: false,
 
 			  } );
@@ -31,7 +31,7 @@ class DualPair {
 				  color: 0xea9d76,
 				  emissive: 0x52d444,
 				  side: FrontSide,
-				  shading: FlatShading,
+				  flatShading: FlatShading,
 				  transparent: false,
 
 			  } );

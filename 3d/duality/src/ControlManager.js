@@ -122,7 +122,7 @@ class ControlManager {
 		// but because we have to make a closure anyway to use them as
 		// event handlers.
 
-		let scope = this;
+		let self = this;
 
 		/**
 		 *  Handler for events that should clear the state of ("end")
@@ -133,9 +133,9 @@ class ControlManager {
 		this.onCancelEvent = function ( event ) {
 
 			// there are supposed to be no "cancel" event handlers
-			//scope._onEvent( event, event.clientX, event.clientY, 'cancel', 0 );
-			scope._signalCurrentControls( 'endHandler', event, null );
-			scope._currentControls = null;
+			//self._onEvent( event, event.clientX, event.clientY, 'cancel', 0 );
+			self._signalCurrentControls( 'endHandler', event, null );
+			self._currentControls = null;
 
 		};
 
@@ -147,7 +147,7 @@ class ControlManager {
 		 */
 		this.onMouseEvent = function ( event ) {
 
-			scope._onEvent( event, event.clientX, event.clientY, 'mouse', event.buttons );
+			self._onEvent( event, event.clientX, event.clientY, 'mouse', event.buttons );
 
 		};
 
@@ -165,7 +165,7 @@ class ControlManager {
 			// for 0 touches.
 
 			let len = event.touches.length;
-			scope._onEvent(
+			self._onEvent(
 
 				event,
 				len > 0 ? event.touches[ 0 ].clientX : 0,
@@ -185,7 +185,7 @@ class ControlManager {
 		 */
 		this.onWheelEvent = function ( event ) {
 
-			scope._onEvent( event, event.clientX, event.clientY, 'wheel', 0 );
+			self._onEvent( event, event.clientX, event.clientY, 'wheel', 0 );
 
 		};
 
@@ -202,7 +202,7 @@ class ControlManager {
 		 */
 		this._signalCurrentControls = function ( handler, event, intersections ) {
 
-			const controls = scope._currentControls;
+			const controls = self._currentControls;
 			const len = controls ? controls.length : 0;
 			let haveActiveControl = false;
 			for ( let idx = 0; idx < len; idx ++ ) {
@@ -267,7 +267,7 @@ class ControlManager {
 	 *  not support event category <code>category</code>.  No controls
 	 *  will be added.
 	 */
-	_addControls( category, num, controls ) {
+	_addControls( category, num, flags, controls ) {
 
 		const len = controls.length;
 
@@ -287,17 +287,34 @@ class ControlManager {
 			controlCat[ num ] = [];
 
 		}
+		if ( ! controlCat[ num ][ flags ] ) {
+
+			controlCat[ num ][ flags ] = [];
+
+		}
 
 		// XXX: reset all the controls here ?
 		for ( let idx = 0; idx < len; idx ++ ) {
 
-			controlCat[ num ].push( controls[ idx ] );
+			controlCat[ num ][ flags ].push( controls[ idx ] );
 
 		}
 
 	}
 
-	_addTargetlessControls( category, num, controls ) {
+	_addTargetlessControls( category, num, flags, controls ) {
+
+		const len = controls.length;
+
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			if ( ! controls[ idx ].supportsEventCategory( category ) ) {
+
+				throw new InvalidArgumentException( controls[ idx ].constructor.name + ' does not support event category ' + category );
+
+			}
+
+		}
 
 		let controlCat = this._targetlessControls[ category ];
 		if ( ! controlCat[ num ] ) {
@@ -305,11 +322,16 @@ class ControlManager {
 			controlCat[ num ] = [];
 
 		}
+		if ( ! controlCat[ num ][ flags ] ) {
+
+			controlCat[ num ][ flags ] = [];
+
+		}
 
 		// XXX: reset all the controls here ?
 		for ( let idx = 0; idx < controls.length; idx ++ ) {
 
-			controlCat[ num ].push( controls[ idx ] );
+			controlCat[ num ][ flags ].push( controls[ idx ] );
 
 		}
 
@@ -325,15 +347,15 @@ class ControlManager {
 	 *  <code>MouseEvent</code>.
 	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
-	addMouseControl( buttons, ...controls ) {
+	addMouseControl( buttons, flags, ...controls ) {
 
-		this._addControls( 'mouse', buttons, controls );
+		this._addControls( 'mouse', buttons, flags, controls );
 
 	}
 
-	addTargetlessMouseControl( buttons, ...controls ) {
+	addTargetlessMouseControl( buttons, flags, ...controls ) {
 
-		this._addTargetlessControls( 'mouse', buttons, controls );
+		this._addTargetlessControls( 'mouse', buttons, flags, controls );
 
 	}
 
@@ -349,7 +371,7 @@ class ControlManager {
 	 *  action.
 	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
-	addTouchControl( touchCount, ...controls ) {
+	addTouchControl( touchCount, flags, ...controls ) {
 
 		if ( touchCount < 0 ) {
 
@@ -357,7 +379,7 @@ class ControlManager {
 
 		}
 
-		this._addControls( 'touch', touchCount, controls );
+		this._addControls( 'touch', touchCount, flags, controls );
 
 	}
 
@@ -370,9 +392,9 @@ class ControlManager {
 	 *  <code>TouchEvent</code>.
 	 *  @param {ObjectControl[]} controls - the controls being added.
 	 */
-	addWheelControl( ...controls ) {
+	addWheelControl( flags, ...controls ) {
 
-		this._addControls( 'wheel', 0, controls );
+		this._addControls( 'wheel', 0, flags, controls );
 
 	}
 
@@ -384,9 +406,9 @@ class ControlManager {
 	 *
 	 *
 	 */
-	_removeControl( category, num, control ) {
+	_removeControl( category, num, flags, control ) {
 
-		let controls =	this._controls[ category ][ num ];
+		let controls =	this._controls[ category ][ num ][ flags ];
 
 		if ( controls ) {
 
@@ -411,9 +433,9 @@ class ControlManager {
 	 *  corresponding to the list of controls to be used.
 	 *  @param {ObjectControl} control - the control to be removed.
 	 */
-	removeMouseControl( buttons, control ) {
+	removeMouseControl( buttons, flags, control ) {
 
-		this.removeControl( 'mouse', buttons, control );
+		this.removeControl( 'mouse', buttons, flags, control );
 
 	}
 
@@ -428,9 +450,9 @@ class ControlManager {
 	 *  controls to be used.
 	 *  @param {ObjectControl} control - the control to be removed.
 	 */
-	removeTouchControl( touchCount, control ) {
+	removeTouchControl( touchCount, flags, control ) {
 
-		this.removeControl( 'touch', touchCount, control );
+		this.removeControl( 'touch', touchCount, flags, control );
 
 	}
 
@@ -528,10 +550,13 @@ class ControlManager {
 		let intersections = this._getIntersections( clientX, clientY );
 
 		//let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
+		let flags = ControlManager.getFlags( event );
+
 		let controlFamily = this._controls;
 		let controlCat = controlFamily[ category ];
-		let controls = controlCat ? controlCat[ num ] || null : null;
-
+		let controls1 = controlCat ? controlCat[ num ] || null : null;
+		let controls = controls1 ? controls1[ flags ] || null : null;
+		
 		if ( controls !== this._currentControls ) {
 
 			this._signalCurrentControls( 'endHandler', event, intersections, true );
@@ -606,12 +631,13 @@ class ControlManager {
 
 				for ( let idx = 0; idx < this._controls[ key ].length; idx ++ ) {
 
-					let controls = this._controls[ key ][ idx ];
-					if ( controls ) {
+					let controls1 = this._controls[ key ][ idx ];
+					for ( let jdx = 0; controls1 && jdx < controls1.length; jdx ++ ) {
 
-						for ( let jdx = 0; jdx < controls.length; jdx ++ ) {
+						let controls = controls1[ jdx ];
+						for ( let kdx = 0; controls && kdx < controls.length; kdx ++ ) {
 
-							controls[ jdx ].addEventListener( eventType, listener, options );
+							controls[ kdx ].addEventListener( eventType, listener, options );
 
 						}
 
@@ -624,7 +650,6 @@ class ControlManager {
 		}
 
 	}
-
 
 	/**
 	 *  Convenience method to remove an event listener from all
@@ -645,14 +670,15 @@ class ControlManager {
 
 			if ( this._controls.hasOwnProperty( key ) ) {
 
-				for ( let idx = 1; idx < this._controls[ key ].length; idx ++ ) {
+				for ( let idx = 0; idx < this._controls[ key ].length; idx ++ ) {
 
-					let controls = this._controls[ key ][ idx ];
-					if ( controls ) {
+					let controls1 = this._controls[ key ][ idx ];
+					for ( let jdx = 0; controls1 && jdx < controls1.length; jdx ++ ) {
 
-						for ( let jdx = 0; jdx < controls.length; jdx ++ ) {
+						let controls = controls1[ jdx ];
+						for ( let kdx = 0; controls && kdx < controls.length; kdx ++ ) {
 
-							controls[ jdx ].removeEventListener( eventType, listener, options );
+							controls[ kdx ].removeEventListener( eventType, listener, options );
 
 						}
 
@@ -667,5 +693,27 @@ class ControlManager {
 	}
 
 }
+
+ControlManager.getFlags = function ( event ) {
+
+	let flags = ControlManager.noflags;
+
+	if ( event.shiftKey ) flags |= ControlManager.shiftKey;
+	if ( event.ctrlKey ) flags |= ControlManager.ctrlKey;
+	if ( event.altKey ) flags |= ControlManager.altKey;
+	if ( event.metaKey ) flags |= ControlManager.metaKey;
+
+	return flags;
+
+};
+
+ControlManager.shiftKey = 1;
+ControlManager.ctrlKey = 2;
+ControlManager.altKey = 4;
+ControlManager.metaKey = 8;
+
+ControlManager.noflags = 0;
+
+
 
 export { ControlManager };
