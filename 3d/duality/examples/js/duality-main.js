@@ -186,6 +186,11 @@ function init() {
 		noflags,
 		rotationControl
 	);
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.LEFT,
+		ControlManager.shiftKey,
+		rotationControl
+	);
 	controlManager.addTouchControl( 1, noflags, rotationControl );
 
 	const distanceMouseControl = new DistanceMouseControl( camera );
@@ -209,6 +214,11 @@ function init() {
 	controlManager.addMouseControl(
 		MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
 		noflags,
+		directionControlMouse
+	);
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.LEFT,
+		ControlManager.shiftKey,
 		directionControlMouse
 	);
 	controlManager.addTouchControl( 3, noflags, directionControlMouse );

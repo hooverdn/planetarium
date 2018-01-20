@@ -107,6 +107,9 @@ class ControlManager {
 
 		};
 		this._currentControls = null;
+		this._currentCategory = '';
+		this._currentNum = 0;
+		this._currentFlags = 0;
 
 		this._prevButtons = 0;
 		this._prevTouches = 0;
@@ -123,6 +126,7 @@ class ControlManager {
 		// event handlers.
 
 		let self = this;
+
 
 		/**
 		 *  Handler for events that should clear the state of ("end")
@@ -552,17 +556,29 @@ class ControlManager {
 		//let controlFamily = intersections.length > 0 ? this._controls : this._targetlessControls;
 		let flags = ControlManager.getFlags( event );
 
-		let controlFamily = this._controls;
-		let controlCat = controlFamily[ category ];
-		let controls1 = controlCat ? controlCat[ num ] || null : null;
-		let controls = controls1 ? controls1[ flags ] || null : null;
-		
-		if ( controls !== this._currentControls ) {
+		if ( this._currentCategory !== category ||
+			 this._currentNum !== num ||
+			 this._currentFlags !== flags ) {
 
-			this._signalCurrentControls( 'endHandler', event, intersections, true );
-			this._currentControls = controls;
+			let sameCatAndNum =
+				( this._currentCategory === category ) &&
+				( this._currentNum === num );
+			let moreFlags = ControlManager.moreFlags( this._currentFlags, flags );
 
-			if ( [ 'mousedown', 'touchstart', 'wheel' ].includes( event.type ) ) {
+			this._currentCategory = category;
+			this._currentFlags = flags;
+			this._currentNum = num;
+
+			this._signalCurrentControls( 'endHandler', event, this._intersections, true );
+
+			if ( [ 'mousedown', 'touchstart', 'wheel' ].includes( event.type ) ||
+				 ( sameCatAndNum && moreFlags ) ) {
+
+				let controlFamily = this._controls;
+				let controlCat = controlFamily[ category ];
+				let controls1 = controlCat ? controlCat[ num ] || null : null;
+				let controls = controls1 ? controls1[ flags ] || null : null;
+				this._currentControls = controls;
 
 				if ( this._signalCurrentControls( 'startHandler', event, intersections ) ) {
 
@@ -580,6 +596,10 @@ class ControlManager {
 
 				}
 
+			} else {
+
+				this._currentControls = null;
+
 			}
 
 			this._domElement.style.cursor = defaultCursor;
@@ -587,9 +607,7 @@ class ControlManager {
 
 		}
 
-		let len = controls ? controls.length : 0;
-
-		if ( len > 0 ) {
+		if ( this._currentControls && this._currentControls.length > 0 ) {
 
 			if ( this._signalCurrentControls( 'changeHandler', event, intersections ) ) {
 
@@ -704,6 +722,12 @@ ControlManager.getFlags = function ( event ) {
 	if ( event.metaKey ) flags |= ControlManager.metaKey;
 
 	return flags;
+
+};
+
+ControlManager.moreFlags = function ( flags1, flags2 ) {
+
+	return ( flags1 & ~ flags2 ) === 0;
 
 };
 
