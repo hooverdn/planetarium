@@ -203,6 +203,12 @@ function init() {
 	controlManager.addTouchControl( 2, noflags, distanceTouchControl );
 	controlManager.addWheelControl( noflags, distanceWheelControl );
 
+	const cameraDistanceControl = new CameraDistanceControl( camera );
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.WHEEL,
+		ControlManager.shiftKey,
+		cameraDistanceControl
+	);
 
 	const directionControlMouse = new DirectionControl( camera, renderer );
 	//directionControl.addEventListener( 'change', render );
@@ -237,10 +243,8 @@ function init() {
 		cameraZoomControl
 	);
 
-	let screenWidth = renderer.domElement.clientWidth;
-	let screenHeight = renderer.domElement.clientHeight;
 	const cameraRotationControl =
-		  new CameraRotationControl( camera, screenWidth, screenHeight );
+		  new CameraRotationControl( camera, renderer.domElement );
 	controlManager.addMouseControl(
 		MOUSE_BUTTONS.MIDDLE | MOUSE_BUTTONS.LEFT | MOUSE_BUTTONS.RIGHT,
 		noflags,
