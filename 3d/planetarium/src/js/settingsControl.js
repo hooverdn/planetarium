@@ -74,9 +74,9 @@ function updateNumber( section, item, type1, type2 ) {
 }
 window.updateNumber = updateNumber;
 
-function setNumber( section, item ) {
+function setNumber( section, item, value ) {
 
-	var value = ssettings.get( section, item );
+	if ( value === undefined ) value = ssettings.get( section, item );
 
 	var range = document.getElementById( item + '-range' );
 	if ( range ) range.value = value;
@@ -93,9 +93,9 @@ function updateValue( section, item ) {
 }
 window.updateValue = updateValue;
 
-function setValue( section, item ) {
+function setValue( section, item, value ) {
 
-	var value = ssettings.get( section, item );
+	value = value || ssettings.get( section, item );
 	var elem = document.getElementById( item );
 	if ( elem ) elem.value = value;
 
@@ -108,9 +108,9 @@ function updateBoolean( section, item ) {
 }
 window.updateBoolean = updateBoolean;
 
-function setBoolean( section, item ) {
+function setBoolean( section, item, value ) {
 
-	var value = ssettings.get( section, item );
+	if ( value === undefined ) value = ssettings.get( section, item );
 	var elem = document.getElementById( item );
 	if ( elem ) elem.value = value ? 'true' : 'false';
 
@@ -586,6 +586,7 @@ export {
 	setPlanetLocations,
 	initValues,
 	setTimeValues,
+	setBoolean,
 	setNumber,
 	initOrientation,
 	//initControls,

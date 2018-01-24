@@ -7,8 +7,8 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE } from 'three.js';
-import Utils from './Utils.js';
+import { MOUSE, Vector3 } from 'three.js';
+import Utils from '../Utils.js';
 
 var CameraControl = function ( camera, renderer ) {
 
@@ -19,8 +19,6 @@ var CameraControl = function ( camera, renderer ) {
 	this.startY = 0;
 	this.startElevation = 0;
 	this.startRotation = 0;
-	this.width = window.innerWidth;
-	this.height = window.innerHeight;
 	this.enabled = true;
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
@@ -89,6 +87,7 @@ var CameraControl = function ( camera, renderer ) {
 		if ( _this.changeCallback ) {
 
 			var angles = _this.getAngleChange( x, y );
+
 			_this.startElevation += angles.elevation;
 			_this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), - 89 );
 			_this.startRotation += angles.rotation;
@@ -171,28 +170,33 @@ var CameraControl = function ( camera, renderer ) {
 
 };
 
-CameraControl.prototype.handleResize = function () {
-
-	this.width = window.innerWidth;
-	this.width = window.innerHeight;
-
-};
+let vtmp = new Vector3();
+let v2tmp = new Vector2();
 
 CameraControl.prototype.getAngleChange = function ( currX, currY ) {
 
+	// we have camera helper *object* because we need to find its
+	// screen position
 	this.camera.helper.position.copy( this.camera.position );
+
+	// point far up directly over the camera, approximates the zenith
 	this.camera.helper.position.multiplyScalar( 10000 );
-	var vector = Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer );
+	Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer, vtmp, v2tmp );
+	let factor = this.camera.rotation.x > 0 ? 1 : -1;
 
+	let height = this.renderer.domElement.height;
 	let deltaAngle = {
-		elevation: ( currY - this.startY ) * this.camera.fov / this.height,
-		rotation: - ( currX - this.startX ) * this.camera.fov / this.height,
+		elevation: ( currY - this.startY ) * this.camera.fov / height,
+		rotation: - ( currX - this.startX ) * this.camera.fov / height,
 	};
-	if ( vector !== null && vector.y > ( currY + this.startY ) / 2 ) {
+	if ( v2tmp !== null &&
+		 v2tmp.y > ( currY + this.startY ) / 2 ) {
 
-		deltaAngle.rotation *= - 1;
+		factor *= - 1;
 
 	}
+
+	deltaAngle.rotation *= factor;
 	this.startX = currX;
 	this.startY = currY;
 

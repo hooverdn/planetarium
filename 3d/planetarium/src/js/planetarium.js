@@ -31,6 +31,7 @@ import {
 	initValues,
 	setPlanetLocations,
 	setTimeValues,
+	setBoolean,
 	setNumber,
 	initOrientation
 
@@ -49,10 +50,8 @@ import DecoratedStar from './DecoratedStar';
 
 import { constellations } from './constellations.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
-import CameraControl from './CameraControl.js';
 import { initContextMenu } from './ContextMenu.js';
-
-import ZoomControl from './ZoomControl.js';
+import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
@@ -64,8 +63,6 @@ let isMobile = window.isMobile;
 let isApple = window.isApple;
 
 let settingsElem = null;
-let cameraControl = null;
-let zoomControl;
 let constellationDisplay;
 
 const pos = new THREE.Vector3();
@@ -189,7 +186,7 @@ function init() {
 	renderer.gammaInput = true;
 	renderer.gammaOutput = true;
 	renderer.physicallyCorrectLights = true;
-	//renderer.shadowMap.enabled = true;
+	renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
 	var group = new THREE.Group();
@@ -212,13 +209,14 @@ function init() {
 		distance - unit,
 		2
 	);
-	// pointLight.castShadow = true;
-	// pointLight.shadow.mapSize.width = 2048; //1024; // default 512
-	// pointLight.shadow.mapSize.height = 2048; //1024; // default 512
-	// pointLight.shadow.camera.near = camera.near;
-	// pointLight.shadow.camera.far = 500 * unit;
-	solarSystem.add( pointLight );
-
+	pointLight.castShadow = true;
+	pointLight.shadow.mapSize.width = 512; // default 512
+	pointLight.shadow.mapSize.height = 512; // default 512
+	pointLight.shadow.camera.near = camera.near;
+	pointLight.shadow.camera.far = camera.far;//500 * unit;
+	scene.add( pointLight );
+	var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
+	scene.add( shadowHelper );
 	solarSystem.rotateOnAxis( xaxis, radians( j2000obliquity ) );
 
 	constellationDisplay =
@@ -229,7 +227,7 @@ function init() {
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
 	addStars();
-	constellationDisplay.addConstellationLabels();
+	//constellationDisplay.addConstellationLabels();
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -315,10 +313,12 @@ function init() {
 	function rotate( obj, elevation, rotation ) {
 
 		var euler =
-            new THREE.Euler( elevation,
+            new THREE.Euler(
+				elevation,
 				- rotation + Math.PI / 2,
 				0,
-				'YXZ' );
+				'YXZ'
+			);
 
 		// assumes center at origin
 		obj.setRotationFromEuler( euler );
@@ -332,60 +332,7 @@ function init() {
 		radians( ssettings.get( 'view', 'rotation' ) ) );
 	camera.updateProjectionMatrix();
 
-	cameraControl = new CameraControl( camera, renderer );
-
-	cameraControl.startCallback = function () {
-
-		var angles = {};
-		angles.elevation = ssettings.get( 'view', 'elevation' );
-		angles.rotation = ssettings.get( 'view', 'rotation' );
-		return angles;
-
-	};
-
-	cameraControl.changeCallback = function ( elevation, rotation ) {
-
-		if ( elevation > 89 ) {
-
-			elevation = 89;
-
-		} else if ( elevation < - 89 ) {
-
-			elevation = - 89;
-
-		} else {
-
-			elevation = Math.round( elevation * 10 ) / 10;
-
-		}
-		rotation = ( Math.round( rotation * 10 ) / 10 );
-		if ( rotation > 180 ) {
-
-			rotation -= 360;
-
-		} else if ( rotation < - 180 ) {
-
-			rotation += 360;
-
-		}
-		ssettings.set( 'view', 'elevation', elevation );
-		ssettings.set( 'view', 'rotation', rotation );
-
-		setNumber( 'view', 'elevation' );
-		setNumber( 'view', 'rotation' );
-
-	};
-
-	zoomControl = new ZoomControl( renderer.domElement );
-
-	zoomControl.zoomCallback = function ( scale ) {
-
-		var zoom = scale * ssettings.get( 'view', 'zoom' );
-		zoom = Math.max( Math.min( zoom, 50 ), 0.5 );
-		setNumber( 'view', 'zoom', zoom );
-		ssettings.set( 'view', 'zoom', zoom );
-
-	};
+	let controls = new Controls( camera, renderer );
 
 	var options1 = { passive: false };
 	//var options = { capture: true, passive: false };
@@ -686,7 +633,7 @@ function init() {
 			var timeNow = time.getTime();
 			ssettings.set( 'time', 'timeset', timeNow );
 			// setting time will trigger a refresh
-			setTimeout( refreshSeries, 15000 );
+			setTimeout( refreshSeries, 5000 / camera.zoom );
 
 		}
 
@@ -852,8 +799,6 @@ function init() {
 		camera.updateProjectionMatrix();
 
 		renderer.setSize( window.innerWidth, window.innerHeight );
-
-		cameraControl.handleResize();
 
 		render();
 
@@ -1081,13 +1026,13 @@ function init() {
 
 		function () {
 
-			cameraControl.disable();
+			controls.disable();
 			disablePPointerEvents = true;
 
 		},
 		function () {
 
-			cameraControl.enable();
+			controls.enable();
 			disablePPointerEvents = false;
 
 		}
@@ -1112,14 +1057,15 @@ function init() {
 		refresh();
 
 	} );
-	ssettings.addListener( 'location', 'altitude', function ( /* e */ ) {
+	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
+		setNumber( 'location', 'altitude', val );
 		let planet = DecoratedPlanet.homePlanet;
 		if ( planet ) {
 
 			cameraInnerGroup.position.set(
 				0,
-				ssettings.get( 'location', 'altitude' ) * planet.eqRadius * 1.001,
+				val * planet.eqRadius * 1.001,
 				0
 			);
 
@@ -1138,6 +1084,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
+		setNumber( 'view', 'elevation', elev );
 		rotate( camera,
 			radians( elev ),
 			radians( ssettings.get( 'view', 'rotation' ) ) );
@@ -1146,6 +1093,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
+		setNumber( 'view', 'rotation', rot );
 		rotate( camera,
 			radians( ssettings.get( 'view', 'elevation' ) ),
 			radians( rot ) );
@@ -1154,6 +1102,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
+		setNumber( 'view', 'zoom', val );
 		camera.zoom = val;
 		camera.updateProjectionMatrix();
 		bands.setZoom( val );
@@ -1164,6 +1113,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'lines', function ( val ) {
 
+		setBoolean( 'view', 'lines', val );
 		bands.setVisible( val );
 		render();
 

@@ -14,7 +14,7 @@ import { unit, distance } from './Star.js';
 
 let radius = distance * 1.2;
 
-let bandGeom = new CylinderBufferGeometry( 1, 1, 600 * unit, 128, 1, true );
+let bandGeom = new CylinderBufferGeometry( 1, 1, 700 * unit, 128, 1, true );
 
 
 /**

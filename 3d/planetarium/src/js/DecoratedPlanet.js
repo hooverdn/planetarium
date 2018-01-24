@@ -546,8 +546,8 @@ class DecoratedPlanet {
 		const material = this.createRingMaterial();
 
 		const mesh = new Mesh( ringGeom, material );
-		//mesh.castShadow = true;
-		//mesh.receiveShadow = true;
+		mesh.castShadow = true;
+		mesh.receiveShadow = true;
 		mesh.rotation.x = Math.PI / 2;
 
 		return mesh;
@@ -565,25 +565,25 @@ class DecoratedPlanet {
 		const loader = new TextureLoader();
 		const rings = textures[ this.name ].rings;
 
-		loader.load(
-			rings.map,
-			function ( texture ) {
+		material.map = loader.load( rings.map );
+		material.alphaMap = loader.load( rings.alphaMap );
+		// 	function ( texture ) {
 
-				material.map = texture;
+		// 		material.map = texture;
 
-				loader.load(
-					rings.alphaMap,
-					function ( alpha ) {
+		// 		loader.load(
+		// 			rings.alphaMap,
+		// 			function ( alpha ) {
 
-						material.alphaMap = alpha;
-						material.needsUpdate = true;
+		// 				material.alphaMap = alpha;
+		// 				material.needsUpdate = true;
 
-					}
-				);
+		// 			}
+		// 		);
 
-			}
+		// 	}
 
-		);
+		// );
 
 		return material;
 

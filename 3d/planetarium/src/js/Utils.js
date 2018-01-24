@@ -168,14 +168,15 @@ class Utils {
 
 	}
 
-	static toScreenPosition( obj, camera, renderer ) {
+	static toScreenPosition( obj, camera, renderer, vector, vector2 ) {
 
-		var vector = Utils.getProjectedCoordinates( obj, camera );
-		return Utils.projectedCoordinatesToScreen( vector, renderer );
+		var vector = vector || new Vector3();
+		Utils.getProjectedCoordinates( obj, camera, vector );
+		return Utils.projectedCoordinatesToScreen( vector, renderer, vector2 );
 
 	}
 
-	static worldCoordsToScreen( vector, camera, renderer ) {
+	static worldCoordsToScreen( vector, camera, renderer, vector2 ) {
 
 		//camera.updateMatrix();
 		//camera.updateMatrixWorld();
@@ -183,17 +184,18 @@ class Utils {
 
 		vector.project( camera );
 
-		return Utils.projectedCoordinatesToScreen( vector, renderer );
+		return Utils.projectedCoordinatesToScreen( vector, renderer, vector2 );
 
 	}
 
-	static projectedCoordinatesToScreen( vector, renderer ) {
+	static projectedCoordinatesToScreen( vector, renderer, vector2 ) {
 
 		var widthHalf = 0.5 * renderer.context.canvas.width;
 		var heightHalf = 0.5 * renderer.context.canvas.height;
 
-		var vector2 = new Vector2( ( vector.x * widthHalf ) + widthHalf,
-										 - ( vector.y * heightHalf ) + heightHalf );
+		var vector2 = vector2 || new Vector2();
+		vector2.set( ( vector.x * widthHalf ) + widthHalf,
+					 - ( vector.y * heightHalf ) + heightHalf );
 
 		if ( vector2.x >= 0 && vector2.y >= 0 &&
 			 vector2.x < 2 * widthHalf && vector2.y < 2 * heightHalf ) {
