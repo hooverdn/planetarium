@@ -46,9 +46,9 @@ import DecoratedPlanet, {
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
-import DecoratedStar from './DecoratedStar';
+import LabeledStar from './LabeledStar';
 
-import { constellations } from './constellations.js';
+import { constellations, allStars } from './constellations.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
 import { initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
@@ -186,7 +186,7 @@ function init() {
 	renderer.gammaInput = true;
 	renderer.gammaOutput = true;
 	renderer.physicallyCorrectLights = true;
-	renderer.shadowMap.enabled = true;
+	//renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
 	var group = new THREE.Group();
@@ -209,16 +209,17 @@ function init() {
 		distance - unit,
 		2
 	);
-	pointLight.castShadow = true;
-	pointLight.shadow.mapSize.width = 512; // default 512
-	pointLight.shadow.mapSize.height = 512; // default 512
-	pointLight.shadow.camera.near = camera.near;
-	pointLight.shadow.camera.far = camera.far;//500 * unit;
+	// pointLight.castShadow = true;
+	// pointLight.shadow.mapSize.width = 512; // default 512
+	// pointLight.shadow.mapSize.height = 512; // default 512
+	// pointLight.shadow.camera.near = camera.near;
+	// pointLight.shadow.camera.far = camera.far;//500 * unit;
 	scene.add( pointLight );
-	var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
-	scene.add( shadowHelper );
+	// var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
+	// scene.add( shadowHelper );
 	solarSystem.rotateOnAxis( xaxis, radians( j2000obliquity ) );
 
+	initStars();
 	constellationDisplay =
         new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
 
@@ -226,8 +227,7 @@ function init() {
 	if ( isMobile ) constellationDisplay.nextDisplayMode();
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
-	addStars();
-	//constellationDisplay.addConstellationLabels();
+	//constellationDisplay.addConstellationLabels( camera.zoom );
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -379,6 +379,31 @@ function init() {
 	var refreshTurnedOn = true;
 	refreshSeries();
 
+	function initStars() {
+
+		const zoom = ssettings.get( 'view', 'zoom' );
+		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
+		// what is this 1000 in terms of distance?
+		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
+		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
+
+		LabeledStar.initStars( zoom, colorLevel, baseBrightness, baseRadius, group );
+
+	}
+
+	function updateStars() {
+
+		const zoom = ssettings.get( 'view', 'zoom' );
+		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
+		// what is this 1000 in terms of distance?
+		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
+		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
+
+		LabeledStar.updateStars( zoom, colorLevel, baseBrightness, baseRadius, group );
+		constellationDisplay.updateDisplay();
+
+	}
+
 
 	function addStars() {
 
@@ -387,78 +412,122 @@ function init() {
 
 		const zoom = ssettings.get( 'view', 'zoom' );
 		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
+		// what is this 1000 in terms of distance?
 		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
 		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
+
+		for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+			if ( ! allStars[ idx ].star ) {
+
+				let star =
+					new LabeledStar(
+						allStars[ idx ],
+						zoom,
+						colorLevel,
+						baseBrightness,
+						baseRadius
+					);
+				star.stardata = allStars[ idx ];
+				allStars[ idx ] = star;
+
+			} else {
+
+				allStars[ idx ].updateBrightnessAndRadius(
+					zoom,
+					colorLevel,
+					baseBrightness,
+					baseRadius
+				);
+
+			}
+
+			if ( allStars[ idx ].radius < .01 ) {
+
+				allStars[ idx ].removeFromGroup();
+
+			} else {
+
+				allStars[ idx ].addToGroup( group );
+
+			}
+
+		}
 
 		for ( constell in constellations ) {
 
 			if ( constellations.hasOwnProperty( constell ) ) {
 
 				constellList.push( constell );
-				var stardata = constellations[ constell ].stars;
-
-				for ( var idx = 0; idx < stardata.length; idx ++ ) {
-
-					if ( ! stardata[ idx ].star ) {
-
-						stardata[ idx ].star =
-							new DecoratedStar( stardata[ idx ],
-											   zoom,
-											   colorLevel,
-											   baseBrightness,
-											   baseRadius
-											 );
-						stardata[ idx ].star.stardata = stardata[ idx ];
-						constellationDisplay.addLabelsToStar( stardata[ idx ].star );
-
-					} else {
-
-						stardata[ idx ].star.updateBrightnessAndRadius(
-							zoom,
-							colorLevel,
-							baseBrightness,
-							baseRadius
-						);
-
-					}
-
-					if ( stardata[ idx ].star.radius < .01 ) {
-
-						stardata[ idx ].star.removeFromGroup();
-
-					} else {
-
-						stardata[ idx ].star.addToGroup( group );
-
-					}
-
-				}
 
 			}
 
 		}
+		// var stardata = constellations[ constell ].stars;
+
+		// for ( var idx = 0; idx < stardata.length; idx ++ ) {
+
+		// 	if ( ! stardata[ idx ].star ) {
+
+		// 		stardata[ idx ].star =
+		// 			new DecoratedStar( stardata[ idx ],
+		// 							   zoom,
+		// 							   colorLevel,
+		// 							   baseBrightness,
+		// 							   baseRadius
+		// 							 );
+		// 		stardata[ idx ].star.stardata = stardata[ idx ];
+		// 		constellationDisplay.addLabelsToStar( stardata[ idx ].star );
+
+		// 	} else {
+
+		// 		stardata[ idx ].star.updateBrightnessAndRadius(
+		// 			zoom,
+		// 			colorLevel,
+		// 			baseBrightness,
+		// 			baseRadius
+		// 		);
+
+		// 	}
+
+		// 	if ( stardata[ idx ].star.radius < .01 ) {
+
+		// 		stardata[ idx ].star.removeFromGroup();
+
+		// 	} else {
+
+		// 		stardata[ idx ].star.addToGroup( group );
+
+		// 	}
+
+		// }
+
+		// 	}
+
+		// }
 
 		var constellIdx = 0;
 		constellationDisplay.setUpDirection();
 		function addConstellLabel() {
 
+			const zoom = ssettings.get( 'view', 'zoom' );
 			var constell = constellList[ constellIdx ++ ];
 			var stardata = constellations[ constell ].stars;
 
 			for ( var idx = 0; idx < stardata.length; idx ++ ) {
 
-				let star = stardata[ idx ].star;
+				let star = allStars[ stardata[ idx ] ].star;
 
 				// we can't do this till all the stars have been created;
 				// only label stars that appear
 				if ( star.mesh ) {
 
-					constellationDisplay.tryAddStarLabels( star );
+					constellationDisplay.tryAddStarLabels( star, zoom );
 
 				}
 
 			}
-			if ( idx < constellList.length ) {
+			if ( constellIdx < constellList.length ) {
 
 				setTimeout( addConstellLabel, 1 );
 				render();
@@ -472,47 +541,46 @@ function init() {
 
 	function refreshPlanetLabels() {
 
-		constellationDisplay.setUpDirection();
+		// constellationDisplay.setUpDirection();
 
-		constellationDisplay.tryAddPlanetLabel( mercury );
-		constellationDisplay.tryAddPlanetLabel( venus );
-		constellationDisplay.tryAddPlanetLabel( mars );
-		constellationDisplay.tryAddPlanetLabel( jupiter );
-		constellationDisplay.tryAddPlanetLabel( saturn );
-		constellationDisplay.tryAddPlanetLabel( uranus );
-		constellationDisplay.tryAddPlanetLabel( neptune );
+		// constellationDisplay.tryAddPlanetLabel( mercury );
+		// constellationDisplay.tryAddPlanetLabel( venus );
+		// constellationDisplay.tryAddPlanetLabel( mars );
+		// constellationDisplay.tryAddPlanetLabel( jupiter );
+		// constellationDisplay.tryAddPlanetLabel( saturn );
+		// constellationDisplay.tryAddPlanetLabel( uranus );
+		// constellationDisplay.tryAddPlanetLabel( neptune );
 
 	}
 
 	function refreshStarLabels() {
 
-		for ( let constell in constellations ) {
+		// for ( let constell in constellations ) {
 
-			if ( constellations.hasOwnProperty( constell ) ) {
+		// 	if ( constellations.hasOwnProperty( constell ) ) {
 
-				//if ( constell === 'Lyr' ) {
+		// 		//if ( constell === 'Lyr' ) {
 
-				var constellation = constellations[ constell ];
-				constellationDisplay.orientConstellationLabels( constellation );
-				var stardata = constellation.stars;
+		// 		var constellation = constellations[ constell ];
+		// 		constellationDisplay.orientConstellationLabels( constellation, camera.zoom );
 
-				for ( var idx = 0; idx < stardata.length; idx ++ ) {
+		// 	}
 
-					let star = stardata[ idx ].star;
+		// }
 
-					// we can't do this till all the stars have been created;
-					// only label stars that appear
-					if ( star.mesh ) {
+		// for ( var idx = 0; idx < allStars.length; idx ++ ) {
 
-						constellationDisplay.orientStarLabels( star );
+		// 	let star = allStars[ idx ].star;
 
-					}
+		// 	// we can't do this till all the stars have been created;
+		// 	// only label stars that appear
+		// 	if ( star.mesh ) {
 
-				}
+		// 		constellationDisplay.orientStarLabels( star, camera.zoom );
 
-			}
+		// 	}
 
-		}
+		// }
 
 	}
 
@@ -529,7 +597,7 @@ function init() {
 			if ( planet !== sun && planet !== homePlanet &&
 				 ! ( planet === moon && homePlanet === earth ) ) {
 
-				constellationDisplay.addLabelToPlanet( planet );
+				//constellationDisplay.addLabelToPlanet( planet );
 
 			}
 
@@ -567,7 +635,7 @@ function init() {
 	function redraw() {
 
 		// only remove existing stars on case-by-case basis
-		addStars();
+		updateStars();
 		var unixtime = time.getTime();
 		redrawPlanets( unixtime );
 
@@ -1018,6 +1086,11 @@ function init() {
 			constellationDisplay.nextDisplayMode();
 			refresh();
 
+		} else {
+
+			constellationDisplay.orientDisplay();
+			refresh;
+
 		}
 
 	}
@@ -1134,7 +1207,7 @@ function init() {
 
 	function redrawStars() {
 
-		addStars();
+		updateStars();
 		render();
 
 	}

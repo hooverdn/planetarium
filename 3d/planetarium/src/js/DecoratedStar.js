@@ -56,21 +56,17 @@ function bvToColor( b_v, level ) {
 
 }
 
-function disposeMesh( mesh ) {
-
-	mesh.geometry = null;
-	var material = mesh.material;
-	mesh.material = null;
-	material.dispose();
-
-}
 
 const starGeom = new CircleBufferGeometry( unit, 16 );
 
 
 /**
- *  <code>Star</code> represents the astronomical aspects of a star,
- *  <code>DecoratedStar</code> adds the three.js aspects.
+ *  <code>DecoratedStar</code> gives the three.js representation
+ *  of an astronomical star.
+ *
+ *  <p>I would rather have a <code>Star</code> as a component but
+ *  there are a lot of issues in ConstellationDisplay if I try this.
+ *  DecoratedPlanet already has this problem.
  */
 class DecoratedStar extends Star {
 
@@ -107,7 +103,7 @@ class DecoratedStar extends Star {
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
 		const color = this.getColor( colorLevel );
-		let brightness = this.brightness; // brightness as a star - XXX change name
+		let brightness = this.intensity; // brightness as a star
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
@@ -130,6 +126,7 @@ class DecoratedStar extends Star {
 		this.radius = radius * unit;
 
 	}
+
 
 	addToGroup( group ) {
 
@@ -167,6 +164,19 @@ class DecoratedStar extends Star {
 
 		colorLevel = colorLevel === undefined ? ssettings.get( 'stars', 'colorlevel' ) : colorLevel;
 		return bvToColor( this.b_v, colorLevel );
+
+	}
+
+	setPosition( pos ) {
+
+		this.mesh.position.copy( pos );
+		return this;
+
+	}
+
+	getPosition() {
+
+		return this.mesh.position;
 
 	}
 

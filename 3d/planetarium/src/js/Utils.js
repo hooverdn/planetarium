@@ -32,6 +32,8 @@ import {
 
 } from 'three.js';
 
+let v3tmp = new Vector3();
+
 class Utils {
 
 	/**
@@ -210,9 +212,10 @@ class Utils {
 
 	}
 
-	static screenCoordsToWorld( coords, camera, renderer ) {
+	static screenCoordsToWorld( coords, camera, renderer, vector ) {
 
-		var vector = Utils.screenCoordinatesToProjected( coords, renderer, new Vector3() );
+		vector = vector || new Vector3();
+		vector = Utils.screenCoordinatesToProjected( coords, renderer, vector );
 
 		vector.z = - 1;
 		vector.unproject( camera );
@@ -241,10 +244,13 @@ class Utils {
 	/**
 	 *  Find a world unit vector that points "up" on the screen.
 	 */
-	static findScreenUpDirection( camera, renderer ) {
+	static findScreenUpDirection( camera, renderer, end ) {
 
-		let start = Utils.screenCoordsToWorld( { x: 100, y: 200 }, camera, renderer );
-		let end = Utils.screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer );
+		end = end || new Vector3();
+		let start = v3tmp;
+
+		Utils.screenCoordsToWorld( { x: 100, y: 200 }, camera, renderer, start );
+		Utils.screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer, end );
 
 		return end.sub( start ).normalize();
 

@@ -22,9 +22,193 @@
   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+import { Vector2 } from 'three.js';
+
 // Routimes for basic spherical geometry computations
 
+let v2tmp1 = new Vector2();
+let v2tmp2 = new Vector2();
+
 class Geometry {
+
+	static spheresIntersect( p1, r1, p2, r2 ) {
+
+		let sum = r1 + r2;
+		return p1.distanceToSquared( p2 ) <= sum * sum;
+
+	}
+
+	static pointInRectangle( p, r ) {
+
+		v2tmp1.subVectors( p, r[ 0 ] );
+		v2tmp2.subVectors( r[ 1 ], r[ 0 ] );
+		let dot1 = v2tmp1.dot( v2tmp2 );
+		if ( dot1 < 0 ) return false;
+
+		let dot2 = v2tmp2.lengthSq();
+		if ( dot1 > dot2 ) return false;
+
+		v2tmp2.subVectors( r[ 3 ], r[ 0 ] );
+		dot1 = v2tmp1.dot( v2tmp2 );
+		if ( dot1 < 0 ) return false;
+
+		dot2 = v2tmp2.lengthSq();
+		if ( dot1 > dot2 ) return false;
+
+		return true;
+
+	}
+
+	static pointOnLineSeg( p, q1, q2 ) {
+
+		v2tmp1.subVectors( p, q1 );
+		v2tmp2.subVectors( q2, q1 );
+
+		let dot = v2tmp1.dot( v2tmp2 );
+		let normSq = v2tmp2.lengthSq();
+		return dot >= 0 && dot <= normSq && v2tmp1.lengthSq() === dot * dot / normSq;
+
+	}
+
+	/**
+	 *  Return 0 if p1, p2, p3 are collinear, 1 if they are in
+	 *  clockwise order, 2 if counter clockwise.
+	 *
+	 *  Thanks to https://www.geeksforgeeks.org/check-if-two-given-line-segments-intersect
+	 */
+	static orientation( p, q, r ) {
+
+		let det = ( q.y - p.y ) * ( r.x - q.x ) - ( q.x - p.x ) * ( r.y - q.y );
+
+		return det === 0 ? 0 : ( det > 0 ? 1 : 2 );
+
+	}
+
+	/**
+	 *  Determine whether the line segment from p1 to p2 and the line
+	 *  segment from q1 to q2 intersect.  The arguments are planar
+	 *  points (Vector2's).
+	 */
+	static lineSegmentsIntersect( p1, p2, q1, q2 ) {
+
+		// special case: parallel lines
+		if ( ( p1.x - p2.x ) * ( q1.y - q2.y ) === ( p1.y - p2.y ) * ( q1.x - q2.x ) ) {
+
+			// one endpoint of one line segment must lie in the other
+			return Geometry.pointOnLineSeg( p1, q1, q2 ) ||
+				Geometry.pointOnLineSeg( p2, q1, q2 ) ||
+				Geometry.pointOnLineSeg( q1, p1, p2 ) ||
+				Geometry.pointOnLineSeg( q2, p1, p2 );
+
+		} else {
+
+			// the two lines must cross -- check whether the point is on both segments
+			// Writing the p's and q's in column format, solve
+			// [                       ] [ lambda ]
+			// [ (p2 - p1)  (q2 - q1 ) ] [        ] == p1 - q1
+			// [                       ] [    mu  ]
+
+			let o1 = Geometry.orientation( p1, p2, q1 );
+			let o2 = Geometry.orientation( p1, p2, q2 );
+			let o3 = Geometry.orientation( q1, q2, p1 );
+			let o4 = Geometry.orientation( q1, p2, q2 );
+
+			return ( o1 !== o2 ) && ( o3 !== o4 );
+
+		}
+
+	}
+
+	/**
+	 *  Determine if two planar rectangles intersect.
+	 *
+	 *  @param {Vector2} p An array of the four vertices of a rectangle
+	 *  (quadrilateral) in either clockwise or counterclockwise order.
+	 *  @param {Vector2} q An array of
+	 */
+	static rectanglesIntersect( p, q ) {
+
+		// Two planar rectangles intersect if one is contained in the
+		// other, hence all of its vertices are contained in the
+		// other, or one of the edges of one crosses one of the edges
+		// of the other.
+
+		if ( Geometry.pointInRectangle( p[ 0 ], q ) || Geometry.pointInRectangle( q[ 0 ], p ) ) {
+
+			return true;
+
+		}
+
+		// not all vertices in either contained in the other, so check edges.
+		for ( let idx = 0; idx < 4; idx ++ ) {
+
+			for ( let jdx = 0; jdx < 4; jdx ++ ) {
+
+				if (
+					Geometry.lineSegmentsIntersect(
+						p[ idx ], p[ ( idx + 1 ) % 4 ],
+						q[ jdx ], q[ ( jdx + 1 ) % 4 ]
+					)
+				) return true;
+
+			}
+
+		}
+
+		return false;
+
+	}
+
+
+	/**
+	 *  This is really, "does the nearest point to c on the line
+	 *  through p1 and p2 lie in the segment between them, and is its
+	 *  squared distance to c less than rsq", since we tackle the
+	 *  endpoint cases beforehand.
+	 */
+	static circleIntersectsLineSeg( c, rsq, p1, p2 ) {
+
+		v2tmp1.subVectors( c, p1 );
+		v2tmp2.subVectors( p2, p1 );
+		let dot1 = v2tmp1.dot( v2tmp2 );
+		if ( dot1 < 0 ) return false;
+
+		let dot2 = v2tmp2.lengthSq();
+		if ( dot1 > dot2 ) return false;
+
+		let dot3 = v2tmp1.lengthSq();
+
+		return dot3 * ( 1 - dot1 / ( dot2 * dot3 ) ) <= rsq;
+
+	}
+
+	static circleIntersectsRectangle( c, r, p1, p2, p3, p4 ) {
+
+		if ( Geometry.pointInRectangle( c, [ p1, p2, p3, p4 ] ) ) return true;
+
+		let rsq = r * r;
+
+		if ( c.distanceToSquared( p1 ) <= rsq ||
+			 c.distanceToSquared( p2 ) <= rsq ||
+			 c.distanceToSquared( p3 ) <= rsq ||
+			 c.distanceToSquared( p4 ) <= rsq ) {
+
+			return true;
+
+		}
+
+		if ( Geometry.circleIntersectsLineSeg( c, rsq, p1, p2 ) ||
+			 Geometry.circleIntersectsLineSeg( c, rsq, p2, p3 ) ||
+			 Geometry.circleIntersectsLineSeg( c, rsq, p3, p4 ) ||
+			 Geometry.circleIntersectsLineSeg( c, rsq, p4, p1 ) ) {
+
+			return true;
+
+		}
+
+		return false;
+
+	}
 
 	// what is relation of the following to projecting q onto tangent
 	// plane of p and finding polar coords?

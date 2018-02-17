@@ -92,8 +92,8 @@ class DecoratedPlanet {
 		case 'Earth':
 		case 'Saturn':
 		case 'Moon':
-			this.mesh.castShadow = true;
-			this.mesh.receiveShadow = true;
+			//this.mesh.castShadow = true;
+			//this.mesh.receiveShadow = true;
 			break;
 
 		default:
@@ -443,7 +443,14 @@ class DecoratedPlanet {
 
 	}
 
+	/**
+	 *  A rough distance from where we are, for computing label sizes.
+	 */
+	distance() {
 
+		this.posGroup.position.distanceTo( DecoratedPlanet.homePlanet.posGroup.position );
+
+	}
 
 	tryLoadTexture() {
 
@@ -546,8 +553,8 @@ class DecoratedPlanet {
 		const material = this.createRingMaterial();
 
 		const mesh = new Mesh( ringGeom, material );
-		mesh.castShadow = true;
-		mesh.receiveShadow = true;
+		//mesh.castShadow = true;
+		//mesh.receiveShadow = true;
 		mesh.rotation.x = Math.PI / 2;
 
 		return mesh;
@@ -586,6 +593,12 @@ class DecoratedPlanet {
 		// );
 
 		return material;
+
+	}
+
+	getShortName() {
+
+		return this.name;
 
 	}
 

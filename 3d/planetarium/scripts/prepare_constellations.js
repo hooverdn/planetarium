@@ -1,10 +1,11 @@
-var THREE = require( '/usr/lib/node_modules/three/build/three.min.js' );
+let THREE = require( '/usr/lib/node_modules/three/build/three.min.js' );
+let Star = require( '../js/planetlib.umd.js' ).Star;
 
-var starsByConstellation = require( './starsByConstellation.js' );
+let starsByConstellation = require( './starsByConstellation.js' );
 
-var unit = 10000;  // stands for 1 AU
-var distance = 500.0*unit;
-var shellRadius = distance + unit;
+let unit = 10000;  // stands for 1 AU
+let distance = 500.0*unit;
+let shellRadius = distance + unit;
 
 
 function randomInt( n ) {
@@ -14,7 +15,7 @@ function randomInt( n ) {
 }
 
 
-var constellations = {
+let constellations = {
     // [ nominative, genitive ]
     And: { abbr: 'And', nom: 'Andromeda', gen: 'Andromedae',
            labelPos: [ { latitude: 36.5, longitude: -2 } ],
@@ -84,7 +85,8 @@ var constellations = {
     Cas: { abbr: 'Cas', nom: 'Cassiopeia', gen: 'Cassiopeiae',
            labelPos: [ { latitude: 66, longitude: 5 } ],
            neighbors: [ 'Cep', 'Lac', 'Per', 'UMi' ],
-           explan: '&AElig;thiopian Queen<br>Andromeda\'s Mother' },
+           explan: '&AElig;thiopian Queen<br>Andromeda\'s Mother',
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', ] },
     Cen: { abbr: 'Cen', nom: 'Centaurus', gen: 'Centauri',
            labelPos: [ { latitude: -55.5, longitude: -147 },
                        { latitude: -44, longitude: -164 } ],
@@ -322,7 +324,10 @@ var constellations = {
            neighbors: [ 'UMi' ], },
     UMi: { abbr: 'UMi', nom: 'Ursa Minor', gen: 'Ursae Minoris',
            labelPos: [ { latitude: 82, longitude: 210 } ],
-           explan: 'Lesser Bear, Little Dipper', neighbors: [], },
+           explan: 'Lesser Bear, Little Dipper', neighbors: [],
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon',
+				   'zeta', 'eta' ],
+		 },
     Vel: { abbr: 'Vel', nom: 'Vela', gen: 'Velorum',
            labelPos: [ { latitude: -51, longitude: 140 } ],
            explan: 'Sails', neighbors: [],  },
@@ -338,9 +343,9 @@ var constellations = {
 };
 
 
-var colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
+let colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
 
-var noConstellation = { abbr: '', nom: '', gen: '',
+let noConstellation = { abbr: '', nom: '', gen: '',
                         color: colorCandidates.length };
 
 
@@ -365,8 +370,8 @@ function compare( const1, const2 ) {
 
 function colorConstellations() {
 
-    var constellationList = [];
-    var cstl;
+    let constellationList = [];
+    let cstl;
     
     for ( cstl in constellations ) {
 
@@ -377,8 +382,8 @@ function colorConstellations() {
 
     constellationList.sort( compare );
 
-    var idx, jdx, kdx, colorNo;
-    var constellation, neighbors, neighbor;
+    let idx, jdx, kdx, colorNo;
+    let constellation, neighbors, neighbor;
     
     for ( idx = 0; idx < constellationList.length; idx++ ) {
 
@@ -408,7 +413,7 @@ function colorConstellations() {
     return true;
 }
 
-var found = false;
+let found = false;
 for ( idx = 0; idx < 100 && !found; idx++ ) {
 
     found = colorConstellations();
@@ -421,30 +426,145 @@ for ( idx = 0; idx < 100 && !found; idx++ ) {
 
 if ( found ) {
 
-    for ( var abbr in constellations ) {
-
-        delete constellations[ abbr ].neighbors;
-
-    }
-
     constellations[ '' ] = noConstellation;
 
     // set constellation stars and bounding box
-    var point = new THREE.Vector3();
-    var spherical = new THREE.Spherical();
-    var constell;
-    var box;
 
-    for ( var cnstl in constellations ) {
+	let allStars = [];
+	let mainStars = [];
+
+	//setMain( constellations );
+	makeStarList( constellations, allStars, mainStars );
+
+    // for ( let cnstl in constellations ) {
+    //     if ( constellations.hasOwnProperty( cnstl ) ) {
+
+    //         box = new THREE.Box3();
+    //         constell = constellations[ cnstl ];
+
+	// 		let main = null;
+	// 		if ( constell.main ) {
+
+	// 			main = {};
+	// 			let cmain = constell.main;
+	// 			let len = cmain.length;
+
+	// 			for ( let idx = 0; idx < len; idx ++ ) {
+
+	// 				main[ cmain[ idx ] ] = true;
+
+	// 			}
+
+	// 		}
+
+	// 		let stardata = starsByConstellation[ cnstl ];
+    //         constell.stars = stardata;
+
+    //         for (let idx = 0; idx < stardata.length; idx++) {
+    //             let star = stardata[idx];
+	// 			if ( main ) {
+
+	// 				star.main = !! main[ star.letter ];
+
+	// 			}
+    //             spherical.set( shellRadius,
+    //                            (90 - star.latitude) * Math.PI/180,
+    //                            (star.longitude - 270) * Math.PI/180 );
+    //             point.setFromSpherical( spherical );
+                    
+    //             box.expandByPoint( point );
+
+    //         }
+
+    //         constell.box = { min: { x: box.min.x, y: box.min.y },
+    //                          max: { x: box.max.x, y: box.max.y }, };
+
+	// 	}
+
+	// }
+
+    let fs = require( 'fs' );
+
+    let writer = fs.createWriteStream( process.argv[ 2 ] );
+
+    writer.write( 'let colors = [\n\n' );
+    writer.write( "     'hsl(0,100%,65%)',\n" );
+    writer.write( "     'hsl(60,100%,65%)',\n" );
+    writer.write( "     'hsl(120,100%,65%)',\n" );
+    writer.write( "     'hsl(180,100%,65%)',\n" );
+    writer.write( "     'hsl(240,100%,65%)',\n" );
+    writer.write( "     'hsl(300,100%,65%)',\n" );
+    writer.write( "     'green',\n" );  // for planets
+    writer.write( "     'grey',\n\n" ); // for stars without constellation
+    writer.write( '];\n\n' );
+
+    writer.write( 'let constellations =\n' );
+    writer.write( JSON.stringify( constellations, undefined, '\t' ) );
+	writer.write( ';\n\n' );
+	writer.write( 'let allStars =\n' );
+    writer.write( JSON.stringify( allStars, undefined, '\t' ) );
+	writer.write( ';\n\n' );
+	writer.write( 'let mainStars =\n' );
+    writer.write( JSON.stringify( mainStars, undefined, '\t' ) );
+	writer.write( ';\n\n' );
+	
+	writer.write( 'export { colors, constellations, allStars, mainStars };\n' );
+
+    writer.end( '' );
+
+    writer.on( 'finish', () => { console.log( 'finished ' ); } );
+}
+
+// function setMain( constellations ) {
+
+//     for ( let cnstl in constellations ) {
+
+//         if ( constellations.hasOwnProperty( cnstl ) ) {
+
+// 			let constell = constellations( cnstl );
+// 			if ( constell.main ) {
+
+// 				let main = constell.main;
+// 				let stardata = starsByConstellation[ cnstl ];
+// 				for ( let idx = 0; idx < stardata.length; idx ++ ) {
+
+// 					stardata[ idx ].main = main.indexOf( star.letter ) >= 0;
+
+// 				}
+
+// 			}
+
+// 		}
+
+// 	}
+
+// }
+
+function makeStarList( constellations, list, mainStars ) {
+
+	let box;
+    let point = new THREE.Vector3();
+    let spherical = new THREE.Spherical();
+	
+    for ( let cnstl in constellations ) {
+
         if ( constellations.hasOwnProperty( cnstl ) ) {
 
             box = new THREE.Box3();
-            constell = constellations[ cnstl ];
-            var stardata = starsByConstellation[ cnstl ];
-            constell.stars = stardata;
+			let constell = constellations[ cnstl ];
+			let stardata = starsByConstellation[ cnstl ];
+			constell.stars = [];
+			for ( let idx = 0; idx < stardata.length; idx ++ ) {
 
-            for (var idx = 0; idx < stardata.length; idx++) {
-                var star = stardata[idx];
+				let star = stardata[ idx ];
+				star.constell = cnstl;
+				if ( constell.main ) {
+
+					star.main = constell.main.indexOf( star.letter ) >= 0;
+
+				}
+
+				list.push( star );
 
                 spherical.set( shellRadius,
                                (90 - star.latitude) * Math.PI/180,
@@ -457,30 +577,57 @@ if ( found ) {
 
             constell.box = { min: { x: box.min.x, y: box.min.y },
                              max: { x: box.max.x, y: box.max.y }, };
-        }
-    }
 
-    var fs = require( 'fs' );
+		}
 
-    var writer = fs.createWriteStream( process.argv[ 2 ] );
+	}
 
-    writer.write( 'var colors = [\n\n' );
-    writer.write( "     'hsl(0,100%,65%)',\n" );
-    writer.write( "     'hsl(60,100%,65%)',\n" );
-    writer.write( "     'hsl(120,100%,65%)',\n" );
-    writer.write( "     'hsl(180,100%,65%)',\n" );
-    writer.write( "     'hsl(240,100%,65%)',\n" );
-    writer.write( "     'hsl(300,100%,65%)',\n" );
-    writer.write( "     'green',\n" );  // for planets
-    writer.write( "     'grey',\n\n" ); // for stars without constellation
-    writer.write( '];\n\n' );
+	list.sort( function ( s1, s2 ) {
 
-    writer.write( 'var constellations =\n' );
-    writer.write( JSON.stringify( constellations, undefined, '\t' ) );
-	writer.write( ';\n\n' );
-	writer.write( 'export { colors, constellations };\n' );
+		return s1.magnitude - s2.magnitude;
 
-    writer.end( '' );
+	} );
 
-    writer.on( 'finish', () => { console.log( 'finished ' ); } );
+	for ( let idx = 0; idx < list.length; idx ++ ) {
+
+		let star = list[ idx ];
+		star.serialNo = idx;
+		constellations[ star.constell ].stars.push( idx );
+
+		if ( isMain( star ) ) {
+
+			mainStars.push( idx );
+
+		}
+
+	}
+
+}
+
+function getWellKnownName( star ) {
+
+	let letter = star.letter || star.desigNo;
+
+	if ( star.constell ) {
+
+		let constellStars = Star.wellKnownStarNames[ star.constell ];
+		return constellStars && constellStars[ letter ];
+
+	}
+	return undefined;
+
+}
+
+function isMain( star ) {
+
+	if (star.main === undefined ) {
+
+		return star.magnitude <= 3.9 || !! getWellKnownName( star );
+
+	} else {
+
+		return star.main;
+
+	}
+
 }

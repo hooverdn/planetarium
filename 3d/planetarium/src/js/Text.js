@@ -77,6 +77,21 @@ const greekAlpha = {
 	omega: '\u03C9',
 };
 
+const superscripts = {
+
+	'0': '\u2070',
+	'1': '\u00B9',
+	'2': '\u00B2',
+	'3': '\u00B3',
+	'4': '\u2074',
+	'5': '\u2075',
+	'6': '\u2076',
+	'7': '\u2077',
+	'8': '\u2078',
+	'9': '\u2079',
+
+};
+
 
 class Text {
 
@@ -114,10 +129,12 @@ class Text {
 	}
 
 
-	// For simplicity, assume that strings of more than one character have
-	// both ascenders and descenders - they *will* have ascenders as there
-	// will either be a numerical identifier or a capitalized name.
-
+	/**
+	 *  For simplicity, assume that strings of more than one character have
+	 *  both ascenders and descenders - they *will* have ascenders as there
+	 *  will either be a numerical identifier or a capitalized name or a Greek
+	 *  letter plus a superscript.
+	 */
 	static stringAscends( strs ) {
 
 		switch ( strs.length ) {
@@ -145,7 +162,22 @@ class Text {
 
 		case 1:
 			var str = strs[ 0 ];
-			return str.length > 1 || Text.charDescends( str );
+			switch ( str.length ) {
+
+			case 0:
+				return false;
+
+			case 1:
+				return Text.charDescends( str );
+
+			case 2:
+				return ! ( Text.isLowerGreek( str.charAt( 0 ) ) &&
+						   Text.isSuperscript( str.charAt( 1 ) ) );
+
+			default:
+				return true;
+
+			}
 
 		default:
 			return true;
@@ -154,8 +186,31 @@ class Text {
 
 	}
 
+	static isLowerGreek( ch ) {
+
+		return greekAlpha.alpha <= ch && ch <= greekAlpha.omega;
+
+	}
+
+	static isSuperscript( ch ) {
+
+		switch ( ch ) {
+
+		case superscripts[ ' 0' ]:
+		case superscripts[ ' 1' ]:
+		case superscripts[ ' 2' ]:
+		case superscripts[ ' 3' ]:
+			return true;
+
+		default:
+			return superscripts[ '4' ] <= ch && ch <= superscripts[ '9' ];
+
+		}
+
+	}
+
 }
 
 
-export { greekAlpha };
+export { greekAlpha, superscripts };
 export default Text;

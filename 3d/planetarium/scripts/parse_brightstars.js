@@ -1,26 +1,44 @@
 
-var LineByLineReader = require('line-by-line');
-var lr = new LineByLineReader(process.argv[2]); // 'brightstar_2017.txt'
+let LineByLineReader = require('line-by-line');
+let lr = new LineByLineReader(process.argv[2]); // 'brightstar_2017.txt'
 
 // list of stars
-var stars = [];
+let stars = [];
 
-var starsByConstellation = {};
+let starsByConstellation = {};
 
-var parseLetter = function(letter) {
-    var start = (letter.startsWith('$\\') && 2) || (letter.startsWith('$') && 1) || 0;
-    var end = letter.charAt(letter.length - 1) == '$' ? letter.length - 1 : letter.length;
-    letter = letter.slice(start, end);
-    var idx = letter.indexOf('^');
-    if (idx != -1) {
-        letter = letter.slice(0, idx);
-    }
-    if (letter == 'o') letter = 'omicron';
-    return letter;
+let parseLetter = function( letterIn ) {
+
+    let start = (letterIn.startsWith('$\\') && 2) || (letterIn.startsWith('$') && 1) || 0;
+    let end = letterIn.charAt(letterIn.length - 1) == '$' ? letterIn.length - 1 : letterIn.length;
+    letterIn = letterIn.slice(start, end);
+    let idx = letterIn.indexOf( '^' );
+	let superscript = '';
+	let letter = letterIn;
+
+    if ( idx != -1 ) {
+
+		letter = letterIn.slice( 0, idx);
+		superscript = letterIn.slice( idx + 1 );
+		if ( superscript.charAt( 0 ) === '{' ) {
+
+			superscript = superscript.slice( 1, -1 );
+
+		}
+		if ( superscript.length > 0 ) {
+
+			superscript = '^' + superscript;
+
+		}
+
+	}
+    if ( letter == 'o' ) letter = 'omicron';
+
+    return letter + superscript;
 };
 
-var parseBsNo = function(text) {
-    var idx = text.indexOf('\\hspace');
+let parseBsNo = function(text) {
+    let idx = text.indexOf('\\hspace');
     if (idx != -1) {
         text = text.substr(0, idx);
     }
@@ -28,13 +46,13 @@ var parseBsNo = function(text) {
 };
 
 
-var parseLine = function(line) {
+let parseLine = function(line) {
     // leave off line end marker
     if (line.endsWith('\\\\')) {
         line = line.substr(0, line.length - 2);
     }
-    var star = {};
-    var parts = line.split('&');
+    let star = {};
+    let parts = line.split('&');
     star.desigNo = parts[0].trim();
     star.letter = parseLetter(parts[1].trim());
     star.constell = parts[2].trim();
@@ -54,28 +72,28 @@ var parseLine = function(line) {
 // rtAscen of form "hours min sec", hours and min integers, sec a
 // float, separated by single space, end spaces already trimmed.
 // Do we need to return (360 - degrees)?
-var parseRtAscen = function(rtAscen) {
-    var parts = rtAscen.split(' ');
-    var hours = parseInt(parts[0]);
-    var min = parseInt(parts[1]);
-    var sec = parseFloat(parts[2]);
+let parseRtAscen = function(rtAscen) {
+    let parts = rtAscen.split(' ');
+    let hours = parseInt(parts[0]);
+    let min = parseInt(parts[1]);
+    let sec = parseFloat(parts[2]);
 
-    var degrees = hours * 15 + min/4 + sec/240;
+    let degrees = hours * 15 + min/4 + sec/240;
     return degrees;
 };
 
 // decl of form 'sdd mm ss' or 's d mm ss' where s is sign, '+' or '-',
 // degrees, min, and sec all integers.  Parse sec as float just in case.
 // Return float value in degrees.
-var parseDecl = function(decl) {
-    var s = decl.charAt(0);
-    var sgn = s == '-' ? -1 : 1;
+let parseDecl = function(decl) {
+    let s = decl.charAt(0);
+    let sgn = s == '-' ? -1 : 1;
     decl = decl.substr(1).trim();
-    var parts = decl.split(' ');
-    var degrees = parseInt(parts[0]);
-    var min = parseInt(parts[1]);
-    var sec = parseFloat(parts[2]);
-    var lat = sgn * (degrees + min/60 + sec/3600);
+    let parts = decl.split(' ');
+    let degrees = parseInt(parts[0]);
+    let min = parseInt(parts[1]);
+    let sec = parseFloat(parts[2]);
+    let lat = sgn * (degrees + min/60 + sec/3600);
     
     return lat;
 };
@@ -84,8 +102,8 @@ var parseDecl = function(decl) {
 // Sirius, magnitude -1.44, as brightness 1.
 // For brighter objects, increase size of disk.
 // mag of the form either unsigned float or '$-$ufloat'.
-var parseMagnitude = function(mag) {
-    var sgn = 1;
+let parseMagnitude = function(mag) {
+    let sgn = 1;
     if (mag.startsWith('$-$')) {
         sgn = -1;
         mag = mag.substring(3);
@@ -94,14 +112,14 @@ var parseMagnitude = function(mag) {
     return mag;
 };
 
-var parseB_V = function(b_v) {
-    var sgn = b_v.startsWith('$-$') ? -1 : +1;
+let parseB_V = function(b_v) {
+    let sgn = b_v.startsWith('$-$') ? -1 : +1;
 
     return sgn * parseFloat(b_v.substring(3));
 };
 
-var processStarData = function(star) {
-    var stardatum = {};
+let processStarData = function(star) {
+    let stardatum = {};
     stardatum.longitude = parseRtAscen(star.rtAscen);
     stardatum.latitude = parseDecl(star.decl);
     stardatum.magnitude = parseMagnitude(star.v);
@@ -123,8 +141,8 @@ lr.on('line', function (line) {
 
     if ( line.startsWith( '//' ) ) return; // commented out
     
-    var star = parseLine(line);
-    var stardatum = processStarData(star);
+    let star = parseLine(line);
+    let stardatum = processStarData(star);
     
     stars.push(star);
 
@@ -142,14 +160,14 @@ lr.on('end', function () {
 
 	// All lines are read, file is closed now.
     
-    var fs = require('fs');
+    let fs = require('fs');
 
     // starsByConstellation.js
     fs.open( process.argv[ 3 ], 'w', function ( err, fd ) {
 
         if (err) { console.log(err); return; }
 
-        fs.write( fd, 'var starsByConstellation = ', function ( err ) {
+        fs.write( fd, 'let starsByConstellation = ', function ( err ) {
 
             if (err) { console.log(err); return; }
                 
@@ -183,9 +201,9 @@ function mergeStarTo( newDatum, oldDatum ) {
     console.log( 'oldDatum mag ' + oldDatum.magnitude + ', b_v ' + oldDatum.b_v );
     console.log( 'newDatum mag ' + newDatum.magnitude + ', b_v ' + newDatum.b_v );
 
-    var oldBrightness = Math.pow(10, -(oldDatum.magnitude + 1.44)/2.5);
-    var newBrightness = Math.pow(10, -(newDatum.magnitude + 1.44)/2.5);
-    var combinedBrightness = oldBrightness + newBrightness;
+    let oldBrightness = Math.pow(10, -(oldDatum.magnitude + 1.44)/2.5);
+    let newBrightness = Math.pow(10, -(newDatum.magnitude + 1.44)/2.5);
+    let combinedBrightness = oldBrightness + newBrightness;
 
     oldDatum.magnitude = - Math.log10( combinedBrightness ) * 2.5 - 1.44;
 
@@ -204,8 +222,8 @@ function insert( stardatum, starList ) {
     // and so close that we won't be able to separate them visually?
     // If so, merge it with that - no need to insert.
     
-    var idx;
-    var stardatum1;
+    let idx;
+    let stardatum1;
     for ( idx = 0; idx < starList.length; idx++ ) {
 
         stardatum1 = starList[ idx ];

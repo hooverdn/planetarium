@@ -22,11 +22,12 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { greekAlpha } from './Text.js';
+import { greekAlpha, superscripts } from './Text.js';
 import Utils from './Utils.js';
 import { colors, constellations } from './constellations.js';
 
-const unit = 10000;	 // stands for 1 AU
+// These belong somewhere else, DecoratedStar, mayube
+const unit = 10000;	 // stands for 1 AU; might it just as well be 1.0?
 const distance = 500000.0 * unit;
 
 
@@ -40,7 +41,7 @@ class Star {
 
 			if ( this.magnitude ) {
 
-				this.brightness = Math.pow( 10, - ( this.magnitude + 1.44 ) / 2.5 );
+				this.intensity = Math.pow( 10, - ( this.magnitude + 1.44 ) / 2.5 );
 
 			} else {
 
@@ -55,31 +56,42 @@ class Star {
 
 	getGreekLetter() {
 
-		//var superscript = '';
-		var letter = this.letter;
+		//let superscript = '';
+		let letter = this.letter;
 		if ( ! letter ) return undefined;
 
-		// superscripts currently being filtered out in parsing.
-		//var idx = letter.indexOf('^');
-		//if (idx != -1) {
-		//var superscript = letter.substr(idx);
-		//superscript = superscript.slice(2, superscript.length - 1);
-		//	  letter = letter.slice(0, idx);
-		//}
-		//return (greekAlpha[letter] || letter);// + (superscript && ('(' + superscript + ')'));
+		let idx = letter.indexOf( '^' );
+		if ( idx != - 1 ) {
 
-		return greekAlpha[ letter ];
+			const superscript = letter.slice( idx + 1 );
+			letter = letter.slice( 0, idx );
+			// XXX: can letter be non-greek here?
+			letter = greekAlpha[ letter ];
+			if ( ! letter ) return undefined;
+			for ( let jdx = 0; jdx < superscript.length; jdx ++ ) {
+
+				letter += superscripts[ superscript.charAt( jdx ) ];
+
+			}
+
+		} else {
+
+			letter = greekAlpha[ letter ];
+
+		}
+
+		return letter;
 
 	}
 
 	getLongName() {
 
-		var longName = '';
+		let longName = '';
 
 		longName += this.getGreekLetter() || this.desigNo || ( 'Bright Star #' + this.bsNo );
 		longName += ' ' + this.getConstellationName( 'gen' ); // genitive form of constell
 
-		var starName = this.getCommonName();
+		let starName = this.getCommonName();
 		if ( starName ) {
 
 			longName += ' (' + starName + ')';
@@ -92,10 +104,10 @@ class Star {
 
 	getShortName() {
 
-		var shortName = greekAlpha[ this.letter ] || this.desigNo;
+		let shortName = this.getGreekLetter() || this.desigNo;
 		// || ( 'BS' + this.bsNo );
 
-		var starName = this.getWellKnownName();
+		let starName = this.getWellKnownName();
 		if ( starName ) {
 
 			shortName += ' ' + starName;
@@ -109,7 +121,7 @@ class Star {
 
 	getBrightStarNumber() {
 
-		var number = ( '000' + this.bsNo );
+		let number = ( '000' + this.bsNo );
 		return number.substring( number.length - 4 );
 
 	}
@@ -122,7 +134,7 @@ class Star {
 
 	getDataString() {
 
-		var data = this.getLongName();
+		let data = this.getLongName();
 
 		data += '; RA: ' + Utils.roundTo2( this.longitude ) + '&deg;, D: ' +
 			Utils.roundTo2( this.latitude ) + '&deg;';
@@ -138,10 +150,10 @@ class Star {
 	// Get the star's common name, if there is one.
 	getCommonName() {
 
-		var letter = this.letter || this.desigNo;
+		let letter = this.letter || this.desigNo;
 		if ( this.constell ) {
 
-			var constellStars = this.starNames[ this.constell ];
+			let constellStars = this.starNames[ this.constell ];
 			return constellStars && constellStars[ letter ];
 
 		}
@@ -151,10 +163,10 @@ class Star {
 
 	getWellKnownName() {
 
-		var letter = this.letter || this.desigNo;
+		let letter = this.letter || this.desigNo;
 		if ( this.constell ) {
 
-			var constellStars = this.wellKnownStarNames[ this.constell ];
+			let constellStars = Star.wellKnownStarNames[ this.constell ];
 			return constellStars && constellStars[ letter ];
 
 		}
@@ -168,7 +180,7 @@ class Star {
 
 		if ( this.constell ) {
 
-			var name = constellations[ this.constell ][ idx ];
+			let name = constellations[ this.constell ][ idx ];
 			return name ? name : this.constell;
 
 		} else {
@@ -305,7 +317,7 @@ Star.prototype.starNames = {
 	},
 	Gem: {
 
-		alpha: 'Castor',
+		'alpha^1': 'Castor',
 		beta: 'Pollux',
 
 	},
@@ -418,7 +430,7 @@ Star.prototype.starNames = {
 
 };
 
-Star.prototype.wellKnownStarNames = {
+Star.wellKnownStarNames = {
 
 	And: {
 
