@@ -47,6 +47,7 @@ import DecoratedPlanet, {
 
 import { unit, distance } from './Star.js';
 import LabeledStar from './LabeledStar';
+import ShadowStar from './ShadowStar.js';
 
 import { constellations, allStars } from './constellations.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
@@ -388,6 +389,7 @@ function init() {
 		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
 
 		LabeledStar.initStars( zoom, colorLevel, baseBrightness, baseRadius, group );
+		ShadowStar.init( camera );
 
 	}
 
@@ -555,6 +557,7 @@ function init() {
 
 	function refreshStarLabels() {
 
+		constellationDisplay.orientDisplay();
 		// for ( let constell in constellations ) {
 
 		// 	if ( constellations.hasOwnProperty( constell ) ) {
@@ -1088,8 +1091,7 @@ function init() {
 
 		} else {
 
-			constellationDisplay.orientDisplay();
-			refresh;
+			refresh();
 
 		}
 

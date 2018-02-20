@@ -7,7 +7,7 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector3 } from 'three.js';
+import { MOUSE, Vector2, Vector3 } from 'three.js';
 import Utils from '../Utils.js';
 
 var CameraControl = function ( camera, renderer ) {
@@ -44,8 +44,8 @@ var CameraControl = function ( camera, renderer ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		_this.startX = event.pageX;
-		_this.startY = event.pageY;
+		_this.startX = event.clientX;
+		_this.startY = event.clientY;
 
 		var angles = _this.startCallback();
 		_this.startElevation = angles.elevation;
@@ -63,8 +63,8 @@ var CameraControl = function ( camera, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
-			_this.startX = event.touches[ 0 ].pageX;
-			_this.startY = event.touches[ 0 ].pageY;
+			_this.startX = event.touches[ 0 ].clientX;
+			_this.startY = event.touches[ 0 ].clientY;
 
 			var angles = _this.startCallback();
 			_this.startElevation = angles.elevation;
@@ -128,7 +128,7 @@ var CameraControl = function ( camera, renderer ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		reportChange( event.pageX, event.pageY );
+		reportChange( event.clientX, event.clientY );
 
 	}
 
@@ -142,7 +142,7 @@ var CameraControl = function ( camera, renderer ) {
 			event.preventDefault();
 			//event.stopPropagation();
 
-			reportChange( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
+			reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 			break;
 
 		default:
@@ -182,7 +182,7 @@ CameraControl.prototype.getAngleChange = function ( currX, currY ) {
 	// point far up directly over the camera, approximates the zenith
 	this.camera.helper.position.multiplyScalar( 10000 );
 	Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer, vtmp, v2tmp );
-	let factor = this.camera.rotation.x > 0 ? 1 : -1;
+	let factor = this.camera.rotation.x > 0 ? 1 : - 1;
 
 	let height = this.renderer.domElement.height;
 	let deltaAngle = {

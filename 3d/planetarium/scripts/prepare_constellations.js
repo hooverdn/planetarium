@@ -180,7 +180,7 @@ let constellations = {
     Hya: { abbr: 'Hya', nom: 'Hydra', gen: 'Hydrae',
            labelPos: [ { latitude: -3, longitude: 135 },
                        { latitude: -25, longitude: 163 } ],
-           neighbors: [ 'Leo', 'Lib', 'Mon', 'Sex', 'Vir' ],
+           neighbors: [ 'Leo', 'Lib', 'Mon', 'Pup', 'Sex', 'Vir' ],
            explan: 'Many-Headed<br>Swamp Serpent' },
     Hyi: { abbr: 'Hyi', nom: 'Hydrus', gen: 'Hydri',
            labelPos: [ { latitude: -77, longitude: 28 } ],

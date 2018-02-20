@@ -33,7 +33,7 @@ let baseOpacity = 0.9;
 let baseFontSize = 24;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
-function createLabelPlane( colorCode, label, fontSize, opacity, split ) {
+function createLabelPlane( colorIndex, label, fontSize, opacity, split ) {
 
 	if ( ! label ) return null;
 
@@ -43,9 +43,9 @@ function createLabelPlane( colorCode, label, fontSize, opacity, split ) {
 	opacity = opacity || baseOpacity;
 	//color.multiplyScalar( opacity );
 
-	let textureData = getTextureData( labels, fontSize, opacity, colorCode );
+	let textureData = getTextureData( labels, fontSize, opacity, colorIndex );
 	let texture = textureData.texture;
-	let material = textureData.materials[ colorCode ];
+	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
 	let width = textureData.width;
 	let height = textureData.height;
@@ -67,7 +67,7 @@ function createLabelPlane( colorCode, label, fontSize, opacity, split ) {
 
 let textureCache = {};
 
-function getTextureData( labels, fontSize, opacity, colorCode ) {
+function getTextureData( labels, fontSize, opacity, colorIndex ) {
 
 	let font = fontSize + 'px sans-serif';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
@@ -138,12 +138,12 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 
 	}
 
-	let material = textureData.materials[ colorCode ];
+	let material = textureData.materials[ colorIndex ];
 
 	if ( ! material ) {
 
 		let texture = textureData.texture;
-		let color = new Color( colors[ colorCode ] );
+		let color = new Color( colors[ colorIndex ] );
 
 		let material = new MeshBasicMaterial(
 
@@ -154,7 +154,7 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 
 		);
 
-		textureData.materials[ colorCode ] = material;
+		textureData.materials[ colorIndex ] = material;
 
 	}
 
@@ -163,7 +163,7 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 }
 
 
-function getTextureData( labels, fontSize, opacity, colorCode ) {
+function getTextureData( labels, fontSize, opacity, colorIndex ) {
 
 	let font = fontSize + 'px sans-serif';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
@@ -234,12 +234,12 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 
 	}
 
-	let material = textureData.materials[ colorCode ];
+	let material = textureData.materials[ colorIndex ];
 
 	if ( ! material ) {
 
 		let texture = textureData.texture;
-		let color = new Color( colors[ colorCode ] );
+		let color = new Color( colors[ colorIndex ] );
 
 		let material = new MeshBasicMaterial(
 
@@ -250,7 +250,7 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 
 		);
 
-		textureData.materials[ colorCode ] = material;
+		textureData.materials[ colorIndex ] = material;
 
 	}
 
@@ -260,12 +260,16 @@ function getTextureData( labels, fontSize, opacity, colorCode ) {
 
 class StarLabel {
 
-	constructor( colorCode, label, fontSize, opacity, split ) {
+	constructor( colorIndex, label, fontSize, opacity, split ) {
 
-		this.labelMesh = createLabelPlane( colorCode, label, fontSize, opacity, split );
+		this.labelMesh = createLabelPlane( colorIndex, label, fontSize, opacity, split );
 		this.label = label;
 		this.isCircle = label.length <= 2;
 		this.scaleFactor = 1.0;
+
+		this.normal = new Vector3();
+		this.vtr = new Vector3();
+		this.orthogVtr = new Vector3();
 
 	}
 
@@ -295,7 +299,7 @@ class StarLabel {
 
 	intersectsStar( star ) {
 
-		return this.intersectsDisk( star.mesh.position, star.radius );
+		return this.intersectsDisk( star.getPosition(), star.radius );
 
 	}
 
