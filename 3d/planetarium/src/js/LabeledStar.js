@@ -81,7 +81,6 @@ class LabeledStar extends DecoratedStar {
 
 			if ( starLabel.intersectsStar( otherStar ) ) {
 
-				starLabel.intersectsStar( otherStar );
 				return true;
 
 			}
@@ -89,7 +88,6 @@ class LabeledStar extends DecoratedStar {
 			let otherLabel = main ? otherStar.shortNameLabel : otherStar.letterLabel;
 			if ( otherStar.index < this.index && starLabel.intersects( otherLabel ) ) {
 
-				starLabel.intersects( otherLabel );
 				return true;
 
 			}
@@ -128,7 +126,6 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-
 		for ( let idx = 0; idx < starList.length && visible; idx ++ ) {
 
 			visible = visible && ! this.intersectsStarOrLabel( starList[ idx ], starLabel, main );
@@ -144,7 +141,9 @@ class LabeledStar extends DecoratedStar {
 
 		if ( this.main === undefined ) {
 
-			this.main = this.magnitude <= 3.9 || !! this.getWellKnownName();
+			this.main =
+				this.constell !== '' &&
+				( this.magnitude <= 3.9 || !! this.getWellKnownName() );
 
 		}
 
@@ -404,7 +403,7 @@ class LabeledStar extends DecoratedStar {
 		camera.getWorldPosition( v3tmp );
 
 		let starList = LabeledStar.shadows;
-		
+
 		if ( main ) {
 
 			for ( let idx = 0; idx < starList.length; idx ++ ) {
@@ -417,6 +416,7 @@ class LabeledStar extends DecoratedStar {
 				}
 
 			}
+
 		}
 
 		starList = main ? mainStars : allStars;

@@ -469,7 +469,7 @@ Star.wellKnownStarNames = {
 	},
 	CVn: {
 
-		alpha: 'Cor Caroli',
+		'alpha^2': 'Cor Caroli',
 
 	},
 	Car: {
@@ -500,7 +500,7 @@ Star.wellKnownStarNames = {
 	},
 	Gem: {
 
-		alpha: 'Castor',
+		'alpha^1': 'Castor',
 		beta: 'Pollux',
 
 	},

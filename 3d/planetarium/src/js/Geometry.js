@@ -111,7 +111,7 @@ class Geometry {
 			let o1 = Geometry.orientation( p1, p2, q1 );
 			let o2 = Geometry.orientation( p1, p2, q2 );
 			let o3 = Geometry.orientation( q1, q2, p1 );
-			let o4 = Geometry.orientation( q1, p2, q2 );
+			let o4 = Geometry.orientation( q1, q2, p2 );
 
 			return ( o1 !== o2 ) && ( o3 !== o4 );
 

@@ -32,7 +32,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 0,
+		'color': 3,
 		'stars': [
 			56,
 			58,
@@ -88,7 +88,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			691,
 			901,
@@ -129,7 +129,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			417,
 			444,
@@ -170,7 +170,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			156,
 			164,
@@ -238,7 +238,7 @@ let constellations =
 			'Sgr',
 			'Vul'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			11,
 			117,
@@ -333,7 +333,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			49,
 			104,
@@ -374,7 +374,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			5,
 			41,
@@ -430,7 +430,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			2,
 			81,
@@ -489,7 +489,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			834,
 			1163,
@@ -525,7 +525,7 @@ let constellations =
 			'UMi',
 			'UMa'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			528,
 			668,
@@ -566,7 +566,7 @@ let constellations =
 			'Leo',
 			'Lyn'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			296,
 			482,
@@ -605,7 +605,7 @@ let constellations =
 			'Com',
 			'UMa'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			154,
 			658,
@@ -645,7 +645,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			0,
 			22,
@@ -696,7 +696,7 @@ let constellations =
 			'Hya',
 			'Mon'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			7,
 			153,
@@ -731,7 +731,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			143,
 			184,
@@ -779,7 +779,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			1,
 			28,
@@ -836,7 +836,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			63,
 			72,
@@ -891,7 +891,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			3,
 			10,
@@ -952,7 +952,7 @@ let constellations =
 			'UMi'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 5,
+		'color': 0,
 		'stars': [
 			89,
 			212,
@@ -1105,7 +1105,7 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			207,
 			555,
@@ -1140,7 +1140,7 @@ let constellations =
 			'Pic',
 			'Pup'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			106,
 			197,
@@ -1178,7 +1178,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			648,
 			751,
@@ -1248,7 +1248,7 @@ let constellations =
 			'Her',
 			'Ser'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			67,
 			344,
@@ -1287,7 +1287,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			100,
 			105,
@@ -1320,10 +1320,11 @@ let constellations =
 		'explan': 'Cup',
 		'neighbors': [
 			'Hya',
+			'Leo',
 			'Sex',
 			'Vir'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			309,
 			549,
@@ -1360,7 +1361,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			12,
 			18,
@@ -1403,7 +1404,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			19,
 			70,
@@ -1548,13 +1549,33 @@ let constellations =
 			}
 		],
 		'explan': 'Dragon',
+		'main': [
+			'alpha',
+			'beta',
+			'gamma',
+			'delta',
+			'epsilon',
+			'zeta',
+			'xi',
+			'theta',
+			'eta',
+			'iota',
+			'kappa',
+			'lambda',
+			'omicron',
+			'phi',
+			'chi',
+			'tau',
+			'nu^1',
+			'omega'
+		],
 		'neighbors': [
 			'Her',
 			'Lyr',
 			'UMa',
 			'UMi'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			71,
 			118,
@@ -1614,7 +1635,7 @@ let constellations =
 		'neighbors': [
 			'Peg'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			470,
 			867,
@@ -1655,7 +1676,7 @@ let constellations =
 			'Tau'
 		],
 		'explan': 'Mythical River',
-		'color': 2,
+		'color': 1,
 		'stars': [
 			8,
 			126,
@@ -1756,7 +1777,7 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			16,
 			23,
@@ -1816,7 +1837,7 @@ let constellations =
 			'Tuc',
 			'Scl'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			30,
 			55,
@@ -1858,7 +1879,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			127,
 			128,
@@ -1923,7 +1944,7 @@ let constellations =
 			'Phe',
 			'Ret'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			431,
 			1207,
@@ -1961,11 +1982,12 @@ let constellations =
 			'Leo',
 			'Lib',
 			'Mon',
+			'Pup',
 			'Sex',
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 4,
+		'color': 1,
 		'stars': [
 			48,
 			169,
@@ -2067,7 +2089,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			193,
 			346,
@@ -2102,7 +2124,7 @@ let constellations =
 		'neighbors': [
 			'Peg'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			381,
 			602,
@@ -2141,7 +2163,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			21,
 			50,
@@ -2202,7 +2224,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			402,
 			624,
@@ -2240,7 +2262,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			99,
 			133,
@@ -2283,7 +2305,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			102,
 			124,
@@ -2329,7 +2351,7 @@ let constellations =
 			'Nor',
 			'Sco'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			78,
 			110,
@@ -2379,7 +2401,7 @@ let constellations =
 		'neighbors': [
 			'UMa'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			199,
 			414,
@@ -2416,7 +2438,7 @@ let constellations =
 		'neighbors': [
 			'Vul'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			4,
 			223,
@@ -2456,7 +2478,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			1191,
 			1246,
@@ -2487,7 +2509,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			973,
 			996,
@@ -2521,7 +2543,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			484,
 			510,
@@ -2564,7 +2586,7 @@ let constellations =
 			'TrA',
 			'Vel'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			113,
 			182,
@@ -2599,7 +2621,7 @@ let constellations =
 		'neighbors': [
 			'Sco'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			515,
 			857,
@@ -2631,7 +2653,7 @@ let constellations =
 			'Pav',
 			'Tuc'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			373,
 			594,
@@ -2673,7 +2695,7 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			59,
 			86,
@@ -2729,7 +2751,7 @@ let constellations =
 		'neighbors': [
 			'Tau'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			6,
 			9,
@@ -2794,7 +2816,7 @@ let constellations =
 			'TrA',
 			'Tuc'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			45,
 			265,
@@ -2835,7 +2857,7 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			82,
 			87,
@@ -2949,7 +2971,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			84,
 			236,
@@ -2993,7 +3015,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			218,
 			436,
@@ -3025,7 +3047,7 @@ let constellations =
 		],
 		'explan': 'Fishes',
 		'neighbors': [],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			333,
 			359,
@@ -3080,7 +3102,7 @@ let constellations =
 		'neighbors': [
 			'Scl'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			17,
 			614,
@@ -3119,7 +3141,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			66,
 			115,
@@ -3167,7 +3189,7 @@ let constellations =
 		'neighbors': [
 			'Vel'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			351,
 			497,
@@ -3197,7 +3219,7 @@ let constellations =
 		],
 		'explan': 'Crosshairs',
 		'neighbors': [],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			241,
 			422,
@@ -3372,7 +3394,7 @@ let constellations =
 			}
 		],
 		'neighbors': [],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			712,
 			779,
@@ -3410,7 +3432,7 @@ let constellations =
 		'neighbors': [
 			'Ser'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			433,
 			637,
@@ -3448,7 +3470,7 @@ let constellations =
 				'longitude': 270
 			}
 		],
-		'explan': 'Serpent\'s Head',
+		'explan': 'Serpent',
 		'neighbors': [
 			'Vir',
 			'Vul'
@@ -3497,7 +3519,7 @@ let constellations =
 		'neighbors': [
 			'Vir'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			877,
 			1250,
@@ -3526,7 +3548,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 1,
+		'color': 3,
 		'stars': [
 			13,
 			27,
@@ -3593,7 +3615,7 @@ let constellations =
 			}
 		],
 		'neighbors': [],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			283,
 			569,
@@ -3625,7 +3647,7 @@ let constellations =
 			}
 		],
 		'neighbors': [],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			173,
 			263,
@@ -3656,7 +3678,7 @@ let constellations =
 		],
 		'explan': 'Southern Triangle',
 		'neighbors': [],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			42,
 			139,
@@ -3687,7 +3709,7 @@ let constellations =
 			}
 		],
 		'neighbors': [],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			149,
 			508,
@@ -3723,7 +3745,7 @@ let constellations =
 		'neighbors': [
 			'UMi'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			33,
 			36,
@@ -3788,7 +3810,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			46,
 			54,
@@ -3825,7 +3847,7 @@ let constellations =
 		],
 		'explan': 'Sails',
 		'neighbors': [],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			32,
 			44,
@@ -3858,7 +3880,7 @@ let constellations =
 			}
 		],
 		'neighbors': [],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			14,
 			121,
@@ -3915,7 +3937,7 @@ let constellations =
 		],
 		'explan': 'Flying Fish',
 		'neighbors': [],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			394,
 			398,
@@ -3948,7 +3970,7 @@ let constellations =
 		],
 		'explan': 'Fox Cub',
 		'neighbors': [],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			833,
 			965,
@@ -4162,7 +4184,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'CMa',
 		'desigNo': '9',
-		'bsNo': '2491'
+		'bsNo': '2491',
+		'serialNo': 0,
+		'main': true
 	},
 	{
 		'longitude': 96.085,
@@ -4172,7 +4196,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '2326'
+		'bsNo': '2326',
+		'serialNo': 1,
+		'main': true
 	},
 	{
 		'longitude': 214.115,
@@ -4182,7 +4208,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Boo',
 		'desigNo': '16',
-		'bsNo': '5340'
+		'bsNo': '5340',
+		'serialNo': 2,
+		'main': true
 	},
 	{
 		'longitude': 220.20125,
@@ -4192,7 +4220,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5459'
+		'bsNo': '5459',
+		'serialNo': 3,
+		'main': true
 	},
 	{
 		'longitude': 279.3829166666667,
@@ -4202,7 +4232,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Lyr',
 		'desigNo': '3',
-		'bsNo': '7001'
+		'bsNo': '7001',
+		'serialNo': 4,
+		'main': true
 	},
 	{
 		'longitude': 79.49625,
@@ -4212,7 +4244,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Aur',
 		'desigNo': '13',
-		'bsNo': '1708'
+		'bsNo': '1708',
+		'serialNo': 5,
+		'main': true
 	},
 	{
 		'longitude': 78.845,
@@ -4222,7 +4256,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ori',
 		'desigNo': '19',
-		'bsNo': '1713'
+		'bsNo': '1713',
+		'serialNo': 6,
+		'main': true
 	},
 	{
 		'longitude': 115.05458333333333,
@@ -4232,7 +4268,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'CMi',
 		'desigNo': '10',
-		'bsNo': '2943'
+		'bsNo': '2943',
+		'serialNo': 7,
+		'main': true
 	},
 	{
 		'longitude': 24.590833333333332,
@@ -4242,7 +4280,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '472'
+		'bsNo': '472',
+		'serialNo': 8,
+		'main': true
 	},
 	{
 		'longitude': 89.03,
@@ -4252,7 +4292,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ori',
 		'desigNo': '58',
-		'bsNo': '2061'
+		'bsNo': '2061',
+		'serialNo': 9,
+		'main': true
 	},
 	{
 		'longitude': 211.26833333333335,
@@ -4262,7 +4304,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5267'
+		'bsNo': '5267',
+		'serialNo': 10,
+		'main': true
 	},
 	{
 		'longitude': 297.9091666666667,
@@ -4272,7 +4316,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Aql',
 		'desigNo': '53',
-		'bsNo': '7557'
+		'bsNo': '7557',
+		'serialNo': 11,
+		'main': true
 	},
 	{
 		'longitude': 186.89625,
@@ -4282,7 +4328,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4730'
+		'bsNo': '4730',
+		'serialNo': 12,
+		'main': true
 	},
 	{
 		'longitude': 69.23166666666667,
@@ -4292,7 +4340,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Tau',
 		'desigNo': '87',
-		'bsNo': '1457'
+		'bsNo': '1457',
+		'serialNo': 13,
+		'main': true
 	},
 	{
 		'longitude': 201.52916666666667,
@@ -4302,7 +4352,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Vir',
 		'desigNo': '67',
-		'bsNo': '5056'
+		'bsNo': '5056',
+		'serialNo': 14,
+		'main': true
 	},
 	{
 		'longitude': 247.62083333333334,
@@ -4312,7 +4364,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Sco',
 		'desigNo': '21',
-		'bsNo': '6134'
+		'bsNo': '6134',
+		'serialNo': 15,
+		'main': true
 	},
 	{
 		'longitude': 116.59625,
@@ -4322,7 +4376,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Gem',
 		'desigNo': '78',
-		'bsNo': '2990'
+		'bsNo': '2990',
+		'serialNo': 16,
+		'main': true
 	},
 	{
 		'longitude': 344.6533333333333,
@@ -4332,7 +4388,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'PsA',
 		'desigNo': '24',
-		'bsNo': '8728'
+		'bsNo': '8728',
+		'serialNo': 17,
+		'main': true
 	},
 	{
 		'longitude': 192.18875,
@@ -4342,7 +4400,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4853'
+		'bsNo': '4853',
+		'serialNo': 18,
+		'main': true
 	},
 	{
 		'longitude': 310.50708333333336,
@@ -4352,7 +4412,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cyg',
 		'desigNo': '50',
-		'bsNo': '7924'
+		'bsNo': '7924',
+		'serialNo': 19,
+		'main': true
 	},
 	{
 		'longitude': 220.19958333333332,
@@ -4362,7 +4424,9 @@ let allStars =
 		'letter': 'alpha^2',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5460'
+		'bsNo': '5460',
+		'serialNo': 20,
+		'main': true
 	},
 	{
 		'longitude': 152.32541666666665,
@@ -4372,7 +4436,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Leo',
 		'desigNo': '32',
-		'bsNo': '3982'
+		'bsNo': '3982',
+		'serialNo': 21,
+		'main': true
 	},
 	{
 		'longitude': 104.82833333333333,
@@ -4382,7 +4448,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'CMa',
 		'desigNo': '21',
-		'bsNo': '2618'
+		'bsNo': '2618',
+		'serialNo': 22,
+		'main': true
 	},
 	{
 		'longitude': 113.9275,
@@ -4392,7 +4460,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Gem',
 		'desigNo': '66',
-		'bsNo': '2891'
+		'bsNo': '2891',
+		'serialNo': 23,
+		'main': true
 	},
 	{
 		'longitude': 188.03666666666666,
@@ -4402,7 +4472,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4763'
+		'bsNo': '4763',
+		'serialNo': 24,
+		'main': true
 	},
 	{
 		'longitude': 263.69958333333335,
@@ -4412,7 +4484,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Sco',
 		'desigNo': '35',
-		'bsNo': '6527'
+		'bsNo': '6527',
+		'serialNo': 25,
+		'main': true
 	},
 	{
 		'longitude': 81.5175,
@@ -4422,7 +4496,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Ori',
 		'desigNo': '24',
-		'bsNo': '1790'
+		'bsNo': '1790',
+		'serialNo': 26,
+		'main': true
 	},
 	{
 		'longitude': 81.85,
@@ -4432,7 +4508,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Tau',
 		'desigNo': '112',
-		'bsNo': '1791'
+		'bsNo': '1791',
+		'serialNo': 27,
+		'main': true
 	},
 	{
 		'longitude': 138.34625,
@@ -4442,7 +4520,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3685'
+		'bsNo': '3685',
+		'serialNo': 28,
+		'main': true
 	},
 	{
 		'longitude': 84.27541666666667,
@@ -4452,7 +4532,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Ori',
 		'desigNo': '46',
-		'bsNo': '1903'
+		'bsNo': '1903',
+		'serialNo': 29,
+		'main': true
 	},
 	{
 		'longitude': 332.33208333333334,
@@ -4462,7 +4544,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8425'
+		'bsNo': '8425',
+		'serialNo': 30,
+		'main': true
 	},
 	{
 		'longitude': 85.41083333333333,
@@ -4472,7 +4556,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Ori',
 		'desigNo': '50',
-		'bsNo': '1948'
+		'bsNo': '1948',
+		'serialNo': 31,
+		'main': true
 	},
 	{
 		'longitude': 122.51791666666666,
@@ -4482,7 +4568,9 @@ let allStars =
 		'letter': 'gamma^2',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3207'
+		'bsNo': '3207',
+		'serialNo': 32,
+		'main': true
 	},
 	{
 		'longitude': 193.69875,
@@ -4492,7 +4580,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'UMa',
 		'desigNo': '77',
-		'bsNo': '4905'
+		'bsNo': '4905',
+		'serialNo': 33,
+		'main': true
 	},
 	{
 		'longitude': 276.3333333333333,
@@ -4502,7 +4592,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Sgr',
 		'desigNo': '20',
-		'bsNo': '6879'
+		'bsNo': '6879',
+		'serialNo': 34,
+		'main': true
 	},
 	{
 		'longitude': 51.39541666666667,
@@ -4512,7 +4604,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Per',
 		'desigNo': '33',
-		'bsNo': '1017'
+		'bsNo': '1017',
+		'serialNo': 35,
+		'main': true
 	},
 	{
 		'longitude': 166.19833333333332,
@@ -4522,7 +4616,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'UMa',
 		'desigNo': '50',
-		'bsNo': '4301'
+		'bsNo': '4301',
+		'serialNo': 36,
+		'main': true
 	},
 	{
 		'longitude': 107.27583333333334,
@@ -4532,7 +4628,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'CMa',
 		'desigNo': '25',
-		'bsNo': '2693'
+		'bsNo': '2693',
+		'serialNo': 37,
+		'main': true
 	},
 	{
 		'longitude': 207.05708333333334,
@@ -4542,7 +4640,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'UMa',
 		'desigNo': '85',
-		'bsNo': '5191'
+		'bsNo': '5191',
+		'serialNo': 38,
+		'main': true
 	},
 	{
 		'longitude': 264.64458333333334,
@@ -4552,7 +4652,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6553'
+		'bsNo': '6553',
+		'serialNo': 39,
+		'main': true
 	},
 	{
 		'longitude': 125.71791666666667,
@@ -4562,7 +4664,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3307'
+		'bsNo': '3307',
+		'serialNo': 40,
+		'main': true
 	},
 	{
 		'longitude': 90.20333333333333,
@@ -4572,7 +4676,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Aur',
 		'desigNo': '34',
-		'bsNo': '2088'
+		'bsNo': '2088',
+		'serialNo': 41,
+		'main': true
 	},
 	{
 		'longitude': 252.63333333333333,
@@ -4582,7 +4688,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '6217'
+		'bsNo': '6217',
+		'serialNo': 42,
+		'main': true
 	},
 	{
 		'longitude': 99.68041666666667,
@@ -4592,7 +4700,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Gem',
 		'desigNo': '24',
-		'bsNo': '2421'
+		'bsNo': '2421',
+		'serialNo': 43,
+		'main': true
 	},
 	{
 		'longitude': 131.29666666666665,
@@ -4602,7 +4712,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3485'
+		'bsNo': '3485',
+		'serialNo': 44,
+		'main': true
 	},
 	{
 		'longitude': 306.7554166666667,
@@ -4612,7 +4724,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7790'
+		'bsNo': '7790',
+		'serialNo': 45,
+		'main': true
 	},
 	{
 		'longitude': 43.403333333333336,
@@ -4623,7 +4737,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '1',
 		'bsNo': '424',
-		'main': true
+		'main': true,
+		'serialNo': 46
 	},
 	{
 		'longitude': 95.86791666666667,
@@ -4633,7 +4748,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'CMa',
 		'desigNo': '2',
-		'bsNo': '2294'
+		'bsNo': '2294',
+		'serialNo': 47,
+		'main': true
 	},
 	{
 		'longitude': 142.11166666666668,
@@ -4643,7 +4760,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Hya',
 		'desigNo': '30',
-		'bsNo': '3748'
+		'bsNo': '3748',
+		'serialNo': 48,
+		'main': true
 	},
 	{
 		'longitude': 32.04083333333333,
@@ -4653,7 +4772,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ari',
 		'desigNo': '13',
-		'bsNo': '617'
+		'bsNo': '617',
+		'serialNo': 49,
+		'main': true
 	},
 	{
 		'longitude': 155.23375,
@@ -4663,7 +4784,9 @@ let allStars =
 		'letter': 'gamma^1',
 		'constell': 'Leo',
 		'desigNo': '41',
-		'bsNo': '4057'
+		'bsNo': '4057',
+		'serialNo': 50,
+		'main': true
 	},
 	{
 		'longitude': 11.116666666666667,
@@ -4673,7 +4796,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cet',
 		'desigNo': '16',
-		'bsNo': '188'
+		'bsNo': '188',
+		'serialNo': 51,
+		'main': true
 	},
 	{
 		'longitude': 284.0875,
@@ -4683,7 +4808,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Sgr',
 		'desigNo': '34',
-		'bsNo': '7121'
+		'bsNo': '7121',
+		'serialNo': 52,
+		'main': true
 	},
 	{
 		'longitude': 211.92958333333334,
@@ -4693,7 +4820,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cen',
 		'desigNo': '5',
-		'bsNo': '5288'
+		'bsNo': '5288',
+		'serialNo': 53,
+		'main': true
 	},
 	{
 		'longitude': 222.66791666666666,
@@ -4704,7 +4833,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '7',
 		'bsNo': '5563',
-		'main': true
+		'main': true,
+		'serialNo': 54
 	},
 	{
 		'longitude': 340.92625,
@@ -4714,7 +4844,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8636'
+		'bsNo': '8636',
+		'serialNo': 55,
+		'main': true
 	},
 	{
 		'longitude': 17.679583333333333,
@@ -4724,7 +4856,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'And',
 		'desigNo': '43',
-		'bsNo': '337'
+		'bsNo': '337',
+		'serialNo': 56,
+		'main': true
 	},
 	{
 		'longitude': 87.14666666666666,
@@ -4734,7 +4868,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Ori',
 		'desigNo': '53',
-		'bsNo': '2004'
+		'bsNo': '2004',
+		'serialNo': 57,
+		'main': true
 	},
 	{
 		'longitude': 2.3241666666666667,
@@ -4744,7 +4880,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'And',
 		'desigNo': '21',
-		'bsNo': '15'
+		'bsNo': '15',
+		'serialNo': 58,
+		'main': true
 	},
 	{
 		'longitude': 263.93666666666667,
@@ -4754,7 +4892,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Oph',
 		'desigNo': '55',
-		'bsNo': '6556'
+		'bsNo': '6556',
+		'serialNo': 59,
+		'main': true
 	},
 	{
 		'longitude': 47.32875,
@@ -4764,7 +4904,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Per',
 		'desigNo': '26',
-		'bsNo': '936'
+		'bsNo': '936',
+		'serialNo': 60,
+		'main': true
 	},
 	{
 		'longitude': 31.245416666666667,
@@ -4774,7 +4916,9 @@ let allStars =
 		'letter': 'gamma^1',
 		'constell': 'And',
 		'desigNo': '57',
-		'bsNo': '603'
+		'bsNo': '603',
+		'serialNo': 61,
+		'main': true
 	},
 	{
 		'longitude': 177.48791666666668,
@@ -4784,7 +4928,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Leo',
 		'desigNo': '94',
-		'bsNo': '4534'
+		'bsNo': '4534',
+		'serialNo': 62,
+		'main': true
 	},
 	{
 		'longitude': 14.444583333333334,
@@ -4795,7 +4941,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '27',
 		'bsNo': '264',
-		'main': true
+		'main': true,
+		'serialNo': 63
 	},
 	{
 		'longitude': 190.6225,
@@ -4805,7 +4952,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4819'
+		'bsNo': '4819',
+		'serialNo': 64,
+		'main': true
 	},
 	{
 		'longitude': 139.38958333333332,
@@ -4815,7 +4964,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3699'
+		'bsNo': '3699',
+		'serialNo': 65,
+		'main': true
 	},
 	{
 		'longitude': 121.05,
@@ -4825,7 +4976,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '3165'
+		'bsNo': '3165',
+		'serialNo': 66,
+		'main': true
 	},
 	{
 		'longitude': 233.8575,
@@ -4835,7 +4988,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'CrB',
 		'desigNo': '5',
-		'bsNo': '5793'
+		'bsNo': '5793',
+		'serialNo': 67,
+		'main': true
 	},
 	{
 		'longitude': 201.15708333333333,
@@ -4845,7 +5000,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'UMa',
 		'desigNo': '79',
-		'bsNo': '5054'
+		'bsNo': '5054',
+		'serialNo': 68,
+		'main': true
 	},
 	{
 		'longitude': 137.16,
@@ -4855,7 +5012,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3634'
+		'bsNo': '3634',
+		'serialNo': 69,
+		'main': true
 	},
 	{
 		'longitude': 305.71416666666664,
@@ -4865,7 +5024,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cyg',
 		'desigNo': '37',
-		'bsNo': '7796'
+		'bsNo': '7796',
+		'serialNo': 70,
+		'main': true
 	},
 	{
 		'longitude': 269.25333333333333,
@@ -4875,7 +5036,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Dra',
 		'desigNo': '33',
-		'bsNo': '6705'
+		'bsNo': '6705',
+		'main': true,
+		'serialNo': 71
 	},
 	{
 		'longitude': 10.377916666666666,
@@ -4886,7 +5049,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '18',
 		'bsNo': '168',
-		'main': true
+		'main': true,
+		'serialNo': 72
 	},
 	{
 		'longitude': 83.22541666666666,
@@ -4896,7 +5060,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ori',
 		'desigNo': '34',
-		'bsNo': '1852'
+		'bsNo': '1852',
+		'serialNo': 73,
+		'main': true
 	},
 	{
 		'longitude': 2.5304166666666665,
@@ -4907,7 +5073,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '11',
 		'bsNo': '21',
-		'main': true
+		'main': true,
+		'serialNo': 74
 	},
 	{
 		'longitude': 205.25208333333333,
@@ -4917,7 +5084,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5132'
+		'bsNo': '5132',
+		'serialNo': 75,
+		'main': true
 	},
 	{
 		'longitude': 252.825,
@@ -4927,7 +5096,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Sco',
 		'desigNo': '26',
-		'bsNo': '6241'
+		'bsNo': '6241',
+		'serialNo': 76,
+		'main': true
 	},
 	{
 		'longitude': 240.34291666666667,
@@ -4937,7 +5108,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Sco',
 		'desigNo': '7',
-		'bsNo': '5953'
+		'bsNo': '5953',
+		'serialNo': 77,
+		'main': true
 	},
 	{
 		'longitude': 220.77541666666667,
@@ -4947,7 +5120,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5469'
+		'bsNo': '5469',
+		'serialNo': 78,
+		'main': true
 	},
 	{
 		'longitude': 219.15625,
@@ -4957,7 +5132,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5440'
+		'bsNo': '5440',
+		'serialNo': 79,
+		'main': true
 	},
 	{
 		'longitude': 165.72166666666666,
@@ -4967,7 +5144,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'UMa',
 		'desigNo': '48',
-		'bsNo': '4295'
+		'bsNo': '4295',
+		'serialNo': 80,
+		'main': true
 	},
 	{
 		'longitude': 221.43791666666667,
@@ -4977,7 +5156,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Boo',
 		'desigNo': '36',
-		'bsNo': '5506'
+		'bsNo': '5506',
+		'serialNo': 81,
+		'main': true
 	},
 	{
 		'longitude': 326.26125,
@@ -4987,7 +5168,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Peg',
 		'desigNo': '8',
-		'bsNo': '8308'
+		'bsNo': '8308',
+		'serialNo': 82,
+		'main': true
 	},
 	{
 		'longitude': 265.925,
@@ -4997,7 +5180,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6580'
+		'bsNo': '6580',
+		'serialNo': 83,
+		'main': true
 	},
 	{
 		'longitude': 6.786666666666667,
@@ -5007,7 +5192,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '99'
+		'bsNo': '99',
+		'serialNo': 84,
+		'main': true
 	},
 	{
 		'longitude': 178.68625,
@@ -5017,7 +5204,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'UMa',
 		'desigNo': '64',
-		'bsNo': '4554'
+		'bsNo': '4554',
+		'serialNo': 85,
+		'main': true
 	},
 	{
 		'longitude': 257.84583333333336,
@@ -5027,7 +5216,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Oph',
 		'desigNo': '35',
-		'bsNo': '6378'
+		'bsNo': '6378',
+		'serialNo': 86,
+		'main': true
 	},
 	{
 		'longitude': 346.15625,
@@ -5037,7 +5228,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Peg',
 		'desigNo': '53',
-		'bsNo': '8775'
+		'bsNo': '8775',
+		'serialNo': 87,
+		'main': true
 	},
 	{
 		'longitude': 111.19708333333334,
@@ -5047,7 +5240,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'CMa',
 		'desigNo': '31',
-		'bsNo': '2827'
+		'bsNo': '2827',
+		'serialNo': 88,
+		'main': true
 	},
 	{
 		'longitude': 319.74916666666667,
@@ -5057,7 +5252,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cep',
 		'desigNo': '5',
-		'bsNo': '8162'
+		'bsNo': '8162',
+		'serialNo': 89,
+		'main': true
 	},
 	{
 		'longitude': 140.66416666666666,
@@ -5067,7 +5264,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3734'
+		'bsNo': '3734',
+		'serialNo': 90,
+		'main': true
 	},
 	{
 		'longitude': 311.73,
@@ -5077,7 +5276,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Cyg',
 		'desigNo': '53',
-		'bsNo': '7949'
+		'bsNo': '7949',
+		'serialNo': 91,
+		'main': true
 	},
 	{
 		'longitude': 346.40833333333336,
@@ -5087,7 +5288,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Peg',
 		'desigNo': '54',
-		'bsNo': '8781'
+		'bsNo': '8781',
+		'serialNo': 92,
+		'main': true
 	},
 	{
 		'longitude': 45.799166666666665,
@@ -5097,7 +5300,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cet',
 		'desigNo': '92',
-		'bsNo': '911'
+		'bsNo': '911',
+		'serialNo': 93,
+		'main': true
 	},
 	{
 		'longitude': 249.53125,
@@ -5107,7 +5312,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Oph',
 		'desigNo': '13',
-		'bsNo': '6175'
+		'bsNo': '6175',
+		'serialNo': 94,
+		'main': true
 	},
 	{
 		'longitude': 209.16,
@@ -5117,7 +5324,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5231'
+		'bsNo': '5231',
+		'serialNo': 95,
+		'main': true
 	},
 	{
 		'longitude': 168.75916666666666,
@@ -5127,7 +5336,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Leo',
 		'desigNo': '68',
-		'bsNo': '4357'
+		'bsNo': '4357',
+		'serialNo': 96,
+		'main': true
 	},
 	{
 		'longitude': 241.61416666666668,
@@ -5137,7 +5348,9 @@ let allStars =
 		'letter': 'beta^1',
 		'constell': 'Sco',
 		'desigNo': '8',
-		'bsNo': '5984'
+		'bsNo': '5984',
+		'serialNo': 97,
+		'main': true
 	},
 	{
 		'longitude': 182.31791666666666,
@@ -5147,7 +5360,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4621'
+		'bsNo': '4621',
+		'serialNo': 98,
+		'main': true
 	},
 	{
 		'longitude': 83.37583333333333,
@@ -5157,7 +5372,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Lep',
 		'desigNo': '11',
-		'bsNo': '1865'
+		'bsNo': '1865',
+		'serialNo': 99,
+		'main': true
 	},
 	{
 		'longitude': 184.17708333333334,
@@ -5167,7 +5384,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Crv',
 		'desigNo': '4',
-		'bsNo': '4662'
+		'bsNo': '4662',
+		'serialNo': 100,
+		'main': true
 	},
 	{
 		'longitude': 285.93083333333334,
@@ -5177,7 +5396,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Sgr',
 		'desigNo': '38',
-		'bsNo': '7194'
+		'bsNo': '7194',
+		'serialNo': 101,
+		'main': true
 	},
 	{
 		'longitude': 229.48791666666668,
@@ -5187,7 +5408,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Lib',
 		'desigNo': '27',
-		'bsNo': '5685'
+		'bsNo': '5685',
+		'serialNo': 102,
+		'main': true
 	},
 	{
 		'longitude': 236.28291666666667,
@@ -5197,7 +5420,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ser',
 		'desigNo': '24',
-		'bsNo': '5854'
+		'bsNo': '5854',
+		'serialNo': 103,
+		'main': true
 	},
 	{
 		'longitude': 28.9025,
@@ -5207,7 +5432,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ari',
 		'desigNo': '6',
-		'bsNo': '553'
+		'bsNo': '553',
+		'serialNo': 104,
+		'main': true
 	},
 	{
 		'longitude': 188.8275,
@@ -5217,7 +5444,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Crv',
 		'desigNo': '9',
-		'bsNo': '4786'
+		'bsNo': '4786',
+		'serialNo': 105,
+		'main': true
 	},
 	{
 		'longitude': 85.07083333333334,
@@ -5227,7 +5456,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '1956'
+		'bsNo': '1956',
+		'serialNo': 106,
+		'main': true
 	},
 	{
 		'longitude': 90.22875,
@@ -5237,7 +5468,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Aur',
 		'desigNo': '37',
-		'bsNo': '2095'
+		'bsNo': '2095',
+		'serialNo': 107,
+		'main': true
 	},
 	{
 		'longitude': 21.74375,
@@ -5248,7 +5481,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '37',
 		'bsNo': '403',
-		'main': true
+		'main': true,
+		'serialNo': 108
 	},
 	{
 		'longitude': 208.87958333333333,
@@ -5258,7 +5492,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Boo',
 		'desigNo': '8',
-		'bsNo': '5235'
+		'bsNo': '5235',
+		'serialNo': 109,
+		'main': true
 	},
 	{
 		'longitude': 224.92125,
@@ -5268,7 +5504,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5571'
+		'bsNo': '5571',
+		'serialNo': 110,
+		'main': true
 	},
 	{
 		'longitude': 161.88166666666666,
@@ -5278,7 +5516,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '4216'
+		'bsNo': '4216',
+		'serialNo': 111,
+		'main': true
 	},
 	{
 		'longitude': 74.53416666666666,
@@ -5288,7 +5528,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Aur',
 		'desigNo': '3',
-		'bsNo': '1577'
+		'bsNo': '1577',
+		'serialNo': 112,
+		'main': true
 	},
 	{
 		'longitude': 189.56166666666667,
@@ -5298,7 +5540,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4798'
+		'bsNo': '4798',
+		'serialNo': 113,
+		'main': true
 	},
 	{
 		'longitude': 262.98875,
@@ -5308,7 +5552,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Sco',
 		'desigNo': '34',
-		'bsNo': '6508'
+		'bsNo': '6508',
+		'serialNo': 114,
+		'main': true
 	},
 	{
 		'longitude': 109.44041666666666,
@@ -5318,7 +5564,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2773'
+		'bsNo': '2773',
+		'serialNo': 115,
+		'main': true
 	},
 	{
 		'longitude': 275.5283333333333,
@@ -5328,7 +5576,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Sgr',
 		'desigNo': '19',
-		'bsNo': '6859'
+		'bsNo': '6859',
+		'serialNo': 116,
+		'main': true
 	},
 	{
 		'longitude': 296.7729166666667,
@@ -5338,7 +5588,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Aql',
 		'desigNo': '50',
-		'bsNo': '7525'
+		'bsNo': '7525',
+		'serialNo': 117,
+		'main': true
 	},
 	{
 		'longitude': 246.05791666666667,
@@ -5348,7 +5600,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Dra',
 		'desigNo': '14',
-		'bsNo': '6132'
+		'bsNo': '6132',
+		'main': true,
+		'serialNo': 118
 	},
 	{
 		'longitude': 243.81625,
@@ -5358,7 +5612,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Oph',
 		'desigNo': '1',
-		'bsNo': '6056'
+		'bsNo': '6056',
+		'serialNo': 119,
+		'main': true
 	},
 	{
 		'longitude': 160.89625,
@@ -5368,7 +5624,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '4199'
+		'bsNo': '4199',
+		'serialNo': 120,
+		'main': true
 	},
 	{
 		'longitude': 190.63708333333332,
@@ -5378,7 +5636,9 @@ let allStars =
 		'letter': 'gamma^1',
 		'constell': 'Vir',
 		'desigNo': '29',
-		'bsNo': '4825'
+		'bsNo': '4825',
+		'serialNo': 121,
+		'main': true
 	},
 	{
 		'longitude': 200.39666666666668,
@@ -5388,7 +5648,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5028'
+		'bsNo': '5028',
+		'serialNo': 122,
+		'main': true
 	},
 	{
 		'longitude': 84.0725,
@@ -5398,7 +5660,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Ori',
 		'desigNo': '44',
-		'bsNo': '1899'
+		'bsNo': '1899',
+		'serialNo': 123,
+		'main': true
 	},
 	{
 		'longitude': 222.9625,
@@ -5408,7 +5672,9 @@ let allStars =
 		'letter': 'alpha^2',
 		'constell': 'Lib',
 		'desigNo': '9',
-		'bsNo': '5531'
+		'bsNo': '5531',
+		'serialNo': 124,
+		'main': true
 	},
 	{
 		'longitude': 266.08458333333334,
@@ -5418,7 +5684,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Oph',
 		'desigNo': '60',
-		'bsNo': '6603'
+		'bsNo': '6603',
+		'serialNo': 125,
+		'main': true
 	},
 	{
 		'longitude': 77.17791666666666,
@@ -5428,7 +5696,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Eri',
 		'desigNo': '67',
-		'bsNo': '1666'
+		'bsNo': '1666',
+		'serialNo': 126,
+		'main': true
 	},
 	{
 		'longitude': 247.74333333333334,
@@ -5438,7 +5708,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Her',
 		'desigNo': '27',
-		'bsNo': '6148'
+		'bsNo': '6148',
+		'serialNo': 127,
+		'main': true
 	},
 	{
 		'longitude': 258.8616666666667,
@@ -5448,7 +5720,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Her',
 		'desigNo': '64',
-		'bsNo': '6406'
+		'bsNo': '6406',
+		'serialNo': 128,
+		'main': true
 	},
 	{
 		'longitude': 262.70708333333334,
@@ -5458,7 +5732,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Dra',
 		'desigNo': '23',
-		'bsNo': '6536'
+		'bsNo': '6536',
+		'main': true,
+		'serialNo': 129
 	},
 	{
 		'longitude': 184.02125,
@@ -5468,7 +5744,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4656'
+		'bsNo': '4656',
+		'serialNo': 130,
+		'main': true
 	},
 	{
 		'longitude': 234.07833333333335,
@@ -5478,7 +5756,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5776'
+		'bsNo': '5776',
+		'serialNo': 131,
+		'main': true
 	},
 	{
 		'longitude': 250.48666666666668,
@@ -5488,7 +5768,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Her',
 		'desigNo': '40',
-		'bsNo': '6212'
+		'bsNo': '6212',
+		'serialNo': 132,
+		'main': true
 	},
 	{
 		'longitude': 82.24916666666667,
@@ -5498,7 +5780,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Lep',
 		'desigNo': '9',
-		'bsNo': '1829'
+		'bsNo': '1829',
+		'serialNo': 133,
+		'main': true
 	},
 	{
 		'longitude': 277.2625,
@@ -5508,7 +5792,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Sgr',
 		'desigNo': '22',
-		'bsNo': '6913'
+		'bsNo': '6913',
+		'serialNo': 134,
+		'main': true
 	},
 	{
 		'longitude': 6.661666666666667,
@@ -5518,7 +5804,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '98'
+		'bsNo': '98',
+		'serialNo': 135,
+		'main': true
 	},
 	{
 		'longitude': 249.24375,
@@ -5528,7 +5816,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Sco',
 		'desigNo': '23',
-		'bsNo': '6165'
+		'bsNo': '6165',
+		'serialNo': 136,
+		'main': true
 	},
 	{
 		'longitude': 122.0725,
@@ -5538,7 +5828,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Pup',
 		'desigNo': '15',
-		'bsNo': '3185'
+		'bsNo': '3185',
+		'serialNo': 137,
+		'main': true
 	},
 	{
 		'longitude': 3.535,
@@ -5548,7 +5840,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Peg',
 		'desigNo': '88',
-		'bsNo': '39'
+		'bsNo': '39',
+		'serialNo': 138,
+		'main': true
 	},
 	{
 		'longitude': 239.175,
@@ -5558,7 +5852,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '5897'
+		'bsNo': '5897',
+		'serialNo': 139,
+		'main': true
 	},
 	{
 		'longitude': 263.2991666666667,
@@ -5568,7 +5864,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6510'
+		'bsNo': '6510',
+		'serialNo': 140,
+		'main': true
 	},
 	{
 		'longitude': 261.68958333333336,
@@ -5578,7 +5876,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6461'
+		'bsNo': '6461',
+		'serialNo': 141,
+		'main': true
 	},
 	{
 		'longitude': 58.80916666666667,
@@ -5588,7 +5888,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Per',
 		'desigNo': '44',
-		'bsNo': '1203'
+		'bsNo': '1203',
+		'serialNo': 142,
+		'main': true
 	},
 	{
 		'longitude': 327.00125,
@@ -5598,7 +5900,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cap',
 		'desigNo': '49',
-		'bsNo': '8322'
+		'bsNo': '8322',
+		'serialNo': 143,
+		'main': true
 	},
 	{
 		'longitude': 57.132083333333334,
@@ -5608,7 +5912,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Tau',
 		'desigNo': '25',
-		'bsNo': '1165'
+		'bsNo': '1165',
+		'serialNo': 144,
+		'main': true
 	},
 	{
 		'longitude': 195.76208333333332,
@@ -5618,7 +5924,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Vir',
 		'desigNo': '47',
-		'bsNo': '4932'
+		'bsNo': '4932',
+		'serialNo': 145,
+		'main': true
 	},
 	{
 		'longitude': 296.3804166666667,
@@ -5628,7 +5936,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cyg',
 		'desigNo': '18',
-		'bsNo': '7528'
+		'bsNo': '7528',
+		'serialNo': 146,
+		'main': true
 	},
 	{
 		'longitude': 29.83,
@@ -5638,7 +5948,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '591'
+		'bsNo': '591',
+		'serialNo': 147,
+		'main': true
 	},
 	{
 		'longitude': 230.14208333333335,
@@ -5648,7 +5960,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '5671'
+		'bsNo': '5671',
+		'serialNo': 148,
+		'main': true
 	},
 	{
 		'longitude': 334.92125,
@@ -5658,7 +5972,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '8502'
+		'bsNo': '8502',
+		'serialNo': 149,
+		'main': true
 	},
 	{
 		'longitude': 96.00458333333333,
@@ -5668,7 +5984,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Gem',
 		'desigNo': '13',
-		'bsNo': '2286'
+		'bsNo': '2286',
+		'serialNo': 150,
+		'main': true
 	},
 	{
 		'longitude': 287.7008333333333,
@@ -5678,7 +5996,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Sgr',
 		'desigNo': '41',
-		'bsNo': '7264'
+		'bsNo': '7264',
+		'serialNo': 151,
+		'main': true
 	},
 	{
 		'longitude': 44.73125,
@@ -5688,7 +6008,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '897'
+		'bsNo': '897',
+		'serialNo': 152,
+		'main': true
 	},
 	{
 		'longitude': 112.02458333333334,
@@ -5698,7 +6020,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'CMi',
 		'desigNo': '3',
-		'bsNo': '2845'
+		'bsNo': '2845',
+		'serialNo': 153,
+		'main': true
 	},
 	{
 		'longitude': 194.21083333333334,
@@ -5708,7 +6032,9 @@ let allStars =
 		'letter': 'alpha^2',
 		'constell': 'CVn',
 		'desigNo': '12',
-		'bsNo': '4915'
+		'bsNo': '4915',
+		'serialNo': 154,
+		'main': true
 	},
 	{
 		'longitude': 239.97833333333332,
@@ -5718,7 +6044,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Sco',
 		'desigNo': '6',
-		'bsNo': '5944'
+		'bsNo': '5944',
+		'serialNo': 155,
+		'main': true
 	},
 	{
 		'longitude': 323.1195833333333,
@@ -5728,7 +6056,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Aqr',
 		'desigNo': '22',
-		'bsNo': '8232'
+		'bsNo': '8232',
+		'serialNo': 156,
+		'main': true
 	},
 	{
 		'longitude': 59.75833333333333,
@@ -5738,7 +6068,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Per',
 		'desigNo': '45',
-		'bsNo': '1220'
+		'bsNo': '1220',
+		'serialNo': 157,
+		'main': true
 	},
 	{
 		'longitude': 245.56375,
@@ -5748,7 +6080,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Sco',
 		'desigNo': '20',
-		'bsNo': '6084'
+		'bsNo': '6084',
+		'serialNo': 158,
+		'main': true
 	},
 	{
 		'longitude': 46.51875,
@@ -5758,7 +6092,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Per',
 		'desigNo': '23',
-		'bsNo': '915'
+		'bsNo': '915',
+		'serialNo': 159,
+		'main': true
 	},
 	{
 		'longitude': 146.88458333333332,
@@ -5768,7 +6104,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3890'
+		'bsNo': '3890',
+		'serialNo': 160,
+		'main': true
 	},
 	{
 		'longitude': 340.95625,
@@ -5778,7 +6116,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Peg',
 		'desigNo': '44',
-		'bsNo': '8650'
+		'bsNo': '8650',
+		'serialNo': 161,
+		'main': true
 	},
 	{
 		'longitude': 102.5925,
@@ -5788,7 +6128,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2553'
+		'bsNo': '2553',
+		'serialNo': 162,
+		'main': true
 	},
 	{
 		'longitude': 187.69291666666666,
@@ -5798,7 +6140,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Crv',
 		'desigNo': '7',
-		'bsNo': '4757'
+		'bsNo': '4757',
+		'serialNo': 163,
+		'main': true
 	},
 	{
 		'longitude': 331.67041666666665,
@@ -5808,7 +6152,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Aqr',
 		'desigNo': '34',
-		'bsNo': '8414'
+		'bsNo': '8414',
+		'serialNo': 164,
+		'main': true
 	},
 	{
 		'longitude': 84.67291666666667,
@@ -5818,7 +6164,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Tau',
 		'desigNo': '123',
-		'bsNo': '1910'
+		'bsNo': '1910',
+		'serialNo': 165,
+		'main': true
 	},
 	{
 		'longitude': 146.71041666666667,
@@ -5828,7 +6176,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Leo',
 		'desigNo': '17',
-		'bsNo': '3873'
+		'bsNo': '3873',
+		'serialNo': 166,
+		'main': true
 	},
 	{
 		'longitude': 59.711666666666666,
@@ -5838,7 +6188,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Eri',
 		'desigNo': '34',
-		'bsNo': '1231'
+		'bsNo': '1231',
+		'serialNo': 167,
+		'main': true
 	},
 	{
 		'longitude': 271.73291666666665,
@@ -5848,7 +6200,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Sgr',
 		'desigNo': '10',
-		'bsNo': '6746'
+		'bsNo': '6746',
+		'serialNo': 168,
+		'main': true
 	},
 	{
 		'longitude': 199.96916666666667,
@@ -5858,7 +6212,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Hya',
 		'desigNo': '46',
-		'bsNo': '5020'
+		'bsNo': '5020',
+		'serialNo': 169,
+		'main': true
 	},
 	{
 		'longitude': 267.2025,
@@ -5868,7 +6224,9 @@ let allStars =
 		'letter': 'iota^1',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6615'
+		'bsNo': '6615',
+		'serialNo': 170,
+		'main': true
 	},
 	{
 		'longitude': 286.55375,
@@ -5878,7 +6236,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Aql',
 		'desigNo': '17',
-		'bsNo': '7235'
+		'bsNo': '7235',
+		'serialNo': 171,
+		'main': true
 	},
 	{
 		'longitude': 253.265,
@@ -5888,7 +6248,9 @@ let allStars =
 		'letter': 'mu^1',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6247'
+		'bsNo': '6247',
+		'serialNo': 172,
+		'main': true
 	},
 	{
 		'longitude': 32.64791666666667,
@@ -5898,7 +6260,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Tri',
 		'desigNo': '4',
-		'bsNo': '622'
+		'bsNo': '622',
+		'serialNo': 173,
+		'main': true
 	},
 	{
 		'longitude': 167.66041666666666,
@@ -5908,7 +6272,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'UMa',
 		'desigNo': '52',
-		'bsNo': '4335'
+		'bsNo': '4335',
+		'serialNo': 174,
+		'main': true
 	},
 	{
 		'longitude': 230.17833333333334,
@@ -5919,7 +6285,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '13',
 		'bsNo': '5735',
-		'main': true
+		'main': true,
+		'serialNo': 175
 	},
 	{
 		'longitude': 328.74583333333334,
@@ -5929,7 +6296,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8353'
+		'bsNo': '8353',
+		'serialNo': 176,
+		'main': true
 	},
 	{
 		'longitude': 56.044583333333335,
@@ -5939,7 +6308,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Per',
 		'desigNo': '39',
-		'bsNo': '1122'
+		'bsNo': '1122',
+		'serialNo': 177,
+		'main': true
 	},
 	{
 		'longitude': 182.75708333333333,
@@ -5949,7 +6320,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Crv',
 		'desigNo': '2',
-		'bsNo': '4630'
+		'bsNo': '4630',
+		'serialNo': 178,
+		'main': true
 	},
 	{
 		'longitude': 105.93875,
@@ -5959,7 +6332,9 @@ let allStars =
 		'letter': 'omicron^2',
 		'constell': 'CMa',
 		'desigNo': '24',
-		'bsNo': '2653'
+		'bsNo': '2653',
+		'serialNo': 179,
+		'main': true
 	},
 	{
 		'longitude': 95.24625,
@@ -5969,7 +6344,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'CMa',
 		'desigNo': '1',
-		'bsNo': '2282'
+		'bsNo': '2282',
+		'serialNo': 180,
+		'main': true
 	},
 	{
 		'longitude': 75.80708333333334,
@@ -5979,7 +6356,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Aur',
 		'desigNo': '7',
-		'bsNo': '1605'
+		'bsNo': '1605',
+		'serialNo': 181,
+		'main': true
 	},
 	{
 		'longitude': 191.84291666666667,
@@ -5989,7 +6368,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4844'
+		'bsNo': '4844',
+		'serialNo': 182,
+		'main': true
 	},
 	{
 		'longitude': 218.19541666666666,
@@ -5999,7 +6380,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Boo',
 		'desigNo': '27',
-		'bsNo': '5435'
+		'bsNo': '5435',
+		'serialNo': 183,
+		'main': true
 	},
 	{
 		'longitude': 305.49833333333333,
@@ -6009,7 +6392,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cap',
 		'desigNo': '9',
-		'bsNo': '7776'
+		'bsNo': '7776',
+		'serialNo': 184,
+		'main': true
 	},
 	{
 		'longitude': 292.8566666666667,
@@ -6019,7 +6404,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cyg',
 		'desigNo': '6',
-		'bsNo': '7417'
+		'bsNo': '7417',
+		'serialNo': 185,
+		'main': true
 	},
 	{
 		'longitude': 155.84125,
@@ -6029,7 +6416,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'UMa',
 		'desigNo': '34',
-		'bsNo': '4069'
+		'bsNo': '4069',
+		'serialNo': 186,
+		'main': true
 	},
 	{
 		'longitude': 101.25208333333333,
@@ -6039,7 +6428,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Gem',
 		'desigNo': '27',
-		'bsNo': '2473'
+		'bsNo': '2473',
+		'serialNo': 187,
+		'main': true
 	},
 	{
 		'longitude': 288.13875,
@@ -6049,7 +6440,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Dra',
 		'desigNo': '57',
-		'bsNo': '7310'
+		'bsNo': '7310',
+		'main': true,
+		'serialNo': 188
 	},
 	{
 		'longitude': 274.7029166666667,
@@ -6059,7 +6452,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '6832'
+		'bsNo': '6832',
+		'serialNo': 189,
+		'main': true
 	},
 	{
 		'longitude': 174.14916666666667,
@@ -6069,7 +6464,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4467'
+		'bsNo': '4467',
+		'serialNo': 190,
+		'main': true
 	},
 	{
 		'longitude': 134.07958333333335,
@@ -6079,7 +6476,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Hya',
 		'desigNo': '16',
-		'bsNo': '3547'
+		'bsNo': '3547',
+		'serialNo': 191,
+		'main': true
 	},
 	{
 		'longitude': 162.6225,
@@ -6089,7 +6488,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4232'
+		'bsNo': '4232',
+		'serialNo': 192,
+		'main': true
 	},
 	{
 		'longitude': 309.6975,
@@ -6099,7 +6500,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '7869'
+		'bsNo': '7869',
+		'serialNo': 193,
+		'main': true
 	},
 	{
 		'longitude': 255.01833333333335,
@@ -6109,7 +6512,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6285'
+		'bsNo': '6285',
+		'serialNo': 194,
+		'main': true
 	},
 	{
 		'longitude': 135.09958333333333,
@@ -6119,7 +6524,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'UMa',
 		'desigNo': '9',
-		'bsNo': '3569'
+		'bsNo': '3569',
+		'serialNo': 195,
+		'main': true
 	},
 	{
 		'longitude': 258.9379166666667,
@@ -6129,7 +6536,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Her',
 		'desigNo': '65',
-		'bsNo': '6410'
+		'bsNo': '6410',
+		'serialNo': 196,
+		'main': true
 	},
 	{
 		'longitude': 87.89458333333333,
@@ -6139,7 +6548,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '2040'
+		'bsNo': '2040',
+		'serialNo': 197,
+		'main': true
 	},
 	{
 		'longitude': 225.07666666666665,
@@ -6149,7 +6560,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5576'
+		'bsNo': '5576',
+		'serialNo': 198,
+		'main': true
 	},
 	{
 		'longitude': 140.52916666666667,
@@ -6159,7 +6572,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Lyn',
 		'desigNo': '40',
-		'bsNo': '3705'
+		'bsNo': '3705',
+		'serialNo': 199,
+		'main': true
 	},
 	{
 		'longitude': 142.93875,
@@ -6168,7 +6583,9 @@ let allStars =
 		'b_v': 1.54,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3803'
+		'bsNo': '3803',
+		'serialNo': 200,
+		'main': false
 	},
 	{
 		'longitude': 258.9141666666667,
@@ -6178,7 +6595,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Her',
 		'desigNo': '67',
-		'bsNo': '6418'
+		'bsNo': '6418',
+		'serialNo': 201,
+		'main': true
 	},
 	{
 		'longitude': 257.21,
@@ -6188,7 +6607,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Dra',
 		'desigNo': '22',
-		'bsNo': '6396'
+		'bsNo': '6396',
+		'main': true,
+		'serialNo': 202
 	},
 	{
 		'longitude': 143.50458333333333,
@@ -6198,7 +6619,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'UMa',
 		'desigNo': '25',
-		'bsNo': '3775'
+		'bsNo': '3775',
+		'serialNo': 203,
+		'main': true
 	},
 	{
 		'longitude': 99.57416666666667,
@@ -6208,7 +6631,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2451'
+		'bsNo': '2451',
+		'serialNo': 204,
+		'main': true
 	},
 	{
 		'longitude': 281.6870833333333,
@@ -6218,7 +6643,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Sgr',
 		'desigNo': '27',
-		'bsNo': '7039'
+		'bsNo': '7039',
+		'serialNo': 205,
+		'main': true
 	},
 	{
 		'longitude': 76.93625,
@@ -6228,7 +6655,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Aur',
 		'desigNo': '10',
-		'bsNo': '1641'
+		'bsNo': '1641',
+		'serialNo': 206,
+		'main': true
 	},
 	{
 		'longitude': 220.98541666666668,
@@ -6238,7 +6667,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cir',
 		'desigNo': '',
-		'bsNo': '5463'
+		'bsNo': '5463',
+		'serialNo': 207,
+		'main': true
 	},
 	{
 		'longitude': 72.69791666666667,
@@ -6248,7 +6679,9 @@ let allStars =
 		'letter': 'pi^3',
 		'constell': 'Ori',
 		'desigNo': '1',
-		'bsNo': '1543'
+		'bsNo': '1543',
+		'serialNo': 208,
+		'main': true
 	},
 	{
 		'longitude': 267.7625,
@@ -6257,7 +6690,9 @@ let allStars =
 		'b_v': 1.19,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6630'
+		'bsNo': '6630',
+		'serialNo': 209,
+		'main': false
 	},
 	{
 		'longitude': 76.55083333333333,
@@ -6267,7 +6702,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Lep',
 		'desigNo': '2',
-		'bsNo': '1654'
+		'bsNo': '1654',
+		'serialNo': 210,
+		'main': true
 	},
 	{
 		'longitude': 254.62416666666667,
@@ -6277,7 +6714,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Oph',
 		'desigNo': '27',
-		'bsNo': '6299'
+		'bsNo': '6299',
+		'serialNo': 211,
+		'main': true
 	},
 	{
 		'longitude': 355.0204166666667,
@@ -6287,7 +6726,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cep',
 		'desigNo': '35',
-		'bsNo': '8974'
+		'bsNo': '8974',
+		'serialNo': 212,
+		'main': true
 	},
 	{
 		'longitude': 318.42041666666665,
@@ -6297,7 +6738,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cyg',
 		'desigNo': '64',
-		'bsNo': '8115'
+		'bsNo': '8115',
+		'serialNo': 213,
+		'main': true
 	},
 	{
 		'longitude': 230.63166666666666,
@@ -6307,7 +6750,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5695'
+		'bsNo': '5695',
+		'serialNo': 214,
+		'main': true
 	},
 	{
 		'longitude': 275.5541666666667,
@@ -6317,7 +6762,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ser',
 		'desigNo': '58',
-		'bsNo': '6869'
+		'bsNo': '6869',
+		'serialNo': 215,
+		'main': true
 	},
 	{
 		'longitude': 244.81208333333333,
@@ -6327,7 +6774,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Oph',
 		'desigNo': '2',
-		'bsNo': '6075'
+		'bsNo': '6075',
+		'serialNo': 216,
+		'main': true
 	},
 	{
 		'longitude': 322.22,
@@ -6337,7 +6786,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cep',
 		'desigNo': '8',
-		'bsNo': '8238'
+		'bsNo': '8238',
+		'serialNo': 217,
+		'main': true
 	},
 	{
 		'longitude': 102.0925,
@@ -6347,7 +6798,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '2550'
+		'bsNo': '2550',
+		'serialNo': 218,
+		'main': true
 	},
 	{
 		'longitude': 303.0516666666667,
@@ -6357,7 +6810,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Aql',
 		'desigNo': '65',
-		'bsNo': '7710'
+		'bsNo': '7710',
+		'serialNo': 219,
+		'main': true
 	},
 	{
 		'longitude': 226.27458333333334,
@@ -6367,7 +6822,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Lib',
 		'desigNo': '20',
-		'bsNo': '5603'
+		'bsNo': '5603',
+		'serialNo': 220,
+		'main': true
 	},
 	{
 		'longitude': 211.84333333333333,
@@ -6377,7 +6834,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Hya',
 		'desigNo': '49',
-		'bsNo': '5287'
+		'bsNo': '5287',
+		'serialNo': 221,
+		'main': true
 	},
 	{
 		'longitude': 112.44666666666667,
@@ -6387,7 +6846,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2878'
+		'bsNo': '2878',
+		'serialNo': 222,
+		'main': true
 	},
 	{
 		'longitude': 284.89958333333334,
@@ -6397,7 +6858,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Lyr',
 		'desigNo': '14',
-		'bsNo': '7178'
+		'bsNo': '7178',
+		'serialNo': 223,
+		'main': true
 	},
 	{
 		'longitude': 56.74666666666667,
@@ -6407,7 +6870,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '1208'
+		'bsNo': '1208',
+		'serialNo': 224,
+		'main': true
 	},
 	{
 		'longitude': 10.067083333333333,
@@ -6417,7 +6882,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'And',
 		'desigNo': '31',
-		'bsNo': '165'
+		'bsNo': '165',
+		'serialNo': 225,
+		'main': true
 	},
 	{
 		'longitude': 260.77125,
@@ -6427,7 +6894,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Oph',
 		'desigNo': '42',
-		'bsNo': '6453'
+		'bsNo': '6453',
+		'serialNo': 226,
+		'main': true
 	},
 	{
 		'longitude': 343.89416666666665,
@@ -6437,7 +6906,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Aqr',
 		'desigNo': '76',
-		'bsNo': '8709'
+		'bsNo': '8709',
+		'serialNo': 227,
+		'main': true
 	},
 	{
 		'longitude': 153.53791666666666,
@@ -6447,7 +6918,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '4037'
+		'bsNo': '4037',
+		'serialNo': 228,
+		'main': true
 	},
 	{
 		'longitude': 78.42958333333333,
@@ -6457,7 +6930,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Lep',
 		'desigNo': '5',
-		'bsNo': '1702'
+		'bsNo': '1702',
+		'serialNo': 229,
+		'main': true
 	},
 	{
 		'longitude': 231.33041666666668,
@@ -6467,7 +6942,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Dra',
 		'desigNo': '12',
-		'bsNo': '5744'
+		'bsNo': '5744',
+		'main': true,
+		'serialNo': 230
 	},
 	{
 		'longitude': 68.59416666666667,
@@ -6477,7 +6954,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1465'
+		'bsNo': '1465',
+		'serialNo': 231,
+		'main': true
 	},
 	{
 		'longitude': 158.1625,
@@ -6487,7 +6966,9 @@ let allStars =
 		'letter': 'PP',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '4140'
+		'bsNo': '4140',
+		'serialNo': 232,
+		'main': true
 	},
 	{
 		'longitude': 261.71791666666667,
@@ -6497,7 +6978,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6462'
+		'bsNo': '6462',
+		'serialNo': 233,
+		'main': true
 	},
 	{
 		'longitude': 93.98375,
@@ -6507,7 +6990,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Gem',
 		'desigNo': '7',
-		'bsNo': '2216'
+		'bsNo': '2216',
+		'serialNo': 234,
+		'main': true
 	},
 	{
 		'longitude': 287.0079166666667,
@@ -6517,7 +7002,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Sgr',
 		'desigNo': '40',
-		'bsNo': '7234'
+		'bsNo': '7234',
+		'serialNo': 235,
+		'main': true
 	},
 	{
 		'longitude': 16.715416666666666,
@@ -6527,7 +7014,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '322'
+		'bsNo': '322',
+		'serialNo': 236,
+		'main': true
 	},
 	{
 		'longitude': 46.57625,
@@ -6537,7 +7026,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Per',
 		'desigNo': '25',
-		'bsNo': '921'
+		'bsNo': '921',
+		'serialNo': 237,
+		'main': true
 	},
 	{
 		'longitude': 184.07125,
@@ -6547,7 +7038,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'UMa',
 		'desigNo': '69',
-		'bsNo': '4660'
+		'bsNo': '4660',
+		'serialNo': 238,
+		'main': true
 	},
 	{
 		'longitude': 258.3525,
@@ -6557,7 +7050,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6380'
+		'bsNo': '6380',
+		'serialNo': 239,
+		'main': true
 	},
 	{
 		'longitude': 269.9975,
@@ -6567,7 +7062,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Oph',
 		'desigNo': '64',
-		'bsNo': '6698'
+		'bsNo': '6698',
+		'serialNo': 240,
+		'main': true
 	},
 	{
 		'longitude': 63.663333333333334,
@@ -6577,7 +7074,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1336'
+		'bsNo': '1336',
+		'serialNo': 241,
+		'main': true
 	},
 	{
 		'longitude': 168.78916666666666,
@@ -6587,7 +7086,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Leo',
 		'desigNo': '70',
-		'bsNo': '4359'
+		'bsNo': '4359',
+		'serialNo': 242,
+		'main': true
 	},
 	{
 		'longitude': 117.5075,
@@ -6597,7 +7098,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Pup',
 		'desigNo': '7',
-		'bsNo': '3045'
+		'bsNo': '3045',
+		'serialNo': 243,
+		'main': true
 	},
 	{
 		'longitude': 28.918333333333333,
@@ -6608,7 +7111,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '45',
 		'bsNo': '542',
-		'main': true
+		'main': true,
+		'serialNo': 244
 	},
 	{
 		'longitude': 101.56791666666666,
@@ -6618,7 +7122,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Gem',
 		'desigNo': '31',
-		'bsNo': '2484'
+		'bsNo': '2484',
+		'serialNo': 245,
+		'main': true
 	},
 	{
 		'longitude': 81.33958333333334,
@@ -6628,7 +7134,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ori',
 		'desigNo': '28',
-		'bsNo': '1788'
+		'bsNo': '1788',
+		'serialNo': 246,
+		'main': true
 	},
 	{
 		'longitude': 127.92625,
@@ -6638,7 +7146,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'UMa',
 		'desigNo': '1',
-		'bsNo': '3323'
+		'bsNo': '3323',
+		'serialNo': 247,
+		'main': true
 	},
 	{
 		'longitude': 291.595,
@@ -6648,7 +7158,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Aql',
 		'desigNo': '30',
-		'bsNo': '7377'
+		'bsNo': '7377',
+		'serialNo': 248,
+		'main': true
 	},
 	{
 		'longitude': 230.96916666666667,
@@ -6658,7 +7170,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5708'
+		'bsNo': '5708',
+		'serialNo': 249,
+		'main': true
 	},
 	{
 		'longitude': 203.89666666666668,
@@ -6668,7 +7182,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Vir',
 		'desigNo': '79',
-		'bsNo': '5107'
+		'bsNo': '5107',
+		'serialNo': 250,
+		'main': true
 	},
 	{
 		'longitude': 131.925,
@@ -6678,7 +7194,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Hya',
 		'desigNo': '11',
-		'bsNo': '3482'
+		'bsNo': '3482',
+		'serialNo': 251,
+		'main': true
 	},
 	{
 		'longitude': 154.4175,
@@ -6688,7 +7206,9 @@ let allStars =
 		'letter': 'v337',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '4050'
+		'bsNo': '4050',
+		'serialNo': 252,
+		'main': true
 	},
 	{
 		'longitude': 194.12125,
@@ -6698,7 +7218,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Vir',
 		'desigNo': '43',
-		'bsNo': '4910'
+		'bsNo': '4910',
+		'serialNo': 253,
+		'main': true
 	},
 	{
 		'longitude': 332.86583333333334,
@@ -6708,7 +7230,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cep',
 		'desigNo': '21',
-		'bsNo': '8465'
+		'bsNo': '8465',
+		'serialNo': 254,
+		'main': true
 	},
 	{
 		'longitude': 84.02583333333334,
@@ -6718,7 +7242,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Ori',
 		'desigNo': '39',
-		'bsNo': '1879'
+		'bsNo': '1879',
+		'serialNo': 255,
+		'main': true
 	},
 	{
 		'longitude': 67.41583333333334,
@@ -6728,7 +7254,9 @@ let allStars =
 		'letter': 'theta^2',
 		'constell': 'Tau',
 		'desigNo': '78',
-		'bsNo': '1412'
+		'bsNo': '1412',
+		'serialNo': 256,
+		'main': true
 	},
 	{
 		'longitude': 22.280833333333334,
@@ -6738,7 +7266,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '429'
+		'bsNo': '429',
+		'serialNo': 257,
+		'main': true
 	},
 	{
 		'longitude': 228.38791666666665,
@@ -6748,7 +7278,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5649'
+		'bsNo': '5649',
+		'serialNo': 258,
+		'main': true
 	},
 	{
 		'longitude': 207.64041666666665,
@@ -6758,7 +7290,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5190'
+		'bsNo': '5190',
+		'serialNo': 259,
+		'main': true
 	},
 	{
 		'longitude': 340.58375,
@@ -6768,7 +7302,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Peg',
 		'desigNo': '42',
-		'bsNo': '8634'
+		'bsNo': '8634',
+		'serialNo': 260,
+		'main': true
 	},
 	{
 		'longitude': 60.41291666666667,
@@ -6778,7 +7314,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Tau',
 		'desigNo': '35',
-		'bsNo': '1239'
+		'bsNo': '1239',
+		'serialNo': 261,
+		'main': true
 	},
 	{
 		'longitude': 311.41083333333336,
@@ -6788,7 +7326,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cep',
 		'desigNo': '3',
-		'bsNo': '7957'
+		'bsNo': '7957',
+		'serialNo': 262,
+		'main': true
 	},
 	{
 		'longitude': 28.52125,
@@ -6798,7 +7338,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Tri',
 		'desigNo': '2',
-		'bsNo': '544'
+		'bsNo': '544',
+		'serialNo': 263,
+		'main': true
 	},
 	{
 		'longitude': 240.32166666666666,
@@ -6808,7 +7350,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5948'
+		'bsNo': '5948',
+		'serialNo': 264,
+		'main': true
 	},
 	{
 		'longitude': 311.62875,
@@ -6818,7 +7362,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7913'
+		'bsNo': '7913',
+		'serialNo': 265,
+		'main': true
 	},
 	{
 		'longitude': 266.78625,
@@ -6828,7 +7374,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Her',
 		'desigNo': '86',
-		'bsNo': '6623'
+		'bsNo': '6623',
+		'serialNo': 266,
+		'main': true
 	},
 	{
 		'longitude': 154.415,
@@ -6838,7 +7386,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Leo',
 		'desigNo': '36',
-		'bsNo': '4031'
+		'bsNo': '4031',
+		'serialNo': 267,
+		'main': true
 	},
 	{
 		'longitude': 286.7941666666667,
@@ -6848,7 +7398,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Aql',
 		'desigNo': '16',
-		'bsNo': '7236'
+		'bsNo': '7236',
+		'serialNo': 268,
+		'main': true
 	},
 	{
 		'longitude': 137.85708333333332,
@@ -6858,7 +7410,9 @@ let allStars =
 		'letter': 'v357',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3659'
+		'bsNo': '3659',
+		'serialNo': 269,
+		'main': true
 	},
 	{
 		'longitude': 154.53625,
@@ -6868,7 +7422,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'UMa',
 		'desigNo': '33',
-		'bsNo': '4033'
+		'bsNo': '4033',
+		'serialNo': 270,
+		'main': true
 	},
 	{
 		'longitude': 12.54375,
@@ -6879,7 +7435,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '24',
 		'bsNo': '219',
-		'main': false
+		'main': false,
+		'serialNo': 271
 	},
 	{
 		'longitude': 229.05208333333334,
@@ -6889,7 +7446,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Boo',
 		'desigNo': '49',
-		'bsNo': '5681'
+		'bsNo': '5681',
+		'serialNo': 272,
+		'main': true
 	},
 	{
 		'longitude': 119.30583333333334,
@@ -6899,7 +7458,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3117'
+		'bsNo': '3117',
+		'serialNo': 273,
+		'main': true
 	},
 	{
 		'longitude': 17.3675,
@@ -6909,7 +7470,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cet',
 		'desigNo': '31',
-		'bsNo': '334'
+		'bsNo': '334',
+		'serialNo': 274,
+		'main': true
 	},
 	{
 		'longitude': 41.0525,
@@ -6919,7 +7482,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cet',
 		'desigNo': '86',
-		'bsNo': '804'
+		'bsNo': '804',
+		'serialNo': 275,
+		'main': true
 	},
 	{
 		'longitude': 207.66958333333332,
@@ -6929,7 +7494,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5193'
+		'bsNo': '5193',
+		'serialNo': 276,
+		'main': true
 	},
 	{
 		'longitude': 152.07125,
@@ -6939,7 +7506,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Leo',
 		'desigNo': '30',
-		'bsNo': '3975'
+		'bsNo': '3975',
+		'serialNo': 277,
+		'main': true
 	},
 	{
 		'longitude': 250.87416666666667,
@@ -6949,7 +7518,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Her',
 		'desigNo': '44',
-		'bsNo': '6220'
+		'bsNo': '6220',
+		'serialNo': 278,
+		'main': true
 	},
 	{
 		'longitude': 26.220416666666665,
@@ -6959,7 +7530,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Cet',
 		'desigNo': '52',
-		'bsNo': '509'
+		'bsNo': '509',
+		'serialNo': 279,
+		'main': true
 	},
 	{
 		'longitude': 225.65125,
@@ -6969,7 +7542,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Boo',
 		'desigNo': '42',
-		'bsNo': '5602'
+		'bsNo': '5602',
+		'serialNo': 280,
+		'main': true
 	},
 	{
 		'longitude': 169.855,
@@ -6979,7 +7554,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'UMa',
 		'desigNo': '54',
-		'bsNo': '4377'
+		'bsNo': '4377',
+		'serialNo': 281,
+		'main': true
 	},
 	{
 		'longitude': 342.4008333333333,
@@ -6989,7 +7566,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8675'
+		'bsNo': '8675',
+		'serialNo': 282,
+		'main': true
 	},
 	{
 		'longitude': 277.0675,
@@ -6999,7 +7578,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '6897'
+		'bsNo': '6897',
+		'serialNo': 283,
+		'main': true
 	},
 	{
 		'longitude': 105.60416666666667,
@@ -7009,7 +7590,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'CMa',
 		'desigNo': '22',
-		'bsNo': '2646'
+		'bsNo': '2646',
+		'serialNo': 284,
+		'main': true
 	},
 	{
 		'longitude': 342.57708333333335,
@@ -7019,7 +7602,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Cep',
 		'desigNo': '32',
-		'bsNo': '8694'
+		'bsNo': '8694',
+		'serialNo': 285,
+		'main': true
 	},
 	{
 		'longitude': 102.62375,
@@ -7029,7 +7614,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'CMa',
 		'desigNo': '13',
-		'bsNo': '2538'
+		'bsNo': '2538',
+		'serialNo': 286,
+		'main': true
 	},
 	{
 		'longitude': 110.29166666666667,
@@ -7039,7 +7626,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Gem',
 		'desigNo': '55',
-		'bsNo': '2777'
+		'bsNo': '2777',
+		'serialNo': 287,
+		'main': true
 	},
 	{
 		'longitude': 299.88375,
@@ -7049,7 +7638,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Sge',
 		'desigNo': '12',
-		'bsNo': '7635'
+		'bsNo': '7635',
+		'serialNo': 288,
+		'main': true
 	},
 	{
 		'longitude': 342.7125,
@@ -7059,7 +7650,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Peg',
 		'desigNo': '48',
-		'bsNo': '8684'
+		'bsNo': '8684',
+		'serialNo': 289,
+		'main': true
 	},
 	{
 		'longitude': 56.022083333333335,
@@ -7069,7 +7662,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Eri',
 		'desigNo': '23',
-		'bsNo': '1136'
+		'bsNo': '1136',
+		'serialNo': 290,
+		'main': true
 	},
 	{
 		'longitude': 284.6933333333333,
@@ -7079,7 +7674,9 @@ let allStars =
 		'letter': 'xi^2',
 		'constell': 'Sgr',
 		'desigNo': '37',
-		'bsNo': '7150'
+		'bsNo': '7150',
+		'serialNo': 291,
+		'main': true
 	},
 	{
 		'longitude': 332.7708333333333,
@@ -7089,7 +7686,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Peg',
 		'desigNo': '26',
-		'bsNo': '8450'
+		'bsNo': '8450',
+		'serialNo': 292,
+		'main': true
 	},
 	{
 		'longitude': 149.36958333333334,
@@ -7099,7 +7698,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3940'
+		'bsNo': '3940',
+		'serialNo': 293,
+		'main': true
 	},
 	{
 		'longitude': 282.6816666666667,
@@ -7109,7 +7710,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Lyr',
 		'desigNo': '10',
-		'bsNo': '7106'
+		'bsNo': '7106',
+		'serialNo': 294,
+		'main': true
 	},
 	{
 		'longitude': 145.52083333333334,
@@ -7119,7 +7722,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Leo',
 		'desigNo': '14',
-		'bsNo': '3852'
+		'bsNo': '3852',
+		'serialNo': 295,
+		'main': true
 	},
 	{
 		'longitude': 124.36583333333333,
@@ -7129,7 +7734,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cnc',
 		'desigNo': '17',
-		'bsNo': '3249'
+		'bsNo': '3249',
+		'serialNo': 296,
+		'main': true
 	},
 	{
 		'longitude': 67.41041666666666,
@@ -7139,7 +7746,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Tau',
 		'desigNo': '74',
-		'bsNo': '1409'
+		'bsNo': '1409',
+		'serialNo': 297,
+		'main': true
 	},
 	{
 		'longitude': 237.63375,
@@ -7149,7 +7758,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Ser',
 		'desigNo': '32',
-		'bsNo': '5881'
+		'bsNo': '5881',
+		'serialNo': 298,
+		'main': true
 	},
 	{
 		'longitude': 173.46666666666667,
@@ -7159,7 +7770,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4450'
+		'bsNo': '4450',
+		'serialNo': 299,
+		'main': true
 	},
 	{
 		'longitude': 264.6475,
@@ -7169,7 +7782,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Ser',
 		'desigNo': '55',
-		'bsNo': '6561'
+		'bsNo': '6561',
+		'serialNo': 300,
+		'main': true
 	},
 	{
 		'longitude': 302.6066666666667,
@@ -7179,7 +7794,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7665'
+		'bsNo': '7665',
+		'serialNo': 301,
+		'main': true
 	},
 	{
 		'longitude': 215.13291666666666,
@@ -7189,7 +7806,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5354'
+		'bsNo': '5354',
+		'serialNo': 302,
+		'main': true
 	},
 	{
 		'longitude': 86.9375,
@@ -7199,7 +7818,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Lep',
 		'desigNo': '14',
-		'bsNo': '1998'
+		'bsNo': '1998',
+		'serialNo': 303,
+		'main': true
 	},
 	{
 		'longitude': 275.185,
@@ -7209,7 +7830,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Dra',
 		'desigNo': '44',
-		'bsNo': '6927'
+		'bsNo': '6927',
+		'main': true,
+		'serialNo': 304
 	},
 	{
 		'longitude': 64.63916666666667,
@@ -7218,7 +7841,9 @@ let allStars =
 		'b_v': - 0.11,
 		'constell': 'Eri',
 		'desigNo': '41',
-		'bsNo': '1347'
+		'bsNo': '1347',
+		'serialNo': 305,
+		'main': true
 	},
 	{
 		'longitude': 5.08,
@@ -7228,7 +7853,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Cet',
 		'desigNo': '8',
-		'bsNo': '74'
+		'bsNo': '74',
+		'serialNo': 306,
+		'main': true
 	},
 	{
 		'longitude': 34.28375,
@@ -7238,7 +7865,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '674'
+		'bsNo': '674',
+		'serialNo': 307,
+		'main': true
 	},
 	{
 		'longitude': 253.38083333333333,
@@ -7248,7 +7877,9 @@ let allStars =
 		'letter': 'mu^2',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6252'
+		'bsNo': '6252',
+		'serialNo': 308,
+		'main': true
 	},
 	{
 		'longitude': 170.05416666666667,
@@ -7258,7 +7889,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Crt',
 		'desigNo': '12',
-		'bsNo': '4382'
+		'bsNo': '4382',
+		'serialNo': 309,
+		'main': true
 	},
 	{
 		'longitude': 116.37541666666667,
@@ -7268,7 +7901,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Gem',
 		'desigNo': '77',
-		'bsNo': '2985'
+		'bsNo': '2985',
+		'serialNo': 310,
+		'main': true
 	},
 	{
 		'longitude': 218.14583333333334,
@@ -7278,7 +7913,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Boo',
 		'desigNo': '25',
-		'bsNo': '5429'
+		'bsNo': '5429',
+		'serialNo': 311,
+		'main': true
 	},
 	{
 		'longitude': 230.73041666666666,
@@ -7288,7 +7925,9 @@ let allStars =
 		'letter': 'phi^1',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5705'
+		'bsNo': '5705',
+		'serialNo': 312,
+		'main': true
 	},
 	{
 		'longitude': 136.20291666666665,
@@ -7298,7 +7937,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'UMa',
 		'desigNo': '12',
-		'bsNo': '3594'
+		'bsNo': '3594',
+		'serialNo': 313,
+		'main': true
 	},
 	{
 		'longitude': 304.7558333333333,
@@ -7308,7 +7949,9 @@ let allStars =
 		'letter': 'alpha^2',
 		'constell': 'Cap',
 		'desigNo': '6',
-		'bsNo': '7754'
+		'bsNo': '7754',
+		'serialNo': 314,
+		'main': true
 	},
 	{
 		'longitude': 109.77458333333334,
@@ -7318,7 +7961,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Gem',
 		'desigNo': '54',
-		'bsNo': '2763'
+		'bsNo': '2763',
+		'serialNo': 315,
+		'main': true
 	},
 	{
 		'longitude': 79.61416666666666,
@@ -7328,7 +7973,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Ori',
 		'desigNo': '20',
-		'bsNo': '1735'
+		'bsNo': '1735',
+		'serialNo': 316,
+		'main': true
 	},
 	{
 		'longitude': 24.769166666666667,
@@ -7337,7 +7984,9 @@ let allStars =
 		'b_v': 1.28,
 		'constell': 'And',
 		'desigNo': '51',
-		'bsNo': '464'
+		'bsNo': '464',
+		'serialNo': 317,
+		'main': true
 	},
 	{
 		'longitude': 86.29833333333333,
@@ -7347,7 +7996,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Lep',
 		'desigNo': '13',
-		'bsNo': '1983'
+		'bsNo': '1983',
+		'serialNo': 318,
+		'main': true
 	},
 	{
 		'longitude': 177.90166666666667,
@@ -7357,7 +8008,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Vir',
 		'desigNo': '5',
-		'bsNo': '4540'
+		'bsNo': '4540',
+		'serialNo': 319,
+		'main': true
 	},
 	{
 		'longitude': 185.57875,
@@ -7367,7 +8020,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4700'
+		'bsNo': '4700',
+		'serialNo': 320,
+		'main': true
 	},
 	{
 		'longitude': 130.19875,
@@ -7377,7 +8032,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3447'
+		'bsNo': '3447',
+		'serialNo': 321,
+		'main': true
 	},
 	{
 		'longitude': 21.22458333333333,
@@ -7387,7 +8044,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cet',
 		'desigNo': '45',
-		'bsNo': '402'
+		'bsNo': '402',
+		'serialNo': 322,
+		'main': true
 	},
 	{
 		'longitude': 142.84791666666666,
@@ -7397,7 +8056,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Vel',
 		'desigNo': '',
-		'bsNo': '3786'
+		'bsNo': '3786',
+		'serialNo': 323,
+		'main': true
 	},
 	{
 		'longitude': 103.48541666666667,
@@ -7407,7 +8068,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Gem',
 		'desigNo': '34',
-		'bsNo': '2540'
+		'bsNo': '2540',
+		'serialNo': 324,
+		'main': true
 	},
 	{
 		'longitude': 263.17041666666665,
@@ -7417,7 +8080,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6500'
+		'bsNo': '6500',
+		'serialNo': 325,
+		'main': true
 	},
 	{
 		'longitude': 234.5225,
@@ -7427,7 +8092,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Lib',
 		'desigNo': '39',
-		'bsNo': '5794'
+		'bsNo': '5794',
+		'serialNo': 326,
+		'main': true
 	},
 	{
 		'longitude': 195.87541666666667,
@@ -7437,7 +8104,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4923'
+		'bsNo': '4923',
+		'serialNo': 327,
+		'main': true
 	},
 	{
 		'longitude': 266.86333333333334,
@@ -7447,7 +8116,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '6582'
+		'bsNo': '6582',
+		'serialNo': 328,
+		'main': true
 	},
 	{
 		'longitude': 152.86041666666668,
@@ -7457,7 +8128,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Hya',
 		'desigNo': '41',
-		'bsNo': '3994'
+		'bsNo': '3994',
+		'serialNo': 329,
+		'main': true
 	},
 	{
 		'longitude': 42.754583333333336,
@@ -7466,7 +8139,9 @@ let allStars =
 		'b_v': - 0.1,
 		'constell': 'Ari',
 		'desigNo': '41',
-		'bsNo': '838'
+		'bsNo': '838',
+		'serialNo': 330,
+		'main': true
 	},
 	{
 		'longitude': 51.439166666666665,
@@ -7476,7 +8151,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Tau',
 		'desigNo': '1',
-		'bsNo': '1030'
+		'bsNo': '1030',
+		'serialNo': 331,
+		'main': true
 	},
 	{
 		'longitude': 116.46958333333333,
@@ -7485,7 +8162,9 @@ let allStars =
 		'b_v': 1.71,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3017'
+		'bsNo': '3017',
+		'serialNo': 332,
+		'main': false
 	},
 	{
 		'longitude': 23.105833333333333,
@@ -7495,7 +8174,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Psc',
 		'desigNo': '99',
-		'bsNo': '437'
+		'bsNo': '437',
+		'serialNo': 333,
+		'main': true
 	},
 	{
 		'longitude': 253.95458333333335,
@@ -7505,7 +8186,9 @@ let allStars =
 		'letter': 'zeta^2',
 		'constell': 'Sco',
 		'desigNo': '',
-		'bsNo': '6271'
+		'bsNo': '6271',
+		'serialNo': 334,
+		'main': true
 	},
 	{
 		'longitude': 57.55166666666667,
@@ -7514,7 +8197,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': 'Tau',
 		'desigNo': '27',
-		'bsNo': '1178'
+		'bsNo': '1178',
+		'serialNo': 335,
+		'main': true
 	},
 	{
 		'longitude': 345.6825,
@@ -7524,7 +8209,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'And',
 		'desigNo': '1',
-		'bsNo': '8762'
+		'bsNo': '8762',
+		'serialNo': 336,
+		'main': true
 	},
 	{
 		'longitude': 176.61083333333335,
@@ -7534,7 +8221,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4520'
+		'bsNo': '4520',
+		'serialNo': 337,
+		'main': true
 	},
 	{
 		'longitude': 309.5925,
@@ -7544,7 +8233,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Del',
 		'desigNo': '6',
-		'bsNo': '7882'
+		'bsNo': '7882',
+		'serialNo': 338,
+		'main': true
 	},
 	{
 		'longitude': 337.43291666666664,
@@ -7554,7 +8245,9 @@ let allStars =
 		'letter': 'zeta^2',
 		'constell': 'Aqr',
 		'desigNo': '55',
-		'bsNo': '8559'
+		'bsNo': '8559',
+		'serialNo': 339,
+		'main': true
 	},
 	{
 		'longitude': 271.99833333333333,
@@ -7564,7 +8257,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6743'
+		'bsNo': '6743',
+		'serialNo': 340,
+		'main': true
 	},
 	{
 		'longitude': 236.74916666666667,
@@ -7574,7 +8269,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ser',
 		'desigNo': '28',
-		'bsNo': '5867'
+		'bsNo': '5867',
+		'serialNo': 341,
+		'main': true
 	},
 	{
 		'longitude': 65.19791666666667,
@@ -7584,7 +8281,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Tau',
 		'desigNo': '54',
-		'bsNo': '1346'
+		'bsNo': '1346',
+		'serialNo': 342,
+		'main': true
 	},
 	{
 		'longitude': 143.2225,
@@ -7593,7 +8292,9 @@ let allStars =
 		'b_v': 0.36,
 		'constell': 'UMa',
 		'desigNo': '23',
-		'bsNo': '3757'
+		'bsNo': '3757',
+		'serialNo': 343,
+		'main': true
 	},
 	{
 		'longitude': 232.13791666666665,
@@ -7603,7 +8304,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'CrB',
 		'desigNo': '3',
-		'bsNo': '5747'
+		'bsNo': '5747',
+		'serialNo': 344,
+		'main': true
 	},
 	{
 		'longitude': 234.93375,
@@ -7613,7 +8316,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Lib',
 		'desigNo': '40',
-		'bsNo': '5812'
+		'bsNo': '5812',
+		'serialNo': 345,
+		'main': true
 	},
 	{
 		'longitude': 314.04125,
@@ -7623,7 +8328,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '7986'
+		'bsNo': '7986',
+		'serialNo': 346,
+		'main': true
 	},
 	{
 		'longitude': 211.21583333333334,
@@ -7633,7 +8340,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Dra',
 		'desigNo': '11',
-		'bsNo': '5291'
+		'bsNo': '5291',
+		'main': true,
+		'serialNo': 347
 	},
 	{
 		'longitude': 73.035,
@@ -7643,7 +8352,9 @@ let allStars =
 		'letter': 'pi^4',
 		'constell': 'Ori',
 		'desigNo': '3',
-		'bsNo': '1552'
+		'bsNo': '1552',
+		'serialNo': 348,
+		'main': true
 	},
 	{
 		'longitude': 297.0420833333333,
@@ -7653,7 +8364,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Sge',
 		'desigNo': '7',
-		'bsNo': '7536'
+		'bsNo': '7536',
+		'serialNo': 349,
+		'main': true
 	},
 	{
 		'longitude': 347.5941666666667,
@@ -7662,7 +8375,9 @@ let allStars =
 		'b_v': 1.2,
 		'constell': 'Aqr',
 		'desigNo': '88',
-		'bsNo': '8812'
+		'bsNo': '8812',
+		'serialNo': 350,
+		'main': true
 	},
 	{
 		'longitude': 131.07416666666666,
@@ -7672,7 +8387,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Pyx',
 		'desigNo': '',
-		'bsNo': '3468'
+		'bsNo': '3468',
+		'serialNo': 351,
+		'main': true
 	},
 	{
 		'longitude': 9.489166666666666,
@@ -7683,7 +8400,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '17',
 		'bsNo': '153',
-		'main': false
+		'main': false,
+		'serialNo': 352
 	},
 	{
 		'longitude': 176.74208333333334,
@@ -7693,7 +8411,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'UMa',
 		'desigNo': '63',
-		'bsNo': '4518'
+		'bsNo': '4518',
+		'serialNo': 353,
+		'main': true
 	},
 	{
 		'longitude': 325.26458333333335,
@@ -7703,7 +8423,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cap',
 		'desigNo': '40',
-		'bsNo': '8278'
+		'bsNo': '8278',
+		'serialNo': 354,
+		'main': true
 	},
 	{
 		'longitude': 29.159166666666668,
@@ -7713,7 +8435,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '566'
+		'bsNo': '566',
+		'serialNo': 355,
+		'main': true
 	},
 	{
 		'longitude': 146.43208333333334,
@@ -7723,7 +8447,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3884'
+		'bsNo': '3884',
+		'serialNo': 356,
+		'main': true
 	},
 	{
 		'longitude': 75.92625,
@@ -7733,7 +8459,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Aur',
 		'desigNo': '8',
-		'bsNo': '1612'
+		'bsNo': '1612',
+		'serialNo': 357,
+		'main': true
 	},
 	{
 		'longitude': 269.61125,
@@ -7743,7 +8471,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Her',
 		'desigNo': '92',
-		'bsNo': '6703'
+		'bsNo': '6703',
+		'serialNo': 358,
+		'main': true
 	},
 	{
 		'longitude': 349.5183333333333,
@@ -7753,7 +8483,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Psc',
 		'desigNo': '6',
-		'bsNo': '8852'
+		'bsNo': '8852',
+		'serialNo': 359,
+		'main': true
 	},
 	{
 		'longitude': 50.07375,
@@ -7763,7 +8495,9 @@ let allStars =
 		'letter': 'tau^4',
 		'constell': 'Eri',
 		'desigNo': '16',
-		'bsNo': '1003'
+		'bsNo': '1003',
+		'serialNo': 360,
+		'main': true
 	},
 	{
 		'longitude': 237.9225,
@@ -7773,7 +8507,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Ser',
 		'desigNo': '37',
-		'bsNo': '5892'
+		'bsNo': '5892',
+		'serialNo': 361,
+		'main': true
 	},
 	{
 		'longitude': 89.30083333333333,
@@ -7783,7 +8519,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Lep',
 		'desigNo': '16',
-		'bsNo': '2085'
+		'bsNo': '2085',
+		'serialNo': 362,
+		'main': true
 	},
 	{
 		'longitude': 73.79125,
@@ -7793,7 +8531,9 @@ let allStars =
 		'letter': 'pi^5',
 		'constell': 'Ori',
 		'desigNo': '8',
-		'bsNo': '1567'
+		'bsNo': '1567',
+		'serialNo': 363,
+		'main': true
 	},
 	{
 		'longitude': 272.045,
@@ -7802,7 +8542,9 @@ let allStars =
 		'b_v': 0.16,
 		'constell': 'Oph',
 		'desigNo': '72',
-		'bsNo': '6771'
+		'bsNo': '6771',
+		'serialNo': 364,
+		'main': true
 	},
 	{
 		'longitude': 299.04333333333335,
@@ -7812,7 +8554,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Aql',
 		'desigNo': '60',
-		'bsNo': '7602'
+		'bsNo': '7602',
+		'serialNo': 365,
+		'main': true
 	},
 	{
 		'longitude': 118.205,
@@ -7821,7 +8565,9 @@ let allStars =
 		'b_v': 1.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3080'
+		'bsNo': '3080',
+		'serialNo': 366,
+		'main': false
 	},
 	{
 		'longitude': 316.39208333333335,
@@ -7831,7 +8577,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Cyg',
 		'desigNo': '62',
-		'bsNo': '8079'
+		'bsNo': '8079',
+		'serialNo': 367,
+		'main': true
 	},
 	{
 		'longitude': 56.47958333333333,
@@ -7840,7 +8588,9 @@ let allStars =
 		'b_v': - 0.11,
 		'constell': 'Tau',
 		'desigNo': '17',
-		'bsNo': '1142'
+		'bsNo': '1142',
+		'serialNo': 368,
+		'main': true
 	},
 	{
 		'longitude': 90.24208333333333,
@@ -7850,7 +8600,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Aur',
 		'desigNo': '33',
-		'bsNo': '2077'
+		'bsNo': '2077',
+		'serialNo': 369,
+		'main': true
 	},
 	{
 		'longitude': 53.439166666666665,
@@ -7860,7 +8612,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Eri',
 		'desigNo': '18',
-		'bsNo': '1084'
+		'bsNo': '1084',
+		'serialNo': 370,
+		'main': true
 	},
 	{
 		'longitude': 52.03,
@@ -7870,7 +8624,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Tau',
 		'desigNo': '2',
-		'bsNo': '1038'
+		'bsNo': '1038',
+		'serialNo': 371,
+		'main': true
 	},
 	{
 		'longitude': 268.4579166666667,
@@ -7880,7 +8636,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Dra',
 		'desigNo': '32',
-		'bsNo': '6688'
+		'bsNo': '6688',
+		'main': true,
+		'serialNo': 372
 	},
 	{
 		'longitude': 325.84041666666667,
@@ -7890,7 +8648,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '8254'
+		'bsNo': '8254',
+		'serialNo': 373,
+		'main': true
 	},
 	{
 		'longitude': 221.78375,
@@ -7899,7 +8659,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': 'Vir',
 		'desigNo': '109',
-		'bsNo': '5511'
+		'bsNo': '5511',
+		'serialNo': 374,
+		'main': true
 	},
 	{
 		'longitude': 343.38166666666666,
@@ -7909,7 +8671,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Aqr',
 		'desigNo': '73',
-		'bsNo': '8698'
+		'bsNo': '8698',
+		'serialNo': 375,
+		'main': true
 	},
 	{
 		'longitude': 28.08125,
@@ -7919,7 +8683,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cet',
 		'desigNo': '55',
-		'bsNo': '539'
+		'bsNo': '539',
+		'serialNo': 376,
+		'main': true
 	},
 	{
 		'longitude': 318.87291666666664,
@@ -7929,7 +8695,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Cyg',
 		'desigNo': '65',
-		'bsNo': '8130'
+		'bsNo': '8130',
+		'serialNo': 377,
+		'main': true
 	},
 	{
 		'longitude': 245.67333333333335,
@@ -7939,7 +8707,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Her',
 		'desigNo': '20',
-		'bsNo': '6095'
+		'bsNo': '6095',
+		'serialNo': 378,
+		'main': true
 	},
 	{
 		'longitude': 136.19,
@@ -7948,7 +8718,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3614'
+		'bsNo': '3614',
+		'serialNo': 379,
+		'main': false
 	},
 	{
 		'longitude': 267.1925,
@@ -7958,7 +8730,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Oph',
 		'desigNo': '62',
-		'bsNo': '6629'
+		'bsNo': '6629',
+		'serialNo': 380,
+		'main': true
 	},
 	{
 		'longitude': 338.00416666666666,
@@ -7968,7 +8742,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Lac',
 		'desigNo': '7',
-		'bsNo': '8585'
+		'bsNo': '8585',
+		'serialNo': 381,
+		'main': true
 	},
 	{
 		'longitude': 88.01875,
@@ -7978,7 +8754,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Lep',
 		'desigNo': '15',
-		'bsNo': '2035'
+		'bsNo': '2035',
+		'serialNo': 382,
+		'main': true
 	},
 	{
 		'longitude': 83.44458333333333,
@@ -7988,7 +8766,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1922'
+		'bsNo': '1922',
+		'serialNo': 383,
+		'main': true
 	},
 	{
 		'longitude': 286.4325,
@@ -7998,7 +8778,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Sgr',
 		'desigNo': '39',
-		'bsNo': '7217'
+		'bsNo': '7217',
+		'serialNo': 384,
+		'main': true
 	},
 	{
 		'longitude': 292.5366666666667,
@@ -8008,7 +8790,9 @@ let allStars =
 		'letter': 'iota^2',
 		'constell': 'Cyg',
 		'desigNo': '10',
-		'bsNo': '7420'
+		'bsNo': '7420',
+		'serialNo': 385,
+		'main': true
 	},
 	{
 		'longitude': 130.30166666666668,
@@ -8017,7 +8801,9 @@ let allStars =
 		'b_v': 0.67,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3445'
+		'bsNo': '3445',
+		'serialNo': 386,
+		'main': false
 	},
 	{
 		'longitude': 321.91583333333335,
@@ -8027,7 +8813,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cap',
 		'desigNo': '34',
-		'bsNo': '8204'
+		'bsNo': '8204',
+		'serialNo': 387,
+		'main': true
 	},
 	{
 		'longitude': 331.95666666666665,
@@ -8037,7 +8825,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Peg',
 		'desigNo': '24',
-		'bsNo': '8430'
+		'bsNo': '8430',
+		'serialNo': 388,
+		'main': true
 	},
 	{
 		'longitude': 56.59708333333333,
@@ -8047,7 +8837,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Per',
 		'desigNo': '41',
-		'bsNo': '1135'
+		'bsNo': '1135',
+		'serialNo': 389,
+		'main': true
 	},
 	{
 		'longitude': 84.90625,
@@ -8057,7 +8849,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Ori',
 		'desigNo': '48',
-		'bsNo': '1931'
+		'bsNo': '1931',
+		'serialNo': 390,
+		'main': true
 	},
 	{
 		'longitude': 310.11291666666665,
@@ -8067,7 +8861,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Del',
 		'desigNo': '9',
-		'bsNo': '7906'
+		'bsNo': '7906',
+		'serialNo': 391,
+		'main': true
 	},
 	{
 		'longitude': 252.82625,
@@ -8077,7 +8873,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6229'
+		'bsNo': '6229',
+		'serialNo': 392,
+		'main': true
 	},
 	{
 		'longitude': 42.99666666666667,
@@ -8087,7 +8885,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Per',
 		'desigNo': '15',
-		'bsNo': '834'
+		'bsNo': '834',
+		'serialNo': 393,
+		'main': true
 	},
 	{
 		'longitude': 126.48041666666667,
@@ -8097,7 +8897,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '3347'
+		'bsNo': '3347',
+		'serialNo': 394,
+		'main': true
 	},
 	{
 		'longitude': 65.98666666666666,
@@ -8107,7 +8909,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Tau',
 		'desigNo': '61',
-		'bsNo': '1373'
+		'bsNo': '1373',
+		'serialNo': 395,
+		'main': true
 	},
 	{
 		'longitude': 111.70291666666667,
@@ -8117,7 +8921,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Gem',
 		'desigNo': '60',
-		'bsNo': '2821'
+		'bsNo': '2821',
+		'serialNo': 396,
+		'main': true
 	},
 	{
 		'longitude': 312.15541666666667,
@@ -8127,7 +8933,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Aqr',
 		'desigNo': '2',
-		'bsNo': '7950'
+		'bsNo': '7950',
+		'serialNo': 397,
+		'main': true
 	},
 	{
 		'longitude': 107.14833333333333,
@@ -8137,7 +8945,9 @@ let allStars =
 		'letter': 'gamma^2',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '2736'
+		'bsNo': '2736',
+		'serialNo': 398,
+		'main': true
 	},
 	{
 		'longitude': 220.49625,
@@ -8147,7 +8957,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Boo',
 		'desigNo': '30',
-		'bsNo': '5478'
+		'bsNo': '5478',
+		'serialNo': 399,
+		'main': true
 	},
 	{
 		'longitude': 163.5525,
@@ -8156,7 +8968,9 @@ let allStars =
 		'b_v': 0.95,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4257'
+		'bsNo': '4257',
+		'serialNo': 400,
+		'main': false
 	},
 	{
 		'longitude': 148.055,
@@ -8166,7 +8980,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'UMa',
 		'desigNo': '29',
-		'bsNo': '3888'
+		'bsNo': '3888',
+		'serialNo': 401,
+		'main': true
 	},
 	{
 		'longitude': 163.57166666666666,
@@ -8175,7 +8991,9 @@ let allStars =
 		'b_v': 1.04,
 		'constell': 'LMi',
 		'desigNo': '46',
-		'bsNo': '4247'
+		'bsNo': '4247',
+		'serialNo': 402,
+		'main': true
 	},
 	{
 		'longitude': 47.670833333333334,
@@ -8185,7 +9003,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Per',
 		'desigNo': '27',
-		'bsNo': '941'
+		'bsNo': '941',
+		'serialNo': 403,
+		'main': true
 	},
 	{
 		'longitude': 289.37666666666667,
@@ -8195,7 +9015,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Cyg',
 		'desigNo': '1',
-		'bsNo': '7328'
+		'bsNo': '7328',
+		'serialNo': 404,
+		'main': true
 	},
 	{
 		'longitude': 303.54583333333335,
@@ -8205,7 +9027,9 @@ let allStars =
 		'letter': 'omicron^1',
 		'constell': 'Cyg',
 		'desigNo': '31',
-		'bsNo': '7735'
+		'bsNo': '7735',
+		'serialNo': 405,
+		'main': true
 	},
 	{
 		'longitude': 48.205,
@@ -8215,7 +9039,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '963'
+		'bsNo': '963',
+		'serialNo': 406,
+		'main': true
 	},
 	{
 		'longitude': 233.91,
@@ -8225,7 +9051,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ser',
 		'desigNo': '13',
-		'bsNo': '5789'
+		'bsNo': '5789',
+		'serialNo': 407,
+		'main': true
 	},
 	{
 		'longitude': 157.13125,
@@ -8234,7 +9062,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4114'
+		'bsNo': '4114',
+		'serialNo': 408,
+		'main': false
 	},
 	{
 		'longitude': 69.05791666666667,
@@ -8244,7 +9074,9 @@ let allStars =
 		'letter': 'upsilon^2',
 		'constell': 'Eri',
 		'desigNo': '52',
-		'bsNo': '1464'
+		'bsNo': '1464',
+		'serialNo': 409,
+		'main': true
 	},
 	{
 		'longitude': 235.86958333333334,
@@ -8254,7 +9086,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'CrB',
 		'desigNo': '8',
-		'bsNo': '5849'
+		'bsNo': '5849',
+		'serialNo': 410,
+		'main': true
 	},
 	{
 		'longitude': 354.6066666666667,
@@ -8264,7 +9098,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'And',
 		'desigNo': '16',
-		'bsNo': '8961'
+		'bsNo': '8961',
+		'serialNo': 411,
+		'main': true
 	},
 	{
 		'longitude': 173.10625,
@@ -8274,7 +9110,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Dra',
 		'desigNo': '1',
-		'bsNo': '4434'
+		'bsNo': '4434',
+		'main': true,
+		'serialNo': 412
 	},
 	{
 		'longitude': 247.94958333333332,
@@ -8284,7 +9122,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Oph',
 		'desigNo': '10',
-		'bsNo': '6149'
+		'bsNo': '6149',
+		'serialNo': 413,
+		'main': true
 	},
 	{
 		'longitude': 139.98208333333332,
@@ -8293,7 +9133,9 @@ let allStars =
 		'b_v': 0.07,
 		'constell': 'Lyn',
 		'desigNo': '38',
-		'bsNo': '3690'
+		'bsNo': '3690',
+		'serialNo': 414,
+		'main': true
 	},
 	{
 		'longitude': 30.73875,
@@ -8303,7 +9145,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Psc',
 		'desigNo': '113',
-		'bsNo': '596'
+		'bsNo': '596',
+		'serialNo': 415,
+		'main': true
 	},
 	{
 		'longitude': 264.99,
@@ -8313,7 +9157,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Her',
 		'desigNo': '85',
-		'bsNo': '6588'
+		'bsNo': '6588',
+		'serialNo': 416,
+		'main': true
 	},
 	{
 		'longitude': 222.52916666666667,
@@ -8323,7 +9169,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '5470'
+		'bsNo': '5470',
+		'serialNo': 417,
+		'main': true
 	},
 	{
 		'longitude': 209.83541666666667,
@@ -8333,7 +9181,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5248'
+		'bsNo': '5248',
+		'serialNo': 418,
+		'main': true
 	},
 	{
 		'longitude': 156.73458333333335,
@@ -8343,7 +9193,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Hya',
 		'desigNo': '42',
-		'bsNo': '4094'
+		'bsNo': '4094',
+		'serialNo': 419,
+		'main': true
 	},
 	{
 		'longitude': 133.86041666666668,
@@ -8352,7 +9204,9 @@ let allStars =
 		'b_v': - 0.1,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3571'
+		'bsNo': '3571',
+		'serialNo': 420,
+		'main': false
 	},
 	{
 		'longitude': 56.355,
@@ -8362,7 +9216,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Per',
 		'desigNo': '38',
-		'bsNo': '1131'
+		'bsNo': '1131',
+		'serialNo': 421,
+		'main': true
 	},
 	{
 		'longitude': 56.10583333333334,
@@ -8372,7 +9228,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1175'
+		'bsNo': '1175',
+		'serialNo': 422,
+		'main': true
 	},
 	{
 		'longitude': 297.02625,
@@ -8382,7 +9240,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Dra',
 		'desigNo': '63',
-		'bsNo': '7582'
+		'bsNo': '7582',
+		'main': true,
+		'serialNo': 423
 	},
 	{
 		'longitude': 67.39416666666666,
@@ -8392,7 +9252,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Tau',
 		'desigNo': '77',
-		'bsNo': '1411'
+		'bsNo': '1411',
+		'serialNo': 424,
+		'main': true
 	},
 	{
 		'longitude': 159.51041666666666,
@@ -8401,7 +9263,9 @@ let allStars =
 		'b_v': 0.3,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4167'
+		'bsNo': '4167',
+		'serialNo': 425,
+		'main': false
 	},
 	{
 		'longitude': 272.05625,
@@ -8411,7 +9275,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Her',
 		'desigNo': '103',
-		'bsNo': '6779'
+		'bsNo': '6779',
+		'serialNo': 426,
+		'main': true
 	},
 	{
 		'longitude': 158.43291666666667,
@@ -8421,7 +9287,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Leo',
 		'desigNo': '47',
-		'bsNo': '4133'
+		'bsNo': '4133',
+		'serialNo': 427,
+		'main': true
 	},
 	{
 		'longitude': 188.38375,
@@ -8431,7 +9299,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4773'
+		'bsNo': '4773',
+		'serialNo': 428,
+		'main': true
 	},
 	{
 		'longitude': 273.7025,
@@ -8441,7 +9311,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Sgr',
 		'desigNo': '13',
-		'bsNo': '6812'
+		'bsNo': '6812',
+		'serialNo': 429,
+		'main': true
 	},
 	{
 		'longitude': 239.31583333333333,
@@ -8451,7 +9323,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Ser',
 		'desigNo': '41',
-		'bsNo': '5933'
+		'bsNo': '5933',
+		'serialNo': 430,
+		'main': true
 	},
 	{
 		'longitude': 63.645833333333336,
@@ -8461,7 +9335,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '1326'
+		'bsNo': '1326',
+		'serialNo': 431,
+		'main': true
 	},
 	{
 		'longitude': 153.86833333333334,
@@ -8470,7 +9346,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4023'
+		'bsNo': '4023',
+		'serialNo': 432,
+		'main': false
 	},
 	{
 		'longitude': 279.04,
@@ -8480,7 +9358,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '6973'
+		'bsNo': '6973',
+		'serialNo': 433,
+		'main': true
 	},
 	{
 		'longitude': 276.11125,
@@ -8489,7 +9369,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': 'Her',
 		'desigNo': '109',
-		'bsNo': '6895'
+		'bsNo': '6895',
+		'serialNo': 434,
+		'main': true
 	},
 	{
 		'longitude': 189.66666666666666,
@@ -8499,7 +9381,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4802'
+		'bsNo': '4802',
+		'serialNo': 435,
+		'main': true
 	},
 	{
 		'longitude': 86.925,
@@ -8509,7 +9393,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '2020'
+		'bsNo': '2020',
+		'serialNo': 436,
+		'main': true
 	},
 	{
 		'longitude': 188.555,
@@ -8519,7 +9405,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Dra',
 		'desigNo': '5',
-		'bsNo': '4787'
+		'bsNo': '4787',
+		'main': true,
+		'serialNo': 437
 	},
 	{
 		'longitude': 95.68833333333333,
@@ -8529,7 +9417,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '2296'
+		'bsNo': '2296',
+		'serialNo': 438,
+		'main': true
 	},
 	{
 		'longitude': 269.2133333333333,
@@ -8539,7 +9429,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Her',
 		'desigNo': '91',
-		'bsNo': '6695'
+		'bsNo': '6695',
+		'serialNo': 439,
+		'main': true
 	},
 	{
 		'longitude': 14.432916666666667,
@@ -8549,7 +9441,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'And',
 		'desigNo': '37',
-		'bsNo': '269'
+		'bsNo': '269',
+		'serialNo': 440,
+		'main': true
 	},
 	{
 		'longitude': 244.26083333333332,
@@ -8559,7 +9453,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '6030'
+		'bsNo': '6030',
+		'serialNo': 441,
+		'main': true
 	},
 	{
 		'longitude': 335.64,
@@ -8569,7 +9465,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Aqr',
 		'desigNo': '48',
-		'bsNo': '8518'
+		'bsNo': '8518',
+		'serialNo': 442,
+		'main': true
 	},
 	{
 		'longitude': 82.95875,
@@ -8579,7 +9477,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '1862'
+		'bsNo': '1862',
+		'serialNo': 443,
+		'main': true
 	},
 	{
 		'longitude': 249.04708333333335,
@@ -8589,7 +9489,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '6102'
+		'bsNo': '6102',
+		'serialNo': 444,
+		'main': true
 	},
 	{
 		'longitude': 69.74583333333334,
@@ -8598,7 +9500,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Eri',
 		'desigNo': '53',
-		'bsNo': '1481'
+		'bsNo': '1481',
+		'serialNo': 445,
+		'main': true
 	},
 	{
 		'longitude': 220.99625,
@@ -8608,7 +9512,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Vir',
 		'desigNo': '107',
-		'bsNo': '5487'
+		'bsNo': '5487',
+		'serialNo': 446,
+		'main': true
 	},
 	{
 		'longitude': 209.94208333333333,
@@ -8618,7 +9524,9 @@ let allStars =
 		'letter': 'upsilon^1',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5249'
+		'bsNo': '5249',
+		'serialNo': 447,
+		'main': true
 	},
 	{
 		'longitude': 298.3408333333333,
@@ -8628,7 +9536,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Aql',
 		'desigNo': '55',
-		'bsNo': '7570'
+		'bsNo': '7570',
+		'serialNo': 448,
+		'main': true
 	},
 	{
 		'longitude': 56.71791666666667,
@@ -8637,7 +9547,9 @@ let allStars =
 		'b_v': - 0.06,
 		'constell': 'Tau',
 		'desigNo': '20',
-		'bsNo': '1149'
+		'bsNo': '1149',
+		'serialNo': 449,
+		'main': true
 	},
 	{
 		'longitude': 239.49208333333334,
@@ -8647,7 +9559,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Sco',
 		'desigNo': '5',
-		'bsNo': '5928'
+		'bsNo': '5928',
+		'serialNo': 450,
+		'main': true
 	},
 	{
 		'longitude': 131.65541666666667,
@@ -8656,7 +9570,9 @@ let allStars =
 		'b_v': 0.02,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3487'
+		'bsNo': '3487',
+		'serialNo': 451,
+		'main': false
 	},
 	{
 		'longitude': 228.29,
@@ -8666,7 +9582,9 @@ let allStars =
 		'letter': 'kappa^1',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5646'
+		'bsNo': '5646',
+		'serialNo': 452,
+		'main': true
 	},
 	{
 		'longitude': 347.8358333333333,
@@ -8676,7 +9594,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8820'
+		'bsNo': '8820',
+		'serialNo': 453,
+		'main': true
 	},
 	{
 		'longitude': 2.5733333333333333,
@@ -8686,7 +9606,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '25'
+		'bsNo': '25',
+		'serialNo': 454,
+		'main': true
 	},
 	{
 		'longitude': 148.43875,
@@ -8696,7 +9618,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Leo',
 		'desigNo': '24',
-		'bsNo': '3905'
+		'bsNo': '3905',
+		'serialNo': 455,
+		'main': true
 	},
 	{
 		'longitude': 299.24083333333334,
@@ -8706,7 +9630,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cyg',
 		'desigNo': '21',
-		'bsNo': '7615'
+		'bsNo': '7615',
+		'serialNo': 456,
+		'main': true
 	},
 	{
 		'longitude': 103.715,
@@ -8716,7 +9642,9 @@ let allStars =
 		'letter': 'omicron^1',
 		'constell': 'CMa',
 		'desigNo': '16',
-		'bsNo': '2580'
+		'bsNo': '2580',
+		'serialNo': 457,
+		'main': true
 	},
 	{
 		'longitude': 138.81833333333333,
@@ -8726,7 +9654,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Hya',
 		'desigNo': '22',
-		'bsNo': '3665'
+		'bsNo': '3665',
+		'serialNo': 458,
+		'main': true
 	},
 	{
 		'longitude': 44.32083333333333,
@@ -8736,7 +9666,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Eri',
 		'desigNo': '3',
-		'bsNo': '874'
+		'bsNo': '874',
+		'serialNo': 459,
+		'main': true
 	},
 	{
 		'longitude': 185.20041666666665,
@@ -8746,7 +9678,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Vir',
 		'desigNo': '15',
-		'bsNo': '4689'
+		'bsNo': '4689',
+		'serialNo': 460,
+		'main': true
 	},
 	{
 		'longitude': 170.4525,
@@ -8756,7 +9690,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4390'
+		'bsNo': '4390',
+		'serialNo': 461,
+		'main': true
 	},
 	{
 		'longitude': 145.1875,
@@ -8766,7 +9702,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Hya',
 		'desigNo': '35',
-		'bsNo': '3845'
+		'bsNo': '3845',
+		'serialNo': 462,
+		'main': true
 	},
 	{
 		'longitude': 203.01625,
@@ -8775,7 +9713,9 @@ let allStars =
 		'b_v': 1.19,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5089'
+		'bsNo': '5089',
+		'serialNo': 463,
+		'main': false
 	},
 	{
 		'longitude': 234.12708333333333,
@@ -8785,7 +9725,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Lib',
 		'desigNo': '38',
-		'bsNo': '5787'
+		'bsNo': '5787',
+		'serialNo': 464,
+		'main': false
 	},
 	{
 		'longitude': 61.0225,
@@ -8795,7 +9737,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Tau',
 		'desigNo': '38',
-		'bsNo': '1251'
+		'bsNo': '1251',
+		'serialNo': 465,
+		'main': false
 	},
 	{
 		'longitude': 126.63375,
@@ -8804,7 +9748,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3314'
+		'bsNo': '3314',
+		'serialNo': 466,
+		'main': false
 	},
 	{
 		'longitude': 187.24833333333333,
@@ -8814,7 +9760,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4743'
+		'bsNo': '4743',
+		'serialNo': 467,
+		'main': false
 	},
 	{
 		'longitude': 245.06708333333333,
@@ -8824,7 +9772,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Her',
 		'desigNo': '22',
-		'bsNo': '6092'
+		'bsNo': '6092',
+		'serialNo': 468,
+		'main': false
 	},
 	{
 		'longitude': 255.24,
@@ -8834,7 +9784,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Her',
 		'desigNo': '58',
-		'bsNo': '6324'
+		'bsNo': '6324',
+		'serialNo': 469,
+		'main': false
 	},
 	{
 		'longitude': 319.1745833333333,
@@ -8844,7 +9796,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Equ',
 		'desigNo': '8',
-		'bsNo': '8131'
+		'bsNo': '8131',
+		'serialNo': 470,
+		'main': false
 	},
 	{
 		'longitude': 290.6716666666667,
@@ -8854,7 +9808,9 @@ let allStars =
 		'letter': 'rho^1',
 		'constell': 'Sgr',
 		'desigNo': '44',
-		'bsNo': '7340'
+		'bsNo': '7340',
+		'serialNo': 471,
+		'main': false
 	},
 	{
 		'longitude': 270.3804166666667,
@@ -8863,7 +9819,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'Oph',
 		'desigNo': '67',
-		'bsNo': '6714'
+		'bsNo': '6714',
+		'serialNo': 472,
+		'main': false
 	},
 	{
 		'longitude': 241.95833333333334,
@@ -8873,7 +9831,9 @@ let allStars =
 		'letter': 'omega^1',
 		'constell': 'Sco',
 		'desigNo': '9',
-		'bsNo': '5993'
+		'bsNo': '5993',
+		'serialNo': 473,
+		'main': false
 	},
 	{
 		'longitude': 6.765,
@@ -8883,7 +9843,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '100'
+		'bsNo': '100',
+		'serialNo': 474,
+		'main': false
 	},
 	{
 		'longitude': 167.33583333333334,
@@ -8893,7 +9855,9 @@ let allStars =
 		'letter': 'v382',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '4337'
+		'bsNo': '4337',
+		'serialNo': 475,
+		'main': false
 	},
 	{
 		'longitude': 22.994583333333335,
@@ -8903,7 +9867,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '440'
+		'bsNo': '440',
+		'serialNo': 476,
+		'main': false
 	},
 	{
 		'longitude': 43.8775,
@@ -8913,7 +9879,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Per',
 		'desigNo': '18',
-		'bsNo': '854'
+		'bsNo': '854',
+		'serialNo': 477,
+		'main': false
 	},
 	{
 		'longitude': 69.29875,
@@ -8923,7 +9891,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Eri',
 		'desigNo': '48',
-		'bsNo': '1463'
+		'bsNo': '1463',
+		'serialNo': 478,
+		'main': false
 	},
 	{
 		'longitude': 115.39875,
@@ -8933,7 +9903,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '3024'
+		'bsNo': '3024',
+		'serialNo': 479,
+		'main': false
 	},
 	{
 		'longitude': 17.279166666666665,
@@ -8943,7 +9915,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '338'
+		'bsNo': '338',
+		'serialNo': 480,
+		'main': false
 	},
 	{
 		'longitude': 314.45666666666665,
@@ -8953,7 +9927,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Cyg',
 		'desigNo': '58',
-		'bsNo': '8028'
+		'bsNo': '8028',
+		'serialNo': 481,
+		'main': false
 	},
 	{
 		'longitude': 131.41916666666665,
@@ -8963,7 +9939,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cnc',
 		'desigNo': '47',
-		'bsNo': '3461'
+		'bsNo': '3461',
+		'serialNo': 482,
+		'main': false
 	},
 	{
 		'longitude': 116.1275,
@@ -8972,7 +9950,9 @@ let allStars =
 		'b_v': 0.16,
 		'constell': 'Pup',
 		'desigNo': '3',
-		'bsNo': '2996'
+		'bsNo': '2996',
+		'serialNo': 483,
+		'main': false
 	},
 	{
 		'longitude': 115.52083333333333,
@@ -8982,7 +9962,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Mon',
 		'desigNo': '26',
-		'bsNo': '2970'
+		'bsNo': '2970',
+		'serialNo': 484,
+		'main': false
 	},
 	{
 		'longitude': 99.36208333333333,
@@ -8992,7 +9974,9 @@ let allStars =
 		'letter': 'nu^2',
 		'constell': 'CMa',
 		'desigNo': '7',
-		'bsNo': '2429'
+		'bsNo': '2429',
+		'serialNo': 485,
+		'main': false
 	},
 	{
 		'longitude': 31.24125,
@@ -9002,7 +9986,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '50',
 		'bsNo': '580',
-		'main': false
+		'main': false,
+		'serialNo': 486
 	},
 	{
 		'longitude': 62.48458333333333,
@@ -9012,7 +9997,9 @@ let allStars =
 		'letter': 'MX',
 		'constell': 'Per',
 		'desigNo': '48',
-		'bsNo': '1273'
+		'bsNo': '1273',
+		'serialNo': 487,
+		'main': false
 	},
 	{
 		'longitude': 137.91875,
@@ -9021,7 +10008,9 @@ let allStars =
 		'b_v': - 0.18,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3663'
+		'bsNo': '3663',
+		'serialNo': 488,
+		'main': false
 	},
 	{
 		'longitude': 304.00333333333333,
@@ -9031,7 +10020,9 @@ let allStars =
 		'letter': 'omicron^2',
 		'constell': 'Cyg',
 		'desigNo': '32',
-		'bsNo': '7751'
+		'bsNo': '7751',
+		'serialNo': 489,
+		'main': false
 	},
 	{
 		'longitude': 135.4425,
@@ -9040,7 +10031,9 @@ let allStars =
 		'b_v': 0.46,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3579'
+		'bsNo': '3579',
+		'serialNo': 490,
+		'main': false
 	},
 	{
 		'longitude': 89.92083333333333,
@@ -9050,7 +10043,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '2120'
+		'bsNo': '2120',
+		'serialNo': 491,
+		'main': false
 	},
 	{
 		'longitude': 290.97291666666666,
@@ -9060,7 +10055,9 @@ let allStars =
 		'letter': 'beta^1',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7337'
+		'bsNo': '7337',
+		'serialNo': 492,
+		'main': false
 	},
 	{
 		'longitude': 350.9716666666667,
@@ -9069,7 +10066,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Aqr',
 		'desigNo': '98',
-		'bsNo': '8892'
+		'bsNo': '8892',
+		'serialNo': 493,
+		'main': false
 	},
 	{
 		'longitude': 291.27375,
@@ -9079,7 +10078,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7348'
+		'bsNo': '7348',
+		'serialNo': 494,
+		'main': false
 	},
 	{
 		'longitude': 66.17375,
@@ -9088,7 +10089,9 @@ let allStars =
 		'b_v': 1.47,
 		'constell': 'Eri',
 		'desigNo': '43',
-		'bsNo': '1393'
+		'bsNo': '1393',
+		'serialNo': 495,
+		'main': false
 	},
 	{
 		'longitude': 238.01875,
@@ -9098,7 +10101,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Lup',
 		'desigNo': '5',
-		'bsNo': '5883'
+		'bsNo': '5883',
+		'serialNo': 496,
+		'main': false
 	},
 	{
 		'longitude': 130.19708333333332,
@@ -9108,7 +10113,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Pyx',
 		'desigNo': '',
-		'bsNo': '3438'
+		'bsNo': '3438',
+		'serialNo': 497,
+		'main': false
 	},
 	{
 		'longitude': 300.64666666666665,
@@ -9118,7 +10125,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7590'
+		'bsNo': '7590',
+		'serialNo': 498,
+		'main': false
 	},
 	{
 		'longitude': 337.57708333333335,
@@ -9128,7 +10137,9 @@ let allStars =
 		'letter': 'delta^1',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8556'
+		'bsNo': '8556',
+		'serialNo': 499,
+		'main': false
 	},
 	{
 		'longitude': 88.17583333333333,
@@ -9138,7 +10149,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Aur',
 		'desigNo': '32',
-		'bsNo': '2012'
+		'bsNo': '2012',
+		'serialNo': 500,
+		'main': false
 	},
 	{
 		'longitude': 183.14333333333335,
@@ -9148,7 +10161,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4638'
+		'bsNo': '4638',
+		'serialNo': 501,
+		'main': false
 	},
 	{
 		'longitude': 109.20458333333333,
@@ -9158,7 +10173,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '2803'
+		'bsNo': '2803',
+		'serialNo': 502,
+		'main': false
 	},
 	{
 		'longitude': 341.8441666666667,
@@ -9168,7 +10185,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Peg',
 		'desigNo': '47',
-		'bsNo': '8667'
+		'bsNo': '8667',
+		'serialNo': 503,
+		'main': false
 	},
 	{
 		'longitude': 60.02625,
@@ -9178,7 +10197,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Per',
 		'desigNo': '46',
-		'bsNo': '1228'
+		'bsNo': '1228',
+		'serialNo': 504,
+		'main': false
 	},
 	{
 		'longitude': 323.66,
@@ -9188,7 +10209,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Cyg',
 		'desigNo': '73',
-		'bsNo': '8252'
+		'bsNo': '8252',
+		'serialNo': 505,
+		'main': false
 	},
 	{
 		'longitude': 30.2075,
@@ -9198,7 +10221,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Cet',
 		'desigNo': '59',
-		'bsNo': '585'
+		'bsNo': '585',
+		'serialNo': 506,
+		'main': false
 	},
 	{
 		'longitude': 201.48083333333332,
@@ -9207,7 +10232,9 @@ let allStars =
 		'b_v': 0.17,
 		'constell': 'UMa',
 		'desigNo': '80',
-		'bsNo': '5062'
+		'bsNo': '5062',
+		'serialNo': 507,
+		'main': false
 	},
 	{
 		'longitude': 349.61,
@@ -9217,7 +10244,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '8848'
+		'bsNo': '8848',
+		'serialNo': 508,
+		'main': false
 	},
 	{
 		'longitude': 156.18458333333334,
@@ -9226,7 +10255,9 @@ let allStars =
 		'b_v': 0.37,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4102'
+		'bsNo': '4102',
+		'serialNo': 509,
+		'main': false
 	},
 	{
 		'longitude': 93.9275,
@@ -9236,7 +10267,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Mon',
 		'desigNo': '5',
-		'bsNo': '2227'
+		'bsNo': '2227',
+		'serialNo': 510,
+		'main': false
 	},
 	{
 		'longitude': 135.67958333333334,
@@ -9246,7 +10279,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '3615'
+		'bsNo': '3615',
+		'serialNo': 511,
+		'main': false
 	},
 	{
 		'longitude': 171.20875,
@@ -9256,7 +10291,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Leo',
 		'desigNo': '78',
-		'bsNo': '4399'
+		'bsNo': '4399',
+		'serialNo': 512,
+		'main': false
 	},
 	{
 		'longitude': 243.25375,
@@ -9266,7 +10303,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Sco',
 		'desigNo': '14',
-		'bsNo': '6027'
+		'bsNo': '6027',
+		'serialNo': 513,
+		'main': false
 	},
 	{
 		'longitude': 307.52791666666667,
@@ -9275,7 +10314,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Cyg',
 		'desigNo': '41',
-		'bsNo': '7834'
+		'bsNo': '7834',
+		'serialNo': 514,
+		'main': false
 	},
 	{
 		'longitude': 245.28916666666666,
@@ -9285,7 +10326,9 @@ let allStars =
 		'letter': 'gamma^2',
 		'constell': 'Nor',
 		'desigNo': '',
-		'bsNo': '6072'
+		'bsNo': '6072',
+		'serialNo': 515,
+		'main': false
 	},
 	{
 		'longitude': 106.28666666666666,
@@ -9295,7 +10338,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Gem',
 		'desigNo': '43',
-		'bsNo': '2650'
+		'bsNo': '2650',
+		'serialNo': 516,
+		'main': false
 	},
 	{
 		'longitude': 281.2675,
@@ -9305,7 +10350,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '6982'
+		'bsNo': '6982',
+		'serialNo': 517,
+		'main': false
 	},
 	{
 		'longitude': 220.76333333333332,
@@ -9314,7 +10361,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5471'
+		'bsNo': '5471',
+		'serialNo': 518,
+		'main': false
 	},
 	{
 		'longitude': 71.59458333333333,
@@ -9324,7 +10373,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Eri',
 		'desigNo': '57',
-		'bsNo': '1520'
+		'bsNo': '1520',
+		'serialNo': 519,
+		'main': false
 	},
 	{
 		'longitude': 240.555,
@@ -9334,7 +10385,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Dra',
 		'desigNo': '13',
-		'bsNo': '5986'
+		'bsNo': '5986',
+		'main': true,
+		'serialNo': 520
 	},
 	{
 		'longitude': 108.88041666666666,
@@ -9344,7 +10397,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'CMa',
 		'desigNo': '28',
-		'bsNo': '2749'
+		'bsNo': '2749',
+		'serialNo': 521,
+		'main': false
 	},
 	{
 		'longitude': 26.192083333333333,
@@ -9354,7 +10409,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Per',
 		'desigNo': '',
-		'bsNo': '496'
+		'bsNo': '496',
+		'serialNo': 522,
+		'main': false
 	},
 	{
 		'longitude': 285.65375,
@@ -9363,7 +10420,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Aql',
 		'desigNo': '12',
-		'bsNo': '7193'
+		'bsNo': '7193',
+		'serialNo': 523,
+		'main': false
 	},
 	{
 		'longitude': 132.81875,
@@ -9373,7 +10432,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Pyx',
 		'desigNo': '',
-		'bsNo': '3518'
+		'bsNo': '3518',
+		'serialNo': 524,
+		'main': false
 	},
 	{
 		'longitude': 182.33,
@@ -9383,7 +10444,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Crv',
 		'desigNo': '1',
-		'bsNo': '4623'
+		'bsNo': '4623',
+		'serialNo': 525,
+		'main': false
 	},
 	{
 		'longitude': 285.1041666666667,
@@ -9393,7 +10456,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Aql',
 		'desigNo': '13',
-		'bsNo': '7176'
+		'bsNo': '7176',
+		'serialNo': 526,
+		'main': false
 	},
 	{
 		'longitude': 34.59,
@@ -9403,7 +10468,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Tri',
 		'desigNo': '9',
-		'bsNo': '664'
+		'bsNo': '664',
+		'serialNo': 527,
+		'main': false
 	},
 	{
 		'longitude': 76.24541666666667,
@@ -9413,7 +10480,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cam',
 		'desigNo': '10',
-		'bsNo': '1603'
+		'bsNo': '1603',
+		'serialNo': 528,
+		'main': false
 	},
 	{
 		'longitude': 271.58416666666665,
@@ -9422,7 +10491,9 @@ let allStars =
 		'b_v': 0.86,
 		'constell': 'Oph',
 		'desigNo': '70',
-		'bsNo': '6752'
+		'bsNo': '6752',
+		'serialNo': 529,
+		'main': false
 	},
 	{
 		'longitude': 193.90833333333333,
@@ -9432,7 +10503,9 @@ let allStars =
 		'letter': 'mu^1',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4898'
+		'bsNo': '4898',
+		'serialNo': 530,
+		'main': false
 	},
 	{
 		'longitude': 308.51208333333335,
@@ -9442,7 +10515,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Del',
 		'desigNo': '2',
-		'bsNo': '7852'
+		'bsNo': '7852',
+		'serialNo': 531,
+		'main': false
 	},
 	{
 		'longitude': 0.05291666666666666,
@@ -9452,7 +10527,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Psc',
 		'desigNo': '28',
-		'bsNo': '9072'
+		'bsNo': '9072',
+		'serialNo': 532,
+		'main': false
 	},
 	{
 		'longitude': 131.93833333333333,
@@ -9462,7 +10539,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Cnc',
 		'desigNo': '48',
-		'bsNo': '3475'
+		'bsNo': '3475',
+		'serialNo': 533,
+		'main': false
 	},
 	{
 		'longitude': 339.06375,
@@ -9472,7 +10551,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Aqr',
 		'desigNo': '62',
-		'bsNo': '8597'
+		'bsNo': '8597',
+		'serialNo': 534,
+		'main': false
 	},
 	{
 		'longitude': 216.44791666666666,
@@ -9482,7 +10563,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Boo',
 		'desigNo': '23',
-		'bsNo': '5404'
+		'bsNo': '5404',
+		'serialNo': 535,
+		'main': false
 	},
 	{
 		'longitude': 63.180416666666666,
@@ -9492,7 +10575,9 @@ let allStars =
 		'letter': 'omicron^1',
 		'constell': 'Eri',
 		'desigNo': '38',
-		'bsNo': '1298'
+		'bsNo': '1298',
+		'serialNo': 536,
+		'main': false
 	},
 	{
 		'longitude': 176.68958333333333,
@@ -9502,7 +10587,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Vir',
 		'desigNo': '3',
-		'bsNo': '4517'
+		'bsNo': '4517',
+		'serialNo': 537,
+		'main': false
 	},
 	{
 		'longitude': 207.58041666666668,
@@ -9512,7 +10599,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Boo',
 		'desigNo': '5',
-		'bsNo': '5200'
+		'bsNo': '5200',
+		'serialNo': 538,
+		'main': false
 	},
 	{
 		'longitude': 47.585,
@@ -9522,7 +10611,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Per',
 		'desigNo': '',
-		'bsNo': '937'
+		'bsNo': '937',
+		'serialNo': 539,
+		'main': false
 	},
 	{
 		'longitude': 124.51208333333334,
@@ -9532,7 +10623,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '3318'
+		'bsNo': '3318',
+		'serialNo': 540,
+		'main': false
 	},
 	{
 		'longitude': 170.50958333333332,
@@ -9542,7 +10635,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Leo',
 		'desigNo': '77',
-		'bsNo': '4386'
+		'bsNo': '4386',
+		'serialNo': 541,
+		'main': false
 	},
 	{
 		'longitude': 215.40708333333333,
@@ -9552,7 +10647,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5367'
+		'bsNo': '5367',
+		'serialNo': 542,
+		'main': false
 	},
 	{
 		'longitude': 342.62916666666666,
@@ -9562,7 +10659,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Aqr',
 		'desigNo': '71',
-		'bsNo': '8679'
+		'bsNo': '8679',
+		'serialNo': 543,
+		'main': false
 	},
 	{
 		'longitude': 131.25625,
@@ -9571,7 +10670,9 @@ let allStars =
 		'b_v': 0.87,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3477'
+		'bsNo': '3477',
+		'serialNo': 544,
+		'main': false
 	},
 	{
 		'longitude': 219.76833333333335,
@@ -9581,7 +10682,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5453'
+		'bsNo': '5453',
+		'serialNo': 545,
+		'main': false
 	},
 	{
 		'longitude': 184.84958333333333,
@@ -9591,7 +10694,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4679'
+		'bsNo': '4679',
+		'serialNo': 546,
+		'main': false
 	},
 	{
 		'longitude': 221.18333333333334,
@@ -9600,7 +10705,9 @@ let allStars =
 		'b_v': 1.36,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5485'
+		'bsNo': '5485',
+		'serialNo': 547,
+		'main': false
 	},
 	{
 		'longitude': 74.33916666666667,
@@ -9610,7 +10717,9 @@ let allStars =
 		'letter': 'omicron^2',
 		'constell': 'Ori',
 		'desigNo': '9',
-		'bsNo': '1580'
+		'bsNo': '1580',
+		'serialNo': 548,
+		'main': false
 	},
 	{
 		'longitude': 171.43958333333333,
@@ -9620,7 +10729,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Crt',
 		'desigNo': '15',
-		'bsNo': '4405'
+		'bsNo': '4405',
+		'serialNo': 549,
+		'main': false
 	},
 	{
 		'longitude': 184.63291666666666,
@@ -9630,7 +10741,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4671'
+		'bsNo': '4671',
+		'serialNo': 550,
+		'main': false
 	},
 	{
 		'longitude': 114.24958333333333,
@@ -9640,7 +10753,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Gem',
 		'desigNo': '69',
-		'bsNo': '2905'
+		'bsNo': '2905',
+		'serialNo': 551,
+		'main': false
 	},
 	{
 		'longitude': 255.24583333333334,
@@ -9650,7 +10765,9 @@ let allStars =
 		'letter': 'epsilon^1',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6295'
+		'bsNo': '6295',
+		'serialNo': 552,
+		'main': false
 	},
 	{
 		'longitude': 227.5075,
@@ -9660,7 +10777,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5626'
+		'bsNo': '5626',
+		'serialNo': 553,
+		'main': false
 	},
 	{
 		'longitude': 337.45625,
@@ -9670,7 +10789,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cep',
 		'desigNo': '27',
-		'bsNo': '8571'
+		'bsNo': '8571',
+		'serialNo': 554,
+		'main': false
 	},
 	{
 		'longitude': 229.72458333333333,
@@ -9680,7 +10801,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cir',
 		'desigNo': '',
-		'bsNo': '5670'
+		'bsNo': '5670',
+		'serialNo': 555,
+		'main': false
 	},
 	{
 		'longitude': 214.23333333333332,
@@ -9690,7 +10813,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Vir',
 		'desigNo': '99',
-		'bsNo': '5338'
+		'bsNo': '5338',
+		'serialNo': 556,
+		'main': false
 	},
 	{
 		'longitude': 283.96708333333333,
@@ -9700,7 +10825,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Lyr',
 		'desigNo': '13',
-		'bsNo': '7157'
+		'bsNo': '7157',
+		'serialNo': 557,
+		'main': false
 	},
 	{
 		'longitude': 103.75083333333333,
@@ -9710,7 +10837,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'CMa',
 		'desigNo': '14',
-		'bsNo': '2574'
+		'bsNo': '2574',
+		'serialNo': 558,
+		'main': false
 	},
 	{
 		'longitude': 12.0675,
@@ -9720,7 +10849,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'And',
 		'desigNo': '34',
-		'bsNo': '215'
+		'bsNo': '215',
+		'serialNo': 559,
+		'main': false
 	},
 	{
 		'longitude': 143.73791666666668,
@@ -9729,7 +10860,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3825'
+		'bsNo': '3825',
+		'serialNo': 560,
+		'main': false
 	},
 	{
 		'longitude': 316.7320833333333,
@@ -9739,7 +10872,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cap',
 		'desigNo': '23',
-		'bsNo': '8075'
+		'bsNo': '8075',
+		'serialNo': 561,
+		'main': false
 	},
 	{
 		'longitude': 320.7241666666667,
@@ -9748,7 +10883,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': 'Peg',
 		'desigNo': '1',
-		'bsNo': '8173'
+		'bsNo': '8173',
+		'serialNo': 562,
+		'main': false
 	},
 	{
 		'longitude': 40.095416666666665,
@@ -9758,7 +10895,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cet',
 		'desigNo': '82',
-		'bsNo': '779'
+		'bsNo': '779',
+		'serialNo': 563,
+		'main': false
 	},
 	{
 		'longitude': 35.51625,
@@ -9768,7 +10907,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '705'
+		'bsNo': '705',
+		'serialNo': 564,
+		'main': false
 	},
 	{
 		'longitude': 165.15708333333333,
@@ -9778,7 +10919,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Crt',
 		'desigNo': '7',
-		'bsNo': '4287'
+		'bsNo': '4287',
+		'serialNo': 565,
+		'main': false
 	},
 	{
 		'longitude': 45.79083333333333,
@@ -9788,7 +10931,9 @@ let allStars =
 		'letter': 'tau^3',
 		'constell': 'Eri',
 		'desigNo': '11',
-		'bsNo': '919'
+		'bsNo': '919',
+		'serialNo': 566,
+		'main': false
 	},
 	{
 		'longitude': 237.38208333333333,
@@ -9798,7 +10943,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Ser',
 		'desigNo': '35',
-		'bsNo': '5879'
+		'bsNo': '5879',
+		'serialNo': 567,
+		'main': false
 	},
 	{
 		'longitude': 84.46708333333333,
@@ -9808,7 +10955,9 @@ let allStars =
 		'letter': 'phi^2',
 		'constell': 'Ori',
 		'desigNo': '40',
-		'bsNo': '1907'
+		'bsNo': '1907',
+		'serialNo': 568,
+		'main': false
 	},
 	{
 		'longitude': 277.5445833333333,
@@ -9818,7 +10967,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '6905'
+		'bsNo': '6905',
+		'serialNo': 569,
+		'main': false
 	},
 	{
 		'longitude': 24.457916666666666,
@@ -9828,7 +10979,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'And',
 		'desigNo': '50',
-		'bsNo': '458'
+		'bsNo': '458',
+		'serialNo': 570,
+		'main': false
 	},
 	{
 		'longitude': 117.44291666666666,
@@ -9837,7 +10990,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3055'
+		'bsNo': '3055',
+		'serialNo': 571,
+		'main': false
 	},
 	{
 		'longitude': 41.35125,
@@ -9847,7 +11002,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Per',
 		'desigNo': '13',
-		'bsNo': '799'
+		'bsNo': '799',
+		'serialNo': 572,
+		'main': false
 	},
 	{
 		'longitude': 287.8075,
@@ -9857,7 +11014,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'CrA',
 		'desigNo': '',
-		'bsNo': '7259'
+		'bsNo': '7259',
+		'serialNo': 573,
+		'main': false
 	},
 	{
 		'longitude': 106.1375,
@@ -9867,7 +11026,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'CMa',
 		'desigNo': '23',
-		'bsNo': '2657'
+		'bsNo': '2657',
+		'serialNo': 574,
+		'main': false
 	},
 	{
 		'longitude': 129.565,
@@ -9876,7 +11037,9 @@ let allStars =
 		'b_v': 0.11,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3426'
+		'bsNo': '3426',
+		'serialNo': 575,
+		'main': false
 	},
 	{
 		'longitude': 176.8425,
@@ -9885,7 +11048,9 @@ let allStars =
 		'b_v': 0.9,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4522'
+		'bsNo': '4522',
+		'serialNo': 576,
+		'main': false
 	},
 	{
 		'longitude': 40.33958333333333,
@@ -9895,7 +11060,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '794'
+		'bsNo': '794',
+		'serialNo': 577,
+		'main': false
 	},
 	{
 		'longitude': 345.47625,
@@ -9905,7 +11072,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8747'
+		'bsNo': '8747',
+		'serialNo': 578,
+		'main': false
 	},
 	{
 		'longitude': 148.08,
@@ -9915,7 +11084,9 @@ let allStars =
 		'letter': 'upsilon^1',
 		'constell': 'Hya',
 		'desigNo': '39',
-		'bsNo': '3903'
+		'bsNo': '3903',
+		'serialNo': 579,
+		'main': false
 	},
 	{
 		'longitude': 158.91541666666666,
@@ -9925,7 +11096,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '4174'
+		'bsNo': '4174',
+		'serialNo': 580,
+		'main': false
 	},
 	{
 		'longitude': 287.665,
@@ -9935,7 +11108,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'CrA',
 		'desigNo': '',
-		'bsNo': '7254'
+		'bsNo': '7254',
+		'serialNo': 581,
+		'main': false
 	},
 	{
 		'longitude': 234.58541666666667,
@@ -9945,7 +11120,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '5771'
+		'bsNo': '5771',
+		'serialNo': 582,
+		'main': false
 	},
 	{
 		'longitude': 39.96625,
@@ -9955,7 +11132,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '806'
+		'bsNo': '806',
+		'serialNo': 583,
+		'main': false
 	},
 	{
 		'longitude': 181.525,
@@ -9965,7 +11144,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Vir',
 		'desigNo': '9',
-		'bsNo': '4608'
+		'bsNo': '4608',
+		'serialNo': 584,
+		'main': false
 	},
 	{
 		'longitude': 337.69875,
@@ -9975,7 +11156,9 @@ let allStars =
 		'letter': 'delta^2',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8560'
+		'bsNo': '8560',
+		'serialNo': 585,
+		'main': false
 	},
 	{
 		'longitude': 299.11625,
@@ -9985,7 +11168,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7581'
+		'bsNo': '7581',
+		'serialNo': 586,
+		'main': false
 	},
 	{
 		'longitude': 64.0475,
@@ -9995,7 +11180,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Per',
 		'desigNo': '51',
-		'bsNo': '1303'
+		'bsNo': '1303',
+		'serialNo': 587,
+		'main': false
 	},
 	{
 		'longitude': 313.2158333333333,
@@ -10005,7 +11192,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Cap',
 		'desigNo': '18',
-		'bsNo': '7980'
+		'bsNo': '7980',
+		'serialNo': 588,
+		'main': false
 	},
 	{
 		'longitude': 90.83666666666667,
@@ -10015,7 +11204,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Ori',
 		'desigNo': '61',
-		'bsNo': '2124'
+		'bsNo': '2124',
+		'serialNo': 589,
+		'main': false
 	},
 	{
 		'longitude': 81.19791666666667,
@@ -10024,7 +11215,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Ori',
 		'desigNo': '29',
-		'bsNo': '1784'
+		'bsNo': '1784',
+		'serialNo': 590,
+		'main': false
 	},
 	{
 		'longitude': 355.2129166666667,
@@ -10034,7 +11227,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Psc',
 		'desigNo': '17',
-		'bsNo': '8969'
+		'bsNo': '8969',
+		'serialNo': 591,
+		'main': false
 	},
 	{
 		'longitude': 238.70625,
@@ -10044,7 +11239,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Lib',
 		'desigNo': '46',
-		'bsNo': '5908'
+		'bsNo': '5908',
+		'serialNo': 592,
+		'main': false
 	},
 	{
 		'longitude': 97.50041666666667,
@@ -10054,7 +11251,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Gem',
 		'desigNo': '18',
-		'bsNo': '2343'
+		'bsNo': '2343',
+		'serialNo': 593,
+		'main': false
 	},
 	{
 		'longitude': 341.9375,
@@ -10064,7 +11263,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '8630'
+		'bsNo': '8630',
+		'serialNo': 594,
+		'main': false
 	},
 	{
 		'longitude': 311.78208333333333,
@@ -10074,7 +11275,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Cap',
 		'desigNo': '16',
-		'bsNo': '7936'
+		'bsNo': '7936',
+		'serialNo': 595,
+		'main': false
 	},
 	{
 		'longitude': 326.36,
@@ -10084,7 +11287,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Peg',
 		'desigNo': '10',
-		'bsNo': '8315'
+		'bsNo': '8315',
+		'serialNo': 596,
+		'main': false
 	},
 	{
 		'longitude': 233.40916666666666,
@@ -10094,7 +11299,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'CrB',
 		'desigNo': '4',
-		'bsNo': '5778'
+		'bsNo': '5778',
+		'serialNo': 597,
+		'main': false
 	},
 	{
 		'longitude': 239.57833333333335,
@@ -10104,7 +11311,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'CrB',
 		'desigNo': '13',
-		'bsNo': '5947'
+		'bsNo': '5947',
+		'serialNo': 598,
+		'main': false
 	},
 	{
 		'longitude': 181.95166666666665,
@@ -10114,7 +11323,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4616'
+		'bsNo': '4616',
+		'serialNo': 599,
+		'main': false
 	},
 	{
 		'longitude': 129.64541666666668,
@@ -10124,7 +11335,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Hya',
 		'desigNo': '4',
-		'bsNo': '3410'
+		'bsNo': '3410',
+		'serialNo': 600,
+		'main': false
 	},
 	{
 		'longitude': 52.96041666666667,
@@ -10133,7 +11346,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': 'Tau',
 		'desigNo': '5',
-		'bsNo': '1066'
+		'bsNo': '1066',
+		'serialNo': 601,
+		'main': false
 	},
 	{
 		'longitude': 334.18375,
@@ -10142,7 +11357,9 @@ let allStars =
 		'b_v': 1.45,
 		'constell': 'Lac',
 		'desigNo': '1',
-		'bsNo': '8498'
+		'bsNo': '8498',
+		'serialNo': 602,
+		'main': false
 	},
 	{
 		'longitude': 56.842083333333335,
@@ -10152,7 +11369,9 @@ let allStars =
 		'letter': 'v971',
 		'constell': 'Tau',
 		'desigNo': '23',
-		'bsNo': '1156'
+		'bsNo': '1156',
+		'serialNo': 603,
+		'main': false
 	},
 	{
 		'longitude': 355.31875,
@@ -10162,7 +11381,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'And',
 		'desigNo': '19',
-		'bsNo': '8976'
+		'bsNo': '8976',
+		'serialNo': 604,
+		'main': false
 	},
 	{
 		'longitude': 108.18958333333333,
@@ -10172,7 +11393,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Mon',
 		'desigNo': '22',
-		'bsNo': '2714'
+		'bsNo': '2714',
+		'serialNo': 605,
+		'main': false
 	},
 	{
 		'longitude': 91.29625,
@@ -10181,7 +11404,9 @@ let allStars =
 		'b_v': 0.84,
 		'constell': 'Gem',
 		'desigNo': '1',
-		'bsNo': '2134'
+		'bsNo': '2134',
+		'serialNo': 606,
+		'main': false
 	},
 	{
 		'longitude': 112.55875,
@@ -10191,7 +11416,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Gem',
 		'desigNo': '62',
-		'bsNo': '2852'
+		'bsNo': '2852',
+		'serialNo': 607,
+		'main': false
 	},
 	{
 		'longitude': 261.86,
@@ -10200,7 +11427,9 @@ let allStars =
 		'b_v': 0.28,
 		'constell': 'Oph',
 		'desigNo': '44',
-		'bsNo': '6486'
+		'bsNo': '6486',
+		'serialNo': 608,
+		'main': false
 	},
 	{
 		'longitude': 8.502083333333333,
@@ -10211,7 +11440,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '15',
 		'bsNo': '130',
-		'main': false
+		'main': false,
+		'serialNo': 609
 	},
 	{
 		'longitude': 334.43916666666667,
@@ -10221,7 +11451,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Aqr',
 		'desigNo': '43',
-		'bsNo': '8499'
+		'bsNo': '8499',
+		'serialNo': 610,
+		'main': false
 	},
 	{
 		'longitude': 57.5275,
@@ -10230,7 +11462,9 @@ let allStars =
 		'b_v': 0.93,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1195'
+		'bsNo': '1195',
+		'serialNo': 611,
+		'main': false
 	},
 	{
 		'longitude': 213.45791666666668,
@@ -10240,7 +11474,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Vir',
 		'desigNo': '98',
-		'bsNo': '5315'
+		'bsNo': '5315',
+		'serialNo': 612,
+		'main': false
 	},
 	{
 		'longitude': 333.92125,
@@ -10250,7 +11486,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Cep',
 		'desigNo': '23',
-		'bsNo': '8494'
+		'bsNo': '8494',
+		'serialNo': 613,
+		'main': false
 	},
 	{
 		'longitude': 340.405,
@@ -10260,7 +11498,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'PsA',
 		'desigNo': '18',
-		'bsNo': '8628'
+		'bsNo': '8628',
+		'serialNo': 614,
+		'main': false
 	},
 	{
 		'longitude': 214.26208333333332,
@@ -10270,7 +11510,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Boo',
 		'desigNo': '19',
-		'bsNo': '5351'
+		'bsNo': '5351',
+		'serialNo': 615,
+		'main': false
 	},
 	{
 		'longitude': 249.3825,
@@ -10279,7 +11521,9 @@ let allStars =
 		'b_v': 1.54,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6166'
+		'bsNo': '6166',
+		'serialNo': 616,
+		'main': false
 	},
 	{
 		'longitude': 281.60375,
@@ -10288,7 +11532,9 @@ let allStars =
 		'b_v': 0.48,
 		'constell': 'Her',
 		'desigNo': '110',
-		'bsNo': '7061'
+		'bsNo': '7061',
+		'serialNo': 617,
+		'main': false
 	},
 	{
 		'longitude': 207.61625,
@@ -10298,7 +11544,9 @@ let allStars =
 		'letter': 'v806',
 		'constell': 'Cen',
 		'desigNo': '2',
-		'bsNo': '5192'
+		'bsNo': '5192',
+		'serialNo': 618,
+		'main': false
 	},
 	{
 		'longitude': 341.89208333333335,
@@ -10308,7 +11556,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Peg',
 		'desigNo': '46',
-		'bsNo': '8665'
+		'bsNo': '8665',
+		'serialNo': 619,
+		'main': false
 	},
 	{
 		'longitude': 119.40291666666667,
@@ -10317,7 +11567,9 @@ let allStars =
 		'b_v': 0.72,
 		'constell': 'Pup',
 		'desigNo': '11',
-		'bsNo': '3102'
+		'bsNo': '3102',
+		'serialNo': 620,
+		'main': false
 	},
 	{
 		'longitude': 344.22833333333335,
@@ -10327,7 +11579,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'PsA',
 		'desigNo': '23',
-		'bsNo': '8720'
+		'bsNo': '8720',
+		'serialNo': 621,
+		'main': false
 	},
 	{
 		'longitude': 82.93041666666667,
@@ -10336,7 +11590,9 @@ let allStars =
 		'b_v': - 0.14,
 		'constell': 'Ori',
 		'desigNo': '32',
-		'bsNo': '1839'
+		'bsNo': '1839',
+		'serialNo': 622,
+		'main': false
 	},
 	{
 		'longitude': 248.66708333333332,
@@ -10346,7 +11602,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Her',
 		'desigNo': '35',
-		'bsNo': '6168'
+		'bsNo': '6168',
+		'serialNo': 623,
+		'main': false
 	},
 	{
 		'longitude': 157.2225,
@@ -10356,7 +11614,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'LMi',
 		'desigNo': '31',
-		'bsNo': '4100'
+		'bsNo': '4100',
+		'serialNo': 624,
+		'main': false
 	},
 	{
 		'longitude': 307.46791666666667,
@@ -10366,7 +11626,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cep',
 		'desigNo': '2',
-		'bsNo': '7850'
+		'bsNo': '7850',
+		'serialNo': 625,
+		'main': false
 	},
 	{
 		'longitude': 66.60375,
@@ -10376,7 +11638,9 @@ let allStars =
 		'letter': 'kappa^1',
 		'constell': 'Tau',
 		'desigNo': '65',
-		'bsNo': '1387'
+		'bsNo': '1387',
+		'serialNo': 626,
+		'main': false
 	},
 	{
 		'longitude': 52.625,
@@ -10385,7 +11649,9 @@ let allStars =
 		'b_v': 0.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1035'
+		'bsNo': '1035',
+		'serialNo': 627,
+		'main': false
 	},
 	{
 		'longitude': 251.05916666666667,
@@ -10396,7 +11662,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '22',
 		'bsNo': '6322',
-		'main': true
+		'main': true,
+		'serialNo': 628
 	},
 	{
 		'longitude': 321.96708333333333,
@@ -10406,7 +11673,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '8181'
+		'bsNo': '8181',
+		'serialNo': 629,
+		'main': false
 	},
 	{
 		'longitude': 241.93666666666667,
@@ -10416,7 +11685,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5987'
+		'bsNo': '5987',
+		'serialNo': 630,
+		'main': false
 	},
 	{
 		'longitude': 118.45416666666667,
@@ -10425,7 +11696,9 @@ let allStars =
 		'b_v': - 0.13,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3090'
+		'bsNo': '3090',
+		'serialNo': 631,
+		'main': false
 	},
 	{
 		'longitude': 56.900416666666665,
@@ -10435,7 +11708,9 @@ let allStars =
 		'letter': 'tau^6',
 		'constell': 'Eri',
 		'desigNo': '27',
-		'bsNo': '1173'
+		'bsNo': '1173',
+		'serialNo': 632,
+		'main': false
 	},
 	{
 		'longitude': 319.52625,
@@ -10445,7 +11720,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Cyg',
 		'desigNo': '67',
-		'bsNo': '8143'
+		'bsNo': '8143',
+		'serialNo': 633,
+		'main': false
 	},
 	{
 		'longitude': 283.4583333333333,
@@ -10455,7 +11732,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7074'
+		'bsNo': '7074',
+		'serialNo': 634,
+		'main': false
 	},
 	{
 		'longitude': 311.59625,
@@ -10464,7 +11743,9 @@ let allStars =
 		'b_v': 1.05,
 		'constell': 'Cyg',
 		'desigNo': '52',
-		'bsNo': '7942'
+		'bsNo': '7942',
+		'serialNo': 635,
+		'main': false
 	},
 	{
 		'longitude': 247.01,
@@ -10474,7 +11755,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Oph',
 		'desigNo': '7',
-		'bsNo': '6118'
+		'bsNo': '6118',
+		'serialNo': 636,
+		'main': false
 	},
 	{
 		'longitude': 282.0258333333333,
@@ -10484,7 +11767,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '7063'
+		'bsNo': '7063',
+		'serialNo': 637,
+		'main': false
 	},
 	{
 		'longitude': 275.12625,
@@ -10494,7 +11779,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Dra',
 		'desigNo': '43',
-		'bsNo': '6920'
+		'bsNo': '6920',
+		'main': true,
+		'serialNo': 638
 	},
 	{
 		'longitude': 348.8070833333333,
@@ -10504,7 +11791,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Aqr',
 		'desigNo': '90',
-		'bsNo': '8834'
+		'bsNo': '8834',
+		'serialNo': 639,
+		'main': false
 	},
 	{
 		'longitude': 283.77916666666664,
@@ -10514,7 +11803,9 @@ let allStars =
 		'letter': 'delta^2',
 		'constell': 'Lyr',
 		'desigNo': '12',
-		'bsNo': '7139'
+		'bsNo': '7139',
+		'serialNo': 640,
+		'main': false
 	},
 	{
 		'longitude': 42.92375,
@@ -10523,7 +11814,9 @@ let allStars =
 		'b_v': 0.34,
 		'constell': 'Per',
 		'desigNo': '16',
-		'bsNo': '840'
+		'bsNo': '840',
+		'serialNo': 641,
+		'main': false
 	},
 	{
 		'longitude': 5.242916666666667,
@@ -10533,7 +11826,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '77'
+		'bsNo': '77',
+		'serialNo': 642,
+		'main': false
 	},
 	{
 		'longitude': 116.10083333333333,
@@ -10543,7 +11838,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Gem',
 		'desigNo': '75',
-		'bsNo': '2973'
+		'bsNo': '2973',
+		'serialNo': 643,
+		'main': false
 	},
 	{
 		'longitude': 210.63458333333332,
@@ -10553,7 +11850,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Vir',
 		'desigNo': '93',
-		'bsNo': '5264'
+		'bsNo': '5264',
+		'serialNo': 644,
+		'main': false
 	},
 	{
 		'longitude': 206.67166666666665,
@@ -10562,7 +11861,9 @@ let allStars =
 		'b_v': 0.39,
 		'constell': 'Cen',
 		'desigNo': '1',
-		'bsNo': '5168'
+		'bsNo': '5168',
+		'serialNo': 645,
+		'main': false
 	},
 	{
 		'longitude': 326.0108333333333,
@@ -10572,7 +11873,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Cep',
 		'desigNo': '',
-		'bsNo': '8316'
+		'bsNo': '8316',
+		'serialNo': 646,
+		'main': false
 	},
 	{
 		'longitude': 326.86041666666665,
@@ -10582,7 +11885,9 @@ let allStars =
 		'letter': 'pi^2',
 		'constell': 'Cyg',
 		'desigNo': '81',
-		'bsNo': '8335'
+		'bsNo': '8335',
+		'serialNo': 647,
+		'main': false
 	},
 	{
 		'longitude': 198.17208333333335,
@@ -10592,7 +11897,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Com',
 		'desigNo': '43',
-		'bsNo': '4983'
+		'bsNo': '4983',
+		'serialNo': 648,
+		'main': false
 	},
 	{
 		'longitude': 242.33041666666668,
@@ -10602,7 +11909,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Her',
 		'desigNo': '11',
-		'bsNo': '6023'
+		'bsNo': '6023',
+		'serialNo': 649,
+		'main': false
 	},
 	{
 		'longitude': 251.40416666666667,
@@ -10612,7 +11921,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '6163'
+		'bsNo': '6163',
+		'serialNo': 650,
+		'main': false
 	},
 	{
 		'longitude': 349.20166666666665,
@@ -10622,7 +11933,9 @@ let allStars =
 		'letter': 'psi^1',
 		'constell': 'Aqr',
 		'desigNo': '91',
-		'bsNo': '8841'
+		'bsNo': '8841',
+		'serialNo': 651,
+		'main': false
 	},
 	{
 		'longitude': 184.8525,
@@ -10632,7 +11945,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '4674'
+		'bsNo': '4674',
+		'serialNo': 652,
+		'main': false
 	},
 	{
 		'longitude': 41.23916666666667,
@@ -10642,7 +11957,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Cet',
 		'desigNo': '89',
-		'bsNo': '811'
+		'bsNo': '811',
+		'serialNo': 653,
+		'main': false
 	},
 	{
 		'longitude': 17.871666666666666,
@@ -10651,7 +11968,9 @@ let allStars =
 		'b_v': 1.21,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '285'
+		'bsNo': '285',
+		'serialNo': 654,
+		'main': false
 	},
 	{
 		'longitude': 265.5995833333333,
@@ -10661,7 +11980,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Ser',
 		'desigNo': '56',
-		'bsNo': '6581'
+		'bsNo': '6581',
+		'serialNo': 655,
+		'main': false
 	},
 	{
 		'longitude': 248.1325,
@@ -10670,7 +11991,9 @@ let allStars =
 		'b_v': - 0.17,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6143'
+		'bsNo': '6143',
+		'serialNo': 656,
+		'main': false
 	},
 	{
 		'longitude': 36.906666666666666,
@@ -10680,7 +12003,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Eri',
 		'desigNo': '',
-		'bsNo': '721'
+		'bsNo': '721',
+		'serialNo': 657,
+		'main': false
 	},
 	{
 		'longitude': 188.6425,
@@ -10690,7 +12015,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'CVn',
 		'desigNo': '8',
-		'bsNo': '4785'
+		'bsNo': '4785',
+		'serialNo': 658,
+		'main': false
 	},
 	{
 		'longitude': 326.48875,
@@ -10700,7 +12027,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Cep',
 		'desigNo': '10',
-		'bsNo': '8334'
+		'bsNo': '8334',
+		'serialNo': 659,
+		'main': false
 	},
 	{
 		'longitude': 193.60291666666666,
@@ -10709,7 +12038,9 @@ let allStars =
 		'b_v': 0.22,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4889'
+		'bsNo': '4889',
+		'serialNo': 660,
+		'main': false
 	},
 	{
 		'longitude': 126.00708333333333,
@@ -10718,7 +12049,9 @@ let allStars =
 		'b_v': 1.55,
 		'constell': 'Lyn',
 		'desigNo': '31',
-		'bsNo': '3275'
+		'bsNo': '3275',
+		'serialNo': 661,
+		'main': false
 	},
 	{
 		'longitude': 77.49625,
@@ -10728,7 +12061,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Eri',
 		'desigNo': '69',
-		'bsNo': '1679'
+		'bsNo': '1679',
+		'serialNo': 662,
+		'main': false
 	},
 	{
 		'longitude': 61.97375,
@@ -10738,7 +12073,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Per',
 		'desigNo': '47',
-		'bsNo': '1261'
+		'bsNo': '1261',
+		'serialNo': 663,
+		'main': false
 	},
 	{
 		'longitude': 216.87708333333333,
@@ -10748,7 +12085,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '5',
 		'bsNo': '5430',
-		'main': false
+		'main': false,
+		'serialNo': 664
 	},
 	{
 		'longitude': 69.47666666666667,
@@ -10757,7 +12095,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': 'Per',
 		'desigNo': '58',
-		'bsNo': '1454'
+		'bsNo': '1454',
+		'serialNo': 665,
+		'main': false
 	},
 	{
 		'longitude': 69.15416666666667,
@@ -10766,7 +12106,9 @@ let allStars =
 		'b_v': 0.18,
 		'constell': 'Tau',
 		'desigNo': '88',
-		'bsNo': '1458'
+		'bsNo': '1458',
+		'serialNo': 666,
+		'main': false
 	},
 	{
 		'longitude': 26.58,
@@ -10776,7 +12118,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Psc',
 		'desigNo': '110',
-		'bsNo': '510'
+		'bsNo': '510',
+		'serialNo': 667,
+		'main': false
 	},
 	{
 		'longitude': 73.95041666666667,
@@ -10786,7 +12130,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cam',
 		'desigNo': '9',
-		'bsNo': '1542'
+		'bsNo': '1542',
+		'serialNo': 668,
+		'main': false
 	},
 	{
 		'longitude': 17.631666666666668,
@@ -10796,7 +12142,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'And',
 		'desigNo': '42',
-		'bsNo': '335'
+		'bsNo': '335',
+		'serialNo': 669,
+		'main': false
 	},
 	{
 		'longitude': 64.12166666666667,
@@ -10806,7 +12154,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1338'
+		'bsNo': '1338',
+		'serialNo': 670,
+		'main': false
 	},
 	{
 		'longitude': 50.156666666666666,
@@ -10815,7 +12165,9 @@ let allStars =
 		'b_v': 0.71,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1008'
+		'bsNo': '1008',
+		'serialNo': 671,
+		'main': false
 	},
 	{
 		'longitude': 134.86083333333335,
@@ -10825,7 +12177,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cnc',
 		'desigNo': '65',
-		'bsNo': '3572'
+		'bsNo': '3572',
+		'serialNo': 672,
+		'main': false
 	},
 	{
 		'longitude': 53.64041666666667,
@@ -10835,7 +12189,9 @@ let allStars =
 		'letter': 'tau^5',
 		'constell': 'Eri',
 		'desigNo': '19',
-		'bsNo': '1088'
+		'bsNo': '1088',
+		'serialNo': 673,
+		'main': false
 	},
 	{
 		'longitude': 331.07458333333335,
@@ -10845,7 +12201,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Cep',
 		'desigNo': '17',
-		'bsNo': '8417'
+		'bsNo': '8417',
+		'serialNo': 674,
+		'main': false
 	},
 	{
 		'longitude': 264.43833333333333,
@@ -10854,7 +12212,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6546'
+		'bsNo': '6546',
+		'serialNo': 675,
+		'main': false
 	},
 	{
 		'longitude': 70.82458333333334,
@@ -10864,7 +12224,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Tau',
 		'desigNo': '94',
-		'bsNo': '1497'
+		'bsNo': '1497',
+		'serialNo': 676,
+		'main': false
 	},
 	{
 		'longitude': 69.78458333333333,
@@ -10873,7 +12235,9 @@ let allStars =
 		'b_v': 0.12,
 		'constell': 'Tau',
 		'desigNo': '90',
-		'bsNo': '1473'
+		'bsNo': '1473',
+		'serialNo': 677,
+		'main': false
 	},
 	{
 		'longitude': 15.963333333333333,
@@ -10883,7 +12247,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Psc',
 		'desigNo': '71',
-		'bsNo': '294'
+		'bsNo': '294',
+		'serialNo': 678,
+		'main': false
 	},
 	{
 		'longitude': 229.93958333333333,
@@ -10893,7 +12259,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5683'
+		'bsNo': '5683',
+		'serialNo': 679,
+		'main': false
 	},
 	{
 		'longitude': 311.8675,
@@ -10903,7 +12271,9 @@ let allStars =
 		'letter': 'gamma^2',
 		'constell': 'Del',
 		'desigNo': '12',
-		'bsNo': '7948'
+		'bsNo': '7948',
+		'serialNo': 680,
+		'main': false
 	},
 	{
 		'longitude': 196.98541666666668,
@@ -10913,7 +12283,9 @@ let allStars =
 		'letter': 'xi^2',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4942'
+		'bsNo': '4942',
+		'serialNo': 681,
+		'main': false
 	},
 	{
 		'longitude': 352.21416666666664,
@@ -10923,7 +12295,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Psc',
 		'desigNo': '10',
-		'bsNo': '8916'
+		'bsNo': '8916',
+		'serialNo': 682,
+		'main': false
 	},
 	{
 		'longitude': 41.47291666666667,
@@ -10933,7 +12307,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Cet',
 		'desigNo': '87',
-		'bsNo': '813'
+		'bsNo': '813',
+		'serialNo': 683,
+		'main': false
 	},
 	{
 		'longitude': 291.12,
@@ -10943,7 +12319,9 @@ let allStars =
 		'letter': 'beta^2',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7343'
+		'bsNo': '7343',
+		'serialNo': 684,
+		'main': false
 	},
 	{
 		'longitude': 64.12166666666667,
@@ -10953,7 +12331,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Tau',
 		'desigNo': '49',
-		'bsNo': '1320'
+		'bsNo': '1320',
+		'serialNo': 685,
+		'main': false
 	},
 	{
 		'longitude': 332.69166666666666,
@@ -10963,7 +12343,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Peg',
 		'desigNo': '29',
-		'bsNo': '8454'
+		'bsNo': '8454',
+		'serialNo': 686,
+		'main': false
 	},
 	{
 		'longitude': 303.4508333333333,
@@ -10972,7 +12354,9 @@ let allStars =
 		'b_v': 0.11,
 		'constell': 'Cyg',
 		'desigNo': '33',
-		'bsNo': '7740'
+		'bsNo': '7740',
+		'serialNo': 687,
+		'main': false
 	},
 	{
 		'longitude': 346.96458333333334,
@@ -10982,7 +12366,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8787'
+		'bsNo': '8787',
+		'serialNo': 688,
+		'main': false
 	},
 	{
 		'longitude': 144.86416666666668,
@@ -10991,7 +12377,9 @@ let allStars =
 		'b_v': 1.49,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3751'
+		'bsNo': '3751',
+		'serialNo': 689,
+		'main': false
 	},
 	{
 		'longitude': 262.11833333333334,
@@ -11000,7 +12388,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Oph',
 		'desigNo': '45',
-		'bsNo': '6492'
+		'bsNo': '6492',
+		'serialNo': 690,
+		'main': false
 	},
 	{
 		'longitude': 156.98875,
@@ -11010,7 +12400,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '4104'
+		'bsNo': '4104',
+		'serialNo': 691,
+		'main': false
 	},
 	{
 		'longitude': 320.8045833333333,
@@ -11020,7 +12412,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Cap',
 		'desigNo': '32',
-		'bsNo': '8167'
+		'bsNo': '8167',
+		'serialNo': 692,
+		'main': false
 	},
 	{
 		'longitude': 66.83958333333334,
@@ -11030,7 +12424,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Tau',
 		'desigNo': '69',
-		'bsNo': '1392'
+		'bsNo': '1392',
+		'serialNo': 693,
+		'main': false
 	},
 	{
 		'longitude': 354.75,
@@ -11040,7 +12436,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'And',
 		'desigNo': '17',
-		'bsNo': '8965'
+		'bsNo': '8965',
+		'serialNo': 694,
+		'main': false
 	},
 	{
 		'longitude': 331.845,
@@ -11050,7 +12448,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Aqr',
 		'desigNo': '33',
-		'bsNo': '8418'
+		'bsNo': '8418',
+		'serialNo': 695,
+		'main': false
 	},
 	{
 		'longitude': 338.12416666666667,
@@ -11060,7 +12460,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'PsA',
 		'desigNo': '17',
-		'bsNo': '8576'
+		'bsNo': '8576',
+		'serialNo': 696,
+		'main': false
 	},
 	{
 		'longitude': 160.00166666666667,
@@ -11069,7 +12471,9 @@ let allStars =
 		'b_v': 1.03,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4180'
+		'bsNo': '4180',
+		'serialNo': 697,
+		'main': false
 	},
 	{
 		'longitude': 178.44916666666666,
@@ -11079,7 +12483,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4552'
+		'bsNo': '4552',
+		'serialNo': 698,
+		'main': false
 	},
 	{
 		'longitude': 54.442083333333336,
@@ -11088,7 +12494,9 @@ let allStars =
 		'b_v': 0.58,
 		'constell': 'Tau',
 		'desigNo': '10',
-		'bsNo': '1101'
+		'bsNo': '1101',
+		'serialNo': 699,
+		'main': false
 	},
 	{
 		'longitude': 80.09541666666667,
@@ -11098,7 +12506,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Lep',
 		'desigNo': '6',
-		'bsNo': '1756'
+		'bsNo': '1756',
+		'serialNo': 700,
+		'main': false
 	},
 	{
 		'longitude': 235.86708333333334,
@@ -11109,7 +12519,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '16',
 		'bsNo': '5903',
-		'main': true
+		'main': true,
+		'serialNo': 701
 	},
 	{
 		'longitude': 248.03583333333333,
@@ -11119,7 +12530,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Oph',
 		'desigNo': '8',
-		'bsNo': '6147'
+		'bsNo': '6147',
+		'serialNo': 702,
+		'main': false
 	},
 	{
 		'longitude': 304.65416666666664,
@@ -11129,7 +12542,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Cap',
 		'desigNo': '5',
-		'bsNo': '7747'
+		'bsNo': '7747',
+		'serialNo': 703,
+		'main': false
 	},
 	{
 		'longitude': 90.30875,
@@ -11139,7 +12554,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Aur',
 		'desigNo': '35',
-		'bsNo': '2091'
+		'bsNo': '2091',
+		'serialNo': 704,
+		'main': false
 	},
 	{
 		'longitude': 215.39041666666665,
@@ -11148,7 +12565,9 @@ let allStars =
 		'b_v': 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5358'
+		'bsNo': '5358',
+		'serialNo': 705,
+		'main': false
 	},
 	{
 		'longitude': 174.46125,
@@ -11158,7 +12577,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Leo',
 		'desigNo': '91',
-		'bsNo': '4471'
+		'bsNo': '4471',
+		'serialNo': 706,
+		'main': false
 	},
 	{
 		'longitude': 164.13958333333332,
@@ -11167,7 +12588,9 @@ let allStars =
 		'b_v': 0.02,
 		'constell': 'Leo',
 		'desigNo': '54',
-		'bsNo': '4259'
+		'bsNo': '4259',
+		'serialNo': 707,
+		'main': false
 	},
 	{
 		'longitude': 66.62625,
@@ -11177,7 +12600,9 @@ let allStars =
 		'letter': 'v776',
 		'constell': 'Tau',
 		'desigNo': '68',
-		'bsNo': '1389'
+		'bsNo': '1389',
+		'serialNo': 708,
+		'main': false
 	},
 	{
 		'longitude': 37.27291666666667,
@@ -11187,7 +12612,9 @@ let allStars =
 		'letter': 'xi^2',
 		'constell': 'Cet',
 		'desigNo': '73',
-		'bsNo': '718'
+		'bsNo': '718',
+		'serialNo': 709,
+		'main': false
 	},
 	{
 		'longitude': 177.63666666666666,
@@ -11196,7 +12623,9 @@ let allStars =
 		'b_v': - 0.15,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4537'
+		'bsNo': '4537',
+		'serialNo': 710,
+		'main': false
 	},
 	{
 		'longitude': 188.24375,
@@ -11206,7 +12635,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Crv',
 		'desigNo': '8',
-		'bsNo': '4775'
+		'bsNo': '4775',
+		'serialNo': 711,
+		'main': false
 	},
 	{
 		'longitude': 14.862083333333333,
@@ -11216,7 +12647,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '280'
+		'bsNo': '280',
+		'serialNo': 712,
+		'main': false
 	},
 	{
 		'longitude': 131.03458333333333,
@@ -11226,7 +12659,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Hya',
 		'desigNo': '7',
-		'bsNo': '3454'
+		'bsNo': '3454',
+		'serialNo': 713,
+		'main': false
 	},
 	{
 		'longitude': 56.56333333333333,
@@ -11235,7 +12670,9 @@ let allStars =
 		'b_v': - 0.11,
 		'constell': 'Tau',
 		'desigNo': '19',
-		'bsNo': '1145'
+		'bsNo': '1145',
+		'serialNo': 714,
+		'main': false
 	},
 	{
 		'longitude': 309.81,
@@ -11244,7 +12681,9 @@ let allStars =
 		'b_v': 0.95,
 		'constell': 'Aql',
 		'desigNo': '71',
-		'bsNo': '7884'
+		'bsNo': '7884',
+		'serialNo': 715,
+		'main': false
 	},
 	{
 		'longitude': 242.10875,
@@ -11254,7 +12693,9 @@ let allStars =
 		'letter': 'omega^2',
 		'constell': 'Sco',
 		'desigNo': '10',
-		'bsNo': '5997'
+		'bsNo': '5997',
+		'serialNo': 716,
+		'main': false
 	},
 	{
 		'longitude': 217.48291666666665,
@@ -11264,7 +12705,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '5339'
+		'bsNo': '5339',
+		'serialNo': 717,
+		'main': false
 	},
 	{
 		'longitude': 231.28791666666666,
@@ -11274,7 +12717,9 @@ let allStars =
 		'letter': 'mu^1',
 		'constell': 'Boo',
 		'desigNo': '51',
-		'bsNo': '5733'
+		'bsNo': '5733',
+		'serialNo': 718,
+		'main': false
 	},
 	{
 		'longitude': 130.25083333333333,
@@ -11284,7 +12729,9 @@ let allStars =
 		'letter': 'v343',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3457'
+		'bsNo': '3457',
+		'serialNo': 719,
+		'main': false
 	},
 	{
 		'longitude': 54.43541666666667,
@@ -11294,7 +12741,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Per',
 		'desigNo': '37',
-		'bsNo': '1087'
+		'bsNo': '1087',
+		'serialNo': 720,
+		'main': false
 	},
 	{
 		'longitude': 94.12333333333333,
@@ -11304,7 +12753,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Aur',
 		'desigNo': '44',
-		'bsNo': '2219'
+		'bsNo': '2219',
+		'serialNo': 721,
+		'main': false
 	},
 	{
 		'longitude': 83.31,
@@ -11314,7 +12765,9 @@ let allStars =
 		'letter': 'CE',
 		'constell': 'Tau',
 		'desigNo': '119',
-		'bsNo': '1845'
+		'bsNo': '1845',
+		'serialNo': 722,
+		'main': false
 	},
 	{
 		'longitude': 260.4533333333333,
@@ -11324,7 +12777,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Ser',
 		'desigNo': '53',
-		'bsNo': '6446'
+		'bsNo': '6446',
+		'serialNo': 723,
+		'main': false
 	},
 	{
 		'longitude': 131.80083333333334,
@@ -11333,7 +12788,9 @@ let allStars =
 		'b_v': 0.9,
 		'constell': 'Hya',
 		'desigNo': '12',
-		'bsNo': '3484'
+		'bsNo': '3484',
+		'serialNo': 724,
+		'main': false
 	},
 	{
 		'longitude': 180.98166666666665,
@@ -11343,7 +12800,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Cru',
 		'desigNo': '',
-		'bsNo': '4599'
+		'bsNo': '4599',
+		'serialNo': 725,
+		'main': false
 	},
 	{
 		'longitude': 70.30208333333333,
@@ -11353,7 +12812,9 @@ let allStars =
 		'letter': 'DM',
 		'constell': 'Eri',
 		'desigNo': '54',
-		'bsNo': '1496'
+		'bsNo': '1496',
+		'serialNo': 726,
+		'main': false
 	},
 	{
 		'longitude': 143.17916666666667,
@@ -11363,7 +12824,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Leo',
 		'desigNo': '4',
-		'bsNo': '3773'
+		'bsNo': '3773',
+		'serialNo': 727,
+		'main': false
 	},
 	{
 		'longitude': 223.19708333333332,
@@ -11373,7 +12836,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5528'
+		'bsNo': '5528',
+		'serialNo': 728,
+		'main': false
 	},
 	{
 		'longitude': 275.11875,
@@ -11383,7 +12848,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Lyr',
 		'desigNo': '1',
-		'bsNo': '6872'
+		'bsNo': '6872',
+		'serialNo': 729,
+		'main': false
 	},
 	{
 		'longitude': 272.56625,
@@ -11393,7 +12860,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '6745'
+		'bsNo': '6745',
+		'serialNo': 730,
+		'main': false
 	},
 	{
 		'longitude': 112.27875,
@@ -11403,7 +12872,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'CMi',
 		'desigNo': '4',
-		'bsNo': '2854'
+		'bsNo': '2854',
+		'serialNo': 731,
+		'main': false
 	},
 	{
 		'longitude': 216.82833333333335,
@@ -11413,7 +12884,9 @@ let allStars =
 		'letter': 'tau^2',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5396'
+		'bsNo': '5396',
+		'serialNo': 732,
+		'main': false
 	},
 	{
 		'longitude': 193.52833333333334,
@@ -11422,7 +12895,9 @@ let allStars =
 		'b_v': 1.34,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4888'
+		'bsNo': '4888',
+		'serialNo': 733,
+		'main': false
 	},
 	{
 		'longitude': 281.94875,
@@ -11431,7 +12906,9 @@ let allStars =
 		'b_v': 0.15,
 		'constell': 'Her',
 		'desigNo': '111',
-		'bsNo': '7069'
+		'bsNo': '7069',
+		'serialNo': 734,
+		'main': false
 	},
 	{
 		'longitude': 9.455,
@@ -11441,7 +12918,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'And',
 		'desigNo': '29',
-		'bsNo': '154'
+		'bsNo': '154',
+		'serialNo': 735,
+		'main': false
 	},
 	{
 		'longitude': 337.56583333333333,
@@ -11450,7 +12929,9 @@ let allStars =
 		'b_v': 1.68,
 		'constell': 'Lac',
 		'desigNo': '5',
-		'bsNo': '8572'
+		'bsNo': '8572',
+		'serialNo': 736,
+		'main': false
 	},
 	{
 		'longitude': 326.335,
@@ -11459,7 +12940,9 @@ let allStars =
 		'b_v': 1.16,
 		'constell': 'Peg',
 		'desigNo': '9',
-		'bsNo': '8313'
+		'bsNo': '8313',
+		'serialNo': 737,
+		'main': false
 	},
 	{
 		'longitude': 18.045,
@@ -11470,7 +12953,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '33',
 		'bsNo': '343',
-		'main': false
+		'main': false,
+		'serialNo': 738
 	},
 	{
 		'longitude': 261.84583333333336,
@@ -11480,7 +12964,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Oph',
 		'desigNo': '49',
-		'bsNo': '6498'
+		'bsNo': '6498',
+		'serialNo': 739,
+		'main': false
 	},
 	{
 		'longitude': 281.34375,
@@ -11490,7 +12976,9 @@ let allStars =
 		'letter': 'zeta^1',
 		'constell': 'Lyr',
 		'desigNo': '6',
-		'bsNo': '7056'
+		'bsNo': '7056',
+		'serialNo': 740,
+		'main': false
 	},
 	{
 		'longitude': 210.70625,
@@ -11500,7 +12988,9 @@ let allStars =
 		'letter': 'upsilon^2',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5260'
+		'bsNo': '5260',
+		'serialNo': 741,
+		'main': false
 	},
 	{
 		'longitude': 125.02208333333333,
@@ -11510,7 +13000,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '3340'
+		'bsNo': '3340',
+		'serialNo': 742,
+		'main': false
 	},
 	{
 		'longitude': 234.80958333333334,
@@ -11520,7 +13012,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5797'
+		'bsNo': '5797',
+		'serialNo': 743,
+		'main': false
 	},
 	{
 		'longitude': 98.14625,
@@ -11530,7 +13024,9 @@ let allStars =
 		'letter': 'xi^1',
 		'constell': 'CMa',
 		'desigNo': '4',
-		'bsNo': '2387'
+		'bsNo': '2387',
+		'serialNo': 744,
+		'main': false
 	},
 	{
 		'longitude': 144.36333333333334,
@@ -11539,7 +13035,9 @@ let allStars =
 		'b_v': 0.17,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3836'
+		'bsNo': '3836',
+		'serialNo': 745,
+		'main': false
 	},
 	{
 		'longitude': 9.87125,
@@ -11549,7 +13047,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'And',
 		'desigNo': '30',
-		'bsNo': '163'
+		'bsNo': '163',
+		'serialNo': 746,
+		'main': false
 	},
 	{
 		'longitude': 86.20166666666667,
@@ -11559,7 +13059,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '2015'
+		'bsNo': '2015',
+		'serialNo': 747,
+		'main': false
 	},
 	{
 		'longitude': 139.17375,
@@ -11568,7 +13070,9 @@ let allStars =
 		'b_v': 1.6,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3696'
+		'bsNo': '3696',
+		'serialNo': 748,
+		'main': false
 	},
 	{
 		'longitude': 121.995,
@@ -11578,7 +13082,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '3223'
+		'bsNo': '3223',
+		'serialNo': 749,
+		'main': false
 	},
 	{
 		'longitude': 289.2441666666667,
@@ -11588,7 +13094,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Lyr',
 		'desigNo': '21',
-		'bsNo': '7314'
+		'bsNo': '7314',
+		'serialNo': 750,
+		'main': false
 	},
 	{
 		'longitude': 186.95208333333332,
@@ -11598,7 +13106,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Com',
 		'desigNo': '15',
-		'bsNo': '4737'
+		'bsNo': '4737',
+		'serialNo': 751,
+		'main': false
 	},
 	{
 		'longitude': 326.49625,
@@ -11608,7 +13118,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'PsA',
 		'desigNo': '9',
-		'bsNo': '8305'
+		'bsNo': '8305',
+		'serialNo': 752,
+		'main': false
 	},
 	{
 		'longitude': 72.89166666666667,
@@ -11618,7 +13130,9 @@ let allStars =
 		'letter': 'pi^2',
 		'constell': 'Ori',
 		'desigNo': '2',
-		'bsNo': '1544'
+		'bsNo': '1544',
+		'serialNo': 753,
+		'main': false
 	},
 	{
 		'longitude': 104.69666666666667,
@@ -11627,7 +13141,9 @@ let allStars =
 		'b_v': 0.85,
 		'constell': 'Lyn',
 		'desigNo': '15',
-		'bsNo': '2560'
+		'bsNo': '2560',
+		'serialNo': 754,
+		'main': false
 	},
 	{
 		'longitude': 229.725,
@@ -11636,7 +13152,9 @@ let allStars =
 		'b_v': 1.1,
 		'constell': 'Lup',
 		'desigNo': '2',
-		'bsNo': '5686'
+		'bsNo': '5686',
+		'serialNo': 755,
+		'main': false
 	},
 	{
 		'longitude': 98.84041666666667,
@@ -11645,7 +13163,9 @@ let allStars =
 		'b_v': - 0.02,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2435'
+		'bsNo': '2435',
+		'serialNo': 756,
+		'main': false
 	},
 	{
 		'longitude': 132.33958333333334,
@@ -11655,7 +13175,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Hya',
 		'desigNo': '13',
-		'bsNo': '3492'
+		'bsNo': '3492',
+		'serialNo': 757,
+		'main': false
 	},
 	{
 		'longitude': 261.66333333333336,
@@ -11666,7 +13188,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '23',
 		'bsNo': '6789',
-		'main': true
+		'main': true,
+		'serialNo': 758
 	},
 	{
 		'longitude': 48.15833333333333,
@@ -11676,7 +13199,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ari',
 		'desigNo': '57',
-		'bsNo': '951'
+		'bsNo': '951',
+		'serialNo': 759,
+		'main': false
 	},
 	{
 		'longitude': 276.20916666666665,
@@ -11686,7 +13211,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '6855'
+		'bsNo': '6855',
+		'serialNo': 760,
+		'main': false
 	},
 	{
 		'longitude': 33.4825,
@@ -11696,7 +13223,9 @@ let allStars =
 		'letter': 'xi^1',
 		'constell': 'Cet',
 		'desigNo': '65',
-		'bsNo': '649'
+		'bsNo': '649',
+		'serialNo': 761,
+		'main': false
 	},
 	{
 		'longitude': 73.43875,
@@ -11706,7 +13235,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Eri',
 		'desigNo': '61',
-		'bsNo': '1560'
+		'bsNo': '1560',
+		'serialNo': 762,
+		'main': false
 	},
 	{
 		'longitude': 61.43333333333333,
@@ -11715,7 +13246,9 @@ let allStars =
 		'b_v': 1.06,
 		'constell': 'Tau',
 		'desigNo': '37',
-		'bsNo': '1256'
+		'bsNo': '1256',
+		'serialNo': 763,
+		'main': false
 	},
 	{
 		'longitude': 8.084583333333333,
@@ -11725,7 +13258,9 @@ let allStars =
 		'letter': 'beta^1',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '126'
+		'bsNo': '126',
+		'serialNo': 764,
+		'main': false
 	},
 	{
 		'longitude': 294.4066666666667,
@@ -11735,7 +13270,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Aql',
 		'desigNo': '41',
-		'bsNo': '7447'
+		'bsNo': '7447',
+		'serialNo': 765,
+		'main': false
 	},
 	{
 		'longitude': 52.954166666666666,
@@ -11745,7 +13282,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Per',
 		'desigNo': '35',
-		'bsNo': '1052'
+		'bsNo': '1052',
+		'serialNo': 766,
+		'main': false
 	},
 	{
 		'longitude': 211.78041666666667,
@@ -11755,7 +13294,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5285'
+		'bsNo': '5285',
+		'serialNo': 767,
+		'main': false
 	},
 	{
 		'longitude': 89.53958333333334,
@@ -11765,7 +13306,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '2106'
+		'bsNo': '2106',
+		'serialNo': 768,
+		'main': false
 	},
 	{
 		'longitude': 78.51,
@@ -11775,7 +13318,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Lep',
 		'desigNo': '4',
-		'bsNo': '1705'
+		'bsNo': '1705',
+		'serialNo': 769,
+		'main': false
 	},
 	{
 		'longitude': 11.03375,
@@ -11785,7 +13330,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '191'
+		'bsNo': '191',
+		'serialNo': 770,
+		'main': false
 	},
 	{
 		'longitude': 122.36833333333334,
@@ -11795,7 +13342,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Mon',
 		'desigNo': '29',
-		'bsNo': '3188'
+		'bsNo': '3188',
+		'serialNo': 771,
+		'main': false
 	},
 	{
 		'longitude': 104.22958333333334,
@@ -11805,7 +13354,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'CMa',
 		'desigNo': '20',
-		'bsNo': '2596'
+		'bsNo': '2596',
+		'serialNo': 772,
+		'main': false
 	},
 	{
 		'longitude': 165.24041666666668,
@@ -11814,7 +13365,9 @@ let allStars =
 		'b_v': 0.12,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4293'
+		'bsNo': '4293',
+		'serialNo': 773,
+		'main': false
 	},
 	{
 		'longitude': 300.21791666666667,
@@ -11824,7 +13377,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7623'
+		'bsNo': '7623',
+		'serialNo': 774,
+		'main': false
 	},
 	{
 		'longitude': 109.85875,
@@ -11834,7 +13389,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'CMa',
 		'desigNo': '30',
-		'bsNo': '2782'
+		'bsNo': '2782',
+		'serialNo': 775,
+		'main': false
 	},
 	{
 		'longitude': 94.29375,
@@ -11844,7 +13401,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '2256'
+		'bsNo': '2256',
+		'serialNo': 776,
+		'main': false
 	},
 	{
 		'longitude': 272.37666666666667,
@@ -11853,7 +13412,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': 'Her',
 		'desigNo': '102',
-		'bsNo': '6787'
+		'bsNo': '6787',
+		'serialNo': 777,
+		'main': false
 	},
 	{
 		'longitude': 0.7145833333333333,
@@ -11863,7 +13424,9 @@ let allStars =
 		'letter': 'YY',
 		'constell': 'Psc',
 		'desigNo': '30',
-		'bsNo': '9089'
+		'bsNo': '9089',
+		'serialNo': 778,
+		'main': false
 	},
 	{
 		'longitude': 353.47625,
@@ -11873,7 +13436,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '8937'
+		'bsNo': '8937',
+		'serialNo': 779,
+		'main': false
 	},
 	{
 		'longitude': 302.06708333333336,
@@ -11883,7 +13448,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Cep',
 		'desigNo': '1',
-		'bsNo': '7750'
+		'bsNo': '7750',
+		'serialNo': 780,
+		'main': false
 	},
 	{
 		'longitude': 351.74083333333334,
@@ -11892,7 +13459,9 @@ let allStars =
 		'b_v': 1.46,
 		'constell': 'Aqr',
 		'desigNo': '99',
-		'bsNo': '8906'
+		'bsNo': '8906',
+		'serialNo': 781,
+		'main': false
 	},
 	{
 		'longitude': 197.71458333333334,
@@ -11902,7 +13471,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Vir',
 		'desigNo': '51',
-		'bsNo': '4963'
+		'bsNo': '4963',
+		'serialNo': 782,
+		'main': false
 	},
 	{
 		'longitude': 28.58625,
@@ -11912,7 +13483,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '555'
+		'bsNo': '555',
+		'serialNo': 783,
+		'main': false
 	},
 	{
 		'longitude': 57.78541666666667,
@@ -11922,7 +13495,9 @@ let allStars =
 		'letter': 'BE',
 		'constell': 'Cam',
 		'desigNo': '',
-		'bsNo': '1155'
+		'bsNo': '1155',
+		'serialNo': 784,
+		'main': false
 	},
 	{
 		'longitude': 83.94541666666667,
@@ -11932,7 +13507,9 @@ let allStars =
 		'letter': 'phi^1',
 		'constell': 'Ori',
 		'desigNo': '37',
-		'bsNo': '1876'
+		'bsNo': '1876',
+		'serialNo': 785,
+		'main': false
 	},
 	{
 		'longitude': 96.17375,
@@ -11941,7 +13518,9 @@ let allStars =
 		'b_v': 0.22,
 		'constell': 'Mon',
 		'desigNo': '8',
-		'bsNo': '2298'
+		'bsNo': '2298',
+		'serialNo': 786,
+		'main': false
 	},
 	{
 		'longitude': 152.20791666666668,
@@ -11950,7 +13529,9 @@ let allStars =
 		'b_v': 1.45,
 		'constell': 'Leo',
 		'desigNo': '31',
-		'bsNo': '3980'
+		'bsNo': '3980',
+		'serialNo': 787,
+		'main': false
 	},
 	{
 		'longitude': 253.70916666666668,
@@ -11960,7 +13541,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Oph',
 		'desigNo': '25',
-		'bsNo': '6281'
+		'bsNo': '6281',
+		'serialNo': 788,
+		'main': false
 	},
 	{
 		'longitude': 88.855,
@@ -11970,7 +13553,9 @@ let allStars =
 		'letter': 'chi^1',
 		'constell': 'Ori',
 		'desigNo': '54',
-		'bsNo': '2047'
+		'bsNo': '2047',
+		'serialNo': 789,
+		'main': false
 	},
 	{
 		'longitude': 120.79375,
@@ -11979,7 +13564,9 @@ let allStars =
 		'b_v': 1.25,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3145'
+		'bsNo': '3145',
+		'serialNo': 790,
+		'main': false
 	},
 	{
 		'longitude': 295.45875,
@@ -11989,7 +13576,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Sge',
 		'desigNo': '6',
-		'bsNo': '7488'
+		'bsNo': '7488',
+		'serialNo': 791,
+		'main': false
 	},
 	{
 		'longitude': 225.94666666666666,
@@ -11998,7 +13587,9 @@ let allStars =
 		'b_v': 1.03,
 		'constell': 'Vir',
 		'desigNo': '110',
-		'bsNo': '5601'
+		'bsNo': '5601',
+		'serialNo': 792,
+		'main': false
 	},
 	{
 		'longitude': 260.51416666666665,
@@ -12008,7 +13599,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Oph',
 		'desigNo': '40',
-		'bsNo': '6445'
+		'bsNo': '6445',
+		'serialNo': 793,
+		'main': false
 	},
 	{
 		'longitude': 295.21958333333333,
@@ -12018,7 +13611,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Sge',
 		'desigNo': '5',
-		'bsNo': '7479'
+		'bsNo': '7479',
+		'serialNo': 794,
+		'main': false
 	},
 	{
 		'longitude': 320.2758333333333,
@@ -12028,7 +13623,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '8140'
+		'bsNo': '8140',
+		'serialNo': 795,
+		'main': false
 	},
 	{
 		'longitude': 117.20333333333333,
@@ -12038,7 +13635,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '3034'
+		'bsNo': '3034',
+		'serialNo': 796,
+		'main': false
 	},
 	{
 		'longitude': 329.77416666666664,
@@ -12048,7 +13647,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '8368'
+		'bsNo': '8368',
+		'serialNo': 797,
+		'main': false
 	},
 	{
 		'longitude': 284.68625,
@@ -12058,7 +13659,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '7107'
+		'bsNo': '7107',
+		'serialNo': 798,
+		'main': false
 	},
 	{
 		'longitude': 14.53625,
@@ -12068,7 +13671,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'And',
 		'desigNo': '38',
-		'bsNo': '271'
+		'bsNo': '271',
+		'serialNo': 799,
+		'main': false
 	},
 	{
 		'longitude': 122.45208333333333,
@@ -12077,7 +13682,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': 'Pup',
 		'desigNo': '16',
-		'bsNo': '3192'
+		'bsNo': '3192',
+		'serialNo': 800,
+		'main': false
 	},
 	{
 		'longitude': 349.94125,
@@ -12087,7 +13694,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '8863'
+		'bsNo': '8863',
+		'serialNo': 801,
+		'main': false
 	},
 	{
 		'longitude': 216.03041666666667,
@@ -12097,7 +13706,9 @@ let allStars =
 		'letter': 'v761',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5378'
+		'bsNo': '5378',
+		'serialNo': 802,
+		'main': false
 	},
 	{
 		'longitude': 349.7029166666667,
@@ -12107,7 +13718,9 @@ let allStars =
 		'letter': 'psi^2',
 		'constell': 'Aqr',
 		'desigNo': '93',
-		'bsNo': '8858'
+		'bsNo': '8858',
+		'serialNo': 803,
+		'main': false
 	},
 	{
 		'longitude': 347.1145833333333,
@@ -12117,7 +13730,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Cep',
 		'desigNo': '33',
-		'bsNo': '8819'
+		'bsNo': '8819',
+		'serialNo': 804,
+		'main': false
 	},
 	{
 		'longitude': 102.55875,
@@ -12127,7 +13742,9 @@ let allStars =
 		'letter': 'v415',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '2554'
+		'bsNo': '2554',
+		'serialNo': 805,
+		'main': false
 	},
 	{
 		'longitude': 262.8616666666667,
@@ -12137,7 +13754,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Her',
 		'desigNo': '76',
-		'bsNo': '6526'
+		'bsNo': '6526',
+		'serialNo': 806,
+		'main': false
 	},
 	{
 		'longitude': 269.79333333333335,
@@ -12147,7 +13766,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Her',
 		'desigNo': '94',
-		'bsNo': '6707'
+		'bsNo': '6707',
+		'serialNo': 807,
+		'main': false
 	},
 	{
 		'longitude': 319.65958333333333,
@@ -12157,7 +13778,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Cyg',
 		'desigNo': '66',
-		'bsNo': '8146'
+		'bsNo': '8146',
+		'serialNo': 808,
+		'main': false
 	},
 	{
 		'longitude': 108.06291666666667,
@@ -12167,7 +13790,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Gem',
 		'desigNo': '46',
-		'bsNo': '2697'
+		'bsNo': '2697',
+		'serialNo': 809,
+		'main': false
 	},
 	{
 		'longitude': 108.51833333333333,
@@ -12177,7 +13802,9 @@ let allStars =
 		'letter': 'L$_{2}',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2748'
+		'bsNo': '2748',
+		'serialNo': 810,
+		'main': false
 	},
 	{
 		'longitude': 92.14291666666666,
@@ -12187,7 +13814,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Ori',
 		'desigNo': '67',
-		'bsNo': '2159'
+		'bsNo': '2159',
+		'serialNo': 811,
+		'main': false
 	},
 	{
 		'longitude': 123.6675,
@@ -12196,7 +13825,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3243'
+		'bsNo': '3243',
+		'serialNo': 812,
+		'main': false
 	},
 	{
 		'longitude': 351.56375,
@@ -12206,7 +13837,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Peg',
 		'desigNo': '68',
-		'bsNo': '8905'
+		'bsNo': '8905',
+		'serialNo': 813,
+		'main': false
 	},
 	{
 		'longitude': 108.74166666666666,
@@ -12216,7 +13849,9 @@ let allStars =
 		'letter': 'EW',
 		'constell': 'CMa',
 		'desigNo': '27',
-		'bsNo': '2745'
+		'bsNo': '2745',
+		'serialNo': 814,
+		'main': false
 	},
 	{
 		'longitude': 270.66041666666666,
@@ -12225,7 +13860,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': 'Oph',
 		'desigNo': '68',
-		'bsNo': '6723'
+		'bsNo': '6723',
+		'serialNo': 815,
+		'main': false
 	},
 	{
 		'longitude': 222.83,
@@ -12234,7 +13871,9 @@ let allStars =
 		'b_v': 1.37,
 		'constell': 'Hya',
 		'desigNo': '58',
-		'bsNo': '5526'
+		'bsNo': '5526',
+		'serialNo': 816,
+		'main': false
 	},
 	{
 		'longitude': 336.0629166666667,
@@ -12244,7 +13883,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Lac',
 		'desigNo': '3',
-		'bsNo': '8538'
+		'bsNo': '8538',
+		'serialNo': 817,
+		'main': false
 	},
 	{
 		'longitude': 165.81541666666666,
@@ -12253,7 +13894,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': 'Leo',
 		'desigNo': '60',
-		'bsNo': '4300'
+		'bsNo': '4300',
+		'serialNo': 818,
+		'main': false
 	},
 	{
 		'longitude': 99.665,
@@ -12263,7 +13906,9 @@ let allStars =
 		'letter': 'nu^3',
 		'constell': 'CMa',
 		'desigNo': '8',
-		'bsNo': '2443'
+		'bsNo': '2443',
+		'serialNo': 819,
+		'main': false
 	},
 	{
 		'longitude': 236.82333333333332,
@@ -12273,7 +13918,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Ser',
 		'desigNo': '27',
-		'bsNo': '5868'
+		'bsNo': '5868',
+		'serialNo': 820,
+		'main': false
 	},
 	{
 		'longitude': 74.67375,
@@ -12282,7 +13929,9 @@ let allStars =
 		'b_v': - 0.02,
 		'constell': 'Cam',
 		'desigNo': '7',
-		'bsNo': '1568'
+		'bsNo': '1568',
+		'serialNo': 821,
+		'main': false
 	},
 	{
 		'longitude': 64.01958333333333,
@@ -12292,7 +13941,9 @@ let allStars =
 		'letter': 'omicron^2',
 		'constell': 'Eri',
 		'desigNo': '40',
-		'bsNo': '1325'
+		'bsNo': '1325',
+		'serialNo': 822,
+		'main': false
 	},
 	{
 		'longitude': 312.165,
@@ -12302,7 +13953,9 @@ let allStars =
 		'letter': 'EN',
 		'constell': 'Aqr',
 		'desigNo': '3',
-		'bsNo': '7951'
+		'bsNo': '7951',
+		'serialNo': 823,
+		'main': false
 	},
 	{
 		'longitude': 300.93291666666664,
@@ -12312,7 +13965,9 @@ let allStars =
 		'letter': 'v3872',
 		'constell': 'Sgr',
 		'desigNo': '62',
-		'bsNo': '7650'
+		'bsNo': '7650',
+		'serialNo': 824,
+		'main': false
 	},
 	{
 		'longitude': 56.7425,
@@ -12322,7 +13977,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Eri',
 		'desigNo': '26',
-		'bsNo': '1162'
+		'bsNo': '1162',
+		'serialNo': 825,
+		'main': false
 	},
 	{
 		'longitude': 288.5883333333333,
@@ -12332,7 +13989,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Lyr',
 		'desigNo': '20',
-		'bsNo': '7298'
+		'bsNo': '7298',
+		'serialNo': 826,
+		'main': false
 	},
 	{
 		'longitude': 306.14,
@@ -12341,7 +14000,9 @@ let allStars =
 		'b_v': 1.33,
 		'constell': 'Cyg',
 		'desigNo': '39',
-		'bsNo': '7806'
+		'bsNo': '7806',
+		'serialNo': 827,
+		'main': false
 	},
 	{
 		'longitude': 311.06916666666666,
@@ -12351,7 +14012,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Del',
 		'desigNo': '11',
-		'bsNo': '7928'
+		'bsNo': '7928',
+		'serialNo': 828,
+		'main': false
 	},
 	{
 		'longitude': 113.70041666666667,
@@ -12360,7 +14023,9 @@ let allStars =
 		'b_v': 0.52,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2906'
+		'bsNo': '2906',
+		'serialNo': 829,
+		'main': false
 	},
 	{
 		'longitude': 3.882083333333333,
@@ -12370,7 +14035,9 @@ let allStars =
 		'letter': 'AE',
 		'constell': 'Cet',
 		'desigNo': '7',
-		'bsNo': '48'
+		'bsNo': '48',
+		'serialNo': 830,
+		'main': false
 	},
 	{
 		'longitude': 12.397916666666667,
@@ -12380,7 +14047,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Psc',
 		'desigNo': '63',
-		'bsNo': '224'
+		'bsNo': '224',
+		'serialNo': 831,
+		'main': false
 	},
 	{
 		'longitude': 95.29166666666667,
@@ -12390,7 +14059,9 @@ let allStars =
 		'letter': 'UZ',
 		'constell': 'Lyn',
 		'desigNo': '2',
-		'bsNo': '2238'
+		'bsNo': '2238',
+		'serialNo': 832,
+		'main': false
 	},
 	{
 		'longitude': 292.35833333333335,
@@ -12400,7 +14071,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Vul',
 		'desigNo': '6',
-		'bsNo': '7405'
+		'bsNo': '7405',
+		'serialNo': 833,
+		'main': false
 	},
 	{
 		'longitude': 70.28166666666667,
@@ -12410,7 +14083,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Cae',
 		'desigNo': '',
-		'bsNo': '1502'
+		'bsNo': '1502',
+		'serialNo': 834,
+		'main': false
 	},
 	{
 		'longitude': 122.99583333333334,
@@ -12420,7 +14095,9 @@ let allStars =
 		'letter': 'NS',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '3225'
+		'bsNo': '3225',
+		'serialNo': 835,
+		'main': false
 	},
 	{
 		'longitude': 124.8025,
@@ -12429,7 +14106,9 @@ let allStars =
 		'b_v': 0.22,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3270'
+		'bsNo': '3270',
+		'serialNo': 836,
+		'main': false
 	},
 	{
 		'longitude': 218.45166666666665,
@@ -12439,7 +14118,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5425'
+		'bsNo': '5425',
+		'serialNo': 837,
+		'main': false
 	},
 	{
 		'longitude': 64.19708333333334,
@@ -12449,7 +14130,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1355'
+		'bsNo': '1355',
+		'serialNo': 838,
+		'main': false
 	},
 	{
 		'longitude': 248.29416666666665,
@@ -12459,7 +14142,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Oph',
 		'desigNo': '9',
-		'bsNo': '6153'
+		'bsNo': '6153',
+		'serialNo': 839,
+		'main': false
 	},
 	{
 		'longitude': 135.18625,
@@ -12468,7 +14153,9 @@ let allStars =
 		'b_v': 0.65,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3591'
+		'bsNo': '3591',
+		'serialNo': 840,
+		'main': false
 	},
 	{
 		'longitude': 25.58625,
@@ -12478,7 +14165,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Psc',
 		'desigNo': '106',
-		'bsNo': '489'
+		'bsNo': '489',
+		'serialNo': 841,
+		'main': false
 	},
 	{
 		'longitude': 159.06625,
@@ -12487,7 +14176,9 @@ let allStars =
 		'b_v': 1.6,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4159'
+		'bsNo': '4159',
+		'serialNo': 842,
+		'main': false
 	},
 	{
 		'longitude': 78.27875,
@@ -12497,7 +14188,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Lep',
 		'desigNo': '3',
-		'bsNo': '1696'
+		'bsNo': '1696',
+		'serialNo': 843,
+		'main': false
 	},
 	{
 		'longitude': 293.73583333333335,
@@ -12507,7 +14200,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Aql',
 		'desigNo': '38',
-		'bsNo': '7429'
+		'bsNo': '7429',
+		'serialNo': 844,
+		'main': false
 	},
 	{
 		'longitude': 129.91791666666666,
@@ -12517,7 +14212,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Hya',
 		'desigNo': '5',
-		'bsNo': '3418'
+		'bsNo': '3418',
+		'serialNo': 845,
+		'main': false
 	},
 	{
 		'longitude': 161.48208333333332,
@@ -12527,7 +14224,9 @@ let allStars =
 		'letter': 'delta^2',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '4234'
+		'bsNo': '4234',
+		'serialNo': 846,
+		'main': false
 	},
 	{
 		'longitude': 169.38791666666665,
@@ -12537,7 +14236,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Leo',
 		'desigNo': '74',
-		'bsNo': '4368'
+		'bsNo': '4368',
+		'serialNo': 847,
+		'main': false
 	},
 	{
 		'longitude': 288.80125,
@@ -12547,7 +14248,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Dra',
 		'desigNo': '60',
-		'bsNo': '7352'
+		'bsNo': '7352',
+		'main': true,
+		'serialNo': 848
 	},
 	{
 		'longitude': 42.45583333333333,
@@ -12557,7 +14260,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '841'
+		'bsNo': '841',
+		'serialNo': 849,
+		'main': false
 	},
 	{
 		'longitude': 93.23375,
@@ -12567,7 +14272,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Ori',
 		'desigNo': '70',
-		'bsNo': '2199'
+		'bsNo': '2199',
+		'serialNo': 850,
+		'main': false
 	},
 	{
 		'longitude': 137.52416666666667,
@@ -12576,7 +14283,9 @@ let allStars =
 		'b_v': 0.29,
 		'constell': 'UMa',
 		'desigNo': '15',
-		'bsNo': '3619'
+		'bsNo': '3619',
+		'serialNo': 851,
+		'main': false
 	},
 	{
 		'longitude': 343.37333333333333,
@@ -12586,7 +14295,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'PsA',
 		'desigNo': '22',
-		'bsNo': '8695'
+		'bsNo': '8695',
+		'serialNo': 852,
+		'main': false
 	},
 	{
 		'longitude': 168.13041666666666,
@@ -12596,7 +14307,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Crt',
 		'desigNo': '11',
-		'bsNo': '4343'
+		'bsNo': '4343',
+		'serialNo': 853,
+		'main': false
 	},
 	{
 		'longitude': 182.25,
@@ -12605,7 +14318,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4618'
+		'bsNo': '4618',
+		'serialNo': 854,
+		'main': false
 	},
 	{
 		'longitude': 37.63291666666667,
@@ -12616,7 +14331,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '',
 		'bsNo': '707',
-		'main': false
+		'main': false,
+		'serialNo': 855
 	},
 	{
 		'longitude': 78.55166666666666,
@@ -12626,7 +14342,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Ori',
 		'desigNo': '17',
-		'bsNo': '1698'
+		'bsNo': '1698',
+		'serialNo': 856,
+		'main': false
 	},
 	{
 		'longitude': 247.11833333333334,
@@ -12636,7 +14354,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Nor',
 		'desigNo': '',
-		'bsNo': '6115'
+		'bsNo': '6115',
+		'serialNo': 857,
+		'main': false
 	},
 	{
 		'longitude': 178.00625,
@@ -12645,7 +14365,9 @@ let allStars =
 		'b_v': 1.28,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4546'
+		'bsNo': '4546',
+		'serialNo': 858,
+		'main': false
 	},
 	{
 		'longitude': 50.350833333333334,
@@ -12654,7 +14376,9 @@ let allStars =
 		'b_v': 1.56,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '999'
+		'bsNo': '999',
+		'serialNo': 859,
+		'main': false
 	},
 	{
 		'longitude': 97.205,
@@ -12664,7 +14388,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'CMa',
 		'desigNo': '',
-		'bsNo': '2361'
+		'bsNo': '2361',
+		'serialNo': 860,
+		'main': false
 	},
 	{
 		'longitude': 224.525,
@@ -12673,7 +14399,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': 'Lib',
 		'desigNo': '16',
-		'bsNo': '5570'
+		'bsNo': '5570',
+		'serialNo': 861,
+		'main': false
 	},
 	{
 		'longitude': 141.4175,
@@ -12683,7 +14411,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Leo',
 		'desigNo': '1',
-		'bsNo': '3731'
+		'bsNo': '3731',
+		'serialNo': 862,
+		'main': false
 	},
 	{
 		'longitude': 331.79083333333335,
@@ -12693,7 +14423,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8411'
+		'bsNo': '8411',
+		'serialNo': 863,
+		'main': false
 	},
 	{
 		'longitude': 136.29541666666665,
@@ -12702,7 +14434,9 @@ let allStars =
 		'b_v': 0.61,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3643'
+		'bsNo': '3643',
+		'serialNo': 864,
+		'main': false
 	},
 	{
 		'longitude': 98.4625,
@@ -12711,7 +14445,9 @@ let allStars =
 		'b_v': 0.02,
 		'constell': 'Mon',
 		'desigNo': '13',
-		'bsNo': '2385'
+		'bsNo': '2385',
+		'serialNo': 865,
+		'main': false
 	},
 	{
 		'longitude': 119.68583333333333,
@@ -12721,7 +14457,9 @@ let allStars =
 		'letter': 'V',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '3129'
+		'bsNo': '3129',
+		'serialNo': 866,
+		'main': false
 	},
 	{
 		'longitude': 318.8329166666667,
@@ -12731,7 +14469,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Equ',
 		'desigNo': '7',
-		'bsNo': '8123'
+		'bsNo': '8123',
+		'serialNo': 867,
+		'main': false
 	},
 	{
 		'longitude': 74.86416666666666,
@@ -12741,7 +14481,9 @@ let allStars =
 		'letter': 'pi^6',
 		'constell': 'Ori',
 		'desigNo': '10',
-		'bsNo': '1601'
+		'bsNo': '1601',
+		'serialNo': 868,
+		'main': false
 	},
 	{
 		'longitude': 144.00333333333333,
@@ -12750,7 +14492,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'UMa',
 		'desigNo': '26',
-		'bsNo': '3799'
+		'bsNo': '3799',
+		'serialNo': 869,
+		'main': false
 	},
 	{
 		'longitude': 41.48,
@@ -12760,7 +14504,9 @@ let allStars =
 		'letter': 'tau^1',
 		'constell': 'Eri',
 		'desigNo': '1',
-		'bsNo': '818'
+		'bsNo': '818',
+		'serialNo': 870,
+		'main': false
 	},
 	{
 		'longitude': 218.86041666666668,
@@ -12770,7 +14516,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Boo',
 		'desigNo': '28',
-		'bsNo': '5447'
+		'bsNo': '5447',
+		'serialNo': 871,
+		'main': false
 	},
 	{
 		'longitude': 346.19208333333336,
@@ -12780,7 +14528,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Psc',
 		'desigNo': '4',
-		'bsNo': '8773'
+		'bsNo': '8773',
+		'serialNo': 872,
+		'main': false
 	},
 	{
 		'longitude': 231.19625,
@@ -12790,7 +14540,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cir',
 		'desigNo': '',
-		'bsNo': '5704'
+		'bsNo': '5704',
+		'serialNo': 873,
+		'main': false
 	},
 	{
 		'longitude': 246.2825,
@@ -12800,7 +14552,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Oph',
 		'desigNo': '4',
-		'bsNo': '6104'
+		'bsNo': '6104',
+		'serialNo': 874,
+		'main': false
 	},
 	{
 		'longitude': 66.83625,
@@ -12810,7 +14564,9 @@ let allStars =
 		'letter': 'v777',
 		'constell': 'Tau',
 		'desigNo': '71',
-		'bsNo': '1394'
+		'bsNo': '1394',
+		'serialNo': 875,
+		'main': false
 	},
 	{
 		'longitude': 346.90458333333333,
@@ -12819,7 +14575,9 @@ let allStars =
 		'b_v': 0.89,
 		'constell': 'Aqr',
 		'desigNo': '86',
-		'bsNo': '8789'
+		'bsNo': '8789',
+		'serialNo': 876,
+		'main': false
 	},
 	{
 		'longitude': 152.20833333333334,
@@ -12829,7 +14587,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Sex',
 		'desigNo': '15',
-		'bsNo': '3981'
+		'bsNo': '3981',
+		'serialNo': 877,
+		'main': false
 	},
 	{
 		'longitude': 11.427083333333334,
@@ -12840,7 +14600,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '22',
 		'bsNo': '193',
-		'main': false
+		'main': false,
+		'serialNo': 878
 	},
 	{
 		'longitude': 102.19333333333333,
@@ -12849,7 +14610,9 @@ let allStars =
 		'b_v': 1.1,
 		'constell': 'Mon',
 		'desigNo': '18',
-		'bsNo': '2506'
+		'bsNo': '2506',
+		'serialNo': 879,
+		'main': false
 	},
 	{
 		'longitude': 152.11416666666668,
@@ -12858,7 +14621,9 @@ let allStars =
 		'b_v': 0.19,
 		'constell': 'LMi',
 		'desigNo': '21',
-		'bsNo': '3974'
+		'bsNo': '3974',
+		'serialNo': 880,
+		'main': false
 	},
 	{
 		'longitude': 108.265,
@@ -12868,7 +14633,9 @@ let allStars =
 		'letter': 'QW',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2740'
+		'bsNo': '2740',
+		'serialNo': 881,
+		'main': false
 	},
 	{
 		'longitude': 118.31583333333333,
@@ -12878,7 +14645,9 @@ let allStars =
 		'letter': 'QZ',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '3084'
+		'bsNo': '3084',
+		'serialNo': 882,
+		'main': false
 	},
 	{
 		'longitude': 294.22791666666666,
@@ -12888,7 +14657,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Cyg',
 		'desigNo': '13',
-		'bsNo': '7469'
+		'bsNo': '7469',
+		'serialNo': 883,
+		'main': false
 	},
 	{
 		'longitude': 317.0370833333333,
@@ -12897,7 +14668,9 @@ let allStars =
 		'b_v': 1.6,
 		'constell': 'Cap',
 		'desigNo': '24',
-		'bsNo': '8080'
+		'bsNo': '8080',
+		'serialNo': 884,
+		'main': false
 	},
 	{
 		'longitude': 355.90708333333333,
@@ -12907,7 +14680,9 @@ let allStars =
 		'letter': 'omega^2',
 		'constell': 'Aqr',
 		'desigNo': '105',
-		'bsNo': '8988'
+		'bsNo': '8988',
+		'serialNo': 885,
+		'main': false
 	},
 	{
 		'longitude': 101.24375,
@@ -12916,7 +14691,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': 'Gem',
 		'desigNo': '30',
-		'bsNo': '2478'
+		'bsNo': '2478',
+		'serialNo': 886,
+		'main': false
 	},
 	{
 		'longitude': 355.735,
@@ -12926,7 +14703,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Psc',
 		'desigNo': '18',
-		'bsNo': '8984'
+		'bsNo': '8984',
+		'serialNo': 887,
+		'main': false
 	},
 	{
 		'longitude': 68.54916666666666,
@@ -12936,7 +14715,9 @@ let allStars =
 		'letter': 'upsilon^1',
 		'constell': 'Eri',
 		'desigNo': '50',
-		'bsNo': '1453'
+		'bsNo': '1453',
+		'serialNo': 888,
+		'main': false
 	},
 	{
 		'longitude': 0.2033333333333333,
@@ -12946,7 +14727,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '9076'
+		'bsNo': '9076',
+		'serialNo': 889,
+		'main': false
 	},
 	{
 		'longitude': 340.32125,
@@ -12955,7 +14738,9 @@ let allStars =
 		'b_v': 1.32,
 		'constell': 'Lac',
 		'desigNo': '11',
-		'bsNo': '8632'
+		'bsNo': '8632',
+		'serialNo': 890,
+		'main': false
 	},
 	{
 		'longitude': 60.22416666666667,
@@ -12965,7 +14750,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1264'
+		'bsNo': '1264',
+		'serialNo': 891,
+		'main': false
 	},
 	{
 		'longitude': 332.35,
@@ -12975,7 +14762,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'PsA',
 		'desigNo': '14',
-		'bsNo': '8431'
+		'bsNo': '8431',
+		'serialNo': 892,
+		'main': false
 	},
 	{
 		'longitude': 131.79041666666666,
@@ -12985,7 +14774,9 @@ let allStars =
 		'letter': 'v344',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3498'
+		'bsNo': '3498',
+		'serialNo': 893,
+		'main': false
 	},
 	{
 		'longitude': 333.65791666666667,
@@ -12994,7 +14785,9 @@ let allStars =
 		'b_v': 1.39,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8485'
+		'bsNo': '8485',
+		'serialNo': 894,
+		'main': false
 	},
 	{
 		'longitude': 87.53666666666666,
@@ -13004,7 +14797,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '2042'
+		'bsNo': '2042',
+		'serialNo': 895,
+		'main': false
 	},
 	{
 		'longitude': 322.4295833333333,
@@ -13013,7 +14808,9 @@ let allStars =
 		'b_v': 0.89,
 		'constell': 'Cap',
 		'desigNo': '36',
-		'bsNo': '8213'
+		'bsNo': '8213',
+		'serialNo': 896,
+		'main': false
 	},
 	{
 		'longitude': 207.02333333333334,
@@ -13023,7 +14820,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Boo',
 		'desigNo': '4',
-		'bsNo': '5185'
+		'bsNo': '5185',
+		'serialNo': 897,
+		'main': false
 	},
 	{
 		'longitude': 177.22166666666666,
@@ -13033,7 +14832,9 @@ let allStars =
 		'letter': 'DQ',
 		'constell': 'Leo',
 		'desigNo': '93',
-		'bsNo': '4527'
+		'bsNo': '4527',
+		'serialNo': 898,
+		'main': false
 	},
 	{
 		'longitude': 317.63625,
@@ -13043,7 +14844,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Aqr',
 		'desigNo': '13',
-		'bsNo': '8093'
+		'bsNo': '8093',
+		'serialNo': 899,
+		'main': false
 	},
 	{
 		'longitude': 18.1575,
@@ -13053,7 +14856,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Psc',
 		'desigNo': '83',
-		'bsNo': '352'
+		'bsNo': '352',
+		'serialNo': 900,
+		'main': false
 	},
 	{
 		'longitude': 142.49208333333334,
@@ -13063,7 +14868,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '3765'
+		'bsNo': '3765',
+		'serialNo': 901,
+		'main': false
 	},
 	{
 		'longitude': 4.8116666666666665,
@@ -13073,7 +14880,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'And',
 		'desigNo': '25',
-		'bsNo': '68'
+		'bsNo': '68',
+		'serialNo': 902,
+		'main': false
 	},
 	{
 		'longitude': 311.32875,
@@ -13083,7 +14892,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '7920'
+		'bsNo': '7920',
+		'serialNo': 903,
+		'main': false
 	},
 	{
 		'longitude': 358.81666666666666,
@@ -13094,7 +14905,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '7',
 		'bsNo': '9045',
-		'main': false
+		'main': false,
+		'serialNo': 904
 	},
 	{
 		'longitude': 337.13958333333335,
@@ -13104,7 +14916,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '8540'
+		'bsNo': '8540',
+		'serialNo': 905,
+		'main': false
 	},
 	{
 		'longitude': 337.81166666666667,
@@ -13113,7 +14927,9 @@ let allStars =
 		'b_v': - 0.09,
 		'constell': 'Lac',
 		'desigNo': '6',
-		'bsNo': '8579'
+		'bsNo': '8579',
+		'serialNo': 906,
+		'main': false
 	},
 	{
 		'longitude': 215.015,
@@ -13123,7 +14939,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Vir',
 		'desigNo': '100',
-		'bsNo': '5359'
+		'bsNo': '5359',
+		'serialNo': 907,
+		'main': false
 	},
 	{
 		'longitude': 322.68541666666664,
@@ -13132,7 +14950,9 @@ let allStars =
 		'b_v': 1.62,
 		'constell': 'Peg',
 		'desigNo': '2',
-		'bsNo': '8225'
+		'bsNo': '8225',
+		'serialNo': 908,
+		'main': false
 	},
 	{
 		'longitude': 311.44666666666666,
@@ -13141,7 +14961,9 @@ let allStars =
 		'b_v': 0.54,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '7955'
+		'bsNo': '7955',
+		'serialNo': 909,
+		'main': false
 	},
 	{
 		'longitude': 226.29916666666668,
@@ -13151,7 +14973,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Boo',
 		'desigNo': '43',
-		'bsNo': '5616'
+		'bsNo': '5616',
+		'serialNo': 910,
+		'main': false
 	},
 	{
 		'longitude': 290.6820833333333,
@@ -13161,7 +14985,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Sgr',
 		'desigNo': '46',
-		'bsNo': '7342'
+		'bsNo': '7342',
+		'serialNo': 911,
+		'main': false
 	},
 	{
 		'longitude': 273.13208333333336,
@@ -13171,7 +14997,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '6783'
+		'bsNo': '6783',
+		'serialNo': 912,
+		'main': false
 	},
 	{
 		'longitude': 200.94458333333333,
@@ -13180,7 +15008,9 @@ let allStars =
 		'b_v': - 0.14,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5035'
+		'bsNo': '5035',
+		'serialNo': 913,
+		'main': false
 	},
 	{
 		'longitude': 12.69625,
@@ -13190,7 +15020,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'And',
 		'desigNo': '35',
-		'bsNo': '226'
+		'bsNo': '226',
+		'serialNo': 914,
+		'main': false
 	},
 	{
 		'longitude': 267.16583333333335,
@@ -13200,7 +15032,9 @@ let allStars =
 		'letter': 'X',
 		'constell': 'Sgr',
 		'desigNo': '3',
-		'bsNo': '6616'
+		'bsNo': '6616',
+		'serialNo': 915,
+		'main': false
 	},
 	{
 		'longitude': 114.50416666666666,
@@ -13209,7 +15043,9 @@ let allStars =
 		'b_v': - 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2937'
+		'bsNo': '2937',
+		'serialNo': 916,
+		'main': false
 	},
 	{
 		'longitude': 312.0229166666667,
@@ -13219,7 +15055,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Cyg',
 		'desigNo': '54',
-		'bsNo': '7963'
+		'bsNo': '7963',
+		'serialNo': 917,
+		'main': false
 	},
 	{
 		'longitude': 261.89,
@@ -13228,7 +15066,9 @@ let allStars =
 		'b_v': 0.39,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6493'
+		'bsNo': '6493',
+		'serialNo': 918,
+		'main': false
 	},
 	{
 		'longitude': 98.9475,
@@ -13238,7 +15078,9 @@ let allStars =
 		'letter': 'xi^2',
 		'constell': 'CMa',
 		'desigNo': '5',
-		'bsNo': '2414'
+		'bsNo': '2414',
+		'serialNo': 919,
+		'main': false
 	},
 	{
 		'longitude': 144,
@@ -13248,7 +15090,9 @@ let allStars =
 		'letter': 'DK',
 		'constell': 'UMa',
 		'desigNo': '24',
-		'bsNo': '3771'
+		'bsNo': '3771',
+		'serialNo': 920,
+		'main': false
 	},
 	{
 		'longitude': 231.07,
@@ -13258,7 +15102,9 @@ let allStars =
 		'letter': 'phi^2',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5712'
+		'bsNo': '5712',
+		'serialNo': 921,
+		'main': false
 	},
 	{
 		'longitude': 352.5104166666667,
@@ -13267,7 +15113,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Peg',
 		'desigNo': '70',
-		'bsNo': '8923'
+		'bsNo': '8923',
+		'serialNo': 922,
+		'main': false
 	},
 	{
 		'longitude': 143.8225,
@@ -13277,7 +15125,9 @@ let allStars =
 		'letter': 'SU',
 		'constell': 'LMi',
 		'desigNo': '10',
-		'bsNo': '3800'
+		'bsNo': '3800',
+		'serialNo': 923,
+		'main': false
 	},
 	{
 		'longitude': 346.9716666666667,
@@ -13286,7 +15136,9 @@ let allStars =
 		'b_v': 1.56,
 		'constell': 'Peg',
 		'desigNo': '55',
-		'bsNo': '8795'
+		'bsNo': '8795',
+		'serialNo': 924,
+		'main': false
 	},
 	{
 		'longitude': 228.30541666666667,
@@ -13296,7 +15148,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Lib',
 		'desigNo': '24',
-		'bsNo': '5652'
+		'bsNo': '5652',
+		'serialNo': 925,
+		'main': false
 	},
 	{
 		'longitude': 52.83083333333333,
@@ -13305,7 +15159,9 @@ let allStars =
 		'b_v': 0.49,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1040'
+		'bsNo': '1040',
+		'serialNo': 926,
+		'main': false
 	},
 	{
 		'longitude': 112.6925,
@@ -13314,7 +15170,9 @@ let allStars =
 		'b_v': 1.28,
 		'constell': 'CMi',
 		'desigNo': '6',
-		'bsNo': '2864'
+		'bsNo': '2864',
+		'serialNo': 927,
+		'main': false
 	},
 	{
 		'longitude': 1.15875,
@@ -13323,7 +15181,9 @@ let allStars =
 		'b_v': - 0.05,
 		'constell': 'Cet',
 		'desigNo': '2',
-		'bsNo': '9098'
+		'bsNo': '9098',
+		'serialNo': 928,
+		'main': false
 	},
 	{
 		'longitude': 325.54291666666666,
@@ -13332,7 +15192,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': 'Cep',
 		'desigNo': '11',
-		'bsNo': '8317'
+		'bsNo': '8317',
+		'serialNo': 929,
+		'main': false
 	},
 	{
 		'longitude': 105.64833333333333,
@@ -13341,7 +15203,9 @@ let allStars =
 		'b_v': 1.37,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2527'
+		'bsNo': '2527',
+		'serialNo': 930,
+		'main': false
 	},
 	{
 		'longitude': 216.81708333333333,
@@ -13351,7 +15215,9 @@ let allStars =
 		'letter': 'tau^1',
 		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '5395'
+		'bsNo': '5395',
+		'serialNo': 931,
+		'main': false
 	},
 	{
 		'longitude': 59.75666666666667,
@@ -13361,7 +15227,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1247'
+		'bsNo': '1247',
+		'serialNo': 932,
+		'main': false
 	},
 	{
 		'longitude': 88.60708333333334,
@@ -13370,7 +15238,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': 'Tau',
 		'desigNo': '136',
-		'bsNo': '2034'
+		'bsNo': '2034',
+		'serialNo': 933,
+		'main': false
 	},
 	{
 		'longitude': 136.90916666666666,
@@ -13379,7 +15249,9 @@ let allStars =
 		'b_v': 1.04,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3612'
+		'bsNo': '3612',
+		'serialNo': 934,
+		'main': false
 	},
 	{
 		'longitude': 265.40791666666667,
@@ -13389,7 +15261,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Dra',
 		'desigNo': '31',
-		'bsNo': '6636'
+		'bsNo': '6636',
+		'main': false,
+		'serialNo': 935
 	},
 	{
 		'longitude': 54.43083333333333,
@@ -13398,7 +15272,9 @@ let allStars =
 		'b_v': 1.02,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1106'
+		'bsNo': '1106',
+		'serialNo': 936,
+		'main': false
 	},
 	{
 		'longitude': 246.55625,
@@ -13408,7 +15284,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Her',
 		'desigNo': '24',
-		'bsNo': '6117'
+		'bsNo': '6117',
+		'serialNo': 937,
+		'main': false
 	},
 	{
 		'longitude': 350.37666666666667,
@@ -13418,7 +15296,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Peg',
 		'desigNo': '62',
-		'bsNo': '8880'
+		'bsNo': '8880',
+		'serialNo': 938,
+		'main': false
 	},
 	{
 		'longitude': 207.98583333333335,
@@ -13428,7 +15308,9 @@ let allStars =
 		'letter': 'CU',
 		'constell': 'Dra',
 		'desigNo': '10',
-		'bsNo': '5226'
+		'bsNo': '5226',
+		'main': false,
+		'serialNo': 939
 	},
 	{
 		'longitude': 58.05875,
@@ -13438,7 +15320,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cam',
 		'desigNo': '',
-		'bsNo': '1148'
+		'bsNo': '1148',
+		'serialNo': 940,
+		'main': false
 	},
 	{
 		'longitude': 357.45875,
@@ -13448,7 +15332,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '9016'
+		'bsNo': '9016',
+		'serialNo': 941,
+		'main': false
 	},
 	{
 		'longitude': 237.58208333333334,
@@ -13458,7 +15344,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'CrB',
 		'desigNo': '10',
-		'bsNo': '5889'
+		'bsNo': '5889',
+		'serialNo': 942,
+		'main': false
 	},
 	{
 		'longitude': 294.4425,
@@ -13467,7 +15355,9 @@ let allStars =
 		'b_v': - 0.08,
 		'constell': 'Sgr',
 		'desigNo': '52',
-		'bsNo': '7440'
+		'bsNo': '7440',
+		'serialNo': 943,
+		'main': false
 	},
 	{
 		'longitude': 10.537083333333333,
@@ -13477,7 +15367,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '180'
+		'bsNo': '180',
+		'serialNo': 944,
+		'main': false
 	},
 	{
 		'longitude': 238.32041666666666,
@@ -13487,7 +15379,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Her',
 		'desigNo': '1',
-		'bsNo': '5914'
+		'bsNo': '5914',
+		'serialNo': 945,
+		'main': false
 	},
 	{
 		'longitude': 164.38416666666666,
@@ -13497,7 +15391,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '4273'
+		'bsNo': '4273',
+		'serialNo': 946,
+		'main': false
 	},
 	{
 		'longitude': 151.49416666666667,
@@ -13507,7 +15403,9 @@ let allStars =
 		'letter': 'upsilon^2',
 		'constell': 'Hya',
 		'desigNo': '40',
-		'bsNo': '3970'
+		'bsNo': '3970',
+		'serialNo': 947,
+		'main': false
 	},
 	{
 		'longitude': 28.615833333333335,
@@ -13517,7 +15415,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Psc',
 		'desigNo': '111',
-		'bsNo': '549'
+		'bsNo': '549',
+		'serialNo': 948,
+		'main': false
 	},
 	{
 		'longitude': 1.5579166666666666,
@@ -13527,7 +15427,9 @@ let allStars =
 		'letter': 'BC',
 		'constell': 'Psc',
 		'desigNo': '33',
-		'bsNo': '3'
+		'bsNo': '3',
+		'serialNo': 949,
+		'main': false
 	},
 	{
 		'longitude': 233.78416666666666,
@@ -13536,7 +15438,9 @@ let allStars =
 		'b_v': 1,
 		'constell': 'Lib',
 		'desigNo': '37',
-		'bsNo': '5777'
+		'bsNo': '5777',
+		'serialNo': 950,
+		'main': false
 	},
 	{
 		'longitude': 120.16291666666666,
@@ -13545,7 +15449,9 @@ let allStars =
 		'b_v': 0.09,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3131'
+		'bsNo': '3131',
+		'serialNo': 951,
+		'main': false
 	},
 	{
 		'longitude': 278.6879166666667,
@@ -13555,7 +15461,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'CrA',
 		'desigNo': '',
-		'bsNo': '6951'
+		'bsNo': '6951',
+		'serialNo': 952,
+		'main': false
 	},
 	{
 		'longitude': 76.03583333333333,
@@ -13565,7 +15473,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Tau',
 		'desigNo': '102',
-		'bsNo': '1620'
+		'bsNo': '1620',
+		'serialNo': 953,
+		'main': false
 	},
 	{
 		'longitude': 284.2725,
@@ -13575,7 +15485,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Ser',
 		'desigNo': '63',
-		'bsNo': '7141'
+		'bsNo': '7141',
+		'serialNo': 954,
+		'main': false
 	},
 	{
 		'longitude': 166.47958333333332,
@@ -13585,7 +15497,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Leo',
 		'desigNo': '63',
-		'bsNo': '4310'
+		'bsNo': '4310',
+		'serialNo': 955,
+		'main': false
 	},
 	{
 		'longitude': 359.66333333333336,
@@ -13595,7 +15509,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Peg',
 		'desigNo': '84',
-		'bsNo': '9064'
+		'bsNo': '9064',
+		'serialNo': 956,
+		'main': false
 	},
 	{
 		'longitude': 282.8645833333333,
@@ -13605,7 +15521,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Dra',
 		'desigNo': '47',
-		'bsNo': '7125'
+		'bsNo': '7125',
+		'main': true,
+		'serialNo': 957
 	},
 	{
 		'longitude': 224.46666666666667,
@@ -13616,7 +15534,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '',
 		'bsNo': '5589',
-		'main': false
+		'main': false,
+		'serialNo': 958
 	},
 	{
 		'longitude': 91.24,
@@ -13626,7 +15545,9 @@ let allStars =
 		'letter': 'chi^2',
 		'constell': 'Ori',
 		'desigNo': '62',
-		'bsNo': '2135'
+		'bsNo': '2135',
+		'serialNo': 959,
+		'main': false
 	},
 	{
 		'longitude': 252.70083333333332,
@@ -13635,7 +15556,9 @@ let allStars =
 		'b_v': 0.48,
 		'constell': 'Oph',
 		'desigNo': '20',
-		'bsNo': '6243'
+		'bsNo': '6243',
+		'serialNo': 960,
+		'main': false
 	},
 	{
 		'longitude': 180.4425,
@@ -13645,7 +15568,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Vir',
 		'desigNo': '8',
-		'bsNo': '4589'
+		'bsNo': '4589',
+		'serialNo': 961,
+		'main': false
 	},
 	{
 		'longitude': 68.71083333333333,
@@ -13655,7 +15580,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Tau',
 		'desigNo': '86',
-		'bsNo': '1444'
+		'bsNo': '1444',
+		'serialNo': 962,
+		'main': false
 	},
 	{
 		'longitude': 76.3925,
@@ -13665,7 +15592,9 @@ let allStars =
 		'letter': 'v1032',
 		'constell': 'Ori',
 		'desigNo': '11',
-		'bsNo': '1638'
+		'bsNo': '1638',
+		'serialNo': 963,
+		'main': false
 	},
 	{
 		'longitude': 41.12083333333333,
@@ -13674,7 +15603,9 @@ let allStars =
 		'b_v': - 0.12,
 		'constell': 'Ari',
 		'desigNo': '35',
-		'bsNo': '801'
+		'bsNo': '801',
+		'serialNo': 964,
+		'main': false
 	},
 	{
 		'longitude': 300.4554166666667,
@@ -13684,7 +15615,9 @@ let allStars =
 		'letter': 'NT',
 		'constell': 'Vul',
 		'desigNo': '15',
-		'bsNo': '7653'
+		'bsNo': '7653',
+		'serialNo': 965,
+		'main': false
 	},
 	{
 		'longitude': 271.53458333333333,
@@ -13694,7 +15627,9 @@ let allStars =
 		'letter': 'W',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '6742'
+		'bsNo': '6742',
+		'serialNo': 966,
+		'main': false
 	},
 	{
 		'longitude': 27.61125,
@@ -13704,7 +15639,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Cet',
 		'desigNo': '53',
-		'bsNo': '531'
+		'bsNo': '531',
+		'serialNo': 967,
+		'main': false
 	},
 	{
 		'longitude': 18.09958333333333,
@@ -13714,7 +15651,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Psc',
 		'desigNo': '84',
-		'bsNo': '351'
+		'bsNo': '351',
+		'serialNo': 968,
+		'main': false
 	},
 	{
 		'longitude': 190.03791666666666,
@@ -13724,7 +15663,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Vir',
 		'desigNo': '26',
-		'bsNo': '4813'
+		'bsNo': '4813',
+		'serialNo': 969,
+		'main': false
 	},
 	{
 		'longitude': 100.48541666666667,
@@ -13734,7 +15675,9 @@ let allStars =
 		'letter': 'S',
 		'constell': 'Mon',
 		'desigNo': '15',
-		'bsNo': '2456'
+		'bsNo': '2456',
+		'serialNo': 970,
+		'main': false
 	},
 	{
 		'longitude': 131.07416666666666,
@@ -13744,7 +15687,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Cnc',
 		'desigNo': '43',
-		'bsNo': '3449'
+		'bsNo': '3449',
+		'serialNo': 971,
+		'main': false
 	},
 	{
 		'longitude': 270.20916666666665,
@@ -13753,7 +15698,9 @@ let allStars =
 		'b_v': 1.25,
 		'constell': 'Her',
 		'desigNo': '93',
-		'bsNo': '6713'
+		'bsNo': '6713',
+		'serialNo': 972,
+		'main': false
 	},
 	{
 		'longitude': 315.59,
@@ -13763,7 +15710,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Mic',
 		'desigNo': '',
-		'bsNo': '8039'
+		'bsNo': '8039',
+		'serialNo': 973,
+		'main': false
 	},
 	{
 		'longitude': 277.54875,
@@ -13773,7 +15722,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '6930'
+		'bsNo': '6930',
+		'serialNo': 974,
+		'main': false
 	},
 	{
 		'longitude': 293.0808333333333,
@@ -13783,7 +15734,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Dra',
 		'desigNo': '61',
-		'bsNo': '7462'
+		'bsNo': '7462',
+		'main': false,
+		'serialNo': 975
 	},
 	{
 		'longitude': 28.845416666666665,
@@ -13793,7 +15746,9 @@ let allStars =
 		'letter': 'eta^2',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '570'
+		'bsNo': '570',
+		'serialNo': 976,
+		'main': false
 	},
 	{
 		'longitude': 159.92541666666668,
@@ -13802,7 +15757,9 @@ let allStars =
 		'b_v': 0.82,
 		'constell': 'LMi',
 		'desigNo': '37',
-		'bsNo': '4166'
+		'bsNo': '4166',
+		'serialNo': 977,
+		'main': false
 	},
 	{
 		'longitude': 144.84166666666667,
@@ -13811,7 +15768,9 @@ let allStars =
 		'b_v': 1.31,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3834'
+		'bsNo': '3834',
+		'serialNo': 978,
+		'main': false
 	},
 	{
 		'longitude': 324.67041666666665,
@@ -13821,7 +15780,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Aqr',
 		'desigNo': '23',
-		'bsNo': '8264'
+		'bsNo': '8264',
+		'serialNo': 979,
+		'main': false
 	},
 	{
 		'longitude': 245.75458333333333,
@@ -13831,7 +15792,9 @@ let allStars =
 		'letter': 'delta^1',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '6020'
+		'bsNo': '6020',
+		'serialNo': 980,
+		'main': false
 	},
 	{
 		'longitude': 31.31875,
@@ -13841,7 +15804,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '612'
+		'bsNo': '612',
+		'serialNo': 981,
+		'main': false
 	},
 	{
 		'longitude': 150.28416666666666,
@@ -13851,7 +15816,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Leo',
 		'desigNo': '29',
-		'bsNo': '3950'
+		'bsNo': '3950',
+		'serialNo': 982,
+		'main': false
 	},
 	{
 		'longitude': 80.09375,
@@ -13861,7 +15828,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Aur',
 		'desigNo': '15',
-		'bsNo': '1729'
+		'bsNo': '1729',
+		'serialNo': 983,
+		'main': false
 	},
 	{
 		'longitude': 354.0029166666667,
@@ -13871,7 +15840,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '8949'
+		'bsNo': '8949',
+		'serialNo': 984,
+		'main': false
 	},
 	{
 		'longitude': 331.1716666666667,
@@ -13881,7 +15852,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '8387'
+		'bsNo': '8387',
+		'serialNo': 985,
+		'main': false
 	},
 	{
 		'longitude': 317.79791666666665,
@@ -13891,7 +15864,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Equ',
 		'desigNo': '5',
-		'bsNo': '8097'
+		'bsNo': '8097',
+		'serialNo': 986,
+		'main': false
 	},
 	{
 		'longitude': 280.80791666666664,
@@ -13901,7 +15876,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '7020'
+		'bsNo': '7020',
+		'serialNo': 987,
+		'main': false
 	},
 	{
 		'longitude': 175.27166666666668,
@@ -13911,7 +15888,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4494'
+		'bsNo': '4494',
+		'serialNo': 988,
+		'main': false
 	},
 	{
 		'longitude': 174.39291666666668,
@@ -13921,7 +15900,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Crt',
 		'desigNo': '21',
-		'bsNo': '4468'
+		'bsNo': '4468',
+		'serialNo': 989,
+		'main': false
 	},
 	{
 		'longitude': 343.5525,
@@ -13930,7 +15911,9 @@ let allStars =
 		'b_v': 1.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8748'
+		'bsNo': '8748',
+		'serialNo': 990,
+		'main': false
 	},
 	{
 		'longitude': 45.16375,
@@ -13940,7 +15923,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Cet',
 		'desigNo': '91',
-		'bsNo': '896'
+		'bsNo': '896',
+		'serialNo': 991,
+		'main': false
 	},
 	{
 		'longitude': 52.42208333333333,
@@ -13950,7 +15935,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1083'
+		'bsNo': '1083',
+		'serialNo': 992,
+		'main': false
 	},
 	{
 		'longitude': 73.38125,
@@ -13960,7 +15947,9 @@ let allStars =
 		'letter': 'omicron^1',
 		'constell': 'Ori',
 		'desigNo': '4',
-		'bsNo': '1556'
+		'bsNo': '1556',
+		'serialNo': 993,
+		'main': false
 	},
 	{
 		'longitude': 83.46708333333333,
@@ -13970,7 +15959,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Aur',
 		'desigNo': '25',
-		'bsNo': '1843'
+		'bsNo': '1843',
+		'serialNo': 994,
+		'main': false
 	},
 	{
 		'longitude': 176.41291666666666,
@@ -13980,7 +15971,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Crt',
 		'desigNo': '27',
-		'bsNo': '4514'
+		'bsNo': '4514',
+		'serialNo': 995,
+		'main': false
 	},
 	{
 		'longitude': 319.74875,
@@ -13990,7 +15983,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Mic',
 		'desigNo': '',
-		'bsNo': '8135'
+		'bsNo': '8135',
+		'serialNo': 996,
+		'main': false
 	},
 	{
 		'longitude': 140.56708333333333,
@@ -14000,7 +15995,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Pyx',
 		'desigNo': '',
-		'bsNo': '3718'
+		'bsNo': '3718',
+		'serialNo': 997,
+		'main': false
 	},
 	{
 		'longitude': 76.45333333333333,
@@ -14010,7 +16007,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1674'
+		'bsNo': '1674',
+		'serialNo': 998,
+		'main': false
 	},
 	{
 		'longitude': 209.73333333333332,
@@ -14019,7 +16018,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5241'
+		'bsNo': '5241',
+		'serialNo': 999,
+		'main': false
 	},
 	{
 		'longitude': 80.66416666666667,
@@ -14028,7 +16029,9 @@ let allStars =
 		'b_v': - 0.17,
 		'constell': 'Ori',
 		'desigNo': '22',
-		'bsNo': '1765'
+		'bsNo': '1765',
+		'serialNo': 1000,
+		'main': false
 	},
 	{
 		'longitude': 21.798333333333332,
@@ -14039,7 +16042,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '36',
 		'bsNo': '399',
-		'main': false
+		'main': false,
+		'serialNo': 1001
 	},
 	{
 		'longitude': 92.66,
@@ -14049,7 +16053,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '2212'
+		'bsNo': '2212',
+		'serialNo': 1002,
+		'main': false
 	},
 	{
 		'longitude': 199.58125,
@@ -14059,7 +16065,9 @@ let allStars =
 		'letter': 'AO',
 		'constell': 'CVn',
 		'desigNo': '20',
-		'bsNo': '5017'
+		'bsNo': '5017',
+		'serialNo': 1003,
+		'main': false
 	},
 	{
 		'longitude': 241.93333333333334,
@@ -14069,7 +16077,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Nor',
 		'desigNo': '',
-		'bsNo': '5980'
+		'bsNo': '5980',
+		'serialNo': 1004,
+		'main': false
 	},
 	{
 		'longitude': 242.40291666666667,
@@ -14079,7 +16089,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'CrB',
 		'desigNo': '16',
-		'bsNo': '6018'
+		'bsNo': '6018',
+		'serialNo': 1005,
+		'main': false
 	},
 	{
 		'longitude': 313.39916666666664,
@@ -14089,7 +16101,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Aqr',
 		'desigNo': '6',
-		'bsNo': '7990'
+		'bsNo': '7990',
+		'serialNo': 1006,
+		'main': false
 	},
 	{
 		'longitude': 354.69666666666666,
@@ -14098,7 +16112,9 @@ let allStars =
 		'b_v': 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8959'
+		'bsNo': '8959',
+		'serialNo': 1007,
+		'main': false
 	},
 	{
 		'longitude': 52.87166666666667,
@@ -14107,7 +16123,9 @@ let allStars =
 		'b_v': - 0.09,
 		'constell': 'Eri',
 		'desigNo': '17',
-		'bsNo': '1070'
+		'bsNo': '1070',
+		'serialNo': 1008,
+		'main': false
 	},
 	{
 		'longitude': 293.10583333333335,
@@ -14116,7 +16134,9 @@ let allStars =
 		'b_v': - 0.15,
 		'constell': 'Cyg',
 		'desigNo': '8',
-		'bsNo': '7426'
+		'bsNo': '7426',
+		'serialNo': 1009,
+		'main': false
 	},
 	{
 		'longitude': 199.83083333333335,
@@ -14125,7 +16145,9 @@ let allStars =
 		'b_v': 0.71,
 		'constell': 'Vir',
 		'desigNo': '61',
-		'bsNo': '5019'
+		'bsNo': '5019',
+		'serialNo': 1010,
+		'main': false
 	},
 	{
 		'longitude': 136.02458333333334,
@@ -14135,7 +16157,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'UMa',
 		'desigNo': '8',
-		'bsNo': '3576'
+		'bsNo': '3576',
+		'serialNo': 1011,
+		'main': false
 	},
 	{
 		'longitude': 38.229166666666664,
@@ -14145,7 +16169,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Cet',
 		'desigNo': '76',
-		'bsNo': '740'
+		'bsNo': '740',
+		'serialNo': 1012,
+		'main': false
 	},
 	{
 		'longitude': 315.10541666666666,
@@ -14155,7 +16181,9 @@ let allStars =
 		'letter': 'v832',
 		'constell': 'Cyg',
 		'desigNo': '59',
-		'bsNo': '8047'
+		'bsNo': '8047',
+		'serialNo': 1013,
+		'main': false
 	},
 	{
 		'longitude': 20.108333333333334,
@@ -14165,7 +16193,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Psc',
 		'desigNo': '90',
-		'bsNo': '383'
+		'bsNo': '383',
+		'serialNo': 1014,
+		'main': false
 	},
 	{
 		'longitude': 235.73958333333334,
@@ -14175,7 +16205,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Lib',
 		'desigNo': '43',
-		'bsNo': '5838'
+		'bsNo': '5838',
+		'serialNo': 1015,
+		'main': false
 	},
 	{
 		'longitude': 214.19625,
@@ -14185,7 +16217,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Boo',
 		'desigNo': '21',
-		'bsNo': '5350'
+		'bsNo': '5350',
+		'serialNo': 1016,
+		'main': false
 	},
 	{
 		'longitude': 95.19291666666666,
@@ -14194,7 +16228,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2209'
+		'bsNo': '2209',
+		'serialNo': 1017,
+		'main': false
 	},
 	{
 		'longitude': 42.958333333333336,
@@ -14204,7 +16240,9 @@ let allStars =
 		'letter': 'tau^2',
 		'constell': 'Eri',
 		'desigNo': '2',
-		'bsNo': '850'
+		'bsNo': '850',
+		'serialNo': 1018,
+		'main': false
 	},
 	{
 		'longitude': 324.5975,
@@ -14214,7 +16252,9 @@ let allStars =
 		'letter': 'v337',
 		'constell': 'Cep',
 		'desigNo': '9',
-		'bsNo': '8279'
+		'bsNo': '8279',
+		'serialNo': 1019,
+		'main': false
 	},
 	{
 		'longitude': 119.59166666666667,
@@ -14223,7 +16263,9 @@ let allStars =
 		'b_v': 0.15,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3113'
+		'bsNo': '3113',
+		'serialNo': 1020,
+		'main': false
 	},
 	{
 		'longitude': 8.06375,
@@ -14233,7 +16275,9 @@ let allStars =
 		'letter': 'lambda^1',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '125'
+		'bsNo': '125',
+		'serialNo': 1021,
+		'main': false
 	},
 	{
 		'longitude': 170.02,
@@ -14242,7 +16286,9 @@ let allStars =
 		'b_v': 0.11,
 		'constell': 'UMa',
 		'desigNo': '55',
-		'bsNo': '4380'
+		'bsNo': '4380',
+		'serialNo': 1022,
+		'main': false
 	},
 	{
 		'longitude': 193.81625,
@@ -14252,7 +16298,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Vir',
 		'desigNo': '40',
-		'bsNo': '4902'
+		'bsNo': '4902',
+		'serialNo': 1023,
+		'main': false
 	},
 	{
 		'longitude': 264.2129166666667,
@@ -14262,7 +16310,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Dra',
 		'desigNo': '28',
-		'bsNo': '6596'
+		'bsNo': '6596',
+		'main': true,
+		'serialNo': 1024
 	},
 	{
 		'longitude': 304.60791666666665,
@@ -14272,7 +16322,9 @@ let allStars =
 		'letter': 'P',
 		'constell': 'Cyg',
 		'desigNo': '34',
-		'bsNo': '7763'
+		'bsNo': '7763',
+		'serialNo': 1025,
+		'main': false
 	},
 	{
 		'longitude': 199.62208333333334,
@@ -14282,7 +16334,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Vir',
 		'desigNo': '60',
-		'bsNo': '5015'
+		'bsNo': '5015',
+		'serialNo': 1026,
+		'main': false
 	},
 	{
 		'longitude': 13.475833333333334,
@@ -14291,7 +16345,9 @@ let allStars =
 		'b_v': 1.55,
 		'constell': 'Cet',
 		'desigNo': '20',
-		'bsNo': '248'
+		'bsNo': '248',
+		'serialNo': 1027,
+		'main': false
 	},
 	{
 		'longitude': 146.24583333333334,
@@ -14301,7 +16357,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '3871'
+		'bsNo': '3871',
+		'serialNo': 1028,
+		'main': false
 	},
 	{
 		'longitude': 0.6179166666666667,
@@ -14311,7 +16369,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '9084'
+		'bsNo': '9084',
+		'serialNo': 1029,
+		'main': false
 	},
 	{
 		'longitude': 122.44166666666666,
@@ -14320,7 +16380,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': 'Lyn',
 		'desigNo': '27',
-		'bsNo': '3173'
+		'bsNo': '3173',
+		'serialNo': 1030,
+		'main': false
 	},
 	{
 		'longitude': 185.84583333333333,
@@ -14329,7 +16391,9 @@ let allStars =
 		'b_v': 0.52,
 		'constell': 'Com',
 		'desigNo': '12',
-		'bsNo': '4707'
+		'bsNo': '4707',
+		'serialNo': 1031,
+		'main': false
 	},
 	{
 		'longitude': 3.8779166666666667,
@@ -14339,7 +16403,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Peg',
 		'desigNo': '89',
-		'bsNo': '45'
+		'bsNo': '45',
+		'serialNo': 1032,
+		'main': false
 	},
 	{
 		'longitude': 237.97291666666666,
@@ -14349,7 +16415,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'CrB',
 		'desigNo': '11',
-		'bsNo': '5901'
+		'bsNo': '5901',
+		'serialNo': 1033,
+		'main': false
 	},
 	{
 		'longitude': 199.11416666666668,
@@ -14359,7 +16427,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Mus',
 		'desigNo': '',
-		'bsNo': '4993'
+		'bsNo': '4993',
+		'serialNo': 1034,
+		'main': false
 	},
 	{
 		'longitude': 332.535,
@@ -14368,7 +16438,9 @@ let allStars =
 		'b_v': 0.92,
 		'constell': 'Cep',
 		'desigNo': '24',
-		'bsNo': '8468'
+		'bsNo': '8468',
+		'serialNo': 1035,
+		'main': false
 	},
 	{
 		'longitude': 49.17125,
@@ -14378,7 +16450,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Eri',
 		'desigNo': '13',
-		'bsNo': '984'
+		'bsNo': '984',
+		'serialNo': 1036,
+		'main': false
 	},
 	{
 		'longitude': 214.68416666666667,
@@ -14387,7 +16461,9 @@ let allStars =
 		'b_v': 1.06,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5361'
+		'bsNo': '5361',
+		'serialNo': 1037,
+		'main': false
 	},
 	{
 		'longitude': 188.93041666666667,
@@ -14396,7 +16472,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': 'Com',
 		'desigNo': '23',
-		'bsNo': '4789'
+		'bsNo': '4789',
+		'serialNo': 1038,
+		'main': false
 	},
 	{
 		'longitude': 336.5425,
@@ -14406,7 +16484,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Aqr',
 		'desigNo': '52',
-		'bsNo': '8539'
+		'bsNo': '8539',
+		'serialNo': 1039,
+		'main': false
 	},
 	{
 		'longitude': 320.4683333333333,
@@ -14416,7 +16496,9 @@ let allStars =
 		'letter': 'theta^1',
 		'constell': 'Mic',
 		'desigNo': '',
-		'bsNo': '8151'
+		'bsNo': '8151',
+		'serialNo': 1040,
+		'main': false
 	},
 	{
 		'longitude': 221.04791666666668,
@@ -14426,7 +16508,9 @@ let allStars =
 		'letter': 'W',
 		'constell': 'Boo',
 		'desigNo': '34',
-		'bsNo': '5490'
+		'bsNo': '5490',
+		'serialNo': 1041,
+		'main': false
 	},
 	{
 		'longitude': 212.20125,
@@ -14436,7 +16520,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '4',
 		'bsNo': '5321',
-		'main': false
+		'main': false,
+		'serialNo': 1042
 	},
 	{
 		'longitude': 78.43708333333333,
@@ -14446,7 +16531,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1744'
+		'bsNo': '1744',
+		'serialNo': 1043,
+		'main': false
 	},
 	{
 		'longitude': 309.82625,
@@ -14455,7 +16542,9 @@ let allStars =
 		'b_v': - 0.03,
 		'constell': 'Vul',
 		'desigNo': '29',
-		'bsNo': '7891'
+		'bsNo': '7891',
+		'serialNo': 1044,
+		'main': false
 	},
 	{
 		'longitude': 312.38375,
@@ -14465,7 +16554,9 @@ let allStars =
 		'letter': 'v1661',
 		'constell': 'Cyg',
 		'desigNo': '55',
-		'bsNo': '7977'
+		'bsNo': '7977',
+		'serialNo': 1045,
+		'main': false
 	},
 	{
 		'longitude': 79.52916666666667,
@@ -14475,7 +16566,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '1743'
+		'bsNo': '1743',
+		'serialNo': 1046,
+		'main': false
 	},
 	{
 		'longitude': 217.27625,
@@ -14485,7 +16578,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Vir',
 		'desigNo': '105',
-		'bsNo': '5409'
+		'bsNo': '5409',
+		'serialNo': 1047,
+		'main': false
 	},
 	{
 		'longitude': 157.93375,
@@ -14494,7 +16589,9 @@ let allStars =
 		'b_v': 0.54,
 		'constell': 'UMa',
 		'desigNo': '36',
-		'bsNo': '4112'
+		'bsNo': '4112',
+		'serialNo': 1048,
+		'main': false
 	},
 	{
 		'longitude': 255.49583333333334,
@@ -14503,7 +16600,9 @@ let allStars =
 		'b_v': 1.48,
 		'constell': 'Oph',
 		'desigNo': '30',
-		'bsNo': '6318'
+		'bsNo': '6318',
+		'serialNo': 1049,
+		'main': false
 	},
 	{
 		'longitude': 245.74,
@@ -14513,7 +16612,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Ser',
 		'desigNo': '50',
-		'bsNo': '6093'
+		'bsNo': '6093',
+		'serialNo': 1050,
+		'main': false
 	},
 	{
 		'longitude': 78.65708333333333,
@@ -14523,7 +16624,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Aur',
 		'desigNo': '11',
-		'bsNo': '1689'
+		'bsNo': '1689',
+		'serialNo': 1051,
+		'main': false
 	},
 	{
 		'longitude': 155.77,
@@ -14532,7 +16635,9 @@ let allStars =
 		'b_v': 1.1,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4080'
+		'bsNo': '4080',
+		'serialNo': 1052,
+		'main': false
 	},
 	{
 		'longitude': 335.595,
@@ -14542,7 +16647,9 @@ let allStars =
 		'letter': 'IN',
 		'constell': 'Peg',
 		'desigNo': '31',
-		'bsNo': '8520'
+		'bsNo': '8520',
+		'serialNo': 1053,
+		'main': false
 	},
 	{
 		'longitude': 212.79916666666668,
@@ -14551,7 +16658,9 @@ let allStars =
 		'b_v': 0.54,
 		'constell': 'Boo',
 		'desigNo': '12',
-		'bsNo': '5304'
+		'bsNo': '5304',
+		'serialNo': 1054,
+		'main': false
 	},
 	{
 		'longitude': 337.8929166666667,
@@ -14561,7 +16670,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Aqr',
 		'desigNo': '57',
-		'bsNo': '8573'
+		'bsNo': '8573',
+		'serialNo': 1055,
+		'main': false
 	},
 	{
 		'longitude': 283.5445833333333,
@@ -14571,7 +16682,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Dra',
 		'desigNo': '52',
-		'bsNo': '7180'
+		'bsNo': '7180',
+		'main': false,
+		'serialNo': 1056
 	},
 	{
 		'longitude': 281.695,
@@ -14580,7 +16693,9 @@ let allStars =
 		'b_v': 1.2,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '7064'
+		'bsNo': '7064',
+		'serialNo': 1057,
+		'main': false
 	},
 	{
 		'longitude': 125.51833333333333,
@@ -14589,7 +16704,9 @@ let allStars =
 		'b_v': 1.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3282'
+		'bsNo': '3282',
+		'serialNo': 1058,
+		'main': false
 	},
 	{
 		'longitude': 22.17791666666667,
@@ -14599,7 +16716,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'And',
 		'desigNo': '48',
-		'bsNo': '417'
+		'bsNo': '417',
+		'serialNo': 1059,
+		'main': false
 	},
 	{
 		'longitude': 50.07041666666667,
@@ -14609,7 +16728,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Cet',
 		'desigNo': '96',
-		'bsNo': '996'
+		'bsNo': '996',
+		'serialNo': 1060,
+		'main': false
 	},
 	{
 		'longitude': 165.36583333333334,
@@ -14618,7 +16739,9 @@ let allStars =
 		'b_v': 1.14,
 		'constell': 'Leo',
 		'desigNo': '58',
-		'bsNo': '4291'
+		'bsNo': '4291',
+		'serialNo': 1061,
+		'main': false
 	},
 	{
 		'longitude': 251.40791666666667,
@@ -14627,7 +16750,9 @@ let allStars =
 		'b_v': 0.38,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6237'
+		'bsNo': '6237',
+		'serialNo': 1062,
+		'main': false
 	},
 	{
 		'longitude': 275.43541666666664,
@@ -14636,7 +16761,9 @@ let allStars =
 		'b_v': 0.91,
 		'constell': 'Oph',
 		'desigNo': '74',
-		'bsNo': '6866'
+		'bsNo': '6866',
+		'serialNo': 1063,
+		'main': false
 	},
 	{
 		'longitude': 284.96458333333334,
@@ -14646,7 +16773,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '7134'
+		'bsNo': '7134',
+		'serialNo': 1064,
+		'main': false
 	},
 	{
 		'longitude': 263.1533333333333,
@@ -14656,7 +16785,9 @@ let allStars =
 		'letter': 'nu^2',
 		'constell': 'Dra',
 		'desigNo': '25',
-		'bsNo': '6555'
+		'bsNo': '6555',
+		'main': false,
+		'serialNo': 1065
 	},
 	{
 		'longitude': 266.12,
@@ -14665,7 +16796,9 @@ let allStars =
 		'b_v': 0.47,
 		'constell': 'Oph',
 		'desigNo': '58',
-		'bsNo': '6595'
+		'bsNo': '6595',
+		'serialNo': 1066,
+		'main': false
 	},
 	{
 		'longitude': 249.80583333333334,
@@ -14674,7 +16807,9 @@ let allStars =
 		'b_v': 1.56,
 		'constell': 'Her',
 		'desigNo': '42',
-		'bsNo': '6200'
+		'bsNo': '6200',
+		'serialNo': 1067,
+		'main': false
 	},
 	{
 		'longitude': 159.13291666666666,
@@ -14683,7 +16818,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4126'
+		'bsNo': '4126',
+		'serialNo': 1068,
+		'main': false
 	},
 	{
 		'longitude': 296.84541666666667,
@@ -14692,7 +16829,9 @@ let allStars =
 		'b_v': 1.06,
 		'constell': 'Sgr',
 		'desigNo': '56',
-		'bsNo': '7515'
+		'bsNo': '7515',
+		'serialNo': 1069,
+		'main': false
 	},
 	{
 		'longitude': 48.977916666666665,
@@ -14702,7 +16841,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Ari',
 		'desigNo': '58',
-		'bsNo': '972'
+		'bsNo': '972',
+		'serialNo': 1070,
+		'main': false
 	},
 	{
 		'longitude': 20.844583333333333,
@@ -14712,7 +16853,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'And',
 		'desigNo': '46',
-		'bsNo': '390'
+		'bsNo': '390',
+		'serialNo': 1071,
+		'main': false
 	},
 	{
 		'longitude': 39.19875,
@@ -14722,7 +16865,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Cet',
 		'desigNo': '78',
-		'bsNo': '754'
+		'bsNo': '754',
+		'serialNo': 1072,
+		'main': false
 	},
 	{
 		'longitude': 289.6641666666667,
@@ -14731,7 +16876,9 @@ let allStars =
 		'b_v': 1.01,
 		'constell': 'Sgr',
 		'desigNo': '43',
-		'bsNo': '7304'
+		'bsNo': '7304',
+		'serialNo': 1073,
+		'main': false
 	},
 	{
 		'longitude': 294.1275,
@@ -14741,7 +16888,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '7424'
+		'bsNo': '7424',
+		'serialNo': 1074,
+		'main': false
 	},
 	{
 		'longitude': 281.11833333333334,
@@ -14751,7 +16900,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '7032'
+		'bsNo': '7032',
+		'serialNo': 1075,
+		'main': false
 	},
 	{
 		'longitude': 190.6925,
@@ -14761,7 +16912,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Vir',
 		'desigNo': '30',
-		'bsNo': '4828'
+		'bsNo': '4828',
+		'serialNo': 1076,
+		'main': false
 	},
 	{
 		'longitude': 36.69916666666666,
@@ -14771,7 +16924,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Cet',
 		'desigNo': '72',
-		'bsNo': '708'
+		'bsNo': '708',
+		'serialNo': 1077,
+		'main': false
 	},
 	{
 		'longitude': 359.89208333333335,
@@ -14780,7 +16935,9 @@ let allStars =
 		'b_v': 0.93,
 		'constell': 'Psc',
 		'desigNo': '27',
-		'bsNo': '9067'
+		'bsNo': '9067',
+		'serialNo': 1078,
+		'main': false
 	},
 	{
 		'longitude': 72.77291666666666,
@@ -14789,7 +16946,9 @@ let allStars =
 		'b_v': 1.45,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1533'
+		'bsNo': '1533',
+		'serialNo': 1079,
+		'main': false
 	},
 	{
 		'longitude': 256.5475,
@@ -14798,7 +16957,9 @@ let allStars =
 		'b_v': 0.13,
 		'constell': 'Her',
 		'desigNo': '60',
-		'bsNo': '6355'
+		'bsNo': '6355',
+		'serialNo': 1080,
+		'main': false
 	},
 	{
 		'longitude': 296.2270833333333,
@@ -14807,7 +16968,9 @@ let allStars =
 		'b_v': 0.95,
 		'constell': 'Cyg',
 		'desigNo': '15',
-		'bsNo': '7517'
+		'bsNo': '7517',
+		'serialNo': 1081,
+		'main': false
 	},
 	{
 		'longitude': 340.0125,
@@ -14816,7 +16979,9 @@ let allStars =
 		'b_v': - 0.21,
 		'constell': 'Lac',
 		'desigNo': '10',
-		'bsNo': '8622'
+		'bsNo': '8622',
+		'serialNo': 1082,
+		'main': false
 	},
 	{
 		'longitude': 263.1304166666667,
@@ -14826,7 +16991,9 @@ let allStars =
 		'letter': 'nu^1',
 		'constell': 'Dra',
 		'desigNo': '24',
-		'bsNo': '6554'
+		'bsNo': '6554',
+		'main': true,
+		'serialNo': 1083
 	},
 	{
 		'longitude': 116.78416666666666,
@@ -14835,7 +17002,9 @@ let allStars =
 		'b_v': 1.43,
 		'constell': 'Gem',
 		'desigNo': '81',
-		'bsNo': '3003'
+		'bsNo': '3003',
+		'serialNo': 1084,
+		'main': false
 	},
 	{
 		'longitude': 247.59291666666667,
@@ -14845,7 +17014,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '6098'
+		'bsNo': '6098',
+		'serialNo': 1085,
+		'main': false
 	},
 	{
 		'longitude': 241.61541666666668,
@@ -14855,7 +17026,9 @@ let allStars =
 		'letter': 'beta^2',
 		'constell': 'Sco',
 		'desigNo': '8',
-		'bsNo': '5985'
+		'bsNo': '5985',
+		'serialNo': 1086,
+		'main': false
 	},
 	{
 		'longitude': 192.91,
@@ -14864,7 +17037,9 @@ let allStars =
 		'b_v': - 0.03,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4874'
+		'bsNo': '4874',
+		'serialNo': 1087,
+		'main': false
 	},
 	{
 		'longitude': 250.64666666666668,
@@ -14873,7 +17048,9 @@ let allStars =
 		'b_v': 1.1,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6196'
+		'bsNo': '6196',
+		'serialNo': 1088,
+		'main': false
 	},
 	{
 		'longitude': 108.21416666666667,
@@ -14882,7 +17059,9 @@ let allStars =
 		'b_v': 1.45,
 		'constell': 'Aur',
 		'desigNo': '63',
-		'bsNo': '2696'
+		'bsNo': '2696',
+		'serialNo': 1089,
+		'main': false
 	},
 	{
 		'longitude': 107.77416666666667,
@@ -14891,7 +17070,9 @@ let allStars =
 		'b_v': 1.02,
 		'constell': 'Mon',
 		'desigNo': '20',
-		'bsNo': '2701'
+		'bsNo': '2701',
+		'serialNo': 1090,
+		'main': false
 	},
 	{
 		'longitude': 225.4775,
@@ -14901,7 +17082,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Lib',
 		'desigNo': '19',
-		'bsNo': '5586'
+		'bsNo': '5586',
+		'serialNo': 1091,
+		'main': false
 	},
 	{
 		'longitude': 203.89416666666668,
@@ -14911,7 +17094,9 @@ let allStars =
 		'letter': 'BH',
 		'constell': 'CVn',
 		'desigNo': '',
-		'bsNo': '5110'
+		'bsNo': '5110',
+		'serialNo': 1092,
+		'main': false
 	},
 	{
 		'longitude': 228.92458333333335,
@@ -14920,7 +17105,9 @@ let allStars =
 		'b_v': 0.37,
 		'constell': 'Lup',
 		'desigNo': '1',
-		'bsNo': '5660'
+		'bsNo': '5660',
+		'serialNo': 1093,
+		'main': false
 	},
 	{
 		'longitude': 307.6408333333333,
@@ -14929,7 +17116,9 @@ let allStars =
 		'b_v': 1.16,
 		'constell': 'Aql',
 		'desigNo': '69',
-		'bsNo': '7831'
+		'bsNo': '7831',
+		'serialNo': 1094,
+		'main': false
 	},
 	{
 		'longitude': 203.755,
@@ -14939,7 +17128,9 @@ let allStars =
 		'letter': 'CW',
 		'constell': 'Vir',
 		'desigNo': '78',
-		'bsNo': '5105'
+		'bsNo': '5105',
+		'serialNo': 1095,
+		'main': false
 	},
 	{
 		'longitude': 91.44166666666666,
@@ -14949,7 +17140,9 @@ let allStars =
 		'letter': 'SS',
 		'constell': 'Lep',
 		'desigNo': '17',
-		'bsNo': '2148'
+		'bsNo': '2148',
+		'serialNo': 1096,
+		'main': false
 	},
 	{
 		'longitude': 96.56125,
@@ -14959,7 +17152,9 @@ let allStars =
 		'letter': 'psi^1',
 		'constell': 'Aur',
 		'desigNo': '46',
-		'bsNo': '2289'
+		'bsNo': '2289',
+		'serialNo': 1097,
+		'main': false
 	},
 	{
 		'longitude': 166.54416666666665,
@@ -14969,7 +17164,9 @@ let allStars =
 		'letter': 'chi^1',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4314'
+		'bsNo': '4314',
+		'serialNo': 1098,
+		'main': false
 	},
 	{
 		'longitude': 302.1795833333333,
@@ -14979,7 +17176,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '7673'
+		'bsNo': '7673',
+		'serialNo': 1099,
+		'main': false
 	},
 	{
 		'longitude': 114.02375,
@@ -14988,7 +17187,9 @@ let allStars =
 		'b_v': 1.37,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2934'
+		'bsNo': '2934',
+		'serialNo': 1100,
+		'main': false
 	},
 	{
 		'longitude': 120.1525,
@@ -14997,7 +17198,9 @@ let allStars =
 		'b_v': 1.21,
 		'constell': 'Mon',
 		'desigNo': '27',
-		'bsNo': '3122'
+		'bsNo': '3122',
+		'serialNo': 1101,
+		'main': false
 	},
 	{
 		'longitude': 294.4579166666667,
@@ -15007,7 +17210,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Aql',
 		'desigNo': '39',
-		'bsNo': '7446'
+		'bsNo': '7446',
+		'serialNo': 1102,
+		'main': false
 	},
 	{
 		'longitude': 65.38791666666667,
@@ -15016,7 +17221,9 @@ let allStars =
 		'b_v': 0.95,
 		'constell': 'Per',
 		'desigNo': '54',
-		'bsNo': '1343'
+		'bsNo': '1343',
+		'serialNo': 1103,
+		'main': false
 	},
 	{
 		'longitude': 134.35041666666666,
@@ -15026,7 +17233,9 @@ let allStars =
 		'letter': 'v376',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3582'
+		'bsNo': '3582',
+		'serialNo': 1104,
+		'main': false
 	},
 	{
 		'longitude': 302.51916666666665,
@@ -15036,7 +17245,9 @@ let allStars =
 		'letter': 'v1624',
 		'constell': 'Cyg',
 		'desigNo': '28',
-		'bsNo': '7708'
+		'bsNo': '7708',
+		'serialNo': 1105,
+		'main': false
 	},
 	{
 		'longitude': 116.11958333333334,
@@ -15045,7 +17256,9 @@ let allStars =
 		'b_v': 0.1,
 		'constell': 'Lyn',
 		'desigNo': '24',
-		'bsNo': '2946'
+		'bsNo': '2946',
+		'serialNo': 1106,
+		'main': false
 	},
 	{
 		'longitude': 193.1375,
@@ -15054,7 +17267,9 @@ let allStars =
 		'b_v': 0.68,
 		'constell': 'Com',
 		'desigNo': '31',
-		'bsNo': '4883'
+		'bsNo': '4883',
+		'serialNo': 1107,
+		'main': false
 	},
 	{
 		'longitude': 227.0175,
@@ -15063,7 +17278,9 @@ let allStars =
 		'b_v': 0.43,
 		'constell': 'Boo',
 		'desigNo': '45',
-		'bsNo': '5634'
+		'bsNo': '5634',
+		'serialNo': 1108,
+		'main': false
 	},
 	{
 		'longitude': 195.36875,
@@ -15072,7 +17289,9 @@ let allStars =
 		'b_v': 0.37,
 		'constell': 'UMa',
 		'desigNo': '78',
-		'bsNo': '4931'
+		'bsNo': '4931',
+		'serialNo': 1109,
+		'main': false
 	},
 	{
 		'longitude': 246.98916666666668,
@@ -15081,7 +17300,9 @@ let allStars =
 		'b_v': - 0.05,
 		'constell': 'Dra',
 		'desigNo': '15',
-		'bsNo': '6161'
+		'bsNo': '6161',
+		'main': false,
+		'serialNo': 1110
 	},
 	{
 		'longitude': 45.03791666666667,
@@ -15090,7 +17311,9 @@ let allStars =
 		'b_v': 1.24,
 		'constell': 'Per',
 		'desigNo': '24',
-		'bsNo': '882'
+		'bsNo': '882',
+		'serialNo': 1111,
+		'main': false
 	},
 	{
 		'longitude': 148.92416666666668,
@@ -15099,7 +17322,9 @@ let allStars =
 		'b_v': 1.56,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3923'
+		'bsNo': '3923',
+		'serialNo': 1112,
+		'main': false
 	},
 	{
 		'longitude': 303.77166666666665,
@@ -15109,7 +17334,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'Aql',
 		'desigNo': '67',
-		'bsNo': '7724'
+		'bsNo': '7724',
+		'serialNo': 1113,
+		'main': false
 	},
 	{
 		'longitude': 121.1475,
@@ -15119,7 +17346,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Gem',
 		'desigNo': '',
-		'bsNo': '3149'
+		'bsNo': '3149',
+		'serialNo': 1114,
+		'main': false
 	},
 	{
 		'longitude': 156.34333333333333,
@@ -15128,7 +17357,9 @@ let allStars =
 		'b_v': - 0.05,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4072'
+		'bsNo': '4072',
+		'serialNo': 1115,
+		'main': false
 	},
 	{
 		'longitude': 172.20916666666668,
@@ -15138,7 +17369,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Leo',
 		'desigNo': '84',
-		'bsNo': '4418'
+		'bsNo': '4418',
+		'serialNo': 1116,
+		'main': false
 	},
 	{
 		'longitude': 351.9575,
@@ -15148,7 +17381,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Psc',
 		'desigNo': '8',
-		'bsNo': '8911'
+		'bsNo': '8911',
+		'serialNo': 1117,
+		'main': false
 	},
 	{
 		'longitude': 20.299166666666668,
@@ -15159,7 +17394,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '34',
 		'bsNo': '382',
-		'main': false
+		'main': false,
+		'serialNo': 1118
 	},
 	{
 		'longitude': 239.79291666666666,
@@ -15169,7 +17405,9 @@ let allStars =
 		'letter': 'FX',
 		'constell': 'Lib',
 		'desigNo': '48',
-		'bsNo': '5941'
+		'bsNo': '5941',
+		'serialNo': 1119,
+		'main': false
 	},
 	{
 		'longitude': 244.25333333333333,
@@ -15180,7 +17418,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '21',
 		'bsNo': '6116',
-		'main': true
+		'main': true,
+		'serialNo': 1120
 	},
 	{
 		'longitude': 243.71666666666667,
@@ -15190,7 +17429,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Nor',
 		'desigNo': '',
-		'bsNo': '6024'
+		'bsNo': '6024',
+		'serialNo': 1121,
+		'main': false
 	},
 	{
 		'longitude': 239.55208333333334,
@@ -15200,7 +17441,9 @@ let allStars =
 		'letter': 'CL',
 		'constell': 'Dra',
 		'desigNo': '',
-		'bsNo': '5960'
+		'bsNo': '5960',
+		'main': false,
+		'serialNo': 1122
 	},
 	{
 		'longitude': 351.4058333333333,
@@ -15210,7 +17453,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '4',
 		'bsNo': '8904',
-		'main': false
+		'main': false,
+		'serialNo': 1123
 	},
 	{
 		'longitude': 89.07875,
@@ -15220,7 +17464,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Aur',
 		'desigNo': '30',
-		'bsNo': '2029'
+		'bsNo': '2029',
+		'serialNo': 1124,
+		'main': false
 	},
 	{
 		'longitude': 207.70625,
@@ -15229,7 +17475,9 @@ let allStars =
 		'b_v': 1.06,
 		'constell': 'Vir',
 		'desigNo': '89',
-		'bsNo': '5196'
+		'bsNo': '5196',
+		'serialNo': 1125,
+		'main': false
 	},
 	{
 		'longitude': 185.30958333333334,
@@ -15238,7 +17486,9 @@ let allStars =
 		'b_v': 1.17,
 		'constell': 'Vir',
 		'desigNo': '16',
-		'bsNo': '4695'
+		'bsNo': '4695',
+		'serialNo': 1126,
+		'main': false
 	},
 	{
 		'longitude': 356.7266666666667,
@@ -15248,7 +17498,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'And',
 		'desigNo': '20',
-		'bsNo': '9003'
+		'bsNo': '9003',
+		'serialNo': 1127,
+		'main': false
 	},
 	{
 		'longitude': 118.64125,
@@ -15258,7 +17510,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Gem',
 		'desigNo': '83',
-		'bsNo': '3067'
+		'bsNo': '3067',
+		'serialNo': 1128,
+		'main': false
 	},
 	{
 		'longitude': 202.32166666666666,
@@ -15267,7 +17521,9 @@ let allStars =
 		'b_v': 0.71,
 		'constell': 'Vir',
 		'desigNo': '70',
-		'bsNo': '5072'
+		'bsNo': '5072',
+		'serialNo': 1129,
+		'main': false
 	},
 	{
 		'longitude': 217.30083333333334,
@@ -15276,7 +17532,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': 'Hya',
 		'desigNo': '52',
-		'bsNo': '5407'
+		'bsNo': '5407',
+		'serialNo': 1130,
+		'main': false
 	},
 	{
 		'longitude': 130.21333333333334,
@@ -15285,7 +17543,9 @@ let allStars =
 		'b_v': 1.42,
 		'constell': 'Hya',
 		'desigNo': '6',
-		'bsNo': '3431'
+		'bsNo': '3431',
+		'serialNo': 1131,
+		'main': false
 	},
 	{
 		'longitude': 25.902916666666666,
@@ -15294,7 +17554,9 @@ let allStars =
 		'b_v': 1.38,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '500'
+		'bsNo': '500',
+		'serialNo': 1132,
+		'main': false
 	},
 	{
 		'longitude': 30.87,
@@ -15303,7 +17565,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': 'Per',
 		'desigNo': '4',
-		'bsNo': '590'
+		'bsNo': '590',
+		'serialNo': 1133,
+		'main': false
 	},
 	{
 		'longitude': 240.17541666666668,
@@ -15312,7 +17576,9 @@ let allStars =
 		'b_v': 0.99,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5943'
+		'bsNo': '5943',
+		'serialNo': 1134,
+		'main': false
 	},
 	{
 		'longitude': 344.30125,
@@ -15321,7 +17587,9 @@ let allStars =
 		'b_v': 1.78,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8726'
+		'bsNo': '8726',
+		'serialNo': 1135,
+		'main': false
 	},
 	{
 		'longitude': 123.53416666666666,
@@ -15330,7 +17598,9 @@ let allStars =
 		'b_v': 1.07,
 		'constell': 'Pup',
 		'desigNo': '20',
-		'bsNo': '3229'
+		'bsNo': '3229',
+		'serialNo': 1136,
+		'main': false
 	},
 	{
 		'longitude': 273.4995833333333,
@@ -15339,7 +17609,9 @@ let allStars =
 		'b_v': 0.44,
 		'constell': 'Dra',
 		'desigNo': '36',
-		'bsNo': '6850'
+		'bsNo': '6850',
+		'main': false,
+		'serialNo': 1137
 	},
 	{
 		'longitude': 143.22166666666666,
@@ -15349,7 +17621,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Leo',
 		'desigNo': '5',
-		'bsNo': '3782'
+		'bsNo': '3782',
+		'serialNo': 1138,
+		'main': false
 	},
 	{
 		'longitude': 55.73625,
@@ -15359,7 +17633,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '1134'
+		'bsNo': '1134',
+		'serialNo': 1139,
+		'main': false
 	},
 	{
 		'longitude': 349.9675,
@@ -15369,7 +17645,9 @@ let allStars =
 		'letter': 'psi^3',
 		'constell': 'Aqr',
 		'desigNo': '95',
-		'bsNo': '8865'
+		'bsNo': '8865',
+		'serialNo': 1140,
+		'main': false
 	},
 	{
 		'longitude': 272.00166666666667,
@@ -15378,7 +17656,9 @@ let allStars =
 		'b_v': 0.91,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6791'
+		'bsNo': '6791',
+		'serialNo': 1141,
+		'main': false
 	},
 	{
 		'longitude': 242.21666666666667,
@@ -15388,7 +17668,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Her',
 		'desigNo': '7',
-		'bsNo': '6008'
+		'bsNo': '6008',
+		'serialNo': 1142,
+		'main': false
 	},
 	{
 		'longitude': 176.09083333333334,
@@ -15398,7 +17680,9 @@ let allStars =
 		'letter': 'v810',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '4511'
+		'bsNo': '4511',
+		'serialNo': 1143,
+		'main': false
 	},
 	{
 		'longitude': 299.73541666666665,
@@ -15407,7 +17691,9 @@ let allStars =
 		'b_v': 0.06,
 		'constell': 'Sgr',
 		'desigNo': '61',
-		'bsNo': '7614'
+		'bsNo': '7614',
+		'serialNo': 1144,
+		'main': false
 	},
 	{
 		'longitude': 161.07416666666666,
@@ -15416,7 +17702,9 @@ let allStars =
 		'b_v': 1.41,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4181'
+		'bsNo': '4181',
+		'serialNo': 1145,
+		'main': false
 	},
 	{
 		'longitude': 260.27166666666665,
@@ -15426,7 +17714,9 @@ let allStars =
 		'letter': 'v656',
 		'constell': 'Her',
 		'desigNo': '',
-		'bsNo': '6452'
+		'bsNo': '6452',
+		'serialNo': 1146,
+		'main': false
 	},
 	{
 		'longitude': 186.67708333333334,
@@ -15435,7 +17725,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': 'CVn',
 		'desigNo': '6',
-		'bsNo': '4728'
+		'bsNo': '4728',
+		'serialNo': 1147,
+		'main': false
 	},
 	{
 		'longitude': 2.8091666666666666,
@@ -15444,7 +17736,9 @@ let allStars =
 		'b_v': 0.41,
 		'constell': 'And',
 		'desigNo': '22',
-		'bsNo': '27'
+		'bsNo': '27',
+		'serialNo': 1148,
+		'main': false
 	},
 	{
 		'longitude': 158.4225,
@@ -15453,7 +17747,9 @@ let allStars =
 		'b_v': 1.05,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4143'
+		'bsNo': '4143',
+		'serialNo': 1149,
+		'main': false
 	},
 	{
 		'longitude': 267.1675,
@@ -15462,7 +17758,9 @@ let allStars =
 		'b_v': 0.52,
 		'constell': 'Dra',
 		'desigNo': '35',
-		'bsNo': '6701'
+		'bsNo': '6701',
+		'main': false,
+		'serialNo': 1150
 	},
 	{
 		'longitude': 143.50375,
@@ -15471,7 +17769,9 @@ let allStars =
 		'b_v': 1.02,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3808'
+		'bsNo': '3808',
+		'serialNo': 1151,
+		'main': false
 	},
 	{
 		'longitude': 116.68833333333333,
@@ -15480,7 +17780,9 @@ let allStars =
 		'b_v': 0.34,
 		'constell': 'Pup',
 		'desigNo': '4',
-		'bsNo': '3015'
+		'bsNo': '3015',
+		'serialNo': 1152,
+		'main': false
 	},
 	{
 		'longitude': 189.00166666666667,
@@ -15489,7 +17791,9 @@ let allStars =
 		'b_v': 1.15,
 		'constell': 'Com',
 		'desigNo': '24',
-		'bsNo': '4792'
+		'bsNo': '4792',
+		'serialNo': 1153,
+		'main': false
 	},
 	{
 		'longitude': 292.89458333333334,
@@ -15498,7 +17802,9 @@ let allStars =
 		'b_v': 1.77,
 		'constell': 'Aql',
 		'desigNo': '36',
-		'bsNo': '7414'
+		'bsNo': '7414',
+		'serialNo': 1154,
+		'main': false
 	},
 	{
 		'longitude': 313.82666666666665,
@@ -15507,7 +17813,9 @@ let allStars =
 		'b_v': 1.48,
 		'constell': 'Vul',
 		'desigNo': '32',
-		'bsNo': '8008'
+		'bsNo': '8008',
+		'serialNo': 1155,
+		'main': false
 	},
 	{
 		'longitude': 165.11041666666668,
@@ -15516,7 +17824,9 @@ let allStars =
 		'b_v': 0.62,
 		'constell': 'UMa',
 		'desigNo': '47',
-		'bsNo': '4277'
+		'bsNo': '4277',
+		'serialNo': 1156,
+		'main': false
 	},
 	{
 		'longitude': 205.63333333333333,
@@ -15525,7 +17835,9 @@ let allStars =
 		'b_v': 1.62,
 		'constell': 'Vir',
 		'desigNo': '82',
-		'bsNo': '5150'
+		'bsNo': '5150',
+		'serialNo': 1157,
+		'main': false
 	},
 	{
 		'longitude': 253.12,
@@ -15534,7 +17846,9 @@ let allStars =
 		'b_v': 1.25,
 		'constell': 'Her',
 		'desigNo': '51',
-		'bsNo': '6270'
+		'bsNo': '6270',
+		'serialNo': 1158,
+		'main': false
 	},
 	{
 		'longitude': 94.35666666666667,
@@ -15543,7 +17857,9 @@ let allStars =
 		'b_v': 0.43,
 		'constell': 'Ori',
 		'desigNo': '74',
-		'bsNo': '2241'
+		'bsNo': '2241',
+		'serialNo': 1159,
+		'main': false
 	},
 	{
 		'longitude': 324.41333333333336,
@@ -15552,7 +17868,9 @@ let allStars =
 		'b_v': 0.2,
 		'constell': 'Cyg',
 		'desigNo': '74',
-		'bsNo': '8266'
+		'bsNo': '8266',
+		'serialNo': 1160,
+		'main': false
 	},
 	{
 		'longitude': 339.66541666666666,
@@ -15562,7 +17880,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Aqr',
 		'desigNo': '63',
-		'bsNo': '8610'
+		'bsNo': '8610',
+		'serialNo': 1161,
+		'main': false
 	},
 	{
 		'longitude': 232.88958333333332,
@@ -15572,7 +17892,9 @@ let allStars =
 		'letter': 'nu^1',
 		'constell': 'Boo',
 		'desigNo': '52',
-		'bsNo': '5763'
+		'bsNo': '5763',
+		'serialNo': 1162,
+		'main': false
 	},
 	{
 		'longitude': 70.66958333333334,
@@ -15582,7 +17904,9 @@ let allStars =
 		'letter': 'beta',
 		'constell': 'Cae',
 		'desigNo': '',
-		'bsNo': '1503'
+		'bsNo': '1503',
+		'serialNo': 1163,
+		'main': false
 	},
 	{
 		'longitude': 238.58833333333334,
@@ -15592,7 +17916,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Lib',
 		'desigNo': '45',
-		'bsNo': '5902'
+		'bsNo': '5902',
+		'serialNo': 1164,
+		'main': false
 	},
 	{
 		'longitude': 333.02666666666664,
@@ -15602,7 +17928,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Cep',
 		'desigNo': '22',
-		'bsNo': '8469'
+		'bsNo': '8469',
+		'serialNo': 1165,
+		'main': false
 	},
 	{
 		'longitude': 76.35541666666667,
@@ -15612,7 +17940,9 @@ let allStars =
 		'letter': 'eta^2',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '1663'
+		'bsNo': '1663',
+		'serialNo': 1166,
+		'main': false
 	},
 	{
 		'longitude': 117.01541666666667,
@@ -15622,7 +17952,9 @@ let allStars =
 		'letter': 'OV',
 		'constell': 'Cep',
 		'desigNo': '',
-		'bsNo': '2609'
+		'bsNo': '2609',
+		'serialNo': 1167,
+		'main': false
 	},
 	{
 		'longitude': 357.1904166666667,
@@ -15631,7 +17963,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '9013'
+		'bsNo': '9013',
+		'serialNo': 1168,
+		'main': false
 	},
 	{
 		'longitude': 55.9225,
@@ -15641,7 +17975,9 @@ let allStars =
 		'letter': 'BD',
 		'constell': 'Cam',
 		'desigNo': '',
-		'bsNo': '1105'
+		'bsNo': '1105',
+		'serialNo': 1169,
+		'main': false
 	},
 	{
 		'longitude': 92.15625,
@@ -15651,7 +17987,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '2221'
+		'bsNo': '2221',
+		'serialNo': 1170,
+		'main': false
 	},
 	{
 		'longitude': 295.3441666666667,
@@ -15660,7 +17998,9 @@ let allStars =
 		'b_v': 0.43,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '7495'
+		'bsNo': '7495',
+		'serialNo': 1171,
+		'main': false
 	},
 	{
 		'longitude': 318.73833333333334,
@@ -15670,7 +18010,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '8092'
+		'bsNo': '8092',
+		'serialNo': 1172,
+		'main': false
 	},
 	{
 		'longitude': 97.20583333333333,
@@ -15679,7 +18021,9 @@ let allStars =
 		'b_v': - 0.18,
 		'constell': 'Mon',
 		'desigNo': '10',
-		'bsNo': '2344'
+		'bsNo': '2344',
+		'serialNo': 1173,
+		'main': false
 	},
 	{
 		'longitude': 295.87958333333336,
@@ -15688,7 +18032,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': 'Sgr',
 		'desigNo': '55',
-		'bsNo': '7489'
+		'bsNo': '7489',
+		'serialNo': 1174,
+		'main': false
 	},
 	{
 		'longitude': 358.345,
@@ -15698,7 +18044,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Peg',
 		'desigNo': '81',
-		'bsNo': '9036'
+		'bsNo': '9036',
+		'serialNo': 1175,
+		'main': false
 	},
 	{
 		'longitude': 108.59375,
@@ -15708,7 +18056,9 @@ let allStars =
 		'letter': 'BQ',
 		'constell': 'Gem',
 		'desigNo': '51',
-		'bsNo': '2717'
+		'bsNo': '2717',
+		'serialNo': 1176,
+		'main': false
 	},
 	{
 		'longitude': 327.655,
@@ -15717,7 +18067,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': 'Peg',
 		'desigNo': '14',
-		'bsNo': '8343'
+		'bsNo': '8343',
+		'serialNo': 1177,
+		'main': false
 	},
 	{
 		'longitude': 262.9741666666667,
@@ -15726,7 +18078,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Dra',
 		'desigNo': '27',
-		'bsNo': '6566'
+		'bsNo': '6566',
+		'main': false,
+		'serialNo': 1178
 	},
 	{
 		'longitude': 331.4216666666667,
@@ -15735,7 +18089,9 @@ let allStars =
 		'b_v': 0.24,
 		'constell': 'Cep',
 		'desigNo': '19',
-		'bsNo': '8428'
+		'bsNo': '8428',
+		'serialNo': 1179,
+		'main': false
 	},
 	{
 		'longitude': 67.84291666666667,
@@ -15745,7 +18101,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Cae',
 		'desigNo': '',
-		'bsNo': '1443'
+		'bsNo': '1443',
+		'serialNo': 1180,
+		'main': false
 	},
 	{
 		'longitude': 12.475,
@@ -15754,7 +18112,9 @@ let allStars =
 		'b_v': 0.5,
 		'constell': 'Psc',
 		'desigNo': '64',
-		'bsNo': '225'
+		'bsNo': '225',
+		'serialNo': 1181,
+		'main': false
 	},
 	{
 		'longitude': 145.28625,
@@ -15764,7 +18124,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Hya',
 		'desigNo': '38',
-		'bsNo': '3849'
+		'bsNo': '3849',
+		'serialNo': 1182,
+		'main': false
 	},
 	{
 		'longitude': 48.41708333333333,
@@ -15773,7 +18135,9 @@ let allStars =
 		'b_v': 0.58,
 		'constell': 'Cet',
 		'desigNo': '94',
-		'bsNo': '962'
+		'bsNo': '962',
+		'serialNo': 1183,
+		'main': false
 	},
 	{
 		'longitude': 309.995,
@@ -15783,7 +18147,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Del',
 		'desigNo': '7',
-		'bsNo': '7896'
+		'bsNo': '7896',
+		'serialNo': 1184,
+		'main': false
 	},
 	{
 		'longitude': 328.5620833333333,
@@ -15793,7 +18159,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Cap',
 		'desigNo': '51',
-		'bsNo': '8351'
+		'bsNo': '8351',
+		'serialNo': 1185,
+		'main': false
 	},
 	{
 		'longitude': 147.4275,
@@ -15802,7 +18170,9 @@ let allStars =
 		'b_v': 0.62,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3881'
+		'bsNo': '3881',
+		'serialNo': 1186,
+		'main': false
 	},
 	{
 		'longitude': 81.36833333333334,
@@ -15811,7 +18181,9 @@ let allStars =
 		'b_v': 0.51,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1686'
+		'bsNo': '1686',
+		'serialNo': 1187,
+		'main': false
 	},
 	{
 		'longitude': 73.1,
@@ -15821,7 +18193,9 @@ let allStars =
 		'letter': 'v480',
 		'constell': 'Tau',
 		'desigNo': '97',
-		'bsNo': '1547'
+		'bsNo': '1547',
+		'serialNo': 1188,
+		'main': false
 	},
 	{
 		'longitude': 161.09125,
@@ -15830,7 +18204,9 @@ let allStars =
 		'b_v': 0.04,
 		'constell': 'LMi',
 		'desigNo': '41',
-		'bsNo': '4192'
+		'bsNo': '4192',
+		'serialNo': 1189,
+		'main': false
 	},
 	{
 		'longitude': 339.05,
@@ -15839,7 +18215,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Cep',
 		'desigNo': '31',
-		'bsNo': '8615'
+		'bsNo': '8615',
+		'serialNo': 1190,
+		'main': false
 	},
 	{
 		'longitude': 92.42958333333333,
@@ -15849,7 +18227,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Men',
 		'desigNo': '',
-		'bsNo': '2261'
+		'bsNo': '2261',
+		'serialNo': 1191,
+		'main': false
 	},
 	{
 		'longitude': 158.71208333333334,
@@ -15858,7 +18238,9 @@ let allStars =
 		'b_v': 1.6,
 		'constell': 'Hya',
 		'desigNo': '44',
-		'bsNo': '4145'
+		'bsNo': '4145',
+		'serialNo': 1192,
+		'main': false
 	},
 	{
 		'longitude': 328.465,
@@ -15867,7 +18249,9 @@ let allStars =
 		'b_v': - 0.16,
 		'constell': 'Peg',
 		'desigNo': '16',
-		'bsNo': '8356'
+		'bsNo': '8356',
+		'serialNo': 1193,
+		'main': false
 	},
 	{
 		'longitude': 335.47375,
@@ -15877,7 +18261,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '8481'
+		'bsNo': '8481',
+		'serialNo': 1194,
+		'main': false
 	},
 	{
 		'longitude': 98.63,
@@ -15886,7 +18272,9 @@ let allStars =
 		'b_v': - 0.13,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2395'
+		'bsNo': '2395',
+		'serialNo': 1195,
+		'main': false
 	},
 	{
 		'longitude': 12.297916666666667,
@@ -15896,7 +18284,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '236'
+		'bsNo': '236',
+		'serialNo': 1196,
+		'main': false
 	},
 	{
 		'longitude': 325.2183333333333,
@@ -15905,7 +18295,9 @@ let allStars =
 		'b_v': 1.6,
 		'constell': 'Cyg',
 		'desigNo': '75',
-		'bsNo': '8284'
+		'bsNo': '8284',
+		'serialNo': 1197,
+		'main': false
 	},
 	{
 		'longitude': 345.20708333333334,
@@ -15916,7 +18308,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '',
 		'bsNo': '8752',
-		'main': false
+		'main': false,
+		'serialNo': 1198
 	},
 	{
 		'longitude': 199.46583333333334,
@@ -15925,7 +18318,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5006'
+		'bsNo': '5006',
+		'serialNo': 1199,
+		'main': false
 	},
 	{
 		'longitude': 177.40958333333333,
@@ -15935,7 +18330,9 @@ let allStars =
 		'letter': 'II',
 		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '4532'
+		'bsNo': '4532',
+		'serialNo': 1200,
+		'main': false
 	},
 	{
 		'longitude': 216.26541666666665,
@@ -15944,7 +18341,9 @@ let allStars =
 		'b_v': 0.12,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5392'
+		'bsNo': '5392',
+		'serialNo': 1201,
+		'main': false
 	},
 	{
 		'longitude': 103.89541666666666,
@@ -15953,7 +18352,9 @@ let allStars =
 		'b_v': - 0.11,
 		'constell': 'Cam',
 		'desigNo': '43',
-		'bsNo': '2511'
+		'bsNo': '2511',
+		'serialNo': 1202,
+		'main': false
 	},
 	{
 		'longitude': 341.21875,
@@ -15962,7 +18363,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': 'Lac',
 		'desigNo': '13',
-		'bsNo': '8656'
+		'bsNo': '8656',
+		'serialNo': 1203,
+		'main': false
 	},
 	{
 		'longitude': 22.610416666666666,
@@ -15971,7 +18374,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'Cet',
 		'desigNo': '48',
-		'bsNo': '433'
+		'bsNo': '433',
+		'serialNo': 1204,
+		'main': false
 	},
 	{
 		'longitude': 149.6875,
@@ -15980,7 +18385,9 @@ let allStars =
 		'b_v': 0.48,
 		'constell': 'LMi',
 		'desigNo': '19',
-		'bsNo': '3928'
+		'bsNo': '3928',
+		'serialNo': 1205,
+		'main': false
 	},
 	{
 		'longitude': 312.41625,
@@ -15990,7 +18397,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Mic',
 		'desigNo': '',
-		'bsNo': '7943'
+		'bsNo': '7943',
+		'serialNo': 1206,
+		'main': false
 	},
 	{
 		'longitude': 46.007083333333334,
@@ -16000,7 +18409,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '934'
+		'bsNo': '934',
+		'serialNo': 1207,
+		'main': false
 	},
 	{
 		'longitude': 266.38416666666666,
@@ -16010,7 +18421,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '6585'
+		'bsNo': '6585',
+		'serialNo': 1208,
+		'main': false
 	},
 	{
 		'longitude': 118.15166666666667,
@@ -16020,7 +18433,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'CMi',
 		'desigNo': '13',
-		'bsNo': '3059'
+		'bsNo': '3059',
+		'serialNo': 1209,
+		'main': false
 	},
 	{
 		'longitude': 346.11541666666665,
@@ -16030,7 +18445,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'PsA',
 		'desigNo': '',
-		'bsNo': '8767'
+		'bsNo': '8767',
+		'serialNo': 1210,
+		'main': false
 	},
 	{
 		'longitude': 28.772916666666667,
@@ -16040,7 +18457,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '558'
+		'bsNo': '558',
+		'serialNo': 1211,
+		'main': false
 	},
 	{
 		'longitude': 335.6383333333333,
@@ -16049,7 +18468,9 @@ let allStars =
 		'b_v': 1.06,
 		'constell': 'Aqr',
 		'desigNo': '47',
-		'bsNo': '8516'
+		'bsNo': '8516',
+		'serialNo': 1212,
+		'main': false
 	},
 	{
 		'longitude': 359.9575,
@@ -16059,7 +18480,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '9069'
+		'bsNo': '9069',
+		'serialNo': 1213,
+		'main': false
 	},
 	{
 		'longitude': 51.55375,
@@ -16068,7 +18491,9 @@ let allStars =
 		'b_v': 2.04,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1009'
+		'bsNo': '1009',
+		'serialNo': 1214,
+		'main': false
 	},
 	{
 		'longitude': 125.28125,
@@ -16078,7 +18503,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Cnc',
 		'desigNo': '18',
-		'bsNo': '3262'
+		'bsNo': '3262',
+		'serialNo': 1215,
+		'main': false
 	},
 	{
 		'longitude': 212.15708333333333,
@@ -16088,7 +18515,9 @@ let allStars =
 		'letter': 'BY',
 		'constell': 'Boo',
 		'desigNo': '',
-		'bsNo': '5299'
+		'bsNo': '5299',
+		'serialNo': 1216,
+		'main': false
 	},
 	{
 		'longitude': 316.69458333333336,
@@ -16098,7 +18527,9 @@ let allStars =
 		'letter': 'alpha',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '8021'
+		'bsNo': '8021',
+		'serialNo': 1217,
+		'main': false
 	},
 	{
 		'longitude': 19.675833333333333,
@@ -16107,7 +18538,9 @@ let allStars =
 		'b_v': 0.07,
 		'constell': 'Psc',
 		'desigNo': '89',
-		'bsNo': '378'
+		'bsNo': '378',
+		'serialNo': 1218,
+		'main': false
 	},
 	{
 		'longitude': 114.53708333333333,
@@ -16116,7 +18549,9 @@ let allStars =
 		'b_v': 0.44,
 		'constell': 'Mon',
 		'desigNo': '25',
-		'bsNo': '2927'
+		'bsNo': '2927',
+		'serialNo': 1219,
+		'main': false
 	},
 	{
 		'longitude': 117.1575,
@@ -16126,7 +18561,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Gem',
 		'desigNo': '80',
-		'bsNo': '3013'
+		'bsNo': '3013',
+		'serialNo': 1220,
+		'main': false
 	},
 	{
 		'longitude': 106.15791666666667,
@@ -16136,7 +18573,9 @@ let allStars =
 		'letter': 'v386',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '2683'
+		'bsNo': '2683',
+		'serialNo': 1221,
+		'main': false
 	},
 	{
 		'longitude': 183.25,
@@ -16145,7 +18584,9 @@ let allStars =
 		'b_v': 0.36,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4646'
+		'bsNo': '4646',
+		'serialNo': 1222,
+		'main': false
 	},
 	{
 		'longitude': 116.95458333333333,
@@ -16154,7 +18595,9 @@ let allStars =
 		'b_v': 1.59,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2999'
+		'bsNo': '2999',
+		'serialNo': 1223,
+		'main': false
 	},
 	{
 		'longitude': 310.2608333333333,
@@ -16164,7 +18607,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Cap',
 		'desigNo': '15',
-		'bsNo': '7900'
+		'bsNo': '7900',
+		'serialNo': 1224,
+		'main': false
 	},
 	{
 		'longitude': 222.91416666666666,
@@ -16174,7 +18619,9 @@ let allStars =
 		'letter': 'alpha^1',
 		'constell': 'Lib',
 		'desigNo': '8',
-		'bsNo': '5530'
+		'bsNo': '5530',
+		'serialNo': 1225,
+		'main': false
 	},
 	{
 		'longitude': 38.29416666666667,
@@ -16183,7 +18630,9 @@ let allStars =
 		'b_v': 1.47,
 		'constell': 'Tri',
 		'desigNo': '14',
-		'bsNo': '736'
+		'bsNo': '736',
+		'serialNo': 1226,
+		'main': false
 	},
 	{
 		'longitude': 348.155,
@@ -16192,7 +18641,9 @@ let allStars =
 		'b_v': 0.14,
 		'constell': 'Peg',
 		'desigNo': '59',
-		'bsNo': '8826'
+		'bsNo': '8826',
+		'serialNo': 1227,
+		'main': false
 	},
 	{
 		'longitude': 228.71166666666667,
@@ -16201,7 +18652,9 @@ let allStars =
 		'b_v': 0.55,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5691'
+		'bsNo': '5691',
+		'serialNo': 1228,
+		'main': false
 	},
 	{
 		'longitude': 181.14291666666668,
@@ -16210,7 +18663,9 @@ let allStars =
 		'b_v': 0.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4600'
+		'bsNo': '4600',
+		'serialNo': 1229,
+		'main': false
 	},
 	{
 		'longitude': 137.59041666666667,
@@ -16220,7 +18675,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Cnc',
 		'desigNo': '77',
-		'bsNo': '3627'
+		'bsNo': '3627',
+		'serialNo': 1230,
+		'main': false
 	},
 	{
 		'longitude': 159.06916666666666,
@@ -16229,7 +18686,9 @@ let allStars =
 		'b_v': 0.35,
 		'constell': 'UMa',
 		'desigNo': '37',
-		'bsNo': '4141'
+		'bsNo': '4141',
+		'serialNo': 1231,
+		'main': false
 	},
 	{
 		'longitude': 87.82083333333334,
@@ -16238,7 +18697,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2049'
+		'bsNo': '2049',
+		'serialNo': 1232,
+		'main': false
 	},
 	{
 		'longitude': 5.512083333333333,
@@ -16248,7 +18709,9 @@ let allStars =
 		'letter': 'rho',
 		'constell': 'And',
 		'desigNo': '27',
-		'bsNo': '82'
+		'bsNo': '82',
+		'serialNo': 1233,
+		'main': false
 	},
 	{
 		'longitude': 231.65041666666667,
@@ -16258,7 +18721,9 @@ let allStars =
 		'letter': 'tau^1',
 		'constell': 'Ser',
 		'desigNo': '9',
-		'bsNo': '5739'
+		'bsNo': '5739',
+		'serialNo': 1234,
+		'main': false
 	},
 	{
 		'longitude': 49.97125,
@@ -16267,7 +18732,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': 'Per',
 		'desigNo': '29',
-		'bsNo': '987'
+		'bsNo': '987',
+		'serialNo': 1235,
+		'main': false
 	},
 	{
 		'longitude': 44.375416666666666,
@@ -16276,7 +18743,9 @@ let allStars =
 		'b_v': 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '875'
+		'bsNo': '875',
+		'serialNo': 1236,
+		'main': false
 	},
 	{
 		'longitude': 39.93416666666667,
@@ -16285,7 +18754,9 @@ let allStars =
 		'b_v': 0.9,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '743'
+		'bsNo': '743',
+		'serialNo': 1237,
+		'main': false
 	},
 	{
 		'longitude': 291.45125,
@@ -16294,7 +18765,9 @@ let allStars =
 		'b_v': 0.76,
 		'constell': 'Aql',
 		'desigNo': '31',
-		'bsNo': '7373'
+		'bsNo': '7373',
+		'serialNo': 1238,
+		'main': false
 	},
 	{
 		'longitude': 7.812916666666666,
@@ -16303,7 +18776,9 @@ let allStars =
 		'b_v': 0.13,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '118'
+		'bsNo': '118',
+		'serialNo': 1239,
+		'main': false
 	},
 	{
 		'longitude': 12.750833333333333,
@@ -16313,7 +18788,9 @@ let allStars =
 		'letter': 'phi^2',
 		'constell': 'Cet',
 		'desigNo': '19',
-		'bsNo': '235'
+		'bsNo': '235',
+		'serialNo': 1240,
+		'main': false
 	},
 	{
 		'longitude': 179.2275,
@@ -16323,7 +18800,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Crt',
 		'desigNo': '30',
-		'bsNo': '4567'
+		'bsNo': '4567',
+		'serialNo': 1241,
+		'main': false
 	},
 	{
 		'longitude': 66.13833333333334,
@@ -16333,7 +18812,9 @@ let allStars =
 		'letter': 'xi',
 		'constell': 'Eri',
 		'desigNo': '42',
-		'bsNo': '1383'
+		'bsNo': '1383',
+		'serialNo': 1242,
+		'main': false
 	},
 	{
 		'longitude': 17.3625,
@@ -16344,7 +18825,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '30',
 		'bsNo': '321',
-		'main': false
+		'main': false,
+		'serialNo': 1243
 	},
 	{
 		'longitude': 161.1425,
@@ -16353,7 +18835,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4191'
+		'bsNo': '4191',
+		'serialNo': 1244,
+		'main': false
 	},
 	{
 		'longitude': 307.81416666666667,
@@ -16363,7 +18847,9 @@ let allStars =
 		'letter': 'AF',
 		'constell': 'Dra',
 		'desigNo': '73',
-		'bsNo': '7879'
+		'bsNo': '7879',
+		'main': false,
+		'serialNo': 1245
 	},
 	{
 		'longitude': 82.80041666666666,
@@ -16373,7 +18859,9 @@ let allStars =
 		'letter': 'gamma',
 		'constell': 'Men',
 		'desigNo': '',
-		'bsNo': '1953'
+		'bsNo': '1953',
+		'serialNo': 1246,
+		'main': false
 	},
 	{
 		'longitude': 236.73458333333335,
@@ -16382,7 +18870,9 @@ let allStars =
 		'b_v': 0.06,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5886'
+		'bsNo': '5886',
+		'serialNo': 1247,
+		'main': false
 	},
 	{
 		'longitude': 35.83583333333333,
@@ -16392,7 +18882,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '695'
+		'bsNo': '695',
+		'serialNo': 1248,
+		'main': false
 	},
 	{
 		'longitude': 119.98083333333334,
@@ -16401,7 +18893,9 @@ let allStars =
 		'b_v': 1.76,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3153'
+		'bsNo': '3153',
+		'serialNo': 1249,
+		'main': false
 	},
 	{
 		'longitude': 157.59166666666667,
@@ -16411,7 +18905,9 @@ let allStars =
 		'letter': 'delta',
 		'constell': 'Sex',
 		'desigNo': '29',
-		'bsNo': '4116'
+		'bsNo': '4116',
+		'serialNo': 1250,
+		'main': false
 	},
 	{
 		'longitude': 339.81875,
@@ -16420,7 +18916,9 @@ let allStars =
 		'b_v': 0.08,
 		'constell': 'Cep',
 		'desigNo': '30',
-		'bsNo': '8627'
+		'bsNo': '8627',
+		'serialNo': 1251,
+		'main': false
 	},
 	{
 		'longitude': 316.92125,
@@ -16430,7 +18928,9 @@ let allStars =
 		'letter': 'v1803',
 		'constell': 'Cyg',
 		'desigNo': '61',
-		'bsNo': '8085'
+		'bsNo': '8085',
+		'serialNo': 1252,
+		'main': false
 	},
 	{
 		'longitude': 106.15041666666667,
@@ -16439,7 +18939,9 @@ let allStars =
 		'b_v': 0.2,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2666'
+		'bsNo': '2666',
+		'serialNo': 1253,
+		'main': false
 	},
 	{
 		'longitude': 196.63916666666665,
@@ -16448,7 +18950,9 @@ let allStars =
 		'b_v': - 0.06,
 		'constell': 'CVn',
 		'desigNo': '14',
-		'bsNo': '4943'
+		'bsNo': '4943',
+		'serialNo': 1254,
+		'main': false
 	},
 	{
 		'longitude': 209.87625,
@@ -16457,7 +18961,9 @@ let allStars =
 		'b_v': - 0.09,
 		'constell': 'Hya',
 		'desigNo': '47',
-		'bsNo': '5250'
+		'bsNo': '5250',
+		'serialNo': 1255,
+		'main': false
 	},
 	{
 		'longitude': 105.86958333333334,
@@ -16467,7 +18973,9 @@ let allStars =
 		'letter': 'omega',
 		'constell': 'Gem',
 		'desigNo': '42',
-		'bsNo': '2630'
+		'bsNo': '2630',
+		'serialNo': 1256,
+		'main': false
 	},
 	{
 		'longitude': 40.30125,
@@ -16477,7 +18985,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '802'
+		'bsNo': '802',
+		'serialNo': 1257,
+		'main': false
 	},
 	{
 		'longitude': 96.24708333333334,
@@ -16486,7 +18996,9 @@ let allStars =
 		'b_v': 1.23,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2305'
+		'bsNo': '2305',
+		'serialNo': 1258,
+		'main': false
 	},
 	{
 		'longitude': 17.14875,
@@ -16496,7 +19008,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '331'
+		'bsNo': '331',
+		'serialNo': 1259,
+		'main': false
 	},
 	{
 		'longitude': 338.9120833333333,
@@ -16506,7 +19020,9 @@ let allStars =
 		'letter': 'upsilon',
 		'constell': 'Aqr',
 		'desigNo': '59',
-		'bsNo': '8592'
+		'bsNo': '8592',
+		'serialNo': 1260,
+		'main': false
 	},
 	{
 		'longitude': 18.66208333333333,
@@ -16516,7 +19032,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Psc',
 		'desigNo': '86',
-		'bsNo': '361'
+		'bsNo': '361',
+		'serialNo': 1261,
+		'main': false
 	},
 	{
 		'longitude': 89.93166666666667,
@@ -16525,7 +19043,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': 'Ori',
 		'desigNo': '60',
-		'bsNo': '2103'
+		'bsNo': '2103',
+		'serialNo': 1262,
+		'main': false
 	},
 	{
 		'longitude': 117.01375,
@@ -16534,7 +19054,9 @@ let allStars =
 		'b_v': - 0.15,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3037'
+		'bsNo': '3037',
+		'serialNo': 1263,
+		'main': false
 	},
 	{
 		'longitude': 102.24791666666667,
@@ -16544,7 +19066,9 @@ let allStars =
 		'letter': 'psi^6',
 		'constell': 'Aur',
 		'desigNo': '57',
-		'bsNo': '2487'
+		'bsNo': '2487',
+		'serialNo': 1264,
+		'main': false
 	},
 	{
 		'longitude': 322.52416666666664,
@@ -16553,7 +19077,9 @@ let allStars =
 		'b_v': 0.97,
 		'constell': 'Cyg',
 		'desigNo': '71',
-		'bsNo': '8228'
+		'bsNo': '8228',
+		'serialNo': 1265,
+		'main': false
 	},
 	{
 		'longitude': 222.06416666666667,
@@ -16562,7 +19088,9 @@ let allStars =
 		'b_v': 0.98,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5495'
+		'bsNo': '5495',
+		'serialNo': 1266,
+		'main': false
 	},
 	{
 		'longitude': 191.62541666666667,
@@ -16572,7 +19100,9 @@ let allStars =
 		'letter': 'FM',
 		'constell': 'Vir',
 		'desigNo': '32',
-		'bsNo': '4847'
+		'bsNo': '4847',
+		'serialNo': 1267,
+		'main': false
 	},
 	{
 		'longitude': 149.90583333333333,
@@ -16582,7 +19112,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '3947'
+		'bsNo': '3947',
+		'serialNo': 1268,
+		'main': false
 	},
 	{
 		'longitude': 194.04166666666666,
@@ -16591,7 +19123,9 @@ let allStars =
 		'b_v': 0.3,
 		'constell': 'Dra',
 		'desigNo': '8',
-		'bsNo': '4916'
+		'bsNo': '4916',
+		'main': false,
+		'serialNo': 1269
 	},
 	{
 		'longitude': 222.19291666666666,
@@ -16600,7 +19134,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Hya',
 		'desigNo': '56',
-		'bsNo': '5516'
+		'bsNo': '5516',
+		'serialNo': 1270,
+		'main': false
 	},
 	{
 		'longitude': 111.3375,
@@ -16609,7 +19145,9 @@ let allStars =
 		'b_v': 1.25,
 		'constell': 'Aur',
 		'desigNo': '66',
-		'bsNo': '2805'
+		'bsNo': '2805',
+		'serialNo': 1271,
+		'main': false
 	},
 	{
 		'longitude': 137.17333333333335,
@@ -16619,7 +19157,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Cnc',
 		'desigNo': '76',
-		'bsNo': '3623'
+		'bsNo': '3623',
+		'serialNo': 1272,
+		'main': false
 	},
 	{
 		'longitude': 135.15375,
@@ -16629,7 +19169,9 @@ let allStars =
 		'letter': 'sigma^3',
 		'constell': 'Cnc',
 		'desigNo': '64',
-		'bsNo': '3575'
+		'bsNo': '3575',
+		'serialNo': 1273,
+		'main': false
 	},
 	{
 		'longitude': 56.349583333333335,
@@ -16638,7 +19180,9 @@ let allStars =
 		'b_v': - 0.09,
 		'constell': 'Eri',
 		'desigNo': '24',
-		'bsNo': '1146'
+		'bsNo': '1146',
+		'serialNo': 1274,
+		'main': false
 	},
 	{
 		'longitude': 54.272083333333335,
@@ -16648,7 +19192,9 @@ let allStars =
 		'letter': 'EG',
 		'constell': 'Eri',
 		'desigNo': '20',
-		'bsNo': '1100'
+		'bsNo': '1100',
+		'serialNo': 1275,
+		'main': false
 	},
 	{
 		'longitude': 101.99958333333333,
@@ -16658,7 +19204,9 @@ let allStars =
 		'letter': 'psi^5',
 		'constell': 'Aur',
 		'desigNo': '56',
-		'bsNo': '2483'
+		'bsNo': '2483',
+		'serialNo': 1276,
+		'main': false
 	},
 	{
 		'longitude': 356.27666666666664,
@@ -16667,7 +19215,9 @@ let allStars =
 		'b_v': - 0.08,
 		'constell': 'Aqr',
 		'desigNo': '106',
-		'bsNo': '8998'
+		'bsNo': '8998',
+		'serialNo': 1277,
+		'main': false
 	},
 	{
 		'longitude': 342.1225,
@@ -16676,7 +19226,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Aqr',
 		'desigNo': '68',
-		'bsNo': '8670'
+		'bsNo': '8670',
+		'serialNo': 1278,
+		'main': false
 	},
 	{
 		'longitude': 3.155,
@@ -16686,7 +19238,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '35'
+		'bsNo': '35',
+		'serialNo': 1279,
+		'main': false
 	},
 	{
 		'longitude': 65.52041666666666,
@@ -16696,7 +19250,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '1395'
+		'bsNo': '1395',
+		'serialNo': 1280,
+		'main': false
 	},
 	{
 		'longitude': 226.695,
@@ -16705,7 +19261,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5635'
+		'bsNo': '5635',
+		'serialNo': 1281,
+		'main': false
 	},
 	{
 		'longitude': 116.80791666666667,
@@ -16714,7 +19272,9 @@ let allStars =
 		'b_v': 0.02,
 		'constell': 'CMi',
 		'desigNo': '11',
-		'bsNo': '3008'
+		'bsNo': '3008',
+		'serialNo': 1282,
+		'main': false
 	},
 	{
 		'longitude': 154.625,
@@ -16724,7 +19284,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Sex',
 		'desigNo': '22',
-		'bsNo': '4042'
+		'bsNo': '4042',
+		'serialNo': 1283,
+		'main': false
 	},
 	{
 		'longitude': 158.26833333333335,
@@ -16733,7 +19295,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4084'
+		'bsNo': '4084',
+		'serialNo': 1284,
+		'main': false
 	},
 	{
 		'longitude': 234.61375,
@@ -16743,7 +19307,9 @@ let allStars =
 		'letter': 'phi',
 		'constell': 'Boo',
 		'desigNo': '54',
-		'bsNo': '5823'
+		'bsNo': '5823',
+		'serialNo': 1285,
+		'main': false
 	},
 	{
 		'longitude': 286.9816666666667,
@@ -16753,7 +19319,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Lyr',
 		'desigNo': '18',
-		'bsNo': '7262'
+		'bsNo': '7262',
+		'serialNo': 1286,
+		'main': false
 	},
 	{
 		'longitude': 25.732916666666668,
@@ -16763,7 +19331,9 @@ let allStars =
 		'letter': 'pi',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '497'
+		'bsNo': '497',
+		'serialNo': 1287,
+		'main': false
 	},
 	{
 		'longitude': 65.58333333333333,
@@ -16772,7 +19342,9 @@ let allStars =
 		'b_v': 0.82,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1327'
+		'bsNo': '1327',
+		'serialNo': 1288,
+		'main': false
 	},
 	{
 		'longitude': 174.195,
@@ -16781,7 +19353,9 @@ let allStars =
 		'b_v': 0.26,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4466'
+		'bsNo': '4466',
+		'serialNo': 1289,
+		'main': false
 	},
 	{
 		'longitude': 101.98916666666666,
@@ -16790,7 +19364,9 @@ let allStars =
 		'b_v': - 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2518'
+		'bsNo': '2518',
+		'serialNo': 1290,
+		'main': false
 	},
 	{
 		'longitude': 37.83708333333333,
@@ -16800,7 +19376,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '776'
+		'bsNo': '776',
+		'serialNo': 1291,
+		'main': false
 	},
 	{
 		'longitude': 95.13916666666667,
@@ -16809,7 +19387,9 @@ let allStars =
 		'b_v': - 0.18,
 		'constell': 'Mon',
 		'desigNo': '7',
-		'bsNo': '2273'
+		'bsNo': '2273',
+		'serialNo': 1292,
+		'main': false
 	},
 	{
 		'longitude': 332.8666666666667,
@@ -16818,7 +19398,9 @@ let allStars =
 		'b_v': - 0.03,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8546'
+		'bsNo': '8546',
+		'serialNo': 1293,
+		'main': false
 	},
 	{
 		'longitude': 255.56333333333333,
@@ -16827,7 +19409,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'Her',
 		'desigNo': '59',
-		'bsNo': '6332'
+		'bsNo': '6332',
+		'serialNo': 1294,
+		'main': false
 	},
 	{
 		'longitude': 331.3854166666667,
@@ -16836,7 +19420,9 @@ let allStars =
 		'b_v': 1.41,
 		'constell': 'Cep',
 		'desigNo': '20',
-		'bsNo': '8426'
+		'bsNo': '8426',
+		'serialNo': 1295,
+		'main': false
 	},
 	{
 		'longitude': 50.56,
@@ -16846,7 +19432,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Ari',
 		'desigNo': '61',
-		'bsNo': '1005'
+		'bsNo': '1005',
+		'serialNo': 1296,
+		'main': false
 	},
 	{
 		'longitude': 201.91166666666666,
@@ -16855,7 +19443,9 @@ let allStars =
 		'b_v': 1.48,
 		'constell': 'Vir',
 		'desigNo': '68',
-		'bsNo': '5064'
+		'bsNo': '5064',
+		'serialNo': 1297,
+		'main': false
 	},
 	{
 		'longitude': 33.419583333333335,
@@ -16865,7 +19455,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'For',
 		'desigNo': '',
-		'bsNo': '652'
+		'bsNo': '652',
+		'serialNo': 1298,
+		'main': false
 	},
 	{
 		'longitude': 60.60583333333334,
@@ -16874,7 +19466,9 @@ let allStars =
 		'b_v': - 0.13,
 		'constell': 'Eri',
 		'desigNo': '35',
-		'bsNo': '1244'
+		'bsNo': '1244',
+		'serialNo': 1299,
+		'main': false
 	},
 	{
 		'longitude': 185.16708333333332,
@@ -16883,7 +19477,9 @@ let allStars =
 		'b_v': 1.62,
 		'constell': 'CVn',
 		'desigNo': '3',
-		'bsNo': '4690'
+		'bsNo': '4690',
+		'serialNo': 1300,
+		'main': false
 	},
 	{
 		'longitude': 289.65958333333333,
@@ -16893,7 +19489,9 @@ let allStars =
 		'letter': 'omega^1',
 		'constell': 'Aql',
 		'desigNo': '25',
-		'bsNo': '7315'
+		'bsNo': '7315',
+		'serialNo': 1301,
+		'main': false
 	},
 	{
 		'longitude': 24.987083333333334,
@@ -16903,7 +19501,8 @@ let allStars =
 		'constell': 'Cas',
 		'desigNo': '40',
 		'bsNo': '456',
-		'main': false
+		'main': false,
+		'serialNo': 1302
 	},
 	{
 		'longitude': 26.61625,
@@ -16913,7 +19512,9 @@ let allStars =
 		'letter': 'epsilon',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '514'
+		'bsNo': '514',
+		'serialNo': 1303,
+		'main': false
 	},
 	{
 		'longitude': 37.299166666666665,
@@ -16922,7 +19523,9 @@ let allStars =
 		'b_v': 0.31,
 		'constell': 'Tri',
 		'desigNo': '12',
-		'bsNo': '717'
+		'bsNo': '717',
+		'serialNo': 1304,
+		'main': false
 	},
 	{
 		'longitude': 286.1566666666667,
@@ -16932,7 +19535,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '6721'
+		'bsNo': '6721',
+		'serialNo': 1305,
+		'main': false
 	},
 	{
 		'longitude': 72.3675,
@@ -16941,7 +19546,9 @@ let allStars =
 		'b_v': 0.25,
 		'constell': 'Cam',
 		'desigNo': '4',
-		'bsNo': '1511'
+		'bsNo': '1511',
+		'serialNo': 1306,
+		'main': false
 	},
 	{
 		'longitude': 295.43083333333334,
@@ -16950,7 +19557,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': 'Sgr',
 		'desigNo': '54',
-		'bsNo': '7476'
+		'bsNo': '7476',
+		'serialNo': 1307,
+		'main': false
 	},
 	{
 		'longitude': 304.3833333333333,
@@ -16959,7 +19568,9 @@ let allStars =
 		'b_v': 0.95,
 		'constell': 'Vul',
 		'desigNo': '24',
-		'bsNo': '7753'
+		'bsNo': '7753',
+		'serialNo': 1308,
+		'main': false
 	},
 	{
 		'longitude': 314.76375,
@@ -16968,7 +19579,9 @@ let allStars =
 		'b_v': 1.42,
 		'constell': 'Vul',
 		'desigNo': '33',
-		'bsNo': '8032'
+		'bsNo': '8032',
+		'serialNo': 1309,
+		'main': false
 	},
 	{
 		'longitude': 132.56041666666667,
@@ -16978,7 +19591,9 @@ let allStars =
 		'letter': 'KX',
 		'constell': 'Hya',
 		'desigNo': '14',
-		'bsNo': '3500'
+		'bsNo': '3500',
+		'serialNo': 1310,
+		'main': false
 	},
 	{
 		'longitude': 306.01125,
@@ -16987,7 +19602,9 @@ let allStars =
 		'b_v': 0.98,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '7794'
+		'bsNo': '7794',
+		'serialNo': 1311,
+		'main': false
 	},
 	{
 		'longitude': 358.37833333333333,
@@ -16997,7 +19614,9 @@ let allStars =
 		'letter': 'HT',
 		'constell': 'Peg',
 		'desigNo': '82',
-		'bsNo': '9039'
+		'bsNo': '9039',
+		'serialNo': 1312,
+		'main': false
 	},
 	{
 		'longitude': 138.73541666666668,
@@ -17006,7 +19625,9 @@ let allStars =
 		'b_v': - 0.13,
 		'constell': 'Lyn',
 		'desigNo': '36',
-		'bsNo': '3652'
+		'bsNo': '3652',
+		'serialNo': 1313,
+		'main': false
 	},
 	{
 		'longitude': 355.3875,
@@ -17016,7 +19637,9 @@ let allStars =
 		'letter': 'mu',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '8975'
+		'bsNo': '8975',
+		'serialNo': 1314,
+		'main': false
 	},
 	{
 		'longitude': 33.695,
@@ -17025,7 +19648,9 @@ let allStars =
 		'b_v': 0.93,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '645'
+		'bsNo': '645',
+		'serialNo': 1315,
+		'main': false
 	},
 	{
 		'longitude': 35.10458333333333,
@@ -17034,7 +19659,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': 'And',
 		'desigNo': '62',
-		'bsNo': '670'
+		'bsNo': '670',
+		'serialNo': 1316,
+		'main': false
 	},
 	{
 		'longitude': 175.49208333333334,
@@ -17043,7 +19670,9 @@ let allStars =
 		'b_v': 0.72,
 		'constell': 'UMa',
 		'desigNo': '61',
-		'bsNo': '4496'
+		'bsNo': '4496',
+		'serialNo': 1317,
+		'main': false
 	},
 	{
 		'longitude': 175.85875,
@@ -17052,7 +19681,9 @@ let allStars =
 		'b_v': 1.27,
 		'constell': 'Dra',
 		'desigNo': '3',
-		'bsNo': '4504'
+		'bsNo': '4504',
+		'main': false,
+		'serialNo': 1318
 	},
 	{
 		'longitude': 229.015,
@@ -17061,7 +19692,9 @@ let allStars =
 		'b_v': 1.09,
 		'constell': 'Ser',
 		'desigNo': '3',
-		'bsNo': '5675'
+		'bsNo': '5675',
+		'serialNo': 1319,
+		'main': false
 	},
 	{
 		'longitude': 162.54375,
@@ -17070,7 +19703,9 @@ let allStars =
 		'b_v': 0.04,
 		'constell': 'Leo',
 		'desigNo': '53',
-		'bsNo': '4227'
+		'bsNo': '4227',
+		'serialNo': 1320,
+		'main': false
 	},
 	{
 		'longitude': 298.25708333333336,
@@ -17080,7 +19715,9 @@ let allStars =
 		'letter': 'v3961',
 		'constell': 'Sgr',
 		'desigNo': '',
-		'bsNo': '7552'
+		'bsNo': '7552',
+		'serialNo': 1321,
+		'main': false
 	},
 	{
 		'longitude': 316.01958333333334,
@@ -17090,7 +19727,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Mic',
 		'desigNo': '',
-		'bsNo': '8048'
+		'bsNo': '8048',
+		'serialNo': 1322,
+		'main': false
 	},
 	{
 		'longitude': 126.45458333333333,
@@ -17099,7 +19738,9 @@ let allStars =
 		'b_v': 1.48,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3315'
+		'bsNo': '3315',
+		'serialNo': 1323,
+		'main': false
 	},
 	{
 		'longitude': 224.20625,
@@ -17108,7 +19749,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5558'
+		'bsNo': '5558',
+		'serialNo': 1324,
+		'main': false
 	},
 	{
 		'longitude': 128.42958333333334,
@@ -17118,7 +19761,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cnc',
 		'desigNo': '33',
-		'bsNo': '3366'
+		'bsNo': '3366',
+		'serialNo': 1325,
+		'main': false
 	},
 	{
 		'longitude': 297.36,
@@ -17128,7 +19773,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '7510'
+		'bsNo': '7510',
+		'serialNo': 1326,
+		'main': false
 	},
 	{
 		'longitude': 123.63333333333334,
@@ -17137,7 +19784,9 @@ let allStars =
 		'b_v': 1.04,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3182'
+		'bsNo': '3182',
+		'serialNo': 1327,
+		'main': false
 	},
 	{
 		'longitude': 253.40791666666667,
@@ -17146,7 +19795,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': 'Her',
 		'desigNo': '53',
-		'bsNo': '6279'
+		'bsNo': '6279',
+		'serialNo': 1328,
+		'main': false
 	},
 	{
 		'longitude': 216.45333333333335,
@@ -17155,7 +19806,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5390'
+		'bsNo': '5390',
+		'serialNo': 1329,
+		'main': false
 	},
 	{
 		'longitude': 156.06416666666667,
@@ -17164,7 +19817,9 @@ let allStars =
 		'b_v': 0.25,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4086'
+		'bsNo': '4086',
+		'serialNo': 1330,
+		'main': false
 	},
 	{
 		'longitude': 56.651666666666664,
@@ -17173,7 +19828,9 @@ let allStars =
 		'b_v': - 0.1,
 		'constell': 'Tau',
 		'desigNo': '29',
-		'bsNo': '1153'
+		'bsNo': '1153',
+		'serialNo': 1331,
+		'main': false
 	},
 	{
 		'longitude': 130.555,
@@ -17182,7 +19839,9 @@ let allStars =
 		'b_v': 0.99,
 		'constell': 'Lyn',
 		'desigNo': '34',
-		'bsNo': '3422'
+		'bsNo': '3422',
+		'serialNo': 1332,
+		'main': false
 	},
 	{
 		'longitude': 288.4066666666667,
@@ -17191,7 +19850,9 @@ let allStars =
 		'b_v': 0.09,
 		'constell': 'Aql',
 		'desigNo': '20',
-		'bsNo': '7279'
+		'bsNo': '7279',
+		'serialNo': 1333,
+		'main': false
 	},
 	{
 		'longitude': 12.95125,
@@ -17200,7 +19861,9 @@ let allStars =
 		'b_v': 0.53,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '233'
+		'bsNo': '233',
+		'serialNo': 1334,
+		'main': false
 	},
 	{
 		'longitude': 17,
@@ -17210,7 +19873,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '332'
+		'bsNo': '332',
+		'serialNo': 1335,
+		'main': false
 	},
 	{
 		'longitude': 161.70833333333334,
@@ -17219,7 +19884,9 @@ let allStars =
 		'b_v': - 0.05,
 		'constell': 'LMi',
 		'desigNo': '42',
-		'bsNo': '4203'
+		'bsNo': '4203',
+		'serialNo': 1336,
+		'main': false
 	},
 	{
 		'longitude': 274.64958333333334,
@@ -17228,7 +19895,9 @@ let allStars =
 		'b_v': - 0.05,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6819'
+		'bsNo': '6819',
+		'serialNo': 1337,
+		'main': false
 	},
 	{
 		'longitude': 146.17083333333332,
@@ -17238,7 +19907,9 @@ let allStars =
 		'letter': 'psi',
 		'constell': 'Leo',
 		'desigNo': '16',
-		'bsNo': '3866'
+		'bsNo': '3866',
+		'serialNo': 1338,
+		'main': false
 	},
 	{
 		'longitude': 93.6525,
@@ -17247,7 +19918,9 @@ let allStars =
 		'b_v': 1.34,
 		'constell': 'Cam',
 		'desigNo': '36',
-		'bsNo': '2165'
+		'bsNo': '2165',
+		'serialNo': 1339,
+		'main': false
 	},
 	{
 		'longitude': 36.34708333333333,
@@ -17257,7 +19930,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '714'
+		'bsNo': '714',
+		'serialNo': 1340,
+		'main': false
 	},
 	{
 		'longitude': 168.33833333333334,
@@ -17266,7 +19941,9 @@ let allStars =
 		'b_v': 0.18,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4350'
+		'bsNo': '4350',
+		'serialNo': 1341,
+		'main': false
 	},
 	{
 		'longitude': 150.50375,
@@ -17275,7 +19952,9 @@ let allStars =
 		'b_v': 0.68,
 		'constell': 'LMi',
 		'desigNo': '20',
-		'bsNo': '3951'
+		'bsNo': '3951',
+		'serialNo': 1342,
+		'main': false
 	},
 	{
 		'longitude': 281.44916666666666,
@@ -17284,7 +19963,9 @@ let allStars =
 		'b_v': 0.05,
 		'constell': 'Dra',
 		'desigNo': '50',
-		'bsNo': '7124'
+		'bsNo': '7124',
+		'main': false,
+		'serialNo': 1343
 	},
 	{
 		'longitude': 26.716666666666665,
@@ -17293,7 +19974,9 @@ let allStars =
 		'b_v': 1.52,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '513'
+		'bsNo': '513',
+		'serialNo': 1344,
+		'main': false
 	},
 	{
 		'longitude': 120.56416666666667,
@@ -17302,7 +19985,9 @@ let allStars =
 		'b_v': 1.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3075'
+		'bsNo': '3075',
+		'serialNo': 1345,
+		'main': false
 	},
 	{
 		'longitude': 187.69166666666666,
@@ -17311,7 +19996,9 @@ let allStars =
 		'b_v': 0.21,
 		'constell': 'UMa',
 		'desigNo': '74',
-		'bsNo': '4760'
+		'bsNo': '4760',
+		'serialNo': 1346,
+		'main': false
 	},
 	{
 		'longitude': 277.6483333333333,
@@ -17320,7 +20007,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': 'Ser',
 		'desigNo': '60',
-		'bsNo': '6935'
+		'bsNo': '6935',
+		'serialNo': 1347,
+		'main': false
 	},
 	{
 		'longitude': 5.375,
@@ -17329,7 +20018,9 @@ let allStars =
 		'b_v': 1.34,
 		'constell': 'Psc',
 		'desigNo': '41',
-		'bsNo': '80'
+		'bsNo': '80',
+		'serialNo': 1348,
+		'main': false
 	},
 	{
 		'longitude': 282.1041666666667,
@@ -17339,7 +20030,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '7066'
+		'bsNo': '7066',
+		'serialNo': 1349,
+		'main': false
 	},
 	{
 		'longitude': 297.93541666666664,
@@ -17348,7 +20041,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Aql',
 		'desigNo': '51',
-		'bsNo': '7553'
+		'bsNo': '7553',
+		'serialNo': 1350,
+		'main': false
 	},
 	{
 		'longitude': 279.32458333333335,
@@ -17357,7 +20052,9 @@ let allStars =
 		'b_v': 0.39,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6985'
+		'bsNo': '6985',
+		'serialNo': 1351,
+		'main': false
 	},
 	{
 		'longitude': 260.32875,
@@ -17366,7 +20063,9 @@ let allStars =
 		'b_v': 0.62,
 		'constell': 'Her',
 		'desigNo': '72',
-		'bsNo': '6458'
+		'bsNo': '6458',
+		'serialNo': 1352,
+		'main': false
 	},
 	{
 		'longitude': 65.35375,
@@ -17375,7 +20074,9 @@ let allStars =
 		'b_v': - 0.03,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1367'
+		'bsNo': '1367',
+		'serialNo': 1353,
+		'main': false
 	},
 	{
 		'longitude': 219.87208333333334,
@@ -17384,7 +20085,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'Boo',
 		'desigNo': '33',
-		'bsNo': '5468'
+		'bsNo': '5468',
+		'serialNo': 1354,
+		'main': false
 	},
 	{
 		'longitude': 261.01458333333335,
@@ -17394,7 +20097,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '6411'
+		'bsNo': '6411',
+		'serialNo': 1355,
+		'main': false
 	},
 	{
 		'longitude': 62.975,
@@ -17404,7 +20109,9 @@ let allStars =
 		'letter': 'IM',
 		'constell': 'Tau',
 		'desigNo': '44',
-		'bsNo': '1287'
+		'bsNo': '1287',
+		'serialNo': 1356,
+		'main': false
 	},
 	{
 		'longitude': 202.27291666666667,
@@ -17413,7 +20120,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5085'
+		'bsNo': '5085',
+		'serialNo': 1357,
+		'main': false
 	},
 	{
 		'longitude': 216.8175,
@@ -17422,7 +20131,9 @@ let allStars =
 		'b_v': 0.23,
 		'constell': 'Boo',
 		'desigNo': '22',
-		'bsNo': '5405'
+		'bsNo': '5405',
+		'serialNo': 1358,
+		'main': false
 	},
 	{
 		'longitude': 82.0475,
@@ -17431,7 +20142,9 @@ let allStars =
 		'b_v': - 0.09,
 		'constell': 'Tau',
 		'desigNo': '115',
-		'bsNo': '1808'
+		'bsNo': '1808',
+		'serialNo': 1359,
+		'main': false
 	},
 	{
 		'longitude': 233.36416666666668,
@@ -17441,7 +20154,9 @@ let allStars =
 		'letter': 'kappa^1',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '5730'
+		'bsNo': '5730',
+		'serialNo': 1360,
+		'main': false
 	},
 	{
 		'longitude': 318.5808333333333,
@@ -17450,7 +20165,9 @@ let allStars =
 		'b_v': 1.43,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8110'
+		'bsNo': '8110',
+		'serialNo': 1361,
+		'main': false
 	},
 	{
 		'longitude': 215.02958333333333,
@@ -17459,7 +20176,9 @@ let allStars =
 		'b_v': 0.39,
 		'constell': 'Boo',
 		'desigNo': '18',
-		'bsNo': '5365'
+		'bsNo': '5365',
+		'serialNo': 1362,
+		'main': false
 	},
 	{
 		'longitude': 3.115,
@@ -17469,7 +20188,9 @@ let allStars =
 		'letter': 'kappa^2',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '34'
+		'bsNo': '34',
+		'serialNo': 1363,
+		'main': false
 	},
 	{
 		'longitude': 102.81125,
@@ -17479,7 +20200,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Vol',
 		'desigNo': '',
-		'bsNo': '2602'
+		'bsNo': '2602',
+		'serialNo': 1364,
+		'main': false
 	},
 	{
 		'longitude': 191.4875,
@@ -17489,7 +20212,9 @@ let allStars =
 		'letter': 'Y',
 		'constell': 'CVn',
 		'desigNo': '',
-		'bsNo': '4846'
+		'bsNo': '4846',
+		'serialNo': 1365,
+		'main': false
 	},
 	{
 		'longitude': 188.62708333333333,
@@ -17498,7 +20223,9 @@ let allStars =
 		'b_v': 1.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4783'
+		'bsNo': '4783',
+		'serialNo': 1366,
+		'main': false
 	},
 	{
 		'longitude': 343.00666666666666,
@@ -17507,7 +20234,9 @@ let allStars =
 		'b_v': 1.44,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8685'
+		'bsNo': '8685',
+		'serialNo': 1367,
+		'main': false
 	},
 	{
 		'longitude': 41.30833333333333,
@@ -17516,7 +20245,9 @@ let allStars =
 		'b_v': 0.9,
 		'constell': 'Per',
 		'desigNo': '14',
-		'bsNo': '800'
+		'bsNo': '800',
+		'serialNo': 1368,
+		'main': false
 	},
 	{
 		'longitude': 133.45333333333335,
@@ -17526,7 +20257,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '3678'
+		'bsNo': '3678',
+		'serialNo': 1369,
+		'main': false
 	},
 	{
 		'longitude': 158.28208333333333,
@@ -17535,7 +20268,9 @@ let allStars =
 		'b_v': 1.7,
 		'constell': 'Leo',
 		'desigNo': '46',
-		'bsNo': '4127'
+		'bsNo': '4127',
+		'serialNo': 1370,
+		'main': false
 	},
 	{
 		'longitude': 82.95708333333333,
@@ -17544,7 +20279,9 @@ let allStars =
 		'b_v': 1.7,
 		'constell': 'Cam',
 		'desigNo': '17',
-		'bsNo': '1802'
+		'bsNo': '1802',
+		'serialNo': 1371,
+		'main': false
 	},
 	{
 		'longitude': 235.03375,
@@ -17553,7 +20290,9 @@ let allStars =
 		'b_v': 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5798'
+		'bsNo': '5798',
+		'serialNo': 1372,
+		'main': false
 	},
 	{
 		'longitude': 77.57291666666667,
@@ -17562,7 +20301,9 @@ let allStars =
 		'b_v': 0.25,
 		'constell': 'Ori',
 		'desigNo': '16',
-		'bsNo': '1672'
+		'bsNo': '1672',
+		'serialNo': 1373,
+		'main': false
 	},
 	{
 		'longitude': 102.2975,
@@ -17571,7 +20312,9 @@ let allStars =
 		'b_v': 0.53,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2401'
+		'bsNo': '2401',
+		'serialNo': 1374,
+		'main': false
 	},
 	{
 		'longitude': 50.65416666666667,
@@ -17580,7 +20323,9 @@ let allStars =
 		'b_v': 0.21,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '961'
+		'bsNo': '961',
+		'serialNo': 1375,
+		'main': false
 	},
 	{
 		'longitude': 234.35166666666666,
@@ -17589,7 +20334,9 @@ let allStars =
 		'b_v': 1.5,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5784'
+		'bsNo': '5784',
+		'serialNo': 1376,
+		'main': false
 	},
 	{
 		'longitude': 79.95,
@@ -17599,7 +20346,9 @@ let allStars =
 		'letter': 'zeta',
 		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '1767'
+		'bsNo': '1767',
+		'serialNo': 1377,
+		'main': false
 	},
 	{
 		'longitude': 14.696666666666667,
@@ -17608,7 +20357,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Psc',
 		'desigNo': '68',
-		'bsNo': '274'
+		'bsNo': '274',
+		'serialNo': 1378,
+		'main': false
 	},
 	{
 		'longitude': 13.913333333333334,
@@ -17618,7 +20369,9 @@ let allStars =
 		'letter': 'lambda^2',
 		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '270'
+		'bsNo': '270',
+		'serialNo': 1379,
+		'main': false
 	},
 	{
 		'longitude': 9.574166666666667,
@@ -17627,7 +20380,9 @@ let allStars =
 		'b_v': 0.89,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '157'
+		'bsNo': '157',
+		'serialNo': 1380,
+		'main': false
 	},
 	{
 		'longitude': 320.8154166666667,
@@ -17637,7 +20392,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '7228'
+		'bsNo': '7228',
+		'serialNo': 1381,
+		'main': false
 	},
 	{
 		'longitude': 194.25208333333333,
@@ -17647,7 +20404,9 @@ let allStars =
 		'letter': 'iota',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '4870'
+		'bsNo': '4870',
+		'serialNo': 1382,
+		'main': false
 	},
 	{
 		'longitude': 187.3275,
@@ -17656,7 +20415,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4748'
+		'bsNo': '4748',
+		'serialNo': 1383,
+		'main': false
 	},
 	{
 		'longitude': 337.5054166666667,
@@ -17666,7 +20427,9 @@ let allStars =
 		'letter': 'rho^2',
 		'constell': 'Cep',
 		'desigNo': '29',
-		'bsNo': '8591'
+		'bsNo': '8591',
+		'serialNo': 1384,
+		'main': false
 	},
 	{
 		'longitude': 333.825,
@@ -17676,7 +20439,9 @@ let allStars =
 		'letter': 'lambda',
 		'constell': 'PsA',
 		'desigNo': '16',
-		'bsNo': '8478'
+		'bsNo': '8478',
+		'serialNo': 1385,
+		'main': false
 	},
 	{
 		'longitude': 39.95333333333333,
@@ -17686,7 +20451,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Ari',
 		'desigNo': '32',
-		'bsNo': '773'
+		'bsNo': '773',
+		'serialNo': 1386,
+		'main': false
 	},
 	{
 		'longitude': 142.93125,
@@ -17695,7 +20462,9 @@ let allStars =
 		'b_v': 1.56,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '3821'
+		'bsNo': '3821',
+		'serialNo': 1387,
+		'main': false
 	},
 	{
 		'longitude': 191.23625,
@@ -17704,7 +20473,9 @@ let allStars =
 		'b_v': 1.35,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4839'
+		'bsNo': '4839',
+		'serialNo': 1388,
+		'main': false
 	},
 	{
 		'longitude': 86.81458333333333,
@@ -17714,7 +20485,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Aur',
 		'desigNo': '27',
-		'bsNo': '1971'
+		'bsNo': '1971',
+		'serialNo': 1389,
+		'main': false
 	},
 	{
 		'longitude': 324.64416666666665,
@@ -17723,7 +20496,9 @@ let allStars =
 		'b_v': 0.32,
 		'constell': 'Peg',
 		'desigNo': '5',
-		'bsNo': '8267'
+		'bsNo': '8267',
+		'serialNo': 1390,
+		'main': false
 	},
 	{
 		'longitude': 130.1725,
@@ -17733,7 +20508,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '3502'
+		'bsNo': '3502',
+		'serialNo': 1391,
+		'main': false
 	},
 	{
 		'longitude': 282.5254166666667,
@@ -17743,7 +20520,9 @@ let allStars =
 		'letter': 'eta^1',
 		'constell': 'CrA',
 		'desigNo': '',
-		'bsNo': '7062'
+		'bsNo': '7062',
+		'serialNo': 1392,
+		'main': false
 	},
 	{
 		'longitude': 82.66,
@@ -17752,7 +20531,9 @@ let allStars =
 		'b_v': 0.62,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1856'
+		'bsNo': '1856',
+		'serialNo': 1393,
+		'main': false
 	},
 	{
 		'longitude': 73.67416666666666,
@@ -17762,7 +20543,9 @@ let allStars =
 		'letter': 'eta',
 		'constell': 'Men',
 		'desigNo': '',
-		'bsNo': '1629'
+		'bsNo': '1629',
+		'serialNo': 1394,
+		'main': false
 	},
 	{
 		'longitude': 337.41833333333335,
@@ -17772,7 +20555,9 @@ let allStars =
 		'letter': 'nu',
 		'constell': 'Gru',
 		'desigNo': '',
-		'bsNo': '8552'
+		'bsNo': '8552',
+		'serialNo': 1395,
+		'main': false
 	},
 	{
 		'longitude': 240.32791666666665,
@@ -17781,7 +20566,9 @@ let allStars =
 		'b_v': 0.52,
 		'constell': 'Lib',
 		'desigNo': '49',
-		'bsNo': '5954'
+		'bsNo': '5954',
+		'serialNo': 1396,
+		'main': false
 	},
 	{
 		'longitude': 118.995,
@@ -17790,7 +20577,9 @@ let allStars =
 		'b_v': 1.46,
 		'constell': 'Lyn',
 		'desigNo': '26',
-		'bsNo': '3066'
+		'bsNo': '3066',
+		'serialNo': 1397,
+		'main': false
 	},
 	{
 		'longitude': 269.0316666666667,
@@ -17800,7 +20589,9 @@ let allStars =
 		'letter': 'v441',
 		'constell': 'Her',
 		'desigNo': '89',
-		'bsNo': '6685'
+		'bsNo': '6685',
+		'serialNo': 1398,
+		'main': false
 	},
 	{
 		'longitude': 87.11458333333333,
@@ -17809,7 +20600,9 @@ let allStars =
 		'b_v': 0.3,
 		'constell': 'Tau',
 		'desigNo': '130',
-		'bsNo': '1990'
+		'bsNo': '1990',
+		'serialNo': 1399,
+		'main': false
 	},
 	{
 		'longitude': 224.43,
@@ -17819,7 +20612,9 @@ let allStars =
 		'letter': 'xi^2',
 		'constell': 'Lib',
 		'desigNo': '15',
-		'bsNo': '5564'
+		'bsNo': '5564',
+		'serialNo': 1400,
+		'main': false
 	},
 	{
 		'longitude': 242.58708333333334,
@@ -17829,7 +20624,8 @@ let allStars =
 		'constell': 'UMi',
 		'desigNo': '19',
 		'bsNo': '6079',
-		'main': false
+		'main': false,
+		'serialNo': 1401
 	},
 	{
 		'longitude': 321.2866666666667,
@@ -17838,7 +20634,9 @@ let allStars =
 		'b_v': 0.3,
 		'constell': 'Aqr',
 		'desigNo': '18',
-		'bsNo': '8187'
+		'bsNo': '8187',
+		'serialNo': 1402,
+		'main': false
 	},
 	{
 		'longitude': 222.97166666666666,
@@ -17847,7 +20645,9 @@ let allStars =
 		'b_v': 1.37,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5552'
+		'bsNo': '5552',
+		'serialNo': 1403,
+		'main': false
 	},
 	{
 		'longitude': 92.425,
@@ -17856,7 +20656,9 @@ let allStars =
 		'b_v': - 0.01,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2180'
+		'bsNo': '2180',
+		'serialNo': 1404,
+		'main': false
 	},
 	{
 		'longitude': 357.2104166666667,
@@ -17865,7 +20667,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Psc',
 		'desigNo': '20',
-		'bsNo': '9012'
+		'bsNo': '9012',
+		'serialNo': 1405,
+		'main': false
 	},
 	{
 		'longitude': 47.1375,
@@ -17874,7 +20678,9 @@ let allStars =
 		'b_v': 1.57,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '881'
+		'bsNo': '881',
+		'serialNo': 1406,
+		'main': false
 	},
 	{
 		'longitude': 15.81875,
@@ -17884,7 +20690,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '293'
+		'bsNo': '293',
+		'serialNo': 1407,
+		'main': false
 	},
 	{
 		'longitude': 204.40166666666667,
@@ -17893,7 +20701,9 @@ let allStars =
 		'b_v': 1.22,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5139'
+		'bsNo': '5139',
+		'serialNo': 1408,
+		'main': false
 	},
 	{
 		'longitude': 352.53375,
@@ -17903,7 +20713,9 @@ let allStars =
 		'letter': 'tau',
 		'constell': 'Oct',
 		'desigNo': '',
-		'bsNo': '8862'
+		'bsNo': '8862',
+		'serialNo': 1409,
+		'main': false
 	},
 	{
 		'longitude': 161.8375,
@@ -17912,7 +20724,9 @@ let allStars =
 		'b_v': 1.13,
 		'constell': 'Leo',
 		'desigNo': '51',
-		'bsNo': '4208'
+		'bsNo': '4208',
+		'serialNo': 1410,
+		'main': false
 	},
 	{
 		'longitude': 21.910833333333333,
@@ -17921,7 +20735,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': 'Psc',
 		'desigNo': '94',
-		'bsNo': '414'
+		'bsNo': '414',
+		'serialNo': 1411,
+		'main': false
 	},
 	{
 		'longitude': 296.11083333333335,
@@ -17930,7 +20746,9 @@ let allStars =
 		'b_v': 0.94,
 		'constell': 'Vul',
 		'desigNo': '10',
-		'bsNo': '7506'
+		'bsNo': '7506',
+		'serialNo': 1412,
+		'main': false
 	},
 	{
 		'longitude': 34.46458333333333,
@@ -17939,7 +20757,9 @@ let allStars =
 		'b_v': 0.96,
 		'constell': 'Cet',
 		'desigNo': '67',
-		'bsNo': '666'
+		'bsNo': '666',
+		'serialNo': 1413,
+		'main': false
 	},
 	{
 		'longitude': 45.57666666666667,
@@ -17949,7 +20769,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '939'
+		'bsNo': '939',
+		'serialNo': 1414,
+		'main': false
 	},
 	{
 		'longitude': 62.54708333333333,
@@ -17958,7 +20780,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': 'Tau',
 		'desigNo': '43',
-		'bsNo': '1283'
+		'bsNo': '1283',
+		'serialNo': 1415,
+		'main': false
 	},
 	{
 		'longitude': 154.7325,
@@ -17968,7 +20792,9 @@ let allStars =
 		'letter': 'AG',
 		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '4049'
+		'bsNo': '4049',
+		'serialNo': 1416,
+		'main': false
 	},
 	{
 		'longitude': 328.0595833333333,
@@ -17978,7 +20804,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '8333'
+		'bsNo': '8333',
+		'serialNo': 1417,
+		'main': false
 	},
 	{
 		'longitude': 43.11541666666667,
@@ -17988,7 +20816,9 @@ let allStars =
 		'letter': 'sigma',
 		'constell': 'Ari',
 		'desigNo': '43',
-		'bsNo': '847'
+		'bsNo': '847',
+		'serialNo': 1418,
+		'main': false
 	},
 	{
 		'longitude': 245.16416666666666,
@@ -17997,7 +20827,9 @@ let allStars =
 		'b_v': 0.47,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6077'
+		'bsNo': '6077',
+		'serialNo': 1419,
+		'main': false
 	},
 	{
 		'longitude': 179.14375,
@@ -18006,7 +20838,9 @@ let allStars =
 		'b_v': 0.12,
 		'constell': 'Leo',
 		'desigNo': '95',
-		'bsNo': '4564'
+		'bsNo': '4564',
+		'serialNo': 1420,
+		'main': false
 	},
 	{
 		'longitude': 310.4379166666667,
@@ -18015,7 +20849,9 @@ let allStars =
 		'b_v': 0.87,
 		'constell': 'Cyg',
 		'desigNo': '49',
-		'bsNo': '7921'
+		'bsNo': '7921',
+		'serialNo': 1421,
+		'main': false
 	},
 	{
 		'longitude': 65.2375,
@@ -18025,7 +20861,9 @@ let allStars =
 		'letter': 'v483',
 		'constell': 'Tau',
 		'desigNo': '57',
-		'bsNo': '1351'
+		'bsNo': '1351',
+		'serialNo': 1422,
+		'main': false
 	},
 	{
 		'longitude': 69.24166666666666,
@@ -18035,7 +20873,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1492'
+		'bsNo': '1492',
+		'serialNo': 1423,
+		'main': false
 	},
 	{
 		'longitude': 298.1279166666667,
@@ -18044,7 +20884,9 @@ let allStars =
 		'b_v': - 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '7589'
+		'bsNo': '7589',
+		'serialNo': 1424,
+		'main': false
 	},
 	{
 		'longitude': 298.5570833333333,
@@ -18054,7 +20896,9 @@ let allStars =
 		'letter': 'v1291',
 		'constell': 'Aql',
 		'desigNo': '',
-		'bsNo': '7575'
+		'bsNo': '7575',
+		'serialNo': 1425,
+		'main': false
 	},
 	{
 		'longitude': 66.10583333333334,
@@ -18063,7 +20907,9 @@ let allStars =
 		'b_v': 0.31,
 		'constell': 'Tau',
 		'desigNo': '63',
-		'bsNo': '1376'
+		'bsNo': '1376',
+		'serialNo': 1426,
+		'main': false
 	},
 	{
 		'longitude': 211.77333333333334,
@@ -18073,7 +20919,9 @@ let allStars =
 		'letter': 'theta',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '5261'
+		'bsNo': '5261',
+		'serialNo': 1427,
+		'main': false
 	},
 	{
 		'longitude': 48.249583333333334,
@@ -18083,7 +20931,9 @@ let allStars =
 		'letter': 'TW',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '977'
+		'bsNo': '977',
+		'serialNo': 1428,
+		'main': false
 	},
 	{
 		'longitude': 266.01958333333334,
@@ -18092,7 +20942,9 @@ let allStars =
 		'b_v': 0.68,
 		'constell': 'Her',
 		'desigNo': '84',
-		'bsNo': '6608'
+		'bsNo': '6608',
+		'serialNo': 1429,
+		'main': false
 	},
 	{
 		'longitude': 205.27208333333334,
@@ -18102,7 +20954,9 @@ let allStars =
 		'letter': 'v744',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5134'
+		'bsNo': '5134',
+		'serialNo': 1430,
+		'main': false
 	},
 	{
 		'longitude': 328.8691666666667,
@@ -18111,7 +20965,9 @@ let allStars =
 		'b_v': 0.66,
 		'constell': 'Cep',
 		'desigNo': '13',
-		'bsNo': '8371'
+		'bsNo': '8371',
+		'serialNo': 1431,
+		'main': false
 	},
 	{
 		'longitude': 39.26083333333333,
@@ -18120,7 +20976,9 @@ let allStars =
 		'b_v': 0.92,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '753'
+		'bsNo': '753',
+		'serialNo': 1432,
+		'main': false
 	},
 	{
 		'longitude': 108.37541666666667,
@@ -18129,7 +20987,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Gem',
 		'desigNo': '48',
-		'bsNo': '2706'
+		'bsNo': '2706',
+		'serialNo': 1433,
+		'main': false
 	},
 	{
 		'longitude': 353.93875,
@@ -18138,7 +20998,9 @@ let allStars =
 		'b_v': 1.68,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8952'
+		'bsNo': '8952',
+		'serialNo': 1434,
+		'main': false
 	},
 	{
 		'longitude': 321.625,
@@ -18147,7 +21009,9 @@ let allStars =
 		'b_v': 0.03,
 		'constell': 'Cyg',
 		'desigNo': '69',
-		'bsNo': '8209'
+		'bsNo': '8209',
+		'serialNo': 1435,
+		'main': false
 	},
 	{
 		'longitude': 314.2995833333333,
@@ -18156,7 +21020,9 @@ let allStars =
 		'b_v': 0.02,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8023'
+		'bsNo': '8023',
+		'serialNo': 1436,
+		'main': false
 	},
 	{
 		'longitude': 35.7475,
@@ -18166,7 +21032,9 @@ let allStars =
 		'letter': 'kappa',
 		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '715'
+		'bsNo': '715',
+		'serialNo': 1437,
+		'main': false
 	},
 	{
 		'longitude': 295.5704166666667,
@@ -18175,7 +21043,9 @@ let allStars =
 		'b_v': 0.64,
 		'constell': 'Cyg',
 		'desigNo': '16',
-		'bsNo': '7503'
+		'bsNo': '7503',
+		'serialNo': 1438,
+		'main': false
 	},
 	{
 		'longitude': 62.17333333333333,
@@ -18184,7 +21054,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1279'
+		'bsNo': '1279',
+		'serialNo': 1439,
+		'main': false
 	},
 	{
 		'longitude': 340.09166666666664,
@@ -18193,7 +21065,9 @@ let allStars =
 		'b_v': 0.85,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8626'
+		'bsNo': '8626',
+		'serialNo': 1440,
+		'main': false
 	},
 	{
 		'longitude': 316.9266666666667,
@@ -18202,7 +21076,9 @@ let allStars =
 		'b_v': 1.31,
 		'constell': 'Cyg',
 		'desigNo': '61',
-		'bsNo': '8086'
+		'bsNo': '8086',
+		'serialNo': 1441,
+		'main': false
 	},
 	{
 		'longitude': 51.80166666666667,
@@ -18211,7 +21087,9 @@ let allStars =
 		'b_v': - 0.07,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1029'
+		'bsNo': '1029',
+		'serialNo': 1442,
+		'main': false
 	},
 	{
 		'longitude': 169.46416666666667,
@@ -18221,7 +21099,9 @@ let allStars =
 		'letter': 'SV',
 		'constell': 'Crt',
 		'desigNo': '',
-		'bsNo': '4369'
+		'bsNo': '4369',
+		'serialNo': 1443,
+		'main': false
 	},
 	{
 		'longitude': 344.8883333333333,
@@ -18230,7 +21110,9 @@ let allStars =
 		'b_v': 0.58,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8732'
+		'bsNo': '8732',
+		'serialNo': 1444,
+		'main': false
 	},
 	{
 		'longitude': 210.8475,
@@ -18239,7 +21121,9 @@ let allStars =
 		'b_v': 0.85,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '5270'
+		'bsNo': '5270',
+		'serialNo': 1445,
+		'main': false
 	},
 	{
 		'longitude': 298.28583333333336,
@@ -18248,7 +21132,9 @@ let allStars =
 		'b_v': - 0.03,
 		'constell': 'Sge',
 		'desigNo': '9',
-		'bsNo': '7574'
+		'bsNo': '7574',
+		'serialNo': 1446,
+		'main': false
 	},
 	{
 		'longitude': 84.05958333333334,
@@ -18257,7 +21143,9 @@ let allStars =
 		'b_v': - 0.15,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1891'
+		'bsNo': '1891',
+		'serialNo': 1447,
+		'main': false
 	},
 	{
 		'longitude': 295.5829166666667,
@@ -18266,7 +21154,9 @@ let allStars =
 		'b_v': 0.66,
 		'constell': 'Cyg',
 		'desigNo': '16',
-		'bsNo': '7504'
+		'bsNo': '7504',
+		'serialNo': 1448,
+		'main': false
 	},
 	{
 		'longitude': 352.6095833333333,
@@ -18275,7 +21165,9 @@ let allStars =
 		'b_v': 1.12,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '8924'
+		'bsNo': '8924',
+		'serialNo': 1449,
+		'main': false
 	},
 	{
 		'longitude': 315.14875,
@@ -18285,7 +21177,9 @@ let allStars =
 		'letter': 'AO',
 		'constell': 'Cap',
 		'desigNo': '20',
-		'bsNo': '8033'
+		'bsNo': '8033',
+		'serialNo': 1450,
+		'main': false
 	},
 	{
 		'longitude': 62.73833333333334,
@@ -18294,7 +21188,9 @@ let allStars =
 		'b_v': 1.11,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '1270'
+		'bsNo': '1270',
+		'serialNo': 1451,
+		'main': false
 	},
 	{
 		'longitude': 98.40041666666667,
@@ -18303,7 +21199,9 @@ let allStars =
 		'b_v': 1.1,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2392'
+		'bsNo': '2392',
+		'serialNo': 1452,
+		'main': false
 	},
 	{
 		'longitude': 64.19166666666666,
@@ -18312,7 +21210,9 @@ let allStars =
 		'b_v': 0.4,
 		'constell': 'Tau',
 		'desigNo': '48',
-		'bsNo': '1319'
+		'bsNo': '1319',
+		'serialNo': 1453,
+		'main': false
 	},
 	{
 		'longitude': 102.88708333333334,
@@ -18322,7 +21222,9 @@ let allStars =
 		'letter': 'v592',
 		'constell': 'Mon',
 		'desigNo': '',
-		'bsNo': '2534'
+		'bsNo': '2534',
+		'serialNo': 1454,
+		'main': false
 	},
 	{
 		'longitude': 103.74916666666667,
@@ -18332,7 +21234,9 @@ let allStars =
 		'letter': 'NP',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2591'
+		'bsNo': '2591',
+		'serialNo': 1455,
+		'main': false
 	},
 	{
 		'longitude': 207.10458333333332,
@@ -18342,7 +21246,9 @@ let allStars =
 		'letter': 'v766',
 		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5171'
+		'bsNo': '5171',
+		'serialNo': 1456,
+		'main': false
 	},
 	{
 		'longitude': 33.73583333333333,
@@ -18351,7 +21257,9 @@ let allStars =
 		'b_v': 0.55,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '641'
+		'bsNo': '641',
+		'serialNo': 1457,
+		'main': false
 	},
 	{
 		'longitude': 35.057916666666664,
@@ -18361,7 +21269,9 @@ let allStars =
 		'letter': 'omicron',
 		'constell': 'Cet',
 		'desigNo': '68',
-		'bsNo': '681'
+		'bsNo': '681',
+		'serialNo': 1458,
+		'main': true
 	},
 	{
 		'longitude': 101.45958333333333,
@@ -18370,7 +21280,9 @@ let allStars =
 		'b_v': 1.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2513'
+		'bsNo': '2513',
+		'serialNo': 1459,
+		'main': false
 	},
 	{
 		'longitude': 84.05791666666667,
@@ -18380,7 +21292,9 @@ let allStars =
 		'letter': 'v1046',
 		'constell': 'Ori',
 		'desigNo': '',
-		'bsNo': '1890'
+		'bsNo': '1890',
+		'serialNo': 1460,
+		'main': false
 	},
 	{
 		'longitude': 115.38916666666667,
@@ -18390,7 +21304,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Pup',
 		'desigNo': '',
-		'bsNo': '2974'
+		'bsNo': '2974',
+		'serialNo': 1461,
+		'main': false
 	},
 	{
 		'longitude': 43.61541666666667,
@@ -18400,7 +21316,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Hor',
 		'desigNo': '',
-		'bsNo': '868'
+		'bsNo': '868',
+		'serialNo': 1462,
+		'main': false
 	},
 	{
 		'longitude': 143.17083333333332,
@@ -18410,7 +21328,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Car',
 		'desigNo': '',
-		'bsNo': '3816'
+		'bsNo': '3816',
+		'serialNo': 1463,
+		'main': false
 	},
 	{
 		'longitude': 297.8095833333333,
@@ -18420,7 +21340,9 @@ let allStars =
 		'letter': 'chi',
 		'constell': 'Cyg',
 		'desigNo': '',
-		'bsNo': '7564'
+		'bsNo': '7564',
+		'serialNo': 1464,
+		'main': false
 	},
 	{
 		'longitude': 240.05875,
@@ -18430,7 +21352,9 @@ let allStars =
 		'letter': 'T',
 		'constell': 'CrB',
 		'desigNo': '',
-		'bsNo': '5958'
+		'bsNo': '5958',
+		'serialNo': 1465,
+		'main': false
 	},
 	{
 		'longitude': 147.12458333333333,
@@ -18440,7 +21364,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'Leo',
 		'desigNo': '',
-		'bsNo': '3882'
+		'bsNo': '3882',
+		'serialNo': 1466,
+		'main': false
 	},
 	{
 		'longitude': 6.2404166666666665,
@@ -18450,7 +21376,9 @@ let allStars =
 		'letter': 'R',
 		'constell': 'And',
 		'desigNo': '',
-		'bsNo': '90'
+		'bsNo': '90',
+		'serialNo': 1467,
+		'main': false
 	}
 ];
 
@@ -18656,7 +21584,6 @@ let mainStars =
 	197,
 	198,
 	199,
-	200,
 	201,
 	202,
 	203,
@@ -18665,7 +21592,6 @@ let mainStars =
 	206,
 	207,
 	208,
-	209,
 	210,
 	211,
 	212,
@@ -18787,7 +21713,6 @@ let mainStars =
 	329,
 	330,
 	331,
-	332,
 	333,
 	334,
 	335,
@@ -18820,7 +21745,6 @@ let mainStars =
 	363,
 	364,
 	365,
-	366,
 	367,
 	368,
 	369,
@@ -18833,14 +21757,12 @@ let mainStars =
 	376,
 	377,
 	378,
-	379,
 	380,
 	381,
 	382,
 	383,
 	384,
 	385,
-	386,
 	387,
 	388,
 	389,
@@ -18854,7 +21776,6 @@ let mainStars =
 	397,
 	398,
 	399,
-	400,
 	401,
 	402,
 	403,
@@ -18862,7 +21783,6 @@ let mainStars =
 	405,
 	406,
 	407,
-	408,
 	409,
 	410,
 	411,
@@ -18874,19 +21794,16 @@ let mainStars =
 	417,
 	418,
 	419,
-	420,
 	421,
 	422,
 	423,
 	424,
-	425,
 	426,
 	427,
 	428,
 	429,
 	430,
 	431,
-	432,
 	433,
 	434,
 	435,
@@ -18905,7 +21822,6 @@ let mainStars =
 	448,
 	449,
 	450,
-	451,
 	452,
 	453,
 	454,
@@ -18917,10 +21833,15 @@ let mainStars =
 	460,
 	461,
 	462,
-	463,
+	520,
 	628,
+	638,
 	701,
 	758,
+	848,
+	957,
+	1024,
+	1083,
 	1120,
 	1458
 ];

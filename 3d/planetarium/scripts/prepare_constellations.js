@@ -1,4 +1,4 @@
-let THREE = require( '/usr/lib/node_modules/three/build/three.min.js' );
+let THREE = require( 'three' );
 let Star = require( '../js/planetlib.umd.js' ).Star;
 
 let starsByConstellation = require( './starsByConstellation.js' );
@@ -129,7 +129,7 @@ let constellations = {
     Crt: { abbr: 'Crt', nom: 'Crater', gen: 'Crateris',
            labelPos: [ { latitude: -13.5, longitude: 175 } ],
            explan: 'Cup',
-           neighbors: [ 'Hya', 'Sex', 'Vir', ] },
+           neighbors: [ 'Hya', 'Leo', 'Sex', 'Vir', ] },
     Cru: { abbr: 'Cru', nom: 'Crux', gen: 'Crucis',
            labelPos: [ { latitude: -62.5, longitude: 197 } ],
            explan: 'Cross',
@@ -149,6 +149,9 @@ let constellations = {
            labelPos: [ { latitude: 66, longitude: -90 },
                        { latitude: 68, longitude: -150 } ],
            explan: 'Dragon',
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'xi', 'theta',
+				   'eta', 'iota', 'kappa', 'lambda', 'omicron', 'phi', 'chi', 'tau',
+				   'nu^1', 'omega' ],
            neighbors: [ 'Her', 'Lyr', 'UMa', 'UMi', ] },
     Equ: { abbr: 'Equ', nom: 'Equuleus', gen: 'Equulei',
            labelPos: [ { latitude: 6, longitude: 315 } ],
@@ -622,12 +625,12 @@ function isMain( star ) {
 
 	if (star.main === undefined ) {
 
-		return star.magnitude <= 3.9 || !! getWellKnownName( star );
-
-	} else {
-
-		return star.main;
+		star.main =
+			star.constell !== '' &&
+			( star.magnitude <= 3.9 || !! getWellKnownName( star ) );
 
 	}
+
+	return star.main;
 
 }

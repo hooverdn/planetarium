@@ -39,7 +39,7 @@ class ShadowStar {
 		this.planet = planet;
 		this.camera = camera;
 
-		this.shortNameLabel = new StarLabel( colors.length - 2 , planet.name );
+		this.shortNameLabel = new StarLabel( colors.length - 2, planet.name );
 
 		this.position = new Vector3();
 		this.normal = new Vector3();

@@ -26,6 +26,8 @@ if ( ! log2 ) {
 
 }
 
+let v3tmp = new Vector3();
+
 let stringAscends = Text.stringAscends;
 let stringDescends = Text.stringDescends;
 
@@ -352,8 +354,9 @@ class StarLabel {
 			let p4 = new Vector2();
 			this.getLocalRectangle( p1, p2, p3, p4 );
 
-			let c = new Vector2( center.dot( this.vtr ),
-								 center.dot( this.orthogVtr ) );
+			v3tmp.subVectors( center, mesh.position );
+			let c = new Vector2( v3tmp.dot( this.vtr ),
+								 v3tmp.dot( this.orthogVtr ) );
 
 			return Geometry.circleIntersectsRectangle( c, radius, p1, p2, p3, p4 );
 
