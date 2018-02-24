@@ -1,5 +1,6 @@
 
 import {
+	Frustum,
 	Group,
 	Vector3,
 } from 'three.js';
@@ -8,9 +9,11 @@ import DecoratedStar from './DecoratedStar.js';
 import { unit, distance } from './Star.js';
 import StarLabel from './StarLabel.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
+import Geometry from './Geometry.js';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
+let v3tmp2 = new Vector3();
 
 class LabeledStar extends DecoratedStar {
 
@@ -107,13 +110,19 @@ class LabeledStar extends DecoratedStar {
 	 *    <li>It does not intersect any label of a star in the
 	 *        class that has a lower serial number.</li>
 	 */
-	setLabelVisibility( main ) {
+	setLabelVisibility( main, frustum ) {
 
 		if ( main && ! this.shortNameLabel ) return;
 
 		let visible = true;
 		let starList = main ? mainStars : allStars;
 		let starLabel = main ? this.shortNameLabel : this.letterLabel;
+
+		if ( main && this.constell === 'Tau' && this.desigNo === '27' ) {
+
+			console.log( 'Tau 27 ' );
+
+		}
 
 		if ( main ) {
 
@@ -128,7 +137,18 @@ class LabeledStar extends DecoratedStar {
 
 		for ( let idx = 0; idx < starList.length && visible; idx ++ ) {
 
-			visible = visible && ! this.intersectsStarOrLabel( starList[ idx ], starLabel, main );
+			let star = starList[ idx ];
+			if ( frustum.containsPoint( star.mesh.position ) ) {
+
+				if ( ! main && this.constell === 'Tau' && this.desigNo === '27' &&
+					 star.constell === 'Tau' && star.letter === 'eta' ) {
+
+					console.log( 'Tau 27: ' + star.constell + ', ' + ( star.letter || star.desigNo ) );
+
+				}
+				visible = visible && ! this.intersectsStarOrLabel( star, starLabel, main );
+
+			}
 
 		}
 
@@ -160,7 +180,7 @@ class LabeledStar extends DecoratedStar {
 
 		vtr.copy( pos0 );
 		vtr.sub( pos1 );
-		vtr.multiplyScalar( Math.pow( pos0.distanceToSquared( pos1 ), - 1 ) );
+		vtr.multiplyScalar( Math.pow( pos0.distanceToSquared( pos1 ), - 2 ) );
 
 		return vtr;
 
@@ -207,6 +227,46 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	getLabelReach( main ) {
+
+		if ( main && ! this.main ) return 0;
+
+		let label = main ? this.shortNameLabel : this.letterLabel;
+
+		// maybe set a label's scale factor to base factor on creation
+		return this.radius + 2 * label.labelMesh.radius;
+
+	}
+
+	sumGradients( main, labelVtr, nearbyStars ) {
+
+		nearbyStars = nearbyStars || [];
+		let len = allStars.length;
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			let star1 = allStars[ idx ];
+			if ( this !== star1 ) {
+
+				let dist = this.mesh.position.distanceToSquared( star1.mesh.position );
+				let maxDist =
+					1.0 * Math.pow( this.getLabelReach( main ) +
+									star1.getLabelReach( main ), 2 );
+
+				if ( ( ! main || star1.main ) && maxDist > dist ) {
+
+					nearbyStars.push( star1 );
+					this.computeDistanceGradient( star1, v3tmp );
+					labelVtr.add( v3tmp );
+
+				}
+
+			}
+
+		}
+
+		return nearbyStars;
+
+	}
 
 	computeLabelVectors( shortName ) {
 
@@ -223,46 +283,77 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let constell = constellations[ this.constell ];
-		let neighbors = constell.neighbors;
+		label.normal.copy( this.normal );
 
-		let labelVtr = label.vtr;
-		labelVtr.set( 0, 0, 0 );
+		let preVtr = new Vector3();
+		let preOrthogVtr = new Vector3();
+		let nearbyStars = [];
 
-		if ( neighbors ) {
+		this.computeInitialLabelVector( shortName, preVtr, preOrthogVtr, nearbyStars );
 
-			this.sumConstellationGradients( constell, shortName, labelVtr );
-			for ( let idx = 0; idx < neighbors.length; idx ++ ) {
+		if ( nearbyStars.length === 0 ) {
 
-				let neighbor = constellations[ neighbors[ idx ] ];
-				this.sumConstellationGradients(
-					neighbor, shortName, labelVtr
-				);
-
-			}
-
-
-		} else {
-
-			// for stars that have no constellation, just build the
-			// gradient against all constellations
-			for ( let constName in constellations ) {
-
-				if ( constellations.hasOwnProperty( constName ) ) {
-
-					this.sumConstellationGradients(
-						constellations[ constName ], shortName, labelVtr
-					);
-
-				}
-
-			}
+			label.vtr.copy( preVtr );
+			label.orthogVtr.copy( preOrthogVtr );
+			return;
 
 		}
 
+		// The "over 4" is to take account of relative shrinkage of
+		// the label during zoom - and it just seems to work better.
+		let radius = this.radius + label.labelMesh.radius / 4;
+
+		let f = Geometry.sumInvDistanceFn(
+			this.getPosition(), preVtr, preOrthogVtr, radius, nearbyStars,
+			function ( star ) {
+
+				return star.mesh.position;
+
+			}
+		);
+
+		if ( this.constell === 'Tau' && this.letter === 'theta^1' ) {
+
+			console.log( 'theta^1 Tauri' );
+
+		}
+		// check for error
+		let result = numeric.uncmin( f, [ 0 ] );
+
+		for ( let idx = 1; idx < 16; idx ++ ) {
+
+			let result1 = numeric.uncmin( f, [ ( idx / 8 ) * Math.PI ] );
+			if ( result1.f < result.f ) result = result1;
+
+		}
+
+		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
+
+		label.vtr.copy( preVtr );
+		label.vtr.multiplyScalar( Math.cos( theta ) );
+		let tmp = new Vector3();
+		tmp.copy( preOrthogVtr );
+		tmp.multiplyScalar( Math.sin( theta ) );
+		label.vtr.add( tmp );
+
+		label.orthogVtr.copy( label.vtr );
+		label.orthogVtr.cross( this.normal );
+
+	}
+
+
+	computeInitialLabelVector( shortName, labelVtr, orthogVtr, nearbyStars ) {
+
+		// let constell = constellations[ this.constell ];
+		// let neighbors = constell.neighbors;
+
+		labelVtr.set( 0, 0, 0 );
+
+		this.sumGradients( shortName, labelVtr, nearbyStars );
+
 		// there were no stars close enough, improvise a vector that
 		// is not collinear with normal
-		if ( labelVtr.x === 0 && labelVtr.y === 0 && labelVtr.z === 0 ) {
+		if ( nearbyStars.length === 0 ) {
 
 			if ( this.normal.x === 0 ) {
 
@@ -281,14 +372,31 @@ class LabeledStar extends DecoratedStar {
 		labelVtr.projectOnPlane( this.normal );
 		labelVtr.normalize();
 
-		label.orthogVtr.copy( labelVtr );
-		label.orthogVtr.cross( this.normal );
+		orthogVtr.copy( labelVtr );
+		orthogVtr.cross( this.normal );
 
-		label.normal.copy( this.normal );
+		return nearbyStars;
 
 	}
 
+	setStarLabelVisible( main, visible ) {
+
+		let starLabel = main ? this.shortNameLabel : this.letterLabel;
+
+		if ( starLabel ) {
+
+			let labelGroup = main ? LabeledStar.shortNameGroup : LabeledStar.letterGroup;
+			starLabel.setVisible( visible, labelGroup );
+
+		}
+
+	}
+
+
+
 	static initStars( zoom, colorLevel, baseBrightness, baseRadius, group ) {
+
+		StarLabel.baseStarScaleFactor = baseStarScaleFactor;
 
 		LabeledStar.infoTextGroup = new Group();
 		LabeledStar.infoTextGroup.name = 'infoTextGroup';
@@ -331,8 +439,10 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
-			star.computeLabelVectors();
-			star.computeLabelVectors( true );
+
+			// main first because it comes first when cycling through labels
+			if ( star.main ) star.computeLabelVectors( true );
+			star.computeLabelVectors( false );
 
 		}
 
@@ -363,10 +473,25 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	static getCameraFrustum( camera ) {
+
+		let frustum = new Frustum();
+		frustum.setFromMatrix(
+			new THREE.Matrix4().multiplyMatrices(
+				camera.projectionMatrix,
+				camera.matrixWorldInverse
+			)
+		);
+
+		return frustum;
+
+	}
+
 	static setLabelPositionAndVisibility( camera, up, main ) {
 
 		let starList = main ? mainStars : allStars;
 
+		let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
 
 		if ( main ) {
@@ -375,20 +500,46 @@ class LabeledStar extends DecoratedStar {
 			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
 				let shadow = LabeledStar.shadows[ idx ];
-				shadow.setLabelPosition( camera.zoom, v3tmp, up, main );
-				shadow.setLabelVisibility( main );
+				if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
+
+					shadow.setLabelPosition( camera.zoom, v3tmp, up, main );
+					shadow.setLabelVisibility( main );
+
+				} else {
+
+					shadow.setStarLabelVisible( main, false );
+
+				}
 
 			}
 
 		}
 
+		// list constellations that might be visible
+		// let constellationVisibility = {};
+		// for ( let constell in constellations ) {
+
+		// 	if ( constellations.hasOwnProperty( constell ) ) {
+
+		// 		constellationVisibility[ constell ] =
+		// 			frustum.intersectsBox( constellations[ constell ].box );
+
+		// 	}
+
+		// }
+
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
 			let star = starList[ idx ];
-			if ( ! main || star.main ) {
+
+			if ( ! main || star.main && frustum.containsPoint( star.mesh.position ) ) {
 
 				star.setLabelPosition( camera.zoom, v3tmp, up, main );
-				star.setLabelVisibility( main );
+				star.setLabelVisibility( main, frustum );
+
+			//} else {
+
+			//	star.setStarLabelVisible( main, false );
 
 			}
 
@@ -400,6 +551,7 @@ class LabeledStar extends DecoratedStar {
 	// changed, up may have changed.
 	static orientLabels( camera, up, main ) {
 
+		let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
 
 		let starList = LabeledStar.shadows;
@@ -408,10 +560,11 @@ class LabeledStar extends DecoratedStar {
 
 			for ( let idx = 0; idx < starList.length; idx ++ ) {
 
-				let star = starList[ idx ];
-				if ( ! main || star.main ) {
+				let shadow = starList[ idx ];
+				if ( ( ! main || shadow.main ) &&
+					 frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
-					star.orientLabel( v3tmp, up, main );
+					shadow.orientLabel( v3tmp, up, main );
 
 				}
 
@@ -424,7 +577,7 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
 			let star = starList[ idx ];
-			if ( ! main || star.main ) {
+			if ( ( ! main || star.main ) && frustum.containsPoint( star.mesh.position ) ) {
 
 				star.orientLabel( v3tmp, up, main );
 
@@ -435,6 +588,5 @@ class LabeledStar extends DecoratedStar {
 	}
 
 }
-
 
 export default LabeledStar;

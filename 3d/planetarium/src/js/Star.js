@@ -224,142 +224,99 @@ class Star {
 
 
 Star.prototype.starNames = {
-
 	And: {
-
 		alpha: 'Alpheratz',
 		beta: 'Mirach',
-
 	},
 	Aql: {
-
 		alpha: 'Altair',
-
 	},
 	Ari: {
-
 		alpha: 'Hamal',
-
 	},
 	Aur: {
-
 		alpha: 'Capella',
-
 	},
 	Boo: {
-
 		alpha: 'Arcturus',
 		beta: 'Nekkar',
 		gamma: 'Seginus',
-
 	},
 	CMa: {
-
 		alpha: 'Sirius',
 		beta: 'Mirzam',
-
 	},
 	CMi: {
-
 		alpha: 'Procyon',
 		beta: 'Gomeisa',
-
 	},
 	CVn: {
-
 		alpha: 'Cor Caroli',
-
 	},
 	Cas: {
-
 		alpha: 'Schedar',
-
 	},
 	Car: {
-
 		alpha: 'Canopus',
-
 	},
 	Cen: {
-
 		alpha: 'Rigil Kentaurus',
-
 	},
 	Cep: {
-
 		alpha: 'Alderamin',
-
 	},
 	Cet: {
-
 		alpha: 'Menkar',
 		omicron: 'Mira',
-
 	},
 	CrB: {
-
 		alpha: 'Alphecca',
-
 	},
 	Cru: {
-
 		alpha: 'Acrux',
 		beta: 'Mimosa',
 		gamma: 'Gacrux',
-
 	},
 	Cyg: {
-
 		alpha: 'Deneb',
 		beta: 'Albireo',
 		gamma: 'Sadr',
-
+	},
+	Eri: {
+		alpha: 'Achernar',
 	},
 	Gem: {
-
 		'alpha^1': 'Castor',
 		beta: 'Pollux',
-
 	},
 	Her: {
-
 		alpha: 'Ras Algethi',
-
 	},
 	Hya: {
-
 		alpha: 'Alphard',
-
 	},
 	Leo: {
-
 		alpha: 'Regulus',
 		beta: 'Denebola',
 		gamma: 'Algieba',
 		delta: 'Zosma',
-
 	},
 	Lyr: {
-
 		alpha: 'Vega',
 		beta: 'Sheliak',
 		gamma: 'Sulafat',
 		eta: 'Aladfar',
 		mu: 'Alathfar',
-
 	},
 	Ori: {
-
 		alpha: 'Betelgeuse',
 		beta: 'Rigel',
 		gamma: 'Bellatrix',
 		delta: 'Mintaka',
 		epsilon: 'Alnilam',
 		zeta: 'Alnitak',
-
 	},
 	Peg: {
-
 		alpha: 'Markab',
 		beta: 'Scheat',
 		gamma: 'Algenib',
@@ -367,26 +324,18 @@ Star.prototype.starNames = {
 		zeta: 'Homam',
 		theta: 'Biham',
 		eta: 'Matar',
-
 	},
 	Per: {
-
 		alpha: 'Mirfak',
 		beta: 'Algol',
-
 	},
 	PsA: {
-
 		alpha: 'Fomalhaut',
-
 	},
 	Sco: {
-
 		alpha: 'Antares',
-
 	},
 	Tau: {
-
 		alpha: 'Aldebaran',
 		beta: 'Elnath',
 		eta: 'Alcyone',
@@ -396,10 +345,8 @@ Star.prototype.starNames = {
 		'23': 'Merope',
 		'27': 'Atlas',
 		'28': 'Pleione',
-
 	},
 	UMa: {
-
 		alpha: 'Dubhe',
 		beta: 'Merak',
 		gamma: 'Phecda',
@@ -412,138 +359,92 @@ Star.prototype.starNames = {
 		nu: 'Alula Borealis',
 		chi: 'Al Kaphrah',
 		'80': 'Alcor',
-
 	},
 	UMi: {
-
 		alpha: 'Polaris',
 		beta: 'Kochab',
 		gamma: 'Pherkad',
 		delta: 'Yildun',
-
 	},
 	Vir: {
-
 		alpha: 'Spica',
-
 	},
-
 };
 
 Star.wellKnownStarNames = {
 
 	And: {
-
 		alpha: 'Alpheratz',
-
 	},
 	Aql: {
-
 		alpha: 'Altair',
-
 	},
 	Ari: {
-
 		alpha: 'Hamal',
-
 	},
 	Aur: {
-
 		alpha: 'Capella',
-
 	},
 	Boo: {
-
 		alpha: 'Arcturus',
-
 	},
 	CMa: {
-
 		alpha: 'Sirius',
-
 	},
 	CMi: {
-
 		alpha: 'Procyon',
-
 	},
 	CVn: {
-
 		'alpha^2': 'Cor Caroli',
-
 	},
 	Car: {
-
 		alpha: 'Canopus',
-
 	},
 	Cen: {
-
 		alpha: 'Rigil Kentaurus',
-
 	},
 	Cet: {
-
 		omicron: 'Mira',
-
 	},
 	CrB: {
-
 		alpha: 'Alphecca',
-
 	},
 	Cyg: {
-
 		alpha: 'Deneb',
 		beta: 'Albireo',
-
+	},
+	Eri: {
+		alpha: 'Achernar',
 	},
 	Gem: {
-
 		'alpha^1': 'Castor',
 		beta: 'Pollux',
-
 	},
 	Her: {
-
 		alpha: 'Ras Algethi',
-
 	},
 	Leo: {
-
 		alpha: 'Regulus',
 		beta: 'Denebola',
-
 	},
 	Lyr: {
-
 		alpha: 'Vega',
-
 	},
 	Ori: {
-
 		alpha: 'Betelgeuse',
 		beta: 'Rigel',
 		gamma: 'Bellatrix',
-
 	},
 	Per: {
-
 		beta: 'Algol',
-
 	},
 	PsA: {
-
 		alpha: 'Fomalhaut',
-
 	},
 	Sco: {
-
 		alpha: 'Antares',
-
 	},
 	Tau: {
-
 		alpha: 'Aldebaran',
 		beta: 'Elnath',
 		eta: 'Alcyone',
@@ -553,19 +454,13 @@ Star.wellKnownStarNames = {
 		'23': 'Merope',
 		'27': 'Atlas',
 		'28': 'Pleione',
-
 	},
 	UMi: {
-
 		alpha: 'Polaris',
-
 	},
 	Vir: {
-
 		alpha: 'Spica',
-
 	},
-
 };
 
 Star.prototype.starExplan = {

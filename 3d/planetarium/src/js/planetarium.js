@@ -557,7 +557,7 @@ function init() {
 
 	function refreshStarLabels() {
 
-		constellationDisplay.orientDisplay();
+		constellationDisplay.updateDisplay();
 		// for ( let constell in constellations ) {
 
 		// 	if ( constellations.hasOwnProperty( constell ) ) {

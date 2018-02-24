@@ -180,15 +180,25 @@ class ShadowStar {
 
 	}
 
+	setStarLabelVisible( main, visible ) {
+
+		let starLabel = main ? this.shortNameLabel : this.letterLabel;
+		if ( starLabel ) {
+
+			let labelGroup = main ? LabeledStar.shortNameGroup : LabeledStar.letterGroup;
+			starLabel.setVisible( visible, labelGroup );
+
+		}
+
+	}
+
 	setLabelVisibility( main ) {
 
 		if ( ! main ) return;
 
 		let visible = ! ( this.planet === DecoratedPlanet.homePlanet );
 
-		let starLabel = main ? this.shortNameLabel : this.letterLabel;
-		let labelGroup = main ? LabeledStar.shortNameGroup : LabeledStar.letterGroup;
-		starLabel.setVisible( visible, labelGroup );
+		this.setStarLabelVisible( main, visible );
 
 	}
 

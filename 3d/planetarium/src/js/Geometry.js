@@ -22,7 +22,12 @@
   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
-import { Vector2 } from 'three.js';
+import {
+	Vector2,
+	Vector3,
+} from 'three.js';
+
+//import * as NUMERIC from 'numeric.js';
 
 // Routimes for basic spherical geometry computations
 
@@ -429,6 +434,71 @@ class Geometry {
 			return { left: 0, right: 2 * Math.PI };
 
 		}
+
+	}
+
+
+	// Functions to help minimize a sum of distances from other stars
+	// along a circle of a given radius.
+
+	static distanceFn( xVtr, yVtr, radius, pos ) {
+
+		let tmp1 = new Vector3();
+		let tmp2 = new Vector3();
+
+		return function ( theta ) {
+
+			tmp1.copy( xVtr );
+			tmp1.multiplyScalar( Math.cos( theta ) );
+
+			tmp2.copy( yVtr );
+			tmp2.multiplyScalar( Math.sin( theta ) );
+
+			tmp1.add( tmp2 );
+			tmp1.multiplyScalar( radius );
+
+			return pos.distanceTo( tmp1 );
+
+		};
+
+	}
+
+	static sumInvDistanceFn( center, xVtr, yVtr, radius, entities, posFn ) {
+
+		let tmp1 = new Vector3();
+		let tmp2 = new Vector3();
+
+		return function ( theta ) {
+
+			// theta will be an array
+			theta = theta[ 0 ];
+			tmp1.copy( xVtr );
+			tmp1.multiplyScalar( Math.cos( theta ) );
+
+			tmp2.copy( yVtr );
+			tmp2.multiplyScalar( Math.sin( theta ) );
+
+			tmp1.add( tmp2 );
+			tmp1.multiplyScalar( radius );
+
+			tmp1.add( center );
+
+			let val = 0;
+
+			for ( let idx = 0; idx < entities.length; idx ++ ) {
+
+				let pos = posFn( entities[ idx ] );
+				let increm = 1 / tmp1.distanceToSquared( pos );
+
+				// if, by chance, tmp1 coincided with the position,
+				// use Infinity instead of NaN.
+				val += isNaN( increm ) ? Infinity : increm;
+
+			}
+
+			return val * 1.0e21;
+
+		};
 
 	}
 

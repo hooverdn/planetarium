@@ -92,7 +92,7 @@ function getTextureData( labels, fontSize, opacity, colorIndex ) {
 		let coascent = ascends ? 0 : fontSize / 8;
 		let codescent = descends ? 0 : fontSize / 8;
 		let descent = descends ? fontSize / 8 : 0;
-		let lineHeight = fontSize * 8 / 6 - coascent - codescent;
+		let lineHeight = fontSize /* * 8 / 6 */ - coascent - codescent;
 
 		let height = labels.length * lineHeight;
 		let width = 0;
@@ -273,6 +273,8 @@ class StarLabel {
 		this.vtr = new Vector3();
 		this.orthogVtr = new Vector3();
 
+		this.setScaleFactor( StarLabel.baseStarScaleFactor );
+
 	}
 
 	setScaleFactor( scaleFactor ) {
@@ -451,7 +453,7 @@ class StarLabel {
 
 		q = q || new Vector2();
 
-		q.set( p.dot( this.vtr ), p.dot( this.orthogVtr ) );
+		q.set( p_rel.dot( this.vtr ), p_rel.dot( this.orthogVtr ) );
 
 		return q;
 
