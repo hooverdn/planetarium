@@ -88,7 +88,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			691,
 			901,
@@ -120,7 +120,7 @@ let constellations =
 		],
 		'explan': 'Bird of Paradise',
 		'neighbors': [
-			'Cen',
+			'Ara',
 			'Cha',
 			'Cir',
 			'Mus',
@@ -129,7 +129,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			417,
 			444,
@@ -165,12 +165,14 @@ let constellations =
 			'Aql',
 			'Cap',
 			'Cet',
+			'Del',
 			'Equ',
 			'Peg',
+			'Psc',
 			'PsA',
 			'Scl'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			156,
 			164,
@@ -228,17 +230,17 @@ let constellations =
 		],
 		'explan': 'Eagle',
 		'neighbors': [
+			'Aqr',
 			'Cap',
 			'Del',
-			'Equ',
 			'Her',
+			'Oph',
 			'Sct',
 			'Ser',
 			'Sge',
-			'Sgr',
-			'Vul'
+			'Sgr'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			11,
 			117,
@@ -286,14 +288,15 @@ let constellations =
 		],
 		'explan': 'Altar',
 		'neighbors': [
-			'Cir',
+			'Aps',
+			'CrA',
 			'Nor',
 			'Pav',
 			'Sco',
 			'Tel',
 			'TrA'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			140,
 			141,
@@ -333,7 +336,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			49,
 			104,
@@ -374,7 +377,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			5,
 			41,
@@ -430,7 +433,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			2,
 			81,
@@ -484,7 +487,6 @@ let constellations =
 			'Col',
 			'Dor',
 			'Eri',
-			'For',
 			'Hor',
 			'Lep',
 			'Pic'
@@ -518,14 +520,16 @@ let constellations =
 		],
 		'explan': 'Giraffe',
 		'neighbors': [
+			'Aur',
 			'Cas',
 			'Cep',
+			'Dra',
 			'Lyn',
 			'Per',
-			'UMi',
-			'UMa'
+			'UMa',
+			'UMi'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			528,
 			668,
@@ -564,9 +568,10 @@ let constellations =
 			'Gem',
 			'Hya',
 			'Leo',
+			'LMi',
 			'Lyn'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			296,
 			482,
@@ -602,10 +607,11 @@ let constellations =
 		],
 		'explan': 'Hunting Dogs',
 		'neighbors': [
+			'Boo',
 			'Com',
 			'UMa'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			154,
 			658,
@@ -640,12 +646,12 @@ let constellations =
 		'explan': 'Orion\'s Larger Hunting Dog',
 		'neighbors': [
 			'Col',
-			'Mon',
 			'Lep',
+			'Mon',
 			'Ori',
 			'Pup'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			0,
 			22,
@@ -692,11 +698,12 @@ let constellations =
 		],
 		'explan': 'Orion\'s Smaller Hunting Dog',
 		'neighbors': [
+			'Cnc',
 			'Gem',
 			'Hya',
 			'Mon'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			7,
 			153,
@@ -727,6 +734,8 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aqr',
+			'Aql',
 			'Mic',
 			'PsA',
 			'Sgr'
@@ -772,6 +781,7 @@ let constellations =
 		],
 		'explan': 'Keel',
 		'neighbors': [
+			'Cen',
 			'Cha',
 			'Mus',
 			'Pic',
@@ -779,7 +789,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			1,
 			28,
@@ -823,10 +833,11 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'And',
+			'Cam',
 			'Cep',
 			'Lac',
-			'Per',
-			'UMi'
+			'Per'
 		],
 		'explan': '&AElig;thiopian Queen<br>Andromeda\'s Mother',
 		'main': [
@@ -884,9 +895,12 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Ant',
+			'Car',
 			'Cir',
 			'Cru',
 			'Hya',
+			'Lib',
 			'Lup',
 			'Mus',
 			'Vel'
@@ -946,13 +960,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cam',
+			'Cas',
 			'Cyg',
 			'Dra',
 			'Lac',
 			'UMi'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 4,
+		'color': 1,
 		'stars': [
 			89,
 			212,
@@ -1003,13 +1019,15 @@ let constellations =
 		],
 		'explan': 'Sea Monster<br>Coming to Eat Andromeda',
 		'neighbors': [
+			'Aqr',
+			'Ari',
 			'Eri',
 			'For',
 			'Psc',
 			'Scl',
 			'Tau'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			51,
 			93,
@@ -1062,6 +1080,8 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aps',
+			'Car',
 			'Men',
 			'Mus',
 			'Oct',
@@ -1099,13 +1119,14 @@ let constellations =
 		],
 		'explan': 'Compasses',
 		'neighbors': [
-			'Cru',
+			'Aps',
+			'Cen',
 			'Lup',
 			'Mus',
 			'Nor',
 			'TrA'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			207,
 			555,
@@ -1134,8 +1155,8 @@ let constellations =
 		],
 		'explan': 'Dove',
 		'neighbors': [
-			'Dor',
-			'Eri',
+			'Cae',
+			'CMa',
 			'Lep',
 			'Pic',
 			'Pup'
@@ -1174,11 +1195,13 @@ let constellations =
 		],
 		'explan': 'Berenice\'s Hair',
 		'neighbors': [
+			'Boo',
+			'CVn',
 			'Leo',
 			'UMa',
 			'Vir'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			648,
 			751,
@@ -1210,12 +1233,12 @@ let constellations =
 		],
 		'explan': 'Southern Crown',
 		'neighbors': [
-			'Ind',
-			'Oph',
+			'Ara',
+			'Sco',
 			'Sgr',
 			'Tel'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			573,
 			581,
@@ -1253,10 +1276,11 @@ let constellations =
 			'theta'
 		],
 		'neighbors': [
+			'Boo',
 			'Her',
 			'Ser'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			67,
 			344,
@@ -1295,7 +1319,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			100,
 			105,
@@ -1327,12 +1351,13 @@ let constellations =
 		],
 		'explan': 'Cup',
 		'neighbors': [
+			'Crv',
 			'Hya',
 			'Leo',
 			'Sex',
 			'Vir'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			309,
 			549,
@@ -1366,6 +1391,7 @@ let constellations =
 		],
 		'explan': 'Cross',
 		'neighbors': [
+			'Cen',
 			'Mus',
 			'Vel'
 		],
@@ -1403,16 +1429,23 @@ let constellations =
 			}
 		],
 		'explan': 'Swan',
+		'main': [
+			'alpha',
+			'beta',
+			'gamma',
+			'delta',
+			'epsilon',
+			'eta'
+		],
 		'neighbors': [
-			'Del',
+			'Cep',
 			'Dra',
 			'Lac',
 			'Lyr',
 			'Peg',
-			'Sge',
 			'Vul'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			19,
 			70,
@@ -1478,12 +1511,14 @@ let constellations =
 		],
 		'explan': 'Dolphin',
 		'neighbors': [
+			'Aqr',
+			'Aql',
 			'Equ',
 			'Peg',
 			'Sge',
 			'Vul'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			338,
 			391,
@@ -1514,7 +1549,9 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cae',
 			'Hor',
+			'Hyi',
 			'Men',
 			'Pic',
 			'Ret',
@@ -1578,12 +1615,16 @@ let constellations =
 			'omega'
 		],
 		'neighbors': [
+			'Boo',
+			'Cam',
+			'Cep',
+			'Cyg',
 			'Her',
 			'Lyr',
 			'UMa',
 			'UMi'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			71,
 			118,
@@ -1641,9 +1682,11 @@ let constellations =
 		],
 		'explan': 'Foal',
 		'neighbors': [
+			'Aqr',
+			'Del',
 			'Peg'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			470,
 			867,
@@ -1675,16 +1718,19 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cae',
+			'Cet',
 			'For',
 			'Hor',
 			'Hyi',
 			'Lep',
 			'Ori',
 			'Phe',
-			'Tau'
+			'Tau',
+			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 2,
+		'color': 3,
 		'stars': [
 			8,
 			126,
@@ -1746,10 +1792,12 @@ let constellations =
 		],
 		'explan': 'Furnace',
 		'neighbors': [
+			'Cet',
+			'Eri',
 			'Phe',
 			'Scl'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			406,
 			849,
@@ -1780,12 +1828,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aur',
+			'Cnc',
+			'CMi',
 			'Lyn',
 			'Mon',
 			'Ori',
 			'Tau'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			16,
 			23,
@@ -1842,10 +1893,10 @@ let constellations =
 			'Mic',
 			'Phe',
 			'PsA',
-			'Tuc',
-			'Scl'
+			'Scl',
+			'Tuc'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			30,
 			55,
@@ -1881,13 +1932,17 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aql',
+			'Boo',
+			'CrB',
+			'Dra',
 			'Lyr',
 			'Oph',
 			'Ser',
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			127,
 			128,
@@ -1948,11 +2003,13 @@ let constellations =
 		],
 		'explan': 'Clock',
 		'neighbors': [
+			'Cae',
+			'Dor',
+			'Eri',
 			'Hyi',
-			'Phe',
 			'Ret'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			431,
 			1207,
@@ -1987,15 +2044,22 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Ant',
+			'Cnc',
+			'CMi',
+			'Cen',
+			'Crv',
+			'Crt',
 			'Leo',
 			'Lib',
+			'Lup',
 			'Mon',
 			'Pup',
 			'Sex',
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 4,
+		'color': 3,
 		'stars': [
 			48,
 			169,
@@ -2051,13 +2115,16 @@ let constellations =
 		],
 		'explan': 'Water Snake',
 		'neighbors': [
+			'Dor',
+			'Eri',
+			'Hor',
 			'Men',
 			'Oct',
 			'Phe',
 			'Ret',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			135,
 			147,
@@ -2092,10 +2159,13 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Gru',
 			'Mic',
+			'Oct',
 			'Pav',
 			'Sgr',
-			'Tel'
+			'Tel',
+			'Tuc'
 		],
 		'color': 3,
 		'stars': [
@@ -2130,6 +2200,10 @@ let constellations =
 		],
 		'explan': 'Lizard',
 		'neighbors': [
+			'And',
+			'Cas',
+			'Cep',
+			'Cyg',
 			'Peg'
 		],
 		'color': 3,
@@ -2165,13 +2239,17 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cnc',
+			'Com',
+			'Crt',
+			'Hya',
 			'LMi',
 			'Lyn',
 			'Sex',
 			'UMa',
 			'Vir'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			21,
 			50,
@@ -2229,10 +2307,12 @@ let constellations =
 		],
 		'explan': 'Lesser Lion',
 		'neighbors': [
+			'Cnc',
+			'Leo',
 			'Lyn',
 			'UMa'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			402,
 			624,
@@ -2267,10 +2347,14 @@ let constellations =
 		],
 		'explan': 'Hare',
 		'neighbors': [
+			'Cae',
+			'CMa',
+			'Col',
+			'Eri',
 			'Mon',
 			'Ori'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			99,
 			133,
@@ -2307,13 +2391,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cen',
+			'Hya',
 			'Lup',
 			'Oph',
 			'Sco',
 			'Ser',
 			'Vir'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			102,
 			124,
@@ -2356,10 +2442,14 @@ let constellations =
 		],
 		'explan': 'Wolf',
 		'neighbors': [
+			'Cen',
+			'Cir',
+			'Hya',
+			'Lib',
 			'Nor',
 			'Sco'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			78,
 			110,
@@ -2407,9 +2497,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aur',
+			'Cam',
+			'Cnc',
+			'Gem',
+			'Leo',
+			'LMi',
 			'UMa'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			199,
 			414,
@@ -2444,6 +2540,9 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cyg',
+			'Dra',
+			'Her',
 			'Vul'
 		],
 		'main': [
@@ -2453,7 +2552,7 @@ let constellations =
 			'delta^2',
 			'zeta^1'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			4,
 			223,
@@ -2489,11 +2588,13 @@ let constellations =
 		],
 		'explan': 'Table',
 		'neighbors': [
+			'Cha',
+			'Dor',
+			'Hyi',
 			'Oct',
-			'Ret',
 			'Vol'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			1191,
 			1246,
@@ -2521,10 +2622,14 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Cap',
+			'Gru',
+			'Ind',
 			'PsA',
-			'Sgr'
+			'Sgr',
+			'Tel'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			973,
 			996,
@@ -2555,10 +2660,15 @@ let constellations =
 		],
 		'explan': 'One-Horned Rhino',
 		'neighbors': [
+			'CMa',
+			'CMi',
+			'Gem',
+			'Hya',
+			'Lep',
 			'Ori',
 			'Pup'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			484,
 			510,
@@ -2598,8 +2708,13 @@ let constellations =
 		],
 		'explan': 'Fly',
 		'neighbors': [
-			'TrA',
-			'Vel'
+			'Aps',
+			'Car',
+			'Cen',
+			'Cha',
+			'Cir',
+			'Cru',
+			'TrA'
 		],
 		'color': 0,
 		'stars': [
@@ -2634,9 +2749,13 @@ let constellations =
 		],
 		'explan': 'Set Square',
 		'neighbors': [
-			'Sco'
+			'Ara',
+			'Cir',
+			'Lup',
+			'Sco',
+			'TrA'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			515,
 			857,
@@ -2665,10 +2784,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Aps',
+			'Cha',
+			'Hyi',
+			'Ind',
+			'Men',
 			'Pav',
 			'Tuc'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			373,
 			594,
@@ -2705,12 +2829,14 @@ let constellations =
 		],
 		'explan': 'Snake Handler',
 		'neighbors': [
+			'Aql',
+			'Her',
+			'Lib',
 			'Sco',
-			'Sct',
 			'Ser',
 			'Sgr'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			59,
 			86,
@@ -2764,6 +2890,10 @@ let constellations =
 		],
 		'explan': 'Hunter',
 		'neighbors': [
+			'Eri',
+			'Gem',
+			'Lep',
+			'Mon',
 			'Tau'
 		],
 		'color': 0,
@@ -2827,11 +2957,14 @@ let constellations =
 		],
 		'explan': 'Peacock',
 		'neighbors': [
+			'Aps',
+			'Ara',
+			'Ind',
 			'Tel',
 			'TrA',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			45,
 			265,
@@ -2869,10 +3002,16 @@ let constellations =
 		],
 		'explan': 'Flying Horse in Another Myth',
 		'neighbors': [
+			'And',
+			'Aqr',
+			'Cyg',
+			'Del',
+			'Equ',
+			'Lac',
 			'Psc',
 			'Vul'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			82,
 			87,
@@ -2926,11 +3065,16 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'And',
+			'Ari',
+			'Aur',
+			'Cam',
+			'Cas',
 			'Tau',
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 1,
+		'color': 3,
 		'stars': [
 			35,
 			60,
@@ -2983,10 +3127,14 @@ let constellations =
 			}
 		],
 		'neighbors': [
+			'Eri',
+			'For',
+			'Gru',
+			'Hyi',
 			'Scl',
 			'Tuc'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			84,
 			236,
@@ -3027,10 +3175,14 @@ let constellations =
 		],
 		'explan': 'Painter',
 		'neighbors': [
+			'Cae',
+			'Car',
+			'Col',
+			'Dor',
 			'Pup',
 			'Vol'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			218,
 			436,
@@ -3061,7 +3213,14 @@ let constellations =
 			}
 		],
 		'explan': 'Fishes',
-		'neighbors': [],
+		'neighbors': [
+			'And',
+			'Aql',
+			'Ari',
+			'Cet',
+			'Peg',
+			'Tri'
+		],
 		'color': 3,
 		'stars': [
 			333,
@@ -3115,9 +3274,13 @@ let constellations =
 		],
 		'explan': 'Southern Fish',
 		'neighbors': [
+			'Aqr',
+			'Cap',
+			'Gru',
+			'Mic',
 			'Scl'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			17,
 			614,
@@ -3152,11 +3315,16 @@ let constellations =
 		],
 		'explan': 'Poopdeck',
 		'neighbors': [
+			'CMa',
+			'Car',
+			'Col',
+			'Hya',
+			'Mon',
+			'Pic',
 			'Pyx',
-			'Vel',
-			'Vol'
+			'Vel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			66,
 			115,
@@ -3202,9 +3370,12 @@ let constellations =
 		],
 		'explan': 'Compass',
 		'neighbors': [
+			'Ant',
+			'Hya',
+			'Pup',
 			'Vel'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			351,
 			497,
@@ -3233,8 +3404,12 @@ let constellations =
 			}
 		],
 		'explan': 'Crosshairs',
-		'neighbors': [],
-		'color': 1,
+		'neighbors': [
+			'Dor',
+			'Hor',
+			'Hyi'
+		],
+		'color': 3,
 		'stars': [
 			241,
 			422,
@@ -3267,9 +3442,12 @@ let constellations =
 		],
 		'explan': 'Arrow',
 		'neighbors': [
+			'Aql',
+			'Del',
+			'Her',
 			'Vul'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			288,
 			349,
@@ -3300,12 +3478,19 @@ let constellations =
 		],
 		'explan': 'Archer',
 		'neighbors': [
+			'Aql',
+			'Cap',
+			'CrA',
+			'Ind',
+			'Mic',
+			'Oph',
+			'Sco',
 			'Sct',
 			'Ser',
 			'Sco',
 			'Tel'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			34,
 			52,
@@ -3360,10 +3545,15 @@ let constellations =
 			}
 		],
 		'neighbors': [
-			'Ser',
-			'Tel'
+			'Ara',
+			'CrA',
+			'Lib',
+			'Lup',
+			'Nor',
+			'Oph',
+			'Sgr'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			15,
 			25,
@@ -3408,8 +3598,15 @@ let constellations =
 				'longitude': 2
 			}
 		],
-		'neighbors': [],
-		'color': 4,
+		'neighbors': [
+			'Aqr',
+			'Cet',
+			'For',
+			'Gru',
+			'Phe',
+			'PsA'
+		],
+		'color': 0,
 		'stars': [
 			712,
 			779,
@@ -3445,6 +3642,8 @@ let constellations =
 		],
 		'explan': 'Shield',
 		'neighbors': [
+			'Aql',
+			'Sgr',
 			'Ser'
 		],
 		'color': 3,
@@ -3485,12 +3684,20 @@ let constellations =
 				'longitude': 270
 			}
 		],
-		'explan': 'Serpent\'s Head',
+		'explan': 'Serpent',
 		'neighbors': [
+			'Aql',
+			'Boo',
+			'CrB',
+			'Her',
+			'Lib',
+			'Oph',
+			'Sgr',
+			'Sct',
 			'Vir',
 			'Vul'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			103,
 			215,
@@ -3532,9 +3739,11 @@ let constellations =
 			}
 		],
 		'neighbors': [
-			'Vir'
+			'Crt',
+			'Hya',
+			'Leo'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			877,
 			1250,
@@ -3555,7 +3764,15 @@ let constellations =
 		'abbr': 'Tau',
 		'nom': 'Taurus',
 		'gen': 'Tauri',
-		'neighbors': [],
+		'neighbors': [
+			'Ari',
+			'Aur',
+			'Cet',
+			'Eri',
+			'Gem',
+			'Ori',
+			'Per'
+		],
 		'labelPos': [
 			{
 				'latitude': 20,
@@ -3563,7 +3780,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 5,
+		'color': 4,
 		'stars': [
 			13,
 			27,
@@ -3629,8 +3846,15 @@ let constellations =
 				'longitude': 290
 			}
 		],
-		'neighbors': [],
-		'color': 1,
+		'neighbors': [
+			'Ara',
+			'CrA',
+			'Ind',
+			'Mic',
+			'Pav',
+			'Sgr'
+		],
+		'color': 5,
 		'stars': [
 			283,
 			569,
@@ -3666,7 +3890,12 @@ let constellations =
 			'beta',
 			'gamma'
 		],
-		'neighbors': [],
+		'neighbors': [
+			'And',
+			'Ari',
+			'Per',
+			'Psc'
+		],
 		'color': 4,
 		'stars': [
 			173,
@@ -3697,8 +3926,13 @@ let constellations =
 			}
 		],
 		'explan': 'Southern Triangle',
-		'neighbors': [],
-		'color': 2,
+		'neighbors': [
+			'Aps',
+			'Ara',
+			'Cir',
+			'Nor'
+		],
+		'color': 1,
 		'stars': [
 			42,
 			139,
@@ -3728,8 +3962,15 @@ let constellations =
 				'longitude': 15
 			}
 		],
-		'neighbors': [],
-		'color': 1,
+		'neighbors': [
+			'Eri',
+			'Gru',
+			'Hyi',
+			'Ind',
+			'Oct',
+			'Phe'
+		],
+		'color': 5,
 		'stars': [
 			149,
 			508,
@@ -3763,7 +4004,14 @@ let constellations =
 		],
 		'explan': 'Greater Bear',
 		'neighbors': [
-			'UMi'
+			'Boo',
+			'Cam',
+			'CVn',
+			'Com',
+			'Dra',
+			'Leo',
+			'LMi',
+			'Lyn'
 		],
 		'color': 2,
 		'stars': [
@@ -3820,7 +4068,11 @@ let constellations =
 			}
 		],
 		'explan': 'Lesser Bear, Little Dipper',
-		'neighbors': [],
+		'neighbors': [
+			'Cam',
+			'Cep',
+			'Dra'
+		],
 		'main': [
 			'alpha',
 			'beta',
@@ -3830,7 +4082,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			46,
 			54,
@@ -3866,8 +4118,14 @@ let constellations =
 			}
 		],
 		'explan': 'Sails',
-		'neighbors': [],
-		'color': 2,
+		'neighbors': [
+			'Ant',
+			'Car',
+			'Cen',
+			'Pup',
+			'Pyx'
+		],
+		'color': 3,
 		'stars': [
 			32,
 			44,
@@ -3899,8 +4157,17 @@ let constellations =
 				'longitude': - 157
 			}
 		],
-		'neighbors': [],
-		'color': 1,
+		'neighbors': [
+			'Boo',
+			'Com',
+			'Crv',
+			'Crt',
+			'Hya',
+			'Leo',
+			'Lib',
+			'Ser'
+		],
+		'color': 2,
 		'stars': [
 			14,
 			121,
@@ -3956,8 +4223,14 @@ let constellations =
 			}
 		],
 		'explan': 'Flying Fish',
-		'neighbors': [],
-		'color': 5,
+		'neighbors': [
+			'Car',
+			'Cha',
+			'Dor',
+			'Men',
+			'Pic'
+		],
+		'color': 0,
 		'stars': [
 			394,
 			398,
@@ -3989,8 +4262,15 @@ let constellations =
 			}
 		],
 		'explan': 'Fox Cub',
-		'neighbors': [],
-		'color': 1,
+		'neighbors': [
+			'Cyg',
+			'Del',
+			'Her',
+			'Lyr',
+			'Peg',
+			'Sge'
+		],
+		'color': 3,
 		'stars': [
 			833,
 			965,
@@ -4433,8 +4713,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '50',
 		'bsNo': '7924',
-		'serialNo': 19,
-		'main': true
+		'main': true,
+		'serialNo': 19
 	},
 	{
 		'longitude': 220.19958333333332,
@@ -5045,8 +5325,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '37',
 		'bsNo': '7796',
-		'serialNo': 70,
-		'main': true
+		'main': true,
+		'serialNo': 70
 	},
 	{
 		'longitude': 269.25333333333333,
@@ -5297,8 +5577,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '53',
 		'bsNo': '7949',
-		'serialNo': 91,
-		'main': true
+		'main': true,
+		'serialNo': 91
 	},
 	{
 		'longitude': 346.40833333333336,
@@ -5957,8 +6237,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '18',
 		'bsNo': '7528',
-		'serialNo': 146,
-		'main': true
+		'main': true,
+		'serialNo': 146
 	},
 	{
 		'longitude': 29.83,
@@ -6425,8 +6705,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '6',
 		'bsNo': '7417',
-		'serialNo': 185,
-		'main': true
+		'main': true,
+		'serialNo': 185
 	},
 	{
 		'longitude': 155.84125,
@@ -6759,8 +7039,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '64',
 		'bsNo': '8115',
-		'serialNo': 213,
-		'main': true
+		'main': false,
+		'serialNo': 213
 	},
 	{
 		'longitude': 230.63166666666666,
@@ -8598,8 +8878,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '62',
 		'bsNo': '8079',
-		'serialNo': 367,
-		'main': true
+		'main': false,
+		'serialNo': 367
 	},
 	{
 		'longitude': 56.47958333333333,
@@ -8716,8 +8996,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '65',
 		'bsNo': '8130',
-		'serialNo': 377,
-		'main': true
+		'main': false,
+		'serialNo': 377
 	},
 	{
 		'longitude': 245.67333333333335,
@@ -8811,8 +9091,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '10',
 		'bsNo': '7420',
-		'serialNo': 385,
-		'main': true
+		'main': false,
+		'serialNo': 385
 	},
 	{
 		'longitude': 130.30166666666668,
@@ -9036,8 +9316,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '1',
 		'bsNo': '7328',
-		'serialNo': 404,
-		'main': true
+		'main': false,
+		'serialNo': 404
 	},
 	{
 		'longitude': 303.54583333333335,
@@ -9048,8 +9328,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '31',
 		'bsNo': '7735',
-		'serialNo': 405,
-		'main': true
+		'main': false,
+		'serialNo': 405
 	},
 	{
 		'longitude': 48.205,
@@ -9651,8 +9931,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '21',
 		'bsNo': '7615',
-		'serialNo': 456,
-		'main': true
+		'main': true,
+		'serialNo': 456
 	},
 	{
 		'longitude': 103.715,
@@ -9948,8 +10228,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '58',
 		'bsNo': '8028',
-		'serialNo': 481,
-		'main': false
+		'main': false,
+		'serialNo': 481
 	},
 	{
 		'longitude': 131.41916666666665,
@@ -10041,8 +10321,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '32',
 		'bsNo': '7751',
-		'serialNo': 489,
-		'main': false
+		'main': false,
+		'serialNo': 489
 	},
 	{
 		'longitude': 135.4425,
@@ -10230,8 +10510,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '73',
 		'bsNo': '8252',
-		'serialNo': 505,
-		'main': false
+		'main': false,
+		'serialNo': 505
 	},
 	{
 		'longitude': 30.2075,
@@ -10335,8 +10615,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '41',
 		'bsNo': '7834',
-		'serialNo': 514,
-		'main': false
+		'main': false,
+		'serialNo': 514
 	},
 	{
 		'longitude': 245.28916666666666,
@@ -11741,8 +12021,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '67',
 		'bsNo': '8143',
-		'serialNo': 633,
-		'main': false
+		'main': false,
+		'serialNo': 633
 	},
 	{
 		'longitude': 283.4583333333333,
@@ -11764,8 +12044,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '52',
 		'bsNo': '7942',
-		'serialNo': 635,
-		'main': false
+		'main': false,
+		'serialNo': 635
 	},
 	{
 		'longitude': 247.01,
@@ -11906,8 +12186,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '81',
 		'bsNo': '8335',
-		'serialNo': 647,
-		'main': false
+		'main': false,
+		'serialNo': 647
 	},
 	{
 		'longitude': 198.17208333333335,
@@ -12375,8 +12655,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '33',
 		'bsNo': '7740',
-		'serialNo': 687,
-		'main': false
+		'main': false,
+		'serialNo': 687
 	},
 	{
 		'longitude': 346.96458333333334,
@@ -13799,8 +14079,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '66',
 		'bsNo': '8146',
-		'serialNo': 808,
-		'main': false
+		'main': false,
+		'serialNo': 808
 	},
 	{
 		'longitude': 108.06291666666667,
@@ -14021,8 +14301,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '39',
 		'bsNo': '7806',
-		'serialNo': 827,
-		'main': false
+		'main': false,
+		'serialNo': 827
 	},
 	{
 		'longitude': 311.06916666666666,
@@ -14678,8 +14958,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '13',
 		'bsNo': '7469',
-		'serialNo': 883,
-		'main': false
+		'main': false,
+		'serialNo': 883
 	},
 	{
 		'longitude': 317.0370833333333,
@@ -15076,8 +15356,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '54',
 		'bsNo': '7963',
-		'serialNo': 917,
-		'main': false
+		'main': false,
+		'serialNo': 917
 	},
 	{
 		'longitude': 261.89,
@@ -16155,8 +16435,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '8',
 		'bsNo': '7426',
-		'serialNo': 1009,
-		'main': false
+		'main': false,
+		'serialNo': 1009
 	},
 	{
 		'longitude': 199.83083333333335,
@@ -16202,8 +16482,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '59',
 		'bsNo': '8047',
-		'serialNo': 1013,
-		'main': false
+		'main': false,
+		'serialNo': 1013
 	},
 	{
 		'longitude': 20.108333333333334,
@@ -16343,8 +16623,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '34',
 		'bsNo': '7763',
-		'serialNo': 1025,
-		'main': false
+		'main': false,
+		'serialNo': 1025
 	},
 	{
 		'longitude': 199.62208333333334,
@@ -16575,8 +16855,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '55',
 		'bsNo': '7977',
-		'serialNo': 1045,
-		'main': false
+		'main': false,
+		'serialNo': 1045
 	},
 	{
 		'longitude': 79.52916666666667,
@@ -16989,8 +17269,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '15',
 		'bsNo': '7517',
-		'serialNo': 1081,
-		'main': false
+		'main': false,
+		'serialNo': 1081
 	},
 	{
 		'longitude': 340.0125,
@@ -17266,8 +17546,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '28',
 		'bsNo': '7708',
-		'serialNo': 1105,
-		'main': false
+		'main': false,
+		'serialNo': 1105
 	},
 	{
 		'longitude': 116.11958333333334,
@@ -17889,8 +18169,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '74',
 		'bsNo': '8266',
-		'serialNo': 1160,
-		'main': false
+		'main': false,
+		'serialNo': 1160
 	},
 	{
 		'longitude': 339.66541666666666,
@@ -18316,8 +18596,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '75',
 		'bsNo': '8284',
-		'serialNo': 1197,
-		'main': false
+		'main': false,
+		'serialNo': 1197
 	},
 	{
 		'longitude': 345.20708333333334,
@@ -18949,8 +19229,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '61',
 		'bsNo': '8085',
-		'serialNo': 1252,
-		'main': false
+		'main': false,
+		'serialNo': 1252
 	},
 	{
 		'longitude': 106.15041666666667,
@@ -19098,8 +19378,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '71',
 		'bsNo': '8228',
-		'serialNo': 1265,
-		'main': false
+		'main': false,
+		'serialNo': 1265
 	},
 	{
 		'longitude': 222.06416666666667,
@@ -20870,8 +21150,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '49',
 		'bsNo': '7921',
-		'serialNo': 1421,
-		'main': false
+		'main': false,
+		'serialNo': 1421
 	},
 	{
 		'longitude': 65.2375,
@@ -21030,8 +21310,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '69',
 		'bsNo': '8209',
-		'serialNo': 1435,
-		'main': false
+		'main': false,
+		'serialNo': 1435
 	},
 	{
 		'longitude': 314.2995833333333,
@@ -21064,8 +21344,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '16',
 		'bsNo': '7503',
-		'serialNo': 1438,
-		'main': false
+		'main': false,
+		'serialNo': 1438
 	},
 	{
 		'longitude': 62.17333333333333,
@@ -21097,8 +21377,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '61',
 		'bsNo': '8086',
-		'serialNo': 1441,
-		'main': false
+		'main': false,
+		'serialNo': 1441
 	},
 	{
 		'longitude': 51.80166666666667,
@@ -21175,8 +21455,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '16',
 		'bsNo': '7504',
-		'serialNo': 1448,
-		'main': false
+		'main': false,
+		'serialNo': 1448
 	},
 	{
 		'longitude': 352.6095833333333,
@@ -21361,8 +21641,8 @@ let allStars =
 		'constell': 'Cyg',
 		'desigNo': '',
 		'bsNo': '7564',
-		'serialNo': 1464,
-		'main': false
+		'main': false,
+		'serialNo': 1464
 	},
 	{
 		'longitude': 240.05875,
@@ -21615,7 +21895,6 @@ let mainStars =
 	210,
 	211,
 	212,
-	213,
 	214,
 	215,
 	216,
@@ -21765,7 +22044,6 @@ let mainStars =
 	363,
 	364,
 	365,
-	367,
 	368,
 	369,
 	370,
@@ -21775,14 +22053,12 @@ let mainStars =
 	374,
 	375,
 	376,
-	377,
 	378,
 	380,
 	381,
 	382,
 	383,
 	384,
-	385,
 	387,
 	388,
 	389,
@@ -21799,8 +22075,6 @@ let mainStars =
 	401,
 	402,
 	403,
-	404,
-	405,
 	406,
 	407,
 	409,
