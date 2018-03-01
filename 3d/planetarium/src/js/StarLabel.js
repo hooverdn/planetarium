@@ -35,7 +35,7 @@ let baseOpacity = 0.9;
 let baseFontSize = 24;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
-function createLabelPlane( colorIndex, label, fontSize, opacity, split ) {
+function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData ) {
 
 	if ( ! label ) return null;
 
@@ -45,7 +45,7 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split ) {
 	opacity = opacity || baseOpacity;
 	//color.multiplyScalar( opacity );
 
-	let textureData = getTextureData( labels, fontSize, opacity, colorIndex );
+	let textureData = getTextureData( labels, fontSize, fontData, opacity, colorIndex );
 	let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
@@ -69,105 +69,106 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split ) {
 
 let textureCache = {};
 
-function getTextureData( labels, fontSize, opacity, colorIndex ) {
+// function getTextureData( labels, font, opacity, colorIndex ) {
 
-	let font = fontSize + 'px sans-serif';
-	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
+// 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
-	let textureData = textureCache[ key ];
+// 	let textureData = textureCache[ key ];
 
-	if ( ! textureData ) {
+// 	if ( ! textureData ) {
 
-		// yes, we need a new canvas each time we create the
-		// textureData for a set of labels
+// 		// yes, we need a new canvas each time we create the
+// 		// textureData for a set of labels
 
-		let canvas = StarLabel.createCanvas();
-	    let context = canvas.getContext( '2d' );
+// 		let canvas = StarLabel.createCanvas();
+// 	    let context = canvas.getContext( '2d' );
 
-		context.font = font;
+// 		context.font = font;
 
-		let ascends = stringAscends( labels );
-		let descends = stringDescends( labels );
+// 		let ascends = stringAscends( labels );
+// 		let descends = stringDescends( labels );
 
-		let coascent = ascends ? 0 : fontSize / 8;
-		let codescent = descends ? 0 : fontSize / 8;
-		let descent = descends ? fontSize / 8 : 0;
-		let lineHeight = fontSize /* * 8 / 6 */ - coascent - codescent;
+// 		let coascent = ascends ? 0 : fontSize / 8;
+// 		let codescent = descends ? 0 : fontSize / 8;
+// 		let descent = descends ? fontSize / 8 : 0;
+// 		let lineHeight = fontSize /* * 8 / 6 */ - coascent - codescent;
 
-		let height = labels.length * lineHeight;
-		let width = 0;
-		let metrics;
-		let idx;
-		for ( idx = 0; idx < labels.length; idx ++ ) {
+// 		let height = labels.length * lineHeight;
+// 		let width = 0;
+// 		let metrics;
+// 		let idx;
+// 		for ( idx = 0; idx < labels.length; idx ++ ) {
 
-			metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
-			width = Math.max( width, metrics.width );
+// 			metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
+// 			width = Math.max( width, metrics.width );
 
-		}
+// 		}
 
-		canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
-		canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
-		let htOffset = ( canvas.height - height ) / 2;
+// 		canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
+// 		canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
+// 		let htOffset = ( canvas.height - height ) / 2;
 
-		// font has to be repeated for some reason
-		context.font = font;
-		context.textAlign = 'center';
-		context.fillStyle = 'rgb(' +
-            Math.round( 255 * opacity ) + ',' +
-            Math.round( 255 * opacity ) + ',' +
-            Math.round( 255 * opacity ) + ')';
+// 		// font has to be repeated for some reason
+// 		context.font = font;
+// 		context.textAlign = 'center';
+// 		context.fillStyle = 'rgb(' +
+//             Math.round( 255 * opacity ) + ',' +
+//             Math.round( 255 * opacity ) + ',' +
+//             Math.round( 255 * opacity ) + ')';
 
-		for ( idx = 0; idx < labels.length; idx ++ ) {
+// 		for ( idx = 0; idx < labels.length; idx ++ ) {
 
-			context.fillText(
-				labels[ idx ],
-				canvas.width / 2,
-				htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
-			);
+// 			context.fillText(
+// 				labels[ idx ],
+// 				canvas.width / 2,
+// 				htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
+// 			);
 
-		}
+// 		}
 
-		textureData = {
+// 		textureData = {
 
-			texture: new CanvasTexture( canvas ),
-			width: width,
-			height: height,
-			materials: []
+// 			texture: new CanvasTexture( canvas ),
+// 			width: width,
+// 			height: height,
+// 			materials: []
 
-		};
+// 		};
 
-		textureCache[ key ] = textureData;
+// 		textureCache[ key ] = textureData;
 
-	}
+// 	}
 
-	let material = textureData.materials[ colorIndex ];
+// 	let material = textureData.materials[ colorIndex ];
 
-	if ( ! material ) {
+// 	if ( ! material ) {
 
-		let texture = textureData.texture;
-		let color = new Color( colors[ colorIndex ] );
+// 		let texture = textureData.texture;
+// 		let color = new Color( colors[ colorIndex ] );
 
-		let material = new MeshBasicMaterial(
+// 		let material = new MeshBasicMaterial(
 
-			{ alphaMap: texture,
-			  transparent: true,
-			  color: color,
-			  side: FrontSide }
+// 			{ alphaMap: texture,
+// 			  transparent: true,
+// 			  color: color,
+// 			  side: FrontSide }
 
-		);
+// 		);
 
-		textureData.materials[ colorIndex ] = material;
+// 		textureData.materials[ colorIndex ] = material;
 
-	}
+// 	}
 
-	return textureData;
+// 	return textureData;
 
-}
+// }
 
 
-function getTextureData( labels, fontSize, opacity, colorIndex ) {
+function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
-	let font = fontSize + 'px sans-serif';
+	fontStyle = fontStyle || '';
+	if ( fontStyle ) fontStyle += ' ';
+	let font = fontStyle + fontSize + 'px sans-serif';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
 	let textureData = textureCache[ key ];
@@ -262,9 +263,10 @@ function getTextureData( labels, fontSize, opacity, colorIndex ) {
 
 class StarLabel {
 
-	constructor( colorIndex, label, fontSize, opacity, split ) {
+	constructor( colorIndex, label, fontSize, opacity, split, fontInfo ) {
 
-		this.labelMesh = createLabelPlane( colorIndex, label, fontSize, opacity, split );
+		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
+										   opacity, split, fontInfo );
 		this.label = label;
 		this.isCircle = label.length <= 2;
 		this.scaleFactor = 1.0;
@@ -518,3 +520,4 @@ class StarLabel {
 }
 
 export default StarLabel;
+export { createLabelPlane };

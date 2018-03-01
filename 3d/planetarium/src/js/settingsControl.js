@@ -124,6 +124,11 @@ function setLocationValues() {
 	var altitude = ssettings.get( 'location', 'altitude' );
 	if ( latitude == 500 || longitude == 500 ) {
 
+		var altRange = document.getElementById( 'altitude-range' );
+		if ( altRange ) altRange.value = altitude;
+		let altNumber = document.getElementById( 'altitude-number' );
+		if ( altNumber ) altNumber.value = altitude;
+
 		// geolocate
 		if ( navigator && navigator.geolocation ) {
 
@@ -156,7 +161,8 @@ function setLocationValues() {
 		document.getElementById( 'longitude-number' ).value = longitude;
 		var altRange = document.getElementById( 'altitude-range' );
 		if ( altRange ) altRange.value = altitude;
-		document.getElementById( 'altitude-number' ).value = altitude;
+		let altNumber = document.getElementById( 'altitude-number' );
+		if ( altNumber ) altNumber.value = altitude;
 
 	}
 
@@ -346,22 +352,27 @@ function setPlanetLocations( unixtime, fromPosition, homePlanet ) {
 
 			let element = document.getElementById( planetName + '-location' );
 			let element2 = document.getElementById( planetName + '-hp' );
-			let planet = planets[ planetName ];
-			if ( planet !== homePlanet ) {
+			if ( element ) {
 
-				element.style.display = 'block';
-				element.innerHTML
-					= planet.getDataString( unixtime, fromPosition );
-				element2.style.display = 'block';
+				// element and element2 don't exist on mobile page
+				let planet = planets[ planetName ];
+				if ( planet !== homePlanet ) {
 
-			} else {
+					element.style.display = 'block';
+					element.innerHTML
+						= planet.getDataString( unixtime, fromPosition );
+					element2.style.display = 'block';
 
-				element.style.display = 'none';
-				element2.style.display = 'none';
+				} else {
 
-				let elementGeo = document.getElementById( 'geolocate' );
-				elementGeo.style.display =
-					planetName === 'earth' ? 'block' : 'none';
+					element.style.display = 'none';
+					element2.style.display = 'none';
+
+					let elementGeo = document.getElementById( 'geolocate' );
+					elementGeo.style.display =
+						planetName === 'earth' ? 'block' : 'none';
+
+				}
 
 			}
 
@@ -584,11 +595,13 @@ export {
 	ssettings,
 	time,
 	setPlanetLocations,
+	setLocationValues,
 	initValues,
 	setTimeValues,
 	setBoolean,
 	setNumber,
 	initOrientation,
+	successCallback,
 	//initControls,
 
 };

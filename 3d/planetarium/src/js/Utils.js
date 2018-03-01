@@ -24,11 +24,11 @@
 import {
 
 	Box2,
+	Euler,
+	Quaternion,
 	Spherical,
 	Vector2,
 	Vector3,
-	Euler,
-	Quaternion,
 
 } from 'three.js';
 

@@ -271,19 +271,36 @@ class LabeledStar extends DecoratedStar {
 	computeLabelVectors( shortName ) {
 
 		let label;
+		let vtr;
+		let orthogVtr;
 		if ( shortName ) {
 
 			label = this.shortNameLabel;
 			// Should never happen, but if we don't have such a label, just return.
 			if ( ! label ) return;
+			vtr = this.shortNameVtr;
+			orthogVtr = this.shortNameOrthogVtr;
+			delete this.shortNameVtr;
+			delete this.shortNameOrthogVtr;
 
 		} else {
 
 			label = this.letterLabel;
+			vtr = this.letterVtr;
+			orthogVtr = this.letterOrthogVtr;
+			delete this.letterVtr;
+			delete this.letterOrthogVtr;
 
 		}
 
 		label.normal.copy( this.normal );
+		if ( vtr ) {
+
+			label.vtr.copy( vtr );
+			label.orthogVtr.copy( orthogVtr );
+			return;
+
+		}
 
 		let preVtr = new Vector3();
 		let preOrthogVtr = new Vector3();
@@ -312,11 +329,6 @@ class LabeledStar extends DecoratedStar {
 			}
 		);
 
-		if ( this.constell === 'Tau' && this.letter === 'theta^1' ) {
-
-			console.log( 'theta^1 Tauri' );
-
-		}
 		// check for error
 		let result = numeric.uncmin( f, [ 0 ] );
 
@@ -391,7 +403,6 @@ class LabeledStar extends DecoratedStar {
 		}
 
 	}
-
 
 
 	static initStars( zoom, colorLevel, baseBrightness, baseRadius, group ) {
@@ -537,9 +548,9 @@ class LabeledStar extends DecoratedStar {
 				star.setLabelPosition( camera.zoom, v3tmp, up, main );
 				star.setLabelVisibility( main, frustum );
 
-			//} else {
+			} else {
 
-			//	star.setStarLabelVisible( main, false );
+				star.setStarLabelVisible( main, false );
 
 			}
 

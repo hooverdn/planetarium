@@ -29,10 +29,12 @@ import {
 	ssettings,
 	time,
 	initValues,
+	setLocationValues,
 	setPlanetLocations,
 	setTimeValues,
 	setBoolean,
 	setNumber,
+	successCallback,
 	initOrientation
 
 } from './settingsControl.js';
@@ -102,6 +104,9 @@ function isInElem( elem, pageX, pageY ) {
         domRect.y <= pageY && pageY <= domRect.y + domRect.height;
 
 }
+
+let controls = null;
+let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
 function init() {
@@ -228,7 +233,7 @@ function init() {
 	if ( isMobile ) constellationDisplay.nextDisplayMode();
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
-	//constellationDisplay.addConstellationLabels( camera.zoom );
+	constellationDisplay.addConstellationLabels( camera.zoom );
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -333,7 +338,7 @@ function init() {
 		radians( ssettings.get( 'view', 'rotation' ) ) );
 	camera.updateProjectionMatrix();
 
-	let controls = new Controls( camera, renderer );
+	controls = new Controls( camera, renderer );
 
 	var options1 = { passive: false };
 	//var options = { capture: true, passive: false };
@@ -689,6 +694,7 @@ function init() {
 		}
 
 	}
+	refreshObj.refresh = refresh;
 
 	function refreshSeries() {
 
@@ -930,6 +936,7 @@ function init() {
 		raycaster.setFromCamera( mouse, camera );
 
 		let msg = document.getElementById( 'msg' );
+		if ( msg === null ) return; // nothing to do
 
 		msg.innerHTML = '';
 
@@ -1027,6 +1034,7 @@ function init() {
 	function onDocumentMouseOut() {
 
 		let msg = document.getElementById( 'msg' );
+		if ( msg === null ) return;
 		msg.style.display = 'none';
 
 	}
@@ -1290,3 +1298,13 @@ if ( webgl ) {
 	};
 
 }
+
+export {
+	init,
+	ssettings,
+	setLocationValues,
+	controls,
+	successCallback,
+	initOrientation,
+	refreshObj,
+};

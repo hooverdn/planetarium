@@ -54,6 +54,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
     <script type="text/javascript" src="js/three.js/three.min.js"></script>
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
+	<script src="js/numericjs/numeric.js"></script>
     <script type="text/javascript" src="js/screenfull.min.js"></script>
 
 	<script src="js/planetarium.umd.js"></script>
@@ -467,179 +468,178 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
         window.onload = function () {
 
-            setLocationValues();
+            DOGULEAN.setLocationValues();
 
             settingsElem = document.getElementById( 'settings' );
 
             document.getElementById( 'continue' ).addEventListener(
+				click,
+				function ( ev ) {
 
-              click,
-              function ( ev ) {
+					ev.stopPropagation();
+					ev.preventDefault();
 
-                  ev.stopPropagation();
-                  ev.preventDefault();
+					if ( isIOS ) {
 
-                  if ( isIOS ) {
+						window.scrollTo(0,1);
 
-                      window.scrollTo(0,1);
-
-                  } else {
+					} else {
                       
-                      screenfull.request();
+						screenfull.request();
 
-                  }
+					}
 
-                  var body = document.getElementById( 'body' );
-                  body.style.overflow = 'hidden';
+					var body = document.getElementById( 'body' );
+					body.style.overflow = 'hidden';
                   
-                  var body_div = document.getElementById( 'body_div' )
-                  body_div.style.display = 'none';
-                  disablePPointerEvents = false;
-                  if ( cameraControl ) cameraControl.enable();
-                  if ( zoomControl ) zoomControl.enable();
+					var body_div = document.getElementById( 'body_div' )
+					body_div.style.display = 'none';
+					disablePPointerEvents = false;
+					if ( DOGULEAN.controls ) DOGULEAN.controls.enable();
+					//if ( zoomControl ) zoomControl.enable();
 
-                  settingsElem.addEventListener( click, function ( ev ) {
+					settingsElem.addEventListener( click, function ( ev ) {
 
-                      if ( cameraControl ) cameraControl.disable();
-                      if ( zoomControl ) zoomControl.disable();
-                      ev.preventDefault();
-                      ev.stopPropagation();
+						if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
+						//if ( zoomControl ) zoomControl.disable();
+						ev.preventDefault();
+						ev.stopPropagation();
 
-                      if ( !isIOS ) {
+						if ( !isIOS ) {
 
-                          screenfull.exit();
+							screenfull.exit();
 
-                      }
+						}
 
-                      settingsElem.style.display = 'none';
-                      body_div.style.display = 'block';
-                      disablePPointerEvents = true;
-                      body.style.overflow = 'scroll';
+						settingsElem.style.display = 'none';
+						body_div.style.display = 'block';
+						disablePPointerEvents = true;
+						body.style.overflow = 'scroll';
 
-                  }, { once: true, passive: false } );
+					}, { once: true, passive: false } );
 
-                  settingsElem.style.display = 'block';
-                  refresh();
+					settingsElem.style.display = 'block';
+					DOGULEAN.refreshObj.refresh();
 
-              },
-              false
-          );
+				},
+				false
+			);
           
 
-          var hasDOC = false;
-          var hasGeoLoc = false;
-          function tryUseCompassAndDoc() {
+			var hasDOC = false;
+			var hasGeoLoc = false;
+			function tryUseCompassAndDoc() {
 
-              if ( hasGeoLoc && hasDOC ) {
+				if ( hasGeoLoc && hasDOC ) {
 
-                  document.getElementById( 'view_div' ).style.display = 'block';
+					document.getElementById( 'view_div' ).style.display = 'block';
 
-              }
+				}
               
-          }
+			}
 
-          if ( 'ondeviceorientationabsolute' in window ) {
+			if ( 'ondeviceorientationabsolute' in window ) {
 
-              window.addEventListener('deviceorientationabsolute', function ( e ) {
+				window.addEventListener('deviceorientationabsolute', function ( e ) {
               
-                  document.getElementById( "useCompass_div" ).style.display = "block";
+					document.getElementById( "useCompass_div" ).style.display = "block";
 
-              }, { once: true } );
+				}, { once: true } );
 
-          }
+			}
 
-          if ( 'ondeviceorientation' in window ||
-               ( isIOS && window.DeviceOrientationEvent ) ) {
+			if ( 'ondeviceorientation' in window ||
+				 ( isIOS && window.DeviceOrientationEvent ) ) {
 
-              function handler ( ev ) {
+				function handler ( ev ) {
 
-                  if ( isIOS && ev.webkitCompassHeading ) {
+					if ( isIOS && ev.webkitCompassHeading ) {
 
-                      document.getElementById( "useCompass_div" ).style.display = "block";
+						document.getElementById( "useCompass_div" ).style.display = "block";
 
-                  }
+					}
 
-                  if ( ev.alpha !== null ) {
+					if ( ev.alpha !== null ) {
                   
-                      document.getElementById( "view_div" ).style.display = "block";
-                      document.getElementById( "no_view" ).style.display = "none";
-                      hasDOC = true;
-                      tryUseCompassAndDoc();
-                      window.removeEventListener( 'deviceorientation', handler, false );
+						document.getElementById( "view_div" ).style.display = "block";
+						document.getElementById( "no_view" ).style.display = "none";
+						hasDOC = true;
+						tryUseCompassAndDoc();
+						window.removeEventListener( 'deviceorientation', handler, false );
 
-                  }
+					}
 
-              }
-              window.addEventListener( 'deviceorientation', handler, false );
-                                     
-          }
+				}
+				window.addEventListener( 'deviceorientation', handler, false );
+
+			}
       
-          var useCompass = ssettings.get( 'mobile', 'useCompass' );
-          var useCompassElem = document.getElementById( 'useCompass' );
-          var pointNorthElem = document.getElementById( 'pointNorth' );
+			var useCompass = DOGULEAN.ssettings.get( 'mobile', 'useCompass' );
+			var useCompassElem = document.getElementById( 'useCompass' );
+			var pointNorthElem = document.getElementById( 'pointNorth' );
 
-          useCompassElem.checked = useCompass;
-          pointNorthElem.checked = !useCompass;
+			useCompassElem.checked = useCompass;
+			pointNorthElem.checked = !useCompass;
 
-          useCompassElem.addEventListener( click, function ( ev ) {
+			useCompassElem.addEventListener( click, function ( ev ) {
 
-              ev.stopPropagation();
-              needAlphaAdjustment = true;
+				ev.stopPropagation();
+				needAlphaAdjustment = true;
 
-          } );
+			} );
 
-          pointNorthElem.addEventListener( click, function ( ev ) {
+			pointNorthElem.addEventListener( click, function ( ev ) {
 
-              ev.stopPropagation();
-              setTrueNorth();
+				ev.stopPropagation();
+				setTrueNorth();
 
-          } );
+			} );
 
-          if ( navigator.geolocation ) {
+			if ( navigator.geolocation ) {
 
-              var geolocateElem = document.getElementById( 'geolocate' );
-              geolocateElem.addEventListener( 'click', function ( ev ) {
+				var geolocateElem = document.getElementById( 'geolocate' );
+				geolocateElem.addEventListener( 'click', function ( ev ) {
 
-                  ev.stopPropagation();
-                  navigator.geolocation.getCurrentPosition(
+					ev.stopPropagation();
+					navigator.geolocation.getCurrentPosition(
 
-                      function ( position ) {
-                          successCallback( position );
-                          hasGeoLoc = true;
-                          tryUseCompassAndDoc();
-                      },
-                      function (error) {
-                          document.getElementById('geolocate_div').innerHTML =
-                              'Geolocation failed: ' + error.message;
-                      }
-                  );
+						function ( position ) {
+							DOGULEAN.successCallback( position );
+							hasGeoLoc = true;
+							tryUseCompassAndDoc();
+						},
+						function (error) {
+							document.getElementById('geolocate_div').innerHTML =
+								'Geolocation failed: ' + error.message;
+						}
+					);
 
-              } );
-          }
+				} );
+			}
 
-          disablePPointerEvents = true;
-          document.getElementById( 'body_div' ).style.display = 'block';
+			disablePPointerEvents = true;
+			document.getElementById( 'body_div' ).style.display = 'block';
 
-          document.getElementById( 'body_div' ).focus();
-          init();
-          if ( cameraControl ) cameraControl.disable();
-          if ( zoomControl ) zoomControl.disable();
+			document.getElementById( 'body_div' ).focus();
+			DOGULEAN.init();
+			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
+          //if ( zoomControl ) zoomControl.disable();
 
-      };
+		};
 
-      function useDoc( ev ) {
+		function useDoc( ev ) {
 
-          ev.stopPropagation();
-          noDOC = false;
+			ev.stopPropagation();
+			noDOC = false;
 
-      }
+		}
 
-      function useDrag( ev ) {
+		function useDrag( ev ) {
 
-          ev.stopPropagation();
-          noDOC = true;
+			ev.stopPropagation();
+			noDOC = true;
 
-      }
+		}
 
     </script>
 

@@ -1,11 +1,12 @@
 let THREE = require( 'three' );
-let Star = require( '../js/planetlib.umd.js' ).Star;
+
+let planetLib = require( '../js/planetlib.umd.js' );
+let Star = planetLib.Star;
+let unit = planetLib.unit;
+let distance = planetLib.distance;
+let shellRadius = distance + unit;
 
 let starsByConstellation = require( './starsByConstellation.js' );
-
-let unit = 10000;  // stands for 1 AU
-let distance = 500.0*unit;
-let shellRadius = distance + unit;
 
 
 function randomInt( n ) {
@@ -142,7 +143,7 @@ let constellations = {
            labelPos: [ { latitude: 31, longitude: -58 } ],
            explan: 'Swan',
 		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'eta' ],
-           neighbors: [ 'Cep', 'Dra', 'Lac', 'Lyr', 'Peg', 'Vul', ] },
+           neighbors: [ 'Cep', 'Dra', 'Lac', 'Lyr', 'Peg', 'Sge', 'Vul', ] },
     Del: { abbr: 'Del', nom: 'Delphinus', gen: 'Delphini',
            labelPos: [ { latitude: 15, longitude: 316.5 } ],
            explan: 'Dolphin',
@@ -166,12 +167,12 @@ let constellations = {
            labelPos: [ { latitude: -17, longitude: 63 },
                        { latitude: -45, longitude: 45 } ],
            neighbors: [ 'Cae', 'Cet', 'For', 'Hor', 'Hyi',
-						'Lep', 'Ori', 'Phe', 'Tau', 'Tuc', ],
+						'Lep', 'Ori', 'Phe', 'Ret', 'Tau', 'Tuc', ],
            explan: 'Mythical River' },
     For: { abbr: 'For', nom: 'Fornax', gen: 'Fornacis',
            labelPos: [ { latitude: -35, longitude: 52 } ],
            explan: 'Furnace',
-           neighbors: [ 'Cet', 'Eri', 'Phe', 'Scl' ]},
+           neighbors: [ 'Cet', 'Eri', 'Hor', 'Phe', 'Scl' ]},
     Gem: { abbr: 'Gem', nom: 'Gemini', gen: 'Geminorum',
            labelPos: [ { latitude: 29, longitude: 103 } ],
            neighbors: [ 'Aur', 'Cnc', 'CMi', 'Lyn', 'Mon', 'Ori', 'Tau', ] },
@@ -185,7 +186,7 @@ let constellations = {
     Hor: { abbr: 'Hor', nom: 'Horologium', gen: 'Horologii',
            labelPos: [ { latitude: -50, longitude: 53 } ],
            explan: 'Clock',
-           neighbors: [ 'Cae', 'Dor', 'Eri', 'Hyi', 'Ret' ] },
+           neighbors: [ 'Cae', 'Dor', 'Eri', 'For', 'Hyi', 'Ret' ] },
     Hya: { abbr: 'Hya', nom: 'Hydra', gen: 'Hydrae',
            labelPos: [ { latitude: -3, longitude: 135 },
                        { latitude: -25, longitude: 163 } ],
@@ -296,11 +297,11 @@ let constellations = {
     Ret: { abbr: 'Ret', nom: 'Reticulum', gen: 'Reticuli',
            labelPos: [ { latitude: -68, longitude: 62 } ],
            explan: 'Crosshairs',
-		   neighbors: [ 'Dor', 'Hor', 'Hyi', ], },
+		   neighbors: [ 'Dor', 'Eri', 'Hor', 'Hyi', ], },
     Sge: { abbr: 'Sge', nom: 'Sagitta', gen: 'Sagittae',
            labelPos: [ { latitude: 15, longitude: 299 } ],
            explan: 'Arrow',
-		   neighbors: [ 'Aql', 'Del', 'Her', 'Vul' ], },
+		   neighbors: [ 'Aql', 'Cyg', 'Del', 'Her', 'Vul' ], },
     Sgr: { abbr: 'Sgr', nom: 'Sagittarius', gen: 'Sagittarii',
            labelPos: [ { latitude: -22, longitude: -66 } ],
            explan: 'Archer',
@@ -670,3 +671,4 @@ function isMain( star ) {
 	return star.main;
 
 }
+

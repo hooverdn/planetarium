@@ -221,6 +221,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 		document.addEventListener(
 
+			'click',
 			function ( e ) {
 
 				var touches = e.changedTouches || e.touches;

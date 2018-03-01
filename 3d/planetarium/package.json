@@ -10,7 +10,9 @@
   "scripts": {
     "main": "rollup -c",
     "watch": "rollup -c --watch",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "planetlib": "rollup -c rollup.config.lib.js",
+    "planetlib2": "rollup -c rollup.config.lib2.js"
   },
   "repository": {
     "type": "git",
@@ -38,6 +40,9 @@
     "rollup-watch": "^4.3.1"
   },
   "dependencies": {
-    "marked": "^0.3.6"
+    "canvas": "^1.6.9",
+    "marked": "^0.3.6",
+    "numericjs": "^1.2.6",
+    "quadprog": "^1.5.1"
   }
 }

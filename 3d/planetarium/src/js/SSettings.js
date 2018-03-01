@@ -249,4 +249,4 @@ var defaultSettings = {
 
 const ssettings = new SSettings( defaultSettings, 'settings' );
 
-export { SSettings, ssettings };
+export { SSettings, ssettings, defaultSettings };
