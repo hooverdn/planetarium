@@ -502,6 +502,29 @@ class Geometry {
 
 	}
 
+	/**
+	 *  Given a vector, set two other vectors to be orthogonal to it
+	 *  and each other and normalized.
+	 */
+	static getOrthonormal( normal, v1, v2 ) {
+
+		if ( normal.x === 0 ) {
+
+			v1.set( 1, 0, 0 );
+
+		} else {
+
+			v1.set( normal.y, - normal.x, 0 );
+			v1.normalize();
+
+		}
+
+		v2.copy( v1 );
+		v2.cross( normal );
+		v2.normalize();
+
+	}
+
 }
 
 export default Geometry;

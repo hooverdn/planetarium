@@ -171,92 +171,31 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	computeDistanceGradient( star1, vtr ) {
 
-		vtr = vtr || new THREE.Vector3( 0, 0, 0 );
+	getLabelReach( label ) {
 
-		let pos0 = this.getPosition();
-		let pos1 = star1.getPosition();
-
-		vtr.copy( pos0 );
-		vtr.sub( pos1 );
-		vtr.multiplyScalar( Math.pow( pos0.distanceToSquared( pos1 ), - 2 ) );
-
-		return vtr;
-
-	}
-
-	// computeLabelVectors() {
-
-	// 	// first using only "main" stars, then using all
-	// 	if ( this.main ) {
-
-	// 		this.computeLabelVector( true );
-
-	// 	}
-
-	// 	this.computeLabelVector();
-
-	// }
-
-	sumConstellationGradients( constell, shortName, labelVtr ) {
-
-		let starList = constell.stars;
-		this.sumStarlistGradients( starList, shortName, labelVtr );
-
-	}
-
-	sumStarlistGradients( starList, shortName, labelVtr ) {
-
-		let len = starList.length;
-		for ( let idx = 0; idx < len; idx ++ ) {
-
-			let star1 = allStars[ starList[ idx ] ];
-			if ( ! shortName || star1.main ) {
-
-				if ( this !== star1 ) {
-
-					this.computeDistanceGradient( star1, v3tmp );
-					labelVtr.add( v3tmp );
-
-				}
-
-			}
-
-		}
-
-	}
-
-	getLabelReach( main ) {
-
-		if ( main && ! this.main ) return 0;
-
-		let label = main ? this.shortNameLabel : this.letterLabel;
-
-		// maybe set a label's scale factor to base factor on creation
 		return this.radius + 2 * label.labelMesh.radius;
 
 	}
 
-	sumGradients( main, labelVtr, nearbyStars ) {
+
+	findNearbyStars( label, candidates, nearbyStars ) {
 
 		nearbyStars = nearbyStars || [];
-		let len = allStars.length;
+		let labelReach = this.getLabelReach( label );
+		let len = candidates.length;
 		for ( let idx = 0; idx < len; idx ++ ) {
 
-			let star1 = allStars[ idx ];
+			let star1 = candidates[ idx ];
 			if ( this !== star1 ) {
 
 				let dist = this.mesh.position.distanceToSquared( star1.mesh.position );
 				let maxDist =
-					1.0 * Math.pow( this.getLabelReach( main ) +
-									star1.getLabelReach( main ), 2 );
+					Math.pow( labelReach + star1.getLabelReach( label ), 2 );
 
-				if ( ( ! main || star1.main ) && maxDist > dist ) {
+				if ( maxDist > dist ) {
 
 					nearbyStars.push( star1 );
-					this.computeDistanceGradient( star1, v3tmp );
-					labelVtr.add( v3tmp );
 
 				}
 
@@ -267,6 +206,7 @@ class LabeledStar extends DecoratedStar {
 		return nearbyStars;
 
 	}
+
 
 	computeLabelVectors( shortName ) {
 
@@ -302,16 +242,22 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let preVtr = new Vector3();
-		let preOrthogVtr = new Vector3();
+		// start by getting an orthonormal basis for the tangent plane
+		// at this star's position.
+		let xVtr = new Vector3();
+		let yVtr = new Vector3();
+		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+
 		let nearbyStars = [];
 
-		this.computeInitialLabelVector( shortName, preVtr, preOrthogVtr, nearbyStars );
+		this.findNearbyStars( label, shortName ? mainStars : allStars, nearbyStars );
 
 		if ( nearbyStars.length === 0 ) {
 
-			label.vtr.copy( preVtr );
-			label.orthogVtr.copy( preOrthogVtr );
+			// no nearby stars, so any label vectors will do;
+			// just use our original orthonormal basis
+			label.vtr.copy( xVtr );
+			label.orthogVtr.copy( yVtr );
 			return;
 
 		}
@@ -320,31 +266,40 @@ class LabeledStar extends DecoratedStar {
 		// the label during zoom - and it just seems to work better.
 		let radius = this.radius + label.labelMesh.radius / 4;
 
+		// function to minimize to find a good direction from star to label
 		let f = Geometry.sumInvDistanceFn(
-			this.getPosition(), preVtr, preOrthogVtr, radius, nearbyStars,
+			this.getPosition(), xVtr, yVtr, radius, nearbyStars,
 			function ( star ) {
 
-				return star.mesh.position;
+				return star.getPosition();
 
 			}
 		);
 
-		// check for error
-		let result = numeric.uncmin( f, [ 0 ] );
-
+		// look for a good place to start the optimization
+		let val = f( [ 0 ] );
+		let start = 0;
+		let cand = 0;
 		for ( let idx = 1; idx < 16; idx ++ ) {
 
-			let result1 = numeric.uncmin( f, [ ( idx / 8 ) * Math.PI ] );
-			if ( result1.f < result.f ) result = result1;
+			cand += Math.PI / 2;
+			let val2 = f( [ cand ] );
+			if ( val2 < val ) {
+
+				start = cand;
+
+			}
 
 		}
 
+		let result = numeric.uncmin( f, [ start ] );
+
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
-		label.vtr.copy( preVtr );
+		label.vtr.copy( xVtr );
 		label.vtr.multiplyScalar( Math.cos( theta ) );
 		let tmp = new Vector3();
-		tmp.copy( preOrthogVtr );
+		tmp.copy( yVtr );
 		tmp.multiplyScalar( Math.sin( theta ) );
 		label.vtr.add( tmp );
 
@@ -354,42 +309,42 @@ class LabeledStar extends DecoratedStar {
 	}
 
 
-	computeInitialLabelVector( shortName, labelVtr, orthogVtr, nearbyStars ) {
+	// computeInitialLabelVector( shortName, labelVtr, orthogVtr, nearbyStars ) {
 
-		// let constell = constellations[ this.constell ];
-		// let neighbors = constell.neighbors;
+	// 	// let constell = constellations[ this.constell ];
+	// 	// let neighbors = constell.neighbors;
 
-		labelVtr.set( 0, 0, 0 );
+	// 	labelVtr.set( 0, 0, 0 );
 
-		this.sumGradients( shortName, labelVtr, nearbyStars );
+	// 	this.sumGradients( shortName, labelVtr, nearbyStars );
 
-		// there were no stars close enough, improvise a vector that
-		// is not collinear with normal
-		if ( nearbyStars.length === 0 ) {
+	// 	// there were no stars close enough, improvise a vector that
+	// 	// is not collinear with normal
+	// 	if ( nearbyStars.length === 0 ) {
 
-			if ( this.normal.x === 0 ) {
+	// 		if ( this.normal.x === 0 ) {
 
-				labelVtr.x = 1.0;
+	// 			labelVtr.x = 1.0;
 
-			} else {
+	// 		} else {
 
-				labelVtr.x = this.normal.y;
-				labelVtr.y = - this.normal.x;
+	// 			labelVtr.x = this.normal.y;
+	// 			labelVtr.y = - this.normal.x;
 
-			}
+	// 		}
 
-		}
+	// 	}
 
-		// project labelVtr onto tangent plane
-		labelVtr.projectOnPlane( this.normal );
-		labelVtr.normalize();
+	// 	// project labelVtr onto tangent plane
+	// 	labelVtr.projectOnPlane( this.normal );
+	// 	labelVtr.normalize();
 
-		orthogVtr.copy( labelVtr );
-		orthogVtr.cross( this.normal );
+	// 	orthogVtr.copy( labelVtr );
+	// 	orthogVtr.cross( this.normal );
 
-		return nearbyStars;
+	// 	return nearbyStars;
 
-	}
+	// }
 
 	setStarLabelVisible( main, visible ) {
 
@@ -484,9 +439,9 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static getCameraFrustum( camera ) {
+	static getCameraFrustum( camera, frustum ) {
 
-		let frustum = new Frustum();
+		frustum = frustum || new Frustum();
 		frustum.setFromMatrix(
 			new THREE.Matrix4().multiplyMatrices(
 				camera.projectionMatrix,
@@ -495,6 +450,29 @@ class LabeledStar extends DecoratedStar {
 		);
 
 		return frustum;
+
+	}
+
+	static findOnscreenStars( frustum, candidates, onscreenStars ) {
+
+		onscreenStars = onscreenStars || [];
+
+		// It might make sense to have this one loop for short
+		// candidate lists, like mainStars and to loop through
+		// constellations whose box intersects the frustum when the
+		// candidate list is longer, as for allStars.
+
+		let len = candidates.length;
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			let star = candidates[ idx ];
+			if ( frustum.containsPoint( star.getPosition() ) ) {
+
+				onscreenStars.push( star );
+
+			}
+
+		}
 
 	}
 
@@ -507,13 +485,23 @@ class LabeledStar extends DecoratedStar {
 
 		if ( main ) {
 
-			// do planets
+			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+				LabeledStar.shadows[ idx ].updatePositionEtc();
+
+			}
+
+			let onscreen = [];
+			LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
+			LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
+
+			// do planets first
 			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
 				let shadow = LabeledStar.shadows[ idx ];
 				if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
-					shadow.setLabelPosition( camera.zoom, v3tmp, up, main );
+					shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
 					shadow.setLabelVisibility( main );
 
 				} else {
@@ -557,6 +545,7 @@ class LabeledStar extends DecoratedStar {
 		}
 
 	}
+
 
 	// Assuming: zoom has not changed, camera world pos may have
 	// changed, up may have changed.

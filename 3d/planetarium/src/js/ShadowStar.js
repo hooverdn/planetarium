@@ -1,12 +1,12 @@
 
 import {
-	Frustum,
 	Vector3,
 } from 'three.js';
 
 import { colors, constellations } from './constellations.js';
 import { unit, distance } from './Star.js';
 import { planets } from './DecoratedPlanet.js';
+import Geometry from './Geometry.js';
 import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
@@ -15,7 +15,6 @@ let baseStarScaleFactor = distance / 1000;
 
 let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
-let frustum = new Frustum();
 
 /**
  *  A shadow star is a pretend star located at the point in the sphere
@@ -27,6 +26,14 @@ let frustum = new Frustum();
  *
  *  The shadow star itself has no mesh and never appears or is added
  *  to a group.
+ *
+ *  Its nominal position is a point in the sphere of fixed stars on
+ *  the ray from the camera through its planet, so it needs to be
+ *  refreshed every time before we compute the label position in case
+ *  the camera or planet has changed position.
+ *
+ *  <p>Perhaps we can refine things so we only have to recompute label
+ *  positions when there has been a significant change.
  */
 class ShadowStar {
 
@@ -53,7 +60,7 @@ class ShadowStar {
 
 	}
 
-	getPosition() {
+	updatePositionEtc() {
 
 		// project a position at distance distance from camera
 		this.planet.mesh.getWorldPosition( v3tmp );
@@ -65,6 +72,10 @@ class ShadowStar {
 		this.radius = this.planet.radius * ratio;
 		this.normal.copy( this.position );
 		this.normal.normalize();
+
+	}
+
+	getPosition() {
 
 		return this.position;
 
@@ -85,46 +96,54 @@ class ShadowStar {
 
 	}
 
-	computeLabelVectors( shortName ) {
+	computeLabelVectors( shortName, onscreen ) {
 
 		if ( ! shortName ) return;
 
 		let label = this.shortNameLabel;
 
-		this.camera.updateMatrixWorld();
-		frustum.setFromMatrix(
-			new THREE.Matrix4().multiplyMatrices(
-				this.camera.projectionMatrix,
-				this.camera.matrixWorldInverse
-			)
+		let radius = this.radius + label.labelMesh.radius;
+
+		let xVtr = new Vector3();
+		let yVtr = new Vector3();
+		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+
+		let f = Geometry.sumInvDistanceFn(
+			this.getPosition(), xVtr, yVtr, radius, onscreen,
+			function ( thing ) {
+
+				return thing.getPosition();
+
+			}
 		);
 
-		let labelVtr = label.vtr.set( 0, 0, 0 );
+		let val = f( [ 0 ] );
+		let start = 0;
+		let cand = 0;
+		for ( let idx = 1; idx < 16; idx ++ ) {
 
-		// only for on-screen planets?
-		this.sumShadowGradients( shortName, labelVtr );
+			cand += Math.PI / 2;
+			let val2 = f( [ cand ] );
+			if ( val2 < val ) {
 
-		for ( let constName in constellations ) {
-
-			if ( constellations.hasOwnProperty( constName ) ) {
-
-				let constell = constellations[ constName ];
-
-				if ( frustum.intersectsBox( constellations[ constName ].box ) ) {
-
-					this.sumConstellationGradients( constell, shortName, labelVtr );
-
-				}
+				start = cand;
 
 			}
 
 		}
 
-		// project labelVtr onto tangent plane
-		labelVtr.projectOnPlane( this.normal );
-		labelVtr.normalize();
+		let result = numeric.uncmin( f, [ start ] );
 
-		label.orthogVtr.copy( labelVtr );
+		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
+
+		label.vtr.copy( xVtr );
+		label.vtr.multiplyScalar( Math.cos( theta ) );
+		let tmp = new Vector3();
+		tmp.copy( yVtr );
+		tmp.multiplyScalar( Math.sin( theta ) );
+		label.vtr.add( tmp );
+
+		label.orthogVtr.copy( label.vtr );
 		label.orthogVtr.cross( this.normal );
 
 		label.normal.copy( this.normal );
@@ -132,37 +151,12 @@ class ShadowStar {
 	}
 
 
-	sumShadowGradients( shortName, labelVtr ) {
-
-		if ( ! shortName ) return;
-
-		let shadows = LabeledStar.shadows;
-		let len = shadows.length;
-		for ( let idx = 0; idx < len; idx ++ ) {
-
-			let star1 = shadows[ idx ];
-			if ( ! shortName || star1.main ) {
-
-				if ( this !== star1 ) {
-
-					this.computeDistanceGradient( star1, v3tmp );
-					labelVtr.add( v3tmp );
-
-				}
-
-			}
-
-		}
-
-	}
-
-
-	setLabelPosition( zoom, lookAtPos, up, shortName ) {
+	setLabelPosition( zoom, onscreen, lookAtPos, up, shortName ) {
 
 		if ( ! shortName ) return;
 		if ( this.planet === DecoratedPlanet.homePlanet ) return;
 
-		this.computeLabelVectors( shortName );
+		this.computeLabelVectors( shortName, onscreen );
 		let unitVtr = new Vector3();
 		let labelObj = shortName ? this.shortNameLabel : this.letterLabel;
 		unitVtr.copy( labelObj.vtr );
@@ -204,16 +198,8 @@ class ShadowStar {
 
 }
 
-ShadowStar.prototype.computeDistanceGradient =
-	LabeledStar.prototype.computeDistanceGradient;
-
-ShadowStar.prototype.sumStarlistGradients =
-	LabeledStar.prototype.sumStarlistGradients;
-
-ShadowStar.prototype.sumConstellationGradients =
-	LabeledStar.prototype.sumConstellationGradients;
-
-ShadowStar.prototype.orientLabel =
-	LabeledStar.prototype.orientLabel;
+ShadowStar.prototype.orientLabel = LabeledStar.prototype.orientLabel;
+ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
+ShadowStar.prototype.findNearbyStars = LabeledStar.prototype.findNearbyStars;
 
 export default ShadowStar;
