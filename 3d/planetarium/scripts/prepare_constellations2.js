@@ -21,12 +21,16 @@ StarLabel.createCanvas = function () {
 let allStars2 = allStars.slice( 0 );
 let mainStars2 = mainStars.slice( 0 );
 
+let zoom = defaultSettings.view.zoom;
+let colorlevel = defaultSettings.stars.colorlevel;
+let baseBrightness = defaultSettings.stars.starbrightness;
+let baseRadius = 1000 * defaultSettings.stars.starradius;
 let group = new THREE.Group();
 LabeledStar.initStars(
-	defaultSettings.view.zoom,
-	defaultSettings.stars.colorlevel,
-	defaultSettings.stars.starbrightness,
-	defaultSettings.stars.starradius,
+	zoom,
+	colorlevel,
+	baseBrightness,
+	baseRadius,
 	group
 );
 
@@ -37,22 +41,82 @@ for ( let idx = 0; idx < len; idx ++ ) {
 	let star = allStars[ idx ];
 
 	let letterLabel = star.letterLabel;
-	starData.letterVtr = new THREE.Vector3();
-	starData.letterVtr.copy( letterLabel.vtr );	
-	starData.letterOrthogVtr = new THREE.Vector3();
-	starData.letterOrthogVtr.copy( letterLabel.orthogVtr );	
+	createLabelData( starData, 'letterLabel', letterLabel );
 
 	let shortNameLabel = star.shortNameLabel;
 	if ( shortNameLabel ) {
 
-		starData.shortNameVtr = new THREE.Vector3();
-		starData.shortNameVtr.copy( shortNameLabel.vtr );	
-		starData.shortNameOrthogVtr = new THREE.Vector3();
-		starData.shortNameOrthogVtr.copy( shortNameLabel.orthogVtr );	
+		createLabelData( starData, 'shortNameLabel', shortNameLabel );
 
 	}
 
 }
+
+function createLabelData( starData, labelName, label ) {
+
+	if ( label.vtr ) {
+
+		starData[ labelName ] = {};
+		starData[ labelName ].vtr = new THREE.Vector3().copy( label.vtr );
+		starData[ labelName ].orthogVtr = new THREE.Vector3().copy( label.orthogVtr );
+
+	}
+	return starData;
+
+}
+
+let up = new THREE.Vector3( 0, 1, 0 );
+let tmp = new THREE.Vector3();
+let found = true;
+LabeledStar.shadows = [];
+
+// find min zoom at which each label will become visible
+for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
+
+	zoom = tenZoom / 10;
+	LabeledStar.updateStars( zoom, colorlevel, baseBrightness, baseRadius, group );
+	
+	found = false;
+	for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+		let star = allStars[ idx ];
+		let starData = allStars2[ idx ];
+		if ( star.main ) {
+
+			star.setLabelPosition( zoom, tmp, up, true );
+
+			if ( typeof starData.shortNameLabel.minZoom === 'undefined' ) {
+
+				found = true;
+				if ( star.setLabelVisibility( true, zoom ) ) {
+
+					starData.shortNameLabel.minZoom = zoom;
+
+				}
+
+			}
+
+		}
+		if ( star.letterLabel.vtr ) {
+
+			star.setLabelPosition( zoom, tmp, up, false );
+
+			if ( star.letterLabel.vtr && typeof starData.letterLabel.minZoom === 'undefined' ) {
+				found = true;
+				if ( star.setLabelVisibility( false, zoom ) ) {
+
+					starData.letterLabel.minZoom = zoom;
+
+				}
+
+			}
+
+		}
+
+	}
+
+}
+
 
 let fs = require( 'fs' );
 

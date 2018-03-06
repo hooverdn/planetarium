@@ -2,6 +2,10 @@
 
 import { ssettings } from './settingsControl.js';
 
+// so it will also work in node
+var window;
+window = window || {};
+
 // to make this into a class Compass or Orientation?
 
 let noDOC = false;

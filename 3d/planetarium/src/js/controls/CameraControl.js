@@ -184,7 +184,8 @@ CameraControl.prototype.getAngleChange = function ( currX, currY ) {
 	Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer, vtmp, v2tmp );
 	let factor = this.camera.rotation.x > 0 ? 1 : - 1;
 
-	let height = this.renderer.domElement.height;
+	let height = this.renderer.domElement.height * this.camera.zoom;
+
 	let deltaAngle = {
 		elevation: ( currY - this.startY ) * this.camera.fov / height,
 		rotation: - ( currX - this.startX ) * this.camera.fov / height,

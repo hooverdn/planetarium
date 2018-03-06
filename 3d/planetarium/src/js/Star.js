@@ -66,7 +66,7 @@ class Star {
 			const superscript = letter.slice( idx + 1 );
 			letter = letter.slice( 0, idx );
 			// XXX: can letter be non-greek here?
-			letter = greekAlpha[ letter ];
+			letter = greekAlpha[ letter ] || letter;
 			if ( ! letter ) return undefined;
 			for ( let jdx = 0; jdx < superscript.length; jdx ++ ) {
 
@@ -76,7 +76,7 @@ class Star {
 
 		} else {
 
-			letter = greekAlpha[ letter ];
+			letter = greekAlpha[ letter ] || letter;
 
 		}
 
@@ -123,6 +123,12 @@ class Star {
 
 		let number = ( '000' + this.bsNo );
 		return number.substring( number.length - 4 );
+
+	}
+
+	getLabel() {
+
+		return this.getGreekLetter() || this.desigNo;
 
 	}
 

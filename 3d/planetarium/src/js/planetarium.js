@@ -45,6 +45,7 @@ import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
 	planets,
+	planetMeshes,
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
@@ -71,29 +72,16 @@ let constellationDisplay;
 const pos = new THREE.Vector3();
 const sph = new THREE.Spherical();
 
-const sun = planets.sun;
-const mercury = planets.mercury;
-const venus = planets.venus;
-const earth = planets.earth;
-const moon = planets.moon;
-const mars = planets.mars;
-const jupiter = planets.jupiter;
-const saturn = planets.saturn;
-const uranus = planets.uranus;
-const neptune = planets.neptune;
-
-const planetMeshes = [
-	sun.mesh,
-	mercury.mesh,
-	venus.mesh,
-	earth.mesh,
-	mars.mesh,
-	jupiter.mesh,
-	saturn.mesh,
-	uranus.mesh,
-	neptune.mesh,
-	moon.mesh
-];
+let sun;
+let mercury;
+let venus;
+let earth;
+let moon;
+let mars;
+let jupiter;
+let saturn;
+let uranus;
+let neptune;
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -159,7 +147,7 @@ function init() {
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
-	var fov = 60;
+	var fov = 45;
 
 	var scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x000000 );
@@ -392,6 +380,18 @@ function init() {
 		// what is this 1000 in terms of distance?
 		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
 		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
+
+		DecoratedPlanet.init();
+		sun = planets.sun;
+		mercury = planets.mercury;
+		venus = planets.venus;
+		earth = planets.earth;
+		moon = planets.moon;
+		mars = planets.mars;
+		jupiter = planets.jupiter;
+		saturn = planets.saturn;
+		uranus = planets.uranus;
+		neptune = planets.neptune;
 
 		LabeledStar.initStars( zoom, colorLevel, baseBrightness, baseRadius, group );
 		ShadowStar.init( camera );
@@ -1011,13 +1011,13 @@ function init() {
 				msg.style.left = ( event.clientX + 8 ) + 'px';
 
 			}
-			if ( window.innerHeight - ( event.clientY + 16 ) < msgHeight ) {
+			if ( event.clientY < msgHeight + 16 ) {
 
-				msg.style.top = ( window.innerHeight - msgHeight ) + 'px';
+				msg.style.top = ( event.clientY + 16 ) + 'px';
 
 			} else {
 
-				msg.style.top = ( event.clientY + 16 ) + 'px';
+				msg.style.top = ( event.clientY - 16 - msgHeight ) + 'px';
 
 			}
 			msg.style.opacity = 0.8;

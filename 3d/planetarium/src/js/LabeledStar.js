@@ -15,6 +15,8 @@ let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
 
+let letteredStars = [];
+
 class LabeledStar extends DecoratedStar {
 
 	constructor( starData, zoom, colorLevel, baseBrightness, baseRadius ) {
@@ -31,21 +33,13 @@ class LabeledStar extends DecoratedStar {
 
 		if ( letter ) {
 
-			this.letterLabel = new StarLabel( colorCode, letter );
+			this.letterLabel = new StarLabel( colorCode, letter, starData.letterLabel );
 
 		}
 		if ( this.isMain() ) {
 
-			let shortName = this.getShortName();
-			if ( shortName ) {
-
-				this.shortNameLabel = new StarLabel( colorCode, shortName );
-
-			} else {
-
-				this.shortNameLabel = this.letterLabel;
-
-			}
+			let shortName = this.getShortName() || letter;
+			this.shortNameLabel = new StarLabel( colorCode, shortName, starData.shortNameLabel );
 
 		}
 
@@ -110,20 +104,24 @@ class LabeledStar extends DecoratedStar {
 	 *    <li>It does not intersect any label of a star in the
 	 *        class that has a lower serial number.</li>
 	 */
-	setLabelVisibility( main, frustum ) {
+	setLabelVisibility( main, zoom ) {
 
-		if ( main && ! this.shortNameLabel ) return;
+		if ( main && ! this.shortNameLabel ) return false;
 
 		let visible = true;
-		let starList = main ? mainStars : allStars;
+		let starList = main ? mainStars : letteredStars;
 		let starLabel = main ? this.shortNameLabel : this.letterLabel;
 
-		if ( main && this.constell === 'Tau' && this.desigNo === '27' ) {
+		if ( starLabel.minZoom !== undefined ) {
 
-			console.log( 'Tau 27 ' );
+			visible = starLabel.minZoom <= zoom;
+
+			let labelGroup = main ? LabeledStar.shortNameGroup : LabeledStar.letterGroup;
+			starLabel.setVisible( visible, labelGroup );
+
+			return visible;
 
 		}
-
 		if ( main ) {
 
 			// check planets first
@@ -138,22 +136,18 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < starList.length && visible; idx ++ ) {
 
 			let star = starList[ idx ];
-			if ( frustum.containsPoint( star.mesh.position ) ) {
+			//if ( frustum.containsPoint( star.mesh.position ) ) {
 
-				if ( ! main && this.constell === 'Tau' && this.desigNo === '27' &&
-					 star.constell === 'Tau' && star.letter === 'eta' ) {
+			visible = visible && ! this.intersectsStarOrLabel( star, starLabel, main );
 
-					console.log( 'Tau 27: ' + star.constell + ', ' + ( star.letter || star.desigNo ) );
-
-				}
-				visible = visible && ! this.intersectsStarOrLabel( star, starLabel, main );
-
-			}
+			//}
 
 		}
 
 		let labelGroup = main ? LabeledStar.shortNameGroup : LabeledStar.letterGroup;
 		starLabel.setVisible( visible, labelGroup );
+
+		return visible;
 
 	}
 
@@ -211,33 +205,15 @@ class LabeledStar extends DecoratedStar {
 	computeLabelVectors( shortName ) {
 
 		let label;
-		let vtr;
-		let orthogVtr;
-		if ( shortName ) {
+		label = shortName ? this.shortNameLabel : this.letterLabel;
+		// Should never happen, but if we don't have such a label, just return.
+		if ( ! label ) return;
 
-			label = this.shortNameLabel;
-			// Should never happen, but if we don't have such a label, just return.
-			if ( ! label ) return;
-			vtr = this.shortNameVtr;
-			orthogVtr = this.shortNameOrthogVtr;
-			delete this.shortNameVtr;
-			delete this.shortNameOrthogVtr;
+		label.normal = this.normal.clone();
+		if ( label.vtr ) {
 
-		} else {
-
-			label = this.letterLabel;
-			vtr = this.letterVtr;
-			orthogVtr = this.letterOrthogVtr;
-			delete this.letterVtr;
-			delete this.letterOrthogVtr;
-
-		}
-
-		label.normal.copy( this.normal );
-		if ( vtr ) {
-
-			label.vtr.copy( vtr );
-			label.orthogVtr.copy( orthogVtr );
+			console.log( 'label.vtr = ' + JSON.stringify( label.vtr ) );
+			// we already have the necessary vectors
 			return;
 
 		}
@@ -250,14 +226,14 @@ class LabeledStar extends DecoratedStar {
 
 		let nearbyStars = [];
 
-		this.findNearbyStars( label, shortName ? mainStars : allStars, nearbyStars );
+		this.findNearbyStars( label, shortName ? mainStars : letteredStars, nearbyStars );
 
 		if ( nearbyStars.length === 0 ) {
 
 			// no nearby stars, so any label vectors will do;
 			// just use our original orthonormal basis
-			label.vtr.copy( xVtr );
-			label.orthogVtr.copy( yVtr );
+			label.vtr = xVtr;
+			label.orthogVtr = yVtr;
 			return;
 
 		}
@@ -296,14 +272,14 @@ class LabeledStar extends DecoratedStar {
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
-		label.vtr.copy( xVtr );
+		label.vtr = xVtr;
 		label.vtr.multiplyScalar( Math.cos( theta ) );
 		let tmp = new Vector3();
 		tmp.copy( yVtr );
 		tmp.multiplyScalar( Math.sin( theta ) );
 		label.vtr.add( tmp );
 
-		label.orthogVtr.copy( label.vtr );
+		label.orthogVtr = label.vtr.clone();
 		label.orthogVtr.cross( this.normal );
 
 	}
@@ -388,11 +364,13 @@ class LabeledStar extends DecoratedStar {
 			star.index = idx;
 			allStars[ idx ] = star;
 
-			if ( allStars[ idx ].radius >= .01 ) {
+			if ( star.radius >= .01 ) {
 
-				allStars[ idx ].addToGroup( group );
+				star.addToGroup( group );
 
 			}
+
+			if ( star.getLabel() ) letteredStars.push( star );
 
 		}
 
@@ -402,9 +380,9 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		for ( let idx = 0; idx < allStars.length; idx ++ ) {
+		for ( let idx = 0; idx < letteredStars.length; idx ++ ) {
 
-			let star = allStars[ idx ];
+			let star = letteredStars[ idx ];
 
 			// main first because it comes first when cycling through labels
 			if ( star.main ) star.computeLabelVectors( true );
@@ -478,7 +456,7 @@ class LabeledStar extends DecoratedStar {
 
 	static setLabelPositionAndVisibility( camera, up, main ) {
 
-		let starList = main ? mainStars : allStars;
+		let starList = main ? mainStars : letteredStars;
 
 		let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
@@ -534,7 +512,7 @@ class LabeledStar extends DecoratedStar {
 			if ( ! main || star.main && frustum.containsPoint( star.mesh.position ) ) {
 
 				star.setLabelPosition( camera.zoom, v3tmp, up, main );
-				star.setLabelVisibility( main, frustum );
+				star.setLabelVisibility( main, camera.zoom );
 
 			} else {
 
@@ -572,7 +550,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		starList = main ? mainStars : allStars;
+		starList = main ? mainStars : letteredStars;
 
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
@@ -590,3 +568,4 @@ class LabeledStar extends DecoratedStar {
 }
 
 export default LabeledStar;
+export { letteredStars };

@@ -33,6 +33,9 @@ import {
 
 } from './DecoratedPlanet.js';
 
+// so it will work in node
+var window;
+window = window || {};
 let isMobile = window.isMobile;
 let screenfull = window.screenfull;
 
@@ -76,7 +79,8 @@ window.updateNumber = updateNumber;
 
 function setNumber( section, item, value ) {
 
-	if ( value === undefined ) value = ssettings.get( section, item );
+	value = Utils.roundTo2( value || ssettings.get( section, item ) );
+
 
 	var range = document.getElementById( item + '-range' );
 	if ( range ) range.value = value;
@@ -95,7 +99,7 @@ window.updateValue = updateValue;
 
 function setValue( section, item, value ) {
 
-	value = value || ssettings.get( section, item );
+	value = Utils.roundTo2( value || ssettings.get( section, item ) );
 	var elem = document.getElementById( item );
 	if ( elem ) elem.value = value;
 
@@ -110,7 +114,7 @@ window.updateBoolean = updateBoolean;
 
 function setBoolean( section, item, value ) {
 
-	if ( value === undefined ) value = ssettings.get( section, item );
+	value = value || ssettings.get( section, item );
 	var elem = document.getElementById( item );
 	if ( elem ) elem.value = value ? 'true' : 'false';
 

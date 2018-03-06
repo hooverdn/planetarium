@@ -213,6 +213,7 @@ class ConstellationDisplay {
 					labelObj = new StarLabel(
 						constell.color,
 						constell.nom,
+						undefined,
 						28,
 						baseOpacity - 0.2,
 						split,
@@ -226,6 +227,8 @@ class ConstellationDisplay {
 					);
 
 					labelObj.getPosition().setFromSpherical( spherical );
+					constell.labelPos[ idx ] = labelObj.getPosition().clone();
+
 
 					this.commonGroup.add( labelObj.labelMesh );
 
@@ -245,7 +248,8 @@ class ConstellationDisplay {
 		let stars = constellation.stars;
 		for ( let idx = 0; idx < stars.length; idx ++ ) {
 
-			if ( frustum.containsPoint( allStars[ stars[ idx ] ].getPosition() ) ) {
+			let star = allStars[ stars[ idx ] ];
+			if ( star.letter && frustum.containsPoint( star.getPosition() ) ) {
 
 				return true;
 
@@ -268,20 +272,24 @@ class ConstellationDisplay {
 				if ( frustum.intersectsBox( constellation.box ) &&
 					 this.constellationHasOnscreenStar( constellation, frustum ) ) {
 
+					for ( var idx = 0; idx < constellation.labelPos.length; idx ++ ) {
 
+						let pos = constellation.labelPos[ idx ];
+						//let pos = constellation.labelObjs[ 0 ].getPosition();
+						let f = ConstellationDisplay.constellationDistanceFunction(
+							constell, frustum, this.camera.zoom
+						);
+						let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
+						let soln = result.solution;
+						pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
+						pos.multiplyScalar( distance / pos.length() );
+						constellation.labelObjs[ idx ].getPosition().copy( pos );
 
-					let pos = constellation.labelObjs[ 0 ].getPosition();
-					let f = ConstellationDisplay.constellationDistanceFunction(
-						constell, frustum, this.camera.zoom
-					);
-					let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
-					let soln = result.solution;
-					pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
-					pos.multiplyScalar( distance / pos.length() );
+						if ( constellation.labelObjs[ idx ].parent !== this.commonGroup ) {
 
-					if ( constellation.labelObjs[ 0 ].parent !== this.commonGroup ) {
+							constellation.labelObjs[ idx ].setVisible( true, this.commonGroup );
 
-						constellation.labelObjs[ 0 ].setVisible( true, this.commonGroup );
+						}
 
 					}
 
@@ -325,19 +333,21 @@ class ConstellationDisplay {
 
 							let star = allStars[ starList[ idx ] ];
 							let pos2 = star.getPosition();
-							if ( frustum.containsPoint( pos2 ) ) {
+							if ( star.letter && frustum.containsPoint( pos2 ) ) {
 
 								let distSq = zoom * pos.distanceToSquared( pos2 );
+								let increm;
 								if ( isConstell ) {
 
 									val += 1.0e16 / distSq;
-									val += pos.distanceToSquared( pos2 ) * 1.0e-17;
+									val += pos.distanceToSquared( pos2 ) * 1.0e-16;
 
 								} else {
 
 									val += 1.0e18 / distSq;
 
 								}
+								if ( isNaN( val ) ) val = Infinity;
 
 							}
 
@@ -352,7 +362,7 @@ class ConstellationDisplay {
 
 							}
 
-							val += penalty * 1.0e-6;
+							val += penalty * 1.0e-8;
 
 						}
 

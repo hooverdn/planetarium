@@ -136,17 +136,17 @@ class ShadowStar {
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
-		label.vtr.copy( xVtr );
+		label.vtr = xVtr.clone();
 		label.vtr.multiplyScalar( Math.cos( theta ) );
 		let tmp = new Vector3();
 		tmp.copy( yVtr );
 		tmp.multiplyScalar( Math.sin( theta ) );
 		label.vtr.add( tmp );
 
-		label.orthogVtr.copy( label.vtr );
+		label.orthogVtr = label.vtr.clone();
 		label.orthogVtr.cross( this.normal );
 
-		label.normal.copy( this.normal );
+		label.normal = this.normal.clone();
 
 	}
 

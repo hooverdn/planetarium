@@ -189,7 +189,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		let coascent = ascends ? 0 : fontSize / 8;
 		let codescent = descends ? 0 : fontSize / 8;
 		let descent = descends ? fontSize / 8 : 0;
-		let lineHeight = fontSize * 8 / 6 - coascent - codescent;
+		let lineHeight = fontSize - coascent - codescent;
 
 		let height = labels.length * lineHeight;
 		let width = 0;
@@ -204,7 +204,11 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 		canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
 		canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
-		let htOffset = ( canvas.height - height ) / 2;
+		// removing the "/2" below is empirical - seems to make the
+		// space above or below a label more balanced; I suppose the
+		// "right" thing would be shift a label a bit toward the star
+		// when it is above or below.
+		let htOffset = ( canvas.height - height ); // / 2;
 
 		// font has to be repeated for some reason
 		context.font = font;
@@ -263,7 +267,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 class StarLabel {
 
-	constructor( colorIndex, label, fontSize, opacity, split, fontInfo ) {
+	constructor( colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
 
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
@@ -271,10 +275,16 @@ class StarLabel {
 		this.isCircle = label.length <= 2;
 		this.scaleFactor = 1.0;
 
-		this.normal = new Vector3();
-		this.vtr = new Vector3();
-		this.orthogVtr = new Vector3();
+		if ( labelData ) {
 
+			let vtr = labelData.vtr;
+			this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
+			let orthogVtr = labelData.orthogVtr;
+			this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+
+			this.minZoom = labelData.minZoom;
+
+		}
 		this.setScaleFactor( StarLabel.baseStarScaleFactor );
 
 	}

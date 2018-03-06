@@ -626,22 +626,39 @@ var textures = {
 	'Neptune': { path: 'images/neptunemapthumb.jpg', rotationDegrees: 0 },
 };
 
-const planets = {
-	mercury: new DecoratedPlanet( planetInfo.mercury ),
-	venus: new DecoratedPlanet( planetInfo.venus ),
-	earth: new DecoratedPlanet( planetInfo.earth ),
-	mars: new DecoratedPlanet( planetInfo.mars ),
-	jupiter: new DecoratedPlanet( planetInfo.jupiter ),
-	saturn: new DecoratedPlanet( planetInfo.saturn ),
-	uranus: new DecoratedPlanet( planetInfo.uranus ),
-	neptune: new DecoratedPlanet( planetInfo.neptune ),
-	sun: new DecoratedPlanet( planetInfo.sun ),
-	moon: new DecoratedPlanet( planetInfo.moon ),
+const planets = {};
+const planetMeshes = [];
+
+DecoratedPlanet.init = function () {
+
+	planets.mercury = new DecoratedPlanet( planetInfo.mercury );
+	planets.venus = new DecoratedPlanet( planetInfo.venus );
+	planets.earth = new DecoratedPlanet( planetInfo.earth );
+	planets.mars = new DecoratedPlanet( planetInfo.mars );
+	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter );
+	planets.saturn = new DecoratedPlanet( planetInfo.saturn );
+	planets.uranus = new DecoratedPlanet( planetInfo.uranus );
+	planets.neptune = new DecoratedPlanet( planetInfo.neptune );
+	planets.sun = new DecoratedPlanet( planetInfo.sun );
+	planets.moon = new DecoratedPlanet( planetInfo.moon );
+
+	planetMeshes.push( planets.sun.mesh );
+	planetMeshes.push( planets.mercury.mesh );
+	planetMeshes.push( planets.venus.mesh );
+	planetMeshes.push( planets.earth.mesh );
+	planetMeshes.push( planets.mars.mesh );
+	planetMeshes.push( planets.jupiter.mesh );
+	planetMeshes.push( planets.saturn.mesh );
+	planetMeshes.push( planets.uranus.mesh );
+	planetMeshes.push( planets.neptune.mesh );
+	planetMeshes.push( planets.moon.mesh );
+
 };
 
 
 export default DecoratedPlanet;
 export {
 	j2000obliquity,
-	planets
+	planets,
+	planetMeshes,
 };
