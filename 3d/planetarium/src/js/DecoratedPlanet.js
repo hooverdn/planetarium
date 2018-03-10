@@ -203,7 +203,7 @@ class DecoratedPlanet {
 
 		}
 
-		this.updatePositionAndRotation();
+		//this.updatePositionAndRotation();
 
 	}
 

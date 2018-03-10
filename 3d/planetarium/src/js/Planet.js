@@ -22,8 +22,11 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { Vector3 } from 'three.js';
+import {
+	Vector3,
+} from 'three.js';
 import Utils from './Utils.js';
+import Geometry from './Geometry.js';
 import { moonElements } from './MoonRealOrbit.js';
 
 const sind = Utils.sind;
@@ -400,8 +403,10 @@ const planetInfo = {
 		color: 0x251e25,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
-		rotationRate: 360 / 655.71984,
-		rotationAtJ2000: 0,
+		// added empirical correction term because I can't get actual
+		// synchronous rotation to work
+		rotationRate: 360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
+		rotationAtJ2000: 210,
 	},
 
 };
