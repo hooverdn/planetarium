@@ -10,7 +10,7 @@ import {
 
 } from 'three.js';
 
-import { ssettings } from './settingsControl.js';
+import { ssettings } from './SSettings.js';
 import Star, { unit, distance } from './Star.js';
 //import { constellations } from './constellations.js';
 import Utils from './Utils.js';

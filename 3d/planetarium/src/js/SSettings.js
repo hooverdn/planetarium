@@ -230,7 +230,7 @@ var defaultSettings = {
 	},
 	planets: {
 		planetmag: 40,
-		planetcolor: 'green',
+		planetcolor: 'natural',
 		sunmoonmag: 5,
 		sunbrightness: 10,
 	},

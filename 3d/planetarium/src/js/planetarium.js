@@ -24,21 +24,11 @@
 
 import * as THREE from 'three.js';
 import { webgl, getWebGLErrorMessage } from 'Detector';
-import {
-
+import SettingsControl, {
 	ssettings,
 	time,
-	initValues,
-	setLocationValues,
-	setPlanetLocations,
-	setTimeValues,
-	setBoolean,
-	setNumber,
-	successCallback,
-	initOrientation
-
-} from './settingsControl.js';
-
+} from './SettingsControl.js';
+import { initOrientation } from './Compass.js';
 import Bands from './Bands.js';
 
 import Utils from './Utils.js';
@@ -63,8 +53,6 @@ const radians = Utils.radians;
 
 let disablePPointerEvents = window.disablePPointerEvents;
 let disableMouseEvents = window.disableMouseEvents;
-let isMobile = window.isMobile;
-let isApple = window.isApple;
 
 let settingsElem = null;
 let constellationDisplay;
@@ -97,7 +85,7 @@ let controls = null;
 let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
-function init() {
+function init( window, isMobile, isApple ) {
 
 	// Another rough test for "should we request full-screen?"
 	// var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
@@ -142,12 +130,12 @@ function init() {
 	// }
 
 	//var useDeviceOrientation = false;
-	initValues();
-	initOrientation( isMobile, isApple );
+	SettingsControl.initValues();
+	initOrientation( window, isMobile, isApple );
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
-	var fov = 45;
+	var fov = isMobile ? 45 : 60;
 
 	var scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x000000 );
@@ -159,7 +147,7 @@ function init() {
 	let cameraInnerGroup = new THREE.Group();
 	cameraGroup.add( cameraInnerGroup );
 	var camera = new THREE.PerspectiveCamera( fov, window.innerWidth / window.innerHeight,
-											  0.00001, distance + 10 * unit );
+											  0.00001, 1.3 * distance );
 	// We get snapback problems dragging the view if we don't put the
 	// camera up a bit (!?)
 	camera.position.set( 0, 5 * camera.near, 0 );
@@ -217,8 +205,6 @@ function init() {
 	constellationDisplay =
         new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
 
-	// star with short name labels on mobile
-	if ( isMobile ) constellationDisplay.nextDisplayMode();
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
 	constellationDisplay.addConstellationLabels( camera.zoom );
@@ -338,6 +324,10 @@ function init() {
 	webglDiv.style.height = '100%';
 
 	webglDiv.appendChild( renderer.domElement );
+
+	// star with short name labels on mobile
+	// this has to be done *after* render.domElement has been added to the page
+	if ( isMobile ) constellationDisplay.nextDisplayMode();
 
 
 	if ( ! disableMouseEvents ) {
@@ -546,49 +536,10 @@ function init() {
 
 	}
 
-	function refreshPlanetLabels() {
 
-		// constellationDisplay.setUpDirection();
+	function refreshStarLabels( starLabels, planetLabels ) {
 
-		// constellationDisplay.tryAddPlanetLabel( mercury );
-		// constellationDisplay.tryAddPlanetLabel( venus );
-		// constellationDisplay.tryAddPlanetLabel( mars );
-		// constellationDisplay.tryAddPlanetLabel( jupiter );
-		// constellationDisplay.tryAddPlanetLabel( saturn );
-		// constellationDisplay.tryAddPlanetLabel( uranus );
-		// constellationDisplay.tryAddPlanetLabel( neptune );
-
-	}
-
-	function refreshStarLabels() {
-
-		constellationDisplay.updateDisplay();
-		// for ( let constell in constellations ) {
-
-		// 	if ( constellations.hasOwnProperty( constell ) ) {
-
-		// 		//if ( constell === 'Lyr' ) {
-
-		// 		var constellation = constellations[ constell ];
-		// 		constellationDisplay.orientConstellationLabels( constellation, camera.zoom );
-
-		// 	}
-
-		// }
-
-		// for ( var idx = 0; idx < allStars.length; idx ++ ) {
-
-		// 	let star = allStars[ idx ].star;
-
-		// 	// we can't do this till all the stars have been created;
-		// 	// only label stars that appear
-		// 	if ( star.mesh ) {
-
-		// 		constellationDisplay.orientStarLabels( star, camera.zoom );
-
-		// 	}
-
-		// }
+		constellationDisplay.updateDisplay( starLabels, planetLabels );
 
 	}
 
@@ -634,7 +585,7 @@ function init() {
 		if ( ! isMobile ) {
 
 			getPositionInSolarSystem( camera, pos );
-			setPlanetLocations( unixtime, pos, DecoratedPlanet.homePlanet );
+			SettingsControl.setPlanetLocations( unixtime, pos, DecoratedPlanet.homePlanet );
 
 		}
 
@@ -681,14 +632,14 @@ function init() {
 
 	}
 
-	function refresh() {
+	function refresh( starLabels, planetLabels ) {
 
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
 			var timeNow = time.getTime();
 			refreshPlanets( timeNow );
-			refreshPlanetLabels();
-			refreshStarLabels();
+			if ( starLabels ) updateStars();
+			refreshStarLabels( starLabels, planetLabels );
 			render();
 
 		}
@@ -1142,7 +1093,7 @@ function init() {
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
-		setNumber( 'location', 'altitude', val );
+		SettingsControl.setNumber( 'location', 'altitude', val );
 		let planet = DecoratedPlanet.homePlanet;
 		if ( planet ) {
 
@@ -1167,7 +1118,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
-		setNumber( 'view', 'elevation', elev );
+		SettingsControl.setNumber( 'view', 'elevation', elev );
 		rotate( camera,
 			radians( elev ),
 			radians( ssettings.get( 'view', 'rotation' ) ) );
@@ -1176,7 +1127,7 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
-		setNumber( 'view', 'rotation', rot );
+		SettingsControl.setNumber( 'view', 'rotation', rot );
 		rotate( camera,
 			radians( ssettings.get( 'view', 'elevation' ) ),
 			radians( rot ) );
@@ -1185,18 +1136,18 @@ function init() {
 	} );
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
-		setNumber( 'view', 'zoom', val );
+		SettingsControl.setNumber( 'view', 'zoom', val );
 		camera.zoom = val;
 		camera.updateProjectionMatrix();
 		bands.setZoom( val );
 		//redraw();
 		//render();
-		refresh();
+		refresh( true, true );
 
 	} );
 	ssettings.addListener( 'view', 'lines', function ( val ) {
 
-		setBoolean( 'view', 'lines', val );
+		SettingsControl.setBoolean( 'view', 'lines', val );
 		bands.setVisible( val );
 		render();
 
@@ -1211,14 +1162,15 @@ function init() {
 		camera.zoom = ssettings.get( 'view', 'zoom' );
 		camera.updateProjectionMatrix();
 		//redraw();
-		render();
+		refresh( true, true );
 
 	} );
 
 	function redrawStars() {
 
-		updateStars();
-		render();
+		refresh( true );
+		//updateStars();
+		//render();
 
 	}
 	ssettings.addListener( 'view', 'zoom', redrawStars );
@@ -1274,7 +1226,7 @@ function init() {
 
 	function timeUpdate() {
 
-		setTimeValues(); refresh();
+		SettingsControl.setTimeValues(); refresh();
 
 	}
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
@@ -1286,7 +1238,7 @@ function init() {
 
 if ( webgl ) {
 
-	window.onload = init;
+	//window.onload = init;
 
 } else {
 
@@ -1302,9 +1254,15 @@ if ( webgl ) {
 export {
 	init,
 	ssettings,
-	setLocationValues,
+	SettingsControl,
 	controls,
-	successCallback,
 	initOrientation,
 	refreshObj,
+	disablePPointerEvents,
 };
+export {
+	setTrueNorth,
+	setDirectionFromCompass,
+	needAlphaAdjustment,
+	noDOC,
+} from './Compass.js';

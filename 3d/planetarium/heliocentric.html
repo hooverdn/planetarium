@@ -83,6 +83,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script src="js/three.js/Detector.js"></script>
   <script src="js/numericjs/numeric.js"></script>
   <script src="js/planetarium.umd.js"></script>
+  <script>var SC = DOGULEAN.SettingsControl; </script>
   
   <style>
     body {
@@ -118,7 +119,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <span class="heading">Controls</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span id="home-planet">Planet&nbsp;&nbsp;
-        <select id="planet" onchange="updateValue('location', 'planet')">
+        <select id="planet" onchange="SC.updateValue('location', 'planet')">
           <option value="sun" id="sun-hp">Sun
           <option value="mercury" id="mercury-hp">Mercury
           <option value="venus" id="venus-hp">Venus
@@ -144,14 +145,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               -->
             <td>
               <input type="range" id="latitude-range" min="-90" max="90" step=".1"
-                     oninput="updateNumber('location', 'latitude', 'range', 'number')"
-                     onchange="updateNumber('location', 'latitude', 'range', 'number')"
+                     oninput="SC.updateNumber('location', 'latitude', 'range', 'number')"
+                     onchange="SC.updateNumber('location', 'latitude', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
-                     oninput="updateNumber('location', 'latitude', 'number', 'range')"
-                     onchange="updateNumber('location', 'latitude', 'number', 'range')"
+                     oninput="SC.updateNumber('location', 'latitude', 'number', 'range')"
+                     onchange="SC.updateNumber('location', 'latitude', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -161,14 +162,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="longitude-range" min="-180" max="180" step=".1"
-                     oninput="updateNumber('location', 'longitude', 'range', 'number')"
-                     onchange="updateNumber('location', 'longitude', 'range', 'number')"
+                     oninput="SC.updateNumber('location', 'longitude', 'range', 'number')"
+                     onchange="SC.updateNumber('location', 'longitude', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
-                     oninput="updateNumber('location', 'longitude', 'number', 'range')"
-                     onchange="updateNumber('location', 'longitude', 'number', 'range')"
+                     oninput="SC.updateNumber('location', 'longitude', 'number', 'range')"
+                     onchange="SC.updateNumber('location', 'longitude', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -178,19 +179,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="altitude-range" min="1" max="10" step=".1"
-                     oninput="updateNumber('location', 'altitude', 'range', 'number')"
-                     onchange="updateNumber('location', 'altitude', 'range', 'number')"
+                     oninput="SC.updateNumber('location', 'altitude', 'range', 'number')"
+                     onchange="SC.updateNumber('location', 'altitude', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="altitude-number" min="1" max="10" step=".1"
-                     oninput="updateNumber('location', 'altitude', 'number', 'range')"
-                     onchange="updateNumber('location', 'altitude', 'number', 'range')"
+                     oninput="SC.updateNumber('location', 'altitude', 'number', 'range')"
+                     onchange="SC.updateNumber('location', 'altitude', 'number', 'range')"
                      >
             </td>
           </tr>
         </table>
-        <span class="option" onclick="restoreLocationDefaults()" id="geolocate">Set From Geolocation</span>
+        <span class="option" onclick="SC.restoreLocationDefaults()" id="geolocate">Set From Geolocation</span>
       </div>
     
       <span class="accordion">View</span>
@@ -202,14 +203,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="elevation-range" min="-89" max="89" step=".1"
-                     oninput="updateNumber('view', 'elevation', 'range', 'number')"
-                     onchange="updateNumber('view', 'elevation', 'range', 'number')"
+                     oninput="SC.updateNumber('view', 'elevation', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'elevation', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="elevation-number" min="-89" max="89" step=".1"
-                     oninput="updateNumber('view', 'elevation', 'number', 'range')"
-                     onchange="updateNumber('view', 'elevation', 'number', 'range')"
+                     oninput="SC.updateNumber('view', 'elevation', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'elevation', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -219,14 +220,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="rotation-range" min="-180" max="180" step=".1"
-                     oninput="updateNumber('view', 'rotation', 'range', 'number')"
-                     onchange="updateNumber('view', 'rotation', 'range', 'number')"
+                     oninput="SC.updateNumber('view', 'rotation', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'rotation', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="rotation-number" min="-180" max="180" step=".1"
-                     oninput="updateNumber('view', 'rotation', 'number', 'range')"
-                     onchange="updateNumber('view', 'rotation', 'number', 'range')"
+                     oninput="SC.updateNumber('view', 'rotation', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'rotation', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -236,14 +237,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="zoom-range" min="0.5" max="50" step=".1"
-                     oninput="updateNumber('view', 'zoom', 'range', 'number')"
-                     onchange="updateNumber('view', 'zoom', 'range', 'number')"
+                     oninput="SC.updateNumber('view', 'zoom', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'zoom', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="zoom-number" min="0.5" max="50" step=".1"
-                     oninput="updateNumber('view', 'zoom', 'number', 'range')"
-                     onchange="updateNumber('view', 'zoom', 'number', 'range')"
+                     oninput="SC.updateNumber('view', 'zoom', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'zoom', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -252,11 +253,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Lines
             </td>
             <td>
-              <select id="lines" onclick="updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
+              <select id="lines" onclick="SC.updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
         </table>
-        <span class="option" onclick="restoreViewDefaults()">Restore View Defaults</span>
+        <span class="option" onclick="SC.restoreViewDefaults()">Restore View Defaults</span>
       </div>
     
       <span class="accordion">Time</span>
@@ -321,12 +322,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
-                     onchange="updateTimeRate('time', 'time-rate')"
+                     onchange="SC.updateTimeRate('time', 'time-rate')"
                      >
             </td>
             <td>
               <input type="button" class="option"  style="align:right;" id="rate-1"
-                     onclick="updateTimeRate('time', 1)"
+                     onclick="SC.updateTimeRate('time', 1)"
                      value="Set Rate To 1">
             </td>
           </tr>
@@ -352,14 +353,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
-                     oninput="updateNumber('stars', 'starradius', 'range', 'number')"
-                     onchange="updateNumber('stars', 'starradius', 'range', 'number')"
+                     oninput="SC.updateNumber('stars', 'starradius', 'range', 'number')"
+                     onchange="SC.updateNumber('stars', 'starradius', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
-                     oninput="updateNumber('stars', 'starradius', 'number', 'range')"
-                     onchange="updateNumber('stars', 'starradius', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'starradius', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'starradius', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -369,14 +370,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
-                     oninput="updateNumber('stars', 'starbrightness', 'range', 'number')"
-                     onchange="updateNumber('stars', 'starbrightness', 'range', 'number')"
+                     oninput="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
+                     onchange="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
-                     oninput="updateNumber('stars', 'starbrightness', 'number', 'range')"
-                     onchange="updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -386,19 +387,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
-                     oninput="updateNumber('stars', 'colorlevel', 'range', 'number')"
-                     onchange="updateNumber('stars', 'colorlevel', 'range', 'number')"
+                     oninput="SC.updateNumber('stars', 'colorlevel', 'range', 'number')"
+                     onchange="SC.updateNumber('stars', 'colorlevel', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
-                     oninput="updateNumber('stars', 'colorlevel', 'number', 'range')"
-                     onchange="updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
                      >
             </td>
           </tr>
         </table>
-        <span class="option" onclick="restoreStarDefaults()">Restore Star Defaults</span>
+        <span class="option" onclick="SC.restoreStarDefaults()">Restore Star Defaults</span>
       </div>
       
       <span class="accordion">Planets</span>
@@ -410,14 +411,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="planetmag-range" min="1" max="200" step=".1"
-                     oninput="updateNumber('planets', 'planetmag', 'range', 'number')"
-                     onchange="updateNumber('planets', 'planetmag', 'range', 'number')"
+                     oninput="SC.updateNumber('planets', 'planetmag', 'range', 'number')"
+                     onchange="SC.updateNumber('planets', 'planetmag', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
-                     oninput="updateNumber('planets', 'planetmag', 'number', 'range')"
-                     onchange="updateNumber('planets', 'planetmag', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -426,7 +427,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Planet Color
             </td>
             <td>
-              <select id="planetcolor" onchange="updateValue('planets', 'planetcolor')">
+              <select id="planetcolor" onchange="SC.updateValue('planets', 'planetcolor')">
                 <option value="green">Green
                 <option value="blue">Blue
                 <option value="white">White
@@ -440,14 +441,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
-                     onchange="updateNumber('planets', 'sunmoonmag', 'range', 'number')"
+                     oninput="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
+                     onchange="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
-                     onchange="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -457,19 +458,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunbrightness', 'range', 'number')"
-                     onchange="updateNumber('planets', 'sunbrightness', 'range', 'number')"
+                     oninput="SC.updateNumber('planets', 'sunbrightness', 'range', 'number')"
+                     onchange="SC.updateNumber('planets', 'sunbrightness', 'range', 'number')"
                      >
             </td>
             <td>
               <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunbrightness', 'number', 'range')"
-                     onchange="updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
                      >
             </td>
           </tr>
         </table>
-		<span class="option" onclick="restorePlanetDefaults()">Restore Planet Defaults</span>
+		<span class="option" onclick="SC.restorePlanetDefaults()">Restore Planet Defaults</span>
       </div>
 
       <span class="option accordion">Planet Positions</span>
@@ -486,10 +487,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <span class="nonoption" id="neptune-location"></span>
       </div>
       
-      <span class="option" onclick="restoreAllDefaults()">Restore All Defaults</span>
-      <span class="option" onclick="dismissContextMenu()">Dismiss</span>
+      <span class="option" onclick="SC.restoreAllDefaults()">Restore All Defaults</span>
+      <span class="option" onclick="DOGULEAN.dismissContextMenu()">Dismiss</span>
     </div>
   </div>
+  <script>
+	window.onload = function () {
 
+		DOGULEAN.init( window );
+
+	}
+  </script>
 </body>
 </html>

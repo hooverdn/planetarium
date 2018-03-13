@@ -1,12 +1,8 @@
 
 
-import { ssettings } from './settingsControl.js';
+import { ssettings } from './SSettings.js';
 
-// so it will also work in node
-var window;
-window = window || {};
-
-// to make this into a class Compass or Orientation?
+// make this into a class Compass or Orientation?
 
 let noDOC = false;
 let isApple = false;
@@ -96,14 +92,12 @@ function setTrueNorth() {
 	needAlphaAdjustment = false;
 
 }
-window.setTrueNorth = setTrueNorth;
 
 function setDirectionFromCompass() {
 
 	needAlphaAdjustment = true;
 
 }
-window.setDirectionFromCompass = setDirectionFromCompass;
 
 
 function absoluteOrientationHandler( e ) {
@@ -161,7 +155,7 @@ function deviceOrientationHandler( e ) {
 
 }
 
-function initOrientation( isMobile, isAppleIn ) {
+function initOrientation( window, isMobile, isAppleIn ) {
 
 	isApple = !! isAppleIn;
 
@@ -186,4 +180,11 @@ function initOrientation( isMobile, isAppleIn ) {
 
 }
 
-export { initOrientation, requestCompassCorrection };
+export {
+	initOrientation,
+	requestCompassCorrection,
+	setTrueNorth,
+	setDirectionFromCompass,
+	needAlphaAdjustment,
+	noDOC
+};
