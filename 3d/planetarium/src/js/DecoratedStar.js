@@ -1,14 +1,12 @@
 
 import {
-
 	CircleBufferGeometry,
 	Color,
 	FrontSide,
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
-
-} from 'three.js';
+} from 'three';
 
 import { ssettings } from './SSettings.js';
 import Star, { unit, distance } from './Star.js';

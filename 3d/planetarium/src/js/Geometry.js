@@ -25,7 +25,7 @@
 import {
 	Vector2,
 	Vector3,
-} from 'three.js';
+} from 'three';
 
 //import * as NUMERIC from 'numeric.js';
 
@@ -33,6 +33,7 @@ import {
 
 let v2tmp1 = new Vector2();
 let v2tmp2 = new Vector2();
+let v3tmp1 = new Vector3();
 
 class Geometry {
 
@@ -522,6 +523,20 @@ class Geometry {
 		v2.copy( v1 );
 		v2.cross( normal );
 		v2.normalize();
+
+	}
+
+	/**
+	 *  Find the signed angle from u to v, where u and v are vectors in the plane orthogonal to normal.  Positive if (u x v).normal > 0.
+	 */
+	static signedAngle( u, v, normal ) {
+
+		let theta = u.angleTo( v );
+		v3tmp1.crossVectors( u, v );
+
+		if ( v3tmp1.dot( normal ) > 0 ) theta *= - 1;
+
+		return theta;
 
 	}
 

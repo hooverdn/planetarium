@@ -1,5 +1,5 @@
 
-import { Spherical, Vector3 } from 'three.js';
+import { Spherical, Vector3 } from 'three';
 import Utils from './Utils.js';
 import { ControlManager } from './controls/ControlManager.js';
 import { CameraRotationControl } from './controls/controls/CameraRotationControl.js';

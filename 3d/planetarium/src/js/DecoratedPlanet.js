@@ -1,6 +1,5 @@
 
 import {
-
 	Color,
 	DoubleSide,
 	FrontSide,
@@ -14,8 +13,7 @@ import {
 	Spherical,
 	TextureLoader,
 	Vector3,
-
-} from 'three.js';
+} from 'three';
 
 import { bvToColor } from './DecoratedStar.js';
 import { ssettings } from './SSettings.js';

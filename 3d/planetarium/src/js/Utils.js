@@ -30,7 +30,7 @@ import {
 	Vector2,
 	Vector3,
 
-} from 'three.js';
+} from 'three';
 
 let v3tmp = new Vector3();
 

@@ -4,7 +4,7 @@ import ZoomControl from './ZoomControl.js';
 
 import {
 	ssettings,
-} from '../settingsControl.js';
+} from '../SSettings.js';
 
 
 class Controls {

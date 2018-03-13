@@ -3,9 +3,10 @@ import eslint from 'rollup-plugin-eslint';
 import uglify from 'rollup-plugin-uglify';
 
 export default {
-	external: [ 'three.js', ],
+	external: [ 'three', 'numericjs' ],
 	globals: {
-		'three.js': 'THREE',
+		'three': 'THREE',
+		'numericjs': 'numeric',
 	},
 	input: 'src/js/planetlib2.js',
 	output: [

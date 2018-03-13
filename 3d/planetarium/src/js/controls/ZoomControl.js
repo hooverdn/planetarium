@@ -13,7 +13,7 @@
 //    Zoom - middle mouse, or mousewheel / touch: two finger spread or squish
 //    Pan - right mouse, or arrow keys / touch: three finger swipe
 
-import { MOUSE, Vector2, EventDispatcher } from 'three.js';
+import { MOUSE, Vector2, EventDispatcher } from 'three';
 
 let ZoomControl = function ( domElement ) {
 

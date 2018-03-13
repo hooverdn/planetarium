@@ -22,7 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import * as THREE from 'three.js';
+import * as THREE from 'three';
 import { webgl, getWebGLErrorMessage } from 'Detector';
 import SettingsControl, {
 	ssettings,
@@ -1191,7 +1191,7 @@ function init( window, isMobile, isApple ) {
 		saturn.updateRadius();
 		uranus.updateRadius();
 		neptune.updateRadius();
-		refreshPlanets();
+		refreshPlanets( false, true );
 		render();
 
 	}
@@ -1219,14 +1219,14 @@ function init( window, isMobile, isApple ) {
 		function ( val ) {
 
 			pointLight.intensity = val;
-			refresh();
+			refresh( false, true );
 
 		} );
 	ssettings.addListener( 'planets', 'restore', redrawPlanets );
 
 	function timeUpdate() {
 
-		SettingsControl.setTimeValues(); refresh();
+		SettingsControl.setTimeValues(); refresh( false, true );
 
 	}
 	ssettings.addListener( 'time', 'realtime', timeUpdate );

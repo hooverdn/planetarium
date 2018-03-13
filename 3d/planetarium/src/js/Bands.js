@@ -8,7 +8,7 @@ import {
 	MeshBasicMaterial,
 	Vector3,
 
-} from 'three.js';
+} from 'three';
 
 import { unit, distance } from './Star.js';
 

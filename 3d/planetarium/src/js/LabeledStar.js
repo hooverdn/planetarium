@@ -3,13 +3,14 @@ import {
 	Frustum,
 	Group,
 	Vector3,
-} from 'three.js';
+} from 'three';
 import { allStars, mainStars, constellations, colors } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { unit, distance } from './Star.js';
 import StarLabel from './StarLabel.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
 import Geometry from './Geometry.js';
+import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
@@ -212,7 +213,7 @@ class LabeledStar extends DecoratedStar {
 		label.normal = this.normal.clone();
 		if ( label.vtr ) {
 
-			console.log( 'label.vtr = ' + JSON.stringify( label.vtr ) );
+			console.log( 'Already have label.vtr = ' + JSON.stringify( label.vtr ) );
 			// we already have the necessary vectors
 			return;
 
@@ -458,7 +459,7 @@ class LabeledStar extends DecoratedStar {
 
 		let starList = main ? mainStars : letteredStars;
 
-		let frustum = LabeledStar.getCameraFrustum( camera );
+		//let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
 
 		if ( main ) {
@@ -470,23 +471,24 @@ class LabeledStar extends DecoratedStar {
 			}
 
 			let onscreen = [];
-			LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
-			LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
+			onscreen.concat( LabeledStar.shadows ).concat( mainStars );
+			//LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
+			//LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
 
 			// do planets first
 			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
 				let shadow = LabeledStar.shadows[ idx ];
-				if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
+				//if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
-					shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
-					shadow.setLabelVisibility( main );
+				shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
+				shadow.setLabelVisibility( main );
 
-				} else {
+				// } else {
 
-					shadow.setStarLabelVisible( main, false );
+				// 	shadow.setStarLabelVisible( main, false );
 
-				}
+				//}
 
 			}
 
@@ -509,7 +511,7 @@ class LabeledStar extends DecoratedStar {
 
 			let star = starList[ idx ];
 
-			if ( ! main || star.main && frustum.containsPoint( star.mesh.position ) ) {
+			if ( ! main || star.main /* && frustum.containsPoint( star.mesh.position ) */ ) {
 
 				star.setLabelPosition( camera.zoom, v3tmp, up, main );
 				star.setLabelVisibility( main, camera.zoom );
@@ -529,7 +531,7 @@ class LabeledStar extends DecoratedStar {
 	// changed, up may have changed.
 	static orientLabels( camera, up, main ) {
 
-		let frustum = LabeledStar.getCameraFrustum( camera );
+		//let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
 
 		let starList = LabeledStar.shadows;
@@ -539,8 +541,8 @@ class LabeledStar extends DecoratedStar {
 			for ( let idx = 0; idx < starList.length; idx ++ ) {
 
 				let shadow = starList[ idx ];
-				if ( ( ! main || shadow.main ) &&
-					 frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
+				if ( ( ! main || shadow.main ) /* &&
+					 frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) */ ) {
 
 					shadow.orientLabel( v3tmp, up, main );
 
@@ -555,9 +557,59 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
 			let star = starList[ idx ];
-			if ( ( ! main || star.main ) && frustum.containsPoint( star.mesh.position ) ) {
+			if ( ( ! main || star.main ) /* && frustum.containsPoint( star.mesh.position ) */ ) {
 
 				star.orientLabel( v3tmp, up, main );
+
+			}
+
+		}
+
+	}
+
+	static updatePlanetLabels( camera, up, main ) {
+
+		if ( ! main ) return; // nothing to do
+
+		let starList = mainStars;
+
+		camera.getWorldPosition( v3tmp );
+
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+			LabeledStar.shadows[ idx ].updatePositionEtc();
+
+		}
+
+		let onscreen = LabeledStar.shadows;
+
+
+		// do planets first
+		let shadowLen = LabeledStar.shadows.length;
+		for ( let idx = 0; idx < shadowLen; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+
+			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
+			shadow.setLabelVisibility( main );
+
+		}
+
+		let starLen = starList.length;
+		for ( let idx = 0; idx < starLen; idx ++ ) {
+
+			let star = starList[ idx ];
+			let starLabel = star.shortNameLabel;
+			let visible = starLabel.minZoom <= camera.zoom;
+			for ( let jdx = 0; ( jdx < shadowLen ) && visible; jdx ++ ) {
+
+				let shadow = LabeledStar.shadows[ jdx ];
+				if ( shadow.shortNameLabel.labelMesh.parent ) {
+
+					visible = visible &&
+						! star.intersectsStarOrLabel( shadow, starLabel, main );
+
+				}
 
 			}
 

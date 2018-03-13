@@ -7,7 +7,7 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector2, Vector3 } from 'three.js';
+import { MOUSE, Vector2, Vector3 } from 'three';
 import Utils from '../Utils.js';
 
 var CameraControl = function ( camera, renderer ) {

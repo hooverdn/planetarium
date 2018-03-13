@@ -1,7 +1,7 @@
 
 import {
 	Vector3,
-} from 'three.js';
+} from 'three';
 
 import { colors, constellations } from './constellations.js';
 import { unit, distance } from './Star.js';
@@ -10,6 +10,7 @@ import Geometry from './Geometry.js';
 import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
+import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
 
@@ -196,9 +197,19 @@ class ShadowStar {
 
 	}
 
+	orientLabel( lookAtPos, up, shortName ) {
+
+		if ( this.planet !== DecoratedPlanet.homePlanet ) {
+
+			this.orientLabelInner( lookAtPos, up, shortName );
+
+		}
+
+	}
+
 }
 
-ShadowStar.prototype.orientLabel = LabeledStar.prototype.orientLabel;
+ShadowStar.prototype.orientLabelInner = LabeledStar.prototype.orientLabel;
 ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
 ShadowStar.prototype.findNearbyStars = LabeledStar.prototype.findNearbyStars;
 

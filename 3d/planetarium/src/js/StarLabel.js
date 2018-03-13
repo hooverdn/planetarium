@@ -8,7 +8,7 @@ import {
 	PlaneBufferGeometry,
 	Vector2,
 	Vector3,
-} from 'three.js';
+} from 'three';
 
 import Text from './Text.js';
 import Geometry from './Geometry.js';
@@ -485,13 +485,16 @@ class StarLabel {
 
 		} else {
 
-			if ( parent ) {
+			if ( parent && parent !== group ) {
 
 				parent.remove( this.labelMesh );
+				group.add( this.labelMesh );
+
+			} else if ( ! parent ) {
+
+				group.add( this.labelMesh );
 
 			}
-
-			group.add( this.labelMesh );
 
 		}
 

@@ -26,7 +26,7 @@ import {
 	Group,
 	Spherical,
 	Vector3
-} from 'three.js';
+} from 'three';
 import { planets } from './DecoratedPlanet.js';
 
 import { distance } from './Star.js';
@@ -39,6 +39,7 @@ import Utils from './Utils.js';
 let radians = Utils.radians;
 
 import Geometry from './Geometry.js';
+import * as numeric from 'numericjs';
 
 let baseOpacity = 0.9;
 let baseStarScaleFactor = distance / 1000;
@@ -127,15 +128,23 @@ class ConstellationDisplay {
 
 	}
 
-	updateDisplay() {
+	updateDisplay( starLabels, planetLabels ) {
 
 		if ( this.enabled && ! this.displayOff() ) {
 
 			this.setUpDirection();
-			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, this.displayMode === 1 );
+			if ( starLabels ) {
+
+				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, this.displayMode === 1 );
+
+			} else if ( planetLabels ) {
+
+				LabeledStar.updatePlanetLabels( this.camera, this.up, this.displayMode === 1 );
+
+			}
 			LabeledStar.orientLabels( this.camera, this.up, this.displayMode === 1 );
 
-			this.positionConstellationLabels();
+			//this.positionConstellationLabels();
 			for ( let constell in constellations ) {
 
 				if ( constellations.hasOwnProperty( constell ) ) {
@@ -336,7 +345,6 @@ class ConstellationDisplay {
 							if ( star.letter && frustum.containsPoint( pos2 ) ) {
 
 								let distSq = zoom * pos.distanceToSquared( pos2 );
-								let increm;
 								if ( isConstell ) {
 
 									val += 1.0e16 / distSq;
