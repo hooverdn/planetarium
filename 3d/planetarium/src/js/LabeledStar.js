@@ -16,8 +16,6 @@ let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
 
-let letteredStars = [];
-
 class LabeledStar extends DecoratedStar {
 
 	constructor( starData, zoom, colorLevel, baseBrightness, baseRadius ) {
@@ -110,7 +108,7 @@ class LabeledStar extends DecoratedStar {
 		if ( main && ! this.shortNameLabel ) return false;
 
 		let visible = true;
-		let starList = main ? mainStars : letteredStars;
+		let starList = main ? mainStars : allStars;
 		let starLabel = main ? this.shortNameLabel : this.letterLabel;
 
 		if ( starLabel.minZoom !== undefined ) {
@@ -227,7 +225,7 @@ class LabeledStar extends DecoratedStar {
 
 		let nearbyStars = [];
 
-		this.findNearbyStars( label, shortName ? mainStars : letteredStars, nearbyStars );
+		this.findNearbyStars( label, shortName ? mainStars : allStars, nearbyStars );
 
 		if ( nearbyStars.length === 0 ) {
 
@@ -371,8 +369,6 @@ class LabeledStar extends DecoratedStar {
 
 			}
 
-			if ( star.getLabel() ) letteredStars.push( star );
-
 		}
 
 		for ( let idx = 0; idx < mainStars.length; idx ++ ) {
@@ -381,9 +377,9 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		for ( let idx = 0; idx < letteredStars.length; idx ++ ) {
+		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
-			let star = letteredStars[ idx ];
+			let star = allStars[ idx ];
 
 			// main first because it comes first when cycling through labels
 			if ( star.main ) star.computeLabelVectors( true );
@@ -457,7 +453,7 @@ class LabeledStar extends DecoratedStar {
 
 	static setLabelPositionAndVisibility( camera, up, main ) {
 
-		let starList = main ? mainStars : letteredStars;
+		let starList = main ? mainStars : allStars;
 
 		//let frustum = LabeledStar.getCameraFrustum( camera );
 		camera.getWorldPosition( v3tmp );
@@ -552,7 +548,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		starList = main ? mainStars : letteredStars;
+		starList = main ? mainStars : allStars;
 
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
@@ -620,4 +616,3 @@ class LabeledStar extends DecoratedStar {
 }
 
 export default LabeledStar;
-export { letteredStars };

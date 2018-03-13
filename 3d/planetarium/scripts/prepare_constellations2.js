@@ -99,13 +99,25 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 		}
 		if ( star.letterLabel.vtr ) {
 
-			star.setLabelPosition( zoom, tmp, up, false );
+			if ( star.getLabel() || zoom >= 3.0 ) {
 
-			if ( star.letterLabel.vtr && typeof starData.letterLabel.minZoom === 'undefined' ) {
-				found = true;
-				if ( star.setLabelVisibility( false, zoom ) ) {
+				if ( ! star.getLabel() &&
+					 ( typeof starData.letterLabel.minZoom === 'undefined' ) ) {
 
-					starData.letterLabel.minZoom = zoom;
+					console.log( star.getBrightStarNumber() + ', zoom = ' + zoom );
+
+				}
+
+				star.setLabelPosition( zoom, tmp, up, false );
+
+				if ( typeof starData.letterLabel.minZoom === 'undefined' ) {
+
+					found = true;
+					if ( star.setLabelVisibility( false, zoom ) ) {
+
+						starData.letterLabel.minZoom = zoom;
+
+					}
 
 				}
 

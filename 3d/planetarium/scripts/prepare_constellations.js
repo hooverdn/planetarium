@@ -209,7 +209,7 @@ let constellations = {
            neighbors: [ 'Cnc', 'Com', 'Crt', 'Hya', 'LMi',
 						'Lyn', 'Sex', 'UMa', 'Vir', ] },
     LMi: { abbr: 'LMi', nom: 'Leo Minor', gen: 'Leonis Minoris',
-           labelPos: [ { latitude: 33, longitude: 157 } ],
+           labelPos: [ { latitude: 33, longitude: 156 } ],
            explan: 'Lesser Lion',
            neighbors: [ 'Cnc', 'Leo', 'Lyn', 'UMa' ] },
     Lep: { abbr: 'Lep', nom: 'Lepus', gen: 'Leporis',
