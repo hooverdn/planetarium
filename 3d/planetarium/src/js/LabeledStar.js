@@ -211,7 +211,7 @@ class LabeledStar extends DecoratedStar {
 		label.normal = this.normal.clone();
 		if ( label.vtr ) {
 
-			console.log( 'Already have label.vtr = ' + JSON.stringify( label.vtr ) );
+			//console.log( 'Already have label.vtr = ' + JSON.stringify( label.vtr ) );
 			// we already have the necessary vectors
 			return;
 
@@ -466,8 +466,7 @@ class LabeledStar extends DecoratedStar {
 
 			}
 
-			let onscreen = [];
-			onscreen.concat( LabeledStar.shadows ).concat( mainStars );
+			let onscreen = LabeledStar.shadows.concat( mainStars );
 			//LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
 			//LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
 
@@ -577,7 +576,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let onscreen = LabeledStar.shadows;
+		let onscreen = LabeledStar.shadows.concat( mainStars );
 
 
 		// do planets first

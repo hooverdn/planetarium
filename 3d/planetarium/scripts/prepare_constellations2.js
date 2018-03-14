@@ -99,14 +99,7 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 		}
 		if ( star.letterLabel.vtr ) {
 
-			if ( star.getLabel() || zoom >= 3.0 ) {
-
-				if ( ! star.getLabel() &&
-					 ( typeof starData.letterLabel.minZoom === 'undefined' ) ) {
-
-					console.log( star.getBrightStarNumber() + ', zoom = ' + zoom );
-
-				}
+			if ( star.getLabel() || zoom >= 1.8 ) {
 
 				star.setLabelPosition( zoom, tmp, up, false );
 

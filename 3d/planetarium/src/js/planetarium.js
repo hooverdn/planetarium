@@ -212,8 +212,6 @@ function init( window, isMobile, isApple ) {
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
-	// either do this or put zoom in settings and do the converse assignment
-	ssettings.set( 'view', 'zoom', camera.zoom );
 	// position camera on earth
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
@@ -307,9 +305,12 @@ function init( window, isMobile, isApple ) {
 
 	setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
 		ssettings.get( 'location', 'longitude' ) );
-	rotate( camera,
+	rotate(
+		camera,
 		radians( ssettings.get( 'view', 'elevation' ) ),
-		radians( ssettings.get( 'view', 'rotation' ) ) );
+		radians( ssettings.get( 'view', 'rotation' ) )
+	);
+	camera.zoom = ssettings.get( 'view', 'zoom' );
 	camera.updateProjectionMatrix();
 
 	controls = new Controls( camera, renderer );
@@ -1264,5 +1265,5 @@ export {
 	setTrueNorth,
 	setDirectionFromCompass,
 	needAlphaAdjustment,
-	noDOC,
+	setNoDOC,
 } from './Compass.js';

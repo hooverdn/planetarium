@@ -4,14 +4,19 @@ import { ssettings } from './SSettings.js';
 
 // make this into a class Compass or Orientation?
 
-let noDOC = false;
-let isApple = false;
-
 let compassHeading = 0;
 
 let needAlphaAdjustment = true;
 let alphaAdjustment = 0;
 let compassCorrection = undefined;
+let noDOC = false;
+let isApple = false;
+
+function setNoDOC( val ) {
+
+	noDOC = val;
+
+}
 
 function getCompassCorrection() {
 
@@ -21,6 +26,8 @@ function getCompassCorrection() {
 		compassCorrection = compassCorrection === undefined ? 0 : compassCorrection;
 
 	}
+
+	return compassCorrection;
 
 }
 
@@ -163,16 +170,16 @@ function initOrientation( window, isMobile, isAppleIn ) {
 	// webkit browsers.
 	if ( isMobile ) {
 
-		if ( 'ondeviceorientationabsolute' in window ) {
+		if ( 'ondeviceorientation' in window ||
+			 ( isApple && window.DeviceOrientationEvent ) ) {
 
-			window.addEventListener( 'deviceorientationabsolute', absoluteOrientationHandler, false );
+			window.addEventListener( 'deviceorientation', deviceOrientationHandler, false );
 
 		}
 
-		if ( 'ondeviceorientation' in window ||
-             ( isApple && window.DeviceOrientationEvent ) ) {
+		if ( 'ondeviceorientationabsolute' in window ) {
 
-			window.addEventListener( 'deviceorientation', deviceOrientationHandler, false );
+			window.addEventListener( 'deviceorientationabsolute', absoluteOrientationHandler, false );
 
 		}
 
@@ -186,5 +193,5 @@ export {
 	setTrueNorth,
 	setDirectionFromCompass,
 	needAlphaAdjustment,
-	noDOC
+	setNoDOC
 };

@@ -38,8 +38,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
         var isIOS = isApple && isMobile;
-        var disableMouseEvents = isMobile;
-        var useDoc = false;
 
         //var click = isApple || !isMobile ? 'click' : 'touchend';
         var click = 'touchend';
@@ -60,6 +58,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	<script>
 	  var SC = DOGULEAN.SettingsControl;
       //DOGULEAN.disablePPointerEvents = false;
+
+
+		function useDoc( ev ) {
+
+			ev.stopPropagation();
+			DOGULEAN.setNoDOC( false );
+	        document.getElementById( 'set_compass_heading' ).style.display = 'block';
+			document.getElementById( 'compass' ).style.display = 'block';
+
+		}
+
+		function useDrag( ev ) {
+
+			ev.stopPropagation();
+			DOGULEAN.setNoDOC( true );
+			document.getElementById( 'set_compass_heading' ).style.display = 'none';
+			document.getElementById( 'compass' ).style.display = 'none';
+
+		}
 	</script>
     <style>
       body {
@@ -166,8 +183,32 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </div>
       </div>
 
-      <span class="accordion active">Set Compass Heading</span>
-      <div id="compass" class="nonoption" style="display:block;">
+	  <span class="accordion active">Navigation</span>
+      <div class="control" style="display:block;">
+        <div id="view_div" style="display:none">
+          <table>
+            <tr><td>
+                <input name="view" id="useDoc" onclick="useDoc"
+                       type="radio" checked>
+              </td><td>
+                Just point your device.
+            </td></tr>
+            <tr><td>
+                <input name="view" id="useDrag" onclick="useDrag" type="radio">
+              </td><td>
+                Drag one finger on planetarium screen.
+            </td></tr>
+          </table>
+        </div>
+        <div id="no_view">
+          Navigate by dragging one finger on the screen.
+        </div>
+      </div>
+
+      <span class="accordion active" id="set_compass_heading" style="display:none">
+		Set Compass Heading
+	  </span>
+      <div id="compass" class="nonoption" style="display:none;">
         <div id="useCompass_div" style="display:none">
           <input id="useCompass" type="button"
                  value="Device Compass">
@@ -179,28 +220,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                  value="Point North and Press">
         </div>
 	  </div>
-
-	  <span class="accordion active">Navigation</span>
-      <div class="control" style="display:block;">
-        <div id="view_div" style="display:none">
-          <table>
-            <tr><td>
-                <input name="view" id="useDoc" onclick="useDoc(event)"
-                       type="radio" checked>
-              </td><td>
-                Just point your device.
-            </td></tr>
-            <tr><td>
-                <input name="view" id="useDrag" onclick="useDrag(event)" type="radio">
-              </td><td>
-                Drag one finger on planetarium screen.
-            </td></tr>
-          </table>
-        </div>
-        <div id="no_view">
-          Navigate by dragging one finger on the screen.
-        </div>
-      </div>
 
       <span class="accordion">Time</span>
       <div id="time" class="control">
@@ -531,18 +550,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			);
           
 
-			var hasDOC = false;
-			var hasGeoLoc = false;
-			function tryUseCompassAndDoc() {
-
-				if ( hasGeoLoc && hasDOC ) {
-
-					document.getElementById( 'view_div' ).style.display = 'block';
-
-				}
-              
-			}
-
 			if ( 'ondeviceorientationabsolute' in window ) {
 
 				window.addEventListener('deviceorientationabsolute', function ( e ) {
@@ -570,8 +577,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   
 						document.getElementById( "view_div" ).style.display = "block";
 						document.getElementById( "no_view" ).style.display = "none";
-						hasDOC = true;
-						tryUseCompassAndDoc();
+						document.getElementById( 'set_compass_heading' ).style.display = 'block';
+						document.getElementById( 'compass' ).style.display = 'block';
 						window.removeEventListener( 'deviceorientation', handler, false );
 
 					}
@@ -620,8 +627,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 						function ( position ) {
 							SC.successCallback( position );
-							hasGeoLoc = true;
-							tryUseCompassAndDoc();
 						},
 						function (error) {
 							document.getElementById('geolocate_div').innerHTML =
@@ -637,23 +642,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			document.getElementById( 'body_div' ).focus();
 			DOGULEAN.init( window, isMobile, isApple );
 			DOGULEAN.disablePPointerEvents = true;
+			DOGULEAN.disableMouseEvents = isMobile;
+			DOGULEAN.useDoc = false;
+
+			document.getElementById( 'useDoc' ).addEventListener( 'click', useDoc );
+			document.getElementById( 'useDrag' ).addEventListener( 'click', useDrag );
 			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
 
 		};
-
-		function useDoc( ev ) {
-
-			ev.stopPropagation();
-			DOGULEAN.noDOC = false;
-
-		}
-
-		function useDrag( ev ) {
-
-			ev.stopPropagation();
-			DOGULEAN.noDOC = true;
-
-		}
 
     </script>
 
