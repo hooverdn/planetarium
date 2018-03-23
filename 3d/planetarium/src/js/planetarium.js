@@ -42,7 +42,6 @@ import { unit, distance } from './Star.js';
 import LabeledStar from './LabeledStar';
 import ShadowStar from './ShadowStar.js';
 
-import { constellations, allStars } from './constellations.js';
 import ConstellationDisplay from './ConstellationDisplay.js';
 import { initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
@@ -58,7 +57,6 @@ let settingsElem = null;
 let constellationDisplay;
 
 const pos = new THREE.Vector3();
-const sph = new THREE.Spherical();
 
 let sun;
 let mercury;
@@ -87,49 +85,6 @@ let refreshObj = {};
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobile, isApple ) {
 
-	// Another rough test for "should we request full-screen?"
-	// var requestFullScreen = navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
-	//     navigator.userAgent.indexOf( 'Android' ) >= 0;
-
-
-
-	// if ( isMobile ) {
-
-	//     // declared at end of contextmenu.js
-	//     contextMenu = document.getElementById( 'controls' );
-	//     contextMenu.style.width = 'auto';
-	//     contextMenu.style.height = 'auto';
-	//     contextMenu.style[ 'font-size' ] = '28pt';
-
-
-	//     if ( isApple ) {
-
-	//         document.getElementById( 'toggleFullScreen' ).style.display = 'none';
-
-	//     }
-	// }
-
-	// if ( requestFullScreen && screenfull.enabled ) {
-
-	//     if ( !screenfull.isFullScreen ) {
-
-	//         showFullScreenMenu();
-
-	//     }
-
-	//     // this should be like context menu, but with only
-	//     // "set full screen" and "dismiss"
-	//     window.addEventListener( 'focus', function ( event ) {
-
-	//         if ( !screenfull.isFullScreen ) {
-
-	//             showFullScreenMenu();
-	//         }
-	//     });
-
-	// }
-
-	//var useDeviceOrientation = false;
 	SettingsControl.initValues();
 	initOrientation( window, isMobile, isApple );
 
@@ -150,7 +105,7 @@ function init( window, isMobile, isApple ) {
 											  0.00001, 1.3 * distance );
 	// We get snapback problems dragging the view if we don't put the
 	// camera up a bit (!?)
-	camera.position.set( 0, 5 * camera.near, 0 );
+	camera.position.set( 0, 0.5 * camera.near, 0 );
 	var cameraHelper = new THREE.Object3D();
 	cameraHelper.visible = false;
 	camera.helper = cameraHelper;
@@ -181,10 +136,10 @@ function init( window, isMobile, isApple ) {
 	var solarSystem = new THREE.Group();
 	solarSystem.name = 'solarSystem';
 	group.add( solarSystem );
-	var planetInfoGroup = new THREE.Group();
-	planetInfoGroup.name = 'planetInfoGroup';
-	planetInfoGroup.visible = false;
-	solarSystem.add( planetInfoGroup );
+	//var planetInfoGroup = new THREE.Group();
+	//planetInfoGroup.name = 'planetInfoGroup';
+	//planetInfoGroup.visible = false;
+	//solarSystem.add( planetInfoGroup );
 	var pointLight = new THREE.PointLight(
 		0xffffff,
 		ssettings.get( 'planets', 'sunbrightness' ),
@@ -199,15 +154,17 @@ function init( window, isMobile, isApple ) {
 	scene.add( pointLight );
 	// var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
 	// scene.add( shadowHelper );
+	// solarSystem in Earth's ecliptic plane because that is
+	// what our computations produce
 	solarSystem.rotateOnAxis( xaxis, radians( j2000obliquity ) );
 
 	initStars();
 	constellationDisplay =
-        new ConstellationDisplay( infoTextGroup, planetInfoGroup, camera, renderer );
+        new ConstellationDisplay( infoTextGroup, /* planetInfoGroup, */ camera, renderer );
 
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
-	constellationDisplay.addConstellationLabels( camera.zoom );
+	constellationDisplay.addConstellationLabels();
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -267,10 +224,11 @@ function init( window, isMobile, isApple ) {
 			}
 
 		}
-		bands.orientBands( planet.northPole.phi, planet.northPole.theta );
-		DecoratedPlanet.homePlanet.computeOrbitalPole( unixtime, sph );
-		bands.orientEcliptic( sph.phi, sph.theta );
-		setCameraPosition();
+		bands.setPlanet( planet );
+		//bands.orientBands( planet.northPole.phi, planet.northPole.theta );
+		//DecoratedPlanet.homePlanet.computeOrbitalPole( unixtime, sph );
+		//bands.orientEcliptic( sph.phi, sph.theta );
+		//setCameraPosition();
 		camera.updateProjectionMatrix();
 		refresh();
 
@@ -402,142 +360,6 @@ function init( window, isMobile, isApple ) {
 
 	}
 
-
-	function addStars() {
-
-		var constell;
-		var constellList = [];
-
-		const zoom = ssettings.get( 'view', 'zoom' );
-		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
-		// what is this 1000 in terms of distance?
-		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
-		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
-
-		for ( let idx = 0; idx < allStars.length; idx ++ ) {
-
-			if ( ! allStars[ idx ].star ) {
-
-				let star =
-					new LabeledStar(
-						allStars[ idx ],
-						zoom,
-						colorLevel,
-						baseBrightness,
-						baseRadius
-					);
-				star.stardata = allStars[ idx ];
-				allStars[ idx ] = star;
-
-			} else {
-
-				allStars[ idx ].updateBrightnessAndRadius(
-					zoom,
-					colorLevel,
-					baseBrightness,
-					baseRadius
-				);
-
-			}
-
-			if ( allStars[ idx ].radius < .01 ) {
-
-				allStars[ idx ].removeFromGroup();
-
-			} else {
-
-				allStars[ idx ].addToGroup( group );
-
-			}
-
-		}
-
-		for ( constell in constellations ) {
-
-			if ( constellations.hasOwnProperty( constell ) ) {
-
-				constellList.push( constell );
-
-			}
-
-		}
-		// var stardata = constellations[ constell ].stars;
-
-		// for ( var idx = 0; idx < stardata.length; idx ++ ) {
-
-		// 	if ( ! stardata[ idx ].star ) {
-
-		// 		stardata[ idx ].star =
-		// 			new DecoratedStar( stardata[ idx ],
-		// 							   zoom,
-		// 							   colorLevel,
-		// 							   baseBrightness,
-		// 							   baseRadius
-		// 							 );
-		// 		stardata[ idx ].star.stardata = stardata[ idx ];
-		// 		constellationDisplay.addLabelsToStar( stardata[ idx ].star );
-
-		// 	} else {
-
-		// 		stardata[ idx ].star.updateBrightnessAndRadius(
-		// 			zoom,
-		// 			colorLevel,
-		// 			baseBrightness,
-		// 			baseRadius
-		// 		);
-
-		// 	}
-
-		// 	if ( stardata[ idx ].star.radius < .01 ) {
-
-		// 		stardata[ idx ].star.removeFromGroup();
-
-		// 	} else {
-
-		// 		stardata[ idx ].star.addToGroup( group );
-
-		// 	}
-
-		// }
-
-		// 	}
-
-		// }
-
-		var constellIdx = 0;
-		constellationDisplay.setUpDirection();
-		function addConstellLabel() {
-
-			const zoom = ssettings.get( 'view', 'zoom' );
-			var constell = constellList[ constellIdx ++ ];
-			var stardata = constellations[ constell ].stars;
-
-			for ( var idx = 0; idx < stardata.length; idx ++ ) {
-
-				let star = allStars[ stardata[ idx ] ].star;
-
-				// we can't do this till all the stars have been created;
-				// only label stars that appear
-				if ( star.mesh ) {
-
-					constellationDisplay.tryAddStarLabels( star, zoom );
-
-				}
-
-			}
-			if ( constellIdx < constellList.length ) {
-
-				setTimeout( addConstellLabel, 1 );
-				render();
-
-			}
-
-		}
-		setTimeout( addConstellLabel, 1 );
-
-	}
-
-
 	function refreshStarLabels( starLabels, planetLabels ) {
 
 		constellationDisplay.updateDisplay( starLabels, planetLabels );
@@ -662,6 +484,7 @@ function init( window, isMobile, isApple ) {
 			var timeNow = time.getTime();
 			ssettings.set( 'time', 'timeset', timeNow );
 			// setting time will trigger a refresh
+			// smaller interval with bigger zoom because so no visible jerk
 			setTimeout( refreshSeries, 5000 / camera.zoom );
 
 		}
@@ -1264,6 +1087,7 @@ export {
 export {
 	setTrueNorth,
 	setDirectionFromCompass,
-	needAlphaAdjustment,
 	setNoDOC,
+	doOrient,
+	absoluteOrientationHandler,
 } from './Compass.js';

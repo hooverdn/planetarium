@@ -162,10 +162,10 @@ class SSettings {
 
 	}
 
-	get( section, item ) {
+	get( section, item, defaultVal ) {
 
 		var sec = this.settings[ section ];
-		return sec ? sec[ item ] : undefined;
+		return sec ? sec[ item ] : defaultVal;
 
 	}
 
@@ -244,6 +244,9 @@ var defaultSettings = {
 		rate: 1,
 		timeset: 0,
 		stopped: false,
+	},
+	compass: {
+		correction: 500,
 	},
 };
 

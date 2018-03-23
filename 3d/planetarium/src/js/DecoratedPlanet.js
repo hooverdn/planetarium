@@ -17,6 +17,7 @@ import {
 
 import { bvToColor } from './DecoratedStar.js';
 import { ssettings } from './SSettings.js';
+import { time } from './SettingsControl.js';
 
 import Utils from './Utils.js';
 const sind = Utils.sind;
@@ -126,6 +127,8 @@ class DecoratedPlanet {
 	}
 
 	computeOrbitalPole( unixtime, sph ) {
+
+		unixtime = unixtime === undefined ? time.getTime() : unixtime;
 
 		let planet = this.planet;
 		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {

@@ -1,20 +1,17 @@
 
 import {
-	Frustum,
 	Group,
 	Vector3,
 } from 'three';
-import { allStars, mainStars, constellations, colors } from './constellations.js';
+import { allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
-import { unit, distance } from './Star.js';
+import { distance } from './Star.js';
 import StarLabel from './StarLabel.js';
-import ConstellationDisplay from './ConstellationDisplay.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
-let v3tmp2 = new Vector3();
 
 class LabeledStar extends DecoratedStar {
 
@@ -414,42 +411,29 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static getCameraFrustum( camera, frustum ) {
 
-		frustum = frustum || new Frustum();
-		frustum.setFromMatrix(
-			new THREE.Matrix4().multiplyMatrices(
-				camera.projectionMatrix,
-				camera.matrixWorldInverse
-			)
-		);
+	// static findOnscreenStars( frustum, candidates, onscreenStars ) {
 
-		return frustum;
+	// 	onscreenStars = onscreenStars || [];
 
-	}
+	// 	// It might make sense to have this one loop for short
+	// 	// candidate lists, like mainStars and to loop through
+	// 	// constellations whose box intersects the frustum when the
+	// 	// candidate list is longer, as for allStars.
 
-	static findOnscreenStars( frustum, candidates, onscreenStars ) {
+	// 	let len = candidates.length;
+	// 	for ( let idx = 0; idx < len; idx ++ ) {
 
-		onscreenStars = onscreenStars || [];
+	// 		let star = candidates[ idx ];
+	// 		if ( frustum.containsPoint( star.getPosition() ) ) {
 
-		// It might make sense to have this one loop for short
-		// candidate lists, like mainStars and to loop through
-		// constellations whose box intersects the frustum when the
-		// candidate list is longer, as for allStars.
+	// 			onscreenStars.push( star );
 
-		let len = candidates.length;
-		for ( let idx = 0; idx < len; idx ++ ) {
+	// 		}
 
-			let star = candidates[ idx ];
-			if ( frustum.containsPoint( star.getPosition() ) ) {
+	// 	}
 
-				onscreenStars.push( star );
-
-			}
-
-		}
-
-	}
+	// }
 
 	static setLabelPositionAndVisibility( camera, up, main ) {
 

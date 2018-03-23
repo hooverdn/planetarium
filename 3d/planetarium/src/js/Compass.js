@@ -22,8 +22,10 @@ function getCompassCorrection() {
 
 	if ( compassCorrection === undefined ) {
 
-		compassCorrection = ssettings.get( 'location', 'compassCorrection' );
-		compassCorrection = compassCorrection === undefined ? 0 : compassCorrection;
+		compassCorrection = ssettings.get( 'compass', 'correction' );
+		compassCorrection =
+			( compassCorrection === undefined || compassCorrection === 500 ) ?
+				0 : compassCorrection;
 
 	}
 
@@ -80,13 +82,14 @@ function requestCompassCorrection() {
 function setCompassCorrection( angle ) {
 
 	compassCorrection = angle;
-	ssettings.set( 'location', 'compassCorrection', compassCorrection );
+	ssettings.set( 'compass', 'correction', compassCorrection );
+	setDirectionFromCompass();
 
 }
 
 function clearCompassCorrection() {
 
-	setCompassCorrection( 0 );
+	setCompassCorrection( 500 );
 
 }
 
@@ -109,19 +112,23 @@ function setDirectionFromCompass() {
 
 function absoluteOrientationHandler( e ) {
 
-	if ( noDOC ) return;
+	if ( needAlphaAdjustment ) console.log( 'noDOC ' + noDOC );
+	if ( noDOC || ! needAlphaAdjustment ) return;
 
-	//useDeviceOrientation = true;
-	//cameraControl.disable();
+	e.stopPropagation();
+	e.preventDefault();
 
 	compassHeading = 360 - e.alpha + getCompassCorrection();
 
 }
 
+let doOrient = false;
 
 function deviceOrientationHandler( e ) {
 
-	if ( noDOC ) return;
+	if ( noDOC && ! doOrient ) return;
+
+	doOrient = false;
 
 	// we can't really tell if we are going to get device
 	// orientation events until we get them
@@ -133,9 +140,17 @@ function deviceOrientationHandler( e ) {
 		alphaAdjustment = e.alpha - e.webkitCompassHeading + getCompassCorrection();
 		needAlphaAdjustment = false;
 
-	} else if ( compassHeading && needAlphaAdjustment ) {
+	} else if ( needAlphaAdjustment ) {
 
-		alphaAdjustment = compassHeading - rawAlpha;
+		if ( e.absolute ) {
+
+			alphaAdjustment = getCompassCorrection();
+
+		} else {
+
+			alphaAdjustment = compassHeading - rawAlpha;
+
+		}
 		needAlphaAdjustment = false;
 
 	}
@@ -147,7 +162,7 @@ function deviceOrientationHandler( e ) {
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
 
 	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
-         Math.abs( e.beta - lastBeta ) > 1 ) {
+	     Math.abs( e.beta - lastBeta ) > 1 ) {
 
 		lastTrueAlpha = e.alpha;
 		lastBeta = e.beta;
@@ -177,12 +192,6 @@ function initOrientation( window, isMobile, isAppleIn ) {
 
 		}
 
-		if ( 'ondeviceorientationabsolute' in window ) {
-
-			window.addEventListener( 'deviceorientationabsolute', absoluteOrientationHandler, false );
-
-		}
-
 	}
 
 }
@@ -192,6 +201,7 @@ export {
 	requestCompassCorrection,
 	setTrueNorth,
 	setDirectionFromCompass,
-	needAlphaAdjustment,
-	setNoDOC
+	setNoDOC,
+	doOrient,
+	absoluteOrientationHandler
 };

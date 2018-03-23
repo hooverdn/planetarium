@@ -38,8 +38,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
         var isIOS = isApple && isMobile;
-
-        //var click = isApple || !isMobile ? 'click' : 'touchend';
         var click = 'touchend';
         
 
@@ -59,24 +57,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  var SC = DOGULEAN.SettingsControl;
       //DOGULEAN.disablePPointerEvents = false;
 
-
-		function useDoc( ev ) {
-
-			ev.stopPropagation();
-			DOGULEAN.setNoDOC( false );
-	        document.getElementById( 'set_compass_heading' ).style.display = 'block';
-			document.getElementById( 'compass' ).style.display = 'block';
-
-		}
-
-		function useDrag( ev ) {
-
-			ev.stopPropagation();
-			DOGULEAN.setNoDOC( true );
-			document.getElementById( 'set_compass_heading' ).style.display = 'none';
-			document.getElementById( 'compass' ).style.display = 'none';
-
-		}
 	</script>
     <style>
       body {
@@ -94,7 +74,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         height: auto;
       }
 
-      #settings {
+	  #controlButtons {
           display: none;
           position: absolute;
           left: 5;
@@ -102,11 +82,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           width: auto;
           height: auto;
           z-index: 995;
+		  background-color: transparent;
+	  }
+
+      .controlButton {
           background-color: #9090ff;
-          //color: silver;
-          //background: midnightblue;
-          //border: 1px solid purple;
-          //padding: 2px 4px 2px 4px;
       }
     </style>
 
@@ -485,8 +465,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <input type="button" id='settings' value="Setup">
-    </div>
+	  <div id="controlButtons">
+		<span><input type="button" id="settings" class="controlButton" value="Setup"></span>
+		<span><input type="button" id="orient" class="controlButton" value="Orient"></span>
+      </div>
+	</div>
 
     <script>
 
@@ -494,8 +477,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
             SC.setLocationValues();
 
-            settingsElem = document.getElementById( 'settings' );
-
+            var controlButtons = document.getElementById( 'controlButtons' );
+            var settingsElem = document.getElementById( 'settings' );
+            var orientElem = document.getElementById( 'orient' );
+			orientElem.style.display = 'none';
             document.getElementById( 'continue' ).addEventListener(
 				click,
 				function ( ev ) {
@@ -536,71 +521,95 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 						}
 
-						settingsElem.style.display = 'none';
+						controlButtons.style.display = 'none';
 						body_div.style.display = 'block';
 						body.style.overflow = 'scroll';
 
 					}, { once: true, passive: false } );
 
-					settingsElem.style.display = 'block';
+					orientElem.addEventListener( click, function ( ev ) {
+
+						ev.preventDefault();
+						ev.stopPropagation();
+						DOGULEAN.doOrient = true;
+
+					}, { passive: false } );
+
+					controlButtons.style.display = 'block';
+
 					DOGULEAN.refreshObj.refresh();
 
 				},
 				false
 			);
           
-
+			var useDOC = false;
+			var hasDOC = false;
 			if ( 'ondeviceorientationabsolute' in window ) {
 
-				window.addEventListener('deviceorientationabsolute', function ( e ) {
-              
-					document.getElementById( "useCompass_div" ).style.display = "block";
-					document.getElementById( "pointNorth_div" ).style.display = "none";
+				window.addEventListener(
+					'deviceorientationabsolute',
+					function (e) {
 
-				}, { once: true } );
+						console.log( 'deviceorientationabsolute' );
+						document.getElementById( "useCompass_div" ).style.display = "block";
+						document.getElementById( "pointNorth_div" ).style.display = "none";
+
+					},
+					{ once: true }
+
+				);
+				window.addEventListener(
+					'deviceorientationabsolute',
+					DOGULEAN.absoluteOrientationHandler,
+					{ passive: false }
+				);
 
 			}
-
 			if ( 'ondeviceorientation' in window ||
 				 ( isIOS && window.DeviceOrientationEvent ) ) {
 
 				function handler ( ev ) {
 
-					if ( isIOS && ev.webkitCompassHeading ) {
+					hasDOC = true;
+
+					if ( ( isIOS && ev.webkitCompassHeading ) || ev.absolute ) {
 
 						document.getElementById( "useCompass_div" ).style.display = "block";
 						document.getElementById( "pointNorth_div" ).style.display = "none";
 
 					}
-
-					if ( ev.alpha !== null ) {
-                  
-						document.getElementById( "view_div" ).style.display = "block";
-						document.getElementById( "no_view" ).style.display = "none";
-						document.getElementById( 'set_compass_heading' ).style.display = 'block';
-						document.getElementById( 'compass' ).style.display = 'block';
-						window.removeEventListener( 'deviceorientation', handler, false );
-
-					}
+					document.getElementById( "view_div" ).style.display = "block";
+					document.getElementById( "no_view" ).style.display = "none";
+					document.getElementById( 'set_compass_heading' ).style.display = 'block';
+					document.getElementById( 'compass' ).style.display = 'block';
 
 				}
-				window.addEventListener( 'deviceorientation', handler, false );
+				window.addEventListener(
+					'deviceorientation', handler,
+					{ once: true, passive: false }
+				);
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
 
 			}
       
-			var useCompass = DOGULEAN.ssettings.get( 'mobile', 'useCompass' );
 			var useCompassElem = document.getElementById( 'useCompass' );
+
 			var pointNorthElem1 = document.getElementById( 'pointNorth1' );
 			var pointNorthElem2 = document.getElementById( 'pointNorth2' );
 
-			useCompassElem.checked = useCompass;
-			pointNorthElem1.checked = !useCompass;
-			pointNorthElem2.checked = !useCompass;
+			orientElem.style.display =
+				!useDOC && hasDOC ? 'inline' : 'none';
 
 			useCompassElem.addEventListener( click, function ( ev ) {
 
 				ev.stopPropagation();
-				DOGULEAN.needAlphaAdjustment = true;
+				DOGULEAN.setDirectionFromCompass();
+				DOGULEAN.doOrient = true;
 
 			} );
 
@@ -608,12 +617,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 				ev.stopPropagation();
 				DOGULEAN.setTrueNorth();
+				DOGULEAN.doOrient = true;
 
 			} );
 			pointNorthElem2.addEventListener( click, function ( ev ) {
 
 				ev.stopPropagation();
 				DOGULEAN.setTrueNorth();
+				DOGULEAN.doOrient = true;
 
 			} );
 
@@ -644,6 +655,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			DOGULEAN.disablePPointerEvents = true;
 			DOGULEAN.disableMouseEvents = isMobile;
 			DOGULEAN.useDoc = false;
+
+			function useDoc( ev ) {
+
+				ev.stopPropagation();
+				DOGULEAN.setNoDOC( false );
+				orientElem.style.display = 'none';
+
+			}
+
+			function useDrag( ev ) {
+
+				ev.stopPropagation();
+				DOGULEAN.setNoDOC( true );
+				orientElem.style.display = hasDOC ? 'inline' : 'none';
+
+			}
 
 			document.getElementById( 'useDoc' ).addEventListener( 'click', useDoc );
 			document.getElementById( 'useDrag' ).addEventListener( 'click', useDrag );
