@@ -53,7 +53,7 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 
 }
 
-import { requestCompassCorrection, initOrientation } from './Compass.js';
+import { requestCompassCorrection } from './Orientation.js';
 
 
 class SettingsControl {
@@ -584,4 +584,4 @@ class SettingsControl {
 }
 
 export default SettingsControl;
-export { time, ssettings, initOrientation };
+export { time };

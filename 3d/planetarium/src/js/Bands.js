@@ -178,4 +178,18 @@ class Bands {
 
 }
 
+Bands.prototype.setPlanet = function () {
+
+	const sph = new THREE.Spherical();
+
+	return function ( planet ) {
+
+		this.orientBands( planet.northPole.phi, planet.northPole.theta );
+		planet.computeOrbitalPole( undefined, sph );
+		this.orientEcliptic( sph.phi, sph.theta );
+
+	};
+
+}();
+
 export default Bands;

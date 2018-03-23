@@ -27,7 +27,6 @@ import {
 	Spherical,
 	Vector3
 } from 'three';
-import { planets } from './DecoratedPlanet.js';
 
 import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
@@ -38,16 +37,13 @@ import { allStars, constellations } from './constellations.js';
 import Utils from './Utils.js';
 let radians = Utils.radians;
 
-import Geometry from './Geometry.js';
-import * as numeric from 'numericjs';
-
 let baseOpacity = 0.9;
 let baseStarScaleFactor = distance / 1000;
 
 
 class ConstellationDisplay {
 
-	constructor( infoTextGroup, planetInfoGroup, camera, renderer ) {
+	constructor( infoTextGroup, /* planetInfoGroup,*/ camera, renderer ) {
 
 		this.infoTextGroup = infoTextGroup;
 		this.camera = camera;
@@ -65,7 +61,7 @@ class ConstellationDisplay {
 		this.infoTextGroup.add( this.letterGroup );
 		this.infoTextGroup.add( this.shortNameGroup );
 
-		this.planetInfoGroup = planetInfoGroup;
+		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroups.push( LabeledStar.shortNameGroup );
 		this.displayGroups.push( LabeledStar.letterGroup );
 
@@ -99,7 +95,7 @@ class ConstellationDisplay {
 				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, idx === 0 );
 				this.displayGroups[ idx ].visible = true;
 				this.commonGroup.visible = true;
-				this.planetInfoGroup.visible = ( idx === 0 );
+				//this.planetInfoGroup.visible = ( idx === 0 );
 
 			} else {
 
@@ -111,7 +107,7 @@ class ConstellationDisplay {
 		if ( this.displayOff() ) {
 
 			this.commonGroup.visible = false;
-			this.planetInfoGroup.visible = false;
+			//this.planetInfoGroup.visible = false;
 
 		}
 
@@ -187,6 +183,7 @@ class ConstellationDisplay {
 
 	orientConstellationLabels( constellation, zoom ) {
 
+		zoom = zoom || this.camera.zoom;
 		var starScaleFactor = baseStarScaleFactor / Math.max( 1, zoom - 0.2 );
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
@@ -204,6 +201,8 @@ class ConstellationDisplay {
 	}
 
 	addConstellationLabels( zoom ) {
+
+		zoom = zoom || this.camera.zoom;
 
 		var constell;
 		var labelObj, labelPos;
@@ -252,139 +251,140 @@ class ConstellationDisplay {
 
 	}
 
-	constellationHasOnscreenStar( constellation, frustum ) {
+	// constellationHasOnscreenStar( constellation, frustum ) {
 
-		let stars = constellation.stars;
-		for ( let idx = 0; idx < stars.length; idx ++ ) {
+	// 	let stars = constellation.stars;
+	// 	for ( let idx = 0; idx < stars.length; idx ++ ) {
 
-			let star = allStars[ stars[ idx ] ];
-			if ( star.letter && frustum.containsPoint( star.getPosition() ) ) {
+	// 		let star = allStars[ stars[ idx ] ];
+	// 		if ( star.letter && frustum.containsPoint( star.getPosition() ) ) {
 
-				return true;
+	// 			return true;
 
-			}
+	// 		}
 
-		}
-		return false;
+	// 	}
+	// 	return false;
 
-	}
+	// }
 
-	positionConstellationLabels() {
+	// positionConstellationLabels() {
 
-		let frustum = LabeledStar.getCameraFrustum( this.camera );
+	// 	let frustum = LabeledStar.getCameraFrustum( this.camera );
 
-		for ( let constell in constellations ) {
+	// 	for ( let constell in constellations ) {
 
-			if ( constellations.hasOwnProperty( constell ) && constell !== '' ) {
+	// 		if ( constellations.hasOwnProperty( constell ) && constell !== '' ) {
 
-				let constellation = constellations[ constell ];
-				if ( frustum.intersectsBox( constellation.box ) &&
-					 this.constellationHasOnscreenStar( constellation, frustum ) ) {
+	// 			let constellation = constellations[ constell ];
+	// 			if ( frustum.intersectsBox( constellation.box ) ) { // &&
 
-					for ( var idx = 0; idx < constellation.labelPos.length; idx ++ ) {
+	// 				//this.constellationHasOnscreenStar( constellation, frustum ) ) {
 
-						let pos = constellation.labelPos[ idx ];
-						//let pos = constellation.labelObjs[ 0 ].getPosition();
-						let f = ConstellationDisplay.constellationDistanceFunction(
-							constell, frustum, this.camera.zoom
-						);
-						let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
-						let soln = result.solution;
-						pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
-						pos.multiplyScalar( distance / pos.length() );
-						constellation.labelObjs[ idx ].getPosition().copy( pos );
+	// 				for ( var idx = 0; idx < constellation.labelPos.length; idx ++ ) {
 
-						if ( constellation.labelObjs[ idx ].parent !== this.commonGroup ) {
+	// 					let pos = constellation.labelPos[ idx ];
+	// 					//let pos = constellation.labelObjs[ 0 ].getPosition();
+	// 					let f = ConstellationDisplay.constellationDistanceFunction(
+	// 						constell, frustum, this.camera.zoom
+	// 					);
+	// 					let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
+	// 					let soln = result.solution;
+	// 					pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
+	// 					pos.multiplyScalar( distance / pos.length() );
+	// 					constellation.labelObjs[ idx ].getPosition().copy( pos );
 
-							constellation.labelObjs[ idx ].setVisible( true, this.commonGroup );
+	// 					if ( constellation.labelObjs[ idx ].parent !== this.commonGroup ) {
 
-						}
+	// 						constellation.labelObjs[ idx ].setVisible( true, this.commonGroup );
 
-					}
+	// 					}
 
-				} else {
+	// 				}
 
-					// remove labels
-					let len = constellation.labelObjs.length;
-					for ( let idx = 0; idx < len; idx ++ ) {
+	// 			} else {
 
-						constellation.labelObjs[ idx ].setVisible( false, this.commonGroup );
+	// 				// remove labels
+	// 				let len = constellation.labelObjs.length;
+	// 				for ( let idx = 0; idx < len; idx ++ ) {
 
-					}
+	// 					constellation.labelObjs[ idx ].setVisible( false, this.commonGroup );
 
-				}
+	// 				}
 
-			}
+	// 			}
 
-		}
+	// 		}
 
-	}
+	// 	}
 
-	static constellationDistanceFunction( constell, frustum, zoom ) {
+	// }
 
-		return function ( position ) {
+	// static constellationDistanceFunction( constell, frustum, zoom ) {
 
-			let pos = new Vector3( position[ 0 ], position[ 1 ], position[ 2 ] );
-			pos.multiplyScalar( distance / pos.length() );
-			let val = 0;
+	// 	return function ( position ) {
 
-			for ( let constell2 in constellations ) {
+	// 		let pos = new Vector3( position[ 0 ], position[ 1 ], position[ 2 ] );
+	// 		pos.multiplyScalar( distance / pos.length() );
+	// 		let val = 0;
 
-				if ( constellations.hasOwnProperty( constell2 ) && constell2 !== '' ) {
+	// 		for ( let constell2 in constellations ) {
 
-					let isConstell = constell === constell2;
-					let constellation = constellations[ constell2 ];
-					if ( frustum.intersectsBox( constellation.box ) ) {
+	// 			if ( constellations.hasOwnProperty( constell2 ) && constell2 !== '' ) {
 
-						let starList = constellation.stars;
-						let len = starList.length;
-						for ( let idx = 0; idx < len; idx ++ ) {
+	// 				let isConstell = constell === constell2;
+	// 				let constellation = constellations[ constell2 ];
+	// 				if ( frustum.intersectsBox( constellation.box ) ) {
 
-							let star = allStars[ starList[ idx ] ];
-							let pos2 = star.getPosition();
-							if ( star.letter && frustum.containsPoint( pos2 ) ) {
+	// 					let starList = constellation.stars;
+	// 					let len = starList.length;
+	// 					for ( let idx = 0; idx < len; idx ++ ) {
 
-								let distSq = zoom * pos.distanceToSquared( pos2 );
-								if ( isConstell ) {
+	// 						let star = allStars[ starList[ idx ] ];
+	// 						let pos2 = star.getPosition();
+	// 						if ( star.letter && frustum.containsPoint( pos2 ) ) {
 
-									val += 1.0e16 / distSq;
-									val += pos.distanceToSquared( pos2 ) * 1.0e-16;
+	// 							let distSq = zoom * pos.distanceToSquared( pos2 );
+	// 							if ( isConstell ) {
 
-								} else {
+	// 								val += 1.0e16 / distSq;
+	// 								val += pos.distanceToSquared( pos2 ) * 1.0e-16;
 
-									val += 1.0e18 / distSq;
+	// 							} else {
 
-								}
-								if ( isNaN( val ) ) val = Infinity;
+	// 								val += 1.0e18 / distSq;
 
-							}
+	// 							}
+	// 							if ( isNaN( val ) ) val = Infinity;
 
-							// off-screen label penalty
-							let planes = frustum.planes;
-							let len = planes.length;
-							let penalty = 0;
-							for ( let idx = 0; idx < len; idx ++ ) {
+	// 						}
 
-								let dist = planes[ idx ].distanceToPoint( pos );
-								if ( dist < 0 ) penalty -= dist;
+	// 						// off-screen label penalty
+	// 						let planes = frustum.planes;
+	// 						let len = planes.length;
+	// 						let penalty = 0;
+	// 						for ( let idx = 0; idx < len; idx ++ ) {
 
-							}
+	// 							let dist = planes[ idx ].distanceToPoint( pos );
+	// 							if ( dist < 0 ) penalty -= dist;
 
-							val += penalty * 1.0e-8;
+	// 						}
 
-						}
+	// 						val += penalty * 1.0e-8;
 
-					}
+	// 					}
 
-				}
+	// 				}
 
-			}
+	// 			}
 
-			return val;
+	// 		}
 
-		};
+	// 		return val;
 
-	}
+	// 	};
+
+	// }
 
 }
 

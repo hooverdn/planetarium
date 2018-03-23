@@ -6,8 +6,14 @@ import { ssettings } from './SSettings.js';
 
 let compassHeading = 0;
 
+/**
+ *  Flag indicating that we should set alpha adjustment, either
+ *  because we just opened the page or because the user pressed the
+ *  "Use Compass" button.
+ */
 let needAlphaAdjustment = true;
 let alphaAdjustment = 0;
+/** Compass correction as returned by a call to NOAA. */
 let compassCorrection = undefined;
 let noDOC = false;
 let isApple = false;
@@ -22,8 +28,10 @@ function getCompassCorrection() {
 
 	if ( compassCorrection === undefined ) {
 
-		compassCorrection = ssettings.get( 'location', 'compassCorrection' );
-		compassCorrection = compassCorrection === undefined ? 0 : compassCorrection;
+		compassCorrection = ssettings.get( 'compass', 'correction' );
+		compassCorrection =
+			( compassCorrection === undefined || compassCorrection === 500 ) ?
+				0 : compassCorrection;
 
 	}
 
@@ -80,13 +88,14 @@ function requestCompassCorrection() {
 function setCompassCorrection( angle ) {
 
 	compassCorrection = angle;
-	ssettings.set( 'location', 'compassCorrection', compassCorrection );
+	ssettings.set( 'compass', 'correction', compassCorrection );
+	setDirectionFromCompass();
 
 }
 
 function clearCompassCorrection() {
 
-	setCompassCorrection( 0 );
+	setCompassCorrection( 500 );
 
 }
 
@@ -106,22 +115,34 @@ function setDirectionFromCompass() {
 
 }
 
-
+/**
+ *  Get compass direction in case DeviceOrientationEvents are relative.
+ */
 function absoluteOrientationHandler( e ) {
 
-	if ( noDOC ) return;
+	if ( needAlphaAdjustment ) console.log( 'noDOC ' + noDOC );
+	if ( noDOC || ! needAlphaAdjustment ) return;
 
-	//useDeviceOrientation = true;
-	//cameraControl.disable();
+	e.stopPropagation();
+	e.preventDefault();
 
 	compassHeading = 360 - e.alpha + getCompassCorrection();
 
 }
 
+/**
+ *  Indicates that we should orient the view once even if we are not
+ *  using DOC; for example if the user pressed the orient button or
+ *  "one of the buttons to orient using compass or to manually set
+ *  north.
+ */
+let doOrient = false;
 
 function deviceOrientationHandler( e ) {
 
-	if ( noDOC ) return;
+	if ( noDOC && ! doOrient ) return;
+
+	doOrient = false;
 
 	// we can't really tell if we are going to get device
 	// orientation events until we get them
@@ -133,9 +154,17 @@ function deviceOrientationHandler( e ) {
 		alphaAdjustment = e.alpha - e.webkitCompassHeading + getCompassCorrection();
 		needAlphaAdjustment = false;
 
-	} else if ( compassHeading && needAlphaAdjustment ) {
+	} else if ( needAlphaAdjustment ) {
 
-		alphaAdjustment = compassHeading - rawAlpha;
+		if ( e.absolute ) {
+
+			alphaAdjustment = getCompassCorrection();
+
+		} else {
+
+			alphaAdjustment = compassHeading - rawAlpha;
+
+		}
 		needAlphaAdjustment = false;
 
 	}
@@ -147,7 +176,7 @@ function deviceOrientationHandler( e ) {
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
 
 	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
-         Math.abs( e.beta - lastBeta ) > 1 ) {
+	     Math.abs( e.beta - lastBeta ) > 1 ) {
 
 		lastTrueAlpha = e.alpha;
 		lastBeta = e.beta;
@@ -162,36 +191,12 @@ function deviceOrientationHandler( e ) {
 
 }
 
-function initOrientation( window, isMobile, isAppleIn ) {
-
-	isApple = !! isAppleIn;
-
-	// We need this check because otherwise we get an "elevation 0" event on
-	// webkit browsers.
-	if ( isMobile ) {
-
-		if ( 'ondeviceorientation' in window ||
-			 ( isApple && window.DeviceOrientationEvent ) ) {
-
-			window.addEventListener( 'deviceorientation', deviceOrientationHandler, false );
-
-		}
-
-		if ( 'ondeviceorientationabsolute' in window ) {
-
-			window.addEventListener( 'deviceorientationabsolute', absoluteOrientationHandler, false );
-
-		}
-
-	}
-
-}
-
 export {
-	initOrientation,
 	requestCompassCorrection,
 	setTrueNorth,
 	setDirectionFromCompass,
-	needAlphaAdjustment,
-	setNoDOC
+	setNoDOC,
+	doOrient,
+	absoluteOrientationHandler,
+	deviceOrientationHandler,
 };

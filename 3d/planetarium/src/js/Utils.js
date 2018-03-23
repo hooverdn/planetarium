@@ -25,6 +25,7 @@ import {
 
 	Box2,
 	Euler,
+	Frustum,
 	Quaternion,
 	Spherical,
 	Vector2,
@@ -253,6 +254,20 @@ class Utils {
 		Utils.screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer, end );
 
 		return end.sub( start ).normalize();
+
+	}
+
+	static getCameraFrustum( camera, frustum ) {
+
+		frustum = frustum || new Frustum();
+		frustum.setFromMatrix(
+			new THREE.Matrix4().multiplyMatrices(
+				camera.projectionMatrix,
+				camera.matrixWorldInverse
+			)
+		);
+
+		return frustum;
 
 	}
 
