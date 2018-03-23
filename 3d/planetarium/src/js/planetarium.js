@@ -24,11 +24,10 @@
 
 import * as THREE from 'three';
 import { webgl, getWebGLErrorMessage } from 'Detector';
-import SettingsControl, {
-	ssettings,
-	time,
-} from './SettingsControl.js';
+import { ssettings, } from './SSettings.js';
+import SettingsControl, { time, } from './SettingsControl.js';
 import Bands from './Bands.js';
+import Viewer from './Viewer.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -46,8 +45,6 @@ import { initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
-
-const radians = Utils.radians;
 
 let disablePPointerEvents = window.disablePPointerEvents;
 let disableMouseEvents = window.disableMouseEvents;
@@ -82,10 +79,9 @@ let controls = null;
 let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile, isApple ) {
+function init( window, isMobile ) {
 
 	SettingsControl.initValues();
-	//initOrientation( window, isMobile, isApple );
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
@@ -95,21 +91,12 @@ function init( window, isMobile, isApple ) {
 	scene.background = new THREE.Color( 0x000000 );
 	//var shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
-	var cameraGroup = new THREE.Group();
-	cameraGroup.name = 'cameraGroup';
-	// To move the camera and the NESW markers together.
-	let cameraInnerGroup = new THREE.Group();
-	cameraGroup.add( cameraInnerGroup );
-	var camera = new THREE.PerspectiveCamera( fov, window.innerWidth / window.innerHeight,
-											  0.00001, 1.3 * distance );
-	// We get snapback problems dragging the view if we don't put the
-	// camera up a bit (!?)
-	camera.position.set( 0, 0.5 * camera.near, 0 );
-	var cameraHelper = new THREE.Object3D();
-	cameraHelper.visible = false;
-	camera.helper = cameraHelper;
-	cameraInnerGroup.add( camera );
-	cameraInnerGroup.add( cameraHelper );
+	var viewer = Viewer.createViewer(
+		fov,
+		window.innerWidth / window.innerHeight,
+		0.00001,
+		1.3 * distance
+	);
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
@@ -155,11 +142,12 @@ function init( window, isMobile, isApple ) {
 	// scene.add( shadowHelper );
 	// solarSystem in Earth's ecliptic plane because that is
 	// what our computations produce
-	solarSystem.rotateOnAxis( xaxis, radians( j2000obliquity ) );
+	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 
 	initStars();
 	constellationDisplay =
-        new ConstellationDisplay( infoTextGroup, /* planetInfoGroup, */ camera, renderer );
+        new ConstellationDisplay( infoTextGroup, /* planetInfoGroup, */
+								  viewer.camera, renderer );
 
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
@@ -172,105 +160,21 @@ function init( window, isMobile, isApple ) {
 	// The extra is to keep rounding errors in position of earth
 	// from putting camera underground.
 
-	setHomePlanet( ssettings.get( 'location', 'planet' ) );
 
-	function setHomePlanet( planetName ) {
+	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
+	bands.setPlanet( viewer.homePlanet );
 
-		let planet = planets[ planetName ];
-		let oldHomePlanet = DecoratedPlanet.homePlanet;
-		DecoratedPlanet.homePlanet = planet;
-		planet.updateRadius();
-		planet.updateColor();
-		switch ( planet.name ) {
-
-		case 'Earth':
-			planets.moon.updateRadius();
-			break;
-
-		case 'Moon':
-			planets.earth.updateRadius();
-			break;
-
-		default:
-			break;
-
-		}
-
-		planet.group.add( cameraGroup );
-		cameraInnerGroup.position.set(
-			0,
-			ssettings.get( 'location', 'altitude' ) * planet.eqRadius * 1.001,
-			0
-		);
-		planet.group.updateMatrixWorld();
-		if ( oldHomePlanet ) {
-
-			oldHomePlanet.updateRadius();
-			oldHomePlanet.updateColor();
-			switch ( oldHomePlanet.name ) {
-
-			case 'Earth':
-				planets.moon.updateRadius();
-				break;
-
-			case 'Moon':
-				planets.earth.updateRadius();
-				break;
-
-			default:
-				break;
-
-			}
-
-		}
-		bands.setPlanet( planet );
-		//bands.orientBands( planet.northPole.phi, planet.northPole.theta );
-		//DecoratedPlanet.homePlanet.computeOrbitalPole( unixtime, sph );
-		//bands.orientEcliptic( sph.phi, sph.theta );
-		//setCameraPosition();
-		camera.updateProjectionMatrix();
-		refresh();
-
-	}
-
-	function setLatLong( obj, latitude, longitude ) {
-
-		latitude = Math.PI / 2 - radians( latitude );
-		longitude = radians( longitude );
-
-		var euler =
-            new THREE.Euler( 0, longitude, - latitude );
-
-		obj.setRotationFromEuler( euler );
-
-	}
-
-	function rotate( obj, elevation, rotation ) {
-
-		var euler =
-            new THREE.Euler(
-				elevation,
-				- rotation + Math.PI / 2,
-				0,
-				'YXZ'
-			);
-
-		// assumes center at origin
-		obj.setRotationFromEuler( euler );
-
-	}
-
-	setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
+	viewer.setLatLong( ssettings.get( 'location', 'latitude' ),
 		ssettings.get( 'location', 'longitude' ) );
-	rotate(
-		camera,
-		radians( ssettings.get( 'view', 'elevation' ) ),
-		radians( ssettings.get( 'view', 'rotation' ) )
+	viewer.rotateDegrees(
+		ssettings.get( 'view', 'elevation' ),
+		ssettings.get( 'view', 'rotation' )
 	);
-	camera.zoom = ssettings.get( 'view', 'zoom' );
-	camera.updateProjectionMatrix();
+	viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+	viewer.updateProjectionMatrix();
+	refresh();
 
-	controls = new Controls( camera, renderer );
+	controls = new Controls( viewer.camera, renderer );
 
 	var options1 = { passive: false };
 	//var options = { capture: true, passive: false };
@@ -342,7 +246,7 @@ function init( window, isMobile, isApple ) {
 		neptune = planets.neptune;
 
 		LabeledStar.initStars( zoom, colorLevel, baseBrightness, baseRadius, group );
-		ShadowStar.init( camera );
+		ShadowStar.init( viewer.camera );
 
 	}
 
@@ -406,7 +310,7 @@ function init( window, isMobile, isApple ) {
 
 		if ( ! isMobile ) {
 
-			getPositionInSolarSystem( camera, pos );
+			getPositionInSolarSystem( viewer.camera, pos );
 			SettingsControl.setPlanetLocations( unixtime, pos, DecoratedPlanet.homePlanet );
 
 		}
@@ -420,7 +324,7 @@ function init( window, isMobile, isApple ) {
 		var unixtime = time.getTime();
 		redrawPlanets( unixtime );
 
-		setCameraPosition();
+		viewer.setCameraPosition();
 
 	}
 
@@ -436,21 +340,9 @@ function init( window, isMobile, isApple ) {
 
 	}
 
-	/**
-     *  Set position of group so camera is still on earth, and
-     *  update camera position to take account of rotation of
-     *  earth.
-     */
-	function setCameraPosition() {
-
-		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ),
-			ssettings.get( 'location', 'longitude' ) );
-
-	}
-
 	function render() {
 
-		renderer.render( scene, camera );
+		renderer.render( scene, viewer.camera );
 
 	}
 
@@ -484,7 +376,7 @@ function init( window, isMobile, isApple ) {
 			ssettings.set( 'time', 'timeset', timeNow );
 			// setting time will trigger a refresh
 			// smaller interval with bigger zoom because so no visible jerk
-			setTimeout( refreshSeries, 5000 / camera.zoom );
+			setTimeout( refreshSeries, 5000 / viewer.getZoom() );
 
 		}
 
@@ -588,8 +480,8 @@ function init( window, isMobile, isApple ) {
 		tmE.position.x = - 0.035;
 		tmE.position.y = 0;
 		tmE.position.z = - 5;
-		tmE.lookAt( camera.position );
-		cameraInnerGroup.add( tmE );
+		tmE.lookAt( viewer.camera.position );
+		viewer.cameraInnerGroup.add( tmE );
 
 		var tgN = new THREE.TextGeometry( 'N', {
 			font: font,
@@ -600,8 +492,8 @@ function init( window, isMobile, isApple ) {
 		tmN.position.x = - 5;
 		tmN.position.y = 0;
 		tmN.position.z = 0.04;
-		tmN.lookAt( camera.position );
-		cameraInnerGroup.add( tmN );
+		tmN.lookAt( viewer.camera.position );
+		viewer.cameraInnerGroup.add( tmN );
 
 		var tgW = new THREE.TextGeometry( 'W', {
 			font: font,
@@ -612,8 +504,8 @@ function init( window, isMobile, isApple ) {
 		tmW.position.x = 0.055;
 		tmW.position.y = 0;
 		tmW.position.z = 5;
-		tmW.lookAt( camera.position );
-		cameraInnerGroup.add( tmW );
+		tmW.lookAt( viewer.camera.position );
+		viewer.cameraInnerGroup.add( tmW );
 
 		var tgS = new THREE.TextGeometry( 'S', {
 			font: font,
@@ -624,8 +516,8 @@ function init( window, isMobile, isApple ) {
 		tmS.position.x = 5;
 		tmS.position.y = 0;
 		tmS.position.z = - 0.03;
-		tmS.lookAt( camera.position );
-		cameraInnerGroup.add( tmS );
+		tmS.lookAt( viewer.camera.position );
+		viewer.cameraInnerGroup.add( tmS );
 
 		var nameGeom = new THREE.TextGeometry(
 			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
@@ -637,8 +529,8 @@ function init( window, isMobile, isApple ) {
 		nameMesh.position.x = - 0.22;
 		nameMesh.position.y = - 0.15;
 		nameMesh.position.z = - 5;
-		nameMesh.lookAt( camera.position );
-		cameraInnerGroup.add( nameMesh );
+		nameMesh.lookAt( viewer.camera.position );
+		viewer.cameraInnerGroup.add( nameMesh );
 
 		render();
 
@@ -646,8 +538,8 @@ function init( window, isMobile, isApple ) {
 
 	function onWindowResize() {
 
-		camera.aspect = window.innerWidth / window.innerHeight;
-		camera.updateProjectionMatrix();
+		viewer.camera.aspect = window.innerWidth / window.innerHeight;
+		viewer.camera.updateProjectionMatrix();
 
 		renderer.setSize( window.innerWidth, window.innerHeight );
 
@@ -707,7 +599,7 @@ function init( window, isMobile, isApple ) {
 		mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( mouse, camera );
+		raycaster.setFromCamera( mouse, viewer.camera );
 
 		let msg = document.getElementById( 'msg' );
 		if ( msg === null ) return; // nothing to do
@@ -720,7 +612,7 @@ function init( window, isMobile, isApple ) {
 		var unixtime = time.getTime();
 		if ( intersections.length > 0 ) {
 
-			getPositionInSolarSystem( camera, pos );
+			getPositionInSolarSystem( viewer.camera, pos );
 
 		}
 		for ( var idx = 0; idx < intersections.length; idx ++ ) {
@@ -897,71 +789,65 @@ function init( window, isMobile, isApple ) {
 
 	ssettings.addListener( 'location', 'planet', function () {
 
-		setHomePlanet( ssettings.get( 'location', 'planet' ) );
+		viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
+		bands.setPlanet( viewer.homePlanet );
+		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
-		setLatLong( cameraGroup, e, ssettings.get( 'location', 'longitude' ) );
-		camera.updateProjectionMatrix();
+		viewer.setLatLong( e, ssettings.get( 'location', 'longitude' ) );
+		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
-		setLatLong( cameraGroup, ssettings.get( 'location', 'latitude' ), e );
-		camera.updateProjectionMatrix();
+		viewer.setLatLong( ssettings.get( 'location', 'latitude' ), e );
+		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
 		SettingsControl.setNumber( 'location', 'altitude', val );
-		let planet = DecoratedPlanet.homePlanet;
-		if ( planet ) {
-
-			cameraInnerGroup.position.set(
-				0,
-				val * planet.eqRadius * 1.001,
-				0
-			);
-
-		}
+		viewer.setAltitude( val );
+		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
-		setLatLong( cameraGroup,
-			ssettings.get( 'location', 'latitude' ),
-			ssettings.get( 'location', 'longitude' ) );
-		camera.updateProjectionMatrix();
+		viewer.setCameraPosition();
+		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
 		SettingsControl.setNumber( 'view', 'elevation', elev );
-		rotate( camera,
-			radians( elev ),
-			radians( ssettings.get( 'view', 'rotation' ) ) );
+		viewer.rotateDegrees(
+			elev,
+			ssettings.get( 'view', 'rotation' )
+		);
 		refresh();
 
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
 		SettingsControl.setNumber( 'view', 'rotation', rot );
-		rotate( camera,
-			radians( ssettings.get( 'view', 'elevation' ) ),
-			radians( rot ) );
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			rot
+		);
 		refresh();
 
 	} );
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
 		SettingsControl.setNumber( 'view', 'zoom', val );
-		camera.zoom = val;
-		camera.updateProjectionMatrix();
+		viewer.setZoom( val );
+		viewer.updateProjectionMatrix();
 		bands.setZoom( val );
 		//redraw();
 		//render();
@@ -977,13 +863,14 @@ function init( window, isMobile, isApple ) {
 	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
-		rotate( camera,
-			radians( ssettings.get( 'view', 'elevation' ) ),
-			radians( ssettings.get( 'view', 'rotation' ) ) );
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			ssettings.get( 'view', 'rotation' )
+		);
 		bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
-		camera.zoom = ssettings.get( 'view', 'zoom' );
-		camera.updateProjectionMatrix();
+		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+		viewer.updateProjectionMatrix();
 		//redraw();
 		refresh( true, true );
 

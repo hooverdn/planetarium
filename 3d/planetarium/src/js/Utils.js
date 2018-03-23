@@ -37,6 +37,33 @@ let v3tmp = new Vector3();
 
 class Utils {
 
+	static setLatLong( obj, latitude, longitude ) {
+
+		latitude = Math.PI / 2 - Utils.radians( latitude );
+		longitude = Utils.radians( longitude );
+
+		var euler =
+            new THREE.Euler( 0, longitude, - latitude );
+
+		obj.setRotationFromEuler( euler );
+
+	}
+
+	static rotate( obj, elevation, rotation ) {
+
+		var euler =
+            new THREE.Euler(
+				elevation,
+				- rotation + Math.PI / 2,
+				0,
+				'YXZ'
+			);
+
+		// assumes center at origin (?)
+		obj.setRotationFromEuler( euler );
+
+	}
+
 	/**
 	 *  Rotate the object around the given point using the unit quaternion.
 	 */
