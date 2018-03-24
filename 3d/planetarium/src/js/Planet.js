@@ -26,7 +26,6 @@ import {
 	Vector3,
 } from 'three';
 import Utils from './Utils.js';
-import Geometry from './Geometry.js';
 import { moonElements } from './MoonRealOrbit.js';
 
 const sind = Utils.sind;

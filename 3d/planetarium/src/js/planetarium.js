@@ -40,7 +40,7 @@ import { unit, distance } from './Star.js';
 import LabeledStar from './LabeledStar';
 import ShadowStar from './ShadowStar.js';
 
-import ConstellationDisplay from './ConstellationDisplay.js';
+import LabelManager from './LabelManager.js';
 import { initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
@@ -50,7 +50,6 @@ let disablePPointerEvents = window.disablePPointerEvents;
 let disableMouseEvents = window.disableMouseEvents;
 
 let settingsElem = null;
-let constellationDisplay;
 
 const pos = new THREE.Vector3();
 
@@ -145,21 +144,17 @@ function init( window, isMobile ) {
 	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 
 	initStars();
-	constellationDisplay =
-        new ConstellationDisplay( infoTextGroup, /* planetInfoGroup, */
-								  viewer.camera, renderer );
+	let labelManager = LabelManager.createLabelManager(
+		infoTextGroup, /* planetInfoGroup, */
+		viewer.camera, renderer
+	);
 
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
-	constellationDisplay.addConstellationLabels();
+	labelManager.addConstellationLabels();
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
-
-	// position camera on earth
-	// The extra is to keep rounding errors in position of earth
-	// from putting camera underground.
-
 
 	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
@@ -189,7 +184,7 @@ function init( window, isMobile ) {
 
 	// star with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
-	if ( isMobile ) constellationDisplay.nextDisplayMode();
+	if ( isMobile ) labelManager.nextDisplayMode();
 
 
 	if ( ! disableMouseEvents ) {
@@ -259,13 +254,13 @@ function init( window, isMobile ) {
 		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
 
 		LabeledStar.updateStars( zoom, colorLevel, baseBrightness, baseRadius, group );
-		constellationDisplay.updateDisplay();
+		labelManager.updateDisplay();
 
 	}
 
 	function refreshStarLabels( starLabels, planetLabels ) {
 
-		constellationDisplay.updateDisplay( starLabels, planetLabels );
+		labelManager.updateDisplay( starLabels, planetLabels );
 
 	}
 
@@ -282,7 +277,7 @@ function init( window, isMobile ) {
 			if ( planet !== sun && planet !== homePlanet &&
 				 ! ( planet === moon && homePlanet === earth ) ) {
 
-				//constellationDisplay.addLabelToPlanet( planet );
+				//labelManager.addLabelToPlanet( planet );
 
 			}
 
@@ -760,7 +755,7 @@ function init( window, isMobile ) {
 
 		if ( dist < 10 ) {
 
-			constellationDisplay.nextDisplayMode();
+			labelManager.nextDisplayMode();
 			refresh();
 
 		} else {

@@ -40,8 +40,9 @@ let radians = Utils.radians;
 let baseOpacity = 0.9;
 let baseStarScaleFactor = distance / 1000;
 
+let labelManager = null;
 
-class ConstellationDisplay {
+class LabelManager {
 
 	constructor( infoTextGroup, /* planetInfoGroup,*/ camera, renderer ) {
 
@@ -67,6 +68,19 @@ class ConstellationDisplay {
 
 		this.displayMode = 0;
 		this.enabled = true;
+
+	}
+
+	static createLabelManager( infoTextGroup, camera, renderer ) {
+
+		labelManager = new LabelManager( infoTextGroup, camera, renderer );
+		return labelManager;
+
+	}
+
+	static getLabelManager() {
+
+		return labelManager;
 
 	}
 
@@ -285,7 +299,7 @@ class ConstellationDisplay {
 
 	// 					let pos = constellation.labelPos[ idx ];
 	// 					//let pos = constellation.labelObjs[ 0 ].getPosition();
-	// 					let f = ConstellationDisplay.constellationDistanceFunction(
+	// 					let f = LabelManager.constellationDistanceFunction(
 	// 						constell, frustum, this.camera.zoom
 	// 					);
 	// 					let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
@@ -389,7 +403,7 @@ class ConstellationDisplay {
 }
 
 Object.assign(
-	ConstellationDisplay.prototype,
+	LabelManager.prototype,
 	{
 
 		noDisplay: 0,
@@ -405,4 +419,4 @@ Object.assign(
 );
 
 
-export default ConstellationDisplay;
+export default LabelManager;

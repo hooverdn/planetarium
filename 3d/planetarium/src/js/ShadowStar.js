@@ -3,8 +3,8 @@ import {
 	Vector3,
 } from 'three';
 
-import { colors, constellations } from './constellations.js';
-import { unit, distance } from './Star.js';
+import { colors } from './constellations.js';
+import { distance } from './Star.js';
 import { planets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel from './StarLabel.js';
@@ -53,9 +53,7 @@ class ShadowStar {
 		this.normal = new Vector3();
 
 		// project a position at distance distance from camera
-		this.position.subVectors( planet.mesh.position, camera.position );
-		this.position.multiplyScalar( distance / this.position.length() );
-		this.position.add( camera.position );
+		this.updatePositionEtc();
 
 		this.main = true;
 
