@@ -52,6 +52,20 @@
           <li>
             You can drag the control panel by its top line.
           </li>
+		  <li>
+			<i>NEW!</i> You can choose what planet you are on,
+			including the Sun.  If the planet is not the Earth or the
+			Moon, then the main thrill of this is to see your planet
+			against the stars.  For that, there is an altitude setting
+			(altitude as a multiple of planet radius).  You want to
+			look down (set View/Elevation to -89) and then ramp the
+			altitude up (under "Viewer Location").  Another thrill is
+			to go to an outer planet, blow up planet size, and look at
+			the inner planets clustered around the Sun.  Lines of
+			latitude and longitude and the ecliptic will be drawn
+			appropriately for the planet you are on and the planet will
+			rotate at about the right speed.
+		  </li>
           <li>
             Besides the obvious sliders, select boxes, etc., anything
             that changes color when you mouse-over it can be clicked on
@@ -68,34 +82,15 @@
               <li>No labels.</li>
               <li>Planet names, constellation names, names of well-known
                 stars, letters of fairly bright stars.</li>
-              <li>Planet names, constellation names, letters of most
-                stars.</li>
+              <li>Constellation names, designations for stars, but no
+                planet names.  <i>All</i> stars will have labels in
+                this mode, but things will be rather cluttered and not
+                all labels will appear until you zoom in. </li>
             </ul>
+			
           </li>
           
         </ul>
-
-    <h2>New In This Version</h2>
-
-    This version adds two features meant to make the planetarium a
-    useful tool to use on a mobile device, to identify stars and
-    planets when you are actually looking at the stars.
-
-    <p>
-      <b>Labels for constellations, stars, and planets.</b>  The
-      existing method of identifying objects in the planetarium is to
-      hold the mouse over them, but that doesn't work on a touch-based
-      device.  Now, left-clicking or touching the screen will cycle
-      through three levels of labeling (none, some, a lot).
-      Constellations are color-coded.
-    </p>
-    <p>Labels also work for non-mobile devices.</p>
-    <p>
-      <b>Device orientation.</b>  On a mobile device, if the
-      planetarium knows the direction the device is pointing, it will
-      show that part of the sky.  (If it doesn't know the direction,
-      dragging on the screen will still change the view.)
-    </p>
 
     <h2>The Planetarium On Laptop or Desktop</h2>
     
@@ -124,9 +119,8 @@
 
     <h3>Controls and Settings in Detail</h3>
 
-    All settings except View/Zoom are saved so that if you reload the
-    page, or close it and then revisit it some time later, it will be
-    in the same state.
+    All settings are saved, so if you reload the page, or close it and
+    then revisit it some time later, it will be in the same state.
     
     <h4>Viewer Location</h4>
     By default, the Planetarium will try to use the HTML5 geolocate
@@ -261,11 +255,12 @@
 
     <p>
       <b>Planet Magnification</b> multiplies the apparent size of
-      planets other than the Sun, Moon, and Earth&mdash;you won't see
-      much without magnifying the planets and you won't see Uranus and
-      Neptune at all unless you turn magnification way up.  Moderate
-      magnifications will also let you make out the phases of Venus
-      and Mercury.
+      planets other than the current home planet, the Sun, possibly
+      the Moon or Earth&mdash;see Sun/Moon/Earth Magnification below.
+      You won't see much without magnifying the planets and you won't
+      see Uranus and Neptune at all unless you turn magnification way
+      up.  Moderate magnifications will also let you make out the
+      phases of Venus and Mercury.
     </p>
     <p>
       <b>Planet Color</b> has four options: Green, Blue, White, and Natural.  These
@@ -274,7 +269,7 @@
       <ul>
         <li>
           <b>Green</b>.  There are no green stars, so this makes the
-          planets easy to pick out.  This is the default.
+          planets easy to pick out.
         </li>
         <li>
           <b>Blue</b> makes the planets light blue.  If you are
@@ -285,21 +280,23 @@
           <b>White</b>, the  brightest.
         </li>
         <li>
-          <b>Natural</b> means that the planet has a color that I have
-          determined, by hand, from photographs, to be the "average
-          color" of the planet.  (If anyone knows of any
-          scientifically determined "mean colors" of planets, I would
-          like very much to hear about it.)
+          <b>Natural</b>.  Except for the Sun and Venus, for which I
+          do not have a good Mercator projection image, "natural" now
+		  represents each planet using an image of it.
         </li>
       </ul>
     </p>
     <p>
-      <b>Sun/Moon Magnification</b>.  At their real size Sun and
+      <b>Sun/Moon/Earth Magnification</b>.  At their real size Sun and
       Moon look too small&mdash;although they look big in the sky,
       but each subtends only half a degree.  The default magnification
       of 5 seems about right for normal use.  If Mercury is near the
       Sun but in front of it, turning up the Sun/Moon magnification may help
-      find Mercury as a small speck on the Sun.
+      find Mercury as a small speck on the Sun.  If the current home
+      planet is the Earth, then this setting affects the size of Sun
+      and Moon.  If the home planet is the Moon, then it affects the
+      size of Sun and Earth.  If the home planet is the Sun, it
+      doesn't affect anything.  Otherwise it affects only the Sun.
     </p>
     <p>
       <b>Sun Brightness</b>.  How to set the brightness of the Sun is
@@ -316,52 +313,73 @@
 
     <h3>The Basics</h3>
 
-    <p>Platforms: I moderately recent, middle-of-the-line or better
-        smartphone or tablet should do.  I have tried Android and iOS.
-        Android is better for the Planetarium.
-    <p>Browser: Use Chrome, Opera, or Safari.  (Mobile Firefox seems too slow.)
-    <p>When you open the Planetarium, a settings menu will
+    <p>Platforms: A moderately recent, middle-of-the-line or better
+        smartphone or tablet should do.
+    <p>Browser:
+	  <ul>
+		<li>On Android, use Chrome or Opera.  Opera seems best.
+		  Firefox is too slow.
+		<li>On iOS, Safari, Chrome, Firefox, and Opera all seem to be
+		  different skins on the same thing, so they are all equally
+		  good.
+	  </ul>
+    <p>When you open the Planetarium, a Mobile Setup menu will
       appear.
-    <p>You can get this menu at any time by touching the screen for
-      about a second.
-    <p>Dismiss the settings menu by touching "Dismiss".
+    <p>You can get this menu at any time by touching the "Setup"
+      button on the planetarium screen.
+    <p>Dismiss the setup menu by touching "Done Setup".
 
     <h3>Key items on the Menu</h3>
     <ol>
       <li>
-        Your location.  Touch "Set Location From GPS" whenever you
-        use the Planetarium far enough from your last location that it
-        matters.  This should work on all current mobile phones, but
-        not on an iPod Touch.  If
-        it doesn't work, you can touch "Viewer Location" and set it
-        manually, if you know your approximate latitude and longitude.
-      </li>
+        Your location.  Touch "Set Location From GPS" whenever you use
+        the Planetarium far enough from your last location that it
+        matters.  If it doesn't work, set it manually, if you know
+        your approximate latitude and longitude.
+		<br>You need to set at least an approximate location 
+		in order to see the sky as it is where you are.
+	  </li>
+	  <li>
+		If your phone has a gyroscope, under "Navigation" you will
+		have a choice about whether to use the automatic orientation
+		of your phone by the gyroscope ("Just point your device") or
+		not ("Drag one finger &hellip;").  If you have the choice,
+		normally you will want to choose "Just point &hellip;".
+	  </li>
       <li>
-        If your phone supports device orientation control, the view
-        will show the part of the sky that the end of your phone
-        is pointing at, <i>if</i> the Planetarium knows which way
-        north is.
+        If your phone supports device orientation control (has a
+        gyroscope), the view will show the part of the sky above the
+        point where the end of your phone is pointing, <i>if</i> the
+        Planetarium knows which way north is.
         <ul>
           <li>
             If your phone has a compass, the Planetarium will
             automatically find the direction it is pointing from that
             when the Planetarium opens.  If you think that the
             Planetarium's direction seems off, you may want to re-set
-            it.
+            it.  Stay away from any electrical or magnetic fields
+            (such as TVs or monitors) or from masses of magnetic metal
+            when using the compass.
           </li>
           <li>
             If your phone doesn't have a compass (e.g. if it is an
-            iPod touch), point the end of your phone north
-            (e.g. toward the north star) and press "Set True North".
-            This is usually more accurate than the compass anyway.
+            iPod touch) or if it is too much trouble getting the
+            compass to work properly, point the end of your phone
+            north (e.g. toward the north star) and press "Set True
+            North".
           </li>
         </ul>
       </li>
       <li>
-        "Toggle Full Screen".  On Android, this will get rid of the
-        address bar at the top, or else get it back when you want to
-        leave the page or reload.
+        On Android, when you leave this menu, the page will request to
+        go full screen, so (hopefully) you won't see the address bar
+        while looking at the stars.  Quite a lot of things will bump
+        you out of full screen, but if you want to you can get it back
+        by returning to this menu and dismissing it.
       </li>
+	  <li>
+		To learn the angle at which you need to hold the phone, try getting something
+        familiar, like the Sun, on the screen.
     </ol>
     The other items on the menu are the ones available on the
     desktop.  You probably don't want to fiddle a lot with the menu on
@@ -369,7 +387,7 @@
     want to use it now and then.
 
     <p><b>Note:</b>  On iOS, sliders and data entry boxes on submenus
-    of the settings menu are very small (I don't yet know why), but
+    of the settings menu are very small, but
     the system enlarges them if you touch them.
 
     <h3>Labeling Stars</h3>
@@ -377,7 +395,7 @@
     Touch the screen to change levels.
     <ol>
       <li>
-        Level 0: no labels.
+        Level 0 (default on desktop): no labels.
       </li>
       <li>
         Level 1 (the default on mobile devices): Names of well-known
@@ -385,7 +403,13 @@
         make out the shapes of constellations.
       </li>
       <li>
-        Level 2: Letters for most stars.
+        Level 2: Constellation names, designators for all
+                stars, but no planet names.  Things will be rather
+                cluttered and not all labels will appear until you
+                zoom in.  In particular, for stars that have no
+                designation but their bright star number, the number
+                will not appear until zoom is at least 1.8.
+
       </li>
     </ol>
 
@@ -552,19 +576,23 @@
               for the Planetarium.
             </li>
             <li>
-              Browser: Use Chrome, Opera, or Safari.  (Mobile Firefox seems too slow.)
+              Browser: <br>
+			  On Android, Opera is best.  Chrome is ok but
+              the view may slosh around a lot when you turn the
+              phone.  Mobile Firefox seems too slow.<br>
+			  On iOS, Opera, Chrome, and Firefox all seem to be
+			  different skins on Safari, i.e. all are equally good.
             </li>
             <li>
-              When you open the Planetarium, a settings menu will
+              When you open the Planetarium, a Mobile Setup menu will
               appear.
             </li>
             <li>
-              You can get this menu at any time by touching the screen for
-              about a second.
+              You can get this menu at any time by touching the
+              "Setup" button.
             </li>
             <li>
-              Dismiss the settings menu by touching "Dismiss" or by touching
-              a part of the screen off the menu.
+              Dismiss the setup menu by touching "Done Setup".
             </li>
           </ol>
           <h3>Key items on the Menu</h3>
@@ -575,25 +603,29 @@
               matters.  This should work on all current mobile phones, but
               not on an iPod Touch.  If
               it doesn't work, you can touch "Viewer Location" and set it
-              manually, if you know your approximate latitude and longitude.
+              manually, if you know your approximate latitude and
+              longitude.  You must enter at least an approximate
+              location to see the sky as it is where you are.
             </li>
             <li>
               If your phone supports device orientation control, the view
-              will show the part of the sky that the end of your phone
+              will show the part of the sky above where the end of your phone
               is pointing at, <i>if</i> the Planetarium knows which way
               north is.
               <ul>
                 <li>
                   If your phone has a compass, the Planetarium will
-                  automatically find the direction it is pointing from that
-                  when the Planetarium opens.  But you may want to re-set it
-                  from time to time.            
+                  automatically find the direction it is pointing
+                  when the Planetarium opens.  You may want to re-set it
+                  from time to time.  Stand away from magnetic fields
+                  (such as monitors and TVs) and magnetic metal when
+                  using the compass.
                 </li>
                 <li>
                   If your phone doesn't have a compass (e.g. if it is an
                   iPod touch), point the end of your phone north
-                  (e.g. toward the north star) and press "Set True North".
-                  This is usually more accurate than the compass anyway.
+                  (e.g. toward the north star) and press "Point device
+                  north &hellip;".
                 </li>
               </ul>
             </li>
@@ -619,7 +651,8 @@
               make out the shapes of constellations.
             </li>
             <li>
-              Level 2: Letters for most stars.
+              Level 2: Designators for all stars, but you may need to
+              zoom in before all designators appear.  No planet names.
             </li>
           </ol>
       </div>
@@ -672,7 +705,8 @@
                 document.getElementById( 'desktop' ).style.display = "block";
 
             }
-        };
+
+		};
 
     </script>
   </body>

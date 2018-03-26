@@ -33,8 +33,8 @@ import {
 
 } from './DecoratedPlanet.js';
 
-let isMobile = window.isMobile;
-let screenfull = window.screenfull;
+let isMobile;
+let screenfull;
 let devicePosition;
 
 var time;
@@ -348,6 +348,21 @@ class SettingsControl {
 		// Mobile does not have table of planet data.
 		if ( isMobile ) return;
 
+		let sunMagElem = document.getElementById( 'sun_mag' );
+		if ( homePlanet === planets.earth ) {
+
+			sunMagElem.innerHTML = 'Sun/Moon Magnification';
+
+		} else if ( homePlanet === planets.moon ) {
+
+			sunMagElem.innerHTML = 'Sun/Earth Magnification';
+			
+		} else {
+
+			sunMagElem.innerHTML = 'Sun Magnification';
+			
+		}
+
 		for ( let planetName in planets ) {
 
 			if ( planets.hasOwnProperty( planetName ) ) {
@@ -385,8 +400,11 @@ class SettingsControl {
 	}
 
 
-	static initValues() {
+	static initValues( window, isMobileIn ) {
 
+		screenfull = window.screenfull;
+		isMobile = isMobileIn;
+		
 		// initialize controls from settings
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();

@@ -154,7 +154,7 @@ class ShadowStar {
 	setLabelPosition( zoom, onscreen, lookAtPos, up, shortName ) {
 
 		if ( ! shortName ) return;
-		if ( this.planet === Viewer.getViewer().homePlanet ) return;
+		//if ( this.planet === Viewer.getViewer().homePlanet ) return;
 
 		this.computeLabelVectors( shortName, onscreen );
 		let unitVtr = new Vector3();

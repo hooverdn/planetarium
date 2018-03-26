@@ -68,7 +68,7 @@ let refreshObj = {};
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobile ) {
 
-	SettingsControl.initValues();
+	SettingsControl.initValues( window, isMobile );
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
