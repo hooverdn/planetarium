@@ -349,6 +349,7 @@ class SettingsControl {
 		if ( isMobile ) return;
 
 		let sunMagElem = document.getElementById( 'sun_mag' );
+		if ( sunMagElem === null ) return; // should never happen
 		if ( homePlanet === planets.earth ) {
 
 			sunMagElem.innerHTML = 'Sun/Moon Magnification';
