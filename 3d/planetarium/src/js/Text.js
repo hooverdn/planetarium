@@ -77,6 +77,21 @@ const greekAlpha = {
 	omega: '\u03C9',
 };
 
+const subscripts = {
+
+	'0': '\u2080',
+	'1': '\u2081',
+	'2': '\u2082',
+	'3': '\u2083',
+	'4': '\u2084',
+	'5': '\u2085',
+	'6': '\u2086',
+	'7': '\u2087',
+	'8': '\u2088',
+	'9': '\u2089',
+
+};
+
 const superscripts = {
 
 	'0': '\u2070',
@@ -196,10 +211,10 @@ class Text {
 
 		switch ( ch ) {
 
-		case superscripts[ ' 0' ]:
-		case superscripts[ ' 1' ]:
-		case superscripts[ ' 2' ]:
-		case superscripts[ ' 3' ]:
+		case superscripts[ '0' ]:
+		case superscripts[ '1' ]:
+		case superscripts[ '2' ]:
+		case superscripts[ '3' ]:
 			return true;
 
 		default:
@@ -212,5 +227,5 @@ class Text {
 }
 
 
-export { greekAlpha, superscripts };
+export { greekAlpha, subscripts, superscripts };
 export default Text;

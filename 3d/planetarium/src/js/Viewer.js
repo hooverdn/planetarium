@@ -95,11 +95,7 @@ class Viewer {
 		}
 
 		planet.group.add( this.cameraGroup );
-		this.cameraInnerGroup.position.set(
-			0,
-			ssettings.get( 'location', 'altitude' ) * planet.eqRadius * 1.001,
-			0
-		);
+		this.setAltitude( ssettings.get( 'location', 'altitude' ) );
 		planet.group.updateMatrixWorld();
 		if ( oldHomePlanet ) {
 
@@ -176,6 +172,149 @@ class Viewer {
 			);
 
 		}
+
+	}
+
+	displayDirectionText( font ) {
+
+		var material = new THREE.MeshBasicMaterial( {
+			color: 0x444444,
+			transparent: true,
+			opacity: 0.5,
+		} );
+
+		let sqrt2 = Math.sqrt( 2 );
+
+		// Zenith marker
+		// var tgPlus = new THREE.TextGeometry( '+', {
+		//     font: font,
+		//     size: 0.15,
+		//     height: 0.1,
+		// });
+		// var tmPlus = new THREE.Mesh(tgPlus, material);
+		// var bBox = new THREE.Box3().setFromObject( tmPlus );
+		// console.log( 'zenith bbox ' + JSON.stringify( bBox ) );
+		// tmPlus.position.x = - 0.5 * ( bBox.max.x - bBox.min.x );
+		// tmPlus.position.y = 5;
+		// tmPlus.position.z = - 0.5 * ( bBox.max.z - bBox.min.z );
+		// tmPlus.lookAt(camera.position);
+		// cameraInnerGroup.add(tmPlus);
+
+		var tgE = new THREE.TextGeometry( 'E', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmE = new THREE.Mesh( tgE, material );
+		tmE.position.x = - 0.035;
+		tmE.position.y = 0;
+		tmE.position.z = - 5;
+		tmE.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmE );
+
+		var tgNE = new THREE.TextGeometry( 'NE', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmNE = new THREE.Mesh( tgNE, material );
+		tmNE.position.x = - 5 / sqrt2;
+		tmNE.position.y = 0;
+		tmNE.position.z = - 5 / sqrt2;
+		tmNE.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmNE );
+
+		var tgN = new THREE.TextGeometry( 'N', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmN = new THREE.Mesh( tgN, material );
+		tmN.position.x = - 5;
+		tmN.position.y = 0;
+		tmN.position.z = 0.04;
+		tmN.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmN );
+
+		var tgNW = new THREE.TextGeometry( 'NW', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmNW = new THREE.Mesh( tgNW, material );
+		tmNW.position.x = - 5 / sqrt2;
+		tmNW.position.y = 0;
+		tmNW.position.z = 5 / sqrt2;
+		tmNW.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmNW );
+
+		var tgW = new THREE.TextGeometry( 'W', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmW = new THREE.Mesh( tgW, material );
+		tmW.position.x = 0.055;
+		tmW.position.y = 0;
+		tmW.position.z = 5;
+		tmW.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmW );
+
+		var tgSW = new THREE.TextGeometry( 'SW', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmSW = new THREE.Mesh( tgSW, material );
+		tmSW.position.x = 5 / sqrt2;
+		tmSW.position.y = 0;
+		tmSW.position.z = 5 / sqrt2;
+		tmSW.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmSW );
+
+		var tgS = new THREE.TextGeometry( 'S', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmS = new THREE.Mesh( tgS, material );
+		tmS.position.x = 5;
+		tmS.position.y = 0;
+		tmS.position.z = - 0.03;
+		tmS.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmS );
+
+		var tgSE = new THREE.TextGeometry( 'SE', {
+			font: font,
+			size: 0.1,
+			height: 0.1
+		} );
+		var tmSE = new THREE.Mesh( tgSE, material );
+		tmSE.position.x = 5 / sqrt2;
+		tmSE.position.y = 0;
+		tmSE.position.z = - 5 / sqrt2;
+		tmSE.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( tmSE );
+
+		var nameGeom = new THREE.TextGeometry(
+			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
+				font: font,
+				size: 0.065,
+				height: 0.03
+			} );
+		var nameMesh = new THREE.Mesh( nameGeom, material );
+		nameMesh.position.x = - 0.22;
+		nameMesh.position.y = - 0.15;
+		nameMesh.position.z = - 5;
+		nameMesh.lookAt( this.camera.position );
+		this.cameraInnerGroup.add( nameMesh );
+
+	}
+
+	onWindowResize() {
+
+		this.camera.aspect = window.innerWidth / window.innerHeight;
+		this.camera.updateProjectionMatrix();
 
 	}
 

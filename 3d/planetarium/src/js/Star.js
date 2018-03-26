@@ -22,7 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { greekAlpha, superscripts } from './Text.js';
+import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
 import { colors, constellations } from './constellations.js';
 
@@ -61,7 +61,7 @@ class Star {
 		if ( ! letter ) return undefined;
 
 		let idx = letter.indexOf( '^' );
-		if ( idx != - 1 ) {
+		if ( idx !== - 1 ) {
 
 			const superscript = letter.slice( idx + 1 );
 			letter = letter.slice( 0, idx );
@@ -73,6 +73,11 @@ class Star {
 				letter += superscripts[ superscript.charAt( jdx ) ];
 
 			}
+
+		} else if ( letter === 'L$_{2}' ) {
+
+			// HACK (special case)
+			letter = 'L' + subscripts[ '2' ];
 
 		} else {
 

@@ -32,7 +32,6 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
-	planets,
 	planetMeshes,
 } from './DecoratedPlanet.js';
 
@@ -52,17 +51,6 @@ let disableMouseEvents = window.disableMouseEvents;
 let settingsElem = null;
 
 const pos = new THREE.Vector3();
-
-let sun;
-let mercury;
-let venus;
-let earth;
-let moon;
-let mars;
-let jupiter;
-let saturn;
-let uranus;
-let neptune;
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -84,12 +72,13 @@ function init( window, isMobile ) {
 
 	var raycaster = new THREE.Raycaster();
 	var mouse = new THREE.Vector2();
-	var fov = isMobile ? 45 : 60;
 
 	var scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x000000 );
 	//var shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
+	// 45 for mobile so the labels come out a bit bigger without zoom
+	var fov = isMobile ? 45 : 60;
 	var viewer = Viewer.createViewer(
 		fov,
 		window.innerWidth / window.innerHeight,
@@ -114,9 +103,6 @@ function init( window, isMobile ) {
 	var group = new THREE.Group();
 	group.name = 'group';
 	scene.add( group );
-	var infoTextGroup = new THREE.Group();
-	infoTextGroup.name = 'infoTextGroup';
-	group.add( infoTextGroup );
 
 	var solarSystem = new THREE.Group();
 	solarSystem.name = 'solarSystem';
@@ -139,19 +125,18 @@ function init( window, isMobile ) {
 	scene.add( pointLight );
 	// var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
 	// scene.add( shadowHelper );
-	// solarSystem in Earth's ecliptic plane because that is
-	// what our computations produce
+
+	// The solarSystem is in Earth's ecliptic plane because
+	// star positions are in Earth equatorial coordinates.
 	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 
-	initStars();
-	let labelManager = LabelManager.createLabelManager(
-		infoTextGroup, /* planetInfoGroup, */
-		viewer.camera, renderer
-	);
+	LabeledStar.initStars( group );
+	DecoratedPlanet.init( solarSystem );
+	// has to happen after initStars
+	ShadowStar.init( viewer.camera );
 
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
-	labelManager.addConstellationLabels();
 
 	let bands = new Bands( group );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -159,20 +144,18 @@ function init( window, isMobile ) {
 	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
 
-	viewer.setLatLong( ssettings.get( 'location', 'latitude' ),
-		ssettings.get( 'location', 'longitude' ) );
+	viewer.setLatLong(
+		ssettings.get( 'location', 'latitude' ),
+		ssettings.get( 'location', 'longitude' )
+	);
 	viewer.rotateDegrees(
 		ssettings.get( 'view', 'elevation' ),
 		ssettings.get( 'view', 'rotation' )
 	);
 	viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 	viewer.updateProjectionMatrix();
-	refresh();
 
 	controls = new Controls( viewer.camera, renderer );
-
-	var options1 = { passive: false };
-	//var options = { capture: true, passive: false };
 
 	// add the output of the renderer to the html element
 	var webglDiv = document.getElementById( 'WebGL-output' );
@@ -182,11 +165,17 @@ function init( window, isMobile ) {
 
 	webglDiv.appendChild( renderer.domElement );
 
-	// star with short name labels on mobile
+	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
+	labelManager.addConstellationLabels();
+
+	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
 	if ( isMobile ) labelManager.nextDisplayMode();
 
+	refresh();
 
+	var options1 = { passive: false };
+	//var options = { capture: true, passive: false };
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
@@ -220,68 +209,8 @@ function init( window, isMobile ) {
 	var refreshTurnedOn = true;
 	refreshSeries();
 
-	function initStars() {
-
-		const zoom = ssettings.get( 'view', 'zoom' );
-		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
-		// what is this 1000 in terms of distance?
-		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
-		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
-
-		DecoratedPlanet.init();
-		sun = planets.sun;
-		mercury = planets.mercury;
-		venus = planets.venus;
-		earth = planets.earth;
-		moon = planets.moon;
-		mars = planets.mars;
-		jupiter = planets.jupiter;
-		saturn = planets.saturn;
-		uranus = planets.uranus;
-		neptune = planets.neptune;
-
-		LabeledStar.initStars( zoom, colorLevel, baseBrightness, baseRadius, group );
-		ShadowStar.init( viewer.camera );
-
-	}
-
-	function updateStars() {
-
-		const zoom = ssettings.get( 'view', 'zoom' );
-		const baseBrightness = ssettings.get( 'stars', 'starbrightness' );
-		// what is this 1000 in terms of distance?
-		const baseRadius = 1000 * ssettings.get( 'stars', 'starradius' );
-		const colorLevel = ssettings.get( 'stars', 'colorlevel' );
-
-		LabeledStar.updateStars( zoom, colorLevel, baseBrightness, baseRadius, group );
-		labelManager.updateDisplay();
-
-	}
-
-	function refreshStarLabels( starLabels, planetLabels ) {
-
-		labelManager.updateDisplay( starLabels, planetLabels );
-
-	}
-
 
 	function addPlanets( unixtime ) {
-
-		let homePlanet = DecoratedPlanet.homePlanet;
-
-		for ( let planetName in planets ) {
-
-			let planet = planets[ planetName ];
-
-			planet.setParent( solarSystem );
-			if ( planet !== sun && planet !== homePlanet &&
-				 ! ( planet === moon && homePlanet === earth ) ) {
-
-				//labelManager.addLabelToPlanet( planet );
-
-			}
-
-		}
 
 		refreshPlanets( unixtime );
 
@@ -293,29 +222,18 @@ function init( window, isMobile ) {
 		unixtime = unixtime || time.getTime();
 
 		// planets
-		mercury.updatePositionAndRotation( unixtime );
-		venus.updatePositionAndRotation( unixtime );
-		earth.updatePositionAndRotation( unixtime );
-		moon.updatePositionAndRotation( unixtime );
-		mars.updatePositionAndRotation( unixtime );
-		jupiter.updatePositionAndRotation( unixtime );
-		saturn.updatePositionAndRotation( unixtime );
-		uranus.updatePositionAndRotation( unixtime );
-		neptune.updatePositionAndRotation( unixtime );
+		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
-		if ( ! isMobile ) {
-
-			getPositionInSolarSystem( viewer.camera, pos );
-			SettingsControl.setPlanetLocations( unixtime, pos, DecoratedPlanet.homePlanet );
-
-		}
+		getPositionInSolarSystem( viewer.camera, pos );
+		SettingsControl.setPlanetLocations( unixtime, pos, viewer.homePlanet );
 
 	}
 
 	function redraw() {
 
 		// only remove existing stars on case-by-case basis
-		updateStars();
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay();
 		var unixtime = time.getTime();
 		redrawPlanets( unixtime );
 
@@ -327,7 +245,6 @@ function init( window, isMobile ) {
 
 		obj.parent.updateMatrixWorld();
 		obj.getWorldPosition( local );
-
 		solarSystem.updateMatrixWorld();
 		solarSystem.worldToLocal( local );
 
@@ -347,8 +264,8 @@ function init( window, isMobile ) {
 
 			var timeNow = time.getTime();
 			refreshPlanets( timeNow );
-			if ( starLabels ) updateStars();
-			refreshStarLabels( starLabels, planetLabels );
+			if ( starLabels ) LabeledStar.updateStars( group );
+			labelManager.updateDisplay( starLabels, planetLabels );
 			render();
 
 		}
@@ -429,113 +346,27 @@ function init( window, isMobile ) {
 	function loadFont() {
 
 		var loader = new THREE.FontLoader();
-		loader.load( 'js/three.js/fonts/helvetiker_regular.typeface.json',
+		loader.load(
+			'js/three.js/fonts/helvetiker_regular.typeface.json',
 			function ( font ) {
 
 				if ( font ) {
 
 					redraw();
-					displayText( font );
+					viewer.displayDirectionText( font );
+					render();
 
 				}
 
-			} );
+			}
+		);
 
 	}
 
-	function displayText( font ) {
-
-		var material = new THREE.MeshBasicMaterial( {
-			color: 0x444444,
-			transparent: true,
-			opacity: 0.5,
-		} );
-
-		// Zenith marker
-		// var tgPlus = new THREE.TextGeometry( '+', {
-		//     font: font,
-		//     size: 0.15,
-		//     height: 0.1,
-		// });
-		// var tmPlus = new THREE.Mesh(tgPlus, material);
-		// var bBox = new THREE.Box3().setFromObject( tmPlus );
-		// console.log( 'zenith bbox ' + JSON.stringify( bBox ) );
-		// tmPlus.position.x = - 0.5 * ( bBox.max.x - bBox.min.x );
-		// tmPlus.position.y = 5;
-		// tmPlus.position.z = - 0.5 * ( bBox.max.z - bBox.min.z );
-		// tmPlus.lookAt(camera.position);
-		// cameraInnerGroup.add(tmPlus);
-
-		var tgE = new THREE.TextGeometry( 'E', {
-			font: font,
-			size: 0.1,
-			height: 0.1
-		} );
-		var tmE = new THREE.Mesh( tgE, material );
-		tmE.position.x = - 0.035;
-		tmE.position.y = 0;
-		tmE.position.z = - 5;
-		tmE.lookAt( viewer.camera.position );
-		viewer.cameraInnerGroup.add( tmE );
-
-		var tgN = new THREE.TextGeometry( 'N', {
-			font: font,
-			size: 0.1,
-			height: 0.1
-		} );
-		var tmN = new THREE.Mesh( tgN, material );
-		tmN.position.x = - 5;
-		tmN.position.y = 0;
-		tmN.position.z = 0.04;
-		tmN.lookAt( viewer.camera.position );
-		viewer.cameraInnerGroup.add( tmN );
-
-		var tgW = new THREE.TextGeometry( 'W', {
-			font: font,
-			size: 0.1,
-			height: 0.1
-		} );
-		var tmW = new THREE.Mesh( tgW, material );
-		tmW.position.x = 0.055;
-		tmW.position.y = 0;
-		tmW.position.z = 5;
-		tmW.lookAt( viewer.camera.position );
-		viewer.cameraInnerGroup.add( tmW );
-
-		var tgS = new THREE.TextGeometry( 'S', {
-			font: font,
-			size: 0.1,
-			height: 0.1
-		} );
-		var tmS = new THREE.Mesh( tgS, material );
-		tmS.position.x = 5;
-		tmS.position.y = 0;
-		tmS.position.z = - 0.03;
-		tmS.lookAt( viewer.camera.position );
-		viewer.cameraInnerGroup.add( tmS );
-
-		var nameGeom = new THREE.TextGeometry(
-			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
-				font: font,
-				size: 0.065,
-				height: 0.03
-			} );
-		var nameMesh = new THREE.Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.22;
-		nameMesh.position.y = - 0.15;
-		nameMesh.position.z = - 5;
-		nameMesh.lookAt( viewer.camera.position );
-		viewer.cameraInnerGroup.add( nameMesh );
-
-		render();
-
-	}
 
 	function onWindowResize() {
 
-		viewer.camera.aspect = window.innerWidth / window.innerHeight;
-		viewer.camera.updateProjectionMatrix();
-
+		viewer.onWindowResize();
 		renderer.setSize( window.innerWidth, window.innerHeight );
 
 		render();
@@ -874,10 +705,9 @@ function init( window, isMobile ) {
 	function redrawStars() {
 
 		refresh( true );
-		//updateStars();
-		//render();
 
 	}
+
 	ssettings.addListener( 'view', 'zoom', redrawStars );
 	ssettings.addListener( 'stars', 'starradius', redrawStars );
 	ssettings.addListener( 'stars', 'starbrightness', redrawStars );
@@ -886,32 +716,14 @@ function init( window, isMobile ) {
 
 	function redrawPlanets() {
 
-		sun.updateRadius();
-		mercury.updateRadius();
-		venus.updateRadius();
-		earth.updateRadius();
-		moon.updateRadius();
-		mars.updateRadius();
-		jupiter.updateRadius();
-		saturn.updateRadius();
-		uranus.updateRadius();
-		neptune.updateRadius();
+		DecoratedPlanet.updatePlanetRadii();
 		refreshPlanets( false, true );
 		render();
 
 	}
 	function updatePlanetColor() {
 
-		sun.updateColor();
-		mercury.updateColor();
-		venus.updateColor();
-		earth.updateColor();
-		moon.updateColor();
-		mars.updateColor();
-		jupiter.updateColor();
-		saturn.updateColor();
-		uranus.updateColor();
-		neptune.updateColor();
+		DecoratedPlanet.updatePlanetColors();
 		refreshPlanets();
 		render();
 
@@ -941,18 +753,10 @@ function init( window, isMobile ) {
 
 }
 
-if ( webgl ) {
+if ( ! webgl ) {
 
-	//window.onload = init;
-
-} else {
-
-	window.onload = function () {
-
-		var warning = getWebGLErrorMessage();
-		document.getElementById( 'WebGL-output' ).appendChild( warning );
-
-	};
+	var warning = getWebGLErrorMessage();
+	document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 }
 

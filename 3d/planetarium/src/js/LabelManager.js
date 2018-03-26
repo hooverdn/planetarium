@@ -32,7 +32,7 @@ import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
 import StarLabel from './StarLabel.js';
 
-import { allStars, constellations } from './constellations.js';
+import { constellations } from './constellations.js';
 
 import Utils from './Utils.js';
 let radians = Utils.radians;
@@ -44,9 +44,8 @@ let labelManager = null;
 
 class LabelManager {
 
-	constructor( infoTextGroup, /* planetInfoGroup,*/ camera, renderer ) {
+	constructor( camera, renderer ) {
 
-		this.infoTextGroup = infoTextGroup;
 		this.camera = camera;
 		this.renderer = renderer;
 		this.up = new Vector3();
@@ -54,13 +53,8 @@ class LabelManager {
 		this.displayGroups = [];
 		this.shortNameGroup = new Group();
 		this.commonGroup = new Group();
-		this.letterGroup = new Group();
-		this.letterGroup.visible = false;
-		this.shortNameGroup.visible = false;
 		this.commonGroup.visible = false;
-		this.infoTextGroup.add( this.commonGroup );
-		this.infoTextGroup.add( this.letterGroup );
-		this.infoTextGroup.add( this.shortNameGroup );
+		LabeledStar.infoTextGroup.add( this.commonGroup );
 
 		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroups.push( LabeledStar.shortNameGroup );
@@ -71,9 +65,9 @@ class LabelManager {
 
 	}
 
-	static createLabelManager( infoTextGroup, camera, renderer ) {
+	static createLabelManager( camera, renderer ) {
 
-		labelManager = new LabelManager( infoTextGroup, camera, renderer );
+		labelManager = new LabelManager( camera, renderer );
 		return labelManager;
 
 	}
@@ -81,13 +75,6 @@ class LabelManager {
 	static getLabelManager() {
 
 		return labelManager;
-
-	}
-
-	constellationDisplayOn() {
-
-		// Always show constellation names when display on.
-		return true;
 
 	}
 
@@ -167,25 +154,6 @@ class LabelManager {
 			}
 
 		}
-
-	}
-
-	disable() {
-
-		this.enabled = false;
-		this.displayMode = 0;
-
-		for ( var idx = 0; idx < this.displayModeMax; idx ++ ) {
-
-			this.infoTextGroup.remove( this.nameGroups[ idx ] );
-
-		}
-
-	}
-
-	enable() {
-
-		this.enabled = true;
 
 	}
 

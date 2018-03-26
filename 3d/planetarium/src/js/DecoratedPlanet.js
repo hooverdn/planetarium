@@ -18,7 +18,7 @@ import {
 import { bvToColor } from './DecoratedStar.js';
 import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
-
+import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -300,7 +300,7 @@ class DecoratedPlanet {
 		let startRadius = this.eqRadius;
 
 		// home planet does not get magnified.
-		if ( this !== DecoratedPlanet.homePlanet ) {
+		if ( this !== Viewer.getViewer().homePlanet ) {
 
 			switch ( this.name ) {
 
@@ -311,8 +311,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Moon':
-				if ( DecoratedPlanet.homePlanet &&
-					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
+				if ( Viewer.getViewer().homePlanet &&
+					 Viewer.getViewer().homePlanet.name === 'Earth' ) {
 
 					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
 					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
@@ -328,8 +328,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
-				if ( DecoratedPlanet.homePlanet &&
-					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
+				if ( Viewer.getViewer().homePlanet &&
+					 Viewer.getViewer().homePlanet.name === 'Moon' ) {
 
 					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
 					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
@@ -392,6 +392,62 @@ class DecoratedPlanet {
 
 	}
 
+	static updatePlanetPositionsAndRotations( unixtime ) {
+
+		for ( let planetName in planets ) {
+
+			if ( planets.hasOwnProperty( planetName ) ) {
+
+				planets[ planetName ].updatePositionAndRotation( unixtime );
+
+			}
+
+		}
+
+	}
+
+	static updatePlanetRadii() {
+
+		for ( let planetName in planets ) {
+
+			if ( planets.hasOwnProperty( planetName ) ) {
+
+				planets[ planetName ].updateRadius();
+
+			}
+
+		}
+
+	}
+
+	static updatePlanetColors() {
+
+		for ( let planetName in planets ) {
+
+			if ( planets.hasOwnProperty( planetName ) ) {
+
+				planets[ planetName ].updateColor();
+
+			}
+
+		}
+
+	}
+
+	static setPlanetParent( group ) {
+
+		for ( let planetName in planets ) {
+
+			if ( planets.hasOwnProperty( planetName ) ) {
+
+				planets[ planetName ].setParent( group );
+
+			}
+
+		}
+
+	}
+
 	getPosition( pos ) {
 
 		pos = pos || new Vector3();
@@ -412,7 +468,7 @@ class DecoratedPlanet {
 	getDataString( unixtime, fromPosition ) {
 
 		// home planet
-		if ( this === DecoratedPlanet.homePlanet ) {
+		if ( this === Viewer.getViewer().homePlanet ) {
 
 			return this.name;
 
@@ -421,11 +477,9 @@ class DecoratedPlanet {
 		this.updatePositionAndRotation( unixtime );
 		tmp.subVectors( this.posGroup.position, fromPosition );
 
-		// Is obliquity tilt of Home Planet or tilt of Earth-based coord system from
-		// ecliptic-based system
-		// (We have to undo the permutation of coordinates we did above
+		// We have to undo the permutation of coordinates we did above
 		// for mesh position, but I don't quite understand why the signs
-		// are as they are.)
+		// are as they are.
 		let xeq = tmp.x;
 		let yeq = - cosd( j2000obliquity ) * tmp.z - sind( j2000obliquity ) * tmp.y;
 		let zeq = - sind( j2000obliquity ) * tmp.z + cosd( j2000obliquity ) * tmp.y;
@@ -449,7 +503,7 @@ class DecoratedPlanet {
 	 */
 	distance() {
 
-		this.posGroup.position.distanceTo( DecoratedPlanet.homePlanet.posGroup.position );
+		this.posGroup.position.distanceTo( Viewer.getViewer().homePlanet.posGroup.position );
 
 	}
 
@@ -630,18 +684,18 @@ var textures = {
 const planets = {};
 const planetMeshes = [];
 
-DecoratedPlanet.init = function () {
+DecoratedPlanet.init = function ( parent ) {
 
-	planets.mercury = new DecoratedPlanet( planetInfo.mercury );
-	planets.venus = new DecoratedPlanet( planetInfo.venus );
-	planets.earth = new DecoratedPlanet( planetInfo.earth );
-	planets.mars = new DecoratedPlanet( planetInfo.mars );
-	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter );
-	planets.saturn = new DecoratedPlanet( planetInfo.saturn );
-	planets.uranus = new DecoratedPlanet( planetInfo.uranus );
-	planets.neptune = new DecoratedPlanet( planetInfo.neptune );
-	planets.sun = new DecoratedPlanet( planetInfo.sun );
-	planets.moon = new DecoratedPlanet( planetInfo.moon );
+	planets.mercury = new DecoratedPlanet( planetInfo.mercury, parent );
+	planets.venus = new DecoratedPlanet( planetInfo.venus, parent );
+	planets.earth = new DecoratedPlanet( planetInfo.earth, parent );
+	planets.mars = new DecoratedPlanet( planetInfo.mars, parent );
+	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter, parent );
+	planets.saturn = new DecoratedPlanet( planetInfo.saturn, parent );
+	planets.uranus = new DecoratedPlanet( planetInfo.uranus, parent );
+	planets.neptune = new DecoratedPlanet( planetInfo.neptune, parent );
+	planets.sun = new DecoratedPlanet( planetInfo.sun, parent );
+	planets.moon = new DecoratedPlanet( planetInfo.moon, parent );
 
 	planetMeshes.push( planets.sun.mesh );
 	planetMeshes.push( planets.mercury.mesh );

@@ -10,6 +10,7 @@ import Geometry from './Geometry.js';
 import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
+import Viewer from './Viewer.js';
 import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
@@ -153,7 +154,7 @@ class ShadowStar {
 	setLabelPosition( zoom, onscreen, lookAtPos, up, shortName ) {
 
 		if ( ! shortName ) return;
-		if ( this.planet === DecoratedPlanet.homePlanet ) return;
+		if ( this.planet === Viewer.getViewer().homePlanet ) return;
 
 		this.computeLabelVectors( shortName, onscreen );
 		let unitVtr = new Vector3();
@@ -189,7 +190,7 @@ class ShadowStar {
 
 		if ( ! main ) return;
 
-		let visible = ! ( this.planet === DecoratedPlanet.homePlanet );
+		let visible = ! ( this.planet === Viewer.getViewer().homePlanet );
 
 		this.setStarLabelVisible( main, visible );
 
@@ -197,7 +198,7 @@ class ShadowStar {
 
 	orientLabel( lookAtPos, up, shortName ) {
 
-		if ( this.planet !== DecoratedPlanet.homePlanet ) {
+		if ( this.planet !== Viewer.getViewer().homePlanet ) {
 
 			this.orientLabelInner( lookAtPos, up, shortName );
 

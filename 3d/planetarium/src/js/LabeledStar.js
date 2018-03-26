@@ -3,6 +3,7 @@ import {
 	Group,
 	Vector3,
 } from 'three';
+import { ssettings, } from './SSettings.js';
 import { allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { distance } from './Star.js';
@@ -331,8 +332,13 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
 
-	static initStars( zoom, colorLevel, baseBrightness, baseRadius, group ) {
+		zoom = zoom || ssettings.get( 'view', 'zoom' );
+		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
+		// what is this 1000 in terms of distance?
+		baseRadius = baseRadius || 1000 * ssettings.get( 'stars', 'starradius' );
+		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
 		StarLabel.baseStarScaleFactor = baseStarScaleFactor;
 
@@ -386,7 +392,15 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static updateStars( zoom, colorLevel, baseBrightness, baseRadius, group ) {
+	// Could perhaps be in DecoratedStar, but is a mate with initStars,
+	// which is better herere.
+	static updateStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
+
+		zoom = zoom || ssettings.get( 'view', 'zoom' );
+		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
+		// what is this 1000 in terms of distance?
+		baseRadius = baseRadius || 1000 * ssettings.get( 'stars', 'starradius' );
+		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
@@ -397,6 +411,7 @@ class LabeledStar extends DecoratedStar {
 				baseRadius
 			);
 
+			// should it be brightness instead of radius?
 			if ( allStars[ idx ].radius < .01 ) {
 
 				allStars[ idx ].removeFromGroup();

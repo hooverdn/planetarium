@@ -72,7 +72,7 @@ class Controls {
 			console.log( 'vector before ' + JSON.stringify( tmp ) );
 			stmp.setFromVector3( tmp );
 			console.log( 'spherical before ' + stmp.radius + ' ' +
-						 Utils.roundTo2( 90 - Utils.degrees( stmp.phi ) ) + ' ' + 
+						 Utils.roundTo2( 90 - Utils.degrees( stmp.phi ) ) + ' ' +
 						 Utils.roundTo2( Utils.degrees( stmp.theta ) ) );
 
 			tmp.applyQuaternion( q );
