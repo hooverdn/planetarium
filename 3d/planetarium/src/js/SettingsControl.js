@@ -356,11 +356,11 @@ class SettingsControl {
 		} else if ( homePlanet === planets.moon ) {
 
 			sunMagElem.innerHTML = 'Sun/Earth Magnification';
-			
+
 		} else {
 
 			sunMagElem.innerHTML = 'Sun Magnification';
-			
+
 		}
 
 		for ( let planetName in planets ) {
@@ -404,7 +404,7 @@ class SettingsControl {
 
 		screenfull = window.screenfull;
 		isMobile = isMobileIn;
-		
+
 		// initialize controls from settings
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();

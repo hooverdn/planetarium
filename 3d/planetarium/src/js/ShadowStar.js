@@ -9,7 +9,6 @@ import { planets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
-import DecoratedPlanet from './DecoratedPlanet.js';
 import Viewer from './Viewer.js';
 import * as numeric from 'numericjs';
 

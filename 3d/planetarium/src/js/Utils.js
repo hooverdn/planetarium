@@ -321,20 +321,20 @@ class Utils {
 
 	static vectorToString( v ) {
 
-		let str =  '(';
-		str += Utils.roundTo2( v.x )
-		str += ', '; 
-		str += Utils.roundTo2( v.y )
+		let str = '(';
+		str += Utils.roundTo2( v.x );
+		str += ', ';
+		str += Utils.roundTo2( v.y );
 		if ( v.z !== undefined ) {
 
-			str += ', '; 
-			str += Utils.roundTo2( v.z )
+			str += ', ';
+			str += Utils.roundTo2( v.z );
 
 		}
 		if ( v.w !== undefined ) {
 
-			str += ', '; 
-			str += Utils.roundTo2( v.w )
+			str += ', ';
+			str += Utils.roundTo2( v.w );
 
 		}
 		str += ')';
