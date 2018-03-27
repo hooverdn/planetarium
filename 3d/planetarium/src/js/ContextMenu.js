@@ -276,6 +276,5 @@ function dismissContextMenu() {
 	contextMenu.menuOff();
 
 }
-window.dismissContextMenu = dismissContextMenu;
 
-export { contextMenu, initContextMenu };
+export { contextMenu, initContextMenu, dismissContextMenu };

@@ -8,169 +8,27 @@
 
   <style>
     body {
-      margin: 0;
-      overflow: scroll;
+      /* set margin to 0 and overflow to hidden, to go fullscreen */
+      margin: 0;  
+      overflow: hidden;
       font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
-    .text {
-      margin: 5%;
+    .webgl {
+        //position: absolute;
+        left:   0px;
+        top:    0px;
+        width:  100%;
+        height: 100%;
     }
   </style>
 </head>
 
 <body>
-
-  <div class="header">
-    <div class="topleft">
-      &nbsp;
-    </div>
-    <div class="topright">
-      <a href="/index.html">Top</a><br>
-      2-D<br>
-      <a href="/3d/index.html">3-D</a><br>
-    </div>
-    <div class="topcenter">
-      <img src="/images/dogtooth-55-50.png">
-    </div>
-  </div>
-  
-  <div id="text" class="text" style="display: none;" >
-    <h1>Duality of Regular Solids</h1>
-
-    Two polyhedra are dual if:
-    <ol>
-      <li>
-        The faces of one correspond to the vertices of the other, and
-        vice versa.
-      </li>
-
-      <li>
-        Each edge separating adjacent faces in one corresponds to the
-        edge joining the corresponding vertices in the other.
-      </li>
-    </ol>
-
-    The five classic regular polyhedra (Platonic solids) include three dual pairs.
-    <ul>
-      <li>
-        <i>Tetrahedron</i> is dual to <i>tetrahedron</i>.
-      </li>
-      <li>
-        <i>Cube</i> is dual to <i>octahedron</i>.
-      </li>
-      <li>
-        <i>Dodecahedron</i> is dual to <i>icosahedron</i>.
-      </li>
-    </ul>
-
-    Navigation:
-    <ul>
-      <li>
-        To rotate a dual pair, drag the mouse
-        over it while holding the left button down.
-      </li>
-      <li>
-        To bring a dual pair closer or farther, either rotate the
-        mouse wheel down or else hold it down and move the mouse up or
-        down.
-      </li>
-      <li>
-        To move a dual pair around, drag the mouse over it while holding the
-        right mouse button down.
-      </li>
-    </ul>
-    <a href="duality2.html">Continue</a>
-  </div>
-
-  <div id="text-mobile" class="text" style="display: none;" >
-    <h1>Duality of Regular Solids</h1>
-
-    Two polyhedra are dual if:
-    <ol>
-      <li>
-        The faces of one correspond to the vertices of the other, and
-        vice versa.
-      </li>
-
-      <li>
-        Each edge separating adjacent faces in one corresponds to the
-        edge joining the corresponding vertices in the other.
-      </li>
-    </ol>
-
-    The five classic regular polyhedra (Platonic solids) include three dual pairs.
-    <ul>
-      <li>
-        <i>Tetrahedron</i> is dual to <i>tetrahedron</i>.
-      </li>
-      <li>
-        <i>Cube</i> is dual to <i>octahedron</i>.
-      </li>
-      <li>
-        <i>Dodecahedron</i> is dual to <i>icosahedron</i>.
-      </li>
-    </ul>
-
-    Navigation:
-    <ul>
-      <li>
-        To rotate a dual pair, drag your finger over it.
-      </li>
-      <li>
-        To bring a pair closer or farther, use a two finger pinch over
-		it.
-      </li>
-      <li>
-        Drag three fingers on a dual pair to move it around.
-      </li>
-    </ul>
-    <a href="duality2.html">Continue</a>
-  </div>
-
-  <footer class="footer">
-    <div>
-      <script>
-          var a = 'd';
-          var h = 'z';
-          var d = 'u';
-          var t3 = '6';
-          var c = 'g';
-          var f = 'e';
-          var t4 = '4';
-          var b = 'o';
-          var e = 'l';
-          var t1 = '&';
-          var g = 'e';
-          var m = "gmail";
-          var n = "com";
-          var t2 = '#';
-          document.write(a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
-          + m + '.' + n + '<br/>');
-      </script>
-    </div>
-  </footer>
-  
-  <script type="text/javascript">
-
-      window.onload = function () {
-
-          var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-          if ( isMobile ) {
-
-              document.body.style[ 'font-size' ] = '28px';
-              document.getElementById( 'text-mobile' ).style.display = "block";
-
-          } else {
-
-              document.getElementById( 'text' ).style.display = "block";
-
-          }
-      };
-
-      document.addEventListener( "contextmenu", function (e) {
-          e.preventDefault();
-      });
-  </script>
+  <div id='webgl' class='webgl'></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/90/three.min.js"></script>
+  <script src="js/three.js/Detector.js"></script>
+  <script src="js/object-controls.min.js"></script>
+  <script src="js/duality-main.min.js"></script>
 
 </body>
 </html>

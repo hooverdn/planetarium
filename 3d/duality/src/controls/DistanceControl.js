@@ -176,8 +176,8 @@ class DistanceMouseControl extends DistanceControl {
 	 *
 	 *  <p>Otherwise call the end handler.
 	 *
-	 *  @param {MouseEvent} A mouse move event.
-	 *  @param {Object[]} An array or raycaster intersections
+	 *  @param {MouseEvent} event A mouse move event.
+	 *  @param {Object} intersection An array or raycaster intersections
 	 *  indicating the controllable objects under the mouse.  Must be
 	 *  defined and nonempty.
 	 */

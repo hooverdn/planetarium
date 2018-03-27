@@ -3,7 +3,7 @@ import eslint from 'rollup-plugin-eslint';
 import uglify from 'rollup-plugin-uglify';
 
 export default {
-	external: [ 'three.js', 'Detector' ],
+	external: [ 'three.js', 'Detector', 'object-controls' ],
 	globals: {
 		'three.js': 'THREE',
 		'Detector': 'Detector',
@@ -13,7 +13,7 @@ export default {
 	output: [
 		{
 			format: 'iife',
-			file: 'examples/js/duality-main.min.js'
+			file: 'build/js/duality-main.min.js'
 		},
 	],
 	plugins: [

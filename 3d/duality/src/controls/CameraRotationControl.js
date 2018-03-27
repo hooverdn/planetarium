@@ -2,10 +2,18 @@
  * @author doguleez / http://www.doguleez.com
  */
 
-import { Quaternion, Vector2, Vector3 } from 'three.js';
+import { Euler, Object3D, Vector2, Vector3 } from 'three.js';
 import { TargetlessControl } from './TargetlessControl';
 import { SWLUtils } from '../utils/SWLUtils';
 import { POINTER } from '../utils/PointerUtils';
+
+
+let euler = new Euler( 0, 0, 0, 'YXZ' );
+// object to use for finding the zenith on screen
+let obj = new Object3D();
+// temp vectors
+let v2tmp = new Vector2();
+let v3tmp = new Vector3();
 
 /**
  *  Control to rotate the camera based on change of object relative to
@@ -21,14 +29,14 @@ class CameraRotationControl extends TargetlessControl {
 	 *  @param {THREE.PerspectiveCamera} camera The camera around
 	 *  which the target object will be rotated.
 	 */
-	constructor( camera, domElement, noRoll, noLoop ) {
+	constructor( camera, domElement, rollAllowed, loopAllowed ) {
 
-		super( [ 'mouse' ], true );
+		super( [ 'mouse', 'touch' ], true );
 
 		this._camera = camera;
 		this._domElement = domElement;
-		this._noRoll = noRoll === undefined ? true : !! noRoll;
-		this._noLoop = noLoop === undefined ? true : !! noLoop;
+		this._noRoll = ! rollAllowed;
+		this._noLoop = ! loopAllowed;
 
 		//
 		// Internals
@@ -108,81 +116,42 @@ class CameraRotationControl extends TargetlessControl {
 
 	}
 
+	_rotateCamera() {
+
+		euler.setFromQuaternion( this._camera.quaternion );
+		console.log( 'euler ' + JSON.stringify( euler ) );
+		let elevation = euler.x;
+		let rotation = Math.PI / 2 - euler.y;
+
+		// zenith - a point far above the camera
+		obj.position.copy( this._camera.up );
+		obj.position.applyQuaternion( this._camera.quaternion );
+		obj.position.multiplyScalar( 10000 );
+		SWLUtils.toScreenPosition( obj, this._camera,
+								   this._domElement.width, this._domElement.height,
+								   v3tmp, v2tmp );
+		let factor = this._camera.rotation.x > 0 ? 1 : - 1;
+		if ( v2tmp !== null &&
+			 v2tmp.y > ( this._endPos.y + this._startPos.y ) / 2 ) {
+
+			factor *= - 1;
+
+		}
+
+		let height = this._domElement.height;
+		let fov = Math.PI * this._camera.fov / 180;
+		elevation += ( this._endPos.y - this._startPos.y ) * fov / height;
+		rotation += - /*factor * */( this._endPos.x - this._startPos.x ) * fov / height;
+
+		this._startPos.copy( this._endPos );
+
+		elevation = Math.max( Math.min( elevation, Math.PI / 2 ), - Math.PI / 2 );
+		rotation %= 2 * Math.PI;
+		euler.set( elevation, Math.PI / 2 - rotation, 0, 'YXZ' );
+		this._camera.quaternion.setFromEuler( euler );
+
+	}
+
 }
-
-CameraRotationControl.prototype._rotateCamera = function () {
-
-	// Local variables for _rotateCamera - persistent so we don't have
-	// to re-create them each time.
-
-	let q = new Quaternion();
-	let startUnprojected = new Vector3();
-	let endUnprojected = new Vector3();
-
-	return function () {
-
-		SWLUtils.screenCoordinatesToWorld(
-
-			this._startPos,
-			this._domElement.clientWidth,
-			this._domElement.clientHeight,
-			this._camera,
-			startUnprojected
-
-		);
-
-		SWLUtils.screenCoordinatesToWorld(
-
-			this._endPos,
-			this._domElement.clientWidth,
-			this._domElement.clientHeight,
-			this._camera,
-			endUnprojected
-
-		);
-
-		SWLUtils.worldCoordinatesToLocal(
-
-			this._camera,
-			startUnprojected,
-			startUnprojected
-
-		);
-
-		SWLUtils.worldCoordinatesToLocal(
-
-			this._camera,
-			endUnprojected,
-			endUnprojected
-
-		);
-
-		startUnprojected.sub( this._camera.position ).normalize();
-		endUnprojected.sub( this._camera.position ).normalize();
-		q.setFromUnitVectors( endUnprojected, startUnprojected );
-
-		this._camera.quaternion.premultiply( q );
-
-		// keep camera pointing up by eliminating roll
-		if ( this._noRoll ) {
-
-			this._camera.rotation.z = 0;
-
-		}
-		if ( this._noLoop ) {
-
-			let rx = this._camera.rotation.x;
-			this._camera.rotation.x =
-				Math.min( Math.max( rx, - 0.999 * Math.PI / 2 ), 0.999 * Math.PI / 2 );
-
-		}
-
-		return true;
-
-	};
-
-}();
-
-
 
 export { CameraRotationControl };

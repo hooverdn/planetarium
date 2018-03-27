@@ -165,7 +165,9 @@ const SWLUtils = {
 	 *  <code>obj.position</code> will be rendered, or
 	 *  <code>null</code> if it will not be rendered on screen.
 	 */
-	toScreenPosition: function ( obj, camera, screenWidth, screenHeight, screen = new Vector2() ) {
+	toScreenPosition: function ( obj, camera, screenWidth, screenHeight,
+								 projected = new Vector3(),
+								 screen = new Vector2() ) {
 
 		this.getProjectedCoordinates( obj, camera, projected );
 		return this.projectedCoordinatesToScreen( projected, screenWidth, screenHeight, screen );
@@ -301,7 +303,7 @@ const SWLUtils = {
 
 // Temporary variable in which to compute projected coordinates in
 // toScreenPosition.
-let projected = new Vector3();
+//let projected = new Vector3();
 
 
 export { SWLUtils };

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "main": "rollup -c",
-	"build-uglify": "rollup -c && uglifyjs js/planetarium.umd.js -cm > js/planetarium.min.js",
+	"build-uglify": "rollup -c && mv js/planetarium.min.js js/planetarium.umd.js && cp License js/planetarium.min.js && uglifyjs js/planetarium.umd.js -cm >> js/planetarium.min.js",
     "watch": "rollup -c --watch",
     "test": "echo \"Error: no test specified\" && exit 1",
     "planetlib": "rollup -c rollup.config.lib.js",

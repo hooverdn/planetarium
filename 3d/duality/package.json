@@ -19,7 +19,9 @@
     "libdev": "rollup -c -m inline --watch",
     "maindev": "rollup -c rollup.config.duality.js -m inline --watch",
     "watch": "npm-run-all --parallel libdev maindev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+  	"build-uglify": "rollup -c && mv build/js/object-controls.min.js build/js/object-controls.umd.js && cp License build/js/object-controls.min.js && uglifyjs build/js/object-controls.umd.js -cm >> build/js/object-controls.min.js",
+  	"build-uglify-main": "rollup -c rollup.config.duality.js && mv build/js/duality-main.min.js build/js/duality-main.umd.js && cp License build/js/duality-main.min.js && uglifyjs build/js/duality-main.umd.js -cm >> build/js/duality-main.min.js"
   },
   "repository": {
     "type": "git",

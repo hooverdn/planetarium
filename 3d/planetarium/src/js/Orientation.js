@@ -16,7 +16,7 @@ let alphaAdjustment = 0;
 /** Compass correction as returned by a call to NOAA. */
 let compassCorrection = undefined;
 let noDOC = false;
-let isApple = false;
+let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 function setNoDOC( val ) {
 

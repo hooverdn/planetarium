@@ -597,21 +597,25 @@ function init( window, isMobile ) {
 
 	}
 
-	initContextMenu(
+	if ( ! isMobile ) {
 
-		function () {
+		initContextMenu(
 
-			controls.disable();
-			disablePPointerEvents = true;
+			function () {
 
-		},
-		function () {
+				controls.disable();
+				disablePPointerEvents = true;
 
-			controls.enable();
-			disablePPointerEvents = false;
+			},
+			function () {
 
-		}
-	);
+				controls.enable();
+				disablePPointerEvents = false;
+
+			}
+		);
+
+	}
 
 	ssettings.addListener( 'location', 'planet', function () {
 
@@ -776,3 +780,6 @@ export {
 	absoluteOrientationHandler,
 	deviceOrientationHandler,
 } from './Orientation.js';
+export {
+	dismissContextMenu
+} from './ContextMenu.js';
