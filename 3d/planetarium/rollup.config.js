@@ -14,7 +14,7 @@ export default {
 		{
 			format: 'umd',
 			name: 'DOGULEAN',
-			file: 'js/planetarium.umd.js'
+			file: 'js/planetarium.min.js'
 		},
 		{
 			file: 'js/planetarium.module.js',

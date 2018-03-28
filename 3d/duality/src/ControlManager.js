@@ -22,6 +22,26 @@ import { InvalidArgumentException } from './utils/PointerUtils';
 const pointerCursor = 'pointer';
 const defaultCursor = 'default';
 
+// IE and possibly older versions of other browsers.
+if ( ! Array.prototype.includes ) {
+
+	Array.prototype.includes = function ( elem, start ) {
+
+		start = start || 0;
+		start = Math.max( start, 0 );
+
+		for ( let idx = start; idx < this.length; idx ++ ) {
+
+			if ( this[ idx ] === elem ) return true;
+
+		}
+
+		return false;
+
+	};
+
+}
+
 /**
  *  A class to support using mouse, touch, or wheel events to
  *  manipulate any of a set of objects that the mouse is over or that

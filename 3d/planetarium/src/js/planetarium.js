@@ -45,8 +45,8 @@ import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
-let disablePPointerEvents = window.disablePPointerEvents;
-let disableMouseEvents = window.disableMouseEvents;
+let disablePPointerEvents = false;
+let disableMouseEvents = false;
 
 let settingsElem = null;
 
@@ -605,12 +605,14 @@ function init( window, isMobile ) {
 
 				controls.disable();
 				disablePPointerEvents = true;
+				console.log( 'opened context menu' );
 
 			},
 			function () {
 
 				controls.enable();
 				disablePPointerEvents = false;
+				console.log( 'closed context menu' );
 
 			}
 		);
@@ -770,6 +772,7 @@ export {
 	SettingsControl,
 	controls,
 	refreshObj,
+	disableMouseEvents,
 	disablePPointerEvents,
 };
 export {

@@ -217,7 +217,7 @@ class SSettings {
 
 var defaultSettings = {
 	location: {
-		planet: 'earth',
+		planet: 'Earth',
 		latitude: 500,
 		longitude: 500,
 		altitude: 1,
