@@ -145,13 +145,15 @@ class SettingsControl {
 					);
 
 				}
-				return;
+
+			} else {
+
+				// use backup values
+				ssettings.set( 'location', 'latitude', 37.4 );
+				ssettings.set( 'location', 'longitude', - 122.0 );
 
 			}
-			// use backup values
-			ssettings.set( 'location', 'latitude', 37.4 );
-			ssettings.set( 'location', 'longitude', - 122.0 );
-
+			
 		} else {
 
 			var latRange = document.getElementById( 'latitude-range' );

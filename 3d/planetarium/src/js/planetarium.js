@@ -138,7 +138,7 @@ function init( window, isMobile ) {
 	var unixtime = time.getTime();
 	addPlanets( unixtime );
 
-	let bands = new Bands( group );
+	let bands = new Bands( group, isMobile );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
 	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );

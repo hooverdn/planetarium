@@ -14,19 +14,22 @@ import { unit, distance } from './Star.js';
 
 let radius = distance * 1.2;
 
-let bandGeom = new CylinderBufferGeometry( 1, 1, 700 * unit, 128, 1, true );
-
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
  */
 class Bands {
 
-	constructor( parent ) {
+	/**
+	 *  Instead of isMobile it should be something about physical screen size.
+	 */
+	constructor( parent, isMobile ) {
 
 		this.parent = parent;
 		this._bandGroup = new Group();
 		this.visible = false;
+		this.bandWidth = isMobile ? 1400 * unit : 700 * unit;
+		this.bandGeom = new CylinderBufferGeometry( 1, 1, 1400 * unit, 128, 1, true );
 
 		this._createBands();
 		this._createEcliptic();
@@ -135,7 +138,7 @@ class Bands {
 
 	_createBand( radius, phi, theta, material, position ) {
 
-		var mesh = new Mesh( bandGeom, material );
+		var mesh = new Mesh( this.bandGeom, material );
 		mesh.rotation.set( 0, theta - Math.PI / 2, phi );
 		mesh.scale.set( radius, 1, radius );
 		if ( position ) {

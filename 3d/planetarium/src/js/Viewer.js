@@ -73,6 +73,7 @@ class Viewer {
 	setHomePlanet( planetName ) {
 
 		let planet = planets[ planetName ];
+		planet = planet || planets.earth;
 		let oldHomePlanet = this.homePlanet;
 		this.homePlanet = planet;
 
