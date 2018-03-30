@@ -597,27 +597,22 @@ function init( window, isMobile ) {
 
 	}
 
-	if ( ! isMobile ) {
+	initContextMenu(
+		function () {
 
-		initContextMenu(
+			controls.disable();
+			disablePPointerEvents = true;
+			console.log( 'opened context menu' );
 
-			function () {
+		},
+		function () {
 
-				controls.disable();
-				disablePPointerEvents = true;
-				console.log( 'opened context menu' );
+			controls.enable();
+			disablePPointerEvents = false;
+			console.log( 'closed context menu' );
 
-			},
-			function () {
-
-				controls.enable();
-				disablePPointerEvents = false;
-				console.log( 'closed context menu' );
-
-			}
-		);
-
-	}
+		}
+	);
 
 	ssettings.addListener( 'location', 'planet', function () {
 
