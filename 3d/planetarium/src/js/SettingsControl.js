@@ -153,7 +153,7 @@ class SettingsControl {
 				ssettings.set( 'location', 'longitude', - 122.0 );
 
 			}
-			
+
 		} else {
 
 			var latRange = document.getElementById( 'latitude-range' );

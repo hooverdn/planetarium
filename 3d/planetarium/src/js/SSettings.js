@@ -232,7 +232,7 @@ var defaultSettings = {
 		planetmag: 40,
 		planetcolor: 'natural',
 		sunmoonmag: 5,
-		sunbrightness: 10,
+		sunbrightness: 1.2,
 	},
 	stars: {
 		starradius: 1,
