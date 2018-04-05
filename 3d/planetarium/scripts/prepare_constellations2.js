@@ -27,11 +27,11 @@ let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
 let group = new THREE.Group();
 LabeledStar.initStars(
+	group,
 	zoom,
 	colorlevel,
 	baseBrightness,
-	baseRadius,
-	group
+	baseRadius
 );
 
 let len = allStars.length;
@@ -74,7 +74,7 @@ LabeledStar.shadows = [];
 for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 
 	zoom = tenZoom / 10;
-	LabeledStar.updateStars( zoom, colorlevel, baseBrightness, baseRadius, group );
+	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
 	
 	found = false;
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {

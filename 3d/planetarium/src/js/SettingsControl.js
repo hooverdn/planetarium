@@ -33,7 +33,8 @@ import {
 
 } from './DecoratedPlanet.js';
 
-let isMobile;
+let isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 let screenfull;
 let devicePosition;
 
@@ -118,6 +119,33 @@ class SettingsControl {
 
 	}
 
+	static geolocate() {
+
+		if ( navigator && navigator.geolocation ) {
+
+			if ( devicePosition ) {
+
+				SettingsControl.successCallback( devicePosition );
+
+			} else {
+
+				navigator.geolocation.getCurrentPosition(
+					SettingsControl.successCallback,
+					SettingsControl.errorCallback
+				);
+
+			}
+
+			return true;
+
+		}
+
+		return false;
+
+	}
+
+
+
 	static setLocationValues() {
 
 		var latitude = ssettings.get( 'location', 'latitude' );
@@ -131,26 +159,11 @@ class SettingsControl {
 			if ( altNumber ) altNumber.value = altitude;
 
 			// geolocate
-			if ( navigator && navigator.geolocation ) {
-
-				if ( devicePosition ) {
-
-					SettingsControl.successCallback( devicePosition );
-
-				} else {
-
-					navigator.geolocation.getCurrentPosition(
-						SettingsControl.successCallback,
-						SettingsControl.errorCallback
-					);
-
-				}
-
-			} else {
+			if ( ! SettingsControl.geolocate() ) {
 
 				// use backup values
-				ssettings.set( 'location', 'latitude', 37.4 );
-				ssettings.set( 'location', 'longitude', - 122.0 );
+				ssettings.set( 'location', 'latitude', 40.0 );
+				ssettings.set( 'location', 'longitude', - 100.0 );
 
 			}
 
@@ -180,12 +193,34 @@ class SettingsControl {
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
 
-		requestCompassCorrection();
+		// If device is not mobile, there is probably no compass.
+		// If an iPhone has a compass, it has a "True North" setting; we
+		// assume that is being used.
+		if ( isMobile && ! isApple ) {
+
+			requestCompassCorrection();
+
+		}
 
 	}
 
 	static errorCallback() {
-		// no change
+
+		var latitude = ssettings.get( 'location', 'latitude' );
+		var longitude = ssettings.get( 'location', 'longitude' );
+
+		if ( latitude == 500 || longitude == 500 ) {
+
+			// fake values, use backup values
+
+			ssettings.set( 'location', 'latitude', 40.0 );
+			ssettings.set( 'location', 'longitude', - 100.0 );
+			SettingsControl.setNumber( 'location', 'latitude', 40.0 );
+			SettingsControl.setNumber( 'location', 'longitude', - 100.0 );
+
+		}
+		// otherwise no change
+
 	}
 
 	static setViewValues() {

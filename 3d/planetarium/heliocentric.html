@@ -192,7 +192,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
-        <span class="option" onclick="SC.restoreLocationDefaults()" id="geolocate">Set From Geolocation</span>
+        <span class="option" onclick="SC.geolocate()" id="geolocate">Set From Geolocation</span>
       </div>
     
       <span class="accordion">View</span>
@@ -495,7 +495,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script>
 	window.onload = function () {
 
-		DOGULEAN.init( window );
+		DOGULEAN.init( window, isMobile, isApple );
 
 	}
   </script>

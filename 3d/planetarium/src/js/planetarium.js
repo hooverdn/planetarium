@@ -66,7 +66,7 @@ let controls = null;
 let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile ) {
+function init( window, isMobile, isApple ) {
 
 	SettingsControl.initValues( window, isMobile );
 
@@ -182,7 +182,9 @@ function init( window, isMobile ) {
 		document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
-		document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
+		// Mac OS X m ay be more likely to get the click event, maybe.
+		//document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
+		document.addEventListener( 'click', onDocumentMouseUp, options1 );
 
 	} else {
 
@@ -419,7 +421,7 @@ function init( window, isMobile ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( disablePPointerEvents || event.buttons !== 0 ) return;
 
 		var rect = renderer.domElement.getBoundingClientRect();
 		mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -534,7 +536,7 @@ function init( window, isMobile ) {
 	function onDocumentMouseUp( event ) {
 
 		if ( disablePPointerEvents || event.button !== 0 ) return;
-		mouseUp( event.clientX, event.clientY );
+		mouseUp( event, event.clientX, event.clientY );
 
 	}
 
@@ -553,7 +555,6 @@ function init( window, isMobile ) {
 
 	}
 
-
 	function onDocumentTouchEnd( event ) {
 
 		if ( disablePPointerEvents ) return;
@@ -566,8 +567,7 @@ function init( window, isMobile ) {
 
 			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
 				return;
-			mouseUp( touches[ 0 ].pageX,
-				touches[ 0 ].pageY );
+			mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
 			break;
 
 		default:
@@ -577,14 +577,25 @@ function init( window, isMobile ) {
 
 	}
 
-	function mouseUp( posX, posY ) {
+	function mouseUp( event, posX, posY ) {
+
+		// if ( isApple && ! isMobile ) {
+
+		// 	if ( ! event.ctrlKey ) {
+
+		// 		labelManager.nextDisplayMode();
+		// 		refresh();
+
+		// 	}
+
+		// } else {
 
 		var dist = Math.sqrt(
 			( downX - posX ) * ( downX - posX ) +
-                ( downY - posY ) * ( downY - posY )
+				( downY - posY ) * ( downY - posY )
 		);
 
-		if ( dist < 10 ) {
+		if ( dist < 5 ) {
 
 			labelManager.nextDisplayMode();
 			refresh();
@@ -595,6 +606,8 @@ function init( window, isMobile ) {
 
 		}
 
+		// }
+
 	}
 
 	initContextMenu(
@@ -602,14 +615,14 @@ function init( window, isMobile ) {
 
 			controls.disable();
 			disablePPointerEvents = true;
-			console.log( 'opened context menu' );
+			//console.log( 'opened context menu' );
 
 		},
 		function () {
 
 			controls.enable();
 			disablePPointerEvents = false;
-			console.log( 'closed context menu' );
+			//console.log( 'closed context menu' );
 
 		}
 	);

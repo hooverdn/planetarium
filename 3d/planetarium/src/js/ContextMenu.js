@@ -175,8 +175,12 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	var listener = function ( e ) {
 
-		if ( e ) e.preventDefault();
+		if ( e ) {
 
+			e.stopPropagation();
+			e.preventDefault();
+
+		}
 		listener2( getPosition( e ) );
 
 	};
@@ -217,28 +221,28 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	function clickListener() {
+	// function clickListener() {
 
-		document.addEventListener(
+	// 	document.addEventListener(
 
-			'click',
-			function ( e ) {
+	// 		'click',
+	// 		function ( e ) {
 
-				var touches = e.changedTouches || e.touches;
+	// 			var touches = e.changedTouches || e.touches;
 
-				if ( touches && touches.length !== 1 ) return;
+	// 			if ( touches && touches.length !== 1 ) return;
 
-				//var clickeElIsLink = clickInsideElement( e, 'controls' );
+	// 			//var clickeElIsLink = clickInsideElement( e, 'controls' );
 
-				// if ( !clickeElIsLink && menuOn() ) {
-				//     toggleMenuOff();
-				//     e.preventDefault();
-				//     e.stopPropagation();
-				// }
+	// 			// if ( !clickeElIsLink && menuOn() ) {
+	// 			//     toggleMenuOff();
+	// 			//     e.preventDefault();
+	// 			//     e.stopPropagation();
+	// 			// }
 
-			}, true );
+	// 		}, true );
 
-	}
+	// }
 
 	function keyupListener() {
 
