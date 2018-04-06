@@ -42,7 +42,7 @@ class Utils {
 		latitude = Math.PI / 2 - Utils.radians( latitude );
 		longitude = Utils.radians( longitude );
 
-		var euler =
+		let euler =
             new THREE.Euler( 0, longitude, - latitude );
 
 		obj.setRotationFromEuler( euler );
@@ -51,7 +51,7 @@ class Utils {
 
 	static rotate( obj, elevation, rotation ) {
 
-		var euler =
+		let euler =
             new THREE.Euler(
 				elevation,
 				- rotation + Math.PI / 2,
@@ -69,7 +69,7 @@ class Utils {
 	 */
 	static rotateAroundQuaternion( obj, q, p ) {
 
-		var pos = p || obj.position.clone();
+		let pos = p || obj.position.clone();
 		obj.position.sub( pos );
 
 		// do we want to premultiply here instead?
@@ -84,7 +84,7 @@ class Utils {
 	 */
 	static rotateAroundAxisAngle( obj, axis, angle, p ) {
 
-		var pos = p || obj.position.clone();
+		let pos = p || obj.position.clone();
 		obj.position.sub( pos );
 		obj.setRotationFromAxisAngle( axis, angle );
 		//obj.rotateOnAxis(axis, angle);
@@ -95,7 +95,7 @@ class Utils {
 	static quaternionToEuler( q, order ) {
 
 		order = order || 'XYZ';
-		var euler = new Euler( 0, 0, 0, order );
+		let euler = new Euler( 0, 0, 0, order );
 		euler.setFromQuaternion( q );
 		return euler;
 
@@ -103,10 +103,10 @@ class Utils {
 
 	static getQuaternion( ctr, start, end, q ) {
 
-		var v1 = new Vector3().subVectors( start, ctr );
+		let v1 = new Vector3().subVectors( start, ctr );
 		v1.normalize();
 
-		var v2 = new Vector3().subVectors( end, ctr );
+		let v2 = new Vector3().subVectors( end, ctr );
 		v2.normalize();
 
 		q = q || new Quaternion();
@@ -200,7 +200,7 @@ class Utils {
 
 	static toScreenPosition( obj, camera, renderer, vector, vector2 ) {
 
-		var vector = vector || new Vector3();
+		vector = vector || new Vector3();
 		Utils.getProjectedCoordinates( obj, camera, vector );
 		return Utils.projectedCoordinatesToScreen( vector, renderer, vector2 );
 
@@ -220,10 +220,10 @@ class Utils {
 
 	static projectedCoordinatesToScreen( vector, renderer, vector2 ) {
 
-		var widthHalf = 0.5 * renderer.context.canvas.width;
-		var heightHalf = 0.5 * renderer.context.canvas.height;
+		let widthHalf = 0.5 * renderer.context.canvas.width;
+		let heightHalf = 0.5 * renderer.context.canvas.height;
 
-		var vector2 = vector2 || new Vector2();
+		vector2 = vector2 || new Vector2();
 		vector2.set( ( vector.x * widthHalf ) + widthHalf,
 					 - ( vector.y * heightHalf ) + heightHalf );
 
@@ -254,10 +254,10 @@ class Utils {
 
 	static screenCoordinatesToProjected( coords, renderer, vector ) {
 
-		var widthHalf = 0.5 * renderer.domElement.clientWidth;
-		var heightHalf = 0.5 * renderer.domElement.clientHeight;
+		let widthHalf = 0.5 * renderer.domElement.clientWidth;
+		let heightHalf = 0.5 * renderer.domElement.clientHeight;
 
-		var vector = vector || new Vector2();
+		vector = vector || new Vector2();
 		vector.set(
 
 			( coords.x - widthHalf ) / widthHalf,

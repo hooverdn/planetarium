@@ -1,16 +1,16 @@
 // Based on
 //  https://www.sitepoint.com/building-custom-right-click-context-menu-javascript/
 
-var contextMenu;
+let contextMenu;
 
 // we should look at screen size among other things to decide how to do the menu
 // do we need an "Android" clause as heliocentric-mobile.html?
-var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 
 
-var initContextMenu = function ( onActivate, onDeactivate ) {
+let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	//
 	// Helper Functions
@@ -18,7 +18,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	// function clickInsideElement( e, className ) {
 
-	// 	var el = e.srcElement || e.target;
+	// 	let el = e.srcElement || e.target;
 
 	// 	if ( !! el && el.classList ) {
 
@@ -48,10 +48,10 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function getPosition( e ) {
 
-		var posx = 0;
-		var posy = 0;
+		let posx = 0;
+		let posy = 0;
 
-		if ( ! e ) var e = window.event;
+		if ( ! e ) e = window.event;
 
 		if ( e.pageX || e.pageY ) {
 
@@ -120,16 +120,16 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 	// Core Functions
 	//
 
-	var clickCoordsX;
-	var clickCoordsY;
+	let clickCoordsX;
+	let clickCoordsY;
 
-	//var menuItems = menu.querySelectorAll(".context-menu_item");
-	var menuWidth;
-	var menuHeight;
+	//let menuItems = menu.querySelectorAll(".context-menu_item");
+	let menuWidth;
+	let menuHeight;
 
-	var windowWidth;
-	var windowHeight;
-	var menu = document.querySelector( '#controls' );
+	let windowWidth;
+	let windowHeight;
+	let menu = document.querySelector( '#controls' );
 
 
 	function init() {
@@ -141,8 +141,8 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 			keyupListener();
 
 		}
-		var acc = document.getElementsByClassName( 'accordion' );
-		var i;
+		let acc = document.getElementsByClassName( 'accordion' );
+		let i;
 
 		for ( i = 0; i < acc.length; i ++ ) {
 
@@ -156,7 +156,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 				this.classList.toggle( 'active' );
 
 				/* Toggle between hiding and showing the active panel */
-				var panel = this.nextElementSibling;
+				let panel = this.nextElementSibling;
 				if ( panel.style.display === 'block' ) {
 
 					panel.style.display = 'none';
@@ -173,7 +173,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	var listener = function ( e ) {
+	let listener = function ( e ) {
 
 		if ( e ) {
 
@@ -185,7 +185,7 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 
 	};
 
-	var listener2 = function ( clickCoords ) {
+	let listener2 = function ( clickCoords ) {
 
 		positionMenu( clickCoords, menu );
 		if ( menu.style.display === 'block' ) {
@@ -228,11 +228,11 @@ var initContextMenu = function ( onActivate, onDeactivate ) {
 	// 		'click',
 	// 		function ( e ) {
 
-	// 			var touches = e.changedTouches || e.touches;
+	// 			let touches = e.changedTouches || e.touches;
 
 	// 			if ( touches && touches.length !== 1 ) return;
 
-	// 			//var clickeElIsLink = clickInsideElement( e, 'controls' );
+	// 			//let clickeElIsLink = clickInsideElement( e, 'controls' );
 
 	// 			// if ( !clickeElIsLink && menuOn() ) {
 	// 			//     toggleMenuOff();

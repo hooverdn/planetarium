@@ -9,7 +9,8 @@
   },
   "scripts": {
     "main": "rollup -c",
-	"build-uglify": "rollup -c && mv js/planetarium.min.js js/planetarium.umd.js && cp License js/planetarium.min.js && uglifyjs js/planetarium.umd.js -cm >> js/planetarium.min.js",
+    "build-uglify": "rollup -c && mv js/planetarium.min.js js/planetarium.umd.js && cp License js/planetarium.min.js && uglifyjs js/planetarium.umd.js -cm >> js/planetarium.min.js",
+    "build-closure": "rollup -c && mv js/planetarium.min.js js/planetarium.umd.js && java -jar node_modules/google-closure-compiler/compiler.jar --warning_level=VERBOSE --jscomp_off=globalThis --jscomp_off=checkTypes --externs build-utils/externs.js --language_in=ECMASCRIPT5_STRICT --js js/planetarium.umd.js --js_output_file js/planetarium.min.js",
     "watch": "rollup -c --watch",
     "test": "echo \"Error: no test specified\" && exit 1",
     "planetlib": "rollup -c rollup.config.lib.js",
@@ -32,10 +33,12 @@
     "babel-plugin-external-helpers": "^6.22.0",
     "babel-preset-env": "^1.6.1",
     "eslint-config-mdcs": "^4.2.2",
+    "google-closure-compiler": "^20180402.0.0",
     "jsdoc": "^3.5.5",
     "npm-run-all": "^4.1.2",
     "rollup": "^0.51.5",
     "rollup-plugin-babel": "^3.0.2",
+    "rollup-plugin-cleanup": "^2.0.0",
     "rollup-plugin-eslint": "^4.0.0",
     "rollup-plugin-uglify": "^2.0.1",
     "rollup-watch": "^4.3.1"

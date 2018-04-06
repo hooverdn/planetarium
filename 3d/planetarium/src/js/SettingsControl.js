@@ -550,6 +550,7 @@ class SettingsControl {
 
 	static restoreAllDefaults() {
 
+		SettingsControl.restoreLocationDefaults();
 		SettingsControl.restoreViewDefaults();
 		SettingsControl.restoreTimeDefaults();
 		SettingsControl.restoreStarDefaults();
