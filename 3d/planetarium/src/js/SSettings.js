@@ -237,7 +237,7 @@ var defaultSettings = {
 	stars: {
 		starradius: 1,
 		starbrightness: 20,
-		colorlevel: 3,
+		colorlevel: 5,
 	},
 	time: {
 		realtime: true,

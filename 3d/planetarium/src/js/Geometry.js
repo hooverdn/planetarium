@@ -27,7 +27,7 @@ import {
 	Vector3,
 } from 'three';
 
-//import * as NUMERIC from 'numeric.js';
+import * as numeric from 'numericjs';
 
 // Routimes for basic spherical geometry computations
 
@@ -537,6 +537,158 @@ class Geometry {
 		if ( v3tmp1.dot( normal ) > 0 ) theta *= - 1;
 
 		return theta;
+
+	}
+
+
+	// Below are functions relating to preventing constellation labels
+	// from overlapping.
+
+	static pushAwayFunction( sigmaSquared ) {
+
+		return function ( dSquared ) {
+
+			return Math.exp( - dSquared / sigmaSquared );
+
+		};
+
+	}
+
+	static pointToLineDistanceSquared( pt, line ) {
+
+		line.closestPointToPoint( pt, true, v3tmp1 );
+		return pt.distanceToSquared( v3tmp1 );
+
+	}
+
+	static lineDistanceSquared( line1, line2 ) {
+
+		if ( line1.start === line1.end ) {
+
+			return Geometry.pointToLineDistanceSquared( line1.start, line2 );
+
+		} else if ( line2.start === line2.end ) {
+
+			return Geometry.pointToLineDistanceSquared( line2.start, line1 );
+
+		} else if ( Geometry.lineSegmentsIntersect(
+			line1.start, line1.end,
+			line2.start, line2.end
+		) ) {
+
+			return 0;
+
+		} else {
+
+			// Assuming that the shortest distance between points on
+			// nonintersectiong line segments is the distance between
+			// one of the endpoints and the other line.  Seems
+			// obvious, but what is the mathematical proof?
+
+			return Math.min(
+				Geometry.pointToLineDistanceSquared( line1.start, line2 ),
+				Geometry.pointToLineDistanceSquared( line1.end, line2 ),
+				Geometry.pointToLineDistanceSquared( line2.start, line1 ),
+				Geometry.pointToLineDistanceSquared( line2.end, line1 )
+			);
+
+		}
+
+	}
+
+	static pushFunctionLine( line1, r1, r2 ) {
+
+		if ( line1.start === line1.end ) {
+
+			return Geometry.pushFunctionLine( line1.start, r1, r2 );
+
+		}
+
+		let sigma = r1 + r2;
+		let sigmaSquared = sigma * sigma;
+
+		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+
+		return function ( line2 ) {
+
+			if ( Geometry.lineDistanceSquared( line1, line2 ) >
+				 2.5 * sigmaSquared ) {
+
+				// if it's far enough away, we don't want to bother
+				// with computing the push, but will there be
+				// differentiability problems?
+
+				return 0;
+
+			}
+
+			let start = line2.start;
+			let delta = new Vector3().subVectors( line2.end, start );
+			let u = new Vector3();
+			let v = new Vector3();
+
+			function coeff( t ) {
+
+				u.copy( delta );
+				u.multiplyScalar( t );
+				v.addvectors( start, u );
+				let dSquared = Geometry.pointToLineDistanceSquared( v, line1 );
+				return pushAway( dSquared );
+
+			}
+
+			// this will integrate the push over all of line2
+			let sol = numeric.dopri( 0, 1, coeff );
+
+			return sol.y[ sol.y.length - 1 ];
+
+		};
+
+	}
+
+	static pushFunctionPoint( pt, r1, r2 ) {
+
+		let sigma = r1 + r2;
+		let sigmaSquared = sigma * sigma;
+
+		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+
+		return function ( line2 ) {
+
+			if ( Geometry.pointToLineDistanceSquared( pt, line2 ) >
+				 2.5 * sigmaSquared ) {
+
+				// if it's far enough away, we don't want to bother
+				// with computing the push, but will there be
+				// differentiability problems?
+
+				return 0;
+
+			}
+
+			let start = line2.start;
+			let delta = new Vector3().subVectors( line2.end, start );
+			let u = new Vector3();
+			let v = new Vector3();
+
+			function coeff( t ) {
+
+				u.copy( delta );
+				u.multiplyScalar( t );
+				v.addvectors( start, u );
+
+				let dSquared = pt.distanceTo( v );
+
+				return pushAway( dSquared );
+
+			}
+
+			// this will integrate the push over all of line2
+			let sol = numeric.dopri( 0, 1, coeff );
+
+			return sol.y[ sol.y.length - 1 ];
+
+		};
 
 	}
 

@@ -3,6 +3,7 @@ import {
 	CanvasTexture,
 	Color,
 	FrontSide,
+	//Line3,
 	Mesh,
 	MeshBasicMaterial,
 	PlaneBufferGeometry,
@@ -186,10 +187,15 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		let ascends = stringAscends( labels );
 		let descends = stringDescends( labels );
 
-		let coascent = ascends ? 0 : fontSize / 8;
+		//let coascent = ascends ? 0 : fontSize / 8;
 		let codescent = descends ? 0 : fontSize / 8;
+		let ascent = ascends ? fontSize / 8 : 0;
 		let descent = descends ? fontSize / 8 : 0;
-		let lineHeight = fontSize - coascent - codescent;
+
+		// I don't understand why we need toadd ascent instead of
+		// subtracting coascent here, but if we don't, the top gets
+		// lopped off capital letters.
+		let lineHeight = fontSize + ascent - codescent;
 
 		let height = labels.length * lineHeight;
 		let width = 0;
@@ -202,8 +208,8 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 		}
 
-		canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
-		canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
+		canvas.width = width;//Math.pow( 2, Math.ceil( log2( width ) ) );
+		canvas.height = height;//Math.pow( 2, Math.ceil( log2( height ) ) );
 		// removing the "/2" below is empirical - seems to make the
 		// space above or below a label more balanced; I suppose the
 		// "right" thing would be shift a label a bit toward the star
@@ -521,6 +527,40 @@ class StarLabel {
 		this.labelMesh.lookAt( lookAtPos );
 
 	}
+
+	// setLineSegmentAndRadius() {
+
+	// 	if ( this.isCircle ) {
+
+	// 		if ( ! this.segment ) {
+
+	// 			let pt = new Vector3();
+	// 			this.segment = new Line3( pt, pt );
+
+	// 		}
+
+	// 		this.labelMesh.getWorldPosition( this.segment.start );
+	// 		this.segmentRadius = this.labelMesh.radius;
+
+	// 	} else {
+
+	// 		// should this be some kind of world radius that takes scaling
+	// 		// into account?
+	// 		this.segmentRadius = this.labelMesh.radius / 2;
+
+	// 		let segmentLength = this.labelMesh.width - this.segmentRadius;
+
+	// 		this.segment = this.segment || new Line3();
+
+	// 		// take half of segment radius off each end.
+	// 		let start = this.segment.start.copy( this.labelMesh.position );
+	// 		let end = this.segment.end.copy( this.labelMesh.position );
+	// 		start.x -= segmentLength / 2;
+	// 		end.x -= segmentLength / 2;
+
+	// 	}
+
+	// }
 
 	// On node, set this function to something suitable before
 	// creating labels.

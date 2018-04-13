@@ -14,7 +14,9 @@
     "watch": "rollup -c --watch",
     "test": "echo \"Error: no test specified\" && exit 1",
     "planetlib": "rollup -c rollup.config.lib.js",
-    "planetlib2": "rollup -c rollup.config.lib2.js"
+    "planetlib2": "rollup -c rollup.config.lib2.js",
+    "lint": "eslint src",
+    "build-constellations": "npm run planetlib && node scripts/prepare_constellations.js src/js/constellations.js && eslint --fix src/js/constellations.js && npm run planetlib2 && node scripts/prepare_constellations2.js src/js/constellations.js && eslint --fix src/js/constellations.js"
   },
   "repository": {
     "type": "git",

@@ -35,11 +35,11 @@ let constellations = {
     Aqr: { abbr: 'Aqr', nom: 'Aquarius', gen: 'Aquarii',
            labelPos: [ { latitude: -16, longitude: -10 } ],
            explan: 'Water Bearer',
-           neighbors: [ 'Aql', 'Cap', 'Cet', 'Del', 'Equ', 'Peg', 'Psc', 'PsA', 'Scl', ] },
+           neighbors: [ 'Aql', 'Cap', 'Cet', 'Del', 'Peg', 'Psc', 'PsA', 'Scl', ] },
     Aql: { abbr: 'Aql', nom: 'Aquila', gen: 'Aquilae',
            labelPos: [ { latitude: 5, longitude: 303 } ],
            explan: 'Eagle',
-           neighbors: [ 'Aqr', 'Cap', 'Del', 'Her', 'Oph',
+           neighbors: [ 'Aqr', 'Cap', 'Del', 'Equ', 'Her', 'Oph',
                         'Sct', 'Ser', 'Sge', 'Sgr', ] },
     Ara: { abbr: 'Ara', nom: 'Ara', gen: 'Arae',
            labelPos: [ { latitude: -61, longitude: 258 } ],
@@ -59,7 +59,7 @@ let constellations = {
     Cae: { abbr: 'Cae', nom: 'Caelum', gen: 'Caeli',
            labelPos: [ { latitude: -42.4, longitude: 76 } ],
            explan: 'Sky',
-           neighbors: [ 'Col', 'Dor', 'Eri', 'Hor', 'Lep', 'Pic' ] },
+           neighbors: [ 'Col', 'Dor', 'Eri', 'For', 'Hor', 'Lep', 'Pic' ] },
     Cam: { abbr: 'Cam', nom: 'Camelopardalis', gen: 'Camelopardalis',
            labelPos: [ { latitude: 72, longitude: 88 } ],
            explan: 'Giraffe',
@@ -72,7 +72,7 @@ let constellations = {
            explan: 'Hunting Dogs',
            neighbors: [ 'Boo', 'Com', 'UMa', ] },
     CMa: { abbr: 'CMa', nom: 'Canis Major', gen: 'Canis Majoris',
-           labelPos: [ { latitude: -20, longitude: 108 } ],
+           labelPos: [ { latitude: -18, longitude: 108 } ],
            explan: 'Orion\'s Larger Hunting Dog',
            neighbors: [ 'Col', 'Lep', 'Mon', 'Ori', 'Pup', ] },
     CMi: { abbr: 'CMi', nom: 'Canis Minor', gen: 'Canis Minoris',
@@ -141,7 +141,7 @@ let constellations = {
            explan: 'Cross',
            neighbors: [ 'Cen', 'Mus', 'Vel' ] },
     Cyg: { abbr: 'Cyg', nom: 'Cygnus', gen: 'Cygni',
-           labelPos: [ { latitude: 31, longitude: -58 } ],
+           labelPos: [ { latitude: 31, longitude: -53 } ],
            explan: 'Swan',
 		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'eta' ],
            neighbors: [ 'Cep', 'Dra', 'Lac', 'Lyr', 'Peg', 'Sge', 'Vul', ] },
@@ -163,7 +163,7 @@ let constellations = {
     Equ: { abbr: 'Equ', nom: 'Equuleus', gen: 'Equulei',
            labelPos: [ { latitude: 6, longitude: 315 } ],
            explan: 'Foal',
-           neighbors: [ 'Aqr', 'Del', 'Peg', ] },
+           neighbors: [ 'Aql', 'Del', 'Peg', ] },
     Eri: { abbr: 'Eri', nom: 'Eridanus', gen: 'Eridani',
            labelPos: [ { latitude: -17, longitude: 63 },
                        { latitude: -45, longitude: 45 } ],
@@ -173,7 +173,7 @@ let constellations = {
     For: { abbr: 'For', nom: 'Fornax', gen: 'Fornacis',
            labelPos: [ { latitude: -35, longitude: 52 } ],
            explan: 'Furnace',
-           neighbors: [ 'Cet', 'Eri', 'Hor', 'Phe', 'Scl' ]},
+           neighbors: [ 'Cae', 'Cet', 'Eri', 'Hor', 'Phe', 'Scl' ]},
     Gem: { abbr: 'Gem', nom: 'Gemini', gen: 'Geminorum',
            labelPos: [ { latitude: 29, longitude: 103 } ],
            neighbors: [ 'Aur', 'Cnc', 'CMi', 'Lyn', 'Mon', 'Ori', 'Tau', ] },
@@ -202,7 +202,7 @@ let constellations = {
            labelPos: [ { latitude: -57, longitude: 322 } ],
            neighbors: [ 'Gru', 'Mic', 'Oct', 'Pav', 'Sgr', 'Tel', 'Tuc', ] },
     Lac: { abbr: 'Lac', nom: 'Lacerta', gen: 'Lacertae',
-           labelPos: [ { latitude: 49, longitude: 333.5 } ],
+           labelPos: [ { latitude: 45, longitude: 333.5 } ],
            explan: 'Lizard',
            neighbors: [ 'And', 'Cas', 'Cep', 'Cyg', 'Peg', ] },
     Leo: { abbr: 'Leo', nom: 'Leo', gen: 'Leonis',
@@ -284,7 +284,7 @@ let constellations = {
            explan: 'Fishes',
 		   neighbors: [ 'And', 'Aql', 'Ari', 'Cet', 'Peg', 'Tri', ], },
     PsA: { abbr: 'PsA', nom: 'Piscis Austrinus', gen: 'Piscis Austrini',
-           labelPos: [ { latitude: -23.5, longitude: 343 } ],
+           labelPos: [ { latitude: -25, longitude: 341 } ],
            explan: 'Southern Fish',
            neighbors: [ 'Aqr', 'Cap', 'Gru', 'Mic', 'Scl' ] },
     Pup: { abbr: 'Pup', nom: 'Puppis', gen: 'Puppis',
@@ -337,7 +337,7 @@ let constellations = {
            labelPos: [ { latitude: -57.7, longitude: 290 } ],
            neighbors: [ 'Ara', 'CrA', 'Ind', 'Mic', 'Pav', 'Sgr', ], },
     Tri: { abbr: 'Tri', nom: 'Triangulum', gen: 'Trianguli',
-           labelPos: [ { latitude: 33.5, longitude: 27 } ],
+           labelPos: [ { latitude: 34.5, longitude: 27 } ],
 		   main: [ 'alpha', 'beta', 'gamma' ],
            neighbors: [ 'And', 'Ari', 'Per', 'Psc', ] },
     TrA: { abbr: 'TrA', nom: 'Triangulum Australe', gen: 'Trianguli Austalis',
@@ -370,7 +370,7 @@ let constellations = {
            explan: 'Flying Fish',
 		   neighbors: [ 'Car', 'Cha', 'Dor', 'Men', 'Pic', ], },
     Vul: { abbr: 'Vul', nom: 'Vulpecula', gen: 'Vulpeculae',
-           labelPos: [ { latitude: 24, longitude: 290 } ],
+           labelPos: [ { latitude: 24, longitude: 307 } ],
            explan: 'Fox Cub',
 		   neighbors: [ 'Cyg', 'Del', 'Her', 'Lyr', 'Peg', 'Sge' ], },
 };
@@ -528,15 +528,16 @@ if ( found ) {
 
     let writer = fs.createWriteStream( process.argv[ 2 ] );
 
+	writer.write( '// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/\n' );
     writer.write( 'let colors = [\n\n' );
-    writer.write( "     'hsl(0,100%,65%)',\n" );
-    writer.write( "     'hsl(60,100%,65%)',\n" );
-    writer.write( "     'hsl(120,100%,65%)',\n" );
-    writer.write( "     'hsl(180,100%,65%)',\n" );
-    writer.write( "     'hsl(240,100%,65%)',\n" );
-    writer.write( "     'hsl(300,100%,65%)',\n" );
-    writer.write( "     'green',\n" );  // for planets
-    writer.write( "     'grey',\n\n" ); // for stars without constellation
+    writer.write( "     'rgb(0,114,178)', // blue\n" );
+    writer.write( "     'rgb(230,100,0)', // orange\n" );
+    writer.write( "     'rgb(86,180,233)', // sky blue\n" );
+    writer.write( "     'rgb(204,121,167)', // reddish purple\n" );
+    writer.write( "     'rgb(240,228,66)', // yellow\n" );
+    writer.write( "     'rgb(0,158,115)', // bluish green\n" );
+    writer.write( "     'green', // for planets\n" );
+    writer.write( "     'grey', // for stars without constellation\n\n" );
     writer.write( '];\n\n' );
 
     writer.write( 'let constellations =\n' );

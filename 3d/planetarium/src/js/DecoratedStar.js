@@ -55,7 +55,7 @@ function bvToColor( b_v, level ) {
 }
 
 
-const starGeom = new CircleBufferGeometry( unit, 16 );
+const starGeom = new CircleBufferGeometry( unit, 32 );
 
 
 /**

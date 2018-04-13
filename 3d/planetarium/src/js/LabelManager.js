@@ -202,9 +202,9 @@ class LabelManager {
 					labelPos = constell.labelPos[ idx ];
 					labelObj = new StarLabel(
 						constell.color,
-						constell.nom,
+						constell.nom.toUpperCase(),
 						undefined,
-						28,
+						22,
 						baseOpacity - 0.2,
 						split,
 						'italic'
