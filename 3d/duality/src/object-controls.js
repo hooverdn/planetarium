@@ -1,29 +1,12 @@
-import { EVENT_CATEGORIES, MOUSE_BUTTONS } from './utils/PointerUtils';
-import { ControlManager } from './ControlManager';
-import { DirectionControl } from './controls/DirectionControl';
-import { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
+export { EVENT_CATEGORIES, MOUSE_BUTTONS } from './utils/PointerUtils';
+export { ControlManager } from './ControlManager';
+export { DirectionControl } from './controls/DirectionControl';
+export { DistanceMouseControl, DistanceTouchControl, DistanceWheelControl }
 	from './controls/DistanceControl';
-import { RotationControl } from './controls/RotationControl';
-import { ControlledObjectWrapper } from './controls/ControlledObjectWrapper';
-import { CameraMoveControl } from './controls/CameraMoveControl';
-import { CameraDistanceControl } from './controls/CameraDistanceControl';
-import { CameraRotationControl } from './controls/CameraRotationControl';
-import { CameraZoomControl } from './controls/CameraZoomControl';
+export { RotationControl } from './controls/RotationControl';
+export { ControlledObjectWrapper } from './controls/ControlledObjectWrapper';
+export { CameraMoveControl } from './controls/CameraMoveControl';
+export { CameraDistanceControl } from './controls/CameraDistanceControl';
+export { CameraRotationControl } from './controls/CameraRotationControl';
+export { CameraZoomControl } from './controls/CameraZoomControl';
 
-export {
-
-	ControlManager,
-	EVENT_CATEGORIES,
-	MOUSE_BUTTONS,
-	RotationControl,
-	DirectionControl,
-	DistanceMouseControl,
-	DistanceTouchControl,
-	DistanceWheelControl,
-	ControlledObjectWrapper,
-	CameraMoveControl,
-	CameraDistanceControl,
-	CameraRotationControl,
-	CameraZoomControl,
-
-};

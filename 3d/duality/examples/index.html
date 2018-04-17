@@ -64,22 +64,60 @@
     </ul>
 
     Navigation:
-    <ul>
+    <ol>
       <li>
         To rotate a dual pair, drag the mouse
-        over it while holding the left button down.
+        over it while holding the LEFT button down.
       </li>
       <li>
-        To bring a dual pair closer or farther, either rotate the
-        mouse wheel down or else hold it down and move the mouse up or
-        down.
+        To bring a dual pair closer to or farther from the camera,
+		hold the mouse WHEEL (MIDDLE button) down and move the mouse
+		up or down.  (Due to a fit of sloth, I haven't implemented
+		this for turning the mouse wheel.)
+      </li>
+      <li>
+        To bring the camera closer to or farther from a dual pair,
+        hold the SHIFT key down and either
+		<ul>
+		  <li>rotate the mouse WHEEL or else </li>
+		  <li>hold it down and move the mouse up or down.</li>
+		</ul>
       </li>
       <li>
         To move a dual pair around, drag the mouse over it while holding the
-        right mouse button down.
+        RIGHT mouse button down.
       </li>
-    </ul>
-    <a href="duality.html">Continue</a>
+	  <li>
+		To roll a dual pair around, drag the mouse over it while
+		either:
+		<ul>
+		  <li>holding the LEFT button and the SHIFT key down; or</li>
+		  <li>holding bother LEFT and RIGHT mouse buttons down.</li>
+		</ul>
+		We get this effect by invoking two controls, the rotate control from
+		(1) and the move control from (3).
+	  </li>
+	  <li>
+		To zoom the camera, drag the mouse (anywhere) while holding
+		down the LEFT and MIDDLE (WHEEL) mouse buttons.
+	  </li>
+	  <li>
+		To move the camera in a plane relative to an object, drag the
+		mouse on that object while holding down the MIDDLE (WHEEL) and RIGHT
+		mouse buttons.
+	  </li>
+    </ol>
+	I realize that not all possible combinations will work on all
+	platforms.  For example, touchpads and Apple-type mice don't have
+	an equivalent for pressing the mouse wheel (A.K.A. the middle
+	button).  I may look at this in the future, but meanwhile, if you
+	want to fiddle with it&hellip;
+
+	<p>The source code for this project is available at
+	our <a href="https://www.github.com/hooverdn/control-framework"
+	target="_blank">Control Framework</a> github repository.
+	
+    <p><a href="duality.html">Continue</a></p>
   </div>
 
   <div id="text-mobile" class="text" style="display: none;" >
