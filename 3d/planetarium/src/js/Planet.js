@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017  Douglas N. Hoover
+ * Copyright 2017,2018  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -339,7 +339,7 @@ const planetInfo = {
 		celestialPole: { ra: 40.60, decl: 83.54 },
 		rotationRate: 360 / 10.7,
 		rotationAtJ2000: 0,
-		rings: { innerRadius: 74500, outerRadius: 140220 }, // in KM
+		rings: { innerRadius: 74500, outerRadius: 136780 /* A-ring */}, // in KM
 	},
 	uranus: {
 		name: 'Uranus',
@@ -357,6 +357,8 @@ const planetInfo = {
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
 		rotationAtJ2000: 0,
+		rings: { innerRadius: 26800, outerRadius: 51207 }, // epsilon
+		// ring + avg(?) width//97700 }, // in KM
 	},
 	neptune: {
 		name: 'Neptune',

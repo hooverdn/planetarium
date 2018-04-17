@@ -434,7 +434,8 @@
         Refraction effects near the horizon are not modeled.
       </li>
       <li>
-        Oblateness of the earth is not modeled.
+        Oblateness is modeled as far as viewing them goes, but does
+        not affect camera direction as it should.
       </li>
     </ul>
     
@@ -507,7 +508,10 @@
       positions are computed from their Keplerian elements as given
       in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf" target="_blank">Keplerian
         Elements for Approximate Positions of the Major Planets</a> by
-      E. M. Standish, using the methods described in that paper.
+      E. M. Standish.  Thanks to the miracle of the WebGL graphics
+      engine, we only need to compute the heliocentric positions of
+      the planets.  The WebGL engine does the work of converting those
+      to positions in the sky relative to the observer.
     </p>
     <p>
       The main reason for computing planet positions instead of
@@ -528,17 +532,43 @@
       because the Moon is subject to gravitational pull of both Earth
       and Sun, to the influence of the tides, and to much else.  I have
       borrowed Javascript code to do this from
-      mgvez's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
+      Martin V&eacute;zina's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
         Positions</a> project, which was itself translated from Matlab
       code by David Eagle, based in turn on programs in <i>Lunar Tables
         and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
       Chapront-Touz&eacute; and Jean Chapront.
     </p>
     <p>
-      Radii of planets are taken
+      Data on radii, oblateness, and rotation rates of planets are taken
       from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
         planetary fact sheets</a>.
     </p>
+	<p>
+	  Planet textures come from various sources.
+	  <ul>
+		<li>
+		  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
+		  rings, and Neptune from
+		  <a href="http://planetpixelemporium.com"
+			 target="_blank">JHT's Planetary Pixel Emporium</a>.
+		</li>
+		<li>
+		  The Moon image we are using doesn't seem to be online
+		  anymore, so I am not sure where it came from. 
+		</li>
+		<li>
+		  The Earth image is the familiar
+		  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
+			 target="_blank">Blue Marble</a> from
+		  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
+			Visible Earth</a>.
+		</li>
+	  </ul>
+	</p>
+	<p>
+	  I have used the <a href="http://www.numericjs.com" target="_blank"><code>numeric.js</code></a> javascript library to determine star
+	  and planet label positions.
+	</p>	
     <!--
     <p>
       The diagram of the <a href="images/MilkyWayRev.png"
@@ -664,7 +694,7 @@
     </div>
 
     <br>
-    &Delta;&omicron;&gamma;&omicron;&upsilon;&lambda;&#x03ae;&sigmaf;
+    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
     
     <footer class="footer">
       <div>
