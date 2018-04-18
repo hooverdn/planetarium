@@ -54,7 +54,7 @@ class Utils {
 	static rotate( obj, elevation, rotation ) {
 
 		let euler =
-            new THREE.Euler(
+			new THREE.Euler(
 				elevation,
 				- rotation + Math.PI / 2,
 				0,

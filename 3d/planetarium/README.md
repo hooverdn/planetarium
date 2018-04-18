@@ -128,3 +128,5 @@ Planet textures come from various sources.
 
 I have used the <a href="http://www.numericjs.com" target="_blank"><code>numeric.js</code></a> javascript library to determine star
 and planet label positions.
+
+I am using Sindre Sorhus'd <a href="https://sindresorhus.com/screenfull.js" target="_blank">screenfull.js</a> to go fullscreen on Android devices.
