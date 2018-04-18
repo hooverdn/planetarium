@@ -23,6 +23,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 
 <!DOCTYPE html>
+<meta charset="UTF-8">
+
 <html>
   <head>
  
@@ -38,11 +40,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             navigator.userAgent.indexOf( 'Android' ) >= 0;
         var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
         var isIOS = isApple && isMobile;
-        var disableMouseEvents = isMobile;
-        var useDoc = false;
-        var disablePPointerEvents = false;
-
-        //var click = isApple || !isMobile ? 'click' : 'touchend';
         var click = 'touchend';
         
 
@@ -51,25 +48,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //}
     </script>
 
-    <script type="text/javascript" src="js/three.js/three.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>
+    <!--<script type="text/javascript" src="js/three.js/three.min.js"></script>-->
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
-    <script type="text/javascript" src="js/ZoomControl.js"></script>
-    <script type="text/javascript" src="js/CameraControl.js"></script>
-    <script type="text/javascript" src="js/utils.js"></script>
-    <script type="text/javascript" src="js/time.js"></script>
-    <script type="text/javascript" src="js/text.js"></script>
-    <script type="text/javascript" src="js/constellations.js"></script>
-    <script type="text/javascript" src="js/stars.js"></script>
-    <script type="text/javascript" src="js/MoonRealOrbit.js"></script>
-    <script type="text/javascript" src="js/planets.js"></script>
-
+	<script src="js/numericjs/numeric.js"></script>
     <script type="text/javascript" src="js/screenfull.min.js"></script>
-    <script type="text/javascript" src="js/settings.js"></script>
-    <script type="text/javascript" src="js/settingsControl.js"></script>
-    <script type="text/javascript" src="js/contextmenu-mobile.js"></script>
-    <script type="text/javascript" src="js/geometry.js"></script>
-    <script type="text/javascript" src="js/ConstellationDisplay.js"></script>
 
+	<script src="js/planetarium.min.js"></script>
+	<script>
+	  var SC = DOGULEAN.SettingsControl;
+
+	</script>
     <style>
       body {
         /* set margin to 0 and overflow to hidden, to go fullscreen */
@@ -86,7 +75,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         height: auto;
       }
 
-      #settings {
+	  #controlButtons {
           display: none;
           position: absolute;
           left: 5;
@@ -94,11 +83,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           width: auto;
           height: auto;
           z-index: 995;
+		  background-color: transparent;
+	  }
+
+      .controlButton {
           background-color: #9090ff;
-          //color: silver;
-          //background: midnightblue;
-          //border: 1px solid purple;
-          //padding: 2px 4px 2px 4px;
       }
     </style>
 
@@ -110,7 +99,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="heading">Mobile Setup</span>
 
       <p>
-        <input id="continue" type="button" style="margin: 0% 5%;" value="Done Set-Up">
+        <input id="continue" type="button" style="margin: 0% 5%;" value="Done Setup">
       </p>
 
       <span class="accordion active">Location</span>
@@ -137,16 +126,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     if ( !isIOS ) {
                         document.write( '<td>' +
                                         '<input type="range" id="latitude-range" min="-90" max="90" step=".1" ' +
-                                        'oninput="updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
-                                        'onchange="updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
+                                        'oninput="SC.updateNumber(\'location\', \'latitude\', \'range\', \'number\')" ' +
+                                        'onchange="SC.updateNumber(\'location\', \'latitude\', \'range\', \'number\')"' +
                                         '> ' +
                                         '<\/td>' );
                     }
                   </script>
                   <td>
                     <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
-                           oninput="updateNumber('location', 'latitude', 'number', 'range');"
-                           onchange="updateNumber('location', 'latitude', 'number', 'range');"
+                           oninput="SC.updateNumber('location', 'latitude', 'number', 'range');"
+                           onchange="SC.updateNumber('location', 'latitude', 'number', 'range');"
                            >
                   </td>
                 </tr>
@@ -158,16 +147,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     if ( !isIOS ) {
                         document.write( '<td>' +
                                         '<input type="range" id="longitude-range" min="-180" max="180" step=".1" ' +
-                                        'oninput="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
-                                        'onchange="updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
+                                        'oninput="SC.updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
+                                        'onchange="SC.updateNumber(\'location\', \'longitude\', \'range\', \'number\')" ' +
                                         '>' +
                                         '<\/td>' );
                     }
                   </script>
                   <td>
                     <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
-                           oninput="updateNumber('location', 'longitude', 'number', 'range')"
-                           onchange="updateNumber('location', 'longitude', 'number', 'range')"
+                           oninput="SC.updateNumber('location', 'longitude', 'number', 'range')"
+                           onchange="SC.updateNumber('location', 'longitude', 'number', 'range')"
                            >
                   </td>
                 </tr>
@@ -175,18 +164,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </div>
       </div>
 
-      <span class="accordion active">Navigation</span>
+	  <span class="accordion active">Navigation</span>
       <div class="control" style="display:block;">
         <div id="view_div" style="display:none">
           <table>
             <tr><td>
-                <input name="view" id="useDoc" onclick="useDoc(event)"
+                <input name="view" id="useDoc" onclick="useDoc"
                        type="radio" checked>
               </td><td>
                 Just point your device.
             </td></tr>
             <tr><td>
-                <input name="view" id="useDrag" onclick="useDrag(event)" type="radio">
+                <input name="view" id="useDrag" onclick="useDrag" type="radio">
               </td><td>
                 Drag one finger on planetarium screen.
             </td></tr>
@@ -196,37 +185,42 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           Navigate by dragging one finger on the screen.
         </div>
       </div>
-      <span class="accordion active">Compass Heading</span>
-      <div id="compass" class="nonoption" style="display:block;">
+
+      <span class="accordion active" id="set_compass_heading" style="display:none">
+		Set Compass Heading
+	  </span>
+      <div id="compass" class="nonoption" style="display:none;">
         <div id="useCompass_div" style="display:none">
           <input id="useCompass" type="button"
-                 value="Use Device Compass">
-          <br><span>Or</span>
+                 value="Device Compass">
+          <input id="pointNorth1" type="button"
+                 value="Point North">
         </div>
-        <div>
-          <input id="pointNorth" type="button"
-                 value="Point Device North And Press ">
+        <div id="pointNorth_div">
+          <input id="pointNorth2" type="button"
+                 value="Point North and Press">
         </div>
-       </div>
+	  </div>
+
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
         <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td> <input type="button" class="option" onclick="changeTime({years: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({years: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({months: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({months: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({days: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({days: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({hours: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({hours: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({minutes: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({seconds: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: 1})" value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({millis: 1})" value="+"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({millis: 1})" value="+"></td>
           </tr>
           <tr>
             <td id="datetime-year"></td>
@@ -245,19 +239,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             
           </tr>
           <tr>
-            <td> <input type="button" class="option" onclick="changeTime({years: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({years: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({months: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({months: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({days: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({days: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({hours: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({hours: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({minutes: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({seconds: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: -1})" value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="changeTime({millis: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option" onclick="SC.changeTime({millis: -1})" value="&ndash;"></td>
           </tr>
         </table>
         </div>
@@ -270,12 +264,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
-                     onchange="updateTimeRate('time', 'time-rate')"
+                     onchange="SC.updateTimeRate('time', 'time-rate')"
                      >
             </td>
             <td>
               <input type="button" class="option"  style="align:right;" id="rate-1"
-                     onclick="updateTimeRate('time', 1)"
+                     onclick="SC.updateTimeRate('time', 1)"
                      value="Set Rate To 1">
             </td>
           </tr>
@@ -285,7 +279,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="button" class="option" id="toggle-clock"
-                     onclick="toggleTimeStopped()"
+                     onclick="SC.toggleTimeStopped()"
                      value="Stop Clock">
             </td>
           </tr>
@@ -303,16 +297,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               if ( !isIOS ) {
                   document.write( '<td>' +
                                   '<input type="range" id="starradius-range" min="0.2" max="5" step=".1" ' +
-                                  'oninput="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' +
-                                  'onchange="updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' + 
+                                  'oninput="SC.updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' +
+                                  'onchange="SC.updateNumber(\'stars\', \'starradius\', \'range\', \'number\')" ' + 
                                   '>' +
                                   '<\/td>' );
               }
             </script>
             <td>
               <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
-                     oninput="updateNumber('stars', 'starradius', 'number', 'range')"
-                     onchange="updateNumber('stars', 'starradius', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'starradius', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'starradius', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -325,8 +319,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   document.write(
                       '<td>' +
                           '<input type="range" id="starbrightness-range" min="1.0" max="50" step=".1" ' +
-                          'oninput="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
-                          'onchange="updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
+                          'oninput="SC.updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
+                          'onchange="SC.updateNumber(\'stars\', \'starbrightness\', \'range\', \'number\')" ' +
                           '>' +
                           '<\/td>'
                   );
@@ -334,8 +328,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </script>
             <td>
               <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
-                     oninput="updateNumber('stars', 'starbrightness', 'number', 'range')"
-                     onchange="updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -348,8 +342,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   document.write( 
                       '<td>' +
                           '<input type="range" id="colorlevel-range" min="0" max="10" step=".1" ' +
-                          'oninput="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' +
-                          'onchange="updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' + 
+                          'oninput="SC.updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' +
+                          'onchange="SC.updateNumber(\'stars\', \'colorlevel\', \'range\', \'number\')" ' + 
                           '>' +
                           '<\/td>'
                   );
@@ -357,13 +351,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </script>
             <td>
               <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
-                     oninput="updateNumber('stars', 'colorlevel', 'number', 'range')"
-                     onchange="updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     oninput="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
+                     onchange="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
                      >
             </td>
           </tr>
         </table>
-        <span class="option" onclick="restoreStarDefaults()">Restore Star Defaults</span>
+        <span class="option" onclick="SC.restoreStarDefaults()">Restore Star Defaults</span>
       </div>
       
       <span class="accordion">Planets</span>
@@ -377,16 +371,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               document.write(
                   '<td>' +
                       '<input type="range" id="planetmag-range" min="1" max="200" step=".1" ' +
-                      'oninput="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
-                      'onchange="updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
+                      'oninput="SC.updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
+                      'onchange="SC.updateNumber(\'planets\', \'planetmag\', \'range\', \'number\')" ' +
                       '>' +
                       '<\/td>'
               );
             </script>
             <td>
               <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
-                     oninput="updateNumber('planets', 'planetmag', 'number', 'range')"
-                     onchange="updateNumber('planets', 'planetmag', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -395,7 +389,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Planet Color
             </td>
             <td>
-              <select id="planetcolor" onchange="updateValue('planets', 'planetcolor')">
+              <select id="planetcolor" onchange="SC.updateValue('planets', 'planetcolor')">
                 <option value="green">Green
                 <option value="blue">Blue
                 <option value="white">White
@@ -412,8 +406,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   document.write(
                       '<td>' +
                       '<input type="range" id="sunmoonmag-range" min="1" max="10" step=".1" ' +
-                      'oninput="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
-                      'onchange="updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
+                      'oninput="SC.updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
+                      'onchange="SC.updateNumber(\'planets\', \'sunmoonmag\', \'range\', \'number\')" ' +
                       '>' +
                       '<\/td>'
                   );
@@ -421,8 +415,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </script>
             <td>
               <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
-                     onchange="updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -435,8 +429,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   document.write(
                       '<td>' +
                           '<input type="range" id="sunbrightness-range" min="1" max="10" step=".1" ' +
-                          'oninput="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
-                          'onchange="updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
+                          'oninput="SC.updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
+                          'onchange="SC.updateNumber(\'planets\', \'sunbrightness\', \'range\', \'number\')" ' +
                           '>' +
                           '<\/td>'
                   );
@@ -444,8 +438,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </script>
             <td>
               <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
-                     oninput="updateNumber('planets', 'sunbrightness', 'number', 'range')"
-                     onchange="updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     oninput="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
+                     onchange="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
                      >
             </td>
           </tr>
@@ -464,197 +458,237 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <span class="nonoption" id="neptune-location"></span>
         </div>
         -->
-        <span class="option" onclick="restorePlanetDefaults()">Restore Planet Defaults</span>
+        <span class="option" onclick="SC.restorePlanetDefaults()">Restore Planet Defaults</span>
       </div>
       
-      <span class="option" onclick="restoreAllDefaults()">Restore All Defaults</span>
+      <span class="option" onclick="SC.restoreAllDefaults()">Restore All Defaults</span>
       <!--<span class="option" onclick="dismissContextMenu()">Dismiss</span>-->
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <input type="button" id='settings' value="Set-Up">
-    </div>
+	  <div id="controlButtons">
+		<span><input type="button" id="settings" class="controlButton" value="Setup"></span>
+		<span><input type="button" id="orient" class="controlButton" value="Orient"></span>
+      </div>
+	</div>
 
     <script>
 
         window.onload = function () {
 
-            setLocationValues();
+            SC.setLocationValues();
 
-            settingsElem = document.getElementById( 'settings' );
-
+            var controlButtons = document.getElementById( 'controlButtons' );
+            var settingsElem = document.getElementById( 'settings' );
+            var orientElem = document.getElementById( 'orient' );
+			orientElem.style.display = 'none';
             document.getElementById( 'continue' ).addEventListener(
+				click,
+				function ( ev ) {
 
-              click,
-              function ( ev ) {
+					ev.stopPropagation();
+					ev.preventDefault();
 
-                  ev.stopPropagation();
-                  ev.preventDefault();
+					if ( isIOS ) {
 
-                  if ( isIOS ) {
+						window.scrollTo(0,1);
 
-                      window.scrollTo(0,1);
-
-                  } else {
+					} else {
                       
-                      screenfull.request();
+						screenfull.request();
 
-                  }
+					}
 
-                  var body = document.getElementById( 'body' );
-                  body.style.overflow = 'hidden';
+					var body = document.getElementById( 'body' );
+					body.style.overflow = 'hidden';
                   
-                  var body_div = document.getElementById( 'body_div' )
-                  body_div.style.display = 'none';
-                  disablePPointerEvents = false;
-                  if ( cameraControl ) cameraControl.enable();
-                  if ( zoomControl ) zoomControl.enable();
+					var body_div = document.getElementById( 'body_div' )
+					body_div.style.display = 'none';
+					DOGULEAN.disablePPointerEvents = false;
+					if ( DOGULEAN.controls ) DOGULEAN.controls.enable();
 
-                  settingsElem.addEventListener( click, function ( ev ) {
+					settingsElem.addEventListener( click, function ( ev ) {
 
-                      if ( cameraControl ) cameraControl.disable();
-                      if ( zoomControl ) zoomControl.disable();
-                      ev.preventDefault();
-                      ev.stopPropagation();
+						DOGULEAN.disablePPointerEvents = true;
+						if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
 
-                      if ( !isIOS ) {
+						//if ( zoomControl ) zoomControl.disable();
+						ev.preventDefault();
+						ev.stopPropagation();
 
-                          screenfull.exit();
+						if ( !isIOS ) {
 
-                      }
+							screenfull.exit();
 
-                      settingsElem.style.display = 'none';
-                      body_div.style.display = 'block';
-                      disablePPointerEvents = true;
-                      body.style.overflow = 'scroll';
+						}
 
-                  }, { once: true, passive: false } );
+						controlButtons.style.display = 'none';
+						body_div.style.display = 'block';
+						body.style.overflow = 'scroll';
 
-                  settingsElem.style.display = 'block';
-                  refresh();
+					}, { once: true, passive: false } );
 
-              },
-              false
-          );
+					orientElem.addEventListener( click, function ( ev ) {
+
+						ev.preventDefault();
+						ev.stopPropagation();
+						DOGULEAN.doOrient = true;
+
+					}, { passive: false } );
+
+					controlButtons.style.display = 'block';
+
+					DOGULEAN.refreshObj.refresh();
+
+				},
+				false
+			);
           
+			var useDOC = false;
+			var hasDOC = false;
+			if ( 'ondeviceorientationabsolute' in window ) {
 
-          var hasDOC = false;
-          var hasGeoLoc = false;
-          function tryUseCompassAndDoc() {
+				window.addEventListener(
+					'deviceorientationabsolute',
+					function (e) {
 
-              if ( hasGeoLoc && hasDOC ) {
+						console.log( 'deviceorientationabsolute' );
+						document.getElementById( "useCompass_div" ).style.display = "block";
+						document.getElementById( "pointNorth_div" ).style.display = "none";
 
-                  document.getElementById( 'view_div' ).style.display = 'block';
+					},
+					{ once: true }
 
-              }
-              
-          }
+				);
+				window.addEventListener(
+					'deviceorientationabsolute',
+					DOGULEAN.absoluteOrientationHandler,
+					{ passive: false }
+				);
 
-          if ( 'ondeviceorientationabsolute' in window ) {
+			}
+			if ( 'ondeviceorientation' in window ||
+				 ( isIOS && window.DeviceOrientationEvent ) ) {
 
-              window.addEventListener('deviceorientationabsolute', function ( e ) {
-              
-                  document.getElementById( "useCompass_div" ).style.display = "block";
+				function handler ( ev ) {
 
-              }, { once: true } );
+					if ( ev.alpha === null ) {
 
-          }
+						// Devices that don't support device
+						// orientation may send the events, but with
+						// null coordinates.
+						return;
 
-          if ( 'ondeviceorientation' in window ||
-               ( isIOS && window.DeviceOrientationEvent ) ) {
+					}
 
-              function handler ( ev ) {
+					hasDOC = true;
 
-                  if ( isIOS && ev.webkitCompassHeading ) {
+					if ( ( isIOS && ev.webkitCompassHeading ) || ev.absolute ) {
 
-                      document.getElementById( "useCompass_div" ).style.display = "block";
+						document.getElementById( "useCompass_div" ).style.display = "block";
+						document.getElementById( "pointNorth_div" ).style.display = "none";
 
-                  }
+					}
+					document.getElementById( "view_div" ).style.display = "block";
+					document.getElementById( "no_view" ).style.display = "none";
+					document.getElementById( 'set_compass_heading' ).style.display = 'block';
+					document.getElementById( 'compass' ).style.display = 'block';
 
-                  if ( ev.alpha !== null ) {
-                  
-                      document.getElementById( "view_div" ).style.display = "block";
-                      document.getElementById( "no_view" ).style.display = "none";
-                      hasDOC = true;
-                      tryUseCompassAndDoc();
-                      window.removeEventListener( 'deviceorientation', handler, false );
+				}
+				window.addEventListener(
+					'deviceorientation', handler,
+					{ once: true, passive: false }
+				);
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
 
-                  }
-
-              }
-              window.addEventListener( 'deviceorientation', handler, false );
-                                     
-          }
+			}
       
-          var useCompass = ssettings.get( 'mobile', 'useCompass' );
-          var useCompassElem = document.getElementById( 'useCompass' );
-          var pointNorthElem = document.getElementById( 'pointNorth' );
+			var useCompassElem = document.getElementById( 'useCompass' );
 
-          useCompassElem.checked = useCompass;
-          pointNorthElem.checked = !useCompass;
+			var pointNorthElem1 = document.getElementById( 'pointNorth1' );
+			var pointNorthElem2 = document.getElementById( 'pointNorth2' );
 
-          useCompassElem.addEventListener( click, function ( ev ) {
+			orientElem.style.display =
+				!useDOC && hasDOC ? 'inline' : 'none';
 
-              ev.stopPropagation();
-              needAlphaAdjustment = true;
+			useCompassElem.addEventListener( click, function ( ev ) {
 
-          } );
+				ev.stopPropagation();
+				DOGULEAN.setDirectionFromCompass();
+				DOGULEAN.doOrient = true;
 
-          pointNorthElem.addEventListener( click, function ( ev ) {
+			} );
 
-              ev.stopPropagation();
-              setTrueNorth();
+			pointNorthElem1.addEventListener( click, function ( ev ) {
 
-          } );
+				ev.stopPropagation();
+				DOGULEAN.setTrueNorth();
+				DOGULEAN.doOrient = true;
 
-          if ( navigator.geolocation ) {
+			} );
+			pointNorthElem2.addEventListener( click, function ( ev ) {
 
-              var geolocateElem = document.getElementById( 'geolocate' );
-              geolocateElem.addEventListener( 'click', function ( ev ) {
+				ev.stopPropagation();
+				DOGULEAN.setTrueNorth();
+				DOGULEAN.doOrient = true;
 
-                  ev.stopPropagation();
-                  navigator.geolocation.getCurrentPosition(
+			} );
 
-                      function ( position ) {
-                          successCallback( position );
-                          hasGeoLoc = true;
-                          tryUseCompassAndDoc();
-                      },
-                      function (error) {
-                          document.getElementById('geolocate_div').innerHTML =
-                              'Geolocation failed: ' + error.message;
-                      }
-                  );
+			if ( navigator.geolocation ) {
 
-              } );
-          }
+				var geolocateElem = document.getElementById( 'geolocate' );
+				geolocateElem.addEventListener( 'click', function ( ev ) {
 
-          disablePPointerEvents = true;
-          document.getElementById( 'body_div' ).style.display = 'block';
+					ev.stopPropagation();
+					navigator.geolocation.getCurrentPosition(
 
-          document.getElementById( 'body_div' ).focus();
-          init();
-          if ( cameraControl ) cameraControl.disable();
-          if ( zoomControl ) zoomControl.disable();
+						function ( position ) {
+							SC.successCallback( position );
+						},
+						function (error) {
+							document.getElementById('geolocate_div').innerHTML =
+								'Geolocation failed: ' + error.message;
+						}
+					);
 
-      };
+				} );
+			}
 
-      function useDoc( ev ) {
+			document.getElementById( 'body_div' ).style.display = 'block';
 
-          ev.stopPropagation();
-          noDOC = false;
+			document.getElementById( 'body_div' ).focus();
+			DOGULEAN.init( window, isMobile );
+			DOGULEAN.disablePPointerEvents = true;
+			DOGULEAN.disableMouseEvents = isMobile;
+			DOGULEAN.useDoc = false;
 
-      }
+			function useDoc( ev ) {
 
-      function useDrag( ev ) {
+				ev.stopPropagation();
+				DOGULEAN.setNoDOC( false );
+				orientElem.style.display = 'none';
 
-          ev.stopPropagation();
-          noDOC = true;
+			}
 
-      }
+			function useDrag( ev ) {
+
+				ev.stopPropagation();
+				DOGULEAN.setNoDOC( true );
+				orientElem.style.display = hasDOC ? 'inline' : 'none';
+
+			}
+
+			document.getElementById( 'useDoc' ).addEventListener( 'click', useDoc );
+			document.getElementById( 'useDrag' ).addEventListener( 'click', useDrag );
+			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
+
+		};
 
     </script>
-    <script src="js/planetarium.js"></script>
 
   </body>
 </html>

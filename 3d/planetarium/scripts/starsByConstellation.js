@@ -1,4 +1,28 @@
-var starsByConstellation = {
+/*
+ * (MIT License)
+ * Copyright 2017,2018  Douglas N. Hoover
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+let starsByConstellation = {
     "Psc": [
         {
             "longitude": 23.105833333333333,
@@ -300,7 +324,7 @@ var starsByConstellation = {
             "latitude": -62.86194444444445,
             "magnitude": 4.36,
             "b_v": -0.06,
-            "letter": "beta",
+            "letter": "beta^1",
             "constell": "Tuc",
             "desigNo": "",
             "bsNo": "126"
@@ -340,7 +364,7 @@ var starsByConstellation = {
             "latitude": -69.43277777777779,
             "magnitude": 5.45,
             "b_v": 1.1,
-            "letter": "lambda",
+            "letter": "lambda^2",
             "constell": "Tuc",
             "desigNo": "",
             "bsNo": "270"
@@ -584,7 +608,7 @@ var starsByConstellation = {
             "latitude": 8.5375,
             "magnitude": 4.3,
             "b_v": -0.05,
-            "letter": "xi",
+            "letter": "xi^2",
             "constell": "Cet",
             "desigNo": "73",
             "bsNo": "718"
@@ -594,7 +618,7 @@ var starsByConstellation = {
             "latitude": 8.928055555555554,
             "magnitude": 4.36,
             "b_v": 0.88,
-            "letter": "xi",
+            "letter": "xi^1",
             "constell": "Cet",
             "desigNo": "65",
             "bsNo": "649"
@@ -710,7 +734,7 @@ var starsByConstellation = {
             "latitude": -10.550277777777778,
             "magnitude": 5.17,
             "b_v": 0.51,
-            "letter": "phi",
+            "letter": "phi^2",
             "constell": "Cet",
             "desigNo": "19",
             "bsNo": "235"
@@ -761,7 +785,7 @@ var starsByConstellation = {
             "latitude": 42.41277777777778,
             "magnitude": 2.1,
             "b_v": 1.37,
-            "letter": "gamma",
+            "letter": "gamma^1",
             "constell": "And",
             "desigNo": "57",
             "bsNo": "603"
@@ -1289,7 +1313,7 @@ var starsByConstellation = {
             "latitude": -48.706944444444446,
             "magnitude": 4.76,
             "b_v": 0.02,
-            "letter": "lambda",
+            "letter": "lambda^1",
             "constell": "Phe",
             "desigNo": "",
             "bsNo": "125"
@@ -1411,7 +1435,7 @@ var starsByConstellation = {
             "latitude": -27.7025,
             "magnitude": 5.41,
             "b_v": 1.35,
-            "letter": "kappa",
+            "letter": "kappa^2",
             "constell": "Scl",
             "desigNo": "",
             "bsNo": "34"
@@ -1766,7 +1790,7 @@ var starsByConstellation = {
             "latitude": -67.56166666666667,
             "magnitude": 4.68,
             "b_v": 0.93,
-            "letter": "eta",
+            "letter": "eta^2",
             "constell": "Hyi",
             "desigNo": "",
             "bsNo": "570"
@@ -3307,7 +3331,7 @@ var starsByConstellation = {
             "latitude": -40.23527777777778,
             "magnitude": 2.88,
             "b_v": 0.13,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Eri",
             "desigNo": "",
             "bsNo": "897"
@@ -3366,7 +3390,7 @@ var starsByConstellation = {
             "latitude": -21.695,
             "magnitude": 3.7,
             "b_v": 1.61,
-            "letter": "tau",
+            "letter": "tau^4",
             "constell": "Eri",
             "desigNo": "16",
             "bsNo": "1003"
@@ -3386,7 +3410,7 @@ var starsByConstellation = {
             "latitude": -30.5275,
             "magnitude": 3.81,
             "b_v": 0.96,
-            "letter": "upsilon",
+            "letter": "upsilon^2",
             "constell": "Eri",
             "desigNo": "52",
             "bsNo": "1464"
@@ -3444,7 +3468,7 @@ var starsByConstellation = {
             "latitude": -6.793055555555555,
             "magnitude": 4.04,
             "b_v": 0.33,
-            "letter": "omicron",
+            "letter": "omicron^1",
             "constell": "Eri",
             "desigNo": "38",
             "bsNo": "1298"
@@ -3454,7 +3478,7 @@ var starsByConstellation = {
             "latitude": -23.55666666666667,
             "magnitude": 4.08,
             "b_v": 0.16,
-            "letter": "tau",
+            "letter": "tau^3",
             "constell": "Eri",
             "desigNo": "11",
             "bsNo": "919"
@@ -3474,7 +3498,7 @@ var starsByConstellation = {
             "latitude": -23.198888888888888,
             "magnitude": 4.22,
             "b_v": 0.43,
-            "letter": "tau",
+            "letter": "tau^6",
             "constell": "Eri",
             "desigNo": "27",
             "bsNo": "1173"
@@ -3504,7 +3528,7 @@ var starsByConstellation = {
             "latitude": -21.575,
             "magnitude": 4.26,
             "b_v": -0.11,
-            "letter": "tau",
+            "letter": "tau^5",
             "constell": "Eri",
             "desigNo": "19",
             "bsNo": "1088"
@@ -3544,7 +3568,7 @@ var starsByConstellation = {
             "latitude": -7.626666666666667,
             "magnitude": 4.43,
             "b_v": 0.82,
-            "letter": "omicron",
+            "letter": "omicron^2",
             "constell": "Eri",
             "desigNo": "40",
             "bsNo": "1325"
@@ -3554,7 +3578,7 @@ var starsByConstellation = {
             "latitude": -18.499166666666667,
             "magnitude": 4.47,
             "b_v": 0.48,
-            "letter": "tau",
+            "letter": "tau^1",
             "constell": "Eri",
             "desigNo": "1",
             "bsNo": "818"
@@ -3564,7 +3588,7 @@ var starsByConstellation = {
             "latitude": -29.731944444444444,
             "magnitude": 4.49,
             "b_v": 0.97,
-            "letter": "upsilon",
+            "letter": "upsilon^1",
             "constell": "Eri",
             "desigNo": "50",
             "bsNo": "1453"
@@ -3583,7 +3607,7 @@ var starsByConstellation = {
             "latitude": -20.93277777777778,
             "magnitude": 4.76,
             "b_v": 0.91,
-            "letter": "tau",
+            "letter": "tau^2",
             "constell": "Eri",
             "desigNo": "2",
             "bsNo": "850"
@@ -4331,7 +4355,7 @@ var starsByConstellation = {
             "latitude": 15.908333333333333,
             "magnitude": 3.4,
             "b_v": 0.18,
-            "letter": "theta",
+            "letter": "theta^2",
             "constell": "Tau",
             "desigNo": "78",
             "bsNo": "1412"
@@ -4419,7 +4443,7 @@ var starsByConstellation = {
             "latitude": 15.999722222222221,
             "magnitude": 3.84,
             "b_v": 0.95,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Tau",
             "desigNo": "77",
             "bsNo": "1411"
@@ -4467,7 +4491,7 @@ var starsByConstellation = {
             "latitude": 22.3325,
             "magnitude": 4.21,
             "b_v": 0.14,
-            "letter": "kappa",
+            "letter": "kappa^1",
             "constell": "Tau",
             "desigNo": "65",
             "bsNo": "1387"
@@ -5060,7 +5084,7 @@ var starsByConstellation = {
             "latitude": 6.990555555555556,
             "magnitude": 3.19,
             "b_v": 0.48,
-            "letter": "pi",
+            "letter": "pi^3",
             "constell": "Ori",
             "desigNo": "1",
             "bsNo": "1543"
@@ -5100,7 +5124,7 @@ var starsByConstellation = {
             "latitude": 5.633611111111111,
             "magnitude": 3.68,
             "b_v": -0.16,
-            "letter": "pi",
+            "letter": "pi^4",
             "constell": "Ori",
             "desigNo": "3",
             "bsNo": "1552"
@@ -5110,7 +5134,7 @@ var starsByConstellation = {
             "latitude": 2.468055555555556,
             "magnitude": 3.71,
             "b_v": -0.18,
-            "letter": "pi",
+            "letter": "pi^5",
             "constell": "Ori",
             "desigNo": "8",
             "bsNo": "1567"
@@ -5130,7 +5154,7 @@ var starsByConstellation = {
             "latitude": 13.540833333333333,
             "magnitude": 4.06,
             "b_v": 1.16,
-            "letter": "omicron",
+            "letter": "omicron^2",
             "constell": "Ori",
             "desigNo": "9",
             "bsNo": "1580"
@@ -5140,7 +5164,7 @@ var starsByConstellation = {
             "latitude": 9.29888888888889,
             "magnitude": 4.09,
             "b_v": 0.95,
-            "letter": "phi",
+            "letter": "phi^2",
             "constell": "Ori",
             "desigNo": "40",
             "bsNo": "1907"
@@ -5178,7 +5202,7 @@ var starsByConstellation = {
             "latitude": 8.928888888888888,
             "magnitude": 4.35,
             "b_v": 0.01,
-            "letter": "pi",
+            "letter": "pi^2",
             "constell": "Ori",
             "desigNo": "2",
             "bsNo": "1544"
@@ -5188,7 +5212,7 @@ var starsByConstellation = {
             "latitude": 9.5,
             "magnitude": 4.39,
             "b_v": -0.16,
-            "letter": "phi",
+            "letter": "phi^1",
             "constell": "Ori",
             "desigNo": "37",
             "bsNo": "1876"
@@ -5198,7 +5222,7 @@ var starsByConstellation = {
             "latitude": 20.27777777777778,
             "magnitude": 4.39,
             "b_v": 0.59,
-            "letter": "chi",
+            "letter": "chi^1",
             "constell": "Ori",
             "desigNo": "54",
             "bsNo": "2047"
@@ -5238,7 +5262,7 @@ var starsByConstellation = {
             "latitude": 1.7397222222222224,
             "magnitude": 4.47,
             "b_v": 1.37,
-            "letter": "pi",
+            "letter": "pi^6",
             "constell": "Ori",
             "desigNo": "10",
             "bsNo": "1601"
@@ -5248,7 +5272,7 @@ var starsByConstellation = {
             "latitude": 20.136666666666667,
             "magnitude": 4.64,
             "b_v": 0.24,
-            "letter": "chi",
+            "letter": "chi^2",
             "constell": "Ori",
             "desigNo": "62",
             "bsNo": "2135"
@@ -5268,7 +5292,7 @@ var starsByConstellation = {
             "latitude": 14.278333333333334,
             "magnitude": 4.71,
             "b_v": 1.77,
-            "letter": "omicron",
+            "letter": "omicron^1",
             "constell": "Ori",
             "desigNo": "4",
             "bsNo": "1556"
@@ -5507,7 +5531,7 @@ var starsByConstellation = {
             "latitude": 49.276944444444446,
             "magnitude": 4.92,
             "b_v": 1.91,
-            "letter": "psi",
+            "letter": "psi^1",
             "constell": "Aur",
             "desigNo": "46",
             "bsNo": "2289"
@@ -5527,7 +5551,7 @@ var starsByConstellation = {
             "latitude": 48.76916666666666,
             "magnitude": 5.22,
             "b_v": 1.13,
-            "letter": "psi",
+            "letter": "psi^6",
             "constell": "Aur",
             "desigNo": "57",
             "bsNo": "2487"
@@ -5546,7 +5570,7 @@ var starsByConstellation = {
             "latitude": 43.55833333333333,
             "magnitude": 5.24,
             "b_v": 0.58,
-            "letter": "psi",
+            "letter": "psi^5",
             "constell": "Aur",
             "desigNo": "56",
             "bsNo": "2483"
@@ -5608,7 +5632,7 @@ var starsByConstellation = {
             "latitude": -49.55472222222222,
             "magnitude": 5.05,
             "b_v": 1.48,
-            "letter": "eta",
+            "letter": "eta^2",
             "constell": "Pic",
             "desigNo": "",
             "bsNo": "1663"
@@ -5844,7 +5868,7 @@ var starsByConstellation = {
             "latitude": 31.847777777777775,
             "magnitude": 1.58,
             "b_v": 0.03,
-            "letter": "alpha",
+            "letter": "alpha^1",
             "constell": "Gem",
             "desigNo": "66",
             "bsNo": "2891"
@@ -6296,7 +6320,7 @@ var starsByConstellation = {
             "latitude": -23.860000000000003,
             "magnitude": 3.02,
             "b_v": -0.08,
-            "letter": "omicron",
+            "letter": "omicron^2",
             "constell": "CMa",
             "desigNo": "24",
             "bsNo": "2653"
@@ -6326,7 +6350,7 @@ var starsByConstellation = {
             "latitude": -24.20722222222222,
             "magnitude": 3.89,
             "b_v": 1.74,
-            "letter": "omicron",
+            "letter": "omicron^1",
             "constell": "CMa",
             "desigNo": "16",
             "bsNo": "2580"
@@ -6336,7 +6360,7 @@ var starsByConstellation = {
             "latitude": -19.271944444444443,
             "magnitude": 3.95,
             "b_v": 1.04,
-            "letter": "nu",
+            "letter": "nu^2",
             "constell": "CMa",
             "desigNo": "7",
             "bsNo": "2429"
@@ -6376,7 +6400,7 @@ var starsByConstellation = {
             "latitude": -23.431944444444447,
             "magnitude": 4.34,
             "b_v": -0.25,
-            "letter": "xi",
+            "letter": "xi^1",
             "constell": "CMa",
             "desigNo": "4",
             "bsNo": "2387"
@@ -6406,7 +6430,7 @@ var starsByConstellation = {
             "latitude": -18.253611111111113,
             "magnitude": 4.42,
             "b_v": 1.14,
-            "letter": "nu",
+            "letter": "nu^3",
             "constell": "CMa",
             "desigNo": "8",
             "bsNo": "2443"
@@ -6436,7 +6460,7 @@ var starsByConstellation = {
             "latitude": -22.97972222222222,
             "magnitude": 4.54,
             "b_v": -0.04,
-            "letter": "xi",
+            "letter": "xi^2",
             "constell": "CMa",
             "desigNo": "5",
             "bsNo": "2414"
@@ -6941,7 +6965,7 @@ var starsByConstellation = {
             "latitude": -70.52722222222222,
             "magnitude": 3.78,
             "b_v": 1.01,
-            "letter": "gamma",
+            "letter": "gamma^2",
             "constell": "Vol",
             "desigNo": "",
             "bsNo": "2736"
@@ -7287,7 +7311,7 @@ var starsByConstellation = {
             "latitude": 78.91416666666667,
             "magnitude": 5.45,
             "b_v": 0.09,
-            "letter": "rho",
+            "letter": "rho^2",
             "constell": "Cep",
             "desigNo": "29",
             "bsNo": "8591"
@@ -7308,7 +7332,7 @@ var starsByConstellation = {
             "latitude": -47.388888888888886,
             "magnitude": 1.75,
             "b_v": -0.15,
-            "letter": "gamma",
+            "letter": "gamma^2",
             "constell": "Vel",
             "desigNo": "",
             "bsNo": "3207"
@@ -7460,7 +7484,7 @@ var starsByConstellation = {
             "latitude": 32.349444444444444,
             "magnitude": 5.23,
             "b_v": 0.91,
-            "letter": "sigma",
+            "letter": "sigma^3",
             "constell": "Cnc",
             "desigNo": "64",
             "bsNo": "3575"
@@ -7532,7 +7556,7 @@ var starsByConstellation = {
             "latitude": -80.6325,
             "magnitude": 4.45,
             "b_v": -0.19,
-            "letter": "delta",
+            "letter": "delta^2",
             "constell": "Cha",
             "desigNo": "",
             "bsNo": "4234"
@@ -7955,7 +7979,7 @@ var starsByConstellation = {
             "latitude": -14.929166666666665,
             "magnitude": 4.11,
             "b_v": 0.92,
-            "letter": "upsilon",
+            "letter": "upsilon^1",
             "constell": "Hya",
             "desigNo": "39",
             "bsNo": "3903"
@@ -8033,7 +8057,7 @@ var starsByConstellation = {
             "latitude": -13.15,
             "magnitude": 4.6,
             "b_v": -0.09,
-            "letter": "upsilon",
+            "letter": "upsilon^2",
             "constell": "Hya",
             "desigNo": "40",
             "bsNo": "3970"
@@ -8053,7 +8077,7 @@ var starsByConstellation = {
             "latitude": -27.388333333333332,
             "magnitude": 4.92,
             "b_v": 0.37,
-            "letter": "chi",
+            "letter": "chi^1",
             "constell": "Hya",
             "desigNo": "",
             "bsNo": "4314"
@@ -8192,7 +8216,7 @@ var starsByConstellation = {
             "latitude": 19.7525,
             "magnitude": 2.01,
             "b_v": 1.13,
-            "letter": "gamma",
+            "letter": "gamma^1",
             "constell": "Leo",
             "desigNo": "41",
             "bsNo": "4057"
@@ -8753,6 +8777,16 @@ var starsByConstellation = {
     ],
     "Cen": [
         {
+            "longitude": 220.20125,
+            "latitude": -60.907222222222224,
+            "magnitude": -0.01,
+            "b_v": 0.71,
+            "letter": "alpha^1",
+            "constell": "Cen",
+            "desigNo": "",
+            "bsNo": "5459"
+        },
+        {
             "longitude": 211.26833333333335,
             "latitude": -60.45666666666667,
             "magnitude": 0.61,
@@ -8765,9 +8799,9 @@ var starsByConstellation = {
         {
             "longitude": 220.19958333333332,
             "latitude": -60.906388888888884,
-            "magnitude": -0.28289897828286925,
-            "b_v": 0.7522273676712311,
-            "letter": "alpha",
+            "magnitude": 1.35,
+            "b_v": 0.9,
+            "letter": "alpha^2",
             "constell": "Cen",
             "desigNo": "",
             "bsNo": "5460"
@@ -8907,7 +8941,7 @@ var starsByConstellation = {
             "latitude": -44.888333333333335,
             "magnitude": 3.87,
             "b_v": -0.21,
-            "letter": "upsilon",
+            "letter": "upsilon^1",
             "constell": "Cen",
             "desigNo": "",
             "bsNo": "5249"
@@ -8976,7 +9010,7 @@ var starsByConstellation = {
             "latitude": -49.99944444444444,
             "magnitude": 4.27,
             "b_v": -0.18,
-            "letter": "xi",
+            "letter": "xi^2",
             "constell": "Cen",
             "desigNo": "",
             "bsNo": "4942"
@@ -8986,7 +9020,7 @@ var starsByConstellation = {
             "latitude": -45.6875,
             "magnitude": 4.34,
             "b_v": 0.6,
-            "letter": "upsilon",
+            "letter": "upsilon^2",
             "constell": "Cen",
             "desigNo": "",
             "bsNo": "5260"
@@ -9258,7 +9292,7 @@ var starsByConstellation = {
             "latitude": 55.16166666666666,
             "magnitude": 4.86,
             "b_v": 0.28,
-            "letter": "nu",
+            "letter": "nu^2",
             "constell": "Dra",
             "desigNo": "25",
             "bsNo": "6555"
@@ -9268,7 +9302,7 @@ var starsByConstellation = {
             "latitude": 55.172777777777775,
             "magnitude": 4.89,
             "b_v": 0.25,
-            "letter": "nu",
+            "letter": "nu^1",
             "constell": "Dra",
             "desigNo": "24",
             "bsNo": "6554"
@@ -9445,7 +9479,7 @@ var starsByConstellation = {
             "latitude": -1.5455555555555553,
             "magnitude": 2.74,
             "b_v": 0.37,
-            "letter": "gamma",
+            "letter": "gamma^1",
             "constell": "Vir",
             "desigNo": "29",
             "bsNo": "4825"
@@ -9739,7 +9773,7 @@ var starsByConstellation = {
             "latitude": -63.19583333333333,
             "magnitude": 0.77,
             "b_v": -0.24,
-            "letter": "alpha",
+            "letter": "alpha^1",
             "constell": "Cru",
             "desigNo": "",
             "bsNo": "4730"
@@ -9789,7 +9823,7 @@ var starsByConstellation = {
             "latitude": -57.2725,
             "magnitude": 4.03,
             "b_v": -0.18,
-            "letter": "mu",
+            "letter": "mu^1",
             "constell": "Cru",
             "desigNo": "",
             "bsNo": "4898"
@@ -9819,7 +9853,7 @@ var starsByConstellation = {
             "latitude": -63.41027777777778,
             "magnitude": 4.32,
             "b_v": 0.28,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Cru",
             "desigNo": "",
             "bsNo": "4599"
@@ -9893,7 +9927,7 @@ var starsByConstellation = {
             "latitude": 38.22416666666667,
             "magnitude": 2.89,
             "b_v": -0.12,
-            "letter": "alpha",
+            "letter": "alpha^2",
             "constell": "CVn",
             "desigNo": "12",
             "bsNo": "4915"
@@ -10140,7 +10174,7 @@ var starsByConstellation = {
             "latitude": 37.31666666666667,
             "magnitude": 4.31,
             "b_v": 0.31,
-            "letter": "mu",
+            "letter": "mu^1",
             "constell": "Boo",
             "desigNo": "51",
             "bsNo": "5733"
@@ -10218,7 +10252,7 @@ var starsByConstellation = {
             "latitude": 40.774166666666666,
             "magnitude": 5.04,
             "b_v": 1.59,
-            "letter": "nu",
+            "letter": "nu^1",
             "constell": "Boo",
             "desigNo": "52",
             "bsNo": "5763"
@@ -10307,7 +10341,7 @@ var starsByConstellation = {
             "latitude": -78.7363888888889,
             "magnitude": 4.68,
             "b_v": 1.68,
-            "letter": "delta",
+            "letter": "delta^1",
             "constell": "Aps",
             "desigNo": "",
             "bsNo": "6020"
@@ -10327,7 +10361,7 @@ var starsByConstellation = {
             "latitude": -73.44805555555556,
             "magnitude": 5.4,
             "b_v": -0.15,
-            "letter": "kappa",
+            "letter": "kappa^1",
             "constell": "Aps",
             "desigNo": "",
             "bsNo": "5730"
@@ -10429,7 +10463,7 @@ var starsByConstellation = {
             "latitude": -36.32361111111111,
             "magnitude": 3.57,
             "b_v": 1.53,
-            "letter": "phi",
+            "letter": "phi^1",
             "constell": "Lup",
             "desigNo": "",
             "bsNo": "5705"
@@ -10439,7 +10473,7 @@ var starsByConstellation = {
             "latitude": -48.80305555555555,
             "magnitude": 3.88,
             "b_v": -0.03,
-            "letter": "kappa",
+            "letter": "kappa^1",
             "constell": "Lup",
             "desigNo": "",
             "bsNo": "5646"
@@ -10509,7 +10543,7 @@ var starsByConstellation = {
             "latitude": -45.4575,
             "magnitude": 4.33,
             "b_v": 0.43,
-            "letter": "tau",
+            "letter": "tau^2",
             "constell": "Lup",
             "desigNo": "",
             "bsNo": "5396"
@@ -10548,7 +10582,7 @@ var starsByConstellation = {
             "latitude": -36.919999999999995,
             "magnitude": 4.54,
             "b_v": -0.16,
-            "letter": "phi",
+            "letter": "phi^2",
             "constell": "Lup",
             "desigNo": "",
             "bsNo": "5712"
@@ -10558,7 +10592,7 @@ var starsByConstellation = {
             "latitude": -45.29972222222222,
             "magnitude": 4.56,
             "b_v": -0.15,
-            "letter": "tau",
+            "letter": "tau^1",
             "constell": "Lup",
             "desigNo": "",
             "bsNo": "5395"
@@ -10621,7 +10655,7 @@ var starsByConstellation = {
             "latitude": -16.113611111111112,
             "magnitude": 2.75,
             "b_v": 0.15,
-            "letter": "alpha",
+            "letter": "alpha^2",
             "constell": "Lib",
             "desigNo": "9",
             "bsNo": "5531"
@@ -10749,7 +10783,7 @@ var starsByConstellation = {
             "latitude": -16.06888888888889,
             "magnitude": 5.15,
             "b_v": 0.4,
-            "letter": "alpha",
+            "letter": "alpha^1",
             "constell": "Lib",
             "desigNo": "8",
             "bsNo": "5530"
@@ -10768,7 +10802,7 @@ var starsByConstellation = {
             "latitude": -11.479444444444445,
             "magnitude": 5.48,
             "b_v": 1.49,
-            "letter": "xi",
+            "letter": "xi^2",
             "constell": "Lib",
             "desigNo": "15",
             "bsNo": "5564"
@@ -10900,7 +10934,7 @@ var starsByConstellation = {
             "latitude": 4.2275,
             "magnitude": 4.62,
             "b_v": 0.16,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Ser",
             "desigNo": "63",
             "bsNo": "7141"
@@ -10920,7 +10954,7 @@ var starsByConstellation = {
             "latitude": 15.3675,
             "magnitude": 5.16,
             "b_v": 1.65,
-            "letter": "tau",
+            "letter": "tau^1",
             "constell": "Ser",
             "desigNo": "9",
             "bsNo": "5739"
@@ -11114,7 +11148,7 @@ var starsByConstellation = {
             "latitude": 14.37138888888889,
             "magnitude": 2.78,
             "b_v": 1.16,
-            "letter": "alpha",
+            "letter": "alpha^1",
             "constell": "Her",
             "desigNo": "64",
             "bsNo": "6406"
@@ -11502,9 +11536,9 @@ var starsByConstellation = {
         {
             "longitude": 241.61416666666668,
             "latitude": -19.851944444444445,
-            "magnitude": 2.4409584688195083,
-            "b_v": -0.06480777633977997,
-            "letter": "beta",
+            "magnitude": 2.56,
+            "b_v": -0.07,
+            "letter": "beta^1",
             "constell": "Sco",
             "desigNo": "8",
             "bsNo": "5984"
@@ -11554,7 +11588,7 @@ var starsByConstellation = {
             "latitude": -40.13194444444444,
             "magnitude": 2.99,
             "b_v": 0.51,
-            "letter": "iota",
+            "letter": "iota^1",
             "constell": "Sco",
             "desigNo": "",
             "bsNo": "6615"
@@ -11564,7 +11598,7 @@ var starsByConstellation = {
             "latitude": -38.075833333333335,
             "magnitude": 3,
             "b_v": -0.2,
-            "letter": "mu",
+            "letter": "mu^1",
             "constell": "Sco",
             "desigNo": "",
             "bsNo": "6247"
@@ -11584,7 +11618,7 @@ var starsByConstellation = {
             "latitude": -38.045833333333334,
             "magnitude": 3.56,
             "b_v": -0.21,
-            "letter": "mu",
+            "letter": "mu^2",
             "constell": "Sco",
             "desigNo": "",
             "bsNo": "6252"
@@ -11594,7 +11628,7 @@ var starsByConstellation = {
             "latitude": -42.38972222222222,
             "magnitude": 3.62,
             "b_v": 1.39,
-            "letter": "zeta",
+            "letter": "zeta^2",
             "constell": "Sco",
             "desigNo": "",
             "bsNo": "6271"
@@ -11614,7 +11648,7 @@ var starsByConstellation = {
             "latitude": -20.71527777777778,
             "magnitude": 3.93,
             "b_v": -0.05,
-            "letter": "omega",
+            "letter": "omega^1",
             "constell": "Sco",
             "desigNo": "9",
             "bsNo": "5993"
@@ -11634,10 +11668,20 @@ var starsByConstellation = {
             "latitude": -20.91472222222222,
             "magnitude": 4.31,
             "b_v": 0.83,
-            "letter": "omega",
+            "letter": "omega^2",
             "constell": "Sco",
             "desigNo": "10",
             "bsNo": "5997"
+        },
+        {
+            "longitude": 241.61541666666668,
+            "latitude": -19.848333333333333,
+            "magnitude": 4.9,
+            "b_v": -0.02,
+            "letter": "beta^2",
+            "constell": "Sco",
+            "desigNo": "8",
+            "bsNo": "5985"
         }
     ],
     "Nor": [
@@ -11646,7 +11690,7 @@ var starsByConstellation = {
             "latitude": -50.196666666666665,
             "magnitude": 4.01,
             "b_v": 1.08,
-            "letter": "gamma",
+            "letter": "gamma^2",
             "constell": "Nor",
             "desigNo": "",
             "bsNo": "6072"
@@ -12030,7 +12074,7 @@ var starsByConstellation = {
             "latitude": -53.18555555555555,
             "magnitude": 4.06,
             "b_v": 1.45,
-            "letter": "epsilon",
+            "letter": "epsilon^1",
             "constell": "Ara",
             "desigNo": "",
             "bsNo": "6295"
@@ -12274,7 +12318,7 @@ var starsByConstellation = {
             "latitude": -21.08222222222222,
             "magnitude": 3.52,
             "b_v": 1.15,
-            "letter": "xi",
+            "letter": "xi^2",
             "constell": "Sgr",
             "desigNo": "37",
             "bsNo": "7150"
@@ -12304,7 +12348,7 @@ var starsByConstellation = {
             "latitude": -17.81277777777778,
             "magnitude": 3.92,
             "b_v": 0.23,
-            "letter": "rho",
+            "letter": "rho^1",
             "constell": "Sgr",
             "desigNo": "44",
             "bsNo": "7340"
@@ -12314,7 +12358,7 @@ var starsByConstellation = {
             "latitude": -44.42444444444444,
             "magnitude": 3.96,
             "b_v": -0.09,
-            "letter": "beta",
+            "letter": "beta^1",
             "constell": "Sgr",
             "desigNo": "",
             "bsNo": "7337"
@@ -12344,7 +12388,7 @@ var starsByConstellation = {
             "latitude": -44.765277777777776,
             "magnitude": 4.27,
             "b_v": 0.35,
-            "letter": "beta",
+            "letter": "beta^2",
             "constell": "Sgr",
             "desigNo": "",
             "bsNo": "7343"
@@ -12354,7 +12398,7 @@ var starsByConstellation = {
             "latitude": -35.2275,
             "magnitude": 4.37,
             "b_v": -0.15,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Sgr",
             "desigNo": "",
             "bsNo": "7623"
@@ -12582,7 +12626,7 @@ var starsByConstellation = {
             "latitude": 36.92166666666667,
             "magnitude": 4.22,
             "b_v": 1.58,
-            "letter": "delta",
+            "letter": "delta^2",
             "constell": "Lyr",
             "desigNo": "12",
             "bsNo": "7139"
@@ -12602,7 +12646,7 @@ var starsByConstellation = {
             "latitude": 37.62416666666667,
             "magnitude": 4.34,
             "b_v": 0.19,
-            "letter": "zeta",
+            "letter": "zeta^1",
             "constell": "Lyr",
             "desigNo": "6",
             "bsNo": "7056"
@@ -12736,7 +12780,7 @@ var starsByConstellation = {
             "latitude": -43.659166666666664,
             "magnitude": 5.46,
             "b_v": 0.13,
-            "letter": "eta",
+            "letter": "eta^1",
             "constell": "CrA",
             "desigNo": "",
             "bsNo": "7062"
@@ -12923,7 +12967,7 @@ var starsByConstellation = {
             "latitude": 11.628055555555555,
             "magnitude": 5.28,
             "b_v": 0.2,
-            "letter": "omega",
+            "letter": "omega^1",
             "constell": "Aql",
             "desigNo": "25",
             "bsNo": "7315"
@@ -13043,7 +13087,7 @@ var starsByConstellation = {
             "latitude": 51.76777777777777,
             "magnitude": 3.76,
             "b_v": 0.15,
-            "letter": "iota",
+            "letter": "iota^2",
             "constell": "Cyg",
             "desigNo": "10",
             "bsNo": "7420"
@@ -13063,7 +13107,7 @@ var starsByConstellation = {
             "latitude": 46.794999999999995,
             "magnitude": 3.8,
             "b_v": 1.27,
-            "letter": "omicron",
+            "letter": "omicron^1",
             "constell": "Cyg",
             "desigNo": "31",
             "bsNo": "7735"
@@ -13093,7 +13137,7 @@ var starsByConstellation = {
             "latitude": 47.76861111111111,
             "magnitude": 3.96,
             "b_v": 1.45,
-            "letter": "omicron",
+            "letter": "omicron^2",
             "constell": "Cyg",
             "desigNo": "32",
             "bsNo": "7751"
@@ -13141,7 +13185,7 @@ var starsByConstellation = {
             "latitude": 49.39111111111111,
             "magnitude": 4.23,
             "b_v": -0.12,
-            "letter": "pi",
+            "letter": "pi^2",
             "constell": "Cyg",
             "desigNo": "81",
             "bsNo": "8335"
@@ -13489,7 +13533,7 @@ var starsByConstellation = {
             "latitude": -12.489444444444443,
             "magnitude": 3.58,
             "b_v": 0.88,
-            "letter": "alpha",
+            "letter": "alpha^2",
             "constell": "Cap",
             "desigNo": "6",
             "bsNo": "7754"
@@ -13559,7 +13603,7 @@ var starsByConstellation = {
             "latitude": -12.453055555555554,
             "magnitude": 4.3,
             "b_v": 0.93,
-            "letter": "alpha",
+            "letter": "alpha^1",
             "constell": "Cap",
             "desigNo": "5",
             "bsNo": "7747"
@@ -13649,7 +13693,7 @@ var starsByConstellation = {
             "latitude": 16.188333333333333,
             "magnitude": 4.27,
             "b_v": 1.04,
-            "letter": "gamma",
+            "letter": "gamma^2",
             "constell": "Del",
             "desigNo": "12",
             "bsNo": "7948"
@@ -13783,7 +13827,7 @@ var starsByConstellation = {
             "latitude": 0.06999999999999999,
             "magnitude": 3.65,
             "b_v": 0.41,
-            "letter": "zeta",
+            "letter": "zeta^2",
             "constell": "Aqr",
             "desigNo": "55",
             "bsNo": "8559"
@@ -13881,7 +13925,7 @@ var starsByConstellation = {
             "latitude": -8.992222222222221,
             "magnitude": 4.24,
             "b_v": 1.11,
-            "letter": "psi",
+            "letter": "psi^1",
             "constell": "Aqr",
             "desigNo": "91",
             "bsNo": "8841"
@@ -13910,7 +13954,7 @@ var starsByConstellation = {
             "latitude": -9.086666666666668,
             "magnitude": 4.41,
             "b_v": -0.14,
-            "letter": "psi",
+            "letter": "psi^2",
             "constell": "Aqr",
             "desigNo": "93",
             "bsNo": "8858"
@@ -13939,7 +13983,7 @@ var starsByConstellation = {
             "latitude": -14.448055555555555,
             "magnitude": 4.49,
             "b_v": -0.03,
-            "letter": "omega",
+            "letter": "omega^2",
             "constell": "Aqr",
             "desigNo": "105",
             "bsNo": "8988"
@@ -13999,7 +14043,7 @@ var starsByConstellation = {
             "latitude": -9.515,
             "magnitude": 4.99,
             "b_v": -0.02,
-            "letter": "psi",
+            "letter": "psi^3",
             "constell": "Aqr",
             "desigNo": "95",
             "bsNo": "8865"
@@ -14087,7 +14131,7 @@ var starsByConstellation = {
             "latitude": -40.73444444444444,
             "magnitude": 4.8,
             "b_v": 0.03,
-            "letter": "theta",
+            "letter": "theta^1",
             "constell": "Mic",
             "desigNo": "",
             "bsNo": "8151"
@@ -14293,7 +14337,7 @@ var starsByConstellation = {
             "latitude": -43.40555555555555,
             "magnitude": 3.97,
             "b_v": 1.02,
-            "letter": "delta",
+            "letter": "delta^1",
             "constell": "Gru",
             "desigNo": "",
             "bsNo": "8556"
@@ -14313,7 +14357,7 @@ var starsByConstellation = {
             "latitude": -43.659166666666664,
             "magnitude": 4.12,
             "b_v": 1.57,
-            "letter": "delta",
+            "letter": "delta^2",
             "constell": "Gru",
             "desigNo": "",
             "bsNo": "8560"
