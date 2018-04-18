@@ -24,19 +24,21 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d': [ 'index.html' ],
 		'css': [ 'text.css', 'text-mobile.css' ],
 		'images': [ 'dogtooth-55-50.png' ],
-		'3d/duality': [ 'License', 'examples/index.html', 'examples/duality.html' ],
+		'3d/duality': [ 'LICENSE', 'examples/index.html', 'examples/duality.html' ],
 		'3d/duality/js': [ '../build/js/object-controls.min.js', '../build/js/duality-main.min.js' ],
 		'3d/duality/js/three.js': [ '../../examples/js/three.js/Detector.js' ],
-		'3d/planetarium': [ 'heliocentric.html', 'heliocentric-mobile.html', 'index.html' ],
+		'3d/planetarium': [ 'LICENSE', 'heliocentric.html', 'heliocentric-mobile.html', 'index.html' ],
 		'3d/planetarium/css': [ 'controlstyle.css', 'controlstyle-mobile.css' ],
 		'3d/planetarium/js': [ 'planetarium.min.js', 'screenfull.min.js' ],
-		'3d/planetarium/js/three.js': [ '../../src/js/three.js/Detector.js' ],
+		'3d/planetarium/js/three.js': [ '../../js/three.js/Detector.js' ],
 		'3d/planetarium/js/three.js/fonts': [ '../../../js/three.js/fonts/helvetiker_regular.typeface.json' ],
 		'3d/planetarium/js/numericjs': [ 'numeric.js' ],
 		'3d/planetarium/images': [ 'mercurymap.jpg', 'land_ocean_ice_cloud_2048.jpg', 'moon_color.jpg',
 								   'mars_1k_color.jpg', 'mars_1k_normal.jpg', 'jupiter2_4k.jpg', 'saturnmap.jpg',
-								   'saturnringcolorthumb.jpg', 'saturnringpatternthumb.gif',
-								   'uranusmapthumb.jpg', '/neptunemapthumb.jpg' ]
+								   'saturnringcolor.jpg', 'saturnringpattern.gif',
+								   'uranusmap.jpg',
+								   'uranusringcolour.jpg', 'uranusringtrans.gif',
+								   'neptunemap.jpg' ]
 	};
 
 	function copyFiles( err ) {
