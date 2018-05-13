@@ -23,7 +23,6 @@
  */
 
 import {
-
 	Clock,
 	Color,
 	Group,
@@ -38,17 +37,18 @@ import {
 	OctahedronBufferGeometry,
 	DodecahedronBufferGeometry,
 	IcosahedronBufferGeometry,
-
 } from 'three.js';
 
 import { webgl, getWebGLErrorMessage } from 'Detector';
 import {
-
 	ControlManager,
 	DirectionControl,
 	DistanceMouseControl,
 	DistanceTouchControl,
 	DistanceWheelControl,
+	ScaleMouseControl,
+	ScaleTouchControl,
+	ScaleWheelControl,
 	RotationControl,
 	MOUSE_BUTTONS,
 	ControlledObjectWrapper,
@@ -56,7 +56,6 @@ import {
 	CameraDistanceControl,
 	CameraRotationControl,
 	CameraZoomControl,
-
 } from 'object-controls';
 
 import DualPair from './DualPair.js';
@@ -219,12 +218,25 @@ function init() {
 	const distanceMouseControl = new DistanceMouseControl( camera );
 	const distanceTouchControl = new DistanceTouchControl( camera );
 	const distanceWheelControl = new DistanceWheelControl( camera );
+	const scaleMouseControl = new ScaleMouseControl( camera );
+	const scaleTouchControl = new ScaleTouchControl( camera );
+	const scaleWheelControl = new ScaleWheelControl( camera );
 	//distanceMouseControl.addEventListener( 'change', render );
 	//distanceTouchControl.addEventListener( 'change', render );
 	//distanceWheelControl.addEventListener( 'change', render );
 	controlManager.addMouseControl( MOUSE_BUTTONS.WHEEL, noflags, distanceMouseControl );
 	controlManager.addTouchControl( 2, noflags, distanceTouchControl );
 	controlManager.addWheelControl( noflags, distanceWheelControl );
+
+	controlManager.addMouseControl(
+		MOUSE_BUTTONS.WHEEL,
+		ControlManager.ctrlKey,
+		scaleMouseControl );
+	controlManager.addTouchControl(
+		2,
+		ControlManager.ctrlKey,
+		scaleTouchControl );
+	controlManager.addWheelControl( ControlManager.ctrlKey, scaleWheelControl );
 
 	const cameraDistanceControl = new CameraDistanceControl( camera );
 	controlManager.addMouseControl(

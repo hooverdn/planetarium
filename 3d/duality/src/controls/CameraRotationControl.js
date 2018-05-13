@@ -143,7 +143,6 @@ class CameraRotationControl extends TargetlessControl {
 	_rotateCamera() {
 
 		euler.setFromQuaternion( this._camera.quaternion );
-		console.log( 'euler ' + JSON.stringify( euler ) );
 		let elevation = euler.x;
 		let rotation = Math.PI / 2 - euler.y;
 
@@ -173,6 +172,8 @@ class CameraRotationControl extends TargetlessControl {
 		rotation %= 2 * Math.PI;
 		euler.set( elevation, Math.PI / 2 - rotation, 0, 'YXZ' );
 		this._camera.quaternion.setFromEuler( euler );
+
+		return true;
 
 	}
 

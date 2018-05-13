@@ -22,7 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { SphereBufferGeometry, MeshBasicMaterial, Mesh } from 'three.js';
+import { FrontSide, Mesh, MeshBasicMaterial, SphereBufferGeometry } from 'three.js';
 
 /**
  *	Class to wrap an object we want to control using one or more of our object
@@ -78,11 +78,11 @@ class ControlledObjectWrapper {
 		);
 		this._material =
 			new MeshBasicMaterial( {
-
+				side: FrontSide,
 				color: sphereColor,
 				transparent: true,
-				opacity: 0.0
-
+				opacity: 0.0,
+				depthWrite: true,
 			} );
 
 		/**
@@ -95,18 +95,19 @@ class ControlledObjectWrapper {
 
 		const sphere = this.sphere;
 
-		function copyPositionAndRotation() {
+		function copyPositionRotationScale() {
 
 			object.position.copy( sphere.position );
 			object.quaternion.copy( sphere.quaternion );
+			object.scale.copy( sphere.scale );
 
 		}
 
 		// Putting the onBeforeRender callback on object should
 		// probably work better, but if object is a group or something
 		// else that does not actually render, it will not fire.
-		this.sphere.onBeforeRender = copyPositionAndRotation;
-		//this.object.onBeforeRender = copyPositionAndRotation;
+		this.sphere.onBeforeRender = copyPositionRotationScale;
+		//this.object.onBeforeRender = copyPositionRotationScale;
 
 		object.parent.add( this.sphere );
 

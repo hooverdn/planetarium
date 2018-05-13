@@ -25,8 +25,10 @@
 import { EdgesGeometry, FrontSide, FlatShading, Group, LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial } from 'three.js';
 
 /**
- *  An way to group two Make meshes for two geometries with two different, but fixed,
- *  materials and put them together in a group.  Draw lines of different but fixed
+ *  A way to group two meshes for two geometries with two
+ *  different, but fixed, materials and put them together in a group.
+ *  Draw lines of different but fixed colors along the edges in the
+ *  two geometries.
  */
 class DualPair {
 

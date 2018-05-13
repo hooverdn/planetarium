@@ -308,8 +308,11 @@ class DistanceTouchControl extends DistanceControl {
  *  Control to scale the distance between its target object and the
  *  camera, moving the target object, using mouse wheel events.
  *
- *  <p>The wheel control does use a target the way other controls do,
- *  so it isn't really appropriate to send start and end events, so we will just override the <code>startHandler</code> and <code>changeHandler</code>, since we still want to in
+ *  <p>The wheel control doesn't use a target the way other controls
+ *  do, so it isn't really appropriate to send start and end events.
+ *  We will just override the <code>startHandler</code> and
+ *  <code>changeHandler</code> since we still want to send events on
+ *  distance change.
  */
 class DistanceWheelControl extends DistanceControl {
 
@@ -338,7 +341,7 @@ class DistanceWheelControl extends DistanceControl {
 	}
 
 	/**
-	 *  If this control is npt emabled, do nothing.
+	 *  If this control is not emabled, do nothing.
 	 *
 	 *  Otherwise, scale the vector from the camera to the object in
 	 *  the first intersection up or down by the value returned by
