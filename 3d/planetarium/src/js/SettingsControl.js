@@ -53,8 +53,6 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 
 }
 
-import { requestCompassCorrection } from './Orientation.js';
-
 
 class SettingsControl {
 
@@ -191,15 +189,6 @@ class SettingsControl {
 		ssettings.set( 'location', 'longitude', Utils.roundTo1( position.coords.longitude ) );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
-
-		// If device is not mobile, there is probably no compass.
-		// If an iPhone has a compass, it has a "True North" setting; we
-		// assume that is being used.
-		if ( isMobile && ! isApple ) {
-
-			requestCompassCorrection();
-
-		}
 
 	}
 

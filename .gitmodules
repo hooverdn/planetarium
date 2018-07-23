@@ -1,0 +1,3 @@
+[submodule "3d/duality"]
+	path = 3d/duality
+	url = git@bitbucket.org:hooverdn/control-framework.git

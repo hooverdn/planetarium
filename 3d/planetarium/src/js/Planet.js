@@ -75,6 +75,7 @@ class Planet {
 		this.radius = this.diamKM / ( 2 * AU );
 		this.eqRadius /= AU;
 		this.polarRadius /= AU;
+		this.meanDistance *= 1000000 / AU;
 		if ( this.rings ) {
 
 			this.rings.innerRadius /= AU;
@@ -239,6 +240,7 @@ const planetInfo = {
 		diamKM: 4879, // diam in km
 		polarRadius: 2439.7, // km
 		eqRadius: 2439.7, // km
+		meanDistance: 57.9, // millions of km
 		color: 0x635e58, // color in hex; albedo 0.06
 		// orbital elements
 		a_0: 0.38709927, a_dot: 0.00000037, // a
@@ -257,6 +259,7 @@ const planetInfo = {
 		diamKM: 12104, // diam in km
 		polarRadius: 6051.8,
 		eqRadius: 6051.8,
+		meanDistance: 108.2, // millions of km
 		color: 0xf9d77d, // color in hex; albedo 0.75
 		a_0: 0.72333566, a_dot: 0.00000390, // a
 		e_0: 0.00677672, e_dot: - 0.00004107, // e
@@ -274,6 +277,7 @@ const planetInfo = {
 		diamKM: 12756, // diameter in km
 		polarRadius: 6356.752,
 		eqRadius: 6378.137,
+		meanDistance: 149.6, // millions of km
 		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
 		// orbital elements undefined
 		// rotation
@@ -287,6 +291,7 @@ const planetInfo = {
 		polarRadius: 3376.2,
 		eqRadius: 3396.2,
 		diamKM: 6792, // diameter in km
+		meanDistance: 227.9, // millions of km
 		color: 0x795b34, // color in hex, albedo 0.12
 		a_0: 1.52371034, a_dot: 0.00001847, // a
 		e_0: 0.09339410, e_dot: 0.00007882, // e
@@ -307,6 +312,7 @@ const planetInfo = {
 		diamKM: 142984, // diameter in km
 		polarRadius: 66854,
 		eqRadius: 71492,
+		meanDistance: 778.6, // millions of km
 		color: 0xc84b90, // color in hex, albedo 0.52
 		a_0: 5.20288700, a_dot: - 0.00011607, // a
 		e_0: 0.04838624, e_dot: - 0.00013253, // e
@@ -328,6 +334,7 @@ const planetInfo = {
 		diamKM: 120536, // diameter in km
 		polarRadius: 54364,
 		eqRadius: 60268,
+		meanDistance: 1433.5, // millions of km
 		color: 0xb89f76, // color in hex; albedo 0.47
 		a_0: 9.53667594, a_dot: - 0.00125060, // a
 		e_0: 0.05386179, e_dot: - 0.00050991, // e
@@ -346,6 +353,7 @@ const planetInfo = {
 		diamKM: 50724, // volumetric mean diameter in km
 		polarRadius: 24973,
 		eqRadius: 25559,
+		meanDistance: 2872.5, // millions of km
 		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
 		a_0: 19.18916464, a_dot: - 0.00196176, // a
 		e_0: 0.04725744, e_dot: 0.00004397, // e
@@ -365,6 +373,7 @@ const planetInfo = {
 		diamKM: 49266, // volumetric mean diameter in km
 		polarRadius: 24341,
 		eqRadius: 24764,
+		meanDistance: 4495.1, // millions of km
 		color: 0x2fa0ff,
 		a_0: 30.06992276, a_dot: 0.00026291, // a
 		e_0: 0.00859048, e_dot: 0.00005105, // e
@@ -401,6 +410,7 @@ const planetInfo = {
 		diamKM: 3474,
 		polarRadius: 1736.0,
 		eqRadius: 1738.1,
+		meanDistance: 149.6, // millions of km
 		color: 0x251e25,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
@@ -416,6 +426,7 @@ const planetInfo = {
 let earth_moon = new Planet( {
 	name: 'Earth-Moon Barycenter',
 	diamKM: 12756, // diameter in km
+	meanDistance: 149.6, // millions of km
 	color: 0x6b7084, // color in hex; est. albedo 0.30
 	a_0: 1.00000261, a_dot: 0.00000562, // a
 	e_0: 0.01671123, e_dot: - 0.00004392, // e

@@ -29,7 +29,7 @@ import {
 	Group,
 	Mesh,
 	MeshBasicMaterial,
-	MeshLambertMaterial,
+	MeshStandardMaterial,
 	//MeshPhongMaterial,
 	RingBufferGeometry,
 	SphereBufferGeometry,
@@ -63,6 +63,8 @@ const tmp2 = new Vector3();
 const stmp = new Spherical();
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
 
+const sunBaseBrightness = 2.0 * unit * unit;
+
 class DecoratedPlanet {
 
 	/**
@@ -72,6 +74,15 @@ class DecoratedPlanet {
 
 		this.planet = new Planet( properties );
 		this.name = this.planet.getName();
+
+		// The idea of the albedo adjustment is that color or texture
+		// may be is brighter than it ought to be, esp. for Mars and
+		// Mercury.  It seems like it should be 0.33 here since the
+		// default Sun brightness is supposed to be 3, but this does
+		// better for Venus, which is the point.  Should we just do
+		// something ad hoc for Venus or is there something more to
+		// find here?
+		this.albedoAdj = 1.0;
 
 		let material;
 
@@ -94,16 +105,20 @@ class DecoratedPlanet {
 
 		} else if ( this.name === 'Moon' ) {
 
-			material = new MeshLambertMaterial( {
+			material = new MeshStandardMaterial( {
 				side: FrontSide,
 				emissive: 0x010101,
 				emissiveIntensity: 0.1,
+				roughness: 1.0,
+				metalness: 0.0,
 			} );
 
 		} else {
 
-			material = new MeshLambertMaterial( {
+			material = new MeshStandardMaterial( {
 				side: FrontSide,
+				roughness: 1.0,
+				metalness: 0.0,
 			} );
 
 		}
@@ -136,7 +151,8 @@ class DecoratedPlanet {
 		}
 		this.spherical = new Spherical();
 
-		this.updateColor();
+		this.meanDistance = this.planet.meanDistance * unit;
+
 		this.updateRadius();
 
 		this.tryLoadTexture();
@@ -254,48 +270,59 @@ class DecoratedPlanet {
 
 		default:
 
+			//let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+			//let planetmag = 1.0;//ssettings.get( 'planets', 'planetmag' );
 			let colorType = ssettings.get( 'planets', 'planetcolor' );
+
 			switch ( colorType ) {
 
 			case 'green':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = 0x00ff00;
+				color = new Color( 0x007f00 );
 				break;
 
 			case 'blue':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = 0x1010ff;
+				color = new Color( 0x10107f );
 				break;
 
 			case 'white':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = 0xffffff;
+				color = new Color( 0x7f7f7f );
 				break;
 
 			case 'natural':
-				if ( this.textureOrOwnColor() ) return; // successfully set texture
-				// no texture
-				color = this.color;
+				if ( this.hasTexture() ) { //return; // successfully set texture
+
+					color = new Color( 0x7f7f7f );
+
+				} else {
+
+					// no texture
+					color = new Color( this.color );
+
+				}
 				break;
 
 			}
 
 		}
 
-		this.mesh.material.color = new Color( color );
+		this.mesh.material.color = color;
 
 	}
 
-	textureOrOwnColor() {
+	hasTexture() {
 
 		if ( this.textureData ) {
 
 			if ( ! this.mesh.material.texture ) {
 
 				this.mesh.material.map = this.textureData.texture;
+
 				if ( this.textureData.normal ) {
 
 					this.mesh.material.normalMap = this.textureData.normal;
@@ -317,10 +344,41 @@ class DecoratedPlanet {
 
 	updateRadius() {
 
+		// start fresh with colors, because we multiply them by
+		// something here
+		this.updateColor();
+
+		// We reset these here so multiplication by factors below
+		// does not become cumulative.
 		this.radius = this.planet.radius * unit;
 		this.eqRadius = this.planet.eqRadius * unit;
 		this.polarRadius = this.planet.polarRadius * unit;
+		let materialColor = this.mesh.material.color;
+		materialColor.multiplyScalar( this.albedoAdj );
+		let colorDefect = 1 / Math.max( materialColor.r, materialColor.g, materialColor.b );
+
 		let startRadius = this.eqRadius;
+		let sunbrightness = ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
+		let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+		let planetmag = ssettings.get( 'planets', 'planetmag' );
+
+		// boost radius for inner planets to reflect brightness
+		// trying to be principled, but is it a bit hokey that
+		// it doesn't affect outer planets?
+		let brightnessBoost;
+		let radiusBoostFactor =
+			Math.max( 1.0, Math.sqrt( sunbrightness / ( this.meanDistance * this.meanDistance ) ) );
+		if ( radiusBoostFactor <= colorDefect ) {
+
+			materialColor.multiplyScalar( radiusBoostFactor );
+			radiusBoostFactor = 1.0;
+
+		} else {
+
+			materialColor.multiplyScalar( colorDefect );
+			radiusBoostFactor /= colorDefect;
+
+		}
 
 		// home planet does not get magnified.
 		if ( this !== Viewer.getViewer().homePlanet ) {
@@ -328,24 +386,27 @@ class DecoratedPlanet {
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
-				this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
-				this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+				this.radius *= sunmoonmag;
+				this.eqRadius *= sunmoonmag;
+				this.polarRadius *= sunmoonmag;
 				break;
 
 			case 'Moon':
 				if ( Viewer.getViewer().homePlanet &&
 					 Viewer.getViewer().homePlanet.name === 'Earth' ) {
 
-					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.radius *= sunmoonmag;
+					this.eqRadius *= sunmoonmag;
+					this.polarRadius *= sunmoonmag;
 
 				} else {
 
-					this.radius *= ssettings.get( 'planets', 'planetmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
-					this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
+					this.radius *= planetmag;
+					this.eqRadius *= planetmag;
+					this.polarRadius *= planetmag;
+					this.radius *= radiusBoostFactor;
+					this.eqRadius *= radiusBoostFactor;
+					this.polarRadius *= radiusBoostFactor;
 
 				}
 				break;
@@ -354,24 +415,30 @@ class DecoratedPlanet {
 				if ( Viewer.getViewer().homePlanet &&
 					 Viewer.getViewer().homePlanet.name === 'Moon' ) {
 
-					this.radius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'sunmoonmag' );
-					this.polarRadius *= ssettings.get( 'planets', 'sunmoonmag' );
+					this.radius *= sunmoonmag;
+					this.eqRadius *= sunmoonmag;
+					this.polarRadius *= sunmoonmag;
 
 				} else {
 
-					this.radius *= ssettings.get( 'planets', 'planetmag' );
-					this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
-					this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
+					this.radius *= planetmag;
+					this.eqRadius *= planetmag;
+					this.polarRadius *= planetmag;
+					this.radius *= radiusBoostFactor;
+					this.eqRadius *= radiusBoostFactor;
+					this.polarRadius *= radiusBoostFactor;
 
 				}
 				break;
 
 			default:
 
-				this.radius *= ssettings.get( 'planets', 'planetmag' );
-				this.eqRadius *= ssettings.get( 'planets', 'planetmag' );
-				this.polarRadius *= ssettings.get( 'planets', 'planetmag' );
+				this.radius *= planetmag;
+				this.eqRadius *= planetmag;
+				this.polarRadius *= planetmag;
+				this.radius *= radiusBoostFactor;
+				this.eqRadius *= radiusBoostFactor;
+				this.polarRadius *= radiusBoostFactor;
 
 			}
 
@@ -436,20 +503,6 @@ class DecoratedPlanet {
 			if ( planets.hasOwnProperty( planetName ) ) {
 
 				planets[ planetName ].updateRadius();
-
-			}
-
-		}
-
-	}
-
-	static updatePlanetColors() {
-
-		for ( let planetName in planets ) {
-
-			if ( planets.hasOwnProperty( planetName ) ) {
-
-				planets[ planetName ].updateColor();
 
 			}
 
@@ -545,7 +598,9 @@ class DecoratedPlanet {
 
 					self.textureData = { texture: texture,
 										 rotationDegrees: textureRecord.rotationDegrees };
-					self.updateColor();
+					self.albedoAdj = textureRecord.albedoAdj;
+
+					self.updateRadius();
 
 
 					if ( textureRecord.normal ) {
@@ -556,7 +611,7 @@ class DecoratedPlanet {
 
 										 console.log( 'loaded normal map' );
 										 self.textureData.normal = normalMap;
-										 self.updateColor();
+										 self.updateRadius();
 
 									 },
 									 function ( progress ) {
@@ -641,10 +696,12 @@ class DecoratedPlanet {
 
 	createRingMaterial() {
 
-		const material = new MeshLambertMaterial( {
+		const material = new MeshStandardMaterial( {
 			side: DoubleSide,
 			transparent: true,
 			opacity: 1.0,
+			roughness: 1.0,
+			metalness: 0.0,
 		} );
 
 		const loader = new TextureLoader();
@@ -652,6 +709,7 @@ class DecoratedPlanet {
 
 		material.map = loader.load( rings.map );
 		material.alphaMap = loader.load( rings.alphaMap );
+		material.color = this.mesh.material.color;
 		// 	function ( texture ) {
 
 		// 		material.map = texture;
@@ -684,30 +742,35 @@ class DecoratedPlanet {
 
 
 var textures = {
-	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0 },
+	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.07, },
 	// no suitable image of venus clouds
 	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
-			   rotationDegrees: 0 },
-	'Moon': { path: 'images/moon_color.jpg', rotationDegrees: 180 },
+			   rotationDegrees: 0, albedoAdj: 0.33, },
+	'Moon': { path: 'images/moon_color.jpg', rotationDegrees: 180,
+			  albedoAdj: 0.3, },
 	'Mars': { path: 'images/mars_1k_color.jpg',
 			  normal: 'images/mars_1k_normal.jpg',
-			  rotationDegrees: 0 },
-	'Jupiter': { path: 'images/jupiter2_4k.jpg', rotationDegrees: 0 },
+			  rotationDegrees: 0, albedoAdj: 0.80, },
+	'Jupiter': { path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+				 rotationDegrees: 0,
+				 albedoAdj: 0.33,
+			   },
 	'Saturn': {
-		path: 'images/saturnmap.jpg', rotationDegrees: 0,
+		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
 		rings: {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif'
 		},
 	},
 	'Uranus': {
-		path: 'images/uranusmap.jpg', rotationDegrees: 0,
+		path: 'images/uranusmap.jpg', rotationDegrees: 0, albedoAdj: 0.3,
 		rings: {
 			map: 'images/uranusringcolour.jpg',
 			alphaMap: 'images/uranusringtrans.gif'
 		},
 	},
-	'Neptune': { path: 'images/neptunemap.jpg', rotationDegrees: 0 },
+	'Neptune': { path: 'images/neptunemap.jpg', rotationDegrees: 0,
+				 albedoAdj: 0.3, },
 };
 
 const planets = {};
@@ -745,4 +808,5 @@ export {
 	j2000obliquity,
 	planets,
 	planetMeshes,
+	sunBaseBrightness,
 };

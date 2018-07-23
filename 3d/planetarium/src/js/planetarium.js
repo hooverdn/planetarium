@@ -33,6 +33,7 @@ import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
 	planetMeshes,
+	sunBaseBrightness,
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
@@ -70,52 +71,52 @@ function init( window, isMobile, isApple ) {
 
 	SettingsControl.initValues( window, isMobile );
 
-	var raycaster = new THREE.Raycaster();
-	var mouse = new THREE.Vector2();
+	let raycaster = new THREE.Raycaster();
+	let mouse = new THREE.Vector2();
 
-	var scene = new THREE.Scene();
+	let scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x000000 );
-	//var shellRadius = distance * 1.5;//0003; // + 5 * unit;
+	//let shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
 	// 45 for mobile so the labels come out a bit bigger without zoom
-	var fov = isMobile ? 45 : 60;
-	var viewer = Viewer.createViewer(
+	let fov = isMobile ? 45 : 60;
+	let viewer = Viewer.createViewer(
 		fov,
 		window.innerWidth / window.innerHeight,
-		0.00001,
+		0.000000001 * unit,
 		1.3 * distance
 	);
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
 	// front of stars or sun.
-	var renderer = new THREE.WebGLRenderer(
+	let renderer = new THREE.WebGLRenderer(
 		{ antialias: true, logarithmicDepthBuffer: true }
 	);
 	renderer.setClearColor( new THREE.Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.gammaInput = true;
 	renderer.gammaOutput = true;
-	renderer.physicallyCorrectLights = true;
+	//renderer.physicallyCorrectLights = true;
 	//renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
-	var group = new THREE.Group();
+	let group = new THREE.Group();
 	group.name = 'group';
 	scene.add( group );
 
-	var solarSystem = new THREE.Group();
+	let solarSystem = new THREE.Group();
 	solarSystem.name = 'solarSystem';
 	group.add( solarSystem );
-	//var planetInfoGroup = new THREE.Group();
+	//let planetInfoGroup = new THREE.Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
 	//planetInfoGroup.visible = false;
 	//solarSystem.add( planetInfoGroup );
-	var pointLight = new THREE.PointLight(
+	let pointLight = new THREE.PointLight(
 		0xffffff,
-		ssettings.get( 'planets', 'sunbrightness' ),
+		ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness,
 		distance - unit,
-		2
+		0
 	);
 	// pointLight.castShadow = true;
 	// pointLight.shadow.mapSize.width = 512; // default 512
@@ -123,7 +124,7 @@ function init( window, isMobile, isApple ) {
 	// pointLight.shadow.camera.near = camera.near;
 	// pointLight.shadow.camera.far = camera.far;//500 * unit;
 	scene.add( pointLight );
-	// var shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
+	// let shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
 	// scene.add( shadowHelper );
 
 	// The solarSystem is in Earth's ecliptic plane because
@@ -135,7 +136,7 @@ function init( window, isMobile, isApple ) {
 	// has to happen after initStars
 	ShadowStar.init( viewer.camera );
 
-	var unixtime = time.getTime();
+	let unixtime = time.getTime();
 	addPlanets( unixtime );
 
 	let bands = new Bands( group, isMobile );
@@ -158,7 +159,7 @@ function init( window, isMobile, isApple ) {
 	controls = new Controls( viewer.camera, renderer );
 
 	// add the output of the renderer to the html element
-	var webglDiv = document.getElementById( 'WebGL-output' );
+	let webglDiv = document.getElementById( 'WebGL-output' );
 	// this helps with iOS
 	webglDiv.style.width = '100%';
 	webglDiv.style.height = '100%';
@@ -174,8 +175,8 @@ function init( window, isMobile, isApple ) {
 
 	refresh();
 
-	var options1 = { passive: false };
-	//var options = { capture: true, passive: false };
+	let options1 = { passive: false };
+	//let options = { capture: true, passive: false };
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
@@ -208,7 +209,7 @@ function init( window, isMobile, isApple ) {
 	window.addEventListener( 'resize', onWindowResize );
 
 	// call the render function
-	var refreshTurnedOn = true;
+	let refreshTurnedOn = true;
 	refreshSeries();
 
 
@@ -236,7 +237,7 @@ function init( window, isMobile, isApple ) {
 		// only remove existing stars on case-by-case basis
 		LabeledStar.updateStars( group );
 		labelManager.updateDisplay();
-		var unixtime = time.getTime();
+		let unixtime = time.getTime();
 		redrawPlanets( unixtime );
 
 		viewer.setCameraPosition();
@@ -264,7 +265,7 @@ function init( window, isMobile, isApple ) {
 
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
-			var timeNow = time.getTime();
+			let timeNow = time.getTime();
 			refreshPlanets( timeNow );
 			if ( starLabels ) LabeledStar.updateStars( group );
 			labelManager.updateDisplay( starLabels, planetLabels );
@@ -286,7 +287,7 @@ function init( window, isMobile, isApple ) {
 		if ( refreshTurnedOn ) {
 
 			// XXX Restore!!
-			var timeNow = time.getTime();
+			let timeNow = time.getTime();
 			ssettings.set( 'time', 'timeset', timeNow );
 			// setting time will trigger a refresh
 			// smaller interval with bigger zoom because so no visible jerk
@@ -316,20 +317,20 @@ function init( window, isMobile, isApple ) {
 	// if we load the milky way texture as it stands
 	//loadMilkyWayTexture();
 
-	// var shellMesh;
+	// let shellMesh;
 	// function loadMilkyWayTexture() {
-	//     // var loader = new THREE.TextureLoader();
-	//     // //var image = 'images/2000px-MessierStarChart.svg.png';
-	//     // var image = 'images/MilkyWayRev.png';
-	//     // var texture = loader.load( image, function (texture) {
+	//     // let loader = new THREE.TextureLoader();
+	//     // //let image = 'images/2000px-MessierStarChart.svg.png';
+	//     // let image = 'images/MilkyWayRev.png';
+	//     // let texture = loader.load( image, function (texture) {
 	//     //     if (texture) {
 	//     //         render();
 	//     //     }
 	//     // } );
 
-	//     var shellGeom =
+	//     let shellGeom =
 	//         new THREE.SphereBufferGeometry(shellRadius, 180, 180);
-	//     var shellMaterial =
+	//     let shellMaterial =
 	//         new THREE.MeshBasicMaterial({
 	//             //map: texture,
 	//             color: 0x000000,
@@ -347,7 +348,7 @@ function init( window, isMobile, isApple ) {
 
 	function loadFont() {
 
-		var loader = new THREE.FontLoader();
+		let loader = new THREE.FontLoader();
 		loader.load(
 			'js/three.js/fonts/helvetiker_regular.typeface.json',
 			function ( font ) {
@@ -375,8 +376,8 @@ function init( window, isMobile, isApple ) {
 
 	}
 
-	var downX = 0;
-	var downY = 0;
+	let downX = 0;
+	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
 		if ( disablePPointerEvents || event.button !== 0 ) return;
@@ -399,7 +400,7 @@ function init( window, isMobile, isApple ) {
 		if ( disablePPointerEvents ) return;
 		event.preventDefault();
 
-		var touches = event.changedTouches || event.touches;
+		let touches = event.changedTouches || event.touches;
 
 		switch ( touches.length ) {
 
@@ -423,7 +424,7 @@ function init( window, isMobile, isApple ) {
 
 		if ( disablePPointerEvents || event.buttons !== 0 ) return;
 
-		var rect = renderer.domElement.getBoundingClientRect();
+		let rect = renderer.domElement.getBoundingClientRect();
 		mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
 
@@ -434,21 +435,21 @@ function init( window, isMobile, isApple ) {
 
 		msg.innerHTML = '';
 
-		var displayed = {};
+		let displayed = {};
 
-		var intersections = raycaster.intersectObjects( planetMeshes );
-		var unixtime = time.getTime();
+		let intersections = raycaster.intersectObjects( planetMeshes );
+		let unixtime = time.getTime();
 		if ( intersections.length > 0 ) {
 
 			getPositionInSolarSystem( viewer.camera, pos );
 
 		}
-		for ( var idx = 0; idx < intersections.length; idx ++ ) {
+		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			if ( ! displayed[ intersections[ idx ] ] ) {
 
-				var planet = intersections[ idx ].object.planet;
-				var text = planet.getDataString( unixtime, pos );
+				let planet = intersections[ idx ].object.planet;
+				let text = planet.getDataString( unixtime, pos );
 
 				if ( msg.innerHTML != '' ) {
 
@@ -466,7 +467,7 @@ function init( window, isMobile, isApple ) {
 
 		intersections = raycaster.intersectObjects( group.children );
 
-		for ( var idx = 0; idx < intersections.length; idx ++ ) {
+		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			if ( ! displayed[ intersections[ idx ] ] &&
                 intersections[ idx ].object.star ) {
@@ -493,8 +494,8 @@ function init( window, isMobile, isApple ) {
 
 		if ( msg.innerHTML != '' ) {
 
-			var msgWidth = msg.offsetWidth + 4;
-			var msgHeight = msg.offsetHeight + 4;
+			let msgWidth = msg.offsetWidth + 4;
+			let msgHeight = msg.offsetHeight + 4;
 
 			if ( window.innerWidth - ( event.clientX + 0 ) < msgWidth ) {
 
@@ -544,7 +545,7 @@ function init( window, isMobile, isApple ) {
 
 		if ( disablePPointerEvents ) return;
 
-		var touches = ev.changedTouches || ev.touches;
+		let touches = ev.changedTouches || ev.touches;
 
 		if ( touches.length === 1 &&
              isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ) {
@@ -559,7 +560,7 @@ function init( window, isMobile, isApple ) {
 
 		if ( disablePPointerEvents ) return;
 
-		var touches = event.changedTouches || event.touches;
+		let touches = event.changedTouches || event.touches;
 
 		switch ( touches.length ) {
 
@@ -590,7 +591,7 @@ function init( window, isMobile, isApple ) {
 
 		// } else {
 
-		var dist = Math.sqrt(
+		let dist = Math.sqrt(
 			( downX - posX ) * ( downX - posX ) +
 				( downY - posY ) * ( downY - posY )
 		);
@@ -735,22 +736,16 @@ function init( window, isMobile, isApple ) {
 		render();
 
 	}
-	function updatePlanetColor() {
-
-		DecoratedPlanet.updatePlanetColors();
-		refreshPlanets();
-		render();
-
-	}
 
 	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'planetcolor', updatePlanetColor );
+	ssettings.addListener( 'planets', 'planetcolor', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',
 		function ( val ) {
 
-			pointLight.intensity = val;
-			refresh( false, true );
+			pointLight.intensity = val * sunBaseBrightness;
+
+			redrawPlanets();
 
 		} );
 	ssettings.addListener( 'planets', 'restore', redrawPlanets );
@@ -769,7 +764,7 @@ function init( window, isMobile, isApple ) {
 
 if ( ! webgl ) {
 
-	var warning = getWebGLErrorMessage();
+	let warning = getWebGLErrorMessage();
 	document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 }

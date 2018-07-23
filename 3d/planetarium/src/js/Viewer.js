@@ -28,6 +28,7 @@ import {
 	PerspectiveCamera,
 } from 'three';
 
+import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
 import { planets } from './DecoratedPlanet.js';
 import Utils from './Utils.js';
@@ -52,7 +53,7 @@ class Viewer {
 
 		// We get snapback problems dragging the view if we don't put the
 		// camera up a bit (!?)
-		this.camera.position.set( 0, .5 * this.camera.near, 0 );
+		this.camera.position.set( 0, this.camera.near, 0 );
 
 		this.cameraGroup = new Group();
 		this.cameraGroup.name = 'cameraGroup';
@@ -102,7 +103,6 @@ class Viewer {
 		this.homePlanet = planet;
 
 		planet.updateRadius();
-		planet.updateColor();
 
 		switch ( planet.name ) {
 
@@ -125,7 +125,6 @@ class Viewer {
 		if ( oldHomePlanet ) {
 
 			oldHomePlanet.updateRadius();
-			oldHomePlanet.updateColor();
 			switch ( oldHomePlanet.name ) {
 
 			case 'Earth':
@@ -227,111 +226,111 @@ class Viewer {
 
 		var tgE = new THREE.TextGeometry( 'E', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmE = new THREE.Mesh( tgE, material );
-		tmE.position.x = - 0.035;
+		tmE.position.x = - 0.00035 * unit;
 		tmE.position.y = 0;
-		tmE.position.z = - 5;
-		tmE.lookAt( this.camera.position );
+		tmE.position.z = - 0.05 * unit;
+		tmE.lookAt( Utils.origin ); //this.camera.position );
 		this.cameraInnerGroup.add( tmE );
 
 		var tgNE = new THREE.TextGeometry( 'NE', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmNE = new THREE.Mesh( tgNE, material );
-		tmNE.position.x = - 5 / sqrt2;
+		tmNE.position.x = - 0.05 * unit / sqrt2;
 		tmNE.position.y = 0;
-		tmNE.position.z = - 5 / sqrt2;
-		tmNE.lookAt( this.camera.position );
+		tmNE.position.z = - 0.05 * unit / sqrt2;
+		tmNE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNE );
 
 		var tgN = new THREE.TextGeometry( 'N', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001 * unit,
+			height: 0.001 * unit,
 		} );
 		var tmN = new THREE.Mesh( tgN, material );
-		tmN.position.x = - 5;
+		tmN.position.x = - 0.05 * unit;
 		tmN.position.y = 0;
-		tmN.position.z = 0.04;
-		tmN.lookAt( this.camera.position );
+		tmN.position.z = 0.0004 * unit;
+		tmN.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmN );
 
 		var tgNW = new THREE.TextGeometry( 'NW', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001 * unit,
+			height: 0.001 * unit,
 		} );
 		var tmNW = new THREE.Mesh( tgNW, material );
-		tmNW.position.x = - 5 / sqrt2;
+		tmNW.position.x = - 0.05 * unit / sqrt2;
 		tmNW.position.y = 0;
-		tmNW.position.z = 5 / sqrt2;
-		tmNW.lookAt( this.camera.position );
+		tmNW.position.z = 0.05 * unit / sqrt2;
+		tmNW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNW );
 
 		var tgW = new THREE.TextGeometry( 'W', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmW = new THREE.Mesh( tgW, material );
-		tmW.position.x = 0.055;
+		tmW.position.x = 0.00055 * unit;
 		tmW.position.y = 0;
-		tmW.position.z = 5;
-		tmW.lookAt( this.camera.position );
+		tmW.position.z = 0.05 * unit;
+		tmW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmW );
 
 		var tgSW = new THREE.TextGeometry( 'SW', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmSW = new THREE.Mesh( tgSW, material );
-		tmSW.position.x = 5 / sqrt2;
+		tmSW.position.x = 0.05 * unit / sqrt2;
 		tmSW.position.y = 0;
-		tmSW.position.z = 5 / sqrt2;
-		tmSW.lookAt( this.camera.position );
+		tmSW.position.z = 0.05 * unit / sqrt2;
+		tmSW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSW );
 
 		var tgS = new THREE.TextGeometry( 'S', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmS = new THREE.Mesh( tgS, material );
-		tmS.position.x = 5;
+		tmS.position.x = 0.05 * unit;
 		tmS.position.y = 0;
-		tmS.position.z = - 0.03;
-		tmS.lookAt( this.camera.position );
+		tmS.position.z = - 0.0003 * unit;
+		tmS.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmS );
 
 		var tgSE = new THREE.TextGeometry( 'SE', {
 			font: font,
-			size: 0.1,
-			height: 0.1
+			size: 0.001,
+			height: 0.001,
 		} );
 		var tmSE = new THREE.Mesh( tgSE, material );
-		tmSE.position.x = 5 / sqrt2;
+		tmSE.position.x = 0.05 * unit / sqrt2;
 		tmSE.position.y = 0;
-		tmSE.position.z = - 5 / sqrt2;
-		tmSE.lookAt( this.camera.position );
+		tmSE.position.z = - 0.05 * unit / sqrt2;
+		tmSE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSE );
 
 		var nameGeom = new THREE.TextGeometry(
 			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
 				font: font,
-				size: 0.065,
-				height: 0.03
+				size: 0.00065,
+				height: 0.0003,
 			} );
 		var nameMesh = new THREE.Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.22;
-		nameMesh.position.y = - 0.15;
-		nameMesh.position.z = - 5;
-		nameMesh.lookAt( this.camera.position );
+		nameMesh.position.x = - 0.0022;
+		nameMesh.position.y = - 0.0015;
+		nameMesh.position.z = - 0.05;
+		nameMesh.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( nameMesh );
 
 	}

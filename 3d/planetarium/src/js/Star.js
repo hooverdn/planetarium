@@ -27,7 +27,7 @@ import Utils from './Utils.js';
 import { colors, constellations } from './constellations.js';
 
 // These belong somewhere else, DecoratedStar, mayube
-const unit = 10000;	 // stands for 1 AU; might it just as well be 1.0?
+const unit = 1.0000;	 // stands for 1 AU; might it just as well be 1.0?
 const distance = 500000.0 * unit;
 
 

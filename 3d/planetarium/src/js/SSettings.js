@@ -243,9 +243,6 @@ var defaultSettings = {
 		timeset: 0,
 		stopped: false,
 	},
-	compass: {
-		correction: 500,
-	},
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );
