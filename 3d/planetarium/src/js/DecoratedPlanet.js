@@ -742,7 +742,7 @@ class DecoratedPlanet {
 
 
 var textures = {
-	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.07, },
+	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.75, },
 	// no suitable image of venus clouds
 	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
 			   rotationDegrees: 0, albedoAdj: 0.33, },

@@ -236,9 +236,9 @@ function init( window, isMobile, isApple ) {
 
 		// only remove existing stars on case-by-case basis
 		LabeledStar.updateStars( group );
-		labelManager.updateDisplay();
 		let unixtime = time.getTime();
 		redrawPlanets( unixtime );
+		labelManager.updateDisplay();
 
 		viewer.setCameraPosition();
 
@@ -265,10 +265,10 @@ function init( window, isMobile, isApple ) {
 
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
-			let timeNow = time.getTime();
-			refreshPlanets( timeNow );
+			refreshPlanets();
 			if ( starLabels ) LabeledStar.updateStars( group );
 			labelManager.updateDisplay( starLabels, planetLabels );
+
 			render();
 
 		}
@@ -290,7 +290,7 @@ function init( window, isMobile, isApple ) {
 			let timeNow = time.getTime();
 			ssettings.set( 'time', 'timeset', timeNow );
 			// setting time will trigger a refresh
-			// smaller interval with bigger zoom because so no visible jerk
+			// smaller interval with bigger zoom so no visible jerk
 			setTimeout( refreshSeries, 5000 / viewer.getZoom() );
 
 		}
@@ -729,10 +729,11 @@ function init( window, isMobile, isApple ) {
 	ssettings.addListener( 'stars', 'colorlevel', redrawStars );
 	ssettings.addListener( 'stars', 'restore', redrawStars );
 
+
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
-		refreshPlanets( false, true );
+		refresh( false, true );
 		render();
 
 	}
@@ -752,9 +753,11 @@ function init( window, isMobile, isApple ) {
 
 	function timeUpdate() {
 
-		SettingsControl.setTimeValues(); refresh( false, true );
+		SettingsControl.setTimeValues();
+		refresh( false, true );
 
 	}
+
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
 	ssettings.addListener( 'time', 'rate', timeUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
