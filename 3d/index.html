@@ -58,19 +58,24 @@
       </div>
     </footer>
     <script type="text/javascript">
-        document.addEventListener( "contextmenu", function (e) {
-            e.preventDefault();
-        });
 
         window.onload = function () {
 
-            var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+			document.addEventListener( "contextmenu", function (e) {
+				e.preventDefault();
+			});
+
+			var isMobile =
+                navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
+                navigator.userAgent.indexOf( 'Android' ) >= 0;
+
             if ( isMobile ) {
 
-                document.body.style[ 'font-size' ] = '28px';
+                document.body.style[ 'font-size' ] = '38px';
 
             }
-        };
+
+		};
     </script>
   </body>
 </html>

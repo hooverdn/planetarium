@@ -34,7 +34,7 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/planetarium/js/three.js/fonts': [ '../../../js/three.js/fonts/helvetiker_regular.typeface.json' ],
 		'3d/planetarium/js/numericjs': [ 'numeric.js' ],
 		'3d/planetarium/images': [ 'mercurymap.jpg', 'land_ocean_ice_cloud_2048.jpg', 'moon_color.jpg',
-								   'mars_1k_color.jpg', 'mars_1k_normal.jpg', 'jupiter2_4k.jpg', 'saturnmap.jpg',
+								   'mars_1k_color.jpg', 'mars_1k_normal.jpg', 'jupiter_rgb_cyl_www_quarter.jpg', 'saturnmap.jpg',
 								   'saturnringcolor.jpg', 'saturnringpattern.gif',
 								   'uranusmap.jpg',
 								   'uranusringcolour.jpg', 'uranusringtrans.gif',

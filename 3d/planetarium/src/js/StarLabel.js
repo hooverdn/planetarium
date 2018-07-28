@@ -55,6 +55,7 @@ let v3tmp = new Vector3();
 let stringAscends = Text.stringAscends;
 let stringDescends = Text.stringDescends;
 
+let fontFactor = 16.0;
 let baseOpacity = 0.9;
 let baseFontSize = 24;
 
@@ -69,7 +70,7 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData
 	opacity = opacity || baseOpacity;
 	//color.multiplyScalar( opacity );
 
-	let textureData = getTextureData( labels, fontSize, fontData, opacity, colorIndex );
+	let textureData = getTextureData( labels, fontFactor * fontSize, fontData, opacity, colorIndex );
 	let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
@@ -80,10 +81,10 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData
 	//console.log( 'textureData height ' + height + ', width ' + width );
 
 	//}
-	mesh.radius = Math.sqrt( width * width + height * height ) / 2;
+	mesh.radius = Math.sqrt( width * width + height * height ) / ( 2 * fontFactor );
 	mesh.width = width;
 	mesh.height = height;
-	mesh.scale.set( texture.image.width, texture.image.height, 1 );
+	mesh.scale.set( texture.image.width / fontFactor, texture.image.height / fontFactor, 1 );
 	mesh.scaleFactor = 1;
 
 	return mesh;

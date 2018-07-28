@@ -142,9 +142,9 @@ class ShadowStar {
 		let val = f( [ 0 ] );
 		let start = 0;
 		let cand = 0;
-		for ( let idx = 1; idx < 16; idx ++ ) {
+		for ( let idx = 1; idx < 8; idx ++ ) {
 
-			cand += Math.PI / 2;
+			cand += Math.PI / 4;
 			let val2 = f( [ cand ] );
 			if ( val2 < val ) {
 
@@ -154,7 +154,7 @@ class ShadowStar {
 
 		}
 
-		let result = numeric.uncmin( f, [ start ] );
+		let result = numeric.uncmin( f, [ start ], 1000000 );
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
