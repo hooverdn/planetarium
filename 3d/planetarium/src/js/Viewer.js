@@ -43,8 +43,11 @@ let viewer;
  */
 class Viewer {
 
-	constructor( fov, aspect, near, far ) {
+	constructor( fov, innerWidth, innerHeight, near, far, isMobile ) {
 
+		this.innerWidth = innerWidth;
+		this.innerHeight = innerHeight;
+		let aspect = innerWidth / innerHeight;
 		this.camera = new PerspectiveCamera( fov, aspect, near, far );
 		// CameraControl needs this helper
 		var cameraHelper = new THREE.Object3D();
@@ -62,13 +65,15 @@ class Viewer {
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
 
+		this.isMobile = isMobile;
+
 	}
 
-	static createViewer( fov, aspect, near, far ) {
+	static createViewer( fov, innerWidth, innerHeight, near, far, isMobile ) {
 
 		if ( ! viewer ) {
 
-			viewer = new Viewer( fov, aspect, near, far );
+			viewer = new Viewer( fov, innerWidth, innerHeight, near, far, isMobile );
 
 		}
 		//camera = viewer.camera;
@@ -337,6 +342,17 @@ class Viewer {
 
 	onWindowResize() {
 
+		if ( this.isMobile ) {
+
+			// In the mobile case, assume this is a change from portrait
+			// to landscape or vice-versa.
+			// Change fov to reflect the change in vertical dimension.
+			this.camera.fov *= window.innerHeight / this.innerHeight;
+
+		}
+
+		this.innerWidth = window.innerWidth;
+		this.innerHeight = window.innerHeight;
 		this.camera.aspect = window.innerWidth / window.innerHeight;
 		this.camera.updateProjectionMatrix();
 

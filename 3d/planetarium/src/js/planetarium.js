@@ -82,9 +82,11 @@ function init( window, isMobile, isApple ) {
 	let fov = isMobile ? 45 : 60;
 	let viewer = Viewer.createViewer(
 		fov,
-		window.innerWidth / window.innerHeight,
+		window.innerWidth,
+		window.innerHeight,
 		0.000000001 * unit,
-		1.3 * distance
+		1.3 * distance,
+		isMobile
 	);
 
 	// Create a render and set the size.
@@ -788,6 +790,7 @@ export {
 	doOrient,
 	absoluteOrientationHandler,
 	deviceOrientationHandler,
+	orientationChangeHandler,
 } from './Orientation.js';
 export {
 	dismissContextMenu

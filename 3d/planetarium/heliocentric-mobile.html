@@ -600,6 +600,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					{ once: true, passive: false }
 				);
 				window.addEventListener(
+					'orientationchange',
+					DOGULEAN.orientationChangeHandler,
+					{ passive: false }
+				);
+				window.addEventListener(
 					'deviceorientation',
 					DOGULEAN.deviceOrientationHandler,
 					{ passive: false }

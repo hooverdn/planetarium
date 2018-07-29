@@ -60,6 +60,13 @@ function setDirectionFromCompass() {
 
 }
 
+let orientationAngle = 0;
+function orientationChangeHandler() {
+
+	orientationAngle = window.orientation;
+
+}
+
 /**
  *  Get compass direction in case DeviceOrientationEvents are relative.
  */
@@ -120,16 +127,37 @@ function deviceOrientationHandler( e ) {
 	if ( trueAlpha > 180 ) trueAlpha -= 360;
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
 
+	let alt;
+	switch ( orientationAngle ) {
+
+	case 0:
+		alt = e.beta;
+		break;
+
+	case 90:
+		alt = - e.gamma;
+		break;
+
+	case 270:
+	case - 90:
+		alt = e.gamma;
+		break;
+
+	default:
+		console.log( 'unexpected orientationAngle ' + orientationAngle );
+
+	}
+
 	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
-	     Math.abs( e.beta - lastBeta ) > 1 ) {
+	     Math.abs( alt - lastBeta ) > 1 ) {
 
 		lastTrueAlpha = e.alpha;
-		lastBeta = e.beta;
 
-		let alt = e.beta;
+		lastBeta = alt;
+
 		if ( alt < 0 ) alt = 0;
 		if ( alt > 89 ) alt = 89;
-		ssettings.set( 'view', 'rotation', trueAlpha );
+		ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
 		ssettings.set( 'view', 'elevation', alt );
 
 	}
@@ -143,4 +171,5 @@ export {
 	doOrient,
 	absoluteOrientationHandler,
 	deviceOrientationHandler,
+	orientationChangeHandler,
 };
