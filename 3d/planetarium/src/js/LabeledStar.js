@@ -449,6 +449,47 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	static getPlanetsNearRay( ray, tol, planetsNearRay ) {
+
+		planetsNearRay = planetsNearRay || [];
+
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+			shadow.updatePositionEtc();
+
+			if ( shadow.radius > 0.1 && ray.distanceSqToPoint( shadow.getPosition() ) < tol ) {
+
+				planetsNearRay.push( shadow.planet );
+
+			}
+
+		}
+
+		return planetsNearRay;
+
+	}
+
+	static getStarsNearRay( ray, tol, starsNearRay ) {
+
+		starsNearRay = starsNearRay || [];
+
+		//for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+		for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+			let star = allStars[ idx ];
+			if ( star.intensity > .001 && ray.distanceSqToPoint( star.getPosition() ) < tol ) {
+
+				starsNearRay.push( star );
+
+			}
+
+		}
+
+		return starsNearRay;
+
+	}
 
 	// static findOnscreenStars( frustum, candidates, onscreenStars ) {
 

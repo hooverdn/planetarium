@@ -48,8 +48,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //}
     </script>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>
-    <!--<script type="text/javascript" src="js/three.js/three.min.js"></script>-->
+	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>-->
+    <script type="text/javascript" src="js/three.js/three.min.js"></script>
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
 	<script src="js/numericjs/numeric.js"></script>
     <script type="text/javascript" src="js/screenfull.min.js"></script>
@@ -73,6 +73,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         overflow: scroll;
         width: 100%;
         height: auto;
+      }
+	  div#msg {
+        position: absolute;
+        z-index: 995;
+        opacity: 0;
+        transition:opacity 0.5s ease-out;
+        color: silver;
+        background: midnightblue;
+        border: 1px solid purple;
+        padding: 2px 4px 2px 4px;
+        pointer-events:none;
       }
 
 	  #controlButtons {
@@ -466,6 +477,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </div>
 
     <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
+	  <div id="msg"></div>
 	  <div id="controlButtons">
 		<span><input type="button" id="settings" class="controlButton" value="Setup"></span>
 		<span><input type="button" id="orient" class="controlButton" value="Orient"></span>

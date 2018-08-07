@@ -32,7 +32,6 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
-	planetMeshes,
 	sunBaseBrightness,
 } from './DecoratedPlanet.js';
 
@@ -46,6 +45,7 @@ import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
+let justFocused = false;
 let disablePPointerEvents = false;
 let disableMouseEvents = false;
 
@@ -382,6 +382,12 @@ function init( window, isMobile, isApple ) {
 	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
+		if ( justFocused ) {
+
+			justFocused = false;
+			return;
+
+		}
 		if ( disablePPointerEvents || event.button !== 0 ) return;
 
 		if ( event.button == 0 && event.buttons == 1 ) {
@@ -393,6 +399,184 @@ function init( window, isMobile, isApple ) {
 			downY = event.clientY;
 
 		}
+
+	}
+
+	function onDocumentMouseMove( event ) {
+
+		if ( disablePPointerEvents || event.buttons !== 0 ) return;
+
+		showInfo( event.clientX, event.clientY );
+
+	}
+
+	let tolerance = Math.PI * distance / ( isMobile ? 150 : 720 );
+	function showInfo( clientX, clientY ) {
+
+		let msg = document.getElementById( 'msg' );
+		if ( msg === null ) return; // nothing to do
+
+		msg.innerHTML = '';
+
+		let rect = renderer.domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+
+		raycaster.setFromCamera( mouse, viewer.camera );
+
+		let planetsNearRay =
+			LabeledStar.getPlanetsNearRay(
+				raycaster.ray,
+				Math.pow( tolerance, 2 )
+			);
+
+		let unixtime;
+		if ( planetsNearRay.length > 0 ) {
+
+			unixtime = time.getTime();
+			getPositionInSolarSystem( viewer.camera, pos );
+
+		}
+
+		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+
+			if ( msg.innerHTML != '' ) {
+
+				msg.innerHTML += '<br>';
+
+			}
+			msg.innerHTML += planetsNearRay[ idx ].getDataString( unixtime, pos );
+
+		}
+
+		let starsNearRay =
+			LabeledStar.getStarsNearRay(
+				raycaster.ray,
+				Math.pow( tolerance, 2 )
+			);
+
+		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
+
+			if ( msg.innerHTML != '' ) {
+
+				msg.innerHTML += '<br>';
+
+			}
+			msg.innerHTML += starsNearRay[ idx ].getDataString();
+			// for debugging:  + ' ' +  intersections[idx].distance;
+			//displayed[ intersections[ idx ] ] = true;
+
+			// for debugging:
+			// } else {
+			//     if (msg.innerHTML != '') {
+			//         msg.innerHTML += '<br>';
+			//     }
+			//     //msg.innerHTML += "other object " + intersections[idx].distance;
+
+		}
+
+		if ( msg.innerHTML !== '' ) {
+
+			if ( msg.offsetWidth != 0 && msg.offsetHeight != 0 ) {
+
+				let msgWidth = msg.offsetWidth + 4;
+				let msgHeight = msg.offsetHeight + 4;
+
+				if ( isMobile ) {
+
+					if ( clientX + msgWidth / 2 > window.innerWidth ) {
+
+						let left = Math.max( 0, window.innerWidth - msgWidth );
+						msg.style.left = left + 'px';
+
+					} else if ( clientX - msgWidth / 2 < 0 ) {
+
+						msg.style.left = 0 + 'px';
+
+					} else {
+
+						msg.style.left = ( clientX - msgWidth / 2 ) + 'px';
+
+					}
+					if ( clientY < msgHeight + 16 ) {
+
+						msg.style.top = ( clientY + 16 ) + 'px';
+
+					} else {
+
+						msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
+
+					}
+
+					msg.style.opacity = 0.8;
+					msg.style.display = '';
+
+					if ( isMobile ) {
+
+						timeoutId = setTimeout( function () {
+
+							msg.style.opacity = 0;
+							//msg.style.display = 'none';
+							//msg.innerHTML = '';
+
+						}, 3000 );
+
+					}
+
+				} else {
+
+					if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
+
+						msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
+
+					} else {
+
+						msg.style.left = ( clientX + 8 ) + 'px';
+
+					}
+					if ( clientY < msgHeight + 16 ) {
+
+						msg.style.top = ( clientY + 16 ) + 'px';
+
+					} else {
+
+						msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
+
+					}
+
+					msg.style.opacity = 0.8;
+					msg.style.display = '';
+
+				}
+
+			} else {
+
+				msg.style.opacity = 0.0;
+				msg.style.display = '';
+
+			}
+
+		} else {
+
+		 	msg.style.opacity = 0;
+
+		}
+
+	}
+
+	function onDocumentMouseOut() {
+
+		let msg = document.getElementById( 'msg' );
+		if ( msg === null ) return;
+		msg.style.opacity = 0.0;
+		//msg.style.display = 'none';
+
+	}
+
+	function onDocumentMouseUp( event ) {
+
+		if ( disablePPointerEvents || event.button !== 0 ) return;
+		mouseUp( event, event.clientX, event.clientY );
 
 	}
 
@@ -422,127 +606,6 @@ function init( window, isMobile, isApple ) {
 
 	}
 
-	function onDocumentMouseMove( event ) {
-
-		if ( disablePPointerEvents || event.buttons !== 0 ) return;
-
-		let rect = renderer.domElement.getBoundingClientRect();
-		mouse.x = ( ( event.clientX - rect.left ) / rect.width ) * 2 - 1;
-		mouse.y = - ( ( event.clientY - rect.top ) / rect.height ) * 2 + 1;
-
-		raycaster.setFromCamera( mouse, viewer.camera );
-
-		let msg = document.getElementById( 'msg' );
-		if ( msg === null ) return; // nothing to do
-
-		msg.innerHTML = '';
-
-		let displayed = {};
-
-		let intersections = raycaster.intersectObjects( planetMeshes );
-		let unixtime = time.getTime();
-		if ( intersections.length > 0 ) {
-
-			getPositionInSolarSystem( viewer.camera, pos );
-
-		}
-		for ( let idx = 0; idx < intersections.length; idx ++ ) {
-
-			if ( ! displayed[ intersections[ idx ] ] ) {
-
-				let planet = intersections[ idx ].object.planet;
-				let text = planet.getDataString( unixtime, pos );
-
-				if ( msg.innerHTML != '' ) {
-
-					msg.innerHTML += '<br>';
-
-				}
-				msg.innerHTML += text;
-				// for debugging: + ' ' +  intersections[idx].distance;
-
-				displayed[ intersections[ idx ] ] = true;
-
-			}
-
-		}
-
-		intersections = raycaster.intersectObjects( group.children );
-
-		for ( let idx = 0; idx < intersections.length; idx ++ ) {
-
-			if ( ! displayed[ intersections[ idx ] ] &&
-                intersections[ idx ].object.star ) {
-
-				if ( msg.innerHTML != '' ) {
-
-					msg.innerHTML += '<br>';
-
-				}
-				msg.innerHTML += intersections[ idx ].object.star.getDataString();
-				// for debugging:  + ' ' +  intersections[idx].distance;
-				displayed[ intersections[ idx ] ] = true;
-
-				// for debugging:
-				// } else {
-				//     if (msg.innerHTML != '') {
-				//         msg.innerHTML += '<br>';
-				//     }
-				//     //msg.innerHTML += "other object " + intersections[idx].distance;
-
-			}
-
-		}
-
-		if ( msg.innerHTML != '' ) {
-
-			let msgWidth = msg.offsetWidth + 4;
-			let msgHeight = msg.offsetHeight + 4;
-
-			if ( window.innerWidth - ( event.clientX + 0 ) < msgWidth ) {
-
-				msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
-
-			} else {
-
-				msg.style.left = ( event.clientX + 8 ) + 'px';
-
-			}
-			if ( event.clientY < msgHeight + 16 ) {
-
-				msg.style.top = ( event.clientY + 16 ) + 'px';
-
-			} else {
-
-				msg.style.top = ( event.clientY - 16 - msgHeight ) + 'px';
-
-			}
-			msg.style.opacity = 0.8;
-			msg.style.display = '';
-
-		} else {
-
-			msg.style.display = 'none';
-
-		}
-
-	}
-
-	function onDocumentMouseOut() {
-
-		let msg = document.getElementById( 'msg' );
-		if ( msg === null ) return;
-		msg.style.display = 'none';
-
-	}
-
-	function onDocumentMouseUp( event ) {
-
-		if ( disablePPointerEvents || event.button !== 0 ) return;
-		mouseUp( event, event.clientX, event.clientY );
-
-	}
-
 	function onDocumentTouchMove( ev ) {
 
 		if ( disablePPointerEvents ) return;
@@ -558,6 +621,8 @@ function init( window, isMobile, isApple ) {
 
 	}
 
+	let lastTouch = 0;
+	let timeoutId = undefined;
 	function onDocumentTouchEnd( event ) {
 
 		if ( disablePPointerEvents ) return;
@@ -567,10 +632,31 @@ function init( window, isMobile, isApple ) {
 		switch ( touches.length ) {
 
 		case 1:
-
 			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
 				return;
-			mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
+
+			if ( Date.now() - lastTouch < 250 ) {
+
+				lastTouch = 0;
+				mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
+
+			} else {
+
+				if ( timeoutId !== undefined ) {
+
+					window.clearTimeout( timeoutId );
+					timeoutId = undefined;
+
+				}
+				lastTouch = Date.now();
+				timeoutId = window.setTimeout( function () {
+
+					timeoutId = undefined;
+					showInfo( touches[ 0 ].pageX, touches[ 0 ].pageY );
+
+				}, 400 );
+
+			}
 			break;
 
 		default:
@@ -764,6 +850,31 @@ function init( window, isMobile, isApple ) {
 	ssettings.addListener( 'time', 'rate', timeUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
+
+	window.onblur = function () {
+
+		disablePPointerEvents = true;
+
+	};
+	window.onfocus = function () {
+
+		disablePPointerEvents = false;
+		// If this was triggered by a mouse click on our scene, prevent
+		// that click from triggering a labeling change.
+		justFocused = true;
+
+		// So that we don't stay in "justFocused" state if be get
+		// focus by, say, a click on the frame.
+		setTimeout(
+			function () {
+
+				justFocused = false;
+
+			},
+			50
+		);
+
+	};
 
 }
 
