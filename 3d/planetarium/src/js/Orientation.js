@@ -67,18 +67,35 @@ function orientationChangeHandler() {
 
 }
 
+
 /**
  *  Get compass direction in case DeviceOrientationEvents are relative.
  */
 function absoluteOrientationHandler( e ) {
 
-	if ( needAlphaAdjustment ) console.log( 'noDOC ' + noDOC );
-	if ( noDOC || ! needAlphaAdjustment ) return;
+	if ( noDOC /*|| ! needAlphaAdjustment */ ) return;
 
 	e.stopPropagation();
 	e.preventDefault();
 
-	compassHeading = 360 - e.alpha;
+	let newCompassHeading = 360 - e.alpha;
+	if ( newCompassHeading - compassHeading > 180 ) {
+
+		newCompassHeading -= 360;
+
+	} else if ( compassHeading - newCompassHeading > 180 ) {
+
+		newCompassHeading += 360;
+
+	}
+
+	trueAlpha -= 0.1 * ( newCompassHeading - compassHeading );
+	compassHeading = compassHeading * 0.9 + newCompassHeading * 0.1;
+	compassHeading = compassHeading % 360;
+	if ( compassHeading > 180 ) compassHeading -= 360;
+	if ( compassHeading < - 180 ) compassHeading += 360;
+
+	//console.log( 'set compass heading to ' + compassHeading );
 
 }
 
@@ -89,6 +106,7 @@ function absoluteOrientationHandler( e ) {
  *  north.
  */
 let doOrient = false;
+let trueAlpha = 0;
 
 function deviceOrientationHandler( e ) {
 
@@ -106,7 +124,7 @@ function deviceOrientationHandler( e ) {
 		alphaAdjustment = e.alpha - e.webkitCompassHeading;
 		needAlphaAdjustment = false;
 
-	} else if ( needAlphaAdjustment ) {
+	} else /* if ( needAlphaAdjustment ) */ {
 
 		if ( e.absolute ) {
 
@@ -121,8 +139,14 @@ function deviceOrientationHandler( e ) {
 
 	}
 
-	let trueAlpha = rawAlpha + alphaAdjustment;
+	trueAlpha = rawAlpha + alphaAdjustment;
+	if ( e.absolute ) {
 
+		if ( lastTrueAlpha - trueAlpha > 180 ) lastTrueAlpha -= 360;
+		else if ( trueAlpha - lastTrueAlpha > 180 ) lastTrueAlpha += 360;
+		trueAlpha = lastTrueAlpha * 0.9 + trueAlpha * 0.1;
+
+	}
 	trueAlpha = trueAlpha % 360;
 	if ( trueAlpha > 180 ) trueAlpha -= 360;
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
@@ -151,7 +175,7 @@ function deviceOrientationHandler( e ) {
 	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
 	     Math.abs( alt - lastBeta ) > 1 ) {
 
-		lastTrueAlpha = e.alpha;
+		lastTrueAlpha = trueAlpha; //e.alpha;
 
 		lastBeta = alt;
 
