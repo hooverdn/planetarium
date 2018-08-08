@@ -48,8 +48,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //}
     </script>
 
-	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>-->
-    <script type="text/javascript" src="js/three.js/three.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>
+    <!--<script type="text/javascript" src="js/three.js/three.min.js"></script>-->
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
 	<script src="js/numericjs/numeric.js"></script>
     <script type="text/javascript" src="js/screenfull.min.js"></script>
@@ -572,11 +572,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					{ once: true }
 
 				);
-				window.addEventListener(
-					'deviceorientationabsolute',
-					DOGULEAN.absoluteOrientationHandler,
-					{ passive: false }
-				);
 
 			}
 			if ( 'ondeviceorientation' in window ||
@@ -611,19 +606,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					'deviceorientation', handler,
 					{ once: true, passive: false }
 				);
-				window.addEventListener(
-					'orientationchange',
-					DOGULEAN.orientationChangeHandler,
-					{ passive: false }
-				);
-				window.addEventListener(
-					'deviceorientation',
-					DOGULEAN.deviceOrientationHandler,
-					{ passive: false }
-				);
 
 			}
-      
+
+			window.addEventListener(
+				'orientationchange',
+				DOGULEAN.orientationChangeHandler,
+				{ passive: false }
+			);
+
 			var useCompassElem = document.getElementById( 'useCompass' );
 
 			var pointNorthElem1 = document.getElementById( 'pointNorth1' );
@@ -635,7 +626,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			useCompassElem.addEventListener( click, function ( ev ) {
 
 				ev.stopPropagation();
-				DOGULEAN.setDirectionFromCompass();
+
+				window.removeEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
+
+				if ( isApple ) {
+
+					window.addEventListener(
+						'deviceorientation',
+						DOGULEAN.deviceOrientationHandler,
+						{ passive: false }
+					);
+
+				} else {
+
+					window.addEventListener(
+						'deviceorientationabsolute',
+						DOGULEAN.deviceOrientationHandler,
+						{ passive: false }
+					);
+
+				}
 				DOGULEAN.doOrient = true;
 
 			} );
@@ -643,8 +657,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			pointNorthElem1.addEventListener( click, function ( ev ) {
 
 				ev.stopPropagation();
-				DOGULEAN.setTrueNorth();
 				DOGULEAN.doOrient = true;
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
+				// we need to wait for a device orientation to set
+				// true north
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.setTrueNorth,
+					{ once: true, passive: false }
+				);
 
 			} );
 			pointNorthElem2.addEventListener( click, function ( ev ) {
@@ -652,6 +677,21 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				ev.stopPropagation();
 				DOGULEAN.setTrueNorth();
 				DOGULEAN.doOrient = true;
+				window.removeEventListener(
+					'deviceorientationabsolute',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.setTrueNorth,
+					{ once: true, passive: false }
+				);
 
 			} );
 

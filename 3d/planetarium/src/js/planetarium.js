@@ -896,10 +896,8 @@ export {
 };
 export {
 	setTrueNorth,
-	setDirectionFromCompass,
 	setNoDOC,
 	doOrient,
-	absoluteOrientationHandler,
 	deviceOrientationHandler,
 	orientationChangeHandler,
 } from './Orientation.js';

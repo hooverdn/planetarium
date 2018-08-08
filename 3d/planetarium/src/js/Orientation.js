@@ -44,19 +44,19 @@ function setNoDOC( val ) {
 
 }
 
-let lastTrueAlpha = - 1000;
-let lastBeta = - 1000;
+let trueAlpha = 0;
+
+/**
+ *  Indicates that we should orient the view once even if we are not
+ *  using DOC; because if the user pressed either the "Device
+ *  Compass", the "Point North", or the "Orient" button.
+ */
+let doOrient = false;
 
 function setTrueNorth() {
 
-	alphaAdjustment = lastTrueAlpha;
+	alphaAdjustment = trueAlpha;
 	needAlphaAdjustment = false;
-
-}
-
-function setDirectionFromCompass() {
-
-	needAlphaAdjustment = true;
 
 }
 
@@ -67,46 +67,6 @@ function orientationChangeHandler() {
 
 }
 
-
-/**
- *  Get compass direction in case DeviceOrientationEvents are relative.
- */
-function absoluteOrientationHandler( e ) {
-
-	if ( noDOC /*|| ! needAlphaAdjustment */ ) return;
-
-	e.stopPropagation();
-	e.preventDefault();
-
-	let newCompassHeading = 360 - e.alpha;
-	if ( newCompassHeading - compassHeading > 180 ) {
-
-		newCompassHeading -= 360;
-
-	} else if ( compassHeading - newCompassHeading > 180 ) {
-
-		newCompassHeading += 360;
-
-	}
-
-	trueAlpha -= 0.1 * ( newCompassHeading - compassHeading );
-	compassHeading = compassHeading * 0.9 + newCompassHeading * 0.1;
-	compassHeading = compassHeading % 360;
-	if ( compassHeading > 180 ) compassHeading -= 360;
-	if ( compassHeading < - 180 ) compassHeading += 360;
-
-	//console.log( 'set compass heading to ' + compassHeading );
-
-}
-
-/**
- *  Indicates that we should orient the view once even if we are not
- *  using DOC; for example if the user pressed the orient button or
- *  "one of the buttons to orient using compass or to manually set
- *  north.
- */
-let doOrient = false;
-let trueAlpha = 0;
 
 function deviceOrientationHandler( e ) {
 
@@ -124,29 +84,18 @@ function deviceOrientationHandler( e ) {
 		alphaAdjustment = e.alpha - e.webkitCompassHeading;
 		needAlphaAdjustment = false;
 
-	} else /* if ( needAlphaAdjustment ) */ {
+	} else if ( e.absolute ) {
 
-		if ( e.absolute ) {
+		alphaAdjustment = 0;
 
-			alphaAdjustment = 0;
+	} else if ( needAlphaAdjustment ) {
 
-		} else {
-
-			alphaAdjustment = compassHeading - rawAlpha;
-
-		}
+		alphaAdjustment = compassHeading - rawAlpha;
 		needAlphaAdjustment = false;
 
 	}
 
 	trueAlpha = rawAlpha + alphaAdjustment;
-	if ( e.absolute ) {
-
-		if ( lastTrueAlpha - trueAlpha > 180 ) lastTrueAlpha -= 360;
-		else if ( trueAlpha - lastTrueAlpha > 180 ) lastTrueAlpha += 360;
-		trueAlpha = lastTrueAlpha * 0.9 + trueAlpha * 0.1;
-
-	}
 	trueAlpha = trueAlpha % 360;
 	if ( trueAlpha > 180 ) trueAlpha -= 360;
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
@@ -172,28 +121,17 @@ function deviceOrientationHandler( e ) {
 
 	}
 
-	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 1 ||
-	     Math.abs( alt - lastBeta ) > 1 ) {
-
-		lastTrueAlpha = trueAlpha; //e.alpha;
-
-		lastBeta = alt;
-
-		if ( alt < 0 ) alt = 0;
-		if ( alt > 89 ) alt = 89;
-		ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
-		ssettings.set( 'view', 'elevation', alt );
-
-	}
+	if ( alt < 0 ) alt = 0;
+	if ( alt > 89 ) alt = 89;
+	ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
+	ssettings.set( 'view', 'elevation', alt );
 
 }
 
 export {
 	setTrueNorth,
-	setDirectionFromCompass,
 	setNoDOC,
 	doOrient,
-	absoluteOrientationHandler,
 	deviceOrientationHandler,
 	orientationChangeHandler,
 };
