@@ -42,7 +42,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         var isIOS = isApple && isMobile;
         var click = 'touchend';
         
-
         //if ( isIOS ) {
         //    document.write( '<script src="http://10.0.0.5:8888/target/target-script-min.js/#ipodt"><\/script>' );
         //}
@@ -177,41 +176,33 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 	  <span class="accordion active">Navigation</span>
       <div class="control" style="display:block;">
-        <div id="view_div" style="display:none">
+        <div id="navi_div" style="display:none">
           <table>
             <tr><td>
-                <input name="view" id="useDoc" onclick="useDoc"
+                <input name="navi" id="useDoc"
                        type="radio" checked>
               </td><td>
                 Just point your device.
             </td></tr>
             <tr><td>
-                <input name="view" id="useDrag" onclick="useDrag" type="radio">
+                <input name="navi" id="useDrag" type="radio">
               </td><td>
                 Drag one finger on planetarium screen.
             </td></tr>
           </table>
         </div>
-        <div id="no_view">
+        <div id="no_navi">
           Navigate by dragging one finger on the screen.
         </div>
       </div>
 
-      <span class="accordion active" id="set_compass_heading" style="display:none">
+      <span class="accordion active" id="set_compass_heading" style="display:block;">
 		Set Compass Heading
 	  </span>
-      <div id="compass" class="nonoption" style="display:none;">
-        <div id="useCompass_div" style="display:none">
-          <input id="useCompass" type="button"
-                 value="Device Compass">
-          <input id="pointNorth1" type="button"
-                 value="Point North">
-        </div>
-        <div id="pointNorth_div">
-          <input id="pointNorth2" type="button"
-                 value="Point North and Press">
-        </div>
-	  </div>
+      <div id="compass" class="nonoption" style="display:block;">
+		<input id="pointNorth" type="button"
+               value="Point North and Press">
+      </div>
 
       <span class="accordion">Time</span>
       <div id="time" class="control">
@@ -556,17 +547,93 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				false
 			);
           
-			var useDOC = false;
 			var hasDOC = false;
+
+			function doeHandler ( ev ) {
+
+				if ( ev.alpha === null ) {
+
+					// Devices that don't support device
+					// orientation may send the events, but with
+					// null coordinates.
+					return;
+
+				}
+
+				hasDOC = true;
+
+				if ( ( isIOS && ev.webkitCompassHeading ) ||
+					  ev.absolute ) {
+
+					document.getElementById( "set_compass_heading" ).style.display = "none";
+					document.getElementById( 'compass' ).style.display = "none";
+
+				} else {
+
+					document.getElementById( "set_compass_heading" ).style.display = "block";
+					document.getElementById( 'compass' ).style.display = 'block';
+
+				}
+
+				window.addEventListener(
+					'deviceorientation',
+					DOGULEAN.deviceOrientationHandler,
+					{ passive: false }
+				);
+
+
+				document.getElementById( "navi_div" ).style.display = "block";
+				// on iOS page may reload with useDrag checked
+				document.getElementById( 'useDoc' ).checked = true;
+				document.getElementById( "no_navi" ).style.display = "none";
+
+			}
+
 			if ( 'ondeviceorientationabsolute' in window ) {
 
 				window.addEventListener(
 					'deviceorientationabsolute',
-					function (e) {
+					function (ev) {
 
-						console.log( 'deviceorientationabsolute' );
-						document.getElementById( "useCompass_div" ).style.display = "block";
-						document.getElementById( "pointNorth_div" ).style.display = "none";
+						if ( ev.alpha === null ) {
+
+							// Devices that don't support device
+							// orientation may send the events, but with
+							// null coordinates.
+							return;
+
+						}
+
+						hasDOC = true;
+						DOGULEAN.doOrient = true;
+						
+						document.getElementById( "set_compass_heading" ).style.display = "none";
+						document.getElementById( 'compass' ).style.display = 'none';
+						document.getElementById( "navi_div" ).style.display = "block";
+						// on iOS page may reload with useDrag checked
+						document.getElementById( 'useDoc' ).checked = true;
+						document.getElementById( "no_navi" ).style.display = "none";
+
+						// Make sure we use deviceorientationabsolute
+						// only, whether we have had deviceorientation
+						// event already or not.
+						
+						window.removeEventListener(
+							'deviceorientation', doeHandler,
+							{ once: true, passive: false }
+						);
+
+						window.removeEventListener(
+							'deviceorientation',
+							DOGULEAN.deviceOrientationHandler,
+							{ passive: false }
+						);
+
+						window.addEventListener(
+							'deviceorientationabsolute',
+							DOGULEAN.deviceOrientationHandler,
+							{ passive: false }
+						);
 
 					},
 					{ once: true }
@@ -577,33 +644,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			if ( 'ondeviceorientation' in window ||
 				 ( isIOS && window.DeviceOrientationEvent ) ) {
 
-				function handler ( ev ) {
-
-					if ( ev.alpha === null ) {
-
-						// Devices that don't support device
-						// orientation may send the events, but with
-						// null coordinates.
-						return;
-
-					}
-
-					hasDOC = true;
-
-					if ( ( isIOS && ev.webkitCompassHeading ) || ev.absolute ) {
-
-						document.getElementById( "useCompass_div" ).style.display = "block";
-						document.getElementById( "pointNorth_div" ).style.display = "none";
-
-					}
-					document.getElementById( "view_div" ).style.display = "block";
-					document.getElementById( "no_view" ).style.display = "none";
-					document.getElementById( 'set_compass_heading' ).style.display = 'block';
-					document.getElementById( 'compass' ).style.display = 'block';
-
-				}
 				window.addEventListener(
-					'deviceorientation', handler,
+					'deviceorientation', doeHandler,
 					{ once: true, passive: false }
 				);
 
@@ -615,83 +657,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				{ passive: false }
 			);
 
-			var useCompassElem = document.getElementById( 'useCompass' );
+			var pointNorthElem = document.getElementById( 'pointNorth' );
 
-			var pointNorthElem1 = document.getElementById( 'pointNorth1' );
-			var pointNorthElem2 = document.getElementById( 'pointNorth2' );
-
-			orientElem.style.display =
-				!useDOC && hasDOC ? 'inline' : 'none';
-
-			useCompassElem.addEventListener( click, function ( ev ) {
-
-				ev.stopPropagation();
-
-				window.removeEventListener(
-					'deviceorientation',
-					DOGULEAN.deviceOrientationHandler,
-					{ passive: false }
-				);
-
-				if ( isApple ) {
-
-					window.addEventListener(
-						'deviceorientation',
-						DOGULEAN.deviceOrientationHandler,
-						{ passive: false }
-					);
-
-				} else {
-
-					window.addEventListener(
-						'deviceorientationabsolute',
-						DOGULEAN.deviceOrientationHandler,
-						{ passive: false }
-					);
-
-				}
-				DOGULEAN.doOrient = true;
-
-			} );
-
-			pointNorthElem1.addEventListener( click, function ( ev ) {
-
-				ev.stopPropagation();
-				DOGULEAN.doOrient = true;
-				window.addEventListener(
-					'deviceorientation',
-					DOGULEAN.deviceOrientationHandler,
-					{ passive: false }
-				);
-				// we need to wait for a device orientation to set
-				// true north
-				window.addEventListener(
-					'deviceorientation',
-					DOGULEAN.setTrueNorth,
-					{ once: true, passive: false }
-				);
-
-			} );
-			pointNorthElem2.addEventListener( click, function ( ev ) {
+			pointNorthElem.addEventListener( click, function ( ev ) {
 
 				ev.stopPropagation();
 				DOGULEAN.setTrueNorth();
 				DOGULEAN.doOrient = true;
-				window.removeEventListener(
-					'deviceorientationabsolute',
-					DOGULEAN.deviceOrientationHandler,
-					{ passive: false }
-				);
-				window.addEventListener(
-					'deviceorientation',
-					DOGULEAN.deviceOrientationHandler,
-					{ passive: false }
-				);
-				window.addEventListener(
-					'deviceorientation',
-					DOGULEAN.setTrueNorth,
-					{ once: true, passive: false }
-				);
 
 			} );
 
@@ -721,17 +693,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			DOGULEAN.init( window, isMobile );
 			DOGULEAN.disablePPointerEvents = true;
 			DOGULEAN.disableMouseEvents = isMobile;
-			DOGULEAN.useDoc = false;
 
-			function useDoc( ev ) {
+			function useDocCb( ev ) {
 
-				ev.stopPropagation();
+				ev.stopPropagation();				
 				DOGULEAN.setNoDOC( false );
 				orientElem.style.display = 'none';
 
 			}
 
-			function useDrag( ev ) {
+			function useDragCb( ev ) {
 
 				ev.stopPropagation();
 				DOGULEAN.setNoDOC( true );
@@ -739,8 +710,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 			}
 
-			document.getElementById( 'useDoc' ).addEventListener( 'click', useDoc );
-			document.getElementById( 'useDrag' ).addEventListener( 'click', useDrag );
+			document.getElementById( 'useDoc' ).addEventListener( 'click', useDocCb );
+			document.getElementById( 'useDrag' ).addEventListener( 'click', useDragCb );
 			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
 
 		};

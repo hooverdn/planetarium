@@ -26,14 +26,12 @@ import { ssettings } from './SSettings.js';
 
 // make this into a class Compass or Orientation?
 
-let compassHeading = 0;
-
 /**
  *  Flag indicating that we should set alpha adjustment, either
  *  because we just opened the page or because the user pressed the
  *  "Use Compass" button.
  */
-let needAlphaAdjustment = true;
+let needAlphaAdjustment = false;
 let alphaAdjustment = 0;
 let noDOC = false;
 let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
@@ -44,6 +42,7 @@ function setNoDOC( val ) {
 
 }
 
+let rawAlpha = 0;
 let trueAlpha = 0;
 
 /**
@@ -55,8 +54,7 @@ let doOrient = false;
 
 function setTrueNorth() {
 
-	alphaAdjustment = trueAlpha;
-	needAlphaAdjustment = false;
+	needAlphaAdjustment = true;
 
 }
 
@@ -77,9 +75,11 @@ function deviceOrientationHandler( e ) {
 	// we can't really tell if we are going to get device
 	// orientation events until we get them
 
-	let rawAlpha = 360 - e.alpha;
+	rawAlpha = 360 - e.alpha;
 
-	if ( isApple && e.webkitCompassHeading && needAlphaAdjustment ) {
+	if ( isApple &&
+		 ( typeof e.webkitCompassHeading === 'number' ) &&
+		 needAlphaAdjustment ) {
 
 		alphaAdjustment = e.alpha - e.webkitCompassHeading;
 		needAlphaAdjustment = false;
@@ -87,10 +87,11 @@ function deviceOrientationHandler( e ) {
 	} else if ( e.absolute ) {
 
 		alphaAdjustment = 0;
+		needAlphaAdjustment = false;
 
 	} else if ( needAlphaAdjustment ) {
 
-		alphaAdjustment = compassHeading - rawAlpha;
+		alphaAdjustment = - rawAlpha;
 		needAlphaAdjustment = false;
 
 	}
