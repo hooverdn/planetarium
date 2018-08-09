@@ -479,7 +479,8 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
-			if ( star.intensity > .001 && ray.distanceSqToPoint( star.getPosition() ) < tol ) {
+			if ( star.getBrightness() > .01 &&
+				 ray.distanceSqToPoint( star.getPosition() ) < tol ) {
 
 				starsNearRay.push( star );
 

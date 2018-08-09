@@ -148,6 +148,16 @@ class DecoratedStar extends Star {
 
 	}
 
+	getBrightness() {
+
+		let radius = this.mesh.geometry.parameters.radius * this.mesh.scale.x * unit;
+		let color = this.mesh.material.color;
+		let intrisicBrightness = ( color.r + color.g + color.b ) / 3.0;
+
+		return radius * radius * intrisicBrightness / distance;
+
+	}
+
 
 	addToGroup( group ) {
 
