@@ -122,8 +122,16 @@ function deviceOrientationHandler( e ) {
 
 	}
 
-	if ( alt < 0 ) alt = 0;
-	if ( alt > 89 ) alt = 89;
+	// Orientation flips when alt reaches 90.  Undo that.
+	// This has the side effect of making the view flip when
+	// alt goes below 0, but that seems ok.  You just can't look down.
+	if ( alt < 0 ) {
+
+		alt += 180;
+		trueAlpha += 180;
+
+	}
+
 	ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
 	ssettings.set( 'view', 'elevation', alt );
 
