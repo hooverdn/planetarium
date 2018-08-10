@@ -42,8 +42,8 @@ function setNoDOC( val ) {
 
 }
 
-let rawAlpha = 0;
-let trueAlpha = 0;
+let lastTrueAlpha = 0;
+let lastAlt = 0;
 
 /**
  *  Indicates that we should orient the view once even if we are not
@@ -75,7 +75,7 @@ function deviceOrientationHandler( e ) {
 	// we can't really tell if we are going to get device
 	// orientation events until we get them
 
-	rawAlpha = 360 - e.alpha;
+	let rawAlpha = 360 - e.alpha;
 
 	if ( isApple &&
 		 ( typeof e.webkitCompassHeading === 'number' ) &&
@@ -96,7 +96,7 @@ function deviceOrientationHandler( e ) {
 
 	}
 
-	trueAlpha = rawAlpha + alphaAdjustment;
+	let trueAlpha = rawAlpha + alphaAdjustment;
 	trueAlpha = trueAlpha % 360;
 	if ( trueAlpha > 180 ) trueAlpha -= 360;
 	if ( trueAlpha < - 180 ) trueAlpha += 360;
@@ -132,8 +132,15 @@ function deviceOrientationHandler( e ) {
 
 	}
 
-	ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
-	ssettings.set( 'view', 'elevation', alt );
+	if ( Math.abs( trueAlpha - lastTrueAlpha ) > 0.1 &&
+		 Math.abs( alt - lastAlt ) > 0.1 ) {
+
+		lastTrueAlpha = trueAlpha;
+		lastAlt = alt;
+		ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
+		ssettings.set( 'view', 'elevation', alt );
+
+	}
 
 }
 
