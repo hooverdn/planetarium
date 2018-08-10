@@ -119,7 +119,7 @@ class Text {
 	static charAscends( ch ) {
 
 		// List only chars that can occur in a single-char string.
-		return ( //( 'A' <= ch && ch <= 'Z' ) ||
+		return ( ( 'A' <= ch && ch <= 'Z' ) ||
 			( '0' <= ch && ch <= '9' ) ||
 				ch === greekAlpha.beta || ch === greekAlpha.delta ||
 				ch === greekAlpha.zeta || ch === greekAlpha.theta ||
