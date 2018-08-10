@@ -35,8 +35,6 @@ import {
 
 import { unit, distance } from './Star.js';
 
-let radius = distance * 1.2;
-
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
@@ -119,7 +117,7 @@ class Bands {
 
 		// lines of longitude
 		// 0 and 180 degrees
-		let band = this._createBand( radius,
+		let band = this._createBand( Bands.radius,
 									 Math.PI / 2, 0,
 									 specialBandMaterial );
 		band.bands_baseScale = band.scale.clone();
@@ -127,7 +125,7 @@ class Bands {
 
 		for ( var idx = 15; idx < 180; idx += 15 ) {
 
-			band = this._createBand( radius,
+			band = this._createBand( Bands.radius,
 									 Math.PI / 2, idx * Math.PI / 180,
 									 bandMaterial );
 			band.bands_baseScale = band.scale.clone();
@@ -139,9 +137,9 @@ class Bands {
 		for ( var idx = 1; idx < 18; idx ++ ) {
 
 			var phi = idx * Math.PI / 18;
-			band = this._createBand( radius * Math.sin( phi ), 0, 0,
+			band = this._createBand( Bands.radius * Math.sin( phi ), 0, 0,
 									 idx == 9 ? specialBandMaterial : bandMaterial,
-									 new Vector3( 0, radius * Math.cos( phi ), 0 ) );
+									 new Vector3( 0, Bands.radius * Math.cos( phi ), 0 ) );
 			band.scale.y /= Math.sin( phi );
 			band.bands_baseScale = band.scale.clone();
 			this._bandGroup.add( band );
@@ -154,7 +152,7 @@ class Bands {
 		// 	transparent: false,
 		// 	side: BackSide,
 		// } );
-		// this._earthEcliptic = this._createBand( radius, 0, 0, earthEclipticMaterial );
+		// this._earthEcliptic = this._createBand( Bands.radius, 0, 0, earthEclipticMaterial );
 		// this._earthEcliptic.rotation.x = Utils.radians( j2000obliquity );
 
 	}
@@ -185,7 +183,7 @@ class Bands {
 			side: BackSide,
 		} );
 
-		this._eclipticMesh = this._createBand( radius, 0, 0, eclipticMaterial );
+		this._eclipticMesh = this._createBand( Bands.radius, 0, 0, eclipticMaterial );
 		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
 
 	}
@@ -217,5 +215,8 @@ Bands.prototype.setPlanet = function () {
 	};
 
 }();
+
+Bands.radius = distance * 1.9;
+
 
 export default Bands;

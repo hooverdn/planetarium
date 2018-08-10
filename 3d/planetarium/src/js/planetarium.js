@@ -79,10 +79,9 @@ function init( window, isMobile, isApple ) {
 	//let shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
 	// 45 for mobile so the labels come out a bit bigger without zoom
-	let fov = isMobile ? 40 : 60;
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
-		1.3 * distance,
+		1.1 * Bands.radius,
 		isMobile
 	);
 
