@@ -23,17 +23,21 @@
  */
 
 import {
+	Line3,
 	Vector2,
 	Vector3,
 } from 'three';
 
 import * as numeric from 'numericjs';
+import Utils from './Utils.js';
 
 // Routimes for basic spherical geometry computations
 
 let v2tmp1 = new Vector2();
 let v2tmp2 = new Vector2();
 let v3tmp1 = new Vector3();
+
+let l3tmp1 = new Line3();
 
 class Geometry {
 
@@ -464,10 +468,28 @@ class Geometry {
 
 	}
 
-	static sumInvDistanceFn( center, xVtr, yVtr, radius, entities, posFn ) {
+	static sumInvDistanceFn( center, xVtr, yVtr, radius,
+							 entities, posFn, strong, symmetric, logs ) {
 
+		strong = true;
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
+		let nearest;
+		let line;
+		if ( strong ) {
+
+			nearest = new Vector3();
+			line = new Line3();
+
+		}
+
+		if ( logs ) {
+
+			console.log( 'center ' + Utils.vectorToString( center ) +
+						 ', xVtr ' + Utils.vectorToString( xVtr ) +
+						 ', yVtr ' + Utils.vectorToString( yVtr ) );
+
+		}
 
 		return function ( theta ) {
 
@@ -482,22 +504,62 @@ class Geometry {
 			tmp1.add( tmp2 );
 			tmp1.multiplyScalar( radius );
 
-			tmp1.add( center );
+			if ( strong && symmetric ) {
 
+				tmp2.subVectors( center, tmp1 );
+
+			} else {
+
+			 	tmp2.copy( center );
+
+			}
+
+			tmp1.add( center );
+			if ( logs ) {
+
+				console.log( 'tmp1 ' + Utils.vectorToString( tmp1 ) +
+							 ', tmp2 ' + Utils.vectorToString( tmp2 ) );
+
+			}
+
+			if ( strong ) {
+
+				line.start.copy( tmp2 );
+				line.end.copy( tmp1 );
+
+			}
 			let val = 0;
 
 			for ( let idx = 0; idx < entities.length; idx ++ ) {
 
 				let pos = posFn( entities[ idx ] );
-				let increm = 1 / tmp1.distanceToSquared( pos );
+				let increm;
+				if ( strong ) {
+
+					line.closestPointToPoint( pos, true, nearest );
+					increm = 1 / nearest.distanceToSquared( pos );
+					if ( logs ) {
+
+						console.log( 'pos ' + Utils.vectorToString( pos ) +
+									 ', nearest ' + Utils.vectorToString( nearest ) +
+									 ', increm ' + Utils.vectorToString( increm ) );
+
+					}
+
+				} else {
+
+					increm = 1 / tmp1.distanceToSquared( pos );
+
+				}
 
 				// if, by chance, tmp1 coincided with the position,
 				// use Infinity instead of NaN.
 				val += isNaN( increm ) ? Infinity : increm;
+				if ( logs ) console.log( 'val ' + val );
 
 			}
 
-			return val * 1.0e21;
+			return val; // * ( strong ? 1.0e16 : 1.0e16 );
 
 		};
 
@@ -554,7 +616,20 @@ class Geometry {
 
 	}
 
-	static pointToLineDistanceSquared( pt, line ) {
+	static pointToLineDistanceSquared( pt, q1, q2 ) {
+
+		let line;
+		if ( ! q2 ) {
+
+			line = q2;
+
+		} else {
+
+			line = l3tmp1;
+			line.start.copy( q1 );
+			line.end.copy( q2 );
+
+		}
 
 		line.closestPointToPoint( pt, true, v3tmp1 );
 		return pt.distanceToSquared( v3tmp1 );

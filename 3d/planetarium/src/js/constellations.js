@@ -34,7 +34,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 4,
+		'color': 3,
 		'stars': [
 			56,
 			58,
@@ -79,7 +79,7 @@ let constellations =
 		'gen': 'Antliae',
 		'labelPos': [
 			{
-				'latitude': - 32,
+				'latitude': - 31.5,
 				'longitude': 147
 			}
 		],
@@ -90,7 +90,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			691,
 			901,
@@ -131,7 +131,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			417,
 			444,
@@ -158,8 +158,8 @@ let constellations =
 		'gen': 'Aquarii',
 		'labelPos': [
 			{
-				'latitude': - 16,
-				'longitude': - 10
+				'latitude': - 15,
+				'longitude': 351
 			}
 		],
 		'explan': 'Water Bearer',
@@ -173,7 +173,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			156,
 			164,
@@ -284,8 +284,8 @@ let constellations =
 		'gen': 'Arae',
 		'labelPos': [
 			{
-				'latitude': - 61,
-				'longitude': 258
+				'latitude': - 58,
+				'longitude': 266
 			}
 		],
 		'explan': 'Altar',
@@ -298,7 +298,7 @@ let constellations =
 			'Tel',
 			'TrA'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			140,
 			141,
@@ -338,7 +338,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			49,
 			104,
@@ -379,7 +379,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			5,
 			41,
@@ -420,8 +420,8 @@ let constellations =
 		'gen': 'Boötis',
 		'labelPos': [
 			{
-				'latitude': 30,
-				'longitude': 213
+				'latitude': 32,
+				'longitude': 212
 			}
 		],
 		'explan': 'Ploughman',
@@ -435,7 +435,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			2,
 			81,
@@ -494,7 +494,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			834,
 			1163,
@@ -517,8 +517,8 @@ let constellations =
 		'gen': 'Camelopardalis',
 		'labelPos': [
 			{
-				'latitude': 72,
-				'longitude': 88
+				'latitude': 75,
+				'longitude': 85
 			}
 		],
 		'explan': 'Giraffe',
@@ -532,7 +532,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			528,
 			668,
@@ -574,7 +574,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			296,
 			482,
@@ -604,8 +604,8 @@ let constellations =
 		'gen': 'Canum Venaticorum',
 		'labelPos': [
 			{
-				'latitude': 40,
-				'longitude': - 175
+				'latitude': 48,
+				'longitude': 198
 			}
 		],
 		'explan': 'Hunting Dogs',
@@ -614,7 +614,7 @@ let constellations =
 			'Com',
 			'UMa'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			154,
 			658,
@@ -642,8 +642,8 @@ let constellations =
 		'gen': 'Canis Majoris',
 		'labelPos': [
 			{
-				'latitude': - 18,
-				'longitude': 108
+				'latitude': - 19,
+				'longitude': 110
 			}
 		],
 		'explan': 'Orion\'s Larger Hunting Dog',
@@ -695,8 +695,8 @@ let constellations =
 		'gen': 'Canis Minoris',
 		'labelPos': [
 			{
-				'latitude': 4,
-				'longitude': 110
+				'latitude': 7,
+				'longitude': 107
 			}
 		],
 		'explan': 'Orion\'s Smaller Hunting Dog',
@@ -706,7 +706,7 @@ let constellations =
 			'Hya',
 			'Mon'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			7,
 			153,
@@ -728,7 +728,7 @@ let constellations =
 	},
 	'Cap': {
 		'abbr': 'Cap',
-		'nom': 'Capricornus',
+		'nom': 'Capri- cornus',
 		'gen': 'Capricorni',
 		'labelPos': [
 			{
@@ -743,7 +743,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			143,
 			184,
@@ -778,8 +778,8 @@ let constellations =
 		'gen': 'Carinae',
 		'labelPos': [
 			{
-				'latitude': - 60,
-				'longitude': 118
+				'latitude': - 57,
+				'longitude': 115
 			}
 		],
 		'explan': 'Keel',
@@ -792,7 +792,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			1,
 			28,
@@ -850,7 +850,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			63,
 			72,
@@ -885,16 +885,16 @@ let constellations =
 	},
 	'Cen': {
 		'abbr': 'Cen',
-		'nom': 'Centaurus',
+		'nom': 'Cen- taurus',
 		'gen': 'Centauri',
 		'labelPos': [
 			{
 				'latitude': - 55.5,
-				'longitude': - 147
+				'longitude': 215
 			},
 			{
 				'latitude': - 44,
-				'longitude': - 164
+				'longitude': 196
 			}
 		],
 		'neighbors': [
@@ -908,7 +908,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			3,
 			10,
@@ -980,7 +980,7 @@ let constellations =
 			'iota'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 0,
+		'color': 5,
 		'stars': [
 			89,
 			212,
@@ -1039,7 +1039,7 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			51,
 			93,
@@ -1083,12 +1083,12 @@ let constellations =
 	},
 	'Cha': {
 		'abbr': 'Cha',
-		'nom': 'Chamaeleon',
+		'nom': 'Chamae- leon',
 		'gen': 'Chamaeleontis',
 		'labelPos': [
 			{
 				'latitude': - 75,
-				'longitude': 160
+				'longitude': 140
 			}
 		],
 		'neighbors': [
@@ -1099,7 +1099,7 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			540,
 			580,
@@ -1126,7 +1126,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 56,
-				'longitude': - 124
+				'longitude': 234
 			}
 		],
 		'explan': 'Compasses',
@@ -1138,7 +1138,7 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			207,
 			555,
@@ -1162,7 +1162,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 30,
-				'longitude': 90
+				'longitude': 89
 			}
 		],
 		'explan': 'Dove',
@@ -1173,7 +1173,7 @@ let constellations =
 			'Pic',
 			'Pup'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			106,
 			197,
@@ -1201,7 +1201,7 @@ let constellations =
 		'gen': 'Comae Berenices',
 		'labelPos': [
 			{
-				'latitude': 22,
+				'latitude': 23,
 				'longitude': 195
 			}
 		],
@@ -1240,7 +1240,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 38,
-				'longitude': 283
+				'longitude': 281
 			}
 		],
 		'explan': 'Southern Crown',
@@ -1250,7 +1250,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			573,
 			581,
@@ -1274,8 +1274,8 @@ let constellations =
 		'gen': 'Coronae Borealis',
 		'labelPos': [
 			{
-				'latitude': 32,
-				'longitude': - 120
+				'latitude': 31,
+				'longitude': 242
 			}
 		],
 		'explan': 'Northern Crown',
@@ -1321,7 +1321,7 @@ let constellations =
 		'gen': 'Corvi',
 		'labelPos': [
 			{
-				'latitude': - 20.5,
+				'latitude': - 28,
 				'longitude': 187
 			}
 		],
@@ -1407,7 +1407,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			12,
 			18,
@@ -1436,8 +1436,8 @@ let constellations =
 		'gen': 'Cygni',
 		'labelPos': [
 			{
-				'latitude': 31,
-				'longitude': - 53
+				'latitude': 55,
+				'longitude': 315
 			}
 		],
 		'explan': 'Swan',
@@ -1458,7 +1458,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			19,
 			70,
@@ -1531,7 +1531,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			338,
 			391,
@@ -1557,8 +1557,8 @@ let constellations =
 		'gen': 'Doradus',
 		'labelPos': [
 			{
-				'latitude': - 65,
-				'longitude': 95
+				'latitude': - 66,
+				'longitude': 98
 			}
 		],
 		'neighbors': [
@@ -1570,7 +1570,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			231,
 			383,
@@ -1598,12 +1598,12 @@ let constellations =
 		'gen': 'Draconis',
 		'labelPos': [
 			{
-				'latitude': 66,
-				'longitude': - 90
+				'latitude': 63,
+				'longitude': - 75.5
 			},
 			{
-				'latitude': 68,
-				'longitude': - 150
+				'latitude': 69,
+				'longitude': 210
 			}
 		],
 		'explan': 'Dragon',
@@ -1637,7 +1637,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			71,
 			118,
@@ -1699,7 +1699,7 @@ let constellations =
 			'Del',
 			'Peg'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			470,
 			867,
@@ -1722,12 +1722,12 @@ let constellations =
 		'gen': 'Eridani',
 		'labelPos': [
 			{
-				'latitude': - 17,
-				'longitude': 63
+				'latitude': - 19,
+				'longitude': 65
 			},
 			{
-				'latitude': - 45,
-				'longitude': 45
+				'latitude': - 44,
+				'longitude': 44
 			}
 		],
 		'neighbors': [
@@ -1745,7 +1745,7 @@ let constellations =
 			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 3,
+		'color': 5,
 		'stars': [
 			8,
 			126,
@@ -1814,7 +1814,7 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			406,
 			849,
@@ -1853,7 +1853,7 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			16,
 			23,
@@ -1900,7 +1900,7 @@ let constellations =
 		'gen': 'Gruis',
 		'labelPos': [
 			{
-				'latitude': - 48,
+				'latitude': - 49,
 				'longitude': - 14
 			}
 		],
@@ -1913,7 +1913,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			30,
 			55,
@@ -1944,8 +1944,8 @@ let constellations =
 		'gen': 'Herculis',
 		'labelPos': [
 			{
-				'latitude': 42,
-				'longitude': 264
+				'latitude': 43,
+				'longitude': 258
 			}
 		],
 		'neighbors': [
@@ -1959,7 +1959,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			127,
 			128,
@@ -2010,7 +2010,7 @@ let constellations =
 	},
 	'Hor': {
 		'abbr': 'Hor',
-		'nom': 'Horologium',
+		'nom': 'Horo- logium',
 		'gen': 'Horologii',
 		'labelPos': [
 			{
@@ -2027,7 +2027,7 @@ let constellations =
 			'Hyi',
 			'Ret'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			431,
 			1207,
@@ -2053,11 +2053,11 @@ let constellations =
 		'gen': 'Hydrae',
 		'labelPos': [
 			{
-				'latitude': - 3,
-				'longitude': 135
+				'latitude': - 2.5,
+				'longitude': 140
 			},
 			{
-				'latitude': - 25,
+				'latitude': - 25.5,
 				'longitude': 163
 			}
 		],
@@ -2077,7 +2077,7 @@ let constellations =
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 4,
+		'color': 1,
 		'stars': [
 			48,
 			169,
@@ -2127,7 +2127,7 @@ let constellations =
 		'gen': 'Hydri',
 		'labelPos': [
 			{
-				'latitude': - 77,
+				'latitude': - 78,
 				'longitude': 28
 			}
 		],
@@ -2142,7 +2142,7 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			135,
 			147,
@@ -2185,7 +2185,7 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			193,
 			346,
@@ -2213,7 +2213,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': 45,
-				'longitude': 333.5
+				'longitude': 331
 			}
 		],
 		'explan': 'Lizard',
@@ -2252,8 +2252,8 @@ let constellations =
 		'gen': 'Leonis',
 		'labelPos': [
 			{
-				'latitude': 17,
-				'longitude': 160
+				'latitude': 14.5,
+				'longitude': 162
 			}
 		],
 		'neighbors': [
@@ -2267,7 +2267,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			21,
 			50,
@@ -2319,7 +2319,7 @@ let constellations =
 		'gen': 'Leonis Minoris',
 		'labelPos': [
 			{
-				'latitude': 33,
+				'latitude': 29,
 				'longitude': 156
 			}
 		],
@@ -2330,7 +2330,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			402,
 			624,
@@ -2359,7 +2359,7 @@ let constellations =
 		'gen': 'Leporis',
 		'labelPos': [
 			{
-				'latitude': - 17,
+				'latitude': - 16,
 				'longitude': 75
 			}
 		],
@@ -2372,7 +2372,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			99,
 			133,
@@ -2404,7 +2404,7 @@ let constellations =
 		'gen': 'Librae',
 		'labelPos': [
 			{
-				'latitude': - 22.5,
+				'latitude': - 15.5,
 				'longitude': 228
 			}
 		],
@@ -2417,7 +2417,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			102,
 			124,
@@ -2467,7 +2467,7 @@ let constellations =
 			'Nor',
 			'Sco'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			78,
 			110,
@@ -2510,8 +2510,8 @@ let constellations =
 		'gen': 'Lyncis',
 		'labelPos': [
 			{
-				'latitude': 35,
-				'longitude': 137
+				'latitude': 40,
+				'longitude': 133
 			}
 		],
 		'neighbors': [
@@ -2553,7 +2553,7 @@ let constellations =
 		'gen': 'Lyrae',
 		'labelPos': [
 			{
-				'latitude': 34,
+				'latitude': 35,
 				'longitude': 278
 			}
 		],
@@ -2601,7 +2601,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 73,
-				'longitude': 86
+				'longitude': 83
 			}
 		],
 		'explan': 'Table',
@@ -2610,9 +2610,10 @@ let constellations =
 			'Dor',
 			'Hyi',
 			'Oct',
+			'Ret',
 			'Vol'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			1191,
 			1246,
@@ -2631,12 +2632,12 @@ let constellations =
 	},
 	'Mic': {
 		'abbr': 'Mic',
-		'nom': 'Microscopium',
+		'nom': 'Micro- scopium',
 		'gen': 'Microscopii',
 		'labelPos': [
 			{
 				'latitude': - 42,
-				'longitude': - 49
+				'longitude': 309
 			}
 		],
 		'neighbors': [
@@ -2647,7 +2648,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			973,
 			996,
@@ -2668,12 +2669,12 @@ let constellations =
 	},
 	'Mon': {
 		'abbr': 'Mon',
-		'nom': 'Monoceros',
+		'nom': 'Mono- ceros',
 		'gen': 'Monocerotis',
 		'labelPos': [
 			{
-				'latitude': - 5,
-				'longitude': 115
+				'latitude': - 8.5,
+				'longitude': 112
 			}
 		],
 		'explan': 'One-Horned Rhino',
@@ -2686,7 +2687,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			484,
 			510,
@@ -2721,7 +2722,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 71,
-				'longitude': - 177.5
+				'longitude': 176
 			}
 		],
 		'explan': 'Fly',
@@ -2734,7 +2735,7 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			113,
 			182,
@@ -2761,8 +2762,8 @@ let constellations =
 		'gen': 'Normae',
 		'labelPos': [
 			{
-				'latitude': - 48,
-				'longitude': - 118
+				'latitude': - 50,
+				'longitude': 238
 			}
 		],
 		'explan': 'Set Square',
@@ -2773,7 +2774,7 @@ let constellations =
 			'Sco',
 			'TrA'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			515,
 			857,
@@ -2797,7 +2798,7 @@ let constellations =
 		'gen': 'Octantis',
 		'labelPos': [
 			{
-				'latitude': - 85,
+				'latitude': - 83,
 				'longitude': - 50
 			}
 		],
@@ -2854,7 +2855,7 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			59,
 			86,
@@ -2914,7 +2915,7 @@ let constellations =
 			'Mon',
 			'Tau'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			6,
 			9,
@@ -2982,7 +2983,7 @@ let constellations =
 			'TrA',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			45,
 			265,
@@ -3029,7 +3030,7 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			82,
 			87,
@@ -3078,8 +3079,8 @@ let constellations =
 		'gen': 'Persei',
 		'labelPos': [
 			{
-				'latitude': 55,
-				'longitude': 54
+				'latitude': 56,
+				'longitude': 55
 			}
 		],
 		'neighbors': [
@@ -3092,7 +3093,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 0,
+		'color': 5,
 		'stars': [
 			35,
 			60,
@@ -3140,8 +3141,8 @@ let constellations =
 		'gen': 'Phoenicis',
 		'labelPos': [
 			{
-				'latitude': - 52,
-				'longitude': 13
+				'latitude': - 54.5,
+				'longitude': 7
 			}
 		],
 		'neighbors': [
@@ -3152,7 +3153,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			84,
 			236,
@@ -3200,7 +3201,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			218,
 			436,
@@ -3226,7 +3227,7 @@ let constellations =
 		'gen': 'Piscium',
 		'labelPos': [
 			{
-				'latitude': 2,
+				'latitude': 0.5,
 				'longitude': 25
 			}
 		],
@@ -3239,7 +3240,7 @@ let constellations =
 			'Peg',
 			'Tri'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			333,
 			359,
@@ -3286,8 +3287,8 @@ let constellations =
 		'gen': 'Piscis Austrini',
 		'labelPos': [
 			{
-				'latitude': - 25,
-				'longitude': 341
+				'latitude': - 37,
+				'longitude': 338
 			}
 		],
 		'explan': 'Southern Fish',
@@ -3298,7 +3299,7 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			17,
 			614,
@@ -3342,7 +3343,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			66,
 			115,
@@ -3393,7 +3394,7 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			351,
 			497,
@@ -3413,11 +3414,11 @@ let constellations =
 	},
 	'Ret': {
 		'abbr': 'Ret',
-		'nom': 'Reticulum',
+		'nom': 'Reti- culum',
 		'gen': 'Reticuli',
 		'labelPos': [
 			{
-				'latitude': - 68,
+				'latitude': - 69,
 				'longitude': 62
 			}
 		],
@@ -3426,9 +3427,10 @@ let constellations =
 			'Dor',
 			'Eri',
 			'Hor',
-			'Hyi'
+			'Hyi',
+			'Men'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			241,
 			422,
@@ -3455,8 +3457,8 @@ let constellations =
 		'gen': 'Sagittae',
 		'labelPos': [
 			{
-				'latitude': 15,
-				'longitude': 299
+				'latitude': 14,
+				'longitude': 300
 			}
 		],
 		'explan': 'Arrow',
@@ -3467,7 +3469,7 @@ let constellations =
 			'Her',
 			'Vul'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			288,
 			349,
@@ -3488,12 +3490,12 @@ let constellations =
 	},
 	'Sgr': {
 		'abbr': 'Sgr',
-		'nom': 'Sagittarius',
+		'nom': 'Sagit- tarius',
 		'gen': 'Sagittarii',
 		'labelPos': [
 			{
 				'latitude': - 22,
-				'longitude': - 66
+				'longitude': 293
 			}
 		],
 		'explan': 'Archer',
@@ -3510,7 +3512,7 @@ let constellations =
 			'Sco',
 			'Tel'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			34,
 			52,
@@ -3571,9 +3573,10 @@ let constellations =
 			'Lup',
 			'Nor',
 			'Oph',
-			'Sgr'
+			'Sgr',
+			'Tel'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			15,
 			25,
@@ -3657,8 +3660,8 @@ let constellations =
 		'gen': 'Scuti',
 		'labelPos': [
 			{
-				'latitude': - 11,
-				'longitude': 276
+				'latitude': - 14,
+				'longitude': 283
 			}
 		],
 		'explan': 'Shield',
@@ -3667,7 +3670,7 @@ let constellations =
 			'Sgr',
 			'Ser'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			433,
 			637,
@@ -3693,8 +3696,8 @@ let constellations =
 		'gen': 'Serpentis',
 		'labelPos': [
 			{
-				'latitude': 10,
-				'longitude': 241
+				'latitude': 9,
+				'longitude': 243
 			},
 			{
 				'latitude': 2,
@@ -3702,7 +3705,7 @@ let constellations =
 			},
 			{
 				'latitude': - 15,
-				'longitude': 270
+				'longitude': 269
 			}
 		],
 		'explan': 'Serpent',
@@ -3756,7 +3759,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 6.5,
-				'longitude': 159
+				'longitude': 160
 			}
 		],
 		'neighbors': [
@@ -3764,7 +3767,7 @@ let constellations =
 			'Hya',
 			'Leo'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			877,
 			1250,
@@ -3796,12 +3799,12 @@ let constellations =
 		],
 		'labelPos': [
 			{
-				'latitude': 20,
-				'longitude': 80
+				'latitude': 28,
+				'longitude': 75
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 1,
+		'color': 4,
 		'stars': [
 			13,
 			27,
@@ -3859,12 +3862,12 @@ let constellations =
 	},
 	'Tel': {
 		'abbr': 'Tel',
-		'nom': 'Telescopium',
+		'nom': 'Tele- scopium',
 		'gen': 'Telescopii',
 		'labelPos': [
 			{
 				'latitude': - 57.7,
-				'longitude': 290
+				'longitude': 287
 			}
 		],
 		'neighbors': [
@@ -3873,9 +3876,10 @@ let constellations =
 			'Ind',
 			'Mic',
 			'Pav',
+			'Sco',
 			'Sgr'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			283,
 			569,
@@ -3942,8 +3946,8 @@ let constellations =
 		'gen': 'Trianguli Austalis',
 		'labelPos': [
 			{
-				'latitude': - 71,
-				'longitude': - 141
+				'latitude': - 73,
+				'longitude': 240
 			}
 		],
 		'explan': 'Southern Triangle',
@@ -3953,7 +3957,7 @@ let constellations =
 			'Cir',
 			'Nor'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			42,
 			139,
@@ -3980,7 +3984,7 @@ let constellations =
 		'labelPos': [
 			{
 				'latitude': - 65,
-				'longitude': 15
+				'longitude': 347
 			}
 		],
 		'neighbors': [
@@ -3991,7 +3995,7 @@ let constellations =
 			'Oct',
 			'Phe'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			149,
 			508,
@@ -4034,7 +4038,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			33,
 			36,
@@ -4084,7 +4088,7 @@ let constellations =
 		'gen': 'Ursae Minoris',
 		'labelPos': [
 			{
-				'latitude': 82,
+				'latitude': 83,
 				'longitude': 210
 			}
 		],
@@ -4103,7 +4107,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			46,
 			54,
@@ -4146,7 +4150,7 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			32,
 			44,
@@ -4174,8 +4178,8 @@ let constellations =
 		'gen': 'Virginis',
 		'labelPos': [
 			{
-				'latitude': - 5,
-				'longitude': - 157
+				'latitude': - 5.5,
+				'longitude': 203.5
 			}
 		],
 		'neighbors': [
@@ -4188,7 +4192,7 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			14,
 			121,
@@ -4239,7 +4243,7 @@ let constellations =
 		'gen': 'Volantis',
 		'labelPos': [
 			{
-				'latitude': - 73,
+				'latitude': - 76,
 				'longitude': 107
 			}
 		],
@@ -4251,7 +4255,7 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			394,
 			398,
@@ -4510,27 +4514,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.09906445310108586,
-				'y': 0.945456342432145,
-				'z': - 0.3103200584664376
+				'x': 0.5177856926499628,
+				'y': 0.7826921974367592,
+				'z': - 0.34538514814423554
 			},
 			'orthogVtr': {
-				'x': - 0.9766637928172868,
-				'y': 0.15210349742116155,
-				'z': 0.1516323246277069
+				'x': - 0.8340167303810303,
+				'y': 0.5517391534452998,
+				'z': - 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.49530196554720873,
-				'y': 0.8535900820679635,
-				'z': - 0.1614308976629911
+				'x': - 0.8340167303810303,
+				'y': 0.5517391534452997,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8475623239582664,
-				'y': - 0.4340589143977189,
-				'z': 0.3053374622255455
+				'x': - 0.5177856926499627,
+				'y': - 0.7826921974367593,
+				'z': 0.34538514814423554
 			},
 			'minZoom': 0.5
 		}
@@ -4548,27 +4552,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8196003290674551,
-				'y': 0.3023832691973763,
-				'z': - 0.4866412016075361
+				'x': 0.42623680271240627,
+				'y': 0.5240299539059254,
+				'z': - 0.7373701888623237
 			},
 			'orthogVtr': {
-				'x': - 0.5693241658192916,
-				'y': 0.5250601366744561,
-				'z': - 0.6325992784453439
+				'x': - 0.9023285949180696,
+				'y': 0.30416508021869465,
+				'z': - 0.3054287327163855
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.35220046098521385,
-				'y': - 0.5829600773888011,
-				'z': 0.7321969567354443
+				'x': 0.33664773473588167,
+				'y': - 0.5856223247745429,
+				'z': 0.737370188862324
 			},
 			'orthogVtr': {
-				'x': 0.9337181268857939,
-				'y': 0.1651706293077994,
-				'z': - 0.31763048143865247
+				'x': 0.9394376019143114,
+				'y': 0.15546794312896486,
+				'z': - 0.305428732716385
 			},
 			'minZoom': 0.5
 		}
@@ -4586,27 +4590,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5687311360181468,
-				'y': - 0.028364258714444812,
-				'z': - 0.8220342838051757
+				'x': - 0.38571622283384277,
+				'y': - 0.9226174697255592,
+				'z': 1.0384931285033378e-16
 			},
 			'orthogVtr': {
-				'x': 0.2538418936620449,
-				'y': 0.9445691322537455,
-				'z': - 0.20821490680418092
+				'x': - 0.4889926456473739,
+				'y': 0.2044318501022283,
+				'z': - 0.8479939924118342
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.622075516116867,
-				'y': 0.36911802969830054,
-				'z': 0.6904881841129347
+				'x': 0.1692259395961265,
+				'y': 0.9306200786986621,
+				'z': - 0.3245132516411372
 			},
 			'orthogVtr': {
-				'x': - 0.03021364430780127,
-				'y': - 0.8699237075345503,
-				'z': 0.49225997071363004
+				'x': 0.599377504935106,
+				'y': 0.16420001797170783,
+				'z': 0.7834442932818249
 			},
 			'minZoom': 0.5
 		}
@@ -4624,27 +4628,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5923995126204298,
-				'y': 0.03728156142049416,
-				'z': 0.8047812762640091
+				'x': 0.12275532113755516,
+				'y': 0.2888431959968333,
+				'z': 0.949473927635062
 			},
 			'orthogVtr': {
-				'x': 0.7149455209035455,
-				'y': - 0.4847938381480676,
-				'z': - 0.5038132954117264
+				'x': 0.9203344020221023,
+				'y': - 0.39113244362315397,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.28280703921205746,
-				'y': 0.21550048678401207,
-				'z': 0.9346548661233
+				'x': 0.12275532113755516,
+				'y': 0.2888431959968333,
+				'z': 0.949473927635062
 			},
 			'orthogVtr': {
-				'x': 0.8843666993872364,
-				'y': - 0.4358606664108826,
-				'z': - 0.16709584223069993
+				'x': 0.9203344020221023,
+				'y': - 0.39113244362315397,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -4662,27 +4666,27 @@ let allStars =
 		'serialNo': 4,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7486273409774766,
-				'y': 0.5691157816475318,
-				'z': - 0.34009459187219054
+				'x': - 0.5849607238167182,
+				'y': 0.6733692489966772,
+				'z': - 0.4521004380637916
 			},
 			'orthogVtr': {
-				'x': 0.6507027230082988,
-				'y': 0.5324102605090857,
-				'z': - 0.5414104549916197
+				'x': 0.8010479891874414,
+				'y': 0.39233571456252186,
+				'z': - 0.4521004380637917
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8083169677752271,
-				'y': 0.514684744911472,
-				'z': - 0.28587286153476604
+				'x': - 0.2338854460658506,
+				'y': 0.7722524448587224,
+				'z': - 0.590697688778536
 			},
 			'orthogVtr': {
-				'x': 0.5748744288938971,
-				'y': 0.585194900670748,
-				'z': - 0.5718971229450879
+				'x': 0.9639266193585485,
+				'y': 0.10478368110235352,
+				'z': - 0.24467499395451164
 			},
 			'minZoom': 0.5
 		}
@@ -4700,27 +4704,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8523896483595395,
-				'y': 0.43099654193929826,
-				'z': 0.2960977342126537
+				'x': 0.48622092257217064,
+				'y': 0.5550046222063754,
+				'z': 0.6749511714062179
 			},
 			'orthogVtr': {
-				'x': - 0.5073492162191481,
-				'y': - 0.5445640232079982,
-				'z': - 0.6678673501746695
+				'x': - 0.8646158420256655,
+				'y': 0.4174660032453817,
+				'z': 0.279573929136063
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5593417107458488,
-				'y': 0.6202904573511278,
-				'z': 0.5498878059559386
+				'x': 0.48622092257217064,
+				'y': 0.5550046222063754,
+				'z': 0.6749511714062179
 			},
 			'orthogVtr': {
-				'x': - 0.8192119325599392,
-				'y': - 0.3123263406362702,
-				'z': - 0.4809823972830669
+				'x': - 0.8646158420256655,
+				'y': 0.4174660032453817,
+				'z': 0.279573929136063
 			},
 			'minZoom': 0.5
 		}
@@ -4738,27 +4742,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5942548849157258,
-				'y': - 0.8042764765715853,
-				'z': 0.0006935325468922766
+				'x': - 0.2528455426781549,
+				'y': - 0.9631886486997387,
+				'z': 0.091305851749824
 			},
 			'orthogVtr': {
-				'x': 0.7811472648500817,
-				'y': - 0.5769596894891231,
-				'z': 0.23859268078013415
+				'x': 0.9483665162671843,
+				'y': - 0.22805867902309876,
+				'z': 0.2204318256184523
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.40677782886948916,
-				'y': - 0.8889451470035021,
-				'z': 0.21049542408125282
+				'x': 0.7794166135679937,
+				'y': - 0.5792950838605107,
+				'z': 0.23859368874562586
 			},
 			'orthogVtr': {
-				'x': 0.8932310538540355,
-				'y': 0.4353385575396593,
-				'z': 0.11233265219916307
+				'x': 0.596522975352305,
+				'y': 0.8025960004116848,
+				'z': - 1.3877787807814457e-17
 			},
 			'minZoom': 0.5
 		}
@@ -4776,27 +4780,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.703551729690673,
-				'y': - 0.660252698384417,
-				'z': 0.26283328922599997
+				'x': - 0.7349877478918159,
+				'y': 0.5486463925728573,
+				'z': 0.39847226549122167
 			},
 			'orthogVtr': {
-				'x': 0.5719610683689417,
-				'y': - 0.7456000010627181,
-				'z': - 0.3419666280290134
+				'x': - 0.5309590478835403,
+				'y': - 0.8311679272117155,
+				'z': 0.16505261659599674
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5162821740832589,
-				'y': - 0.8418824807773035,
-				'z': 0.15711971640795672
+				'x': - 0.20927456283175572,
+				'y': - 0.9778569206952403,
+				'z': 5.281941717621689e-17
 			},
 			'orthogVtr': {
-				'x': 0.7453705231657224,
-				'y': - 0.5320590905800618,
-				'z': - 0.40166641299313915
+				'x': 0.8822293678131877,
+				'y': - 0.18880897742705904,
+				'z': - 0.4313032722005385
 			},
 			'minZoom': 0.5
 		}
@@ -4814,27 +4818,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6818810300740364,
-				'y': - 0.21228433399405747,
-				'z': - 0.6999811585791939
+				'x': - 0.8623366148143511,
+				'y': - 0.5063354251388356,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5401177073002078,
-				'y': - 0.49920406071364065,
-				'z': 0.6775456944205155
+				'x': 0.11429977980988158,
+				'y': - 0.19466322185190346,
+				'z': 0.9741877593121611
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3715252740939797,
-				'y': - 0.031190530384590187,
-				'z': 0.9278987668510619
+				'x': 0.11429977980988155,
+				'y': - 0.19466322185190355,
+				'z': 0.9741877593121613
 			},
 			'orthogVtr': {
-				'x': 0.7865480580507813,
-				'y': 0.5415685399897382,
-				'z': - 0.2967249043641735
+				'x': 0.8623366148143512,
+				'y': 0.5063354251388357,
+				'z': 9.71445146547012e-17
 			},
 			'minZoom': 0.5
 		}
@@ -4852,27 +4856,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6239320199227923,
-				'y': - 0.7762337443858403,
-				'z': - 0.09038809983511308
+				'x': 0.991631887281961,
+				'y': - 0.129097637955216,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.781298286652227,
-				'y': 0.6171168569713084,
-				'z': 0.0934867483451448
+				'x': 0.12800147786747246,
+				'y': 0.9832120020401461,
+				'z': 0.1300376126663005
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9801199405117997,
-				'y': 0.19819336564445922,
-				'z': 0.009181068873923483
+				'x': - 0.9651324493434718,
+				'y': - 0.2569882782808983,
+				'z': - 0.04976323995170194
 			},
 			'orthogVtr': {
-				'x': - 0.19769441171107252,
-				'y': - 0.9716436748602493,
-				'z': - 0.12971310142881892
+				'x': 0.2612231487347783,
+				'y': - 0.9577729720072644,
+				'z': - 0.1201390887990255
 			},
 			'minZoom': 0.5
 		}
@@ -4890,27 +4894,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8567001800667283,
-				'y': 0.47451757013288504,
-				'z': 0.20223223558280215
+				'x': - 0.8741516333783161,
+				'y': 0.31465024047406087,
+				'z': - 0.3699380326914733
 			},
 			'orthogVtr': {
-				'x': 0.29738306001063874,
-				'y': 0.13402468494372816,
-				'z': 0.9453045538049858
+				'x': - 0.24131059812962552,
+				'y': 0.37963767819948885,
+				'z': 0.8931094157613744
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6375959155112411,
-				'y': 0.08359016022479007,
-				'z': - 0.7658225209779197
+				'x': - 0.8999563703478544,
+				'y': 0.4359799668222333,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6448591562744831,
-				'y': 0.48594467344819914,
-				'z': 0.5899274895411173
+				'x': 0.11158142487874675,
+				'y': 0.2303280466394993,
+				'z': 0.9666946656278087
 			},
 			'minZoom': 0.5
 		}
@@ -4928,27 +4932,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8800605183143216,
-				'y': 0.03971209794979233,
-				'z': - 0.4731980910578085
+				'x': 0.6431437070790649,
+				'y': 0.619153627486864,
+				'z': - 0.4505718118285431
 			},
 			'orthogVtr': {
-				'x': 0.10800479270685567,
-				'y': - 0.9871193344885941,
-				'z': 0.11802704872674227
+				'x': 0.6103586840439983,
+				'y': - 0.7698249260803629,
+				'z': - 0.18663295528240093
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8311800107016378,
-				'y': 0.26706047463108945,
-				'z': - 0.48766637437888083
+				'x': 0.8277614636175791,
+				'y': 0.2774241188825961,
+				'z': - 0.4876954147948274
 			},
 			'orthogVtr': {
-				'x': 0.3087253487379169,
-				'y': - 0.9511363383524971,
-				'z': 0.005322115374183742
+				'x': 0.3177774543497486,
+				'y': - 0.9481653281506309,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -4966,27 +4970,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1629117487091052,
-				'y': 0.1409513157431798,
-				'z': 0.9765206033273481
+				'x': 0.3644946559614686,
+				'y': - 0.12685679988168275,
+				'z': 0.9225242533935405
 			},
 			'orthogVtr': {
-				'x': 0.8792283002364928,
-				'y': - 0.42834777921126566,
-				'z': 0.20850845572308246
+				'x': 0.816533090315231,
+				'y': - 0.4327313782113974,
+				'z': - 0.3821220573737181
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8775548236397607,
-				'y': - 0.426916512672733,
-				'z': 0.21826548676769875
+				'x': 0.6492228379940503,
+				'y': - 0.2827995300765803,
+				'z': 0.7060694954573639
 			},
 			'orthogVtr': {
-				'x': 0.1716979129482917,
-				'y': - 0.14522873191042077,
-				'z': - 0.9743861873594533
+				'x': 0.6148921437383648,
+				'y': - 0.351245667807337,
+				'z': - 0.7060694954573636
 			},
 			'minZoom': 0.5
 		}
@@ -5004,27 +5008,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.894302798322292,
-				'y': 0.3927656882697355,
-				'z': - 0.21437728198416667
+				'x': - 0.8562078776686302,
+				'y': 0.48796976284998317,
+				'z': - 0.16968671357036597
 			},
 			'orthogVtr': {
-				'x': - 0.2910018927571219,
-				'y': - 0.8744487689663436,
-				'z': - 0.3881459118231423
+				'x': - 0.3890599785296475,
+				'y': - 0.8251127474308493,
+				'z': - 0.4096599652560964
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9374543375983303,
-				'y': 0.026484558279327275,
-				'z': - 0.34709931300828695
+				'x': - 0.8562078776686302,
+				'y': 0.48796976284998317,
+				'z': - 0.16968671357036597
 			},
 			'orthogVtr': {
-				'x': 0.07509301960492303,
-				'y': - 0.958240107489507,
-				'z': - 0.2759292206438323
+				'x': - 0.3890599785296475,
+				'y': - 0.8251127474308493,
+				'z': - 0.4096599652560964
 			},
 			'minZoom': 0.5
 		}
@@ -5042,27 +5046,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.26251220389700936,
-				'y': 0.9534272553151475,
-				'z': - 0.14853892293725443
+				'x': - 0.209144629905962,
+				'y': 0.9778847190653395,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3141740648487536,
-				'y': 0.2300030244910327,
-				'z': 0.9210826595378879
+				'x': 0.35196096942694083,
+				'y': 0.07527548519471515,
+				'z': 0.9329828923022907
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3064650374225172,
-				'y': - 0.25743031273714095,
-				'z': - 0.9164108330446957
+				'x': - 0.4052057207295213,
+				'y': 0.30467480067804215,
+				'z': - 0.8619637983812686
 			},
 			'orthogVtr': {
-				'x': - 0.2714722473036038,
-				'y': 0.9463902770722321,
-				'z': - 0.17506645140367483
+				'x': - 0.058534811065920025,
+				'y': 0.9322543581472778,
+				'z': 0.3570370955641497
 			},
 			'minZoom': 0.5
 		}
@@ -5080,27 +5084,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5615369892687866,
-				'y': 0.6096363975742544,
-				'z': 0.5594816104534915
+				'x': 0.502797086959536,
+				'y': 0.6575471554378558,
+				'z': 0.5610943126788841
 			},
 			'orthogVtr': {
-				'x': 0.7540000883698856,
-				'y': - 0.6554973008741134,
-				'z': - 0.04251064907710689
+				'x': 0.794377122608559,
+				'y': - 0.6074248818381962,
+				'z': - 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5108524599475728,
-				'y': 0.651333646768343,
-				'z': 0.5610652767307605
+				'x': 0.502797086959536,
+				'y': 0.6575471554378558,
+				'z': 0.5610943126788841
 			},
 			'orthogVtr': {
-				'x': 0.7892209372186993,
-				'y': - 0.614082835851983,
-				'z': - 0.005708149229346177
+				'x': 0.794377122608559,
+				'y': - 0.6074248818381962,
+				'z': - 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -5118,27 +5122,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5199507248985696,
-				'y': - 0.8230116833766279,
-				'z': - 0.22869851924098925
+				'x': - 0.7627341623783899,
+				'y': 0.31130009438216333,
+				'z': 0.5668587555807817
 			},
 			'orthogVtr': {
-				'x': 0.7571931495607775,
-				'y': - 0.32015837283400655,
-				'z': - 0.5693480047936508
+				'x': - 0.5117878658245567,
+				'y': - 0.8264029682351136,
+				'z': - 0.23480058451149513
 			},
-			'minZoom': 0.8
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7372652475864422,
-				'y': 0.3506440028273661,
-				'z': 0.5774848378810516
+				'x': - 0.7627341623783899,
+				'y': 0.31130009438216333,
+				'z': 0.5668587555807817
 			},
 			'orthogVtr': {
-				'x': - 0.5478413792016997,
-				'y': - 0.8104926884009207,
-				'z': - 0.20729550232223518
+				'x': - 0.5117878658245567,
+				'y': - 0.8264029682351136,
+				'z': - 0.23480058451149513
 			},
 			'minZoom': 0.5
 		}
@@ -5156,27 +5160,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5438454311776086,
-				'y': 0.7703707837896937,
-				'z': - 0.3328077560251476
+				'x': 0.49853764724708005,
+				'y': 0.5272331762151268,
+				'z': - 0.688102748269076
 			},
 			'orthogVtr': {
-				'x': 0.013371736128634404,
-				'y': - 0.4044890787060753,
-				'z': - 0.9144450677216303
+				'x': - 0.2177311888940094,
+				'y': - 0.6921760882949843,
+				'z': - 0.6881027482690762
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.46179087167006316,
-				'y': - 0.8690653596949596,
-				'z': - 0.1774107984889142
+				'x': 0.19856015090243406,
+				'y': - 0.11663225164032369,
+				'z': - 0.9731242389083272
 			},
 			'orthogVtr': {
-				'x': - 0.28756885641886903,
-				'y': - 0.04252011156508381,
-				'z': 0.9568156525321045
+				'x': - 0.5064785511879604,
+				'y': - 0.8622525599768,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -5194,27 +5198,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7857863706813247,
-				'y': - 0.38809783418649946,
-				'z': 0.4815805755543094
+				'x': 0.651684563375797,
+				'y': - 0.2845210645143725,
+				'z': 0.703103828538364
 			},
 			'orthogVtr': {
-				'x': 0.3749138678330463,
-				'y': - 0.3203895364194582,
-				'z': - 0.8699368578577354
+				'x': 0.5773455278252012,
+				'y': - 0.41511100659333916,
+				'z': - 0.7031038285383637
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2502715744355738,
-				'y': - 0.023456139933132725,
-				'z': 0.9678914962582204
+				'x': - 0.2840088308126339,
+				'y': 0.2746310651632146,
+				'z': 0.9186494228310161
 			},
 			'orthogVtr': {
-				'x': 0.833897336409946,
-				'y': - 0.5027118393739741,
-				'z': - 0.22780702114209153
+				'x': 0.8230185980052361,
+				'y': - 0.4217192928888186,
+				'z': 0.3805170500028229
 			},
 			'minZoom': 0.5
 		}
@@ -5232,27 +5236,27 @@ let allStars =
 		'serialNo': 19,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5157253189264945,
-				'y': - 0.27786316671347033,
-				'z': 0.8104439869615467
+				'x': 0.05538951036407663,
+				'y': - 0.6222033491605079,
+				'z': 0.7808937151975774
 			},
 			'orthogVtr': {
-				'x': - 0.7249862908457569,
-				'y': 0.6455966690915913,
-				'z': - 0.23999962279877485
+				'x': - 0.8879807028521233,
+				'y': 0.3269036415392806,
+				'z': 0.32345676760674974
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.16987500537557623,
-				'y': 0.5199027698978634,
-				'z': - 0.8371640176221008
+				'x': - 0.3909887381826076,
+				'y': 0.6999415469462658,
+				'z': - 0.5976701744882715
 			},
 			'orthogVtr': {
-				'x': 0.8733385420584454,
-				'y': - 0.47297368680585655,
-				'z': - 0.11651473101932087
+				'x': 0.7991905486869169,
+				'y': - 0.06391267023575023,
+				'z': - 0.5976701744882716
 			},
 			'minZoom': 0.5
 		}
@@ -5270,26 +5274,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7963066102278041,
-				'y': 0.47359469669642285,
-				'z': 0.3763028644171174
+				'x': - 0.5639641157791319,
+				'y': 0.4808256343213414,
+				'z': 0.6713800603927269
 			},
 			'orthogVtr': {
-				'x': 0.4774579267603024,
-				'y': 0.11016080499160272,
-				'z': 0.8717215869859802
+				'x': 0.7375735661154108,
+				'y': - 0.0723467281558349,
+				'z': 0.6713800603927269
 			}
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.697990378859526,
-				'y': 0.48566410882763633,
-				'z': 0.5262507049080252
+				'x': - 0.5639641157791319,
+				'y': 0.4808256343213414,
+				'z': 0.6713800603927269
 			},
 			'orthogVtr': {
-				'x': 0.6122742198870353,
-				'y': 0.0236159499498228,
-				'z': 0.7902927094246093
+				'x': 0.7375735661154108,
+				'y': - 0.0723467281558349,
+				'z': 0.6713800603927269
 			}
 		}
 	},
@@ -5306,27 +5310,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.13082770916038106,
-				'y': 0.9727928095719953,
-				'z': 0.19120214476012157
+				'x': 0.23113360347965745,
+				'y': 0.972922020175568,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4814986503470944,
-				'y': - 0.10623992765998679,
-				'z': 0.8699839811655886
+				'x': - 0.44219237568363295,
+				'y': 0.10505006064570839,
+				'z': 0.8907470952215325
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.14120647434754907,
-				'y': - 0.9748622199125563,
-				'z': - 0.17234959759018295
+				'x': - 0.0443199094381492,
+				'y': - 0.9390636589478011,
+				'z': - 0.3408741557686094
 			},
 			'orthogVtr': {
-				'x': 0.47855780358548305,
-				'y': 0.08518465103138297,
-				'z': - 0.8739141856361528
+				'x': 0.4969834860411571,
+				'y': 0.2752675371847241,
+				'z': - 0.8229430099190562
 			},
 			'minZoom': 0.5
 		}
@@ -5344,27 +5348,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.684532591400945,
-				'y': - 0.6957290001404625,
-				'z': 0.21766095119120293
+				'x': 0.8926113178893993,
+				'y': 0.2463629421154413,
+				'z': - 0.3775583874422257
 			},
 			'orthogVtr': {
-				'x': 0.6937648037047092,
-				'y': 0.530062274603728,
-				'z': - 0.4875698741539395
+				'x': - 0.39133043163709735,
+				'y': 0.8392318853253549,
+				'z': - 0.3775583874422258
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6579289962760476,
-				'y': - 0.7151911693270199,
-				'z': 0.23586230554254003
+				'x': 0.8926113178893993,
+				'y': 0.2463629421154413,
+				'z': - 0.3775583874422257
 			},
 			'orthogVtr': {
-				'x': 0.7190437451287087,
-				'y': 0.5034942382105038,
-				'z': - 0.47902989956797604
+				'x': - 0.39133043163709735,
+				'y': 0.8392318853253549,
+				'z': - 0.3775583874422258
 			},
 			'minZoom': 0.5
 		}
@@ -5382,27 +5386,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8133618287975075,
-				'y': 0.24522283858855898,
-				'z': 0.5275493293425212
+				'x': 0.2919193687943641,
+				'y': 0.84629826554588,
+				'z': 0.4456033301679145
 			},
 			'orthogVtr': {
-				'x': - 0.4687723484648418,
-				'y': - 0.8132872336948553,
-				'z': - 0.3446974917572321
+				'x': - 0.8922376708886309,
+				'y': 0.07314103356185073,
+				'z': 0.44560333016791454
 			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.13443214634927408,
-				'y': 0.8462920076159572,
-				'z': 0.5154782593604509
+				'x': - 0.07174624440836758,
+				'y': 0.8098675077078197,
+				'z': 0.5822088082229773
 			},
 			'orthogVtr': {
-				'x': - 0.9291033189360569,
-				'y': - 0.07321340657156529,
-				'z': 0.3625007859856178
+				'x': - 0.9360328282936254,
+				'y': - 0.2562908211692045,
+				'z': 0.24115878449903358
 			},
 			'minZoom': 0.5
 		}
@@ -5420,27 +5424,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8423487484084875,
-				'y': 0.5387056010881999,
-				'z': 0.01564804814843824
+				'x': - 0.8430915220659108,
+				'y': 0.5377701046177501,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.0539411869463548,
-				'y': 0.05538475624974933,
-				'z': 0.9970069594170214
+				'x': 0.04071548863900437,
+				'y': 0.06383189209209617,
+				'z': 0.9971297501011742
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7424559710821775,
-				'y': 0.5124378478744959,
-				'z': 0.4314702574571923
+				'x': - 0.8430915220659108,
+				'y': 0.5377701046177501,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4015223488162867,
-				'y': - 0.17515321274358026,
-				'z': 0.8989444673986565
+				'x': 0.04071548863900437,
+				'y': 0.06383189209209617,
+				'z': 0.9971297501011742
 			},
 			'minZoom': 0.5
 		}
@@ -5458,27 +5462,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6984752310322908,
-				'y': 0.5301382611182119,
-				'z': 0.4807138189535919
+				'x': - 0.27362235166867993,
+				'y': 0.7796187015269305,
+				'z': 0.5633165086314836
 			},
 			'orthogVtr': {
-				'x': 0.7102634859176675,
-				'y': - 0.5956858407641795,
-				'z': - 0.3750788712859689
+				'x': 0.957847940155863,
+				'y': 0.16757946478561025,
+				'z': 0.23333333778382123
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8562537906043222,
-				'y': 0.361058788903064,
-				'z': 0.3694130439380586
+				'x': - 0.27362235166867993,
+				'y': 0.7796187015269305,
+				'z': 0.5633165086314836
 			},
 			'orthogVtr': {
-				'x': 0.5090887092337226,
-				'y': - 0.7110026355395747,
-				'z': - 0.48508137295357046
+				'x': 0.957847940155863,
+				'y': 0.16757946478561025,
+				'z': 0.23333333778382123
 			},
 			'minZoom': 0.5
 		}
@@ -5496,27 +5500,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9794591582460568,
-				'y': 0.1228158462925561,
-				'z': 0.15992506128611964
+				'x': 0.7840595585506133,
+				'y': 0.5928510776773523,
+				'z': 0.18378848805684136
 			},
 			'orthogVtr': {
-				'x': - 0.13845105531620197,
-				'y': 0.9862196115303018,
-				'z': 0.09056590481439804
+				'x': - 0.603124817956998,
+				'y': 0.7976468228259538,
+				'z': - 1.3877787807814457e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8915059549856704,
-				'y': 0.4157799249268612,
-				'z': 0.17984489498704606
+				'x': 0.7840595585506133,
+				'y': 0.5928510776773523,
+				'z': 0.18378848805684136
 			},
 			'orthogVtr': {
-				'x': - 0.4286327911106803,
-				'y': 0.9026848333141252,
-				'z': 0.037868484116981856
+				'x': - 0.603124817956998,
+				'y': 0.7976468228259538,
+				'z': - 1.3877787807814457e-17
 			},
 			'minZoom': 0.5
 		}
@@ -5534,27 +5538,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.41599600289269284,
-				'y': - 0.8202557799065248,
-				'z': - 0.3925911118546137
+				'x': 0.9678710818555144,
+				'y': - 0.2514469504842647,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9008114451774631,
-				'y': 0.3126226599492291,
-				'z': 0.3013400284123555
+				'x': 0.21849371408176246,
+				'y': 0.8410272903277016,
+				'z': 0.4949076619237178
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9918437769823691,
-				'y': 0.0843825350093122,
-				'z': - 0.0955275344953006
+				'x': 0.8105823581808602,
+				'y': - 0.5541539012401073,
+				'z': - 0.1893929627687501
 			},
 			'orthogVtr': {
-				'x': - 0.027565490141757867,
-				'y': - 0.8737459927056573,
-				'z': - 0.48560074545252735
+				'x': 0.5722500981138949,
+				'y': 0.6807833177481377,
+				'z': 0.45723505933433833
 			},
 			'minZoom': 0.5
 		}
@@ -5572,26 +5576,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9652615694410214,
-				'y': 0.26047433154113664,
-				'z': 0.020572437105373206
+				'x': - 0.9140989300607877,
+				'y': 0.16030372087025024,
+				'z': 0.37245921003094556
 			},
 			'orthogVtr': {
-				'x': - 0.040501618814915305,
-				'y': - 0.22694359936811218,
-				'z': 0.9730653737438287
+				'x': 0.31271940238510204,
+				'y': - 0.3060277630560813,
+				'z': 0.8991960762874779
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9641898264455185,
-				'y': 0.26521308146273825,
+				'x': - 0.9641898264455184,
+				'y': 0.2652130814627382,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.060895460794161395,
-				'y': - 0.22138720854420457,
+				'x': - 0.06089546079416138,
+				'y': - 0.22138720854420454,
 				'z': 0.9732828195070905
 			},
 			'minZoom': 0.5
@@ -5610,27 +5614,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45944721512128,
-				'y': 0.8858540774733517,
-				'z': - 0.06458180812842962
+				'x': - 0.5442177388207441,
+				'y': 0.8358457673548697,
+				'z': - 0.07203406102522217
 			},
 			'orthogVtr': {
-				'x': - 0.8825888973776028,
-				'y': - 0.46349739618616365,
-				'z': - 0.07878452864892678
+				'x': - 0.8329957731043711,
+				'y': - 0.5485700830727698,
+				'z': - 0.07203406102522217
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.45726536818002494,
-				'y': 0.886996449126358,
-				'z': - 0.06438697306457263
+				'x': - 0.5442177388207441,
+				'y': 0.8358457673548697,
+				'z': - 0.07203406102522217
 			},
 			'orthogVtr': {
-				'x': - 0.8837212729815315,
-				'y': - 0.46130747022430524,
-				'z': - 0.0789438382342337
+				'x': - 0.8329957731043711,
+				'y': - 0.5485700830727698,
+				'z': - 0.07203406102522217
 			},
 			'minZoom': 0.5
 		}
@@ -5649,12 +5653,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.7696744219845948,
-				'y': - 0.6384365936744852,
+				'y': - 0.6384365936744851,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.20265266706271168,
-				'y': 0.2443102039114251,
+				'x': - 0.20265266706271162,
+				'y': 0.24431020391142505,
 				'z': 0.9482849892290439
 			},
 			'minZoom': 0.5
@@ -5662,12 +5666,12 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.7696744219845948,
-				'y': - 0.6384365936744852,
+				'y': - 0.6384365936744851,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.20265266706271168,
-				'y': 0.2443102039114251,
+				'x': - 0.20265266706271162,
+				'y': 0.24431020391142505,
 				'z': 0.9482849892290439
 			},
 			'minZoom': 0.5
@@ -5686,29 +5690,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8951790430942976,
-				'y': 0.437199187176882,
-				'z': - 0.08666805372599358
+				'x': - 0.6991105335360983,
+				'y': 0.7105025837968222,
+				'z': - 0.08019064980976022
 			},
 			'orthogVtr': {
-				'x': - 0.4384747455238876,
-				'y': - 0.898730995607637,
-				'z': - 0.004742896991076426
+				'x': - 0.7105280315063804,
+				'y': - 0.702884492752586,
+				'z': - 0.0332160547267142
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9143404946780865,
-				'y': 0.3955353303429322,
-				'z': - 0.08679436757266923
+				'x': - 0.6991105335360983,
+				'y': 0.7105025837968222,
+				'z': - 0.08019064980976022
 			},
 			'orthogVtr': {
-				'x': - 0.3969723938125825,
-				'y': - 0.9178302316793275,
-				'z': - 0.0007644384736877965
+				'x': - 0.7105280315063804,
+				'y': - 0.702884492752586,
+				'z': - 0.0332160547267142
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -5724,14 +5728,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9282612062147136,
-				'y': 0.2361399754722983,
-				'z': 0.28734829914364757
+				'x': - 0.7313152035021235,
+				'y': 0.6053582925976994,
+				'z': - 0.3141964524144821
 			},
 			'orthogVtr': {
-				'x': 0.0766714052456414,
-				'y': - 0.6345015672229161,
-				'z': 0.7691093919653575
+				'x': - 0.5768235817580487,
+				'y': - 0.30314297684028996,
+				'z': 0.758537336668554
 			},
 			'minZoom': 0.5
 		},
@@ -5762,27 +5766,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5830335945593834,
-				'y': - 0.2604674223051241,
-				'z': - 0.7695638696904167
+				'x': - 0.7435814281916949,
+				'y': - 0.5506597913996377,
+				'z': 0.3792894063694726
 			},
 			'orthogVtr': {
-				'x': 0.6023684938969196,
-				'y': 0.49703130917031246,
-				'z': - 0.6245895254203371
+				'x': - 0.3871209558689353,
+				'y': - 0.10796848852113372,
+				'z': - 0.9156856289216208
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8351244383941966,
+				'x': 0.8351244383941967,
 				'y': 0.5500610624255982,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.07309683455018091,
-				'y': - 0.11097850233740249,
-				'z': 0.9911309826645975
+				'x': 0.07309683455018093,
+				'y': - 0.11097850233740253,
+				'z': 0.9911309826645976
 			},
 			'minZoom': 0.5
 		}
@@ -5800,27 +5804,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5313105318784509,
-				'y': 0.724252158420144,
-				'z': 0.4395087368173703
+				'x': - 0.79043529141133,
+				'y': 0.4600858202675471,
+				'z': 0.4043922453265199
 			},
 			'orthogVtr': {
-				'x': 0.8422703870608289,
-				'y': - 0.39583121233519925,
-				'z': - 0.36592109316305893
+				'x': 0.6057411462795363,
+				'y': 0.6852332271743171,
+				'z': 0.4043922453265199
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5313105318784509,
-				'y': 0.724252158420144,
-				'z': 0.4395087368173703
+				'x': - 0.79043529141133,
+				'y': 0.4600858202675471,
+				'z': 0.4043922453265199
 			},
 			'orthogVtr': {
-				'x': 0.8422703870608289,
-				'y': - 0.39583121233519925,
-				'z': - 0.36592109316305893
+				'x': 0.6057411462795363,
+				'y': 0.6852332271743171,
+				'z': 0.4043922453265199
 			},
 			'minZoom': 0.5
 		}
@@ -5838,27 +5842,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8330231097761479,
-				'y': 0.5335414425597509,
-				'z': 0.1463079890167856
+				'x': - 0.7285013924957011,
+				'y': 0.5999260499543396,
+				'z': 0.3307180910050246
 			},
 			'orthogVtr': {
-				'x': - 0.3803933976422074,
-				'y': - 0.36034898432097573,
-				'z': - 0.8517332167580753
+				'x': - 0.5548985128135876,
+				'y': - 0.2336805426561698,
+				'z': - 0.7984241006264696
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4031346524553388,
-				'y': 0.3455555189101077,
-				'z': 0.8473923738979952
+				'x': 0.8853979934305373,
+				'y': - 0.4648337264325582,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8222585301355165,
-				'y': 0.5432395832233372,
-				'z': 0.16965159839717123
+				'x': 0.2338739652464231,
+				'y': 0.445474430467923,
+				'z': 0.8642080190435601
 			},
 			'minZoom': 0.5
 		}
@@ -5876,12 +5880,12 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8858160418042799,
-				'y': 0.4640365719231601,
+				'x': 0.8858160418042801,
+				'y': 0.46403657192316017,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05255638269708577,
+				'x': - 0.05255638269708576,
 				'y': 0.10032676239146202,
 				'z': 0.9935654821831548
 			},
@@ -5889,12 +5893,12 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8858160418042799,
-				'y': 0.4640365719231601,
+				'x': 0.8858160418042801,
+				'y': 0.46403657192316017,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05255638269708577,
+				'x': - 0.05255638269708576,
 				'y': 0.10032676239146202,
 				'z': 0.9935654821831548
 			},
@@ -5914,27 +5918,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8455001554565023,
-				'y': 0.31842159614997995,
-				'z': - 0.42864574444210846
+				'x': 0.43870860128348177,
+				'y': 0.7340294994315335,
+				'z': - 0.5183970072484828
 			},
 			'orthogVtr': {
-				'x': - 0.4630330813478463,
-				'y': 0.8370197624200189,
-				'z': - 0.2915446499180768
+				'x': - 0.8583734096879645,
+				'y': 0.5130254277720141,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.952982224257529,
-				'y': 0.2550170920379736,
-				'z': 0.16368006298162438
+				'x': - 0.8583734096879644,
+				'y': 0.5130254277720139,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.14524127357133643,
-				'y': - 0.8584641392305573,
-				'z': 0.4918783326255741
+				'x': - 0.4387086012834815,
+				'y': - 0.7340294994315335,
+				'z': 0.5183970072484827
 			},
 			'minZoom': 0.5
 		}
@@ -5952,27 +5956,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7930993457414804,
-				'y': 0.6090922982475118,
+				'x': 0.7930993457414803,
+				'y': 0.6090922982475117,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.18094184127556104,
-				'y': - 0.23560445000831615,
-				'z': 0.9548563207164148
+				'x': 0.180941841275561,
+				'y': - 0.2356044500083161,
+				'z': 0.9548563207164147
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7930993457414804,
-				'y': 0.6090922982475118,
+				'x': 0.7930993457414803,
+				'y': 0.6090922982475117,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.18094184127556104,
-				'y': - 0.23560445000831615,
-				'z': 0.9548563207164148
+				'x': 0.180941841275561,
+				'y': - 0.2356044500083161,
+				'z': 0.9548563207164147
 			},
 			'minZoom': 0.5
 		}
@@ -5990,27 +5994,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.029675230508051695,
-				'y': - 0.7308424782338271,
-				'z': - 0.6819007645569347
+				'x': 0.6523341177182842,
+				'y': - 0.5826725378674489,
+				'z': - 0.48471941623563447
 			},
 			'orthogVtr': {
-				'x': - 0.9972266866061409,
-				'y': 0.024935181415850674,
-				'z': - 0.07012255163851752
+				'x': - 0.7548522257010812,
+				'y': - 0.44186559594328,
+				'z': - 0.4847194162356346
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.008345635054840983,
-				'y': - 0.7301422237024771,
-				'z': - 0.6832442341815504
+				'x': 0.6523341177182842,
+				'y': - 0.5826725378674489,
+				'z': - 0.48471941623563447
 			},
 			'orthogVtr': {
-				'x': - 0.9976332162476846,
-				'y': 0.04055643512446984,
-				'z': - 0.05552604262231551
+				'x': - 0.7548522257010812,
+				'y': - 0.44186559594328,
+				'z': - 0.4847194162356346
 			},
 			'minZoom': 0.5
 		}
@@ -6028,14 +6032,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32305269472362197,
-				'y': 0.3148902709980039,
-				'z': - 0.8924578834110942
+				'x': - 0.23871731649352307,
+				'y': 0.4835583144894152,
+				'z': - 0.8421314620023925
 			},
 			'orthogVtr': {
-				'x': - 0.8989927299703536,
-				'y': 0.39677546267861896,
-				'z': - 0.18542196114974938
+				'x': - 0.9249675750608093,
+				'y': 0.15085757203794653,
+				'z': 0.348822272862474
 			},
 			'minZoom': 0.5
 		},
@@ -6066,27 +6070,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.07141228735095546,
-				'y': - 0.7058218957923925,
-				'z': - 0.7047806301505014
+				'x': 0.9999936797223832,
+				'y': 0.0035553502341494577,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9974437209796198,
-				'y': 0.05231249270560334,
-				'z': 0.04867675610860968
+				'x': - 0.0025163111198794378,
+				'y': 0.7077488996513899,
+				'z': 0.7064595977269998
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9999936797223834,
-				'y': 0.0035553502341494586,
+				'x': 0.9999936797223832,
+				'y': 0.0035553502341494577,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0025163111198794386,
+				'x': - 0.002516311119879438,
 				'y': 0.70774889965139,
-				'z': 0.7064595977270002
+				'z': 0.706459597727
 			},
 			'minZoom': 0.5
 		}
@@ -6104,20 +6108,20 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.14493390969381817,
-				'y': 0.3248273943785071,
-				'z': 0.9346022285882557
+				'x': - 0.6751593017771551,
+				'y': 0.31991974191478867,
+				'z': 0.6646888565012652
 			},
 			'orthogVtr': {
-				'x': 0.9836724823480424,
-				'y': - 0.14915502418442234,
-				'z': - 0.10070365550358659
+				'x': 0.7299159594992286,
+				'y': 0.15940958600837274,
+				'z': 0.6646888565012652
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9935382453259911,
+				'x': - 0.993538245325991,
 				'y': 0.11349781969073673,
 				'z': 0
 			},
@@ -6142,27 +6146,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.431877393381495,
-				'y': 0.8818377216980235,
-				'z': 0.1893255124816638
+				'x': - 0.7659936847695616,
+				'y': 0.5684502518488637,
+				'z': 0.3001965790379913
 			},
 			'orthogVtr': {
-				'x': - 0.8873872177153166,
-				'y': 0.37789983787288856,
-				'z': 0.2640750620015341
+				'x': - 0.6222763308785532,
+				'y': - 0.7728585679455716,
+				'z': - 0.12434549441554277
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5009530349369066,
-				'y': 0.8490585582289244,
-				'z': 0.16776656843877658
+				'x': 0.868041458122515,
+				'y': 0.49649171894457444,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.850305953093372,
-				'y': 0.4467052938707314,
-				'z': 0.27826995267516036
+				'x': - 0.46955104521134167,
+				'y': 0.8209397224482309,
+				'z': 0.324930435705181
 			},
 			'minZoom': 0.5
 		}
@@ -6180,27 +6184,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.799233867769039,
-				'y': 0.05493778007290562,
-				'z': 0.5985040224857333
+				'x': - 0.9074655160822466,
+				'y': 0.23992133689647677,
+				'z': 0.3448827180700556
 			},
 			'orthogVtr': {
-				'x': 0.46509784667668025,
-				'y': - 0.5741863920079391,
-				'z': 0.6737907540547143
+				'x': 0.17775578610533277,
+				'y': - 0.5245435392302921,
+				'z': 0.832620535392825
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2444717688043749,
-				'y': - 0.5408709854861076,
-				'z': 0.804793222708136
+				'x': - 0.770364622418636,
+				'y': 0.020924290553819724,
+				'z': 0.6372601686835697
 			},
 			'orthogVtr': {
-				'x': 0.8918095854104751,
-				'y': - 0.20041644020818408,
-				'z': - 0.4055969845354827
+				'x': 0.5114969510154828,
+				'y': - 0.5764289605070627,
+				'z': 0.63726016868357
 			},
 			'minZoom': 0.5
 		}
@@ -6218,27 +6222,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.49179262674904634,
-				'y': 0.24641161813884732,
-				'z': 0.8351175526364345
+				'x': - 0.9305756502309469,
+				'y': - 0.3660996574667206,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8062725334092532,
-				'y': 0.49098659017907614,
-				'z': 0.32993449370162664
+				'x': - 0.16113455573573346,
+				'y': 0.4095821750177015,
+				'z': 0.8979298952900591
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.49179262674904634,
-				'y': 0.24641161813884732,
-				'z': 0.8351175526364345
+				'x': - 0.9305756502309469,
+				'y': - 0.3660996574667206,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8062725334092532,
-				'y': 0.49098659017907614,
-				'z': 0.32993449370162664
+				'x': - 0.16113455573573346,
+				'y': 0.4095821750177015,
+				'z': 0.8979298952900591
 			},
 			'minZoom': 0.5
 		}
@@ -6256,27 +6260,27 @@ let allStars =
 		'serialNo': 46,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7996600936417151,
-				'y': 0.011478462041795087,
-				'z': 0.6003432181228325
+				'x': - 0.707034754332568,
+				'y': 0.011548356747309346,
+				'z': 0.7070845010480163
 			},
 			'orthogVtr': {
-				'x': - 0.6003942729402802,
-				'y': - 0.0013089392449307556,
-				'z': - 0.7997030722077825
+				'x': - 0.7071289871787532,
+				'y': 0.0003222874939013097,
+				'z': - 0.7070845010480162
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.20127166378615144,
-				'y': - 0.009465507622016353,
-				'z': - 0.9794897250723011
+				'x': - 0.7071289871787533,
+				'y': 0.00032228749390131144,
+				'z': - 0.7070845010480162
 			},
 			'orthogVtr': {
-				'x': 0.9794994975492934,
-				'y': - 0.006623637841050855,
-				'z': 0.20133768083106604
+				'x': 0.707034754332568,
+				'y': - 0.011548356747309346,
+				'z': - 0.7070845010480165
 			},
 			'minZoom': 0.5
 		}
@@ -6294,14 +6298,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9833028005324751,
-				'y': 0.11715691930452915,
-				'z': - 0.13924747295395906
+				'x': 0.473184377210466,
+				'y': - 0.8507626378171855,
+				'z': 0.2286907939954905
 			},
 			'orthogVtr': {
-				'x': - 0.15381133229076543,
-				'y': 0.9439983973855187,
-				'z': - 0.2919059776580675
+				'x': 0.875579161835189,
+				'y': 0.4255133982634389,
+				'z': - 0.22869079399549044
 			},
 			'minZoom': 0.5
 		},
@@ -6312,9 +6316,9 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2845360809222419,
-				'y': - 0.9024634397784965,
-				'z': 0.32341762245829425
+				'x': - 0.28453608092224186,
+				'y': - 0.9024634397784964,
+				'z': 0.3234176224582942
 			},
 			'minZoom': 0.5
 		}
@@ -6332,27 +6336,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19110257815854442,
+				'x': - 0.19110257815854445,
 				'y': 0.9815700711722813,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5958140304922717,
-				'y': - 0.11599945910547448,
-				'z': 0.7947010548349561
+				'y': - 0.1159994591054745,
+				'z': 0.7947010548349562
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.19110257815854442,
+				'x': - 0.19110257815854445,
 				'y': 0.9815700711722813,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5958140304922717,
-				'y': - 0.11599945910547448,
-				'z': 0.7947010548349561
+				'y': - 0.1159994591054745,
+				'z': 0.7947010548349562
 			},
 			'minZoom': 0.5
 		}
@@ -6370,27 +6374,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6212169584405323,
-				'y': 0.6108448943925894,
-				'z': - 0.4908747350805504
+				'x': - 0.01740797480375339,
+				'y': 0.7861099564179503,
+				'z': 0.6178414835811852
 			},
 			'orthogVtr': {
-				'x': - 0.10100413573412143,
-				'y': - 0.6835934262684247,
-				'z': - 0.7228403642072014
+				'x': - 0.6291337753631852,
+				'y': 0.471659404510782,
+				'z': - 0.617841483581185
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5775393638988735,
-				'y': 0.1454946360286973,
-				'z': - 0.8032929689933563
+				'x': - 0.22467620094913093,
+				'y': - 0.545774659212424,
+				'z': - 0.8072488006114523
 			},
 			'orthogVtr': {
-				'x': 0.25012122668175796,
-				'y': - 0.9051313541855538,
-				'z': - 0.34376824116465204
+				'x': 0.5879055618180258,
+				'y': - 0.7365877264823654,
+				'z': 0.33437340142267813
 			},
 			'minZoom': 0.5
 		}
@@ -6408,27 +6412,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5167344101987305,
-				'y': - 0.47819017750493564,
-				'z': 0.7101547038880812
+				'x': - 0.3666406804144808,
+				'y': 0.1449911648547774,
+				'z': 0.9189951977998914
 			},
 			'orthogVtr': {
-				'x': - 0.051466879258296155,
-				'y': - 0.8106285772254263,
-				'z': - 0.5832944969094882
+				'x': - 0.3677470622713722,
+				'y': - 0.9299258562868202,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5167344101987305,
-				'y': - 0.47819017750493564,
-				'z': 0.7101547038880812
+				'x': - 0.3666406804144808,
+				'y': 0.1449911648547774,
+				'z': 0.9189951977998914
 			},
 			'orthogVtr': {
-				'x': - 0.051466879258296155,
-				'y': - 0.8106285772254263,
-				'z': - 0.5832944969094882
+				'x': - 0.3677470622713722,
+				'y': - 0.9299258562868202,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -6446,27 +6450,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.31250994152188344,
-				'y': - 0.9499144890199268,
+				'x': - 0.3125099415218835,
+				'y': - 0.949914489019927,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.17429403994867,
-				'y': - 0.05734055103019811,
-				'z': 0.9830227102391504
+				'x': 0.17429403994867002,
+				'y': - 0.05734055103019812,
+				'z': 0.9830227102391506
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.31250994152188344,
-				'y': - 0.9499144890199268,
+				'x': - 0.3125099415218835,
+				'y': - 0.949914489019927,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.17429403994867,
-				'y': - 0.05734055103019811,
-				'z': 0.9830227102391504
+				'x': 0.17429403994867002,
+				'y': - 0.05734055103019812,
+				'z': 0.9830227102391506
 			},
 			'minZoom': 0.5
 		}
@@ -6484,27 +6488,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4396305518338518,
-				'y': 0.8402526088007674,
-				'z': 0.31733347018202734
+				'x': - 0.012108513625707917,
+				'y': 0.889911556040764,
+				'z': 0.4559723745172312
 			},
 			'orthogVtr': {
-				'x': 0.871256931015612,
-				'y': - 0.31309619974536235,
-				'z': - 0.37799752626474886
+				'x': 0.9758160922255052,
+				'y': 0.11005043987458357,
+				'z': - 0.18886994159250137
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4396305518338518,
-				'y': 0.8402526088007674,
-				'z': 0.31733347018202734
+				'x': - 0.012108513625707917,
+				'y': 0.889911556040764,
+				'z': 0.4559723745172312
 			},
 			'orthogVtr': {
-				'x': 0.871256931015612,
-				'y': - 0.31309619974536235,
-				'z': - 0.37799752626474886
+				'x': 0.9758160922255052,
+				'y': 0.11005043987458357,
+				'z': - 0.18886994159250137
 			},
 			'minZoom': 0.5
 		}
@@ -6522,14 +6526,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7126805692185824,
-				'y': 0.6700223668479708,
-				'z': - 0.20774126740183477
+				'x': - 0.23737789734415946,
+				'y': 0.7308410066839336,
+				'z': 0.6399399634353837
 			},
 			'orthogVtr': {
-				'x': 0.16157962440823403,
-				'y': 0.44497432010673843,
-				'z': 0.8808461156306701
+				'x': 0.6911391340519608,
+				'y': - 0.33586238339567814,
+				'z': 0.6399399634353837
 			},
 			'minZoom': 0.5
 		},
@@ -6560,27 +6564,27 @@ let allStars =
 		'serialNo': 54,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6051383939608832,
-				'y': - 0.27152295120620196,
-				'z': 0.748386805818166
+				'x': - 0.9787169097168797,
+				'y': - 0.20521503510766748,
+				'z': 1.2033091665997072e-16
 			},
 			'orthogVtr': {
-				'x': - 0.7701617024024167,
-				'y': - 0.03843414350460066,
-				'z': - 0.6366896958218179
+				'x': - 0.038140979630668335,
+				'y': 0.18190295705242562,
+				'z': - 0.982576500781693
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.40086452679549545,
-				'y': 0.09211021189766608,
-				'z': - 0.9114951124505225
+				'x': - 0.9188124420089533,
+				'y': - 0.1199827227373774,
+				'z': - 0.3760157478804175
 			},
 			'orthogVtr': {
-				'x': 0.8936717265584548,
-				'y': 0.25829751311777055,
-				'z': - 0.36692402465252366
+				'x': 0.3393010758935048,
+				'y': 0.24658881293194024,
+				'z': - 0.9077823181987666
 			},
 			'minZoom': 0.5
 		}
@@ -6598,27 +6602,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.01446434388132009,
-				'y': - 0.28165154050421637,
-				'z': - 0.9594077300541646
+				'x': 0.6338273131393822,
+				'y': 0.3511277357012582,
+				'z': - 0.6891823055910672
 			},
 			'orthogVtr': {
-				'x': - 0.7623063028556438,
-				'y': - 0.6240254741872373,
-				'z': 0.17170121779403175
+				'x': - 0.42377240794543114,
+				'y': - 0.5877454346265159,
+				'z': - 0.6891823055910673
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.607815253982452,
-				'y': 0.6702763051310694,
-				'z': 0.4257819768450624
+				'x': - 0.4234094021419207,
+				'y': - 0.09947928803163847,
+				'z': 0.9004600765334018
 			},
 			'orthogVtr': {
-				'x': 0.460305044121401,
-				'y': 0.1395172300572451,
-				'z': - 0.8767292677181191
+				'x': 0.6340698658627287,
+				'y': 0.6773767444751281,
+				'z': 0.3729827760756502
 			},
 			'minZoom': 0.5
 		}
@@ -6636,27 +6640,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22092559125845343,
-				'y': - 0.613176721306223,
-				'z': - 0.7584234909173457
+				'x': 0.6023212838607273,
+				'y': - 0.7982537635416231,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.593908900239206,
-				'y': - 0.5322429720893013,
-				'z': 0.6033155367452461
+				'x': 0.19683741937092553,
+				'y': 0.14852340516543802,
+				'z': 0.9691211629375648
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.22092559125845343,
-				'y': - 0.613176721306223,
-				'z': - 0.7584234909173457
+				'x': 0.6023212838607273,
+				'y': - 0.7982537635416231,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.593908900239206,
-				'y': - 0.5322429720893013,
-				'z': 0.6033155367452461
+				'x': 0.19683741937092553,
+				'y': 0.14852340516543802,
+				'z': 0.9691211629375648
 			},
 			'minZoom': 0.5
 		}
@@ -6681,7 +6685,7 @@ let allStars =
 			'orthogVtr': {
 				'x': 0.27624010587440107,
 				'y': - 0.9450390128726717,
-				'z': 0.1749075986203753
+				'z': 0.17490759862037533
 			},
 			'minZoom': 0.5
 		},
@@ -6694,7 +6698,7 @@ let allStars =
 			'orthogVtr': {
 				'x': 0.27624010587440107,
 				'y': - 0.9450390128726717,
-				'z': 0.1749075986203753
+				'z': 0.17490759862037533
 			},
 			'minZoom': 0.5
 		}
@@ -6712,27 +6716,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4364404360434407,
-				'y': 0.7439568600959752,
-				'z': - 0.5060117944300794
+				'x': 0.48796666105737846,
+				'y': - 0.8728622673116955,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.22042279723245026,
-				'y': - 0.45685357901350726,
-				'z': - 0.8617996274092785
+				'x': 0.03090309774246195,
+				'y': 0.017276129335000886,
+				'z': 0.9993730704322186
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1740373970442645,
-				'y': - 0.24201397795323265,
-				'z': 0.9545366514206299
+				'x': - 0.43899630718398513,
+				'y': 0.8130308719425724,
+				'z': 0.3824435168062401
 			},
 			'orthogVtr': {
-				'x': - 0.4569217090307962,
-				'y': 0.8388183574627857,
-				'z': 0.2959836397502587
+				'x': - 0.2152874962286263,
+				'y': 0.31806886614318897,
+				'z': - 0.9233003251152874
 			},
 			'minZoom': 0.5
 		}
@@ -6750,8 +6754,8 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9034349567923479,
-				'y': 0.42872517869330773,
+				'x': 0.9034349567923478,
+				'y': 0.4287251786933077,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -6763,8 +6767,8 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9034349567923479,
-				'y': 0.42872517869330773,
+				'x': 0.9034349567923478,
+				'y': 0.4287251786933077,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -6788,27 +6792,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.777021013494673,
-				'y': 0.6288613214602122,
-				'z': 0.02778098196656762
+				'x': - 0.616852714270459,
+				'y': - 0.16908281805698036,
+				'z': - 0.7687026275062924
 			},
 			'orthogVtr': {
-				'x': - 0.36707534448327445,
-				'y': - 0.41682213595477546,
-				'z': - 0.8315738081797575
+				'x': 0.5983299197240357,
+				'y': - 0.7352674719369108,
+				'z': - 0.3184070537449401
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.03903867140605305,
-				'y': 0.6270912108995559,
-				'z': 0.777966962889414
+				'x': 0.6168527142704587,
+				'y': 0.16908281805698072,
+				'z': 0.7687026275062926
 			},
 			'orthogVtr': {
-				'x': - 0.8584765262222687,
-				'y': 0.4194804737566631,
-				'z': - 0.29504946375520125
+				'x': - 0.5983299197240362,
+				'y': 0.7352674719369107,
+				'z': 0.3184070537449397
 			},
 			'minZoom': 0.5
 		}
@@ -6826,14 +6830,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5943437411592428,
-				'y': 0.1033891449392583,
-				'z': - 0.7975375866086587
+				'x': - 0.57441021319967,
+				'y': 0.7382981667477784,
+				'z': 0.35350915681037076
 			},
 			'orthogVtr': {
-				'x': 0.49831867699780175,
-				'y': - 0.7310300088587071,
-				'z': - 0.4661261871030192
+				'x': - 0.521170695139236,
+				'y': 0.003163245185263175,
+				'z': - 0.8534466007946739
 			},
 			'minZoom': 0.5
 		},
@@ -6844,8 +6848,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2616816662110068,
-				'y': 0.27961201907691374,
+				'x': 0.26168166621100686,
+				'y': 0.2796120190769138,
 				'z': 0.9237639440662115
 			},
 			'minZoom': 0.5
@@ -6864,27 +6868,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10380628561488078,
-				'y': - 0.5432148425601668,
-				'z': - 0.8331517808233833
+				'x': - 0.2468501387593606,
+				'y': - 0.8904393068301392,
+				'z': 0.3823386585820822
 			},
 			'orthogVtr': {
-				'x': 0.23129429930607012,
-				'y': 0.8015272296897971,
-				'z': - 0.551413680619472
+				'x': - 0.05777375545287512,
+				'y': - 0.38032368577795583,
+				'z': - 0.923047174968399
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.009009860641267645,
-				'y': 0.13339968889382017,
-				'z': 0.9910213647617577
+				'x': 0.14784144855945447,
+				'y': 0.6921296392700563,
+				'z': 0.7064697223036129
 			},
 			'orthogVtr': {
-				'x': - 0.25336065250126966,
-				'y': - 0.9590270007225551,
-				'z': 0.1267895565463938
+				'x': - 0.20595073176001674,
+				'y': - 0.677115077040653,
+				'z': 0.706469722303613
 			},
 			'minZoom': 0.5
 		}
@@ -6902,27 +6906,27 @@ let allStars =
 		'serialNo': 63,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05226210131108247,
-				'y': 0.11003589421694342,
-				'z': 0.9925526559082031
+				'x': - 0.8347481806799611,
+				'y': 0.39864286086015566,
+				'z': - 0.37984120937139715
 			},
 			'orthogVtr': {
-				'x': - 0.8799010110123007,
-				'y': 0.4751147199997771,
-				'z': - 0.006341424056540472
+				'x': 0.28311232976579,
+				'y': - 0.28093729667279765,
+				'z': - 0.9170177992126255
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1820476118645495,
-				'y': 0.03843063322762533,
-				'z': 0.9825384233932728
+				'x': 0.8795491570308992,
+				'y': - 0.4758080289005582,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.862447554016088,
-				'y': 0.4861738183060794,
-				'z': 0.1407808046764707
+				'x': 0.057882612070922324,
+				'y': 0.10699820003324571,
+				'z': 0.9925729133970423
 			},
 			'minZoom': 0.5
 		}
@@ -6940,27 +6944,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6902656113193603,
-				'y': - 0.5058656981597112,
-				'z': 0.5173328534466932
+				'x': 0.7609177740308566,
+				'y': - 0.648848319073053,
+				'z': 1.2156783645394844e-16
 			},
 			'orthogVtr': {
-				'x': 0.3296557759670291,
-				'y': - 0.4165972700092301,
-				'z': - 0.8472153114719024
+				'x': - 0.0783816685357007,
+				'y': - 0.09191979541877324,
+				'z': - 0.9926767173897707
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5611971344140907,
-				'y': - 0.3592954154641456,
-				'z': 0.7456303244583472
+				'x': - 0.48262590860028143,
+				'y': 0.5238021570439431,
+				'z': 0.7019284383923088
 			},
 			'orthogVtr': {
-				'x': 0.5198050799327835,
-				'y': - 0.5480512698463552,
-				'z': - 0.6553186129630918
+				'x': 0.593474327284902,
+				'y': - 0.3938079357121538,
+				'z': 0.7019284383923088
 			},
 			'minZoom': 0.5
 		}
@@ -6978,27 +6982,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1098917601382312,
-				'y': - 0.31428423330734945,
-				'z': 0.9429470938224123
+				'x': 0.5485897511018717,
+				'y': - 0.5040908570244356,
+				'z': 0.6670394987182967
 			},
 			'orthogVtr': {
-				'x': 0.9154995392676084,
-				'y': - 0.4014055675351512,
-				'z': - 0.027095459999414456
+				'x': 0.7411240721576033,
+				'y': - 0.07611449808134768,
+				'z': - 0.6670394987182966
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3749348718043143,
-				'y': - 0.1819615322405963,
-				'z': 0.9090180651063744
+				'x': - 0.9119653902168031,
+				'y': 0.41026714107604806,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.842401001453918,
-				'y': - 0.47622579701068246,
-				'z': 0.2521300121187004
+				'x': - 0.13614232402965548,
+				'y': - 0.30262498559618545,
+				'z': 0.9433363057259658
 			},
 			'minZoom': 0.5
 		}
@@ -7016,16 +7020,16 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.870097608221878,
-				'y': - 0.49109196691907003,
-				'z': - 0.04193843337710885
+				'x': 0.3602202548600978,
+				'y': - 0.7650222505471664,
+				'z': 0.5338373574004303
 			},
 			'orthogVtr': {
-				'x': 0.29505637704267124,
-				'y': 0.5871421618722591,
-				'z': - 0.7537942797066205
+				'x': 0.845203810601624,
+				'y': 0.02545966198164512,
+				'z': - 0.5338373574004299
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
@@ -7054,27 +7058,27 @@ let allStars =
 		'serialNo': 67,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8496669138370874,
-				'y': - 0.26325908816067556,
-				'z': - 0.4569034778061657
+				'x': - 0.6481535935840407,
+				'y': - 0.7615096316686314,
+				'z': 8.476840527593779e-17
 			},
 			'orthogVtr': {
-				'x': 0.014987654438802567,
-				'y': 0.8540573324233396,
-				'z': - 0.5199629247824813
+				'x': - 0.5495956817325913,
+				'y': 0.4677845181717397,
+				'z': - 0.6921865580750047
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8013164363493386,
-				'y': - 0.5451640118526185,
-				'z': - 0.24634968848601058
+				'x': - 0.8091370009343936,
+				'y': - 0.5245297774876463,
+				'z': - 0.26488832788112027
 			},
 			'orthogVtr': {
-				'x': - 0.2829319053967115,
-				'y': 0.7081775728911635,
-				'z': - 0.6468647943446661
+				'x': - 0.25972255961682034,
+				'y': 0.7235936615905515,
+				'z': - 0.6394969936849321
 			},
 			'minZoom': 0.5
 		}
@@ -7092,27 +7096,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5980610111263226,
-				'y': - 0.19529605981676298,
-				'z': - 0.7772917573154936
+				'x': - 0.72844825814757,
+				'y': - 0.5737984009556512,
+				'z': 0.3743240978917992
 			},
 			'orthogVtr': {
-				'x': 0.5948326264211196,
-				'y': 0.5418186502986709,
-				'z': - 0.5938069524125491
+				'x': - 0.425283389854645,
+				'y': - 0.04963260875839523,
+				'z': - 0.9036983138534553
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.12647794714620775,
-				'y': - 0.1655986473159673,
-				'z': 0.9780492916478204
+				'x': 0.8357473435534741,
+				'y': 0.5491141755075272,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8339701165930153,
-				'y': - 0.5516204209404761,
-				'z': 0.014448385075308892
+				'x': 0.11414553967544161,
+				'y': - 0.17372859018628692,
+				'z': 0.978156006332368
 			},
 			'minZoom': 0.5
 		}
@@ -7130,27 +7134,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.48929472573906574,
-				'y': - 0.2255314584843075,
-				'z': 0.8424525105890974
+				'x': - 0.7727714684705348,
+				'y': 0.15633919840303157,
+				'z': 0.6151278830947194
 			},
 			'orthogVtr': {
-				'x': 0.6911771475234759,
-				'y': - 0.6893734533748765,
-				'z': 0.21688336156401722
+				'x': 0.34635160662634396,
+				'y': - 0.7082783718473686,
+				'z': 0.6151278830947193
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7913395153833449,
-				'y': 0.6113769470570942,
+				'x': - 0.7913395153833448,
+				'y': 0.6113769470570941,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.301524375942658,
-				'y': - 0.3902799323449887,
-				'z': 0.8699221948664039
+				'y': - 0.3902799323449888,
+				'z': 0.869922194866404
 			},
 			'minZoom': 0.5
 		}
@@ -7168,14 +7172,14 @@ let allStars =
 		'serialNo': 70,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.009199262344616765,
-				'y': 0.6946530518725178,
-				'z': - 0.7192861121254268
+				'x': - 0.8238494606465346,
+				'y': 0.5668086680639367,
+				'z': 9.617125471452037e-17
 			},
 			'orthogVtr': {
-				'x': 0.8954268319071885,
-				'y': - 0.31446863761186367,
-				'z': - 0.31515117746756777
+				'x': 0.35092150677814427,
+				'y': 0.5100601144226536,
+				'z': - 0.7852978898199756
 			},
 			'minZoom': 0.5
 		},
@@ -7188,7 +7192,7 @@ let allStars =
 			'orthogVtr': {
 				'x': - 0.3509215067781444,
 				'y': - 0.5100601144226535,
-				'z': 0.7852978898199755
+				'z': 0.7852978898199754
 			},
 			'minZoom': 0.5
 		}
@@ -7206,27 +7210,27 @@ let allStars =
 		'serialNo': 71,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9686918575008403,
-				'y': - 0.14835518821637902,
-				'z': 0.19906487219209448
+				'x': 0.9999462327293683,
+				'y': 0.010369746879473347,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.24813351342894624,
-				'y': - 0.6047543271689122,
-				'z': 0.7567707468473419
+				'x': 0.006456541285025401,
+				'y': - 0.6225990093550555,
+				'z': 0.7825144002666906
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9686918575008403,
-				'y': - 0.14835518821637902,
-				'z': 0.19906487219209448
+				'x': 0.9999462327293683,
+				'y': 0.010369746879473347,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.24813351342894624,
-				'y': - 0.6047543271689122,
-				'z': 0.7567707468473419
+				'x': 0.006456541285025401,
+				'y': - 0.6225990093550555,
+				'z': 0.7825144002666906
 			},
 			'minZoom': 0.5
 		}
@@ -7244,27 +7248,27 @@ let allStars =
 		'serialNo': 72,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2937722767928105,
-				'y': - 0.07727345022094809,
-				'z': 0.9527469041035604
+				'x': - 0.27141875436788737,
+				'y': 0.28488091776665647,
+				'z': 0.9193338471250866
 			},
 			'orthogVtr': {
-				'x': - 0.7880451563322698,
-				'y': 0.5445435842651799,
-				'z': 0.2871534718872112
+				'x': - 0.7960208406870815,
+				'y': 0.4704697269387753,
+				'z': - 0.38080054782784445
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8392948226929826,
-				'y': - 0.5436765588111696,
+				'y': - 0.5436765588111695,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.053865755648076996,
-				'y': 0.0831546791988478,
-				'z': 0.9950797855929937
+				'x': 0.053865755648077,
+				'y': 0.08315467919884781,
+				'z': 0.9950797855929938
 			},
 			'minZoom': 0.5
 		}
@@ -7282,27 +7286,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3391549985397663,
-				'y': 0.9400589715967979,
-				'z': 0.035538948857020684
+				'x': - 0.3403994349711962,
+				'y': 0.9391947233410263,
+				'z': - 0.045182920663271266
 			},
 			'orthogVtr': {
-				'x': - 0.9333053393415882,
-				'y': 0.34097500142691606,
-				'z': - 0.11259303690014583
+				'x': - 0.9328521823683087,
+				'y': - 0.3433483556478575,
+				'z': - 0.10908121985289707
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.595345077086022,
-				'y': 0.8006987290011652,
-				'z': 0.06667671681596801
+				'x': 0.7315778139986523,
+				'y': 0.6766267786917863,
+				'z': 0.08348715123975525
 			},
 			'orthogVtr': {
-				'x': - 0.7947636181075881,
-				'y': 0.5990462144556402,
-				'z': - 0.09743933640426095
+				'x': - 0.6714751458862639,
+				'y': 0.7363090547011432,
+				'z': - 0.08348715123975521
 			},
 			'minZoom': 0.5
 		}
@@ -7320,27 +7324,27 @@ let allStars =
 		'serialNo': 74,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7071198387773645,
-				'y': 0.4051222729339193,
-				'z': - 0.5795321195415566
+				'x': 0.5996653137274707,
+				'y': - 0.3750417979424477,
+				'z': - 0.7069265600529028
 			},
 			'orthogVtr': {
-				'x': 0.4888874514287271,
-				'y': - 0.31201957438499417,
-				'z': - 0.8146366337430027
+				'x': 0.6159796409534459,
+				'y': - 0.34759735416518056,
+				'z': 0.7069265600529022
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.37396522383063246,
-				'y': 0.2457963750420647,
-				'z': 0.8942785658739036
+				'x': 0.8595907909700894,
+				'y': - 0.5109830448062009,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7740668045603731,
-				'y': 0.44840206605536354,
-				'z': - 0.4469409012777578
+				'x': 0.011535971411983174,
+				'y': 0.01940615230079865,
+				'z': 0.9997451288285731
 			},
 			'minZoom': 0.5
 		}
@@ -7358,27 +7362,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7259893837279772,
-				'y': - 0.5940507974914871,
-				'z': - 0.346472314498576
+				'x': 0.4482707521259368,
+				'y': - 0.01785034654881454,
+				'z': 0.8937195857295142
 			},
 			'orthogVtr': {
-				'x': - 0.4292580151723884,
-				'y': 0.002171294822112174,
-				'z': - 0.9031792966454983
+				'x': 0.7144063001289346,
+				'y': - 0.5937865185818586,
+				'z': - 0.3701907733676286
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.831571148638672,
+				'x': - 0.8315711486386719,
 				'y': 0.5554182430851186,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.14075671787600824,
-				'y': 0.21074069319833938,
-				'z': 0.9673551088421755
+				'x': 0.1407567178760083,
+				'y': 0.21074069319833946,
+				'z': 0.9673551088421757
 			},
 			'minZoom': 0.5
 		}
@@ -7396,27 +7400,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4943523341702596,
-				'y': 0.6276872805469638,
-				'z': 0.6013521826184499
+				'x': - 0.061864627343074685,
+				'y': 0.8209908739006737,
+				'z': 0.5675797325975539
 			},
 			'orthogVtr': {
-				'x': 0.8343516778089135,
-				'y': - 0.5367153135329896,
-				'z': - 0.12567398281520242
+				'x': 0.9678324857359539,
+				'y': - 0.0896026501453287,
+				'z': 0.23509922297000155
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.265428785032153,
-				'y': 0.8213447008679818,
-				'z': 0.504916272695227
+				'x': - 0.9178351924046046,
+				'y': 0.39696166009276307,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9327778474205357,
-				'y': 0.0862990863065392,
-				'z': 0.34996850581755
+				'x': 0.31321799460716687,
+				'y': 0.7242072150687645,
+				'z': 0.6143438756076349
 			},
 			'minZoom': 0.5
 		}
@@ -7434,27 +7438,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2585904844777753,
-				'y': - 0.8048875333242913,
-				'z': - 0.5341226638485652
+				'x': - 0.612730589206772,
+				'y': - 0.5172459238216582,
+				'z': - 0.5975097315861906
 			},
 			'orthogVtr': {
-				'x': - 0.8512739750225965,
-				'y': 0.4512225173301013,
-				'z': - 0.26782617367149564
+				'x': - 0.6450563109245154,
+				'y': 0.7641350376317365,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8513690561726946,
-				'y': - 0.07236641034696989,
-				'z': - 0.519551568994945
+				'x': - 0.88938964637044,
+				'y': 0.17457696657624344,
+				'z': - 0.4225031830295493
 			},
 			'orthogVtr': {
-				'x': - 0.2582772723350585,
-				'y': 0.9198960833159742,
-				'z': 0.2951000618351213
+				'x': - 0.022857737033365688,
+				'y': 0.9060731671270335,
+				'z': 0.42250318302954915
 			},
 			'minZoom': 0.5
 		}
@@ -7472,27 +7476,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3332675187023436,
-				'y': 0.30337449197124555,
-				'z': 0.892690695929543
+				'x': 0.7588452959125391,
+				'y': - 0.14708398095793285,
+				'z': 0.6344447331462193
 			},
 			'orthogVtr': {
-				'x': 0.7917155538606733,
-				'y': - 0.6041878197550032,
-				'z': - 0.09024167681721623
+				'x': 0.40253518370241953,
+				'y': - 0.6598827975214101,
+				'z': - 0.6344447331462193
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7868020491573539,
-				'y': - 0.19598045148802545,
-				'z': 0.5852642121950894
+				'x': - 0.08149649486442359,
+				'y': 0.5533656078074171,
+				'z': 0.8289419915897257
 			},
 			'orthogVtr': {
-				'x': 0.3447075466083076,
-				'y': - 0.647047654005225,
-				'z': - 0.6800779666755981
+				'x': 0.8551251829830196,
+				'y': - 0.38841409348148476,
+				'z': 0.34335901533702856
 			},
 			'minZoom': 0.5
 		}
@@ -7510,27 +7514,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7449907773079569,
-				'y': 0.6657354468484807,
-				'z': 0.04224992941461095
+				'x': - 0.3229517567451653,
+				'y': 0.710627157181857,
+				'z': 0.6250689612281541
 			},
 			'orthogVtr': {
-				'x': 0.3396450169540376,
-				'y': 0.32404306258913146,
-				'z': 0.8829707560537595
+				'x': 0.7523776702101371,
+				'y': - 0.20788611083553019,
+				'z': 0.6250689612281541
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.698633857436444,
-				'y': 0.10442291465817505,
-				'z': - 0.707818188617505
+				'x': - 0.7603727298095385,
+				'y': 0.6494869604249113,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.426943472908413,
-				'y': 0.7330098542973225,
-				'z': 0.5295430336090935
+				'x': 0.3036499754283091,
+				'y': 0.3554916030523081,
+				'z': 0.8839810023873178
 			},
 			'minZoom': 0.5
 		}
@@ -7548,27 +7552,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3488698324732783,
-				'y': - 0.07181571191421623,
-				'z': 0.9344155090281417
+				'x': 0.5412337470782382,
+				'y': 0.46522544120272263,
+				'z': 0.7004507976163505
 			},
 			'orthogVtr': {
-				'x': - 0.7674547934259226,
-				'y': - 0.5503479297654642,
-				'z': - 0.3288317141798253
+				'x': - 0.6463459220773411,
+				'y': - 0.3026642184543954,
+				'z': 0.7004507976163505
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8397456372591867,
-				'y': 0.5429799855465783,
+				'y': 0.5429799855465782,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.0743255317271327,
-				'y': 0.11494814296331897,
-				'z': 0.990587017764095
+				'y': 0.114948142963319,
+				'z': 0.9905870177640951
 			},
 			'minZoom': 0.5
 		}
@@ -7586,27 +7590,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6578288227547292,
-				'y': 0.7307048185443846,
-				'z': 0.18256973492105752
+				'x': 0.7423350897617088,
+				'y': 0.3504193066796128,
+				'z': 0.5710909945137073
 			},
 			'orthogVtr': {
-				'x': 0.3479862855040558,
-				'y': - 0.5098503752876178,
-				'z': 0.7867389274213941
+				'x': - 0.05264816667519129,
+				'y': - 0.819196708081207,
+				'z': 0.5710909945137073
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5621380515562963,
+				'x': 0.5621380515562961,
 				'y': 0.8270434154217606,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4876823002101613,
-				'y': - 0.33147567939807543,
-				'z': 0.8076446297904236
+				'x': 0.4876823002101614,
+				'y': - 0.3314756793980754,
+				'z': 0.8076446297904237
 			},
 			'minZoom': 0.5
 		}
@@ -7630,8 +7634,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.5352489089157243,
-				'y': - 0.11298203881158857,
-				'z': 0.8371043330496524
+				'y': - 0.11298203881158858,
+				'z': 0.8371043330496526
 			},
 			'minZoom': 0.5
 		},
@@ -7643,8 +7647,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.5352489089157243,
-				'y': - 0.11298203881158857,
-				'z': 0.8371043330496524
+				'y': - 0.11298203881158858,
+				'z': 0.8371043330496526
 			},
 			'minZoom': 0.5
 		}
@@ -7662,29 +7666,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.39998392512719494,
-				'y': 0.6970264406380721,
-				'z': 0.5951193163486317
+				'x': 0.7522358473743006,
+				'y': 0.48402277484914935,
+				'z': 0.4470606036684487
 			},
 			'orthogVtr': {
-				'x': 0.9148585622979106,
-				'y': - 0.3427454521604445,
-				'z': - 0.21344640079779437
+				'x': 0.6565779156315155,
+				'y': - 0.6074884833085951,
+				'z': - 0.44706060366844874
 			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.014520728947160784,
-				'y': 0.7753678169522729,
-				'z': 0.6313429312707237
+				'x': 0.7522358473743006,
+				'y': 0.48402277484914935,
+				'z': 0.4470606036684487
 			},
 			'orthogVtr': {
-				'x': 0.9983699103041921,
-				'y': - 0.04609829020597257,
-				'z': 0.03365218921980525
+				'x': 0.6565779156315155,
+				'y': - 0.6074884833085951,
+				'z': - 0.44706060366844874
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -7700,27 +7704,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6611265707850558,
-				'y': 0.7399198720112803,
-				'z': - 0.1242185187675447
+				'x': 0.3178051148647296,
+				'y': 0.22800377457382356,
+				'z': 0.9203337371551176
 			},
 			'orthogVtr': {
-				'x': - 0.14822124892687327,
-				'y': - 0.03349409579493699,
-				'z': - 0.9883868710750043
+				'x': 0.598379302948611,
+				'y': 0.7047109692848545,
+				'z': - 0.3812147158391649
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.43540823249858934,
-				'y': 0.5676664622737385,
-				'z': - 0.6986948251433328
+				'x': - 0.6744491428522087,
+				'y': - 0.7383213079045742,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5191122733127238,
-				'y': - 0.475771015363408,
-				'z': - 0.7100453426621203
+				'x': 0.06462379544231789,
+				'y': - 0.05903319188718452,
+				'z': 0.9961620587626495
 			},
 			'minZoom': 0.5
 		}
@@ -7738,27 +7742,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5979323228601743,
-				'y': - 0.45194888546726475,
-				'z': - 0.6619812249633168
+				'x': - 0.5748889412953437,
+				'y': - 0.4118194634513399,
+				'z': 0.7070413246048418
 			},
 			'orthogVtr': {
-				'x': 0.5389567797685244,
-				'y': 0.3846165133578347,
-				'z': - 0.7493969089834871
+				'x': - 0.5634715417443372,
+				'y': - 0.4273083043252152,
+				'z': - 0.7070413246048416
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5979323228601743,
-				'y': - 0.45194888546726475,
-				'z': - 0.6619812249633168
+				'x': - 0.5748889412953437,
+				'y': - 0.4118194634513399,
+				'z': 0.7070413246048418
 			},
 			'orthogVtr': {
-				'x': 0.5389567797685244,
-				'y': 0.3846165133578347,
-				'z': - 0.7493969089834871
+				'x': - 0.5634715417443372,
+				'y': - 0.4273083043252152,
+				'z': - 0.7070413246048416
 			},
 			'minZoom': 0.5
 		}
@@ -7776,27 +7780,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6059425802878801,
-				'y': - 0.7200524072115156,
-				'z': - 0.3381687748195679
+				'x': - 0.8012427469690219,
+				'y': 0.5983394190837972,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7692655542865083,
-				'y': 0.6386608416921193,
-				'z': 0.01851583855472974
+				'x': 0.5629795414108746,
+				'y': 0.7538919547338655,
+				'z': 0.3386752966195682
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.8012427469690219,
-				'y': 0.5983394190837971,
+				'y': 0.5983394190837972,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5629795414108746,
-				'y': 0.7538919547338656,
-				'z': 0.33867529661956813
+				'x': 0.5629795414108747,
+				'y': 0.7538919547338657,
+				'z': 0.33867529661956824
 			},
 			'minZoom': 0.5
 		}
@@ -7814,27 +7818,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.17812701752718116,
-				'y': 0.6520269367571797,
-				'z': - 0.7369746531393871
+				'x': - 0.5169799291313315,
+				'y': 0.769935043606847,
+				'z': 0.37407456676642176
 			},
 			'orthogVtr': {
-				'x': 0.48553278840994174,
-				'y': - 0.5931910133590886,
-				'z': - 0.6421700188025631
+				'x': - 0.014250469101942748,
+				'y': 0.4292024384984974,
+				'z': - 0.9030958924263347
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.17812701752718116,
-				'y': 0.6520269367571797,
-				'z': - 0.7369746531393871
+				'x': - 0.5169799291313315,
+				'y': 0.769935043606847,
+				'z': 0.37407456676642176
 			},
 			'orthogVtr': {
-				'x': 0.48553278840994174,
-				'y': - 0.5931910133590886,
-				'z': - 0.6421700188025631
+				'x': - 0.014250469101942748,
+				'y': 0.4292024384984974,
+				'z': - 0.9030958924263347
 			},
 			'minZoom': 0.5
 		}
@@ -7852,27 +7856,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05934200084443192,
-				'y': - 0.8649199901758096,
-				'z': 0.4983893433151002
+				'x': 0.6087051182858864,
+				'y': - 0.7614275359150977,
+				'z': 0.2229488428380556
 			},
 			'orthogVtr': {
-				'x': 0.9471672462278838,
-				'y': - 0.1088626330885491,
-				'z': - 0.301700405684373
+				'x': 0.728097070701221,
+				'y': 0.42445938538210876,
+				'z': - 0.5382461200950214
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6112642722487334,
-				'y': - 0.550297372248953,
-				'z': 0.568795913811029
+				'x': - 0.8410008862301028,
+				'y': 0.5410337414248596,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7259498983148629,
-				'y': - 0.6760994485906581,
-				'z': 0.12604079003262564
+				'x': - 0.4397326173384402,
+				'y': - 0.683535041478133,
+				'z': 0.5825934022284943
 			},
 			'minZoom': 0.5
 		}
@@ -7890,21 +7894,21 @@ let allStars =
 		'serialNo': 89,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8721260700208393,
-				'y': 0.19410421502551115,
-				'z': 0.44913213167099986
+				'x': - 0.5807273182022372,
+				'y': 0.45473746667192616,
+				'z': - 0.6752552245621182
 			},
 			'orthogVtr': {
-				'x': - 0.3413621520620074,
-				'y': 0.4162358901417056,
-				'z': - 0.8427452550430272
+				'x': 0.7347705647098532,
+				'y': - 0.06436302461449955,
+				'z': - 0.6752552245621185
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9301974736436859,
-				'y': - 0.36705947750589996,
+				'x': 0.930197473643686,
+				'y': - 0.3670594775059,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -7928,27 +7932,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5741812426353962,
-				'y': 0.5699937030963088,
-				'z': - 0.5877270446697425
+				'x': - 0.8799619310891973,
+				'y': 0.47504420829410293,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6887312131791723,
-				'y': 0.051866628025596634,
-				'z': 0.7231591587541433
+				'x': - 0.1723420530089883,
+				'y': - 0.31924280546069916,
+				'z': 0.9318702956561228
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7723068222524117,
-				'y': 0.554253256449704,
-				'z': - 0.31039571520444764
+				'x': - 0.8799619310891973,
+				'y': 0.47504420829410293,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.45560614098579033,
-				'y': - 0.14278058827126094,
-				'z': 0.8786562171344086
+				'x': - 0.1723420530089883,
+				'y': - 0.31924280546069916,
+				'z': 0.9318702956561228
 			},
 			'minZoom': 0.5
 		}
@@ -7966,26 +7970,26 @@ let allStars =
 		'serialNo': 91,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5995955017062655,
-				'y': 0.24935453094326906,
-				'z': - 0.7604653524202625
+				'x': 0.8105926542851267,
+				'y': - 0.18485267902889796,
+				'z': - 0.5556698982982902
 			},
 			'orthogVtr': {
-				'x': 0.5798597883989118,
-				'y': - 0.7902734376657105,
-				'z': 0.1980669571584063
+				'x': 0.1967020302066349,
+				'y': - 0.807799031590009,
+				'z': 0.5556698982982897
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7122649020572885,
-				'y': - 0.7019107559350558,
+				'x': 0.7122649020572883,
+				'y': - 0.7019107559350556,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4340862231927434,
-				'y': - 0.4404895902113871,
+				'x': - 0.43408622319274354,
+				'y': - 0.4404895902113872,
 				'z': 0.7858359063759202
 			},
 			'minZoom': 0.5
@@ -8005,12 +8009,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.270920112935987,
-				'y': - 0.9626018348241147,
+				'y': - 0.9626018348241145,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.21819489484434337,
-				'y': - 0.06141000714390538,
+				'y': - 0.06141000714390539,
 				'z': 0.973971148898391
 			},
 			'minZoom': 0.5
@@ -8018,12 +8022,12 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.270920112935987,
-				'y': - 0.9626018348241147,
+				'y': - 0.9626018348241145,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.21819489484434337,
-				'y': - 0.06141000714390538,
+				'y': - 0.06141000714390539,
 				'z': 0.973971148898391
 			},
 			'minZoom': 0.5
@@ -8042,20 +8046,20 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6987336115512482,
-				'y': 0.16457124297336076,
-				'z': 0.6961951206915722
+				'x': 0.3679559652793578,
+				'y': - 0.8905233801277197,
+				'z': 0.26753787967545256
 			},
 			'orthogVtr': {
-				'x': - 0.16814377209941775,
-				'y': 0.9836972539267983,
-				'z': - 0.06377604974483726
+				'x': 0.6173405831650851,
+				'y': 0.44912369214150905,
+				'z': 0.6458935775610187
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.10370097188315137,
+				'x': 0.10370097188315139,
 				'y': - 0.9946085201879632,
 				'z': 0
 			},
@@ -8080,27 +8084,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9390605314906363,
-				'y': 0.07158581128296088,
-				'z': - 0.33621539200263284
-			},
-			'orthogVtr': {
-				'x': 0.004067718971027215,
-				'y': 0.9803215590093581,
-				'z': 0.19736538349932214
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4718836438413884,
+				'x': - 0.47188364384138853,
 				'y': 0.8816608342639326,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.8118971947334694,
-				'y': 0.4345446591095146,
-				'z': 0.3898639306518603
+				'y': 0.43454465910951473,
+				'z': 0.38986393065186037
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.47188364384138853,
+				'y': 0.8816608342639326,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': 0.8118971947334694,
+				'y': 0.43454465910951473,
+				'z': 0.38986393065186037
 			},
 			'minZoom': 0.5
 		}
@@ -8118,27 +8122,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.38047317447051393,
-				'y': - 0.615383034706431,
-				'z': - 0.6903215802101463
+				'x': 0.7992201890272246,
+				'y': - 0.48036001474381396,
+				'z': 0.361249699912139
 			},
 			'orthogVtr': {
-				'x': - 0.7109894602505554,
-				'y': 0.2826993859457919,
-				'z': - 0.643875022499317
+				'x': 0.1072983621978165,
+				'y': - 0.4773567622375817,
+				'z': - 0.8721339249310964
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3699599097775538,
-				'y': - 0.6111524701574728,
-				'z': - 0.6997301789817298
+				'x': 0.6410054148426312,
+				'y': - 0.6772080274596692,
+				'z': - 0.3612496999121388
 			},
 			'orthogVtr': {
-				'x': - 0.7165162344542031,
-				'y': 0.29173254950218297,
-				'z': - 0.6336375977832487
+				'x': - 0.4892626158020585,
+				'y': 0.0021236202127722925,
+				'z': - 0.8721339249310964
 			},
 			'minZoom': 0.5
 		}
@@ -8156,25 +8160,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15463047668329993,
-				'y': 0.10684878934281687,
-				'z': 0.9821775561967754
+				'x': 0.3549952452445842,
+				'y': 0.9348681061271357,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.36232004328953243,
-				'y': - 0.9310032601057631,
-				'z': 0.04423930269695242
+				'x': - 0.17077697134675596,
+				'y': 0.06484873366417356,
+				'z': 0.9831733660956149
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.3549952452445842,
-				'y': 0.9348681061271358,
+				'y': 0.9348681061271357,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.170776971346756,
+				'x': - 0.17077697134675598,
 				'y': 0.06484873366417357,
 				'z': 0.9831733660956151
 			},
@@ -8194,27 +8198,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6893588635449375,
-				'y': 0.7203268019032713,
-				'z': - 0.07690029721553507
+				'x': - 0.8936356486710335,
+				'y': 0.20923826742348617,
+				'z': - 0.3970323347914105
 			},
 			'orthogVtr': {
-				'x': 0.5699446540772626,
-				'y': 0.6048201362890873,
-				'z': 0.5561975314831948
+				'x': 0.03831290753152533,
+				'y': 0.9170046053573353,
+				'z': 0.3970323347914102
 			},
-			'minZoom': 1.4
+			'minZoom': 0.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.18862332207429217,
-				'y': 0.868520481063568,
-				'z': 0.45835948374912694
+				'x': - 0.6048045103628121,
+				'y': 0.7963739726063371,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.874341920434378,
-				'y': - 0.3610405417318849,
-				'z': 0.32430839242466575
+				'x': 0.6589871438078418,
+				'y': 0.5004663770485941,
+				'z': 0.5614885125626679
 			},
 			'minZoom': 0.5
 		}
@@ -8232,21 +8236,21 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.629374979098493,
-				'y': - 0.49271730992487567,
-				'z': 0.6009299361699043
+				'x': - 0.2818323636806438,
+				'y': 0.259950726949597,
+				'z': 0.9235779005262944
 			},
 			'orthogVtr': {
-				'x': 0.4532285529210353,
-				'y': - 0.395415640340928,
-				'z': - 0.7988932032448881
+				'x': 0.7225645329521135,
+				'y': - 0.575803348100902,
+				'z': 0.3825584923060604
 			},
-			'minZoom': 1.6
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7754151591979097,
-				'y': 0.6314517644967668,
+				'x': - 0.7754151591979098,
+				'y': 0.6314517644967669,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -8270,27 +8274,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.21213214480777626,
-				'y': 0.9367626910987641,
-				'z': - 0.27834441561607487
+				'x': 0.9411693295111112,
+				'y': 0.3379353387670567,
+				'z': 3.980040856326889e-17
 			},
 			'orthogVtr': {
-				'x': - 0.9710499051909263,
-				'y': 0.1700468928348433,
-				'z': - 0.1677681014552791
+				'x': - 0.3195907671064033,
+				'y': 0.8900786437218781,
+				'z': - 0.3249949993008555
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.21213214480777626,
-				'y': 0.9367626910987641,
-				'z': - 0.27834441561607487
+				'x': 0.9411693295111112,
+				'y': 0.3379353387670567,
+				'z': 3.980040856326889e-17
 			},
 			'orthogVtr': {
-				'x': - 0.9710499051909263,
-				'y': 0.1700468928348433,
-				'z': - 0.1677681014552791
+				'x': - 0.3195907671064033,
+				'y': 0.8900786437218781,
+				'z': - 0.3249949993008555
 			},
 			'minZoom': 0.5
 		}
@@ -8308,27 +8312,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.02013977464450649,
-				'y': - 0.28284724155761953,
-				'z': - 0.9589535063914799
+				'x': 0.30374946732347907,
+				'y': - 0.9527519410112492,
+				'z': 1.2216928110469747e-16
 			},
 			'orthogVtr': {
-				'x': - 0.31021278857511886,
-				'y': 0.9100430009624664,
-				'z': - 0.27493592381439885
+				'x': - 0.06613505741273419,
+				'y': - 0.02108469959053975,
+				'z': - 0.9975878856643113
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.01577291239497082,
-				'y': - 0.2700144238699138,
-				'z': - 0.9627270776999987
+				'x': 0.30374946732347907,
+				'y': - 0.9527519410112492,
+				'z': 1.2216928110469747e-16
 			},
 			'orthogVtr': {
-				'x': - 0.31046545693983973,
-				'y': 0.9139327308723135,
-				'z': - 0.2614156909739963
+				'x': - 0.06613505741273419,
+				'y': - 0.02108469959053975,
+				'z': - 0.9975878856643113
 			},
 			'minZoom': 0.5
 		}
@@ -8346,27 +8350,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.22044742833959508,
-				'y': - 0.8639573679919885,
-				'z': - 0.45274783006748337
+				'x': - 0.9021467323092913,
+				'y': - 0.4314293376483197,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9459034693093672,
-				'y': 0.07607272848486153,
-				'z': 0.31540381533737327
+				'x': - 0.3598078866516206,
+				'y': 0.7523816321143864,
+				'z': 0.5517790901802883
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.22044742833959508,
-				'y': - 0.8639573679919885,
-				'z': - 0.45274783006748337
+				'x': - 0.9021467323092913,
+				'y': - 0.4314293376483197,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9459034693093672,
-				'y': 0.07607272848486153,
-				'z': 0.31540381533737327
+				'x': - 0.3598078866516206,
+				'y': 0.7523816321143864,
+				'z': 0.5517790901802883
 			},
 			'minZoom': 0.5
 		}
@@ -8384,14 +8388,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12054413200235724,
-				'y': - 0.9862736451816914,
-				'z': - 0.11284240807345983
+				'x': - 0.04879351971268356,
+				'y': - 0.9661986804675339,
+				'z': - 0.2531388992170984
 			},
 			'orthogVtr': {
-				'x': - 0.7581854492788139,
-				'y': - 0.018093855949386214,
-				'z': - 0.65178787721065
+				'x': - 0.7661561562060093,
+				'y': 0.19880442818482322,
+				'z': - 0.6111313636541152
 			},
 			'minZoom': 0.5
 		},
@@ -8404,7 +8408,7 @@ let allStars =
 			'orthogVtr': {
 				'x': 0.7265084630270757,
 				'y': 0.1860768852153682,
-				'z': 0.6614838213732691
+				'z': 0.661483821373269
 			},
 			'minZoom': 0.5
 		}
@@ -8422,27 +8426,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6287107968808918,
-				'y': - 0.7066028733504679,
-				'z': - 0.32470773513770285
+				'x': - 0.7125039331949665,
+				'y': - 0.5779392487293725,
+				'z': - 0.39789994968563547
 			},
 			'orthogVtr': {
-				'x': - 0.5480784591245845,
-				'y': 0.6988536155606662,
-				'z': - 0.4595798370918873
+				'x': - 0.4335959047923395,
+				'y': 0.8084987454458303,
+				'z': - 0.39789994968563547
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.48838071566609115,
-				'y': 0.7604546153722599,
-				'z': - 0.428010577584836
+				'x': 0.19721775821086776,
+				'y': 0.9803597073759608,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6761298248387373,
-				'y': 0.6398380846498442,
-				'z': 0.36531587071349286
+				'x': 0.8104149673576274,
+				'y': - 0.16303018359516475,
+				'z': 0.5627155053129977
 			},
 			'minZoom': 0.5
 		}
@@ -8460,27 +8464,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5664506324805454,
-				'y': - 0.6368061199094168,
-				'z': 0.5230790060863689
+				'x': 0.39968650985100035,
+				'y': - 0.9166518934923585,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.10100413660603266,
-				'y': 0.6835934252882447,
-				'z': 0.7228403650123275
+				'x': 0.4139068113624927,
+				'y': 0.18047523821365474,
+				'z': 0.8922498752588639
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5664506324805454,
-				'y': - 0.6368061199094168,
-				'z': 0.5230790060863689
+				'x': 0.39968650985100035,
+				'y': - 0.9166518934923585,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.10100413660603266,
-				'y': 0.6835934252882447,
-				'z': 0.7228403650123275
+				'x': 0.4139068113624927,
+				'y': 0.18047523821365474,
+				'z': 0.8922498752588639
 			},
 			'minZoom': 0.5
 		}
@@ -8499,26 +8503,26 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.4026500610278373,
-				'y': 0.9153539907348845,
+				'y': 0.9153539907348844,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.1288262626724313,
-				'y': 0.05666868015225205,
-				'z': 0.9900466932097978
+				'y': 0.056668680152252064,
+				'z': 0.990046693209798
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.4026500610278373,
-				'y': 0.9153539907348845,
+				'y': 0.9153539907348844,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.1288262626724313,
-				'y': 0.05666868015225205,
-				'z': 0.9900466932097978
+				'y': 0.056668680152252064,
+				'z': 0.990046693209798
 			},
 			'minZoom': 0.5
 		}
@@ -8536,27 +8540,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.02333833078925704,
-				'y': 0.8262678033988714,
-				'z': - 0.5627937805114545
+				'x': 0.6278984557267386,
+				'y': 0.6680786111635909,
+				'z': - 0.3992674524697758
 			},
 			'orthogVtr': {
-				'x': - 0.9971904853585842,
-				'y': - 0.05932097512075227,
-				'z': - 0.045740111729576455
+				'x': - 0.7750335935104328,
+				'y': 0.48980448173592755,
+				'z': - 0.39926745246977585
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.20370475076799321,
-				'y': 0.8018278476604408,
-				'z': - 0.5617619399984077
+				'x': 0.6278984557267386,
+				'y': 0.6680786111635909,
+				'z': - 0.3992674524697758
 			},
 			'orthogVtr': {
-				'x': - 0.9764414556379033,
-				'y': - 0.20810949939658654,
-				'z': 0.05703086859442564
+				'x': - 0.7750335935104328,
+				'y': 0.48980448173592755,
+				'z': - 0.39926745246977585
 			},
 			'minZoom': 0.5
 		}
@@ -8574,14 +8578,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6329160660562275,
-				'y': - 0.6178030299096625,
-				'z': - 0.46662262007145533
+				'x': - 0.9254690555217376,
+				'y': 0.29990556730687945,
+				'z': 0.2314382811248861
 			},
 			'orthogVtr': {
-				'x': 0.7742138875212132,
-				'y': - 0.5025672635377644,
-				'z': - 0.3847323771005679
+				'x': - 0.3788098699539172,
+				'y': - 0.7377744159590619,
+				'z': - 0.5587414371440169
 			},
 			'minZoom': 0.5
 		},
@@ -8593,8 +8597,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.004186989151050134,
-				'y': 0.7963835743974419,
-				'z': 0.604777373544847
+				'y': 0.7963835743974418,
+				'z': 0.6047773735448468
 			},
 			'minZoom': 0.5
 		}
@@ -8612,27 +8616,27 @@ let allStars =
 		'serialNo': 108,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8656941604572497,
-				'y': 0.39263212331907926,
-				'z': - 0.3105054529121332
+				'x': - 0.8838442081821415,
+				'y': 0.46778137592563823,
+				'z': 1.2038743041620796e-16
 			},
 			'orthogVtr': {
-				'x': 0.19777383793338674,
-				'y': - 0.30155512536415263,
-				'z': - 0.9327111103636049
+				'x': - 0.08579210968129368,
+				'y': - 0.16209892730229664,
+				'z': - 0.9830379706216223
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2114830656245003,
-				'y': - 0.09343712468129017,
-				'z': - 0.9729051426965306
+				'x': - 0.8838442081821415,
+				'y': 0.46778137592563823,
+				'z': 1.2038743041620796e-16
 			},
 			'orthogVtr': {
-				'x': 0.8624475539850219,
-				'y': - 0.486173818327079,
-				'z': - 0.14078080479426622
+				'x': - 0.08579210968129368,
+				'y': - 0.16209892730229664,
+				'z': - 0.9830379706216223
 			},
 			'minZoom': 0.5
 		}
@@ -8650,14 +8654,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.549321848372093,
-				'y': 0.5901764057218907,
-				'z': 0.591554999159214
+				'x': 0.3535190049073685,
+				'y': 0.9354273425388548,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.08475831562249794,
-				'y': - 0.7436334301578007,
-				'z': 0.6631932972253116
+				'x': 0.4289088228696161,
+				'y': - 0.1620942785842924,
+				'z': 0.8886859211863538
 			},
 			'minZoom': 0.5
 		},
@@ -8688,27 +8692,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8257278928536244,
-				'y': - 0.5573669441512125,
-				'z': 0.08669219417601949
+				'x': 0.7837259618347949,
+				'y': - 0.135065795198343,
+				'z': 0.6062432248805464
 			},
 			'orthogVtr': {
-				'x': - 0.2275402268293813,
-				'y': - 0.46976513948818843,
-				'z': - 0.8529631638564918
+				'x': 0.34550647549384406,
+				'y': - 0.7163060991491397,
+				'z': - 0.6062432248805462
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3890523907499315,
-				'y': - 0.722770470259076,
-				'z': - 0.5711751785339036
+				'x': 0.34550647549384406,
+				'y': - 0.7163060991491397,
+				'z': - 0.6062432248805464
 			},
 			'orthogVtr': {
-				'x': - 0.7630460963230304,
-				'y': 0.09455180607630964,
-				'z': - 0.6393908123001867
+				'x': - 0.7837259618347949,
+				'y': 0.13506579519834308,
+				'z': - 0.6062432248805464
 			},
 			'minZoom': 0.5
 		}
@@ -8726,21 +8730,21 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32346406725502275,
-				'y': - 0.4790767853063652,
-				'z': 0.8160002640779946
+				'x': 0.7765479425524097,
+				'y': - 0.6300581662970645,
+				'z': 1.199423610229244e-16
 			},
 			'orthogVtr': {
-				'x': 0.7173434775313975,
-				'y': - 0.43822728386646786,
-				'z': - 0.5416411938896262
+				'x': 0.12721619582277927,
+				'y': 0.15679421426456933,
+				'z': - 0.9794037032263747
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.7765479425524097,
-				'y': 0.6300581662970643,
+				'y': 0.6300581662970645,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -8765,11 +8769,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.9260217446818398,
-				'y': - 0.3774701688562969,
+				'y': - 0.377470168856297,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.30444343464124735,
+				'x': 0.3044434346412474,
 				'y': 0.7468702529728835,
 				'z': 0.5911844215877662
 			},
@@ -8778,11 +8782,11 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.9260217446818398,
-				'y': - 0.3774701688562969,
+				'y': - 0.377470168856297,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.30444343464124735,
+				'x': 0.3044434346412474,
 				'y': 0.7468702529728835,
 				'z': 0.5911844215877662
 			},
@@ -8802,27 +8806,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7168757793208876,
-				'y': - 0.3075022284067615,
-				'z': - 0.6257247769970004
+				'x': 0.6477216211594923,
+				'y': - 0.28669032834075403,
+				'z': - 0.7058791377554587
 			},
 			'orthogVtr': {
-				'x': - 0.6031783843262899,
-				'y': 0.1765690204783742,
-				'z': - 0.7778169564163755
+				'x': - 0.6768986244467652,
+				'y': 0.20866934394799655,
+				'z': - 0.7058791377554587
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2631174914418726,
-				'y': - 0.15834638165752496,
-				'z': - 0.9516804133286056
+				'x': - 0.3775004515090158,
+				'y': 0.0830736970607977,
+				'z': - 0.9222755390701524
 			},
 			'orthogVtr': {
-				'x': - 0.8991686337905364,
-				'y': 0.3172706461111492,
-				'z': - 0.3013886280593118
+				'x': - 0.8574546375207803,
+				'y': 0.3447216272943539,
+				'z': 0.3820190365278146
 			},
 			'minZoom': 0.5
 		}
@@ -8840,29 +8844,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.972662017251303,
-				'y': - 0.11034067867635858,
-				'z': - 0.20433681710809343
+				'x': - 0.9874120445425139,
+				'y': 0.15816906869667174,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2109559957486518,
-				'y': 0.7876975562987245,
-				'z': 0.5788178708874775
+				'x': 0.12486507213008696,
+				'y': 0.7795030797099965,
+				'z': 0.6138270623592438
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9349649064501423,
-				'y': - 0.2163749165350753,
-				'z': - 0.2811094434577319
+				'x': - 0.9874120445425139,
+				'y': 0.15816906869667174,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.34119562666065334,
-				'y': 0.7653916651389542,
-				'z': 0.5456749428766755
+				'x': 0.12486507213008696,
+				'y': 0.7795030797099965,
+				'z': 0.6138270623592438
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -8883,8 +8887,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3025557648590337,
-				'y': - 0.6882505327577371,
+				'x': - 0.3025557648590336,
+				'y': - 0.688250532757737,
 				'z': 0.6593718323596
 			},
 			'minZoom': 0.5
@@ -8896,8 +8900,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3025557648590337,
-				'y': - 0.6882505327577371,
+				'x': - 0.3025557648590336,
+				'y': - 0.688250532757737,
 				'z': 0.6593718323596
 			},
 			'minZoom': 0.5
@@ -8916,27 +8920,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9959130607356146,
-				'y': 0.07144426628130528,
-				'z': - 0.05525298427909674
+				'x': 0.24514141071474324,
+				'y': 0.8502253226583427,
+				'z': 0.46585683365525793
 			},
 			'orthogVtr': {
-				'x': 0.03422134105610644,
-				'y': - 0.8646525388591184,
-				'z': - 0.5012034385963473
+				'x': 0.9658776389793089,
+				'y': - 0.17275762457995952,
+				'z': - 0.19296421862419472
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9858222191716766,
-				'y': 0.16778888010241674,
-				'z': 0.0012016244870299648
+				'x': - 0.14314423819899658,
+				'y': 0.8516172543683462,
+				'z': 0.5042398032013624
 			},
 			'orthogVtr': {
-				'x': 0.14549390679643323,
-				'y': - 0.8512198234615841,
-				'z': - 0.5042383714386884
+				'x': 0.9861661380304474,
+				'y': 0.1657599113239172,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -8954,27 +8958,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4332156969230664,
-				'y': 0.9008329246503679,
-				'z': 0.02870891508445144
+				'x': - 0.6659384488032352,
+				'y': 0.7230618566881746,
+				'z': 0.1835961159942952
 			},
 			'orthogVtr': {
-				'x': 0.7850816192985642,
-				'y': 0.3928124421154732,
-				'z': - 0.4789000275201728
+				'x': 0.6004622980891764,
+				'y': 0.6655697741165139,
+				'z': - 0.44324023323245126
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5541437287857026,
-				'y': 0.8257010901161864,
-				'z': 0.10555774546862416
+				'x': - 0.8095984385811869,
+				'y': - 0.3382024986347022,
+				'z': 0.4797597713065868
 			},
 			'orthogVtr': {
-				'x': 0.7049494427747791,
-				'y': 0.5329345950450194,
-				'z': - 0.46800320568958675
+				'x': - 0.38545992952302854,
+				'y': 0.9227245757711787,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -8992,27 +8996,27 @@ let allStars =
 		'serialNo': 118,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9794137707863328,
-				'y': 0.1476453118477724,
-				'z': 0.13765728271134367
+				'x': 0.9765279710122409,
+				'y': 0.21539062614402762,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.056506724195837105,
-				'y': - 0.4541446763926105,
-				'z': 0.8891341872995925
+				'x': 0.09400779816570494,
+				'y': - 0.4262081690625587,
+				'z': 0.8997272533987052
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9008310398143355,
-				'y': 0.33555532991991277,
-				'z': - 0.27551054112204393
+				'x': 0.9765279710122409,
+				'y': 0.21539062614402762,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.38851998917979835,
-				'y': - 0.3397780831200172,
-				'z': 0.8565063176877425
+				'x': 0.09400779816570494,
+				'y': - 0.4262081690625587,
+				'z': 0.8997272533987052
 			},
 			'minZoom': 0.5
 		}
@@ -9030,27 +9034,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6536635959628765,
-				'y': 0.7070057368528404,
-				'z': - 0.2699384955319519
+				'x': - 0.14646865358503508,
+				'y': 0.9892153120109832,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6155068700887325,
-				'y': 0.7041963408279014,
-				'z': 0.35391920891379497
+				'x': 0.8858169886215399,
+				'y': 0.13115892978080665,
+				'z': 0.4451130168937098
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6536635959628765,
-				'y': 0.7070057368528404,
-				'z': - 0.2699384955319519
+				'x': - 0.14646865358503508,
+				'y': 0.9892153120109832,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6155068700887325,
-				'y': 0.7041963408279014,
-				'z': 0.35391920891379497
+				'x': 0.8858169886215399,
+				'y': 0.13115892978080665,
+				'z': 0.4451130168937098
 			},
 			'minZoom': 0.5
 		}
@@ -9068,27 +9072,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5534749463353199,
-				'y': - 0.36643352938457646,
-				'z': 0.7479250980692369
+				'x': - 0.4023905932648199,
+				'y': 0.03860244576378724,
+				'z': 0.9146538479846025
 			},
 			'orthogVtr': {
-				'x': 0.7266449804242919,
-				'y': - 0.22638667432796203,
-				'z': - 0.6486417702483444
+				'x': 0.8200178377625033,
+				'y': - 0.4289922015043699,
+				'z': 0.3788620287119616
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5534749463353199,
-				'y': - 0.36643352938457646,
-				'z': 0.7479250980692369
+				'x': - 0.4023905932648199,
+				'y': 0.03860244576378724,
+				'z': 0.9146538479846025
 			},
 			'orthogVtr': {
-				'x': 0.7266449804242919,
-				'y': - 0.22638667432796203,
-				'z': - 0.6486417702483444
+				'x': 0.8200178377625033,
+				'y': - 0.4289922015043699,
+				'z': 0.3788620287119616
 			},
 			'minZoom': 0.5
 		}
@@ -9106,27 +9110,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18648111290931943,
-				'y': - 0.14123741597965106,
-				'z': 0.9722534581350136
+				'x': - 0.0274429939408464,
+				'y': 0.9996233701167468,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.00016221280074675548,
-				'y': - 0.9896082641054964,
-				'z': - 0.14378962862847047
+				'x': 0.1844508440437553,
+				'y': 0.005063790570328102,
+				'z': 0.9828286952244557
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.18648111290931943,
-				'y': - 0.14123741597965106,
-				'z': 0.9722534581350136
+				'x': - 0.0274429939408464,
+				'y': 0.9996233701167468,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.00016221280074675548,
-				'y': - 0.9896082641054964,
-				'z': - 0.14378962862847047
+				'x': 0.1844508440437553,
+				'y': 0.005063790570328102,
+				'z': 0.9828286952244557
 			},
 			'minZoom': 0.5
 		}
@@ -9144,27 +9148,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6585823690303975,
-				'y': 0.642709745632611,
-				'z': - 0.39139934347309996
+				'x': - 0.6238645406922866,
+				'y': 0.7815324912419206,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05512968420478037,
-				'y': 0.4775197865183034,
-				'z': 0.8768897145040505
+				'x': 0.218089554415181,
+				'y': 0.17409172519341357,
+				'z': 0.9602754904058362
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6238645406922863,
-				'y': 0.7815324912419205,
+				'x': - 0.6238645406922866,
+				'y': 0.7815324912419206,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.21808955441518096,
-				'y': 0.17409172519341348,
-				'z': 0.960275490405836
+				'x': 0.218089554415181,
+				'y': 0.17409172519341357,
+				'z': 0.9602754904058362
 			},
 			'minZoom': 0.5
 		}
@@ -9182,27 +9186,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09239635368942739,
-				'y': - 0.9913323959474472,
-				'z': 0.09339697302371305
+				'x': - 0.7073295493877578,
+				'y': - 0.7068839427819192,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9904094645051605,
-				'y': - 0.08182155295376267,
-				'z': 0.11132980773735297
+				'x': 0.6993803701273092,
+				'y': - 0.6998212466192778,
+				'z': 0.14531799840635076
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2326834501703418,
-				'y': - 0.9645678089268748,
-				'z': 0.12436781737585534
+				'x': - 0.7073295493877578,
+				'y': - 0.7068839427819192,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9671124058625897,
-				'y': 0.2429889457664268,
-				'z': 0.0751662601304206
+				'x': 0.6993803701273092,
+				'y': - 0.6998212466192778,
+				'z': 0.14531799840635076
 			},
 			'minZoom': 0.5
 		}
@@ -9220,26 +9224,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.629357616034993,
-				'y': - 0.6715028171063999,
-				'z': 0.39114314228542857
+				'x': 0.6902780454009443,
+				'y': - 0.487710603474585,
+				'z': 0.53446663815051
 			},
 			'orthogVtr': {
-				'x': - 0.33110401784026905,
-				'y': - 0.6870617967367517,
-				'z': - 0.6467736983171912
+				'x': - 0.1709885947327218,
+				'y': - 0.8277126996581731,
+				'z': - 0.5344666381505099
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.36719309196613714,
-				'y': 0.9301447377759807,
+				'x': - 0.3671930919661372,
+				'y': 0.9301447377759808,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6090074816482691,
-				'y': 0.2404177878290558,
+				'x': 0.6090074816482692,
+				'y': 0.24041778782905585,
 				'z': 0.7558499683084047
 			},
 			'minZoom': 0.5
@@ -9258,27 +9262,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.36655740839574624,
-				'y': 0.9251067417772472,
-				'z': - 0.09906150952049933
+				'x': 0.0799061298668659,
+				'y': 0.9940505604073717,
+				'z': - 0.0740168478354096
 			},
 			'orthogVtr': {
-				'x': 0.9279021949853663,
-				'y': 0.371286562755561,
-				'z': 0.03382018418785403
+				'x': 0.9944756545628285,
+				'y': - 0.07442901798588937,
+				'z': 0.07401684783540956
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5058528604508725,
-				'y': 0.8564358578285546,
-				'z': - 0.10310434035062697
+				'x': 0.7597026453535406,
+				'y': 0.6502706287714622,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8599300556918199,
-				'y': 0.5100919689526793,
-				'z': 0.01806882751709213
+				'x': 0.6466983127790726,
+				'y': - 0.7555291554412183,
+				'z': 0.10467563005294189
 			},
 			'minZoom': 0.5
 		}
@@ -9296,27 +9300,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2871388546684993,
-				'y': 0.9576432404475723,
-				'z': - 0.021695671566820333
+				'x': - 0.002512654362002209,
+				'y': 0.9958392877260663,
+				'z': - 0.09109225866833026
 			},
 			'orthogVtr': {
-				'x': - 0.9320325888816279,
-				'y': 0.2740894664814304,
-				'z': - 0.23704475869872096
+				'x': - 0.9752574814713212,
+				'y': - 0.02257708201347438,
+				'z': - 0.2199161663042811
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6860571671289237,
-				'y': 0.7218935938413895,
-				'z': 0.09052735830564687
+				'x': 0.9019819772554575,
+				'y': - 0.3602326927349395,
+				'z': 0.23803554312595887
 			},
 			'orthogVtr': {
-				'x': - 0.6931515216954829,
-				'y': 0.6863492192621516,
-				'z': - 0.2201493065841254
+				'x': 0.37089349051184906,
+				'y': 0.9286754108384355,
+				'z': - 1.3877787807814457e-17
 			},
 			'minZoom': 0.5
 		}
@@ -9334,27 +9338,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7016093499834298,
-				'y': 0.7123966067131058,
-				'z': - 0.01534257994867489
+				'x': 0.719993301982439,
+				'y': 0.6939810120604338,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6192547536800622,
-				'y': - 0.598943086354284,
-				'z': 0.5077309615860056
+				'x': 0.5977807081530397,
+				'y': - 0.6201871498568141,
+				'z': 0.5079627192152308
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7016093499834298,
-				'y': 0.7123966067131058,
-				'z': - 0.01534257994867489
+				'x': 0.719993301982439,
+				'y': 0.6939810120604338,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6192547536800622,
-				'y': - 0.598943086354284,
-				'z': 0.5077309615860056
+				'x': 0.5977807081530397,
+				'y': - 0.6201871498568141,
+				'z': 0.5079627192152308
 			},
 			'minZoom': 0.5
 		}
@@ -9372,27 +9376,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9821370749070109,
-				'y': 0.06667152474572158,
-				'z': 0.17595929609196825
+				'x': 0.572189634177371,
+				'y': - 0.7589293886455052,
+				'z': 0.31084595154212025
 			},
 			'orthogVtr': {
-				'x': 0.019694452016880894,
-				'y': - 0.9664101597410952,
-				'z': 0.2562489643080439
+				'x': - 0.7984861475862378,
+				'y': - 0.602013182673676,
+				'z': 0
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9077981312851233,
-				'y': 0.3260013674406777,
-				'z': - 0.26386674906483853
+				'x': - 0.5187375155779903,
+				'y': - 0.8466173611437888,
+				'z': 0.11895559567293099
 			},
 			'orthogVtr': {
-				'x': 0.3753447191348016,
-				'y': 0.9122043616917962,
-				'z': - 0.1643153806802019
+				'x': - 0.8342017113858728,
+				'y': 0.47077885771629174,
+				'z': - 0.28718421239376013
 			},
 			'minZoom': 0.5
 		}
@@ -9410,27 +9414,27 @@ let allStars =
 		'serialNo': 129,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4317234521994162,
-				'y': - 0.5752323904213437,
-				'z': 0.6947823816355487
+				'x': - 0.3260980208619321,
+				'y': - 0.5952478488425409,
+				'z': 0.7343977663625202
 			},
 			'orthogVtr': {
-				'x': - 0.8986576988135291,
-				'y': 0.20799204509200298,
-				'z': - 0.3862041552619792
+				'x': - 0.9421416451923458,
+				'y': 0.14082965688992694,
+				'z': - 0.30419751500386344
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.597348483026398,
-				'y': - 0.5241559859827367,
-				'z': 0.6069887084489516
+				'x': - 0.3260980208619321,
+				'y': - 0.5952478488425409,
+				'z': 0.7343977663625202
 			},
 			'orthogVtr': {
-				'x': - 0.7982139992770549,
-				'y': 0.31529905830793736,
-				'z': - 0.5132649561272014
+				'x': - 0.9421416451923458,
+				'y': 0.14082965688992694,
+				'z': - 0.30419751500386344
 			},
 			'minZoom': 0.5
 		}
@@ -9448,27 +9452,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6259221952506832,
-				'y': 0.34786165750127107,
-				'z': - 0.6980069288574677
+				'x': - 0.6187745252719905,
+				'y': 0.34318533435346377,
+				'z': - 0.7066412903016098
 			},
 			'orthogVtr': {
-				'x': - 0.5847208776530348,
-				'y': 0.3829247206063499,
-				'z': 0.7151714155258261
+				'x': - 0.5922796519763215,
+				'y': 0.3871212997184267,
+				'z': 0.7066412903016094
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5651766278021367,
-				'y': 0.30838305543460276,
-				'z': - 0.7651635580103274
+				'x': - 0.018734704574045996,
+				'y': - 0.031067419047542524,
+				'z': - 0.9993416964773598
 			},
 			'orthogVtr': {
-				'x': - 0.6436244857500177,
-				'y': 0.4153780994850372,
-				'z': 0.6428130022107704
+				'x': - 0.8563446211165764,
+				'y': 0.5164047732977562,
+				'z': - 1.8041124150158794e-16
 			},
 			'minZoom': 0.5
 		}
@@ -9486,27 +9490,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3572057056580623,
-				'y': 0.7516489668057773,
-				'z': 0.5544618242450363
+				'x': - 0.0048907346613473734,
+				'y': 0.6805062056007833,
+				'z': 0.7327259957537311
 			},
 			'orthogVtr': {
-				'x': 0.8232200785694506,
-				'y': - 0.02709095098304895,
-				'z': 0.5670756409994544
+				'x': 0.8973646386107705,
+				'y': - 0.3203457398876759,
+				'z': 0.30350504494452635
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.767475735898203,
-				'y': 0.07460630215510483,
-				'z': 0.6367219915208312
+				'x': - 0.0048907346613473734,
+				'y': 0.6805062056007833,
+				'z': 0.7327259957537311
 			},
 			'orthogVtr': {
-				'x': 0.4650464586706134,
-				'y': - 0.7484276776042558,
-				'z': - 0.4728507192273501
+				'x': 0.8973646386107705,
+				'y': - 0.3203457398876759,
+				'z': 0.30350504494452635
 			},
 			'minZoom': 0.5
 		}
@@ -9524,14 +9528,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9524868259996144,
-				'y': - 0.05958618893308637,
-				'z': - 0.2986943795681648
+				'x': - 0.3500799268037453,
+				'y': - 0.8365940342716225,
+				'z': 0.42137212374600175
 			},
 			'orthogVtr': {
-				'x': 0.1085350651584231,
-				'y': 0.8498997227180606,
-				'z': - 0.5156458095968791
+				'x': - 0.8924433085192847,
+				'y': 0.16121561465607806,
+				'z': - 0.42137212374600175
 			},
 			'minZoom': 0.5
 		},
@@ -9542,9 +9546,9 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3835088250783258,
+				'x': 0.38350882507832584,
 				'y': - 0.7055579690901453,
-				'z': 0.5959101722075498
+				'z': 0.5959101722075497
 			},
 			'minZoom': 0.5
 		}
@@ -9562,27 +9566,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7326293717622132,
-				'y': - 0.5965130533389569,
-				'z': 0.3277596388018812
+				'x': 0.6476521166065108,
+				'y': - 0.6781319407981672,
+				'z': 0.3473957494334346
 			},
 			'orthogVtr': {
-				'x': 0.6688407296654139,
-				'y': 0.7202003781778203,
-				'z': - 0.18429187071914338
+				'x': 0.7514256143379496,
+				'y': 0.6439359272478526,
+				'z': - 0.14389603092609402
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7326293717622132,
-				'y': - 0.5965130533389569,
-				'z': 0.3277596388018812
+				'x': 0.6476521166065108,
+				'y': - 0.6781319407981672,
+				'z': 0.3473957494334346
 			},
 			'orthogVtr': {
-				'x': 0.6688407296654139,
-				'y': 0.7202003781778203,
-				'z': - 0.18429187071914338
+				'x': 0.7514256143379496,
+				'y': 0.6439359272478526,
+				'z': - 0.14389603092609402
 			},
 			'minZoom': 0.5
 		}
@@ -9600,27 +9604,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8962501667564826,
-				'y': 0.34460851342083637,
-				'z': 0.27925008695944675
+				'x': - 0.9663702611156458,
+				'y': - 0.25715465858365943,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4285992445909479,
-				'y': 0.8349352280027036,
-				'z': 0.3452330409681881
+				'x': - 0.23041309057046272,
+				'y': 0.8658772107237646,
+				'z': 0.4440343045790507
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8962501667564826,
-				'y': 0.34460851342083637,
-				'z': 0.27925008695944675
+				'x': - 0.9663702611156458,
+				'y': - 0.25715465858365943,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4285992445909479,
-				'y': 0.8349352280027036,
-				'z': 0.3452330409681881
+				'x': - 0.23041309057046272,
+				'y': 0.8658772107237646,
+				'z': 0.4440343045790507
 			},
 			'minZoom': 0.5
 		}
@@ -9638,14 +9642,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5292778700866889,
-				'y': - 0.09757075145192651,
-				'z': - 0.8428196038878099
+				'x': - 0.975302640453505,
+				'y': - 0.22087272245440648,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8192146361644299,
-				'y': - 0.19974307479969702,
-				'z': 0.5375779794258168
+				'x': 0.005695910282131195,
+				'y': - 0.025151301057990808,
+				'z': 0.9996674290288488
 			},
 			'minZoom': 0.5
 		},
@@ -9656,8 +9660,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.005695910282131196,
-				'y': - 0.02515130105799081,
+				'x': 0.005695910282131195,
+				'y': - 0.025151301057990808,
 				'z': 0.9996674290288488
 			},
 			'minZoom': 0.5
@@ -9676,29 +9680,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7463956620367082,
-				'y': - 0.6586032562040196,
-				'z': - 0.09557858866004627
+				'x': 0.7384500491755863,
+				'y': 0.424587557799548,
+				'z': 0.5238481942647029
 			},
 			'orthogVtr': {
-				'x': - 0.5877394993443125,
-				'y': - 0.5849770209838039,
-				'z': - 0.5588954873958198
+				'x': 0.5976920011756,
+				'y': - 0.77180423030937,
+				'z': - 0.2169850266890957
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7463956620367082,
-				'y': - 0.6586032562040196,
-				'z': - 0.09557858866004627
+				'x': 0.7384500491755863,
+				'y': 0.424587557799548,
+				'z': 0.5238481942647029
 			},
 			'orthogVtr': {
-				'x': - 0.5877394993443125,
-				'y': - 0.5849770209838039,
-				'z': - 0.5588954873958198
+				'x': 0.5976920011756,
+				'y': - 0.77180423030937,
+				'z': - 0.2169850266890957
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -9714,27 +9718,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6412181406149445,
-				'y': - 0.4333271652606411,
-				'z': 0.633298400434969
+				'x': 0.043351412202071116,
+				'y': - 0.8922356983479802,
+				'z': 0.4494842752016785
 			},
 			'orthogVtr': {
-				'x': 0.5956837127951603,
-				'y': - 0.8013460869043455,
-				'z': 0.054821194018975034
+				'x': 0.8741398312645408,
+				'y': - 0.18396587113707227,
+				'z': - 0.4494842752016784
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8704148150767133,
-				'y': 0.1344415242859408,
-				'z': 0.4736069322155704
+				'x': - 0.648764279934519,
+				'y': 0.7609894277064859,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.0915305371888795,
-				'y': - 0.901029111459448,
-				'z': 0.4239913926773898
+				'x': - 0.5874561248503234,
+				'y': - 0.5008223977306573,
+				'z': 0.6356667580636542
 			},
 			'minZoom': 0.5
 		}
@@ -9752,27 +9756,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.26401778852395114,
-				'y': - 0.9645178107961108,
+				'x': 0.2640177885239512,
+				'y': - 0.9645178107961109,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.05736794296301493,
-				'y': 0.015703346546562746,
-				'z': 0.9982295948465119
+				'x': 0.05736794296301491,
+				'y': 0.015703346546562743,
+				'z': 0.9982295948465116
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.26401778852395114,
-				'y': - 0.9645178107961108,
+				'x': 0.2640177885239512,
+				'y': - 0.9645178107961109,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.05736794296301493,
-				'y': 0.015703346546562746,
-				'z': 0.9982295948465119
+				'x': 0.05736794296301491,
+				'y': 0.015703346546562743,
+				'z': 0.9982295948465116
 			},
 			'minZoom': 0.5
 		}
@@ -9790,27 +9794,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9625973329967419,
-				'y': 0.2666585152780899,
-				'z': 0.04795425671662842
+				'x': - 0.9688351736536736,
+				'y': 0.24770629037522637,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.14514562982785023,
-				'y': 0.35808635334948374,
-				'z': 0.9223377416579817
+				'x': 0.09496991966943888,
+				'y': 0.3714487769989162,
+				'z': 0.9235835210872861
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9169203387063422,
-				'y': 0.0657813505441085,
-				'z': - 0.3936113646571195
+				'x': - 0.9688351736536736,
+				'y': 0.24770629037522637,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3269831369003767,
-				'y': 0.4415941735870615,
-				'z': 0.8355097929029617
+				'x': 0.09496991966943888,
+				'y': 0.3714487769989162,
+				'z': 0.9235835210872861
 			},
 			'minZoom': 0.5
 		}
@@ -9828,14 +9832,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7509106133882644,
-				'y': 0.4656390867527179,
-				'z': 0.4683091837546595
+				'x': - 0.9952033256719873,
+				'y': 0.097828117488871,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6561108714620902,
-				'y': 0.44528746508919637,
-				'z': 0.6092927028807208
+				'x': 0.0625984466364714,
+				'y': 0.6368126452152558,
+				'z': 0.7684732196847525
 			},
 			'minZoom': 0.5
 		},
@@ -9846,8 +9850,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.06259844663647139,
-				'y': 0.6368126452152557,
+				'x': 0.0625984466364714,
+				'y': 0.6368126452152558,
 				'z': 0.7684732196847525
 			},
 			'minZoom': 0.5
@@ -9866,27 +9870,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.07898996053558018,
-				'y': 0.5653022087528693,
-				'z': 0.8210931731013935
+				'x': 0.9405120558346802,
+				'y': 0.1220146731415166,
+				'z': 0.3170953994743414
 			},
 			'orthogVtr': {
-				'x': 0.9935157995821587,
-				'y': - 0.022923215975235438,
-				'z': 0.1113592481564801
+				'x': 0.32977284714544336,
+				'y': - 0.5524531478683861,
+				'z': - 0.7655360139770689
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.09014611699500513,
-				'y': 0.5655240554284653,
-				'z': 0.8197903514450905
+				'x': 0.05524799785191423,
+				'y': 0.5570931499037334,
+				'z': 0.8286102105717087
 			},
 			'orthogVtr': {
-				'x': 0.9925657335791476,
-				'y': - 0.01657117326148378,
-				'z': 0.120576368917074
+				'x': 0.9951184435122,
+				'y': - 0.09868780766567069,
+				'z': 4.85722573273506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -9904,27 +9908,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6456874824509024,
-				'y': - 0.37581599960279016,
-				'z': - 0.6647179924214264
+				'x': - 0.7229831489408978,
+				'y': - 0.271303441100483,
+				'z': - 0.6353658860802495
 			},
 			'orthogVtr': {
-				'x': 0.6244340868877412,
-				'y': - 0.7609073860285066,
-				'z': - 0.1763576508687349
+				'x': 0.5330343518091635,
+				'y': - 0.8041219798744565,
+				'z': - 0.26317716708363864
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7815998319358312,
-				'y': - 0.17307942342438348,
-				'z': - 0.599287256584823
+				'x': - 0.5330343518091637,
+				'y': 0.8041219798744563,
+				'z': 0.26317716708363836
 			},
 			'orthogVtr': {
-				'x': 0.44264201854206264,
-				'y': - 0.8308196127061891,
-				'z': - 0.33735265607928233
+				'x': - 0.7229831489408975,
+				'y': - 0.2713034411004833,
+				'z': - 0.6353658860802496
 			},
 			'minZoom': 0.5
 		}
@@ -9942,27 +9946,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49832120737345337,
-				'y': - 0.1602989025650589,
-				'z': - 0.8520447383314456
+				'x': 0.33325654054131043,
+				'y': - 0.5188591315655899,
+				'z': - 0.7872263205568268
 			},
 			'orthogVtr': {
-				'x': - 0.3194306258884279,
-				'y': - 0.9475710967872024,
-				'z': - 0.008549372960962837
+				'x': - 0.48918302163918875,
+				'y': - 0.8089325826180237,
+				'z': 0.3260798186317076
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5896493514358546,
-				'y': 0.2977289027072996,
-				'z': - 0.7507803559257418
+				'x': 0.1102566721508656,
+				'y': 0.9388905251025433,
+				'z': 0.32607981863170743
 			},
 			'orthogVtr': {
-				'x': - 0.051706796699129975,
-				'y': - 0.9137528233186321,
-				'z': - 0.4029667294608126
+				'x': 0.5815525915339262,
+				'y': 0.20511290428136036,
+				'z': - 0.787226320556827
 			},
 			'minZoom': 0.5
 		}
@@ -9980,29 +9984,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6370648834150435,
-				'y': 0.7708101804720645,
-				'z': - 2.2036173090745034e-15
+				'x': - 0.5183108331666262,
+				'y': 0.8470867494658847,
+				'z': 0.11746454401835212
 			},
 			'orthogVtr': {
-				'x': - 0.5907206520335547,
-				'y': - 0.488223161619562,
-				'z': - 0.6424073907725927
+				'x': - 0.6972491912090607,
+				'y': - 0.3390490063995166,
+				'z': - 0.6315768651698789
 			},
-			'minZoom': 2.7
+			'minZoom': 1.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.13939309775118403,
-				'y': - 0.908097557965385,
-				'z': - 0.39487768931231476
+				'x': 0.3051203738714865,
+				'y': - 0.9078310462813257,
+				'z': - 0.2876531745979483
 			},
 			'orthogVtr': {
-				'x': 0.857538406556173,
-				'y': - 0.08870746912454451,
-				'z': 0.5067137912102034
+				'x': 0.8134519726868303,
+				'y': 0.09139464573448108,
+				'z': 0.5744065693069439
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -10018,26 +10022,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.19559353906031787,
+				'x': 0.1955935390603179,
 				'y': 0.9806850500939942,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.26162073868474217,
-				'y': - 0.05217916411188158,
+				'y': - 0.05217916411188159,
 				'z': 0.9637592665819796
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.19559353906031787,
+				'x': 0.1955935390603179,
 				'y': 0.9806850500939942,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.26162073868474217,
-				'y': - 0.05217916411188158,
+				'y': - 0.05217916411188159,
 				'z': 0.9637592665819796
 			},
 			'minZoom': 0.5
@@ -10056,27 +10060,27 @@ let allStars =
 		'serialNo': 146,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8885080660688013,
-				'y': - 0.45367168188511847,
-				'z': 0.06881439955566375
+				'x': 0.914762544378186,
+				'y': - 0.4039919397744798,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.33531987638112426,
-				'y': - 0.5395759835283126,
-				'z': 0.7722812560869269
+				'x': - 0.25513817897037816,
+				'y': - 0.5777116491315292,
+				'z': 0.7753410604949335
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9147625443781863,
-				'y': - 0.40399193977447984,
+				'x': 0.914762544378186,
+				'y': - 0.4039919397744798,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.25513817897037816,
+				'x': - 0.2551381789703782,
 				'y': - 0.5777116491315293,
-				'z': 0.7753410604949336
+				'z': 0.7753410604949337
 			},
 			'minZoom': 0.5
 		}
@@ -10094,27 +10098,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2275782897226278,
-				'y': - 0.15264345074015662,
-				'z': 0.9617214248383267
+				'x': - 0.7969703516490594,
+				'y': - 0.47607739773077634,
+				'z': 0.3717372324132555
 			},
 			'orthogVtr': {
-				'x': 0.8813067154475092,
-				'y': 0.452322885602703,
-				'z': - 0.13675701249723016
+				'x': 0.4396949661280278,
+				'y': - 0.035303360515830245,
+				'z': 0.8974530681311207
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9045685747384146,
-				'y': - 0.42632815247847955,
+				'x': - 0.9045685747384143,
+				'y': - 0.4263281524784795,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.10123783009165363,
-				'y': - 0.21480298484449617,
-				'z': 0.9713962010736035
+				'x': 0.10123783009165366,
+				'y': - 0.2148029848444962,
+				'z': 0.9713962010736036
 			},
 			'minZoom': 0.5
 		}
@@ -10132,26 +10136,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.003492856485760268,
-				'y': - 0.28694370062043895,
-				'z': - 0.9579410799354091
+				'x': 0.9702967493291679,
+				'y': - 0.2419177923205519,
+				'z': 1.176261122131172e-16
 			},
 			'orthogVtr': {
-				'x': - 0.9726236661484544,
-				'y': 0.2216147365420496,
-				'z': - 0.06992934001789201
+				'x': - 0.06732914851488785,
+				'y': - 0.27004733017955274,
+				'z': - 0.9604900963691171
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.970296749329168,
-				'y': 0.24191779232055202,
+				'x': - 0.9702967493291679,
+				'y': 0.24191779232055194,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.06732914851488798,
-				'y': 0.2700473301795528,
+				'x': 0.06732914851488796,
+				'y': 0.27004733017955274,
 				'z': 0.9604900963691171
 			},
 			'minZoom': 0.5
@@ -10170,27 +10174,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4527735049126842,
-				'y': - 0.4255466423234413,
-				'z': - 0.7835216706998783
+				'x': - 0.8874676190353084,
+				'y': - 0.4608700740597082,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7694388222546887,
-				'y': - 0.25752634509536826,
-				'z': 0.5845032766282315
+				'x': - 0.09716569923280426,
+				'y': 0.18710568683803483,
+				'z': 0.9775225260041158
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.8874676190353084,
-				'y': - 0.46087007405970815,
+				'y': - 0.4608700740597082,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.09716569923280424,
+				'x': - 0.09716569923280428,
 				'y': 0.18710568683803486,
-				'z': 0.9775225260041158
+				'z': 0.977522526004116
 			},
 			'minZoom': 0.5
 		}
@@ -10208,27 +10212,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8175170664702316,
-				'y': 0.49602596320835624,
-				'z': 0.29261594258196094
+				'x': - 0.22494156788842534,
+				'y': 0.890829437362403,
+				'z': 0.3947457467338708
 			},
 			'orthogVtr': {
-				'x': - 0.5677375824601412,
-				'y': - 0.7794061346634131,
-				'z': - 0.2649530424647957
+				'x': - 0.9695676394886927,
+				'y': - 0.24482359456621916,
+				'z': 0
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9947104369520906,
-				'y': - 0.00486136487277003,
-				'z': 0.1026036731806176
+				'x': - 0.22494156788842534,
+				'y': 0.890829437362403,
+				'z': 0.3947457467338708
 			},
 			'orthogVtr': {
-				'x': - 0.034803205690852754,
-				'y': - 0.9238463324922138,
-				'z': - 0.38117803034058284
+				'x': - 0.9695676394886927,
+				'y': - 0.24482359456621916,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -10246,27 +10250,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9581610102010178,
-				'y': 0.14152181056906898,
-				'z': - 0.24879520828146487
+				'x': 0.5523334634075486,
+				'y': - 0.6971276314194911,
+				'z': - 0.45710043831927405
 			},
 			'orthogVtr': {
-				'x': 0.036733926185446755,
-				'y': - 0.9228265620468167,
-				'z': - 0.383460239200696
+				'x': - 0.7838045980999698,
+				'y': - 0.6210075297428727,
+				'z': - 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8987954170053992,
-				'y': 0.42256676703000784,
-				'z': - 0.11663672565661948
+				'x': 0.16367480898995573,
+				'y': 0.9320623109783301,
+				'z': 0.3232188196189019
 			},
 			'orthogVtr': {
-				'x': 0.3340489502640644,
-				'y': - 0.8325110292889228,
-				'z': - 0.4419690995304705
+				'x': 0.9447922838934145,
+				'y': - 0.05382504008014635,
+				'z': - 0.32321881961890175
 			},
 			'minZoom': 0.5
 		}
@@ -10284,14 +10288,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.43285119930758353,
-				'y': 0.3332661359971586,
-				'z': - 0.8375998578411471
+				'x': 0.29725207686514676,
+				'y': 0.7456331191156242,
+				'z': - 0.5963828086701212
 			},
 			'orthogVtr': {
-				'x': - 0.720081739083991,
-				'y': - 0.6868121300171979,
-				'z': 0.09885032675219119
+				'x': - 0.7858238189973599,
+				'y': - 0.16373292588585336,
+				'z': - 0.5963828086701215
 			},
 			'minZoom': 0.5
 		},
@@ -10322,27 +10326,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3093421877703524,
-				'y': - 0.9124355347611679,
-				'z': - 0.2678970059006887
+				'x': 0.652472592349474,
+				'y': - 0.6626706576059034,
+				'z': - 0.36762360612577183
 			},
 			'orthogVtr': {
-				'x': 0.875543614059147,
-				'y': 0.3832198985348917,
-				'z': - 0.29422081715465764
+				'x': 0.6607183405105823,
+				'y': 0.7350263228457539,
+				'z': - 0.15227468350579978
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6889744025524909,
-				'y': 0.7049482266391818,
-				'z': - 0.16841101622432803
+				'x': 0.36073370038810476,
+				'y': 0.9326688573144839,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6225620305493572,
-				'y': 0.6945819559175602,
-				'z': 0.36051688536322013
+				'x': - 0.8556520359694154,
+				'y': 0.33094546125258467,
+				'z': 0.39791292391389865
 			},
 			'minZoom': 0.5
 		}
@@ -10360,27 +10364,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.04146529040224206,
-				'y': 0.3434798116612307,
-				'z': - 0.9382442372181262
+				'x': - 0.5517261663397154,
+				'y': - 0.4628121120259445,
+				'z': - 0.6938322465395836
 			},
 			'orthogVtr': {
-				'x': 0.6467713689089689,
-				'y': 0.7065286068916891,
-				'z': 0.2872353112054783
+				'x': 0.34004530775266484,
+				'y': 0.634796032074264,
+				'z': - 0.693832246539584
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6195840312650281,
-				'y': - 0.7823637520220383,
-				'z': 0.06342387344978982
+				'x': - 0.6305776565994455,
+				'y': - 0.7761261617788385,
+				'z': 1.2016564718048607e-16
 			},
 			'orthogVtr': {
-				'x': - 0.19012680544810118,
-				'y': 0.07118997750486825,
-				'z': - 0.9791750532733952
+				'x': - 0.14968097055429408,
+				'y': 0.12161099612121169,
+				'z': - 0.9812269730680724
 			},
 			'minZoom': 0.5
 		}
@@ -10398,27 +10402,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7842332993112,
-				'y': 0.2222728756137654,
-				'z': 0.5792865448272188
+				'x': 0.8875064898102429,
+				'y': - 0.11955747675572137,
+				'z': 0.44501487648898497
 			},
 			'orthogVtr': {
-				'x': 0.42815704294985335,
-				'y': - 0.8695849394954365,
-				'z': - 0.24597475393860152
+				'x': 0.10330804286595577,
+				'y': - 0.8895443822444722,
+				'z': - 0.4450148764889849
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7842332993112,
-				'y': 0.2222728756137654,
-				'z': 0.5792865448272188
+				'x': 0.8875064898102429,
+				'y': - 0.11955747675572137,
+				'z': 0.44501487648898497
 			},
 			'orthogVtr': {
-				'x': 0.42815704294985335,
-				'y': - 0.8695849394954365,
-				'z': - 0.24597475393860152
+				'x': 0.10330804286595577,
+				'y': - 0.8895443822444722,
+				'z': - 0.4450148764889849
 			},
 			'minZoom': 0.5
 		}
@@ -10436,26 +10440,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.27153746239909726,
-				'y': 0.825825033947767,
-				'z': 0.4942473265674064
+				'x': - 0.593652008003042,
+				'y': - 0.3140640306964062,
+				'z': 0.7409055796906129
 			},
 			'orthogVtr': {
-				'x': 0.5406543714133473,
-				'y': 0.5557416606425467,
-				'z': - 0.6315410179061238
+				'x': - 0.11669205717810849,
+				'y': 0.9445631607739595,
+				'z': 0.30689313954575187
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.11937138481954064,
+				'x': - 0.11937138481954065,
 				'y': - 0.9928496726525446,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.593119056598899,
-				'y': 0.07131134259219077,
+				'y': 0.07131134259219078,
 				'z': 0.8019504206102341
 			},
 			'minZoom': 0.5
@@ -10474,27 +10478,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8663719782446879,
-				'y': 0.0058764129549648825,
-				'z': - 0.4993646594255234
+				'x': - 0.9226034103478397,
+				'y': 0.2576504717319871,
+				'z': - 0.28708741113260344
 			},
 			'orthogVtr': {
-				'x': 0.3174965456768465,
-				'y': - 0.7653545786883107,
-				'z': - 0.5598466864813159
+				'x': 0.01440168111296436,
+				'y': - 0.7207068736765755,
+				'z': - 0.6930903215429121
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.33196220226452633,
-				'y': - 0.5718863940210736,
-				'z': - 0.7501646809876212
+				'x': 0.8578856922056176,
+				'y': - 0.5138405775227257,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8609329575942773,
-				'y': - 0.50867289654743,
-				'z': 0.00680638274109871
+				'x': 0.3397596213696264,
+				'y': 0.5672477626571042,
+				'z': 0.7501955581361952
 			},
 			'minZoom': 0.5
 		}
@@ -10512,27 +10516,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.893336751539196,
-				'y': 0.4064489412253217,
-				'z': - 0.19169952145535446
+				'x': - 0.7573869764962714,
+				'y': 0.6529662838415446,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2506899310465979,
-				'y': 0.8047655257461893,
-				'z': 0.5380585535444182
+				'x': 0.5359673133807581,
+				'y': 0.6216778308890296,
+				'z': 0.571187984439907
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.893336751539196,
-				'y': 0.4064489412253217,
-				'z': - 0.19169952145535446
+				'x': - 0.7573869764962714,
+				'y': 0.6529662838415446,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2506899310465979,
-				'y': 0.8047655257461893,
-				'z': 0.5380585535444182
+				'x': 0.5359673133807581,
+				'y': 0.6216778308890296,
+				'z': 0.571187984439907
 			},
 			'minZoom': 0.5
 		}
@@ -10550,29 +10554,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8956497258911741,
-				'y': 0.26261389035040317,
-				'z': - 0.35895057195398256
+				'x': - 0.8984067624547611,
+				'y': 0.27130103417858775,
+				'z': - 0.3453419146717978
 			},
 			'orthogVtr': {
-				'x': 0.17567085257771725,
-				'y': - 0.5325598160365149,
-				'z': - 0.8279612272913336
+				'x': 0.16097816345663712,
+				'y': - 0.5281872413410315,
+				'z': - 0.8337291340565467
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.02476389395179157,
-				'y': - 0.4621100006416107,
-				'z': - 0.8864767886771515
+				'x': 0.8916232958290977,
+				'y': - 0.4527779790745762,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9123789944374332,
-				'y': - 0.3728811611878922,
-				'z': 0.16889111918779953
+				'x': 0.1950809531173523,
+				'y': 0.3841589706449179,
+				'z': 0.9024219118593378
 			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -10588,27 +10592,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5391134902714206,
-				'y': - 0.3969974028148143,
-				'z': 0.7427985640573488
+				'x': - 0.4334781725214433,
+				'y': - 0.0593591481333616,
+				'z': 0.8992069647641479
 			},
 			'orthogVtr': {
-				'x': 0.7651778951483239,
-				'y': - 0.13765938837271394,
-				'z': - 0.6289297906517317
+				'x': 0.8296006512556041,
+				'y': - 0.41597299982299246,
+				'z': 0.372463720185656
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7132896617592628,
-				'y': - 0.4188059741705378,
-				'z': 0.5619781262882244
+				'x': - 0.4334781725214433,
+				'y': - 0.0593591481333616,
+				'z': 0.8992069647641479
 			},
 			'orthogVtr': {
-				'x': 0.606101002344996,
-				'y': - 0.03403822921252664,
-				'z': - 0.7946590299672349
+				'x': 0.8296006512556041,
+				'y': - 0.41597299982299246,
+				'z': 0.372463720185656
 			},
 			'minZoom': 0.5
 		}
@@ -10627,11 +10631,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.5260238689069874,
-				'y': - 0.8504698050725402,
+				'y': - 0.8504698050725401,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.23956020728763355,
+				'x': - 0.23956020728763353,
 				'y': - 0.1481703245923617,
 				'z': 0.9595084481100207
 			},
@@ -10640,11 +10644,11 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.5260238689069874,
-				'y': - 0.8504698050725402,
+				'y': - 0.8504698050725401,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.23956020728763355,
+				'x': - 0.23956020728763353,
 				'y': - 0.1481703245923617,
 				'z': 0.9595084481100207
 			},
@@ -10664,27 +10668,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5556002718545825,
-				'y': 0.5779358461567378,
-				'z': - 0.5977445069945934
+				'x': - 0.9843800938804622,
+				'y': 0.17605632840625807,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8198709627572822,
-				'y': - 0.26125620530756893,
-				'z': 0.5094671722650403
+				'x': - 0.10897654990561646,
+				'y': - 0.6093183210053041,
+				'z': 0.7854013593430722
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9313769277336682,
-				'y': 0.3140320602920549,
-				'z': - 0.18417622972066947
+				'x': - 0.9843800938804622,
+				'y': 0.17605632840625807,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3367745182504649,
-				'y': - 0.5510431128263399,
-				'z': 0.7635014156266019
+				'x': - 0.10897654990561646,
+				'y': - 0.6093183210053041,
+				'z': 0.7854013593430722
 			},
 			'minZoom': 0.5
 		}
@@ -10702,27 +10706,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0366582833134307,
-				'y': - 0.5079034218551519,
-				'z': - 0.8606336528002725
+				'x': 0.31334448358745787,
+				'y': - 0.870504662066204,
+				'z': 0.3795218938695285
 			},
 			'orthogVtr': {
-				'x': - 0.31120879431914295,
-				'y': 0.8125848354228876,
-				'z': - 0.4928031773225334
+				'x': - 0.0031587976148682306,
+				'y': - 0.4006015901271708,
+				'z': - 0.9162469033973379
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.04249639177333346,
-				'y': 0.28807456944023047,
-				'z': 0.9566645698091225
+				'x': - 0.28828373549836667,
+				'y': 0.9575450317593988,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.31046545714992146,
-				'y': - 0.913932734468593,
-				'z': 0.261415678151581
+				'x': 0.12283009095563714,
+				'y': 0.03697989784066116,
+				'z': 0.9917385017793371
 			},
 			'minZoom': 0.5
 		}
@@ -10740,27 +10744,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4573699784205302,
-				'y': 0.25936717972807033,
-				'z': 0.850612349381027
+				'x': - 0.18588579132378796,
+				'y': - 0.9230264058866063,
+				'z': 0.3368511935855105
 			},
 			'orthogVtr': {
-				'x': 0.12655621472040948,
-				'y': 0.9657701397189963,
-				'z': - 0.22643224536887838
+				'x': - 0.4366351397089838,
+				'y': 0.3847148953822775,
+				'z': 0.8132307200557044
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4573699784205302,
-				'y': 0.25936717972807033,
-				'z': 0.850612349381027
+				'x': - 0.18588579132378796,
+				'y': - 0.9230264058866063,
+				'z': 0.3368511935855105
 			},
 			'orthogVtr': {
-				'x': 0.12655621472040948,
-				'y': 0.9657701397189963,
-				'z': - 0.22643224536887838
+				'x': - 0.4366351397089838,
+				'y': 0.3847148953822775,
+				'z': 0.8132307200557044
 			},
 			'minZoom': 0.5
 		}
@@ -10778,27 +10782,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.024370935642562652,
-				'y': 0.9325893324674784,
-				'z': 0.36011552932880986
+				'x': 0.5723019342761593,
+				'y': 0.744939689083668,
+				'z': 0.34283429765951784
 			},
 			'orthogVtr': {
-				'x': - 0.9959462099973309,
-				'y': 0.008550245077558302,
-				'z': - 0.08954350954182204
+				'x': - 0.8154589454631717,
+				'y': 0.5611246112504348,
+				'z': 0.1420066157372269
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9723962978746425,
+				'x': 0.9723962978746427,
 				'y': - 0.2333354663991084,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.21667541529170006,
-				'y': 0.9029676239175655,
-				'z': 0.371081169779383
+				'y': 0.9029676239175656,
+				'z': 0.37108116977938305
 			},
 			'minZoom': 0.5
 		}
@@ -10816,27 +10820,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4604281787200303,
-				'y': - 0.887656612572752,
-				'z': - 0.008463474252521974
+				'x': - 0.5997257881282996,
+				'y': - 0.7286130641763157,
+				'z': 0.3308352789009814
 			},
 			'orthogVtr': {
-				'x': 0.4495444925993306,
-				'y': - 0.22493665425033682,
-				'z': - 0.8644728166624298
+				'x': 0.2332666663707521,
+				'y': - 0.5546654514038787,
+				'z': - 0.7987070172342345
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.036919078548366846,
-				'y': - 0.7523513974424039,
-				'z': - 0.6577266578188856
+				'x': - 0.5997257881282996,
+				'y': - 0.7286130641763157,
+				'z': 0.3308352789009814
 			},
 			'orthogVtr': {
-				'x': 0.6424339189558512,
-				'y': 0.5220135391308642,
-				'z': - 0.5610530498438596
+				'x': 0.2332666663707521,
+				'y': - 0.5546654514038787,
+				'z': - 0.7987070172342345
 			},
 			'minZoom': 0.5
 		}
@@ -10854,14 +10858,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8291804147483839,
-				'y': - 0.42111756642268533,
-				'z': - 0.36758650008934407
+				'x': - 0.4287181159681156,
+				'y': - 0.9034383083757016,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2680865545923288,
-				'y': - 0.8766310301882688,
-				'z': 0.3995593024294001
+				'x': 0.7586905416546572,
+				'y': - 0.36002943046084573,
+				'z': 0.5429249222551881
 			},
 			'minZoom': 0.5
 		},
@@ -10873,8 +10877,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.7586905416546572,
-				'y': - 0.3600294304608457,
-				'z': 0.5429249222551882
+				'y': - 0.36002943046084573,
+				'z': 0.5429249222551881
 			},
 			'minZoom': 0.5
 		}
@@ -10892,27 +10896,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.11304878233054655,
-				'y': - 0.8551913319332376,
-				'z': - 0.5058337262380157
+				'x': 0.04432847699073421,
+				'y': - 0.8607823034971039,
+				'z': - 0.5070392609196074
 			},
 			'orthogVtr': {
-				'x': - 0.9932471838051012,
-				'y': - 0.11062991615819695,
-				'z': - 0.03494357614878228
+				'x': - 0.9986766150515722,
+				'y': - 0.051429743817504994,
+				'z': - 9.367506770274758e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9884856947791573,
-				'y': - 0.14161875028444126,
-				'z': - 0.053293158893423696
+				'x': - 0.998676615051572,
+				'y': - 0.051429743817504835,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.14905041610190325,
-				'y': 0.8506087949996682,
-				'z': 0.5042307520660178
+				'x': - 0.04432847699073403,
+				'y': 0.8607823034971039,
+				'z': 0.5070392609196074
 			},
 			'minZoom': 0.5
 		}
@@ -10930,27 +10934,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4159612289763575,
-				'y': 0.909382348623767,
+				'x': - 0.4159612289763574,
+				'y': 0.9093823486237669,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2853178504715944,
-				'y': 0.13050744157357536,
-				'z': 0.9495059409483381
+				'x': 0.28531785047159436,
+				'y': 0.13050744157357533,
+				'z': 0.9495059409483382
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4159612289763575,
-				'y': 0.909382348623767,
+				'x': - 0.4159612289763574,
+				'y': 0.9093823486237669,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2853178504715944,
-				'y': 0.13050744157357536,
-				'z': 0.9495059409483381
+				'x': 0.28531785047159436,
+				'y': 0.13050744157357533,
+				'z': 0.9495059409483382
 			},
 			'minZoom': 0.5
 		}
@@ -10968,29 +10972,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7546826027928971,
-				'y': - 0.5190869555601467,
-				'z': - 0.4012516686682269
+				'x': 0.9054447740150585,
+				'y': - 0.3451454409542842,
+				'z': - 0.24707162078493056
 			},
 			'orthogVtr': {
-				'x': - 0.6550280395352366,
-				'y': - 0.5613412769785933,
-				'z': - 0.505800591322971
+				'x': - 0.42282067681755686,
+				'y': - 0.6822242455828819,
+				'z': - 0.5964836577764819
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8187145873722285,
-				'y': - 0.4578910184247872,
-				'z': - 0.34647112386147416
+				'x': 0.7371340831714259,
+				'y': 0.4982115750674302,
+				'z': 0.4565288270151753
 			},
 			'orthogVtr': {
-				'x': - 0.5729869003385321,
-				'y': - 0.6122835224947433,
-				'z': - 0.5447888582945422
+				'x': 0.674715426652347,
+				'y': - 0.5799487245795872,
+				'z': - 0.4565288270151753
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -11006,14 +11010,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7411290087424101,
-				'y': - 0.6696790224526558,
-				'z': - 0.047516305489249004
+				'x': - 0.39838825690371477,
+				'y': - 0.8525251539911873,
+				'z': 0.33836024969479195
 			},
 			'orthogVtr': {
-				'x': - 0.6117432597758706,
-				'y': - 0.7027783064879574,
-				'z': 0.3631429966951173
+				'x': - 0.8745220524617637,
+				'y': 0.4642932295387567,
+				'z': 0.14015340439152973
 			},
 			'minZoom': 0.5
 		},
@@ -11024,7 +11028,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7027278572612212,
+				'x': - 0.7027278572612213,
 				'y': - 0.6099532140197271,
 				'z': 0.3662384951586297
 			},
@@ -11044,27 +11048,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8440606069901793,
-				'y': - 0.2618261013142624,
-				'z': - 0.46798374373256196
+				'x': - 0.5994620186129447,
+				'y': - 0.5216933782545881,
+				'z': - 0.6070266117113886
 			},
 			'orthogVtr': {
-				'x': - 0.4859863043656155,
-				'y': 0.74237685286249,
-				'z': 0.4611875110007173
+				'x': - 0.7676368181269524,
+				'y': 0.5895017540947242,
+				'z': 0.25143865529224396
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8529883998270865,
-				'y': - 0.24791782924550995,
-				'z': - 0.45929025648561345
+				'x': - 0.966684858011022,
+				'y': 0.047947762377805514,
+				'z': - 0.25143865529224424
 			},
 			'orthogVtr': {
-				'x': - 0.4701401770365988,
-				'y': 0.7471365664573215,
-				'z': 0.4698458949468009
+				'x': - 0.11891754116104378,
+				'y': 0.7857336133056819,
+				'z': 0.6070266117113885
 			},
 			'minZoom': 0.5
 		}
@@ -11082,27 +11086,27 @@ let allStars =
 		'serialNo': 173,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2250170999525783,
-				'y': 0.4095277405321302,
-				'z': 0.8841121730094997
+				'x': 0.7214025343220927,
+				'y': - 0.6014003908197818,
+				'z': 0.34335980165924385
 			},
 			'orthogVtr': {
-				'x': - 0.6888019948894808,
-				'y': 0.7086340524109573,
-				'z': - 0.15293656070376493
+				'x': 0.06825882293490382,
+				'y': 0.5551511149439768,
+				'z': 0.8289438899394823
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.16499713332918203,
-				'y': 0.4689048603196927,
-				'z': 0.867700511675383
+				'x': 0.7214025343220927,
+				'y': - 0.6014003908197818,
+				'z': 0.34335980165924385
 			},
 			'orthogVtr': {
-				'x': - 0.7055897033176922,
-				'y': 0.6708229442038313,
-				'z': - 0.22834129740753079
+				'x': 0.06825882293490382,
+				'y': 0.5551511149439768,
+				'z': 0.8289438899394823
 			},
 			'minZoom': 0.5
 		}
@@ -11120,26 +11124,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5230471920686184,
-				'y': 0.6436314070158262,
-				'z': 0.5587130272080308
+				'x': 0.7080055632763841,
+				'y': 0.7062068552270574,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4892025539455595,
-				'y': - 0.3100833063732071,
-				'z': 0.8151866070549747
+				'x': - 0.10782219756346151,
+				'y': 0.10809682057684353,
+				'z': 0.9882759994524626
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7080055632763842,
-				'y': 0.7062068552270573,
+				'x': 0.7080055632763841,
+				'y': 0.7062068552270574,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1078221975634615,
-				'y': 0.10809682057684354,
+				'x': - 0.10782219756346151,
+				'y': 0.10809682057684353,
 				'z': 0.9882759994524626
 			},
 			'minZoom': 0.5
@@ -11158,27 +11162,27 @@ let allStars =
 		'serialNo': 175,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5534647288831828,
-				'y': - 0.09263202576763262,
-				'z': 0.8277053229769938
+				'x': 0.9229660772381438,
+				'y': 0.1006960868230936,
+				'z': 0.37147532672594635
 			},
 			'orthogVtr': {
-				'x': - 0.8084235455570928,
-				'y': - 0.2987742583488886,
-				'z': 0.5071344136784358
+				'x': - 0.32864183451969153,
+				'y': - 0.296153756937608,
+				'z': 0.8968207718687563
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.029283113643217697,
-				'y': - 0.23930324979967255,
-				'z': 0.9705031962289841
+				'x': 0.9229660772381438,
+				'y': 0.1006960868230936,
+				'z': 0.37147532672594635
 			},
 			'orthogVtr': {
-				'x': - 0.9792927725579283,
-				'y': - 0.20144652959298975,
-				'z': - 0.020123651029238656
+				'x': - 0.32864183451969153,
+				'y': - 0.296153756937608,
+				'z': 0.8968207718687563
 			},
 			'minZoom': 0.5
 		}
@@ -11196,14 +11200,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.02253492547858521,
-				'y': 0.5456237177757128,
-				'z': 0.8377272442354278
+				'x': - 0.6882570269255176,
+				'y': - 0.33393503662231583,
+				'z': 0.6440416571959456
 			},
 			'orthogVtr': {
-				'x': 0.732684341861716,
-				'y': 0.5791211259465054,
-				'z': - 0.35748059621903405
+				'x': 0.2522626261722267,
+				'y': 0.7222007416452793,
+				'z': 0.6440416571959457
 			},
 			'minZoom': 0.5
 		},
@@ -11214,8 +11218,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3082945973320172,
-				'y': 0.27454531292391327,
+				'x': - 0.30829459733201714,
+				'y': 0.2745453129239132,
 				'z': 0.9108124463397501
 			},
 			'minZoom': 0.5
@@ -11234,27 +11238,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.597912459967755,
-				'y': - 0.2656017252803976,
-				'z': - 0.7562780003037138
+				'x': 0.4533504170629222,
+				'y': - 0.6704058884755006,
+				'z': - 0.5873919850034125
 			},
 			'orthogVtr': {
-				'x': 0.7084927481863175,
-				'y': - 0.6163892856128226,
-				'z': - 0.3436601145741441
+				'x': 0.8086622801677887,
+				'y': 0.03218652804488342,
+				'z': 0.5873919850034122
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.42819644288608383,
-				'y': - 0.3941710073786607,
-				'z': - 0.8131894141230547
+				'x': - 0.892377736155361,
+				'y': 0.4512892376450306,
+				'z': 1.0173112935957859e-16
 			},
 			'orthogVtr': {
-				'x': 0.822258530096829,
-				'y': - 0.5432395832708634,
-				'z': - 0.16965159843249702
+				'x': - 0.25124342783747716,
+				'y': - 0.49680786213180694,
+				'z': - 0.8306977116210792
 			},
 			'minZoom': 0.5
 		}
@@ -11272,26 +11276,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.37068795167685836,
-				'y': 0.9072362273846082,
-				'z': 0.19877844501494263
+				'x': - 0.3865595515976046,
+				'y': 0.9222644485551089,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.11701817489434273,
-				'y': - 0.16669829285203433,
-				'z': 0.9790395425643513
+				'x': 0.040920946257959494,
+				'y': 0.01715167776575233,
+				'z': 0.9990151631017284
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3865595515976045,
-				'y': 0.9222644485551088,
+				'x': - 0.3865595515976046,
+				'y': 0.9222644485551089,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.04092094625795949,
-				'y': 0.017151677765752327,
+				'x': 0.040920946257959494,
+				'y': 0.01715167776575233,
 				'z': 0.9990151631017284
 			},
 			'minZoom': 0.5
@@ -11310,27 +11314,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3888663761279889,
-				'y': 0.8741197247482096,
-				'z': - 0.29102860396050384
+				'x': - 0.2727527883569597,
+				'y': 0.9012539649498739,
+				'z': - 0.3366707696038303
 			},
 			'orthogVtr': {
-				'x': - 0.8864036219623739,
-				'y': - 0.2688714434147187,
-				'z': 0.3768245823829316
+				'x': - 0.92872727749024,
+				'y': - 0.15530111699511928,
+				'z': 0.33667076960383013
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7033548009233042,
-				'y': 0.7004111741384098,
-				'z': - 0.12131039180628193
+				'x': - 0.8495747020210146,
+				'y': 0.5274683172342244,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6649965891108531,
-				'y': - 0.5880487508870794,
-				'z': 0.4604109067464377
+				'x': - 0.46384400955152344,
+				'y': - 0.747097263140413,
+				'z': 0.4761243684283242
 			},
 			'minZoom': 0.5
 		}
@@ -11348,27 +11352,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32445465211184166,
-				'y': 0.8044635672469423,
-				'z': - 0.4975616019100631
+				'x': 0.9640112302711165,
+				'y': 0.18164184952717566,
+				'z': - 0.1941354846789102
 			},
 			'orthogVtr': {
-				'x': - 0.9425857227735307,
-				'y': 0.3189763896796696,
-				'z': - 0.09892531551844702
+				'x': - 0.2538129507426363,
+				'y': 0.8461168989572889,
+				'z': - 0.46868452004969935
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.06272149180563864,
-				'y': 0.8602644410666411,
-				'z': - 0.5059754004909474
+				'x': - 0.987760255927413,
+				'y': 0.15597973204942853,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9948892805328593,
-				'y': 0.09408857336069862,
-				'z': 0.036642323121737035
+				'x': - 0.13441853616122654,
+				'y': - 0.8512214114967624,
+				'z': 0.5073004688995787
 			},
 			'minZoom': 0.5
 		}
@@ -11386,27 +11390,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4203006580111701,
-				'y': 0.5891936030039465,
-				'z': 0.6900711956418739
+				'x': 0.9613516833241937,
+				'y': 0.030750627482478615,
+				'z': 0.273600694222754
 			},
 			'orthogVtr': {
-				'x': - 0.8899887485177066,
-				'y': 0.41588507120261314,
-				'z': 0.18697495838396078
+				'x': - 0.21103449145216818,
+				'y': 0.7205302860944905,
+				'z': 0.6605305066672668
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4203006580111701,
-				'y': 0.5891936030039465,
-				'z': 0.6900711956418739
+				'x': 0.9613516833241937,
+				'y': 0.030750627482478615,
+				'z': 0.273600694222754
 			},
 			'orthogVtr': {
-				'x': - 0.8899887485177066,
-				'y': 0.41588507120261314,
-				'z': 0.18697495838396078
+				'x': - 0.21103449145216818,
+				'y': 0.7205302860944905,
+				'z': 0.6605305066672668
 			},
 			'minZoom': 0.5
 		}
@@ -11424,27 +11428,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7361066006867353,
-				'y': 0.33631053637178876,
-				'z': 0.587403009483897
+				'x': - 0.9312169444854629,
+				'y': 0.3644653650254826,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.571037161443254,
-				'y': - 0.15737163491127837,
-				'z': 0.805698907021837
+				'x': 0.02777354185025304,
+				'y': 0.07096200424290926,
+				'z': 0.997092284759501
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6605414812121257,
-				'y': 0.3144788323188235,
-				'z': 0.6817536326426727
+				'x': - 0.9312169444854629,
+				'y': 0.3644653650254826,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6569789333927235,
-				'y': - 0.1974175077664548,
-				'z': 0.7276022324769499
+				'x': 0.02777354185025304,
+				'y': 0.07096200424290926,
+				'z': 0.997092284759501
 			},
 			'minZoom': 0.5
 		}
@@ -11462,26 +11466,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7828497919043951,
-				'y': 0.5442490859366824,
-				'z': 0.301561164230958
+				'x': 0.7079721211394165,
+				'y': 0.7062403809535075,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.07772927045542471,
-				'y': - 0.5664073618561523,
-				'z': 0.8204516201151784
+				'x': 0.34303223151716034,
+				'y': - 0.3438733653809282,
+				'z': 0.8741166951397006
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7079721211394164,
-				'y': 0.7062403809535074,
+				'x': 0.7079721211394165,
+				'y': 0.7062403809535075,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3430322315171603,
-				'y': - 0.34387336538092816,
+				'x': 0.34303223151716034,
+				'y': - 0.3438733653809282,
 				'z': 0.8741166951397006
 			},
 			'minZoom': 0.5
@@ -11500,27 +11504,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12457957771186379,
-				'y': - 0.9148185550492218,
-				'z': - 0.3841704571603438
+				'x': - 0.412328398057953,
+				'y': - 0.911035285900037,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8179709018207811,
-				'y': - 0.31384638581295915,
-				'z': 0.4821037750180364
+				'x': - 0.7173435436130519,
+				'y': 0.32466482777664823,
+				'z': 0.6164503143331415
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.11091053902186143,
-				'y': - 0.9199291378885706,
-				'z': - 0.3760707826958532
+				'x': - 0.412328398057953,
+				'y': - 0.911035285900037,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8199361680900829,
-				'y': - 0.2985346274953618,
-				'z': 0.4884483150180349
+				'x': - 0.7173435436130519,
+				'y': 0.32466482777664823,
+				'z': 0.6164503143331415
 			},
 			'minZoom': 0.5
 		}
@@ -11538,27 +11542,27 @@ let allStars =
 		'serialNo': 185,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.47929949766038493,
-				'y': 0.8323889932061437,
-				'z': - 0.27820955327192654
+				'x': - 0.9296737017598564,
+				'y': 0.2936138516892467,
+				'z': 0.22248081794242514
 			},
 			'orthogVtr': {
-				'x': 0.8078637341466803,
-				'y': 0.2945593442516372,
-				'z': - 0.5104811257672777
+				'x': 0.13445679478197098,
+				'y': 0.8327229727784008,
+				'z': - 0.5371162080444619
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4356524730102571,
-				'y': - 0.8468777610838089,
-				'z': 0.3049671794500555
+				'x': - 0.4799926038751541,
+				'y': - 0.6569745542475425,
+				'z': 0.5813703942379524
 			},
 			'orthogVtr': {
-				'x': - 0.8322131602942618,
-				'y': - 0.24986936802731025,
-				'z': 0.49496116489545905
+				'x': - 0.8074521172379605,
+				'y': 0.5899331134695992,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -11576,27 +11580,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7272369210849935,
-				'y': - 0.5881676321473015,
-				'z': 0.3538153432301308
+				'x': - 0.2206947602631441,
+				'y': 0.21332702486409355,
+				'z': 0.9517275887852721
 			},
 			'orthogVtr': {
-				'x': - 0.05349795747715594,
-				'y': - 0.4653362895753993,
-				'z': - 0.8835157645169509
+				'x': - 0.6950031608818784,
+				'y': - 0.7190066803334986,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7291969749213334,
-				'y': - 0.622281940869275,
-				'z': 0.28466991030585653
+				'x': - 0.2206947602631441,
+				'y': 0.21332702486409355,
+				'z': 0.9517275887852721
 			},
 			'orthogVtr': {
-				'x': 0.0027097248910238625,
-				'y': - 0.41862180063815546,
-				'z': - 0.9081566194338306
+				'x': - 0.6950031608818784,
+				'y': - 0.7190066803334986,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -11614,14 +11618,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9777213474894891,
-				'y': 0.17956540625073977,
-				'z': - 0.10870709057528961
+				'x': 0.9231911079453973,
+				'y': 0.3843412262697688,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.11333276914238627,
-				'y': 0.8874948995784276,
-				'z': 0.44666372883948746
+				'x': - 0.3413232018317735,
+				'y': 0.8198614234668973,
+				'z': 0.45970177093648384
 			},
 			'minZoom': 0.5
 		},
@@ -11632,8 +11636,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3413232018317736,
-				'y': 0.8198614234668974,
+				'x': - 0.3413232018317735,
+				'y': 0.8198614234668973,
 				'z': 0.45970177093648384
 			},
 			'minZoom': 0.5
@@ -11652,27 +11656,27 @@ let allStars =
 		'serialNo': 188,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.188712194481516,
-				'y': - 0.335720112887972,
-				'z': 0.9228649486552503
+				'x': 0.6690908863064953,
+				'y': - 0.34260229944490705,
+				'z': 0.6595006067295549
 			},
 			'orthogVtr': {
-				'x': - 0.9748965592424284,
-				'y': 0.17712795284886584,
-				'z': - 0.13491622251176605
+				'x': - 0.7337254114655865,
+				'y': - 0.16341961416245304,
+				'z': 0.6595006067295551
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.49048172600162004,
-				'y': - 0.26147365555941227,
-				'z': 0.8312997076306894
+				'x': 0.6690908863064953,
+				'y': - 0.34260229944490705,
+				'z': 0.6595006067295549
 			},
 			'orthogVtr': {
-				'x': - 0.8634021484958369,
-				'y': 0.2751614677354745,
-				'z': - 0.42287456372597376
+				'x': - 0.7337254114655865,
+				'y': - 0.16341961416245304,
+				'z': 0.6595006067295551
 			},
 			'minZoom': 0.5
 		}
@@ -11690,27 +11694,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5350377550842286,
-				'y': - 0.696596222632424,
-				'z': - 0.4780045012849434
+				'x': - 0.9940283118916301,
+				'y': - 0.10912247778471657,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8422703870037784,
-				'y': 0.39583121241259234,
-				'z': 0.36592109321065724
+				'x': - 0.08713506382014978,
+				'y': 0.7937385784676894,
+				'z': 0.6019855062251498
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5350377550842286,
-				'y': - 0.696596222632424,
-				'z': - 0.4780045012849434
+				'x': - 0.9940283118916301,
+				'y': - 0.10912247778471657,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8422703870037784,
-				'y': 0.39583121241259234,
-				'z': 0.36592109321065724
+				'x': - 0.08713506382014978,
+				'y': 0.7937385784676894,
+				'z': 0.6019855062251498
 			},
 			'minZoom': 0.5
 		}
@@ -11728,27 +11732,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32404130085511307,
-				'y': - 0.11489231342426767,
-				'z': - 0.9390404632688338
+				'x': 0.02075617059099201,
+				'y': 0.041156558583276874,
+				'z': - 0.9989370946500982
 			},
 			'orthogVtr': {
-				'x': - 0.8322616387494225,
-				'y': 0.437335383034912,
-				'z': - 0.34070269651388585
+				'x': - 0.8928781447522084,
+				'y': 0.45029836622383457,
+				'z': - 1.8388068845354155e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8330889882411564,
-				'y': 0.43762826193726534,
-				'z': - 0.33829608632837405
+				'x': - 0.8928781447522082,
+				'y': 0.45029836622383446,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3219082752354686,
-				'y': 0.11377163658856984,
-				'z': 0.9399101430684129
+				'x': - 0.020756170590991843,
+				'y': - 0.04115655858327695,
+				'z': 0.998937094650098
 			},
 			'minZoom': 0.5
 		}
@@ -11766,27 +11770,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7172411653220852,
-				'y': 0.01472200775141029,
-				'z': 0.6966694863815873
+				'x': - 0.13526282143233728,
+				'y': 0.953960259736824,
+				'z': 0.2677009375796341
 			},
 			'orthogVtr': {
-				'x': - 0.08186730970285355,
-				'y': - 0.9946331664648376,
-				'z': - 0.06326616607751365
+				'x': - 0.7091129069257797,
+				'y': - 0.28190724748922935,
+				'z': 0.6462872341647459
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7165704986353806,
-				'y': - 0.2174874068346349,
-				'z': 0.6627412378551586
+				'x': - 0.13526282143233728,
+				'y': 0.953960259736824,
+				'z': 0.2677009375796341
 			},
 			'orthogVtr': {
-				'x': 0.08754350984514898,
-				'y': - 0.9706755900981789,
-				'z': - 0.2238862047370141
+				'x': - 0.7091129069257797,
+				'y': - 0.28190724748922935,
+				'z': 0.6462872341647459
 			},
 			'minZoom': 0.5
 		}
@@ -11804,25 +11808,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.04691780181733873,
-				'y': 0.6350141672105337,
-				'z': - 0.7710743980411626
+				'x': - 0.29271107608776015,
+				'y': 0.9562009338708811,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3982756959058755,
-				'y': 0.7198048195098253,
-				'z': 0.5685573778090638
+				'x': - 0.2741259491770634,
+				'y': - 0.0839151047911776,
+				'z': 0.9580256881606357
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.29271107608776015,
-				'y': 0.9562009338708812,
+				'y': 0.9562009338708811,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2741259491770635,
+				'x': - 0.27412594917706345,
 				'y': - 0.08391510479117761,
 				'z': 0.9580256881606359
 			},
@@ -11842,14 +11846,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7975236189186269,
-				'y': - 0.5826325522159095,
-				'z': - 0.15651002001569184
+				'x': - 0.8609409981089529,
+				'y': - 0.5087048238174668,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.41931180904055,
-				'y': 0.3488155113344531,
-				'z': 0.8381559197736572
+				'x': - 0.26579487148754743,
+				'y': 0.44983591905713854,
+				'z': 0.8526433792723296
 			},
 			'minZoom': 0.5
 		},
@@ -11880,27 +11884,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9112865582849683,
-				'y': - 0.10112741902875622,
-				'z': - 0.39916168880507474
+				'x': - 0.9851534584025815,
+				'y': 0.17167604200188497,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3855868543713384,
-				'y': 0.5497397161610278,
-				'z': 0.741018908133395
+				'x': 0.09269885097604892,
+				'y': 0.5319472220124775,
+				'z': 0.8416882297032129
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8091400870181996,
-				'y': 0.41312253382043634,
-				'z': 0.4178780822560123
+				'x': - 0.87468880213304,
+				'y': 0.36217537018489887,
+				'z': 0.32210014072412163
 			},
 			'orthogVtr': {
-				'x': 0.5695724125649231,
-				'y': 0.37652394672053385,
-				'z': 0.7306278015453324
+				'x': 0.46264447797192426,
+				'y': 0.42575757378543067,
+				'z': 0.7776185281784569
 			},
 			'minZoom': 0.5
 		}
@@ -11918,27 +11922,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8403299374867219,
-				'y': 0.5420056786859148,
-				'z': 0.00868564538665919
+				'x': 0.6814011450847339,
+				'y': 0.6495784291937903,
+				'z': 0.3372541234786332
 			},
 			'orthogVtr': {
-				'x': - 0.2625931731950377,
-				'y': 0.39300460178279284,
-				'z': 0.881244692675598
+				'x': - 0.557496240276372,
+				'y': 0.16208219234807608,
+				'z': 0.8142034788683665
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8584325776097534,
-				'y': 0.5092996235682962,
-				'z': - 0.060888448259634735
+				'x': 0.8428771461331344,
+				'y': 0.5381060457999545,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1954561028552232,
-				'y': 0.4345534100469383,
-				'z': 0.8791815771916662
+				'x': - 0.254298436824806,
+				'y': 0.3983273229691481,
+				'z': 0.8812874949780531
 			},
 			'minZoom': 0.5
 		}
@@ -11956,27 +11960,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9466026103174238,
-				'y': - 0.320606649104188,
-				'z': - 0.03398344730046826
+				'x': - 0.03810706120368762,
+				'y': - 0.9067872415393398,
+				'z': 0.41986277575881104
 			},
 			'orthogVtr': {
-				'x': - 0.2713214466033814,
-				'y': 0.8491225561333309,
-				'z': - 0.4531838007681286
+				'x': - 0.9839815451181646,
+				'y': - 0.039174447867107776,
+				'z': - 0.17391285605491305
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.9236633508822771,
-				'y': 0.3832049245989975,
+				'y': 0.3832049245989974,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.34134710117948175,
+				'x': 0.34134710117948164,
 				'y': - 0.8227707606297725,
-				'z': 0.45445619367445156
+				'z': 0.4544561936744515
 			},
 			'minZoom': 0.5
 		}
@@ -11994,27 +11998,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.691512504744288,
-				'y': - 0.5737274852089428,
-				'z': 0.43891596974603647
+				'x': - 0.344021550083305,
+				'y': - 0.7676949597632327,
+				'z': 0.5406418609693562
 			},
 			'orthogVtr': {
-				'x': 0.721749094806624,
-				'y': 0.5738311543436606,
-				'z': - 0.3870349473244522
+				'x': 0.9384883979837894,
+				'y': - 0.2628495191810023,
+				'z': 0.2239411912001366
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9089882457630996,
-				'y': - 0.353285365414091,
-				'z': 0.22120085815555782
+				'x': - 0.9987015699899676,
+				'y': - 0.05094285130981246,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.41575433748359464,
-				'y': - 0.7305031632811646,
-				'z': 0.541768824591993
+				'x': 0.041309492510478975,
+				'y': - 0.8098458167330258,
+				'z': 0.5851865334647959
 			},
 			'minZoom': 0.5
 		}
@@ -12032,27 +12036,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3253876850769428,
-				'y': 0.7266060708783717,
-				'z': 0.6051169078475356
+				'x': - 0.7886878754263742,
+				'y': 0.6147938151571077,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7875471344943193,
-				'y': - 0.1459391870000444,
-				'z': 0.5987246985447923
+				'x': 0.32261287916848175,
+				'y': 0.4138637377013206,
+				'z': 0.8512565634463648
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.39710058924705455,
-				'y': 0.7370171269490597,
-				'z': 0.5469157856593607
+				'x': - 0.7886878754263742,
+				'y': 0.6147938151571077,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7539355122751464,
-				'y': - 0.07784846256216613,
-				'z': 0.65231959974166
+				'x': 0.32261287916848175,
+				'y': 0.4138637377013206,
+				'z': 0.8512565634463648
 			},
 			'minZoom': 0.5
 		}
@@ -12070,27 +12074,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.327103750923894,
-				'y': - 0.8151359751318231,
-				'z': - 0.47807580798175836
+				'x': - 0.6624236529681647,
+				'y': - 0.749129430731641,
+				'z': 1.0422776065332911e-16
 			},
 			'orthogVtr': {
-				'x': 0.6974989223574541,
-				'y': 0.13306887456126348,
-				'z': - 0.7041220973192002
+				'x': 0.39331477794077735,
+				'y': - 0.34779171833555345,
+				'z': - 0.8510842532385381
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5419482029530622,
-				'y': - 0.8125915746637409,
-				'z': - 0.214445979448085
+				'x': - 0.6168740303713843,
+				'y': 0.034638228309058106,
+				'z': 0.7862993220097382
 			},
 			'orthogVtr': {
-				'x': 0.5475342508685982,
-				'y': - 0.14781378865522463,
-				'z': - 0.8236245066832043
+				'x': - 0.4614846056063571,
+				'y': - 0.825199476775597,
+				'z': - 0.32569584326120293
 			},
 			'minZoom': 0.5
 		}
@@ -12107,14 +12111,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8608418922291039,
-				'y': 0.2781332171487003,
-				'z': 0.42613747793632273
+				'x': - 0.8784453399693612,
+				'y': 0.3123625835726138,
+				'z': 0.3616122247241579
 			},
 			'orthogVtr': {
-				'x': 0.26682303211531166,
-				'y': - 0.4663585153554901,
-				'z': 0.8433950466348584
+				'x': 0.201437530192131,
+				'y': - 0.444159844774271,
+				'z': 0.873009137248969
 			},
 			'minZoom': 1.8
 		}
@@ -12132,14 +12136,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7322811207340305,
-				'y': 0.6031636045914418,
-				'z': - 0.3161613928245685
+				'x': 0.9684991982293293,
+				'y': 0.24901667219113352,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6633652090110636,
-				'y': - 0.5268084731417134,
-				'z': 0.5314314933270372
+				'x': 0.19569962529071483,
+				'y': - 0.7611334956816039,
+				'z': 0.6183667669050269
 			},
 			'minZoom': 0.5
 		},
@@ -12170,27 +12174,27 @@ let allStars =
 		'serialNo': 202,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7770142266089696,
-				'y': - 0.3171793459309049,
-				'z': 0.5437335323134929
+				'x': 0.4176811857875704,
+				'y': - 0.33093839326463514,
+				'z': 0.846180953994186
 			},
 			'orthogVtr': {
-				'x': - 0.6228525831078994,
-				'y': 0.26235208821652756,
-				'z': - 0.737038697440131
+				'x': - 0.904012652387126,
+				'y': - 0.24476751324501977,
+				'z': 0.3504996273661959
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7636801949673635,
-				'y': - 0.322651902152295,
-				'z': 0.5591853984611148
+				'x': 0.4176811857875704,
+				'y': - 0.33093839326463514,
+				'z': 0.846180953994186
 			},
 			'orthogVtr': {
-				'x': - 0.6391314484920357,
-				'y': 0.25559167770926183,
-				'z': - 0.7253853361036722
+				'x': - 0.904012652387126,
+				'y': - 0.24476751324501977,
+				'z': 0.3504996273661959
 			},
 			'minZoom': 0.5
 		}
@@ -12208,27 +12212,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.13339165663361865,
-				'y': - 0.4909000020769184,
-				'z': - 0.8609435834602756
+				'x': - 0.8433254408825652,
+				'y': - 0.5374032012932441,
+				'z': 1.1379989040096002e-16
 			},
 			'orthogVtr': {
-				'x': 0.8560526683641541,
-				'y': 0.3806552169653283,
-				'z': - 0.349679045388326
+				'x': 0.1985490010880847,
+				'y': - 0.3115750398889688,
+				'z': - 0.9292466242527391
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8433254408825652,
-				'y': 0.5374032012932443,
+				'y': 0.5374032012932441,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.19854900108808488,
-				'y': 0.3115750398889688,
-				'z': 0.9292466242527392
+				'x': - 0.1985490010880848,
+				'y': 0.31157503988896873,
+				'z': 0.9292466242527391
 			},
 			'minZoom': 0.5
 		}
@@ -12246,14 +12250,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9851612937669852,
-				'y': - 0.1716102527730228,
-				'z': - 0.0026732763678276907
+				'x': 0.2610723024614308,
+				'y': - 0.7205149930505242,
+				'z': 0.642416841059518
 			},
 			'orthogVtr': {
-				'x': 0.121501468241685,
-				'y': 0.7083340452567729,
-				'z': - 0.6953418393461527
+				'x': 0.9576777299326809,
+				'y': 0.10975127933672435,
+				'z': - 0.2660977682637333
 			},
 			'minZoom': 0.5
 		},
@@ -12265,7 +12269,7 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.12528804404053373,
-				'y': - 0.707669051229929,
+				'y': - 0.7076690512299288,
 				'z': 0.6953469780993009
 			},
 			'minZoom': 0.5
@@ -12284,27 +12288,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9567109815023221,
-				'y': - 0.2869198074138596,
-				'z': 0.048796741555734456
+				'x': - 0.42873975387819224,
+				'y': - 0.8348857372668248,
+				'z': - 0.34517825706857297
 			},
 			'orthogVtr': {
-				'x': - 0.22827958926477,
-				'y': 0.8437852172240099,
-				'z': 0.48571075376126727
+				'x': - 0.8852060192104979,
+				'y': 0.3118690019873833,
+				'z': 0.34517825706857286
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9567109815023221,
-				'y': - 0.2869198074138596,
-				'z': 0.048796741555734456
+				'x': - 0.42873975387819224,
+				'y': - 0.8348857372668248,
+				'z': - 0.34517825706857297
 			},
 			'orthogVtr': {
-				'x': - 0.22827958926477,
-				'y': 0.8437852172240099,
-				'z': 0.48571075376126727
+				'x': - 0.8852060192104979,
+				'y': 0.3118690019873833,
+				'z': 0.34517825706857286
 			},
 			'minZoom': 0.5
 		}
@@ -12322,27 +12326,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9740235635580278,
-				'y': 0.2252578850565093,
-				'z': - 0.02317289048843517
+				'x': - 0.8247234416072541,
+				'y': 0.5019170343155314,
+				'z': 0.2605964994534425
 			},
 			'orthogVtr': {
-				'x': - 0.14967769867960398,
-				'y': - 0.717224808913015,
-				'z': - 0.680577078660211
+				'x': - 0.5394038938604245,
+				'y': - 0.5596711820027399,
+				'z': - 0.6291356032874535
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9839862522051925,
-				'y': 0.07295465104743548,
-				'z': - 0.1626304841096096
+				'x': - 0.9645836893111319,
+				'y': - 0.040838349471274404,
+				'z': - 0.2605964994534423
 			},
 			'orthogVtr': {
-				'x': 0.053817946072670014,
-				'y': - 0.7482179897536475,
-				'z': - 0.6612665638678021
+				'x': 0.20175138701686204,
+				'y': - 0.7506562265863811,
+				'z': - 0.6291356032874535
 			},
 			'minZoom': 0.5
 		}
@@ -12360,27 +12364,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7417857934303139,
-				'y': - 0.4200434843699221,
-				'z': - 0.5227975783258133
+				'x': 0.7319822167706826,
+				'y': - 0.04973031762917471,
+				'z': 0.6795063869015352
 			},
 			'orthogVtr': {
-				'x': - 0.5902184272501969,
-				'y': - 0.03875121104793383,
-				'z': - 0.8063129366298316
+				'x': 0.6023337858133259,
+				'y': - 0.41888552210336416,
+				'z': - 0.6795063869015351
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7417857934303139,
-				'y': - 0.4200434843699221,
-				'z': - 0.5227975783258133
+				'x': 0.7319822167706826,
+				'y': - 0.04973031762917471,
+				'z': 0.6795063869015352
 			},
 			'orthogVtr': {
-				'x': - 0.5902184272501969,
-				'y': - 0.03875121104793383,
-				'z': - 0.8063129366298316
+				'x': 0.6023337858133259,
+				'y': - 0.41888552210336416,
+				'z': - 0.6795063869015351
 			},
 			'minZoom': 0.5
 		}
@@ -12398,27 +12402,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.890069004981765,
-				'y': 0.32553365047048055,
-				'z': 0.3190689718260516
+				'x': 0.9552868932226537,
+				'y': - 0.02008197126829253,
+				'z': 0.2949977390879292
 			},
 			'orthogVtr': {
-				'x': - 0.3473253306815863,
-				'y': 0.9376649491048654,
-				'z': 0.012229386210969709
+				'x': - 0.01687218418915983,
+				'y': 0.9923630529188631,
+				'z': 0.12219206439961999
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1937705257236249,
-				'y': 0.9636151551370516,
-				'z': 0.18411631147452986
+				'x': 0.9552868932226537,
+				'y': - 0.02008197126829253,
+				'z': 0.2949977390879292
 			},
 			'orthogVtr': {
-				'x': - 0.9355804093305358,
-				'y': 0.2379780392361085,
-				'z': - 0.2608749710459873
+				'x': - 0.01687218418915983,
+				'y': 0.9923630529188631,
+				'z': 0.12219206439961999
 			},
 			'minZoom': 0.5
 		}
@@ -12435,14 +12439,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7180196122554492,
-				'y': 0.5415891419419788,
-				'z': 0.43718307120368427
+				'x': 0.041194416982444235,
+				'y': 0.7964661068934034,
+				'z': 0.6032783441990457
 			},
 			'orthogVtr': {
-				'x': 0.695324989195929,
-				'y': - 0.5862656706368067,
-				'z': - 0.4157111050145961
+				'x': 0.9986651211458526,
+				'y': - 0.051652452088349114,
+				'z': 3.8163916471489756e-17
 			},
 			'minZoom': 1.8
 		}
@@ -12460,26 +12464,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8703726649297904,
+				'x': - 0.8703726649297905,
 				'y': - 0.49239356630952735,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4429197987921655,
-				'y': - 0.7829210452814246,
+				'x': 0.44291979879216536,
+				'y': - 0.7829210452814245,
 				'z': 0.43687147846174323
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8703726649297904,
+				'x': - 0.8703726649297905,
 				'y': - 0.49239356630952735,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4429197987921655,
-				'y': - 0.7829210452814246,
+				'x': 0.44291979879216536,
+				'y': - 0.7829210452814245,
 				'z': 0.43687147846174323
 			},
 			'minZoom': 0.5
@@ -12498,14 +12502,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.644202119503907,
-				'y': - 0.7046410216478736,
-				'z': 0.297463711799801
+				'x': 0.8082699190321311,
+				'y': - 0.5018586418891398,
+				'z': 0.30795720733403964
 			},
 			'orthogVtr': {
-				'x': - 0.718717351716467,
-				'y': - 0.690718746401459,
-				'z': - 0.07970559397724604
+				'x': - 0.5274947776229165,
+				'y': - 0.8495582732105845,
+				'z': 0
 			},
 			'minZoom': 0.5
 		},
@@ -12536,25 +12540,25 @@ let allStars =
 		'serialNo': 212,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2798217577059363,
-				'y': 0.07869075095717341,
-				'z': - 0.9568215871457733
+				'x': - 0.6883098487835725,
+				'y': 0.16247982676182454,
+				'z': - 0.7069864623618923
 			},
 			'orthogVtr': {
-				'x': 0.93641648710016,
-				'y': - 0.19741326295156963,
-				'z': - 0.29008992794961114
+				'x': 0.6938339898464037,
+				'y': - 0.13698370914395966,
+				'z': - 0.7069864623618927
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9773232808704613,
-				'y': - 0.21175269695708115,
+				'x': 0.9773232808704614,
+				'y': - 0.21175269695708118,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0039061576057592942,
+				'x': - 0.003906157605759294,
 				'y': - 0.01802847766152202,
 				'z': 0.999829843486364
 			},
@@ -12574,14 +12578,14 @@ let allStars =
 		'serialNo': 213,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4162439434740421,
-				'y': 0.39648032505193964,
-				'z': - 0.8182568859275715
+				'x': - 0.6156033238617082,
+				'y': 0.7880561830544931,
+				'z': 1.0036623637476393e-16
 			},
 			'orthogVtr': {
-				'x': 0.6400111960210184,
-				'y': - 0.7669834914361721,
-				'z': - 0.04606509342360077
+				'x': 0.4515594082305146,
+				'y': 0.35274321628983246,
+				'z': - 0.8195525146078266
 			},
 			'minZoom': 0.5
 		}
@@ -12599,27 +12603,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.847301936381274,
-				'y': 0.17365853649282953,
-				'z': - 0.5019184608158104
+				'x': - 0.8150483709242828,
+				'y': 0.08604435412916817,
+				'z': - 0.5729681685540368
 			},
 			'orthogVtr': {
-				'x': - 0.22559808011146848,
-				'y': 0.7378635396910447,
-				'z': 0.636131199552908
+				'x': - 0.3232819484584776,
+				'y': 0.753124332115703,
+				'z': 0.5729681685540364
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8766378379206636,
-				'y': 0.371243084683321,
-				'z': - 0.3060795210408513
+				'x': - 0.8150483709242828,
+				'y': 0.08604435412916817,
+				'z': - 0.5729681685540368
 			},
 			'orthogVtr': {
-				'x': 0.017921112443743364,
-				'y': 0.6608921716717802,
-				'z': 0.7502668666226283
+				'x': - 0.3232819484584776,
+				'y': 0.753124332115703,
+				'z': 0.5729681685540364
 			},
 			'minZoom': 0.5
 		}
@@ -12637,27 +12641,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9133616861848641,
-				'y': - 0.40135576969218667,
-				'z': 0.06843958170776927
-			},
-			'orthogVtr': {
-				'x': - 0.395508052695135,
-				'y': 0.9145305540564845,
-				'z': 0.08489550017781786
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.46284580501438394,
+				'x': - 0.4628458050143839,
 				'y': - 0.886438808255024,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.8811526260062684,
-				'y': 0.46008567396462274,
-				'z': 0.10904688117858438
+				'y': 0.4600856739646227,
+				'z': 0.10904688117858437
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.4628458050143839,
+				'y': - 0.886438808255024,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.8811526260062684,
+				'y': 0.4600856739646227,
+				'z': 0.10904688117858437
 			},
 			'minZoom': 0.5
 		}
@@ -12675,27 +12679,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6642735716215016,
-				'y': - 0.7051926306988358,
-				'z': 0.2478789536311404
+				'x': 0.744752632775604,
+				'y': 0.5347735252311,
+				'z': 0.39920019123956924
 			},
 			'orthogVtr': {
-				'x': - 0.6155068700821917,
-				'y': - 0.7041963408349771,
-				'z': - 0.35391920891109147
+				'x': 0.5152199540458122,
+				'y': - 0.8409556525460888,
+				'z': 0.16535413331336274
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6642735716215016,
-				'y': - 0.7051926306988358,
-				'z': 0.2478789536311404
+				'x': 0.744752632775604,
+				'y': 0.5347735252311,
+				'z': 0.39920019123956924
 			},
 			'orthogVtr': {
-				'x': - 0.6155068700821917,
-				'y': - 0.7041963408349771,
-				'z': - 0.35391920891109147
+				'x': 0.5152199540458122,
+				'y': - 0.8409556525460888,
+				'z': 0.16535413331336274
 			},
 			'minZoom': 0.5
 		}
@@ -12713,25 +12717,25 @@ let allStars =
 		'serialNo': 217,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05327973800199324,
-				'y': - 0.19600162230063914,
-				'z': 0.9791550610470011
+				'x': 0.8693803821932488,
+				'y': - 0.3221376647298147,
+				'z': 0.37470665329020036
 			},
 			'orthogVtr': {
-				'x': - 0.9635856124946007,
-				'y': 0.2673977775164485,
-				'z': 0.0010936053534378529
+				'x': - 0.4189435691661548,
+				'y': - 0.07839344569311928,
+				'z': 0.9046218842846347
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.9635255040909679,
-				'y': - 0.26761652222208965,
+				'y': - 0.2676165222220897,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.054355920141251075,
+				'x': - 0.05435592014125108,
 				'y': - 0.19570284719178796,
 				'z': 0.9791556717634973
 			},
@@ -12751,12 +12755,12 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9938332297314242,
-				'y': 0.11088512741394267,
+				'x': - 0.9938332297314241,
+				'y': 0.11088512741394264,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05096818890408445,
+				'x': - 0.050968188904084444,
 				'y': - 0.45681401080068,
 				'z': 0.8881008970021559
 			},
@@ -12764,12 +12768,12 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9938332297314242,
-				'y': 0.11088512741394267,
+				'x': - 0.9938332297314241,
+				'y': 0.11088512741394264,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05096818890408445,
+				'x': - 0.050968188904084444,
 				'y': - 0.45681401080068,
 				'z': 0.8881008970021559
 			},
@@ -12789,27 +12793,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.02458162573839622,
+				'x': - 0.024581625738396215,
 				'y': - 0.999697826183521,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.8378504815488065,
-				'y': 0.02060195233273111,
-				'z': 0.5455108891016869
+				'y': 0.020601952332731106,
+				'z': 0.545510889101687
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.02458162573839622,
+				'x': - 0.024581625738396215,
 				'y': - 0.999697826183521,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.8378504815488065,
-				'y': 0.02060195233273111,
-				'z': 0.5455108891016869
+				'y': 0.020601952332731106,
+				'z': 0.545510889101687
 			},
 			'minZoom': 0.5
 		}
@@ -12827,14 +12831,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5193418251257074,
-				'y': 0.3967914788158392,
-				'z': 0.7568623329339612
+				'x': - 0.3161777758362696,
+				'y': 0.9033525357057312,
+				'z': 0.2898030543338963
 			},
 			'orthogVtr': {
-				'x': 0.5831799855431643,
-				'y': - 0.8119425535844478,
-				'z': 0.02550282613046273
+				'x': 0.7140353219065958,
+				'y': 0.025463389721718743,
+				'z': 0.6996464641900393
 			},
 			'minZoom': 0.5
 		},
@@ -12846,8 +12850,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.5386866229050283,
-				'y': 0.3692231535918308,
-				'z': 0.7572918758014502
+				'y': 0.3692231535918307,
+				'z': 0.7572918758014503
 			},
 			'minZoom': 0.5
 		}
@@ -12865,14 +12869,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6459409479787886,
-				'y': - 0.6153987075022967,
-				'z': 0.45171309758381634
+				'x': 0.1788427227266115,
+				'y': 0.551244251224391,
+				'z': 0.8149509531375448
 			},
 			'orthogVtr': {
-				'x': - 0.08646821238376384,
-				'y': - 0.6468953840531027,
-				'z': - 0.7576606168581979
+				'x': 0.6266831261142367,
+				'y': - 0.7023667009452891,
+				'z': 0.33756373745845164
 			},
 			'minZoom': 0.5
 		},
@@ -12903,14 +12907,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9437895771660901,
-				'y': 0.32549039921156553,
-				'z': 0.05759543431339346
+				'x': - 0.9269828614399094,
+				'y': 0.3751036851280961,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.17927317333756426,
-				'y': - 0.6504274095939739,
-				'z': 0.7381092833519658
+				'x': - 0.2521515640295446,
+				'y': - 0.6231348493972663,
+				'z': 0.7403529889344009
 			},
 			'minZoom': 0.5
 		},
@@ -12923,7 +12927,7 @@ let allStars =
 			'orthogVtr': {
 				'x': - 0.25215156402954453,
 				'y': - 0.6231348493972662,
-				'z': 0.7403529889344009
+				'z': 0.7403529889344008
 			},
 			'minZoom': 0.5
 		}
@@ -12941,27 +12945,27 @@ let allStars =
 		'serialNo': 223,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8328735087687686,
-				'y': - 0.5367102929064776,
-				'z': 0.13514355285933194
+				'x': 0.9283830139420652,
+				'y': - 0.37162478311308483,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5094301933869545,
-				'y': - 0.6479608089355481,
-				'z': 0.5662399386738104
+				'x': - 0.30216284180374847,
+				'y': - 0.754855064899428,
+				'z': 0.5821438379204606
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9221229619330517,
-				'y': - 0.38672001379691723,
-				'z': 0.011699316421410493
+				'x': 0.9283830139420652,
+				'y': - 0.37162478311308483,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.32075948406693444,
-				'y': - 0.7472340860514055,
-				'z': 0.5820262657509843
+				'x': - 0.30216284180374847,
+				'y': - 0.754855064899428,
+				'z': 0.5821438379204606
 			},
 			'minZoom': 0.5
 		}
@@ -12979,27 +12983,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5131702094961816,
-				'y': - 0.2724920873851595,
-				'z': 0.8138823000889771
+				'x': 0.03497901682726867,
+				'y': - 0.2252058819304588,
+				'z': 0.973683099948706
 			},
 			'orthogVtr': {
-				'x': 0.845176778237473,
-				'y': 0.0046725582422681156,
-				'z': 0.5344664449033244
+				'x': 0.988151769096239,
+				'y': 0.15347990497773006,
+				'z': 6.245004513516506e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9881517690962391,
-				'y': - 0.15347990497773006,
+				'x': - 0.988151769096239,
+				'y': - 0.1534799049777301,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.03497901682726872,
-				'y': - 0.22520588193045876,
-				'z': 0.9736830999487062
+				'x': 0.034979016827268734,
+				'y': - 0.2252058819304588,
+				'z': 0.973683099948706
 			},
 			'minZoom': 0.5
 		}
@@ -13017,27 +13021,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5348172881456834,
-				'y': 0.7923456303018854,
-				'z': - 0.29352831284563496
+				'x': 0.128016600926541,
+				'y': 0.0779891577310482,
+				'z': 0.988700885588567
 			},
 			'orthogVtr': {
-				'x': 0.03221386385730367,
-				'y': - 0.3280117318843514,
-				'z': - 0.9441242347920169
+				'x': - 0.5202682141081989,
+				'y': 0.8540029188408349,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.5202682141081988,
-				'y': - 0.8540029188408348,
+				'y': - 0.8540029188408347,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.128016600926541,
+				'x': 0.12801660092654096,
 				'y': 0.07798915773104825,
-				'z': 0.9887008855885671
+				'z': 0.988700885588567
 			},
 			'minZoom': 0.5
 		}
@@ -13055,14 +13059,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6732485487010296,
-				'y': - 0.6202042218623647,
-				'z': - 0.40259547297014686
+				'x': 0.46314287371017904,
+				'y': - 0.8279679128159715,
+				'z': - 0.3161768711949713
 			},
 			'orthogVtr': {
-				'x': - 0.7249930925076137,
-				'y': 0.6607060639308682,
-				'z': 0.19455722269097758
+				'x': - 0.8742867213010118,
+				'y': - 0.3683136096834948,
+				'z': - 0.3161768711949714
 			},
 			'minZoom': 0.5
 		},
@@ -13074,8 +13078,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.29072260267460637,
-				'y': 0.8458987767675398,
-				'z': 0.4471416193526195
+				'y': 0.8458987767675399,
+				'z': 0.4471416193526196
 			},
 			'minZoom': 0.5
 		}
@@ -13093,27 +13097,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0656457981299714,
-				'y': - 0.5775988258388384,
-				'z': - 0.8136769786453801
+				'x': 0.3443799984514055,
+				'y': 0.29784246522321695,
+				'z': - 0.8903326808425978
 			},
 			'orthogVtr': {
-				'x': - 0.3747915649046787,
-				'y': - 0.7700030725680752,
-				'z': 0.5163589363146781
+				'x': - 0.16180390787131474,
+				'y': - 0.9153223482929049,
+				'z': - 0.36878787142900077
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.2812758386079178,
-				'y': - 0.9596269601336828,
+				'y': - 0.9596269601336826,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2562459571412425,
-				'y': 0.07510814043276869,
-				'z': 0.9636891494094452
+				'x': - 0.25624595714124254,
+				'y': 0.0751081404327687,
+				'z': 0.9636891494094454
 			},
 			'minZoom': 0.5
 		}
@@ -13131,26 +13135,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9195814188327411,
-				'y': 0.3315590872867038,
-				'z': - 0.21080461516572774
+				'x': - 0.9514173777908791,
+				'y': 0.307904162423192,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.24847696669287123,
-				'y': - 0.075150885562835,
-				'z': 0.9657181480236516
+				'x': - 0.04664506487137691,
+				'y': - 0.14413226816276437,
+				'z': 0.9884584600262176
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9514173777908792,
-				'y': 0.30790416242319196,
+				'x': - 0.9514173777908791,
+				'y': 0.307904162423192,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0466450648713769,
-				'y': - 0.14413226816276437,
+				'x': - 0.046645064871376915,
+				'y': - 0.1441322681627644,
 				'z': 0.9884584600262178
 			},
 			'minZoom': 0.5
@@ -13169,27 +13173,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12820721664018309,
-				'y': - 0.9434344555914239,
-				'z': 0.30576843788117014
+				'x': - 0.8226909631913988,
+				'y': - 0.5684888557247261,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9728615978153613,
-				'y': 0.17952109896215432,
-				'z': 0.14598796705058628
+				'x': 0.5348610641892795,
+				'y': - 0.7740263676945748,
+				'z': 0.33883155716056623
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.8226909631913988,
-				'y': - 0.5684888557247262,
+				'y': - 0.5684888557247261,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5348610641892797,
+				'x': 0.5348610641892796,
 				'y': - 0.774026367694575,
-				'z': 0.33883155716056623
+				'z': 0.3388315571605663
 			},
 			'minZoom': 0.5
 		}
@@ -13207,12 +13211,12 @@ let allStars =
 		'serialNo': 230,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9357612687353942,
+				'x': 0.9357612687353941,
 				'y': 0.35263415593887854,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.14219200941455395,
+				'x': 0.14219200941455398,
 				'y': - 0.377325261586007,
 				'z': 0.9150994915459755
 			},
@@ -13220,12 +13224,12 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9357612687353942,
+				'x': 0.9357612687353941,
 				'y': 0.35263415593887854,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.14219200941455395,
+				'x': 0.14219200941455398,
 				'y': - 0.377325261586007,
 				'z': 0.9150994915459755
 			},
@@ -13245,26 +13249,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8155629590342286,
-				'y': - 0.447466991935042,
-				'z': 0.36692008800273995
-			},
-			'orthogVtr': {
-				'x': 0.5394944188754524,
-				'y': - 0.3586263908248513,
-				'z': 0.7617958281627559
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9688829381427633,
-				'y': - 0.24751939757491023,
+				'x': - 0.9688829381427634,
+				'y': - 0.2475193975749102,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.13214772159320487,
 				'y': - 0.5172753086042359,
+				'z': 0.8455549862582077
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.9688829381427634,
+				'y': - 0.2475193975749102,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': 0.13214772159320484,
+				'y': - 0.5172753086042358,
 				'z': 0.8455549862582075
 			},
 			'minZoom': 0.5
@@ -13283,27 +13287,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.07293364425642523,
-				'y': - 0.16020081174923925,
-				'z': 0.9843862978782071
+				'x': - 0.4150025273843415,
+				'y': 0.02518508245295878,
+				'z': 0.9094716124687162
 			},
 			'orthogVtr': {
-				'x': 0.8955265708784065,
-				'y': - 0.4449667180775764,
-				'z': - 0.0060647056015190465
+				'x': 0.7969065552989067,
+				'y': - 0.4722556425323919,
+				'z': 0.3767154764778699
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6460551990186304,
-				'y': 0.17347623329217426,
-				'z': 0.743316000301189
+				'x': - 0.8950602473843606,
+				'y': 0.4459452360461395,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6244195988554159,
-				'y': - 0.43996099459452503,
-				'z': 0.6453948309373403
+				'x': - 0.07844940513482208,
+				'y': - 0.1574564280351788,
+				'z': 0.9844049797234852
 			},
 			'minZoom': 0.5
 		}
@@ -13321,27 +13325,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18193413819352566,
-				'y': - 0.5524100401669789,
-				'z': - 0.8134759473288045
+				'x': 0.9954488903121198,
+				'y': - 0.0952969400157699,
+				'z': 1.0246054160623947e-16
 			},
 			'orthogVtr': {
-				'x': - 0.980072961066653,
-				'y': - 0.034792274416910615,
-				'z': - 0.19556709494938376
+				'x': - 0.052197187956318565,
+				'y': - 0.5452392576291766,
+				'z': - 0.8366538146147647
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.18193413819352566,
-				'y': - 0.5524100401669789,
-				'z': - 0.8134759473288045
+				'x': 0.9954488903121198,
+				'y': - 0.0952969400157699,
+				'z': 1.0246054160623947e-16
 			},
 			'orthogVtr': {
-				'x': - 0.980072961066653,
-				'y': - 0.034792274416910615,
-				'z': - 0.19556709494938376
+				'x': - 0.052197187956318565,
+				'y': - 0.5452392576291766,
+				'z': - 0.8366538146147647
 			},
 			'minZoom': 0.5
 		}
@@ -13359,27 +13363,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6139353477324727,
-				'y': 0.7432394889747795,
-				'z': 0.26585419092637347
+				'x': - 0.15245052350259125,
+				'y': 0.9089494367799144,
+				'z': 0.38803319350445054
 			},
 			'orthogVtr': {
-				'x': - 0.7867424401397877,
-				'y': 0.5487668215688218,
-				'z': 0.28265050579849615
+				'x': - 0.9862246783549299,
+				'y': - 0.16541125658102848,
+				'z': 1.3877787807814457e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9973309457734791,
-				'y': - 0.007610277533025872,
-				'z': - 0.07261589549436247
+				'x': 0.9862246783549301,
+				'y': 0.16541125658102857,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.03480320265546162,
-				'y': 0.9238463325153751,
-				'z': 0.3811780305615923
+				'x': - 0.1524505235025913,
+				'y': 0.9089494367799144,
+				'z': 0.38803319350445054
 			},
 			'minZoom': 0.5
 		}
@@ -13397,27 +13401,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8847593159343712,
-				'y': 0.4657898633931962,
-				'z': - 0.015516314881153138
+				'x': 0.6485478136791087,
+				'y': 0.7335042093178138,
+				'z': 0.2033649632682509
 			},
 			'orthogVtr': {
-				'x': 0.38737600901012725,
-				'y': - 0.7535086051070886,
-				'z': - 0.5311916882566553
+				'x': 0.7157128983477374,
+				'y': - 0.4966960737949632,
+				'z': - 0.4909664524337175
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8847593159343712,
-				'y': 0.4657898633931962,
-				'z': - 0.015516314881153138
+				'x': 0.6485478136791087,
+				'y': 0.7335042093178138,
+				'z': 0.2033649632682509
 			},
 			'orthogVtr': {
-				'x': 0.38737600901012725,
-				'y': - 0.7535086051070886,
-				'z': - 0.5311916882566553
+				'x': 0.7157128983477374,
+				'y': - 0.4966960737949632,
+				'z': - 0.4909664524337175
 			},
 			'minZoom': 0.5
 		}
@@ -13435,27 +13439,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3988412080747507,
-				'y': 0.5585522837671262,
-				'z': - 0.7272860764788512
+				'x': 0.6343224628247836,
+				'y': 0.675945514731066,
+				'z': - 0.3751435382235117
 			},
 			'orthogVtr': {
-				'x': - 0.6389751749434266,
-				'y': - 0.39959098152590883,
-				'z': - 0.6572958034927489
+				'x': - 0.4062001927724928,
+				'y': - 0.12145479543132734,
+				'z': - 0.9056766178158319
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7414836244135078,
+				'x': - 0.7414836244135077,
 				'y': - 0.6709709641456986,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.13253534690458002,
-				'y': - 0.146463550044723,
-				'z': 0.9802973071110518
+				'x': 0.13253534690458,
+				'y': - 0.14646355004472297,
+				'z': 0.9802973071110517
 			},
 			'minZoom': 0.5
 		}
@@ -13473,27 +13477,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.07220541538083664,
-				'y': - 0.632487646004108,
-				'z': - 0.7711976112786287
+				'x': - 0.6298991654857571,
+				'y': - 0.14939154489755782,
+				'z': - 0.7621740008905237
 			},
 			'orthogVtr': {
-				'x': 0.8418224149819904,
-				'y': - 0.4533247253649393,
-				'z': 0.29297050193951596
+				'x': 0.5631213383426138,
+				'y': - 0.7636924088192423,
+				'z': - 0.31570280805701895
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6051171941073283,
-				'y': - 0.7516070308280172,
-				'z': - 0.2625262893608295
+				'x': 0.7613082535070996,
+				'y': - 0.648390116474619,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5896709097217732,
-				'y': 0.20157083168183723,
-				'z': 0.7820853010017443
+				'x': 0.3664537399432559,
+				'y': 0.43027222293920603,
+				'z': 0.8249711938295512
 			},
 			'minZoom': 0.5
 		}
@@ -13511,27 +13515,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5011661487619081,
-				'y': - 0.2877191327177268,
-				'z': - 0.8161189815237214
+				'x': 0.5781244382804397,
+				'y': 0.4080714648928583,
+				'z': - 0.7065761200345813
 			},
 			'orthogVtr': {
-				'x': 0.6728098883861441,
-				'y': 0.46354872374637746,
-				'z': - 0.5765842824799591
+				'x': 0.6079578837698748,
+				'y': 0.36212898000426996,
+				'z': 0.706576120034581
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6429356453988379,
-				'y': 0.38694942340749294,
-				'z': 0.6609870646239523
+				'x': 0.838686852967264,
+				'y': 0.5446139574596552,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5389567797612332,
-				'y': - 0.38461651335238456,
-				'z': 0.7493969089915282
+				'x': 0.021095431611738623,
+				'y': - 0.03248624260928137,
+				'z': 0.9992495318018646
 			},
 			'minZoom': 0.5
 		}
@@ -13549,27 +13553,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7938109317606761,
-				'y': - 0.5119563734498458,
-				'z': - 0.3282756102748561
+				'x': - 0.149613348275407,
+				'y': - 0.6973806648319034,
+				'z': - 0.7009108747454517
 			},
 			'orthogVtr': {
-				'x': - 0.5901252139634985,
-				'y': - 0.5179199299210546,
-				'z': - 0.6192827932658109
+				'x': - 0.9777522229870097,
+				'y': 0.20976317704487757,
+				'z': - 9.71445146547012e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7938109317606761,
-				'y': - 0.5119563734498458,
-				'z': - 0.3282756102748561
+				'x': - 0.149613348275407,
+				'y': - 0.6973806648319034,
+				'z': - 0.7009108747454517
 			},
 			'orthogVtr': {
-				'x': - 0.5901252139634985,
-				'y': - 0.5179199299210546,
-				'z': - 0.6192827932658109
+				'x': - 0.9777522229870097,
+				'y': 0.20976317704487757,
+				'z': - 9.71445146547012e-17
 			},
 			'minZoom': 0.5
 		}
@@ -13588,26 +13592,26 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.9999999679238719,
-				'y': 0.0002532829547945635,
+				'y': 0.00025328295479456347,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.00024960622795288685,
+				'x': 0.0002496062279528868,
 				'y': 0.9854836862154415,
-				'z': 0.16976996760309682
+				'z': 0.16976996760309684
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.9999999679238719,
-				'y': 0.0002532829547945635,
+				'y': 0.00025328295479456347,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.00024960622795288685,
+				'x': 0.0002496062279528868,
 				'y': 0.9854836862154415,
-				'z': 0.16976996760309682
+				'z': 0.16976996760309684
 			},
 			'minZoom': 0.5
 		}
@@ -13625,27 +13629,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06693795853742755,
-				'y': 0.43554544028058595,
-				'z': - 0.8976744839626625
+				'x': - 0.09360042866041228,
+				'y': 0.40408853676070033,
+				'z': - 0.9099183557952787
 			},
 			'orthogVtr': {
-				'x': - 0.9764007648727189,
-				'y': - 0.15655545758746003,
-				'z': - 0.14876805791416048
+				'x': - 0.9742063968645328,
+				'y': - 0.2256588050757704,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.464381590545791,
-				'y': 0.28482480084316153,
-				'z': - 0.8385848622452082
+				'x': - 0.9742063968645328,
+				'y': - 0.22565880507577046,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8615038492655446,
-				'y': - 0.3648071746474867,
-				'z': 0.3531668770232686
+				'x': 0.09360042866041246,
+				'y': - 0.4040885367607003,
+				'z': 0.9099183557952787
 			},
 			'minZoom': 0.5
 		}
@@ -13663,26 +13667,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.26921339035848924,
-				'y': 0.9630805524210774,
+				'x': 0.2692133903584893,
+				'y': 0.9630805524210775,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18057659840833692,
-				'y': 0.05047722971323892,
+				'x': - 0.18057659840833695,
+				'y': 0.050477229713238925,
 				'z': 0.9822648020710867
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.26921339035848924,
-				'y': 0.9630805524210774,
+				'x': 0.2692133903584893,
+				'y': 0.9630805524210775,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18057659840833692,
-				'y': 0.05047722971323892,
+				'x': - 0.18057659840833695,
+				'y': 0.050477229713238925,
 				'z': 0.9822648020710867
 			},
 			'minZoom': 0.5
@@ -13701,27 +13705,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.18360734100164805,
-				'y': 0.9069411405837653,
-				'z': - 0.3791386446234722
+				'x': 0.7954759864015306,
+				'y': 0.2570282079834917,
+				'z': - 0.5487754143174663
 			},
 			'orthogVtr': {
-				'x': - 0.889268274752688,
-				'y': 0.011120081137428295,
-				'z': 0.4572507838307934
+				'x': - 0.43786718900807065,
+				'y': 0.8698289423723948,
+				'z': - 0.2273102193072093
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9034001775761415,
-				'y': - 0.10398283068723418,
-				'z': - 0.41599962749702757
+				'x': 0.10012105304266478,
+				'y': - 0.9019775934895659,
+				'z': 0.42001451829716463
 			},
 			'orthogVtr': {
-				'x': - 0.09153053756377307,
-				'y': 0.9010291114110319,
-				'z': - 0.423991392699348
+				'x': 0.9024885012502627,
+				'y': - 0.09540602460356136,
+				'z': - 0.4200145182971645
 			},
 			'minZoom': 0.5
 		}
@@ -13739,26 +13743,26 @@ let allStars =
 		'serialNo': 244,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9181503392342087,
+				'x': 0.9181503392342086,
 				'y': - 0.39623219778825075,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.08472802220114499,
-				'y': 0.19633200623488453,
+				'x': 0.084728022201145,
+				'y': 0.19633200623488456,
 				'z': 0.9768699532597304
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9181503392342087,
+				'x': 0.9181503392342086,
 				'y': - 0.39623219778825075,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.08472802220114499,
-				'y': 0.19633200623488453,
+				'x': 0.084728022201145,
+				'y': 0.19633200623488456,
 				'z': 0.9768699532597304
 			},
 			'minZoom': 0.5
@@ -13777,27 +13781,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7290796777228412,
-				'y': - 0.6843492588284507,
-				'z': - 0.010436257591139485
+				'x': - 0.8695690654892492,
+				'y': 0.4109127624135784,
+				'z': 0.2738619032099865
 			},
 			'orthogVtr': {
-				'x': 0.6559172537634701,
-				'y': - 0.6942716365595165,
-				'z': - 0.29624221658021443
+				'x': - 0.4534691396304802,
+				'y': - 0.8840235941849747,
+				'z': - 0.11343731452688427
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.488635269074564,
-				'y': - 0.8664879545695651,
-				'z': - 0.10214792412124744
+				'x': - 0.8695690654892492,
+				'y': 0.4109127624135784,
+				'z': 0.2738619032099865
 			},
 			'orthogVtr': {
-				'x': 0.8503059414525356,
-				'y': - 0.4467053144702114,
-				'z': - 0.27826995517767844
+				'x': - 0.4534691396304802,
+				'y': - 0.8840235941849747,
+				'z': - 0.11343731452688427
 			},
 			'minZoom': 0.5
 		}
@@ -13815,27 +13819,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7658152033393868,
-				'y': - 0.626953034359061,
-				'z': 0.14302785407821678
+				'x': 0.7776935440774319,
+				'y': - 0.6118809454759537,
+				'z': 0.14420284346619677
 			},
 			'orthogVtr': {
-				'x': 0.6252140046871639,
-				'y': 0.7779474211147155,
-				'z': 0.06249206608844491
+				'x': 0.6103754818331015,
+				'y': 0.7898569527924174,
+				'z': 0.05973077349646316
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.943982210129393,
-				'y': - 0.2907846414250186,
-				'z': 0.15601884267789565
+				'x': 0.9520757323586904,
+				'y': - 0.2630391120868552,
+				'z': 0.1560840330277964
 			},
 			'orthogVtr': {
-				'x': 0.29370574438021124,
-				'y': 0.9558852387302538,
-				'z': 0.004510664659701978
+				'x': 0.2663029800365943,
+				'y': 0.9638893727101825,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -13859,7 +13863,7 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.12622964939846382,
-				'y': 0.36533712961628256,
+				'y': 0.3653371296162826,
 				'z': 0.9222769959922434
 			},
 			'minZoom': 0.5
@@ -13872,7 +13876,7 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': - 0.12622964939846382,
-				'y': 0.36533712961628256,
+				'y': 0.3653371296162826,
 				'z': 0.9222769959922434
 			},
 			'minZoom': 0.5
@@ -13892,26 +13896,26 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.14792364816408626,
-				'y': - 0.9889987837777293,
+				'y': - 0.9889987837777291,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9181894515652983,
-				'y': - 0.13733276077703,
-				'z': 0.37157481595443986
+				'x': - 0.9181894515652984,
+				'y': - 0.13733276077703002,
+				'z': 0.3715748159544399
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.14792364816408626,
-				'y': - 0.9889987837777293,
+				'y': - 0.9889987837777291,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9181894515652983,
-				'y': - 0.13733276077703,
-				'z': 0.37157481595443986
+				'x': - 0.9181894515652984,
+				'y': - 0.13733276077703002,
+				'z': 0.3715748159544399
 			},
 			'minZoom': 0.5
 		}
@@ -13929,27 +13933,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8440932931087536,
-				'y': 0.5361963376682274,
-				'z': 0
+				'x': - 0.6666421626498316,
+				'y': 0.6735804196009348,
+				'z': 0.3191827772731232
 			},
 			'orthogVtr': {
-				'x': 0.2958015550445943,
-				'y': 0.4656579897395242,
-				'z': 0.834064791622896
+				'x': 0.596305521033921,
+				'y': 0.22501843095022928,
+				'z': 0.7705753897686851
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.23878258927115287,
-				'y': - 0.6883779360334021,
-				'z': - 0.6849223987017488
+				'x': 0.8440932931087537,
+				'y': - 0.5361963376682273,
+				'z': 1.0214347773424837e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8619599309126523,
-				'y': 0.17458434385553592,
-				'z': - 0.4759678396505248
+				'x': - 0.29580155504459416,
+				'y': - 0.4656579897395242,
+				'z': - 0.834064791622896
 			},
 			'minZoom': 0.5
 		}
@@ -13967,27 +13971,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.024387509729672525,
-				'y': - 0.999375828233821,
-				'z': 0.025557842458802237
+				'x': 0.40502486823725115,
+				'y': 0.005294392226433619,
+				'z': 0.9142903398375978
 			},
 			'orthogVtr': {
-				'x': - 0.4045012178701114,
-				'y': - 0.033243684097817465,
-				'z': - 0.9139330512730135
+				'x': 0.013070654100528614,
+				'y': - 0.999914575352007,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.013070654100528585,
-				'y': 0.9999145753520067,
+				'y': 0.9999145753520069,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4050248682372512,
-				'y': 0.00529439222643356,
-				'z': 0.914290339837598
+				'x': 0.40502486823725115,
+				'y': 0.005294392226433557,
+				'z': 0.9142903398375978
 			},
 			'minZoom': 0.5
 		}
@@ -14005,27 +14009,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.41940271985598754,
-				'y': 0.8738739116881139,
-				'z': - 0.24585716391497442
+				'x': 0.16438272402755463,
+				'y': 0.986396634240649,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6189786187361359,
-				'y': 0.473389689991897,
-				'z': 0.6267117925784397
+				'x': - 0.7293911789406117,
+				'y': 0.1215528365708877,
+				'z': 0.6732112714484182
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7425424605765547,
-				'y': 0.21340644532738762,
-				'z': - 0.6348924187085908
+				'x': 0.16438272402755463,
+				'y': 0.986396634240649,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.08754350984516443,
-				'y': 0.9706755900981743,
-				'z': 0.22388620473702964
+				'x': - 0.7293911789406117,
+				'y': 0.1215528365708877,
+				'z': 0.6732112714484182
 			},
 			'minZoom': 0.5
 		}
@@ -14043,29 +14047,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.40222351424405595,
-				'y': 0.017691298449981546,
-				'z': - 0.9153705602368452
+				'x': - 0.2592980585046579,
+				'y': 0.34004977299398265,
+				'z': - 0.9039528022759019
 			},
 			'orthogVtr': {
-				'x': - 0.8074871947967943,
-				'y': 0.4780581196369877,
-				'z': - 0.3455790278479761
+				'x': - 0.8640508330112001,
+				'y': 0.3364798651902362,
+				'z': 0.37442951044784356
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.266227675432804,
-				'y': 0.34274060677890583,
-				'z': - 0.9009171445246634
+				'x': - 0.7943276188292541,
+				'y': 0.4783786948337425,
+				'z': - 0.374429510447844
 			},
 			'orthogVtr': {
-				'x': - 0.8619409202522408,
-				'y': 0.333738556742439,
-				'z': 0.3816758123567626
+				'x': - 0.4276247877949556,
+				'y': - 0.002524306016239486,
+				'z': 0.9039528022759016
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -14082,11 +14086,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.05940139263923609,
-				'y': 0.9982341782129678,
+				'y': 0.9982341782129679,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.24313936730829058,
+				'x': 0.2431393673082906,
 				'y': - 0.014468365578696822,
 				'z': 0.969883454061572
 			},
@@ -14095,11 +14099,11 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.05940139263923609,
-				'y': 0.9982341782129678,
+				'y': 0.9982341782129679,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.24313936730829058,
+				'x': 0.2431393673082906,
 				'y': - 0.014468365578696822,
 				'z': 0.969883454061572
 			},
@@ -14119,27 +14123,27 @@ let allStars =
 		'serialNo': 254,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.38243442910628733,
-				'y': 0.04971109353608566,
-				'z': - 0.9226444139610854
+				'x': - 0.44205123840195554,
+				'y': - 0.009683659777845105,
+				'z': 0.8969375281259026
 			},
 			'orthogVtr': {
-				'x': 0.7968125544985907,
-				'y': - 0.5232931176149376,
-				'z': 0.302082879439186
+				'x': - 0.765347661001011,
+				'y': 0.5255598029691969,
+				'z': - 0.3715236887511481
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8712335019367011,
-				'y': 0.3981965878428679,
-				'z': 0.28703947905019855
+				'x': - 0.11551622161637395,
+				'y': - 0.21006956438192648,
+				'z': 0.9708381845930167
 			},
 			'orthogVtr': {
-				'x': - 0.14872297964851802,
-				'y': 0.34314189075950996,
-				'z': - 0.9274346975019078
+				'x': - 0.8762547244471198,
+				'y': 0.4818481689122641,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -14157,27 +14161,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05149135906410901,
-				'y': 0.9825732775799437,
-				'z': 0.1786012153585136
+				'x': 0.7910680268289383,
+				'y': 0.5829111463233503,
+				'z': 0.1855423736534805
 			},
 			'orthogVtr': {
-				'x': - 0.9933977278270368,
-				'y': 0.0687518216702481,
-				'z': - 0.09183758144193171
+				'x': - 0.6030769292877635,
+				'y': 0.7939720739983039,
+				'z': 0.07685416756216809
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5841805678353057,
-				'y': 0.8075491024986773,
-				'z': 0.08122506520281005
+				'x': 0.7910680268289383,
+				'y': 0.5829111463233503,
+				'z': 0.1855423736534805
 			},
 			'orthogVtr': {
-				'x': - 0.805123263776304,
-				'y': - 0.5639516875147652,
-				'z': - 0.18367096742664815
+				'x': - 0.6030769292877635,
+				'y': 0.7939720739983039,
+				'z': 0.07685416756216809
 			},
 			'minZoom': 0.5
 		}
@@ -14195,27 +14199,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6182834371612281,
-				'y': - 0.6408648912800881,
-				'z': - 0.4549920685645614
+				'x': - 0.43070206533200317,
+				'y': - 0.7962022875388951,
+				'z': - 0.4249207552433481
 			},
 			'orthogVtr': {
-				'x': 0.6937719094459721,
-				'y': - 0.7170508189987341,
-				'z': 0.06722098360582313
+				'x': 0.8234619614304957,
+				'y': - 0.539380759037644,
+				'z': 0.17600793975561335
 			},
-			'minZoom': 2.1
+			'minZoom': 1.9
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.08673155288742296,
-				'y': - 0.9411741670684464,
-				'z': - 0.3266019365783868
+				'x': - 0.08279157294826595,
+				'y': - 0.9420070774160644,
+				'z': - 0.32522026619938144
 			},
 			'orthogVtr': {
-				'x': 0.9252413245948048,
-				'y': - 0.19763823806442676,
-				'z': 0.3238327008145415
+				'x': 0.9256021966552176,
+				'y': - 0.1936294192529615,
+				'z': 0.3252202661993812
 			},
 			'minZoom': 0.5
 		}
@@ -14233,26 +14237,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.60461958989799,
-				'y': - 0.29709406275553185,
-				'z': - 0.7390333344220669
+				'x': - 0.7126511297413718,
+				'y': - 0.7015186150618861,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.42410393146667474,
-				'y': - 0.6652986634541485,
-				'z': 0.6144213079969104
+				'x': 0.19379721476907238,
+				'y': - 0.1968726147541032,
+				'z': 0.9610847065205192
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.7126511297413718,
-				'y': - 0.7015186150618858,
+				'y': - 0.7015186150618861,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.19379721476907236,
-				'y': - 0.19687261475410323,
+				'x': 0.19379721476907238,
+				'y': - 0.1968726147541032,
 				'z': 0.9610847065205192
 			},
 			'minZoom': 0.5
@@ -14271,27 +14275,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5391821957897928,
-				'y': - 0.61327694568442,
-				'z': - 0.5772122206219186
+				'x': 0.4797880751864715,
+				'y': - 0.6123443619492126,
+				'z': - 0.6283611901588712
 			},
 			'orthogVtr': {
-				'x': - 0.7371233083303512,
-				'y': - 0.012149294451051784,
-				'z': - 0.6756490383035113
+				'x': - 0.777091767328316,
+				'y': 0.0359249196614497,
+				'z': - 0.6283611901588714
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5387305097019035,
-				'y': - 0.6132842736373156,
-				'z': - 0.5776260361388477
+				'x': 0.7770917673283159,
+				'y': - 0.03592491966144967,
+				'z': 0.6283611901588713
 			},
 			'orthogVtr': {
-				'x': - 0.7374534899618495,
-				'y': - 0.011773579439562587,
-				'z': - 0.6752952931646041
+				'x': 0.4797880751864714,
+				'y': - 0.6123443619492124,
+				'z': - 0.628361190158871
 			},
 			'minZoom': 0.5
 		}
@@ -14309,27 +14313,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7034253845993221,
-				'y': 0.7103444220667836,
-				'z': 0.0245668544975303
+				'x': - 0.5627678295652254,
+				'y': 0.7445642197695203,
+				'z': 0.3590494292509752
 			},
 			'orthogVtr': {
-				'x': 0.26213230035379476,
-				'y': 0.22714161275246356,
-				'z': 0.9379196899881344
+				'x': 0.49680276226478665,
+				'y': - 0.04250450381063586,
+				'z': 0.8668220016600234
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6957144220742143,
-				'y': 0.7164960033173411,
-				'z': 0.051136289934042505
+				'x': - 0.7100478655630582,
+				'y': 0.7041534126945246,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.28196109218368826,
-				'y': 0.20692024414121368,
-				'z': 0.9368468151512936
+				'x': 0.24362397910883474,
+				'y': 0.24566335012744062,
+				'z': 0.9382413736386501
 			},
 			'minZoom': 0.5
 		}
@@ -14347,14 +14351,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09979944091829579,
-				'y': - 0.7111079575357093,
-				'z': 0.6959637521608344
+				'x': 0.20047038399325018,
+				'y': - 0.9796997627546915,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3639883748413259,
-				'y': 0.6770663181340101,
-				'z': 0.6396043025408957
+				'x': - 0.3197797532190443,
+				'y': - 0.0654347100593718,
+				'z': 0.9452297118429007
 			},
 			'minZoom': 0.5
 		},
@@ -14365,8 +14369,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3197797532190442,
-				'y': - 0.06543471005937179,
+				'x': - 0.3197797532190443,
+				'y': - 0.0654347100593718,
 				'z': 0.9452297118429007
 			},
 			'minZoom': 0.5
@@ -14385,26 +14389,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.556689401432817,
-				'y': - 0.8240153508516895,
-				'z': 0.10533571043639095
-			},
-			'orthogVtr': {
-				'x': 0.6766105711322797,
-				'y': 0.5233234037710696,
-				'z': 0.518006515497163
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.41069659081747706,
+				'x': 0.410696590817477,
 				'y': - 0.9117720714580492,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.7739723928710116,
-				'y': 0.34862640904393466,
+				'y': 0.3486264090439346,
+				'z': 0.5286079473396628
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.410696590817477,
+				'y': - 0.9117720714580492,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': 0.7739723928710116,
+				'y': 0.3486264090439346,
 				'z': 0.5286079473396628
 			},
 			'minZoom': 0.5
@@ -14423,14 +14427,14 @@ let allStars =
 		'serialNo': 262,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.950248485390731,
-				'y': - 0.29031686380191324,
-				'z': - 0.11288903669020843
+				'x': 0.2522201366218794,
+				'y': - 0.4350791521780152,
+				'z': 0.86434433764704
 			},
 			'orthogVtr': {
-				'x': - 0.002941741930380881,
-				'y': - 0.37076080266917155,
-				'z': 0.9287237336035549
+				'x': - 0.9161691113082802,
+				'y': 0.18014878723912237,
+				'z': 0.3580231472137938
 			},
 			'minZoom': 0.5
 		}
@@ -14448,8 +14452,8 @@ let allStars =
 		'serialNo': 263,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5439311890861481,
-				'y': - 0.8391298240077808,
+				'x': 0.543931189086148,
+				'y': - 0.8391298240077807,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -14461,8 +14465,8 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5439311890861481,
-				'y': - 0.8391298240077808,
+				'x': 0.543931189086148,
+				'y': - 0.8391298240077807,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -14486,27 +14490,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6813174210208716,
-				'y': - 0.303870456916111,
-				'z': - 0.6659349196633726
+				'x': - 0.9217144225041796,
+				'y': 0.2679639175014833,
+				'z': - 0.2804244323611001
 			},
 			'orthogVtr': {
-				'x': - 0.6208282648556908,
-				'y': 0.7218508648333442,
-				'z': 0.30578357460077155
+				'x': 0.00798034949398585,
+				'y': 0.7359356388736118,
+				'z': 0.6770044678269432
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8484991422362401,
-				'y': 0.5291967551151127,
+				'x': - 0.8484991422362402,
+				'y': 0.5291967551151128,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3600977204240868,
+				'x': 0.36009772042408683,
 				'y': 0.5773705223014839,
-				'z': 0.7327843555389867
+				'z': 0.7327843555389866
 			},
 			'minZoom': 0.5
 		}
@@ -14524,27 +14528,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7228973732432994,
-				'y': 0.39894180481695707,
-				'z': 0.5641496469265284
+				'x': 0.6181472530622879,
+				'y': 0.4044840303826976,
+				'z': 0.6740078951295132
 			},
 			'orthogVtr': {
-				'x': 0.6365573920623616,
-				'y': - 0.06697929041321438,
-				'z': - 0.7683153397313547
+				'x': 0.7387014953029709,
+				'y': - 0.005784301188369673,
+				'z': - 0.6740078951295132
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7887430483137883,
-				'y': 0.02874359492924841,
-				'z': - 0.614050657101852
+				'x': 0.6181472530622879,
+				'y': 0.4044840303826976,
+				'z': 0.6740078951295132
 			},
 			'orthogVtr': {
-				'x': - 0.5528746054649014,
-				'y': - 0.40350290547332135,
-				'z': - 0.7290508047499964
+				'x': 0.7387014953029709,
+				'y': - 0.005784301188369673,
+				'z': - 0.6740078951295132
 			},
 			'minZoom': 0.5
 		}
@@ -14562,27 +14566,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8677636875501613,
-				'y': 0.4180889171945672,
-				'z': - 0.26867794827343106
+				'x': - 0.4671877902462965,
+				'y': 0.7714007866126169,
+				'z': - 0.4320606381727202
 			},
 			'orthogVtr': {
-				'x': 0.49449261810570994,
-				'y': 0.7803588210733624,
-				'z': - 0.3827756013801724
+				'x': 0.8827640315715609,
+				'y': 0.43439504914463456,
+				'z': - 0.1789653760987156
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8569687987059493,
-				'y': - 0.4743680856392759,
-				'z': 0.20144328574417872
+				'x': 0.467187790246296,
+				'y': - 0.7714007866126172,
+				'z': 0.43206063817272033
 			},
 			'orthogVtr': {
-				'x': - 0.5129729474701132,
-				'y': 0.7474845494288576,
-				'z': - 0.4220492904021547
+				'x': - 0.8827640315715612,
+				'y': - 0.4343950491446341,
+				'z': 0.17896537609871538
 			},
 			'minZoom': 0.5
 		}
@@ -14600,27 +14604,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.44020943324947026,
-				'y': 0.897600643179039,
-				'z': - 0.022994352410010736
+				'x': 0.43138394024746884,
+				'y': 0.9021684410887848,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3468309966786442,
-				'y': 0.19360596797192406,
-				'z': 0.9177281672197672
+				'x': - 0.35774848913096713,
+				'y': 0.17106223830291095,
+				'z': 0.9180161922054035
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.44020943324947026,
-				'y': 0.897600643179039,
-				'z': - 0.022994352410010736
+				'x': 0.43138394024746884,
+				'y': 0.9021684410887848,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3468309966786442,
-				'y': 0.19360596797192406,
-				'z': 0.9177281672197672
+				'x': - 0.35774848913096713,
+				'y': 0.17106223830291095,
+				'z': 0.9180161922054035
 			},
 			'minZoom': 0.5
 		}
@@ -14638,26 +14642,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6861839345005517,
-				'y': 0.7130671419758836,
-				'z': - 0.14382927055258105
+				'x': - 0.4477036167652189,
+				'y': 0.8686411533920747,
+				'z': 0.21218863817138822
 			},
 			'orthogVtr': {
-				'x': 0.6680318466431715,
-				'y': - 0.6959685873659421,
-				'z': - 0.26336510260543067
+				'x': 0.8465674288746795,
+				'y': 0.48815936967294427,
+				'z': - 0.2121886381713882
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.28203930631251656,
+				'x': - 0.2820393063125166,
 				'y': - 0.9594028505767296,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.9151878330653757,
-				'y': 0.2690412493857504,
+				'y': 0.26904124938575047,
 				'z': 0.3000800498834546
 			},
 			'minZoom': 0.5
@@ -14676,27 +14680,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05183699491602836,
-				'y': 0.35299566187963954,
-				'z': - 0.9341878765281807
+				'x': 0.7904385595150576,
+				'y': - 0.4961959090007178,
+				'z': 0.3591608323894913
 			},
 			'orthogVtr': {
-				'x': - 0.9229325860199818,
-				'y': 0.3742448485454343,
-				'z': 0.09020108092298113
+				'x': 0.479268730475102,
+				'y': 0.13584831194973024,
+				'z': - 0.8670909526279195
 			},
-			'minZoom': 1.4
+			'minZoom': 3.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.44431120813356373,
-				'y': 0.15737662459637874,
-				'z': - 0.8819411252218279
+				'x': 0.9136782096471375,
+				'y': - 0.4064383461436699,
+				'z': 1.1493708025103786e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8106042084188488,
-				'y': 0.4897935708023231,
-				'z': - 0.3209720786834293
+				'x': 0.14029882962967555,
+				'y': 0.31539342851847463,
+				'z': - 0.9385324840685618
 			},
 			'minZoom': 0.5
 		}
@@ -14714,27 +14718,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7384559743453568,
-				'y': 0.6634572903204143,
-				'z': - 0.12044582962619783
+				'x': 0.716323355740229,
+				'y': 0.6977684788101691,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.12732824617186045,
-				'y': 0.31260951073266585,
-				'z': 0.941309094573234
+				'x': - 0.2200239949201216,
+				'y': 0.22587481545928448,
+				'z': 0.9489836718303559
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.749347960365433,
-				'y': 0.6022093250672045,
-				'z': - 0.27535715552399836
+				'x': 0.716323355740229,
+				'y': 0.6977684788101691,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0027097261333238476,
-				'y': 0.4186217995780026,
-				'z': 0.9081566199188096
+				'x': - 0.2200239949201216,
+				'y': 0.22587481545928448,
+				'z': 0.9489836718303559
 			},
 			'minZoom': 0.5
 		}
@@ -14752,16 +14756,16 @@ let allStars =
 		'serialNo': 271,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8525662745343016,
-				'y': 0.5021882628707667,
-				'z': - 0.14469863911434477
+				'x': - 0.2707287934756614,
+				'y': 0.29071811172880413,
+				'z': 0.9177085048620022
 			},
 			'orthogVtr': {
-				'x': 0.06464108791999754,
-				'y': - 0.17341728563209258,
-				'z': - 0.9827247706232485
+				'x': - 0.8110201249685436,
+				'y': 0.4446904382084236,
+				'z': - 0.3801273090189766
 			},
-			'minZoom': 1.3
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -14777,27 +14781,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8236461191659861,
-				'y': - 0.2222722961158934,
-				'z': - 0.521729907866301
+				'x': - 0.707248593857873,
+				'y': - 0.7069649400685025,
+				'z': 9.494122994285146e-17
 			},
 			'orthogVtr': {
-				'x': 0.14566487455493018,
-				'y': 0.8062041396568953,
-				'z': - 0.5734253478186865
+				'x': - 0.44655415324723463,
+				'y': 0.4467333230625232,
+				'z': - 0.7752539753417331
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5131881297881925,
-				'y': 0.3758965729290572,
-				'z': - 0.7715826008307131
+				'x': - 0.707248593857873,
+				'y': - 0.7069649400685025,
+				'z': 9.494122994285146e-17
 			},
 			'orthogVtr': {
-				'x': 0.6604915811278678,
-				'y': 0.7470420703553022,
-				'z': - 0.07535924879185846
+				'x': - 0.44655415324723463,
+				'y': 0.4467333230625232,
+				'z': - 0.7752539753417331
 			},
 			'minZoom': 0.5
 		}
@@ -14815,25 +14819,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3969209064214909,
-				'y': - 0.39697151748521786,
-				'z': 0.8275671624412279
+				'x': - 0.7917077851487904,
+				'y': - 0.10349893048795489,
+				'z': 0.6020687289028109
 			},
 			'orthogVtr': {
-				'x': 0.8693688533046499,
-				'y': - 0.45176509007391386,
-				'z': 0.20026507507368152
+				'x': 0.5353010293148112,
+				'y': - 0.592423880082376,
+				'z': 0.6020687289028109
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9383369314015335,
-				'y': 0.3457221473495061,
+				'x': - 0.9383369314015336,
+				'y': 0.34572214734950607,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18130695579225012,
+				'x': - 0.18130695579225006,
 				'y': - 0.49209173853668214,
 				'z': 0.8514537618950855
 			},
@@ -14853,27 +14857,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2036140461242773,
-				'y': - 0.9766294338824544,
-				'z': - 0.06882055721466694
+				'x': - 0.2798954797526024,
+				'y': - 0.887614826743056,
+				'z': - 0.3657846904395468
 			},
 			'orthogVtr': {
-				'x': 0.27495758985732327,
-				'y': - 0.12450581339678858,
-				'z': 0.953360700999499
+				'x': 0.196771126980835,
+				'y': - 0.42596557142690994,
+				'z': 0.8830823605675964
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1883092100718684,
-				'y': - 0.4523303080644948,
-				'z': 0.8717436170161433
+				'x': - 0.18328865472248354,
+				'y': - 0.9830591381244681,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2856571325931777,
-				'y': 0.8744735794187488,
-				'z': 0.3920407650961888
+				'x': 0.2889041797019724,
+				'y': - 0.0538653844796188,
+				'z': 0.955841459294162
 			},
 			'minZoom': 0.5
 		}
@@ -14891,27 +14895,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6505529456163696,
-				'y': - 0.08606798851659804,
-				'z': - 0.7545681985762267
+				'x': - 0.6332255846771432,
+				'y': 0.33526277818585426,
+				'z': - 0.6975845672557508
 			},
 			'orthogVtr': {
-				'x': 0.09998015917504888,
-				'y': - 0.9946162011314533,
-				'z': 0.027250325102066368
+				'x': - 0.17955647075249967,
+				'y': - 0.940355228498018,
+				'z': - 0.28894898865949886
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.07643639194744441,
+				'x': 0.0764363919474444,
 				'y': - 0.9970744595997114,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.6537374436766337,
-				'y': 0.05011594770529814,
-				'z': 0.7550600946419697
+				'y': 0.05011594770529813,
+				'z': 0.7550600946419698
 			},
 			'minZoom': 0.5
 		}
@@ -14929,27 +14933,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.37949315991148924,
-				'y': - 0.682109092557996,
-				'z': - 0.6250696980578245
+				'x': - 0.23744581387669167,
+				'y': - 0.2461936372132908,
+				'z': - 0.9396851485833572
 			},
 			'orthogVtr': {
-				'x': - 0.6560846208878984,
-				'y': 0.2779512892511139,
-				'z': - 0.7016381197155881
+				'x': - 0.7197788366280715,
+				'y': 0.6942034473714027,
+				'z': - 1.942890293094024e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4057213849581247,
-				'y': - 0.6927940348863563,
-				'z': - 0.5961766374268145
+				'x': - 0.23744581387669167,
+				'y': - 0.2461936372132908,
+				'z': - 0.9396851485833572
 			},
 			'orthogVtr': {
-				'x': - 0.6401970368354464,
-				'y': 0.25013228214792954,
-				'z': - 0.72634812277212
+				'x': - 0.7197788366280715,
+				'y': 0.6942034473714027,
+				'z': - 1.942890293094024e-16
 			},
 			'minZoom': 0.5
 		}
@@ -14967,27 +14971,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1415357138767983,
-				'y': - 0.6909444716783689,
-				'z': - 0.708917046455003
+				'x': - 0.4592697215466889,
+				'y': - 0.8198204263357602,
+				'z': 0.3420026190441809
 			},
 			'orthogVtr': {
-				'x': 0.5134464781841503,
-				'y': 0.6635086358938637,
-				'z': - 0.5441773645922416
+				'x': 0.26968679450938793,
+				'y': - 0.49552239244184326,
+				'z': - 0.8256673612635799
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1415357138767983,
-				'y': - 0.6909444716783689,
-				'z': - 0.708917046455003
+				'x': - 0.4592697215466889,
+				'y': - 0.8198204263357602,
+				'z': 0.3420026190441809
 			},
 			'orthogVtr': {
-				'x': 0.5134464781841503,
-				'y': 0.6635086358938637,
-				'z': - 0.5441773645922416
+				'x': 0.26968679450938793,
+				'y': - 0.49552239244184326,
+				'z': - 0.8256673612635799
 			},
 			'minZoom': 0.5
 		}
@@ -15005,25 +15009,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2092472878247956,
-				'y': - 0.706684290345026,
-				'z': 0.6758793430173127
+				'x': 0.9618678849766562,
+				'y': 0.08695972384240913,
+				'z': 0.25932253716132325
 			},
 			'orthogVtr': {
-				'x': - 0.9440225455768263,
-				'y': - 0.32624382768828875,
-				'z': - 0.048850776226618764
+				'x': - 0.0988593236367606,
+				'y': - 0.7734828555012779,
+				'z': 0.6260599862438675
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9264818772004602,
-				'y': 0.3763393830296153,
+				'x': 0.92648187720046,
+				'y': 0.37633938302961534,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2767567979987038,
+				'x': 0.2767567979987039,
 				'y': - 0.6813269333484824,
 				'z': 0.6776424460255256
 			},
@@ -15043,27 +15047,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.30165378042440455,
+				'x': - 0.3016537804244046,
 				'y': - 0.9534175353724439,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.40523689644834854,
-				'y': - 0.12821375446314281,
-				'z': 0.9051763866359835
+				'x': 0.4052368964483486,
+				'y': - 0.12821375446314284,
+				'z': 0.9051763866359837
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.30165378042440455,
+				'x': - 0.3016537804244046,
 				'y': - 0.9534175353724439,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.40523689644834854,
-				'y': - 0.12821375446314281,
-				'z': 0.9051763866359835
+				'x': 0.4052368964483486,
+				'y': - 0.12821375446314284,
+				'z': 0.9051763866359837
 			},
 			'minZoom': 0.5
 		}
@@ -15081,27 +15085,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.771898574015836,
+				'x': 0.7718985740158361,
 				'y': 0.6357456971402317,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3466106794314958,
+				'x': 0.34661067943149576,
 				'y': - 0.4208416830744453,
-				'z': 0.8383038319673275
+				'z': 0.8383038319673273
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.771898574015836,
+				'x': 0.7718985740158361,
 				'y': 0.6357456971402317,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3466106794314958,
+				'x': 0.34661067943149576,
 				'y': - 0.4208416830744453,
-				'z': 0.8383038319673275
+				'z': 0.8383038319673273
 			},
 			'minZoom': 0.5
 		}
@@ -15157,25 +15161,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22378151698688542,
-				'y': 0.38846594619179486,
-				'z': 0.8938769721300364
+				'x': - 0.6428240066183927,
+				'y': - 0.3235820026880796,
+				'z': 0.6943140384951526
 			},
 			'orthogVtr': {
-				'x': 0.7704298622145682,
-				'y': 0.4912330410401022,
-				'z': - 0.40635935672571255
+				'x': 0.4800183709525987,
+				'y': 0.5361999435812772,
+				'z': 0.6943140384951527
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7939694593840737,
+				'x': - 0.7939694593840738,
 				'y': - 0.60795764454883,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.11512096899466928,
+				'x': - 0.11512096899466927,
 				'y': 0.15034358780750065,
 				'z': 0.9819083297858802
 			},
@@ -15195,27 +15199,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9793730080328743,
-				'y': 0.18788958899470293,
-				'z': 0.0743371608553988
+				'x': 0.9486042463730004,
+				'y': - 0.15300241095073758,
+				'z': - 0.2770202989067295
 			},
 			'orthogVtr': {
-				'x': 0.18306299253974984,
-				'y': - 0.6693271075168064,
-				'z': - 0.7200619167165956
+				'x': - 0.3046859561320161,
+				'y': - 0.6781530334317429,
+				'z': - 0.6687861626732754
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9929943151633482,
+				'x': - 0.9929943151633481,
 				'y': - 0.11816213460018955,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.08152201024411745,
-				'y': 0.6850831952807918,
-				'z': 0.7238889261410336
+				'x': - 0.08152201024411747,
+				'y': 0.6850831952807919,
+				'z': 0.7238889261410334
 			},
 			'minZoom': 0.5
 		}
@@ -15233,27 +15237,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18700971741058176,
-				'y': 0.8373288299360887,
-				'z': - 0.5137195695628842
+				'x': 0.6966195258785095,
+				'y': 0.5281062488748272,
+				'z': - 0.48561818959359415
 			},
 			'orthogVtr': {
-				'x': - 0.9531937116613078,
-				'y': 0.2811464749172965,
-				'z': 0.11125829268381544
+				'x': - 0.6769579916962698,
+				'y': 0.7080019065651734,
+				'z': - 0.20114964026473603
 			},
-			'minZoom': 1.8
+			'minZoom': 1.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1202105789125219,
-				'y': 0.8832516951866385,
-				'z': - 0.45322826441810266
+				'x': - 0.6966195258785091,
+				'y': - 0.5281062488748276,
+				'z': 0.4856181895935943
 			},
 			'orthogVtr': {
-				'x': - 0.9638984921007825,
-				'y': 0.005417817871668007,
-				'z': 0.2662148458958422
+				'x': 0.6769579916962702,
+				'y': - 0.708001906565173,
+				'z': 0.20114964026473572
 			},
 			'minZoom': 0.5
 		}
@@ -15271,25 +15275,25 @@ let allStars =
 		'serialNo': 285,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6620825392016768,
-				'y': 0.36356039507164467,
-				'z': - 0.6553400265660643
+				'x': - 0.6850737631694879,
+				'y': 0.19473166864898794,
+				'z': 0.7019640419864663
 			},
 			'orthogVtr': {
-				'x': 0.6438049912075396,
-				'y': - 0.17169348045838867,
-				'z': - 0.7456785380204697
+				'x': - 0.6192835331544644,
+				'y': 0.35175899323506454,
+				'z': - 0.7019640419864663
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9223198893208175,
+				'x': 0.9223198893208177,
 				'y': - 0.3864272528733383,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.04652071777944585,
+				'x': - 0.046520717779445844,
 				'y': - 0.11103508604639585,
 				'z': 0.9927270684754974
 			},
@@ -15309,27 +15313,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5727059604765757,
-				'y': - 0.7390217175726477,
-				'z': 0.3547601778534011
+				'x': - 0.6084127276996036,
+				'y': - 0.5950123900762336,
+				'z': 0.5251611261592922
 			},
 			'orthogVtr': {
-				'x': 0.7987840757072497,
-				'y': 0.4058149460526327,
-				'z': - 0.4441376250182071
+				'x': 0.7719339800410463,
+				'y': - 0.597326648609867,
+				'z': 0.21752886088630685
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5727059604765757,
-				'y': - 0.7390217175726477,
-				'z': 0.3547601778534011
+				'x': - 0.6084127276996036,
+				'y': - 0.5950123900762336,
+				'z': 0.5251611261592922
 			},
 			'orthogVtr': {
-				'x': 0.7987840757072497,
-				'y': 0.4058149460526327,
-				'z': - 0.4441376250182071
+				'x': 0.7719339800410463,
+				'y': - 0.597326648609867,
+				'z': 0.21752886088630685
 			},
 			'minZoom': 0.5
 		}
@@ -15347,27 +15351,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8712164816858999,
-				'y': - 0.476671806144914,
-				'z': 0.11732787931854732
+				'x': - 0.8143318599900833,
+				'y': 0.35958446756621787,
+				'z': 0.45559042185960336
 			},
 			'orthogVtr': {
-				'x': 0.3708297829808683,
-				'y': - 0.7956609536592476,
-				'z': - 0.4789665112264313
+				'x': - 0.4831112788083999,
+				'y': - 0.8549803358186183,
+				'z': - 0.18871173162152746
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.757967933681687,
-				'y': 0.6522918146890345,
+				'y': 0.6522918146890344,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5674658557279985,
 				'y': 0.6593995393091232,
-				'z': 0.49312751914875597
+				'z': 0.4931275191487561
 			},
 			'minZoom': 0.5
 		}
@@ -15385,27 +15389,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7039631700242993,
-				'y': 0.4167400686932996,
-				'z': - 0.5751204833726962
+				'x': 0.5801859195610145,
+				'y': - 0.8144840690542327,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5328815834685187,
-				'y': - 0.8452543144398439,
-				'z': 0.03977891301825329
+				'x': - 0.6655157590122989,
+				'y': - 0.4740705033964109,
+				'z': 0.576494520629431
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7637201151594647,
-				'y': 0.3104981500813186,
-				'z': - 0.5659703918906829
+				'x': 0.5801859195610145,
+				'y': - 0.8144840690542327,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.44301073627101895,
-				'y': - 0.889785389703464,
-				'z': 0.109651483432119
+				'x': - 0.6655157590122989,
+				'y': - 0.4740705033964109,
+				'z': 0.576494520629431
 			},
 			'minZoom': 0.5
 		}
@@ -15423,27 +15427,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.13762051616213133,
-				'y': 0.7231647086989308,
-				'z': - 0.6768259729233648
+				'x': - 0.4788132197683518,
+				'y': 0.5542429803248022,
+				'z': 0.6808469867273741
 			},
 			'orthogVtr': {
-				'x': 0.47801112050061323,
-				'y': - 0.5499941159957239,
-				'z': - 0.6848443918495869
+				'x': - 0.13480333217709192,
+				'y': 0.7199134963995383,
+				'z': - 0.6808469867273739
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.10812931688415384,
-				'y': - 0.6881752285624675,
-				'z': 0.7174419179439978
+				'x': 0.43389242492893054,
+				'y': - 0.9009646849845405,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4855327884099585,
-				'y': 0.593191013359544,
-				'z': 0.6421700188021298
+				'x': - 0.24325172431100184,
+				'y': - 0.11714674535912059,
+				'z': 0.9628630425307068
 			},
 			'minZoom': 0.5
 		}
@@ -15461,27 +15465,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.42007797244146633,
-				'y': 0.7902721872595005,
-				'z': - 0.4460990552708576
+				'x': - 0.028755132404975126,
+				'y': 0.9749718546842449,
+				'z': - 0.22046093743322484
 			},
 			'orthogVtr': {
-				'x': - 0.7211598707532392,
-				'y': - 0.5891100017187939,
-				'z': - 0.36452413732159694
+				'x': - 0.8340924436030662,
+				'y': - 0.1449503592772234,
+				'z': - 0.5322397851247781
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8345855688926768,
-				'y': - 0.11361617210761302,
-				'z': - 0.5390345940955
+				'x': - 0.2926270809441977,
+				'y': - 0.9562266423281031,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.001997576393755557,
-				'y': - 0.9791180161332167,
-				'z': 0.20328285754560227
+				'x': 0.7816050496340461,
+				'y': - 0.23918890564353995,
+				'z': 0.5760921921043594
 			},
 			'minZoom': 0.5
 		}
@@ -15499,27 +15503,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8955602410335508,
-				'y': 0.27947357032637266,
-				'z': 0.34621724129361114
+				'x': - 0.9414995451515452,
+				'y': 0.14449267519043296,
+				'z': 0.3044675242053665
 			},
 			'orthogVtr': {
-				'x': 0.37677613951330935,
-				'y': 0.8902275957702698,
-				'z': 0.25599720393498915
+				'x': 0.2399312632944228,
+				'y': 0.9218093705306953,
+				'z': 0.30446752420536655
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8816630186881331,
-				'y': 0.31080821640411277,
-				'z': 0.35506136665852983
+				'x': - 0.9414995451515452,
+				'y': 0.14449267519043296,
+				'z': 0.3044675242053665
 			},
 			'orthogVtr': {
-				'x': 0.4082385651850557,
-				'y': 0.8797777568213344,
-				'z': 0.243582373126768
+				'x': 0.2399312632944228,
+				'y': 0.9218093705306953,
+				'z': 0.30446752420536655
 			},
 			'minZoom': 0.5
 		}
@@ -15538,12 +15542,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.12291186291695332,
-				'y': - 0.9924175905103072,
+				'y': - 0.9924175905103073,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.45135258724679456,
-				'y': - 0.05590044741383899,
+				'y': - 0.05590044741383898,
 				'z': 0.8905930507052914
 			},
 			'minZoom': 0.5
@@ -15551,12 +15555,12 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.12291186291695332,
-				'y': - 0.9924175905103072,
+				'y': - 0.9924175905103073,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.45135258724679456,
-				'y': - 0.05590044741383899,
+				'y': - 0.05590044741383898,
 				'z': 0.8905930507052914
 			},
 			'minZoom': 0.5
@@ -15575,26 +15579,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8289735245631055,
-				'y': 0.3476144885441735,
-				'z': 0.4381404602722682
-			},
-			'orthogVtr': {
-				'x': 0.2549035166190564,
-				'y': - 0.4624710987947577,
-				'z': 0.8492023787029852
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8535751983013724,
+				'x': - 0.8535751983013723,
 				'y': 0.520969654437543,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.15356525666996443,
-				'y': - 0.25160677459377945,
+				'y': - 0.2516067745937794,
+				'z': 0.9555688059592586
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.8535751983013723,
+				'y': 0.520969654437543,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.15356525666996443,
+				'y': - 0.2516067745937794,
 				'z': 0.9555688059592586
 			},
 			'minZoom': 0.5
@@ -15613,27 +15617,27 @@ let allStars =
 		'serialNo': 294,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9419090940650284,
-				'y': - 0.138925270644344,
-				'z': 0.30578918832096263
+				'x': - 0.2574782012432677,
+				'y': - 0.7728720760939691,
+				'z': 0.579977352901585
 			},
 			'orthogVtr': {
-				'x': - 0.28143232145750124,
-				'y': 0.8233645281734605,
-				'z': - 0.49281507909634464
+				'x': - 0.9487369861705047,
+				'y': 0.31606665605866713,
+				'z': 0
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9546463338608143,
-				'y': - 0.09813629163875659,
-				'z': 0.2811043320717409
+				'x': - 0.2574782012432677,
+				'y': - 0.7728720760939691,
+				'z': 0.579977352901585
 			},
 			'orthogVtr': {
-				'x': - 0.23462154694202228,
-				'y': 0.829215680834186,
-				'z': - 0.5073007829377263
+				'x': - 0.9487369861705047,
+				'y': 0.31606665605866713,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -15651,26 +15655,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.08111692549026847,
-				'y': - 0.9800777405384881,
-				'z': - 0.18129442048771938
+				'x': - 0.39862200332926945,
+				'y': - 0.8603624921943355,
+				'z': 0.31761120963673795
 			},
 			'orthogVtr': {
-				'x': 0.5776078804151711,
-				'y': 0.10201164838224705,
-				'z': - 0.8099152795673323
+				'x': 0.42580666690466495,
+				'y': - 0.4803489730704579,
+				'z': - 0.7667812898667365
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2053295532695423,
+				'x': 0.20532955326954228,
 				'y': 0.9786928908263971,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5459401008103643,
-				'y': 0.11453811309150005,
+				'y': 0.11453811309150004,
 				'z': 0.8299580874818971
 			},
 			'minZoom': 0.5
@@ -15690,12 +15694,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.27384287298409965,
-				'y': 0.961774443887866,
+				'y': 0.9617744438878661,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7838377449997026,
-				'y': 0.22317954215585567,
+				'x': - 0.7838377449997025,
+				'y': 0.22317954215585561,
 				'z': 0.5794732793467565
 			},
 			'minZoom': 0.5
@@ -15703,12 +15707,12 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.27384287298409965,
-				'y': 0.961774443887866,
+				'y': 0.9617744438878661,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7838377449997026,
-				'y': 0.22317954215585567,
+				'x': - 0.7838377449997025,
+				'y': 0.22317954215585561,
 				'z': 0.5794732793467565
 			},
 			'minZoom': 0.5
@@ -15727,27 +15731,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5970446455012881,
-				'y': 0.8004023413747687,
-				'z': 0.05379389556473235
+				'x': - 0.9317106018470058,
+				'y': 0.10935630966088133,
+				'z': - 0.3463474439681108
 			},
 			'orthogVtr': {
-				'x': - 0.7155212536107348,
-				'y': - 0.5010089968701803,
-				'z': - 0.4868463008860784
+				'x': 0.018663533864909473,
+				'y': - 0.9379206366001496,
+				'z': - 0.3463474439681109
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3636760927370534,
-				'y': 0.9113596044039497,
-				'z': 0.19277803565807586
+				'x': 0.3393073541436345,
+				'y': 0.8246768313430288,
+				'z': 0.45252474326832953
 			},
 			'orthogVtr': {
-				'x': - 0.8580050539839181,
-				'y': - 0.24713881622228523,
-				'z': - 0.45027739545118295
+				'x': - 0.8679305804697071,
+				'y': 0.4599587447468497,
+				'z': - 0.18744188597114497
 			},
 			'minZoom': 0.5
 		}
@@ -15765,26 +15769,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.11296106055121458,
+				'x': - 0.11296106055121456,
 				'y': 0.9935994156596234,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.8376872114959949,
-				'y': 0.09523559930634373,
+				'y': 0.09523559930634372,
 				'z': 0.5377827780069065
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.11296106055121458,
+				'x': - 0.11296106055121456,
 				'y': 0.9935994156596234,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.8376872114959949,
-				'y': 0.09523559930634373,
+				'y': 0.09523559930634372,
 				'z': 0.5377827780069065
 			},
 			'minZoom': 0.5
@@ -15803,26 +15807,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3514615722481573,
-				'y': 0.6776215374784736,
-				'z': - 0.6459905689545032
-			},
-			'orthogVtr': {
-				'x': - 0.40730711337949665,
-				'y': 0.5106120052994114,
-				'z': 0.7572161484243292
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5317325767375147,
+				'x': - 0.531732576737515,
 				'y': 0.8469123135461444,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.08176055413686825,
-				'y': - 0.051333236548006915,
+				'y': - 0.05133323654800693,
+				'z': 0.9953291468718972
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.531732576737515,
+				'y': 0.8469123135461444,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.08176055413686825,
+				'y': - 0.05133323654800693,
 				'z': 0.9953291468718972
 			},
 			'minZoom': 0.5
@@ -15841,27 +15845,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.32060179998551747,
-				'y': - 0.9047372934497535,
-				'z': - 0.2804726647772668
-			},
-			'orthogVtr': {
-				'x': - 0.9429353383342898,
-				'y': 0.3329540060822848,
-				'z': 0.0038180563322897654
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9472119091922632,
+				'x': - 0.9472119091922631,
 				'y': 0.32060817064502256,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.3077371695422945,
-				'y': 0.9091855373028541,
+				'y': 0.909185537302854,
 				'z': 0.2804986510509767
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.9472119091922631,
+				'y': 0.32060817064502256,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': 0.3077371695422946,
+				'y': 0.9091855373028542,
+				'z': 0.28049865105097677
 			},
 			'minZoom': 0.5
 		}
@@ -15879,27 +15883,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8042382889092511,
-				'y': 0.02948291168458983,
-				'z': 0.5935752122274974
+				'x': - 0.9727400457561689,
+				'y': - 0.23189826084359977,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5528746054650472,
-				'y': 0.4035029054733208,
-				'z': 0.7290508047498863
+				'x': - 0.07903390473776363,
+				'y': 0.3315222970246899,
+				'z': 0.940131165570728
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8042382889092511,
-				'y': 0.02948291168458983,
-				'z': 0.5935752122274974
+				'x': - 0.9727400457561689,
+				'y': - 0.23189826084359977,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5528746054650472,
-				'y': 0.4035029054733208,
-				'z': 0.7290508047498863
+				'x': - 0.07903390473776363,
+				'y': 0.3315222970246899,
+				'z': 0.940131165570728
 			},
 			'minZoom': 0.5
 		}
@@ -15917,27 +15921,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.04053191327766931,
-				'y': - 0.45899015441598484,
-				'z': - 0.8875163109234905
+				'x': 0.7862246748426391,
+				'y': - 0.6179407420364725,
+				'z': 1.1230688401275854e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8229364069178756,
-				'y': 0.5191054281738072,
-				'z': - 0.2308792424831323
+				'x': - 0.2464100779055883,
+				'y': - 0.31351498647071885,
+				'z': - 0.9170553019119548
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7233940332508467,
-				'y': - 0.20370687488410422,
-				'z': 0.6597003727314582
+				'x': - 0.7862246748426391,
+				'y': 0.6179407420364725,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3944213970893628,
-				'y': - 0.6623034927699486,
-				'z': - 0.6370132219842867
+				'x': 0.24641007790558844,
+				'y': 0.31351498647071885,
+				'z': 0.9170553019119551
 			},
 			'minZoom': 0.5
 		}
@@ -15955,27 +15959,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9986073894310018,
-				'y': 0.02363569267640042,
-				'z': 0.04716604504838932
+				'x': 0.5579728003752216,
+				'y': 0.8090948080538821,
+				'z': - 0.18447749353697582
 			},
 			'orthogVtr': {
-				'x': - 0.010755519866946096,
-				'y': 0.9664600681634646,
-				'z': - 0.2565916121736313
+				'x': - 0.8282504171295306,
+				'y': 0.529121253497791,
+				'z': - 0.18447749353697582
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9964227627382934,
-				'y': - 0.05154884841761756,
-				'z': 0.06696561896827749
+				'x': 0.5579728003752216,
+				'y': 0.8090948080538821,
+				'z': - 0.18447749353697582
 			},
 			'orthogVtr': {
-				'x': 0.06688854409235837,
-				'y': 0.9653737232541806,
-				'z': - 0.25214975137716356
+				'x': - 0.8282504171295306,
+				'y': 0.529121253497791,
+				'z': - 0.18447749353697582
 			},
 			'minZoom': 0.5
 		}
@@ -15993,27 +15997,27 @@ let allStars =
 		'serialNo': 304,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.27650997842869013,
-				'y': 0.29115239595235004,
-				'z': - 0.9158452457487408
+				'x': - 0.37487022831769223,
+				'y': 0.28363438753058823,
+				'z': - 0.8826232753169326
 			},
 			'orthogVtr': {
-				'x': 0.9606368914410276,
-				'y': 0.0571495377049666,
-				'z': - 0.2718652113504566
+				'x': 0.9266894395044958,
+				'y': 0.08710523255714075,
+				'z': - 0.36559453110243634
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.19133736660019068,
-				'y': 0.29503807672654764,
-				'z': - 0.9361316923510304
+				'x': - 0.9996060318166591,
+				'y': 0.028067439422797515,
+				'z': 1.1699596440152004e-16
 			},
 			'orthogVtr': {
-				'x': 0.9811579982401507,
-				'y': 0.03143756686172171,
-				'z': - 0.19063226872488215
+				'x': 0.00829376415551328,
+				'y': 0.29537773472781087,
+				'z': - 0.9553445489995741
 			},
 			'minZoom': 0.5
 		}
@@ -16030,27 +16034,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9279352657075032,
-				'y': 0.11554123990491255,
-				'z': 0.3543816650697111
+				'x': 0.8419420966707972,
+				'y': 0.539567888085996,
+				'z': 8.082453474997162e-17
 			},
 			'orthogVtr': {
-				'x': 0.11011424378857224,
-				'y': 0.823337375939461,
-				'z': - 0.5567678319515179
+				'x': - 0.4053671297507552,
+				'y': 0.6325351428055676,
+				'z': - 0.6599824113062215
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5445185648135928,
-				'y': - 0.5299835192344976,
-				'z': 0.6500899952415526
+				'x': - 0.622725786092785,
+				'y': - 0.7405564477433692,
+				'z': 0.2525643344592533
 			},
 			'orthogVtr': {
-				'x': 0.7594001162774,
-				'y': 0.6405869824445847,
-				'z': - 0.11384103530982428
+				'x': 0.6967076857362108,
+				'y': - 0.37790258062543614,
+				'z': 0.6097442416232637
 			},
 			'minZoom': 0.5
 		}
@@ -16068,26 +16072,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15231013163338034,
-				'y': - 0.9883327495341954,
+				'x': - 0.1523101316333803,
+				'y': - 0.9883327495341953,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.08650033702069458,
-				'y': - 0.013330406914233206,
+				'x': 0.08650033702069457,
+				'y': - 0.013330406914233204,
 				'z': 0.9961626332817385
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.15231013163338034,
-				'y': - 0.9883327495341954,
+				'x': - 0.1523101316333803,
+				'y': - 0.9883327495341953,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.08650033702069458,
-				'y': - 0.013330406914233206,
+				'x': 0.08650033702069457,
+				'y': - 0.013330406914233204,
 				'z': 0.9961626332817385
 			},
 			'minZoom': 0.5
@@ -16106,27 +16110,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7828570142957525,
-				'y': - 0.2623771235664749,
-				'z': - 0.564174742608106
+				'x': - 0.8350522338773895,
+				'y': - 0.5501706705163241,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.34896622919245046,
-				'y': - 0.5655485045963496,
-				'z': 0.7472465856944646
+				'x': 0.19321050863045636,
+				'y': - 0.29325603033152253,
+				'z': 0.9363068941479377
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5212100356322762,
-				'y': 0.03951801905123828,
-				'z': - 0.8525130057227676
+				'x': - 0.8350522338773895,
+				'y': - 0.5501706705163241,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6804282715356994,
-				'y': - 0.6221938541905172,
-				'z': 0.38715910825200806
+				'x': 0.19321050863045636,
+				'y': - 0.29325603033152253,
+				'z': 0.9363068941479377
 			},
 			'minZoom': 0.5
 		}
@@ -16144,27 +16148,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8642149880618848,
-				'y': 0.23126541802716943,
-				'z': 0.4468207256091808
+				'x': 0.9668716990999469,
+				'y': - 0.04590145222273273,
+				'z': 0.25110191987204294
 			},
 			'orthogVtr': {
-				'x': 0.449889614922248,
-				'y': - 0.7527954030726199,
-				'z': - 0.4805189023314723
+				'x': 0.12011381554706345,
+				'y': - 0.7861791584278954,
+				'z': - 0.606213660493008
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8589705991861807,
-				'y': 0.23992931121023436,
-				'z': 0.4523311125225816
+				'x': 0.9668716990999469,
+				'y': - 0.04590145222273273,
+				'z': 0.25110191987204294
 			},
 			'orthogVtr': {
-				'x': 0.45982357588473666,
-				'y': - 0.7500790212269187,
-				'z': - 0.4753353984039496
+				'x': 0.12011381554706345,
+				'y': - 0.7861791584278954,
+				'z': - 0.606213660493008
 			},
 			'minZoom': 0.5
 		}
@@ -16182,26 +16186,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1589554759950066,
-				'y': 0.8802658680842218,
-				'z': - 0.4470628122950199
+				'x': - 0.2603358442408164,
+				'y': 0.9655181242231662,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2616964687044775,
-				'y': 0.39905618946314575,
-				'z': 0.8787884363820228
+				'x': - 0.16117423269435496,
+				'y': - 0.043457941270766194,
+				'z': 0.9859686983144508
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.26033584424081635,
-				'y': 0.9655181242231661,
+				'x': - 0.2603358442408164,
+				'y': 0.9655181242231662,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.16117423269435496,
-				'y': - 0.04345794127076619,
+				'x': - 0.161174232694355,
+				'y': - 0.0434579412707662,
 				'z': 0.985968698314451
 			},
 			'minZoom': 0.5
@@ -16220,27 +16224,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1466667096306406,
-				'y': - 0.9102582418125336,
-				'z': - 0.3871935039466401
+				'x': - 0.7137109228267812,
+				'y': - 0.700440374791277,
+				'z': 7.076051507336831e-17
 			},
 			'orthogVtr': {
-				'x': 0.9026035303634417,
-				'y': 0.036997902342556496,
-				'z': - 0.42887996245768184
+				'x': 0.5716825827119201,
+				'y': - 0.5825136847556883,
+				'z': - 0.5778034542092834
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.13481690237201838,
-				'y': - 0.9096947517428325,
-				'z': - 0.39278475210522135
+				'x': - 0.9089104642595636,
+				'y': - 0.08338676220704888,
+				'z': 0.4085687406643951
 			},
 			'orthogVtr': {
-				'x': 0.9044493681645428,
-				'y': 0.04893230238748672,
-				'z': - 0.4237652300623769
+				'x': - 0.10042920241588756,
+				'y': - 0.9071855154564687,
+				'z': - 0.408568740664395
 			},
 			'minZoom': 0.5
 		}
@@ -16258,27 +16262,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15103206487400123,
-				'y': 0.6149455441004784,
-				'z': - 0.7739711190805907
+				'x': 0.596342955326772,
+				'y': 0.8027297675009515,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7183944468457221,
-				'y': 0.6061069668361574,
-				'z': 0.3413850663018263
+				'x': 0.42810786667732126,
+				'y': - 0.31803867347262765,
+				'z': 0.8459166960550929
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.11914384389744981,
-				'y': 0.6411245735665545,
-				'z': - 0.758131931546511
+				'x': 0.596342955326772,
+				'y': 0.8027297675009515,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7243659367613966,
-				'y': 0.578345016945304,
-				'z': 0.3752479594006083
+				'x': 0.42810786667732126,
+				'y': - 0.31803867347262765,
+				'z': 0.8459166960550929
 			},
 			'minZoom': 0.5
 		}
@@ -16296,27 +16300,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6592167584265473,
-				'y': 0.7349545038977869,
-				'z': 0.15898157946741204
+				'x': 0.40695953808827967,
+				'y': 0.4726918942629969,
+				'z': 0.781630544091666
 			},
 			'orthogVtr': {
-				'x': 0.5525937450010976,
-				'y': 0.33010451093340276,
-				'z': 0.7652915554526136
+				'x': 0.7578327757254346,
+				'y': - 0.6524488363360632,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4884193713324042,
-				'y': 0.796294145396934,
-				'z': 0.3568783430159718
+				'x': - 0.7578327757254347,
+				'y': 0.6524488363360633,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7080770433448623,
-				'y': 0.12264886850187295,
-				'z': 0.6954021539679096
+				'x': 0.4069595380882797,
+				'y': 0.47269189426299685,
+				'z': 0.781630544091666
 			},
 			'minZoom': 0.5
 		}
@@ -16334,27 +16338,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8613099459458107,
-				'y': - 0.48881213066648554,
-				'z': 0.13859248871463095
+				'x': - 0.2625937337751265,
+				'y': 0.3913119351522468,
+				'z': 0.8819974491966752
 			},
 			'orthogVtr': {
-				'x': 0.12885268737457772,
-				'y': - 0.47400987594671773,
-				'z': - 0.8710405400791208
+				'x': - 0.8303627936094344,
+				'y': - 0.5572231429051883,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8486782368201107,
-				'y': - 0.5242003392846614,
-				'z': 0.07042197555986374
+				'x': - 0.2625937337751265,
+				'y': 0.3913119351522468,
+				'z': 0.8819974491966752
 			},
 			'orthogVtr': {
-				'x': 0.19545610345224404,
-				'y': - 0.4345534096927305,
-				'z': - 0.8791815772340135
+				'x': - 0.8303627936094344,
+				'y': - 0.5572231429051883,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -16372,27 +16376,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7614089346854681,
-				'y': - 0.25347920699644705,
-				'z': - 0.596661315824642
+				'x': 0.6207279230281805,
+				'y': 0.7499864977330704,
+				'z': - 0.2285106098000802
 			},
 			'orthogVtr': {
-				'x': - 0.3323613380642271,
-				'y': - 0.9428573662014514,
-				'z': - 0.023578124603526235
+				'x': 0.5521815556787676,
+				'y': - 0.625101571424971,
+				'z': - 0.5516734133255
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.13383686008143802,
-				'y': 0.9295745250199763,
-				'z': 0.3434805632309153
+				'x': - 0.8293722461116615,
+				'y': - 0.08830697826043926,
+				'z': 0.5516734133255
 			},
 			'orthogVtr': {
-				'x': 0.8199361680900802,
-				'y': 0.298534627495321,
-				'z': - 0.48844831501806374
+				'x': 0.04846960117847407,
+				'y': 0.9723340984303673,
+				'z': 0.22851060980008026
 			},
 			'minZoom': 0.5
 		}
@@ -16410,27 +16414,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8628636117366129,
-				'y': 0.3019692108677695,
-				'z': 0.40531590547219365
+				'x': 0.3490362587925529,
+				'y': 0.9224646935504925,
+				'z': 0.1650229656771863
 			},
 			'orthogVtr': {
-				'x': - 0.38761672890692156,
-				'y': - 0.9099882264117817,
-				'z': - 0.14722329728489958
+				'x': - 0.8791780428535236,
+				'y': 0.26138642977966425,
+				'z': 0.3984006818408928
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.6589143267019607,
-				'y': 0.7522179937138579,
+				'y': 0.752217993713858,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6786842056910974,
+				'x': - 0.6786842056910976,
 				'y': 0.5945015277131438,
-				'z': 0.43122579061575406
+				'z': 0.4312257906157541
 			},
 			'minZoom': 0.5
 		}
@@ -16448,27 +16452,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12109719328571972,
-				'y': 0.9824647302497981,
-				'z': - 0.14176926180774288
+				'x': - 0.539960648220862,
+				'y': 0.8179452726662277,
+				'z': - 0.19851455688658412
 			},
 			'orthogVtr': {
-				'x': - 0.9763683945801316,
-				'y': - 0.14364506071658634,
-				'z': - 0.1614647162594494
+				'x': - 0.8224367881664641,
+				'y': - 0.5628822084380096,
+				'z': - 0.08222742179090861
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6909925559377117,
-				'y': 0.6914427405995035,
-				'z': - 0.21079901354350863
+				'x': - 0.8135915242516443,
+				'y': 0.5402772005883917,
+				'z': - 0.21487060801853947
 			},
 			'orthogVtr': {
-				'x': - 0.7003492413041734,
-				'y': - 0.712585283404961,
-				'z': - 0.04163116716284236
+				'x': - 0.5531985211680783,
+				'y': - 0.8330494560213404,
+				'z': - 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -16485,14 +16489,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.37968897419994846,
-				'y': - 0.5705812357419485,
-				'z': - 0.7281986928649227
+				'x': - 0.1723203088608568,
+				'y': - 0.2161439427206131,
+				'z': - 0.96103460248801
 			},
 			'orthogVtr': {
-				'x': 0.7049293678909521,
-				'y': - 0.3313010947699352,
-				'z': 0.6271476468018559
+				'x': 0.7819174137965244,
+				'y': - 0.6233820321454211,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		},
@@ -16523,27 +16527,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.45531185833042354,
-				'y': - 0.8118496024052733,
-				'z': 0.365501483906832
+				'x': - 0.5979112721789533,
+				'y': - 0.7535556352363169,
+				'z': 0.27323252955118
 			},
 			'orthogVtr': {
-				'x': 0.8883301534198009,
-				'y': 0.44175654251338065,
-				'z': - 0.12538219838468592
+				'x': 0.7993381389702958,
+				'y': - 0.535165884920337,
+				'z': 0.27323252955117994
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.45531185833042354,
-				'y': - 0.8118496024052733,
-				'z': 0.365501483906832
+				'x': - 0.5979112721789533,
+				'y': - 0.7535556352363169,
+				'z': 0.27323252955118
 			},
 			'orthogVtr': {
-				'x': 0.8883301534198009,
-				'y': 0.44175654251338065,
-				'z': - 0.12538219838468592
+				'x': 0.7993381389702958,
+				'y': - 0.535165884920337,
+				'z': 0.27323252955117994
 			},
 			'minZoom': 0.5
 		}
@@ -16561,26 +16565,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.04036960031489235,
-				'y': - 0.14194434442215328,
-				'z': 0.9890511101338398
-			},
-			'orthogVtr': {
-				'x': - 0.023561643546484264,
-				'y': - 0.9894475458135774,
-				'z': - 0.14296294287988426
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.029094519132339014,
+				'x': 0.02909451913233901,
 				'y': 0.9995766648719137,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.03658366620028259,
-				'y': 0.0010648349582386626,
+				'y': 0.0010648349582386624,
+				'z': 0.9993300263145595
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.02909451913233901,
+				'y': 0.9995766648719137,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.03658366620028259,
+				'y': 0.0010648349582386624,
 				'z': 0.9993300263145595
 			},
 			'minZoom': 0.5
@@ -16599,27 +16603,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4595276107903312,
-				'y': - 0.2113290734819639,
-				'z': 0.8626554338915304
+				'x': 0.3117428782410756,
+				'y': - 0.22631666671508366,
+				'z': - 0.9228202123019109
 			},
 			'orthogVtr': {
-				'x': 0.740683502894423,
-				'y': - 0.44480808371218733,
-				'z': - 0.5035213175272117
+				'x': - 0.8139988049159488,
+				'y': 0.43737281008474593,
+				'z': - 0.382244647567471
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8220819711569274,
-				'y': - 0.47981158628829945,
-				'z': - 0.3065323381998159
+				'x': 0.3117428782410756,
+				'y': - 0.22631666671508366,
+				'z': - 0.9228202123019109
 			},
 			'orthogVtr': {
-				'x': - 0.2897566379522018,
-				'y': 0.1108830478385186,
-				'z': - 0.9506555845650292
+				'x': - 0.8139988049159488,
+				'y': 0.43737281008474593,
+				'z': - 0.382244647567471
 			},
 			'minZoom': 0.5
 		}
@@ -16637,27 +16641,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2460977303428968,
-				'y': 0.5708615843569665,
-				'z': - 0.7832962138460321
+				'x': - 0.8991774214173385,
+				'y': 0.437584237391232,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8879440123293191,
-				'y': 0.19120505297001827,
-				'z': 0.41832530247074784
+				'x': - 0.2012178588611882,
+				'y': - 0.41347594363221124,
+				'z': 0.8880028250590037
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2316987152138164,
-				'y': 0.5676931882906402,
-				'z': - 0.7899621189251258
+				'x': - 0.8991774214173385,
+				'y': 0.437584237391232,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8918096025944563,
-				'y': 0.2004164782252729,
-				'z': 0.40559692796678937
+				'x': - 0.2012178588611882,
+				'y': - 0.41347594363221124,
+				'z': 0.8880028250590037
 			},
 			'minZoom': 0.5
 		}
@@ -16675,27 +16679,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.258233915675816,
-				'y': 0.4641931180289624,
-				'z': - 0.8472543856300098
+				'x': 0.27491832915413383,
+				'y': 0.8926289411849263,
+				'z': 0.3572582898326881
 			},
 			'orthogVtr': {
-				'x': - 0.28565713259330716,
-				'y': - 0.8744735794184808,
-				'z': - 0.3920407650966919
+				'x': - 0.2696380256970335,
+				'y': 0.42824393198911537,
+				'z': - 0.8624978085842934
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.258233915675816,
-				'y': 0.4641931180289624,
-				'z': - 0.8472543856300098
+				'x': 0.27491832915413383,
+				'y': 0.8926289411849263,
+				'z': 0.3572582898326881
 			},
 			'orthogVtr': {
-				'x': - 0.28565713259330716,
-				'y': - 0.8744735794184808,
-				'z': - 0.3920407650966919
+				'x': - 0.2696380256970335,
+				'y': 0.42824393198911537,
+				'z': - 0.8624978085842934
 			},
 			'minZoom': 0.5
 		}
@@ -16713,25 +16717,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4785944362298036,
-				'y': - 0.7583631174868283,
-				'z': 0.4425299398295393
+				'x': - 0.5690224788551311,
+				'y': - 0.0493346978255208,
+				'z': 0.8208407312920251
 			},
 			'orthogVtr': {
-				'x': 0.6356963077626687,
-				'y': - 0.04838552094904533,
-				'z': - 0.7704213429412503
+				'x': 0.556215649411966,
+				'y': - 0.7583019610895887,
+				'z': 0.3400033634494062
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7316317294553623,
+				'x': - 0.7316317294553621,
 				'y': 0.6817000898152762,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.31285370790094347,
+				'x': - 0.3128537079009435,
 				'y': - 0.3357689148025703,
 				'z': 0.8884716052327928
 			},
@@ -16751,27 +16755,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9448760499135667,
+				'x': 0.9448760499135668,
 				'y': 0.3274282368699056,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.2641568528470538,
 				'y': 0.7622906505002905,
-				'z': 0.5908757240349141
+				'z': 0.590875724034914
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9448760499135667,
+				'x': 0.9448760499135668,
 				'y': 0.3274282368699056,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.2641568528470538,
 				'y': 0.7622906505002905,
-				'z': 0.5908757240349141
+				'z': 0.590875724034914
 			},
 			'minZoom': 0.5
 		}
@@ -16789,27 +16793,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9258506105276934,
-				'y': - 0.13491686660308808,
-				'z': - 0.3529845408675881
+				'x': - 0.9342134627617212,
+				'y': - 0.12403322936824165,
+				'z': - 0.3344562213612404
 			},
 			'orthogVtr': {
-				'x': - 0.373380617927456,
-				'y': 0.47047907437029246,
-				'z': 0.7995225792532591
+				'x': - 0.35193414846125026,
+				'y': 0.4734647593293589,
+				'z': 0.807448745630363
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9258506105276934,
-				'y': - 0.13491686660308808,
-				'z': - 0.3529845408675881
+				'x': - 0.9342134627617212,
+				'y': - 0.12403322936824165,
+				'z': - 0.3344562213612404
 			},
 			'orthogVtr': {
-				'x': - 0.373380617927456,
-				'y': 0.47047907437029246,
-				'z': 0.7995225792532591
+				'x': - 0.35193414846125026,
+				'y': 0.4734647593293589,
+				'z': 0.807448745630363
 			},
 			'minZoom': 0.5
 		}
@@ -16827,27 +16831,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4407738755898162,
-				'y': 0.8612912310626193,
-				'z': 0.2527761972420885
+				'x': - 0.6784686700457843,
+				'y': 0.7346293376705729,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7375995641605758,
-				'y': 0.18705690135212302,
-				'z': 0.648811681928332
+				'x': 0.5272712681520229,
+				'y': 0.48696263232666553,
+				'z': 0.6963134384017318
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4407738755898162,
-				'y': 0.8612912310626193,
-				'z': 0.2527761972420885
+				'x': - 0.6784686700457843,
+				'y': 0.7346293376705729,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7375995641605758,
-				'y': 0.18705690135212302,
-				'z': 0.648811681928332
+				'x': 0.5272712681520229,
+				'y': 0.48696263232666553,
+				'z': 0.6963134384017318
 			},
 			'minZoom': 0.5
 		}
@@ -16865,27 +16869,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.653209440137648,
-				'y': - 0.14095755835472976,
-				'z': 0.7439411227091385
+				'x': 0.6921502104397348,
+				'y': - 0.15696838526888993,
+				'z': 0.7044778294696776
 			},
 			'orthogVtr': {
-				'x': 0.6939393926629175,
-				'y': - 0.2816353829683668,
-				'z': - 0.6626685675138687
+				'x': 0.6551049836190754,
+				'y': - 0.2730356171328991,
+				'z': - 0.7044778294696775
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4882359595399485,
-				'y': - 0.07692271220765094,
-				'z': 0.8693149855827431
+				'x': 0.0261949310954821,
+				'y': 0.08207192672459217,
+				'z': 0.9962821008271785
 			},
 			'orthogVtr': {
-				'x': 0.818449815924241,
-				'y': - 0.30540206047714313,
-				'z': - 0.4866923877254415
+				'x': 0.9526532837077828,
+				'y': - 0.30405874603566146,
+				'z': 5.898059818321144e-17
 			},
 			'minZoom': 0.5
 		}
@@ -16903,27 +16907,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7274138993255778,
-				'y': - 0.27710824256582567,
-				'z': - 0.6277579477553733
+				'x': 0.3723871845191913,
+				'y': - 0.4035531936514167,
+				'z': - 0.8357467347825009
 			},
 			'orthogVtr': {
-				'x': - 0.6858012853959383,
-				'y': 0.3247230822491285,
-				'z': 0.6513305741356725
+				'x': - 0.9277834708533196,
+				'y': - 0.13920803905319856,
+				'z': - 0.3461776322559426
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4578970012637999,
-				'y': - 0.38869130566565735,
-				'z': - 0.7995307405807148
+				'x': 0.92778347085332,
+				'y': 0.13920803905319834,
+				'z': 0.34617763225594217
 			},
 			'orthogVtr': {
-				'x': - 0.8886983291400872,
-				'y': - 0.17650248480749853,
-				'z': - 0.4231573615576083
+				'x': 0.3723871845191908,
+				'y': - 0.40355319365141684,
+				'z': - 0.8357467347825014
 			},
 			'minZoom': 0.5
 		}
@@ -16941,27 +16945,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.494741544464503,
-				'y': 0.3932662396448381,
-				'z': 0.774966108250217
-			},
-			'orthogVtr': {
-				'x': - 0.008224111964816289,
-				'y': - 0.8938282663489053,
-				'z': 0.44833402085732993
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.24062795373952842,
-				'y': 0.9706174261155253,
+				'x': - 0.24062795373952847,
+				'y': 0.9706174261155255,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.4323598266673941,
 				'y': - 0.1071872991055998,
-				'z': 0.8953076919107685
+				'z': 0.8953076919107686
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.24062795373952847,
+				'y': 0.9706174261155255,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.4323598266673941,
+				'y': - 0.1071872991055998,
+				'z': 0.8953076919107686
 			},
 			'minZoom': 0.5
 		}
@@ -16978,27 +16982,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5646670494796976,
-				'y': - 0.2364029190311563,
-				'z': - 0.7907368608490699
+				'x': - 0.7204997156587858,
+				'y': 0.6226523400225165,
+				'z': - 0.3052609100426931
 			},
 			'orthogVtr': {
-				'x': 0.5056278746691144,
-				'y': - 0.856331453448439,
-				'z': - 0.10505662374395322
+				'x': - 0.23534779401158956,
+				'y': - 0.6336355117542354,
+				'z': - 0.7369650290874232
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5755912388654469,
+				'x': 0.5755912388654468,
 				'y': - 0.8177375653235822,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.4931563141153653,
-				'y': 0.34712414573208145,
-				'z': 0.7976851993724843
+				'y': 0.3471241457320814,
+				'z': 0.7976851993724842
 			},
 			'minZoom': 0.5
 		}
@@ -17016,27 +17020,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5692711999810102,
-				'y': - 0.7666486973230731,
-				'z': 0.29695130200929554
+				'x': 0.2485984107332951,
+				'y': - 0.9686066436799201,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5450395501332269,
-				'y': 0.6223289400495787,
-				'z': 0.5618172115264337
+				'x': 0.7478881203215688,
+				'y': 0.19194974485400354,
+				'z': 0.6354672729042411
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5744065404783658,
-				'y': - 0.7607216312249098,
-				'z': 0.30225771461153456
+				'x': 0.2485984107332951,
+				'y': - 0.9686066436799201,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5396248109500944,
-				'y': 0.6295602707580183,
-				'z': 0.5589802580504661
+				'x': 0.7478881203215688,
+				'y': 0.19194974485400354,
+				'z': 0.6354672729042411
 			},
 			'minZoom': 0.5
 		}
@@ -17053,14 +17057,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7599031069441794,
-				'y': 0.25261612747699,
-				'z': - 0.5989427019299193
+				'x': 0.9362593881248555,
+				'y': - 0.22320209824337262,
+				'z': - 0.2712916907828676
 			},
 			'orthogVtr': {
-				'x': - 0.5470118471939673,
-				'y': 0.7462866419774373,
-				'z': - 0.3792549103643671
+				'x': - 0.0096462978413685,
+				'y': 0.7556053753085578,
+				'z': - 0.6549560792471272
 			},
 			'minZoom': 1.8
 		}
@@ -17078,26 +17082,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12603004365981477,
-				'y': - 0.9259163662549293,
-				'z': - 0.35608329193655375
+				'x': 0.28751906071430205,
+				'y': - 0.957774916003737,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.44502501040187104,
-				'y': - 0.26803124140919043,
-				'z': 0.8544659114004858
+				'x': 0.3623032176424132,
+				'y': 0.1087615462565628,
+				'z': 0.925692878087455
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.287519060714302,
-				'y': - 0.9577749160037371,
+				'x': 0.28751906071430205,
+				'y': - 0.957774916003737,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.36230321764241313,
-				'y': 0.10876154625656274,
+				'x': 0.3623032176424132,
+				'y': 0.1087615462565628,
 				'z': 0.925692878087455
 			},
 			'minZoom': 0.5
@@ -17116,27 +17120,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6282318184317569,
-				'y': - 0.4658494644380439,
-				'z': - 0.623144492708325
+				'x': - 0.20570798096236395,
+				'y': - 0.6793417649087524,
+				'z': - 0.7043997395080787
 			},
 			'orthogVtr': {
-				'x': - 0.750766847503999,
-				'y': 0.5731310552243472,
-				'z': 0.3284355861144363
+				'x': - 0.9570842719267476,
+				'y': 0.2898097590324509,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6282318184317569,
-				'y': - 0.4658494644380439,
-				'z': - 0.623144492708325
+				'x': - 0.20570798096236395,
+				'y': - 0.6793417649087524,
+				'z': - 0.7043997395080787
 			},
 			'orthogVtr': {
-				'x': - 0.750766847503999,
-				'y': 0.5731310552243472,
-				'z': 0.3284355861144363
+				'x': - 0.9570842719267476,
+				'y': 0.2898097590324509,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		}
@@ -17153,29 +17157,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8053017911912383,
-				'y': - 0.1266684583982673,
-				'z': - 0.5791753851392424
+				'x': - 0.6404565988682068,
+				'y': 0.7679943651916784,
+				'z': 7.809568742413225e-17
 			},
 			'orthogVtr': {
-				'x': 0.334117038413723,
-				'y': - 0.9039629677773766,
-				'z': - 0.26686468018222353
+				'x': - 0.5915746066392159,
+				'y': - 0.4933341671724219,
+				'z': - 0.6376996818879167
 			},
-			'minZoom': 3.4
+			'minZoom': 6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7835996192696351,
-				'y': - 0.18115646585392647,
-				'z': - 0.5942675925538917
+				'x': - 0.8180905441248506,
+				'y': 0.5207434626880748,
+				'z': - 0.24403710308299378
 			},
 			'orthogVtr': {
-				'x': 0.38225228179130216,
-				'y': - 0.8946375133791291,
-				'z': - 0.23131561278943505
+				'x': - 0.3014515414916302,
+				'y': - 0.7496800594477019,
+				'z': - 0.5891576839852048
 			},
-			'minZoom': 2.4
+			'minZoom': 2.6
 		}
 	},
 	{
@@ -17191,27 +17195,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2989424213348597,
-				'y': - 0.0592333576315736,
-				'z': - 0.9524310148615182
+				'x': 0.6860933410670836,
+				'y': - 0.7275135238216583,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6316619049139756,
-				'y': - 0.7358364157212552,
-				'z': 0.2440246036344366
+				'x': - 0.1328128786545478,
+				'y': - 0.12525132340381534,
+				'z': 0.983195222348586
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6860933410670835,
+				'x': 0.6860933410670836,
 				'y': - 0.7275135238216583,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.13281287865454783,
-				'y': - 0.12525132340381537,
-				'z': 0.9831952223485859
+				'x': - 0.1328128786545478,
+				'y': - 0.12525132340381534,
+				'z': 0.983195222348586
 			},
 			'minZoom': 0.5
 		}
@@ -17229,27 +17233,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7652192469432898,
-				'y': - 0.31275243998293023,
-				'z': - 0.5626947799582545
+				'x': 0.8530626335378959,
+				'y': - 0.35484756664816247,
+				'z': - 0.3825798579450667
 			},
 			'orthogVtr': {
-				'x': - 0.5100165494636287,
-				'y': 0.23885093137284755,
-				'z': - 0.8263373111844444
+				'x': - 0.34345526620017186,
+				'y': 0.1701383571591985,
+				'z': - 0.9236294817417525
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8614246563376821,
-				'y': - 0.37672253818668483,
-				'z': 0.34062837620446135
+				'x': - 0.009141645849130414,
+				'y': - 0.02139306110315986,
+				'z': 0.9997293469973789
 			},
 			'orthogVtr': {
-				'x': 0.32190827586868226,
-				'y': - 0.11377163686585001,
-				'z': - 0.9399101428179809
+				'x': 0.9195617472091859,
+				'y': - 0.39294553448231173,
+				'z': 6.071532165918825e-17
 			},
 			'minZoom': 0.5
 		}
@@ -17267,27 +17271,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5008935973651224,
-				'y': - 0.6044955556049095,
-				'z': 0.6194277418493123
+				'x': - 0.7824886128906314,
+				'y': 0.09254446918946263,
+				'z': 0.6157492118703328
 			},
 			'orthogVtr': {
-				'x': - 0.6073956480902013,
-				'y': 0.7553560785682697,
-				'z': 0.2459831726989678
+				'x': - 0.0868069115726655,
+				'y': 0.963022950608428,
+				'z': - 0.2550516745772362
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.12261447440841361,
-				'y': - 0.9045296225659372,
-				'z': 0.4084015824727807
+				'x': 0.37964455705008765,
+				'y': - 0.9251324285215834,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7776821714979953,
-				'y': 0.34322564600688776,
-				'z': 0.5266940250822263
+				'x': - 0.6897056469991614,
+				'y': - 0.2830329872539236,
+				'z': 0.666482144264637
 			},
 			'minZoom': 0.5
 		}
@@ -17305,27 +17309,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.08170539197577735,
-				'y': - 0.9764423054857638,
-				'z': 0.19971142425943184
+				'x': 0.001323033579493039,
+				'y': - 0.9999991247906908,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.37496796932371157,
-				'y': 0.2157751872506009,
-				'z': 0.90157644742319
+				'x': - 0.3837642488283801,
+				'y': - 0.0005077334321818954,
+				'z': 0.9234309630546026
 			},
-			'minZoom': 0.7
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3043287044018743,
-				'y': 0.6068810382379564,
-				'z': - 0.7342202973932938
+				'x': - 0.14808254360557374,
+				'y': 0.9236844227507653,
+				'z': 0.3533817304939359
 			},
 			'orthogVtr': {
-				'x': 0.2337964686939047,
-				'y': - 0.7947917417805785,
-				'z': - 0.5600404435606898
+				'x': 0.3540456317707742,
+				'y': 0.383152181962952,
+				'z': - 0.8531389664533335
 			},
 			'minZoom': 0.5
 		}
@@ -17343,27 +17347,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09430050127497397,
-				'y': - 0.6401357185022,
-				'z': - 0.762452409896487
+				'x': 0.3997928558523413,
+				'y': - 0.5809966855213098,
+				'z': - 0.7089488866079708
 			},
 			'orthogVtr': {
-				'x': - 0.9952923496501858,
-				'y': 0.04340855564011556,
-				'z': 0.08665354017610206
+				'x': - 0.9163324277915348,
+				'y': - 0.27221479059437814,
+				'z': - 0.2936562438623275
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.9995748773255911,
-				'y': - 0.02915586766895597,
+				'y': - 0.029155867668955966,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.01869519811151238,
+				'x': - 0.018695198111512375,
 				'y': 0.6409430366152356,
-				'z': 0.7673607452704445
+				'z': 0.7673607452704447
 			},
 			'minZoom': 0.5
 		}
@@ -17381,27 +17385,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7099211287656988,
-				'y': - 0.6588193459646611,
-				'z': - 0.24893585582380964
+				'x': - 0.13813837864702683,
+				'y': - 0.9642078965867269,
+				'z': 0.22632039347917987
 			},
 			'orthogVtr': {
-				'x': - 0.4652832518027617,
-				'y': 0.7040754455161047,
-				'z': - 0.5364599357017698
+				'x': - 0.8374928667283602,
+				'y': - 0.00826412462423351,
+				'z': - 0.5463857633790514
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8467092790619324,
-				'y': - 0.09788591444521111,
-				'z': - 0.5229739424709877
+				'x': - 0.13813837864702683,
+				'y': - 0.9642078965867269,
+				'z': 0.22632039347917987
 			},
 			'orthogVtr': {
-				'x': 0.059664983252648976,
-				'y': 0.9592619617962707,
-				'z': - 0.2761459368236868
+				'x': - 0.8374928667283602,
+				'y': - 0.00826412462423351,
+				'z': - 0.5463857633790514
 			},
 			'minZoom': 0.5
 		}
@@ -17419,27 +17423,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.31035300356208095,
-				'y': - 0.8583122166176924,
-				'z': - 0.40863327322284776
+				'x': 0.12071252679828909,
+				'y': 0.9313390331911984,
+				'z': 0.34356380939856906
 			},
 			'orthogVtr': {
-				'x': 0.8605511367036117,
-				'y': - 0.4363034618771986,
-				'z': 0.2628517267816478
+				'x': - 0.9068052335401772,
+				'y': 0.24427070494778624,
+				'z': - 0.343563809398569
 			},
-			'minZoom': 1.6
+			'minZoom': 1.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8397978483453052,
-				'y': - 0.4883498572938556,
-				'z': 0.23717923769939545
+				'x': 0.5558514835784771,
+				'y': - 0.8312816178670174,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3627765422632484,
-				'y': 0.8298041870961337,
-				'z': 0.42404975116281596
+				'x': 0.7265647761249431,
+				'y': 0.4858306740394214,
+				'z': 0.48587259879202127
 			},
 			'minZoom': 0.5
 		}
@@ -17456,27 +17460,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4852927059530766,
-				'y': - 0.06791394639989032,
-				'z': - 0.8717102072553319
+				'x': 0.10282051881279863,
+				'y': - 0.2517693742130732,
+				'z': - 0.962309785422254
 			},
 			'orthogVtr': {
-				'x': 0.795059671264446,
-				'y': 0.44913102925825565,
-				'z': 0.4076290442133519
+				'x': 0.9257736398458618,
+				'y': 0.37807825614090107,
+				'z': - 1.5265566588595902e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9231541750978728,
-				'y': 0.38378791323106765,
-				'z': 0.022208256507620528
+				'x': 0.9257736398458616,
+				'y': 0.378078256140901,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.12415820682401191,
-				'y': 0.24297700141356943,
-				'z': 0.9620534893977131
+				'x': - 0.1028205188127988,
+				'y': 0.25176937421307316,
+				'z': 0.962309785422254
 			},
 			'minZoom': 0.5
 		}
@@ -17494,29 +17498,29 @@ let allStars =
 		'serialNo': 344,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8196981582471039,
-				'y': - 0.10557258134603104,
-				'z': - 0.5629825569538023
+				'x': - 0.8363172016014997,
+				'y': - 0.19687188850871973,
+				'z': - 0.5116786079370986
 			},
 			'orthogVtr': {
-				'x': 0.20046981260627617,
-				'y': 0.867831330401796,
-				'z': - 0.45462142075209455
+				'x': 0.11254667789644784,
+				'y': 0.8517735893264278,
+				'z': - 0.5116786079370987
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8196981582471039,
-				'y': - 0.10557258134603104,
-				'z': - 0.5629825569538023
+				'x': - 0.8363172016014997,
+				'y': - 0.19687188850871973,
+				'z': - 0.5116786079370986
 			},
 			'orthogVtr': {
-				'x': 0.20046981260627617,
-				'y': 0.867831330401796,
-				'z': - 0.45462142075209455
+				'x': 0.11254667789644784,
+				'y': 0.8517735893264278,
+				'z': - 0.5116786079370987
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -17532,27 +17536,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.33359479734833075,
-				'y': - 0.8659589760991568,
-				'z': - 0.37259839357601393
+				'x': 0.14422949652227252,
+				'y': - 0.8551357782616378,
+				'z': - 0.49793639460255873
 			},
 			'orthogVtr': {
-				'x': - 0.8002067468286207,
-				'y': - 0.051160718190735976,
-				'z': - 0.597538068447663
+				'x': - 0.8548767038707102,
+				'y': 0.14575722318072293,
+				'z': - 0.49793639460255884
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.33359479734833075,
-				'y': - 0.8659589760991568,
-				'z': - 0.37259839357601393
+				'x': 0.14422949652227252,
+				'y': - 0.8551357782616378,
+				'z': - 0.49793639460255873
 			},
 			'orthogVtr': {
-				'x': - 0.8002067468286207,
-				'y': - 0.051160718190735976,
-				'z': - 0.597538068447663
+				'x': - 0.8548767038707102,
+				'y': 0.14575722318072293,
+				'z': - 0.49793639460255884
 			},
 			'minZoom': 0.5
 		}
@@ -17570,27 +17574,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.46597968175599336,
-				'y': - 0.18357869241240202,
-				'z': - 0.865541333434017
+				'x': 0.9193689784833764,
+				'y': 0.39339634136889623,
+				'z': 1.1343816574033522e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8062725330684072,
-				'y': - 0.4909865903552788,
-				'z': - 0.32993449427235166
+				'x': 0.1482334064655986,
+				'y': - 0.34642212229318775,
+				'z': - 0.9262929182464306
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.46597968175599336,
-				'y': - 0.18357869241240202,
-				'z': - 0.865541333434017
+				'x': 0.9193689784833764,
+				'y': 0.39339634136889623,
+				'z': 1.1343816574033522e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8062725330684072,
-				'y': - 0.4909865903552788,
-				'z': - 0.32993449427235166
+				'x': 0.1482334064655986,
+				'y': - 0.34642212229318775,
+				'z': - 0.9262929182464306
 			},
 			'minZoom': 0.5
 		}
@@ -17608,14 +17612,14 @@ let allStars =
 		'serialNo': 347,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2956444677711601,
-				'y': - 0.11489803615065489,
-				'z': 0.9483632162652821
+				'x': 0.9246900499441464,
+				'y': 0.3807207789631294,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8803247730431893,
-				'y': - 0.41828334226154074,
-				'z': 0.2237573229035688
+				'x': 0.0855901214599406,
+				'y': - 0.20788025781798136,
+				'z': 0.9744024474096942
 			},
 			'minZoom': 0.5
 		},
@@ -17626,8 +17630,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.0855901214599406,
-				'y': - 0.20788025781798136,
+				'x': 0.08559012145994062,
+				'y': - 0.20788025781798142,
 				'z': 0.9744024474096944
 			},
 			'minZoom': 0.5
@@ -17646,29 +17650,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10602828181943125,
-				'y': - 0.9852982668045955,
-				'z': - 0.13396017649390957
+				'x': 0.864075893748909,
+				'y': - 0.45430690821415765,
+				'z': 0.2167442801803945
 			},
 			'orthogVtr': {
-				'x': 0.9510197369066478,
-				'y': - 0.13982354207520076,
-				'z': 0.2757006294797952
+				'x': 0.4111610224396208,
+				'y': 0.885419974156608,
+				'z': 0.2167442801803945
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.20644870828547168,
-				'y': - 0.9648712669169133,
-				'z': - 0.16248805840864394
+				'x': - 0.955646544092948,
+				'y': 0.08088929918268467,
+				'z': - 0.2831900493324922
 			},
 			'orthogVtr': {
-				'x': 0.9343765126429657,
-				'y': - 0.24369393871154443,
-				'z': 0.25991113261348353
+				'x': - 0.04919572435461498,
+				'y': - 0.9918771187825282,
+				'z': - 0.1173011591626243
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -17684,27 +17688,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5833679439463427,
-				'y': 0.8121612761431295,
-				'z': - 0.008712262012848165
+				'x': - 0.2894359445216281,
+				'y': 0.9349668962844457,
+				'z': - 0.20509445841149315
 			},
 			'orthogVtr': {
-				'x': 0.6884490768155479,
-				'y': 0.48875823299702026,
-				'z': - 0.5358668288945032
+				'x': 0.8546970945377295,
+				'y': 0.15597259900712185,
+				'z': - 0.49514182306459176
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7861436067632503,
-				'y': - 0.32676063771998143,
-				'z': 0.5246005291477497
+				'x': 0.28943594452162785,
+				'y': - 0.9349668962844457,
+				'z': 0.2050944584114932
 			},
 			'orthogVtr': {
-				'x': - 0.44301074359165493,
-				'y': 0.8897853867229091,
-				'z': - 0.10965147804171219
+				'x': - 0.8546970945377295,
+				'y': - 0.15597259900712163,
+				'z': 0.4951418230645917
 			},
 			'minZoom': 0.5
 		}
@@ -17721,27 +17725,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.14872203568791859,
-				'y': 0.7415403288968219,
-				'z': 0.654216857563633
+				'x': 0.2677768919192287,
+				'y': 0.8875437234917197,
+				'z': 0.3749155572185979
 			},
 			'orthogVtr': {
-				'x': 0.3839236640784498,
-				'y': 0.5663807573595462,
-				'z': - 0.7292567845782478
+				'x': 0.31274775761411716,
+				'y': 0.2879850006129374,
+				'z': - 0.9051262229818049
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.36707697507191783,
+				'x': - 0.3670769750719179,
 				'y': - 0.9301905688470781,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.18646747199077762,
-				'y': 0.07358483074336024,
-				'z': 0.9797015640356197
+				'y': 0.07358483074336025,
+				'z': 0.9797015640356198
 			},
 			'minZoom': 0.5
 		}
@@ -17759,26 +17763,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5820310960086746,
-				'y': 0.7925379821707522,
-				'z': - 0.1819982145397401
+				'x': - 0.7063523634080107,
+				'y': 0.7078603949282071,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5994371175452897,
-				'y': - 0.26693376563720544,
-				'z': 0.7546002298381149
+				'x': - 0.4462638158309296,
+				'y': - 0.4453130917822075,
+				'z': 0.7762376291879884
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7063523634080109,
+				'x': - 0.7063523634080107,
 				'y': 0.7078603949282071,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.44626381583092967,
-				'y': - 0.44531309178220774,
+				'x': - 0.4462638158309297,
+				'y': - 0.4453130917822076,
 				'z': 0.7762376291879887
 			},
 			'minZoom': 0.5
@@ -17797,14 +17801,14 @@ let allStars =
 		'serialNo': 352,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8004289368553889,
-				'y': - 0.543423949097242,
-				'z': 0.25298997725623457
+				'x': 0.8127720641946214,
+				'y': - 0.5825818154257945,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.15198700653639347,
-				'y': 0.2242703506956511,
-				'z': 0.9626020775185122
+				'x': 0.05646330468681565,
+				'y': 0.07877313621265682,
+				'z': 0.9952922627223959
 			},
 			'minZoom': 0.5
 		}
@@ -17822,26 +17826,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7399640485139226,
-				'y': 0.6726464204222642,
+				'x': 0.7399640485139225,
+				'y': 0.6726464204222641,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.02573601530558979,
-				'y': 0.028311644126769463,
+				'x': - 0.025736015305589787,
+				'y': 0.02831164412676946,
 				'z': 0.999267786092912
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7399640485139226,
-				'y': 0.6726464204222642,
+				'x': 0.7399640485139225,
+				'y': 0.6726464204222641,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.02573601530558979,
-				'y': 0.028311644126769463,
+				'x': - 0.025736015305589787,
+				'y': 0.02831164412676946,
 				'z': 0.999267786092912
 			},
 			'minZoom': 0.5
@@ -17860,27 +17864,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6159370181553212,
-				'y': - 0.38901625278461893,
-				'z': 0.6850459435215606
+				'x': - 0.11826777022969073,
+				'y': - 0.9398077465747297,
+				'z': - 0.3205840513859444
 			},
 			'orthogVtr': {
-				'x': - 0.016928762205010106,
-				'y': 0.8759084868848984,
-				'z': 0.48218019413204244
+				'x': - 0.6047129301154055,
+				'y': - 0.1879114733211023,
+				'z': 0.7739583647364588
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6139962544665741,
-				'y': - 0.28914546547516096,
-				'z': 0.7344409433686078
+				'x': - 0.3406787919630733,
+				'y': - 0.9401797491472474,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.051706796699081625,
-				'y': 0.9137528233186101,
-				'z': 0.4029667294608684
+				'x': - 0.5134227829288872,
+				'y': 0.18604129009711143,
+				'z': 0.837726497341799
 			},
 			'minZoom': 0.5
 		}
@@ -17898,27 +17902,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.09390516629614284,
-				'y': - 0.3021779973913354,
-				'z': 0.9486149258974667
+				'x': - 0.45866774333181104,
+				'y': - 0.5792906879924825,
+				'z': 0.6738295036818293
 			},
 			'orthogVtr': {
-				'x': 0.8342347069923942,
-				'y': 0.543902869288782,
-				'z': 0.09067591978438669
+				'x': 0.7031284575628383,
+				'y': 0.22707745844359795,
+				'z': 0.6738295036818291
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4917144431223888,
-				'y': 0.004084254198682441,
-				'z': 0.8707469352759618
+				'x': - 0.45866774333181104,
+				'y': - 0.5792906879924825,
+				'z': 0.6738295036818293
 			},
 			'orthogVtr': {
-				'x': 0.6804282717764094,
-				'y': 0.6221938541930869,
-				'z': - 0.38715910782483315
+				'x': 0.7031284575628383,
+				'y': 0.22707745844359795,
+				'z': 0.6738295036818291
 			},
 			'minZoom': 0.5
 		}
@@ -17936,27 +17940,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7969250851435618,
-				'y': 0.17891536071524938,
-				'z': 0.576974611546348
+				'x': - 0.720496151047982,
+				'y': 0.11525384795949889,
+				'z': 0.6838141902999471
 			},
 			'orthogVtr': {
-				'x': 0.46665231828230186,
-				'y': - 0.4241834774006034,
-				'z': 0.7760824642665787
+				'x': 0.5777017169910118,
+				'y': - 0.44571165491836173,
+				'z': 0.6838141902999468
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.38736846559806287,
-				'y': 0.4048855018716025,
-				'z': - 0.8282592602768671
+				'x': 0.44457477126506556,
+				'y': 0.06408579477633414,
+				'z': - 0.8934462959028374
 			},
 			'orthogVtr': {
-				'x': - 0.8383314674694744,
-				'y': 0.21911197861759307,
-				'z': 0.49918963478497963
+				'x': - 0.8094487323135015,
+				'y': 0.4558896135112333,
+				'z': - 0.37007757301496125
 			},
 			'minZoom': 0.5
 		}
@@ -17974,27 +17978,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9817349683466895,
-				'y': - 0.16106566407460857,
-				'z': 0.10126353628789482
+				'x': 0.9650599536948962,
+				'y': 0.021371047719187408,
+				'z': 0.2611562063091534
 			},
 			'orthogVtr': {
-				'x': 0.05116271880008358,
-				'y': 0.7361524579536791,
-				'z': 0.674879200193442
+				'x': - 0.18729777800095992,
+				'y': 0.7532634783489919,
+				'z': 0.6304868551694642
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9735451835313308,
-				'y': - 0.22458560225294877,
-				'z': 0.04208423557138307
+				'x': 0.9632748954247666,
+				'y': - 0.2685171797937794,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.13649522882738196,
-				'y': 0.7193218311407755,
-				'z': 0.6811351963829518
+				'x': 0.1962718719381278,
+				'y': 0.7041030561293091,
+				'z': 0.6824340544223083
 			},
 			'minZoom': 0.5
 		}
@@ -18012,27 +18016,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.33764838285924376,
-				'y': - 0.8222511314297604,
-				'z': 0.45814478761087796
+				'x': - 0.999926599008079,
+				'y': - 0.012115964515311878,
+				'z': 5.983753773437288e-17
 			},
 			'orthogVtr': {
-				'x': - 0.9412536976235166,
-				'y': 0.2918866708368233,
-				'z': - 0.16983417823822586
+				'x': - 0.010571203031880095,
+				'y': 0.8724379377088026,
+				'z': - 0.4886105755229515
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5512005451841742,
-				'y': 0.7264047799012666,
-				'z': - 0.41050463423116385
+				'x': - 0.39242186113673816,
+				'y': 0.8013909751483866,
+				'z': - 0.4514173100942152
 			},
 			'orthogVtr': {
-				'x': 0.8343517919475419,
-				'y': 0.48335374984199464,
-				'z': - 0.26500233921157823
+				'x': 0.9197662945767168,
+				'y': 0.345061236160255,
+				'z': - 0.18698317213100527
 			},
 			'minZoom': 0.5
 		}
@@ -18050,26 +18054,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0887231412186627,
-				'y': 0.9830223268822724,
-				'z': 0.1606091811300207
+				'x': - 0.014013023212328994,
+				'y': - 0.926383764751648,
+				'z': 0.3763200175183538
 			},
 			'orthogVtr': {
-				'x': 0.16905783511891742,
-				'y': 0.17376726473331733,
-				'z': - 0.9701671949164258
+				'x': - 0.19041003803175025,
+				'y': 0.37194230445930676,
+				'z': 0.9085168900852907
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.059920421576281135,
-				'y': - 0.998203157217067,
+				'x': 0.05992042157628114,
+				'y': - 0.9982031572170671,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.18127848874293545,
-				'y': - 0.010881836417419523,
+				'y': - 0.010881836417419525,
 				'z': 0.9833715956622207
 			},
 			'minZoom': 0.5
@@ -18088,14 +18092,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7287735987725175,
-				'y': 0.6214766578985026,
-				'z': 0.28749922681541495
+				'x': 0.5268732839832034,
+				'y': 0.8499438467479806,
+				'z': 8.592386402552598e-17
 			},
 			'orthogVtr': {
-				'x': - 0.3365544381335295,
-				'y': 0.6907344303970038,
-				'z': - 0.6400133255149858
+				'x': - 0.6056272704559932,
+				'y': 0.37542342364829995,
+				'z': - 0.7016215947761388
 			},
 			'minZoom': 0.5
 		},
@@ -18126,27 +18130,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42225344625175093,
-				'y': - 0.8397473754545768,
-				'z': 0.3413595941901588
+				'x': 0.8275300461946367,
+				'y': 0.2661122239332363,
+				'z': 0.4943463430818615
 			},
 			'orthogVtr': {
-				'x': - 0.7357654282437673,
-				'y': - 0.5374649862650368,
-				'z': - 0.41204444316164385
+				'x': 0.1866621571591768,
+				'y': - 0.9608478289079041,
+				'z': 0.20476495981405016
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5123448041421913,
-				'y': - 0.7646250658561746,
-				'z': 0.3909620318303818
+				'x': 0.6931055572229988,
+				'y': 0.6135561821899984,
+				'z': 0.37835631069539394
 			},
 			'orthogVtr': {
-				'x': - 0.676129824766453,
-				'y': - 0.6398380847590793,
-				'z': - 0.36531587065595517
+				'x': 0.48913538495677333,
+				'y': - 0.785870903736841,
+				'z': 0.37835631069539405
 			},
 			'minZoom': 0.5
 		}
@@ -18164,27 +18168,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5728770031547941,
-				'y': 0.7930285408894943,
-				'z': - 0.20716580941618246
+				'x': - 0.04681759720124352,
+				'y': 0.9683893995838522,
+				'z': - 0.24501037399654815
 			},
 			'orthogVtr': {
-				'x': - 0.8195559510621141,
-				'y': - 0.5578670381944137,
-				'z': 0.1308144134828666
+				'x': - 0.9988333846329157,
+				'y': - 0.04828943717578294,
+				'z': - 4.336808689942018e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9594989185982952,
-				'y': 0.27014451073734597,
-				'z': - 0.07989848889173007
+				'x': - 0.9988333846329157,
+				'y': - 0.048289437175783115,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2814637505499526,
-				'y': - 0.9311991421213872,
-				'z': 0.2316167412747759
+				'x': 0.0468175972012437,
+				'y': - 0.9683893995838522,
+				'z': 0.24501037399654815
 			},
 			'minZoom': 0.5
 		}
@@ -18202,27 +18206,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9191297404477159,
-				'y': 0.2774925488015472,
-				'z': 0.279639778257914
+				'x': 0.7783320056645654,
+				'y': - 0.595302785038671,
+				'z': 0.1995341652032978
 			},
 			'orthogVtr': {
-				'x': - 0.2782572950422218,
-				'y': 0.9597622190798965,
-				'z': - 0.03780688538637615
+				'x': 0.5625174583760709,
+				'y': 0.802346699338103,
+				'z': 0.19953416520329784
 			},
-			'minZoom': 1.7
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.21108291317882788,
-				'y': - 0.9718142143332257,
-				'z': - 0.10498160116818041
+				'x': 0.15260392986639937,
+				'y': - 0.9882874281246985,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9368407579645749,
-				'y': - 0.23178171764278968,
-				'z': 0.2619286727010218
+				'x': 0.9481237485734817,
+				'y': 0.14640215580453497,
+				'z': 0.28218392258729746
 			},
 			'minZoom': 0.5
 		}
@@ -18277,27 +18281,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4203114246619694,
-				'y': - 0.899803575297793,
-				'z': - 0.11701210270709018
+				'x': 0.22685784761966735,
+				'y': - 0.9739278807865456,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.768525826774523,
-				'y': - 0.4215775469228491,
-				'z': 0.48129037546064535
+				'x': - 0.8460668750720656,
+				'y': - 0.1970750750724358,
+				'z': 0.49531026406787043
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4203114246619694,
-				'y': - 0.899803575297793,
-				'z': - 0.11701210270709018
+				'x': 0.22685784761966735,
+				'y': - 0.9739278807865456,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.768525826774523,
-				'y': - 0.4215775469228491,
-				'z': 0.48129037546064535
+				'x': - 0.8460668750720656,
+				'y': - 0.1970750750724358,
+				'z': 0.49531026406787043
 			},
 			'minZoom': 0.5
 		}
@@ -18314,14 +18318,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7003146523633067,
-				'y': - 0.6615032581031766,
-				'z': 0.26827751900623936
+				'x': 0.9327078389933362,
+				'y': - 0.22166125695289524,
+				'z': - 0.28446858217814447
 			},
 			'orthogVtr': {
-				'x': 0.6171447636172384,
-				'y': 0.37219972144090485,
-				'z': - 0.6932529899676856
+				'x': - 0.036937225874410035,
+				'y': 0.7259376559236114,
+				'z': - 0.6867679091635219
 			},
 			'minZoom': 1.8
 		}
@@ -18339,14 +18343,14 @@ let allStars =
 		'serialNo': 367,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8322287253502978,
-				'y': - 0.2838788210269585,
-				'z': - 0.4762438069667286
+				'x': 0.5811667160014952,
+				'y': 0.1371581075219564,
+				'z': - 0.8021426941342998
 			},
 			'orthogVtr': {
-				'x': 0.18996840405622467,
-				'y': - 0.6609777866122207,
-				'z': 0.7259616870507289
+				'x': 0.6252502651338006,
+				'y': - 0.7061632056142841,
+				'z': 0.3322583828689206
 			},
 			'minZoom': 0.5
 		}
@@ -18363,29 +18367,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8495462664561371,
-				'y': - 0.3941622102455051,
-				'z': 0.3505813645429779
+				'x': 0.7867027302469375,
+				'y': 0.14615932006977722,
+				'z': 0.5997801825492027
 			},
 			'orthogVtr': {
-				'x': 0.15627923297566965,
-				'y': 0.8228164080761586,
-				'z': 0.5463972546977014
+				'x': - 0.35672240149875645,
+				'y': 0.9005710091612511,
+				'z': 0.2484370860544905
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8504543679387735,
-				'y': - 0.389296148139743,
-				'z': 0.35380203094021445
+				'x': 0.6306266265948598,
+				'y': - 0.776086372660664,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.15125946437458637,
-				'y': 0.8251298070173763,
-				'z': 0.5443173486198842
+				'x': 0.5903067976388319,
+				'y': 0.4796672091725535,
+				'z': 0.6491973914812053
 			},
-			'minZoom': 1.5
+			'minZoom': 7
 		}
 	},
 	{
@@ -18401,27 +18405,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.41968603772315777,
-				'y': - 0.5307067205178758,
-				'z': - 0.7363518225260244
+				'x': - 0.9245539176255622,
+				'y': 0.2205892914367507,
+				'z': 0.3107095394522954
 			},
 			'orthogVtr': {
-				'x': 0.9076659881708805,
-				'y': - 0.24318152106404856,
-				'z': - 0.34206023114468437
+				'x': - 0.38104326492566415,
+				'y': - 0.5404879646146575,
+				'z': - 0.7501191841044295
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.9999953856987365,
-				'y': 0.0030378580011771617,
+				'y': 0.0030378580011771613,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0017733931374437802,
-				'y': 0.5837616352661656,
-				'z': 0.8119231541643289
+				'x': - 0.0017733931374437795,
+				'y': 0.5837616352661655,
+				'z': 0.8119231541643288
 			},
 			'minZoom': 0.5
 		}
@@ -18439,27 +18443,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7933048650479857,
-				'y': 0.30886791019616244,
-				'z': 0.5246598947339625
+				'x': - 0.044793149262953746,
+				'y': 0.9713442131259598,
+				'z': - 0.2334180657228932
 			},
 			'orthogVtr': {
-				'x': - 0.15906848398276874,
-				'y': 0.9369766507810658,
-				'z': - 0.3110819398398438
+				'x': - 0.8078545446331822,
+				'y': - 0.17267034975512807,
+				'z': - 0.5635210599711035
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8090929496650678,
-				'y': 0.1210476776451816,
-				'z': 0.5750791758871019
+				'x': 0.044793149262953885,
+				'y': - 0.9713442131259598,
+				'z': 0.23341806572289325
 			},
 			'orthogVtr': {
-				'x': - 0.0019975754451575095,
-				'y': 0.9791180162751355,
-				'z': - 0.2032828568713667
+				'x': 0.8078545446331822,
+				'y': 0.17267034975512818,
+				'z': 0.5635210599711035
 			},
 			'minZoom': 0.5
 		}
@@ -18477,27 +18481,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6167178187145954,
-				'y': 0.717291585790619,
-				'z': - 0.32427135709755606
+				'x': - 0.5876732613262307,
+				'y': - 0.5623156844231865,
+				'z': - 0.5817570016543636
 			},
 			'orthogVtr': {
-				'x': - 0.5020736709079333,
-				'y': - 0.6756962347926948,
-				'z': - 0.5397746078392424
+				'x': 0.535778850703579,
+				'y': - 0.8092426655897036,
+				'z': 0.24097164009074462
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5841437343146263,
-				'y': 0.7581071733289967,
-				'z': - 0.2899131101003923
+				'x': 0.3379056083675929,
+				'y': 0.8291957125327999,
+				'z': 0.4452575323910303
 			},
 			'orthogVtr': {
-				'x': - 0.5396248109566679,
-				'y': - 0.6295602707494845,
-				'z': - 0.5589802580537317
+				'x': - 0.7198879348709653,
+				'y': 0.5324538393854135,
+				'z': - 0.44525753239103016
 			},
 			'minZoom': 0.5
 		}
@@ -18515,27 +18519,27 @@ let allStars =
 		'serialNo': 372,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8963445806707168,
-				'y': 0.2531852781909864,
-				'z': - 0.3639555022383778
+				'x': 0.9998458048089136,
+				'y': 0.017560370326842014,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4431140588391299,
-				'y': - 0.4843545304351932,
-				'z': 0.7543544390444161
+				'x': 0.009593906642588322,
+				'y': - 0.5462542719647397,
+				'z': 0.8375644615882443
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8974035100908871,
-				'y': 0.2520242568289759,
-				'z': - 0.3621473650965273
+				'x': 0.9998458048089136,
+				'y': 0.017560370326842014,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.440965550258981,
-				'y': - 0.4849596583382437,
-				'z': 0.7552241477000375
+				'x': 0.009593906642588322,
+				'y': - 0.5462542719647397,
+				'z': 0.8375644615882443
 			},
 			'minZoom': 0.5
 		}
@@ -18553,20 +18557,20 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7706257499492984,
-				'y': 0.06340840611356949,
-				'z': - 0.6341256401922402
+				'x': 0.8996044019201282,
+				'y': 0.21562274515584837,
+				'z': 0.3797614406668804
 			},
 			'orthogVtr': {
-				'x': - 0.6108170206826786,
-				'y': - 0.21031086036314955,
-				'z': - 0.7633294893148361
+				'x': 0.3970810991302791,
+				'y': - 0.04192989057948501,
+				'z': - 0.9168252205243276
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9830824522335415,
+				'x': - 0.9830824522335414,
 				'y': - 0.18316356654773552,
 				'z': 0
 			},
@@ -18590,27 +18594,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5117573952884481,
-				'y': 0.6130129397325594,
-				'z': - 0.6019298165799968
+				'x': 0.042575242131555724,
+				'y': 0.9990932632929918,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.42737442920586777,
-				'y': 0.7894342659802268,
-				'z': 0.44061847096691187
+				'x': 0.66538100598747,
+				'y': - 0.028354467476122934,
+				'z': 0.7459652411776622
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.09250498221974418,
-				'y': 0.9941299094667031,
-				'z': 0.05611195388016065
+				'x': 0.042575242131555724,
+				'y': 0.9990932632929918,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6602933913314465,
-				'y': - 0.10342653279994636,
-				'z': 0.7438518600346433
+				'x': 0.66538100598747,
+				'y': - 0.028354467476122934,
+				'z': 0.7459652411776622
 			},
 			'minZoom': 0.5
 		}
@@ -18666,27 +18670,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2794331743796699,
-				'y': 0.5960981498753037,
-				'z': - 0.7527178068647911
+				'x': 0.3591387935333331,
+				'y': 0.8694797781440826,
+				'z': 0.33915224070900524
 			},
 			'orthogVtr': {
-				'x': - 0.41005030961244027,
-				'y': - 0.7829483914672694,
-				'z': - 0.4678146640343349
+				'x': - 0.34240835611383524,
+				'y': 0.46081026831491223,
+				'z': - 0.8187859392289047
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.20076697568811286,
-				'y': - 0.979639026107601,
+				'x': - 0.20076697568811283,
+				'y': - 0.9796390261076009,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.45378053817920155,
-				'y': - 0.09299766939496742,
-				'z': 0.8862475143304485
+				'x': 0.4537805381792015,
+				'y': - 0.0929976693949674,
+				'z': 0.8862475143304486
 			},
 			'minZoom': 0.5
 		}
@@ -18704,14 +18708,14 @@ let allStars =
 		'serialNo': 377,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6700376606916383,
-				'y': - 0.7343240498537204,
-				'z': 0.1087093513057092
+				'x': 0.2567275236636406,
+				'y': - 0.7536353722089043,
+				'z': 0.6050823946778499
 			},
 			'orthogVtr': {
-				'x': - 0.447081460850482,
-				'y': - 0.28228794116459305,
-				'z': 0.8487824725080358
+				'x': - 0.7634941243879083,
+				'y': 0.2257255361629695,
+				'z': 0.60508239467785
 			},
 			'minZoom': 0.5
 		}
@@ -18729,27 +18733,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.037374989041477735,
-				'y': - 0.9395337097774638,
-				'z': 0.34041080826840125
+				'x': 0.3623536297076048,
+				'y': - 0.804906728092228,
+				'z': 0.46992021249312954
 			},
 			'orthogVtr': {
-				'x': - 0.920382001729877,
-				'y': - 0.10031900090162765,
-				'z': - 0.37793262488147805
+				'x': - 0.8468764762064593,
+				'y': - 0.4948865049907585,
+				'z': - 0.19464732524790093
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6819262929077287,
-				'y': - 0.7307904440114347,
-				'z': - 0.030362114265857665
+				'x': 0.3623536297076048,
+				'y': - 0.804906728092228,
+				'z': 0.46992021249312954
 			},
 			'orthogVtr': {
-				'x': - 0.6192547536799928,
-				'y': 0.5989430863543499,
-				'z': - 0.5077309615860128
+				'x': - 0.8468764762064593,
+				'y': - 0.4948865049907585,
+				'z': - 0.19464732524790093
 			},
 			'minZoom': 0.5
 		}
@@ -18766,14 +18770,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1729326950390146,
-				'y': - 0.4474223674703225,
-				'z': 0.8774437349903383
+				'x': - 0.5598431447247627,
+				'y': - 0.14861205617511053,
+				'z': 0.8151626279854187
 			},
 			'orthogVtr': {
-				'x': 0.8540487643890738,
-				'y': - 0.5118687598337877,
-				'z': - 0.09268808311598895
+				'x': 0.6677429612303292,
+				'y': - 0.6634085158979601,
+				'z': 0.33765141605125437
 			},
 			'minZoom': 1.8
 		}
@@ -18791,27 +18795,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.37780488720731725,
-				'y': - 0.925542122158723,
-				'z': 0.025204113001528902
+				'x': - 0.6938430178623407,
+				'y': - 0.7201262851498198,
+				'z': 8.320366020877773e-18
 			},
 			'orthogVtr': {
-				'x': - 0.9245916438396409,
-				'y': 0.375698772309703,
-				'z': - 0.06309298397518344
+				'x': - 0.7184623213638295,
+				'y': 0.692239785653361,
+				'z': - 0.06794094449657434
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5080615771629924,
-				'y': - 0.8588270747287454,
-				'z': 0.06549419457874468
+				'x': 0.9159709901433801,
+				'y': 0.4004012384798028,
+				'z': 0.02599987383807512
 			},
 			'orthogVtr': {
-				'x': - 0.8599300404489166,
-				'y': - 0.510091994759726,
-				'z': - 0.01806882441024101
+				'x': 0.3982504059904757,
+				'y': - 0.915126568092595,
+				'z': 0.06276924803987037
 			},
 			'minZoom': 0.5
 		}
@@ -18829,26 +18833,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3300400362528476,
-				'y': 0.03911168720249247,
-				'z': - 0.9431563234132471
+				'x': 0.14547547736606772,
+				'y': 0.1894710183345262,
+				'z': - 0.9710497508863243
 			},
 			'orthogVtr': {
-				'x': 0.7357716147461392,
-				'y': - 0.6365896344049754,
-				'z': 0.23107091617509748
+				'x': 0.7931728563693016,
+				'y': - 0.6089965680682966,
+				'z': - 1.5265566588595902e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7931728563693015,
+				'x': 0.7931728563693016,
 				'y': - 0.6089965680682967,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1454754773660679,
-				'y': - 0.18947101833452612,
+				'x': - 0.14547547736606786,
+				'y': - 0.1894710183345261,
 				'z': 0.9710497508863243
 			},
 			'minZoom': 0.5
@@ -18867,27 +18871,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.49422251941490164,
-				'y': 0.8063584081049647,
-				'z': - 0.32485415032228626
+				'x': 0.6446179022905709,
+				'y': 0.7214148584996651,
+				'z': - 0.2530382618941495
 			},
 			'orthogVtr': {
-				'x': - 0.8687350922354558,
-				'y': - 0.4719881720291778,
-				'z': 0.15008832394030497
+				'x': - 0.7638221777512502,
+				'y': 0.5937569526270202,
+				'z': - 0.2530382618941495
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.701705747348848,
-				'y': 0.6572100714759712,
-				'z': - 0.27510719017892593
+				'x': - 0.9959175314924954,
+				'y': - 0.0902677709146213,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7117342223862453,
-				'y': - 0.6641247163052783,
-				'z': 0.2288509512252041
+				'x': 0.08429015152467555,
+				'y': - 0.9299669060730725,
+				'z': 0.3578501417700214
 			},
 			'minZoom': 0.5
 		}
@@ -18905,27 +18909,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42062365623401315,
-				'y': 0.4366628076142545,
-				'z': - 0.7952366517350463
+				'x': 0.9326807474981551,
+				'y': - 0.12050480691188789,
+				'z': 0.3399782563009162
 			},
 			'orthogVtr': {
-				'x': - 0.9057002084619219,
-				'y': 0.15113983255805524,
-				'z': - 0.3960604542318686
+				'x': 0.35682453816675924,
+				'y': 0.44608995511036686,
+				'z': - 0.8207801172736278
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.9982354919986164,
-				'y': - 0.05937931049010622,
+				'y': - 0.059379310490106224,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.027258582243370445,
-				'y': - 0.4582485723108802,
-				'z': 0.888405997092051
+				'x': 0.027258582243370452,
+				'y': - 0.4582485723108803,
+				'z': 0.8884059970920511
 			},
 			'minZoom': 0.5
 		}
@@ -18943,27 +18947,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.26462948297363265,
-				'y': - 0.9157815199862334,
-				'z': - 0.30218445425404017
+				'x': 0.1647714018565291,
+				'y': - 0.8927799068144373,
+				'z': - 0.4192784553475635
 			},
 			'orthogVtr': {
-				'x': - 0.9278476095679411,
-				'y': 0.15639143219876633,
-				'z': 0.338586079681189
+				'x': - 0.9506736216862592,
+				'y': - 0.2570177239061184,
+				'z': 0.17367082261580305
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.24645715649301447,
-				'y': - 0.9186613258919487,
-				'z': - 0.30873975824928096
+				'x': 0.1647714018565291,
+				'y': - 0.8927799068144373,
+				'z': - 0.4192784553475635
 			},
 			'orthogVtr': {
-				'x': - 0.9328391178832566,
-				'y': 0.13847541559397386,
-				'z': 0.3326195114885236
+				'x': - 0.9506736216862592,
+				'y': - 0.2570177239061184,
+				'z': 0.17367082261580305
 			},
 			'minZoom': 0.5
 		}
@@ -18981,16 +18985,16 @@ let allStars =
 		'serialNo': 385,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8992702709275876,
-				'y': 0.4001153363557925,
-				'z': - 0.17669379569954932
+				'x': - 0.5189967080853124,
+				'y': - 0.39491670598042444,
+				'z': 0.7580786320258474
 			},
 			'orthogVtr': {
-				'x': 0.36749705236795144,
-				'y': 0.4721052324483708,
-				'z': - 0.8012880667997851
+				'x': - 0.8212085731834021,
+				'y': 0.47646241009109025,
+				'z': - 0.31400645073034883
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -19005,14 +19009,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8824899824020987,
-				'y': - 0.4565828435882341,
-				'z': - 0.1128872796236388
+				'x': 0.4114621852709378,
+				'y': - 0.6836846305294448,
+				'z': 0.6027223208658202
 			},
 			'orthogVtr': {
-				'x': 0.1565869933307008,
-				'y': 0.5115424315545244,
-				'z': - 0.8448697261938882
+				'x': 0.7962455184253596,
+				'y': - 0.05214286449409375,
+				'z': - 0.6027223208658201
 			},
 			'minZoom': 1.8
 		}
@@ -19030,27 +19034,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.617121342925338,
-				'y': - 0.7257231685435461,
-				'z': 0.3041169688543258
+				'x': - 0.4627202859399207,
+				'y': - 0.8865043355673325,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.29848775195424804,
-				'y': 0.5735094833431853,
-				'z': 0.7628839587045543
+				'x': - 0.5057901016630825,
+				'y': 0.2640024770068901,
+				'z': 0.8212667442395769
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.46272028593992076,
-				'y': - 0.8865043355673327,
+				'x': - 0.4627202859399207,
+				'y': - 0.8865043355673325,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5057901016630826,
 				'y': 0.26400247700689017,
-				'z': 0.8212667442395772
+				'z': 0.8212667442395771
 			},
 			'minZoom': 0.5
 		}
@@ -19068,20 +19072,20 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.534544406553275,
-				'y': - 0.17460112586106394,
-				'z': - 0.8269079297422757
+				'x': 0.4742997071432808,
+				'y': - 0.8803634407469441,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2809626059999495,
-				'y': - 0.8860632730132196,
-				'z': 0.36871654457973235
+				'x': - 0.37378803666178745,
+				'y': - 0.20137996208921183,
+				'z': 0.905388653848431
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.47429970714328074,
+				'x': 0.4742997071432808,
 				'y': - 0.8803634407469441,
 				'z': 0
 			},
@@ -19106,27 +19110,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.30781078431158204,
-				'y': 0.5315313122401227,
-				'z': 0.7891305247991502
+				'x': 0.9135473081415317,
+				'y': - 0.2724486663855888,
+				'z': 0.3019984105456109
 			},
 			'orthogVtr': {
-				'x': - 0.8609329572257011,
-				'y': 0.5086728971822282,
-				'z': - 0.00680638192051819
+				'x': - 0.037206875214979895,
+				'y': 0.6834071819963428,
+				'z': 0.7290886585543315
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.30781078431158204,
-				'y': 0.5315313122401227,
-				'z': 0.7891305247991502
+				'x': 0.9135473081415317,
+				'y': - 0.2724486663855888,
+				'z': 0.3019984105456109
 			},
 			'orthogVtr': {
-				'x': - 0.8609329572257011,
-				'y': 0.5086728971822282,
-				'z': - 0.00680638192051819
+				'x': - 0.037206875214979895,
+				'y': 0.6834071819963428,
+				'z': 0.7290886585543315
 			},
 			'minZoom': 0.5
 		}
@@ -19144,27 +19148,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.011079247251360003,
-				'y': - 0.9989524616496117,
-				'z': 0.04439853200866068
+				'x': - 0.7588035925167452,
+				'y': - 0.6502043851222691,
+				'z': - 0.03809679187876008
 			},
 			'orthogVtr': {
-				'x': 0.9959972240271803,
-				'y': - 0.007086287829827366,
-				'z': 0.0891028296685554
+				'x': 0.6452521429435066,
+				'y': - 0.7584131418157246,
+				'z': 0.0919737916366076
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.30334015370956,
-				'y': - 0.9502919030454704,
-				'z': 0.07021431587417833
+				'x': - 0.7588035925167452,
+				'y': - 0.6502043851222691,
+				'z': - 0.03809679187876008
 			},
 			'orthogVtr': {
-				'x': 0.9487454722616424,
-				'y': 0.30806092760563575,
-				'z': 0.07057261328439508
+				'x': 0.6452521429435066,
+				'y': - 0.7584131418157246,
+				'z': 0.0919737916366076
 			},
 			'minZoom': 0.5
 		}
@@ -19182,27 +19186,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.582757490828496,
-				'y': 0.7887253125110624,
-				'z': 0.19571941213789298
+				'x': - 0.7622211943361868,
+				'y': 0.43509764734721157,
+				'z': 0.4792795511782642
 			},
 			'orthogVtr': {
-				'x': 0.5260401672163415,
-				'y': 0.5496999676253667,
-				'z': - 0.6489311890082602
+				'x': 0.1879984083614487,
+				'y': 0.8572909134453274,
+				'z': - 0.4792795511782641
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.10740107438496266,
-				'y': 0.8980277439564369,
-				'z': - 0.4266276834729176
+				'x': - 0.7622211943361868,
+				'y': 0.43509764734721157,
+				'z': 0.4792795511782642
 			},
 			'orthogVtr': {
-				'x': 0.7776821714959632,
-				'y': - 0.34322564602243,
-				'z': - 0.5266940250750988
+				'x': 0.1879984083614487,
+				'y': 0.8572909134453274,
+				'z': - 0.4792795511782641
 			},
 			'minZoom': 0.5
 		}
@@ -19220,27 +19224,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12292946904892707,
-				'y': - 0.4765823967858627,
-				'z': - 0.8704927137622644
+				'x': - 0.9847074213506695,
+				'y': 0.17421622868411288,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9807426406357952,
-				'y': 0.19247562289091227,
-				'z': 0.03312110251008053
+				'x': 0.0855515976404784,
+				'y': 0.4835559450534002,
+				'z': 0.8711225930629252
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.12292946904892707,
-				'y': - 0.4765823967858627,
-				'z': - 0.8704927137622644
+				'x': - 0.9847074213506695,
+				'y': 0.17421622868411288,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9807426406357952,
-				'y': 0.19247562289091227,
-				'z': 0.03312110251008053
+				'x': 0.0855515976404784,
+				'y': 0.4835559450534002,
+				'z': 0.8711225930629252
 			},
 			'minZoom': 0.5
 		}
@@ -19258,27 +19262,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24649770586787967,
-				'y': 0.5032169992157308,
-				'z': 0.828258131684916
+				'x': 0.7535049856829694,
+				'y': - 0.07118004164413974,
+				'z': 0.6535775686347004
 			},
 			'orthogVtr': {
-				'x': - 0.8784531052425671,
-				'y': 0.24495795179374408,
-				'z': - 0.4102630177614178
+				'x': - 0.514462062410188,
+				'y': 0.5551262452075288,
+				'z': 0.6535775686347003
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.002355360633323894,
-				'y': 0.41736240655944384,
-				'z': 0.9087370763137139
+				'x': 0.8930239417824593,
+				'y': - 0.27819940051028325,
+				'z': 0.3537136312881333
 			},
 			'orthogVtr': {
-				'x': - 0.9123789943793771,
-				'y': 0.3728811714709937,
-				'z': - 0.1688910967981923
+				'x': - 0.18694709548895036,
+				'y': 0.4856303532548082,
+				'z': 0.8539402458520473
 			},
 			'minZoom': 0.5
 		}
@@ -19296,26 +19300,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4154981205982506,
-				'y': 0.3989311362827024,
-				'z': - 0.8174443469029029
+				'x': 0.08233398071793256,
+				'y': 0.31391395241076225,
+				'z': - 0.9458748046654973
 			},
 			'orthogVtr': {
-				'x': - 0.877368835378103,
-				'y': 0.06131917228560896,
-				'z': 0.4758822184296018
+				'x': - 0.9672827286437746,
+				'y': 0.2537008531074618,
+				'z': - 1.8041124150158794e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9672827286437747,
+				'x': - 0.9672827286437746,
 				'y': 0.25370085310746177,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.0823339807179324,
-				'y': - 0.3139139524107624,
+				'x': - 0.08233398071793238,
+				'y': - 0.3139139524107623,
 				'z': 0.9458748046654973
 			},
 			'minZoom': 0.5
@@ -19334,27 +19338,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7552006797163694,
-				'y': 0.43742579206297155,
-				'z': 0.48819116111828137
+				'x': 0.6870552819930307,
+				'y': 0.5349860670919427,
+				'z': 0.4916756527457633
 			},
 			'orthogVtr': {
-				'x': - 0.5283708541469809,
-				'y': 0.8470005329272428,
-				'z': 0.058432334447261924
+				'x': - 0.6143768107941197,
+				'y': 0.7890127593128303,
+				'z': 2.7755575615628914e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6350177504689799,
-				'y': 0.597155338756198,
-				'z': 0.490059137231709
+				'x': 0.6870552819930307,
+				'y': 0.5349860670919427,
+				'z': 0.4916756527457633
 			},
 			'orthogVtr': {
-				'x': - 0.668024163294557,
-				'y': 0.7430724915752983,
-				'z': - 0.03983703702191474
+				'x': - 0.6143768107941197,
+				'y': 0.7890127593128303,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -19372,14 +19376,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9283800728994472,
-				'y': 0.32067631554218556,
-				'z': - 0.1878220990552107
+				'x': 0.8182668518314508,
+				'y': 0.5748385505460176,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.17616116840285323,
-				'y': 0.8247411648582992,
-				'z': 0.5373725465029983
+				'x': - 0.47261154895293034,
+				'y': 0.6727495292957767,
+				'z': 0.5692507308986282
 			},
 			'minZoom': 0.5
 		},
@@ -19390,8 +19394,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4726115489529305,
-				'y': 0.6727495292957769,
+				'x': - 0.47261154895293045,
+				'y': 0.6727495292957768,
 				'z': 0.5692507308986283
 			},
 			'minZoom': 0.5
@@ -19410,26 +19414,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7265924591821886,
-				'y': - 0.3794476320378061,
-				'z': 0.5727852065132979
+				'x': - 0.24024239685098156,
+				'y': - 0.9707129291172006,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18363806773951116,
-				'y': 0.9105879558815075,
-				'z': 0.3702791307654759
+				'x': - 0.7098895212769498,
+				'y': 0.17569103591323362,
+				'z': 0.6820480389832652
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.24024239685098164,
+				'x': - 0.24024239685098156,
 				'y': - 0.9707129291172006,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.7098895212769499,
-				'y': 0.1756910359132337,
+				'y': 0.17569103591323365,
 				'z': 0.6820480389832653
 			},
 			'minZoom': 0.5
@@ -19448,26 +19452,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9570949995605118,
-				'y': 0.0018773973424655865,
-				'z': 0.2897682473900177
+				'x': - 0.03302967320056381,
+				'y': - 0.3168222920305693,
+				'z': 0.9479096349129282
 			},
 			'orthogVtr': {
-				'x': 0.2725954735160336,
-				'y': - 0.33335366962625634,
-				'z': 0.9025336773579579
+				'x': 0.9946095570893287,
+				'y': - 0.10369102635507804,
+				'z': 5.898059818321144e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9946095570893286,
-				'y': 0.10369102635507799,
+				'x': - 0.9946095570893287,
+				'y': 0.10369102635507801,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.033029673200563735,
-				'y': - 0.31682229203056916,
+				'x': - 0.03302967320056375,
+				'y': - 0.3168222920305693,
 				'z': 0.9479096349129282
 			},
 			'minZoom': 0.5
@@ -19486,27 +19490,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.304301739002454,
+				'x': 0.30430173900245405,
 				'y': 0.9525756933913874,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6011182780916594,
-				'y': - 0.19202813869647556,
-				'z': 0.7757460987287566
+				'x': 0.6011182780916593,
+				'y': - 0.19202813869647553,
+				'z': 0.7757460987287564
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.304301739002454,
+				'x': 0.30430173900245405,
 				'y': 0.9525756933913874,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6011182780916594,
-				'y': - 0.19202813869647556,
-				'z': 0.7757460987287566
+				'x': 0.6011182780916593,
+				'y': - 0.19202813869647553,
+				'z': 0.7757460987287564
 			},
 			'minZoom': 0.5
 		}
@@ -19523,16 +19527,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8671171605392428,
-				'y': - 0.49780297555975234,
-				'z': - 0.01732129966884266
+				'x': - 0.8659710424829082,
+				'y': 0.5000941447178371,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.057866812241051016,
-				'y': 0.13521461558959852,
-				'z': - 0.9891250880308398
+				'x': - 0.07304034256248249,
+				'y': - 0.12647782874528363,
+				'z': 0.9892767394385829
 			},
-			'minZoom': 2
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -19548,27 +19552,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8905612164576351,
-				'y': 0.4548634077846856,
+				'x': 0.8905612164576352,
+				'y': 0.4548634077846857,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.12411444762221038,
-				'y': 0.24299935225109245,
-				'z': 0.962053490559118
+				'x': - 0.12411444762221042,
+				'y': 0.24299935225109248,
+				'z': 0.9620534905591182
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8905612164576351,
-				'y': 0.4548634077846856,
+				'x': 0.8905612164576352,
+				'y': 0.4548634077846857,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.12411444762221038,
-				'y': 0.24299935225109245,
-				'z': 0.962053490559118
+				'x': - 0.12411444762221042,
+				'y': 0.24299935225109248,
+				'z': 0.9620534905591182
 			},
 			'minZoom': 0.5
 		}
@@ -19585,27 +19589,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.21389190158471166,
-				'y': 0.6184225489196578,
-				'z': 0.7561770992460628
+				'x': 0.4598645883951301,
+				'y': 0.8062914565294798,
+				'z': 0.3720465662625413
 			},
 			'orthogVtr': {
-				'x': - 0.5689541612822342,
-				'y': - 0.5503756179595641,
-				'z': 0.6110465133811482
+				'x': - 0.39747093421289553,
+				'y': - 0.1877601048791469,
+				'z': 0.8981998661053674
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3747798576070137,
-				'y': 0.14857033658449995,
-				'z': - 0.915132183577452
+				'x': 0.5769650223149377,
+				'y': 0.8167688553226814,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.47853802517246313,
-				'y': 0.8144241063130603,
-				'z': 0.32819922839673527
+				'x': - 0.19123270177722665,
+				'y': 0.13508666415133258,
+				'z': 0.9722045293761222
 			},
 			'minZoom': 0.5
 		}
@@ -19623,27 +19627,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5233277379627804,
-				'y': 0.7065148966873348,
-				'z': 0.4764082067278482
+				'x': 0.5877841495480218,
+				'y': 0.18665765578154248,
+				'z': 0.7871903918863897
 			},
 			'orthogVtr': {
-				'x': - 0.7062495269183605,
-				'y': - 0.046790269066603246,
-				'z': - 0.7064150879251283
+				'x': - 0.6535825189933994,
+				'y': 0.683016506432004,
+				'z': 0.32606493648913426
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5233277379627804,
-				'y': 0.7065148966873348,
-				'z': 0.4764082067278482
+				'x': 0.5877841495480218,
+				'y': 0.18665765578154248,
+				'z': 0.7871903918863897
 			},
 			'orthogVtr': {
-				'x': - 0.7062495269183605,
-				'y': - 0.046790269066603246,
-				'z': - 0.7064150879251283
+				'x': - 0.6535825189933994,
+				'y': 0.683016506432004,
+				'z': 0.32606493648913426
 			},
 			'minZoom': 0.5
 		}
@@ -19661,14 +19665,14 @@ let allStars =
 		'serialNo': 404,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8927020476289101,
-				'y': 0.3845508306461359,
-				'z': - 0.23495470373780145
+				'x': - 0.4958816570943553,
+				'y': - 0.41298336751761866,
+				'z': 0.7639019049008607
 			},
 			'orthogVtr': {
-				'x': 0.40491400633327534,
-				'y': 0.4556111876013346,
-				'z': - 0.7927566418565272
+				'x': - 0.8455611630881996,
+				'y': 0.430006550847704,
+				'z': - 0.3164185293325788
 			},
 			'minZoom': 0.5
 		}
@@ -19686,14 +19690,14 @@ let allStars =
 		'serialNo': 405,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2147347214754694,
-				'y': - 0.6686897536419081,
-				'z': 0.7118588432878931
+				'x': 0.4417453360961976,
+				'y': - 0.6838453917394915,
+				'z': 0.5807034856395463
 			},
 			'orthogVtr': {
-				'x': - 0.9004243932445226,
-				'y': 0.14678504130044268,
-				'z': 0.40949977252821634
+				'x': - 0.8134716630554326,
+				'y': - 0.03236224917878311,
+				'z': 0.5807034856395465
 			},
 			'minZoom': 0.5
 		}
@@ -19711,27 +19715,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6381979839329567,
-				'y': - 0.7698722837613454,
+				'x': - 0.6381979839329568,
+				'y': - 0.7698722837613455,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5023914386717763,
+				'x': 0.5023914386717762,
 				'y': - 0.416465445072311,
-				'z': 0.7577330502294493
+				'z': 0.757733050229449
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6381979839329567,
-				'y': - 0.7698722837613454,
+				'x': - 0.6381979839329568,
+				'y': - 0.7698722837613455,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5023914386717763,
+				'x': 0.5023914386717762,
 				'y': - 0.416465445072311,
-				'z': 0.7577330502294493
+				'z': 0.757733050229449
 			},
 			'minZoom': 0.5
 		}
@@ -19749,27 +19753,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4653526738804957,
-				'y': 0.7265438800225891,
-				'z': - 0.5055500759707141
+				'x': 0.2996370413452148,
+				'y': 0.9540532707631615,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6692859550299726,
-				'y': 0.6626013221142815,
-				'z': 0.3361782240598334
+				'x': 0.7580992310654296,
+				'y': - 0.23809426329079436,
+				'z': 0.6071216333207198
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.29963704134521474,
-				'y': 0.9540532707631613,
+				'x': 0.2996370413452148,
+				'y': 0.9540532707631615,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.7580992310654296,
-				'y': - 0.23809426329079433,
-				'z': 0.6071216333207197
+				'y': - 0.23809426329079436,
+				'z': 0.6071216333207198
 			},
 			'minZoom': 0.5
 		}
@@ -19786,14 +19790,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.33426441028414056,
-				'y': 0.03509975270376614,
-				'z': - 0.9418255206658663
+				'x': - 0.24379096848194654,
+				'y': 0.3486366318952486,
+				'z': - 0.9049963881626111
 			},
 			'orthogVtr': {
-				'x': - 0.8129123643687247,
-				'y': 0.5164000233680651,
-				'z': - 0.26926660342848263
+				'x': - 0.8444673894312253,
+				'y': 0.3825617279278477,
+				'z': 0.3748617778756197
 			},
 			'minZoom': 1.8
 		}
@@ -19811,27 +19815,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6716315670499873,
-				'y': - 0.7149336793901768,
-				'z': 0.1943730233741358
+				'x': - 0.8995605911866418,
+				'y': 0.11995075248817871,
+				'z': - 0.42000304732401555
 			},
 			'orthogVtr': {
-				'x': 0.6738850105465362,
-				'y': - 0.4804734594682407,
-				'z': 0.5612702088186365
+				'x': - 0.30983981681066436,
+				'y': - 0.8529928066269226,
+				'z': 0.4200030473240153
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.573167893382256,
-				'y': 0.5758760526299996,
-				'z': - 0.5829625528308287
+				'x': - 0.8551752296646724,
+				'y': - 0.5183390073764224,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7594001154154992,
-				'y': - 0.6405869833106549,
-				'z': 0.11384103618590921
+				'x': 0.4169955585678357,
+				'y': - 0.6879749883620626,
+				'z': 0.5939740057636514
 			},
 			'minZoom': 0.5
 		}
@@ -19849,29 +19853,29 @@ let allStars =
 		'serialNo': 410,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6250926835925916,
-				'y': - 0.779498782090562,
-				'z': 0.04050661227926346
+				'x': - 0.39633839965339335,
+				'y': - 0.8815873743082493,
+				'z': 0.25635829305968205
 			},
 			'orthogVtr': {
-				'x': - 0.5966523538309556,
-				'y': 0.4437177365249035,
-				'z': - 0.6686707253657787
+				'x': - 0.7678872100596511,
+				'y': 0.1652497577842095,
+				'z': - 0.6189036679315005
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.10637048670015176,
-				'y': 0.8843472627530322,
-				'z': - 0.45454948951724966
+				'x': - 0.39633839965339335,
+				'y': - 0.8815873743082493,
+				'z': 0.25635829305968205
 			},
 			'orthogVtr': {
-				'x': 0.8575664487211359,
-				'y': 0.1497788364511911,
-				'z': 0.4920834138427618
+				'x': - 0.7678872100596511,
+				'y': 0.1652497577842095,
+				'z': - 0.6189036679315005
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -19887,14 +19891,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.43197491699485513,
-				'y': 0.3327268304030648,
-				'z': 0.8382663821347116
+				'x': - 0.31938483865467593,
+				'y': 0.2191027823745065,
+				'z': 0.9219475557716265
 			},
 			'orthogVtr': {
-				'x': - 0.5870845501838922,
-				'y': 0.6018307058676641,
-				'z': - 0.5414162284326233
+				'x': - 0.6551823584429464,
+				'y': 0.6518445466144441,
+				'z': - 0.3818831813973331
 			},
 			'minZoom': 0.5
 		},
@@ -19925,26 +19929,26 @@ let allStars =
 		'serialNo': 412,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9217635867455718,
-				'y': 0.35417314555328555,
-				'z': 0.15783939026374189
+				'x': 0.8589076245804851,
+				'y': 0.3407290718961796,
+				'z': 0.38233675209463747
 			},
 			'orthogVtr': {
-				'x': - 0.16265792368243912,
-				'y': - 0.016330667489391916,
-				'z': 0.9865473679264816
+				'x': - 0.37199919680592297,
+				'y': - 0.09802554410216707,
+				'z': 0.9230425723005532
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9358851041385455,
+				'x': 0.9358851041385454,
 				'y': 0.35230536733291984,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.01499272618062416,
-				'y': 0.03982757688052691,
+				'x': - 0.014992726180624158,
+				'y': 0.039827576880526905,
 				'z': 0.9990940807959473
 			},
 			'minZoom': 0.5
@@ -19963,21 +19967,21 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8556228210115665,
-				'y': 0.39709119276581223,
-				'z': 0.33200628426587575
+				'x': 0.09017890092165264,
+				'y': 0.9959255824751982,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.35655344121710175,
-				'y': - 0.9171501231695652,
-				'z': 0.17805980772283858
+				'x': 0.9225445973545728,
+				'y': - 0.08353441191246411,
+				'z': 0.3767405843791291
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.09017890092165262,
-				'y': 0.9959255824751981,
+				'x': 0.09017890092165264,
+				'y': 0.9959255824751982,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -20000,27 +20004,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2662189632370665,
-				'y': 0.7713898124869097,
-				'z': 0.5780010560581975
+				'x': 0.23240875602672956,
+				'y': 0.7607850665694443,
+				'z': 0.6059639037162481
 			},
 			'orthogVtr': {
-				'x': - 0.7432084514152123,
-				'y': - 0.2175819692330341,
-				'z': 0.6326920928932787
+				'x': - 0.7544650480732189,
+				'y': - 0.2521710503385374,
+				'z': 0.6059639037162481
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5687157301303346,
-				'y': 0.7877405920907252,
-				'z': 0.23670060809992427
+				'x': 0.697825159054438,
+				'y': 0.716268139310027,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5475342518457972,
-				'y': 0.14781378730168718,
-				'z': 0.8236245062764918
+				'x': - 0.3691495442671773,
+				'y': 0.359644419883399,
+				'z': 0.8569623709440622
 			},
 			'minZoom': 0.5
 		}
@@ -20038,14 +20042,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4925670335866614,
-				'y': - 0.1976445446373432,
-				'z': - 0.8475342774181669
+				'x': 0.057772820263887276,
+				'y': - 0.9983297557614701,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.14299983865769172,
-				'y': - 0.979014172881513,
-				'z': 0.14519743606896585
+				'x': 0.5096405965690386,
+				'y': 0.02949263448759533,
+				'z': 0.8598817632905907
 			},
 			'minZoom': 0.5
 		},
@@ -20056,9 +20060,9 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5096405965690387,
-				'y': 0.029492634487595332,
-				'z': 0.8598817632905909
+				'x': 0.5096405965690386,
+				'y': 0.02949263448759533,
+				'z': 0.8598817632905907
 			},
 			'minZoom': 0.5
 		}
@@ -20114,26 +20118,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8873873068043935,
-				'y': - 0.18084353144505289,
-				'z': - 0.42407473970625453
+				'x': 0.36235821751422753,
+				'y': - 0.17042909580460103,
+				'z': - 0.9163244215359198
 			},
 			'orthogVtr': {
-				'x': - 0.4395278606316128,
-				'y': - 0.054249036298084766,
-				'z': - 0.8965892603580119
+				'x': - 0.9215950817733723,
+				'y': 0.08124816372087969,
+				'z': - 0.37955400293385955
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9901113197375248,
-				'y': 0.14028390687323034,
+				'x': - 0.9901113197375246,
+				'y': 0.1402839068732303,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.01790382854515264,
-				'y': 0.12636362719220903,
+				'x': 0.017903828545152635,
+				'y': 0.126363627192209,
 				'z': 0.9918224068079196
 			},
 			'minZoom': 0.5
@@ -20152,27 +20156,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7579686209335411,
-				'y': - 0.4877184962273792,
-				'z': 0.43314459262215194
+				'x': 0.7649687966033353,
+				'y': - 0.5369150663544935,
+				'z': 0.35573157260045835
 			},
 			'orthogVtr': {
-				'x': 0.11107765343412865,
-				'y': - 0.5578288375761166,
-				'z': - 0.8224893573026014
+				'x': 0.04095626491236368,
+				'y': - 0.5106511089925951,
+				'z': - 0.8588119871363354
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3491370448209359,
-				'y': 0.17153884876222297,
-				'z': 0.921237074427118
+				'x': - 0.33057953961699943,
+				'y': 0.6772486083335165,
+				'z': 0.6573062379872323
 			},
 			'orthogVtr': {
-				'x': 0.6818782877801804,
-				'y': - 0.7208444818122344,
-				'z': - 0.12419836430010266
+				'x': 0.6910657301580938,
+				'y': - 0.3006271213715301,
+				'z': 0.6573062379872324
 			},
 			'minZoom': 0.5
 		}
@@ -20190,26 +20194,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3144535549687354,
-				'y': 0.9492728594916874,
+				'x': - 0.31445355496873534,
+				'y': 0.9492728594916873,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.35871165212171174,
-				'y': - 0.11882584979705545,
+				'y': - 0.11882584979705543,
 				'z': 0.9258543989484089
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3144535549687354,
-				'y': 0.9492728594916874,
+				'x': - 0.31445355496873534,
+				'y': 0.9492728594916873,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.35871165212171174,
-				'y': - 0.11882584979705545,
+				'y': - 0.11882584979705543,
 				'z': 0.9258543989484089
 			},
 			'minZoom': 0.5
@@ -20227,16 +20231,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8165048066195527,
-				'y': - 0.4589760961361201,
-				'z': 0.3502297016856419
+				'x': 0.8122315943000651,
+				'y': - 0.46049290530398246,
+				'z': 0.3580867512007001
 			},
 			'orthogVtr': {
-				'x': 0.46735415725610524,
-				'y': 0.16928736003817468,
-				'z': - 0.8677107129837346
+				'x': 0.474741871713642,
+				'y': 0.16511678066673025,
+				'z': - 0.8644978912548502
 			},
-			'minZoom': 1.8
+			'minZoom': 2
 		}
 	},
 	{
@@ -20252,27 +20256,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7648243013525751,
-				'y': 0.15341460049002237,
-				'z': 0.6257058002104761
+				'x': 0.7525857309938562,
+				'y': - 0.6584942805404183,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.44264201854767926,
-				'y': 0.8308196127048759,
-				'z': 0.3373526560751459
+				'x': 0.46314456277480115,
+				'y': 0.5293227285826203,
+				'z': 0.7108548114615163
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7648243013525751,
-				'y': 0.15341460049002237,
-				'z': 0.6257058002104761
+				'x': 0.7525857309938562,
+				'y': - 0.6584942805404183,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.44264201854767926,
-				'y': 0.8308196127048759,
-				'z': 0.3373526560751459
+				'x': 0.46314456277480115,
+				'y': 0.5293227285826203,
+				'z': 0.7108548114615163
 			},
 			'minZoom': 0.5
 		}
@@ -20290,27 +20294,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3896807173570409,
-				'y': - 0.4227553507620504,
-				'z': 0.818185096370105
+				'x': - 0.6201807227343153,
+				'y': - 0.4219625823869164,
+				'z': 0.6613043552057609
 			},
 			'orthogVtr': {
-				'x': 0.8897028013928439,
-				'y': 0.05664694773480394,
-				'z': 0.4530121946549082
+				'x': 0.7475279308727629,
+				'y': - 0.06227794433809283,
+				'z': 0.6613043552057609
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4485902957283584,
-				'y': - 0.22101287005382775,
-				'z': 0.865979247932024
+				'x': - 0.8590388305674536,
+				'y': - 0.3660098558529363,
+				'z': 0.35789533804705326
 			},
 			'orthogVtr': {
-				'x': 0.8615038495935557,
-				'y': 0.36480717448562294,
-				'z': - 0.35316687639032684
+				'x': 0.453292867651228,
+				'y': - 0.21901540745830322,
+				'z': 0.8640357790232992
 			},
 			'minZoom': 0.5
 		}
@@ -20328,27 +20332,27 @@ let allStars =
 		'serialNo': 423,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7122422566247728,
-				'y': 0.10539214103873612,
-				'z': - 0.6939765590315877
+				'x': 0.9870392229963362,
+				'y': - 0.16047919574446068,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6850377926350095,
-				'y': - 0.31998010864099463,
-				'z': 0.6544737983570095
+				'x': - 0.04815995979009562,
+				'y': - 0.2962114127643339,
+				'z': 0.9539074468842214
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9574194818436023,
-				'y': - 0.06608861097401146,
-				'z': - 0.28103421728653266
+				'x': 0.9870392229963362,
+				'y': - 0.16047919574446068,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.24477284417705114,
-				'y': - 0.3303438645081172,
-				'z': 0.9115696275849257
+				'x': - 0.04815995979009562,
+				'y': - 0.2962114127643339,
+				'z': 0.9539074468842214
 			},
 			'minZoom': 0.5
 		}
@@ -20366,27 +20370,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.46050234326306305,
-				'y': 0.8837915658952994,
-				'z': 0.08276508866401552
+				'x': - 0.5979269504747581,
+				'y': 0.8015505984627272,
+				'z': 5.645383570663819e-17
 			},
 			'orthogVtr': {
-				'x': - 0.8070984485525866,
-				'y': - 0.3780728570417429,
-				'z': - 0.45348981147573875
+				'x': - 0.7113042075671426,
+				'y': - 0.5306064975887647,
+				'z': - 0.46098055166553764
 			},
-			'minZoom': 3.1
+			'minZoom': 2.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.07491307816203785,
-				'y': 0.943049749331805,
-				'z': 0.32410677408148736
+				'x': 0.08016982732235567,
+				'y': 0.941977316223789,
+				'z': 0.32596247407781737
 			},
 			'orthogVtr': {
-				'x': - 0.9262064265200566,
-				'y': 0.1862358382927189,
-				'z': - 0.3278076692335847
+				'x': - 0.9257662299921446,
+				'y': 0.19158641105047083,
+				'z': - 0.32596247407781737
 			},
 			'minZoom': 1.5
 		}
@@ -20403,14 +20407,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7750758374621316,
-				'y': - 0.548983418394817,
-				'z': - 0.3128492488562452
+				'x': 0.6484396610053281,
+				'y': - 0.3265253479336571,
+				'z': - 0.6876824871931084
 			},
 			'orthogVtr': {
-				'x': - 0.10585547414505522,
-				'y': 0.3753063611494522,
-				'z': - 0.9208364425207567
+				'x': - 0.4375773546007545,
+				'y': 0.5793262082354864,
+				'z': - 0.6876824871931088
 			},
 			'minZoom': 1.8
 		}
@@ -20428,27 +20432,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.968331178308928,
-				'y': - 0.23186114403276264,
-				'z': 0.0926020464280432
+				'x': 0.9978709249766708,
+				'y': - 0.06521975993671907,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.24768014539981592,
-				'y': - 0.8453739450954227,
-				'z': 0.4732836765920909
+				'x': - 0.05713442391968496,
+				'y': - 0.874164218023237,
+				'z': 0.48225779157125964
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9766317491520652,
-				'y': - 0.20123017014416622,
-				'z': 0.07547744810158495
+				'x': 0.9978709249766708,
+				'y': - 0.06521975993671907,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.21260562518101098,
-				'y': - 0.8531841042718331,
-				'z': 0.47631474085866893
+				'x': - 0.05713442391968496,
+				'y': - 0.874164218023237,
+				'z': 0.48225779157125964
 			},
 			'minZoom': 0.5
 		}
@@ -20466,27 +20470,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3066013658347925,
-				'y': - 0.2937862621378192,
-				'z': - 0.905364697040551
+				'x': - 0.1718719262507813,
+				'y': - 0.9851193029104882,
+				'z': 1.1411864189870916e-16
 			},
 			'orthogVtr': {
-				'x': 0.2516010207145851,
-				'y': 0.9423581086911375,
-				'z': - 0.22058585938233166
+				'x': 0.3574458170453634,
+				'y': - 0.062362904598828345,
+				'z': - 0.9318494277547047
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.17187192625078124,
-				'y': 0.985119302910488,
+				'y': 0.9851193029104882,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.3574458170453633,
-				'y': 0.06236290459882823,
-				'z': 0.9318494277547046
+				'y': 0.062362904598828206,
+				'z': 0.9318494277547045
 			},
 			'minZoom': 0.5
 		}
@@ -20504,27 +20508,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5969499101632735,
-				'y': - 0.22525872092553684,
-				'z': - 0.7700060476405695
+				'x': 0.9532306403178606,
+				'y': - 0.3022438524754498,
+				'z': 1.2234336570199637e-16
 			},
 			'orthogVtr': {
-				'x': - 0.7432902226497734,
-				'y': 0.20593491316867146,
-				'z': - 0.6364828799358724
+				'x': - 0.013449784009095267,
+				'y': - 0.04241855084271171,
+				'z': - 0.9990093942774076
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5057087125714715,
-				'y': - 0.19956685389247975,
-				'z': - 0.8393043362551886
+				'x': 0.9532306403178606,
+				'y': - 0.3022438524754498,
+				'z': 1.2234336570199637e-16
 			},
 			'orthogVtr': {
-				'x': - 0.8081387556354386,
-				'y': 0.23091935960905227,
-				'z': - 0.5418376149712666
+				'x': - 0.013449784009095267,
+				'y': - 0.04241855084271171,
+				'z': - 0.9990093942774076
 			},
 			'minZoom': 0.5
 		}
@@ -20543,26 +20547,26 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.9862179036360574,
-				'y': - 0.16545164413719168,
+				'y': - 0.1654516441371917,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.15408545428462922,
+				'x': - 0.15408545428462925,
 				'y': 0.9184667489879437,
-				'z': 0.3642478603662859
+				'z': 0.36424786036628587
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.9862179036360574,
-				'y': - 0.16545164413719168,
+				'y': - 0.1654516441371917,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.15408545428462922,
+				'x': - 0.15408545428462925,
 				'y': 0.9184667489879437,
-				'z': 0.3642478603662859
+				'z': 0.36424786036628587
 			},
 			'minZoom': 0.5
 		}
@@ -20580,27 +20584,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.45348741446047947,
-				'y': - 0.7329180031971165,
-				'z': 0.5071295352427239
+				'x': 0.17426775809921258,
+				'y': - 0.9014786168698177,
+				'z': 0.3961906760810445
 			},
 			'orthogVtr': {
-				'x': - 0.7434938927634017,
-				'y': - 0.6248704612252961,
-				'z': - 0.2382304307002135
+				'x': - 0.8532671048022429,
+				'y': - 0.3390696035460026,
+				'z': - 0.3961906760810444
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8688349057352588,
-				'y': 0.08630400554520401,
-				'z': 0.4875218202325488
+				'x': 0.48012504247494847,
+				'y': 0.8772000590449303,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.059664983252586484,
-				'y': - 0.9592619617962634,
-				'z': 0.27614593682372485
+				'x': 0.7265768694632085,
+				'y': - 0.39768322712170506,
+				'z': 0.5602982273995789
 			},
 			'minZoom': 0.5
 		}
@@ -20618,14 +20622,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8611602056271446,
-				'y': 0.5016826637407075,
-				'z': - 0.08196099771380477
+				'x': 0.612870931712182,
+				'y': - 0.38253247902339393,
+				'z': 0.6914174741460174
 			},
 			'orthogVtr': {
-				'x': - 0.38785831751037897,
-				'y': 0.5442459006121426,
-				'z': - 0.7438832739112341
+				'x': 0.7186238204234603,
+				'y': 0.6336860404990081,
+				'z': - 0.28639449505302916
 			},
 			'minZoom': 0.5
 		},
@@ -20655,14 +20659,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6132535028101272,
-				'y': - 0.24187254745960252,
-				'z': - 0.7519426920161615
+				'x': 0.6648328416830076,
+				'y': - 0.3334817177801828,
+				'z': - 0.6684214512761208
 			},
 			'orthogVtr': {
-				'x': - 0.42627860116126853,
-				'y': 0.7000927747208601,
-				'z': - 0.5728495971680871
+				'x': - 0.34028017446891534,
+				'y': 0.6613789884304828,
+				'z': - 0.668421451276121
 			},
 			'minZoom': 1.8
 		}
@@ -20680,27 +20684,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.978466785831037,
-				'y': 0.11362198433417975,
-				'z': 0.17231597053507045
+				'x': - 0.6772912396469404,
+				'y': - 0.7357150105152884,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.13572310140619734,
-				'y': 0.9831562377572985,
-				'z': 0.12240527727021161
+				'x': - 0.719092892418878,
+				'y': 0.6619890984507308,
+				'z': 0.2113666142157759
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6772912396469406,
-				'y': - 0.7357150105152883,
+				'x': - 0.6772912396469404,
+				'y': - 0.7357150105152884,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7190928924188779,
-				'y': 0.6619890984507311,
-				'z': 0.21136661421577593
+				'x': - 0.719092892418878,
+				'y': 0.6619890984507308,
+				'z': 0.2113666142157759
 			},
 			'minZoom': 0.5
 		}
@@ -20717,25 +20721,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49390673307836264,
-				'y': 0.7872339244427435,
-				'z': - 0.36921387734798944
+				'x': - 0.1501454628650779,
+				'y': 0.9228293443105181,
+				'z': - 0.35474264088272656
 			},
 			'orthogVtr': {
-				'x': 0.8638765750659042,
-				'y': - 0.49254713144993745,
-				'z': 0.1054257385691071
+				'x': 0.9837087668150412,
+				'y': 0.10356606477270619,
+				'z': - 0.14693921300567392
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9662865766955875,
+				'x': 0.9662865766955876,
 				'y': - 0.25746893346173333,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.23773272729193135,
+				'x': - 0.23773272729193132,
 				'y': - 0.8922161603530631,
 				'z': 0.383970667602589
 			},
@@ -20755,29 +20759,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.614227838837521,
-				'y': 0.4358661858544778,
-				'z': - 0.6578334363846656
+				'x': - 0.7552074330752332,
+				'y': 0.6554858755365495,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4453680464089041,
-				'y': 0.49669383685238944,
-				'z': 0.7449446527566783
+				'x': 0.07273422710809901,
+				'y': 0.08379956151771521,
+				'z': 0.9938246151592472
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.552658315458388,
-				'y': 0.36922067271628933,
-				'z': - 0.7471578689899664
+				'x': - 0.7552074330752332,
+				'y': 0.6554858755365495,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5198050799288061,
-				'y': 0.5480512698438068,
-				'z': 0.6553186129683777
+				'x': 0.07273422710809901,
+				'y': 0.08379956151771521,
+				'z': 0.9938246151592472
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -20793,14 +20797,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42995066265990245,
-				'y': 0.57815791605268,
-				'z': - 0.6934521265263617
+				'x': - 0.7256608130359489,
+				'y': 0.41273596636233173,
+				'z': - 0.5505137659450106
 			},
 			'orthogVtr': {
-				'x': - 0.9022226805457837,
-				'y': 0.2464533901223482,
-				'z': - 0.35391377651340783
+				'x': - 0.6872261069232702,
+				'y': - 0.47397771199511934,
+				'z': 0.5505137659450102
 			},
 			'minZoom': 0.5
 		},
@@ -20831,26 +20835,26 @@ let allStars =
 		'serialNo': 437,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9390925992469682,
+				'x': 0.9390925992469683,
 				'y': 0.34366421117069074,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.017743150296437454,
-				'y': - 0.04848471440756213,
+				'x': 0.01774315029643745,
+				'y': - 0.04848471440756212,
 				'z': 0.9986663171882665
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9390925992469682,
+				'x': 0.9390925992469683,
 				'y': 0.34366421117069074,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.017743150296437454,
-				'y': - 0.04848471440756213,
+				'x': 0.01774315029643745,
+				'y': - 0.04848471440756212,
 				'z': 0.9986663171882665
 			},
 			'minZoom': 0.5
@@ -20869,27 +20873,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9497130202720292,
-				'y': 0.20888965302291504,
-				'z': - 0.2332601380127911
+				'x': 0.7864015358681359,
+				'y': 0.4756765290061765,
+				'z': - 0.3940868738449345
 			},
 			'orthogVtr': {
-				'x': - 0.30200209017726776,
-				'y': 0.8078342040546197,
-				'z': - 0.5061606822818225
+				'x': - 0.6121541535674617,
+				'y': 0.6855383491338987,
+				'z': - 0.3940868738449345
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.057925837869739344,
-				'y': - 0.8290828239234928,
-				'z': 0.5561171354868824
+				'x': - 0.9608015359477536,
+				'y': - 0.17712364078036033,
+				'z': 0.2132782792436849
 			},
 			'orthogVtr': {
-				'x': 0.9948892805999806,
-				'y': - 0.09408857239666144,
-				'z': - 0.03664232377471602
+				'x': 0.26461385425955264,
+				'y': - 0.8153883763319812,
+				'z': 0.5148993143097
 			},
 			'minZoom': 0.5
 		}
@@ -20913,8 +20917,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.014368870402026033,
-				'y': - 0.795806069207502,
-				'z': 0.6053810665819297
+				'y': - 0.7958060692075019,
+				'z': 0.6053810665819296
 			},
 			'minZoom': 0.5
 		},
@@ -20926,8 +20930,8 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.014368870402026033,
-				'y': - 0.795806069207502,
-				'z': 0.6053810665819297
+				'y': - 0.7958060692075019,
+				'z': 0.6053810665819296
 			},
 			'minZoom': 0.5
 		}
@@ -20945,27 +20949,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6468094130410688,
-				'y': - 0.7576720125907951,
-				'z': 0.08700979564441007
+				'x': 0.5560084884620997,
+				'y': - 0.4580715830254868,
+				'z': 0.6935596481793154
 			},
 			'orthogVtr': {
-				'x': 0.0933239373530661,
-				'y': 0.19186290962500102,
-				'z': 0.9769745475840963
+				'x': - 0.3434040402204117,
+				'y': 0.6332840433625988,
+				'z': 0.6935596481793156
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.27266094751259295,
-				'y': 0.5723597412599124,
-				'z': 0.7733436068698191
+				'x': 0.5560084884620997,
+				'y': - 0.4580715830254868,
+				'z': 0.6935596481793154
 			},
 			'orthogVtr': {
-				'x': - 0.5939089002390401,
-				'y': 0.5322429720889169,
-				'z': - 0.6033155367457486
+				'x': - 0.3434040402204117,
+				'y': 0.6332840433625988,
+				'z': 0.6935596481793156
 			},
 			'minZoom': 0.5
 		}
@@ -20983,27 +20987,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9252743728162206,
-				'y': - 0.030231914363201412,
-				'z': 0.3780917433156743
+				'x': - 0.29697321926142317,
+				'y': 0.44038950450732495,
+				'z': 0.8472685473693095
 			},
 			'orthogVtr': {
-				'x': 0.32698313690023856,
-				'y': - 0.4415941735870524,
-				'z': - 0.8355097929030206
+				'x': 0.935338197578329,
+				'y': - 0.0444574753206763,
+				'z': 0.3509501232925192
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9252743728162206,
-				'y': - 0.030231914363201412,
-				'z': 0.3780917433156743
+				'x': - 0.29697321926142317,
+				'y': 0.44038950450732495,
+				'z': 0.8472685473693095
 			},
 			'orthogVtr': {
-				'x': 0.32698313690023856,
-				'y': - 0.4415941735870524,
-				'z': - 0.8355097929030206
+				'x': 0.935338197578329,
+				'y': - 0.0444574753206763,
+				'z': 0.3509501232925192
 			},
 			'minZoom': 0.5
 		}
@@ -21021,27 +21025,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2539541766492212,
-				'y': - 0.8181310299757434,
-				'z': 0.5159155880114938
+				'x': - 0.02487662631709297,
+				'y': - 0.999690528845342,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.32567440337659365,
-				'y': 0.5745850691838794,
-				'z': 0.7508582963890433
+				'x': - 0.4122349988967019,
+				'y': 0.010258190636481458,
+				'z': 0.9110197995705154
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.24743613917774177,
-				'y': - 0.8293810256835189,
-				'z': 0.5009016582773183
+				'x': - 0.02487662631709297,
+				'y': - 0.999690528845342,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3306537431832539,
-				'y': 0.5582235199043195,
-				'z': 0.7609563745343977
+				'x': - 0.4122349988967019,
+				'y': 0.010258190636481458,
+				'z': 0.9110197995705154
 			},
 			'minZoom': 0.5
 		}
@@ -21059,27 +21063,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2354683388376731,
-				'y': - 0.7755973457200317,
-				'z': 0.5856649372440428
+				'x': 0.13712336930478639,
+				'y': - 0.7966770444418345,
+				'z': 0.5886449426011632
 			},
 			'orthogVtr': {
-				'x': 0.9667392975069873,
-				'y': 0.24882861757209318,
-				'z': - 0.05915614704202855
+				'x': 0.9855086958164192,
+				'y': 0.169624911113376,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8212172648693374,
-				'y': - 0.4106904167831519,
-				'z': 0.396150962945953
+				'x': 0.13712336930478639,
+				'y': - 0.7966770444418345,
+				'z': 0.5886449426011632
 			},
 			'orthogVtr': {
-				'x': 0.5618117227504255,
-				'y': 0.7034204327237576,
-				'z': - 0.43539325098917286
+				'x': 0.9855086958164192,
+				'y': 0.169624911113376,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -21097,25 +21101,25 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9590664660485547,
-				'y': - 0.11440099446464896,
-				'z': - 0.25904425522801283
+				'x': 0.9975627159176729,
+				'y': - 0.06977555310390726,
+				'z': 1.2048080629842173e-16
 			},
 			'orthogVtr': {
-				'x': - 0.2747350495823866,
-				'y': - 0.15414690366965922,
-				'z': - 0.9490834444979115
+				'x': - 0.01250846029118445,
+				'y': - 0.17883016421870124,
+				'z': - 0.9838004425627467
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.997562715917673,
-				'y': 0.06977555310390732,
+				'x': - 0.9975627159176729,
+				'y': 0.06977555310390729,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.012508460291184579,
+				'x': 0.012508460291184574,
 				'y': 0.17883016421870124,
 				'z': 0.9838004425627467
 			},
@@ -21134,14 +21138,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.17618540339385091,
-				'y': 0.9645448822766571,
-				'z': - 0.19649904250366118
+				'x': 0.936779125509408,
+				'y': 0.1891569905249289,
+				'z': 0.2943883539567776
 			},
 			'orthogVtr': {
-				'x': - 0.9254172431152984,
-				'y': 0.09426448938478521,
-				'z': - 0.36703832522763374
+				'x': - 0.09941448704289756,
+				'y': 0.9505010556651775,
+				'z': - 0.2943883539567776
 			},
 			'minZoom': 0.5
 		},
@@ -21152,7 +21156,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7326995300579214,
+				'x': 0.7326995300579213,
 				'y': - 0.5383515512768022,
 				'z': 0.4163280027703661
 			},
@@ -21172,26 +21176,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5887243299144073,
-				'y': - 0.3463912834479312,
-				'z': - 0.7303538471988269
+				'x': 0.13186331176144805,
+				'y': - 0.9912679087972652,
+				'z': 9.277830142714791e-17
 			},
 			'orthogVtr': {
-				'x': - 0.2990606481540265,
-				'y': 0.9327557782841602,
-				'z': - 0.20131911683495105
+				'x': - 0.6470283416657862,
+				'y': - 0.08607087869826109,
+				'z': - 0.75759232369483
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.131863311761448,
+				'x': - 0.13186331176144797,
 				'y': 0.9912679087972652,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6470283416657863,
-				'y': 0.086070878698261,
+				'x': 0.6470283416657862,
+				'y': 0.08607087869826097,
 				'z': 0.75759232369483
 			},
 			'minZoom': 0.5
@@ -21210,29 +21214,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7659056377113069,
-				'y': 0.4241537796746877,
-				'z': - 0.4831998813221222
+				'x': - 0.2320919034590863,
+				'y': - 0.266798482801161,
+				'z': - 0.9353886453895711
 			},
 			'orthogVtr': {
-				'x': - 0.19101751264088876,
-				'y': 0.5674879005322178,
-				'z': 0.8009180935738834
+				'x': - 0.754474972654636,
+				'y': 0.6563288167053053,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 1.8
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6657681896153471,
-				'y': - 0.22225178531000828,
-				'z': 0.7122898719080718
+				'x': 0.5031500314364687,
+				'y': - 0.004676506771847055,
+				'z': 0.8641864244188827
 			},
 			'orthogVtr': {
-				'x': 0.42408944069592075,
-				'y': - 0.6727206626745619,
-				'z': - 0.6062961786956269
+				'x': 0.6082262587877607,
+				'y': - 0.7084681194995301,
+				'z': - 0.35795773741301284
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -21248,27 +21252,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3516798467030599,
-				'y': 0.9125560855197187,
-				'z': - 0.20871673676023245
+				'x': - 0.37220593318480905,
+				'y': 0.9101769435078846,
+				'z': 0.18177094049564418
 			},
 			'orthogVtr': {
-				'x': 0.8068719323523443,
-				'y': - 0.4085394973590521,
-				'z': - 0.4266768846323959
+				'x': 0.7976112919819526,
+				'y': 0.413812834054364,
+				'z': - 0.4388338697898969
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.03864081663990113,
-				'y': - 0.9992531647632653,
+				'y': - 0.9992531647632655,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8793337916198238,
-				'y': - 0.03400357087215277,
-				'z': 0.47499035788471233
+				'x': - 0.8793337916198237,
+				'y': - 0.03400357087215276,
+				'z': 0.4749903578847124
 			},
 			'minZoom': 0.5
 		}
@@ -21285,29 +21289,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6374986151328647,
-				'y': 0.7704515012015224,
-				'z': - 2.224635385436222e-15
+				'x': - 0.6374986396289554,
+				'y': 0.770451480932596,
+				'z': - 2.708909063480097e-8
 			},
 			'orthogVtr': {
-				'x': - 0.5864562190818613,
-				'y': - 0.48525446042703496,
-				'z': - 0.6485346650225221
+				'x': - 0.5864561924537446,
+				'y': - 0.48525449260855064,
+				'z': - 0.6485346650225216
 			},
-			'minZoom': 6
+			'minZoom': 6.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.0795195544037951,
-				'y': 0.8531406144739636,
-				'z': 0.5155848450084716
+				'x': 0.2978547393566535,
+				'y': 0.7431556889989788,
+				'z': 0.5991679031383718
 			},
 			'orthogVtr': {
-				'x': - 0.862561314726979,
-				'y': 0.31814854864198316,
-				'z': - 0.39340752322936756
+				'x': - 0.8133990013756425,
+				'y': 0.5261055302659968,
+				'z': - 0.24818347161856252
 			},
-			'minZoom': 2.1
+			'minZoom': 2.6
 		}
 	},
 	{
@@ -21323,27 +21327,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8430568819605153,
-				'y': - 0.5123627712956289,
-				'z': 0.16352212195686827
+				'x': 0.8808581851959609,
+				'y': - 0.08089313732657066,
+				'z': 0.46641736449958937
 			},
 			'orthogVtr': {
-				'x': - 0.30515932250286193,
-				'y': - 0.7060644138075404,
-				'z': - 0.639023341861789
+				'x': 0.1672004064129933,
+				'y': - 0.8686189418776148,
+				'z': - 0.4664173644995893
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7263428324811546,
-				'y': - 0.6870732774671502,
-				'z': - 0.018878588236462497
+				'x': 0.8777916737665471,
+				'y': - 0.4071415919917014,
+				'z': 0.2524232587076451
 			},
 			'orthogVtr': {
-				'x': - 0.5256360033660606,
-				'y': - 0.5375619752602214,
-				'z': - 0.6593435483264274
+				'x': - 0.18261680042514078,
+				'y': - 0.7715427985054267,
+				'z': - 0.609403654630409
 			},
 			'minZoom': 0.5
 		}
@@ -21360,16 +21364,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8704394979927708,
-				'y': 0.25310306633627433,
-				'z': 0.4222249615374117
+				'x': 0.06456715020100584,
+				'y': - 0.6093649788789177,
+				'z': 0.7902565441872765
 			},
 			'orthogVtr': {
-				'x': 0.17315302812002628,
-				'y': - 0.6454752925648596,
-				'z': 0.7438949358217023
+				'x': 0.885142911584317,
+				'y': - 0.3307171571243498,
+				'z': - 0.32733497835646297
 			},
-			'minZoom': 1.8
+			'minZoom': 3.5
 		}
 	},
 	{
@@ -21385,29 +21389,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.30923205512334595,
-				'y': - 0.38742334319551835,
-				'z': - 0.8684921929593838
+				'x': - 0.7860087999929005,
+				'y': 0.0554325986765124,
+				'z': - 0.6157250955886802
 			},
 			'orthogVtr': {
-				'x': - 0.8439915907135364,
-				'y': 0.5326557024578413,
-				'z': 0.06289751540385946
+				'x': - 0.43604636845717876,
+				'y': 0.6563125560414165,
+				'z': 0.6157250955886798
 			},
-			'minZoom': 0.5
+			'minZoom': 0.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4929770875641706,
-				'y': 0.6586147738926856,
-				'z': 0.568506966313549
+				'x': 0.7860087999929005,
+				'y': - 0.05543259867651251,
+				'z': 0.6157250955886802
 			},
 			'orthogVtr': {
-				'x': 0.7516115088579481,
-				'y': - 0.006747134498082119,
-				'z': 0.6595715396591516
+				'x': 0.4360463684571787,
+				'y': - 0.6563125560414165,
+				'z': - 0.6157250955886799
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -21423,14 +21427,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5778940648085066,
-				'y': - 0.6619799639815654,
-				'z': - 0.47730595758493016
+				'x': - 0.7169361520295436,
+				'y': - 0.6971388340302607,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.43677004592164903,
-				'y': - 0.2431778298973374,
-				'z': 0.8660810989924803
+				'x': - 0.10359622130352464,
+				'y': 0.10653814224746813,
+				'z': 0.9888970862420869
 			},
 			'minZoom': 0.5
 		},
@@ -21441,8 +21445,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.10359622130352467,
-				'y': 0.10653814224746816,
+				'x': - 0.10359622130352464,
+				'y': 0.10653814224746813,
 				'z': 0.9888970862420869
 			},
 			'minZoom': 0.5
@@ -21461,26 +21465,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.35407488126885966,
-				'y': - 0.38321025015358867,
-				'z': 0.8531007458862445
+				'x': - 0.7154489843552462,
+				'y': - 0.6986649774999795,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.62207639708335,
-				'y': 0.5846253927461473,
-				'z': 0.5208014077824781
+				'x': 0.02192752012439479,
+				'y': - 0.022454284253038765,
+				'z': 0.9995073731493322
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7154489843552461,
-				'y': - 0.6986649774999794,
+				'x': - 0.7154489843552462,
+				'y': - 0.6986649774999795,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.021927520124394778,
-				'y': - 0.022454284253038755,
+				'x': 0.021927520124394785,
+				'y': - 0.02245428425303876,
 				'z': 0.999507373149332
 			},
 			'minZoom': 0.5
@@ -21499,27 +21503,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.00045428682405346255,
-				'y': 0.7323785224860239,
-				'z': 0.6808975645606836
+				'x': 0.49551310161581724,
+				'y': 0.8686004640380252,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6424339189556489,
-				'y': - 0.5220135391210023,
-				'z': 0.5610530498532672
+				'x': - 0.40888667467686507,
+				'y': 0.2332588028293309,
+				'z': 0.8822709437436568
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.00045428682405346255,
-				'y': 0.7323785224860239,
-				'z': 0.6808975645606836
+				'x': 0.49551310161581724,
+				'y': 0.8686004640380252,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6424339189556489,
-				'y': - 0.5220135391210023,
-				'z': 0.5610530498532672
+				'x': - 0.40888667467686507,
+				'y': 0.2332588028293309,
+				'z': 0.8822709437436568
 			},
 			'minZoom': 0.5
 		}
@@ -21537,14 +21541,14 @@ let allStars =
 		'serialNo': 456,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8600859641438907,
-				'y': 0.03412345302959896,
-				'z': - 0.5090066052970342
+				'x': 0.8214468603817761,
+				'y': - 0.570285065181373,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.31725692545154927,
-				'y': - 0.8171279725362555,
-				'z': 0.48130023867833155
+				'x': - 0.40697036505526873,
+				'y': - 0.586206003021934,
+				'z': 0.7005266904178811
 			},
 			'minZoom': 0.5
 		},
@@ -21575,27 +21579,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9144282414273899,
-				'y': 0.23296993906142666,
-				'z': - 0.33097733876162366
+				'x': 0.04337326556564319,
+				'y': 0.902605235879835,
+				'z': - 0.4282785868993216
 			},
 			'orthogVtr': {
-				'x': - 0.342139262104032,
-				'y': 0.8818128158277241,
-				'z': - 0.3245718459276608
+				'x': - 0.9753753345390956,
+				'y': 0.13104435442479656,
+				'z': 0.1773987991676833
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9280200506954763,
-				'y': 0.19564354265661044,
-				'z': - 0.3170211187349145
+				'x': 0.9753753345390954,
+				'y': - 0.1310443544247969,
+				'z': - 0.17739879916768314
 			},
 			'orthogVtr': {
-				'x': - 0.3033431537059075,
-				'y': 0.8908380542394199,
-				'z': - 0.33821663504132815
+				'x': 0.043373265565643554,
+				'y': 0.902605235879835,
+				'z': - 0.42827858689932163
 			},
 			'minZoom': 0.5
 		}
@@ -21613,27 +21617,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05189532255302433,
+				'x': 0.05189532255302435,
 				'y': 0.9986525299107382,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6570590952767542,
-				'y': 0.034144302111599606,
-				'z': 0.7530654101387243
+				'x': - 0.6570590952767543,
+				'y': 0.03414430211159962,
+				'z': 0.7530654101387242
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.05189532255302433,
+				'x': 0.05189532255302435,
 				'y': 0.9986525299107382,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6570590952767542,
-				'y': 0.034144302111599606,
-				'z': 0.7530654101387243
+				'x': - 0.6570590952767543,
+				'y': 0.03414430211159962,
+				'z': 0.7530654101387242
 			},
 			'minZoom': 0.5
 		}
@@ -21651,26 +21655,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2121743627784799,
+				'x': - 0.21217436277847995,
 				'y': - 0.9772318249932029,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.6746768555112073,
-				'y': - 0.14648431235901943,
+				'y': - 0.14648431235901946,
 				'z': 0.7234317430623395
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2121743627784799,
+				'x': - 0.21217436277847995,
 				'y': - 0.9772318249932029,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.6746768555112073,
-				'y': - 0.14648431235901943,
+				'y': - 0.14648431235901946,
 				'z': 0.7234317430623395
 			},
 			'minZoom': 0.5
@@ -21689,26 +21693,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.010788305408129752,
-				'y': - 0.9995356231664426,
-				'z': - 0.028498254116562854
+				'x': 0.08884834327885334,
+				'y': - 0.38152820192181586,
+				'z': 0.9200772810122577
 			},
 			'orthogVtr': {
-				'x': - 0.09096961777079526,
-				'y': 0.027400662346457594,
-				'z': - 0.9954766357607852
+				'x': - 0.022312121986640072,
+				'y': - 0.9242610504690001,
+				'z': - 0.38110848822663856
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.01338707613555152,
+				'x': - 0.013387076135551524,
 				'y': 0.9999103890812122,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.09062364527806535,
-				'y': 0.0012132943634413427,
+				'x': 0.09062364527806537,
+				'y': 0.0012132943634413434,
 				'z': 0.9958844726339009
 			},
 			'minZoom': 0.5
@@ -21728,11 +21732,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.8187864394946806,
-				'y': 0.5740982202547084,
+				'y': 0.5740982202547085,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05517853105692329,
+				'x': - 0.0551785310569233,
 				'y': - 0.07869634739609584,
 				'z': 0.9953703906671694
 			},
@@ -21741,11 +21745,11 @@ let allStars =
 		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.8187864394946806,
-				'y': 0.5740982202547084,
+				'y': 0.5740982202547085,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.05517853105692329,
+				'x': - 0.0551785310569233,
 				'y': - 0.07869634739609584,
 				'z': 0.9953703906671694
 			},
@@ -21765,27 +21769,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.025994802941869944,
-				'y': 0.9996620780143725,
+				'x': - 0.02599480294186994,
+				'y': 0.9996620780143726,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5705697644224154,
-				'y': - 0.014836862292716281,
-				'z': 0.8211151024334267
+				'x': - 0.5705697644224152,
+				'y': - 0.014836862292716272,
+				'z': 0.8211151024334266
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.025994802941869944,
-				'y': 0.9996620780143725,
+				'x': - 0.02599480294186994,
+				'y': 0.9996620780143726,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5705697644224154,
-				'y': - 0.014836862292716281,
-				'z': 0.8211151024334267
+				'x': - 0.5705697644224152,
+				'y': - 0.014836862292716272,
+				'z': 0.8211151024334266
 			},
 			'minZoom': 0.5
 		}
@@ -21802,14 +21806,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.021635813584550967,
-				'y': - 0.4481029201699719,
-				'z': - 0.8937201264969243
+				'x': 0.04765072048523236,
+				'y': - 0.4710357759516309,
+				'z': - 0.8808261500494199
 			},
 			'orthogVtr': {
-				'x': - 0.7036401596687608,
-				'y': 0.6282164123959872,
-				'z': - 0.3320160612043276
+				'x': - 0.702358164731772,
+				'y': 0.611209772207698,
+				'z': - 0.36485013744334926
 			},
 			'minZoom': 1.8
 		}
@@ -21827,14 +21831,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4121581775546234,
-				'y': 0.9111123073885303,
+				'x': - 0.4121581775546235,
+				'y': 0.9111123073885302,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7136435133220728,
-				'y': 0.3228295869666867,
-				'z': 0.6216864110403633
+				'x': 0.7136435133220727,
+				'y': 0.32282958696668673,
+				'z': 0.6216864110403632
 			},
 			'minZoom': 0.5
 		}
@@ -21852,14 +21856,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6694501466293371,
-				'y': - 0.684774144985378,
-				'z': 0.2879598436197369
+				'x': 0.21326256107350852,
+				'y': - 0.9769949232439072,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.56544218285727,
-				'y': 0.7211273925185643,
-				'z': 0.40031290461960145
+				'x': 0.8499455517977629,
+				'y': 0.1855296899062548,
+				'z': 0.4931240139584419
 			},
 			'minZoom': 0.5
 		}
@@ -21876,14 +21880,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4358853163300215,
-				'y': - 0.8091781044195779,
-				'z': 0.3939984598140144
+				'x': 0.11536911779843341,
+				'y': - 0.9933226900954247,
+				'z': 7.338957780249538e-17
 			},
 			'orthogVtr': {
-				'x': 0.6750242847322944,
-				'y': - 0.5834816310713474,
-				'z': - 0.4515433547556363
+				'x': 0.7952004531115909,
+				'y': 0.09235827960356514,
+				'z': - 0.5992713805612528
 			},
 			'minZoom': 1.8
 		}
@@ -21901,16 +21905,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7052389105986836,
-				'y': - 0.5311145741186144,
-				'z': 0.4696332485422905
+				'x': 0.7330154528544104,
+				'y': - 0.5631978889483038,
+				'z': 0.3814400133190247
 			},
 			'orthogVtr': {
-				'x': 0.3186982681414749,
-				'y': - 0.3542240332790092,
-				'z': - 0.8791795880997102
+				'x': 0.24823145049617926,
+				'y': - 0.3006085402609512,
+				'z': - 0.9208776533865631
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -21926,14 +21930,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9409726947297912,
-				'y': 0.3344937169452545,
-				'z': 0.05181062726027857
+				'x': 0.23441136475738863,
+				'y': - 0.5813258438419878,
+				'z': 0.7791736490372216
 			},
 			'orthogVtr': {
-				'x': 0.17222318268409814,
-				'y': - 0.6049065556673063,
-				'z': 0.777449184356686
+				'x': - 0.9274382723143699,
+				'y': - 0.37397627069980893,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -21951,14 +21955,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6211027275035814,
-				'y': - 0.5825896473734316,
-				'z': 0.524233444813389
+				'x': 0.8804066946847391,
+				'y': - 0.26289661565170114,
+				'z': 0.3946763502329146
 			},
 			'orthogVtr': {
-				'x': - 0.7526239519606199,
-				'y': - 0.6299516241186641,
-				'z': 0.1916197750897232
+				'x': - 0.42082711786611615,
+				'y': - 0.816783395665781,
+				'z': 0.39467635023291464
 			},
 			'minZoom': 0.5
 		}
@@ -21976,14 +21980,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12216282343728711,
+				'x': 0.12216282343728713,
 				'y': - 0.992510072780035,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.6460635597425899,
 				'y': - 0.07952055172299591,
-				'z': 0.7591300011370933
+				'z': 0.7591300011370934
 			},
 			'minZoom': 0.5
 		}
@@ -22001,14 +22005,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9244026201213398,
-				'y': - 0.07395810896434835,
-				'z': - 0.3741790935250387
+				'x': 0.6587506466174085,
+				'y': - 0.5995933064641124,
+				'z': - 0.4544617172266323
 			},
 			'orthogVtr': {
-				'x': - 0.18034363072502535,
-				'y': - 0.9491842373657265,
-				'z': - 0.25792529614863263
+				'x': - 0.6731208025395061,
+				'y': - 0.7395325450502984,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -22025,14 +22029,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6167568491758362,
-				'y': 0.7863218727067447,
-				'z': - 0.03617874372684936
+				'x': 0.12838786844727296,
+				'y': 0.9903818913028806,
+				'z': - 0.051577753100488906
 			},
 			'orthogVtr': {
-				'x': 0.7871257978908023,
-				'y': 0.6156960412228797,
-				'z': - 0.03676089113775606
+				'x': 0.9917018644462171,
+				'y': - 0.12855898278182293,
+				'z': - 1.0408340855860843e-17
 			},
 			'minZoom': 0.5
 		}
@@ -22050,16 +22054,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7854838190560124,
-				'y': - 0.2942451606132478,
-				'z': - 0.544458405626055
+				'x': - 0.6432502595252534,
+				'y': - 0.5174495753755519,
+				'z': - 0.5643359288263998
 			},
 			'orthogVtr': {
-				'x': - 0.4355008439930912,
-				'y': 0.8878619992846952,
-				'z': 0.1484590351157165
+				'x': - 0.6267973506151787,
+				'y': 0.7791823158040695,
+				'z': - 8.326672684688674e-17
 			},
-			'minZoom': 1.7
+			'minZoom': 2
 		}
 	},
 	{
@@ -22075,16 +22079,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6835752682484597,
-				'y': - 0.7243529138870566,
-				'z': 0.08965326978073247
+				'x': 0.06160558144947463,
+				'y': - 0.05904197279192839,
+				'z': 0.9963527476667636
 			},
 			'orthogVtr': {
-				'x': 0.12361613472416254,
-				'y': 0.00616135010571172,
-				'z': 0.9923109840169726
+				'x': 0.6919254645258897,
+				'y': 0.7219689408420782,
+				'z': 6.938893903907228e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -22100,16 +22104,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.49005442032990765,
-				'y': 0.17429822179567567,
-				'z': 0.8540882829040471
+				'x': - 0.8193441629965232,
+				'y': 0.42905489956484705,
+				'z': 0.3802460199961675
 			},
 			'orthogVtr': {
-				'x': 0.712992589061076,
-				'y': - 0.4835352379309027,
-				'z': 0.5077747941982637
+				'x': 0.27782532192805043,
+				'y': - 0.2830160589108474,
+				'z': 0.9179950985131384
 			},
-			'minZoom': 0.5
+			'minZoom': 0.8
 		}
 	},
 	{
@@ -22125,14 +22129,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3949094481831448,
-				'y': 0.004037363128104154,
-				'z': 0.9187111773754885
+				'x': - 0.780595958072954,
+				'y': - 0.6250359591576851,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6921379912378995,
-				'y': 0.6562807506874726,
-				'z': - 0.3004006946767149
+				'x': 0.16024487954164984,
+				'y': - 0.20012689420408566,
+				'z': 0.966576848883165
 			},
 			'minZoom': 0.5
 		}
@@ -22150,14 +22154,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8658282998165635,
-				'y': - 0.24347003228135064,
-				'z': 0.4371083373920898
+				'x': 0.7624894755206492,
+				'y': - 0.0792634684206206,
+				'z': 0.6421270141445371
 			},
 			'orthogVtr': {
-				'x': - 0.2463695983771792,
-				'y': 0.552911851043896,
-				'z': 0.7959839860014021
+				'x': - 0.4785043609916411,
+				'y': 0.5989210918124378,
+				'z': 0.6421270141445371
 			},
 			'minZoom': 0.5
 		}
@@ -22175,14 +22179,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.934724172350117,
-				'y': 0.06643505263252245,
-				'z': 0.3491090165064529
+				'x': 0.16183188192260092,
+				'y': 0.9868183429554751,
+				'z': 4.379541989586213e-17
 			},
 			'orthogVtr': {
-				'x': - 0.04183733698383217,
-				'y': 0.9961109416938211,
-				'z': - 0.07754114438122703
+				'x': - 0.9215585077112031,
+				'y': 0.1511296873120819,
+				'z': - 0.35761674244650954
 			},
 			'minZoom': 0.5
 		}
@@ -22200,14 +22204,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.28397367824359804,
-				'y': - 0.22502639830494844,
-				'z': 0.9320526112461165
+				'x': - 0.4123558100440529,
+				'y': - 0.19587079861626988,
+				'z': 0.8897175485356787
 			},
 			'orthogVtr': {
-				'x': 0.9502604622060855,
-				'y': - 0.19573752922563545,
-				'z': 0.24226405763241207
+				'x': 0.9019970520407672,
+				'y': - 0.22491040556381203,
+				'z': 0.36853307528482054
 			},
 			'minZoom': 0.5
 		}
@@ -22225,14 +22229,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7517414359191327,
-				'y': 0.568790112667928,
-				'z': - 0.33371038529456354
+				'x': 0.83275714079766,
+				'y': 0.5536384600535862,
+				'z': 1.2068800459438706e-16
 			},
 			'orthogVtr': {
-				'x': - 0.37040302324677843,
-				'y': - 0.05448907670651856,
-				'z': - 0.9272715572524145
+				'x': - 0.09396345331361186,
+				'y': 0.14133544247150803,
+				'z': - 0.9854923450452389
 			},
 			'minZoom': 0.5
 		}
@@ -22250,14 +22254,14 @@ let allStars =
 		'serialNo': 481,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7212455162396023,
-				'y': 0.012316396406303998,
-				'z': 0.6925700048975789
+				'x': - 0.33506975308163733,
+				'y': - 0.41934429754628966,
+				'z': 0.8437289971816895
 			},
 			'orthogVtr': {
-				'x': - 0.4498982597662229,
-				'y': 0.751908336739218,
-				'z': - 0.4818977163272174
+				'x': - 0.7812373515175889,
+				'y': 0.6242340911819726,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -22275,14 +22279,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.507677983354804,
-				'y': - 0.8583633789772086,
-				'z': 0.0739957758769264
+				'x': - 0.759931362502705,
+				'y': - 0.05158239525209146,
+				'z': 0.6479533785580868
 			},
 			'orthogVtr': {
-				'x': 0.5888896797492101,
-				'y': - 0.40842008867776297,
-				'z': - 0.6974252477859696
+				'x': - 0.16441506616825025,
+				'y': - 0.9491753872202859,
+				'z': - 0.26839107718422767
 			},
 			'minZoom': 0.5
 		}
@@ -22299,14 +22303,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.691546550551577,
-				'y': 0.4118276817223095,
-				'z': - 0.5934318233693264
+				'x': 0.7509375954834014,
+				'y': 0.3299665385020881,
+				'z': - 0.5720269321968657
 			},
 			'orthogVtr': {
-				'x': - 0.6110734302022582,
-				'y': 0.771618166422762,
-				'z': - 0.17662012384555884
+				'x': - 0.5364141090319554,
+				'y': 0.8100115540258346,
+				'z': - 0.23694131335861704
 			},
 			'minZoom': 0.5
 		}
@@ -22325,12 +22329,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.3651925870154684,
-				'y': 0.9309319923544089,
+				'y': 0.9309319923544092,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.8283519842774082,
-				'y': - 0.3249517758355193,
+				'y': - 0.32495177583551926,
 				'z': 0.4563324813390156
 			},
 			'minZoom': 0.5
@@ -22349,14 +22353,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3050622234720881,
-				'y': - 0.9123599197258847,
-				'z': 0.2730135833398096
+				'x': - 0.9189301848576099,
+				'y': - 0.2988480643407747,
+				'z': 0.25740464214409803
 			},
 			'orthogVtr': {
-				'x': 0.9398708429468737,
-				'y': 0.2422084137095865,
-				'z': - 0.24078596908171201
+				'x': 0.363300807828664,
+				'y': - 0.8954079367716756,
+				'z': 0.25740464214409803
 			},
 			'minZoom': 0.5
 		}
@@ -22373,14 +22377,14 @@ let allStars =
 		'serialNo': 486,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5878859459430467,
-				'y': - 0.2823594561122305,
-				'z': - 0.7580654669002241
+				'x': 0.654059919209917,
+				'y': - 0.2904487472848313,
+				'z': - 0.6984591235597035
 			},
 			'orthogVtr': {
-				'x': 0.7670240477897318,
-				'y': - 0.10318462894894895,
-				'z': 0.6332669598683663
+				'x': 0.7114361513222477,
+				'y': - 0.07754647192489891,
+				'z': 0.6984591235597031
 			},
 			'minZoom': 0.5
 		}
@@ -22398,16 +22402,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7928128924971884,
-				'y': - 0.5477833653817659,
-				'z': - 0.26717242017331844
+				'x': - 0.230658527160232,
+				'y': - 0.5498031020346887,
+				'z': - 0.8028157901046206
 			},
 			'orthogVtr': {
-				'x': 0.5243926928580747,
-				'y': 0.38971811984692095,
-				'z': 0.7570548796091587
+				'x': 0.9221369869390198,
+				'y': - 0.38686351251963,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -22422,16 +22426,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8729017799046072,
-				'y': - 0.4236669077759748,
-				'z': 0.24196866304319772
+				'x': 0.9322249066071691,
+				'y': - 0.3618794322716544,
+				'z': 1.1640743258872022e-16
 			},
 			'orthogVtr': {
-				'x': 0.346005683704533,
-				'y': 0.18789584486463165,
-				'z': - 0.919225335990455
+				'x': 0.11240184170078049,
+				'y': 0.28955444006368686,
+				'z': - 0.9505388220486723
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4
 		}
 	},
 	{
@@ -22447,14 +22451,14 @@ let allStars =
 		'serialNo': 489,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12356302960329105,
-				'y': 0.6359681968099319,
-				'z': - 0.7617589056660776
+				'x': - 0.4521680687226827,
+				'y': 0.6713998753905623,
+				'z': - 0.587167986996172
 			},
 			'orthogVtr': {
-				'x': 0.9183930986615947,
-				'y': - 0.2174816240192744,
-				'z': - 0.33053874136732264
+				'x': 0.8088620052775308,
+				'y': 0.031241182200337725,
+				'z': - 0.5871679869961721
 			},
 			'minZoom': 0.5
 		}
@@ -22471,14 +22475,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6189948466212261,
-				'y': - 0.11655168164178487,
-				'z': - 0.7766988382654098
+				'x': 0.6010593736114778,
+				'y': - 0.13901464733056548,
+				'z': - 0.787021319419834
 			},
 			'orthogVtr': {
-				'x': 0.5778524718658528,
-				'y': 0.7373414210648939,
-				'z': 0.34987733499117485
+				'x': 0.5964861513722585,
+				'y': 0.733438200218044,
+				'z': 0.3259949043804631
 			},
 			'minZoom': 1.8
 		}
@@ -22497,13 +22501,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.9999988879589149,
-				'y': - 0.0014913352854216697,
+				'y': - 0.0014913352854216695,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.0010939708804082009,
-				'y': - 0.733550446074452,
-				'z': 0.6796341267856444
+				'y': - 0.7335504460744521,
+				'z': 0.6796341267856443
 			},
 			'minZoom': 0.5
 		}
@@ -22521,14 +22525,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.04617882592390243,
-				'y': 0.680148810000607,
-				'z': 0.731618146502018
+				'x': - 0.9553624008465148,
+				'y': - 0.07720872998902825,
+				'z': 0.2851692393338812
 			},
 			'orthogVtr': {
-				'x': 0.9656733141273603,
-				'y': 0.2178124421727311,
-				'z': - 0.14153724038934587
+				'x': 0.14812196538735353,
+				'y': 0.7099883630905314,
+				'z': 0.688459445171475
 			},
 			'minZoom': 0.5
 		}
@@ -22545,14 +22549,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12632929325170356,
-				'y': 0.6613698423770599,
-				'z': 0.7393448730198028
+				'x': 0.2666087454063055,
+				'y': 0.8863731349943635,
+				'z': 0.37850025420485467
 			},
 			'orthogVtr': {
-				'x': 0.35045347747393557,
-				'y': 0.6674998528233957,
-				'z': - 0.6569827293066167
+				'x': 0.2601855243473874,
+				'y': 0.31194356458400535,
+				'z': - 0.9137804470630239
 			},
 			'minZoom': 0.5
 		}
@@ -22570,14 +22574,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.960925066376583,
-				'y': 0.16628502766362907,
-				'z': - 0.22129687386871444
+				'x': 0.9207967023764222,
+				'y': 0.39004286032781943,
+				'z': 8.651925912438461e-17
 			},
 			'orthogVtr': {
-				'x': - 0.02627486955413591,
-				'y': - 0.7410554587890077,
-				'z': - 0.6709295329831045
+				'x': 0.27604489644554947,
+				'y': - 0.6516751265265338,
+				'z': - 0.7064833647107289
 			},
 			'minZoom': 0.5
 		}
@@ -22594,14 +22598,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9399202122006891,
-				'y': - 0.25444089730234465,
-				'z': - 0.2276177156475066
+				'x': - 0.33071682664010044,
+				'y': - 0.8236216692518085,
+				'z': 0.460731729443465
 			},
 			'orthogVtr': {
-				'x': 0.06580809097194865,
-				'y': - 0.7892602020926206,
-				'z': 0.610522422647476
+				'x': 0.8822738184474603,
+				'y': - 0.09653591438511963,
+				'z': 0.4607317294434651
 			},
 			'minZoom': 0.5
 		}
@@ -22619,14 +22623,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.28769982170405195,
-				'y': - 0.657595574015511,
-				'z': - 0.6962735623493596
+				'x': - 0.43918487958643676,
+				'y': - 0.5525796662018247,
+				'z': - 0.708358916117336
 			},
 			'orthogVtr': {
-				'x': - 0.8502782834748763,
-				'y': 0.5099523117260658,
-				'z': - 0.13028998586330323
+				'x': - 0.7828543851190797,
+				'y': 0.6222049595590091,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 0.5
 		}
@@ -22644,14 +22648,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.31959557032075664,
-				'y': - 0.813445990192158,
-				'z': 0.48596737799120837
+				'x': - 0.41898648919435216,
+				'y': - 0.4608486181213303,
+				'z': 0.7823483067331657
 			},
 			'orthogVtr': {
-				'x': 0.7879596425277664,
-				'y': - 0.0567011566981957,
-				'z': - 0.6131105777725594
+				'x': 0.7399135413639395,
+				'y': - 0.6727019780751905,
+				'z': 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		}
@@ -22674,7 +22678,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.039366434729638196,
+				'x': - 0.0393664347296382,
 				'y': 0.25044189358869445,
 				'z': 0.9673309370388121
 			},
@@ -22694,14 +22698,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.47398680816516936,
-				'y': 0.6859112181489491,
-				'z': 0.5521433749514885
+				'x': 0.6426615211885502,
+				'y': 0.35409565153531286,
+				'z': - 0.6794133048059929
 			},
 			'orthogVtr': {
-				'x': 0.569488970715567,
-				'y': 0.23945718039211433,
-				'z': - 0.7863476146030982
+				'x': - 0.3687375099781681,
+				'y': - 0.6343738724030956,
+				'z': - 0.6794133048059934
 			},
 			'minZoom': 0.5
 		}
@@ -22719,14 +22723,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6324424869542254,
-				'y': 0.5905815449320325,
-				'z': 0.5012284304395036
+				'x': 0.9992365793616446,
+				'y': - 0.0390673580581037,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7742138875132185,
-				'y': 0.5025672635452302,
-				'z': 0.38473237710690417
+				'x': 0.030280379601579463,
+				'y': 0.7744896107347128,
+				'z': 0.63186148915342
 			},
 			'minZoom': 0.5
 		}
@@ -22744,16 +22748,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7872182683962111,
-				'y': - 0.5974547044486113,
-				'z': 0.15275887547207728
+				'x': 0.7408177595622778,
+				'y': - 0.552182826449869,
+				'z': 0.38246983317767824
 			},
 			'orthogVtr': {
-				'x': 0.10117726262942454,
-				'y': - 0.1192243564393001,
-				'z': - 0.9876986961409089
+				'x': 0.2848481835768658,
+				'y': - 0.2574115327835496,
+				'z': - 0.9233638584561257
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -22769,14 +22773,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6167754602235913,
-				'y': 0.3509796437707957,
-				'z': - 0.7045575358510493
+				'x': - 0.991274550913794,
+				'y': 0.13181337075826635,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7774250344770053,
-				'y': - 0.13143347882674333,
-				'z': 0.6150898766943961
+				'x': - 0.04665208758728477,
+				'y': - 0.35083714881311884,
+				'z': 0.9352736913526595
 			},
 			'minZoom': 0.5
 		}
@@ -22794,14 +22798,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.11518881425946179,
-				'y': - 0.7294336136004174,
-				'z': 0.6742834273651818
+				'x': 0.4186932183885674,
+				'y': - 0.9081277381929391,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4787655181211097,
-				'y': 0.5539883562416702,
-				'z': 0.6810877181442034
+				'x': - 0.2591927335935536,
+				'y': - 0.1195010737444946,
+				'z': 0.9584042050336664
 			},
 			'minZoom': 0.5
 		}
@@ -22819,14 +22823,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1722386285694456,
-				'y': 0.8031524614581104,
-				'z': 0.5703332170602509
+				'x': 0.6838009350814118,
+				'y': 0.3158757347647724,
+				'z': 0.6577528421592735
 			},
 			'orthogVtr': {
-				'x': - 0.8979443445677965,
-				'y': 0.11003657607918622,
-				'z': - 0.42613132480900767
+				'x': - 0.6069484922911992,
+				'y': 0.7465818405294005,
+				'z': 0.2724501479118208
 			},
 			'minZoom': 0.5
 		}
@@ -22844,14 +22848,14 @@ let allStars =
 		'serialNo': 505,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8250444412221581,
-				'y': - 0.4562217412034056,
-				'z': - 0.3334117467362982
+				'x': 0.2560710586001258,
+				'y': 0.32541736170167285,
+				'z': - 0.9102368667827807
 			},
 			'orthogVtr': {
-				'x': 0.04958134270187331,
-				'y': - 0.5293145847859241,
-				'z': 0.8469756553696123
+				'x': 0.7858652890178539,
+				'y': - 0.6183977259958879,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -22874,8 +22878,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4293152871018079,
-				'y': - 0.19062956380900187,
+				'x': 0.42931528710180783,
+				'y': - 0.19062956380900184,
 				'z': 0.8828073140061097
 			},
 			'minZoom': 0.5
@@ -22893,16 +22897,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5734263938594121,
-				'y': 0.16870801150080203,
-				'z': 0.8016980589229562
+				'x': 0.1152640432308921,
+				'y': - 0.17622802160045423,
+				'z': 0.9775775594503266
 			},
 			'orthogVtr': {
-				'x': - 0.6203608870844118,
-				'y': - 0.5497401774618811,
-				'z': 0.5594087119986793
+				'x': - 0.8368868858674001,
+				'y': - 0.5473758674468259,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6
 		}
 	},
 	{
@@ -22918,13 +22922,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8532101839025971,
+				'x': - 0.8532101839025972,
 				'y': - 0.5215672363990058,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.04965168392999577,
-				'y': 0.08122312795080712,
+				'x': - 0.04965168392999576,
+				'y': 0.08122312795080713,
 				'z': 0.9954584440190372
 			},
 			'minZoom': 0.5
@@ -22942,14 +22946,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.517076024142754,
-				'y': 0.036336935753897265,
-				'z': 0.8551678270121832
+				'x': - 0.7039887296202738,
+				'y': 0.10248372793648709,
+				'z': 0.7027780261760276
 			},
 			'orthogVtr': {
-				'x': 0.8185208108224251,
-				'y': - 0.27118588911592073,
-				'z': 0.5064404168261133
+				'x': 0.6646380978098618,
+				'y': - 0.25369123923347336,
+				'z': 0.7027780261760277
 			},
 			'minZoom': 1.8
 		}
@@ -22967,14 +22971,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7767361752520677,
-				'y': 0.6179934852737325,
-				'z': - 0.12151117732132265
+				'x': 0.8490402254659747,
+				'y': - 0.5283282081629628,
+				'z': 1.5781392676208442e-17
 			},
 			'orthogVtr': {
-				'x': - 0.6261354709134088,
-				'y': 0.778532715155862,
-				'z': - 0.042909014158859594
+				'x': 0.5239230949498737,
+				'y': 0.8419610684990412,
+				'z': - 0.12886485056096228
 			},
 			'minZoom': 0.5
 		}
@@ -22992,14 +22996,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9417227734795248,
-				'y': 0.2146073906874237,
-				'z': 0.25904031688593737
+				'x': - 0.7337766721094707,
+				'y': 0.022017587978060665,
+				'z': 0.6790338881731741
 			},
 			'orthogVtr': {
-				'x': 0.1776247199430171,
-				'y': - 0.33671546157308274,
-				'z': 0.9247011175524719
+				'x': 0.6164122960265753,
+				'y': - 0.39868390990817154,
+				'z': 0.6790338881731741
 			},
 			'minZoom': 0.5
 		}
@@ -23022,9 +23026,9 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.14776543282522034,
-				'y': 0.027530862135299688,
-				'z': 0.9886391801319946
+				'x': - 0.14776543282522037,
+				'y': 0.027530862135299698,
+				'z': 0.9886391801319947
 			},
 			'minZoom': 0.5
 		}
@@ -23042,14 +23046,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6505517412500635,
-				'y': 0.5342588100887852,
-				'z': 0.539768427938339
+				'x': - 0.31827759488509855,
+				'y': 0.9252130260131044,
+				'z': 0.20659193858868666
 			},
 			'orthogVtr': {
-				'x': 0.6299409033417593,
-				'y': - 0.7765858484988033,
-				'z': 0.009427523978342095
+				'x': 0.8477868142054807,
+				'y': 0.18027454823619785,
+				'z': 0.4987570600177569
 			},
 			'minZoom': 0.5
 		}
@@ -23066,14 +23070,14 @@ let allStars =
 		'serialNo': 514,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12208624566013282,
-				'y': - 0.8401425568029273,
-				'z': 0.528446244067695
+				'x': - 0.18917179016896618,
+				'y': - 0.7140023633771435,
+				'z': 0.6741028548345738
 			},
 			'orthogVtr': {
-				'x': - 0.8421452070389954,
-				'y': 0.19407986667888105,
-				'z': 0.5031147539191785
+				'x': - 0.8296551301127519,
+				'y': 0.48343265869540275,
+				'z': 0.2792225449069021
 			},
 			'minZoom': 0.5
 		}
@@ -23091,14 +23095,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09230377892536958,
-				'y': - 0.5803314226211014,
-				'z': - 0.8091325307480011
+				'x': 0.9443466868242785,
+				'y': - 0.3289518735073692,
+				'z': 9.962764349205318e-17
 			},
 			'orthogVtr': {
-				'x': - 0.959096042838383,
-				'y': 0.2702093443476735,
-				'z': - 0.08439011102584844
+				'x': - 0.19129699965278357,
+				'y': - 0.5491705698325638,
+				'z': - 0.8135214460317689
 			},
 			'minZoom': 0.5
 		}
@@ -23116,14 +23120,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.35481091842131185,
-				'y': - 0.8311422793993352,
-				'z': - 0.428149183771151
+				'x': - 0.18532033743053528,
+				'y': - 0.932526220082414,
+				'z': - 0.3099213148420708
 			},
 			'orthogVtr': {
-				'x': 0.8972989513946641,
-				'y': 0.4313512172268246,
-				'z': - 0.09375883543951019
+				'x': 0.9469385241606614,
+				'y': - 0.08518339079298867,
+				'z': - 0.3099213148420709
 			},
 			'minZoom': 0.5
 		}
@@ -23141,14 +23145,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4738220768173007,
-				'y': - 0.30378419894311587,
-				'z': - 0.8265638511288945
+				'x': - 0.9978476109377341,
+				'y': - 0.06557549348542062,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8784149472726064,
-				'y': 0.09665285025179869,
-				'z': 0.4680228701102837
+				'x': - 0.020501839362661475,
+				'y': 0.3119719020095412,
+				'z': 0.9498701000343662
 			},
 			'minZoom': 0.5
 		}
@@ -23165,14 +23169,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7614309799642237,
-				'y': - 0.23407967880271568,
-				'z': 0.6045077060901205
+				'x': 0.7608400480033063,
+				'y': - 0.23230622643225435,
+				'z': 0.605934186620241
 			},
 			'orthogVtr': {
-				'x': 0.2504134009908031,
-				'y': - 0.7539298497183231,
-				'z': - 0.6073573168308143
+				'x': 0.2522031522391927,
+				'y': - 0.7544781848970069,
+				'z': - 0.6059341866202407
 			},
 			'minZoom': 1.8
 		}
@@ -23190,14 +23194,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6137050704485093,
-				'y': 0.7493424380456633,
-				'z': - 0.24870061730838522
+				'x': - 0.19464241301478927,
+				'y': 0.9731895690717569,
+				'z': - 0.12254139588607817
 			},
 			'orthogVtr': {
-				'x': - 0.7238718294076942,
-				'y': - 0.6597902860330712,
-				'z': - 0.2017085844637166
+				'x': - 0.9288372677493254,
+				'y': - 0.22302325809150209,
+				'z': - 0.29584109990030066
 			},
 			'minZoom': 0.5
 		}
@@ -23215,27 +23219,27 @@ let allStars =
 		'serialNo': 520,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9408779316626276,
-				'y': - 0.11292142730520166,
-				'z': - 0.31937042594080584
+				'x': - 0.7697844454610113,
+				'y': 0.10409586088393474,
+				'z': - 0.6297586516064039
 			},
 			'orthogVtr': {
-				'x': 0.2210107253839787,
-				'y': 0.5098625399895812,
-				'z': - 0.8313810495678982
+				'x': 0.5844047660233276,
+				'y': 0.5117373449105546,
+				'z': - 0.629758651606404
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8849571972938338,
-				'y': - 0.39656262135673515,
-				'z': 0.2441082675791972
+				'x': 0.1310832284245746,
+				'y': - 0.43545983589713405,
+				'z': 0.8906132261235694
 			},
 			'orthogVtr': {
-				'x': - 0.388519989167017,
-				'y': 0.33977808312477426,
-				'z': - 0.856506317691653
+				'x': - 0.9575563744502398,
+				'y': - 0.2882460576481706,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -23253,14 +23257,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24115410161707285,
-				'y': - 0.8194166065336448,
-				'z': 0.5200010809701732
+				'x': - 0.7430774243822373,
+				'y': - 0.45062886660616125,
+				'z': 0.494741918534004
 			},
 			'orthogVtr': {
-				'x': 0.9265120106282139,
-				'y': - 0.35385199478260687,
-				'z': - 0.1279228671897039
+				'x': 0.6036685745825547,
+				'y': - 0.7704469052802996,
+				'z': 0.20492881253126943
 			},
 			'minZoom': 0.5
 		}
@@ -23278,14 +23282,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7266181841955468,
-				'y': 0.6305299895560941,
-				'z': 0.2728698346588683
+				'x': - 0.156354014906649,
+				'y': 0.43415819915103027,
+				'z': 0.8871640660737481
 			},
 			'orthogVtr': {
-				'x': - 0.3873735601562213,
-				'y': - 0.047973226703222516,
-				'z': - 0.9206738262878854
+				'x': - 0.8084464625034304,
+				'y': 0.45975662727127853,
+				'z': - 0.367475388217807
 			},
 			'minZoom': 0.5
 		}
@@ -23302,14 +23306,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6016171879293488,
-				'y': - 0.794133836812437,
-				'z': 0.08607094990494915
+				'x': 0.022589159495549793,
+				'y': - 0.9937213170262733,
+				'z': - 0.10957953258183548
 			},
 			'orthogVtr': {
-				'x': - 0.7523122326093113,
-				'y': 0.5995339744372566,
-				'z': 0.27310312733811803
+				'x': - 0.9630195564052211,
+				'y': - 0.051063503234153096,
+				'z': 0.26454839371757116
 			},
 			'minZoom': 0.5
 		}
@@ -23327,14 +23331,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6125295294276876,
+				'x': - 0.6125295294276877,
 				'y': 0.7904477057839407,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5129947536666066,
-				'y': - 0.39752716436900953,
-				'z': 0.7607946742053814
+				'x': - 0.5129947536666065,
+				'y': - 0.3975271643690095,
+				'z': 0.7607946742053813
 			},
 			'minZoom': 0.5
 		}
@@ -23352,14 +23356,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4049186690589102,
-				'y': - 0.8921439116058592,
-				'z': - 0.20030005599639156
+				'x': 0.19172107027530114,
+				'y': - 0.3329440028637429,
+				'z': 0.9232504114104478
 			},
 			'orthogVtr': {
-				'x': - 0.1170181617336116,
-				'y': 0.1666982606419599,
-				'z': - 0.9790395496216848
+				'x': 0.37536037342858386,
+				'y': - 0.84430880610919,
+				'z': - 0.38242284187274705
 			},
 			'minZoom': 0.5
 		}
@@ -23377,14 +23381,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7791364299375247,
-				'y': 0.6258505004810966,
-				'z': 0.03546229817382542
+				'x': - 0.6477022812217026,
+				'y': - 0.6703615464790478,
+				'z': 0.3620734067871071
 			},
 			'orthogVtr': {
-				'x': 0.5741523453091184,
-				'y': 0.7351935167460238,
-				'z': - 0.36033259262888306
+				'x': - 0.719156622009389,
+				'y': 0.6948480071354057,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -23402,27 +23406,27 @@ let allStars =
 		'serialNo': 527,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.011202579794454381,
-				'y': - 0.65289603800905,
-				'z': - 0.757364684784044
+				'x': 0.6327337595379064,
+				'y': - 0.7743694141306376,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7302601450747245,
-				'y': - 0.512061690134232,
-				'z': 0.4522310759029244
+				'x': 0.36476481028141317,
+				'y': 0.29804768311465557,
+				'z': 0.882107823211171
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.18854322543037494,
-				'y': - 0.48834105752757373,
-				'z': - 0.8520413509197556
+				'x': 0.6327337595379064,
+				'y': - 0.7743694141306376,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7055897033141283,
-				'y': - 0.6708229442139648,
-				'z': 0.22834129738877454
+				'x': 0.36476481028141317,
+				'y': 0.29804768311465557,
+				'z': 0.882107823211171
 			},
 			'minZoom': 0.5
 		}
@@ -23440,14 +23444,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6678271773956815,
-				'y': 0.2877919608695156,
-				'z': 0.6864274531154739
+				'x': 0.7459771961967749,
+				'y': 0.24113848322314163,
+				'z': 0.6207819703110271
 			},
 			'orthogVtr': {
-				'x': - 0.7350305441741343,
-				'y': 0.40021523983375534,
-				'z': 0.5473187927852339
+				'x': - 0.6555768928902279,
+				'y': 0.42994032474885835,
+				'z': 0.6207819703110271
 			},
 			'minZoom': 0.5
 		}
@@ -23464,14 +23468,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9840913326116483,
-				'y': 0.17421782786446122,
-				'z': - 0.03481949931890958
+				'x': 0.8446877243184358,
+				'y': - 0.5352594215758768,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.17550336955377457,
-				'y': - 0.9837420668821063,
-				'z': 0.038080350862265744
+				'x': - 0.5345463796826618,
+				'y': - 0.8435624797924258,
+				'z': 0.05159952184480791
 			},
 			'minZoom': 0.5
 		}
@@ -23489,14 +23493,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.445022802217309,
-				'y': 0.4012870961110483,
-				'z': 0.8005768994927448
+				'x': - 0.7575402174720024,
+				'y': 0.5311867978859104,
+				'z': 0.37943827517026346
 			},
 			'orthogVtr': {
-				'x': 0.7256353782386897,
-				'y': - 0.3623048001321989,
-				'z': 0.5849688279297978
+				'x': 0.3882329398150338,
+				'y': - 0.10068111767249802,
+				'z': 0.9160450299995047
 			},
 			'minZoom': 0.5
 		}
@@ -23514,14 +23518,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7755758770291177,
-				'y': 0.34515195755098627,
-				'z': 0.5285377802666875
+				'x': - 0.5569384733601782,
+				'y': - 0.5818783126873366,
+				'z': 0.5926526521626073
 			},
 			'orthogVtr': {
-				'x': 0.16063874077873633,
-				'y': 0.9176314312012599,
-				'z': - 0.36352132184034214
+				'x': - 0.5631538714771454,
+				'y': 0.7890468595425043,
+				'z': 0.2454847663021364
 			},
 			'minZoom': 0.5
 		}
@@ -23539,14 +23543,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06675729710764637,
-				'y': - 0.5531105686028526,
-				'z': - 0.8304289025453719
+				'x': 0.12118124916280523,
+				'y': - 0.9926303969007507,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.1011394410950759,
-				'y': - 0.8242474240743323,
-				'z': 0.5571238617774361
+				'x': 0.0009100074093125325,
+				'y': 0.00011109455740244368,
+				'z': 0.9999995797721687
 			},
 			'minZoom': 0.5
 		}
@@ -23564,14 +23568,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6336180599988065,
+				'x': 0.6336180599988066,
 				'y': 0.7736460133958869,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.504812423485965,
-				'y': 0.41344266356194165,
-				'z': 0.7577793749113482
+				'y': 0.41344266356194176,
+				'z': 0.7577793749113483
 			},
 			'minZoom': 0.5
 		}
@@ -23589,14 +23593,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.35732838586790083,
-				'y': 0.0034309984721984915,
-				'z': - 0.9339725118559563
+				'x': 0.25302572300264486,
+				'y': 0.7069794693656345,
+				'z': - 0.6604226021226672
 			},
 			'orthogVtr': {
-				'x': 0.0007867765002987546,
-				'y': - 0.9999940035301778,
-				'z': - 0.003372519299491903
+				'x': 0.2523136497758489,
+				'y': - 0.7072339137388106,
+				'z': - 0.6604226021226675
 			},
 			'minZoom': 0.5
 		}
@@ -23614,14 +23618,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7613858209626472,
-				'y': 0.19279063981472436,
-				'z': 0.6189696283638357
+				'x': 0.8446889146062828,
+				'y': 0.5352575431895007,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4153466195321326,
-				'y': - 0.5880178409072853,
-				'z': 0.6940621041506043
+				'x': 0.1967786072239424,
+				'y': - 0.3105359471690456,
+				'z': 0.9299707550535284
 			},
 			'minZoom': 0.5
 		}
@@ -23639,14 +23643,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7100571228836463,
-				'y': 0.649360303950221,
-				'z': 0.2723051191143397
+				'x': 0.693899563065206,
+				'y': - 0.5789974910217982,
+				'z': 0.42809496816521825
 			},
 			'orthogVtr': {
-				'x': - 0.5432322152414899,
-				'y': 0.7512257860940751,
-				'z': - 0.37491142771481684
+				'x': 0.5637248919569674,
+				'y': 0.8067037197320015,
+				'z': 0.1773227417977118
 			},
 			'minZoom': 0.5
 		}
@@ -23664,14 +23668,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05475645173635496,
-				'y': - 0.02638054792182938,
-				'z': - 0.998151189792703
+				'x': - 0.11219821099362907,
+				'y': - 0.9936858464574349,
+				'z': 1.2226289347553395e-16
 			},
 			'orthogVtr': {
-				'x': 0.11332002108765407,
-				'y': 0.9933564708550101,
-				'z': - 0.020037330939368738
+				'x': 0.05701980038452622,
+				'y': - 0.006438171195821544,
+				'z': - 0.9983522886815865
 			},
 			'minZoom': 0.5
 		}
@@ -23689,14 +23693,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.17450528777786006,
-				'y': - 0.953606829698755,
-				'z': 0.2453200336080518
+				'x': 0.2767127047755793,
+				'y': - 0.48931514426858336,
+				'z': 0.8270433897959638
 			},
 			'orthogVtr': {
-				'x': - 0.4914487593097368,
-				'y': - 0.13154196559185102,
-				'z': - 0.8609151109494784
+				'x': - 0.4420453115974612,
+				'y': - 0.8289993751199658,
+				'z': - 0.34257258872450636
 			},
 			'minZoom': 0.5
 		}
@@ -23714,14 +23718,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8393339090350252,
-				'y': - 0.15376524325934582,
-				'z': 0.5214161860830349
+				'x': 0.8678621608324826,
+				'y': - 0.49680506216742015,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3240847506643825,
-				'y': 0.6285392473073944,
-				'z': 0.7070413629916279
+				'x': 0.23733437649102856,
+				'y': 0.414596268248012,
+				'z': 0.878511427410274
 			},
 			'minZoom': 0.5
 		}
@@ -23739,14 +23743,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.36964304092131217,
-				'y': 0.22051242758362263,
-				'z': - 0.9026285457371837
+				'x': - 0.9915192468692118,
+				'y': 0.12995992877772314,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9203569898512471,
-				'y': 0.04661492224710545,
-				'z': 0.3882912054835241
+				'x': - 0.024136063422062034,
+				'y': - 0.1841442331625272,
+				'z': 0.982602845424066
 			},
 			'minZoom': 0.5
 		}
@@ -23764,14 +23768,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.02963603254124772,
-				'y': 0.9159978873180464,
-				'z': 0.40008696055243975
+				'x': 0.03439906219379119,
+				'y': 0.9253695970708028,
+				'z': 0.37750207063962904
 			},
 			'orthogVtr': {
-				'x': - 0.19158051930979264,
-				'y': - 0.38763676624518645,
-				'z': 0.9016843361598141
+				'x': - 0.1907828459898411,
+				'y': - 0.36469919239445786,
+				'z': 0.9113706187621184
 			},
 			'minZoom': 0.5
 		}
@@ -23789,14 +23793,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4877676449183037,
-				'y': 0.7881725704051574,
-				'z': 0.37532216005956665
+				'x': - 0.2556833758417353,
+				'y': 0.734131207949677,
+				'z': 0.6290289189159128
 			},
 			'orthogVtr': {
-				'x': 0.5909097948064062,
-				'y': - 0.01837325688565203,
-				'z': 0.8065283862538659
+				'x': 0.7223002646721592,
+				'y': - 0.2874107632327065,
+				'z': 0.6290289189159127
 			},
 			'minZoom': 0.5
 		}
@@ -23814,14 +23818,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05248532739539424,
-				'y': 0.8534563862014709,
-				'z': 0.5185146933888413
+				'x': - 0.3534605980178096,
+				'y': - 0.3056919557241038,
+				'z': 0.8840916433574435
 			},
 			'orthogVtr': {
-				'x': 0.36880827138353184,
-				'y': 0.4659564989847334,
-				'z': - 0.8042791803925932
+				'x': 0.11764291853572409,
+				'y': 0.923068627080217,
+				'z': 0.3662027490593706
 			},
 			'minZoom': 0.5
 		}
@@ -23838,14 +23842,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8420780956527123,
-				'y': 0.532700820950701,
-				'z': 0.08446488134337711
+				'x': - 0.34837724294748845,
+				'y': 0.7288262407876775,
+				'z': - 0.5894451690663086
 			},
 			'orthogVtr': {
-				'x': - 0.2369509850135697,
-				'y': - 0.5060606013218496,
-				'z': 0.8293110987385053
+				'x': - 0.8024179615844267,
+				'y': 0.09316548497745963,
+				'z': 0.5894451690663083
 			},
 			'minZoom': 1.8
 		}
@@ -23863,16 +23867,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5214325910223083,
-				'y': 0.11929756098520436,
-				'z': 0.8449119155052457
+				'x': 0.7523257386226863,
+				'y': - 0.14247160891313237,
+				'z': 0.6432012310774389
 			},
 			'orthogVtr': {
-				'x': 0.6920468134127804,
-				'y': - 0.6383821000693033,
-				'z': - 0.33695623210785447
+				'x': 0.42991478451066445,
+				'y': - 0.6336130162801392,
+				'z': - 0.6432012310774388
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -23888,16 +23892,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7643972209588187,
-				'y': - 0.3475456053006527,
-				'z': 0.5430551913264783
+				'x': 0.6478912956036085,
+				'y': - 0.28446206795031187,
+				'z': 0.7066245120136365
 			},
 			'orthogVtr': {
-				'x': 0.4756768800765798,
-				'y': - 0.2645827746287154,
-				'z': - 0.8388846530545075
+				'x': 0.625146762552628,
+				'y': - 0.3314714532074501,
+				'z': - 0.7066245120136363
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -23912,14 +23916,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7718548778318732,
-				'y': 0.5806240958165423,
-				'z': - 0.2590669931202487
+				'x': - 0.6845134996606619,
+				'y': 0.7290001843499859,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.16271696357307214,
-				'y': 0.5742918064660344,
-				'z': 0.8023167147651473
+				'x': 0.3920178968486127,
+				'y': 0.36809530129367984,
+				'z': 0.8431060536586759
 			},
 			'minZoom': 1.8
 		}
@@ -23937,14 +23941,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5980567862224239,
-				'y': - 0.7218552813134131,
-				'z': - 0.3482140624576195
+				'x': - 0.698521677471811,
+				'y': - 0.6231954803200126,
+				'z': - 0.35170279983343317
 			},
 			'orthogVtr': {
-				'x': 0.7572674293612321,
-				'y': - 0.6512328418555027,
-				'z': 0.04941483701720617
+				'x': 0.6657276809777629,
+				'y': - 0.7461947834044205,
+				'z': - 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -23962,14 +23966,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2117903570476129,
-				'y': - 0.8645836100370231,
-				'z': 0.4556753514477094
+				'x': - 0.242617185160118,
+				'y': 0.32362344025700585,
+				'z': 0.9145516772611602
 			},
 			'orthogVtr': {
-				'x': 0.2616964687296255,
-				'y': - 0.3990561896023304,
-				'z': - 0.8787884363113303
+				'x': 0.2334032959255122,
+				'y': - 0.8955548727581145,
+				'z': 0.3788197082126342
 			},
 			'minZoom': 0.5
 		}
@@ -23987,14 +23991,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.13033686322279578,
-				'y': - 0.08447817993898235,
-				'z': - 0.9878642311570144
+				'x': 0.6482327537769259,
+				'y': - 0.2832838916910301,
+				'z': - 0.7067846444562647
 			},
 			'orthogVtr': {
-				'x': - 0.9188559549262424,
-				'y': 0.3639923158772525,
-				'z': - 0.15235920739783917
+				'x': - 0.6641372303590262,
+				'y': 0.2436743843982652,
+				'z': - 0.706784644456265
 			},
 			'minZoom': 0.5
 		}
@@ -24012,14 +24016,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3248836097991578,
-				'y': - 0.7570936782208295,
-				'z': - 0.5667978497506179
+				'x': 0.17620973875245638,
+				'y': - 0.8247230776166248,
+				'z': - 0.5373843812536366
 			},
 			'orthogVtr': {
-				'x': 0.8718882765507413,
-				'y': 0.47195498621576326,
-				'z': - 0.13064962380143733
+				'x': 0.9136129676572812,
+				'y': 0.3402413729434277,
+				'z': - 0.22259189892273062
 			},
 			'minZoom': 0.5
 		}
@@ -24037,14 +24041,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4740190874819231,
-				'y': 0.5737831269062762,
-				'z': 0.667891329469444
+				'x': - 0.982312707682837,
+				'y': 0.18724781527380607,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.867189299377986,
-				'y': 0.17275433086008013,
-				'z': 0.467053166366961
+				'x': 0.10850401180458874,
+				'y': 0.5692182281238404,
+				'z': 0.8149953915169493
 			},
 			'minZoom': 0.5
 		}
@@ -24062,16 +24066,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15277026694519483,
-				'y': - 0.5132812372898954,
-				'z': - 0.844513834690497
+				'x': - 0.2876795887157957,
+				'y': - 0.43105712921674605,
+				'z': - 0.8552369295041744
 			},
 			'orthogVtr': {
-				'x': - 0.8667592926882376,
-				'y': 0.48010596740147504,
-				'z': - 0.13500588359060536
+				'x': - 0.831775739102933,
+				'y': 0.5551118084131966,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -24087,27 +24091,27 @@ let allStars =
 		'serialNo': 554,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2542325307654477,
-				'y': 0.08248816727483733,
-				'z': - 0.9636189716689031
+				'x': - 0.5456611027367256,
+				'y': 0.47150006915609455,
+				'z': - 0.6927782081921593
 			},
 			'orthogVtr': {
-				'x': 0.838185856602389,
-				'y': - 0.5158708179962073,
-				'z': 0.17697957207441645
+				'x': 0.6851595951804407,
+				'y': - 0.2249770730235321,
+				'z': - 0.6927782081921595
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.09732390115841913,
-				'y': 0.1750627387612091,
-				'z': - 0.979735217168767
+				'x': - 0.7663243501075259,
+				'y': 0.5217042619790686,
+				'z': - 0.3749288645398667
 			},
 			'orthogVtr': {
-				'x': 0.8704698548318551,
-				'y': - 0.4922194999163099,
-				'z': - 0.001481799968544903
+				'x': 0.42418946278751796,
+				'y': - 0.02741644822570702,
+				'z': - 0.9051583496972915
 			},
 			'minZoom': 0.5
 		}
@@ -24125,14 +24129,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9423610490084077,
-				'y': 0.2968304146585588,
-				'z': - 0.15442589888163785
+				'x': - 0.9314936783302109,
+				'y': 0.36375751157997194,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.015085645567327804,
-				'y': 0.42336617535237353,
-				'z': 0.9058330446971564
+				'x': 0.14349721468120108,
+				'y': 0.36746113572460304,
+				'z': 0.9189019877607851
 			},
 			'minZoom': 0.5
 		}
@@ -24150,14 +24154,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1278499258886184,
+				'x': - 0.12784992588861838,
 				'y': 0.9917935251100779,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5548058792603292,
-				'y': 0.07151880784675442,
-				'z': 0.8289001727966718
+				'x': 0.5548058792603291,
+				'y': 0.07151880784675439,
+				'z': 0.8289001727966717
 			},
 			'minZoom': 0.5
 		}
@@ -24176,11 +24180,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.9700963268636212,
-				'y': - 0.24272024350208146,
+				'y': - 0.24272024350208143,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1695219028935485,
+				'x': - 0.16952190289354843,
 				'y': - 0.677539594337761,
 				'z': 0.7156831858748481
 			},
@@ -24200,14 +24204,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8708414305807616,
-				'y': - 0.47964497168527853,
-				'z': - 0.10759137475225851
+				'x': 0.8879806443117859,
+				'y': - 0.4440523751997607,
+				'z': - 0.1196154814690659
 			},
 			'orthogVtr': {
-				'x': 0.43312941990618126,
-				'y': 0.8522174645868105,
-				'z': - 0.29346941691590867
+				'x': 0.39680759434748475,
+				'y': 0.8712929437848066,
+				'z': - 0.2887773176324066
 			},
 			'minZoom': 0.5
 		}
@@ -24225,14 +24229,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.057309894233996406,
-				'y': 0.31380368531277947,
-				'z': 0.9477567320293779
+				'x': 0.4543441353587392,
+				'y': - 0.8077354017406534,
+				'z': 0.3756792880103784
 			},
 			'orthogVtr': {
-				'x': - 0.45071661104023947,
-				'y': 0.8552004401654207,
-				'z': - 0.25590377815357035
+				'x': - 0.0011375894822097388,
+				'y': 0.4211936212122364,
+				'z': 0.9069700322173236
 			},
 			'minZoom': 0.5
 		}
@@ -24249,16 +24253,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5149568421046916,
-				'y': - 0.05389690581249834,
-				'z': 0.8555200607311336
+				'x': - 0.7299799779578806,
+				'y': 0.11270129133017956,
+				'z': 0.6741124911415916
 			},
 			'orthogVtr': {
-				'x': 0.7519559599026134,
-				'y': - 0.5075642887892107,
-				'z': 0.42064323019970534
+				'x': 0.545662484182401,
+				'y': - 0.49782005046278377,
+				'z': 0.6741124911415916
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -24274,14 +24278,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.39003755526921635,
-				'y': 0.9207987946113314,
-				'z': 0.000534155344364044
+				'x': - 0.15021806021458006,
+				'y': 0.8317904472882908,
+				'z': 0.5343773818055122
 			},
 			'orthogVtr': {
-				'x': 0.6031800456652634,
-				'y': - 0.25506027809628545,
-				'z': - 0.7557235520007937
+				'x': 0.7024172523468549,
+				'y': 0.47016041668794367,
+				'z': - 0.5343773818055121
 			},
 			'minZoom': 0.5
 		}
@@ -24298,14 +24302,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.48197924841827716,
-				'y': - 0.36371515030871365,
-				'z': 0.7971243902491395
+				'x': 0.18459301845121373,
+				'y': - 0.9334783735801482,
+				'z': 0.30747933848834647
 			},
 			'orthogVtr': {
-				'x': - 0.4875932709984818,
-				'y': 0.867223384162412,
-				'z': 0.10087816433150743
+				'x': - 0.6602852500002678,
+				'y': 0.11394399791282504,
+				'z': 0.7423207891280738
 			},
 			'minZoom': 0.5
 		}
@@ -24323,14 +24327,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2063769470820055,
-				'y': - 0.9498964727469227,
-				'z': 0.23474506762883326
+				'x': 0.009195704695322295,
+				'y': - 0.9999577186137203,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.61012616589563,
-				'y': 0.3124855286692232,
-				'z': 0.7280788803844086
+				'x': 0.6440192711499766,
+				'y': 0.005922461445471985,
+				'z': 0.7649863416021749
 			},
 			'minZoom': 0.5
 		}
@@ -24348,14 +24352,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05927493740375231,
-				'y': - 0.2397661620835937,
-				'z': 0.9690194370163506
+				'x': - 0.8554046126791356,
+				'y': - 0.35836860019808375,
+				'z': 0.37397178369406975
 			},
 			'orthogVtr': {
-				'x': 0.9529560306567906,
-				'y': 0.2754714402772529,
-				'z': 0.1264527153778431
+				'x': 0.4241717378334192,
+				'y': - 0.07031552659822898,
+				'z': 0.9028477521390806
 			},
 			'minZoom': 0.5
 		}
@@ -24373,14 +24377,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.004418021198328265,
-				'y': - 0.6183267941467995,
-				'z': 0.785908682181863
+				'x': - 0.3925447198179598,
+				'y': 0.6127427363417507,
+				'z': 0.685897209502607
 			},
 			'orthogVtr': {
-				'x': 0.3982756962329108,
-				'y': - 0.7198048086197371,
-				'z': - 0.5685573913670404
+				'x': 0.06746622906431218,
+				'y': - 0.7245642317506285,
+				'z': 0.6858972095026071
 			},
 			'minZoom': 0.5
 		}
@@ -24398,14 +24402,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.30988287992126073,
-				'y': - 0.9157808338912498,
-				'z': 0.2555739912611469
+				'x': - 0.5301642124406469,
+				'y': - 0.847894986332145,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7038689887302284,
-				'y': - 0.0402573509444053,
-				'z': 0.7091881220091216
+				'x': 0.5571219439329214,
+				'y': - 0.34835223866142323,
+				'z': 0.7538341046994208
 			},
 			'minZoom': 0.5
 		}
@@ -24423,14 +24427,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0356676222831826,
-				'y': 0.9392400111754433,
-				'z': - 0.34140302009182283
+				'x': 0.5182355660923934,
+				'y': 0.8552379189657673,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8580095880232427,
-				'y': 0.14637527937597597,
-				'z': 0.49233507334719784
+				'x': 0.6847514369872082,
+				'y': - 0.41492845524059346,
+				'z': 0.5991242330064843
 			},
 			'minZoom': 0.5
 		}
@@ -24448,14 +24452,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8253096894710711,
-				'y': - 0.5389226080103584,
-				'z': - 0.1686011240783344
+				'x': - 0.861699335444515,
+				'y': 0.5074192106084288,
+				'z': 2.2964409650829788e-17
 			},
 			'orthogVtr': {
-				'x': 0.5566060436217005,
-				'y': - 0.8267120494205655,
-				'z': - 0.08207861808440897
+				'x': - 0.4984181242947723,
+				'y': - 0.8464136900992072,
+				'z': - 0.1875186353062655
 			},
 			'minZoom': 0.5
 		}
@@ -24473,14 +24477,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6296917262889511,
-				'y': - 0.4640499944159765,
-				'z': - 0.6230135893588299
+				'x': 0.9460769394717976,
+				'y': - 0.14244517855977698,
+				'z': - 0.2909429423525341
 			},
 			'orthogVtr': {
-				'x': - 0.7720660790224292,
-				'y': - 0.4626538640370531,
-				'z': - 0.4357354377538236
+				'x': - 0.3123077410720134,
+				'y': - 0.6396095420887318,
+				'z': - 0.7023983973042216
 			},
 			'minZoom': 0.5
 		}
@@ -24498,14 +24502,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.40759728662639116,
-				'y': - 0.6961185789035073,
-				'z': - 0.591002010182846
+				'x': 0.6968804943772554,
+				'y': - 0.7171872674249814,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.607433612322929,
-				'y': - 0.27655653618326176,
-				'z': 0.7446750223517865
+				'x': 0.22241564243863543,
+				'y': 0.21611806274305337,
+				'z': 0.9506967260671504
 			},
 			'minZoom': 0.5
 		}
@@ -24522,14 +24526,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7942578995412115,
-				'y': 0.555751028964029,
-				'z': - 0.24555077442721696
+				'x': - 0.7520354288760639,
+				'y': 0.5855028081720276,
+				'z': - 0.3027031141859373
 			},
 			'orthogVtr': {
-				'x': - 0.5178907948778125,
-				'y': - 0.4079229842843336,
-				'z': 0.7519228440959824
+				'x': - 0.5774938961737901,
+				'y': - 0.3639324510464592,
+				'z': 0.7307899636402598
 			},
 			'minZoom': 1.8
 		}
@@ -24547,14 +24551,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8013693963526253,
-				'y': - 0.5858988369031927,
-				'z': - 0.1205389708970295
+				'x': 0.4288110149299398,
+				'y': - 0.6394689756252318,
+				'z': - 0.6381226705638751
 			},
 			'orthogVtr': {
-				'x': 0.3437988437724935,
-				'y': 0.28623576497437997,
-				'z': 0.8943553219331946
+				'x': 0.7592836544168652,
+				'y': - 0.1276236241759308,
+				'z': 0.6381226705638747
 			},
 			'minZoom': 0.5
 		}
@@ -24572,14 +24576,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4250341470792053,
-				'y': - 0.7492746658915503,
-				'z': - 0.5078714885379549
+				'x': - 0.9367941973868308,
+				'y': - 0.34988088221902547,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8737037529771723,
-				'y': 0.19292818715455984,
-				'z': 0.44656518744172113
+				'x': - 0.2577380567399908,
+				'y': 0.6900849068073258,
+				'z': 0.676279465535231
 			},
 			'minZoom': 0.5
 		}
@@ -24597,14 +24601,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9204322268451386,
-				'y': 0.35549060668600446,
-				'z': 0.16257596483772047
+				'x': - 0.9052894305686564,
+				'y': 0.39911320675291606,
+				'z': 0.14546372433043805
 			},
 			'orthogVtr': {
-				'x': - 0.28492259326961333,
-				'y': - 0.8948534093593157,
-				'z': 0.3435934976138626
+				'x': - 0.32989000480654146,
+				'y': - 0.876267564091801,
+				'z': 0.3511804961118447
 			},
 			'minZoom': 0.5
 		}
@@ -24621,16 +24625,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7721990049484262,
-				'y': - 0.0021847091895663695,
-				'z': - 0.635376993447526
+				'x': - 0.022989327700009388,
+				'y': 0.6455914767830238,
+				'z': - 0.7633368430234561
 			},
 			'orthogVtr': {
-				'x': - 0.4325097018344409,
-				'y': 0.7307417633564508,
-				'z': - 0.5281589089523984
+				'x': - 0.8847753591935967,
+				'y': 0.3423447717910306,
+				'z': 0.3161844730393779
 			},
-			'minZoom': 1.8
+			'minZoom': 3.1
 		}
 	},
 	{
@@ -24645,14 +24649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8713975865645128,
-				'y': 0.4799016510686488,
-				'z': - 0.10178728521346357
+				'x': - 0.805611372883221,
+				'y': 0.45237852246772464,
+				'z': - 0.3825493279188059
 			},
 			'orthogVtr': {
-				'x': - 0.10196542259440367,
-				'y': 0.02577682749260491,
-				'z': 0.994453924402514
+				'x': - 0.34744930156286813,
+				'y': 0.16224583798642442,
+				'z': 0.923555775738292
 			},
 			'minZoom': 1.8
 		}
@@ -24670,14 +24674,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7162896563445125,
-				'y': 0.12151313310622325,
-				'z': 0.6871416787654273
+				'x': - 0.28403955154728344,
+				'y': - 0.7369222192781975,
+				'z': 0.613406207900535
 			},
 			'orthogVtr': {
-				'x': 0.37922416351572874,
-				'y': 0.7588269688937898,
-				'z': - 0.5295003919594956
+				'x': 0.7590806091168196,
+				'y': 0.21801250645759643,
+				'z': 0.6134062079005352
 			},
 			'minZoom': 0.5
 		}
@@ -24695,14 +24699,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24835474791036263,
-				'y': - 0.355788190985157,
-				'z': - 0.9009631969985731
+				'x': - 0.8044106690621776,
+				'y': - 0.5940736280116629,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7704298612035896,
-				'y': - 0.49123303959170755,
-				'z': 0.40635936039337095
+				'x': - 0.09036441413931552,
+				'y': 0.12235873704831658,
+				'z': 0.988363603197325
 			},
 			'minZoom': 0.5
 		}
@@ -24720,14 +24724,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.20377984606842825,
-				'y': - 0.7028288195789454,
-				'z': 0.6815463481712699
+				'x': 0.2996863574020872,
+				'y': - 0.9540377807964777,
+				'z': 1.0527648447233131e-16
 			},
 			'orthogVtr': {
-				'x': 0.5346494498591129,
-				'y': - 0.6630695027398346,
-				'z': - 0.523916787573844
+				'x': 0.48740573148598976,
+				'y': 0.1531059368780873,
+				'z': - 0.859647733090299
 			},
 			'minZoom': 0.5
 		}
@@ -24745,14 +24749,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.810774573227437,
-				'y': 0.19096239740818333,
-				'z': - 0.553333492736511
+				'x': - 0.9830559230217023,
+				'y': 0.18330589791915888,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5560670298900058,
-				'y': 0.044017841196655264,
-				'z': 0.8299710163166503
+				'x': - 0.012922946056309148,
+				'y': - 0.0693048003788036,
+				'z': 0.9975118255487901
 			},
 			'minZoom': 0.5
 		}
@@ -24770,14 +24774,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.05656379344013335,
-				'y': 0.782185948135852,
-				'z': 0.6204721426546725
+				'x': - 0.8520480938412132,
+				'y': 0.2384551561676388,
+				'z': 0.4659969788299299
 			},
 			'orthogVtr': {
-				'x': 0.9692403830583862,
-				'y': 0.10607728834236407,
-				'z': - 0.22208261693965153
+				'x': 0.4654464831331956,
+				'y': 0.7524668677492169,
+				'z': 0.46599697882993
 			},
 			'minZoom': 0.5
 		}
@@ -24795,14 +24799,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7987883882443568,
-				'y': 0.3712461177165428,
-				'z': 0.4734062007265823
+				'x': - 0.9693427605664104,
+				'y': 0.24571245906036385,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5549802108161814,
-				'y': 0.15095240225145046,
-				'z': 0.8180527720489326
+				'x': 0.08025295090575686,
+				'y': 0.31660021340422045,
+				'z': 0.9451580654807534
 			},
 			'minZoom': 0.5
 		}
@@ -24820,14 +24824,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3348171019599354,
-				'y': 0.13693448469153743,
-				'z': - 0.9322802449571767
+				'x': 0.6265612505070131,
+				'y': 0.368634917494027,
+				'z': - 0.6866799086672482
 			},
 			'orthogVtr': {
-				'x': - 0.898237840061739,
-				'y': - 0.3453355525921342,
-				'z': 0.2718678701080859
+				'x': - 0.7255030726652482,
+				'y': - 0.04599994115239192,
+				'z': - 0.6866799086672483
 			},
 			'minZoom': 0.5
 		}
@@ -24845,14 +24849,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.14587761139739266,
-				'y': 0.8814606543207251,
-				'z': 0.44916237306509843
+				'x': 0.15020569390057725,
+				'y': 0.9886547676109423,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.04425091883947731,
-				'y': - 0.44775102867700656,
-				'z': 0.8930626363814268
+				'x': 0.026012897666211843,
+				'y': - 0.00395212309930989,
+				'z': 0.9996537950100602
 			},
 			'minZoom': 0.5
 		}
@@ -24870,16 +24874,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4786555048328107,
-				'y': - 0.6833235345793348,
-				'z': - 0.5513237295666238
+				'x': 0.45130393435241367,
+				'y': 0.08428263156824067,
+				'z': - 0.8883812227045126
 			},
 			'orthogVtr': {
-				'x': - 0.5682124141898943,
-				'y': - 0.2376180976573351,
-				'z': 0.7878275775994397
+				'x': - 0.5901704828134777,
+				'y': - 0.718533124678479,
+				'z': - 0.36797955100180263
 			},
-			'minZoom': 0.5
+			'minZoom': 7.7
 		}
 	},
 	{
@@ -24895,14 +24899,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.03282703596317732,
-				'y': - 0.7073161513032625,
-				'z': - 0.7061347235587643
+				'x': - 0.8785001495611927,
+				'y': - 0.4777420718556846,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9313594786317045,
-				'y': - 0.23468482969864712,
-				'z': 0.2783748413060999
+				'x': - 0.311039515091267,
+				'y': 0.5719577081954407,
+				'z': 0.7590249008350181
 			},
 			'minZoom': 0.5
 		}
@@ -24920,14 +24924,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9530174459819802,
-				'y': 0.16962648597446497,
-				'z': - 0.25096733434839336
+				'x': - 0.9323378594934562,
+				'y': 0.36158832358797277,
+				'z': 9.830441027294332e-17
 			},
 			'orthogVtr': {
-				'x': 0.08666607865515513,
-				'y': - 0.6411863471971924,
-				'z': - 0.7624756120548777
+				'x': - 0.21563714265088577,
+				'y': - 0.5560098567660139,
+				'z': - 0.8027164268210776
 			},
 			'minZoom': 0.5
 		}
@@ -24945,14 +24949,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12670887932124314,
-				'y': - 0.866467453973673,
-				'z': - 0.4828861264372126
+				'x': - 0.594519019030662,
+				'y': - 0.8040815481099037,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7814917443298821,
-				'y': - 0.21261602531741475,
-				'z': 0.5865706089828083
+				'x': - 0.5228112685907093,
+				'y': 0.3865543778132322,
+				'z': 0.7597658128844693
 			},
 			'minZoom': 0.5
 		}
@@ -24970,14 +24974,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2950554126543855,
-				'y': 0.9412478881265096,
-				'z': 0.16430068947127505
+				'x': 0.6448457165504382,
+				'y': 0.7550050582692783,
+				'z': 0.1189174664814025
 			},
 			'orthogVtr': {
-				'x': - 0.9553716917040663,
-				'y': - 0.2932182115465142,
-				'z': - 0.03588887164532513
+				'x': - 0.7641771834415698,
+				'y': 0.6339494210683955,
+				'z': 0.1189174664814025
 			},
 			'minZoom': 0.5
 		}
@@ -24994,16 +24998,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8429228153949205,
-				'y': - 0.5350683297609075,
-				'z': - 0.05641816882506477
+				'x': - 0.6666601524041704,
+				'y': - 0.7453618189821962,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.516232524650085,
-				'y': - 0.8338551691316366,
-				'z': 0.1954214353796659
+				'x': 0.7297801952755008,
+				'y': - 0.6527237696026009,
+				'z': 0.20340242668026962
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -25019,14 +25023,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.037508604391883374,
-				'y': 0.39244000429282444,
-				'z': - 0.9190124850224949
+				'x': 0.10003184728624333,
+				'y': - 0.9949842358190917,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.12420026638749168,
-				'y': - 0.9143595948848647,
-				'z': - 0.38538399690602404
+				'x': - 0.08262100884552548,
+				'y': - 0.008306395058276742,
+				'z': 0.9965464227513356
 			},
 			'minZoom': 0.5
 		}
@@ -25044,14 +25048,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.858234129266251,
-				'y': 0.02571052231427584,
-				'z': - 0.5126140345376111
+				'x': - 0.85531514509004,
+				'y': 0.32110235723643643,
+				'z': - 0.4066070323504106
 			},
 			'orthogVtr': {
-				'x': - 0.12695106454400001,
-				'y': 0.9570778537310624,
-				'z': 0.260548285560831
+				'x': 0.14532169833118072,
+				'y': 0.9019713549982249,
+				'z': 0.4066070323504104
 			},
 			'minZoom': 0.5
 		}
@@ -25069,16 +25073,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6333329287136317,
-				'y': - 0.7490203167006388,
-				'z': - 0.19457123779399857
+				'x': - 0.8864017976428102,
+				'y': 0.38363500808075124,
+				'z': 0.2590676238175594
 			},
 			'orthogVtr': {
-				'x': 0.7641216499624852,
-				'y': - 0.5654591083485571,
-				'z': - 0.3104417833415215
+				'x': - 0.44641275482446874,
+				'y': - 0.8565043015767946,
+				'z': - 0.25906762381755943
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -25094,14 +25098,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.35563157164944836,
-				'y': - 0.0959675718989962,
-				'z': - 0.9296861892003958
+				'x': - 0.9895568381775895,
+				'y': - 0.14414320662442598,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9234688593998855,
-				'y': - 0.11716073077140501,
-				'z': 0.3653472716249358
+				'x': - 0.006768533899920701,
+				'y': 0.04646662969386422,
+				'z': 0.9988969112344571
 			},
 			'minZoom': 0.5
 		}
@@ -25119,14 +25123,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3084629912150037,
-				'y': 0.6554483131869939,
-				'z': 0.6893751459046208
+				'x': - 0.7976424473361782,
+				'y': - 0.30225982440426813,
+				'z': 0.521924826731449
 			},
 			'orthogVtr': {
-				'x': 0.7358131127279874,
-				'y': 0.6237035396815227,
-				'z': - 0.2637668624491889
+				'x': 0.018354291577437037,
+				'y': 0.8527939934251632,
+				'z': 0.521924826731449
 			},
 			'minZoom': 0.5
 		}
@@ -25144,14 +25148,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5618676066962076,
-				'y': 0.020021811462215933,
-				'z': 0.8269848363853156
+				'x': - 0.5009078933994547,
+				'y': 0.8655005963776804,
+				'z': 1.0612371148069471e-16
 			},
 			'orthogVtr': {
-				'x': - 0.34897690586714086,
-				'y': 0.9006567812386634,
-				'z': - 0.2589063181542839
+				'x': 0.43193908206279275,
+				'y': 0.24998445590735743,
+				'z': - 0.8665658666203364
 			},
 			'minZoom': 0.5
 		}
@@ -25169,27 +25173,27 @@ let allStars =
 		'serialNo': 597,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7399329916303624,
-				'y': 0.6714376803842885,
-				'z': 0.04087308719815676
+				'x': 0.7140792264636574,
+				'y': 0.7000648958011425,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.43940490296129797,
-				'y': - 0.528449071248491,
-				'z': 0.7264054724120541
+				'x': 0.4802794594634984,
+				'y': - 0.48989398976733944,
+				'z': 0.7275544787899306
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7399329916303624,
-				'y': 0.6714376803842885,
-				'z': 0.04087308719815676
+				'x': 0.7140792264636574,
+				'y': 0.7000648958011425,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.43940490296129797,
-				'y': - 0.528449071248491,
-				'z': 0.7264054724120541
+				'x': 0.4802794594634984,
+				'y': - 0.48989398976733944,
+				'z': 0.7275544787899306
 			},
 			'minZoom': 0.5
 		}
@@ -25207,27 +25211,27 @@ let allStars =
 		'serialNo': 598,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.21721027612641014,
-				'y': 0.8922883439811037,
-				'z': - 0.39577924041130313
+				'x': 0.7066813277238346,
+				'y': 0.7075319788154301,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8652422865675765,
-				'y': 0.011691300911450125,
-				'z': 0.5012176164285425
+				'x': 0.5444501993443275,
+				'y': - 0.5437956181094736,
+				'z': 0.6386394179494854
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8870574369961188,
-				'y': 0.3188027611126725,
-				'z': 0.3339070274444858
+				'x': 0.7066813277238346,
+				'y': 0.7075319788154301,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.09462358051498637,
-				'y': - 0.8334746395832802,
-				'z': 0.5443954474295729
+				'x': 0.5444501993443275,
+				'y': - 0.5437956181094736,
+				'z': 0.6386394179494854
 			},
 			'minZoom': 0.5
 		}
@@ -25245,16 +25249,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8969095266257088,
-				'y': - 0.42544416356178916,
-				'z': - 0.12062572171496691
+				'x': 0.8378073594871955,
+				'y': - 0.3894396156691062,
+				'z': 0.3826429329500182
 			},
 			'orthogVtr': {
-				'x': - 0.11525528426519471,
-				'y': 0.038450398327313805,
-				'z': - 0.9925914498510554
+				'x': 0.34030766651972016,
+				'y': - 0.1755504348835922,
+				'z': - 0.9237817582741524
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -25270,14 +25274,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7028729350068071,
-				'y': 0.4851819676128209,
-				'z': - 0.5201616052134842
+				'x': 0.7581649789890806,
+				'y': 0.26985842877342003,
+				'z': - 0.5936011228547566
 			},
 			'orthogVtr': {
-				'x': - 0.3206489118797596,
-				'y': 0.8688695333844967,
-				'z': 0.37716045559752576
+				'x': - 0.14843164113235366,
+				'y': 0.9578685902358332,
+				'z': 0.2458776357263382
 			},
 			'minZoom': 0.5
 		}
@@ -25294,14 +25298,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.37291331170027275,
-				'y': 0.9277727060111042,
-				'z': - 0.013170722742833426
+				'x': 0.5340936578648099,
+				'y': 0.6144381271156423,
+				'z': 0.5806976429909193
 			},
 			'orthogVtr': {
-				'x': - 0.718636793028711,
-				'y': - 0.2977731153996524,
-				'z': - 0.6284045921622431
+				'x': - 0.6084793693844043,
+				'y': 0.7562385934482602,
+				'z': - 0.2405328393649284
 			},
 			'minZoom': 0.5
 		}
@@ -25318,14 +25322,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5693230441738973,
-				'y': - 0.7891213947690671,
-				'z': 0.2305616960604867
+				'x': 0.5038831196595944,
+				'y': - 0.7854796415646028,
+				'z': 0.3593376328881479
 			},
 			'orthogVtr': {
-				'x': - 0.41283281850159353,
-				'y': - 0.03189223812021752,
-				'z': 0.9102482898175164
+				'x': - 0.49057259032840184,
+				'y': 0.08216704462336097,
+				'z': 0.8675177867896104
 			},
 			'minZoom': 0.5
 		}
@@ -25343,16 +25347,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3313389395396401,
-				'y': - 0.9054945027980006,
-				'z': - 0.2651305575510839
+				'x': 0.3563084571662177,
+				'y': - 0.9012505203252154,
+				'z': - 0.24655989731778852
 			},
 			'orthogVtr': {
-				'x': 0.8003490250983427,
-				'y': 0.1209272128561055,
-				'z': 0.5872120972995931
+				'x': 0.7895494526519224,
+				'y': 0.1493023275775453,
+				'z': 0.5952482480419217
 			},
-			'minZoom': 2.7
+			'minZoom': 3.1
 		}
 	},
 	{
@@ -25368,14 +25372,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.21198638177883014,
-				'y': 0.2931310870364345,
-				'z': - 0.932274605335337
+				'x': 0.3067387154444373,
+				'y': - 0.23506811862649207,
+				'z': - 0.9223092431787171
 			},
 			'orthogVtr': {
-				'x': 0.6697201237077199,
-				'y': - 0.6511584635333926,
-				'z': - 0.3570260652525914
+				'x': 0.6319609407283493,
+				'y': - 0.6742967880864714,
+				'z': 0.38203299722668993
 			},
 			'minZoom': 0.5
 		}
@@ -25393,14 +25397,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10742704512621064,
-				'y': 0.9938795076887719,
-				'z': 0.0257478964534132
+				'x': - 0.029232858826371548,
+				'y': 0.9995726286592874,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.943939780625485,
-				'y': - 0.11009172135377401,
-				'z': 0.31121938153346784
+				'x': - 0.9495832346017252,
+				'y': - 0.027770901128249464,
+				'z': 0.3122826566011149
 			},
 			'minZoom': 0.5
 		}
@@ -25417,14 +25421,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5847373439822086,
-				'y': 0.7499716615431896,
-				'z': 0.3092325103134851
+				'x': 0.6719978439016551,
+				'y': 0.6857280689604421,
+				'z': 0.2796353218592204
 			},
 			'orthogVtr': {
-				'x': - 0.8109564110987187,
-				'y': 0.5306435887392268,
-				'z': 0.2465097990503418
+				'x': - 0.7402614132460295,
+				'y': 0.6114058609693575,
+				'z': 0.27963532185922035
 			},
 			'minZoom': 0.5
 		}
@@ -25442,16 +25446,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9304363309493318,
-				'y': 0.0320383796863038,
-				'z': - 0.36505037498490783
+				'x': 0.6268610096271452,
+				'y': 0.7422347480782733,
+				'z': 0.23692372898132907
 			},
 			'orthogVtr': {
-				'x': 0.16692572255997173,
-				'y': 0.8497637795233117,
-				'z': 0.5000373207652484
+				'x': - 0.7075459260089475,
+				'y': 0.4149849605803195,
+				'z': 0.571984479754732
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -25466,16 +25470,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8183804089424415,
-				'y': 0.4701887778665167,
-				'z': 0.3304179465882473
+				'x': 0.7772587064586803,
+				'y': - 0.607319139442136,
+				'z': - 0.16441522466439074
 			},
 			'orthogVtr': {
-				'x': 0.5599744305222613,
-				'y': - 0.7816751976720937,
-				'z': - 0.2746134055459834
+				'x': - 0.6157814221082892,
+				'y': - 0.6806299026303342,
+				'z': - 0.3969334652453916
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -25491,14 +25495,14 @@ let allStars =
 		'serialNo': 609,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4011852022861524,
-				'y': - 0.1337421268635012,
-				'z': 0.9061807087819991
+				'x': 0.6529327160481941,
+				'y': - 0.27554875072427476,
+				'z': 0.7055152402947932
 			},
 			'orthogVtr': {
-				'x': - 0.7986460760391905,
-				'y': 0.4333871405791944,
-				'z': 0.4175404550553076
+				'x': - 0.6102982792209932,
+				'y': 0.36025582034392567,
+				'z': 0.7055152402947931
 			},
 			'minZoom': 0.5
 		}
@@ -25516,14 +25520,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24919978430755044,
-				'y': 0.6444820491411863,
-				'z': 0.7228709122906024
+				'x': - 0.4037576210564473,
+				'y': - 0.6545177390163913,
+				'z': 0.6392075662503607
 			},
 			'orthogVtr': {
-				'x': 0.372368831192345,
-				'y': 0.7528022209643619,
-				'z': - 0.5427985534869917
+				'x': - 0.19426492833581957,
+				'y': 0.7440932904327048,
+				'z': 0.6392075662503607
 			},
 			'minZoom': 0.5
 		}
@@ -25540,14 +25544,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.900687616376761,
-				'y': - 0.30745052636262843,
-				'z': - 0.30697881285992884
+				'x': - 0.8988316554679715,
+				'y': - 0.33707525650488807,
+				'z': - 0.28014625926624437
 			},
 			'orthogVtr': {
-				'x': 0.028369717895479485,
-				'y': - 0.7466746509586846,
-				'z': 0.6645841742941653
+				'x': 0.06437917611018718,
+				'y': - 0.7337773040896638,
+				'z': 0.6763328985686553
 			},
 			'minZoom': 1.8
 		}
@@ -25565,14 +25569,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.569953783056027,
-				'y': 0.3239412478587465,
-				'z': - 0.7551256538589068
+				'x': - 0.5297896407220234,
+				'y': - 0.11602574763883877,
+				'z': - 0.8401553204428798
 			},
 			'orthogVtr': {
-				'x': 0.03996413436726376,
-				'y': 0.928846951123617,
-				'z': 0.36830179113416817
+				'x': - 0.21393312842856013,
+				'y': 0.9768483078558151,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -25590,27 +25594,27 @@ let allStars =
 		'serialNo': 613,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8526065686958681,
-				'y': - 0.516796887834427,
-				'z': 0.07734995631096857
+				'x': 0.8648930764922815,
+				'y': - 0.5019561397529831,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18826525023518248,
-				'y': - 0.1657102517699524,
-				'z': 0.9680373484593574
+				'x': - 0.11975696917162797,
+				'y': - 0.20634666118281117,
+				'z': 0.9711227130252551
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8138096481830098,
-				'y': - 0.5360535459806423,
-				'z': 0.2244113463393176
+				'x': 0.8648930764922815,
+				'y': - 0.5019561397529831,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.31637892147503055,
-				'y': - 0.08476736788758844,
-				'z': 0.9448380133058294
+				'x': - 0.11975696917162797,
+				'y': - 0.20634666118281117,
+				'z': 0.9711227130252551
 			},
 			'minZoom': 0.5
 		}
@@ -25628,14 +25632,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.474962745447309,
+				'x': - 0.47496274544730904,
 				'y': - 0.8800059036376715,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.26307238043467013,
 				'y': 0.14198720661544093,
-				'z': 0.9542706931526193
+				'z': 0.9542706931526194
 			},
 			'minZoom': 0.5
 		}
@@ -25653,14 +25657,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7013230536362324,
-				'y': 0.6784528874229783,
-				'z': - 0.21874106607076343
+				'x': 0.07382892548481299,
+				'y': 0.5210562256475373,
+				'z': - 0.8503232911520774
 			},
 			'orthogVtr': {
-				'x': 0.4226588545388104,
-				'y': - 0.14866651034972508,
-				'z': 0.8940121707115491
+				'x': 0.8155021904590243,
+				'y': 0.4592390025532283,
+				'z': 0.35221543959691676
 			},
 			'minZoom': 0.5
 		}
@@ -25677,14 +25681,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7046828537641785,
-				'y': - 0.667756207910791,
-				'z': - 0.23984103570359677
+				'x': - 0.34029500103798255,
+				'y': - 0.6839870062414578,
+				'z': - 0.6452604803964115
 			},
 			'orthogVtr': {
-				'x': - 0.6486996504679073,
-				'y': - 0.4694160183981597,
-				'z': - 0.5990303541174136
+				'x': - 0.8953147341437933,
+				'y': 0.4454340880815355,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 1.8
 		}
@@ -25701,14 +25705,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.019519011787917206,
-				'y': 0.9350077006298214,
-				'z': - 0.354089830328064
+				'x': 0.929624810679524,
+				'y': 0.23743227910416514,
+				'z': - 0.2818219725437693
 			},
 			'orthogVtr': {
-				'x': 0.9819127501846038,
-				'y': - 0.048782277004489685,
-				'z': - 0.18294163133405392
+				'x': 0.31675124650951003,
+				'y': - 0.9056737953734835,
+				'z': 0.2818219725437691
 			},
 			'minZoom': 0.5
 		}
@@ -25726,14 +25730,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6336409979912101,
-				'y': - 0.7707313814352478,
-				'z': 0.06687468381695451
+				'x': - 0.043861654315951376,
+				'y': - 0.5186314937816374,
+				'z': - 0.8538720799619199
 			},
 			'orthogVtr': {
-				'x': - 0.2563891629386064,
-				'y': - 0.2907678320315662,
-				'z': - 0.9218018577673313
+				'x': - 0.6821381623163479,
+				'y': 0.6399954438363215,
+				'z': - 0.35368539605195176
 			},
 			'minZoom': 0.5
 		}
@@ -25751,14 +25755,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06978369486828984,
-				'y': 0.7046043395116751,
-				'z': - 0.7061607187261592
+				'x': - 0.31926353355816606,
+				'y': 0.8747187657731856,
+				'z': 0.36460646859893836
 			},
 			'orthogVtr': {
-				'x': 0.3639883733218757,
-				'y': - 0.6770663334758807,
-				'z': - 0.6396042871651366
+				'x': 0.18822352701755832,
+				'y': 0.435606675786071,
+				'z': - 0.8802378814205167
 			},
 			'minZoom': 0.5
 		}
@@ -25775,14 +25779,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.14168076213043285,
-				'y': 0.9195224609788838,
-				'z': - 0.3666128822033903
+				'x': 0.6078658144432284,
+				'y': 0.5237212037401555,
+				'z': - 0.5968377102565096
 			},
 			'orthogVtr': {
-				'x': - 0.8806114294690695,
-				'y': 0.052088994055233595,
-				'z': 0.4709673523576303
+				'x': - 0.6527243520052616,
+				'y': 0.7575954859285472,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -25800,14 +25804,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49520620874305843,
-				'y': 0.4258691380268984,
-				'z': - 0.7572359527244814
+				'x': 0.3877510686638225,
+				'y': 0.20249397140935407,
+				'z': - 0.8992470741086298
 			},
 			'orthogVtr': {
-				'x': - 0.3085747030252612,
-				'y': - 0.7285609385814987,
-				'z': - 0.6115395419971774
+				'x': - 0.4360007399934837,
+				'y': - 0.8192446249401917,
+				'z': - 0.37248033402011876
 			},
 			'minZoom': 0.5
 		}
@@ -25824,14 +25828,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7842790456495259,
-				'y': - 0.5993371332962344,
-				'z': - 0.160316496990549
+				'x': - 0.7526927197744481,
+				'y': - 0.6385037954325,
+				'z': - 0.16051969604019534
 			},
 			'orthogVtr': {
-				'x': 0.6082124084547714,
-				'y': - 0.7937332502750094,
-				'z': - 0.00807425597290451
+				'x': 0.646892282255577,
+				'y': - 0.7625813892026025,
+				'z': - 1.3877787807814457e-17
 			},
 			'minZoom': 0.5
 		}
@@ -25849,14 +25853,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19146226781005654,
-				'y': 0.6624592710606739,
-				'z': - 0.7242167591203554
+				'x': 0.9289967509976659,
+				'y': 0.3700878769100396,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9440225455766487,
-				'y': 0.32624382768889654,
-				'z': 0.048850776225993736
+				'x': 0.2545611973333052,
+				'y': - 0.6390010049159244,
+				'z': 0.7258624611651115
 			},
 			'minZoom': 0.5
 		}
@@ -25874,14 +25878,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5659390875995782,
-				'y': - 0.30264112899340323,
-				'z': 0.7668906676760093
+				'x': 0.6275292341649444,
+				'y': 0.778593000397742,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3633770257463456,
-				'y': - 0.7433983495286841,
-				'z': - 0.5615300802964776
+				'x': - 0.24194415467554,
+				'y': 0.19500179171488322,
+				'z': 0.950493202104215
 			},
 			'minZoom': 0.5
 		}
@@ -25899,14 +25903,14 @@ let allStars =
 		'serialNo': 625,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9589963687260554,
-				'y': 0.2294140213360181,
-				'z': 0.16641866357075735
+				'x': - 0.10625994407381878,
+				'y': - 0.3436162929211633,
+				'z': 0.9330791325094278
 			},
 			'orthogVtr': {
-				'x': - 0.06583677448076938,
-				'y': 0.3907992108309574,
-				'z': - 0.9181184541985145
+				'x': - 0.955362413113066,
+				'y': 0.29543638843375286,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -25924,16 +25928,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.541155973245956,
-				'y': - 0.8296526915648372,
-				'z': - 0.13721014539546053
+				'x': 0.8202602658656105,
+				'y': 0.29795568730294464,
+				'z': 0.48825762118568916
 			},
 			'orthogVtr': {
-				'x': 0.7564641402571497,
-				'y': 0.4090121290119223,
-				'z': 0.5103636770246743
+				'x': - 0.43847563115507854,
+				'y': 0.875692251138192,
+				'z': 0.20224292862713758
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -25948,14 +25952,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15231935275370584,
-				'y': 0.45575261893443775,
-				'z': 0.8769768327105872
+				'x': 0.7602384527638774,
+				'y': 0.03127733349053474,
+				'z': 0.6488907638030516
 			},
 			'orthogVtr': {
-				'x': - 0.9405722563724093,
-				'y': 0.2056544406420458,
-				'z': - 0.2702407844621574
+				'x': - 0.5743821459794678,
+				'y': 0.49902497636001497,
+				'z': 0.6488907638030517
 			},
 			'minZoom': 1.8
 		}
@@ -25973,26 +25977,26 @@ let allStars =
 		'serialNo': 628,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9989627081137118,
+				'x': 0.9989627081137117,
 				'y': 0.0455357859064604,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.005989666582074059,
-				'y': - 0.1314011261783888,
+				'x': 0.005989666582074061,
+				'y': - 0.13140112617838884,
 				'z': 0.9913111862242284
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9989627081137118,
+				'x': 0.9989627081137117,
 				'y': 0.0455357859064604,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.005989666582074059,
-				'y': - 0.1314011261783888,
+				'x': 0.005989666582074061,
+				'y': - 0.13140112617838884,
 				'z': 0.9913111862242284
 			},
 			'minZoom': 0.5
@@ -26011,14 +26015,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.789682222641535,
-				'y': 0.11540753530412384,
-				'z': - 0.6025637626334265
+				'x': 0.6026951887836822,
+				'y': 0.41223218686015584,
+				'z': 0.6832445634862345
 			},
 			'orthogVtr': {
-				'x': - 0.5176437533888586,
-				'y': - 0.40184793834167776,
-				'z': - 0.7553563258674927
+				'x': 0.7268504506400076,
+				'y': 0.06975162271175492,
+				'z': - 0.6832445634862345
 			},
 			'minZoom': 0.5
 		}
@@ -26036,14 +26040,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4744677301516677,
-				'y': 0.5298579136993036,
-				'z': 0.7029444959134012
+				'x': 0.6709700412735765,
+				'y': 0.34907773699881395,
+				'z': 0.6541742407379872
 			},
 			'orthogVtr': {
-				'x': 0.7957111557636484,
-				'y': - 0.599672587269521,
-				'z': - 0.08506788272172947
+				'x': 0.6388075407157713,
+				'y': - 0.7200703813962123,
+				'z': - 0.2709678426687965
 			},
 			'minZoom': 0.5
 		}
@@ -26060,14 +26064,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9317552793822399,
-				'y': - 0.35991286876177103,
-				'z': - 0.047904344719412004
+				'x': 0.9197466072346696,
+				'y': - 0.3925126475418521,
+				'z': 9.918169103683033e-17
 			},
 			'orthogVtr': {
-				'x': 0.17544012056068373,
-				'y': 0.5617918012515415,
-				'z': - 0.808461957140966
+				'x': 0.2302462052658793,
+				'y': 0.53951934402157,
+				'z': - 0.8098799678885737
 			},
 			'minZoom': 1.8
 		}
@@ -26085,14 +26089,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8417657108480638,
-				'y': - 0.4270335642749402,
-				'z': - 0.330261749258212
+				'x': - 0.6173781361969671,
+				'y': - 0.7866665347820251,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.19871220430819903,
-				'y': - 0.8139202357283923,
-				'z': 0.5459370931992205
+				'x': 0.6057229474326765,
+				'y': - 0.4753730936849102,
+				'z': 0.6380596623779853
 			},
 			'minZoom': 0.5
 		}
@@ -26110,14 +26114,14 @@ let allStars =
 		'serialNo': 633,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.013769005703488157,
-				'y': 0.6111416650106961,
-				'z': - 0.7914014656101489
+				'x': - 0.5484891100230351,
+				'y': 0.7677787098665398,
+				'z': - 0.33117298933006406
 			},
 			'orthogVtr': {
-				'x': 0.8092939560463928,
-				'y': - 0.47164401799159583,
-				'z': - 0.35013599215093977
+				'x': 0.5952360783734653,
+				'y': 0.08036209986662968,
+				'z': - 0.7995223223322812
 			},
 			'minZoom': 0.5
 		}
@@ -26135,14 +26139,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9341214687994978,
-				'y': - 0.06540522805949651,
-				'z': - 0.3509120084442169
+				'x': 0.6626624026175737,
+				'y': 0.40494721478927065,
+				'z': 0.6299970582403674
 			},
 			'orthogVtr': {
-				'x': - 0.3400114059870367,
-				'y': - 0.46231903993458767,
-				'z': - 0.8189342764304592
+				'x': 0.7409920477512003,
+				'y': - 0.23245320341515174,
+				'z': - 0.6299970582403673
 			},
 			'minZoom': 0.5
 		}
@@ -26159,16 +26163,16 @@ let allStars =
 		'serialNo': 635,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6602361757990274,
-				'y': - 0.7509601175139706,
-				'z': 0.012128234400736347
+				'x': 0.6973572749838453,
+				'y': 0.11161777995416133,
+				'z': - 0.7079790266845551
 			},
 			'orthogVtr': {
-				'x': - 0.48867656921132197,
-				'y': - 0.4172646547932197,
-				'z': 0.7662149950008466
+				'x': 0.434061548811891,
+				'y': - 0.851817093884835,
+				'z': 0.2932545147284463
 			},
-			'minZoom': 0.9
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -26184,16 +26188,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.707191466096239,
-				'y': 0.7056745843548088,
-				'z': - 0.0436303939510058
+				'x': - 0.854713976700373,
+				'y': 0.48439219526086374,
+				'z': - 0.1866232011390754
 			},
 			'orthogVtr': {
-				'x': 0.6022334176787026,
-				'y': 0.6335586517381607,
-				'z': 0.48571426316174127
+				'x': 0.3636878842102843,
+				'y': 0.8153142862522217,
+				'z': 0.45054826324343705
 			},
-			'minZoom': 0.9
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -26209,14 +26213,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09599979770031308,
-				'y': 0.9899168612456447,
-				'z': 0.1041568368522673
+				'x': - 0.6958157769553049,
+				'y': 0.6879245410758733,
+				'z': 0.20639823237042096
 			},
 			'orthogVtr': {
-				'x': 0.9734824591360924,
-				'y': 0.1152010160039305,
-				'z': - 0.19763761703179908
+				'x': 0.6875496083514558,
+				'y': 0.721087021137058,
+				'z': - 0.08549294709766192
 			},
 			'minZoom': 0.5
 		}
@@ -26234,27 +26238,27 @@ let allStars =
 		'serialNo': 638,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.031382686644413786,
-				'y': - 0.31768472659262853,
-				'z': 0.9476769182948088
+				'x': - 0.00960423829135402,
+				'y': - 0.3184172925276167,
+				'z': 0.9479019919940169
 			},
 			'orthogVtr': {
-				'x': - 0.9990988055802321,
-				'y': 0.03708007188065124,
-				'z': - 0.020655385677340536
+				'x': - 0.9995454241502538,
+				'y': 0.030148715732010726,
+				'z': 5.724587470723463e-17
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.10075353749418414,
-				'y': - 0.31979956568183954,
-				'z': 0.9421130306243063
+				'x': 0.6999941254966803,
+				'y': - 0.24647338813150865,
+				'z': 0.6702679264392057
 			},
 			'orthogVtr': {
-				'x': - 0.9945008904044661,
-				'y': - 0.005172526521360722,
-				'z': 0.10460030570753734
+				'x': - 0.7135765695445762,
+				'y': - 0.20383666545516801,
+				'z': 0.6702679264392059
 			},
 			'minZoom': 0.5
 		}
@@ -26272,14 +26276,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0008845928193544905,
-				'y': 0.8790202121553284,
-				'z': 0.4767836869251563
+				'x': - 0.19198368338021393,
+				'y': 0.02041223756763748,
+				'z': 0.9811858161802218
 			},
 			'orthogVtr': {
-				'x': 0.2191691590000554,
-				'y': 0.46536217936990304,
-				'z': - 0.8575563665178533
+				'x': 0.10572685598755588,
+				'y': 0.9943952091210951,
+				'z': 5.898059818321144e-17
 			},
 			'minZoom': 0.5
 		}
@@ -26297,27 +26301,27 @@ let allStars =
 		'serialNo': 640,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.55060743914863,
-				'y': 0.5894551986493394,
-				'z': - 0.5910786891264611
+				'x': 0.23461233739200457,
+				'y': 0.7401564222039858,
+				'z': - 0.6301789601483497
 			},
 			'orthogVtr': {
-				'x': 0.81275676098407,
-				'y': - 0.5400693866536814,
-				'z': 0.21852117763319798
+				'x': 0.9532571299049324,
+				'y': - 0.30216029567997665,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9581840000157007,
-				'y': 0.05836343130706306,
-				'z': - 0.2801377018538877
+				'x': 0.5815492469896195,
+				'y': 0.568183630255781,
+				'z': - 0.5822094431003061
 			},
 			'orthogVtr': {
-				'x': 0.21360132650580804,
-				'y': - 0.7973243276743045,
-				'z': 0.5644894948656508
+				'x': 0.7909124969912509,
+				'y': - 0.562405312852375,
+				'z': 0.2411590474738337
 			},
 			'minZoom': 0.5
 		}
@@ -26334,14 +26338,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5280225173841167,
-				'y': 0.21758408908803942,
-				'z': 0.8208832957924461
+				'x': 0.05368691956211169,
+				'y': 0.6219075967708649,
+				'z': 0.7812481396756211
 			},
 			'orthogVtr': {
-				'x': - 0.6259187026232894,
-				'y': 0.7529988270223821,
-				'z': 0.20302350654368873
+				'x': - 0.8171289468781613,
+				'y': 0.47705451512384,
+				'z': - 0.32360357503239223
 			},
 			'minZoom': 0.5
 		}
@@ -26359,14 +26363,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7487986898550651,
-				'y': - 0.32649188513288174,
-				'z': - 0.5768046211792301
+				'x': - 0.6518467273627472,
+				'y': - 0.2754165655268695,
+				'z': - 0.7065702792078506
 			},
 			'orthogVtr': {
-				'x': - 0.5090733669129207,
-				'y': - 0.2739794868123133,
-				'z': 0.8159531530094142
+				'x': - 0.6284512828017742,
+				'y': - 0.3252805338241823,
+				'z': 0.7065702792078503
 			},
 			'minZoom': 0.5
 		}
@@ -26384,16 +26388,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4502286169209035,
-				'y': 0.8424259288366608,
-				'z': 0.2959945048969318
+				'x': - 0.4910205202124351,
+				'y': 0.6145764605259649,
+				'z': 0.6174096070662384
 			},
 			'orthogVtr': {
-				'x': - 0.8054637100111837,
-				'y': 0.24009651369087556,
-				'z': 0.5418319628524207
+				'x': - 0.7812659242343798,
+				'y': - 0.6241983303647973,
+				'z': 0
 			},
-			'minZoom': 1.3
+			'minZoom': 2
 		}
 	},
 	{
@@ -26409,8 +26413,8 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.02961972800687729,
-				'y': 0.9995612396010554,
+				'x': 0.029619728006877295,
+				'y': 0.9995612396010556,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -26433,14 +26437,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6445301659325036,
-				'y': 0.7330953726032337,
-				'z': - 0.21714520457690456
+				'x': - 0.5898215967436068,
+				'y': 0.8075335807350814,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.15688460144785743,
-				'y': 0.40476908579934395,
-				'z': 0.90086026053418
+				'x': 0.3035496614777485,
+				'y': 0.2217123229238471,
+				'z': 0.9266613453039121
 			},
 			'minZoom': 0.5
 		}
@@ -26458,14 +26462,14 @@ let allStars =
 		'serialNo': 646,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.13701684642921585,
-				'y': - 0.25468301907075697,
-				'z': 0.9572684804126776
+				'x': - 0.12947934185783144,
+				'y': - 0.25847039514457004,
+				'z': 0.957302540927304
 			},
 			'orthogVtr': {
-				'x': - 0.8929650850042066,
-				'y': 0.45005349203084144,
-				'z': - 0.00807534979276553
+				'x': - 0.8940891226684509,
+				'y': 0.4478890942253005,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -26483,14 +26487,14 @@ let allStars =
 		'serialNo': 647,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12999752208616988,
-				'y': 0.4957881110153308,
-				'z': - 0.8586587175515694
+				'x': - 0.8123372456333073,
+				'y': 0.5831879622873674,
+				'z': 1.1444945163063208e-16
 			},
 			'orthogVtr': {
-				'x': 0.828284519074879,
-				'y': - 0.42172805057064877,
-				'z': - 0.36890406181387764
+				'x': 0.2075157816758504,
+				'y': 0.2890539747268283,
+				'z': - 0.9345506942109043
 			},
 			'minZoom': 0.5
 		}
@@ -26508,14 +26512,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.33639330081723784,
-				'y': 0.04996568671144791,
-				'z': 0.9403951176589214
+				'x': 0.4850550118288233,
+				'y': 0.8744836393550997,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4246528533267784,
-				'y': - 0.883252468673077,
-				'z': 0.19883417901442504
+				'x': 0.24127190920832675,
+				'y': - 0.1338277167327147,
+				'z': 0.9611857302629274
 			},
 			'minZoom': 0.5
 		}
@@ -26533,14 +26537,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9259956395434772,
-				'y': - 0.37139877666565246,
-				'z': - 0.06778660810015154
+				'x': - 0.26510272193645734,
+				'y': 0.5686910867677161,
+				'z': - 0.7786597425402417
 			},
 			'orthogVtr': {
-				'x': - 0.18519280583496872,
-				'y': 0.6033138936340352,
-				'z': - 0.7757035325529411
+				'x': 0.9063580123816654,
+				'y': 0.42251053642667535,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -26558,14 +26562,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.17440245742250549,
-				'y': 0.1898865073318217,
-				'z': 0.9661919566930338
+				'x': - 0.6952151578836137,
+				'y': 0.19377546717809416,
+				'z': 0.6921899685554347
 			},
 			'orthogVtr': {
-				'x': 0.9822718607284728,
-				'y': - 0.10205382727653871,
-				'z': - 0.15724823674443575
+				'x': 0.7155068901015891,
+				'y': 0.09446130238557443,
+				'z': 0.6921899685554347
 			},
 			'minZoom': 0.5
 		}
@@ -26583,14 +26587,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.14018286434089475,
-				'y': 0.26070933190648243,
-				'z': 0.9551855363237332
+				'x': - 0.2416479897343932,
+				'y': - 0.6772946314722954,
+				'z': 0.694894402939133
 			},
 			'orthogVtr': {
-				'x': 0.19754015557547336,
-				'y': 0.9526808664316752,
-				'z': - 0.23103474559080994
+				'x': - 0.016721171517765254,
+				'y': 0.7189173604712432,
+				'z': 0.694894402939133
 			},
 			'minZoom': 0.5
 		}
@@ -26608,14 +26612,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.23692609195681594,
-				'y': 0.05947908213027432,
-				'z': 0.9697052468348362
+				'x': - 0.9830835887102081,
+				'y': 0.18315746670190258,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9541108311914052,
-				'y': - 0.17390372701113532,
-				'z': 0.2437827219777529
+				'x': 0.00284760519424975,
+				'y': 0.01528430144837657,
+				'z': 0.9998791333325708
 			},
 			'minZoom': 0.5
 		}
@@ -26633,14 +26637,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5157699839301576,
-				'y': 0.4221836928244925,
-				'z': - 0.7454812225601388
+				'x': 0.31018665841862075,
+				'y': 0.9506756738967763,
+				'z': 9.407678458530728e-17
 			},
 			'orthogVtr': {
-				'x': - 0.44792478857552265,
-				'y': - 0.8746323256709578,
-				'z': - 0.1854229723388793
+				'x': - 0.6086374368068659,
+				'y': 0.19858635062970492,
+				'z': - 0.7681952433208267
 			},
 			'minZoom': 0.5
 		}
@@ -26657,14 +26661,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3777124679032605,
-				'y': - 0.0410404692582436,
-				'z': - 0.9250129574624842
+				'x': 0.3808862558234065,
+				'y': - 0.041207517960444064,
+				'z': - 0.9237031994035564
 			},
 			'orthogVtr': {
-				'x': 0.9239384176546733,
-				'y': - 0.0486668119774488,
-				'z': 0.37943292133620954
+				'x': 0.9226345799679414,
+				'y': - 0.048525448668970295,
+				'z': 0.3826103928003728
 			},
 			'minZoom': 1.8
 		}
@@ -26682,14 +26686,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.324466775752261,
-				'y': 0.9162027849586946,
-				'z': 0.23514626994035873
+				'x': - 0.7576170884218676,
+				'y': 0.6464647149024345,
+				'z': 0.0899984428603419
 			},
 			'orthogVtr': {
-				'x': 0.9429353384538582,
-				'y': - 0.3329540057446572,
-				'z': - 0.0038180562456292533
+				'x': 0.648399636338063,
+				'y': 0.7296364063652494,
+				'z': 0.21727546134589754
 			},
 			'minZoom': 0.5
 		}
@@ -26706,16 +26710,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9328464582838469,
-				'y': 0.33943997588511166,
-				'z': - 0.12073933923290174
+				'x': - 0.3608368092503012,
+				'y': - 0.6718438001856786,
+				'z': - 0.6468560158506126
 			},
 			'orthogVtr': {
-				'x': 0.1900558906469877,
-				'y': 0.7483542217604242,
-				'z': 0.6354877789570229
+				'x': - 0.8809770447590556,
+				'y': 0.4731590077422193,
+				'z': - 1.3877787807814457e-16
 			},
-			'minZoom': 1.8
+			'minZoom': 4.2
 		}
 	},
 	{
@@ -26731,14 +26735,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3076250782354022,
-				'y': 0.6198873760664567,
-				'z': - 0.7218770340120996
+				'x': 0.8376662082327155,
+				'y': 0.4193534444377965,
+				'z': 0.3499400123209417
 			},
 			'orthogVtr': {
-				'x': - 0.7841788645719265,
-				'y': - 0.2645266494807707,
-				'z': - 0.5613280325025304
+				'x': 0.0887975449304651,
+				'y': 0.5276148177697773,
+				'z': - 0.8448299237622251
 			},
 			'minZoom': 0.5
 		}
@@ -26756,14 +26760,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5832723218928626,
-				'y': 0.5557992729739253,
-				'z': 0.5923517254768191
+				'x': - 0.17595477856865033,
+				'y': - 0.3554956232345775,
+				'z': 0.9179666539476893
 			},
 			'orthogVtr': {
-				'x': - 0.32788070226020505,
-				'y': - 0.5060967875329501,
-				'z': 0.7977219357233337
+				'x': - 0.6455635308006439,
+				'y': - 0.6623214114390198,
+				'z': - 0.38023423787138255
 			},
 			'minZoom': 0.5
 		}
@@ -26781,16 +26785,16 @@ let allStars =
 		'serialNo': 659,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9081819038269915,
-				'y': - 0.41850964631653986,
-				'z': 0.007436766850310369
+				'x': 0.24550478680015986,
+				'y': - 0.38281840001822237,
+				'z': 0.8906051157868432
 			},
 			'orthogVtr': {
-				'x': - 0.11782388800977277,
-				'y': - 0.23855319144076725,
-				'z': 0.963955344540236
+				'x': - 0.8822722021478215,
+				'y': 0.2924175470351581,
+				'z': 0.3689007176777712
 			},
-			'minZoom': 0.5
+			'minZoom': 0.8
 		}
 	},
 	{
@@ -26805,14 +26809,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6616223035926188,
-				'y': - 0.6603972955589797,
-				'z': 0.35514974223161405
+				'x': 0.6588486372137554,
+				'y': - 0.6512967261936262,
+				'z': 0.376471841830225
 			},
 			'orthogVtr': {
-				'x': 0.11107862984696822,
-				'y': - 0.3820899722922551,
-				'z': - 0.9174250874403991
+				'x': 0.12649509026622607,
+				'y': - 0.397403962432907,
+				'z': - 0.9088834263981074
 			},
 			'minZoom': 1.8
 		}
@@ -26829,14 +26833,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3511693272556336,
-				'y': - 0.4759203945543526,
-				'z': - 0.8063373249714136
+				'x': 0.8470235631596439,
+				'y': 0.5315553437341598,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8322301624715855,
-				'y': 0.5532671930599549,
-				'z': 0.03589386794533739
+				'x': - 0.3138120825988008,
+				'y': 0.5000537225307607,
+				'z': 0.8071358320618236
 			},
 			'minZoom': 0.5
 		}
@@ -26854,14 +26858,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9275418572646233,
-				'y': - 0.2782588432483037,
-				'z': 0.24947568854741917
+				'x': 0.9485354935723249,
+				'y': - 0.20375957466309363,
+				'z': 0.24240968043092095
 			},
 			'orthogVtr': {
-				'x': 0.3063867329247145,
-				'y': 0.9484307000780514,
-				'z': - 0.08127962252112676
+				'x': 0.23342481556958222,
+				'y': 0.9671767224398767,
+				'z': - 0.10040937728501528
 			},
 			'minZoom': 0.5
 		}
@@ -26879,14 +26883,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.01968227732083347,
-				'y': 0.584670822252993,
-				'z': 0.8110318351122074
+				'x': 0.8032287307468858,
+				'y': 0.11464569245923684,
+				'z': 0.5845339778860499
 			},
 			'orthogVtr': {
-				'x': - 0.9538845315737133,
-				'y': 0.25400195940837594,
-				'z': - 0.15996032333395474
+				'x': - 0.5148851306057338,
+				'y': 0.6270672459775167,
+				'z': 0.5845339778860499
 			},
 			'minZoom': 0.5
 		}
@@ -26903,14 +26907,14 @@ let allStars =
 		'serialNo': 664,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.951223823395963,
-				'y': - 0.1539762790764443,
-				'z': - 0.26732853062428336
+				'x': - 0.9164983541604932,
+				'y': - 0.1297607420290271,
+				'z': - 0.37840839928466635
 			},
 			'orthogVtr': {
-				'x': 0.23599980757667,
-				'y': 0.19490058489062612,
-				'z': - 0.9520072756198171
+				'x': 0.34720806182081515,
+				'y': 0.21179490630563208,
+				'z': - 0.9135586896689349
 			},
 			'minZoom': 0.5
 		}
@@ -26927,14 +26931,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8758855966421923,
-				'y': 0.14205108854309778,
-				'z': 0.46113545714732435
+				'x': 0.928771500688732,
+				'y': - 0.37065280183535715,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4042908585687975,
-				'y': 0.7377219732240973,
-				'z': 0.5406618091746904
+				'x': 0.260787607519884,
+				'y': 0.6534743468763973,
+				'z': 0.710606150929276
 			},
 			'minZoom': 0.5
 		}
@@ -26951,14 +26955,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4826728495598119,
-				'y': - 0.8756674516880855,
-				'z': 0.01527855856766455
+				'x': 0.7308661671404882,
+				'y': - 0.6657946707823119,
+				'z': 0.15017357319863223
 			},
 			'orthogVtr': {
-				'x': 0.8027215068637444,
-				'y': 0.44930638895715286,
-				'z': 0.3921249179288191
+				'x': 0.5858067454486688,
+				'y': 0.7248359631402783,
+				'z': 0.3625510771261667
 			},
 			'minZoom': 0.5
 		}
@@ -26976,14 +26980,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2552734143945553,
-				'y': 0.9529344399132306,
-				'z': - 0.16355866571540495
+				'x': 0.3328973271508388,
+				'y': 0.449559923058466,
+				'z': 0.8289000212061125
 			},
 			'orthogVtr': {
-				'x': - 0.394572240514732,
-				'y': - 0.25710982801762017,
-				'z': - 0.882160576852046
+				'x': - 0.3317094190059987,
+				'y': 0.8786838942507474,
+				'z': - 0.34334163063491785
 			},
 			'minZoom': 0.5
 		}
@@ -27001,14 +27005,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9938048786445234,
-				'y': 0.10544841087780861,
-				'z': - 0.03510691991173618
+				'x': - 0.33717849802197214,
+				'y': 0.3992623018506116,
+				'z': 0.852584467834477
 			},
 			'orthogVtr': {
-				'x': - 0.008456009130943208,
-				'y': - 0.38670964142844677,
-				'z': - 0.9221627563157491
+				'x': - 0.9348958772931484,
+				'y': - 0.03540237917604018,
+				'z': - 0.35315204964568814
 			},
 			'minZoom': 0.5
 		}
@@ -27026,14 +27030,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2990980096323537,
-				'y': 0.4911104614216817,
-				'z': 0.818138677313417
+				'x': - 0.7513257912760314,
+				'y': 0.6599314777789017,
+				'z': 1.1985665241838403e-16
 			},
 			'orthogVtr': {
-				'x': - 0.7024120393815285,
-				'y': 0.4670192898292281,
-				'z': - 0.5371315573109493
+				'x': - 0.13546899201514215,
+				'y': - 0.15423017547473766,
+				'z': - 0.9787038393586862
 			},
 			'minZoom': 0.5
 		}
@@ -27051,14 +27055,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.796830180659342,
-				'y': 0.5097844659898104,
-				'z': - 0.32431691510910193
+				'x': 0.798138788864381,
+				'y': - 0.14218755675048253,
+				'z': 0.5854546715292547
 			},
 			'orthogVtr': {
-				'x': - 0.5394944195224682,
-				'y': 0.35862639041089095,
-				'z': - 0.7617958278994251
+				'x': 0.5375565451332385,
+				'y': 0.6068573047834139,
+				'z': - 0.5854546715292546
 			},
 			'minZoom': 0.5
 		}
@@ -27075,14 +27079,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.47378204488162307,
-				'y': - 0.730446355909843,
-				'z': 0.49191330037499365
+				'x': - 0.8242459204863958,
+				'y': - 0.5662319865227804,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7456521992014009,
-				'y': - 0.03554554096162385,
-				'z': 0.6653865886414153
+				'x': 0.31793913063294366,
+				'y': - 0.4628138954079592,
+				'z': 0.8274768923841188
 			},
 			'minZoom': 1.8
 		}
@@ -27100,14 +27104,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.695310406360693,
-				'y': 0.45186725982098075,
-				'z': - 0.5588912401428441
+				'x': 0.2837195123308067,
+				'y': 0.9589073147717505,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.19935264386382118,
-				'y': 0.8683748889129617,
-				'z': 0.4540744164670656
+				'x': - 0.665358005987556,
+				'y': 0.19686475019655228,
+				'z': 0.7200992945409072
 			},
 			'minZoom': 0.5
 		}
@@ -27125,14 +27129,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.22687699921956628,
-				'y': 0.7977224610405442,
-				'z': - 0.5587179094825424
+				'x': 0.04818069184087598,
+				'y': - 0.88209775940438,
+				'z': 0.46859594939297883
 			},
 			'orthogVtr': {
-				'x': - 0.8028571695766062,
-				'y': - 0.4779348701036248,
-				'z': - 0.35636866472583134
+				'x': 0.8329054138671262,
+				'y': 0.29442555555407174,
+				'z': 0.46859594939297883
 			},
 			'minZoom': 0.5
 		}
@@ -27150,14 +27154,14 @@ let allStars =
 		'serialNo': 674,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8128593307652913,
-				'y': 0.4266882315828986,
-				'z': - 0.3964805939973125
+				'x': - 0.9241208352918876,
+				'y': 0.3821003556389653,
+				'z': 1.1982265266396916e-16
 			},
 			'orthogVtr': {
-				'x': 0.4466437615766225,
-				'y': 0.01970691931379459,
-				'z': - 0.8944948225539627
+				'x': 0.07894063052025578,
+				'y': 0.190920213337294,
+				'z': - 0.9784262102950363
 			},
 			'minZoom': 0.5
 		}
@@ -27174,14 +27178,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.649262160950897,
-				'y': - 0.560807131628818,
-				'z': - 0.5137645447786655
+				'x': - 0.7681084161442385,
+				'y': - 0.46058839901655557,
+				'z': - 0.4448233219377728
 			},
 			'orthogVtr': {
-				'x': - 0.7567886276830234,
-				'y': 0.5435893716784438,
-				'z': 0.36301731089285727
+				'x': - 0.6358300415058816,
+				'y': 0.6307553967893367,
+				'z': 0.4448233219377725
 			},
 			'minZoom': 1.8
 		}
@@ -27199,14 +27203,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9518565977028124,
-				'y': 0.07550263580314504,
-				'z': - 0.2970999316667784
+				'x': - 0.1827314101542037,
+				'y': 0.9190357010313328,
+				'z': 0.34926009215612214
 			},
 			'orthogVtr': {
-				'x': 0.050384741925543694,
-				'y': - 0.9174772603349335,
-				'z': - 0.3945844073825035
+				'x': - 0.9355099339677441,
+				'y': - 0.053278058098658806,
+				'z': - 0.34926009215612197
 			},
 			'minZoom': 0.5
 		}
@@ -27223,14 +27227,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8342786841546019,
-				'y': - 0.3818094159293653,
-				'z': - 0.3977444494558567
+				'x': - 0.9187000058486374,
+				'y': - 0.13642577757128488,
+				'z': - 0.3706457965062923
 			},
 			'orthogVtr': {
-				'x': 0.43612717511971333,
-				'y': - 0.8983568537552775,
-				'z': - 0.052421850721030505
+				'x': 0.20547052091808424,
+				'y': - 0.9665461571986482,
+				'z': - 0.1535265157494848
 			},
 			'minZoom': 0.5
 		}
@@ -27248,14 +27252,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.08166860873420013,
-				'y': 0.7429249048821117,
-				'z': 0.6643740091645108
+				'x': - 0.14435164565487313,
+				'y': 0.9895264536113879,
+				'z': 1.1783507947226937e-16
 			},
 			'orthogVtr': {
-				'x': - 0.294618335208043,
-				'y': 0.6548059748250046,
-				'z': - 0.6960094625022829
+				'x': - 0.26950385431393853,
+				'y': - 0.039315093334358106,
+				'z': - 0.9621964435322147
 			},
 			'minZoom': 0.5
 		}
@@ -27273,14 +27277,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6063886010788266,
-				'y': 0.18236960050948858,
-				'z': 0.7739729926112883
+				'x': 0.8974654335967795,
+				'y': - 0.2942968107374122,
+				'z': 0.32855012203426803
 			},
 			'orthogVtr': {
-				'x': 0.6681248177077841,
-				'y': - 0.6446298222989615,
-				'z': - 0.3715664411188792
+				'x': 0.09302528180199507,
+				'y': - 0.6018269403881561,
+				'z': - 0.793190160534465
 			},
 			'minZoom': 0.5
 		}
@@ -27298,14 +27302,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5053331306281169,
-				'y': 0.5480514957338645,
-				'z': - 0.6665418104766274
+				'x': 0.6558092597811319,
+				'y': 0.2852599325290287,
+				'z': - 0.6989570699827408
 			},
 			'orthogVtr': {
-				'x': 0.5777753955323145,
-				'y': - 0.788614349192354,
-				'z': - 0.21038773862893628
+				'x': 0.39887365841612044,
+				'y': - 0.9170058912688294,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -27323,14 +27327,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5471031528638779,
-				'y': - 0.2426806771561224,
-				'z': 0.8011143670297333
+				'x': 0.6755682468717524,
+				'y': - 0.6342907536930077,
+				'z': - 0.3758760215791683
 			},
 			'orthogVtr': {
-				'x': 0.5681139746535226,
-				'y': - 0.5952239486809523,
-				'z': - 0.5682912657432205
+				'x': - 0.407041634097602,
+				'y': 0.10421468192080921,
+				'z': - 0.9074449890672704
 			},
 			'minZoom': 0.5
 		}
@@ -27348,14 +27352,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1603585768150326,
-				'y': 0.8897424347610677,
-				'z': 0.4273681394621086
+				'x': - 0.17503865474155716,
+				'y': 0.6916797729038918,
+				'z': 0.7006715072713366
 			},
 			'orthogVtr': {
-				'x': 0.07156878400521555,
-				'y': 0.4423124614789252,
-				'z': - 0.8940008923801301
+				'x': 0.01408663722802049,
+				'y': 0.7133449414902437,
+				'z': - 0.7006715072713366
 			},
 			'minZoom': 0.5
 		}
@@ -27373,14 +27377,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.16676044142826402,
-				'y': 0.9829048746966573,
-				'z': 0.07803180423518923
+				'x': 0.027099019890602594,
+				'y': 0.9565776132673456,
+				'z': 0.29021528718645645
 			},
 			'orthogVtr': {
-				'x': - 0.6544834532351855,
-				'y': - 0.05115361154060815,
-				'z': - 0.7543438986746691
+				'x': - 0.6748505601279231,
+				'y': 0.2316850329042593,
+				'z': - 0.7006416823335455
 			},
 			'minZoom': 0.5
 		}
@@ -27398,16 +27402,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.020864483340962442,
-				'y': - 0.680922567021996,
-				'z': - 0.732058147318292
+				'x': - 0.93989888246677,
+				'y': - 0.341452911450052,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9664971108053092,
-				'y': - 0.2010996954001842,
-				'z': 0.15950626105248392
+				'x': - 0.22614615317933742,
+				'y': 0.6225002321542977,
+				'z': 0.7492338609339766
 			},
-			'minZoom': 0.5
+			'minZoom': 6
 		}
 	},
 	{
@@ -27423,14 +27427,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.703115714697333,
-				'y': 0.6751687835266462,
-				'z': - 0.22310402393683407
+				'x': 0.35164787060200287,
+				'y': 0.8782544400970349,
+				'z': 0.32405696034944365
 			},
 			'orthogVtr': {
-				'x': - 0.5654421828574955,
-				'y': - 0.7211273925183515,
-				'z': - 0.4003129046196666
+				'x': - 0.8309274008660851,
+				'y': 0.45226843902599645,
+				'z': - 0.32405696034944353
 			},
 			'minZoom': 0.5
 		}
@@ -27472,14 +27476,14 @@ let allStars =
 		'serialNo': 687,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6682736041677955,
-				'y': - 0.15702757380583582,
-				'z': 0.7271538565099119
+				'x': 0.5538368445266716,
+				'y': - 0.5464626298593503,
+				'z': 0.6282064499923112
 			},
 			'orthogVtr': {
-				'x': - 0.6792953526258209,
-				'y': 0.5272796860436738,
-				'z': - 0.5104252703252914
+				'x': - 0.7754331278525526,
+				'y': - 0.06371907419968434,
+				'z': 0.6282064499923112
 			},
 			'minZoom': 0.5
 		}
@@ -27497,14 +27501,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5555186304907365,
-				'y': 0.6843463679840368,
-				'z': 0.47230191594440274
+				'x': - 0.37521250579854215,
+				'y': - 0.16901716999095318,
+				'z': 0.911399348112905
 			},
 			'orthogVtr': {
-				'x': 0.43677004592339386,
-				'y': 0.24317782989947223,
-				'z': - 0.8660810989910006
+				'x': 0.5988193361362056,
+				'y': 0.7063275476546337,
+				'z': 0.37751397072636295
 			},
 			'minZoom': 0.5
 		}
@@ -27521,14 +27525,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1393110649928944,
-				'y': - 0.10479638105142569,
-				'z': - 0.9846878417493892
+				'x': - 0.6938305708462705,
+				'y': - 0.14978070158592266,
+				'z': - 0.7043897219519656
 			},
 			'orthogVtr': {
-				'x': 0.9823976295562478,
-				'y': 0.11034166188797712,
-				'z': - 0.1507302726530572
+				'x': 0.7093037532301147,
+				'y': 0.026894335130377603,
+				'z': - 0.7043897219519658
 			},
 			'minZoom': 1.8
 		}
@@ -27545,14 +27549,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2738276148689827,
-				'y': - 0.8150057030619103,
-				'z': - 0.5106702863019594
+				'x': 0.18803512159096322,
+				'y': - 0.8606488703005415,
+				'z': - 0.4732085323603889
 			},
 			'orthogVtr': {
-				'x': - 0.9544012689024837,
-				'y': 0.2958992436690421,
-				'z': 0.03952031772921484
+				'x': - 0.9749390431179676,
+				'y': - 0.10523393215950594,
+				'z': - 0.19600939193434103
 			},
 			'minZoom': 0.5
 		}
@@ -27570,14 +27574,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.07329840328384382,
-				'y': - 0.6177917828932014,
-				'z': 0.7829180398136696
+				'x': - 0.5859202643950316,
+				'y': 0.46114022506769736,
+				'z': 0.6663686191559215
 			},
 			'orthogVtr': {
-				'x': 0.6117382288626756,
-				'y': - 0.5921509294277061,
-				'z': - 0.5245318065912312
+				'x': 0.19050921328707535,
+				'y': - 0.720873846839355,
+				'z': 0.6663686191559216
 			},
 			'minZoom': 0.5
 		}
@@ -27595,13 +27599,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.36218858253920405,
+				'x': - 0.3621885825392041,
 				'y': - 0.9321048388879022,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.5640396144161476,
-				'y': 0.21916923925111398,
+				'y': 0.21916923925111403,
 				'z': 0.796130741734906
 			},
 			'minZoom': 0.5
@@ -27620,16 +27624,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4659527759247526,
-				'y': 0.8627934315650292,
-				'z': 0.19615173987568527
+				'x': 0.5780694985019912,
+				'y': 0.6194018224647881,
+				'z': 0.5312033859351383
 			},
 			'orthogVtr': {
-				'x': - 0.8071726084933326,
-				'y': - 0.3236832524635342,
-				'z': - 0.4936613537362398
+				'x': - 0.731078151906874,
+				'y': 0.6822937313242955,
+				'z': 0
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5
 		}
 	},
 	{
@@ -27645,14 +27649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6151954407860055,
-				'y': - 0.6862162062969663,
-				'z': 0.38812612363961263
+				'x': 0.688167824725907,
+				'y': - 0.7255515453860005,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.31215218866363204,
-				'y': 0.2400582481093816,
-				'z': 0.9192023980751787
+				'x': - 0.04826452385962978,
+				'y': - 0.04577771573519678,
+				'z': 0.9977850151604157
 			},
 			'minZoom': 0.5
 		}
@@ -27670,14 +27674,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4506126147445694,
-				'y': - 0.08903652194877634,
-				'z': - 0.8882684105563631
+				'x': 0.26807093752605665,
+				'y': 0.9633991760708023,
+				'z': 1.0884826686087344e-16
 			},
 			'orthogVtr': {
-				'x': - 0.25244602291417934,
-				'y': - 0.967110256733263,
-				'z': - 0.031124858813104922
+				'x': 0.4414959745071578,
+				'y': - 0.12284859977025323,
+				'z': - 0.8888135496427036
 			},
 			'minZoom': 0.5
 		}
@@ -27695,14 +27699,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.36433131525700746,
-				'y': 0.8085429214858382,
-				'z': 0.4620833656800954
+				'x': - 0.5623464501639892,
+				'y': - 0.8269017293414981,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5013819262948664,
-				'y': 0.24783461231575163,
-				'z': - 0.8289717539959671
+				'x': - 0.26055251539759106,
+				'y': 0.1771924969026429,
+				'z': 0.9490601697265537
 			},
 			'minZoom': 0.5
 		}
@@ -27719,16 +27723,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.805005080672798,
-				'y': 0.5610953427622285,
-				'z': - 0.19271439080027075
+				'x': 0.10403362577979973,
+				'y': 0.16226136259254567,
+				'z': - 0.981248314605798
 			},
 			'orthogVtr': {
-				'x': - 0.2673409628433977,
-				'y': - 0.0530979386677632,
-				'z': 0.9621379415110912
+				'x': - 0.8418321537160252,
+				'y': 0.5397394046851117,
+				'z': - 1.5265566588595902e-16
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -27744,14 +27748,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12184700835829061,
-				'y': 0.14112973939028084,
-				'z': 0.9824640976716482
+				'x': - 0.4087152138544425,
+				'y': 0.5772378619210808,
+				'z': 0.706928797495686
 			},
 			'orthogVtr': {
-				'x': 0.5462996121119866,
-				'y': - 0.8168817463762217,
-				'z': 0.18509712651369656
+				'x': 0.3824157862895956,
+				'y': - 0.5949872617693706,
+				'z': 0.7069287974956862
 			},
 			'minZoom': 0.5
 		}
@@ -27768,14 +27772,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5177411691470674,
-				'y': 0.7676975419761363,
-				'z': 0.3776037153074983
+				'x': - 0.32393098364088496,
+				'y': 0.9195316363046597,
+				'z': - 0.22255401068577482
 			},
 			'orthogVtr': {
-				'x': - 0.6275296745117783,
-				'y': 0.6407629152681893,
-				'z': - 0.44230011759454996
+				'x': - 0.7462694744260143,
+				'y': - 0.39293536284491576,
+				'z': - 0.5372929109581245
 			},
 			'minZoom': 0.5
 		}
@@ -27793,14 +27797,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9770006970874265,
-				'y': - 0.16857535487380054,
-				'z': - 0.13058325933998907
+				'x': - 0.5684238856078264,
+				'y': 0.7726622982944977,
+				'z': - 0.28264334250918677
 			},
 			'orthogVtr': {
-				'x': 0.13197166912701658,
-				'y': - 0.9590350395595141,
-				'z': 0.2506696460381883
+				'x': - 0.8055067782657008,
+				'y': - 0.5925865592198418,
+				'z': - 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -27818,27 +27822,27 @@ let allStars =
 		'serialNo': 701,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.18861236030073944,
-				'y': 0.15152906015133685,
-				'z': - 0.9702908437532721
+				'x': - 0.9926481124719982,
+				'y': - 0.12103604754691473,
+				'z': 1.2055808721998032e-16
 			},
 			'orthogVtr': {
-				'x': 0.9747965176156789,
-				'y': 0.14876395340813423,
-				'z': - 0.1662559334602179
+				'x': - 0.02127435121570203,
+				'y': 0.1744764886687773,
+				'z': - 0.9844314891764508
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2428988001951411,
-				'y': 0.14296150398923807,
-				'z': - 0.9594593171369468
+				'x': - 0.9926481124719982,
+				'y': - 0.12103604754691473,
+				'z': 1.2055808721998032e-16
 			},
 			'orthogVtr': {
-				'x': 0.9627061057652181,
-				'y': 0.15701521671831703,
-				'z': - 0.22032515889309823
+				'x': - 0.02127435121570203,
+				'y': 0.1744764886687773,
+				'z': - 0.9844314891764508
 			},
 			'minZoom': 0.5
 		}
@@ -27856,14 +27860,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.120774676157348,
-				'y': 0.9579723260556936,
-				'z': 0.2601970409334652
+				'x': - 0.6244805138737094,
+				'y': 0.781040388067114,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9257438841236001,
-				'y': 0.014072192169879177,
-				'z': 0.3778891827180087
+				'x': 0.6939829602988749,
+				'y': 0.5548737841067953,
+				'z': 0.45880576993518285
 			},
 			'minZoom': 0.5
 		}
@@ -27881,16 +27885,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7154524945541745,
-				'y': 0.368606119919434,
-				'z': 0.5935126421519166
+				'x': - 0.27346275455483016,
+				'y': 0.8647659237412976,
+				'z': 0.421186442097968
 			},
 			'orthogVtr': {
-				'x': 0.42406619658644257,
-				'y': 0.9042284441956956,
-				'z': - 0.05038632374108046
+				'x': 0.7854441628291389,
+				'y': 0.4535189610925745,
+				'z': - 0.4211864420979679
 			},
-			'minZoom': 0.5
+			'minZoom': 7.9
 		}
 	},
 	{
@@ -27906,16 +27910,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.07135809447911902,
-				'y': 0.6934862973356697,
-				'z': 0.7169273169296677
+				'x': 0.9224789926529169,
+				'y': 0.27095052266554037,
+				'z': 0.27498785860712077
 			},
 			'orthogVtr': {
-				'x': - 0.9974437216756598,
-				'y': - 0.052312485826108604,
-				'z': - 0.04867674923926301
+				'x': - 0.38602909692397713,
+				'y': 0.6405042193716712,
+				'z': 0.6638794177372458
 			},
-			'minZoom': 0.5
+			'minZoom': 2
 		}
 	},
 	{
@@ -27930,14 +27934,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8829354276151672,
-				'y': 0.4690315466901965,
-				'z': - 0.02084319724571423
+				'x': - 0.8710296560297618,
+				'y': 0.33143771850234827,
+				'z': - 0.3625691341946156
 			},
 			'orthogVtr': {
-				'x': 0.13268652511698434,
-				'y': 0.2918705775062504,
-				'z': 0.9472095079962763
+				'x': - 0.19618364254512483,
+				'y': 0.441959347178435,
+				'z': 0.8753193210705099
 			},
 			'minZoom': 1.8
 		}
@@ -27955,14 +27959,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.03403204935081826,
-				'y': - 0.9816703808908056,
-				'z': - 0.1875235529171849
+				'x': - 0.022013930268889093,
+				'y': - 0.9243552931158633,
+				'z': 0.38089720261876814
 			},
 			'orthogVtr': {
-				'x': 0.09172478787162298,
-				'y': 0.18990825634538422,
-				'z': - 0.9775077582616732
+				'x': 0.09532577808351345,
+				'y': - 0.38119440530407817,
+				'z': - 0.9195671924322023
 			},
 			'minZoom': 0.5
 		}
@@ -27979,14 +27983,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.15109189532858225,
-				'y': 0.7199394472472924,
-				'z': 0.6773909000446343
+				'x': - 0.042291313440080025,
+				'y': 0.4442016567450481,
+				'z': 0.8949281160811005
 			},
 			'orthogVtr': {
-				'x': - 0.46140490564020414,
-				'y': - 0.5546670397067769,
-				'z': 0.6924232723660255
+				'x': - 0.4836679569604978,
+				'y': - 0.792876548262572,
+				'z': 0.37069136302979533
 			},
 			'minZoom': 0.5
 		}
@@ -28004,16 +28008,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9258094589037493,
-				'y': 0.1038293395911647,
-				'z': - 0.3634505661632808
+				'x': 0.3824160754191803,
+				'y': 0.8068346846095411,
+				'z': 0.45030627018953906
 			},
 			'orthogVtr': {
-				'x': 0.021450168361042785,
-				'y': - 0.9455525639147087,
-				'z': - 0.3247618191099494
+				'x': - 0.8434104630483085,
+				'y': 0.5038531280012453,
+				'z': - 0.18652296433415042
 			},
-			'minZoom': 1.6
+			'minZoom': 3.9
 		}
 	},
 	{
@@ -28029,14 +28033,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2516070365596689,
-				'y': 0.8090538487707635,
-				'z': 0.5311551270042267
+				'x': - 0.18538021649215047,
+				'y': 0.9826668689506751,
+				'z': 9.807249780134889e-17
 			},
 			'orthogVtr': {
-				'x': - 0.5633970733764115,
-				'y': 0.5686760776941311,
-				'z': - 0.5993256680380985
+				'x': - 0.5885206355505025,
+				'y': - 0.11102448477269904,
+				'z': - 0.8008227177797774
 			},
 			'minZoom': 0.5
 		}
@@ -28053,14 +28057,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8368162372464897,
-				'y': - 0.40235463034230895,
-				'z': - 0.37128067081755084
+				'x': 0.8327606897449524,
+				'y': - 0.40013906357367196,
+				'z': - 0.382620390750279
 			},
 			'orthogVtr': {
-				'x': - 0.32607690642558174,
-				'y': 0.17847305633467525,
-				'z': - 0.9283432658550835
+				'x': - 0.3362992676753285,
+				'y': 0.18338650494984937,
+				'z': - 0.923727336589817
 			},
 			'minZoom': 1.8
 		}
@@ -28078,14 +28082,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.02058661353917396,
-				'y': 0.49565349370467726,
-				'z': 0.8682763416800762
+				'x': - 0.2832409842548373,
+				'y': 0.9590487708340754,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.31180623565240595,
-				'y': - 0.8219621111656206,
-				'z': 0.4766079722543806
+				'x': 0.13199046210649476,
+				'y': 0.03898144655019047,
+				'z': 0.9904842072126987
 			},
 			'minZoom': 0.5
 		}
@@ -28103,14 +28107,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5322078118786808,
-				'y': 0.8178174744876389,
-				'z': 0.21892789543127375
+				'x': 0.19358244568050986,
+				'y': - 0.11222493308057443,
+				'z': 0.9746442433623732
 			},
 			'orthogVtr': {
-				'x': - 0.07597768200127886,
-				'y': 0.3036863745976534,
-				'z': - 0.9497378468406144
+				'x': 0.501541224538256,
+				'y': 0.8651337469366611,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -28128,14 +28132,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6992364791148822,
-				'y': - 0.4236265582664499,
-				'z': 0.5758549169767894
+				'x': - 0.3687222657882129,
+				'y': - 0.8947859032276633,
+				'z': 0.2517976927953503
 			},
 			'orthogVtr': {
-				'x': 0.28550921581638783,
-				'y': - 0.9039673131518664,
-				'z': - 0.3183199403696013
+				'x': 0.6591593561143408,
+				'y': - 0.4426901303403292,
+				'z': - 0.6078934049207887
 			},
 			'minZoom': 0.5
 		}
@@ -28152,16 +28156,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2314452368038457,
-				'y': 0.7811672149240603,
-				'z': 0.5798369466398283
+				'x': 0.5848286625041278,
+				'y': 0.48415866301940774,
+				'z': 0.6508193486190255
 			},
 			'orthogVtr': {
-				'x': - 0.8337339324934211,
-				'y': 0.4664041058575302,
-				'z': - 0.2955586910383342
+				'x': - 0.6376947571869833,
+				'y': 0.7702891643118412,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 7.6
+			'minZoom': 6.7
 		}
 	},
 	{
@@ -28176,14 +28180,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4197704491664623,
-				'y': 0.8455826988572339,
-				'z': - 0.32982217845363737
+				'x': - 0.26753717076681294,
+				'y': 0.9318610352036926,
+				'z': 0.24506911948915933
 			},
 			'orthogVtr': {
-				'x': 0.6434411447411379,
-				'y': - 0.533533994179401,
-				'z': - 0.5489307518341352
+				'x': 0.7201719232220101,
+				'y': 0.36235843390324346,
+				'z': - 0.5916491919895608
 			},
 			'minZoom': 0.5
 		}
@@ -28201,16 +28205,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5937327299468559,
-				'y': - 0.8039698811964459,
-				'z': - 0.033374773689521076
+				'x': 0.8291776881780221,
+				'y': - 0.5155956356734801,
+				'z': 0.21592939101060582
 			},
 			'orthogVtr': {
-				'x': - 0.6756744180581664,
-				'y': - 0.47560394700488134,
-				'z': - 0.5632627862509083
+				'x': - 0.34859551812399836,
+				'y': - 0.7789273552470148,
+				'z': - 0.5212996642927674
 			},
-			'minZoom': 2.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -28226,14 +28230,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.17637631255880806,
-				'y': 0.05022185282988925,
-				'z': 0.9830407732472193
+				'x': - 0.996239559123135,
+				'y': 0.08664144988480772,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9805190706866456,
-				'y': - 0.09667759344625053,
-				'z': - 0.1709847798642871
+				'x': 0.005743905482055557,
+				'y': 0.06604582301768905,
+				'z': 0.9978000585346393
 			},
 			'minZoom': 0.5
 		}
@@ -28251,14 +28255,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7044627931990772,
-				'y': - 0.6997097381316506,
-				'z': 0.11890523689850942
+				'x': 0.3936248323688966,
+				'y': - 0.4797558143334378,
+				'z': 0.7841516753510244
 			},
 			'orthogVtr': {
-				'x': - 0.5063010277873378,
-				'y': 0.3780262883286793,
-				'z': - 0.7750841209790891
+				'x': - 0.7730899359601824,
+				'y': - 0.6342964219645901,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -28276,16 +28280,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9182100860072139,
-				'y': - 0.385448639014685,
-				'z': 0.09121175711689983
+				'x': 0.8132226705290585,
+				'y': - 0.46235959283611694,
+				'z': 0.35340132293188575
 			},
 			'orthogVtr': {
-				'x': 0.22672518932403957,
-				'y': 0.3226390743317281,
-				'z': - 0.9189666567620093
+				'x': 0.4828902169820622,
+				'y': 0.1972060661245681,
+				'z': - 0.8531862667827523
 			},
-			'minZoom': 0.7
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -28301,14 +28305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.710951129564757,
-				'y': 0.6157365717215402,
-				'z': 0.3397307251562631
+				'x': - 0.7244674563352769,
+				'y': 0.6096469015206177,
+				'z': 0.321679281548259
 			},
 			'orthogVtr': {
-				'x': - 0.5869850812255699,
-				'y': - 0.25352810754602684,
-				'z': - 0.7688771118343563
+				'x': - 0.5702191674451911,
+				'y': - 0.2678407783321567,
+				'z': - 0.77660248424824
 			},
 			'minZoom': 0.5
 		}
@@ -28326,14 +28330,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9920142667574162,
+				'x': 0.9920142667574163,
 				'y': 0.1261257093131529,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.10950089810006756,
 				'y': 0.8612554389550543,
-				'z': 0.4962344427643204
+				'z': 0.4962344427643205
 			},
 			'minZoom': 0.5
 		}
@@ -28351,14 +28355,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9907224418309986,
-				'y': 0.11083793606424838,
-				'z': - 0.07863838236790698
+				'x': - 0.30781982640653377,
+				'y': - 0.8895281078927788,
+				'z': - 0.3376191637625806
 			},
 			'orthogVtr': {
-				'x': - 0.07923981019834142,
-				'y': - 0.9412323559681889,
-				'z': - 0.3283332218315762
+				'x': 0.9450168563252705,
+				'y': - 0.32702162200855006,
+				'z': - 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -28376,14 +28380,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.618132094961454,
-				'y': 0.7365798491031963,
-				'z': 0.2745229299597333
+				'x': - 0.531325909565299,
+				'y': 0.8405985595732353,
+				'z': 0.10529406188389677
 			},
 			'orthogVtr': {
-				'x': 0.7692655542862625,
-				'y': - 0.6386608416924123,
-				'z': - 0.018515838554833353
+				'x': 0.8315945873184809,
+				'y': 0.49379308061125166,
+				'z': 0.2542023522374555
 			},
 			'minZoom': 0.5
 		}
@@ -28400,14 +28404,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5244343641850626,
-				'y': - 0.5520467336268875,
-				'z': 0.6482383832770887
+				'x': - 0.5760717766919154,
+				'y': 0.7736730964324465,
+				'z': 0.2637636213651343
 			},
 			'orthogVtr': {
-				'x': 0.5525377634163697,
-				'y': - 0.7999080102797613,
-				'z': - 0.2341990501456171
+				'x': - 0.498468344469711,
+				'y': - 0.5882502536119065,
+				'z': 0.636781711960349
 			},
 			'minZoom': 0.5
 		}
@@ -28425,16 +28429,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8655365265682241,
-				'y': 0.43529494942230257,
-				'z': 0.24771925275127252
+				'x': - 0.8248759150984722,
+				'y': 0.41610302468207094,
+				'z': 0.3826721802547057
 			},
 			'orthogVtr': {
-				'x': 0.22485716065489642,
-				'y': - 0.10422519361526088,
-				'z': 0.9688015102785912
+				'x': 0.3453895571843857,
+				'y': - 0.16493288582673735,
+				'z': 0.9238523675137919
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -28450,14 +28454,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8781271562826704,
-				'y': - 0.4571446157614083,
-				'z': - 0.14110810635560583
+				'x': - 0.43863119519738103,
+				'y': - 0.8810800370132901,
+				'z': 0.1769198772788871
 			},
 			'orthogVtr': {
-				'x': 0.3579324425555298,
-				'y': - 0.8234450222835841,
-				'z': 0.4402529521111931
+				'x': 0.8407292136202799,
+				'y': - 0.33277751249132975,
+				'z': 0.42712236718007285
 			},
 			'minZoom': 0.5
 		}
@@ -28475,14 +28479,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.026145658995884502,
-				'y': - 0.8004486884291679,
-				'z': - 0.5988307788580141
+				'x': - 0.24411668863749805,
+				'y': - 0.9157525925954271,
+				'z': - 0.31906775375054225
 			},
 			'orthogVtr': {
-				'x': 0.6748673752279263,
-				'y': 0.456058715392396,
-				'z': - 0.5801417705764745
+				'x': 0.6297115307504084,
+				'y': 0.10052285236746661,
+				'z': - 0.7702976984204783
 			},
 			'minZoom': 0.5
 		}
@@ -28500,14 +28504,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3773874960444841,
-				'y': - 0.33197084915299235,
-				'z': - 0.8645079717052445
+				'x': 0.02616926164460337,
+				'y': - 0.59596367232738,
+				'z': - 0.8025848684164434
 			},
 			'orthogVtr': {
-				'x': - 0.7611225215044215,
-				'y': 0.642967101464118,
-				'z': 0.08535697800169695
+				'x': - 0.8491430884467885,
+				'y': 0.41041276724608783,
+				'z': - 0.3324415374535174
 			},
 			'minZoom': 0.5
 		}
@@ -28525,14 +28529,14 @@ let allStars =
 		'serialNo': 729,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7276176497519887,
-				'y': - 0.5209975056130022,
-				'z': 0.4462445012707967
+				'x': 0.6326630399073644,
+				'y': - 0.6509859154483432,
+				'z': 0.4194696840333698
 			},
 			'orthogVtr': {
-				'x': - 0.6821819381828509,
-				'y': 0.6179420089987415,
-				'z': - 0.39086503646615434
+				'x': - 0.7710623314289782,
+				'y': - 0.47907000034259456,
+				'z': 0.41946968403336976
 			},
 			'minZoom': 0.5
 		}
@@ -28550,14 +28554,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6171544185409916,
-				'y': - 0.3377370795902118,
-				'z': - 0.7106715758669441
+				'x': 0.7138764240918231,
+				'y': - 0.2976207846155176,
+				'z': - 0.6338787894311619
 			},
 			'orthogVtr': {
-				'x': - 0.7865913216833955,
-				'y': - 0.2876170057839834,
-				'z': - 0.5463977952336789
+				'x': - 0.6999899533551692,
+				'y': - 0.3289555372859873,
+				'z': - 0.6338787894311622
 			},
 			'minZoom': 0.5
 		}
@@ -28575,14 +28579,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2975816051243792,
-				'y': 0.9138198580977528,
-				'z': 0.27636652336670736
+				'x': - 0.9267520840709974,
+				'y': - 0.03165097275414064,
+				'z': 0.37433780278483736
 			},
 			'orthogVtr': {
-				'x': - 0.87815155612263,
-				'y': - 0.37557583736897976,
-				'z': 0.2962982194748945
+				'x': - 0.028905741627951842,
+				'y': - 0.9874827383771954,
+				'z': - 0.15505579482242451
 			},
 			'minZoom': 0.5
 		}
@@ -28600,14 +28604,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7438686276149591,
-				'y': - 0.6573011979538523,
-				'z': - 0.12089085994676402
+				'x': 0.7394373788171084,
+				'y': - 0.20401925808484214,
+				'z': 0.6415672257360056
 			},
 			'orthogVtr': {
-				'x': - 0.3625286147374468,
-				'y': - 0.2448889406200833,
-				'z': - 0.8992232260448577
+				'x': 0.3714833703697902,
+				'y': - 0.6711122114818853,
+				'z': - 0.6415672257360054
 			},
 			'minZoom': 0.5
 		}
@@ -28624,14 +28628,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.433915886149864,
-				'y': 0.5161906439598876,
-				'z': 0.7384200856118792
+				'x': - 0.6681655695185706,
+				'y': 0.6407433875629831,
+				'z': 0.3781569555148188
 			},
 			'orthogVtr': {
-				'x': 0.6367751753921314,
-				'y': - 0.40410171900372427,
-				'z': 0.6566728079512318
+				'x': 0.3838233864146703,
+				'y': - 0.13856006462109138,
+				'z': 0.9129516507095945
 			},
 			'minZoom': 1.8
 		}
@@ -28648,14 +28652,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.266285933851956,
-				'y': - 0.8952447774439777,
-				'z': 0.35725143791435576
+				'x': - 0.7813278159466802,
+				'y': - 0.522707903619454,
+				'z': 0.341032683949422
 			},
 			'orthogVtr': {
-				'x': - 0.943615460939134,
-				'y': 0.31774308823149305,
-				'z': 0.09289344302877164
+				'x': - 0.5923218556821731,
+				'y': 0.7932214880809515,
+				'z': - 0.1412603629043479
 			},
 			'minZoom': 0.5
 		}
@@ -28673,16 +28677,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5501989610343684,
-				'y': - 0.697729847569325,
-				'z': 0.458752834419133
+				'x': 0.11291110125873882,
+				'y': 0.07667340907487917,
+				'z': 0.9906423529979804
 			},
 			'orthogVtr': {
-				'x': - 0.16007711223476456,
-				'y': 0.4510623124057163,
-				'z': 0.8780194237406067
+				'x': - 0.5617781250611835,
+				'y': 0.827287941531086,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -28697,14 +28701,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.26758772736371905,
-				'y': - 0.5077004358793697,
-				'z': 0.8189243405664641
+				'x': - 0.16468136536897296,
+				'y': - 0.19646772561420192,
+				'z': 0.9665818541086904
 			},
 			'orthogVtr': {
-				'x': - 0.7367867412553967,
-				'y': 0.43988850040695293,
-				'z': 0.5134621749651824
+				'x': - 0.7663797634499737,
+				'y': 0.6423877786620498,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -28721,14 +28725,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.542291482013056,
-				'y': - 0.7421571564583888,
-				'z': - 0.3938561966678723
+				'x': 0.3529581607683585,
+				'y': - 0.9356391060376953,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2745312102540369,
-				'y': - 0.5995581675891857,
-				'z': 0.7517729832027429
+				'x': - 0.4948413620691791,
+				'y': - 0.18667272017701464,
+				'z': 0.8486962483287135
 			},
 			'minZoom': 0.5
 		}
@@ -28746,14 +28750,14 @@ let allStars =
 		'serialNo': 738,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6410503694391217,
-				'y': 0.2683988260173851,
-				'z': - 0.7190385900871072
+				'x': 0.22956996382925793,
+				'y': - 0.3469348619168987,
+				'z': - 0.9093590233203472
 			},
 			'orthogVtr': {
-				'x': 0.5433435834280818,
-				'y': - 0.5029721619184514,
-				'z': - 0.6721582809745117
+				'x': 0.8083721033768647,
+				'y': - 0.4523882481443719,
+				'z': 0.3766688405256397
 			},
 			'minZoom': 0.5
 		}
@@ -28771,14 +28775,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9854844691985692,
-				'y': - 0.10478377819728685,
-				'z': - 0.13356916109310574
+				'x': - 0.08208072842386749,
+				'y': - 0.9947731200639203,
+				'z': 0.06073873245055754
 			},
 			'orthogVtr': {
-				'x': - 0.09384432171537439,
-				'y': 0.991888388023418,
-				'z': - 0.08573604251472555
+				'x': - 0.9865339070560178,
+				'y': 0.07244759531748309,
+				'z': - 0.14663627164348678
 			},
 			'minZoom': 0.5
 		}
@@ -28796,27 +28800,27 @@ let allStars =
 		'serialNo': 740,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05469172638896724,
-				'y': - 0.7796215254123272,
-				'z': 0.6238582308332162
+				'x': - 0.5482008838316134,
+				'y': - 0.6005442898815755,
+				'z': 0.5820844842949107
 			},
 			'orthogVtr': {
-				'x': - 0.9862751668755017,
-				'y': 0.1396614344609953,
-				'z': 0.08806803579618924
+				'x': - 0.8217090000097004,
+				'y': 0.516392868901751,
+				'z': - 0.24110728784190083
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3358940915648536,
-				'y': - 0.7065701889212451,
-				'z': 0.6228432606841131
+				'x': - 0.5482008838316134,
+				'y': - 0.6005442898815755,
+				'z': 0.5820844842949107
 			},
 			'orthogVtr': {
-				'x': - 0.9289268264952446,
-				'y': 0.35787373092997904,
-				'z': - 0.09498075451232922
+				'x': - 0.8217090000097004,
+				'y': 0.516392868901751,
+				'z': - 0.24110728784190083
 			},
 			'minZoom': 0.5
 		}
@@ -28834,16 +28838,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7917092579027635,
-				'y': - 0.4700373726345334,
-				'z': 0.39020676477718913
+				'x': 0.7953911772415216,
+				'y': - 0.4894293382698758,
+				'z': 0.3575077593662241
 			},
 			'orthogVtr': {
-				'x': 0.11153873527062125,
-				'y': - 0.5167851404966435,
-				'z': - 0.8488181366441783
+				'x': 0.08122384921351833,
+				'y': - 0.49845855991448507,
+				'z': - 0.8631000813155549
 			},
-			'minZoom': 1.6
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -28859,16 +28863,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6418114006651462,
-				'y': - 0.2146037849845982,
-				'z': 0.7362223451149302
+				'x': 0.9250459625146594,
+				'y': - 0.04914439409451832,
+				'z': - 0.3766627082210419
 			},
 			'orthogVtr': {
-				'x': 0.7568004756330942,
-				'y': 0.022241353657725615,
-				'z': - 0.6532674507956097
+				'x': - 0.35910834183789375,
+				'y': 0.21008162906671862,
+				'z': - 0.9093442186274193
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -28884,14 +28888,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8681040491775,
-				'y': - 0.11475618674882293,
-				'z': 0.48293516894558247
+				'x': 0.6191979978413513,
+				'y': 0.2677637545853459,
+				'z': 0.738170990489074
 			},
 			'orthogVtr': {
-				'x': 0.2580240531725803,
-				'y': - 0.7268177971158041,
-				'z': - 0.6365213883131686
+				'x': 0.6608894700955973,
+				'y': - 0.6853726463258942,
+				'z': - 0.30576043561095534
 			},
 			'minZoom': 0.5
 		}
@@ -28909,14 +28913,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8563524674806823,
-				'y': - 0.5067572128807473,
-				'z': 0.09928533946703295
+				'x': 0.1029642593554767,
+				'y': - 0.9165124129641636,
+				'z': 0.38652730586335604
 			},
 			'orthogVtr': {
-				'x': 0.49975655606006725,
-				'y': 0.7648947910627374,
-				'z': - 0.4064226165951792
+				'x': 0.9861513703182945,
+				'y': 0.04326558775953614,
+				'z': - 0.16010485231613558
 			},
 			'minZoom': 0.5
 		}
@@ -28933,14 +28937,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8387096951648114,
-				'y': 0.39829925833561874,
-				'z': 0.3713808665586383
+				'x': - 0.8411934295244067,
+				'y': 0.40862264911166385,
+				'z': 0.35414847840691477
 			},
 			'orthogVtr': {
-				'x': 0.13120318189722976,
-				'y': - 0.5140820228563722,
-				'z': 0.8476469777188751
+				'x': 0.11420088365847011,
+				'y': - 0.5059151668489191,
+				'z': 0.8549900596637688
 			},
 			'minZoom': 1.8
 		}
@@ -28958,14 +28962,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5092662078041866,
-				'y': - 0.8508203965616609,
-				'z': 0.12943176728841133
+				'x': 0.4965700021524799,
+				'y': - 0.8679966779673101,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.06351631972238359,
-				'y': 0.18714371967273136,
-				'z': 0.9802769533738811
+				'x': 0.1296326588658083,
+				'y': 0.07416121665669606,
+				'z': 0.9887848541009211
 			},
 			'minZoom': 0.5
 		}
@@ -28983,14 +28987,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9484391652576771,
-				'y': 0.10605473776739593,
-				'z': - 0.29868970923419746
+				'x': - 0.9281538776016249,
+				'y': 0.1293025653469737,
+				'z': - 0.34901465024803685
 			},
 			'orthogVtr': {
-				'x': - 0.31578739371507947,
-				'y': - 0.3971332069429623,
-				'z': 0.8617212646290189
+				'x': - 0.371199283023432,
+				'y': - 0.39018359531687696,
+				'z': 0.8425959020957114
 			},
 			'minZoom': 0.5
 		}
@@ -29007,14 +29011,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3023264504878597,
-				'y': 0.48528423233685525,
-				'z': - 0.8204254574186741
+				'x': 0.15150682665501247,
+				'y': 0.3156848299824388,
+				'z': - 0.9366903274806925
 			},
 			'orthogVtr': {
-				'x': - 0.8627518954665208,
-				'y': 0.22664582161089963,
-				'z': 0.4519854404903392
+				'x': - 0.901547445935371,
+				'y': 0.43268025460772913,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 1.8
 		}
@@ -29032,14 +29036,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9040800048780249,
-				'y': - 0.29078847857749796,
-				'z': 0.31317951003591266
+				'x': - 0.06250928891207465,
+				'y': - 0.3021049447570257,
+				'z': 0.9512229975947077
 			},
 			'orthogVtr': {
-				'x': 0.38143368620494106,
-				'y': 0.2185510406778782,
-				'z': - 0.8981891703014052
+				'x': 0.9792573211326256,
+				'y': - 0.20262057893549246,
+				'z': 4.85722573273506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -29057,14 +29061,14 @@ let allStars =
 		'serialNo': 750,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7873934148036791,
-				'y': - 0.5802432457267487,
-				'z': 0.20815711881242344
+				'x': 0.9221945732450884,
+				'y': - 0.3867262197954894,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5593391964447452,
-				'y': - 0.530535907526173,
-				'z': 0.6369233188900585
+				'x': - 0.28706427056142125,
+				'y': - 0.6845388260053791,
+				'z': 0.6700751452323956
 			},
 			'minZoom': 0.5
 		}
@@ -29082,14 +29086,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4793998983632398,
-				'y': 0.8150066099873221,
-				'z': 0.32548419796710293
+				'x': 0.4748212940409872,
+				'y': 0.8800822340697727,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.06670265606174662,
-				'y': - 0.3359699215670816,
-				'z': 0.9395078325785886
+				'x': 0.09390551422370601,
+				'y': - 0.05066383123664949,
+				'z': 0.9942911699310245
 			},
 			'minZoom': 0.5
 		}
@@ -29132,16 +29136,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.33576261501979154,
-				'y': 0.9405504960321992,
-				'z': 0.051266273208173986
+				'x': - 0.9497188142593225,
+				'y': - 0.07337589590066762,
+				'z': - 0.3043848743657297
 			},
 			'orthogVtr': {
-				'x': - 0.8959948330313288,
-				'y': - 0.30211766793749173,
-				'z': - 0.3254507242289878
+				'x': 0.11652230818875092,
+				'y': - 0.9851529316645103,
+				'z': - 0.12608034314351613
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -29156,14 +29160,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.663707628814904,
-				'y': - 0.45631799966122555,
-				'z': - 0.5926770340059376
+				'x': - 0.3058830918874588,
+				'y': - 0.5217072537621747,
+				'z': - 0.7964025837911994
 			},
 			'orthogVtr': {
-				'x': 0.7360828408110416,
-				'y': - 0.25762323758539957,
-				'z': - 0.6259491344506865
+				'x': 0.942741374492986,
+				'y': - 0.04916696788226156,
+				'z': - 0.3298807513152906
 			},
 			'minZoom': 0.5
 		}
@@ -29180,14 +29184,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10598951696483266,
-				'y': 0.8317251880626797,
-				'z': 0.5449765442986162
+				'x': - 0.6692706057908578,
+				'y': 0.7430187455403385,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8226043501195253,
-				'y': - 0.23456952032774905,
-				'z': 0.5179760837120215
+				'x': 0.4898862630921012,
+				'y': 0.44126272457613286,
+				'z': 0.7518634564422617
 			},
 			'minZoom': 0.5
 		}
@@ -29204,14 +29208,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22307754286605797,
-				'y': - 0.5987939734407318,
-				'z': 0.7692088060077722
+				'x': 0.3169031849816911,
+				'y': - 0.5899073710031533,
+				'z': 0.7426854414788322
 			},
 			'orthogVtr': {
-				'x': 0.9704012118439912,
-				'y': 0.06152688931121747,
-				'z': - 0.2335292914034522
+				'x': 0.9439356299175832,
+				'y': 0.1197876219540335,
+				'z': - 0.3076303824375819
 			},
 			'minZoom': 1.8
 		}
@@ -29229,16 +29233,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.34861908138683056,
-				'y': - 0.9173449261978565,
-				'z': 0.19220567752293802
+				'x': - 0.14842374460094396,
+				'y': - 0.9889238555311697,
+				'z': 8.298373728530124e-17
 			},
 			'orthogVtr': {
-				'x': 0.655301162673948,
-				'y': - 0.38517939488895336,
-				'z': - 0.6497824404761581
+				'x': 0.7272724865877022,
+				'y': - 0.1091535058041527,
+				'z': - 0.6776136380144687
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -29254,27 +29258,27 @@ let allStars =
 		'serialNo': 758,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8484265584951681,
-				'y': - 0.0386351571259228,
-				'z': 0.5279012213226071
+				'x': 0.38314319111106593,
+				'y': - 0.05130508840545431,
+				'z': 0.9222630226833003
 			},
 			'orthogVtr': {
-				'x': - 0.5292421911204015,
-				'y': 0.04559316208817797,
-				'z': - 0.8472449272252254
+				'x': - 0.9236483189651287,
+				'y': - 0.030646365184995937,
+				'z': 0.38201385207062855
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6394619113335436,
-				'y': - 0.03992957373327958,
-				'z': 0.7677851868166835
+				'x': 0.9240411383718856,
+				'y': - 0.01460792327984211,
+				'z': 0.38201385207062843
 			},
 			'orthogVtr': {
-				'x': - 0.7687739498549164,
-				'y': - 0.04446392849065635,
-				'z': 0.6379730190906571
+				'x': - 0.3821948411717097,
+				'y': - 0.05794842856190201,
+				'z': 0.9222630226833004
 			},
 			'minZoom': 0.5
 		}
@@ -29292,14 +29296,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6204193653464828,
-				'y': - 0.7614751242391947,
-				'z': 0.18771107124506714
+				'x': 0.4747787672624567,
+				'y': - 0.8801051767582907,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4702230762926777,
-				'y': 0.552725021880982,
-				'z': 0.6880300202087978
+				'x': 0.6169400720749332,
+				'y': 0.3328125485790568,
+				'z': 0.7131765244148809
 			},
 			'minZoom': 0.5
 		}
@@ -29317,14 +29321,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.04786087785915963,
-				'y': 0.4768747034623754,
-				'z': 0.8776672795360565
+				'x': - 0.7255766284030473,
+				'y': 0.2935398312411754,
+				'z': 0.6223929014619051
 			},
 			'orthogVtr': {
-				'x': 0.9975184551473305,
-				'y': 0.022603929489538342,
-				'z': - 0.06667828741138326
+				'x': 0.6862013467665541,
+				'y': 0.3765033703774759,
+				'z': 0.622392901461905
 			},
 			'minZoom': 0.5
 		}
@@ -29342,14 +29346,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5362222377189674,
-				'y': 0.09745333890688423,
-				'z': 0.8384322026923605
+				'x': 0.18509927339597848,
+				'y': - 0.9827198273100431,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18323164184847818,
-				'y': 0.983065423825563,
-				'z': 0.002921969229392654
+				'x': 0.5355804157986982,
+				'y': 0.10087874799556508,
+				'z': 0.8384372942657913
 			},
 			'minZoom': 0.5
 		}
@@ -29367,14 +29371,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.20084006330397675,
-				'y': - 0.978915230560838,
-				'z': 0.03725909752095666
+				'x': 0.05442700204905182,
+				'y': - 0.9919358397106668,
+				'z': 0.11445956205335907
 			},
 			'orthogVtr': {
-				'x': 0.9376254656771895,
-				'y': - 0.18107336026427528,
-				'z': 0.2967674583175142
+				'x': 0.9573483934087236,
+				'y': 0.08441492947855095,
+				'z': 0.2763298270525043
 			},
 			'minZoom': 0.5
 		}
@@ -29391,16 +29395,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7401232132330311,
-				'y': 0.6657669725081934,
-				'z': - 0.09472047060106603
+				'x': - 0.6478150831896806,
+				'y': 0.7617976227266315,
+				'z': 7.120903804148636e-17
 			},
 			'orthogVtr': {
-				'x': - 0.505969008031805,
-				'y': - 0.6440999237710657,
-				'z': - 0.5736990945691114
+				'x': - 0.6197762708002164,
+				'y': - 0.5270434094955284,
+				'z': - 0.5814659221831542
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -29416,14 +29420,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7826981470904913,
-				'y': 0.4296562761746276,
-				'z': - 0.4503099986507782
+				'x': 0.8349756456750922,
+				'y': 0.396196537419608,
+				'z': 0.381895240695896
 			},
 			'orthogVtr': {
-				'x': - 0.4282972470778707,
-				'y': - 0.15315224148990433,
-				'z': - 0.890564910083558
+				'x': 0.31443694509843134,
+				'y': 0.22602749493445073,
+				'z': - 0.9219766694937694
 			},
 			'minZoom': 0.5
 		}
@@ -29441,14 +29445,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6514271554760404,
-				'y': 0.7056579351172909,
-				'z': - 0.2787284336310094
+				'x': - 0.605684756217583,
+				'y': 0.7399853352948135,
+				'z': 0.29251953718387685
 			},
 			'orthogVtr': {
-				'x': 0.6363809053996343,
-				'y': - 0.7082185564418646,
-				'z': - 0.30568908968777897
+				'x': 0.6800617411195182,
+				'y': 0.6722710380726064,
+				'z': - 0.2925195371838767
 			},
 			'minZoom': 0.5
 		}
@@ -29466,14 +29470,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8050096990529201,
-				'y': - 0.5651933346782648,
-				'z': - 0.18032159844563822
+				'x': 0.7152371505010291,
+				'y': - 0.6194129878986927,
+				'z': - 0.32367169935844303
 			},
 			'orthogVtr': {
-				'x': 0.4356543348895807,
-				'y': 0.35686432860897455,
-				'z': 0.8263492914369703
+				'x': 0.5712014825090391,
+				'y': 0.25124331836028024,
+				'z': 0.7814126063474984
 			},
 			'minZoom': 0.5
 		}
@@ -29491,14 +29495,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1870603935969925,
-				'y': 0.3659873655401453,
-				'z': 0.9116258319136873
+				'x': - 0.7181913247498019,
+				'y': 0.6958456876737289,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7461204248283207,
-				'y': - 0.6565784275434705,
-				'z': 0.11049470638247794
+				'x': 0.27547867476953636,
+				'y': 0.28432509948358003,
+				'z': 0.9182977390535556
 			},
 			'minZoom': 0.5
 		}
@@ -29516,14 +29520,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9343351485922338,
-				'y': 0.2873453290783655,
-				'z': - 0.2108328531372048
+				'x': - 0.009269765708964973,
+				'y': 0.8162378574032296,
+				'z': - 0.577641611715678
 			},
 			'orthogVtr': {
-				'x': - 0.35633523644989684,
-				'y': - 0.7640718942878896,
-				'z': 0.5377911672977828
+				'x': - 0.9999355189582859,
+				'y': - 0.01135596431940134,
+				'z': - 1.0755285551056204e-16
 			},
 			'minZoom': 0.5
 		}
@@ -29541,14 +29545,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42155891912435145,
-				'y': - 0.8601614827580449,
-				'z': 0.2870719444428355
+				'x': 0.8674961527542958,
+				'y': - 0.41544352389242284,
+				'z': 0.2736002620838316
 			},
 			'orthogVtr': {
-				'x': 0.8857724614886711,
-				'y': 0.45838509560905594,
-				'z': 0.07273410886082313
+				'x': 0.4579903937655086,
+				'y': 0.881703663796906,
+				'z': - 0.11332893922395632
 			},
 			'minZoom': 0.5
 		}
@@ -29566,14 +29570,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24656544570964903,
-				'y': - 0.2690641586672275,
-				'z': 0.9310262936688196
+				'x': - 0.8466652331182398,
+				'y': - 0.5321259089997747,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8118272919200716,
-				'y': 0.467330606670622,
-				'z': 0.35005507018552273
+				'x': 0.054918612082895515,
+				'y': - 0.08738097265193415,
+				'z': 0.994659998022083
 			},
 			'minZoom': 0.5
 		}
@@ -29591,14 +29595,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.730050241713452,
-				'y': 0.5316787198817452,
-				'z': 0.4293534481042853
+				'x': - 0.09858149080727545,
+				'y': 0.9951289814241242,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4256995840437828,
-				'y': - 0.8452886633701653,
-				'z': 0.3229039171686057
+				'x': - 0.8393301978072362,
+				'y': - 0.08314743487923593,
+				'z': 0.5372255793629608
 			},
 			'minZoom': 0.5
 		}
@@ -29616,14 +29620,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.02254179394309541,
-				'y': - 0.9546557485362489,
-				'z': 0.29685732147366944
+				'x': - 0.23599791404726084,
+				'y': - 0.9075051210939532,
+				'z': 0.3474758117532659
 			},
 			'orthogVtr': {
-				'x': 0.9717414108878222,
-				'y': - 0.04886560231509911,
-				'z': - 0.23093458657404997
+				'x': 0.942918069968844,
+				'y': - 0.30031633403991254,
+				'z': - 0.14392919382480313
 			},
 			'minZoom': 0.5
 		}
@@ -29640,14 +29644,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3800605712518954,
-				'y': 0.1481670291010757,
-				'z': 0.9130172471903497
+				'x': - 0.38904718354749573,
+				'y': 0.15929898507439377,
+				'z': 0.9073401359622694
 			},
 			'orthogVtr': {
-				'x': 0.5867973036815213,
-				'y': - 0.7243984815170699,
-				'z': 0.3618228356086167
+				'x': 0.580878130421504,
+				'y': - 0.7220321751079684,
+				'z': 0.37583259000102004
 			},
 			'minZoom': 1.8
 		}
@@ -29665,14 +29669,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5441814635833276,
-				'y': 0.7765236371358197,
-				'z': 0.3176123040149194
+				'x': - 0.6901327848189892,
+				'y': 0.3089473237737229,
+				'z': 0.6544221041889107
 			},
 			'orthogVtr': {
-				'x': 0.7313312995619742,
-				'y': - 0.25354406622695635,
-				'z': - 0.6331429039025036
+				'x': 0.5955633252179701,
+				'y': 0.7561911819656428,
+				'z': 0.2710705110717856
 			},
 			'minZoom': 0.5
 		}
@@ -29690,14 +29694,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7056948469226426,
-				'y': 0.7023670966117023,
-				'z': - 0.0931409932525725
+				'x': - 0.8081028985970343,
+				'y': 0.5890413442866902,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6381128755401237,
-				'y': - 0.5729267608741078,
-				'z': 0.5143606562949945
+				'x': - 0.5021583058979793,
+				'y': - 0.6889084891691915,
+				'z': 0.522725673148252
 			},
 			'minZoom': 0.5
 		}
@@ -29715,14 +29719,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42454929067150826,
-				'y': - 0.7543494045016275,
-				'z': 0.500714365400434
+				'x': - 0.4601980286189198,
+				'y': - 0.70862224480196,
+				'z': 0.5348572600489696
 			},
 			'orthogVtr': {
-				'x': 0.9033327702867008,
-				'y': 0.3155158444947503,
-				'z': - 0.29058502714166035
+				'x': 0.8857030927679919,
+				'y': - 0.4079801298727996,
+				'z': 0.2215451310459966
 			},
 			'minZoom': 0.5
 		}
@@ -29739,14 +29743,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9859307839756525,
-				'y': 0.16568251699523592,
-				'z': - 0.022131262306487307
+				'x': - 0.28688147283516613,
+				'y': 0.8992226159815295,
+				'z': - 0.3302994209066381
 			},
 			'orthogVtr': {
-				'x': 0.16259780700857646,
-				'y': 0.9199107734584958,
-				'z': - 0.35682786050278326
+				'x': 0.9571815805680598,
+				'y': 0.2551180402680674,
+				'z': - 0.13681449978350915
 			},
 			'minZoom': 0.5
 		}
@@ -29764,14 +29768,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.04327272811439825,
-				'y': - 0.5201458347308104,
-				'z': 0.8529805282734924
+				'x': - 0.06417394927359044,
+				'y': - 0.7042433152360041,
+				'z': 0.7070523723035181
 			},
 			'orthogVtr': {
-				'x': 0.09438339252148709,
-				'y': 0.8478333813136846,
-				'z': 0.5217952977426489
+				'x': 0.0816238814132137,
+				'y': 0.7024346836560743,
+				'z': 0.7070523723035179
 			},
 			'minZoom': 0.5
 		}
@@ -29789,14 +29793,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.596703043004293,
-				'y': 0.7884128045222075,
-				'z': 0.14950159910463803
+				'x': - 0.07091256539466806,
+				'y': 0.05520723179414122,
+				'z': 0.9959535981293381
 			},
 			'orthogVtr': {
-				'x': 0.1623222627125952,
-				'y': 0.06386424301541704,
-				'z': - 0.9846688994235223
+				'x': 0.614308103944484,
+				'y': 0.7890662541435497,
+				'z': 6.245004513516506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -29814,14 +29818,14 @@ let allStars =
 		'serialNo': 780,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8647426861091523,
-				'y': 0.18535368279001996,
-				'z': - 0.4667591446312595
+				'x': - 0.7169932619959495,
+				'y': - 0.04528759672629408,
+				'z': 0.6956074293990573
 			},
 			'orthogVtr': {
-				'x': 0.48944640647016496,
-				'y': 0.10279553793827079,
-				'z': - 0.8659534009249135
+				'x': - 0.6879377589856785,
+				'y': 0.20705541269572827,
+				'z': - 0.6956074293990572
 			},
 			'minZoom': 0.5
 		}
@@ -29838,14 +29842,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.08601057774826144,
-				'y': - 0.5464098991288313,
-				'z': - 0.8330896726340034
+				'x': - 0.2790760097258025,
+				'y': - 0.8822243261368697,
+				'z': - 0.3792055104661191
 			},
 			'orthogVtr': {
-				'x': - 0.36587782416396436,
-				'y': - 0.7604378475433552,
-				'z': 0.5365330351513059
+				'x': - 0.25175579932758313,
+				'y': - 0.3138626072259908,
+				'z': 0.9154830862939157
 			},
 			'minZoom': 0.5
 		}
@@ -29863,14 +29867,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1029720953880683,
-				'y': 0.9946842451609408,
+				'x': - 0.10297209538806829,
+				'y': 0.9946842451609409,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3011970960489531,
-				'y': 0.031180644768273907,
-				'z': 0.9530519800742836
+				'x': 0.30119709604895306,
+				'y': 0.031180644768273896,
+				'z': 0.9530519800742835
 			},
 			'minZoom': 0.5
 		}
@@ -29888,14 +29892,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7908295530433107,
-				'y': - 0.51118220048297,
-				'z': - 0.3365729875416421
+				'x': - 0.6917578011091765,
+				'y': - 0.27618013377262957,
+				'z': - 0.6672298541836459
 			},
 			'orthogVtr': {
-				'x': - 0.07375804395004912,
-				'y': - 0.46631509761910017,
-				'z': 0.8815384170217156
+				'x': - 0.3902855052632838,
+				'y': - 0.6344143331194957,
+				'z': 0.6672298541836454
 			},
 			'minZoom': 0.5
 		}
@@ -29913,14 +29917,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6806308967093404,
-				'y': 0.4004518768627115,
-				'z': 0.6134980658174656
+				'x': - 0.29590649239042466,
+				'y': 0.40414091179249634,
+				'z': 0.8655111040169996
 			},
 			'orthogVtr': {
-				'x': - 0.6986856960457462,
-				'y': - 0.10286806052641234,
-				'z': - 0.7079946753080888
+				'x': - 0.9294404053921289,
+				'y': 0.08725632913928677,
+				'z': - 0.35850643766835166
 			},
 			'minZoom': 0.5
 		}
@@ -29938,16 +29942,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.851176993736934,
-				'y': - 0.5248751290840846,
-				'z': 0.001955556678020941
+				'x': 0.96799366055854,
+				'y': 0.20965893142781622,
+				'z': 0.1379543605364624
 			},
 			'orthogVtr': {
-				'x': 0.5144663510388687,
-				'y': 0.8350241832837081,
-				'z': 0.1950871266386574
+				'x': - 0.22839915528909285,
+				'y': 0.9637439599147715,
+				'z': 0.13795436053646243
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4
 		}
 	},
 	{
@@ -29962,14 +29966,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6277124042558901,
-				'y': - 0.7675510006225668,
-				'z': - 0.12977903908793084
+				'x': - 0.5975769934209085,
+				'y': - 0.8018115345478807,
+				'z': 1.6373205502883072e-17
 			},
 			'orthogVtr': {
-				'x': 0.7710287139174585,
-				'y': 0.6359892568413551,
-				'z': - 0.03213078737240945
+				'x': 0.7946130360596578,
+				'y': - 0.5922120704952702,
+				'z': - 0.13369736902331947
 			},
 			'minZoom': 0.5
 		}
@@ -29986,14 +29990,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.42836373297005614,
-				'y': - 0.7232199730118285,
-				'z': 0.5417170690616352
+				'x': - 0.45563773974530847,
+				'y': - 0.6307734849421267,
+				'z': 0.6281075232902017
 			},
 			'orthogVtr': {
-				'x': 0.23893876090894312,
-				'y': - 0.6688254853252269,
-				'z': - 0.703974956028106
+				'x': 0.18160801003405436,
+				'y': - 0.7566369472063335,
+				'z': - 0.6281075232902015
 			},
 			'minZoom': 0.5
 		}
@@ -30011,14 +30015,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7409188380892817,
-				'y': 0.5872095436162339,
-				'z': - 0.3259205842693019
+				'x': - 0.8015065054899175,
+				'y': - 0.5847081813174287,
+				'z': - 0.12531426238783008
 			},
 			'orthogVtr': {
-				'x': 0.6122005516610218,
-				'y': 0.7900654302889298,
-				'z': 0.03173484533299095
+				'x': - 0.530412633472254,
+				'y': 0.7919184143281949,
+				'z': - 0.30253539181548017
 			},
 			'minZoom': 0.5
 		}
@@ -30036,14 +30040,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8083419316405989,
-				'y': 0.5467775931742652,
-				'z': 0.21821453928210893
+				'x': 0.7418887803561186,
+				'y': 0.6239946601472611,
+				'z': 0.24542147764491787
 			},
 			'orthogVtr': {
-				'x': - 0.5884147987189315,
-				'y': 0.7621825282856018,
-				'z': 0.26989964472878947
+				'x': - 0.6702609129149681,
+				'y': 0.7003703355575382,
+				'z': 0.24542147764491792
 			},
 			'minZoom': 0.5
 		}
@@ -30060,14 +30064,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7543971327542675,
-				'y': 0.4573706007511894,
-				'z': 0.47084721477421565
+				'x': - 0.7608573393536582,
+				'y': 0.4431536704821483,
+				'z': 0.4740368482405899
 			},
 			'orthogVtr': {
-				'x': - 0.41135112861467305,
-				'y': - 0.8883817390054651,
-				'z': 0.20388264955375845
+				'x': - 0.3992754613948841,
+				'y': - 0.8955583760805756,
+				'z': 0.19635249160584894
 			},
 			'minZoom': 1.8
 		}
@@ -30085,14 +30089,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.28910094298464556,
-				'y': - 0.9381865099496507,
-				'z': 0.1903331744964137
+				'x': 0.2812116849550227,
+				'y': - 0.9397037834239279,
+				'z': 0.19461959732645712
 			},
 			'orthogVtr': {
-				'x': - 0.8650901708500497,
-				'y': - 0.17090005656153126,
-				'z': 0.4716059445828657
+				'x': - 0.8676867794202793,
+				'y': - 0.16235010379730672,
+				'z': 0.46985327136912325
 			},
 			'minZoom': 0.5
 		}
@@ -30109,14 +30113,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3818095094444708,
-				'y': - 0.8282665914343038,
-				'z': 0.4101169979549402
+				'x': 0.4713355925891303,
+				'y': - 0.7319702584951181,
+				'z': 0.4919982721892866
 			},
 			'orthogVtr': {
-				'x': - 0.6093798398001391,
-				'y': - 0.55922049603197,
-				'z': - 0.562075304263507
+				'x': - 0.5431068493544563,
+				'y': - 0.6804209361469066,
+				'z': - 0.4919982721892864
 			},
 			'minZoom': 0.5
 		}
@@ -30134,14 +30138,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.30569384114605325,
-				'y': 0.9027486004315486,
-				'z': 0.30264870709165725
+				'x': - 0.9198574655229661,
+				'y': 0.3922527796226119,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9396385258575365,
-				'y': 0.23471703620039625,
-				'z': 0.2489725961658788
+				'x': 0.3608760547778391,
+				'y': 0.8462770701975523,
+				'z': 0.39189742732739336
 			},
 			'minZoom': 0.5
 		}
@@ -30159,16 +30163,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6306300024991802,
-				'y': 0.7758877122361554,
-				'z': 0.017437257491618056
+				'x': - 0.8636641335418981,
+				'y': - 0.17892560142206343,
+				'z': 0.47124292417931885
 			},
 			'orthogVtr': {
-				'x': 0.661962290996555,
-				'y': 0.5494896900834091,
-				'z': - 0.5097715231264213
+				'x': - 0.2999542284863576,
+				'y': 0.9337699345463897,
+				'z': - 0.19519521036742998
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -30184,14 +30188,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8681314219951662,
-				'y': - 0.49633439750298414,
+				'x': - 0.8681314219951664,
+				'y': - 0.49633439750298425,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1892357043098603,
-				'y': 0.3309894738330887,
-				'z': 0.9244651515476646
+				'x': - 0.18923570430986025,
+				'y': 0.33098947383308863,
+				'z': 0.9244651515476645
 			},
 			'minZoom': 0.5
 		}
@@ -30209,16 +30213,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.42334575076264247,
-				'y': - 0.8683876263538071,
-				'z': 0.25822723657045876
+				'x': 0.7844532550940224,
+				'y': 0.2769029936798359,
+				'z': - 0.5549394765769844
 			},
 			'orthogVtr': {
-				'x': 0.8074035692299585,
-				'y': 0.23234833837735075,
-				'z': - 0.542322529541239
+				'x': - 0.46449460585291436,
+				'y': 0.8552236853842742,
+				'z': - 0.22986345749441395
 			},
-			'minZoom': 1.3
+			'minZoom': 2.2
 		}
 	},
 	{
@@ -30234,14 +30238,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.45483716213330655,
-				'y': 0.5294072064278124,
-				'z': 0.7161362759453119
+				'x': - 0.7106388348099948,
+				'y': - 0.1920129876886566,
+				'z': 0.676848180184278
 			},
 			'orthogVtr': {
-				'x': 0.7391796787341924,
-				'y': 0.22409294998660348,
-				'z': - 0.63513443640911
+				'x': 0.498252835386771,
+				'y': 0.5418677449436111,
+				'z': 0.676848180184278
 			},
 			'minZoom': 0.5
 		}
@@ -30259,14 +30263,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4676990557393913,
-				'y': 0.37511633762172053,
-				'z': 0.8003407564967246
+				'x': - 0.9943740780313662,
+				'y': - 0.10592541215057927,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.878414947152045,
-				'y': - 0.09665285034850116,
-				'z': - 0.4680228703165909
+				'x': - 0.03969154896093285,
+				'y': 0.37260414288082233,
+				'z': 0.9271411616626294
 			},
 			'minZoom': 0.5
 		}
@@ -30284,14 +30288,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2081854699903253,
-				'y': - 0.09821963397124482,
-				'z': - 0.9731452684915353
+				'x': - 0.4590717236344012,
+				'y': 0.8065754772972652,
+				'z': - 0.3724099246556526
 			},
 			'orthogVtr': {
-				'x': 0.4108282007628183,
-				'y': - 0.9117034253216971,
-				'z': 0.004129614348913749
+				'x': - 0.037069569952282166,
+				'y': - 0.4362181010268245,
+				'z': - 0.8990770908660191
 			},
 			'minZoom': 0.5
 		}
@@ -30308,14 +30312,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7242100552783529,
-				'y': - 0.33829855378844664,
-				'z': 0.6008942372317866
+				'x': - 0.8253467464671991,
+				'y': - 0.08161033595293316,
+				'z': 0.5586971461907231
 			},
 			'orthogVtr': {
-				'x': 0.46800814880728075,
-				'y': - 0.8811041762546998,
-				'z': 0.06799855319423487
+				'x': 0.2496288837700909,
+				'y': - 0.9402819970490113,
+				'z': 0.23141993521134133
 			},
 			'minZoom': 0.5
 		}
@@ -30333,14 +30337,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.536766764514688,
-				'y': 0.8427600078642953,
-				'z': 0.04045997598870328
+				'x': 0.4536117841986367,
+				'y': 0.8068283222552335,
+				'z': 0.37850285024413605
 			},
 			'orthogVtr': {
-				'x': 0.14593169695924638,
-				'y': - 0.04550145404149203,
-				'z': - 0.9882477207171816
+				'x': 0.3219487053881431,
+				'y': 0.2476749312750937,
+				'z': - 0.9137867144562655
 			},
 			'minZoom': 0.5
 		}
@@ -30358,16 +30362,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7715003921788124,
-				'y': - 0.5959208548020015,
-				'z': 0.22285753224872273
+				'x': 0.3169171084052506,
+				'y': 0.3240876366293355,
+				'z': 0.8913645439347846
 			},
 			'orthogVtr': {
-				'x': - 0.12809600896064963,
-				'y': - 0.48859609288683137,
-				'z': - 0.8630557748512409
+				'x': 0.7149720197628457,
+				'y': - 0.6991530669004016,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 2.2
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -30383,14 +30387,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22987186020662154,
-				'y': 0.8082759386831782,
-				'z': - 0.5420783475024388
+				'x': 0.23664712457803494,
+				'y': 0.6779202264727267,
+				'z': - 0.6960045294163791
 			},
 			'orthogVtr': {
-				'x': 0.05705839112907138,
-				'y': - 0.5672289351721281,
-				'z': - 0.8215812042064108
+				'x': 0.00974015102750836,
+				'y': - 0.7179713256738365,
+				'z': - 0.6960045294163791
 			},
 			'minZoom': 0.5
 		}
@@ -30408,14 +30412,14 @@ let allStars =
 		'serialNo': 804,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.73897973470339,
-				'y': - 0.14859193285001354,
-				'z': - 0.6571372681484475
+				'x': 0.6952756089704191,
+				'y': - 0.13473810600447556,
+				'z': - 0.706001041331484
 			},
 			'orthogVtr': {
-				'x': 0.6278481928428838,
-				'y': - 0.20189377209624593,
-				'z': 0.7516951187367616
+				'x': 0.6759262009488761,
+				'y': - 0.2113913444530795,
+				'z': 0.7060010413314833
 			},
 			'minZoom': 0.5
 		}
@@ -30433,16 +30437,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5404294038586529,
-				'y': - 0.4321819565988103,
-				'z': 0.7219105317388056
+				'x': - 0.9874318008196908,
+				'y': 0.15804568557851345,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8314569182912241,
-				'y': - 0.40576152459298376,
-				'z': 0.37952203913032256
+				'x': - 0.09144936445564113,
+				'y': - 0.5713538480833188,
+				'z': 0.8155929094965474
 			},
-			'minZoom': 1.3
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -30458,14 +30462,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6166201087851522,
-				'y': 0.6725307080015837,
-				'z': - 0.40924575530685214
+				'x': - 0.21910237455053183,
+				'y': 0.863720658194898,
+				'z': - 0.4538510483338017
 			},
 			'orthogVtr': {
-				'x': 0.7793113543403283,
-				'y': 0.5951261439049949,
-				'z': - 0.19621081987753608
+				'x': 0.9692990740882239,
+				'y': 0.24588473920052895,
+				'z': - 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -30483,14 +30487,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06973870449117063,
-				'y': 0.8623757383286464,
-				'z': - 0.5014425181793174
+				'x': - 0.38762729752444997,
+				'y': 0.796182687105825,
+				'z': - 0.4645839073481124
 			},
 			'orthogVtr': {
-				'x': 0.9975604204472839,
-				'y': - 0.05871641907751444,
-				'z': 0.03775698197356459
+				'x': 0.9218109120426812,
+				'y': 0.33650061022249617,
+				'z': - 0.19243695528387392
 			},
 			'minZoom': 0.5
 		}
@@ -30508,14 +30512,14 @@ let allStars =
 		'serialNo': 808,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12834847677940686,
-				'y': - 0.7453303937358566,
-				'z': 0.6542241761674351
+				'x': 0.6761248664224422,
+				'y': - 0.7367870554001574,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7703354922325314,
-				'y': 0.340538379156492,
-				'z': 0.5390888996523053
+				'x': - 0.3908263899610219,
+				'y': - 0.358648321479054,
+				'z': 0.8477181810072806
 			},
 			'minZoom': 0.5
 		}
@@ -30533,14 +30537,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.963258148451663,
-				'y': 0.1235282402782758,
-				'z': - 0.2384837799415852
+				'x': 0.8826882881131525,
+				'y': 0.46995891951092095,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.018530789152043176,
-				'y': 0.8552684023520273,
-				'z': 0.5178538112166533
+				'x': - 0.3860971856061578,
+				'y': 0.7251771371052484,
+				'z': 0.570129005652966
 			},
 			'minZoom': 0.5
 		}
@@ -30558,14 +30562,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8074887109711392,
-				'y': 0.5223476912453238,
-				'z': - 0.2740709234939891
+				'x': - 0.9585344303562242,
+				'y': 0.03691844209732381,
+				'z': 0.2825752544982938
 			},
 			'orthogVtr': {
-				'x': - 0.5449234752469854,
-				'y': - 0.48263002379137854,
-				'z': 0.685657834681324
+				'x': 0.17375660575285365,
+				'y': - 0.7102224151963196,
+				'z': 0.6821970118008098
 			},
 			'minZoom': 0.5
 		}
@@ -30583,14 +30587,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.873216310746125,
-				'y': 0.47828514878342504,
-				'z': 0.09346973360475597
+				'x': 0.9900852019693243,
+				'y': 0.140468120373851,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4859896181055609,
-				'y': 0.8404119160204995,
-				'z': 0.23983724169603932
+				'x': - 0.1357347674725403,
+				'y': 0.9567223104405307,
+				'z': 0.2574072524318389
 			},
 			'minZoom': 0.5
 		}
@@ -30607,16 +30611,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.34456277695915466,
-				'y': - 0.5319395225040663,
-				'z': 0.7735094292459156
+				'x': 0.347917585591618,
+				'y': - 0.7614421650316345,
+				'z': 0.5469544614938582
 			},
 			'orthogVtr': {
-				'x': 0.8384842392114409,
-				'y': - 0.5449244459833683,
-				'z': - 0.0012364318544119124
+				'x': 0.8370977722511821,
+				'y': - 0.010398881866430287,
+				'z': - 0.546954461493858
 			},
-			'minZoom': 2
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -30632,14 +30636,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.25796769372326656,
-				'y': - 0.27428331806391715,
-				'z': - 0.926402358819831
+				'x': 0.40241668418568277,
+				'y': - 0.9154566140943002,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3325081552109742,
-				'y': - 0.875077567986617,
-				'z': 0.3516782289605405
+				'x': - 0.1231658092804444,
+				'y': - 0.05414126219921231,
+				'z': 0.9909081224572588
 			},
 			'minZoom': 0.5
 		}
@@ -30657,16 +30661,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.02338061971665245,
-				'y': 0.8888234678624014,
-				'z': - 0.4576529138973335
+				'x': 0.10489597843750242,
+				'y': 0.8658680880381854,
+				'z': - 0.48915160004311176
 			},
 			'orthogVtr': {
-				'x': - 0.95739468961281,
-				'y': 0.1118936566707583,
-				'z': 0.2662239994779543
+				'x': - 0.9519181050829859,
+				'y': 0.229782074024925,
+				'z': 0.20261322679435684
 			},
-			'minZoom': 1.8
+			'minZoom': 2.1
 		}
 	},
 	{
@@ -30681,16 +30685,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19306603183203813,
-				'y': - 0.9808776842061869,
-				'z': 0.024586093202017975
+				'x': 0.3120542859865447,
+				'y': - 0.9498926563643034,
+				'z': 0.018057241832435098
 			},
 			'orthogVtr': {
-				'x': - 0.9811180985448485,
-				'y': 0.1932863800723915,
-				'z': 0.0069030418115330686
+				'x': - 0.9499943886871421,
+				'y': - 0.3117444425813369,
+				'z': 0.0180572418324351
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -30705,14 +30709,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5028559242339242,
-				'y': - 0.8549691377590445,
-				'z': - 0.12713651301810097
+				'x': 0.7286063033015,
+				'y': - 0.6127148063139981,
+				'z': 0.3061264786210476
 			},
 			'orthogVtr': {
-				'x': - 0.5727919487319733,
-				'y': - 0.21944888037005938,
-				'z': - 0.7897794453973563
+				'x': - 0.22380248403145236,
+				'y': - 0.6353822500980938,
+				'z': - 0.7390546964884501
 			},
 			'minZoom': 0.5
 		}
@@ -30730,14 +30734,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8293233826643983,
-				'y': 0.5302736868156656,
-				'z': 0.17616056322855497
+				'x': - 0.44477972602697596,
+				'y': 0.033513609661600996,
+				'z': 0.8950127559330191
 			},
 			'orthogVtr': {
-				'x': - 0.00789610032987878,
-				'y': 0.3041122858116662,
-				'z': - 0.9526034690352457
+				'x': - 0.7000075833515716,
+				'y': 0.610369808622711,
+				'z': - 0.37072642200437733
 			},
 			'minZoom': 0.5
 		}
@@ -30754,14 +30758,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.11795826563704137,
-				'y': - 0.7493825292735767,
-				'z': - 0.6515456026921203
+				'x': - 0.3528957800884791,
+				'y': - 0.9356626359942689,
+				'z': 1.1917733844715603e-16
 			},
 			'orthogVtr': {
-				'x': 0.396220852466329,
-				'y': 0.5661152819694093,
-				'z': - 0.7228571944662042
+				'x': 0.21533621329675853,
+				'y': - 0.08121649625552035,
+				'z': - 0.973156819828639
 			},
 			'minZoom': 0.5
 		}
@@ -30779,16 +30783,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06955418578164052,
-				'y': 0.9424102809744184,
-				'z': - 0.3271468745899478
+				'x': 0.73340937049305,
+				'y': 0.5972196910825276,
+				'z': - 0.324714237224484
 			},
 			'orthogVtr': {
-				'x': - 0.9847544929676143,
-				'y': 0.11727659723949879,
-				'z': 0.1284709629450225
+				'x': - 0.6608251595184903,
+				'y': 0.73838985538105,
+				'z': - 0.134501040954016
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -30804,14 +30808,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4633077224037493,
-				'y': 0.869777205302117,
-				'z': 0.16980449787296373
+				'x': 0.7327499938889759,
+				'y': 0.5547046338492111,
+				'z': 0.3941829722881476
 			},
 			'orthogVtr': {
-				'x': 0.7005192872724728,
-				'y': - 0.47680799529089163,
-				'z': 0.5309678556993331
+				'x': 0.4104372838027618,
+				'y': - 0.8222901072144142,
+				'z': 0.3941829722881477
 			},
 			'minZoom': 0.5
 		}
@@ -30828,14 +30832,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.17451630501495158,
-				'y': - 0.545364144522943,
-				'z': - 0.81983047586235
+				'x': - 0.9817695181821344,
+				'y': 0.1900752828971186,
+				'z': 1.0063097834901439e-16
 			},
 			'orthogVtr': {
-				'x': 0.9721879961906608,
-				'y': - 0.22750411757859795,
-				'z': - 0.0556091408634575
+				'x': - 0.10832383773529683,
+				'y': - 0.5595101075745087,
+				'z': - 0.8217142968819875
 			},
 			'minZoom': 0.5
 		}
@@ -30853,14 +30857,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6431143548336439,
-				'y': - 0.7382550985357885,
-				'z': - 0.20342894605443798
+				'x': - 0.2923170882481993,
+				'y': - 0.9563214521896362,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6307805117929961,
-				'y': - 0.661336086506763,
-				'z': 0.4058947235750739
+				'x': 0.8520744376925189,
+				'y': - 0.2604520875556054,
+				'z': 0.4540196721717078
 			},
 			'minZoom': 0.5
 		}
@@ -30878,14 +30882,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6054884104505925,
-				'y': 0.6397447799969136,
-				'z': - 0.473403000916466
+				'x': 0.7256827931030447,
+				'y': 0.2919988871260213,
+				'z': - 0.6229936867347283
 			},
 			'orthogVtr': {
-				'x': 0.43145720622558337,
-				'y': - 0.7637034030982053,
-				'z': - 0.4802101532581696
+				'x': 0.16172822817348426,
+				'y': - 0.9524982526777906,
+				'z': - 0.25805243431834024
 			},
 			'minZoom': 0.5
 		}
@@ -30903,14 +30907,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8167774239580619,
-				'y': - 0.12186993700906884,
-				'z': - 0.5639347109070678
+				'x': 0.8631755513015091,
+				'y': 0.4393307482357945,
+				'z': - 0.24883018564859188
 			},
 			'orthogVtr': {
-				'x': - 0.3543816343991613,
-				'y': - 0.8772935492901337,
-				'z': - 0.3236814569518918
+				'x': 0.21826513858682056,
+				'y': - 0.7690804553668303,
+				'z': - 0.6007292089206457
 			},
 			'minZoom': 0.5
 		}
@@ -30928,14 +30932,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.08863469151809433,
-				'y': - 0.9496516148979985,
-				'z': 0.300509071046309
+				'x': 0.2824402898540806,
+				'y': - 0.868690099249243,
+				'z': 0.4069459351480038
 			},
 			'orthogVtr': {
-				'x': 0.8393455657914044,
-				'y': 0.2336551619383916,
-				'z': 0.4908200143493042
+				'x': 0.7953518529690766,
+				'y': 0.44923316423119636,
+				'z': 0.40694593514800387
 			},
 			'minZoom': 0.5
 		}
@@ -30953,14 +30957,14 @@ let allStars =
 		'serialNo': 826,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5188732985393558,
-				'y': 0.7266641981049781,
-				'z': - 0.45025508687336085
+				'x': - 0.4692512997872049,
+				'y': 0.741443708761142,
+				'z': - 0.4796503355430304
 			},
 			'orthogVtr': {
-				'x': 0.8183571999974639,
-				'y': 0.2699856434971407,
-				'z': - 0.5073452922002388
+				'x': 0.8477860722923086,
+				'y': 0.22626164332612575,
+				'z': - 0.4796503355430305
 			},
 			'minZoom': 0.5
 		}
@@ -30977,16 +30981,16 @@ let allStars =
 		'serialNo': 827,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8596348217413052,
-				'y': 0.4051321832767947,
-				'z': 0.3112810423446505
+				'x': - 0.4664223733575535,
+				'y': - 0.49895211631080966,
+				'z': 0.730408759025021
 			},
 			'orthogVtr': {
-				'x': 0.11061685085184003,
-				'y': 0.7424034242716846,
-				'z': - 0.6607579495831277
+				'x': - 0.7305191880259482,
+				'y': 0.6828921700575495,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -31002,14 +31006,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5579523067575625,
-				'y': - 0.8061724552306444,
-				'z': - 0.19691418387538587
+				'x': 0.609310614302295,
+				'y': - 0.748235278824925,
+				'z': - 0.26245864973428923
 			},
 			'orthogVtr': {
-				'x': - 0.5352715856604231,
-				'y': - 0.5309297926521864,
-				'z': 0.6569610984364921
+				'x': - 0.4759905695810251,
+				'y': - 0.6098724783264825,
+				'z': 0.6336312317506494
 			},
 			'minZoom': 0.5
 		}
@@ -31026,14 +31030,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.016880131315450853,
-				'y': 0.9094532816515155,
-				'z': - 0.41546334334097706
+				'x': 0.2736880926250629,
+				'y': 0.8269461262609352,
+				'z': - 0.4911770884490527
 			},
 			'orthogVtr': {
-				'x': - 0.92815951307647,
-				'y': 0.1687660313532938,
-				'z': 0.3317196782630016
+				'x': - 0.8870512096281882,
+				'y': 0.41442411742981977,
+				'z': 0.20345221156252713
 			},
 			'minZoom': 1.8
 		}
@@ -31051,14 +31055,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1834922974883734,
-				'y': - 0.3547056455123661,
-				'z': - 0.9167957688624516
+				'x': 0.18589538597371227,
+				'y': 0.683736696275512,
+				'z': - 0.7056536229907227
 			},
 			'orthogVtr': {
-				'x': - 0.2732700992791831,
-				'y': - 0.877464451339297,
-				'z': 0.3941821780291089
+				'x': - 0.2716410791307178,
+				'y': - 0.654418893743729,
+				'z': - 0.705653622990723
 			},
 			'minZoom': 0.5
 		}
@@ -31076,14 +31080,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22556626272443675,
-				'y': - 0.08910896019232593,
-				'z': 0.9701440379314676
+				'x': 0.13677214204502994,
+				'y': - 0.990602534400359,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.11069023604983431,
-				'y': 0.9870156404145022,
-				'z': 0.11639500513502371
+				'x': 0.21077440166360772,
+				'y': 0.029101547192428325,
+				'z': 0.977101454074425
 			},
 			'minZoom': 0.5
 		}
@@ -31101,14 +31105,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.09836389037001236,
-				'y': 0.5149036864827482,
-				'z': 0.8515860136931278
+				'x': 0.6859626679284848,
+				'y': 0.40117342174849746,
+				'z': 0.6070544488684994
 			},
 			'orthogVtr': {
-				'x': - 0.9940164202088589,
-				'y': 0.009994362953288705,
-				'z': 0.10877255657712183
+				'x': - 0.7260849239462239,
+				'y': 0.3229327783408934,
+				'z': 0.6070544488684995
 			},
 			'minZoom': 0.5
 		}
@@ -31126,14 +31130,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4203510187746728,
-				'y': - 0.7315702256322142,
-				'z': 0.5367588154688528
+				'x': 0.1662857718504615,
+				'y': - 0.9084695383288371,
+				'z': 0.38344770179085147
 			},
 			'orthogVtr': {
-				'x': - 0.838970820710152,
-				'y': 0.5386777403634652,
-				'z': 0.07716381298151057
+				'x': - 0.9235345467648015,
+				'y': - 0.007197285825007671,
+				'z': 0.38344770179085147
 			},
 			'minZoom': 0.5
 		}
@@ -31151,14 +31155,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2602995453527259,
-				'y': 0.6514095634710272,
-				'z': - 0.712677856613807
+				'x': - 0.9357293665052508,
+				'y': - 0.35271880111454534,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9322246355348918,
-				'y': - 0.3617463290832966,
-				'z': 0.009839832142766014
+				'x': 0.24740488489251666,
+				'y': - 0.6563415828111705,
+				'z': 0.7127457818915859
 			},
 			'minZoom': 0.5
 		}
@@ -31176,16 +31180,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3833273410388535,
-				'y': 0.7690091227643827,
-				'z': - 0.5115516774649822
+				'x': - 0.8359081973796502,
+				'y': 0.5488692791125258,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8230159090344967,
-				'y': - 0.03303687606524833,
-				'z': 0.5670567681422829
+				'x': - 0.35433391379502477,
+				'y': - 0.5396378234719024,
+				'z': 0.7637005283572926
 			},
-			'minZoom': 0.7
+			'minZoom': 0.9
 		}
 	},
 	{
@@ -31200,14 +31204,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8822885054351869,
-				'y': 0.39729991889519606,
-				'z': 0.2524277473314187
+				'x': - 0.6734944250187822,
+				'y': - 0.2503498143772618,
+				'z': 0.6955071745926783
 			},
 			'orthogVtr': {
-				'x': - 0.11060994826012038,
-				'y': - 0.6962470758760795,
-				'z': 0.709228770341349
+				'x': 0.5805797334955658,
+				'y': - 0.7615327876469873,
+				'z': 0.28808850444407946
 			},
 			'minZoom': 1.8
 		}
@@ -31225,14 +31229,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09057716029106899,
-				'y': - 0.4069762903956079,
-				'z': - 0.908936783879625
+				'x': - 0.21419832310189868,
+				'y': - 0.33219660859768996,
+				'z': - 0.9185665417467197
 			},
 			'orthogVtr': {
-				'x': - 0.8625610499664842,
-				'y': 0.4882520051711251,
-				'z': - 0.1326590160037835
+				'x': - 0.8404373059699412,
+				'y': 0.5419087882051628,
+				'z': - 1.942890293094024e-16
 			},
 			'minZoom': 0.5
 		}
@@ -31250,14 +31254,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1732416560252929,
-				'y': 0.49934503040837747,
-				'z': - 0.8489062782333928
+				'x': 0.8502706811968438,
+				'y': 0.4020006954319838,
+				'z': - 0.339757574704754
 			},
 			'orthogVtr': {
-				'x': - 0.959420491832388,
-				'y': - 0.10914794044184707,
-				'z': - 0.2599981672039279
+				'x': - 0.4770116562803705,
+				'y': 0.31568049222028577,
+				'z': - 0.8202473447712073
 			},
 			'minZoom': 0.5
 		}
@@ -31275,14 +31279,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.753324888577468,
-				'y': - 0.6573081371557051,
-				'z': 0.021157151950156456
+				'x': 0.8999892158911204,
+				'y': - 0.3911570043830437,
+				'z': 0.1923944105263197
 			},
 			'orthogVtr': {
-				'x': - 0.5604427987871162,
-				'y': - 0.6584778693729462,
-				'z': - 0.5023054497352473
+				'x': - 0.26760779088486436,
+				'y': - 0.8441820239421839,
+				'z': - 0.464481195217418
 			},
 			'minZoom': 0.5
 		}
@@ -31299,14 +31303,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6226622868417158,
-				'y': 0.7294386970356115,
-				'z': - 0.28321522524757425
+				'x': - 0.5918184573105123,
+				'y': 0.7377904273644079,
+				'z': - 0.32467860859017145
 			},
 			'orthogVtr': {
-				'x': - 0.5731070461935486,
-				'y': - 0.17869623841168494,
-				'z': 0.799759943971202
+				'x': - 0.6049057145028924,
+				'y': - 0.14027987612248818,
+				'z': 0.783843500270816
 			},
 			'minZoom': 1.8
 		}
@@ -31324,14 +31328,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.43698701747177504,
-				'y': - 0.32210844664852073,
-				'z': 0.839814559982619
+				'x': 0.37825682414123213,
+				'y': - 0.6702962172059138,
+				'z': 0.6384549758518852
 			},
 			'orthogVtr': {
-				'x': 0.056855674246228186,
-				'y': 0.9417039954703093,
-				'z': 0.3316037050777072
+				'x': 0.22607962341498097,
+				'y': 0.7357059519172785,
+				'z': 0.6384549758518852
 			},
 			'minZoom': 0.5
 		}
@@ -31348,16 +31352,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3104291108772295,
-				'y': 0.38077821269403755,
-				'z': - 0.8710004132361288
+				'x': - 0.23942017348850864,
+				'y': 0.34687835675744005,
+				'z': - 0.9068370229208722
 			},
 			'orthogVtr': {
-				'x': - 0.8086061228486187,
-				'y': 0.37596666989840494,
-				'z': 0.45255408651036233
+				'x': - 0.8323989880550283,
+				'y': 0.40745354305763504,
+				'z': 0.37562419375586686
 			},
-			'minZoom': 1.8
+			'minZoom': 3.2
 		}
 	},
 	{
@@ -31373,16 +31377,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.41960377784841785,
-				'y': 0.9014837507701194,
-				'z': - 0.10611181231499535
+				'x': 0.9793502791363765,
+				'y': 0.005064239261821313,
+				'z': 0.20210735819410527
 			},
 			'orthogVtr': {
-				'x': - 0.885665121343061,
-				'y': 0.3810016287061688,
-				'z': - 0.26539602815345203
+				'x': 0.036647896307762814,
+				'y': 0.9786774481206845,
+				'z': - 0.2021073581941052
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -31398,14 +31402,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7323236691288774,
-				'y': - 0.5508374356650306,
-				'z': 0.40035005071011515
+				'x': 0.30772573486694704,
+				'y': - 0.9514751032478975,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5517060245100424,
-				'y': 0.8245683376121343,
-				'z': 0.12532964185253948
+				'x': - 0.8637027069238895,
+				'y': - 0.27933841809151155,
+				'z': 0.41950885834565826
 			},
 			'minZoom': 0.5
 		}
@@ -31423,16 +31427,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6999812964259013,
-				'y': - 0.3663858724718308,
-				'z': - 0.6130151524285266
+				'x': 0.20970617095733987,
+				'y': - 0.9462768405052046,
+				'z': - 0.2461370816961532
 			},
 			'orthogVtr': {
-				'x': 0.31560707406067656,
-				'y': 0.9287033918027112,
-				'z': - 0.19468483468672795
+				'x': 0.7386507716137836,
+				'y': 0.3182589175754429,
+				'z': - 0.5942274808337877
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -31448,14 +31452,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9264906488816406,
-				'y': - 0.16270475045499522,
-				'z': 0.3393261583112252
+				'x': 0.9097223865445013,
+				'y': - 0.16232660471449858,
+				'z': 0.3821717582732142
 			},
 			'orthogVtr': {
-				'x': 0.3432121097881365,
-				'y': - 0.004476531032186926,
-				'z': - 0.939247256245497
+				'x': 0.3854668003734227,
+				'y': - 0.011956109424361802,
+				'z': - 0.9226442419791655
 			},
 			'minZoom': 0.5
 		}
@@ -31473,14 +31477,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.06022522686534282,
-				'y': 0.997626209122889,
-				'z': - 0.033389652889960535
+				'x': - 0.06649193166951445,
+				'y': 0.9977869627444813,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.18551098385145923,
-				'y': 0.02168111966566195,
-				'z': 0.9824029743035734
+				'x': - 0.18335819071799053,
+				'y': - 0.012218881127422164,
+				'z': 0.9829702298852286
 			},
 			'minZoom': 0.5
 		}
@@ -31498,27 +31502,27 @@ let allStars =
 		'serialNo': 848,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6607964067373956,
-				'y': 0.14448009360943165,
-				'z': - 0.7365280791616544
+				'x': 0.40485867874656023,
+				'y': 0.21226547884455282,
+				'z': - 0.889400256765469
 			},
 			'orthogVtr': {
-				'x': 0.7448880281381505,
-				'y': - 0.246703963098035,
-				'z': 0.6199023956464286
+				'x': 0.9097249671544609,
+				'y': - 0.1915220857983732,
+				'z': 0.3684016487303707
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.05762000412655077,
-				'y': 0.2662122654787681,
-				'z': - 0.9621907112590093
+				'x': 0.025903973914621133,
+				'y': 0.2694000605302326,
+				'z': - 0.9626799008609962
 			},
 			'orthogVtr': {
-				'x': 0.9940774621452053,
-				'y': - 0.10425148711806778,
-				'z': 0.030685936332780155
+				'x': 0.9954089861740381,
+				'y': - 0.09571285307613461,
+				'z': - 1.8388068845354155e-16
 			},
 			'minZoom': 0.5
 		}
@@ -31536,13 +31540,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6511372340338837,
+				'x': - 0.6511372340338838,
 				'y': - 0.7589600137390001,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4328818488553301,
-				'y': - 0.37138384713909905,
+				'x': 0.43288184885533004,
+				'y': - 0.371383847139099,
 				'z': 0.8213935372376349
 			},
 			'minZoom': 0.5
@@ -31561,14 +31565,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9964156190146467,
-				'y': 0.0492452394516423,
-				'z': 0.06878096084679566
+				'x': - 0.5680428510374281,
+				'y': 0.7895492278735083,
+				'z': 0.23224843626947644
 			},
 			'orthogVtr': {
-				'x': - 0.06454020669571495,
-				'y': - 0.9681794870542311,
-				'z': - 0.24179132028896355
+				'x': - 0.8211801528787321,
+				'y': - 0.5625021151298817,
+				'z': - 0.09620045214276057
 			},
 			'minZoom': 0.5
 		}
@@ -31585,14 +31589,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8844062966995598,
-				'y': 0.4479334622841936,
-				'z': - 0.13107675508748676
+				'x': 0.8627777646920121,
+				'y': 0.5055833549011034,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.08553445651304036,
-				'y': 0.43165118112904216,
-				'z': 0.897976121385709
+				'x': - 0.21237977692300672,
+				'y': 0.3624259925156409,
+				'z': 0.9074922756162648
 			},
 			'minZoom': 0.5
 		}
@@ -31610,14 +31614,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.44033857760163386,
-				'y': - 0.2754892282279136,
-				'z': 0.8545218675997464
+				'x': - 0.3979306569793582,
+				'y': - 0.1936322295005425,
+				'z': 0.8967484329145079
 			},
 			'orthogVtr': {
-				'x': 0.3964060856578154,
-				'y': 0.7943175862763695,
-				'z': 0.46034963602193824
+				'x': 0.438961319374222,
+				'y': 0.8181328146677522,
+				'z': 0.37144536295000885
 			},
 			'minZoom': 0.5
 		}
@@ -31635,14 +31639,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4253375267071372,
-				'y': 0.8784681446499494,
-				'z': 0.21767339573299047
+				'x': - 0.396655048674949,
+				'y': 0.9179677403703651,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.08164229151940323,
-				'y': - 0.2767762047177641,
-				'z': 0.9574599045064451
+				'x': - 0.1739029837310383,
+				'y': - 0.07514370434055041,
+				'z': 0.981891631468271
 			},
 			'minZoom': 0.5
 		}
@@ -31659,14 +31663,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6421082727170702,
-				'y': 0.5055801345553079,
-				'z': - 0.5762687685892214
+				'x': - 0.015703283198521177,
+				'y': - 0.019240589101116513,
+				'z': - 0.9996915557449855
 			},
 			'orthogVtr': {
-				'x': - 0.4337568411720882,
-				'y': 0.38020716689710155,
-				'z': 0.8168828024732138
+				'x': - 0.7747266860332582,
+				'y': 0.6322962612161532,
+				'z': - 1.8388068845354155e-16
 			},
 			'minZoom': 1.8
 		}
@@ -31684,14 +31688,14 @@ let allStars =
 		'serialNo': 855,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9500924906158089,
-				'y': - 0.31196836261943167,
+				'x': 0.9500924906158088,
+				'y': - 0.3119683626194317,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.07295801180715247,
-				'y': 0.22219195102419503,
-				'z': 0.9722694407484013
+				'x': 0.0729580118071525,
+				'y': 0.22219195102419506,
+				'z': 0.9722694407484014
 			},
 			'minZoom': 0.5
 		}
@@ -31709,14 +31713,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06522094047825835,
-				'y': 0.9957947006258091,
-				'z': 0.06433617278550749
+				'x': 0.49715734240953924,
+				'y': 0.8555252000507649,
+				'z': 0.1446070847724377
 			},
 			'orthogVtr': {
-				'x': - 0.9779824959640944,
-				'y': 0.07659610162247861,
-				'z': - 0.19412180404086316
+				'x': - 0.8447118505012893,
+				'y': 0.5153160978043522,
+				'z': - 0.14460708477243767
 			},
 			'minZoom': 0.5
 		}
@@ -31734,14 +31738,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49163049643290146,
-				'y': 0.4518162205300761,
-				'z': 0.7444202830680104
+				'x': - 0.9423393457277969,
+				'y': 0.3346588673460001,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8303845061704058,
-				'y': - 0.5006660750366212,
-				'z': - 0.24453027055879145
+				'x': 0.20793155268991156,
+				'y': 0.5854979575825607,
+				'z': 0.783553834182829
 			},
 			'minZoom': 0.5
 		}
@@ -31758,14 +31762,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4888465036452123,
-				'y': 0.5083853118600719,
-				'z': - 0.7089241641803367
+				'x': - 0.4903282292006602,
+				'y': 0.5097822685980957,
+				'z': - 0.706894805662005
 			},
 			'orthogVtr': {
-				'x': - 0.5160963343301859,
-				'y': 0.48663899525817605,
-				'z': 0.7048596044497502
+				'x': - 0.5146887973175134,
+				'y': 0.48517540708895013,
+				'z': 0.7068948056620045
 			},
 			'minZoom': 1.8
 		}
@@ -31782,14 +31786,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32920789280030865,
-				'y': 0.6143217174605635,
-				'z': 0.7170990104401792
+				'x': - 0.10653742796903826,
+				'y': 0.8455265556187257,
+				'z': 0.5231965406855018
 			},
 			'orthogVtr': {
-				'x': - 0.7621258029223386,
-				'y': 0.6212294350106999,
-				'z': - 0.18231360233473434
+				'x': - 0.8233245730596047,
+				'y': 0.22000460724935672,
+				'z': - 0.5231965406855017
 			},
 			'minZoom': 1.8
 		}
@@ -31807,14 +31811,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9314217873657532,
-				'y': 0.34800644050359353,
-				'z': - 0.10651277570509646
+				'x': - 0.8450216176979282,
+				'y': 0.4917441228126302,
+				'z': - 0.2100623319455764
 			},
 			'orthogVtr': {
-				'x': - 0.3482633547529394,
-				'y': - 0.7672973218713267,
-				'z': 0.5384862631352056
+				'x': - 0.5241873480603696,
+				'y': - 0.6841354986127591,
+				'z': 0.5071353307267288
 			},
 			'minZoom': 0.5
 		}
@@ -31831,14 +31835,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.359137080156751,
-				'y': 0.8149132454375635,
-				'z': 0.4549032425328499
+				'x': - 0.1077069778984368,
+				'y': 0.994182682866678,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6047685371103395,
-				'y': - 0.5744440858259884,
-				'z': 0.5516058454920184
+				'x': 0.6950709551794568,
+				'y': 0.0753020479007866,
+				'z': 0.7149866913781441
 			},
 			'minZoom': 0.5
 		}
@@ -31856,14 +31860,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5886671889747993,
-				'y': 0.8010704775721876,
-				'z': - 0.10842984177234193
+				'x': 0.5311347419908868,
+				'y': 0.8472873691081876,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4009005086831407,
-				'y': 0.40577744228287527,
-				'z': 0.8213546429356609
+				'x': - 0.4744956934347952,
+				'y': 0.2974447122627849,
+				'z': 0.8284808266090062
 			},
 			'minZoom': 0.5
 		}
@@ -31881,14 +31885,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45262776563245194,
-				'y': - 0.7560680726037482,
-				'z': - 0.47274641761501257
+				'x': - 0.6826002617551639,
+				'y': - 0.7307919557930164,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5763722938074489,
-				'y': - 0.15645870237545112,
-				'z': 0.8020696063198818
+				'x': - 0.2667092010825046,
+				'y': 0.24912120204425495,
+				'z': 0.9310235382362562
 			},
 			'minZoom': 0.5
 		}
@@ -31905,14 +31909,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7618791872927216,
-				'y': - 0.03238238700480073,
-				'z': - 0.6469091783102582
+				'x': 0.4151337560326198,
+				'y': 0.10126255276531879,
+				'z': - 0.9041072170985588
 			},
 			'orthogVtr': {
-				'x': - 0.6108893900055336,
-				'y': 0.29605813315688756,
-				'z': - 0.734277696086655
+				'x': - 0.8839172514740281,
+				'y': 0.28008022529968274,
+				'z': - 0.3744934711616199
 			},
 			'minZoom': 1.8
 		}
@@ -31929,14 +31933,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.933075824889289,
-				'y': 0.3472513706032809,
-				'z': - 0.09373361521522335
+				'x': 0.8903527564025373,
+				'y': 0.4491940181495094,
+				'z': - 0.07413975468736142
 			},
 			'orthogVtr': {
-				'x': - 0.328731331141596,
-				'y': 0.9290790413889567,
-				'z': 0.16955189995293934
+				'x': - 0.43123862562780346,
+				'y': 0.8843054413452277,
+				'z': 0.1789892012772418
 			},
 			'minZoom': 0.5
 		}
@@ -31954,14 +31958,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.048538285550532884,
-				'y': - 0.5846248935901077,
-				'z': 0.8098504606596024
+				'x': 0.9199724103369101,
+				'y': - 0.39198311726258783,
+				'z': 1.0091063373546442e-16
 			},
 			'orthogVtr': {
-				'x': 0.9451557524247173,
-				'y': - 0.28907767973962534,
-				'z': - 0.1520351891333756
+				'x': 0.22209485749250052,
+				'y': 0.5212498507529708,
+				'z': - 0.8239978564082502
 			},
 			'minZoom': 0.5
 		}
@@ -31979,14 +31983,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.669439971256696,
-				'y': - 0.12066056322477581,
-				'z': - 0.733001468870366
+				'x': 0.22979166064234038,
+				'y': - 0.973239843357862,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.05007464548476663,
-				'y': - 0.9771470263669721,
-				'z': 0.20658223239610618
+				'x': - 0.6307560050731396,
+				'y': - 0.14892780115311166,
+				'z': 0.7615558890244845
 			},
 			'minZoom': 0.5
 		}
@@ -32004,16 +32008,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6988154213655584,
-				'y': - 0.6836172804577684,
-				'z': - 0.21053365697959564
+				'x': 0.11554510577516561,
+				'y': - 0.9933022342325653,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6659897254027982,
-				'y': - 0.7292089768403378,
-				'z': 0.1572003618105682
+				'x': 0.9584021264645771,
+				'y': 0.1114853780260053,
+				'z': 0.26274773923780126
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -32028,14 +32032,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.10397896355758918,
-				'y': 0.4689400763072161,
-				'z': 0.8770881255441052
+				'x': 0.4606500374893433,
+				'y': 0.5944315677882549,
+				'z': 0.6591302255077246
 			},
 			'orthogVtr': {
-				'x': - 0.8606847566943004,
-				'y': - 0.399499713652985,
-				'z': 0.3156290993955659
+				'x': - 0.734432718653999,
+				'y': - 0.1617279431410413,
+				'z': 0.6591302255077247
 			},
 			'minZoom': 0.5
 		}
@@ -32053,14 +32057,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5873372723769379,
-				'y': 0.7590237582097047,
-				'z': 0.2809232331973175
+				'x': 0.3738318412632594,
+				'y': - 0.5860607045908357,
+				'z': 0.7188759315710985
 			},
 			'orthogVtr': {
-				'x': - 0.38763376809242556,
-				'y': 0.5685151206191611,
-				'z': - 0.7256242963557988
+				'x': 0.596217044495069,
+				'y': 0.7455597618124902,
+				'z': 0.29776816052034205
 			},
 			'minZoom': 0.5
 		}
@@ -32078,16 +32082,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18712828431618184,
-				'y': - 0.6004640936425975,
-				'z': 0.777448311757673
+				'x': 0.7138890693581734,
+				'y': 0.6224472032197245,
+				'z': 0.32081439471268136
 			},
 			'orthogVtr': {
-				'x': - 0.7121889175546327,
-				'y': - 0.6280273038253213,
-				'z': - 0.3136377709432619
+				'x': 0.1805337800237902,
+				'y': - 0.6062465680794175,
+				'z': 0.7745144627198708
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2
 		}
 	},
 	{
@@ -32103,14 +32107,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24613435742207662,
-				'y': 0.15728215108771879,
-				'z': 0.9563891483311809
+				'x': - 0.0259576529509095,
+				'y': - 0.9279992681368888,
+				'z': 0.37167668556243727
 			},
 			'orthogVtr': {
-				'x': - 0.0278390473273721,
-				'y': 0.9851913356805315,
-				'z': - 0.16918339027196078
+				'x': - 0.24633987641661742,
+				'y': 0.3662744889944814,
+				'z': 0.8973068951027163
 			},
 			'minZoom': 0.5
 		}
@@ -32128,14 +32132,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9475805683294217,
-				'y': - 0.2831186888376649,
-				'z': 0.14810426920022224
+				'x': 0.1380118384649322,
+				'y': 0.3721348586648522,
+				'z': 0.917860762539733
 			},
 			'orthogVtr': {
-				'x': 0.015085645603141129,
-				'y': - 0.42336617536365423,
-				'z': - 0.9058330446912877
+				'x': 0.9375975909857612,
+				'y': - 0.3477222417069368,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -32153,16 +32157,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.16912479320578722,
-				'y': - 0.8875199995129917,
-				'z': - 0.4286082766204579
+				'x': - 0.3306120726710739,
+				'y': - 0.8174903237421038,
+				'z': - 0.47159858777584024
 			},
 			'orthogVtr': {
-				'x': - 0.9103160177121724,
-				'y': 0.30735300592958037,
-				'z': - 0.27723433705568157
+				'x': - 0.8648549619354595,
+				'y': 0.4624577714532644,
+				'z': - 0.19534253105275196
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -32178,16 +32182,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3688159777295284,
-				'y': - 0.9213198725094742,
-				'z': - 0.12306285829013637
+				'x': - 0.09949267448865329,
+				'y': - 0.9391241541635253,
+				'z': - 0.32885715864146564
 			},
 			'orthogVtr': {
-				'x': 0.8488296403205129,
-				'y': 0.27989042002971687,
-				'z': 0.44849703955426257
+				'x': 0.9201294427624485,
+				'y': - 0.21263766781059346,
+				'z': 0.3288571586414655
 			},
-			'minZoom': 1.9
+			'minZoom': 4.7
 		}
 	},
 	{
@@ -32202,14 +32206,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.44113142409499506,
-				'y': - 0.8725178198224853,
-				'z': 0.21003742706512762
+				'x': - 0.15609736755577597,
+				'y': - 0.7051038598868773,
+				'z': - 0.6917095912409946
 			},
 			'orthogVtr': {
-				'x': - 0.09683768526328834,
-				'y': 0.27895136897212,
-				'z': 0.9554101718431873
+				'x': - 0.42380193776502134,
+				'y': - 0.5847476027585145,
+				'z': 0.6917095912409943
 			},
 			'minZoom': 0.5
 		}
@@ -32228,12 +32232,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.009031350782291683,
-				'y': 0.9999592165198774,
+				'y': 0.9999592165198775,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.4662240814126916,
-				'y': - 0.004210804953669862,
+				'y': - 0.004210804953669861,
 				'z': 0.8846566424509196
 			},
 			'minZoom': 0.5
@@ -32252,14 +32256,14 @@ let allStars =
 		'serialNo': 878,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.04440803455587319,
-				'y': 0.1355519489704321,
-				'z': 0.9897745175529636
+				'x': 0.7297881412615503,
+				'y': - 0.5687692996303686,
+				'z': 0.37935570731437723
 			},
 			'orthogVtr': {
-				'x': - 0.7577561509803642,
-				'y': 0.6502115995278455,
-				'z': - 0.055049900007760534
+				'x': - 0.20874799820765536,
+				'y': 0.34300282626856293,
+				'z': 0.9158456935620075
 			},
 			'minZoom': 0.5
 		}
@@ -32276,14 +32280,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9615841824236938,
-				'y': 0.1705844661292493,
-				'z': 0.21507394083885523
+				'x': - 0.8108730826471485,
+				'y': 0.5504431318233987,
+				'z': 0.19873903106023
 			},
 			'orthogVtr': {
-				'x': - 0.17556602763728074,
-				'y': - 0.9844589980843074,
-				'z': - 0.004129289346534157
+				'x': - 0.5458501752185196,
+				'y': - 0.8338290817800778,
+				'z': 0.08232040203803508
 			},
 			'minZoom': 0.5
 		}
@@ -32300,14 +32304,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6717218221771517,
-				'y': 0.7155160351855946,
-				'z': - 0.19190257164325406
+				'x': 0.6521284859534893,
+				'y': 0.3844953095376895,
+				'z': - 0.6533695698083332
 			},
 			'orthogVtr': {
-				'x': - 0.1630953041220383,
-				'y': 0.3955286706088222,
-				'z': 0.9038567322865709
+				'x': 0.2292132684284724,
+				'y': 0.721505012335196,
+				'z': 0.6533695698083328
 			},
 			'minZoom': 0.5
 		}
@@ -32325,14 +32329,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3503433497453811,
-				'y': - 0.6788351494804397,
-				'z': 0.6453234670450586
+				'x': 0.19744333194938127,
+				'y': - 0.6843232141255258,
+				'z': 0.7019386506509216
 			},
 			'orthogVtr': {
-				'x': 0.911707847822059,
-				'y': 0.08931005844916187,
-				'z': - 0.40101435595184953
+				'x': 0.9565394885522875,
+				'y': - 0.022252759811618478,
+				'z': - 0.2907525090534816
 			},
 			'minZoom': 0.5
 		}
@@ -32350,16 +32354,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7751956792661129,
-				'y': 0.6146489550101645,
-				'z': - 0.14587090509098424
+				'x': - 0.6637041066365088,
+				'y': 0.694099579030335,
+				'z': - 0.27878779245825186
 			},
 			'orthogVtr': {
-				'x': - 0.512676862617029,
-				'y': - 0.47719746287831705,
-				'z': 0.713754170537488
+				'x': - 0.6505864780715347,
+				'y': - 0.35176203726738553,
+				'z': 0.6730532695767659
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -32375,16 +32379,16 @@ let allStars =
 		'serialNo': 883,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5929300865508701,
-				'y': - 0.3481757690257355,
-				'z': 0.7260905909913138
+				'x': - 0.536087042546863,
+				'y': - 0.38618476362184867,
+				'z': 0.7506477277389806
 			},
 			'orthogVtr': {
-				'x': - 0.7613231171193068,
-				'y': 0.536140031546281,
-				'z': - 0.36461072106192244
+				'x': - 0.8023650409949563,
+				'y': 0.5094446269315698,
+				'z': - 0.3109284693940323
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -32399,14 +32403,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2749814075750159,
-				'y': 0.9057119990808017,
-				'z': 0.32260037230158456
+				'x': 0.01034133158271594,
+				'y': 0.8311760368017691,
+				'z': 0.5559131701152624
 			},
 			'orthogVtr': {
-				'x': 0.6957329181477476,
-				'y': 0.044133903062605506,
-				'z': - 0.7169434463094564
+				'x': 0.7480321682704655,
+				'y': 0.36250299657380175,
+				'z': - 0.5559131701152623
 			},
 			'minZoom': 0.5
 		}
@@ -32424,14 +32428,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2130312543949095,
-				'y': 0.9176463643002606,
-				'z': 0.33547404480443027
+				'x': - 0.06692033301006238,
+				'y': 0.01728614848710347,
+				'z': 0.9976085695804264
 			},
 			'orthogVtr': {
-				'x': 0.14712635020665527,
-				'y': 0.3093118389457626,
-				'z': - 0.9395105232847898
+				'x': 0.2501002744980948,
+				'y': 0.9682199402491036,
+				'z': 6.245004513516506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -32448,16 +32452,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7040252343107606,
-				'y': 0.7095478330815438,
-				'z': 0.029838599547636874
+				'x': - 0.6101584852069208,
+				'y': 0.7344794515746168,
+				'z': 0.2970632224706482
 			},
 			'orthogVtr': {
-				'x': - 0.6843354686237166,
-				'y': 0.6665798903821482,
-				'z': 0.295560850116658
+				'x': - 0.7692029557228436,
+				'y': - 0.6390045484245328,
+				'z': 0
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7
 		}
 	},
 	{
@@ -32473,14 +32477,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.07932097485479936,
-				'y': - 0.5892365311662872,
-				'z': - 0.8040575186435394
+				'x': 0.07428961223064923,
+				'y': 0.0024405513540820497,
+				'z': - 0.9972337224661569
 			},
 			'orthogVtr': {
-				'x': - 0.017470263536037766,
-				'y': - 0.8072968388117715,
-				'z': 0.5898869416561978
+				'x': 0.03283413885811684,
+				'y': - 0.9994608143021149,
+				'z': - 1.8257964584655895e-16
 			},
 			'minZoom': 0.5
 		}
@@ -32498,14 +32502,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5762032865240412,
-				'y': 0.7778399573985602,
-				'z': - 0.2509078979886839
+				'x': 0.6112654029884559,
+				'y': 0.7586609252679446,
+				'z': - 0.22536239167382552
 			},
 			'orthogVtr': {
-				'x': - 0.7530906605661688,
-				'y': 0.38601250754105676,
-				'z': - 0.5327746249493093
+				'x': - 0.7249209457192247,
+				'y': 0.42246213531571614,
+				'z': - 0.544072942427787
 			},
 			'minZoom': 0.5
 		}
@@ -32523,14 +32527,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.29126542412899054,
-				'y': - 0.1343942418086297,
-				'z': 0.947155024521141
+				'x': - 0.9098154349351971,
+				'y': - 0.41501310142413345,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8619332642183799,
-				'y': 0.3926523369376413,
-				'z': 0.3207728017324065
+				'x': 0.0006112387995816702,
+				'y': - 0.0013399926228409098,
+				'z': 0.999998915402862
 			},
 			'minZoom': 0.5
 		}
@@ -32547,14 +32551,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.36282113133956234,
-				'y': 0.595888837327105,
-				'z': - 0.7164337514400275
+				'x': - 0.12146714055689409,
+				'y': 0.42562354353377624,
+				'z': - 0.8967108413277289
 			},
 			'orthogVtr': {
-				'x': 0.6444236079918202,
-				'y': - 0.3948988608767109,
-				'z': - 0.6548076840882988
+				'x': 0.7294975624692975,
+				'y': - 0.5743459027124025,
+				'z': - 0.37142979200493437
 			},
 			'minZoom': 0.5
 		}
@@ -32572,14 +32576,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.17418281156885723,
-				'y': - 0.44773784769541425,
-				'z': 0.8770354427815596
+				'x': 0.10284070673632334,
+				'y': - 0.39209658220167143,
+				'z': 0.9141575680722343
 			},
 			'orthogVtr': {
-				'x': 0.9570117372173388,
-				'y': 0.13279926001132802,
-				'z': 0.25786215575127636
+				'x': 0.9672822266824475,
+				'y': 0.2537027669227243,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -32597,8 +32601,8 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5898242030341599,
-				'y': - 0.8075316770970151,
+				'x': - 0.58982420303416,
+				'y': - 0.8075316770970152,
 				'z': 0
 			},
 			'orthogVtr': {
@@ -32622,16 +32626,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.791728307592299,
-				'y': - 0.04807733165801206,
-				'z': - 0.6089785358595814
+				'x': 0.7634536140026688,
+				'y': - 0.017912591512335263,
+				'z': - 0.6456142178821471
 			},
 			'orthogVtr': {
-				'x': - 0.49016380006146215,
-				'y': 0.5449393265161115,
-				'z': - 0.6802797803297358
+				'x': - 0.5331349202593312,
+				'y': 0.5467626893529772,
+				'z': - 0.6456142178821475
 			},
-			'minZoom': 1.3
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -32646,14 +32650,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7242804786252631,
-				'y': 0.5825475750873274,
-				'z': 0.36885784665943394
+				'x': - 0.49123329411222705,
+				'y': 0.06580090333832087,
+				'z': 0.8685390560449836
 			},
 			'orthogVtr': {
-				'x': - 0.03753054790040608,
-				'y': 0.5008590093042243,
-				'z': - 0.8647148147066097
+				'x': - 0.5335546874491827,
+				'y': 0.7654356051041755,
+				'z': - 0.35976065646455785
 			},
 			'minZoom': 1.8
 		}
@@ -32671,14 +32675,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.710292100807456,
-				'y': - 0.3774679330684732,
-				'z': 0.5941406323721224
+				'x': - 0.3677216687212142,
+				'y': - 0.5247818918392155,
+				'z': 0.767713970402089
 			},
 			'orthogVtr': {
-				'x': 0.7035000728671642,
-				'y': 0.40936971508434555,
-				'z': - 0.580951016736916
+				'x': 0.9296278800393522,
+				'y': - 0.186197664112302,
+				'z': 0.3179975385638421
 			},
 			'minZoom': 0.5
 		}
@@ -32695,16 +32699,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6166814296772932,
-				'y': 0.7117026173683131,
-				'z': - 0.33642740483239764
+				'x': 0.2955959640022411,
+				'y': - 0.5769787016877539,
+				'z': - 0.7613925425588959
 			},
 			'orthogVtr': {
-				'x': 0.27855707592241347,
-				'y': - 0.5969981261347429,
-				'z': - 0.75232917851507
+				'x': - 0.6086978366323159,
+				'y': - 0.7280267549863921,
+				'z': 0.3153791174176288
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -32720,14 +32724,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2656119232207471,
-				'y': 0.46791375296542004,
-				'z': - 0.8429157882189607
+				'x': - 0.5047862613856231,
+				'y': - 0.2283359783624372,
+				'z': - 0.8324983551344676
 			},
 			'orthogVtr': {
-				'x': 0.4545516139385473,
-				'y': 0.8318215922626053,
-				'z': 0.3185210650986304
+				'x': 0.1495248936046692,
+				'y': 0.9266785432682407,
+				'z': - 0.3448321093499904
 			},
 			'minZoom': 0.5
 		}
@@ -32745,14 +32749,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.34505658274255785,
-				'y': 0.9106124243123629,
-				'z': - 0.227422442590852
+				'x': 0.3443716575851873,
+				'y': 0.9388334045250151,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.036791495556433594,
-				'y': 0.22899527280116044,
-				'z': 0.9727320036317522
+				'x': - 0.04272962545215361,
+				'y': 0.01567357091687322,
+				'z': 0.9989637222058829
 			},
 			'minZoom': 0.5
 		}
@@ -32770,14 +32774,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5623464726241658,
-				'y': 0.38622335634574323,
-				'z': 0.7311620639367084
+				'x': - 0.48528376327785355,
+				'y': - 0.8258296593047135,
+				'z': 0.2872369107749646
 			},
 			'orthogVtr': {
-				'x': 0.39847416883045966,
-				'y': 0.901352665480898,
-				'z': - 0.1696517291552158
+				'x': - 0.48940258233570005,
+				'y': 0.5287820745535455,
+				'z': 0.6934512456070699
 			},
 			'minZoom': 0.5
 		}
@@ -32795,14 +32799,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5592442067321365,
-				'y': 0.8027211415943585,
-				'z': - 0.20708618030663747
+				'x': - 0.3943860363572794,
+				'y': 0.8418077241766111,
+				'z': 0.36853685004757597
 			},
 			'orthogVtr': {
-				'x': - 0.11212627583532038,
-				'y': - 0.3207482534674291,
-				'z': - 0.9405042563247099
+				'x': - 0.41205101483014195,
+				'y': 0.19646991826117055,
+				'z': - 0.8897266616191174
 			},
 			'minZoom': 0.5
 		}
@@ -32825,7 +32829,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.36294834364653417,
+				'x': - 0.3629483436465341,
 				'y': - 0.3327677580734605,
 				'z': 0.870364359926922
 			},
@@ -32845,14 +32849,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5592006282361098,
-				'y': - 0.6915222242007576,
-				'z': 0.4572654270954423
+				'x': 0.5762500186293191,
+				'y': - 0.722598468657738,
+				'z': 0.3818211218924398
 			},
 			'orthogVtr': {
-				'x': - 0.22804110336195668,
-				'y': 0.4019832088881144,
-				'z': 0.8867957797314308
+				'x': - 0.18067651610518715,
+				'y': 0.34299408141400944,
+				'z': 0.9217977308732387
 			},
 			'minZoom': 0.5
 		}
@@ -32895,14 +32899,14 @@ let allStars =
 		'serialNo': 904,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5480666919757179,
-				'y': - 0.3576948007915586,
-				'z': 0.7560934668633772
+				'x': 0.8443484569019747,
+				'y': - 0.5357944412993236,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6423257557185132,
-				'y': 0.39902058324005013,
-				'z': 0.6543700770140786
+				'x': - 0.005929472136696993,
+				'y': - 0.009344144438531862,
+				'z': 0.9999387622874174
 			},
 			'minZoom': 0.5
 		}
@@ -32925,8 +32929,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.06542366477183978,
-				'y': 0.151409219995371,
+				'x': - 0.06542366477183977,
+				'y': 0.15140921999537096,
 				'z': 0.9863037018019426
 			},
 			'minZoom': 0.5
@@ -32944,14 +32948,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2976082152300675,
-				'y': - 0.08877848808559899,
-				'z': 0.9505512770391763
+				'x': - 0.4510522749416796,
+				'y': 0.08751515868790838,
+				'z': 0.8881964547721217
 			},
 			'orthogVtr': {
-				'x': - 0.6752966839034572,
-				'y': 0.7233785636493358,
-				'z': - 0.14386744719226174
+				'x': - 0.5840788528386962,
+				'y': 0.7235324894529417,
+				'z': - 0.3679030176183141
 			},
 			'minZoom': 0.5
 		}
@@ -32969,14 +32973,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4255039576645644,
-				'y': - 0.871408567499023,
-				'z': 0.24411777997739845
+				'x': 0.5356776135551676,
+				'y': 0.15643279143632108,
+				'z': 0.8298061677881656
 			},
 			'orthogVtr': {
-				'x': - 0.4295066026205661,
-				'y': - 0.43190194802426135,
-				'z': - 0.7930856105101062
+				'x': 0.2803195212943771,
+				'y': - 0.9599067485861799,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -32993,14 +32997,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6652406705800099,
-				'y': 0.6097128156666521,
-				'z': 0.43093518377837464
+				'x': - 0.6854114788819372,
+				'y': 0.42921131821221553,
+				'z': 0.5882080830245432
 			},
 			'orthogVtr': {
-				'x': 0.1650648526105692,
-				'y': 0.6829943112354135,
-				'z': - 0.7115281900618653
+				'x': 0.0016309438880512672,
+				'y': 0.8087079763960701,
+				'z': - 0.5882080830245431
 			},
 			'minZoom': 0.5
 		}
@@ -33017,14 +33021,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7355509096459034,
-				'y': - 0.5166061591149103,
-				'z': 0.4382726727547861
+				'x': 0.7926194721557862,
+				'y': - 0.4988746602230779,
+				'z': 0.35054021987040423
 			},
 			'orthogVtr': {
-				'x': - 0.5774666179568098,
-				'y': - 0.13981676882657776,
-				'z': 0.8043528928899423
+				'x': - 0.4962430935487919,
+				'y': - 0.1937904173788611,
+				'z': 0.8462789529683764
 			},
 			'minZoom': 1.8
 		}
@@ -33042,14 +33046,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.38690155753870936,
-				'y': 0.8869753549560092,
-				'z': - 0.25215452499366764
+				'x': 0.591546847441158,
+				'y': 0.8062706290585238,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6859667001124411,
-				'y': - 0.09410235673925813,
-				'z': 0.7215223023531331
+				'x': 0.5199187015019351,
+				'y': - 0.38145537951481795,
+				'z': 0.7643142922042923
 			},
 			'minZoom': 0.5
 		}
@@ -33067,14 +33071,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1647648348445116,
-				'y': 0.9590875164905482,
-				'z': 0.23022529163984762
+				'x': - 0.6999005299111153,
+				'y': 0.5652805238433523,
+				'z': 0.4365743666244336
 			},
 			'orthogVtr': {
-				'x': 0.9260133605922912,
-				'y': - 0.07004115448576437,
-				'z': - 0.37093596844047405
+				'x': 0.628321130495313,
+				'y': 0.7779540841033563,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -33092,14 +33096,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8549377106790677,
-				'y': 0.3363060522832472,
-				'z': 0.3949427174369631
+				'x': - 0.9366149757929696,
+				'y': 0.21654426632295865,
+				'z': 0.2754286982922924
 			},
 			'orthogVtr': {
-				'x': 0.5173377219753726,
-				'y': 0.6085477310361749,
-				'z': 0.6016904025095094
+				'x': 0.3482946953948165,
+				'y': 0.6607122539156288,
+				'z': 0.6649436988840196
 			},
 			'minZoom': 0.5
 		}
@@ -33116,14 +33120,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8276025773231961,
-				'y': 0.48338786540602036,
-				'z': 0.28532463193039337
+				'x': - 0.5723334211854507,
+				'y': 0.43286978519076935,
+				'z': 0.6964612006874861
 			},
 			'orthogVtr': {
-				'x': 0.33330474538934174,
-				'y': 0.014201554881457273,
-				'z': 0.9427121843595188
+				'x': 0.6844359241632545,
+				'y': - 0.21561368614199114,
+				'z': 0.6964612006874862
 			},
 			'minZoom': 1.8
 		}
@@ -33141,14 +33145,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4649448208502007,
-				'y': 0.665358713078347,
-				'z': 0.5840582988840244
+				'x': 0.3692587659384627,
+				'y': - 0.1829065979245198,
+				'z': 0.9111493512115793
 			},
 			'orthogVtr': {
-				'x': - 0.4945853415812358,
-				'y': 0.35196260041744337,
-				'z': - 0.7946745672288521
+				'x': - 0.5695931094387088,
+				'y': 0.7301541382458646,
+				'z': 0.3774104186192826
 			},
 			'minZoom': 0.5
 		}
@@ -33166,14 +33170,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9115267230938918,
-				'y': 0.38048979650239595,
-				'z': 0.15603380352755847
+				'x': - 0.995644445336223,
+				'y': 0.09323163878815426,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4089098246253635,
-				'y': 0.7982448005981349,
-				'z': 0.44226461947899304
+				'x': 0.08234288105573527,
+				'y': 0.8793606248026266,
+				'z': 0.4689824532817568
 			},
 			'minZoom': 0.5
 		}
@@ -33190,14 +33194,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8729504407367368,
-				'y': 0.10261645224952676,
-				'z': - 0.47689348050194375
+				'x': 0.876954303683824,
+				'y': 0.09317905418903066,
+				'z': - 0.4714539353010614
 			},
 			'orthogVtr': {
-				'x': - 0.35007294435059344,
-				'y': 0.812612268648,
-				'z': - 0.465950892773538
+				'x': - 0.3399186485016321,
+				'y': 0.8137484250614354,
+				'z': - 0.4714539353010615
 			},
 			'minZoom': 1.8
 		}
@@ -33215,14 +33219,14 @@ let allStars =
 		'serialNo': 917,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6471805509836703,
-				'y': 0.7452238988639247,
-				'z': - 0.16061965941479206
+				'x': - 0.8387766275002216,
+				'y': 0.4496175000905025,
+				'z': 0.3070795870319636
 			},
 			'orthogVtr': {
-				'x': 0.5403679324571082,
-				'y': 0.299824982818756,
-				'z': - 0.7861981157760192
+				'x': 0.08540454998916239,
+				'y': 0.6656559046328541,
+				'z': - 0.7413557037404954
 			},
 			'minZoom': 0.5
 		}
@@ -33239,14 +33243,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7551966992362038,
-				'y': 0.6344389841245645,
-				'z': 0.16481844825666048
+				'x': 0.9744708619933163,
+				'y': 0.1637264744523974,
+				'z': 0.1536235030501245
 			},
 			'orthogVtr': {
-				'x': 0.640260404626651,
-				'y': - 0.7678426945711412,
-				'z': 0.02200478723020284
+				'x': 0.1751056235417443,
+				'y': - 0.9824911550475499,
+				'z': - 0.06363293846262608
 			},
 			'minZoom': 1.8
 		}
@@ -33264,16 +33268,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.901480930319689,
-				'y': 0.43068252636725646,
-				'z': - 0.04294989815896218
+				'x': - 0.6485966656058677,
+				'y': - 0.6570592787149545,
+				'z': 0.38418155814605937
 			},
 			'orthogVtr': {
-				'x': - 0.4084477946295274,
-				'y': - 0.8136929667248862,
-				'z': 0.4136111156203717
+				'x': 0.7475425299156746,
+				'y': - 0.6448695890412366,
+				'z': 0.15913321179772566
 			},
-			'minZoom': 1.4
+			'minZoom': 2
 		}
 	},
 	{
@@ -33289,14 +33293,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5212107674905332,
-				'y': 0.3265054661321908,
-				'z': 0.7885008030672703
+				'x': 0.8630374389371983,
+				'y': 0.3387916057914171,
+				'z': 0.3746820343144233
 			},
 			'orthogVtr': {
-				'x': - 0.8061933116565712,
-				'y': - 0.1147432352069474,
-				'z': 0.5804191022136106
+				'x': - 0.420445833491761,
+				'y': 0.07065463385531781,
+				'z': 0.9045624488194219
 			},
 			'minZoom': 0.5
 		}
@@ -33314,16 +33318,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6849964780061063,
-				'y': - 0.715417234742501,
-				'z': - 0.1376880726592657
+				'x': 0.6621666408092735,
+				'y': 0.19525970078581428,
+				'z': 0.7234701023873739
 			},
 			'orthogVtr': {
-				'x': - 0.527643570571563,
-				'y': - 0.3568451955035893,
-				'z': - 0.7708785694780322
+				'x': 0.5560245068750487,
+				'y': - 0.775263801921408,
+				'z': - 0.2996711283803018
 			},
-			'minZoom': 1.3
+			'minZoom': 3.5
 		}
 	},
 	{
@@ -33338,14 +33342,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24120243285842746,
-				'y': 0.9575278474030449,
-				'z': 0.15799306260360543
+				'x': - 0.25465515669007066,
+				'y': 0.8894206406597478,
+				'z': 0.37958092041033836
 			},
 			'orthogVtr': {
-				'x': 0.08652360799099873,
-				'y': 0.18336917513379866,
-				'z': - 0.9792289879650061
+				'x': 0.028560453913756598,
+				'y': 0.3992677759473745,
+				'z': - 0.9163894060727011
 			},
 			'minZoom': 0.5
 		}
@@ -33363,14 +33367,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.559439603393862,
-				'y': 0.05006870859387941,
-				'z': 0.8273575131551412
+				'x': - 0.7566277718575745,
+				'y': - 0.5605314078958265,
+				'z': 0.3366288098427775
 			},
 			'orthogVtr': {
-				'x': - 0.5138397841628762,
-				'y': - 0.8041759139071372,
-				'z': - 0.2987804807932902
+				'x': 0.06721910805622924,
+				'y': - 0.5788007574726908,
+				'z': - 0.8126938382079468
 			},
 			'minZoom': 0.5
 		}
@@ -33387,14 +33391,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2757605858536396,
-				'y': 0.4962602213288845,
-				'z': 0.823214365773742
+				'x': - 0.07261065043449043,
+				'y': 0.924943557338562,
+				'z': - 0.37310468930498103
 			},
 			'orthogVtr': {
-				'x': - 0.02559086131908167,
-				'y': 0.8523270496362675,
-				'z': - 0.5223827220298191
+				'x': 0.26725734103458265,
+				'y': - 0.34236679534228187,
+				'z': - 0.9007544011050853
 			},
 			'minZoom': 0.5
 		}
@@ -33418,7 +33422,7 @@ let allStars =
 			},
 			'orthogVtr': {
 				'x': 0.6172003428617973,
-				'y': 0.33510591034234066,
+				'y': 0.3351059103423407,
 				'z': 0.7118762291472521
 			},
 			'minZoom': 0.5
@@ -33436,14 +33440,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.43329892894750477,
-				'y': - 0.5132613809182948,
-				'z': - 0.7408203513881015
+				'x': - 0.14060377885527867,
+				'y': - 0.38636352120491047,
+				'z': - 0.911566677129961
 			},
 			'orthogVtr': {
-				'x': 0.8456208334875419,
-				'y': - 0.052786287507899265,
-				'z': 0.531167594853986
+				'x': 0.9397090683966158,
+				'y': - 0.3419749505053903,
+				'z': - 1.5265566588595902e-16
 			},
 			'minZoom': 1.8
 		}
@@ -33460,14 +33464,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22160947256458227,
-				'y': 0.9665091440759288,
-				'z': 0.12941914884306377
+				'x': 0.4815912847052713,
+				'y': 0.8763959347782978,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8991440096532328,
-				'y': 0.15116686537943724,
-				'z': 0.41071721258800714
+				'x': - 0.7909744262121067,
+				'y': 0.43465102355234725,
+				'z': 0.4306250629066141
 			},
 			'minZoom': 0.5
 		}
@@ -33484,14 +33488,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1745259334389703,
-				'y': 0.5073464392665605,
-				'z': 0.8438840495712657
+				'x': - 0.19654794767128142,
+				'y': - 0.6793787039979191,
+				'z': 0.7069748799075645
 			},
 			'orthogVtr': {
-				'x': 0.24028751228179104,
-				'y': 0.8091818330397663,
-				'z': - 0.5361778366548098
+				'x': 0.2226348900498819,
+				'y': 0.6712825224241741,
+				'z': 0.7069748799075644
 			},
 			'minZoom': 0.5
 		}
@@ -33508,16 +33512,16 @@ let allStars =
 		'serialNo': 929,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5017233820801366,
-				'y': 0.29424360596169397,
-				'z': - 0.8134459713003246
+				'x': 0.9635579934682158,
+				'y': - 0.26749952004350586,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8240448451869085,
-				'y': - 0.12344160171465265,
-				'z': - 0.5529125284229008
+				'x': - 0.04829339735981188,
+				'y': - 0.1739572805596638,
+				'z': 0.9835683058698741
 			},
-			'minZoom': 1.3
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -33532,14 +33536,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.21594445873827592,
-				'y': - 0.22550934756452612,
-				'z': - 0.9500071183424127
+				'x': 0.39446939081019344,
+				'y': - 0.17658866607514245,
+				'z': - 0.9017817600326793
 			},
 			'orthogVtr': {
-				'x': 0.974504692526829,
-				'y': 0.010906407698760862,
-				'z': - 0.22410188422746224
+				'x': 0.9168889271500729,
+				'y': 0.1406764322183061,
+				'z': 0.3735302353062159
 			},
 			'minZoom': 1.8
 		}
@@ -33557,14 +33561,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5465609048678192,
-				'y': 0.702920426277669,
-				'z': 0.45516376348704507
+				'x': - 0.7838344622078057,
+				'y': 0.6209698348997318,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6198236332817186,
-				'y': - 0.02591968623899016,
-				'z': 0.7843129690950685
+				'x': 0.26175120813451785,
+				'y': 0.33040190671015773,
+				'z': 0.9068191027335126
 			},
 			'minZoom': 0.5
 		}
@@ -33582,14 +33586,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7553310674480957,
-				'y': 0.4379408447729256,
-				'z': - 0.4875272249088214
+				'x': 0.84871906675088,
+				'y': 0.3979350113466512,
+				'z': - 0.3483154783785179
 			},
 			'orthogVtr': {
-				'x': - 0.6092303354216619,
-				'y': 0.19511877768765973,
-				'z': - 0.768613726780678
+				'x': - 0.4704918371064325,
+				'y': 0.2674158702681848,
+				'z': - 0.8409079518858908
 			},
 			'minZoom': 0.5
 		}
@@ -33606,14 +33610,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.31682479488114357,
-				'y': 0.8371972440140164,
-				'z': 0.44578338233255926
+				'x': 0.04111888095247981,
+				'y': 0.8848678093552034,
+				'z': 0.4640239192069081
 			},
 			'orthogVtr': {
-				'x': - 0.948239474446289,
-				'y': 0.29025252017776354,
-				'z': 0.1288230322274806
+				'x': - 0.9989220636160107,
+				'y': 0.04641886277291849,
+				'z': 3.122502256758253e-17
 			},
 			'minZoom': 0.5
 		}
@@ -33630,14 +33634,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5123365014187309,
-				'y': - 0.23906232651591952,
-				'z': - 0.8248396894880912
+				'x': 0.3630067983690922,
+				'y': - 0.39371769078826496,
+				'z': - 0.8445190609442617
 			},
 			'orthogVtr': {
-				'x': 0.6401581771946444,
-				'y': 0.7465558098544698,
-				'z': 0.1812510163926449
+				'x': 0.7351987805029171,
+				'y': 0.6778515716194982,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 1.8
 		}
@@ -33655,14 +33659,14 @@ let allStars =
 		'serialNo': 935,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7734464163072894,
-				'y': 0.1756634371693764,
-				'z': - 0.609034480093904
+				'x': - 0.9265893583847423,
+				'y': 0.09312601031094586,
+				'z': - 0.36436205501083285
 			},
 			'orthogVtr': {
-				'x': 0.6333859146877924,
-				'y': 0.25140663429349347,
-				'z': - 0.7318585842280779
+				'x': 0.3752722168661458,
+				'y': 0.292216503860592,
+				'z': - 0.8796478148212847
 			},
 			'minZoom': 0.5
 		}
@@ -33679,14 +33683,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.889552498712726,
-				'y': - 0.4004702463354153,
-				'z': - 0.21981795612278202
+				'x': - 0.8238885955784166,
+				'y': - 0.5667517817138505,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.10680455268107678,
-				'y': - 0.650155368759279,
-				'z': 0.7522571262541027
+				'x': 0.35202051433870096,
+				'y': - 0.5117331723179943,
+				'z': 0.783715967576314
 			},
 			'minZoom': 1.8
 		}
@@ -33704,14 +33708,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5308633702344693,
-				'y': 0.8474574220238448,
+				'x': 0.5308633702344692,
+				'y': 0.8474574220238447,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7544247980317382,
-				'y': - 0.472585973599885,
-				'z': 0.45552795926421474
+				'x': 0.7544247980317381,
+				'y': - 0.47258597359988497,
+				'z': 0.4555279592642147
 			},
 			'minZoom': 0.5
 		}
@@ -33729,16 +33733,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2759315707529466,
-				'y': 0.2663102973184825,
-				'z': 0.9235478297326855
+				'x': 0.3244069816156423,
+				'y': - 0.8670280794441615,
+				'z': 0.3781830505646665
 			},
 			'orthogVtr': {
-				'x': - 0.33250815528202105,
-				'y': 0.8750775680553748,
-				'z': - 0.3516782287222774
+				'x': - 0.28541200981435455,
+				'y': 0.2914519411960339,
+				'z': 0.9130146497328477
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -33754,16 +33758,16 @@ let allStars =
 		'serialNo': 939,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2580284304905282,
-				'y': 0.10561148709579261,
-				'z': - 0.9603476156330114
+				'x': 0.8225215711680777,
+				'y': 0.4277013762291672,
+				'z': - 0.3748730421554389
 			},
 			'orthogVtr': {
-				'x': 0.8890116274612206,
-				'y': 0.4151245432431814,
-				'z': - 0.193209574907385
+				'x': 0.4247100300980072,
+				'y': - 0.023530945181207935,
+				'z': 0.9050235825397197
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -33780,12 +33784,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.9844890186795249,
-				'y': - 0.17544620856383888,
+				'y': - 0.17544620856383883,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.04752700035124485,
-				'y': 0.26669034526074276,
+				'x': 0.047527000351244825,
+				'y': 0.2666903452607427,
 				'z': 0.9626097049076113
 			},
 			'minZoom': 0.5
@@ -33804,14 +33808,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4470989460394669,
-				'y': 0.8066834919133491,
-				'z': - 0.38647674745692484
+				'x': 0.3081629105330258,
+				'y': 0.6370254755012751,
+				'z': 0.7065650459329195
 			},
 			'orthogVtr': {
-				'x': - 0.15006750518731432,
-				'y': - 0.3582955371524491,
-				'z': - 0.9214684215660857
+				'x': 0.3570060843102832,
+				'y': 0.610993037301777,
+				'z': - 0.7065650459329192
 			},
 			'minZoom': 0.5
 		}
@@ -33829,29 +33833,29 @@ let allStars =
 		'serialNo': 942,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10335386543661579,
-				'y': - 0.8881140192049688,
-				'z': 0.4478520597149311
+				'x': - 0.4072997828980131,
+				'y': - 0.8786021950697536,
+				'z': 0.2493292395003886
 			},
 			'orthogVtr': {
-				'x': - 0.870181246511522,
-				'y': - 0.13735507877495368,
-				'z': - 0.4731999371876334
+				'x': - 0.775889367198873,
+				'y': 0.18886797397200034,
+				'z': - 0.6019340314980075
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1937217607687614,
-				'y': - 0.7909864567777125,
-				'z': 0.5803553261570802
+				'x': - 0.07937592684052275,
+				'y': - 0.8839992297878798,
+				'z': 0.4607003624620272
 			},
 			'orthogVtr': {
-				'x': - 0.854616465255431,
-				'y': - 0.42655990665780774,
-				'z': - 0.29610360238672473
+				'x': - 0.8726951847691404,
+				'y': - 0.1617352481931899,
+				'z': - 0.46070036246202717
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -33866,14 +33870,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5279916824848119,
-				'y': - 0.8295407597444349,
-				'z': - 0.181898079015374
+				'x': - 0.7456200115637446,
+				'y': - 0.6663713666985411,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7617307264504775,
-				'y': 0.36788864158105855,
-				'z': 0.5333143986213678
+				'x': - 0.550508596433876,
+				'y': 0.6159781865667399,
+				'z': 0.5634812853381687
 			},
 			'minZoom': 0.5
 		}
@@ -33891,14 +33895,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.030778049256498477,
-				'y': 0.20216278290685047,
-				'z': - 0.9788681836137706
+				'x': 0.45084079534183413,
+				'y': 0.5521000718512243,
+				'z': - 0.7013758535317677
 			},
 			'orthogVtr': {
-				'x': - 0.7296967320760002,
-				'y': - 0.6647325960520497,
-				'z': - 0.16022875816628218
+				'x': - 0.5745843596670308,
+				'y': - 0.42181124417043797,
+				'z': - 0.7013758535317679
 			},
 			'minZoom': 0.5
 		}
@@ -33916,16 +33920,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7292715953318124,
-				'y': - 0.19247155952612705,
-				'z': 0.6565954911631469
+				'x': 0.31326156681693684,
+				'y': - 0.544740541418822,
+				'z': 0.7778977653201781
 			},
 			'orthogVtr': {
-				'x': - 0.5637194828685229,
-				'y': - 0.7128906300128323,
-				'z': 0.4171418155428112
+				'x': - 0.8668817138910933,
+				'y': - 0.498513885585187,
+				'z': 0
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -33946,7 +33950,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.16825290451735525,
+				'x': - 0.16825290451735528,
 				'y': - 0.13276053657050715,
 				'z': 0.9767628166811966
 			},
@@ -33966,16 +33970,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5156221907748879,
-				'y': - 0.4499478648639967,
-				'z': - 0.7291643678107397
+				'x': 0.1359056454043716,
+				'y': 0.7678010014617492,
+				'z': - 0.6261080399592042
 			},
 			'orthogVtr': {
-				'x': 0.04322020112947744,
-				'y': 0.8635914161778422,
-				'z': - 0.5023364212540006
+				'x': - 0.49926334228780367,
+				'y': 0.5989364217895381,
+				'z': 0.6261080399592039
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -33991,14 +33995,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.481114340351542,
-				'y': - 0.146069273469069,
-				'z': 0.864403122886723
+				'x': 0.24265831093263646,
+				'y': - 0.9100288332626024,
+				'z': 0.33610186962590144
 			},
 			'orthogVtr': {
-				'x': 0.020486598554741033,
-				'y': 0.9876251460642097,
-				'z': 0.15548913190736416
+				'x': 0.4159418869837016,
+				'y': 0.4105936974928371,
+				'z': 0.8114216919898052
 			},
 			'minZoom': 0.5
 		}
@@ -34016,14 +34020,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0033454359959037804,
-				'y': 0.2349950743883767,
-				'z': - 0.9719908040054696
+				'x': 0.05010560907064838,
+				'y': 0.7055887431830322,
+				'z': - 0.7068478997868274
 			},
 			'orthogVtr': {
-				'x': - 0.1013721380657738,
-				'y': - 0.9670687182558825,
-				'z': - 0.23345617103623267
+				'x': - 0.08818690525065699,
+				'y': - 0.7018469322503754,
+				'z': - 0.7068478997868275
 			},
 			'minZoom': 0.5
 		}
@@ -34040,14 +34044,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5950964937243589,
-				'y': 0.5737216998973708,
-				'z': 0.562764226140793
+				'x': 0.023688466130728114,
+				'y': 0.9723026753076255,
+				'z': 0.2325217498687114
 			},
 			'orthogVtr': {
-				'x': 0.5545865128834881,
-				'y': - 0.7999682158506802,
-				'z': 0.22909529317821503
+				'x': 0.8131081685038384,
+				'y': - 0.154055973250255,
+				'z': 0.5613571620797675
 			},
 			'minZoom': 0.5
 		}
@@ -34064,14 +34068,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6766605393211458,
-				'y': 0.463521445645467,
-				'z': - 0.5720824975056942
+				'x': 0.8429418722341776,
+				'y': 0.1002991387175664,
+				'z': - 0.5285726845069217
 			},
 			'orthogVtr': {
-				'x': - 0.5612005429290066,
-				'y': 0.8276518975450913,
-				'z': 0.006803462809338134
+				'x': - 0.24952862539703724,
+				'y': 0.9432920421882972,
+				'z': - 0.21894197462272258
 			},
 			'minZoom': 1.8
 		}
@@ -34089,14 +34093,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4626512126759592,
-				'y': 0.6159426131951409,
-				'z': 0.6376272834970331
+				'x': - 0.7822326979211549,
+				'y': 0.3942265545353675,
+				'z': 0.4823872199822091
 			},
 			'orthogVtr': {
-				'x': 0.8794720305444813,
-				'y': 0.40951512810327834,
-				'z': 0.24254135182381345
+				'x': 0.6128859628051204,
+				'y': 0.6258381313041546,
+				'z': 0.4823872199822091
 			},
 			'minZoom': 0.5
 		}
@@ -34139,13 +34143,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.287197506297892,
-				'y': - 0.957871386135045,
+				'x': 0.2871975062978919,
+				'y': - 0.9578713861350449,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9257801666533471,
-				'y': - 0.277575631855656,
+				'x': - 0.925780166653347,
+				'y': - 0.2775756318556559,
 				'z': 0.2566765506064674
 			},
 			'minZoom': 0.5
@@ -34164,14 +34168,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.20328893724432306,
-				'y': 0.9151612554205854,
-				'z': - 0.3480710912602362
+				'x': 0.12957826024725036,
+				'y': 0.9915691980246742,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.16837817844663397,
-				'y': 0.38287402303109186,
-				'z': 0.9083260821483551
+				'x': - 0.22997190579335697,
+				'y': 0.03005272805751901,
+				'z': 0.9727331371358087
 			},
 			'minZoom': 0.5
 		}
@@ -34189,14 +34193,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.36503366425001776,
-				'y': - 0.7806902529467892,
-				'z': 0.5072210099336223
+				'x': 0.4263949723531093,
+				'y': - 0.9045370791471135,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2204227971699627,
-				'y': 0.4568535789069589,
-				'z': 0.8617996274817439
+				'x': - 0.004807608554810454,
+				'y': - 0.0022662864398503824,
+				'z': 0.999985875323125
 			},
 			'minZoom': 0.5
 		}
@@ -34215,26 +34219,26 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.9914489096625513,
-				'y': - 0.13049543872847813,
+				'y': - 0.13049543872847807,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.06474107164959161,
-				'y': - 0.491875160716748,
-				'z': 0.8682553886452626
+				'x': - 0.06474107164959159,
+				'y': - 0.4918751607167479,
+				'z': 0.8682553886452627
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
 				'x': 0.9914489096625513,
-				'y': - 0.13049543872847813,
+				'y': - 0.13049543872847807,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.06474107164959161,
-				'y': - 0.491875160716748,
-				'z': 0.8682553886452626
+				'x': - 0.06474107164959159,
+				'y': - 0.4918751607167479,
+				'z': 0.8682553886452627
 			},
 			'minZoom': 0.5
 		}
@@ -34252,14 +34256,14 @@ let allStars =
 		'serialNo': 958,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.955842121513581,
-				'y': - 0.2673952453868077,
-				'z': - 0.12192465495110454
+				'x': - 0.6118128920101186,
+				'y': - 0.4083019214453886,
+				'z': 0.6774765871336211
 			},
 			'orthogVtr': {
-				'x': 0.0346707381561497,
-				'y': 0.30937761582282597,
-				'z': - 0.950307019201422
+				'x': - 0.7352014734167026,
+				'y': - 0.02245589837194059,
+				'z': - 0.677476587133621
 			},
 			'minZoom': 0.5
 		}
@@ -34277,14 +34281,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7015048758434999,
-				'y': - 0.6738586934871109,
-				'z': - 0.23195984648132476
+				'x': - 0.6667745470163815,
+				'y': - 0.7042354862420787,
+				'z': - 0.24385258532253187
 			},
 			'orthogVtr': {
-				'x': 0.712374974345564,
-				'y': - 0.6537576764894095,
-				'z': - 0.2551916855176235
+				'x': 0.7449824819129285,
+				'y': - 0.620916273159571,
+				'z': - 0.24385258532253196
 			},
 			'minZoom': 0.5
 		}
@@ -34301,14 +34305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9563847074310359,
-				'y': - 0.0614615867848905,
-				'z': 0.285570945199149
+				'x': 0.17583711187144935,
+				'y': 0.9533254327511648,
+				'z': 0.24546268424856757
 			},
 			'orthogVtr': {
-				'x': - 0.004067714494129737,
-				'y': - 0.9803215593486181,
-				'z': - 0.19736538190647476
+				'x': 0.9400901898210945,
+				'y': - 0.23659777184839847,
+				'z': 0.2454626842485676
 			},
 			'minZoom': 0.5
 		}
@@ -34326,14 +34330,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.11357544612144607,
-				'y': - 0.9934633464747219,
-				'z': - 0.011454136788125917
+				'x': - 0.07486283904530129,
+				'y': - 0.7031536059833695,
+				'z': 0.7070859648746125
 			},
 			'orthogVtr': {
-				'x': - 0.0063229940031835335,
-				'y': 0.012251267325202464,
-				'z': - 0.9999049585814455
+				'x': - 0.08564413316116355,
+				'y': - 0.701922018982459,
+				'z': - 0.7070859648746125
 			},
 			'minZoom': 0.5
 		}
@@ -34351,16 +34355,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5858834334853792,
-				'y': - 0.6899766475358331,
-				'z': - 0.4250562647727902
+				'x': - 0.8973871648825921,
+				'y': - 0.18251339901529756,
+				'z': - 0.40172768822159416
 			},
 			'orthogVtr': {
-				'x': 0.7304861789186741,
-				'y': - 0.6767483457159926,
-				'z': 0.0916603457306529
+				'x': 0.26751772189483985,
+				'y': - 0.9490758435204231,
+				'z': - 0.16640105684217488
 			},
-			'minZoom': 1.9
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -34376,14 +34380,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9319709596460649,
-				'y': 0.3386332398063028,
-				'z': - 0.12945137803314424
+				'x': - 0.9679062683009965,
+				'y': - 0.04538144274010353,
+				'z': - 0.24718005671669024
 			},
 			'orthogVtr': {
-				'x': - 0.2828342429497329,
-				'y': - 0.9025333730188592,
-				'z': - 0.32471264466024796
+				'x': 0.1082706534209297,
+				'y': - 0.962901596825625,
+				'z': - 0.24718005671669033
 			},
 			'minZoom': 0.5
 		}
@@ -34400,16 +34404,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5464493086296238,
-				'y': 0.22548127309944077,
-				'z': 0.8065676342252162
+				'x': - 0.5730822959389257,
+				'y': 0.8194978231095977,
+				'z': 9.960022122602786e-17
 			},
 			'orthogVtr': {
-				'x': - 0.5071260512672899,
-				'y': 0.8555241963398318,
-				'z': 0.10441033283699264
+				'x': - 0.47682319664328116,
+				'y': - 0.33344680679246214,
+				'z': - 0.8132975262367353
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -34425,14 +34429,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23875416961886997,
-				'y': 0.7595715190913506,
-				'z': - 0.6050186392788754
+				'x': 0.5284194156433573,
+				'y': 0.5497226671395228,
+				'z': - 0.6469759735910927
 			},
 			'orthogVtr': {
-				'x': 0.8613797294643613,
-				'y': - 0.4533151278510608,
-				'z': - 0.22919501855249913
+				'x': 0.7209379397795798,
+				'y': - 0.6929996298602005,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		}
@@ -34450,14 +34454,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.20268175490122942,
-				'y': 0.8492200991458764,
-				'z': 0.48759135496522715
+				'x': 0.34440179124060566,
+				'y': 0.8203413676004565,
+				'z': 0.45653854907737546
 			},
 			'orthogVtr': {
-				'x': 0.9789676497844672,
-				'y': 0.18756259485949422,
-				'z': 0.08026589366007425
+				'x': 0.9385334087205566,
+				'y': - 0.28878113578828424,
+				'z': - 0.18910445877398374
 			},
 			'minZoom': 0.5
 		}
@@ -34475,14 +34479,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.27062056773455617,
-				'y': - 0.5942644279902483,
-				'z': 0.7573732883753225
+				'x': - 0.20665003138543564,
+				'y': - 0.9784149245225149,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4100503096018764,
-				'y': 0.7829483914887011,
-				'z': 0.46781466400772537
+				'x': 0.4457269484942173,
+				'y': - 0.09414154014526672,
+				'z': 0.8902049526963497
 			},
 			'minZoom': 0.5
 		}
@@ -34500,14 +34504,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4579187212926352,
-				'y': - 0.7720146674960455,
-				'z': 0.4407990447592736
+				'x': 0.4506646190760402,
+				'y': - 0.8140963522880597,
+				'z': 0.36626292510206787
 			},
 			'orthogVtr': {
-				'x': 0.06483823559487295,
-				'y': 0.5235230061714164,
-				'z': 0.8495408555297308
+				'x': 0.1038987642774731,
+				'y': 0.455335166675123,
+				'z': 0.8842369211758532
 			},
 			'minZoom': 0.5
 		}
@@ -34525,14 +34529,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.21431278941346313,
-				'y': 0.3824704188304083,
-				'z': - 0.8987693847776039
+				'x': - 0.1429010081258245,
+				'y': 0.9897369862123083,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.06050745928288205,
-				'y': 0.9131833216036558,
-				'z': 0.40303234177426106
+				'x': 0.17079351923206004,
+				'y': 0.024659648391055812,
+				'z': 0.9849982109270846
 			},
 			'minZoom': 0.5
 		}
@@ -34550,14 +34554,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5616816235080009,
-				'y': - 0.8262675972058084,
-				'z': - 0.04237465777037262
+				'x': - 0.9065773323805886,
+				'y': - 0.4112177156727425,
+				'z': 0.09496067991851795
 			},
 			'orthogVtr': {
-				'x': 0.8076941606384859,
-				'y': - 0.5365167313818588,
-				'z': - 0.2444993656797862
+				'x': 0.38206497317836896,
+				'y': - 0.8952476392383424,
+				'z': - 0.2292553613514563
 			},
 			'minZoom': 0.5
 		}
@@ -34575,14 +34579,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3163294077147131,
-				'y': 0.7003605193752458,
-				'z': 0.6398678369126665
+				'x': 0.2426840498946436,
+				'y': 0.9310206139381968,
+				'z': 0.27258956023457215
 			},
 			'orthogVtr': {
-				'x': - 0.7250770566973808,
-				'y': - 0.6134389670918889,
-				'z': 0.3129790656007192
+				'x': - 0.7529312613119554,
+				'y': 0.0035832762203150403,
+				'z': 0.6580894132796217
 			},
 			'minZoom': 0.5
 		}
@@ -34599,14 +34603,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4441715647870044,
-				'y': - 0.8574738735509928,
-				'z': 0.25971171943545374
+				'x': 0.6988429459254254,
+				'y': - 0.6856227319051464,
+				'z': 0.20381365613029137
 			},
 			'orthogVtr': {
-				'x': - 0.8959349311910701,
-				'y': 0.4262285342787116,
-				'z': - 0.12501934105678802
+				'x': - 0.7152666054164396,
+				'y': - 0.668471148779696,
+				'z': 0.2038136561302914
 			},
 			'minZoom': 0.5
 		}
@@ -34624,14 +34628,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.702144118174886,
-				'y': - 0.005270034152017655,
-				'z': 0.7120153538038687
+				'x': - 0.6611135972396908,
+				'y': - 0.7502858199011868,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.37617231812554597,
-				'y': 0.8462852450176468,
-				'z': 0.37722098449247854
+				'x': - 0.4443430962176988,
+				'y': 0.39153247330169916,
+				'z': 0.8057676682480648
 			},
 			'minZoom': 0.5
 		}
@@ -34649,14 +34653,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.892266355879528,
+				'x': - 0.8922663558795279,
 				'y': - 0.4515094131526691,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4332348744190034,
-				'y': 0.8561524773948865,
-				'z': 0.2816211622690111
+				'x': - 0.4332348744190035,
+				'y': 0.8561524773948866,
+				'z': 0.2816211622690112
 			},
 			'minZoom': 0.5
 		}
@@ -34674,14 +34678,14 @@ let allStars =
 		'serialNo': 975,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5071582136857359,
-				'y': - 0.2109277454624594,
-				'z': 0.835643484079914
+				'x': 0.667361306814926,
+				'y': - 0.32497062121532233,
+				'z': 0.6700917709636509
 			},
 			'orthogVtr': {
-				'x': - 0.8510441240610754,
-				'y': 0.27564101356643256,
-				'z': - 0.4469294469389845
+				'x': - 0.7321983617668536,
+				'y': - 0.12191217130678052,
+				'z': 0.6700917709636511
 			},
 			'minZoom': 0.5
 		}
@@ -34699,14 +34703,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7554773586198953,
-				'y': 0.14602182334550745,
-				'z': 0.6386952228720358
+				'x': - 0.3019962623960023,
+				'y': - 0.29015230269838976,
+				'z': 0.9080803371605769
 			},
 			'orthogVtr': {
-				'x': 0.5634509658140812,
-				'y': 0.3526528134240491,
-				'z': - 0.7471003964041794
+				'x': 0.8927604873441475,
+				'y': 0.24798794516642486,
+				'z': 0.37613919137624385
 			},
 			'minZoom': 0.5
 		}
@@ -34723,14 +34727,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49335840122670005,
-				'y': 0.2930073926491281,
-				'z': - 0.818989716536169
+				'x': 0.013181402186625585,
+				'y': - 0.4677363913005479,
+				'z': - 0.8837697205095542
 			},
 			'orthogVtr': {
-				'x': 0.34720255414593953,
-				'y': 0.7969559677731497,
-				'z': 0.49427884015533063
+				'x': 0.6031404283438676,
+				'y': 0.7086711613784059,
+				'z': - 0.3660694042497376
 			},
 			'minZoom': 0.5
 		}
@@ -34747,14 +34751,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2347925076664519,
-				'y': - 0.8601744179518362,
-				'z': - 0.45273883094441864
+				'x': 0.5712844757724065,
+				'y': - 0.05584619943999025,
+				'z': - 0.818849955577672
 			},
 			'orthogVtr': {
-				'x': 0.5298151686890878,
-				'y': 0.503739105413027,
-				'z': - 0.6823069695559593
+				'x': 0.09729173845087866,
+				'y': 0.9952559055987591,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 1.8
 		}
@@ -34772,14 +34776,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23298236829382363,
-				'y': - 0.8202741279775511,
-				'z': - 0.5223691903576143
+				'x': - 0.1650638588827344,
+				'y': - 0.9862828815764474,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5406543714093334,
-				'y': - 0.5557416606566367,
-				'z': 0.6315410178971613
+				'x': - 0.565103402706585,
+				'y': 0.0945754509795603,
+				'z': 0.8195813738253522
 			},
 			'minZoom': 0.5
 		}
@@ -34797,16 +34801,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9602028417547407,
-				'y': 0.02806649344082212,
-				'z': - 0.2778898606139793
+				'x': - 0.9152498569109856,
+				'y': 0.1432342416457681,
+				'z': 0.3765656004530715
 			},
 			'orthogVtr': {
-				'x': - 0.2675389017857275,
-				'y': 0.19329632072378758,
-				'z': 0.9439594633383013
+				'x': 0.39482180880368445,
+				'y': 0.13279739334632576,
+				'z': 0.9091097797369734
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -34822,14 +34826,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6663588987809249,
-				'y': 0.545130624598972,
-				'z': 0.5087223409088771
+				'x': 0.14111630726880353,
+				'y': - 0.5497449937012788,
+				'z': 0.8233265632318671
 			},
 			'orthogVtr': {
-				'x': 0.0009709961992378224,
-				'y': 0.6816357684884007,
-				'z': - 0.7316910114820385
+				'x': 0.651245969385579,
+				'y': 0.6779197302474822,
+				'z': 0.34103302875266905
 			},
 			'minZoom': 0.5
 		}
@@ -34847,14 +34851,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2288688174450964,
-				'y': - 0.7553494835893629,
-				'z': - 0.6140571814111172
+				'x': - 0.3323294925005793,
+				'y': - 0.8822725859119438,
+				'z': 0.3333949498156191
 			},
 			'orthogVtr': {
-				'x': 0.4558511570238615,
-				'y': 0.6405242368664765,
-				'z': - 0.6180035797846355
+				'x': 0.38696036150104246,
+				'y': - 0.449910240515096,
+				'z': - 0.8048866094715649
 			},
 			'minZoom': 0.5
 		}
@@ -34872,16 +34876,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9575952905216013,
-				'y': 0.2791128191726244,
-				'z': 0.07146533246518931
+				'x': - 0.5862238571359848,
+				'y': 0.6634220248747371,
+				'z': 0.46498688824063883
 			},
 			'orthogVtr': {
-				'x': - 0.25632141155326615,
-				'y': - 0.7120259933824583,
-				'z': - 0.6536958916247406
+				'x': - 0.7993941429447786,
+				'y': - 0.3804683928920648,
+				'z': - 0.4649868882406387
 			},
-			'minZoom': 0.5
+			'minZoom': 0.6
 		}
 	},
 	{
@@ -34897,14 +34901,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6452646029928883,
-				'y': 0.7267292964071693,
-				'z': 0.2355803936408342
+				'x': - 0.05661652975446579,
+				'y': 0.05219799138921392,
+				'z': 0.9970305603408018
 			},
 			'orthogVtr': {
-				'x': 0.21517369928403302,
-				'y': 0.12299781604118702,
-				'z': - 0.9687991620483177
+				'x': 0.6778353024870475,
+				'y': 0.735213780272305,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -34922,14 +34926,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4990394540673896,
-				'y': - 0.5090569096420685,
-				'z': - 0.7012992842073837
+				'x': 0.706247270292616,
+				'y': 0.19034680440948215,
+				'z': - 0.6818965370606652
 			},
 			'orthogVtr': {
-				'x': - 0.7209555431942067,
-				'y': - 0.2051292671870121,
-				'z': 0.6619252891987628
+				'x': - 0.5196460960909461,
+				'y': - 0.5147669837529522,
+				'z': - 0.6818965370606654
 			},
 			'minZoom': 0.5
 		}
@@ -34947,16 +34951,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.682608937483114,
-				'y': 0.11750651962663491,
-				'z': 0.7212747439869288
+				'x': - 0.02773103120549278,
+				'y': - 0.957493718045821,
+				'z': 0.2871180415979981
 			},
 			'orthogVtr': {
-				'x': - 0.05007464548654415,
-				'y': 0.9771470263672916,
-				'z': - 0.206582232394165
+				'x': - 0.6838811457853687,
+				'y': 0.22766175171950742,
+				'z': 0.6931642700278893
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -34972,14 +34976,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15014153445806655,
-				'y': - 0.9800822885219702,
-				'z': - 0.12998548902133256
+				'x': 0.7398950565219089,
+				'y': - 0.6273769556169206,
+				'z': - 0.24280333789980327
 			},
 			'orthogVtr': {
-				'x': - 0.9711652360361782,
-				'y': 0.12157652230436256,
-				'z': 0.20507860331875455
+				'x': - 0.6467300065630713,
+				'y': - 0.7627190168147968,
+				'z': - 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -34997,14 +35001,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5198875398698637,
-				'y': - 0.6836684556132275,
-				'z': - 0.5121663681729651
+				'x': 0.5726225491287933,
+				'y': - 0.8198191362911961,
+				'z': 1.2218409246150445e-16
 			},
 			'orthogVtr': {
-				'x': - 0.24635301585865121,
-				'y': 0.4540943422474172,
-				'z': - 0.8562175657601476
+				'x': 0.05546421155875754,
+				'y': 0.03874032308135007,
+				'z': - 0.9977088295708915
 			},
 			'minZoom': 0.5
 		}
@@ -35022,13 +35026,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.17271668428885634,
+				'x': - 0.1727166842888564,
 				'y': 0.9849715462734258,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.09480476574763322,
-				'y': - 0.016624200827591685,
+				'x': - 0.09480476574763323,
+				'y': - 0.016624200827591695,
 				'z': 0.9953570677592943
 			},
 			'minZoom': 0.5
@@ -35046,14 +35050,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9840161592862565,
-				'y': - 0.09600898113735622,
-				'z': 0.14998157821709712
+				'x': - 0.002550340470289884,
+				'y': - 0.02731513176539302,
+				'z': 0.9996236188386731
 			},
 			'orthogVtr': {
-				'x': - 0.15190979082942205,
-				'y': - 0.013057944498566681,
-				'z': 0.9883081025346466
+				'x': - 0.9956695646899125,
+				'y': 0.09296299236900718,
+				'z': 6.158268339717665e-17
 			},
 			'minZoom': 1.8
 		}
@@ -35071,14 +35075,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6363760331342155,
-				'y': - 0.3168106405462189,
-				'z': - 0.7033182512128165
+				'x': 0.21860764780543554,
+				'y': - 0.9758128387764606,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3316405687902747,
-				'y': - 0.935568251017586,
-				'z': 0.12135312447711703
+				'x': 0.6834988066823171,
+				'y': 0.15312164430424366,
+				'z': 0.7137108261119578
 			},
 			'minZoom': 0.5
 		}
@@ -35096,14 +35100,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9446542294549034,
-				'y': 0.185151606512528,
-				'z': 0.2708270100613904
+				'x': 0.4648121726254695,
+				'y': - 0.20452455087644517,
+				'z': 0.8614634944488242
 			},
 			'orthogVtr': {
-				'x': 0.17414358741783603,
-				'y': 0.4166225834276721,
-				'z': - 0.892244156012971
+				'x': 0.840623129853671,
+				'y': 0.4074619031331716,
+				'z': - 0.35682986289002233
 			},
 			'minZoom': 0.5
 		}
@@ -35121,16 +35125,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7017435931205289,
-				'y': 0.6082161791867344,
-				'z': 0.37098383912211047
+				'x': 0.38654039908260657,
+				'y': 0.8562100001066519,
+				'z': 0.34276953714475
 			},
 			'orthogVtr': {
-				'x': - 0.6563035358320864,
-				'y': 0.7544835724401175,
-				'z': 0.0044953055846758405
+				'x': - 0.8796390859372201,
+				'y': 0.4539568453321069,
+				'z': - 0.14197979105370376
 			},
-			'minZoom': 0.8
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -35146,14 +35150,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.42340357211195234,
-				'y': 0.7862935068632445,
-				'z': 0.44996881690572726
+				'x': 0.8015176961201553,
+				'y': 0.4592717151650815,
+				'z': 0.38293455636121787
 			},
 			'orthogVtr': {
-				'x': - 0.900811445177448,
-				'y': - 0.3126226599492306,
-				'z': - 0.30134002841239915
+				'x': - 0.590170507096112,
+				'y': 0.7106756630829253,
+				'z': 0.3829345563612178
 			},
 			'minZoom': 0.5
 		}
@@ -35171,14 +35175,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18417366982458494,
-				'y': - 0.38109362087921184,
-				'z': - 0.9060064632597917
+				'x': 0.27133213720297056,
+				'y': - 0.883429745178756,
+				'z': 0.3820088436859372
 			},
 			'orthogVtr': {
-				'x': - 0.26408297467333947,
-				'y': 0.8686946280963562,
-				'z': - 0.4190821227447121
+				'x': 0.1733165586141244,
+				'y': - 0.3455641620476483,
+				'z': - 0.922250931373053
 			},
 			'minZoom': 0.5
 		}
@@ -35196,14 +35200,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6636764583761283,
-				'y': 0.03798714933849129,
-				'z': - 0.7470545730282725
+				'x': 0.4247781233565361,
+				'y': 0.8467551945868245,
+				'z': 0.3202642445823899
 			},
 			'orthogVtr': {
-				'x': - 0.3761723086277793,
-				'y': - 0.846285244474033,
-				'z': - 0.37722099518342445
+				'x': 0.6336683620780934,
+				'y': - 0.02544364300896912,
+				'z': - 0.7731862828139795
 			},
 			'minZoom': 0.5
 		}
@@ -35221,14 +35225,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5346164103641037,
-				'y': 0.8450948430616534,
+				'x': - 0.5346164103641036,
+				'y': 0.8450948430616533,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4822902939183792,
+				'x': - 0.4822902939183793,
 				'y': - 0.3051022116689,
-				'z': 0.8211630245127145
+				'z': 0.8211630245127148
 			},
 			'minZoom': 0.5
 		}
@@ -35270,14 +35274,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9225390501716894,
-				'y': - 0.3828677189063378,
-				'z': 0.048311600343757595
+				'x': 0.5891498744314146,
+				'y': - 0.42062426900449956,
+				'z': - 0.6899113347248899
 			},
 			'orthogVtr': {
-				'x': - 0.04058372874012372,
-				'y': - 0.22075251329388065,
-				'z': - 0.9744851403874681
+				'x': - 0.7110750759150423,
+				'y': 0.13562664425008042,
+				'z': - 0.6899113347248902
 			},
 			'minZoom': 1.8
 		}
@@ -35294,16 +35298,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7955651737564636,
-				'y': 0.5924184532885934,
-				'z': 0.12695050416992584
+				'x': 0.8958423794534799,
+				'y': - 0.41829491725167695,
+				'z': 0.14998597726634416
 			},
 			'orthogVtr': {
-				'x': - 0.5837477918697194,
-				'y': 0.8056050426039771,
-				'z': - 0.1011880962281166
+				'x': 0.4137050415236115,
+				'y': 0.9082887595182595,
+				'z': 0.06212622594950247
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -35319,13 +35323,13 @@ let allStars =
 		'serialNo': 1001,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9375606936394704,
-				'y': - 0.34782171545531115,
+				'x': 0.9375606936394703,
+				'y': - 0.3478217154553111,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.04792299231976763,
-				'y': 0.12917742603213955,
+				'x': 0.047922992319767634,
+				'y': 0.12917742603213958,
 				'z': 0.990462810715693
 			},
 			'minZoom': 0.5
@@ -35344,14 +35348,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.29863786481939514,
-				'y': - 0.5408360140419467,
-				'z': 0.7863280686910089
+				'x': - 0.3997023850536327,
+				'y': - 0.5169784480018439,
+				'z': 0.7569486691209928
 			},
 			'orthogVtr': {
-				'x': 0.9539947034821277,
-				'y': - 0.19216742281018379,
-				'z': 0.23014297151670604
+				'x': 0.9162578632449915,
+				'y': - 0.24932949439625754,
+				'z': 0.3135384047701797
 			},
 			'minZoom': 0.5
 		}
@@ -35369,14 +35373,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6748870497735192,
-				'y': 0.7376861469225886,
-				'z': 0.018617698206287295
+				'x': 0.6713739942954082,
+				'y': 0.7411187217874269,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.17596279007446441,
-				'y': - 0.18538275689548275,
-				'z': 0.9667834969397442
+				'x': 0.18892430554754938,
+				'y': - 0.17114513762253228,
+				'z': 0.9669627441848734
 			},
 			'minZoom': 0.5
 		}
@@ -35394,14 +35398,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1930058020654664,
-				'y': - 0.5938552335623901,
-				'z': - 0.7810792033716076
+				'x': - 0.262962633407731,
+				'y': - 0.5631942931230762,
+				'z': - 0.7833663521143028
 			},
 			'orthogVtr': {
-				'x': - 0.923531841018435,
-				'y': 0.3788282182465498,
-				'z': - 0.05981738614520565
+				'x': - 0.9060976517115058,
+				'y': 0.42306860621286346,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 0.5
 		}
@@ -35419,14 +35423,14 @@ let allStars =
 		'serialNo': 1005,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9239910612945007,
-				'y': 0.1664203150160361,
-				'z': 0.34430335083734737
+				'x': 0.8471409597493222,
+				'y': 0.5313682285524769,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.08590765647777354,
-				'y': - 0.7869981862392954,
-				'z': 0.6109449479409388
+				'x': 0.37880311655085186,
+				'y': - 0.6039119737834148,
+				'z': 0.7012834853412576
 			},
 			'minZoom': 0.5
 		}
@@ -35444,14 +35448,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7249205430549915,
-				'y': 0.29754917997084174,
-				'z': - 0.6212525185104169
+				'x': 0.7317151429874054,
+				'y': 0.22544692443579842,
+				'z': - 0.6432469461920206
 			},
 			'orthogVtr': {
-				'x': 0.11728916735041896,
-				'y': - 0.9420404333943296,
-				'z': - 0.31432956124499206
+				'x': 0.062124810211535486,
+				'y': - 0.9618468573081349,
+				'z': - 0.2664416090678119
 			},
 			'minZoom': 0.5
 		}
@@ -35468,14 +35472,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6588874570049272,
-				'y': - 0.6769703512967624,
-				'z': - 0.327991558529664
+				'x': - 0.713475936005714,
+				'y': - 0.7006797333595217,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2774587982336365,
-				'y': - 0.1865679929865061,
-				'z': 0.9424484066917048
+				'x': - 0.04547696621855925,
+				'y': 0.04630749184640431,
+				'z': 0.9978915080019728
 			},
 			'minZoom': 1.8
 		}
@@ -35492,14 +35496,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5682457654422962,
-				'y': 0.7455924517156155,
-				'z': 0.3481215965745254
+				'x': 0.6575145967932067,
+				'y': 0.618932011065487,
+				'z': 0.42964836864847855
 			},
 			'orthogVtr': {
-				'x': - 0.5617351141938577,
-				'y': 0.6606412537214224,
-				'z': - 0.49800280658145013
+				'x': - 0.4540089684855953,
+				'y': 0.7805627046255458,
+				'z': - 0.42964836864847855
 			},
 			'minZoom': 0.5
 		}
@@ -35516,14 +35520,14 @@ let allStars =
 		'serialNo': 1009,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7969906226029884,
-				'y': - 0.26884300933829697,
-				'z': 0.5408598559819626
+				'x': - 0.37599807877249236,
+				'y': - 0.6582828559516147,
+				'z': 0.6521419525836231
 			},
 			'orthogVtr': {
-				'x': - 0.510086285836199,
-				'y': 0.7791355713193183,
-				'z': - 0.3643621035546246
+				'x': - 0.8683360618301317,
+				'y': 0.4959762935114318,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -35540,14 +35544,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45088908047345216,
-				'y': 0.6166576672346197,
-				'z': - 0.6453157045590646
+				'x': - 0.40799260443442503,
+				'y': 0.26158290138206075,
+				'z': - 0.8747093348257797
 			},
 			'orthogVtr': {
-				'x': - 0.00528613056012836,
-				'y': 0.7211204967171535,
-				'z': 0.6927894961949894
+				'x': - 0.19201807413186073,
+				'y': 0.9120613110144407,
+				'z': 0.36231646961918695
 			},
 			'minZoom': 0.5
 		}
@@ -35565,14 +35569,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5140860045328828,
-				'y': - 0.3741247827462597,
-				'z': - 0.7718459865015047
+				'x': 0.9585604420198367,
+				'y': 0.28488923987180576,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8125609694241855,
-				'y': 0.07576920748019025,
-				'z': - 0.5779305305711508
+				'x': - 0.07550912582523046,
+				'y': 0.254063863767315,
+				'z': 0.9642354095576103
 			},
 			'minZoom': 0.5
 		}
@@ -35590,14 +35594,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.025429303345254395,
-				'y': - 0.9033872125880464,
-				'z': 0.42807113271485014
+				'x': - 0.32624281836065966,
+				'y': - 0.945286000884438,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6515577563317089,
-				'y': 0.3397394535844528,
-				'z': 0.6782695583926256
+				'x': 0.5645704409307389,
+				'y': - 0.19484796309268693,
+				'z': 0.8020564122964806
 			},
 			'minZoom': 0.5
 		}
@@ -35615,14 +35619,14 @@ let allStars =
 		'serialNo': 1013,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2502336429940887,
-				'y': 0.6337945491190409,
-				'z': - 0.731906820176516
+				'x': - 0.41079523627192316,
+				'y': 0.6667407425178533,
+				'z': - 0.6218553337578094
 			},
 			'orthogVtr': {
-				'x': 0.842091137818334,
-				'y': - 0.23056885475416877,
-				'z': - 0.48756591228794366
+				'x': 0.7765189207833665,
+				'y': - 0.10155938923801669,
+				'z': - 0.6218553337578098
 			},
 			'minZoom': 0.5
 		}
@@ -35640,14 +35644,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.19543307122540685,
-				'y': - 0.763634028382951,
-				'z': - 0.6153608578444288
+				'x': 0.48255787963590735,
+				'y': - 0.8758640835205523,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5159409112290222,
-				'y': - 0.4535556663973248,
-				'z': 0.7266995483685433
+				'x': 0.26744532527177556,
+				'y': 0.14734917381579693,
+				'z': 0.9522401057328326
 			},
 			'minZoom': 0.5
 		}
@@ -35665,14 +35669,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8121129724186266,
-				'y': - 0.06222584159545591,
-				'z': - 0.5801727886303529
+				'x': - 0.08391430952329726,
+				'y': - 0.891940761227866,
+				'z': - 0.4442972733626478
 			},
 			'orthogVtr': {
-				'x': - 0.2443101686550877,
-				'y': 0.9392086413166545,
-				'z': 0.24124607679265295
+				'x': - 0.8439036243174471,
+				'y': 0.3007101690106171,
+				'z': - 0.4442972733626479
 			},
 			'minZoom': 0.5
 		}
@@ -35690,14 +35694,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7482592605235807,
-				'y': - 0.21303941413526883,
-				'z': - 0.6282692791037976
+				'x': - 0.45201721747850476,
+				'y': - 0.5978780604199677,
+				'z': 0.6619835798352159
 			},
 			'orthogVtr': {
-				'x': 0.41534659468030855,
-				'y': 0.5880178342620077,
-				'z': - 0.694062124652606
+				'x': - 0.7266946743817617,
+				'y': - 0.18355541466744613,
+				'z': - 0.6619835798352156
 			},
 			'minZoom': 0.5
 		}
@@ -35714,14 +35718,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7625272694486959,
-				'y': 0.2504187051032836,
-				'z': 0.5965254692647339
+				'x': 0.6981949740786285,
+				'y': 0.27280441069041067,
+				'z': 0.661892386781417
 			},
 			'orthogVtr': {
-				'x': - 0.6461653403501555,
-				'y': 0.24921862902535383,
-				'z': 0.7213601235699763
+				'x': - 0.7151931640431548,
+				'y': 0.22449322133806168,
+				'z': 0.661892386781417
 			},
 			'minZoom': 1.8
 		}
@@ -35739,14 +35743,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05537810821032857,
-				'y': - 0.8948873689627453,
-				'z': 0.44284293152536647
+				'x': 0.3438818411915881,
+				'y': - 0.6115412604098729,
+				'z': 0.712574603894208
 			},
 			'orthogVtr': {
-				'x': 0.7278021500685081,
-				'y': 0.267456618590845,
-				'z': 0.6314831648805913
+				'x': 0.643822944459097,
+				'y': 0.7059559000202617,
+				'z': 0.29515806513561704
 			},
 			'minZoom': 0.5
 		}
@@ -35764,16 +35768,16 @@ let allStars =
 		'serialNo': 1019,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7512846170212973,
-				'y': 0.12514645500051347,
-				'z': 0.6480044668271719
+				'x': - 0.8076658664122865,
+				'y': 0.4603772574752899,
+				'z': - 0.36841366564233397
 			},
 			'orthogVtr': {
-				'x': - 0.5391526508132024,
-				'y': 0.44990127368367816,
-				'z': - 0.7119713920228127
+				'x': 0.45032211236428393,
+				'y': 0.07826603389032857,
+				'z': - 0.8894292681573097
 			},
-			'minZoom': 2.2
+			'minZoom': 2.1
 		}
 	},
 	{
@@ -35788,14 +35792,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7707451905823178,
-				'y': - 0.23133007811341427,
-				'z': 0.5936650959541653
+				'x': - 0.8825406703612875,
+				'y': 0.04982632709380086,
+				'z': 0.4675888175380065
 			},
 			'orthogVtr': {
-				'x': 0.4737898729435969,
-				'y': - 0.8310732806902028,
-				'z': 0.2912736830180751
+				'x': 0.19911543804520176,
+				'y': - 0.8612280418364678,
+				'z': 0.4675888175380067
 			},
 			'minZoom': 1.8
 		}
@@ -35813,14 +35817,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7189277517087856,
-				'y': - 0.654150227800157,
-				'z': 0.23501141949265603
+				'x': - 0.7545840907607547,
+				'y': - 0.65620336022514,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2371283835486704,
-				'y': 0.08700281108544132,
-				'z': 0.9675746175767663
+				'x': 0.06074399091449037,
+				'y': - 0.06985098207614178,
+				'z': 0.9957062859451971
 			},
 			'minZoom': 0.5
 		}
@@ -35837,14 +35841,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.24900017994934426,
-				'y': 0.4967105167754195,
-				'z': 0.8314310391787704
+				'x': 0.3648565385347587,
+				'y': 0.6133368164092355,
+				'z': 0.7004981484096999
 			},
 			'orthogVtr': {
-				'x': - 0.5806530517914295,
-				'y': - 0.610511502352211,
-				'z': 0.5386257874823169
+				'x': - 0.5157894555513329,
+				'y': - 0.4932175804010252,
+				'z': 0.7004981484096999
 			},
 			'minZoom': 0.5
 		}
@@ -35862,14 +35866,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2824472842659712,
-				'y': - 0.371606183594738,
-				'z': 0.8843824828234284
+				'x': 0.0422405328745241,
+				'y': 0.7252117052730079,
+				'z': 0.6872290156254259
 			},
 			'orthogVtr': {
-				'x': 0.060507461105801255,
-				'y': - 0.9131833240048121,
-				'z': - 0.4030323360600889
+				'x': 0.28575051814680685,
+				'y': - 0.6678794213488984,
+				'z': 0.6872290156254259
 			},
 			'minZoom': 0.5
 		}
@@ -35887,27 +35891,27 @@ let allStars =
 		'serialNo': 1024,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7040658394598478,
-				'y': 0.28008716635559905,
-				'z': - 0.6525660678801734
+				'x': 0.7165543627524591,
+				'y': - 0.22707785125254654,
+				'z': 0.6595343013755568
 			},
 			'orthogVtr': {
-				'x': 0.709193695232685,
-				'y': - 0.2300343152855962,
-				'z': 0.6664296785357752
+				'x': - 0.6965732186012521,
+				'y': - 0.2824893917239166,
+				'z': 0.6595343013755568
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2750364569951854,
-				'y': 0.33752080427097153,
-				'z': - 0.9002414420630792
+				'x': - 0.7165543627524592,
+				'y': 0.22707785125254654,
+				'z': - 0.6595343013755568
 			},
 			'orthogVtr': {
-				'x': 0.9607389608918889,
-				'y': 0.1320769232314966,
-				'z': - 0.2440006872409898
+				'x': 0.6965732186012521,
+				'y': 0.2824893917239167,
+				'z': - 0.6595343013755569
 			},
 			'minZoom': 0.5
 		}
@@ -35925,14 +35929,14 @@ let allStars =
 		'serialNo': 1025,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8943507710381602,
-				'y': - 0.32248498283471005,
-				'z': - 0.3100647258066374
+				'x': 0.8097435320011567,
+				'y': - 0.5867839571616555,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.017635243440478204,
-				'y': - 0.7179642097712962,
-				'z': 0.6958565884406596
+				'x': - 0.38011802884110635,
+				'y': - 0.5245510063703368,
+				'z': 0.7618113453249555
 			},
 			'minZoom': 0.5
 		}
@@ -35950,14 +35954,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2726671893220645,
-				'y': 0.39738371718995114,
-				'z': - 0.8762070446986274
+				'x': 0.09944996952639097,
+				'y': 0.9950425636932322,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.21498408671160885,
-				'y': 0.9128534549129175,
-				'z': 0.34710288433593517
+				'x': 0.33267891011186607,
+				'y': - 0.033249740945652646,
+				'z': 0.9424538171676254
 			},
 			'minZoom': 0.5
 		}
@@ -35975,12 +35979,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.018833580882044763,
-				'y': - 0.9998226323859445,
+				'y': - 0.9998226323859444,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2329547944035178,
-				'y': - 0.0043881512781810865,
+				'x': 0.23295479440351782,
+				'y': - 0.004388151278181087,
 				'z': 0.9724776644698708
 			},
 			'minZoom': 0.5
@@ -36000,12 +36004,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.5363485522190796,
-				'y': 0.8439965820620942,
+				'y': 0.8439965820620943,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.41463252836117587,
-				'y': - 0.26349343233844014,
+				'x': - 0.4146325283611758,
+				'y': - 0.26349343233844,
 				'z': 0.8710057850205858
 			},
 			'minZoom': 0.5
@@ -36024,16 +36028,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12709626626816942,
-				'y': 0.026938073907425593,
-				'z': 0.9915245227803741
+				'x': - 0.8998814460868557,
+				'y': - 0.20920716884682394,
+				'z': 0.3826823009909473
 			},
 			'orthogVtr': {
-				'x': 0.965926140239866,
-				'y': 0.2238604112245832,
-				'z': - 0.12989691254096636
+				'x': 0.3733365134655649,
+				'y': 0.08409223532870287,
+				'z': 0.9238768011324877
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -36048,14 +36052,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0742067854257622,
-				'y': 0.53440950634026,
-				'z': 0.8419618949393937
+				'x': 0.9195356688126685,
+				'y': 0.3930065569188869,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9395500852587866,
-				'y': - 0.32047009978915003,
-				'z': 0.12060079780556736
+				'x': - 0.20667647058689664,
+				'y': 0.48357052385817495,
+				'z': 0.8505553391527643
 			},
 			'minZoom': 0.5
 		}
@@ -36072,14 +36076,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.368299191000881,
-				'y': - 0.6117922787278839,
-				'z': - 0.7000470795575394
+				'x': - 0.24321825119944476,
+				'y': - 0.30736782802408913,
+				'z': - 0.9199836414737155
 			},
 			'orthogVtr': {
-				'x': 0.2479979580497269,
-				'y': 0.661043802217604,
-				'z': - 0.708179429490055
+				'x': 0.3714729647931614,
+				'y': 0.846636710199314,
+				'z': - 0.38106970145980057
 			},
 			'minZoom': 0.5
 		}
@@ -36098,13 +36102,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.34769944254833673,
-				'y': - 0.9376060460830956,
+				'y': - 0.9376060460830955,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.05947098312800644,
-				'y': 0.022054068196118246,
-				'z': 0.9979863827937681
+				'x': 0.059470983128006444,
+				'y': 0.02205406819611825,
+				'z': 0.9979863827937682
 			},
 			'minZoom': 0.5
 		}
@@ -36122,14 +36126,14 @@ let allStars =
 		'serialNo': 1033,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8981655492883389,
-				'y': - 0.20421177159160409,
-				'z': - 0.3893535647904033
+				'x': - 0.2781313115241524,
+				'y': - 0.8125380053065528,
+				'z': 0.5122743049210093
 			},
 			'orthogVtr': {
-				'x': 0.08590765837749925,
-				'y': 0.7869981865814454,
-				'z': - 0.610944947233064
+				'x': - 0.8583265423171906,
+				'y': - 0.02916476078271754,
+				'z': - 0.5122743049210092
 			},
 			'minZoom': 0.5
 		}
@@ -36147,14 +36151,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.09979798451715086,
-				'y': 0.1679599946424467,
-				'z': 0.9807292197574333
+				'x': - 0.8462896725834099,
+				'y': 0.37356830203284547,
+				'z': 0.37979009175459205
 			},
 			'orthogVtr': {
-				'x': 0.9298455421617856,
-				'y': - 0.3350839198216441,
-				'z': 0.15200669195406327
+				'x': 0.39795245956080577,
+				'y': - 0.030635222206235477,
+				'z': 0.9168943903688579
 			},
 			'minZoom': 0.5
 		}
@@ -36171,16 +36175,16 @@ let allStars =
 		'serialNo': 1035,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9622968900959086,
-				'y': - 0.2576826277743688,
-				'z': - 0.08708822340040547
+				'x': 0.9627143497528219,
+				'y': - 0.27052001918527446,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.047143552109159104,
-				'y': - 0.15732366259079458,
-				'z': 0.9864211832090534
+				'x': - 0.03766828870186994,
+				'y': - 0.1340521938935907,
+				'z': 0.9902581023847207
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -36196,14 +36200,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7629103169070305,
-				'y': 0.15506713726598337,
-				'z': 0.6276320827498758
+				'x': 0.06672737792212244,
+				'y': - 0.9648861764785841,
+				'z': 0.254051418961156
 			},
 			'orthogVtr': {
-				'x': - 0.020429208815359562,
-				'y': 0.9761062913897653,
-				'z': - 0.2163311242898182
+				'x': 0.7602611138626292,
+				'y': 0.21406535355140394,
+				'z': 0.6133343811961522
 			},
 			'minZoom': 0.5
 		}
@@ -36220,14 +36224,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6820678268424878,
-				'y': - 0.23424424159327312,
-				'z': - 0.6927576162459409
+				'x': - 0.7106028034579825,
+				'y': - 0.3202243568886135,
+				'z': - 0.6264982178529561
 			},
 			'orthogVtr': {
-				'x': 0.2929770066362313,
-				'y': 0.7804342089525369,
-				'z': - 0.5523467380903969
+				'x': 0.21469909768980452,
+				'y': 0.749269164238229,
+				'z': - 0.6264982178529562
 			},
 			'minZoom': 1.8
 		}
@@ -36244,14 +36248,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.08583423455245726,
-				'y': - 0.1633569977205105,
-				'z': 0.9828260148543765
+				'x': 0.13219838592384378,
+				'y': - 0.055520785853884654,
+				'z': 0.9896671304521019
 			},
 			'orthogVtr': {
-				'x': - 0.4000578078914616,
-				'y': - 0.909098287712784,
-				'z': - 0.11616390843443011
+				'x': - 0.38721744825776944,
+				'y': - 0.9219884206240021,
+				'z': 6.245004513516506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -36269,14 +36273,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.20936327770180418,
-				'y': 0.8802308746135565,
-				'z': 0.4258645621873348
+				'x': - 0.37818062739948377,
+				'y': 0.37227728682023264,
+				'z': 0.8475783354814465
 			},
 			'orthogVtr': {
-				'x': 0.33937742077110084,
-				'y': 0.47385491932940993,
-				'z': - 0.8125789079825253
+				'x': 0.12644931331968756,
+				'y': 0.9277685589161746,
+				'z': - 0.3510784417300282
 			},
 			'minZoom': 0.5
 		}
@@ -36294,14 +36298,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.28704439390585357,
-				'y': - 0.3896920292417596,
-				'z': - 0.875068933440481
+				'x': - 0.7449225040342862,
+				'y': - 0.6671510046333504,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7589807288340771,
-				'y': - 0.6498563922267857,
-				'z': 0.04043417787564613
+				'x': - 0.32177118236034485,
+				'y': 0.3592808722841858,
+				'z': 0.8760026033141339
 			},
 			'minZoom': 0.5
 		}
@@ -36319,14 +36323,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6235601914706275,
-				'y': - 0.7705003818655366,
-				'z': - 0.13229455452956848
+				'x': - 0.32099800370026765,
+				'y': - 0.8950611244858515,
+				'z': 0.3095575310900481
 			},
 			'orthogVtr': {
-				'x': - 0.39406441437859524,
-				'y': 0.4559332739423231,
-				'z': - 0.798021357504102
+				'x': - 0.6641342911541863,
+				'y': - 0.0202872417254317,
+				'z': - 0.7473379898923247
 			},
 			'minZoom': 0.5
 		}
@@ -36343,14 +36347,14 @@ let allStars =
 		'serialNo': 1042,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3828835849090983,
-				'y': 0.17939927963247687,
-				'z': - 0.9062097212425531
+				'x': 0.98275950062067,
+				'y': 0.18488851759860916,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9053582934947672,
-				'y': 0.12214111358539835,
-				'z': 0.40670371128422467
+				'x': 0.021383244197519552,
+				'y': - 0.11366085175081872,
+				'z': 0.9932894682049475
 			},
 			'minZoom': 0.5
 		}
@@ -36368,14 +36372,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8461570558703808,
-				'y': - 0.1406380981825514,
-				'z': 0.5140419848031526
+				'x': - 0.351786662711096,
+				'y': - 0.38219325536038873,
+				'z': 0.8545024631302232
 			},
 			'orthogVtr': {
-				'x': 0.5272262745259779,
-				'y': 0.3616891298361683,
-				'z': - 0.768904043953349
+				'x': 0.9328426725275609,
+				'y': - 0.06727865084169173,
+				'z': 0.353946509309754
 			},
 			'minZoom': 0.5
 		}
@@ -36392,14 +36396,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6564210779831734,
-				'y': 0.7336562657371116,
-				'z': 0.17566972455174287
+				'x': - 0.7638083812088909,
+				'y': - 0.016306855761564487,
+				'z': 0.6452370442327571
 			},
 			'orthogVtr': {
-				'x': 0.46137623886808404,
-				'y': 0.5746563279461182,
-				'z': - 0.6759453165452247
+				'x': - 0.24566933509842886,
+				'y': 0.931780820772252,
+				'z': - 0.26726593466673654
 			},
 			'minZoom': 0.5
 		}
@@ -36417,16 +36421,16 @@ let allStars =
 		'serialNo': 1045,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6964760537131418,
-				'y': 0.6562686010923634,
-				'z': - 0.29022858202534324
+				'x': - 0.8396348064339733,
+				'y': 0.543151352593901,
+				'z': 1.0523638402456448e-16
 			},
 			'orthogVtr': {
-				'x': 0.545044922179999,
-				'y': 0.22074262188303775,
-				'z': - 0.8088255236390611
+				'x': 0.2777881430418086,
+				'y': 0.4294209939801979,
+				'z': - 0.8593202880849737
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -36442,14 +36446,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9822016884917026,
-				'y': 0.17990012078894896,
-				'z': 0.053998052410893504
+				'x': 0.20351664052493612,
+				'y': - 0.7806077252030773,
+				'z': 0.5909590141310318
 			},
 			'orthogVtr': {
-				'x': - 0.11424726918496517,
-				'y': 0.8003941496320588,
-				'z': - 0.5884868449834297
+				'x': 0.9676536427987124,
+				'y': 0.25228243612741297,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -36468,13 +36472,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.050532346856862614,
-				'y': 0.9987224248614515,
+				'y': 0.9987224248614516,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.6043951827810484,
 				'y': 0.030580575998527027,
-				'z': 0.7960975388748929
+				'z': 0.796097538874893
 			},
 			'minZoom': 0.5
 		}
@@ -36491,14 +36495,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4712131691779018,
-				'y': - 0.4834798798954967,
-				'z': - 0.7377027551321428
+				'x': - 0.7396412081326174,
+				'y': - 0.5594497433778914,
+				'z': - 0.37409473113976577
 			},
 			'orthogVtr': {
-				'x': 0.7126482426797439,
-				'y': 0.28411414708162175,
-				'z': - 0.6414137772402115
+				'x': 0.4275982364712594,
+				'y': 0.03859569237742452,
+				'z': - 0.9031445735299395
 			},
 			'minZoom': 0.5
 		}
@@ -36515,13 +36519,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2843045146975537,
+				'x': - 0.28430451469755363,
 				'y': 0.9587340313781444,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.9256293120445322,
-				'y': 0.2744875885675694,
+				'y': 0.27448758856756933,
 				'z': 0.2605128411543794
 			},
 			'minZoom': 0.5
@@ -36540,14 +36544,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.839106216565976,
-				'y': - 0.39816783891683283,
-				'z': - 0.3706253220877289
+				'x': 0.3097401392898358,
+				'y': - 0.937710802214597,
+				'z': 0.157351509439122
 			},
 			'orthogVtr': {
-				'x': - 0.3565534410940143,
-				'y': 0.9171501232279702,
-				'z': - 0.17805980766848117
+				'x': - 0.8574909009128681,
+				'y': - 0.3469876480436136,
+				'z': - 0.3798801481478063
 			},
 			'minZoom': 0.5
 		}
@@ -36565,14 +36569,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.28748203664994665,
-				'y': - 0.7711583826705317,
-				'z': - 0.5680394594045108
+				'x': - 0.541631398827562,
+				'y': - 0.5963131334199433,
+				'z': - 0.5924914131993709
 			},
 			'orthogVtr': {
-				'x': 0.9453379838219698,
-				'y': 0.13314978288972323,
-				'z': 0.297669668693055
+				'x': 0.8264050174442834,
+				'y': - 0.5067788104858957,
+				'z': - 0.24541797893678124
 			},
 			'minZoom': 0.5
 		}
@@ -36589,14 +36593,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.486291627727713,
-				'y': 0.097616228596935,
-				'z': 0.8683268536193283
+				'x': - 0.4698578435480596,
+				'y': 0.07568300959138394,
+				'z': 0.8794917219141735
 			},
 			'orthogVtr': {
-				'x': 0.5481772102095338,
-				'y': - 0.7397803639833624,
-				'z': 0.3901624780415675
+				'x': 0.562326780304427,
+				'y': - 0.7423449313358553,
+				'z': 0.3642973992117173
 			},
 			'minZoom': 1.8
 		}
@@ -36614,14 +36618,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.44951005764647706,
-				'y': 0.25548529536535747,
-				'z': 0.8559602630535702
+				'x': 0.06476856477098364,
+				'y': - 0.9344658467693563,
+				'z': 0.35011228804361694
 			},
 			'orthogVtr': {
-				'x': - 0.0791146599160061,
-				'y': 0.9430746036919837,
-				'z': - 0.3230343053881161
+				'x': - 0.45180023722489476,
+				'y': 0.28536998002303204,
+				'z': 0.8452458341483754
 			},
 			'minZoom': 0.5
 		}
@@ -36638,14 +36642,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23604798765675,
-				'y': 0.8867675493217211,
-				'z': - 0.39739735906664986
+				'x': 0.4852633573073085,
+				'y': 0.874368042677018,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6033258553452967,
-				'y': 0.18684439689025403,
-				'z': 0.7752980611497642
+				'x': 0.42923212165421004,
+				'y': - 0.2382184735164221,
+				'z': 0.8712128009939543
 			},
 			'minZoom': 0.5
 		}
@@ -36663,14 +36667,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.17875052295912697,
-				'y': - 0.6320821270241553,
-				'z': - 0.754002941133825
+				'x': - 0.19777178861114855,
+				'y': - 0.9802480908573846,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.37236883118587627,
-				'y': - 0.7528022209811793,
-				'z': 0.5427985534681061
+				'x': - 0.3626246206843161,
+				'y': 0.07316200918529564,
+				'z': 0.9290590427338441
 			},
 			'minZoom': 0.5
 		}
@@ -36688,14 +36692,14 @@ let allStars =
 		'serialNo': 1056,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.45587485494145513,
-				'y': - 0.310286753615815,
-				'z': 0.8342063576613798
+				'x': - 0.02457755283972093,
+				'y': - 0.3103986550422095,
+				'z': 0.9502887028921253
 			},
 			'orthogVtr': {
-				'x': - 0.8868774815825201,
-				'y': - 0.07937229352938346,
-				'z': 0.45513555308471826
+				'x': - 0.996879879725966,
+				'y': 0.07893355051905071,
+				'z': 6.245004513516506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -36712,14 +36716,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9783796666326833,
-				'y': 0.008059427694718901,
-				'z': - 0.2066598014732263
+				'x': 0.9820580305520619,
+				'y': - 0.03506265277409498,
+				'z': - 0.18529067706889274
 			},
 			'orthogVtr': {
-				'x': 0.09984969966612879,
-				'y': - 0.8934765888731897,
-				'z': 0.4378694127386765
+				'x': 0.05252389201022579,
+				'y': - 0.8928247194268762,
+				'z': 0.4473312655610135
 			},
 			'minZoom': 1.8
 		}
@@ -36736,14 +36740,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.24776352718061012,
-				'y': 0.8346465309029363,
-				'z': - 0.49191300353895595
+				'x': - 0.5163092862398058,
+				'y': 0.8093491359433298,
+				'z': - 0.2799619565053935
 			},
 			'orthogVtr': {
-				'x': - 0.8377412355661475,
-				'y': 0.07046136578979337,
-				'z': 0.5415023713365817
+				'x': - 0.7047140300231115,
+				'y': - 0.2157628600224209,
+				'z': 0.6758879523438261
 			},
 			'minZoom': 1.8
 		}
@@ -36761,16 +36765,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2459149470298759,
-				'y': - 0.1324252115871041,
-				'z': - 0.9602027922076691
+				'x': - 0.1780974771834447,
+				'y': - 0.1956882322980909,
+				'z': - 0.9643585455425492
 			},
 			'orthogVtr': {
-				'x': 0.7198622239265116,
-				'y': - 0.6883315889642436,
-				'z': - 0.08943155034738437
+				'x': 0.7395654610851039,
+				'y': - 0.6730846371519544,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -36786,16 +36790,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7491590858592406,
-				'y': - 0.1695677985131317,
-				'z': - 0.6403182222785456
+				'x': 0.09306663120006396,
+				'y': - 0.9956598827697495,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.16814375554979313,
-				'y': - 0.9836972578272758,
-				'z': 0.06377603321554148
+				'x': 0.7621353295923977,
+				'y': 0.07123855130770353,
+				'z': 0.6434864475609932
 			},
-			'minZoom': 0.8
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -36810,14 +36814,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.07259011428958306,
-				'y': - 0.8688415382899762,
-				'z': - 0.4897397846298919
+				'x': - 0.15497919703573904,
+				'y': - 0.9158860467679646,
+				'z': 0.3703163483049424
 			},
 			'orthogVtr': {
-				'x': 0.2491917303039967,
-				'y': 0.4912612971321998,
-				'z': - 0.8346051877912626
+				'x': 0.20820012399283563,
+				'y': - 0.3967064784621668,
+				'z': - 0.8940227504462703
 			},
 			'minZoom': 0.5
 		}
@@ -36834,14 +36838,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.34421514098002737,
-				'y': - 0.5463935067566199,
-				'z': 0.7635247687497135
+				'x': - 0.6169653508965294,
+				'y': - 0.5043599736864225,
+				'z': 0.6041314200868495
 			},
 			'orthogVtr': {
-				'x': - 0.9224742325351274,
-				'y': 0.04540723874807259,
-				'z': - 0.38337902000240354
+				'x': - 0.767330781843329,
+				'y': 0.21500860098970948,
+				'z': - 0.6041314200868494
 			},
 			'minZoom': 1.8
 		}
@@ -36858,14 +36862,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.818757680311871,
-				'y': 0.5632311917636847,
-				'z': - 0.11138440445045912
+				'x': 0.2213406305745243,
+				'y': 0.9720046825935584,
+				'z': - 0.07883668101250801
 			},
 			'orthogVtr': {
-				'x': 0.566299029202682,
-				'y': - 0.824185325356347,
-				'z': - 0.004894792268567295
+				'x': 0.9706013882137445,
+				'y': - 0.2274153093450043,
+				'z': - 0.07883668101250804
 			},
 			'minZoom': 0.5
 		}
@@ -36883,13 +36887,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9814774223608456,
-				'y': - 0.19157784160990696,
+				'x': - 0.9814774223608455,
+				'y': - 0.19157784160990693,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.11160630916296568,
-				'y': 0.5717731848107983,
+				'x': - 0.11160630916296567,
+				'y': 0.5717731848107982,
 				'z': 0.8127850004068342
 			},
 			'minZoom': 0.5
@@ -36908,14 +36912,14 @@ let allStars =
 		'serialNo': 1065,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7280319975211418,
-				'y': - 0.3478285137579807,
-				'z': 0.5907493001284816
+				'x': 0.9386636028731635,
+				'y': - 0.13991568123212458,
+				'z': 0.3151733535477306
 			},
 			'orthogVtr': {
-				'x': - 0.6821521521662233,
-				'y': - 0.4531628173600139,
-				'z': 0.573857039912664
+				'x': - 0.3380425842416984,
+				'y': - 0.5538635356891638,
+				'z': 0.7608957846335417
 			},
 			'minZoom': 0.5
 		}
@@ -36932,14 +36936,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8139532928972556,
-				'y': 0.5185318433268064,
-				'z': 0.26192511227031817
+				'x': 0.1554819364615001,
+				'y': 0.9139342937829831,
+				'z': 0.3748992852508287
 			},
 			'orthogVtr': {
-				'x': 0.5775176707584095,
-				'y': - 0.7710568269057851,
-				'z': - 0.2682251100172454
+				'x': 0.9858356812829847,
+				'y': - 0.16771407069567465,
+				'z': 2.0816681711721685e-17
 			},
 			'minZoom': 0.5
 		}
@@ -36956,14 +36960,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9023162943360982,
-				'y': 0.4011017627260812,
-				'z': - 0.15793252012679992
+				'x': 0.9575106626021771,
+				'y': 0.2883978692763517,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.3664945559031209,
-				'y': - 0.5209134795840517,
-				'z': 0.7709285876662051
+				'x': 0.17795023330750034,
+				'y': - 0.5908131229679942,
+				'z': 0.7869393675465803
 			},
 			'minZoom': 0.5
 		}
@@ -36980,14 +36984,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.00023323961660358383,
-				'y': - 0.0909886273056391,
-				'z': - 0.9958519043011952
+				'x': 0.39119170475606496,
+				'y': 0.009673549757734545,
+				'z': - 0.9202583727221004
 			},
 			'orthogVtr': {
-				'x': 0.9727082490097764,
-				'y': 0.23104836124412392,
-				'z': - 0.021338160059851122
+				'x': 0.8905787119746505,
+				'y': 0.248130405165599,
+				'z': 0.38118349886888897
 			},
 			'minZoom': 1.8
 		}
@@ -37004,14 +37008,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23435805206469834,
-				'y': - 0.8552634894526085,
-				'z': - 0.4621695219741216
+				'x': 0.6578937991026954,
+				'y': - 0.5221396855293073,
+				'z': - 0.5427208286933334
 			},
 			'orthogVtr': {
-				'x': - 0.8742772088023598,
-				'y': - 0.3933117482518984,
-				'z': 0.284508753566196
+				'x': - 0.6216591377121607,
+				'y': - 0.7832878886456582,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -37029,14 +37033,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.22031007272420755,
-				'y': 0.7772537429048255,
-				'z': 0.5893556574740705
+				'x': 0.3664957638786829,
+				'y': 0.65951776803183,
+				'z': 0.6562904606264621
 			},
 			'orthogVtr': {
-				'x': - 0.7593017040646749,
-				'y': 0.5159306750283871,
-				'z': - 0.3965809637000166
+				'x': - 0.7005401209054662,
+				'y': 0.6598061502783379,
+				'z': - 0.2718444096475663
 			},
 			'minZoom': 0.5
 		}
@@ -37054,14 +37058,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.39708650939406126,
-				'y': - 0.04393197628100895,
-				'z': 0.9167291233059444
+				'x': 0.737935638910394,
+				'y': - 0.6748710934881628,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6442681751773827,
-				'y': 0.698032796367045,
-				'z': 0.31251997320108926
+				'x': 0.16795883518012028,
+				'y': 0.18365405118875724,
+				'z': 0.9685355022749009
 			},
 			'minZoom': 0.5
 		}
@@ -37079,14 +37083,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2019655029182913,
-				'y': - 0.9748191652344939,
-				'z': 0.09453851449270077
+				'x': 0.5309503901170178,
+				'y': - 0.6448742327520507,
+				'z': 0.5497534967301624
 			},
 			'orthogVtr': {
-				'x': 0.6037462188776865,
-				'y': 0.1999255350856966,
-				'z': 0.7716996071086177
+				'x': 0.3512708988981697,
+				'y': 0.7578785182469756,
+				'z': 0.5497534967301625
 			},
 			'minZoom': 0.5
 		}
@@ -37103,16 +37107,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2310845078418795,
-				'y': - 0.9378789621260379,
-				'z': - 0.2588107467568958
+				'x': 0.6240560749846261,
+				'y': - 0.6356756974264148,
+				'z': - 0.4543901660205948
 			},
 			'orthogVtr': {
-				'x': - 0.9193851404081917,
-				'y': 0.123464744997297,
-				'z': 0.3734801471823658
+				'x': - 0.713598697758549,
+				'y': - 0.7005547077547212,
+				'z': - 8.326672684688674e-17
 			},
-			'minZoom': 2
+			'minZoom': 2.1
 		}
 	},
 	{
@@ -37129,11 +37133,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.9386882553649968,
-				'y': - 0.3447671086977678,
+				'y': - 0.34476710869776783,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.21029649027857494,
+				'x': - 0.210296490278575,
 				'y': 0.5725686719785854,
 				'z': 0.7924269695342231
 			},
@@ -37153,16 +37157,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5834062350867585,
-				'y': 0.8121621801317338,
-				'z': 0.005455091709837639
+				'x': 0.9469498123751966,
+				'y': - 0.23366140948731967,
+				'z': - 0.22065447776779698
 			},
 			'orthogVtr': {
-				'x': 0.7894417964633139,
-				'y': - 0.5654815655095141,
-				'z': - 0.23877237919341504
+				'x': - 0.2585870027358512,
+				'y': - 0.9616543835930982,
+				'z': - 0.09139807728977423
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1
 		}
 	},
 	{
@@ -37178,14 +37182,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0996496039360609,
-				'y': 0.9258103412797049,
-				'z': - 0.3646164675586424
+				'x': 0.17905621243975878,
+				'y': 0.9838388449267126,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.23327898279432396,
-				'y': 0.334490004527591,
-				'z': 0.9130702892207027
+				'x': 0.17968862002056857,
+				'y': - 0.032702880034998744,
+				'z': 0.9831798011922946
 			},
 			'minZoom': 0.5
 		}
@@ -37203,14 +37207,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5066080076418844,
-				'y': 0.7617665191435155,
-				'z': 0.4038070045270299
+				'x': 0.5639064334588817,
+				'y': - 0.15221899613639503,
+				'z': 0.8116889253395738
 			},
 			'orthogVtr': {
-				'x': - 0.3595215553031776,
-				'y': 0.6123442141953862,
-				'z': - 0.7041156258838598
+				'x': 0.2606088188035454,
+				'y': 0.9654444797925051,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -37227,14 +37231,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.058526677363218954,
-				'y': 0.9597418336891504,
-				'z': - 0.2747184753594283
+				'x': 0.05645807130746715,
+				'y': 0.922153129592032,
+				'z': - 0.3826827560367232
 			},
 			'orthogVtr': {
-				'x': - 0.014770027077125183,
-				'y': - 0.274327580937844,
-				'z': - 0.961522867453984
+				'x': - 0.021354433902079705,
+				'y': - 0.3820911076953289,
+				'z': - 0.9238778997101719
 			},
 			'minZoom': 0.5
 		}
@@ -37251,14 +37255,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8488024188596551,
-				'y': - 0.5083144190169977,
-				'z': - 0.14543350768447644
+				'x': 0.9330002830996245,
+				'y': - 0.35987563370700815,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.47366075855820855,
-				'y': 0.6088767729097991,
-				'z': 0.6363289724765102
+				'x': 0.27263626353799614,
+				'y': 0.7068267124505259,
+				'z': 0.6527369044036211
 			},
 			'minZoom': 1.8
 		}
@@ -37275,14 +37279,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7410943368414554,
-				'y': 0.5929847933776261,
-				'z': - 0.31487810137324235
+				'x': - 0.680924827541604,
+				'y': 0.660587543525811,
+				'z': - 0.31617317497847874
 			},
 			'orthogVtr': {
-				'x': 0.6318871105232332,
-				'y': 0.7745330346105619,
-				'z': - 0.028587722042058172
+				'x': 0.6963070556739418,
+				'y': 0.7177440241609024,
+				'z': - 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -37299,14 +37303,14 @@ let allStars =
 		'serialNo': 1081,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.37491134039475194,
-				'y': 0.7886108950600923,
-				'z': - 0.48737495117817675
+				'x': - 0.0017983327633900315,
+				'y': 0.7615387634000661,
+				'z': - 0.6481168705089926
 			},
 			'orthogVtr': {
-				'x': 0.8580088503605765,
-				'y': 0.09607055637207018,
-				'z': - 0.5045703725956197
+				'x': 0.9363409990238278,
+				'y': - 0.22626402155052724,
+				'z': - 0.2684587977676322
 			},
 			'minZoom': 0.5
 		}
@@ -37323,14 +37327,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6805548238160154,
-				'y': 0.7102814439644753,
-				'z': 0.17984827533365963
+				'x': - 0.43567473538515145,
+				'y': 0.12893249970363457,
+				'z': 0.8908220560062771
 			},
 			'orthogVtr': {
-				'x': 0.07477355573018944,
-				'y': 0.3115065584074605,
-				'z': - 0.9472975136843775
+				'x': - 0.5281415319806442,
+				'y': 0.7647957087296537,
+				'z': - 0.36899057725888473
 			},
 			'minZoom': 0.5
 		}
@@ -37348,27 +37352,27 @@ let allStars =
 		'serialNo': 1083,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6856527516056362,
-				'y': 0.374215947158781,
-				'z': - 0.6243738696547736
+				'x': - 0.938691317135913,
+				'y': 0.1396194362435212,
+				'z': - 0.3152221822091301
 			},
 			'orthogVtr': {
-				'x': 0.7247165680916854,
-				'y': 0.431418357094955,
-				'z': - 0.537274694262534
+				'x': 0.33792367627115955,
+				'y': 0.5537741299207601,
+				'z': - 0.7610136674501251
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6303175719689407,
-				'y': 0.4050244556743172,
-				'z': - 0.6623103115405213
+				'x': - 0.938691317135913,
+				'y': 0.1396194362435212,
+				'z': - 0.3152221822091301
 			},
 			'orthogVtr': {
-				'x': 0.7733262948575783,
-				'y': 0.4026345293838778,
-				'z': - 0.48974674825839654
+				'x': 0.33792367627115955,
+				'y': 0.5537741299207601,
+				'z': - 0.7610136674501251
 			},
 			'minZoom': 0.5
 		}
@@ -37385,14 +37389,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19888276633467167,
-				'y': - 0.9466140062374968,
-				'z': - 0.2537076436571525
+				'x': - 0.9020526015497452,
+				'y': - 0.2116371884173684,
+				'z': 0.376179218612788
 			},
 			'orthogVtr': {
-				'x': 0.8819016972007452,
-				'y': - 0.05996128661273471,
-				'z': - 0.4676045771612921
+				'x': 0.06005049798147187,
+				'y': - 0.924598903944867,
+				'z': - 0.37617921861278786
 			},
 			'minZoom': 0.5
 		}
@@ -37410,14 +37414,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6904048288989209,
-				'y': - 0.14196364450492382,
-				'z': - 0.7093571003887474
+				'x': - 0.9906352076975545,
+				'y': 0.13653528946767962,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7117172698849268,
-				'y': 0.30897526081711774,
-				'z': 0.630866718055835
+				'x': 0.04292068603162041,
+				'y': 0.3114121110170625,
+				'z': 0.9493051731779785
 			},
 			'minZoom': 0.5
 		}
@@ -37435,14 +37439,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5487165329903796,
-				'y': 0.8347420627899652,
-				'z': 0.0459984242357439
+				'x': - 0.3065042332895786,
+				'y': 0.9273035939648326,
+				'z': 0.21485623005971363
 			},
 			'orthogVtr': {
-				'x': 0.7063779188686455,
-				'y': 0.43350207206445407,
-				'z': 0.5595589238414717
+				'x': 0.8403063446254284,
+				'y': 0.15756396318614974,
+				'z': 0.5187088245705146
 			}
 		}
 	},
@@ -37458,14 +37462,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.35064508185841714,
-				'y': 0.20317326062483065,
-				'z': - 0.9142038354412974
+				'x': - 0.1519664932366944,
+				'y': - 0.10553526039894565,
+				'z': - 0.9827352103928446
 			},
 			'orthogVtr': {
-				'x': - 0.4748742886420365,
-				'y': 0.8028041909310326,
-				'z': 0.360554907067273
+				'x': - 0.5704066517653157,
+				'y': 0.8213624362130776,
+				'z': - 1.942890293094024e-16
 			},
 			'minZoom': 1.8
 		}
@@ -37482,14 +37486,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9385752276128759,
-				'y': 0.038882848881015564,
-				'z': 0.34287704235532357
+				'x': 0.8894756471200836,
+				'y': - 0.42497195047050373,
+				'z': 0.16802355338941066
 			},
 			'orthogVtr': {
-				'x': 0.13960633186881372,
-				'y': - 0.9514700035023848,
-				'z': - 0.27425335829722686
+				'x': - 0.33052452097648594,
+				'y': - 0.8521771440347524,
+				'z': - 0.4056447413908348
 			},
 			'minZoom': 1.8
 		}
@@ -37506,14 +37510,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6053843185757555,
-				'y': - 0.49361111990856693,
-				'z': - 0.6243860097128847
+				'x': - 0.47503476756287566,
+				'y': - 0.7379556908298115,
+				'z': - 0.479336382907015
 			},
 			'orthogVtr': {
-				'x': 0.7582796906575708,
-				'y': 0.5961065877044777,
-				'z': 0.2639485685348239
+				'x': 0.8460616006223529,
+				'y': - 0.23327323029863833,
+				'z': - 0.4793363829070152
 			},
 			'minZoom': 0.5
 		}
@@ -37530,14 +37534,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.23580862560767654,
-				'y': - 0.9600300686856669,
-				'z': 0.15078646924844585
+				'x': - 0.9224932373605786,
+				'y': - 0.22539337738817572,
+				'z': 0.3133752582026068
 			},
 			'orthogVtr': {
-				'x': 0.9228881354024601,
-				'y': - 0.2698332751686353,
-				'z': - 0.2747134746333678
+				'x': 0.2373487842850896,
+				'y': - 0.9714244976313857,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -37555,14 +37559,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.21521978180076629,
-				'y': 0.97655373394789,
-				'z': - 0.004821849651748853
+				'x': - 0.7172892159695559,
+				'y': 0.23697777288117264,
+				'z': - 0.6552386708780696
 			},
 			'orthogVtr': {
-				'x': 0.6877327782434688,
-				'y': 0.1550691903390334,
-				'z': 0.70920883520802
+				'x': 0.06922506339924464,
+				'y': 0.9599714497005882,
+				'z': 0.2714087440690173
 			},
 			'minZoom': 0.5
 		}
@@ -37580,14 +37584,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.11849650869274561,
-				'y': - 0.353739395576283,
-				'z': 0.9278076403247367
+				'x': 0.626689536989985,
+				'y': 0.3993160992679863,
+				'z': 0.6691837394114399
 			},
 			'orthogVtr': {
-				'x': - 0.6738640398937192,
-				'y': - 0.714926932628584,
-				'z': - 0.18651202840674946
+				'x': - 0.2745803908904135,
+				'y': - 0.6905061417871599,
+				'z': 0.6691837394114402
 			},
 			'minZoom': 0.5
 		}
@@ -37604,16 +37608,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.025970039770547182,
-				'y': - 0.7856594656592615,
-				'z': - 0.6181138738568485
+				'x': 0.8106800746128924,
+				'y': - 0.5067011676660063,
+				'z': 0.29334577432023995
 			},
 			'orthogVtr': {
-				'x': - 0.8282687510739761,
-				'y': 0.3292986165905537,
-				'z': - 0.45335780252015484
+				'x': - 0.17175966813243163,
+				'y': - 0.6848009211109127,
+				'z': - 0.7081993468287602
 			},
-			'minZoom': 0.7
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -37628,14 +37632,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5907821508018158,
-				'y': - 0.693472300692647,
-				'z': 0.412398615984617
+				'x': - 0.3761205532562087,
+				'y': - 0.8964878185373619,
+				'z': 0.2341856541984703
 			},
 			'orthogVtr': {
-				'x': - 0.5281259495745655,
-				'y': 0.7187939294440684,
-				'z': 0.45212638540602723
+				'x': - 0.6974768080289833,
+				'y': 0.44031595025358683,
+				'z': 0.5653741824791626
 			},
 			'minZoom': 0.5
 		}
@@ -37653,14 +37657,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3082977911382658,
-				'y': 0.7507529762775685,
-				'z': 0.5842280724080613
+				'x': 0.2163245873456257,
+				'y': 0.911278617510838,
+				'z': 0.3503925715212587
 			},
 			'orthogVtr': {
-				'x': 0.26546061682393135,
-				'y': - 0.6576422083180833,
-				'z': 0.7050087848771623
+				'x': 0.34455847111197335,
+				'y': - 0.40705599961018635,
+				'z': 0.8459224983214072
 			},
 			'minZoom': 0.5
 		}
@@ -37678,16 +37682,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9579059771665125,
-				'y': - 0.26781607016114184,
-				'z': 0.10339580006998011
+				'x': - 0.6471521555017778,
+				'y': 0.7352782304210159,
+				'z': - 0.20139516254950676
 			},
 			'orthogVtr': {
-				'x': 0.28606666024333527,
-				'y': - 0.9207260908503958,
-				'z': 0.26538525114364053
+				'x': - 0.7619790566829969,
+				'y': - 0.6154899720370335,
+				'z': 0.2013951625495067
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -37703,14 +37707,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8372787774553823,
-				'y': 0.400603228027989,
-				'z': 0.37213075997070616
+				'x': 0.3222287186055369,
+				'y': 0.6333797913692821,
+				'z': 0.7035614349798023
 			},
 			'orthogVtr': {
-				'x': - 0.5416705489865988,
-				'y': 0.5149245353613401,
-				'z': 0.6644138313155925
+				'x': - 0.943722092420463,
+				'y': 0.1563977727096576,
+				'z': 0.29142468833131063
 			},
 			'minZoom': 0.5
 		}
@@ -37728,14 +37732,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.49763521129231425,
-				'y': - 0.8436690466401203,
-				'z': - 0.20144909089743793
+				'x': 0.011452592146129564,
+				'y': - 0.4274957421361614,
+				'z': 0.9039448150128343
 			},
 			'orthogVtr': {
-				'x': 0.08164229594161407,
-				'y': 0.2767761954950351,
-				'z': - 0.9574599067954104
+				'x': 0.5041578186815104,
+				'y': - 0.7782222774418683,
+				'z': - 0.3744262020151544
 			},
 			'minZoom': 0.5
 		}
@@ -37753,14 +37757,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.48440221225421115,
-				'y': 0.6026153597000266,
-				'z': 0.6341996728293335
+				'x': - 0.1914815545233011,
+				'y': 0.4741766072013814,
+				'z': 0.8593551998215447
 			},
 			'orthogVtr': {
-				'x': 0.8135190716559304,
-				'y': - 0.043641558273965014,
-				'z': - 0.5798983828598708
+				'x': 0.9272505580812778,
+				'y': 0.374441454085895,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -37777,14 +37781,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.897047489763672,
-				'y': - 0.4042729208894543,
-				'z': 0.17851948505472431
+				'x': 0.5583412550200358,
+				'y': - 0.5850840985101328,
+				'z': 0.5881595367017665
 			},
 			'orthogVtr': {
-				'x': 0.3661801652218127,
-				'y': 0.45378189906149513,
-				'z': - 0.8124001936744412
+				'x': 0.7918567769715874,
+				'y': 0.16441169104091508,
+				'z': - 0.5881595367017664
 			},
 			'minZoom': 1.8
 		}
@@ -37801,14 +37805,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.732123837284252,
-				'y': - 0.5634110296383248,
-				'z': - 0.3828350801090003
+				'x': - 0.20860007473194075,
+				'y': - 0.9586830984184267,
+				'z': 0.1934236945895566
 			},
 			'orthogVtr': {
-				'x': 0.46125152400041214,
-				'y': 0.8236137806495452,
-				'z': - 0.3300111694040976
+				'x': 0.8397882413646607,
+				'y': - 0.27694469628573826,
+				'z': - 0.4669661067624189
 			},
 			'minZoom': 0.5
 		}
@@ -37826,14 +37830,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.28384174179565275,
-				'y': - 0.9588711412981464,
+				'x': - 0.28384174179565286,
+				'y': - 0.9588711412981465,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.8663452061160827,
-				'y': 0.25645253226350073,
-				'z': 0.42857681054312824
+				'y': 0.25645253226350084,
+				'z': 0.4285768105431282
 			},
 			'minZoom': 0.5
 		}
@@ -37850,14 +37854,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8884751259590956,
-				'y': - 0.06273296224014896,
-				'z': - 0.4546169002583881
+				'x': - 0.6430141311442071,
+				'y': 0.7225553471845246,
+				'z': 0.2538633439547967
 			},
 			'orthogVtr': {
-				'x': 0.3051425077166218,
-				'y': - 0.820667826940042,
-				'z': - 0.48310699416373665
+				'x': - 0.6848597130890967,
+				'y': - 0.39413814453940604,
+				'z': - 0.6128803279650559
 			},
 			'minZoom': 0.5
 		}
@@ -37875,16 +37879,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2514546114847611,
-				'y': 0.4648597151695809,
-				'z': - 0.8489263946747705
+				'x': - 0.554095198654615,
+				'y': 0.5095393513178258,
+				'z': - 0.6582918503874342
 			},
 			'orthogVtr': {
-				'x': - 0.8996541667882327,
-				'y': 0.21119205284065787,
-				'z': 0.38212602240297583
+				'x': - 0.7520542216384961,
+				'y': 0.032654056856757235,
+				'z': 0.6582918503874338
 			},
-			'minZoom': 2
+			'minZoom': 2.4
 		}
 	},
 	{
@@ -37900,16 +37904,16 @@ let allStars =
 		'serialNo': 1105,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.34478840612876044,
-				'y': - 0.7994921943134106,
-				'z': 0.49186704121247704
+				'x': - 0.8129962228735897,
+				'y': 0.5822689598401036,
+				'z': 9.042662058103321e-17
 			},
 			'orthogVtr': {
-				'x': - 0.8344288462225286,
-				'y': - 0.0210426270870733,
-				'z': 0.5507138171836747
+				'x': 0.3926673987006657,
+				'y': 0.5482640051375993,
+				'z': - 0.7383893923047178
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -37924,14 +37928,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6433084437677696,
-				'y': - 0.4927246935878976,
-				'z': - 0.5859834660686281
+				'x': - 0.5975329004740985,
+				'y': - 0.5019481841808946,
+				'z': - 0.6253018896889039
 			},
 			'orthogVtr': {
-				'x': 0.7305788710379533,
-				'y': - 0.16621139913280464,
-				'z': - 0.6622901811073644
+				'x': 0.7684696958768191,
+				'y': - 0.1358376725009479,
+				'z': - 0.6253018896889042
 			},
 			'minZoom': 0.5
 		}
@@ -37948,14 +37952,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.32601483965677075,
-				'y': 0.8183892978315461,
-				'z': - 0.47323702466983575
+				'x': 0.4705821986308058,
+				'y': 0.8823561607037131,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.38319419670930277,
-				'y': 0.34322161601760337,
-				'z': 0.8575319993484656
+				'x': 0.17797714010488735,
+				'y': - 0.0949195774071376,
+				'z': 0.9794459716722184
 			},
 			'minZoom': 0.5
 		}
@@ -37972,14 +37976,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0027848366935391833,
-				'y': - 0.8442768562555618,
-				'z': 0.5359000230227797
+				'x': 0.29315771571521443,
+				'y': - 0.6610067106179902,
+				'z': 0.6907450196958514
 			},
 			'orthogVtr': {
-				'x': - 0.7854725438111068,
-				'y': - 0.3335126616532678,
-				'z': - 0.5213465137850851
+				'x': - 0.7287204032502029,
+				'y': - 0.6221770117979338,
+				'z': - 0.2861159552996923
 			},
 			'minZoom': 0.5
 		}
@@ -37996,14 +38000,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6546320797459715,
-				'y': 0.29852712018895833,
-				'z': 0.6945058665548849
+				'x': 0.840841761660336,
+				'y': 0.5412810100566458,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5336818343127167,
-				'y': - 0.46816353418118406,
-				'z': 0.7042773636768385
+				'x': 0.07965294693772638,
+				'y': - 0.12373521882385279,
+				'z': 0.9891132410734118
 			},
 			'minZoom': 0.5
 		}
@@ -38020,14 +38024,14 @@ let allStars =
 		'serialNo': 1110,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8204450904507388,
-				'y': 0.07808333116712154,
-				'z': - 0.5663681196440393
+				'x': - 0.8941429612823825,
+				'y': - 0.2653081796481834,
+				'z': 0.36072140857029694
 			},
 			'orthogVtr': {
-				'x': 0.5538604459662684,
-				'y': 0.35425550446523624,
-				'z': - 0.753486326319282
+				'x': - 0.4247350996089755,
+				'y': 0.2473975320447651,
+				'z': - 0.870858516808737
 			},
 			'minZoom': 0.5
 		}
@@ -38044,14 +38048,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23104458557144042,
-				'y': - 0.7939677706545711,
-				'z': - 0.5623464934005828
+				'x': - 0.4085364551258931,
+				'y': - 0.40862294597794174,
+				'z': - 0.8161649666908508
 			},
 			'orthogVtr': {
-				'x': 0.7833430142339708,
-				'y': - 0.1910027430098616,
-				'z': 0.5915164192256591
+				'x': 0.7071816197443278,
+				'y': - 0.707031934707188,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 0.5
 		}
@@ -38068,14 +38072,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.03752042500039737,
-				'y': - 0.8576454555475379,
-				'z': 0.5128708319708245
+				'x': - 0.0548320578727155,
+				'y': - 0.7848292324186728,
+				'z': 0.6172815576141574
 			},
 			'orthogVtr': {
-				'x': 0.5860996412941393,
-				'y': - 0.39680052673882227,
-				'z': - 0.7064251923980872
+				'x': 0.5847341423645213,
+				'y': - 0.5263548815985919,
+				'z': - 0.6172815576141573
 			},
 			'minZoom': 1.8
 		}
@@ -38093,14 +38097,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.44038546685140595,
+				'x': 0.44038546685140606,
 				'y': - 0.8978087995704147,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.7200257519362946,
-				'y': - 0.3531808521627556,
-				'z': 0.5973493133955737
+				'y': - 0.3531808521627557,
+				'z': 0.5973493133955736
 			},
 			'minZoom': 0.5
 		}
@@ -38118,14 +38122,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6003571729253798,
-				'y': 0.46652424965206724,
-				'z': 0.6495586112150475
+				'x': 0.12863800581901413,
+				'y': 0.8776769312669332,
+				'z': 0.46166596991847486
 			},
 			'orthogVtr': {
-				'x': - 0.6557509564263081,
-				'y': - 0.7520945000384403,
-				'z': - 0.06591317135376679
+				'x': - 0.8797103588090112,
+				'y': - 0.11390441968314725,
+				'z': 0.4616659699184748
 			},
 			'minZoom': 0.5
 		}
@@ -38142,14 +38146,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6506754222044493,
-				'y': - 0.39105224911696235,
-				'z': - 0.6509221408122686
+				'x': - 0.6070298632688533,
+				'y': - 0.3812912533436503,
+				'z': - 0.6972314717677522
 			},
 			'orthogVtr': {
-				'x': 0.6573335702964096,
-				'y': 0.13909982140229427,
-				'z': - 0.7406509414341043
+				'x': 0.6978400051583176,
+				'y': 0.16397439427304872,
+				'z': - 0.6972314717677526
 			},
 			'minZoom': 1.8
 		}
@@ -38167,14 +38171,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.14269646021824284,
-				'y': - 0.4407035747229936,
-				'z': 0.8862381618208269
+				'x': 0.10634880731898447,
+				'y': - 0.38831023193591935,
+				'z': - 0.9153715611464571
 			},
 			'orthogVtr': {
-				'x': 0.017000941056819492,
-				'y': - 0.8963605112808528,
-				'z': - 0.44299977631993304
+				'x': 0.09665010572918961,
+				'y': 0.9202700531535131,
+				'z': - 0.3791593152374961
 			},
 			'minZoom': 0.5
 		}
@@ -38192,14 +38196,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.028827081799918778,
-				'y': - 0.998952265529121,
-				'z': - 0.03554392422253668
+				'x': 0.023823024410659678,
+				'y': - 0.9997161914803268,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.13888369329049288,
-				'y': - 0.03921654700373153,
-				'z': 0.9895319005363579
+				'x': - 0.13982898274333555,
+				'y': - 0.0033320949461462697,
+				'z': 0.990170062528773
 			},
 			'minZoom': 0.5
 		}
@@ -38217,16 +38221,16 @@ let allStars =
 		'serialNo': 1118,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.366509378720874,
-				'y': - 0.39267776746040256,
-				'z': - 0.8434898021031156
+				'x': - 0.09125302236335713,
+				'y': - 0.15767699662756846,
+				'z': - 0.983265401935847
 			},
 			'orthogVtr': {
-				'x': 0.7893663911998745,
-				'y': - 0.34866157811261284,
-				'z': 0.5053076334195927
+				'x': 0.8655063894367427,
+				'y': - 0.500897883649126,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -38242,14 +38246,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.07371179738925143,
-				'y': 0.9672307514005529,
-				'z': 0.24296346324245552
+				'x': - 0.13250718152045898,
+				'y': 0.9688507842532512,
+				'z': 0.20921282154152146
 			},
 			'orthogVtr': {
-				'x': 0.870019570717399,
-				'y': - 0.056717754836814065,
-				'z': 0.48974385433100015
+				'x': 0.8630233654723061,
+				'y': 0.008965936675398495,
+				'z': 0.505084431187883
 			},
 			'minZoom': 0.5
 		}
@@ -38267,27 +38271,27 @@ let allStars =
 		'serialNo': 1120,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7280706387344729,
-				'y': - 0.07572650896276777,
-				'z': 0.6813065689196668
+				'x': 0.9939384173211645,
+				'y': 0.10993826710067163,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6770699917974549,
-				'y': - 0.23484757657762662,
-				'z': 0.6974402067439261
+				'x': 0.024434634290845726,
+				'y': - 0.22091053802608362,
+				'z': 0.9749879398413598
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.24841016040068484,
-				'y': - 0.19035258592276005,
-				'z': 0.9497674900954571
+				'x': 0.9939384173211645,
+				'y': 0.10993826710067163,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9627060927352308,
-				'y': - 0.1570152267029876,
-				'z': 0.22032520871174643
+				'x': 0.024434634290845726,
+				'y': - 0.22091053802608362,
+				'z': 0.9749879398413598
 			},
 			'minZoom': 0.5
 		}
@@ -38312,7 +38316,7 @@ let allStars =
 			'orthogVtr': {
 				'x': 0.15523988155252721,
 				'y': 0.49466186573102006,
-				'z': 0.8551083076236972
+				'z': 0.8551083076236974
 			},
 			'minZoom': 0.5
 		}
@@ -38330,14 +38334,14 @@ let allStars =
 		'serialNo': 1122,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.35734564662467017,
-				'y': - 0.5766519749293287,
-				'z': 0.7346948949383694
+				'x': 0.7845225924988244,
+				'y': - 0.09275546197234666,
+				'z': 0.6131237445517993
 			},
 			'orthogVtr': {
-				'x': - 0.8868804434990142,
-				'y': - 0.037124322499587276,
-				'z': - 0.46050500932990834
+				'x': - 0.5466050988433375,
+				'y': - 0.5703526451111145,
+				'z': 0.6131237445517993
 			},
 			'minZoom': 0.5
 		}
@@ -38355,13 +38359,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.8881691456942667,
-				'y': - 0.45951666850802714,
+				'y': - 0.4595166685080272,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.03183560948418548,
+				'x': - 0.031835609484185484,
 				'y': - 0.061532928000263346,
-				'z': 0.9975972096695566
+				'z': 0.9975972096695565
 			},
 			'minZoom': 0.5
 		}
@@ -38379,14 +38383,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5051151398881646,
-				'y': 0.48241135991210665,
-				'z': 0.7156381594657398
+				'x': 0.9999398994810799,
+				'y': - 0.010963458659017159,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8630044269262154,
-				'y': 0.29102654877543355,
-				'z': 0.41294903682369166
+				'x': 0.006175990953172114,
+				'y': 0.5632911989713845,
+				'z': 0.8262353673724735
 			},
 			'minZoom': 0.5
 		}
@@ -38408,8 +38412,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.41394012063292307,
-				'y': 0.15390778357500123,
+				'x': 0.41394012063292296,
+				'y': 0.1539077835750012,
 				'z': 0.8971989582503047
 			},
 			'minZoom': 0.5
@@ -38427,14 +38431,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.09485700123379179,
-				'y': 0.8625095203430662,
-				'z': 0.4970708969900635
+				'x': 0.10505728556145558,
+				'y': 0.7023041065319587,
+				'z': 0.7040823167065098
 			},
 			'orthogVtr': {
-				'x': 0.051808936586764005,
-				'y': - 0.5029229496917426,
-				'z': 0.8627771095497987
+				'x': 0.025396522277227086,
+				'y': - 0.7096640810675262,
+				'z': 0.7040823167065099
 			},
 			'minZoom': 0.5
 		}
@@ -38452,14 +38456,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2175496062071065,
-				'y': 0.25697440805084365,
-				'z': - 0.9416136800440251
+				'x': - 0.660532677071695,
+				'y': 0.6461238781491371,
+				'z': - 0.3823879137813054
 			},
 			'orthogVtr': {
-				'x': 0.6933173979546672,
-				'y': - 0.6383503476559561,
-				'z': - 0.3343947059103808
+				'x': 0.3028422493444355,
+				'y': - 0.23675081167987658,
+				'z': - 0.9231660875383814
 			},
 			'minZoom': 0.5
 		}
@@ -38477,14 +38481,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6541952614313868,
-				'y': - 0.7526579462615934,
-				'z': - 0.0743947299880833
+				'x': - 0.7241904722623548,
+				'y': - 0.6895999999162035,
+				'z': 7.60329018052645e-17
 			},
 			'orthogVtr': {
-				'x': 0.623476443220267,
-				'y': - 0.4809883855707881,
-				'z': - 0.6163824281202475
+				'x': 0.5405945571445419,
+				'y': - 0.5677108870193395,
+				'z': - 0.6208557590498873
 			},
 			'minZoom': 0.5
 		}
@@ -38501,14 +38505,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4383479682474085,
-				'y': - 0.49025496689350145,
-				'z': - 0.7533267061306276
+				'x': - 0.09862097546764442,
+				'y': - 0.9293922926883926,
+				'z': 0.3556738245769903
 			},
 			'orthogVtr': {
-				'x': - 0.002679543521383415,
-				'y': 0.838851293383143,
-				'z': - 0.5443540462198709
+				'x': - 0.42711827918964596,
+				'y': - 0.2832867650733675,
+				'z': - 0.8586725710748787
 			},
 			'minZoom': 0.5
 		}
@@ -38525,14 +38529,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2112332704999087,
-				'y': - 0.8363879153327192,
-				'z': - 0.5058020961989981
+				'x': 0.3722721129777932,
+				'y': - 0.8692817000587758,
+				'z': - 0.3252119306574928
 			},
 			'orthogVtr': {
-				'x': - 0.6904401266016883,
-				'y': 0.23860976691558153,
-				'z': - 0.6829039542356865
+				'x': - 0.6186602758274464,
+				'y': 0.028787006184122693,
+				'z': - 0.7851310536388579
 			},
 			'minZoom': 0.5
 		}
@@ -38549,16 +38553,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5454371433776968,
-				'y': 0.5594818746324496,
-				'z': - 0.624082009500144
+				'x': - 0.32567485645270183,
+				'y': 0.9454818284211031,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5525377634168134,
-				'y': 0.7999080102793091,
-				'z': 0.23419905014611475
+				'x': - 0.7047946830476154,
+				'y': - 0.24276924244378895,
+				'z': 0.6665789898212215
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -38573,14 +38577,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.250015255510822,
-				'y': 0.8875854692633673,
-				'z': 0.38689069097664597
+				'x': 0.42853449480604194,
+				'y': 0.3536242989613655,
+				'z': 0.8314493622256337
 			},
 			'orthogVtr': {
-				'x': - 0.3626614807573074,
-				'y': 0.4563368347517374,
-				'z': - 0.8125474408449532
+				'x': - 0.10192725040221028,
+				'y': 0.9332744115118494,
+				'z': - 0.3443976022603177
 			},
 			'minZoom': 1.8
 		}
@@ -38597,14 +38601,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3844207355441368,
-				'y': 0.10024045943985765,
-				'z': 0.917699595932673
+				'x': 0.7130973094901176,
+				'y': - 0.18901192569733105,
+				'z': 0.6751049689804854
 			},
 			'orthogVtr': {
-				'x': - 0.7775917433071674,
-				'y': 0.5709555068752972,
-				'z': 0.2633645570483871
+				'x': - 0.49388303106477566,
+				'y': 0.5480080587766277,
+				'z': 0.6751049689804856
 			},
 			'minZoom': 0.5
 		}
@@ -38621,14 +38625,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8950032397870118,
-				'y': - 0.0704888040491613,
-				'z': 0.44045491173838863
+				'x': 0.8402734552586733,
+				'y': 0.05587225067533047,
+				'z': 0.5392761926806369
 			},
 			'orthogVtr': {
-				'x': 0.2479448814782581,
-				'y': - 0.7422171117934147,
-				'z': - 0.6226050872822795
+				'x': 0.395535060226227,
+				'y': - 0.7434602908963679,
+				'z': - 0.5392761926806364
 			},
 			'minZoom': 1.8
 		}
@@ -38645,14 +38649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.029684777373556917,
-				'y': 0.2454705494811597,
-				'z': - 0.9689494431236853
+				'x': - 0.4708800897204899,
+				'y': 0.5417616473298532,
+				'z': - 0.696251577080632
 			},
 			'orthogVtr': {
-				'x': 0.7832235289752385,
-				'y': - 0.5965663498846872,
-				'z': - 0.17512707913065476
+				'x': 0.6265718023123666,
+				'y': - 0.3502021101589271,
+				'z': - 0.6962515770806321
 			},
 			'minZoom': 1.8
 		}
@@ -38669,14 +38673,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5532278057040263,
-				'y': 0.8287302844740537,
-				'z': 0.08452875600327915
+				'x': - 0.4569065231982911,
+				'y': 0.8895147154819021,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6414810642875491,
-				'y': - 0.48855453399146564,
-				'z': 0.5914528818738607
+				'x': - 0.7132989484798278,
+				'y': - 0.3663918503859153,
+				'z': 0.5974626532833303
 			},
 			'minZoom': 0.5
 		}
@@ -38693,14 +38697,14 @@ let allStars =
 		'serialNo': 1137,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.685300154982167,
-				'y': - 0.3303689013451855,
-				'z': 0.6490147044600707
+				'x': 0.9995727350360044,
+				'y': - 0.029229221211689072,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.7277830874122715,
-				'y': - 0.27840464331214265,
-				'z': 0.6267556399897019
+				'x': - 0.012604448205372317,
+				'y': - 0.4310433957516859,
+				'z': 0.902243159499862
 			},
 			'minZoom': 0.5
 		}
@@ -38718,14 +38722,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6154743839823721,
-				'y': 0.1493822732767091,
-				'z': - 0.7738709318046533
+				'x': 0.2330756049559447,
+				'y': - 0.7862070866559795,
+				'z': - 0.5723234918001686
 			},
 			'orthogVtr': {
-				'x': 0.06286725867823353,
-				'y': 0.9694408534540986,
-				'z': 0.23713316815762717
+				'x': 0.57309403410489,
+				'y': 0.5865228459378587,
+				'z': - 0.5723234918001688
 			},
 			'minZoom': 0.5
 		}
@@ -38743,14 +38747,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5466404257302397,
-				'y': 0.804302999399897,
-				'z': - 0.23298268200403105
+				'x': 0.7187971028576702,
+				'y': - 0.22389424014843795,
+				'z': 0.6581808977414747
 			},
 			'orthogVtr': {
-				'x': - 0.6874900225047044,
-				'y': 0.2722325771448149,
-				'z': - 0.6732361345750639
+				'x': 0.5047662934561663,
+				'y': 0.8190758573727663,
+				'z': - 0.272627454339418
 			},
 			'minZoom': 0.5
 		}
@@ -38768,16 +38772,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.020282581019322732,
-				'y': - 0.7752845414829117,
-				'z': - 0.6312863824325896
+				'x': - 0.16780099496627907,
+				'y': - 0.9858208894562576,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.23755701307339605,
-				'y': - 0.6095964806270131,
-				'z': 0.7562795755187403
+				'x': - 0.16937397569132587,
+				'y': 0.028829904038729478,
+				'z': 0.9851300893748154
 			},
-			'minZoom': 0.5
+			'minZoom': 2
 		}
 	},
 	{
@@ -38792,14 +38796,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5131253141024509,
-				'y': 0.6137537572169006,
-				'z': - 0.6000072812303191
+				'x': 0.40710306336044816,
+				'y': 0.6555900297270972,
+				'z': - 0.6359786228521859
 			},
 			'orthogVtr': {
-				'x': 0.8579392404652154,
-				'y': - 0.38740716566808725,
-				'z': 0.33742546978405324
+				'x': 0.9130303522366101,
+				'y': - 0.3114156377436219,
+				'z': 0.2634309709647392
 			},
 			'minZoom': 1.8
 		}
@@ -38817,14 +38821,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7929710302782852,
-				'y': - 0.30954030319273207,
-				'z': 0.5247682782321608
+				'x': 0.4436929544343349,
+				'y': - 0.7487060213144535,
+				'z': 0.4925199039965923
 			},
 			'orthogVtr': {
-				'x': - 0.4153268853352955,
-				'y': - 0.9048149154778713,
-				'z': 0.09388049342890839
+				'x': - 0.777454846745619,
+				'y': - 0.5949323694499711,
+				'z': - 0.2040084239740832
 			},
 			'minZoom': 0.5
 		}
@@ -38842,16 +38846,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.22153240066637347,
-				'y': 0.08026649460099174,
-				'z': 0.9718439613947614
+				'x': - 0.6178141066984857,
+				'y': 0.34467134770618796,
+				'z': - 0.7067583686343958
 			},
 			'orthogVtr': {
-				'x': 0.860194501731125,
-				'y': - 0.45335562334827134,
-				'z': 0.23352536900739926
+				'x': - 0.6382138473253438,
+				'y': 0.3052469384734772,
+				'z': 0.7067583686343955
 			},
-			'minZoom': 2.7
+			'minZoom': 3.1
 		}
 	},
 	{
@@ -38866,14 +38870,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7427376625550505,
-				'y': - 0.3860525710102395,
-				'z': - 0.5470869922038397
+				'x': 0.17294947829292234,
+				'y': - 0.9057311943025497,
+				'z': - 0.38696186068588584
 			},
 			'orthogVtr': {
-				'x': - 0.4688012206361022,
-				'y': - 0.8832047493745601,
-				'z': - 0.013220673671244937
+				'x': - 0.8611168897460119,
+				'y': - 0.32975478854547685,
+				'z': 0.38696186068588556
 			},
 			'minZoom': 0.5
 		}
@@ -38890,14 +38894,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9404990972442018,
-				'y': 0.33912120191077916,
-				'z': - 0.021406973102937907
+				'x': 0.8531147333667727,
+				'y': 0.35739341355700444,
+				'z': 0.3800857793427849
 			},
 			'orthogVtr': {
-				'x': - 0.019462940579931958,
-				'y': 0.11665918099605521,
-				'z': 0.9929812835261858
+				'x': - 0.39637433025577834,
+				'y': - 0.029706935926712988,
+				'z': 0.9176082433544991
 			},
 			'minZoom': 1.8
 		}
@@ -38915,14 +38919,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5616773047765555,
-				'y': 0.8094525460058328,
-				'z': - 0.1711875610656906
+				'x': 0.9852403533096229,
+				'y': 0.10712601993727877,
+				'z': 0.13351202965548492
 			},
 			'orthogVtr': {
-				'x': 0.8116057172647108,
-				'y': - 0.4988802181953041,
-				'z': 0.3039978414341789
+				'x': 0.059048126203551835,
+				'y': - 0.9447851142954766,
+				'z': 0.32232655273423055
 			},
 			'minZoom': 0.5
 		}
@@ -38939,14 +38943,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5904502123132187,
-				'y': - 0.6591755421820815,
-				'z': - 0.4656781628638321
+				'x': - 0.3964421606482875,
+				'y': - 0.5890036062890859,
+				'z': 0.7042076150106364
 			},
 			'orthogVtr': {
-				'x': 0.23293574874682965,
-				'y': 0.41325580243482396,
-				'z': - 0.8803184530098773
+				'x': - 0.49570568841348667,
+				'y': - 0.5082986380421877,
+				'z': - 0.7042076150106363
 			},
 			'minZoom': 0.5
 		}
@@ -38963,14 +38967,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.10266237964639005,
-				'y': - 0.14473840638189547,
-				'z': - 0.9841296812531212
+				'x': 0.6578733513559166,
+				'y': - 0.6487871333577192,
+				'z': - 0.38246295136288416
 			},
 			'orthogVtr': {
-				'x': 0.714854797079563,
-				'y': - 0.6772339373664354,
-				'z': 0.17417466282870114
+				'x': 0.2979254918231361,
+				'y': - 0.24221946204277006,
+				'z': 0.9233472442855147
 			},
 			'minZoom': 0.5
 		}
@@ -38987,16 +38991,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.32880528643952023,
-				'y': 0.5472755247851078,
-				'z': - 0.7696600441627524
+				'x': 0.6507418966274237,
+				'y': - 0.32844727208377256,
+				'z': - 0.684585548660262
 			},
 			'orthogVtr': {
-				'x': - 0.7007746156199518,
-				'y': 0.4049404583569966,
-				'z': 0.5873143649599712
+				'x': - 0.4192051553375862,
+				'y': 0.5963301638387228,
+				'z': - 0.6845855486602624
 			},
-			'minZoom': 1.8
+			'minZoom': 3.5
 		}
 	},
 	{
@@ -39011,14 +39015,14 @@ let allStars =
 		'serialNo': 1150,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.21576036710609,
-				'y': 0.21772580808631817,
-				'z': - 0.9518628769310236
+				'x': 0.380275455382034,
+				'y': 0.2125762033379651,
+				'z': - 0.9001121795689706
 			},
 			'orthogVtr': {
-				'x': 0.9763826780997431,
-				'y': 0.05923842431163355,
-				'z': - 0.20776832047222318
+				'x': 0.9248060597449435,
+				'y': - 0.07566423326897277,
+				'z': 0.3728386724346747
 			},
 			'minZoom': 0.5
 		}
@@ -39035,14 +39039,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.45642190872713306,
-				'y': 0.32452253653253654,
-				'z': - 0.8284709798878709
+				'x': 0.49947477570998333,
+				'y': 0.2409170621284766,
+				'z': - 0.8321561858238188
 			},
 			'orthogVtr': {
-				'x': - 0.47947423423205704,
-				'y': 0.874062186356958,
-				'z': 0.07822885074240066
+				'x': - 0.43444383812870346,
+				'y': 0.9006989238985474,
+				'z': - 1.3877787807814457e-16
 			},
 			'minZoom': 1.8
 		}
@@ -39060,13 +39064,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.5018921087909339,
-				'y': 0.8649302348359603,
+				'y': 0.8649302348359602,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.7478037316473775,
-				'y': - 0.4339272425936333,
-				'z': 0.5024905243577669
+				'y': - 0.43392724259363336,
+				'z': 0.5024905243577668
 			},
 			'minZoom': 0.5
 		}
@@ -39083,14 +39087,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.30735091473738907,
-				'y': - 0.9494165533562505,
-				'z': 0.06437098277351183
+				'x': 0.14089464627350257,
+				'y': - 0.04712456363929833,
+				'z': 0.9889024088115421
 			},
 			'orthogVtr': {
-				'x': - 0.16124311864816282,
-				'y': - 0.014707343695308697,
-				'z': - 0.986805122975171
+				'x': - 0.31719493494184287,
+				'y': - 0.9483603604364957,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 0.5
 		}
@@ -39107,14 +39111,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7904764392096556,
-				'y': - 0.5304890805582183,
-				'z': 0.3061508361297085
+				'x': - 0.8906173453907442,
+				'y': - 0.27558472675596807,
+				'z': 0.3617372008350567
 			},
 			'orthogVtr': {
-				'x': - 0.47344059114438963,
-				'y': 0.8463318353485602,
-				'z': 0.24408283661984165
+				'x': - 0.23621968245230837,
+				'y': 0.9600777564837157,
+				'z': 0.14983645460076064
 			},
 			'minZoom': 0.5
 		}
@@ -39131,14 +39135,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5544807632349381,
-				'y': - 0.828206733422741,
-				'z': 0.08139219812508688
+				'x': - 0.2314933031699711,
+				'y': - 0.6621099081252357,
+				'z': 0.712756143537078
 			},
 			'orthogVtr': {
-				'x': - 0.5653158125812563,
-				'y': - 0.3030820404165085,
-				'z': 0.7671761915118065
+				'x': - 0.7572593580402037,
+				'y': 0.5825766782769397,
+				'z': 0.29523326131780214
 			},
 			'minZoom': 0.5
 		}
@@ -39155,14 +39159,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.23789797948485958,
-				'y': - 0.023081067648565365,
-				'z': - 0.9710158678792141
+				'x': - 0.362689787540978,
+				'y': - 0.6226059319486824,
+				'z': - 0.6934103918429496
 			},
 			'orthogVtr': {
-				'x': 0.6330341781750614,
-				'y': 0.7619078696954521,
-				'z': 0.13698221548201941
+				'x': 0.5707747694092954,
+				'y': 0.43977061189894506,
+				'z': - 0.6934103918429498
 			},
 			'minZoom': 0.5
 		}
@@ -39179,14 +39183,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.25364538857653063,
-				'y': 0.6134452141611442,
-				'z': 0.7478963738892233
+				'x': - 0.16905686384343102,
+				'y': 0.9856062990806338,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.37656455517896914,
-				'y': - 0.7748087857207026,
-				'z': 0.5078094931693142
+				'x': 0.42137468380373516,
+				'y': 0.07227661046132267,
+				'z': 0.9040019178240303
 			},
 			'minZoom': 0.5
 		}
@@ -39203,14 +39207,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.41164779662701667,
-				'y': 0.7669210408375795,
-				'z': - 0.49231921418194297
+				'x': - 0.10673907746860933,
+				'y': 0.8836909538354507,
+				'z': - 0.4557379372518174
 			},
 			'orthogVtr': {
-				'x': 0.8722811285519737,
-				'y': 0.48802826857673465,
-				'z': 0.030887567759368073
+				'x': 0.958610997765482,
+				'y': 0.21314260934593318,
+				'z': 0.18877283449764154
 			},
 			'minZoom': 0.5
 		}
@@ -39227,14 +39231,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7013243752613205,
-				'y': - 0.7057297271635237,
-				'z': - 0.10044736363895718
+				'x': - 0.8947896457334339,
+				'y': 0.417168270278246,
+				'z': 0.15912926871349645
 			},
 			'orthogVtr': {
-				'x': 0.7089667864529412,
-				'y': - 0.6758783324282726,
-				'z': - 0.20138166614805678
+				'x': - 0.44027408908238924,
+				'y': - 0.8836495924977164,
+				'z': - 0.1591292687134964
 			},
 			'minZoom': 0.5
 		}
@@ -39251,14 +39255,14 @@ let allStars =
 		'serialNo': 1160,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7800261208325083,
-				'y': - 0.43902860124411913,
-				'z': - 0.44588466906658863
+				'x': 0.7278530340868579,
+				'y': - 0.2610685166065809,
+				'z': - 0.6340924147215409
 			},
 			'orthogVtr': {
-				'x': 0.09524253418373438,
-				'y': - 0.6209634586480051,
-				'z': 0.7780316463397665
+				'x': 0.29621250863072285,
+				'y': - 0.7142723285437422,
+				'z': 0.6340924147215405
 			},
 			'minZoom': 0.5
 		}
@@ -39276,14 +39280,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.01655928885533956,
-				'y': - 0.9868585148494579,
-				'z': - 0.16073599976896177
+				'x': - 0.07691290553767766,
+				'y': - 0.9970378152115155,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.35363772291160595,
-				'y': - 0.14458668847530665,
-				'z': 0.9241401681831815
+				'x': - 0.34556946345887196,
+				'y': 0.02665771658227391,
+				'z': 0.938014451952296
 			},
 			'minZoom': 0.5
 		}
@@ -39301,14 +39305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5561622148507446,
-				'y': 0.32011119543295885,
-				'z': - 0.766950072254248
+				'x': - 0.3462014358546108,
+				'y': 0.4948359945954158,
+				'z': - 0.7970457353659021
 			},
 			'orthogVtr': {
-				'x': 0.6942003760555807,
-				'y': 0.686306306943274,
-				'z': - 0.21695504357856105
+				'x': 0.8193748453275833,
+				'y': 0.5732581118871315,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -39326,14 +39330,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7660847966190129,
-				'y': 0.34287004309364044,
-				'z': - 0.543648984123185
+				'x': - 0.629260746160054,
+				'y': 0.4835497296951926,
+				'z': - 0.608449317736324
 			},
 			'orthogVtr': {
-				'x': - 0.586030634948512,
-				'y': - 0.7199955890526513,
-				'z': 0.3717182355582921
+				'x': - 0.7309916101098851,
+				'y': - 0.6341397114343298,
+				'z': 0.2520279594230421
 			},
 			'minZoom': 0.5
 		}
@@ -39351,16 +39355,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7253578648504223,
-				'y': - 0.3487797593202584,
-				'z': - 0.5934716904690055
+				'x': - 0.054412637916960716,
+				'y': - 0.9042824884750466,
+				'z': - 0.4234530031447354
 			},
 			'orthogVtr': {
-				'x': - 0.4844236155529743,
-				'y': 0.871158720520051,
-				'z': 0.08010146288583975
+				'x': - 0.8705455394410434,
+				'y': 0.25067512418867466,
+				'z': - 0.42345300314473555
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -39376,16 +39380,16 @@ let allStars =
 		'serialNo': 1165,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6810166323282539,
-				'y': 0.5003413198051038,
-				'z': - 0.5346727131507374
+				'x': - 0.23998385728217644,
+				'y': 0.36617714813894464,
+				'z': - 0.8990673191840518
 			},
 			'orthogVtr': {
-				'x': 0.5758731942184134,
-				'y': - 0.08506934025166754,
-				'z': - 0.8131010217247472
+				'x': 0.8589652714580508,
+				'y': - 0.35141503259820356,
+				'z': - 0.37240587709245526
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -39401,14 +39405,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9817443728202557,
-				'y': 0.18999397542315433,
-				'z': 0.008959672910812299
+				'x': 0.48999312582655663,
+				'y': - 0.4955533524315686,
+				'z': 0.7171705595857613
 			},
 			'orthogVtr': {
-				'x': - 0.11295615022458731,
-				'y': 0.6202756449817717,
-				'z': - 0.7762081115067581
+				'x': 0.8581886984110877,
+				'y': 0.41864837435308455,
+				'z': - 0.29706177231512415
 			},
 			'minZoom': 0.5
 		}
@@ -39426,14 +39430,14 @@ let allStars =
 		'serialNo': 1167,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4279722521279168,
-				'y': - 0.05271144817447107,
-				'z': - 0.9022534314924542
+				'x': 0.3836141676431531,
+				'y': - 0.03421391144564419,
+				'z': - 0.9228594576895447
 			},
 			'orthogVtr': {
-				'x': 0.9034744102062494,
-				'y': 0.0015058953032799985,
-				'z': - 0.4286393850100634
+				'x': 0.9231827711089621,
+				'y': 0.04012695793234279,
+				'z': 0.38226090353928915
 			},
 			'minZoom': 0.5
 		}
@@ -39450,14 +39454,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5215947929539854,
-				'y': - 0.19497007056288806,
-				'z': - 0.8306175675652374
+				'x': - 0.34823687932815955,
+				'y': 0.15958652740137755,
+				'z': - 0.9237224778837821
 			},
 			'orthogVtr': {
-				'x': 0.7660188194707835,
-				'y': - 0.3216841187780972,
-				'z': 0.5565379555273355
+				'x': 0.8588230526109023,
+				'y': - 0.34062610140931343,
+				'z': - 0.38261837820834466
 			},
 			'minZoom': 1.8
 		}
@@ -39475,14 +39479,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.04420390180913832,
-				'y': - 0.37392626075853,
-				'z': - 0.9264044292748129
+				'x': - 0.46176425644748353,
+				'y': - 0.2273192894087186,
+				'z': - 0.8573795612972227
 			},
 			'orthogVtr': {
-				'x': 0.9667152746489215,
-				'y': - 0.24992771155236962,
-				'z': 0.05475140873672629
+				'x': 0.8504505738972691,
+				'y': - 0.38808587986343435,
+				'z': - 0.35513824239080466
 			},
 			'minZoom': 0.5
 		}
@@ -39500,14 +39504,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4970747186850202,
-				'y': - 0.31921451969851183,
-				'z': 0.8068573693397467
+				'x': 0.7033201030703953,
+				'y': - 0.26525239699533143,
+				'z': 0.6595316508745275
 			},
 			'orthogVtr': {
-				'x': 0.8676015104846998,
-				'y': 0.16829271063229334,
-				'z': - 0.467915785748571
+				'x': 0.7107436173249628,
+				'y': 0.2446661233733586,
+				'z': - 0.6595316508745274
 			},
 			'minZoom': 0.5
 		}
@@ -39524,14 +39528,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9409971906977944,
-				'y': 0.11192999997271605,
-				'z': 0.31936806697753406
+				'x': - 0.8251403169092558,
+				'y': - 0.13889946168560485,
+				'z': 0.5475859722037646
 			},
 			'orthogVtr': {
-				'x': - 0.15723467087643464,
-				'y': 0.6910661520944736,
-				'z': - 0.7054819853856775
+				'x': - 0.4788965567193552,
+				'y': 0.6861542763897953,
+				'z': - 0.5475859722037644
 			},
 			'minZoom': 1.8
 		}
@@ -39549,14 +39553,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7134365186837477,
-				'y': - 0.02704252596925641,
-				'z': 0.7001978546079791
+				'x': - 0.9647444666791725,
+				'y': - 0.2631883622273583,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6521092306316193,
-				'y': 0.3400717725000967,
-				'z': 0.6775726830928769
+				'x': - 0.059213418061002256,
+				'y': 0.2170529765984246,
+				'z': 0.9743622408895456
 			},
 			'minZoom': 0.5
 		}
@@ -39573,14 +39577,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9892416289929516,
-				'y': - 0.06587745191597916,
-				'z': 0.13061837847879393
+				'x': - 0.8229310472571946,
+				'y': - 0.5479349782552885,
+				'z': 0.15017240447083946
 			},
 			'orthogVtr': {
-				'x': 0.07600156692206497,
-				'y': - 0.9943506280770719,
-				'z': 0.07409851731393789
+				'x': 0.5542199294209964,
+				'y': - 0.8323702720740244,
+				'z': 0
 			},
 			'minZoom': 0.5
 		}
@@ -39597,14 +39601,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8738266366195646,
-				'y': 0.38127708910966474,
-				'z': - 0.3017528632079576
+				'x': - 0.1203786375377453,
+				'y': 0.926927174468669,
+				'z': 0.3554082115766119
 			},
 			'orthogVtr': {
-				'x': 0.2460284756682381,
-				'y': - 0.881983438564689,
-				'z': - 0.40196418156095837
+				'x': 0.8997844104728941,
+				'y': 0.2531264858007966,
+				'z': - 0.35540821157661184
 			},
 			'minZoom': 0.5
 		}
@@ -39622,13 +39626,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3292775478204943,
+				'x': 0.32927754782049434,
 				'y': - 0.9442331790936612,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': - 0.02575094223235592,
-				'y': - 0.008979992760343667,
+				'y': - 0.008979992760343669,
 				'z': 0.9996280551806107
 			},
 			'minZoom': 0.5
@@ -39647,14 +39651,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8477633338139875,
-				'y': - 0.3554474015359763,
-				'z': - 0.3936425721157659
+				'x': 0.6744624483071472,
+				'y': - 0.6116488637196202,
+				'z': - 0.41350462311082603
 			},
 			'orthogVtr': {
-				'x': 0.4329817756027968,
-				'y': 0.8924657882763568,
-				'z': 0.12661594983299024
+				'x': 0.6717710130595739,
+				'y': 0.7407588717071933,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -39671,14 +39675,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6319294599411742,
-				'y': 0.7551078459971425,
-				'z': 0.17457748586805696
+				'x': - 0.670673736584503,
+				'y': 0.3962088966640186,
+				'z': 0.627068775542254
 			},
 			'orthogVtr': {
-				'x': 0.2609979618478687,
-				'y': 0.4194363646170262,
-				'z': - 0.8694556917681957
+				'x': - 0.1328590135672634,
+				'y': 0.7675501503184481,
+				'z': - 0.6270687755422539
 			},
 			'minZoom': 0.5
 		}
@@ -39695,16 +39699,16 @@ let allStars =
 		'serialNo': 1178,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6355093198985343,
-				'y': - 0.312551734594228,
-				'z': 0.7060023495175082
+				'x': 0.7190823649044813,
+				'y': - 0.22648997806260623,
+				'z': 0.6569800927886464
 			},
 			'orthogVtr': {
-				'x': - 0.7707469041388114,
-				'y': 0.20283698539349915,
-				'z': - 0.6039920257063958
+				'x': - 0.6934287551009389,
+				'y': - 0.2958609796485225,
+				'z': 0.6569800927886464
 			},
-			'minZoom': 0.7
+			'minZoom': 3.7
 		}
 	},
 	{
@@ -39719,16 +39723,16 @@ let allStars =
 		'serialNo': 1179,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8490325314385531,
-				'y': - 0.4568341061281835,
-				'z': 0.2654173318325425
+				'x': 0.4333255355683481,
+				'y': 0.026387438631484184,
+				'z': - 0.9008510883086472
 			},
 			'orthogVtr': {
-				'x': - 0.336501152029122,
-				'y': - 0.08027238364410057,
-				'z': 0.9382554658019149
+				'x': 0.8039392047799935,
+				'y': - 0.46308180614262073,
+				'z': 0.3731447384560046
 			},
-			'minZoom': 2
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -39744,14 +39748,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.31146135970239475,
-				'y': - 0.7072764990075544,
-				'z': 0.6346272727861233
+				'x': - 0.7753395071500869,
+				'y': - 0.5615978577977015,
+				'z': 0.28888837769853737
 			},
 			'orthogVtr': {
-				'x': 0.9119570373200948,
-				'y': - 0.03477851100077184,
-				'z': 0.40880902296173044
+				'x': 0.5722957846756949,
+				'y': - 0.4313437573361255,
+				'z': 0.69743823945177
 			},
 			'minZoom': 0.5
 		}
@@ -39768,13 +39772,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2994067290935152,
+				'x': 0.29940672909351523,
 				'y': - 0.9541255737970356,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.19706178043502257,
-				'y': 0.06183842539152564,
+				'x': 0.19706178043502262,
+				'y': 0.06183842539152567,
 				'z': 0.9784388912123617
 			},
 			'minZoom': 0.5
@@ -39793,14 +39797,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.519030514043719,
-				'y': 0.18769602037323058,
-				'z': - 0.8338929963895635
+				'x': - 0.29839305244737635,
+				'y': 0.9544430764855164,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.3110815908301759,
-				'y': 0.9501675641194847,
-				'z': 0.02024460278227716
+				'x': - 0.5264275989279605,
+				'y': - 0.1645801012199401,
+				'z': 0.8341387015175453
 			},
 			'minZoom': 0.5
 		}
@@ -39817,16 +39821,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.13229807956686215,
-				'y': - 0.9869940299316413,
-				'z': - 0.0913236170014011
+				'x': - 0.3135485396893417,
+				'y': - 0.9149564655279256,
+				'z': - 0.2540511354970241
 			},
 			'orthogVtr': {
-				'x': 0.7363199566049287,
-				'y': - 0.1595390904593461,
-				'z': 0.6575562334285341
+				'x': 0.6792327830798842,
+				'y': - 0.40306898006909814,
+				'z': 0.6133336968531993
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -39842,14 +39846,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6599651111260216,
-				'y': - 0.6321695609409143,
-				'z': - 0.4059651442133789
+				'x': 0.2683034508709931,
+				'y': - 0.9633344477650099,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4051938182046104,
-				'y': - 0.7545282242163112,
-				'z': 0.5162413471911651
+				'x': - 0.7264635135129153,
+				'y': - 0.20233125479898476,
+				'z': 0.6567441106442742
 			},
 			'minZoom': 0.5
 		}
@@ -39867,14 +39871,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.09346388663940627,
-				'y': 0.9539194925722227,
-				'z': 0.28513523736116775
+				'x': - 0.15421644405764987,
+				'y': 0.7777264002012451,
+				'z': 0.6093922667807876
 			},
 			'orthogVtr': {
-				'x': 0.5502680471655271,
-				'y': 0.18918062857806983,
-				'z': - 0.8132747174475816
+				'x': 0.5364212059746709,
+				'y': 0.5838607325111471,
+				'z': - 0.6093922667807876
 			},
 			'minZoom': 0.5
 		}
@@ -39891,14 +39895,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.045327441736491364,
-				'y': 0.43226007396959043,
-				'z': 0.9006090447455153
+				'x': - 0.2366224492514899,
+				'y': 0.29014091929914526,
+				'z': 0.9272691429452795
 			},
 			'orthogVtr': {
-				'x': - 0.8090094456370471,
-				'y': - 0.5447681202943087,
-				'z': 0.2207519240709892
+				'x': - 0.7749584999305211,
+				'y': - 0.6320121228152487,
+				'z': 8.326672684688674e-17
 			},
 			'minZoom': 1.8
 		}
@@ -39915,14 +39919,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7834687028224272,
-				'y': - 0.13617131845966973,
-				'z': - 0.6063284289283313
+				'x': 0.3776729207836966,
+				'y': - 0.18125084485313522,
+				'z': - 0.9080260437601646
 			},
 			'orthogVtr': {
-				'x': 0.6208000766068946,
-				'y': 0.12753963582233782,
-				'z': 0.7735249874303862
+				'x': 0.9255155905354022,
+				'y': 0.04423932545557234,
+				'z': 0.3761167023134459
 			},
 			'minZoom': 1.8
 		}
@@ -39940,16 +39944,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9202169288772071,
-				'y': 0.36130503273025494,
-				'z': - 0.15053065180085645
+				'x': - 0.9534160861879859,
+				'y': - 0.029512183313862905,
+				'z': - 0.30021125500892276
 			},
 			'orthogVtr': {
-				'x': - 0.2784442451516789,
-				'y': - 0.8745711430212169,
-				'z': - 0.39698125665637435
+				'x': 0.12380694830368134,
+				'y': - 0.945803913037844,
+				'z': - 0.30021125500892276
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -39964,14 +39968,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3823985070357838,
-				'y': 0.15627146333911418,
-				'z': - 0.910686889969684
+				'x': 0.4836743327242826,
+				'y': 0.7953773818731851,
+				'z': - 0.36528613478789135
 			},
 			'orthogVtr': {
-				'x': 0.3106609638699055,
-				'y': 0.9064746568061723,
-				'z': 0.28599556306969737
+				'x': - 0.09379761467913345,
+				'y': 0.462051830523994,
+				'z': 0.8818787407517722
 			},
 			'minZoom': 0.5
 		}
@@ -39988,16 +39992,16 @@ let allStars =
 		'serialNo': 1190,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8325301217185845,
-				'y': - 0.17191146412193498,
-				'z': - 0.5266308431289336
+				'x': 0.9014560447066123,
+				'y': - 0.2059106881780025,
+				'z': - 0.38075948833347767
 			},
 			'orthogVtr': {
-				'x': 0.48833443024231366,
-				'y': - 0.2211317919484911,
-				'z': 0.8441742798910448
+				'x': 0.3448969683699128,
+				'y': - 0.18987788023084623,
+				'z': 0.9192347207369205
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -40013,14 +40017,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8151730237095044,
-				'y': 0.16089097486462917,
-				'z': - 0.5564234319503566
+				'x': - 0.9999332981275171,
+				'y': 0.01154986129034417,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5791103046865451,
-				'y': - 0.207907945378873,
-				'z': 0.7882928017267395
+				'x': - 0.003033623850346459,
+				'y': - 0.26263705041126434,
+				'z': 0.9648899299285933
 			},
 			'minZoom': 0.5
 		}
@@ -40037,14 +40041,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5140830099199148,
-				'y': 0.7643122756726074,
-				'z': 0.38928833037716476
+				'x': - 0.42843173745130836,
+				'y': 0.9035741509939584,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.09650130093513357,
-				'y': - 0.5025095405349096,
-				'z': 0.8591691687841345
+				'x': - 0.30006680675300573,
+				'y': - 0.14227735845169812,
+				'z': 0.9432481459070363
 			},
 			'minZoom': 0.5
 		}
@@ -40061,14 +40065,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3342887553422166,
-				'y': 0.35285203873705756,
-				'z': - 0.8739258932031101
+				'x': 0.4968036571223571,
+				'y': - 0.8678629651447581,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5490739832178994,
-				'y': - 0.826568432205798,
-				'z': - 0.12370282063913993
+				'x': - 0.40794281126754756,
+				'y': - 0.2335247483462882,
+				'z': 0.8826374423538429
 			},
 			'minZoom': 0.5
 		}
@@ -40086,16 +40090,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.30652441012771475,
-				'y': 0.1141016070884627,
-				'z': 0.9449992641561615
+				'x': - 0.9170927072921073,
+				'y': - 0.11490539763710464,
+				'z': 0.38175609468021826
 			},
 			'orthogVtr': {
-				'x': 0.9395700619360488,
-				'y': 0.12276944297273837,
-				'z': - 0.3195868623483345
+				'x': 0.36836134640090373,
+				'y': 0.12201746785548884,
+				'z': 0.92164074129557
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -40110,14 +40114,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8683051536333103,
-				'y': 0.4809706789071768,
-				'z': 0.12129866530758988
+				'x': - 0.8495205353390692,
+				'y': - 0.5086343676263229,
+				'z': 0.14002121305927906
 			},
 			'orthogVtr': {
-				'x': - 0.47280091136998054,
-				'y': - 0.8764718345676514,
-				'z': 0.09086485248615817
+				'x': 0.5057760390288099,
+				'y': - 0.8607129317189244,
+				'z': - 0.0579986854690861
 			},
 			'minZoom': 1.8
 		}
@@ -40135,14 +40139,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6599392147503208,
-				'y': 0.21639932385098537,
-				'z': - 0.719480066069635
+				'x': 0.8985305000748267,
+				'y': 0.21598932103473012,
+				'z': 0.3820884107562517
 			},
 			'orthogVtr': {
-				'x': - 0.7064661424246206,
-				'y': - 0.14718855342509737,
-				'z': - 0.6922724314518837
+				'x': 0.3567311564650279,
+				'y': 0.14778954909428701,
+				'z': - 0.9224430232733245
 			},
 			'minZoom': 0.5
 		}
@@ -40159,16 +40163,16 @@ let allStars =
 		'serialNo': 1197,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6865542240926843,
-				'y': - 0.17014958606587968,
-				'z': - 0.7068892528127033
+				'x': 0.5402414594552412,
+				'y': 0.03795461264788624,
+				'z': - 0.8406536818835805
 			},
 			'orthogVtr': {
-				'x': 0.41470485857076594,
-				'y': - 0.7069394388548819,
-				'z': 0.5729367417694086
+				'x': 0.5928541033233876,
+				'y': - 0.726136143726226,
+				'z': 0.3482101562950568
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -40184,14 +40188,14 @@ let allStars =
 		'serialNo': 1198,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5932472585958001,
-				'y': - 0.24496944912144047,
-				'z': - 0.7668426560681834
+				'x': 0.6512789908374751,
+				'y': - 0.2923766611546198,
+				'z': - 0.7002510721918221
 			},
 			'orthogVtr': {
-				'x': 0.6093862548363282,
-				'y': - 0.48579102849956696,
-				'z': 0.6266222698291903
+				'x': 0.5469274115534879,
+				'y': - 0.45882332371579115,
+				'z': 0.7002510721918218
 			},
 			'minZoom': 0.5
 		}
@@ -40208,14 +40212,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5233839137983556,
-				'y': 0.8479046674467087,
-				'z': 0.08442128700275717
+				'x': - 0.4138702937225168,
+				'y': 0.8331045207897794,
+				'z': 0.3669444609388044
 			},
 			'orthogVtr': {
-				'x': 0.28490150559479427,
-				'y': 0.0807614335822127,
-				'z': 0.9551485344989885
+				'x': 0.4287318148762731,
+				'y': - 0.17720494257158786,
+				'z': 0.8858822942361461
 			},
 			'minZoom': 1.8
 		}
@@ -40233,12 +40237,12 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4519806646551334,
-				'y': 0.892027734309816,
+				'x': - 0.4519806646551335,
+				'y': 0.8920277343098161,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.03597049182977163,
+				'x': - 0.03597049182977162,
 				'y': - 0.018225853501933342,
 				'z': 0.9991866402137543
 			},
@@ -40257,14 +40261,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5960548854021783,
-				'y': 0.18968637114759773,
-				'z': 0.7802164149702646
+				'x': 0.586932310895845,
+				'y': 0.31245748315819266,
+				'z': 0.7469141742160951
 			},
 			'orthogVtr': {
-				'x': 0.03358997194314568,
-				'y': - 0.9767350583603487,
-				'z': 0.21180259572220816
+				'x': 0.10917955419128822,
+				'y': - 0.9446494666529941,
+				'z': 0.30938198088900737
 			},
 			'minZoom': 1.8
 		}
@@ -40281,14 +40285,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9770995397362664,
-				'y': - 0.01096666085516311,
-				'z': 0.21249993363967062
+				'x': - 0.032353611990454445,
+				'y': 0.3485119988974117,
+				'z': 0.9367457661584075
 			},
 			'orthogVtr': {
-				'x': - 0.19436772120029452,
-				'y': - 0.36039531120225105,
-				'z': - 0.9123247276155775
+				'x': - 0.9957186175765673,
+				'y': - 0.0924361109708216,
+				'z': 5.204170427930421e-17
 			},
 			'minZoom': 0.5
 		}
@@ -40305,16 +40309,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5510623525827969,
-				'y': - 0.3022515446064712,
-				'z': - 0.7778009304114489
+				'x': 0.42392924434173085,
+				'y': - 0.12541357894079688,
+				'z': - 0.8969701388614392
 			},
 			'orthogVtr': {
-				'x': 0.44713857193633877,
-				'y': - 0.6800338715084782,
-				'z': 0.5810516595690288
+				'x': 0.5691103713157969,
+				'y': - 0.7335349322514009,
+				'z': 0.3715371965600867
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -40329,14 +40333,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5121002299175478,
-				'y': 0.6429638238637959,
-				'z': 0.569518108334441
+				'x': 0.15334047280322674,
+				'y': - 0.48175976030109907,
+				'z': 0.8627828421770514
 			},
 			'orthogVtr': {
-				'x': - 0.02083915597390784,
-				'y': 0.6721640526745509,
-				'z': - 0.7401089216260119
+				'x': 0.4890476615870821,
+				'y': 0.795684941330461,
+				'z': 0.35737635461254036
 			},
 			'minZoom': 0.5
 		}
@@ -40353,14 +40357,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.19503951671891395,
-				'y': - 0.340657058296349,
-				'z': - 0.9197349376591771
+				'x': 0.2686650907886967,
+				'y': - 0.2702600404146512,
+				'z': - 0.9245423622239126
 			},
 			'orthogVtr': {
-				'x': 0.7328710618551691,
-				'y': 0.6738202896170722,
-				'z': - 0.09416062869183767
+				'x': 0.7091963588303114,
+				'y': 0.7050110102841146,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -40378,14 +40382,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7669089249512133,
-				'y': 0.630166525010541,
-				'z': 0.12141190874998027
+				'x': - 0.3050367366118643,
+				'y': 0.4355529725308543,
+				'z': 0.8469038891377942
 			},
 			'orthogVtr': {
-				'x': 0.4193118090455339,
-				'y': - 0.34881551133020766,
-				'z': - 0.8381559197729308
+				'x': 0.8190996775069859,
+				'y': 0.5736512166011261,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 0.5
 		}
@@ -40403,14 +40407,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1382821148925468,
-				'y': - 0.3359489194125349,
-				'z': 0.9316739667106699
+				'x': 0.48088531081775454,
+				'y': - 0.16688022108080283,
+				'z': 0.8607556619922602
 			},
 			'orthogVtr': {
-				'x': 0.9262068628066058,
-				'y': 0.3770126277476923,
-				'z': - 0.0015250602366698174
+				'x': 0.8035735273445248,
+				'y': 0.4766038079450188,
+				'z': - 0.35653666908662573
 			},
 			'minZoom': 0.5
 		}
@@ -40428,14 +40432,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5885905585659604,
-				'y': - 0.5167259064237723,
-				'z': - 0.6217358699621102
+				'x': 0.6846603851142545,
+				'y': - 0.4704726331891008,
+				'z': - 0.5566827269417606
 			},
 			'orthogVtr': {
-				'x': - 0.8074917267731734,
-				'y': - 0.3387053088450066,
-				'z': - 0.4829449502304458
+				'x': - 0.7278199581595102,
+				'y': - 0.4004777771979041,
+				'z': - 0.5566827269417608
 			},
 			'minZoom': 0.5
 		}
@@ -40453,14 +40457,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7390170474728868,
-				'y': - 0.531795596879111,
-				'z': - 0.41357858586300966
+				'x': - 0.0635584695106715,
+				'y': - 0.9979781164702266,
+				'z': 5.7870652740275e-17
 			},
 			'orthogVtr': {
-				'x': 0.48109522922822684,
-				'y': 0.846339984669194,
-				'z': - 0.22859573653939447
+				'x': 0.8795221071668206,
+				'y': - 0.0560143334906399,
+				'z': - 0.47254974071354133
 			},
 			'minZoom': 0.5
 		}
@@ -40478,14 +40482,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3812648707847342,
-				'y': 0.22408339433015215,
-				'z': - 0.8968967224218057
+				'x': - 0.2964489188869314,
+				'y': - 0.6569631662678705,
+				'z': - 0.6931936501859085
 			},
 			'orthogVtr': {
-				'x': - 0.46576535701639343,
-				'y': - 0.7914868852850578,
-				'z': - 0.39574125716830355
+				'x': - 0.5238495089067833,
+				'y': - 0.49503965029082164,
+				'z': 0.6931936501859081
 			},
 			'minZoom': 0.5
 		}
@@ -40503,14 +40507,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5745031241357801,
-				'y': 0.7378926280139816,
-				'z': - 0.35420422058587675
+				'x': 0.5034485736221039,
+				'y': 0.028045714910641645,
+				'z': 0.8635698996566635
 			},
 			'orthogVtr': {
-				'x': - 0.5011274334671203,
-				'y': - 0.025059372482130887,
-				'z': - 0.8650105914250177
+				'x': 0.572470154622041,
+				'y': 0.7377851587703085,
+				'z': - 0.35770236449496284
 			},
 			'minZoom': 0.5
 		}
@@ -40527,14 +40531,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.48742813933318296,
-				'y': - 0.2514885005153912,
-				'z': 0.8361622707912092
+				'x': - 0.39706691586239745,
+				'y': - 0.9177896623559909,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.21007747758552475,
-				'y': 0.8957183326657172,
-				'z': 0.3918623762723989
+				'x': - 0.3522166974037847,
+				'y': 0.15238088146945578,
+				'z': 0.9234302708015169
 			},
 			'minZoom': 0.5
 		}
@@ -40576,14 +40580,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6115043384049479,
-				'y': 0.11058738369874088,
-				'z': 0.7834748717595189
+				'x': 0.745298022098454,
+				'y': 0.027633082048767854,
+				'z': 0.6661585930036618
 			},
 			'orthogVtr': {
-				'x': - 0.7451020521001888,
-				'y': 0.41366806085247326,
-				'z': 0.5231650479405544
+				'x': - 0.6112654760315825,
+				'y': 0.4273022896957891,
+				'z': 0.6661585930036618
 			},
 			'minZoom': 1.8
 		}
@@ -40601,14 +40605,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8497028022359637,
-				'y': - 0.15446348623356082,
-				'z': 0.5041291295818219
+				'x': 0.08560630515093615,
+				'y': 0.8697352075476587,
+				'z': 0.48603727148279063
 			},
 			'orthogVtr': {
-				'x': - 0.11793175430751857,
-				'y': - 0.8762270379747503,
-				'z': - 0.4672454165082271
+				'x': - 0.8535656455833394,
+				'y': - 0.1875991988507974,
+				'z': 0.48603727148279063
 			},
 			'minZoom': 0.5
 		}
@@ -40626,14 +40630,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7904472408369704,
-				'y': - 0.5573200776648162,
-				'z': - 0.25414069033687553
+				'x': - 0.594906618831216,
+				'y': - 0.7219913129462193,
+				'z': 0.3532911814650977
 			},
 			'orthogVtr': {
-				'x': - 0.03838573066124526,
-				'y': 0.4591581685660654,
-				'z': - 0.8875248232701206
+				'x': - 0.5218873630736689,
+				'y': 0.012666363308168838,
+				'z': - 0.8529203617598528
 			},
 			'minZoom': 0.5
 		}
@@ -40651,14 +40655,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4888109959742132,
-				'y': 0.05593549969889497,
-				'z': 0.870594641660591
+				'x': - 0.9860819424612557,
+				'y': - 0.1662600455666863,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.8567869859891861,
-				'y': 0.21867566599208277,
-				'z': 0.467008579945257
+				'x': - 0.025739694978231965,
+				'y': 0.15266114198383757,
+				'z': 0.9879433403948923
 			},
 			'minZoom': 0.5
 		}
@@ -40675,14 +40679,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.028362238773629728,
-				'y': - 0.9933282547858424,
-				'z': - 0.11177907521472936
+				'x': 0.06862852380417948,
+				'y': - 0.9976422834465565,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.340977593475246,
-				'y': - 0.09550293683214336,
-				'z': 0.9352077147908189
+				'x': 0.33520182213240085,
+				'y': 0.02305877227852096,
+				'z': 0.9418641257952899
 			},
 			'minZoom': 0.5
 		}
@@ -40699,14 +40703,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6897845054307091,
-				'y': 0.6254013137742123,
-				'z': - 0.36478833972209357
+				'x': 0.8937595919414574,
+				'y': 0.15619964309818238,
+				'z': - 0.4204705260879055
 			},
 			'orthogVtr': {
-				'x': - 0.5938364909898738,
-				'y': 0.776938409050161,
-				'z': 0.20910507050628532
+				'x': - 0.17215758413759724,
+				'y': 0.985069422032735,
+				'z': - 8.326672684688674e-17
 			},
 			'minZoom': 0.5
 		}
@@ -40724,14 +40728,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8898692793044214,
-				'y': - 0.0003798033799795597,
-				'z': 0.45621543321069513
+				'x': - 0.8804646866933297,
+				'y': 0.029104710781727605,
+				'z': 0.4732175517627478
 			},
 			'orthogVtr': {
-				'x': - 0.2506653725632508,
-				'y': - 0.8351225598106492,
-				'z': - 0.4896296366571732
+				'x': - 0.28192622924811483,
+				'y': - 0.8346153305359367,
+				'z': - 0.47321755176274766
 			},
 			'minZoom': 0.5
 		}
@@ -40749,16 +40753,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4330480104052525,
-				'y': - 0.4220977127769597,
-				'z': 0.7964313790606895
+				'x': - 0.7623724197863923,
+				'y': - 0.23929798356700427,
+				'z': 0.6012692979105178
 			},
 			'orthogVtr': {
-				'x': 0.8883811966882873,
-				'y': - 0.34933115192261993,
-				'z': 0.2979036684351207
+				'x': 0.628919727385222,
+				'y': - 0.49288457867526264,
+				'z': 0.6012692979105178
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -40773,14 +40777,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9560141545177909,
-				'y': - 0.21378750741744912,
-				'z': 0.20082788161474835
+				'x': - 0.9764416470823009,
+				'y': - 0.2157816253604634,
+				'z': 1.2245548781765488e-16
 			},
 			'orthogVtr': {
-				'x': - 0.19870132365584103,
-				'y': - 0.03161858179906115,
-				'z': - 0.9795499217816478
+				'x': - 0.0026437670384228456,
+				'y': 0.01196341086590207,
+				'z': - 0.9999249408312108
 			},
 			'minZoom': 1.8
 		}
@@ -40797,14 +40801,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.35211218111371523,
-				'y': 0.6135958160095931,
-				'z': 0.7067652980211068
+				'x': - 0.863263889680541,
+				'y': 0.0706799749887217,
+				'z': 0.499779749398889
 			},
 			'orthogVtr': {
-				'x': - 0.8640619590946284,
-				'y': - 0.5033433435677721,
-				'z': 0.0065122447411492534
+				'x': - 0.35406427949840896,
+				'y': - 0.7904800364804011,
+				'z': - 0.4997797493988889
 			},
 			'minZoom': 1.8
 		}
@@ -40822,12 +40826,12 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45080051014815564,
-				'y': - 0.8926247252066025,
+				'x': - 0.45080051014815575,
+				'y': - 0.8926247252066026,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6475530604519006,
+				'x': - 0.6475530604519005,
 				'y': 0.3270324490867655,
 				'z': 0.6882766966443724
 			},
@@ -40847,16 +40851,15 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6344036316777772,
-				'y': 0.6593834273223769,
-				'z': - 0.40341731232886224
+				'x': - 0.42247970007104374,
+				'y': - 0.5773817513724138,
+				'z': - 0.6986710357600386
 			},
 			'orthogVtr': {
-				'x': 0.319770766642679,
-				'y': 0.6989986956227805,
-				'z': 0.6396463713008969
-			},
-			'minZoom': 0.5
+				'x': - 0.5711674133851479,
+				'y': 0.7681249858531338,
+				'z': - 0.28939901864906614
+			}
 		}
 	},
 	{
@@ -40871,16 +40874,16 @@ let allStars =
 		'serialNo': 1226,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45845816854198135,
-				'y': 0.8066842741392766,
-				'z': 0.37292973809220514
+				'x': - 0.22405287922256467,
+				'y': 0.7581294684140594,
+				'z': 0.6124051081059779
 			},
 			'orthogVtr': {
-				'x': - 0.6236574420822845,
-				'y': 0.00692471084695942,
-				'z': - 0.7816670923833675
+				'x': - 0.7408999964094782,
+				'y': 0.27573026472649165,
+				'z': - 0.6124051081059777
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -40895,16 +40898,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.25070482326295457,
-				'y': - 0.4426541744451906,
-				'z': - 0.8609322699486515
+				'x': 0.030998061634268395,
+				'y': 0.7208406032313572,
+				'z': - 0.6924073547471686
 			},
 			'orthogVtr': {
-				'x': 0.042149280326630525,
-				'y': - 0.8834998142563142,
-				'z': 0.46653136698083386
+				'x': 0.25232635695519456,
+				'y': - 0.6759463474845827,
+				'z': - 0.692407354747169
 			},
-			'minZoom': 1.4
+			'minZoom': 2
 		}
 	},
 	{
@@ -40919,14 +40922,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.926033415245815,
-				'y': 0.14639466506954182,
-				'z': 0.3478946908007494
+				'x': 0.7362195956697308,
+				'y': - 0.009487904688450899,
+				'z': 0.6766762051502336
 			},
 			'orthogVtr': {
-				'x': - 0.2784161386938955,
-				'y': - 0.3573986518848225,
-				'z': 0.8914878896236861
+				'x': - 0.6269243490158476,
+				'y': - 0.3861025433670888,
+				'z': 0.6766762051502337
 			},
 			'minZoom': 1.8
 		}
@@ -40943,14 +40946,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6594583688097311,
-				'y': 0.7231866233150482,
-				'z': 0.20522126513835628
+				'x': - 0.48571484353877403,
+				'y': 0.5139933007534364,
+				'z': - 0.7070303936512855
 			},
 			'orthogVtr': {
-				'x': 0.14935954759573658,
-				'y': - 0.14150455156496392,
-				'z': 0.9786052255268187
+				'x': - 0.4703984538848939,
+				'y': 0.5280466996734383,
+				'z': 0.7070303936512852
 			},
 			'minZoom': 1.8
 		}
@@ -40968,14 +40971,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.47954653817825055,
+				'x': 0.4795465381782505,
 				'y': 0.8775164486898555,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5488278272671246,
+				'x': - 0.5488278272671248,
 				'y': 0.2999242749406973,
-				'z': 0.7802778000933669
+				'z': 0.780277800093367
 			},
 			'minZoom': 0.5
 		}
@@ -40992,14 +40995,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5887240138509622,
-				'y': 0.5038839758671779,
-				'z': 0.632064058762636
+				'x': 0.8284928941103368,
+				'y': 0.41557100188240975,
+				'z': - 0.3753668429724826
 			},
 			'orthogVtr': {
-				'x': - 0.6281056475504766,
-				'y': - 0.2070291432920492,
-				'z': 0.7500814818024483
+				'x': 0.23390637737836417,
+				'y': 0.35222275579866347,
+				'z': 0.9062157231693374
 			},
 			'minZoom': 0.5
 		}
@@ -41016,14 +41019,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.45663052403741666,
-				'y': - 0.5545697284224039,
-				'z': 0.6956586669012437
+				'x': 0.7196359716249245,
+				'y': - 0.41288920547756514,
+				'z': 0.5582531436038275
 			},
 			'orthogVtr': {
-				'x': 0.88934982461146,
-				'y': - 0.26401652526171554,
-				'z': 0.37329902739264637
+				'x': 0.693958654649231,
+				'y': 0.4547249864411167,
+				'z': - 0.5582531436038274
 			},
 			'minZoom': 1.8
 		}
@@ -41041,14 +41044,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.022181671088561,
-				'y': 0.14944312179115132,
-				'z': 0.988521485258178
+				'x': - 0.18171325053979806,
+				'y': 0.3439601104489893,
+				'z': 0.9212338123398314
 			},
 			'orthogVtr': {
-				'x': - 0.6207833932883168,
-				'y': 0.7729954193737987,
-				'z': - 0.13079013817780177
+				'x': - 0.5940070222590794,
+				'y': 0.7081995534053087,
+				'z': - 0.38158753918782884
 			},
 			'minZoom': 0.5
 		}
@@ -41066,14 +41069,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6110814697286737,
-				'y': 0.4595491595253707,
-				'z': - 0.644510672784997
+				'x': - 0.7937629739094559,
+				'y': - 0.06694394837738649,
+				'z': - 0.6045319255639543
 			},
 			'orthogVtr': {
-				'x': 0.5183123032314652,
-				'y': 0.8476937472414499,
-				'z': 0.11299410253036518
+				'x': 0.10958351873013936,
+				'y': 0.9619192413650804,
+				'z': - 0.2504053224561127
 			},
 			'minZoom': 0.5
 		}
@@ -41090,16 +41093,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10305020900723325,
-				'y': 0.5724466545412782,
-				'z': 0.8134405215675354
+				'x': - 0.7266454457932234,
+				'y': 0.6004975522314535,
+				'z': 0.33375003501423084
 			},
 			'orthogVtr': {
-				'x': - 0.9058072255685283,
-				'y': 0.2838776089565016,
-				'z': - 0.31452626796658023
+				'x': - 0.5505383470536422,
+				'y': - 0.21836748596435893,
+				'z': - 0.8057438609738511
 			},
-			'minZoom': 1.4
+			'minZoom': 2.9
 		}
 	},
 	{
@@ -41114,14 +41117,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6265907491473663,
-				'y': - 0.3882644237990793,
-				'z': 0.6757475640317997
+				'x': 0.6083223543052224,
+				'y': - 0.43838122013282715,
+				'z': 0.6616387375958313
 			},
 			'orthogVtr': {
-				'x': 0.313920772648876,
-				'y': 0.919355186768625,
-				'z': 0.23714929698643283
+				'x': 0.3480030627308854,
+				'y': 0.89654064495775,
+				'z': 0.27405973850360676
 			},
 			'minZoom': 1.8
 		}
@@ -41138,14 +41141,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6235926498915586,
-				'y': - 0.007272175881666565,
-				'z': - 0.7817156276160598
+				'x': - 0.4125195285955282,
+				'y': - 0.08188597221666696,
+				'z': - 0.9072608919607714
 			},
 			'orthogVtr': {
-				'x': 0.748504703604464,
-				'y': - 0.2940616277046527,
-				'z': - 0.594363918650589
+				'x': 0.882584116582723,
+				'y': - 0.28252400426246066,
+				'z': - 0.37579976606086346
 			},
 			'minZoom': 1.8
 		}
@@ -41162,14 +41165,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8554245090581134,
-				'y': 0.31816979367476406,
-				'z': - 0.4086770016720342
+				'x': 0.2018646275846911,
+				'y': 0.9347235322354225,
+				'z': - 0.29247664935072887
 			},
 			'orthogVtr': {
-				'x': 0.3745274258953759,
-				'y': - 0.9250194149946093,
-				'z': 0.06378314146555218
+				'x': 0.9117414960257236,
+				'y': - 0.2884178462046797,
+				'z': - 0.2924766493507289
 			},
 			'minZoom': 0.5
 		}
@@ -41186,14 +41189,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3208914519126369,
-				'y': - 0.4697383503381531,
-				'z': - 0.8224199403656204
+				'x': - 0.36682901801438406,
+				'y': - 0.6108882368907318,
+				'z': - 0.7016067513722596
 			},
 			'orthogVtr': {
-				'x': - 0.2719787528810616,
-				'y': - 0.7860649140815165,
-				'z': 0.555094144115465
+				'x': - 0.20586460956643415,
+				'y': - 0.6821786635163287,
+				'z': 0.7016067513722593
 			},
 			'minZoom': 1.8
 		}
@@ -41211,14 +41214,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.20303114119368398,
-				'y': - 0.09199876491947404,
-				'z': 0.9748407987763344
+				'x': - 0.18756687481209858,
+				'y': - 0.9822518350571928,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.1984535969812871,
-				'y': 0.9787804908815512,
-				'z': 0.05103842194718464
+				'x': 0.21312940182537773,
+				'y': - 0.04069833662222726,
+				'z': 0.976175959278726
 			},
 			'minZoom': 0.5
 		}
@@ -41236,14 +41239,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.13544889333238158,
-				'y': 0.39679870566797265,
-				'z': 0.907857028653331
+				'x': - 0.29653837700192764,
+				'y': 0.9550209374485268,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2640829746733327,
-				'y': - 0.8686946280963419,
-				'z': 0.419082122744746
+				'x': - 0.012296795612906882,
+				'y': - 0.0038182113819597453,
+				'z': 0.9999171016036765
 			},
 			'minZoom': 0.5
 		}
@@ -41261,14 +41264,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.574867426280633,
-				'y': 0.7939155180719772,
-				'z': 0.19805451867095802
+				'x': 0.49092165749422156,
+				'y': 0.8570408474523495,
+				'z': 0.15645098913488795
 			},
 			'orthogVtr': {
-				'x': - 0.7117350628305664,
-				'y': 0.6045824864019432,
-				'z': - 0.3576495735683378
+				'x': - 0.772033214093847,
+				'y': 0.5111778736385315,
+				'z': - 0.37770609981613207
 			},
 			'minZoom': 0.5
 		}
@@ -41286,16 +41289,16 @@ let allStars =
 		'serialNo': 1243,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.687301741625785,
-				'y': - 0.32334935478293614,
-				'z': 0.6504317879067886
+				'x': 0.8314747487425762,
+				'y': - 0.5555625457169243,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.477500437755476,
-				'y': 0.47364967132583563,
-				'z': 0.7400333241120001
+				'x': 0.09507941050499938,
+				'y': 0.14229924167803434,
+				'z': 0.9852465841178429
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2
 		}
 	},
 	{
@@ -41310,14 +41313,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7255231278167569,
-				'y': 0.6840120573065857,
-				'z': 0.07578717874549802
+				'x': 0.7394922922169325,
+				'y': 0.6731650241595644,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.20788690299439572,
-				'y': 0.11284934798630161,
-				'z': 0.9716213564050893
+				'x': - 0.1508374064526384,
+				'y': 0.16569948741614798,
+				'z': 0.9745726020593166
 			},
 			'minZoom': 1.8
 		}
@@ -41335,14 +41338,14 @@ let allStars =
 		'serialNo': 1245,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9759617971345914,
-				'y': - 0.18465106837082945,
-				'z': 0.11576939787063681
+				'x': 0.40819556569809645,
+				'y': 0.1242597844880675,
+				'z': - 0.9043980794447708
 			},
 			'orthogVtr': {
-				'x': - 0.14955190096174503,
-				'y': - 0.18101183537723853,
-				'z': 0.9720436946825445
+				'x': 0.8990236819416182,
+				'y': - 0.22676156542964743,
+				'z': 0.3746139502902042
 			},
 			'minZoom': 0.5
 		}
@@ -41360,14 +41363,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.22661694938450946,
-				'y': - 0.23503073281900777,
-				'z': 0.9452012023279588
+				'x': - 0.3759034416256497,
+				'y': - 0.22821830270088211,
+				'z': 0.8981163671186047
 			},
 			'orthogVtr': {
-				'x': 0.9735333606326853,
-				'y': - 0.025143320770647716,
-				'z': 0.22715767465761386
+				'x': 0.9261852128959431,
+				'y': - 0.061547041042961825,
+				'z': 0.3720119798497798
 			},
 			'minZoom': 0.5
 		}
@@ -41384,14 +41387,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.36271808157553914,
-				'y': 0.45634058387720255,
-				'z': - 0.8125200704012022
+				'x': 0.6053238689069902,
+				'y': 0.4559443151739745,
+				'z': - 0.652455205506101
 			},
 			'orthogVtr': {
-				'x': 0.8969298346964769,
-				'y': 0.0656517025834725,
-				'z': 0.4372719126347382
+				'x': 0.7547387288339997,
+				'y': - 0.06834951357566782,
+				'z': 0.6524552055061007
 			},
 			'minZoom': 1.8
 		}
@@ -41409,14 +41412,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.47679977899939796,
-				'y': - 0.8790119286711217,
+				'x': - 0.4767997789993979,
+				'y': - 0.8790119286711218,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.47109346122902923,
+				'x': 0.47109346122902934,
 				'y': - 0.2555337997990948,
-				'z': 0.8442591000086938
+				'z': 0.8442591000086936
 			},
 			'minZoom': 0.5
 		}
@@ -41433,14 +41436,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9191017136668405,
-				'y': - 0.06938686681133038,
-				'z': - 0.38786273686548417
+				'x': 0.9333891359302298,
+				'y': - 0.09358831868428424,
+				'z': - 0.34644761152772857
 			},
 			'orthogVtr': {
-				'x': - 0.3085574749110292,
-				'y': 0.4854290385996527,
-				'z': - 0.8180164626465328
+				'x': - 0.26218389789651914,
+				'y': 0.48134926551052865,
+				'z': - 0.8363985224020081
 			},
 			'minZoom': 1.8
 		}
@@ -41458,13 +41461,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05337857486816102,
+				'x': - 0.05337857486816101,
 				'y': 0.9985743476301823,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.38019740385898926,
-				'y': - 0.02032336964666696,
+				'x': - 0.3801974038589892,
+				'y': - 0.020323369646666957,
 				'z': 0.9246820506233965
 			},
 			'minZoom': 0.5
@@ -41482,14 +41485,14 @@ let allStars =
 		'serialNo': 1251,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8072289975810506,
-				'y': - 0.2868096437373395,
-				'z': - 0.5158697255349963
+				'x': 0.6868913483171832,
+				'y': - 0.1997063826513672,
+				'z': - 0.6987829679774028
 			},
 			'orthogVtr': {
-				'x': 0.4184958902585362,
-				'y': - 0.33821219802019614,
-				'z': 0.8428960190599211
+				'x': 0.5957665149250962,
+				'y': - 0.39593512518933927,
+				'z': 0.6987829679774026
 			},
 			'minZoom': 0.5
 		}
@@ -41507,16 +41510,16 @@ let allStars =
 		'serialNo': 1252,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6440016998211091,
-				'y': - 0.06257134415550547,
-				'z': 0.7624609088458866
+				'x': - 0.613689260204495,
+				'y': - 0.10688647472239687,
+				'z': 0.7822792170517365
 			},
 			'orthogVtr': {
-				'x': - 0.5114272978338149,
-				'y': 0.7764226385656876,
-				'z': - 0.3682526379445203
+				'x': - 0.5474317877614846,
+				'y': 0.7715714926746253,
+				'z': - 0.32403066126543534
 			},
-			'minZoom': 1.7
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -41531,14 +41534,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8055167781640276,
-				'y': 0.5283292396260361,
-				'z': - 0.268348532048192
+				'x': - 0.17474222402842413,
+				'y': 0.7388158364020588,
+				'z': - 0.6508581374025575
 			},
 			'orthogVtr': {
-				'x': - 0.5557890049950474,
-				'y': - 0.5165386068659021,
-				'z': 0.6513727424014981
+				'x': - 0.9629246352226846,
+				'y': 0.009750779882581315,
+				'z': 0.26959426769303096
 			},
 			'minZoom': 1.8
 		}
@@ -41555,14 +41558,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4842991912399084,
-				'y': - 0.7929311366084174,
-				'z': 0.36974924741134174
+				'x': - 0.48320889568379205,
+				'y': - 0.7924519996510715,
+				'z': 0.3721948298688041
 			},
 			'orthogVtr': {
-				'x': - 0.4001642383093048,
-				'y': - 0.17506560492961534,
-				'z': - 0.8995669048764308
+				'x': - 0.4014801207897417,
+				'y': - 0.1772218431274967,
+				'z': - 0.898557806114413
 			},
 			'minZoom': 0.5
 		}
@@ -41579,14 +41582,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6175044513301321,
-				'y': 0.5846844983708636,
-				'z': - 0.526148543618895
+				'x': - 0.47458483886208874,
+				'y': 0.8802097651822803,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.04100400054949693,
-				'y': 0.6919363125945308,
-				'z': 0.7207931820238177
+				'x': 0.3971930339215881,
+				'y': 0.21415553366621046,
+				'z': 0.8923985103104468
 			},
 			'minZoom': 0.5
 		}
@@ -41604,14 +41607,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9186146889469531,
-				'y': 0.38687108632345013,
-				'z': - 0.0804848794358696
+				'x': 0.2813680820089175,
+				'y': 0.8976502463607745,
+				'z': 0.3391991120788263
 			},
 			'orthogVtr': {
-				'x': - 0.306474924795845,
-				'y': 0.8260985782696031,
-				'z': 0.47289984082501235
+				'x': - 0.9266130954742382,
+				'y': 0.162271789478599,
+				'z': 0.3391991120788264
 			},
 			'minZoom': 0.5
 		}
@@ -41629,14 +41632,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8911497717670583,
-				'y': - 0.3544059960307776,
-				'z': - 0.283281616517825
+				'x': - 0.8782525334490884,
+				'y': - 0.47819712200122877,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.09735840684417318,
-				'y': - 0.46045169590253054,
-				'z': 0.8823296302160818
+				'x': 0.17971939960386576,
+				'y': - 0.3300710329487065,
+				'z': 0.926689835173668
 			},
 			'minZoom': 0.5
 		}
@@ -41653,14 +41656,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.902383040265911,
-				'y': - 0.43081203680348656,
-				'z': - 0.010287739580811368
+				'x': 0.8825050989397882,
+				'y': - 0.4703028283407137,
+				'z': 2.776240941900712e-17
 			},
 			'orthogVtr': {
-				'x': 0.4175377805769108,
-				'y': 0.8799865818005054,
-				'z': - 0.22646372257377143
+				'x': 0.4580586206086684,
+				'y': 0.8595293158807509,
+				'z': - 0.2266972766216055
 			},
 			'minZoom': 1.8
 		}
@@ -41678,14 +41681,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5534347715328684,
-				'y': 0.3466267758520539,
-				'z': 0.7573373303362062
+				'x': - 0.36447186684562805,
+				'y': - 0.6257983464767927,
+				'z': 0.6895916819575011
 			},
 			'orthogVtr': {
-				'x': 0.4241039314615897,
-				'y': 0.6652986634509684,
-				'z': - 0.6144213080038637
+				'x': 0.5944025986659863,
+				'y': 0.4137014175394464,
+				'z': 0.6895916819575012
 			},
 			'minZoom': 0.5
 		}
@@ -41703,14 +41706,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.18916701945466147,
-				'y': - 0.8819589499913109,
-				'z': - 0.4316992579109489
+				'x': - 0.22599322918851178,
+				'y': - 0.905034810545399,
+				'z': - 0.360331863789483
 			},
 			'orthogVtr': {
-				'x': - 0.4490206299684006,
-				'y': - 0.31328616023076566,
-				'z': 0.8367988143339137
+				'x': - 0.4316604542317125,
+				'y': - 0.23856194030684444,
+				'z': 0.8699180725157428
 			},
 			'minZoom': 0.5
 		}
@@ -41728,14 +41731,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.34384412184499574,
-				'y': 0.3320399140369203,
-				'z': - 0.8783625193272984
+				'x': - 0.2501281858192532,
+				'y': 0.8976174977433727,
+				'z': - 0.36293073499456546
 			},
 			'orthogVtr': {
-				'x': 0.011896489968420701,
-				'y': - 0.9337813016444644,
-				'z': - 0.3576464094963094
+				'x': - 0.23623335340229623,
+				'y': - 0.4200962408298857,
+				'z': - 0.8761923026259161
 			},
 			'minZoom': 0.5
 		}
@@ -41752,14 +41755,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8959049097795828,
-				'y': 0.4442341864950414,
-				'z': 0.0032218289722577283
+				'x': 0.12255333904475381,
+				'y': 0.9924142243252464,
+				'z': 0.009730696064591784
 			},
 			'orthogVtr': {
-				'x': - 0.4442442688117113,
-				'y': - 0.8958586514422758,
-				'z': - 0.009181844257826569
+				'x': - 0.9924612117499587,
+				'y': 0.12255914152687312,
+				'z': 4.336808689942018e-19
 			},
 			'minZoom': 0.5
 		}
@@ -41776,16 +41779,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9496169400115678,
-				'y': - 0.2168105802282078,
-				'z': - 0.2263202146167549
+				'x': 0.9190915927482164,
+				'y': - 0.3940439621914626,
+				'z': 9.689654303850583e-17
 			},
 			'orthogVtr': {
-				'x': - 0.03199451823193908,
-				'y': 0.651281504459917,
-				'z': - 0.7581614292164519
+				'x': 0.24097017677167965,
+				'y': 0.5620531839700923,
+				'z': - 0.7912203184295177
 			},
-			'minZoom': 1.8
+			'minZoom': 2.8
 		}
 	},
 	{
@@ -41801,14 +41804,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8795302560622376,
-				'y': 0.20446786750331722,
-				'z': 0.429673620123159
+				'x': - 0.11773105577198756,
+				'y': 0.6332413114101558,
+				'z': 0.7649476060687814
 			},
 			'orthogVtr': {
-				'x': - 0.45483670661261694,
-				'y': - 0.6265765317318943,
-				'z': - 0.6328707768578185
+				'x': - 0.9831527345829489,
+				'y': - 0.18278594169702955,
+				'z': 4.163336342344337e-17
 			},
 			'minZoom': 0.5
 		}
@@ -41825,14 +41828,14 @@ let allStars =
 		'serialNo': 1265,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8284170009954189,
-				'y': 0.5435319517174036,
-				'z': 0.13527117181434717
+				'x': - 0.8000004496669794,
+				'y': 0.5999994004435595,
+				'z': 1.112582550771555e-16
 			},
 			'orthogVtr': {
-				'x': 0.1288281755459426,
-				'y': 0.4199318904214222,
-				'z': - 0.898365464937625
+				'x': 0.2507403176303535,
+				'y': 0.3343209454970003,
+				'z': - 0.9084925968419453
 			},
 			'minZoom': 0.5
 		}
@@ -41849,14 +41852,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6496490914815977,
-				'y': - 0.6066065178967883,
-				'z': - 0.4582407559157829
+				'x': 0.14547045282649115,
+				'y': - 0.517248745458197,
+				'z': - 0.8433813388238899
 			},
 			'orthogVtr': {
-				'x': - 0.6109825682531433,
-				'y': - 0.057917020180833806,
-				'z': - 0.7895225899644456
+				'x': - 0.879876120898009,
+				'y': 0.32214838832968723,
+				'z': - 0.3493399887932343
 			},
 			'minZoom': 1.8
 		}
@@ -41874,14 +41877,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.14499712589406138,
-				'y': - 0.9880380288214998,
-				'z': - 0.052504162549145285
+				'x': - 0.23437152579117818,
+				'y': - 0.3543646621937526,
+				'z': - 0.9052600035827403
 			},
 			'orthogVtr': {
-				'x': - 0.1904393288003864,
-				'y': 0.07994151601840681,
-				'z': - 0.9784386623916377
+				'x': 0.04859313089105377,
+				'y': 0.9257621068984752,
+				'z': - 0.37497097095788834
 			},
 			'minZoom': 0.5
 		}
@@ -41904,7 +41907,7 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.31086958974373874,
+				'x': - 0.3108695897437387,
 				'y': - 0.2608118998095038,
 				'z': 0.9139678610817324
 			},
@@ -41924,13 +41927,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.9135195090486571,
-				'y': 0.4067949195694316,
+				'y': 0.40679491956943165,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.041174619618783825,
-				'y': - 0.09246383494471516,
-				'z': 0.9948643575516037
+				'x': 0.04117461961878384,
+				'y': - 0.09246383494471518,
+				'z': 0.9948643575516036
 			},
 			'minZoom': 0.5
 		}
@@ -41947,14 +41950,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.550832335554926,
-				'y': 0.834611395142336,
-				'z': 0.0027490372258795765
+				'x': - 0.5525667715415086,
+				'y': 0.8334686334759062,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5043433115553722,
-				'y': 0.33023183218557767,
-				'z': 0.7978626204433426
+				'x': 0.5024424353015259,
+				'y': 0.3331055101644005,
+				'z': 0.7978673563358678
 			},
 			'minZoom': 0.5
 		}
@@ -41971,14 +41974,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5110759633556905,
-				'y': 0.5233442001423809,
-				'z': 0.6818447094884469
+				'x': 0.45591964096628934,
+				'y': 0.7361691111026661,
+				'z': 0.5001922838663949
 			},
 			'orthogVtr': {
-				'x': - 0.8139785470881451,
-				'y': - 0.5495147778346794,
-				'z': - 0.18834126956558356
+				'x': - 0.8461069651177943,
+				'y': 0.18414853444889437,
+				'z': 0.5001922838663949
 			},
 			'minZoom': 0.5
 		}
@@ -41996,14 +41999,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6637424673744184,
-				'y': - 0.4605499269805995,
-				'z': 0.5893553272533333
+				'x': - 0.2830381038841299,
+				'y': 0.8019524880669837,
+				'z': 0.5260813992462106
 			},
 			'orthogVtr': {
-				'x': 0.19935264363075367,
-				'y': - 0.868374889073614,
-				'z': - 0.4540744162621565
+				'x': - 0.6326017477596214,
+				'y': - 0.5683778585576863,
+				'z': 0.5260813992462107
 			},
 			'minZoom': 0.5
 		}
@@ -42021,14 +42024,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6757064956665013,
-				'y': 0.7369645014615887,
-				'z': - 0.017437181525940093
+				'x': 0.6662176746981412,
+				'y': 0.7457573398363585,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4297228772020576,
-				'y': 0.413002447293799,
-				'z': 0.8029739892042073
+				'x': - 0.4442916040130851,
+				'y': 0.3969051372373419,
+				'z': 0.8031632976164229
 			},
 			'minZoom': 0.5
 		}
@@ -42045,14 +42048,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5585883671656539,
-				'y': - 0.7499213974975278,
-				'z': - 0.35439657679295306
+				'x': - 0.0349098250047251,
+				'y': - 0.9993904662934001,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6172846559591867,
-				'y': - 0.6612438099753781,
-				'z': 0.42628192230798895
+				'x': 0.8317707704251109,
+				'y': - 0.029054681847506588,
+				'z': 0.5543583777026896
 			},
 			'minZoom': 0.5
 		}
@@ -42070,14 +42073,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.46449741135782047,
-				'y': 0.885538904050913,
-				'z': - 0.007937521917538465
+				'x': 0.8170881699395864,
+				'y': 0.36383584822289833,
+				'z': 0.4472028601123898
 			},
 			'orthogVtr': {
-				'x': - 0.6883214273939607,
-				'y': 0.3553812328459799,
-				'z': - 0.6323905375092289
+				'x': - 0.14802417070381965,
+				'y': 0.8820988871973171,
+				'z': - 0.4472028601123897
 			},
 			'minZoom': 0.5
 		}
@@ -42095,14 +42098,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1124448872566238,
-				'y': - 0.7243150006189393,
-				'z': - 0.6802381400717188
+				'x': - 0.9769225533573372,
+				'y': - 0.213593831235316,
+				'z': 8.638301999775571e-17
 			},
 			'orthogVtr': {
-				'x': 0.9821694593202699,
-				'y': 0.02278137410612946,
-				'z': - 0.186612331244121
+				'x': 0.15140351460057505,
+				'y': - 0.6924802425961312,
+				'z': - 0.7053708878176054
 			},
 			'minZoom': 0.5
 		}
@@ -42119,14 +42122,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2680976396700456,
-				'y': - 0.8883763235702987,
-				'z': - 0.3727078793412749
+				'x': - 0.26637212138025335,
+				'y': - 0.8849614328725266,
+				'z': - 0.38195438900422146
 			},
 			'orthogVtr': {
-				'x': - 0.17109463287403046,
-				'y': - 0.3368149711745696,
-				'z': 0.9258954054289149
+				'x': - 0.17376884285260252,
+				'y': - 0.34568783521525703,
+				'z': 0.9221194661419185
 			},
 			'minZoom': 0.5
 		}
@@ -42143,16 +42146,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06912676456576566,
-				'y': - 0.5404725871904167,
-				'z': - 0.8385170677549543
+				'x': - 0.21876349621790225,
+				'y': - 0.9044090626094942,
+				'z': - 0.3663151378148818
 			},
 			'orthogVtr': {
-				'x': - 0.4365798341655349,
-				'y': - 0.7721556006846437,
-				'z': 0.46170745795506835
+				'x': - 0.38408722173727233,
+				'y': - 0.2652906644470956,
+				'z': 0.8843629738152553
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -42169,13 +42172,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.5746645035512515,
-				'y': - 0.8183890934990482,
+				'y': - 0.818389093499048,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.036880281459301376,
+				'x': 0.03688028145930137,
 				'y': - 0.025896958798687243,
-				'z': 0.9989840801356457
+				'z': 0.9989840801356455
 			},
 			'minZoom': 0.5
 		}
@@ -42193,14 +42196,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7523428900591209,
-				'y': - 0.39673798513399305,
-				'z': 0.525907926284924
+				'x': - 0.6334997237343691,
+				'y': - 0.4266463138403991,
+				'z': 0.6454851066561316
 			},
 			'orthogVtr': {
-				'x': 0.6320004892165834,
-				'y': - 0.20940984391750336,
-				'z': 0.746138659298958
+				'x': 0.7510809161608282,
+				'y': - 0.13865941895209738,
+				'z': 0.6454851066561317
 			},
 			'minZoom': 0.5
 		}
@@ -42217,14 +42220,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4605915092207965,
-				'y': - 0.5760765877327895,
-				'z': 0.6752712245460002
+				'x': - 0.17205244331571543,
+				'y': - 0.5189886909569742,
+				'z': 0.8372865073604487
 			},
 			'orthogVtr': {
-				'x': - 0.7931807485779927,
-				'y': - 0.07433633709830062,
-				'z': - 0.6044323031341582
+				'x': - 0.90093184816063,
+				'y': - 0.2608464387447387,
+				'z': - 0.3468154269406981
 			},
 			'minZoom': 1.8
 		}
@@ -42241,14 +42244,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8345103140233404,
-				'y': 0.27170504828514763,
-				'z': 0.47934215600657504
+				'x': - 0.29793817406224943,
+				'y': 0.8920424202137547,
+				'z': 0.3398428533537817
 			},
 			'orthogVtr': {
-				'x': - 0.3274662378666819,
-				'y': - 0.9442184258058057,
-				'z': - 0.034891652672928375
+				'x': - 0.8455024811260728,
+				'y': - 0.41186452801135365,
+				'z': 0.33984285335378184
 			},
 			'minZoom': 0.5
 		}
@@ -42290,14 +42293,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.029383335293647145,
-				'y': 0.045273723757869554,
-				'z': 0.9985423924621915
+				'x': - 0.005916095483570337,
+				'y': 0.04816959504450426,
+				'z': 0.9988216507102147
 			},
 			'orthogVtr': {
-				'x': - 0.9921247410089725,
-				'y': - 0.12300698311282558,
-				'z': - 0.023617374607701917
+				'x': - 0.9925421310601021,
+				'y': - 0.1219020839472046,
+				'z': 6.071532165918825e-17
 			},
 			'minZoom': 1.8
 		}
@@ -42315,14 +42318,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5738328421841573,
-				'y': - 0.32912711554670804,
-				'z': 0.7499274705214871
+				'x': 0.35066452778645407,
+				'y': - 0.5134922208509275,
+				'z': 0.7831731150121827
 			},
 			'orthogVtr': {
-				'x': - 0.6896701603288226,
-				'y': - 0.6880306337052782,
-				'z': 0.22576296648283517
+				'x': - 0.8258107832726787,
+				'y': - 0.5639472938409804,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -42340,14 +42343,14 @@ let allStars =
 		'serialNo': 1286,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.47575671368095634,
-				'y': - 0.763207166843043,
-				'z': 0.43723033960020663
+				'x': 0.7479550662434041,
+				'y': - 0.6176611712754141,
+				'z': 0.24301830461820845
 			},
 			'orthogVtr': {
-				'x': - 0.8473525048517627,
-				'y': - 0.2643701208912817,
-				'z': 0.4605455153417223
+				'x': - 0.6204143268589829,
+				'y': - 0.5204530889901018,
+				'z': 0.5866980869141949
 			},
 			'minZoom': 0.5
 		}
@@ -42365,13 +42368,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.573533173060661,
+				'x': - 0.5735331730606611,
 				'y': - 0.8191823358684989,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.3008348654837555,
-				'y': - 0.210623163383094,
+				'y': - 0.21062316338309403,
 				'z': 0.9301270164638105
 			},
 			'minZoom': 0.5
@@ -42389,14 +42392,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.42131870420292133,
-				'y': - 0.28237744198701525,
-				'z': - 0.8618314973042244
+				'x': - 0.07176706863971469,
+				'y': - 0.3754119615714995,
+				'z': - 0.9240754011269328
 			},
 			'orthogVtr': {
-				'x': 0.8901595496205867,
-				'y': - 0.31057069887066635,
-				'z': - 0.33340938382454127
+				'x': 0.9822132976858017,
+				'y': - 0.18776857524405738,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 1.8
 		}
@@ -42413,14 +42416,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.36791455238706805,
-				'y': 0.4093407853839268,
-				'z': - 0.8349125724068918
+				'x': - 0.4922811569684682,
+				'y': 0.5098750911126377,
+				'z': - 0.7054691020566852
 			},
 			'orthogVtr': {
-				'x': - 0.6457518209118169,
-				'y': 0.5335824973130537,
-				'z': 0.546163257964354
+				'x': - 0.5567906200385296,
+				'y': 0.43851744717906566,
+				'z': 0.705469102056685
 			},
 			'minZoom': 1.8
 		}
@@ -42437,14 +42440,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8150828143043269,
-				'y': 0.3560895353143674,
-				'z': - 0.45699042513529325
+				'x': 0.966309423579931,
+				'y': - 0.2573831733051358,
+				'z': 7.793832886044702e-17
 			},
 			'orthogVtr': {
-				'x': - 0.5557056448752825,
-				'y': 0.703567870736441,
-				'z': - 0.4429260519783606
+				'x': 0.19853175015885233,
+				'y': 0.7453599184235692,
+				'z': - 0.6364147517040075
 			},
 			'minZoom': 1.8
 		}
@@ -42463,12 +42466,12 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.9884904711990526,
-				'y': - 0.15128313967086732,
+				'y': - 0.15128313967086734,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.017654929991370052,
-				'y': - 0.11535806372160029,
+				'x': 0.01765492999137006,
+				'y': - 0.1153580637216003,
 				'z': 0.993167065795782
 			},
 			'minZoom': 0.5
@@ -42486,16 +42489,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4166392670199053,
-				'y': - 0.8946968897381115,
-				'z': 0.16102545348504957
+				'x': 0.8379604832938939,
+				'y': - 0.5457309121149942,
+				'z': 1.9913626263327552e-17
 			},
 			'orthogVtr': {
-				'x': 0.9047303373074027,
-				'y': - 0.4253835269024221,
-				'z': - 0.02262458387881891
+				'x': 0.5384677246642682,
+				'y': 0.8268079831672709,
+				'z': - 0.16260709844823987
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -42510,16 +42513,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5713682063325329,
-				'y': 0.008926783338547531,
-				'z': 0.8206452859375789
+				'x': - 0.001788189494870149,
+				'y': - 0.030211893990709105,
+				'z': 0.9995419169998948
 			},
 			'orthogVtr': {
-				'x': - 0.8185661549211994,
-				'y': 0.06575782469994798,
-				'z': - 0.5706359246562154
+				'x': - 0.9982529637163435,
+				'y': 0.05908485788708148,
+				'z': 6.093216209368535e-17
 			},
-			'minZoom': 1.8
+			'minZoom': 2.6
 		}
 	},
 	{
@@ -42534,14 +42537,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2906508244802135,
-				'y': 0.822765905397428,
-				'z': - 0.4884448414555354
+				'x': - 0.6206656708521705,
+				'y': 0.5632908623898407,
+				'z': - 0.5454150065534816
 			},
 			'orthogVtr': {
-				'x': 0.9339942561125942,
-				'y': - 0.1331032992882569,
-				'z': 0.331569361170876
+				'x': 0.7560405394209828,
+				'y': 0.6142992981552051,
+				'z': - 0.22591829283626305
 			},
 			'minZoom': 0.5
 		}
@@ -42558,16 +42561,16 @@ let allStars =
 		'serialNo': 1295,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5980317982741271,
-				'y': 0.4342713513818973,
-				'z': - 0.67362182389079
+				'x': 0.43176624101178485,
+				'y': 0.027026753188605562,
+				'z': - 0.9015805386845012
 			},
 			'orthogVtr': {
-				'x': 0.6943497704704569,
-				'y': - 0.1390493184195187,
-				'z': - 0.7060762588380176
+				'x': 0.8082954587413662,
+				'y': - 0.45518773511165056,
+				'z': 0.37344688669476156
 			},
-			'minZoom': 1.9
+			'minZoom': 6.3
 		}
 	},
 	{
@@ -42583,14 +42586,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7992823781032704,
-				'y': 0.150688321292951,
-				'z': - 0.5817565726998649
+				'x': - 0.24647763267438608,
+				'y': 0.932049428106754,
+				'z': 0.26557981880614173
 			},
 			'orthogVtr': {
-				'x': 0.10196884725758677,
-				'y': - 0.9200087341105668,
-				'z': - 0.3783996344464824
+				'x': - 0.7671367168560572,
+				'y': - 0.020171875958566704,
+				'z': - 0.6411664004543761
 			},
 			'minZoom': 0.5
 		}
@@ -42607,14 +42610,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2846665593280084,
-				'y': - 0.9498365902077552,
-				'z': 0.12951988998936792
+				'x': 0.4181056037805292,
+				'y': - 0.6256207184561116,
+				'z': 0.6586246432724622
 			},
 			'orthogVtr': {
-				'x': - 0.31695942523357157,
-				'y': - 0.2207697515668895,
-				'z': - 0.9223868166602867
+				'x': - 0.08176815597383699,
+				'y': - 0.7480157404379004,
+				'z': - 0.6586246432724621
 			},
 			'minZoom': 0.5
 		}
@@ -42632,14 +42635,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6959276007278451,
-				'y': - 0.5249754639720918,
-				'z': - 0.48998524138230093
+				'x': - 0.578786558985679,
+				'y': - 0.8154790733903089,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.000970996199824492,
-				'y': - 0.6816357684888641,
-				'z': 0.7316910114816058
+				'x': 0.3864224209669415,
+				'y': - 0.274263449111617,
+				'z': 0.8806005184278777
 			},
 			'minZoom': 0.5
 		}
@@ -42656,14 +42659,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5009424153959755,
-				'y': 0.8093716577633192,
-				'z': - 0.30655214249243523
+				'x': - 0.2835540082147492,
+				'y': 0.940341361832173,
+				'z': - 0.18802991159112006
 			},
 			'orthogVtr': {
-				'x': - 0.7129675450121081,
-				'y': - 0.5867118234282382,
-				'z': - 0.38398765085471054
+				'x': - 0.8239315191256472,
+				'y': - 0.3392217082803611,
+				'z': - 0.4539443626950962
 			},
 			'minZoom': 0.5
 		}
@@ -42680,13 +42683,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.754741312489521,
-				'y': 0.6560225234102828,
+				'x': 0.7547413124895211,
+				'y': 0.6560225234102829,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.038848753781536405,
-				'y': - 0.0446947450298464,
+				'x': 0.0388487537815364,
+				'y': - 0.04469474502984639,
 				'z': 0.9982450371007805
 			},
 			'minZoom': 0.5
@@ -42705,16 +42708,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7824824788373892,
-				'y': - 0.4883835166597726,
-				'z': 0.38626766751506497
+				'x': - 0.5272829513326355,
+				'y': - 0.7711104716356845,
+				'z': 0.35687719143668706
 			},
 			'orthogVtr': {
-				'x': - 0.5283309001311359,
-				'y': 0.8490324443871482,
-				'z': 0.0032199913988123496
+				'x': - 0.7831890314316377,
+				'y': 0.6039562827728294,
+				'z': 0.14782337279469515
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -42729,14 +42732,14 @@ let allStars =
 		'serialNo': 1302,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.10121708163771669,
-				'y': 0.09899627825476447,
-				'z': 0.9899266837884759
+				'x': 0.03249598488745987,
+				'y': 0.11821159142321738,
+				'z': 0.9924565635932812
 			},
 			'orthogVtr': {
-				'x': - 0.9594541139983245,
-				'y': 0.272823407699477,
-				'z': 0.07081801566646201
+				'x': - 0.9642308361848632,
+				'y': 0.26506394426673746,
+				'z': 6.591949208711867e-17
 			},
 			'minZoom': 0.5
 		}
@@ -42754,14 +42757,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4618897040362845,
+				'x': - 0.46188970403628454,
 				'y': - 0.886937371692767,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.36022979296815105,
-				'y': - 0.18759659674905116,
-				'z': 0.9138063324065427
+				'x': 0.3602297929681511,
+				'y': - 0.18759659674905121,
+				'z': 0.9138063324065429
 			},
 			'minZoom': 0.5
 		}
@@ -42778,14 +42781,14 @@ let allStars =
 		'serialNo': 1304,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6583157831528202,
-				'y': - 0.13020916657890103,
-				'z': 0.7413945660650051
+				'x': 0.7025518342059628,
+				'y': - 0.632860146713397,
+				'z': 0.3254365605701593
 			},
 			'orthogVtr': {
-				'x': - 0.29934836155158384,
-				'y': 0.8584083412070487,
-				'z': 0.41656413453698343
+				'x': 0.1714935338884998,
+				'y': 0.5943966201257422,
+				'z': 0.7856733582205317
 			},
 			'minZoom': 0.5
 		}
@@ -42803,14 +42806,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.26280893225128105,
-				'y': 0.03602733484074163,
-				'z': 0.9641750340437231
+				'x': - 0.9999309371738566,
+				'y': - 0.011752484103917807,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.9647764358511883,
-				'y': 0.021974697457085024,
-				'z': 0.26215175280350067
+				'x': - 0.0004763689674470986,
+				'y': 0.040530671120085016,
+				'z': 0.999178181192505
 			},
 			'minZoom': 0.5
 		}
@@ -42827,14 +42830,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7651793222011578,
-				'y': 0.2247038089224926,
-				'z': 0.6033314206400168
+				'x': 0.9808959484531613,
+				'y': - 0.19453312907618897,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.6220692936090665,
-				'y': 0.49955119307697826,
-				'z': 0.6028916979392608
+				'x': 0.10155165918722989,
+				'y': 0.5120547411563875,
+				'z': 0.8529286034455554
 			},
 			'minZoom': 0.5
 		}
@@ -42851,16 +42854,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8888211879008696,
-				'y': - 0.3325534483486934,
-				'z': 0.3152857433026112
+				'x': - 0.44780311879855816,
+				'y': 0.7665182649605842,
+				'z': 0.460349993240035
 			},
 			'orthogVtr': {
-				'x': - 0.20009299143644282,
-				'y': 0.9006029600286871,
-				'z': 0.38584595781941644
+				'x': 0.793418348715091,
+				'y': 0.5780374011280375,
+				'z': - 0.19068321063838503
 			},
-			'minZoom': 1.5
+			'minZoom': 5.5
 		}
 	},
 	{
@@ -42875,14 +42878,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.44614249466261746,
-				'y': - 0.875951839843688,
-				'z': 0.18348092198011873
+				'x': - 0.2948909389007021,
+				'y': - 0.7342467541457691,
+				'z': 0.6114908324583983
 			},
 			'orthogVtr': {
-				'x': - 0.7333733633100503,
-				'y': - 0.24031856544754934,
-				'z': 0.6359327771773815
+				'x': - 0.8061755080072459,
+				'y': 0.5347208081332844,
+				'z': 0.25328779607108265
 			},
 			'minZoom': 0.5
 		}
@@ -42899,14 +42902,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7572136027104601,
-				'y': - 0.2665402640838258,
-				'z': - 0.596308517038261
+				'x': 0.5050430803453857,
+				'y': - 0.8630941356510566,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.05220661057279036,
-				'y': - 0.8853304312400923,
-				'z': 0.4620221827279866
+				'x': - 0.5665946146165686,
+				'y': - 0.33154516715283183,
+				'z': 0.7543529312099896
 			},
 			'minZoom': 0.5
 		}
@@ -42924,14 +42927,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7375137099902894,
-				'y': 0.07994645791642627,
-				'z': 0.6705833963370824
+				'x': - 0.09028807593638889,
+				'y': 0.9959156908813641,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.017733356634673132,
-				'y': - 0.9949184433622946,
-				'z': 0.09911013631317682
+				'x': - 0.7321809938156533,
+				'y': - 0.06637832275772754,
+				'z': 0.6778679152777427
 			},
 			'minZoom': 0.5
 		}
@@ -42948,14 +42951,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7596437924435457,
-				'y': - 0.41084547190978316,
-				'z': - 0.5041302478657822
+				'x': 0.6744661636892106,
+				'y': - 0.6077489676389165,
+				'z': - 0.4192094779131194
 			},
 			'orthogVtr': {
-				'x': - 0.2834157908325913,
-				'y': - 0.90683494836468,
-				'z': 0.31197093763869244
+				'x': - 0.4499762170711186,
+				'y': - 0.7885333332828585,
+				'z': 0.41920947791311924
 			},
 			'minZoom': 1.8
 		}
@@ -42973,14 +42976,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19066353388224655,
-				'y': 0.9811193585077522,
-				'z': - 0.03243795938203059
+				'x': - 0.16662848252543816,
+				'y': 0.9087911309036978,
+				'z': - 0.382535788132363
 			},
 			'orthogVtr': {
-				'x': 0.03346536448918186,
-				'y': - 0.026528620067007555,
-				'z': - 0.9990877347345162
+				'x': 0.09852645626495529,
+				'y': - 0.37067188146944885,
+				'z': - 0.9235230878022321
 			},
 			'minZoom': 0.5
 		}
@@ -42997,14 +43000,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5878923902916066,
-				'y': 0.09390969529088716,
-				'z': 0.8034696674844634
+				'x': - 0.5766896635052845,
+				'y': 0.10740035469070178,
+				'z': 0.8098729504178253
 			},
 			'orthogVtr': {
-				'x': - 0.5946358334576438,
-				'y': - 0.7235633236133472,
-				'z': - 0.35052010254725746
+				'x': - 0.6055066217646237,
+				'y': - 0.721684195448627,
+				'z': - 0.3354603598621763
 			},
 			'minZoom': 0.5
 		}
@@ -43022,14 +43025,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4189389451765709,
-				'y': - 0.7371742399064257,
-				'z': - 0.5301549775610201
+				'x': - 0.33445784533307615,
+				'y': - 0.6248716347641259,
+				'z': - 0.7054597010193885
 			},
 			'orthogVtr': {
-				'x': - 0.33104002217005746,
-				'y': - 0.41967847744391684,
-				'z': 0.8451523408782607
+				'x': - 0.4162154319089648,
+				'y': - 0.5736648189304181,
+				'z': 0.7054597010193882
 			},
 			'minZoom': 0.5
 		}
@@ -43046,14 +43049,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8294693012822447,
-				'y': 0.3682565663025249,
-				'z': - 0.41996164063568786
+				'x': - 0.7243916932787862,
+				'y': 0.18925812775457643,
+				'z': - 0.6629012262679301
 			},
 			'orthogVtr': {
-				'x': 0.19888057447363958,
-				'y': - 0.5078761907467236,
-				'z': - 0.8381576772717843
+				'x': 0.45036593941073455,
+				'y': - 0.5981074191407101,
+				'z': - 0.6629012262679305
 			},
 			'minZoom': 1.8
 		}
@@ -43070,14 +43073,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8309234673096038,
-				'y': - 0.5216078381177793,
-				'z': 0.19362710215329423
+				'x': 0.7305503445307374,
+				'y': - 0.20465296751762832,
+				'z': 0.6514701504998136
 			},
 			'orthogVtr': {
-				'x': 0.060141510094671974,
-				'y': 0.43017175577589384,
-				'z': 0.9007415052589822
+				'x': - 0.40043351991098697,
+				'y': 0.6443909055375063,
+				'z': 0.6514701504998136
 			},
 			'minZoom': 0.5
 		}
@@ -43094,14 +43097,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.15867406332210318,
-				'y': - 0.11985438514267606,
-				'z': 0.9800293199649306
+				'x': 0.16528003642786598,
+				'y': 0.35034890071153413,
+				'z': 0.9219209062216904
 			},
 			'orthogVtr': {
-				'x': - 0.5416817776335874,
-				'y': - 0.8193130225995565,
-				'z': - 0.18790163059030535
+				'x': - 0.5397028035408316,
+				'y': - 0.7502629874979638,
+				'z': 0.3818721427923186
 			},
 			'minZoom': 0.5
 		}
@@ -43118,14 +43121,14 @@ let allStars =
 		'serialNo': 1318,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8829155494965422,
-				'y': - 0.3712342802978143,
-				'z': 0.2874808542998697
+				'x': - 0.011321195754265776,
+				'y': 0.02629070211846648,
+				'z': 0.999590230799007
 			},
 			'orthogVtr': {
-				'x': - 0.2533060998653018,
-				'y': - 0.13892671395811895,
-				'z': - 0.9573585472119779
+				'x': - 0.9184637599265663,
+				'y': - 0.3955051475032345,
+				'z': 6.071532165918825e-17
 			},
 			'minZoom': 0.5
 		}
@@ -43142,14 +43145,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5913086918319921,
-				'y': 0.6776672291599006,
-				'z': 0.4371740585701318
+				'x': 0.12896521398255756,
+				'y': 0.9916491181776108,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.4725534230447274,
-				'y': - 0.7304411920196267,
-				'z': 0.49310133580194015
+				'x': 0.7458690771507988,
+				'y': - 0.0970012107856249,
+				'z': 0.6589917183518613
 			},
 			'minZoom': 0.5
 		}
@@ -43166,14 +43169,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1412607697388903,
-				'y': 0.5772859384151553,
-				'z': 0.804230278117474
+				'x': - 0.0705471697123693,
+				'y': 0.7338498067626271,
+				'z': 0.6756386297126808
 			},
 			'orthogVtr': {
-				'x': - 0.3161991134941859,
-				'y': - 0.7961339993658997,
-				'z': 0.5159348560420672
+				'x': - 0.3390568997783514,
+				'y': - 0.6546394891485418,
+				'z': 0.6756386297126811
 			},
 			'minZoom': 0.5
 		}
@@ -43191,14 +43194,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.20978530583062283,
-				'y': 0.763782463587325,
-				'z': 0.6104313833462601
+				'x': 0.9312478902063963,
+				'y': 0.23095870763061377,
+				'z': - 0.281842939162457
 			},
 			'orthogVtr': {
-				'x': 0.9076357324880223,
-				'y': 0.08002950478957155,
-				'z': - 0.41205904367465024
+				'x': - 0.024287124524167564,
+				'y': - 0.7324113930640239,
+				'z': - 0.680429046185099
 			},
 			'minZoom': 0.5
 		}
@@ -43216,14 +43219,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3276573149967641,
-				'y': 0.4348660948374727,
-				'z': 0.8387682418224464
+				'x': - 0.8250463665262969,
+				'y': - 0.46478937600246795,
+				'z': 0.32135545590045883
 			},
 			'orthogVtr': {
-				'x': 0.7589807352110998,
-				'y': 0.6498563837632149,
-				'z': - 0.04043419420015609
+				'x': - 0.05205348762787501,
+				'y': 0.6288025730801623,
+				'z': 0.7758206999774765
 			},
 			'minZoom': 0.5
 		}
@@ -43240,14 +43243,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8120983418378427,
-				'y': 0.030971000274366833,
-				'z': 0.5826981039322434
+				'x': - 0.7801804727550509,
+				'y': 0.5690456300964439,
+				'z': 0.2598182072139024
 			},
 			'orthogVtr': {
-				'x': 0.2152307059265193,
-				'y': - 0.9122808946927243,
-				'z': 0.34845274056177916
+				'x': - 0.311683178116989,
+				'y': - 0.7137245298765436,
+				'z': 0.6272566396072663
 			},
 			'minZoom': 1.8
 		}
@@ -43264,16 +43267,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10817024335531594,
-				'y': 0.7687207289186697,
-				'z': 0.6303710331092323
+				'x': - 0.6842628812738955,
+				'y': 0.7292354279042859,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7965618480245149,
-				'y': - 0.31236405697483394,
-				'z': 0.5176078807185921
+				'x': 0.4218955896741817,
+				'y': 0.3958769428096076,
+				'z': 0.8156503892999702
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -43289,14 +43292,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7676458292009876,
-				'y': - 0.06093244760706007,
-				'z': - 0.6379710947519025
+				'x': 0.5130521005299042,
+				'y': 0.8583574675750499,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.26692069795203976,
-				'y': 0.9354177828793326,
-				'z': 0.23183380357037972
+				'x': - 0.6303208073883717,
+				'y': 0.3767514426733104,
+				'z': 0.6787886491514502
 			},
 			'minZoom': 0.5
 		}
@@ -43338,14 +43341,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.35691547141082974,
-				'y': - 0.22071699470040304,
-				'z': - 0.9076868152165745
+				'x': - 0.31327815764384653,
+				'y': - 0.3582498713842791,
+				'z': - 0.8794963476879395
 			},
 			'orthogVtr': {
-				'x': 0.9116541773077206,
-				'y': 0.2942009497143287,
-				'z': 0.28693633820861786
+				'x': 0.9275552752684386,
+				'y': 0.0832299237987045,
+				'z': - 0.3642993152699482
 			},
 			'minZoom': 1.8
 		}
@@ -43362,16 +43365,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5725712002530141,
-				'y': 0.6010703171595022,
-				'z': - 0.557563175317917
+				'x': - 0.3994679253114388,
+				'y': - 0.820390675436223,
+				'z': 0.4091265284782602
 			},
 			'orthogVtr': {
-				'x': 0.7830082476293884,
-				'y': 0.6024995817472472,
-				'z': - 0.15457146612084277
+				'x': - 0.8839485685616544,
+				'y': 0.22638553803882883,
+				'z': - 0.40912652847826014
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -43386,14 +43389,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2945179760179978,
-				'y': 0.9047691346923098,
-				'z': 0.30765561056218543
+				'x': - 0.2828689885679764,
+				'y': 0.9033740295284028,
+				'z': 0.3223360018368195
 			},
 			'orthogVtr': {
-				'x': 0.6171332283150744,
-				'y': - 0.06573867852867377,
-				'z': 0.7841077761728407
+				'x': 0.6225587482277104,
+				'y': - 0.08272921926492097,
+				'z': 0.7781879472755682
 			},
 			'minZoom': 1.8
 		}
@@ -43410,14 +43413,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6642219047691363,
-				'y': 0.7454563309011145,
-				'z': 0.055714629535771484
+				'x': - 0.47304551056697686,
+				'y': 0.09839755728674052,
+				'z': 0.8755260508131273
 			},
 			'orthogVtr': {
-				'x': - 0.20362726751135007,
-				'y': - 0.25214224563493975,
-				'z': 0.9460233738613602
+				'x': 0.5088052159537153,
+				'y': - 0.7807680667358168,
+				'z': 0.3626547644577529
 			},
 			'minZoom': 1.8
 		}
@@ -43434,16 +43437,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.48737617721687565,
-				'y': - 0.8469877161246483,
-				'z': 0.2123117298111829
+				'x': 0.19094092670240675,
+				'y': - 0.9816015293947061,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.6809408343550665,
-				'y': 0.520870841077396,
-				'z': 0.514794276408695
+				'x': 0.8153266342520252,
+				'y': 0.15859716845106572,
+				'z': 0.5568567299032748
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -43458,14 +43461,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8636395161790715,
-				'y': 0.20646814709538897,
-				'z': - 0.45988878039040704
+				'x': 0.8449837135577367,
+				'y': 0.5347920379195794,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.2201179931249899,
-				'y': 0.6662651537879367,
-				'z': 0.7124877640707692
+				'x': - 0.28342136233101894,
+				'y': 0.44781226769137233,
+				'z': 0.8480191650425952
 			},
 			'minZoom': 0.5
 		}
@@ -43482,16 +43485,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4352105739700056,
-				'y': - 0.8587148544523515,
-				'z': - 0.27055601092486375
+				'x': - 0.40270326156711256,
+				'y': - 0.9153305867953991,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8442603001494061,
-				'y': - 0.49363501768876017,
-				'z': 0.20868400730063658
+				'x': - 0.8602405368423862,
+				'y': 0.3784661792320366,
+				'z': 0.3416863619617077
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -43506,14 +43509,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8951964194459442,
-				'y': 0.3973417904686855,
-				'z': - 0.2018486367511564
+				'x': - 0.6113144393477625,
+				'y': 0.3619437768456556,
+				'z': 0.7037693930881288
 			},
 			'orthogVtr': {
-				'x': 0.1433869334009211,
-				'y': - 0.17204749981593503,
-				'z': - 0.9745972733067569
+				'x': - 0.6695006335350923,
+				'y': 0.2376500432326433,
+				'z': - 0.7037693930881286
 			},
 			'minZoom': 1.8
 		}
@@ -43531,13 +43534,13 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8889208613567797,
+				'x': - 0.8889208613567796,
 				'y': - 0.45806080627436435,
 				'z': 0
 			},
 			'orthogVtr': {
 				'x': 0.06352838255927852,
-				'y': - 0.12328429713187919,
+				'y': - 0.12328429713187918,
 				'z': 0.9903358655981822
 			},
 			'minZoom': 0.5
@@ -43555,16 +43558,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5739702229317675,
-				'y': - 0.6783062919207989,
-				'z': 0.45875784192568647
+				'x': - 0.21155832522707513,
+				'y': - 0.7012422481081046,
+				'z': - 0.6808100942960577
 			},
 			'orthogVtr': {
-				'x': - 0.050193623380914515,
-				'y': - 0.5300326298534783,
-				'z': - 0.8464904083700537
+				'x': 0.535914444354286,
+				'y': 0.4992928237387657,
+				'z': - 0.6808100942960578
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -43579,14 +43582,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9967455850191874,
-				'y': 0.07474703287090925,
-				'z': 0.03018476141619773
+				'x': 0.9985103471970593,
+				'y': 0.05456268450514504,
+				'z': 1.0169823655114177e-16
 			},
 			'orthogVtr': {
-				'x': 0.06667235241243435,
-				'y': - 0.5539434912346386,
-				'z': - 0.8298803564023984
+				'x': 0.030398196852087573,
+				'y': - 0.5562943679957734,
+				'z': - 0.8304291214572889
 			},
 			'minZoom': 1.8
 		}
@@ -43604,14 +43607,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.19188346096650016,
-				'y': 0.9704390500573286,
-				'z': 0.14638574907192128
+				'x': 0.2863118568026083,
+				'y': 0.9581364833123946,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5596152697497959,
-				'y': - 0.014342452431346756,
-				'z': 0.8286284112442187
+				'x': - 0.5177007179673038,
+				'y': 0.15470014597172443,
+				'z': 0.8414593462862394
 			},
 			'minZoom': 0.5
 		}
@@ -43628,14 +43631,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.10577570394940479,
-				'y': - 0.41084391218591476,
-				'z': - 0.9055488834258372
+				'x': - 0.6984742718882958,
+				'y': - 0.3104522860032999,
+				'z': - 0.644789166802173
 			},
 			'orthogVtr': {
-				'x': 0.9940447229539816,
-				'y': - 0.019690855497953432,
-				'z': - 0.10717909766881233
+				'x': 0.7151552994201785,
+				'y': - 0.269814432686234,
+				'z': - 0.6447891668021731
 			},
 			'minZoom': 0.5
 		}
@@ -43653,14 +43656,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.25180384246784826,
-				'y': 0.20462885925004065,
-				'z': - 0.9458973807345353
+				'x': - 0.9082685647606437,
+				'y': - 0.41838763637043647,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.8813067151039184,
-				'y': - 0.45232288589351444,
-				'z': 0.13675701374958338
+				'x': 0.12310530222729067,
+				'y': - 0.2672466068509937,
+				'z': 0.9557323556781774
 			},
 			'minZoom': 0.5
 		}
@@ -43677,14 +43680,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7481563824610954,
-				'y': 0.6530437874249106,
-				'z': - 0.11745568989391356
+				'x': - 0.6728772691888215,
+				'y': 0.6350942036538649,
+				'z': - 0.379330374600107
 			},
 			'orthogVtr': {
-				'x': - 0.17516719899120342,
-				'y': - 0.023652566116436416,
-				'z': 0.9842545445735487
+				'x': - 0.3710225071726659,
+				'y': 0.15388627184849085,
+				'z': 0.9157845349796432
 			},
 			'minZoom': 1.8
 		}
@@ -43701,14 +43704,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2085894915701801,
-				'y': - 0.7702683122464904,
-				'z': - 0.602641809996151
+				'x': - 0.6514392569161853,
+				'y': - 0.40386970242174886,
+				'z': 0.6422742078071145
 			},
 			'orthogVtr': {
-				'x': 0.6400923839581203,
-				'y': 0.35836653739674756,
-				'z': - 0.6795992678579605
+				'x': - 0.16986680235756596,
+				'y': - 0.7474149526484999,
+				'z': - 0.6422742078071144
 			},
 			'minZoom': 0.5
 		}
@@ -43725,16 +43728,16 @@ let allStars =
 		'serialNo': 1343,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.001334514575381262,
-				'y': 0.24640302235559877,
-				'z': - 0.9691665334940505
+				'x': 0.3938749288362845,
+				'y': 0.2074380700769003,
+				'z': - 0.895450717525528
 			},
 			'orthogVtr': {
-				'x': 0.998755590204041,
-				'y': - 0.04864600287077489,
-				'z': - 0.010992608465439403
+				'x': 0.917811010136175,
+				'y': - 0.14159918821818201,
+				'z': 0.3709078316357934
 			},
-			'minZoom': 0.5
+			'minZoom': 0.8
 		}
 	},
 	{
@@ -43749,14 +43752,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3749743878720946,
-				'y': - 0.7172906898852799,
-				'z': - 0.5872718915833169
+				'x': - 0.3687322732065757,
+				'y': 0.42583358949904737,
+				'z': - 0.8262579892202363
 			},
 			'orthogVtr': {
-				'x': 0.2631331946901914,
-				'y': - 0.6897925349264237,
-				'z': 0.6744977246899447
+				'x': - 0.27181129557807104,
+				'y': - 0.8994361728831451,
+				'z': - 0.342247265154145
 			},
 			'minZoom': 1.8
 		}
@@ -43773,14 +43776,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6878501580689063,
-				'y': 0.07854272983695915,
-				'z': 0.7215907424810404
+				'x': - 0.4107718074139314,
+				'y': 0.16299087626924233,
+				'z': 0.8970509999363897
 			},
 			'orthogVtr': {
-				'x': - 0.7119700022908487,
-				'y': - 0.2665082383060789,
-				'z': - 0.6496707433407782
+				'x': - 0.9007250670162024,
+				'y': - 0.22501016809965682,
+				'z': - 0.3715706903139989
 			},
 			'minZoom': 1.8
 		}
@@ -43797,14 +43800,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8348847694215538,
-				'y': 0.4900997778228549,
-				'z': 0.2505386787821541
+				'x': 0.8530113559966925,
+				'y': 0.5218923514870515,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.1787240807050493,
-				'y': - 0.18913210298980457,
-				'z': 0.9655499731214273
+				'x': 0.036694710472082046,
+				'y': - 0.05997597904722951,
+				'z': 0.9975251275836097
 			},
 			'minZoom': 0.5
 		}
@@ -43821,14 +43824,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8117762913293399,
-				'y': 0.5771539574042601,
-				'z': - 0.0889525844941231
+				'x': 0.5984421804973419,
+				'y': 0.7994387932291267,
+				'z': - 0.05257920199037374
 			},
 			'orthogVtr': {
-				'x': 0.5686181747520137,
-				'y': - 0.8159094630569225,
-				'z': - 0.10471446622054076
+				'x': 0.7900470444374283,
+				'y': - 0.5997604174448259,
+				'z': - 0.12693742254391477
 			},
 			'minZoom': 0.5
 		}
@@ -43845,14 +43848,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.12511108534456106,
-				'y': 0.23531342155848542,
-				'z': - 0.9638333932575406
+				'x': - 0.1447587809705678,
+				'y': 0.9894669753619445,
+				'z': 1.2193740567990767e-16
 			},
 			'orthogVtr': {
-				'x': 0.11711006955180442,
-				'y': - 0.9611724849327123,
-				'z': - 0.24986533536656697
+				'x': - 0.09171939488700126,
+				'y': - 0.01341852545441807,
+				'z': - 0.9956944791331281
 			},
 			'minZoom': 0.5
 		}
@@ -43870,16 +43873,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2489749595782746,
-				'y': - 0.9566981546701636,
-				'z': - 0.15079824386809043
+				'x': 0.8789391195852476,
+				'y': - 0.41727089171694337,
+				'z': - 0.23097841238621586
 			},
 			'orthogVtr': {
-				'x': - 0.945765920205451,
-				'y': - 0.2737077045740214,
-				'z': 0.17495975718649337
+				'x': - 0.42886796380911557,
+				'y': - 0.9033671842712814,
+				'z': - 4.163336342344337e-17
 			},
-			'minZoom': 1.8
+			'minZoom': 0.6
 		}
 	},
 	{
@@ -43894,14 +43897,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6367292873003372,
-				'y': 0.7505348335354108,
-				'z': - 0.17684252413935356
+				'x': 0.8340027585352633,
+				'y': 0.42568419952870207,
+				'z': - 0.35104467098530323
 			},
 			'orthogVtr': {
-				'x': 0.6186246750511776,
-				'y': - 0.6341230698432626,
-				'z': - 0.46388731790207605
+				'x': 0.3042368693037414,
+				'y': - 0.885554948226861,
+				'z': - 0.3510446709853033
 			},
 			'minZoom': 0.5
 		}
@@ -43918,14 +43921,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5539469044971277,
-				'y': 0.8313589606995044,
-				'z': - 0.04455452235957666
+				'x': - 0.7045138243659094,
+				'y': 0.709690264324741,
+				'z': 2.760473447165052e-17
 			},
 			'orthogVtr': {
-				'x': 0.8170385973744212,
-				'y': 0.532563117969508,
-				'z': - 0.22096256646553158
+				'x': 0.6914257110339709,
+				'y': 0.686382491676065,
+				'z': - 0.22540976296896387
 			},
 			'minZoom': 1.8
 		}
@@ -43942,14 +43945,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8899593699386799,
-				'y': - 0.2988998651311928,
-				'z': 0.3444287886964489
+				'x': 0.9745532817819185,
+				'y': - 0.07175989507859484,
+				'z': 0.21235917316283187
 			},
 			'orthogVtr': {
-				'x': - 0.4334438131157438,
-				'y': - 0.7891894858288742,
-				'z': 0.43509357192314574
+				'x': - 0.17362926089245476,
+				'y': - 0.8408398726134465,
+				'z': 0.5126803959440454
 			},
 			'minZoom': 0.5
 		}
@@ -43966,14 +43969,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6209620952628931,
-				'y': - 0.5816564541245453,
-				'z': 0.52543491092806
+				'x': - 0.3766851794295913,
+				'y': - 0.9042489912997717,
+				'z': 0.2011020570045021
 			},
 			'orthogVtr': {
-				'x': 0.6797281395685548,
-				'y': 0.7334139330600646,
-				'z': 0.00858248635525699
+				'x': 0.8400788909815003,
+				'y': - 0.24197931639856668,
+				'z': 0.48550331344139613
 			},
 			'minZoom': 1.8
 		}
@@ -43990,14 +43993,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.793470134136774,
-				'y': 0.26330065598105834,
-				'z': 0.5487056686356668
+				'x': 0.7863408449289478,
+				'y': 0.6177929067223323,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2626809532660521,
-				'y': - 0.6651128461978922,
-				'z': 0.6990161790786941
+				'x': 0.28330939372392905,
+				'y': - 0.36060263174454027,
+				'z': 0.8886515230430269
 			},
 			'minZoom': 0.5
 		}
@@ -44015,14 +44018,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9891284698184729,
-				'y': - 0.09565513806213607,
-				'z': - 0.11169138174845994
+				'x': 0.3995391265976928,
+				'y': 0.28798006819364397,
+				'z': 0.8703079722952888
 			},
 			'orthogVtr': {
-				'x': - 0.13714704582130924,
-				'y': - 0.32599726888646,
-				'z': - 0.9353696961635314
+				'x': 0.9151791782489911,
+				'y': - 0.1802542789569817,
+				'z': - 0.3604933655661364
 			},
 			'minZoom': 0.5
 		}
@@ -44040,14 +44043,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5883402242858508,
-				'y': 0.7954012524631935,
-				'z': 0.14557688026351528
+				'x': - 0.14349453321529904,
+				'y': 0.89277396492052,
+				'z': 0.42704094241350854
 			},
 			'orthogVtr': {
-				'x': - 0.6989798247314687,
-				'y': - 0.40974614054410363,
-				'z': - 0.5861188488076263
+				'x': - 0.9022894955787102,
+				'y': 0.059242718294312505,
+				'z': - 0.4270409424135084
 			},
 			'minZoom': 0.5
 		}
@@ -44064,14 +44067,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6632061996427308,
-				'y': 0.1975037804977462,
-				'z': 0.7219070531893592
+				'x': 0.09009739368891632,
+				'y': - 0.16765964740133435,
+				'z': 0.9817192583848627
 			},
 			'orthogVtr': {
-				'x': - 0.5866878213193872,
-				'y': - 0.4617082319780864,
-				'z': 0.6652991123090277
+				'x': - 0.8808674829845335,
+				'y': - 0.47336294470574336,
+				'z': 6.938893903907228e-17
 			},
 			'minZoom': 1.8
 		}
@@ -44088,14 +44091,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6030297715799625,
-				'y': 0.01376075598391352,
-				'z': 0.7975999850695645
+				'x': 0.39792833351582746,
+				'y': 0.9174165037676815,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.2538418949084904,
-				'y': - 0.9445691322821814,
-				'z': 0.2082149051555956
+				'x': 0.5193588878683324,
+				'y': - 0.22527130904810244,
+				'z': 0.8243295353873492
 			},
 			'minZoom': 0.5
 		}
@@ -44112,16 +44115,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8760839544472265,
-				'y': - 0.48087551536928075,
-				'z': - 0.035151720846045925
+				'x': 0.010634122806084279,
+				'y': - 0.9506888510812191,
+				'z': - 0.3099639073537699
 			},
 			'orthogVtr': {
-				'x': 0.4638520160416771,
-				'y': 0.820679604143379,
-				'z': 0.3336559523778023
+				'x': 0.9912460357842363,
+				'y': - 0.03077307863175414,
+				'z': 0.1283912542720891
 			},
-			'minZoom': 1.8
+			'minZoom': 2.3
 		}
 	},
 	{
@@ -44137,14 +44140,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3294924571609562,
-				'y': - 0.2739190161502637,
-				'z': - 0.903550271576135
+				'x': 0.7244696786726308,
+				'y': 0.03568716772822755,
+				'z': 0.6883822417403812
 			},
 			'orthogVtr': {
-				'x': - 0.9287277983851301,
-				'y': 0.07827865791511336,
-				'z': - 0.3624046470752247
+				'x': 0.6680151850843141,
+				'y': - 0.2826404106868958,
+				'z': - 0.6883822417403812
 			},
 			'minZoom': 0.5
 		}
@@ -44161,14 +44164,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.44803160338729336,
-				'y': - 0.3814126015990557,
-				'z': - 0.8085741213442657
+				'x': 0.6633962292472398,
+				'y': 0.004711277903164224,
+				'z': - 0.7482534643294761
 			},
 			'orthogVtr': {
-				'x': - 0.5976679543210867,
-				'y': - 0.800400587662461,
-				'z': 0.046388744833576245
+				'x': - 0.3432852229221132,
+				'y': - 0.8866196914401868,
+				'z': - 0.30993673301792246
 			},
 			'minZoom': 1.8
 		}
@@ -44185,14 +44188,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3669852928054276,
-				'y': 0.5559704326974233,
-				'z': - 0.745800692431131
+				'x': 0.19011436297592554,
+				'y': - 0.7876250639375375,
+				'z': 0.5860915352124172
 			},
 			'orthogVtr': {
-				'x': 0.47784889790614504,
-				'y': 0.8005451444517924,
-				'z': 0.36164610113278073
+				'x': - 0.5717292220587128,
+				'y': - 0.5741275198041731,
+				'z': - 0.5860915352124172
 			},
 			'minZoom': 0.5
 		}
@@ -44210,14 +44213,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.012819500171520594,
-				'y': 0.07878281737746234,
-				'z': - 0.9968093740035865
+				'x': 0.46541964469419767,
+				'y': 0.8850901391003783,
+				'z': 1.2232286295291816e-16
 			},
 			'orthogVtr': {
-				'x': - 0.4671877682464029,
-				'y': - 0.881861226629231,
-				'z': - 0.06368960801365832
+				'x': - 0.04258291578120451,
+				'y': 0.022391985468367757,
+				'z': - 0.9988419766261103
 			},
 			'minZoom': 0.5
 		}
@@ -44235,16 +44238,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.990379336949162,
-				'y': - 0.10569486632347704,
-				'z': 0.08931609136656485
+				'x': - 0.024207194567420494,
+				'y': - 0.3167812062709672,
+				'z': 0.9481896851815496
 			},
 			'orthogVtr': {
-				'x': 0.11802217106731222,
-				'y': 0.3081954773011321,
-				'z': - 0.943973683376653
+				'x': 0.9970930125371851,
+				'y': - 0.07619399155787339,
+				'z': 5.551115123125783e-17
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -44261,13 +44264,13 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.7184209599249932,
-				'y': 0.6956085999615383,
+				'y': 0.6956085999615381,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.09736672385754902,
-				'y': - 0.10055984819963382,
-				'z': 0.9901552595503973
+				'x': 0.097366723857549,
+				'y': - 0.10055984819963383,
+				'z': 0.9901552595503972
 			},
 			'minZoom': 0.5
 		}
@@ -44284,14 +44287,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.00930700494231082,
-				'y': 0.2104159974426879,
-				'z': - 0.9775676384164947
+				'x': - 0.10478528360535345,
+				'y': 0.06922518457562685,
+				'z': - 0.992082616600158
 			},
 			'orthogVtr': {
-				'x': 0.5610074245070785,
-				'y': 0.8103587101814366,
-				'z': 0.16908409292719848
+				'x': 0.5512132028832465,
+				'y': 0.8343644317486172,
+				'z': - 1.8735013540549517e-16
 			},
 			'minZoom': 1.8
 		}
@@ -44308,14 +44311,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4025146402718385,
-				'y': - 0.6906348442246609,
-				'z': - 0.6008373126809045
+				'x': - 0.08777748437552349,
+				'y': - 0.4274282924089822,
+				'z': - 0.8997778437398013
 			},
 			'orthogVtr': {
-				'x': - 0.5353610784490895,
-				'y': - 0.3548075467941362,
-				'z': 0.7664855643909773
+				'x': - 0.664021560785525,
+				'y': - 0.6482051667239598,
+				'z': 0.3727001859998455
 			},
 			'minZoom': 1.8
 		}
@@ -44332,14 +44335,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8415762908854213,
-				'y': - 0.4052495712619897,
-				'z': 0.357102410537244
+				'x': 0.8427495904201099,
+				'y': - 0.4194456028801164,
+				'z': 0.3373996355529639
 			},
 			'orthogVtr': {
-				'x': - 0.05849365959891886,
-				'y': 0.5888655415909105,
-				'z': 0.8061115715045714
+				'x': - 0.038016962536144394,
+				'y': 0.57883955229901,
+				'z': 0.8145547760917047
 			},
 			'minZoom': 0.5
 		}
@@ -44357,14 +44360,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3712956897924852,
-				'y': 0.03122751872467161,
-				'z': - 0.9279894141722863
+				'x': 0.9986844787755841,
+				'y': - 0.051276815938005385,
+				'z': 1.2228570711634588e-16
 			},
 			'orthogVtr': {
-				'x': - 0.9271018705358464,
-				'y': 0.06758096117570758,
-				'z': - 0.36866642827290746
+				'x': 0.00277118427430555,
+				'y': 0.05397251510159712,
+				'z': - 0.9985385761958954
 			},
 			'minZoom': 0.5
 		}
@@ -44381,14 +44384,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3662508215156851,
-				'y': 0.8693986497440284,
-				'z': - 0.33167201202746405
+				'x': 0.428981425741329,
+				'y': 0.616770160122603,
+				'z': - 0.6599768980436174
 			},
 			'orthogVtr': {
-				'x': - 0.2315875093914017,
-				'y': 0.4303888208976668,
-				'z': 0.8724291881523702
+				'x': - 0.061215807892760626,
+				'y': 0.7487877662680942,
+				'z': 0.6599768980436167
 			},
 			'minZoom': 0.5
 		}
@@ -44405,14 +44408,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.899968737976386,
-				'y': - 0.15021286009048887,
-				'z': - 0.4092583136951852
+				'x': - 0.4077403375926447,
+				'y': - 0.3905523326337952,
+				'z': - 0.8253585236575302
 			},
 			'orthogVtr': {
-				'x': 0.432405507015614,
-				'y': - 0.4271098753730977,
-				'z': - 0.7941049249698349
+				'x': 0.9114088374226328,
+				'y': - 0.22903192889221616,
+				'z': - 0.3418746943191846
 			},
 			'minZoom': 0.5
 		}
@@ -44429,14 +44432,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9349727314105962,
-				'y': - 0.32967510947210865,
-				'z': 0.1309210208987182
+				'x': 0.5044777593180483,
+				'y': - 0.6085576265636965,
+				'z': - 0.6125029024458593
 			},
 			'orthogVtr': {
-				'x': - 0.060964521063628124,
-				'y': - 0.5129366723830939,
-				'z': - 0.8562588961850506
+				'x': - 0.7895523235754232,
+				'y': - 0.038043696351019146,
+				'z': - 0.6125029024458595
 			},
 			'minZoom': 1.8
 		}
@@ -44453,14 +44456,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9739215054754837,
-				'y': - 0.044374693618777994,
-				'z': - 0.22250345556554174
+				'x': - 0.8667195885790284,
+				'y': 0.48777793784020884,
+				'z': - 0.104258515862031
 			},
 			'orthogVtr': {
-				'x': 0.0807628274052585,
-				'y': - 0.9842567022486091,
-				'z': - 0.15721358016469608
+				'x': - 0.45148963209748705,
+				'y': - 0.8560391654074136,
+				'z': - 0.2517023229870058
 			},
 			'minZoom': 0.5
 		}
@@ -44477,14 +44480,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.022060606796068118,
-				'y': 0.17828484775738668,
-				'z': 0.9837315907745947
+				'x': - 0.006967303316957019,
+				'y': 0.1772185179821771,
+				'z': 0.9841468658532071
 			},
 			'orthogVtr': {
-				'x': - 0.9990088127836526,
-				'y': - 0.03412009818012075,
-				'z': 0.028586900510121506
+				'x': - 0.9992280695997804,
+				'y': - 0.03928441069809269,
+				'z': 5.984795992119984e-17
 			},
 			'minZoom': 1.8
 		}
@@ -44501,14 +44504,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1536142242640639,
-				'y': - 0.18345216735617803,
-				'z': - 0.9709520958296918
+				'x': - 0.9238133914667057,
+				'y': 0.06352594904838862,
+				'z': - 0.37753578842844115
 			},
 			'orthogVtr': {
-				'x': 0.9790007182792225,
-				'y': - 0.10501194414460327,
-				'z': 0.1747286044004742
+				'x': 0.3586203480482759,
+				'y': - 0.2016101681915125,
+				'z': - 0.9114520207051622
 			},
 			'minZoom': 1.8
 		}
@@ -44525,14 +44528,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7949298673514889,
-				'y': - 0.5898417076439979,
-				'z': - 0.14203262271801032
+				'x': 0.8597527551995185,
+				'y': - 0.5107104854287177,
+				'z': 9.975743299737685e-17
 			},
 			'orthogVtr': {
-				'x': - 0.4416082744172388,
-				'y': - 0.40201091076215073,
-				'z': - 0.8021030853914068
+				'x': - 0.29623734060388746,
+				'y': - 0.4986991202331971,
+				'z': - 0.8145812577702554
 			},
 			'minZoom': 1.8
 		}
@@ -44550,14 +44553,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6247786134538806,
-				'y': - 0.5433320071678022,
-				'z': 0.5607512943878542
+				'x': 0.08874193846080132,
+				'y': - 0.6188227891934162,
+				'z': 0.7805019051437992
 			},
 			'orthogVtr': {
-				'x': 0.7729012689885988,
-				'y': - 0.3284545914131319,
-				'z': 0.5429007365766292
+				'x': 0.9898735049448282,
+				'y': 0.1419522603139553,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -44574,14 +44577,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5242960430244044,
-				'y': - 0.8346036680746992,
-				'z': 0.16896856661879256
+				'x': - 0.38703767131003186,
+				'y': 0.8431806762941296,
+				'z': 0.3731597353829617
 			},
 			'orthogVtr': {
-				'x': 0.10289697318466741,
-				'y': 0.2590684941191649,
-				'z': 0.9603622901094472
+				'x': - 0.3683421898296772,
+				'y': 0.2296216769668942,
+				'z': - 0.900887294093101
 			},
 			'minZoom': 0.5
 		}
@@ -44599,14 +44602,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.887223299247983,
-				'y': 0.3502319171881275,
-				'z': - 0.3002872315871133
+				'x': 0.38628463078314007,
+				'y': 0.05763222949135548,
+				'z': 0.9205773786839371
 			},
 			'orthogVtr': {
-				'x': - 0.31073223932609534,
-				'y': - 0.027451282359130733,
-				'z': - 0.9501009959684441
+				'x': 0.8570320246675845,
+				'y': 0.34654652623318544,
+				'z': - 0.38131563546475933
 			},
 			'minZoom': 0.5
 		}
@@ -44623,14 +44626,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5765476269101926,
-				'y': 0.6981786454002706,
-				'z': - 0.4244283367204274
+				'x': - 0.10972422829915998,
+				'y': - 0.0793580585143174,
+				'z': - 0.9907890251072586
 			},
 			'orthogVtr': {
-				'x': 0.15189641966598685,
-				'y': - 0.41881260538686144,
-				'z': - 0.8952784367233042
+				'x': 0.5860377821670494,
+				'y': - 0.8102837267727433,
+				'z': - 1.8041124150158794e-16
 			},
 			'minZoom': 1.8
 		}
@@ -44648,14 +44651,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6841604487978683,
-				'y': - 0.01932514311455475,
-				'z': - 0.7290754550417272
+				'x': - 0.3824676961812529,
+				'y': - 0.017164172548742456,
+				'z': - 0.9238094243719979
 			},
 			'orthogVtr': {
-				'x': - 0.7291749259885322,
-				'y': - 0.002590309199517046,
-				'z': 0.6843224514860445
+				'x': - 0.9238452542322696,
+				'y': - 0.009249975073702715,
+				'z': 0.3826543926229638
 			},
 			'minZoom': 0.5
 		}
@@ -44673,14 +44676,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12419497330661544,
-				'y': - 0.030497340309749474,
-				'z': - 0.991789050574466
+				'x': 0.9967287336071854,
+				'y': - 0.08081974759807456,
+				'z': 1.2243888300093893e-16
 			},
 			'orthogVtr': {
-				'x': - 0.9889623494074291,
-				'y': 0.07759022809111732,
-				'z': - 0.12622689079315424
+				'x': - 0.001658777233056467,
+				'y': - 0.02045726422041332,
+				'z': - 0.9997893522131085
 			},
 			'minZoom': 0.5
 		}
@@ -44697,14 +44700,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5857540739416961,
-				'y': 0.6349816192615029,
-				'z': - 0.503676987821308
+				'x': - 0.6152821069750423,
+				'y': 0.6902278261247857,
+				'z': - 0.380806350891638
 			},
 			'orthogVtr': {
-				'x': - 0.25509935626860913,
-				'y': 0.44542212283967736,
-				'z': 0.8582094446674056
+				'x': - 0.17207976506348832,
+				'y': 0.35381926510298645,
+				'z': 0.9193478569603986
 			},
 			'minZoom': 1.8
 		}
@@ -44722,14 +44725,14 @@ let allStars =
 		'serialNo': 1384,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7522803264933536,
-				'y': 0.08722885740993487,
-				'z': 0.6530432120510943
+				'x': - 0.38866985203112125,
+				'y': 0.001289892991237912,
+				'z': 0.9213761893483994
 			},
 			'orthogVtr': {
-				'x': - 0.634440561034118,
-				'y': 0.17135480040458123,
-				'z': - 0.7537391504313807
+				'x': - 0.9040886357190537,
+				'y': 0.19227500451906843,
+				'z': - 0.3816465136757478
 			},
 			'minZoom': 0.5
 		}
@@ -44773,11 +44776,11 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': 0.46692294720576766,
-				'y': - 0.8842980048449051,
+				'y': - 0.8842980048449052,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.5263800347990494,
+				'x': 0.5263800347990495,
 				'y': 0.2779367541847539,
 				'z': 0.8035391836358667
 			},
@@ -44796,14 +44799,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.19588277870261928,
-				'y': - 0.13003598114794485,
-				'z': 0.9719673763118967
+				'x': 0.8823646746133601,
+				'y': - 0.281872895031666,
+				'z': 0.3768026698962291
 			},
 			'orthogVtr': {
-				'x': 0.9529892779447586,
-				'y': - 0.2589019361117193,
-				'z': 0.1574205310622825
+				'x': 0.4098673051908273,
+				'y': 0.06698686410015643,
+				'z': - 0.9096821160018684
 			},
 			'minZoom': 1.8
 		}
@@ -44820,14 +44823,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1131594192551234,
-				'y': - 0.5117630918166175,
-				'z': - 0.8516416404146403
+				'x': 0.046236195583404194,
+				'y': - 0.4115534934752257,
+				'z': - 0.9102120281705305
 			},
 			'orthogVtr': {
-				'x': - 0.4930210721968039,
-				'y': 0.7152566362125206,
-				'z': - 0.49531622901320754
+				'x': - 0.5037231839157457,
+				'y': 0.7772497924091656,
+				'z': - 0.377022166703356
 			},
 			'minZoom': 1.8
 		}
@@ -44845,14 +44848,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9989017727387898,
-				'y': - 0.046853478198565314,
+				'x': 0.9989017727387897,
+				'y': - 0.04685347819856531,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.0301752859721013,
-				'y': 0.6433278341191517,
-				'z': 0.764995914998285
+				'x': 0.030175285972101284,
+				'y': 0.6433278341191516,
+				'z': 0.7649959149982849
 			},
 			'minZoom': 0.5
 		}
@@ -44869,14 +44872,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.257133724957878,
-				'y': 0.9429708204303472,
-				'z': - 0.21139602481173644
+				'x': - 0.1744430944421737,
+				'y': 0.9309940209582191,
+				'z': - 0.3206551726410881
 			},
 			'orthogVtr': {
-				'x': 0.5848887937753711,
-				'y': - 0.022277307110347117,
-				'z': - 0.810807511376099
+				'x': 0.6146399437037597,
+				'y': - 0.15146081848193566,
+				'z': - 0.7741300666352013
 			},
 			'minZoom': 0.5
 		}
@@ -44894,14 +44897,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.06465490346846196,
-				'y': - 0.15416816385288765,
-				'z': 0.9859269347734206
+				'x': - 0.923644317923429,
+				'y': 0.059439200009978536,
+				'z': 0.378613464459384
 			},
 			'orthogVtr': {
-				'x': 0.9903230597128971,
-				'y': - 0.11166792296512415,
-				'z': - 0.08240456529549965
+				'x': 0.3630443404177986,
+				'y': - 0.18084393621929795,
+				'z': 0.9140537607949086
 			},
 			'minZoom': 0.5
 		}
@@ -44919,14 +44922,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9428811393735494,
-				'y': - 0.1080709080135169,
-				'z': - 0.3151124178047751
+				'x': 0.5788508701666992,
+				'y': 0.6436767795963213,
+				'z': 0.5006114995840228
 			},
 			'orthogVtr': {
-				'x': - 0.29386731144825007,
-				'y': - 0.7153419406727248,
-				'z': - 0.6339778475441843
+				'x': 0.8001965445010625,
+				'y': - 0.3302629507722524,
+				'z': - 0.5006114995840228
 			},
 			'minZoom': 0.5
 		}
@@ -44943,14 +44946,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.04277030414586351,
-				'y': 0.6802690071357822,
-				'z': - 0.7317135908357637
+				'x': 0.6457804769407377,
+				'y': 0.5578251744723693,
+				'z': - 0.5213431214920401
 			},
 			'orthogVtr': {
-				'x': - 0.9952877743125118,
-				'y': - 0.03478109635543372,
-				'z': - 0.09051254962910207
+				'x': - 0.7585477099134084,
+				'y': 0.39090500311208554,
+				'z': - 0.52134312149204
 			},
 			'minZoom': 1.8
 		}
@@ -44968,14 +44971,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.758625204030139,
-				'y': 0.2165198689274618,
-				'z': - 0.6144973117678098
+				'x': - 0.018884190584539086,
+				'y': 0.24913770640424274,
+				'z': - 0.9682839411007498
 			},
 			'orthogVtr': {
-				'x': - 0.6474039430556551,
-				'y': 0.14457278475651947,
-				'z': - 0.7483093240256568
+				'x': - 0.9971396356678169,
+				'y': - 0.07558139308224933,
+				'z': - 1.8041124150158794e-16
 			},
 			'minZoom': 0.5
 		}
@@ -44994,15 +44997,15 @@ let allStars =
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.6599341576344229,
-				'y': - 0.7513234374005276,
+				'y': - 0.7513234374005275,
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.22407730169804033,
-				'y': 0.19682104667561223,
+				'x': - 0.22407730169804027,
+				'y': 0.1968210466756122,
 				'z': 0.954489831506466
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45017,14 +45020,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7810450491361338,
-				'y': 0.2998590634861547,
-				'z': 0.5477710956824396
+				'x': 0.7135646020313279,
+				'y': 0.42926349728898144,
+				'z': 0.5536771700396409
 			},
 			'orthogVtr': {
-				'x': 0.4060437283289218,
-				'y': - 0.9102874575247006,
-				'z': - 0.08065503925958334
+				'x': 0.515488541893212,
+				'y': - 0.85689647167952,
+				'z': 2.7755575615628914e-17
 			},
 			'minZoom': 1.3
 		}
@@ -45041,14 +45044,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.10036573050155101,
-				'y': - 0.594488672356534,
-				'z': - 0.7978157297149862
+				'x': - 0.9139948039094333,
+				'y': - 0.40572589075206467,
+				'z': 9.881423692671166e-17
 			},
 			'orthogVtr': {
-				'x': 0.93955008525843,
-				'y': 0.3204700997905554,
-				'z': - 0.12060079780461251
+				'x': 0.23966881523216307,
+				'y': - 0.5399114445846156,
+				'z': - 0.806879477376742
 			},
 			'minZoom': 0.5
 		}
@@ -45066,16 +45069,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6166198032014301,
-				'y': - 0.7031125030316376,
-				'z': 0.35413673401726503
+				'x': 0.7286335294349707,
+				'y': - 0.6103774993862255,
+				'z': 0.31069677826806624
 			},
 			'orthogVtr': {
-				'x': - 0.7871146607656664,
-				'y': - 0.5592837930209074,
-				'z': 0.26010026849639495
+				'x': - 0.6847354603608302,
+				'y': - 0.6592456759799689,
+				'z': 0.31069677826806624
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -45090,16 +45093,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.014287742394863245,
-				'y': - 0.9520611936432142,
-				'z': - 0.3055737946485536
+				'x': 0.2413717118693654,
+				'y': - 0.9276762552464828,
+				'z': - 0.2848797328016063
 			},
 			'orthogVtr': {
-				'x': 0.9987477058987304,
-				'y': - 0.028242772852814124,
-				'z': 0.04129607419123108
+				'x': 0.9692475516244397,
+				'y': 0.2159512354945436,
+				'z': 0.1180010489716489
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -45115,14 +45118,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5887974797255605,
-				'y': - 0.38304894157578223,
-				'z': - 0.7117520890215225
+				'x': - 0.7143178585175973,
+				'y': 0.19471808320708045,
+				'z': - 0.6721866296461084
 			},
 			'orthogVtr': {
-				'x': - 0.40443487496461694,
-				'y': 0.9020343652672153,
-				'z': - 0.15088550556407743
+				'x': - 0.00019292913432417125,
+				'y': 0.9604568474624539,
+				'z': 0.27842881844527906
 			},
 			'minZoom': 0.5
 		}
@@ -45139,14 +45142,14 @@ let allStars =
 		'serialNo': 1401,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8177206590696923,
-				'y': 0.03373067928054989,
-				'z': - 0.5746261088794182
+				'x': - 0.6846435541427089,
+				'y': - 0.2342355624754302,
+				'z': 0.6902151150494014
 			},
 			'orthogVtr': {
-				'x': 0.5644778182511399,
-				'y': 0.242417300585205,
-				'z': - 0.7890492032056149
+				'x': - 0.7201149125922737,
+				'y': 0.07097610597633366,
+				'z': - 0.6902151150494013
 			},
 			'minZoom': 0.5
 		}
@@ -45163,14 +45166,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5804617765183374,
-				'y': 0.6525265329706359,
-				'z': - 0.48710702085937657
+				'x': 0.4824027318811335,
+				'y': 0.8217735381363972,
+				'z': - 0.3032752154271872
 			},
 			'orthogVtr': {
-				'x': 0.2900244657144979,
-				'y': - 0.7246437932727283,
-				'z': - 0.6251217338713566
+				'x': 0.4339788808057642,
+				'y': - 0.5249645277332124,
+				'z': - 0.7321711382159377
 			},
 			'minZoom': 0.5
 		}
@@ -45187,14 +45190,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7214870731465415,
-				'y': - 0.03363678758993255,
-				'z': - 0.6916104176507659
+				'x': - 0.9002776747658421,
+				'y': - 0.24671694197714145,
+				'z': - 0.35865144480352606
 			},
 			'orthogVtr': {
-				'x': 0.5824776513626788,
-				'y': 0.5105862412456931,
-				'z': - 0.6324725100062549
+				'x': 0.22208989029839765,
+				'y': 0.4482861739672809,
+				'z': - 0.8658611822093785
 			},
 			'minZoom': 1.8
 		}
@@ -45211,14 +45214,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12528279781960072,
-				'y': - 0.9187941379693554,
-				'z': 0.374328134934635
+				'x': 0.29369523522985896,
+				'y': - 0.8877817733432306,
+				'z': 0.3543820420433666
 			},
 			'orthogVtr': {
-				'x': 0.991349898036944,
-				'y': 0.10105959155285664,
-				'z': - 0.08373970753060234
+				'x': 0.9550986904873463,
+				'y': 0.25736983492870646,
+				'z': - 0.14678984807583484
 			},
 			'minZoom': 1.8
 		}
@@ -45235,14 +45238,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.028652001620239263,
-				'y': 0.3602157985763293,
-				'z': 0.9324288934064469
+				'x': - 0.06724561390229528,
+				'y': - 0.7047409201939677,
+				'z': 0.7062706724868754
 			},
 			'orthogVtr': {
-				'x': 0.060853003549255553,
-				'y': 0.9317102701956649,
-				'z': - 0.35806826775205214
+				'x': - 0.0014327067792593157,
+				'y': 0.7079404526767921,
+				'z': 0.7062706724868755
 			},
 			'minZoom': 0.5
 		}
@@ -45259,14 +45262,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3235675720818071,
-				'y': 0.16754579239521583,
-				'z': 0.9312531523424465
+				'x': 0.01675520888979279,
+				'y': 0.13270814558310012,
+				'z': 0.9910135271886829
 			},
 			'orthogVtr': {
-				'x': - 0.938026803320232,
-				'y': 0.0723210821933454,
-				'z': - 0.3389327032365132
+				'x': - 0.9921237424964429,
+				'y': 0.12526164446809765,
+				'z': 5.898059818321144e-17
 			},
 			'minZoom': 1.8
 		}
@@ -45284,14 +45287,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.566259828464316,
-				'y': - 0.7971335335305905,
-				'z': - 0.2095899243489497
+				'x': - 0.5365823400709862,
+				'y': - 0.8438479675415144,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.07597768211156287,
-				'y': - 0.3036863744128451,
-				'z': 0.9497378468908859
+				'x': 0.19621975903416783,
+				'y': - 0.12477135872883287,
+				'z': 0.9725892834108005
 			},
 			'minZoom': 0.5
 		}
@@ -45308,14 +45311,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5007466899391257,
-				'y': - 0.03368417906763671,
-				'z': - 0.8649382224156523
+				'x': 0.32883622582060834,
+				'y': 0.23133451317795853,
+				'z': - 0.9156151372715368
 			},
 			'orthogVtr': {
-				'x': 0.8140704568535251,
-				'y': 0.32127563722421565,
-				'z': - 0.48380911132849413
+				'x': 0.8973988482245541,
+				'y': 0.22547062337697857,
+				'z': 0.37926020777197395
 			},
 			'minZoom': 1.8
 		}
@@ -45333,14 +45336,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9349329705712832,
-				'y': 0.04023753418147615,
-				'z': - 0.35253550371806586
+				'x': 0.9228314892425543,
+				'y': 0.04405199347932127,
+				'z': 0.3826767099430887
 			},
 			'orthogVtr': {
-				'x': - 0.3519300506627543,
-				'y': - 0.0214861253873932,
-				'z': - 0.9357796673663883
+				'x': 0.38253949140330856,
+				'y': 0.011837846580610902,
+				'z': - 0.9238633031489192
 			},
 			'minZoom': 0.5
 		}
@@ -45357,14 +45360,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.20944066570659892,
-				'y': - 0.91068075874276,
-				'z': - 0.35608308469244615
+				'x': - 0.41790045888334876,
+				'y': - 0.8316636650060306,
+				'z': 0.3656429334389271
 			},
 			'orthogVtr': {
-				'x': 0.38347498479817094,
-				'y': 0.2584902499210817,
-				'z': - 0.8866395697969831
+				'x': 0.1275839444548854,
+				'y': - 0.45220814008295934,
+				'z': - 0.8827401288941404
 			},
 			'minZoom': 0.5
 		}
@@ -45381,14 +45384,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4831797354397682,
-				'y': 0.5842185616718483,
-				'z': - 0.6520935634235568
+				'x': - 0.452791566023829,
+				'y': 0.8165117870226369,
+				'z': - 0.3581735604295613
 			},
 			'orthogVtr': {
-				'x': 0.010135966046659811,
-				'y': - 0.7410235990190273,
-				'z': - 0.6714024783162397
+				'x': - 0.16895322513948052,
+				'y': - 0.47300719207865694,
+				'z': - 0.8647074672725064
 			},
 			'minZoom': 0.5
 		}
@@ -45405,14 +45408,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8264940150651842,
-				'y': - 0.5526072224435266,
-				'z': - 0.10739134399327369
+				'x': 0.4751972690843266,
+				'y': - 0.8505469624188553,
+				'z': 0.22529407487738465
 			},
 			'orthogVtr': {
-				'x': - 0.39992726868039297,
-				'y': - 0.7106319271088176,
-				'z': 0.5788440583952199
+				'x': - 0.7856346050343802,
+				'y': - 0.2948598698419298,
+				'z': 0.5439080110912816
 			},
 			'minZoom': 0.5
 		}
@@ -45429,14 +45432,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1531390513281468,
-				'y': - 0.9033882446463091,
-				'z': 0.4005472636196333
+				'x': 0.5573912389177984,
+				'y': - 0.07514147871695563,
+				'z': 0.8268426482432502
 			},
 			'orthogVtr': {
-				'x': 0.5523427996843524,
-				'y': 0.41435103122366723,
-				'z': 0.7233468425041583
+				'x': 0.13360068930404148,
+				'y': 0.9910352444880479,
+				'z': 4.85722573273506e-17
 			},
 			'minZoom': 0.5
 		}
@@ -45454,14 +45457,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4195628881487491,
-				'y': 0.11465262504625706,
-				'z': - 0.9004564167455761
+				'x': - 0.049841130567460486,
+				'y': 0.21701115765685983,
+				'z': - 0.9748959017024262
 			},
 			'orthogVtr': {
-				'x': - 0.8811046726404383,
-				'y': - 0.28992118783090304,
-				'z': 0.37363118271619705
+				'x': - 0.9746252217977386,
+				'y': - 0.223842974059292,
+				'z': - 1.8041124150158794e-16
 			},
 			'minZoom': 0.5
 		}
@@ -45478,14 +45481,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9006727766338839,
-				'y': - 0.1444381852120306,
-				'z': 0.40978794526348006
+				'x': 0.900190052332541,
+				'y': - 0.19709697706336782,
+				'z': 0.388343470801325
 			},
 			'orthogVtr': {
-				'x': - 0.01712328205885842,
-				'y': 0.9305974697293985,
-				'z': 0.3656434636975945
+				'x': 0.034095850765080815,
+				'y': 0.9208837177660305,
+				'z': 0.388343470801325
 			},
 			'minZoom': 0.5
 		}
@@ -45503,14 +45506,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0749994780531581,
-				'y': 0.5275327880358732,
-				'z': - 0.8462176054885956
+				'x': 0.5951027226868866,
+				'y': - 0.464145795040815,
+				'z': - 0.6560651114002212
 			},
 			'orthogVtr': {
-				'x': - 0.6080770637564638,
-				'y': 0.696766574671174,
-				'z': 0.3804715823216197
+				'x': - 0.1457236652901075,
+				'y': 0.7405019804010197,
+				'z': - 0.6560651114002214
 			},
 			'minZoom': 0.5
 		}
@@ -45528,14 +45531,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6977256141488465,
-				'y': 0.08037023154049625,
-				'z': - 0.711842393541395
+				'x': 0.8594728427172543,
+				'y': 0.3462148662575082,
+				'z': 0.37608735556226486
 			},
 			'orthogVtr': {
-				'x': - 0.652109230631834,
-				'y': - 0.34007177250010534,
-				'z': - 0.6775726830926662
+				'x': 0.416381932780649,
+				'y': - 0.047365081563658526,
+				'z': - 0.9079551944354518
 			},
 			'minZoom': 0.5
 		}
@@ -45577,14 +45580,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6647461878083237,
-				'y': - 0.44384948631044857,
-				'z': - 0.6009244039779481
+				'x': - 0.44653944060082845,
+				'y': - 0.637480357128935,
+				'z': - 0.6278704661494001
 			},
 			'orthogVtr': {
-				'x': - 0.6544853170672749,
-				'y': 0.7338513383355899,
-				'z': 0.18196478496240096
+				'x': - 0.8190488706116685,
+				'y': 0.5737237554343996,
+				'z': - 1.1102230246251565e-16
 			},
 			'minZoom': 1.8
 		}
@@ -45601,14 +45604,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.10022907390991921,
-				'y': 0.408881404698949,
-				'z': 0.9070667724233836
+				'x': - 0.013869829188588926,
+				'y': 0.0038597679098939454,
+				'z': 0.999896359644319
 			},
 			'orthogVtr': {
-				'x': - 0.24904387574290554,
-				'y': - 0.872327087484715,
-				'z': 0.4207405380937127
+				'x': - 0.2680976447866844,
+				'y': - 0.9633917442348325,
+				'z': 6.071532165918825e-17
 			},
 			'minZoom': 0.5
 		}
@@ -45625,16 +45628,16 @@ let allStars =
 		'serialNo': 1421,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.678127190920345,
-				'y': - 0.16580546436725851,
-				'z': 0.7159972492408331
+				'x': - 0.8216718575780155,
+				'y': 0.48880088671963384,
+				'z': 0.29313657500624757
 			},
 			'orthogVtr': {
-				'x': - 0.48992278515091264,
-				'y': 0.8281711530339612,
-				'z': - 0.2722282238717577
+				'x': 0.15727740123691966,
+				'y': 0.6887906821914355,
+				'z': - 0.7076942950076808
 			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45650,16 +45653,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.24344854594284157,
-				'y': - 0.957896522511336,
-				'z': - 0.15220728510490475
+				'x': 0.5136290059585256,
+				'y': - 0.8580123800027928,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.880720465492333,
-				'y': 0.1525871887507784,
-				'z': 0.4483844460862825
+				'x': 0.7557254641050363,
+				'y': 0.452397340589132,
+				'z': 0.4735141699369811
 			},
-			'minZoom': 1.9
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -45675,14 +45678,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8134348509630256,
-				'y': 0.12852046777966167,
-				'z': - 0.5672796775845731
+				'x': - 0.9827633047733626,
+				'y': - 0.18486829579714043,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.5574183284742781,
-				'y': - 0.4508473844437639,
-				'z': 0.6971523814928545
+				'x': 0.08104157248744016,
+				'y': - 0.43081850924391263,
+				'z': 0.8987923428810549
 			},
 			'minZoom': 0.5
 		}
@@ -45699,14 +45702,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.635581199327181,
-				'y': 0.3035698553779126,
-				'z': - 0.7098463791325949
+				'x': 0.91581938758026,
+				'y': - 0.4015903999501448,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.7020986743558352,
-				'y': - 0.6096681612332794,
-				'z': 0.3679160021611061
+				'x': - 0.2412070869657772,
+				'y': - 0.5500682453874405,
+				'z': 0.7995274020406469
 			},
 			'minZoom': 1.8
 		}
@@ -45724,14 +45727,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.486960095616487,
-				'y': - 0.814742864538907,
-				'z': - 0.3147442294310068
+				'x': 0.5375391558384872,
+				'y': - 0.7718085017049967,
+				'z': - 0.3396517225575852
 			},
 			'orthogVtr': {
-				'x': - 0.7314423378221744,
-				'y': - 0.5773469070919849,
-				'z': 0.3628534901479539
+				'x': - 0.6951184677607353,
+				'y': - 0.6335984715430055,
+				'z': 0.33965172255758497
 			},
 			'minZoom': 0.5
 		}
@@ -45748,16 +45751,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9020717403532441,
-				'y': - 0.31435108937270556,
-				'z': 0.2957194073209644
+				'x': 0.876907255833691,
+				'y': 0.1768458677448969,
+				'z': 0.4469442960009448
 			},
 			'orthogVtr': {
-				'x': 0.18956406773711595,
-				'y': 0.9041476469136295,
-				'z': 0.3828609366382322
+				'x': - 0.2840803146773786,
+				'y': 0.9407577338883879,
+				'z': 0.1851303890288864
 			},
-			'minZoom': 2.3
+			'minZoom': 3.1
 		}
 	},
 	{
@@ -45773,14 +45776,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9731123878979987,
-				'y': 0.17434555398851082,
-				'z': - 0.15051879724437645
+				'x': - 0.9809288317314513,
+				'y': 0.19436724795595073,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.12575119689499054,
-				'y': 0.14535703250591114,
-				'z': 0.9813551699464127
+				'x': 0.023231661133854865,
+				'y': 0.11724509378441052,
+				'z': 0.9928312434167482
 			},
 			'minZoom': 0.5
 		}
@@ -45798,14 +45801,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1003019843286197,
-				'y': 0.4649574275203741,
-				'z': - 0.8796329362486249
+				'x': - 0.15883991757311164,
+				'y': 0.3709449803366179,
+				'z': - 0.9149697820957987
 			},
 			'orthogVtr': {
-				'x': - 0.9274817002538336,
-				'y': - 0.27633692492897577,
-				'z': - 0.25182454132799664
+				'x': - 0.9192674654045838,
+				'y': - 0.3936334933013608,
+				'z': - 1.6653345369377348e-16
 			},
 			'minZoom': 0.5
 		}
@@ -45822,14 +45825,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.14951413552967374,
-				'y': - 0.9045063978269362,
-				'z': 0.39939166186458447
+				'x': 0.505742686022082,
+				'y': - 0.7720270869930305,
+				'z': 0.38496559909195194
 			},
 			'orthogVtr': {
-				'x': - 0.9867341824079536,
-				'y': 0.11065258901254951,
-				'z': - 0.1187924989741658
+				'x': - 0.8603622254554462,
+				'y': - 0.4840970936848266,
+				'z': 0.15945797219097016
 			},
 			'minZoom': 0.5
 		}
@@ -45847,16 +45850,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.48119692891427446,
-				'y': 0.05157623576541881,
-				'z': - 0.8750939421043554
+				'x': - 0.6806772726143279,
+				'y': 0.2725274987409002,
+				'z': - 0.6800053036383973
 			},
 			'orthogVtr': {
-				'x': - 0.6565921152577974,
-				'y': 0.6402044796284507,
-				'z': 0.39877941075857526
+				'x': - 0.4464774806880609,
+				'y': 0.5815931965404117,
+				'z': 0.6800053036383971
 			},
-			'minZoom': 1.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45871,14 +45874,14 @@ let allStars =
 		'serialNo': 1431,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3764903062404147,
-				'y': - 0.4807343487474921,
-				'z': 0.7919277335977845
+				'x': 0.20498679377985018,
+				'y': - 0.4161907262132566,
+				'z': 0.885870020821305
 			},
 			'orthogVtr': {
-				'x': - 0.7983293822836136,
-				'y': 0.2653479458182356,
-				'z': 0.5406113807835595
+				'x': - 0.8585191714144736,
+				'y': 0.3581903485993373,
+				'z': 0.36693937712392066
 			},
 			'minZoom': 0.5
 		}
@@ -45895,14 +45898,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4215654407228385,
-				'y': 0.8346092633230024,
-				'z': - 0.3545559994748282
+				'x': - 0.6329372455062625,
+				'y': 0.28749457580781534,
+				'z': - 0.7188444283237018
 			},
 			'orthogVtr': {
-				'x': - 0.4812593456292919,
-				'y': - 0.5373118093645557,
-				'z': - 0.6925932874074462
+				'x': - 0.09337248962258889,
+				'y': - 0.9500649829292004,
+				'z': - 0.29775511144801203
 			},
 			'minZoom': 1.8
 		}
@@ -45919,14 +45922,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5179461782683774,
-				'y': 0.6945149935135032,
-				'z': 0.49938029616928337
+				'x': - 0.14828596416982098,
+				'y': 0.8746635871298685,
+				'z': 0.46149201746003987
 			},
 			'orthogVtr': {
-				'x': - 0.8055563381082445,
-				'y': - 0.5924053268363385,
-				'z': - 0.011615286030355304
+				'x': - 0.9461503740312154,
+				'y': - 0.2612637686864393,
+				'z': 0.19115625255886964
 			},
 			'minZoom': 0.5
 		}
@@ -45943,14 +45946,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0758832066970172,
-				'y': 0.009840561632556949,
-				'z': - 0.9970681532814766
+				'x': 0.010315401560120042,
+				'y': 0.03143780438489909,
+				'z': - 0.9994524785832044
 			},
 			'orthogVtr': {
-				'x': 0.9471797774372676,
-				'y': - 0.3131934139727594,
-				'z': 0.06899532345004754
+				'x': 0.9501586100938028,
+				'y': - 0.31176692522558136,
+				'z': - 1.8214596497756474e-16
 			},
 			'minZoom': 1.8
 		}
@@ -45967,14 +45970,14 @@ let allStars =
 		'serialNo': 1435,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7151701472124529,
-				'y': - 0.1921897123802907,
-				'z': - 0.6720080170587993
+				'x': 0.7749878927883913,
+				'y': - 0.5377624209311703,
+				'z': - 0.33197190342806976
 			},
 			'orthogVtr': {
-				'x': 0.3064113438772962,
-				'y': - 0.7779316798586143,
-				'z': 0.5485748716589777
+				'x': - 0.0689203681938878,
+				'y': - 0.5940758896864198,
+				'z': 0.8014510715828557
 			},
 			'minZoom': 0.5
 		}
@@ -45991,14 +45994,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.19642257175664657,
-				'y': 0.47632465971555105,
-				'z': - 0.857049002012936
+				'x': 0.0459212403791579,
+				'y': - 0.6024931141034034,
+				'z': 0.796801912108664
 			},
 			'orthogVtr': {
-				'x': 0.847035045234123,
-				'y': - 0.5227244686281843,
-				'z': - 0.09638859913189812
+				'x': - 0.8682980100359019,
+				'y': 0.3703081136212605,
+				'z': 0.33004615852022345
 			},
 			'minZoom': 1.8
 		}
@@ -46016,14 +46019,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1855025336518691,
-				'y': - 0.12357252057408247,
-				'z': 0.9748428807596151
+				'x': - 0.8837708031966817,
+				'y': - 0.2765914247004644,
+				'z': 0.3774206555016029
 			},
 			'orthogVtr': {
-				'x': 0.9554434289451118,
-				'y': 0.25448372816973175,
-				'z': - 0.1495522857813992
+				'x': 0.4077162043906864,
+				'y': - 0.05940807627221456,
+				'z': 0.9111740652317136
 			},
 			'minZoom': 0.5
 		}
@@ -46040,16 +46043,16 @@ let allStars =
 		'serialNo': 1438,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4080539355333873,
-				'y': 0.4460817377029308,
-				'z': - 0.7965570092489602
+				'x': 0.19166856340969174,
+				'y': 0.539965511380828,
+				'z': - 0.8195733086916058
 			},
 			'orthogVtr': {
-				'x': 0.8708205768038262,
-				'y': - 0.4521882170943795,
-				'z': 0.1928661176465635
+				'x': 0.9423903931437858,
+				'y': - 0.3345150922010859,
+				'z': - 1.6653345369377348e-16
 			},
-			'minZoom': 6.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -46064,14 +46067,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.868290579855348,
-				'y': 0.09371746931890301,
-				'z': 0.48712267949555
+				'x': 0.7374503651877347,
+				'y': 0.42947031476428094,
+				'z': 0.5212698030969627
 			},
 			'orthogVtr': {
-				'x': - 0.20776439681100053,
-				'y': 0.9604167078283985,
-				'z': 0.18556320416995947
+				'x': - 0.5032509657539188,
+				'y': 0.8641403042722566,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 1.8
 		}
@@ -46088,14 +46091,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6266805186996799,
-				'y': - 0.7784657083431229,
-				'z': 0.035534045873502014
+				'x': 0.5961041563045784,
+				'y': - 0.42540551264370835,
+				'z': - 0.6809478575109482
 			},
 			'orthogVtr': {
-				'x': - 0.23150414427144703,
-				'y': - 0.14243781205769976,
-				'z': 0.9623498848554826
+				'x': 0.3016330157143967,
+				'y': - 0.6673286590446184,
+				'z': 0.6809478575109479
 			},
 			'minZoom': 1.8
 		}
@@ -46112,14 +46115,14 @@ let allStars =
 		'serialNo': 1441,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.16510906689928553,
-				'y': - 0.5467002761435859,
-				'z': 0.8208884236558426
+				'x': - 0.357559950409633,
+				'y': - 0.39395566650483677,
+				'z': 0.846728890904161
 			},
 			'orthogVtr': {
-				'x': - 0.8055461155943384,
-				'y': 0.554980580787523,
-				'z': 0.2075861522347202
+				'x': - 0.740483916222723,
+				'y': 0.6720740806008361,
+				'z': 5.551115123125783e-17
 			}
 		}
 	},
@@ -46135,16 +46138,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8690674747788153,
-				'y': - 0.4928849313499168,
-				'z': - 0.04226308944884407
+				'x': 0.8820602794988309,
+				'y': - 0.47113656547804084,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.28518028007313434,
-				'y': 0.42935892059911474,
-				'z': 0.8569265576228641
+				'x': 0.24202423678520796,
+				'y': 0.45311695501206395,
+				'z': 0.85796811938972
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4
 		}
 	},
 	{
@@ -46160,14 +46163,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18558449886147926,
-				'y': - 0.9124071500069917,
-				'z': - 0.36478978384605604
+				'x': 0.21770790042382798,
+				'y': - 0.6848763451101213,
+				'z': - 0.6953759141656048
 			},
 			'orthogVtr': {
-				'x': 0.11959589907701126,
-				'y': 0.3894522863190202,
-				'z': - 0.9132490008781006
+				'x': 0.03671587377080515,
+				'y': 0.7177076581809585,
+				'z': - 0.6953759141656051
 			},
 			'minZoom': 0.5
 		}
@@ -46184,16 +46187,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6094908320576652,
-				'y': - 0.674267173777432,
-				'z': 0.4169948488936635
+				'x': - 0.29856550323750963,
+				'y': - 0.6583472601397676,
+				'z': - 0.690968541500258
 			},
 			'orthogVtr': {
-				'x': 0.09850145094638199,
-				'y': 0.4575009480638478,
-				'z': 0.8837365821794058
+				'x': - 0.5404074855860346,
+				'y': - 0.4801272999732325,
+				'z': 0.6909685415002578
 			},
-			'minZoom': 1.8
+			'minZoom': 2.7
 		}
 	},
 	{
@@ -46208,14 +46211,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4100456642467848,
-				'y': - 0.8099494419608853,
-				'z': - 0.4193381150094318
+				'x': - 0.4874533188048099,
+				'y': - 0.6246522454157332,
+				'z': - 0.6100810063288803
 			},
 			'orthogVtr': {
-				'x': - 0.3395406623193631,
-				'y': 0.5622801123682689,
-				'z': - 0.7540246772267172
+				'x': - 0.21404338373805262,
+				'y': 0.7628804595706365,
+				'z': - 0.6100810063288803
 			},
 			'minZoom': 1.8
 		}
@@ -46232,16 +46235,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7640691407979301,
-				'y': - 0.6218076246996466,
-				'z': - 0.17191168065520332
+				'x': 0.5816339928011827,
+				'y': - 0.813450612156727,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.46343270539542264,
-				'y': - 0.7144046854752073,
-				'z': 0.5242671770585585
+				'x': - 0.6784345383070951,
+				'y': - 0.4850947106961611,
+				'z': 0.5517333585044921
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -46256,14 +46259,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9140657759488431,
-				'y': 0.38580467451506917,
-				'z': - 0.1250540297685816
+				'x': 0.9848567095995588,
+				'y': 0.14755207712130852,
+				'z': 0.09102552440891244
 			},
 			'orthogVtr': {
-				'x': - 0.39221953196040454,
-				'y': - 0.9193644853496831,
-				'z': 0.030541477149504836
+				'x': - 0.13931857582149312,
+				'y': 0.9860551142492763,
+				'z': - 0.0910255244089124
 			},
 			'minZoom': 1.8
 		}
@@ -46280,14 +46283,14 @@ let allStars =
 		'serialNo': 1448,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9153341026684358,
-				'y': - 0.02703158838870595,
-				'z': - 0.40178697554967235
+				'x': 0.5378100425559909,
+				'y': 0.3707544615962674,
+				'z': - 0.7571667500177125
 			},
 			'orthogVtr': {
-				'x': 0.29480072621461456,
-				'y': - 0.6347131900657184,
-				'z': 0.7143050456072217
+				'x': 0.7971852644212749,
+				'y': - 0.5158804799763981,
+				'z': 0.3136287368352956
 			}
 		}
 	},
@@ -46303,14 +46306,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.12222345347065386,
-				'y': 0.9116771997414264,
-				'z': - 0.3923086933695694
+				'x': 0.023145322559834654,
+				'y': 0.9248925500890821,
+				'z': 0.3795234707278536
 			},
 			'orthogVtr': {
-				'x': 0.08656565221539886,
-				'y': - 0.4035580129871011,
-				'z': - 0.9108497779603539
+				'x': 0.14797458824193996,
+				'y': 0.37227430365817626,
+				'z': - 0.9162507102700921
 			},
 			'minZoom': 1.8
 		}
@@ -46328,16 +46331,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5791954379554,
-				'y': - 0.7910978203954033,
-				'z': 0.1967152338211122
+				'x': - 0.43621492976704285,
+				'y': - 0.8998425056910426,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.4637106725919039,
-				'y': 0.518199292017838,
-				'z': 0.7186389259402637
+				'x': - 0.6001762060197967,
+				'y': 0.290946271042975,
+				'z': 0.7450763646055825
 			},
-			'minZoom': 0.5
+			'minZoom': 0.7
 		}
 	},
 	{
@@ -46352,14 +46355,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.03726572551825166,
-				'y': - 0.44913764957986996,
-				'z': - 0.8926850718094643
+				'x': 0.2645989207107261,
+				'y': - 0.4955090726130872,
+				'z': - 0.8273198717043108
 			},
 			'orthogVtr': {
-				'x': 0.9726298057228165,
-				'y': - 0.2213261667682343,
-				'z': 0.07075301352787844
+				'x': 0.9366882536028324,
+				'y': - 0.07197679712635578,
+				'z': 0.34268711128069473
 			},
 			'minZoom': 1.8
 		}
@@ -46376,14 +46379,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9663428019381523,
-				'y': 0.2391006256709728,
-				'z': 0.09493408211001218
+				'x': - 0.5222012998817713,
+				'y': 0.8478160169079292,
+				'z': - 0.09227027623326226
 			},
 			'orthogVtr': {
-				'x': - 0.21363899783445253,
-				'y': - 0.9514383685912632,
-				'z': 0.22163801428610283
+				'x': - 0.8406936627899467,
+				'y': - 0.4935707445728818,
+				'z': 0.2227601522862532
 			},
 			'minZoom': 1.8
 		}
@@ -46400,16 +46403,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9011484382286756,
-				'y': - 0.007661168809718788,
-				'z': 0.4334429590736111
+				'x': 0.13923985437610903,
+				'y': 0.9258019506970114,
+				'z': 0.35142995182387105
 			},
 			'orthogVtr': {
-				'x': - 0.1087694211989341,
-				'y': 0.9638651304537791,
-				'z': 0.24317323723503892
+				'x': - 0.8969456826716165,
+				'y': 0.26830100875289253,
+				'z': - 0.3514299518238709
 			},
-			'minZoom': 1.9
+			'minZoom': 2.8
 		}
 	},
 	{
@@ -46425,14 +46428,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5161253166298222,
-				'y': 0.8564893668503701,
-				'z': - 0.006373539520386923
+				'x': - 0.9552100915392645,
+				'y': 0.23098953923547683,
+				'z': 0.18497976588084428
 			},
 			'orthogVtr': {
-				'x': - 0.8275570066672955,
-				'y': - 0.4967443961950853,
-				'z': 0.26152324096463403
+				'x': - 0.19700158063304515,
+				'y': - 0.9627942996521893,
+				'z': 0.18497976588084433
 			},
 			'minZoom': 0.5
 		}
@@ -46450,14 +46453,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8356197919634183,
-				'y': 0.28326234113144333,
-				'z': - 0.4706399997617578
+				'x': - 0.20331509240283535,
+				'y': 0.7378569780928168,
+				'z': - 0.6436070641944222
 			},
 			'orthogVtr': {
-				'x': - 0.5205042045223083,
-				'y': 0.6821119322704626,
-				'z': - 0.5136133613223618
+				'x': - 0.9632486889934571,
+				'y': - 0.03288345980499831,
+				'z': 0.26659077482846105
 			},
 			'minZoom': 0.5
 		}
@@ -46475,14 +46478,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6208893780256425,
-				'y': 0.10261674115600894,
-				'z': - 0.7771526135125918
+				'x': 0.2669431174908216,
+				'y': - 0.3354392818299899,
+				'z': - 0.903449976606155
 			},
 			'orthogVtr': {
-				'x': - 0.6689854432395647,
-				'y': 0.44739386427256267,
-				'z': 0.5935462972210572
+				'x': - 0.8728038239122163,
+				'y': 0.31332403923030866,
+				'z': - 0.3742212332359256
 			},
 			'minZoom': 1.3
 		}
@@ -46499,14 +46502,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9008253267716982,
-				'y': 0.3971184993216722,
-				'z': - 0.17552956486918744
+				'x': - 0.8919930977183529,
+				'y': 0.45204901683646764,
+				'z': 1.1723879737390352e-16
 			},
 			'orthogVtr': {
-				'x': 0.0351204283283649,
-				'y': - 0.3363054773450591,
-				'z': - 0.941097859641464
+				'x': - 0.13064466105479242,
+				'y': - 0.25779092880271787,
+				'z': - 0.9573274306969953
 			},
 			'minZoom': 1.8
 		}
@@ -46524,27 +46527,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.05620768433218044,
-				'y': 0.9843736330560036,
-				'z': - 0.16688093589783884
+				'x': 0.5526182789734719,
+				'y': 0.3492289846683105,
+				'z': 0.7567378370426175
 			},
 			'orthogVtr': {
-				'x': - 0.5731445296316572,
-				'y': - 0.1686738400683106,
-				'z': - 0.8019067800124379
+				'x': - 0.1620709516510521,
+				'y': 0.935671646490801,
+				'z': - 0.3134510752639333
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.16464523031286804,
-				'y': - 0.9750840284587962,
-				'z': - 0.1486710650388581
+				'x': - 0.448530849170702,
+				'y': - 0.6807115483405445,
+				'z': - 0.5791820657600059
 			},
 			'orthogVtr': {
-				'x': 0.5518567783038479,
-				'y': - 0.21599409997458524,
-				'z': 0.8054816230158615
+				'x': 0.3612118948302902,
+				'y': - 0.730803736809743,
+				'z': 0.5791820657600055
 			},
 			'minZoom': 0.5
 		}
@@ -46561,14 +46564,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6781066411179846,
-				'y': 0.3755189474591244,
-				'z': - 0.6317886540377852
+				'x': 0.462653362672967,
+				'y': 0.4900026587248366,
+				'z': - 0.7388161208649874
 			},
 			'orthogVtr': {
-				'x': - 0.7248150821304361,
-				'y': 0.4840431928728752,
-				'z': - 0.4902502260577568
+				'x': - 0.878144285422084,
+				'y': 0.3677086984420787,
+				'z': - 0.3060276573621581
 			},
 			'minZoom': 1.8
 		}
@@ -46586,16 +46589,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9644610283086029,
-				'y': - 0.25165016377044114,
-				'z': - 0.08054265918271099
+				'x': - 0.9858702454715824,
+				'y': - 0.14027876825240926,
+				'z': - 0.09155176825921378
 			},
 			'orthogVtr': {
-				'x': 0.2432352606457073,
-				'y': - 0.9646555216159081,
-				'z': 0.10137224765464767
+				'x': 0.13194061634415272,
+				'y': - 0.9870207431899981,
+				'z': 0.09155176825921373
 			},
-			'minZoom': 1.6
+			'minZoom': 2.4
 		}
 	},
 	{
@@ -46611,14 +46614,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.715207606668341,
-				'y': - 0.6867023542938642,
-				'z': 0.13006904309253628
+				'x': 0.890793320055372,
+				'y': 0.04325219020139598,
+				'z': - 0.45234556368722156
 			},
 			'orthogVtr': {
-				'x': 0.5961617803435633,
-				'y': 0.5022709126095009,
-				'z': - 0.626350590327823
+				'x': - 0.27095765337666883,
+				'y': 0.8496854953976201,
+				'z': - 0.45234556368722173
 			},
 			'minZoom': 0.5
 		}
@@ -46641,8 +46644,8 @@ let allStars =
 				'z': 0
 			},
 			'orthogVtr': {
-				'x': 0.23216469006618823,
-				'y': - 0.3797221099791068,
+				'x': 0.23216469006618817,
+				'y': - 0.37972210997910677,
 				'z': 0.8954946542997819
 			},
 			'minZoom': 0.5
@@ -46661,14 +46664,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9186363621084392,
-				'y': - 0.2966438506517993,
-				'z': - 0.2609782751162352
+				'x': 0.8150629089871295,
+				'y': - 0.4474043209324046,
+				'z': 0.3681057293828122
 			},
 			'orthogVtr': {
-				'x': - 0.15116103408003065,
-				'y': 0.34640387419918917,
-				'z': - 0.9258264943906326
+				'x': 0.4499054105091536,
+				'y': 0.08844541707035314,
+				'z': - 0.8886858442632253
 			},
 			'minZoom': 0.5
 		}
@@ -46686,14 +46689,14 @@ let allStars =
 		'serialNo': 1464,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.15989653061849723,
-				'y': - 0.8344551476121027,
-				'z': 0.5273686624362808
+				'x': 0.8117181392252838,
+				'y': - 0.5840493664517091,
+				'z': 0
 			},
 			'orthogVtr': {
-				'x': - 0.9062009386872825,
-				'y': 0.08777119903958397,
-				'z': 0.4136376135477067
+				'x': - 0.433452078359519,
+				'y': - 0.6024163961119747,
+				'z': 0.6702341243634748
 			},
 			'minZoom': 0.5
 		}
@@ -46711,16 +46714,16 @@ let allStars =
 		'serialNo': 1465,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3382039625206852,
-				'y': - 0.7246880292506452,
-				'z': 0.6003710019613897
+				'x': 0.8881684539585752,
+				'y': 0.12294194910717121,
+				'z': 0.4427663882258499
 			},
 			'orthogVtr': {
-				'x': - 0.8270051168182793,
-				'y': - 0.5333139110011846,
-				'z': - 0.17787301394254557
+				'x': - 0.09734567736239176,
+				'y': - 0.8913370544055114,
+				'z': 0.44276638822584996
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -46736,14 +46739,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5139998969114734,
-				'y': 0.13861728962410338,
-				'z': 0.8465160087040658
+				'x': - 0.5176332026121298,
+				'y': 0.12368171740327859,
+				'z': 0.846616028866502
 			},
 			'orthogVtr': {
-				'x': - 0.24032432951903365,
-				'y': - 0.9706054138009964,
-				'z': 0.01301335242831099
+				'x': - 0.2323952343256815,
+				'y': - 0.9726214346099473,
+				'z': 5.551115123125783e-17
 			},
 			'minZoom': 0.5
 		}
@@ -46761,16 +46764,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5440730980991422,
-				'y': 0.5954481568560172,
-				'z': - 0.5911226238451489
+				'x': - 0.39671829934977054,
+				'y': 0.588400872773108,
+				'z': 0.7045558912399148
 			},
 			'orthogVtr': {
-				'x': 0.31885012293334053,
-				'y': - 0.5049381623181456,
-				'z': - 0.80210476331971
+				'x': - 0.4901994776933477,
+				'y': 0.5131329926912696,
+				'z': - 0.7045558912399148
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4
 		}
 	}
 ];

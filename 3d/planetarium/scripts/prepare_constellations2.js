@@ -65,6 +65,9 @@ for ( let idx = 0; idx < len; idx ++ ) {
 	let star = allStars[ idx ];
 
 	let letterLabel = star.letterLabel;
+
+	// Because the stars don't yet have label vectors, this command
+	// will create them.
 	createLabelData( starData, 'letterLabel', letterLabel );
 
 	let shortNameLabel = star.shortNameLabel;

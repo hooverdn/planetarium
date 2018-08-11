@@ -33,6 +33,7 @@ import { distance } from './Star.js';
 import StarLabel from './StarLabel.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
+import Utils from './Utils.js';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
@@ -222,7 +223,7 @@ class LabeledStar extends DecoratedStar {
 	}
 
 
-	computeLabelVectors( shortName ) {
+	computeLabelVectors( shortName, strong ) {
 
 		let label;
 		label = shortName ? this.shortNameLabel : this.letterLabel;
@@ -243,7 +244,13 @@ class LabeledStar extends DecoratedStar {
 		let xVtr = new Vector3();
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+		// if ( this.getWellKnownName() === 'Aldebaran' ) {
 
+		// 	console.log( 'normal ' + Utils.vectorToString( this.normal ) );
+		// 	console.log( 'xVtr ' + Utils.vectorToString( xVtr ) );
+		// 	console.log( 'yVtr ' + Utils.vectorToString( yVtr ) );
+
+		// }
 		let nearbyStars = [];
 
 		this.findNearbyStars( label, shortName ? mainStars : allStars, nearbyStars );
@@ -269,24 +276,32 @@ class LabeledStar extends DecoratedStar {
 
 				return star.getPosition();
 
-			}
+			},
+			// "strong" distances mean using distance between line
+			// segs instead of just endpoints
+			strong
 		);
 
 		// look for a good place to start the optimization
 		let val = f( [ 0 ] );
+		// if ( this.getWellKnownName() === 'Aldebaran' ) console.log( 'val 0 = ' + val );
 		let start = 0;
 		let cand = 0;
 		for ( let idx = 1; idx < 16; idx ++ ) {
 
-			cand += Math.PI / 2;
+			cand = idx * Math.PI / 8;
 			let val2 = f( [ cand ] );
+
+			// if ( this.getWellKnownName() === 'Aldebaran' ) console.log( 'val ' + idx + ' = ' + val2 );
 			if ( val2 < val ) {
 
+				val = val2;
 				start = cand;
 
 			}
 
 		}
+		// if ( this.getWellKnownName() === 'Aldebaran' ) console.log( 'cand = ' + start );
 
 		let result = numeric.uncmin( f, [ start ] );
 
@@ -408,15 +423,15 @@ class LabeledStar extends DecoratedStar {
 			let star = allStars[ idx ];
 
 			// main first because it comes first when cycling through labels
-			if ( star.main ) star.computeLabelVectors( true );
-			star.computeLabelVectors( false );
+			if ( star.main ) star.computeLabelVectors( true, true );
+			star.computeLabelVectors( false, true );
 
 		}
 
 	}
 
 	// Could perhaps be in DecoratedStar, but is a mate with initStars,
-	// which is better herere.
+	// which is better here.
 	static updateStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
@@ -434,8 +449,7 @@ class LabeledStar extends DecoratedStar {
 				baseRadius
 			);
 
-			// should it be brightness instead of radius?
-			if ( allStars[ idx ].radius < .01 ) {
+			if ( allStars[ idx ].getBrightness() < .01 ) {
 
 				allStars[ idx ].removeFromGroup();
 

@@ -154,7 +154,7 @@ class ShadowStar {
 
 		}
 
-		let result = numeric.uncmin( f, [ start ], 1000000 );
+		let result = numeric.uncmin( f, [ start ], 1 );
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
