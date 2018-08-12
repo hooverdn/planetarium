@@ -1,18 +1,3 @@
-// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/
-// but with the orange more orange, sky blue lighter.
-let colors = [
-
-	'rgb(0,114,178)', // blue
-	'rgb(230,100,0)', // orange
-	'rgb(96,190,243)', // sky blue
-	'rgb(204,121,167)', // reddish purple
-	'rgb(240,228,66)', // yellow
-	'rgb(0,158,115)', // bluish green
-	'green', // for planets
-	'grey', // for stars without constellation
-
-];
-
 let constellations =
 {
 	'And': {
@@ -34,7 +19,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 3,
+		'color': 1,
 		'stars': [
 			56,
 			58,
@@ -90,7 +75,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			691,
 			901,
@@ -131,7 +116,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			417,
 			444,
@@ -173,7 +158,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			156,
 			164,
@@ -242,7 +227,7 @@ let constellations =
 			'Sge',
 			'Sgr'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			11,
 			117,
@@ -338,7 +323,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			49,
 			104,
@@ -379,7 +364,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			5,
 			41,
@@ -494,7 +479,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			834,
 			1163,
@@ -574,7 +559,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			296,
 			482,
@@ -654,7 +639,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			0,
 			22,
@@ -706,7 +691,7 @@ let constellations =
 			'Hya',
 			'Mon'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			7,
 			153,
@@ -743,7 +728,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			143,
 			184,
@@ -850,7 +835,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			63,
 			72,
@@ -908,7 +893,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			3,
 			10,
@@ -1039,7 +1024,7 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			51,
 			93,
@@ -1099,7 +1084,7 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			540,
 			580,
@@ -1138,7 +1123,7 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			207,
 			555,
@@ -1213,7 +1198,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			648,
 			751,
@@ -1250,7 +1235,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			573,
 			581,
@@ -1292,7 +1277,7 @@ let constellations =
 			'Her',
 			'Ser'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			67,
 			344,
@@ -1331,7 +1316,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			100,
 			105,
@@ -1407,7 +1392,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			12,
 			18,
@@ -1458,7 +1443,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			19,
 			70,
@@ -1531,7 +1516,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			338,
 			391,
@@ -1570,7 +1555,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			231,
 			383,
@@ -1637,7 +1622,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			71,
 			118,
@@ -1745,7 +1730,7 @@ let constellations =
 			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 5,
+		'color': 3,
 		'stars': [
 			8,
 			126,
@@ -1814,7 +1799,7 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			406,
 			849,
@@ -1853,7 +1838,7 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			16,
 			23,
@@ -1913,7 +1898,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			30,
 			55,
@@ -2027,7 +2012,7 @@ let constellations =
 			'Hyi',
 			'Ret'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			431,
 			1207,
@@ -2077,7 +2062,7 @@ let constellations =
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 1,
+		'color': 5,
 		'stars': [
 			48,
 			169,
@@ -2142,7 +2127,7 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			135,
 			147,
@@ -2185,7 +2170,7 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			193,
 			346,
@@ -2224,7 +2209,7 @@ let constellations =
 			'Cyg',
 			'Peg'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			381,
 			602,
@@ -2267,7 +2252,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			21,
 			50,
@@ -2330,7 +2315,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			402,
 			624,
@@ -2372,7 +2357,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			99,
 			133,
@@ -2417,7 +2402,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			102,
 			124,
@@ -2570,7 +2555,7 @@ let constellations =
 			'delta^2',
 			'zeta^1'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			4,
 			223,
@@ -2613,7 +2598,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			1191,
 			1246,
@@ -2648,7 +2633,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			973,
 			996,
@@ -2735,7 +2720,7 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			113,
 			182,
@@ -2774,7 +2759,7 @@ let constellations =
 			'Sco',
 			'TrA'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			515,
 			857,
@@ -2855,7 +2840,7 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			59,
 			86,
@@ -2915,7 +2900,7 @@ let constellations =
 			'Mon',
 			'Tau'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			6,
 			9,
@@ -2983,7 +2968,7 @@ let constellations =
 			'TrA',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			45,
 			265,
@@ -3093,7 +3078,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 5,
+		'color': 0,
 		'stars': [
 			35,
 			60,
@@ -3201,7 +3186,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			218,
 			436,
@@ -3240,7 +3225,7 @@ let constellations =
 			'Peg',
 			'Tri'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			333,
 			359,
@@ -3299,7 +3284,7 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			17,
 			614,
@@ -3343,7 +3328,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			66,
 			115,
@@ -3394,7 +3379,7 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			351,
 			497,
@@ -3469,7 +3454,7 @@ let constellations =
 			'Her',
 			'Vul'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			288,
 			349,
@@ -3512,7 +3497,7 @@ let constellations =
 			'Sco',
 			'Tel'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			34,
 			52,
@@ -3576,7 +3561,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			15,
 			25,
@@ -3630,7 +3615,7 @@ let constellations =
 			'Phe',
 			'PsA'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			712,
 			779,
@@ -3721,7 +3706,7 @@ let constellations =
 			'Vir',
 			'Vul'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			103,
 			215,
@@ -3767,7 +3752,7 @@ let constellations =
 			'Hya',
 			'Leo'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			877,
 			1250,
@@ -3804,7 +3789,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 4,
+		'color': 2,
 		'stars': [
 			13,
 			27,
@@ -3921,7 +3906,7 @@ let constellations =
 			'Per',
 			'Psc'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			173,
 			263,
@@ -3957,7 +3942,7 @@ let constellations =
 			'Cir',
 			'Nor'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			42,
 			139,
@@ -4107,7 +4092,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			46,
 			54,
@@ -4150,7 +4135,7 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			32,
 			44,
@@ -4192,7 +4177,7 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			14,
 			121,
@@ -4255,7 +4240,7 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			394,
 			398,
@@ -47243,4 +47228,4 @@ let mainStars =
 	1458
 ];
 
-export { colors, constellations, allStars, mainStars };
+export { constellations, allStars, mainStars };

@@ -24,7 +24,7 @@
 
 import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
-import { colors, constellations } from './constellations.js';
+import { constellations } from './constellations.js';
 
 // These belong somewhere else, DecoratedStar, mayube
 const unit = 1.0000;	 // stands for 1 AU; might it just as well be 1.0?
@@ -197,35 +197,6 @@ class Star {
 		} else {
 
 			return '';
-
-		}
-
-	}
-
-	getNameColorCode() {
-
-		if ( this.constell ) {
-
-			return constellations[ this.constell ].color;
-
-		} else {
-
-			return colors.length - 1;
-
-		}
-
-	}
-
-
-	getConstellationColor() {
-
-		if ( this.constell ) {
-
-			return constellations[ this.constell ].color;
-
-		} else {
-
-			return colors[ colors.length - 1 ];
 
 		}
 

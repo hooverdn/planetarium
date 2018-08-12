@@ -36,7 +36,8 @@ import DecoratedPlanet, {
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
-import LabeledStar from './LabeledStar';
+import StarLabel from './StarLabel.js';
+import LabeledStar from './LabeledStar.js';
 import ShadowStar from './ShadowStar.js';
 
 import LabelManager from './LabelManager.js';
@@ -139,6 +140,7 @@ function init( window, isMobile, isApple ) {
 
 	let bands = new Bands( group, isMobile );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
+	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
 	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
@@ -786,6 +788,13 @@ function init( window, isMobile, isApple ) {
 		render();
 
 	} );
+	ssettings.addListener( 'view', 'colorblind', function ( val ) {
+
+		SettingsControl.setBoolean( 'view', 'colorblind', val );
+		StarLabel.setColorScheme( val );
+		render();
+
+	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
 		viewer.rotateDegrees(
@@ -793,6 +802,7 @@ function init( window, isMobile, isApple ) {
 			ssettings.get( 'view', 'rotation' )
 		);
 		bands.setVisible( ssettings.get( 'view', 'lines' ) );
+		StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		viewer.updateProjectionMatrix();

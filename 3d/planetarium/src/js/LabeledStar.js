@@ -27,13 +27,13 @@ import {
 	Vector3,
 } from 'three';
 import { ssettings, } from './SSettings.js';
-import { allStars, mainStars } from './constellations.js';
+import { constellations, allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { distance } from './Star.js';
-import StarLabel from './StarLabel.js';
+import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
-import Utils from './Utils.js';
+//import Utils from './Utils.js';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
@@ -45,7 +45,7 @@ class LabeledStar extends DecoratedStar {
 		super( starData, zoom, colorLevel, baseBrightness, baseRadius );
 
 		let letter = this.getLetter();
-		let colorCode = this.getNameColorCode();
+		let colorCode = this.getLabelColorCode();
 
 		// normal vector to represent tangent plane at this star
 		this.normal = new Vector3();
@@ -685,6 +685,20 @@ class LabeledStar extends DecoratedStar {
 				}
 
 			}
+
+		}
+
+	}
+
+	getLabelColorCode() {
+
+		if ( this.constell ) {
+
+			return constellations[ this.constell ].color;
+
+		} else {
+
+			return noConstellationColorCode;
 
 		}
 

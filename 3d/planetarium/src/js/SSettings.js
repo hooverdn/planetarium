@@ -225,6 +225,7 @@ var defaultSettings = {
 		rotation: 0,
 		zoom: 1,
 		lines: true,
+		colorblind: false,
 	},
 	planets: {
 		planetmag: 40,

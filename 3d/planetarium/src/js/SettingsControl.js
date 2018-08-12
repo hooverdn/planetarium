@@ -112,7 +112,7 @@ class SettingsControl {
 
 		value = value || ssettings.get( section, item );
 		var elem = document.getElementById( item );
-		if ( elem ) elem.value = value ? 'true' : 'false';
+		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
 	}
 
@@ -217,6 +217,7 @@ class SettingsControl {
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'zoom' );
 		SettingsControl.setBoolean( 'view', 'lines' );
+		SettingsControl.setBoolean( 'view', 'colorblind' );
 
 	}
 

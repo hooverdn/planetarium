@@ -36,7 +36,6 @@ import {
 
 import Text from './Text.js';
 import Geometry from './Geometry.js';
-import { colors } from './constellations.js';
 
 let log2 = Math.log2;
 if ( ! log2 ) {
@@ -49,6 +48,38 @@ if ( ! log2 ) {
 	};
 
 }
+
+// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/
+// but with the orange more orange, sky blue lighter.
+const colorBlindFriendlyColors = [
+
+	'rgb(0,114,178)', // blue
+	'rgb(230,100,0)', // orange
+	'rgb(96,190,243)', // sky blue
+	'rgb(204,121,167)', // reddish purple
+	'rgb(240,228,66)', // yellow
+	'rgb(0,158,115)', // bluish green
+	'green', // for planets
+	'grey', // for stars without constellation
+
+];
+
+const naturalColors = [
+
+	'hsl(0,100%,54%)',
+	'hsl(60,100%,52%)',
+	'hsl(105,100%,52%)',
+	'hsl(180,100%,52%)',
+	'hsl(230,100%,60%)',
+	'hsl(285,100%,60%)',
+	'green', // green for planets
+	'grey', // for stars without constellation
+
+];
+
+let colors = naturalColors;
+const planetColorCode = colors.length - 2;
+const noConstellationColorCode = colors.length - 1;
 
 let v3tmp = new Vector3();
 
@@ -594,7 +625,52 @@ class StarLabel {
 
 	}
 
+	static setColorScheme( cbFriendly ) {
+
+		// If scheme changes, need to go through the textureCache and
+		// change the color of each material in each textureData object.
+		let changed = false;
+
+		if ( cbFriendly && colors !== colorBlindFriendlyColors ) {
+
+			colors = colorBlindFriendlyColors;
+			changed = true;
+
+		} else if ( ! cbFriendly && colors === colorBlindFriendlyColors ) {
+
+			colors = naturalColors;
+			changed = true;
+
+		}
+
+		if ( changed ) {
+
+			for ( let key in textureCache ) {
+
+				if ( textureCache.hasOwnProperty( key ) ) {
+
+					let textureData = textureCache[ key ];
+					for ( let idx = 0; idx < colors.length; idx ++ ) {
+
+						let material = textureData.materials[ idx ];
+						if ( material ) {
+
+							material.color.set( colors[ idx ] );
+
+						}
+
+					}
+
+				}
+
+			}
+
+		}
+
+	}
+
 }
 
+
 export default StarLabel;
-export { createLabelPlane };
+export { createLabelPlane, planetColorCode, noConstellationColorCode };

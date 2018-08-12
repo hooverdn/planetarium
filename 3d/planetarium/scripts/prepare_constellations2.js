@@ -154,26 +154,6 @@ let fs = require( 'fs' );
 
 let writer = fs.createWriteStream( process.argv[ 2 ] );
 
-writer.write( '// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/\n' );
-writer.write( '// but with the orange more orange, sky blue lighter.\n' );
-writer.write( 'let colors = [\n\n' );
-writer.write( "     'rgb(0,114,178)', // blue\n" );
-writer.write( "     'rgb(230,100,0)', // orange\n" );
-writer.write( "     'rgb(96,190,243)', // sky blue\n" );
-writer.write( "     'rgb(204,121,167)', // reddish purple\n" );
-writer.write( "     'rgb(240,228,66)', // yellow\n" );
-writer.write( "     'rgb(0,158,115)', // bluish green\n" );
-// old colors - we might want to switch between colorblind-friendly and non.
-// writer.write( "     'hsl(0,100%,65%)',\n" );
-// writer.write( "     'hsl(60,100%,65%)',\n" );
-// writer.write( "     'hsl(120,100%,65%)',\n" );
-// writer.write( "     'hsl(180,100%,65%)',\n" );
-// writer.write( "     'hsl(240,100%,65%)',\n" );
-// writer.write( "     'hsl(300,100%,65%)',\n" );
-writer.write( "     'green', // for planets\n" );
-writer.write( "     'grey', // for stars without constellation\n\n" );
-writer.write( '];\n\n' );
-
 writer.write( 'let constellations =\n' );
 writer.write( JSON.stringify( constellations, undefined, '\t' ) );
 writer.write( ';\n\n' );
@@ -184,7 +164,7 @@ writer.write( 'let mainStars =\n' );
 writer.write( JSON.stringify( mainStars2, undefined, '\t' ) );
 writer.write( ';\n\n' );
 	
-writer.write( 'export { colors, constellations, allStars, mainStars };\n' );
+writer.write( 'export { constellations, allStars, mainStars };\n' );
 
 writer.end( '' );
 

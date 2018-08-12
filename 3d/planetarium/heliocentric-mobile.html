@@ -204,6 +204,31 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                value="Point North and Press">
       </div>
 
+      <span class="accordion active" style="display:block;">
+		Label Colors
+	  </span>
+	  <!--
+		  We are using radio buttons instead of select box here,
+		  partly because mobile Chrome sends the event before
+		  changing the value, whereas non-mobile changes value first.
+		-->
+      <div id="colors" class="nonoption" style="display:block;">
+		<table>
+		  <tr>
+			<td>
+			  <input name="colorblind" id="normal" type="radio"
+					   onclick="DOGULEAN.ssettings.set('view', 'colorblind', false)">
+			  <label for="normal">Normal</label>
+			</td>
+			<td>
+			  <input name="colorblind" id="colorblind" type="radio"
+					 onclick="DOGULEAN.ssettings.set('view', 'colorblind', true)">
+			  <label for="colorblind">Colorblind-Friendly</label>
+			</td>
+		  </tr>
+		</table>
+	  </div>
+
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
@@ -713,6 +738,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			document.getElementById( 'useDoc' ).addEventListener( 'click', useDocCb );
 			document.getElementById( 'useDrag' ).addEventListener( 'click', useDragCb );
 			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
+
+			if ( DOGULEAN.ssettings.get( 'view', 'colorblind' ) ) {
+
+				document.getElementById( 'colorblind' ).checked = true;
+
+			} else {
+		
+				document.getElementById( 'normal' ).checked = true;
+			}
 
 		};
 

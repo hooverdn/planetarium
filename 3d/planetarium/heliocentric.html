@@ -132,7 +132,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <option value="uranus" id="uranus-hp">Uranus
           <option value="neptune" id="neptune-hp">Neptune
         </select>
-        </span>
+      </span>
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
         <table class="nonoption">
@@ -255,6 +255,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <select id="lines" onclick="SC.updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Label Colors
+            </td>
+            <td>
+              <select id="colorblind" onchange="SC.updateBoolean('view', 'colorblind')">
+				<option value="false">Natural
+				<option value="true">Colorblind-Friendly</select>
             </td>
           </tr>
         </table>

@@ -33,7 +33,6 @@ import {
 
 import { ssettings } from './SSettings.js';
 import Star, { unit, distance } from './Star.js';
-//import { constellations } from './constellations.js';
 import Utils from './Utils.js';
 
 // Crudely derived from list of B - V and corresponding colors.

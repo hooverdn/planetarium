@@ -26,11 +26,10 @@ import {
 	Vector3,
 } from 'three';
 
-import { colors } from './constellations.js';
 import { distance } from './Star.js';
 import { planets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
-import StarLabel from './StarLabel.js';
+import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import Viewer from './Viewer.js';
 import * as numeric from 'numericjs';
@@ -70,7 +69,7 @@ class ShadowStar {
 		this.planet = planet;
 		this.camera = camera;
 
-		this.shortNameLabel = new StarLabel( colors.length - 2, planet.name );
+		this.shortNameLabel = new StarLabel( planetColorCode, planet.name );
 
 		this.position = new Vector3();
 		this.normal = new Vector3();

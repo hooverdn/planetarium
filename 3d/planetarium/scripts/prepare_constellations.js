@@ -552,18 +552,6 @@ if ( found ) {
 
     let writer = fs.createWriteStream( process.argv[ 2 ] );
 
-	writer.write( '// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/\n' );
-    writer.write( 'let colors = [\n\n' );
-    writer.write( "     'rgb(0,114,178)', // blue\n" );
-    writer.write( "     'rgb(230,100,0)', // orange\n" );
-    writer.write( "     'rgb(86,180,233)', // sky blue\n" );
-    writer.write( "     'rgb(204,121,167)', // reddish purple\n" );
-    writer.write( "     'rgb(240,228,66)', // yellow\n" );
-    writer.write( "     'rgb(0,158,115)', // bluish green\n" );
-    writer.write( "     'green', // for planets\n" );
-    writer.write( "     'grey', // for stars without constellation\n\n" );
-    writer.write( '];\n\n' );
-
     writer.write( 'let constellations =\n' );
     writer.write( JSON.stringify( constellations, undefined, '\t' ) );
 	writer.write( ';\n\n' );
@@ -574,7 +562,7 @@ if ( found ) {
     writer.write( JSON.stringify( mainStars, undefined, '\t' ) );
 	writer.write( ';\n\n' );
 	
-	writer.write( 'export { colors, constellations, allStars, mainStars };\n' );
+	writer.write( 'export { constellations, allStars, mainStars };\n' );
 
     writer.end( '' );
 
