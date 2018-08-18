@@ -22,34 +22,41 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-LocalStorage = require( 'node-localstorage' ).LocalStorage;
+const LocalStorage = require( 'node-localstorage' ).LocalStorage;
+// SSettings.js needs localStorage to be global.
 localStorage = new LocalStorage( './localstorage.txt' );
-let THREE = require( 'three' );
-let numeric = require( 'numericjs' );
-let planetLib = require( '../js/planetlib2.umd.js' );
-let Star = planetLib.Star;
-let LabeledStar = planetLib.LabeledStar;
-let StarLabel = planetLib.StarLabel
-let defaultSettings = planetLib.defaultSettings;
-let allStars = planetLib.allStars;
-let mainStars = planetLib.mainStars;
-let constellations = planetLib.constellations;
 
-let Canvas = require( 'canvas' );
+const THREE = require( 'three' );
+const numeric = require( 'numericjs' );
+const planetLib = require( '../js/planetlib2.umd.js' );
+const Utils = planetLib.Utils;
+const Star = planetLib.Star;
+const LabeledStar = planetLib.LabeledStar;
+const StarLabel = planetLib.StarLabel
+const defaultSettings = planetLib.defaultSettings;
+const allStars = planetLib.allStars;
+const mainStars = planetLib.mainStars;
+const constellations = planetLib.constellations;
+
+const fs = require( 'fs' );
+// In order to wait for debugger to attach; Ctrl-D to continue.
+// fs.readFileSync( '/dev/stdin' );
+
+const Canvas = require( 'canvas' );
 StarLabel.createCanvas = function () {
 
 	return new Canvas();
 
 };
 
-let allStars2 = allStars.slice( 0 );
-let mainStars2 = mainStars.slice( 0 );
+const allStars2 = allStars.slice( 0 );
+const mainStars2 = mainStars.slice( 0 );
 
 let zoom = defaultSettings.view.zoom;
 let colorlevel = defaultSettings.stars.colorlevel;
 let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
-let group = new THREE.Group();
+const group = new THREE.Group();
 LabeledStar.initStars(
 	group,
 	zoom,
@@ -58,19 +65,19 @@ LabeledStar.initStars(
 	baseRadius
 );
 
-let len = allStars.length;
+const len = allStars.length;
 for ( let idx = 0; idx < len; idx ++ ) {
 
-	let starData = allStars2[ idx ];
-	let star = allStars[ idx ];
+	const starData = allStars2[ idx ];
+	const star = allStars[ idx ];
 
-	let letterLabel = star.letterLabel;
+	const letterLabel = star.letterLabel;
 
 	// Because the stars don't yet have label vectors, this command
 	// will create them.
 	createLabelData( starData, 'letterLabel', letterLabel );
 
-	let shortNameLabel = star.shortNameLabel;
+	const shortNameLabel = star.shortNameLabel;
 	if ( shortNameLabel ) {
 
 		createLabelData( starData, 'shortNameLabel', shortNameLabel );
@@ -150,7 +157,6 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 }
 
 
-let fs = require( 'fs' );
 
 let writer = fs.createWriteStream( process.argv[ 2 ] );
 

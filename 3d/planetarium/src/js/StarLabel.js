@@ -271,6 +271,10 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		// when it is above or below.
 		let htOffset = ( canvas.height - height ); // / 2;
 
+		// Debugging
+		// context.fillStyle = 'rgb( 80, 80, 80 )';
+		// context.fillRect( 0, 0, canvas.width, canvas.height );
+
 		// font has to be repeated for some reason
 		context.font = font;
 		context.textAlign = 'center';

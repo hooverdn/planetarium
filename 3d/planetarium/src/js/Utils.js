@@ -168,6 +168,13 @@ class Utils {
 
 	}
 
+	static roundToN( n, num ) {
+
+		const denom = Math.pow( 10, n );
+		return Math.round( num * denom ) / denom;
+
+	}
+
 	static clamp( x, min, max ) {
 
 		if ( x === undefined ) return undefined;

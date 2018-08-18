@@ -32,6 +32,7 @@ import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import Viewer from './Viewer.js';
+import Line3X from './util/Line3X.js';
 import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
@@ -117,37 +118,49 @@ class ShadowStar {
 
 	}
 
-	computeLabelVectors( shortName, onscreen ) {
+	computeLabelVectors( shortName, onscreen, zoom ) {
 
 		if ( ! shortName ) return;
 
 		let label = this.shortNameLabel;
 
-		let radius = this.radius + label.labelMesh.radius;
+		let radius =
+			this.radius +
+			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom );
 
 		let xVtr = new Vector3();
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
+		if ( this.planet.name === 'Venus' ) {
+
+			console.log( 'Venus' );
+
+		}
+
 		let f = Geometry.sumInvDistanceFn(
-			this.getPosition(), xVtr, yVtr, radius, onscreen,
-			function ( thing ) {
-
-				return thing.getPosition();
-
-			}
+			this.getPosition(), xVtr, yVtr, this.radius, radius, onscreen,
+			( thing => thing.getPosition() ),
+			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
+			true
 		);
 
 		let val = f( [ 0 ] );
-		let start = 0;
-		let cand = 0;
-		for ( let idx = 1; idx < 8; idx ++ ) {
+		let start = label.theta;
 
-			cand += Math.PI / 4;
-			let val2 = f( [ cand ] );
-			if ( val2 < val ) {
+		if ( start === undefined ) {
 
-				start = cand;
+			let cand = 0;
+
+			for ( let idx = 1; idx < 16; idx ++ ) {
+
+				cand += Math.PI / 8;
+				let val2 = f( [ cand ] );
+				if ( val2 < val ) {
+
+					start = cand;
+
+				}
 
 			}
 
@@ -157,6 +170,7 @@ class ShadowStar {
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
+		label.theta = theta;
 		label.vtr = xVtr.clone();
 		label.vtr.multiplyScalar( Math.cos( theta ) );
 		let tmp = new Vector3();
@@ -177,7 +191,7 @@ class ShadowStar {
 		if ( ! shortName ) return;
 		//if ( this.planet === Viewer.getViewer().homePlanet ) return;
 
-		this.computeLabelVectors( shortName, onscreen );
+		this.computeLabelVectors( shortName, onscreen, zoom );
 		let unitVtr = new Vector3();
 		let labelObj = shortName ? this.shortNameLabel : this.letterLabel;
 		unitVtr.copy( labelObj.vtr );
@@ -222,6 +236,36 @@ class ShadowStar {
 		if ( this.planet !== Viewer.getViewer().homePlanet ) {
 
 			this.orientLabelInner( lookAtPos, up, shortName );
+
+		}
+
+	}
+
+	// Return a line from the far end of the label, if there is one,
+	// to the opposite side of the star.  Or if there is no label, the
+	// start and end of the line will just be the position of the
+	// star.
+	getAxis( shortName, zoom, line ) {
+
+		const labelObj = shortName ? this.shortNameLabel : this.letterLabel;
+
+		if ( labelObj && labelObj.vtr ) {
+
+			zoom = zoom || 1.0;
+			const labelRadius =
+				  labelObj.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / labelObj.scaleFactor;
+
+			line = line || new Line3X();
+
+			line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
+			line.end.copy( labelObj.vtr ).
+				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
+
+			return line;
+
+		} else {
+
+			return undefined;
 
 		}
 
