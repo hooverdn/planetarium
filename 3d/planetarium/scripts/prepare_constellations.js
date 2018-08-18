@@ -22,16 +22,17 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-let THREE = require( 'three' );
+const THREE = require( 'three' );
 
-let planetLib = require( '../js/planetlib.umd.js' );
-let Star = planetLib.Star;
-let unit = planetLib.unit;
-let distance = planetLib.distance;
-let shellRadius = distance + unit;
+const planetLib = require( '../js/planetlib.umd.js' );
+const Utils = planetLib.Utils;
+const Star = planetLib.Star;
+const unit = planetLib.unit;
+const distance = planetLib.distance;
+const shellRadius = distance + unit;
 
-let starsByConstellation = require( './starsByConstellation.js' );
-
+const starsByConstellation = require( './starsByConstellation.js' );
+//const starsByConstellation = require( './pleiades.js' );
 
 function randomInt( n ) {
 
@@ -43,7 +44,17 @@ function randomInt( n ) {
 // https://in-the-sky.org/data/constellations_list.php
 // With some extras in case intervening constellations have few bright stars
 
-let constellations = {
+// Test setup with Taurus as only constellation
+// const constellations = {
+//     // [ nominative, genitive ]
+//     Tau: { abbr: 'Tau', nom: 'Taurus', gen: 'Tauri', neighbors: [],
+//            labelPos: [ { latitude: 28, longitude: 75 } ],
+//            explan: 'Bull, Protecting<br>Pleiades from Orion',
+// 		   neighbors: [],
+// 		 },
+// };
+
+const constellations = {
     // [ nominative, genitive ]
     And: { abbr: 'And', nom: 'Andromeda', gen: 'Andromedae',
            labelPos: [ { latitude: 36.5, longitude: -2 } ],
@@ -400,9 +411,9 @@ let constellations = {
 };
 
 
-let colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
+const colorCandidates = [ 0, 1, 2, 3, 4, 5, ];
 
-let noConstellation = { abbr: '', nom: '', gen: '',
+const noConstellation = { abbr: '', nom: '', gen: '',
                         color: colorCandidates.length };
 
 
@@ -493,60 +504,13 @@ if ( found ) {
 
     constellations[ '' ] = noConstellation;
 
-    // set constellation stars and bounding box
+    // set constellation stars
 
 	let allStars = [];
 	let mainStars = [];
 
 	//setMain( constellations );
 	makeStarList( constellations, allStars, mainStars );
-
-    // for ( let cnstl in constellations ) {
-    //     if ( constellations.hasOwnProperty( cnstl ) ) {
-
-    //         box = new THREE.Box3();
-    //         constell = constellations[ cnstl ];
-
-	// 		let main = null;
-	// 		if ( constell.main ) {
-
-	// 			main = {};
-	// 			let cmain = constell.main;
-	// 			let len = cmain.length;
-
-	// 			for ( let idx = 0; idx < len; idx ++ ) {
-
-	// 				main[ cmain[ idx ] ] = true;
-
-	// 			}
-
-	// 		}
-
-	// 		let stardata = starsByConstellation[ cnstl ];
-    //         constell.stars = stardata;
-
-    //         for (let idx = 0; idx < stardata.length; idx++) {
-    //             let star = stardata[idx];
-	// 			if ( main ) {
-
-	// 				star.main = !! main[ star.letter ];
-
-	// 			}
-    //             spherical.set( shellRadius,
-    //                            (90 - star.latitude) * Math.PI/180,
-    //                            (star.longitude - 270) * Math.PI/180 );
-    //             point.setFromSpherical( spherical );
-                    
-    //             box.expandByPoint( point );
-
-    //         }
-
-    //         constell.box = { min: { x: box.min.x, y: box.min.y },
-    //                          max: { x: box.max.x, y: box.max.y }, };
-
-	// 	}
-
-	// }
 
     let fs = require( 'fs' );
 
@@ -569,42 +533,16 @@ if ( found ) {
     writer.on( 'finish', () => { console.log( 'finished ' ); } );
 }
 
-// function setMain( constellations ) {
-
-//     for ( let cnstl in constellations ) {
-
-//         if ( constellations.hasOwnProperty( cnstl ) ) {
-
-// 			let constell = constellations( cnstl );
-// 			if ( constell.main ) {
-
-// 				let main = constell.main;
-// 				let stardata = starsByConstellation[ cnstl ];
-// 				for ( let idx = 0; idx < stardata.length; idx ++ ) {
-
-// 					stardata[ idx ].main = main.indexOf( star.letter ) >= 0;
-
-// 				}
-
-// 			}
-
-// 		}
-
-// 	}
-
-// }
 
 function makeStarList( constellations, list, mainStars ) {
 
-	let box;
     let point = new THREE.Vector3();
     let spherical = new THREE.Spherical();
-	
+
     for ( let cnstl in constellations ) {
 
         if ( constellations.hasOwnProperty( cnstl ) ) {
 
-            box = new THREE.Box3();
 			let constell = constellations[ cnstl ];
 			let stardata = starsByConstellation[ cnstl ];
 			constell.stars = [];
@@ -625,12 +563,7 @@ function makeStarList( constellations, list, mainStars ) {
                                (star.longitude - 270) * Math.PI/180 );
                 point.setFromSpherical( spherical );
                     
-                box.expandByPoint( point );
-
             }
-
-            constell.box = { min: { x: box.min.x, y: box.min.y },
-                             max: { x: box.max.x, y: box.max.y }, };
 
 		}
 

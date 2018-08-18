@@ -30,6 +30,7 @@ import {
 
 import * as numeric from 'numericjs';
 import Utils from './Utils.js';
+import Line3X from './util/Line3X.js';
 
 // Routimes for basic spherical geometry computations
 
@@ -278,9 +279,7 @@ class Geometry {
 
 	}
 
-	static rotateVector2( v, angle, target ) {
-
-		target = target || new THREE.Vector2();
+	static rotateVector2( v, angle, target = new Vector2() ) {
 
 		target.set(
 			Math.cos( angle ) * v.x - Math.sin( angle ) * v.y,
@@ -468,26 +467,33 @@ class Geometry {
 
 	}
 
-	static sumInvDistanceFn( center, xVtr, yVtr, radius,
-							 entities, posFn, strong, symmetric, logs ) {
+	static sumInvDistanceFn( center, xVtr, yVtr, radius1, radius2,
+							 entities, posFn, lineFn, strong, logs ) {
 
 		strong = true;
+		let vtr = new Vector3();
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
 		let nearest;
 		let line;
+		let otherLine;
+		let minDist = Math.pow( radius1 + radius2, 2 ) * 100.0;
+
 		if ( strong ) {
 
 			nearest = new Vector3();
-			line = new Line3();
+			line = new Line3X();
+			otherLine = new Line3X();
+
 
 		}
 
 		if ( logs ) {
 
-			console.log( 'center ' + Utils.vectorToString( center ) +
-						 ', xVtr ' + Utils.vectorToString( xVtr ) +
-						 ', yVtr ' + Utils.vectorToString( yVtr ) );
+			console.log( 'center ', Utils.vectorToString( center ),
+						 ', xVtr ', Utils.vectorToString( xVtr ),
+						 ', yVtr ', Utils.vectorToString( yVtr ),
+						 ', radius1 ', radius1, ', radius2 ', radius2 );
 
 		}
 
@@ -495,32 +501,15 @@ class Geometry {
 
 			// theta will be an array
 			theta = theta[ 0 ];
-			tmp1.copy( xVtr );
-			tmp1.multiplyScalar( Math.cos( theta ) );
+			vtr.copy( xVtr );
+			vtr.multiplyScalar( Math.cos( theta ) );
 
 			tmp2.copy( yVtr );
 			tmp2.multiplyScalar( Math.sin( theta ) );
 
-			tmp1.add( tmp2 );
-			tmp1.multiplyScalar( radius );
-
-			if ( strong && symmetric ) {
-
-				tmp2.subVectors( center, tmp1 );
-
-			} else {
-
-			 	tmp2.copy( center );
-
-			}
-
-			tmp1.add( center );
-			if ( logs ) {
-
-				console.log( 'tmp1 ' + Utils.vectorToString( tmp1 ) +
-							 ', tmp2 ' + Utils.vectorToString( tmp2 ) );
-
-			}
+			vtr.add( tmp2 );
+			tmp1.copy( vtr ).multiplyScalar( radius2 ).add( center );
+			tmp2.copy( vtr ).multiplyScalar( - radius1 ).add( center );
 
 			if ( strong ) {
 
@@ -532,29 +521,43 @@ class Geometry {
 
 			for ( let idx = 0; idx < entities.length; idx ++ ) {
 
-				let pos = posFn( entities[ idx ] );
-				let increm;
-				if ( strong ) {
+				const entity = entities[ idx ];
+				let pos = posFn( entity );
+				if ( pos.distanceToSquared( center ) > minDist ) continue;
 
-					line.closestPointToPoint( pos, true, nearest );
-					increm = 1 / nearest.distanceToSquared( pos );
+				let hasLine = lineFn( entity, otherLine );
+				let increm;
+				if ( strong && hasLine ) {
+
+					increm = 1 / line.distanceToLineSquared( otherLine );
 					if ( logs ) {
 
-						console.log( 'pos ' + Utils.vectorToString( pos ) +
-									 ', nearest ' + Utils.vectorToString( nearest ) +
-									 ', increm ' + Utils.vectorToString( increm ) );
+						if ( entity.desigNo === '17' ) {
+
+							line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
+							console.log(
+								'this line ', line, 'this target ', tmp1,
+								'\nthat line ', otherLine, 'that target ', tmp2,
+								'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
+							);
+
+						}
+
+						console.log( entity.getShortName() + ' line increm ', increm );
 
 					}
 
 				} else {
 
-					increm = 1 / tmp1.distanceToSquared( pos );
+					line.closestPointToPoint( pos, true, nearest );
+					increm = 1 / nearest.distanceToSquared( pos );
+					if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
 
 				}
 
 				// if, by chance, tmp1 coincided with the position,
 				// use Infinity instead of NaN.
-				val += isNaN( increm ) ? Infinity : increm;
+				val += isNaN( increm ) ? Infinity : increm * 1.0e10;
 				if ( logs ) console.log( 'val ' + val );
 
 			}
@@ -621,7 +624,7 @@ class Geometry {
 		let line;
 		if ( ! q2 ) {
 
-			line = q2;
+			line = q1;
 
 		} else {
 
@@ -655,17 +658,7 @@ class Geometry {
 
 		} else {
 
-			// Assuming that the shortest distance between points on
-			// nonintersectiong line segments is the distance between
-			// one of the endpoints and the other line.  Seems
-			// obvious, but what is the mathematical proof?
-
-			return Math.min(
-				Geometry.pointToLineDistanceSquared( line1.start, line2 ),
-				Geometry.pointToLineDistanceSquared( line1.end, line2 ),
-				Geometry.pointToLineDistanceSquared( line2.start, line1 ),
-				Geometry.pointToLineDistanceSquared( line2.end, line1 )
-			);
+			return line1.distanceToLineSq( line2 );
 
 		}
 

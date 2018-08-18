@@ -138,7 +138,9 @@ function init( window, isMobile, isApple ) {
 	let unixtime = time.getTime();
 	addPlanets( unixtime );
 
+	let zoom = ssettings.get( 'view', 'zoom' );
 	let bands = new Bands( group, isMobile );
+	bands.setZoom( zoom );
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
@@ -153,7 +155,7 @@ function init( window, isMobile, isApple ) {
 		ssettings.get( 'view', 'elevation' ),
 		ssettings.get( 'view', 'rotation' )
 	);
-	viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+	viewer.setZoom( zoom );
 	viewer.updateProjectionMatrix();
 
 	controls = new Controls( viewer.camera, renderer );
@@ -425,7 +427,7 @@ function init( window, isMobile, isApple ) {
 		let planetsNearRay =
 			LabeledStar.getPlanetsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance, 2 )
+				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
 		let unixtime;
@@ -450,7 +452,7 @@ function init( window, isMobile, isApple ) {
 		let starsNearRay =
 			LabeledStar.getStarsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance, 2 )
+				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
 		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
