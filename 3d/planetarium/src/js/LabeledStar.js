@@ -250,7 +250,7 @@ class LabeledStar extends DecoratedStar {
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
-		// if ( this.desigNo === '19' ) {
+		// if ( this.desigNo === '77' ) {
 
 		// 	console.log( 'zoom ', zoom );
 
@@ -281,13 +281,13 @@ class LabeledStar extends DecoratedStar {
 			( star => star.getPosition() ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			true,
-			false // this.desigNo === '19'
+			false //this.desigNo === '77'
 		);
 
 		// look for a good place to start the optimization
 		let val = f( [ 0 ] );
 
-		// if ( this.desigNo === '19' ) console.log( '0 val = ' + val );
+		//if ( this.desigNo === '77' ) console.log( '0 val = ' + val );
 
 		let start = 0;
 		let cand = 0;
@@ -296,7 +296,7 @@ class LabeledStar extends DecoratedStar {
 			cand = idx * Math.PI / 8;
 			let val2 = f( [ cand ] );
 
-			//if ( this.desigNo === '19' ) console.log( idx, ' val = ', val2 );
+			//if ( this.desigNo === '77' ) console.log( idx, ' val = ', val2 );
 			if ( val2 < val ) {
 
 				val = val2;
@@ -305,9 +305,9 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
-		// if ( this.desigNo === '19' ) console.log( 'start = ', start, ' idx = ', Math.round( start / ( Math.PI / 8 ) ) );
+		//if ( this.desigNo === '77' ) console.log( 'start = ', start, ' idx = ', Math.round( start / ( Math.PI / 8 ) ) );
 
-		let result = numeric.uncmin( f, [ start ], 0.000000001 );
+		let result = numeric.uncmin( f, [ start ], 1 );
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
@@ -725,8 +725,10 @@ class LabeledStar extends DecoratedStar {
 
 			line = line || new Line3X();
 
-			line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.add( this.getPosition() );
+			// Starting from the far edge of the star prevents putting
+			// labels on the opposite sides of close doubles.
+			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
+			line.start.copy( this.getPosition() );
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
 			line.end.add( this.getPosition() );

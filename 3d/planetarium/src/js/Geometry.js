@@ -477,7 +477,7 @@ class Geometry {
 		let nearest;
 		let line;
 		let otherLine;
-		let minDist = Math.pow( radius1 + radius2, 2 ) * 100.0;
+		let maxDist = Math.pow( radius1 + radius2, 2 ) * 9.0;
 
 		if ( strong ) {
 
@@ -508,8 +508,11 @@ class Geometry {
 			tmp2.multiplyScalar( Math.sin( theta ) );
 
 			vtr.add( tmp2 );
+
 			tmp1.copy( vtr ).multiplyScalar( radius2 ).add( center );
-			tmp2.copy( vtr ).multiplyScalar( - radius1 ).add( center );
+			// + radius1, not -, because we don't want to include the
+			// star in label's line segment
+			tmp2.copy( vtr ).multiplyScalar( radius1 ).add( center );
 
 			if ( strong ) {
 
@@ -523,7 +526,7 @@ class Geometry {
 
 				const entity = entities[ idx ];
 				let pos = posFn( entity );
-				if ( pos.distanceToSquared( center ) > minDist ) continue;
+				if ( pos.distanceToSquared( center ) > maxDist ) continue;
 
 				let hasLine = lineFn( entity, otherLine );
 				let increm;
@@ -532,14 +535,23 @@ class Geometry {
 					increm = 1 / line.distanceToLineSquared( otherLine );
 					if ( logs ) {
 
-						if ( entity.desigNo === '17' ) {
+						if ( entity.desigNo === '78' ) {
 
+							console.log( 'theta ', theta,
+										 ' cos ', Math.cos( theta ),
+										 ' sin ', Math.sin( theta ),
+										 ' vtr ', vtr );
 							line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
 							console.log(
 								'this line ', line, 'this target ', tmp1,
 								'\nthat line ', otherLine, 'that target ', tmp2,
 								'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
 							);
+
+							line.start.sub( center );
+							otherLine.start.sub( center );
+							console.log( 'vtr center to start ', line.start );
+							console.log( 'vtr center to otherLine start ', otherLine.start );
 
 						}
 
@@ -549,6 +561,8 @@ class Geometry {
 
 				} else {
 
+					// should subtract radius of entity from distance,
+					// rounding up to 0, if necessary
 					line.closestPointToPoint( pos, true, nearest );
 					increm = 1 / nearest.distanceToSquared( pos );
 					if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
