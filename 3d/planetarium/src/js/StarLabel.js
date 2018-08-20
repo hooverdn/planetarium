@@ -86,7 +86,9 @@ let v3tmp = new Vector3();
 let stringAscends = Text.stringAscends;
 let stringDescends = Text.stringDescends;
 
-let fontFactor = 16.0;
+// A number to reduce font points to our dimensions; not sure
+// what it really should be.  Not sure if it actually makes a difference.
+let fontFactor = 32.0;
 let baseOpacity = 0.9;
 let baseFontSize = 24;
 
@@ -102,20 +104,21 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData
 	//color.multiplyScalar( opacity );
 
 	let textureData = getTextureData( labels, fontFactor * fontSize, fontData, opacity, colorIndex );
-	let texture = textureData.texture;
+	// let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
-	let width = textureData.width;
-	let height = textureData.height;
-	//if ( ! width || ! height ) {
+	let width = textureData.width / fontFactor;
+	let height = textureData.height / fontFactor;
 
-	//console.log( 'textureData height ' + height + ', width ' + width );
+	// textureData.width, height and texture.image.width, height turn
+	// out to be the same, up to a fraction.  But, when loaded, the texture
+	// dimensions will be rounded down to a power of two, so maybe we
+	// should use those as width and height.
 
-	//}
-	mesh.radius = Math.sqrt( width * width + height * height ) / ( 2 * fontFactor );
+	mesh.radius = Math.sqrt( width * width + height * height ) / 2;
 	mesh.width = width;
 	mesh.height = height;
-	mesh.scale.set( texture.image.width / fontFactor, texture.image.height / fontFactor, 1 );
+	mesh.scale.set( width, height, 1 );
 	mesh.scaleFactor = 1;
 
 	return mesh;
@@ -455,18 +458,22 @@ class StarLabel {
 		let tmp2 = new Vector3().copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
 		p1.addVectors( tmp1, tmp2 );
 		p1.add( center );
+		this.labelMesh.localToWorld( p1 );
 
 		tmp2.multiplyScalar( - 1 );
 		p2.addVectors( tmp1, tmp2 );
 		p2.add( center );
+		this.labelMesh.localToWorld( p2 );
 
 		tmp1.multiplyScalar( - 1 );
 		p3.addVectors( tmp1, tmp2 );
 		p3.add( center );
+		this.labelMesh.localToWorld( p2 );
 
 		tmp2.multiplyScalar( - 1 );
 		p4.addVectors( tmp1, tmp2 );
 		p4.add( center );
+		this.labelMesh.localToWorld( p4 );
 
 	}
 
@@ -526,6 +533,8 @@ class StarLabel {
 	localizeVector( p, q ) {
 
 		let p_rel = new Vector3().copy( p );
+		this.labelMesh.worldToLocal( p_rel );
+
 		p_rel.sub( this.labelMesh.position );
 
 		q = q || new Vector2();

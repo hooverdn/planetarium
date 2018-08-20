@@ -58,7 +58,8 @@ Line3X.prototype.pointOnLine = function () {
 
 		this.closestPointToPoint( point, clampToLine, nearest );
 		const dist = point.distanceToSquared( nearest );
-		const online = dist < 0.0000001;
+		const online = dist / point.lengthSq() < 1.0e-12;
+
 		return online;
 
 	};

@@ -150,6 +150,7 @@ class ShadowStar {
 
 		if ( start === undefined ) {
 
+			start = 0;
 			let cand = 0;
 
 			for ( let idx = 1; idx < 16; idx ++ ) {
