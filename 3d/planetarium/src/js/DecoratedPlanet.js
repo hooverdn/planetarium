@@ -775,6 +775,7 @@ var textures = {
 
 const planets = {};
 const planetMeshes = [];
+const innerPlanets = [];
 
 DecoratedPlanet.init = function ( parent ) {
 
@@ -800,7 +801,13 @@ DecoratedPlanet.init = function ( parent ) {
 	planetMeshes.push( planets.neptune.mesh );
 	planetMeshes.push( planets.moon.mesh );
 
+	innerPlanets.push( planets.mercury );
+	innerPlanets.push( planets.venus );
+	innerPlanets.push( planets.earth );
+	innerPlanets.push( planets.mars );
+
 };
+
 
 
 export default DecoratedPlanet;
@@ -808,5 +815,6 @@ export {
 	j2000obliquity,
 	planets,
 	planetMeshes,
+	innerPlanets,
 	sunBaseBrightness,
 };

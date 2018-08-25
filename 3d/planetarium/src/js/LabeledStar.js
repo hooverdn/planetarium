@@ -148,14 +148,11 @@ class LabeledStar extends DecoratedStar {
 			return visible;
 
 		}
-		if ( main ) {
 
-			// check planets first
-			for ( let idx = 0; idx < LabeledStar.shadows.length && visible; idx ++ ) {
+		// check planets first
+		for ( let idx = 0; idx < LabeledStar.shadows.length && visible; idx ++ ) {
 
-				visible = visible && ! this.intersectsStarOrLabel( LabeledStar.shadows[ idx ], starLabel, main );
-
-			}
+			visible = visible && ! this.intersectsStarOrLabel( LabeledStar.shadows[ idx ], starLabel, main );
 
 		}
 
@@ -277,7 +274,7 @@ class LabeledStar extends DecoratedStar {
 
 		// function to minimize to find a good direction from star to label
 		let f = Geometry.sumInvDistanceFn(
-			this.getPosition(), xVtr, yVtr, this.radius, radius, nearbyStars,
+			this, xVtr, yVtr, this.radius, radius, nearbyStars,
 			( star => star.getPosition() ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			true,
@@ -408,7 +405,7 @@ class LabeledStar extends DecoratedStar {
 			star.index = idx;
 			allStars[ idx ] = star;
 
-			if ( star.radius >= .01 ) {
+			if ( star.getBrightness() >= .01 ) {
 
 				star.addToGroup( group );
 
@@ -464,27 +461,6 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
-
-	}
-
-	static getPlanetsNearRay( ray, tol, planetsNearRay ) {
-
-		planetsNearRay = planetsNearRay || [];
-
-		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
-
-			let shadow = LabeledStar.shadows[ idx ];
-			shadow.updatePositionEtc();
-
-			if ( shadow.radius > 0.1 && ray.distanceSqToPoint( shadow.getPosition() ) < tol ) {
-
-				planetsNearRay.push( shadow.planet );
-
-			}
-
-		}
-
-		return planetsNearRay;
 
 	}
 
@@ -572,33 +548,29 @@ class LabeledStar extends DecoratedStar {
 
 		// Planets: do them last so they can take account of star
 		// label positions
-		if ( main ) {
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
-			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+			LabeledStar.shadows[ idx ].updatePositionEtc();
 
-				LabeledStar.shadows[ idx ].updatePositionEtc();
+		}
 
-			}
+		let onscreen = LabeledStar.shadows.concat( mainStars );
+		//LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
+		//LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
 
-			let onscreen = LabeledStar.shadows.concat( mainStars );
-			//LabeledStar.findOnscreenStars( frustum, LabeledStar.shadows, onscreen );
-			//LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
-			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+			let shadow = LabeledStar.shadows[ idx ];
+			//if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
-				let shadow = LabeledStar.shadows[ idx ];
-				//if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
+			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
+			shadow.setLabelVisibility( main );
 
-				shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
-				shadow.setLabelVisibility( main );
+			// } else {
 
-				// } else {
+			// 	shadow.setStarLabelVisible( main, false );
 
-				// 	shadow.setStarLabelVisible( main, false );
-
-				//}
-
-			}
+			//}
 
 		}
 
@@ -647,9 +619,9 @@ class LabeledStar extends DecoratedStar {
 
 	static updatePlanetLabels( camera, up, main ) {
 
-		if ( ! main ) return; // nothing to do
+		//if ( ! main ) return; // nothing to do
 
-		let starList = mainStars;
+		let starList = main ? mainStars : allStars;
 
 		camera.getWorldPosition( v3tmp );
 
@@ -659,7 +631,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let onscreen = LabeledStar.shadows.concat( mainStars );
+		let onscreen = LabeledStar.shadows.concat( starList );
 
 
 		// do planets first
@@ -677,12 +649,13 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < starLen; idx ++ ) {
 
 			let star = starList[ idx ];
-			let starLabel = star.shortNameLabel;
+			let starLabel = main ? star.shortNameLabel : star.letterLabel;
 			let visible = starLabel.minZoom <= camera.zoom;
 			for ( let jdx = 0; ( jdx < shadowLen ) && visible; jdx ++ ) {
 
 				let shadow = LabeledStar.shadows[ jdx ];
-				if ( shadow.shortNameLabel.labelMesh.parent ) {
+				let shadowLabel = main ? shadow.shortNameLabel : shadow.letterLabel;
+				if ( shadowLabel.labelMesh.parent ) {
 
 					visible = visible &&
 						! star.intersectsStarOrLabel( shadow, starLabel, main );

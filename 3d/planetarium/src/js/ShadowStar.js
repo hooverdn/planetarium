@@ -27,7 +27,7 @@ import {
 } from 'three';
 
 import { distance } from './Star.js';
-import { planets } from './DecoratedPlanet.js';
+import { planets, innerPlanets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
@@ -71,6 +71,7 @@ class ShadowStar {
 		this.camera = camera;
 
 		this.shortNameLabel = new StarLabel( planetColorCode, planet.name );
+		this.letterLabel = new StarLabel( planetColorCode, planet.name.substring( 0, 2 ) );
 
 		this.position = new Vector3();
 		this.normal = new Vector3();
@@ -105,24 +106,54 @@ class ShadowStar {
 
 	static init( camera ) {
 
-		LabeledStar.shadows = [];
-		let shadows = LabeledStar.shadows;
-		shadows.push( new ShadowStar( planets.jupiter, camera ) );
-		shadows.push( new ShadowStar( planets.saturn, camera ) );
-		shadows.push( new ShadowStar( planets.earth, camera ) );
-		shadows.push( new ShadowStar( planets.venus, camera ) );
-		shadows.push( new ShadowStar( planets.mars, camera ) );
-		shadows.push( new ShadowStar( planets.mercury, camera ) );
-		shadows.push( new ShadowStar( planets.uranus, camera ) );
-		shadows.push( new ShadowStar( planets.neptune, camera ) );
+		ShadowStar.allShadows = [];
+		let allShadows = ShadowStar.allShadows;
+		allShadows.push( new ShadowStar( planets.sun, camera ) );
+		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
+		allShadows.push( new ShadowStar( planets.saturn, camera ) );
+		allShadows.push( new ShadowStar( planets.earth, camera ) );
+		allShadows.push( new ShadowStar( planets.moon, camera ) );
+		allShadows.push( new ShadowStar( planets.venus, camera ) );
+		allShadows.push( new ShadowStar( planets.mars, camera ) );
+		allShadows.push( new ShadowStar( planets.mercury, camera ) );
+		allShadows.push( new ShadowStar( planets.uranus, camera ) );
+		allShadows.push( new ShadowStar( planets.neptune, camera ) );
+
+		LabeledStar.shadows =
+			allShadows.filter( shadow => shadow.planet !== planets.moon );
 
 	}
 
+	// Make tol relative (somehow) and use real planets?
+	static getPlanetsNearRay( ray, tol, planetsNearRay ) {
+
+		planetsNearRay = planetsNearRay || [];
+		let shadows = ShadowStar.allShadows;
+
+		for ( let idx = 0; idx < shadows.length; idx ++ ) {
+
+			let shadow = shadows[ idx ];
+
+			if ( ray.distanceSqToPoint( shadow.getPosition() ) < tol ) {
+
+				planetsNearRay.push( shadow.planet );
+
+			}
+
+		}
+
+		return planetsNearRay;
+
+	}
+
+
+
+
 	computeLabelVectors( shortName, onscreen, zoom ) {
 
-		if ( ! shortName ) return;
+		// if ( ! shortName ) return;
 
-		let label = this.shortNameLabel;
+		let label = shortName ? this.shortNameLabel : this.letterLabel;
 
 		let radius =
 			this.radius +
@@ -139,7 +170,7 @@ class ShadowStar {
 		}
 
 		let f = Geometry.sumInvDistanceFn(
-			this.getPosition(), xVtr, yVtr, this.radius, radius, onscreen,
+			this, xVtr, yVtr, this.radius, radius, onscreen,
 			( thing => thing.getPosition() ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			true
@@ -167,7 +198,7 @@ class ShadowStar {
 
 		}
 
-		let result = numeric.uncmin( f, [ start ], 1 );
+		let result = numeric.uncmin( f, [ start ], 0.0001 );
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
@@ -189,8 +220,7 @@ class ShadowStar {
 
 	setLabelPosition( zoom, onscreen, lookAtPos, up, shortName ) {
 
-		if ( ! shortName ) return;
-		//if ( this.planet === Viewer.getViewer().homePlanet ) return;
+		//if ( ! shortName ) return;
 
 		this.computeLabelVectors( shortName, onscreen, zoom );
 		let unitVtr = new Vector3();
@@ -224,11 +254,16 @@ class ShadowStar {
 
 	setLabelVisibility( main ) {
 
-		if ( ! main ) return;
+		//if ( ! main ) return;
 
-		let visible = ! ( this.planet === Viewer.getViewer().homePlanet );
+		let homePlanet = Viewer.getViewer().homePlanet;
+		let invisible = this.planet === homePlanet ||
+			( innerPlanets.includes( homePlanet ) &&
+			  this.planet === planets.sun ) ||
+			this.planet === planets.moon ||
+			( homePlanet === planets.moon && this.planet === planets.earth );
 
-		this.setStarLabelVisible( main, visible );
+		this.setStarLabelVisible( main, ! invisible );
 
 	}
 
@@ -258,7 +293,7 @@ class ShadowStar {
 
 			line = line || new Line3X();
 
-			line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
+			line.start.copy( this.getPosition() );
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
 

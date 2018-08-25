@@ -467,10 +467,11 @@ class Geometry {
 
 	}
 
-	static sumInvDistanceFn( center, xVtr, yVtr, radius1, radius2,
+	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
 							 entities, posFn, lineFn, strong, logs ) {
 
 		strong = true;
+		let center = thisEntity.getPosition();
 		let vtr = new Vector3();
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
@@ -525,6 +526,7 @@ class Geometry {
 			for ( let idx = 0; idx < entities.length; idx ++ ) {
 
 				const entity = entities[ idx ];
+				if ( thisEntity === entity ) continue;
 				let pos = posFn( entity );
 				if ( pos.distanceToSquared( center ) > maxDist ) continue;
 
