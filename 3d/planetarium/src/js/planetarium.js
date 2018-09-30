@@ -32,6 +32,7 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
+	planetMeshes,
 	sunBaseBrightness,
 } from './DecoratedPlanet.js';
 
@@ -423,18 +424,40 @@ function init( window, isMobile, isApple ) {
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
 		raycaster.setFromCamera( mouse, viewer.camera );
+		let intersections = raycaster.intersectObjects( planetMeshes );
 
 		let planetsNearRay =
-			LabeledStar.getPlanetsNearRay(
+			ShadowStar.getPlanetsNearRay(
 				raycaster.ray,
 				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
 		let unixtime;
-		if ( planetsNearRay.length > 0 ) {
+		if ( intersections.length > 0 || planetsNearRay.length > 0 ) {
 
 			unixtime = time.getTime();
 			getPositionInSolarSystem( viewer.camera, pos );
+
+		}
+
+		if ( intersections.length > 0 && planetsNearRay.length > 0 ) {
+
+			console.log( 'break' );
+
+		}
+
+		// should discard moon if we are on an outer planet.
+		for ( let idx = 0; idx < intersections.length; idx ++ ) {
+
+			if ( msg.innerHTML != '' ) {
+
+				msg.innerHTML += '<br>';
+
+			}
+			let planet = intersections[ idx ].object.planet;
+			msg.innerHTML += planet.getDataString( unixtime, pos );
+
+			planetsNearRay = planetsNearRay.filter( item => item !== planet );
 
 		}
 

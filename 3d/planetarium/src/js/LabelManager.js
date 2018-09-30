@@ -31,6 +31,7 @@ import {
 import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
 import StarLabel from './StarLabel.js';
+import ShadowStar from './ShadowStar.js';
 
 import { constellations } from './constellations.js';
 
@@ -93,7 +94,9 @@ class LabelManager {
 
 			if ( this.displayMode === idx + 1 ) {
 
+				ShadowStar.recomputeLabelVectors = true;
 				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, idx === 0 );
+				ShadowStar.recomputeLabelVectors = false;
 				this.displayGroups[ idx ].visible = true;
 				this.commonGroup.visible = true;
 				//this.planetInfoGroup.visible = ( idx === 0 );

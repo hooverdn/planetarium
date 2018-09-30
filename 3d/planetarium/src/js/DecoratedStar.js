@@ -147,6 +147,12 @@ class DecoratedStar extends Star {
 
 	}
 
+	getRadius() {
+
+		return this.radius;
+
+	}
+
 	getBrightness() {
 
 		let radius = this.mesh.geometry.parameters.radius * this.mesh.scale.x * unit;

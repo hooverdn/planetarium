@@ -31,6 +31,7 @@ import {
 import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
 import { planets } from './DecoratedPlanet.js';
+import ShadowStar from './ShadowStar.js';
 import Utils from './Utils.js';
 
 let viewer;
@@ -151,6 +152,7 @@ class Viewer {
 		}
 		this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
+		ShadowStar.recomputeLabelVectors = true;
 
 	}
 

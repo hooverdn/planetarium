@@ -468,26 +468,20 @@ class Geometry {
 	}
 
 	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
-							 entities, posFn, lineFn, strong, logs ) {
+							 entities, posFn, lineFn, radiusFn, logs ) {
 
-		strong = true;
 		let center = thisEntity.getPosition();
+		let worldCenter = new Vector3().copy( center );
+		thisEntity.localToWorld( worldCenter );
 		let vtr = new Vector3();
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
-		let nearest;
-		let line;
-		let otherLine;
+		let pos = new Vector3();
 		let maxDist = Math.pow( radius1 + radius2, 2 ) * 9.0;
 
-		if ( strong ) {
-
-			nearest = new Vector3();
-			line = new Line3X();
-			otherLine = new Line3X();
-
-
-		}
+		let nearest = new Vector3();
+		let line = new Line3X();
+		let otherLine = new Line3X();
 
 		if ( logs ) {
 
@@ -514,59 +508,61 @@ class Geometry {
 			// + radius1, not -, because we don't want to include the
 			// star in label's line segment
 			tmp2.copy( vtr ).multiplyScalar( radius1 ).add( center );
+			thisEntity.localToWorld( tmp1 );
+			thisEntity.localToWorld( tmp2 );
 
-			if ( strong ) {
+			line.start.copy( tmp2 );
+			line.end.copy( tmp1 );
 
-				line.start.copy( tmp2 );
-				line.end.copy( tmp1 );
-
-			}
 			let val = 0;
 
 			for ( let idx = 0; idx < entities.length; idx ++ ) {
 
 				const entity = entities[ idx ];
 				if ( thisEntity === entity ) continue;
-				let pos = posFn( entity );
-				if ( pos.distanceToSquared( center ) > maxDist ) continue;
+				posFn( entity, pos );
+				if ( pos.distanceToSquared( worldCenter ) > maxDist ) continue;
 
 				let hasLine = lineFn( entity, otherLine );
 				let increm;
-				if ( strong && hasLine ) {
+				if ( hasLine ) {
 
 					increm = 1 / line.distanceToLineSquared( otherLine );
-					if ( logs ) {
+					// if ( logs ) {
 
-						if ( entity.desigNo === '78' ) {
+					// 	if ( entity.desigNo === '78' ) {
 
-							console.log( 'theta ', theta,
-										 ' cos ', Math.cos( theta ),
-										 ' sin ', Math.sin( theta ),
-										 ' vtr ', vtr );
-							line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
-							console.log(
-								'this line ', line, 'this target ', tmp1,
-								'\nthat line ', otherLine, 'that target ', tmp2,
-								'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
-							);
+					// 		console.log( 'theta ', theta,
+					// 					 ' cos ', Math.cos( theta ),
+					// 					 ' sin ', Math.sin( theta ),
+					// 					 ' vtr ', vtr );
+					// 		line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
+					// 		console.log(
+					// 			'this line ', line, 'this target ', tmp1,
+					// 			'\nthat line ', otherLine, 'that target ', tmp2,
+					// 			'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
+					// 		);
 
-							line.start.sub( center );
-							otherLine.start.sub( center );
-							console.log( 'vtr center to start ', line.start );
-							console.log( 'vtr center to otherLine start ', otherLine.start );
+					// 		line.start.sub( center );
+					// 		otherLine.start.sub( center );
+					// 		console.log( 'vtr center to start ', line.start );
+					// 		console.log( 'vtr center to otherLine start ', otherLine.start );
 
-						}
+					// 	}
 
-						console.log( entity.getShortName() + ' line increm ', increm );
+					// 	console.log( entity.getShortName() + ' line increm ', increm );
 
-					}
+					// }
 
 				} else {
 
 					// should subtract radius of entity from distance,
 					// rounding up to 0, if necessary
 					line.closestPointToPoint( pos, true, nearest );
-					increm = 1 / nearest.distanceToSquared( pos );
+					let distance = Math.max( 0,
+											 nearest.distanceToSquared( pos ) -
+											 entity.getRadius() );
+					increm = 1 / distance;
 					if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
 
 				}

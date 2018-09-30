@@ -23,6 +23,7 @@
  */
 
 import {
+	Frustum,
 	Group,
 	Vector3,
 } from 'three';
@@ -31,12 +32,16 @@ import { constellations, allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { distance } from './Star.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
+import ShadowStar from './ShadowStar.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
 import Line3X from './util/Line3X.js';
+import Utils from './Utils.js';
 
 let baseStarScaleFactor = distance / 1000;
 let v3tmp = new Vector3();
+let v3tmp2 = new Vector3();
+let frustum = new Frustum();
 
 class LabeledStar extends DecoratedStar {
 
@@ -266,16 +271,13 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		// The "over 4" is to take account of relative shrinkage of
-		// the label during zoom - and it just seems to work better.
-		let radius =
-			this.radius +
-			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ); // / 4;
+		let radius = this.radius +
+			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom );
 
 		// function to minimize to find a good direction from star to label
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius, nearbyStars,
-			( star => star.getPosition() ),
+			( ( star, vtr ) => star.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			true,
 			false //this.desigNo === '77'
@@ -581,22 +583,17 @@ class LabeledStar extends DecoratedStar {
 	// changed, up may have changed.
 	static orientLabels( camera, up, main ) {
 
-		//let frustum = LabeledStar.getCameraFrustum( camera );
+		Utils.getCameraFrustum( camera, frustum );
 		camera.getWorldPosition( v3tmp );
 
 		let starList = LabeledStar.shadows;
 
-		if ( main ) {
+		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
-			for ( let idx = 0; idx < starList.length; idx ++ ) {
+			let shadow = starList[ idx ];
+			if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
-				let shadow = starList[ idx ];
-				if ( ( ! main || shadow.main ) /* &&
-					 frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) */ ) {
-
-					shadow.orientLabel( v3tmp, up, main );
-
-				}
+				shadow.orientLabel( v3tmp, up, main );
 
 			}
 
@@ -607,7 +604,7 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < starList.length; idx ++ ) {
 
 			let star = starList[ idx ];
-			if ( ( ! main || star.main ) /* && frustum.containsPoint( star.mesh.position ) */ ) {
+			if ( ( ! main || star.main ) && frustum.containsPoint( star.mesh.position ) ) {
 
 				star.orientLabel( v3tmp, up, main );
 
@@ -633,18 +630,6 @@ class LabeledStar extends DecoratedStar {
 
 		let onscreen = LabeledStar.shadows.concat( starList );
 
-
-		// do planets first
-		let shadowLen = LabeledStar.shadows.length;
-		for ( let idx = 0; idx < shadowLen; idx ++ ) {
-
-			let shadow = LabeledStar.shadows[ idx ];
-
-			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
-			shadow.setLabelVisibility( main );
-
-		}
-
 		let starLen = starList.length;
 		for ( let idx = 0; idx < starLen; idx ++ ) {
 
@@ -665,6 +650,18 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
+
+		// do planets first
+		let shadowLen = LabeledStar.shadows.length;
+		for ( let idx = 0; idx < shadowLen; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+
+			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
+			shadow.setLabelVisibility( main );
+
+		}
+		ShadowStar.recomputePlanetLabels = false;
 
 	}
 
@@ -701,10 +698,11 @@ class LabeledStar extends DecoratedStar {
 			// Starting from the far edge of the star prevents putting
 			// labels on the opposite sides of close doubles.
 			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.getPosition() );
+			this.mesh.getWorldPosition( line.start );
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
 			line.end.add( this.getPosition() );
+			this.mesh.localToWorld( line.end );
 
 			return line;
 
@@ -713,6 +711,24 @@ class LabeledStar extends DecoratedStar {
 			return undefined;
 
 		}
+
+	}
+
+	localToWorld( vtr ) {
+
+		this.mesh.localToWorld( vtr );
+
+	}
+
+	getWorldPosition( vtr ) {
+
+		this.mesh.getWorldPosition( vtr );
+
+	}
+
+	getRadius() {
+
+		return this.radius;
 
 	}
 

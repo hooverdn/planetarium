@@ -163,24 +163,20 @@ class ShadowStar {
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
-		if ( this.planet.name === 'Venus' ) {
-
-			console.log( 'Venus' );
-
-		}
-
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius, onscreen,
-			( thing => thing.getPosition() ),
+			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
-			true
+			( entity => entity.getRadius() )
 		);
 
 		let val = f( [ 0 ] );
 		let start = label.theta;
+		let tol = 1.0;
 
-		if ( start === undefined ) {
+		if ( start === undefined || ShadowStar.recomputeLabelVectors ) {
 
+			tol = 0.0001;
 			start = 0;
 			let cand = 0;
 
@@ -198,7 +194,7 @@ class ShadowStar {
 
 		}
 
-		let result = numeric.uncmin( f, [ start ], 0.0001 );
+		let result = numeric.uncmin( f, [ start ], tol );
 
 		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
 
@@ -293,9 +289,10 @@ class ShadowStar {
 
 			line = line || new Line3X();
 
-			line.start.copy( this.getPosition() );
+			this.planet.mesh.getWorldPosition( line.start );
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
+			this.planet.mesh.localToWorld( line.end );
 
 			return line;
 
@@ -307,10 +304,29 @@ class ShadowStar {
 
 	}
 
+	localToWorld( vtr ) {
+
+		this.planet.mesh.localToWorld( vtr );
+
+	}
+
+	getWorldPosition( vtr ) {
+
+		this.planet.mesh.getWorldPosition( vtr );
+
+	}
+
+	getRadius() {
+
+		return this.radius;
+
+	}
+
 }
 
 ShadowStar.prototype.orientLabelInner = LabeledStar.prototype.orientLabel;
 ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
 ShadowStar.prototype.findNearbyStars = LabeledStar.prototype.findNearbyStars;
+ShadowStar.recomputeLabelVectors = false;
 
 export default ShadowStar;
