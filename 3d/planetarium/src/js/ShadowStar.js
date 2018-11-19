@@ -174,7 +174,7 @@ class ShadowStar {
 		let start = label.theta;
 		let tol = 1.0;
 
-		if ( start === undefined || ShadowStar.recomputeLabelVectors ) {
+		if ( start === undefined || LabeledStar.recomputeLabelVectors ) {
 
 			tol = 0.0001;
 			start = 0;
@@ -327,6 +327,5 @@ class ShadowStar {
 ShadowStar.prototype.orientLabelInner = LabeledStar.prototype.orientLabel;
 ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
 ShadowStar.prototype.findNearbyStars = LabeledStar.prototype.findNearbyStars;
-ShadowStar.recomputeLabelVectors = false;
 
 export default ShadowStar;

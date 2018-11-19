@@ -87,8 +87,9 @@ let stringAscends = Text.stringAscends;
 let stringDescends = Text.stringDescends;
 
 // A number to reduce font points to our dimensions; not sure
-// what it really should be.  Not sure if it actually makes a difference.
-let fontFactor = 32.0;
+// what it really should be.  A bigger number makes the text clearer,
+// but 2 seems to be enough.
+let fontFactor = 2;
 let baseOpacity = 0.9;
 let baseFontSize = 24;
 
@@ -345,12 +346,20 @@ class StarLabel {
 
 		if ( labelData ) {
 
-			let vtr = labelData.vtr;
-			this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
-			let orthogVtr = labelData.orthogVtr;
-			this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+			if ( labelData.vtr ) {
 
-			this.minZoom = labelData.minZoom;
+				let vtr = labelData.vtr;
+				this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
+				let orthogVtr = labelData.orthogVtr;
+				this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+
+				this.minZoom = labelData.minZoom;
+
+			} else {
+
+				this.angle = labelData.angle;
+
+			}
 
 		}
 		this.setScaleFactor( StarLabel.baseStarScaleFactor );

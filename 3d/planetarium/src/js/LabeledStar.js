@@ -32,7 +32,6 @@ import { constellations, allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { distance } from './Star.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
-import ShadowStar from './ShadowStar.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
 import Line3X from './util/Line3X.js';
@@ -229,6 +228,16 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	computeLabelVectorsFromAngle( label ) {
+
+		label.orthogVtr = Utils.yaxis.clone();
+		label.orthogVtr.projectOnPlane( this.normal );
+		label.orthogVtr.normalize();
+		label.vtr = new Vector3().crossVectors( label.orthogVtr, this.normal );
+		label.vtr.applyAxisAngle( this.normal, label.angle * Math.PI / 180 );
+		label.orthogVtr.applyAxisAngle( this.normal, label.angle * Math.PI / 180 );
+
+	}
 
 	computeLabelVectors( shortName, zoom, recompute ) {
 
@@ -242,6 +251,15 @@ class LabeledStar extends DecoratedStar {
 
 			//console.log( 'Already have label.vtr = ' + JSON.stringify( label.vtr ) );
 			// we already have the necessary vectors
+			return;
+
+		}
+
+		if ( label.angle !== undefined && ! recompute ) {
+
+			this.computeLabelVectorsFromAngle( label );
+			Utils.roundVectorTo2( label.vtr );
+			Utils.roundVectorTo2( label.orthogVtr );
 			return;
 
 		}
@@ -267,6 +285,9 @@ class LabeledStar extends DecoratedStar {
 			// just use our original orthonormal basis
 			label.vtr = xVtr;
 			label.orthogVtr = yVtr;
+			Utils.roundVectorTo2( label.vtr );
+			Utils.roundVectorTo2( label.orthogVtr );
+
 			return;
 
 		}
@@ -319,6 +340,9 @@ class LabeledStar extends DecoratedStar {
 
 		label.orthogVtr = label.vtr.clone();
 		label.orthogVtr.cross( this.normal );
+
+		Utils.roundVectorTo2( label.vtr );
+		Utils.roundVectorTo2( label.orthogVtr );
 
 	}
 
@@ -391,7 +415,7 @@ class LabeledStar extends DecoratedStar {
 		LabeledStar.letterGroup.name = 'letterGroup';
 		LabeledStar.infoTextGroup.add( LabeledStar.letterGroup );
 		LabeledStar.shortNameGroup = new Group();
-		LabeledStar.shortNameGroup.name = 'letterGroup';
+		LabeledStar.shortNameGroup.name = 'shortNameGroup';
 		LabeledStar.infoTextGroup.add( LabeledStar.shortNameGroup );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
@@ -661,7 +685,7 @@ class LabeledStar extends DecoratedStar {
 			shadow.setLabelVisibility( main );
 
 		}
-		ShadowStar.recomputePlanetLabels = false;
+		LabeledStar.recomputeLabelVectors = false;
 
 	}
 
@@ -733,5 +757,7 @@ class LabeledStar extends DecoratedStar {
 	}
 
 }
+
+LabeledStar.recomputeLabelVectors = false;
 
 export default LabeledStar;

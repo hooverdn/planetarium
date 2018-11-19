@@ -177,7 +177,20 @@ class LabelManager {
 
 			labelObj = labelObjs[ idx ];
 
-			labelObj.labelMesh.up.copy( this.up );
+			if ( labelObj.orthogVtr ) {
+
+				labelObj.labelMesh.up = labelObj.orthogVtr;
+				if ( labelObj.orthogVtr.dot( this.up ) < 0 ) {
+
+					labelObj.orthogVtr.multiplyScalar( - 1 );
+
+				}
+
+			} else {
+
+				labelObj.labelMesh.up.copy( this.up );
+
+			}
 			labelObj.labelMesh.lookAt( this.camera.position );
 			labelObj.setScaleFactor( starScaleFactor );
 
@@ -222,7 +235,17 @@ class LabelManager {
 					labelObj.getPosition().setFromSpherical( spherical );
 					constell.labelPos[ idx ] = labelObj.getPosition().clone();
 
+					if ( constell.labelAngles &&
+						 constell.labelAngles[ idx ] !== undefined ) {
 
+						let angle = constell.labelAngles[ idx ];
+						let normal = labelObj.getPosition().clone().normalize();
+						labelObj.orthogVtr = Utils.yaxis.clone();
+						labelObj.orthogVtr.projectOnPlane( normal );
+						labelObj.orthogVtr.normalize();
+						labelObj.orthogVtr.applyAxisAngle( normal, angle * Math.PI / 180 );
+
+					}
 					this.commonGroup.add( labelObj.labelMesh );
 
 					constell.labelObjs.push( labelObj );

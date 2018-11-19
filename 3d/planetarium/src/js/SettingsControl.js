@@ -32,8 +32,8 @@ import {
 
 } from './DecoratedPlanet.js';
 
-let isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isMobile = navigator && navigator.userAgent ?
+	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let screenfull;
 let devicePosition;
 

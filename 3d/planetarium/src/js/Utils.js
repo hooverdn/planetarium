@@ -175,6 +175,16 @@ class Utils {
 
 	}
 
+	static roundVectorTo2( vtr ) {
+
+		vtr.x = Utils.roundTo2( vtr.x );
+		vtr.y = Utils.roundTo2( vtr.y );
+		vtr.z = Utils.roundTo2( vtr.z );
+
+		return vtr;
+
+	}
+
 	static clamp( x, min, max ) {
 
 		if ( x === undefined ) return undefined;

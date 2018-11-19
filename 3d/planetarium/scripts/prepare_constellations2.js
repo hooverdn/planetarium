@@ -25,6 +25,9 @@
 const LocalStorage = require( 'node-localstorage' ).LocalStorage;
 // SSettings.js needs localStorage to be global.
 localStorage = new LocalStorage( './localstorage.txt' );
+// SettingsControl needs navigator to be global
+navigator = {};
+
 
 const THREE = require( 'three' );
 const numeric = require( 'numericjs' );
@@ -88,9 +91,9 @@ for ( let idx = 0; idx < len; idx ++ ) {
 
 function createLabelData( starData, labelName, label ) {
 
-	if ( label.vtr ) {
+	if ( label && label.vtr ) {
 
-		starData[ labelName ] = {};
+		starData[ labelName ] = starData[ labelName ] || {};
 		starData[ labelName ].vtr = new THREE.Vector3().copy( label.vtr );
 		starData[ labelName ].orthogVtr = new THREE.Vector3().copy( label.orthogVtr );
 
@@ -131,7 +134,7 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 			}
 
 		}
-		if ( star.letterLabel.vtr ) {
+		if ( star.letterLabel && star.letterLabel.vtr ) {
 
 			if ( star.getLabel() || zoom >= 1.8 ) {
 
