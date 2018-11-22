@@ -65,7 +65,8 @@ LabeledStar.initStars(
 	zoom,
 	colorlevel,
 	baseBrightness,
-	baseRadius
+	baseRadius,
+	true
 );
 
 const len = allStars.length;

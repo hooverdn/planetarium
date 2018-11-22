@@ -381,6 +381,7 @@ const constellations = {
            neighbors: [ 'And', 'Ari', 'Per', 'Psc', ] },
     TrA: { abbr: 'TrA', nom: 'Triangulum Australe', gen: 'Trianguli Austalis',
            labelPos: [ { latitude: -73, longitude: 240 } ],
+		   labelAngles: [ 135 ],
            explan: 'Southern Triangle',
 		   neighbors: [ 'Aps', 'Ara', 'Cir', 'Nor', ], },
     Tuc: { abbr: 'Tuc', nom: 'Tucana', gen: 'Tucanae',

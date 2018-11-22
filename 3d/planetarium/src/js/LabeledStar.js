@@ -228,18 +228,18 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	computeLabelVectorsFromAngle( label ) {
+	computeLabelVectorsFromAngle( label, angle ) {
 
 		label.orthogVtr = Utils.yaxis.clone();
 		label.orthogVtr.projectOnPlane( this.normal );
 		label.orthogVtr.normalize();
 		label.vtr = new Vector3().crossVectors( label.orthogVtr, this.normal );
-		label.vtr.applyAxisAngle( this.normal, label.angle * Math.PI / 180 );
-		label.orthogVtr.applyAxisAngle( this.normal, label.angle * Math.PI / 180 );
+		label.vtr.applyAxisAngle( this.normal, angle * Math.PI / 180 );
+		label.orthogVtr.applyAxisAngle( this.normal, angle * Math.PI / 180 );
 
 	}
 
-	computeLabelVectors( shortName, zoom, recompute ) {
+	computeLabelVectors( shortName, zoom, recompute, precompute ) {
 
 		let label;
 		label = shortName ? this.shortNameLabel : this.letterLabel;
@@ -255,14 +255,17 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		if ( label.angle !== undefined && ! recompute ) {
+		let angle = this.labelAngle !== undefined ? this.labelAngle : label.angle;
+		if ( angle !== undefined && ! recompute ) {
 
-			this.computeLabelVectorsFromAngle( label );
+			this.computeLabelVectorsFromAngle( label, angle );
 			Utils.roundVectorTo2( label.vtr );
 			Utils.roundVectorTo2( label.orthogVtr );
 			return;
 
 		}
+
+		if ( precompute ) return;
 
 		// start by getting an orthonormal basis for the tangent plane
 		// at this star's position.
@@ -397,7 +400,7 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
+	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius, precompute ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
@@ -442,6 +445,20 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < mainStars.length; idx ++ ) {
 
 			mainStars[ idx ] = allStars[ mainStars[ idx ] ];
+
+		}
+
+		if ( precompute ) {
+
+			for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+				let star = allStars[ idx ];
+
+				// main first because it comes first when cycling through labels
+				if ( star.main ) star.computeLabelVectors( true, zoom, false, true );
+				star.computeLabelVectors( false, zoom, false, true );
+
+			}
 
 		}
 
