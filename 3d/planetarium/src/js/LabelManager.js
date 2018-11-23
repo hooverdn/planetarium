@@ -30,7 +30,7 @@ import {
 
 import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
-import StarLabel from './StarLabel.js';
+import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
 
 import { constellations } from './constellations.js';
@@ -216,7 +216,7 @@ class LabelManager {
 				for ( var idx = 0; idx < constell.labelPos.length; idx ++ ) {
 
 					labelPos = constell.labelPos[ idx ];
-					labelObj = new StarLabel(
+					labelObj = new ConstellationLabel(
 						constell.color,
 						constell.nom.toUpperCase(),
 						undefined,
@@ -233,17 +233,19 @@ class LabelManager {
 					);
 
 					labelObj.getPosition().setFromSpherical( spherical );
-					constell.labelPos[ idx ] = labelObj.getPosition().clone();
+					//constell.labelPos[ idx ] = labelObj.getPosition().clone();
 
 					if ( constell.labelAngles &&
-						 constell.labelAngles[ idx ] !== undefined ) {
+						 typeof constell.labelAngles[ idx ] === 'number' ) {
 
 						let angle = constell.labelAngles[ idx ];
 						let normal = labelObj.getPosition().clone().normalize();
 						labelObj.orthogVtr = Utils.yaxis.clone();
 						labelObj.orthogVtr.projectOnPlane( normal );
 						labelObj.orthogVtr.normalize();
-						labelObj.orthogVtr.applyAxisAngle( normal, angle * Math.PI / 180 );
+						labelObj.orthogVtr.applyAxisAngle( normal, - angle * Math.PI / 180 );
+						labelObj.vtr = new Vector3();
+						labelObj.vtr.crossVectors( normal, labelObj.orthogVtr );
 
 					}
 					this.commonGroup.add( labelObj.labelMesh );
@@ -251,7 +253,7 @@ class LabelManager {
 					constell.labelObjs.push( labelObj );
 
 				}
-				this.orientConstellationLabels( constell, zoom );
+				//this.orientConstellationLabels( constell, zoom );
 
 			}
 

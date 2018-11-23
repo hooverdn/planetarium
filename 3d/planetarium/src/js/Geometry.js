@@ -468,7 +468,7 @@ class Geometry {
 	}
 
 	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
-							 entities, posFn, lineFn, radiusFn, logs ) {
+							 entityLists, posFn, lineFn, radiusFn, logs ) {
 
 		let center = thisEntity.getPosition();
 		let worldCenter = new Vector3().copy( center );
@@ -516,61 +516,67 @@ class Geometry {
 
 			let val = 0;
 
-			for ( let idx = 0; idx < entities.length; idx ++ ) {
+			for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
 
-				const entity = entities[ idx ];
-				if ( thisEntity === entity ) continue;
-				posFn( entity, pos );
-				if ( pos.distanceToSquared( worldCenter ) > maxDist ) continue;
+				let entities = entityLists[ jdx ];
 
-				let hasLine = lineFn( entity, otherLine );
-				let increm;
-				if ( hasLine ) {
+				for ( let idx = 0; idx < entities.length; idx ++ ) {
 
-					increm = 1 / line.distanceToLineSquared( otherLine );
-					// if ( logs ) {
+					const entity = entities[ idx ];
+					if ( thisEntity === entity ) continue;
+					posFn( entity, pos );
+					if ( pos.distanceToSquared( worldCenter ) > maxDist ) continue;
 
-					// 	if ( entity.desigNo === '78' ) {
+					let hasLine = lineFn( entity, otherLine );
+					let increm;
+					if ( hasLine ) {
 
-					// 		console.log( 'theta ', theta,
-					// 					 ' cos ', Math.cos( theta ),
-					// 					 ' sin ', Math.sin( theta ),
-					// 					 ' vtr ', vtr );
-					// 		line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
-					// 		console.log(
-					// 			'this line ', line, 'this target ', tmp1,
-					// 			'\nthat line ', otherLine, 'that target ', tmp2,
-					// 			'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
-					// 		);
+						increm = 1 / line.distanceToLineSquared( otherLine );
+						// if ( logs ) {
 
-					// 		line.start.sub( center );
-					// 		otherLine.start.sub( center );
-					// 		console.log( 'vtr center to start ', line.start );
-					// 		console.log( 'vtr center to otherLine start ', otherLine.start );
+						// 	if ( entity.desigNo === '78' ) {
 
-					// 	}
+						// 		console.log( 'theta ', theta,
+						// 					 ' cos ', Math.cos( theta ),
+						// 					 ' sin ', Math.sin( theta ),
+						// 					 ' vtr ', vtr );
+						// 		line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
+						// 		console.log(
+						// 			'this line ', line, 'this target ', tmp1,
+						// 			'\nthat line ', otherLine, 'that target ', tmp2,
+						// 			'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
+						// 		);
 
-					// 	console.log( entity.getShortName() + ' line increm ', increm );
+						// 		line.start.sub( center );
+						// 		otherLine.start.sub( center );
+						// 		console.log( 'vtr center to start ', line.start );
+						// 		console.log( 'vtr center to otherLine start ', otherLine.start );
 
-					// }
+						// 	}
 
-				} else {
+						// 	console.log( entity.getShortName() + ' line increm ', increm );
 
-					// should subtract radius of entity from distance,
-					// rounding up to 0, if necessary
-					line.closestPointToPoint( pos, true, nearest );
-					let distance = Math.max( 0,
-											 nearest.distanceToSquared( pos ) -
-											 entity.getRadius() );
-					increm = 1 / distance;
-					if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
+						// }
+
+					} else {
+
+						// should subtract radius of entity from distance,
+						// rounding up to 0, if necessary
+						line.closestPointToPoint( pos, true, nearest );
+						let distance = Math.max( 0,
+												 nearest.distanceToSquared( pos ) -
+												 entity.getRadius() );
+						increm = 1 / distance;
+						if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
+
+					}
+
+					// if, by chance, tmp1 coincided with the position,
+					// use Infinity instead of NaN.
+					val += isNaN( increm ) ? Infinity : increm * 1.0e10;
+					if ( logs ) console.log( 'val ' + val );
 
 				}
-
-				// if, by chance, tmp1 coincided with the position,
-				// use Infinity instead of NaN.
-				val += isNaN( increm ) ? Infinity : increm * 1.0e10;
-				if ( logs ) console.log( 'val ' + val );
 
 			}
 

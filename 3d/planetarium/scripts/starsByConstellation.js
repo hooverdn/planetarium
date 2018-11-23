@@ -2880,7 +2880,7 @@ let starsByConstellation = {
             "constell": "",
             "desigNo": "",
             "bsNo": "8546",
-			'letterLabel': { 'angle': 60 },
+			"labelAngle": 120,
 
         },
         {
@@ -4212,8 +4212,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "1",
             "bsNo": "424",
-			"shortNameLabel": { "angle": 300 }, 
-			"letterLabel": { "angle": 300 },
+			"labelAngle": - 120,
         },
         {
             "longitude": 222.67,
@@ -4224,8 +4223,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "7",
             "bsNo": "5563",
-			"shortNameLabel": { "angle": 220 },
-			"letterLabel": { "angle": 220 },
+			"labelAngle": -40,
         },
         {
             "longitude": 230.18,
@@ -4236,8 +4234,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "13",
             "bsNo": "5735",
-			"shortNameLabel": { "angle": 270 },
-			"letterLabel": { "angle": 270 },
+			"labelAngle": - 90,
         },
         {
             "longitude": 251.06,
@@ -4248,8 +4245,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "22",
             "bsNo": "6322",
-			"shortNameLabel": { "angle": 0 },
-			"letterLabel": { "angle": 0 },
+			"labelAngle": 180,
         },
         {
             "longitude": 216.88,
@@ -4259,7 +4255,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "5",
             "bsNo": "5430",
-			"letterLabel": { "angle": 180 },
+			"labelAngle": 0,
         },
         {
             "longitude": 235.87,
@@ -4270,8 +4266,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "16",
             "bsNo": "5903",
-			"shortNameLabel": { "angle": 100 }, 
-			"letterLabel": { "angle": 100 },
+			"labelAngle": 80,
         },
         {
             "longitude": 261.66,
@@ -4282,8 +4277,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "23",
             "bsNo": "6789",
-			"shortNameLabel": { "angle": 0 }, 
-			"letterLabel": { "angle": 0 }, 
+			"labelAngle": 180,
         },
         {
             "longitude": 224.47,
@@ -4294,7 +4288,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "",
             "bsNo": "5589",
-			'letterLabel': { 'angle': 220 },
+			"labelAngle": - 40,
         },
         {
             "longitude": 212.2,
@@ -4304,7 +4298,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "4",
             "bsNo": "5321",
-			'letterLabel': { 'angle': 180 },
+			"labelAngle": 0,
         },
         {
             "longitude": 244.25,
@@ -4315,8 +4309,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "21",
             "bsNo": "6116",
-			"shortNameLabel": { "angle": 20 },
-			"letterLabel": { "angle": 20 },
+			"labelAngle": 160,
         },
         {
             "longitude": 242.59,
@@ -4326,7 +4319,7 @@ let starsByConstellation = {
             "constell": "UMi",
             "desigNo": "19",
             "bsNo": "6079",
-			"letterLabel": { "angle": 160 },
+			"labelAngle": 20,
         }
     ],
     "Tau": [
@@ -4336,7 +4329,7 @@ let starsByConstellation = {
             "magnitude": 0.87,
             "b_v": 1.54,
             "letter": "alpha",
-			"labelAngle": 0,
+			"labelAngle": 180,
             "constell": "Tau",
             "desigNo": "87",
             "bsNo": "1457"
@@ -4347,7 +4340,7 @@ let starsByConstellation = {
             "magnitude": 1.65,
             "b_v": -0.13,
             "letter": "beta",
-			"labelAngle": 30,
+			"labelAngle": 150,
             "constell": "Tau",
             "desigNo": "112",
             "bsNo": "1791"
@@ -4358,7 +4351,7 @@ let starsByConstellation = {
             "magnitude": 2.85,
             "b_v": -0.09,
             "letter": "eta",
-			"labelAngle": 290,
+			"labelAngle": - 110,
             "constell": "Tau",
             "desigNo": "25",
             "bsNo": "1165"
@@ -4379,7 +4372,7 @@ let starsByConstellation = {
             "magnitude": 3.4,
             "b_v": 0.18,
             "letter": "theta^2",
-			"labelAngle": 290,
+			"labelAngle": - 110,
             "constell": "Tau",
             "desigNo": "78",
             "bsNo": "1412"
@@ -4400,7 +4393,7 @@ let starsByConstellation = {
             "magnitude": 3.53,
             "b_v": 1.01,
             "letter": "epsilon",
-			"labelAngle": 150,
+			"labelAngle": 30,
             "constell": "Tau",
             "desigNo": "74",
             "bsNo": "1409"
@@ -4422,7 +4415,7 @@ let starsByConstellation = {
             "b_v": -0.07,
             "constell": "Tau",
             "desigNo": "27",
-			"labelAngle": 45,
+			"labelAngle": 135,
             "bsNo": "1178"
         },
         {
@@ -4431,7 +4424,7 @@ let starsByConstellation = {
             "magnitude": 3.65,
             "b_v": 0.98,
             "letter": "gamma",
-			"labelAngle": 260,
+			"labelAngle": - 80,
             "constell": "Tau",
             "desigNo": "54",
             "bsNo": "1346"
@@ -4443,7 +4436,7 @@ let starsByConstellation = {
             "b_v": -0.11,
             "constell": "Tau",
             "desigNo": "17",
-			"labelAngle": 230,
+			"labelAngle": - 50,
             "bsNo": "1142"
         },
         {
@@ -4462,7 +4455,7 @@ let starsByConstellation = {
             "magnitude": 3.77,
             "b_v": 0.98,
             "letter": "delta",
-			"labelAngle": 140,
+			"labelAngle": 20,
             "constell": "Tau",
             "desigNo": "61",
             "bsNo": "1373"
@@ -4588,7 +4581,7 @@ let starsByConstellation = {
             "magnitude": 4.3,
             "b_v": -0.11,
             "constell": "Tau",
-			"labelAngle": 180,
+			"labelAngle": 40,
             "desigNo": "19",
             "bsNo": "1145"
         },
@@ -4598,7 +4591,7 @@ let starsByConstellation = {
             "magnitude": 4.3,
             "b_v": 0.05,
             "letter": "v776",
-			"labelAngle": 140,
+			"labelAngle": 50,
             "constell": "Tau",
             "desigNo": "68",
             "bsNo": "1389"
@@ -4668,7 +4661,7 @@ let starsByConstellation = {
             "b_v": 0.21,
             "letter": "v480",
             "constell": "Tau",
-			"labelAngle": 0,
+			"labelAngle": 180,
             "desigNo": "97",
             "bsNo": "1547"
         },
@@ -10259,7 +10252,8 @@ let starsByConstellation = {
             "letter": "W",
             "constell": "Boo",
             "desigNo": "34",
-            "bsNo": "5490"
+            "bsNo": "5490",
+			"labelAngle": - 60
         },
         {
             "longitude": 212.8,
@@ -13042,7 +13036,8 @@ let starsByConstellation = {
             "letter": "alpha",
             "constell": "Cyg",
             "desigNo": "50",
-            "bsNo": "7924"
+            "bsNo": "7924",
+            "labelAngle": 80
         },
         {
             "longitude": 305.71,

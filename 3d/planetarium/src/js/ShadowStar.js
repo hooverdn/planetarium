@@ -31,6 +31,7 @@ import { planets, innerPlanets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
+import ConstellationLabel from './ConstellationLabel.js';
 import Viewer from './Viewer.js';
 import Line3X from './util/Line3X.js';
 import * as numeric from 'numericjs';
@@ -164,7 +165,8 @@ class ShadowStar {
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
 		let f = Geometry.sumInvDistanceFn(
-			this, xVtr, yVtr, this.radius, radius, onscreen,
+			this, xVtr, yVtr, this.radius, radius,
+ 			[ ConstellationLabel.labels, onscreen ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			( entity => entity.getRadius() )

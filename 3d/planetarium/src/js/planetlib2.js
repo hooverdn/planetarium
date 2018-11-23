@@ -1,5 +1,6 @@
 export { default as LabeledStar } from './LabeledStar.js';
 export { default as StarLabel } from './StarLabel.js';
+export { default as LabelManager } from './LabelManager.js';
 export { default as Star, unit, distance } from './Star.js';
 export { defaultSettings } from './SSettings.js';
 export { default as Utils } from './Utils.js';

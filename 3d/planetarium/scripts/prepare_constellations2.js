@@ -35,7 +35,8 @@ const planetLib = require( '../js/planetlib2.umd.js' );
 const Utils = planetLib.Utils;
 const Star = planetLib.Star;
 const LabeledStar = planetLib.LabeledStar;
-const StarLabel = planetLib.StarLabel
+const StarLabel = planetLib.StarLabel;
+const LabelManager = planetLib.LabelManager;
 const defaultSettings = planetLib.defaultSettings;
 const allStars = planetLib.allStars;
 const mainStars = planetLib.mainStars;
@@ -59,6 +60,7 @@ let zoom = defaultSettings.view.zoom;
 let colorlevel = defaultSettings.stars.colorlevel;
 let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
+
 const group = new THREE.Group();
 LabeledStar.initStars(
 	group,
@@ -68,6 +70,7 @@ LabeledStar.initStars(
 	baseRadius,
 	true
 );
+new LabelManager().addConstellationLabels( zoom );
 
 const len = allStars.length;
 for ( let idx = 0; idx < len; idx ++ ) {
@@ -160,7 +163,16 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 
 }
 
+// Remove labelObjs from constellations, because they won't JSON.stringify().
+for ( let constell in constellations ) {
 
+	if ( constellations.hasOwnProperty( constell ) ) {
+
+		constellations[ constell ].labelObjs = undefined;
+
+	}
+
+}
 
 let writer = fs.createWriteStream( process.argv[ 2 ] );
 

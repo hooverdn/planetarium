@@ -146,18 +146,18 @@ let parseB_V = function(b_v) {
     return sgn * parseFloat(b_v.substring(3));
 };
 
-let roundTo2 = function( x ) {
+let roundTo4 = function( x ) {
 
-	return Math.round( x * 100 ) / 100;
+	return Math.round( x * 10000 ) / 10000;
 
 }
 
 let processStarData = function(star) {
     let stardatum = {};
-    stardatum.longitude = roundTo2(parseRtAscen(star.rtAscen));
-    stardatum.latitude = roundTo2(parseDecl(star.decl));
-    stardatum.magnitude = roundTo2(parseMagnitude(star.v));
-    stardatum.b_v = roundTo2(parseB_V(star.b_v));
+    stardatum.longitude = roundTo4(parseRtAscen(star.rtAscen));
+    stardatum.latitude = roundTo4(parseDecl(star.decl));
+    stardatum.magnitude = roundTo4(parseMagnitude(star.v));
+    stardatum.b_v = roundTo4(parseB_V(star.b_v));
     if (star.letter) stardatum.letter = star.letter;
     stardatum.constell = star.constell;
     stardatum.desigNo = star.desigNo;

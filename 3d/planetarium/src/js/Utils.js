@@ -168,6 +168,12 @@ class Utils {
 
 	}
 
+	static roundTo4( num ) {
+
+		return Math.round( num * 10000 ) / 10000;
+
+	}
+
 	static roundToN( n, num ) {
 
 		const denom = Math.pow( 10, n );
@@ -175,11 +181,11 @@ class Utils {
 
 	}
 
-	static roundVectorTo2( vtr ) {
+	static roundVectorTo4( vtr ) {
 
-		vtr.x = Utils.roundTo2( vtr.x );
-		vtr.y = Utils.roundTo2( vtr.y );
-		vtr.z = Utils.roundTo2( vtr.z );
+		vtr.x = Utils.roundTo4( vtr.x );
+		vtr.y = Utils.roundTo4( vtr.y );
+		vtr.z = Utils.roundTo4( vtr.z );
 
 		return vtr;
 

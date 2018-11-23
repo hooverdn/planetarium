@@ -32,6 +32,7 @@ import { constellations, allStars, mainStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import { distance } from './Star.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
+import ConstellationLabel from './ConstellationLabel.js';
 import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
 import Line3X from './util/Line3X.js';
@@ -233,9 +234,11 @@ class LabeledStar extends DecoratedStar {
 		label.orthogVtr = Utils.yaxis.clone();
 		label.orthogVtr.projectOnPlane( this.normal );
 		label.orthogVtr.normalize();
-		label.vtr = new Vector3().crossVectors( label.orthogVtr, this.normal );
-		label.vtr.applyAxisAngle( this.normal, angle * Math.PI / 180 );
-		label.orthogVtr.applyAxisAngle( this.normal, angle * Math.PI / 180 );
+
+		// Measure angles counterclockwise from East.
+		label.vtr = new Vector3().crossVectors( this.normal, label.orthogVtr );
+		label.vtr.applyAxisAngle( this.normal, - angle * Math.PI / 180 );
+		label.orthogVtr.applyAxisAngle( this.normal, - angle * Math.PI / 180 );
 
 	}
 
@@ -259,8 +262,8 @@ class LabeledStar extends DecoratedStar {
 		if ( angle !== undefined && ! recompute ) {
 
 			this.computeLabelVectorsFromAngle( label, angle );
-			Utils.roundVectorTo2( label.vtr );
-			Utils.roundVectorTo2( label.orthogVtr );
+			Utils.roundVectorTo4( label.vtr );
+			Utils.roundVectorTo4( label.orthogVtr );
 			return;
 
 		}
@@ -288,8 +291,8 @@ class LabeledStar extends DecoratedStar {
 			// just use our original orthonormal basis
 			label.vtr = xVtr;
 			label.orthogVtr = yVtr;
-			Utils.roundVectorTo2( label.vtr );
-			Utils.roundVectorTo2( label.orthogVtr );
+			Utils.roundVectorTo4( label.vtr );
+			Utils.roundVectorTo4( label.orthogVtr );
 
 			return;
 
@@ -300,7 +303,8 @@ class LabeledStar extends DecoratedStar {
 
 		// function to minimize to find a good direction from star to label
 		let f = Geometry.sumInvDistanceFn(
-			this, xVtr, yVtr, this.radius, radius, nearbyStars,
+			this, xVtr, yVtr, this.radius, radius,
+			[ ConstellationLabel.labels, nearbyStars ],
 			( ( star, vtr ) => star.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			true,
@@ -344,8 +348,8 @@ class LabeledStar extends DecoratedStar {
 		label.orthogVtr = label.vtr.clone();
 		label.orthogVtr.cross( this.normal );
 
-		Utils.roundVectorTo2( label.vtr );
-		Utils.roundVectorTo2( label.orthogVtr );
+		Utils.roundVectorTo4( label.vtr );
+		Utils.roundVectorTo4( label.orthogVtr );
 
 	}
 
