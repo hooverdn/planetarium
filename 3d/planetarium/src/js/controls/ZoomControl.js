@@ -80,8 +80,6 @@ let ZoomControl = function ( domElement ) {
 
 	var scope = this;
 
-	var zoomChanged = false;
-
 	var zoomStart = new Vector2();
 	var zoomEnd = new Vector2();
 	var zoomDelta = new Vector2();
@@ -120,7 +118,7 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
-	function handleMouseUp( event ) {}
+	function handleMouseUp( /* event */ ) {}
 
 	function handleMouseWheel( event ) {
 
@@ -167,8 +165,7 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
-	function handleTouchEnd( event ) {
-	}
+	function handleTouchEnd( /* event */ ) {}
 
 	//
 	// event handlers - FSM: listen for events and reset state

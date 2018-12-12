@@ -62,6 +62,7 @@ let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
 
 const group = new THREE.Group();
+new LabelManager().addConstellationLabels( zoom );
 LabeledStar.initStars(
 	group,
 	zoom,
@@ -70,7 +71,6 @@ LabeledStar.initStars(
 	baseRadius,
 	true
 );
-new LabelManager().addConstellationLabels( zoom );
 
 const len = allStars.length;
 for ( let idx = 0; idx < len; idx ++ ) {

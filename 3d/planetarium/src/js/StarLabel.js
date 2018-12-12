@@ -36,6 +36,7 @@ import {
 
 import Text from './Text.js';
 import Geometry from './Geometry.js';
+import { distance } from './Star.js';
 
 let log2 = Math.log2;
 if ( ! log2 ) {
@@ -692,6 +693,7 @@ class StarLabel {
 	}
 
 }
+StarLabel.baseStarScaleFactor = distance / 1000;
 
 
 export default StarLabel;

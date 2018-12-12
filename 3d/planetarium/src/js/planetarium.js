@@ -69,7 +69,7 @@ let controls = null;
 let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile, isApple ) {
+function init( window, isMobile ) {
 
 	SettingsControl.initValues( window, isMobile );
 

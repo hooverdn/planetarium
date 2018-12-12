@@ -34,6 +34,7 @@ import LabeledStar from './LabeledStar.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import Viewer from './Viewer.js';
 import Line3X from './util/Line3X.js';
+import Utils from './Utils.js';
 import * as numeric from 'numericjs';
 
 let baseStarScaleFactor = distance / 1000;
@@ -82,26 +83,50 @@ class ShadowStar {
 
 		this.main = true;
 
+		this.name = this.planet.name;
+
 	}
 
 	updatePositionEtc() {
 
 		// project a position at distance distance from camera
-		this.planet.mesh.getWorldPosition( v3tmp );
-		this.camera.getWorldPosition( v3tmp2 );
-		this.position.subVectors( v3tmp, v3tmp2 );
-		let ratio = distance / this.position.length();
-		this.position.multiplyScalar( ratio );
-		this.position.add( v3tmp2 );
-		this.radius = this.planet.radius * ratio;
+		v3tmp.copy( this.planet.mesh.position );
+		this.localToWorld( v3tmp );
+
+		v3tmp2.copy( this.camera.position );
+		Utils.localToWorld( this.camera, v3tmp2 );
+
+		// Find a point at distance from center along line from camera
+		// to planet position.
+		// The following is approximate, based on camera position length
+		// being small compared to distance.
+
+		v3tmp.sub( v3tmp2 );
+		let c = Geometry.projectToDistance( v3tmp2, v3tmp, distance );
+		v3tmp.multiplyScalar( c );
+		v3tmp.add( v3tmp2 );
+
+
+		this.position.copy( v3tmp );
+		this.radius = this.planet.radius * c;
 		this.normal.copy( this.position );
 		this.normal.normalize();
 
+		// This position is world.  Would it be less confusing to have
+		// in in planet-local coordinates?
+		//this.worldToLocal( this.position );
+
+		// console.log( this.planet.name,
+		// 			 ' radius', this.radius,
+		// 			 ' this.position (world) ', Utils.vectorToString( this.position ),
+		// 			 ' distance', this.position.length() );
+
 	}
 
-	getPosition() {
+	getPosition( vtr ) {
 
-		return this.position;
+		vtr = vtr || new Vector3();
+		return vtr.copy( this.position );
 
 	}
 
@@ -152,60 +177,89 @@ class ShadowStar {
 
 	computeLabelVectors( shortName, onscreen, zoom ) {
 
+		let ourPlanet = false;//this.planet.name === 'Venus';
 		// if ( ! shortName ) return;
+
+
+		if ( ourPlanet ) {
+
+			console.log( 'computeLabelVectors for ', this.planet.name );
+
+		}
 
 		let label = shortName ? this.shortNameLabel : this.letterLabel;
 
 		let radius =
 			this.radius +
-			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom );
+			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / label.scaleFactor;
+
+		if ( ourPlanet ) {
+
+			console.log( 'this.radius', this.radius,
+						 'labelMesh radius', label.labelMesh.radius,
+						 'scale factor', LabeledStar.getStarScaleFactor( zoom ) );
+
+		}
 
 		let xVtr = new Vector3();
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+
+		// label.vtr = Geometry.oppositeDirection(
+		// 	this, xVtr, yVtr, this.radius, radius,
+		// 	[ ConstellationLabel.labels, onscreen ],
+		// 	( ( star, vtr ) => star.getWorldPosition( vtr ) ),
+		// 	( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
+		// 	( entity => entity.getRadius() )
+		// );
 
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
  			[ ConstellationLabel.labels, onscreen ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
-			( entity => entity.getRadius() )
+			( entity => entity.getRadius() ),
+			ourPlanet
 		);
 
-		let val = f( [ 0 ] );
-		let start = label.theta;
-		let tol = 1.0;
+		// let start = label.theta;
+		// let tol = 1.0;
 
-		if ( start === undefined || LabeledStar.recomputeLabelVectors ) {
+		// if ( start === undefined ) { //|| LabeledStar.recomputeLabelVectors ) {
 
-			tol = 0.0001;
-			start = 0;
-			let cand = 0;
+		// 	//tol = 0.0001;
 
-			for ( let idx = 1; idx < 16; idx ++ ) {
+		let slices = 16;
 
-				cand += Math.PI / 8;
-				let val2 = f( [ cand ] );
-				if ( val2 < val ) {
+		let cand = 0;
+		let start = 0;
+		let val = f( [ start ] );
 
-					start = cand;
+		for ( let idx = 1; idx < slices; idx ++ ) {
 
-				}
+			cand = - idx * 2 * Math.PI / slices;
+			let val2 = f( [ cand ] );
+			if ( val2 < val ) {
+
+				start = cand;
+				val = val2;
 
 			}
 
 		}
 
-		let result = numeric.uncmin( f, [ start ], tol );
+		// }
 
-		let theta = result.solution[ 0 ] % ( 2 * Math.PI );
+		// let result = numeric.uncmin( f, [ start ], tol );
 
-		label.theta = theta;
+		// let theta = result.solution[ 0 ] % ( 2 * Math.PI );
+		//console.log( this.planet.name, Math.round( start * 180 / Math.PI ) );
+		label.theta = start; //Math.PI / 3; //theta;
 		label.vtr = xVtr.clone();
-		label.vtr.multiplyScalar( Math.cos( theta ) );
+		label.vtr.multiplyScalar( Math.cos( label.theta ) );
 		let tmp = new Vector3();
 		tmp.copy( yVtr );
-		tmp.multiplyScalar( Math.sin( theta ) );
+		tmp.multiplyScalar( Math.sin( label.theta ) );
 		label.vtr.add( tmp );
 
 		label.orthogVtr = label.vtr.clone();
@@ -291,10 +345,11 @@ class ShadowStar {
 
 			line = line || new Line3X();
 
-			this.planet.mesh.getWorldPosition( line.start );
+			this.getWorldPosition( line.start );
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
-			this.planet.mesh.localToWorld( line.end );
+			line.end.add( this.position );
+			//this.localToWorld( line.end );
 
 			return line;
 
@@ -308,13 +363,33 @@ class ShadowStar {
 
 	localToWorld( vtr ) {
 
-		this.planet.mesh.localToWorld( vtr );
+		if ( this.planet.mesh.parent ) {
+
+			this.planet.mesh.parent.updateMatrixWorld();
+			this.planet.mesh.localToWorld( vtr );
+
+		}
+		// else no change
+		return vtr;
+
+	}
+
+	worldToLocal( vtr ) {
+
+		if ( this.planet.mesh.parent ) {
+
+			this.planet.mesh.parent.updateMatrixWorld();
+			this.planet.mesh.worldToLocal( vtr );
+
+		}
+		// else no change
+		return vtr;
 
 	}
 
 	getWorldPosition( vtr ) {
 
-		this.planet.mesh.getWorldPosition( vtr );
+		vtr.copy( this.position );
 
 	}
 

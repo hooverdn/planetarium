@@ -11074,6 +11074,7 @@ let starsByConstellation = {
             "b_v": 0.03,
             "letter": "alpha",
             "constell": "CrB",
+			"labelAngle": - 45,
             "desigNo": "5",
             "bsNo": "5793"
         },
@@ -11084,6 +11085,7 @@ let starsByConstellation = {
             "b_v": 0.32,
             "letter": "beta",
             "constell": "CrB",
+			"labelAngle": 0,
             "desigNo": "3",
             "bsNo": "5747"
         },
@@ -11094,6 +11096,7 @@ let starsByConstellation = {
             "b_v": 0.02,
             "letter": "gamma",
             "constell": "CrB",
+			"labelAngle": - 90,
             "desigNo": "8",
             "bsNo": "5849"
         },
@@ -11104,6 +11107,7 @@ let starsByConstellation = {
             "b_v": -0.13,
             "letter": "theta",
             "constell": "CrB",
+			"labelAngle": 30,
             "desigNo": "4",
             "bsNo": "5778"
         },
@@ -11113,6 +11117,7 @@ let starsByConstellation = {
             "magnitude": 4.14,
             "b_v": 1.23,
             "letter": "epsilon",
+			"labelAngle": - 110,
             "constell": "CrB",
             "desigNo": "13",
             "bsNo": "5947"
@@ -11124,6 +11129,7 @@ let starsByConstellation = {
             "b_v": 0.79,
             "letter": "delta",
             "constell": "CrB",
+			"labelAngle": - 100,
             "desigNo": "10",
             "bsNo": "5889"
         },
@@ -11147,6 +11153,7 @@ let starsByConstellation = {
             "desigNo": "11",
             "bsNo": "5901"
         },
+		/*
         {
             "longitude": 240.06,
             "latitude": 25.87,
@@ -11157,6 +11164,7 @@ let starsByConstellation = {
             "desigNo": "",
             "bsNo": "5958"
         }
+		*/
     ],
     "Her": [
         {
@@ -11676,6 +11684,7 @@ let starsByConstellation = {
             "b_v": -0.05,
             "letter": "omega^1",
             "constell": "Sco",
+			"labelAngle": 0,
             "desigNo": "9",
             "bsNo": "5993"
         },
@@ -11696,6 +11705,7 @@ let starsByConstellation = {
             "b_v": 0.83,
             "letter": "omega^2",
             "constell": "Sco",
+			"labelAngle": 180,
             "desigNo": "10",
             "bsNo": "5997"
         },
@@ -13511,6 +13521,7 @@ let starsByConstellation = {
             "b_v": 0.78,
             "letter": "alpha",
             "constell": "Sge",
+			"labelAngle": 70,
             "desigNo": "5",
             "bsNo": "7479"
         },
@@ -13692,6 +13703,7 @@ let starsByConstellation = {
             "b_v": 0.43,
             "letter": "beta",
             "constell": "Del",
+			"labelAngle": - 20,
             "desigNo": "6",
             "bsNo": "7882"
         },
@@ -13702,6 +13714,7 @@ let starsByConstellation = {
             "b_v": -0.06,
             "letter": "alpha",
             "constell": "Del",
+			"labelAngle": 70,
             "desigNo": "9",
             "bsNo": "7906"
         },

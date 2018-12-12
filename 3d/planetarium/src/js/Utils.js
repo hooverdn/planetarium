@@ -412,6 +412,32 @@ class Utils {
 
 	}
 
+	static localToWorld( obj, vtr ) {
+
+		if ( obj.parent ) {
+
+			obj.parent.updateMatrixWorld();
+			obj.localToWorld( vtr );
+
+		}
+		// else no change
+		return vtr;
+
+	}
+
+	static worldToLocal( obj, vtr ) {
+
+		if ( obj.parent ) {
+
+			obj.parent.updateMatrixWorld();
+			obj.worldToLocal( vtr );
+
+		}
+		// else no change
+		return vtr;
+
+	}
+
 }
 
 // Constants

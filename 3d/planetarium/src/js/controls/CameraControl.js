@@ -135,7 +135,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	}
 
-	function touchend( event ) {
+	function touchend( /* event */ ) {
 
 		if ( _this.enabled === false ) return;
 

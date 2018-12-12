@@ -55,9 +55,12 @@ class LabelManager {
 		this.shortNameGroup = new Group();
 		this.commonGroup = new Group();
 		this.commonGroup.visible = false;
+		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
 		LabeledStar.infoTextGroup.add( this.commonGroup );
 
 		//this.planetInfoGroup = planetInfoGroup;
+		LabeledStar.shortNameGroup = LabeledStar.shortNameGroup || new Group();
+		LabeledStar.letterGroup = LabeledStar.letterGroup || new Group();
 		this.displayGroups.push( LabeledStar.shortNameGroup );
 		this.displayGroups.push( LabeledStar.letterGroup );
 
@@ -198,9 +201,7 @@ class LabelManager {
 
 	}
 
-	addConstellationLabels( zoom ) {
-
-		zoom = zoom || this.camera.zoom;
+	addConstellationLabels() {
 
 		var constell;
 		var labelObj, labelPos;

@@ -467,17 +467,90 @@ class Geometry {
 
 	}
 
-	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
-							 entityLists, posFn, lineFn, radiusFn, logs ) {
+	static oppositeDirection( thisEntity, xVtr, yVtr, radius1, radius2,
+							  entityLists, posFn, lineFn, radiusFn, logs ) {
 
 		let center = thisEntity.getPosition();
 		let worldCenter = new Vector3().copy( center );
-		thisEntity.localToWorld( worldCenter );
+		//thisEntity.localToWorld( worldCenter );
+		let tmp = new Vector3();
+		let pos = new Vector3();
+		let radiusSum = radius1 + radius2;
+
+		let nearest = new Vector3();
+		let otherLine = new Line3X();
+
+		if ( logs ) {
+
+			console.log( 'center ', Utils.vectorToString( center ),
+						 ', xVtr ', Utils.vectorToString( xVtr ),
+						 ', yVtr ', Utils.vectorToString( yVtr ),
+						 ', radius1 ', radius1, ', radius2 ', radius2 );
+
+		}
+
+		let vtr = new Vector3();
+
+		for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
+
+			let entities = entityLists[ jdx ];
+
+			for ( let idx = 0; idx < entities.length; idx ++ ) {
+
+				const entity = entities[ idx ];
+				if ( thisEntity === entity ) continue;
+				posFn( entity, pos );
+				if ( pos.distanceToSquared( worldCenter ) >
+					 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 ) continue;
+
+				// does otherLine need to be adjusted to be "world"
+				let hasLine = lineFn( entity, otherLine );
+
+				if ( hasLine ) {
+
+					otherLine.closestPointToPoint( worldCenter, true, nearest );
+					tmp.subVectors( worldCenter, nearest );
+					tmp.multiplyScalar( 1 / worldCenter.distanceToSquared( nearest ) );
+					vtr.add( tmp );
+
+				} else {
+
+					// should subtract radius of entity from distance,
+					// rounding up to 0, if necessary
+					let distance = Math.max( 0.0000000001,
+											 worldCenter.distanceTo( pos ) -
+											 entity.getRadius() );
+					tmp.subVectors( worldCenter, pos ).normalize();
+					tmp.multiplyScalar( 1 / distance );
+					vtr.add( tmp );
+
+				}
+
+			}
+
+		}
+
+		//
+		// localize, project onto plane, normalize
+		//
+		thisEntity.worldToLocal( vtr );
+		vtr.projectOnPlane( center );
+		return vtr.normalize();
+
+	}
+
+	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
+							 entityLists, posFn, lineFn, radiusFn, logs ) {
+
+		let center = new Vector3();
+		center.copy( thisEntity.getPosition() );
+		//let worldCenter = new Vector3().copy( center );
+		//thisEntity.localToWorld( worldCenter );
 		let vtr = new Vector3();
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
 		let pos = new Vector3();
-		let maxDist = Math.pow( radius1 + radius2, 2 ) * 9.0;
+		let radiusSum = radius1 + radius2;
 
 		let nearest = new Vector3();
 		let line = new Line3X();
@@ -508,15 +581,19 @@ class Geometry {
 			// + radius1, not -, because we don't want to include the
 			// star in label's line segment
 			tmp2.copy( vtr ).multiplyScalar( radius1 ).add( center );
-			thisEntity.localToWorld( tmp1 );
-			thisEntity.localToWorld( tmp2 );
+			//thisEntity.localToWorld( tmp1 );
+			//thisEntity.localToWorld( tmp2 );
 
 			line.start.copy( tmp2 );
 			line.end.copy( tmp1 );
 
+			if ( logs ) console.log( 'line', Utils.vectorToString( tmp2 ),
+									 Utils.vectorToString( tmp1 ) );
+
 			let val = 0;
 
-			for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
+			// XXX: skip constellation labels for now
+			for ( let jdx = 1; jdx < entityLists.length; jdx ++ ) {
 
 				let entities = entityLists[ jdx ];
 
@@ -525,7 +602,8 @@ class Geometry {
 					const entity = entities[ idx ];
 					if ( thisEntity === entity ) continue;
 					posFn( entity, pos );
-					if ( pos.distanceToSquared( worldCenter ) > maxDist ) continue;
+					// if ( pos.distanceToSquared( worldCenter ) >
+					// 	 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 /*10*/ ) continue;
 
 					let hasLine = lineFn( entity, otherLine );
 					let increm;
@@ -558,25 +636,35 @@ class Geometry {
 
 						// }
 
+						if ( logs ) console.log( 'line', idx, entity.name, increm,
+												 'otherLine',
+												 Utils.vectorToString( otherLine.start ),
+												 Utils.vectorToString( otherLine.end ) );
+
 					} else {
 
 						// should subtract radius of entity from distance,
 						// rounding up to 0, if necessary
 						line.closestPointToPoint( pos, true, nearest );
 						let distance = Math.max( 0,
-												 nearest.distanceToSquared( pos ) -
+												 nearest.distanceTo( pos ) -
 												 entity.getRadius() );
-						increm = 1 / distance;
+						increm = 1 / ( distance * distance );
 						if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
+						if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
+												 Utils.vectorToString( pos ),
+												 'nearest', Utils.vectorToString( nearest ),
+												 increm );
 
 					}
 
 					// if, by chance, tmp1 coincided with the position,
 					// use Infinity instead of NaN.
-					val += isNaN( increm ) ? Infinity : increm * 1.0e10;
-					if ( logs ) console.log( 'val ' + val );
+					val += isNaN( increm ) ? Infinity : increm;
+					//if ( logs ) console.log( 'val ' + val );
 
 				}
+				if ( logs ) console.log( theta, 'subtotal ', val );
 
 			}
 
@@ -592,20 +680,21 @@ class Geometry {
 	 */
 	static getOrthonormal( normal, v1, v2 ) {
 
-		if ( normal.x === 0 ) {
+		// If possible, use standard east-north-center orthonormal system.
+		// Note that normal, as z-axis is pointing the wrong way.
+		if ( normal.distanceToSquared( Utils.yaxis ) > 0.000001 ) {
 
-			v1.set( 1, 0, 0 );
+			v2.copy( Utils.yaxis );
 
 		} else {
 
-			v1.set( normal.y, - normal.x, 0 );
-			v1.normalize();
+			v2.copy( Utils.zaxis );
 
 		}
 
-		v2.copy( v1 );
-		v2.cross( normal );
-		v2.normalize();
+		v2.projectOnPlane( normal ).normalize();
+		// Because in the usual case, normal is pointing out and not in, it goes first.
+		v1.crossVectors( normal, v2 );
 
 	}
 
@@ -775,6 +864,35 @@ class Geometry {
 			return sol.y[ sol.y.length - 1 ];
 
 		};
+
+	}
+
+	/**
+	 *  Given vectors u and v, v nonzero, find a scalar x such that
+	 *  u + x*v has length dist (>= 0).
+	 *
+	 *  <p>That means solve
+	 *
+	 *     dist^2 = || u + x*v ||^2
+	 *         = ||u||^2 + 2x*u.v + x^2||v||^2
+	 *
+	 *  or
+	 *
+	 *    x^2||v||^2 + 2x*u.v + ||u||^2 - dist^2 = 0
+	 *
+	 *  Solve with quadratic formula, a = ||v||^2, b = 2*u.v, c =
+	 *  ||u||^2 - dist^2.  We want a root with c positive.
+	 */
+	static projectToDistance( u, v, dist ) {
+
+		let a = v.lengthSq();
+		let b = 2 * u.dot( v );
+		let c = u.lengthSq() - dist * dist;
+
+		let x = - b + Math.sqrt( b * b - 4 * a * c );
+		x /= 2 * a;
+
+		return x;
 
 	}
 

@@ -365,7 +365,6 @@ class DecoratedPlanet {
 		// boost radius for inner planets to reflect brightness
 		// trying to be principled, but is it a bit hokey that
 		// it doesn't affect outer planets?
-		let brightnessBoost;
 		let radiusBoostFactor =
 			Math.max( 1.0, Math.sqrt( sunbrightness / ( this.meanDistance * this.meanDistance ) ) );
 		if ( radiusBoostFactor <= colorDefect ) {
