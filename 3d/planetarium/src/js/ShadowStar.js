@@ -222,27 +222,30 @@ class ShadowStar {
 			ourPlanet
 		);
 
-		// let start = label.theta;
-		// let tol = 1.0;
+		let start = label.theta;
+		let tol = 0.01;
 
-		// if ( start === undefined ) { //|| LabeledStar.recomputeLabelVectors ) {
+		if ( start === undefined ) { //|| LabeledStar.recomputeLabelVectors ) {
 
-		// 	//tol = 0.0001;
+			start = 0;
+			tol = 0;
+
+		}
 
 		let slices = 16;
 
 		let cand = 0;
-		let start = 0;
 		let val = f( [ start ] );
 
-		for ( let idx = 1; idx < slices; idx ++ ) {
+		for ( let idx = 0; idx < slices; idx ++ ) {
 
 			cand = - idx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2 < val ) {
+			if ( val2 + tol < val ) {
 
 				start = cand;
 				val = val2;
+				tol = 0;
 
 			}
 

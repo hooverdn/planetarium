@@ -622,11 +622,11 @@ class LabeledStar extends DecoratedStar {
 
 				star.setLabelPosition( camera.zoom, v3tmp, up, main );
 				star.setLabelVisibility( main, camera.zoom );
-				star.setStarLabelVisible( main, true );
+				//star.setStarLabelVisible( main, true );
 
 			} else {
 
-				star.setStarLabelVisible( main, true );
+				star.setStarLabelVisible( main, false );
 
 			}
 
