@@ -586,7 +586,9 @@ class StarLabel {
 
 	lookAt( lookAtPos, up ) {
 
-		if ( ! this.isCircle ) {
+		// XXX: Need to do something to make sure that this.vtr and this.orthogVtr
+		// are defined at this point.
+		if ( ! this.isCircle && this.orthogVtr ) {
 
 			// long short name
 			this.labelMesh.up.copy( this.orthogVtr );

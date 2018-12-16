@@ -593,7 +593,7 @@ class Geometry {
 			let val = 0;
 
 			// XXX: skip constellation labels for now
-			for ( let jdx = 1; jdx < entityLists.length; jdx ++ ) {
+			for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
 
 				let entities = entityLists[ jdx ];
 

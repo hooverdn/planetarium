@@ -31,6 +31,7 @@ import { planets, innerPlanets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
+import { allStars } from './constellations.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import Viewer from './Viewer.js';
 import Line3X from './util/Line3X.js';
@@ -116,11 +117,6 @@ class ShadowStar {
 		// in in planet-local coordinates?
 		//this.worldToLocal( this.position );
 
-		// console.log( this.planet.name,
-		// 			 ' radius', this.radius,
-		// 			 ' this.position (world) ', Utils.vectorToString( this.position ),
-		// 			 ' distance', this.position.length() );
-
 	}
 
 	getPosition( vtr ) {
@@ -177,60 +173,40 @@ class ShadowStar {
 
 	computeLabelVectors( shortName, onscreen, zoom ) {
 
-		let ourPlanet = false;//this.planet.name === 'Venus';
-		// if ( ! shortName ) return;
+		let label = shortName ? this.shortNameLabel : this.letterLabel;
 
+		if ( label.lastPosition &&
+			 label.lastPosition.distanceToSquared( this.position ) <
+			     0.0001 * this.position.lengthSq() ) {
 
-		if ( ourPlanet ) {
-
-			console.log( 'computeLabelVectors for ', this.planet.name );
+			return;
 
 		}
 
-		let label = shortName ? this.shortNameLabel : this.letterLabel;
+		label.lastPosition = label.lastPosition || new Vector3();
+		label.lastPosition.copy( this.position );
+
+		let nearbyStars = [];
+		this.findNearbyStars( label, shortName, allStars, nearbyStars );
 
 		let radius =
 			this.radius +
 			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / label.scaleFactor;
 
-		if ( ourPlanet ) {
-
-			console.log( 'this.radius', this.radius,
-						 'labelMesh radius', label.labelMesh.radius,
-						 'scale factor', LabeledStar.getStarScaleFactor( zoom ) );
-
-		}
-
 		let xVtr = new Vector3();
 		let yVtr = new Vector3();
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
-		// label.vtr = Geometry.oppositeDirection(
-		// 	this, xVtr, yVtr, this.radius, radius,
-		// 	[ ConstellationLabel.labels, onscreen ],
-		// 	( ( star, vtr ) => star.getWorldPosition( vtr ) ),
-		// 	( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
-		// 	( entity => entity.getRadius() )
-		// );
-
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
- 			[ ConstellationLabel.labels, onscreen ],
+ 			[ ConstellationLabel.labels, onscreen, nearbyStars ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			( entity => entity.getRadius() ),
-			ourPlanet
+			false
 		);
 
-		let start = label.theta;
-		let tol = 0.01;
-
-		if ( start === undefined ) { //|| LabeledStar.recomputeLabelVectors ) {
-
-			start = 0;
-			tol = 0;
-
-		}
+		let start = 0;
 
 		let slices = 16;
 
@@ -241,23 +217,16 @@ class ShadowStar {
 
 			cand = - idx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2 + tol < val ) {
+			if ( val2 < val ) {
 
 				start = cand;
 				val = val2;
-				tol = 0;
 
 			}
 
 		}
 
-		// }
-
-		// let result = numeric.uncmin( f, [ start ], tol );
-
-		// let theta = result.solution[ 0 ] % ( 2 * Math.PI );
-		//console.log( this.planet.name, Math.round( start * 180 / Math.PI ) );
-		label.theta = start; //Math.PI / 3; //theta;
+		label.theta = start;
 		label.vtr = xVtr.clone();
 		label.vtr.multiplyScalar( Math.cos( label.theta ) );
 		let tmp = new Vector3();
@@ -274,8 +243,6 @@ class ShadowStar {
 
 
 	setLabelPosition( zoom, onscreen, lookAtPos, up, shortName ) {
-
-		//if ( ! shortName ) return;
 
 		this.computeLabelVectors( shortName, onscreen, zoom );
 		let unitVtr = new Vector3();
@@ -308,8 +275,6 @@ class ShadowStar {
 	}
 
 	setLabelVisibility( main ) {
-
-		//if ( ! main ) return;
 
 		let homePlanet = Viewer.getViewer().homePlanet;
 		let invisible = this.planet === homePlanet ||
@@ -352,7 +317,6 @@ class ShadowStar {
 			line.end.copy( labelObj.vtr ).
 				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
 			line.end.add( this.position );
-			//this.localToWorld( line.end );
 
 			return line;
 
@@ -402,10 +366,34 @@ class ShadowStar {
 
 	}
 
+	findNearbyStars( label, shortName, candidates, nearbyStars ) {
+
+		nearbyStars = nearbyStars || [];
+		let labelReach = this.getLabelReach( shortName );
+		let len = candidates.length;
+		for ( let idx = 0; idx < len; idx ++ ) {
+
+			let star1 = candidates[ idx ];
+
+			let dist = this.position.distanceToSquared( star1.mesh.position );
+			let maxDist =
+				Math.pow( labelReach + star1.getLabelReach( shortName ), 2 ) * 2;
+
+			if ( dist < maxDist ) {
+
+				nearbyStars.push( star1 );
+
+			}
+
+		}
+
+		return nearbyStars;
+
+	}
+
 }
 
 ShadowStar.prototype.orientLabelInner = LabeledStar.prototype.orientLabel;
 ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
-ShadowStar.prototype.findNearbyStars = LabeledStar.prototype.findNearbyStars;
 
 export default ShadowStar;

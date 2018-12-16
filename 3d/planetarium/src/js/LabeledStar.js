@@ -36,6 +36,7 @@ import Geometry from './Geometry.js';
 import * as numeric from 'numericjs';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
+import { viewer } from './Viewer.js';
 
 let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
@@ -320,12 +321,12 @@ class LabeledStar extends DecoratedStar {
 			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / label.scaleFactor;
 
 		let ourStar = false;
-		if ( this.constell === 'Del' && this.letter === 'delta' ) {
+		// if ( this.constell === 'Del' && this.letter === 'delta' ) {
 
-			console.log( 'ourStar = ', this.constell, this.letter );
-			ourStar = true;
+		// 	console.log( 'ourStar = ', this.constell, this.letter );
+		// 	ourStar = true;
 
-		}
+		// }
 
 		// let vtr = Geometry.oppositeDirection(
 		// 	this, xVtr, yVtr, this.radius, radius,
@@ -647,6 +648,15 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
 			let shadow = LabeledStar.shadows[ idx ];
+
+			if ( shadow.planet === viewer.homePlanet ||
+				 ( shadow.planet.name === 'Sun' &&
+				   viewer.homePlanet.isInnerPlanet() ) ) {
+
+				shadow.setLabelVisibility( main, false );
+				continue;
+
+			}
 			//if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
 
 			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
@@ -742,6 +752,14 @@ class LabeledStar extends DecoratedStar {
 
 			let shadow = LabeledStar.shadows[ idx ];
 
+			if ( shadow.planet === viewer.homePlanet ||
+				 ( shadow.planet.name === 'Sun' &&
+				   viewer.homePlanet.isInnerPlanet() ) ) {
+
+				shadow.setLabelVisibility( main, false );
+				continue;
+
+			}
 			shadow.setLabelPosition( camera.zoom, LabeledStar.shadows/*onscreen*/, v3tmp, up, main );
 			//shadow.setLabelVisibility( main );
 			shadow.setStarLabelVisible( main, true );

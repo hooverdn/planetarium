@@ -165,6 +165,12 @@ class DecoratedPlanet {
 
 	}
 
+	isInnerPlanet() {
+
+		return innerPlanets.includes( this );
+
+	}
+
 	computeOrbitalPole( unixtime, sph ) {
 
 		unixtime = unixtime === undefined ? time.getTime() : unixtime;

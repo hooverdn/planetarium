@@ -405,7 +405,7 @@ function init( window, isMobile ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( disablePPointerEvents || event.buttons !== 0 ) return;
+		if ( event.buttons !== 0 ) return;
 
 		showInfo( event.clientX, event.clientY );
 
@@ -894,7 +894,7 @@ function init( window, isMobile ) {
 		// that click from triggering a labeling change.
 		justFocused = true;
 
-		// So that we don't stay in "justFocused" state if be get
+		// So that we don't stay in "justFocused" state if we get
 		// focus by, say, a click on the frame.
 		setTimeout(
 			function () {

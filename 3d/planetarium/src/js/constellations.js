@@ -19,7 +19,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 5,
+		'color': 2,
 		'stars': [
 			54,
 			58,
@@ -96,7 +96,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			419,
 			444,
@@ -129,7 +129,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			158,
 			164,
@@ -234,7 +234,7 @@ let constellations =
 			'Tel',
 			'TrA'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			140,
 			141,
@@ -264,7 +264,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			49,
 			104,
@@ -295,7 +295,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			5,
 			41,
@@ -341,7 +341,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			2,
 			81,
@@ -390,7 +390,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			832,
 			1161,
@@ -418,7 +418,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			531,
 			673,
@@ -450,7 +450,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			296,
 			484,
@@ -480,7 +480,7 @@ let constellations =
 			'Com',
 			'UMa'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			153,
 			655,
@@ -510,7 +510,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			0,
 			22,
@@ -553,7 +553,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			7,
 			154,
@@ -580,7 +580,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			145,
 			184,
@@ -619,7 +619,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			1,
 			28,
@@ -667,7 +667,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			63,
 			71,
@@ -716,7 +716,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			3,
 			10,
@@ -778,7 +778,7 @@ let constellations =
 			'iota'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 3,
+		'color': 1,
 		'stars': [
 			89,
 			212,
@@ -827,7 +827,7 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			51,
 			93,
@@ -877,7 +877,7 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			545,
 			576,
@@ -906,7 +906,7 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			207,
 			556,
@@ -931,7 +931,7 @@ let constellations =
 			'Pic',
 			'Pup'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			105,
 			194,
@@ -994,7 +994,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			570,
 			582,
@@ -1026,7 +1026,7 @@ let constellations =
 			'Her',
 			'Ser'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			67,
 			344,
@@ -1055,7 +1055,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			98,
 			107,
@@ -1083,7 +1083,7 @@ let constellations =
 			'Sex',
 			'Vir'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			307,
 			551,
@@ -1152,7 +1152,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			19,
 			70,
@@ -1221,7 +1221,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			338,
 			394,
@@ -1250,7 +1250,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			231,
 			384,
@@ -1307,7 +1307,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			72,
 			119,
@@ -1359,7 +1359,7 @@ let constellations =
 			'Del',
 			'Peg'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			470,
 			862,
@@ -1395,7 +1395,7 @@ let constellations =
 			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 5,
+		'color': 3,
 		'stars': [
 			9,
 			126,
@@ -1454,7 +1454,7 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			407,
 			842,
@@ -1483,7 +1483,7 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			16,
 			23,
@@ -1533,7 +1533,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			30,
 			57,
@@ -1569,7 +1569,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			127,
 			128,
@@ -1667,7 +1667,7 @@ let constellations =
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 1,
+		'color': 5,
 		'stars': [
 			48,
 			169,
@@ -1722,7 +1722,7 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			135,
 			146,
@@ -1755,7 +1755,7 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			190,
 			346,
@@ -1784,7 +1784,7 @@ let constellations =
 			'Cyg',
 			'Peg'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			383,
 			598,
@@ -1817,7 +1817,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			21,
 			50,
@@ -1870,7 +1870,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			402,
 			623,
@@ -1902,7 +1902,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			99,
 			132,
@@ -1937,7 +1937,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			102,
 			123,
@@ -1977,7 +1977,7 @@ let constellations =
 			'Nor',
 			'Sco'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			78,
 			110,
@@ -2023,7 +2023,7 @@ let constellations =
 			'LMi',
 			'UMa'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			199,
 			414,
@@ -2060,7 +2060,7 @@ let constellations =
 			'delta^2',
 			'zeta^1'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			4,
 			221,
@@ -2093,7 +2093,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			1187,
 			1245,
@@ -2118,7 +2118,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			975,
 			995,
@@ -2147,7 +2147,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			480,
 			507,
@@ -2185,7 +2185,7 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			113,
 			182,
@@ -2214,7 +2214,7 @@ let constellations =
 			'Sco',
 			'TrA'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			516,
 			855,
@@ -2241,7 +2241,7 @@ let constellations =
 			'Pav',
 			'Tuc'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			373,
 			594,
@@ -2275,7 +2275,7 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			59,
 			86,
@@ -2342,7 +2342,7 @@ let constellations =
 			'pi^5',
 			'pi^6'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			6,
 			8,
@@ -2437,7 +2437,7 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			82,
 			87,
@@ -2490,7 +2490,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 0,
+		'color': 5,
 		'stars': [
 			35,
 			60,
@@ -2540,7 +2540,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			84,
 			236,
@@ -2578,7 +2578,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			218,
 			437,
@@ -2607,7 +2607,7 @@ let constellations =
 			'Peg',
 			'Tri'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			334,
 			360,
@@ -2656,7 +2656,7 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			17,
 			613,
@@ -2731,7 +2731,7 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			350,
 			495,
@@ -2757,7 +2757,7 @@ let constellations =
 			'Hyi',
 			'Men'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			241,
 			427,
@@ -2835,7 +2835,7 @@ let constellations =
 			'Sco',
 			'Tel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			34,
 			52,
@@ -2889,7 +2889,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			15,
 			25,
@@ -2933,7 +2933,7 @@ let constellations =
 			'Phe',
 			'PsA'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			712,
 			780,
@@ -2963,7 +2963,7 @@ let constellations =
 			'Sgr',
 			'Ser'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			431,
 			632,
@@ -3004,7 +3004,7 @@ let constellations =
 			'Vir',
 			'Vul'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			103,
 			215,
@@ -3067,7 +3067,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 4,
+		'color': 1,
 		'stars': [
 			13,
 			27,
@@ -3132,7 +3132,7 @@ let constellations =
 			'Sco',
 			'Sgr'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			281,
 			569,
@@ -3164,7 +3164,7 @@ let constellations =
 			'Per',
 			'Psc'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			175,
 			266,
@@ -3193,7 +3193,7 @@ let constellations =
 			'Cir',
 			'Nor'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			42,
 			137,
@@ -3221,7 +3221,7 @@ let constellations =
 			'Oct',
 			'Phe'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			148,
 			510,
@@ -3254,7 +3254,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			33,
 			36,
@@ -3313,7 +3313,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			46,
 			55,
@@ -3346,7 +3346,7 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			32,
 			43,
@@ -3378,7 +3378,7 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			14,
 			120,
@@ -3431,7 +3431,7 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			388,
 			401,
@@ -3461,7 +3461,7 @@ let constellations =
 			'Peg',
 			'Sge'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			837,
 			969,
@@ -3660,14 +3660,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0573,
-				'y': 0.9576,
-				'z': - 0.2823
+				'x': 0.3221,
+				'y': 0.8847,
+				'z': - 0.3369
 			},
 			'orthogVtr': {
-				'x': - 0.98,
-				'y': 0,
-				'z': 0.199
+				'x': - 0.9273,
+				'y': 0.3665,
+				'z': 0.0759
 			},
 			'minZoom': 0.5
 		},
@@ -3698,14 +3698,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6434,
-				'y': 0.4284,
-				'z': - 0.6344
+				'x': 0.3025,
+				'y': 0.5597,
+				'z': - 0.7715
 			},
 			'orthogVtr': {
-				'x': - 0.7628,
-				'y': 0.4284,
-				'z': - 0.4844
+				'x': - 0.951,
+				'y': 0.2318,
+				'z': - 0.2047
 			},
 			'minZoom': 0.5
 		},
@@ -3774,27 +3774,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6674,
-				'y': 0.4862,
-				'z': 0.564
+				'x': 0.9284,
+				'y': - 0.3438,
+				'z': 0.1413
 			},
 			'orthogVtr': {
-				'x': 0.6455,
-				'y': 0,
-				'z': 0.7638
+				'x': 0.0155,
+				'y': - 0.3438,
+				'z': - 0.9389
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6674,
-				'y': 0.4862,
-				'z': 0.564
+				'x': 0.9284,
+				'y': - 0.3438,
+				'z': 0.1413
 			},
 			'orthogVtr': {
-				'x': 0.6455,
-				'y': 0,
-				'z': 0.7638
+				'x': 0.0155,
+				'y': - 0.3438,
+				'z': - 0.9389
 			},
 			'minZoom': 0.5
 		}
@@ -3812,14 +3812,14 @@ let allStars =
 		'serialNo': 4,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7699,
-				'y': 0.5511,
-				'z': - 0.3219
+				'x': - 0.4719,
+				'y': 0.72,
+				'z': - 0.5088
 			},
 			'orthogVtr': {
-				'x': 0.6254,
-				'y': 0.5511,
-				'z': - 0.5524
+				'x': 0.8724,
+				'y': 0.2982,
+				'z': - 0.3872
 			},
 			'minZoom': 0.5
 		},
@@ -3888,14 +3888,14 @@ let allStars =
 		'serialNo': 6,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4009,
-				'y': - 0.9145,
-				'z': 0.055
+				'x': - 0.7132,
+				'y': - 0.6999,
+				'z': - 0.038
 			},
 			'orthogVtr': {
-				'x': 0.8959,
-				'y': - 0.3788,
-				'z': 0.2321
+				'x': 0.6743,
+				'y': - 0.6999,
+				'z': 0.2354
 			},
 			'minZoom': 0.5
 		},
@@ -3926,27 +3926,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6136,
-				'y': - 0.7042,
-				'z': - 0.3572
+				'x': 0.3114,
+				'y': - 0.9201,
+				'z': - 0.2376
 			},
 			'orthogVtr': {
-				'x': 0.6676,
-				'y': 0.7042,
-				'z': - 0.2416
+				'x': 0.8516,
+				'y': 0.3811,
+				'z': - 0.3599
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6136,
-				'y': - 0.7042,
-				'z': - 0.3572
+				'x': 0.3114,
+				'y': - 0.9201,
+				'z': - 0.2376
 			},
 			'orthogVtr': {
-				'x': 0.6676,
-				'y': 0.7042,
-				'z': - 0.2416
+				'x': 0.8516,
+				'y': 0.3811,
+				'z': - 0.3599
 			},
 			'minZoom': 0.5
 		}
@@ -4040,27 +4040,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8857,
-				'y': 0.4555,
-				'z': 0.0901
+				'x': - 0.7641,
+				'y': 0.1887,
+				'z': - 0.6168
 			},
 			'orthogVtr': {
-				'x': 0.195,
-				'y': 0.1887,
-				'z': 0.9625
+				'x': - 0.4884,
+				'y': 0.4555,
+				'z': 0.7443
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8857,
-				'y': 0.4555,
-				'z': 0.0901
+				'x': - 0.7641,
+				'y': 0.1887,
+				'z': - 0.6168
 			},
 			'orthogVtr': {
-				'x': 0.195,
-				'y': 0.1887,
-				'z': 0.9625
+				'x': - 0.4884,
+				'y': 0.4555,
+				'z': 0.7443
 			},
 			'minZoom': 0.5
 		}
@@ -4078,27 +4078,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7886,
-				'y': 0.3781,
-				'z': - 0.4849
+				'x': - 0.5735,
+				'y': - 0.6986,
+				'z': 0.4279
 			},
 			'orthogVtr': {
-				'x': 0.4052,
-				'y': - 0.9127,
-				'z': - 0.0525
+				'x': - 0.6762,
+				'y': 0.6986,
+				'z': 0.2341
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7886,
-				'y': 0.3781,
-				'z': - 0.4849
+				'x': - 0.2711,
+				'y': - 0.9127,
+				'z': 0.3057
 			},
 			'orthogVtr': {
-				'x': 0.4052,
-				'y': - 0.9127,
-				'z': - 0.0525
+				'x': - 0.8442,
+				'y': 0.3781,
+				'z': 0.38
 			},
 			'minZoom': 0.5
 		}
@@ -4116,27 +4116,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1201,
-				'y': 0,
-				'z': 0.9928
+				'x': - 0.7727,
+				'y': 0.4166,
+				'z': 0.479
 			},
 			'orthogVtr': {
-				'x': 0.8861,
-				'y': - 0.4509,
-				'z': - 0.1072
+				'x': 0.4501,
+				'y': - 0.1725,
+				'z': 0.8762
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1201,
-				'y': 0,
-				'z': 0.9928
+				'x': - 0.7727,
+				'y': 0.4166,
+				'z': 0.479
 			},
 			'orthogVtr': {
-				'x': 0.8861,
-				'y': - 0.4509,
-				'z': - 0.1072
+				'x': 0.4501,
+				'y': - 0.1725,
+				'z': 0.8762
 			},
 			'minZoom': 0.5
 		}
@@ -4193,27 +4193,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3081,
-				'y': 0.9061,
-				'z': - 0.2898
+				'x': - 0.4085,
+				'y': 0.3753,
+				'z': - 0.832
 			},
 			'orthogVtr': {
-				'x': 0.2696,
-				'y': 0.3753,
-				'z': 0.8868
+				'x': - 0.0272,
+				'y': 0.9061,
+				'z': 0.4221
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1815,
-				'y': 0.9808,
-				'z': 0.0716
+				'x': - 0.4085,
+				'y': 0.3753,
+				'z': - 0.832
 			},
 			'orthogVtr': {
-				'x': 0.367,
-				'y': 0,
-				'z': 0.9302
+				'x': - 0.0272,
+				'y': 0.9061,
+				'z': 0.4221
 			},
 			'minZoom': 0.5
 		}
@@ -4231,27 +4231,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7893,
-				'y': 0.3426,
-				'z': 0.5095
+				'x': 0.5338,
+				'y': 0.633,
+				'z': 0.5607
 			},
 			'orthogVtr': {
-				'x': 0.5107,
-				'y': - 0.827,
-				'z': - 0.2351
+				'x': 0.7739,
+				'y': - 0.633,
+				'z': - 0.0222
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7893,
-				'y': 0.3426,
-				'z': 0.5095
+				'x': 0.5338,
+				'y': 0.633,
+				'z': 0.5607
 			},
 			'orthogVtr': {
-				'x': 0.5107,
-				'y': - 0.827,
-				'z': - 0.2351
+				'x': 0.7739,
+				'y': - 0.633,
+				'z': - 0.0222
 			},
 			'minZoom': 0.5
 		}
@@ -4345,27 +4345,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2112,
-				'y': 0,
-				'z': 0.9775
+				'x': - 0.8611,
+				'y': 0.465,
+				'z': - 0.2055
 			},
 			'orthogVtr': {
-				'x': 0.8446,
-				'y': - 0.5033,
-				'z': - 0.1825
+				'x': - 0.1281,
+				'y': 0.1926,
+				'z': 0.9729
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2112,
-				'y': 0,
-				'z': 0.9775
+				'x': - 0.8611,
+				'y': 0.465,
+				'z': - 0.2055
 			},
 			'orthogVtr': {
-				'x': 0.8446,
-				'y': - 0.5033,
-				'z': - 0.1825
+				'x': - 0.1281,
+				'y': 0.1926,
+				'z': 0.9729
 			},
 			'minZoom': 0.5
 		}
@@ -4422,26 +4422,26 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8517,
-				'y': - 0.1861,
-				'z': 0.4898
+				'x': 0.0155,
+				'y': - 0.3438,
+				'z': - 0.9389
 			},
 			'orthogVtr': {
-				'x': 0.3696,
-				'y': - 0.4492,
-				'z': - 0.8134
+				'x': - 0.9284,
+				'y': 0.3438,
+				'z': - 0.1413
 			}
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8517,
-				'y': - 0.1861,
-				'z': 0.4898
+				'x': 0.0155,
+				'y': - 0.3438,
+				'z': - 0.9389
 			},
 			'orthogVtr': {
-				'x': 0.3696,
-				'y': - 0.4492,
-				'z': - 0.8134
+				'x': - 0.9284,
+				'y': 0.3438,
+				'z': - 0.1413
 			}
 		}
 	},
@@ -4471,14 +4471,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': 0.4573,
+				'y': 0.692,
+				'z': - 0.5586
+			},
+			'orthogVtr': {
 				'x': - 0.1994,
 				'y': 0.692,
 				'z': 0.6938
-			},
-			'orthogVtr': {
-				'x': - 0.4573,
-				'y': - 0.692,
-				'z': 0.5586
 			},
 			'minZoom': 0.5
 		}
@@ -4572,14 +4572,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7155,
-				'y': 0.5003,
-				'z': 0.4876
+				'x': - 0.8324,
+				'y': 0.5416,
+				'z': 0.1176
 			},
 			'orthogVtr': {
-				'x': 0.4478,
-				'y': - 0.2072,
-				'z': 0.8698
+				'x': 0.1399,
+				'y': 0,
+				'z': 0.9902
 			},
 			'minZoom': 0.5
 		},
@@ -4738,14 +4738,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6646,
-				'y': 0,
-				'z': - 0.7472
+				'x': - 0.9658,
+				'y': 0.2443,
+				'z': 0.0874
 			},
 			'orthogVtr': {
-				'x': - 0.7012,
-				'y': 0.3455,
-				'z': - 0.6237
+				'x': 0.0259,
+				'y': - 0.2443,
+				'z': 0.9694
 			},
 			'minZoom': 0.5
 		}
@@ -4814,14 +4814,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6764,
-				'y': - 0.2616,
-				'z': 0.6885
+				'x': - 0.4644,
+				'y': 0,
+				'z': 0.8856
 			},
 			'orthogVtr': {
-				'x': 0.4195,
-				'y': 0.6315,
-				'z': 0.6521
+				'x': 0.6464,
+				'y': 0.6835,
+				'z': 0.339
 			},
 			'minZoom': 0.5
 		}
@@ -4839,29 +4839,29 @@ let allStars =
 		'serialNo': 31,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7029,
-				'y': 0.7067,
-				'z': - 0.0803
+				'x': - 0.379,
+				'y': 0.9234,
+				'z': - 0.0616
 			},
 			'orthogVtr': {
-				'x': - 0.7067,
-				'y': - 0.7067,
-				'z': - 0.0328
+				'x': - 0.9219,
+				'y': - 0.3825,
+				'z': - 0.0611
 			},
-			'minZoom': 1.5
+			'minZoom': 1.8
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7029,
-				'y': 0.7067,
-				'z': - 0.0803
+				'x': - 0.379,
+				'y': 0.9234,
+				'z': - 0.0616
 			},
 			'orthogVtr': {
-				'x': - 0.7067,
-				'y': - 0.7067,
-				'z': - 0.0328
+				'x': - 0.9219,
+				'y': - 0.3825,
+				'z': - 0.0611
 			},
-			'minZoom': 1.5
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -4915,27 +4915,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7361,
-				'y': - 0.3967,
-				'z': - 0.5484
+				'x': - 0.5266,
+				'y': - 0.2147,
+				'z': - 0.8226
 			},
 			'orthogVtr': {
-				'x': 0.4012,
-				'y': 0.3967,
-				'z': - 0.8256
+				'x': 0.6524,
+				'y': 0.5184,
+				'z': - 0.5529
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7361,
-				'y': - 0.3967,
-				'z': - 0.5484
+				'x': - 0.5266,
+				'y': - 0.2147,
+				'z': - 0.8226
 			},
 			'orthogVtr': {
-				'x': 0.4012,
-				'y': 0.3967,
-				'z': - 0.8256
+				'x': 0.6524,
+				'y': 0.5184,
+				'z': - 0.5529
 			},
 			'minZoom': 0.5
 		}
@@ -4953,27 +4953,27 @@ let allStars =
 		'serialNo': 34,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9939,
-				'y': 0,
-				'z': - 0.1103
+				'x': - 0.6588,
+				'y': 0.5837,
+				'z': 0.4747
 			},
 			'orthogVtr': {
-				'x': - 0.0622,
-				'y': - 0.8254,
-				'z': - 0.5611
+				'x': 0.7468,
+				'y': 0.5837,
+				'z': 0.3188
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9939,
-				'y': 0,
-				'z': - 0.1103
+				'x': - 0.6588,
+				'y': 0.5837,
+				'z': 0.4747
 			},
 			'orthogVtr': {
-				'x': - 0.0622,
-				'y': - 0.8254,
-				'z': - 0.5611
+				'x': 0.7468,
+				'y': 0.5837,
+				'z': 0.3188
 			},
 			'minZoom': 0.5
 		}
@@ -5105,27 +5105,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.449,
+				'y': - 0.6033,
+				'z': 0.6591
+			},
+			'orthogVtr': {
 				'x': - 0.6784,
 				'y': - 0.2499,
 				'z': - 0.6909
-			},
-			'orthogVtr': {
-				'x': 0.449,
-				'y': 0.6033,
-				'z': - 0.6591
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7972,
-				'y': - 0.6033,
-				'z': - 0.0225
+				'x': - 0.1552,
+				'y': - 0.4618,
+				'z': 0.8733
 			},
 			'orthogVtr': {
-				'x': - 0.1622,
-				'y': 0.2499,
-				'z': - 0.9546
+				'x': - 0.7986,
+				'y': - 0.4618,
+				'z': - 0.3861
 			},
 			'minZoom': 0.5
 		}
@@ -5181,27 +5181,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2181,
-				'y': 0.3581,
-				'z': - 0.9078
+				'x': 0.5034,
+				'y': - 0.5065,
+				'z': 0.7
 			},
 			'orthogVtr': {
-				'x': - 0.93,
-				'y': 0.3581,
-				'z': - 0.0822
+				'x': 0.8119,
+				'y': 0,
+				'z': - 0.5838
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2181,
-				'y': 0.3581,
-				'z': - 0.9078
+				'x': 0.5034,
+				'y': - 0.5065,
+				'z': 0.7
 			},
 			'orthogVtr': {
-				'x': - 0.93,
-				'y': 0.3581,
-				'z': - 0.0822
+				'x': 0.8119,
+				'y': 0,
+				'z': - 0.5838
 			},
 			'minZoom': 0.5
 		}
@@ -5295,27 +5295,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9004,
-				'y': 0.2208,
-				'z': 0.3749
+				'x': 0.9004,
+				'y': - 0.2208,
+				'z': - 0.3749
 			},
 			'orthogVtr': {
-				'x': 0.2106,
-				'y': - 0.5329,
-				'z': 0.8195
+				'x': - 0.2106,
+				'y': 0.5329,
+				'z': - 0.8195
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9004,
-				'y': 0.2208,
-				'z': 0.3749
+				'x': 0.9004,
+				'y': - 0.2208,
+				'z': - 0.3749
 			},
 			'orthogVtr': {
-				'x': 0.2106,
-				'y': - 0.5329,
-				'z': 0.8195
+				'x': - 0.2106,
+				'y': 0.5329,
+				'z': - 0.8195
 			},
 			'minZoom': 0.5
 		}
@@ -5384,14 +5384,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9201,
-				'y': 0.3884,
-				'z': 0.0502
+				'x': - 0.7686,
+				'y': - 0.5075,
+				'z': - 0.3895
 			},
 			'orthogVtr': {
-				'x': 0.2129,
-				'y': - 0.3884,
-				'z': - 0.8966
+				'x': - 0.5488,
+				'y': 0.2102,
+				'z': 0.8091
 			},
 			'minZoom': 0.5
 		}
@@ -5486,27 +5486,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5215,
-				'y': 0.3782,
-				'z': - 0.7648
+				'x': 0.6133,
+				'y': - 0.3782,
+				'z': - 0.6934
 			},
 			'orthogVtr': {
-				'x': - 0.3458,
+				'x': 0.1242,
 				'y': 0.9132,
-				'z': 0.2158
+				'z': - 0.3882
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3458,
-				'y': - 0.9132,
-				'z': - 0.2158
+				'x': 0.6141,
+				'y': 0,
+				'z': - 0.7892
 			},
 			'orthogVtr': {
-				'x': 0.5215,
-				'y': 0.3782,
-				'z': - 0.7648
+				'x': - 0.1199,
+				'y': 0.9884,
+				'z': - 0.0933
 			},
 			'minZoom': 0.5
 		}
@@ -5524,27 +5524,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1357,
-				'y': - 0.6483,
-				'z': - 0.7492
+				'x': 0.1357,
+				'y': 0.6483,
+				'z': 0.7492
 			},
 			'orthogVtr': {
-				'x': 0.6145,
-				'y': - 0.6483,
-				'z': 0.4496
+				'x': - 0.6145,
+				'y': 0.6483,
+				'z': - 0.4496
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1098,
-				'y': - 0.847,
-				'z': - 0.5201
+				'x': 0.3606,
+				'y': 0.3508,
+				'z': 0.8642
 			},
 			'orthogVtr': {
-				'x': 0.6197,
-				'y': - 0.3508,
-				'z': 0.7021
+				'x': - 0.5158,
+				'y': 0.847,
+				'z': - 0.1286
 			},
 			'minZoom': 0.5
 		}
@@ -5562,6 +5562,19 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.419,
+				'y': 0,
+				'z': - 0.908
+			},
+			'orthogVtr': {
+				'x': 0.3068,
+				'y': 0.9412,
+				'z': 0.1416
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
 				'x': - 0.5132,
 				'y': - 0.6655,
 				'z': 0.5419
@@ -5570,19 +5583,6 @@ let allStars =
 				'x': 0.0793,
 				'y': - 0.6655,
 				'z': - 0.7422
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2697,
-				'y': 0.3602,
-				'z': 0.8931
-			},
-			'orthogVtr': {
-				'x': - 0.4438,
-				'y': - 0.8695,
-				'z': 0.2167
 			},
 			'minZoom': 0.5
 		}
@@ -5600,19 +5600,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2935,
-				'y': - 0.3642,
-				'z': - 0.8839
-			},
-			'orthogVtr': {
-				'x': - 0.2047,
-				'y': - 0.8792,
-				'z': 0.4302
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.3523,
 				'y': - 0.8792,
 				'z': - 0.3208
@@ -5621,6 +5608,19 @@ let allStars =
 				'x': 0.0628,
 				'y': - 0.3642,
 				'z': 0.9292
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.0628,
+				'y': - 0.3642,
+				'z': 0.9292
+			},
+			'orthogVtr': {
+				'x': 0.3523,
+				'y': 0.8792,
+				'z': 0.3208
 			},
 			'minZoom': 0.5
 		}
@@ -5714,27 +5714,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3037,
-				'y': 0,
-				'z': - 0.9528
-			},
-			'orthogVtr': {
 				'x': 0.5561,
 				'y': - 0.812,
 				'z': - 0.1773
+			},
+			'orthogVtr': {
+				'x': 0.3037,
+				'y': 0,
+				'z': 0.9528
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3037,
-				'y': 0,
-				'z': - 0.9528
+				'x': 0.4934,
+				'y': - 0.3107,
+				'z': 0.8124
 			},
 			'orthogVtr': {
-				'x': 0.5561,
-				'y': - 0.812,
-				'z': - 0.1773
+				'x': - 0.3976,
+				'y': 0.7502,
+				'z': 0.5284
 			},
 			'minZoom': 0.5
 		}
@@ -5791,27 +5791,27 @@ let allStars =
 		'serialNo': 56,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9195,
-				'y': 0.3773,
-				'z': - 0.1101
+				'x': - 0.9988,
+				'y': 0,
+				'z': - 0.0497
 			},
 			'orthogVtr': {
-				'x': - 0.3899,
-				'y': - 0.9108,
-				'z': 0.1358
+				'x': - 0.0083,
+				'y': - 0.9858,
+				'z': 0.1676
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7003,
-				'y': 0.6971,
-				'z': - 0.1537
+				'x': - 0.9988,
+				'y': 0,
+				'z': - 0.0497
 			},
 			'orthogVtr': {
-				'x': - 0.7121,
-				'y': - 0.6971,
-				'z': 0.0833
+				'x': - 0.0083,
+				'y': - 0.9858,
+				'z': 0.1676
 			},
 			'minZoom': 0.5
 		}
@@ -5842,14 +5842,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7181,
-				'y': - 0.4841,
-				'z': 0.4999
+				'x': - 0.5655,
+				'y': - 0.262,
+				'z': 0.782
 			},
 			'orthogVtr': {
-				'x': 0.2561,
-				'y': 0.4841,
-				'z': 0.8367
+				'x': 0.5114,
+				'y': 0.6326,
+				'z': 0.5817
 			},
 			'minZoom': 0.5
 		}
@@ -5867,27 +5867,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1491,
-				'y': 0.3341,
-				'z': 0.9307
+				'x': 0.316,
+				'y': - 0.6173,
+				'z': - 0.7205
 			},
 			'orthogVtr': {
-				'x': - 0.4657,
-				'y': 0.8066,
-				'z': - 0.3641
+				'x': 0.3732,
+				'y': - 0.6173,
+				'z': 0.6926
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1491,
-				'y': 0.3341,
-				'z': 0.9307
+				'x': 0.316,
+				'y': - 0.6173,
+				'z': - 0.7205
 			},
 			'orthogVtr': {
-				'x': - 0.4657,
-				'y': 0.8066,
-				'z': - 0.3641
+				'x': 0.3732,
+				'y': - 0.6173,
+				'z': 0.6926
 			},
 			'minZoom': 0.5
 		}
@@ -5905,14 +5905,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6869,
-				'y': - 0.6902,
-				'z': 0.2274
+				'x': 0.9099,
+				'y': - 0.3735,
+				'z': 0.1802
 			},
 			'orthogVtr': {
-				'x': - 0.7194,
-				'y': - 0.6902,
-				'z': 0.0781
+				'x': - 0.4017,
+				'y': - 0.9018,
+				'z': 0.1592
 			},
 			'minZoom': 0.5
 		},
@@ -5981,14 +5981,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5766,
-				'y': - 0.7383,
-				'z': - 0.3499
+				'x': - 0.2586,
+				'y': - 0.2825,
+				'z': - 0.9237
 			},
 			'orthogVtr': {
-				'x': 0.5188,
-				'y': 0,
-				'z': 0.8549
+				'x': 0.7312,
+				'y': - 0.6821,
+				'z': 0.0039
 			},
 			'minZoom': 0.5
 		},
@@ -6324,14 +6324,14 @@ let allStars =
 		'serialNo': 70,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6596,
-				'y': 0.7045,
-				'z': - 0.2619
+				'x': - 0.8412,
+				'y': 0.5392,
+				'z': 0.0413
 			},
 			'orthogVtr': {
-				'x': 0.6057,
-				'y': 0.2918,
-				'z': - 0.7403
+				'x': 0.3072,
+				'y': 0.5392,
+				'z': - 0.7842
 			},
 			'minZoom': 0.5
 		},
@@ -6413,14 +6413,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9999,
-				'y': 0,
-				'z': 0.0131
+				'x': 0.9199,
+				'y': - 0.2383,
+				'z': 0.3115
 			},
 			'orthogVtr': {
-				'x': - 0.0102,
-				'y': - 0.6227,
-				'z': 0.7824
+				'x': - 0.3921,
+				'y': - 0.5753,
+				'z': 0.7179
 			},
 			'minZoom': 0.5
 		}
@@ -6514,27 +6514,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5579,
-				'y': 0.584,
-				'z': 0.5897
+				'x': 0.1664,
+				'y': - 0.8259,
+				'z': - 0.5387
 			},
 			'orthogVtr': {
-				'x': 0.7933,
-				'y': - 0.584,
-				'z': - 0.1722
+				'x': - 0.9554,
+				'y': 0,
+				'z': - 0.2952
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5579,
-				'y': 0.584,
-				'z': 0.5897
+				'x': 0.1664,
+				'y': - 0.8259,
+				'z': - 0.5387
 			},
 			'orthogVtr': {
-				'x': 0.7933,
-				'y': - 0.584,
-				'z': - 0.1722
+				'x': - 0.9554,
+				'y': 0,
+				'z': - 0.2952
 			},
 			'minZoom': 0.5
 		}
@@ -6704,27 +6704,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8392,
-				'y': - 0.5127,
-				'z': 0.1813
+				'x': - 0.7445,
+				'y': - 0.3924,
+				'z': 0.5402
 			},
 			'orthogVtr': {
-				'x': - 0.0806,
-				'y': - 0.2124,
-				'z': - 0.9739
+				'x': - 0.3956,
+				'y': - 0.3924,
+				'z': - 0.8303
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8062,
-				'y': - 0.555,
-				'z': - 0.2052
+				'x': - 0.7445,
+				'y': - 0.3924,
+				'z': 0.5402
 			},
 			'orthogVtr': {
-				'x': 0.2467,
-				'y': 0,
-				'z': - 0.9691
+				'x': - 0.3956,
+				'y': - 0.3924,
+				'z': - 0.8303
 			},
 			'minZoom': 0.5
 		}
@@ -6780,27 +6780,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1438,
-				'y': - 0.9849,
-				'z': 0.0961
+				'x': 0.3454,
+				'y': - 0.91,
+				'z': - 0.2295
 			},
 			'orthogVtr': {
-				'x': - 0.5554,
-				'y': 0,
-				'z': 0.8316
+				'x': - 0.4581,
+				'y': - 0.3769,
+				'z': 0.805
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5682,
-				'y': 0.3769,
-				'z': 0.7315
-			},
-			'orthogVtr': {
 				'x': 0.0797,
 				'y': 0.91,
 				'z': - 0.407
+			},
+			'orthogVtr': {
+				'x': 0.5682,
+				'y': - 0.3769,
+				'z': - 0.7315
 			},
 			'minZoom': 0.5
 		}
@@ -6894,27 +6894,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.5528,
+				'y': - 0.4196,
+				'z': - 0.7199
+			},
+			'orthogVtr': {
 				'x': 0.5852,
 				'y': 0.4196,
 				'z': - 0.6939
-			},
-			'orthogVtr': {
-				'x': 0.5528,
-				'y': 0.4196,
-				'z': 0.7199
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5852,
-				'y': 0.4196,
-				'z': - 0.6939
+				'x': - 0.7522,
+				'y': - 0.5482,
+				'z': 0.3656
 			},
 			'orthogVtr': {
-				'x': 0.5528,
-				'y': 0.4196,
-				'z': 0.7199
+				'x': - 0.2868,
+				'y': - 0.2271,
+				'z': - 0.9307
 			},
 			'minZoom': 0.5
 		}
@@ -6932,19 +6932,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6509,
-				'y': - 0.6806,
-				'z': - 0.3365
-			},
-			'orthogVtr': {
-				'x': - 0.7317,
-				'y': 0.6806,
-				'z': 0.0388
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.8813,
 				'y': - 0.3683,
 				'z': - 0.296
@@ -6953,6 +6940,19 @@ let allStars =
 				'x': - 0.4269,
 				'y': 0.8892,
 				'z': 0.1646
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.9776,
+				'y': 0,
+				'z': - 0.2105
+			},
+			'orthogVtr': {
+				'x': - 0.0571,
+				'y': 0.9625,
+				'z': 0.2654
 			},
 			'minZoom': 0.5
 		}
@@ -6983,14 +6983,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.3321,
+				'y': 0.8144,
+				'z': - 0.4759
+			},
+			'orthogVtr': {
 				'x': 0.3965,
 				'y': - 0.3373,
 				'z': - 0.8538
-			},
-			'orthogVtr': {
-				'x': 0.3321,
-				'y': - 0.8144,
-				'z': 0.4759
 			},
 			'minZoom': 0.5
 		}
@@ -7046,27 +7046,27 @@ let allStars =
 		'serialNo': 89,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8736,
-				'y': 0.4243,
-				'z': - 0.2382
+				'x': 0.3791,
+				'y': - 0.4243,
+				'z': 0.8223
 			},
 			'orthogVtr': {
-				'x': 0.3375,
+				'x': - 0.8564,
 				'y': 0.1758,
-				'z': - 0.9248
+				'z': 0.4855
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8736,
-				'y': 0.4243,
-				'z': - 0.2382
+				'x': 0.3791,
+				'y': - 0.4243,
+				'z': 0.8223
 			},
 			'orthogVtr': {
-				'x': 0.3375,
+				'x': - 0.8564,
 				'y': 0.1758,
-				'z': - 0.9248
+				'z': 0.4855
 			},
 			'minZoom': 0.5
 		}
@@ -7084,27 +7084,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8285,
-				'y': 0.5287,
-				'z': - 0.1843
+				'x': - 0.8284,
+				'y': 0.219,
+				'z': 0.5156
 			},
 			'orthogVtr': {
-				'x': - 0.343,
-				'y': - 0.219,
-				'z': 0.9135
+				'x': 0.3434,
+				'y': - 0.5287,
+				'z': 0.7762
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8285,
-				'y': 0.5287,
-				'z': - 0.1843
+				'x': 0.6339,
+				'y': 0,
+				'z': - 0.7734
 			},
 			'orthogVtr': {
-				'x': - 0.343,
-				'y': - 0.219,
-				'z': 0.9135
+				'x': - 0.6342,
+				'y': 0.5723,
+				'z': - 0.5198
 			},
 			'minZoom': 0.5
 		}
@@ -7160,27 +7160,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.147,
-				'y': 0.8911,
-				'z': - 0.4293
+				'x': - 0.3475,
+				'y': 0.682,
+				'z': 0.6435
 			},
 			'orthogVtr': {
-				'x': 0.3152,
-				'y': - 0.3691,
-				'z': - 0.8743
+				'x': - 0.0152,
+				'y': 0.682,
+				'z': - 0.7312
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3152,
-				'y': - 0.3691,
-				'z': - 0.8743
+				'x': 0.3269,
+				'y': - 0.8911,
+				'z': - 0.3147
 			},
 			'orthogVtr': {
-				'x': 0.147,
-				'y': - 0.8911,
-				'z': 0.4293
+				'x': - 0.1189,
+				'y': - 0.3691,
+				'z': 0.9217
 			},
 			'minZoom': 0.5
 		}
@@ -7363,14 +7363,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2417,
-				'y': 0.8658,
-				'z': 0.4382
+				'x': 0.1043,
+				'y': 0.6626,
+				'z': 0.7417
 			},
 			'orthogVtr': {
-				'x': - 0.3111,
-				'y': - 0.3586,
-				'z': 0.8801
+				'x': - 0.3799,
+				'y': - 0.6626,
+				'z': 0.6454
 			},
 			'minZoom': 0.5
 		}
@@ -7426,27 +7426,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3476,
-				'y': 0.8796,
-				'z': - 0.3248
-			},
-			'orthogVtr': {
 				'x': - 0.9312,
 				'y': - 0.3643,
 				'z': 0.0098
+			},
+			'orthogVtr': {
+				'x': 0.3476,
+				'y': - 0.8796,
+				'z': 0.3248
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9312,
-				'y': 0.3643,
-				'z': - 0.0098
+				'x': 0.4127,
+				'y': 0.8796,
+				'z': - 0.2366
 			},
 			'orthogVtr': {
-				'x': - 0.3476,
-				'y': 0.8796,
-				'z': - 0.3248
+				'x': - 0.9042,
+				'y': 0.3643,
+				'z': - 0.2228
 			},
 			'minZoom': 0.5
 		}
@@ -7502,27 +7502,27 @@ let allStars =
 		'serialNo': 101,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1366,
-				'y': - 0.8673,
-				'z': - 0.4786
+				'x': - 0.7765,
+				'y': - 0.6133,
+				'z': - 0.1444
 			},
 			'orthogVtr': {
-				'x': - 0.9616,
-				'y': 0,
-				'z': 0.2745
+				'x': - 0.5834,
+				'y': 0.6133,
+				'z': 0.5325
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1366,
-				'y': - 0.8673,
-				'z': - 0.4786
+				'x': - 0.4942,
+				'y': - 0.8013,
+				'z': - 0.3372
 			},
 			'orthogVtr': {
-				'x': - 0.9616,
-				'y': 0,
-				'z': 0.2745
+				'x': - 0.8361,
+				'y': 0.3319,
+				'z': 0.4367
 			},
 			'minZoom': 0.5
 		}
@@ -7553,14 +7553,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1924,
-				'y': 0.9113,
-				'z': 0.3639
+				'x': - 0.1067,
+				'y': 0.9864,
+				'z': 0.1248
 			},
 			'orthogVtr': {
-				'x': 0.7432,
-				'y': - 0.3775,
-				'z': 0.5524
+				'x': 0.7603,
+				'y': 0,
+				'z': 0.6496
 			},
 			'minZoom': 0.5
 		}
@@ -7616,27 +7616,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.121,
-				'y': - 0.6606,
-				'z': - 0.7409
+				'x': 0.3122,
+				'y': - 0.9343,
+				'z': - 0.1723
 			},
 			'orthogVtr': {
-				'x': 0.5625,
-				'y': - 0.6606,
-				'z': 0.4972
+				'x': 0.4833,
+				'y': 0,
+				'z': 0.8755
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.327,
-				'y': 0.3575,
-				'z': 0.8748
+				'x': 0.4833,
+				'y': 0,
+				'z': 0.8755
 			},
 			'orthogVtr': {
-				'x': - 0.4734,
-				'y': 0.8631,
-				'z': - 0.1758
+				'x': - 0.3122,
+				'y': 0.9343,
+				'z': 0.1723
 			},
 			'minZoom': 0.5
 		}
@@ -7654,27 +7654,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0481,
-				'y': 0.8284,
-				'z': - 0.5581
+				'x': 0.7385,
+				'y': 0.5857,
+				'z': - 0.3339
 			},
 			'orthogVtr': {
-				'x': - 0.9963,
-				'y': 0,
-				'z': - 0.0859
+				'x': - 0.6704,
+				'y': 0.5857,
+				'z': - 0.4554
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.0481,
-				'y': 0.8284,
-				'z': - 0.5581
+				'x': 0.7385,
+				'y': 0.5857,
+				'z': - 0.3339
 			},
 			'orthogVtr': {
-				'x': - 0.9963,
-				'y': 0,
-				'z': - 0.0859
+				'x': - 0.6704,
+				'y': 0.5857,
+				'z': - 0.4554
 			},
 			'minZoom': 0.5
 		}
@@ -7705,14 +7705,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 1,
-				'y': 0,
-				'z': 0.004
+				'x': - 0.9248,
+				'y': - 0.3048,
+				'z': - 0.2277
 			},
 			'orthogVtr': {
-				'x': - 0.0024,
-				'y': - 0.7964,
-				'z': - 0.6047
+				'x': 0.3804,
+				'y': - 0.7358,
+				'z': - 0.5602
 			},
 			'minZoom': 0.5
 		}
@@ -7730,27 +7730,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0089,
-				'y': 0.351,
-				'z': 0.9363
+				'x': - 0.17,
+				'y': 0.6485,
+				'z': 0.742
 			},
 			'orthogVtr': {
-				'x': 0.4226,
-				'y': - 0.8473,
-				'z': 0.3216
+				'x': 0.387,
+				'y': - 0.6485,
+				'z': 0.6555
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0089,
-				'y': 0.351,
-				'z': 0.9363
+				'x': - 0.3051,
+				'y': 0.8473,
+				'z': 0.4347
 			},
 			'orthogVtr': {
-				'x': 0.4226,
-				'y': - 0.8473,
-				'z': 0.3216
+				'x': 0.2925,
+				'y': - 0.351,
+				'z': 0.8895
 			},
 			'minZoom': 0.5
 		}
@@ -7920,27 +7920,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5037,
-				'y': - 0.7732,
-				'z': - 0.3853
+				'x': 0.9638,
+				'y': 0,
+				'z': 0.2667
 			},
 			'orthogVtr': {
-				'x': 0.8345,
-				'y': 0.3203,
-				'z': 0.4483
+				'x': - 0.146,
+				'y': 0.8369,
+				'z': 0.5276
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5037,
-				'y': - 0.7732,
-				'z': - 0.3853
+				'x': 0.2339,
+				'y': 0.7732,
+				'z': 0.5895
 			},
 			'orthogVtr': {
-				'x': 0.8345,
+				'x': - 0.9463,
 				'y': 0.3203,
-				'z': 0.4483
+				'z': - 0.0445
 			},
 			'minZoom': 0.5
 		}
@@ -7958,27 +7958,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.7694,
+				'y': - 0.2508,
+				'z': 0.5875
+			},
+			'orthogVtr': {
 				'x': 0.5345,
 				'y': - 0.2508,
 				'z': - 0.8071
-			},
-			'orthogVtr': {
-				'x': - 0.7694,
-				'y': 0.2508,
-				'z': - 0.5875
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': 0.7694,
+				'y': - 0.2508,
+				'z': 0.5875
+			},
+			'orthogVtr': {
 				'x': 0.5345,
 				'y': - 0.2508,
 				'z': - 0.8071
-			},
-			'orthogVtr': {
-				'x': - 0.7694,
-				'y': 0.2508,
-				'z': - 0.5875
 			},
 			'minZoom': 0.5
 		}
@@ -8110,27 +8110,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.8928,
+				'y': 0,
+				'z': 0.4504
+			},
+			'orthogVtr': {
 				'x': - 0.0833,
 				'y': 0.9827,
 				'z': - 0.1652
-			},
-			'orthogVtr': {
-				'x': 0.8928,
-				'y': 0,
-				'z': - 0.4504
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6902,
-				'y': 0.6949,
-				'z': 0.2017
+				'x': - 0.8928,
+				'y': 0,
+				'z': 0.4504
 			},
 			'orthogVtr': {
-				'x': 0.5724,
-				'y': 0.6949,
-				'z': - 0.4353
+				'x': - 0.0833,
+				'y': 0.9827,
+				'z': - 0.1652
 			},
 			'minZoom': 0.5
 		}
@@ -8275,14 +8275,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.6287,
+				'y': 0.1648,
+				'z': 0.76
+			},
+			'orthogVtr': {
 				'x': 0.6627,
 				'y': - 0.3979,
 				'z': 0.6345
-			},
-			'orthogVtr': {
-				'x': 0.6287,
-				'y': - 0.1648,
-				'z': - 0.76
 			},
 			'minZoom': 0.5
 		}
@@ -8300,27 +8300,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3486,
-				'y': 0,
-				'z': - 0.9373
+				'x': - 0.5369,
+				'y': 0.3064,
+				'z': - 0.786
 			},
 			'orthogVtr': {
-				'x': - 0.5615,
-				'y': 0.8007,
-				'z': 0.2088
+				'x': - 0.3853,
+				'y': 0.7398,
+				'z': 0.5516
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6435,
-				'y': 0.5662,
-				'z': - 0.5151
+				'x': - 0.6521,
+				'y': 0.7398,
+				'z': - 0.1658
 			},
 			'orthogVtr': {
-				'x': - 0.1505,
-				'y': 0.5662,
-				'z': 0.8104
+				'x': 0.1072,
+				'y': 0.3064,
+				'z': 0.9458
 			},
 			'minZoom': 0.5
 		}
@@ -8490,27 +8490,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1385,
-				'y': 0.9307,
-				'z': - 0.3384
+				'x': 0.802,
+				'y': - 0.3562,
+				'z': 0.4795
 			},
 			'orthogVtr': {
-				'x': 0.9255,
-				'y': 0,
-				'z': 0.3788
+				'x': - 0.4821,
+				'y': - 0.8599,
+				'z': 0.1677
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7524,
-				'y': 0.6581,
-				'z': 0.0285
+				'x': 0.908,
+				'y': 0.3562,
+				'z': 0.2205
 			},
 			'orthogVtr': {
-				'x': 0.5565,
-				'y': - 0.6581,
-				'z': 0.5072
+				'x': 0.2262,
+				'y': - 0.8599,
+				'z': 0.4576
 			},
 			'minZoom': 0.5
 		}
@@ -8604,19 +8604,6 @@ let allStars =
 		'serialNo': 130,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7724,
-				'y': - 0.4325,
-				'z': 0.4652
-			},
-			'orthogVtr': {
-				'x': - 0.6304,
-				'y': 0.4325,
-				'z': - 0.6446
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.9548,
 				'y': - 0.2341,
 				'z': 0.1831
@@ -8625,6 +8612,19 @@ let allStars =
 				'x': - 0.2868,
 				'y': 0.5651,
 				'z': - 0.7735
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.2868,
+				'y': - 0.5651,
+				'z': 0.7735
+			},
+			'orthogVtr': {
+				'x': - 0.9548,
+				'y': - 0.2341,
+				'z': 0.1831
 			},
 			'minZoom': 0.5
 		}
@@ -8642,27 +8642,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0472,
-				'y': 0.6949,
-				'z': 0.7175
+				'x': 0.8098,
+				'y': 0,
+				'z': 0.5867
 			},
 			'orthogVtr': {
-				'x': 0.8961,
-				'y': - 0.2878,
-				'z': 0.3378
+				'x': 0.3866,
+				'y': - 0.7522,
+				'z': - 0.5336
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0472,
-				'y': 0.6949,
-				'z': 0.7175
+				'x': 0.8098,
+				'y': 0,
+				'z': 0.5867
 			},
 			'orthogVtr': {
-				'x': 0.8961,
-				'y': - 0.2878,
-				'z': 0.3378
+				'x': 0.3866,
+				'y': - 0.7522,
+				'z': - 0.5336
 			},
 			'minZoom': 0.5
 		}
@@ -8693,14 +8693,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.335,
+				'x': - 0.4233,
 				'y': - 0.864,
-				'z': 0.3759
+				'z': 0.2727
 			},
 			'orthogVtr': {
-				'x': 0.9337,
-				'y': 0.3579,
-				'z': - 0.0098
+				'x': 0.8972,
+				'y': - 0.3579,
+				'z': 0.2589
 			},
 			'minZoom': 0.5
 		}
@@ -8718,27 +8718,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.1748,
+				'y': - 0.852,
+				'z': 0.4935
+			},
+			'orthogVtr': {
 				'x': - 0.9426,
 				'y': 0,
 				'z': - 0.334
-			},
-			'orthogVtr': {
-				'x': 0.1748,
-				'y': 0.852,
-				'z': - 0.4935
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.1748,
+				'y': - 0.852,
+				'z': 0.4935
+			},
+			'orthogVtr': {
 				'x': - 0.9426,
 				'y': 0,
 				'z': - 0.334
-			},
-			'orthogVtr': {
-				'x': 0.1748,
-				'y': 0.852,
-				'z': - 0.4935
 			},
 			'minZoom': 0.5
 		}
@@ -8794,27 +8794,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4777,
-				'y': - 0.085,
-				'z': - 0.8744
-			},
-			'orthogVtr': {
 				'x': - 0.8503,
 				'y': - 0.2053,
 				'z': 0.4846
+			},
+			'orthogVtr': {
+				'x': 0.4777,
+				'y': 0.085,
+				'z': 0.8744
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4777,
-				'y': - 0.085,
-				'z': - 0.8744
-			},
-			'orthogVtr': {
 				'x': - 0.8503,
 				'y': - 0.2053,
 				'z': 0.4846
+			},
+			'orthogVtr': {
+				'x': 0.4777,
+				'y': 0.085,
+				'z': 0.8744
 			},
 			'minZoom': 0.5
 		}
@@ -8832,27 +8832,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9351,
-				'y': 0,
-				'z': 0.3545
+				'x': - 0.5426,
+				'y': - 0.6229,
+				'z': - 0.5636
 			},
 			'orthogVtr': {
-				'x': 0.1678,
-				'y': - 0.8809,
-				'z': - 0.4426
+				'x': - 0.7798,
+				'y': 0.6229,
+				'z': 0.0623
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7798,
-				'y': - 0.6229,
-				'z': - 0.0623
-			},
-			'orthogVtr': {
 				'x': - 0.5426,
 				'y': - 0.6229,
 				'z': - 0.5636
+			},
+			'orthogVtr': {
+				'x': - 0.7798,
+				'y': 0.6229,
+				'z': 0.0623
 			},
 			'minZoom': 0.5
 		}
@@ -8870,27 +8870,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4584,
-				'y': 0.4465,
-				'z': 0.7684
+				'x': - 0.0949,
+				'y': 0.4125,
+				'z': 0.906
 			},
 			'orthogVtr': {
-				'x': 0.8588,
-				'y': 0,
-				'z': 0.5123
+				'x': 0.9688,
+				'y': - 0.1709,
+				'z': 0.1793
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4584,
-				'y': 0.4465,
-				'z': 0.7684
+				'x': - 0.0949,
+				'y': 0.4125,
+				'z': 0.906
 			},
 			'orthogVtr': {
-				'x': 0.8588,
-				'y': 0,
-				'z': 0.5123
+				'x': 0.9688,
+				'y': - 0.1709,
+				'z': 0.1793
 			},
 			'minZoom': 0.5
 		}
@@ -9150,14 +9150,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0637,
-				'y': 0.6944,
-				'z': - 0.7167
+				'x': 0.2716,
+				'y': 0,
+				'z': 0.9624
 			},
 			'orthogVtr': {
-				'x': 0.3204,
-				'y': 0.6944,
-				'z': 0.6443
+				'x': - 0.1815,
+				'y': - 0.9821,
+				'z': 0.0512
 			},
 			'minZoom': 0.5
 		}
@@ -9175,27 +9175,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4144,
-				'y': - 0.3678,
-				'z': - 0.8325
+				'x': 0.0058,
+				'y': 0.8879,
+				'z': 0.4601
 			},
 			'orthogVtr': {
-				'x': - 0.4226,
-				'y': - 0.8879,
-				'z': 0.1818
+				'x': 0.5919,
+				'y': 0.3678,
+				'z': - 0.7172
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2212,
-				'y': - 0.6795,
-				'z': - 0.6995
+				'x': 0.0058,
+				'y': 0.8879,
+				'z': 0.4601
 			},
 			'orthogVtr': {
-				'x': - 0.5491,
-				'y': - 0.6795,
-				'z': 0.4866
+				'x': 0.5919,
+				'y': 0.3678,
+				'z': - 0.7172
 			},
 			'minZoom': 0.5
 		}
@@ -9289,27 +9289,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4239,
-				'y': 0,
-				'z': - 0.9057
+				'x': 0.8553,
+				'y': 0.3517,
+				'z': - 0.3804
 			},
 			'orthogVtr': {
-				'x': - 0.7857,
-				'y': - 0.4974,
-				'z': - 0.3677
+				'x': - 0.2559,
+				'y': - 0.3517,
+				'z': - 0.9005
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6923,
-				'y': 0.1904,
-				'z': - 0.6961
+				'x': 0.8553,
+				'y': 0.3517,
+				'z': - 0.3804
 			},
 			'orthogVtr': {
-				'x': - 0.5637,
-				'y': - 0.4596,
-				'z': - 0.6863
+				'x': - 0.2559,
+				'y': - 0.3517,
+				'z': - 0.9005
 			},
 			'minZoom': 0.5
 		}
@@ -9327,27 +9327,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6749,
-				'y': 0.6533,
-				'z': 0.343
+				'x': - 0.9035,
+				'y': 0.3536,
+				'z': 0.2422
 			},
 			'orthogVtr': {
-				'x': - 0.7315,
-				'y': - 0.6533,
-				'z': - 0.1952
+				'x': - 0.4175,
+				'y': - 0.8536,
+				'z': - 0.3116
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6749,
-				'y': 0.6533,
-				'z': 0.343
+				'x': - 0.9035,
+				'y': 0.3536,
+				'z': 0.2422
 			},
 			'orthogVtr': {
-				'x': - 0.7315,
-				'y': - 0.6533,
-				'z': - 0.1952
+				'x': - 0.4175,
+				'y': - 0.8536,
+				'z': - 0.3116
 			},
 			'minZoom': 0.5
 		}
@@ -9403,27 +9403,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1547,
-				'y': 0.7052,
-				'z': - 0.6919
+				'x': 0.4589,
+				'y': 0.7633,
+				'z': - 0.4546
 			},
 			'orthogVtr': {
-				'x': - 0.8258,
-				'y': - 0.2921,
-				'z': - 0.4824
+				'x': - 0.7038,
+				'y': 0,
+				'z': - 0.7104
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1731,
-				'y': 0.5398,
-				'z': - 0.8238
+				'x': 0.4589,
+				'y': 0.7633,
+				'z': - 0.4546
 			},
 			'orthogVtr': {
-				'x': - 0.8222,
-				'y': - 0.5398,
-				'z': - 0.1809
+				'x': - 0.7038,
+				'y': 0,
+				'z': - 0.7104
 			},
 			'minZoom': 0.5
 		}
@@ -9479,14 +9479,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.648,
-				'y': 0.7258,
-				'z': 0.2307
+				'x': - 0.4563,
+				'y': - 0.3007,
+				'z': - 0.8375
 			},
 			'orthogVtr': {
-				'x': - 0.0027,
-				'y': - 0.3007,
-				'z': 0.9537
+				'x': 0.4602,
+				'y': 0.7258,
+				'z': - 0.5113
 			},
 			'minZoom': 0.5
 		}
@@ -9504,27 +9504,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3051,
-				'y': - 0.9143,
-				'z': - 0.2664
+				'x': - 0.0538,
+				'y': - 0.9897,
+				'z': - 0.133
 			},
 			'orthogVtr': {
-				'x': 0.8771,
-				'y': 0.3787,
-				'z': - 0.2955
+				'x': 0.9271,
+				'y': 0,
+				'z': - 0.3749
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3051,
-				'y': - 0.9143,
-				'z': - 0.2664
+				'x': - 0.0538,
+				'y': - 0.9897,
+				'z': - 0.133
 			},
 			'orthogVtr': {
-				'x': 0.8771,
-				'y': 0.3787,
-				'z': - 0.2955
+				'x': 0.9271,
+				'y': 0,
+				'z': - 0.3749
 			},
 			'minZoom': 0.5
 		}
@@ -9618,14 +9618,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7726,
-				'y': - 0.345,
-				'z': - 0.5329
+				'x': - 0.5172,
+				'y': - 0.6375,
+				'z': - 0.571
 			},
 			'orthogVtr': {
-				'x': - 0.5137,
-				'y': 0.833,
-				'z': 0.2055
+				'x': - 0.7703,
+				'y': 0.6375,
+				'z': - 0.0141
 			},
 			'minZoom': 0.5
 		},
@@ -9694,27 +9694,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9046,
-				'y': 0.4199,
-				'z': - 0.0737
+				'x': - 0.2338,
+				'y': 0.5486,
+				'z': 0.8027
 			},
 			'orthogVtr': {
-				'x': - 0.1216,
-				'y': - 0.4199,
-				'z': - 0.8994
+				'x': - 0.8822,
+				'y': 0.2273,
+				'z': - 0.4123
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9046,
-				'y': 0.4199,
-				'z': - 0.0737
+				'x': - 0.2338,
+				'y': 0.5486,
+				'z': 0.8027
 			},
 			'orthogVtr': {
-				'x': - 0.1216,
-				'y': - 0.4199,
-				'z': - 0.8994
+				'x': - 0.8822,
+				'y': 0.2273,
+				'z': - 0.4123
 			},
 			'minZoom': 0.5
 		}
@@ -9745,14 +9745,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.493,
-				'y': - 0.3883,
-				'z': 0.7786
+				'x': - 0.214,
+				'y': - 0.1608,
+				'z': 0.9635
 			},
 			'orthogVtr': {
-				'x': 0.7956,
-				'y': - 0.1608,
-				'z': - 0.584
+				'x': 0.9112,
+				'y': - 0.3883,
+				'z': 0.1376
 			},
 			'minZoom': 0.5
 		}
@@ -9770,27 +9770,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1067,
-				'y': 0.6105,
-				'z': - 0.7848
+				'x': - 0.1188,
+				'y': - 0.3304,
+				'z': 0.9363
 			},
 			'orthogVtr': {
-				'x': 0.568,
-				'y': - 0.6105,
-				'z': - 0.552
+				'x': - 0.5656,
+				'y': 0.7976,
+				'z': 0.2096
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.568,
-				'y': 0.6105,
-				'z': 0.552
+				'x': - 0.5656,
+				'y': 0.7976,
+				'z': 0.2096
 			},
 			'orthogVtr': {
-				'x': - 0.1067,
-				'y': 0.6105,
-				'z': - 0.7848
+				'x': 0.1188,
+				'y': 0.3304,
+				'z': - 0.9363
 			},
 			'minZoom': 0.5
 		}
@@ -9884,14 +9884,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4371,
-				'y': 0.3827,
-				'z': 0.814
+				'x': - 0.4745,
+				'y': 0,
+				'z': 0.8802
 			},
 			'orthogVtr': {
-				'x': 0.1849,
-				'y': 0.9239,
-				'z': - 0.3351
+				'x': 0.0035,
+				'y': 1,
+				'z': 0.0019
 			},
 			'minZoom': 0.5
 		},
@@ -9922,27 +9922,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.222,
+				'y': 0.8985,
+				'z': - 0.3787
+			},
+			'orthogVtr': {
 				'x': - 0.8427,
 				'y': - 0.3722,
 				'z': - 0.3891
-			},
-			'orthogVtr': {
-				'x': 0.222,
-				'y': - 0.8985,
-				'z': 0.3787
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6936,
-				'y': - 0.6877,
-				'z': - 0.2145
+				'x': - 0.222,
+				'y': 0.8985,
+				'z': - 0.3787
 			},
 			'orthogVtr': {
-				'x': 0.5276,
-				'y': - 0.6877,
-				'z': 0.4988
+				'x': - 0.8427,
+				'y': - 0.3722,
+				'z': - 0.3891
 			},
 			'minZoom': 0.5
 		}
@@ -9998,19 +9998,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5203,
-				'y': - 0.846,
-				'z': 0.1161
-			},
-			'orthogVtr': {
-				'x': 0.3786,
-				'y': - 0.3504,
-				'z': - 0.8567
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.3359,
 				'y': - 0.9157,
 				'z': - 0.2205
@@ -10019,6 +10006,19 @@ let allStars =
 				'x': 0.5489,
 				'y': 0,
 				'z': - 0.8359
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.5203,
+				'y': - 0.846,
+				'z': 0.1161
+			},
+			'orthogVtr': {
+				'x': 0.3786,
+				'y': - 0.3504,
+				'z': - 0.8567
 			},
 			'minZoom': 0.5
 		}
@@ -10112,14 +10112,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9348,
-				'y': - 0.2926,
-				'z': - 0.2012
+				'x': 0.7285,
+				'y': - 0.5406,
+				'z': - 0.4207
 			},
 			'orthogVtr': {
-				'x': - 0.3531,
-				'y': - 0.7064,
-				'z': - 0.6134
+				'x': - 0.684,
+				'y': - 0.5406,
+				'z': - 0.4897
 			},
 			'minZoom': 0.5
 		},
@@ -10302,29 +10302,29 @@ let allStars =
 		'serialNo': 175,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5395,
+				'x': - 0.5395,
 				'y': 0,
-				'z': 0.842
+				'z': - 0.842
 			},
 			'orthogVtr': {
-				'x': - 0.4838,
-				'y': 0.8185,
-				'z': 0.31
+				'x': 0.4838,
+				'y': - 0.8185,
+				'z': - 0.31
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3133,
-				'y': 0.3132,
-				'z': 0.8965
+				'x': - 0.5395,
+				'y': 0,
+				'z': - 0.842
 			},
 			'orthogVtr': {
-				'x': - 0.6534,
-				'y': 0.7561,
-				'z': - 0.0358
+				'x': 0.4838,
+				'y': - 0.8185,
+				'z': - 0.31
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -10417,14 +10417,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1031,
-				'y': 0.353,
-				'z': 0.9299
+				'x': - 0.3068,
+				'y': 0.6522,
+				'z': - 0.6931
 			},
 			'orthogVtr': {
-				'x': 0.3748,
-				'y': - 0.8522,
-				'z': 0.3651
+				'x': - 0.2387,
+				'y': 0.6522,
+				'z': 0.7194
 			},
 			'minZoom': 0.5
 		},
@@ -10455,27 +10455,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6717,
-				'y': 0.6119,
-				'z': - 0.4175
-			},
-			'orthogVtr': {
 				'x': - 0.7366,
 				'y': 0.6119,
 				'z': - 0.2881
+			},
+			'orthogVtr': {
+				'x': - 0.6717,
+				'y': - 0.6119,
+				'z': 0.4175
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3387,
-				'y': 0.7995,
-				'z': - 0.496
+				'x': - 0.7366,
+				'y': 0.6119,
+				'z': - 0.2881
 			},
 			'orthogVtr': {
-				'x': - 0.9375,
-				'y': 0.3312,
-				'z': - 0.1064
+				'x': - 0.6717,
+				'y': - 0.6119,
+				'z': 0.4175
 			},
 			'minZoom': 0.5
 		}
@@ -10493,27 +10493,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4706,
+				'x': 0.2653,
 				'y': 0.8449,
-				'z': - 0.2542
+				'z': - 0.4644
 			},
 			'orthogVtr': {
-				'x': - 0.8458,
-				'y': - 0.35,
-				'z': 0.4026
+				'x': - 0.9309,
+				'y': 0.35,
+				'z': 0.1049
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4706,
+				'x': 0.2653,
 				'y': 0.8449,
-				'z': - 0.2542
+				'z': - 0.4644
 			},
 			'orthogVtr': {
-				'x': - 0.8458,
-				'y': - 0.35,
-				'z': 0.4026
+				'x': - 0.9309,
+				'y': 0.35,
+				'z': 0.1049
 			},
 			'minZoom': 0.5
 		}
@@ -10569,27 +10569,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4975,
-				'y': 0.2626,
-				'z': 0.8268
+				'x': - 0.761,
+				'y': 0.3431,
+				'z': 0.5505
 			},
 			'orthogVtr': {
-				'x': 0.7877,
-				'y': - 0.2626,
-				'z': 0.5574
+				'x': 0.5373,
+				'y': - 0.1421,
+				'z': 0.8313
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4975,
-				'y': 0.2626,
-				'z': 0.8268
+				'x': - 0.761,
+				'y': 0.3431,
+				'z': 0.5505
 			},
 			'orthogVtr': {
-				'x': 0.7877,
-				'y': - 0.2626,
-				'z': 0.5574
+				'x': 0.5373,
+				'y': - 0.1421,
+				'z': 0.8313
 			},
 			'minZoom': 0.5
 		}
@@ -10759,27 +10759,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2988,
-				'y': 0.8366,
-				'z': 0.4592
+				'x': - 0.4518,
+				'y': - 0.8366,
+				'z': - 0.3099
 			},
 			'orthogVtr': {
-				'x': - 0.9378,
+				'x': 0.8744,
 				'y': - 0.3465,
-				'z': 0.021
+				'z': - 0.3395
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2988,
-				'y': 0.8366,
-				'z': 0.4592
+				'x': - 0.4518,
+				'y': - 0.8366,
+				'z': - 0.3099
 			},
 			'orthogVtr': {
-				'x': - 0.9378,
+				'x': 0.8744,
 				'y': - 0.3465,
-				'z': 0.021
+				'z': - 0.3395
 			},
 			'minZoom': 0.5
 		}
@@ -10797,27 +10797,27 @@ let allStars =
 		'serialNo': 188,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.288,
-				'y': - 0.3796,
-				'z': 0.8792
+				'x': 0.9882,
+				'y': - 0.1453,
+				'z': 0.0488
 			},
 			'orthogVtr': {
-				'x': - 0.9503,
-				'y': 0,
-				'z': 0.3113
+				'x': - 0.0976,
+				'y': - 0.3507,
+				'z': 0.9314
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': 0.9882,
+				'y': - 0.1453,
+				'z': 0.0488
+			},
+			'orthogVtr': {
 				'x': - 0.0976,
 				'y': - 0.3507,
 				'z': 0.9314
-			},
-			'orthogVtr': {
-				'x': - 0.9882,
-				'y': 0.1453,
-				'z': - 0.0488
 			},
 			'minZoom': 0.5
 		}
@@ -10835,14 +10835,14 @@ let allStars =
 		'serialNo': 189,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.902,
-				'y': - 0.3066,
-				'z': - 0.3039
+				'x': - 0.9966,
+				'y': 0,
+				'z': 0.0819
 			},
 			'orthogVtr': {
-				'x': - 0.4267,
-				'y': - 0.7403,
-				'z': - 0.5196
+				'x': 0.049,
+				'y': 0.8013,
+				'z': 0.5963
 			},
 			'minZoom': 0.5
 		}
@@ -10860,27 +10860,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5314,
-				'y': 0.2599,
-				'z': 0.8063
+				'x': - 0.8756,
+				'y': - 0.4802,
+				'z': 0.0523
 			},
 			'orthogVtr': {
-				'x': 0.7277,
-				'y': 0.6274,
-				'z': 0.2774
+				'x': - 0.2125,
+				'y': 0.4802,
+				'z': 0.8511
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7694,
-				'y': 0,
-				'z': 0.6388
+				'x': - 0.8756,
+				'y': - 0.4802,
+				'z': 0.0523
 			},
 			'orthogVtr': {
-				'x': 0.4689,
-				'y': 0.6791,
-				'z': 0.5648
+				'x': - 0.2125,
+				'y': 0.4802,
+				'z': 0.8511
 			},
 			'minZoom': 0.5
 		}
@@ -10911,14 +10911,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4337,
-				'y': - 0.173,
-				'z': - 0.8843
+				'x': 0.6995,
+				'y': - 0.3197,
+				'z': - 0.6391
 			},
 			'orthogVtr': {
-				'x': - 0.7808,
-				'y': 0.4177,
-				'z': - 0.4647
+				'x': - 0.5554,
+				'y': 0.3197,
+				'z': - 0.7677
 			},
 			'minZoom': 0.5
 		}
@@ -10949,14 +10949,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': 0.2987,
+				'y': 0,
+				'z': - 0.9543
+			},
+			'orthogVtr': {
 				'x': - 0.2677,
 				'y': 0.9599,
 				'z': - 0.0838
-			},
-			'orthogVtr': {
-				'x': - 0.2987,
-				'y': 0,
-				'z': 0.9543
 			},
 			'minZoom': 0.5
 		}
@@ -10987,14 +10987,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6364,
-				'y': 0.3807,
-				'z': 0.6709
+				'x': - 0.7184,
+				'y': 0,
+				'z': 0.6957
 			},
 			'orthogVtr': {
-				'x': - 0.3408,
-				'y': - 0.919,
-				'z': 0.1982
+				'x': - 0.0713,
+				'y': - 0.9947,
+				'z': - 0.0736
 			},
 			'minZoom': 0.5
 		}
@@ -11164,14 +11164,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.167,
-				'y': 0.6847,
-				'z': 0.7094
+				'x': - 0.474,
+				'y': 0.7412,
+				'z': 0.4754
 			},
 			'orthogVtr': {
-				'x': 0.8356,
-				'y': - 0.2836,
-				'z': 0.4705
+				'x': 0.7081,
+				'y': 0,
+				'z': 0.7061
 			},
 			'minZoom': 0.5
 		},
@@ -11239,14 +11239,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8497,
-				'y': 0.5017,
-				'z': - 0.1622
+				'x': - 0.6027,
+				'y': 0,
+				'z': 0.798
 			},
 			'orthogVtr': {
-				'x': - 0.3003,
-				'y': - 0.2078,
-				'z': 0.9309
+				'x': 0.6701,
+				'y': - 0.543,
+				'z': 0.5061
 			},
 			'minZoom': 1.8
 		}
@@ -11264,27 +11264,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.482,
-				'y': 0.7399,
-				'z': - 0.4694
+				'x': 0.9813,
+				'y': 0,
+				'z': 0.1924
 			},
 			'orthogVtr': {
-				'x': 0.8625,
-				'y': - 0.3065,
-				'z': 0.4026
+				'x': - 0.1152,
+				'y': - 0.8008,
+				'z': 0.5877
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.482,
-				'y': 0.7399,
-				'z': - 0.4694
+				'x': 0.9813,
+				'y': 0,
+				'z': 0.1924
 			},
 			'orthogVtr': {
-				'x': 0.8625,
-				'y': - 0.3065,
-				'z': 0.4026
+				'x': - 0.1152,
+				'y': - 0.8008,
+				'z': 0.5877
 			},
 			'minZoom': 0.5
 		}
@@ -11391,14 +11391,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1868,
-				'y': - 0.3803,
-				'z': 0.9058
+				'x': - 0.2017,
+				'y': - 0.4117,
+				'z': 0.8887
 			},
 			'orthogVtr': {
-				'x': - 0.9782,
-				'y': - 0.1575,
-				'z': 0.1356
+				'x': - 0.9752,
+				'y': 0,
+				'z': - 0.2214
 			},
 			'minZoom': 0.5
 		}
@@ -11492,27 +11492,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3813,
-				'y': - 0.3897,
-				'z': - 0.8383
+				'x': 0.0201,
+				'y': - 0.2983,
+				'z': - 0.9543
 			},
 			'orthogVtr': {
-				'x': - 0.8679,
-				'y': 0.1614,
-				'z': - 0.4698
+				'x': - 0.9477,
+				'y': 0.2983,
+				'z': - 0.1132
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3813,
-				'y': - 0.3897,
-				'z': - 0.8383
+				'x': 0.0201,
+				'y': - 0.2983,
+				'z': - 0.9543
 			},
 			'orthogVtr': {
-				'x': - 0.8679,
-				'y': 0.1614,
-				'z': - 0.4698
+				'x': - 0.9477,
+				'y': 0.2983,
+				'z': - 0.1132
 			},
 			'minZoom': 0.5
 		}
@@ -11731,27 +11731,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0864,
-				'y': - 0.7003,
-				'z': - 0.7086
+				'x': - 0.7731,
+				'y': 0,
+				'z': - 0.6343
 			},
 			'orthogVtr': {
-				'x': - 0.8725,
-				'y': 0.2901,
-				'z': - 0.3931
+				'x': - 0.4137,
+				'y': 0.758,
+				'z': 0.5042
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8725,
-				'y': 0.2901,
-				'z': - 0.3931
+				'x': - 0.7731,
+				'y': 0,
+				'z': - 0.6343
 			},
 			'orthogVtr': {
-				'x': - 0.0864,
-				'y': 0.7003,
-				'z': 0.7086
+				'x': - 0.4137,
+				'y': 0.758,
+				'z': 0.5042
 			},
 			'minZoom': 0.5
 		}
@@ -11782,14 +11782,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9214,
-				'y': - 0.3822,
-				'z': 0.0701
+				'x': - 0.7072,
+				'y': - 0.7062,
+				'z': 0.0329
 			},
 			'orthogVtr': {
-				'x': - 0.3764,
-				'y': 0.9227,
-				'z': 0.0834
+				'x': - 0.7003,
+				'y': 0.7062,
+				'z': 0.1039
 			},
 			'minZoom': 0.5
 		}
@@ -11807,27 +11807,27 @@ let allStars =
 		'serialNo': 216,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2806,
-				'y': - 0.1269,
-				'z': 0.9514
+				'x': - 0.9605,
+				'y': 0.2344,
+				'z': 0.1502
 			},
 			'orthogVtr': {
-				'x': - 0.9234,
-				'y': 0.3063,
-				'z': - 0.2315
+				'x': - 0.0941,
+				'y': 0.2344,
+				'z': - 0.9676
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2806,
-				'y': - 0.1269,
-				'z': 0.9514
+				'x': - 0.9605,
+				'y': 0.2344,
+				'z': 0.1502
 			},
 			'orthogVtr': {
-				'x': - 0.9234,
-				'y': 0.3063,
-				'z': - 0.2315
+				'x': - 0.0941,
+				'y': 0.2344,
+				'z': - 0.9676
 			},
 			'minZoom': 0.5
 		}
@@ -11845,14 +11845,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8495,
-				'y': - 0.3814,
-				'z': 0.3647
+				'x': 0.6647,
+				'y': - 0.7047,
+				'z': 0.2482
 			},
 			'orthogVtr': {
-				'x': - 0.3139,
-				'y': - 0.9207,
-				'z': - 0.2318
+				'x': - 0.615,
+				'y': - 0.7047,
+				'z': - 0.3537
 			},
 			'minZoom': 0.5
 		},
@@ -11883,27 +11883,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.545,
+				'y': 0.4343,
+				'z': - 0.7172
+			},
+			'orthogVtr': {
 				'x': - 0.8326,
 				'y': - 0.1799,
 				'z': 0.5238
-			},
-			'orthogVtr': {
-				'x': 0.545,
-				'y': - 0.4343,
-				'z': 0.7172
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9741,
-				'y': 0.1799,
-				'z': - 0.1368
+				'x': - 0.545,
+				'y': 0.4343,
+				'z': - 0.7172
 			},
 			'orthogVtr': {
-				'x': - 0.2034,
-				'y': - 0.4343,
-				'z': 0.8775
+				'x': - 0.8326,
+				'y': - 0.1799,
+				'z': 0.5238
 			},
 			'minZoom': 0.5
 		}
@@ -11921,27 +11921,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3275,
-				'y': 0.9238,
-				'z': - 0.1983
+				'x': - 0.0073,
+				'y': - 0.9999,
+				'z': - 0.0113
 			},
 			'orthogVtr': {
-				'x': 0.7716,
-				'y': - 0.3826,
-				'z': - 0.5082
+				'x': - 0.8382,
+				'y': 0,
+				'z': 0.5454
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3275,
-				'y': 0.9238,
-				'z': - 0.1983
+				'x': - 0.0073,
+				'y': - 0.9999,
+				'z': - 0.0113
 			},
 			'orthogVtr': {
-				'x': 0.7716,
-				'y': - 0.3826,
-				'z': - 0.5082
+				'x': - 0.8382,
+				'y': 0,
+				'z': 0.5454
 			},
 			'minZoom': 0.5
 		}
@@ -11997,14 +11997,14 @@ let allStars =
 		'serialNo': 221,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.946,
-				'y': - 0.322,
-				'z': - 0.0377
+				'x': 0.7816,
+				'y': - 0.595,
+				'z': 0.1874
 			},
 			'orthogVtr': {
-				'x': - 0.2414,
-				'y': - 0.7774,
-				'z': 0.5809
+				'x': - 0.5851,
+				'y': - 0.595,
+				'z': 0.5511
 			},
 			'minZoom': 0.5
 		},
@@ -12048,14 +12048,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3017,
-				'y': 0.639,
-				'z': 0.7076
+				'x': 0.5543,
+				'y': 0.3458,
+				'z': 0.757
 			},
 			'orthogVtr': {
-				'x': 0.7202,
-				'y': - 0.639,
-				'z': 0.27
+				'x': 0.55,
+				'y': - 0.8349,
+				'z': - 0.0213
 			},
 			'minZoom': 0.5
 		}
@@ -12111,27 +12111,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1673,
-				'y': 0.2519,
-				'z': - 0.9532
+				'x': - 0.5275,
+				'y': - 0.2726,
+				'z': 0.8046
 			},
 			'orthogVtr': {
-				'x': - 0.9745,
-				'y': - 0.1043,
-				'z': - 0.1986
+				'x': 0.8363,
+				'y': 0,
+				'z': 0.5483
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1673,
-				'y': - 0.2519,
-				'z': 0.9532
+				'x': - 0.5275,
+				'y': - 0.2726,
+				'z': 0.8046
 			},
 			'orthogVtr': {
-				'x': 0.9745,
-				'y': 0.1043,
-				'z': 0.1986
+				'x': 0.8363,
+				'y': 0,
+				'z': 0.5483
 			},
 			'minZoom': 0.5
 		}
@@ -12149,27 +12149,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2775,
-				'y': 0,
-				'z': - 0.9607
+				'x': - 0.356,
+				'y': - 0.3684,
+				'z': 0.8588
 			},
 			'orthogVtr': {
-				'x': - 0.2605,
-				'y': - 0.9625,
-				'z': - 0.0752
+				'x': 0.1344,
+				'y': 0.8893,
+				'z': 0.4372
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2775,
-				'y': 0,
-				'z': - 0.9607
+				'x': - 0.356,
+				'y': - 0.3684,
+				'z': 0.8588
 			},
 			'orthogVtr': {
-				'x': - 0.2605,
-				'y': - 0.9625,
-				'z': - 0.0752
+				'x': 0.1344,
+				'y': 0.8893,
+				'z': 0.4372
 			},
 			'minZoom': 0.5
 		}
@@ -12225,27 +12225,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.886,
-				'y': - 0.3468,
-				'z': - 0.3079
+				'x': - 0.9871,
+				'y': 0,
+				'z': - 0.1604
 			},
 			'orthogVtr': {
-				'x': - 0.4404,
-				'y': 0.8372,
-				'z': 0.3243
+				'x': - 0.0678,
+				'y': 0.9062,
+				'z': 0.4175
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.65,
-				'y': - 0.6408,
-				'z': - 0.4086
+				'x': - 0.9871,
+				'y': 0,
+				'z': - 0.1604
 			},
 			'orthogVtr': {
-				'x': - 0.7459,
-				'y': 0.6408,
-				'z': 0.1818
+				'x': - 0.0678,
+				'y': 0.9062,
+				'z': 0.4175
 			},
 			'minZoom': 0.5
 		}
@@ -12339,27 +12339,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6532,
-				'y': - 0.6791,
-				'z': 0.335
+				'x': - 0.9265,
+				'y': - 0.3675,
+				'z': - 0.0808
 			},
 			'orthogVtr': {
-				'x': 0.7323,
-				'y': 0.6791,
-				'z': - 0.0513
+				'x': 0.3232,
+				'y': - 0.8872,
+				'z': 0.3291
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6532,
-				'y': - 0.6791,
-				'z': 0.335
+				'x': - 0.9265,
+				'y': - 0.3675,
+				'z': - 0.0808
 			},
 			'orthogVtr': {
-				'x': 0.7323,
-				'y': 0.6791,
-				'z': - 0.0513
+				'x': 0.3232,
+				'y': - 0.8872,
+				'z': 0.3291
 			},
 			'minZoom': 0.5
 		}
@@ -12428,16 +12428,16 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.372,
+				'y': 0,
+				'z': 0.9282
+			},
+			'orthogVtr': {
 				'x': 0.8179,
 				'y': - 0.4729,
 				'z': 0.3278
 			},
-			'orthogVtr': {
-				'x': 0.372,
-				'y': 0,
-				'z': - 0.9282
-			},
-			'minZoom': 0.8
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -12453,27 +12453,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3572,
-				'y': - 0.8536,
-				'z': - 0.3793
+				'x': - 0.3572,
+				'y': 0.8536,
+				'z': 0.3793
 			},
 			'orthogVtr': {
-				'x': 0.9318,
-				'y': 0.3536,
-				'z': 0.082
+				'x': - 0.9318,
+				'y': - 0.3536,
+				'z': - 0.082
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3572,
-				'y': - 0.8536,
-				'z': - 0.3793
+				'x': - 0.3572,
+				'y': 0.8536,
+				'z': 0.3793
 			},
 			'orthogVtr': {
-				'x': 0.9318,
-				'y': 0.3536,
-				'z': 0.082
+				'x': - 0.9318,
+				'y': - 0.3536,
+				'z': - 0.082
 			},
 			'minZoom': 0.5
 		}
@@ -12491,27 +12491,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1199,
-				'y': - 0.5535,
-				'z': - 0.8241
+				'x': - 0.6149,
+				'y': - 0.3914,
+				'z': - 0.6846
 			},
 			'orthogVtr': {
-				'x': - 0.9896,
-				'y': 0,
-				'z': - 0.144
+				'x': - 0.7845,
+				'y': 0.3914,
+				'z': 0.4809
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1199,
-				'y': - 0.5535,
-				'z': - 0.8241
+				'x': - 0.6149,
+				'y': - 0.3914,
+				'z': - 0.6846
 			},
 			'orthogVtr': {
-				'x': - 0.9896,
-				'y': 0,
-				'z': - 0.144
+				'x': - 0.7845,
+				'y': 0.3914,
+				'z': 0.4809
 			},
 			'minZoom': 0.5
 		}
@@ -12529,19 +12529,6 @@ let allStars =
 		'serialNo': 235,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2406,
-				'y': - 0.8184,
-				'z': - 0.5218
-			},
-			'orthogVtr': {
-				'x': - 0.9354,
-				'y': - 0.339,
-				'z': 0.1005
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': 0.9354,
 				'y': 0.339,
 				'z': - 0.1005
@@ -12550,6 +12537,19 @@ let allStars =
 				'x': 0.2406,
 				'y': - 0.8184,
 				'z': - 0.5218
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.7721,
+				'y': 0.6264,
+				'z': 0.1068
+			},
+			'orthogVtr': {
+				'x': 0.5802,
+				'y': - 0.6264,
+				'z': - 0.5205
 			},
 			'minZoom': 0.5
 		}
@@ -12605,14 +12605,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5409,
-				'y': 0.3857,
-				'z': - 0.7474
+				'x': - 0.3855,
+				'y': - 0.2088,
+				'z': - 0.8988
 			},
 			'orthogVtr': {
-				'x': 0.6413,
-				'y': 0.3857,
-				'z': 0.6633
+				'x': 0.7452,
+				'y': 0.504,
+				'z': - 0.4367
 			},
 			'minZoom': 0.5
 		},
@@ -12681,27 +12681,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7071,
-				'y': - 0.6969,
-				'z': - 0.12
-			},
-			'orthogVtr': {
-				'x': - 0.7071,
-				'y': - 0.6969,
-				'z': - 0.12
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9239,
+				'x': 0.9239,
 				'y': 0.3771,
 				'z': 0.0649
 			},
 			'orthogVtr': {
 				'x': 0.3827,
-				'y': 0.9105,
-				'z': 0.1568
+				'y': - 0.9105,
+				'z': - 0.1568
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.9239,
+				'y': 0.3771,
+				'z': 0.0649
+			},
+			'orthogVtr': {
+				'x': 0.3827,
+				'y': - 0.9105,
+				'z': - 0.1568
 			},
 			'minZoom': 0.5
 		}
@@ -12795,27 +12795,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0804,
-				'y': - 0.3691,
-				'z': - 0.9259
+				'x': - 0.0804,
+				'y': 0.3691,
+				'z': 0.9259
 			},
 			'orthogVtr': {
-				'x': 0.314,
-				'y': 0.891,
-				'z': - 0.3279
+				'x': - 0.314,
+				'y': - 0.891,
+				'z': 0.3279
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0459,
-				'y': - 0.6819,
-				'z': - 0.73
+				'x': - 0.2593,
+				'y': - 0.9644,
+				'z': - 0.0514
 			},
 			'orthogVtr': {
-				'x': 0.3208,
-				'y': 0.6819,
-				'z': - 0.6573
+				'x': 0.1944,
+				'y': 0,
+				'z': - 0.9809
 			},
 			'minZoom': 0.5
 		}
@@ -13023,14 +13023,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9298,
-				'y': 0,
-				'z': 0.3681
+				'x': - 0.8667,
+				'y': 0.3821,
+				'z': 0.3206
 			},
 			'orthogVtr': {
-				'x': - 0.0202,
-				'y': 0.9985,
-				'z': - 0.0511
+				'x': 0.3371,
+				'y': 0.9225,
+				'z': - 0.1881
 			},
 			'minZoom': 0.5
 		}
@@ -13048,14 +13048,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7069,
-				'y': - 0.6561,
-				'z': - 0.2643
+				'x': - 0.7069,
+				'y': 0.6561,
+				'z': 0.2643
 			},
 			'orthogVtr': {
-				'x': - 0.548,
-				'y': - 0.2718,
-				'z': - 0.7911
+				'x': 0.548,
+				'y': 0.2718,
+				'z': 0.7911
 			},
 			'minZoom': 0.5
 		},
@@ -13086,27 +13086,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1651,
-				'y': - 0.9238,
-				'z': 0.3454
+				'x': 0.4051,
+				'y': 0,
+				'z': 0.9143
 			},
 			'orthogVtr': {
-				'x': - 0.3701,
-				'y': - 0.3827,
-				'z': - 0.8465
+				'x': 0.0109,
+				'y': - 0.9999,
+				'z': - 0.0048
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2942,
-				'y': - 0.7071,
-				'z': 0.6431
+				'x': 0.4051,
+				'y': 0,
+				'z': 0.9143
 			},
 			'orthogVtr': {
-				'x': - 0.2788,
-				'y': - 0.7071,
-				'z': - 0.6499
+				'x': 0.0109,
+				'y': - 0.9999,
+				'z': - 0.0048
 			},
 			'minZoom': 0.5
 		}
@@ -13251,14 +13251,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.204,
-				'y': - 0.382,
-				'z': 0.9013
+				'x': 0.244,
+				'y': 0,
+				'z': 0.9698
 			},
 			'orthogVtr': {
-				'x': - 0.1449,
-				'y': - 0.9223,
-				'z': - 0.3581
+				'x': - 0.0558,
+				'y': - 0.9983,
+				'z': 0.014
 			},
 			'minZoom': 0.5
 		}
@@ -13289,14 +13289,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7921,
-				'y': - 0.4784,
-				'z': 0.3792
+				'x': - 0.2548,
+				'y': 0.3383,
+				'z': - 0.9059
 			},
 			'orthogVtr': {
-				'x': 0.4318,
-				'y': 0,
-				'z': - 0.902
+				'x': - 0.8654,
+				'y': 0.3383,
+				'z': 0.3697
 			},
 			'minZoom': 0.5
 		}
@@ -13467,14 +13467,14 @@ let allStars =
 		'serialNo': 260,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8261,
-				'y': - 0.435,
-				'z': 0.3582
+				'x': - 0.1177,
+				'y': - 0.3329,
+				'z': 0.9356
 			},
 			'orthogVtr': {
-				'x': - 0.4696,
-				'y': - 0.1802,
-				'z': 0.8643
+				'x': - 0.9429,
+				'y': 0.3329,
+				'z': - 0.0001
 			},
 			'minZoom': 0.5
 		}
@@ -13492,27 +13492,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5244,
-				'y': - 0.6135,
-				'z': - 0.5905
-			},
-			'orthogVtr': {
 				'x': - 0.7477,
 				'y': 0,
 				'z': - 0.6641
+			},
+			'orthogVtr': {
+				'x': - 0.5244,
+				'y': 0.6135,
+				'z': 0.5905
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.5244,
-				'y': - 0.6135,
-				'z': - 0.5905
-			},
-			'orthogVtr': {
 				'x': - 0.7477,
 				'y': 0,
 				'z': - 0.6641
+			},
+			'orthogVtr': {
+				'x': - 0.5244,
+				'y': 0.6135,
+				'z': 0.5905
 			},
 			'minZoom': 0.5
 		}
@@ -13682,27 +13682,27 @@ let allStars =
 		'serialNo': 266,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4775,
-				'y': 0,
-				'z': 0.8787
+				'x': 0.219,
+				'y': - 0.8028,
+				'z': - 0.5545
 			},
 			'orthogVtr': {
-				'x': - 0.4348,
-				'y': 0.869,
-				'z': 0.2363
+				'x': 0.6075,
+				'y': - 0.3325,
+				'z': 0.7213
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2747,
-				'y': 0.3325,
-				'z': 0.9022
+				'x': 0.219,
+				'y': - 0.8028,
+				'z': - 0.5545
 			},
 			'orthogVtr': {
-				'x': - 0.5844,
-				'y': 0.8028,
-				'z': - 0.118
+				'x': 0.6075,
+				'y': - 0.3325,
+				'z': 0.7213
 			},
 			'minZoom': 0.5
 		}
@@ -13729,7 +13729,7 @@ let allStars =
 				'y': 0.3638,
 				'z': 0.1175
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
@@ -13742,7 +13742,7 @@ let allStars =
 				'y': 0.3638,
 				'z': 0.1175
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -13758,6 +13758,19 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.4318,
+				'y': 0,
+				'z': - 0.902
+			},
+			'orthogVtr': {
+				'x': 0.3572,
+				'y': 0.9182,
+				'z': 0.171
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
 				'x': 0.5356,
 				'y': 0.3514,
 				'z': - 0.7679
@@ -13766,19 +13779,6 @@ let allStars =
 				'x': 0.1648,
 				'y': 0.8483,
 				'z': 0.5032
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1648,
-				'y': 0.8483,
-				'z': 0.5032
-			},
-			'orthogVtr': {
-				'x': - 0.5356,
-				'y': - 0.3514,
-				'z': 0.7679
 			},
 			'minZoom': 0.5
 		}
@@ -13910,27 +13910,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.695,
-				'y': - 0.5556,
-				'z': 0.4563
+				'x': - 0.9553,
+				'y': 0.2301,
+				'z': 0.1857
 			},
 			'orthogVtr': {
-				'x': 0.6559,
-				'y': 0.2301,
-				'z': - 0.7189
+				'x': 0.0276,
+				'y': - 0.5556,
+				'z': 0.831
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.34,
-				'y': - 0.4253,
-				'z': 0.8388
+				'x': - 0.9553,
+				'y': 0.2301,
+				'z': 0.1857
 			},
 			'orthogVtr': {
-				'x': 0.8931,
-				'y': - 0.4253,
-				'z': 0.1465
+				'x': 0.0276,
+				'y': - 0.5556,
+				'z': 0.831
 			},
 			'minZoom': 0.5
 		}
@@ -13973,27 +13973,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2687,
-				'y': - 0.9096,
-				'z': - 0.3169
+				'x': 0.2687,
+				'y': 0.9096,
+				'z': 0.3169
 			},
 			'orthogVtr': {
-				'x': 0.2118,
-				'y': - 0.3768,
-				'z': 0.9018
+				'x': - 0.2118,
+				'y': 0.3768,
+				'z': - 0.9018
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2687,
-				'y': - 0.9096,
-				'z': - 0.3169
+				'x': 0.2687,
+				'y': 0.9096,
+				'z': 0.3169
 			},
 			'orthogVtr': {
-				'x': 0.2118,
-				'y': - 0.3768,
-				'z': 0.9018
+				'x': - 0.2118,
+				'y': 0.3768,
+				'z': - 0.9018
 			},
 			'minZoom': 0.5
 		}
@@ -14087,27 +14087,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5105,
-				'y': 0.6774,
-				'z': - 0.5297
+				'x': 0.4684,
+				'y': 0,
+				'z': - 0.8835
 			},
 			'orthogVtr': {
-				'x': - 0.1519,
-				'y': 0.6774,
-				'z': 0.7198
+				'x': 0.2536,
+				'y': 0.9579,
+				'z': 0.1344
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3357,
-				'y': - 0.3666,
-				'z': - 0.8677
+				'x': - 0.5105,
+				'y': - 0.6774,
+				'z': 0.5297
 			},
 			'orthogVtr': {
-				'x': 0.4135,
-				'y': 0.885,
-				'z': - 0.2139
+				'x': 0.1519,
+				'y': - 0.6774,
+				'z': - 0.7198
 			},
 			'minZoom': 0.5
 		}
@@ -14125,14 +14125,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9516,
-				'y': 0.2979,
-				'z': 0.0758
+				'x': - 0.9516,
+				'y': - 0.2979,
+				'z': - 0.0758
 			},
 			'orthogVtr': {
-				'x': 0.1715,
-				'y': - 0.7191,
-				'z': 0.6734
+				'x': - 0.1715,
+				'y': 0.7191,
+				'z': - 0.6734
 			},
 			'minZoom': 0.5
 		},
@@ -14163,27 +14163,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4418,
+				'x': - 0.4418,
 				'y': 0,
-				'z': 0.8971
+				'z': - 0.8971
 			},
 			'orthogVtr': {
-				'x': 0.245,
-				'y': 0.962,
-				'z': - 0.1207
+				'x': - 0.245,
+				'y': - 0.962,
+				'z': 0.1207
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.245,
-				'y': - 0.962,
-				'z': 0.1207
+				'x': - 0.3954,
+				'y': - 0.8888,
+				'z': - 0.2318
 			},
 			'orthogVtr': {
-				'x': 0.4418,
-				'y': 0,
-				'z': 0.8971
+				'x': 0.3144,
+				'y': - 0.3681,
+				'z': 0.875
 			},
 			'minZoom': 0.5
 		}
@@ -14201,14 +14201,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5637,
-				'y': - 0.2397,
-				'z': 0.7904
+				'x': - 0.7392,
+				'y': - 0.4429,
+				'z': 0.5073
 			},
 			'orthogVtr': {
-				'x': 0.5708,
-				'y': 0.5787,
-				'z': 0.5825
+				'x': 0.3116,
+				'y': 0.4429,
+				'z': 0.8407
 			},
 			'minZoom': 0.5
 		},
@@ -14239,14 +14239,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9924,
-				'y': 0,
-				'z': - 0.1231
+				'x': 0.883,
+				'y': - 0.266,
+				'z': - 0.3867
 			},
 			'orthogVtr': {
-				'x': - 0.0885,
-				'y': - 0.6952,
-				'z': - 0.7134
+				'x': - 0.4615,
+				'y': - 0.6422,
+				'z': - 0.612
 			},
 			'minZoom': 0.5
 		},
@@ -14467,27 +14467,27 @@ let allStars =
 		'serialNo': 287,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.406,
-				'y': 0.2843,
-				'z': - 0.8685
+				'x': - 0.9217,
+				'y': 0.3715,
+				'z': 0.1119
 			},
 			'orthogVtr': {
-				'x': 0.8294,
-				'y': - 0.2843,
-				'z': - 0.4809
+				'x': - 0.0577,
+				'y': 0.1539,
+				'z': - 0.9864
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.406,
-				'y': 0.2843,
-				'z': - 0.8685
+				'x': - 0.8736,
+				'y': 0.4021,
+				'z': - 0.2741
 			},
 			'orthogVtr': {
-				'x': 0.8294,
-				'y': - 0.2843,
-				'z': - 0.4809
+				'x': 0.2994,
+				'y': 0,
+				'z': - 0.9541
 			},
 			'minZoom': 0.5
 		}
@@ -14518,14 +14518,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.122,
-				'y': 0.3477,
-				'z': - 0.9296
+				'x': - 0.3988,
+				'y': 0.9086,
+				'z': - 0.1241
 			},
 			'orthogVtr': {
-				'x': 0.4822,
-				'y': - 0.8394,
-				'z': - 0.2507
+				'x': 0.2972,
+				'y': 0,
+				'z': - 0.9548
 			},
 			'minZoom': 0.5
 		}
@@ -14543,27 +14543,27 @@ let allStars =
 		'serialNo': 289,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7373,
-				'y': 0.3606,
-				'z': - 0.5712
+				'x': - 0.1666,
+				'y': 0.9424,
+				'z': - 0.29
 			},
 			'orthogVtr': {
-				'x': 0.4858,
-				'y': - 0.8707,
-				'z': 0.0773
+				'x': 0.8671,
+				'y': 0,
+				'z': - 0.4982
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7373,
-				'y': 0.3606,
-				'z': - 0.5712
+				'x': - 0.1666,
+				'y': 0.9424,
+				'z': - 0.29
 			},
 			'orthogVtr': {
-				'x': 0.4858,
-				'y': - 0.8707,
-				'z': 0.0773
+				'x': 0.8671,
+				'y': 0,
+				'z': - 0.4982
 			},
 			'minZoom': 0.5
 		}
@@ -14581,27 +14581,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3923,
-				'y': 0.7029,
-				'z': 0.5934
+				'x': - 0.0973,
+				'y': 0.994,
+				'z': - 0.0501
 			},
 			'orthogVtr': {
-				'x': 0.2548,
-				'y': 0.7029,
-				'z': - 0.6641
+				'x': 0.4576,
+				'y': 0,
+				'z': - 0.8892
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.4576,
-				'y': 0,
-				'z': 0.8892
-			},
-			'orthogVtr': {
 				'x': - 0.0973,
 				'y': 0.994,
 				'z': - 0.0501
+			},
+			'orthogVtr': {
+				'x': 0.4576,
+				'y': 0,
+				'z': - 0.8892
 			},
 			'minZoom': 0.5
 		}
@@ -14657,14 +14657,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8434,
-				'y': 0.5345,
-				'z': - 0.0546
+				'x': - 0.8565,
+				'y': 0.4091,
+				'z': 0.3146
 			},
 			'orthogVtr': {
-				'x': - 0.2021,
-				'y': - 0.2214,
-				'z': 0.954
+				'x': 0.136,
+				'y': - 0.4091,
+				'z': 0.9023
 			},
 			'minZoom': 0.5
 		}
@@ -14720,27 +14720,27 @@ let allStars =
 		'serialNo': 294,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8551,
-				'y': - 0.3196,
-				'z': 0.4082
+				'x': - 0.2618,
+				'y': - 0.7715,
+				'z': 0.5799
 			},
 			'orthogVtr': {
-				'x': - 0.4849,
-				'y': 0.7715,
-				'z': - 0.4119
+				'x': - 0.9476,
+				'y': 0.3196,
+				'z': - 0.0026
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.8551,
-				'y': - 0.3196,
-				'z': 0.4082
+				'x': - 0.2618,
+				'y': - 0.7715,
+				'z': 0.5799
 			},
 			'orthogVtr': {
-				'x': - 0.4849,
-				'y': 0.7715,
-				'z': - 0.4119
+				'x': - 0.9476,
+				'y': 0.3196,
+				'z': - 0.0026
 			},
 			'minZoom': 0.5
 		}
@@ -14758,14 +14758,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5197,
-				'y': 0.697,
-				'z': - 0.4941
+				'x': - 0.2302,
+				'y': 0.9106,
+				'z': - 0.3431
 			},
 			'orthogVtr': {
-				'x': - 0.653,
-				'y': - 0.697,
-				'z': - 0.2963
+				'x': - 0.8022,
+				'y': - 0.3772,
+				'z': - 0.4628
 			},
 			'minZoom': 0.5
 		},
@@ -14796,27 +14796,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0896,
-				'y': 0.9873,
-				'z': 0.131
+				'x': 0.2331,
+				'y': - 0.9122,
+				'z': - 0.337
 			},
 			'orthogVtr': {
-				'x': - 0.8254,
-				'y': 0,
-				'z': 0.5645
+				'x': 0.7969,
+				'y': 0.3778,
+				'z': - 0.4714
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3986,
-				'y': 0.9122,
-				'z': - 0.095
+				'x': 0.2331,
+				'y': - 0.9122,
+				'z': - 0.337
 			},
 			'orthogVtr': {
-				'x': - 0.7283,
+				'x': 0.7969,
 				'y': 0.3778,
-				'z': 0.5717
+				'z': - 0.4714
 			},
 			'minZoom': 0.5
 		}
@@ -14873,27 +14873,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9293,
-				'y': - 0.3689,
-				'z': - 0.0151
+				'x': - 0.9956,
+				'y': 0,
+				'z': - 0.0932
 			},
 			'orthogVtr': {
-				'x': - 0.3581,
-				'y': - 0.8907,
-				'z': - 0.2801
+				'x': - 0.0248,
+				'y': 0.964,
+				'z': 0.2646
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.0248,
-				'y': - 0.964,
-				'z': - 0.2646
+				'x': - 0.9104,
+				'y': - 0.3689,
+				'z': - 0.1874
 			},
 			'orthogVtr': {
-				'x': - 0.9956,
-				'y': 0,
-				'z': - 0.0932
+				'x': - 0.4039,
+				'y': 0.8907,
+				'z': 0.2087
 			},
 			'minZoom': 0.5
 		}
@@ -14924,14 +14924,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2913,
-				'y': 0.6,
-				'z': - 0.7451
+				'x': - 0.4422,
+				'y': 0.7839,
+				'z': - 0.4358
 			},
 			'orthogVtr': {
-				'x': - 0.4522,
-				'y': 0.6,
-				'z': 0.66
+				'x': - 0.3063,
+				'y': 0.3247,
+				'z': 0.8949
 			},
 			'minZoom': 0.5
 		}
@@ -14962,14 +14962,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.0325,
-				'y': - 0.9982,
-				'z': - 0.0513
+				'x': 0.3532,
+				'y': - 0.9222,
+				'z': 0.1575
 			},
 			'orthogVtr': {
-				'x': - 0.8446,
-				'y': 0,
-				'z': - 0.5354
+				'x': - 0.7679,
+				'y': - 0.382,
+				'z': - 0.5143
 			},
 			'minZoom': 0.5
 		}
@@ -14987,14 +14987,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0137,
-				'y': 0.9667,
-				'z': - 0.2554
+				'x': 0.9278,
+				'y': 0.37,
+				'z': - 0.0484
 			},
 			'orthogVtr': {
-				'x': - 0.9986,
-				'y': 0,
-				'z': - 0.0534
+				'x': - 0.3695,
+				'y': 0.8931,
+				'z': - 0.2564
 			},
 			'minZoom': 0.5
 		},
@@ -15025,27 +15025,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2471,
-				'y': 0.286,
-				'z': 0.9258
+				'x': 0.4929,
+				'y': 0.4045,
+				'z': 0.7704
 			},
 			'orthogVtr': {
-				'x': 0.9441,
-				'y': 0.286,
-				'z': 0.1637
+				'x': 0.8424,
+				'y': 0,
+				'z': - 0.5389
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9668,
-				'y': - 0.1548,
-				'z': 0.2031
+				'x': 0.4929,
+				'y': 0.4045,
+				'z': 0.7704
 			},
 			'orthogVtr': {
-				'x': 0.133,
-				'y': 0.3737,
-				'z': 0.918
+				'x': 0.8424,
+				'y': 0,
+				'z': - 0.5389
 			},
 			'minZoom': 0.5
 		}
@@ -15176,14 +15176,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1397,
-				'y': - 0.3782,
-				'z': - 0.9151
+				'x': 0.0443,
+				'y': 0.6989,
+				'z': - 0.7138
 			},
 			'orthogVtr': {
-				'x': - 0.1058,
-				'y': - 0.9132,
-				'z': 0.3936
+				'x': - 0.1695,
+				'y': - 0.6989,
+				'z': - 0.6948
 			},
 			'minZoom': 0.5
 		},
@@ -15214,27 +15214,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0566,
-				'y': 0.6834,
-				'z': - 0.7278
+				'x': 0.0629,
+				'y': 0.3699,
+				'z': - 0.927
 			},
 			'orthogVtr': {
-				'x': - 0.3009,
-				'y': 0.6834,
-				'z': 0.6651
+				'x': - 0.2996,
+				'y': 0.8929,
+				'z': 0.336
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2528,
-				'y': 0.9665,
-				'z': - 0.0443
+				'x': 0.0629,
+				'y': 0.3699,
+				'z': - 0.927
 			},
 			'orthogVtr': {
-				'x': - 0.1728,
-				'y': 0,
-				'z': 0.985
+				'x': - 0.2996,
+				'y': 0.8929,
+				'z': 0.336
 			},
 			'minZoom': 0.5
 		}
@@ -15303,14 +15303,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5632,
-				'y': 0,
-				'z': - 0.8263
+				'x': 0.8124,
+				'y': 0.576,
+				'z': - 0.0906
 			},
 			'orthogVtr': {
-				'x': - 0.646,
-				'y': - 0.6235,
-				'z': 0.4404
+				'x': - 0.2731,
+				'y': 0.2386,
+				'z': - 0.9319
 			},
 			'minZoom': 0.5
 		}
@@ -15404,27 +15404,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6426,
-				'y': 0.7444,
-				'z': 0.1814
+				'x': - 0.8125,
+				'y': 0.5697,
+				'z': - 0.1233
 			},
 			'orthogVtr': {
-				'x': 0.5718,
-				'y': 0.3083,
-				'z': 0.7603
+				'x': 0.2823,
+				'y': 0.5697,
+				'z': 0.7718
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6426,
-				'y': 0.7444,
-				'z': 0.1814
+				'x': - 0.8125,
+				'y': 0.5697,
+				'z': - 0.1233
 			},
 			'orthogVtr': {
-				'x': 0.5718,
-				'y': 0.3083,
-				'z': 0.7603
+				'x': 0.2823,
+				'y': 0.5697,
+				'z': 0.7718
 			},
 			'minZoom': 0.5
 		}
@@ -15442,27 +15442,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1562,
-				'y': 0.6105,
-				'z': - 0.7764
+				'x': 0.3968,
+				'y': 0.8634,
+				'z': - 0.3117
 			},
 			'orthogVtr': {
-				'x': 0.7173,
-				'y': 0.6105,
-				'z': 0.3357
+				'x': 0.6177,
+				'y': 0,
+				'z': 0.7864
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1562,
-				'y': 0.6105,
-				'z': - 0.7764
+				'x': 0.3968,
+				'y': 0.8634,
+				'z': - 0.3117
 			},
 			'orthogVtr': {
-				'x': 0.7173,
-				'y': 0.6105,
-				'z': 0.3357
+				'x': 0.6177,
+				'y': 0,
+				'z': 0.7864
 			},
 			'minZoom': 0.5
 		}
@@ -15556,14 +15556,14 @@ let allStars =
 		'serialNo': 316,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7107,
-				'y': 0.7021,
-				'z': 0.0448
+				'x': 0.9169,
+				'y': 0.38,
+				'z': 0.1219
 			},
 			'orthogVtr': {
-				'x': - 0.6803,
-				'y': 0.7021,
-				'z': - 0.2102
+				'x': - 0.3566,
+				'y': 0.9173,
+				'z': - 0.1771
 			},
 			'minZoom': 0.5
 		}
@@ -15631,14 +15631,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0246,
-				'y': - 0.9243,
-				'z': 0.3809
+				'x': - 0.4046,
+				'y': - 0.8539,
+				'z': 0.3272
 			},
 			'orthogVtr': {
-				'x': 0.9979,
-				'y': 0,
-				'z': 0.0645
+				'x': 0.9125,
+				'y': - 0.3537,
+				'z': 0.2054
 			},
 			'minZoom': 0.5
 		}
@@ -15656,29 +15656,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4213,
-				'y': - 0.1884,
-				'z': 0.8871
+				'x': - 0.4213,
+				'y': 0.1884,
+				'z': - 0.8871
 			},
 			'orthogVtr': {
-				'x': 0.7631,
-				'y': - 0.4549,
-				'z': - 0.4591
+				'x': - 0.7631,
+				'y': 0.4549,
+				'z': 0.4591
 			},
-			'minZoom': 0.5
+			'minZoom': 0.6
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4213,
-				'y': - 0.1884,
-				'z': 0.8871
+				'x': - 0.4213,
+				'y': 0.1884,
+				'z': - 0.8871
 			},
 			'orthogVtr': {
-				'x': 0.7631,
-				'y': - 0.4549,
-				'z': - 0.4591
+				'x': - 0.7631,
+				'y': 0.4549,
+				'z': 0.4591
 			},
-			'minZoom': 0.5
+			'minZoom': 0.6
 		}
 	},
 	{
@@ -15694,19 +15694,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0409,
-				'y': - 0.9235,
-				'z': 0.3814
-			},
-			'orthogVtr': {
-				'x': 0.0227,
-				'y': - 0.3825,
-				'z': - 0.9237
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.0465,
 				'y': - 0.7068,
 				'z': 0.7059
@@ -15715,6 +15702,19 @@ let allStars =
 				'x': 0.0053,
 				'y': - 0.7068,
 				'z': - 0.7074
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.045,
+				'y': - 0.3825,
+				'z': 0.9229
+			},
+			'orthogVtr': {
+				'x': - 0.0129,
+				'y': - 0.9235,
+				'z': - 0.3834
 			},
 			'minZoom': 0.5
 		}
@@ -15732,27 +15732,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2842,
-				'y': - 0.4521,
-				'z': - 0.8455
+				'x': - 0.6288,
+				'y': - 0.346,
+				'z': - 0.6964
 			},
 			'orthogVtr': {
-				'x': - 0.957,
-				'y': 0.1873,
-				'z': 0.2215
+				'x': - 0.7754,
+				'y': 0.346,
+				'z': 0.5282
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2842,
-				'y': - 0.4521,
-				'z': - 0.8455
+				'x': - 0.6288,
+				'y': - 0.346,
+				'z': - 0.6964
 			},
 			'orthogVtr': {
-				'x': - 0.957,
-				'y': 0.1873,
-				'z': 0.2215
+				'x': - 0.7754,
+				'y': 0.346,
+				'z': 0.5282
 			},
 			'minZoom': 0.5
 		}
@@ -15859,14 +15859,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.0173,
+				'x': 0.2597,
 				'y': 0.9147,
-				'z': - 0.4038
+				'z': 0.3097
 			},
 			'orthogVtr': {
-				'x': - 0.3846,
-				'y': - 0.3789,
-				'z': - 0.8417
+				'x': - 0.2842,
+				'y': 0.3789,
+				'z': - 0.8807
 			},
 			'minZoom': 0.5
 		}
@@ -15922,14 +15922,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9482,
-				'y': 0.3175,
-				'z': - 0.0078
+				'x': 0.7797,
+				'y': 0.5866,
+				'z': 0.219
 			},
 			'orthogVtr': {
-				'x': - 0.2518,
-				'y': 0.7665,
-				'z': 0.5909
+				'x': - 0.5955,
+				'y': 0.5866,
+				'z': 0.5489
 			},
 			'minZoom': 0.5
 		},
@@ -15960,27 +15960,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3363,
-				'y': - 0.3944,
-				'z': - 0.8552
+				'x': 0.0495,
+				'y': - 0.4269,
+				'z': - 0.9029
 			},
 			'orthogVtr': {
-				'x': - 0.9414,
-				'y': 0.1634,
-				'z': 0.2949
+				'x': - 0.9985,
+				'y': 0,
+				'z': - 0.0548
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3363,
-				'y': - 0.3944,
-				'z': - 0.8552
+				'x': 0.0495,
+				'y': - 0.4269,
+				'z': - 0.9029
 			},
 			'orthogVtr': {
-				'x': - 0.9414,
-				'y': 0.1634,
-				'z': 0.2949
+				'x': - 0.9985,
+				'y': 0,
+				'z': - 0.0548
 			},
 			'minZoom': 0.5
 		}
@@ -16149,27 +16149,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6371,
-				'y': - 0.522,
-				'z': - 0.5672
+				'x': 0.6985,
+				'y': - 0.682,
+				'z': - 0.2166
 			},
 			'orthogVtr': {
-				'x': 0.2873,
-				'y': - 0.522,
-				'z': 0.8031
+				'x': 0.0216,
+				'y': - 0.2825,
+				'z': 0.959
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.2873,
+				'y': 0.522,
+				'z': - 0.8031
+			},
+			'orthogVtr': {
 				'x': 0.6371,
 				'y': - 0.522,
 				'z': - 0.5672
-			},
-			'orthogVtr': {
-				'x': 0.2873,
-				'y': - 0.522,
-				'z': 0.8031
 			},
 			'minZoom': 0.5
 		}
@@ -16225,14 +16225,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2689,
-				'y': - 0.3689,
-				'z': - 0.8897
+				'x': 0.4507,
+				'y': - 0.6816,
+				'z': 0.5765
 			},
 			'orthogVtr': {
-				'x': 0.3764,
-				'y': - 0.8905,
-				'z': 0.2554
+				'x': 0.1044,
+				'y': 0.6816,
+				'z': 0.7243
 			},
 			'minZoom': 0.5
 		},
@@ -16263,14 +16263,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8165,
-				'y': - 0.2826,
-				'z': - 0.5034
+				'x': - 0.1956,
+				'y': - 0.6824,
+				'z': - 0.7044
 			},
 			'orthogVtr': {
-				'x': - 0.54,
-				'y': 0.6824,
-				'z': 0.4928
+				'x': - 0.9592,
+				'y': 0.2826,
+				'z': - 0.0075
 			},
 			'minZoom': 0.5
 		},
@@ -16300,14 +16300,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8271,
-				'y': 0.5571,
-				'z': - 0.0746
+				'x': 0.8952,
+				'y': 0,
+				'z': - 0.4457
 			},
 			'orthogVtr': {
-				'x': - 0.4389,
-				'y': - 0.5571,
-				'z': 0.705
+				'x': - 0.2745,
+				'y': 0.7879,
+				'z': - 0.5512
 			},
 			'minZoom': 1.8
 		}
@@ -16325,27 +16325,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6907,
-				'y': - 0.2782,
-				'z': - 0.6674
+				'x': 0.0591,
+				'y': 0,
+				'z': - 0.9983
 			},
 			'orthogVtr': {
-				'x': - 0.6071,
-				'y': 0.2782,
-				'z': - 0.7443
+				'x': - 0.9177,
+				'y': 0.3935,
+				'z': - 0.0544
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6907,
-				'y': - 0.2782,
-				'z': - 0.6674
+				'x': 0.0591,
+				'y': 0,
+				'z': - 0.9983
 			},
 			'orthogVtr': {
-				'x': - 0.6071,
-				'y': 0.2782,
-				'z': - 0.7443
+				'x': - 0.9177,
+				'y': 0.3935,
+				'z': - 0.0544
 			},
 			'minZoom': 0.5
 		}
@@ -16554,27 +16554,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1453,
-				'y': - 0.9642,
-				'z': 0.2217
+				'x': - 0.717,
+				'y': 0.369,
+				'z': - 0.5914
 			},
 			'orthogVtr': {
-				'x': - 0.8363,
-				'y': 0,
-				'z': - 0.5483
+				'x': 0.4543,
+				'y': 0.8908,
+				'z': 0.005
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.1453,
-				'y': - 0.9642,
-				'z': 0.2217
+				'x': - 0.4543,
+				'y': - 0.8908,
+				'z': - 0.005
 			},
 			'orthogVtr': {
-				'x': - 0.8363,
-				'y': 0,
-				'z': - 0.5483
+				'x': - 0.717,
+				'y': 0.369,
+				'z': - 0.5914
 			},
 			'minZoom': 0.5
 		}
@@ -16644,14 +16644,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.2858,
-				'y': - 0.8675,
-				'z': - 0.4071
+				'x': - 0.0492,
+				'y': - 0.8015,
+				'z': - 0.596
 			},
 			'orthogVtr': {
-				'x': - 0.8185,
-				'y': 0,
-				'z': - 0.5746
+				'x': - 0.8655,
+				'y': 0.332,
+				'z': - 0.375
 			},
 			'minZoom': 0.5
 		}
@@ -16682,14 +16682,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': 0.2719,
+				'y': 0.4842,
+				'z': 0.8316
+			},
+			'orthogVtr': {
 				'x': 0.8907,
 				'y': 0.2006,
 				'z': - 0.408
-			},
-			'orthogVtr': {
-				'x': - 0.2719,
-				'y': - 0.4842,
-				'z': - 0.8316
 			},
 			'minZoom': 0.5
 		}
@@ -16744,27 +16744,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3513,
-				'y': 0.9331,
-				'z': 0.0773
+				'x': - 0.0641,
+				'y': 0.3571,
+				'z': 0.9319
 			},
 			'orthogVtr': {
-				'x': 0.2149,
-				'y': 0,
-				'z': - 0.9766
+				'x': 0.4068,
+				'y': 0.8621,
+				'z': - 0.3023
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
+				'x': - 0.2149,
+				'y': 0,
+				'z': 0.9766
+			},
+			'orthogVtr': {
 				'x': 0.3513,
 				'y': 0.9331,
 				'z': 0.0773
-			},
-			'orthogVtr': {
-				'x': 0.2149,
-				'y': 0,
-				'z': - 0.9766
 			},
 			'minZoom': 0.5
 		}
@@ -16820,14 +16820,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8344,
-				'y': 0.32,
-				'z': 0.4488
+				'x': - 0.7878,
+				'y': 0.5913,
+				'z': 0.1723
 			},
 			'orthogVtr': {
-				'x': 0.0443,
-				'y': - 0.7726,
-				'z': 0.6333
+				'x': - 0.2784,
+				'y': - 0.5913,
+				'z': 0.7568
 			},
 			'minZoom': 0.5
 		},
@@ -16909,14 +16909,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7118,
-				'y': - 0.2381,
-				'z': - 0.6608
+				'x': - 0.1388,
+				'y': - 0.44,
+				'z': 0.8872
 			},
 			'orthogVtr': {
-				'x': - 0.4451,
-				'y': - 0.5749,
-				'z': 0.6866
+				'x': 0.8279,
+				'y': 0.44,
+				'z': 0.3478
 			},
 			'minZoom': 0.5
 		}
@@ -16947,14 +16947,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.335,
-				'y': - 0.2576,
-				'z': 0.9063
+				'x': - 0.5622,
+				'y': - 0.4761,
+				'z': 0.6762
 			},
 			'orthogVtr': {
-				'x': - 0.6602,
-				'y': - 0.622,
-				'z': - 0.4209
+				'x': - 0.4818,
+				'y': - 0.4761,
+				'z': - 0.7357
 			},
 			'minZoom': 0.5
 		}
@@ -17048,14 +17048,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.914,
-				'y': 0.3255,
-				'z': 0.2421
+				'x': - 0.2278,
+				'y': - 0.1762,
+				'z': 0.9576
 			},
 			'orthogVtr': {
-				'x': 0.132,
-				'y': - 0.3255,
-				'z': 0.9363
+				'x': 0.895,
+				'y': - 0.4253,
+				'z': 0.1347
 			},
 			'minZoom': 0.5
 		}
@@ -17073,19 +17073,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2371,
-				'y': 0.6777,
-				'z': 0.696
-			},
-			'orthogVtr': {
-				'x': 0.5688,
-				'y': 0.6777,
-				'z': - 0.4661
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': - 0.0014,
 				'y': 0.8855,
 				'z': 0.4647
@@ -17094,6 +17081,19 @@ let allStars =
 				'x': 0.6162,
 				'y': 0.3668,
 				'z': - 0.697
+			},
+			'minZoom': 1.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': - 0.2371,
+				'y': 0.6777,
+				'z': 0.696
+			},
+			'orthogVtr': {
+				'x': 0.5688,
+				'y': 0.6777,
+				'z': - 0.4661
 			},
 			'minZoom': 0.5
 		}
@@ -17225,14 +17225,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7049,
-				'y': 0.6856,
-				'z': - 0.1817
+				'x': 0.925,
+				'y': 0.371,
+				'z': - 0.0824
 			},
 			'orthogVtr': {
-				'x': - 0.7092,
-				'y': - 0.6856,
-				'z': 0.1644
+				'x': - 0.3799,
+				'y': 0.8958,
+				'z': - 0.2308
 			},
 			'minZoom': 0.5
 		},
@@ -17263,27 +17263,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8286,
-				'y': - 0.3803,
-				'z': - 0.4109
+				'x': - 0.5797,
+				'y': - 0.7026,
+				'z': 0.4127
 			},
 			'orthogVtr': {
-				'x': - 0.2842,
-				'y': - 0.918,
-				'z': 0.2765
+				'x': - 0.6568,
+				'y': 0.7026,
+				'z': 0.2738
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8286,
-				'y': - 0.3803,
-				'z': - 0.4109
-			},
-			'orthogVtr': {
 				'x': - 0.2842,
 				'y': - 0.918,
 				'z': 0.2765
+			},
+			'orthogVtr': {
+				'x': - 0.8286,
+				'y': 0.3803,
+				'z': 0.4109
 			},
 			'minZoom': 0.5
 		}
@@ -17362,14 +17362,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.921,
-				'y': 0.3774,
-				'z': - 0.0966
+				'x': - 0.7109,
+				'y': 0.6973,
+				'z': - 0.0922
 			},
 			'orthogVtr': {
-				'x': 0.3879,
-				'y': - 0.911,
-				'z': 0.1398
+				'x': 0.7024,
+				'y': 0.6973,
+				'z': - 0.1428
 			},
 			'minZoom': 0.5
 		},
@@ -17476,14 +17476,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4992,
-				'y': - 0.6976,
-				'z': 0.514
+				'x': 0.2175,
+				'y': - 0.9115,
+				'z': 0.3492
 			},
 			'orthogVtr': {
-				'x': 0.6368,
-				'y': 0.6976,
-				'z': 0.3284
+				'x': 0.7793,
+				'y': 0.3775,
+				'z': 0.5001
 			},
 			'minZoom': 0.5
 		},
@@ -17590,14 +17590,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9996,
-				'y': 0,
-				'z': 0.0269
+				'x': - 0.3618,
+				'y': 0.5049,
+				'z': - 0.7837
 			},
 			'orthogVtr': {
-				'x': - 0.0225,
-				'y': - 0.5465,
-				'z': 0.8371
+				'x': 0.9322,
+				'y': 0.2092,
+				'z': - 0.2955
 			},
 			'minZoom': 0.5
 		}
@@ -17653,27 +17653,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8277,
-				'y': 0.0841,
-				'z': - 0.5549
+				'x': 0.9679,
+				'y': 0.1553,
+				'z': - 0.1978
 			},
 			'orthogVtr': {
-				'x': - 0.5309,
-				'y': - 0.203,
-				'z': - 0.8228
+				'x': - 0.1738,
+				'y': - 0.1553,
+				'z': - 0.9725
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8277,
-				'y': 0.0841,
-				'z': - 0.5549
+				'x': 0.9679,
+				'y': 0.1553,
+				'z': - 0.1978
 			},
 			'orthogVtr': {
-				'x': - 0.5309,
-				'y': - 0.203,
-				'z': - 0.8228
+				'x': - 0.1738,
+				'y': - 0.1553,
+				'z': - 0.9725
 			},
 			'minZoom': 0.5
 		}
@@ -17704,14 +17704,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.286,
-				'y': 0,
-				'z': - 0.9582
+				'x': 0.2906,
+				'y': 0.7011,
+				'z': - 0.6512
 			},
 			'orthogVtr': {
-				'x': - 0.1249,
-				'y': - 0.9915,
-				'z': - 0.0373
+				'x': 0.1139,
+				'y': - 0.7011,
+				'z': - 0.7039
 			},
 			'minZoom': 0.5
 		}
@@ -17804,14 +17804,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2241,
-				'y': - 0.873,
-				'z': 0.4333
+				'x': 0.7902,
+				'y': - 0.3616,
+				'z': 0.4948
 			},
 			'orthogVtr': {
-				'x': - 0.8934,
-				'y': - 0.3616,
-				'z': - 0.2665
+				'x': - 0.4733,
+				'y': - 0.873,
+				'z': 0.1179
 			},
 			'minZoom': 0.5
 		},
@@ -17867,29 +17867,29 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3844,
-				'y': - 0.9229,
-				'z': 0.0247
+				'x': 0.0023,
+				'y': 0.9989,
+				'z': - 0.047
 			},
 			'orthogVtr': {
-				'x': - 0.9219,
-				'y': 0.3823,
-				'z': - 0.0633
+				'x': 0.9988,
+				'y': 0,
+				'z': 0.049
 			},
-			'minZoom': 0.5
+			'minZoom': 0.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3844,
-				'y': - 0.9229,
-				'z': 0.0247
+				'x': 0.0023,
+				'y': 0.9989,
+				'z': - 0.047
 			},
 			'orthogVtr': {
-				'x': - 0.9219,
-				'y': 0.3823,
-				'z': - 0.0633
+				'x': 0.9988,
+				'y': 0,
+				'z': 0.049
 			},
-			'minZoom': 0.5
+			'minZoom': 0.7
 		}
 	},
 	{
@@ -17904,14 +17904,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.437,
-				'y': - 0.2602,
-				'z': 0.861
+				'x': 0.8637,
+				'y': - 0.4807,
+				'z': - 0.1513
 			},
 			'orthogVtr': {
-				'x': 0.7539,
-				'y': - 0.6281,
-				'z': 0.1929
+				'x': 0.1153,
+				'y': 0.4807,
+				'z': - 0.8693
 			},
 			'minZoom': 1.8
 		}
@@ -17942,14 +17942,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.3938,
-				'y': 0.8632,
-				'z': - 0.3159
+				'x': 0.7154,
+				'y': 0.6607,
+				'z': - 0.2274
 			},
 			'orthogVtr': {
-				'x': - 0.9186,
-				'y': 0.3576,
-				'z': - 0.1682
+				'x': - 0.698,
+				'y': 0.6607,
+				'z': - 0.2763
 			},
 			'minZoom': 0.5
 		}
@@ -18030,27 +18030,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8791,
+				'x': 0.9566,
 				'y': 0.1768,
-				'z': - 0.4427
+				'z': - 0.2316
 			},
 			'orthogVtr': {
-				'x': - 0.4738,
-				'y': - 0.4269,
-				'z': 0.7703
+				'x': - 0.2866,
+				'y': 0.4269,
+				'z': - 0.8577
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1013,
-				'y': 0.4621,
-				'z': - 0.881
+				'x': 0.7741,
+				'y': 0.3267,
+				'z': - 0.5422
 			},
 			'orthogVtr': {
-				'x': - 0.9935,
-				'y': 0,
-				'z': - 0.1142
+				'x': - 0.6308,
+				'y': 0.3267,
+				'z': - 0.7038
 			},
 			'minZoom': 0.5
 		}
@@ -18132,14 +18132,14 @@ let allStars =
 		'serialNo': 387,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7072,
-				'y': - 0.7064,
-				'z': - 0.0309
+				'x': 0.9961,
+				'y': 0,
+				'z': 0.0887
 			},
 			'orthogVtr': {
-				'x': 0.7015,
-				'y': - 0.7064,
-				'z': 0.0946
+				'x': 0.004,
+				'y': 0.999,
+				'z': - 0.045
 			},
 			'minZoom': 0.5
 		}
@@ -18170,14 +18170,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.1839,
-				'y': 0.2853,
-				'z': - 0.9406
+				'x': - 0.8103,
+				'y': 0.3728,
+				'z': - 0.4522
 			},
 			'orthogVtr': {
-				'x': - 0.9532,
-				'y': 0.2853,
-				'z': - 0.0998
+				'x': - 0.5347,
+				'y': - 0.1544,
+				'z': 0.8308
 			},
 			'minZoom': 0.5
 		}
@@ -18270,14 +18270,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4708,
-				'y': - 0.6857,
-				'z': 0.5551
-			},
-			'orthogVtr': {
 				'x': 0.7627,
 				'y': 0,
 				'z': - 0.6468
+			},
+			'orthogVtr': {
+				'x': - 0.4708,
+				'y': 0.6857,
+				'z': - 0.5551
 			},
 			'minZoom': 1.8
 		}
@@ -18295,27 +18295,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2532,
-				'y': - 0.514,
-				'z': - 0.8196
+				'x': - 0.4965,
+				'y': - 0.3634,
+				'z': - 0.7883
 			},
 			'orthogVtr': {
-				'x': - 0.9554,
-				'y': 0,
-				'z': - 0.2952
+				'x': - 0.8547,
+				'y': 0.3634,
+				'z': 0.3708
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.9554,
-				'y': 0,
-				'z': - 0.2952
+				'x': - 0.4965,
+				'y': - 0.3634,
+				'z': - 0.7883
 			},
 			'orthogVtr': {
-				'x': - 0.2532,
-				'y': 0.514,
-				'z': 0.8196
+				'x': - 0.8547,
+				'y': 0.3634,
+				'z': 0.3708
 			},
 			'minZoom': 0.5
 		}
@@ -18410,19 +18410,6 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6004,
-				'y': - 0.6386,
-				'z': - 0.4814
-			},
-			'orthogVtr': {
-				'x': - 0.0644,
-				'y': - 0.6386,
-				'z': 0.7668
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': 0.5793,
 				'y': - 0.3456,
 				'z': - 0.7382
@@ -18431,6 +18418,19 @@ let allStars =
 				'x': 0.1703,
 				'y': - 0.8344,
 				'z': 0.5243
+			},
+			'minZoom': 0.5
+		},
+		'shortNameLabel': {
+			'vtr': {
+				'x': 0.6004,
+				'y': - 0.6386,
+				'z': - 0.4814
+			},
+			'orthogVtr': {
+				'x': - 0.0644,
+				'y': - 0.6386,
+				'z': 0.7668
 			},
 			'minZoom': 0.5
 		}
@@ -18461,14 +18461,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.529,
-				'y': 0,
-				'z': 0.8486
+				'x': - 0.2105,
+				'y': 0.1973,
+				'z': 0.9575
 			},
 			'orthogVtr': {
-				'x': - 0.7271,
-				'y': - 0.5156,
-				'z': - 0.4533
+				'x': - 0.8742,
+				'y': - 0.4764,
+				'z': - 0.094
 			},
 			'minZoom': 0.5
 		}
@@ -18486,14 +18486,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5861,
-				'y': 0.6871,
-				'z': 0.4293
+				'x': 0.6687,
+				'y': 0.3719,
+				'z': 0.6439
 			},
 			'orthogVtr': {
-				'x': 0.3323,
-				'y': - 0.6871,
-				'z': 0.6461
+				'x': 0.0827,
+				'y': - 0.8978,
+				'z': 0.4326
 			},
 			'minZoom': 0.5
 		},
@@ -18562,14 +18562,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9291,
-				'y': 0,
-				'z': - 0.3697
+				'x': 0.1965,
+				'y': - 0.8175,
+				'z': - 0.5413
 			},
 			'orthogVtr': {
-				'x': 0.1722,
-				'y': 0.8849,
-				'z': 0.4328
+				'x': 0.9243,
+				'y': 0.3386,
+				'z': - 0.176
 			},
 			'minZoom': 0.5
 		},
@@ -18737,14 +18737,14 @@ let allStars =
 		'serialNo': 404,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0532,
-				'y': - 0.6326,
-				'z': 0.7727
+				'x': 0.4028,
+				'y': - 0.6847,
+				'z': 0.6074
 			},
 			'orthogVtr': {
-				'x': - 0.9241,
-				'y': 0.262,
-				'z': 0.2781
+				'x': - 0.8334,
+				'y': 0,
+				'z': 0.5527
 			},
 			'minZoom': 0.5
 		}
@@ -18762,14 +18762,14 @@ let allStars =
 		'serialNo': 405,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9735,
-				'y': 0.2282,
-				'z': 0.0168
+				'x': - 0.9433,
+				'y': 0,
+				'z': 0.3318
 			},
 			'orthogVtr': {
-				'x': 0.1149,
-				'y': 0.5508,
-				'z': - 0.8267
+				'x': - 0.2664,
+				'y': 0.5962,
+				'z': - 0.7573
 			},
 			'minZoom': 0.5
 		}
@@ -18787,14 +18787,14 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7876,
-				'y': - 0.3763,
-				'z': - 0.488
+				'x': - 0.8081,
+				'y': 0,
+				'z': - 0.5891
 			},
 			'orthogVtr': {
-				'x': - 0.2103,
-				'y': 0.9085,
-				'z': - 0.3612
+				'x': 0.1071,
+				'y': 0.9833,
+				'z': - 0.147
 			},
 			'minZoom': 0.5
 		},
@@ -18825,27 +18825,27 @@ let allStars =
 		'main': true,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5831,
-				'y': - 0.8087,
-				'z': 0.0781
+				'x': 0.7456,
+				'y': 0,
+				'z': 0.6664
 			},
 			'orthogVtr': {
-				'x': 0.5655,
-				'y': - 0.335,
-				'z': 0.7537
+				'x': 0.3223,
+				'y': 0.8753,
+				'z': - 0.3606
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.7551,
-				'y': - 0.6189,
-				'z': - 0.2163
+				'x': 0.7551,
+				'y': 0.6189,
+				'z': 0.2163
 			},
 			'orthogVtr': {
-				'x': 0.2993,
-				'y': - 0.6189,
-				'z': 0.7262
+				'x': - 0.2993,
+				'y': 0.6189,
+				'z': - 0.7262
 			},
 			'minZoom': 0.5
 		}
@@ -18862,14 +18862,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2827,
-				'y': 0.366,
-				'z': - 0.8867
+				'x': - 0.5796,
+				'y': 0.4782,
+				'z': - 0.6598
 			},
 			'orthogVtr': {
-				'x': - 0.8323,
-				'y': 0.366,
-				'z': 0.4164
+				'x': - 0.6608,
+				'y': 0.1981,
+				'z': 0.724
 			},
 			'minZoom': 1.8
 		}
@@ -18884,21 +18884,8 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '8961',
 		'serialNo': 409,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.3634,
-				'y': 0.2632,
-				'z': 0.8937
-			},
-			'orthogVtr': {
-				'x': - 0.6318,
-				'y': 0.6354,
-				'z': - 0.444
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.3634,
 				'y': 0.2632,
@@ -18961,21 +18948,8 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '1464',
 		'serialNo': 411,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.7888,
-				'y': - 0.6091,
-				'z': 0.0828
-			},
-			'orthogVtr': {
-				'x': 0.532,
-				'y': - 0.6091,
-				'z': 0.5882
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.7888,
 				'y': - 0.6091,
@@ -18999,21 +18973,8 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '6149',
 		'serialNo': 412,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': 0.6644,
-				'y': 0.7067,
-				'z': 0.2432
-			},
-			'orthogVtr': {
-				'x': 0.6464,
-				'y': - 0.7067,
-				'z': 0.2878
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8612,
 				'y': 0.3825,
@@ -19037,7 +18998,7 @@ let allStars =
 		'desigNo': '113',
 		'bsNo': '596',
 		'serialNo': 413,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.4559,
@@ -19048,19 +19009,6 @@ let allStars =
 				'x': 0.2351,
 				'y': - 0.9227,
 				'z': 0.3054
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5111,
-				'y': 0,
-				'z': - 0.8595
-			},
-			'orthogVtr': {
-				'x': 0.0427,
-				'y': - 0.9988,
-				'z': - 0.0254
 			},
 			'minZoom': 0.5
 		}
@@ -19074,21 +19022,8 @@ let allStars =
 		'desigNo': '38',
 		'bsNo': '3690',
 		'serialNo': 414,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': 0.177,
-				'y': 0.7405,
-				'z': 0.6484
-			},
-			'orthogVtr': {
-				'x': - 0.7694,
-				'y': - 0.3067,
-				'z': 0.5604
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': 0.177,
 				'y': 0.7405,
@@ -19112,30 +19047,17 @@ let allStars =
 		'desigNo': '85',
 		'bsNo': '6588',
 		'serialNo': 415,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7488,
-				'y': - 0.4912,
-				'z': 0.445
+				'x': 0.9444,
+				'y': 0.2658,
+				'z': - 0.1935
 			},
 			'orthogVtr': {
-				'x': - 0.66,
-				'y': 0.4912,
-				'z': - 0.5685
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9444,
-				'y': - 0.2658,
-				'z': 0.1935
-			},
-			'orthogVtr': {
-				'x': - 0.3232,
-				'y': 0.6418,
-				'z': - 0.6955
+				'x': 0.3232,
+				'y': - 0.6418,
+				'z': 0.6955
 			},
 			'minZoom': 0.5
 		}
@@ -19188,30 +19110,17 @@ let allStars =
 		'desigNo': '42',
 		'bsNo': '4094',
 		'serialNo': 417,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2675,
-				'y': - 0.9567,
-				'z': 0.115
+				'x': 0.4685,
+				'y': - 0.6765,
+				'z': - 0.5682
 			},
 			'orthogVtr': {
-				'x': 0.3951,
-				'y': 0,
-				'z': - 0.9187
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2675,
-				'y': - 0.9567,
-				'z': 0.115
-			},
-			'orthogVtr': {
-				'x': 0.3951,
-				'y': 0,
-				'z': - 0.9187
+				'x': 0.0902,
+				'y': 0.6765,
+				'z': - 0.7309
 			},
 			'minZoom': 0.5
 		}
@@ -19226,21 +19135,8 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5248',
 		'serialNo': 418,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.5826,
-				'y': 0.7409,
-				'z': 0.3342
-			},
-			'orthogVtr': {
-				'x': 0.4976,
-				'y': 0,
-				'z': 0.8674
-			},
-			'minZoom': 1.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.5826,
 				'y': 0.7409,
@@ -19264,30 +19160,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5470',
 		'serialNo': 419,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4099,
-				'y': 0.1744,
-				'z': 0.8953
+				'x': - 0.3476,
+				'y': - 0.0722,
+				'z': - 0.9349
 			},
 			'orthogVtr': {
-				'x': 0.9015,
-				'y': - 0.0722,
-				'z': 0.4268
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4099,
+				'x': - 0.9273,
 				'y': 0.1744,
-				'z': 0.8953
-			},
-			'orthogVtr': {
-				'x': 0.9015,
-				'y': - 0.0722,
-				'z': 0.4268
+				'z': 0.3313
 			},
 			'minZoom': 0.5
 		}
@@ -19302,30 +19185,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4773',
 		'serialNo': 420,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2259,
-				'y': - 0.1168,
-				'z': - 0.9671
+				'x': 0.7692,
+				'y': - 0.2158,
+				'z': 0.6014
 			},
 			'orthogVtr': {
-				'x': - 0.9262,
-				'y': 0.282,
-				'z': - 0.2504
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9421,
-				'y': - 0.3052,
-				'z': - 0.1388
-			},
-			'orthogVtr': {
-				'x': - 0.1457,
-				'y': 0,
-				'z': - 0.9893
+				'x': 0.5631,
+				'y': - 0.2158,
+				'z': - 0.7977
 			},
 			'minZoom': 0.5
 		}
@@ -19340,30 +19210,17 @@ let allStars =
 		'desigNo': '103',
 		'bsNo': '6779',
 		'serialNo': 421,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9994,
-				'y': 0,
-				'z': - 0.0359
+				'x': 0.9299,
+				'y': - 0.3354,
+				'z': 0.1509
 			},
 			'orthogVtr': {
-				'x': 0.0173,
-				'y': - 0.8766,
-				'z': 0.481
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9994,
-				'y': 0,
-				'z': - 0.0359
-			},
-			'orthogVtr': {
-				'x': 0.0173,
-				'y': - 0.8766,
-				'z': 0.481
+				'x': - 0.3665,
+				'y': - 0.8098,
+				'z': 0.4581
 			},
 			'minZoom': 0.5
 		}
@@ -19378,7 +19235,7 @@ let allStars =
 		'desigNo': '47',
 		'bsNo': '4133',
 		'serialNo': 422,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.149,
@@ -19389,19 +19246,6 @@ let allStars =
 				'x': 0.3676,
 				'y': 0,
 				'z': - 0.93
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.003,
-				'y': - 0.9119,
-				'z': - 0.4103
-			},
-			'orthogVtr': {
-				'x': 0.3967,
-				'y': 0.3777,
-				'z': - 0.8366
 			},
 			'minZoom': 0.5
 		}
@@ -19416,21 +19260,8 @@ let allStars =
 		'desigNo': '38',
 		'bsNo': '1131',
 		'serialNo': 423,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': 0.8826,
-				'y': - 0.3233,
-				'z': 0.3414
-			},
-			'orthogVtr': {
-				'x': 0.0448,
-				'y': 0.7806,
-				'z': 0.6235
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8826,
 				'y': - 0.3233,
@@ -19478,7 +19309,7 @@ let allStars =
 		'desigNo': '77',
 		'bsNo': '1411',
 		'serialNo': 425,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.106,
@@ -19491,19 +19322,6 @@ let allStars =
 				'z': - 0.3845
 			},
 			'minZoom': 1.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.106,
-				'y': 0.9613,
-				'z': 0.2545
-			},
-			'orthogVtr': {
-				'x': - 0.9231,
-				'y': 0,
-				'z': - 0.3845
-			},
-			'minZoom': 1.3
 		}
 	},
 	{
@@ -19519,14 +19337,14 @@ let allStars =
 		'serialNo': 426,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4033,
-				'y': 0.8622,
-				'z': 0.3065
+				'x': 0.722,
+				'y': 0.6599,
+				'z': 0.2078
 			},
 			'orthogVtr': {
-				'x': 0.9131,
-				'y': - 0.3571,
-				'z': - 0.1968
+				'x': 0.6892,
+				'y': - 0.6599,
+				'z': - 0.2991
 			},
 			'minZoom': 0.5
 		}
@@ -19541,30 +19359,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1175',
 		'serialNo': 427,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5043,
-				'y': - 0.4266,
-				'z': 0.7508
+				'x': 0.5739,
+				'y': - 0.1632,
+				'z': 0.8025
 			},
 			'orthogVtr': {
-				'x': 0.8301,
-				'y': 0,
-				'z': 0.5576
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1483,
-				'y': - 0.3941,
-				'z': 0.907
-			},
-			'orthogVtr': {
-				'x': 0.9599,
-				'y': 0.1632,
-				'z': 0.2278
+				'x': 0.7836,
+				'y': 0.3941,
+				'z': - 0.4803
 			},
 			'minZoom': 0.5
 		}
@@ -19606,27 +19411,27 @@ let allStars =
 		'serialNo': 429,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8908,
-				'y': 0,
-				'z': - 0.4545
+				'x': 0.3273,
+				'y': 0.2382,
+				'z': - 0.9144
 			},
 			'orthogVtr': {
-				'x': 0.4279,
-				'y': - 0.3369,
-				'z': 0.8387
+				'x': 0.9324,
+				'y': - 0.2382,
+				'z': 0.2717
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.6592,
-				'y': 0.1289,
-				'z': - 0.7408
+				'x': 0.3273,
+				'y': 0.2382,
+				'z': - 0.9144
 			},
 			'orthogVtr': {
-				'x': 0.7362,
-				'y': - 0.3113,
-				'z': 0.6009
+				'x': 0.9324,
+				'y': - 0.2382,
+				'z': 0.2717
 			},
 			'minZoom': 0.5
 		}
@@ -19640,21 +19445,8 @@ let allStars =
 		'desigNo': '109',
 		'bsNo': '6895',
 		'serialNo': 430,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': 0.0395,
-				'y': - 0.9286,
-				'z': 0.3689
-			},
-			'orthogVtr': {
-				'x': - 0.9943,
-				'y': 0,
-				'z': 0.1064
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': 0.0395,
 				'y': - 0.9286,
@@ -19678,21 +19470,8 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6973',
 		'serialNo': 431,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.9876,
-				'y': 0,
-				'z': 0.1571
-			},
-			'orthogVtr': {
-				'x': 0.0225,
-				'y': 0.9897,
-				'z': 0.1414
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.9876,
 				'y': 0,
@@ -19716,30 +19495,17 @@ let allStars =
 		'desigNo': '41',
 		'bsNo': '5933',
 		'serialNo': 432,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2023,
-				'y': - 0.8898,
-				'z': 0.4091
+				'x': 0.511,
+				'y': - 0.681,
+				'z': 0.5244
 			},
 			'orthogVtr': {
-				'x': - 0.8471,
-				'y': - 0.3686,
-				'z': - 0.3828
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2023,
-				'y': - 0.8898,
-				'z': 0.4091
-			},
-			'orthogVtr': {
-				'x': - 0.8471,
-				'y': - 0.3686,
-				'z': - 0.3828
+				'x': - 0.7052,
+				'y': - 0.681,
+				'z': - 0.1972
 			},
 			'minZoom': 0.5
 		}
@@ -19754,7 +19520,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1326',
 		'serialNo': 433,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': 0.4226,
@@ -19765,19 +19531,6 @@ let allStars =
 				'x': 0.8447,
 				'y': 0.5234,
 				'z': - 0.1122
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9421,
-				'y': 0.2833,
-				'z': 0.1795
-			},
-			'orthogVtr': {
-				'x': - 0.0672,
-				'y': 0.6839,
-				'z': - 0.7265
 			},
 			'minZoom': 0.5
 		}
@@ -19792,21 +19545,8 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4802',
 		'serialNo': 434,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.642,
-				'y': 0.4672,
-				'z': - 0.6079
-			},
-			'orthogVtr': {
-				'x': - 0.4044,
-				'y': 0.4672,
-				'z': 0.7862
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.642,
 				'y': 0.4672,
@@ -19870,14 +19610,14 @@ let allStars =
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.9137,
-				'y': 0.3207,
-				'z': 0.2495
+				'x': 0.9274,
+				'y': 0.3471,
+				'z': - 0.1396
 			},
 			'orthogVtr': {
-				'x': - 0.2174,
-				'y': - 0.1328,
-				'z': 0.967
+				'x': 0.1488,
+				'y': 0,
+				'z': 0.9889
 			},
 			'minZoom': 0.5
 		}
@@ -19892,30 +19632,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2020',
 		'serialNo': 437,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4206,
-				'y': 0.5807,
-				'z': - 0.6971
+				'x': 0.9986,
+				'y': 0,
+				'z': 0.0536
 			},
 			'orthogVtr': {
-				'x': - 0.9066,
-				'y': 0.2405,
-				'z': - 0.3467
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
 				'x': 0.0417,
 				'y': 0.6285,
 				'z': - 0.7767
-			},
-			'orthogVtr': {
-				'x': - 0.9986,
-				'y': 0,
-				'z': - 0.0536
 			},
 			'minZoom': 0.5
 		}
@@ -19930,30 +19657,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2296',
 		'serialNo': 438,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8984,
-				'y': 0.3193,
-				'z': - 0.3015
+				'x': - 0.665,
+				'y': - 0.59,
+				'z': 0.458
 			},
 			'orthogVtr': {
-				'x': - 0.4313,
-				'y': 0.7709,
-				'z': - 0.4688
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8984,
-				'y': 0.3193,
-				'z': - 0.3015
-			},
-			'orthogVtr': {
-				'x': - 0.4313,
-				'y': 0.7709,
-				'z': - 0.4688
+				'x': 0.7423,
+				'y': - 0.59,
+				'z': 0.3177
 			},
 			'minZoom': 0.5
 		}
@@ -19968,30 +19682,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1862',
 		'serialNo': 439,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0711,
-				'y': - 0.8145,
-				'z': 0.5758
+				'x': 0.3141,
+				'y': - 0.7525,
+				'z': 0.5788
 			},
 			'orthogVtr': {
-				'x': 0.9925,
-				'y': 0,
-				'z': 0.1226
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0711,
-				'y': - 0.8145,
-				'z': 0.5758
-			},
-			'orthogVtr': {
-				'x': 0.9925,
-				'y': 0,
-				'z': 0.1226
+				'x': 0.9441,
+				'y': 0.3117,
+				'z': - 0.1071
 			},
 			'minZoom': 0.5
 		}
@@ -20005,30 +19706,17 @@ let allStars =
 		'desigNo': '53',
 		'bsNo': '1481',
 		'serialNo': 440,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7237,
-				'y': 0.6853,
-				'z': 0.0812
+				'x': - 0.2802,
+				'y': 0.8954,
+				'z': - 0.3461
 			},
 			'orthogVtr': {
-				'x': - 0.6031,
-				'y': 0.6853,
-				'z': - 0.4083
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7237,
-				'y': 0.6853,
-				'z': 0.0812
-			},
-			'orthogVtr': {
-				'x': - 0.6031,
-				'y': 0.6853,
-				'z': - 0.4083
+				'x': - 0.8994,
+				'y': - 0.3709,
+				'z': - 0.2313
 			},
 			'minZoom': 0.5
 		}
@@ -20043,30 +19731,17 @@ let allStars =
 		'desigNo': '91',
 		'bsNo': '6695',
 		'serialNo': 441,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7011,
-				'y': 0.5629,
-				'z': - 0.4377
+				'x': - 0.9206,
+				'y': 0.3046,
+				'z': - 0.2444
 			},
 			'orthogVtr': {
-				'x': 0.7129,
-				'y': 0.5629,
-				'z': - 0.4182
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7011,
-				'y': 0.5629,
-				'z': - 0.4377
-			},
-			'orthogVtr': {
-				'x': 0.7129,
-				'y': 0.5629,
-				'z': - 0.4182
+				'x': 0.3904,
+				'y': 0.7354,
+				'z': - 0.5539
 			},
 			'minZoom': 0.5
 		}
@@ -20081,30 +19756,17 @@ let allStars =
 		'desigNo': '37',
 		'bsNo': '269',
 		'serialNo': 442,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4614,
-				'y': 0.2991,
-				'z': - 0.8353
+				'x': - 0.6033,
+				'y': 0.5527,
+				'z': - 0.5749
 			},
 			'orthogVtr': {
-				'x': 0.4627,
-				'y': - 0.7221,
-				'z': - 0.5142
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4614,
-				'y': 0.2991,
-				'z': - 0.8353
-			},
-			'orthogVtr': {
-				'x': 0.4627,
-				'y': - 0.7221,
-				'z': - 0.5142
+				'x': 0.2509,
+				'y': - 0.5527,
+				'z': - 0.7947
 			},
 			'minZoom': 0.5
 		}
@@ -20119,30 +19781,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6030',
 		'serialNo': 443,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3894,
-				'y': - 0.4426,
-				'z': - 0.8077
+				'x': 0.6832,
+				'y': 0.1694,
+				'z': 0.7103
 			},
 			'orthogVtr': {
-				'x': - 0.9008,
-				'y': 0,
-				'z': - 0.4343
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3894,
-				'y': - 0.4426,
-				'z': - 0.8077
-			},
-			'orthogVtr': {
-				'x': - 0.9008,
-				'y': 0,
-				'z': - 0.4343
+				'x': 0.7045,
+				'y': - 0.4089,
+				'z': - 0.5801
 			},
 			'minZoom': 0.5
 		}
@@ -20157,30 +19806,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6102',
 		'serialNo': 444,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9971,
-				'y': - 0.0735,
-				'z': - 0.0204
+				'x': 0.3509,
+				'y': - 0.192,
+				'z': - 0.9165
 			},
 			'orthogVtr': {
-				'x': - 0.0332,
-				'y': - 0.1774,
-				'z': - 0.9836
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9971,
-				'y': - 0.0735,
-				'z': - 0.0204
-			},
-			'orthogVtr': {
-				'x': - 0.0332,
-				'y': - 0.1774,
-				'z': - 0.9836
+				'x': - 0.9339,
+				'y': 0,
+				'z': - 0.3576
 			},
 			'minZoom': 0.5
 		}
@@ -20195,30 +19831,17 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '8518',
 		'serialNo': 445,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1769,
-				'y': - 0.9236,
-				'z': 0.34
+				'x': - 0.389,
+				'y': - 0.3826,
+				'z': 0.838
 			},
 			'orthogVtr': {
-				'x': - 0.3732,
-				'y': 0.3826,
-				'z': 0.8452
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3063,
-				'y': - 0.7069,
-				'z': 0.6375
-			},
-			'orthogVtr': {
-				'x': - 0.277,
-				'y': 0.7069,
-				'z': 0.6508
+				'x': - 0.1388,
+				'y': 0.9236,
+				'z': 0.3573
 			},
 			'minZoom': 0.5
 		}
@@ -20235,14 +19858,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1896,
-				'y': - 0.4902,
-				'z': 0.8507
+				'x': - 0.7471,
+				'y': 0,
+				'z': 0.6647
 			},
 			'orthogVtr': {
-				'x': 0.867,
-				'y': - 0.4902,
-				'z': - 0.0893
+				'x': 0.479,
+				'y': - 0.6933,
+				'z': 0.5384
 			},
 			'minZoom': 1.8
 		}
@@ -20294,21 +19917,8 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5249',
 		'serialNo': 448,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.374,
-				'y': 0.6545,
-				'z': 0.657
-			},
-			'orthogVtr': {
-				'x': 0.6951,
-				'y': - 0.2711,
-				'z': 0.6658
-			},
-			'minZoom': 0.7
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.374,
 				'y': 0.6545,
@@ -20332,30 +19942,17 @@ let allStars =
 		'desigNo': '55',
 		'bsNo': '7570',
 		'serialNo': 449,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6285,
-				'y': 0.707,
-				'z': 0.3243
+				'x': - 0.8098,
+				'y': - 0.3826,
+				'z': 0.4447
 			},
 			'orthogVtr': {
-				'x': 0.6162,
-				'y': 0.707,
-				'z': - 0.3471
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6285,
-				'y': 0.707,
-				'z': 0.3243
-			},
-			'orthogVtr': {
-				'x': 0.6162,
-				'y': 0.707,
-				'z': - 0.3471
+				'x': - 0.3449,
+				'y': 0.9237,
+				'z': 0.1668
 			},
 			'minZoom': 0.5
 		}
@@ -20370,7 +19967,7 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '5928',
 		'serialNo': 450,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': 0.8909,
@@ -20381,19 +19978,6 @@ let allStars =
 				'x': - 0.1004,
 				'y': - 0.806,
 				'z': - 0.5833
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2481,
-				'y': - 0.8724,
-				'z': - 0.4211
-			},
-			'orthogVtr': {
-				'x': - 0.8615,
-				'y': 0,
-				'z': - 0.5077
 			},
 			'minZoom': 0.5
 		}
@@ -20408,21 +19992,8 @@ let allStars =
 		'desigNo': '107',
 		'bsNo': '5487',
 		'serialNo': 451,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.4106,
-				'y': - 0.7036,
-				'z': - 0.58
-			},
-			'orthogVtr': {
-				'x': - 0.5172,
-				'y': 0.7036,
-				'z': - 0.4873
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.4106,
 				'y': - 0.7036,
@@ -20446,30 +20017,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8820',
 		'serialNo': 452,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.693,
-				'y': - 0.7053,
-				'z': - 0.1493
-			},
-			'orthogVtr': {
-				'x': - 0.2106,
-				'y': 0,
-				'z': 0.9776
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5597,
-				'y': - 0.6516,
-				'z': - 0.5121
-			},
-			'orthogVtr': {
-				'x': - 0.4598,
+				'x': - 0.0706,
 				'y': - 0.2699,
-				'z': 0.846
+				'z': - 0.9603
+			},
+			'orthogVtr': {
+				'x': - 0.7209,
+				'y': - 0.6516,
+				'z': 0.2361
 			},
 			'minZoom': 0.5
 		}
@@ -20484,30 +20042,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '25',
 		'serialNo': 453,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7144,
-				'y': - 0.699,
-				'z': 0.0321
-			},
-			'orthogVtr': {
-				'x': 0.0448,
-				'y': 0,
-				'z': 0.999
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2319,
-				'y': - 0.2675,
-				'z': 0.9352
-			},
-			'orthogVtr': {
 				'x': 0.6771,
 				'y': 0.6458,
 				'z': 0.3527
+			},
+			'orthogVtr': {
+				'x': 0.2319,
+				'y': 0.2675,
+				'z': - 0.9352
 			},
 			'minZoom': 0.5
 		}
@@ -20522,7 +20067,7 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '3905',
 		'serialNo': 454,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': 0.5444,
@@ -20533,19 +20078,6 @@ let allStars =
 				'x': - 0.341,
 				'y': 0.3442,
 				'z': 0.8748
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3725,
-				'y': 0.8994,
-				'z': 0.2288
-			},
-			'orthogVtr': {
-				'x': - 0.5234,
-				'y': 0,
-				'z': 0.8521
 			},
 			'minZoom': 0.5
 		}
@@ -20560,32 +20092,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5646',
 		'serialNo': 455,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1768,
-				'y': - 0.6085,
-				'z': - 0.7736
+				'x': - 0.1739,
+				'y': - 0.4658,
+				'z': - 0.8677
 			},
 			'orthogVtr': {
-				'x': - 0.8813,
-				'y': 0.2521,
-				'z': - 0.3998
+				'x': - 0.8819,
+				'y': 0.4658,
+				'z': - 0.0733
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1768,
-				'y': - 0.6085,
-				'z': - 0.7736
-			},
-			'orthogVtr': {
-				'x': - 0.8813,
-				'y': 0.2521,
-				'z': - 0.3998
-			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -20598,21 +20117,8 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '2580',
 		'serialNo': 456,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': 0.8603,
-				'y': 0.349,
-				'z': - 0.3716
-			},
-			'orthogVtr': {
-				'x': - 0.4616,
-				'y': 0.8426,
-				'z': - 0.2773
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': 0.8603,
 				'y': 0.349,
@@ -20636,7 +20142,7 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '874',
 		'serialNo': 457,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': 0.6875,
@@ -20647,19 +20153,6 @@ let allStars =
 				'x': - 0.1659,
 				'y': 0.9129,
 				'z': - 0.3729
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1659,
-				'y': - 0.9129,
-				'z': 0.3729
-			},
-			'orthogVtr': {
-				'x': 0.6875,
-				'y': 0.3781,
-				'z': 0.6199
 			},
 			'minZoom': 0.5
 		}
@@ -20674,30 +20167,17 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '3665',
 		'serialNo': 458,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0294,
-				'y': - 0.9992,
-				'z': - 0.0257
-			},
-			'orthogVtr': {
-				'x': 0.6584,
-				'y': 0,
-				'z': - 0.7526
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2248,
-				'y': - 0.9232,
-				'z': - 0.3118
-			},
-			'orthogVtr': {
-				'x': 0.6196,
+				'x': - 0.597,
 				'y': 0.3824,
-				'z': - 0.6855
+				'z': 0.7052
+			},
+			'orthogVtr': {
+				'x': - 0.2791,
+				'y': - 0.9232,
+				'z': 0.2642
 			},
 			'minZoom': 0.5
 		}
@@ -20712,30 +20192,17 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '4689',
 		'serialNo': 459,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0132,
-				'y': - 0.9999,
-				'z': - 0.0012
+				'x': 0.0469,
+				'y': - 0.9238,
+				'z': 0.38
 			},
 			'orthogVtr': {
-				'x': - 0.0906,
-				'y': 0,
-				'z': - 0.9959
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0132,
-				'y': - 0.9999,
-				'z': - 0.0012
-			},
-			'orthogVtr': {
-				'x': - 0.0906,
-				'y': 0,
-				'z': - 0.9959
+				'x': - 0.0787,
+				'y': - 0.3826,
+				'z': - 0.9205
 			},
 			'minZoom': 0.5
 		}
@@ -20790,14 +20257,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1374,
-				'y': - 0.5456,
-				'z': - 0.8267
+				'x': - 0.3912,
+				'y': 0.7129,
+				'z': 0.582
 			},
 			'orthogVtr': {
-				'x': - 0.6905,
-				'y': 0.5456,
-				'z': - 0.4749
+				'x': 0.5853,
+				'y': - 0.2953,
+				'z': 0.7551
 			},
 			'minZoom': 1.8
 		}
@@ -20812,7 +20279,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4390',
 		'serialNo': 462,
-		'main': true,
+		'main': false,
 		'letterLabel': {
 			'vtr': {
 				'x': - 0.8037,
@@ -20823,19 +20290,6 @@ let allStars =
 				'x': - 0.1659,
 				'y': 0,
 				'z': 0.9861
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6791,
-				'y': 0.5353,
-				'z': - 0.5023
-			},
-			'orthogVtr': {
-				'x': - 0.4609,
-				'y': 0.2217,
-				'z': 0.8593
 			},
 			'minZoom': 0.5
 		}
@@ -20850,21 +20304,8 @@ let allStars =
 		'desigNo': '35',
 		'bsNo': '3845',
 		'serialNo': 463,
-		'main': true,
+		'main': false,
 		'letterLabel': {
-			'vtr': {
-				'x': - 0.2023,
-				'y': - 0.9237,
-				'z': 0.3254
-			},
-			'orthogVtr': {
-				'x': 0.5341,
-				'y': - 0.3826,
-				'z': - 0.7539
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
 			'vtr': {
 				'x': - 0.5709,
 				'y': 0,
@@ -20916,14 +20357,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8103,
-				'y': 0,
-				'z': - 0.5859
+				'x': 0.1714,
+				'y': 0.893,
+				'z': 0.4161
 			},
 			'orthogVtr': {
-				'x': - 0.1502,
-				'y': 0.9666,
-				'z': 0.2077
+				'x': 0.8061,
+				'y': - 0.3699,
+				'z': 0.4619
 			},
 			'minZoom': 0.5
 		}
@@ -21040,14 +20481,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.315,
-				'y': - 0.9199,
-				'z': - 0.2336
+				'x': 0.6538,
+				'y': 0,
+				'z': - 0.7567
 			},
 			'orthogVtr': {
-				'x': - 0.5772,
-				'y': - 0.381,
-				'z': 0.7223
+				'x': 0.0702,
+				'y': - 0.9957,
+				'z': 0.0606
 			},
 			'minZoom': 0.5
 		}
@@ -21065,14 +20506,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1308,
-				'y': - 0.8581,
-				'z': 0.4966
+				'x': 0.5913,
+				'y': - 0.6067,
+				'z': 0.5313
 			},
 			'orthogVtr': {
-				'x': - 0.967,
-				'y': 0,
-				'z': - 0.2548
+				'x': - 0.7763,
+				'y': - 0.6067,
+				'z': 0.171
 			},
 			'minZoom': 0.5
 		}
@@ -21215,14 +20656,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7239,
-				'y': - 0.2755,
-				'z': 0.6325
+				'x': - 0.9913,
+				'y': 0.1141,
+				'z': 0.0663
 			},
 			'orthogVtr': {
-				'x': 0.6779,
-				'y': 0.1141,
-				'z': - 0.7262
+				'x': 0.0326,
+				'y': - 0.2755,
+				'z': 0.9607
 			},
 			'minZoom': 0.5
 		}
@@ -21240,14 +20681,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7959,
-				'y': - 0.5582,
-				'z': - 0.2345
-			},
-			'orthogVtr': {
 				'x': 0.4206,
 				'y': 0.2312,
 				'z': 0.8773
+			},
+			'orthogVtr': {
+				'x': - 0.7959,
+				'y': 0.5582,
+				'z': 0.2345
 			},
 			'minZoom': 0.5
 		}
@@ -21290,14 +20731,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8612,
+				'x': - 0.8063,
 				'y': - 0.3773,
-				'z': - 0.3405
+				'z': 0.4556
 			},
 			'orthogVtr': {
-				'x': 0.279,
-				'y': 0.911,
-				'z': - 0.3038
+				'x': 0.4117,
+				'y': - 0.911,
+				'z': - 0.026
 			},
 			'minZoom': 0.5
 		}
@@ -21315,14 +20756,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7641,
-				'y': 0.4041,
-				'z': 0.5028
+				'x': 0.0254,
+				'y': 0.2187,
+				'z': - 0.9755
 			},
 			'orthogVtr': {
-				'x': 0.3441,
-				'y': 0.4041,
-				'z': - 0.8476
+				'x': - 0.8376,
+				'y': - 0.5279,
+				'z': - 0.1402
 			},
 			'minZoom': 0.5
 		}
@@ -21389,14 +20830,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.385,
-				'y': - 0.6722,
-				'z': - 0.6324
+				'x': - 0.7499,
+				'y': 0,
+				'z': 0.6616
 			},
 			'orthogVtr': {
-				'x': 0.6755,
-				'y': 0.6722,
-				'z': - 0.3032
+				'x': - 0.2054,
+				'y': - 0.9506,
+				'z': - 0.2328
 			},
 			'minZoom': 0.5
 		}
@@ -21462,16 +20903,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.252,
-				'y': 0.8682,
-				'z': 0.4275
+				'x': - 0.157,
+				'y': 0,
+				'z': 0.9876
 			},
 			'orthogVtr': {
-				'x': 0.2743,
-				'y': 0.3596,
-				'z': - 0.8919
+				'x': 0.3378,
+				'y': 0.9397,
+				'z': 0.0537
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -21486,14 +20927,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4668,
-				'y': - 0.2857,
-				'z': - 0.8369
+				'x': 0.1695,
+				'y': 0.6897,
+				'z': 0.704
 			},
 			'orthogVtr': {
-				'x': 0.7065,
-				'y': 0.6897,
-				'z': 0.1586
+				'x': - 0.8297,
+				'y': - 0.2857,
+				'z': 0.4796
 			},
 			'minZoom': 1.8
 		}
@@ -21536,14 +20977,14 @@ let allStars =
 		'serialNo': 490,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0653,
-				'y': 0.6209,
-				'z': - 0.7811
+				'x': - 0.4141,
+				'y': 0.6721,
+				'z': - 0.6139
 			},
 			'orthogVtr': {
-				'x': 0.9244,
-				'y': - 0.2572,
-				'z': - 0.2817
+				'x': 0.829,
+				'y': 0,
+				'z': - 0.5592
 			},
 			'minZoom': 0.5
 		}
@@ -21610,14 +21051,14 @@ let allStars =
 		'serialNo': 493,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8258,
-				'y': 0.537,
-				'z': 0.1721
+				'x': 0.9319,
+				'y': 0,
+				'z': - 0.3628
 			},
 			'orthogVtr': {
-				'x': 0.4921,
-				'y': - 0.537,
-				'z': - 0.6852
+				'x': - 0.236,
+				'y': - 0.7595,
+				'z': - 0.6062
 			},
 			'minZoom': 0.5
 		}
@@ -21635,14 +21076,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0233,
-				'y': - 0.6211,
-				'z': - 0.7834
+				'x': 0.3421,
+				'y': - 0.6722,
+				'z': - 0.6566
 			},
 			'orthogVtr': {
-				'x': 0.9502,
-				'y': - 0.2573,
-				'z': 0.1756
+				'x': 0.8868,
+				'y': 0,
+				'z': 0.4621
 			},
 			'minZoom': 0.5
 		}
@@ -21660,14 +21101,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5627,
+				'x': 0.8486,
 				'y': - 0.3121,
-				'z': 0.7655
+				'z': - 0.4271
 			},
 			'orthogVtr': {
-				'x': 0.6375,
-				'y': - 0.7534,
-				'z': 0.1615
+				'x': - 0.0529,
+				'y': 0.7534,
+				'z': - 0.6555
 			},
 			'minZoom': 0.5
 		}
@@ -21760,14 +21201,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9528,
-				'y': - 0.2084,
-				'z': - 0.2208
+				'x': - 0.4872,
+				'y': - 0.2947,
+				'z': - 0.8221
 			},
 			'orthogVtr': {
-				'x': - 0.2639,
-				'y': 0.2084,
-				'z': 0.9418
+				'x': - 0.8603,
+				'y': 0,
+				'z': 0.5098
 			},
 			'minZoom': 0.5
 		}
@@ -21785,14 +21226,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4522,
-				'y': 0.265,
-				'z': - 0.8517
-			},
-			'orthogVtr': {
 				'x': - 0.8834,
 				'y': 0.265,
 				'z': - 0.3866
+			},
+			'orthogVtr': {
+				'x': - 0.4522,
+				'y': - 0.265,
+				'z': 0.8517
 			},
 			'minZoom': 0.5
 		}
@@ -21909,14 +21350,14 @@ let allStars =
 		'serialNo': 505,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5926,
-				'y': 0,
-				'z': - 0.8055
+				'x': - 0.0116,
+				'y': - 0.4941,
+				'z': 0.8693
 			},
 			'orthogVtr': {
-				'x': 0.5762,
-				'y': - 0.6988,
-				'z': 0.4239
+				'x': - 0.8265,
+				'y': 0.4941,
+				'z': 0.2699
 			},
 			'minZoom': 0.5
 		}
@@ -21958,14 +21399,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3749,
-				'y': 0.9183,
-				'z': - 0.1271
+				'x': 0.7107,
+				'y': - 0.7029,
+				'z': 0.0287
 			},
 			'orthogVtr': {
-				'x': - 0.9246,
-				'y': 0.3804,
-				'z': 0.0216
+				'x': 0.7001,
+				'y': 0.7029,
+				'z': - 0.1256
 			},
 			'minZoom': 0.5
 		}
@@ -21983,14 +21424,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1369,
-				'y': 0.6602,
-				'z': - 0.7385
+				'x': - 0.3464,
+				'y': 0.3573,
+				'z': - 0.8674
 			},
 			'orthogVtr': {
-				'x': - 0.5747,
-				'y': - 0.6602,
-				'z': - 0.4836
+				'x': - 0.4785,
+				'y': - 0.8626,
+				'z': - 0.1642
 			},
 			'minZoom': 0.5
 		}
@@ -22032,14 +21473,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1803,
-				'y': 0,
-				'z': - 0.9836
+				'x': 0.4863,
+				'y': 0.202,
+				'z': - 0.8501
 			},
 			'orthogVtr': {
-				'x': - 0.8354,
-				'y': - 0.5278,
-				'z': - 0.1532
+				'x': - 0.7028,
+				'y': - 0.4877,
+				'z': - 0.5179
 			},
 			'minZoom': 0.5
 		}
@@ -22156,14 +21597,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6529,
-				'y': 0,
-				'z': 0.7575
+				'x': - 0.7905,
+				'y': 0.5582,
+				'z': - 0.2522
 			},
 			'orthogVtr': {
-				'x': 0.465,
-				'y': - 0.7894,
-				'z': - 0.4008
+				'x': 0.1329,
+				'y': 0.5582,
+				'z': 0.819
 			},
 			'minZoom': 1.8
 		}
@@ -22181,14 +21622,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9084,
-				'y': 0,
-				'z': - 0.418
+				'x': 0.9622,
+				'y': - 0.245,
+				'z': 0.1191
 			},
 			'orthogVtr': {
-				'x': - 0.3212,
-				'y': 0.6401,
-				'z': 0.6979
+				'x': - 0.0509,
+				'y': - 0.5914,
+				'z': - 0.8048
 			},
 			'minZoom': 0.5
 		}
@@ -22206,14 +21647,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9599,
-				'y': 0,
-				'z': - 0.2805
+				'x': 0.6091,
+				'y': - 0.6622,
+				'z': - 0.4365
 			},
 			'orthogVtr': {
-				'x': 0.0984,
-				'y': 0.9364,
-				'z': 0.3368
+				'x': 0.7483,
+				'y': 0.6622,
+				'z': 0.0398
 			},
 			'minZoom': 0.5
 		}
@@ -22230,14 +21671,14 @@ let allStars =
 		'serialNo': 518,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3085,
-				'y': - 0.8622,
-				'z': 0.4017
-			},
-			'orthogVtr': {
 				'x': - 0.793,
 				'y': 0,
 				'z': 0.6092
+			},
+			'orthogVtr': {
+				'x': - 0.3085,
+				'y': 0.8622,
+				'z': - 0.4017
 			},
 			'minZoom': 0.5
 		}
@@ -22255,14 +21696,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5464,
-				'y': - 0.2945,
-				'z': - 0.784
+				'x': - 0.1852,
+				'y': - 0.3188,
+				'z': - 0.9295
 			},
 			'orthogVtr': {
-				'x': - 0.8352,
-				'y': 0.122,
-				'z': 0.5363
+				'x': - 0.9807,
+				'y': 0,
+				'z': 0.1954
 			},
 			'minZoom': 0.5
 		}
@@ -22368,14 +21809,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0407,
-				'y': 0,
-				'z': - 0.9992
+				'x': 0.2679,
+				'y': - 0.6417,
+				'z': - 0.7186
 			},
 			'orthogVtr': {
-				'x': - 0.4196,
-				'y': 0.9076,
-				'z': 0.0171
+				'x': - 0.3254,
+				'y': 0.6417,
+				'z': - 0.6945
 			},
 			'minZoom': 0.5
 		}
@@ -22442,14 +21883,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7989,
-				'y': 0.3386,
-				'z': 0.4971
+				'x': - 0.7427,
+				'y': 0.6256,
+				'z': 0.2389
 			},
 			'orthogVtr': {
-				'x': 0.012,
-				'y': - 0.8174,
-				'z': 0.576
+				'x': - 0.2947,
+				'y': - 0.6256,
+				'z': 0.7224
 			},
 			'minZoom': 0.5
 		}
@@ -22467,27 +21908,27 @@ let allStars =
 		'serialNo': 527,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5677,
-				'y': 0,
-				'z': - 0.8232
+				'x': 0.2073,
+				'y': - 0.7666,
+				'z': - 0.6078
 			},
 			'orthogVtr': {
-				'x': 0.4595,
-				'y': - 0.8297,
-				'z': - 0.3169
+				'x': 0.7003,
+				'y': - 0.3175,
+				'z': 0.6393
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.3486,
-				'y': - 0.3175,
-				'z': - 0.8818
+				'x': 0.2073,
+				'y': - 0.7666,
+				'z': - 0.6078
 			},
 			'orthogVtr': {
-				'x': 0.6418,
-				'y': - 0.7666,
-				'z': 0.0223
+				'x': 0.7003,
+				'y': - 0.3175,
+				'z': 0.6393
 			},
 			'minZoom': 0.5
 		}
@@ -22704,14 +22145,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1199,
-				'y': 0.7027,
-				'z': - 0.7014
+				'x': 0.0577,
+				'y': 0,
+				'z': - 0.9983
 			},
 			'orthogVtr': {
-				'x': 0.0382,
-				'y': 0.7027,
-				'z': 0.7105
+				'x': 0.1118,
+				'y': 0.9937,
+				'z': 0.0065
 			},
 			'minZoom': 0.5
 		}
@@ -22754,14 +22195,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5142,
-				'y': - 0.6471,
-				'z': - 0.5629
+				'x': 0.8789,
+				'y': - 0.2476,
+				'z': 0.4077
 			},
 			'orthogVtr': {
-				'x': 0.7383,
-				'y': 0,
-				'z': 0.6744
+				'x': - 0.1925,
+				'y': 0.5978,
+				'z': 0.7782
 			},
 			'minZoom': 0.5
 		}
@@ -22828,14 +22269,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2415,
+				'x': - 0.685,
 				'y': 0.7283,
-				'z': 0.6413
+				'z': 0.0175
 			},
 			'orthogVtr': {
-				'x': 0.7272,
-				'y': - 0.3017,
-				'z': 0.6166
+				'x': 0.3434,
+				'y': 0.3017,
+				'z': 0.8894
 			},
 			'minZoom': 0.5
 		}
@@ -22903,16 +22344,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8147,
-				'y': - 0.2485,
-				'z': 0.524
+				'x': - 0.8656,
+				'y': 0.4592,
+				'z': - 0.1995
 			},
 			'orthogVtr': {
-				'x': 0.2952,
-				'y': - 0.6,
-				'z': - 0.7435
+				'x': 0.0391,
+				'y': 0.4592,
+				'z': 0.8875
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -22928,14 +22369,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.552,
-				'y': 0.2255,
-				'z': - 0.8028
+				'x': - 0.1946,
+				'y': 0.2083,
+				'z': - 0.9585
 			},
 			'orthogVtr': {
-				'x': - 0.824,
-				'y': 0,
-				'z': 0.5666
+				'x': - 0.9725,
+				'y': 0.0863,
+				'z': 0.2162
 			},
 			'minZoom': 0.5
 		}
@@ -22977,14 +22418,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5584,
-				'y': 0.5536,
-				'z': 0.6179
+				'x': - 0.967,
+				'y': 0,
+				'z': - 0.2546
 			},
 			'orthogVtr': {
-				'x': 0.8154,
-				'y': 0.2293,
-				'z': 0.5315
+				'x': - 0.2038,
+				'y': 0.5992,
+				'z': 0.7742
 			},
 			'minZoom': 0.5
 		}
@@ -23027,16 +22468,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5967,
-				'y': - 0.2642,
-				'z': - 0.7577
+				'x': - 0.5967,
+				'y': 0.2642,
+				'z': 0.7577
 			},
 			'orthogVtr': {
-				'x': - 0.7108,
-				'y': 0.2642,
-				'z': - 0.6519
+				'x': 0.7108,
+				'y': - 0.2642,
+				'z': 0.6519
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -23052,16 +22493,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.7958,
+				'y': 0.4036,
+				'z': 0.4516
+			},
+			'orthogVtr': {
 				'x': 0.4211,
 				'y': - 0.1672,
 				'z': 0.8915
 			},
-			'orthogVtr': {
-				'x': 0.7958,
-				'y': - 0.4036,
-				'z': - 0.4516
-			},
-			'minZoom': 1.7
+			'minZoom': 2.3
 		}
 	},
 	{
@@ -23077,14 +22518,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.022,
-				'y': - 0.3644,
-				'z': 0.931
+				'x': 0.302,
+				'y': - 0.9522,
+				'z': 0.0455
 			},
 			'orthogVtr': {
-				'x': 0.3359,
-				'y': - 0.8798,
-				'z': - 0.3364
+				'x': 0.1488,
+				'y': 0,
+				'z': - 0.9889
 			},
 			'minZoom': 0.5
 		}
@@ -23203,14 +22644,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5532,
-				'y': 0.3805,
-				'z': - 0.7411
+				'x': - 0.4597,
+				'y': 0.7031,
+				'z': - 0.5425
 			},
 			'orthogVtr': {
-				'x': 0.1344,
-				'y': 0.9187,
-				'z': 0.3714
+				'x': 0.3358,
+				'y': 0.7031,
+				'z': 0.6268
 			},
 			'minZoom': 0.5
 		}
@@ -23228,14 +22669,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9166,
-				'y': 0.1979,
-				'z': - 0.3474
+				'x': - 0.1482,
+				'y': - 0.3657,
+				'z': - 0.9189
 			},
 			'orthogVtr': {
-				'x': - 0.2193,
-				'y': 0.4778,
-				'z': 0.8507
+				'x': - 0.9307,
+				'y': 0.3657,
+				'z': 0.0046
 			},
 			'minZoom': 0.5
 		}
@@ -23278,14 +22719,14 @@ let allStars =
 		'serialNo': 558,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8047,
-				'y': 0.5089,
-				'z': - 0.3057
+				'x': - 0.5262,
+				'y': 0.6649,
+				'z': - 0.5301
 			},
 			'orthogVtr': {
-				'x': 0.5677,
-				'y': 0.5089,
-				'z': - 0.6471
+				'x': 0.8324,
+				'y': 0.2754,
+				'z': - 0.4809
 			},
 			'minZoom': 0.5
 		}
@@ -23302,14 +22743,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0009,
-				'y': - 0.8688,
-				'z': 0.4951
+				'x': - 0.6338,
+				'y': 0.665,
+				'z': 0.3951
 			},
 			'orthogVtr': {
-				'x': - 0.6856,
-				'y': 0.3599,
-				'z': 0.6328
+				'x': 0.2616,
+				'y': 0.665,
+				'z': - 0.6996
 			},
 			'minZoom': 0.5
 		}
@@ -23327,14 +22768,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0168,
-				'y': - 0.8469,
-				'z': 0.5315
+				'x': 0.3098,
+				'y': - 0.6482,
+				'z': 0.6956
 			},
 			'orthogVtr': {
-				'x': 0.7689,
-				'y': 0.3508,
-				'z': 0.5346
+				'x': 0.7039,
+				'y': 0.6482,
+				'z': 0.2905
 			},
 			'minZoom': 0.5
 		}
@@ -23401,14 +22842,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.867,
-				'y': 0.4715,
-				'z': - 0.1613
+				'x': 0.0721,
+				'y': - 0.3609,
+				'z': 0.9298
 			},
 			'orthogVtr': {
-				'x': - 0.2811,
-				'y': - 0.1953,
-				'z': 0.9396
+				'x': 0.9085,
+				'y': - 0.3609,
+				'z': - 0.2105
 			},
 			'minZoom': 1.8
 		}
@@ -23526,14 +22967,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1677,
-				'y': 0.8782,
-				'z': - 0.4479
+				'x': - 0.7141,
+				'y': 0.3638,
+				'z': - 0.5981
 			},
 			'orthogVtr': {
-				'x': 0.8422,
-				'y': 0.3638,
-				'z': 0.3979
+				'x': 0.477,
+				'y': 0.8782,
+				'z': - 0.0353
 			},
 			'minZoom': 0.5
 		}
@@ -23576,27 +23017,27 @@ let allStars =
 		'serialNo': 570,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8102,
-				'y': - 0.5471,
-				'z': - 0.2102
+				'x': - 0.1938,
+				'y': - 0.7737,
+				'z': - 0.6032
 			},
 			'orthogVtr': {
-				'x': - 0.5362,
-				'y': 0.5471,
-				'z': 0.6428
+				'x': - 0.9521,
+				'y': 0,
+				'z': 0.3059
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.5434,
-				'y': - 0.7148,
-				'z': - 0.4402
+				'x': - 0.1938,
+				'y': - 0.7737,
+				'z': - 0.6032
 			},
 			'orthogVtr': {
-				'x': - 0.8055,
-				'y': 0.2961,
-				'z': 0.5134
+				'x': - 0.9521,
+				'y': 0,
+				'z': 0.3059
 			},
 			'minZoom': 0.5
 		}
@@ -23614,14 +23055,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.603,
-				'y': - 0.7491,
-				'z': - 0.2743
+				'x': 0.6133,
+				'y': - 0.2867,
+				'z': 0.736
 			},
 			'orthogVtr': {
-				'x': 0.4141,
-				'y': 0,
-				'z': 0.9103
+				'x': - 0.3987,
+				'y': 0.6921,
+				'z': 0.6018
 			},
 			'minZoom': 0.5
 		}
@@ -23663,14 +23104,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7786,
-				'y': - 0.6025,
-				'z': - 0.1755
+				'x': 0.8696,
+				'y': - 0.4611,
+				'z': 0.1767
 			},
 			'orthogVtr': {
-				'x': 0.3926,
-				'y': 0.2495,
-				'z': 0.8852
+				'x': 0.0647,
+				'y': 0.4611,
+				'z': 0.885
 			},
 			'minZoom': 0.5
 		}
@@ -23688,14 +23129,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5308,
-				'y': 0.4008,
-				'z': 0.7467
+				'x': 0.9561,
+				'y': - 0.1534,
+				'z': 0.2496
 			},
 			'orthogVtr': {
-				'x': 0.815,
-				'y': 0,
-				'z': 0.5794
+				'x': 0.1785,
+				'y': - 0.3703,
+				'z': - 0.9116
 			},
 			'minZoom': 0.5
 		}
@@ -23737,14 +23178,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0179,
+				'x': - 0.6824,
 				'y': 0.075,
-				'z': - 0.997
+				'z': 0.7271
 			},
 			'orthogVtr': {
-				'x': - 0.983,
-				'y': 0.181,
-				'z': 0.0312
+				'x': 0.7077,
+				'y': - 0.181,
+				'z': 0.6829
 			},
 			'minZoom': 0.5
 		}
@@ -23762,14 +23203,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7215,
-				'y': 0.4289,
-				'z': - 0.5436
+				'x': - 0.7697,
+				'y': - 0.6065,
+				'z': - 0.1993
 			},
 			'orthogVtr': {
-				'x': - 0.3669,
-				'y': - 0.4289,
-				'z': - 0.8255
+				'x': - 0.2507,
+				'y': 0,
+				'z': 0.9681
 			},
 			'minZoom': 0.5
 		}
@@ -23787,14 +23228,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9162,
-				'y': 0.3685,
-				'z': 0.1576
+				'x': - 0.7323,
+				'y': 0.6809,
+				'z': 0.0132
 			},
 			'orthogVtr': {
-				'x': - 0.2983,
-				'y': - 0.8896,
-				'z': 0.3459
+				'x': - 0.6262,
+				'y': - 0.6809,
+				'z': 0.3799
 			},
 			'minZoom': 0.5
 		}
@@ -23811,14 +23252,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8526,
-				'y': - 0.5167,
-				'z': - 0.0784
+				'x': - 0.4349,
+				'y': 0.7308,
+				'z': - 0.5262
 			},
 			'orthogVtr': {
-				'x': 0.2376,
-				'y': 0.5167,
-				'z': - 0.8225
+				'x': - 0.7708,
+				'y': 0,
+				'z': 0.637
 			},
 			'minZoom': 1.8
 		}
@@ -23836,14 +23277,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2029,
-				'y': - 0.71,
-				'z': 0.6743
+				'x': 0.8026,
+				'y': 0.5434,
+				'z': 0.2461
 			},
 			'orthogVtr': {
-				'x': 0.7847,
-				'y': 0.2941,
-				'z': 0.5457
+				'x': - 0.1129,
+				'y': 0.5434,
+				'z': - 0.8318
 			},
 			'minZoom': 0.5
 		}
@@ -23886,27 +23327,27 @@ let allStars =
 		'serialNo': 582,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9516,
-				'y': 0.3021,
-				'z': - 0.0565
+				'x': 0.9528,
+				'y': 0,
+				'z': - 0.3035
 			},
 			'orthogVtr': {
-				'x': 0.1924,
-				'y': - 0.7292,
-				'z': - 0.6567
+				'x': - 0.1864,
+				'y': - 0.7893,
+				'z': - 0.585
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.8055,
-				'y': 0.5581,
-				'z': 0.1991
+				'x': 0.1864,
+				'y': 0.7893,
+				'z': 0.585
 			},
 			'orthogVtr': {
-				'x': 0.542,
-				'y': - 0.5581,
-				'z': - 0.6283
+				'x': 0.9528,
+				'y': 0,
+				'z': - 0.3035
 			},
 			'minZoom': 0.5
 		}
@@ -24074,14 +23515,14 @@ let allStars =
 		'serialNo': 589,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6829,
-				'y': - 0.2852,
-				'z': - 0.6725
+				'x': - 0.3245,
+				'y': - 0.7452,
+				'z': - 0.5825
 			},
 			'orthogVtr': {
-				'x': - 0.6341,
-				'y': - 0.6885,
-				'z': - 0.3519
+				'x': - 0.8736,
+				'y': 0,
+				'z': 0.4866
 			},
 			'minZoom': 0.5
 		}
@@ -24123,14 +23564,14 @@ let allStars =
 		'serialNo': 591,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3973,
-				'y': - 0.9154,
-				'z': 0.0652
+				'x': - 0.7134,
+				'y': - 0.7006,
+				'z': - 0.0135
 			},
 			'orthogVtr': {
-				'x': 0.9051,
-				'y': - 0.3792,
-				'z': 0.1926
+				'x': 0.6841,
+				'y': - 0.7006,
+				'z': 0.2029
 			},
 			'minZoom': 1.4
 		}
@@ -24173,14 +23614,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8987,
-				'y': 0.3591,
-				'z': 0.2516
+				'x': 0.6692,
+				'y': - 0.6636,
+				'z': - 0.3344
 			},
 			'orthogVtr': {
-				'x': - 0.421,
-				'y': - 0.8671,
-				'z': - 0.2663
+				'x': 0.7329,
+				'y': 0.6636,
+				'z': 0.1498
 			},
 			'minZoom': 0.5
 		}
@@ -24360,14 +23801,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8218,
-				'y': - 0.3947,
-				'z': - 0.4109
+				'x': 0.9036,
+				'y': - 0.4272,
+				'z': - 0.0308
 			},
 			'orthogVtr': {
-				'x': - 0.3772,
-				'y': 0.1635,
-				'z': - 0.9116
+				'x': - 0.034,
+				'y': 0,
+				'z': - 0.9994
 			},
 			'minZoom': 0.5
 		}
@@ -24424,14 +23865,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5888,
-				'y': 0.7037,
-				'z': - 0.3977
+				'x': 0.77,
+				'y': 0,
+				'z': - 0.6381
 			},
 			'orthogVtr': {
-				'x': - 0.5001,
-				'y': 0.7037,
-				'z': 0.5047
+				'x': 0.0627,
+				'y': 0.9952,
+				'z': 0.0757
 			},
 			'minZoom': 0.5
 		}
@@ -24474,14 +23915,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3424,
-				'y': - 0.2733,
-				'z': - 0.8989
+				'x': 0.0816,
+				'y': 0,
+				'z': - 0.9967
 			},
 			'orthogVtr': {
-				'x': 0.6134,
-				'y': - 0.6597,
-				'z': 0.4342
+				'x': 0.6977,
+				'y': - 0.7141,
+				'z': 0.0571
 			},
 			'minZoom': 0.5
 		}
@@ -24499,14 +23940,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3609,
-				'y': 0.9238,
-				'z': - 0.1274
+				'x': 0.95,
+				'y': 0,
+				'z': - 0.3122
 			},
 			'orthogVtr': {
-				'x': - 0.8788,
-				'y': 0.3827,
-				'z': 0.2851
+				'x': - 0.0028,
+				'y': 1,
+				'z': - 0.0086
 			},
 			'minZoom': 0.5
 		}
@@ -24524,14 +23965,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9304,
-				'y': 0.3254,
-				'z': - 0.1685
+				'x': - 0.5399,
+				'y': - 0.7856,
+				'z': - 0.3021
 			},
 			'orthogVtr': {
-				'x': - 0.1669,
-				'y': 0.7856,
-				'z': 0.5958
+				'x': 0.7759,
+				'y': - 0.3254,
+				'z': - 0.5404
 			},
 			'minZoom': 0.5
 		}
@@ -24572,14 +24013,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8924,
-				'y': 0.3491,
-				'z': 0.286
+				'x': 0.9899,
+				'y': 0,
+				'z': 0.1416
 			},
 			'orthogVtr': {
-				'x': 0.4324,
-				'y': - 0.8428,
-				'z': - 0.3206
+				'x': 0.058,
+				'y': - 0.9122,
+				'z': - 0.4056
 			},
 			'minZoom': 0.5
 		}
@@ -24646,14 +24087,14 @@ let allStars =
 		'serialNo': 611,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5188,
-				'y': 0.3207,
-				'z': 0.7925
+				'x': 0.8815,
+				'y': - 0.4535,
+				'z': - 0.1317
 			},
 			'orthogVtr': {
-				'x': - 0.7278,
-				'y': 0.3207,
-				'z': - 0.6062
+				'x': 0.1478,
+				'y': 0,
+				'z': 0.989
 			},
 			'minZoom': 0.5
 		}
@@ -24759,14 +24200,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5667,
-				'y': 0.3765,
-				'z': - 0.7329
+				'x': - 0.4959,
+				'y': 0.6956,
+				'z': - 0.5199
 			},
 			'orthogVtr': {
-				'x': 0.0725,
-				'y': 0.9088,
-				'z': 0.4108
+				'x': 0.2839,
+				'y': 0.6956,
+				'z': 0.66
 			},
 			'minZoom': 0.5
 		}
@@ -24783,14 +24224,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5179,
-				'y': 0.5772,
-				'z': 0.6314
+				'x': - 0.1702,
+				'y': - 0.7541,
+				'z': - 0.6343
 			},
 			'orthogVtr': {
-				'x': 0.8057,
-				'y': - 0.5772,
-				'z': - 0.1333
+				'x': - 0.9426,
+				'y': 0.3124,
+				'z': - 0.1184
 			},
 			'minZoom': 1.8
 		}
@@ -24807,14 +24248,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3096,
-				'y': 0.865,
-				'z': - 0.3948
+				'x': 0.6427,
+				'y': 0.6621,
+				'z': - 0.3854
 			},
 			'orthogVtr': {
-				'x': 0.932,
-				'y': - 0.3583,
-				'z': - 0.0541
+				'x': 0.7426,
+				'y': - 0.6621,
+				'z': 0.1011
 			},
 			'minZoom': 0.5
 		}
@@ -24832,14 +24273,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0274,
-				'y': - 0.5825,
-				'z': - 0.8124
+				'x': - 0.0274,
+				'y': 0.5825,
+				'z': 0.8124
 			},
 			'orthogVtr': {
-				'x': - 0.683,
-				'y': 0.5825,
-				'z': - 0.4407
+				'x': 0.683,
+				'y': - 0.5825,
+				'z': 0.4407
 			},
 			'minZoom': 0.5
 		}
@@ -24857,14 +24298,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9545,
-				'y': 0.2826,
-				'z': 0.0957
+				'x': - 0.9545,
+				'y': - 0.2826,
+				'z': - 0.0957
 			},
 			'orthogVtr': {
-				'x': 0.1299,
-				'y': - 0.6822,
-				'z': 0.7195
+				'x': - 0.1299,
+				'y': 0.6822,
+				'z': - 0.7195
 			},
 			'minZoom': 0.5
 		}
@@ -24980,14 +24421,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2018,
-				'y': 0.9772,
-				'z': - 0.066
+				'x': - 0.0675,
+				'y': 0.9028,
+				'z': - 0.4247
 			},
 			'orthogVtr': {
-				'x': 0.3108,
-				'y': 0,
-				'z': - 0.9505
+				'x': 0.3644,
+				'y': - 0.374,
+				'z': - 0.8529
 			},
 			'minZoom': 0.5
 		}
@@ -25030,14 +24471,14 @@ let allStars =
 		'serialNo': 626,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8047,
-				'y': 0.4187,
-				'z': - 0.4208
+				'x': - 0.1778,
+				'y': - 0.3205,
+				'z': 0.9304
 			},
 			'orthogVtr': {
-				'x': 0.5257,
-				'y': 0.1734,
-				'z': - 0.8328
+				'x': - 0.9447,
+				'y': 0.3205,
+				'z': - 0.0701
 			},
 			'minZoom': 0.5
 		}
@@ -25168,14 +24609,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8563,
-				'y': - 0.3517,
-				'z': - 0.3782
+				'x': - 0.5193,
+				'y': - 0.8492,
+				'z': 0.0959
 			},
 			'orthogVtr': {
-				'x': 0.1218,
-				'y': - 0.8492,
-				'z': 0.5139
+				'x': 0.6916,
+				'y': - 0.3517,
+				'z': 0.6308
 			},
 			'minZoom': 0.5
 		}
@@ -25193,14 +24634,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0172,
-				'y': 0.9966,
-				'z': 0.0806
+				'x': 0.3902,
+				'y': 0.9207,
+				'z': - 0.0053
 			},
 			'orthogVtr': {
-				'x': 0.978,
-				'y': 0,
-				'z': - 0.2084
+				'x': 0.897,
+				'y': - 0.3814,
+				'z': - 0.2234
 			},
 			'minZoom': 0.5
 		}
@@ -25279,16 +24720,16 @@ let allStars =
 		'serialNo': 635,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0277,
-				'y': - 0.7937,
-				'z': 0.6076
+				'x': 0.7478,
+				'y': 0,
+				'z': - 0.6639
 			},
 			'orthogVtr': {
-				'x': - 0.8209,
-				'y': 0.3288,
-				'z': 0.4669
+				'x': 0.3398,
+				'y': - 0.8591,
+				'z': 0.3827
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -25378,14 +24819,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8332,
-				'y': 0.3301,
-				'z': 0.4436
+				'x': - 0.2058,
+				'y': - 0.4668,
+				'z': - 0.86
 			},
 			'orthogVtr': {
-				'x': 0.5421,
-				'y': - 0.3301,
-				'z': - 0.7727
+				'x': - 0.9725,
+				'y': 0,
+				'z': 0.2328
 			},
 			'minZoom': 0.5
 		}
@@ -25441,14 +24882,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8979,
-				'y': - 0.3629,
-				'z': 0.2491
+				'x': 0.9206,
+				'y': 0,
+				'z': 0.3906
 			},
 			'orthogVtr': {
-				'x': - 0.2379,
-				'y': - 0.8762,
-				'z': - 0.4192
+				'x': 0.1239,
+				'y': - 0.9484,
+				'z': - 0.2919
 			},
 			'minZoom': 0.5
 		}
@@ -25491,14 +24932,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1747,
-				'y': 0.9236,
-				'z': - 0.3413
+				'x': 0.4623,
+				'y': - 0.3826,
+				'z': 0.7999
 			},
 			'orthogVtr': {
-				'x': 0.4791,
-				'y': 0.3826,
-				'z': 0.79
+				'x': - 0.2152,
+				'y': - 0.9236,
+				'z': - 0.3173
 			},
 			'minZoom': 0.5
 		}
@@ -25566,14 +25007,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1186,
-				'y': - 0.3385,
-				'z': 0.9334
+				'x': 0.5337,
+				'y': 0.6256,
+				'z': 0.569
 			},
 			'orthogVtr': {
-				'x': - 0.5286,
-				'y': - 0.8173,
-				'z': - 0.2293
+				'x': - 0.0927,
+				'y': - 0.6256,
+				'z': 0.7747
 			},
 			'minZoom': 0.5
 		}
@@ -25591,14 +25032,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4499,
-				'y': 0.1524,
-				'z': 0.88
+				'x': - 0.6504,
+				'y': 0.1992,
+				'z': 0.733
 			},
 			'orthogVtr': {
-				'x': 0.8904,
-				'y': - 0.1524,
-				'z': - 0.4289
+				'x': 0.7564,
+				'y': 0.0825,
+				'z': 0.6488
 			},
 			'minZoom': 0.5
 		}
@@ -25616,14 +25057,14 @@ let allStars =
 		'serialNo': 648,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8361,
-				'y': 0.4603,
-				'z': 0.2986
+				'x': - 0.6357,
+				'y': 0.6509,
+				'z': - 0.415
 			},
 			'orthogVtr': {
-				'x': - 0.0629,
-				'y': 0.4603,
-				'z': - 0.8856
+				'x': 0.5467,
+				'y': 0,
+				'z': - 0.8373
 			},
 			'minZoom': 0.5
 		}
@@ -25640,14 +25081,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.623,
+				'y': 0.7737,
+				'z': - 0.1153
+			},
+			'orthogVtr': {
 				'x': 0.2278,
 				'y': 0.3205,
 				'z': 0.9195
-			},
-			'orthogVtr': {
-				'x': 0.623,
-				'y': - 0.7737,
-				'z': 0.1153
 			},
 			'minZoom': 0.5
 		}
@@ -25714,14 +25155,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7756,
-				'y': 0.6226,
-				'z': - 0.1039
+				'x': 0.8424,
+				'y': 0.4765,
+				'z': 0.2516
 			},
 			'orthogVtr': {
-				'x': - 0.3288,
-				'y': 0.2579,
-				'z': - 0.9085
+				'x': - 0.0069,
+				'y': 0.4765,
+				'z': - 0.8791
 			},
 			'minZoom': 0.5
 		}
@@ -25764,14 +25205,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0171,
-				'y': 0.9748,
-				'z': 0.2223
+				'x': - 0.9277,
+				'y': 0.3731,
+				'z': 0.0142
 			},
 			'orthogVtr': {
-				'x': 0.9971,
-				'y': 0,
-				'z': 0.0767
+				'x': 0.3658,
+				'y': 0.9006,
+				'z': 0.2347
 			},
 			'minZoom': 0.5
 		}
@@ -25863,14 +25304,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5061,
-				'y': - 0.5811,
-				'z': - 0.6373
+				'x': 0.5061,
+				'y': 0.5811,
+				'z': 0.6373
 			},
 			'orthogVtr': {
-				'x': - 0.8063,
-				'y': 0.5811,
-				'z': 0.1105
+				'x': 0.8063,
+				'y': - 0.5811,
+				'z': - 0.1105
 			},
 			'minZoom': 1.8
 		}
@@ -25912,14 +25353,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3681,
-				'y': 0.4507,
-				'z': 0.8132
-			},
-			'orthogVtr': {
 				'x': - 0.8802,
 				'y': 0.4507,
 				'z': 0.1486
+			},
+			'orthogVtr': {
+				'x': - 0.3681,
+				'y': - 0.4507,
+				'z': - 0.8132
 			},
 			'minZoom': 0.5
 		}
@@ -25961,14 +25402,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.278,
-				'y': - 0.5395,
-				'z': - 0.7948
+				'x': - 0.6704,
+				'y': 0.7049,
+				'z': - 0.2315
 			},
 			'orthogVtr': {
-				'x': - 0.6105,
-				'y': 0.5395,
-				'z': - 0.5798
+				'x': - 0.0232,
+				'y': 0.292,
+				'z': 0.9561
 			},
 			'minZoom': 1.8
 		}
@@ -26109,14 +25550,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8997,
-				'y': 0,
-				'z': 0.4365
+				'x': - 0.3948,
+				'y': 0.4408,
+				'z': - 0.8061
 			},
 			'orthogVtr': {
-				'x': 0.3413,
-				'y': 0.6233,
-				'z': - 0.7035
+				'x': - 0.8775,
+				'y': - 0.4408,
+				'z': 0.1888
 			},
 			'minZoom': 0.5
 		}
@@ -26134,14 +25575,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4044,
+				'x': - 0.1381,
 				'y': 0.9044,
-				'z': - 0.1361
+				'z': 0.4037
 			},
 			'orthogVtr': {
-				'x': - 0.5997,
-				'y': 0.3746,
-				'z': 0.7071
+				'x': - 0.71,
+				'y': - 0.3746,
+				'z': 0.5963
 			},
 			'minZoom': 0.5
 		}
@@ -26183,14 +25624,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1098,
-				'y': - 0.6757,
-				'z': 0.729
+				'x': - 0.7678,
+				'y': 0,
+				'z': - 0.6406
 			},
 			'orthogVtr': {
-				'x': 0.8766,
-				'y': 0.2799,
-				'z': 0.3915
+				'x': - 0.4369,
+				'y': - 0.7314,
+				'z': 0.5237
 			},
 			'minZoom': 1.8
 		}
@@ -26208,14 +25649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3584,
-				'y': 0.3777,
-				'z': 0.8537
-			},
-			'orthogVtr': {
 				'x': - 0.3039,
 				'y': 0.9119,
 				'z': - 0.2759
+			},
+			'orthogVtr': {
+				'x': - 0.3584,
+				'y': - 0.3777,
+				'z': - 0.8537
 			},
 			'minZoom': 0.5
 		}
@@ -26233,14 +25674,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6018,
-				'y': 0.3703,
-				'z': 0.7076
-			},
-			'orthogVtr': {
 				'x': - 0.7909,
 				'y': - 0.1534,
 				'z': - 0.5924
+			},
+			'orthogVtr': {
+				'x': 0.6018,
+				'y': - 0.3703,
+				'z': - 0.7076
 			},
 			'minZoom': 0.5
 		}
@@ -26258,14 +25699,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8274,
-				'y': - 0.3559,
-				'z': - 0.4344
+				'x': - 0.218,
+				'y': - 0.93,
+				'z': 0.2961
 			},
 			'orthogVtr': {
-				'x': 0.1068,
-				'y': - 0.8592,
-				'z': 0.5004
+				'x': 0.8053,
+				'y': 0,
+				'z': 0.5929
 			},
 			'minZoom': 0.5
 		}
@@ -26357,14 +25798,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.48,
+				'x': 0.2429,
 				'y': 0.8505,
-				'z': 0.2151
+				'z': 0.4665
 			},
 			'orthogVtr': {
-				'x': - 0.8235,
-				'y': - 0.3523,
-				'z': - 0.4447
+				'x': - 0.9217,
+				'y': 0.3523,
+				'z': - 0.1624
 			},
 			'minZoom': 0.5
 		}
@@ -26382,16 +25823,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7344,
-				'y': - 0.6189,
-				'z': - 0.2787
+				'x': 0.4778,
+				'y': - 0.6699,
+				'z': - 0.5682
 			},
 			'orthogVtr': {
-				'x': - 0.5243,
-				'y': - 0.2564,
-				'z': - 0.8121
+				'x': - 0.7654,
+				'y': 0,
+				'z': - 0.6436
 			},
-			'minZoom': 1.3
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -26432,14 +25873,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0104,
-				'y': 0.246,
-				'z': 0.9692
+				'x': 0.2922,
+				'y': 0,
+				'z': 0.9564
 			},
 			'orthogVtr': {
-				'x': 0.7887,
-				'y': - 0.5939,
-				'z': 0.1592
+				'x': 0.7326,
+				'y': - 0.6428,
+				'z': - 0.2238
 			},
 			'minZoom': 0.5
 		}
@@ -26531,29 +25972,29 @@ let allStars =
 		'serialNo': 685,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7447,
-				'y': 0,
-				'z': - 0.6674
+				'x': - 0.4569,
+				'y': 0.8872,
+				'z': 0.0636
 			},
 			'orthogVtr': {
-				'x': 0.1861,
-				'y': - 0.9603,
-				'z': 0.2076
+				'x': 0.6168,
+				'y': 0.3675,
+				'z': - 0.6961
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.7447,
-				'y': 0,
-				'z': - 0.6674
+				'x': - 0.4569,
+				'y': 0.8872,
+				'z': 0.0636
 			},
 			'orthogVtr': {
-				'x': 0.1861,
-				'y': - 0.9603,
-				'z': 0.2076
+				'x': 0.6168,
+				'y': 0.3675,
+				'z': - 0.6961
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -26568,14 +26009,14 @@ let allStars =
 		'serialNo': 686,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9155,
-				'y': 0.389,
-				'z': - 0.1029
+				'x': - 0.947,
+				'y': 0.2105,
+				'z': 0.2426
 			},
 			'orthogVtr': {
-				'x': 0.2645,
-				'y': 0.389,
-				'z': - 0.8824
+				'x': - 0.1059,
+				'y': 0.5083,
+				'z': - 0.8546
 			},
 			'minZoom': 0.5
 		}
@@ -26593,14 +26034,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.0478,
+				'y': 0.2779,
+				'z': 0.9594
+			},
+			'orthogVtr': {
 				'x': 0.7051,
 				'y': 0.6709,
 				'z': - 0.2295
-			},
-			'orthogVtr': {
-				'x': - 0.0478,
-				'y': - 0.2779,
-				'z': - 0.9594
 			},
 			'minZoom': 0.5
 		}
@@ -26618,14 +26059,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3909,
-				'y': 0,
-				'z': 0.9204
+				'x': 0.0604,
+				'y': - 0.6051,
+				'z': 0.7939
 			},
 			'orthogVtr': {
-				'x': 0.4763,
-				'y': - 0.8557,
-				'z': 0.2023
+				'x': 0.6132,
+				'y': - 0.6051,
+				'z': - 0.5078
 			},
 			'minZoom': 0.5
 		}
@@ -26692,14 +26133,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.889,
-				'y': - 0.3318,
-				'z': - 0.3155
+				'x': 0.7487,
+				'y': - 0.6131,
+				'z': - 0.252
 			},
 			'orthogVtr': {
-				'x': - 0.4422,
-				'y': 0.8011,
-				'z': 0.4035
+				'x': - 0.6521,
+				'y': - 0.6131,
+				'z': - 0.4459
 			},
 			'minZoom': 0.5
 		}
@@ -26766,14 +26207,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5338,
-				'y': - 0.3236,
-				'z': 0.7812
+				'x': 0.4953,
+				'y': 0.8456,
+				'z': 0.1989
 			},
 			'orthogVtr': {
-				'x': 0.315,
-				'y': 0.7813,
-				'z': 0.5389
+				'x': 0.3727,
+				'y': 0,
+				'z': - 0.928
 			},
 			'minZoom': 0.5
 		}
@@ -26815,14 +26256,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7243,
-				'y': - 0.6885,
-				'z': 0.037
+				'x': - 0.9251,
+				'y': - 0.3726,
+				'z': - 0.073
 			},
 			'orthogVtr': {
-				'x': 0.6689,
-				'y': - 0.6885,
-				'z': 0.2802
+				'x': 0.3408,
+				'y': - 0.8996,
+				'z': 0.273
 			},
 			'minZoom': 0.5
 		}
@@ -26914,14 +26355,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3156,
-				'y': 0.9238,
-				'z': - 0.2165
+				'x': - 0.5785,
+				'y': 0.7071,
+				'z': - 0.4066
 			},
 			'orthogVtr': {
-				'x': - 0.7498,
-				'y': - 0.3827,
-				'z': - 0.5398
+				'x': - 0.5719,
+				'y': - 0.7071,
+				'z': - 0.4158
 			},
 			'minZoom': 0.5
 		}
@@ -26939,14 +26380,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3462,
-				'y': 0.2782,
-				'z': 0.896
+				'x': - 0.0915,
+				'y': 0,
+				'z': 0.9958
 			},
 			'orthogVtr': {
-				'x': - 0.5968,
-				'y': 0.6716,
-				'z': - 0.4391
+				'x': - 0.6838,
+				'y': 0.7269,
+				'z': - 0.0628
 			},
 			'minZoom': 0.5
 		}
@@ -27054,14 +26495,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0039,
-				'y': 0.6954,
-				'z': 0.7186
+				'x': 0.3863,
+				'y': 0.6425,
+				'z': 0.6618
 			},
 			'orthogVtr': {
-				'x': - 1,
-				'y': 0,
-				'z': 0.0054
+				'x': - 0.9224,
+				'y': 0.2661,
+				'z': 0.28
 			},
 			'minZoom': 0.5
 		}
@@ -27103,14 +26544,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0222,
-				'y': - 0.9238,
-				'z': 0.3823
+				'x': - 0.057,
+				'y': - 0.707,
+				'z': 0.7049
 			},
 			'orthogVtr': {
-				'x': 0.0953,
-				'y': - 0.3826,
-				'z': - 0.919
+				'x': 0.0796,
+				'y': - 0.707,
+				'z': - 0.7027
 			},
 			'minZoom': 0.5
 		}
@@ -27127,14 +26568,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.89,
-				'y': 0.3906,
-				'z': - 0.2351
+				'x': - 0.5791,
+				'y': 0,
+				'z': - 0.8152
 			},
 			'orthogVtr': {
-				'x': - 0.071,
-				'y': 0.3906,
-				'z': 0.9178
+				'x': - 0.6796,
+				'y': 0.5524,
+				'z': 0.4828
 			},
 			'minZoom': 1.8
 		}
@@ -27201,14 +26642,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6635,
-				'y': - 0.3112,
-				'z': - 0.6804
+				'x': 0.3814,
+				'y': - 0.1684,
+				'z': - 0.9089
 			},
 			'orthogVtr': {
-				'x': - 0.6053,
-				'y': 0.3112,
-				'z': - 0.7327
+				'x': - 0.8131,
+				'y': 0.4066,
+				'z': - 0.4165
 			},
 			'minZoom': 1.8
 		}
@@ -27325,14 +26766,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5514,
-				'y': 0.707,
-				'z': - 0.4429
+				'x': 0.7682,
+				'y': 0,
+				'z': - 0.6402
 			},
 			'orthogVtr': {
-				'x': 0.535,
-				'y': - 0.707,
-				'z': - 0.4626
+				'x': - 0.0116,
+				'y': - 0.9998,
+				'z': - 0.0139
 			},
 			'minZoom': 0.5
 		}
@@ -27376,14 +26817,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6085,
-				'y': 0,
-				'z': 0.7936
+				'x': 0.9881,
+				'y': - 0.077,
+				'z': 0.1334
 			},
 			'orthogVtr': {
-				'x': 0.7888,
-				'y': - 0.1089,
-				'z': - 0.6049
+				'x': 0.1275,
+				'y': - 0.077,
+				'z': - 0.9888
 			},
 			'minZoom': 0.5
 		}
@@ -27426,14 +26867,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1133,
-				'y': - 0.9418,
-				'z': 0.3164
+				'x': - 0.465,
+				'y': - 0.8701,
+				'z': 0.1633
 			},
 			'orthogVtr': {
-				'x': 0.9415,
-				'y': 0,
-				'z': 0.3371
+				'x': 0.8264,
+				'y': - 0.3604,
+				'z': 0.4325
 			},
 			'minZoom': 0.5
 		}
@@ -27476,16 +26917,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8195,
-				'y': 0.4135,
-				'z': 0.3968
+				'x': - 0.8941,
+				'y': 0.4476,
+				'z': 0.0153
 			},
 			'orthogVtr': {
-				'x': 0.358,
-				'y': - 0.1713,
-				'z': 0.9179
+				'x': 0.0171,
+				'y': 0,
+				'z': 0.9999
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -27501,16 +26942,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2029,
-				'y': - 0.6685,
-				'z': - 0.7155
+				'x': 0.5032,
+				'y': - 0.7236,
+				'z': - 0.4725
 			},
 			'orthogVtr': {
-				'x': - 0.825,
-				'y': 0.2769,
-				'z': - 0.4927
+				'x': - 0.6845,
+				'y': 0,
+				'z': - 0.729
 			},
-			'minZoom': 1.7
+			'minZoom': 2
 		}
 	},
 	{
@@ -27551,14 +26992,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.7303,
+				'y': 0.6155,
+				'z': 0.2964
+			},
+			'orthogVtr': {
 				'x': - 0.6803,
 				'y': 0.6155,
 				'z': 0.398
-			},
-			'orthogVtr': {
-				'x': - 0.7303,
-				'y': - 0.6155,
-				'z': - 0.2964
 			},
 			'minZoom': 0.5
 		}
@@ -27575,14 +27016,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4162,
-				'y': - 0.6873,
-				'z': 0.5953
+				'x': - 0.6287,
+				'y': - 0.3719,
+				'z': 0.6829
 			},
 			'orthogVtr': {
-				'x': 0.638,
-				'y': - 0.6873,
-				'z': - 0.3473
+				'x': 0.4302,
+				'y': - 0.8979,
+				'z': - 0.093
 			},
 			'minZoom': 0.5
 		}
@@ -27649,14 +27090,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5888,
-				'y': 0.6056,
-				'z': 0.5353
+				'x': 0.7679,
+				'y': - 0.6056,
+				'z': 0.2088
 			},
 			'orthogVtr': {
-				'x': 0.4971,
+				'x': 0.0648,
 				'y': - 0.2509,
-				'z': 0.8306
+				'z': - 0.9659
 			},
 			'minZoom': 1.8
 		}
@@ -27699,14 +27140,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0402,
-				'y': - 0.4435,
-				'z': - 0.8954
+				'x': 0.3452,
+				'y': - 0.4098,
+				'z': - 0.8444
 			},
 			'orthogVtr': {
-				'x': - 0.999,
-				'y': 0,
-				'z': 0.0448
+				'x': - 0.9383,
+				'y': - 0.1697,
+				'z': - 0.3012
 			},
 			'minZoom': 0.5
 		}
@@ -27749,14 +27190,14 @@ let allStars =
 		'serialNo': 733,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4297,
-				'y': 0.7468,
-				'z': - 0.5076
+				'x': - 0.9403,
+				'y': 0.3093,
+				'z': - 0.142
 			},
 			'orthogVtr': {
-				'x': 0.9001,
-				'y': 0.3093,
-				'z': - 0.3069
+				'x': 0.3326,
+				'y': 0.7468,
+				'z': - 0.5759
 			},
 			'minZoom': 0.5
 		}
@@ -27783,7 +27224,7 @@ let allStars =
 				'y': - 0.6798,
 				'z': - 0.7318
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -27798,14 +27239,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0905,
-				'y': - 0.2571,
-				'z': 0.9622
+				'x': 0.0905,
+				'y': 0.2571,
+				'z': - 0.9622
 			},
 			'orthogVtr': {
-				'x': - 0.7787,
-				'y': 0.6206,
-				'z': 0.0926
+				'x': 0.7787,
+				'y': - 0.6206,
+				'z': - 0.0926
 			},
 			'minZoom': 0.5
 		}
@@ -27822,14 +27263,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0105,
-				'y': 0.3787,
-				'z': - 0.9255
+				'x': 0.3402,
+				'y': - 0.4948,
+				'z': 0.7997
 			},
 			'orthogVtr': {
-				'x': - 0.9142,
-				'y': 0.3787,
-				'z': 0.1446
+				'x': 0.8486,
+				'y': - 0.2049,
+				'z': - 0.4878
 			},
 			'minZoom': 1.8
 		}
@@ -27946,14 +27387,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8987,
+				'x': 0.945,
 				'y': 0.1573,
-				'z': - 0.4093
+				'z': - 0.2869
 			},
 			'orthogVtr': {
-				'x': - 0.4377,
-				'y': - 0.3797,
-				'z': 0.815
+				'x': - 0.326,
+				'y': 0.3797,
+				'z': - 0.8657
 			},
 			'minZoom': 0.5
 		}
@@ -27971,14 +27412,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3883,
-				'y': - 0.9215,
-				'z': 0.0116
+				'x': - 0.9185,
+				'y': - 0.3817,
+				'z': - 0.1037
 			},
 			'orthogVtr': {
-				'x': - 0.9106,
-				'y': 0.3817,
-				'z': - 0.1583
+				'x': - 0.3694,
+				'y': 0.9215,
+				'z': - 0.1201
 			},
 			'minZoom': 0.5
 		}
@@ -28021,29 +27462,29 @@ let allStars =
 		'serialNo': 744,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6084,
-				'y': - 0.5601,
-				'z': 0.5622
+				'x': - 0.12,
+				'y': 0.7921,
+				'z': - 0.5985
 			},
 			'orthogVtr': {
-				'x': - 0.7782,
-				'y': 0.5601,
-				'z': - 0.2842
+				'x': 0.9805,
+				'y': 0,
+				'z': - 0.1966
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.2643,
-				'y': - 0.7318,
-				'z': 0.6282
+				'x': - 0.12,
+				'y': 0.7921,
+				'z': - 0.5985
 			},
 			'orthogVtr': {
-				'x': - 0.9518,
-				'y': 0.3031,
-				'z': - 0.0474
+				'x': 0.9805,
+				'y': 0,
+				'z': - 0.1966
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -28084,16 +27525,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5603,
-				'y': - 0.2158,
-				'z': 0.7997
+				'x': 0.8311,
+				'y': - 0.1993,
+				'z': 0.5192
 			},
 			'orthogVtr': {
-				'x': 0.819,
-				'y': 0,
-				'z': - 0.5739
+				'x': 0.5422,
+				'y': 0.0826,
+				'z': - 0.8362
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -28108,14 +27549,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6461,
-				'y': - 0.6717,
-				'z': 0.3625
+				'x': - 0.8791,
+				'y': - 0.3635,
+				'z': 0.3082
 			},
 			'orthogVtr': {
-				'x': - 0.7375,
-				'y': 0.6717,
-				'z': - 0.0697
+				'x': - 0.4341,
+				'y': 0.8777,
+				'z': - 0.2031
 			},
 			'minZoom': 0.5
 		}
@@ -28132,14 +27573,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5683,
-				'y': - 0.6746,
-				'z': - 0.4711
+				'x': 0.6076,
+				'y': - 0.3651,
+				'z': - 0.7053
 			},
 			'orthogVtr': {
-				'x': - 0.2158,
-				'y': - 0.6746,
-				'z': 0.7059
+				'x': 0.0182,
+				'y': - 0.8815,
+				'z': 0.4719
 			},
 			'minZoom': 0.5
 		}
@@ -28207,14 +27648,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2926,
-				'y': 0.4411,
-				'z': 0.8484
+				'x': - 0.6357,
+				'y': 0.3376,
+				'z': 0.6941
 			},
 			'orthogVtr': {
-				'x': 0.9548,
-				'y': 0.1827,
-				'z': 0.2343
+				'x': 0.7702,
+				'y': 0.3376,
+				'z': 0.5412
 			},
 			'minZoom': 0.5
 		}
@@ -28305,14 +27746,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7695,
-				'y': 0.6111,
-				'z': - 0.1856
+				'x': - 0.3252,
+				'y': 0.8642,
+				'z': 0.3839
 			},
 			'orthogVtr': {
-				'x': 0.3095,
-				'y': 0.6111,
-				'z': 0.7285
+				'x': 0.763,
+				'y': 0,
+				'z': 0.6464
 			},
 			'minZoom': 0.5
 		}
@@ -28481,14 +27922,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0046,
-				'y': 0.8163,
-				'z': - 0.5776
+				'x': - 0.387,
+				'y': - 0.7542,
+				'z': 0.5305
 			},
 			'orthogVtr': {
-				'x': - 1,
-				'y': 0,
-				'z': - 0.008
+				'x': 0.9221,
+				'y': - 0.3124,
+				'z': 0.2284
 			},
 			'minZoom': 0.5
 		}
@@ -28506,16 +27947,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.7244,
+				'y': - 0.6892,
+				'z': 0.0141
+			},
+			'orthogVtr': {
 				'x': 0.6614,
 				'y': - 0.6892,
 				'z': 0.2958
 			},
-			'orthogVtr': {
-				'x': 0.7244,
-				'y': 0.6892,
-				'z': - 0.0141
-			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -28531,14 +27972,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4931,
-				'y': 0.2063,
-				'z': 0.8452
+				'x': - 0.7198,
+				'y': - 0.3813,
+				'z': - 0.5801
 			},
 			'orthogVtr': {
-				'x': 0.6905,
-				'y': 0.4982,
-				'z': - 0.5245
+				'x': - 0.4492,
+				'y': - 0.3813,
+				'z': 0.808
 			},
 			'minZoom': 0.5
 		}
@@ -28581,14 +28022,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3568,
-				'y': 0.9237,
-				'z': - 0.1398
+				'x': - 0.6375,
+				'y': 0.7069,
+				'z': 0.3063
 			},
 			'orthogVtr': {
-				'x': 0.8378,
-				'y': - 0.3826,
-				'z': - 0.3894
+				'x': 0.6503,
+				'y': 0.7069,
+				'z': - 0.2782
 			},
 			'minZoom': 0.5
 		}
@@ -28606,16 +28047,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3164,
-				'y': 0.6945,
-				'z': 0.6462
+				'x': - 0.5606,
+				'y': 0.7517,
+				'z': 0.3473
 			},
 			'orthogVtr': {
-				'x': 0.7011,
-				'y': - 0.2877,
-				'z': 0.6525
+				'x': 0.5267,
+				'y': 0,
+				'z': 0.8501
 			},
-			'minZoom': 1.3
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -28656,14 +28097,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0722,
-				'y': - 0.9559,
-				'z': 0.2847
+				'x': - 0.4376,
+				'y': 0.8831,
+				'z': - 0.169
 			},
 			'orthogVtr': {
-				'x': 0.9693,
-				'y': 0,
-				'z': - 0.2458
+				'x': - 0.8679,
+				'y': - 0.3658,
+				'z': 0.3361
 			},
 			'minZoom': 0.5
 		}
@@ -28804,14 +28245,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0431,
-				'y': - 0.8176,
-				'z': 0.5741
+				'x': - 0.3418,
+				'y': - 0.7554,
+				'z': 0.559
 			},
 			'orthogVtr': {
-				'x': 0.9972,
-				'y': 0,
-				'z': - 0.0748
+				'x': 0.9378,
+				'y': - 0.3129,
+				'z': 0.1506
 			},
 			'minZoom': 0.5
 		}
@@ -28878,14 +28319,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4925,
-				'y': 0.8374,
-				'z': - 0.2371
-			},
-			'orthogVtr': {
 				'x': - 0.814,
 				'y': - 0.3469,
 				'z': 0.4659
+			},
+			'orthogVtr': {
+				'x': 0.4925,
+				'y': - 0.8374,
+				'z': 0.2371
 			},
 			'minZoom': 0.5
 		}
@@ -28903,14 +28344,14 @@ let allStars =
 		'serialNo': 778,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5989,
-				'y': 0.7547,
-				'z': 0.2679
+				'x': 0.8641,
+				'y': 0,
+				'z': - 0.5033
 			},
 			'orthogVtr': {
-				'x': 0.6872,
-				'y': - 0.3126,
-				'z': - 0.6558
+				'x': - 0.2903,
+				'y': - 0.8168,
+				'z': - 0.4985
 			},
 			'minZoom': 0.5
 		}
@@ -28928,14 +28369,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0301,
-				'y': 0.9194,
-				'z': 0.3921
+				'x': - 0.3042,
+				'y': 0,
+				'z': - 0.9526
 			},
 			'orthogVtr': {
-				'x': 0.3168,
-				'y': - 0.3808,
-				'z': 0.8687
+				'x': - 0.0935,
+				'y': 0.9952,
+				'z': 0.0298
 			},
 			'minZoom': 0.5
 		}
@@ -28953,14 +28394,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1136,
-				'y': 0,
-				'z': - 0.9935
+				'x': - 0.1277,
+				'y': - 0.3027,
+				'z': - 0.9445
 			},
 			'orthogVtr': {
-				'x': - 0.6078,
-				'y': - 0.791,
-				'z': - 0.0695
+				'x': - 0.605,
+				'y': - 0.7308,
+				'z': 0.316
 			},
 			'minZoom': 0.5
 		}
@@ -28977,14 +28418,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.266,
-				'y': - 0.8651,
-				'z': - 0.4253
+				'x': - 0.1441,
+				'y': - 0.6621,
+				'z': - 0.7354
 			},
 			'orthogVtr': {
-				'x': - 0.2657,
-				'y': - 0.3583,
-				'z': 0.895
+				'x': - 0.3472,
+				'y': - 0.6621,
+				'z': 0.6641
 			},
 			'minZoom': 0.5
 		}
@@ -29075,14 +28516,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3725,
-				'y': - 0.9209,
-				'z': - 0.1145
+				'x': - 0.0086,
+				'y': - 0.9968,
+				'z': - 0.0794
 			},
 			'orthogVtr': {
-				'x': 0.9218,
-				'y': 0.3815,
-				'z': - 0.0689
+				'x': 0.9942,
+				'y': 0,
+				'z': - 0.1075
 			},
 			'minZoom': 0.5
 		}
@@ -29150,14 +28591,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8885,
-				'y': - 0.357,
-				'z': - 0.2884
+				'x': - 0.9863,
+				'y': 0,
+				'z': - 0.1649
 			},
 			'orthogVtr': {
-				'x': - 0.4324,
-				'y': 0.8618,
-				'z': 0.2654
+				'x': - 0.0594,
+				'y': 0.9328,
+				'z': 0.3556
 			},
 			'minZoom': 0.5
 		}
@@ -29214,14 +28655,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4785,
-				'y': 0,
-				'z': - 0.8781
+				'x': - 0.7688,
+				'y': - 0.6392,
+				'z': - 0.0168
 			},
 			'orthogVtr': {
-				'x': - 0.634,
-				'y': - 0.6919,
-				'z': 0.3455
+				'x': 0.1995,
+				'y': - 0.2648,
+				'z': 0.9434
 			},
 			'minZoom': 0.5
 		}
@@ -29239,27 +28680,27 @@ let allStars =
 		'serialNo': 791,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7299,
-				'y': - 0.6743,
-				'z': - 0.1118
+				'x': 0.1294,
+				'y': - 0.9536,
+				'z': 0.2718
 			},
 			'orthogVtr': {
-				'x': - 0.5469,
-				'y': - 0.6743,
-				'z': 0.4962
+				'x': - 0.9029,
+				'y': 0,
+				'z': 0.4299
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.4651,
+				'x': - 0.226,
 				'y': - 0.881,
-				'z': 0.0866
+				'z': 0.4156
 			},
 			'orthogVtr': {
-				'x': - 0.7846,
-				'y': - 0.3649,
-				'z': 0.5012
+				'x': - 0.8837,
+				'y': 0.3649,
+				'z': 0.2931
 			},
 			'minZoom': 0.5
 		}
@@ -29325,14 +28766,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.593,
-				'y': 0.7065,
-				'z': 0.3862
+				'x': 0.0205,
+				'y': 0.9992,
+				'z': 0.0343
 			},
 			'orthogVtr': {
-				'x': - 0.6219,
-				'y': - 0.7065,
-				'z': 0.3377
+				'x': - 0.859,
+				'y': 0,
+				'z': 0.5119
 			},
 			'minZoom': 1.8
 		}
@@ -29350,14 +28791,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4853,
-				'y': 0.4134,
-				'z': 0.7704
+				'x': - 0.1246,
+				'y': 0.382,
+				'z': 0.9157
 			},
 			'orthogVtr': {
-				'x': - 0.8461,
-				'y': 0,
-				'z': - 0.533
+				'x': - 0.9674,
+				'y': 0.1582,
+				'z': - 0.1976
 			},
 			'minZoom': 0.5
 		}
@@ -29374,14 +28815,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7118,
-				'y': - 0.3612,
-				'z': 0.6025
+				'x': - 0.8439,
+				'y': 0,
+				'z': 0.5366
 			},
 			'orthogVtr': {
-				'x': 0.4868,
-				'y': - 0.872,
-				'z': 0.0523
+				'x': 0.1773,
+				'y': - 0.9438,
+				'z': 0.2789
 			},
 			'minZoom': 0.5
 		}
@@ -29399,14 +28840,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4605,
-				'y': 0.5311,
-				'z': 0.7113
+				'x': 0.707,
+				'y': 0.5749,
+				'z': 0.412
 			},
 			'orthogVtr': {
-				'x': 0.7357,
-				'y': 0.22,
-				'z': - 0.6406
+				'x': 0.5035,
+				'y': 0,
+				'z': - 0.864
 			},
 			'minZoom': 0.5
 		}
@@ -29449,14 +28890,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8493,
-				'y': 0.2739,
-				'z': 0.4513
+				'x': 0.5862,
+				'y': 0.3579,
+				'z': 0.7269
 			},
 			'orthogVtr': {
-				'x': 0.5187,
-				'y': - 0.2739,
-				'z': - 0.8099
+				'x': 0.8042,
+				'y': - 0.1482,
+				'z': - 0.5756
 			},
 			'minZoom': 0.5
 		}
@@ -29474,14 +28915,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1554,
-				'y': - 0.8305,
-				'z': 0.5349
+				'x': - 0.4873,
+				'y': - 0.6357,
+				'z': 0.5987
 			},
 			'orthogVtr': {
-				'x': 0.8983,
-				'y': - 0.344,
-				'z': - 0.2732
+				'x': 0.7705,
+				'y': - 0.6357,
+				'z': - 0.0477
 			},
 			'minZoom': 0.5
 		}
@@ -29524,14 +28965,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9381,
-				'y': 0.3307,
-				'z': - 0.1033
+				'x': 0.156,
+				'y': 0.8641,
+				'z': 0.4785
 			},
 			'orthogVtr': {
-				'x': - 0.2197,
-				'y': 0.7983,
-				'z': 0.5607
+				'x': - 0.9507,
+				'y': 0,
+				'z': 0.31
 			},
 			'minZoom': 0.5
 		}
@@ -29574,14 +29015,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.663,
-				'y': 0.635,
-				'z': - 0.3966
+				'x': - 0.0547,
+				'y': - 0.898,
+				'z': 0.4365
 			},
 			'orthogVtr': {
-				'x': 0.7403,
-				'y': 0.635,
-				'z': - 0.2208
+				'x': - 0.9922,
+				'y': 0,
+				'z': - 0.1243
 			},
 			'minZoom': 0.5
 		}
@@ -29649,14 +29090,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2511,
-				'y': - 0.712,
-				'z': - 0.6558
+				'x': 0.5154,
+				'y': - 0.7706,
+				'z': - 0.3749
 			},
 			'orthogVtr': {
-				'x': - 0.7407,
-				'y': 0.2949,
-				'z': - 0.6037
+				'x': - 0.5882,
+				'y': 0,
+				'z': - 0.8087
 			},
 			'minZoom': 0.5
 		}
@@ -29699,14 +29140,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9761,
-				'y': 0,
-				'z': 0.2175
+				'x': - 0.9688,
+				'y': 0.2269,
+				'z': - 0.0999
 			},
 			'orthogVtr': {
-				'x': 0.1751,
-				'y': - 0.5929,
-				'z': 0.786
+				'x': - 0.2117,
+				'y': - 0.5477,
+				'z': 0.8094
 			},
 			'minZoom': 0.5
 		}
@@ -29748,14 +29189,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.641,
-				'y': 0.7014,
-				'z': 0.3118
+				'x': 0.0695,
+				'y': 0.9919,
+				'z': - 0.1063
 			},
 			'orthogVtr': {
-				'x': 0.5426,
-				'y': - 0.7014,
-				'z': 0.4622
+				'x': 0.837,
+				'y': 0,
+				'z': 0.5473
 			},
 			'minZoom': 0.5
 		}
@@ -29772,14 +29213,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6314,
-				'y': - 0.2914,
-				'z': 0.7186
+				'x': - 0.3344,
+				'y': - 0.5385,
+				'z': 0.7734
 			},
 			'orthogVtr': {
-				'x': 0.6505,
-				'y': - 0.7036,
-				'z': 0.2862
+				'x': 0.8426,
+				'y': - 0.5385,
+				'z': - 0.0106
 			},
 			'minZoom': 1.8
 		}
@@ -29821,14 +29262,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0981,
-				'y': - 0.2339,
-				'z': 0.9673
+				'x': - 0.4058,
+				'y': 0,
+				'z': 0.914
 			},
 			'orthogVtr': {
-				'x': - 0.8236,
-				'y': 0.5647,
-				'z': 0.0531
+				'x': - 0.7234,
+				'y': 0.6113,
+				'z': - 0.3211
 			},
 			'minZoom': 0.5
 		}
@@ -29870,14 +29311,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3824,
-				'y': - 0.9236,
-				'z': 0.0255
+				'x': 0.0003,
+				'y': - 0.9997,
+				'z': 0.0229
 			},
 			'orthogVtr': {
-				'x': - 0.9239,
-				'y': 0.3826,
-				'z': 0.0019
+				'x': - 0.9999,
+				'y': 0,
+				'z': 0.0115
 			},
 			'minZoom': 0.5
 		}
@@ -29920,16 +29361,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0526,
-				'y': 0.9497,
-				'z': - 0.3087
+				'x': 0.3286,
+				'y': 0.8774,
+				'z': - 0.3495
 			},
 			'orthogVtr': {
-				'x': - 0.9858,
-				'y': 0,
-				'z': 0.168
+				'x': - 0.9309,
+				'y': 0.3634,
+				'z': 0.037
 			},
-			'minZoom': 1.3
+			'minZoom': 0.7
 		}
 	},
 	{
@@ -29945,16 +29386,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1427,
-				'y': 0.8959,
-				'z': - 0.4208
+				'x': 0.2305,
+				'y': 0.8277,
+				'z': - 0.5117
 			},
 			'orthogVtr': {
-				'x': - 0.947,
-				'y': 0,
-				'z': 0.3213
+				'x': - 0.9295,
+				'y': 0.3428,
+				'z': 0.1358
 			},
-			'minZoom': 2
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -29970,14 +29411,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2865,
-				'y': - 0.3509,
-				'z': - 0.8915
+				'x': - 0.1751,
+				'y': 0.6485,
+				'z': - 0.7408
 			},
 			'orthogVtr': {
-				'x': 0.3082,
-				'y': - 0.8473,
-				'z': 0.4326
+				'x': 0.3827,
+				'y': - 0.6485,
+				'z': - 0.6581
 			},
 			'minZoom': 0.5
 		}
@@ -30033,14 +29474,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5651,
-				'y': 0.7045,
-				'z': - 0.4294
+				'x': 0.7412,
+				'y': 0,
+				'z': - 0.6713
 			},
 			'orthogVtr': {
-				'x': 0.483,
-				'y': - 0.7045,
-				'z': - 0.52
+				'x': - 0.058,
+				'y': - 0.9963,
+				'z': - 0.0641
 			},
 			'minZoom': 0.5
 		}
@@ -30107,14 +29548,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5103,
-				'y': - 0.6915,
-				'z': 0.5112
+				'x': 0.2142,
+				'y': - 0.9035,
+				'z': 0.3712
 			},
 			'orthogVtr': {
-				'x': 0.6722,
-				'y': 0.6915,
-				'z': 0.2644
+				'x': 0.8164,
+				'y': 0.3743,
+				'z': 0.4399
 			},
 			'minZoom': 0.5
 		}
@@ -30132,14 +29573,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8528,
-				'y': - 0.3793,
-				'z': - 0.359
+				'x': - 0.6768,
+				'y': - 0.7008,
+				'z': - 0.2254
 			},
 			'orthogVtr': {
-				'x': 0.2903,
-				'y': - 0.9157,
-				'z': 0.2779
+				'x': 0.5945,
+				'y': - 0.7008,
+				'z': 0.3942
 			},
 			'minZoom': 0.5
 		}
@@ -30181,14 +29622,14 @@ let allStars =
 		'serialNo': 828,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3147,
-				'y': 0.8457,
-				'z': - 0.4309
+				'x': - 0.5998,
+				'y': 0.7814,
+				'z': - 0.1724
 			},
 			'orthogVtr': {
-				'x': 0.8076,
-				'y': 0,
-				'z': - 0.5898
+				'x': 0.6257,
+				'y': 0.3236,
+				'z': - 0.7098
 			},
 			'minZoom': 0.5
 		}
@@ -30206,14 +29647,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3206,
-				'y': - 0.5873,
-				'z': - 0.7432
+				'x': - 0.6218,
+				'y': 0,
+				'z': - 0.7832
 			},
 			'orthogVtr': {
-				'x': - 0.8059,
-				'y': 0.2433,
-				'z': - 0.5398
+				'x': - 0.6046,
+				'y': 0.6357,
+				'z': 0.48
 			},
 			'minZoom': 0.5
 		}
@@ -30231,14 +29672,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2028,
-				'y': - 0.9156,
-				'z': 0.3472
+				'x': 0.2441,
+				'y': - 0.7008,
+				'z': 0.6703
 			},
 			'orthogVtr': {
-				'x': 0.1484,
-				'y': 0.3793,
-				'z': 0.9133
+				'x': 0.0595,
+				'y': 0.7008,
+				'z': 0.7109
 			},
 			'minZoom': 0.5
 		}
@@ -30281,14 +29722,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9414,
-				'y': 0,
-				'z': - 0.3374
+				'x': 0.9558,
+				'y': 0.2851,
+				'z': 0.0715
 			},
 			'orthogVtr': {
-				'x': - 0.225,
-				'y': - 0.7451,
-				'z': 0.6278
+				'x': - 0.1523,
+				'y': 0.6884,
+				'z': - 0.7091
 			},
 			'minZoom': 0.5
 		}
@@ -30331,14 +29772,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.18,
-				'y': 0.6692,
-				'z': - 0.7209
+				'x': 0.0608,
+				'y': 0.3622,
+				'z': - 0.9301
 			},
 			'orthogVtr': {
-				'x': - 0.2757,
-				'y': - 0.6692,
-				'z': - 0.69
+				'x': - 0.3236,
+				'y': - 0.8744,
+				'z': - 0.3616
 			},
 			'minZoom': 0.5
 		}
@@ -30355,14 +29796,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6281,
-				'y': - 0.3068,
-				'z': 0.7151
+				'x': - 0.8892,
+				'y': 0.3068,
+				'z': 0.3394
 			},
 			'orthogVtr': {
-				'x': 0.6294,
+				'x': 0.0009,
 				'y': - 0.7406,
-				'z': 0.2351
+				'z': 0.6719
 			},
 			'minZoom': 1.8
 		}
@@ -30379,14 +29820,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1527,
-				'y': 0.925,
-				'z': - 0.3479
+				'x': - 0.4915,
+				'y': 0.8546,
+				'z': - 0.1676
 			},
 			'orthogVtr': {
-				'x': - 0.9157,
-				'y': 0,
-				'z': 0.4019
+				'x': - 0.7875,
+				'y': - 0.354,
+				'z': 0.5045
 			},
 			'minZoom': 1.8
 		}
@@ -30429,16 +29870,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0003,
-				'y': 0.7111,
-				'z': - 0.703
+				'x': 0.3472,
+				'y': 0.5443,
+				'z': - 0.7637
 			},
 			'orthogVtr': {
-				'x': - 0.9079,
-				'y': 0.2946,
-				'z': 0.2983
+				'x': - 0.8389,
+				'y': 0.5443,
+				'z': 0.0065
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -30454,14 +29895,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3176,
-				'y': 0,
-				'z': 0.9482
+				'x': 0.6515,
+				'y': - 0.0623,
+				'z': - 0.7561
 			},
 			'orthogVtr': {
-				'x': 0.9356,
-				'y': - 0.1628,
-				'z': 0.3134
+				'x': - 0.7428,
+				'y': 0.1504,
+				'z': - 0.6524
 			},
 			'minZoom': 0.5
 		}
@@ -30478,14 +29919,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3053,
-				'y': 0.3784,
-				'z': - 0.8738
-			},
-			'orthogVtr': {
 				'x': - 0.8105,
 				'y': 0.3784,
 				'z': 0.4471
+			},
+			'orthogVtr': {
+				'x': 0.3053,
+				'y': - 0.3784,
+				'z': 0.8738
 			},
 			'minZoom': 1.8
 		}
@@ -30503,14 +29944,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4319,
-				'y': 0,
-				'z': 0.9019
+				'x': - 0.3674,
+				'y': 0.7038,
+				'z': - 0.608
 			},
 			'orthogVtr': {
-				'x': - 0.0877,
-				'y': 0.9953,
-				'z': 0.042
+				'x': - 0.2434,
+				'y': - 0.7038,
+				'z': - 0.6674
 			},
 			'minZoom': 0.5
 		}
@@ -30528,14 +29969,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1984,
-				'y': - 0.5975,
-				'z': 0.777
+				'x': 0.7747,
+				'y': 0.3234,
+				'z': 0.5434
 			},
 			'orthogVtr': {
-				'x': 0.7563,
-				'y': 0.5975,
-				'z': 0.2664
+				'x': 0.1062,
+				'y': 0.7807,
+				'z': - 0.6159
 			},
 			'minZoom': 0.5
 		}
@@ -30553,14 +29994,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1841,
-				'y': 0,
-				'z': - 0.9829
+				'x': 0.0847,
+				'y': 0.7056,
+				'z': - 0.7035
 			},
 			'orthogVtr': {
-				'x': - 0.0643,
-				'y': 0.9979,
-				'z': - 0.012
+				'x': - 0.1757,
+				'y': 0.7056,
+				'z': 0.6865
 			},
 			'minZoom': 0.5
 		}
@@ -30603,14 +30044,14 @@ let allStars =
 		'serialNo': 845,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7564,
-				'y': 0.1094,
-				'z': - 0.6449
+				'x': 0.451,
+				'y': 0.2021,
+				'z': - 0.8693
 			},
 			'orthogVtr': {
-				'x': 0.6476,
-				'y': - 0.2641,
-				'z': 0.7148
+				'x': 0.8877,
+				'y': - 0.2021,
+				'z': 0.4136
 			},
 			'minZoom': 0.5
 		},
@@ -30641,14 +30082,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9102,
-				'y': - 0.3561,
-				'z': 0.2114
+				'x': 0.8065,
+				'y': 0.3561,
+				'z': 0.4721
 			},
 			'orthogVtr': {
-				'x': - 0.2303,
+				'x': 0.4808,
 				'y': - 0.8596,
-				'z': - 0.4561
+				'z': - 0.173
 			},
 			'minZoom': 0.5
 		}
@@ -30666,14 +30107,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9154,
-				'y': 0,
-				'z': 0.4026
+				'x': - 0.3023,
+				'y': - 0.9161,
+				'z': 0.2633
 			},
 			'orthogVtr': {
-				'x': - 0.052,
-				'y': 0.9916,
-				'z': - 0.1182
+				'x': - 0.8656,
+				'y': 0.3795,
+				'z': 0.3267
 			},
 			'minZoom': 0.5
 		}
@@ -30715,14 +30156,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7025,
-				'y': 0.6939,
-				'z': - 0.1584
-			},
-			'orthogVtr': {
 				'x': - 0.4719,
 				'y': - 0.2874,
 				'z': 0.8335
+			},
+			'orthogVtr': {
+				'x': 0.7025,
+				'y': - 0.6939,
+				'z': 0.1584
 			},
 			'minZoom': 1.8
 		}
@@ -30749,7 +30190,7 @@ let allStars =
 				'y': 0.9224,
 				'z': 0.2861
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -30789,14 +30230,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3811,
-				'y': - 0.921,
-				'z': 0.0801
+				'x': - 0.0442,
+				'y': - 0.3525,
+				'z': 0.9348
 			},
 			'orthogVtr': {
-				'x': 0.2057,
-				'y': 0,
-				'z': - 0.9786
+				'x': 0.4308,
+				'y': - 0.8509,
+				'z': - 0.3005
 			},
 			'minZoom': 0.5
 		}
@@ -30863,14 +30304,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9213,
-				'y': 0,
-				'z': 0.3888
+				'x': 0.0874,
+				'y': 0.6231,
+				'z': 0.7773
 			},
 			'orthogVtr': {
-				'x': 0.2871,
-				'y': - 0.6744,
-				'z': - 0.6802
+				'x': 0.961,
+				'y': - 0.2581,
+				'z': 0.0989
 			},
 			'minZoom': 0.5
 		}
@@ -30888,14 +30329,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4629,
-				'y': - 0.3217,
-				'z': 0.8259
+				'x': 0.1645,
+				'y': 0.5945,
+				'z': 0.7871
 			},
 			'orthogVtr': {
-				'x': 0.3698,
-				'y': 0.7768,
-				'z': 0.5098
+				'x': 0.5692,
+				'y': 0.5945,
+				'z': - 0.568
 			},
 			'minZoom': 0.5
 		}
@@ -31136,14 +30577,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6274,
-				'y': 0,
-				'z': 0.7787
+				'x': - 0.5962,
+				'y': - 0.8028,
+				'z': - 0.0111
 			},
 			'orthogVtr': {
-				'x': - 0.3855,
-				'y': - 0.8689,
-				'z': 0.3106
+				'x': - 0.4322,
+				'y': 0.3325,
+				'z': - 0.8383
 			},
 			'minZoom': 0.5
 		}
@@ -31270,14 +30711,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3742,
-				'y': 0.114,
-				'z': - 0.9203
+				'x': 0.6909,
+				'y': 0,
+				'z': - 0.723
 			},
 			'orthogVtr': {
-				'x': - 0.902,
-				'y': 0.2752,
-				'z': - 0.3326
+				'x': - 0.6901,
+				'y': 0.2979,
+				'z': - 0.6595
 			},
 			'minZoom': 1.8
 		}
@@ -31295,16 +30736,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8987,
-				'y': - 0.3594,
-				'z': 0.2514
+				'x': 0.793,
+				'y': 0.3594,
+				'z': 0.4919
 			},
 			'orthogVtr': {
-				'x': - 0.2228,
+				'x': 0.478,
 				'y': - 0.8677,
-				'z': - 0.4443
+				'z': - 0.1365
 			},
-			'minZoom': 1.6
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -31319,16 +30760,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2742,
-				'y': 0.8463,
-				'z': 0.4567
+				'x': 0.0599,
+				'y': - 0.3505,
+				'z': - 0.9346
 			},
 			'orthogVtr': {
-				'x': 0.3589,
-				'y': 0.3505,
-				'z': - 0.865
+				'x': - 0.4477,
+				'y': - 0.8463,
+				'z': 0.2887
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -31344,16 +30785,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9264,
-				'y': - 0.1949,
-				'z': 0.3223
-			},
-			'orthogVtr': {
 				'x': 0.1999,
 				'y': - 0.4706,
 				'z': - 0.8594
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.9264,
+				'y': 0.1949,
+				'z': - 0.3223
+			},
+			'minZoom': 2.2
 		}
 	},
 	{
@@ -31443,14 +30884,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3659,
-				'y': 0.9231,
-				'z': 0.1185
+				'x': 0.3659,
+				'y': - 0.9231,
+				'z': - 0.1185
 			},
 			'orthogVtr': {
-				'x': - 0.9064,
-				'y': - 0.3824,
-				'z': 0.1795
+				'x': 0.9064,
+				'y': 0.3824,
+				'z': - 0.1795
 			},
 			'minZoom': 0.5
 		}
@@ -31518,14 +30959,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3449,
-				'y': - 0.1588,
-				'z': 0.9251
+				'x': - 0.9098,
+				'y': - 0.415,
+				'z': 0.0032
 			},
 			'orthogVtr': {
-				'x': 0.8419,
-				'y': 0.3834,
-				'z': 0.3797
+				'x': 0.0035,
+				'y': 0,
+				'z': 1
 			},
 			'minZoom': 0.5
 		}
@@ -31591,14 +31032,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5458,
-				'y': 0.8378,
-				'z': - 0.0147
+				'x': 0.3085,
+				'y': 0.9068,
+				'z': 0.2873
 			},
 			'orthogVtr': {
-				'x': 0.5116,
-				'y': - 0.347,
-				'z': - 0.786
+				'x': 0.6815,
+				'y': 0,
+				'z': - 0.7318
 			},
 			'minZoom': 0.5
 		}
@@ -31641,14 +31082,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2264,
-				'y': 0.6847,
-				'z': - 0.6927
+				'x': 0.1611,
+				'y': 0.3706,
+				'z': - 0.9147
 			},
 			'orthogVtr': {
-				'x': - 0.1256,
-				'y': - 0.6847,
-				'z': - 0.7179
+				'x': - 0.2027,
+				'y': - 0.8947,
+				'z': - 0.3982
 			},
 			'minZoom': 0.5
 		}
@@ -31790,16 +31231,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4754,
-				'y': 0.2094,
-				'z': - 0.8545
+				'x': 0.7456,
+				'y': 0,
+				'z': - 0.6664
 			},
 			'orthogVtr': {
-				'x': - 0.8007,
-				'y': 0.5055,
-				'z': - 0.3216
+				'x': - 0.5578,
+				'y': 0.5471,
+				'z': - 0.6241
 			},
-			'minZoom': 1.3
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -31814,14 +31255,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6756,
-				'y': 0.3555,
-				'z': - 0.6459
+				'x': 0.2935,
+				'y': 0.9289,
+				'z': 0.2257
 			},
 			'orthogVtr': {
-				'x': - 0.0378,
-				'y': - 0.8582,
-				'z': - 0.5119
+				'x': 0.6097,
+				'y': 0,
+				'z': - 0.7926
 			},
 			'minZoom': 0.5
 		}
@@ -31864,14 +31305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9094,
-				'y': - 0.2131,
-				'z': 0.3572
+				'x': 0.9991,
+				'y': 0,
+				'z': 0.0429
 			},
 			'orthogVtr': {
-				'x': 0.4153,
-				'y': 0.5145,
-				'z': - 0.7502
+				'x': 0.0357,
+				'y': 0.5569,
+				'z': - 0.8298
 			},
 			'minZoom': 0.5
 		}
@@ -31889,14 +31330,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6129,
-				'y': - 0.3213,
-				'z': 0.7219
+				'x': 0.0121,
+				'y': 0.5937,
+				'z': 0.8046
 			},
 			'orthogVtr': {
-				'x': 0.2669,
-				'y': 0.7757,
-				'z': 0.5719
+				'x': 0.6684,
+				'y': 0.5937,
+				'z': - 0.4481
 			},
 			'minZoom': 0.5
 		}
@@ -31987,14 +31428,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7509,
-				'y': 0,
-				'z': - 0.6604
+				'x': 0.8983,
+				'y': 0.4367,
+				'z': - 0.0494
 			},
 			'orthogVtr': {
-				'x': - 0.5194,
-				'y': - 0.6176,
-				'z': - 0.5906
+				'x': 0.1637,
+				'y': - 0.4367,
+				'z': - 0.8846
 			},
 			'minZoom': 0.5
 		}
@@ -32012,14 +31453,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4707,
-				'y': 0.3308,
-				'z': - 0.8179
+				'x': - 0.5606,
+				'y': 0.7986,
+				'z': - 0.2189
 			},
 			'orthogVtr': {
-				'x': 0.322,
-				'y': - 0.7986,
-				'z': - 0.5084
+				'x': - 0.1051,
+				'y': - 0.3308,
+				'z': - 0.9378
 			},
 			'minZoom': 0.5
 		}
@@ -32037,14 +31478,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0396,
-				'y': - 0.1625,
-				'z': - 0.9859
+				'x': - 0.3885,
+				'y': 0,
+				'z': 0.9215
 			},
 			'orthogVtr': {
-				'x': - 0.9195,
-				'y': - 0.3922,
-				'z': 0.0277
+				'x': 0.8343,
+				'y': 0.4245,
+				'z': 0.3517
 			},
 			'minZoom': 0.5
 		}
@@ -32062,14 +31503,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4666,
-				'y': 0.8087,
-				'z': - 0.3582
+				'x': - 0.384,
+				'y': - 0.3095,
+				'z': 0.8699
 			},
 			'orthogVtr': {
-				'x': - 0.6089,
-				'y': 0,
-				'z': 0.7932
+				'x': 0.6641,
+				'y': - 0.7471,
+				'z': 0.0273
 			},
 			'minZoom': 0.5
 		}
@@ -32087,14 +31528,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4822,
-				'y': - 0.5656,
-				'z': 0.669
+				'x': 0.1514,
+				'y': - 0.3061,
+				'z': - 0.9399
 			},
 			'orthogVtr': {
-				'x': - 0.3636,
-				'y': 0.5656,
-				'z': 0.7402
+				'x': 0.5846,
+				'y': - 0.739,
+				'z': 0.3348
 			},
 			'minZoom': 0.5
 		}
@@ -32162,14 +31603,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5739,
-				'y': 0,
-				'z': 0.819
+				'x': 0.6031,
+				'y': - 0.3722,
+				'z': 0.7055
 			},
 			'orthogVtr': {
-				'x': 0.1905,
-				'y': - 0.9726,
-				'z': - 0.1335
+				'x': - 0.0436,
+				'y': - 0.8985,
+				'z': - 0.4367
 			},
 			'minZoom': 0.5
 		}
@@ -32210,14 +31651,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9254,
-				'y': - 0.3785,
-				'z': - 0.0204
-			},
-			'orthogVtr': {
 				'x': - 0.1346,
 				'y': - 0.3785,
 				'z': 0.9158
+			},
+			'orthogVtr': {
+				'x': - 0.9254,
+				'y': 0.3785,
+				'z': 0.0204
 			},
 			'minZoom': 1.8
 		}
@@ -32234,14 +31675,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6824,
-				'y': 0.3504,
-				'z': 0.6415
+				'x': - 0.6548,
+				'y': 0.6474,
+				'z': 0.39
 			},
 			'orthogVtr': {
-				'x': - 0.0636,
-				'y': 0.8458,
-				'z': - 0.5296
+				'x': 0.2024,
+				'y': 0.6474,
+				'z': - 0.7348
 			},
 			'minZoom': 0.5
 		}
@@ -32284,14 +31725,14 @@ let allStars =
 		'serialNo': 912,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9356,
-				'y': 0,
-				'z': 0.3531
-			},
-			'orthogVtr': {
 				'x': 0.0969,
 				'y': 0.9616,
 				'z': 0.2566
+			},
+			'orthogVtr': {
+				'x': 0.9356,
+				'y': 0,
+				'z': - 0.3531
 			},
 			'minZoom': 0.5
 		}
@@ -32308,14 +31749,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1063,
-				'y': - 0.2789,
-				'z': 0.9544
+				'x': 0.4412,
+				'y': - 0.6734,
+				'z': 0.5932
 			},
 			'orthogVtr': {
-				'x': - 0.7302,
-				'y': 0.6734,
-				'z': 0.1154
+				'x': - 0.5915,
+				'y': 0.2789,
+				'z': 0.7565
 			},
 			'minZoom': 0.5
 		}
@@ -32431,14 +31872,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3904,
-				'y': 0.9202,
-				'z': 0.0273
+				'x': - 0.99,
+				'y': 0,
+				'z': - 0.1411
 			},
 			'orthogVtr': {
-				'x': 0.9098,
-				'y': 0.3812,
-				'z': 0.164
+				'x': - 0.0125,
+				'y': 0.996,
+				'z': 0.088
 			},
 			'minZoom': 1.8
 		}
@@ -32455,14 +31896,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2255,
-				'y': 0,
-				'z': 0.9743
+				'x': - 0.2698,
+				'y': 0.3774,
+				'z': 0.8859
 			},
 			'orthogVtr': {
-				'x': - 0.1608,
-				'y': 0.9863,
-				'z': - 0.0372
+				'x': - 0.0623,
+				'y': 0.9112,
+				'z': - 0.4072
 			},
 			'minZoom': 0.5
 		}
@@ -32479,14 +31920,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.2049,
+				'y': 0.3731,
+				'z': 0.9049
+			},
+			'orthogVtr': {
 				'x': - 0.154,
 				'y': 0.9007,
 				'z': - 0.4062
-			},
-			'orthogVtr': {
-				'x': 0.2049,
-				'y': - 0.3731,
-				'z': - 0.9049
 			},
 			'minZoom': 0.5
 		}
@@ -32554,14 +31995,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6464,
-				'y': - 0.7386,
-				'z': - 0.1913
+				'x': - 0.2832,
+				'y': - 0.5653,
+				'z': - 0.7748
 			},
 			'orthogVtr': {
-				'x': - 0.5743,
-				'y': - 0.3059,
-				'z': - 0.7594
+				'x': - 0.817,
+				'y': 0.5653,
+				'z': - 0.1139
 			},
 			'minZoom': 0.5
 		}
@@ -32628,14 +32069,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1952,
-				'y': 0.6753,
-				'z': - 0.7112
+				'x': 0.0947,
+				'y': 0.3655,
+				'z': - 0.926
 			},
 			'orthogVtr': {
-				'x': - 0.2238,
-				'y': - 0.6753,
-				'z': - 0.7027
+				'x': - 0.2815,
+				'y': - 0.8824,
+				'z': - 0.3771
 			},
 			'minZoom': 0.5
 		}
@@ -32652,14 +32093,14 @@ let allStars =
 		'serialNo': 927,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9385,
-				'y': 0.2948,
-				'z': - 0.1799
+				'x': 0.9385,
+				'y': - 0.2948,
+				'z': 0.1799
 			},
 			'orthogVtr': {
-				'x': 0.2237,
-				'y': 0.1221,
-				'z': - 0.967
+				'x': - 0.2237,
+				'y': - 0.1221,
+				'z': 0.967
 			},
 			'minZoom': 0.5
 		}
@@ -32676,14 +32117,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4951,
-				'y': - 0.1597,
-				'z': - 0.8541
+				'x': 0.9629,
+				'y': 0,
+				'z': - 0.2698
 			},
 			'orthogVtr': {
-				'x': 0.8667,
-				'y': 0.1597,
-				'z': 0.4726
+				'x': 0.2628,
+				'y': 0.2258,
+				'z': 0.9381
 			},
 			'minZoom': 1.8
 		}
@@ -32700,14 +32141,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8218,
-				'y': - 0.3744,
-				'z': - 0.4296
-			},
-			'orthogVtr': {
 				'x': 0.427,
 				'y': 0.9038,
 				'z': 0.0292
+			},
+			'orthogVtr': {
+				'x': - 0.8218,
+				'y': 0.3744,
+				'z': 0.4296
 			},
 			'minZoom': 0.5
 		}
@@ -32724,14 +32165,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1975,
-				'y': - 0.3648,
-				'z': - 0.9099
+				'x': 0.7968,
+				'y': 0,
+				'z': 0.6042
 			},
 			'orthogVtr': {
-				'x': 0.9294,
-				'y': - 0.3648,
-				'z': - 0.0555
+				'x': - 0.5176,
+				'y': 0.5159,
+				'z': 0.6826
 			},
 			'minZoom': 1.8
 		}
@@ -32773,14 +32214,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.393,
-				'y': 0.8187,
-				'z': 0.4188
+				'x': 0.7148,
+				'y': - 0.6266,
+				'z': - 0.3105
 			},
 			'orthogVtr': {
-				'x': - 0.9193,
-				'y': - 0.3391,
-				'z': - 0.1997
+				'x': 0.6989,
+				'y': 0.6266,
+				'z': 0.3448
 			},
 			'minZoom': 0.5
 		}
@@ -32797,14 +32238,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4576,
-				'y': - 0.3,
-				'z': - 0.837
+				'x': - 0.4534,
+				'y': - 0.7839,
+				'z': - 0.4241
 			},
 			'orthogVtr': {
-				'x': 0.6803,
-				'y': 0.7242,
-				'z': 0.1124
+				'x': 0.6831,
+				'y': 0,
+				'z': - 0.7303
 			},
 			'minZoom': 1.8
 		}
@@ -32822,16 +32263,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.569,
-				'y': 0.7034,
-				'z': 0.426
+				'x': - 0.2964,
+				'y': 0.6499,
+				'z': 0.6999
 			},
 			'orthogVtr': {
-				'x': 0.5993,
-				'y': 0,
-				'z': 0.8005
+				'x': 0.7714,
+				'y': - 0.2692,
+				'z': 0.5766
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -32847,14 +32288,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5808,
-				'y': - 0.6861,
-				'z': 0.4381
+				'x': 0.8108,
+				'y': - 0.3713,
+				'z': 0.4524
 			},
 			'orthogVtr': {
-				'x': - 0.7168,
-				'y': - 0.6861,
-				'z': - 0.1244
+				'x': - 0.4399,
+				'y': - 0.8965,
+				'z': 0.0527
 			},
 			'minZoom': 0.5
 		}
@@ -32896,14 +32337,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.8134,
+				'y': 0,
+				'z': - 0.5817
+			},
+			'orthogVtr': {
 				'x': - 0.3756,
 				'y': - 0.7636,
 				'z': 0.5252
-			},
-			'orthogVtr': {
-				'x': 0.8134,
-				'y': 0,
-				'z': 0.5817
 			},
 			'minZoom': 1.8
 		}
@@ -32921,14 +32362,14 @@ let allStars =
 		'serialNo': 938,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5576,
-				'y': 0.3957,
-				'z': - 0.7297
+				'x': - 0.4693,
+				'y': 0,
+				'z': - 0.883
 			},
 			'orthogVtr': {
-				'x': 0.7389,
-				'y': 0.1639,
-				'z': 0.6535
+				'x': 0.7979,
+				'y': 0.4283,
+				'z': - 0.4241
 			},
 			'minZoom': 0.5
 		}
@@ -32946,14 +32387,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.3042,
+				'y': - 0.8451,
+				'z': 0.4397
+			},
+			'orthogVtr': {
 				'x': - 0.3069,
 				'y': 0.35,
 				'z': 0.885
-			},
-			'orthogVtr': {
-				'x': - 0.3042,
-				'y': 0.8451,
-				'z': - 0.4397
 			},
 			'minZoom': 0.5
 		}
@@ -32971,14 +32412,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4695,
-				'y': 0.8827,
-				'z': 0.0208
+				'x': 0.1387,
+				'y': 0.3378,
+				'z': 0.9309
 			},
 			'orthogVtr': {
-				'x': 0.0443,
-				'y': 0,
-				'z': - 0.999
+				'x': 0.4507,
+				'y': 0.8155,
+				'z': - 0.3631
 			},
 			'minZoom': 0.5
 		}
@@ -33059,14 +32500,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7879,
-				'y': 0.295,
-				'z': 0.5405
+				'x': 0.2456,
+				'y': 0.2258,
+				'z': 0.9427
 			},
 			'orthogVtr': {
-				'x': - 0.5922,
-				'y': - 0.1222,
-				'z': - 0.7965
+				'x': - 0.9546,
+				'y': 0.2258,
+				'z': 0.1946
 			},
 			'minZoom': 0.5
 		}
@@ -33109,14 +32550,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4353,
-				'y': 0.7356,
-				'z': - 0.5191
+				'x': - 0.6024,
+				'y': 0.563,
+				'z': 0.5658
 			},
 			'orthogVtr': {
-				'x': - 0.4717,
-				'y': 0.3047,
-				'z': 0.8274
+				'x': 0.2216,
+				'y': - 0.563,
+				'z': 0.7962
 			},
 			'minZoom': 0.5
 		}
@@ -33208,14 +32649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.479,
-				'y': 0,
-				'z': 0.8778
+				'x': - 0.2296,
+				'y': 0.9224,
+				'z': - 0.3107
 			},
 			'orthogVtr': {
-				'x': - 0.0501,
-				'y': 0.9984,
-				'z': 0.0273
+				'x': - 0.4234,
+				'y': - 0.3821,
+				'z': - 0.8215
 			},
 			'minZoom': 0.5
 		}
@@ -33282,27 +32723,27 @@ let allStars =
 		'serialNo': 952,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6271,
-				'y': 0.523,
-				'z': 0.5773
+				'x': - 0.4722,
+				'y': - 0.6833,
+				'z': - 0.5568
 			},
 			'orthogVtr': {
-				'x': 0.7709,
-				'y': 0.523,
-				'z': 0.3636
+				'x': - 0.8744,
+				'y': 0.283,
+				'z': 0.3942
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': - 0.6271,
-				'y': 0.523,
-				'z': 0.5773
+				'x': - 0.4722,
+				'y': - 0.6833,
+				'z': - 0.5568
 			},
 			'orthogVtr': {
-				'x': 0.7709,
-				'y': 0.523,
-				'z': 0.3636
+				'x': - 0.8744,
+				'y': 0.283,
+				'z': 0.3942
 			},
 			'minZoom': 0.5
 		}
@@ -33320,14 +32761,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8884,
-				'y': - 0.3816,
-				'z': 0.2551
+				'x': 0.6724,
+				'y': 0.7052,
+				'z': - 0.2248
 			},
 			'orthogVtr': {
-				'x': - 0.3877,
-				'y': 0.9214,
-				'z': 0.0283
+				'x': 0.6981,
+				'y': - 0.7052,
+				'z': - 0.1237
 			},
 			'minZoom': 0.5
 		}
@@ -33345,14 +32786,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2338,
-				'y': 0,
-				'z': - 0.9723
+				'x': - 0.0787,
+				'y': 0.7015,
+				'z': 0.7083
 			},
 			'orthogVtr': {
-				'x': 0.1225,
-				'y': 0.992,
-				'z': 0.0295
+				'x': - 0.252,
+				'y': - 0.7015,
+				'z': 0.6667
 			},
 			'minZoom': 0.5
 		}
@@ -33370,14 +32811,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0888,
-				'y': 0.9297,
-				'z': 0.3574
-			},
-			'orthogVtr': {
 				'x': - 0.9705,
 				'y': 0,
 				'z': - 0.2412
+			},
+			'orthogVtr': {
+				'x': 0.0888,
+				'y': - 0.9297,
+				'z': - 0.3574
 			},
 			'minZoom': 0.5
 		}
@@ -33395,27 +32836,27 @@ let allStars =
 		'serialNo': 956,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8248,
-				'y': 0.3598,
-				'z': - 0.4361
+				'x': - 0.1961,
+				'y': - 0.4702,
+				'z': 0.8605
 			},
 			'orthogVtr': {
-				'x': 0.5539,
-				'y': 0.3598,
-				'z': - 0.7508
+				'x': - 0.974,
+				'y': 0.1947,
+				'z': - 0.1155
 			},
 			'minZoom': 0.5
 		},
 		'shortNameLabel': {
 			'vtr': {
-				'x': 0.974,
-				'y': - 0.1947,
-				'z': 0.1155
+				'x': 0.1916,
+				'y': - 0.5089,
+				'z': 0.8392
 			},
 			'orthogVtr': {
-				'x': - 0.1961,
-				'y': - 0.4702,
-				'z': 0.8605
+				'x': - 0.9749,
+				'y': 0,
+				'z': 0.2226
 			},
 			'minZoom': 0.5
 		}
@@ -33484,14 +32925,14 @@ let allStars =
 		'serialNo': 959,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0075,
-				'y': - 0.9389,
-				'z': - 0.3442
+				'x': - 0.3895,
+				'y': - 0.8674,
+				'z': - 0.3097
 			},
 			'orthogVtr': {
-				'x': 0.9998,
-				'y': 0,
-				'z': - 0.0216
+				'x': 0.9208,
+				'y': - 0.3593,
+				'z': - 0.1517
 			},
 			'minZoom': 0.5
 		}
@@ -33533,14 +32974,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.102,
-				'y': - 0.9179,
-				'z': 0.3835
-			},
-			'orthogVtr': {
 				'x': - 0.0505,
 				'y': - 0.3802,
 				'z': - 0.9235
+			},
+			'orthogVtr': {
+				'x': 0.102,
+				'y': 0.9179,
+				'z': - 0.3835
 			},
 			'minZoom': 0.5
 		}
@@ -33632,14 +33073,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4182,
-				'y': - 0.357,
-				'z': 0.8353
+				'x': 0.462,
+				'y': - 0.6596,
+				'z': 0.5929
 			},
 			'orthogVtr': {
-				'x': - 0.1977,
-				'y': 0.8618,
-				'z': 0.4672
+				'x': - 0.0226,
+				'y': 0.6596,
+				'z': 0.7513
 			},
 			'minZoom': 0.5
 		}
@@ -33682,14 +33123,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3636,
-				'y': 0.6584,
-				'z': 0.6591
+				'x': - 0.067,
+				'y': 0.8602,
+				'z': 0.5056
 			},
 			'orthogVtr': {
-				'x': - 0.7026,
-				'y': - 0.6584,
-				'z': 0.27
+				'x': - 0.7883,
+				'y': - 0.3563,
+				'z': 0.5017
 			},
 			'minZoom': 0.5
 		}
@@ -33806,14 +33247,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9235,
-				'y': - 0.3664,
-				'z': 0.1137
+				'x': - 1,
+				'y': 0,
+				'z': 0.0037
 			},
 			'orthogVtr': {
-				'x': - 0.3837,
-				'y': 0.8847,
-				'z': - 0.2649
+				'x': - 0.0011,
+				'y': 0.9576,
+				'z': - 0.2882
 			},
 			'minZoom': 0.5
 		}
@@ -33831,14 +33272,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3489,
-				'y': - 0.8942,
-				'z': - 0.2804
-			},
-			'orthogVtr': {
 				'x': - 0.9285,
 				'y': - 0.3704,
 				'z': 0.0261
+			},
+			'orthogVtr': {
+				'x': - 0.3489,
+				'y': 0.8942,
+				'z': 0.2804
 			},
 			'minZoom': 0.5
 		}
@@ -33856,16 +33297,16 @@ let allStars =
 		'serialNo': 974,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.0124,
+				'y': - 0.3207,
+				'z': 0.9471
+			},
+			'orthogVtr': {
 				'x': - 0.9906,
 				'y': 0.1328,
 				'z': 0.032
 			},
-			'orthogVtr': {
-				'x': 0.0124,
-				'y': 0.3207,
-				'z': - 0.9471
-			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -34005,14 +33446,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5069,
-				'y': 0.325,
-				'z': - 0.7984
+				'x': 0.5934,
+				'y': 0.6004,
+				'z': - 0.536
 			},
 			'orthogVtr': {
-				'x': 0.327,
-				'y': 0.7845,
-				'z': 0.5269
+				'x': 0.1081,
+				'y': 0.6004,
+				'z': 0.7923
 			},
 			'minZoom': 0.5
 		}
@@ -34104,14 +33545,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4822,
-				'y': 0,
-				'z': - 0.8761
-			},
-			'orthogVtr': {
 				'x': - 0.7323,
 				'y': - 0.5489,
 				'z': - 0.4031
+			},
+			'orthogVtr': {
+				'x': - 0.4822,
+				'y': 0,
+				'z': 0.8761
 			},
 			'minZoom': 0.5
 		}
@@ -34129,14 +33570,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3538,
+				'x': 0.1606,
 				'y': 0.2821,
-				'z': - 0.8918
+				'z': 0.9459
 			},
 			'orthogVtr': {
-				'x': - 0.581,
-				'y': - 0.6809,
-				'z': - 0.4459
+				'x': 0.661,
+				'y': 0.6809,
+				'z': - 0.3153
 			},
 			'minZoom': 0.5
 		}
@@ -34154,14 +33595,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4031,
-				'y': - 0.9124,
-				'z': - 0.0707
+				'x': - 0.7154,
+				'y': - 0.6983,
+				'z': 0.0236
 			},
 			'orthogVtr': {
-				'x': - 0.8962,
-				'y': 0.3779,
-				'z': 0.2323
+				'x': - 0.6737,
+				'y': 0.6983,
+				'z': 0.2416
 			},
 			'minZoom': 0.5
 		}
@@ -34179,16 +33620,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6717,
-				'y': 0,
-				'z': 0.7408
+				'x': 0.5704,
+				'y': 0.3766,
+				'z': - 0.7299
 			},
 			'orthogVtr': {
-				'x': - 0.1312,
-				'y': 0.9842,
-				'z': - 0.119
+				'x': 0.3783,
+				'y': - 0.9093,
+				'z': - 0.1736
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3
 		}
 	},
 	{
@@ -34204,14 +33645,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1558,
-				'y': 0.377,
-				'z': 0.913
+				'x': - 0.1711,
+				'y': 0.9851,
+				'z': - 0.0168
 			},
 			'orthogVtr': {
-				'x': 0.1207,
-				'y': - 0.9101,
-				'z': 0.3964
+				'x': - 0.0978,
+				'y': 0,
+				'z': 0.9952
 			},
 			'minZoom': 0.5
 		}
@@ -34253,14 +33694,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0825,
-				'y': 0,
-				'z': - 0.9966
+				'x': 0.2941,
+				'y': - 0.3141,
+				'z': - 0.9027
 			},
 			'orthogVtr': {
-				'x': - 0.5693,
-				'y': 0.8208,
-				'z': - 0.0471
+				'x': - 0.4944,
+				'y': 0.7583,
+				'z': - 0.4249
 			},
 			'minZoom': 0.5
 		}
@@ -34303,14 +33744,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2679,
-				'y': - 0.8764,
-				'z': 0.4002
+				'x': 0.3159,
+				'y': - 0.9486,
+				'z': 0.0198
 			},
 			'orthogVtr': {
-				'x': 0.1787,
-				'y': - 0.363,
-				'z': - 0.9145
+				'x': 0.0626,
+				'y': 0,
+				'z': - 0.998
 			},
 			'minZoom': 0.5
 		}
@@ -34353,14 +33794,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8226,
+				'x': 0.9737,
 				'y': 0.2059,
-				'z': - 0.5301
+				'z': - 0.0971
 			},
 			'orthogVtr': {
-				'x': - 0.5545,
-				'y': - 0.4971,
-				'z': 0.6674
+				'x': - 0.1896,
+				'y': 0.4971,
+				'z': - 0.8467
 			},
 			'minZoom': 0.5
 		}
@@ -34452,14 +33893,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9094,
-				'y': - 0.4083,
-				'z': - 0.0787
+				'x': 0.779,
+				'y': - 0.442,
+				'z': - 0.4448
 			},
 			'orthogVtr': {
-				'x': - 0.1601,
-				'y': - 0.1691,
-				'z': - 0.9725
+				'x': - 0.4959,
+				'y': 0,
+				'z': - 0.8684
 			},
 			'minZoom': 1.8
 		}
@@ -34502,14 +33943,14 @@ let allStars =
 		'serialNo': 1000,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0131,
-				'y': 0.142,
-				'z': 0.9898
+				'x': - 0.0131,
+				'y': - 0.142,
+				'z': - 0.9898
 			},
 			'orthogVtr': {
-				'x': - 0.9387,
-				'y': 0.3428,
-				'z': - 0.0367
+				'x': 0.9387,
+				'y': - 0.3428,
+				'z': 0.0367
 			},
 			'minZoom': 0.5
 		}
@@ -34551,14 +33992,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4174,
-				'y': - 0.5303,
-				'z': 0.7379
+				'x': - 0.6795,
+				'y': - 0.4059,
+				'z': 0.6112
 			},
 			'orthogVtr': {
-				'x': 0.9083,
-				'y': 0.2197,
-				'z': - 0.3559
+				'x': 0.7332,
+				'y': - 0.4059,
+				'z': 0.5456
 			},
 			'minZoom': 0.5
 		}
@@ -34576,14 +34017,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6695,
-				'y': 0.5378,
-				'z': 0.5124
+				'x': 0.5437,
+				'y': 0.2911,
+				'z': 0.7872
 			},
 			'orthogVtr': {
-				'x': - 0.1955,
-				'y': - 0.5378,
-				'z': 0.8201
+				'x': - 0.4368,
+				'y': - 0.7027,
+				'z': 0.5615
 			},
 			'minZoom': 0.5
 		}
@@ -34601,14 +34042,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5891,
-				'y': 0.6986,
-				'z': - 0.4062
+				'x': 0.7266,
+				'y': 0,
+				'z': - 0.6871
 			},
 			'orthogVtr': {
-				'x': 0.4384,
-				'y': - 0.6986,
-				'z': - 0.5655
+				'x': - 0.1065,
+				'y': - 0.9879,
+				'z': - 0.1127
 			},
 			'minZoom': 0.5
 		}
@@ -34651,14 +34092,14 @@ let allStars =
 		'serialNo': 1006,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.432,
-				'y': - 0.5688,
-				'z': 0.6999
+				'x': 0.5934,
+				'y': 0.7431,
+				'z': - 0.3091
 			},
 			'orthogVtr': {
-				'x': - 0.8213,
-				'y': - 0.5688,
-				'z': 0.0447
+				'x': 0.7134,
+				'y': - 0.3078,
+				'z': 0.6295
 			},
 			'minZoom': 0.5
 		}
@@ -34748,14 +34189,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.709,
-				'y': - 0.7022,
-				'z': - 0.0658
+				'x': - 0.436,
+				'y': - 0.4965,
+				'z': - 0.7506
 			},
 			'orthogVtr': {
-				'x': - 0.0924,
-				'y': 0,
-				'z': 0.9957
+				'x': - 0.5666,
+				'y': - 0.4965,
+				'z': 0.6576
 			},
 			'minZoom': 1.8
 		}
@@ -34797,14 +34238,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3438,
-				'y': 0,
-				'z': - 0.939
+				'x': - 0.1525,
+				'y': - 0.3399,
+				'z': - 0.928
 			},
 			'orthogVtr': {
-				'x': 0.4316,
-				'y': - 0.8881,
-				'z': - 0.158
+				'x': 0.5303,
+				'y': - 0.8205,
+				'z': 0.2134
 			},
 			'minZoom': 0.5
 		}
@@ -34847,14 +34288,14 @@ let allStars =
 		'serialNo': 1014,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2132,
-				'y': 0.6231,
-				'z': - 0.7525
+				'x': 0.7057,
+				'y': 0,
+				'z': - 0.7085
 			},
 			'orthogVtr': {
-				'x': 0.8522,
-				'y': - 0.2581,
-				'z': - 0.4551
+				'x': 0.5231,
+				'y': - 0.6744,
+				'z': 0.5211
 			},
 			'minZoom': 0.5
 		}
@@ -34897,14 +34338,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5621,
-				'y': 0,
-				'z': - 0.8271
+				'x': - 0.7663,
+				'y': - 0.2393,
+				'z': - 0.5963
 			},
 			'orthogVtr': {
-				'x': 0.6454,
-				'y': 0.6254,
-				'z': - 0.4386
+				'x': 0.3812,
+				'y': 0.5778,
+				'z': - 0.7217
 			},
 			'minZoom': 0.5
 		}
@@ -34971,14 +34412,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6337,
-				'y': - 0.6096,
-				'z': 0.4762
+				'x': 0.6337,
+				'y': 0.6096,
+				'z': - 0.4762
 			},
 			'orthogVtr': {
-				'x': 0.4142,
-				'y': 0.2525,
-				'z': 0.8744
+				'x': - 0.4142,
+				'y': - 0.2525,
+				'z': - 0.8744
 			},
 			'minZoom': 0.5
 		}
@@ -35020,14 +34461,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9959,
-				'y': 0,
-				'z': - 0.0905
+				'x': - 0.4593,
+				'y': - 0.3264,
+				'z': - 0.8261
 			},
 			'orthogVtr': {
-				'x': 0.0846,
-				'y': 0.3533,
-				'z': 0.9317
+				'x': 0.8877,
+				'y': - 0.1352,
+				'z': - 0.4401
 			},
 			'minZoom': 1.8
 		}
@@ -35044,14 +34485,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8696,
-				'y': 0,
-				'z': 0.4938
+				'x': 0.4383,
+				'y': 0.61,
+				'z': - 0.6601
 			},
 			'orthogVtr': {
-				'x': 0.2497,
-				'y': - 0.8627,
-				'z': 0.4398
+				'x': - 0.7915,
+				'y': 0.61,
+				'z': 0.0382
 			},
 			'minZoom': 1.8
 		}
@@ -35094,14 +34535,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1624,
-				'y': - 0.9859,
-				'z': - 0.04
+				'x': 0.2838,
+				'y': - 0.6971,
+				'z': 0.6584
 			},
 			'orthogVtr': {
-				'x': - 0.2389,
-				'y': 0,
-				'z': - 0.9711
+				'x': - 0.054,
+				'y': - 0.6971,
+				'z': - 0.7149
 			},
 			'minZoom': 0.5
 		}
@@ -35157,14 +34598,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6619,
-				'y': 0.3384,
-				'z': 0.6689
+				'x': - 0.3884,
+				'y': 0.8842,
+				'z': - 0.2595
 			},
 			'orthogVtr': {
-				'x': 0.1463,
-				'y': - 0.8169,
-				'z': 0.558
+				'x': - 0.5556,
+				'y': 0,
+				'z': 0.8315
 			},
 			'minZoom': 0.5
 		}
@@ -35304,14 +34745,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3274,
-				'y': 0,
-				'z': 0.9449
+				'x': 0.6377,
+				'y': - 0.1434,
+				'z': 0.7568
 			},
 			'orthogVtr': {
-				'x': 0.876,
-				'y': - 0.3748,
-				'z': - 0.3035
+				'x': 0.6841,
+				'y': - 0.3462,
+				'z': - 0.642
 			},
 			'minZoom': 0.5
 		}
@@ -35328,14 +34769,14 @@ let allStars =
 		'serialNo': 1033,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.958,
-				'y': - 0.2789,
-				'z': 0.0666
+				'x': - 0.958,
+				'y': 0.2789,
+				'z': - 0.0666
 			},
 			'orthogVtr': {
-				'x': - 0.1023,
-				'y': - 0.1155,
-				'z': 0.988
+				'x': 0.1023,
+				'y': 0.1155,
+				'z': - 0.988
 			},
 			'minZoom': 0.5
 		}
@@ -35353,14 +34794,14 @@ let allStars =
 		'serialNo': 1034,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3812,
-				'y': - 0.5749,
-				'z': 0.724
+				'x': - 0.3812,
+				'y': 0.5749,
+				'z': - 0.724
 			},
 			'orthogVtr': {
-				'x': - 0.8178,
-				'y': - 0.5749,
-				'z': - 0.0261
+				'x': 0.8178,
+				'y': 0.5749,
+				'z': 0.0261
 			},
 			'minZoom': 0.5
 		}
@@ -35454,14 +34895,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4646,
-				'y': - 0.6989,
-				'z': 0.5438
+				'x': 0.7372,
+				'y': 0.3782,
+				'z': 0.5599
 			},
 			'orthogVtr': {
-				'x': 0.6054,
-				'y': 0.6989,
-				'z': 0.3808
+				'x': - 0.1976,
+				'y': 0.9131,
+				'z': - 0.3567
 			},
 			'minZoom': 0.5
 		}
@@ -35478,14 +34919,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3432,
-				'y': 0.3118,
-				'z': - 0.886
+				'x': 0.4767,
+				'y': 0.8148,
+				'z': - 0.3298
 			},
 			'orthogVtr': {
-				'x': 0.6582,
-				'y': 0.7528,
-				'z': 0.01
+				'x': 0.569,
+				'y': 0,
+				'z': 0.8223
 			},
 			'minZoom': 1.8
 		}
@@ -35552,14 +34993,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1552,
+				'x': - 0.1552,
 				'y': 0,
-				'z': 0.9879
+				'z': - 0.9879
 			},
 			'orthogVtr': {
-				'x': - 0.3785,
-				'y': - 0.9237,
-				'z': 0.0595
+				'x': 0.3785,
+				'y': 0.9237,
+				'z': - 0.0595
 			},
 			'minZoom': 0.5
 		}
@@ -35577,14 +35018,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2043,
-				'y': - 0.3585,
-				'z': 0.9109
+				'x': 0.8234,
+				'y': 0.2744,
+				'z': - 0.4968
 			},
 			'orthogVtr': {
-				'x': 0.9758,
-				'y': 0.1485,
-				'z': - 0.1604
+				'x': - 0.5622,
+				'y': 0.2744,
+				'z': - 0.7802
 			},
 			'minZoom': 0.5
 		}
@@ -35601,14 +35042,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5085,
-				'y': 0.861,
-				'z': - 0.0121
+				'x': - 0.7679,
+				'y': 0,
+				'z': 0.6405
 			},
 			'orthogVtr': {
-				'x': 0.6206,
-				'y': 0.3566,
-				'z': - 0.6983
+				'x': - 0.2323,
+				'y': 0.9319,
+				'z': - 0.2785
 			},
 			'minZoom': 0.5
 		}
@@ -35651,14 +35092,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5719,
-				'y': 0.3824,
-				'z': - 0.7258
-			},
-			'orthogVtr': {
 				'x': 0.2022,
 				'y': 0.9231,
 				'z': 0.3271
+			},
+			'orthogVtr': {
+				'x': 0.5719,
+				'y': - 0.3824,
+				'z': 0.7258
 			},
 			'minZoom': 0.5
 		}
@@ -35676,16 +35117,16 @@ let allStars =
 		'serialNo': 1047,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4863,
-				'y': 0.6924,
-				'z': - 0.533
+				'x': 0.4863,
+				'y': - 0.6924,
+				'z': 0.533
 			},
 			'orthogVtr': {
-				'x': 0.7387,
+				'x': - 0.7387,
 				'y': 0,
-				'z': - 0.674
+				'z': 0.674
 			},
-			'minZoom': 1.5
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -35700,14 +35141,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5651,
-				'y': - 0.5181,
-				'z': - 0.6421
+				'x': 0.3757,
+				'y': 0,
+				'z': - 0.9267
 			},
 			'orthogVtr': {
-				'x': 0.6408,
-				'y': 0.2146,
-				'z': - 0.7371
+				'x': 0.7673,
+				'y': 0.5608,
+				'z': 0.3111
 			},
 			'minZoom': 0.5
 		}
@@ -35724,14 +35165,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': - 0.8874,
+				'y': - 0.3816,
+				'z': - 0.2588
+			},
+			'orthogVtr': {
 				'x': - 0.3876,
 				'y': 0.9213,
 				'z': - 0.0295
-			},
-			'orthogVtr': {
-				'x': 0.8874,
-				'y': 0.3816,
-				'z': 0.2588
 			},
 			'minZoom': 0.5
 		}
@@ -35749,16 +35190,16 @@ let allStars =
 		'serialNo': 1050,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8133,
-				'y': 0.1226,
-				'z': - 0.5688
+				'x': 0.5306,
+				'y': 0.2265,
+				'z': - 0.8168
 			},
 			'orthogVtr': {
-				'x': 0.577,
-				'y': - 0.2959,
-				'z': 0.7613
+				'x': 0.8443,
+				'y': - 0.2265,
+				'z': 0.4857
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -35774,14 +35215,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1938,
-				'y': 0.9771,
-				'z': - 0.0879
+				'x': - 0.3372,
+				'y': 0.9027,
+				'z': 0.2673
 			},
 			'orthogVtr': {
-				'x': 0.4131,
-				'y': 0,
-				'z': - 0.9107
+				'x': 0.3075,
+				'y': 0.3739,
+				'z': - 0.875
 			},
 			'minZoom': 0.5
 		}
@@ -35823,14 +35264,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.8396,
+				'y': - 0.3826,
+				'z': 0.3856
+			},
+			'orthogVtr': {
 				'x': - 0.3554,
 				'y': - 0.9237,
 				'z': - 0.1427
-			},
-			'orthogVtr': {
-				'x': - 0.8396,
-				'y': 0.3826,
-				'z': - 0.3856
 			},
 			'minZoom': 0.5
 		}
@@ -35872,14 +35313,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1318,
-				'y': 0.6408,
-				'z': - 0.7563
+				'x': - 0.5417,
+				'y': 0,
+				'z': - 0.8406
 			},
 			'orthogVtr': {
-				'x': 0.6343,
-				'y': 0.6408,
-				'z': 0.4324
+				'x': 0.3554,
+				'y': 0.9062,
+				'z': - 0.229
 			},
 			'minZoom': 0.5
 		}
@@ -35921,14 +35362,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8698,
-				'y': 0.3419,
-				'z': - 0.3556
+				'x': - 0.628,
+				'y': - 0.6318,
+				'z': 0.4543
 			},
 			'orthogVtr': {
-				'x': 0.4589,
-				'y': - 0.8255,
-				'z': 0.3286
+				'x': - 0.7568,
+				'y': 0.6318,
+				'z': - 0.1675
 			},
 			'minZoom': 1.8
 		}
@@ -35994,14 +35435,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0418,
-				'y': - 0.9221,
-				'z': - 0.3846
+				'x': 0.2106,
+				'y': - 0.382,
+				'z': - 0.8999
 			},
 			'orthogVtr': {
-				'x': 0.2561,
-				'y': 0.382,
-				'z': - 0.888
+				'x': 0.1515,
+				'y': 0.9221,
+				'z': - 0.3559
 			},
 			'minZoom': 0.5
 		}
@@ -36043,14 +35484,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2666,
-				'y': - 0.5483,
-				'z': 0.7927
+				'x': 0.9777,
+				'y': 0.2098,
+				'z': - 0.0088
 			},
 			'orthogVtr': {
-				'x': - 0.9478,
-				'y': 0,
-				'z': - 0.3188
+				'x': 0.1164,
+				'y': - 0.5066,
+				'z': 0.8543
 			},
 			'minZoom': 1.8
 		}
@@ -36067,14 +35508,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3758,
-				'y': 0.9223,
-				'z': - 0.0907
+				'x': - 0.0056,
+				'y': 0.9983,
+				'z': - 0.0589
 			},
 			'orthogVtr': {
-				'x': 0.9219,
-				'y': - 0.382,
-				'z': - 0.0651
+				'x': 0.9955,
+				'y': 0,
+				'z': - 0.0948
 			},
 			'minZoom': 0.5
 		}
@@ -36092,14 +35533,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1795,
-				'y': - 0.5572,
-				'z': - 0.8108
+				'x': - 0.1795,
+				'y': 0.5572,
+				'z': 0.8108
 			},
 			'orthogVtr': {
-				'x': - 0.9714,
-				'y': - 0.2308,
-				'z': - 0.0564
+				'x': 0.9714,
+				'y': 0.2308,
+				'z': 0.0564
 			},
 			'minZoom': 0.5
 		}
@@ -36116,14 +35557,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1189,
-				'y': - 0.6075,
-				'z': 0.7854
+				'x': 0.8475,
+				'y': 0.4649,
+				'z': - 0.256
 			},
 			'orthogVtr': {
-				'x': - 0.9666,
-				'y': - 0.2516,
-				'z': - 0.0482
+				'x': 0.4798,
+				'y': - 0.4649,
+				'z': 0.7441
 			},
 			'minZoom': 0.5
 		}
@@ -36346,7 +35787,7 @@ let allStars =
 				'y': 0.6689,
 				'z': - 0.022
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -36362,14 +35803,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3499,
-				'y': 0.9143,
-				'z': 0.204
+				'x': - 0.6742,
+				'y': 0.6998,
+				'z': 0.2361
 			},
 			'orthogVtr': {
-				'x': 0.9171,
-				'y': 0.3787,
-				'z': - 0.1242
+				'x': 0.7134,
+				'y': 0.6998,
+				'z': - 0.0367
 			},
 			'minZoom': 0.5
 		}
@@ -36411,16 +35852,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0249,
-				'y': 0.382,
-				'z': - 0.9238
+				'x': 0.044,
+				'y': 0.7058,
+				'z': - 0.707
 			},
 			'orthogVtr': {
-				'x': - 0.055,
-				'y': - 0.9222,
-				'z': - 0.3828
+				'x': - 0.0413,
+				'y': - 0.7058,
+				'z': - 0.7072
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -36484,14 +35925,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8927,
-				'y': 0,
-				'z': 0.4506
+				'x': - 0.4735,
+				'y': - 0.8763,
+				'z': - 0.0889
 			},
 			'orthogVtr': {
-				'x': - 0.1427,
-				'y': - 0.9485,
-				'z': - 0.2828
+				'x': 0.7702,
+				'y': - 0.363,
+				'z': - 0.5245
 			},
 			'minZoom': 0.5
 		}
@@ -36643,14 +36084,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0226,
-				'y': - 0.3142,
-				'z': - 0.9491
+				'x': - 0.9072,
+				'y': 0.2405,
+				'z': 0.3452
 			},
 			'orthogVtr': {
-				'x': - 0.9913,
-				'y': 0.1301,
-				'z': - 0.0195
+				'x': 0.4002,
+				'y': 0.2405,
+				'z': 0.8843
 			},
 			'minZoom': 0.5
 		}
@@ -36667,14 +36108,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2234,
-				'y': 0,
-				'z': - 0.9747
+				'x': - 0.4155,
+				'y': 0.3169,
+				'z': - 0.8526
 			},
 			'orthogVtr': {
-				'x': - 0.5463,
-				'y': 0.8282,
-				'z': 0.1252
+				'x': - 0.4192,
+				'y': 0.7651,
+				'z': 0.4887
 			},
 			'minZoom': 1.8
 		}
@@ -36691,16 +36132,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7763,
-				'y': - 0.6024,
-				'z': 0.1855
+				'x': 0.6064,
+				'y': - 0.7871,
+				'z': - 0.1132
 			},
 			'orthogVtr': {
-				'x': - 0.2897,
-				'y': - 0.6024,
-				'z': - 0.7438
+				'x': - 0.5647,
+				'y': - 0.326,
+				'z': - 0.7582
 			},
-			'minZoom': 0.8
+			'minZoom': 0.7
 		}
 	},
 	{
@@ -36740,14 +36181,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9104,
-				'y': - 0.3644,
-				'z': 0.1959
+				'x': 0.5957,
+				'y': 0.6734,
+				'z': 0.4379
 			},
 			'orthogVtr': {
-				'x': - 0.2676,
-				'y': - 0.8798,
-				'z': - 0.3928
+				'x': 0.7387,
+				'y': - 0.6734,
+				'z': 0.0307
 			},
 			'minZoom': 1.8
 		}
@@ -36765,14 +36206,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1035,
-				'y': - 0.5641,
-				'z': 0.8192
+				'x': - 0.6644,
+				'y': - 0.737,
+				'z': - 0.1243
 			},
 			'orthogVtr': {
-				'x': - 0.6763,
-				'y': - 0.5641,
-				'z': - 0.4738
+				'x': - 0.1631,
+				'y': 0.3053,
+				'z': - 0.9382
 			},
 			'minZoom': 0.5
 		}
@@ -36789,14 +36230,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9499,
-				'y': 0,
-				'z': - 0.3125
+				'x': 0.8019,
+				'y': - 0.2962,
+				'z': - 0.5189
 			},
 			'orthogVtr': {
-				'x': 0.1979,
-				'y': 0.774,
-				'z': 0.6015
+				'x': 0.5463,
+				'y': 0.715,
+				'z': 0.4362
 			},
 			'minZoom': 0.5
 		}
@@ -36813,14 +36254,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6573,
-				'y': - 0.7051,
-				'z': 0.2659
+				'x': 0.9523,
+				'y': 0,
+				'z': - 0.3052
 			},
 			'orthogVtr': {
-				'x': 0.6894,
-				'y': - 0.7051,
-				'z': - 0.1657
+				'x': - 0.0227,
+				'y': 0.9972,
+				'z': - 0.0709
 			},
 			'minZoom': 0.5
 		}
@@ -36837,14 +36278,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5813,
-				'y': - 0.7062,
-				'z': 0.4042
+				'x': - 0.3309,
+				'y': - 0.9228,
+				'z': 0.1976
 			},
 			'orthogVtr': {
-				'x': - 0.5386,
-				'y': 0.7062,
-				'z': 0.4595
+				'x': - 0.72,
+				'y': 0.3822,
+				'z': 0.5792
 			},
 			'minZoom': 0.5
 		}
@@ -36862,14 +36303,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0071,
-				'y': - 0.9589,
-				'z': 0.2838
+				'x': - 0.376,
+				'y': - 0.8859,
+				'z': 0.2718
 			},
 			'orthogVtr': {
-				'x': 0.9997,
-				'y': 0,
-				'z': - 0.0251
+				'x': 0.9263,
+				'y': - 0.3669,
+				'z': 0.0854
 			},
 			'minZoom': 0.5
 		}
@@ -36887,14 +36328,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2446,
-				'y': - 0.7057,
-				'z': 0.6649
+				'x': 0.2068,
+				'y': 0.9221,
+				'z': 0.3271
 			},
 			'orthogVtr': {
-				'x': - 0.3252,
-				'y': - 0.7057,
-				'z': - 0.6294
+				'x': 0.3504,
+				'y': - 0.3819,
+				'z': 0.8552
 			},
 			'minZoom': 0.5
 		}
@@ -36912,14 +36353,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3243,
-				'y': - 0.8203,
-				'z': 0.4711
+				'x': - 0.0438,
+				'y': - 0.3398,
+				'z': 0.9395
 			},
 			'orthogVtr': {
-				'x': 0.3863,
-				'y': - 0.3398,
-				'z': - 0.8575
+				'x': 0.5024,
+				'y': - 0.8203,
+				'z': - 0.2732
 			},
 			'minZoom': 0.5
 		}
@@ -36937,14 +36378,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0866,
-				'y': - 0.6524,
-				'z': - 0.7529
+				'x': 0.0866,
+				'y': 0.6524,
+				'z': 0.7529
 			},
 			'orthogVtr': {
-				'x': 0.9935,
+				'x': - 0.9935,
 				'y': 0,
-				'z': - 0.1142
+				'z': 0.1142
 			},
 			'minZoom': 0.5
 		}
@@ -37010,14 +36451,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.691,
-				'y': 0.4804,
-				'z': 0.5401
+				'x': 0.3761,
+				'y': 0.52,
+				'z': 0.767
 			},
 			'orthogVtr': {
-				'x': - 0.6856,
-				'y': 0.199,
-				'z': 0.7002
+				'x': - 0.8979,
+				'y': 0,
+				'z': 0.4403
 			},
 			'minZoom': 0.5
 		}
@@ -37034,14 +36475,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0382,
-				'y': - 0.3396,
-				'z': 0.9398
+				'x': 0.3277,
+				'y': 0.8199,
+				'z': - 0.4695
 			},
 			'orthogVtr': {
-				'x': - 0.5017,
-				'y': - 0.8199,
-				'z': - 0.2758
+				'x': 0.3818,
+				'y': 0.3396,
+				'z': 0.8596
 			},
 			'minZoom': 0.5
 		}
@@ -37156,14 +36597,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9134,
-				'y': 0,
-				'z': - 0.4071
+				'x': 0.9676,
+				'y': - 0.2326,
+				'z': - 0.0985
 			},
 			'orthogVtr': {
-				'x': - 0.3232,
-				'y': 0.6078,
-				'z': - 0.7253
+				'x': 0.0509,
+				'y': 0.5615,
+				'z': - 0.8259
 			},
 			'minZoom': 1.8
 		}
@@ -37230,14 +36671,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4844,
-				'y': - 0.6822,
-				'z': 0.5477
+				'x': 0.712,
+				'y': 0.3692,
+				'z': - 0.5972
 			},
 			'orthogVtr': {
-				'x': - 0.6912,
-				'y': 0.6822,
-				'z': 0.2384
+				'x': 0.4532,
+				'y': - 0.8913,
+				'z': - 0.0107
 			},
 			'minZoom': 0.5
 		}
@@ -37401,14 +36842,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8966,
+				'x': 0.8966,
 				'y': 0,
-				'z': - 0.4428
+				'z': 0.4428
 			},
 			'orthogVtr': {
-				'x': - 0.3612,
-				'y': 0.5783,
-				'z': 0.7315
+				'x': 0.3612,
+				'y': - 0.5783,
+				'z': - 0.7315
 			},
 			'minZoom': 0.5
 		}
@@ -37476,14 +36917,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0477,
-				'y': - 0.9988,
-				'z': - 0.0065
+				'x': - 0.1435,
+				'y': - 0.3822,
+				'z': 0.9129
 			},
 			'orthogVtr': {
-				'x': 0.1355,
-				'y': 0,
-				'z': - 0.9908
+				'x': 0.0078,
+				'y': - 0.9228,
+				'z': - 0.3852
 			},
 			'minZoom': 0.5
 		}
@@ -37563,14 +37004,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5355,
-				'y': - 0.3635,
-				'z': 0.7623
+				'x': 0.3237,
+				'y': 0.3635,
+				'z': 0.8736
 			},
 			'orthogVtr': {
-				'x': 0.0778,
+				'x': 0.4337,
 				'y': - 0.8776,
-				'z': - 0.4731
+				'z': 0.2045
 			},
 			'minZoom': 0.5
 		}
@@ -37661,14 +37102,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.1069,
+				'y': 0.3821,
+				'z': 0.9179
+			},
+			'orthogVtr': {
 				'x': - 0.0163,
 				'y': - 0.9224,
 				'z': 0.3858
-			},
-			'orthogVtr': {
-				'x': - 0.1069,
-				'y': - 0.3821,
-				'z': - 0.9179
 			},
 			'minZoom': 0.5
 		}
@@ -37685,14 +37126,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0569,
-				'y': 0.8976,
-				'z': - 0.4371
+				'x': - 0.4234,
+				'y': - 0.687,
+				'z': - 0.5906
 			},
 			'orthogVtr': {
-				'x': 0.4347,
-				'y': 0.3718,
-				'z': 0.8203
+				'x': - 0.1137,
+				'y': 0.687,
+				'z': - 0.7177
 			},
 			'minZoom': 0.5
 		}
@@ -37710,16 +37151,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5526,
-				'y': - 0.4866,
-				'z': - 0.6767
+				'x': - 0.6475,
+				'y': 0.6357,
+				'z': - 0.4203
 			},
 			'orthogVtr': {
-				'x': 0.4719,
-				'y': - 0.4866,
-				'z': 0.7352
+				'x': 0.3299,
+				'y': - 0.2633,
+				'z': - 0.9065
 			},
-			'minZoom': 1.4
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -37759,14 +37200,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.6519,
+				'y': 0.3736,
+				'z': - 0.6599
+			},
+			'orthogVtr': {
 				'x': - 0.4218,
 				'y': 0.9018,
 				'z': 0.0939
-			},
-			'orthogVtr': {
-				'x': - 0.6519,
-				'y': - 0.3736,
-				'z': 0.6599
 			},
 			'minZoom': 0.5
 		}
@@ -37783,14 +37224,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3488,
-				'y': 0.7057,
-				'z': 0.6167
+				'x': 0.3819,
+				'y': - 0.3819,
+				'z': 0.8416
 			},
 			'orthogVtr': {
-				'x': - 0.2689,
-				'y': 0.7057,
-				'z': - 0.6555
+				'x': 0.2193,
+				'y': 0.9221,
+				'z': 0.3189
 			},
 			'minZoom': 1.8
 		}
@@ -37807,14 +37248,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4583,
-				'y': 0.8888,
-				'z': 0.0012
+				'x': - 0.8336,
+				'y': 0,
+				'z': 0.5524
 			},
 			'orthogVtr': {
-				'x': - 0.7124,
-				'y': - 0.3682,
-				'z': 0.5974
+				'x': 0.1508,
+				'y': - 0.962,
+				'z': 0.2275
 			},
 			'minZoom': 0.5
 		}
@@ -37881,14 +37322,14 @@ let allStars =
 		'serialNo': 1136,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9432,
-				'y': - 0.1654,
-				'z': 0.2881
-			},
-			'orthogVtr': {
 				'x': - 0.3311,
 				'y': - 0.3992,
 				'z': 0.855
+			},
+			'orthogVtr': {
+				'x': - 0.9432,
+				'y': 0.1654,
+				'z': - 0.2881
 			},
 			'minZoom': 0.5
 		}
@@ -37905,14 +37346,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7417,
-				'y': 0.2218,
-				'z': - 0.633
+				'x': 0.7417,
+				'y': - 0.2218,
+				'z': 0.633
 			},
 			'orthogVtr': {
-				'x': 0.4498,
-				'y': - 0.5356,
-				'z': - 0.7147
+				'x': - 0.4498,
+				'y': 0.5356,
+				'z': 0.7147
 			},
 			'minZoom': 0.5
 		}
@@ -37954,14 +37395,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7947,
-				'y': 0.6004,
-				'z': 0.0894
+				'x': - 0.0416,
+				'y': 0.7845,
+				'z': - 0.6187
 			},
 			'orthogVtr': {
-				'x': - 0.3742,
-				'y': 0.6004,
-				'z': - 0.7067
+				'x': - 0.8774,
+				'y': - 0.325,
+				'z': - 0.3531
 			},
 			'minZoom': 0.5
 		}
@@ -38002,14 +37443,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3603,
-				'y': 0.6705,
-				'z': - 0.6486
+				'x': 0.6897,
+				'y': 0.5132,
+				'z': - 0.5109
 			},
 			'orthogVtr': {
-				'x': 0.9325,
-				'y': - 0.2777,
-				'z': 0.2309
+				'x': 0.7237,
+				'y': - 0.5132,
+				'z': 0.4615
 			},
 			'minZoom': 1.8
 		}
@@ -38027,14 +37468,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2127,
-				'y': 0.8835,
-				'z': - 0.4173
+				'x': - 0.5293,
+				'y': 0.6762,
+				'z': - 0.5125
 			},
 			'orthogVtr': {
-				'x': 0.8695,
-				'y': 0.366,
-				'z': 0.3316
+				'x': 0.722,
+				'y': 0.6762,
+				'z': 0.1467
 			},
 			'minZoom': 0.5
 		}
@@ -38124,14 +37565,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6469,
-				'y': - 0.6398,
-				'z': - 0.4149
+				'x': 0.4748,
+				'y': - 0.4897,
+				'z': - 0.7313
 			},
 			'orthogVtr': {
-				'x': 0.321,
-				'y': - 0.265,
-				'z': 0.9092
+				'x': 0.5442,
+				'y': - 0.4897,
+				'z': 0.6812
 			},
 			'minZoom': 0.5
 		}
@@ -38293,14 +37734,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0187,
-				'y': - 0.9988,
-				'z': - 0.0442
+				'x': 0.6382,
+				'y': - 0.7063,
+				'z': - 0.3063
 			},
 			'orthogVtr': {
-				'x': - 0.9213,
-				'y': 0,
-				'z': 0.389
+				'x': - 0.6646,
+				'y': - 0.7063,
+				'z': 0.2438
 			},
 			'minZoom': 0.5
 		}
@@ -38341,14 +37782,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.8688,
+				'y': - 0.3703,
+				'z': - 0.3287
+			},
+			'orthogVtr': {
 				'x': 0.2372,
 				'y': 0.894,
 				'z': - 0.3801
-			},
-			'orthogVtr': {
-				'x': - 0.8688,
-				'y': 0.3703,
-				'z': 0.3287
 			},
 			'minZoom': 0.5
 		}
@@ -38365,14 +37806,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2544,
-				'y': 0.8398,
-				'z': - 0.4796
+				'x': - 0.9569,
+				'y': 0,
+				'z': - 0.2904
 			},
 			'orthogVtr': {
-				'x': 0.9304,
-				'y': 0.3479,
-				'z': 0.1157
+				'x': 0.121,
+				'y': 0.909,
+				'z': - 0.3988
 			},
 			'minZoom': 0.5
 		}
@@ -38389,14 +37830,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1564,
-				'y': 0,
-				'z': 0.9877
+				'x': - 0.2631,
+				'y': - 0.3634,
+				'z': - 0.8937
 			},
 			'orthogVtr': {
-				'x': - 0.3098,
-				'y': - 0.9495,
-				'z': 0.0491
+				'x': 0.2264,
+				'y': 0.8773,
+				'z': - 0.4233
 			},
 			'minZoom': 0.5
 		}
@@ -38511,14 +37952,14 @@ let allStars =
 		'serialNo': 1162,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.582,
-				'y': 0,
-				'z': - 0.8132
-			},
-			'orthogVtr': {
 				'x': 0.528,
 				'y': - 0.7605,
 				'z': 0.3779
+			},
+			'orthogVtr': {
+				'x': - 0.582,
+				'y': 0,
+				'z': 0.8132
 			},
 			'minZoom': 0.5
 		}
@@ -38585,14 +38026,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6197,
-				'y': 0.266,
-				'z': - 0.7384
+				'x': - 0.049,
+				'y': 0,
+				'z': 0.9988
 			},
 			'orthogVtr': {
-				'x': 0.689,
-				'y': - 0.266,
-				'z': - 0.6741
+				'x': - 0.9254,
+				'y': 0.3762,
+				'z': - 0.0454
 			},
 			'minZoom': 1.8
 		}
@@ -38685,14 +38126,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1454,
-				'y': - 0.4155,
-				'z': - 0.8979
+				'x': - 0.5737,
+				'y': - 0.1721,
+				'z': - 0.8008
 			},
 			'orthogVtr': {
-				'x': 0.9567,
-				'y': - 0.1721,
-				'z': 0.2346
+				'x': 0.7793,
+				'y': - 0.4155,
+				'z': - 0.469
 			},
 			'minZoom': 0.5
 		}
@@ -38759,14 +38200,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9367,
-				'y': - 0.1381,
-				'z': 0.3218
+				'x': 0.7315,
+				'y': - 0.2551,
+				'z': 0.6324
 			},
 			'orthogVtr': {
-				'x': 0.3499,
-				'y': 0.3333,
-				'z': - 0.8755
+				'x': 0.6817,
+				'y': 0.2551,
+				'z': - 0.6857
 			},
 			'minZoom': 0.5
 		}
@@ -38807,14 +38248,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9921,
-				'y': 0,
-				'z': 0.1255
+				'x': - 0.9126,
+				'y': - 0.3814,
+				'z': 0.1475
 			},
 			'orthogVtr': {
-				'x': 0.0104,
-				'y': - 0.9965,
-				'z': 0.0825
+				'x': 0.3893,
+				'y': - 0.9207,
+				'z': 0.0282
 			},
 			'minZoom': 0.5
 		}
@@ -38832,14 +38273,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0288,
+				'x': - 0.0288,
 				'y': 0,
-				'z': - 0.9996
+				'z': 0.9996
 			},
 			'orthogVtr': {
-				'x': 0.3291,
-				'y': - 0.9443,
-				'z': 0.0095
+				'x': - 0.3291,
+				'y': 0.9443,
+				'z': - 0.0095
 			},
 			'minZoom': 0.5
 		}
@@ -38857,14 +38298,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5694,
-				'y': 0,
-				'z': - 0.822
+				'x': 0.258,
+				'y': 0.6849,
+				'z': - 0.6815
 			},
 			'orthogVtr': {
-				'x': - 0.2046,
-				'y': 0.9685,
-				'z': - 0.1417
+				'x': - 0.5473,
+				'y': 0.6849,
+				'z': 0.4811
 			},
 			'minZoom': 0.5
 		}
@@ -38929,14 +38370,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2161,
-				'y': 0,
-				'z': 0.9764
+				'x': 0.3469,
+				'y': - 0.8834,
+				'z': 0.3152
 			},
 			'orthogVtr': {
-				'x': - 0.286,
-				'y': 0.9562,
-				'z': 0.0633
+				'x': 0.0902,
+				'y': 0.3659,
+				'z': 0.9263
 			},
 			'minZoom': 0.5
 		}
@@ -39003,14 +38444,14 @@ let allStars =
 		'serialNo': 1182,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3978,
-				'y': - 0.9094,
-				'z': - 0.1213
+				'x': - 0.4616,
+				'y': - 0.696,
+				'z': 0.55
 			},
 			'orthogVtr': {
-				'x': - 0.6644,
-				'y': - 0.3767,
-				'z': 0.6455
+				'x': - 0.6218,
+				'y': 0.696,
+				'z': 0.3591
 			},
 			'minZoom': 0.5
 		}
@@ -39076,14 +38517,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2656,
-				'y': 0.2661,
-				'z': 0.9266
+				'x': - 0.0476,
+				'y': - 0.4917,
+				'z': - 0.8694
 			},
 			'orthogVtr': {
-				'x': - 0.7655,
-				'y': - 0.6425,
-				'z': - 0.0349
+				'x': 0.8089,
+				'y': 0.4917,
+				'z': - 0.3224
 			},
 			'minZoom': 1.8
 		}
@@ -39100,16 +38541,16 @@ let allStars =
 		'serialNo': 1186,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9651,
-				'y': 0.2588,
-				'z': 0.0403
-			},
-			'orthogVtr': {
 				'x': - 0.0127,
 				'y': 0.1072,
 				'z': - 0.9942
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.9651,
+				'y': - 0.2588,
+				'z': - 0.0403
+			},
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -39125,14 +38566,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3445,
+				'x': 0.4201,
 				'y': - 0.2429,
-				'z': 0.9068
+				'z': 0.8744
 			},
 			'orthogVtr': {
-				'x': 0.9387,
-				'y': - 0.1006,
-				'z': 0.3297
+				'x': 0.9074,
+				'y': 0.1006,
+				'z': - 0.4081
 			},
 			'minZoom': 0.5
 		}
@@ -39149,14 +38590,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5145,
-				'y': - 0.1723,
-				'z': - 0.84
+				'x': 0.9887,
+				'y': 0,
+				'z': 0.1501
 			},
 			'orthogVtr': {
-				'x': 0.857,
-				'y': 0.0714,
-				'z': 0.5103
+				'x': - 0.1474,
+				'y': 0.1865,
+				'z': 0.9713
 			},
 			'minZoom': 1.8
 		}
@@ -39173,16 +38614,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4916,
-				'y': 0.6504,
-				'z': - 0.579
+				'x': - 0.1574,
+				'y': 0.352,
+				'z': 0.9227
 			},
 			'orthogVtr': {
-				'x': 0.0333,
-				'y': 0.6504,
-				'z': 0.7589
+				'x': - 0.4669,
+				'y': - 0.8498,
+				'z': 0.2446
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -39248,14 +38689,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
+				'x': 0.1913,
+				'y': 0.35,
+				'z': - 0.917
+			},
+			'orthogVtr': {
 				'x': - 0.4869,
 				'y': 0.8451,
 				'z': 0.221
-			},
-			'orthogVtr': {
-				'x': - 0.1913,
-				'y': - 0.35,
-				'z': 0.917
 			},
 			'minZoom': 0.5
 		}
@@ -39272,14 +38713,14 @@ let allStars =
 		'serialNo': 1193,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5704,
-				'y': 0,
-				'z': - 0.8213
-			},
-			'orthogVtr': {
 				'x': 0.5638,
 				'y': - 0.7272,
 				'z': 0.3916
+			},
+			'orthogVtr': {
+				'x': - 0.5704,
+				'y': 0,
+				'z': 0.8213
 			},
 			'minZoom': 1.3
 		}
@@ -39321,14 +38762,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8174,
-				'y': 0.185,
-				'z': 0.5455
+				'x': 0.943,
+				'y': 0.2617,
+				'z': - 0.2056
 			},
 			'orthogVtr': {
-				'x': 0.5162,
-				'y': 0.185,
-				'z': - 0.8363
+				'x': - 0.213,
+				'y': 0,
+				'z': - 0.977
 			},
 			'minZoom': 0.5
 		}
@@ -39345,14 +38786,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9887,
+				'x': 0.9887,
 				'y': 0,
-				'z': 0.1501
+				'z': - 0.1501
 			},
 			'orthogVtr': {
-				'x': 0.0032,
-				'y': - 0.9998,
-				'z': 0.0212
+				'x': - 0.0032,
+				'y': 0.9998,
+				'z': - 0.0212
 			},
 			'minZoom': 1.8
 		}
@@ -39370,14 +38811,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7268,
-				'y': - 0.0641,
-				'z': 0.6839
+				'x': 0.9875,
+				'y': 0.1549,
+				'z': 0.03
 			},
 			'orthogVtr': {
-				'x': 0.6697,
-				'y': 0.1549,
-				'z': 0.7263
+				'x': 0.0403,
+				'y': - 0.0641,
+				'z': - 0.9971
 			},
 			'minZoom': 0.5
 		}
@@ -39395,14 +38836,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1309,
-				'y': 0.3414,
-				'z': - 0.9307
+				'x': 0.351,
+				'y': - 0.6309,
+				'z': - 0.692
 			},
 			'orthogVtr': {
-				'x': - 0.4341,
-				'y': 0.8243,
-				'z': 0.3634
+				'x': - 0.2871,
+				'y': 0.6309,
+				'z': - 0.7208
 			},
 			'minZoom': 0.5
 		}
@@ -39444,14 +38885,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0806,
-				'y': - 0.995,
-				'z': 0.0592
+				'x': 0.3009,
+				'y': 0.9192,
+				'z': 0.2539
 			},
 			'orthogVtr': {
-				'x': - 0.5916,
-				'y': 0,
-				'z': - 0.8062
+				'x': 0.5157,
+				'y': - 0.3808,
+				'z': 0.7675
 			},
 			'minZoom': 1.8
 		}
@@ -39468,14 +38909,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3333,
-				'y': 0,
-				'z': - 0.9428
+				'x': - 0.497,
+				'y': 0.3259,
+				'z': - 0.8042
 			},
 			'orthogVtr': {
-				'x': - 0.494,
-				'y': 0.8517,
-				'z': 0.1747
+				'x': - 0.3289,
+				'y': 0.7869,
+				'z': 0.5222
 			},
 			'minZoom': 1.8
 		}
@@ -39540,16 +38981,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0554,
+				'x': 0.5394,
 				'y': - 0.2848,
-				'z': 0.957
+				'z': - 0.7924
 			},
 			'orthogVtr': {
-				'x': - 0.7075,
-				'y': 0.6875,
-				'z': 0.1636
+				'x': 0.4611,
+				'y': - 0.6875,
+				'z': 0.561
 			},
-			'minZoom': 1.3
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -39565,14 +39006,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.503,
-				'y': - 0.2757,
-				'z': - 0.8192
+				'x': - 0.7382,
+				'y': 0,
+				'z': 0.6746
 			},
 			'orthogVtr': {
-				'x': - 0.7148,
-				'y': - 0.6655,
-				'z': - 0.2149
+				'x': 0.4679,
+				'y': 0.7203,
+				'z': 0.5121
 			},
 			'minZoom': 0.5
 		}
@@ -39614,14 +39055,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5599,
-				'y': 0.5817,
-				'z': - 0.59
+				'x': 0.2399,
+				'y': 0,
+				'z': - 0.9708
 			},
 			'orthogVtr': {
-				'x': - 0.2207,
-				'y': - 0.5817,
-				'z': - 0.7829
+				'x': - 0.552,
+				'y': - 0.8226,
+				'z': - 0.1364
 			},
 			'minZoom': 0.5
 		}
@@ -39639,14 +39080,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3243,
-				'y': - 0.9235,
-				'z': - 0.205
+				'x': 0.6135,
+				'y': - 0.7068,
+				'z': - 0.3523
 			},
 			'orthogVtr': {
-				'x': 0.82,
-				'y': 0.3825,
-				'z': - 0.4257
+				'x': 0.6335,
+				'y': 0.7068,
+				'z': - 0.3149
 			},
 			'minZoom': 0.5
 		}
@@ -39664,14 +39105,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2785,
-				'y': - 0.4665,
-				'z': 0.8395
+				'x': 0.0848,
+				'y': - 0.3571,
+				'z': 0.9302
 			},
 			'orthogVtr': {
-				'x': 0.8941,
-				'y': 0.1932,
-				'z': 0.404
+				'x': 0.9326,
+				'y': 0.3571,
+				'z': 0.052
 			},
 			'minZoom': 0.5
 		}
@@ -39714,14 +39155,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4278,
-				'y': - 0.5708,
-				'z': - 0.7008
+				'x': - 0.0496,
+				'y': 0.6179,
+				'z': 0.7847
 			},
 			'orthogVtr': {
-				'x': - 0.903,
-				'y': - 0.2364,
-				'z': - 0.3586
+				'x': 0.998,
+				'y': 0,
+				'z': 0.0631
 			},
 			'minZoom': 0.5
 		}
@@ -39738,14 +39179,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4125,
-				'y': 0,
-				'z': 0.911
-			},
-			'orthogVtr': {
 				'x': 0.334,
 				'y': 0.9304,
 				'z': 0.1512
+			},
+			'orthogVtr': {
+				'x': 0.4125,
+				'y': 0,
+				'z': - 0.911
 			},
 			'minZoom': 0.5
 		}
@@ -39787,14 +39228,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2195,
-				'y': 0.3956,
-				'z': 0.8918
+				'x': 0.1564,
+				'y': 0.3027,
+				'z': 0.9401
 			},
 			'orthogVtr': {
-				'x': - 0.9386,
-				'y': 0.1638,
-				'z': - 0.3037
+				'x': - 0.9511,
+				'y': 0.3027,
+				'z': 0.0607
 			},
 			'minZoom': 1.8
 		}
@@ -39812,14 +39253,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.905,
-				'y': - 0.0864,
-				'z': 0.4165
+				'x': - 0.9863,
+				'y': - 0.1597,
+				'z': 0.042
 			},
 			'orthogVtr': {
-				'x': 0.3924,
-				'y': 0.2086,
-				'z': 0.8958
+				'x': 0.0162,
+				'y': 0.1597,
+				'z': 0.987
 			},
 			'minZoom': 0.5
 		}
@@ -39837,14 +39278,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7637,
-				'y': - 0.6291,
-				'z': 0.1449
+				'x': - 0.2636,
+				'y': - 0.8897,
+				'z': - 0.3726
 			},
 			'orthogVtr': {
-				'x': 0.3908,
-				'y': - 0.6291,
-				'z': - 0.6719
+				'x': 0.8163,
+				'y': 0,
+				'z': - 0.5776
 			},
 			'minZoom': 0.5
 		}
@@ -39861,14 +39302,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2812,
-				'y': - 0.7056,
-				'z': 0.6504
+				'x': 0.1852,
+				'y': - 0.9219,
+				'z': 0.3402
 			},
 			'orthogVtr': {
-				'x': 0.195,
-				'y': 0.7056,
-				'z': 0.6812
+				'x': 0.2878,
+				'y': 0.3819,
+				'z': 0.8783
 			},
 			'minZoom': 0.5
 		}
@@ -39886,14 +39327,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7347,
-				'y': - 0.5605,
-				'z': 0.3822
-			},
-			'orthogVtr': {
 				'x': 0.3036,
 				'y': 0.2322,
 				'z': 0.9241
+			},
+			'orthogVtr': {
+				'x': 0.7347,
+				'y': 0.5605,
+				'z': - 0.3822
 			},
 			'minZoom': 0.5
 		}
@@ -39920,7 +39361,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.2783
 			},
-			'minZoom': 1.3
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -39935,14 +39376,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0301,
-				'y': 0.9974,
-				'z': - 0.0658
+				'x': 0.8289,
+				'y': 0.3817,
+				'z': - 0.4089
 			},
 			'orthogVtr': {
-				'x': - 0.9097,
-				'y': 0,
-				'z': 0.4153
+				'x': - 0.3759,
+				'y': 0.9215,
+				'z': 0.0981
 			},
 			'minZoom': 0.5
 		}
@@ -40032,16 +39473,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9271,
-				'y': - 0.1478,
-				'z': - 0.3444
+				'x': - 0.6087,
+				'y': - 0.3862,
+				'z': 0.6931
 			},
 			'orthogVtr': {
-				'x': 0.2748,
-				'y': 0.3568,
-				'z': - 0.8928
+				'x': - 0.7514,
+				'y': 0,
+				'z': - 0.6599
 			},
-			'minZoom': 2.3
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -40154,14 +39595,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1321,
-				'y': 0.3782,
-				'z': - 0.9163
-			},
-			'orthogVtr': {
 				'x': 0.2172,
 				'y': - 0.913,
 				'z': - 0.3455
+			},
+			'orthogVtr': {
+				'x': - 0.1321,
+				'y': - 0.3782,
+				'z': 0.9163
 			},
 			'minZoom': 0.5
 		}
@@ -40178,14 +39619,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9117,
-				'y': - 0.235,
-				'z': 0.3369
+				'x': 0.9993,
+				'y': 0,
+				'z': 0.038
 			},
 			'orthogVtr': {
-				'x': 0.4101,
-				'y': 0.5674,
-				'z': - 0.714
+				'x': 0.03,
+				'y': 0.6141,
+				'z': - 0.7886
 			},
 			'minZoom': 1.8
 		}
@@ -40202,14 +39643,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5869,
-				'y': 0.5033,
-				'z': 0.6342
-			},
-			'orthogVtr': {
 				'x': - 0.6298,
 				'y': - 0.2085,
 				'z': 0.7483
+			},
+			'orthogVtr': {
+				'x': - 0.5869,
+				'y': - 0.5033,
+				'z': - 0.6342
 			},
 			'minZoom': 0.5
 		}
@@ -40226,14 +39667,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5266,
-				'y': - 0.7057,
-				'z': - 0.474
+				'x': 0.6288,
+				'y': - 0.3819,
+				'z': 0.6773
 			},
 			'orthogVtr': {
-				'x': 0.4625,
-				'y': - 0.7057,
-				'z': 0.5368
+				'x': 0.3096,
+				'y': 0.922,
+				'z': 0.2325
 			},
 			'minZoom': 1.8
 		}
@@ -40251,16 +39692,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3236,
+				'x': 0.1462,
 				'y': - 0.3013,
-				'z': 0.897
+				'z': - 0.9423
 			},
 			'orthogVtr': {
-				'x': - 0.5303,
-				'y': 0.7273,
-				'z': 0.4356
+				'x': 0.6038,
+				'y': - 0.7273,
+				'z': 0.3262
 			},
-			'minZoom': 1.7
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -40276,14 +39717,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1482,
-				'y': 0.8908,
-				'z': - 0.4295
+				'x': - 0.6616,
+				'y': 0.369,
+				'z': - 0.6528
 			},
 			'orthogVtr': {
-				'x': 0.7875,
-				'y': 0.369,
-				'z': 0.4937
+				'x': 0.4521,
+				'y': 0.8908,
+				'z': 0.0454
 			},
 			'minZoom': 0.5
 		}
@@ -40325,16 +39766,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4948,
-				'y': 0.6389,
-				'z': 0.589
+				'x': 0.4948,
+				'y': - 0.6389,
+				'z': - 0.589
 			},
 			'orthogVtr': {
-				'x': - 0.7657,
+				'x': 0.7657,
 				'y': 0,
-				'z': - 0.6432
+				'z': 0.6432
 			},
-			'minZoom': 2.3
+			'minZoom': 1.6
 		}
 	},
 	{
@@ -40423,14 +39864,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2688,
-				'y': 0.8823,
-				'z': - 0.3863
+				'x': - 0.2192,
+				'y': 0.6753,
+				'z': 0.7042
 			},
 			'orthogVtr': {
-				'x': - 0.1259,
-				'y': 0.3655,
-				'z': 0.9223
+				'x': 0.2002,
+				'y': - 0.6753,
+				'z': 0.7099
 			},
 			'minZoom': 0.5
 		}
@@ -40448,14 +39889,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1786,
-				'y': - 0.9831,
-				'z': 0.0404
-			},
-			'orthogVtr': {
 				'x': 0.2207,
 				'y': 0,
 				'z': 0.9753
+			},
+			'orthogVtr': {
+				'x': 0.1786,
+				'y': 0.9831,
+				'z': - 0.0404
 			},
 			'minZoom': 0.5
 		}
@@ -40497,14 +39938,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4198,
-				'y': - 0.846,
-				'z': - 0.3287
+				'x': - 0.3776,
+				'y': - 0.6475,
+				'z': - 0.6619
 			},
 			'orthogVtr': {
-				'x': - 0.0268,
-				'y': - 0.3504,
-				'z': 0.9362
+				'x': - 0.1854,
+				'y': - 0.6475,
+				'z': 0.7392
 			},
 			'minZoom': 1.8
 		}
@@ -40521,14 +39962,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5064,
-				'y': 0.6405,
-				'z': 0.5774
+				'x': 0.2537,
+				'y': 0.4902,
+				'z': 0.8339
 			},
 			'orthogVtr': {
-				'x': - 0.5596,
-				'y': - 0.2653,
-				'z': 0.7851
+				'x': - 0.7108,
+				'y': - 0.4902,
+				'z': 0.5044
 			},
 			'minZoom': 1.8
 		}
@@ -40571,14 +40012,14 @@ let allStars =
 		'serialNo': 1246,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8494,
-				'y': - 0.239,
-				'z': 0.4705
+				'x': - 0.2448,
+				'y': 0.239,
+				'z': - 0.9397
 			},
 			'orthogVtr': {
-				'x': - 0.5033,
+				'x': 0.9565,
 				'y': - 0.099,
-				'z': 0.8584
+				'z': - 0.2743
 			},
 			'minZoom': 0.5
 		}
@@ -40595,14 +40036,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6336,
-				'y': 0.1876,
-				'z': - 0.7506
+				'x': 0.9205,
+				'y': - 0.3467,
+				'z': 0.1805
 			},
 			'orthogVtr': {
-				'x': - 0.7338,
-				'y': 0.453,
-				'z': - 0.5062
+				'x': 0.3045,
+				'y': 0.3467,
+				'z': - 0.8872
 			},
 			'minZoom': 1.8
 		}
@@ -40668,14 +40109,14 @@ let allStars =
 		'serialNo': 1250,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0032,
-				'y': 0.1697,
-				'z': - 0.9855
+				'x': 0.8388,
+				'y': - 0.3135,
+				'z': - 0.4451
 			},
 			'orthogVtr': {
-				'x': 0.9093,
-				'y': - 0.4096,
-				'z': - 0.0735
+				'x': 0.351,
+				'y': - 0.3135,
+				'z': 0.8823
 			},
 			'minZoom': 0.5
 		}
@@ -40693,14 +40134,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2373,
-				'y': - 0.7062,
-				'z': 0.667
+				'x': 0.1037,
+				'y': 0.9228,
+				'z': - 0.3712
 			},
 			'orthogVtr': {
-				'x': 0.3018,
-				'y': - 0.7062,
-				'z': - 0.6404
+				'x': - 0.3697,
+				'y': 0.3822,
+				'z': 0.8469
 			},
 			'minZoom': 0.5
 		}
@@ -40718,14 +40159,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9619,
-				'y': 0,
-				'z': - 0.2735
+				'x': 0.6009,
+				'y': - 0.645,
+				'z': - 0.4721
 			},
 			'orthogVtr': {
-				'x': 0.1121,
-				'y': 0.9122,
-				'z': 0.3941
+				'x': 0.7594,
+				'y': 0.645,
+				'z': 0.0853
 			},
 			'minZoom': 0.5
 		}
@@ -40790,14 +40231,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.193,
-				'y': - 0.5742,
-				'z': 0.7957
+				'x': 0.4786,
+				'y': 0.3107,
+				'z': 0.8212
 			},
 			'orthogVtr': {
-				'x': - 0.5979,
-				'y': - 0.5742,
-				'z': - 0.5593
+				'x': - 0.4071,
+				'y': - 0.7502,
+				'z': 0.5211
 			},
 			'minZoom': 0.5
 		}
@@ -40840,14 +40281,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0184,
-				'y': 0.4108,
-				'z': - 0.9115
+				'x': - 0.6207,
+				'y': - 0.581,
+				'z': 0.5264
 			},
 			'orthogVtr': {
-				'x': - 0.8963,
-				'y': - 0.4108,
-				'z': - 0.167
+				'x': 0.6468,
+				'y': 0,
+				'z': 0.7627
 			},
 			'minZoom': 0.5
 		}
@@ -40864,14 +40305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9941,
-				'y': 0,
-				'z': - 0.1089
+				'x': 0.9267,
+				'y': - 0.3749,
+				'z': - 0.0245
 			},
 			'orthogVtr': {
-				'x': - 0.0218,
-				'y': 0.9798,
-				'z': - 0.1989
+				'x': 0.3603,
+				'y': 0.9052,
+				'z': - 0.2254
 			},
 			'minZoom': 1.8
 		}
@@ -40938,14 +40379,14 @@ let allStars =
 		'serialNo': 1261,
 		'letterLabel': {
 			'vtr': {
+				'x': 0,
+				'y': 1,
+				'z': 0.0096
+			},
+			'orthogVtr': {
 				'x': - 1,
 				'y': 0,
 				'z': - 0.0012
-			},
-			'orthogVtr': {
-				'x': 0,
-				'y': - 1,
-				'z': - 0.0096
 			},
 			'minZoom': 0.5
 		}
@@ -40963,14 +40404,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2067,
-				'y': 0.3582,
-				'z': 0.9105
+				'x': - 0.3286,
+				'y': - 0.9359,
+				'z': - 0.1267
 			},
 			'orthogVtr': {
-				'x': 0.4413,
-				'y': 0.8647,
-				'z': - 0.24
+				'x': - 0.3598,
+				'y': 0,
+				'z': 0.933
 			},
 			'minZoom': 0.5
 		}
@@ -40987,16 +40428,16 @@ let allStars =
 		'serialNo': 1263,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3414,
-				'y': - 0.2628,
-				'z': 0.9024
+				'x': 0.6085,
+				'y': 0,
+				'z': - 0.7936
 			},
 			'orthogVtr': {
-				'x': - 0.7657,
-				'y': 0.6346,
-				'z': - 0.1049
+				'x': 0.5768,
+				'y': - 0.6868,
+				'z': 0.4423
 			},
-			'minZoom': 1.3
+			'minZoom': 2
 		}
 	},
 	{
@@ -41012,14 +40453,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9772,
-				'y': 0,
-				'z': 0.2122
+				'x': - 0.8418,
+				'y': 0.2522,
+				'z': 0.4773
 			},
 			'orthogVtr': {
-				'x': - 0.1596,
-				'y': - 0.6591,
-				'z': - 0.7349
+				'x': - 0.5214,
+				'y': - 0.6089,
+				'z': - 0.5978
 			},
 			'minZoom': 0.5
 		}
@@ -41037,14 +40478,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1292,
-				'y': - 0.9913,
-				'z': 0.0266
-			},
-			'orthogVtr': {
 				'x': - 0.2016,
 				'y': 0,
 				'z': - 0.9795
+			},
+			'orthogVtr': {
+				'x': 0.1292,
+				'y': 0.9913,
+				'z': - 0.0266
 			},
 			'minZoom': 0.5
 		}
@@ -41061,14 +40502,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2875,
+				'x': 0.8003,
 				'y': - 0.5629,
-				'z': - 0.7749
+				'z': - 0.2066
 			},
 			'orthogVtr': {
-				'x': - 0.8442,
-				'y': 0.2332,
-				'z': - 0.4827
+				'x': - 0.3936,
+				'y': - 0.2332,
+				'z': - 0.8892
 			},
 			'minZoom': 1.8
 		}
@@ -41109,14 +40550,14 @@ let allStars =
 		'serialNo': 1268,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9074,
-				'y': - 0.3855,
-				'z': - 0.1676
+				'x': - 0.5615,
+				'y': - 0.1597,
+				'z': - 0.8119
 			},
 			'orthogVtr': {
-				'x': 0.1133,
-				'y': 0.1597,
-				'z': - 0.9807
+				'x': 0.7217,
+				'y': 0.3855,
+				'z': - 0.5749
 			},
 			'minZoom': 0.5
 		}
@@ -41158,14 +40599,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1349,
-				'y': - 0.9829,
-				'z': - 0.1251
+				'x': - 0.5761,
+				'y': - 0.695,
+				'z': 0.4301
 			},
 			'orthogVtr': {
-				'x': 0.6798,
-				'y': 0,
-				'z': - 0.7334
+				'x': 0.3853,
+				'y': - 0.695,
+				'z': - 0.607
 			},
 			'minZoom': 0.5
 		}
@@ -41208,14 +40649,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2687,
-				'y': 0.3097,
-				'z': - 0.9121
+				'x': - 0.2687,
+				'y': - 0.3097,
+				'z': 0.9121
 			},
 			'orthogVtr': {
-				'x': - 0.6615,
-				'y': 0.7476,
-				'z': 0.059
+				'x': 0.6615,
+				'y': - 0.7476,
+				'z': - 0.059
 			},
 			'minZoom': 0.5
 		}
@@ -41256,14 +40697,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.162,
-				'y': 0.3607,
-				'z': 0.9185
+				'x': - 0.318,
+				'y': - 0.9425,
+				'z': - 0.1026
 			},
 			'orthogVtr': {
-				'x': 0.4113,
-				'y': 0.8708,
-				'z': - 0.2694
+				'x': - 0.307,
+				'y': 0,
+				'z': 0.9517
 			},
 			'minZoom': 0.5
 		}
@@ -41280,14 +40721,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.266,
-				'y': 0.6718,
-				'z': - 0.6913
+				'x': 0.1791,
+				'y': 0.3636,
+				'z': - 0.9142
 			},
 			'orthogVtr': {
-				'x': - 0.1743,
-				'y': - 0.6718,
-				'z': - 0.7199
+				'x': - 0.2628,
+				'y': - 0.8778,
+				'z': - 0.4006
 			},
 			'minZoom': 0.5
 		}
@@ -41329,14 +40770,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8169,
-				'y': - 0.3652,
-				'z': - 0.4466
+				'x': - 0.4721,
+				'y': - 0.8816,
+				'z': 0.0009
 			},
 			'orthogVtr': {
-				'x': 0.1492,
-				'y': - 0.8816,
-				'z': 0.4479
+				'x': 0.6831,
+				'y': - 0.3652,
+				'z': 0.6325
 			},
 			'minZoom': 0.5
 		}
@@ -41354,14 +40795,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5903,
-				'y': - 0.5124,
-				'z': - 0.6236
+				'x': - 0.9585,
+				'y': - 0.2773,
+				'z': - 0.0659
 			},
 			'orthogVtr': {
-				'x': 0.793,
-				'y': 0.5124,
-				'z': 0.3296
+				'x': 0.242,
+				'y': - 0.6695,
+				'z': - 0.7023
 			},
 			'minZoom': 0.5
 		}
@@ -41379,14 +40820,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0551,
-				'y': 0,
-				'z': - 0.9985
+				'x': - 0.5507,
+				'y': - 0.7564,
+				'z': - 0.3529
 			},
 			'orthogVtr': {
-				'x': - 0.5733,
-				'y': - 0.8188,
-				'z': 0.0316
+				'x': - 0.1685,
+				'y': - 0.3133,
+				'z': 0.9346
 			},
 			'minZoom': 0.5
 		}
@@ -41428,14 +40869,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3086,
-				'y': - 0.9237,
-				'z': 0.227
+				'x': 0.581,
+				'y': - 0.707,
+				'z': 0.4032
 			},
 			'orthogVtr': {
-				'x': 0.7732,
-				'y': 0.3826,
-				'z': 0.5058
+				'x': 0.5962,
+				'y': 0.707,
+				'z': 0.3804
 			},
 			'minZoom': 0.5
 		}
@@ -41452,14 +40893,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7091,
-				'y': 0.1211,
-				'z': 0.6946
+				'x': - 0.9925,
+				'y': - 0.1211,
+				'z': 0.0164
 			},
 			'orthogVtr': {
-				'x': - 0.6945,
+				'x': - 0.0104,
 				'y': - 0.0501,
-				'z': 0.7178
+				'z': - 0.9987
 			},
 			'minZoom': 1.8
 		}
@@ -41502,14 +40943,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2123,
-				'y': 0.6999,
-				'z': - 0.6819
+				'x': 0.3468,
+				'y': 0.3788,
+				'z': - 0.8581
 			},
 			'orthogVtr': {
-				'x': - 0.3937,
-				'y': 0.6999,
-				'z': 0.5959
+				'x': - 0.2825,
+				'y': 0.9145,
+				'z': 0.2896
 			},
 			'minZoom': 0.5
 		}
@@ -41576,14 +41017,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3116,
-				'y': - 0.5393,
-				'z': 0.7824
+				'x': 0.6098,
+				'y': - 0.2919,
+				'z': 0.7368
 			},
 			'orthogVtr': {
-				'x': - 0.8413,
-				'y': - 0.5393,
-				'z': - 0.0367
+				'x': - 0.658,
+				'y': - 0.7046,
+				'z': 0.2655
 			},
 			'minZoom': 0.5
 		}
@@ -41600,14 +41041,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0018,
-				'y': - 0.3878,
-				'z': - 0.9217
+				'x': - 0.6976,
+				'y': - 0.1606,
+				'z': - 0.6982
 			},
 			'orthogVtr': {
-				'x': 0.9848,
-				'y': - 0.1606,
-				'z': 0.0657
+				'x': 0.6951,
+				'y': - 0.3878,
+				'z': - 0.6053
 			},
 			'minZoom': 1.8
 		}
@@ -41648,14 +41089,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4092,
-				'y': - 0.6895,
-				'z': 0.5976
+				'x': 0.3731,
+				'y': 0,
+				'z': 0.9278
 			},
 			'orthogVtr': {
-				'x': - 0.1185,
-				'y': - 0.6895,
-				'z': - 0.7145
+				'x': 0.2055,
+				'y': - 0.9751,
+				'z': - 0.0827
 			},
 			'minZoom': 0.5
 		}
@@ -41672,16 +41113,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0122,
-				'y': - 0.9907,
-				'z': 0.1357
+				'x': 0.7129,
+				'y': - 0.7005,
+				'z': 0.0326
 			},
 			'orthogVtr': {
-				'x': 0.996,
-				'y': 0,
-				'z': - 0.0896
+				'x': 0.6956,
+				'y': 0.7005,
+				'z': - 0.1593
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -41722,14 +41163,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.951,
-				'y': - 0.1758,
-				'z': 0.2542
+				'x': 0.6135,
+				'y': 0,
+				'z': 0.7897
 			},
 			'orthogVtr': {
-				'x': 0.2701,
-				'y': - 0.0728,
-				'z': 0.9601
+				'x': 0.7753,
+				'y': 0.1903,
+				'z': - 0.6022
 			},
 			'minZoom': 0.5
 		}
@@ -41770,14 +41211,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.2433,
-				'y': 0.7701,
-				'z': - 0.5898
+				'x': - 0.5873,
+				'y': 0.5894,
+				'z': - 0.5547
 			},
 			'orthogVtr': {
-				'x': 0.9474,
-				'y': 0.319,
-				'z': 0.0256
+				'x': 0.7822,
+				'y': 0.5894,
+				'z': - 0.202
 			},
 			'minZoom': 0.5
 		}
@@ -41844,14 +41285,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9526,
-				'y': - 0.3018,
-				'z': 0.0383
+				'x': 0.782,
+				'y': - 0.5576,
+				'z': 0.2785
 			},
 			'orthogVtr': {
-				'x': 0.2563,
-				'y': 0.7285,
-				'z': - 0.6353
+				'x': 0.6013,
+				'y': 0.5576,
+				'z': - 0.5723
 			},
 			'minZoom': 1.8
 		}
@@ -41868,14 +41309,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3704,
-				'y': 0.2516,
-				'z': 0.8941
+				'x': - 0.3704,
+				'y': - 0.2516,
+				'z': - 0.8941
 			},
 			'orthogVtr': {
-				'x': - 0.6588,
-				'y': - 0.6075,
-				'z': 0.4439
+				'x': 0.6588,
+				'y': 0.6075,
+				'z': - 0.4439
 			},
 			'minZoom': 0.5
 		}
@@ -41966,14 +41407,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2695,
-				'y': - 0.3469,
-				'z': 0.8983
+				'x': 0.05,
+				'y': - 0.641,
+				'z': 0.7659
 			},
 			'orthogVtr': {
-				'x': 0.5201,
-				'y': 0.8375,
-				'z': 0.1674
+				'x': 0.5837,
+				'y': 0.641,
+				'z': 0.4984
 			},
 			'minZoom': 0.5
 		}
@@ -41990,14 +41431,14 @@ let allStars =
 		'serialNo': 1304,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.606,
-				'y': 0,
-				'z': 0.7955
+				'x': 0.7076,
+				'y': - 0.6139,
+				'z': 0.3499
 			},
 			'orthogVtr': {
-				'x': - 0.3947,
-				'y': 0.8682,
-				'z': 0.3007
+				'x': 0.1494,
+				'y': 0.6139,
+				'z': 0.7751
 			},
 			'minZoom': 0.5
 		}
@@ -42015,14 +41456,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2781,
-				'y': 0.0422,
-				'z': 0.9596
+				'x': - 0.4825,
+				'y': 0.0299,
+				'z': 0.8754
 			},
 			'orthogVtr': {
-				'x': 0.9605,
-				'y': 0,
-				'z': - 0.2783
+				'x': 0.8758,
+				'y': 0.0299,
+				'z': 0.4818
 			},
 			'minZoom': 0.5
 		}
@@ -42064,14 +41505,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3165,
-				'y': - 0.5998,
-				'z': - 0.7349
+				'x': - 0.5185,
+				'y': - 0.7837,
+				'z': 0.3421
 			},
 			'orthogVtr': {
-				'x': - 0.4301,
-				'y': - 0.5998,
-				'z': 0.6747
+				'x': 0.1278,
+				'y': 0.3246,
+				'z': 0.9372
 			},
 			'minZoom': 0.5
 		}
@@ -42089,14 +41530,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1914,
-				'y': 0.9815,
-				'z': - 0.0054
-			},
-			'orthogVtr': {
 				'x': 0.0283,
 				'y': 0,
 				'z': - 0.9996
+			},
+			'orthogVtr': {
+				'x': 0.1914,
+				'y': - 0.9815,
+				'z': 0.0054
 			},
 			'minZoom': 0.5
 		}
@@ -42113,16 +41554,16 @@ let allStars =
 		'serialNo': 1309,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8803,
-				'y': - 0.3674,
-				'z': 0.3
+				'x': - 0.9031,
+				'y': 0,
+				'z': 0.4294
 			},
 			'orthogVtr': {
-				'x': - 0.2346,
-				'y': 0.887,
-				'z': 0.3978
+				'x': 0.1202,
+				'y': 0.96,
+				'z': 0.2527
 			},
-			'minZoom': 1.4
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -42138,14 +41579,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7366,
-				'y': 0,
-				'z': 0.6764
-			},
-			'orthogVtr': {
 				'x': 0.0414,
 				'y': - 0.9981,
 				'z': 0.0451
+			},
+			'orthogVtr': {
+				'x': 0.7366,
+				'y': 0,
+				'z': - 0.6764
 			},
 			'minZoom': 0.5
 		}
@@ -42162,14 +41603,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7587,
-				'y': - 0.3538,
-				'z': - 0.547
+				'x': - 0.2682,
+				'y': 0.9246,
+				'z': - 0.2705
 			},
 			'orthogVtr': {
-				'x': - 0.0239,
-				'y': - 0.8542,
-				'z': 0.5193
+				'x': 0.7101,
+				'y': 0,
+				'z': - 0.7041
 			},
 			'minZoom': 0.5
 		}
@@ -42186,14 +41627,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6595,
-				'y': 0,
-				'z': 0.7517
-			},
-			'orthogVtr': {
 				'x': - 0.514,
 				'y': - 0.7297,
 				'z': - 0.4509
+			},
+			'orthogVtr': {
+				'x': 0.6595,
+				'y': 0,
+				'z': - 0.7517
 			},
 			'minZoom': 0.5
 		}
@@ -42210,14 +41651,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6111,
-				'y': - 0.704,
-				'z': - 0.3619
+				'x': 0.8089,
+				'y': 0,
+				'z': - 0.5879
 			},
 			'orthogVtr': {
-				'x': - 0.5329,
-				'y': - 0.704,
-				'z': 0.4696
+				'x': 0.0553,
+				'y': - 0.9956,
+				'z': 0.0761
 			},
 			'minZoom': 1.8
 		}
@@ -42234,14 +41675,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5341,
-				'y': 0.8391,
-				'z': - 0.1029
+				'x': - 0.8253,
+				'y': 0,
+				'z': 0.5647
 			},
 			'orthogVtr': {
-				'x': 0.6721,
-				'y': 0.3476,
-				'z': - 0.6538
+				'x': - 0.2362,
+				'y': 0.9083,
+				'z': - 0.3453
 			},
 			'minZoom': 0.5
 		}
@@ -42306,14 +41747,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6028,
-				'y': - 0.6761,
-				'z': - 0.4237
+				'x': 0.777,
+				'y': - 0.6246,
+				'z': - 0.0783
 			},
 			'orthogVtr': {
-				'x': 0.575,
-				'y': 0,
-				'z': 0.8181
+				'x': 0.3005,
+				'y': 0.2587,
+				'z': 0.918
 			},
 			'minZoom': 0.5
 		}
@@ -42354,14 +41795,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.776,
-				'y': 0.5867,
-				'z': - 0.2316
+				'x': 0.6365,
+				'y': - 0.7666,
+				'z': - 0.0853
 			},
 			'orthogVtr': {
-				'x': 0.2101,
-				'y': 0.5867,
-				'z': 0.7821
+				'x': - 0.4911,
+				'y': - 0.3175,
+				'z': - 0.8112
 			},
 			'minZoom': 1.8
 		}
@@ -42379,14 +41820,14 @@ let allStars =
 		'serialNo': 1320,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8373,
-				'y': 0.543,
-				'z': 0.0641
+				'x': 0.9298,
+				'y': 0.2939,
+				'z': - 0.2215
 			},
 			'orthogVtr': {
-				'x': 0.4084,
-				'y': - 0.543,
-				'z': - 0.7337
+				'x': 0.0569,
+				'y': - 0.7095,
+				'z': - 0.7024
 			},
 			'minZoom': 0.5
 		}
@@ -42404,14 +41845,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8132,
-				'y': - 0.2992,
-				'z': 0.4992
+				'x': 0.4485,
+				'y': 0.782,
+				'z': 0.4328
 			},
 			'orthogVtr': {
-				'x': 0.1487,
-				'y': 0.7224,
-				'z': 0.6753
+				'x': 0.6944,
+				'y': 0,
+				'z': - 0.7196
 			},
 			'minZoom': 0.5
 		}
@@ -42476,14 +41917,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3,
-				'y': 0,
-				'z': 0.9539
-			},
-			'orthogVtr': {
 				'x': - 0.173,
 				'y': - 0.9834,
 				'z': - 0.0544
+			},
+			'orthogVtr': {
+				'x': 0.3,
+				'y': 0,
+				'z': - 0.9539
 			},
 			'minZoom': 0.5
 		}
@@ -42501,14 +41942,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6932,
+				'x': - 0.0135,
 				'y': - 0.5123,
-				'z': - 0.5069
+				'z': - 0.8587
 			},
 			'orthogVtr': {
-				'x': - 0.6742,
-				'y': 0.2122,
-				'z': 0.7074
+				'x': - 0.9669,
+				'y': - 0.2122,
+				'z': 0.1418
 			},
 			'minZoom': 0.5
 		}
@@ -42526,14 +41967,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0998,
-				'y': - 0.866,
-				'z': - 0.4899
+				'x': 0.7834,
+				'y': 0,
+				'z': - 0.6216
 			},
 			'orthogVtr': {
-				'x': 0.8066,
-				'y': 0.3587,
-				'z': - 0.4698
+				'x': 0.2165,
+				'y': 0.9374,
+				'z': 0.2728
 			},
 			'minZoom': 0.5
 		}
@@ -42550,14 +41991,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1572,
-				'y': - 0.3398,
-				'z': - 0.9273
+				'x': - 0.515,
+				'y': - 0.3678,
+				'z': - 0.7743
 			},
 			'orthogVtr': {
-				'x': 0.9663,
-				'y': 0.1408,
-				'z': - 0.2154
+				'x': 0.8326,
+				'y': 0,
+				'z': - 0.5538
 			},
 			'minZoom': 1.8
 		}
@@ -42598,14 +42039,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4058,
-				'y': 0,
-				'z': - 0.914
+				'x': - 0.1591,
+				'y': - 0.3011,
+				'z': 0.9402
 			},
 			'orthogVtr': {
-				'x': - 0.564,
-				'y': 0.7869,
-				'z': - 0.2504
+				'x': 0.6763,
+				'y': - 0.727,
+				'z': - 0.1184
 			},
 			'minZoom': 1.8
 		}
@@ -42655,7 +42096,7 @@ let allStars =
 				'y': 0.6018,
 				'z': - 0.1539
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -42694,14 +42135,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0435,
-				'y': - 0.9905,
-				'z': - 0.1306
+				'x': 0.7016,
+				'y': 0.7004,
+				'z': - 0.131
 			},
 			'orthogVtr': {
-				'x': - 0.9488,
-				'y': 0,
-				'z': 0.3158
+				'x': 0.6402,
+				'y': - 0.7004,
+				'z': - 0.3156
 			},
 			'minZoom': 0.5
 		}
@@ -42718,14 +42159,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7796,
-				'y': 0.3062,
-				'z': - 0.5463
+				'x': 0.2241,
+				'y': 0,
+				'z': 0.9746
 			},
 			'orthogVtr': {
-				'x': 0.4627,
-				'y': - 0.3062,
-				'z': - 0.832
+				'x': - 0.8785,
+				'y': 0.433,
+				'z': 0.202
 			},
 			'minZoom': 1.8
 		}
@@ -42767,14 +42208,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3193,
-				'y': - 0.5164,
-				'z': - 0.7946
+				'x': - 0.6572,
+				'y': 0.3952,
+				'z': 0.6418
 			},
 			'orthogVtr': {
-				'x': - 0.9466,
-				'y': - 0.2139,
-				'z': - 0.2414
+				'x': 0.7523,
+				'y': 0.3952,
+				'z': 0.5271
 			},
 			'minZoom': 1.8
 		}
@@ -42816,14 +42257,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7467,
-				'y': - 0.2909,
-				'z': - 0.5982
+				'x': - 0.4355,
+				'y': - 0.38,
+				'z': - 0.816
 			},
 			'orthogVtr': {
-				'x': 0.6646,
-				'y': - 0.2909,
-				'z': - 0.6882
+				'x': 0.8998,
+				'y': - 0.1574,
+				'z': - 0.4069
 			},
 			'minZoom': 0.5
 		}
@@ -42865,14 +42306,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4191,
-				'y': - 0.4587,
-				'z': 0.7835
+				'x': - 0.0752,
+				'y': - 0.3511,
+				'z': 0.9333
 			},
 			'orthogVtr': {
-				'x': 0.8151,
-				'y': 0.19,
-				'z': 0.5472
+				'x': 0.9135,
+				'y': 0.3511,
+				'z': 0.2057
 			},
 			'minZoom': 0.5
 		}
@@ -42889,14 +42330,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6126,
+				'x': - 0.2358,
 				'y': - 0.7849,
-				'z': 0.0931
+				'z': - 0.5731
 			},
 			'orthogVtr': {
-				'x': 0.2792,
-				'y': - 0.3251,
-				'z': - 0.9035
+				'x': 0.6307,
+				'y': 0.3251,
+				'z': - 0.7047
 			},
 			'minZoom': 0.5
 		}
@@ -42937,14 +42378,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1217,
-				'y': - 0.2567,
-				'z': - 0.9588
+				'x': - 0.4884,
+				'y': - 0.2778,
+				'z': - 0.8272
 			},
 			'orthogVtr': {
-				'x': 0.9825,
-				'y': 0.1063,
-				'z': - 0.1532
+				'x': 0.8611,
+				'y': 0,
+				'z': - 0.5084
 			},
 			'minZoom': 1.8
 		}
@@ -42961,14 +42402,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8433,
-				'y': 0.5253,
-				'z': - 0.1139
+				'x': 0.5016,
+				'y': 0.3715,
+				'z': - 0.7813
 			},
 			'orthogVtr': {
-				'x': 0.1338,
-				'y': 0,
-				'z': 0.991
+				'x': 0.6909,
+				'y': 0.3715,
+				'z': 0.6202
 			},
 			'minZoom': 0.5
 		}
@@ -42985,14 +42426,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3818,
-				'y': 0.3808,
-				'z': - 0.8422
+				'x': - 0.2558,
+				'y': 0.7037,
+				'z': - 0.6629
 			},
 			'orthogVtr': {
-				'x': - 0.2533,
-				'y': - 0.9194,
-				'z': - 0.3009
+				'x': - 0.3801,
+				'y': - 0.7037,
+				'z': - 0.6003
 			},
 			'minZoom': 1.8
 		}
@@ -43033,14 +42474,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7608,
-				'y': 0.5967,
-				'z': - 0.2552
+				'x': 0.294,
+				'y': - 0.7796,
+				'z': 0.553
 			},
 			'orthogVtr': {
-				'x': 0.6333,
-				'y': - 0.5967,
-				'z': 0.4928
+				'x': - 0.9452,
+				'y': - 0.3229,
+				'z': 0.0472
 			},
 			'minZoom': 0.5
 		}
@@ -43057,16 +42498,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3835,
-				'y': 0.9233,
-				'z': - 0.0195
+				'x': - 0.3835,
+				'y': - 0.9233,
+				'z': 0.0195
 			},
 			'orthogVtr': {
-				'x': 0.9139,
-				'y': - 0.3825,
-				'z': - 0.136
+				'x': - 0.9139,
+				'y': 0.3825,
+				'z': 0.136
 			},
-			'minZoom': 0.5
+			'minZoom': 1.4
 		}
 	},
 	{
@@ -43082,14 +42523,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.355,
-				'y': - 0.9193,
-				'z': - 0.1696
+				'x': 0.6767,
+				'y': - 0.7036,
+				'z': - 0.2167
 			},
 			'orthogVtr': {
-				'x': - 0.9113,
-				'y': - 0.3808,
-				'z': 0.1566
+				'x': - 0.7061,
+				'y': - 0.7036,
+				'z': 0.0798
 			},
 			'minZoom': 1.4
 		}
@@ -43106,14 +42547,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4186,
-				'y': 0.9078,
-				'z': - 0.0275
+				'x': - 0.8834,
+				'y': 0,
+				'z': 0.4685
 			},
 			'orthogVtr': {
-				'x': 0.7828,
-				'y': - 0.376,
-				'z': - 0.4958
+				'x': 0.0872,
+				'y': 0.9825,
+				'z': 0.1643
 			},
 			'minZoom': 0.5
 		}
@@ -43130,14 +42571,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0257,
-				'y': 0.9873,
-				'z': - 0.1568
+				'x': - 0.4014,
+				'y': 0.9121,
+				'z': - 0.0828
 			},
 			'orthogVtr': {
-				'x': 0.9868,
-				'y': 0,
-				'z': - 0.1619
+				'x': 0.9018,
+				'y': 0.3778,
+				'z': - 0.2096
 			},
 			'minZoom': 1.8
 		}
@@ -43154,14 +42595,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8958,
-				'y': 0.3582,
-				'z': 0.263
+				'x': 0.9089,
+				'y': 0,
+				'z': 0.4171
 			},
 			'orthogVtr': {
-				'x': - 0.2122,
-				'y': 0.8648,
-				'z': - 0.455
+				'x': 0.1467,
+				'y': 0.9361,
+				'z': - 0.3198
 			},
 			'minZoom': 1.8
 		}
@@ -43178,14 +42619,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0938,
-				'y': 0,
-				'z': - 0.9956
+				'x': - 0.1416,
+				'y': 0.3787,
+				'z': - 0.9146
 			},
 			'orthogVtr': {
-				'x': 0.1435,
-				'y': - 0.9896,
-				'z': - 0.0135
+				'x': 0.0967,
+				'y': - 0.9142,
+				'z': - 0.3935
 			},
 			'minZoom': 0.5
 		}
@@ -43252,14 +42693,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5945,
-				'y': 0.2402,
-				'z': 0.7674
+				'x': 0.5138,
+				'y': - 0.3139,
+				'z': - 0.7985
 			},
 			'orthogVtr': {
-				'x': 0.8023,
-				'y': - 0.2402,
-				'z': - 0.5464
+				'x': - 0.8563,
+				'y': - 0.13,
+				'z': - 0.4999
 			},
 			'minZoom': 0.5
 		}
@@ -43374,14 +42815,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4496,
-				'y': - 0.818,
-				'z': - 0.3587
+				'x': 0.0544,
+				'y': 0,
+				'z': 0.9985
 			},
 			'orthogVtr': {
-				'x': - 0.1273,
-				'y': - 0.3388,
-				'z': 0.9322
+				'x': 0.4642,
+				'y': 0.8854,
+				'z': - 0.0253
 			},
 			'minZoom': 0.5
 		}
@@ -43398,14 +42839,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7131,
-				'y': - 0.6269,
-				'z': 0.3139
+				'x': 0.7439,
+				'y': 0.3393,
+				'z': - 0.5757
 			},
 			'orthogVtr': {
-				'x': - 0.2226,
-				'y': 0.6269,
-				'z': 0.7466
+				'x': - 0.0673,
+				'y': - 0.8191,
+				'z': - 0.5697
 			},
 			'minZoom': 1.8
 		}
@@ -43422,14 +42863,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0505,
+				'x': - 0.3888,
 				'y': - 0.9005,
-				'z': 0.4319
+				'z': - 0.1948
 			},
 			'orthogVtr': {
-				'x': - 0.6004,
-				'y': - 0.373,
-				'z': - 0.7074
+				'x': - 0.4602,
+				'y': 0.373,
+				'z': - 0.8056
 			},
 			'minZoom': 0.5
 		}
@@ -43447,14 +42888,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8207,
-				'y': 0.1247,
-				'z': - 0.5576
+				'x': 0.9811,
+				'y': - 0.1247,
+				'z': 0.1479
 			},
 			'orthogVtr': {
-				'x': - 0.5668,
+				'x': 0.1795,
 				'y': 0.3011,
-				'z': - 0.7669
+				'z': - 0.9365
 			},
 			'minZoom': 0.5
 		}
@@ -43471,14 +42912,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1501,
+				'x': - 0.1501,
 				'y': 0,
-				'z': 0.9887
+				'z': - 0.9887
 			},
 			'orthogVtr': {
-				'x': - 0.5406,
-				'y': - 0.8372,
-				'z': 0.0821
+				'x': 0.5406,
+				'y': 0.8372,
+				'z': - 0.0821
 			},
 			'minZoom': 1.8
 		}
@@ -43496,14 +42937,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4508,
-				'y': 0.269,
-				'z': 0.8511
+				'x': - 0.1992,
+				'y': 0,
+				'z': - 0.98
 			},
 			'orthogVtr': {
-				'x': - 0.5677,
-				'y': - 0.6494,
-				'z': 0.5059
+				'x': 0.697,
+				'y': 0.7029,
+				'z': - 0.1417
 			},
 			'minZoom': 0.5
 		}
@@ -43520,14 +42961,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8382,
-				'y': - 0.5055,
-				'z': 0.2047
+				'x': 0.8109,
+				'y': - 0.2736,
+				'z': 0.5173
 			},
 			'orthogVtr': {
-				'x': 0.0954,
-				'y': 0.5055,
-				'z': 0.8576
+				'x': - 0.2327,
+				'y': 0.6604,
+				'z': 0.7139
 			},
 			'minZoom': 0.5
 		}
@@ -43617,14 +43058,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6245,
-				'y': - 0.3201,
-				'z': - 0.7124
+				'x': - 0.8751,
+				'y': - 0.1733,
+				'z': - 0.4519
 			},
 			'orthogVtr': {
-				'x': 0.779,
-				'y': - 0.3201,
-				'z': - 0.5391
+				'x': 0.4808,
+				'y': - 0.4183,
+				'z': - 0.7707
 			},
 			'minZoom': 0.5
 		}
@@ -43641,14 +43082,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8195,
-				'y': 0,
-				'z': 0.5731
+				'x': - 0.9007,
+				'y': 0.4311,
+				'z': 0.054
 			},
 			'orthogVtr': {
-				'x': 0.4543,
-				'y': - 0.6097,
-				'z': - 0.6495
+				'x': 0.2582,
+				'y': 0.4311,
+				'z': 0.8645
 			},
 			'minZoom': 1.8
 		}
@@ -43665,14 +43106,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.5006,
-				'y': 0.2971,
-				'z': - 0.8131
+				'x': 0.0393,
+				'y': - 0.2971,
+				'z': - 0.954
 			},
 			'orthogVtr': {
-				'x': - 0.4449,
+				'x': - 0.6686,
 				'y': - 0.7174,
-				'z': - 0.5361
+				'z': 0.1959
 			},
 			'minZoom': 1.8
 		}
@@ -43689,14 +43130,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.8225,
-				'y': 0.0695,
-				'z': 0.5645
+				'x': 0.977,
+				'y': 0,
+				'z': - 0.213
 			},
 			'orthogVtr': {
-				'x': - 0.5674,
-				'y': - 0.1677,
-				'z': - 0.8061
+				'x': 0.2095,
+				'y': 0.1815,
+				'z': 0.9608
 			},
 			'minZoom': 1.8
 		}
@@ -43713,14 +43154,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.688,
-				'y': - 0.6595,
-				'z': - 0.3027
+				'x': 0.9069,
+				'y': - 0.2732,
+				'z': 0.3207
 			},
 			'orthogVtr': {
-				'x': - 0.5945,
-				'y': - 0.2732,
-				'z': - 0.7562
+				'x': 0.0661,
+				'y': - 0.6595,
+				'z': - 0.7488
 			},
 			'minZoom': 1.8
 		}
@@ -43737,14 +43178,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6197,
-				'y': - 0.2113,
-				'z': - 0.7558
+				'x': 0.8685,
+				'y': - 0.1952,
+				'z': - 0.4556
 			},
 			'orthogVtr': {
-				'x': 0.7733,
-				'y': 0,
-				'z': 0.6341
+				'x': 0.4773,
+				'y': 0.0809,
+				'z': 0.875
 			},
 			'minZoom': 1.8
 		}
@@ -43786,16 +43227,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.512,
-				'y': 0.6179,
-				'z': - 0.5967
+				'x': 0.4144,
+				'y': - 0.3344,
+				'z': 0.8464
 			},
 			'orthogVtr': {
-				'x': 0.1531,
-				'y': - 0.6179,
-				'z': - 0.7712
+				'x': - 0.3374,
+				'y': 0.8073,
+				'z': 0.4841
 			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -43861,14 +43302,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.857,
-				'y': 0.0589,
-				'z': - 0.5119
+				'x': 0.7981,
+				'y': - 0.077,
+				'z': - 0.5975
 			},
 			'orthogVtr': {
-				'x': - 0.5089,
-				'y': 0.0589,
-				'z': 0.8588
+				'x': - 0.597,
+				'y': 0.0319,
+				'z': - 0.8016
 			},
 			'minZoom': 0.5
 		}
@@ -43885,14 +43326,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3575,
-				'y': 0.2968,
-				'z': - 0.8855
+				'x': - 0.6272,
+				'y': 0.7166,
+				'z': - 0.3052
 			},
 			'orthogVtr': {
-				'x': - 0.5296,
-				'y': 0.7166,
-				'z': 0.454
+				'x': - 0.1217,
+				'y': 0.2968,
+				'z': 0.9471
 			},
 			'minZoom': 1.8
 		}
@@ -43910,14 +43351,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6575,
-				'y': - 0.6554,
-				'z': 0.3717
+				'x': - 0.4832,
+				'y': - 0.3547,
+				'z': - 0.8005
 			},
 			'orthogVtr': {
-				'x': 0.2506,
-				'y': 0.6554,
-				'z': 0.7125
+				'x': 0.5115,
+				'y': - 0.8564,
+				'z': 0.0708
 			},
 			'minZoom': 0.5
 		}
@@ -43959,14 +43400,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4743,
-				'y': - 0.0181,
-				'z': - 0.8802
+				'x': - 0.1013,
+				'y': - 0.0138,
+				'z': - 0.9948
 			},
 			'orthogVtr': {
-				'x': - 0.8803,
-				'y': - 0.0075,
-				'z': 0.4744
+				'x': - 0.9947,
+				'y': - 0.0138,
+				'z': 0.1015
 			},
 			'minZoom': 0.5
 		}
@@ -43984,14 +43425,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.567,
-				'y': - 0.3389,
-				'z': 0.7508
-			},
-			'orthogVtr': {
 				'x': 0.2164,
 				'y': 0.8181,
 				'z': 0.5327
+			},
+			'orthogVtr': {
+				'x': 0.567,
+				'y': 0.3389,
+				'z': - 0.7508
 			},
 			'minZoom': 0.5
 		}
@@ -44009,16 +43450,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7641,
-				'y': 0,
-				'z': 0.6451
-			},
-			'orthogVtr': {
 				'x': 0.6333,
 				'y': - 0.1903,
 				'z': 0.7502
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.7641,
+				'y': 0,
+				'z': - 0.6451
+			},
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -44033,14 +43474,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0014,
-				'y': - 0.3366,
-				'z': - 0.9417
+				'x': 0.0014,
+				'y': 0.3366,
+				'z': 0.9417
 			},
 			'orthogVtr': {
-				'x': - 0.5059,
-				'y': 0.8125,
-				'z': - 0.2896
+				'x': 0.5059,
+				'y': - 0.8125,
+				'z': 0.2896
 			},
 			'minZoom': 1.8
 		}
@@ -44096,14 +43537,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0425,
-				'y': 0.6451,
-				'z': 0.7629
+				'x': 0.3428,
+				'y': 0.596,
+				'z': 0.7262
 			},
 			'orthogVtr': {
-				'x': - 0.9985,
-				'y': 0,
-				'z': - 0.0556
+				'x': - 0.9387,
+				'y': 0.2469,
+				'z': 0.2406
 			},
 			'minZoom': 0.5
 		}
@@ -44120,14 +43561,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0935,
-				'y': 0.6811,
-				'z': - 0.7262
-			},
-			'orthogVtr': {
 				'x': - 0.9918,
 				'y': 0,
 				'z': - 0.1278
+			},
+			'orthogVtr': {
+				'x': - 0.0935,
+				'y': - 0.6811,
+				'z': 0.7262
 			},
 			'minZoom': 1.8
 		}
@@ -44144,14 +43585,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6383,
-				'y': - 0.361,
-				'z': - 0.6799
+				'x': 0.5787,
+				'y': 0,
+				'z': - 0.8155
 			},
 			'orthogVtr': {
-				'x': 0.0288,
-				'y': - 0.8714,
-				'z': 0.4897
+				'x': 0.2709,
+				'y': - 0.9432,
+				'z': 0.1922
 			},
 			'minZoom': 0.5
 		}
@@ -44168,16 +43609,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1138,
-				'y': - 0.2048,
-				'z': 0.9722
+				'x': 0.6028,
+				'y': 0,
+				'z': - 0.7979
 			},
 			'orthogVtr': {
-				'x': 0.9662,
-				'y': - 0.2048,
-				'z': - 0.1562
+				'x': - 0.7637,
+				'y': 0.2897,
+				'z': - 0.5769
 			},
-			'minZoom': 1.8
+			'minZoom': 2.5
 		}
 	},
 	{
@@ -44217,14 +43658,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4866,
-				'y': - 0.1841,
-				'z': 0.854
+				'x': 0.7827,
+				'y': - 0.0996,
+				'z': 0.6143
 			},
 			'orthogVtr': {
-				'x': 0.8705,
-				'y': 0.1841,
-				'z': - 0.4564
+				'x': 0.6181,
+				'y': 0.2405,
+				'z': - 0.7484
 			},
 			'minZoom': 0.5
 		}
@@ -44242,14 +43683,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3758,
-				'y': - 0.83,
-				'z': 0.4121
+				'x': - 0.0074,
+				'y': - 0.8984,
+				'z': 0.4391
 			},
 			'orthogVtr': {
-				'x': - 0.9266,
-				'y': - 0.3438,
-				'z': 0.1524
+				'x': - 0.9999,
+				'y': 0,
+				'z': - 0.0169
 			},
 			'minZoom': 1.3
 		}
@@ -44315,14 +43756,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1397,
-				'y': 0.5492,
-				'z': 0.8239
+				'x': - 0.384,
+				'y': 0,
+				'z': 0.9233
 			},
 			'orthogVtr': {
-				'x': 0.6827,
-				'y': 0.5492,
-				'z': - 0.4819
+				'x': 0.5816,
+				'y': 0.7767,
+				'z': 0.2419
 			},
 			'minZoom': 0.5
 		}
@@ -44437,14 +43878,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.6688,
-				'y': 0.1824,
-				'z': 0.7207
+				'x': - 0.8984,
+				'y': 0.1685,
+				'z': 0.4056
 			},
 			'orthogVtr': {
-				'x': - 0.733,
-				'y': 0,
-				'z': - 0.6802
+				'x': - 0.4213,
+				'y': - 0.0698,
+				'z': - 0.9042
 			},
 			'minZoom': 1.8
 		}
@@ -44485,16 +43926,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.0627,
-				'y': - 0.3823,
-				'z': 0.9219
+				'x': 0.0672,
+				'y': 0.7063,
+				'z': - 0.7047
 			},
 			'orthogVtr': {
-				'x': 0.0242,
-				'y': 0.9229,
-				'z': 0.3843
+				'x': 0.0016,
+				'y': - 0.7063,
+				'z': - 0.7079
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -44510,16 +43951,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2589,
-				'y': 0.0174,
-				'z': 0.9657
+				'x': 0.13,
+				'y': 0,
+				'z': - 0.9915
 			},
 			'orthogVtr': {
-				'x': 0.9648,
-				'y': 0.0421,
-				'z': - 0.2594
+				'x': - 0.9905,
+				'y': - 0.0455,
+				'z': - 0.1299
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -44534,14 +43975,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7704,
-				'y': - 0.6366,
-				'z': - 0.0347
-			},
-			'orthogVtr': {
 				'x': - 0.4995,
 				'y': - 0.6366,
 				'z': 0.5876
+			},
+			'orthogVtr': {
+				'x': - 0.7704,
+				'y': 0.6366,
+				'z': 0.0347
 			},
 			'minZoom': 0.5
 		}
@@ -44558,14 +43999,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3173,
-				'y': - 0.2285,
-				'z': 0.9204
+				'x': 0.3173,
+				'y': 0.2285,
+				'z': - 0.9204
 			},
 			'orthogVtr': {
-				'x': - 0.9015,
-				'y': - 0.2285,
-				'z': - 0.3675
+				'x': 0.9015,
+				'y': 0.2285,
+				'z': 0.3675
 			},
 			'minZoom': 1.8
 		}
@@ -44582,14 +44023,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3062,
-				'y': - 0.9466,
-				'z': - 0.1004
-			},
-			'orthogVtr': {
 				'x': 0.3117,
 				'y': 0,
 				'z': - 0.9502
+			},
+			'orthogVtr': {
+				'x': 0.3062,
+				'y': 0.9466,
+				'z': 0.1004
 			},
 			'minZoom': 0.5
 		}
@@ -44631,14 +44072,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4623,
-				'y': 0.3611,
-				'z': - 0.8099
+				'x': - 0.481,
+				'y': 0.6672,
+				'z': - 0.5687
 			},
 			'orthogVtr': {
-				'x': 0.1409,
-				'y': - 0.8718,
-				'z': - 0.4692
+				'x': - 0.0467,
+				'y': - 0.6672,
+				'z': - 0.7434
 			},
 			'minZoom': 0.5
 		}
@@ -44779,14 +44220,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.4269,
-				'y': 0,
-				'z': - 0.9043
-			},
-			'orthogVtr': {
 				'x': - 0.4395,
 				'y': 0.8739,
 				'z': - 0.2075
+			},
+			'orthogVtr': {
+				'x': - 0.4269,
+				'y': 0,
+				'z': 0.9043
 			},
 			'minZoom': 0.5
 		}
@@ -44803,14 +44244,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.0887,
-				'y': 0.3687,
-				'z': 0.9253
+				'x': 0.1789,
+				'y': 0.6812,
+				'z': 0.7099
 			},
 			'orthogVtr': {
-				'x': - 0.2534,
-				'y': - 0.8901,
-				'z': 0.3789
+				'x': - 0.2002,
+				'y': - 0.6812,
+				'z': 0.7042
 			},
 			'minZoom': 0.5
 		}
@@ -44827,16 +44268,16 @@ let allStars =
 		'serialNo': 1420,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7837,
-				'y': 0.5972,
-				'z': 0.1705
+				'x': - 0.836,
+				'y': 0.3232,
+				'z': 0.4433
 			},
 			'orthogVtr': {
-				'x': 0.2926,
-				'y': 0.5972,
-				'z': - 0.7468
+				'x': - 0.0296,
+				'y': 0.7803,
+				'z': - 0.6247
 			},
-			'minZoom': 1.4
+			'minZoom': 1.3
 		}
 	},
 	{
@@ -44851,14 +44292,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.9075,
-				'y': 0,
-				'z': 0.4201
+				'x': 0.4889,
+				'y': 0.6064,
+				'z': 0.6271
 			},
 			'orthogVtr': {
-				'x': 0.216,
-				'y': - 0.8576,
-				'z': - 0.4667
+				'x': 0.7945,
+				'y': - 0.6064,
+				'z': - 0.033
 			},
 			'minZoom': 1.8
 		}
@@ -44901,14 +44342,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7441,
-				'y': 0.1794,
-				'z': - 0.6435
+				'x': - 0.8826,
+				'y': - 0.3315,
+				'z': 0.3334
 			},
 			'orthogVtr': {
-				'x': - 0.6471,
-				'y': - 0.4332,
-				'z': 0.6274
+				'x': 0.4398,
+				'y': - 0.3315,
+				'z': 0.8347
 			},
 			'minZoom': 0.5
 		}
@@ -44950,14 +44391,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.8017,
-				'y': - 0.3821,
-				'z': - 0.4597
+				'x': 0.3125,
+				'y': - 0.9226,
+				'z': - 0.2264
 			},
 			'orthogVtr': {
-				'x': - 0.3598,
-				'y': - 0.9226,
-				'z': 0.1395
+				'x': - 0.8213,
+				'y': - 0.3821,
+				'z': 0.4237
 			},
 			'minZoom': 0.5
 		}
@@ -45048,14 +44489,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7256,
-				'y': - 0.6444,
-				'z': 0.2414
+				'x': - 0.0286,
+				'y': - 0.9113,
+				'z': 0.4108
 			},
 			'orthogVtr': {
-				'x': - 0.6852,
-				'y': 0.6444,
-				'z': - 0.3396
+				'x': - 0.9976,
+				'y': 0,
+				'z': - 0.0694
 			},
 			'minZoom': 0.5
 		}
@@ -45145,16 +44586,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.926,
-				'y': - 0.3493,
-				'z': 0.143
+				'x': 0.1288,
+				'y': 0.9128,
+				'z': 0.3875
 			},
 			'orthogVtr': {
-				'x': 0.2442,
-				'y': - 0.8433,
-				'z': - 0.4787
+				'x': - 0.949,
+				'y': 0,
+				'z': 0.3153
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45169,14 +44610,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2638,
-				'y': - 0.1199,
-				'z': 0.9571
+				'x': - 0.5931,
+				'y': 0.2216,
+				'z': - 0.774
 			},
 			'orthogVtr': {
-				'x': - 0.9129,
-				'y': 0.2895,
-				'z': 0.2879
+				'x': 0.7424,
+				'y': - 0.2216,
+				'z': - 0.6323
 			},
 			'minZoom': 1.8
 		}
@@ -45217,16 +44658,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.1823,
-				'y': 0.6534,
-				'z': - 0.7347
+				'x': 0.4723,
+				'y': 0.2706,
+				'z': - 0.8389
 			},
 			'orthogVtr': {
-				'x': 0.8502,
-				'y': - 0.2706,
-				'z': - 0.4516
+				'x': 0.7301,
+				'y': - 0.6534,
+				'z': 0.2002
 			},
-			'minZoom': 1.9
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -45266,14 +44707,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9428,
-				'y': - 0.2613,
-				'z': 0.2072
+				'x': - 0.8377,
+				'y': - 0.1082,
+				'z': - 0.5353
 			},
 			'orthogVtr': {
-				'x': 0.2419,
-				'y': - 0.1082,
-				'z': 0.9642
+				'x': - 0.4956,
+				'y': - 0.2613,
+				'z': 0.8283
 			},
 			'minZoom': 0.5
 		}
@@ -45314,14 +44755,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.6472,
-				'y': - 0.5596,
-				'z': - 0.5177
+				'x': 0.6613,
+				'y': - 0.7312,
+				'z': - 0.1675
 			},
 			'orthogVtr': {
-				'x': 0.1656,
-				'y': - 0.5596,
-				'z': 0.812
+				'x': - 0.0947,
+				'y': - 0.3029,
+				'z': 0.9483
 			},
 			'minZoom': 1.8
 		}
@@ -45362,16 +44803,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7331,
-				'y': - 0.6039,
-				'z': - 0.3128
+				'x': 0.468,
+				'y': - 0.6537,
+				'z': - 0.5947
 			},
 			'orthogVtr': {
-				'x': 0.5469,
-				'y': 0.2502,
-				'z': 0.7989
+				'x': 0.7859,
+				'y': 0,
+				'z': 0.6184
 			},
-			'minZoom': 1.8
+			'minZoom': 2.1
 		}
 	},
 	{
@@ -45387,14 +44828,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.2163,
-				'y': - 0.3796,
-				'z': - 0.8995
+				'x': 0.1216,
+				'y': 0.3796,
+				'z': - 0.9171
 			},
 			'orthogVtr': {
-				'x': - 0.0443,
+				'x': - 0.1843,
 				'y': 0.9165,
-				'z': - 0.3975
+				'z': 0.355
 			},
 			'minZoom': 0.5
 		}
@@ -45411,14 +44852,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5801,
-				'y': - 0.5762,
-				'z': 0.5758
+				'x': 0.0267,
+				'y': - 0.3118,
+				'z': - 0.9498
 			},
 			'orthogVtr': {
-				'x': 0.2114,
-				'y': 0.5762,
-				'z': 0.7895
+				'x': - 0.6168,
+				'y': - 0.7528,
+				'z': 0.2298
 			},
 			'minZoom': 1.8
 		}
@@ -45435,14 +44876,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.5285,
-				'y': - 0.3773,
-				'z': - 0.7604
+				'x': - 0.1432,
+				'y': - 0.986,
+				'z': 0.0855
 			},
 			'orthogVtr': {
-				'x': - 0.064,
-				'y': 0.9109,
-				'z': - 0.4075
+				'x': - 0.5128,
+				'y': 0,
+				'z': - 0.8585
 			},
 			'minZoom': 1.8
 		}
@@ -45459,14 +44900,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.008,
-				'y': 0.997,
-				'z': - 0.0765
+				'x': - 0.6977,
+				'y': 0.705,
+				'z': - 0.1273
 			},
 			'orthogVtr': {
-				'x': - 0.9946,
-				'y': 0,
-				'z': - 0.1035
+				'x': - 0.7089,
+				'y': - 0.705,
+				'z': - 0.0191
 			},
 			'minZoom': 1.8
 		}
@@ -45483,16 +44924,16 @@ let allStars =
 		'serialNo': 1447,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.1521,
-				'y': - 0.9471,
-				'z': 0.2826
+				'x': - 0.1521,
+				'y': 0.9471,
+				'z': - 0.2826
 			},
 			'orthogVtr': {
-				'x': - 0.8806,
+				'x': 0.8806,
 				'y': 0,
-				'z': 0.4739
+				'z': - 0.4739
 			},
-			'minZoom': 1.3
+			'minZoom': 1.7
 		}
 	},
 	{
@@ -45580,14 +45021,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.3965,
-				'y': - 0.5008,
-				'z': - 0.7695
+				'x': - 0.6696,
+				'y': - 0.1916,
+				'z': - 0.7176
 			},
 			'orthogVtr': {
-				'x': 0.8889,
-				'y': 0,
-				'z': 0.458
+				'x': 0.7065,
+				'y': - 0.4626,
+				'z': - 0.5356
 			},
 			'minZoom': 1.8
 		}
@@ -45604,14 +45045,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4047,
-				'y': 0.9063,
-				'z': - 0.1213
+				'x': - 0.9248,
+				'y': 0.3754,
+				'z': 0.0616
 			},
 			'orthogVtr': {
-				'x': - 0.9031,
-				'y': - 0.3754,
-				'z': 0.2084
+				'x': - 0.3524,
+				'y': - 0.9063,
+				'z': 0.2331
 			},
 			'minZoom': 1.8
 		}
@@ -45629,14 +45070,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9126,
-				'y': 0.3789,
-				'z': 0.1538
+				'x': - 0.9748,
+				'y': 0,
+				'z': 0.2231
 			},
 			'orthogVtr': {
-				'x': - 0.3441,
-				'y': - 0.9148,
-				'z': 0.2116
+				'x': 0.0313,
+				'y': - 0.9901,
+				'z': 0.1367
 			},
 			'minZoom': 0.5
 		}
@@ -45712,7 +45153,7 @@ let allStars =
 				'y': 0.1756,
 				'z': - 0.6676
 			},
-			'minZoom': 1
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45727,14 +45168,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.7849,
-				'y': - 0.1992,
-				'z': 0.5868
+				'x': - 0.8949,
+				'y': 0.368,
+				'z': - 0.2526
 			},
 			'orthogVtr': {
-				'x': - 0.4435,
-				'y': 0.4808,
-				'z': 0.7564
+				'x': 0.1094,
+				'y': - 0.368,
+				'z': - 0.9234
 			},
 			'minZoom': 1.8
 		}
@@ -45839,14 +45280,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.7484,
-				'y': - 0.3256,
-				'z': 0.5778
+				'x': 0.7484,
+				'y': 0.3256,
+				'z': - 0.5778
 			},
 			'orthogVtr': {
-				'x': 0.5539,
-				'y': - 0.786,
-				'z': 0.2745
+				'x': - 0.5539,
+				'y': 0.786,
+				'z': - 0.2745
 			},
 			'minZoom': 0.5
 		}
@@ -45864,14 +45305,14 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': 0.775,
-				'y': 0.5961,
-				'z': - 0.2099
+				'x': - 0.5531,
+				'y': - 0.6452,
+				'z': 0.5271
 			},
 			'orthogVtr': {
-				'x': - 0.4257,
-				'y': 0.2469,
-				'z': - 0.8705
+				'x': 0.6899,
+				'y': 0,
+				'z': 0.7239
 			},
 			'minZoom': 0.5
 		}
@@ -45889,16 +45330,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.4287,
-				'y': 0.4213,
-				'z': - 0.7992
+				'x': 0.4287,
+				'y': - 0.4213,
+				'z': 0.7992
 			},
 			'orthogVtr': {
-				'x': - 0.8264,
-				'y': 0.1745,
-				'z': 0.5353
+				'x': 0.8264,
+				'y': - 0.1745,
+				'z': - 0.5353
 			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -45914,14 +45355,14 @@ let allStars =
 		'serialNo': 1464,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.9143,
-				'y': 0.3211,
-				'z': 0.2469
+				'x': - 0.72,
+				'y': - 0.3211,
+				'z': 0.6152
 			},
 			'orthogVtr': {
-				'x': 0.104,
+				'x': - 0.573,
 				'y': 0.7752,
-				'z': - 0.6231
+				'z': - 0.266
 			},
 			'minZoom': 0.5
 		}
@@ -45964,16 +45405,16 @@ let allStars =
 		'main': false,
 		'letterLabel': {
 			'vtr': {
-				'x': - 0.3381,
+				'x': - 0.1373,
 				'y': 0.2988,
-				'z': - 0.8924
+				'z': 0.9444
 			},
 			'orthogVtr': {
-				'x': 0.5323,
-				'y': - 0.7213,
-				'z': - 0.4432
+				'x': - 0.6154,
+				'y': 0.7213,
+				'z': - 0.3177
 			},
-			'minZoom': 0.5
+			'minZoom': 1.3
 		}
 	}
 ];
@@ -46365,55 +45806,12 @@ let mainStars =
 	403,
 	406,
 	407,
-	409,
 	410,
-	411,
-	412,
-	413,
-	414,
-	415,
 	416,
-	417,
-	418,
-	419,
-	420,
-	421,
-	422,
-	423,
-	425,
-	427,
 	429,
-	430,
-	431,
-	432,
-	433,
-	434,
 	436,
-	437,
-	438,
-	439,
-	440,
-	441,
-	442,
-	443,
-	444,
-	445,
 	447,
-	448,
-	449,
-	450,
-	451,
-	452,
-	453,
-	454,
-	455,
-	456,
-	457,
-	458,
-	459,
 	460,
-	462,
-	463,
 	522,
 	527,
 	552,

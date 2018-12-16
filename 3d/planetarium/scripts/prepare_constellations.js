@@ -619,7 +619,7 @@ function isMain( star ) {
 
 		star.main =
 			star.constell !== '' &&
-			( star.magnitude <= 3.9 || !! getWellKnownName( star ) );
+			( star.magnitude <= 3.8 || !! getWellKnownName( star ) );
 
 	}
 
