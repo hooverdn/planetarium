@@ -224,6 +224,18 @@ class Text {
 
 	}
 
+	static isSubscript( ch ) {
+
+		return subscripts[ '0' ] <= ch && ch <= subscripts[ '9' ];
+
+	}
+
+	static isSuperOrSub( ch ) {
+
+		return Text.isSuperscript( ch ) || Text.isSubscript( ch );
+
+	}
+
 }
 
 

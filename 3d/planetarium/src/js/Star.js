@@ -233,7 +233,7 @@ Star.prototype.starNames = {
 		beta: 'Gomeisa',
 	},
 	CVn: {
-		alpha: 'Cor Caroli',
+		'alpha^2': 'Cor Caroli',
 	},
 	Cas: {
 		alpha: 'Schedar',
@@ -393,7 +393,6 @@ Star.wellKnownStarNames = {
 	},
 	Cyg: {
 		alpha: 'Deneb',
-		beta: 'Albireo',
 	},
 	Eri: {
 		alpha: 'Achernar',

@@ -342,7 +342,8 @@ class StarLabel {
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
 		this.label = label;
-		this.isCircle = label.length <= 2;
+		this.isCircle = label.length <= 1 ||
+			( label.length == 2 && Text.isSuperOrSub( label.charAt( 1 ) ) );
 		this.scaleFactor = 1.0;
 
 		if ( labelData ) {
