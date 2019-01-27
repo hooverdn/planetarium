@@ -26,16 +26,20 @@
 import {
 	Group,
 	PerspectiveCamera,
+	Spherical,
+	Vector3,
 } from 'three';
 
 import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
+import SettingsControl from './SettingsControl.js';
+import { time } from './SettingsControl.js';
 import { planets } from './DecoratedPlanet.js';
 import ShadowStar from './ShadowStar.js';
 import Utils from './Utils.js';
+import Geometry from './Geometry.js';
 
 let viewer;
-//let camera;
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -100,11 +104,40 @@ class Viewer {
 	setZoom( zoom ) {
 
 		this.camera.zoom = zoom;
+		this.updateProjectionMatrix();
 		return zoom;
 
 	}
 
 	setHomePlanet( planetName ) {
+
+		// get world direction camera direction vector
+		let direction = undefined;
+		let poleDirection = undefined;
+
+		if ( this.homePlanet ) {
+
+			let latitude = ssettings.get( 'location', 'latitude' );
+			let longitude = ssettings.get( 'location', 'longitude' );
+			let spherical = new Spherical(
+				1.0,
+				Math.PI / 2 - Utils.radians( latitude ),
+				Utils.radians(
+					longitude +
+						this.homePlanet.planet.getRotationDegrees( time.currentTime )
+				) + Math.PI / 2
+			);
+			direction = new Vector3().setFromSpherical( spherical );
+			poleDirection = Utils.yaxis.clone();
+
+			// Direction that would point to the same celestial spot
+			// if planet were not tilted.
+			direction.applyQuaternion( this.homePlanet.q );
+			this.homePlanet.posGroup.parent.localToWorld( direction );
+			poleDirection.applyQuaternion( this.homePlanet.q );
+			this.homePlanet.posGroup.parent.localToWorld( poleDirection );
+
+		}
 
 		let planet = planets[ planetName ];
 		planet = planet || planets.earth;
@@ -150,6 +183,42 @@ class Viewer {
 			}
 
 		}
+		if ( direction ) {
+
+			this.homePlanet.q.conjugate();
+			this.homePlanet.posGroup.parent.worldToLocal( direction );
+			direction.applyQuaternion( this.homePlanet.q );
+			this.homePlanet.posGroup.parent.worldToLocal( poleDirection );
+			poleDirection.applyQuaternion( this.homePlanet.q );
+			this.homePlanet.q.conjugate();
+
+			let spherical = new Spherical().setFromVector3( direction );
+
+			ssettings.set(
+				'location', 'latitude',
+				Utils.degrees( Math.PI / 2 - spherical.phi )
+			);
+			let planetRotation = this.homePlanet.planet.getRotationDegrees( time.currentTime );
+			let longitude = ( Utils.degrees( spherical.theta - Math.PI / 2 ) - planetRotation ) % 360;
+			if ( longitude > 180 ) longitude -= 360;
+			else if ( longitude < - 180 ) longitude += 360;
+			ssettings.set( 'location', 'longitude', longitude );
+			SettingsControl.setLocationValues();
+
+			let newPole = Utils.yaxis.clone();
+			newPole.projectOnPlane( direction );
+			poleDirection.projectOnPlane( direction );
+			let delta = Geometry.signedAngle( poleDirection, newPole, direction );
+
+			let rotation = ssettings.get( 'view', 'rotation' ) - Utils.degrees( delta );
+
+			if ( rotation > 180 ) rotation -= 360;
+			else if ( rotation < - 180 ) rotation += 360;
+			ssettings.set( 'view', 'rotation', rotation );
+			SettingsControl.setViewValues();
+
+		}
+
 		this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		ShadowStar.recomputeLabelVectors = true;

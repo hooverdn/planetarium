@@ -139,14 +139,14 @@ class DecoratedPlanet {
 		}
 		this.mesh.planet = this;
 		this.group = new Group(); //    rotation group
-		this.posGroup = this.group;//new Group(); // position group
-		//this.posGroup.add( this.group );
+		this.posGroup = new Group(); // position group
+		this.posGroup.add( this.group );
 		this.group.add( this.mesh );
 
 		if ( this.planet.rings ) {
 
 			this.ringMesh = this.createRingMesh();
-			this.posGroup.add( this.ringMesh );
+			this.group.add( this.ringMesh );
 
 		}
 		this.spherical = new Spherical();
@@ -238,14 +238,13 @@ class DecoratedPlanet {
 				Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
 				Utils.radians( this.planet.celestialPole.ra ) + Math.PI / 2
 			);
+
 			tmp.setFromSpherical( this.northPole );
 			parent.worldToLocal( tmp );
 
 			// rotate group so y-axis points to celestial north pole
 			// no need to clone since getWorldQuaternion() creates a new quaternion.
 			this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
-
-			stmp.setFromVector3( parent.localToWorld( Utils.yaxis.clone().applyQuaternion( this.q ) ) );
 
 		}
 

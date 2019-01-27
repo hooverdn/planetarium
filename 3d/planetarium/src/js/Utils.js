@@ -67,6 +67,79 @@ class Utils {
 	}
 
 	/**
+	 *  Given a obj-local position pos, return a unit vector from
+	 *  world position of obj toward world position of pos.  The
+	 *  vector returned will be target, if provided.
+	 */
+	static getWorldDirection( obj, obj2, target ) {
+
+		target = target || new Vector3();
+		Utils.getWorldCoordinates( obj2, target );
+		let worldPos = new Vector3();
+		target.sub( Utils.getWorldCoordinates( obj, worldPos ) );
+		target.normalize();
+
+		console.log( 'getWorldDirection',
+					 Utils.vectorToString( Utils.roundVectorTo4( target ) ) );
+		return target;
+
+	}
+
+	static worldDirectionToLocal( obj, dir, target ) {
+
+		target = target || new Vector3();
+		let worldPos = new Vector3();
+		obj.getWorldPosition( worldPos );
+		target.addVectors( dir, worldPos );
+		obj.worldToLocal( target );
+		console.log(
+			'target',
+			Utils.vectorToString( Utils.roundVectorTo4( target ) ),
+			'len', target.length()
+		);
+		target.normalize();
+		return target;
+
+	}
+
+	/**
+	 *  Convert <code>Vector3</code> <code>v</code> to spherical
+	 *  coordinates for a sphere with north pole <code>pole</code> and
+	 *  point <code>long0</code> on the equator with longitude 0.
+	 */
+	static toSpherical( pole, long0, v, target ) {
+
+		target = target || new Spherical();
+
+		let radius = v.length();
+
+		// project v onto equatorial plane
+		let w = v.clone();
+		w.projectOnPlane( pole );
+
+		if ( w.length() === 0 ) {
+
+			target.set( radius, 0, 0 );
+
+		} else {
+
+			let phi = Math.acos( v.dot( pole ) );
+
+			w.normalize();
+			let theta = Math.acos( w.dot( long0 ) );
+			if ( w.cross( long0 ).dot( pole ) < 0 ) {
+
+				theta *= - 1;
+
+			}
+			target.set( radius, phi, theta );
+
+		}
+		return target;
+
+	}
+
+	/**
 	 *  Rotate the object around the given point using the unit quaternion.
 	 */
 	static rotateAroundQuaternion( obj, q, p ) {
@@ -199,7 +272,7 @@ class Utils {
 
 	}
 
-	/**
+	/*
 	 *  From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
 	 */
 
@@ -373,8 +446,10 @@ class Utils {
 	static printWorldOrientationAndPosition( obj, name ) {
 
 		obj.parent.updateMatrixWorld();
-		let wpos = obj.getWorldPosition();
-		let wq = obj.getWorldQuaternion();
+		let wpos = new Vector3();
+		obj.getWorldPosition( wpos );
+		let wq = new Quaternion();
+		obj.getWorldQuaternion( wq );
 		let yaxis = Utils.yaxis.clone();
 		yaxis.applyQuaternion( wq );
 

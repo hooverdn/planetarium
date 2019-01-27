@@ -199,6 +199,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <div id="view" class="control">
         <table class="nonoption">
           <tr>
+			<td>
+			   <span id="view-planet">Follow Planet&nbsp;&nbsp;
+				 <select id="follow-planet"
+						 onchange="SC.updateValue('view', 'follow-planet')">
+				   <option value="none" id="no-follow">None
+				   <option value="sun" id="sun-follow">Sun
+				   <option value="mercury" id="mercury-follow">Mercury
+				   <option value="venus" id="venus-follow">Venus
+				   <option value="earth" id="earth-follow">Earth
+				   <option value="moon" id="moon-follow">Moon
+				   <option value="mars" id="mars-follow">Mars
+				   <option value="jupiter" id="jupiter-follow">Jupiter
+				   <option value="saturn" id="saturn-follow">Saturn
+				   <option value="uranus" id="uranus-follow">Uranus
+				   <option value="neptune" id="neptune-follow">Neptune
+				 </select>
+			   </span>
+			</td>
+		  </tr>
+		  <tr>
             <td>
               Elevation
             </td>
@@ -237,13 +257,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Zoom
             </td>
             <td>
-              <input type="range" id="zoom-range" min="0.5" max="50" step=".1"
+              <input type="range" id="zoom-range" min="0.5" max="2000" step=".1"
                      oninput="SC.updateNumber('view', 'zoom', 'range', 'number')"
                      onchange="SC.updateNumber('view', 'zoom', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="zoom-number" min="0.5" max="50" step=".1"
+              <input type="number" class="d4" id="zoom-number" min="0.5" max="2000" step=".1"
                      oninput="SC.updateNumber('view', 'zoom', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'zoom', 'number', 'range')"
                      >

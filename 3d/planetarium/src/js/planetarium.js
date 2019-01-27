@@ -66,7 +66,6 @@ function isInElem( elem, pageX, pageY ) {
 }
 
 let controls = null;
-let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobile ) {
@@ -157,7 +156,6 @@ function init( window, isMobile ) {
 		ssettings.get( 'view', 'rotation' )
 	);
 	viewer.setZoom( zoom );
-	viewer.updateProjectionMatrix();
 
 	controls = new Controls( viewer.camera, renderer );
 
@@ -235,18 +233,6 @@ function init( window, isMobile ) {
 
 	}
 
-	function redraw() {
-
-		// only remove existing stars on case-by-case basis
-		LabeledStar.updateStars( group );
-		let unixtime = time.getTime();
-		redrawPlanets( unixtime );
-		labelManager.updateDisplay();
-
-		viewer.setCameraPosition();
-
-	}
-
 	function getPositionInSolarSystem( obj, local = new THREE.Vector3() ) {
 
 		obj.parent.updateMatrixWorld();
@@ -266,6 +252,9 @@ function init( window, isMobile ) {
 
 	function refresh( starLabels, planetLabels ) {
 
+		starLabels = true;
+		planetLabels = true;
+
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
 			refreshPlanets();
@@ -277,7 +266,6 @@ function init( window, isMobile ) {
 		}
 
 	}
-	refreshObj.refresh = refresh;
 
 	function refreshSeries() {
 
@@ -358,7 +346,6 @@ function init( window, isMobile ) {
 
 				if ( font ) {
 
-					redraw();
 					viewer.displayDirectionText( font );
 					render();
 
@@ -749,14 +736,12 @@ function init( window, isMobile ) {
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
 		viewer.setLatLong( e, ssettings.get( 'location', 'longitude' ) );
-		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
 		viewer.setLatLong( ssettings.get( 'location', 'latitude' ), e );
-		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
@@ -764,14 +749,12 @@ function init( window, isMobile ) {
 
 		SettingsControl.setNumber( 'location', 'altitude', val );
 		viewer.setAltitude( val );
-		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
-		viewer.updateProjectionMatrix();
 		refresh();
 
 	} );
@@ -799,7 +782,6 @@ function init( window, isMobile ) {
 
 		SettingsControl.setNumber( 'view', 'zoom', val );
 		viewer.setZoom( val );
-		viewer.updateProjectionMatrix();
 		bands.setZoom( val );
 		//redraw();
 		//render();
@@ -830,30 +812,21 @@ function init( window, isMobile ) {
 		StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
-		viewer.updateProjectionMatrix();
 		//redraw();
 		refresh( true, true );
 
 	} );
 
-	function redrawStars() {
-
-		refresh( true );
-
-	}
-
-	ssettings.addListener( 'view', 'zoom', redrawStars );
-	ssettings.addListener( 'stars', 'starradius', redrawStars );
-	ssettings.addListener( 'stars', 'starbrightness', redrawStars );
-	ssettings.addListener( 'stars', 'colorlevel', redrawStars );
-	ssettings.addListener( 'stars', 'restore', redrawStars );
+	ssettings.addListener( 'stars', 'starradius', refresh );
+	ssettings.addListener( 'stars', 'starbrightness', refresh );
+	ssettings.addListener( 'stars', 'colorlevel', refresh );
+	ssettings.addListener( 'stars', 'restore', refresh );
 
 
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
 		refresh( false, true );
-		render();
 
 	}
 
@@ -921,7 +894,6 @@ export {
 	ssettings,
 	SettingsControl,
 	controls,
-	refreshObj,
 	disableMouseEvents,
 	disablePPointerEvents,
 };

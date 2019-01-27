@@ -31,6 +31,7 @@ var Time = function ( baseTime, rate, stopped ) {
 	this.rate = rate;
 	this.clockStarted = Date.now();
 	this.stopped = !! stopped;
+	this.currentTime = this.baseTime;
 
 };
 
@@ -45,6 +46,7 @@ Time.prototype.setRate = function ( rate ) {
 		var now = Date.now();
 		this.baseTime += this.rate * ( now - this.clockStarted );
 		this.clockStarted = now;
+		this.currentTime = this.baseTime;
 
 	}
 	this.rate = rate;
@@ -57,6 +59,7 @@ Time.prototype.stop = function () {
 
 		this.baseTime += this.rate * ( Date.now() - this.clockStarted );
 		this.stopped = true;
+		this.currentTime = this.baseTime;
 
 	}
 
@@ -82,13 +85,16 @@ Time.prototype.getRate = function () {
 Time.prototype.increment = function ( timeChange ) {
 
 	this.baseTime += timeChange;
+	this.currentTime = this.baseTime;
 
 };
 
 Time.prototype.getTime = function () {
 
-	return this.baseTime +
+	this.currentTime = this.baseTime +
         ( this.stopped ? 0 : this.rate * ( Date.now() - this.clockStarted ) );
+
+	return this.currentTime;
 
 };
 
@@ -96,6 +102,7 @@ Time.prototype.setTime = function ( newTime ) {
 
 	this.baseTime = newTime;
 	this.clockStarted = Date.now();
+	this.currentTime = this.baseTime;
 
 };
 
@@ -117,6 +124,7 @@ Time.prototype.incrementTime = function ( timeMod ) {
 
 	millis += seconds * 1000 + minutes * 60000 + hours * 3600000 + days * 24 * 3600000;
 	this.baseTime += millis;
+	this.currentTime = this.baseTime;
 
 	if ( months || years ) {
 

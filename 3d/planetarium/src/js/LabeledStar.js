@@ -231,7 +231,7 @@ class LabeledStar extends DecoratedStar {
 
 				let dist = this.mesh.position.distanceToSquared( star1.mesh.position );
 				let maxDist =
-					Math.pow( labelReach + star1.getLabelReach( shortName ), 2 ) * 5;
+					Math.pow( labelReach + star1.getLabelReach( shortName ), 2 ) * 15;
 
 				if ( dist < maxDist ) {
 
