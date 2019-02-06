@@ -171,9 +171,34 @@ class DecoratedPlanet {
 
 	}
 
+	getWorldPosition( vector ) {
+
+		return this.mesh.getWorldPosition( vector );
+
+	}
+
+	localToWorld( vector ) {
+
+		return this.mesh.localToWorld( vector );
+
+	}
+
+	worldToLocal( vector ) {
+
+		return this.mesh.worldToLocal( vector );
+
+	}
+
+	getRotationDegrees( unixtime ) {
+
+		unixtime = unixtime === undefined ? time.currentTime : unixtime;
+		return this.planet.getRotationDegrees( unixtime );
+
+	}
+
 	computeOrbitalPole( unixtime, sph ) {
 
-		unixtime = unixtime === undefined ? time.getTime() : unixtime;
+		unixtime = unixtime === undefined ? time.currentTime : unixtime;
 
 		let planet = this.planet;
 		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {
@@ -226,9 +251,6 @@ class DecoratedPlanet {
 
 		if ( this.planet.celestialPole ) {
 
-			// I don't know why we need the Math.PI/2 for RA, since we
-			// don't need it for data string, below, but we need it to
-			// get the Moon's celestial pole in the right place.
 			this.northPole = new Spherical();
 
 			// Compute quaternion that will rotate the group so that

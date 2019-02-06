@@ -28,6 +28,7 @@ import {
 	PerspectiveCamera,
 	Spherical,
 	Vector3,
+	Math as Math3js
 } from 'three';
 
 import { unit } from './Star.js';
@@ -74,6 +75,8 @@ class Viewer {
 		this.cameraInnerGroup.add( this.camera.helper );
 
 		this.isMobile = isMobile;
+
+		this.homePlanetRotation = 0;
 
 	}
 
@@ -136,6 +139,8 @@ class Viewer {
 			this.homePlanet.posGroup.parent.localToWorld( direction );
 			poleDirection.applyQuaternion( this.homePlanet.q );
 			this.homePlanet.posGroup.parent.localToWorld( poleDirection );
+			//this.homePlanet.group.localToWorld( direction );
+			//this.homePlanet.group.localToWorld( poleDirection );
 
 		}
 
@@ -191,13 +196,14 @@ class Viewer {
 			this.homePlanet.posGroup.parent.worldToLocal( poleDirection );
 			poleDirection.applyQuaternion( this.homePlanet.q );
 			this.homePlanet.q.conjugate();
+			//this.homePlanet.group.worldToLocal( direction );
+			//this.homePlanet.group.worldToLocal( poleDirection );
 
 			let spherical = new Spherical().setFromVector3( direction );
 
-			ssettings.set(
-				'location', 'latitude',
-				Utils.degrees( Math.PI / 2 - spherical.phi )
-			);
+			let latitude = Utils.degrees( Math.PI / 2 - spherical.phi );
+			latitude = Math3js.clamp( latitude, - 89.9999, 89.9999 );
+			ssettings.set( 'location', 'latitude', latitude );
 			let planetRotation = this.homePlanet.planet.getRotationDegrees( time.currentTime );
 			let longitude = ( Utils.degrees( spherical.theta - Math.PI / 2 ) - planetRotation ) % 360;
 			if ( longitude > 180 ) longitude -= 360;
@@ -216,14 +222,129 @@ class Viewer {
 			else if ( rotation < - 180 ) rotation += 360;
 			ssettings.set( 'view', 'rotation', rotation );
 			SettingsControl.setViewValues();
+			console.log(
+				this.homePlanet.name,
+				'lat', latitude,
+				'long', longitude,
+				'rot', rotation,
+				'delta', delta
+			);
 
 		}
 
+		this.homePlanetRotation =
+			this.homePlanet.getRotationDegrees( time.currentTime );
 		this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		ShadowStar.recomputeLabelVectors = true;
 
 	}
+
+	updateLongitude( unixTime ) {
+
+		// to make the camera not turn with the planet's rotation
+		// if ( this.homePlanet ) {
+
+		// 	let oldRotation = this.homePlanetRotation;
+		// 	this.homePlanetRotation = this.homePlanet.planet.getRotationDegrees( unixTime );
+		// 	let delta = this.homePlanetRotation - oldRotation;
+
+		// 	if ( delta !== 0 ) {
+
+		// 		let newLongitude = ssettings.get( 'location', 'longitude' ) - delta;
+		// 		if ( newLongitude > 180 ) newLongitude -= 360;
+		// 		else if ( newLongitude < - 180 ) newLongitude += 360;
+
+		// 		ssettings.set( 'location', 'longitude', newLongitude );
+		// 		SettingsControl.setLocationValues();
+
+		// 	}
+
+		// }
+
+		/*
+		let followPlanet = 'earth';//ssettings.get( 'view', 'followPlanet' );
+		if ( this.homePlanet && followPlanet ) {
+
+			let planet = planets[ followPlanet ];
+			let homePlanetWorld = new Vector3();
+			this.homePlanet.getWorldPosition( homePlanetWorld );
+
+			let planetWorld = new Vector3();
+			planet.getWorldPosition( planetWorld );
+			// No, I don't know why we multiply by 2.
+			planetWorld.multiplyScalar( 2 );
+
+			let direction = new Vector3().subVectors( planetWorld, homePlanetWorld );
+
+			this.homePlanet.worldToLocal( direction );
+			direction.normalize();
+
+			let spherical = new Spherical().setFromVector3( direction );
+
+			let latitude = Utils.degrees( Math.PI / 2 - spherical.phi );
+			latitude = Math3js.clamp( latitude, - 89.9999, 89.9999 );
+			ssettings.set( 'location', 'latitude', latitude );
+			let longitude = ( Utils.degrees( spherical.theta - Math.PI / 2 ) ) % 360;
+			if ( longitude > 180 ) longitude -= 360;
+			else if ( longitude < - 180 ) longitude += 360;
+			ssettings.set( 'location', 'longitude', longitude );
+			SettingsControl.setLocationValues();
+
+			ssettings.set( 'view', 'elevation', 89.9999 );
+			SettingsControl.setViewValues();
+
+		}
+		*/
+
+		let followPlanet = 'jupiter';//ssettings.get( 'view', 'followPlanet' );
+		if ( this.homePlanet && followPlanet ) {
+
+			let planet = planets[ followPlanet ];
+			let cameraWorld = new Vector3();
+			this.camera.getWorldPosition( cameraWorld );
+
+			let homePlanetWorld = new Vector3();
+			this.homePlanet.getWorldPosition( homePlanetWorld );
+			let planetWorld = new Vector3();
+			planet.getWorldPosition( planetWorld );
+			// No, I don't know why we multiply by 2.
+			planetWorld.multiplyScalar( 2 );
+
+			let direction = new Vector3().subVectors( planetWorld, cameraWorld );
+
+			this.homePlanet.worldToLocal( direction );
+			direction.normalize();
+			this.homePlanet.worldToLocal( cameraWorld );
+			cameraWorld.normalize();
+			let elevation =
+				Utils.degrees( Math.PI / 2 - Math.acos( cameraWorld.dot( direction ) ) );
+			direction.projectOnPlane( cameraWorld );
+			let northPole = Utils.yaxis.clone();
+			northPole.projectOnPlane( cameraWorld );
+			let rotation =
+				Utils.degrees( Geometry.signedAngle( northPole, direction, cameraWorld ) );
+
+			//let cameraDirection = this.cameraGroup.position.clone().normalize();
+
+			//let quaternion =
+			//	new Quaternion().setFromUnitVectors( cameraWorld, direction );
+			//let rotation = new Euler().setFromQuaternion( quaternion, 'YXZ', false );
+			//console.log( 'Euler rotation', rotation );
+
+			//ssettings.set( 'view', 'elevation', 89.9999 );
+			ssettings.set( 'view', 'elevation', elevation );
+			ssettings.set( 'view', 'rotation', rotation );
+			SettingsControl.setViewValues();
+
+		}
+		this.setCameraPosition();
+		this.camera.updateProjectionMatrix();
+		ShadowStar.recomputeLabelVectors = true;
+
+	}
+
+
 
 	setLatLong( latitude, longitude ) {
 

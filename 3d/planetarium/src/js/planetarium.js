@@ -227,6 +227,7 @@ function init( window, isMobile ) {
 
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
+		viewer.updateLongitude( unixtime );
 
 		getPositionInSolarSystem( viewer.camera, pos );
 		SettingsControl.setPlanetLocations( unixtime, pos, viewer.homePlanet );
