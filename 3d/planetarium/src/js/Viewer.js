@@ -78,6 +78,16 @@ class Viewer {
 
 		this.homePlanetRotation = 0;
 
+		if ( ssettings.get( 'view', 'cwd_x' ) !== undefined ) {
+
+			this.cameraWorldDirection = new Vector3(
+				ssettings.get( 'view', 'cwd_x' ),
+				ssettings.get( 'view', 'cwd_y' ),
+				ssettings.get( 'view', 'cwd_z' )
+			);
+
+		}
+
 	}
 
 	static createViewer( near, far, isMobile ) {
@@ -109,6 +119,38 @@ class Viewer {
 		this.camera.zoom = zoom;
 		this.updateProjectionMatrix();
 		return zoom;
+
+	}
+
+	saveCameraWorldDirection() {
+
+		if ( this.cameraWorldDirection === undefined ) {
+
+			this.cameraWorldDirection = new Vector3();
+
+		}
+		let cameraDirection = Utils.zaxis.clone();
+		let elevation = ssettings.get( 'view', 'elevation' );
+		let rotation = ssettings.get( 'view', 'rotation' );
+		cameraDirection.applyEuler(
+			new THREE.Euler(
+				elevation,
+				- rotation + Math.PI / 2,
+				0,
+				'YXZ'
+			)
+		);
+		this.cameraWorldDirection.copy( cameraDirection );
+		this.camera.updateMatrixWorld();
+		this.camera.localToWorld( this.cameraWorldDirection );
+		//console.log( 'camera world dir', this.cameraWorldDirection );
+		this.camera.getWorldDirection( this.cameraWorldDirection );
+		this.cameraWorldDirection.multiplyScalar( 10000000 );
+		//console.log( 'camera world dir', this.cameraWorldDirection );
+		ssettings.set( 'view', 'cwd_x', this.cameraWorldDirection.x );
+		ssettings.set( 'view', 'cwd_y', this.cameraWorldDirection.y );
+		ssettings.set( 'view', 'cwd_z', this.cameraWorldDirection.z );
+		return this.cameraWorldDirection;
 
 	}
 
@@ -222,13 +264,13 @@ class Viewer {
 			else if ( rotation < - 180 ) rotation += 360;
 			ssettings.set( 'view', 'rotation', rotation );
 			SettingsControl.setViewValues();
-			console.log(
-				this.homePlanet.name,
-				'lat', latitude,
-				'long', longitude,
-				'rot', rotation,
-				'delta', delta
-			);
+			//console.log(
+			// 	this.homePlanet.name,
+			// 	'lat', latitude,
+			// 	'long', longitude,
+			// 	'rot', rotation,
+			// 	'delta', delta
+			// );
 
 		}
 
@@ -240,27 +282,91 @@ class Viewer {
 
 	}
 
-	updateLongitude( unixTime ) {
+	updatePositionAndView( unixTime ) {
 
-		// to make the camera not turn with the planet's rotation
-		// if ( this.homePlanet ) {
+		unixTime = unixTime || time.currentTime;
 
-		// 	let oldRotation = this.homePlanetRotation;
-		// 	this.homePlanetRotation = this.homePlanet.planet.getRotationDegrees( unixTime );
-		// 	let delta = this.homePlanetRotation - oldRotation;
+		// Location and view direction are in terms that don't make
+		// sense without a home planet.
+		if ( ! this.homePlanet ) return;
 
-		// 	if ( delta !== 0 ) {
+		if ( ssettings.get( 'location', 'float' ) ) {
 
-		// 		let newLongitude = ssettings.get( 'location', 'longitude' ) - delta;
-		// 		if ( newLongitude > 180 ) newLongitude -= 360;
-		// 		else if ( newLongitude < - 180 ) newLongitude += 360;
+			let oldRotation = this.homePlanetRotation;
+			this.homePlanetRotation = this.homePlanet.planet.getRotationDegrees( unixTime );
+			let delta = this.homePlanetRotation - oldRotation;
 
-		// 		ssettings.set( 'location', 'longitude', newLongitude );
-		// 		SettingsControl.setLocationValues();
+			if ( delta !== 0 ) {
 
-		// 	}
+				let newLongitude = ssettings.get( 'location', 'longitude' ) - delta;
+				if ( newLongitude > 180 ) newLongitude -= 360;
+				else if ( newLongitude < - 180 ) newLongitude += 360;
 
-		// }
+				ssettings.set( 'location', 'longitude', newLongitude );
+				SettingsControl.setLocationValues();
+
+			}
+
+			this.setCameraPosition();
+			this.camera.updateProjectionMatrix();
+
+		} else if ( ssettings.get( 'view', 'tracking' ) && this.cameraWorldDirection ) {
+
+			let cameraWorld = new Vector3();
+			this.camera.getWorldPosition( cameraWorld );
+
+			let homePlanetWorld = new Vector3();
+			this.homePlanet.getWorldPosition( homePlanetWorld );
+
+			let direction = this.cameraWorldDirection.clone();
+
+			this.camera.worldToLocal( direction );
+			//console.log( 'camera local dir', direction );
+			direction.normalize();
+			this.camera.worldToLocal( homePlanetWorld );
+			homePlanetWorld.normalize();
+			//let dot = Math3js.clamp( homePlanetWorld.dot( direction ), - 1, 1 );
+			//let elevation =
+			//	Utils.degrees( Math.PI / 2 - Math.acos( dot ) );
+			let angle = homePlanetWorld.angleTo( direction );
+			let elevation = Utils.degrees( Math.PI / 2 - angle );
+			if ( isNaN( elevation ) ) {
+
+				console.log( 'homePlanetWorld', homePlanetWorld,
+							 'direction', direction,
+							 'dot', homePlanetWorld.dot( direction ) );
+
+			}
+			direction.projectOnPlane( homePlanetWorld );
+			let northPole = Utils.yaxis.clone();
+			this.homePlanet.localToWorld( northPole );
+			//console.log( 'north pole world', northPole );
+			this.camera.worldToLocal( northPole );
+			//console.log( 'north pole from camera', northPole );
+			northPole.projectOnPlane( homePlanetWorld );
+			//console.log( 'north pole from camera, projected', northPole );
+			let rotation =
+				Utils.degrees( Geometry.signedAngle( northPole, direction, homePlanetWorld ) );
+
+			//let cameraDirection = this.cameraGroup.position.clone().normalize();
+
+			//let quaternion =
+			//	new Quaternion().setFromUnitVectors( cameraWorld, direction );
+			//let rotation = new Euler().setFromQuaternion( quaternion, 'YXZ', false );
+			//console.log( 'Euler rotation', rotation );
+
+			//ssettings.set( 'view', 'elevation', 89.9999 );
+			//console.log( 'elevation', elevation, 'rotation', rotation );
+			Utils.rotate( this.camera, - Utils.radians( elevation ), - Utils.radians( rotation ) );
+			ssettings.set( 'view', 'elevation', - elevation, true );
+			ssettings.set( 'view', 'rotation', - rotation, true );
+
+			SettingsControl.setViewValues();
+
+
+		}
+		// Keep pointing at the place we are now pointing
+		// We need to record that when we enter tracking state.
 
 		/*
 		let followPlanet = 'earth';//ssettings.get( 'view', 'followPlanet' );
@@ -297,48 +403,66 @@ class Viewer {
 		}
 		*/
 
-		let followPlanet = 'jupiter';//ssettings.get( 'view', 'followPlanet' );
-		if ( this.homePlanet && followPlanet ) {
+	}
 
-			let planet = planets[ followPlanet ];
-			let cameraWorld = new Vector3();
-			this.camera.getWorldPosition( cameraWorld );
+	viewPlanet( planetName ) {
 
-			let homePlanetWorld = new Vector3();
-			this.homePlanet.getWorldPosition( homePlanetWorld );
-			let planetWorld = new Vector3();
-			planet.getWorldPosition( planetWorld );
-			// No, I don't know why we multiply by 2.
-			planetWorld.multiplyScalar( 2 );
+		// If we don't have a home planet yet, we can't find direction
+		// to a planet in terms of elevation and rotation.
+		if ( ! this.homePlanet ) return;
 
-			let direction = new Vector3().subVectors( planetWorld, cameraWorld );
+		let planet = planets[ planetName ];
+		let cameraWorld = new Vector3();
+		this.camera.getWorldPosition( cameraWorld );
 
-			this.homePlanet.worldToLocal( direction );
-			direction.normalize();
-			this.homePlanet.worldToLocal( cameraWorld );
-			cameraWorld.normalize();
-			let elevation =
-				Utils.degrees( Math.PI / 2 - Math.acos( cameraWorld.dot( direction ) ) );
-			direction.projectOnPlane( cameraWorld );
-			let northPole = Utils.yaxis.clone();
-			northPole.projectOnPlane( cameraWorld );
-			let rotation =
-				Utils.degrees( Geometry.signedAngle( northPole, direction, cameraWorld ) );
+		let homePlanetWorld = new Vector3();
+		this.homePlanet.getWorldPosition( homePlanetWorld );
+		let planetWorld = new Vector3();
+		planet.getWorldPosition( planetWorld );
+		// No, I don't know why we multiply by 2.
+		// Does this assume that the Sun is at the center?
+		planetWorld.multiplyScalar( 2 );
 
-			//let cameraDirection = this.cameraGroup.position.clone().normalize();
+		let direction = new Vector3().subVectors( planetWorld, cameraWorld );
 
-			//let quaternion =
-			//	new Quaternion().setFromUnitVectors( cameraWorld, direction );
-			//let rotation = new Euler().setFromQuaternion( quaternion, 'YXZ', false );
-			//console.log( 'Euler rotation', rotation );
+		this.camera.worldToLocal( direction );
+		direction.normalize();
+		this.camera.worldToLocal( homePlanetWorld );
+		homePlanetWorld.normalize();
+		//let dot = Math3js.clamp( homePlanetWorld.dot( direction ), - 1, 1 );
+		//let elevation =
+		//	Utils.degrees( Math.PI / 2 - Math.acos( dot ) );
+		let angle = homePlanetWorld.angleTo( direction );
+		let elevation = Utils.degrees( Math.PI / 2 - angle );
+		if ( isNaN( elevation ) ) {
 
-			//ssettings.set( 'view', 'elevation', 89.9999 );
-			ssettings.set( 'view', 'elevation', elevation );
-			ssettings.set( 'view', 'rotation', rotation );
-			SettingsControl.setViewValues();
+			console.log( 'homePlanetWorld', homePlanetWorld,
+						 'direction', direction,
+						 'dot', homePlanetWorld.dot( direction ) );
 
 		}
-		this.setCameraPosition();
+		direction.projectOnPlane( homePlanetWorld );
+		let northPole = Utils.yaxis.clone();
+		this.homePlanet.localToWorld( northPole );
+		this.camera.worldToLocal( northPole );
+		northPole.projectOnPlane( homePlanetWorld );
+		let rotation =
+			Utils.degrees( Geometry.signedAngle( northPole, direction, homePlanetWorld ) );
+
+		//let cameraDirection = this.cameraGroup.position.clone().normalize();
+
+		//let quaternion =
+		//	new Quaternion().setFromUnitVectors( cameraWorld, direction );
+		//let rotation = new Euler().setFromQuaternion( quaternion, 'YXZ', false );
+		//console.log( 'Euler rotation', rotation );
+
+		//ssettings.set( 'view', 'elevation', 89.9999 );
+		//console.log( 'elevation', elevation, 'rotation', rotation );
+		ssettings.set( 'view', 'elevation', - elevation );
+		ssettings.set( 'view', 'rotation', - rotation );
+		SettingsControl.setViewValues();
+		this.saveCameraWorldDirection();
+		//this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		ShadowStar.recomputeLabelVectors = true;
 
@@ -349,12 +473,15 @@ class Viewer {
 	setLatLong( latitude, longitude ) {
 
 		Utils.setLatLong( this.cameraGroup, latitude, longitude );
+		//this.updatePositionAndView();
+		//this.saveCameraWorldDirection();
 
 	}
 
 	rotate( elevation, rotation ) {
 
 		Utils.rotate( this.camera, elevation, rotation );
+		this.saveCameraWorldDirection();
 
 	}
 

@@ -136,6 +136,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="accordion">Viewer Location</span>
       <div id="location" class="control">
         <table class="nonoption">
+		  <tr>
+			<td>
+              Floating Position
+            </td>
+            <td>
+              <select id="float" onclick="SC.updateBoolean('location', 'float')"><option value="true">YES <option value="false">NO</select>
+            </td>
+		  </tr>
           <tr>
             <td>
               Latitude
@@ -200,23 +208,35 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
           <tr>
 			<td>
-			   <span id="view-planet">Follow Planet&nbsp;&nbsp;
-				 <select id="follow-planet"
-						 onchange="SC.updateValue('view', 'follow-planet')">
-				   <option value="none" id="no-follow">None
-				   <option value="sun" id="sun-follow">Sun
-				   <option value="mercury" id="mercury-follow">Mercury
-				   <option value="venus" id="venus-follow">Venus
-				   <option value="earth" id="earth-follow">Earth
-				   <option value="moon" id="moon-follow">Moon
-				   <option value="mars" id="mars-follow">Mars
-				   <option value="jupiter" id="jupiter-follow">Jupiter
-				   <option value="saturn" id="saturn-follow">Saturn
-				   <option value="uranus" id="uranus-follow">Uranus
-				   <option value="neptune" id="neptune-follow">Neptune
-				 </select>
-			   </span>
+			  Tracking
 			</td>
+            <td>
+              <select id="tracking" onclick="SC.updateBoolean('view', 'tracking')">
+				<option value="true">ON
+				<option value="false">OFF
+			  </select>
+            </td>
+		  </tr>
+		  <tr>
+			<td>Planet</td>
+			<td>
+			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')">
+				<option value="none" id="no-view">None
+				<option value="sun" id="sun-view">Sun
+				<option value="mercury" id="mercury-view">Mercury
+				<option value="venus" id="venus-view">Venus
+				<option value="earth" id="earth-view">Earth
+				<option value="moon" id="moon-view">Moon
+				<option value="mars" id="mars-view">Mars
+				<option value="jupiter" id="jupiter-view">Jupiter
+				<option value="saturn" id="saturn-view">Saturn
+				<option value="uranus" id="uranus-view">Uranus
+				<option value="neptune" id="neptune-view">Neptune
+			  </select>
+			</td>
+			<td> <input type="button" class="option"
+						onclick="SC.viewPlanet( 'view-planet' )" value="View"></td>
+
 		  </tr>
 		  <tr>
             <td>

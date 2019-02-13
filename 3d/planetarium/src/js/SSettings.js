@@ -45,6 +45,7 @@ class SSettings {
 
 		}
 		this.listeners = {};
+		this.callbacks = {};
 
 	}
 
@@ -119,6 +120,7 @@ class SSettings {
 		if ( ! this.listeners[ section ] ) {
 
 			this.listeners[ section ] = {};
+			this.callbacks[ section ] = {};
 
 		}
 
@@ -148,13 +150,20 @@ class SSettings {
 
 		}
 		var listeners = this.listeners[ section ][ item ];
-		if ( listeners ) {
+		if ( listeners && ! this.callbacks[ section ][ item ] ) {
+
+			let callbacks = this.callbacks;
+			callbacks[ section ][ item ] = true;
+			//setTimeout( function () {
 
 			for ( var idx = 0; idx < listeners.length; idx ++ ) {
 
 				listeners[ idx ]( val );
 
 			}
+			callbacks[ section ][ item ] = false;
+
+			//}, 1 );
 
 		}
 
@@ -167,7 +176,7 @@ class SSettings {
 
 	}
 
-	set( section, item, value ) {
+	set( section, item, value, noFire ) {
 
 		if ( ! this.settings[ section ] || this.settings[ section ][ item ] !== value ) {
 
@@ -184,7 +193,7 @@ class SSettings {
 
 			}
 
-			this.fireListeners( section, item, value );
+			if ( ! noFire ) this.fireListeners( section, item, value );
 
 		}
 
@@ -215,12 +224,15 @@ class SSettings {
 
 var defaultSettings = {
 	location: {
+		'float': false,
 		planet: 'earth',
 		latitude: 500,
 		longitude: 500,
 		altitude: 1,
 	},
 	view: {
+		tracking: false,
+		'view-planet': 'NONE',
 		elevation: 25,
 		rotation: 0,
 		zoom: 1,

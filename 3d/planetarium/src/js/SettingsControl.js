@@ -31,6 +31,7 @@ import {
 	planets,
 
 } from './DecoratedPlanet.js';
+import { viewer } from './Viewer.js';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
@@ -179,6 +180,7 @@ class SettingsControl {
 
 		}
 
+		SettingsControl.setBoolean( 'location', 'float' );
 		SettingsControl.setValue( 'location', 'planet' );
 
 	}
@@ -211,8 +213,17 @@ class SettingsControl {
 
 	}
 
+	static viewPlanet( id ) {
+
+		let elem = document.getElementById( id );
+		if ( elem ) viewer.viewPlanet( elem.value );
+
+	}
+
 	static setViewValues() {
 
+		SettingsControl.setBoolean( 'view', 'tracking' );
+		SettingsControl.setValue( 'view', 'view-planet' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'zoom' );
@@ -227,10 +238,12 @@ class SettingsControl {
 		if ( typeof item === 'number' ) {
 
 			val = item;
+			console.log( 'updateTimeRate, passed ', val );
 
 		} else {
 
-			val = parseInt( document.getElementById( item ).value );
+			val = parseFloat( document.getElementById( item ).value );
+			console.log( 'updateTimeRate, parsed ', val );
 
 		}
 		time.setRate( val );
@@ -281,6 +294,7 @@ class SettingsControl {
 		ssettings.set( 'time', 'rate', 1 );
 		ssettings.set( 'time', 'stopped', false );
 		SettingsControl.setTimeValues();
+		SettingsControl.setTimeRate();
 		//refresh();
 		//console.log( 'realTime refresh' );
 
@@ -315,6 +329,12 @@ class SettingsControl {
 
 	}
 
+	static setTimeRate() {
+
+		document.getElementById( 'time-rate' ).value = '' + time.getRate();
+
+	}
+
 	static setTimeValues() {
 
 		if ( document.getElementById( 'real-time' ) ) {
@@ -322,8 +342,7 @@ class SettingsControl {
 			SettingsControl.enableOptionElement(
 				document.getElementById( 'real-time' ),
 				! ( ssettings.get( 'time', 'realtime' ) &&
-					time.getRate() == 1 && ! time.stopped ) );
-			document.getElementById( 'time-rate' ).value = time.getRate();
+					time.getRate() === 1 && ! time.stopped ) );
 
 			var datetime = new Date( time.getTime() );
 
@@ -436,6 +455,7 @@ class SettingsControl {
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();
 		SettingsControl.setTimeValues();
+		SettingsControl.setTimeRate();
 		SettingsControl.setStarValues();
 		SettingsControl.setPlanetValues();
 
@@ -520,6 +540,7 @@ class SettingsControl {
 		}
 
 		SettingsControl.setTimeValues();
+		SettingsControl.setTimeRate();
 
 	}
 

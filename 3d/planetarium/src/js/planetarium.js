@@ -227,7 +227,6 @@ function init( window, isMobile ) {
 
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
-		viewer.updateLongitude( unixtime );
 
 		getPositionInSolarSystem( viewer.camera, pos );
 		SettingsControl.setPlanetLocations( unixtime, pos, viewer.homePlanet );
@@ -731,32 +730,41 @@ function init( window, isMobile ) {
 
 		viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
 		bands.setPlanet( viewer.homePlanet );
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
 		viewer.setLatLong( e, ssettings.get( 'location', 'longitude' ) );
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
 		viewer.setLatLong( ssettings.get( 'location', 'latitude' ), e );
-		refresh();
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
 		SettingsControl.setNumber( 'location', 'altitude', val );
 		viewer.setAltitude( val );
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
@@ -766,7 +774,9 @@ function init( window, isMobile ) {
 			elev,
 			ssettings.get( 'view', 'rotation' )
 		);
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
@@ -776,7 +786,9 @@ function init( window, isMobile ) {
 			ssettings.get( 'view', 'elevation' ),
 			rot
 		);
-		refresh();
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
@@ -784,9 +796,12 @@ function init( window, isMobile ) {
 		SettingsControl.setNumber( 'view', 'zoom', val );
 		viewer.setZoom( val );
 		bands.setZoom( val );
+		labelManager.updateDisplay( true, true );
+
 		//redraw();
 		//render();
-		refresh( true, true );
+		//refresh( true, true );
+		render();
 
 	} );
 	ssettings.addListener( 'view', 'lines', function ( val ) {
@@ -814,7 +829,7 @@ function init( window, isMobile ) {
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		//redraw();
-		refresh( true, true );
+		//refresh( true, true );
 
 	} );
 
@@ -847,12 +862,20 @@ function init( window, isMobile ) {
 	function timeUpdate() {
 
 		SettingsControl.setTimeValues();
-		refresh( false, true );
+		viewer.updatePositionAndView();
+		refresh();
+
+	}
+
+	// To avoid race condition when rate is updated on time tick.
+	function timeRateUpdate() {
+
+		SettingsControl.setTimeRate();
 
 	}
 
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
-	ssettings.addListener( 'time', 'rate', timeUpdate );
+	ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
 

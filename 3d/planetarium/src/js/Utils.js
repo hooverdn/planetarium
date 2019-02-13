@@ -53,6 +53,10 @@ class Utils {
 
 	static rotate( obj, elevation, rotation ) {
 
+		// The - is because XYZ forms a left hand system (because the
+		// Z-axis points "in", away from the viewer).  The extra PI/2
+		// is because the "direction" of an object at rest is along
+		// its positive Z-axis.  The PI/2 turns it onto its X-axis.
 		let euler =
 			new THREE.Euler(
 				elevation,
