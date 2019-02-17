@@ -70,6 +70,7 @@ class Viewer {
 		this.cameraGroup = new Group();
 		this.cameraGroup.name = 'cameraGroup';
 		this.cameraInnerGroup = new Group();
+		this.cameraGroup.name = 'cameraInnerGroup';
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
@@ -78,13 +79,14 @@ class Viewer {
 
 		this.homePlanetRotation = 0;
 
-		if ( ssettings.get( 'view', 'cwd_x' ) !== undefined ) {
+		if ( typeof ssettings.get( 'view', 'cwd_x' ) === 'number' ) {
 
 			this.cameraWorldDirection = new Vector3(
 				ssettings.get( 'view', 'cwd_x' ),
 				ssettings.get( 'view', 'cwd_y' ),
 				ssettings.get( 'view', 'cwd_z' )
 			);
+			console.log( 'camera world dir 1', this.cameraWorldDirection );
 
 		}
 
@@ -129,24 +131,8 @@ class Viewer {
 			this.cameraWorldDirection = new Vector3();
 
 		}
-		let cameraDirection = Utils.zaxis.clone();
-		let elevation = ssettings.get( 'view', 'elevation' );
-		let rotation = ssettings.get( 'view', 'rotation' );
-		cameraDirection.applyEuler(
-			new THREE.Euler(
-				elevation,
-				- rotation + Math.PI / 2,
-				0,
-				'YXZ'
-			)
-		);
-		this.cameraWorldDirection.copy( cameraDirection );
-		this.camera.updateMatrixWorld();
-		this.camera.localToWorld( this.cameraWorldDirection );
-		//console.log( 'camera world dir', this.cameraWorldDirection );
 		this.camera.getWorldDirection( this.cameraWorldDirection );
 		this.cameraWorldDirection.multiplyScalar( 10000000 );
-		//console.log( 'camera world dir', this.cameraWorldDirection );
 		ssettings.set( 'view', 'cwd_x', this.cameraWorldDirection.x );
 		ssettings.set( 'view', 'cwd_y', this.cameraWorldDirection.y );
 		ssettings.set( 'view', 'cwd_z', this.cameraWorldDirection.z );
@@ -210,7 +196,7 @@ class Viewer {
 
 		planet.group.add( this.cameraGroup );
 		this.setAltitude( ssettings.get( 'location', 'altitude' ) );
-		planet.group.updateMatrixWorld();
+		//planet.group.updateMatrixWorld();
 		if ( oldHomePlanet ) {
 
 			oldHomePlanet.updateRadius();
@@ -278,6 +264,7 @@ class Viewer {
 			this.homePlanet.getRotationDegrees( time.currentTime );
 		this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
+		this.camera.updateWorldMatrix( true );
 		ShadowStar.recomputeLabelVectors = true;
 
 	}
@@ -362,7 +349,6 @@ class Viewer {
 			ssettings.set( 'view', 'rotation', - rotation, true );
 
 			SettingsControl.setViewValues();
-
 
 		}
 		// Keep pointing at the place we are now pointing
@@ -458,7 +444,7 @@ class Viewer {
 
 		//ssettings.set( 'view', 'elevation', 89.9999 );
 		//console.log( 'elevation', elevation, 'rotation', rotation );
-		ssettings.set( 'view', 'elevation', - elevation );
+		ssettings.set( 'view', 'elevation', - elevation, true );
 		ssettings.set( 'view', 'rotation', - rotation );
 		SettingsControl.setViewValues();
 		this.saveCameraWorldDirection();
@@ -472,8 +458,14 @@ class Viewer {
 
 	setLatLong( latitude, longitude ) {
 
+		latitude = Math3js.clamp( latitude, - 89.999, 89.999 );
 		Utils.setLatLong( this.cameraGroup, latitude, longitude );
-		//this.updatePositionAndView();
+		this.camera.updateWorldMatrix( true );
+		if ( ! ssettings.get( 'location', 'float' ) ) {
+
+			this.updatePositionAndView();
+
+		}
 		//this.saveCameraWorldDirection();
 
 	}

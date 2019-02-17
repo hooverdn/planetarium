@@ -238,6 +238,9 @@ var defaultSettings = {
 		zoom: 1,
 		lines: true,
 		colorblind: false,
+		cwd_x: 0,
+		cwd_y: 0,
+		cwd_z: 0,
 	},
 	planets: {
 		planetmag: 40,

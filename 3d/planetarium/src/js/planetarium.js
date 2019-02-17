@@ -76,6 +76,7 @@ function init( window, isMobile ) {
 	let mouse = new THREE.Vector2();
 
 	let scene = new THREE.Scene();
+	scene.name = 'scene';
 	scene.background = new THREE.Color( 0x000000 );
 	//let shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
@@ -280,9 +281,10 @@ function init( window, isMobile ) {
 			// XXX Restore!!
 			let timeNow = time.getTime();
 			ssettings.set( 'time', 'timeset', timeNow );
+			let timeRate = ssettings.get( 'time', 'rate' );
 			// setting time will trigger a refresh
 			// smaller interval with bigger zoom so no visible jerk
-			setTimeout( refreshSeries, 5000 / viewer.getZoom() );
+			setTimeout( refreshSeries, 5000 / ( timeRate * viewer.getZoom() ) );
 
 		}
 
@@ -767,6 +769,12 @@ function init( window, isMobile ) {
 		render();
 
 	} );
+	ssettings.addListener( 'view', 'tracking', function ( on ) {
+
+		if ( on ) viewer.saveCameraWorldDirection();
+
+	} );
+
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
 		SettingsControl.setNumber( 'view', 'elevation', elev );

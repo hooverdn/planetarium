@@ -657,17 +657,9 @@ class LabeledStar extends DecoratedStar {
 				continue;
 
 			}
-			//if ( frustum.containsPoint( shadow.planet.mesh.getWorldPosition( v3tmp2 ) ) ) {
-
 			shadow.setLabelPosition( camera.zoom, onscreen, v3tmp, up, main );
 			shadow.setLabelVisibility( main );
 			shadow.setStarLabelVisible( main, true );
-
-			// } else {
-
-			// 	shadow.setStarLabelVisible( main, false );
-
-			//}
 
 		}
 
@@ -746,7 +738,6 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		// do planets first
 		let shadowLen = LabeledStar.shadows.length;
 		for ( let idx = 0; idx < shadowLen; idx ++ ) {
 
@@ -765,6 +756,23 @@ class LabeledStar extends DecoratedStar {
 			shadow.setStarLabelVisible( main, true );
 
 		}
+		// for ( let idx = 0; idx < shadowLen; idx ++ ) {
+
+		// 	let shadow = LabeledStar.shadows[ idx ];
+
+		// 	if ( shadow.planet === viewer.homePlanet ||
+		// 		 ( shadow.planet.name === 'Sun' &&
+		// 		   viewer.homePlanet.isInnerPlanet() ) ) {
+
+		// 		shadow.setLabelVisibility( main, false );
+		// 		continue;
+
+		// 	}
+		// 	shadow.setLabelPosition( camera.zoom, LabeledStar.shadows/*onscreen*/, v3tmp, up, main );
+		// 	//shadow.setLabelVisibility( main );
+		// 	shadow.setStarLabelVisible( main, true );
+
+		// }
 		LabeledStar.recomputeLabelVectors = false;
 
 	}

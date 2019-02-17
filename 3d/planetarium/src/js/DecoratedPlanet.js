@@ -139,7 +139,9 @@ class DecoratedPlanet {
 		}
 		this.mesh.planet = this;
 		this.group = new Group(); //    rotation group
+		this.group.name = this.name + '_rotation_group';
 		this.posGroup = new Group(); // position group
+		this.posGroup.name = this.name + '_position_group';
 		this.posGroup.add( this.group );
 		this.group.add( this.mesh );
 
