@@ -191,6 +191,12 @@ class DecoratedPlanet {
 
 	}
 
+	getWorldQuaternion( q ) {
+
+		return this.mesh.getWorldQuaternion( q );
+
+	}
+
 	getRotationDegrees( unixtime ) {
 
 		unixtime = unixtime === undefined ? time.currentTime : unixtime;

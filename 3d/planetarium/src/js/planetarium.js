@@ -147,6 +147,7 @@ function init( window, isMobile ) {
 
 	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
+	viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );
 
 	viewer.setLatLong(
 		ssettings.get( 'location', 'latitude' ),
@@ -769,9 +770,28 @@ function init( window, isMobile ) {
 		render();
 
 	} );
-	ssettings.addListener( 'view', 'tracking', function ( on ) {
 
-		if ( on ) viewer.saveCameraWorldDirection();
+	ssettings.addListener( 'view', 'view-planet', function () {
+
+		viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );
+		//labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
+
+	} );
+	ssettings.addListener( 'view', 'tracking', function ( tracking ) {
+
+		switch ( tracking ) {
+
+		case 'point':
+			viewer.saveCameraWorldDirection();
+			break;
+
+		case 'planet':
+			viewer.saveCameraPlanetQuaternion();
+			break;
+
+		}
 
 	} );
 

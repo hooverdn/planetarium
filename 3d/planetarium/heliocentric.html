@@ -138,10 +138,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
 		  <tr>
 			<td>
-              Floating Position
+              Position Type
             </td>
             <td>
-              <select id="float" onclick="SC.updateBoolean('location', 'float')"><option value="true">YES <option value="false">NO</select>
+              <select id="float" onclick="SC.updateBoolean('location', 'float')"><option value="true">Floating<option value="false">Planet-Bound</select>
             </td>
 		  </tr>
           <tr>
@@ -211,9 +211,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  Tracking
 			</td>
             <td>
-              <select id="tracking" onclick="SC.updateBoolean('view', 'tracking')">
-				<option value="true">ON
-				<option value="false">OFF
+              <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
+				<option value="point">Point
+				<option value="planet">Planet
+				<option value="none">No Tracking
 			  </select>
             </td>
 		  </tr>
@@ -221,7 +222,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<td>Planet</td>
 			<td>
 			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')">
-				<option value="none" id="no-view">None
 				<option value="sun" id="sun-view">Sun
 				<option value="mercury" id="mercury-view">Mercury
 				<option value="venus" id="venus-view">Venus

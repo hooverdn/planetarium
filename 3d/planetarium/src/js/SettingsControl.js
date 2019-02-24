@@ -222,7 +222,7 @@ class SettingsControl {
 
 	static setViewValues() {
 
-		SettingsControl.setBoolean( 'view', 'tracking' );
+		SettingsControl.setValue( 'view', 'tracking' );
 		SettingsControl.setValue( 'view', 'view-planet' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );

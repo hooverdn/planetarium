@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright 2017,2018,2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -21,6 +21,8 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
+
+import { Vector3, Quaternion } from 'three';
 
 function deepCopy( obj ) {
 
@@ -185,6 +187,7 @@ class SSettings {
 				this.settings[ section ] = {};
 
 			}
+			// for an object, should we copy?
 			this.settings[ section ][ item ] = value;
 
 			if ( this.source ) {
@@ -231,16 +234,15 @@ var defaultSettings = {
 		altitude: 1,
 	},
 	view: {
-		tracking: false,
-		'view-planet': 'NONE',
+		tracking: 'none',
+		'view-planet': 'Sun',
 		elevation: 25,
 		rotation: 0,
 		zoom: 1,
 		lines: true,
 		colorblind: false,
-		cwd_x: 0,
-		cwd_y: 0,
-		cwd_z: 0,
+		cwd: new Vector3( 0, 0, 0 ),
+		cpq: new Quaternion( 1, 0, 0, 0 ),
 	},
 	planets: {
 		planetmag: 40,
