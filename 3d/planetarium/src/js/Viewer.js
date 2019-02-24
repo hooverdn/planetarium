@@ -191,13 +191,22 @@ class Viewer {
 		if ( this.homePlanet ) {
 
 			// yaxis because position of innerGroup is purely vertical
-			// why doesn't using cameraGroup world quaternion here and
+			// Why doesn't using cameraGroup world quaternion here and
 			// not applying planet world quaternion work?
-			direction = Utils.yaxis.clone().applyQuaternion( this.cameraGroup.quaternion );
+			// Could we do view direction just with camera quaternion and no poleDirection?
+			let latitude = ssettings.get( 'location', 'latitude' );
+			let longitude = ssettings.get( 'location', 'longitude' );
+			// no, I don't know why
+			if ( this.homePlanet.name === 'Moon' ) longitude += 180;
+			let spherical = new Spherical(
+				1.0,
+				Math.PI / 2 - Utils.radians( latitude ),
+				Utils.radians( longitude ) + Math.PI / 2
+			);
+			direction = new Vector3().setFromSpherical( spherical );
+			//direction = Utils.yaxis.clone().applyQuaternion( this.cameraGroup.quaternion );
 			poleDirection = Utils.yaxis.clone();
 
-			// Direction that would point to the same celestial spot
-			// if planet were not tilted.
 			let planetQ = new Quaternion();
 			this.homePlanet.getWorldQuaternion( planetQ );
 			direction.applyQuaternion( planetQ );
@@ -261,8 +270,14 @@ class Viewer {
 
 			let latitude = Utils.degrees( Math.PI / 2 - spherical.phi );
 			latitude = Math3js.clamp( latitude, - 89.9999, 89.9999 );
-			ssettings.set( 'location', 'latitude', latitude );
+			ssettings.set( 'location', 'latitude', latitude, true );
 			let longitude = ( Utils.degrees( spherical.theta - Math.PI / 2 ) ) % 360;
+			if ( this.homePlanet.name === 'Moon' ) {
+
+				// no, I don't know why.  Is there an extra turn by PI somewhere?
+				longitude += 180;
+
+			}
 			if ( longitude > 180 ) longitude -= 360;
 			else if ( longitude < - 180 ) longitude += 360;
 			ssettings.set( 'location', 'longitude', longitude );

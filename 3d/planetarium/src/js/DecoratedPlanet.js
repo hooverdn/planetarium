@@ -108,7 +108,7 @@ class DecoratedPlanet {
 			material = new MeshStandardMaterial( {
 				side: FrontSide,
 				emissive: 0x010101,
-				emissiveIntensity: 0.1,
+				emissiveIntensity: 0.01,
 				roughness: 1.0,
 				metalness: 0.0,
 			} );
