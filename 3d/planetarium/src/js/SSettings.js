@@ -22,8 +22,6 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { Vector3, Quaternion } from 'three';
-
 function deepCopy( obj ) {
 
 	return JSON.parse( JSON.stringify( obj ) );
@@ -241,8 +239,8 @@ var defaultSettings = {
 		zoom: 1,
 		lines: true,
 		colorblind: false,
-		cwd: new Vector3( 0, 0, 0 ),
-		cpq: new Quaternion( 1, 0, 0, 0 ),
+		cwq: { x: 0, y: 0, z: 0, w: 1 },
+		cpq: { x: 0, y: 0, z: 0, w: 1 },
 	},
 	planets: {
 		planetmag: 40,

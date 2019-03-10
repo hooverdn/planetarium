@@ -145,7 +145,7 @@ function init( window, isMobile ) {
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
-	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
+	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
 	viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );
 
@@ -784,10 +784,11 @@ function init( window, isMobile ) {
 		switch ( tracking ) {
 
 		case 'point':
-			viewer.saveCameraWorldDirection();
+			viewer.saveCameraWorldQuaternion();
 			break;
 
 		case 'planet':
+			viewer.saveCameraWorldQuaternion();
 			viewer.saveCameraPlanetQuaternion();
 			break;
 

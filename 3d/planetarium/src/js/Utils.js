@@ -89,19 +89,13 @@ class Utils {
 
 	}
 
-	static worldDirectionToLocal( obj, dir, target ) {
+	static worldQuaternionToLocal( obj, worldQ, target ) {
 
-		target = target || new Vector3();
-		let worldPos = new Vector3();
-		obj.getWorldPosition( worldPos );
-		target.addVectors( dir, worldPos );
-		obj.worldToLocal( target );
-		console.log(
-			'target',
-			Utils.vectorToString( Utils.roundVectorTo4( target ) ),
-			'len', target.length()
-		);
-		target.normalize();
+		target = target || new Quaternion();
+		let parentWorldQ = new Quaternion();
+		obj.parent.getWorldQuaternion( parentWorldQ );
+		target.multiplyQuaternions( parentWorldQ.inverse(), worldQ );
+
 		return target;
 
 	}

@@ -212,9 +212,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
             <td>
               <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
+				<option value="none">No Tracking
 				<option value="point">Point
 				<option value="planet">Planet
-				<option value="none">No Tracking
 			  </select>
             </td>
 		  </tr>
@@ -524,20 +524,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<span class="option" onclick="SC.restorePlanetDefaults()">Restore Planet Defaults</span>
       </div>
 
-      <span class="option accordion">Planet Positions</span>
-      <div id="planet-location" class="control">
-        <span class="nonoption" id="sun-location"></span>
-        <span class="nonoption" id="mercury-location"></span>
-        <span class="nonoption" id="venus-location"></span>
-        <span class="nonoption" id="earth-location"></span>
-        <span class="nonoption" id="moon-location"></span>
-        <span class="nonoption" id="mars-location"></span>
-        <span class="nonoption" id="jupiter-location"></span>
-        <span class="nonoption" id="saturn-location"></span>
-        <span class="nonoption" id="uranus-location"></span>
-        <span class="nonoption" id="neptune-location"></span>
-      </div>
-      
       <span class="option" onclick="SC.restoreAllDefaults()">Restore All Defaults</span>
       <span class="option" onclick="DOGULEAN.dismissContextMenu()">Dismiss</span>
     </div>
