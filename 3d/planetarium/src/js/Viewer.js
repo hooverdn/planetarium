@@ -228,6 +228,7 @@ class Viewer {
 	setInitialHomePlanet( planetName ) {
 
 		this.homePlanet = planets[ planetName ] || planets.earth;
+		this.viewedPlanet = planets[ ssettings.get( 'view', 'view-planet' ) ];
 
 		// do planet magnification stuff here
 		this.homePlanet.updateRadius();
@@ -273,12 +274,24 @@ class Viewer {
 			break;
 
 		case 'planet':
-			let worldQ = new Quaternion();
-			worldQ.multiplyQuaternions(
-				this.cameraWorldQuaternion,
-				this.cameraPlanetQuaternion
-			);
-			this.rotateCameraByWorldQuaternion( worldQ );
+
+			if ( this.viewedPlanet ) {
+
+				let direction =
+					this.getDirectionToPlanet( this.viewedPlanet, new Vector3() );
+				direction.applyQuaternion( this.cameraPlanetQuaternion );
+				this.setViewFromDirection( direction );
+
+			} else {
+
+				ssettings.set( 'view', 'view-planet', 'sun' );
+				ssettings.set( 'view', 'tracking', 'none' );
+				this.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					ssettings.get( 'view', 'rotation' )
+				);
+
+			}
 			break;
 
 		}
@@ -363,40 +376,25 @@ class Viewer {
 		}
 
 		this.camera.updateWorldMatrix( true );
-		if ( direction ) {
 
-		    let planetQ = new Quaternion();
-			this.homePlanet.getWorldQuaternion( planetQ );
-			planetQ.conjugate();
-			direction.applyQuaternion( planetQ );
-			//poleDirection.applyQuaternion( planetQ );
+		this.setLatLongFromWorldQuaternion();
 
-			let spherical = new Spherical().setFromVector3( direction );
+		if ( ssettings.get( 'view', 'tracking' ) === 'planet' && this.viewedPlanet ) {
 
-			let latitude = Utils.degrees( Math.PI / 2 - spherical.phi );
-			latitude = Math3js.clamp( latitude, - 89.9999, 89.9999 );
-			ssettings.set( 'location', 'latitude', latitude, true );
-			let longitude = ( Utils.degrees( spherical.theta - Math.PI / 2 ) ) % 360;
-			if ( this.homePlanet.name === 'Moon' ) {
+			let direction =
+				this.getDirectionToPlanet( this.viewedPlanet, new Vector3() );
+			direction.applyQuaternion( this.cameraPlanetQuaternion );
+			this.setViewFromDirection( direction );
 
-				// no, I don't know why.  Is there an extra turn by PI somewhere?
-				longitude += 180;
+		} else {
 
-			}
-			if ( longitude > 180 ) longitude -= 360;
-			else if ( longitude < - 180 ) longitude += 360;
-			ssettings.set( 'location', 'longitude', longitude, true );
-			SettingsControl.setLocationValues();
-
-			this.setCameraPosition();
-
-			let localQ = new Quaternion();
-			Utils.worldQuaternionToLocal( this.camera, worldQ, localQ );
-			this.rotateCameraByWorldQuaternion( worldQ );
-
-			SettingsControl.setViewValues();
+			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 
 		}
+
+		this.setCameraPosition();
+		SettingsControl.setViewValues();
+
 
 		this.homePlanetRotation =
 			this.homePlanet.getRotationDegrees( time.currentTime );
@@ -508,18 +506,26 @@ class Viewer {
 
 	}
 
-	viewPlanet( planetName ) {
+	getDirectionToPlanet( planet, direction ) {
+
+		direction = direction || new Vector3();
+		let planetPos = planet.getWorldPosition( new Vector3() );
+		let cameraWorld = this.camera.getWorldPosition( new Vector3() );
+		direction.subVectors( cameraWorld, planetPos ).normalize();
+		return direction;
+
+	}
+
+	viewPlanet() {
 
 		// If we don't have a home planet yet, we can't find direction
 		// to a planet in terms of elevation and rotation.
 		if ( ! this.homePlanet ) return;
 
-		this.viewedPlanet = planets[ planetName ];
+		//this.viewedPlanet = planets[ planetName ];
+		//ssettings.set( 'view', 'view-planet', planetName );
 
-		let planetPos = new Vector3();
-		this.viewedPlanet.getWorldPosition( planetPos );
-		let cameraWorld = this.camera.getWorldPosition( new Vector3() );
-		let direction = new Vector3().subVectors( cameraWorld, planetPos ).normalize();
+		let direction = this.getDirectionToPlanet( this.viewedPlanet, new Vector3() );
 		this.setViewFromDirection( direction );
 		this.saveCameraPlanetQuaternion();
 
