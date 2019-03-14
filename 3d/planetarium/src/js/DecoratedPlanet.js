@@ -47,6 +47,7 @@ const sind = Utils.sind;
 const cosd = Utils.cosd;
 const acosd = Utils.acosd;
 const roundTo2 = Utils.roundTo2;
+const roundTo4 = Utils.roundTo4;
 
 import { unit } from './Star.js';
 
@@ -604,7 +605,7 @@ class DecoratedPlanet {
 
 
 		return this.name + '; RA: ' + roundTo2( ra ) + '&deg;, D: ' + roundTo2( decl ) +
-			'&deg;, dist. ' + roundTo2( distance / unit ) + ' AU';
+			'&deg;, dist. ' + roundTo4( distance / unit ) + ' AU';
 
 	}
 

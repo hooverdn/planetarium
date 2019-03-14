@@ -79,8 +79,6 @@ class Viewer {
 
 		this.isMobile = isMobile;
 
-		this.homePlanetRotation = 0;
-
 		let obj = ssettings.get( 'view', 'cwq' );
 		this.cameraWorldQuaternion = new Quaternion();
 		if ( typeof obj === 'object' ) {
@@ -138,6 +136,14 @@ class Viewer {
 		this.camera.zoom = zoom;
 		this.updateProjectionMatrix();
 		return zoom;
+
+	}
+
+	saveHomePlanetRotation() {
+
+		this.homePlanetRotation =
+			this.homePlanet.getRotationDegrees( time.currentTime );
+		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
 
 	}
 
@@ -229,6 +235,7 @@ class Viewer {
 
 		this.homePlanet = planets[ planetName ] || planets.earth;
 		this.viewedPlanet = planets[ ssettings.get( 'view', 'view-planet' ) ];
+		this.homePlanet.group.add( this.cameraGroup );
 
 		// do planet magnification stuff here
 		this.homePlanet.updateRadius();
@@ -251,6 +258,13 @@ class Viewer {
 		// set lat long
 		let floating = ssettings.get( 'view', 'float' );
 		if ( floating ) {
+
+			this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
+			if ( this.homePlanetRotation === 0 ) {
+
+				this.saveHomePlanetRotation();
+
+			}
 
 			this.setLatLongFromWorldQuaternion();
 
@@ -395,9 +409,7 @@ class Viewer {
 		this.setCameraPosition();
 		SettingsControl.setViewValues();
 
-
-		this.homePlanetRotation =
-			this.homePlanet.getRotationDegrees( time.currentTime );
+		this.saveHomePlanetRotation();
 		this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
@@ -408,11 +420,6 @@ class Viewer {
 	rotateCameraByQuaternion( localQ ) {
 
 		let euler = new Euler().setFromQuaternion( localQ, 'YXZ' );
-		console.log( 'euler',
-					 Utils.degrees( euler.x ),
-					 Utils.degrees( Math.PI / 2 - euler.y ),
-					 Utils.degrees( euler.z )
-				   );
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( Math.PI / 2 - euler.y );
 
@@ -450,7 +457,7 @@ class Viewer {
 		if ( ssettings.get( 'location', 'float' ) ) {
 
 			let oldRotation = this.homePlanetRotation;
-			this.homePlanetRotation = this.homePlanet.planet.getRotationDegrees( unixTime );
+			this.saveHomePlanetRotation();
 			let delta = this.homePlanetRotation - oldRotation;
 
 			if ( delta !== 0 ) {

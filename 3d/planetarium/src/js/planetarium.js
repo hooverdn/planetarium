@@ -771,6 +771,12 @@ function init( window, isMobile ) {
 
 	} );
 
+	ssettings.addListener( 'location', 'float', function () {
+
+		viewer.saveHomePlanetRotation();
+
+	} );
+
 	ssettings.addListener( 'view', 'view-planet', function () {
 
 		viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );

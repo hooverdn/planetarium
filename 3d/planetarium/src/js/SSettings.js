@@ -229,6 +229,7 @@ var defaultSettings = {
 		planet: 'earth',
 		latitude: 500,
 		longitude: 500,
+		'home-planet-rotation': 0,
 		altitude: 1,
 	},
 	view: {
