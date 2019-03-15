@@ -176,25 +176,25 @@ class DecoratedPlanet {
 
 	getWorldPosition( vector ) {
 
-		return this.mesh.getWorldPosition( vector );
+		return this.group.getWorldPosition( vector );
 
 	}
 
 	localToWorld( vector ) {
 
-		return this.mesh.localToWorld( vector );
+		return this.group.localToWorld( vector );
 
 	}
 
 	worldToLocal( vector ) {
 
-		return this.mesh.worldToLocal( vector );
+		return this.group.worldToLocal( vector );
 
 	}
 
 	getWorldQuaternion( q ) {
 
-		return this.mesh.getWorldQuaternion( q );
+		return this.group.getWorldQuaternion( q );
 
 	}
 

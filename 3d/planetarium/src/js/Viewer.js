@@ -192,7 +192,7 @@ class Viewer {
 		);
 		this.cameraGroup.setRotationFromQuaternion( localQ );
 		this.cameraGroup.rotation.x = 0;
-		ssettings.set( 'location', 'longitude', this.cameraGroup.rotation.y, true );
+		ssettings.set( 'location', 'longitude', this.cameraGroup.rotation.y );
 		ssettings.set( 'location', 'latitude', - this.cameraGroup.rotation.z );
 
 	}
@@ -331,10 +331,6 @@ class Viewer {
 		let latitude = ssettings.get( 'location', 'latitude' );
 		let longitude = ssettings.get( 'location', 'longitude' );
 
-		// this is probably to get the right side of the moon to face
-		// earth moon texture has rotationDegrees 180.  Should either
-		// get rid of that or integrate it better
-		if ( this.homePlanet.name === 'Moon' ) longitude += 180;
 		let spherical = new Spherical(
 			1.0,
 			Math.PI / 2 - Utils.radians( latitude ),
@@ -426,7 +422,7 @@ class Viewer {
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
 		this.rotateDegrees( elevation, rotation );
-		ssettings.set( 'view', 'elevation', elevation, true );
+		ssettings.set( 'view', 'elevation', elevation );
 		ssettings.set( 'view', 'rotation', rotation );
 
 	}

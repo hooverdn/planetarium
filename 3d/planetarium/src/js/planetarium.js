@@ -285,7 +285,10 @@ function init( window, isMobile ) {
 			let timeRate = ssettings.get( 'time', 'rate' );
 			// setting time will trigger a refresh
 			// smaller interval with bigger zoom so no visible jerk
-			setTimeout( refreshSeries, 5000 / ( timeRate * viewer.getZoom() ) );
+			setTimeout(
+				refreshSeries,
+				Math.max( 0.1, 5000 / ( timeRate * viewer.getZoom() ) )
+			);
 
 		}
 
