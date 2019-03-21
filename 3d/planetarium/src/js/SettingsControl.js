@@ -75,11 +75,42 @@ class SettingsControl {
 
 	}
 
+	static updateNumberLogarithmic( section, item, type1, type2 ) {
+
+		var input = document.getElementById( item + '-' + type1 );
+
+		if ( input ) {
+
+			var disp = document.getElementById( item + '-' + type2 );
+			if ( disp ) {
+
+				disp.value = input.value;
+
+			}
+			ssettings.set( section, item, Math.pow( 10, parseFloat( input.value ) / 9 ) );
+
+		}
+
+	}
+
 	static setNumber( section, item, value ) {
 
 		value = Utils.roundTo2( value || ssettings.get( section, item ) );
 
 
+		var range = document.getElementById( item + '-range' );
+		if ( range ) range.value = value;
+
+		var number = document.getElementById( item + '-number' );
+		if ( number ) number.value = value;
+
+	}
+
+	static setNumberLogarithmic( section, item, value ) {
+
+		value = value || ssettings.get( section, item );
+		value = Math.log10( value ) * 9;
+		value = Utils.roundTo2( value );
 		var range = document.getElementById( item + '-range' );
 		if ( range ) range.value = value;
 
@@ -226,7 +257,8 @@ class SettingsControl {
 		SettingsControl.setValue( 'view', 'view-planet' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
-		SettingsControl.setNumber( 'view', 'zoom' );
+		SettingsControl.setNumber( 'view', 'roll' );
+		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
 		SettingsControl.setBoolean( 'view', 'lines' );
 		SettingsControl.setBoolean( 'view', 'colorblind' );
 

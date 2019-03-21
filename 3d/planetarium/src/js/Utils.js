@@ -41,29 +41,54 @@ class Utils {
 
 	static setLatLong( obj, latitude, longitude ) {
 
-		latitude = Math.PI / 2 - Utils.radians( latitude );
-		longitude = Utils.radians( longitude );
+		let phi = Utils.radians( latitude ) - Math.PI / 2;
+		let theta = Utils.radians( longitude );
 
 		let euler =
-            new THREE.Euler( 0, longitude, - latitude );
+            new THREE.Euler( 0, theta, phi );
 
 		obj.setRotationFromEuler( euler );
 
 	}
 
-	static rotate( obj, elevation, rotation ) {
+	static rotate( obj, elevation, rotation, roll ) {
+
+		// console.log(
+		// 	'elevation', elevation,
+		// 	'rotation', rotation,
+		// 	'roll', roll
+		// );
+		if ( roll === undefined ) roll = 0;
 
 		// The - is because XYZ forms a left hand system (because the
 		// Z-axis points "in", away from the viewer).  The extra PI/2
 		// is because the "direction" of an object at rest is along
-		// its positive Z-axis.  The PI/2 turns it onto its X-axis.
+		// its positive Z-axis.  The PI/2 turns it onto its X-axis.  I
+		// would have thought removint the Math.PI/2 and moving
+		// elevation to the Z value would give the same result, but it
+		// doesn't.
 		let euler =
 			new THREE.Euler(
 				elevation,
-				- rotation + Math.PI / 2,
-				0,
+			    rotation,
+				roll,
 				'YXZ'
 			);
+
+		// let q = new Quaternion();
+		// console.log( 'elev', elevation, 'rotation', rotation );
+		// console.log(
+		// 	'euler', euler,
+		// 	q.setFromEuler( euler )
+		// );
+		// console.log(
+		// 	'euler2', euler.set( 0, - rotation, elevation, 'XYZ' ),
+		// 	q.setFromEuler( euler )
+		// );
+		// console.log(
+		// 	'euler3', euler.set( 0, rotation, elevation, 'XYZ' ),
+		// 	q.setFromEuler( euler )
+		// );
 
 		// assumes center at origin (?)
 		obj.setRotationFromEuler( euler );

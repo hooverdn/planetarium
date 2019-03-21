@@ -78,9 +78,10 @@ function init( window, isMobile ) {
 	let scene = new THREE.Scene();
 	scene.name = 'scene';
 	scene.background = new THREE.Color( 0x000000 );
-	//let shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
-	// 45 for mobile so the labels come out a bit bigger without zoom
+	// DecoratedPlanet currently requires viewer to treat home planet
+	// differently, although the first time there is no home planet.
+	// Is there a neat way to finesse that?
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
 		1.1 * Bands.radius,
@@ -398,7 +399,7 @@ function init( window, isMobile ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( event.buttons !== 0 ) return;
+		if ( disablePPointerEvents || event.buttons !== 0 ) return;
 
 		showInfo( event.clientX, event.clientY );
 
@@ -810,7 +811,8 @@ function init( window, isMobile ) {
 		SettingsControl.setNumber( 'view', 'elevation', elev );
 		viewer.rotateDegrees(
 			elev,
-			ssettings.get( 'view', 'rotation' )
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
 		);
 		labelManager.updateDisplay( true, true );
 		//refresh();
@@ -822,7 +824,21 @@ function init( window, isMobile ) {
 		SettingsControl.setNumber( 'view', 'rotation', rot );
 		viewer.rotateDegrees(
 			ssettings.get( 'view', 'elevation' ),
-			rot
+			rot,
+			ssettings.get( 'view', 'roll' )
+		);
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
+
+	} );
+	ssettings.addListener( 'view', 'roll', function ( roll ) {
+
+		SettingsControl.setNumber( 'view', 'roll', roll );
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			ssettings.get( 'view', 'rotation' ),
+			roll
 		);
 		labelManager.updateDisplay( true, true );
 		//refresh();
@@ -831,7 +847,7 @@ function init( window, isMobile ) {
 	} );
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
-		SettingsControl.setNumber( 'view', 'zoom', val );
+		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
 		viewer.setZoom( val );
 		bands.setZoom( val );
 		labelManager.updateDisplay( true, true );

@@ -119,7 +119,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Controls</span>
     <div draggable="true" ondragstart="event.preventDefault()">
-      <span id="home-planet">Planet&nbsp;&nbsp;
+      <span id="home-planet" title="Planet where the viewer is located.">Planet&nbsp;&nbsp;
         <select id="planet" onchange="SC.updateValue('location', 'planet')">
           <option value="sun" id="sun-hp">Sun
           <option value="mercury" id="mercury-hp">Mercury
@@ -133,7 +133,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <option value="neptune" id="neptune-hp">Neptune
         </select>
       </span>
-      <span class="accordion">Viewer Location</span>
+      <span class="accordion"
+			title="Latitude, longitude, and altitude of the viewer.">
+		Viewer Location
+	  </span>
       <div id="location" class="control">
         <table class="nonoption">
 		  <tr>
@@ -203,12 +206,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <span class="option" onclick="SC.geolocate()" id="geolocate">Set From Geolocation</span>
       </div>
     
-      <span class="accordion">View</span>
+      <span class="accordion"
+			title="Control direction, etc., of view.">
+		View
+	  </span>
       <div id="view" class="control">
         <table class="nonoption">
-          <tr>
+          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone.">
 			<td>
-			  Tracking
+                Tracking
 			</td>
             <td>
               <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
@@ -221,7 +227,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
 			<td>Planet</td>
 			<td>
-			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')">
+			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')"
+					  title="Planet to track or jump to.">
 				<option value="sun" id="sun-view">Sun
 				<option value="mercury" id="mercury-view">Mercury
 				<option value="venus" id="venus-view">Venus
@@ -235,6 +242,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </select>
 			</td>
 			<td> <input type="button" class="option"
+						title="Jump to the planet at left"
 						onclick="SC.viewPlanet( 'view-planet' )" value="View"></td>
 
 		  </tr>
@@ -274,22 +282,39 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td>
-              Zoom
+              Roll
             </td>
             <td>
-              <input type="range" id="zoom-range" min="0.5" max="2000" step=".1"
-                     oninput="SC.updateNumber('view', 'zoom', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'zoom', 'range', 'number')"
+              <input type="range" id="roll-range" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'roll', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'roll', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="zoom-number" min="0.5" max="2000" step=".1"
-                     oninput="SC.updateNumber('view', 'zoom', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'zoom', 'number', 'range')"
+              <input type="number" class="d4" id="roll-number" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'roll', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'roll', 'number', 'range')"
                      >
             </td>
           </tr>
           <tr>
+            <td>
+              Zoom
+            </td>
+            <td>
+              <input type="range" id="zoom-range" min="0.5" max="30" step=".1"
+                     oninput="SC.updateNumberLogarithmic('view', 'zoom', 'range', 'number')"
+                     onchange="SC.updateNumberLogarithmic('view', 'zoom', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="zoom-number" min="0.5" max="30" step=".1"
+                     oninput="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
+                     onchange="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr title="Toggle lines of latitude, longitude, and ecliptic.">
             <td>
               Lines
             </td>
@@ -297,21 +322,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               <select id="lines" onclick="SC.updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
-          <tr>
+          <tr title="Use equally spaced colors or a colorblind-friendly palette">
             <td>
               Label Colors
             </td>
             <td>
               <select id="colorblind" onchange="SC.updateBoolean('view', 'colorblind')">
-				<option value="false">Natural
+				<option value="false">Equally spaced
 				<option value="true">Colorblind-Friendly</select>
             </td>
           </tr>
         </table>
-        <span class="option" onclick="SC.restoreViewDefaults()">Restore View Defaults</span>
+        <span class="option" onclick="SC.restoreViewDefaults()"
+			  title="Set no tracking, elevation 25, rotation 0, roll 0, altitude 1, lines ON, default colors.">
+		  Restore View Defaults
+		</span>
       </div>
     
-      <span class="accordion">Time</span>
+      <span class="accordion" title="Set date/time and rate of passage of time.">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
         <div class="nonoption">
@@ -364,11 +392,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
         </table>
         </div>
-        <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
+        <span class="option" id="real-time" onclick="realTime()"
+			  title="Set current time and time rate 1"
+			  >Use Real Time</span>
 
         <table class="nonoption" style="width: 100%;">
           <tr>
-            <td style="width:5em;">
+            <td style="width:5em;"
+				title="Number of planetarium seconds per real second."
+				>
               Time Rate
             </td>
             <td>
@@ -395,7 +427,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </table>
       </div>
 
-      <span class="accordion">Stars</span>
+      <span class="accordion" title="Size, brightness, and color intensity of stars.">
+		Stars
+	  </span>
       <div id="stars" class="control">
         <table class="nonoption">
           <tr>
@@ -453,7 +487,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <span class="option" onclick="SC.restoreStarDefaults()">Restore Star Defaults</span>
       </div>
       
-      <span class="accordion">Planets</span>
+      <span class="accordion" title="Size and color of planets.">Planets</span>
       <div id="planets" class="control">
         <table class="nonoption">
           <tr>
@@ -504,7 +538,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
           <tr>
-            <td>
+            <td title="Affects brightness of planets">
               Sun Brightness
             </td>
             <td>

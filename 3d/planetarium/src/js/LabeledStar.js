@@ -74,7 +74,7 @@ class LabeledStar extends DecoratedStar {
 
 	static getStarScaleFactor( zoom ) {
 
-		return StarLabel.baseStarScaleFactor / Math.max( 1, zoom - 0.2 );
+		return StarLabel.baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.7 ) );
 
 	}
 
@@ -555,12 +555,12 @@ class LabeledStar extends DecoratedStar {
 		starsNearRay = starsNearRay || [];
 
 		//for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
-
+		let zoom = ssettings.get( 'view', 'zoom' );
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
 			if ( star.getBrightness() > .01 &&
-				 ray.distanceSqToPoint( star.getPosition() ) < tol ) {
+				 ray.distanceSqToPoint( star.getPosition() ) < zoom * ( star.getRadius() + tol ) ) {
 
 				starsNearRay.push( star );
 

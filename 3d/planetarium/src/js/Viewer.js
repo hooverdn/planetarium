@@ -84,7 +84,7 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.cameraWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			console.log( 'cameraWorldDirection', this.cameraWorldQuaternion );
+			console.log( 'cameraWorldQuaternion', this.cameraWorldQuaternion );
 
 		}
 
@@ -93,7 +93,7 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.cameraGroupWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			console.log( 'cameraWorldDirection', this.cameraGroupWorldQuaternion );
+			console.log( 'cameraWorldQuaternion', this.cameraGroupWorldQuaternion );
 
 		}
 
@@ -157,10 +157,10 @@ class Viewer {
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		let q = this.cameraWorldQuaternion;
 
-		let worldDir1 = new Vector3();
-		this.camera.getWorldDirection( worldDir1 );
-		let worldDir2 = Utils.zaxis.clone();
-		worldDir2.applyQuaternion( q ).multiplyScalar( - 1 );
+		// let worldDir1 = new Vector3();
+		// this.camera.getWorldDirection( worldDir1 );
+		// let worldDir2 = Utils.zaxis.clone();
+		// worldDir2.applyQuaternion( q ).multiplyScalar( - 1 );
 
 	    ssettings.set( 'view', 'cwq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 		return this.cameraWorldQuaternion;
@@ -192,8 +192,11 @@ class Viewer {
 		);
 		this.cameraGroup.setRotationFromQuaternion( localQ );
 		this.cameraGroup.rotation.x = 0;
-		ssettings.set( 'location', 'longitude', this.cameraGroup.rotation.y );
-		ssettings.set( 'location', 'latitude', - this.cameraGroup.rotation.z );
+		ssettings.set( 'location', 'longitude', Utils.degrees( this.cameraGroup.rotation.y ) );
+		ssettings.set( 'location', 'latitude', - Utils.degrees( this.cameraGroup.rotation.z ) );
+		console.log( 'setLatLongFromWQ', this.cameraGroup.rotation );
+		this.setCameraPosition();
+
 
 	}
 
@@ -279,7 +282,8 @@ class Viewer {
 		case 'none':
 			this.rotateDegrees(
 				ssettings.get( 'view', 'elevation' ),
-				ssettings.get( 'view', 'rotation' )
+				ssettings.get( 'view', 'rotation' ),
+				ssettings.get( 'view', 'roll' )
 			);
 			break;
 
@@ -302,7 +306,8 @@ class Viewer {
 				ssettings.set( 'view', 'tracking', 'none' );
 				this.rotateDegrees(
 					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' )
+					ssettings.get( 'view', 'rotation' ),
+					ssettings.get( 'view', 'roll' )
 				);
 
 			}
@@ -417,13 +422,15 @@ class Viewer {
 
 		let euler = new Euler().setFromQuaternion( localQ, 'YXZ' );
 		let elevation = Utils.degrees( euler.x );
-		let rotation = Utils.degrees( Math.PI / 2 - euler.y );
+		let rotation = Utils.degrees( euler.y );
+		let roll = Utils.degrees( euler.z );
 
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
 		this.rotateDegrees( elevation, rotation );
 		ssettings.set( 'view', 'elevation', elevation );
 		ssettings.set( 'view', 'rotation', rotation );
+		ssettings.set( 'view', 'roll', roll );
 
 	}
 
@@ -557,17 +564,21 @@ class Viewer {
 
 	}
 
-	rotate( elevation, rotation ) {
+	rotate( elevation, rotation, roll ) {
 
-		Utils.rotate( this.camera, elevation, rotation );
+		Utils.rotate( this.camera, elevation, rotation, roll );
 		this.saveCameraWorldQuaternion();
 		this.saveCameraPlanetQuaternion();
 
 	}
 
-	rotateDegrees( elevation, rotation ) {
+	rotateDegrees( elevation, rotation, roll ) {
 
-		this.rotate( Utils.radians( elevation ), Utils.radians( rotation ) );
+		this.rotate(
+			Utils.radians( elevation ),
+			Utils.radians( rotation ),
+			Utils.radians( roll )
+		);
 
 	}
 
