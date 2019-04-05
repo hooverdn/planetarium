@@ -249,7 +249,7 @@ class ShadowStar {
 		let labelObj = shortName ? this.shortNameLabel : this.letterLabel;
 		unitVtr.copy( labelObj.vtr );
 
-		var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.6 ) );
+		var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.7 ) );
 		labelObj.setScaleFactor( starScaleFactor );
 
 		let pos = labelObj.getPosition();

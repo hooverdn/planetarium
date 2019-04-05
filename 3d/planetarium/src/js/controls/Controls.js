@@ -36,30 +36,22 @@ class Controls {
 
 		let cameraControl = new CameraControl( camera, renderer );
 
-		cameraControl.startCallback = function () {
+		cameraControl.changeCallback = function ( elevation, rotation, roll ) {
 
-			let angles = {};
-			angles.elevation = ssettings.get( 'view', 'elevation' );
-			angles.rotation = ssettings.get( 'view', 'rotation' );
-			return angles;
+			if ( elevation > 90 ) {
 
-		};
+				elevation -= 180;
+				roll += 180;
 
-		cameraControl.changeCallback = function ( elevation, rotation ) {
+			} else if ( elevation < - 90 ) {
 
-			if ( elevation > 89 ) {
-
-				elevation = 89;
-
-			} else if ( elevation < - 89 ) {
-
-				elevation = - 89;
-
-			} else {
-
-				elevation = Math.round( elevation * 10 ) / 10;
+				elevation = - 180;
+				roll -= 180;
 
 			}
+
+			elevation = Math.round( elevation * 10 ) / 10;
+
 			rotation = ( Math.round( rotation * 10 ) / 10 );
 			if ( rotation > 180 ) {
 
@@ -70,8 +62,19 @@ class Controls {
 				rotation += 360;
 
 			}
+			roll = ( Math.round( roll * 10 ) / 10 );
+			if ( roll > 180 ) {
+
+				roll -= 360;
+
+			} else if ( roll < - 180 ) {
+
+				roll += 360;
+
+			}
 			ssettings.set( 'view', 'elevation', elevation );
 			ssettings.set( 'view', 'rotation', rotation );
+			ssettings.set( 'view', 'roll', roll );
 
 		};
 
@@ -80,8 +83,11 @@ class Controls {
 		zoomControl.zoomCallback = function ( scale ) {
 
 			var zoom = scale * ssettings.get( 'view', 'zoom' );
-			zoom = Math.max( Math.min( zoom, 50 ), 0.5 );
-			ssettings.set( 'view', 'zoom', zoom );
+			let min = Math.pow( 10, 0.5 / 9 );
+			let max = Math.pow( 10, 30 / 9 );
+			console.log( 'zoom', zoom, 'min', min, 'max', max );
+
+			ssettings.set( 'view', 'zoom', Math.min( max, Math.max( min, zoom ) ) );
 
 		};
 
@@ -101,6 +107,12 @@ class Controls {
 
 		this._cameraControl.disable();
 		this._zoomControl.disable();
+
+	}
+
+	setShellMesh( shellMesh ) {
+
+		this.cameraControl.shellMesh = shellMesh;
 
 	}
 

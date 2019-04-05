@@ -251,13 +251,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Elevation
             </td>
             <td>
-              <input type="range" id="elevation-range" min="-89" max="89" step=".1"
+              <input type="range" id="elevation-range" min="-90" max="90" step=".1"
                      oninput="SC.updateNumber('view', 'elevation', 'range', 'number')"
                      onchange="SC.updateNumber('view', 'elevation', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="elevation-number" min="-89" max="89" step=".1"
+              <input type="number" class="d4" id="elevation-number" min="-90" max="90" step=".1"
                      oninput="SC.updateNumber('view', 'elevation', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'elevation', 'number', 'range')"
                      >
@@ -277,6 +277,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               <input type="number" class="d4" id="rotation-number" min="-180" max="180" step=".1"
                      oninput="SC.updateNumber('view', 'rotation', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'rotation', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+		  <tr>
+            <td>
+              Declination
+            </td>
+            <td>
+              <input type="range" id="declination-range" min="-90" max="90" step=".1"
+                     oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="declination-number" min="-90" max="90" step=".1"
+                     oninput="SC.updateNumber('view', 'declination', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Rt. Ascen.
+            </td>
+            <td>
+              <input type="range" id="rt_ascension-range" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="rt_ascension-number" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
                      >
             </td>
           </tr>

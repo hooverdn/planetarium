@@ -31,19 +31,18 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector2, Vector3 } from 'three';
+import { MOUSE, Euler, Vector2, Vector3, Quaternion } from 'three';
 import Utils from '../Utils.js';
 
 var CameraControl = function ( camera, renderer ) {
 
-	this.camera = camera;
-	this.renderer = renderer;
-	this.enabled = true;
-	this.startX = 0;
-	this.startY = 0;
-	this.startElevation = 0;
-	this.startRotation = 0;
-	this.enabled = true;
+	let enabled = true;
+	let startCoords = new Vector2();
+	let endCoords = new Vector2();
+	let startDir = new Vector3();
+	let endDir = new Vector3();
+
+	let euler = new Euler();
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
 	document.addEventListener( 'touchstart', touchstart, { passive: false } );
@@ -62,18 +61,13 @@ var CameraControl = function ( camera, renderer ) {
 
 	function mousedown( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
 		event.stopPropagation();
 
-		_this.startX = event.clientX;
-		_this.startY = event.clientY;
-
-		var angles = _this.startCallback();
-		_this.startElevation = angles.elevation;
-		_this.startRotation = angles.rotation;
+		startCoords.set( event.clientX, event.clientY );
 
 		document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
@@ -82,17 +76,15 @@ var CameraControl = function ( camera, renderer ) {
 
 	function touchstart( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 
 		switch ( event.touches.length ) {
 
 		case 1:
-			_this.startX = event.touches[ 0 ].clientX;
-			_this.startY = event.touches[ 0 ].clientY;
-
-			var angles = _this.startCallback();
-			_this.startElevation = angles.elevation;
-			_this.startRotation = angles.rotation;
+			startCoords.set(
+				event.touches[ 0 ].clientX,
+				event.touches[ 0 ].clientY
+			);
 
 			document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
@@ -106,25 +98,60 @@ var CameraControl = function ( camera, renderer ) {
 
 	}
 
-	function reportChange( x, y ) {
+	let reportChange = function () {
 
-		if ( _this.changeCallback ) {
+		let cameraWorldQ = new Quaternion();
+		let worldQ = new Quaternion();
+		let localQ = new Quaternion();
 
-			var angles = _this.getAngleChange( x, y );
+		return function ( x, y ) {
 
-			_this.startElevation += angles.elevation;
-			_this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), - 89 );
-			_this.startRotation += angles.rotation;
-			_this.startRotation %= 360;
-			_this.changeCallback( _this.startElevation, _this.startRotation );
+			if ( _this.changeCallback ) {
 
-		}
+				//console.log( 'start coords', coords );
+				endCoords.set( x, y );
 
-	}
+				camera.updateWorldMatrix( true );
+				Utils.screenCoordsToWorldDirection(
+					camera, renderer, startCoords, startDir
+				);
+				Utils.screenCoordsToWorldDirection(
+					camera, renderer, endCoords, endDir
+				);
+				//console.log( 'start', startCoords, startDir );
+				//console.log( 'end', endCoords, endDir );
+				worldQ.setFromUnitVectors( endDir, startDir );
+				camera.getWorldQuaternion( cameraWorldQ );
+				worldQ.multiply( cameraWorldQ );
+				//console.log( 'quaternion world', quaternionWorld );
+				Utils.worldQuaternionToLocal( camera, worldQ, localQ );
+				camera.quaternion.copy( localQ );
+				startCoords.copy( endCoords );
+				euler.setFromQuaternion( camera.quaternion, 'YXZ' );
+				//console.log( 'quaternion local', quaternionLocal );
+				//console.log( 'camera q  ', camera.quaternion );
+				// console.log(
+				// 	'degrees',
+				// 	Utils.degrees( euler.x ),
+				// 	Utils.degrees( euler.y ),
+				// 	Utils.degrees( euler.z )
+				// );
+
+				_this.changeCallback(
+					Utils.degrees( euler.x ),
+					Utils.degrees( euler.y ),
+					Utils.degrees( euler.z )
+				);
+
+			}
+
+		};
+
+	}();
 
 	function mouseup( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
@@ -137,7 +164,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	function touchend( /* event */ ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		document.removeEventListener( 'touchend', touchend, { passive: false } );
@@ -146,7 +173,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	function mousemove( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
@@ -158,7 +185,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	function touchmove( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 
 		switch ( event.touches.length ) {
 
@@ -178,7 +205,7 @@ var CameraControl = function ( camera, renderer ) {
 
 	this.disable = function () {
 
-		this.enabled = false;
+		enabled = false;
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
@@ -188,45 +215,13 @@ var CameraControl = function ( camera, renderer ) {
 
 	this.enable = function () {
 
-		this.enabled = true;
+		enabled = true;
 
 	};
 
 };
 
-let vtmp = new Vector3();
-let v2tmp = new Vector2();
-
-CameraControl.prototype.getAngleChange = function ( currX, currY ) {
-
-	// we have camera helper *object* because we need to find its
-	// screen position
-	this.camera.helper.position.copy( this.camera.position );
-
-	// point far up directly over the camera, approximates the zenith
-	this.camera.helper.position.multiplyScalar( 10000 );
-	Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer, vtmp, v2tmp );
-	let factor = this.camera.rotation.x > 0 ? 1 : - 1;
-
-	let height = this.renderer.domElement.height * this.camera.zoom;
-
-	let deltaAngle = {
-		elevation: ( currY - this.startY ) * this.camera.fov / height,
-		rotation: - ( currX - this.startX ) * this.camera.fov / height,
-	};
-	if ( v2tmp !== null &&
-		 v2tmp.y > ( currY + this.startY ) / 2 ) {
-
-		factor *= - 1;
-
-	}
-
-	deltaAngle.rotation *= factor;
-	this.startX = currX;
-	this.startY = currY;
-
-	return deltaAngle;
-
-};
+//let vtmp = new Vector3();
+//let v2tmp = new Vector2();
 
 export default CameraControl;

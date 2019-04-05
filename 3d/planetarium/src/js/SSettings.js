@@ -237,6 +237,8 @@ var defaultSettings = {
 		'view-planet': 'sun',
 		elevation: 25,
 		rotation: 0,
+		declination: 0,
+		rt_ascension: 0,
 		roll: 0,
 		zoom: 1,
 		lines: true,

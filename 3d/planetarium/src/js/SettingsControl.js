@@ -257,6 +257,8 @@ class SettingsControl {
 		SettingsControl.setValue( 'view', 'view-planet' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
+		SettingsControl.setNumber( 'view', 'declination' );
+		SettingsControl.setNumber( 'view', 'rt_ascension' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
 		SettingsControl.setBoolean( 'view', 'lines' );

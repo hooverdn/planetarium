@@ -29,12 +29,15 @@ import {
 	Euler,
 	Frustum,
 	Quaternion,
+	Raycaster,
 	Spherical,
 	Vector2,
 	Vector3,
 
 } from 'three';
 
+let raycaster = new Raycaster();
+let ncoords = new Vector2();
 let v3tmp = new Vector3();
 
 class Utils {
@@ -98,7 +101,7 @@ class Utils {
 	/**
 	 *  Given a obj-local position pos, return a unit vector from
 	 *  world position of obj toward world position of pos.  The
-	 *  vector returned will be target, if provided.
+	 *  vector returned will be in target, if provided.
 	 */
 	static getWorldDirection( obj, obj2, target ) {
 
@@ -111,6 +114,25 @@ class Utils {
 		console.log( 'getWorldDirection',
 					 Utils.vectorToString( Utils.roundVectorTo4( target ) ) );
 		return target;
+
+	}
+
+	static quaternionToDirection( q, dir ) {
+
+		dir = dir || new Vector3();
+
+		dir.copy( Utils.zaxis ).applyQuaternion( q );
+		//dir.multiplyScalar( - 1 );
+		return dir;
+
+	}
+
+	static rotateQuaternionToDirection( q, dir ) {
+
+		let qdir = Utils.quaternionToDirection( q, new Vector3() );
+		qdir.multiplyScalar( - 1 );
+		q.premultiply( new Quaternion().setFromUnitVectors( qdir, dir ) );
+		return q;
 
 	}
 
@@ -366,10 +388,25 @@ class Utils {
 		vector = vector || new Vector3();
 		vector = Utils.screenCoordinatesToProjected( coords, renderer, vector );
 
-		vector.z = - 1;
+		vector.z = 0.5;
 		vector.unproject( camera );
+		//console.log( 'unprojected', vector );
 
 		return vector;
+
+	}
+
+	static screenCoordsToWorldDirection( camera, renderer, coords, direction ) {
+
+		direction = direction || new Vector3();
+		let rect = renderer.domElement.getBoundingClientRect();
+
+		ncoords.x = ( ( coords.x - rect.left ) / rect.width ) * 2 - 1;
+		ncoords.y = - ( ( coords.y - rect.top ) / rect.height ) * 2 + 1;
+
+		raycaster.setFromCamera( ncoords, camera );
+		direction.copy( raycaster.ray.direction );
+		return direction;
 
 	}
 

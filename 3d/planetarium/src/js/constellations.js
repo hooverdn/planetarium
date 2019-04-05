@@ -2806,7 +2806,7 @@ let constellations =
 		'gen': 'Sagittarii',
 		'labelPos': [
 			{
-				'latitude': - 34,
+				'latitude': - 29,
 				'longitude': 293
 			}
 		],

@@ -313,35 +313,38 @@ function init( window, isMobile ) {
 	loadFont();
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
-	//loadMilkyWayTexture();
+	loadMilkyWayTexture();
 
-	// let shellMesh;
-	// function loadMilkyWayTexture() {
-	//     // let loader = new THREE.TextureLoader();
-	//     // //let image = 'images/2000px-MessierStarChart.svg.png';
-	//     // let image = 'images/MilkyWayRev.png';
-	//     // let texture = loader.load( image, function (texture) {
-	//     //     if (texture) {
-	//     //         render();
-	//     //     }
-	//     // } );
+	let shellMesh;
+	function loadMilkyWayTexture() {
 
-	//     let shellGeom =
-	//         new THREE.SphereBufferGeometry(shellRadius, 180, 180);
-	//     let shellMaterial =
-	//         new THREE.MeshBasicMaterial({
-	//             //map: texture,
-	//             color: 0x000000,
-	//             transparent: true,
-	//             opacity: 0.0,
-	//             side: THREE.BackSide,
-	//         });
-	//     shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
-	//     shellMesh.rotateOnAxis(yaxis, Math.PI);
-	//     scene.add(shellMesh);
-	//     cameraControl.shellMesh = shellMesh;
+	    // let loader = new THREE.TextureLoader();
+	    // //let image = 'images/2000px-MessierStarChart.svg.png';
+	    // let image = 'images/MilkyWayRev.png';
+	    // let texture = loader.load( image, function (texture) {
+	    //     if (texture) {
+	    //         render();
+	    //     }
+	    // } );
 
-	// }
+	    let shellGeom =
+	        new THREE.SphereBufferGeometry( 510000.0, 180, 180 );
+	    let shellMaterial = new THREE.MeshBasicMaterial(
+			{
+
+				//map: texture,
+				color: 0x000000,
+				transparent: true,
+				opacity: 0.0,
+				side: THREE.BackSide,
+
+			}
+		);
+	    shellMesh = new THREE.Mesh( shellGeom, shellMaterial );
+	    scene.add( shellMesh );
+	    controls.setShellMesh = shellMesh;
+
+	}
 
 
 	function loadFont() {
