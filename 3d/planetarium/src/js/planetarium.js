@@ -263,6 +263,7 @@ function init( window, isMobile ) {
 			refreshPlanets();
 			if ( starLabels ) LabeledStar.updateStars( group );
 			labelManager.updateDisplay( starLabels, planetLabels );
+			viewer.updatePositionAndView();
 
 			render();
 
@@ -919,7 +920,6 @@ function init( window, isMobile ) {
 	function timeUpdate() {
 
 		SettingsControl.setTimeValues();
-		viewer.updatePositionAndView();
 		refresh();
 
 	}
