@@ -30,7 +30,6 @@ import {
 	Spherical,
 	Quaternion,
 	Vector3,
-	Math as Math3js
 } from 'three';
 
 import { unit } from './Star.js';
@@ -40,9 +39,9 @@ import { time } from './SettingsControl.js';
 import { planets } from './DecoratedPlanet.js';
 import ShadowStar from './ShadowStar.js';
 import Utils from './Utils.js';
-import Geometry from './Geometry.js';
 
 let viewer;
+let euler = new Euler();
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -106,15 +105,6 @@ class Viewer {
 
 		}
 
-		obj = ssettings.get( 'view', 'pwq' );
-		this.planetWorldQuaternion = new Quaternion();
-		if ( typeof obj === 'object' ) {
-
-			this.planetWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			console.log( 'cameraWorldQuaternion', this.planetWorldQuaternion );
-
-		}
-
 	}
 
 	static createViewer( near, far, isMobile ) {
@@ -164,20 +154,28 @@ class Viewer {
 			this.cameraWorldQuaternion = new Quaternion();
 
 		}
-		console.log( 'saveCWQ 1.', this.cameraWorldQuaternion );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		console.log( 'saveCWQ 2.', this.cameraWorldQuaternion );
 		let q = this.cameraWorldQuaternion;
 	    ssettings.set( 'view', 'cwq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 
-		let worldDir1 = this.camera.getWorldDirection( new Vector3() );
+		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		console.log( 'euler eq degrees',
+					 Utils.degrees( euler.x ),
+					 90 + Utils.degrees( euler.y )
+				   );
 
-		let equatorial = new Spherical().setFromVector3( worldDir1 );
-		let ra = Utils.degrees( 3 * Math.PI / 2 + equatorial.theta );
-		if ( ra < 0 ) ra += 360;
-		if ( ra > 360 ) ra -= 360;
-		ssettings.set( 'view', 'declination', Utils.degrees( Math.PI / 2 - equatorial.phi ) );
-		ssettings.set( 'view', 'rt_ascension', ra );
+		let ra = Utils.degrees( Math.PI / 2 + euler.y );
+		if ( ra < - 180 ) ra += 360;
+		if ( ra > 180 ) ra -= 360;
+		let decl = Utils.degrees( euler.x );
+		if ( decl < - 90 ) decl += 180;
+		if ( decl > 90 ) decl -= 180;
+		console.log( 'euler eq set',
+					 decl,
+					 ra
+				   );
+		ssettings.set( 'view', 'declination', decl, true );
+		ssettings.set( 'view', 'rt_ascension', ra, true );
 		SettingsControl.setViewValues();
 
 		return this.cameraWorldQuaternion;
@@ -229,15 +227,10 @@ class Viewer {
 
 		this.saveCameraWorldQuaternion();
 		let planetQuaternion = this.getQuaternionToPlanet( this.viewedPlanet, new Quaternion() );
-		console.log( '1. planetWQ', planetQuaternion,
-					 '\n   cameraWQ', this.cameraWorldQuaternion );
 		this.cameraPlanetQuaternion.multiplyQuaternions(
 			this.cameraWorldQuaternion,
 			planetQuaternion.inverse()
 		);
-
-		console.log( '   cameraPQ', this.cameraPlanetQuaternion );
-
 
 		let q = this.cameraPlanetQuaternion;
 		ssettings.set( 'view', 'cpq', { x: q.x, y: q.y, z: q.z, w: q.w } );
@@ -434,7 +427,7 @@ class Viewer {
 	rotateCameraByQuaternion( localQ ) {
 
 		this.camera.quaternion.copy( localQ );
-		let euler = new Euler().setFromQuaternion( localQ, 'YXZ' );
+		euler.setFromQuaternion( localQ, 'YXZ' );
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
 		let roll = Utils.degrees( euler.z );
@@ -445,7 +438,6 @@ class Viewer {
 		ssettings.set( 'view', 'elevation', elevation );
 		ssettings.set( 'view', 'rotation', rotation );
 		ssettings.set( 'view', 'roll', roll );
-		console.log( 'localQ', localQ, elevation, rotation, roll );
 		this.camera.updateWorldMatrix( true );
 		this.saveCameraWorldQuaternion();
 
@@ -455,7 +447,6 @@ class Viewer {
 
 		let localQ = new Quaternion();
 		Utils.worldQuaternionToLocal( this.camera, worldQ, localQ );
-		console.log( 'rotateCameraByWorldQuaternion', worldQ );
 		this.rotateCameraByQuaternion( localQ );
 
 	}
@@ -468,9 +459,7 @@ class Viewer {
 
 	}
 
-	updatePositionAndView( unixTime ) {
-
-		unixTime = unixTime || time.currentTime;
+	updatePositionAndView() {
 
 		// Location and view direction are in terms that don't make
 		// sense without a home planet.
@@ -535,7 +524,6 @@ class Viewer {
 			this.cameraPlanetQuaternion,
 			planetWQ
 		);
-		console.log( '2. planetWQ', planetWQ, '\ncameraWQ', this.cameraWorldQuaternion );
 		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 		this.saveCameraWorldQuaternion();
 
@@ -643,7 +631,6 @@ class Viewer {
 
 		Utils.rotate( this.camera, elevation, rotation, roll );
 		this.camera.updateWorldMatrix( true );
-		console.log( 'rotate', elevation, rotation, roll );
 		this.saveCameraWorldQuaternion();
 		this.saveCameraPlanetQuaternion();
 
@@ -656,6 +643,23 @@ class Viewer {
 			Utils.radians( rotation ),
 			Utils.radians( roll )
 		);
+
+	}
+
+	rotateEquatorial( ra, decl ) {
+
+		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		console.log(
+			'euler degrees',
+			Utils.degrees( euler.x ),
+			90 + Utils.degrees( euler.y ),
+			Utils.degrees( euler.z ),
+			'ra', ra, 'decl', decl
+		);
+		euler.x = Utils.radians( decl );
+		euler.y = Utils.radians( ra - 90 );
+		this.cameraWorldQuaternion.setFromEuler( euler );
+		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 
 	}
 

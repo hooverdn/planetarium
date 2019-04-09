@@ -39,10 +39,15 @@ var CameraControl = function ( camera, renderer ) {
 	let enabled = true;
 	let startCoords = new Vector2();
 	let endCoords = new Vector2();
+	let startNCoords = new Vector2();
+	let endNCoords = new Vector2();
 	let startDir = new Vector3();
 	let endDir = new Vector3();
-
+	let qxyz = new Vector3();
+	let cameraParentWqInverse = new Quaternion();
+	let localQ = new Quaternion();
 	let euler = new Euler();
+
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
 	document.addEventListener( 'touchstart', touchstart, { passive: false } );
@@ -100,42 +105,49 @@ var CameraControl = function ( camera, renderer ) {
 
 	let reportChange = function () {
 
-		let cameraWorldQ = new Quaternion();
-		let worldQ = new Quaternion();
-		let localQ = new Quaternion();
 
 		return function ( x, y ) {
 
 			if ( _this.changeCallback ) {
 
-				//console.log( 'start coords', coords );
 				endCoords.set( x, y );
 
 				camera.updateWorldMatrix( true );
 				Utils.screenCoordsToWorldDirection(
-					camera, renderer, startCoords, startDir
+					camera, renderer, startCoords, startDir, startNCoords
 				);
+				cameraParentWqInverse =
+					camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
+				startDir.applyQuaternion( cameraParentWqInverse );
+
 				Utils.screenCoordsToWorldDirection(
-					camera, renderer, endCoords, endDir
+					camera, renderer, endCoords, endDir, endNCoords
 				);
-				//console.log( 'start', startCoords, startDir );
-				//console.log( 'end', endCoords, endDir );
-				worldQ.setFromUnitVectors( endDir, startDir );
-				camera.getWorldQuaternion( cameraWorldQ );
-				worldQ.multiply( cameraWorldQ );
-				//console.log( 'quaternion world', quaternionWorld );
-				Utils.worldQuaternionToLocal( camera, worldQ, localQ );
-				camera.quaternion.copy( localQ );
+				endDir.applyQuaternion( cameraParentWqInverse );
+
+				localQ.setFromUnitVectors( endDir, startDir );
+				if ( startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+
+					qxyz.set( localQ.x, localQ.y, localQ.z );
+					localQ.x = 0;
+					localQ.y = 0;
+
+					let z = qxyz.length();
+					if ( startCoords.x > endCoords.x ) z *= - 1;
+
+					Utils.quaternionToDirection( camera.quaternion, qxyz );
+
+					qxyz.multiplyScalar( z );
+
+					localQ.x = qxyz.x;
+					localQ.y = qxyz.y;
+					localQ.z = qxyz.z;
+
+				}
+				camera.quaternion.premultiply( localQ );
+
 				startCoords.copy( endCoords );
 				euler.setFromQuaternion( camera.quaternion, 'YXZ' );
-				//console.log( 'quaternion local', quaternionLocal );
-				//console.log( 'camera q  ', camera.quaternion );
-				// console.log(
-				// 	'degrees',
-				// 	Utils.degrees( euler.x ),
-				// 	Utils.degrees( euler.y ),
-				// 	Utils.degrees( euler.z )
-				// );
 
 				_this.changeCallback(
 					Utils.degrees( euler.x ),
@@ -220,8 +232,5 @@ var CameraControl = function ( camera, renderer ) {
 	};
 
 };
-
-//let vtmp = new Vector3();
-//let v2tmp = new Vector2();
 
 export default CameraControl;

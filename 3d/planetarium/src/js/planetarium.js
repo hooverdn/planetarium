@@ -156,7 +156,8 @@ function init( window, isMobile ) {
 	);
 	viewer.rotateDegrees(
 		ssettings.get( 'view', 'elevation' ),
-		ssettings.get( 'view', 'rotation' )
+		ssettings.get( 'view', 'rotation' ),
+		ssettings.get( 'view', 'roll' )
 	);
 	viewer.setZoom( zoom );
 
@@ -849,6 +850,31 @@ function init( window, isMobile ) {
 		render();
 
 	} );
+	ssettings.addListener( 'view', 'declination', function ( decl ) {
+
+		SettingsControl.setNumber( 'view', 'declination', decl );
+		viewer.rotateEquatorial(
+			ssettings.get( 'view', 'rt_ascension' ),
+			decl
+		);
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
+
+	} );
+	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
+
+		SettingsControl.setNumber( 'view', 'rt_ascension', ra );
+		viewer.rotateEquatorial(
+			ra,
+			ssettings.get( 'view', 'declination' )
+		);
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
+
+	} );
+
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
@@ -880,7 +906,8 @@ function init( window, isMobile ) {
 
 		viewer.rotateDegrees(
 			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' )
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
 		);
 		bands.setVisible( ssettings.get( 'view', 'lines' ) );
 		StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );

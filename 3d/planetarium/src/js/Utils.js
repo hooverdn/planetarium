@@ -122,7 +122,7 @@ class Utils {
 		dir = dir || new Vector3();
 
 		dir.copy( Utils.zaxis ).applyQuaternion( q );
-		//dir.multiplyScalar( - 1 );
+		dir.multiplyScalar( - 1 );
 		return dir;
 
 	}
@@ -396,15 +396,16 @@ class Utils {
 
 	}
 
-	static screenCoordsToWorldDirection( camera, renderer, coords, direction ) {
+	static screenCoordsToWorldDirection( camera, renderer, coords, direction, nCoords ) {
 
+		nCoords = nCoords || ncoords;
 		direction = direction || new Vector3();
 		let rect = renderer.domElement.getBoundingClientRect();
 
-		ncoords.x = ( ( coords.x - rect.left ) / rect.width ) * 2 - 1;
-		ncoords.y = - ( ( coords.y - rect.top ) / rect.height ) * 2 + 1;
+		nCoords.x = ( ( coords.x - rect.left ) / rect.width ) * 2 - 1;
+		nCoords.y = - ( ( coords.y - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( ncoords, camera );
+		raycaster.setFromCamera( nCoords, camera );
 		direction.copy( raycaster.ray.direction );
 		return direction;
 
