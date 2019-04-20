@@ -42,6 +42,7 @@ import Utils from './Utils.js';
 
 let viewer;
 let euler = new Euler();
+let spherical = new Spherical();
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -88,11 +89,11 @@ class Viewer {
 		}
 
 		obj = ssettings.get( 'view', 'cgwq' );
-		this.cameraGroupWorldQuaternion = new Quaternion();
+		this.worldZenith = new Vector3();
 		if ( typeof obj === 'object' ) {
 
-			this.cameraGroupWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			console.log( 'cameraWorldQuaternion', this.cameraGroupWorldQuaternion );
+			this.worldZenith.set( obj.x, obj.y, obj.z, obj.w );
+			console.log( 'cameraWorldQuaternion', this.worldZenith );
 
 		}
 
@@ -159,10 +160,6 @@ class Viewer {
 	    ssettings.set( 'view', 'cwq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 
 		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
-		console.log( 'euler eq degrees',
-					 Utils.degrees( euler.x ),
-					 90 + Utils.degrees( euler.y )
-				   );
 
 		let ra = Utils.degrees( Math.PI / 2 + euler.y );
 		if ( ra < - 180 ) ra += 360;
@@ -170,10 +167,7 @@ class Viewer {
 		let decl = Utils.degrees( euler.x );
 		if ( decl < - 90 ) decl += 180;
 		if ( decl > 90 ) decl -= 180;
-		console.log( 'euler eq set',
-					 decl,
-					 ra
-				   );
+
 		ssettings.set( 'view', 'declination', decl, true );
 		ssettings.set( 'view', 'rt_ascension', ra, true );
 		SettingsControl.setViewValues();
@@ -182,35 +176,45 @@ class Viewer {
 
 	}
 
-	saveCameraGroupWorldQuaternion() {
+	saveWorldZenith() {
 
-		if ( this.cameraGroupWorldQuaternion === undefined ) {
+		let lat = ssettings.get( 'location', 'latitude' );
+		let longt = ssettings.get( 'location', 'longitude' );
 
-			this.cameraGroupWorldQuaternion = new Quaternion();
+		this.worldZenith.setFromSpherical(
+			spherical.set(
+				1,
+				Math.PI / 2 - Utils.radians( lat ),
+				Utils.radians( longt ) + Math.PI / 2
+			)
+		);
 
-		}
-		this.cameraGroup.getWorldQuaternion( this.cameraGroupWorldQuaternion );
+		Utils.localDirectionToWorld( this.cameraGroup, this.worldZenith );
 
-		let q = this.cameraGroupWorldQuaternion;
-	    ssettings.set( 'view', 'cGrpWQ', { x: q.x, y: q.y, z: q.z, w: q.w } );
-		return this.cameraGroupWorldQuaternion;
+		//let q = this.worldZenith;
+	    //ssettings.set( 'view', 'cGrpWQ', { x: q.x, y: q.y, z: q.z, w: q.w } );
+		return this.worldZenith;
 
 	}
 
-	setLatLongFromWorldQuaternion() {
+	setLatLongFromWorldZenith() {
 
-		let localQ = new Quaternion();
-		Utils.worldQuaternionToLocal(
-			this.cameraGroup,
-			this.cameraGroupWorldQuaternion,
-			localQ
+		let up = this.worldZenith.clone();
+		Utils.worldDirectionToLocal( this.cameraGroup, up );
+		let spherical = new Spherical().setFromVector3( up );
+		let lat = 90 - Utils.degrees( spherical.phi );
+		let longt = Utils.degrees( spherical.theta ) - 90;
+		console.log(
+			'lat', lat,
+			'long', longt
 		);
-		this.cameraGroup.setRotationFromQuaternion( localQ );
-		this.cameraGroup.rotation.x = 0;
-		ssettings.set( 'location', 'longitude', Utils.degrees( this.cameraGroup.rotation.y ) );
-		ssettings.set( 'location', 'latitude', - Utils.degrees( this.cameraGroup.rotation.z ) );
-		console.log( 'setLatLongFromWQ', this.cameraGroup.rotation );
-		this.setCameraPosition();
+
+		if ( longt > 180 ) longt -= 360;
+		if ( longt < - 180 ) longt += 360;
+
+		ssettings.set( 'location', 'longitude', longt );
+		ssettings.set( 'location', 'latitude', lat );
+		SettingsControl.setLocationValues();
 
 
 	}
@@ -281,8 +285,6 @@ class Viewer {
 
 			}
 
-			this.setLatLongFromWorldQuaternion();
-
 		}
 
 		this.setCameraPosition();
@@ -338,24 +340,11 @@ class Viewer {
 
 		}
 
-		// get world direction camera direction vector
-		let direction = undefined;//new Vector3();
-		let worldQ = new Quaternion();
-
-		let latitude = ssettings.get( 'location', 'latitude' );
-		let longitude = ssettings.get( 'location', 'longitude' );
-
-		let spherical = new Spherical(
-			1.0,
-			Math.PI / 2 - Utils.radians( latitude ),
-			Utils.radians( longitude ) + Math.PI / 2
+		this.saveWorldZenith();
+		console.log(
+			'cameraGroup.parent WQ',
+			this.cameraGroup.parent.getWorldQuaternion( new Quaternion() )
 		);
-		direction = new Vector3().setFromSpherical( spherical );
-		this.camera.getWorldQuaternion( worldQ );
-
-		let planetQ = new Quaternion();
-		this.homePlanet.getWorldQuaternion( planetQ );
-		direction.applyQuaternion( planetQ );
 
 		let planet = planets[ planetName ];
 		planet = planet || planets.earth;
@@ -401,7 +390,7 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 
-		this.setLatLongFromWorldQuaternion();
+		this.setLatLongFromWorldZenith();
 
 		if ( ssettings.get( 'view', 'tracking' ) === 'planet' && this.viewedPlanet ) {
 
@@ -413,7 +402,6 @@ class Viewer {
 
 		}
 
-		this.setCameraPosition();
 		SettingsControl.setViewValues();
 
 		this.saveHomePlanetRotation();
@@ -511,6 +499,9 @@ class Viewer {
 			}
 
 		}
+		this.saveCameraWorldQuaternion();
+		this.saveCameraPlanetQuaternion();
+		this.saveWorldZenith();
 
 	}
 

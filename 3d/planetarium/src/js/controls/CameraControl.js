@@ -110,6 +110,8 @@ var CameraControl = function ( camera, renderer ) {
 
 			if ( _this.changeCallback ) {
 
+				let noRoll = false;//ssettings.get( 'view', 'mode' ) !== 'space_travel';
+
 				endCoords.set( x, y );
 
 				camera.updateWorldMatrix( true );
@@ -149,10 +151,26 @@ var CameraControl = function ( camera, renderer ) {
 				startCoords.copy( endCoords );
 				euler.setFromQuaternion( camera.quaternion, 'YXZ' );
 
+				let elevation = Utils.degrees( euler.x );
+				let rotation = Utils.degrees( euler.y );
+				let roll = Utils.degrees( euler.z );
+
+				if ( noRoll ) {
+
+					roll = 0;
+					if ( elevation > 89 ) elevation = 89;
+					if ( elevation < - 89 ) elevation = - 89;
+
+					// shouldn't we set the camera quaternion right
+					// back here?
+
+				}
+
+
 				_this.changeCallback(
-					Utils.degrees( euler.x ),
-					Utils.degrees( euler.y ),
-					Utils.degrees( euler.z )
+					elevation,
+					rotation,
+					roll
 				);
 
 			}

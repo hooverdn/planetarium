@@ -177,9 +177,12 @@ class SettingsControl {
 
 	static setLocationValues() {
 
-		var latitude = ssettings.get( 'location', 'latitude' );
-		var longitude = ssettings.get( 'location', 'longitude' );
-		var altitude = ssettings.get( 'location', 'altitude' );
+		var latitude =
+			Utils.roundTo1( ssettings.get( 'location', 'latitude' ) );
+		var longitude =
+			Utils.roundTo1( ssettings.get( 'location', 'longitude' ) );
+		var altitude =
+			Utils.roundTo1( ssettings.get( 'location', 'altitude' ) );
 		if ( latitude == 500 || longitude == 500 ) {
 
 			var altRange = document.getElementById( 'altitude-range' );
@@ -199,7 +202,7 @@ class SettingsControl {
 		} else {
 
 			var latRange = document.getElementById( 'latitude-range' );
-			if ( latRange ) latRange.value = latitude;
+			if ( latRange ) latRange.value = Utils.roundTo1( latitude );
 			document.getElementById( 'latitude-number' ).value = latitude;
 			var longRange = document.getElementById( 'longitude-range' );
 			if ( longRange ) longRange.value = longitude;

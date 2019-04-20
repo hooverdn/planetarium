@@ -147,6 +147,26 @@ class Utils {
 
 	}
 
+	static worldDirectionToLocal( obj, worldDir ) {
+
+		let parentWorldQ = new Quaternion();
+		obj.parent.getWorldQuaternion( parentWorldQ );
+		worldDir.applyQuaternion( parentWorldQ.inverse() );
+
+		return worldDir;
+
+	}
+
+	static localDirectionToWorld( obj, dir ) {
+
+		let parentWorldQ = new Quaternion();
+		obj.parent.getWorldQuaternion( parentWorldQ );
+		dir.applyQuaternion( parentWorldQ );
+
+		return dir;
+
+	}
+
 	/**
 	 *  Convert <code>Vector3</code> <code>v</code> to spherical
 	 *  coordinates for a sphere with north pole <code>pole</code> and
