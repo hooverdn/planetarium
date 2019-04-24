@@ -88,6 +88,12 @@ class ShadowStar {
 
 	}
 
+	getShortName() {
+
+		return this.planet.getShortName();
+
+	}
+
 	updatePositionEtc() {
 
 		// project a position at distance distance from camera
@@ -169,25 +175,25 @@ class ShadowStar {
 	}
 
 
+	needAdjustLabel( shortName ) {
+
+		let label = shortName ? this.shortNameLabel : this.letterLabel;
+
+		return ! label.lastPosition ||
+			 label.lastPosition.distanceToSquared( this.position ) >=
+			     0.001 * this.position.lengthSq();
+
+	}
 
 
 	computeLabelVectors( shortName, onscreen, zoom ) {
 
 		let label = shortName ? this.shortNameLabel : this.letterLabel;
-
-		if ( label.lastPosition &&
-			 label.lastPosition.distanceToSquared( this.position ) <
-			     0.0001 * this.position.lengthSq() ) {
-
-			return;
-
-		}
-
 		label.lastPosition = label.lastPosition || new Vector3();
 		label.lastPosition.copy( this.position );
 
-		let nearbyStars = [];
-		this.findNearbyStars( label, shortName, allStars, nearbyStars );
+		//let nearbyStars = [];
+		//this.findNearbyStars( label, shortName, allStars, nearbyStars );
 
 		let radius =
 			this.radius +
@@ -199,7 +205,7 @@ class ShadowStar {
 
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
- 			[ ConstellationLabel.labels, onscreen, nearbyStars ],
+ 			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			( entity => entity.getRadius() ),

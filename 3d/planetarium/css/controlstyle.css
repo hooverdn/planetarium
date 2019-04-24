@@ -68,7 +68,7 @@ input.option, input.nonoption {
   border: 1px solid #777;
   background-color: #9090ff;
   padding: 0px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: normal;
   cursor: pointer;  
 }
@@ -80,7 +80,7 @@ input[type=button] {
   border: 1px solid #777;
   //background-color: #c0c0ff;
   padding: 4px 4px 4px 4px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: normal;
   //cursor: pointer;
   text-align: center;
@@ -96,7 +96,7 @@ select {
     border: none;
     color: white;
     background-color: #7070ff;
-    font-size: 18px;
+    font-size: 24px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
