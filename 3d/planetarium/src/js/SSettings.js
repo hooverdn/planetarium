@@ -244,7 +244,7 @@ var defaultSettings = {
 		lines: true,
 		colorblind: false,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
-		cpq: { x: 0, y: 0, z: 0, w: 1 },
+		pcq: { x: 0, y: 0, z: 0, w: 1 },
 	},
 	planets: {
 		planetmag: 40,
