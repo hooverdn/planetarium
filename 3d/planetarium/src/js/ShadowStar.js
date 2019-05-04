@@ -76,6 +76,8 @@ class ShadowStar {
 		this.shortNameLabel = new StarLabel( planetColorCode, planet.name );
 		this.letterLabel = new StarLabel( planetColorCode, planet.name.substring( 0, 2 ) );
 
+
+		this.index = 0;
 		this.position = new Vector3();
 		this.normal = new Vector3();
 
@@ -181,7 +183,7 @@ class ShadowStar {
 
 		return ! label.lastPosition ||
 			 label.lastPosition.distanceToSquared( this.position ) >=
-			     0.001 * this.position.lengthSq();
+			     0.00001 * this.position.lengthSq();
 
 	}
 
@@ -212,19 +214,21 @@ class ShadowStar {
 			false
 		);
 
-		let start = 0;
-
 		let slices = 16;
 
-		let cand = 0;
-		let val = f( [ start ] );
+		let candIdx = this.index;
+		let cand = candIdx * 2 * Math.PI / slices;
+		let start = cand;
+		let val = f( [ cand ] );
 
 		for ( let idx = 0; idx < slices; idx ++ ) {
 
-			cand = - idx * 2 * Math.PI / slices;
+			candIdx = ( candIdx + 1 ) % slices;
+			cand = candIdx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2 < val ) {
+			if ( val2 < 0.85 * val ) {
 
+				this.index = candIdx;
 				start = cand;
 				val = val2;
 
