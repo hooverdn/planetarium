@@ -84,7 +84,6 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.cameraWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			//console.log( 'cameraWorldQuaternion', this.cameraWorldQuaternion );
 
 		}
 
@@ -93,7 +92,6 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.worldZenith.set( obj.x, obj.y, obj.z, obj.w );
-			//console.log( 'cameraWorldQuaternion', this.worldZenith );
 
 		}
 
@@ -102,7 +100,6 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-			//console.log( 'planetCameraQuaternion', this.planetCameraQuaternion );
 
 		}
 
@@ -143,7 +140,6 @@ class Viewer {
 
 		this.homePlanetRotation =
 			this.homePlanet.getRotationDegrees( time.currentTime );
-		//console.log( 'home planet rotation 2', this.homePlanetRotation );
 		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
 
 	}
@@ -226,15 +222,12 @@ class Viewer {
 		}
 
 		let planetQuaternion = this.getQuaternionToPlanet( this.viewedPlanet, new Quaternion() );
-		console.log( '*planetQuaternion', planetQuaternion,
-					 '\n*cameraWorldQ', this.cameraWorldQuaternion );
 		this.planetCameraQuaternion.multiplyQuaternions(
 			this.cameraWorldQuaternion,
 			planetQuaternion.inverse()
 		);
 
 		let q = this.planetCameraQuaternion;
-		console.log( 'planetCameraQuaternion', q );
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 		this.camera.updateWorldMatrix( true );
 
@@ -273,7 +266,6 @@ class Viewer {
 		// set lat long
 		let floating = ssettings.get( 'location', 'float' );
 		this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
-		//console.log( 'floating', floating, 'home planet rotation 1', this.homePlanetRotation );
 
 		if ( floating ) {
 
@@ -339,10 +331,6 @@ class Viewer {
 		}
 
 		this.saveWorldZenith();
-		// console.log(
-		// 	'cameraGroup.parent WQ',
-		// 	this.cameraGroup.parent.getWorldQuaternion( new Quaternion() )
-		// );
 
 		let planet = planets[ planetName ];
 		planet = planet || planets.earth;
@@ -456,7 +444,6 @@ class Viewer {
 			let oldRotation = this.homePlanetRotation;
 			this.saveHomePlanetRotation();
 			let delta = this.homePlanetRotation - oldRotation;
-			//console.log( 'rotation delta', this.homePlanetRotation, oldRotation );
 
 			if ( delta !== 0 ) {
 
@@ -504,13 +491,11 @@ class Viewer {
 
 	rotateCameraByPlanetQuaternion( postQ ) {
 
-		//this.camera.updateWorldMatrix( true );
 		let planetWQ =
 			this.getQuaternionToPlanet( this.viewedPlanet, new Quaternion() );
+
 		if ( postQ ) planetWQ.premultiply( postQ );
-		console.log( 'planetWQ', planetWQ, '\nplanetCameraQ',
-					 this.planetCameraQuaternion,
-					 '\ncameraWQ', this.cameraWorldQuaternion );
+
 		this.rotateCameraByWorldQuaternion( planetWQ );
 		this.saveCameraWorldQuaternion();
 
@@ -539,33 +524,25 @@ class Viewer {
 
 	getQuaternionToPlanet( planet, planetWQ ) {
 
+		// Is there a more quaternion-ly way to do this?
+		// Without directions and trigonometry, that is.
+
 		planetWQ = planetWQ || new Quaternion();
 		let planetWDir = this.getDirectionToPlanet( planet, new Vector3() );
-		//this.camera.getWorldQuaternion( planetWQ );
-		//let cameraWDir = this.camera.parent.getWorldDirection( new Vector3() );
-		let cameraWDir = Utils.zaxis.clone();//this.camera.parent.getWorldDirection( new Vector3() );
-		cameraWDir.multiplyScalar( - 1 );
-		console.log( '**planetWDir', planetWDir,
-					 '\n**cameraWDir', cameraWDir );
+
+		// I don't understand why it is just zaxis here.
+		// Multiply by "-1" because in default position the camera looks
+		// toward the negative z-axis.
+		let cameraWDir = Utils.zaxis.clone().multiplyScalar( - 1 );
 
 		planetWQ.setFromUnitVectors( cameraWDir, planetWDir );
-		euler.setFromQuaternion( planetWQ, 'YXZ' );
-		let elevation = Utils.degrees( euler.x );
-		let rotation = Utils.degrees( euler.y );
-		let roll = Utils.degrees( euler.z );
-		console.log( 'from planetWQ, elev', elevation, 'rotation', rotation );
 
+		// rotate so the planet's north pole points "up" on the screen
 		let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
 		let planetPole = new Vector3().setFromSpherical( planet.northPole.clone() );
 		planetPole.projectOnPlane( planetWDir ).normalize();
-		rotation = new Quaternion().setFromUnitVectors( planetPole, yaxis );
 		planetWQ.premultiply( new Quaternion().setFromUnitVectors( yaxis, planetPole ) );
-		//euler.setFromQuaternion( planetWQ, 'YXZ' );
 
-
-		//quaternion.setFromEuler( euler );
-		//console.log( 'euler to planet', euler, '\nyaxis', yaxis, '\nplanetPole', planetPole );
-		//console.log( 'quaternion to planet', cameraWQ, '\neuler to planet', euler );
 		return planetWQ;
 
 	}
@@ -587,15 +564,9 @@ class Viewer {
 		// to a planet in terms of elevation and rotation.
 		if ( ! this.homePlanet ) return;
 
-		//this.viewedPlanet = planets[ planetName ];
-		//ssettings.set( 'view', 'view-planet', planetName );
-
-		//let direction = this.getDirectionToPlanet( this.viewedPlanet, new Vector3() );
-		//this.rotateViewToDirection( direction );
 		this.camera.updateWorldMatrix( true );
 		this.rotateCameraByPlanetQuaternion();
 		this.savePlanetCameraQuaternion();
-		//this.planetCameraQuaternion.set( 0, 0, 0, 1 );
 
 	}
 
@@ -609,8 +580,6 @@ class Viewer {
 		console.log( 'wdir 2', Utils.zaxis.clone().applyQuaternion( cameraWQ ) );
 		let rotation = new Quaternion().setFromUnitVectors( cameraWDir, direction );
 		cameraWQ.premultiply( rotation );
-		euler.setFromQuaternion( cameraWQ, 'YXZ' );
-		console.log( '4. new cameraWQ', cameraWQ, 'euler', euler );
 
 		this.rotateCameraByWorldQuaternion( cameraWQ );
 
