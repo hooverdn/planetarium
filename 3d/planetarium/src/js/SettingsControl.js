@@ -55,8 +55,31 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 }
 
 
+let intervals = {};
+
 class SettingsControl {
 
+	static setInterval( func, arg, interval, id ) {
+
+		func( arg );
+		intervals[ id ] = setInterval(
+			function () {
+
+				func( arg );
+
+			},
+			interval
+		);
+
+	}
+
+	static clearInterval( id ) {
+
+		clearInterval( intervals[ id ] );
+		intervals[ id ] = undefined;
+
+	}
+	
 	static updateNumber( section, item, type1, type2 ) {
 
 		var input = document.getElementById( item + '-' + type1 );

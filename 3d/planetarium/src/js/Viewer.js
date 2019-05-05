@@ -158,8 +158,8 @@ class Viewer {
 		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
 
 		let ra = Utils.degrees( Math.PI / 2 + euler.y );
-		if ( ra < - 180 ) ra += 360;
-		if ( ra > 180 ) ra -= 360;
+		if ( ra < 0 ) ra += 360;
+		if ( ra > 360 ) ra -= 360;
 		let decl = Utils.degrees( euler.x );
 		if ( decl < - 90 ) decl += 180;
 		if ( decl > 90 ) decl -= 180;

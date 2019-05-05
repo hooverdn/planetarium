@@ -117,7 +117,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
-    <span class="heading">Controls</span>
+    <span class="heading">Settings</span>
     <div draggable="true" ondragstart="event.preventDefault()">
       <span id="home-planet" title="Planet where the viewer is located.">Planet&nbsp;&nbsp;
         <select id="planet" onchange="SC.updateValue('location', 'planet')">
@@ -302,13 +302,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Rt. Ascen.
             </td>
             <td>
-              <input type="range" id="rt_ascension-range" min="-180" max="180" step=".1"
+              <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
                      oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
                      onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="rt_ascension-number" min="-180" max="180" step=".1"
+              <input type="number" class="d4" id="rt_ascension-number" min="0" max="360" step=".1"
                      oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
                      >
@@ -379,19 +379,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td> <input type="button" class="option" onclick="SC.changeTime({years: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {years: 1}, 250, 'y+' )"
+						onmouseup="SC.clearInterval( 'y+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({months: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {months: 1}, 250, 'm+' )"
+						onmouseup="SC.clearInterval( 'm+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({days: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {days: 1}, 250, 'd+' )"
+						onmouseup="SC.clearInterval( 'd+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({hours: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: 1}, 250, 'H+' )"
+						onmouseup="SC.clearInterval( 'H+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: 1}, 250, 'M+' )"
+						onmouseup="SC.clearInterval( 'M+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: 1}, 250, 'S+' )"
+						onmouseup="SC.clearInterval( 'S+' )"
+						value="+"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({millis: 1})" value="+"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: 1}, 250, 'MS+' )"
+						onmouseup="SC.clearInterval( 'MS+' )"
+						value="+"></td>
           </tr>
           <tr>
             <td id="datetime-year"></td>
@@ -410,19 +431,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             
           </tr>
           <tr>
-            <td> <input type="button" class="option" onclick="SC.changeTime({years: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {years: - 1}, 250, 'y-' )"
+						onmouseup="SC.clearInterval( 'y-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({months: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {months: - 1}, 250, 'm-' )"
+						onmouseup="SC.clearInterval( 'm-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({days: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {days: - 1}, 250, 'd-' )"
+						onmouseup="SC.clearInterval( 'd-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({hours: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: - 1}, 250, 'H-' )"
+						onmouseup="SC.clearInterval( 'H-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: - 1}, 250, 'M-' )"
+						onmouseup="SC.clearInterval( 'M-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: - 1}, 250, 'S-' )"
+						onmouseup="SC.clearInterval( 'S-' )"
+						value="&ndash;"></td>
             <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({millis: -1})" value="&ndash;"></td>
+            <td> <input type="button" class="option"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: - 1}, 250, 'MS-' )"
+						onmouseup="SC.clearInterval( 'MS-' )"
+						value="&ndash;"></td>
           </tr>
         </table>
         </div>
