@@ -765,7 +765,7 @@ function init( window, isMobile ) {
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
-		SettingsControl.setNumber( 'location', 'altitude', val );
+		SettingsControl.setNumberLogarithmic( 'location', 'altitude', val );
 		viewer.setAltitude( val );
 		labelManager.updateDisplay( true, true );
 		//refresh();

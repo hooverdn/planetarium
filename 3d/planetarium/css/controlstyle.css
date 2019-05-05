@@ -104,11 +104,14 @@ select {
 
 input[type="number"] {
     -moz-appearance: textfield;
+	font-size: 22px;
+	background-color: #cfcfff;
+    text-align: right;
 }
+
 input[type="number"]:hover,
 input[type="number"]:focus {
     -moz-appearance: number-input;
-    text-align: left;
 }
 
 input[type="number"].d2 {
@@ -121,7 +124,6 @@ input[type="number"].d3 {
 }
 input[type="number"].d4 {
     width: 4.0em;
-    text-align: center;
 }
 
 

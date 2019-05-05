@@ -319,6 +319,17 @@ class Utils {
 
 	}
 
+	static roundToStep( num, step ) {
+
+		// We assume that the step is a 1/N for some N and minimize
+		// rounding error by rounding only the fractional part.
+		// This is really just a display problem.
+		let intPart = Math.round( num );
+		let fraction = num - intPart;
+		return intPart + Math.round( fraction / step ) * step;
+
+	}
+
 	static roundVectorTo4( vtr ) {
 
 		vtr.x = Utils.roundTo4( vtr.x );

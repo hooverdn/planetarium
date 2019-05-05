@@ -37,6 +37,7 @@ let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let screenfull;
 let devicePosition;
+let roundToStep = Utils.roundToStep;
 
 var time;
 
@@ -79,7 +80,7 @@ class SettingsControl {
 		intervals[ id ] = undefined;
 
 	}
-	
+
 	static updateNumber( section, item, type1, type2 ) {
 
 		var input = document.getElementById( item + '-' + type1 );
@@ -98,7 +99,36 @@ class SettingsControl {
 
 	}
 
+	/**
+	 *  For setting a type1 field containing the base 10 logarithm of
+	 *  the "real" number.  The "real" value goes into settings and into
+	 *  the type2 field.
+	 */
+	static updateNumberExponential( section, item, type1, type2 ) {
+
+		let input = document.getElementById( item + '-' + type1 );
+
+		if ( input ) {
+
+			let val = Math.pow( 10, input.value );
+			var disp = document.getElementById( item + '-' + type2 );
+			if ( disp ) {
+
+				disp.value = roundToStep( val, disp.step );
+
+			}
+			ssettings.set( section, item, val );
+
+		}
+
+	}
+
+	/**
+	 *  For setting a type1 field containing the "real" number.  The
+	 *  value goes into settings, the base 10 logarithm of the value goes to type2.
+	 */
 	static updateNumberLogarithmic( section, item, type1, type2 ) {
+
 
 		var input = document.getElementById( item + '-' + type1 );
 
@@ -107,10 +137,11 @@ class SettingsControl {
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				disp.value = input.value;
+				let log = Math.log10( input.value );
+				disp.value = roundToStep( log, disp.step );
 
 			}
-			ssettings.set( section, item, Math.pow( 10, parseFloat( input.value ) / 9 ) );
+			ssettings.set( section, item, input.value );
 
 		}
 
@@ -118,27 +149,31 @@ class SettingsControl {
 
 	static setNumber( section, item, value ) {
 
-		value = Utils.roundTo2( value || ssettings.get( section, item ) );
+		value = ssettings.get( section, item );
 
 
 		var range = document.getElementById( item + '-range' );
-		if ( range ) range.value = value;
+		if ( range ) range.value = roundToStep( value, range.step );
 
 		var number = document.getElementById( item + '-number' );
-		if ( number ) number.value = value;
+		if ( number ) number.value = roundToStep( value, number.step );
 
 	}
 
 	static setNumberLogarithmic( section, item, value ) {
 
 		value = value || ssettings.get( section, item );
-		value = Math.log10( value ) * 9;
-		value = Utils.roundTo2( value );
-		var range = document.getElementById( item + '-range' );
-		if ( range ) range.value = value;
 
-		var number = document.getElementById( item + '-number' );
-		if ( number ) number.value = value;
+		var range = document.getElementById( item + '-number' );
+		if ( range ) range.value = roundToStep( value, range.step );
+
+		var number = document.getElementById( item + '-range' );
+		if ( number ) {
+
+			let exp = Math.log10( value );
+			number.value = roundToStep( exp, number.step );
+
+		}
 
 	}
 
@@ -200,18 +235,9 @@ class SettingsControl {
 
 	static setLocationValues() {
 
-		var latitude =
-			Utils.roundTo1( ssettings.get( 'location', 'latitude' ) );
-		var longitude =
-			Utils.roundTo1( ssettings.get( 'location', 'longitude' ) );
-		var altitude =
-			Utils.roundTo1( ssettings.get( 'location', 'altitude' ) );
+		var latitude = ssettings.get( 'location', 'latitude' );
+		var longitude = ssettings.get( 'location', 'longitude' );
 		if ( latitude == 500 || longitude == 500 ) {
-
-			var altRange = document.getElementById( 'altitude-range' );
-			if ( altRange ) altRange.value = altitude;
-			let altNumber = document.getElementById( 'altitude-number' );
-			if ( altNumber ) altNumber.value = altitude;
 
 			// geolocate
 			if ( ! SettingsControl.geolocate() ) {
@@ -222,21 +248,11 @@ class SettingsControl {
 
 			}
 
-		} else {
-
-			var latRange = document.getElementById( 'latitude-range' );
-			if ( latRange ) latRange.value = Utils.roundTo1( latitude );
-			document.getElementById( 'latitude-number' ).value = latitude;
-			var longRange = document.getElementById( 'longitude-range' );
-			if ( longRange ) longRange.value = longitude;
-			document.getElementById( 'longitude-number' ).value = longitude;
-			var altRange = document.getElementById( 'altitude-range' );
-			if ( altRange ) altRange.value = altitude;
-			let altNumber = document.getElementById( 'altitude-number' );
-			if ( altNumber ) altNumber.value = altitude;
-
 		}
 
+		SettingsControl.setNumber( 'location', 'latitude' );
+		SettingsControl.setNumber( 'location', 'longitude' );
+		SettingsControl.setNumberLogarithmic( 'location', 'altitude' );
 		SettingsControl.setBoolean( 'location', 'float' );
 		SettingsControl.setValue( 'location', 'planet' );
 
