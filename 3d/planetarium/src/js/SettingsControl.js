@@ -177,18 +177,66 @@ class SettingsControl {
 
 	}
 
+	static updateMode() {
+
+		let mode = SettingsControl.updateValue( 'general', 'mode' );
+		SettingsControl.applyMode( mode );
+		return mode;
+
+	}
+
+	static applyMode( mode ) {
+
+		mode = mode || ssettings.get( 'general', 'mode' );
+
+		switch ( mode ) {
+
+		case 'st':
+			// turn on extra UI
+			document.getElementById( 'home-planet' ).style.display = '';
+			document.getElementById( 'altitude-row' ).style.display = '';
+			document.getElementById( 'roll-row' ).style.display = '';
+			document.getElementById( 'float-row' ).style.display = '';
+			break;
+
+		default:
+			// stargazer mode
+			// turn off unwanted UI and set roll to 0, tracking to off?
+			document.getElementById( 'home-planet' ).style.display = 'none';
+			document.getElementById( 'altitude-row' ).style.display = 'none';
+			document.getElementById( 'roll-row' ).style.display = 'none';
+			document.getElementById( 'float-row' ).style.display = 'none';
+
+			ssettings.set( 'location', 'altitude', 1 );
+			ssettings.set( 'location', 'float', false );
+			ssettings.set( 'view', 'roll', 0 );
+
+		}
+
+	}
+
 	static updateValue( section, item ) {
 
-		ssettings.set( section, item, document.getElementById( item ).value );
+		let value = document.getElementById( item ).value;
+		ssettings.set( section, item, value );
+		return value;
 
 	}
 
 	static setValue( section, item, value ) {
 
 		value = value || ssettings.get( section, item );
-		if ( typeof value === 'number' ) value = Utils.roundTo2( value );
-		var elem = document.getElementById( item );
+		let elem = document.getElementById( item );
+		if ( typeof value === 'number' &&
+			 ( elem.type === 'number' || elem.type === 'range' ) ) {
+
+			let step = elem.step;
+			value = Utils.roundToStep( value, step );
+
+		}
 		if ( elem ) elem.value = value;
+
+		return value;
 
 	}
 
@@ -231,7 +279,12 @@ class SettingsControl {
 
 	}
 
+	static setGeneralValues() {
 
+		let mode = SettingsControl.setValue( 'general', 'mode' );
+		SettingsControl.applyMode( mode );
+
+	}
 
 	static setLocationValues() {
 
@@ -314,12 +367,10 @@ class SettingsControl {
 		if ( typeof item === 'number' ) {
 
 			val = item;
-			console.log( 'updateTimeRate, passed ', val );
 
 		} else {
 
 			val = parseFloat( document.getElementById( item ).value );
-			console.log( 'updateTimeRate, parsed ', val );
 
 		}
 		time.setRate( val );
@@ -371,8 +422,6 @@ class SettingsControl {
 		ssettings.set( 'time', 'stopped', false );
 		SettingsControl.setTimeValues();
 		SettingsControl.setTimeRate();
-		//refresh();
-		//console.log( 'realTime refresh' );
 
 	}
 
@@ -382,8 +431,6 @@ class SettingsControl {
 		ssettings.set( 'time', 'realtime', false );
 		ssettings.set( 'time', 'timeset', time.getTime() );
 		SettingsControl.setTimeValues();
-		//refresh();
-		//console.log( 'changeTime refresh' );
 
 	}
 
@@ -528,6 +575,7 @@ class SettingsControl {
 		isMobile = isMobileIn;
 
 		// initialize controls from settings
+		SettingsControl.setGeneralValues();
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();
 		SettingsControl.setTimeValues();

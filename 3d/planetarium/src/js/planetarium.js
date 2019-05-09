@@ -140,6 +140,7 @@ function init( window, isMobile ) {
 	let unixtime = time.getTime();
 	addPlanets( unixtime );
 
+	SettingsControl.applyMode();
 	let zoom = ssettings.get( 'view', 'zoom' );
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
@@ -739,6 +740,12 @@ function init( window, isMobile ) {
 		}
 	);
 
+	ssettings.addListener( 'general', 'mode', function ( mode ) {
+
+		viewer.setDirectionTextVisible( mode === 'sg' );
+
+	} );
+
 	ssettings.addListener( 'location', 'planet', function () {
 
 		viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
@@ -805,7 +812,7 @@ function init( window, isMobile ) {
 
 		case 'planet':
 			viewer.saveCameraWorldQuaternion();
-			viewer.saveCameraPlanetQuaternion();
+			viewer.savePlanetCameraQuaternion();
 			break;
 
 		}

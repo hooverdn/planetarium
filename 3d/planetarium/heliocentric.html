@@ -111,7 +111,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-  <!-- Div which will hold the Output -->
+  <!-- Div which will hold the renderer output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
     <div id="msg"></div>
   </div>
@@ -119,7 +119,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
     <span class="heading">Settings</span>
     <div draggable="true" ondragstart="event.preventDefault()">
-      <span id="home-planet" title="Planet where the viewer is located.">Planet&nbsp;&nbsp;
+	  <span class="element">
+		Mode&nbsp;&nbsp;
+		<select id="mode" onchange="SC.updateMode()">
+		  <option value="sg" id="mode-sg">Stargazer
+		  <option value="st" id="mode-st">Space Traveler
+		</select>
+	  </span>
+      <span id="home-planet" class="element" title="Planet where the viewer is located.">
+		Planet&nbsp;&nbsp;
         <select id="planet" onchange="SC.updateValue('location', 'planet')">
           <option value="sun" id="sun-hp">Sun
           <option value="mercury" id="mercury-hp">Mercury
@@ -139,12 +147,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </span>
       <div id="location" class="control">
         <table class="nonoption">
-		  <tr>
+		  <tr id="float-row">
 			<td>
-              Position Type
+              Position&nbsp;&nbsp;
             </td>
             <td>
-              <select id="float" onclick="SC.updateBoolean('location', 'float')"><option value="true">Floating<option value="false">Planet-Bound</select>
+              <select id="float" onclick="SC.updateBoolean('location', 'float')">
+				<option value="true">Floating
+				<option value="false">Planet-Bound
+			  </select>
             </td>
 		  </tr>
           <tr>
@@ -170,7 +181,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td>
-              Longitude
+              Longitude&nbsp;&nbsp;
             </td>
             <td>
               <input type="range" id="longitude-range" min="-180" max="180" step=".1"
@@ -185,7 +196,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr>
+          <tr id="altitude-row">
             <td>
               Altitude
             </td>
@@ -213,11 +224,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </span>
       <div id="view" class="control">
         <table class="nonoption">
-          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone.">
+          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
 			<td>
                 Tracking
 			</td>
-            <td>
+            <td colspan="2">
               <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
 				<option value="none">No Tracking
 				<option value="point">Point
@@ -247,7 +258,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						onclick="SC.viewPlanet( 'view-planet' )" value="View"></td>
 
 		  </tr>
-		  <tr>
+		  <tr id="elevation-row">
             <td>
               Elevation
             </td>
@@ -264,7 +275,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr>
+          <tr id="rotation-row">
             <td>
               Rotation
             </td>
@@ -315,7 +326,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr>
+          <tr id="roll-row">
             <td>
               Roll
             </td>
@@ -360,9 +371,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr title="Use equally spaced colors or a colorblind-friendly palette">
             <td>
-              Label Colors
+              Label Colors&nbsp;&nbsp;
             </td>
-            <td>
+            <td colspan="2">
               <select id="colorblind" onchange="SC.updateBoolean('view', 'colorblind')">
 				<option value="false">Equally spaced
 				<option value="true">Colorblind-Friendly</select>
@@ -529,7 +540,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td>
-              Brightness Boost
+              Brightness Boost&nbsp&nbsp
             </td>
             <td>
               <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
@@ -585,7 +596,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr>
+          <tr style="display:none;">
             <td>
               Planet Color
             </td>
@@ -600,7 +611,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td id="sun_mag">
-              Sun/Moon Magnification
+              Sun/Moon Magnification&nbsp;&nbsp;
             </td>
             <td>
               <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"

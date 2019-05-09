@@ -25,9 +25,7 @@
 import CameraControl from './CameraControl.js';
 import ZoomControl from './ZoomControl.js';
 
-import {
-	ssettings,
-} from '../SSettings.js';
+import { ssettings } from '../SSettings.js';
 
 
 class Controls {

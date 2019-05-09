@@ -33,6 +33,8 @@
 
 import { MOUSE, Euler, Vector2, Vector3, Quaternion } from 'three';
 import Utils from '../Utils.js';
+import { ssettings } from '../SSettings.js';
+
 
 var CameraControl = function ( camera, renderer ) {
 
@@ -110,7 +112,7 @@ var CameraControl = function ( camera, renderer ) {
 
 			if ( _this.changeCallback ) {
 
-				let noRoll = false;//ssettings.get( 'view', 'mode' ) !== 'space_travel';
+				let noRoll = ssettings.get( 'general', 'mode' ) !== 'st';
 
 				endCoords.set( x, y );
 
@@ -128,7 +130,7 @@ var CameraControl = function ( camera, renderer ) {
 				endDir.applyQuaternion( cameraParentWqInverse );
 
 				localQ.setFromUnitVectors( endDir, startDir );
-				if ( startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+				if ( ! noRoll && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
 
 					qxyz.set( localQ.x, localQ.y, localQ.z );
 					localQ.x = 0;

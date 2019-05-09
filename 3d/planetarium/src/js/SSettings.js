@@ -224,6 +224,9 @@ class SSettings {
 }
 
 var defaultSettings = {
+	general: {
+		mode: 'sg',
+	},
 	location: {
 		'float': false,
 		planet: 'earth',

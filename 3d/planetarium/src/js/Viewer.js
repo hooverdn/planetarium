@@ -76,6 +76,7 @@ class Viewer {
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
+		this.setDirectionTextVisible( ssettings.get( 'general', 'mode' ) === 'sg' );
 
 		this.isMobile = isMobile;
 
@@ -374,9 +375,9 @@ class Viewer {
 
 		}
 
-		this.camera.updateWorldMatrix( true );
 
 		this.setLatLongFromWorldZenith();
+		this.camera.updateWorldMatrix( true );
 
 		if ( ssettings.get( 'view', 'tracking' ) === 'planet' && this.viewedPlanet ) {
 
@@ -400,11 +401,14 @@ class Viewer {
 
 	rotateCameraByQuaternion( localQ ) {
 
+		let mode = ssettings.get( 'general', 'mode' );
+		console.log( 'rotateCameraByQuaternion', mode );
+
 		this.camera.quaternion.copy( localQ );
 		euler.setFromQuaternion( localQ, 'YXZ' );
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
-		let roll = Utils.degrees( euler.z );
+		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
 
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
@@ -805,6 +809,12 @@ class Viewer {
 		nameMesh.position.z = - 0.05;
 		nameMesh.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( nameMesh );
+
+	}
+
+	setDirectionTextVisible( visible ) {
+
+		this.cameraInnerGroup.visible = visible;
 
 	}
 

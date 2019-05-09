@@ -40,6 +40,10 @@ div.controls .heading {
     padding: 2px 4px 2px 4px;
 }
 
+.element {
+	display: block;
+}
+
 .accordion {
     padding: 4px 16px;
     display: block;
