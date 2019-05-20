@@ -34,6 +34,7 @@ import {
 	Vector3,
 } from 'three';
 
+import { ssettings, } from './SSettings.js';
 import Text from './Text.js';
 import Geometry from './Geometry.js';
 import { distance } from './Star.js';
@@ -690,6 +691,7 @@ class StarLabel {
 				}
 
 			}
+			ssettings.set( 'view', 'colorblind', colors === colorBlindFriendlyColors );
 
 		}
 

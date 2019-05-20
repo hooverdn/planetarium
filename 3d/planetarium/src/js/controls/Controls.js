@@ -30,51 +30,9 @@ import { ssettings } from '../SSettings.js';
 
 class Controls {
 
-	constructor( camera, renderer ) {
+	constructor( viewer, renderer ) {
 
-		let cameraControl = new CameraControl( camera, renderer );
-
-		cameraControl.changeCallback = function ( elevation, rotation, roll ) {
-
-			if ( elevation > 90 ) {
-
-				elevation -= 180;
-				roll += 180;
-
-			} else if ( elevation < - 90 ) {
-
-				elevation = - 180;
-				roll -= 180;
-
-			}
-
-			elevation = Math.round( elevation * 10 ) / 10;
-
-			rotation = ( Math.round( rotation * 10 ) / 10 );
-			if ( rotation > 180 ) {
-
-				rotation -= 360;
-
-			} else if ( rotation < - 180 ) {
-
-				rotation += 360;
-
-			}
-			roll = ( Math.round( roll * 10 ) / 10 );
-			if ( roll > 180 ) {
-
-				roll -= 360;
-
-			} else if ( roll < - 180 ) {
-
-				roll += 360;
-
-			}
-			ssettings.set( 'view', 'elevation', elevation );
-			ssettings.set( 'view', 'rotation', rotation );
-			ssettings.set( 'view', 'roll', roll );
-
-		};
+		let cameraControl = new CameraControl( viewer, renderer );
 
 		let zoomControl = new ZoomControl( renderer.domElement );
 
@@ -83,9 +41,10 @@ class Controls {
 			var zoom = scale * ssettings.get( 'view', 'zoom' );
 			let min = Math.pow( 10, 0.5 / 9 );
 			let max = Math.pow( 10, 30 / 9 );
-			console.log( 'zoom', zoom, 'min', min, 'max', max );
-
-			ssettings.set( 'view', 'zoom', Math.min( max, Math.max( min, zoom ) ) );
+			zoom = Math.min( max, Math.max( min, zoom ) );
+			
+			ssettings.set( 'view', 'zoom', zoom );
+			viewer.setZoom( zoom );
 
 		};
 

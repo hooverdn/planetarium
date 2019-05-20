@@ -72,7 +72,7 @@ input.option, input.nonoption {
   border: 1px solid #777;
   background-color: #9090ff;
   padding: 0px;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: normal;
   cursor: pointer;  
 }
@@ -82,9 +82,10 @@ input[type=button] {
   //margin: 6px;
   width: auto;
   border: 1px solid #777;
+  color: white;
   //background-color: #c0c0ff;
   padding: 4px 4px 4px 4px;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: normal;
   //cursor: pointer;
   text-align: center;
@@ -100,7 +101,7 @@ select {
     border: none;
     color: white;
     background-color: #7070ff;
-    font-size: 24px;
+    font-size: 18px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
@@ -108,7 +109,7 @@ select {
 
 input[type="number"] {
     -moz-appearance: textfield;
-	font-size: 22px;
+	font-size: 18px;
 	background-color: #cfcfff;
     text-align: right;
 }

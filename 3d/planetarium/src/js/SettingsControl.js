@@ -24,14 +24,11 @@
 
 import Utils from './Utils.js';
 import { ssettings } from './SSettings.js';
-
+import StarLabel from './StarLabel.js';
 import Time from './Time.js';
-import {
-
-	planets,
-
-} from './DecoratedPlanet.js';
+import { planets } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
+import Bands from './Bands.js';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
@@ -87,13 +84,61 @@ class SettingsControl {
 
 		if ( input ) {
 
+			let value = input.value;
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				disp.value = input.value;
+				disp.value = value;
 
 			}
-			ssettings.set( section, item, parseFloat( input.value ) );
+
+			switch ( section + '-' + item ) {
+
+			case 'location-latitude':
+				viewer.setLatLong( value, ssettings.get( 'location', 'longitude' ) );
+				break;
+
+			case 'location-longitude':
+				viewer.setLatLong( ssettings.get( 'location', 'latitude' ), value );
+				break;
+
+			case 'view-elevation':
+				viewer.rotateDegrees(
+					value,
+					ssettings.get( 'view', 'rotation' ),
+					ssettings.get( 'view', 'roll' )
+				);
+				break;
+
+			case 'view-rotation':
+				viewer.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					value,
+					ssettings.get( 'view', 'roll' )
+				);
+				break;
+
+			case 'view-declination':
+				viewer.rotateEquatorial( ssettings.get( 'view', 'rt_ascension' ), value );
+				break;
+
+			case 'view-rt_ascension':
+				viewer.rotateEquatorial( value, ssettings.get( 'view', 'declination' ) );
+				break;
+
+			case 'view-roll':
+				viewer.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					ssettings.get( 'view', 'rotation' ),
+					value
+				);
+				break;
+
+
+			default:
+				ssettings.set( section, item, value );
+
+			}
 
 		}
 
@@ -117,7 +162,19 @@ class SettingsControl {
 				disp.value = roundToStep( val, disp.step );
 
 			}
-			ssettings.set( section, item, val );
+			switch ( section + '-' + item ) {
+
+			case 'location-altitude':
+				viewer.setAltitude( val );
+				break;
+
+			case 'view-zoom':
+				viewer.setZoom( val );
+
+			default:
+				ssettings.set( section, item, val );
+
+			}
 
 		}
 
@@ -141,7 +198,24 @@ class SettingsControl {
 				disp.value = roundToStep( log, disp.step );
 
 			}
-			ssettings.set( section, item, input.value );
+			let val = input.value;
+			switch ( section + '-' + item ) {
+
+			case 'location-altitude':
+				viewer.setAltitude( val );
+				break;
+
+			case 'view-zoom':
+				viewer.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					ssettings.get( 'view', 'rotation' ),
+					val
+				);
+
+			default:
+				ssettings.set( section, item, val );
+
+			}
 
 		}
 
@@ -215,10 +289,35 @@ class SettingsControl {
 
 	}
 
+
+	static viewPlanet() {
+
+		viewer.viewPlanet();
+
+	}
+
+
 	static updateValue( section, item ) {
 
 		let value = document.getElementById( item ).value;
-		ssettings.set( section, item, value );
+
+		switch ( section + '-' + item ) {
+
+		case 'location-planet':
+			Bands.bands.setPlanet( value );
+			viewer.setHomePlanet( value );
+			ssettings.set( section, item, value );
+			break;
+
+		case 'view-view-planet':
+			viewer.setViewedPlanet( value );
+			ssettings.set( section, item, value );
+			break;
+
+		default:
+			ssettings.set( section, item, value );
+
+		}
 		return value;
 
 	}
@@ -251,6 +350,20 @@ class SettingsControl {
 		value = value || ssettings.get( section, item );
 		var elem = document.getElementById( item );
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
+
+	}
+
+	static updateColorblind( section, item ) {
+
+		let colorblind = document.getElementById( item ).value === 'true';
+		StarLabel.setColorScheme( colorblind );
+
+	}
+
+	static updateLines( section, item ) {
+
+		let linesOn = document.getElementById( item ).value === 'true';
+		Bands.bands.setVisible( linesOn );
 
 	}
 
@@ -313,10 +426,13 @@ class SettingsControl {
 
 	static successCallback( position ) {
 
-		ssettings.set( 'location', 'latitude', Utils.roundTo1( position.coords.latitude ) );
-		ssettings.set( 'location', 'longitude', Utils.roundTo1( position.coords.longitude ) );
+		let latitude = position.coords.latitude;
+		let longitude = position.coords.longitude;
+		ssettings.set( 'location', 'latitude', Utils.roundTo1( latitude ) );
+		ssettings.set( 'location', 'longitude', Utils.roundTo1( longitude ) );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
+		viewer.setLatLong( latitude, longitude );
 
 	}
 
@@ -336,13 +452,6 @@ class SettingsControl {
 
 		}
 		// otherwise no change
-
-	}
-
-	static viewPlanet( id ) {
-
-		let elem = document.getElementById( id );
-		if ( elem ) viewer.viewPlanet( elem.value );
 
 	}
 
@@ -374,12 +483,6 @@ class SettingsControl {
 
 		}
 		time.setRate( val );
-		if ( val != 1 ) {
-
-			ssettings.set( 'time', 'realtime', false );
-
-		}
-		ssettings.set( 'time', 'rate', val );
 
 	}
 
@@ -392,11 +495,8 @@ class SettingsControl {
 		} else {
 
 			time.stop();
-			ssettings.set( 'time', 'realtime', false );
 
 		}
-		ssettings.set( 'time', 'stopped', time.stopped );
-		SettingsControl.setTimeValues();
 
 	}
 
@@ -418,8 +518,6 @@ class SettingsControl {
 		time.start();
 		time.setTime( Date.now() );
 		ssettings.set( 'time', 'realtime', true );
-		ssettings.set( 'time', 'rate', 1 );
-		ssettings.set( 'time', 'stopped', false );
 		SettingsControl.setTimeValues();
 		SettingsControl.setTimeRate();
 
@@ -428,9 +526,6 @@ class SettingsControl {
 	static changeTime( timeMod ) {
 
 		time.incrementTime( timeMod );
-		ssettings.set( 'time', 'realtime', false );
-		ssettings.set( 'time', 'timeset', time.getTime() );
-		SettingsControl.setTimeValues();
 
 	}
 
@@ -454,7 +549,6 @@ class SettingsControl {
 
 	static setTimeRate() {
 
-		document.getElementById( 'time-rate' ).value = '' + time.getRate();
 
 	}
 
@@ -489,6 +583,8 @@ class SettingsControl {
 			document.getElementById( 'clock-state' ).innerHTML =
 				time.stopped ? 'Clock is Stopped' : 'Clock is Started';
 
+			document.getElementById( 'time-rate' ).value = '' + time.getRate();
+
 		}
 
 	}
@@ -510,65 +606,6 @@ class SettingsControl {
 
 	}
 
-
-	static setPlanetLocations( unixtime, fromPosition, homePlanet ) {
-
-		// Mobile does not have table of planet data.
-		if ( isMobile ) return;
-
-		let sunMagElem = document.getElementById( 'sun_mag' );
-		if ( sunMagElem === null ) return; // should never happen
-		if ( homePlanet === planets.earth ) {
-
-			sunMagElem.innerHTML = 'Sun/Moon Magnification';
-
-		} else if ( homePlanet === planets.moon ) {
-
-			sunMagElem.innerHTML = 'Sun/Earth Magnification';
-
-		} else {
-
-			sunMagElem.innerHTML = 'Sun Magnification';
-
-		}
-
-		for ( let planetName in planets ) {
-
-			if ( planets.hasOwnProperty( planetName ) ) {
-
-				let element = document.getElementById( planetName + '-location' );
-				let element2 = document.getElementById( planetName + '-hp' );
-				if ( element ) {
-
-					// element and element2 don't exist on mobile page
-					let planet = planets[ planetName ];
-					if ( planet !== homePlanet ) {
-
-						element.style.display = 'block';
-						element.innerHTML
-							= planet.getDataString( unixtime, fromPosition );
-						element2.style.display = 'block';
-
-					} else {
-
-						element.style.display = 'none';
-						element2.style.display = 'none';
-
-						let elementGeo = document.getElementById( 'geolocate' );
-						elementGeo.style.display =
-							planetName === 'earth' ? 'block' : 'none';
-
-					}
-
-				}
-
-			}
-
-		}
-
-	}
-
-
 	static initValues( window, isMobileIn ) {
 
 		screenfull = window.screenfull;
@@ -579,7 +616,6 @@ class SettingsControl {
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();
 		SettingsControl.setTimeValues();
-		SettingsControl.setTimeRate();
 		SettingsControl.setStarValues();
 		SettingsControl.setPlanetValues();
 
@@ -659,12 +695,11 @@ class SettingsControl {
 
 		} else {
 
-			time.setTime( 'time', 'timeset' );
+			time.setTime( ssettings.get( 'time', 'timeset' ) );
 
 		}
 
 		SettingsControl.setTimeValues();
-		SettingsControl.setTimeRate();
 
 	}
 

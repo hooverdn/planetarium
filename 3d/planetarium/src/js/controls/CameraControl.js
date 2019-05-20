@@ -31,13 +31,14 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Euler, Vector2, Vector3, Quaternion } from 'three';
+import { MOUSE, Vector2, Vector3, Quaternion } from 'three';
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 
 
-var CameraControl = function ( camera, renderer ) {
+var CameraControl = function ( viewer, renderer ) {
 
+	let camera = viewer.camera;
 	let enabled = true;
 	let startCoords = new Vector2();
 	let endCoords = new Vector2();
@@ -48,7 +49,6 @@ var CameraControl = function ( camera, renderer ) {
 	let qxyz = new Vector3();
 	let cameraParentWqInverse = new Quaternion();
 	let localQ = new Quaternion();
-	let euler = new Euler();
 
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
@@ -110,72 +110,47 @@ var CameraControl = function ( camera, renderer ) {
 
 		return function ( x, y ) {
 
-			if ( _this.changeCallback ) {
+			let noRoll = ssettings.get( 'general', 'mode' ) !== 'st';
 
-				let noRoll = ssettings.get( 'general', 'mode' ) !== 'st';
+			endCoords.set( x, y );
 
-				endCoords.set( x, y );
+			camera.updateWorldMatrix( true );
+			Utils.screenCoordsToWorldDirection(
+				camera, renderer, startCoords, startDir, startNCoords
+			);
+			cameraParentWqInverse =
+				camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
+			startDir.applyQuaternion( cameraParentWqInverse );
 
-				camera.updateWorldMatrix( true );
-				Utils.screenCoordsToWorldDirection(
-					camera, renderer, startCoords, startDir, startNCoords
-				);
-				cameraParentWqInverse =
-					camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
-				startDir.applyQuaternion( cameraParentWqInverse );
+			Utils.screenCoordsToWorldDirection(
+				camera, renderer, endCoords, endDir, endNCoords
+			);
+			endDir.applyQuaternion( cameraParentWqInverse );
 
-				Utils.screenCoordsToWorldDirection(
-					camera, renderer, endCoords, endDir, endNCoords
-				);
-				endDir.applyQuaternion( cameraParentWqInverse );
+			localQ.setFromUnitVectors( endDir, startDir );
+			if ( ! noRoll && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
 
-				localQ.setFromUnitVectors( endDir, startDir );
-				if ( ! noRoll && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+				qxyz.set( localQ.x, localQ.y, localQ.z );
+				localQ.x = 0;
+				localQ.y = 0;
 
-					qxyz.set( localQ.x, localQ.y, localQ.z );
-					localQ.x = 0;
-					localQ.y = 0;
+				let z = qxyz.length();
+				if ( startCoords.x > endCoords.x ) z *= - 1;
 
-					let z = qxyz.length();
-					if ( startCoords.x > endCoords.x ) z *= - 1;
+				Utils.quaternionToDirection( camera.quaternion, qxyz );
 
-					Utils.quaternionToDirection( camera.quaternion, qxyz );
+				qxyz.multiplyScalar( z );
 
-					qxyz.multiplyScalar( z );
-
-					localQ.x = qxyz.x;
-					localQ.y = qxyz.y;
-					localQ.z = qxyz.z;
-
-				}
-				camera.quaternion.premultiply( localQ );
-
-				startCoords.copy( endCoords );
-				euler.setFromQuaternion( camera.quaternion, 'YXZ' );
-
-				let elevation = Utils.degrees( euler.x );
-				let rotation = Utils.degrees( euler.y );
-				let roll = Utils.degrees( euler.z );
-
-				if ( noRoll ) {
-
-					roll = 0;
-					if ( elevation > 89 ) elevation = 89;
-					if ( elevation < - 89 ) elevation = - 89;
-
-					// shouldn't we set the camera quaternion right
-					// back here?
-
-				}
-
-
-				_this.changeCallback(
-					elevation,
-					rotation,
-					roll
-				);
+				localQ.x = qxyz.x;
+				localQ.y = qxyz.y;
+				localQ.z = qxyz.z;
 
 			}
+			camera.quaternion.premultiply( localQ );
+
+			startCoords.copy( endCoords );
+
+			viewer.saveViewElements();
 
 		};
 

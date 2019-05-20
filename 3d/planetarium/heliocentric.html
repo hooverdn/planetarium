@@ -149,12 +149,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
 		  <tr id="float-row">
 			<td>
-              Position&nbsp;&nbsp;
+              Position Type&nbsp;&nbsp;
             </td>
-            <td>
+            <td colspan="2">
               <select id="float" onclick="SC.updateBoolean('location', 'float')">
 				<option value="true">Floating
-				<option value="false">Planet-Bound
+				<option value="false">Fixed To Planet
 			  </select>
             </td>
 		  </tr>
@@ -226,21 +226,21 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
           <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
 			<td>
-                Tracking
+                Tracking&nbsp;&nbsp;
 			</td>
             <td colspan="2">
               <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
-				<option value="none">No Tracking
+				<option value="none">None
 				<option value="point">Point
 				<option value="planet">Planet
 			  </select>
             </td>
 		  </tr>
 		  <tr>
-			<td>Planet</td>
+			<td>Target</td>
 			<td>
 			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')"
-					  title="Planet to track or jump to.">
+					  title="Planet to track or to look at by pressing View.">
 				<option value="sun" id="sun-view">Sun
 				<option value="mercury" id="mercury-view">Mercury
 				<option value="venus" id="venus-view">Venus
@@ -254,10 +254,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </select>
 			</td>
 			<td> <input type="button" class="option"
-						title="Jump to the planet at left"
+						title="Look at to the planet at left"
 						onclick="SC.viewPlanet( 'view-planet' )" value="View"></td>
 
 		  </tr>
+		</table>
+        <table class="nonoption">
 		  <tr id="elevation-row">
             <td>
               Elevation
@@ -366,7 +368,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Lines
             </td>
             <td>
-              <select id="lines" onclick="SC.updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
+              <select id="lines" onclick="SC.updateLines('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
           <tr title="Use equally spaced colors or a colorblind-friendly palette">
@@ -374,7 +376,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Label Colors&nbsp;&nbsp;
             </td>
             <td colspan="2">
-              <select id="colorblind" onchange="SC.updateBoolean('view', 'colorblind')">
+              <select id="colorblind" onchange="SC.updateColorblind('view', 'colorblind')">
 				<option value="false">Equally spaced
 				<option value="true">Colorblind-Friendly</select>
             </td>
@@ -581,7 +583,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
           <tr>
             <td>
-              Planet Magnification
+              Planet Magnification&nbsp;&nbsp;
             </td>
             <td>
               <input type="range" id="planetmag-range" min="1" max="200" step=".1"

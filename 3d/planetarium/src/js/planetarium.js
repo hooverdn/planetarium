@@ -79,6 +79,20 @@ function init( window, isMobile ) {
 	scene.name = 'scene';
 	scene.background = new THREE.Color( 0x000000 );
 
+	let group = new THREE.Group();
+	group.name = 'group';
+	scene.add( group );
+
+	let solarSystem = new THREE.Group();
+	solarSystem.name = 'solarSystem';
+	group.add( solarSystem );
+	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
+
+	LabeledStar.initStars( group );
+	DecoratedPlanet.init( solarSystem );
+
+	let unixtime = time.getTime();
+	addPlanets( unixtime );
 	// DecoratedPlanet currently requires viewer to treat home planet
 	// differently, although the first time there is no home planet.
 	// Is there a neat way to finesse that?
@@ -87,6 +101,10 @@ function init( window, isMobile ) {
 		1.1 * Bands.radius,
 		isMobile
 	);
+	refreshPlanets( unixtime );
+
+	// has to happen after initStars and after viewer created
+	ShadowStar.init( viewer.camera );
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
@@ -102,13 +120,6 @@ function init( window, isMobile ) {
 	//renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
-	let group = new THREE.Group();
-	group.name = 'group';
-	scene.add( group );
-
-	let solarSystem = new THREE.Group();
-	solarSystem.name = 'solarSystem';
-	group.add( solarSystem );
 	//let planetInfoGroup = new THREE.Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
 	//planetInfoGroup.visible = false;
@@ -130,15 +141,6 @@ function init( window, isMobile ) {
 
 	// The solarSystem is in Earth's ecliptic plane because
 	// star positions are in Earth equatorial coordinates.
-	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
-
-	LabeledStar.initStars( group );
-	DecoratedPlanet.init( solarSystem );
-	// has to happen after initStars
-	ShadowStar.init( viewer.camera );
-
-	let unixtime = time.getTime();
-	addPlanets( unixtime );
 
 	SettingsControl.applyMode();
 	let zoom = ssettings.get( 'view', 'zoom' );
@@ -147,22 +149,10 @@ function init( window, isMobile ) {
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
-	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setPlanet( viewer.homePlanet );
-	viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );
-
-	viewer.setLatLong(
-		ssettings.get( 'location', 'latitude' ),
-		ssettings.get( 'location', 'longitude' )
-	);
-	viewer.rotateDegrees(
-		ssettings.get( 'view', 'elevation' ),
-		ssettings.get( 'view', 'rotation' ),
-		ssettings.get( 'view', 'roll' )
-	);
 	viewer.setZoom( zoom );
 
-	controls = new Controls( viewer.camera, renderer );
+	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
 	let webglDiv = document.getElementById( 'WebGL-output' );
@@ -214,9 +204,8 @@ function init( window, isMobile ) {
 
 	window.addEventListener( 'resize', onWindowResize );
 
-	// call the render function
-	let refreshTurnedOn = true;
-	refreshSeries();
+	// trigger time updates that will invoke update and render
+	time.setUpdateInterval( 5000 / viewer.getZoom() );
 
 
 	function addPlanets( unixtime ) {
@@ -233,8 +222,7 @@ function init( window, isMobile ) {
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
-		getPositionInSolarSystem( viewer.camera, pos );
-		SettingsControl.setPlanetLocations( unixtime, pos, viewer.homePlanet );
+		//getPositionInSolarSystem( viewer.camera, pos );
 
 	}
 
@@ -255,44 +243,16 @@ function init( window, isMobile ) {
 
 	}
 
-	function refresh( starLabels, planetLabels ) {
-
-		starLabels = true;
-		planetLabels = true;
+	function refresh() {
 
 		if ( ! ( isMobile && disablePPointerEvents ) ) {
 
 			refreshPlanets();
-			if ( starLabels ) LabeledStar.updateStars( group );
-			labelManager.updateDisplay( starLabels, planetLabels );
-			viewer.updatePositionAndView();
+			viewer.timeUpdate();
 
+			LabeledStar.updateStars( group );
+			labelManager.updateDisplay( true, true );
 			render();
-
-		}
-
-	}
-
-	function refreshSeries() {
-
-		if ( document.hidden ) {
-
-			refreshTurnedOn = false;
-
-		}
-
-		if ( refreshTurnedOn ) {
-
-			// XXX Restore!!
-			let timeNow = time.getTime();
-			ssettings.set( 'time', 'timeset', timeNow );
-			let timeRate = ssettings.get( 'time', 'rate' );
-			// setting time will trigger a refresh
-			// smaller interval with bigger zoom so no visible jerk
-			setTimeout(
-				refreshSeries,
-				Math.max( 0.1, 5000 / ( timeRate * viewer.getZoom() ) )
-			);
 
 		}
 
@@ -300,14 +260,13 @@ function init( window, isMobile ) {
 
 	document.addEventListener( 'visibilitychange', function ( /* ev */ ) {
 
-		if ( ! document.hidden && ! refreshTurnedOn ) {
+		if ( ! document.hidden ) {
 
-			refreshTurnedOn = true;
-			refreshSeries();
+			time.setUpdateInterval( 5000 / viewer.getZoom() );
 
 		} else if ( document.hidden ) {
 
-			refreshTurnedOn = false;
+			time.setUpdateInterval( undefined );
 
 		}
 
@@ -740,79 +699,46 @@ function init( window, isMobile ) {
 		}
 	);
 
-	ssettings.addListener( 'general', 'mode', function ( mode ) {
-
-		viewer.setDirectionTextVisible( mode === 'sg' );
-
-	} );
-
-	ssettings.addListener( 'location', 'planet', function () {
-
-		viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
-		bands.setPlanet( viewer.homePlanet );
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
-
-	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
-		viewer.setLatLong( e, ssettings.get( 'location', 'longitude' ) );
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
+		SettingsControl.setNumber( 'location', 'latitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
-		viewer.setLatLong( ssettings.get( 'location', 'latitude' ), e );
-		//refresh();
-		render();
+		SettingsControl.setNumber( 'location', 'longitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
 		SettingsControl.setNumberLogarithmic( 'location', 'altitude', val );
-		viewer.setAltitude( val );
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
+		LabeledStar.updateStars( group );
 		labelManager.updateDisplay( true, true );
 		//refresh();
 		render();
 
 	} );
 
-	ssettings.addListener( 'location', 'float', function () {
+	viewer.addViewListener( function () {
 
-		viewer.saveHomePlanetRotation();
-
-	} );
-
-	ssettings.addListener( 'view', 'view-planet', function () {
-
-		viewer.setViewedPlanet( ssettings.get( 'view', 'view-planet' ) );
-		//labelManager.updateDisplay( true, true );
-		//refresh();
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
 		render();
 
 	} );
+
 	ssettings.addListener( 'view', 'tracking', function ( tracking ) {
 
 		switch ( tracking ) {
 
 		case 'point':
-			viewer.saveCameraWorldQuaternion();
-			break;
-
 		case 'planet':
-			viewer.saveCameraWorldQuaternion();
-			viewer.savePlanetCameraQuaternion();
+			viewer.updatePositionAndView();
 			break;
 
 		}
@@ -822,91 +748,44 @@ function init( window, isMobile ) {
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
 		SettingsControl.setNumber( 'view', 'elevation', elev );
-		viewer.rotateDegrees(
-			elev,
-			ssettings.get( 'view', 'rotation' ),
-			ssettings.get( 'view', 'roll' )
-		);
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
 		SettingsControl.setNumber( 'view', 'rotation', rot );
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			rot,
-			ssettings.get( 'view', 'roll' )
-		);
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 	ssettings.addListener( 'view', 'roll', function ( roll ) {
 
 		SettingsControl.setNumber( 'view', 'roll', roll );
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' ),
-			roll
-		);
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 	ssettings.addListener( 'view', 'declination', function ( decl ) {
 
 		SettingsControl.setNumber( 'view', 'declination', decl );
-		viewer.rotateEquatorial(
-			ssettings.get( 'view', 'rt_ascension' ),
-			decl
-		);
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
 
 		SettingsControl.setNumber( 'view', 'rt_ascension', ra );
-		viewer.rotateEquatorial(
-			ra,
-			ssettings.get( 'view', 'declination' )
-		);
-		labelManager.updateDisplay( true, true );
-		//refresh();
-		render();
 
 	} );
 
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
+		time.setUpdateInterval( 5000 / val );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
-		viewer.setZoom( val );
-		bands.setZoom( val );
-		labelManager.updateDisplay( true, true );
-
-		//redraw();
-		//render();
-		//refresh( true, true );
-		render();
 
 	} );
 	ssettings.addListener( 'view', 'lines', function ( val ) {
 
 		SettingsControl.setBoolean( 'view', 'lines', val );
-		bands.setVisible( val );
 		render();
 
 	} );
 	ssettings.addListener( 'view', 'colorblind', function ( val ) {
 
 		SettingsControl.setBoolean( 'view', 'colorblind', val );
-		StarLabel.setColorScheme( val );
 		render();
 
 	} );
@@ -922,7 +801,7 @@ function init( window, isMobile ) {
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		//redraw();
-		//refresh( true, true );
+		refresh();
 
 	} );
 
@@ -935,7 +814,7 @@ function init( window, isMobile ) {
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
-		refresh( false, true );
+		refresh();
 
 	}
 

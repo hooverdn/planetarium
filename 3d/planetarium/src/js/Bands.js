@@ -33,7 +33,9 @@ import {
 
 } from 'three';
 
+import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
+import { planets } from './DecoratedPlanet.js';
 
 
 /**
@@ -55,6 +57,8 @@ class Bands {
 		this._createBands();
 		this._createEcliptic();
 
+		Bands.bands = this;
+
 	}
 
 	setVisible( visible ) {
@@ -75,6 +79,7 @@ class Bands {
 
 		}
 		this.visible = visible;
+		ssettings.set( 'view', 'lines', visible );
 
 	}
 
@@ -207,6 +212,8 @@ Bands.prototype.setPlanet = function () {
 	const sph = new THREE.Spherical();
 
 	return function ( planet ) {
+
+		if ( typeof planet === 'string' ) planet = planets[ planet ];
 
 		this.orientBands( planet.northPole.phi, planet.northPole.theta );
 		planet.computeOrbitalPole( undefined, sph );

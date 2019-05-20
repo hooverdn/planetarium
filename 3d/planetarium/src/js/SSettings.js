@@ -154,16 +154,16 @@ class SSettings {
 
 			let callbacks = this.callbacks;
 			callbacks[ section ][ item ] = true;
-			//setTimeout( function () {
+			setTimeout( function () {
 
-			for ( var idx = 0; idx < listeners.length; idx ++ ) {
+				for ( var idx = 0; idx < listeners.length; idx ++ ) {
 
-				listeners[ idx ]( val );
+					listeners[ idx ]( val );
 
-			}
-			callbacks[ section ][ item ] = false;
+				}
+				callbacks[ section ][ item ] = false;
 
-			//}, 1 );
+			}, 1 );
 
 		}
 

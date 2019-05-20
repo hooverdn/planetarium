@@ -83,7 +83,7 @@ class DecoratedPlanet {
 		// better for Venus, which is the point.  Should we just do
 		// something ad hoc for Venus or is there something more to
 		// find here?
-		this.albedoAdj = 1.0;
+		this.albedoAdj = 0.4; //1.0;
 
 		let material;
 
@@ -416,7 +416,8 @@ class DecoratedPlanet {
 		}
 
 		// home planet does not get magnified.
-		if ( this !== Viewer.getViewer().homePlanet ) {
+		let viewer = Viewer.getViewer();
+		if ( viewer && viewer.homePlanet && this !== viewer.homePlanet ) {
 
 			switch ( this.name ) {
 
@@ -777,7 +778,7 @@ class DecoratedPlanet {
 
 
 var textures = {
-	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.75, },
+	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.3, /*0.75*/ },
 	// no suitable image of venus clouds
 	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
 			   rotationDegrees: 0, albedoAdj: 0.33, },
