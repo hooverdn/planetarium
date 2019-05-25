@@ -42,7 +42,7 @@ class Controls {
 			let min = Math.pow( 10, 0.5 / 9 );
 			let max = Math.pow( 10, 30 / 9 );
 			zoom = Math.min( max, Math.max( min, zoom ) );
-			
+
 			ssettings.set( 'view', 'zoom', zoom );
 			viewer.setZoom( zoom );
 

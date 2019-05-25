@@ -29,7 +29,7 @@ localStorage = new LocalStorage( './localstorage.txt' );
 navigator = {};
 
 
-const THREE = require( 'three' );
+THREE = require( 'three' );
 const numeric = require( 'numericjs' );
 const planetLib = require( '../js/planetlib2.umd.js' );
 const Utils = planetLib.Utils;

@@ -31,7 +31,7 @@ class Time {
 	constructor( baseTime, rate, stopped ) {
 
 		this.baseTime = baseTime || Date.now();
-		this.rate = rate;
+		this.rate = rate === undefined ? 1 : rate;
 		this.clockStarted = Date.now();
 		this.stopped = !! stopped;
 		this.currentTime = this.baseTime;
@@ -166,6 +166,7 @@ class Time {
 		millis += seconds * 1000 + minutes * 60000 + hours * 3600000 + days * 24 * 3600000;
 		this.baseTime += millis;
 		this.currentTime = this.baseTime;
+		this.clockStarted = Date.now();
 
 		if ( months || years ) {
 

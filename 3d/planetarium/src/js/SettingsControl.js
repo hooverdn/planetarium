@@ -34,7 +34,7 @@ let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let screenfull;
 let devicePosition;
-let roundToStep = Utils.roundToStep;
+let roundToStepAsString = Utils.roundToStepAsString;
 
 var time;
 
@@ -84,7 +84,7 @@ class SettingsControl {
 
 		if ( input ) {
 
-			let value = input.value;
+			let value = parseFloat( input.value );
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
@@ -155,11 +155,11 @@ class SettingsControl {
 
 		if ( input ) {
 
-			let val = Math.pow( 10, input.value );
+			let val = Math.pow( 10, parseFloat( input.value ) );
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				disp.value = roundToStep( val, disp.step );
+				disp.value = roundToStepAsString( val, disp.step );
 
 			}
 			switch ( section + '-' + item ) {
@@ -195,10 +195,10 @@ class SettingsControl {
 			if ( disp ) {
 
 				let log = Math.log10( input.value );
-				disp.value = roundToStep( log, disp.step );
+				disp.value = roundToStepAsString( log, disp.step );
 
 			}
-			let val = input.value;
+			let val = parseFloat( input.value );
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
@@ -206,11 +206,8 @@ class SettingsControl {
 				break;
 
 			case 'view-zoom':
-				viewer.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					val
-				);
+				viewer.setZoom( val );
+				break;
 
 			default:
 				ssettings.set( section, item, val );
@@ -227,10 +224,10 @@ class SettingsControl {
 
 
 		var range = document.getElementById( item + '-range' );
-		if ( range ) range.value = roundToStep( value, range.step );
+		if ( range ) range.value = roundToStepAsString( value, range.step );
 
 		var number = document.getElementById( item + '-number' );
-		if ( number ) number.value = roundToStep( value, number.step );
+		if ( number ) number.value = roundToStepAsString( value, number.step );
 
 	}
 
@@ -239,13 +236,13 @@ class SettingsControl {
 		value = value || ssettings.get( section, item );
 
 		var range = document.getElementById( item + '-number' );
-		if ( range ) range.value = roundToStep( value, range.step );
+		if ( range ) range.value = roundToStepAsString( value, range.step );
 
 		var number = document.getElementById( item + '-range' );
 		if ( number ) {
 
 			let exp = Math.log10( value );
-			number.value = roundToStep( exp, number.step );
+			number.value = roundToStepAsString( exp, number.step );
 
 		}
 
@@ -330,7 +327,7 @@ class SettingsControl {
 			 ( elem.type === 'number' || elem.type === 'range' ) ) {
 
 			let step = elem.step;
-			value = Utils.roundToStep( value, step );
+			value = roundToStepAsString( value, step );
 
 		}
 		if ( elem ) elem.value = value;
@@ -428,11 +425,9 @@ class SettingsControl {
 
 		let latitude = position.coords.latitude;
 		let longitude = position.coords.longitude;
-		ssettings.set( 'location', 'latitude', Utils.roundTo1( latitude ) );
-		ssettings.set( 'location', 'longitude', Utils.roundTo1( longitude ) );
+		viewer.setLatLong( latitude, longitude );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
-		viewer.setLatLong( latitude, longitude );
 
 	}
 

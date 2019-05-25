@@ -91,19 +91,19 @@ function init( window, isMobile ) {
 	LabeledStar.initStars( group );
 	DecoratedPlanet.init( solarSystem );
 
+	// Planets have to exist before we can create viewer.
 	let unixtime = time.getTime();
 	addPlanets( unixtime );
-	// DecoratedPlanet currently requires viewer to treat home planet
-	// differently, although the first time there is no home planet.
-	// Is there a neat way to finesse that?
+
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
 		1.1 * Bands.radius,
 		isMobile
 	);
-	refreshPlanets( unixtime );
+	// We didn't have a home planet when we created planets, so we
+	// have to update radii now.
+	DecoratedPlanet.updatePlanetRadii();
 
-	// has to happen after initStars and after viewer created
 	ShadowStar.init( viewer.camera );
 
 	// Create a render and set the size.
@@ -171,6 +171,10 @@ function init( window, isMobile ) {
 
 	refresh();
 
+	// Has to be done after first refresh.
+	// Planets don't have real positions till now?
+	ShadowStar.updateShadowPositions();
+
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
 	if ( ! disableMouseEvents ) {
@@ -204,9 +208,17 @@ function init( window, isMobile ) {
 
 	window.addEventListener( 'resize', onWindowResize );
 
+	viewer.addViewListener( function () {
+
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		render();
+
+	} );
+
+
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 5000 / viewer.getZoom() );
-
 
 	function addPlanets( unixtime ) {
 
@@ -720,14 +732,6 @@ function init( window, isMobile ) {
 		LabeledStar.updateStars( group );
 		labelManager.updateDisplay( true, true );
 		//refresh();
-		render();
-
-	} );
-
-	viewer.addViewListener( function () {
-
-		LabeledStar.updateStars( group );
-		labelManager.updateDisplay( true, true );
 		render();
 
 	} );

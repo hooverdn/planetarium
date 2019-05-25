@@ -93,7 +93,7 @@ let stringDescends = Text.stringDescends;
 // but 2 seems to be enough.
 let fontFactor = 2;
 let baseOpacity = 0.9;
-let baseFontSize = 24;
+let baseFontSize = 18;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
 function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData ) {

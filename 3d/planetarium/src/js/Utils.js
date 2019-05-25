@@ -319,14 +319,12 @@ class Utils {
 
 	}
 
-	static roundToStep( num, step ) {
+	static roundToStepAsString( num, step ) {
 
-		// We assume that the step is a 1/N for some N and minimize
-		// rounding error by rounding only the fractional part.
-		// This is really just a display problem.
-		let intPart = Math.round( num );
-		let fraction = num - intPart;
-		return intPart + Math.round( fraction / step ) * step;
+		// We assume that the step is of the form 10^{-digits}.
+		let digits = Math.round( Math.log( 1 / step ) / Math.LN10 );
+		//console.log( 'roundToStepAsString', num, step, digits, num.toFixed( digits ) );
+		return num.toFixed( digits );
 
 	}
 

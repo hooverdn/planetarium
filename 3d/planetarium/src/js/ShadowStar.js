@@ -81,9 +81,6 @@ class ShadowStar {
 		this.position = new Vector3();
 		this.normal = new Vector3();
 
-		// project a position at distance distance from camera
-		this.updatePositionEtc();
-
 		this.main = true;
 
 		this.name = this.planet.name;
@@ -99,8 +96,7 @@ class ShadowStar {
 	updatePositionEtc() {
 
 		// project a position at distance distance from camera
-		v3tmp.copy( this.planet.mesh.position );
-		this.localToWorld( v3tmp );
+		this.planet.getWorldPosition( v3tmp );
 
 		v3tmp2.copy( this.camera.position );
 		Utils.localToWorld( this.camera, v3tmp2 );
@@ -114,7 +110,6 @@ class ShadowStar {
 		let c = Geometry.projectToDistance( v3tmp2, v3tmp, distance );
 		v3tmp.multiplyScalar( c );
 		v3tmp.add( v3tmp2 );
-
 
 		this.position.copy( v3tmp );
 		this.radius = this.planet.radius * c;
@@ -151,6 +146,17 @@ class ShadowStar {
 
 		LabeledStar.shadows =
 			allShadows.filter( shadow => shadow.planet !== planets.moon );
+
+	}
+
+    // Has to be done after first time update so planets have a real position.
+	static updateShadowPositions() {
+
+		for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
+
+			ShadowStar.allShadows[ idx ].updatePositionEtc();
+
+		}
 
 	}
 
@@ -301,7 +307,10 @@ class ShadowStar {
 
 		if ( this.planet !== Viewer.getViewer().homePlanet ) {
 
-			this.orientLabelInner( lookAtPos, up, shortName );
+			// same as LabeledStar.prototype.orientLabel
+			let labelObj = shortName ? this.shortNameLabel : this.letterLabel;
+			labelObj.lookAt( lookAtPos, up );
+
 
 		}
 
@@ -342,7 +351,7 @@ class ShadowStar {
 
 		if ( this.planet.mesh.parent ) {
 
-			this.planet.mesh.parent.updateMatrixWorld();
+			this.planet.mesh.parent.updateWorldMatrix( true );
 			this.planet.mesh.localToWorld( vtr );
 
 		}
@@ -401,9 +410,15 @@ class ShadowStar {
 
 	}
 
-}
+	// Same as LabeledStar.prototype.getLabelReach.
+	getLabelReach( shortName ) {
 
-ShadowStar.prototype.orientLabelInner = LabeledStar.prototype.orientLabel;
-ShadowStar.prototype.getLabelReach = LabeledStar.prototype.getLabelReach;
+		let label = shortName ? this.shortNameLabel : this.letterLabel;
+
+		return this.radius + ( label ? 2 * label.labelMesh.radius : 0 );
+
+	}
+
+}
 
 export default ShadowStar;

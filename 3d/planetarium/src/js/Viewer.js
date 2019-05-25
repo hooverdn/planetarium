@@ -52,7 +52,8 @@ class Viewer {
 
 	constructor( near, far, isMobile ) {
 
-		this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
+		//this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
+		this.degreesPerPixel = 45 / 1000;
 
 
 		const fov = this.degreesPerPixel * window.innerHeight;
@@ -131,6 +132,7 @@ class Viewer {
 
 		this.camera.zoom = zoom;
 		this.updateProjectionMatrix();
+		if ( this.viewListener ) this.viewListener();
 		return zoom;
 
 	}
@@ -493,6 +495,10 @@ class Viewer {
 
 			if ( this.homePlanet && this.viewedPlanet ) {
 
+				// I don't understand why this is necessary, but
+				// otherwise there is a jerk at the next update.
+				this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
+				this.saveViewElements();
 				this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
 
 			}
@@ -573,7 +579,7 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				this.altitude * this.homePlanet.eqRadius * 1.001,
+				this.altitude * this.homePlanet.eqRadius * 1.0001,
 				0
 			);
 
@@ -589,7 +595,7 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				altitude * this.homePlanet.eqRadius * 1.001,
+				altitude * this.homePlanet.eqRadius * 1.0001,
 				0
 			);
 			this.camera.updateWorldMatrix( true );

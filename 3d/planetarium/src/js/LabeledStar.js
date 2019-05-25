@@ -355,7 +355,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let slices = 16;
+		let slices = 32;
 		let start = 0;
 		let cand = 0;
 		for ( let idx = 1; idx < slices; idx ++ ) {
@@ -499,6 +499,20 @@ class LabeledStar extends DecoratedStar {
 				// main first because it comes first when cycling through labels
 				if ( star.main ) star.computeLabelVectors( true, zoom, false, true );
 				star.computeLabelVectors( false, zoom, false, true );
+
+			}
+
+			for ( let jdx = 0; jdx < 3; jdx ++ ) {
+
+				for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+					let star = allStars[ idx ];
+
+					// main first because it comes first when cycling through labels
+					if ( star.main ) star.computeLabelVectors( true, zoom, true, true );
+					star.computeLabelVectors( false, zoom, false, true );
+
+				}
 
 			}
 
