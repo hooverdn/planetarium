@@ -252,7 +252,6 @@ class Viewer {
 		ssettings.set( 'view', 'declination', decl );
 		ssettings.set( 'view', 'rt_ascension', ra );
 
-		console.log( 'saveViewElements, cwq', this.cameraWorldQuaternion );
 		ssettings.set( 'view', 'cwq', this.cameraWorldQuaternion );
 		ssettings.set( 'view', 'pcq', this.planetCameraQuaternion );
 

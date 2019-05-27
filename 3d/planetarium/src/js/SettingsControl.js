@@ -258,29 +258,58 @@ class SettingsControl {
 
 	static applyMode( mode ) {
 
-		mode = mode || ssettings.get( 'general', 'mode' );
+		if ( mode ) {
+
+			ssettings.set( 'general', 'mode', mode );
+
+		} else {
+
+			mode = ssettings.get( 'general', 'mode' );
+
+		}
 
 		switch ( mode ) {
 
 		case 'st':
 			// turn on extra UI
-			document.getElementById( 'home-planet' ).style.display = '';
-			document.getElementById( 'altitude-row' ).style.display = '';
-			document.getElementById( 'roll-row' ).style.display = '';
-			document.getElementById( 'float-row' ).style.display = '';
+			if ( document.getElementById( 'home-planet' ) ) {
+
+				document.getElementById( 'home-planet' ).style.display = '';
+				document.getElementById( 'altitude-row' ).style.display = '';
+				document.getElementById( 'roll-row' ).style.display = '';
+				document.getElementById( 'float-row' ).style.display = '';
+
+			}
 			break;
 
 		default:
 			// stargazer mode
 			// turn off unwanted UI and set roll to 0, tracking to off?
-			document.getElementById( 'home-planet' ).style.display = 'none';
-			document.getElementById( 'altitude-row' ).style.display = 'none';
-			document.getElementById( 'roll-row' ).style.display = 'none';
-			document.getElementById( 'float-row' ).style.display = 'none';
+			if ( document.getElementById( 'home-planet' ) ) {
 
-			ssettings.set( 'location', 'altitude', 1 );
-			ssettings.set( 'location', 'float', false );
-			ssettings.set( 'view', 'roll', 0 );
+				document.getElementById( 'home-planet' ).style.display = 'none';
+				document.getElementById( 'altitude-row' ).style.display = 'none';
+				document.getElementById( 'roll-row' ).style.display = 'none';
+				document.getElementById( 'float-row' ).style.display = 'none';
+
+				ssettings.set( 'location', 'planet', 'earth' );
+				ssettings.set( 'location', 'float', false );
+				if ( viewer ) {
+
+					viewer.rotateDegrees(
+						ssettings.get( 'view', 'elevations' ),
+						ssettings.get( 'view', 'rotation' ),
+						0
+					);
+					viewer.setAltitude( 1 );
+					viewer.setHomePlanet( 'earth' );
+					Bands.bands.setPlanet( 'earth' );
+
+				}
+				SettingsControl.setViewValues();
+				SettingsControl.setLocationValues();
+
+			}
 
 		}
 
@@ -415,9 +444,14 @@ class SettingsControl {
 
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
-		SettingsControl.setNumberLogarithmic( 'location', 'altitude' );
-		SettingsControl.setBoolean( 'location', 'float' );
-		SettingsControl.setValue( 'location', 'planet' );
+
+		if ( document.getElementById( 'home-planet' ) ) {
+
+			SettingsControl.setNumberLogarithmic( 'location', 'altitude' );
+			SettingsControl.setBoolean( 'location', 'float' );
+			SettingsControl.setValue( 'location', 'planet' );
+
+		}
 
 	}
 

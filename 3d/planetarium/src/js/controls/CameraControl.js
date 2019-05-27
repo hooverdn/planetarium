@@ -54,7 +54,6 @@ var CameraControl = function ( viewer, renderer ) {
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
 	document.addEventListener( 'touchstart', touchstart, { passive: false } );
 
-	let _this = this;
 	this.dispose = function () {
 
 		document.removeEventListener( 'mousedown', mousedown, { passive: false } );
@@ -146,7 +145,16 @@ var CameraControl = function ( viewer, renderer ) {
 				localQ.z = qxyz.z;
 
 			}
+
 			camera.quaternion.premultiply( localQ );
+
+			if ( noRoll ) {
+
+				// zero out the roll part of the rotation
+				camera.rotation.reorder( 'YXZ' );
+				camera.rotation.z = 0;
+
+			}
 
 			startCoords.copy( endCoords );
 

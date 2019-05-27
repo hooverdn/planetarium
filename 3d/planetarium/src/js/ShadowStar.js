@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright 2017,2018	Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -44,29 +44,29 @@ let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
 
 /**
- *  A shadow star is a pretend star located at the point in the sphere
- *  of fixed stars on the line from the camera through an associated
- *  planet.  The shadow star of a planet carries its label, whose
- *  location is determined like that of a regular labeled star, except
- *  that the vector has to be recalculated every time the planet moves
- *  significantly.
+ *	A shadow star is a pretend star located at the point in the sphere
+ *	of fixed stars on the line from the camera through an associated
+ *	planet.	 The shadow star of a planet carries its label, whose
+ *	location is determined like that of a regular labeled star, except
+ *	that the vector has to be recalculated every time the planet moves
+ *	significantly.
  *
- *  The shadow star itself has no mesh and never appears or is added
- *  to a group.
+ *	The shadow star itself has no mesh and never appears or is added
+ *	to a group.
  *
- *  Its nominal position is a point in the sphere of fixed stars on
- *  the ray from the camera through its planet, so it needs to be
- *  refreshed every time before we compute the label position in case
- *  the camera or planet has changed position.
+ *	Its nominal position is a point in the sphere of fixed stars on
+ *	the ray from the camera through its planet, so it needs to be
+ *	refreshed every time before we compute the label position in case
+ *	the camera or planet has changed position.
  *
- *  <p>Perhaps we can refine things so we only have to recompute label
- *  positions when there has been a significant change.
+ *	<p>Perhaps we can refine things so we only have to recompute label
+ *	positions when there has been a significant change.
  */
 class ShadowStar {
 
 	/**
-	 *  @param {DecoratedPlanet} planet
-	 *  @camera camera
+	 *	@param {DecoratedPlanet} planet
+	 *	@camera camera
 	 */
 	constructor( planet, camera ) {
 
@@ -116,7 +116,7 @@ class ShadowStar {
 		this.normal.copy( this.position );
 		this.normal.normalize();
 
-		// This position is world.  Would it be less confusing to have
+		// This position is world.	Would it be less confusing to have
 		// in in planet-local coordinates?
 		//this.worldToLocal( this.position );
 
@@ -149,7 +149,7 @@ class ShadowStar {
 
 	}
 
-    // Has to be done after first time update so planets have a real position.
+	// Has to be done after first time update so planets have a real position.
 	static updateShadowPositions() {
 
 		for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
@@ -189,7 +189,7 @@ class ShadowStar {
 
 		return ! label.lastPosition ||
 			 label.lastPosition.distanceToSquared( this.position ) >=
-			     0.00001 * this.position.lengthSq();
+				 0.00001 * this.position.lengthSq();
 
 	}
 
@@ -213,7 +213,7 @@ class ShadowStar {
 
 		let f = Geometry.sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
- 			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
+			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( shortName, zoom, line ) ),
 			( entity => entity.getRadius() ),

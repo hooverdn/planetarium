@@ -85,7 +85,7 @@ input[type=button] {
   color: white;
   //background-color: #c0c0ff;
   padding: 4px 4px 4px 4px;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: normal;
   //cursor: pointer;
   text-align: center;
@@ -101,7 +101,7 @@ select {
     border: none;
     color: white;
     background-color: #7070ff;
-    font-size: 18px;
+    font-size: 22px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
@@ -109,7 +109,7 @@ select {
 
 input[type="number"] {
     -moz-appearance: textfield;
-	font-size: 18px;
+	font-size: 22px;
 	background-color: #cfcfff;
     text-align: right;
 }

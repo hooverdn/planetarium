@@ -164,7 +164,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <!-- We are duplicating onchange with oninput because IE (11)
                  does not support the latter, at least for sliders, but
-                 onchange works as expected for oninput.
+                 onchange works as expected for oninput.  Also, Chrome 
+				 (at least) uses oninput to for text entered into a number box.
               -->
             <td>
               <input type="range" id="latitude-range" min="-90" max="90" step=".1"
@@ -496,6 +497,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
+                     oninput="SC.updateTimeRate('time', 'time-rate' )"
                      onchange="SC.updateTimeRate('time', 'time-rate')"
                      >
             </td>

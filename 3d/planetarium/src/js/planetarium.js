@@ -52,6 +52,7 @@ let disablePPointerEvents = false;
 let disableMouseEvents = false;
 
 let settingsElem = null;
+let controlsElem = document.getElementById( 'controls' );
 
 const pos = new THREE.Vector3();
 
@@ -142,15 +143,16 @@ function init( window, isMobile ) {
 	// The solarSystem is in Earth's ecliptic plane because
 	// star positions are in Earth equatorial coordinates.
 
-	SettingsControl.applyMode();
 	let zoom = ssettings.get( 'view', 'zoom' );
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
+	bands.setPlanet( viewer.homePlanet );
+	viewer.setZoom( zoom );
+
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
-	bands.setPlanet( viewer.homePlanet );
-	viewer.setZoom( zoom );
+	SettingsControl.applyMode();
 
 	controls = new Controls( viewer, renderer );
 
@@ -361,6 +363,8 @@ function init( window, isMobile ) {
 
 		}
 		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+			return;
 
 		if ( event.button == 0 && event.buttons == 1 ) {
 
@@ -571,6 +575,9 @@ function init( window, isMobile ) {
 	function onDocumentMouseUp( event ) {
 
 		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+			return;
+
 		mouseUp( event, event.clientX, event.clientY );
 
 	}
@@ -586,7 +593,8 @@ function init( window, isMobile ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
+			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
+			   	 isInElem( settingsElem, event.clientX, event.clientY ) )
 				return;
 
 			downX = touches[ 0 ].pageX;
