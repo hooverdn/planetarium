@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -835,10 +835,11 @@ class Viewer {
 		// In the mobile case, assume this is a change from portrait
 		// to landscape or vice-versa.
 		// Change fov to reflect the change in vertical dimension.
-		this.camera.fov = this.degreesPerPixel * window.innerHeight;
-		//console.log( 'changed fov ' + this.camera.fov );
+		const fov = this.degreesPerPixel * window.innerHeight;
+		const aspect = window.innerWidth / window.innerHeight;
 
-		this.camera.aspect = window.innerWidth / window.innerHeight;
+		this.camera.fov = fov;
+		this.camera.aspect = aspect;
 		this.camera.updateProjectionMatrix();
 
 	}
