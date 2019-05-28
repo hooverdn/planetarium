@@ -5,4 +5,4 @@ export { default as Star, unit, distance } from './Star.js';
 export { defaultSettings } from './SSettings.js';
 export { default as Utils } from './Utils.js';
 export { default as Line3X } from './util/Line3X.js';
-export { allStars, mainStars, constellations } from './constellations.js';
+export { allStars, constellations } from './constellations.js';

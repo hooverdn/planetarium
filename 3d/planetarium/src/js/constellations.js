@@ -19,7 +19,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 3,
+		'color': 0,
 		'stars': [
 			54,
 			58,
@@ -65,7 +65,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			688,
 			903,
@@ -129,7 +129,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			158,
 			164,
@@ -188,7 +188,7 @@ let constellations =
 			'Sge',
 			'Sgr'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			11,
 			117,
@@ -264,7 +264,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			49,
 			104,
@@ -295,7 +295,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			5,
 			41,
@@ -341,7 +341,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			2,
 			81,
@@ -390,7 +390,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			832,
 			1161,
@@ -418,7 +418,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			531,
 			673,
@@ -510,7 +510,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			0,
 			22,
@@ -553,7 +553,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			7,
 			154,
@@ -580,7 +580,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			145,
 			184,
@@ -619,7 +619,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			1,
 			28,
@@ -667,7 +667,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			63,
 			71,
@@ -716,7 +716,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			3,
 			10,
@@ -778,7 +778,7 @@ let constellations =
 			'iota'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 4,
+		'color': 0,
 		'stars': [
 			89,
 			212,
@@ -827,7 +827,7 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			51,
 			93,
@@ -877,7 +877,7 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			545,
 			576,
@@ -906,7 +906,7 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			207,
 			556,
@@ -931,7 +931,7 @@ let constellations =
 			'Pic',
 			'Pup'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			105,
 			194,
@@ -961,7 +961,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			646,
 			749,
@@ -994,7 +994,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			570,
 			582,
@@ -1055,7 +1055,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			98,
 			107,
@@ -1111,7 +1111,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			12,
 			18,
@@ -1221,7 +1221,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			338,
 			394,
@@ -1250,7 +1250,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			231,
 			384,
@@ -1306,7 +1306,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			72,
 			119,
@@ -1358,7 +1358,7 @@ let constellations =
 			'Del',
 			'Peg'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			470,
 			862,
@@ -1453,7 +1453,7 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			407,
 			842,
@@ -1532,7 +1532,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 4,
+		'color': 1,
 		'stars': [
 			30,
 			57,
@@ -1568,7 +1568,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			127,
 			128,
@@ -1626,7 +1626,7 @@ let constellations =
 			'Hyi',
 			'Ret'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			433,
 			1209,
@@ -1721,7 +1721,7 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			135,
 			146,
@@ -1754,7 +1754,7 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			190,
 			346,
@@ -1783,7 +1783,7 @@ let constellations =
 			'Cyg',
 			'Peg'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			383,
 			598,
@@ -1880,7 +1880,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			402,
 			623,
@@ -1912,7 +1912,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			99,
 			132,
@@ -1947,7 +1947,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			102,
 			123,
@@ -2033,7 +2033,7 @@ let constellations =
 			'LMi',
 			'UMa'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			199,
 			414,
@@ -2070,7 +2070,7 @@ let constellations =
 			'delta^2',
 			'zeta^1'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			4,
 			221,
@@ -2103,7 +2103,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			1187,
 			1245,
@@ -2128,7 +2128,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			975,
 			995,
@@ -2195,7 +2195,7 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			113,
 			182,
@@ -2251,7 +2251,7 @@ let constellations =
 			'Pav',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			373,
 			594,
@@ -2352,7 +2352,7 @@ let constellations =
 			'pi^5',
 			'pi^6'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			6,
 			8,
@@ -2447,7 +2447,7 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			82,
 			87,
@@ -2500,7 +2500,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 2,
+		'color': 1,
 		'stars': [
 			35,
 			60,
@@ -2550,7 +2550,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			84,
 			236,
@@ -2588,7 +2588,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			218,
 			437,
@@ -2617,7 +2617,7 @@ let constellations =
 			'Peg',
 			'Tri'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			334,
 			360,
@@ -2666,7 +2666,7 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			17,
 			613,
@@ -2741,7 +2741,7 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			350,
 			495,
@@ -2767,7 +2767,7 @@ let constellations =
 			'Hyi',
 			'Men'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			241,
 			427,
@@ -2845,7 +2845,7 @@ let constellations =
 			'Sco',
 			'Tel'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			34,
 			52,
@@ -2899,7 +2899,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			15,
 			25,
@@ -2943,7 +2943,7 @@ let constellations =
 			'Phe',
 			'PsA'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			712,
 			780,
@@ -2973,7 +2973,7 @@ let constellations =
 			'Sgr',
 			'Ser'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			431,
 			632,
@@ -3014,7 +3014,7 @@ let constellations =
 			'Vir',
 			'Vul'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			103,
 			215,
@@ -3050,7 +3050,7 @@ let constellations =
 			'Hya',
 			'Leo'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			879,
 			1251,
@@ -3077,7 +3077,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 0,
+		'color': 4,
 		'stars': [
 			13,
 			27,
@@ -3159,8 +3159,8 @@ let constellations =
 		'gen': 'Trianguli',
 		'labelPos': [
 			{
-				'latitude': 34.5,
-				'longitude': 27
+				'latitude': 36,
+				'longitude': 28
 			}
 		],
 		'main': [
@@ -3231,7 +3231,7 @@ let constellations =
 			'Oct',
 			'Phe'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			148,
 			510,
@@ -3323,7 +3323,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			46,
 			55,
@@ -3356,7 +3356,7 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			32,
 			43,
@@ -3388,7 +3388,7 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			14,
 			120,
@@ -3441,7 +3441,7 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			388,
 			401,
@@ -3471,7 +3471,7 @@ let constellations =
 			'Peg',
 			'Sge'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			837,
 			969,
@@ -3666,31 +3666,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '9',
 		'bsNo': '2491',
-		'serialNo': 0,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 0,
+		'label': {
 			'vtr': {
-				'x': 0.135,
-				'y': 0.9392,
-				'z': - 0.3157
+				'x': - 0.0573,
+				'y': 0.9576,
+				'z': - 0.2823
 			},
 			'orthogVtr': {
-				'x': - 0.9723,
-				'y': 0.1868,
-				'z': 0.1401
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3221,
-				'y': 0.8847,
-				'z': - 0.3369
-			},
-			'orthogVtr': {
-				'x': - 0.9273,
-				'y': 0.3665,
-				'z': 0.0759
+				'x': - 0.98,
+				'y': 0,
+				'z': 0.199
 			},
 			'minZoom': 0.5
 		}
@@ -3704,31 +3691,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '2326',
-		'serialNo': 1,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 1,
+		'label': {
 			'vtr': {
-				'x': 0.3025,
-				'y': 0.5597,
-				'z': - 0.7715
+				'x': 0.4823,
+				'y': 0.5037,
+				'z': - 0.7167
 			},
 			'orthogVtr': {
-				'x': - 0.951,
-				'y': 0.2318,
-				'z': - 0.2047
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3025,
-				'y': 0.5597,
-				'z': - 0.7715
-			},
-			'orthogVtr': {
-				'x': - 0.951,
-				'y': 0.2318,
-				'z': - 0.2047
+				'x': - 0.8737,
+				'y': 0.3366,
+				'z': - 0.3513
 			},
 			'minZoom': 0.5
 		}
@@ -3742,31 +3716,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '16',
 		'bsNo': '5340',
-		'serialNo': 2,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 2,
+		'label': {
 			'vtr': {
-				'x': - 0.2052,
-				'y': 0.6682,
-				'z': - 0.7151
+				'x': - 0.316,
+				'y': 0.525,
+				'z': - 0.7903
 			},
 			'orthogVtr': {
-				'x': 0.5881,
-				'y': 0.6682,
-				'z': 0.4557
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2052,
-				'y': 0.6682,
-				'z': - 0.7151
-			},
-			'orthogVtr': {
-				'x': 0.5881,
-				'y': 0.6682,
-				'z': 0.4557
+				'x': 0.5368,
+				'y': 0.7857,
+				'z': 0.3074
 			},
 			'minZoom': 0.5
 		}
@@ -3780,31 +3741,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5459',
-		'serialNo': 3,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 3,
+		'label': {
 			'vtr': {
+				'x': - 0.0155,
+				'y': 0.3438,
+				'z': 0.9389
+			},
+			'orthogVtr': {
 				'x': 0.9284,
 				'y': - 0.3438,
 				'z': 0.1413
-			},
-			'orthogVtr': {
-				'x': 0.0155,
-				'y': - 0.3438,
-				'z': - 0.9389
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9284,
-				'y': - 0.3438,
-				'z': 0.1413
-			},
-			'orthogVtr': {
-				'x': 0.0155,
-				'y': - 0.3438,
-				'z': - 0.9389
 			},
 			'minZoom': 0.5
 		}
@@ -3820,29 +3768,16 @@ let allStars =
 		'bsNo': '7001',
 		'main': true,
 		'serialNo': 4,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4719,
-				'y': 0.72,
-				'z': - 0.5088
+				'x': - 0.2926,
+				'y': 0.7644,
+				'z': - 0.5746
 			},
 			'orthogVtr': {
-				'x': 0.8724,
-				'y': 0.2982,
-				'z': - 0.3872
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4719,
-				'y': 0.72,
-				'z': - 0.5088
-			},
-			'orthogVtr': {
-				'x': 0.8724,
-				'y': 0.2982,
-				'z': - 0.3872
+				'x': 0.9477,
+				'y': 0.152,
+				'z': - 0.2805
 			},
 			'minZoom': 0.5
 		}
@@ -3856,31 +3791,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '13',
 		'bsNo': '1708',
-		'serialNo': 5,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 5,
+		'label': {
 			'vtr': {
-				'x': - 0.1311,
-				'y': 0.6945,
-				'z': 0.7074
+				'x': 0.2551,
+				'y': 0.6417,
+				'z': 0.7233
 			},
 			'orthogVtr': {
-				'x': - 0.9833,
-				'y': 0,
-				'z': - 0.1822
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0632,
-				'y': 0.6812,
-				'z': 0.7294
-			},
-			'orthogVtr': {
-				'x': - 0.9899,
-				'y': 0.1355,
-				'z': - 0.0407
+				'x': - 0.9586,
+				'y': 0.2658,
+				'z': 0.1024
 			},
 			'minZoom': 0.5
 		}
@@ -3896,7 +3818,7 @@ let allStars =
 		'bsNo': '1713',
 		'main': true,
 		'serialNo': 6,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.568,
 				'y': - 0.823,
@@ -3906,19 +3828,6 @@ let allStars =
 				'x': 0.8005,
 				'y': - 0.5499,
 				'z': 0.2383
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7132,
-				'y': - 0.6999,
-				'z': - 0.038
-			},
-			'orthogVtr': {
-				'x': 0.6743,
-				'y': - 0.6999,
-				'z': 0.2354
 			},
 			'minZoom': 0.5
 		}
@@ -3932,22 +3841,9 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '10',
 		'bsNo': '2943',
-		'serialNo': 7,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.4715,
-				'y': - 0.8281,
-				'z': - 0.3032
-			},
-			'orthogVtr': {
-				'x': 0.7745,
-				'y': 0.5533,
-				'z': - 0.3066
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 7,
+		'label': {
 			'vtr': {
 				'x': 0.4715,
 				'y': - 0.8281,
@@ -3972,29 +3868,16 @@ let allStars =
 		'bsNo': '2061',
 		'main': true,
 		'serialNo': 8,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1929,
-				'y': - 0.9726,
-				'z': - 0.1298
+				'x': - 0.9229,
+				'y': - 0.3795,
+				'z': - 0.065
 			},
 			'orthogVtr': {
-				'x': 0.9811,
-				'y': - 0.1935,
-				'z': - 0.0086
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8301,
-				'y': - 0.5509,
-				'z': - 0.0857
-			},
-			'orthogVtr': {
-				'x': 0.5573,
-				'y': - 0.8245,
-				'z': - 0.0978
+				'x': 0.3846,
+				'y': - 0.9162,
+				'z': - 0.1127
 			},
 			'minZoom': 0.5
 		}
@@ -4008,9 +3891,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '472',
-		'serialNo': 9,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 9,
+		'label': {
 			'vtr': {
 				'x': - 0.0921,
 				'y': 0.2076,
@@ -4020,19 +3903,6 @@ let allStars =
 				'x': - 0.865,
 				'y': - 0.5012,
 				'z': - 0.025
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2591,
-				'y': 0.1058,
-				'z': - 0.96
-			},
-			'orthogVtr': {
-				'x': - 0.8304,
-				'y': - 0.532,
-				'z': 0.1655
 			},
 			'minZoom': 0.5
 		}
@@ -4046,31 +3916,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5267',
-		'serialNo': 10,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 10,
+		'label': {
 			'vtr': {
-				'x': - 0.7641,
-				'y': 0.1887,
-				'z': - 0.6168
+				'x': - 0.364,
+				'y': - 0.0962,
+				'z': - 0.9264
 			},
 			'orthogVtr': {
-				'x': - 0.4884,
-				'y': 0.4555,
-				'z': 0.7443
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7641,
-				'y': 0.1887,
-				'z': - 0.6168
-			},
-			'orthogVtr': {
-				'x': - 0.4884,
-				'y': 0.4555,
-				'z': 0.7443
+				'x': - 0.8306,
+				'y': 0.4836,
+				'z': 0.2762
 			},
 			'minZoom': 0.5
 		}
@@ -4084,22 +3941,9 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '53',
 		'bsNo': '7557',
-		'serialNo': 11,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6944,
-				'y': - 0.5489,
-				'z': 0.4653
-			},
-			'orthogVtr': {
-				'x': - 0.5513,
-				'y': 0.8214,
-				'z': 0.1461
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 11,
+		'label': {
 			'vtr': {
 				'x': - 0.4306,
 				'y': - 0.8214,
@@ -4122,31 +3966,18 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4730',
-		'serialNo': 12,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 12,
+		'label': {
 			'vtr': {
-				'x': - 0.67,
-				'y': 0.3749,
-				'z': 0.6407
+				'x': - 0.2281,
+				'y': 0.1725,
+				'z': 0.9582
 			},
 			'orthogVtr': {
-				'x': 0.5922,
-				'y': - 0.2505,
-				'z': 0.7659
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.67,
-				'y': 0.3749,
-				'z': 0.6407
-			},
-			'orthogVtr': {
-				'x': 0.5922,
-				'y': - 0.2505,
-				'z': 0.7659
+				'x': 0.8646,
+				'y': - 0.4166,
+				'z': 0.2808
 			},
 			'minZoom': 0.5
 		}
@@ -4161,31 +3992,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '87',
 		'bsNo': '1457',
-		'serialNo': 13,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 13,
+		'label': {
 			'vtr': {
-				'x': - 0.935,
-				'y': 0,
-				'z': - 0.3546
+				'x': - 0.9367,
+				'y': 0.187,
+				'z': - 0.2959
 			},
 			'orthogVtr': {
-				'x': 0.101,
-				'y': - 0.9586,
-				'z': - 0.2662
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.935,
-				'y': 0,
-				'z': - 0.3546
-			},
-			'orthogVtr': {
-				'x': 0.101,
-				'y': - 0.9586,
-				'z': - 0.2662
+				'x': - 0.0834,
+				'y': - 0.9402,
+				'z': - 0.3303
 			},
 			'minZoom': 0.5
 		}
@@ -4199,9 +4017,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '67',
 		'bsNo': '5056',
-		'serialNo': 14,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 14,
+		'label': {
 			'vtr': {
 				'x': - 0.406,
 				'y': 0.5449,
@@ -4211,19 +4029,6 @@ let allStars =
 				'x': 0.053,
 				'y': 0.8155,
 				'z': 0.5763
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4085,
-				'y': 0.3753,
-				'z': - 0.832
-			},
-			'orthogVtr': {
-				'x': - 0.0272,
-				'y': 0.9061,
-				'z': 0.4221
 			},
 			'minZoom': 0.5
 		}
@@ -4237,22 +4042,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '21',
 		'bsNo': '6134',
-		'serialNo': 15,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6746,
-				'y': 0.4973,
-				'z': 0.5456
-			},
-			'orthogVtr': {
-				'x': 0.6548,
-				'y': - 0.7443,
-				'z': - 0.1312
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 15,
+		'label': {
 			'vtr': {
 				'x': 0.6746,
 				'y': 0.4973,
@@ -4275,22 +4067,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '78',
 		'bsNo': '2990',
-		'serialNo': 16,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.2101,
-				'y': - 0.8831,
-				'z': - 0.4195
-			},
-			'orthogVtr': {
-				'x': 0.8942,
-				'y': 0,
-				'z': - 0.4478
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 16,
+		'label': {
 			'vtr': {
 				'x': - 0.6268,
 				'y': 0.4906,
@@ -4313,22 +4092,9 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '24',
 		'bsNo': '8728',
-		'serialNo': 17,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.5423,
-				'y': 0.7235,
-				'z': - 0.4273
-			},
-			'orthogVtr': {
-				'x': - 0.044,
-				'y': - 0.4834,
-				'z': - 0.8743
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 17,
+		'label': {
 			'vtr': {
 				'x': 0.4265,
 				'y': 0.333,
@@ -4351,31 +4117,18 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4853',
-		'serialNo': 18,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 18,
+		'label': {
 			'vtr': {
-				'x': - 0.7465,
-				'y': 0.3559,
-				'z': - 0.5621
+				'x': - 0.5183,
+				'y': 0.1926,
+				'z': - 0.8332
 			},
 			'orthogVtr': {
-				'x': - 0.4479,
-				'y': 0.3559,
-				'z': 0.8202
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7465,
-				'y': 0.3559,
-				'z': - 0.5621
-			},
-			'orthogVtr': {
-				'x': - 0.4479,
-				'y': 0.3559,
-				'z': 0.8202
+				'x': - 0.6995,
+				'y': 0.465,
+				'z': 0.5426
 			},
 			'minZoom': 0.5
 		}
@@ -4392,29 +4145,16 @@ let allStars =
 		'labelAngle': 80,
 		'main': true,
 		'serialNo': 19,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.587,
-				'y': 0.6922,
-				'z': - 0.4198
+				'x': - 0.6555,
+				'y': - 0.1371,
+				'z': 0.7426
 			},
 			'orthogVtr': {
-				'x': 0.6685,
-				'y': 0.1221,
-				'z': - 0.7336
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.587,
-				'y': 0.6922,
-				'z': - 0.4198
-			},
-			'orthogVtr': {
-				'x': 0.6685,
-				'y': 0.1221,
-				'z': - 0.7336
+				'x': - 0.6015,
+				'y': 0.6894,
+				'z': - 0.4037
 			},
 			'minZoom': 0.5
 		}
@@ -4428,31 +4168,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5460',
-		'serialNo': 20,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 20,
+		'label': {
 			'vtr': {
-				'x': 0.0155,
-				'y': - 0.3438,
-				'z': - 0.9389
+				'x': 0.3696,
+				'y': - 0.4492,
+				'z': - 0.8134
 			},
 			'orthogVtr': {
-				'x': - 0.9284,
-				'y': 0.3438,
-				'z': - 0.1413
-			}
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0155,
-				'y': - 0.3438,
-				'z': - 0.9389
+				'x': - 0.8517,
+				'y': 0.1861,
+				'z': - 0.4898
 			},
-			'orthogVtr': {
-				'x': - 0.9284,
-				'y': 0.3438,
-				'z': - 0.1413
-			}
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -4466,29 +4195,16 @@ let allStars =
 		'bsNo': '3982',
 		'main': true,
 		'serialNo': 21,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0882,
-				'y': 0.9598,
-				'z': 0.2665
+				'x': - 0.1064,
+				'y': 0.8137,
+				'z': 0.5715
 			},
 			'orthogVtr': {
-				'x': - 0.491,
-				'y': - 0.1909,
-				'z': 0.85
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1994,
-				'y': 0.692,
-				'z': 0.6938
-			},
-			'orthogVtr': {
-				'x': - 0.4573,
-				'y': - 0.692,
-				'z': 0.5586
+				'x': - 0.4874,
+				'y': - 0.5437,
+				'z': 0.6833
 			},
 			'minZoom': 0.5
 		}
@@ -4502,31 +4218,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '21',
 		'bsNo': '2618',
-		'serialNo': 22,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 22,
+		'label': {
 			'vtr': {
-				'x': 0.7713,
-				'y': - 0.6184,
-				'z': 0.1504
+				'x': 0.6402,
+				'y': - 0.7272,
+				'z': 0.2475
 			},
 			'orthogVtr': {
-				'x': 0.5958,
-				'y': 0.6184,
-				'z': - 0.5124
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7713,
-				'y': - 0.6184,
-				'z': 0.1504
-			},
-			'orthogVtr': {
-				'x': 0.5958,
-				'y': 0.6184,
-				'z': - 0.5124
+				'x': 0.7348,
+				'y': 0.4859,
+				'z': - 0.4732
 			},
 			'minZoom': 0.5
 		}
@@ -4540,22 +4243,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '66',
 		'bsNo': '2891',
-		'serialNo': 23,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.914,
-				'y': 0,
-				'z': 0.4056
-			},
-			'orthogVtr': {
-				'x': - 0.214,
-				'y': - 0.8494,
-				'z': - 0.4823
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 23,
+		'label': {
 			'vtr': {
 				'x': 0.214,
 				'y': 0.8494,
@@ -4578,31 +4268,18 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4763',
-		'serialNo': 24,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 24,
+		'label': {
 			'vtr': {
-				'x': - 0.8226,
-				'y': 0.5003,
-				'z': - 0.2703
+				'x': - 0.4478,
+				'y': 0.2072,
+				'z': - 0.8698
 			},
 			'orthogVtr': {
-				'x': - 0.1893,
-				'y': 0.2072,
-				'z': 0.9598
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8226,
+				'x': - 0.7155,
 				'y': 0.5003,
-				'z': - 0.2703
-			},
-			'orthogVtr': {
-				'x': - 0.1893,
-				'y': 0.2072,
-				'z': 0.9598
+				'z': 0.4876
 			},
 			'minZoom': 0.5
 		}
@@ -4616,31 +4293,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '35',
 		'bsNo': '6527',
-		'serialNo': 25,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 25,
+		'label': {
 			'vtr': {
-				'x': 0.7897,
-				'y': 0.4431,
-				'z': 0.4244
+				'x': 0.129,
+				'y': 0.7822,
+				'z': 0.6096
 			},
 			'orthogVtr': {
-				'x': 0.6073,
-				'y': - 0.6631,
-				'z': - 0.4377
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7897,
-				'y': 0.4431,
-				'z': 0.4244
-			},
-			'orthogVtr': {
-				'x': 0.6073,
-				'y': - 0.6631,
-				'z': - 0.4377
+				'x': 0.9878,
+				'y': - 0.1556,
+				'z': - 0.0094
 			},
 			'minZoom': 0.5
 		}
@@ -4656,29 +4320,16 @@ let allStars =
 		'bsNo': '1790',
 		'main': true,
 		'serialNo': 26,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9075,
-				'y': 0.3803,
-				'z': 0.1782
+				'x': 0.5359,
+				'y': 0.8264,
+				'z': 0.173
 			},
 			'orthogVtr': {
-				'x': - 0.3936,
-				'y': 0.9182,
-				'z': 0.0448
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9891,
-				'y': 0,
-				'z': 0.1475
-			},
-			'orthogVtr': {
-				'x': - 0.0163,
-				'y': 0.9938,
-				'z': 0.1096
+				'x': - 0.8315,
+				'y': 0.5522,
+				'z': - 0.0617
 			},
 			'minZoom': 0.5
 		}
@@ -4693,31 +4344,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '112',
 		'bsNo': '1791',
-		'serialNo': 27,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 27,
+		'label': {
 			'vtr': {
-				'x': - 0.8912,
-				'y': 0.4389,
-				'z': 0.1143
+				'x': - 0.9841,
+				'y': 0.1713,
+				'z': - 0.0465
 			},
 			'orthogVtr': {
-				'x': - 0.4361,
-				'y': - 0.7602,
-				'z': - 0.4815
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8912,
-				'y': 0.4389,
-				'z': 0.1143
-			},
-			'orthogVtr': {
-				'x': - 0.4361,
-				'y': - 0.7602,
-				'z': - 0.4815
+				'x': - 0.1265,
+				'y': - 0.8609,
+				'z': - 0.4927
 			},
 			'minZoom': 0.5
 		}
@@ -4731,31 +4369,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3685',
-		'serialNo': 28,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 28,
+		'label': {
 			'vtr': {
-				'x': - 0.9422,
-				'y': 0.1919,
-				'z': 0.2748
+				'x': - 0.9658,
+				'y': 0.2443,
+				'z': 0.0874
 			},
 			'orthogVtr': {
-				'x': 0.2138,
-				'y': - 0.2872,
-				'z': 0.9337
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9422,
-				'y': 0.1919,
-				'z': 0.2748
-			},
-			'orthogVtr': {
-				'x': 0.2138,
-				'y': - 0.2872,
-				'z': 0.9337
+				'x': 0.0259,
+				'y': - 0.2443,
+				'z': 0.9694
 			},
 			'minZoom': 0.5
 		}
@@ -4771,20 +4396,7 @@ let allStars =
 		'bsNo': '1903',
 		'main': true,
 		'serialNo': 29,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.5511,
-				'y': 0.8313,
-				'z': - 0.0726
-			},
-			'orthogVtr': {
-				'x': - 0.8285,
-				'y': - 0.5555,
-				'z': - 0.0714
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5511,
 				'y': 0.8313,
@@ -4807,31 +4419,18 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8425',
-		'serialNo': 30,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 30,
+		'label': {
 			'vtr': {
-				'x': - 0.4644,
-				'y': 0,
-				'z': 0.8856
+				'x': - 0.7453,
+				'y': - 0.3797,
+				'z': 0.5481
 			},
 			'orthogVtr': {
-				'x': 0.6464,
-				'y': 0.6835,
-				'z': 0.339
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5816,
-				'y': - 0.1333,
-				'z': 0.8025
-			},
-			'orthogVtr': {
-				'x': 0.5434,
-				'y': 0.6704,
-				'z': 0.5052
+				'x': 0.2795,
+				'y': 0.5683,
+				'z': 0.7739
 			},
 			'minZoom': 0.5
 		}
@@ -4847,7 +4446,7 @@ let allStars =
 		'bsNo': '1948',
 		'main': true,
 		'serialNo': 31,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5515,
 				'y': 0.831,
@@ -4858,20 +4457,7 @@ let allStars =
 				'y': - 0.5553,
 				'z': - 0.0479
 			},
-			'minZoom': 1.3
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5515,
-				'y': 0.831,
-				'z': - 0.0724
-			},
-			'orthogVtr': {
-				'x': - 0.8303,
-				'y': - 0.5553,
-				'z': - 0.0479
-			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -4883,22 +4469,9 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3207',
-		'serialNo': 32,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6276,
-				'y': - 0.2591,
-				'z': 0.7342
-			},
-			'orthogVtr': {
-				'x': 0.6882,
-				'y': - 0.6255,
-				'z': 0.3676
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 32,
+		'label': {
 			'vtr': {
 				'x': - 0.6276,
 				'y': - 0.2591,
@@ -4921,31 +4494,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '77',
 		'bsNo': '4905',
-		'serialNo': 33,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 33,
+		'label': {
 			'vtr': {
-				'x': - 0.6437,
-				'y': - 0.3117,
-				'z': - 0.6989
+				'x': 0.4012,
+				'y': 0.3967,
+				'z': - 0.8256
 			},
 			'orthogVtr': {
-				'x': 0.5371,
-				'y': 0.4665,
-				'z': - 0.7028
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6437,
-				'y': - 0.3117,
-				'z': - 0.6989
-			},
-			'orthogVtr': {
-				'x': 0.5371,
-				'y': 0.4665,
-				'z': - 0.7028
+				'x': 0.7361,
+				'y': 0.3967,
+				'z': 0.5484
 			},
 			'minZoom': 0.5
 		}
@@ -4961,29 +4521,16 @@ let allStars =
 		'bsNo': '6879',
 		'main': true,
 		'serialNo': 34,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6588,
-				'y': 0.5837,
-				'z': 0.4747
+				'x': - 0.3228,
+				'y': 0.7626,
+				'z': 0.5606
 			},
 			'orthogVtr': {
-				'x': 0.7468,
-				'y': 0.5837,
-				'z': 0.3188
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6588,
-				'y': 0.5837,
-				'z': 0.4747
-			},
-			'orthogVtr': {
-				'x': 0.7468,
-				'y': 0.5837,
-				'z': 0.3188
+				'x': 0.9421,
+				'y': 0.3159,
+				'z': 0.1129
 			},
 			'minZoom': 0.5
 		}
@@ -4997,31 +4544,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '33',
 		'bsNo': '1017',
-		'serialNo': 35,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 35,
+		'label': {
 			'vtr': {
-				'x': - 0.7401,
-				'y': 0.5948,
-				'z': 0.3137
+				'x': - 0.9047,
+				'y': 0.2464,
+				'z': - 0.3476
 			},
 			'orthogVtr': {
-				'x': - 0.5394,
-				'y': - 0.2464,
-				'z': - 0.8052
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7401,
-				'y': 0.5948,
-				'z': 0.3137
-			},
-			'orthogVtr': {
-				'x': - 0.5394,
-				'y': - 0.2464,
-				'z': - 0.8052
+				'x': 0.1419,
+				'y': - 0.5948,
+				'z': - 0.7912
 			},
 			'minZoom': 0.5
 		}
@@ -5035,31 +4569,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '50',
 		'bsNo': '4301',
-		'serialNo': 36,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 36,
+		'label': {
 			'vtr': {
-				'x': - 0.4007,
-				'y': - 0.0926,
-				'z': 0.9115
+				'x': - 0.7731,
+				'y': - 0.3357,
+				'z': 0.5382
 			},
 			'orthogVtr': {
-				'x': - 0.7918,
-				'y': - 0.4656,
-				'z': - 0.3954
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4007,
-				'y': - 0.0926,
-				'z': 0.9115
-			},
-			'orthogVtr': {
-				'x': - 0.7918,
-				'y': - 0.4656,
-				'z': - 0.3954
+				'x': - 0.4357,
+				'y': - 0.3357,
+				'z': - 0.8351
 			},
 			'minZoom': 0.5
 		}
@@ -5073,22 +4594,9 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '25',
 		'bsNo': '2693',
-		'serialNo': 37,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.8316,
-				'y': 0.3427,
-				'z': - 0.437
-			},
-			'orthogVtr': {
-				'x': - 0.4875,
-				'y': 0.8274,
-				'z': - 0.2789
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 37,
+		'label': {
 			'vtr': {
 				'x': 0.8316,
 				'y': 0.3427,
@@ -5111,22 +4619,9 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '85',
 		'bsNo': '5191',
-		'serialNo': 38,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.5727,
-				'y': - 0.6405,
-				'z': 0.5116
-			},
-			'orthogVtr': {
-				'x': - 0.5778,
-				'y': - 0.1274,
-				'z': - 0.8062
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 38,
+		'label': {
 			'vtr': {
 				'x': - 0.5727,
 				'y': - 0.6405,
@@ -5149,31 +4644,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6553',
-		'serialNo': 39,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 39,
+		'label': {
 			'vtr': {
-				'x': 0.0637,
-				'y': - 0.7312,
-				'z': - 0.6791
+				'x': - 0.3221,
+				'y': - 0.6756,
+				'z': - 0.6632
 			},
 			'orthogVtr': {
-				'x': - 0.9956,
-				'y': 0,
-				'z': - 0.0934
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0637,
-				'y': - 0.7312,
-				'z': - 0.6791
-			},
-			'orthogVtr': {
-				'x': - 0.9956,
-				'y': 0,
-				'z': - 0.0934
+				'x': - 0.9442,
+				'y': 0.2798,
+				'z': 0.1736
 			},
 			'minZoom': 0.5
 		}
@@ -5187,31 +4669,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3307',
-		'serialNo': 40,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 40,
+		'label': {
 			'vtr': {
-				'x': 0.5034,
-				'y': - 0.5065,
-				'z': 0.7
+				'x': 0.8696,
+				'y': - 0.4211,
+				'z': 0.2577
 			},
 			'orthogVtr': {
-				'x': 0.8119,
-				'y': 0,
-				'z': - 0.5838
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5034,
-				'y': - 0.5065,
-				'z': 0.7
-			},
-			'orthogVtr': {
-				'x': 0.8119,
-				'y': 0,
-				'z': - 0.5838
+				'x': 0.3954,
+				'y': 0.2814,
+				'z': - 0.8744
 			},
 			'minZoom': 0.5
 		}
@@ -5225,31 +4694,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '34',
 		'bsNo': '2088',
-		'serialNo': 41,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 41,
+		'label': {
 			'vtr': {
-				'x': 0.1927,
-				'y': - 0.6941,
-				'z': - 0.6936
+				'x': - 0.8328,
+				'y': - 0.3932,
+				'z': - 0.3896
 			},
 			'orthogVtr': {
-				'x': 0.9813,
-				'y': 0.1381,
-				'z': 0.1344
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1927,
-				'y': - 0.6941,
-				'z': - 0.6936
-			},
-			'orthogVtr': {
-				'x': 0.9813,
-				'y': 0.1381,
-				'z': 0.1344
+				'x': 0.5535,
+				'y': - 0.5885,
+				'z': - 0.5894
 			},
 			'minZoom': 0.5
 		}
@@ -5263,31 +4719,18 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '6217',
-		'serialNo': 42,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 42,
+		'label': {
 			'vtr': {
-				'x': 0.1076,
-				'y': 0.3302,
-				'z': 0.9378
+				'x': - 0.2788,
+				'y': 0.3574,
+				'z': 0.8914
 			},
 			'orthogVtr': {
-				'x': 0.9884,
-				'y': - 0.1368,
-				'z': - 0.0653
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1076,
-				'y': 0.3302,
-				'z': 0.9378
-			},
-			'orthogVtr': {
-				'x': 0.9884,
-				'y': - 0.1368,
-				'z': - 0.0653
+				'x': 0.9544,
+				'y': 0,
+				'z': 0.2985
 			},
 			'minZoom': 0.5
 		}
@@ -5301,31 +4744,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3485',
-		'serialNo': 43,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 43,
+		'label': {
 			'vtr': {
-				'x': 0.842,
-				'y': - 0.1125,
-				'z': - 0.5276
+				'x': 0.4878,
+				'y': 0.2208,
+				'z': - 0.8446
 			},
 			'orthogVtr': {
-				'x': - 0.3822,
-				'y': 0.5658,
-				'z': - 0.7306
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.842,
-				'y': - 0.1125,
-				'z': - 0.5276
-			},
-			'orthogVtr': {
-				'x': - 0.3822,
-				'y': 0.5658,
-				'z': - 0.7306
+				'x': - 0.7856,
+				'y': 0.5329,
+				'z': - 0.3144
 			},
 			'minZoom': 0.5
 		}
@@ -5339,31 +4769,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '24',
 		'bsNo': '2421',
-		'serialNo': 44,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 44,
+		'label': {
 			'vtr': {
-				'x': - 0.7933,
-				'y': 0.533,
-				'z': 0.2943
+				'x': - 0.5082,
+				'y': 0.7977,
+				'z': 0.3246
 			},
 			'orthogVtr': {
-				'x': - 0.5871,
-				'y': - 0.7977,
-				'z': - 0.1377
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7933,
-				'y': 0.533,
-				'z': 0.2943
-			},
-			'orthogVtr': {
-				'x': - 0.5871,
-				'y': - 0.7977,
-				'z': - 0.1377
+				'x': - 0.846,
+				'y': - 0.533,
+				'z': - 0.0146
 			},
 			'minZoom': 0.5
 		}
@@ -5377,31 +4794,18 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7790',
-		'serialNo': 45,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 45,
+		'label': {
 			'vtr': {
-				'x': - 0.7686,
-				'y': - 0.5075,
-				'z': - 0.3895
+				'x': - 0.944,
+				'y': - 0.3052,
+				'z': 0.1257
 			},
 			'orthogVtr': {
-				'x': - 0.5488,
-				'y': 0.2102,
-				'z': 0.8091
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7686,
-				'y': - 0.5075,
-				'z': - 0.3895
-			},
-			'orthogVtr': {
-				'x': - 0.5488,
-				'y': 0.2102,
-				'z': 0.8091
+				'x': - 0.0293,
+				'y': 0.4567,
+				'z': 0.8891
 			},
 			'minZoom': 0.5
 		}
@@ -5418,29 +4822,16 @@ let allStars =
 		'labelAngle': - 120,
 		'main': true,
 		'serialNo': 46,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.2856,
-				'y': - 0.01,
-				'z': - 0.9583
+				'x': 0.4083,
+				'y': - 0.0106,
+				'z': - 0.9128
 			},
 			'orthogVtr': {
-				'x': 0.9583,
-				'y': - 0.0058,
-				'z': 0.2857
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2856,
-				'y': - 0.01,
-				'z': - 0.9583
-			},
-			'orthogVtr': {
-				'x': 0.9583,
-				'y': - 0.0058,
-				'z': 0.2857
+				'x': 0.9128,
+				'y': - 0.0044,
+				'z': 0.4083
 			},
 			'minZoom': 0.5
 		}
@@ -5454,31 +4845,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '2',
 		'bsNo': '2294',
-		'serialNo': 47,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 47,
+		'label': {
 			'vtr': {
-				'x': - 0.0316,
-				'y': 0.9512,
-				'z': - 0.3069
+				'x': 0.6811,
+				'y': 0.6726,
+				'z': - 0.2893
 			},
 			'orthogVtr': {
-				'x': - 0.9948,
-				'y': 0,
-				'z': 0.1023
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.225,
-				'y': 0.9329,
-				'z': - 0.2811
-			},
-			'orthogVtr': {
-				'x': - 0.9695,
-				'y': - 0.1856,
-				'z': 0.1602
+				'x': - 0.7257,
+				'y': 0.6726,
+				'z': - 0.1447
 			},
 			'minZoom': 0.5
 		}
@@ -5492,22 +4870,9 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '30',
 		'bsNo': '3748',
-		'serialNo': 48,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.5773,
-				'y': - 0.5491,
-				'z': - 0.6043
-			},
-			'orthogVtr': {
-				'x': 0.2415,
-				'y': 0.8218,
-				'z': - 0.516
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 48,
+		'label': {
 			'vtr': {
 				'x': 0.5773,
 				'y': - 0.5491,
@@ -5530,31 +4895,18 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '13',
 		'bsNo': '617',
-		'serialNo': 49,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 49,
+		'label': {
 			'vtr': {
-				'x': 0.1357,
-				'y': 0.6483,
-				'z': 0.7492
-			},
-			'orthogVtr': {
-				'x': - 0.6145,
-				'y': 0.6483,
-				'z': - 0.4496
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.253,
+				'x': - 0.6292,
 				'y': 0.5093,
-				'z': 0.8225
+				'z': - 0.5871
 			},
 			'orthogVtr': {
-				'x': - 0.5762,
-				'y': 0.7623,
-				'z': - 0.2948
+				'x': - 0.0132,
+				'y': - 0.7623,
+				'z': - 0.6471
 			},
 			'minZoom': 0.5
 		}
@@ -5570,29 +4922,16 @@ let allStars =
 		'bsNo': '4057',
 		'main': true,
 		'serialNo': 50,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4879,
-				'y': - 0.7826,
-				'z': 0.3867
-			},
-			'orthogVtr': {
-				'x': 0.1779,
-				'y': - 0.5229,
-				'z': - 0.8336
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2697,
+				'x': 0.5045,
 				'y': 0.3602,
-				'z': 0.8931
+				'z': - 0.7847
 			},
 			'orthogVtr': {
-				'x': - 0.4438,
-				'y': - 0.8695,
-				'z': 0.2167
+				'x': 0.1231,
+				'y': 0.8695,
+				'z': 0.4783
 			},
 			'minZoom': 0.5
 		}
@@ -5606,9 +4945,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '16',
 		'bsNo': '188',
-		'serialNo': 51,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 51,
+		'label': {
 			'vtr': {
 				'x': - 0.3578,
 				'y': - 0.7913,
@@ -5618,19 +4957,6 @@ let allStars =
 				'x': - 0.0071,
 				'y': - 0.5287,
 				'z': 0.8488
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3523,
-				'y': - 0.8792,
-				'z': - 0.3208
-			},
-			'orthogVtr': {
-				'x': 0.0628,
-				'y': - 0.3642,
-				'z': 0.9292
 			},
 			'minZoom': 0.5
 		}
@@ -5646,29 +4972,16 @@ let allStars =
 		'bsNo': '7121',
 		'main': true,
 		'serialNo': 52,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.2716,
-				'y': 0.8285,
-				'z': 0.4898
+				'x': - 0.4493,
+				'y': 0.7456,
+				'z': 0.4922
 			},
 			'orthogVtr': {
-				'x': 0.9373,
-				'y': 0.3432,
-				'z': - 0.0606
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2716,
-				'y': 0.8285,
-				'z': 0.4898
-			},
-			'orthogVtr': {
-				'x': 0.9373,
-				'y': 0.3432,
-				'z': - 0.0606
+				'x': 0.8663,
+				'y': 0.4982,
+				'z': 0.0361
 			},
 			'minZoom': 0.5
 		}
@@ -5682,22 +4995,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '5',
 		'bsNo': '5288',
-		'serialNo': 53,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.2636,
-				'y': 0.7431,
-				'z': 0.6152
-			},
-			'orthogVtr': {
-				'x': 0.6816,
-				'y': - 0.3078,
-				'z': 0.6638
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 53,
+		'label': {
 			'vtr': {
 				'x': - 0.2636,
 				'y': 0.7431,
@@ -5720,31 +5020,18 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '43',
 		'bsNo': '337',
-		'serialNo': 54,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 54,
+		'label': {
 			'vtr': {
-				'x': 0.6047,
-				'y': - 0.7964,
-				'z': 0.012
+				'x': - 0.0678,
+				'y': - 0.3107,
+				'z': - 0.9481
 			},
 			'orthogVtr': {
-				'x': 0.1894,
-				'y': 0.1584,
-				'z': 0.969
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5615,
-				'y': - 0.4511,
-				'z': 0.6937
-			},
-			'orthogVtr': {
-				'x': - 0.2937,
-				'y': 0.6751,
-				'z': 0.6767
+				'x': 0.63,
+				'y': - 0.7502,
+				'z': 0.2008
 			},
 			'minZoom': 0.5
 		}
@@ -5761,29 +5048,16 @@ let allStars =
 		'labelAngle': - 40,
 		'main': true,
 		'serialNo': 55,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9737,
-				'y': - 0.1763,
-				'z': - 0.1443
+				'x': 0.8968,
+				'y': 0.105,
+				'z': 0.4299
 			},
 			'orthogVtr': {
-				'x': 0.106,
-				'y': 0.2101,
-				'z': - 0.9719
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9737,
-				'y': - 0.1763,
-				'z': - 0.1443
-			},
-			'orthogVtr': {
-				'x': 0.106,
-				'y': 0.2101,
-				'z': - 0.9719
+				'x': - 0.3939,
+				'y': - 0.2534,
+				'z': 0.8835
 			},
 			'minZoom': 0.5
 		}
@@ -5799,29 +5073,16 @@ let allStars =
 		'bsNo': '2004',
 		'main': true,
 		'serialNo': 56,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9812,
-				'y': - 0.1923,
-				'z': - 0.0161
+				'x': 0.3745,
+				'y': - 0.9108,
+				'z': 0.1739
 			},
 			'orthogVtr': {
-				'x': 0.1867,
-				'y': - 0.9669,
-				'z': 0.1741
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9988,
-				'y': 0,
-				'z': - 0.0497
-			},
-			'orthogVtr': {
-				'x': - 0.0083,
-				'y': - 0.9858,
-				'z': 0.1676
+				'x': 0.9259,
+				'y': 0.3773,
+				'z': - 0.0182
 			},
 			'minZoom': 0.5
 		}
@@ -5835,31 +5096,18 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8636',
-		'serialNo': 57,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 57,
+		'label': {
 			'vtr': {
-				'x': - 0.5655,
-				'y': - 0.262,
-				'z': 0.782
+				'x': - 0.7614,
+				'y': - 0.6326,
+				'z': 0.1417
 			},
 			'orthogVtr': {
-				'x': 0.5114,
-				'y': 0.6326,
-				'z': 0.5817
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5655,
-				'y': - 0.262,
-				'z': 0.782
-			},
-			'orthogVtr': {
-				'x': 0.5114,
-				'y': 0.6326,
-				'z': 0.5817
+				'x': - 0.0382,
+				'y': 0.262,
+				'z': 0.9643
 			},
 			'minZoom': 0.5
 		}
@@ -5873,31 +5121,18 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '21',
 		'bsNo': '15',
-		'serialNo': 58,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 58,
+		'label': {
 			'vtr': {
-				'x': 0.316,
-				'y': - 0.6173,
-				'z': - 0.7205
-			},
-			'orthogVtr': {
-				'x': 0.3732,
-				'y': - 0.6173,
-				'z': 0.6926
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3827,
-				'y': - 0.7259,
-				'z': - 0.5715
-			},
-			'orthogVtr': {
-				'x': 0.3044,
+				'x': 0.2371,
 				'y': - 0.485,
-				'z': 0.8198
+				'z': - 0.8418
+			},
+			'orthogVtr': {
+				'x': 0.4277,
+				'y': - 0.7259,
+				'z': 0.5387
 			},
 			'minZoom': 0.5
 		}
@@ -5911,31 +5146,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '55',
 		'bsNo': '6556',
-		'serialNo': 59,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 59,
+		'label': {
 			'vtr': {
-				'x': 0.8396,
-				'y': 0.5423,
-				'z': - 0.0323
-			},
-			'orthogVtr': {
 				'x': 0.5334,
 				'y': - 0.8116,
 				'z': 0.2383
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8396,
-				'y': 0.5423,
-				'z': - 0.0323
-			},
 			'orthogVtr': {
-				'x': 0.5334,
-				'y': - 0.8116,
-				'z': 0.2383
+				'x': - 0.8396,
+				'y': - 0.5423,
+				'z': 0.0323
 			},
 			'minZoom': 0.5
 		}
@@ -5949,31 +5171,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '26',
 		'bsNo': '936',
-		'serialNo': 60,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 60,
+		'label': {
 			'vtr': {
-				'x': - 0.7353,
-				'y': 0,
-				'z': - 0.6778
+				'x': 0.6344,
+				'y': 0.1472,
+				'z': 0.7589
 			},
 			'orthogVtr': {
-				'x': 0.4448,
-				'y': - 0.7545,
-				'z': - 0.4826
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5091,
-				'y': - 0.2887,
-				'z': - 0.8109
-			},
-			'orthogVtr': {
-				'x': 0.6924,
-				'y': - 0.697,
-				'z': - 0.1865
+				'x': - 0.5797,
+				'y': 0.74,
+				'z': 0.3411
 			},
 			'minZoom': 0.5
 		}
@@ -5987,31 +5196,18 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '57',
 		'bsNo': '603',
-		'serialNo': 61,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 61,
+		'label': {
 			'vtr': {
-				'x': - 0.2586,
-				'y': - 0.2825,
-				'z': - 0.9237
+				'x': - 0.6213,
+				'y': 0.144,
+				'z': - 0.7702
 			},
 			'orthogVtr': {
-				'x': 0.7312,
-				'y': - 0.6821,
-				'z': 0.0039
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2586,
-				'y': - 0.2825,
-				'z': - 0.9237
-			},
-			'orthogVtr': {
-				'x': 0.7312,
-				'y': - 0.6821,
-				'z': 0.0039
+				'x': 0.4643,
+				'y': - 0.7242,
+				'z': - 0.5099
 			},
 			'minZoom': 0.5
 		}
@@ -6027,29 +5223,16 @@ let allStars =
 		'bsNo': '4534',
 		'main': true,
 		'serialNo': 62,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1023,
-				'y': - 0.5379,
-				'z': - 0.8368
+				'x': 0.0057,
+				'y': 0.1889,
+				'z': 0.982
 			},
 			'orthogVtr': {
-				'x': 0.2319,
-				'y': 0.8051,
-				'z': - 0.5459
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.136,
-				'y': 0.3705,
-				'z': - 0.9188
-			},
-			'orthogVtr': {
-				'x': 0.2139,
-				'y': 0.8946,
-				'z': 0.3924
+				'x': - 0.2534,
+				'y': - 0.9497,
+				'z': 0.1842
 			},
 			'minZoom': 0.5
 		}
@@ -6065,29 +5248,16 @@ let allStars =
 		'bsNo': '264',
 		'main': true,
 		'serialNo': 63,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.677,
-				'y': 0.271,
-				'z': - 0.6843
+				'x': - 0.5539,
+				'y': 0.1866,
+				'z': - 0.8114
 			},
 			'orthogVtr': {
-				'x': 0.5644,
-				'y': - 0.4055,
-				'z': - 0.719
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.677,
-				'y': 0.271,
-				'z': - 0.6843
-			},
-			'orthogVtr': {
-				'x': 0.5644,
-				'y': - 0.4055,
-				'z': - 0.719
+				'x': 0.6856,
+				'y': - 0.4506,
+				'z': - 0.5717
 			},
 			'minZoom': 0.5
 		}
@@ -6101,31 +5271,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4819',
-		'serialNo': 64,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 64,
+		'label': {
 			'vtr': {
-				'x': 0.7565,
+				'x': 0.6154,
 				'y': - 0.6054,
-				'z': 0.2475
+				'z': - 0.5047
 			},
 			'orthogVtr': {
-				'x': 0.1139,
-				'y': - 0.2508,
-				'z': - 0.9613
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7565,
-				'y': - 0.6054,
-				'z': 0.2475
-			},
-			'orthogVtr': {
-				'x': 0.1139,
-				'y': - 0.2508,
-				'z': - 0.9613
+				'x': - 0.4544,
+				'y': 0.2508,
+				'z': - 0.8548
 			},
 			'minZoom': 0.5
 		}
@@ -6139,22 +5296,9 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3699',
-		'serialNo': 65,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.1814,
-				'y': - 0.4239,
-				'z': 0.8874
-			},
-			'orthogVtr': {
-				'x': 0.9041,
-				'y': - 0.2832,
-				'z': - 0.3201
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 65,
+		'label': {
 			'vtr': {
 				'x': 0.1814,
 				'y': - 0.4239,
@@ -6177,31 +5321,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '3165',
-		'serialNo': 66,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 66,
+		'label': {
 			'vtr': {
-				'x': 0.3319,
-				'y': - 0.7655,
-				'z': 0.5513
+				'x': 0.6345,
+				'y': - 0.7072,
+				'z': 0.3119
 			},
 			'orthogVtr': {
-				'x': 0.8567,
-				'y': 0,
-				'z': - 0.5158
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3319,
-				'y': - 0.7655,
-				'z': 0.5513
-			},
-			'orthogVtr': {
-				'x': 0.8567,
-				'y': 0,
-				'z': - 0.5158
+				'x': 0.6645,
+				'y': 0.2929,
+				'z': - 0.6875
 			},
 			'minZoom': 0.5
 		}
@@ -6218,29 +5349,16 @@ let allStars =
 		'bsNo': '5793',
 		'main': true,
 		'serialNo': 67,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7582,
-				'y': - 0.6319,
-				'z': - 0.1608
+				'x': - 0.102,
+				'y': - 0.8765,
+				'z': 0.4705
 			},
 			'orthogVtr': {
-				'x': - 0.3839,
-				'y': 0.6319,
-				'z': - 0.6732
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7582,
-				'y': - 0.6319,
-				'z': - 0.1608
-			},
-			'orthogVtr': {
-				'x': - 0.3839,
-				'y': 0.6319,
-				'z': - 0.6732
+				'x': - 0.8437,
+				'y': - 0.1743,
+				'z': - 0.5077
 			},
 			'minZoom': 0.5
 		}
@@ -6254,31 +5372,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3634',
-		'serialNo': 68,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 68,
+		'label': {
 			'vtr': {
-				'x': - 0.5684,
-				'y': - 0.1415,
-				'z': 0.8105
+				'x': - 0.2849,
+				'y': - 0.403,
+				'z': 0.8697
 			},
 			'orthogVtr': {
-				'x': 0.6277,
-				'y': - 0.7114,
-				'z': 0.316
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.435,
-				'y': - 0.2776,
-				'z': 0.8566
-			},
-			'orthogVtr': {
-				'x': 0.7265,
-				'y': - 0.6702,
-				'z': 0.1518
+				'x': 0.7974,
+				'y': - 0.6031,
+				'z': - 0.0182
 			},
 			'minZoom': 0.5
 		}
@@ -6292,31 +5397,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '79',
 		'bsNo': '5054',
-		'serialNo': 69,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 69,
+		'label': {
 			'vtr': {
-				'x': - 0.6252,
-				'y': - 0.2204,
-				'z': - 0.7487
+				'x': - 0.7237,
+				'y': - 0.32,
+				'z': - 0.6115
 			},
 			'orthogVtr': {
-				'x': 0.5662,
-				'y': 0.5322,
-				'z': - 0.6295
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6252,
-				'y': - 0.2204,
-				'z': - 0.7487
-			},
-			'orthogVtr': {
-				'x': 0.5662,
-				'y': 0.5322,
-				'z': - 0.6295
+				'x': 0.4333,
+				'y': 0.4789,
+				'z': - 0.7635
 			},
 			'minZoom': 0.5
 		}
@@ -6332,29 +5424,16 @@ let allStars =
 		'bsNo': '7796',
 		'main': true,
 		'serialNo': 70,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6596,
-				'y': 0.7045,
-				'z': - 0.2619
+				'x': - 0.8412,
+				'y': 0.5392,
+				'z': 0.0413
 			},
 			'orthogVtr': {
-				'x': 0.6057,
-				'y': 0.2918,
-				'z': - 0.7403
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6596,
-				'y': 0.7045,
-				'z': - 0.2619
-			},
-			'orthogVtr': {
-				'x': 0.6057,
-				'y': 0.2918,
-				'z': - 0.7403
+				'x': 0.3072,
+				'y': 0.5392,
+				'z': - 0.7842
 			},
 			'minZoom': 0.5
 		}
@@ -6370,29 +5449,16 @@ let allStars =
 		'bsNo': '168',
 		'main': true,
 		'serialNo': 71,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1802,
-				'y': 0,
-				'z': 0.9836
+				'x': 0.337,
+				'y': - 0.1073,
+				'z': 0.9354
 			},
 			'orthogVtr': {
-				'x': - 0.8215,
-				'y': 0.55,
-				'z': 0.1505
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1802,
-				'y': 0,
-				'z': 0.9836
-			},
-			'orthogVtr': {
-				'x': - 0.8215,
-				'y': 0.55,
-				'z': 0.1505
+				'x': - 0.7705,
+				'y': 0.5395,
+				'z': 0.3395
 			},
 			'minZoom': 0.5
 		}
@@ -6408,29 +5474,16 @@ let allStars =
 		'bsNo': '6705',
 		'main': true,
 		'serialNo': 72,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9199,
-				'y': - 0.2383,
-				'z': 0.3115
+				'x': 0.9277,
+				'y': 0.2383,
+				'z': - 0.2873
 			},
 			'orthogVtr': {
-				'x': - 0.3921,
+				'x': 0.3732,
 				'y': - 0.5753,
-				'z': 0.7179
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9199,
-				'y': - 0.2383,
-				'z': 0.3115
-			},
-			'orthogVtr': {
-				'x': - 0.3921,
-				'y': - 0.5753,
-				'z': 0.7179
+				'z': 0.7279
 			},
 			'minZoom': 0.5
 		}
@@ -6446,29 +5499,16 @@ let allStars =
 		'bsNo': '1852',
 		'main': true,
 		'serialNo': 73,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1943,
-				'y': 0.9808,
-				'z': 0.0181
+				'x': 0.3806,
+				'y': 0.9239,
+				'z': 0.0405
 			},
 			'orthogVtr': {
-				'x': - 0.9738,
-				'y': 0.1951,
-				'z': - 0.1166
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1943,
-				'y': 0.9808,
-				'z': 0.0181
-			},
-			'orthogVtr': {
-				'x': - 0.9738,
-				'y': 0.1951,
-				'z': - 0.1166
+				'x': - 0.9172,
+				'y': 0.3827,
+				'z': - 0.1108
 			},
 			'minZoom': 0.5
 		}
@@ -6484,29 +5524,16 @@ let allStars =
 		'bsNo': '21',
 		'main': true,
 		'serialNo': 74,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5759,
-				'y': 0.3615,
-				'z': 0.7332
+				'x': 0.7384,
+				'y': - 0.4251,
+				'z': 0.5235
 			},
 			'orthogVtr': {
-				'x': - 0.6383,
-				'y': 0.3615,
-				'z': - 0.6796
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5759,
-				'y': 0.3615,
-				'z': 0.7332
-			},
-			'orthogVtr': {
-				'x': - 0.6383,
-				'y': 0.3615,
-				'z': - 0.6796
+				'x': - 0.4403,
+				'y': 0.2841,
+				'z': 0.8517
 			},
 			'minZoom': 0.5
 		}
@@ -6520,31 +5547,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '26',
 		'bsNo': '6241',
-		'serialNo': 75,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 75,
+		'label': {
 			'vtr': {
-				'x': 0.1664,
-				'y': - 0.8259,
-				'z': - 0.5387
+				'x': - 0.2119,
+				'y': - 0.763,
+				'z': - 0.6107
 			},
 			'orthogVtr': {
-				'x': - 0.9554,
-				'y': 0,
-				'z': - 0.2952
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1664,
-				'y': - 0.8259,
-				'z': - 0.5387
-			},
-			'orthogVtr': {
-				'x': - 0.9554,
-				'y': 0,
-				'z': - 0.2952
+				'x': - 0.9464,
+				'y': 0.3161,
+				'z': - 0.0666
 			},
 			'minZoom': 0.5
 		}
@@ -6558,31 +5572,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '7',
 		'bsNo': '5953',
-		'serialNo': 76,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 76,
+		'label': {
 			'vtr': {
-				'x': - 0.6166,
-				'y': - 0.5126,
-				'z': - 0.5975
+				'x': - 0.8895,
+				'y': 0.18,
+				'z': - 0.42
 			},
 			'orthogVtr': {
-				'x': - 0.6414,
-				'y': 0.7672,
-				'z': 0.0036
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7298,
-				'y': - 0.3531,
-				'z': - 0.5854
-			},
-			'orthogVtr': {
-				'x': - 0.5088,
-				'y': 0.8525,
-				'z': 0.1201
+				'x': - 0.0175,
+				'y': 0.905,
+				'z': 0.425
 			},
 			'minZoom': 0.5
 		}
@@ -6596,31 +5597,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5132',
-		'serialNo': 77,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 77,
+		'label': {
 			'vtr': {
-				'x': - 0.4266,
-				'y': 0,
-				'z': - 0.9045
+				'x': - 0.2764,
+				'y': - 0.1159,
+				'z': - 0.954
 			},
 			'orthogVtr': {
-				'x': - 0.7275,
-				'y': 0.5941,
-				'z': 0.3431
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4266,
-				'y': 0,
-				'z': - 0.9045
-			},
-			'orthogVtr': {
-				'x': - 0.7275,
-				'y': 0.5941,
-				'z': 0.3431
+				'x': - 0.7968,
+				'y': 0.5827,
+				'z': 0.1601
 			},
 			'minZoom': 0.5
 		}
@@ -6634,31 +5622,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5469',
-		'serialNo': 78,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 78,
+		'label': {
 			'vtr': {
-				'x': 0.8169,
-				'y': - 0.2587,
-				'z': 0.5154
+				'x': 0.853,
+				'y': - 0.3756,
+				'z': 0.3622
 			},
 			'orthogVtr': {
-				'x': 0.2655,
-				'y': - 0.6246,
-				'z': - 0.7344
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8169,
-				'y': - 0.2587,
-				'z': 0.5154
-			},
-			'orthogVtr': {
-				'x': 0.2655,
-				'y': - 0.6246,
-				'z': - 0.7344
+				'x': 0.101,
+				'y': - 0.5622,
+				'z': - 0.8208
 			},
 			'minZoom': 0.5
 		}
@@ -6672,31 +5647,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5440',
-		'serialNo': 79,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 79,
+		'label': {
 			'vtr': {
-				'x': - 0.0825,
-				'y': 0.6157,
-				'z': 0.7837
+				'x': - 0.7231,
+				'y': 0.6841,
+				'z': 0.0954
 			},
 			'orthogVtr': {
-				'x': 0.8146,
-				'y': - 0.4114,
-				'z': 0.4089
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0825,
-				'y': 0.6157,
-				'z': 0.7837
-			},
-			'orthogVtr': {
-				'x': 0.8146,
-				'y': - 0.4114,
-				'z': 0.4089
+				'x': 0.384,
+				'y': 0.2834,
+				'z': 0.8788
 			},
 			'minZoom': 0.5
 		}
@@ -6710,31 +5672,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '48',
 		'bsNo': '4295',
-		'serialNo': 80,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 80,
+		'label': {
 			'vtr': {
-				'x': - 0.5364,
-				'y': - 0.2124,
-				'z': 0.8168
+				'x': - 0.8073,
+				'y': - 0.4615,
+				'z': 0.3678
 			},
 			'orthogVtr': {
-				'x': - 0.6504,
-				'y': - 0.5127,
-				'z': - 0.5604
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3992,
-				'y': - 0.1083,
-				'z': 0.9105
-			},
-			'orthogVtr': {
-				'x': - 0.7425,
-				'y': - 0.5443,
-				'z': - 0.3903
+				'x': - 0.2428,
+				'y': - 0.3083,
+				'z': - 0.9198
 			},
 			'minZoom': 0.5
 		}
@@ -6748,22 +5697,9 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '36',
 		'bsNo': '5506',
-		'serialNo': 81,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6507,
-				'y': 0.7408,
-				'z': 0.1667
-			},
-			'orthogVtr': {
-				'x': 0.3612,
-				'y': - 0.495,
-				'z': 0.7902
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 81,
+		'label': {
 			'vtr': {
 				'x': 0.6507,
 				'y': 0.7408,
@@ -6786,31 +5722,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '8',
 		'bsNo': '8308',
-		'serialNo': 82,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 82,
+		'label': {
 			'vtr': {
+				'x': 0.4581,
+				'y': 0.3769,
+				'z': - 0.805
+			},
+			'orthogVtr': {
 				'x': 0.3454,
 				'y': - 0.91,
 				'z': - 0.2295
-			},
-			'orthogVtr': {
-				'x': - 0.4581,
-				'y': - 0.3769,
-				'z': 0.805
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.189,
-				'y': 0.8189,
-				'z': - 0.5419
-			},
-			'orthogVtr': {
-				'x': 0.5417,
-				'y': - 0.5472,
-				'z': - 0.6381
 			},
 			'minZoom': 0.5
 		}
@@ -6824,31 +5747,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6580',
-		'serialNo': 83,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 83,
+		'label': {
 			'vtr': {
-				'x': - 0.517,
-				'y': - 0.6458,
-				'z': - 0.5618
+				'x': 0.1508,
+				'y': 0.7618,
+				'z': 0.63
 			},
 			'orthogVtr': {
-				'x': - 0.8542,
-				'y': 0.4315,
-				'z': 0.29
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.517,
-				'y': - 0.6458,
-				'z': - 0.5618
-			},
-			'orthogVtr': {
-				'x': - 0.8542,
-				'y': 0.4315,
-				'z': 0.29
+				'x': 0.987,
+				'y': - 0.1515,
+				'z': - 0.053
 			},
 			'minZoom': 0.5
 		}
@@ -6862,31 +5772,18 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '99',
-		'serialNo': 84,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 84,
+		'label': {
 			'vtr': {
-				'x': 0.6671,
-				'y': 0.7407,
-				'z': - 0.0794
+				'x': 0.1461,
+				'y': 0.2834,
+				'z': - 0.9478
 			},
 			'orthogVtr': {
-				'x': - 0.1182,
-				'y': 0,
-				'z': - 0.993
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6671,
-				'y': 0.7407,
-				'z': - 0.0794
-			},
-			'orthogVtr': {
-				'x': - 0.1182,
-				'y': 0,
-				'z': - 0.993
+				'x': - 0.6616,
+				'y': - 0.6843,
+				'z': - 0.3066
 			},
 			'minZoom': 0.5
 		}
@@ -6900,31 +5797,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '64',
 		'bsNo': '4554',
-		'serialNo': 85,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 85,
+		'label': {
 			'vtr': {
-				'x': 0.5852,
-				'y': 0.4196,
-				'z': - 0.6939
+				'x': - 0.8047,
+				'y': - 0.5934,
+				'z': - 0.0184
 			},
 			'orthogVtr': {
-				'x': 0.5528,
-				'y': 0.4196,
-				'z': 0.7199
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1794,
-				'y': 0.1158,
-				'z': - 0.9769
-			},
-			'orthogVtr': {
-				'x': 0.7848,
-				'y': 0.582,
-				'z': 0.2131
+				'x': 0.0229,
+				'y': 0,
+				'z': - 0.9997
 			},
 			'minZoom': 0.5
 		}
@@ -6938,31 +5822,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '35',
 		'bsNo': '6378',
-		'serialNo': 86,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 86,
+		'label': {
 			'vtr': {
-				'x': - 0.7811,
-				'y': - 0.5347,
-				'z': - 0.3224
+				'x': - 0.97,
+				'y': 0.1878,
+				'z': - 0.1547
 			},
 			'orthogVtr': {
-				'x': - 0.5906,
-				'y': 0.8003,
-				'z': 0.1037
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8813,
-				'y': - 0.3683,
-				'z': - 0.296
-			},
-			'orthogVtr': {
-				'x': - 0.4269,
-				'y': 0.8892,
-				'z': 0.1646
+				'x': 0.1347,
+				'y': 0.944,
+				'z': 0.3013
 			},
 			'minZoom': 0.5
 		}
@@ -6976,22 +5847,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '53',
 		'bsNo': '8775',
-		'serialNo': 87,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.1551,
-				'y': 0.6233,
-				'z': - 0.7665
-			},
-			'orthogVtr': {
-				'x': 0.4934,
-				'y': - 0.6233,
-				'z': - 0.6067
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 87,
+		'label': {
 			'vtr': {
 				'x': - 0.3321,
 				'y': 0.8144,
@@ -7014,31 +5872,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '31',
 		'bsNo': '2827',
-		'serialNo': 88,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 88,
+		'label': {
 			'vtr': {
-				'x': 0.5205,
-				'y': - 0.8054,
-				'z': 0.2837
+				'x': 0.3557,
+				'y': - 0.855,
+				'z': 0.3775
 			},
 			'orthogVtr': {
-				'x': 0.7935,
-				'y': 0.3336,
-				'z': - 0.5089
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5205,
-				'y': - 0.8054,
-				'z': 0.2837
-			},
-			'orthogVtr': {
-				'x': 0.7935,
-				'y': 0.3336,
-				'z': - 0.5089
+				'x': 0.8798,
+				'y': 0.1701,
+				'z': - 0.4438
 			},
 			'minZoom': 0.5
 		}
@@ -7054,29 +5899,16 @@ let allStars =
 		'bsNo': '8162',
 		'main': true,
 		'serialNo': 89,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3791,
-				'y': - 0.4243,
-				'z': 0.8223
+				'x': - 0.1606,
+				'y': - 0.2552,
+				'z': 0.9535
 			},
 			'orthogVtr': {
-				'x': - 0.8564,
-				'y': 0.1758,
-				'z': 0.4855
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5389,
-				'y': - 0.4504,
-				'z': 0.7118
-			},
-			'orthogVtr': {
-				'x': - 0.766,
-				'y': 0.0896,
-				'z': 0.6366
+				'x': - 0.9227,
+				'y': 0.3819,
+				'z': - 0.0532
 			},
 			'minZoom': 0.5
 		}
@@ -7090,31 +5922,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3734',
-		'serialNo': 90,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 90,
+		'label': {
 			'vtr': {
-				'x': - 0.7455,
-				'y': 0.1116,
-				'z': 0.6571
+				'x': - 0.6339,
+				'y': 0,
+				'z': 0.7734
 			},
 			'orthogVtr': {
-				'x': 0.4984,
-				'y': - 0.5613,
-				'z': 0.6607
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7455,
-				'y': 0.1116,
-				'z': 0.6571
-			},
-			'orthogVtr': {
-				'x': 0.4984,
-				'y': - 0.5613,
-				'z': 0.6607
+				'x': 0.6342,
+				'y': - 0.5723,
+				'z': 0.5198
 			},
 			'minZoom': 0.5
 		}
@@ -7130,29 +5949,16 @@ let allStars =
 		'bsNo': '7949',
 		'main': true,
 		'serialNo': 91,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7463,
-				'y': 0,
-				'z': - 0.6656
+				'x': 0.8321,
+				'y': - 0.3171,
+				'z': - 0.4551
 			},
 			'orthogVtr': {
-				'x': 0.3726,
-				'y': - 0.8286,
-				'z': 0.4178
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7463,
-				'y': 0,
-				'z': - 0.6656
-			},
-			'orthogVtr': {
-				'x': 0.3726,
-				'y': - 0.8286,
-				'z': 0.4178
+				'x': 0.0586,
+				'y': - 0.7656,
+				'z': 0.6407
 			},
 			'minZoom': 0.5
 		}
@@ -7166,31 +5972,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '54',
 		'bsNo': '8781',
-		'serialNo': 92,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 92,
+		'label': {
 			'vtr': {
-				'x': - 0.3438,
-				'y': 0.802,
-				'z': 0.4885
+				'x': - 0.3269,
+				'y': 0.8911,
+				'z': 0.3147
 			},
 			'orthogVtr': {
-				'x': 0.0529,
-				'y': 0.5359,
-				'z': - 0.8426
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3438,
-				'y': 0.802,
-				'z': 0.4885
-			},
-			'orthogVtr': {
-				'x': 0.0529,
-				'y': 0.5359,
-				'z': - 0.8426
+				'x': 0.1189,
+				'y': 0.3691,
+				'z': - 0.9217
 			},
 			'minZoom': 0.5
 		}
@@ -7204,31 +5997,18 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '92',
 		'bsNo': '911',
-		'serialNo': 93,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 93,
+		'label': {
 			'vtr': {
-				'x': 0.0506,
-				'y': - 0.9974,
-				'z': - 0.052
+				'x': - 0.6242,
+				'y': 0.5541,
+				'z': - 0.5508
 			},
 			'orthogVtr': {
-				'x': 0.7169,
-				'y': 0,
-				'z': 0.6972
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0506,
-				'y': - 0.9974,
-				'z': - 0.052
-			},
-			'orthogVtr': {
-				'x': 0.7169,
-				'y': 0,
-				'z': 0.6972
+				'x': - 0.3562,
+				'y': - 0.8293,
+				'z': - 0.4306
 			},
 			'minZoom': 0.5
 		}
@@ -7242,9 +6022,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '13',
 		'bsNo': '6175',
-		'serialNo': 94,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 94,
+		'label': {
 			'vtr': {
 				'x': - 0.8147,
 				'y': 0.5461,
@@ -7254,19 +6034,6 @@ let allStars =
 				'x': 0.467,
 				'y': 0.8173,
 				'z': 0.3376
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9314,
-				'y': 0.1918,
-				'z': - 0.3094
-			},
-			'orthogVtr': {
-				'x': 0.1197,
-				'y': 0.964,
-				'z': 0.2373
 			},
 			'minZoom': 0.5
 		}
@@ -7280,31 +6047,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5231',
-		'serialNo': 95,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 95,
+		'label': {
 			'vtr': {
-				'x': 0.7801,
-				'y': - 0.6257,
-				'z': 0.003
+				'x': - 0.0482,
+				'y': - 0.3763,
+				'z': - 0.9253
 			},
 			'orthogVtr': {
-				'x': - 0.2043,
-				'y': - 0.2592,
-				'z': - 0.944
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7801,
-				'y': - 0.6257,
-				'z': 0.003
-			},
-			'orthogVtr': {
-				'x': - 0.2043,
-				'y': - 0.2592,
-				'z': - 0.944
+				'x': - 0.8049,
+				'y': 0.5631,
+				'z': - 0.1871
 			},
 			'minZoom': 0.5
 		}
@@ -7318,31 +6072,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '8',
 		'bsNo': '5984',
-		'serialNo': 96,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 96,
+		'label': {
 			'vtr': {
-				'x': - 0.8797,
-				'y': 0,
-				'z': - 0.4755
+				'x': - 0.8943,
+				'y': 0.1835,
+				'z': - 0.4081
 			},
 			'orthogVtr': {
-				'x': - 0.1615,
-				'y': 0.9406,
-				'z': 0.2987
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8797,
-				'y': 0,
-				'z': - 0.4755
-			},
-			'orthogVtr': {
-				'x': - 0.1615,
-				'y': 0.9406,
-				'z': 0.2987
+				'x': 0.0133,
+				'y': 0.9225,
+				'z': 0.3857
 			},
 			'minZoom': 0.5
 		}
@@ -7358,20 +6099,7 @@ let allStars =
 		'bsNo': '4357',
 		'main': true,
 		'serialNo': 97,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.0281,
-				'y': 0.5206,
-				'z': 0.8533
-			},
-			'orthogVtr': {
-				'x': - 0.393,
-				'y': - 0.7792,
-				'z': 0.4883
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.0281,
 				'y': 0.5206,
@@ -7394,31 +6122,18 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '4',
 		'bsNo': '4662',
-		'serialNo': 98,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 98,
+		'label': {
 			'vtr': {
-				'x': - 0.3106,
-				'y': 0.9347,
-				'z': - 0.1729
+				'x': 0.2108,
+				'y': - 0.7924,
+				'z': - 0.5725
 			},
 			'orthogVtr': {
-				'x': 0.0125,
-				'y': 0.1859,
-				'z': 0.9825
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3106,
-				'y': 0.9347,
-				'z': - 0.1729
-			},
-			'orthogVtr': {
-				'x': 0.0125,
-				'y': 0.1859,
-				'z': 0.9825
+				'x': - 0.2285,
+				'y': 0.5294,
+				'z': - 0.817
 			},
 			'minZoom': 0.5
 		}
@@ -7432,31 +6147,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '11',
 		'bsNo': '1865',
-		'serialNo': 99,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 99,
+		'label': {
 			'vtr': {
-				'x': - 0.9312,
-				'y': - 0.3643,
-				'z': 0.0098
+				'x': - 0.1592,
+				'y': 0.9338,
+				'z': - 0.3205
 			},
 			'orthogVtr': {
-				'x': 0.3476,
-				'y': - 0.8796,
-				'z': 0.3248
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9312,
-				'y': - 0.3643,
-				'z': 0.0098
-			},
-			'orthogVtr': {
-				'x': 0.3476,
-				'y': - 0.8796,
-				'z': 0.3248
+				'x': - 0.9811,
+				'y': - 0.1857,
+				'z': - 0.0538
 			},
 			'minZoom': 0.5
 		}
@@ -7470,31 +6172,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4621',
-		'serialNo': 100,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 100,
+		'label': {
 			'vtr': {
-				'x': 0.6665,
-				'y': - 0.5253,
-				'z': 0.529
+				'x': 0.5763,
+				'y': - 0.4467,
+				'z': 0.6843
 			},
 			'orthogVtr': {
-				'x': 0.3966,
-				'y': - 0.351,
-				'z': - 0.8482
-			},
-			'minZoom': 1.1
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6665,
-				'y': - 0.5253,
-				'z': 0.529
-			},
-			'orthogVtr': {
-				'x': 0.3966,
-				'y': - 0.351,
-				'z': - 0.8482
+				'x': 0.5191,
+				'y': - 0.4467,
+				'z': - 0.7287
 			},
 			'minZoom': 0.5
 		}
@@ -7510,29 +6199,16 @@ let allStars =
 		'bsNo': '7194',
 		'main': true,
 		'serialNo': 101,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4206,
-				'y': - 0.7212,
-				'z': - 0.5504
+				'x': 0.2418,
+				'y': - 0.8013,
+				'z': - 0.5472
 			},
 			'orthogVtr': {
-				'x': - 0.8754,
-				'y': - 0.4819,
-				'z': - 0.0377
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5834,
-				'y': - 0.6133,
-				'z': - 0.5325
-			},
-			'orthogVtr': {
-				'x': - 0.7765,
-				'y': - 0.6133,
-				'z': - 0.1444
+				'x': - 0.9407,
+				'y': - 0.3319,
+				'z': 0.0704
 			},
 			'minZoom': 0.5
 		}
@@ -7546,31 +6222,18 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '27',
 		'bsNo': '5685',
-		'serialNo': 102,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 102,
+		'label': {
 			'vtr': {
-				'x': 0.0437,
-				'y': 0.9675,
-				'z': 0.2492
+				'x': 0.3337,
+				'y': 0.8202,
+				'z': 0.4647
 			},
 			'orthogVtr': {
-				'x': 0.7665,
-				'y': - 0.1924,
-				'z': 0.6127
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0437,
-				'y': 0.9675,
-				'z': 0.2492
-			},
-			'orthogVtr': {
-				'x': 0.7665,
-				'y': - 0.1924,
-				'z': 0.6127
+				'x': 0.6914,
+				'y': - 0.548,
+				'z': 0.4708
 			},
 			'minZoom': 0.5
 		}
@@ -7584,31 +6247,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '24',
 		'bsNo': '5854',
-		'serialNo': 103,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 103,
+		'label': {
 			'vtr': {
-				'x': - 0.6317,
-				'y': - 0.7027,
-				'z': - 0.3273
+				'x': - 0.8038,
+				'y': 0.1939,
+				'z': - 0.5625
 			},
 			'orthogVtr': {
-				'x': - 0.5446,
-				'y': 0.7027,
-				'z': - 0.4578
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6317,
-				'y': - 0.7027,
-				'z': - 0.3273
-			},
-			'orthogVtr': {
-				'x': - 0.5446,
-				'y': 0.7027,
-				'z': - 0.4578
+				'x': 0.2227,
+				'y': 0.9747,
+				'z': 0.0178
 			},
 			'minZoom': 0.5
 		}
@@ -7622,31 +6272,18 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '6',
 		'bsNo': '553',
-		'serialNo': 104,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 104,
+		'label': {
 			'vtr': {
-				'x': 0.4005,
-				'y': - 0.9163,
-				'z': 0.0018
+				'x': 0.5625,
+				'y': - 0.6606,
+				'z': 0.4972
 			},
 			'orthogVtr': {
-				'x': 0.4131,
-				'y': 0.1823,
-				'z': 0.8923
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4005,
-				'y': - 0.9163,
-				'z': 0.0018
-			},
-			'orthogVtr': {
-				'x': 0.4131,
-				'y': 0.1823,
-				'z': 0.8923
+				'x': 0.121,
+				'y': 0.6606,
+				'z': 0.7409
 			},
 			'minZoom': 0.5
 		}
@@ -7660,22 +6297,9 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '1956',
-		'serialNo': 105,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.7385,
-				'y': 0.5857,
-				'z': - 0.3339
-			},
-			'orthogVtr': {
-				'x': - 0.6704,
-				'y': 0.5857,
-				'z': - 0.4554
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 105,
+		'label': {
 			'vtr': {
 				'x': 0.7385,
 				'y': 0.5857,
@@ -7698,31 +6322,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '37',
 		'bsNo': '2095',
-		'serialNo': 106,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 106,
+		'label': {
 			'vtr': {
-				'x': - 0.7088,
-				'y': - 0.5632,
-				'z': - 0.4248
+				'x': - 0.9229,
+				'y': 0.3048,
+				'z': 0.2351
 			},
 			'orthogVtr': {
-				'x': 0.7054,
-				'y': - 0.5632,
-				'z': - 0.4304
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8328,
-				'y': - 0.4425,
-				'z': - 0.3326
-			},
-			'orthogVtr': {
-				'x': 0.5535,
-				'y': - 0.6622,
-				'z': - 0.505
+				'x': - 0.3849,
+				'y': - 0.7358,
+				'z': - 0.5572
 			},
 			'minZoom': 0.5
 		}
@@ -7736,22 +6347,9 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '9',
 		'bsNo': '4786',
-		'serialNo': 107,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.2422,
-				'y': 0.7626,
-				'z': 0.5999
-			},
-			'orthogVtr': {
-				'x': 0.3465,
-				'y': - 0.5095,
-				'z': 0.7876
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 107,
+		'label': {
 			'vtr': {
 				'x': - 0.2422,
 				'y': 0.7626,
@@ -7776,29 +6374,16 @@ let allStars =
 		'bsNo': '403',
 		'main': true,
 		'serialNo': 108,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7564,
-				'y': 0.275,
-				'z': - 0.5935
+				'x': - 0.6511,
+				'y': 0.1894,
+				'z': - 0.735
 			},
 			'orthogVtr': {
-				'x': 0.4653,
-				'y': - 0.4116,
-				'z': - 0.7836
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7564,
-				'y': 0.275,
-				'z': - 0.5935
-			},
-			'orthogVtr': {
-				'x': 0.4653,
-				'y': - 0.4116,
-				'z': - 0.7836
+				'x': 0.6039,
+				'y': - 0.4573,
+				'z': - 0.6528
 			},
 			'minZoom': 0.5
 		}
@@ -7812,31 +6397,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '8',
 		'bsNo': '5235',
-		'serialNo': 109,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 109,
+		'label': {
 			'vtr': {
-				'x': 0.1756,
-				'y': 0.9311,
-				'z': - 0.3196
+				'x': 0.2488,
+				'y': - 0.5274,
+				'z': 0.8124
 			},
 			'orthogVtr': {
-				'x': 0.5274,
-				'y': 0.1852,
-				'z': 0.8292
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3409,
-				'y': - 0.3633,
-				'z': 0.867
-			},
-			'orthogVtr': {
-				'x': - 0.439,
-				'y': - 0.8771,
-				'z': - 0.1949
+				'x': - 0.4971,
+				'y': - 0.7894,
+				'z': - 0.3603
 			},
 			'minZoom': 0.5
 		}
@@ -7850,31 +6422,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5571',
-		'serialNo': 110,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 110,
+		'label': {
 			'vtr': {
-				'x': 0.6132,
-				'y': - 0.715,
-				'z': - 0.3359
+				'x': 0.7871,
+				'y': - 0.1422,
+				'z': 0.6002
 			},
 			'orthogVtr': {
-				'x': - 0.598,
-				'y': - 0.1422,
-				'z': - 0.7888
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6132,
+				'x': 0.3377,
 				'y': - 0.715,
-				'z': - 0.3359
-			},
-			'orthogVtr': {
-				'x': - 0.598,
-				'y': - 0.1422,
-				'z': - 0.7888
+				'z': - 0.6122
 			},
 			'minZoom': 0.5
 		}
@@ -7888,31 +6447,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '4216',
-		'serialNo': 111,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 111,
+		'label': {
 			'vtr': {
-				'x': 0.6482,
-				'y': - 0.6368,
-				'z': 0.4174
+				'x': - 0.6602,
+				'y': 0.3607,
+				'z': 0.6588
 			},
 			'orthogVtr': {
-				'x': 0.446,
-				'y': - 0.1267,
-				'z': - 0.886
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5488,
-				'y': - 0.5999,
-				'z': 0.5822
-			},
-			'orthogVtr': {
-				'x': 0.5639,
-				'y': - 0.2485,
-				'z': - 0.7875
+				'x': 0.4282,
+				'y': - 0.5399,
+				'z': 0.7247
 			},
 			'minZoom': 0.5
 		}
@@ -7926,31 +6472,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '3',
 		'bsNo': '1577',
-		'serialNo': 112,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 112,
+		'label': {
 			'vtr': {
-				'x': 0.9638,
-				'y': 0,
-				'z': 0.2667
+				'x': - 0.8825,
+				'y': 0.4649,
+				'z': 0.0713
 			},
 			'orthogVtr': {
-				'x': - 0.146,
-				'y': 0.8369,
-				'z': 0.5276
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9463,
-				'y': 0.3203,
-				'z': - 0.0445
-			},
-			'orthogVtr': {
-				'x': - 0.2339,
-				'y': - 0.7732,
-				'z': - 0.5895
+				'x': - 0.414,
+				'y': - 0.6958,
+				'z': - 0.5869
 			},
 			'minZoom': 0.5
 		}
@@ -7964,31 +6497,18 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4798',
-		'serialNo': 113,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 113,
+		'label': {
 			'vtr': {
-				'x': 0.9154,
-				'y': - 0.3276,
-				'z': 0.2339
+				'x': 0.8589,
+				'y': - 0.2949,
+				'z': 0.4187
 			},
 			'orthogVtr': {
-				'x': 0.1994,
-				'y': - 0.1357,
-				'z': - 0.9705
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9154,
-				'y': - 0.3276,
-				'z': 0.2339
-			},
-			'orthogVtr': {
-				'x': 0.1994,
-				'y': - 0.1357,
-				'z': - 0.9705
+				'x': 0.3742,
+				'y': - 0.197,
+				'z': - 0.9062
 			},
 			'minZoom': 0.5
 		}
@@ -8002,31 +6522,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '34',
 		'bsNo': '6508',
-		'serialNo': 114,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 114,
+		'label': {
 			'vtr': {
-				'x': - 0.7842,
-				'y': - 0.4419,
-				'z': - 0.4357
+				'x': - 0.1211,
+				'y': - 0.7801,
+				'z': - 0.6138
 			},
 			'orthogVtr': {
-				'x': - 0.6129,
-				'y': 0.6613,
-				'z': 0.4324
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7842,
-				'y': - 0.4419,
-				'z': - 0.4357
-			},
-			'orthogVtr': {
-				'x': - 0.6129,
-				'y': 0.6613,
-				'z': 0.4324
+				'x': - 0.9879,
+				'y': 0.1552,
+				'z': - 0.0023
 			},
 			'minZoom': 0.5
 		}
@@ -8040,9 +6547,9 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2773',
-		'serialNo': 115,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 115,
+		'label': {
 			'vtr': {
 				'x': 0.8857,
 				'y': 0.1555,
@@ -8052,19 +6559,6 @@ let allStars =
 				'x': - 0.381,
 				'y': 0.7819,
 				'z': - 0.4933
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1753,
-				'y': 0.7366,
-				'z': - 0.6532
-			},
-			'orthogVtr': {
-				'x': - 0.9481,
-				'y': 0.3051,
-				'z': 0.0897
 			},
 			'minZoom': 0.5
 		}
@@ -8080,29 +6574,16 @@ let allStars =
 		'bsNo': '6859',
 		'main': true,
 		'serialNo': 116,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9669,
-				'y': - 0.1693,
-				'z': - 0.1911
+				'x': - 0.5131,
+				'y': 0.7214,
+				'z': 0.4651
 			},
 			'orthogVtr': {
-				'x': - 0.2412,
-				'y': - 0.8509,
-				'z': - 0.4667
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9669,
-				'y': - 0.1693,
-				'z': - 0.1911
-			},
-			'orthogVtr': {
-				'x': - 0.2412,
-				'y': - 0.8509,
-				'z': - 0.4667
+				'x': 0.8542,
+				'y': 0.482,
+				'z': 0.1949
 			},
 			'minZoom': 0.5
 		}
@@ -8116,31 +6597,18 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '50',
 		'bsNo': '7525',
-		'serialNo': 117,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 117,
+		'label': {
 			'vtr': {
-				'x': - 0.8594,
-				'y': - 0.1917,
-				'z': 0.474
+				'x': - 0.4267,
+				'y': - 0.8171,
+				'z': 0.3876
 			},
 			'orthogVtr': {
-				'x': - 0.2559,
-				'y': 0.9639,
-				'z': - 0.0741
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8594,
-				'y': - 0.1917,
-				'z': 0.474
-			},
-			'orthogVtr': {
-				'x': - 0.2559,
-				'y': 0.9639,
-				'z': - 0.0741
+				'x': - 0.7886,
+				'y': 0.546,
+				'z': 0.2827
 			},
 			'minZoom': 0.5
 		}
@@ -8154,31 +6622,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '1',
 		'bsNo': '6056',
-		'serialNo': 118,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 118,
+		'label': {
 			'vtr': {
-				'x': - 0.7622,
-				'y': 0.5544,
-				'z': - 0.3343
+				'x': - 0.7302,
+				'y': - 0.5544,
+				'z': - 0.3994
 			},
 			'orthogVtr': {
-				'x': 0.4746,
+				'x': - 0.5225,
 				'y': 0.8297,
-				'z': 0.2938
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7622,
-				'y': 0.5544,
-				'z': - 0.3343
-			},
-			'orthogVtr': {
-				'x': 0.4746,
-				'y': 0.8297,
-				'z': 0.2938
+				'z': - 0.1964
 			},
 			'minZoom': 0.5
 		}
@@ -8194,29 +6649,16 @@ let allStars =
 		'bsNo': '6132',
 		'main': true,
 		'serialNo': 119,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9808,
-				'y': 0.1827,
-				'z': 0.0676
+				'x': 0.8269,
+				'y': - 0.0931,
+				'z': 0.5547
 			},
 			'orthogVtr': {
-				'x': 0.0204,
-				'y': - 0.4411,
-				'z': 0.8972
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9808,
-				'y': 0.1827,
-				'z': 0.0676
-			},
-			'orthogVtr': {
-				'x': 0.0204,
-				'y': - 0.4411,
-				'z': 0.8972
+				'x': - 0.528,
+				'y': - 0.4683,
+				'z': 0.7085
 			},
 			'minZoom': 0.5
 		}
@@ -8230,31 +6672,18 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '29',
 		'bsNo': '4825',
-		'serialNo': 120,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 120,
+		'label': {
 			'vtr': {
-				'x': - 0.0461,
-				'y': - 0.9235,
-				'z': - 0.3807
+				'x': - 0.1388,
+				'y': - 0.5554,
+				'z': - 0.8199
 			},
 			'orthogVtr': {
-				'x': - 0.1808,
-				'y': 0.3825,
-				'z': - 0.9061
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1863,
-				'y': - 0.195,
-				'z': 0.9629
-			},
-			'orthogVtr': {
-				'x': - 0.0099,
-				'y': - 0.9804,
-				'z': - 0.1966
+				'x': - 0.1247,
+				'y': 0.8312,
+				'z': - 0.5419
 			},
 			'minZoom': 0.5
 		}
@@ -8268,9 +6697,9 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '4199',
-		'serialNo': 121,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 121,
+		'label': {
 			'vtr': {
 				'x': 0.8528,
 				'y': - 0.4307,
@@ -8280,19 +6709,6 @@ let allStars =
 				'x': 0.3272,
 				'y': 0,
 				'z': - 0.9449
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7726,
-				'y': - 0.4224,
-				'z': 0.474
-			},
-			'orthogVtr': {
-				'x': 0.4873,
-				'y': - 0.084,
-				'z': - 0.8692
 			},
 			'minZoom': 0.5
 		}
@@ -8306,22 +6722,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5028',
-		'serialNo': 122,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6435,
-				'y': 0.5662,
-				'z': - 0.5151
-			},
-			'orthogVtr': {
-				'x': - 0.1505,
-				'y': 0.5662,
-				'z': 0.8104
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 122,
+		'label': {
 			'vtr': {
 				'x': - 0.5369,
 				'y': 0.3064,
@@ -8344,22 +6747,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '9',
 		'bsNo': '5531',
-		'serialNo': 123,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6255,
-				'y': - 0.6793,
-				'z': 0.3838
-			},
-			'orthogVtr': {
-				'x': - 0.3383,
-				'y': - 0.6793,
-				'z': - 0.6512
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 123,
+		'label': {
 			'vtr': {
 				'x': 0.6255,
 				'y': - 0.6793,
@@ -8384,29 +6774,16 @@ let allStars =
 		'bsNo': '1899',
 		'main': true,
 		'serialNo': 124,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3904,
-				'y': - 0.919,
-				'z': 0.0549
+				'x': 0.6958,
+				'y': - 0.7034,
+				'z': 0.1453
 			},
 			'orthogVtr': {
-				'x': 0.9149,
-				'y': - 0.3807,
-				'z': 0.1346
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3904,
-				'y': - 0.919,
-				'z': 0.0549
-			},
-			'orthogVtr': {
-				'x': 0.9149,
-				'y': - 0.3807,
-				'z': 0.1346
+				'x': 0.7108,
+				'y': 0.7034,
+				'z': 0.0008
 			},
 			'minZoom': 0.5
 		}
@@ -8420,31 +6797,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '60',
 		'bsNo': '6603',
-		'serialNo': 125,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 125,
+		'label': {
 			'vtr': {
-				'x': - 0.1893,
-				'y': 0.9777,
-				'z': - 0.0911
+				'x': - 0.8265,
+				'y': 0.5538,
+				'z': - 0.1009
 			},
 			'orthogVtr': {
-				'x': 0.9796,
-				'y': 0.1945,
-				'z': 0.0516
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1893,
-				'y': 0.9777,
-				'z': - 0.0911
-			},
-			'orthogVtr': {
-				'x': 0.9796,
-				'y': 0.1945,
-				'z': 0.0516
+				'x': 0.5588,
+				'y': 0.8288,
+				'z': - 0.028
 			},
 			'minZoom': 0.5
 		}
@@ -8458,31 +6822,18 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '67',
 		'bsNo': '1666',
-		'serialNo': 126,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 126,
+		'label': {
 			'vtr': {
-				'x': 0.7033,
-				'y': 0.7044,
-				'z': 0.0961
+				'x': 0.0196,
+				'y': 0.9961,
+				'z': - 0.086
 			},
 			'orthogVtr': {
-				'x': - 0.6756,
-				'y': 0.7044,
-				'z': - 0.2177
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2094,
-				'y': 0.977,
-				'z': - 0.0411
-			},
-			'orthogVtr': {
-				'x': - 0.9525,
-				'y': 0.1943,
-				'z': - 0.2344
+				'x': - 0.9751,
+				'y': 0,
+				'z': - 0.2219
 			},
 			'minZoom': 0.5
 		}
@@ -8496,31 +6847,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '27',
 		'bsNo': '6148',
-		'serialNo': 127,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 127,
+		'label': {
 			'vtr': {
-				'x': 0.802,
-				'y': - 0.3562,
-				'z': 0.4795
+				'x': - 0.2262,
+				'y': 0.8599,
+				'z': - 0.4576
 			},
 			'orthogVtr': {
-				'x': - 0.4821,
-				'y': - 0.8599,
-				'z': 0.1677
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.802,
-				'y': - 0.3562,
-				'z': 0.4795
-			},
-			'orthogVtr': {
-				'x': - 0.4821,
-				'y': - 0.8599,
-				'z': 0.1677
+				'x': 0.908,
+				'y': 0.3562,
+				'z': 0.2205
 			},
 			'minZoom': 0.5
 		}
@@ -8534,31 +6872,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '64',
 		'bsNo': '6406',
-		'serialNo': 128,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 128,
+		'label': {
 			'vtr': {
-				'x': 0.953,
-				'y': - 0.189,
-				'z': 0.237
+				'x': 0.5052,
+				'y': - 0.8055,
+				'z': 0.3098
 			},
 			'orthogVtr': {
-				'x': - 0.2384,
-				'y': - 0.9501,
-				'z': 0.2011
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.953,
-				'y': - 0.189,
-				'z': 0.237
-			},
-			'orthogVtr': {
-				'x': - 0.2384,
-				'y': - 0.9501,
-				'z': 0.2011
+				'x': - 0.8424,
+				'y': - 0.5382,
+				'z': - 0.0254
 			},
 			'minZoom': 0.5
 		}
@@ -8572,31 +6897,18 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4656',
-		'serialNo': 129,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 129,
+		'label': {
 			'vtr': {
-				'x': - 0.7488,
-				'y': 0.4301,
-				'z': - 0.5043
+				'x': - 0.5326,
+				'y': 0.2874,
+				'z': - 0.7961
 			},
 			'orthogVtr': {
-				'x': - 0.416,
-				'y': 0.2874,
-				'z': 0.8628
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7488,
+				'x': - 0.6709,
 				'y': 0.4301,
-				'z': - 0.5043
-			},
-			'orthogVtr': {
-				'x': - 0.416,
-				'y': 0.2874,
-				'z': 0.8628
+				'z': 0.6041
 			},
 			'minZoom': 0.5
 		}
@@ -8612,7 +6924,7 @@ let allStars =
 		'bsNo': '6536',
 		'main': true,
 		'serialNo': 130,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.7724,
 				'y': - 0.4325,
@@ -8622,19 +6934,6 @@ let allStars =
 				'x': - 0.6304,
 				'y': 0.4325,
 				'z': - 0.6446
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9548,
-				'y': - 0.2341,
-				'z': 0.1831
-			},
-			'orthogVtr': {
-				'x': - 0.2868,
-				'y': 0.5651,
-				'z': - 0.7735
 			},
 			'minZoom': 0.5
 		}
@@ -8648,31 +6947,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5776',
-		'serialNo': 131,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 131,
+		'label': {
 			'vtr': {
-				'x': 0.8098,
-				'y': 0,
-				'z': 0.5867
+				'x': - 0.6003,
+				'y': - 0.2878,
+				'z': - 0.7462
 			},
 			'orthogVtr': {
-				'x': 0.3866,
-				'y': - 0.7522,
-				'z': - 0.5336
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8098,
-				'y': 0,
-				'z': 0.5867
-			},
-			'orthogVtr': {
-				'x': 0.3866,
-				'y': - 0.7522,
-				'z': - 0.5336
+				'x': - 0.6671,
+				'y': 0.6949,
+				'z': 0.2685
 			},
 			'minZoom': 0.5
 		}
@@ -8686,31 +6972,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '9',
 		'bsNo': '1829',
-		'serialNo': 132,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 132,
+		'label': {
 			'vtr': {
-				'x': 0.335,
-				'y': - 0.864,
-				'z': 0.3759
+				'x': - 0.0478,
+				'y': - 0.9351,
+				'z': 0.3511
 			},
 			'orthogVtr': {
-				'x': 0.9337,
-				'y': 0.3579,
-				'z': - 0.0098
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.335,
-				'y': - 0.864,
-				'z': 0.3759
-			},
-			'orthogVtr': {
-				'x': 0.9337,
-				'y': 0.3579,
-				'z': - 0.0098
+				'x': 0.9909,
+				'y': 0,
+				'z': 0.1349
 			},
 			'minZoom': 0.5
 		}
@@ -8724,22 +6997,9 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '40',
 		'bsNo': '6212',
-		'serialNo': 133,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.1748,
-				'y': - 0.852,
-				'z': 0.4935
-			},
-			'orthogVtr': {
-				'x': - 0.9426,
-				'y': 0,
-				'z': - 0.334
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 133,
+		'label': {
 			'vtr': {
 				'x': - 0.1748,
 				'y': - 0.852,
@@ -8764,20 +7024,7 @@ let allStars =
 		'bsNo': '6913',
 		'main': true,
 		'serialNo': 134,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.1403,
-				'y': 0.8859,
-				'z': 0.4421
-			},
-			'orthogVtr': {
-				'x': 0.9835,
-				'y': 0.1762,
-				'z': - 0.0409
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.1403,
 				'y': 0.8859,
@@ -8800,31 +7047,18 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '98',
-		'serialNo': 135,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 135,
+		'label': {
 			'vtr': {
-				'x': - 0.9272,
-				'y': - 0.218,
-				'z': 0.3047
+				'x': 0.8696,
+				'y': 0.1848,
+				'z': 0.4578
 			},
 			'orthogVtr': {
-				'x': 0.3027,
-				'y': 0.0434,
-				'z': 0.9521
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9272,
-				'y': - 0.218,
-				'z': 0.3047
-			},
-			'orthogVtr': {
-				'x': 0.3027,
-				'y': 0.0434,
-				'z': 0.9521
+				'x': 0.4416,
+				'y': 0.1235,
+				'z': - 0.8887
 			},
 			'minZoom': 0.5
 		}
@@ -8838,31 +7072,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '23',
 		'bsNo': '6165',
-		'serialNo': 136,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 136,
+		'label': {
 			'vtr': {
-				'x': - 0.6843,
-				'y': - 0.4894,
-				'z': - 0.5406
+				'x': - 0.7997,
+				'y': - 0.3371,
+				'z': - 0.4968
 			},
 			'orthogVtr': {
-				'x': - 0.659,
-				'y': 0.7324,
-				'z': 0.1711
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6843,
-				'y': - 0.4894,
-				'z': - 0.5406
-			},
-			'orthogVtr': {
-				'x': - 0.659,
-				'y': 0.7324,
-				'z': 0.1711
+				'x': - 0.5128,
+				'y': 0.8138,
+				'z': 0.2733
 			},
 			'minZoom': 0.5
 		}
@@ -8876,31 +7097,18 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '5897',
-		'serialNo': 137,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 137,
+		'label': {
 			'vtr': {
-				'x': - 0.2821,
-				'y': 0.4379,
-				'z': 0.8536
+				'x': - 0.618,
+				'y': - 0.1709,
+				'z': - 0.7674
 			},
 			'orthogVtr': {
-				'x': 0.9317,
-				'y': - 0.0871,
-				'z': 0.3526
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2821,
-				'y': 0.4379,
-				'z': 0.8536
-			},
-			'orthogVtr': {
-				'x': 0.9317,
-				'y': - 0.0871,
-				'z': 0.3526
+				'x': - 0.7522,
+				'y': 0.4125,
+				'z': 0.5139
 			},
 			'minZoom': 0.5
 		}
@@ -8914,31 +7122,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '88',
 		'bsNo': '39',
-		'serialNo': 138,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 138,
+		'label': {
 			'vtr': {
-				'x': - 0.0617,
-				'y': 0,
-				'z': - 0.9981
+				'x': 0.0436,
+				'y': - 0.3692,
+				'z': - 0.9283
 			},
 			'orthogVtr': {
-				'x': 0.263,
-				'y': - 0.9646,
-				'z': - 0.0163
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1423,
-				'y': - 0.6821,
-				'z': - 0.7173
-			},
-			'orthogVtr': {
-				'x': 0.2297,
-				'y': - 0.6821,
-				'z': 0.6943
+				'x': 0.2666,
+				'y': - 0.8912,
+				'z': 0.3669
 			},
 			'minZoom': 0.5
 		}
@@ -8952,31 +7147,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '15',
 		'bsNo': '3185',
-		'serialNo': 139,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 139,
+		'label': {
 			'vtr': {
-				'x': - 0.4443,
-				'y': - 0.6442,
-				'z': 0.6226
-			},
-			'orthogVtr': {
-				'x': 0.7541,
-				'y': - 0.6442,
-				'z': - 0.1283
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.122,
-				'y': - 0.8416,
-				'z': 0.5261
-			},
-			'orthogVtr': {
-				'x': 0.8667,
+				'x': - 0.6991,
 				'y': - 0.3486,
-				'z': - 0.3568
+				'z': 0.6243
+			},
+			'orthogVtr': {
+				'x': 0.5266,
+				'y': - 0.8416,
+				'z': 0.1197
 			},
 			'minZoom': 0.5
 		}
@@ -8990,31 +7172,18 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6510',
-		'serialNo': 140,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 140,
+		'label': {
 			'vtr': {
-				'x': - 0.7654,
-				'y': 0.4556,
-				'z': 0.4546
+				'x': 0.4776,
+				'y': 0.5357,
+				'z': 0.6964
 			},
 			'orthogVtr': {
-				'x': 0.6392,
-				'y': 0.4556,
-				'z': 0.6196
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7654,
-				'y': 0.4556,
-				'z': 0.4546
-			},
-			'orthogVtr': {
-				'x': 0.6392,
-				'y': 0.4556,
-				'z': 0.6196
+				'x': 0.8754,
+				'y': - 0.3579,
+				'z': - 0.325
 			},
 			'minZoom': 0.5
 		}
@@ -9028,31 +7197,18 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6461',
-		'serialNo': 141,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 141,
+		'label': {
 			'vtr': {
-				'x': - 0.3099,
-				'y': 0.555,
-				'z': 0.772
+				'x': - 0.1192,
+				'y': 0.5658,
+				'z': 0.8159
 			},
 			'orthogVtr': {
-				'x': 0.9472,
-				'y': 0.1104,
-				'z': 0.3009
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3099,
-				'y': 0.555,
-				'z': 0.772
-			},
-			'orthogVtr': {
-				'x': 0.9472,
-				'y': 0.1104,
-				'z': 0.3009
+				'x': 0.9895,
+				'y': 0,
+				'z': 0.1445
 			},
 			'minZoom': 0.5
 		}
@@ -9066,31 +7222,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '44',
 		'bsNo': '1203',
-		'serialNo': 142,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 142,
+		'label': {
 			'vtr': {
-				'x': - 0.7856,
-				'y': - 0.1656,
-				'z': - 0.5962
+				'x': - 0.8635,
+				'y': 0.4715,
+				'z': - 0.1792
 			},
 			'orthogVtr': {
-				'x': 0.4355,
-				'y': - 0.8324,
-				'z': - 0.3427
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7856,
-				'y': - 0.1656,
-				'z': - 0.5962
-			},
-			'orthogVtr': {
-				'x': 0.4355,
-				'y': - 0.8324,
-				'z': - 0.3427
+				'x': - 0.2475,
+				'y': - 0.7057,
+				'z': - 0.6639
 			},
 			'minZoom': 0.5
 		}
@@ -9105,31 +7248,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '25',
 		'bsNo': '1165',
-		'serialNo': 143,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 143,
+		'label': {
 			'vtr': {
-				'x': - 0.0785,
-				'y': - 0.8574,
-				'z': - 0.5087
+				'x': - 0.1162,
+				'y': - 0.843,
+				'z': - 0.5253
 			},
 			'orthogVtr': {
-				'x': 0.8652,
-				'y': - 0.3121,
-				'z': 0.3924
-			},
-			'minZoom': 2.8
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0785,
-				'y': - 0.8574,
-				'z': - 0.5087
-			},
-			'orthogVtr': {
-				'x': 0.8652,
-				'y': - 0.3121,
-				'z': 0.3924
+				'x': 0.861,
+				'y': - 0.3492,
+				'z': 0.3699
 			},
 			'minZoom': 0.5
 		}
@@ -9143,31 +7273,18 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '47',
 		'bsNo': '4932',
-		'serialNo': 144,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 144,
+		'label': {
 			'vtr': {
-				'x': 0.125,
-				'y': 0.9632,
-				'z': - 0.238
-			},
-			'orthogVtr': {
 				'x': 0.3018,
-				'y': 0.1916,
-				'z': 0.9339
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2716,
-				'y': 0,
-				'z': 0.9624
+				'y': 0.8166,
+				'z': 0.4921
 			},
 			'orthogVtr': {
-				'x': - 0.1815,
-				'y': - 0.9821,
-				'z': 0.0512
+				'x': 0.125,
+				'y': - 0.5456,
+				'z': 0.8287
 			},
 			'minZoom': 0.5
 		}
@@ -9181,31 +7298,18 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '49',
 		'bsNo': '8322',
-		'serialNo': 145,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 145,
+		'label': {
 			'vtr': {
-				'x': 0.0058,
-				'y': 0.8879,
-				'z': 0.4601
-			},
-			'orthogVtr': {
 				'x': 0.5919,
 				'y': 0.3678,
 				'z': - 0.7172
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0058,
-				'y': 0.8879,
-				'z': 0.4601
-			},
 			'orthogVtr': {
-				'x': 0.5919,
-				'y': 0.3678,
-				'z': - 0.7172
+				'x': - 0.0058,
+				'y': - 0.8879,
+				'z': - 0.4601
 			},
 			'minZoom': 0.5
 		}
@@ -9219,31 +7323,18 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '591',
-		'serialNo': 146,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 146,
+		'label': {
 			'vtr': {
-				'x': 0.1678,
-				'y': - 0.1827,
-				'z': 0.9687
+				'x': - 0.5139,
+				'y': - 0.441,
+				'z': 0.7358
 			},
 			'orthogVtr': {
-				'x': 0.8946,
-				'y': 0.441,
-				'z': - 0.0719
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7623,
-				'y': - 0.4773,
-				'z': 0.4371
-			},
-			'orthogVtr': {
-				'x': 0.4974,
-				'y': 0,
-				'z': 0.8675
+				'x': 0.7513,
+				'y': 0.1827,
+				'z': 0.6342
 			},
 			'minZoom': 0.5
 		}
@@ -9259,29 +7350,16 @@ let allStars =
 		'bsNo': '7528',
 		'main': true,
 		'serialNo': 147,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.92,
-				'y': - 0.3917,
-				'z': - 0.0165
+				'x': 0.4838,
+				'y': - 0.6915,
+				'z': 0.5365
 			},
 			'orthogVtr': {
-				'x': - 0.2357,
-				'y': - 0.5862,
-				'z': 0.7751
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.92,
-				'y': - 0.3917,
-				'z': - 0.0165
-			},
-			'orthogVtr': {
-				'x': - 0.2357,
-				'y': - 0.5862,
-				'z': 0.7751
+				'x': - 0.8172,
+				'y': - 0.1375,
+				'z': 0.5597
 			},
 			'minZoom': 0.5
 		}
@@ -9295,31 +7373,18 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '8502',
-		'serialNo': 148,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 148,
+		'label': {
 			'vtr': {
-				'x': 0.789,
-				'y': 0.2764,
-				'z': - 0.5488
+				'x': 0.6923,
+				'y': 0.1904,
+				'z': - 0.6961
 			},
 			'orthogVtr': {
-				'x': - 0.4178,
-				'y': - 0.4136,
-				'z': - 0.8089
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.789,
-				'y': 0.2764,
-				'z': - 0.5488
-			},
-			'orthogVtr': {
-				'x': - 0.4178,
-				'y': - 0.4136,
-				'z': - 0.8089
+				'x': - 0.5637,
+				'y': - 0.4596,
+				'z': - 0.6863
 			},
 			'minZoom': 0.5
 		}
@@ -9333,31 +7398,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '13',
 		'bsNo': '2286',
-		'serialNo': 149,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 149,
+		'label': {
 			'vtr': {
-				'x': - 0.8047,
-				'y': 0.5133,
-				'z': 0.2984
+				'x': - 0.1548,
+				'y': 0.9061,
+				'z': 0.3937
 			},
 			'orthogVtr': {
-				'x': - 0.5858,
-				'y': - 0.7682,
-				'z': - 0.2584
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8047,
-				'y': 0.5133,
-				'z': 0.2984
-			},
-			'orthogVtr': {
-				'x': - 0.5858,
-				'y': - 0.7682,
-				'z': - 0.2584
+				'x': - 0.9832,
+				'y': - 0.1802,
+				'z': 0.0283
 			},
 			'minZoom': 0.5
 		}
@@ -9371,31 +7423,18 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '5671',
-		'serialNo': 150,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 150,
+		'label': {
 			'vtr': {
-				'x': - 0.3064,
-				'y': - 0.2015,
-				'z': - 0.9303
+				'x': - 0.6363,
+				'y': - 0.0707,
+				'z': - 0.7682
 			},
 			'orthogVtr': {
-				'x': - 0.9231,
-				'y': 0.3015,
-				'z': 0.2387
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3064,
-				'y': - 0.2015,
-				'z': - 0.9303
-			},
-			'orthogVtr': {
-				'x': - 0.9231,
-				'y': 0.3015,
-				'z': 0.2387
+				'x': - 0.7356,
+				'y': 0.3556,
+				'z': 0.5766
 			},
 			'minZoom': 0.5
 		}
@@ -9409,22 +7448,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '897',
-		'serialNo': 151,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.3128,
-				'y': 0.7487,
-				'z': - 0.5845
-			},
-			'orthogVtr': {
-				'x': - 0.7798,
-				'y': - 0.1489,
-				'z': - 0.6081
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 151,
+		'label': {
 			'vtr': {
 				'x': 0.3128,
 				'y': 0.7487,
@@ -9449,18 +7475,18 @@ let allStars =
 		'bsNo': '7264',
 		'main': false,
 		'serialNo': 152,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8385,
-				'y': - 0.3573,
-				'z': - 0.4115
+				'x': - 0.264,
+				'y': 0.8626,
+				'z': 0.4316
 			},
 			'orthogVtr': {
-				'x': - 0.4652,
-				'y': - 0.8626,
-				'z': - 0.1989
+				'x': 0.9218,
+				'y': 0.3573,
+				'z': - 0.1503
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -9472,31 +7498,18 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '12',
 		'bsNo': '4915',
-		'serialNo': 153,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 153,
+		'label': {
 			'vtr': {
-				'x': - 0.5977,
-				'y': - 0.5555,
-				'z': - 0.5781
+				'x': 0.4563,
+				'y': 0.3007,
+				'z': 0.8375
 			},
 			'orthogVtr': {
-				'x': 0.2505,
-				'y': 0.5555,
-				'z': - 0.7929
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6351,
-				'y': - 0.6532,
-				'z': - 0.4123
-			},
-			'orthogVtr': {
-				'x': 0.1291,
-				'y': 0.4365,
-				'z': - 0.8904
+				'x': - 0.4602,
+				'y': - 0.7258,
+				'z': 0.5113
 			},
 			'minZoom': 0.5
 		}
@@ -9510,31 +7523,18 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '3',
 		'bsNo': '2845',
-		'serialNo': 154,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 154,
+		'label': {
 			'vtr': {
-				'x': - 0.0538,
-				'y': - 0.9897,
-				'z': - 0.133
+				'x': - 0.8007,
+				'y': - 0.5498,
+				'z': 0.2378
 			},
 			'orthogVtr': {
-				'x': 0.9271,
-				'y': 0,
-				'z': - 0.3749
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0538,
-				'y': - 0.9897,
-				'z': - 0.133
-			},
-			'orthogVtr': {
-				'x': 0.9271,
-				'y': 0,
-				'z': - 0.3749
+				'x': 0.4703,
+				'y': - 0.8229,
+				'z': - 0.3189
 			},
 			'minZoom': 0.5
 		}
@@ -9548,31 +7548,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '6',
 		'bsNo': '5944',
-		'serialNo': 155,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 155,
+		'label': {
 			'vtr': {
-				'x': 0.8922,
-				'y': - 0.1751,
-				'z': 0.4162
+				'x': - 0.8425,
+				'y': 0.4987,
+				'z': - 0.2039
 			},
 			'orthogVtr': {
-				'x': 0.0474,
-				'y': - 0.8803,
-				'z': - 0.472
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8922,
-				'y': - 0.1751,
-				'z': 0.4162
-			},
-			'orthogVtr': {
-				'x': 0.0474,
-				'y': - 0.8803,
-				'z': - 0.472
+				'x': 0.2976,
+				'y': 0.7463,
+				'z': 0.5954
 			},
 			'minZoom': 0.5
 		}
@@ -9586,31 +7573,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '45',
 		'bsNo': '1220',
-		'serialNo': 156,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 156,
+		'label': {
 			'vtr': {
-				'x': - 0.8639,
-				'y': 0,
-				'z': - 0.5036
+				'x': - 0.9222,
+				'y': 0.2929,
+				'z': - 0.2525
 			},
 			'orthogVtr': {
-				'x': 0.3241,
-				'y': - 0.7654,
-				'z': - 0.556
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9106,
-				'y': 0.1493,
-				'z': - 0.3855
-			},
-			'orthogVtr': {
-				'x': 0.1494,
-				'y': - 0.7507,
-				'z': - 0.6436
+				'x': - 0.0312,
+				'y': - 0.7071,
+				'z': - 0.7064
 			},
 			'minZoom': 0.5
 		}
@@ -9624,22 +7598,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '20',
 		'bsNo': '6084',
-		'serialNo': 157,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6575,
-				'y': - 0.5009,
-				'z': - 0.5628
-			},
-			'orthogVtr': {
-				'x': - 0.6546,
-				'y': 0.7497,
-				'z': 0.0976
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 157,
+		'label': {
 			'vtr': {
 				'x': - 0.6575,
 				'y': - 0.5009,
@@ -9662,31 +7623,18 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '22',
 		'bsNo': '8232',
-		'serialNo': 158,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 158,
+		'label': {
 			'vtr': {
-				'x': - 0.159,
-				'y': 0.9196,
-				'z': 0.3592
-			},
-			'orthogVtr': {
-				'x': 0.5837,
-				'y': 0.3809,
-				'z': - 0.717
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2698,
+				'x': 0.3971,
 				'y': 0.8277,
-				'z': 0.4921
+				'z': - 0.3967
 			},
 			'orthogVtr': {
-				'x': 0.5415,
-				'y': 0.553,
-				'z': - 0.6332
+				'x': 0.4565,
+				'y': - 0.553,
+				'z': - 0.697
 			},
 			'minZoom': 0.5
 		}
@@ -9700,31 +7648,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '23',
 		'bsNo': '915',
-		'serialNo': 159,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 159,
+		'label': {
 			'vtr': {
-				'x': - 0.2338,
-				'y': 0.5486,
-				'z': 0.8027
+				'x': - 0.1216,
+				'y': - 0.4199,
+				'z': - 0.8994
 			},
 			'orthogVtr': {
-				'x': - 0.8822,
-				'y': 0.2273,
-				'z': - 0.4123
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2338,
-				'y': 0.5486,
-				'z': 0.8027
-			},
-			'orthogVtr': {
-				'x': - 0.8822,
-				'y': 0.2273,
-				'z': - 0.4123
+				'x': 0.9046,
+				'y': - 0.4199,
+				'z': 0.0737
 			},
 			'minZoom': 0.5
 		}
@@ -9738,31 +7673,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3890',
-		'serialNo': 160,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 160,
+		'label': {
 			'vtr': {
-				'x': - 0.0321,
-				'y': - 0.2335,
-				'z': 0.9718
+				'x': 0.151,
+				'y': - 0.2972,
+				'z': 0.9428
 			},
 			'orthogVtr': {
-				'x': 0.9355,
-				'y': - 0.3494,
-				'z': - 0.0531
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0321,
-				'y': - 0.2335,
-				'z': 0.9718
-			},
-			'orthogVtr': {
-				'x': 0.9355,
-				'y': - 0.3494,
-				'z': - 0.0531
+				'x': 0.9237,
+				'y': - 0.2972,
+				'z': - 0.2416
 			},
 			'minZoom': 0.5
 		}
@@ -9776,31 +7698,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '44',
 		'bsNo': '8650',
-		'serialNo': 161,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 161,
+		'label': {
 			'vtr': {
-				'x': - 0.2269,
-				'y': - 0.1684,
-				'z': 0.9592
+				'x': 0.1067,
+				'y': - 0.6105,
+				'z': 0.7848
 			},
 			'orthogVtr': {
-				'x': - 0.5315,
-				'y': 0.8467,
-				'z': 0.0229
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5779,
-				'y': 0.7178,
-				'z': 0.3883
-			},
-			'orthogVtr': {
-				'x': 0.0062,
-				'y': 0.4796,
-				'z': - 0.8775
+				'x': - 0.568,
+				'y': 0.6105,
+				'z': 0.552
 			},
 			'minZoom': 0.5
 		}
@@ -9814,31 +7723,18 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '7',
 		'bsNo': '4757',
-		'serialNo': 162,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 162,
+		'label': {
 			'vtr': {
-				'x': 0.0461,
-				'y': - 0.5324,
-				'z': - 0.8452
+				'x': 0.2105,
+				'y': - 0.8853,
+				'z': - 0.4146
 			},
 			'orthogVtr': {
-				'x': - 0.3099,
-				'y': 0.7968,
-				'z': - 0.5188
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0461,
-				'y': - 0.5324,
-				'z': - 0.8452
-			},
-			'orthogVtr': {
-				'x': - 0.3099,
-				'y': 0.7968,
-				'z': - 0.5188
+				'x': - 0.232,
+				'y': 0.3667,
+				'z': - 0.9009
 			},
 			'minZoom': 0.5
 		}
@@ -9852,31 +7748,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2553',
-		'serialNo': 163,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 163,
+		'label': {
 			'vtr': {
-				'x': - 0.1685,
-				'y': 0.6342,
-				'z': - 0.7546
+				'x': - 0.8093,
+				'y': 0.4484,
+				'z': - 0.3794
 			},
 			'orthogVtr': {
-				'x': - 0.976,
-				'y': 0,
-				'z': 0.218
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3557,
-				'y': 0.622,
-				'z': - 0.6976
-			},
-			'orthogVtr': {
-				'x': - 0.9243,
-				'y': - 0.1237,
-				'z': 0.361
+				'x': - 0.5709,
+				'y': - 0.4484,
+				'z': 0.6877
 			},
 			'minZoom': 0.5
 		}
@@ -9890,9 +7773,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '34',
 		'bsNo': '8414',
-		'serialNo': 164,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 164,
+		'label': {
 			'vtr': {
 				'x': - 0.4647,
 				'y': 0.1951,
@@ -9902,19 +7785,6 @@ let allStars =
 				'x': 0.096,
 				'y': 0.9808,
 				'z': - 0.1699
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4661,
-				'y': - 0.1951,
-				'z': 0.8629
-			},
-			'orthogVtr': {
-				'x': - 0.0891,
-				'y': 0.9808,
-				'z': 0.1736
 			},
 			'minZoom': 0.5
 		}
@@ -9928,9 +7798,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '34',
 		'bsNo': '1231',
-		'serialNo': 165,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 165,
+		'label': {
 			'vtr': {
 				'x': 0.3821,
 				'y': - 0.8086,
@@ -9940,19 +7810,6 @@ let allStars =
 				'x': 0.7832,
 				'y': 0.5403,
 				'z': 0.3077
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3821,
-				'y': 0.8086,
-				'z': - 0.4473
-			},
-			'orthogVtr': {
-				'x': - 0.7832,
-				'y': - 0.5403,
-				'z': - 0.3077
 			},
 			'minZoom': 0.5
 		}
@@ -9966,31 +7823,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '123',
 		'bsNo': '1910',
-		'serialNo': 166,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 166,
+		'label': {
 			'vtr': {
-				'x': 0.1614,
-				'y': 0.9147,
-				'z': 0.3705
+				'x': 0.3501,
+				'y': 0.8616,
+				'z': 0.3675
 			},
 			'orthogVtr': {
-				'x': - 0.9831,
-				'y': 0.1819,
-				'z': - 0.021
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1614,
-				'y': 0.9147,
-				'z': 0.3705
-			},
-			'orthogVtr': {
-				'x': - 0.9831,
-				'y': 0.1819,
-				'z': - 0.021
+				'x': - 0.9327,
+				'y': 0.3569,
+				'z': 0.0517
 			},
 			'minZoom': 0.5
 		}
@@ -10006,29 +7850,16 @@ let allStars =
 		'bsNo': '3873',
 		'main': true,
 		'serialNo': 167,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4365,
-				'y': - 0.8981,
-				'z': - 0.0532
+				'x': 0.6256,
+				'y': 0.6475,
+				'z': - 0.4351
 			},
 			'orthogVtr': {
-				'x': 0.4728,
-				'y': - 0.1787,
-				'z': - 0.8629
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4365,
-				'y': - 0.8981,
-				'z': - 0.0532
-			},
-			'orthogVtr': {
-				'x': 0.4728,
-				'y': - 0.1787,
-				'z': - 0.8629
+				'x': - 0.1506,
+				'y': 0.6475,
+				'z': 0.747
 			},
 			'minZoom': 0.5
 		}
@@ -10044,20 +7875,7 @@ let allStars =
 		'bsNo': '6746',
 		'main': true,
 		'serialNo': 168,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.18,
-				'y': - 0.8458,
-				'z': - 0.5023
-			},
-			'orthogVtr': {
-				'x': - 0.9833,
-				'y': - 0.1682,
-				'z': - 0.0691
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.18,
 				'y': - 0.8458,
@@ -10080,31 +7898,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '46',
 		'bsNo': '5020',
-		'serialNo': 169,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 169,
+		'label': {
 			'vtr': {
-				'x': 0.4074,
-				'y': - 0.1792,
-				'z': 0.8955
+				'x': 0.3415,
+				'y': 0,
+				'z': 0.9399
 			},
 			'orthogVtr': {
-				'x': 0.2974,
-				'y': - 0.9011,
-				'z': - 0.3156
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4736,
-				'y': - 0.8488,
-				'z': 0.2351
-			},
-			'orthogVtr': {
-				'x': - 0.1735,
-				'y': - 0.3516,
-				'z': - 0.9199
+				'x': 0.3712,
+				'y': - 0.9187,
+				'z': - 0.1349
 			},
 			'minZoom': 0.5
 		}
@@ -10118,31 +7923,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6615',
-		'serialNo': 170,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 170,
+		'label': {
 			'vtr': {
-				'x': 0.7285,
-				'y': - 0.5406,
-				'z': - 0.4207
+				'x': - 0.164,
+				'y': - 0.7499,
+				'z': - 0.6409
 			},
 			'orthogVtr': {
-				'x': - 0.684,
-				'y': - 0.5406,
-				'z': - 0.4897
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7285,
-				'y': - 0.5406,
-				'z': - 0.4207
-			},
-			'orthogVtr': {
-				'x': - 0.684,
-				'y': - 0.5406,
-				'z': - 0.4897
+				'x': - 0.9858,
+				'y': 0.1492,
+				'z': 0.0777
 			},
 			'minZoom': 0.5
 		}
@@ -10156,31 +7948,18 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '17',
 		'bsNo': '7235',
-		'serialNo': 171,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 171,
+		'label': {
 			'vtr': {
-				'x': - 0.3037,
-				'y': - 0.8969,
-				'z': 0.3216
+				'x': 0.759,
+				'y': 0.5393,
+				'z': - 0.3647
 			},
 			'orthogVtr': {
-				'x': - 0.9118,
-				'y': 0.3715,
-				'z': 0.1751
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3037,
-				'y': - 0.8969,
-				'z': 0.3216
-			},
-			'orthogVtr': {
-				'x': - 0.9118,
-				'y': 0.3715,
-				'z': 0.1751
+				'x': 0.5894,
+				'y': - 0.8072,
+				'z': 0.0331
 			},
 			'minZoom': 0.5
 		}
@@ -10194,22 +7973,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6247',
-		'serialNo': 172,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.8168,
-				'y': - 0.3012,
-				'z': - 0.492
-			},
-			'orthogVtr': {
-				'x': - 0.5305,
-				'y': 0.7272,
-				'z': 0.4355
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 172,
+		'label': {
 			'vtr': {
 				'x': - 0.8168,
 				'y': - 0.3012,
@@ -10232,31 +7998,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '52',
 		'bsNo': '4335',
-		'serialNo': 173,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 173,
+		'label': {
 			'vtr': {
-				'x': - 0.0763,
-				'y': 0.1394,
-				'z': 0.9873
+				'x': 0.4496,
+				'y': 0.5941,
+				'z': 0.6671
 			},
 			'orthogVtr': {
-				'x': - 0.7121,
-				'y': - 0.7007,
-				'z': 0.0439
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0763,
-				'y': 0.1394,
-				'z': 0.9873
-			},
-			'orthogVtr': {
-				'x': - 0.7121,
-				'y': - 0.7007,
-				'z': 0.0439
+				'x': - 0.5574,
+				'y': - 0.3969,
+				'z': 0.7292
 			},
 			'minZoom': 0.5
 		}
@@ -10270,31 +8023,18 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8353',
-		'serialNo': 174,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 174,
+		'label': {
 			'vtr': {
-				'x': - 0.6774,
-				'y': - 0.3045,
-				'z': 0.6696
+				'x': - 0.6098,
+				'y': - 0.1552,
+				'z': 0.7772
 			},
 			'orthogVtr': {
-				'x': 0.2799,
-				'y': 0.7351,
-				'z': 0.6175
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6774,
-				'y': - 0.3045,
-				'z': 0.6696
-			},
-			'orthogVtr': {
-				'x': 0.2799,
-				'y': 0.7351,
-				'z': 0.6175
+				'x': 0.4067,
+				'y': 0.7804,
+				'z': 0.475
 			},
 			'minZoom': 0.5
 		}
@@ -10310,29 +8050,16 @@ let allStars =
 		'bsNo': '622',
 		'main': true,
 		'serialNo': 175,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6235,
-				'y': 0.1597,
-				'z': - 0.7653
+				'x': 0.5395,
+				'y': 0,
+				'z': 0.842
 			},
 			'orthogVtr': {
-				'x': 0.3692,
-				'y': - 0.8027,
-				'z': - 0.4683
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6235,
-				'y': 0.1597,
-				'z': - 0.7653
-			},
-			'orthogVtr': {
-				'x': 0.3692,
-				'y': - 0.8027,
-				'z': - 0.4683
+				'x': - 0.4838,
+				'y': 0.8185,
+				'z': 0.31
 			},
 			'minZoom': 0.5
 		}
@@ -10349,29 +8076,16 @@ let allStars =
 		'labelAngle': - 90,
 		'main': true,
 		'serialNo': 176,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6082,
-				'y': - 0.3128,
-				'z': 0.7295
+				'x': 0.6346,
+				'y': - 0.061,
+				'z': 0.7704
 			},
 			'orthogVtr': {
-				'x': - 0.7681,
-				'y': 0,
-				'z': - 0.6404
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6082,
-				'y': - 0.3128,
-				'z': 0.7295
-			},
-			'orthogVtr': {
-				'x': - 0.7681,
-				'y': 0,
-				'z': - 0.6404
+				'x': - 0.7464,
+				'y': - 0.3068,
+				'z': 0.5906
 			},
 			'minZoom': 0.5
 		}
@@ -10385,31 +8099,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '39',
 		'bsNo': '1122',
-		'serialNo': 177,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 177,
+		'label': {
 			'vtr': {
-				'x': - 0.4596,
-				'y': - 0.3729,
-				'z': - 0.8061
-			},
-			'orthogVtr': {
 				'x': 0.8051,
 				'y': - 0.5581,
 				'z': - 0.2009
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4596,
-				'y': - 0.3729,
-				'z': - 0.8061
-			},
 			'orthogVtr': {
-				'x': 0.8051,
-				'y': - 0.5581,
-				'z': - 0.2009
+				'x': 0.4596,
+				'y': 0.3729,
+				'z': 0.8061
 			},
 			'minZoom': 0.5
 		}
@@ -10423,31 +8124,18 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '2',
 		'bsNo': '4630',
-		'serialNo': 178,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 178,
+		'label': {
 			'vtr': {
-				'x': - 0.3878,
-				'y': 0.9047,
-				'z': - 0.1766
+				'x': - 0.2387,
+				'y': 0.6522,
+				'z': 0.7194
 			},
 			'orthogVtr': {
-				'x': - 0.028,
-				'y': 0.18,
-				'z': 0.9833
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3878,
-				'y': 0.9047,
-				'z': - 0.1766
-			},
-			'orthogVtr': {
-				'x': - 0.028,
-				'y': 0.18,
-				'z': 0.9833
+				'x': 0.3068,
+				'y': - 0.6522,
+				'z': 0.6931
 			},
 			'minZoom': 0.5
 		}
@@ -10461,31 +8149,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '1',
 		'bsNo': '2282',
-		'serialNo': 179,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 179,
+		'label': {
 			'vtr': {
-				'x': - 0.7366,
-				'y': 0.6119,
-				'z': - 0.2881
+				'x': - 0.5914,
+				'y': 0.7196,
+				'z': - 0.364
 			},
 			'orthogVtr': {
-				'x': - 0.6717,
-				'y': - 0.6119,
-				'z': 0.4175
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7366,
-				'y': 0.6119,
-				'z': - 0.2881
-			},
-			'orthogVtr': {
-				'x': - 0.6717,
-				'y': - 0.6119,
-				'z': 0.4175
+				'x': - 0.8025,
+				'y': - 0.4808,
+				'z': 0.3533
 			},
 			'minZoom': 0.5
 		}
@@ -10499,31 +8174,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '24',
 		'bsNo': '2653',
-		'serialNo': 180,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 180,
+		'label': {
 			'vtr': {
-				'x': 0.0786,
+				'x': - 0.2965,
 				'y': 0.897,
-				'z': - 0.4351
+				'z': - 0.3279
 			},
 			'orthogVtr': {
-				'x': - 0.9647,
-				'y': 0.1784,
-				'z': 0.1935
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0786,
-				'y': 0.897,
-				'z': - 0.4351
-			},
-			'orthogVtr': {
-				'x': - 0.9647,
-				'y': 0.1784,
-				'z': 0.1935
+				'x': - 0.9214,
+				'y': - 0.1784,
+				'z': 0.3452
 			},
 			'minZoom': 0.5
 		}
@@ -10537,31 +8199,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '7',
 		'bsNo': '1605',
-		'serialNo': 181,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 181,
+		'label': {
 			'vtr': {
-				'x': 0.2141,
-				'y': 0.6663,
-				'z': 0.7143
+				'x': 0.3974,
+				'y': 0.5996,
+				'z': 0.6946
 			},
 			'orthogVtr': {
-				'x': - 0.9607,
-				'y': 0.276,
-				'z': 0.0305
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2141,
-				'y': 0.6663,
-				'z': 0.7143
-			},
-			'orthogVtr': {
-				'x': - 0.9607,
-				'y': 0.276,
-				'z': 0.0305
+				'x': - 0.9004,
+				'y': 0.4007,
+				'z': 0.1693
 			},
 			'minZoom': 0.5
 		}
@@ -10575,31 +8224,18 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4844',
-		'serialNo': 182,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 182,
+		'label': {
 			'vtr': {
-				'x': - 0.8696,
-				'y': 0.3088,
-				'z': - 0.3854
+				'x': - 0.9313,
+				'y': 0.3642,
+				'z': - 0.0041
 			},
 			'orthogVtr': {
-				'x': - 0.3343,
-				'y': 0.2063,
-				'z': 0.9196
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8696,
-				'y': 0.3088,
-				'z': - 0.3854
-			},
-			'orthogVtr': {
-				'x': - 0.3343,
-				'y': 0.2063,
-				'z': 0.9196
+				'x': 0.024,
+				'y': 0.0725,
+				'z': 0.9971
 			},
 			'minZoom': 0.5
 		}
@@ -10613,31 +8249,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '27',
 		'bsNo': '5435',
-		'serialNo': 183,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 183,
+		'label': {
 			'vtr': {
-				'x': 0.6184,
-				'y': 0,
-				'z': 0.7859
+				'x': 0.7574,
+				'y': 0.3006,
+				'z': 0.5796
 			},
 			'orthogVtr': {
-				'x': - 0.4863,
-				'y': - 0.7855,
-				'z': 0.3827
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0934,
-				'y': 0.5555,
-				'z': - 0.8263
-			},
-			'orthogVtr': {
-				'x': 0.7811,
-				'y': 0.5555,
-				'z': 0.2851
+				'x': - 0.2126,
+				'y': - 0.7257,
+				'z': 0.6543
 			},
 			'minZoom': 0.5
 		}
@@ -10651,31 +8274,18 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '9',
 		'bsNo': '7776',
-		'serialNo': 184,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 184,
+		'label': {
 			'vtr': {
-				'x': 0.0141,
+				'x': - 0.3035,
 				'y': - 0.9486,
-				'z': - 0.3162
+				'z': - 0.0896
 			},
 			'orthogVtr': {
-				'x': - 0.8273,
-				'y': - 0.1887,
-				'z': 0.5292
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1476,
-				'y': - 0.9672,
-				'z': - 0.2069
-			},
-			'orthogVtr': {
-				'x': - 0.8141,
-				'y': 0,
-				'z': 0.5807
+				'x': - 0.7697,
+				'y': 0.1887,
+				'z': 0.6099
 			},
 			'minZoom': 0.5
 		}
@@ -10691,29 +8301,16 @@ let allStars =
 		'bsNo': '7417',
 		'main': true,
 		'serialNo': 185,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9393,
-				'y': 0.1723,
-				'z': 0.2966
+				'x': - 0.7815,
+				'y': - 0.3379,
+				'z': 0.5245
 			},
 			'orthogVtr': {
-				'x': 0.0009,
-				'y': 0.866,
-				'z': - 0.5001
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9393,
-				'y': 0.1723,
-				'z': 0.2966
-			},
-			'orthogVtr': {
-				'x': 0.0009,
-				'y': 0.866,
-				'z': - 0.5001
+				'x': - 0.5211,
+				'y': 0.8157,
+				'z': - 0.251
 			},
 			'minZoom': 0.5
 		}
@@ -10727,31 +8324,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '34',
 		'bsNo': '4069',
-		'serialNo': 186,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 186,
+		'label': {
 			'vtr': {
-				'x': - 0.6756,
-				'y': - 0.4167,
-				'z': 0.6082
+				'x': - 0.1472,
+				'y': 0.287,
+				'z': 0.9466
 			},
 			'orthogVtr': {
-				'x': - 0.2744,
-				'y': - 0.6236,
-				'z': - 0.732
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6756,
-				'y': - 0.4167,
-				'z': 0.6082
-			},
-			'orthogVtr': {
-				'x': - 0.2744,
-				'y': - 0.6236,
-				'z': - 0.732
+				'x': - 0.7142,
+				'y': - 0.6929,
+				'z': 0.0991
 			},
 			'minZoom': 0.5
 		}
@@ -10765,31 +8349,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '27',
 		'bsNo': '2473',
-		'serialNo': 187,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 187,
+		'label': {
 			'vtr': {
-				'x': 0.2988,
-				'y': - 0.8366,
-				'z': - 0.4592
+				'x': 0.1101,
+				'y': - 0.8881,
+				'z': - 0.4463
 			},
 			'orthogVtr': {
-				'x': 0.9378,
-				'y': 0.3465,
-				'z': - 0.021
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2988,
-				'y': - 0.8366,
-				'z': - 0.4592
-			},
-			'orthogVtr': {
-				'x': 0.9378,
-				'y': 0.3465,
-				'z': - 0.021
+				'x': 0.9781,
+				'y': 0.1767,
+				'z': - 0.1101
 			},
 			'minZoom': 0.5
 		}
@@ -10805,29 +8376,16 @@ let allStars =
 		'bsNo': '7310',
 		'main': true,
 		'serialNo': 188,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7674,
-				'y': - 0.3156,
-				'z': 0.558
+				'x': 0.4679,
+				'y': - 0.3723,
+				'z': 0.8015
 			},
 			'orthogVtr': {
-				'x': - 0.6301,
-				'y': - 0.2109,
-				'z': 0.7473
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7674,
-				'y': - 0.3156,
-				'z': 0.558
-			},
-			'orthogVtr': {
-				'x': - 0.6301,
-				'y': - 0.2109,
-				'z': 0.7473
+				'x': - 0.8758,
+				'y': - 0.0741,
+				'z': 0.4769
 			},
 			'minZoom': 0.5
 		}
@@ -10843,7 +8401,7 @@ let allStars =
 		'bsNo': '6832',
 		'main': false,
 		'serialNo': 189,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.9679,
 				'y': 0.1563,
@@ -10854,7 +8412,7 @@ let allStars =
 				'y': 0.7859,
 				'z': 0.5689
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -10866,31 +8424,18 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '7869',
-		'serialNo': 190,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 190,
+		'label': {
 			'vtr': {
-				'x': - 0.8173,
-				'y': - 0.5646,
-				'z': - 0.1147
+				'x': - 0.3098,
+				'y': - 0.666,
+				'z': - 0.6786
 			},
 			'orthogVtr': {
-				'x': - 0.3792,
-				'y': 0.3773,
-				'z': 0.8449
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8173,
-				'y': - 0.5646,
-				'z': - 0.1147
-			},
-			'orthogVtr': {
-				'x': - 0.3792,
-				'y': 0.3773,
-				'z': 0.8449
+				'x': - 0.8461,
+				'y': - 0.1325,
+				'z': 0.5163
 			},
 			'minZoom': 0.5
 		}
@@ -10904,22 +8449,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4467',
-		'serialNo': 191,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.4337,
-				'y': - 0.173,
-				'z': - 0.8843
-			},
-			'orthogVtr': {
-				'x': - 0.7808,
-				'y': 0.4177,
-				'z': - 0.4647
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 191,
+		'label': {
 			'vtr': {
 				'x': 0.4337,
 				'y': - 0.173,
@@ -10942,31 +8474,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4232',
-		'serialNo': 192,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 192,
+		'label': {
 			'vtr': {
-				'x': - 0.2043,
-				'y': 0.9414,
-				'z': - 0.2684
+				'x': - 0.133,
+				'y': 0.8868,
+				'z': - 0.4426
 			},
 			'orthogVtr': {
-				'x': - 0.3452,
-				'y': 0.1873,
-				'z': 0.9197
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2043,
-				'y': 0.9414,
-				'z': - 0.2684
-			},
-			'orthogVtr': {
-				'x': - 0.3452,
-				'y': 0.1873,
-				'z': 0.9197
+				'x': - 0.3784,
+				'y': 0.3673,
+				'z': 0.8496
 			},
 			'minZoom': 0.5
 		}
@@ -10980,31 +8499,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '16',
 		'bsNo': '3547',
-		'serialNo': 193,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 193,
+		'label': {
 			'vtr': {
-				'x': - 0.7184,
-				'y': 0,
-				'z': 0.6957
+				'x': - 0.5584,
+				'y': - 0.7034,
+				'z': 0.4399
 			},
 			'orthogVtr': {
-				'x': - 0.0713,
-				'y': - 0.9947,
-				'z': - 0.0736
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7184,
-				'y': 0,
-				'z': 0.6957
-			},
-			'orthogVtr': {
-				'x': - 0.0713,
-				'y': - 0.9947,
-				'z': - 0.0736
+				'x': 0.4576,
+				'y': - 0.7034,
+				'z': - 0.5439
 			},
 			'minZoom': 0.5
 		}
@@ -11018,22 +8524,9 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '2040',
-		'serialNo': 194,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.3625,
-				'y': - 0.7497,
-				'z': 0.5536
-			},
-			'orthogVtr': {
-				'x': 0.9315,
-				'y': 0.3105,
-				'z': - 0.1895
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 194,
+		'label': {
 			'vtr': {
 				'x': 0.3625,
 				'y': - 0.7497,
@@ -11056,31 +8549,18 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6285',
-		'serialNo': 195,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 195,
+		'label': {
 			'vtr': {
-				'x': - 0.9893,
-				'y': 0.109,
-				'z': - 0.0972
+				'x': - 0.6841,
+				'y': - 0.3105,
+				'z': - 0.66
 			},
 			'orthogVtr': {
-				'x': - 0.0218,
-				'y': 0.5482,
-				'z': 0.8361
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9893,
-				'y': 0.109,
-				'z': - 0.0972
-			},
-			'orthogVtr': {
-				'x': - 0.0218,
-				'y': 0.5482,
-				'z': 0.8361
+				'x': - 0.7149,
+				'y': 0.4647,
+				'z': 0.5224
 			},
 			'minZoom': 0.5
 		}
@@ -11094,31 +8574,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '9',
 		'bsNo': '3569',
-		'serialNo': 196,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 196,
+		'label': {
 			'vtr': {
-				'x': 0.8712,
-				'y': 0.4734,
-				'z': - 0.1301
+				'x': 0.4508,
+				'y': - 0.2562,
+				'z': - 0.8551
 			},
 			'orthogVtr': {
-				'x': - 0.1271,
-				'y': 0.4734,
-				'z': 0.8716
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8712,
-				'y': 0.4734,
-				'z': - 0.1301
-			},
-			'orthogVtr': {
-				'x': - 0.1271,
-				'y': 0.4734,
-				'z': 0.8716
+				'x': 0.7562,
+				'y': 0.6186,
+				'z': 0.2133
 			},
 			'minZoom': 0.5
 		}
@@ -11132,31 +8599,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '65',
 		'bsNo': '6410',
-		'serialNo': 197,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 197,
+		'label': {
 			'vtr': {
-				'x': - 0.2704,
+				'x': 0.1125,
 				'y': - 0.8902,
-				'z': 0.3666
+				'z': 0.4415
 			},
 			'orthogVtr': {
-				'x': - 0.9469,
-				'y': 0.1771,
-				'z': - 0.2685
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2704,
-				'y': - 0.8902,
-				'z': 0.3666
-			},
-			'orthogVtr': {
-				'x': - 0.9469,
-				'y': 0.1771,
-				'z': - 0.2685
+				'x': - 0.9783,
+				'y': - 0.1771,
+				'z': - 0.1078
 			},
 			'minZoom': 0.5
 		}
@@ -11170,22 +8624,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5576',
-		'serialNo': 198,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.7089,
-				'y': 0.6847,
-				'z': 0.169
-			},
-			'orthogVtr': {
-				'x': 0.4728,
-				'y': 0.2836,
-				'z': 0.8343
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 198,
+		'label': {
 			'vtr': {
 				'x': - 0.7089,
 				'y': 0.6847,
@@ -11208,31 +8649,18 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '40',
 		'bsNo': '3705',
-		'serialNo': 199,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 199,
+		'label': {
 			'vtr': {
-				'x': - 0.5509,
-				'y': - 0.81,
-				'z': - 0.2009
+				'x': - 0.1588,
+				'y': - 0.763,
+				'z': - 0.6265
 			},
 			'orthogVtr': {
-				'x': 0.5385,
-				'y': - 0.1611,
-				'z': - 0.827
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5509,
-				'y': - 0.81,
-				'z': - 0.2009
-			},
-			'orthogVtr': {
-				'x': 0.5385,
-				'y': - 0.1611,
-				'z': - 0.827
+				'x': 0.7538,
+				'y': 0.3161,
+				'z': - 0.576
 			},
 			'minZoom': 0.5
 		}
@@ -11245,20 +8673,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3803',
-		'serialNo': 200,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 200,
+		'label': {
 			'vtr': {
-				'x': - 0.6027,
-				'y': 0,
-				'z': 0.798
+				'x': - 0.7218,
+				'y': 0.1059,
+				'z': 0.6839
 			},
 			'orthogVtr': {
-				'x': 0.6701,
-				'y': - 0.543,
-				'z': 0.5061
+				'x': 0.5396,
+				'y': - 0.5326,
+				'z': 0.652
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -11270,22 +8698,9 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '67',
 		'bsNo': '6418',
-		'serialNo': 201,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.9813,
-				'y': 0,
-				'z': 0.1924
-			},
-			'orthogVtr': {
-				'x': - 0.1152,
-				'y': - 0.8008,
-				'z': 0.5877
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 201,
+		'label': {
 			'vtr': {
 				'x': 0.9813,
 				'y': 0,
@@ -11308,31 +8723,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2451',
-		'serialNo': 202,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 202,
+		'label': {
 			'vtr': {
-				'x': 0.8675,
-				'y': 0.2789,
-				'z': - 0.412
+				'x': 0.7778,
+				'y': - 0.5154,
+				'z': 0.3598
 			},
 			'orthogVtr': {
-				'x': - 0.4825,
-				'y': 0.6734,
-				'z': - 0.5601
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8675,
-				'y': 0.2789,
-				'z': - 0.412
-			},
-			'orthogVtr': {
-				'x': - 0.4825,
-				'y': 0.6734,
-				'z': - 0.5601
+				'x': 0.6168,
+				'y': 0.5154,
+				'z': - 0.595
 			},
 			'minZoom': 0.5
 		}
@@ -11348,29 +8750,16 @@ let allStars =
 		'bsNo': '7039',
 		'main': true,
 		'serialNo': 203,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.2898,
-				'y': - 0.8234,
-				'z': - 0.4878
+				'x': 0.1009,
+				'y': - 0.8741,
+				'z': - 0.4751
 			},
 			'orthogVtr': {
-				'x': - 0.9399,
-				'y': - 0.3411,
-				'z': 0.0172
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2898,
-				'y': - 0.8234,
-				'z': - 0.4878
-			},
-			'orthogVtr': {
-				'x': - 0.9399,
-				'y': - 0.3411,
-				'z': 0.0172
+				'x': - 0.9784,
+				'y': - 0.1739,
+				'z': 0.1121
 			},
 			'minZoom': 0.5
 		}
@@ -11386,29 +8775,16 @@ let allStars =
 		'bsNo': '6396',
 		'main': true,
 		'serialNo': 204,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0076,
-				'y': - 0.4038,
-				'z': 0.9148
+				'x': - 0.9782,
+				'y': - 0.1575,
+				'z': 0.1356
 			},
 			'orthogVtr': {
-				'x': - 0.9958,
-				'y': - 0.0803,
-				'z': - 0.0437
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9958,
-				'y': - 0.0803,
-				'z': - 0.0437
-			},
-			'orthogVtr': {
-				'x': 0.0076,
-				'y': 0.4038,
-				'z': - 0.9148
+				'x': - 0.1868,
+				'y': 0.3803,
+				'z': - 0.9058
 			},
 			'minZoom': 0.5
 		}
@@ -11422,22 +8798,9 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '25',
 		'bsNo': '3775',
-		'serialNo': 205,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.1933,
-				'y': - 0.5165,
-				'z': - 0.8342
-			},
-			'orthogVtr': {
-				'x': 0.8446,
-				'y': 0.3451,
-				'z': - 0.4094
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 205,
+		'label': {
 			'vtr': {
 				'x': - 0.1933,
 				'y': - 0.5165,
@@ -11460,31 +8823,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '10',
 		'bsNo': '1641',
-		'serialNo': 206,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 206,
+		'label': {
 			'vtr': {
-				'x': - 0.8928,
-				'y': 0.4176,
-				'z': 0.169
+				'x': - 0.5105,
+				'y': 0.6945,
+				'z': 0.507
 			},
 			'orthogVtr': {
-				'x': - 0.4173,
-				'y': - 0.625,
-				'z': - 0.6597
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8928,
-				'y': 0.4176,
-				'z': 0.169
-			},
-			'orthogVtr': {
-				'x': - 0.4173,
-				'y': - 0.625,
-				'z': - 0.6597
+				'x': - 0.843,
+				'y': - 0.2877,
+				'z': - 0.4546
 			},
 			'minZoom': 0.5
 		}
@@ -11498,31 +8848,18 @@ let allStars =
 		'constell': 'Cir',
 		'desigNo': '',
 		'bsNo': '5463',
-		'serialNo': 207,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 207,
+		'label': {
 			'vtr': {
-				'x': 0.0201,
-				'y': - 0.2983,
-				'z': - 0.9543
+				'x': 0.3813,
+				'y': - 0.3897,
+				'z': - 0.8383
 			},
 			'orthogVtr': {
-				'x': - 0.9477,
-				'y': 0.2983,
-				'z': - 0.1132
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0201,
-				'y': - 0.2983,
-				'z': - 0.9543
-			},
-			'orthogVtr': {
-				'x': - 0.9477,
-				'y': 0.2983,
-				'z': - 0.1132
+				'x': - 0.8679,
+				'y': 0.1614,
+				'z': - 0.4698
 			},
 			'minZoom': 0.5
 		}
@@ -11538,29 +8875,16 @@ let allStars =
 		'bsNo': '1543',
 		'main': true,
 		'serialNo': 208,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9548,
-				'y': 0,
-				'z': 0.2974
+				'x': 0.814,
+				'y': - 0.5514,
+				'z': 0.1827
 			},
 			'orthogVtr': {
-				'x': - 0.0362,
-				'y': 0.9926,
-				'z': 0.1162
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9294,
-				'y': 0.1936,
-				'z': 0.3143
-			},
-			'orthogVtr': {
-				'x': - 0.2218,
-				'y': 0.9735,
-				'z': 0.0559
+				'x': 0.5003,
+				'y': 0.8253,
+				'z': 0.2618
 			},
 			'minZoom': 0.5
 		}
@@ -11574,31 +8898,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '27',
 		'bsNo': '6299',
-		'serialNo': 209,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 209,
+		'label': {
 			'vtr': {
-				'x': 0.6513,
-				'y': - 0.6977,
-				'z': 0.2983
+				'x': 0.9373,
+				'y': - 0.1925,
+				'z': 0.2907
 			},
 			'orthogVtr': {
-				'x': - 0.7123,
-				'y': - 0.6977,
-				'z': - 0.0768
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6513,
-				'y': - 0.6977,
-				'z': 0.2983
-			},
-			'orthogVtr': {
-				'x': - 0.7123,
-				'y': - 0.6977,
-				'z': - 0.0768
+				'x': - 0.2304,
+				'y': - 0.9678,
+				'z': 0.1019
 			},
 			'minZoom': 0.5
 		}
@@ -11612,31 +8923,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '2',
 		'bsNo': '1654',
-		'serialNo': 210,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 210,
+		'label': {
 			'vtr': {
-				'x': 0.2905,
-				'y': - 0.8545,
-				'z': 0.4307
+				'x': - 0.0884,
+				'y': - 0.9249,
+				'z': 0.3698
 			},
 			'orthogVtr': {
-				'x': 0.9324,
-				'y': 0.3539,
-				'z': 0.0734
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2905,
-				'y': - 0.8545,
-				'z': 0.4307
-			},
-			'orthogVtr': {
-				'x': 0.9324,
-				'y': 0.3539,
-				'z': 0.0734
+				'x': 0.9726,
+				'y': 0,
+				'z': 0.2326
 			},
 			'minZoom': 0.5
 		}
@@ -11649,20 +8947,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6630',
-		'serialNo': 211,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 211,
+		'label': {
 			'vtr': {
-				'x': 0.5356,
-				'y': 0.6636,
-				'z': 0.5223
+				'x': - 0.0235,
+				'y': 0.7981,
+				'z': 0.6021
 			},
 			'orthogVtr': {
-				'x': 0.8439,
-				'y': - 0.4434,
-				'z': - 0.302
+				'x': 0.9992,
+				'y': 0,
+				'z': 0.0391
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -11676,20 +8974,7 @@ let allStars =
 		'bsNo': '8974',
 		'main': true,
 		'serialNo': 212,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.2923,
-				'y': 0.0813,
-				'z': - 0.9529
-			},
-			'orthogVtr': {
-				'x': 0.9326,
-				'y': - 0.1963,
-				'z': - 0.3029
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.2923,
 				'y': 0.0813,
@@ -11714,18 +8999,18 @@ let allStars =
 		'bsNo': '8115',
 		'main': false,
 		'serialNo': 213,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6637,
-				'y': 0,
-				'z': - 0.748
+				'x': 0.7361,
+				'y': - 0.6105,
+				'z': - 0.2922
 			},
 			'orthogVtr': {
-				'x': 0.3774,
-				'y': - 0.8634,
-				'z': 0.3348
+				'x': - 0.2024,
+				'y': - 0.6105,
+				'z': 0.7657
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -11737,31 +9022,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5695',
-		'serialNo': 214,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 214,
+		'label': {
 			'vtr': {
-				'x': - 0.7731,
-				'y': 0,
-				'z': - 0.6343
+				'x': - 0.5559,
+				'y': - 0.2901,
+				'z': - 0.779
 			},
 			'orthogVtr': {
-				'x': - 0.4137,
-				'y': 0.758,
-				'z': 0.5042
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7731,
-				'y': 0,
-				'z': - 0.6343
-			},
-			'orthogVtr': {
-				'x': - 0.4137,
-				'y': 0.758,
-				'z': 0.5042
+				'x': - 0.6781,
+				'y': 0.7003,
+				'z': 0.2231
 			},
 			'minZoom': 0.5
 		}
@@ -11775,31 +9047,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '58',
 		'bsNo': '6869',
-		'serialNo': 215,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 215,
+		'label': {
 			'vtr': {
-				'x': - 0.7072,
-				'y': - 0.7062,
-				'z': 0.0329
+				'x': - 0.8303,
+				'y': - 0.5549,
+				'z': 0.0525
 			},
 			'orthogVtr': {
-				'x': - 0.7003,
-				'y': 0.7062,
-				'z': 0.1039
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7072,
-				'y': - 0.7062,
-				'z': 0.0329
-			},
-			'orthogVtr': {
-				'x': - 0.7003,
-				'y': 0.7062,
-				'z': 0.1039
+				'x': - 0.5489,
+				'y': 0.8304,
+				'z': 0.0955
 			},
 			'minZoom': 0.5
 		}
@@ -11815,29 +9074,16 @@ let allStars =
 		'bsNo': '8238',
 		'main': true,
 		'serialNo': 216,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9605,
-				'y': 0.2344,
-				'z': 0.1502
+				'x': - 0.9604,
+				'y': 0.2756,
+				'z': - 0.0415
 			},
 			'orthogVtr': {
-				'x': - 0.0941,
-				'y': 0.2344,
-				'z': - 0.9676
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9605,
-				'y': 0.2344,
-				'z': 0.1502
-			},
-			'orthogVtr': {
-				'x': - 0.0941,
-				'y': 0.2344,
-				'z': - 0.9676
+				'x': 0.0951,
+				'y': 0.1842,
+				'z': - 0.9783
 			},
 			'minZoom': 0.5
 		}
@@ -11851,31 +9097,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '2',
 		'bsNo': '6075',
-		'serialNo': 217,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 217,
+		'label': {
 			'vtr': {
-				'x': 0.8495,
-				'y': - 0.3814,
-				'z': 0.3647
+				'x': 0.615,
+				'y': 0.7047,
+				'z': 0.3537
 			},
 			'orthogVtr': {
-				'x': - 0.3139,
-				'y': - 0.9207,
-				'z': - 0.2318
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8495,
-				'y': - 0.3814,
-				'z': 0.3647
-			},
-			'orthogVtr': {
-				'x': - 0.3139,
-				'y': - 0.9207,
-				'z': - 0.2318
+				'x': 0.6647,
+				'y': - 0.7047,
+				'z': 0.2482
 			},
 			'minZoom': 0.5
 		}
@@ -11889,31 +9122,18 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '2550',
-		'serialNo': 218,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 218,
+		'label': {
 			'vtr': {
-				'x': - 0.545,
-				'y': 0.4343,
-				'z': - 0.7172
+				'x': - 0.1849,
+				'y': 0.4701,
+				'z': - 0.863
 			},
 			'orthogVtr': {
-				'x': - 0.8326,
-				'y': - 0.1799,
-				'z': 0.5238
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.545,
-				'y': 0.4343,
-				'z': - 0.7172
-			},
-			'orthogVtr': {
-				'x': - 0.8326,
-				'y': - 0.1799,
-				'z': 0.5238
+				'x': - 0.9778,
+				'y': 0,
+				'z': 0.2094
 			},
 			'minZoom': 0.5
 		}
@@ -11927,31 +9147,18 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '65',
 		'bsNo': '7710',
-		'serialNo': 219,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 219,
+		'label': {
 			'vtr': {
-				'x': - 0.0073,
-				'y': - 0.9999,
-				'z': - 0.0113
+				'x': 0.8235,
+				'y': 0.1951,
+				'z': - 0.5327
 			},
 			'orthogVtr': {
-				'x': - 0.8382,
-				'y': 0,
-				'z': 0.5454
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0073,
-				'y': - 0.9999,
-				'z': - 0.0113
-			},
-			'orthogVtr': {
-				'x': - 0.8382,
-				'y': 0,
-				'z': 0.5454
+				'x': 0.1563,
+				'y': - 0.9807,
+				'z': - 0.1174
 			},
 			'minZoom': 0.5
 		}
@@ -11965,31 +9172,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '49',
 		'bsNo': '5287',
-		'serialNo': 220,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 220,
+		'label': {
 			'vtr': {
-				'x': 0.0251,
-				'y': - 0.7424,
-				'z': - 0.6695
+				'x': 0.5554,
+				'y': - 0.8249,
+				'z': 0.1056
 			},
 			'orthogVtr': {
-				'x': - 0.6512,
-				'y': 0.496,
-				'z': - 0.5743
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0251,
-				'y': - 0.7424,
-				'z': - 0.6695
-			},
-			'orthogVtr': {
-				'x': - 0.6512,
-				'y': 0.496,
-				'z': - 0.5743
+				'x': - 0.341,
+				'y': - 0.3417,
+				'z': - 0.8758
 			},
 			'minZoom': 0.5
 		}
@@ -12005,29 +9199,16 @@ let allStars =
 		'bsNo': '7178',
 		'main': true,
 		'serialNo': 221,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8807,
-				'y': - 0.4675,
-				'z': 0.0763
+				'x': 0.9749,
+				'y': - 0.1642,
+				'z': - 0.1503
 			},
 			'orthogVtr': {
-				'x': - 0.4214,
-				'y': - 0.6996,
-				'z': 0.5771
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8807,
-				'y': - 0.4675,
-				'z': 0.0763
-			},
-			'orthogVtr': {
-				'x': - 0.4214,
-				'y': - 0.6996,
-				'z': 0.5771
+				'x': - 0.0522,
+				'y': - 0.8252,
+				'z': 0.5623
 			},
 			'minZoom': 0.5
 		}
@@ -12041,31 +9222,18 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '20',
 		'bsNo': '5603',
-		'serialNo': 222,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 222,
+		'label': {
 			'vtr': {
-				'x': 0.4364,
-				'y': 0.5021,
-				'z': 0.7466
+				'x': - 0.7809,
+				'y': 0.3458,
+				'z': - 0.5202
 			},
 			'orthogVtr': {
-				'x': 0.6475,
-				'y': - 0.7514,
-				'z': 0.1268
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4364,
-				'y': 0.5021,
-				'z': 0.7466
-			},
-			'orthogVtr': {
-				'x': 0.6475,
-				'y': - 0.7514,
-				'z': 0.1268
+				'x': 0.0031,
+				'y': 0.8349,
+				'z': 0.5504
 			},
 			'minZoom': 0.5
 		}
@@ -12079,31 +9247,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2878',
-		'serialNo': 223,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 223,
+		'label': {
 			'vtr': {
-				'x': 0.1115,
-				'y': 0.6719,
-				'z': - 0.7322
+				'x': 0.8553,
+				'y': 0.1419,
+				'z': - 0.4983
 			},
 			'orthogVtr': {
-				'x': - 0.9542,
-				'y': 0.2783,
-				'z': 0.1101
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2955,
-				'y': 0.6047,
-				'z': - 0.7396
-			},
-			'orthogVtr': {
-				'x': - 0.9141,
-				'y': 0.4041,
-				'z': - 0.0349
+				'x': - 0.4374,
+				'y': 0.7133,
+				'z': - 0.5476
 			},
 			'minZoom': 0.5
 		}
@@ -12117,31 +9272,18 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '1208',
-		'serialNo': 224,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 224,
+		'label': {
 			'vtr': {
-				'x': - 0.5275,
-				'y': - 0.2726,
-				'z': 0.8046
+				'x': - 0.1673,
+				'y': - 0.2519,
+				'z': 0.9532
 			},
 			'orthogVtr': {
-				'x': 0.8363,
-				'y': 0,
-				'z': 0.5483
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5275,
-				'y': - 0.2726,
-				'z': 0.8046
-			},
-			'orthogVtr': {
-				'x': 0.8363,
-				'y': 0,
-				'z': 0.5483
+				'x': 0.9745,
+				'y': 0.1043,
+				'z': 0.1986
 			},
 			'minZoom': 0.5
 		}
@@ -12155,22 +9297,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '76',
 		'bsNo': '8709',
-		'serialNo': 225,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.356,
-				'y': - 0.3684,
-				'z': 0.8588
-			},
-			'orthogVtr': {
-				'x': 0.1344,
-				'y': 0.8893,
-				'z': 0.4372
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 225,
+		'label': {
 			'vtr': {
 				'x': - 0.356,
 				'y': - 0.3684,
@@ -12193,9 +9322,9 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '31',
 		'bsNo': '165',
-		'serialNo': 226,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 226,
+		'label': {
 			'vtr': {
 				'x': - 0.3554,
 				'y': 0.3282,
@@ -12205,19 +9334,6 @@ let allStars =
 				'x': 0.401,
 				'y': - 0.7923,
 				'z': - 0.4599
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2703,
-				'y': 0.1673,
-				'z': - 0.9481
-			},
-			'orthogVtr': {
-				'x': 0.4627,
-				'y': - 0.841,
-				'z': - 0.2803
 			},
 			'minZoom': 0.5
 		}
@@ -12231,31 +9347,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '42',
 		'bsNo': '6453',
-		'serialNo': 227,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 227,
+		'label': {
 			'vtr': {
-				'x': - 0.9871,
-				'y': 0,
-				'z': - 0.1604
+				'x': - 0.7459,
+				'y': 0.6408,
+				'z': 0.1818
 			},
 			'orthogVtr': {
-				'x': - 0.0678,
-				'y': 0.9062,
-				'z': 0.4175
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9549,
-				'y': - 0.1768,
-				'z': - 0.2388
-			},
-			'orthogVtr': {
-				'x': - 0.2591,
-				'y': 0.8887,
-				'z': 0.3781
+				'x': 0.65,
+				'y': 0.6408,
+				'z': 0.4086
 			},
 			'minZoom': 0.5
 		}
@@ -12269,31 +9372,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '4037',
-		'serialNo': 228,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 228,
+		'label': {
 			'vtr': {
-				'x': - 0.4456,
-				'y': 0,
-				'z': 0.8952
+				'x': - 0.2728,
+				'y': - 0.0663,
+				'z': 0.9598
 			},
 			'orthogVtr': {
-				'x': 0.8419,
-				'y': - 0.3401,
-				'z': 0.419
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4456,
-				'y': 0,
-				'z': 0.8952
-			},
-			'orthogVtr': {
-				'x': 0.8419,
-				'y': - 0.3401,
-				'z': 0.419
+				'x': 0.9126,
+				'y': - 0.3335,
+				'z': 0.2363
 			},
 			'minZoom': 0.5
 		}
@@ -12309,7 +9399,7 @@ let allStars =
 		'bsNo': '5744',
 		'main': true,
 		'serialNo': 229,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5351,
 				'y': - 0.5164,
@@ -12319,19 +9409,6 @@ let allStars =
 				'x': - 0.7808,
 				'y': 0,
 				'z': - 0.6248
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3725,
-				'y': - 0.5065,
-				'z': 0.7777
-			},
-			'orthogVtr': {
-				'x': - 0.8701,
-				'y': - 0.1007,
-				'z': - 0.4824
 			},
 			'minZoom': 0.5
 		}
@@ -12345,31 +9422,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '5',
 		'bsNo': '1702',
-		'serialNo': 230,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 230,
+		'label': {
 			'vtr': {
-				'x': - 0.9718,
-				'y': - 0.1874,
-				'z': - 0.1434
+				'x': - 0.7323,
+				'y': - 0.6791,
+				'z': 0.0513
 			},
 			'orthogVtr': {
-				'x': 0.1363,
-				'y': - 0.9419,
-				'z': 0.307
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9718,
-				'y': - 0.1874,
-				'z': - 0.1434
-			},
-			'orthogVtr': {
-				'x': 0.1363,
-				'y': - 0.9419,
-				'z': 0.307
+				'x': 0.6532,
+				'y': - 0.6791,
+				'z': 0.335
 			},
 			'minZoom': 0.5
 		}
@@ -12383,31 +9447,18 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1465',
-		'serialNo': 231,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 231,
+		'label': {
 			'vtr': {
-				'x': - 0.4468,
-				'y': 0.4055,
-				'z': - 0.7974
+				'x': - 0.08,
+				'y': 0.5298,
+				'z': - 0.8444
 			},
 			'orthogVtr': {
-				'x': - 0.8698,
-				'y': - 0.4055,
-				'z': 0.2812
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4468,
-				'y': 0.4055,
-				'z': - 0.7974
-			},
-			'orthogVtr': {
-				'x': - 0.8698,
-				'y': - 0.4055,
-				'z': 0.2812
+				'x': - 0.9746,
+				'y': - 0.2194,
+				'z': - 0.0454
 			},
 			'minZoom': 0.5
 		}
@@ -12421,31 +9472,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '4140',
-		'serialNo': 232,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 232,
+		'label': {
 			'vtr': {
-				'x': 0.8748,
+				'x': 0.7296,
 				'y': - 0.4638,
-				'z': 0.1404
+				'z': 0.5026
 			},
 			'orthogVtr': {
-				'x': 0.2053,
-				'y': 0.0923,
-				'z': - 0.9743
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8179,
-				'y': - 0.4729,
-				'z': 0.3278
-			},
-			'orthogVtr': {
-				'x': 0.372,
-				'y': 0,
-				'z': - 0.9282
+				'x': 0.5244,
+				'y': - 0.0923,
+				'z': - 0.8464
 			},
 			'minZoom': 0.5
 		}
@@ -12459,31 +9497,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '7',
 		'bsNo': '2216',
-		'serialNo': 233,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 233,
+		'label': {
 			'vtr': {
-				'x': 0.3572,
-				'y': - 0.8536,
-				'z': - 0.3793
+				'x': - 0.0266,
+				'y': - 0.9239,
+				'z': - 0.3818
 			},
 			'orthogVtr': {
-				'x': 0.9318,
-				'y': 0.3536,
-				'z': 0.082
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3572,
-				'y': - 0.8536,
-				'z': - 0.3793
-			},
-			'orthogVtr': {
-				'x': 0.9318,
-				'y': 0.3536,
-				'z': 0.082
+				'x': 0.9976,
+				'y': 0,
+				'z': - 0.0694
 			},
 			'minZoom': 0.5
 		}
@@ -12497,22 +9522,9 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6462',
-		'serialNo': 234,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6149,
-				'y': - 0.3914,
-				'z': - 0.6846
-			},
-			'orthogVtr': {
-				'x': - 0.7845,
-				'y': 0.3914,
-				'z': 0.4809
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 234,
+		'label': {
 			'vtr': {
 				'x': - 0.6149,
 				'y': - 0.3914,
@@ -12537,29 +9549,16 @@ let allStars =
 		'bsNo': '7234',
 		'main': true,
 		'serialNo': 235,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5802,
-				'y': - 0.6264,
-				'z': - 0.5205
+				'x': 0.4184,
+				'y': - 0.7366,
+				'z': - 0.5314
 			},
 			'orthogVtr': {
-				'x': - 0.7721,
-				'y': - 0.6264,
-				'z': - 0.1068
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2406,
-				'y': 0.8184,
-				'z': 0.5218
-			},
-			'orthogVtr': {
-				'x': 0.9354,
-				'y': 0.339,
-				'z': - 0.1005
+				'x': - 0.8705,
+				'y': - 0.4922,
+				'z': - 0.0032
 			},
 			'minZoom': 0.5
 		}
@@ -12573,31 +9572,18 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '322',
-		'serialNo': 236,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 236,
+		'label': {
 			'vtr': {
-				'x': - 0.6266,
-				'y': - 0.6736,
-				'z': 0.3919
+				'x': - 0.7532,
+				'y': - 0.6346,
+				'z': - 0.1733
 			},
 			'orthogVtr': {
-				'x': 0.418,
-				'y': 0.134,
-				'z': 0.8985
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6266,
-				'y': - 0.6736,
-				'z': 0.3919
-			},
-			'orthogVtr': {
-				'x': 0.418,
-				'y': 0.134,
-				'z': 0.8985
+				'x': - 0.0006,
+				'y': - 0.2628,
+				'z': 0.9648
 			},
 			'minZoom': 0.5
 		}
@@ -12611,31 +9597,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '69',
 		'bsNo': '4660',
-		'serialNo': 237,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 237,
+		'label': {
 			'vtr': {
-				'x': 0.5409,
-				'y': 0.3857,
-				'z': - 0.7474
+				'x': - 0.836,
+				'y': - 0.5455,
+				'z': 0.0595
 			},
 			'orthogVtr': {
-				'x': 0.6413,
-				'y': 0.3857,
-				'z': 0.6633
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2543,
-				'y': 0.2088,
-				'z': - 0.9443
-			},
-			'orthogVtr': {
-				'x': 0.7995,
-				'y': 0.504,
-				'z': 0.3268
+				'x': - 0.071,
+				'y': 0,
+				'z': - 0.9975
 			},
 			'minZoom': 0.5
 		}
@@ -12649,31 +9622,18 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6380',
-		'serialNo': 238,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 238,
+		'label': {
 			'vtr': {
-				'x': - 0.2469,
-				'y': - 0.6728,
-				'z': - 0.6974
+				'x': - 0.0553,
+				'y': - 0.7143,
+				'z': - 0.6977
 			},
 			'orthogVtr': {
-				'x': - 0.9578,
-				'y': 0.2787,
-				'z': 0.0703
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2469,
-				'y': - 0.6728,
-				'z': - 0.6974
-			},
-			'orthogVtr': {
-				'x': - 0.9578,
-				'y': 0.2787,
-				'z': 0.0703
+				'x': - 0.9876,
+				'y': 0.1421,
+				'z': - 0.0671
 			},
 			'minZoom': 0.5
 		}
@@ -12687,22 +9647,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '64',
 		'bsNo': '6698',
-		'serialNo': 239,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.8315,
-				'y': 0.5475,
-				'z': 0.0943
-			},
-			'orthogVtr': {
-				'x': 0.5556,
-				'y': - 0.8194,
-				'z': - 0.1411
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 239,
+		'label': {
 			'vtr': {
 				'x': 0.8315,
 				'y': 0.5475,
@@ -12725,31 +9672,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '25',
 		'bsNo': '921',
-		'serialNo': 240,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 240,
+		'label': {
 			'vtr': {
-				'x': - 0.5058,
-				'y': - 0.2978,
-				'z': - 0.8096
+				'x': - 0.3641,
+				'y': - 0.4323,
+				'z': - 0.825
 			},
 			'orthogVtr': {
-				'x': 0.6768,
-				'y': - 0.7189,
-				'z': - 0.1584
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5058,
-				'y': - 0.2978,
-				'z': - 0.8096
-			},
-			'orthogVtr': {
-				'x': 0.6768,
-				'y': - 0.7189,
-				'z': - 0.1584
+				'x': 0.7625,
+				'y': - 0.647,
+				'z': 0.0025
 			},
 			'minZoom': 0.5
 		}
@@ -12763,31 +9697,18 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1336',
-		'serialNo': 241,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 241,
+		'label': {
 			'vtr': {
-				'x': 0.2109,
-				'y': 0.4539,
-				'z': - 0.8657
+				'x': - 0.3556,
+				'y': 0.3273,
+				'z': - 0.8755
 			},
 			'orthogVtr': {
-				'x': - 0.9557,
-				'y': - 0.0903,
-				'z': - 0.2802
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2109,
-				'y': 0.4539,
-				'z': - 0.8657
-			},
-			'orthogVtr': {
-				'x': - 0.9557,
-				'y': - 0.0903,
-				'z': - 0.2802
+				'x': - 0.9118,
+				'y': - 0.3273,
+				'z': 0.248
 			},
 			'minZoom': 0.5
 		}
@@ -12803,29 +9724,16 @@ let allStars =
 		'bsNo': '4359',
 		'main': true,
 		'serialNo': 242,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0804,
-				'y': 0.3691,
-				'z': 0.9259
+				'x': - 0.2593,
+				'y': - 0.9644,
+				'z': - 0.0514
 			},
 			'orthogVtr': {
-				'x': - 0.314,
-				'y': - 0.891,
-				'z': 0.3279
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3057,
-				'y': 0.5358,
-				'z': - 0.7871
-			},
-			'orthogVtr': {
-				'x': 0.1076,
-				'y': 0.8019,
-				'z': 0.5877
+				'x': 0.1944,
+				'y': 0,
+				'z': - 0.9809
 			},
 			'minZoom': 0.5
 		}
@@ -12839,31 +9747,18 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '7',
 		'bsNo': '3045',
-		'serialNo': 243,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 243,
+		'label': {
 			'vtr': {
-				'x': 0.1597,
-				'y': 0.838,
-				'z': - 0.5218
+				'x': - 0.745,
+				'y': - 0.3471,
+				'z': 0.5696
 			},
 			'orthogVtr': {
-				'x': - 0.8938,
-				'y': 0.3471,
-				'z': 0.2838
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1597,
-				'y': 0.838,
-				'z': - 0.5218
-			},
-			'orthogVtr': {
-				'x': - 0.8938,
-				'y': 0.3471,
-				'z': 0.2838
+				'x': 0.5191,
+				'y': - 0.838,
+				'z': 0.1682
 			},
 			'minZoom': 0.5
 		}
@@ -12877,31 +9772,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '1',
 		'bsNo': '3323',
-		'serialNo': 244,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 244,
+		'label': {
 			'vtr': {
-				'x': - 0.6794,
-				'y': - 0.4806,
-				'z': - 0.5545
+				'x': - 0.8838,
+				'y': - 0.4074,
+				'z': - 0.2302
 			},
 			'orthogVtr': {
-				'x': 0.6691,
-				'y': - 0.0956,
-				'z': - 0.737
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7969,
-				'y': 0.4527,
-				'z': 0.4
-			},
-			'orthogVtr': {
-				'x': - 0.5237,
-				'y': 0.1875,
-				'z': 0.831
+				'x': 0.3581,
+				'y': - 0.2722,
+				'z': - 0.8931
 			},
 			'minZoom': 0.5
 		}
@@ -12917,18 +9799,18 @@ let allStars =
 		'bsNo': '1788',
 		'main': false,
 		'serialNo': 245,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3725,
-				'y': - 0.9231,
-				'z': 0.0955
+				'x': 0.5544,
+				'y': 0.8308,
+				'z': 0.0495
 			},
 			'orthogVtr': {
-				'x': 0.9157,
-				'y': 0.3824,
-				'z': 0.1234
+				'x': - 0.8185,
+				'y': 0.5551,
+				'z': - 0.148
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -12940,31 +9822,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '31',
 		'bsNo': '2484',
-		'serialNo': 246,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 246,
+		'label': {
 			'vtr': {
-				'x': - 0.7244,
-				'y': - 0.6893,
-				'z': - 0.0126
+				'x': - 0.8394,
+				'y': - 0.5416,
+				'z': 0.0454
 			},
 			'orthogVtr': {
-				'x': 0.6611,
-				'y': - 0.6893,
-				'z': - 0.2962
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7244,
-				'y': - 0.6893,
-				'z': - 0.0126
-			},
-			'orthogVtr': {
-				'x': 0.6611,
-				'y': - 0.6893,
-				'z': - 0.2962
+				'x': 0.5071,
+				'y': - 0.8105,
+				'z': - 0.293
 			},
 			'minZoom': 0.5
 		}
@@ -12980,29 +9849,16 @@ let allStars =
 		'bsNo': '542',
 		'main': true,
 		'serialNo': 247,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7472,
-				'y': 0.1692,
-				'z': - 0.6427
+				'x': - 0.4836,
+				'y': 0,
+				'z': - 0.8753
 			},
 			'orthogVtr': {
-				'x': 0.5403,
-				'y': - 0.4085,
-				'z': - 0.7357
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7472,
-				'y': 0.1692,
-				'z': - 0.6427
-			},
-			'orthogVtr': {
-				'x': 0.5403,
-				'y': - 0.4085,
-				'z': - 0.7357
+				'x': 0.7851,
+				'y': - 0.4421,
+				'z': - 0.4338
 			},
 			'minZoom': 0.5
 		}
@@ -13016,31 +9872,18 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '30',
 		'bsNo': '7377',
-		'serialNo': 248,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 248,
+		'label': {
 			'vtr': {
-				'x': - 0.908,
-				'y': - 0.1948,
-				'z': 0.371
+				'x': - 0.3371,
+				'y': - 0.9225,
+				'z': 0.1881
 			},
 			'orthogVtr': {
-				'x': - 0.2012,
-				'y': 0.9793,
-				'z': 0.0217
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.908,
-				'y': - 0.1948,
-				'z': 0.371
-			},
-			'orthogVtr': {
-				'x': - 0.2012,
-				'y': 0.9793,
-				'z': 0.0217
+				'x': - 0.8667,
+				'y': 0.3821,
+				'z': 0.3206
 			},
 			'minZoom': 0.5
 		}
@@ -13054,31 +9897,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5708',
-		'serialNo': 249,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 249,
+		'label': {
 			'vtr': {
-				'x': - 0.7069,
-				'y': 0.6561,
-				'z': 0.2643
+				'x': 0.8922,
+				'y': - 0.3946,
+				'z': 0.2198
 			},
 			'orthogVtr': {
-				'x': 0.548,
-				'y': 0.2718,
-				'z': 0.7911
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7069,
-				'y': 0.6561,
-				'z': 0.2643
-			},
-			'orthogVtr': {
-				'x': 0.548,
-				'y': 0.2718,
-				'z': 0.7911
+				'x': - 0.063,
+				'y': - 0.5905,
+				'z': - 0.8046
 			},
 			'minZoom': 0.5
 		}
@@ -13092,22 +9922,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '79',
 		'bsNo': '5107',
-		'serialNo': 250,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.3952,
-				'y': 0.1951,
-				'z': 0.8976
-			},
-			'orthogVtr': {
-				'x': 0.0897,
-				'y': - 0.9807,
-				'z': 0.1736
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 250,
+		'label': {
 			'vtr': {
 				'x': 0.3952,
 				'y': 0.1951,
@@ -13130,31 +9947,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '11',
 		'bsNo': '3482',
-		'serialNo': 251,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 251,
+		'label': {
 			'vtr': {
-				'x': 0.4748,
-				'y': 0.8264,
-				'z': - 0.3028
+				'x': 0.5783,
+				'y': 0.7028,
+				'z': - 0.4143
 			},
 			'orthogVtr': {
-				'x': - 0.5775,
-				'y': 0.5522,
-				'z': 0.6013
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.353,
-				'y': 0.9182,
-				'z': - 0.1797
-			},
-			'orthogVtr': {
-				'x': - 0.659,
-				'y': 0.3803,
-				'z': 0.6488
+				'x': - 0.4738,
+				'y': 0.7028,
+				'z': 0.5307
 			},
 			'minZoom': 0.5
 		}
@@ -13170,29 +9974,16 @@ let allStars =
 		'bsNo': '8465',
 		'main': true,
 		'serialNo': 252,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.595,
-				'y': 0.1025,
-				'z': 0.7972
+				'x': - 0.1316,
+				'y': - 0.2011,
+				'z': 0.9707
 			},
 			'orthogVtr': {
-				'x': - 0.6536,
-				'y': 0.5155,
-				'z': - 0.5541
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.595,
-				'y': 0.1025,
-				'z': 0.7972
-			},
-			'orthogVtr': {
-				'x': - 0.6536,
-				'y': 0.5155,
-				'z': - 0.5541
+				'x': - 0.874,
+				'y': 0.4856,
+				'z': - 0.0178
 			},
 			'minZoom': 0.5
 		}
@@ -13208,29 +9999,16 @@ let allStars =
 		'bsNo': '1879',
 		'main': true,
 		'serialNo': 253,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.018,
-				'y': 0.985,
-				'z': 0.1717
+				'x': - 0.2116,
+				'y': 0.9661,
+				'z': 0.1481
 			},
 			'orthogVtr': {
-				'x': - 0.9946,
-				'y': 0,
-				'z': - 0.104
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.018,
-				'y': 0.985,
-				'z': 0.1717
-			},
-			'orthogVtr': {
-				'x': - 0.9946,
-				'y': 0,
-				'z': - 0.104
+				'x': - 0.972,
+				'y': - 0.1922,
+				'z': - 0.1355
 			},
 			'minZoom': 0.5
 		}
@@ -13244,31 +10022,18 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '43',
 		'bsNo': '4910',
-		'serialNo': 254,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 254,
+		'label': {
 			'vtr': {
-				'x': 0.0418,
+				'x': - 0.1449,
 				'y': - 0.9223,
-				'z': 0.3841
+				'z': - 0.3581
 			},
 			'orthogVtr': {
-				'x': - 0.2467,
-				'y': - 0.382,
-				'z': - 0.8906
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2467,
-				'y': - 0.382,
-				'z': - 0.8906
-			},
-			'orthogVtr': {
-				'x': - 0.0418,
-				'y': 0.9223,
-				'z': - 0.3841
+				'x': - 0.204,
+				'y': 0.382,
+				'z': - 0.9013
 			},
 			'minZoom': 0.5
 		}
@@ -13282,31 +10047,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '4050',
-		'serialNo': 255,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 255,
+		'label': {
 			'vtr': {
-				'x': - 0.2548,
-				'y': 0.3383,
-				'z': - 0.9059
+				'x': - 0.6926,
+				'y': 0.4692,
+				'z': - 0.5478
 			},
 			'orthogVtr': {
-				'x': - 0.8654,
-				'y': 0.3383,
-				'z': 0.3697
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2548,
-				'y': 0.3383,
-				'z': - 0.9059
-			},
-			'orthogVtr': {
-				'x': - 0.8654,
-				'y': 0.3383,
-				'z': 0.3697
+				'x': - 0.578,
+				'y': 0.0933,
+				'z': 0.8107
 			},
 			'minZoom': 0.5
 		}
@@ -13321,31 +10073,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '78',
 		'bsNo': '1412',
-		'serialNo': 256,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 256,
+		'label': {
 			'vtr': {
-				'x': - 0.2169,
-				'y': - 0.9037,
-				'z': - 0.3692
+				'x': - 0.0769,
+				'y': - 0.9432,
+				'z': - 0.3232
 			},
 			'orthogVtr': {
-				'x': 0.9037,
-				'y': - 0.3289,
-				'z': 0.2742
-			},
-			'minZoom': 1.3
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2169,
-				'y': - 0.9037,
-				'z': - 0.3692
-			},
-			'orthogVtr': {
-				'x': 0.9037,
-				'y': - 0.3289,
-				'z': 0.2742
+				'x': 0.9261,
+				'y': - 0.1876,
+				'z': 0.3272
 			},
 			'minZoom': 0.5
 		}
@@ -13359,31 +10098,18 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '429',
-		'serialNo': 257,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 257,
+		'label': {
 			'vtr': {
-				'x': 0.6338,
-				'y': 0.7286,
-				'z': - 0.2597
+				'x': 0.3163,
+				'y': 0.6058,
+				'z': - 0.73
 			},
 			'orthogVtr': {
-				'x': - 0.3791,
-				'y': 0,
-				'z': - 0.9253
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6338,
-				'y': 0.7286,
-				'z': - 0.2597
-			},
-			'orthogVtr': {
-				'x': - 0.3791,
-				'y': 0,
-				'z': - 0.9253
+				'x': - 0.6674,
+				'y': - 0.4048,
+				'z': - 0.6251
 			},
 			'minZoom': 0.5
 		}
@@ -13397,31 +10123,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5190',
-		'serialNo': 258,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 258,
+		'label': {
 			'vtr': {
-				'x': - 0.6693,
-				'y': 0.7315,
-				'z': 0.1303
+				'x': - 0.7136,
+				'y': 0.4144,
+				'z': - 0.5649
 			},
 			'orthogVtr': {
-				'x': 0.3399,
-				'y': 0.1455,
-				'z': 0.9291
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6693,
-				'y': 0.7315,
-				'z': 0.1303
-			},
-			'orthogVtr': {
-				'x': 0.3399,
-				'y': 0.1455,
-				'z': 0.9291
+				'x': - 0.2329,
+				'y': 0.6201,
+				'z': 0.7491
 			},
 			'minZoom': 0.5
 		}
@@ -13435,31 +10148,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '35',
 		'bsNo': '1239',
-		'serialNo': 259,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 259,
+		'label': {
 			'vtr': {
-				'x': 0.8738,
-				'y': - 0.1904,
-				'z': 0.4475
+				'x': 0.7826,
+				'y': - 0.5423,
+				'z': 0.3057
 			},
 			'orthogVtr': {
-				'x': 0.0645,
-				'y': 0.9574,
-				'z': 0.2815
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8444,
-				'y': - 0.3736,
-				'z': 0.384
-			},
-			'orthogVtr': {
-				'x': 0.2337,
-				'y': 0.9018,
-				'z': 0.3634
+				'x': 0.394,
+				'y': 0.8116,
+				'z': 0.4313
 			},
 			'minZoom': 0.5
 		}
@@ -13475,18 +10175,18 @@ let allStars =
 		'bsNo': '7957',
 		'main': false,
 		'serialNo': 260,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.426,
-				'y': - 0.4618,
-				'z': 0.778
+				'x': 0.0685,
+				'y': - 0.3915,
+				'z': 0.9176
 			},
 			'orthogVtr': {
-				'x': - 0.8494,
-				'y': 0.0919,
-				'z': 0.5197
+				'x': - 0.9478,
+				'y': 0.2616,
+				'z': 0.1824
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -13498,31 +10198,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5649',
-		'serialNo': 261,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 261,
+		'label': {
 			'vtr': {
-				'x': - 0.8356,
-				'y': 0.1197,
-				'z': - 0.5361
+				'x': - 0.8995,
+				'y': 0.4338,
+				'z': - 0.052
 			},
 			'orthogVtr': {
-				'x': - 0.3685,
-				'y': 0.6017,
-				'z': 0.7087
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8356,
-				'y': 0.1197,
-				'z': - 0.5361
-			},
-			'orthogVtr': {
-				'x': - 0.3685,
-				'y': 0.6017,
-				'z': 0.7087
+				'x': 0.1579,
+				'y': 0.4338,
+				'z': 0.8871
 			},
 			'minZoom': 0.5
 		}
@@ -13536,31 +10223,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '42',
 		'bsNo': '8634',
-		'serialNo': 262,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 262,
+		'label': {
 			'vtr': {
-				'x': 0.0378,
+				'x': 0.2923,
 				'y': - 0.9072,
-				'z': 0.4191
+				'z': - 0.3027
 			},
 			'orthogVtr': {
-				'x': - 0.3756,
-				'y': 0.3758,
-				'z': 0.8472
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0378,
-				'y': - 0.9072,
-				'z': 0.4191
-			},
-			'orthogVtr': {
-				'x': - 0.3756,
-				'y': 0.3758,
-				'z': 0.8472
+				'x': - 0.2388,
+				'y': - 0.3758,
+				'z': 0.8954
 			},
 			'minZoom': 0.5
 		}
@@ -13574,31 +10248,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5948',
-		'serialNo': 263,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 263,
+		'label': {
 			'vtr': {
-				'x': 0.8934,
-				'y': - 0.4351,
-				'z': 0.1116
+				'x': 0.8688,
+				'y': 0,
+				'z': 0.4952
 			},
 			'orthogVtr': {
-				'x': - 0.2267,
-				'y': - 0.6512,
-				'z': - 0.7243
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8934,
-				'y': - 0.4351,
-				'z': 0.1116
-			},
-			'orthogVtr': {
-				'x': - 0.2267,
-				'y': - 0.6512,
-				'z': - 0.7243
+				'x': 0.3079,
+				'y': - 0.7832,
+				'z': - 0.5402
 			},
 			'minZoom': 0.5
 		}
@@ -13612,31 +10273,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '86',
 		'bsNo': '6623',
-		'serialNo': 264,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 264,
+		'label': {
 			'vtr': {
-				'x': - 0.533,
-				'y': 0.7361,
-				'z': - 0.4171
+				'x': - 0.026,
+				'y': - 0.8853,
+				'z': 0.4643
 			},
 			'orthogVtr': {
-				'x': 0.8446,
-				'y': 0.4919,
-				'z': - 0.2114
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.533,
-				'y': 0.7361,
-				'z': - 0.4171
-			},
-			'orthogVtr': {
-				'x': 0.8446,
-				'y': 0.4919,
-				'z': - 0.2114
+				'x': - 0.9984,
+				'y': 0,
+				'z': - 0.056
 			},
 			'minZoom': 0.5
 		}
@@ -13650,22 +10298,9 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7913',
-		'serialNo': 265,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6075,
-				'y': 0.4045,
-				'z': 0.6836
-			},
-			'orthogVtr': {
-				'x': 0.7475,
-				'y': 0,
-				'z': - 0.6643
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 265,
+		'label': {
 			'vtr': {
 				'x': 0.6075,
 				'y': 0.4045,
@@ -13690,29 +10325,16 @@ let allStars =
 		'bsNo': '544',
 		'main': true,
 		'serialNo': 266,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3333,
+				'x': 0.5196,
 				'y': - 0.8523,
-				'z': - 0.4032
+				'z': - 0.0603
 			},
 			'orthogVtr': {
-				'x': 0.5531,
-				'y': - 0.1695,
-				'z': 0.8157
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3333,
-				'y': - 0.8523,
-				'z': - 0.4032
-			},
-			'orthogVtr': {
-				'x': 0.5531,
-				'y': - 0.1695,
-				'z': 0.8157
+				'x': 0.3835,
+				'y': 0.1695,
+				'z': 0.9079
 			},
 			'minZoom': 0.5
 		}
@@ -13726,31 +10348,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3659',
-		'serialNo': 267,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 267,
+		'label': {
 			'vtr': {
-				'x': - 0.3307,
-				'y': 0.4753,
-				'z': - 0.8153
+				'x': 0.8442,
+				'y': - 0.4753,
+				'z': 0.2478
 			},
 			'orthogVtr': {
-				'x': - 0.8632,
+				'x': 0.3765,
 				'y': 0.1969,
-				'z': 0.4649
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3307,
-				'y': 0.4753,
-				'z': - 0.8153
-			},
-			'orthogVtr': {
-				'x': - 0.8632,
-				'y': 0.1969,
-				'z': 0.4649
+				'z': - 0.9052
 			},
 			'minZoom': 0.5
 		}
@@ -13766,29 +10375,16 @@ let allStars =
 		'bsNo': '4031',
 		'main': true,
 		'serialNo': 268,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4932,
-				'y': 0.1791,
-				'z': - 0.8513
+				'x': 0.5356,
+				'y': 0.3514,
+				'z': - 0.7679
 			},
 			'orthogVtr': {
-				'x': 0.2661,
-				'y': 0.9006,
-				'z': 0.3437
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2622,
-				'y': - 0.3514,
-				'z': - 0.8988
-			},
-			'orthogVtr': {
-				'x': 0.4952,
+				'x': 0.1648,
 				'y': 0.8483,
-				'z': - 0.1872
+				'z': 0.5032
 			},
 			'minZoom': 0.5
 		}
@@ -13802,31 +10398,18 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '16',
 		'bsNo': '7236',
-		'serialNo': 269,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 269,
+		'label': {
 			'vtr': {
-				'x': 0.6942,
-				'y': 0.7046,
-				'z': - 0.147
+				'x': - 0.5116,
+				'y': 0.8285,
+				'z': 0.2278
 			},
 			'orthogVtr': {
-				'x': 0.6597,
-				'y': - 0.7046,
-				'z': - 0.2615
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6942,
-				'y': 0.7046,
-				'z': - 0.147
-			},
-			'orthogVtr': {
-				'x': 0.6597,
-				'y': - 0.7046,
-				'z': - 0.2615
+				'x': 0.8096,
+				'y': 0.5536,
+				'z': - 0.1952
 			},
 			'minZoom': 0.5
 		}
@@ -13840,31 +10423,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '33',
 		'bsNo': '4033',
-		'serialNo': 270,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 270,
+		'label': {
 			'vtr': {
-				'x': 0.6321,
-				'y': 0.2807,
-				'z': - 0.7223
+				'x': 0.0164,
+				'y': - 0.4074,
+				'z': - 0.9131
 			},
 			'orthogVtr': {
-				'x': 0.4026,
-				'y': 0.6775,
-				'z': 0.6155
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6321,
-				'y': 0.2807,
-				'z': - 0.7223
-			},
-			'orthogVtr': {
-				'x': 0.4026,
-				'y': 0.6775,
-				'z': 0.6155
+				'x': 0.7492,
+				'y': 0.6098,
+				'z': - 0.2586
 			},
 			'minZoom': 0.5
 		}
@@ -13878,31 +10448,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '49',
 		'bsNo': '5681',
-		'serialNo': 271,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 271,
+		'label': {
 			'vtr': {
-				'x': - 0.5603,
-				'y': 0.32,
-				'z': - 0.764
+				'x': - 0.8353,
+				'y': - 0.32,
+				'z': - 0.447
 			},
 			'orthogVtr': {
-				'x': 0.621,
+				'x': 0.043,
 				'y': 0.7726,
-				'z': - 0.1318
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5603,
-				'y': 0.32,
-				'z': - 0.764
-			},
-			'orthogVtr': {
-				'x': 0.621,
-				'y': 0.7726,
-				'z': - 0.1318
+				'z': - 0.6334
 			},
 			'minZoom': 0.5
 		}
@@ -13916,31 +10473,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3117',
-		'serialNo': 272,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 272,
+		'label': {
 			'vtr': {
-				'x': - 0.9315,
-				'y': 0.1173,
-				'z': 0.3442
+				'x': - 0.6559,
+				'y': - 0.2301,
+				'z': 0.7189
 			},
 			'orthogVtr': {
-				'x': 0.2135,
-				'y': - 0.5898,
-				'z': 0.7788
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9315,
-				'y': 0.1173,
-				'z': 0.3442
-			},
-			'orthogVtr': {
-				'x': 0.2135,
-				'y': - 0.5898,
-				'z': 0.7788
+				'x': 0.695,
+				'y': - 0.5556,
+				'z': 0.4563
 			},
 			'minZoom': 0.5
 		}
@@ -13956,18 +10500,18 @@ let allStars =
 		'bsNo': '219',
 		'main': false,
 		'serialNo': 273,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0516,
-				'y': - 0.1036,
-				'z': - 0.9933
+				'x': - 0.2171,
+				'y': 0,
+				'z': - 0.9761
 			},
 			'orthogVtr': {
-				'x': 0.8535,
-				'y': - 0.521,
-				'z': 0.01
+				'x': 0.827,
+				'y': - 0.5313,
+				'z': - 0.1839
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -13979,22 +10523,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '31',
 		'bsNo': '334',
-		'serialNo': 274,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.2222,
-				'y': 0.9656,
-				'z': 0.1349
-			},
-			'orthogVtr': {
-				'x': - 0.2602,
-				'y': 0.1921,
-				'z': - 0.9463
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 274,
+		'label': {
 			'vtr': {
 				'x': 0.2222,
 				'y': 0.9656,
@@ -14017,31 +10548,18 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '86',
 		'bsNo': '804',
-		'serialNo': 275,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 275,
+		'label': {
 			'vtr': {
-				'x': - 0.5901,
-				'y': - 0.382,
-				'z': - 0.7112
+				'x': - 0.4952,
+				'y': 0.7059,
+				'z': - 0.5064
 			},
 			'orthogVtr': {
-				'x': 0.2915,
-				'y': - 0.9223,
-				'z': 0.2536
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5901,
-				'y': - 0.382,
-				'z': - 0.7112
-			},
-			'orthogVtr': {
-				'x': 0.2915,
-				'y': - 0.9223,
-				'z': 0.2536
+				'x': - 0.4336,
+				'y': - 0.7059,
+				'z': - 0.5601
 			},
 			'minZoom': 0.5
 		}
@@ -14055,31 +10573,18 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5193',
-		'serialNo': 276,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 276,
+		'label': {
 			'vtr': {
-				'x': 0.2401,
-				'y': - 0.6124,
-				'z': - 0.7532
+				'x': 0.4969,
+				'y': - 0.7224,
+				'z': - 0.4808
 			},
 			'orthogVtr': {
-				'x': - 0.7189,
-				'y': 0.4092,
-				'z': - 0.5619
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2401,
-				'y': - 0.6124,
-				'z': - 0.7532
-			},
-			'orthogVtr': {
-				'x': - 0.7189,
-				'y': 0.4092,
-				'z': - 0.5619
+				'x': - 0.5723,
+				'y': 0.1437,
+				'z': - 0.8073
 			},
 			'minZoom': 0.5
 		}
@@ -14095,29 +10600,16 @@ let allStars =
 		'bsNo': '3975',
 		'main': true,
 		'serialNo': 277,
-		'letterLabel': {
+		'label': {
 			'vtr': {
+				'x': 0.5298,
+				'y': 0.3666,
+				'z': - 0.7648
+			},
+			'orthogVtr': {
 				'x': 0.055,
 				'y': 0.885,
 				'z': 0.4623
-			},
-			'orthogVtr': {
-				'x': - 0.5298,
-				'y': - 0.3666,
-				'z': 0.7648
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3357,
-				'y': - 0.3666,
-				'z': - 0.8677
-			},
-			'orthogVtr': {
-				'x': 0.4135,
-				'y': 0.885,
-				'z': - 0.2139
 			},
 			'minZoom': 0.5
 		}
@@ -14131,31 +10623,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '44',
 		'bsNo': '6220',
-		'serialNo': 278,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 278,
+		'label': {
 			'vtr': {
-				'x': - 0.9516,
-				'y': - 0.2979,
-				'z': - 0.0758
+				'x': - 0.3861,
+				'y': - 0.7634,
+				'z': 0.5178
 			},
 			'orthogVtr': {
-				'x': - 0.1715,
-				'y': 0.7191,
-				'z': - 0.6734
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9516,
-				'y': - 0.2979,
-				'z': - 0.0758
-			},
-			'orthogVtr': {
-				'x': - 0.1715,
-				'y': 0.7191,
-				'z': - 0.6734
+				'x': - 0.8865,
+				'y': 0.1518,
+				'z': - 0.4371
 			},
 			'minZoom': 0.5
 		}
@@ -14169,31 +10648,18 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '52',
 		'bsNo': '509',
-		'serialNo': 279,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 279,
+		'label': {
 			'vtr': {
-				'x': - 0.4811,
-				'y': - 0.1877,
-				'z': - 0.8563
+				'x': 0.3144,
+				'y': - 0.3681,
+				'z': 0.875
 			},
 			'orthogVtr': {
-				'x': - 0.1541,
-				'y': - 0.9435,
-				'z': 0.2934
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4811,
-				'y': - 0.1877,
-				'z': - 0.8563
-			},
-			'orthogVtr': {
-				'x': - 0.1541,
-				'y': - 0.9435,
-				'z': 0.2934
+				'x': 0.3954,
+				'y': 0.8888,
+				'z': 0.2318
 			},
 			'minZoom': 0.5
 		}
@@ -14207,31 +10673,18 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8675',
-		'serialNo': 280,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 280,
+		'label': {
 			'vtr': {
-				'x': - 0.6642,
-				'y': - 0.348,
-				'z': 0.6616
+				'x': - 0.7392,
+				'y': - 0.4429,
+				'z': 0.5073
 			},
 			'orthogVtr': {
-				'x': 0.4498,
-				'y': 0.5208,
-				'z': 0.7256
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6642,
-				'y': - 0.348,
-				'z': 0.6616
-			},
-			'orthogVtr': {
-				'x': 0.4498,
-				'y': 0.5208,
-				'z': 0.7256
+				'x': 0.3116,
+				'y': 0.4429,
+				'z': 0.8407
 			},
 			'minZoom': 0.5
 		}
@@ -14245,31 +10698,18 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '6897',
-		'serialNo': 281,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 281,
+		'label': {
 			'vtr': {
-				'x': 0.9561,
-				'y': - 0.1356,
-				'z': - 0.2599
+				'x': - 0.6249,
+				'y': - 0.578,
+				'z': - 0.5248
 			},
 			'orthogVtr': {
-				'x': - 0.2804,
-				'y': - 0.6818,
-				'z': - 0.6757
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9561,
-				'y': - 0.1356,
-				'z': - 0.2599
-			},
-			'orthogVtr': {
-				'x': - 0.2804,
-				'y': - 0.6818,
-				'z': - 0.6757
+				'x': - 0.776,
+				'y': 0.3862,
+				'z': 0.4987
 			},
 			'minZoom': 0.5
 		}
@@ -14283,31 +10723,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '54',
 		'bsNo': '4377',
-		'serialNo': 282,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 282,
+		'label': {
 			'vtr': {
-				'x': - 0.5627,
-				'y': - 0.7748,
-				'z': 0.2881
+				'x': - 0.4442,
+				'y': - 0.4659,
+				'z': 0.7652
 			},
 			'orthogVtr': {
-				'x': - 0.0425,
-				'y': - 0.3209,
-				'z': - 0.9461
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5602,
-				'y': - 0.8226,
-				'z': 0.098
-			},
-			'orthogVtr': {
-				'x': 0.0681,
-				'y': - 0.1636,
-				'z': - 0.9842
+				'x': - 0.348,
+				'y': - 0.6973,
+				'z': - 0.6266
 			},
 			'minZoom': 0.5
 		}
@@ -14321,22 +10748,9 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '22',
 		'bsNo': '2646',
-		'serialNo': 283,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.8416,
-				'y': 0.338,
-				'z': - 0.4213
-			},
-			'orthogVtr': {
-				'x': - 0.4851,
-				'y': 0.816,
-				'z': - 0.3143
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 283,
+		'label': {
 			'vtr': {
 				'x': 0.8416,
 				'y': 0.338,
@@ -14359,31 +10773,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '42',
 		'bsNo': '5602',
-		'serialNo': 284,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 284,
+		'label': {
 			'vtr': {
-				'x': 0.4523,
-				'y': 0.7624,
-				'z': - 0.4627
+				'x': - 0.0212,
+				'y': 0.6339,
+				'z': - 0.7731
 			},
 			'orthogVtr': {
-				'x': 0.7151,
-				'y': 0,
-				'z': 0.699
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4523,
-				'y': 0.7624,
-				'z': - 0.4627
-			},
-			'orthogVtr': {
-				'x': 0.7151,
-				'y': 0,
-				'z': 0.699
+				'x': 0.8459,
+				'y': 0.4236,
+				'z': 0.3242
 			},
 			'minZoom': 0.5
 		}
@@ -14397,31 +10798,18 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '13',
 		'bsNo': '2538',
-		'serialNo': 285,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 285,
+		'label': {
 			'vtr': {
+				'x': - 0.4445,
+				'y': - 0.701,
+				'z': 0.5577
+			},
+			'orthogVtr': {
 				'x': 0.8767,
 				'y': - 0.4684,
 				'z': 0.1099
-			},
-			'orthogVtr': {
-				'x': 0.4445,
-				'y': 0.701,
-				'z': - 0.5577
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8767,
-				'y': - 0.4684,
-				'z': 0.1099
-			},
-			'orthogVtr': {
-				'x': 0.4445,
-				'y': 0.701,
-				'z': - 0.5577
 			},
 			'minZoom': 0.5
 		}
@@ -14435,31 +10823,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '55',
 		'bsNo': '2777',
-		'serialNo': 286,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 286,
+		'label': {
 			'vtr': {
-				'x': - 0.8519,
-				'y': - 0.5153,
-				'z': 0.0935
+				'x': 0.0559,
+				'y': - 0.9097,
+				'z': - 0.4115
 			},
 			'orthogVtr': {
-				'x': 0.4133,
-				'y': - 0.7712,
-				'z': - 0.4842
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9162,
-				'y': - 0.3549,
-				'z': 0.1862
-			},
-			'orthogVtr': {
-				'x': 0.2392,
-				'y': - 0.8569,
-				'z': - 0.4566
+				'x': 0.9452,
+				'y': 0.1809,
+				'z': - 0.2717
 			},
 			'minZoom': 0.5
 		}
@@ -14475,29 +10850,16 @@ let allStars =
 		'bsNo': '8694',
 		'main': true,
 		'serialNo': 287,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9152,
-				'y': 0.3944,
-				'z': - 0.0827
+				'x': - 0.7343,
+				'y': 0.2234,
+				'z': 0.6411
 			},
 			'orthogVtr': {
-				'x': 0.1232,
-				'y': 0.0784,
-				'z': - 0.9893
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9152,
-				'y': 0.3944,
-				'z': - 0.0827
-			},
-			'orthogVtr': {
-				'x': 0.1232,
-				'y': 0.0784,
-				'z': - 0.9893
+				'x': - 0.56,
+				'y': 0.3343,
+				'z': - 0.758
 			},
 			'minZoom': 0.5
 		}
@@ -14511,31 +10873,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '48',
 		'bsNo': '8684',
-		'serialNo': 288,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 288,
+		'label': {
 			'vtr': {
-				'x': 0.0255,
-				'y': 0.5048,
-				'z': - 0.8629
+				'x': 0.4272,
+				'y': - 0.3477,
+				'z': - 0.8346
 			},
 			'orthogVtr': {
-				'x': 0.4967,
-				'y': - 0.7555,
-				'z': - 0.4272
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3332,
-				'y': 0.8911,
-				'z': - 0.308
-			},
-			'orthogVtr': {
-				'x': 0.3693,
-				'y': - 0.1773,
-				'z': - 0.9122
+				'x': 0.2547,
+				'y': - 0.8394,
+				'z': 0.4801
 			},
 			'minZoom': 0.5
 		}
@@ -14551,29 +10900,16 @@ let allStars =
 		'bsNo': '7635',
 		'main': true,
 		'serialNo': 289,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0057,
-				'y': 0.9243,
-				'z': - 0.3816
-			},
-			'orthogVtr': {
-				'x': 0.8829,
-				'y': - 0.1839,
-				'z': - 0.432
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1666,
-				'y': 0.9424,
-				'z': - 0.29
-			},
-			'orthogVtr': {
 				'x': 0.8671,
 				'y': 0,
 				'z': - 0.4982
+			},
+			'orthogVtr': {
+				'x': 0.1666,
+				'y': - 0.9424,
+				'z': 0.29
 			},
 			'minZoom': 0.5
 		}
@@ -14587,31 +10923,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '26',
 		'bsNo': '8450',
-		'serialNo': 290,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 290,
+		'label': {
 			'vtr': {
-				'x': - 0.1847,
-				'y': 0.9749,
-				'z': 0.1244
+				'x': - 0.3855,
+				'y': - 0.3804,
+				'z': 0.8406
 			},
 			'orthogVtr': {
-				'x': 0.4298,
-				'y': 0.1939,
-				'z': - 0.8819
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4576,
-				'y': 0,
-				'z': 0.8892
-			},
-			'orthogVtr': {
-				'x': - 0.0973,
-				'y': 0.994,
-				'z': - 0.0501
+				'x': - 0.265,
+				'y': 0.9183,
+				'z': 0.294
 			},
 			'minZoom': 0.5
 		}
@@ -14627,18 +10950,18 @@ let allStars =
 		'bsNo': '7150',
 		'main': false,
 		'serialNo': 291,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7536,
-				'y': 0.5184,
-				'z': 0.4041
+				'x': 0.0912,
+				'y': 0.9331,
+				'z': 0.3479
 			},
 			'orthogVtr': {
-				'x': 0.6132,
-				'y': 0.7758,
-				'z': 0.1484
+				'x': 0.9673,
+				'y': 0,
+				'z': - 0.2536
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -14650,31 +10973,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3940',
-		'serialNo': 292,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 292,
+		'label': {
 			'vtr': {
-				'x': - 0.8666,
-				'y': 0.4811,
-				'z': 0.1325
+				'x': - 0.6366,
+				'y': 0.1129,
+				'z': 0.7629
 			},
 			'orthogVtr': {
-				'x': - 0.0337,
-				'y': - 0.3214,
-				'z': 0.9463
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8565,
-				'y': 0.4091,
-				'z': 0.3146
-			},
-			'orthogVtr': {
-				'x': 0.136,
-				'y': - 0.4091,
-				'z': 0.9023
+				'x': 0.5889,
+				'y': - 0.5675,
+				'z': 0.5754
 			},
 			'minZoom': 0.5
 		}
@@ -14690,18 +11000,18 @@ let allStars =
 		'bsNo': '3852',
 		'main': false,
 		'serialNo': 293,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0273,
-				'y': - 0.9664,
-				'z': - 0.2554
+				'x': 0.301,
+				'y': - 0.6968,
+				'z': - 0.6511
 			},
 			'orthogVtr': {
-				'x': 0.5826,
-				'y': 0.1922,
-				'z': - 0.7897
+				'x': 0.4996,
+				'y': 0.6968,
+				'z': - 0.5147
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -14715,29 +11025,16 @@ let allStars =
 		'bsNo': '7106',
 		'main': true,
 		'serialNo': 294,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1208,
-				'y': - 0.835,
-				'z': 0.5368
+				'x': - 0.2618,
+				'y': - 0.7715,
+				'z': 0.5799
 			},
 			'orthogVtr': {
-				'x': - 0.9756,
-				'y': 0,
-				'z': 0.2195
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1208,
-				'y': - 0.835,
-				'z': 0.5368
-			},
-			'orthogVtr': {
-				'x': - 0.9756,
-				'y': 0,
-				'z': 0.2195
+				'x': - 0.9476,
+				'y': 0.3196,
+				'z': - 0.0026
 			},
 			'minZoom': 0.5
 		}
@@ -14751,9 +11048,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '23',
 		'bsNo': '1136',
-		'serialNo': 295,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 295,
+		'label': {
 			'vtr': {
 				'x': - 0.5197,
 				'y': 0.697,
@@ -14763,19 +11060,6 @@ let allStars =
 				'x': - 0.653,
 				'y': - 0.697,
 				'z': - 0.2963
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3823,
-				'y': 0.8196,
-				'z': - 0.4268
-			},
-			'orthogVtr': {
-				'x': - 0.7419,
-				'y': - 0.5476,
-				'z': - 0.387
 			},
 			'minZoom': 0.5
 		}
@@ -14789,31 +11073,18 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '17',
 		'bsNo': '3249',
-		'serialNo': 296,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 296,
+		'label': {
 			'vtr': {
-				'x': 0.3841,
-				'y': - 0.8209,
-				'z': - 0.4225
+				'x': - 0.2489,
+				'y': - 0.9684,
+				'z': - 0.0183
 			},
 			'orthogVtr': {
-				'x': 0.7361,
-				'y': 0.5485,
-				'z': - 0.3966
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3841,
-				'y': - 0.8209,
-				'z': - 0.4225
-			},
-			'orthogVtr': {
-				'x': 0.7361,
-				'y': 0.5485,
-				'z': - 0.3966
+				'x': 0.7921,
+				'y': - 0.1926,
+				'z': - 0.5792
 			},
 			'minZoom': 0.5
 		}
@@ -14828,31 +11099,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '74',
 		'bsNo': '1409',
-		'serialNo': 297,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 297,
+		'label': {
 			'vtr': {
-				'x': 0.7364,
-				'y': 0.4721,
-				'z': 0.4846
+				'x': 0.5634,
+				'y': 0.6677,
+				'z': 0.4865
 			},
 			'orthogVtr': {
-				'x': - 0.5712,
-				'y': 0.8178,
-				'z': 0.0712
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7364,
-				'y': 0.4721,
-				'z': 0.4846
-			},
-			'orthogVtr': {
-				'x': - 0.5712,
-				'y': 0.8178,
-				'z': 0.0712
+				'x': - 0.7423,
+				'y': 0.6677,
+				'z': - 0.0567
 			},
 			'minZoom': 0.5
 		}
@@ -14866,31 +11124,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '55',
 		'bsNo': '6561',
-		'serialNo': 298,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 298,
+		'label': {
 			'vtr': {
-				'x': - 0.9717,
-				'y': - 0.1881,
-				'z': - 0.1431
+				'x': - 0.9104,
+				'y': - 0.3689,
+				'z': - 0.1874
 			},
 			'orthogVtr': {
-				'x': - 0.2185,
-				'y': 0.9455,
-				'z': 0.2413
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9717,
-				'y': - 0.1881,
-				'z': - 0.1431
-			},
-			'orthogVtr': {
-				'x': - 0.2185,
-				'y': 0.9455,
-				'z': 0.2413
+				'x': - 0.4039,
+				'y': 0.8907,
+				'z': 0.2087
 			},
 			'minZoom': 0.5
 		}
@@ -14904,31 +11149,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4450',
-		'serialNo': 299,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 299,
+		'label': {
 			'vtr': {
-				'x': - 0.2913,
-				'y': 0.6,
-				'z': - 0.7451
-			},
-			'orthogVtr': {
-				'x': - 0.4522,
-				'y': 0.6,
-				'z': 0.66
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1975,
-				'y': 0.4714,
-				'z': - 0.8595
-			},
-			'orthogVtr': {
 				'x': - 0.5003,
 				'y': 0.7055,
 				'z': 0.5019
+			},
+			'orthogVtr': {
+				'x': 0.1975,
+				'y': - 0.4714,
+				'z': 0.8595
 			},
 			'minZoom': 0.5
 		}
@@ -14942,22 +11174,9 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '32',
 		'bsNo': '5881',
-		'serialNo': 300,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6202,
-				'y': 0.7058,
-				'z': - 0.3423
-			},
-			'orthogVtr': {
-				'x': 0.5742,
-				'y': 0.7058,
-				'z': 0.4148
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 300,
+		'label': {
 			'vtr': {
 				'x': - 0.6202,
 				'y': 0.7058,
@@ -14980,31 +11199,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '14',
 		'bsNo': '1998',
-		'serialNo': 301,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 301,
+		'label': {
 			'vtr': {
-				'x': 0.9278,
-				'y': 0.37,
-				'z': - 0.0484
+				'x': - 0.0137,
+				'y': - 0.9667,
+				'z': 0.2554
 			},
 			'orthogVtr': {
-				'x': - 0.3695,
-				'y': 0.8931,
-				'z': - 0.2564
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5661,
-				'y': 0.8038,
-				'z': - 0.1827
-			},
-			'orthogVtr': {
-				'x': - 0.8227,
-				'y': 0.5371,
-				'z': - 0.1863
+				'x': 0.9986,
+				'y': 0,
+				'z': 0.0534
 			},
 			'minZoom': 0.5
 		}
@@ -15018,22 +11224,9 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7665',
-		'serialNo': 302,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6477,
-				'y': 0.3967,
-				'z': 0.6504
-			},
-			'orthogVtr': {
-				'x': 0.73,
-				'y': - 0.0789,
-				'z': - 0.6789
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 302,
+		'label': {
 			'vtr': {
 				'x': 0.6477,
 				'y': 0.3967,
@@ -15056,31 +11249,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5354',
-		'serialNo': 303,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 303,
+		'label': {
 			'vtr': {
-				'x': 0.1706,
-				'y': - 0.5761,
-				'z': - 0.7994
+				'x': 0.6906,
+				'y': - 0.6796,
+				'z': - 0.2474
 			},
 			'orthogVtr': {
-				'x': - 0.8061,
-				'y': 0.385,
-				'z': - 0.4495
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3246,
-				'y': - 0.6402,
-				'z': - 0.6963
-			},
-			'orthogVtr': {
-				'x': - 0.7573,
-				'y': 0.2652,
-				'z': - 0.5968
+				'x': - 0.4493,
+				'y': - 0.1352,
+				'z': - 0.8831
 			},
 			'minZoom': 0.5
 		}
@@ -15096,29 +11276,16 @@ let allStars =
 		'bsNo': '6927',
 		'main': true,
 		'serialNo': 304,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4609,
-				'y': 0.2741,
-				'z': - 0.844
+				'x': - 0.6251,
+				'y': 0.2467,
+				'z': - 0.7405
 			},
 			'orthogVtr': {
-				'x': 0.887,
-				'y': 0.1135,
-				'z': - 0.4475
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4609,
-				'y': 0.2741,
-				'z': - 0.844
-			},
-			'orthogVtr': {
-				'x': 0.887,
-				'y': 0.1135,
-				'z': - 0.4475
+				'x': 0.7801,
+				'y': 0.1648,
+				'z': - 0.6036
 			},
 			'minZoom': 0.5
 		}
@@ -15131,31 +11298,18 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '41',
 		'bsNo': '1347',
-		'serialNo': 305,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 305,
+		'label': {
 			'vtr': {
-				'x': 0.9259,
-				'y': 0.3182,
-				'z': 0.2035
+				'x': 0.5657,
+				'y': 0.7681,
+				'z': - 0.3
 			},
 			'orthogVtr': {
-				'x': - 0.1259,
-				'y': 0.7681,
-				'z': - 0.6278
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9259,
+				'x': - 0.7438,
 				'y': 0.3182,
-				'z': 0.2035
-			},
-			'orthogVtr': {
-				'x': - 0.1259,
-				'y': 0.7681,
-				'z': - 0.6278
+				'z': - 0.5879
 			},
 			'minZoom': 0.5
 		}
@@ -15169,9 +11323,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '8',
 		'bsNo': '74',
-		'serialNo': 306,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 306,
+		'label': {
 			'vtr': {
 				'x': 0.0443,
 				'y': 0.6989,
@@ -15181,19 +11335,6 @@ let allStars =
 				'x': - 0.1695,
 				'y': - 0.6989,
 				'z': - 0.6948
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1656,
-				'y': - 0.9694,
-				'z': - 0.1811
-			},
-			'orthogVtr': {
-				'x': 0.0574,
-				'y': - 0.1928,
-				'z': 0.9796
 			},
 			'minZoom': 0.5
 		}
@@ -15207,22 +11348,9 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '12',
 		'bsNo': '4382',
-		'serialNo': 307,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.0629,
-				'y': 0.3699,
-				'z': - 0.927
-			},
-			'orthogVtr': {
-				'x': - 0.2996,
-				'y': 0.8929,
-				'z': 0.336
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 307,
+		'label': {
 			'vtr': {
 				'x': 0.0032,
 				'y': 0.537,
@@ -15245,22 +11373,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6252',
-		'serialNo': 308,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.8178,
-				'y': 0.3014,
-				'z': 0.4903
-			},
-			'orthogVtr': {
-				'x': 0.5296,
-				'y': - 0.7275,
-				'z': - 0.4362
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 308,
+		'label': {
 			'vtr': {
 				'x': 0.8178,
 				'y': 0.3014,
@@ -15283,31 +11398,18 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '674',
-		'serialNo': 309,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 309,
+		'label': {
 			'vtr': {
-				'x': - 0.646,
-				'y': - 0.6235,
-				'z': 0.4404
+				'x': 0.3813,
+				'y': 0.576,
+				'z': - 0.7231
 			},
 			'orthogVtr': {
-				'x': 0.5632,
-				'y': 0,
-				'z': 0.8263
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7435,
-				'y': 0.6115,
-				'z': - 0.2707
-			},
-			'orthogVtr': {
-				'x': - 0.4264,
-				'y': 0.1216,
-				'z': - 0.8963
+				'x': - 0.7676,
+				'y': - 0.2386,
+				'z': - 0.5949
 			},
 			'minZoom': 0.5
 		}
@@ -15321,31 +11423,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '77',
 		'bsNo': '2985',
-		'serialNo': 310,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 310,
+		'label': {
 			'vtr': {
-				'x': - 0.5121,
-				'y': - 0.8417,
-				'z': - 0.1712
+				'x': - 0.1832,
+				'y': - 0.911,
+				'z': - 0.3694
 			},
 			'orthogVtr': {
-				'x': 0.7576,
-				'y': - 0.3486,
-				'z': - 0.5519
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.763,
-				'y': - 0.6442,
-				'z': 0.053
-			},
-			'orthogVtr': {
-				'x': 0.5039,
-				'y': - 0.6442,
-				'z': - 0.5754
+				'x': 0.8959,
+				'y': 0,
+				'z': - 0.4443
 			},
 			'minZoom': 0.5
 		}
@@ -15359,31 +11448,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '12',
 		'bsNo': '3594',
-		'serialNo': 311,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 311,
+		'label': {
 			'vtr': {
-				'x': - 0.8632,
-				'y': - 0.4814,
-				'z': 0.1519
+				'x': - 0.4372,
+				'y': 0.2605,
+				'z': 0.8608
 			},
 			'orthogVtr': {
-				'x': 0.1156,
-				'y': - 0.4814,
-				'z': - 0.8688
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8632,
-				'y': - 0.4814,
-				'z': 0.1519
-			},
-			'orthogVtr': {
-				'x': 0.1156,
-				'y': - 0.4814,
-				'z': - 0.8688
+				'x': - 0.7533,
+				'y': - 0.629,
+				'z': - 0.1921
 			},
 			'minZoom': 0.5
 		}
@@ -15397,31 +11473,18 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5705',
-		'serialNo': 312,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 312,
+		'label': {
 			'vtr': {
-				'x': - 0.7418,
-				'y': 0.6699,
-				'z': 0.0296
+				'x': - 0.8125,
+				'y': 0.5697,
+				'z': - 0.1233
 			},
 			'orthogVtr': {
-				'x': 0.4354,
-				'y': 0.4476,
-				'z': 0.781
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7418,
-				'y': 0.6699,
-				'z': 0.0296
-			},
-			'orthogVtr': {
-				'x': 0.4354,
-				'y': 0.4476,
-				'z': 0.781
+				'x': 0.2823,
+				'y': 0.5697,
+				'z': 0.7718
 			},
 			'minZoom': 0.5
 		}
@@ -15435,31 +11498,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '25',
 		'bsNo': '5429',
-		'serialNo': 313,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 313,
+		'label': {
 			'vtr': {
-				'x': 0.2686,
-				'y': 0.8468,
-				'z': - 0.4591
+				'x': 0.7173,
+				'y': 0.6105,
+				'z': 0.3357
 			},
 			'orthogVtr': {
-				'x': 0.6833,
-				'y': 0.1684,
-				'z': 0.7105
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2686,
-				'y': 0.8468,
-				'z': - 0.4591
-			},
-			'orthogVtr': {
-				'x': 0.6833,
-				'y': 0.1684,
-				'z': 0.7105
+				'x': 0.1562,
+				'y': - 0.6105,
+				'z': 0.7764
 			},
 			'minZoom': 0.5
 		}
@@ -15473,31 +11523,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '54',
 		'bsNo': '2763',
-		'serialNo': 314,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 314,
+		'label': {
 			'vtr': {
-				'x': - 0.9042,
-				'y': 0.187,
-				'z': 0.3839
+				'x': - 0.2713,
+				'y': 0.8858,
+				'z': 0.3765
 			},
 			'orthogVtr': {
-				'x': - 0.2779,
-				'y': - 0.9403,
-				'z': - 0.1963
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8326,
-				'y': 0.3669,
-				'z': 0.4148
-			},
-			'orthogVtr': {
-				'x': - 0.4489,
-				'y': - 0.8858,
-				'z': - 0.1176
+				'x': - 0.9062,
+				'y': - 0.3669,
+				'z': 0.2102
 			},
 			'minZoom': 0.5
 		}
@@ -15511,22 +11548,9 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '6',
 		'bsNo': '7754',
-		'serialNo': 315,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.7118,
-				'y': - 0.3736,
-				'z': - 0.5947
-			},
-			'orthogVtr': {
-				'x': - 0.4283,
-				'y': - 0.902,
-				'z': 0.054
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 315,
+		'label': {
 			'vtr': {
 				'x': 0.7118,
 				'y': - 0.3736,
@@ -15551,18 +11575,18 @@ let allStars =
 		'bsNo': '1735',
 		'main': false,
 		'serialNo': 316,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7107,
-				'y': 0.7021,
-				'z': 0.0448
+				'x': 0.0214,
+				'y': 0.9929,
+				'z': - 0.117
 			},
 			'orthogVtr': {
-				'x': - 0.6803,
-				'y': 0.7021,
-				'z': - 0.2102
+				'x': - 0.9836,
+				'y': 0,
+				'z': - 0.1803
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -15573,31 +11597,18 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '51',
 		'bsNo': '464',
-		'serialNo': 317,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 317,
+		'label': {
 			'vtr': {
-				'x': 0.1862,
-				'y': - 0.4665,
-				'z': - 0.8647
+				'x': 0.6482,
+				'y': - 0.2525,
+				'z': 0.7184
 			},
 			'orthogVtr': {
-				'x': 0.7788,
-				'y': - 0.4665,
-				'z': 0.4194
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0307,
-				'y': - 0.3665,
-				'z': - 0.9299
-			},
-			'orthogVtr': {
-				'x': 0.8001,
-				'y': - 0.5486,
-				'z': 0.2427
+				'x': - 0.4701,
+				'y': 0.6095,
+				'z': 0.6384
 			},
 			'minZoom': 0.5
 		}
@@ -15611,31 +11622,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '13',
 		'bsNo': '1983',
-		'serialNo': 318,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 318,
+		'label': {
 			'vtr': {
-				'x': 0.5339,
-				'y': - 0.7685,
-				'z': 0.3526
+				'x': - 0.2188,
+				'y': - 0.9065,
+				'z': 0.361
 			},
 			'orthogVtr': {
-				'x': 0.8434,
-				'y': 0.5135,
-				'z': - 0.158
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5339,
-				'y': - 0.7685,
-				'z': 0.3526
-			},
-			'orthogVtr': {
-				'x': 0.8434,
-				'y': 0.5135,
-				'z': - 0.158
+				'x': 0.9739,
+				'y': - 0.1803,
+				'z': 0.1376
 			},
 			'minZoom': 0.5
 		}
@@ -15649,33 +11647,20 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4700',
-		'serialNo': 319,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 319,
+		'label': {
 			'vtr': {
-				'x': - 0.6813,
-				'y': 0.3482,
-				'z': - 0.6439
+				'x': 0.4213,
+				'y': - 0.1884,
+				'z': 0.8871
 			},
 			'orthogVtr': {
-				'x': - 0.5438,
-				'y': 0.3482,
-				'z': 0.7636
+				'x': 0.7631,
+				'y': - 0.4549,
+				'z': - 0.4591
 			},
-			'minZoom': 0.6
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6813,
-				'y': 0.3482,
-				'z': - 0.6439
-			},
-			'orthogVtr': {
-				'x': - 0.5438,
-				'y': 0.3482,
-				'z': 0.7636
-			},
-			'minZoom': 0.6
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -15687,31 +11672,18 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '5',
 		'bsNo': '4540',
-		'serialNo': 320,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 320,
+		'label': {
 			'vtr': {
-				'x': - 0.0446,
-				'y': - 0.8311,
-				'z': 0.5543
+				'x': - 0.045,
+				'y': - 0.3825,
+				'z': 0.9229
 			},
 			'orthogVtr': {
-				'x': 0.0143,
-				'y': - 0.5553,
-				'z': - 0.8315
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0446,
-				'y': - 0.8311,
-				'z': 0.5543
-			},
-			'orthogVtr': {
-				'x': 0.0143,
-				'y': - 0.5553,
-				'z': - 0.8315
+				'x': - 0.0129,
+				'y': - 0.9235,
+				'z': - 0.3834
 			},
 			'minZoom': 0.5
 		}
@@ -15725,22 +11697,9 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6500',
-		'serialNo': 321,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6288,
-				'y': - 0.346,
-				'z': - 0.6964
-			},
-			'orthogVtr': {
-				'x': - 0.7754,
-				'y': 0.346,
-				'z': 0.5282
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 321,
+		'label': {
 			'vtr': {
 				'x': - 0.6288,
 				'y': - 0.346,
@@ -15763,31 +11722,18 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '39',
 		'bsNo': '5794',
-		'serialNo': 322,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 322,
+		'label': {
 			'vtr': {
-				'x': - 0.6804,
-				'y': 0.7328,
-				'z': - 0.0026
+				'x': - 0.7697,
+				'y': 0.6232,
+				'z': - 0.1384
 			},
 			'orthogVtr': {
-				'x': 0.5248,
-				'y': 0.4897,
-				'z': 0.6963
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6804,
-				'y': 0.7328,
-				'z': - 0.0026
-			},
-			'orthogVtr': {
-				'x': 0.5248,
-				'y': 0.4897,
-				'z': 0.6963
+				'x': 0.3819,
+				'y': 0.6232,
+				'z': 0.6824
 			},
 			'minZoom': 0.5
 		}
@@ -15801,31 +11747,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3786',
-		'serialNo': 323,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 323,
+		'label': {
 			'vtr': {
-				'x': - 0.4912,
-				'y': - 0.1483,
-				'z': 0.8583
+				'x': - 0.2143,
+				'y': - 0.4222,
+				'z': 0.8808
 			},
 			'orthogVtr': {
-				'x': 0.6259,
-				'y': - 0.7454,
-				'z': 0.2295
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3597,
-				'y': - 0.2908,
-				'z': 0.8866
-			},
-			'orthogVtr': {
-				'x': 0.7097,
-				'y': - 0.7021,
-				'z': 0.0576
+				'x': 0.7663,
+				'y': - 0.6319,
+				'z': - 0.1164
 			},
 			'minZoom': 0.5
 		}
@@ -15839,31 +11772,18 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '45',
 		'bsNo': '402',
-		'serialNo': 324,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 324,
+		'label': {
 			'vtr': {
-				'x': 0.1993,
-				'y': 0.971,
-				'z': 0.1319
+				'x': 0.2842,
+				'y': - 0.3789,
+				'z': 0.8807
 			},
 			'orthogVtr': {
-				'x': - 0.3294,
-				'y': 0.1931,
-				'z': - 0.9242
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1993,
-				'y': 0.971,
-				'z': 0.1319
-			},
-			'orthogVtr': {
-				'x': - 0.3294,
-				'y': 0.1931,
-				'z': - 0.9242
+				'x': 0.2597,
+				'y': 0.9147,
+				'z': 0.3097
 			},
 			'minZoom': 0.5
 		}
@@ -15877,31 +11797,18 @@ let allStars =
 		'constell': 'Vel',
 		'desigNo': '',
 		'bsNo': '3447',
-		'serialNo': 325,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 325,
+		'label': {
 			'vtr': {
-				'x': - 0.3564,
+				'x': - 0.6545,
 				'y': 0.5905,
-				'z': - 0.724
+				'z': - 0.4722
 			},
 			'orthogVtr': {
-				'x': - 0.8497,
-				'y': 0.1175,
-				'z': 0.5141
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3564,
-				'y': 0.5905,
-				'z': - 0.724
-			},
-			'orthogVtr': {
-				'x': - 0.8497,
-				'y': 0.1175,
-				'z': 0.5141
+				'x': - 0.6486,
+				'y': - 0.1175,
+				'z': 0.752
 			},
 			'minZoom': 0.5
 		}
@@ -15915,22 +11822,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '34',
 		'bsNo': '2540',
-		'serialNo': 326,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.6485,
-				'y': 0.6898,
-				'z': 0.3218
-			},
-			'orthogVtr': {
-				'x': - 0.7362,
-				'y': 0.4609,
-				'z': 0.4956
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 326,
+		'label': {
 			'vtr': {
 				'x': 0.4925,
 				'y': 0.7665,
@@ -15953,31 +11847,18 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '6582',
-		'serialNo': 327,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 327,
+		'label': {
 			'vtr': {
-				'x': 0.0495,
-				'y': - 0.4269,
-				'z': - 0.9029
+				'x': - 0.8027,
+				'y': - 0.2372,
+				'z': - 0.5472
 			},
 			'orthogVtr': {
-				'x': - 0.9985,
-				'y': 0,
-				'z': - 0.0548
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0495,
-				'y': - 0.4269,
-				'z': - 0.9029
-			},
-			'orthogVtr': {
-				'x': - 0.9985,
-				'y': 0,
-				'z': - 0.0548
+				'x': - 0.5959,
+				'y': 0.3549,
+				'z': 0.7203
 			},
 			'minZoom': 0.5
 		}
@@ -15991,31 +11872,18 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '41',
 		'bsNo': '3994',
-		'serialNo': 328,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 328,
+		'label': {
 			'vtr': {
-				'x': - 0.4848,
-				'y': 0.1905,
-				'z': 0.8536
+				'x': - 0.187,
+				'y': - 0.6905,
+				'z': 0.6987
 			},
 			'orthogVtr': {
-				'x': 0.099,
-				'y': - 0.9578,
-				'z': 0.27
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4848,
-				'y': 0.1905,
-				'z': 0.8536
-			},
-			'orthogVtr': {
-				'x': 0.099,
-				'y': - 0.9578,
-				'z': 0.27
+				'x': 0.4581,
+				'y': - 0.6905,
+				'z': - 0.5598
 			},
 			'minZoom': 0.5
 		}
@@ -16029,31 +11897,18 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4923',
-		'serialNo': 329,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 329,
+		'label': {
 			'vtr': {
-				'x': 0.9481,
-				'y': - 0.291,
-				'z': 0.1282
+				'x': 0.911,
+				'y': - 0.2619,
+				'z': 0.3184
 			},
 			'orthogVtr': {
-				'x': 0.0965,
-				'y': - 0.1205,
-				'z': - 0.988
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9481,
-				'y': - 0.291,
-				'z': 0.1282
-			},
-			'orthogVtr': {
-				'x': 0.0965,
-				'y': - 0.1205,
-				'z': - 0.988
+				'x': 0.2797,
+				'y': - 0.175,
+				'z': - 0.944
 			},
 			'minZoom': 0.5
 		}
@@ -16066,31 +11921,18 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '41',
 		'bsNo': '838',
-		'serialNo': 330,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 330,
+		'label': {
 			'vtr': {
-				'x': - 0.4981,
-				'y': - 0.34,
-				'z': - 0.7977
+				'x': - 0.7561,
+				'y': 0.34,
+				'z': - 0.5592
 			},
 			'orthogVtr': {
-				'x': 0.5712,
+				'x': 0.0517,
 				'y': - 0.8208,
-				'z': - 0.0069
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4981,
-				'y': - 0.34,
-				'z': - 0.7977
-			},
-			'orthogVtr': {
-				'x': 0.5712,
-				'y': - 0.8208,
-				'z': - 0.0069
+				'z': - 0.5689
 			},
 			'minZoom': 0.5
 		}
@@ -16104,31 +11946,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '1',
 		'bsNo': '1030',
-		'serialNo': 331,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 331,
+		'label': {
 			'vtr': {
-				'x': 0.6226,
-				'y': - 0.6982,
-				'z': 0.3534
+				'x': 0.6847,
+				'y': 0.3779,
+				'z': 0.6232
 			},
 			'orthogVtr': {
-				'x': 0.4833,
-				'y': 0.6982,
-				'z': 0.5281
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5163,
-				'y': - 0.821,
-				'z': 0.2436
-			},
-			'orthogVtr': {
-				'x': 0.5955,
-				'y': 0.5486,
-				'z': 0.5869
+				'x': - 0.3902,
+				'y': 0.9123,
+				'z': - 0.1244
 			},
 			'minZoom': 0.5
 		}
@@ -16142,31 +11971,18 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '1',
 		'bsNo': '8762',
-		'serialNo': 332,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 332,
+		'label': {
 			'vtr': {
-				'x': 0.6809,
-				'y': - 0.6138,
-				'z': - 0.3996
+				'x': - 0.5092,
+				'y': 0.682,
+				'z': - 0.5249
 			},
 			'orthogVtr': {
-				'x': 0.1575,
-				'y': - 0.4101,
-				'z': 0.8983
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.406,
-				'y': 0.6138,
-				'z': - 0.677
-			},
-			'orthogVtr': {
-				'x': 0.5688,
-				'y': - 0.4101,
-				'z': - 0.7129
+				'x': 0.4786,
+				'y': - 0.2825,
+				'z': - 0.8313
 			},
 			'minZoom': 0.5
 		}
@@ -16180,31 +11996,18 @@ let allStars =
 		'desigNo': '27',
 		'labelAngle': 135,
 		'bsNo': '1178',
-		'serialNo': 333,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 333,
+		'label': {
 			'vtr': {
-				'x': - 0.7517,
-				'y': 0.6454,
-				'z': - 0.1357
+				'x': - 0.8234,
+				'y': 0.5071,
+				'z': - 0.2546
 			},
 			'orthogVtr': {
-				'x': - 0.4417,
-				'y': - 0.6454,
-				'z': - 0.6232
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7517,
-				'y': 0.6454,
-				'z': - 0.1357
-			},
-			'orthogVtr': {
-				'x': - 0.4417,
-				'y': - 0.6454,
-				'z': - 0.6232
+				'x': - 0.2866,
+				'y': - 0.7589,
+				'z': - 0.5847
 			},
 			'minZoom': 0.5
 		}
@@ -16218,31 +12021,18 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '99',
 		'bsNo': '437',
-		'serialNo': 334,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 334,
+		'label': {
 			'vtr': {
-				'x': 0.4624,
-				'y': - 0.5355,
-				'z': 0.7067
+				'x': 0.4563,
+				'y': - 0.3689,
+				'z': 0.8098
 			},
 			'orthogVtr': {
-				'x': 0.0145,
-				'y': 0.8015,
-				'z': 0.5979
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4624,
-				'y': - 0.5355,
-				'z': 0.7067
-			},
-			'orthogVtr': {
-				'x': 0.0145,
-				'y': 0.8015,
-				'z': 0.5979
+				'x': - 0.076,
+				'y': 0.8905,
+				'z': 0.4485
 			},
 			'minZoom': 0.5
 		}
@@ -16256,22 +12046,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '',
 		'bsNo': '6271',
-		'serialNo': 335,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.8165,
-				'y': - 0.2826,
-				'z': - 0.5034
-			},
-			'orthogVtr': {
-				'x': - 0.54,
-				'y': 0.6824,
-				'z': 0.4928
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 335,
+		'label': {
 			'vtr': {
 				'x': - 0.8165,
 				'y': - 0.2826,
@@ -16293,20 +12070,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3017',
-		'serialNo': 336,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 336,
+		'label': {
 			'vtr': {
-				'x': 0.9315,
-				'y': - 0.1537,
-				'z': - 0.3296
+				'x': 0.8271,
+				'y': - 0.5571,
+				'z': 0.0746
 			},
 			'orthogVtr': {
-				'x': - 0.0946,
-				'y': 0.7728,
-				'z': - 0.6276
+				'x': 0.4389,
+				'y': 0.5571,
+				'z': - 0.705
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16318,22 +12095,9 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4520',
-		'serialNo': 337,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.0591,
-				'y': 0,
-				'z': - 0.9983
-			},
-			'orthogVtr': {
-				'x': - 0.9177,
-				'y': 0.3935,
-				'z': - 0.0544
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 337,
+		'label': {
 			'vtr': {
 				'x': - 0.121,
 				'y': 0.0768,
@@ -16359,29 +12123,16 @@ let allStars =
 		'bsNo': '7882',
 		'main': true,
 		'serialNo': 338,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.669,
-				'y': - 0.3309,
-				'z': 0.6656
+				'x': - 0.7244,
+				'y': - 0.1887,
+				'z': 0.6631
 			},
 			'orthogVtr': {
-				'x': - 0.4151,
-				'y': 0.9091,
-				'z': 0.0347
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.669,
-				'y': - 0.3309,
-				'z': 0.6656
-			},
-			'orthogVtr': {
-				'x': - 0.4151,
-				'y': 0.9091,
-				'z': 0.0347
+				'x': - 0.3085,
+				'y': 0.9489,
+				'z': - 0.067
 			},
 			'minZoom': 0.5
 		}
@@ -16395,31 +12146,18 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '55',
 		'bsNo': '8559',
-		'serialNo': 339,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 339,
+		'label': {
 			'vtr': {
-				'x': 0.076,
-				'y': - 0.9808,
-				'z': - 0.1797
+				'x': 0.0011,
+				'y': - 1,
+				'z': 0.0005
 			},
 			'orthogVtr': {
-				'x': - 0.3762,
-				'y': - 0.1951,
-				'z': 0.9058
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.076,
-				'y': - 0.9808,
-				'z': - 0.1797
-			},
-			'orthogVtr': {
-				'x': - 0.3762,
-				'y': - 0.1951,
-				'z': 0.9058
+				'x': - 0.3838,
+				'y': 0,
+				'z': 0.9234
 			},
 			'minZoom': 0.5
 		}
@@ -16432,31 +12170,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '23',
 		'bsNo': '3757',
-		'serialNo': 340,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 340,
+		'label': {
 			'vtr': {
-				'x': 0.1014,
-				'y': - 0.2524,
-				'z': - 0.9623
+				'x': - 0.0812,
+				'y': - 0.3212,
+				'z': - 0.9435
 			},
 			'orthogVtr': {
-				'x': 0.9259,
-				'y': 0.3777,
-				'z': - 0.0015
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1014,
-				'y': - 0.2524,
-				'z': - 0.9623
-			},
-			'orthogVtr': {
-				'x': 0.9259,
-				'y': 0.3777,
-				'z': - 0.0015
+				'x': 0.9279,
+				'y': 0.3212,
+				'z': - 0.1892
 			},
 			'minZoom': 0.5
 		}
@@ -16470,31 +12195,18 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6743',
-		'serialNo': 341,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 341,
+		'label': {
 			'vtr': {
-				'x': 0.3577,
-				'y': - 0.5927,
-				'z': - 0.7216
+				'x': 0.6877,
+				'y': - 0.4537,
+				'z': - 0.5667
 			},
 			'orthogVtr': {
-				'x': - 0.9336,
-				'y': - 0.2455,
-				'z': - 0.2611
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3577,
-				'y': - 0.5927,
-				'z': - 0.7216
-			},
-			'orthogVtr': {
-				'x': - 0.9336,
-				'y': - 0.2455,
-				'z': - 0.2611
+				'x': - 0.7256,
+				'y': - 0.4537,
+				'z': - 0.5174
 			},
 			'minZoom': 0.5
 		}
@@ -16509,31 +12221,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '54',
 		'bsNo': '1346',
-		'serialNo': 342,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 342,
+		'label': {
 			'vtr': {
-				'x': 0.2692,
-				'y': - 0.9482,
-				'z': - 0.1686
+				'x': 0.5618,
+				'y': 0.6808,
+				'z': 0.47
 			},
 			'orthogVtr': {
-				'x': 0.8743,
-				'y': 0.1672,
-				'z': 0.4557
-			},
-			'minZoom': 1.2
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.2692,
-				'y': - 0.9482,
-				'z': - 0.1686
-			},
-			'orthogVtr': {
-				'x': 0.8743,
-				'y': 0.1672,
-				'z': 0.4557
+				'x': - 0.722,
+				'y': 0.6808,
+				'z': - 0.1232
 			},
 			'minZoom': 0.5
 		}
@@ -16547,31 +12246,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '28',
 		'bsNo': '5867',
-		'serialNo': 343,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 343,
+		'label': {
 			'vtr': {
-				'x': - 0.7761,
-				'y': - 0.5357,
-				'z': - 0.3327
+				'x': - 0.8486,
+				'y': - 0.1881,
+				'z': - 0.4945
 			},
 			'orthogVtr': {
-				'x': - 0.3438,
-				'y': 0.8017,
-				'z': - 0.4889
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.6941,
-				'y': - 0.6818,
-				'z': - 0.231
-			},
-			'orthogVtr': {
-				'x': - 0.4886,
-				'y': 0.6818,
-				'z': - 0.5444
+				'x': - 0.0206,
+				'y': 0.9457,
+				'z': - 0.3244
 			},
 			'minZoom': 0.5
 		}
@@ -16588,29 +12274,16 @@ let allStars =
 		'bsNo': '5747',
 		'main': true,
 		'serialNo': 344,
-		'letterLabel': {
+		'label': {
 			'vtr': {
+				'x': - 0.298,
+				'y': - 0.8742,
+				'z': 0.3834
+			},
+			'orthogVtr': {
 				'x': - 0.7895,
 				'y': 0,
 				'z': - 0.6137
-			},
-			'orthogVtr': {
-				'x': 0.298,
-				'y': 0.8742,
-				'z': - 0.3834
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7895,
-				'y': 0,
-				'z': - 0.6137
-			},
-			'orthogVtr': {
-				'x': 0.298,
-				'y': 0.8742,
-				'z': - 0.3834
 			},
 			'minZoom': 0.5
 		}
@@ -16624,31 +12297,18 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '40',
 		'bsNo': '5812',
-		'serialNo': 345,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 345,
+		'label': {
 			'vtr': {
-				'x': 0.7808,
-				'y': - 0.6134,
-				'z': 0.1184
+				'x': 0.8393,
+				'y': - 0.482,
+				'z': 0.2516
 			},
 			'orthogVtr': {
-				'x': - 0.3766,
-				'y': - 0.6134,
-				'z': - 0.6942
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7808,
-				'y': - 0.6134,
-				'z': 0.1184
-			},
-			'orthogVtr': {
-				'x': - 0.3766,
-				'y': - 0.6134,
-				'z': - 0.6942
+				'x': - 0.2171,
+				'y': - 0.7213,
+				'z': - 0.6577
 			},
 			'minZoom': 0.5
 		}
@@ -16662,31 +12322,18 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '7986',
-		'serialNo': 346,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 346,
+		'label': {
 			'vtr': {
-				'x': - 0.8916,
-				'y': - 0.4358,
-				'z': - 0.1228
+				'x': - 0.9269,
+				'y': - 0.3706,
+				'z': 0.0587
 			},
 			'orthogVtr': {
-				'x': - 0.2688,
-				'y': 0.2912,
-				'z': 0.9181
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4404,
-				'y': - 0.5141,
-				'z': - 0.7361
-			},
-			'orthogVtr': {
-				'x': - 0.8205,
-				'y': - 0.1023,
-				'z': 0.5624
+				'x': - 0.0897,
+				'y': 0.3706,
+				'z': 0.9244
 			},
 			'minZoom': 0.5
 		}
@@ -16702,29 +12349,16 @@ let allStars =
 		'bsNo': '5291',
 		'main': true,
 		'serialNo': 347,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3527,
-				'y': - 0.3607,
-				'z': 0.8634
+				'x': 0.358,
+				'y': - 0.0846,
+				'z': 0.9299
 			},
 			'orthogVtr': {
-				'x': - 0.8591,
-				'y': - 0.241,
-				'z': - 0.4516
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1783,
-				'y': - 0.3068,
-				'z': 0.9349
-			},
-			'orthogVtr': {
-				'x': - 0.9114,
-				'y': - 0.3068,
-				'z': - 0.2745
+				'x': - 0.8568,
+				'y': - 0.4255,
+				'z': 0.2912
 			},
 			'minZoom': 0.5
 		}
@@ -16737,31 +12371,18 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '88',
 		'bsNo': '8812',
-		'serialNo': 348,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 348,
+		'label': {
 			'vtr': {
-				'x': - 0.1422,
-				'y': 0.182,
-				'z': 0.9729
+				'x': - 0.3738,
+				'y': - 0.5184,
+				'z': 0.7691
 			},
 			'orthogVtr': {
-				'x': 0.3864,
-				'y': 0.9152,
-				'z': - 0.1147
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1422,
-				'y': 0.182,
-				'z': 0.9729
-			},
-			'orthogVtr': {
-				'x': 0.3864,
-				'y': 0.9152,
-				'z': - 0.1147
+				'x': 0.1727,
+				'y': 0.7758,
+				'z': 0.6069
 			},
 			'minZoom': 0.5
 		}
@@ -16777,29 +12398,16 @@ let allStars =
 		'bsNo': '1552',
 		'main': true,
 		'serialNo': 349,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9565,
-				'y': 0,
-				'z': - 0.2917
+				'x': - 0.8112,
+				'y': 0.5529,
+				'z': - 0.1904
 			},
 			'orthogVtr': {
-				'x': 0.0286,
-				'y': - 0.9952,
-				'z': - 0.0938
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9325,
-				'y': - 0.1941,
-				'z': - 0.3044
-			},
-			'orthogVtr': {
-				'x': 0.2147,
-				'y': - 0.9761,
-				'z': - 0.0351
+				'x': - 0.5076,
+				'y': - 0.8275,
+				'z': - 0.2401
 			},
 			'minZoom': 0.5
 		}
@@ -16813,31 +12421,18 @@ let allStars =
 		'constell': 'Pyx',
 		'desigNo': '',
 		'bsNo': '3468',
-		'serialNo': 350,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 350,
+		'label': {
 			'vtr': {
-				'x': - 0.7878,
-				'y': 0.5913,
-				'z': 0.1723
+				'x': - 0.6691,
+				'y': - 0.1632,
+				'z': 0.725
 			},
 			'orthogVtr': {
-				'x': - 0.2784,
-				'y': - 0.5913,
-				'z': 0.7568
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7878,
-				'y': 0.5913,
-				'z': 0.1723
-			},
-			'orthogVtr': {
-				'x': - 0.2784,
-				'y': - 0.5913,
-				'z': 0.7568
+				'x': 0.5004,
+				'y': - 0.8202,
+				'z': 0.2772
 			},
 			'minZoom': 0.5
 		}
@@ -16853,29 +12448,16 @@ let allStars =
 		'bsNo': '7536',
 		'main': true,
 		'serialNo': 351,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4747,
-				'y': 0.8757,
-				'z': - 0.0882
+				'x': 0.3158,
+				'y': - 0.9297,
+				'z': 0.1897
 			},
 			'orthogVtr': {
-				'x': 0.7675,
-				'y': 0.3627,
-				'z': - 0.5286
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4747,
-				'y': 0.8757,
-				'z': - 0.0882
-			},
-			'orthogVtr': {
-				'x': 0.7675,
-				'y': 0.3627,
-				'z': - 0.5286
+				'x': - 0.8453,
+				'y': - 0.1849,
+				'z': 0.5012
 			},
 			'minZoom': 0.5
 		}
@@ -16889,31 +12471,18 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '566',
-		'serialNo': 352,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 352,
+		'label': {
 			'vtr': {
-				'x': 0.1886,
-				'y': - 0.2381,
-				'z': 0.9528
+				'x': - 0.2977,
+				'y': - 0.5174,
+				'z': 0.8023
 			},
 			'orthogVtr': {
-				'x': 0.818,
-				'y': 0.5749,
-				'z': - 0.0182
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1388,
-				'y': - 0.44,
-				'z': 0.8872
-			},
-			'orthogVtr': {
-				'x': 0.8279,
-				'y': 0.44,
-				'z': 0.3478
+				'x': 0.7849,
+				'y': 0.3457,
+				'z': 0.5142
 			},
 			'minZoom': 0.5
 		}
@@ -16927,31 +12496,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '63',
 		'bsNo': '4518',
-		'serialNo': 353,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 353,
+		'label': {
 			'vtr': {
-				'x': 0.335,
-				'y': 0.2576,
-				'z': - 0.9063
+				'x': - 0.7351,
+				'y': - 0.6603,
+				'z': 0.1535
 			},
 			'orthogVtr': {
-				'x': 0.6602,
-				'y': 0.622,
-				'z': 0.4209
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7038,
-				'y': - 0.622,
-				'z': 0.3432
-			},
-			'orthogVtr': {
-				'x': - 0.23,
-				'y': - 0.2576,
-				'z': - 0.9385
+				'x': - 0.0882,
+				'y': - 0.1313,
+				'z': - 0.9874
 			},
 			'minZoom': 0.5
 		}
@@ -16967,18 +12523,18 @@ let allStars =
 		'bsNo': '153',
 		'main': false,
 		'serialNo': 354,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4576,
-				'y': - 0.225,
-				'z': 0.8602
+				'x': 0.6807,
+				'y': - 0.4157,
+				'z': 0.6031
 			},
 			'orthogVtr': {
-				'x': - 0.674,
-				'y': 0.5432,
-				'z': 0.5007
+				'x': - 0.4476,
+				'y': 0.4157,
+				'z': 0.7917
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16990,31 +12546,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '8',
 		'bsNo': '1612',
-		'serialNo': 355,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 355,
+		'label': {
 			'vtr': {
-				'x': 0.7989,
-				'y': - 0.5328,
-				'z': - 0.279
+				'x': 0.346,
+				'y': - 0.7391,
+				'z': - 0.578
 			},
 			'orthogVtr': {
-				'x': 0.5729,
-				'y': 0.5328,
-				'z': 0.6228
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7989,
-				'y': - 0.5328,
-				'z': - 0.279
-			},
-			'orthogVtr': {
-				'x': 0.5729,
-				'y': 0.5328,
-				'z': 0.6228
+				'x': 0.9202,
+				'y': 0.147,
+				'z': 0.3628
 			},
 			'minZoom': 0.5
 		}
@@ -17028,31 +12571,18 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3884',
-		'serialNo': 356,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 356,
+		'label': {
 			'vtr': {
-				'x': - 0.0488,
-				'y': - 0.2558,
-				'z': 0.9655
+				'x': 0.132,
+				'y': - 0.3255,
+				'z': 0.9363
 			},
 			'orthogVtr': {
-				'x': 0.9222,
-				'y': - 0.3828,
-				'z': - 0.0548
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2278,
-				'y': - 0.1762,
-				'z': 0.9576
-			},
-			'orthogVtr': {
-				'x': 0.895,
-				'y': - 0.4253,
-				'z': 0.1347
+				'x': 0.914,
+				'y': - 0.3255,
+				'z': - 0.2421
 			},
 			'minZoom': 0.5
 		}
@@ -17066,31 +12596,18 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '40',
 		'bsNo': '8278',
-		'serialNo': 357,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 357,
+		'label': {
 			'vtr': {
-				'x': - 0.2371,
-				'y': 0.6777,
-				'z': 0.696
+				'x': 0.2345,
+				'y': 0.9584,
+				'z': 0.1626
 			},
 			'orthogVtr': {
-				'x': 0.5688,
-				'y': 0.6777,
-				'z': - 0.4661
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2371,
-				'y': 0.6777,
-				'z': 0.696
-			},
-			'orthogVtr': {
-				'x': 0.5688,
-				'y': 0.6777,
-				'z': - 0.4661
+				'x': 0.5699,
+				'y': 0,
+				'z': - 0.8217
 			},
 			'minZoom': 0.5
 		}
@@ -17104,31 +12621,18 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '16',
 		'bsNo': '1003',
-		'serialNo': 358,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 358,
+		'label': {
 			'vtr': {
-				'x': 0.6233,
-				'y': 0.7726,
-				'z': 0.1209
+				'x': 0.3823,
+				'y': 0.9113,
+				'z': - 0.1527
 			},
 			'orthogVtr': {
-				'x': - 0.5058,
-				'y': 0.5162,
-				'z': - 0.6911
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6233,
-				'y': 0.7726,
-				'z': 0.1209
-			},
-			'orthogVtr': {
-				'x': - 0.5058,
-				'y': 0.5162,
-				'z': - 0.6911
+				'x': - 0.7058,
+				'y': 0.1813,
+				'z': - 0.6848
 			},
 			'minZoom': 0.5
 		}
@@ -17142,31 +12646,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '92',
 		'bsNo': '6703',
-		'serialNo': 359,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 359,
+		'label': {
 			'vtr': {
-				'x': - 0.0033,
-				'y': - 0.8725,
-				'z': 0.4886
+				'x': 0.7047,
+				'y': - 0.6169,
+				'z': 0.3503
 			},
 			'orthogVtr': {
-				'x': - 1,
-				'y': 0,
-				'z': - 0.0068
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0033,
-				'y': - 0.8725,
-				'z': 0.4886
-			},
-			'orthogVtr': {
-				'x': - 1,
-				'y': 0,
-				'z': - 0.0068
+				'x': - 0.7094,
+				'y': - 0.6169,
+				'z': 0.3407
 			},
 			'minZoom': 0.5
 		}
@@ -17180,31 +12671,18 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '6',
 		'bsNo': '8852',
-		'serialNo': 360,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 360,
+		'label': {
 			'vtr': {
-				'x': - 0.016,
-				'y': - 0.9223,
-				'z': 0.3862
+				'x': 0.0214,
+				'y': - 0.9791,
+				'z': 0.2024
 			},
 			'orthogVtr': {
-				'x': - 0.1902,
-				'y': 0.382,
-				'z': 0.9044
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.016,
-				'y': - 0.9223,
-				'z': 0.3862
-			},
-			'orthogVtr': {
-				'x': - 0.1902,
-				'y': 0.382,
-				'z': 0.9044
+				'x': - 0.1897,
+				'y': 0.1948,
+				'z': 0.9623
 			},
 			'minZoom': 0.5
 		}
@@ -17218,31 +12696,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '16',
 		'bsNo': '2085',
-		'serialNo': 361,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 361,
+		'label': {
 			'vtr': {
-				'x': - 0.8297,
-				'y': 0.5387,
-				'z': - 0.1462
+				'x': - 0.3799,
+				'y': 0.8958,
+				'z': - 0.2308
 			},
 			'orthogVtr': {
-				'x': - 0.558,
-				'y': - 0.8062,
-				'z': 0.1967
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8297,
-				'y': 0.5387,
-				'z': - 0.1462
-			},
-			'orthogVtr': {
-				'x': - 0.558,
-				'y': - 0.8062,
-				'z': 0.1967
+				'x': - 0.925,
+				'y': - 0.371,
+				'z': 0.0824
 			},
 			'minZoom': 0.5
 		}
@@ -17256,22 +12721,9 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '60',
 		'bsNo': '7602',
-		'serialNo': 362,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6966,
-				'y': - 0.5521,
-				'z': 0.4582
-			},
-			'orthogVtr': {
-				'x': - 0.5311,
-				'y': 0.8262,
-				'z': 0.188
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 362,
+		'label': {
 			'vtr': {
 				'x': - 0.4404,
 				'y': - 0.8262,
@@ -17293,20 +12745,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3080',
-		'serialNo': 363,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 363,
+		'label': {
 			'vtr': {
-				'x': 0.9319,
-				'y': - 0.2905,
-				'z': - 0.2172
+				'x': 0.9037,
+				'y': - 0.4217,
+				'z': - 0.0743
 			},
 			'orthogVtr': {
-				'x': 0.0529,
-				'y': 0.7013,
-				'z': - 0.7109
+				'x': 0.2337,
+				'y': 0.6311,
+				'z': - 0.7396
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17318,31 +12770,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '37',
 		'bsNo': '5892',
-		'serialNo': 364,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 364,
+		'label': {
 			'vtr': {
-				'x': 0.2864,
-				'y': - 0.9211,
-				'z': 0.2637
+				'x': 0.823,
+				'y': - 0.1945,
+				'z': 0.5337
 			},
 			'orthogVtr': {
-				'x': - 0.7985,
-				'y': - 0.3815,
-				'z': - 0.4656
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4366,
-				'y': - 0.829,
-				'z': 0.3495
-			},
-			'orthogVtr': {
-				'x': - 0.7273,
-				'y': - 0.5539,
-				'z': - 0.4052
+				'x': - 0.2055,
+				'y': - 0.9779,
+				'z': - 0.0394
 			},
 			'minZoom': 0.5
 		}
@@ -17355,31 +12794,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '72',
 		'bsNo': '6771',
-		'serialNo': 365,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 365,
+		'label': {
 			'vtr': {
-				'x': 0.8276,
-				'y': 0.5478,
-				'z': - 0.122
+				'x': - 0.3879,
+				'y': 0.911,
+				'z': - 0.1398
 			},
 			'orthogVtr': {
-				'x': 0.5602,
-				'y': - 0.8199,
-				'z': 0.1183
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7024,
-				'y': 0.6973,
-				'z': - 0.1428
-			},
-			'orthogVtr': {
-				'x': 0.7109,
-				'y': - 0.6973,
-				'z': 0.0922
+				'x': 0.921,
+				'y': 0.3774,
+				'z': - 0.0966
 			},
 			'minZoom': 0.5
 		}
@@ -17395,29 +12821,16 @@ let allStars =
 		'bsNo': '1567',
 		'main': true,
 		'serialNo': 366,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9602,
-				'y': 0,
-				'z': 0.2792
-			},
-			'orthogVtr': {
 				'x': - 0.012,
 				'y': 0.9991,
 				'z': 0.0414
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9394,
-				'y': 0.1949,
-				'z': 0.2819
-			},
 			'orthogVtr': {
-				'x': - 0.1991,
-				'y': 0.9799,
-				'z': - 0.0139
+				'x': - 0.9602,
+				'y': 0,
+				'z': - 0.2792
 			},
 			'minZoom': 0.5
 		}
@@ -17431,31 +12844,18 @@ let allStars =
 		'desigNo': '17',
 		'labelAngle': - 50,
 		'bsNo': '1142',
-		'serialNo': 367,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 367,
+		'label': {
 			'vtr': {
-				'x': 0.7091,
-				'y': - 0.6989,
-				'z': 0.0935
+				'x': 0.8188,
+				'y': - 0.5069,
+				'z': 0.2695
 			},
 			'orthogVtr': {
-				'x': 0.4933,
-				'y': 0.5864,
-				'z': 0.6424
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7091,
-				'y': - 0.6989,
-				'z': 0.0935
-			},
-			'orthogVtr': {
-				'x': 0.4933,
-				'y': 0.5864,
-				'z': 0.6424
+				'x': 0.2752,
+				'y': 0.7586,
+				'z': 0.5906
 			},
 			'minZoom': 0.5
 		}
@@ -17469,9 +12869,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '18',
 		'bsNo': '1084',
-		'serialNo': 368,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 368,
+		'label': {
 			'vtr': {
 				'x': 0.4992,
 				'y': - 0.6976,
@@ -17481,19 +12881,6 @@ let allStars =
 				'x': 0.6368,
 				'y': 0.6976,
 				'z': 0.3284
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3654,
-				'y': - 0.8203,
-				'z': 0.44
-			},
-			'orthogVtr': {
-				'x': 0.7219,
-				'y': 0.5481,
-				'z': 0.4224
 			},
 			'minZoom': 0.5
 		}
@@ -17509,18 +12896,18 @@ let allStars =
 		'bsNo': '8079',
 		'main': false,
 		'serialNo': 369,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6897,
-				'y': 0,
-				'z': - 0.7241
+				'x': 0.5784,
+				'y': 0.1403,
+				'z': - 0.8036
 			},
 			'orthogVtr': {
-				'x': 0.503,
-				'y': - 0.7193,
-				'z': 0.4791
+				'x': 0.6279,
+				'y': - 0.7055,
+				'z': 0.3287
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17532,31 +12919,18 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '33',
 		'bsNo': '2077',
-		'serialNo': 370,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 370,
+		'label': {
 			'vtr': {
-				'x': - 0.7095,
-				'y': - 0.4128,
-				'z': - 0.5711
+				'x': - 0.9226,
+				'y': 0.2234,
+				'z': 0.3146
 			},
 			'orthogVtr': {
-				'x': 0.7047,
-				'y': - 0.4128,
-				'z': - 0.577
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.8334,
-				'y': - 0.3244,
-				'z': - 0.4476
-			},
-			'orthogVtr': {
-				'x': 0.5527,
-				'y': - 0.4854,
-				'z': - 0.6774
+				'x': - 0.3858,
+				'y': - 0.5394,
+				'z': - 0.7485
 			},
 			'minZoom': 0.5
 		}
@@ -17572,29 +12946,16 @@ let allStars =
 		'bsNo': '6688',
 		'main': true,
 		'serialNo': 371,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.976,
-				'y': - 0.1066,
-				'z': 0.1897
+				'x': 0.9848,
+				'y': 0.1066,
+				'z': - 0.137
 			},
 			'orthogVtr': {
-				'x': - 0.2171,
+				'x': 0.1729,
 				'y': - 0.536,
-				'z': 0.8158
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.976,
-				'y': - 0.1066,
-				'z': 0.1897
-			},
-			'orthogVtr': {
-				'x': - 0.2171,
-				'y': - 0.536,
-				'z': 0.8158
+				'z': 0.8263
 			},
 			'minZoom': 0.5
 		}
@@ -17608,31 +12969,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '2',
 		'bsNo': '1038',
-		'serialNo': 372,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 372,
+		'label': {
 			'vtr': {
-				'x': - 0.7684,
-				'y': 0.3771,
-				'z': - 0.5171
+				'x': - 0.5974,
+				'y': - 0.5475,
+				'z': - 0.586
 			},
 			'orthogVtr': {
-				'x': - 0.205,
-				'y': - 0.9104,
-				'z': - 0.3593
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7136,
-				'y': 0.5475,
-				'z': - 0.4371
-			},
-			'orthogVtr': {
-				'x': - 0.351,
+				'x': 0.525,
 				'y': - 0.8194,
-				'z': - 0.4533
+				'z': 0.2304
 			},
 			'minZoom': 0.5
 		}
@@ -17646,31 +12994,18 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '8254',
-		'serialNo': 373,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 373,
+		'label': {
 			'vtr': {
-				'x': 0.9154,
-				'y': 0.122,
-				'z': - 0.3837
-			},
-			'orthogVtr': {
-				'x': - 0.3593,
-				'y': - 0.1827,
-				'z': - 0.9152
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9679,
-				'y': 0.1553,
-				'z': - 0.1978
-			},
-			'orthogVtr': {
 				'x': - 0.1738,
 				'y': - 0.1553,
 				'z': - 0.9725
+			},
+			'orthogVtr': {
+				'x': - 0.9679,
+				'y': - 0.1553,
+				'z': 0.1978
 			},
 			'minZoom': 0.5
 		}
@@ -17684,31 +13019,18 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '73',
 		'bsNo': '8698',
-		'serialNo': 374,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 374,
+		'label': {
 			'vtr': {
-				'x': 0.1783,
-				'y': 0.9724,
-				'z': - 0.1504
+				'x': - 0.3049,
+				'y': - 0.1934,
+				'z': 0.9325
 			},
 			'orthogVtr': {
-				'x': 0.2562,
-				'y': - 0.1934,
-				'z': - 0.9471
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1783,
+				'x': 0.0667,
 				'y': 0.9724,
-				'z': - 0.1504
-			},
-			'orthogVtr': {
-				'x': 0.2562,
-				'y': - 0.1934,
-				'z': - 0.9471
+				'z': 0.2235
 			},
 			'minZoom': 0.5
 		}
@@ -17721,31 +13043,18 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '109',
 		'bsNo': '5511',
-		'serialNo': 375,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 375,
+		'label': {
 			'vtr': {
-				'x': 0.0237,
-				'y': 0.9995,
-				'z': - 0.0212
+				'x': - 0.5408,
+				'y': 0.5553,
+				'z': - 0.6318
 			},
 			'orthogVtr': {
-				'x': 0.6663,
-				'y': 0,
-				'z': 0.7457
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0237,
-				'y': 0.9995,
-				'z': - 0.0212
-			},
-			'orthogVtr': {
-				'x': 0.6663,
-				'y': 0,
-				'z': 0.7457
+				'x': 0.3899,
+				'y': 0.8311,
+				'z': 0.3967
 			},
 			'minZoom': 0.5
 		}
@@ -17759,22 +13068,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '55',
 		'bsNo': '539',
-		'serialNo': 376,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.3042,
-				'y': 0.5467,
-				'z': - 0.7801
-			},
-			'orthogVtr': {
-				'x': - 0.392,
-				'y': - 0.8182,
-				'z': - 0.4205
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'serialNo': 376,
+		'label': {
 			'vtr': {
 				'x': - 0.3042,
 				'y': 0.5467,
@@ -17797,31 +13093,18 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '20',
 		'bsNo': '6095',
-		'serialNo': 377,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 377,
+		'label': {
 			'vtr': {
-				'x': 0.7902,
-				'y': - 0.3616,
-				'z': 0.4948
+				'x': 0.3941,
+				'y': - 0.7856,
+				'z': 0.4769
 			},
 			'orthogVtr': {
-				'x': - 0.4733,
-				'y': - 0.873,
-				'z': 0.1179
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.7902,
-				'y': - 0.3616,
-				'z': 0.4948
-			},
-			'orthogVtr': {
-				'x': - 0.4733,
-				'y': - 0.873,
-				'z': 0.1179
+				'x': - 0.8326,
+				'y': - 0.525,
+				'z': - 0.1768
 			},
 			'minZoom': 0.5
 		}
@@ -17837,18 +13120,18 @@ let allStars =
 		'bsNo': '8130',
 		'main': false,
 		'serialNo': 378,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1779,
-				'y': - 0.7268,
-				'z': 0.6634
+				'x': 0.4298,
+				'y': 0.3011,
+				'z': - 0.8513
 			},
 			'orthogVtr': {
-				'x': - 0.7856,
-				'y': 0.3011,
-				'z': 0.5405
+				'x': 0.6813,
+				'y': - 0.7268,
+				'z': 0.0869
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17860,31 +13143,18 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '62',
 		'bsNo': '6629',
-		'serialNo': 379,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 379,
+		'label': {
 			'vtr': {
-				'x': - 0.1971,
-				'y': - 0.9797,
-				'z': 0.0366
+				'x': - 0.9801,
+				'y': - 0.1949,
+				'z': - 0.0389
 			},
 			'orthogVtr': {
-				'x': - 0.9792,
-				'y': 0.1949,
-				'z': - 0.0573
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.1971,
-				'y': - 0.9797,
-				'z': 0.0366
-			},
-			'orthogVtr': {
-				'x': - 0.9792,
-				'y': 0.1949,
-				'z': - 0.0573
+				'x': - 0.1926,
+				'y': 0.9797,
+				'z': - 0.0557
 			},
 			'minZoom': 0.5
 		}
@@ -17897,9 +13167,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3614',
-		'serialNo': 380,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 380,
+		'label': {
 			'vtr': {
 				'x': - 0.8421,
 				'y': 0.2602,
@@ -17910,7 +13180,7 @@ let allStars =
 				'y': - 0.6281,
 				'z': 0.7452
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17922,31 +13192,18 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '15',
 		'bsNo': '2035',
-		'serialNo': 381,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 381,
+		'label': {
 			'vtr': {
-				'x': - 0.3711,
+				'x': 0.3938,
 				'y': 0.8632,
-				'z': - 0.3423
+				'z': - 0.3159
 			},
 			'orthogVtr': {
-				'x': - 0.928,
-				'y': - 0.3576,
-				'z': 0.1044
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.3711,
-				'y': 0.8632,
-				'z': - 0.3423
-			},
-			'orthogVtr': {
-				'x': - 0.928,
-				'y': - 0.3576,
-				'z': 0.1044
+				'x': - 0.9186,
+				'y': 0.3576,
+				'z': - 0.1682
 			},
 			'minZoom': 0.5
 		}
@@ -17962,18 +13219,18 @@ let allStars =
 		'bsNo': '7420',
 		'main': false,
 		'serialNo': 382,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6007,
-				'y': - 0.3438,
-				'z': 0.7218
+				'x': - 0.6316,
+				'y': 0.5717,
+				'z': - 0.5236
 			},
 			'orthogVtr': {
-				'x': - 0.7635,
-				'y': 0.5145,
-				'z': - 0.3903
+				'x': 0.7381,
+				'y': 0.2368,
+				'z': - 0.6318
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17985,31 +13242,18 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '7',
 		'bsNo': '8585',
-		'serialNo': 383,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 383,
+		'label': {
 			'vtr': {
-				'x': - 0.0853,
-				'y': 0.3544,
-				'z': - 0.9312
+				'x': 0.0728,
+				'y': 0.2441,
+				'z': - 0.967
 			},
 			'orthogVtr': {
-				'x': 0.8019,
-				'y': - 0.5303,
-				'z': - 0.2752
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0853,
-				'y': 0.3544,
-				'z': - 0.9312
-			},
-			'orthogVtr': {
-				'x': 0.8019,
-				'y': - 0.5303,
-				'z': - 0.2752
+				'x': 0.8031,
+				'y': - 0.5893,
+				'z': - 0.0883
 			},
 			'minZoom': 0.5
 		}
@@ -18023,31 +13267,18 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1922',
-		'serialNo': 384,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 384,
+		'label': {
 			'vtr': {
+				'x': 0.8823,
+				'y': 0.2567,
+				'z': - 0.3945
+			},
+			'orthogVtr': {
 				'x': - 0.4677,
 				'y': 0.3842,
 				'z': - 0.796
-			},
-			'orthogVtr': {
-				'x': - 0.8823,
-				'y': - 0.2567,
-				'z': 0.3945
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4677,
-				'y': 0.3842,
-				'z': - 0.796
-			},
-			'orthogVtr': {
-				'x': - 0.8823,
-				'y': - 0.2567,
-				'z': 0.3945
 			},
 			'minZoom': 0.5
 		}
@@ -18063,18 +13294,18 @@ let allStars =
 		'bsNo': '7217',
 		'main': false,
 		'serialNo': 385,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7394,
-				'y': 0.5162,
-				'z': 0.4323
+				'x': 0.2704,
+				'y': - 0.8583,
+				'z': - 0.436
 			},
 			'orthogVtr': {
-				'x': 0.6199,
-				'y': 0.7725,
-				'z': 0.1379
+				'x': - 0.9262,
+				'y': - 0.3555,
+				'z': 0.1255
 			},
-			'minZoom': 1
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18087,31 +13318,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '61',
 		'bsNo': '1373',
-		'serialNo': 386,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 386,
+		'label': {
 			'vtr': {
-				'x': 0.8164,
-				'y': 0.326,
-				'z': 0.4767
+				'x': 0.6912,
+				'y': 0.5296,
+				'z': 0.4916
 			},
 			'orthogVtr': {
-				'x': - 0.4279,
-				'y': 0.8958,
-				'z': 0.1201
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8164,
-				'y': 0.326,
-				'z': 0.4767
-			},
-			'orthogVtr': {
-				'x': - 0.4279,
-				'y': 0.8958,
-				'z': 0.1201
+				'x': - 0.6097,
+				'y': 0.7926,
+				'z': 0.0033
 			},
 			'minZoom': 0.5
 		}
@@ -18127,7 +13345,7 @@ let allStars =
 		'bsNo': '1931',
 		'main': false,
 		'serialNo': 387,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.7072,
 				'y': - 0.7064,
@@ -18138,7 +13356,7 @@ let allStars =
 				'y': - 0.7064,
 				'z': 0.0946
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18150,31 +13368,18 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '3347',
-		'serialNo': 388,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 388,
+		'label': {
 			'vtr': {
-				'x': 0.5347,
-				'y': 0.1544,
-				'z': - 0.8308
+				'x': 0.8947,
+				'y': - 0.0787,
+				'z': - 0.4396
 			},
 			'orthogVtr': {
-				'x': - 0.8103,
-				'y': 0.3728,
-				'z': - 0.4522
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5347,
-				'y': 0.1544,
-				'z': - 0.8308
-			},
-			'orthogVtr': {
-				'x': - 0.8103,
-				'y': 0.3728,
-				'z': - 0.4522
+				'x': - 0.3767,
+				'y': 0.3958,
+				'z': - 0.8375
 			},
 			'minZoom': 0.5
 		}
@@ -18188,31 +13393,18 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '34',
 		'bsNo': '8204',
-		'serialNo': 389,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 389,
+		'label': {
 			'vtr': {
-				'x': - 0.5913,
+				'x': 0.094,
 				'y': - 0.7691,
-				'z': 0.2425
+				'z': - 0.6322
 			},
 			'orthogVtr': {
-				'x': - 0.3467,
-				'y': 0.5139,
-				'z': 0.7847
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5913,
-				'y': - 0.7691,
-				'z': 0.2425
-			},
-			'orthogVtr': {
-				'x': - 0.3467,
-				'y': 0.5139,
-				'z': 0.7847
+				'x': - 0.679,
+				'y': - 0.5139,
+				'z': 0.5243
 			},
 			'minZoom': 0.5
 		}
@@ -18226,31 +13418,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '15',
 		'bsNo': '834',
-		'serialNo': 390,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 390,
+		'label': {
 			'vtr': {
-				'x': - 0.299,
-				'y': 0.517,
-				'z': 0.8021
+				'x': 0.3981,
+				'y': 0.2142,
+				'z': 0.892
 			},
 			'orthogVtr': {
-				'x': - 0.862,
-				'y': 0.2142,
-				'z': - 0.4594
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.299,
+				'x': - 0.821,
 				'y': 0.517,
-				'z': 0.8021
-			},
-			'orthogVtr': {
-				'x': - 0.862,
-				'y': 0.2142,
-				'z': - 0.4594
+				'z': 0.2423
 			},
 			'minZoom': 0.5
 		}
@@ -18263,20 +13442,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3445',
-		'serialNo': 391,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 391,
+		'label': {
 			'vtr': {
-				'x': 0.5244,
-				'y': 0.2624,
-				'z': - 0.81
+				'x': 0.2064,
+				'y': 0.4849,
+				'z': - 0.8499
 			},
 			'orthogVtr': {
-				'x': - 0.7268,
-				'y': 0.6335,
-				'z': - 0.2654
+				'x': - 0.8722,
+				'y': 0.4849,
+				'z': 0.0648
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18288,31 +13467,18 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6229',
-		'serialNo': 392,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 392,
+		'label': {
 			'vtr': {
-				'x': - 0.4965,
-				'y': - 0.3634,
-				'z': - 0.7883
+				'x': - 0.7858,
+				'y': - 0.1967,
+				'z': - 0.5864
 			},
 			'orthogVtr': {
-				'x': - 0.8547,
-				'y': 0.3634,
-				'z': 0.3708
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4965,
-				'y': - 0.3634,
-				'z': - 0.7883
-			},
-			'orthogVtr': {
-				'x': - 0.8547,
-				'y': 0.3634,
-				'z': 0.3708
+				'x': - 0.5996,
+				'y': 0.4749,
+				'z': 0.6442
 			},
 			'minZoom': 0.5
 		}
@@ -18326,31 +13492,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '41',
 		'bsNo': '1135',
-		'serialNo': 393,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 393,
+		'label': {
 			'vtr': {
-				'x': 0.914,
-				'y': - 0.2816,
-				'z': 0.2922
+				'x': 0.8539,
+				'y': - 0.5202,
+				'z': - 0.0106
 			},
 			'orthogVtr': {
-				'x': - 0.025,
-				'y': 0.6797,
-				'z': 0.733
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.914,
-				'y': - 0.2816,
-				'z': 0.2922
-			},
-			'orthogVtr': {
-				'x': - 0.025,
-				'y': 0.6797,
-				'z': 0.733
+				'x': 0.3267,
+				'y': 0.5202,
+				'z': 0.7891
 			},
 			'minZoom': 0.5
 		}
@@ -18367,29 +13520,16 @@ let allStars =
 		'bsNo': '7906',
 		'main': true,
 		'serialNo': 394,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4281,
-				'y': 0.9034,
-				'z': 0.0226
+				'x': - 0.7744,
+				'y': 0.3679,
+				'z': 0.5147
 			},
 			'orthogVtr': {
-				'x': 0.6581,
-				'y': 0.3288,
-				'z': - 0.6774
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4281,
-				'y': 0.9034,
-				'z': 0.0226
-			},
-			'orthogVtr': {
-				'x': 0.6581,
-				'y': 0.3288,
-				'z': - 0.6774
+				'x': 0.1289,
+				'y': 0.8882,
+				'z': - 0.441
 			},
 			'minZoom': 0.5
 		}
@@ -18403,31 +13543,18 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '24',
 		'bsNo': '8430',
-		'serialNo': 395,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 395,
+		'label': {
 			'vtr': {
-				'x': 0.5793,
-				'y': - 0.3456,
-				'z': - 0.7382
+				'x': 0.4634,
+				'y': - 0.8858,
+				'z': 0.0258
 			},
 			'orthogVtr': {
-				'x': 0.1703,
-				'y': - 0.8344,
-				'z': 0.5243
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6014,
-				'y': - 0.5017,
-				'z': - 0.6217
-			},
-			'orthogVtr': {
-				'x': 0.054,
-				'y': - 0.7509,
-				'z': 0.6582
+				'x': - 0.3871,
+				'y': - 0.1762,
+				'z': 0.905
 			},
 			'minZoom': 0.5
 		}
@@ -18441,31 +13568,18 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '29',
 		'bsNo': '3888',
-		'serialNo': 396,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 396,
+		'label': {
 			'vtr': {
-				'x': 0.0359,
-				'y': - 0.2865,
-				'z': - 0.9574
+				'x': - 0.14,
+				'y': - 0.3646,
+				'z': - 0.9206
 			},
 			'orthogVtr': {
-				'x': 0.8985,
-				'y': 0.4287,
-				'z': - 0.0946
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0359,
-				'y': - 0.2865,
-				'z': - 0.9574
-			},
-			'orthogVtr': {
-				'x': 0.8985,
-				'y': 0.4287,
-				'z': - 0.0946
+				'x': 0.8882,
+				'y': 0.3646,
+				'z': - 0.2795
 			},
 			'minZoom': 0.5
 		}
@@ -18479,31 +13593,18 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '30',
 		'bsNo': '5478',
-		'serialNo': 397,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 397,
+		'label': {
 			'vtr': {
-				'x': 0.6397,
-				'y': 0.5399,
-				'z': 0.5471
+				'x': 0.6494,
+				'y': 0,
+				'z': 0.7604
 			},
 			'orthogVtr': {
-				'x': 0.2116,
-				'y': - 0.808,
-				'z': 0.5499
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0827,
-				'y': - 0.8978,
-				'z': 0.4326
-			},
-			'orthogVtr': {
-				'x': - 0.6687,
-				'y': - 0.3719,
-				'z': - 0.6439
+				'x': - 0.1794,
+				'y': - 0.9718,
+				'z': 0.1533
 			},
 			'minZoom': 0.5
 		}
@@ -18517,31 +13618,18 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '2',
 		'bsNo': '7950',
-		'serialNo': 398,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 398,
+		'label': {
 			'vtr': {
-				'x': - 0.7269,
-				'y': - 0.3775,
-				'z': 0.5736
+				'x': - 0.5033,
+				'y': - 0.8202,
+				'z': 0.2719
 			},
 			'orthogVtr': {
-				'x': - 0.1821,
-				'y': 0.9114,
-				'z': 0.3691
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7269,
-				'y': - 0.3775,
-				'z': 0.5736
-			},
-			'orthogVtr': {
-				'x': - 0.1821,
-				'y': 0.9114,
-				'z': 0.3691
+				'x': - 0.5552,
+				'y': 0.5481,
+				'z': 0.6256
 			},
 			'minZoom': 0.5
 		}
@@ -18555,31 +13643,18 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '60',
 		'bsNo': '2821',
-		'serialNo': 399,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 399,
+		'label': {
 			'vtr': {
-				'x': 0.1965,
-				'y': - 0.8175,
-				'z': - 0.5413
+				'x': - 0.1722,
+				'y': - 0.8849,
+				'z': - 0.4328
 			},
 			'orthogVtr': {
-				'x': 0.9243,
-				'y': 0.3386,
-				'z': - 0.176
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5352,
-				'y': - 0.6257,
-				'z': - 0.5675
-			},
-			'orthogVtr': {
-				'x': 0.7788,
-				'y': 0.6257,
-				'z': 0.0446
+				'x': 0.9291,
+				'y': 0,
+				'z': - 0.3697
 			},
 			'minZoom': 0.5
 		}
@@ -18592,20 +13667,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4257',
-		'serialNo': 400,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 400,
+		'label': {
 			'vtr': {
-				'x': - 0.8675,
-				'y': 0.4765,
-				'z': 0.1429
+				'x': 0.7506,
+				'y': - 0.5059,
+				'z': 0.425
 			},
 			'orthogVtr': {
-				'x': 0.0528,
-				'y': - 0.1974,
-				'z': 0.9789
+				'x': 0.438,
+				'y': - 0.1006,
+				'z': - 0.8933
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18617,31 +13692,18 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '2736',
-		'serialNo': 401,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 401,
+		'label': {
 			'vtr': {
-				'x': - 0.9555,
-				'y': 0,
-				'z': 0.2949
+				'x': - 0.8723,
+				'y': 0.2357,
+				'z': - 0.4285
 			},
 			'orthogVtr': {
-				'x': 0.278,
-				'y': - 0.3333,
-				'z': 0.9009
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9555,
-				'y': 0,
-				'z': 0.2949
-			},
-			'orthogVtr': {
-				'x': 0.278,
-				'y': - 0.3333,
-				'z': 0.9009
+				'x': - 0.4791,
+				'y': - 0.2357,
+				'z': 0.8455
 			},
 			'minZoom': 0.5
 		}
@@ -18654,31 +13716,18 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '46',
 		'bsNo': '4247',
-		'serialNo': 402,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 402,
+		'label': {
 			'vtr': {
-				'x': - 0.4672,
-				'y': - 0.3168,
-				'z': 0.8254
+				'x': 0.4725,
+				'y': 0.812,
+				'z': 0.3427
 			},
 			'orthogVtr': {
-				'x': - 0.3888,
-				'y': - 0.7648,
-				'z': - 0.5136
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4672,
-				'y': - 0.3168,
-				'z': 0.8254
-			},
-			'orthogVtr': {
-				'x': - 0.3888,
-				'y': - 0.7648,
-				'z': - 0.5136
+				'x': - 0.3824,
+				'y': - 0.1615,
+				'z': 0.9098
 			},
 			'minZoom': 0.5
 		}
@@ -18692,31 +13741,18 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '27',
 		'bsNo': '941',
-		'serialNo': 403,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 403,
+		'label': {
 			'vtr': {
-				'x': 0.7393,
-				'y': 0,
-				'z': 0.6734
+				'x': 0.865,
+				'y': - 0.271,
+				'z': 0.4224
 			},
 			'orthogVtr': {
-				'x': - 0.4755,
-				'y': 0.7081,
-				'z': 0.522
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.501,
-				'y': 0.271,
-				'z': 0.8219
-			},
-			'orthogVtr': {
-				'x': - 0.7222,
+				'x': - 0.1564,
 				'y': 0.6542,
-				'z': 0.2246
+				'z': 0.74
 			},
 			'minZoom': 0.5
 		}
@@ -18732,18 +13768,18 @@ let allStars =
 		'bsNo': '7735',
 		'main': false,
 		'serialNo': 404,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.2325,
-				'y': - 0.6715,
-				'z': 0.7036
+				'x': - 0.6158,
+				'y': - 0.262,
+				'z': 0.743
 			},
 			'orthogVtr': {
-				'x': - 0.896,
-				'y': 0.1336,
-				'z': 0.4235
+				'x': - 0.6911,
+				'y': 0.6326,
+				'z': - 0.3497
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18757,18 +13793,18 @@ let allStars =
 		'bsNo': '7328',
 		'main': false,
 		'serialNo': 405,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7456,
-				'y': 0.4957,
-				'z': - 0.4453
+				'x': - 0.6071,
+				'y': 0.5508,
+				'z': - 0.5727
 			},
 			'orthogVtr': {
-				'x': 0.6364,
-				'y': 0.3312,
-				'z': - 0.6967
+				'x': 0.7696,
+				'y': 0.2282,
+				'z': - 0.5964
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18780,31 +13816,18 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '13',
 		'bsNo': '5789',
-		'serialNo': 406,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 406,
+		'label': {
 			'vtr': {
-				'x': - 0.7314,
-				'y': - 0.5463,
-				'z': - 0.4081
+				'x': - 0.8135,
+				'y': - 0.1918,
+				'z': - 0.5491
 			},
 			'orthogVtr': {
-				'x': - 0.3599,
-				'y': 0.8176,
-				'z': - 0.4495
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7314,
-				'y': - 0.5463,
-				'z': - 0.4081
-			},
-			'orthogVtr': {
-				'x': - 0.3599,
-				'y': 0.8176,
-				'z': - 0.4495
+				'x': - 0.0526,
+				'y': 0.9644,
+				'z': - 0.2591
 			},
 			'minZoom': 0.5
 		}
@@ -18818,31 +13841,18 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '963',
-		'serialNo': 407,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 407,
+		'label': {
 			'vtr': {
-				'x': 0.7941,
-				'y': 0.1708,
-				'z': 0.5833
+				'x': - 0.1463,
+				'y': 0.7278,
+				'z': - 0.67
 			},
 			'orthogVtr': {
-				'x': 0.1706,
-				'y': 0.8585,
-				'z': - 0.4836
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5655,
-				'y': 0.335,
-				'z': - 0.7537
-			},
-			'orthogVtr': {
-				'x': - 0.5831,
-				'y': - 0.8087,
-				'z': 0.0781
+				'x': - 0.799,
+				'y': - 0.4863,
+				'z': - 0.3538
 			},
 			'minZoom': 0.5
 		}
@@ -18855,20 +13865,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4114',
-		'serialNo': 408,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 408,
+		'label': {
 			'vtr': {
-				'x': - 0.2827,
-				'y': 0.366,
-				'z': - 0.8867
+				'x': - 0.7884,
+				'y': 0.5176,
+				'z': - 0.3325
 			},
 			'orthogVtr': {
-				'x': - 0.8323,
-				'y': 0.366,
-				'z': 0.4164
+				'x': - 0.3886,
+				'y': 0,
+				'z': 0.9214
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18880,20 +13890,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '16',
 		'bsNo': '8961',
-		'serialNo': 409,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 409,
+		'label': {
 			'vtr': {
-				'x': - 0.3634,
-				'y': 0.2632,
-				'z': 0.8937
+				'x': - 0.5775,
+				'y': 0.4863,
+				'z': 0.6558
 			},
 			'orthogVtr': {
-				'x': - 0.6318,
-				'y': 0.6354,
-				'z': - 0.444
+				'x': - 0.4447,
+				'y': 0.4863,
+				'z': - 0.7522
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18908,29 +13918,16 @@ let allStars =
 		'bsNo': '5849',
 		'main': true,
 		'serialNo': 410,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.2481,
-				'y': - 0.8969,
-				'z': 0.366
+				'x': 0.4048,
+				'y': 0.8797,
+				'z': - 0.2495
 			},
 			'orthogVtr': {
-				'x': - 0.8278,
-				'y': 0,
-				'z': - 0.5611
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.2481,
-				'y': - 0.8969,
-				'z': 0.366
-			},
-			'orthogVtr': {
-				'x': - 0.8278,
-				'y': 0,
-				'z': - 0.5611
+				'x': 0.7635,
+				'y': - 0.175,
+				'z': 0.6217
 			},
 			'minZoom': 0.5
 		}
@@ -18944,20 +13941,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '52',
 		'bsNo': '1464',
-		'serialNo': 411,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 411,
+		'label': {
 			'vtr': {
-				'x': - 0.7888,
-				'y': - 0.6091,
-				'z': 0.0828
+				'x': - 0.934,
+				'y': 0,
+				'z': - 0.3574
 			},
 			'orthogVtr': {
-				'x': 0.532,
-				'y': - 0.6091,
-				'z': 0.5882
+				'x': - 0.1816,
+				'y': - 0.8614,
+				'z': 0.4744
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18969,20 +13966,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '10',
 		'bsNo': '6149',
-		'serialNo': 412,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 412,
+		'label': {
 			'vtr': {
-				'x': 0.8612,
-				'y': 0.3825,
-				'z': 0.3348
+				'x': 0.5043,
+				'y': - 0.831,
+				'z': 0.2348
 			},
 			'orthogVtr': {
-				'x': 0.3429,
-				'y': - 0.9233,
-				'z': 0.1728
+				'x': - 0.7778,
+				'y': - 0.5552,
+				'z': - 0.2946
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -18994,20 +13991,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '113',
 		'bsNo': '596',
-		'serialNo': 413,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 413,
+		'label': {
 			'vtr': {
-				'x': - 0.4013,
-				'y': - 0.5549,
-				'z': - 0.7288
+				'x': - 0.5111,
+				'y': 0,
+				'z': - 0.8595
 			},
 			'orthogVtr': {
-				'x': 0.3195,
-				'y': - 0.8304,
-				'z': 0.4564
+				'x': 0.0427,
+				'y': - 0.9988,
+				'z': - 0.0254
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19018,20 +14015,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '38',
 		'bsNo': '3690',
-		'serialNo': 414,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 414,
+		'label': {
 			'vtr': {
-				'x': - 0.3237,
-				'y': - 0.7861,
-				'z': - 0.5266
+				'x': 0.0235,
+				'y': 0.6664,
+				'z': 0.7452
 			},
 			'orthogVtr': {
-				'x': 0.72,
-				'y': 0.1564,
-				'z': - 0.6761
+				'x': - 0.7891,
+				'y': - 0.4453,
+				'z': 0.4231
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19043,20 +14040,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '85',
 		'bsNo': '6588',
-		'serialNo': 415,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 415,
+		'label': {
 			'vtr': {
-				'x': 0.8632,
-				'y': 0.3859,
-				'z': - 0.3255
+				'x': 0.9444,
+				'y': 0.2658,
+				'z': - 0.1935
 			},
 			'orthogVtr': {
-				'x': 0.5012,
-				'y': - 0.5776,
-				'z': 0.6443
+				'x': 0.3232,
+				'y': - 0.6418,
+				'z': 0.6955
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19070,29 +14067,16 @@ let allStars =
 		'bsNo': '4434',
 		'main': true,
 		'serialNo': 416,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9283,
-				'y': 0.3546,
-				'z': 0.1122
+				'x': 0.7052,
+				'y': 0.2949,
+				'z': 0.6448
 			},
 			'orthogVtr': {
-				'x': - 0.12,
-				'y': 0,
-				'z': 0.9928
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9283,
-				'y': 0.3546,
-				'z': 0.1122
-			},
-			'orthogVtr': {
-				'x': - 0.12,
-				'y': 0,
-				'z': 0.9928
+				'x': - 0.6155,
+				'y': - 0.197,
+				'z': 0.7631
 			},
 			'minZoom': 0.5
 		}
@@ -19106,20 +14090,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '42',
 		'bsNo': '4094',
-		'serialNo': 417,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 417,
+		'label': {
 			'vtr': {
+				'x': - 0.1799,
+				'y': - 0.5315,
+				'z': 0.8277
+			},
+			'orthogVtr': {
 				'x': 0.4419,
 				'y': - 0.7954,
 				'z': - 0.4147
 			},
-			'orthogVtr': {
-				'x': 0.1799,
-				'y': 0.5315,
-				'z': - 0.8277
-			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19131,20 +14115,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5248',
-		'serialNo': 418,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 418,
+		'label': {
 			'vtr': {
-				'x': - 0.6684,
-				'y': 0.7267,
-				'z': 0.1585
+				'x': - 0.5826,
+				'y': 0.7409,
+				'z': 0.3342
 			},
 			'orthogVtr': {
-				'x': 0.3744,
-				'y': 0.1445,
-				'z': 0.9159
+				'x': 0.4976,
+				'y': 0,
+				'z': 0.8674
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19156,20 +14140,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '5470',
-		'serialNo': 419,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 419,
+		'label': {
 			'vtr': {
-				'x': - 0.3476,
-				'y': - 0.0722,
-				'z': - 0.9349
+				'x': 0.0337,
+				'y': - 0.1335,
+				'z': - 0.9905
 			},
 			'orthogVtr': {
-				'x': - 0.9273,
-				'y': 0.1744,
-				'z': 0.3313
+				'x': - 0.9897,
+				'y': 0.1335,
+				'z': - 0.0517
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19181,20 +14165,20 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4773',
-		'serialNo': 420,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 420,
+		'label': {
 			'vtr': {
-				'x': 0.9262,
-				'y': - 0.282,
-				'z': 0.2504
+				'x': 0.8643,
+				'y': - 0.2538,
+				'z': 0.4342
 			},
 			'orthogVtr': {
-				'x': 0.2259,
-				'y': - 0.1168,
-				'z': - 0.9671
+				'x': 0.4022,
+				'y': - 0.1696,
+				'z': - 0.8997
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19206,20 +14190,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '103',
 		'bsNo': '6779',
-		'serialNo': 421,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 421,
+		'label': {
 			'vtr': {
-				'x': 0.9299,
-				'y': - 0.3354,
-				'z': 0.1509
+				'x': 0.5696,
+				'y': - 0.7288,
+				'z': 0.38
 			},
 			'orthogVtr': {
-				'x': - 0.3665,
-				'y': - 0.8098,
-				'z': 0.4581
+				'x': - 0.8213,
+				'y': - 0.487,
+				'z': 0.2971
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19233,18 +14217,18 @@ let allStars =
 		'bsNo': '4133',
 		'main': false,
 		'serialNo': 422,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0744,
+				'x': - 0.2179,
 				'y': - 0.9681,
-				'z': - 0.2392
+				'z': 0.1237
 			},
 			'orthogVtr': {
-				'x': 0.3896,
-				'y': 0.1926,
-				'z': - 0.9006
+				'x': 0.3315,
+				'y': - 0.1926,
+				'z': - 0.9236
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19256,20 +14240,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '38',
 		'bsNo': '1131',
-		'serialNo': 423,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 423,
+		'label': {
 			'vtr': {
-				'x': 0.6558,
-				'y': 0.3233,
-				'z': 0.6822
+				'x': 0.7982,
+				'y': - 0.5974,
+				'z': 0.0768
 			},
 			'orthogVtr': {
-				'x': - 0.5924,
-				'y': 0.7806,
-				'z': 0.1995
+				'x': 0.3791,
+				'y': 0.5974,
+				'z': 0.7066
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19280,20 +14264,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4167',
-		'serialNo': 424,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 424,
+		'label': {
 			'vtr': {
-				'x': 0.6996,
-				'y': - 0.665,
-				'z': 0.2614
+				'x': 0.4798,
+				'y': - 0.1297,
+				'z': - 0.8677
 			},
 			'orthogVtr': {
-				'x': 0.35,
-				'y': 0,
-				'z': - 0.9367
+				'x': - 0.6179,
+				'y': 0.6522,
+				'z': - 0.4392
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19305,20 +14289,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '77',
 		'bsNo': '1411',
-		'serialNo': 425,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 425,
+		'label': {
 			'vtr': {
-				'x': - 0.106,
-				'y': 0.9613,
-				'z': 0.2545
+				'x': 0.0762,
+				'y': 0.9428,
+				'z': 0.3246
 			},
 			'orthogVtr': {
-				'x': - 0.9231,
-				'y': 0,
-				'z': - 0.3845
+				'x': - 0.9261,
+				'y': 0.1875,
+				'z': - 0.3274
 			},
-			'minZoom': 0.9
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19332,7 +14316,7 @@ let allStars =
 		'bsNo': '6812',
 		'main': false,
 		'serialNo': 426,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.722,
 				'y': 0.6599,
@@ -19343,7 +14327,7 @@ let allStars =
 				'y': - 0.6599,
 				'z': - 0.2991
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19355,20 +14339,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1175',
-		'serialNo': 427,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 427,
+		'label': {
 			'vtr': {
-				'x': 0.41,
-				'y': - 0.237,
-				'z': 0.8807
+				'x': 0.5739,
+				'y': - 0.1632,
+				'z': 0.8025
 			},
 			'orthogVtr': {
-				'x': 0.8805,
-				'y': 0.3547,
-				'z': - 0.3145
+				'x': 0.7836,
+				'y': 0.3941,
+				'z': - 0.4803
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19379,20 +14363,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3571',
-		'serialNo': 428,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 428,
+		'label': {
 			'vtr': {
-				'x': 0.8342,
-				'y': - 0.452,
-				'z': 0.3158
+				'x': 0.9372,
+				'y': - 0.3459,
+				'z': - 0.0453
 			},
 			'orthogVtr': {
-				'x': 0.4349,
-				'y': 0.1872,
-				'z': - 0.8808
+				'x': 0.0825,
+				'y': 0.3459,
+				'z': - 0.9346
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19406,20 +14390,7 @@ let allStars =
 		'bsNo': '7582',
 		'main': true,
 		'serialNo': 429,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.1391,
-				'y': 0.2801,
-				'z': - 0.9498
-			},
-			'orthogVtr': {
-				'x': 0.9784,
-				'y': - 0.1872,
-				'z': 0.0881
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.1391,
 				'y': 0.2801,
@@ -19441,20 +14412,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '109',
 		'bsNo': '6895',
-		'serialNo': 430,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 430,
+		'label': {
 			'vtr': {
-				'x': 0.2327,
-				'y': - 0.9108,
-				'z': 0.3411
+				'x': 0.8048,
+				'y': 0.5159,
+				'z': - 0.2935
 			},
 			'orthogVtr': {
-				'x': - 0.9675,
-				'y': - 0.1812,
-				'z': 0.1764
+				'x': 0.5853,
+				'y': - 0.7721,
+				'z': 0.2476
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19466,20 +14437,20 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '6973',
-		'serialNo': 431,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 431,
+		'label': {
 			'vtr': {
-				'x': - 0.9876,
-				'y': 0,
-				'z': 0.1571
+				'x': - 0.973,
+				'y': - 0.1931,
+				'z': 0.1265
 			},
 			'orthogVtr': {
-				'x': 0.0225,
-				'y': 0.9897,
-				'z': 0.1414
+				'x': - 0.1706,
+				'y': 0.9707,
+				'z': 0.1693
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19491,20 +14462,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '41',
 		'bsNo': '5933',
-		'serialNo': 432,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 432,
+		'label': {
 			'vtr': {
-				'x': - 0.7914,
-				'y': - 0.5351,
-				'z': - 0.2957
+				'x': - 0.456,
+				'y': - 0.8898,
+				'z': 0.0185
 			},
 			'orthogVtr': {
-				'x': - 0.3636,
-				'y': 0.8008,
-				'z': - 0.4759
+				'x': - 0.742,
+				'y': 0.3686,
+				'z': - 0.56
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19516,20 +14487,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '1326',
-		'serialNo': 433,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 433,
+		'label': {
 			'vtr': {
-				'x': 0.4226,
-				'y': - 0.5234,
-				'z': 0.7399
+				'x': 0.7137,
+				'y': - 0.2833,
+				'z': 0.6406
 			},
 			'orthogVtr': {
-				'x': 0.8447,
-				'y': 0.5234,
-				'z': - 0.1122
+				'x': 0.6186,
+				'y': 0.6839,
+				'z': - 0.3868
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19541,20 +14512,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4802',
-		'serialNo': 434,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 434,
+		'label': {
 			'vtr': {
-				'x': - 0.7585,
-				'y': 0.6481,
-				'z': - 0.0687
+				'x': - 0.5219,
+				'y': 0.5494,
+				'z': 0.6525
 			},
 			'orthogVtr': {
-				'x': 0.0204,
-				'y': 0.1289,
-				'z': 0.9914
+				'x': 0.5507,
+				'y': - 0.3671,
+				'z': 0.7496
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19565,20 +14536,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4023',
-		'serialNo': 435,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 435,
+		'label': {
 			'vtr': {
-				'x': 0.5496,
-				'y': - 0.1445,
-				'z': - 0.8228
+				'x': - 0.2569,
+				'y': 0.6159,
+				'z': - 0.7448
 			},
 			'orthogVtr': {
-				'x': - 0.5057,
-				'y': 0.7265,
-				'z': - 0.4654
+				'x': - 0.7013,
+				'y': 0.4115,
+				'z': 0.5821
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19592,29 +14563,16 @@ let allStars =
 		'bsNo': '4787',
 		'main': true,
 		'serialNo': 436,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8805,
-				'y': 0.3404,
-				'z': - 0.3298
+				'x': - 0.8538,
+				'y': - 0.2886,
+				'z': - 0.4333
 			},
 			'orthogVtr': {
-				'x': 0.3269,
-				'y': 0.0677,
-				'z': 0.9426
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8805,
-				'y': 0.3404,
-				'z': - 0.3298
-			},
-			'orthogVtr': {
-				'x': 0.3269,
-				'y': 0.0677,
-				'z': 0.9426
+				'x': 0.3915,
+				'y': 0.1928,
+				'z': - 0.8998
 			},
 			'minZoom': 0.5
 		}
@@ -19628,9 +14586,9 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '2020',
-		'serialNo': 437,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 437,
+		'label': {
 			'vtr': {
 				'x': 0.9986,
 				'y': 0,
@@ -19641,7 +14599,7 @@ let allStars =
 				'y': 0.6285,
 				'z': - 0.7767
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19653,20 +14611,20 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '2296',
-		'serialNo': 438,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 438,
+		'label': {
 			'vtr': {
-				'x': - 0.665,
-				'y': - 0.59,
-				'z': 0.458
+				'x': - 0.5074,
+				'y': - 0.6938,
+				'z': 0.5111
 			},
 			'orthogVtr': {
-				'x': 0.7423,
-				'y': - 0.59,
-				'z': 0.3177
+				'x': 0.8577,
+				'y': - 0.4635,
+				'z': 0.2223
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19678,20 +14636,20 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '1862',
-		'serialNo': 439,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 439,
+		'label': {
 			'vtr': {
-				'x': 0.3141,
-				'y': - 0.7525,
-				'z': 0.5788
+				'x': - 0.0711,
+				'y': - 0.8145,
+				'z': 0.5758
 			},
 			'orthogVtr': {
-				'x': 0.9441,
-				'y': 0.3117,
-				'z': - 0.1071
+				'x': 0.9925,
+				'y': 0,
+				'z': 0.1226
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19702,9 +14660,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '53',
 		'bsNo': '1481',
-		'serialNo': 440,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 440,
+		'label': {
 			'vtr': {
 				'x': - 0.2802,
 				'y': 0.8954,
@@ -19715,7 +14673,7 @@ let allStars =
 				'y': - 0.3709,
 				'z': - 0.2313
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19727,20 +14685,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '91',
 		'bsNo': '6695',
-		'serialNo': 441,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 441,
+		'label': {
 			'vtr': {
-				'x': - 0.9791,
-				'y': 0.1553,
-				'z': - 0.1316
+				'x': - 0.8268,
+				'y': 0.4422,
+				'z': - 0.3477
 			},
 			'orthogVtr': {
-				'x': 0.2033,
-				'y': 0.7807,
-				'z': - 0.5909
+				'x': 0.5625,
+				'y': 0.6619,
+				'z': - 0.4956
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19752,20 +14710,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '37',
 		'bsNo': '269',
-		'serialNo': 442,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 442,
+		'label': {
 			'vtr': {
-				'x': - 0.5428,
-				'y': 0.4342,
-				'z': - 0.7189
+				'x': - 0.2492,
+				'y': 0,
+				'z': - 0.9685
 			},
 			'orthogVtr': {
-				'x': 0.3638,
-				'y': - 0.6499,
-				'z': - 0.6673
+				'x': 0.6041,
+				'y': - 0.7816,
+				'z': - 0.1554
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19777,9 +14735,9 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '6030',
-		'serialNo': 443,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 443,
+		'label': {
 			'vtr': {
 				'x': 0.5326,
 				'y': 0.2459,
@@ -19790,7 +14748,7 @@ let allStars =
 				'y': - 0.368,
 				'z': - 0.4303
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19802,20 +14760,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '6102',
-		'serialNo': 444,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 444,
+		'label': {
 			'vtr': {
-				'x': 0.5264,
-				'y': - 0.1883,
-				'z': - 0.8292
+				'x': 0.4122,
+				'y': 0.1358,
+				'z': 0.9009
 			},
 			'orthogVtr': {
-				'x': - 0.8475,
-				'y': - 0.0375,
-				'z': - 0.5295
+				'x': 0.9085,
+				'y': - 0.1358,
+				'z': - 0.3952
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19827,20 +14785,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '48',
 		'bsNo': '8518',
-		'serialNo': 445,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 445,
+		'label': {
 			'vtr': {
-				'x': - 0.389,
-				'y': - 0.3826,
-				'z': 0.838
+				'x': - 0.4086,
+				'y': - 0.195,
+				'z': 0.8916
 			},
 			'orthogVtr': {
-				'x': - 0.1388,
-				'y': 0.9236,
-				'z': 0.3573
+				'x': - 0.0602,
+				'y': 0.9805,
+				'z': 0.1869
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19851,20 +14809,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3487',
-		'serialNo': 446,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 446,
+		'label': {
 			'vtr': {
-				'x': - 0.1896,
-				'y': - 0.4902,
-				'z': 0.8507
+				'x': 0.1567,
+				'y': - 0.6405,
+				'z': 0.7518
 			},
 			'orthogVtr': {
-				'x': 0.867,
-				'y': - 0.4902,
-				'z': - 0.0893
+				'x': 0.8736,
+				'y': - 0.2653,
+				'z': - 0.4081
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19875,22 +14833,9 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '20',
 		'bsNo': '1149',
-		'serialNo': 447,
 		'main': true,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.7516,
-				'y': 0.6438,
-				'z': - 0.1436
-			},
-			'orthogVtr': {
-				'x': - 0.4307,
-				'y': - 0.6438,
-				'z': - 0.6324
-			},
-			'minZoom': 1.9
-		},
-		'shortNameLabel': {
+		'serialNo': 447,
+		'label': {
 			'vtr': {
 				'x': - 0.8211,
 				'y': 0.5059,
@@ -19901,7 +14846,7 @@ let allStars =
 				'y': - 0.7571,
 				'z': - 0.5922
 			},
-			'minZoom': 4.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -19913,20 +14858,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5249',
-		'serialNo': 448,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 448,
+		'label': {
 			'vtr': {
-				'x': - 0.7858,
-				'y': 0.5891,
-				'z': - 0.1886
+				'x': 0.0795,
+				'y': - 0.501,
+				'z': - 0.8618
 			},
 			'orthogVtr': {
-				'x': 0.0752,
-				'y': 0.3936,
-				'z': 0.9162
+				'x': - 0.7854,
+				'y': 0.501,
+				'z': - 0.3637
 			},
-			'minZoom': 1.1
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19938,9 +14883,9 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '55',
 		'bsNo': '7570',
-		'serialNo': 449,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 449,
+		'label': {
 			'vtr': {
 				'x': - 0.8098,
 				'y': - 0.3826,
@@ -19951,7 +14896,7 @@ let allStars =
 				'y': 0.9237,
 				'z': 0.1668
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19963,20 +14908,20 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '5',
 		'bsNo': '5928',
-		'serialNo': 450,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 450,
+		'label': {
 			'vtr': {
-				'x': 0.685,
-				'y': - 0.7254,
-				'z': - 0.0681
+				'x': - 0.8542,
+				'y': 0.4847,
+				'z': - 0.1882
 			},
 			'orthogVtr': {
-				'x': - 0.5785,
-				'y': - 0.4847,
-				'z': - 0.6561
+				'x': 0.2723,
+				'y': 0.7254,
+				'z': 0.6322
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -19988,20 +14933,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '107',
 		'bsNo': '5487',
-		'serialNo': 451,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 451,
+		'label': {
 			'vtr': {
-				'x': - 0.4106,
-				'y': - 0.7036,
-				'z': - 0.58
+				'x': - 0.3018,
+				'y': - 0.8273,
+				'z': - 0.4738
 			},
 			'orthogVtr': {
-				'x': - 0.5172,
-				'y': 0.7036,
-				'z': - 0.4873
+				'x': - 0.5874,
+				'y': 0.5528,
+				'z': - 0.5911
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20013,20 +14958,20 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8820',
-		'serialNo': 452,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 452,
+		'label': {
 			'vtr': {
-				'x': 0.0714,
-				'y': - 0.1376,
-				'z': - 0.9879
+				'x': 0.2106,
+				'y': 0,
+				'z': - 0.9776
 			},
 			'orthogVtr': {
-				'x': - 0.7208,
-				'y': - 0.6917,
-				'z': 0.0442
+				'x': - 0.693,
+				'y': - 0.7053,
+				'z': - 0.1493
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20038,20 +14983,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '25',
-		'serialNo': 453,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 453,
+		'label': {
 			'vtr': {
-				'x': 0.6771,
-				'y': 0.6458,
-				'z': 0.3527
+				'x': - 0.0954,
+				'y': - 0.1364,
+				'z': 0.9861
 			},
 			'orthogVtr': {
-				'x': 0.2319,
-				'y': 0.2675,
-				'z': - 0.9352
+				'x': 0.7094,
+				'y': 0.6856,
+				'z': 0.1634
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20065,29 +15010,16 @@ let allStars =
 		'bsNo': '3905',
 		'main': true,
 		'serialNo': 454,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4674,
-				'y': 0.8821,
-				'z': 0.0582
+				'x': 0.6005,
+				'y': 0.7478,
+				'z': - 0.2832
 			},
 			'orthogVtr': {
-				'x': - 0.4407,
-				'y': 0.1755,
-				'z': 0.8804
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.4674,
-				'y': 0.8821,
-				'z': 0.0582
-			},
-			'orthogVtr': {
-				'x': - 0.4407,
-				'y': 0.1755,
-				'z': 0.8804
+				'x': - 0.2283,
+				'y': 0.4997,
+				'z': 0.8356
 			},
 			'minZoom': 0.5
 		}
@@ -20101,20 +15033,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5646',
-		'serialNo': 455,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 455,
+		'label': {
 			'vtr': {
-				'x': - 0.8813,
-				'y': 0.2521,
-				'z': - 0.3998
+				'x': - 0.8988,
+				'y': 0.3659,
+				'z': - 0.2412
 			},
 			'orthogVtr': {
-				'x': - 0.1768,
-				'y': 0.6085,
-				'z': 0.7736
+				'x': - 0.0015,
+				'y': 0.5477,
+				'z': 0.8367
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20126,20 +15058,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '16',
 		'bsNo': '2580',
-		'serialNo': 456,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 456,
+		'label': {
 			'vtr': {
-				'x': 0.8603,
-				'y': 0.349,
-				'z': - 0.3716
+				'x': 0.9718,
+				'y': - 0.1779,
+				'z': - 0.1549
 			},
 			'orthogVtr': {
-				'x': - 0.4616,
-				'y': 0.8426,
-				'z': - 0.2773
+				'x': 0.0941,
+				'y': 0.8945,
+				'z': - 0.437
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20151,20 +15083,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '3',
 		'bsNo': '874',
-		'serialNo': 457,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 457,
+		'label': {
 			'vtr': {
-				'x': 0.7067,
-				'y': 0.1928,
-				'z': 0.6808
+				'x': 0.5199,
+				'y': - 0.549,
+				'z': 0.6545
 			},
 			'orthogVtr': {
-				'x': - 0.0286,
-				'y': 0.9692,
-				'z': - 0.2448
+				'x': 0.4795,
+				'y': 0.8216,
+				'z': 0.3083
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20176,20 +15108,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '22',
 		'bsNo': '3665',
-		'serialNo': 458,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 458,
+		'label': {
 			'vtr': {
-				'x': - 0.3413,
-				'y': 0.8308,
-				'z': 0.4395
+				'x': 0.2791,
+				'y': 0.9232,
+				'z': - 0.2642
 			},
 			'orthogVtr': {
-				'x': - 0.5638,
-				'y': - 0.5551,
-				'z': 0.6115
+				'x': - 0.597,
+				'y': 0.3824,
+				'z': 0.7052
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20201,20 +15133,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '15',
 		'bsNo': '4689',
-		'serialNo': 459,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 459,
+		'label': {
 			'vtr': {
-				'x': - 0.0225,
-				'y': - 0.9238,
-				'z': - 0.3822
+				'x': - 0.0547,
+				'y': - 0.707,
+				'z': - 0.705
 			},
 			'orthogVtr': {
-				'x': - 0.0888,
-				'y': 0.3826,
-				'z': - 0.9196
+				'x': - 0.0734,
+				'y': 0.707,
+				'z': - 0.7033
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20228,29 +15160,16 @@ let allStars =
 		'bsNo': '7615',
 		'main': true,
 		'serialNo': 460,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8158,
-				'y': - 0.5783,
-				'z': 0.0096
+				'x': 0.9137,
+				'y': - 0.313,
+				'z': - 0.2591
 			},
 			'orthogVtr': {
-				'x': - 0.4183,
-				'y': - 0.5783,
-				'z': 0.7004
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8158,
-				'y': - 0.5783,
-				'z': 0.0096
-			},
-			'orthogVtr': {
-				'x': - 0.4183,
-				'y': - 0.5783,
-				'z': 0.7004
+				'x': - 0.0742,
+				'y': - 0.7556,
+				'z': 0.6508
 			},
 			'minZoom': 0.5
 		}
@@ -20263,20 +15182,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5089',
-		'serialNo': 461,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 461,
+		'label': {
 			'vtr': {
-				'x': - 0.6504,
-				'y': 0.4287,
-				'z': - 0.6271
+				'x': - 0.3912,
+				'y': 0.7129,
+				'z': 0.582
 			},
 			'orthogVtr': {
-				'x': - 0.2695,
-				'y': 0.6416,
-				'z': 0.7181
+				'x': 0.5853,
+				'y': - 0.2953,
+				'z': 0.7551
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20288,9 +15207,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4390',
-		'serialNo': 462,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 462,
+		'label': {
 			'vtr': {
 				'x': - 0.8207,
 				'y': 0.5683,
@@ -20301,7 +15220,7 @@ let allStars =
 				'y': - 0.113,
 				'z': 0.9936
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20313,20 +15232,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '35',
 		'bsNo': '3845',
-		'serialNo': 463,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 463,
+		'label': {
 			'vtr': {
-				'x': - 0.5709,
-				'y': 0,
-				'z': 0.821
+				'x': - 0.416,
+				'y': 0.7069,
+				'z': 0.572
 			},
 			'orthogVtr': {
-				'x': 0.0175,
-				'y': - 0.9998,
-				'z': 0.0122
+				'x': - 0.3913,
+				'y': - 0.7069,
+				'z': 0.5892
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20338,20 +15257,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '22',
 		'bsNo': '6092',
-		'serialNo': 464,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 464,
+		'label': {
 			'vtr': {
-				'x': - 0.2506,
-				'y': 0.5748,
-				'z': - 0.779
+				'x': - 0.0656,
+				'y': 0.6386,
+				'z': - 0.7667
 			},
 			'orthogVtr': {
-				'x': 0.9232,
-				'y': 0.384,
-				'z': - 0.0136
+				'x': 0.9544,
+				'y': 0.2645,
+				'z': 0.1387
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20363,20 +15282,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '38',
 		'bsNo': '5787',
-		'serialNo': 465,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 465,
+		'label': {
 			'vtr': {
-				'x': 0.1714,
-				'y': 0.893,
-				'z': 0.4161
+				'x': 0.3253,
+				'y': 0.8037,
+				'z': 0.4982
 			},
 			'orthogVtr': {
-				'x': 0.8061,
-				'y': - 0.3699,
-				'z': 0.4619
+				'x': 0.7572,
+				'y': - 0.537,
+				'z': 0.3718
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20388,20 +15307,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4743',
-		'serialNo': 466,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 466,
+		'label': {
 			'vtr': {
-				'x': 0.7538,
-				'y': - 0.5898,
-				'z': 0.2899
+				'x': - 0.705,
+				'y': 0.5308,
+				'z': - 0.4704
 			},
 			'orthogVtr': {
-				'x': 0.1756,
-				'y': - 0.2443,
-				'z': - 0.9537
+				'x': - 0.3193,
+				'y': 0.3547,
+				'z': 0.8788
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20413,20 +15332,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '38',
 		'bsNo': '1251',
-		'serialNo': 467,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 467,
+		'label': {
 			'vtr': {
-				'x': - 0.4436,
-				'y': - 0.8269,
-				'z': - 0.3457
+				'x': - 0.2877,
+				'y': - 0.9188,
+				'z': - 0.2705
 			},
 			'orthogVtr': {
-				'x': 0.7557,
-				'y': - 0.5525,
-				'z': 0.3517
+				'x': 0.8277,
+				'y': - 0.3806,
+				'z': 0.4124
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20437,20 +15356,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3314',
-		'serialNo': 468,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 468,
+		'label': {
 			'vtr': {
-				'x': - 0.1161,
-				'y': - 0.9784,
-				'z': 0.1708
+				'x': 0.0412,
+				'y': - 0.9976,
+				'z': 0.0554
 			},
 			'orthogVtr': {
-				'x': 0.7951,
-				'y': - 0.1946,
-				'z': - 0.5744
+				'x': 0.8025,
+				'y': 0,
+				'z': - 0.5966
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20464,18 +15383,18 @@ let allStars =
 		'bsNo': '7340',
 		'main': false,
 		'serialNo': 469,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9356,
-				'y': 0,
-				'z': - 0.353
+				'x': 0.8231,
+				'y': - 0.3643,
+				'z': - 0.4356
 			},
 			'orthogVtr': {
-				'x': - 0.108,
-				'y': - 0.9521,
-				'z': - 0.2862
+				'x': - 0.4578,
+				'y': - 0.8796,
+				'z': - 0.1293
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20487,9 +15406,9 @@ let allStars =
 		'constell': 'Equ',
 		'desigNo': '8',
 		'bsNo': '8131',
-		'serialNo': 470,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 470,
+		'label': {
 			'vtr': {
 				'x': 0.6549,
 				'y': - 0.1942,
@@ -20500,7 +15419,7 @@ let allStars =
 				'y': - 0.9766,
 				'z': 0.2071
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20512,20 +15431,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '58',
 		'bsNo': '6324',
-		'serialNo': 471,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 471,
+		'label': {
 			'vtr': {
-				'x': 0.4285,
-				'y': - 0.7135,
-				'z': 0.5544
+				'x': - 0.317,
+				'y': - 0.8416,
+				'z': 0.4373
 			},
 			'orthogVtr': {
-				'x': - 0.8767,
-				'y': - 0.4767,
-				'z': 0.0641
+				'x': - 0.9229,
+				'y': 0.1674,
+				'z': - 0.3468
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20537,20 +15456,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '48',
 		'bsNo': '1463',
-		'serialNo': 472,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 472,
+		'label': {
 			'vtr': {
-				'x': 0.3769,
-				'y': 0.9223,
-				'z': 0.0852
+				'x': 0.1624,
+				'y': - 0.9791,
+				'z': 0.1221
 			},
 			'orthogVtr': {
-				'x': - 0.8564,
-				'y': 0.382,
-				'z': - 0.3473
+				'x': 0.9215,
+				'y': 0.1948,
+				'z': 0.3361
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20562,20 +15481,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '4337',
-		'serialNo': 473,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 473,
+		'label': {
 			'vtr': {
-				'x': - 0.6472,
-				'y': 0.2856,
-				'z': 0.7068
+				'x': - 0.8369,
+				'y': 0.514,
+				'z': - 0.188
 			},
 			'orthogVtr': {
-				'x': 0.5741,
-				'y': - 0.4274,
-				'z': 0.6984
+				'x': - 0.2192,
+				'y': 0,
+				'z': 0.9757
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20588,18 +15507,18 @@ let allStars =
 		'labelAngle': 0,
 		'desigNo': '9',
 		'bsNo': '5993',
-		'serialNo': 474,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 474,
+		'label': {
 			'vtr': {
-				'x': - 0.8826,
-				'y': 0,
-				'z': - 0.4701
+				'x': - 0.8981,
+				'y': 0.1825,
+				'z': - 0.4001
 			},
 			'orthogVtr': {
-				'x': - 0.1663,
-				'y': 0.9353,
-				'z': 0.3123
+				'x': 0.0091,
+				'y': 0.9173,
+				'z': 0.398
 			},
 			'minZoom': 3.2
 		}
@@ -20612,9 +15531,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '67',
 		'bsNo': '6714',
-		'serialNo': 475,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 475,
+		'label': {
 			'vtr': {
 				'x': - 0.0003,
 				'y': 0.9987,
@@ -20625,7 +15544,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.0066
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20637,20 +15556,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '440',
-		'serialNo': 476,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 476,
+		'label': {
 			'vtr': {
-				'x': 0.605,
-				'y': 0.6437,
-				'z': - 0.4686
+				'x': - 0.3605,
+				'y': - 0.5457,
+				'z': 0.7565
 			},
 			'orthogVtr': {
-				'x': - 0.5186,
-				'y': - 0.128,
-				'z': - 0.8454
+				'x': 0.7106,
+				'y': 0.3646,
+				'z': 0.6017
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20662,20 +15581,20 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '3024',
-		'serialNo': 477,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 477,
+		'label': {
 			'vtr': {
-				'x': - 0.9786,
-				'y': 0.1657,
-				'z': - 0.1224
+				'x': - 0.7239,
+				'y': 0.2755,
+				'z': - 0.6325
 			},
 			'orthogVtr': {
-				'x': - 0.1614,
-				'y': - 0.248,
-				'z': 0.9552
+				'x': - 0.6779,
+				'y': - 0.1141,
+				'z': 0.7262
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20687,20 +15606,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '18',
 		'bsNo': '854',
-		'serialNo': 478,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 478,
+		'label': {
 			'vtr': {
-				'x': 0.5678,
-				'y': 0.1179,
-				'z': 0.8147
+				'x': 0.084,
+				'y': 0.4272,
+				'z': 0.9002
 			},
 			'orthogVtr': {
-				'x': - 0.6986,
-				'y': 0.5926,
-				'z': 0.4011
+				'x': - 0.8963,
+				'y': 0.4272,
+				'z': - 0.1191
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20712,20 +15631,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '100',
-		'serialNo': 479,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 479,
+		'label': {
 			'vtr': {
-				'x': - 0.6484,
-				'y': - 0.7105,
-				'z': 0.2734
+				'x': - 0.0179,
+				'y': - 0.1413,
+				'z': 0.9898
 			},
 			'orthogVtr': {
-				'x': 0.2492,
-				'y': 0.1413,
-				'z': 0.9581
+				'x': 0.6944,
+				'y': 0.7105,
+				'z': 0.114
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20737,9 +15656,9 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '26',
 		'bsNo': '2970',
-		'serialNo': 480,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 480,
+		'label': {
 			'vtr': {
 				'x': - 0.8711,
 				'y': - 0.1924,
@@ -20750,7 +15669,7 @@ let allStars =
 				'y': - 0.9671,
 				'z': 0.0634
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20762,9 +15681,9 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '338',
-		'serialNo': 481,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 481,
+		'label': {
 			'vtr': {
 				'x': 0.0254,
 				'y': 0.2187,
@@ -20775,7 +15694,7 @@ let allStars =
 				'y': - 0.5279,
 				'z': - 0.1402
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20789,18 +15708,18 @@ let allStars =
 		'bsNo': '8028',
 		'main': false,
 		'serialNo': 482,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7137,
-				'y': 0,
-				'z': 0.7004
+				'x': 0.1782,
+				'y': 0.5317,
+				'z': - 0.828
 			},
 			'orthogVtr': {
-				'x': - 0.4617,
-				'y': 0.752,
-				'z': - 0.4705
+				'x': 0.8312,
+				'y': - 0.5317,
+				'z': - 0.1626
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20811,20 +15730,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '3',
 		'bsNo': '2996',
-		'serialNo': 483,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 483,
+		'label': {
 			'vtr': {
-				'x': 0.6279,
-				'y': 0.4859,
-				'z': - 0.608
+				'x': 0.4839,
+				'y': 0.6184,
+				'z': - 0.6192
 			},
 			'orthogVtr': {
-				'x': - 0.6763,
-				'y': 0.7272,
-				'z': - 0.1172
+				'x': - 0.7858,
+				'y': 0.6184,
+				'z': 0.0036
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20836,20 +15755,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '47',
 		'bsNo': '3461',
-		'serialNo': 484,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 484,
+		'label': {
 			'vtr': {
-				'x': - 0.7499,
-				'y': 0,
-				'z': 0.6616
+				'x': - 0.7714,
+				'y': - 0.3638,
+				'z': 0.5221
 			},
 			'orthogVtr': {
-				'x': - 0.2054,
-				'y': - 0.9506,
-				'z': - 0.2328
+				'x': 0.0972,
+				'y': - 0.8782,
+				'z': - 0.4683
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20861,20 +15780,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '7',
 		'bsNo': '2429',
-		'serialNo': 485,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 485,
+		'label': {
 			'vtr': {
-				'x': 0.7356,
-				'y': - 0.6675,
-				'z': 0.1153
+				'x': 0.8502,
+				'y': - 0.5244,
+				'z': 0.0457
 			},
 			'orthogVtr': {
-				'x': 0.6597,
-				'y': 0.6675,
-				'z': - 0.3453
+				'x': 0.5035,
+				'y': 0.7849,
+				'z': - 0.3611
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20887,18 +15806,18 @@ let allStars =
 		'bsNo': '580',
 		'main': false,
 		'serialNo': 486,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5549,
+				'x': 0.9519,
 				'y': - 0.2777,
-				'z': - 0.7842
+				'z': - 0.1298
 			},
 			'orthogVtr': {
-				'x': 0.7912,
-				'y': - 0.115,
-				'z': 0.6006
+				'x': 0.1671,
+				'y': 0.115,
+				'z': 0.9792
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20909,20 +15828,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '98',
 		'bsNo': '8892',
-		'serialNo': 487,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 487,
+		'label': {
 			'vtr': {
-				'x': - 0.088,
-				'y': 0.1833,
-				'z': 0.9791
+				'x': - 0.3498,
+				'y': - 0.6645,
+				'z': 0.6604
 			},
 			'orthogVtr': {
-				'x': 0.3619,
-				'y': 0.9216,
-				'z': - 0.14
+				'x': 0.1279,
+				'y': 0.6645,
+				'z': 0.7363
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20933,9 +15852,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3579',
-		'serialNo': 488,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 488,
+		'label': {
 			'vtr': {
 				'x': 0.1695,
 				'y': 0.6897,
@@ -20946,7 +15865,7 @@ let allStars =
 				'y': - 0.2857,
 				'z': 0.4796
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20960,18 +15879,18 @@ let allStars =
 		'bsNo': '7337',
 		'main': false,
 		'serialNo': 489,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1259,
-				'y': 0.6599,
-				'z': 0.7408
+				'x': 0.0635,
+				'y': 0.7005,
+				'z': 0.7108
 			},
 			'orthogVtr': {
-				'x': 0.9585,
-				'y': 0.2733,
-				'z': - 0.0805
+				'x': 0.9647,
+				'y': 0.1393,
+				'z': - 0.2235
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -20985,18 +15904,18 @@ let allStars =
 		'bsNo': '7751',
 		'main': false,
 		'serialNo': 490,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.2444,
-				'y': 0.6592,
-				'z': - 0.7112
+				'x': 0.7323,
+				'y': 0.1311,
+				'z': - 0.6682
 			},
 			'orthogVtr': {
-				'x': 0.8939,
-				'y': - 0.1311,
-				'z': - 0.4287
+				'x': 0.5678,
+				'y': - 0.6592,
+				'z': 0.493
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21007,20 +15926,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3663',
-		'serialNo': 491,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 491,
+		'label': {
 			'vtr': {
-				'x': 0.6577,
-				'y': - 0.4635,
-				'z': 0.5939
+				'x': 0.9192,
+				'y': - 0.3853,
+				'z': 0.0814
 			},
 			'orthogVtr': {
-				'x': 0.6702,
-				'y': 0,
-				'z': - 0.7422
+				'x': 0.1918,
+				'y': 0.2575,
+				'z': - 0.9471
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21032,20 +15951,20 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '2120',
-		'serialNo': 492,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 492,
+		'label': {
 			'vtr': {
-				'x': - 0.832,
-				'y': - 0.4076,
-				'z': 0.3764
+				'x': 0.832,
+				'y': 0.4076,
+				'z': - 0.3764
 			},
 			'orthogVtr': {
-				'x': 0.5548,
-				'y': - 0.61,
-				'z': 0.5658
+				'x': - 0.5548,
+				'y': 0.61,
+				'z': - 0.5658
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21059,18 +15978,18 @@ let allStars =
 		'bsNo': '7348',
 		'main': false,
 		'serialNo': 493,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7139,
-				'y': 0.6315,
-				'z': 0.3025
+				'x': - 0.1386,
+				'y': 0.7017,
+				'z': 0.6989
 			},
 			'orthogVtr': {
-				'x': 0.6437,
-				'y': - 0.422,
-				'z': - 0.6384
+				'x': 0.9513,
+				'y': 0.2906,
+				'z': - 0.1032
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21082,20 +16001,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '48',
 		'bsNo': '1273',
-		'serialNo': 494,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 494,
+		'label': {
 			'vtr': {
-				'x': 0.3421,
-				'y': - 0.6722,
-				'z': - 0.6566
+				'x': 0.8031,
+				'y': 0.1311,
+				'z': 0.5813
 			},
 			'orthogVtr': {
-				'x': 0.8868,
-				'y': 0,
-				'z': 0.4621
+				'x': - 0.5085,
+				'y': 0.6593,
+				'z': 0.5538
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21107,20 +16026,20 @@ let allStars =
 		'constell': 'Pyx',
 		'desigNo': '',
 		'bsNo': '3438',
-		'serialNo': 495,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 495,
+		'label': {
 			'vtr': {
-				'x': 0.8426,
-				'y': - 0.453,
-				'z': - 0.291
+				'x': - 0.7638,
+				'y': 0,
+				'z': 0.6455
 			},
 			'orthogVtr': {
-				'x': 0.1137,
-				'y': 0.678,
-				'z': - 0.7262
+				'x': 0.3736,
+				'y': - 0.8154,
+				'z': 0.4421
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21132,20 +16051,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '47',
 		'bsNo': '8667',
-		'serialNo': 496,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 496,
+		'label': {
 			'vtr': {
-				'x': - 0.0473,
-				'y': - 0.5089,
-				'z': 0.8595
+				'x': - 0.4339,
+				'y': 0.3505,
+				'z': 0.83
 			},
 			'orthogVtr': {
-				'x': - 0.4902,
-				'y': 0.7616,
-				'z': 0.4239
+				'x': - 0.233,
+				'y': 0.8462,
+				'z': - 0.4792
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21157,20 +16076,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4638',
-		'serialNo': 497,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 497,
+		'label': {
 			'vtr': {
-				'x': 0.5987,
-				'y': - 0.4308,
-				'z': 0.6753
+				'x': 0.4855,
+				'y': - 0.3384,
+				'z': 0.8061
 			},
 			'orthogVtr': {
-				'x': 0.5212,
-				'y': - 0.4308,
-				'z': - 0.7368
+				'x': 0.628,
+				'y': - 0.5065,
+				'z': - 0.5909
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21182,20 +16101,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '32',
 		'bsNo': '2012',
-		'serialNo': 498,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 498,
+		'label': {
 			'vtr': {
-				'x': 0.8199,
-				'y': 0.4308,
-				'z': 0.377
+				'x': 0.8422,
+				'y': - 0.4308,
+				'z': - 0.3242
 			},
 			'orthogVtr': {
-				'x': - 0.572,
+				'x': 0.5386,
 				'y': 0.6448,
-				'z': 0.507
+				'z': 0.5423
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21207,9 +16126,9 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7590',
-		'serialNo': 499,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 499,
+		'label': {
 			'vtr': {
 				'x': - 0.4872,
 				'y': - 0.2947,
@@ -21220,7 +16139,7 @@ let allStars =
 				'y': 0,
 				'z': 0.5098
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21232,20 +16151,20 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '2803',
-		'serialNo': 500,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 500,
+		'label': {
 			'vtr': {
-				'x': - 0.9546,
-				'y': 0.2082,
-				'z': - 0.213
+				'x': - 0.8834,
+				'y': 0.265,
+				'z': - 0.3866
 			},
 			'orthogVtr': {
-				'x': - 0.2712,
-				'y': - 0.3116,
-				'z': 0.9107
+				'x': - 0.4522,
+				'y': - 0.265,
+				'z': 0.8517
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21257,20 +16176,20 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8556',
-		'serialNo': 501,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 501,
+		'label': {
 			'vtr': {
-				'x': 0.441,
-				'y': 0.6712,
-				'z': 0.5959
+				'x': 0.3163,
+				'y': 0.604,
+				'z': 0.7315
 			},
 			'orthogVtr': {
-				'x': 0.5955,
-				'y': 0.278,
-				'z': - 0.7537
+				'x': 0.6701,
+				'y': 0.4036,
+				'z': - 0.623
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21282,20 +16201,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '5',
 		'bsNo': '5883',
-		'serialNo': 502,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 502,
+		'label': {
 			'vtr': {
-				'x': 0.8961,
-				'y': - 0.3184,
-				'z': 0.3093
+				'x': 0.5421,
+				'y': 0.4623,
+				'z': 0.7017
 			},
 			'orthogVtr': {
-				'x': - 0.0533,
-				'y': - 0.7688,
-				'z': - 0.6373
+				'x': 0.7155,
+				'y': - 0.6919,
+				'z': - 0.0969
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21306,20 +16225,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '43',
 		'bsNo': '1393',
-		'serialNo': 503,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 503,
+		'label': {
 			'vtr': {
-				'x': - 0.9315,
-				'y': - 0.3173,
-				'z': - 0.1776
+				'x': - 0.5587,
+				'y': - 0.7661,
+				'z': 0.3177
 			},
 			'orthogVtr': {
-				'x': 0.1414,
-				'y': - 0.7661,
-				'z': 0.627
+				'x': 0.7587,
+				'y': - 0.3173,
+				'z': 0.5689
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21331,20 +16250,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '46',
 		'bsNo': '1228',
-		'serialNo': 504,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 504,
+		'label': {
 			'vtr': {
-				'x': 0.7926,
-				'y': 0.1582,
-				'z': 0.5889
+				'x': - 0.9123,
+				'y': 0.3102,
+				'z': - 0.2674
 			},
 			'orthogVtr': {
-				'x': - 0.4559,
-				'y': 0.7951,
-				'z': 0.4
+				'x': - 0.0613,
+				'y': - 0.7489,
+				'z': - 0.6598
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21358,18 +16277,18 @@ let allStars =
 		'bsNo': '8252',
 		'main': false,
 		'serialNo': 505,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1499,
-				'y': - 0.581,
-				'z': 0.8
+				'x': - 0.327,
+				'y': - 0.2674,
+				'z': 0.9064
 			},
 			'orthogVtr': {
-				'x': - 0.8128,
-				'y': 0.3882,
-				'z': 0.4343
+				'x': - 0.7591,
+				'y': 0.6456,
+				'z': - 0.0834
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21380,20 +16299,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '80',
 		'bsNo': '5062',
-		'serialNo': 506,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 506,
+		'label': {
 			'vtr': {
-				'x': 0.6296,
-				'y': 0.22,
-				'z': 0.7451
+				'x': 0.7274,
+				'y': 0.3195,
+				'z': 0.6073
 			},
 			'orthogVtr': {
-				'x': - 0.5632,
-				'y': - 0.5312,
-				'z': 0.6329
+				'x': - 0.4296,
+				'y': - 0.4781,
+				'z': 0.7661
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21405,20 +16324,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '5',
 		'bsNo': '2227',
-		'serialNo': 507,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 507,
+		'label': {
 			'vtr': {
-				'x': 0.7107,
-				'y': - 0.7029,
-				'z': 0.0287
+				'x': - 0.5605,
+				'y': 0.8265,
+				'z': - 0.0527
 			},
 			'orthogVtr': {
-				'x': 0.7001,
-				'y': 0.7029,
-				'z': - 0.1256
+				'x': - 0.8253,
+				'y': - 0.5522,
+				'z': 0.1176
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21430,20 +16349,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '59',
 		'bsNo': '585',
-		'serialNo': 508,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 508,
+		'label': {
 			'vtr': {
-				'x': - 0.4331,
-				'y': 0.1821,
-				'z': - 0.8827
+				'x': - 0.0222,
+				'y': 0.7763,
+				'z': - 0.63
 			},
 			'orthogVtr': {
-				'x': - 0.4018,
-				'y': - 0.9157,
-				'z': 0.0082
+				'x': - 0.5904,
+				'y': - 0.5187,
+				'z': - 0.6184
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21454,20 +16373,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4102',
-		'serialNo': 509,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 509,
+		'label': {
 			'vtr': {
-				'x': - 0.4039,
-				'y': 0,
-				'z': 0.9148
+				'x': - 0.7098,
+				'y': 0.1047,
+				'z': 0.6965
 			},
 			'orthogVtr': {
-				'x': 0.8799,
-				'y': - 0.2736,
-				'z': 0.3885
+				'x': 0.6584,
+				'y': - 0.2528,
+				'z': 0.709
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21479,20 +16398,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '8848',
-		'serialNo': 510,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 510,
+		'label': {
 			'vtr': {
-				'x': 0.4863,
-				'y': 0.202,
-				'z': - 0.8501
+				'x': 0.7183,
+				'y': 0.3732,
+				'z': - 0.5872
 			},
 			'orthogVtr': {
-				'x': - 0.7028,
-				'y': - 0.4877,
-				'z': - 0.5179
+				'x': - 0.4632,
+				'y': - 0.3732,
+				'z': - 0.8038
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21504,20 +16423,20 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '14',
 		'bsNo': '6027',
-		'serialNo': 511,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 511,
+		'label': {
 			'vtr': {
-				'x': 0.893,
-				'y': 0,
-				'z': 0.4501
+				'x': 0.2029,
+				'y': 0.8709,
+				'z': 0.4476
 			},
 			'orthogVtr': {
-				'x': 0.1502,
-				'y': - 0.9426,
-				'z': - 0.2981
+				'x': 0.8825,
+				'y': - 0.3607,
+				'z': 0.3018
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21529,20 +16448,20 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '3615',
-		'serialNo': 512,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 512,
+		'label': {
 			'vtr': {
-				'x': 0.656,
-				'y': - 0.3992,
-				'z': 0.6406
+				'x': 0.9579,
+				'y': - 0.2823,
+				'z': - 0.0529
 			},
 			'orthogVtr': {
-				'x': 0.6987,
-				'y': 0,
-				'z': - 0.7154
+				'x': 0.0302,
+				'y': 0.2823,
+				'z': - 0.9589
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21556,18 +16475,18 @@ let allStars =
 		'bsNo': '4399',
 		'main': false,
 		'serialNo': 513,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0639,
-				'y': 0.8177,
-				'z': 0.572
+				'x': 0.1068,
+				'y': 0.9086,
+				'z': 0.4037
 			},
 			'orthogVtr': {
-				'x': - 0.2265,
-				'y': - 0.5464,
-				'z': 0.8063
+				'x': - 0.2096,
+				'y': - 0.3764,
+				'z': 0.9024
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -21579,20 +16498,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '',
 		'bsNo': '496',
-		'serialNo': 514,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 514,
+		'label': {
 			'vtr': {
-				'x': - 0.1795,
-				'y': 0.4471,
-				'z': 0.8763
+				'x': 0.5685,
+				'y': - 0.1234,
+				'z': 0.8134
 			},
 			'orthogVtr': {
-				'x': - 0.8037,
-				'y': 0.4471,
-				'z': - 0.3927
+				'x': - 0.5957,
+				'y': 0.6202,
+				'z': 0.5104
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21603,20 +16522,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5471',
-		'serialNo': 515,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 515,
+		'label': {
 			'vtr': {
-				'x': 0.5496,
-				'y': 0.154,
-				'z': 0.8211
+				'x': 0.6529,
+				'y': 0,
+				'z': 0.7575
 			},
 			'orthogVtr': {
-				'x': 0.5834,
-				'y': - 0.7742,
-				'z': - 0.2453
+				'x': 0.465,
+				'y': - 0.7894,
+				'z': - 0.4008
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21628,20 +16547,20 @@ let allStars =
 		'constell': 'Nor',
 		'desigNo': '',
 		'bsNo': '6072',
-		'serialNo': 516,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 516,
+		'label': {
 			'vtr': {
-				'x': 0.9536,
-				'y': - 0.1249,
-				'z': 0.2738
+				'x': 0.8283,
+				'y': 0.1249,
+				'z': 0.5462
 			},
 			'orthogVtr': {
-				'x': 0.1378,
+				'x': 0.4922,
 				'y': - 0.6278,
-				'z': - 0.7661
+				'z': - 0.603
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21653,20 +16572,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '43',
 		'bsNo': '2650',
-		'serialNo': 517,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 517,
+		'label': {
 			'vtr': {
-				'x': 0.7434,
-				'y': - 0.5203,
-				'z': - 0.4203
+				'x': 0.4514,
+				'y': - 0.7786,
+				'z': - 0.4359
 			},
 			'orthogVtr': {
-				'x': 0.6151,
-				'y': 0.7786,
-				'z': 0.1242
+				'x': 0.8528,
+				'y': 0.5203,
+				'z': - 0.0461
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21679,18 +16598,18 @@ let allStars =
 		'bsNo': '7834',
 		'main': false,
 		'serialNo': 518,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7176,
+				'x': 0.838,
 				'y': - 0.1682,
-				'z': 0.6758
+				'z': - 0.5191
 			},
 			'orthogVtr': {
-				'x': - 0.4573,
-				'y': 0.8457,
-				'z': - 0.2751
+				'x': 0.1479,
+				'y': - 0.8457,
+				'z': 0.5128
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21702,20 +16621,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '6982',
-		'serialNo': 519,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 519,
+		'label': {
 			'vtr': {
-				'x': - 0.373,
-				'y': - 0.3127,
-				'z': - 0.8736
+				'x': - 0.9183,
+				'y': - 0.1771,
+				'z': - 0.3539
 			},
 			'orthogVtr': {
-				'x': - 0.9257,
-				'y': 0.0622,
-				'z': 0.373
+				'x': - 0.3908,
+				'y': 0.2651,
+				'z': 0.8815
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21727,20 +16646,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '28',
 		'bsNo': '2749',
-		'serialNo': 520,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 520,
+		'label': {
 			'vtr': {
-				'x': - 0.0415,
-				'y': - 0.8754,
-				'z': 0.4816
+				'x': - 0.2273,
+				'y': - 0.8246,
+				'z': 0.518
 			},
 			'orthogVtr': {
-				'x': 0.9565,
-				'y': - 0.1741,
-				'z': - 0.2341
+				'x': 0.93,
+				'y': - 0.3416,
+				'z': - 0.1357
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21752,20 +16671,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '57',
 		'bsNo': '1520',
-		'serialNo': 521,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 521,
+		'label': {
 			'vtr': {
-				'x': 0.3795,
-				'y': 0.9224,
-				'z': 0.0716
+				'x': 0.2025,
+				'y': 0.9792,
+				'z': 0.0093
 			},
 			'orthogVtr': {
-				'x': - 0.8698,
-				'y': 0.3821,
-				'z': - 0.3122
+				'x': - 0.9271,
+				'y': 0.1948,
+				'z': - 0.3201
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5136
 		}
 	},
 	{
@@ -21779,29 +16698,16 @@ let allStars =
 		'bsNo': '5986',
 		'main': true,
 		'serialNo': 522,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.965,
-				'y': 0.1998,
-				'z': 0.1699
+				'x': 0.7724,
+				'y': - 0.1019,
+				'z': 0.627
 			},
 			'orthogVtr': {
-				'x': - 0.054,
-				'y': - 0.4825,
-				'z': 0.8743
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.965,
-				'y': 0.1998,
-				'z': 0.1699
-			},
-			'orthogVtr': {
-				'x': - 0.054,
-				'y': - 0.4825,
-				'z': 0.8743
+				'x': - 0.581,
+				'y': - 0.5122,
+				'z': 0.6325
 			},
 			'minZoom': 0.5
 		}
@@ -21815,20 +16721,20 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '1',
 		'bsNo': '4623',
-		'serialNo': 523,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 523,
+		'label': {
 			'vtr': {
-				'x': 0.123,
-				'y': - 0.3473,
-				'z': - 0.9296
+				'x': 0.1993,
+				'y': - 0.5042,
+				'z': - 0.8403
 			},
 			'orthogVtr': {
-				'x': - 0.4032,
-				'y': 0.8385,
-				'z': - 0.3666
+				'x': - 0.3715,
+				'y': 0.7546,
+				'z': - 0.5409
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5276
 		}
 	},
 	{
@@ -21840,20 +16746,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '13',
 		'bsNo': '7176',
-		'serialNo': 524,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 524,
+		'label': {
 			'vtr': {
-				'x': 0.3068,
-				'y': 0.892,
-				'z': - 0.3319
+				'x': - 0.6347,
+				'y': - 0.6827,
+				'z': 0.3619
 			},
 			'orthogVtr': {
-				'x': 0.9179,
-				'y': - 0.3695,
-				'z': - 0.1445
+				'x': - 0.7306,
+				'y': 0.6827,
+				'z': 0.0065
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5276
 		}
 	},
 	{
@@ -21864,20 +16770,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '12',
 		'bsNo': '7193',
-		'serialNo': 525,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 525,
+		'label': {
 			'vtr': {
-				'x': - 0.2142,
-				'y': - 0.9759,
-				'z': - 0.0413
+				'x': 0.5127,
+				'y': - 0.8273,
+				'z': - 0.2295
 			},
 			'orthogVtr': {
-				'x': - 0.9392,
-				'y': 0.1941,
-				'z': 0.2833
+				'x': - 0.8156,
+				'y': - 0.5528,
+				'z': 0.1711
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5276
 		}
 	},
 	{
@@ -21889,20 +16795,20 @@ let allStars =
 		'constell': 'Pyx',
 		'desigNo': '',
 		'bsNo': '3518',
-		'serialNo': 526,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 526,
+		'label': {
 			'vtr': {
-				'x': - 0.7427,
-				'y': 0.6256,
-				'z': 0.2389
+				'x': - 0.7859,
+				'y': 0.4915,
+				'z': 0.3752
 			},
 			'orthogVtr': {
-				'x': - 0.2947,
-				'y': - 0.6256,
-				'z': 0.7224
+				'x': - 0.1441,
+				'y': - 0.7356,
+				'z': 0.6619
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5276
 		}
 	},
 	{
@@ -21916,29 +16822,16 @@ let allStars =
 		'bsNo': '664',
 		'main': true,
 		'serialNo': 527,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0667,
-				'y': - 0.6899,
-				'z': - 0.7208
+				'x': - 0.5677,
+				'y': 0,
+				'z': - 0.8232
 			},
 			'orthogVtr': {
-				'x': 0.7273,
-				'y': - 0.461,
-				'z': 0.5084
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.0765,
-				'y': - 0.5867,
-				'z': - 0.8062
-			},
-			'orthogVtr': {
-				'x': 0.7263,
-				'y': - 0.5867,
-				'z': 0.358
+				'x': 0.4595,
+				'y': - 0.8297,
+				'z': - 0.3169
 			},
 			'minZoom': 0.5
 		}
@@ -21954,18 +16847,18 @@ let allStars =
 		'bsNo': '7852',
 		'main': false,
 		'serialNo': 528,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7435,
-				'y': - 0.1913,
-				'z': 0.6408
+				'x': - 0.4666,
+				'y': - 0.6933,
+				'z': 0.5493
 			},
 			'orthogVtr': {
-				'x': - 0.2729,
-				'y': 0.9616,
-				'z': - 0.0297
+				'x': - 0.64,
+				'y': 0.6933,
+				'z': 0.3313
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -21976,20 +16869,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '70',
 		'bsNo': '6752',
-		'serialNo': 529,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 529,
+		'label': {
 			'vtr': {
-				'x': 0.5544,
-				'y': 0.8307,
-				'z': - 0.0516
+				'x': 0.9231,
+				'y': 0.3823,
+				'z': - 0.0422
 			},
 			'orthogVtr': {
-				'x': 0.8318,
-				'y': - 0.555,
-				'z': 0.0013
+				'x': 0.3836,
+				'y': - 0.923,
+				'z': 0.0297
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -22001,20 +16894,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '28',
 		'bsNo': '9072',
-		'serialNo': 530,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 530,
+		'label': {
 			'vtr': {
-				'x': 0.1003,
-				'y': - 0.8253,
-				'z': - 0.5557
+				'x': 0.0456,
+				'y': - 0.3799,
+				'z': - 0.9239
 			},
 			'orthogVtr': {
-				'x': 0.068,
-				'y': - 0.5515,
-				'z': 0.8314
+				'x': 0.1123,
+				'y': - 0.9171,
+				'z': 0.3826
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -22026,20 +16919,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '10',
 		'bsNo': '1603',
-		'serialNo': 531,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 531,
+		'label': {
 			'vtr': {
-				'x': - 0.6927,
-				'y': - 0.2738,
-				'z': - 0.6672
+				'x': - 0.5406,
+				'y': - 0.3485,
+				'z': - 0.7657
 			},
 			'orthogVtr': {
-				'x': 0.7116,
-				'y': - 0.4098,
-				'z': - 0.5707
+				'x': 0.8331,
+				'y': - 0.3485,
+				'z': - 0.4296
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -22051,20 +16944,20 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4898',
-		'serialNo': 532,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 532,
+		'label': {
 			'vtr': {
-				'x': - 0.4074,
-				'y': 0.3823,
-				'z': 0.8294
+				'x': - 0.0904,
+				'y': 0.2069,
+				'z': 0.9742
 			},
 			'orthogVtr': {
-				'x': 0.7474,
-				'y': - 0.3823,
-				'z': 0.5434
+				'x': 0.8464,
+				'y': - 0.4995,
+				'z': 0.1846
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -22076,20 +16969,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '48',
 		'bsNo': '3475',
-		'serialNo': 533,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 533,
+		'label': {
 			'vtr': {
-				'x': 0.7967,
-				'y': 0.4874,
-				'z': - 0.3573
+				'x': - 0.1696,
+				'y': - 0.8604,
+				'z': - 0.4806
 			},
 			'orthogVtr': {
-				'x': - 0.1465,
-				'y': 0.7294,
-				'z': 0.6682
+				'x': 0.7921,
+				'y': 0.1711,
+				'z': - 0.5858
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5417
 		}
 	},
 	{
@@ -22101,20 +16994,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '62',
 		'bsNo': '8597',
-		'serialNo': 534,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 534,
+		'label': {
 			'vtr': {
-				'x': 0.3506,
-				'y': 0.1951,
-				'z': - 0.916
+				'x': 0.3574,
+				'y': 0,
+				'z': - 0.934
 			},
 			'orthogVtr': {
-				'x': 0.0692,
-				'y': - 0.9808,
-				'z': - 0.1824
+				'x': - 0.0005,
+				'y': - 1,
+				'z': - 0.0002
 			},
-			'minZoom': 0.5
+			'minZoom': 1.556
 		}
 	},
 	{
@@ -22126,20 +17019,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '38',
 		'bsNo': '1298',
-		'serialNo': 535,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 535,
+		'label': {
 			'vtr': {
-				'x': 0.6688,
-				'y': 0.7021,
-				'z': 0.2444
+				'x': - 0.2922,
+				'y': 0.9174,
+				'z': - 0.2701
 			},
 			'orthogVtr': {
-				'x': - 0.5933,
-				'y': 0.7021,
-				'z': - 0.3936
+				'x': - 0.8449,
+				'y': - 0.38,
+				'z': - 0.3765
 			},
-			'minZoom': 0.5
+			'minZoom': 1.556
 		}
 	},
 	{
@@ -22151,20 +17044,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '3',
 		'bsNo': '4517',
-		'serialNo': 536,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 536,
+		'label': {
 			'vtr': {
+				'x': - 0.0382,
+				'y': - 0.7027,
+				'z': - 0.7105
+			},
+			'orthogVtr': {
 				'x': 0.1199,
 				'y': 0.7027,
 				'z': - 0.7014
 			},
-			'orthogVtr': {
-				'x': 0.0382,
-				'y': 0.7027,
-				'z': 0.7105
-			},
-			'minZoom': 0.5
+			'minZoom': 1.556
 		}
 	},
 	{
@@ -22176,20 +17069,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '23',
 		'bsNo': '5404',
-		'serialNo': 537,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 537,
+		'label': {
 			'vtr': {
-				'x': 0.7907,
-				'y': 0.2368,
-				'z': 0.5645
+				'x': 0.8111,
+				'y': 0.5717,
+				'z': - 0.1234
 			},
 			'orthogVtr': {
-				'x': - 0.3564,
-				'y': - 0.5717,
-				'z': 0.739
+				'x': 0.3071,
+				'y': - 0.2368,
+				'z': 0.9217
 			},
-			'minZoom': 0.5
+			'minZoom': 1.556
 		}
 	},
 	{
@@ -22201,20 +17094,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '',
 		'bsNo': '937',
-		'serialNo': 538,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 538,
+		'label': {
 			'vtr': {
-				'x': 0.6484,
-				'y': - 0.6346,
-				'z': - 0.4205
+				'x': 0.1585,
+				'y': 0.4575,
+				'z': 0.875
 			},
 			'orthogVtr': {
-				'x': 0.6238,
-				'y': 0.1262,
-				'z': 0.7713
+				'x': - 0.8857,
+				'y': 0.4575,
+				'z': - 0.0788
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22225,20 +17118,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3477',
-		'serialNo': 539,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 539,
+		'label': {
 			'vtr': {
-				'x': - 0.3765,
-				'y': - 0.4082,
-				'z': 0.8316
+				'x': - 0.0457,
+				'y': - 0.611,
+				'z': 0.7903
 			},
 			'orthogVtr': {
-				'x': 0.7896,
-				'y': - 0.611,
-				'z': 0.0576
+				'x': 0.8736,
+				'y': - 0.4082,
+				'z': - 0.2651
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22250,20 +17143,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '71',
 		'bsNo': '8679',
-		'serialNo': 540,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 540,
+		'label': {
 			'vtr': {
-				'x': - 0.2493,
-				'y': 0.1897,
-				'z': 0.9497
+				'x': 0.0916,
+				'y': 0.8984,
+				'z': 0.4296
 			},
 			'orthogVtr': {
-				'x': 0.2768,
-				'y': 0.9537,
-				'z': - 0.1178
+				'x': 0.3611,
+				'y': 0.3721,
+				'z': - 0.8551
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22275,9 +17168,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5367',
-		'serialNo': 541,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 541,
+		'label': {
 			'vtr': {
 				'x': - 0.2415,
 				'y': 0.7283,
@@ -22288,7 +17181,7 @@ let allStars =
 				'y': - 0.3017,
 				'z': 0.6166
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22300,20 +17193,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '5',
 		'bsNo': '5200',
-		'serialNo': 542,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 542,
+		'label': {
 			'vtr': {
-				'x': - 0.0446,
-				'y': - 0.8894,
-				'z': 0.455
+				'x': 0.3359,
+				'y': - 0.3684,
+				'z': 0.8669
 			},
 			'orthogVtr': {
-				'x': - 0.5196,
-				'y': - 0.3684,
-				'z': - 0.7709
+				'x': - 0.3989,
+				'y': - 0.8894,
+				'z': - 0.2234
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22327,18 +17220,18 @@ let allStars =
 		'bsNo': '4386',
 		'main': false,
 		'serialNo': 543,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0445,
-				'y': 0.7033,
-				'z': 0.7095
+				'x': - 0.0069,
+				'y': 0.827,
+				'z': 0.5621
 			},
 			'orthogVtr': {
-				'x': - 0.1886,
-				'y': - 0.7033,
-				'z': 0.6854
+				'x': - 0.1937,
+				'y': - 0.5526,
+				'z': 0.8106
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22350,20 +17243,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5453',
-		'serialNo': 544,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 544,
+		'label': {
 			'vtr': {
-				'x': 0.7414,
-				'y': - 0.1267,
-				'z': 0.659
+				'x': 0.8566,
+				'y': - 0.3608,
+				'z': 0.3688
 			},
 			'orthogVtr': {
-				'x': 0.4484,
-				'y': - 0.637,
-				'z': - 0.627
+				'x': 0.1306,
+				'y': - 0.54,
+				'z': - 0.8315
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22375,9 +17268,9 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '3318',
-		'serialNo': 545,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 545,
+		'label': {
 			'vtr': {
 				'x': - 0.1946,
 				'y': 0.2083,
@@ -22388,7 +17281,7 @@ let allStars =
 				'y': 0.0863,
 				'z': 0.2162
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5704
 		}
 	},
 	{
@@ -22399,20 +17292,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5485',
-		'serialNo': 546,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 546,
+		'label': {
 			'vtr': {
-				'x': - 0.6533,
-				'y': 0.7545,
-				'z': 0.0631
+				'x': - 0.727,
+				'y': 0.679,
+				'z': - 0.1022
 			},
 			'orthogVtr': {
-				'x': 0.4421,
-				'y': 0.3125,
-				'z': 0.8408
+				'x': 0.3061,
+				'y': 0.4537,
+				'z': 0.8369
 			},
-			'minZoom': 1.8
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22424,20 +17317,20 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6295',
-		'serialNo': 547,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 547,
+		'label': {
 			'vtr': {
-				'x': - 0.2038,
-				'y': 0.5992,
-				'z': 0.7742
+				'x': - 0.0113,
+				'y': 0.5877,
+				'z': 0.809
 			},
 			'orthogVtr': {
-				'x': 0.967,
-				'y': 0,
-				'z': 0.2546
+				'x': 0.9882,
+				'y': - 0.1169,
+				'z': 0.0987
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22449,20 +17342,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '69',
 		'bsNo': '2905',
-		'serialNo': 548,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 548,
+		'label': {
 			'vtr': {
-				'x': 0.1775,
-				'y': - 0.8242,
-				'z': - 0.5378
+				'x': - 0.1856,
+				'y': - 0.8921,
+				'z': - 0.4119
 			},
 			'orthogVtr': {
-				'x': 0.9134,
-				'y': 0.3414,
-				'z': - 0.2218
+				'x': 0.9118,
+				'y': 0,
+				'z': - 0.4107
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22474,20 +17367,20 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4671',
-		'serialNo': 549,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 549,
+		'label': {
 			'vtr': {
-				'x': - 0.9225,
-				'y': 0.3665,
-				'z': - 0.121
+				'x': - 0.8136,
+				'y': 0.3107,
+				'z': - 0.4915
 			},
 			'orthogVtr': {
-				'x': - 0.1012,
-				'y': 0.0729,
-				'z': 0.9922
+				'x': - 0.4465,
+				'y': 0.2076,
+				'z': 0.8704
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22499,20 +17392,20 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4679',
-		'serialNo': 550,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 550,
+		'label': {
 			'vtr': {
-				'x': 0.8605,
-				'y': - 0.4036,
-				'z': 0.311
+				'x': 0.6936,
+				'y': - 0.3089,
+				'z': 0.6508
 			},
 			'orthogVtr': {
-				'x': 0.2649,
-				'y': - 0.1672,
-				'z': - 0.9497
+				'x': 0.574,
+				'y': - 0.3089,
+				'z': - 0.7584
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22524,20 +17417,20 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '15',
 		'bsNo': '4405',
-		'serialNo': 551,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 551,
+		'label': {
 			'vtr': {
-				'x': 0.302,
-				'y': - 0.9522,
-				'z': 0.0455
+				'x': 0.3252,
+				'y': - 0.9339,
+				'z': - 0.1483
 			},
 			'orthogVtr': {
-				'x': 0.1488,
-				'y': 0,
-				'z': - 0.9889
+				'x': 0.0871,
+				'y': 0.1858,
+				'z': - 0.9787
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5849
 		}
 	},
 	{
@@ -22551,29 +17444,16 @@ let allStars =
 		'bsNo': '1580',
 		'main': true,
 		'serialNo': 552,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7655,
-				'y': - 0.5401,
-				'z': - 0.3497
+				'x': 0.7255,
+				'y': - 0.6875,
+				'z': 0.0315
 			},
 			'orthogVtr': {
-				'x': 0.5875,
-				'y': - 0.8084,
-				'z': - 0.0375
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.7655,
-				'y': - 0.5401,
-				'z': - 0.3497
-			},
-			'orthogVtr': {
-				'x': 0.5875,
-				'y': - 0.8084,
-				'z': - 0.0375
+				'x': 0.6362,
+				'y': 0.6875,
+				'z': 0.3503
 			},
 			'minZoom': 0.5
 		}
@@ -22587,20 +17467,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5626',
-		'serialNo': 553,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 553,
+		'label': {
 			'vtr': {
-				'x': 0.6152,
-				'y': - 0.6893,
-				'z': - 0.3827
+				'x': - 0.817,
+				'y': 0.1371,
+				'z': - 0.5601
 			},
 			'orthogVtr': {
-				'x': - 0.6295,
-				'y': - 0.1371,
-				'z': - 0.7648
+				'x': - 0.3274,
+				'y': 0.6893,
+				'z': 0.6463
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5996
 		}
 	},
 	{
@@ -22614,29 +17494,16 @@ let allStars =
 		'bsNo': '8571',
 		'main': true,
 		'serialNo': 554,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6555,
-				'y': - 0.1999,
-				'z': - 0.7282
+				'x': 0.0528,
+				'y': 0.1999,
+				'z': - 0.9784
 			},
 			'orthogVtr': {
-				'x': 0.5809,
+				'x': 0.8743,
 				'y': - 0.4826,
-				'z': 0.6554
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.6555,
-				'y': - 0.1999,
-				'z': - 0.7282
-			},
-			'orthogVtr': {
-				'x': 0.5809,
-				'y': - 0.4826,
-				'z': 0.6554
+				'z': - 0.0515
 			},
 			'minZoom': 0.5
 		}
@@ -22650,9 +17517,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '99',
 		'bsNo': '5338',
-		'serialNo': 555,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 555,
+		'label': {
 			'vtr': {
 				'x': - 0.4597,
 				'y': 0.7031,
@@ -22663,7 +17530,7 @@ let allStars =
 				'y': 0.7031,
 				'z': 0.6268
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5996
 		}
 	},
 	{
@@ -22675,9 +17542,9 @@ let allStars =
 		'constell': 'Cir',
 		'desigNo': '',
 		'bsNo': '5670',
-		'serialNo': 556,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 556,
+		'label': {
 			'vtr': {
 				'x': - 0.1482,
 				'y': - 0.3657,
@@ -22688,7 +17555,7 @@ let allStars =
 				'y': 0.3657,
 				'z': 0.0046
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5996
 		}
 	},
 	{
@@ -22700,20 +17567,20 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '705',
-		'serialNo': 557,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 557,
+		'label': {
 			'vtr': {
-				'x': - 0.3072,
-				'y': - 0.3037,
-				'z': 0.9019
+				'x': 0.422,
+				'y': - 0.0712,
+				'z': 0.9038
 			},
 			'orthogVtr': {
-				'x': 0.904,
-				'y': 0.2029,
-				'z': 0.3763
+				'x': 0.8565,
+				'y': 0.3582,
+				'z': - 0.3717
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22727,18 +17594,18 @@ let allStars =
 		'bsNo': '7157',
 		'main': false,
 		'serialNo': 558,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5262,
-				'y': 0.6649,
-				'z': - 0.5301
+				'x': - 0.3537,
+				'y': 0.7059,
+				'z': - 0.6137
 			},
 			'orthogVtr': {
-				'x': 0.8324,
-				'y': 0.2754,
-				'z': - 0.4809
+				'x': 0.9191,
+				'y': 0.1404,
+				'z': - 0.3682
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22749,20 +17616,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '1',
 		'bsNo': '8173',
-		'serialNo': 559,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 559,
+		'label': {
 			'vtr': {
-				'x': - 0.6338,
-				'y': 0.665,
-				'z': 0.3951
+				'x': 0.6723,
+				'y': - 0.1835,
+				'z': - 0.7172
 			},
 			'orthogVtr': {
-				'x': 0.2616,
-				'y': 0.665,
-				'z': - 0.6996
+				'x': 0.1346,
+				'y': - 0.9223,
+				'z': 0.3622
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22774,20 +17641,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '11',
 		'bsNo': '919',
-		'serialNo': 560,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 560,
+		'label': {
 			'vtr': {
-				'x': 0.4411,
-				'y': - 0.5093,
-				'z': 0.739
+				'x': 0.3098,
+				'y': - 0.6482,
+				'z': 0.6956
 			},
 			'orthogVtr': {
-				'x': 0.63,
-				'y': 0.7622,
-				'z': 0.1492
+				'x': 0.7039,
+				'y': 0.6482,
+				'z': 0.2905
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22799,20 +17666,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '23',
 		'bsNo': '8075',
-		'serialNo': 561,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 561,
+		'label': {
 			'vtr': {
-				'x': - 0.0638,
-				'y': 0.8828,
-				'z': 0.4655
+				'x': 0.6304,
+				'y': - 0.1864,
+				'z': - 0.7536
 			},
 			'orthogVtr': {
-				'x': 0.7155,
-				'y': 0.3656,
-				'z': - 0.5953
+				'x': - 0.3444,
+				'y': - 0.9371,
+				'z': - 0.0563
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22824,20 +17691,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '82',
 		'bsNo': '779',
-		'serialNo': 562,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 562,
+		'label': {
 			'vtr': {
-				'x': - 0.1204,
-				'y': - 0.9808,
-				'z': - 0.1536
+				'x': - 0.6441,
+				'y': 0,
+				'z': - 0.7649
 			},
 			'orthogVtr': {
-				'x': 0.6328,
-				'y': - 0.1951,
-				'z': 0.7493
+				'x': 0.0053,
+				'y': - 1,
+				'z': - 0.0045
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22848,20 +17715,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3825',
-		'serialNo': 563,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 563,
+		'label': {
 			'vtr': {
-				'x': - 0.1065,
-				'y': - 0.2836,
-				'z': 0.953
+				'x': - 0.5915,
+				'y': 0,
+				'z': 0.8063
 			},
 			'orthogVtr': {
-				'x': 0.9051,
-				'y': - 0.4244,
-				'z': - 0.0251
+				'x': 0.6934,
+				'y': - 0.5104,
+				'z': 0.5086
 			},
-			'minZoom': 1.8
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22873,20 +17740,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '34',
 		'bsNo': '215',
-		'serialNo': 564,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 564,
+		'label': {
 			'vtr': {
-				'x': 0.2838,
-				'y': - 0.1777,
-				'z': 0.9423
+				'x': 0.4515,
+				'y': - 0.7574,
+				'z': 0.4716
 			},
 			'orthogVtr': {
-				'x': - 0.3548,
-				'y': 0.8935,
-				'z': 0.2754
+				'x': - 0.0502,
+				'y': 0.5061,
+				'z': 0.861
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22898,20 +17765,20 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '7',
 		'bsNo': '4287',
-		'serialNo': 565,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 565,
+		'label': {
 			'vtr': {
-				'x': 0.2491,
-				'y': - 0.9307,
-				'z': 0.2678
+				'x': 0.1837,
+				'y': - 0.8767,
+				'z': 0.4446
 			},
 			'orthogVtr': {
-				'x': 0.3107,
-				'y': - 0.1851,
-				'z': - 0.9323
+				'x': 0.3533,
+				'y': - 0.3631,
+				'z': - 0.8621
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22923,20 +17790,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '14',
 		'bsNo': '2574',
-		'serialNo': 566,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 566,
+		'label': {
 			'vtr': {
-				'x': - 0.9164,
-				'y': 0.3742,
-				'z': 0.1419
+				'x': - 0.5809,
+				'y': 0.8131,
+				'z': - 0.0367
 			},
 			'orthogVtr': {
-				'x': - 0.3258,
-				'y': - 0.9035,
-				'z': 0.2785
+				'x': - 0.7801,
+				'y': - 0.5433,
+				'z': 0.3104
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6144
 		}
 	},
 	{
@@ -22950,7 +17817,7 @@ let allStars =
 		'bsNo': '1907',
 		'main': false,
 		'serialNo': 567,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.8189,
 				'y': - 0.5483,
@@ -22961,7 +17828,7 @@ let allStars =
 				'y': - 0.8205,
 				'z': - 0.0802
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6293
 		}
 	},
 	{
@@ -22973,20 +17840,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '35',
 		'bsNo': '5879',
-		'serialNo': 568,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 568,
+		'label': {
 			'vtr': {
-				'x': 0.8422,
-				'y': 0.3638,
-				'z': 0.3979
+				'x': 0.477,
+				'y': 0.8782,
+				'z': - 0.0353
 			},
 			'orthogVtr': {
-				'x': 0.1677,
-				'y': - 0.8782,
-				'z': 0.4479
+				'x': 0.7141,
+				'y': - 0.3638,
+				'z': 0.5981
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6293
 		}
 	},
 	{
@@ -22998,20 +17865,20 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '6905',
-		'serialNo': 569,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 569,
+		'label': {
 			'vtr': {
-				'x': 0.878,
-				'y': - 0.2508,
-				'z': - 0.4078
+				'x': 0.9916,
+				'y': 0.1278,
+				'z': 0.0174
 			},
 			'orthogVtr': {
-				'x': - 0.471,
-				'y': - 0.6054,
-				'z': - 0.6416
+				'x': 0.0962,
+				'y': - 0.6427,
+				'z': - 0.7601
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6444
 		}
 	},
 	{
@@ -23025,20 +17892,7 @@ let allStars =
 		'bsNo': '7259',
 		'main': true,
 		'serialNo': 570,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.1938,
-				'y': - 0.7737,
-				'z': - 0.6032
-			},
-			'orthogVtr': {
-				'x': - 0.9521,
-				'y': 0,
-				'z': 0.3059
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.1938,
 				'y': - 0.7737,
@@ -23061,20 +17915,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '50',
 		'bsNo': '458',
-		'serialNo': 571,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 571,
+		'label': {
 			'vtr': {
-				'x': 0.6133,
-				'y': - 0.2867,
-				'z': 0.736
+				'x': 0.1518,
+				'y': 0.2867,
+				'z': 0.9459
 			},
 			'orthogVtr': {
-				'x': - 0.3987,
+				'x': - 0.7156,
 				'y': 0.6921,
-				'z': 0.6018
+				'z': - 0.0949
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6444
 		}
 	},
 	{
@@ -23085,20 +17939,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3055',
-		'serialNo': 572,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 572,
+		'label': {
 			'vtr': {
-				'x': - 0.8636,
-				'y': 0.4875,
-				'z': - 0.1288
+				'x': - 0.9234,
+				'y': 0.383,
+				'z': 0.026
 			},
 			'orthogVtr': {
-				'x': - 0.3915,
-				'y': - 0.4875,
-				'z': 0.7805
+				'x': - 0.2155,
+				'y': - 0.5732,
+				'z': 0.7906
 			},
-			'minZoom': 1.8
+			'minZoom': 1.6444
 		}
 	},
 	{
@@ -23110,20 +17964,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '13',
 		'bsNo': '799',
-		'serialNo': 573,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 573,
+		'label': {
 			'vtr': {
-				'x': 0.759,
-				'y': - 0.1272,
-				'z': 0.6385
+				'x': 0.8655,
+				'y': - 0.3623,
+				'z': 0.3459
 			},
 			'orthogVtr': {
-				'x': - 0.4293,
-				'y': 0.6396,
-				'z': 0.6377
+				'x': - 0.1062,
+				'y': 0.5422,
+				'z': 0.8335
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6444
 		}
 	},
 	{
@@ -23135,20 +17989,20 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '5771',
-		'serialNo': 574,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 574,
+		'label': {
 			'vtr': {
-				'x': 0.9029,
+				'x': - 0.6958,
 				'y': - 0.0782,
-				'z': 0.4226
+				'z': - 0.714
 			},
 			'orthogVtr': {
-				'x': 0.3616,
-				'y': - 0.3931,
-				'z': - 0.8454
+				'x': - 0.6796,
+				'y': 0.3931,
+				'z': 0.6193
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23159,20 +18013,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4522',
-		'serialNo': 575,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 575,
+		'label': {
 			'vtr': {
-				'x': - 0.8481,
-				'y': 0.4713,
-				'z': - 0.2422
+				'x': - 0.7587,
+				'y': 0.3995,
+				'z': 0.5145
 			},
 			'orthogVtr': {
-				'x': - 0.2249,
-				'y': 0.0937,
-				'z': 0.9699
+				'x': 0.4406,
+				'y': - 0.267,
+				'z': 0.8571
 			},
-			'minZoom': 1.8
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23184,20 +18038,20 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '4174',
-		'serialNo': 576,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 576,
+		'label': {
 			'vtr': {
-				'x': - 0.8074,
-				'y': 0.1089,
-				'z': 0.5799
+				'x': - 0.5313,
+				'y': 0.0382,
+				'z': 0.8463
 			},
 			'orthogVtr': {
-				'x': 0.561,
-				'y': - 0.1629,
-				'z': 0.8116
+				'x': 0.8272,
+				'y': - 0.1922,
+				'z': 0.528
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23209,9 +18063,9 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8747',
-		'serialNo': 577,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 577,
+		'label': {
 			'vtr': {
 				'x': - 0.7697,
 				'y': - 0.6065,
@@ -23222,7 +18076,7 @@ let allStars =
 				'y': 0,
 				'z': 0.9681
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23234,20 +18088,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '23',
 		'bsNo': '2657',
-		'serialNo': 578,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 578,
+		'label': {
 			'vtr': {
-				'x': - 0.5961,
-				'y': 0.8006,
-				'z': - 0.0612
+				'x': - 0.075,
+				'y': 0.9629,
+				'z': - 0.2593
 			},
 			'orthogVtr': {
-				'x': - 0.757,
-				'y': - 0.5349,
-				'z': 0.3752
+				'x': - 0.9606,
+				'y': 0,
+				'z': 0.278
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23258,20 +18112,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3426',
-		'serialNo': 579,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 579,
+		'label': {
 			'vtr': {
-				'x': 0.2376,
-				'y': 0.5167,
-				'z': - 0.8225
+				'x': - 0.1068,
+				'y': 0.6751,
+				'z': - 0.7299
 			},
 			'orthogVtr': {
-				'x': - 0.8526,
-				'y': 0.5167,
-				'z': 0.0784
+				'x': - 0.8786,
+				'y': 0.2796,
+				'z': 0.3872
 			},
-			'minZoom': 1.8
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23283,9 +18137,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '794',
-		'serialNo': 580,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 580,
+		'label': {
 			'vtr': {
 				'x': 0.7651,
 				'y': 0.639,
@@ -23296,7 +18150,7 @@ let allStars =
 				'y': 0.427,
 				'z': - 0.8639
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23308,20 +18162,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '39',
 		'bsNo': '3903',
-		'serialNo': 581,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 581,
+		'label': {
 			'vtr': {
-				'x': - 0.2187,
-				'y': 0.9662,
-				'z': - 0.1362
+				'x': - 0.1119,
+				'y': - 0.8034,
+				'z': 0.5848
 			},
 			'orthogVtr': {
-				'x': - 0.5287,
-				'y': 0,
-				'z': 0.8488
+				'x': 0.5611,
+				'y': - 0.5368,
+				'z': - 0.6301
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6596
 		}
 	},
 	{
@@ -23335,29 +18189,16 @@ let allStars =
 		'bsNo': '7254',
 		'main': true,
 		'serialNo': 582,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8055,
-				'y': 0.5581,
-				'z': 0.1991
+				'x': 0.5368,
+				'y': 0.7292,
+				'z': 0.4243
 			},
 			'orthogVtr': {
-				'x': 0.542,
-				'y': - 0.5581,
-				'z': - 0.6283
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8958,
-				'y': 0.4385,
-				'z': 0.0727
-			},
-			'orthogVtr': {
-				'x': 0.3744,
-				'y': - 0.6563,
-				'z': - 0.6551
+				'x': 0.809,
+				'y': - 0.3021,
+				'z': - 0.5043
 			},
 			'minZoom': 0.5
 		}
@@ -23371,20 +18212,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '18',
 		'bsNo': '7980',
-		'serialNo': 583,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 583,
+		'label': {
 			'vtr': {
-				'x': - 0.5646,
-				'y': - 0.8243,
-				'z': - 0.042
+				'x': - 0.7778,
+				'y': - 0.4957,
+				'z': 0.3865
 			},
 			'orthogVtr': {
-				'x': - 0.5549,
-				'y': 0.3414,
-				'z': 0.7586
+				'x': - 0.1477,
+				'y': 0.7418,
+				'z': 0.6541
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23396,9 +18237,9 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8560',
-		'serialNo': 584,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 584,
+		'label': {
 			'vtr': {
 				'x': - 0.4449,
 				'y': - 0.6684,
@@ -23409,7 +18250,7 @@ let allStars =
 				'y': - 0.2769,
 				'z': 0.7545
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23421,20 +18262,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '51',
 		'bsNo': '1303',
-		'serialNo': 585,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 585,
+		'label': {
 			'vtr': {
-				'x': - 0.3275,
-				'y': 0.6633,
-				'z': 0.6729
+				'x': - 0.7054,
+				'y': - 0.2538,
+				'z': - 0.6618
 			},
 			'orthogVtr': {
-				'x': - 0.8992,
-				'y': 0,
-				'z': - 0.4376
+				'x': 0.6467,
+				'y': - 0.6128,
+				'z': - 0.4542
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23448,18 +18289,18 @@ let allStars =
 		'bsNo': '2124',
 		'main': false,
 		'serialNo': 586,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5576,
-				'y': 0.8197,
-				'z': 0.1312
+				'x': - 0.9247,
+				'y': - 0.3773,
+				'z': - 0.0506
 			},
 			'orthogVtr': {
-				'x': - 0.83,
-				'y': 0.5477,
-				'z': 0.1053
+				'x': 0.3804,
+				'y': - 0.9108,
+				'z': - 0.1605
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23471,9 +18312,9 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '806',
-		'serialNo': 587,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 587,
+		'label': {
 			'vtr': {
 				'x': 0.4115,
 				'y': 0.3432,
@@ -23484,7 +18325,7 @@ let allStars =
 				'y': - 0.1422,
 				'z': - 0.4798
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23496,20 +18337,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '9',
 		'bsNo': '4608',
-		'serialNo': 588,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 588,
+		'label': {
 			'vtr': {
-				'x': 0.1397,
-				'y': 0.822,
-				'z': 0.552
+				'x': 0.0821,
+				'y': 0.3783,
+				'z': 0.922
 			},
 			'orthogVtr': {
-				'x': - 0.0612,
-				'y': - 0.5493,
-				'z': 0.8334
+				'x': - 0.1285,
+				'y': - 0.9134,
+				'z': 0.3863
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23523,18 +18364,18 @@ let allStars =
 		'bsNo': '7581',
 		'main': false,
 		'serialNo': 589,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3245,
-				'y': - 0.7452,
-				'z': - 0.5825
+				'x': - 0.9066,
+				'y': - 0.414,
+				'z': 0.081
 			},
 			'orthogVtr': {
-				'x': - 0.8736,
-				'y': 0,
-				'z': 0.4866
+				'x': - 0.2155,
+				'y': 0.6196,
+				'z': 0.7547
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6749
 		}
 	},
 	{
@@ -23546,20 +18387,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '17',
 		'bsNo': '8969',
-		'serialNo': 590,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 590,
+		'label': {
 			'vtr': {
-				'x': - 0.0598,
-				'y': 0.9193,
-				'z': - 0.389
-			},
-			'orthogVtr': {
 				'x': 0.1152,
 				'y': - 0.3808,
 				'z': - 0.9175
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.0598,
+				'y': - 0.9193,
+				'z': 0.389
+			},
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23572,7 +18413,7 @@ let allStars =
 		'bsNo': '1784',
 		'main': false,
 		'serialNo': 591,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5663,
 				'y': - 0.8238,
@@ -23583,7 +18424,7 @@ let allStars =
 				'y': - 0.5504,
 				'z': 0.2016
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23595,20 +18436,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '16',
 		'bsNo': '7936',
-		'serialNo': 592,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 592,
+		'label': {
 			'vtr': {
-				'x': 0.6503,
-				'y': 0.7523,
-				'z': - 0.1061
+				'x': - 0.7975,
+				'y': - 0.3462,
+				'z': 0.494
 			},
 			'orthogVtr': {
-				'x': 0.4624,
-				'y': - 0.5027,
-				'z': - 0.7304
+				'x': - 0.0232,
+				'y': 0.8359,
+				'z': 0.5484
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23620,20 +18461,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '18',
 		'bsNo': '2343',
-		'serialNo': 593,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 593,
+		'label': {
 			'vtr': {
-				'x': 0.1492,
-				'y': - 0.9205,
-				'z': - 0.3612
+				'x': 0.3378,
+				'y': - 0.8671,
+				'z': - 0.3662
 			},
 			'orthogVtr': {
-				'x': 0.9812,
-				'y': 0.1831,
-				'z': - 0.0612
+				'x': 0.9332,
+				'y': 0.3591,
+				'z': 0.0104
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23645,9 +18486,9 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '8630',
-		'serialNo': 594,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 594,
+		'label': {
 			'vtr': {
 				'x': - 0.0732,
 				'y': - 0.058,
@@ -23658,7 +18499,7 @@ let allStars =
 				'y': - 0.1399,
 				'z': 0.0807
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23670,20 +18511,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '46',
 		'bsNo': '5908',
-		'serialNo': 595,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 595,
+		'label': {
 			'vtr': {
-				'x': - 0.8545,
-				'y': 0,
-				'z': - 0.5194
+				'x': - 0.8469,
+				'y': 0.3664,
+				'z': - 0.3854
 			},
 			'orthogVtr': {
-				'x': - 0.1499,
-				'y': 0.9574,
-				'z': 0.2467
+				'x': 0.1885,
+				'y': 0.8845,
+				'z': 0.4267
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6904
 		}
 	},
 	{
@@ -23694,20 +18535,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '5',
 		'bsNo': '1066',
-		'serialNo': 596,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 596,
+		'label': {
 			'vtr': {
-				'x': - 0.739,
+				'x': 0.5884,
 				'y': 0.5413,
-				'z': - 0.4011
+				'z': 0.6006
 			},
 			'orthogVtr': {
-				'x': - 0.3308,
-				'y': - 0.8102,
-				'z': - 0.484
+				'x': - 0.5561,
+				'y': 0.8102,
+				'z': - 0.1854
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7061
 		}
 	},
 	{
@@ -23719,20 +18560,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '10',
 		'bsNo': '8315',
-		'serialNo': 597,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 597,
+		'label': {
 			'vtr': {
-				'x': - 0.6614,
-				'y': 0.5005,
-				'z': 0.5586
+				'x': - 0.4626,
+				'y': 0.8835,
+				'z': - 0.0735
 			},
 			'orthogVtr': {
-				'x': 0.0073,
-				'y': 0.749,
-				'z': - 0.6625
+				'x': 0.4728,
+				'y': 0.1757,
+				'z': - 0.8635
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7061
 		}
 	},
 	{
@@ -23743,20 +18584,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '1',
 		'bsNo': '8498',
-		'serialNo': 598,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 598,
+		'label': {
 			'vtr': {
-				'x': 0.6266,
-				'y': - 0.7746,
-				'z': 0.0864
+				'x': - 0.1911,
+				'y': - 0.3022,
+				'z': 0.9339
 			},
 			'orthogVtr': {
-				'x': - 0.3194,
-				'y': - 0.1541,
-				'z': 0.935
+				'x': - 0.6769,
+				'y': 0.7296,
+				'z': 0.0976
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7061
 		}
 	},
 	{
@@ -23771,29 +18612,16 @@ let allStars =
 		'bsNo': '5947',
 		'main': true,
 		'serialNo': 599,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0802,
-				'y': - 0.8385,
-				'z': 0.5389
+				'x': - 0.3924,
+				'y': - 0.8752,
+				'z': 0.283
 			},
 			'orthogVtr': {
-				'x': - 0.8885,
-				'y': - 0.3052,
-				'z': - 0.3427
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0802,
-				'y': - 0.8385,
-				'z': 0.5389
-			},
-			'orthogVtr': {
-				'x': - 0.8885,
-				'y': - 0.3052,
-				'z': - 0.3427
+				'x': - 0.8012,
+				'y': 0.1741,
+				'z': - 0.5725
 			},
 			'minZoom': 0.5
 		}
@@ -23807,20 +18635,20 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4616',
-		'serialNo': 600,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 600,
+		'label': {
 			'vtr': {
-				'x': 0.9036,
-				'y': - 0.4272,
-				'z': - 0.0308
+				'x': 0.4737,
+				'y': - 0.2373,
+				'z': - 0.8481
 			},
 			'orthogVtr': {
-				'x': - 0.034,
-				'y': 0,
-				'z': - 0.9994
+				'x': - 0.7702,
+				'y': 0.3552,
+				'z': - 0.5297
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7061
 		}
 	},
 	{
@@ -23835,29 +18663,16 @@ let allStars =
 		'bsNo': '5778',
 		'main': true,
 		'serialNo': 601,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5405,
-				'y': 0.4272,
-				'z': - 0.7248
+				'x': - 0.0212,
+				'y': 0.7894,
+				'z': - 0.6135
 			},
 			'orthogVtr': {
-				'x': 0.6696,
-				'y': 0.74,
-				'z': - 0.0632
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5405,
-				'y': 0.4272,
-				'z': - 0.7248
-			},
-			'orthogVtr': {
-				'x': 0.6696,
-				'y': 0.74,
-				'z': - 0.0632
+				'x': 0.8603,
+				'y': 0.327,
+				'z': 0.3911
 			},
 			'minZoom': 0.5
 		}
@@ -23871,20 +18686,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '4',
 		'bsNo': '3410',
-		'serialNo': 602,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 602,
+		'label': {
 			'vtr': {
-				'x': 0.7674,
-				'y': 0.1941,
-				'z': - 0.6111
+				'x': 0.5888,
+				'y': 0.7037,
+				'z': - 0.3977
 			},
 			'orthogVtr': {
-				'x': - 0.0887,
-				'y': 0.976,
-				'z': 0.1987
+				'x': - 0.5001,
+				'y': 0.7037,
+				'z': 0.5047
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7061
 		}
 	},
 	{
@@ -23896,18 +18711,18 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '23',
 		'bsNo': '1156',
-		'serialNo': 603,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 603,
+		'label': {
 			'vtr': {
-				'x': 0.6501,
-				'y': - 0.7596,
-				'z': 0.0208
+				'x': 0.3815,
+				'y': - 0.896,
+				'z': - 0.2272
 			},
 			'orthogVtr': {
-				'x': 0.5725,
-				'y': 0.5075,
-				'z': 0.644
+				'x': 0.7777,
+				'y': 0.1782,
+				'z': 0.6029
 			},
 			'minZoom': 5
 		}
@@ -23921,20 +18736,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '19',
 		'bsNo': '8976',
-		'serialNo': 604,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 604,
+		'label': {
 			'vtr': {
-				'x': 0.2161,
-				'y': - 0.1393,
-				'z': - 0.9664
+				'x': - 0.551,
+				'y': 0.5049,
+				'z': 0.6644
 			},
 			'orthogVtr': {
-				'x': 0.6684,
-				'y': - 0.7004,
-				'z': 0.2505
+				'x': - 0.4357,
+				'y': 0.5049,
+				'z': - 0.7451
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7219
 		}
 	},
 	{
@@ -23946,20 +18761,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '22',
 		'bsNo': '2714',
-		'serialNo': 605,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 605,
+		'label': {
 			'vtr': {
-				'x': 0.95,
-				'y': 0,
-				'z': - 0.3122
+				'x': 0.9323,
+				'y': - 0.1951,
+				'z': - 0.3045
 			},
 			'orthogVtr': {
-				'x': - 0.0028,
-				'y': 1,
-				'z': - 0.0086
+				'x': 0.1826,
+				'y': 0.9807,
+				'z': - 0.0694
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7219
 		}
 	},
 	{
@@ -23971,20 +18786,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '62',
 		'bsNo': '2852',
-		'serialNo': 606,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 606,
+		'label': {
 			'vtr': {
-				'x': 0.9235,
-				'y': 0,
-				'z': - 0.3837
+				'x': - 0.3782,
+				'y': - 0.834,
+				'z': - 0.4018
 			},
 			'orthogVtr': {
-				'x': 0.2019,
-				'y': 0.8504,
-				'z': 0.4859
+				'x': 0.8663,
+				'y': - 0.1659,
+				'z': - 0.4711
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7378
 		}
 	},
 	{
@@ -23995,20 +18810,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '1',
 		'bsNo': '2134',
-		'serialNo': 607,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 607,
+		'label': {
 			'vtr': {
-				'x': - 0.3743,
+				'x': 0.3909,
 				'y': 0.8488,
-				'z': 0.3734
+				'z': 0.3561
 			},
 			'orthogVtr': {
-				'x': - 0.9271,
-				'y': - 0.3516,
-				'z': - 0.1301
+				'x': - 0.9202,
+				'y': 0.3516,
+				'z': 0.172
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7378
 		}
 	},
 	{
@@ -24019,20 +18834,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '44',
 		'bsNo': '6486',
-		'serialNo': 608,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 608,
+		'label': {
 			'vtr': {
-				'x': 0.9899,
-				'y': 0,
-				'z': 0.1416
+				'x': 0.741,
+				'y': - 0.645,
+				'z': - 0.1867
 			},
 			'orthogVtr': {
-				'x': 0.058,
-				'y': - 0.9122,
-				'z': - 0.4056
+				'x': - 0.659,
+				'y': - 0.645,
+				'z': - 0.3869
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7378
 		}
 	},
 	{
@@ -24044,20 +18859,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '43',
 		'bsNo': '8499',
-		'serialNo': 609,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 609,
+		'label': {
 			'vtr': {
-				'x': - 0.4315,
-				'y': 0,
-				'z': 0.9021
+				'x': - 0.4449,
+				'y': - 0.3792,
+				'z': 0.8113
 			},
 			'orthogVtr': {
-				'x': 0.1209,
-				'y': 0.991,
-				'z': 0.0578
+				'x': - 0.0534,
+				'y': 0.9155,
+				'z': 0.3986
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7539
 		}
 	},
 	{
@@ -24068,20 +18883,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1195',
-		'serialNo': 610,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 610,
+		'label': {
 			'vtr': {
-				'x': - 0.8774,
-				'y': - 0.4486,
-				'z': - 0.1699
+				'x': - 0.8892,
+				'y': - 0.1575,
+				'z': - 0.4294
 			},
 			'orthogVtr': {
-				'x': 0.2054,
-				'y': - 0.6714,
-				'z': 0.7121
+				'x': - 0.146,
+				'y': - 0.792,
+				'z': 0.5929
 			},
-			'minZoom': 1.8
+			'minZoom': 1.7539
 		}
 	},
 	{
@@ -24095,7 +18910,7 @@ let allStars =
 		'bsNo': '130',
 		'main': false,
 		'serialNo': 611,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.8357,
 				'y': - 0.4448,
@@ -24106,7 +18921,7 @@ let allStars =
 				'y': - 0.0885,
 				'z': 0.9443
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7539
 		}
 	},
 	{
@@ -24118,20 +18933,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '19',
 		'bsNo': '5351',
-		'serialNo': 612,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 612,
+		'label': {
 			'vtr': {
-				'x': 0.8072,
-				'y': 0.5775,
-				'z': 0.1224
+				'x': 0.6681,
+				'y': 0.1355,
+				'z': 0.7316
 			},
 			'orthogVtr': {
-				'x': 0.1377,
-				'y': - 0.3859,
-				'z': 0.9122
+				'x': - 0.4734,
+				'y': - 0.6812,
+				'z': 0.5585
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7701
 		}
 	},
 	{
@@ -24143,20 +18958,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '18',
 		'bsNo': '8628',
-		'serialNo': 613,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 613,
+		'label': {
 			'vtr': {
-				'x': - 0.1464,
-				'y': 0.3411,
-				'z': 0.9286
+				'x': 0.0648,
+				'y': 0.6303,
+				'z': 0.7736
 			},
 			'orthogVtr': {
-				'x': 0.5228,
-				'y': 0.8235,
-				'z': - 0.2201
+				'x': 0.539,
+				'y': 0.6303,
+				'z': - 0.5587
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7701
 		}
 	},
 	{
@@ -24170,29 +18985,16 @@ let allStars =
 		'bsNo': '8494',
 		'main': true,
 		'serialNo': 614,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5784,
-				'y': - 0.1059,
-				'z': - 0.8089
+				'x': 0.1175,
+				'y': 0.2077,
+				'z': - 0.9711
 			},
 			'orthogVtr': {
-				'x': 0.6541,
-				'y': - 0.5323,
-				'z': 0.5374
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5784,
-				'y': - 0.1059,
-				'z': - 0.8089
-			},
-			'orthogVtr': {
-				'x': 0.6541,
-				'y': - 0.5323,
-				'z': 0.5374
+				'x': 0.8652,
+				'y': - 0.5014,
+				'z': - 0.0026
 			},
 			'minZoom': 0.5
 		}
@@ -24206,9 +19008,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '98',
 		'bsNo': '5315',
-		'serialNo': 615,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 615,
+		'label': {
 			'vtr': {
 				'x': - 0.4959,
 				'y': 0.6956,
@@ -24219,7 +19021,7 @@ let allStars =
 				'y': 0.6956,
 				'z': 0.66
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7701
 		}
 	},
 	{
@@ -24230,20 +19032,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6166',
-		'serialNo': 616,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 616,
+		'label': {
 			'vtr': {
-				'x': - 0.1702,
-				'y': - 0.7541,
-				'z': - 0.6343
+				'x': - 0.7868,
+				'y': - 0.3124,
+				'z': - 0.5323
 			},
 			'orthogVtr': {
-				'x': - 0.9426,
-				'y': 0.3124,
-				'z': - 0.1184
+				'x': - 0.5461,
+				'y': 0.7541,
+				'z': 0.3648
 			},
-			'minZoom': 1.8
+			'minZoom': 1.7701
 		}
 	},
 	{
@@ -24254,20 +19056,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '110',
 		'bsNo': '7061',
-		'serialNo': 617,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 617,
+		'label': {
 			'vtr': {
-				'x': 0.3096,
-				'y': 0.865,
-				'z': - 0.3948
+				'x': 0.947,
+				'y': 0.1827,
+				'z': - 0.2643
 			},
 			'orthogVtr': {
-				'x': 0.932,
-				'y': - 0.3583,
-				'z': - 0.0541
+				'x': 0.2604,
+				'y': - 0.9183,
+				'z': 0.2982
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7865
 		}
 	},
 	{
@@ -24279,20 +19081,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '2',
 		'bsNo': '5192',
-		'serialNo': 618,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 618,
+		'label': {
 			'vtr': {
-				'x': 0.0274,
-				'y': - 0.5825,
-				'z': - 0.8124
+				'x': 0.4023,
+				'y': - 0.8079,
+				'z': - 0.4307
 			},
 			'orthogVtr': {
-				'x': - 0.683,
-				'y': 0.5825,
-				'z': - 0.4407
+				'x': - 0.5527,
+				'y': 0.1607,
+				'z': - 0.8177
 			},
-			'minZoom': 0.5
+			'minZoom': 1.7865
 		}
 	},
 	{
@@ -24304,20 +19106,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '35',
 		'bsNo': '6168',
-		'serialNo': 619,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 619,
+		'label': {
 			'vtr': {
-				'x': - 0.9545,
-				'y': - 0.2826,
-				'z': - 0.0957
+				'x': - 0.4223,
+				'y': - 0.7243,
+				'z': 0.5451
 			},
 			'orthogVtr': {
-				'x': - 0.1299,
-				'y': 0.6822,
-				'z': - 0.7195
+				'x': - 0.8658,
+				'y': 0.1441,
+				'z': - 0.4793
 			},
-			'minZoom': 0.5
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24328,20 +19130,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '11',
 		'bsNo': '3102',
-		'serialNo': 620,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 620,
+		'label': {
 			'vtr': {
-				'x': 0.1567,
-				'y': 0.8509,
-				'z': - 0.5015
-			},
-			'orthogVtr': {
 				'x': - 0.8781,
 				'y': 0.3524,
 				'z': 0.3236
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.1567,
+				'y': - 0.8509,
+				'z': 0.5015
+			},
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24354,18 +19156,18 @@ let allStars =
 		'bsNo': '1839',
 		'main': false,
 		'serialNo': 621,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.818,
-				'y': - 0.5526,
-				'z': - 0.1596
+				'x': - 0.368,
+				'y': - 0.9189,
+				'z': - 0.1423
 			},
 			'orthogVtr': {
-				'x': 0.562,
-				'y': - 0.827,
-				'z': - 0.0173
+				'x': 0.9217,
+				'y': - 0.3806,
+				'z': 0.0743
 			},
-			'minZoom': 0.5
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24377,20 +19179,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '23',
 		'bsNo': '8720',
-		'serialNo': 622,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 622,
+		'label': {
 			'vtr': {
-				'x': 0.5129,
-				'y': 0.4688,
-				'z': - 0.7192
+				'x': - 0.3731,
+				'y': - 0.7796,
+				'z': - 0.503
 			},
 			'orthogVtr': {
-				'x': - 0.2784,
-				'y': - 0.7016,
-				'z': - 0.6559
+				'x': - 0.4487,
+				'y': - 0.3229,
+				'z': 0.8333
 			},
-			'minZoom': 0.5
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24402,20 +19204,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '31',
 		'bsNo': '4100',
-		'serialNo': 623,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 623,
+		'label': {
 			'vtr': {
+				'x': 0.4639,
+				'y': 0.7872,
+				'z': 0.4064
+			},
+			'orthogVtr': {
 				'x': - 0.487,
 				'y': - 0.1566,
 				'z': 0.8592
 			},
-			'orthogVtr': {
-				'x': - 0.4639,
-				'y': - 0.7872,
-				'z': - 0.4064
-			},
-			'minZoom': 0.5
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24427,20 +19229,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '46',
 		'bsNo': '8665',
-		'serialNo': 624,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 624,
+		'label': {
 			'vtr': {
-				'x': - 0.0675,
+				'x': - 0.3054,
 				'y': 0.9028,
-				'z': - 0.4247
+				'z': 0.3027
 			},
 			'orthogVtr': {
-				'x': 0.3644,
-				'y': - 0.374,
-				'z': - 0.8529
+				'x': 0.2099,
+				'y': 0.374,
+				'z': - 0.9034
 			},
-			'minZoom': 0.5
+			'minZoom': 1.803
 		}
 	},
 	{
@@ -24452,20 +19254,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '8181',
-		'serialNo': 625,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 625,
+		'label': {
 			'vtr': {
-				'x': 0.7438,
-				'y': 0.0816,
-				'z': - 0.6634
+				'x': 0.1147,
+				'y': - 0.2322,
+				'z': - 0.9659
 			},
 			'orthogVtr': {
-				'x': - 0.5816,
-				'y': - 0.41,
-				'z': - 0.7026
+				'x': - 0.9372,
+				'y': - 0.3476,
+				'z': - 0.0277
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8197
 		}
 	},
 	{
@@ -24479,7 +19281,7 @@ let allStars =
 		'bsNo': '7850',
 		'main': false,
 		'serialNo': 626,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.0099,
 				'y': - 0.3768,
@@ -24490,7 +19292,7 @@ let allStars =
 				'y': 0.2518,
 				'z': 0.1128
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8197
 		}
 	},
 	{
@@ -24505,20 +19307,7 @@ let allStars =
 		'labelAngle': 180,
 		'main': true,
 		'serialNo': 627,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.9459,
-				'y': 0,
-				'z': 0.3246
-			},
-			'orthogVtr': {
-				'x': - 0.3214,
-				'y': - 0.139,
-				'z': 0.9367
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.9459,
 				'y': 0,
@@ -24541,20 +19330,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '65',
 		'bsNo': '1387',
-		'serialNo': 628,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 628,
+		'label': {
 			'vtr': {
-				'x': 0.7556,
-				'y': - 0.6541,
-				'z': 0.0343
+				'x': - 0.6793,
+				'y': - 0.5139,
+				'z': - 0.5239
 			},
 			'orthogVtr': {
-				'x': 0.5423,
-				'y': 0.6541,
-				'z': 0.5274
+				'x': 0.6353,
+				'y': - 0.7691,
+				'z': - 0.0693
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8197
 		}
 	},
 	{
@@ -24565,20 +19354,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1035',
-		'serialNo': 629,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 629,
+		'label': {
 			'vtr': {
-				'x': 0.0045,
-				'y': 0.4157,
-				'z': 0.9095
+				'x': 0.1903,
+				'y': 0.3536,
+				'z': 0.9159
 			},
 			'orthogVtr': {
-				'x': - 0.9528,
-				'y': 0.2778,
-				'z': - 0.1223
+				'x': - 0.9336,
+				'y': 0.3536,
+				'z': 0.0575
 			},
-			'minZoom': 1.8
+			'minZoom': 1.8197
 		}
 	},
 	{
@@ -24590,20 +19379,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '90',
 		'bsNo': '8834',
-		'serialNo': 630,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 630,
+		'label': {
 			'vtr': {
-				'x': 0.0619,
-				'y': 0.9755,
-				'z': 0.2111
+				'x': - 0.0233,
+				'y': 0.827,
+				'z': 0.5617
 			},
 			'orthogVtr': {
-				'x': 0.2102,
-				'y': 0.194,
-				'z': - 0.9582
+				'x': 0.2179,
+				'y': 0.5526,
+				'z': - 0.8045
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24615,20 +19404,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '27',
 		'bsNo': '1173',
-		'serialNo': 631,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 631,
+		'label': {
 			'vtr': {
-				'x': - 0.6443,
-				'y': - 0.7642,
-				'z': - 0.029
+				'x': - 0.5193,
+				'y': - 0.8492,
+				'z': 0.0959
 			},
 			'orthogVtr': {
-				'x': 0.577,
-				'y': - 0.5106,
-				'z': 0.6374
+				'x': 0.6916,
+				'y': - 0.3517,
+				'z': 0.6308
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24640,9 +19429,9 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '7063',
-		'serialNo': 632,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 632,
+		'label': {
 			'vtr': {
 				'x': 0.2077,
 				'y': 0.9774,
@@ -24653,7 +19442,7 @@ let allStars =
 				'y': - 0.1944,
 				'z': - 0.2202
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24667,29 +19456,16 @@ let allStars =
 		'bsNo': '7139',
 		'main': true,
 		'serialNo': 633,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0491,
-				'y': 0.7841,
-				'z': - 0.6187
+				'x': 0.1431,
+				'y': - 0.7995,
+				'z': 0.5834
 			},
 			'orthogVtr': {
-				'x': 0.9805,
-				'y': - 0.156,
-				'z': - 0.1198
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0491,
-				'y': 0.7841,
-				'z': - 0.6187
-			},
-			'orthogVtr': {
-				'x': 0.9805,
-				'y': - 0.156,
-				'z': - 0.1198
+				'x': - 0.9712,
+				'y': 0,
+				'z': 0.2382
 			},
 			'minZoom': 0.5
 		}
@@ -24702,9 +19478,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3090',
-		'serialNo': 634,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 634,
+		'label': {
 			'vtr': {
 				'x': 0.9282,
 				'y': - 0.3707,
@@ -24715,7 +19491,7 @@ let allStars =
 				'y': 0.5547,
 				'z': - 0.8092
 			},
-			'minZoom': 1.8
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24728,18 +19504,18 @@ let allStars =
 		'bsNo': '7942',
 		'main': false,
 		'serialNo': 635,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6671,
-				'y': 0.1676,
-				'z': - 0.7258
+				'x': 0.8209,
+				'y': - 0.3288,
+				'z': - 0.4669
 			},
 			'orthogVtr': {
-				'x': 0.4791,
-				'y': - 0.8426,
-				'z': 0.2458
+				'x': 0.0277,
+				'y': - 0.7937,
+				'z': 0.6076
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24753,18 +19529,18 @@ let allStars =
 		'bsNo': '8143',
 		'main': false,
 		'serialNo': 636,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.117,
-				'y': 0.5459,
-				'z': - 0.8297
+				'x': - 0.6952,
+				'y': 0.7132,
+				'z': - 0.0901
 			},
 			'orthogVtr': {
-				'x': 0.8009,
-				'y': - 0.5459,
-				'z': - 0.2462
+				'x': 0.4146,
+				'y': 0.2954,
+				'z': - 0.8607
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24775,20 +19551,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '16',
 		'bsNo': '840',
-		'serialNo': 637,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 637,
+		'label': {
 			'vtr': {
-				'x': 0.4551,
-				'y': 0.2999,
-				'z': 0.8384
+				'x': 0.5792,
+				'y': 0.1529,
+				'z': 0.8007
 			},
 			'orthogVtr': {
-				'x': - 0.6808,
-				'y': 0.7241,
-				'z': 0.1105
+				'x': - 0.5789,
+				'y': 0.7687,
+				'z': 0.2719
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24800,20 +19576,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5987',
-		'serialNo': 638,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 638,
+		'label': {
 			'vtr': {
-				'x': 0.9205,
-				'y': - 0.1561,
-				'z': 0.3581
+				'x': 0.7073,
+				'y': 0.3062,
+				'z': 0.6371
 			},
 			'orthogVtr': {
-				'x': 0.1045,
-				'y': - 0.7848,
-				'z': - 0.6108
+				'x': 0.5983,
+				'y': - 0.7393,
+				'z': - 0.3089
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24825,20 +19601,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7074',
-		'serialNo': 639,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 639,
+		'label': {
 			'vtr': {
-				'x': - 0.3916,
-				'y': - 0.4579,
-				'z': - 0.7981
+				'x': - 0.2058,
+				'y': - 0.4668,
+				'z': - 0.86
 			},
 			'orthogVtr': {
-				'x': - 0.9137,
-				'y': 0.0911,
-				'z': 0.3961
+				'x': - 0.9725,
+				'y': 0,
+				'z': 0.2328
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24852,18 +19628,18 @@ let allStars =
 		'bsNo': '6920',
 		'main': false,
 		'serialNo': 640,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6238,
-				'y': - 0.2659,
-				'z': 0.735
+				'x': 0.7642,
+				'y': - 0.2261,
+				'z': 0.6041
 			},
 			'orthogVtr': {
-				'x': - 0.7811,
-				'y': - 0.1777,
-				'z': 0.5986
+				'x': - 0.6444,
+				'y': - 0.2261,
+				'z': 0.7305
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24875,20 +19651,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '7',
 		'bsNo': '6118',
-		'serialNo': 641,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 641,
+		'label': {
 			'vtr': {
-				'x': 0.927,
-				'y': - 0.185,
-				'z': 0.3261
+				'x': 0.8979,
+				'y': - 0.3629,
+				'z': 0.2491
 			},
 			'orthogVtr': {
-				'x': - 0.0581,
-				'y': - 0.9302,
-				'z': - 0.3625
+				'x': - 0.2379,
+				'y': - 0.8762,
+				'z': - 0.4192
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8365
 		}
 	},
 	{
@@ -24900,20 +19676,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '11',
 		'bsNo': '6023',
-		'serialNo': 642,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 642,
+		'label': {
 			'vtr': {
-				'x': - 0.3945,
-				'y': 0.501,
-				'z': - 0.7703
+				'x': 0.2195,
+				'y': - 0.5891,
+				'z': 0.7777
 			},
 			'orthogVtr': {
-				'x': 0.858,
-				'y': 0.501,
-				'z': - 0.1136
+				'x': - 0.9185,
+				'y': - 0.3936,
+				'z': - 0.0389
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -24925,9 +19701,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '93',
 		'bsNo': '5264',
-		'serialNo': 643,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 643,
+		'label': {
 			'vtr': {
 				'x': 0.5095,
 				'y': 0,
@@ -24938,7 +19714,7 @@ let allStars =
 				'y': - 0.9997,
 				'z': 0.013
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -24952,7 +19728,7 @@ let allStars =
 		'bsNo': '8316',
 		'main': false,
 		'serialNo': 644,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.0706,
 				'y': - 0.2873,
@@ -24963,7 +19739,7 @@ let allStars =
 				'y': 0.43,
 				'z': 0.0628
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -24975,9 +19751,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '75',
 		'bsNo': '2973',
-		'serialNo': 645,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 645,
+		'label': {
 			'vtr': {
 				'x': 0.2122,
 				'y': 0.876,
@@ -24988,7 +19764,7 @@ let allStars =
 				'y': 0,
 				'z': 0.4399
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25000,20 +19776,20 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '43',
 		'bsNo': '4983',
-		'serialNo': 646,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 646,
+		'label': {
 			'vtr': {
-				'x': 0.5416,
-				'y': 0.7356,
-				'z': 0.407
+				'x': 0.5054,
+				'y': 0.4915,
+				'z': 0.7092
 			},
 			'orthogVtr': {
-				'x': 0.0132,
-				'y': - 0.4915,
-				'z': 0.8708
+				'x': - 0.1951,
+				'y': - 0.7356,
+				'z': 0.6488
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25025,20 +19801,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '6163',
-		'serialNo': 647,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 647,
+		'label': {
 			'vtr': {
-				'x': - 0.6504,
-				'y': 0.1992,
-				'z': 0.733
+				'x': 0.4499,
+				'y': 0.1524,
+				'z': 0.88
 			},
 			'orthogVtr': {
-				'x': 0.7564,
-				'y': 0.0825,
-				'z': 0.6488
+				'x': 0.8904,
+				'y': - 0.1524,
+				'z': - 0.4289
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25052,18 +19828,18 @@ let allStars =
 		'bsNo': '8335',
 		'main': false,
 		'serialNo': 648,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0629,
-				'y': 0.4603,
-				'z': - 0.8856
+				'x': - 0.7301,
+				'y': 0.6384,
+				'z': - 0.2437
 			},
 			'orthogVtr': {
-				'x': 0.8361,
-				'y': - 0.4603,
-				'z': - 0.2986
+				'x': 0.4122,
+				'y': 0.127,
+				'z': - 0.9022
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25074,20 +19850,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '1',
 		'bsNo': '5168',
-		'serialNo': 649,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 649,
+		'label': {
 			'vtr': {
-				'x': 0.1019,
-				'y': 0.4653,
-				'z': 0.8793
+				'x': - 0.2794,
+				'y': 0.7737,
+				'z': 0.5686
 			},
 			'orthogVtr': {
-				'x': 0.6555,
-				'y': - 0.6963,
-				'z': 0.2925
+				'x': 0.6016,
+				'y': - 0.3205,
+				'z': 0.7317
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25099,20 +19875,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '77',
-		'serialNo': 650,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 650,
+		'label': {
 			'vtr': {
-				'x': - 0.7997,
-				'y': - 0.3544,
-				'z': - 0.4846
+				'x': - 0.7016,
+				'y': - 0.3014,
+				'z': - 0.6457
 			},
 			'orthogVtr': {
-				'x': - 0.4245,
-				'y': - 0.2368,
-				'z': 0.8739
+				'x': - 0.5724,
+				'y': - 0.3014,
+				'z': 0.7626
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8535
 		}
 	},
 	{
@@ -25123,20 +19899,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '285',
-		'serialNo': 651,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 651,
+		'label': {
 			'vtr': {
-				'x': 0.2726,
-				'y': - 0.0354,
-				'z': - 0.9615
+				'x': 0.4546,
+				'y': - 0.045,
+				'z': - 0.8895
 			},
 			'orthogVtr': {
-				'x': 0.9602,
-				'y': - 0.0529,
-				'z': 0.2741
+				'x': 0.8886,
+				'y': - 0.045,
+				'z': 0.4565
 			},
-			'minZoom': 1.8
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25148,9 +19924,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '',
 		'bsNo': '721',
-		'serialNo': 652,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 652,
+		'label': {
 			'vtr': {
 				'x': 0.8248,
 				'y': 0.5603,
@@ -25161,7 +19937,7 @@ let allStars =
 				'y': 0.3744,
 				'z': - 0.9113
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25173,9 +19949,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '91',
 		'bsNo': '8841',
-		'serialNo': 653,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 653,
+		'label': {
 			'vtr': {
 				'x': - 0.1538,
 				'y': 0.1927,
@@ -25186,7 +19962,7 @@ let allStars =
 				'y': 0.9687,
 				'z': - 0.1629
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25198,9 +19974,9 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '56',
 		'bsNo': '6581',
-		'serialNo': 654,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 654,
+		'label': {
 			'vtr': {
 				'x': - 0.8385,
 				'y': 0.5416,
@@ -25211,7 +19987,7 @@ let allStars =
 				'y': 0.8105,
 				'z': 0.2274
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25223,20 +19999,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '8',
 		'bsNo': '4785',
-		'serialNo': 655,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 655,
+		'label': {
 			'vtr': {
-				'x': 0.2373,
-				'y': 0.4176,
-				'z': - 0.8771
+				'x': - 0.1107,
+				'y': - 0.2877,
+				'z': 0.9513
 			},
 			'orthogVtr': {
-				'x': 0.6256,
-				'y': 0.625,
-				'z': 0.4669
+				'x': - 0.6599,
+				'y': - 0.6945,
+				'z': - 0.2868
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25248,20 +20024,20 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '4674',
-		'serialNo': 656,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 656,
+		'label': {
 			'vtr': {
-				'x': 0.0845,
-				'y': 0,
-				'z': 0.9964
+				'x': - 0.7674,
+				'y': 0.1528,
+				'z': 0.6227
 			},
 			'orthogVtr': {
-				'x': 0.9794,
-				'y': - 0.1838,
-				'z': - 0.0831
+				'x': 0.6145,
+				'y': - 0.1021,
+				'z': 0.7823
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25273,20 +20049,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '89',
 		'bsNo': '811',
-		'serialNo': 657,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 657,
+		'label': {
 			'vtr': {
-				'x': - 0.6592,
-				'y': 0,
-				'z': - 0.752
+				'x': - 0.2172,
+				'y': 0.8075,
+				'z': - 0.5484
 			},
 			'orthogVtr': {
-				'x': - 0.1792,
-				'y': - 0.9712,
-				'z': 0.1571
+				'x': - 0.6477,
+				'y': - 0.5396,
+				'z': - 0.5379
 			},
-			'minZoom': 0.5
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25297,20 +20073,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6143',
-		'serialNo': 658,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 658,
+		'label': {
 			'vtr': {
-				'x': 0.3391,
-				'y': 0.6833,
-				'z': 0.6467
+				'x': 0.8688,
+				'y': 0.1603,
+				'z': 0.4685
 			},
 			'orthogVtr': {
-				'x': 0.8896,
-				'y': - 0.4565,
-				'z': 0.0159
+				'x': 0.3892,
+				'y': - 0.806,
+				'z': - 0.446
 			},
-			'minZoom': 1.8
+			'minZoom': 1.8707
 		}
 	},
 	{
@@ -25321,20 +20097,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '31',
 		'bsNo': '3275',
-		'serialNo': 659,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 659,
+		'label': {
 			'vtr': {
-				'x': 0.2878,
-				'y': - 0.516,
-				'z': - 0.8068
+				'x': 0.715,
+				'y': - 0.1424,
+				'z': - 0.6845
 			},
 			'orthogVtr': {
-				'x': 0.8562,
-				'y': 0.516,
-				'z': - 0.0247
+				'x': 0.552,
+				'y': 0.7158,
+				'z': 0.4277
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25346,20 +20122,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '47',
 		'bsNo': '1261',
-		'serialNo': 660,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 660,
+		'label': {
 			'vtr': {
-				'x': - 0.3621,
-				'y': 0.6374,
-				'z': 0.6801
+				'x': - 0.9351,
+				'y': 0.3541,
+				'z': - 0.0129
 			},
 			'orthogVtr': {
-				'x': - 0.8827,
-				'y': 0,
-				'z': - 0.4699
+				'x': - 0.1893,
+				'y': - 0.53,
+				'z': - 0.8266
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25373,18 +20149,18 @@ let allStars =
 		'labelAngle': 0,
 		'main': false,
 		'serialNo': 661,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6001,
-				'y': 0,
-				'z': - 0.7999
+				'x': - 0.9295,
+				'y': - 0.138,
+				'z': - 0.3421
 			},
 			'orthogVtr': {
-				'x': 0.7748,
-				'y': 0.2484,
-				'z': - 0.5813
+				'x': 0.3108,
+				'y': 0.2065,
+				'z': - 0.9278
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25395,20 +20171,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4889',
-		'serialNo': 662,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 662,
+		'label': {
 			'vtr': {
-				'x': - 0.653,
-				'y': 0.6344,
-				'z': - 0.4136
+				'x': - 0.6105,
+				'y': 0.5395,
+				'z': - 0.5798
 			},
 			'orthogVtr': {
-				'x': - 0.1535,
-				'y': 0.4239,
-				'z': 0.8926
+				'x': - 0.278,
+				'y': 0.5395,
+				'z': 0.7948
 			},
-			'minZoom': 1.8
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25419,20 +20195,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '58',
 		'bsNo': '1454',
-		'serialNo': 663,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 663,
+		'label': {
 			'vtr': {
-				'x': 0.7127,
-				'y': - 0.6247,
-				'z': - 0.3192
+				'x': 0.9538,
+				'y': - 0.2875,
+				'z': 0.0873
 			},
 			'orthogVtr': {
-				'x': 0.6502,
-				'y': 0.4174,
-				'z': 0.6349
+				'x': 0.1447,
+				'y': 0.6941,
+				'z': 0.7052
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25444,20 +20220,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '69',
 		'bsNo': '1679',
-		'serialNo': 664,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 664,
+		'label': {
 			'vtr': {
-				'x': 0.9511,
-				'y': - 0.1928,
-				'z': 0.2412
+				'x': 0.9146,
+				'y': 0.3782,
+				'z': 0.1433
 			},
 			'orthogVtr': {
-				'x': 0.2227,
-				'y': 0.9694,
-				'z': - 0.1031
+				'x': - 0.3433,
+				'y': 0.9132,
+				'z': - 0.2197
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25471,18 +20247,18 @@ let allStars =
 		'bsNo': '8334',
 		'main': false,
 		'serialNo': 665,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.2304,
-				'y': - 0.1844,
-				'z': 0.9555
+				'x': - 0.0531,
+				'y': - 0.2676,
+				'z': 0.9621
 			},
 			'orthogVtr': {
-				'x': - 0.8863,
-				'y': 0.4451,
-				'z': - 0.1279
+				'x': - 0.9142,
+				'y': 0.4006,
+				'z': 0.061
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25493,20 +20269,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '88',
 		'bsNo': '1458',
-		'serialNo': 666,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 666,
+		'label': {
 			'vtr': {
-				'x': 0.812,
-				'y': - 0.5468,
-				'z': 0.204
+				'x': - 0.2994,
+				'y': - 0.9093,
+				'z': - 0.2891
 			},
 			'orthogVtr': {
-				'x': 0.4668,
-				'y': 0.8183,
-				'z': 0.3353
+				'x': 0.8875,
+				'y': - 0.3766,
+				'z': 0.2655
 			},
-			'minZoom': 0.5
+			'minZoom': 1.888
 		}
 	},
 	{
@@ -25520,18 +20296,18 @@ let allStars =
 		'bsNo': '8417',
 		'main': false,
 		'serialNo': 667,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6818,
-				'y': 0.419,
-				'z': - 0.5997
+				'x': - 0.8419,
+				'y': 0.2373,
+				'z': 0.4847
 			},
 			'orthogVtr': {
-				'x': 0.6288,
-				'y': - 0.0833,
-				'z': - 0.7731
+				'x': - 0.3892,
+				'y': 0.3552,
+				'z': - 0.8499
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25543,20 +20319,20 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1338',
-		'serialNo': 668,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 668,
+		'label': {
 			'vtr': {
-				'x': - 0.3948,
-				'y': 0.4408,
-				'z': - 0.8061
+				'x': 0.3413,
+				'y': 0.6233,
+				'z': - 0.7035
 			},
 			'orthogVtr': {
-				'x': - 0.8775,
-				'y': - 0.4408,
-				'z': 0.1888
+				'x': - 0.8997,
+				'y': 0,
+				'z': - 0.4365
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25568,20 +20344,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '65',
 		'bsNo': '3572',
-		'serialNo': 669,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 669,
+		'label': {
 			'vtr': {
-				'x': 0.0031,
-				'y': 0.9601,
-				'z': 0.2797
+				'x': 0.5093,
+				'y': - 0.5438,
+				'z': - 0.667
 			},
 			'orthogVtr': {
-				'x': - 0.7233,
-				'y': - 0.191,
-				'z': 0.6636
+				'x': 0.5136,
+				'y': 0.8139,
+				'z': - 0.2715
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25593,20 +20369,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '42',
 		'bsNo': '335',
-		'serialNo': 670,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 670,
+		'label': {
 			'vtr': {
-				'x': 0.7509,
-				'y': - 0.5635,
-				'z': 0.3443
+				'x': 0.7097,
+				'y': - 0.4793,
+				'z': 0.5164
 			},
 			'orthogVtr': {
-				'x': - 0.1375,
-				'y': 0.3766,
-				'z': 0.9161
+				'x': - 0.2813,
+				'y': 0.4793,
+				'z': 0.8314
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25617,9 +20393,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1008',
-		'serialNo': 671,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 671,
+		'label': {
 			'vtr': {
 				'x': - 0.7678,
 				'y': 0,
@@ -25630,7 +20406,7 @@ let allStars =
 				'y': - 0.7314,
 				'z': 0.5237
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25642,9 +20418,9 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '110',
 		'bsNo': '510',
-		'serialNo': 672,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 672,
+		'label': {
 			'vtr': {
 				'x': - 0.2281,
 				'y': 0.9681,
@@ -25655,7 +20431,7 @@ let allStars =
 				'y': - 0.1926,
 				'z': - 0.8911
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25667,20 +20443,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '9',
 		'bsNo': '1542',
-		'serialNo': 673,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 673,
+		'label': {
 			'vtr': {
-				'x': - 0.7909,
-				'y': - 0.1534,
-				'z': - 0.5924
+				'x': - 0.1338,
+				'y': - 0.3703,
+				'z': - 0.9192
 			},
 			'orthogVtr': {
-				'x': 0.6018,
-				'y': - 0.3703,
-				'z': - 0.7076
+				'x': 0.9848,
+				'y': - 0.1534,
+				'z': - 0.0815
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25692,20 +20468,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '19',
 		'bsNo': '1088',
-		'serialNo': 674,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 674,
+		'label': {
 			'vtr': {
-				'x': - 0.5095,
-				'y': - 0.8592,
-				'z': 0.0466
+				'x': - 0.3709,
+				'y': - 0.9121,
+				'z': 0.1747
 			},
 			'orthogVtr': {
-				'x': 0.6606,
-				'y': - 0.3559,
-				'z': 0.661
+				'x': 0.7473,
+				'y': - 0.1814,
+				'z': 0.6392
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25716,20 +20492,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6546',
-		'serialNo': 675,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 675,
+		'label': {
 			'vtr': {
-				'x': - 0.7939,
-				'y': - 0.4339,
-				'z': - 0.4259
+				'x': - 0.1348,
+				'y': - 0.766,
+				'z': - 0.6286
 			},
 			'orthogVtr': {
-				'x': - 0.6033,
-				'y': 0.6494,
-				'z': 0.463
+				'x': - 0.988,
+				'y': 0.1524,
+				'z': 0.0262
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9055
 		}
 	},
 	{
@@ -25741,20 +20517,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '49',
 		'bsNo': '1320',
-		'serialNo': 676,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 676,
+		'label': {
 			'vtr': {
-				'x': 0.6842,
-				'y': - 0.6985,
-				'z': 0.2098
+				'x': - 0.4435,
+				'y': - 0.8214,
+				'z': - 0.3588
 			},
 			'orthogVtr': {
-				'x': 0.5882,
-				'y': 0.6985,
-				'z': 0.4075
+				'x': 0.7858,
+				'y': - 0.5488,
+				'z': 0.2852
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25766,20 +20542,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '71',
 		'bsNo': '294',
-		'serialNo': 677,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 677,
+		'label': {
 			'vtr': {
-				'x': - 0.0773,
-				'y': 0.9713,
-				'z': 0.225
+				'x': 0.2285,
+				'y': - 0.9149,
+				'z': 0.3327
 			},
 			'orthogVtr': {
-				'x': - 0.2957,
-				'y': 0.1932,
-				'z': - 0.9355
+				'x': 0.203,
+				'y': 0.379,
+				'z': 0.9029
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25791,20 +20567,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '94',
 		'bsNo': '1497',
-		'serialNo': 678,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 678,
+		'label': {
 			'vtr': {
-				'x': 0.0584,
-				'y': 0.9029,
-				'z': 0.4259
+				'x': 0.418,
+				'y': 0.7654,
+				'z': 0.4892
 			},
 			'orthogVtr': {
-				'x': - 0.9514,
-				'y': 0.1796,
-				'z': - 0.2503
+				'x': - 0.8566,
+				'y': 0.5114,
+				'z': - 0.0682
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25816,20 +20592,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5683',
-		'serialNo': 679,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 679,
+		'label': {
 			'vtr': {
-				'x': 0.89,
-				'y': - 0.2564,
-				'z': 0.3771
+				'x': 0.9019,
+				'y': - 0.3722,
+				'z': 0.2194
 			},
 			'orthogVtr': {
-				'x': 0.1486,
-				'y': - 0.6189,
-				'z': - 0.7713
+				'x': - 0.0279,
+				'y': - 0.557,
+				'z': - 0.83
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25843,7 +20619,7 @@ let allStars =
 		'bsNo': '7343',
 		'main': false,
 		'serialNo': 680,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.0669,
 				'y': - 0.6963,
@@ -25854,7 +20630,7 @@ let allStars =
 				'y': - 0.1385,
 				'z': 0.2252
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25866,20 +20642,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4942',
-		'serialNo': 681,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 681,
+		'label': {
 			'vtr': {
-				'x': 0.2922,
-				'y': 0,
-				'z': 0.9564
+				'x': 0.5503,
+				'y': - 0.246,
+				'z': 0.7979
 			},
 			'orthogVtr': {
-				'x': 0.7326,
-				'y': - 0.6428,
-				'z': - 0.2238
+				'x': 0.565,
+				'y': - 0.5939,
+				'z': - 0.5728
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25891,20 +20667,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '10',
 		'bsNo': '8916',
-		'serialNo': 682,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 682,
+		'label': {
 			'vtr': {
-				'x': - 0.0832,
-				'y': 0.9745,
-				'z': - 0.2083
+				'x': - 0.1749,
+				'y': 0.7026,
+				'z': 0.6898
 			},
 			'orthogVtr': {
-				'x': 0.1548,
-				'y': - 0.1938,
-				'z': - 0.9687
+				'x': 0.0168,
+				'y': 0.7026,
+				'z': - 0.7114
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25915,20 +20691,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '90',
 		'bsNo': '1473',
-		'serialNo': 683,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 683,
+		'label': {
 			'vtr': {
-				'x': - 0.9057,
-				'y': - 0.1904,
-				'z': - 0.3787
+				'x': - 0.2898,
+				'y': - 0.9018,
+				'z': - 0.3205
 			},
 			'orthogVtr': {
-				'x': 0.2567,
-				'y': - 0.9574,
-				'z': - 0.1324
+				'x': 0.8957,
+				'y': - 0.3736,
+				'z': 0.2413
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25940,20 +20716,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '87',
 		'bsNo': '813',
-		'serialNo': 684,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 684,
+		'label': {
 			'vtr': {
-				'x': 0.131,
-				'y': 0.9093,
-				'z': 0.395
+				'x': 0.477,
+				'y': 0.5468,
+				'z': 0.6881
 			},
 			'orthogVtr': {
-				'x': - 0.6625,
-				'y': 0.3766,
-				'z': - 0.6474
+				'x': - 0.4781,
+				'y': 0.8184,
+				'z': - 0.3189
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9231
 		}
 	},
 	{
@@ -25967,31 +20743,18 @@ let allStars =
 		'bsNo': '7948',
 		'main': true,
 		'serialNo': 685,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5684,
-				'y': 0.7985,
-				'z': 0.1982
+				'x': - 0.7226,
+				'y': 0.5335,
+				'z': 0.4396
 			},
 			'orthogVtr': {
-				'x': 0.5158,
-				'y': 0.5335,
-				'z': - 0.6703
-			},
-			'minZoom': 1.3
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5684,
+				'x': 0.259,
 				'y': 0.7985,
-				'z': 0.1982
+				'z': - 0.5434
 			},
-			'orthogVtr': {
-				'x': 0.5158,
-				'y': 0.5335,
-				'z': - 0.6703
-			},
-			'minZoom': 1.3
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -26004,18 +20767,18 @@ let allStars =
 		'bsNo': '7740',
 		'main': false,
 		'serialNo': 686,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9081,
-				'y': 0.1073,
-				'z': 0.4047
+				'x': - 0.2645,
+				'y': - 0.389,
+				'z': 0.8824
 			},
 			'orthogVtr': {
-				'x': - 0.2887,
-				'y': 0.5396,
-				'z': - 0.7909
+				'x': - 0.9155,
+				'y': 0.389,
+				'z': - 0.1029
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26027,20 +20790,20 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8787',
-		'serialNo': 687,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 687,
+		'label': {
 			'vtr': {
-				'x': - 0.0906,
-				'y': 0.1417,
-				'z': 0.9858
+				'x': - 0.352,
+				'y': - 0.1417,
+				'z': 0.9252
 			},
 			'orthogVtr': {
-				'x': 0.7009,
+				'x': 0.6129,
 				'y': 0.7123,
-				'z': - 0.0379
+				'z': 0.3422
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26052,20 +20815,20 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '4104',
-		'serialNo': 688,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 688,
+		'label': {
 			'vtr': {
-				'x': 0.0604,
-				'y': - 0.6051,
-				'z': 0.7939
+				'x': 0.5434,
+				'y': - 0.8393,
+				'z': 0.0188
 			},
 			'orthogVtr': {
-				'x': 0.6132,
-				'y': - 0.6051,
-				'z': - 0.5078
+				'x': 0.2905,
+				'y': 0.1669,
+				'z': - 0.9422
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26077,20 +20840,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '32',
 		'bsNo': '8167',
-		'serialNo': 689,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 689,
+		'label': {
 			'vtr': {
-				'x': 0.0354,
-				'y': - 0.8846,
-				'z': - 0.4649
+				'x': 0.5763,
+				'y': - 0.1868,
+				'z': - 0.7956
 			},
 			'orthogVtr': {
-				'x': - 0.6694,
-				'y': - 0.3664,
-				'z': 0.6462
+				'x': - 0.3425,
+				'y': - 0.9391,
+				'z': - 0.0276
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26102,20 +20865,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '29',
 		'bsNo': '8454',
-		'serialNo': 690,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 690,
+		'label': {
 			'vtr': {
-				'x': 0.6258,
-				'y': - 0.7725,
-				'z': - 0.1076
+				'x': 0.6601,
+				'y': - 0.6953,
+				'z': - 0.2844
 			},
 			'orthogVtr': {
-				'x': - 0.2374,
-				'y': - 0.32,
-				'z': 0.9172
+				'x': - 0.1107,
+				'y': - 0.4646,
+				'z': 0.8786
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26126,20 +20889,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '45',
 		'bsNo': '6492',
-		'serialNo': 691,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 691,
+		'label': {
 			'vtr': {
-				'x': 0.6071,
-				'y': - 0.7209,
-				'z': - 0.3341
+				'x': 0.8616,
+				'y': - 0.4817,
+				'z': - 0.1602
 			},
 			'orthogVtr': {
-				'x': - 0.7857,
-				'y': - 0.4817,
-				'z': - 0.3882
+				'x': - 0.4935,
+				'y': - 0.7209,
+				'z': - 0.4865
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26150,20 +20913,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3751',
-		'serialNo': 692,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 692,
+		'label': {
 			'vtr': {
-				'x': - 0.5264,
-				'y': - 0.1405,
-				'z': - 0.8385
+				'x': - 0.9785,
+				'y': - 0.1076,
+				'z': 0.176
 			},
 			'orthogVtr': {
-				'x': 0.8411,
-				'y': 0.0582,
-				'z': - 0.5378
+				'x': - 0.1645,
+				'y': - 0.1076,
+				'z': - 0.9805
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26175,20 +20938,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '69',
 		'bsNo': '1392',
-		'serialNo': 693,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 693,
+		'label': {
 			'vtr': {
-				'x': - 0.8493,
+				'x': 0.6796,
 				'y': 0.512,
-				'z': - 0.1287
+				'z': 0.5254
 			},
 			'orthogVtr': {
-				'x': - 0.3838,
-				'y': - 0.7662,
-				'z': - 0.5154
+				'x': - 0.6378,
+				'y': 0.7662,
+				'z': 0.0783
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9409
 		}
 	},
 	{
@@ -26200,9 +20963,9 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '17',
 		'bsNo': '8576',
-		'serialNo': 694,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 694,
+		'label': {
 			'vtr': {
 				'x': 0.4953,
 				'y': 0.8456,
@@ -26213,7 +20976,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.928
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26224,20 +20987,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4180',
-		'serialNo': 695,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 695,
+		'label': {
 			'vtr': {
-				'x': - 0.828,
-				'y': 0.5528,
-				'z': - 0.0938
+				'x': - 0.5862,
+				'y': 0.5208,
+				'z': - 0.6206
 			},
 			'orthogVtr': {
-				'x': - 0.184,
-				'y': - 0.11,
-				'z': 0.9768
+				'x': - 0.613,
+				'y': 0.2157,
+				'z': 0.7601
 			},
-			'minZoom': 1.8
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26249,20 +21012,20 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '6',
 		'bsNo': '1756',
-		'serialNo': 696,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 696,
+		'label': {
 			'vtr': {
-				'x': - 0.8408,
-				'y': - 0.541,
-				'z': - 0.0184
+				'x': - 0.5798,
+				'y': - 0.8096,
+				'z': 0.091
 			},
 			'orthogVtr': {
-				'x': 0.5148,
-				'y': - 0.8096,
-				'z': 0.282
+				'x': 0.7973,
+				'y': - 0.541,
+				'z': 0.2676
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26274,9 +21037,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '8',
 		'bsNo': '6147',
-		'serialNo': 697,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 697,
+		'label': {
 			'vtr': {
 				'x': - 0.1071,
 				'y': 0.9581,
@@ -26287,7 +21050,7 @@ let allStars =
 				'y': 0,
 				'z': 0.374
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26299,20 +21062,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4552',
-		'serialNo': 698,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 698,
+		'label': {
 			'vtr': {
-				'x': 0.3762,
-				'y': - 0.5861,
-				'z': 0.7175
+				'x': - 0.5537,
+				'y': 0.813,
+				'z': 0.1802
 			},
 			'orthogVtr': {
-				'x': 0.4145,
-				'y': - 0.5861,
-				'z': - 0.6961
+				'x': 0.0826,
+				'y': - 0.1617,
+				'z': 0.9834
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26324,20 +21087,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '33',
 		'bsNo': '8418',
-		'serialNo': 699,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 699,
+		'label': {
 			'vtr': {
-				'x': 0.3555,
-				'y': - 0.3717,
-				'z': - 0.8576
+				'x': 0.4821,
+				'y': 0.6868,
+				'z': - 0.544
 			},
 			'orthogVtr': {
-				'x': - 0.3746,
-				'y': - 0.8973,
-				'z': 0.2336
+				'x': 0.1851,
+				'y': - 0.6868,
+				'z': - 0.7029
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26348,20 +21111,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '10',
 		'bsNo': '1101',
-		'serialNo': 700,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 700,
+		'label': {
 			'vtr': {
-				'x': - 0.3156,
-				'y': 0.9238,
-				'z': - 0.2165
+				'x': 0.5785,
+				'y': - 0.7071,
+				'z': 0.4066
 			},
 			'orthogVtr': {
-				'x': - 0.7498,
-				'y': - 0.3827,
-				'z': - 0.5398
+				'x': 0.5719,
+				'y': 0.7071,
+				'z': 0.4158
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26373,20 +21136,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '17',
 		'bsNo': '8965',
-		'serialNo': 701,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 701,
+		'label': {
 			'vtr': {
-				'x': - 0.2232,
-				'y': 0.1418,
-				'z': 0.9644
+				'x': 0.456,
+				'y': - 0.4039,
+				'z': - 0.7931
 			},
 			'orthogVtr': {
-				'x': - 0.6528,
-				'y': 0.713,
-				'z': - 0.2559
+				'x': 0.5177,
+				'y': - 0.6044,
+				'z': 0.6055
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9588
 		}
 	},
 	{
@@ -26401,29 +21164,16 @@ let allStars =
 		'labelAngle': 80,
 		'main': true,
 		'serialNo': 702,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3962,
-				'y': 0.2091,
-				'z': - 0.894
+				'x': - 0.7049,
+				'y': 0.0414,
+				'z': - 0.7081
 			},
 			'orthogVtr': {
-				'x': 0.9104,
-				'y': 0.0369,
-				'z': 0.4121
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.3962,
-				'y': 0.2091,
-				'z': - 0.894
-			},
-			'orthogVtr': {
-				'x': 0.9104,
-				'y': 0.0369,
-				'z': 0.4121
+				'x': 0.6992,
+				'y': 0.2083,
+				'z': - 0.6839
 			},
 			'minZoom': 0.5
 		}
@@ -26438,20 +21188,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '68',
 		'bsNo': '1389',
-		'serialNo': 703,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 703,
+		'label': {
 			'vtr': {
-				'x': 0.4963,
-				'y': 0.7287,
-				'z': 0.4719
+				'x': 0.6953,
+				'y': 0.5285,
+				'z': 0.4872
 			},
 			'orthogVtr': {
-				'x': - 0.7819,
-				'y': 0.6114,
-				'z': - 0.1218
+				'x': - 0.6117,
+				'y': 0.7909,
+				'z': 0.0151
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26463,20 +21213,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '7',
 		'bsNo': '3454',
-		'serialNo': 704,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 704,
+		'label': {
 			'vtr': {
-				'x': - 0.7473,
-				'y': - 0.1948,
-				'z': 0.6353
+				'x': - 0.3239,
+				'y': - 0.9223,
+				'z': 0.2107
 			},
 			'orthogVtr': {
-				'x': 0.1098,
-				'y': - 0.9791,
-				'z': - 0.171
+				'x': 0.6824,
+				'y': - 0.382,
+				'z': - 0.6233
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26488,20 +21238,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '35',
 		'bsNo': '2091',
-		'serialNo': 705,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 705,
+		'label': {
 			'vtr': {
-				'x': 0.1989,
-				'y': 0.682,
-				'z': 0.7037
+				'x': 0.8336,
+				'y': 0.3863,
+				'z': 0.3947
 			},
 			'orthogVtr': {
-				'x': - 0.98,
-				'y': 0.1357,
-				'z': 0.1455
+				'x': - 0.5523,
+				'y': 0.5782,
+				'z': 0.6005
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26514,18 +21264,18 @@ let allStars =
 		'bsNo': '4259',
 		'main': false,
 		'serialNo': 706,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0989,
-				'y': 0.3478,
-				'z': 0.9323
+				'x': - 0.1897,
+				'y': 0.1773,
+				'z': 0.9657
 			},
 			'orthogVtr': {
-				'x': - 0.4754,
-				'y': - 0.8396,
-				'z': 0.2628
+				'x': - 0.447,
+				'y': - 0.8913,
+				'z': 0.0758
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26539,18 +21289,18 @@ let allStars =
 		'bsNo': '4471',
 		'main': false,
 		'serialNo': 707,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0403,
-				'y': - 0.8314,
-				'z': 0.5543
+				'x': - 0.0831,
+				'y': - 0.3826,
+				'z': 0.9202
 			},
 			'orthogVtr': {
-				'x': 0.0891,
-				'y': - 0.5555,
-				'z': - 0.8267
+				'x': 0.0517,
+				'y': - 0.9238,
+				'z': - 0.3795
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26561,9 +21311,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5358',
-		'serialNo': 708,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 708,
+		'label': {
 			'vtr': {
 				'x': - 0.5791,
 				'y': 0,
@@ -26574,7 +21324,7 @@ let allStars =
 				'y': 0.5524,
 				'z': 0.4828
 			},
-			'minZoom': 1.8
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26586,20 +21336,20 @@ let allStars =
 		'labelAngle': 40,
 		'desigNo': '19',
 		'bsNo': '1145',
-		'serialNo': 709,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 709,
+		'label': {
 			'vtr': {
-				'x': 0.4922,
-				'y': 0.5848,
-				'z': 0.6447
+				'x': 0.108,
+				'y': 0.8406,
+				'z': 0.5308
 			},
 			'orthogVtr': {
-				'x': - 0.7116,
-				'y': 0.697,
-				'z': - 0.0889
+				'x': - 0.8585,
+				'y': 0.3482,
+				'z': - 0.3766
 			},
-			'minZoom': 0.5
+			'minZoom': 4
 		}
 	},
 	{
@@ -26611,20 +21361,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '73',
 		'bsNo': '718',
-		'serialNo': 710,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 710,
+		'label': {
 			'vtr': {
-				'x': - 0.1182,
-				'y': 0.9889,
-				'z': 0.0899
+				'x': 0.617,
+				'y': - 0.1929,
+				'z': 0.763
 			},
 			'orthogVtr': {
-				'x': - 0.6056,
-				'y': 0,
-				'z': - 0.7958
+				'x': 0.0022,
+				'y': 0.9699,
+				'z': 0.2435
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26635,9 +21385,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4537',
-		'serialNo': 711,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 711,
+		'label': {
 			'vtr': {
 				'x': 0.5327,
 				'y': - 0.2445,
@@ -26648,7 +21398,7 @@ let allStars =
 				'y': 0.3659,
 				'z': - 0.5858
 			},
-			'minZoom': 1.8
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26660,20 +21410,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '280',
-		'serialNo': 712,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 712,
+		'label': {
 			'vtr': {
-				'x': 0.5134,
-				'y': 0.8556,
-				'z': 0.0656
+				'x': 0.1527,
+				'y': 0.6169,
+				'z': - 0.7721
 			},
 			'orthogVtr': {
-				'x': - 0.1594,
-				'y': 0.1702,
-				'z': - 0.9724
+				'x': - 0.5154,
+				'y': - 0.6169,
+				'z': - 0.5948
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26685,20 +21435,20 @@ let allStars =
 		'constell': 'Crv',
 		'desigNo': '8',
 		'bsNo': '4775',
-		'serialNo': 713,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 713,
+		'label': {
 			'vtr': {
-				'x': - 0.0351,
-				'y': 0.5333,
-				'z': 0.8452
+				'x': - 0.2443,
+				'y': 0.9414,
+				'z': 0.2325
 			},
 			'orthogVtr': {
-				'x': 0.3104,
-				'y': - 0.7981,
-				'z': 0.5164
+				'x': 0.1947,
+				'y': - 0.1873,
+				'z': 0.9628
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26710,9 +21460,9 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '5',
 		'bsNo': '7747',
-		'serialNo': 714,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 714,
+		'label': {
 			'vtr': {
 				'x': - 0.7131,
 				'y': 0.3737,
@@ -26723,7 +21473,7 @@ let allStars =
 				'y': 0.9022,
 				'z': - 0.0537
 			},
-			'minZoom': 0.5
+			'minZoom': 1.977
 		}
 	},
 	{
@@ -26735,20 +21485,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3457',
-		'serialNo': 715,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 715,
+		'label': {
 			'vtr': {
-				'x': - 0.2239,
-				'y': 0.4645,
-				'z': - 0.8568
+				'x': 0.8884,
+				'y': - 0.418,
+				'z': 0.1896
 			},
 			'orthogVtr': {
-				'x': - 0.9189,
-				'y': 0.1924,
-				'z': 0.3445
+				'x': 0.3243,
+				'y': 0.2793,
+				'z': - 0.9038
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9953
 		}
 	},
 	{
@@ -26759,20 +21509,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '71',
 		'bsNo': '7884',
-		'serialNo': 716,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 716,
+		'label': {
 			'vtr': {
-				'x': 0.7557,
-				'y': 0.1951,
-				'z': - 0.6252
+				'x': 0.3047,
+				'y': 0.9237,
+				'z': - 0.2321
 			},
 			'orthogVtr': {
-				'x': 0.1385,
-				'y': - 0.9806,
-				'z': - 0.1386
+				'x': 0.7053,
+				'y': - 0.3826,
+				'z': - 0.5968
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9953
 		}
 	},
 	{
@@ -26785,20 +21535,20 @@ let allStars =
 		'labelAngle': 180,
 		'desigNo': '10',
 		'bsNo': '5997',
-		'serialNo': 717,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 717,
+		'label': {
 			'vtr': {
-				'x': 0.8838,
-				'y': 0,
-				'z': 0.4678
+				'x': 0.6299,
+				'y': - 0.7767,
+				'z': - 0.0024
 			},
 			'orthogVtr': {
-				'x': 0.1669,
-				'y': - 0.9341,
-				'z': - 0.3154
+				'x': - 0.6421,
+				'y': - 0.519,
+				'z': - 0.5642
 			},
-			'minZoom': 1.3
+			'minZoom': 1.9953
 		}
 	},
 	{
@@ -26810,20 +21560,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '5339',
-		'serialNo': 718,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 718,
+		'label': {
 			'vtr': {
-				'x': 0.4429,
-				'y': 0.0212,
-				'z': 0.8963
+				'x': 0.6085,
+				'y': 0,
+				'z': 0.7936
 			},
 			'orthogVtr': {
-				'x': 0.8924,
-				'y': - 0.1068,
-				'z': - 0.4384
+				'x': 0.7888,
+				'y': - 0.1089,
+				'z': - 0.6049
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9953
 		}
 	},
 	{
@@ -26835,20 +21585,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '51',
 		'bsNo': '5733',
-		'serialNo': 719,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 719,
+		'label': {
 			'vtr': {
-				'x': - 0.5758,
-				'y': 0.3043,
-				'z': - 0.7588
+				'x': - 0.1183,
+				'y': 0.6612,
+				'z': - 0.7408
 			},
 			'orthogVtr': {
-				'x': 0.6489,
-				'y': 0.7347,
-				'z': - 0.1977
+				'x': 0.8595,
+				'y': 0.4418,
+				'z': 0.2572
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9953
 		}
 	},
 	{
@@ -26860,9 +21610,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '54',
 		'bsNo': '1496',
-		'serialNo': 720,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 720,
+		'label': {
 			'vtr': {
 				'x': - 0.6173,
 				'y': - 0.7831,
@@ -26873,7 +21623,7 @@ let allStars =
 				'y': - 0.5232,
 				'z': 0.4561
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -26885,20 +21635,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '119',
 		'bsNo': '1845',
-		'serialNo': 721,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 721,
+		'label': {
 			'vtr': {
-				'x': 0.3457,
-				'y': 0.8756,
-				'z': 0.3374
+				'x': 0.676,
+				'y': 0.6701,
+				'z': 0.3065
 			},
 			'orthogVtr': {
-				'x': - 0.9318,
-				'y': 0.3627,
-				'z': 0.0137
+				'x': - 0.7286,
+				'y': 0.6701,
+				'z': 0.1417
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -26910,20 +21660,20 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4599',
-		'serialNo': 722,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 722,
+		'label': {
 			'vtr': {
-				'x': - 0.8736,
-				'y': 0.439,
-				'z': 0.2101
+				'x': - 0.7339,
+				'y': 0.3722,
+				'z': 0.5682
 			},
 			'orthogVtr': {
-				'x': 0.1912,
-				'y': - 0.0873,
-				'z': 0.9777
+				'x': 0.511,
+				'y': - 0.2487,
+				'z': 0.8229
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -26935,20 +21685,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5528',
-		'serialNo': 723,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 723,
+		'label': {
 			'vtr': {
-				'x': - 0.7696,
-				'y': 0.1412,
-				'z': - 0.6228
+				'x': - 0.825,
+				'y': 0.2769,
+				'z': - 0.4927
 			},
 			'orthogVtr': {
-				'x': - 0.36,
-				'y': 0.7097,
-				'z': 0.6056
+				'x': - 0.2029,
+				'y': 0.6685,
+				'z': 0.7155
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -26960,20 +21710,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '37',
 		'bsNo': '1087',
-		'serialNo': 724,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 724,
+		'label': {
 			'vtr': {
-				'x': - 0.8127,
-				'y': 0.5537,
-				'z': 0.1815
+				'x': - 0.5842,
+				'y': 0.6531,
+				'z': 0.4818
 			},
 			'orthogVtr': {
-				'x': - 0.4354,
-				'y': - 0.3699,
-				'z': - 0.8207
+				'x': - 0.7132,
+				'y': - 0.1299,
+				'z': - 0.6888
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -26985,20 +21735,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '44',
 		'bsNo': '2219',
-		'serialNo': 725,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 725,
+		'label': {
 			'vtr': {
-				'x': - 0.1599,
-				'y': 0.8537,
-				'z': 0.4956
+				'x': - 0.349,
+				'y': 0.8042,
+				'z': 0.4811
 			},
 			'orthogVtr': {
-				'x': - 0.9852,
-				'y': - 0.1698,
-				'z': - 0.0253
+				'x': - 0.935,
+				'y': - 0.3331,
+				'z': - 0.1215
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -27009,20 +21759,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '12',
 		'bsNo': '3484',
-		'serialNo': 726,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 726,
+		'label': {
 			'vtr': {
-				'x': - 0.5327,
-				'y': - 0.54,
-				'z': 0.6517
-			},
-			'orthogVtr': {
 				'x': 0.5446,
 				'y': - 0.8081,
 				'z': - 0.2244
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.5327,
+				'y': 0.54,
+				'z': - 0.6517
+			},
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -27034,9 +21784,9 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '53',
 		'bsNo': '6446',
-		'serialNo': 727,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 727,
+		'label': {
 			'vtr': {
 				'x': - 0.7234,
 				'y': 0.6894,
@@ -27047,7 +21797,7 @@ let allStars =
 				'y': 0.6894,
 				'z': 0.2725
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -27061,18 +21811,18 @@ let allStars =
 		'bsNo': '3773',
 		'main': false,
 		'serialNo': 728,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3114,
-				'y': - 0.9213,
-				'z': - 0.2331
+				'x': - 0.5919,
+				'y': - 0.766,
+				'z': 0.2509
 			},
 			'orthogVtr': {
-				'x': 0.5993,
-				'y': 0,
-				'z': - 0.8005
+				'x': 0.3253,
+				'y': - 0.5118,
+				'z': - 0.7951
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0137
 		}
 	},
 	{
@@ -27083,20 +21833,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4888',
-		'serialNo': 729,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 729,
+		'label': {
 			'vtr': {
-				'x': 0.234,
-				'y': 0,
-				'z': 0.9722
+				'x': 0.7405,
+				'y': - 0.5451,
+				'z': 0.3933
 			},
 			'orthogVtr': {
-				'x': 0.7342,
-				'y': - 0.6555,
-				'z': - 0.1767
+				'x': 0.2134,
+				'y': - 0.3642,
+				'z': - 0.9065
 			},
-			'minZoom': 1.8
+			'minZoom': 2.0324
 		}
 	},
 	{
@@ -27108,20 +21858,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5396',
-		'serialNo': 730,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 730,
+		'label': {
 			'vtr': {
-				'x': 0.5705,
-				'y': - 0.7014,
-				'z': - 0.4273
+				'x': 0.6765,
+				'y': - 0.6879,
+				'z': - 0.2629
 			},
 			'orthogVtr': {
-				'x': - 0.5994,
-				'y': 0,
-				'z': - 0.8004
+				'x': - 0.4766,
+				'y': - 0.1368,
+				'z': - 0.8684
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0324
 		}
 	},
 	{
@@ -27133,20 +21883,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '6745',
-		'serialNo': 731,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 731,
+		'label': {
 			'vtr': {
-				'x': 0.1555,
-				'y': - 0.435,
-				'z': - 0.8869
+				'x': 0.678,
+				'y': - 0.3136,
+				'z': - 0.6648
 			},
 			'orthogVtr': {
-				'x': - 0.9876,
-				'y': - 0.0865,
-				'z': - 0.1307
+				'x': - 0.7348,
+				'y': - 0.3136,
+				'z': - 0.6014
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0324
 		}
 	},
 	{
@@ -27158,20 +21908,20 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '4',
 		'bsNo': '2854',
-		'serialNo': 732,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 732,
+		'label': {
 			'vtr': {
-				'x': 0.0586,
-				'y': 0.988,
-				'z': 0.143
+				'x': 0.8019,
+				'y': 0.5489,
+				'z': - 0.2358
 			},
 			'orthogVtr': {
-				'x': - 0.9253,
-				'y': 0,
-				'z': 0.3791
+				'x': - 0.4654,
+				'y': 0.8215,
+				'z': 0.3295
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0324
 		}
 	},
 	{
@@ -27185,7 +21935,7 @@ let allStars =
 		'bsNo': '6872',
 		'main': false,
 		'serialNo': 733,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.9403,
 				'y': 0.3093,
@@ -27196,7 +21946,7 @@ let allStars =
 				'y': 0.7468,
 				'z': - 0.5759
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0324
 		}
 	},
 	{
@@ -27208,9 +21958,9 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5797',
-		'serialNo': 734,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 734,
+		'label': {
 			'vtr': {
 				'x': 0.9044,
 				'y': - 0.2816,
@@ -27221,7 +21971,7 @@ let allStars =
 				'y': - 0.6798,
 				'z': - 0.7318
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27232,20 +21982,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '5',
 		'bsNo': '8572',
-		'serialNo': 735,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 735,
+		'label': {
 			'vtr': {
-				'x': 0.0905,
-				'y': 0.2571,
-				'z': - 0.9622
+				'x': - 0.2144,
+				'y': 0.475,
+				'z': - 0.8535
 			},
 			'orthogVtr': {
-				'x': 0.7787,
-				'y': - 0.6206,
-				'z': - 0.0926
+				'x': 0.754,
+				'y': - 0.475,
+				'z': - 0.4537
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27256,20 +22006,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3696',
-		'serialNo': 736,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 736,
+		'label': {
 			'vtr': {
-				'x': - 0.5166,
-				'y': - 0.1045,
-				'z': 0.8498
+				'x': - 0.6538,
+				'y': 0,
+				'z': 0.7567
 			},
 			'orthogVtr': {
-				'x': 0.7543,
-				'y': - 0.5252,
-				'z': 0.3939
+				'x': 0.639,
+				'y': - 0.5355,
+				'z': 0.5522
 			},
-			'minZoom': 1.8
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27280,9 +22030,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3836',
-		'serialNo': 737,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 737,
+		'label': {
 			'vtr': {
 				'x': - 0.8275,
 				'y': 0.3613,
@@ -27293,7 +22043,7 @@ let allStars =
 				'y': - 0.5408,
 				'z': 0.8195
 			},
-			'minZoom': 1.8
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27305,20 +22055,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5260',
-		'serialNo': 738,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 738,
+		'label': {
 			'vtr': {
-				'x': 0.7953,
-				'y': - 0.5808,
-				'z': 0.1738
+				'x': - 0.2278,
+				'y': 0.5808,
+				'z': 0.7815
 			},
 			'orthogVtr': {
-				'x': - 0.0828,
+				'x': 0.7664,
 				'y': - 0.3881,
-				'z': - 0.9179
+				'z': 0.5118
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27330,9 +22080,9 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '30',
 		'bsNo': '163',
-		'serialNo': 739,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 739,
+		'label': {
 			'vtr': {
 				'x': 0.3435,
 				'y': - 0.3334,
@@ -27343,7 +22093,7 @@ let allStars =
 				'y': 0.8048,
 				'z': 0.4548
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27355,20 +22105,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '4',
 		'bsNo': '2387',
-		'serialNo': 740,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 740,
+		'label': {
 			'vtr': {
-				'x': 0.8544,
-				'y': - 0.5098,
-				'z': 0.1008
+				'x': 0.9361,
+				'y': - 0.3511,
+				'z': 0.0197
 			},
 			'orthogVtr': {
-				'x': 0.5031,
-				'y': 0.7629,
-				'z': - 0.406
+				'x': 0.3267,
+				'y': 0.8477,
+				'z': - 0.4179
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27380,9 +22130,9 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '2015',
-		'serialNo': 741,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 741,
+		'label': {
 			'vtr': {
 				'x': 0.945,
 				'y': 0.1573,
@@ -27393,7 +22143,7 @@ let allStars =
 				'y': 0.3797,
 				'z': - 0.8657
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27405,20 +22155,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '49',
 		'bsNo': '6498',
-		'serialNo': 742,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 742,
+		'label': {
 			'vtr': {
-				'x': - 0.9185,
-				'y': - 0.3817,
-				'z': - 0.1037
+				'x': - 0.8174,
+				'y': 0.5541,
+				'z': - 0.1575
 			},
 			'orthogVtr': {
-				'x': - 0.3694,
-				'y': 0.9215,
-				'z': - 0.1201
+				'x': 0.5584,
+				'y': 0.8293,
+				'z': 0.0195
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27432,7 +22182,7 @@ let allStars =
 		'bsNo': '343',
 		'main': false,
 		'serialNo': 743,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5852,
 				'y': 0.2182,
@@ -27443,7 +22193,7 @@ let allStars =
 				'y': - 0.5267,
 				'z': - 0.599
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27457,29 +22207,16 @@ let allStars =
 		'bsNo': '7056',
 		'main': true,
 		'serialNo': 744,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0736,
-				'y': 0.7769,
-				'z': - 0.6254
+				'x': - 0.12,
+				'y': 0.7921,
+				'z': - 0.5985
 			},
 			'orthogVtr': {
-				'x': 0.9851,
-				'y': - 0.1545,
-				'z': - 0.0761
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.0736,
-				'y': 0.7769,
-				'z': - 0.6254
-			},
-			'orthogVtr': {
-				'x': 0.9851,
-				'y': - 0.1545,
-				'z': - 0.0761
+				'x': 0.9805,
+				'y': 0,
+				'z': - 0.1966
 			},
 			'minZoom': 0.5
 		}
@@ -27493,20 +22230,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '29',
 		'bsNo': '154',
-		'serialNo': 745,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 745,
+		'label': {
 			'vtr': {
-				'x': 0.3619,
-				'y': - 0.3179,
-				'z': 0.8763
+				'x': 0.5044,
+				'y': - 0.5875,
+				'z': 0.6328
 			},
 			'orthogVtr': {
-				'x': - 0.4443,
-				'y': 0.7676,
-				'z': 0.462
+				'x': - 0.272,
+				'y': 0.5875,
+				'z': 0.7622
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27518,20 +22255,20 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '3340',
-		'serialNo': 746,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 746,
+		'label': {
 			'vtr': {
-				'x': 0.8311,
-				'y': - 0.1993,
-				'z': 0.5192
+				'x': 0.7093,
+				'y': - 0.2116,
+				'z': 0.6723
 			},
 			'orthogVtr': {
-				'x': 0.5422,
-				'y': 0.0826,
-				'z': - 0.8362
+				'x': 0.6939,
+				'y': 0.0421,
+				'z': - 0.7188
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27542,20 +22279,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '111',
 		'bsNo': '7069',
-		'serialNo': 747,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 747,
+		'label': {
 			'vtr': {
-				'x': - 0.4898,
-				'y': - 0.7899,
-				'z': 0.3691
+				'x': - 0.6461,
+				'y': - 0.6717,
+				'z': 0.3625
 			},
 			'orthogVtr': {
-				'x': - 0.8494,
-				'y': 0.5278,
-				'z': 0.0024
+				'x': - 0.7375,
+				'y': 0.6717,
+				'z': - 0.0697
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27566,20 +22303,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '9',
 		'bsNo': '8313',
-		'serialNo': 748,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 748,
+		'label': {
 			'vtr': {
-				'x': 0.5153,
-				'y': - 0.7933,
-				'z': - 0.3243
+				'x': 0.0182,
+				'y': - 0.8815,
+				'z': 0.4719
 			},
 			'orthogVtr': {
-				'x': - 0.3225,
-				'y': - 0.5301,
-				'z': 0.7842
+				'x': - 0.6076,
+				'y': 0.3651,
+				'z': 0.7053
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0512
 		}
 	},
 	{
@@ -27591,20 +22328,20 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '15',
 		'bsNo': '4737',
-		'serialNo': 749,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 749,
+		'label': {
 			'vtr': {
-				'x': 0.0675,
-				'y': 0.3374,
-				'z': - 0.939
+				'x': 0.2101,
+				'y': 0.172,
+				'z': 0.9624
 			},
 			'orthogVtr': {
-				'x': 0.4793,
-				'y': 0.8144,
-				'z': 0.3271
+				'x': - 0.436,
+				'y': - 0.8646,
+				'z': 0.2497
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27616,20 +22353,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '57',
 		'bsNo': '951',
-		'serialNo': 750,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 750,
+		'label': {
 			'vtr': {
-				'x': 0.4938,
-				'y': - 0.8693,
-				'z': 0.0222
+				'x': - 0.2261,
+				'y': - 0.7824,
+				'z': - 0.5803
 			},
 			'orthogVtr': {
-				'x': 0.6019,
-				'y': 0.3601,
-				'z': 0.7128
+				'x': 0.7449,
+				'y': - 0.5228,
+				'z': 0.4145
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27641,20 +22378,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '6855',
-		'serialNo': 751,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 751,
+		'label': {
 			'vtr': {
-				'x': - 0.2926,
-				'y': 0.4411,
-				'z': 0.8484
+				'x': - 0.7738,
+				'y': 0.2653,
+				'z': 0.5752
 			},
 			'orthogVtr': {
-				'x': 0.9548,
-				'y': 0.1827,
-				'z': 0.2343
+				'x': 0.6313,
+				'y': 0.397,
+				'z': 0.6662
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27665,20 +22402,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '15',
 		'bsNo': '2560',
-		'serialNo': 752,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 752,
+		'label': {
 			'vtr': {
-				'x': - 0.5698,
-				'y': - 0.4841,
-				'z': - 0.664
+				'x': - 0.9243,
+				'y': - 0.2911,
+				'z': - 0.2467
 			},
 			'orthogVtr': {
-				'x': 0.8109,
-				'y': - 0.2005,
-				'z': - 0.5497
+				'x': 0.3577,
+				'y': - 0.4357,
+				'z': - 0.826
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27690,20 +22427,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '13',
 		'bsNo': '3492',
-		'serialNo': 753,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 753,
+		'label': {
 			'vtr': {
-				'x': - 0.6522,
-				'y': - 0.5528,
-				'z': 0.5187
+				'x': - 0.467,
+				'y': - 0.8273,
+				'z': 0.3124
 			},
 			'orthogVtr': {
-				'x': 0.3544,
-				'y': - 0.8273,
-				'z': - 0.436
+				'x': 0.577,
+				'y': - 0.5528,
+				'z': - 0.6013
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27717,18 +22454,18 @@ let allStars =
 		'bsNo': '7314',
 		'main': false,
 		'serialNo': 754,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8116,
-				'y': - 0.5559,
-				'z': 0.1796
+				'x': 0.8863,
+				'y': 0.1534,
+				'z': - 0.437
 			},
 			'orthogVtr': {
-				'x': - 0.5236,
-				'y': - 0.5559,
-				'z': 0.6456
+				'x': 0.3839,
+				'y': - 0.7711,
+				'z': 0.508
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27739,20 +22476,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '2',
 		'bsNo': '5686',
-		'serialNo': 755,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 755,
+		'label': {
 			'vtr': {
-				'x': - 0.3252,
-				'y': 0.8642,
-				'z': 0.3839
+				'x': - 0.7695,
+				'y': 0.6111,
+				'z': - 0.1856
 			},
 			'orthogVtr': {
-				'x': 0.763,
-				'y': 0,
-				'z': 0.6464
+				'x': 0.3095,
+				'y': 0.6111,
+				'z': 0.7285
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27764,20 +22501,20 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '3223',
-		'serialNo': 756,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 756,
+		'label': {
 			'vtr': {
-				'x': - 0.5946,
-				'y': - 0.1392,
-				'z': 0.7919
+				'x': 0.6496,
+				'y': - 0.3567,
+				'z': 0.6714
 			},
 			'orthogVtr': {
-				'x': 0.7806,
-				'y': - 0.3361,
-				'z': 0.527
+				'x': 0.7355,
+				'y': 0.071,
+				'z': - 0.6739
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27791,29 +22528,16 @@ let allStars =
 		'bsNo': '1544',
 		'main': true,
 		'serialNo': 757,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9285,
-				'y': - 0.1927,
-				'z': - 0.3175
+				'x': - 0.9005,
+				'y': 0.378,
+				'z': - 0.215
 			},
 			'orthogVtr': {
-				'x': 0.2312,
-				'y': - 0.9689,
-				'z': - 0.0881
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9463,
-				'y': 0.1927,
-				'z': - 0.2596
-			},
-			'orthogVtr': {
-				'x': - 0.1417,
-				'y': - 0.9689,
-				'z': - 0.2029
+				'x': - 0.3236,
+				'y': - 0.9127,
+				'z': - 0.2497
 			},
 			'minZoom': 0.5
 		}
@@ -27826,20 +22550,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2435',
-		'serialNo': 758,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 758,
+		'label': {
 			'vtr': {
-				'x': 0.1227,
-				'y': - 0.602,
-				'z': 0.789
+				'x': - 0.0724,
+				'y': - 0.5904,
+				'z': 0.8039
 			},
 			'orthogVtr': {
-				'x': 0.9881,
-				'y': 0,
-				'z': - 0.1537
+				'x': 0.9931,
+				'y': - 0.1174,
+				'z': 0.0032
 			},
-			'minZoom': 1.8
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27851,20 +22575,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '9',
 		'bsNo': '8305',
-		'serialNo': 759,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 759,
+		'label': {
 			'vtr': {
-				'x': 0.4534,
-				'y': 0.8392,
-				'z': 0.3001
+				'x': 0.2077,
+				'y': 0.7754,
+				'z': 0.5964
 			},
 			'orthogVtr': {
-				'x': 0.5519,
-				'y': 0,
-				'z': - 0.8339
+				'x': 0.6834,
+				'y': 0.3212,
+				'z': - 0.6556
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0701
 		}
 	},
 	{
@@ -27879,29 +22603,16 @@ let allStars =
 		'labelAngle': 180,
 		'main': true,
 		'serialNo': 760,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9894,
-				'y': 0,
-				'z': 0.145
-			},
-			'orthogVtr': {
 				'x': - 0.1448,
 				'y': - 0.0598,
 				'z': 0.9877
 			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9894,
-				'y': 0,
-				'z': 0.145
-			},
 			'orthogVtr': {
-				'x': - 0.1448,
-				'y': - 0.0598,
-				'z': 0.9877
+				'x': - 0.9894,
+				'y': 0,
+				'z': - 0.145
 			},
 			'minZoom': 0.5
 		}
@@ -27915,9 +22626,9 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '2106',
-		'serialNo': 761,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 761,
+		'label': {
 			'vtr': {
 				'x': - 0.5594,
 				'y': - 0.6788,
@@ -27928,7 +22639,7 @@ let allStars =
 				'y': - 0.4535,
 				'z': 0.3275
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -27940,20 +22651,20 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '4',
 		'bsNo': '1705',
-		'serialNo': 762,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 762,
+		'label': {
 			'vtr': {
-				'x': - 0.7244,
-				'y': - 0.6892,
-				'z': 0.0141
+				'x': - 0.4162,
+				'y': - 0.9005,
+				'z': 0.1262
 			},
 			'orthogVtr': {
-				'x': 0.6614,
-				'y': - 0.6892,
-				'z': 0.2958
+				'x': 0.8883,
+				'y': - 0.373,
+				'z': 0.2679
 			},
-			'minZoom': 0.6
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -27965,9 +22676,9 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '191',
-		'serialNo': 763,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 763,
+		'label': {
 			'vtr': {
 				'x': - 0.7198,
 				'y': - 0.3813,
@@ -27978,7 +22689,7 @@ let allStars =
 				'y': - 0.3813,
 				'z': 0.808
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -27990,9 +22701,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '61',
 		'bsNo': '1560',
-		'serialNo': 764,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 764,
+		'label': {
 			'vtr': {
 				'x': 0.3419,
 				'y': - 0.9197,
@@ -28003,7 +22714,7 @@ let allStars =
 				'y': 0.381,
 				'z': 0.2287
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28015,20 +22726,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '41',
 		'bsNo': '7447',
-		'serialNo': 765,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 765,
+		'label': {
 			'vtr': {
-				'x': 0.8949,
-				'y': 0.195,
-				'z': - 0.4014
+				'x': - 0.4984,
+				'y': 0.8313,
+				'z': 0.2461
 			},
 			'orthogVtr': {
-				'x': 0.1688,
-				'y': - 0.9806,
-				'z': - 0.1001
+				'x': 0.7622,
+				'y': 0.5554,
+				'z': - 0.3326
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28040,20 +22751,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5285',
-		'serialNo': 766,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 766,
+		'label': {
 			'vtr': {
-				'x': - 0.3164,
-				'y': 0.6945,
-				'z': 0.6462
+				'x': - 0.5606,
+				'y': 0.7517,
+				'z': 0.3473
 			},
 			'orthogVtr': {
-				'x': 0.7011,
-				'y': - 0.2877,
-				'z': 0.6525
+				'x': 0.5267,
+				'y': 0,
+				'z': 0.8501
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28065,20 +22776,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '126',
-		'serialNo': 767,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 767,
+		'label': {
 			'vtr': {
-				'x': 0.7224,
-				'y': 0.3226,
-				'z': 0.6116
+				'x': 0.6064,
+				'y': 0.2534,
+				'z': 0.7537
 			},
 			'orthogVtr': {
-				'x': 0.5236,
-				'y': 0.3226,
-				'z': - 0.7885
+				'x': 0.6545,
+				'y': 0.3793,
+				'z': - 0.6541
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28090,20 +22801,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '20',
 		'bsNo': '2596',
-		'serialNo': 768,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 768,
+		'label': {
 			'vtr': {
-				'x': 0.2599,
-				'y': - 0.9375,
-				'z': 0.2313
+				'x': 0.0722,
+				'y': - 0.9559,
+				'z': 0.2847
 			},
 			'orthogVtr': {
-				'x': 0.9366,
-				'y': 0.1865,
-				'z': - 0.2966
+				'x': 0.9693,
+				'y': 0,
+				'z': - 0.2458
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28115,20 +22826,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '65',
 		'bsNo': '649',
-		'serialNo': 769,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 769,
+		'label': {
 			'vtr': {
-				'x': - 0.1295,
-				'y': 0.9879,
-				'z': 0.0856
+				'x': 0.5592,
+				'y': - 0.378,
+				'z': 0.7378
 			},
 			'orthogVtr': {
-				'x': - 0.5516,
-				'y': 0,
-				'z': - 0.8341
+				'x': 0.0915,
+				'y': 0.9127,
+				'z': 0.3983
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28140,20 +22851,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '35',
 		'bsNo': '1052',
-		'serialNo': 770,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 770,
+		'label': {
 			'vtr': {
-				'x': 0.7194,
-				'y': - 0.6176,
-				'z': - 0.3178
+				'x': 0.4481,
+				'y': - 0.6685,
+				'z': - 0.5936
 			},
 			'orthogVtr': {
-				'x': 0.5659,
-				'y': 0.2558,
-				'z': 0.7838
+				'x': 0.7981,
+				'y': 0,
+				'z': 0.6025
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28164,20 +22875,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '37',
 		'bsNo': '1256',
-		'serialNo': 771,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 771,
+		'label': {
 			'vtr': {
+				'x': 0.6301,
+				'y': 0.5146,
+				'z': 0.5814
+			},
+			'orthogVtr': {
 				'x': - 0.6377,
 				'y': 0.7702,
 				'z': 0.0094
 			},
-			'orthogVtr': {
-				'x': - 0.6301,
-				'y': - 0.5146,
-				'z': - 0.5814
-			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28189,20 +22900,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '29',
 		'bsNo': '3188',
-		'serialNo': 772,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 772,
+		'label': {
 			'vtr': {
-				'x': - 0.6173,
-				'y': 0.7061,
-				'z': 0.3469
+				'x': 0.1369,
+				'y': 0.9794,
+				'z': - 0.1484
 			},
 			'orthogVtr': {
-				'x': - 0.5772,
-				'y': - 0.7061,
-				'z': 0.4102
+				'x': - 0.8339,
+				'y': 0.1948,
+				'z': 0.5164
 			},
-			'minZoom': 0.5
+			'minZoom': 2.0893
 		}
 	},
 	{
@@ -28213,20 +22924,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4293',
-		'serialNo': 773,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 773,
+		'label': {
 			'vtr': {
-				'x': - 0.4845,
-				'y': 0.283,
-				'z': 0.8278
+				'x': - 0.699,
+				'y': 0.6831,
+				'z': 0.2116
 			},
 			'orthogVtr': {
-				'x': 0.504,
-				'y': - 0.6831,
-				'z': 0.5285
+				'x': 0.0138,
+				'y': - 0.283,
+				'z': 0.959
 			},
-			'minZoom': 1.8
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28238,20 +22949,20 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '2256',
-		'serialNo': 774,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 774,
+		'label': {
 			'vtr': {
-				'x': - 0.5182,
-				'y': - 0.6798,
-				'z': 0.5189
+				'x': - 0.3418,
+				'y': - 0.7554,
+				'z': 0.559
 			},
 			'orthogVtr': {
-				'x': 0.8531,
-				'y': - 0.4543,
-				'z': 0.2568
+				'x': 0.9378,
+				'y': - 0.3129,
+				'z': 0.1506
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28262,20 +22973,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '102',
 		'bsNo': '6787',
-		'serialNo': 775,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 775,
+		'label': {
 			'vtr': {
-				'x': - 0.9991,
-				'y': 0,
-				'z': 0.0415
+				'x': 0.839,
+				'y': - 0.5193,
+				'z': 0.1628
 			},
 			'orthogVtr': {
-				'x': - 0.0148,
-				'y': 0.9347,
-				'z': - 0.3551
+				'x': - 0.5428,
+				'y': - 0.7772,
+				'z': 0.3183
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28287,20 +22998,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '30',
 		'bsNo': '9089',
-		'serialNo': 776,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 776,
+		'label': {
 			'vtr': {
-				'x': - 0.047,
-				'y': - 0.5526,
-				'z': 0.8321
+				'x': - 0.0905,
+				'y': - 0.919,
+				'z': 0.3838
 			},
 			'orthogVtr': {
-				'x': 0.0926,
-				'y': 0.827,
-				'z': 0.5545
+				'x': 0.0509,
+				'y': 0.3806,
+				'z': 0.9233
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28312,20 +23023,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '30',
 		'bsNo': '2782',
-		'serialNo': 777,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 777,
+		'label': {
 			'vtr': {
-				'x': 0.2273,
-				'y': 0.8374,
-				'z': - 0.4971
+				'x': - 0.814,
+				'y': - 0.3469,
+				'z': 0.4659
 			},
 			'orthogVtr': {
-				'x': - 0.9239,
-				'y': 0.3469,
-				'z': 0.1618
+				'x': 0.4925,
+				'y': - 0.8374,
+				'z': 0.2371
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28339,18 +23050,18 @@ let allStars =
 		'bsNo': '7623',
 		'main': false,
 		'serialNo': 778,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1162,
-				'y': 0.8011,
-				'z': 0.5871
+				'x': 0.8798,
+				'y': 0.4538,
+				'z': - 0.1416
 			},
 			'orthogVtr': {
-				'x': 0.9041,
-				'y': 0.1594,
-				'z': - 0.3964
+				'x': 0.2387,
+				'y': - 0.6792,
+				'z': - 0.6941
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1086
 		}
 	},
 	{
@@ -28362,9 +23073,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '51',
 		'bsNo': '4963',
-		'serialNo': 779,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 779,
+		'label': {
 			'vtr': {
 				'x': - 0.3168,
 				'y': 0.3808,
@@ -28375,7 +23086,7 @@ let allStars =
 				'y': 0.9194,
 				'z': 0.3921
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1281
 		}
 	},
 	{
@@ -28387,20 +23098,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '8937',
-		'serialNo': 780,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 780,
+		'label': {
 			'vtr': {
-				'x': - 0.0072,
-				'y': - 0.1543,
-				'z': - 0.988
+				'x': - 0.3495,
+				'y': - 0.5593,
+				'z': - 0.7517
 			},
 			'orthogVtr': {
-				'x': - 0.6183,
-				'y': - 0.7758,
-				'z': 0.1257
+				'x': - 0.5101,
+				'y': - 0.5593,
+				'z': 0.6534
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1281
 		}
 	},
 	{
@@ -28411,20 +23122,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '99',
 		'bsNo': '8906',
-		'serialNo': 781,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 781,
+		'label': {
 			'vtr': {
-				'x': 0.1437,
-				'y': 0,
-				'z': - 0.9896
+				'x': - 0.1441,
+				'y': - 0.6621,
+				'z': - 0.7354
 			},
 			'orthogVtr': {
-				'x': - 0.3474,
-				'y': - 0.9364,
-				'z': - 0.0504
+				'x': - 0.3472,
+				'y': - 0.6621,
+				'z': 0.6641
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1281
 		}
 	},
 	{
@@ -28438,7 +23149,7 @@ let allStars =
 		'bsNo': '7750',
 		'main': false,
 		'serialNo': 782,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.6742,
 				'y': 0.2079,
@@ -28449,7 +23160,7 @@ let allStars =
 				'y': 0.0414,
 				'z': - 0.6823
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1281
 		}
 	},
 	{
@@ -28460,20 +23171,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '110',
 		'bsNo': '5601',
-		'serialNo': 783,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 783,
+		'label': {
 			'vtr': {
-				'x': 0.584,
-				'y': - 0.5552,
-				'z': 0.5922
+				'x': 0.4909,
+				'y': - 0.7067,
+				'z': 0.5096
 			},
 			'orthogVtr': {
-				'x': - 0.4197,
-				'y': - 0.831,
-				'z': - 0.3652
+				'x': - 0.5256,
+				'y': - 0.7067,
+				'z': - 0.4737
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28487,7 +23198,7 @@ let allStars =
 		'bsNo': '1876',
 		'main': false,
 		'serialNo': 784,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.8172,
 				'y': 0.548,
@@ -28498,7 +23209,7 @@ let allStars =
 				'y': 0.8201,
 				'z': 0.0779
 			},
-			'minZoom': 3.7
+			'minZoom': 3.2
 		}
 	},
 	{
@@ -28509,20 +23220,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '8',
 		'bsNo': '2298',
-		'serialNo': 785,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 785,
+		'label': {
 			'vtr': {
-				'x': - 0.0086,
-				'y': - 0.9968,
-				'z': - 0.0794
+				'x': - 0.6969,
+				'y': 0.7048,
+				'z': 0.1321
 			},
 			'orthogVtr': {
-				'x': 0.9942,
-				'y': 0,
-				'z': - 0.1075
+				'x': - 0.7091,
+				'y': - 0.7048,
+				'z': 0.0199
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28536,18 +23247,18 @@ let allStars =
 		'bsNo': '2047',
 		'main': false,
 		'serialNo': 786,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0069,
-				'y': 0.938,
-				'z': 0.3465
+				'x': 0.1883,
+				'y': 0.92,
+				'z': 0.3438
 			},
 			'orthogVtr': {
-				'x': - 0.9998,
-				'y': 0,
-				'z': - 0.0199
+				'x': - 0.9819,
+				'y': 0.183,
+				'z': 0.0481
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28559,9 +23270,9 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '8140',
-		'serialNo': 787,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 787,
+		'label': {
 			'vtr': {
 				'x': 0.4807,
 				'y': 0.5852,
@@ -28572,7 +23283,7 @@ let allStars =
 				'y': 0.1164,
 				'z': - 0.6543
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28584,20 +23295,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '40',
 		'bsNo': '6445',
-		'serialNo': 788,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 788,
+		'label': {
 			'vtr': {
-				'x': - 0.9863,
-				'y': 0,
-				'z': - 0.1649
+				'x': - 0.8531,
+				'y': 0.5182,
+				'z': 0.0604
 			},
 			'orthogVtr': {
-				'x': - 0.0594,
-				'y': 0.9328,
-				'z': 0.3556
+				'x': 0.4985,
+				'y': 0.7756,
+				'z': 0.3872
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28612,29 +23323,16 @@ let allStars =
 		'bsNo': '7479',
 		'main': true,
 		'serialNo': 789,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4335,
-				'y': 0.8934,
-				'z': - 0.1178
+				'x': 0.2242,
+				'y': 0.8784,
+				'z': - 0.4222
 			},
 			'orthogVtr': {
-				'x': 0.8049,
-				'y': 0.3252,
-				'z': - 0.4963
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4335,
-				'y': 0.8934,
-				'z': - 0.1178
-			},
-			'orthogVtr': {
-				'x': 0.8049,
-				'y': 0.3252,
-				'z': - 0.4963
+				'x': 0.8864,
+				'y': - 0.3638,
+				'z': - 0.2863
 			},
 			'minZoom': 0.5
 		}
@@ -28648,20 +23346,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '555',
-		'serialNo': 790,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 790,
+		'label': {
 			'vtr': {
-				'x': - 0.634,
-				'y': - 0.6919,
-				'z': 0.3455
+				'x': - 0.0457,
+				'y': 0.3844,
+				'z': - 0.922
 			},
 			'orthogVtr': {
-				'x': 0.4785,
-				'y': 0,
-				'z': 0.8781
+				'x': - 0.793,
+				'y': - 0.5753,
+				'z': - 0.2006
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28675,29 +23373,16 @@ let allStars =
 		'bsNo': '7488',
 		'main': true,
 		'serialNo': 791,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1294,
-				'y': - 0.9536,
-				'z': 0.2718
+				'x': - 0.394,
+				'y': - 0.7929,
+				'z': 0.4648
 			},
 			'orthogVtr': {
-				'x': - 0.9029,
-				'y': 0,
-				'z': 0.4299
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.1294,
-				'y': - 0.9536,
-				'z': 0.2718
-			},
-			'orthogVtr': {
-				'x': - 0.9029,
-				'y': 0,
-				'z': 0.4299
+				'x': - 0.8226,
+				'y': 0.5298,
+				'z': 0.2064
 			},
 			'minZoom': 0.5
 		}
@@ -28711,20 +23396,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '25',
 		'bsNo': '6281',
-		'serialNo': 792,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 792,
+		'label': {
 			'vtr': {
-				'x': - 0.7707,
-				'y': 0.5469,
-				'z': - 0.3271
+				'x': - 0.951,
+				'y': - 0.192,
+				'z': - 0.2421
 			},
 			'orthogVtr': {
-				'x': 0.5743,
-				'y': 0.8185,
-				'z': 0.0153
+				'x': - 0.1388,
+				'y': 0.9655,
+				'z': - 0.2205
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28737,18 +23422,18 @@ let allStars =
 		'bsNo': '3980',
 		'main': false,
 		'serialNo': 793,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4373,
-				'y': - 0.6966,
-				'z': 0.5688
+				'x': - 0.1523,
+				'y': - 0.9851,
+				'z': - 0.0802
 			},
 			'orthogVtr': {
-				'x': 0.222,
-				'y': - 0.6966,
-				'z': - 0.6823
+				'x': 0.4662,
+				'y': 0,
+				'z': - 0.8847
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28759,20 +23444,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3145',
-		'serialNo': 794,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 794,
+		'label': {
 			'vtr': {
-				'x': - 0.7029,
-				'y': 0.5551,
-				'z': 0.4447
+				'x': - 0.4603,
+				'y': 0.8308,
+				'z': 0.3129
 			},
 			'orthogVtr': {
-				'x': - 0.4943,
-				'y': - 0.8308,
-				'z': 0.2559
+				'x': - 0.7256,
+				'y': - 0.5551,
+				'z': 0.4066
 			},
-			'minZoom': 1.8
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28784,20 +23469,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '',
 		'bsNo': '1155',
-		'serialNo': 795,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 795,
+		'label': {
 			'vtr': {
-				'x': - 0.6411,
-				'y': 0.4055,
-				'z': 0.6516
+				'x': 0.0665,
+				'y': 0.3437,
+				'z': 0.9367
 			},
 			'orthogVtr': {
-				'x': - 0.7352,
-				'y': - 0.0807,
-				'z': - 0.6731
+				'x': - 0.9731,
+				'y': 0.2297,
+				'z': - 0.0152
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1478
 		}
 	},
 	{
@@ -28808,20 +23493,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '16',
 		'bsNo': '3192',
-		'serialNo': 796,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 796,
+		'label': {
 			'vtr': {
-				'x': - 0.793,
-				'y': - 0.1841,
-				'z': 0.5807
+				'x': - 0.8475,
+				'y': 0.3612,
+				'z': 0.389
 			},
 			'orthogVtr': {
-				'x': 0.3386,
-				'y': - 0.9257,
-				'z': 0.1689
+				'x': - 0.1591,
+				'y': - 0.872,
+				'z': 0.463
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1677
 		}
 	},
 	{
@@ -28833,20 +23518,20 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '8368',
-		'serialNo': 797,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 797,
+		'label': {
 			'vtr': {
-				'x': 0.707,
-				'y': 0.5749,
-				'z': 0.412
+				'x': 0.7916,
+				'y': 0.5638,
+				'z': 0.2355
 			},
 			'orthogVtr': {
-				'x': 0.5035,
-				'y': 0,
-				'z': - 0.864
+				'x': 0.3559,
+				'y': - 0.1122,
+				'z': - 0.9278
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1677
 		}
 	},
 	{
@@ -28858,20 +23543,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '38',
 		'bsNo': '271',
-		'serialNo': 798,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 798,
+		'label': {
 			'vtr': {
-				'x': - 0.3216,
-				'y': 0.1789,
-				'z': - 0.9298
+				'x': - 0.4605,
+				'y': 0.7624,
+				'z': - 0.4545
 			},
 			'orthogVtr': {
-				'x': 0.3297,
-				'y': - 0.8994,
-				'z': - 0.2871
+				'x': 0.0058,
+				'y': - 0.5095,
+				'z': - 0.8605
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1677
 		}
 	},
 	{
@@ -28883,9 +23568,9 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '7107',
-		'serialNo': 799,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 799,
+		'label': {
 			'vtr': {
 				'x': - 0.5862,
 				'y': - 0.3579,
@@ -28896,7 +23581,7 @@ let allStars =
 				'y': 0.1482,
 				'z': 0.5756
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1677
 		}
 	},
 	{
@@ -28908,20 +23593,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '3034',
-		'serialNo': 800,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 800,
+		'label': {
 			'vtr': {
-				'x': - 0.1554,
-				'y': - 0.8305,
-				'z': 0.5349
+				'x': 0.6283,
+				'y': 0.4994,
+				'z': - 0.5965
 			},
 			'orthogVtr': {
-				'x': 0.8983,
-				'y': - 0.344,
-				'z': - 0.2732
+				'x': - 0.6606,
+				'y': 0.7474,
+				'z': - 0.07
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1677
 		}
 	},
 	{
@@ -28935,18 +23620,18 @@ let allStars =
 		'bsNo': '8146',
 		'main': false,
 		'serialNo': 801,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0036,
-				'y': - 0.6813,
-				'z': 0.7319
+				'x': 0.7666,
+				'y': - 0.5794,
+				'z': - 0.2766
 			},
 			'orthogVtr': {
-				'x': - 0.7809,
-				'y': 0.4553,
-				'z': 0.4276
+				'x': - 0.1488,
+				'y': - 0.5794,
+				'z': 0.8013
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -28958,20 +23643,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '46',
 		'bsNo': '2697',
-		'serialNo': 802,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 802,
+		'label': {
 			'vtr': {
-				'x': 0.508,
-				'y': 0.7983,
-				'z': 0.3235
+				'x': 0.156,
+				'y': 0.8641,
+				'z': 0.4785
 			},
 			'orthogVtr': {
-				'x': - 0.8186,
-				'y': 0.3307,
-				'z': 0.4695
+				'x': - 0.9507,
+				'y': 0,
+				'z': 0.31
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -28983,20 +23668,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '8863',
-		'serialNo': 803,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 803,
+		'label': {
 			'vtr': {
-				'x': 0.5362,
-				'y': 0.7017,
-				'z': - 0.4691
+				'x': 0.1747,
+				'y': 0,
+				'z': - 0.9846
 			},
 			'orthogVtr': {
-				'x': - 0.1482,
-				'y': - 0.4689,
-				'z': - 0.8707
+				'x': - 0.5282,
+				'y': - 0.844,
+				'z': - 0.0937
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29008,20 +23693,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '76',
 		'bsNo': '6526',
-		'serialNo': 804,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 804,
+		'label': {
 			'vtr': {
-				'x': - 0.2472,
-				'y': - 0.8808,
-				'z': 0.4039
+				'x': 0.2472,
+				'y': 0.8808,
+				'z': - 0.4039
 			},
 			'orthogVtr': {
-				'x': - 0.9625,
-				'y': 0.1752,
-				'z': - 0.2071
+				'x': 0.9625,
+				'y': - 0.1752,
+				'z': 0.2071
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29033,20 +23718,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '94',
 		'bsNo': '6707',
-		'serialNo': 805,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 805,
+		'label': {
 			'vtr': {
-				'x': 0.0018,
-				'y': 0.8644,
-				'z': - 0.5029
+				'x': - 0.7058,
+				'y': 0.6112,
+				'z': - 0.3582
 			},
 			'orthogVtr': {
-				'x': 1,
-				'y': 0,
-				'z': 0.0037
+				'x': 0.7084,
+				'y': 0.6112,
+				'z': - 0.353
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29058,20 +23743,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '93',
 		'bsNo': '8858',
-		'serialNo': 806,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 806,
+		'label': {
 			'vtr': {
-				'x': 0.1873,
-				'y': 0.9685,
-				'z': - 0.1642
+				'x': 0.2286,
+				'y': 0.821,
+				'z': - 0.5231
 			},
 			'orthogVtr': {
-				'x': 0.145,
-				'y': - 0.1926,
-				'z': - 0.9705
+				'x': 0.0623,
+				'y': - 0.5486,
+				'z': - 0.8338
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29083,9 +23768,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5378',
-		'serialNo': 807,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 807,
+		'label': {
 			'vtr': {
 				'x': 0.2511,
 				'y': - 0.712,
@@ -29096,7 +23781,7 @@ let allStars =
 				'y': 0.2949,
 				'z': - 0.6037
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29110,7 +23795,7 @@ let allStars =
 		'bsNo': '8819',
 		'main': false,
 		'serialNo': 808,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.155,
 				'y': 0.0959,
@@ -29121,7 +23806,7 @@ let allStars =
 				'y': - 0.2316,
 				'z': - 0.1735
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29133,20 +23818,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '2554',
-		'serialNo': 809,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 809,
+		'label': {
 			'vtr': {
-				'x': - 0.9688,
-				'y': 0.2269,
-				'z': - 0.0999
+				'x': - 0.8348,
+				'y': - 0.2269,
+				'z': 0.5017
 			},
 			'orthogVtr': {
-				'x': - 0.2117,
+				'x': 0.5353,
 				'y': - 0.5477,
-				'z': 0.8094
+				'z': 0.643
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1878
 		}
 	},
 	{
@@ -29159,18 +23844,18 @@ let allStars =
 		'bsNo': '4300',
 		'main': false,
 		'serialNo': 810,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0623,
-				'y': 0.6641,
-				'z': 0.7451
+				'x': - 0.333,
+				'y': - 0.9392,
+				'z': - 0.0841
 			},
 			'orthogVtr': {
-				'x': - 0.4087,
-				'y': - 0.6641,
-				'z': 0.6261
+				'x': 0.245,
+				'y': 0,
+				'z': - 0.9695
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29182,20 +23867,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '27',
 		'bsNo': '5868',
-		'serialNo': 811,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 811,
+		'label': {
 			'vtr': {
-				'x': 0.7345,
-				'y': 0.5511,
-				'z': 0.396
+				'x': 0.7466,
+				'y': - 0.3796,
+				'z': 0.5463
 			},
 			'orthogVtr': {
-				'x': 0.4072,
-				'y': - 0.8247,
-				'z': 0.3925
+				'x': - 0.3845,
+				'y': - 0.9164,
+				'z': - 0.1112
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29206,20 +23891,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3243',
-		'serialNo': 812,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 812,
+		'label': {
 			'vtr': {
-				'x': - 0.1636,
-				'y': - 0.6332,
-				'z': 0.7565
+				'x': 0.6505,
+				'y': - 0.7036,
+				'z': 0.2862
 			},
 			'orthogVtr': {
-				'x': 0.8916,
-				'y': - 0.4231,
-				'z': - 0.1613
+				'x': 0.6314,
+				'y': 0.2914,
+				'z': - 0.7186
 			},
-			'minZoom': 1.8
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29230,20 +23915,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '58',
 		'bsNo': '5526',
-		'serialNo': 813,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 813,
+		'label': {
 			'vtr': {
-				'x': 0.6642,
-				'y': - 0.7339,
-				'z': 0.1418
+				'x': 0.734,
+				'y': - 0.1722,
+				'z': 0.657
 			},
 			'orthogVtr': {
-				'x': - 0.3738,
-				'y': - 0.4904,
-				'z': - 0.7873
+				'x': 0.2054,
+				'y': - 0.8657,
+				'z': - 0.4564
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29255,9 +23940,9 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '3',
 		'bsNo': '8538',
-		'serialNo': 814,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 814,
+		'label': {
 			'vtr': {
 				'x': - 0.2246,
 				'y': 0.4322,
@@ -29268,7 +23953,7 @@ let allStars =
 				'y': - 0.4322,
 				'z': - 0.4192
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29282,18 +23967,18 @@ let allStars =
 		'bsNo': '2159',
 		'main': false,
 		'serialNo': 815,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9269,
-				'y': 0.37,
-				'z': 0.063
+				'x': 0.6999,
+				'y': - 0.6837,
+				'z': - 0.2065
 			},
 			'orthogVtr': {
-				'x': - 0.3736,
-				'y': 0.8934,
-				'z': 0.2497
+				'x': 0.7133,
+				'y': 0.6837,
+				'z': 0.1537
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29304,9 +23989,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '68',
 		'bsNo': '6723',
-		'serialNo': 816,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 816,
+		'label': {
 			'vtr': {
 				'x': - 0.1948,
 				'y': - 0.9805,
@@ -29317,7 +24002,7 @@ let allStars =
 				'y': 0.195,
 				'z': 0.0068
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29329,20 +24014,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2748',
-		'serialNo': 817,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 817,
+		'label': {
 			'vtr': {
-				'x': 0.9736,
-				'y': - 0.1387,
-				'z': - 0.1815
+				'x': - 0.7906,
+				'y': - 0.2722,
+				'z': 0.5486
 			},
 			'orthogVtr': {
-				'x': - 0.034,
-				'y': 0.6975,
-				'z': - 0.7158
+				'x': 0.5692,
+				'y': - 0.657,
+				'z': 0.4943
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29354,20 +24039,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '8',
 		'bsNo': '2443',
-		'serialNo': 818,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 818,
+		'label': {
 			'vtr': {
-				'x': - 0.9309,
-				'y': 0.3634,
-				'z': 0.037
+				'x': - 0.9858,
+				'y': 0,
+				'z': 0.168
 			},
 			'orthogVtr': {
-				'x': - 0.3286,
-				'y': - 0.8774,
-				'z': 0.3495
+				'x': 0.0526,
+				'y': - 0.9497,
+				'z': 0.3087
 			},
-			'minZoom': 1.2
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29379,20 +24064,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '27',
 		'bsNo': '2745',
-		'serialNo': 819,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 819,
+		'label': {
 			'vtr': {
-				'x': 0.2305,
-				'y': 0.8277,
-				'z': - 0.5117
+				'x': 0.4074,
+				'y': 0.7449,
+				'z': - 0.5283
 			},
 			'orthogVtr': {
-				'x': - 0.9295,
-				'y': 0.3428,
-				'z': 0.1358
+				'x': - 0.8667,
+				'y': 0.4977,
+				'z': 0.0334
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29404,9 +24089,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '68',
 		'bsNo': '8905',
-		'serialNo': 820,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 820,
+		'label': {
 			'vtr': {
 				'x': - 0.1751,
 				'y': 0.6485,
@@ -29417,7 +24102,7 @@ let allStars =
 				'y': - 0.6485,
 				'z': - 0.6581
 			},
-			'minZoom': 0.5
+			'minZoom': 2.208
 		}
 	},
 	{
@@ -29431,20 +24116,7 @@ let allStars =
 		'bsNo': '7928',
 		'main': true,
 		'serialNo': 821,
-		'letterLabel': {
-			'vtr': {
-				'x': 0.1716,
-				'y': - 0.9653,
-				'z': 0.1969
-			},
-			'orthogVtr': {
-				'x': - 0.7539,
-				'y': 0,
-				'z': 0.657
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.1716,
 				'y': - 0.9653,
@@ -29467,20 +24139,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '3',
 		'bsNo': '7951',
-		'serialNo': 822,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 822,
+		'label': {
 			'vtr': {
-				'x': 0.7382,
-				'y': 0.1944,
-				'z': - 0.6459
+				'x': 0.5651,
+				'y': 0.7045,
+				'z': - 0.4294
 			},
 			'orthogVtr': {
-				'x': 0.0877,
-				'y': - 0.9771,
-				'z': - 0.1938
+				'x': 0.483,
+				'y': - 0.7045,
+				'z': - 0.52
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29491,20 +24163,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '7',
 		'bsNo': '1568',
-		'serialNo': 823,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 823,
+		'label': {
 			'vtr': {
-				'x': 0.2133,
-				'y': - 0.5909,
-				'z': - 0.778
+				'x': - 0.9043,
+				'y': - 0.1153,
+				'z': - 0.4111
 			},
 			'orthogVtr': {
-				'x': 0.9644,
-				'y': 0,
-				'z': 0.2644
+				'x': 0.3973,
+				'y': - 0.5795,
+				'z': - 0.7115
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29518,18 +24190,18 @@ let allStars =
 		'bsNo': '7650',
 		'main': false,
 		'serialNo': 824,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1078,
-				'y': - 0.8183,
-				'z': - 0.5646
+				'x': 0.8458,
+				'y': 0.4921,
+				'z': - 0.2061
 			},
 			'orthogVtr': {
-				'x': - 0.8838,
-				'y': - 0.3389,
-				'z': 0.3225
+				'x': 0.2782,
+				'y': - 0.7364,
+				'z': - 0.6167
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29541,9 +24213,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '26',
 		'bsNo': '1162',
-		'serialNo': 825,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 825,
+		'label': {
 			'vtr': {
 				'x': 0.5103,
 				'y': - 0.6915,
@@ -29554,7 +24226,7 @@ let allStars =
 				'y': 0.6915,
 				'z': 0.2644
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29566,20 +24238,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '40',
 		'bsNo': '1325',
-		'serialNo': 826,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 826,
+		'label': {
 			'vtr': {
-				'x': - 0.6768,
-				'y': - 0.7008,
-				'z': - 0.2254
+				'x': 0.2903,
+				'y': - 0.9157,
+				'z': 0.2779
 			},
 			'orthogVtr': {
-				'x': 0.5945,
-				'y': - 0.7008,
-				'z': 0.3942
+				'x': 0.8528,
+				'y': 0.3793,
+				'z': 0.359
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29593,18 +24265,18 @@ let allStars =
 		'bsNo': '7298',
 		'main': false,
 		'serialNo': 827,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9,
-				'y': 0.4307,
-				'z': - 0.0676
+				'x': - 0.7986,
+				'y': - 0.2966,
+				'z': 0.5237
 			},
 			'orthogVtr': {
-				'x': 0.3591,
-				'y': 0.6445,
-				'z': - 0.675
+				'x': - 0.5488,
+				'y': 0.7162,
+				'z': - 0.4312
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29617,18 +24289,18 @@ let allStars =
 		'bsNo': '7806',
 		'main': false,
 		'serialNo': 828,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7103,
-				'y': 0.7032,
-				'z': - 0.0307
+				'x': - 0.8665,
+				'y': 0.3236,
+				'z': 0.38
 			},
 			'orthogVtr': {
-				'x': 0.4966,
-				'y': 0.4699,
-				'z': - 0.7298
+				'x': 0.0183,
+				'y': 0.7814,
+				'z': - 0.6238
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2284
 		}
 	},
 	{
@@ -29640,20 +24312,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5425',
-		'serialNo': 829,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 829,
+		'label': {
 			'vtr': {
-				'x': - 0.8059,
-				'y': 0.2433,
-				'z': - 0.5398
+				'x': - 0.8672,
+				'y': 0.4495,
+				'z': - 0.2143
 			},
 			'orthogVtr': {
-				'x': - 0.3206,
-				'y': 0.5873,
-				'z': 0.7432
+				'x': 0.0122,
+				'y': 0.4495,
+				'z': 0.8932
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29665,20 +24337,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '63',
 		'bsNo': '224',
-		'serialNo': 830,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 830,
+		'label': {
 			'vtr': {
-				'x': 0.2278,
-				'y': - 0.824,
-				'z': 0.5187
+				'x': - 0.0384,
+				'y': 0.9156,
+				'z': 0.4003
 			},
 			'orthogVtr': {
-				'x': 0.106,
-				'y': 0.5506,
-				'z': 0.828
+				'x': - 0.2483,
+				'y': 0.3793,
+				'z': - 0.8913
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29690,20 +24362,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1355',
-		'serialNo': 831,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 831,
+		'label': {
 			'vtr': {
-				'x': 0.0011,
-				'y': 0.4722,
-				'z': - 0.8815
+				'x': - 0.6886,
+				'y': 0.1956,
+				'z': - 0.6982
 			},
 			'orthogVtr': {
-				'x': - 0.9749,
-				'y': - 0.1956,
-				'z': - 0.106
+				'x': - 0.6901,
+				'y': - 0.4722,
+				'z': 0.5484
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29715,20 +24387,20 @@ let allStars =
 		'constell': 'Cae',
 		'desigNo': '',
 		'bsNo': '1502',
-		'serialNo': 832,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 832,
+		'label': {
 			'vtr': {
-				'x': 0.9672,
-				'y': 0.1454,
-				'z': 0.2085
+				'x': 0.9558,
+				'y': 0.2851,
+				'z': 0.0715
 			},
 			'orthogVtr': {
-				'x': 0.0371,
-				'y': 0.7308,
-				'z': - 0.6816
+				'x': - 0.1523,
+				'y': 0.6884,
+				'z': - 0.7091
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29740,20 +24412,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '2',
 		'bsNo': '2238',
-		'serialNo': 833,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 833,
+		'label': {
 			'vtr': {
-				'x': 0.4541,
-				'y': 0.4758,
-				'z': 0.7533
+				'x': - 0.8718,
+				'y': - 0.2861,
+				'z': - 0.3975
 			},
 			'orthogVtr': {
-				'x': - 0.8897,
-				'y': 0.1971,
-				'z': 0.4118
+				'x': 0.4875,
+				'y': - 0.4282,
+				'z': - 0.7609
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29765,20 +24437,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '7',
 		'bsNo': '48',
-		'serialNo': 834,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 834,
+		'label': {
 			'vtr': {
-				'x': 0.1227,
-				'y': 0.5258,
-				'z': - 0.8417
+				'x': - 0.2303,
+				'y': - 0.7869,
+				'z': 0.5725
 			},
 			'orthogVtr': {
-				'x': - 0.3055,
-				'y': - 0.7869,
-				'z': - 0.5361
+				'x': 0.2353,
+				'y': 0.5258,
+				'z': 0.8174
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29789,20 +24461,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3270',
-		'serialNo': 835,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 835,
+		'label': {
 			'vtr': {
-				'x': - 0.8723,
-				'y': 0.4454,
-				'z': 0.2018
+				'x': - 0.8892,
+				'y': 0.3068,
+				'z': 0.3394
 			},
 			'orthogVtr': {
-				'x': - 0.1725,
-				'y': - 0.6666,
-				'z': 0.7252
+				'x': 0.0009,
+				'y': - 0.7406,
+				'z': 0.6719
 			},
-			'minZoom': 1.8
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29813,20 +24485,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2906',
-		'serialNo': 836,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 836,
+		'label': {
 			'vtr': {
-				'x': - 0.6357,
-				'y': 0.7691,
-				'z': - 0.066
+				'x': - 0.9044,
+				'y': 0.354,
+				'z': 0.2382
 			},
 			'orthogVtr': {
-				'x': - 0.6765,
-				'y': - 0.5139,
-				'z': 0.5275
+				'x': - 0.2093,
+				'y': - 0.8546,
+				'z': 0.4752
 			},
-			'minZoom': 1.8
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29838,20 +24510,20 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '6',
 		'bsNo': '7405',
-		'serialNo': 837,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 837,
+		'label': {
 			'vtr': {
-				'x': - 0.207,
-				'y': - 0.8394,
-				'z': 0.5026
+				'x': - 0.3816,
+				'y': - 0.7554,
+				'z': 0.5327
 			},
 			'orthogVtr': {
-				'x': - 0.9152,
-				'y': 0.3477,
-				'z': 0.2036
+				'x': - 0.8573,
+				'y': 0.5047,
+				'z': 0.1016
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29863,20 +24535,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '3225',
-		'serialNo': 838,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 838,
+		'label': {
 			'vtr': {
-				'x': - 0.1774,
-				'y': 0.7549,
-				'z': - 0.6313
+				'x': - 0.755,
+				'y': 0.64,
+				'z': - 0.1426
 			},
 			'orthogVtr': {
-				'x': - 0.8904,
-				'y': 0.1502,
-				'z': 0.4297
+				'x': - 0.5042,
+				'y': - 0.4276,
+				'z': 0.7503
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2491
 		}
 	},
 	{
@@ -29888,20 +24560,20 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '4234',
-		'serialNo': 839,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 839,
+		'label': {
 			'vtr': {
-				'x': 0.7839,
-				'y': - 0.0905,
-				'z': - 0.6143
+				'x': 0.7428,
+				'y': - 0.1504,
+				'z': 0.6524
 			},
 			'orthogVtr': {
-				'x': - 0.6014,
-				'y': 0.1354,
-				'z': - 0.7874
+				'x': 0.6515,
+				'y': - 0.0623,
+				'z': - 0.7561
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -29912,20 +24584,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4159',
-		'serialNo': 840,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 840,
+		'label': {
 			'vtr': {
-				'x': - 0.8436,
-				'y': 0.5248,
-				'z': - 0.1138
+				'x': 0.7891,
+				'y': - 0.5351,
+				'z': 0.3018
 			},
 			'orthogVtr': {
-				'x': - 0.1964,
-				'y': - 0.1044,
-				'z': 0.9749
+				'x': 0.3572,
+				'y': 0,
+				'z': - 0.934
 			},
-			'minZoom': 2.2
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -29937,20 +24609,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '106',
 		'bsNo': '489',
-		'serialNo': 841,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 841,
+		'label': {
 			'vtr': {
-				'x': 0.0843,
-				'y': 0.9195,
-				'z': 0.3839
+				'x': - 0.0877,
+				'y': 0.9953,
+				'z': 0.042
 			},
 			'orthogVtr': {
-				'x': - 0.4326,
-				'y': 0.3809,
-				'z': - 0.8172
+				'x': - 0.4319,
+				'y': 0,
+				'z': - 0.9019
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -29962,20 +24634,20 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '841',
-		'serialNo': 842,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 842,
+		'label': {
 			'vtr': {
-				'x': 0.7747,
-				'y': 0.3234,
-				'z': 0.5434
-			},
-			'orthogVtr': {
 				'x': 0.1062,
 				'y': 0.7807,
 				'z': - 0.6159
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.7747,
+				'y': - 0.3234,
+				'z': - 0.5434
+			},
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -29989,18 +24661,18 @@ let allStars =
 		'bsNo': '4368',
 		'main': false,
 		'serialNo': 843,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0488,
-				'y': 0.8297,
-				'z': - 0.5561
+				'x': 0.1174,
+				'y': 0.5544,
+				'z': - 0.8239
 			},
 			'orthogVtr': {
-				'x': - 0.1888,
-				'y': 0.5544,
-				'z': 0.8106
+				'x': - 0.1557,
+				'y': 0.8297,
+				'z': 0.5361
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30012,20 +24684,20 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '3',
 		'bsNo': '1696',
-		'serialNo': 844,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 844,
+		'label': {
 			'vtr': {
-				'x': 0.7219,
-				'y': 0.692,
-				'z': 0.0015
+				'x': 0.5787,
+				'y': 0.8137,
+				'z': - 0.0543
 			},
 			'orthogVtr': {
-				'x': - 0.6629,
-				'y': 0.692,
-				'z': - 0.2858
+				'x': - 0.791,
+				'y': 0.5437,
+				'z': - 0.2806
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30039,29 +24711,16 @@ let allStars =
 		'bsNo': '7352',
 		'main': true,
 		'serialNo': 845,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.451,
-				'y': 0.2021,
-				'z': - 0.8693
+				'x': - 0.6476,
+				'y': 0.2641,
+				'z': - 0.7148
 			},
 			'orthogVtr': {
-				'x': 0.8877,
-				'y': - 0.2021,
-				'z': 0.4136
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.451,
-				'y': 0.2021,
-				'z': - 0.8693
-			},
-			'orthogVtr': {
-				'x': 0.8877,
-				'y': - 0.2021,
-				'z': 0.4136
+				'x': 0.7564,
+				'y': 0.1094,
+				'z': - 0.6449
 			},
 			'minZoom': 0.5
 		}
@@ -30075,20 +24734,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '9',
 		'bsNo': '6153',
-		'serialNo': 846,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 846,
+		'label': {
 			'vtr': {
-				'x': 0.8848,
-				'y': 0.1815,
-				'z': 0.4292
+				'x': 0.9291,
+				'y': 0,
+				'z': 0.3699
 			},
 			'orthogVtr': {
-				'x': 0.3142,
-				'y': - 0.9125,
-				'z': - 0.2618
+				'x': 0.1356,
+				'y': - 0.9304,
+				'z': - 0.3405
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30100,20 +24759,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '38',
 		'bsNo': '7429',
-		'serialNo': 847,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 847,
+		'label': {
 			'vtr': {
-				'x': - 0.6105,
-				'y': - 0.7012,
-				'z': 0.3683
+				'x': - 0.3023,
+				'y': - 0.9161,
+				'z': 0.2633
 			},
 			'orthogVtr': {
-				'x': - 0.684,
-				'y': 0.7012,
-				'z': 0.2011
+				'x': - 0.8656,
+				'y': 0.3795,
+				'z': 0.3267
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30127,18 +24786,18 @@ let allStars =
 		'bsNo': '2199',
 		'main': false,
 		'serialNo': 848,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9171,
-				'y': 0.371,
-				'z': 0.1458
+				'x': - 0.6962,
+				'y': 0.6855,
+				'z': 0.213
 			},
 			'orthogVtr': {
-				'x': - 0.3948,
-				'y': - 0.8957,
-				'z': - 0.2047
+				'x': - 0.7158,
+				'y': - 0.6855,
+				'z': - 0.1333
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30149,9 +24808,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3591',
-		'serialNo': 849,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 849,
+		'label': {
 			'vtr': {
 				'x': 0.3257,
 				'y': 0.4173,
@@ -30162,7 +24821,7 @@ let allStars =
 				'y': 0.6245,
 				'z': 0.0072
 			},
-			'minZoom': 1.8
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30174,20 +24833,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '5',
 		'bsNo': '3418',
-		'serialNo': 850,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 850,
+		'label': {
 			'vtr': {
-				'x': 0.7226,
-				'y': 0.3821,
-				'z': - 0.5761
+				'x': 0.3274,
+				'y': 0.9224,
+				'z': - 0.205
 			},
 			'orthogVtr': {
-				'x': - 0.2596,
-				'y': 0.9224,
-				'z': 0.2861
+				'x': - 0.6945,
+				'y': 0.3821,
+				'z': 0.6097
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2699
 		}
 	},
 	{
@@ -30198,20 +24857,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '15',
 		'bsNo': '3619',
-		'serialNo': 851,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 851,
+		'label': {
 			'vtr': {
-				'x': 0.8858,
-				'y': 0.4399,
-				'z': - 0.1476
+				'x': 0.8823,
+				'y': 0.3456,
+				'z': - 0.3195
 			},
 			'orthogVtr': {
-				'x': - 0.0692,
-				'y': 0.4399,
-				'z': 0.8954
+				'x': 0.1049,
+				'y': 0.5173,
+				'z': 0.8494
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30223,20 +24882,20 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '11',
 		'bsNo': '4343',
-		'serialNo': 852,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 852,
+		'label': {
 			'vtr': {
-				'x': - 0.0442,
-				'y': - 0.3525,
-				'z': 0.9348
+				'x': - 0.3811,
+				'y': 0.921,
+				'z': - 0.0801
 			},
 			'orthogVtr': {
-				'x': 0.4308,
-				'y': - 0.8509,
-				'z': - 0.3005
+				'x': - 0.2057,
+				'y': 0,
+				'z': 0.9786
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30247,9 +24906,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4618',
-		'serialNo': 853,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 853,
+		'label': {
 			'vtr': {
 				'x': - 0.575,
 				'y': 0.4473,
@@ -30260,7 +24919,7 @@ let allStars =
 				'y': 0.4473,
 				'z': 0.7281
 			},
-			'minZoom': 1.8
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30274,18 +24933,18 @@ let allStars =
 		'bsNo': '707',
 		'main': false,
 		'serialNo': 854,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7316,
-				'y': - 0.383,
-				'z': - 0.564
+				'x': - 0.4422,
+				'y': 0.3539,
+				'z': 0.8241
 			},
 			'orthogVtr': {
-				'x': 0.6106,
-				'y': 0,
-				'z': 0.792
+				'x': - 0.844,
+				'y': 0.1466,
+				'z': - 0.5159
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30297,9 +24956,9 @@ let allStars =
 		'constell': 'Nor',
 		'desigNo': '',
 		'bsNo': '6115',
-		'serialNo': 855,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 855,
+		'label': {
 			'vtr': {
 				'x': 0.8476,
 				'y': 0.1316,
@@ -30310,7 +24969,7 @@ let allStars =
 				'y': - 0.6615,
 				'z': - 0.5913
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30322,20 +24981,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '22',
 		'bsNo': '8695',
-		'serialNo': 856,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 856,
+		'label': {
 			'vtr': {
-				'x': - 0.5262,
-				'y': - 0.4671,
-				'z': 0.7106
+				'x': 0.453,
+				'y': 0.8246,
+				'z': 0.3389
 			},
 			'orthogVtr': {
-				'x': 0.2723,
-				'y': 0.6991,
-				'z': 0.6612
+				'x': 0.3819,
+				'y': 0.164,
+				'z': - 0.9095
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30349,18 +25008,18 @@ let allStars =
 		'bsNo': '1698',
 		'main': false,
 		'serialNo': 857,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.8205,
-				'y': 0.5549,
-				'z': - 0.1377
+				'x': 0.1814,
+				'y': 0.9795,
+				'z': 0.087
 			},
 			'orthogVtr': {
-				'x': - 0.5362,
-				'y': - 0.8304,
-				'z': - 0.1512
+				'x': - 0.9632,
+				'y': 0.1948,
+				'z': - 0.1851
 			},
-			'minZoom': 0.5
+			'minZoom': 2.2909
 		}
 	},
 	{
@@ -30371,20 +25030,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '13',
 		'bsNo': '2385',
-		'serialNo': 858,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 858,
+		'label': {
 			'vtr': {
-				'x': - 0.0187,
-				'y': - 0.9919,
-				'z': - 0.126
+				'x': - 0.812,
+				'y': 0.551,
+				'z': 0.1923
 			},
 			'orthogVtr': {
-				'x': 0.9891,
-				'y': 0,
-				'z': - 0.1471
+				'x': - 0.5651,
+				'y': - 0.8247,
+				'z': - 0.0231
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30396,9 +25055,9 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '3129',
-		'serialNo': 859,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 859,
+		'label': {
 			'vtr': {
 				'x': - 0.5137,
 				'y': - 0.3624,
@@ -30409,7 +25068,7 @@ let allStars =
 				'y': - 0.5423,
 				'z': 0.2723
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30421,20 +25080,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '1',
 		'bsNo': '818',
-		'serialNo': 860,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 860,
+		'label': {
 			'vtr': {
-				'x': 0.4187,
-				'y': - 0.5269,
-				'z': 0.7397
+				'x': - 0.521,
+				'y': 0.3629,
+				'z': - 0.7726
 			},
 			'orthogVtr': {
-				'x': 0.5656,
-				'y': 0.7885,
-				'z': 0.2415
+				'x': - 0.4731,
+				'y': - 0.8761,
+				'z': - 0.0925
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30446,20 +25105,20 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8411',
-		'serialNo': 861,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 861,
+		'label': {
 			'vtr': {
-				'x': - 0.7042,
-				'y': - 0.4289,
-				'z': 0.5658
+				'x': - 0.651,
+				'y': - 0.2955,
+				'z': 0.6992
 			},
 			'orthogVtr': {
-				'x': 0.203,
-				'y': 0.642,
-				'z': 0.7394
+				'x': 0.3365,
+				'y': 0.7133,
+				'z': 0.6148
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30471,20 +25130,20 @@ let allStars =
 		'constell': 'Equ',
 		'desigNo': '7',
 		'bsNo': '8123',
-		'serialNo': 862,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 862,
+		'label': {
 			'vtr': {
-				'x': 0.6713,
-				'y': - 0.1921,
-				'z': - 0.7158
+				'x': 0.5578,
+				'y': 0.3768,
+				'z': - 0.7396
 			},
 			'orthogVtr': {
-				'x': 0.0008,
-				'y': - 0.9656,
-				'z': 0.2599
+				'x': 0.3736,
+				'y': - 0.9096,
+				'z': - 0.1816
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30496,20 +25155,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '',
 		'bsNo': '2361',
-		'serialNo': 863,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 863,
+		'label': {
 			'vtr': {
-				'x': - 0.7493,
-				'y': 0.5958,
-				'z': - 0.2891
+				'x': - 0.6074,
+				'y': 0.7006,
+				'z': - 0.3746
 			},
 			'orthogVtr': {
-				'x': - 0.6537,
-				'y': - 0.5958,
-				'z': 0.4666
+				'x': - 0.7873,
+				'y': - 0.4681,
+				'z': 0.4012
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30523,18 +25182,18 @@ let allStars =
 		'bsNo': '3731',
 		'main': false,
 		'serialNo': 864,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.344,
-				'y': 0.898,
-				'z': 0.2744
+				'x': 0.6842,
+				'y': 0.6349,
+				'z': - 0.3587
 			},
 			'orthogVtr': {
-				'x': - 0.6236,
-				'y': 0,
-				'z': 0.7817
+				'x': - 0.1977,
+				'y': 0.6349,
+				'z': 0.7468
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30545,9 +25204,9 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '26',
 		'bsNo': '3799',
-		'serialNo': 865,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 865,
+		'label': {
 			'vtr': {
 				'x': 0.2033,
 				'y': 0.5122,
@@ -30558,7 +25217,7 @@ let allStars =
 				'y': - 0.3423,
 				'z': 0.4154
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30570,20 +25229,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '28',
 		'bsNo': '5447',
-		'serialNo': 866,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 866,
+		'label': {
 			'vtr': {
-				'x': - 0.3855,
-				'y': - 0.8689,
-				'z': 0.3106
+				'x': - 0.7358,
+				'y': - 0.4827,
+				'z': - 0.4749
 			},
 			'orthogVtr': {
-				'x': - 0.6274,
-				'y': 0,
-				'z': - 0.7787
+				'x': - 0.0281,
+				'y': 0.7225,
+				'z': - 0.6908
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30594,9 +25253,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4546',
-		'serialNo': 867,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 867,
+		'label': {
 			'vtr': {
 				'x': - 0.4775,
 				'y': 0.4976,
@@ -30607,7 +25266,7 @@ let allStars =
 				'y': 0.4976,
 				'z': 0.6892
 			},
-			'minZoom': 1.8
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30621,29 +25280,16 @@ let allStars =
 		'bsNo': '1601',
 		'main': true,
 		'serialNo': 868,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9483,
-				'y': 0.195,
-				'z': - 0.2504
-			},
-			'orthogVtr': {
-				'x': - 0.1805,
+				'x': 0.1961,
 				'y': - 0.9803,
-				'z': - 0.0797
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.9653,
-				'y': 0,
-				'z': - 0.2612
+				'z': 0.0222
 			},
 			'orthogVtr': {
-				'x': 0.0079,
-				'y': - 0.9995,
-				'z': - 0.0293
+				'x': 0.9452,
+				'y': 0.195,
+				'z': 0.2619
 			},
 			'minZoom': 0.5
 		}
@@ -30656,20 +25302,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '16',
 		'bsNo': '5570',
-		'serialNo': 869,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 869,
+		'label': {
 			'vtr': {
-				'x': 0.3439,
-				'y': 0.829,
-				'z': 0.441
+				'x': 0.2176,
+				'y': 0.9211,
+				'z': 0.3227
 			},
 			'orthogVtr': {
-				'x': 0.6136,
-				'y': - 0.5539,
-				'z': 0.5627
+				'x': 0.6689,
+				'y': - 0.3815,
+				'z': 0.6379
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30680,20 +25326,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '999',
-		'serialNo': 870,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 870,
+		'label': {
 			'vtr': {
+				'x': 0.6859,
+				'y': - 0.7264,
+				'z': 0.0431
+			},
+			'orthogVtr': {
 				'x': 0.4677,
 				'y': 0.4854,
 				'z': 0.7387
 			},
-			'orthogVtr': {
-				'x': - 0.6859,
-				'y': 0.7264,
-				'z': - 0.0431
-			},
-			'minZoom': 1.8
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30704,9 +25350,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3643',
-		'serialNo': 871,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 871,
+		'label': {
 			'vtr': {
 				'x': 0.6909,
 				'y': 0,
@@ -30717,7 +25363,7 @@ let allStars =
 				'y': 0.2979,
 				'z': - 0.6595
 			},
-			'minZoom': 1.8
+			'minZoom': 2.3121
 		}
 	},
 	{
@@ -30729,20 +25375,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '4',
 		'bsNo': '6104',
-		'serialNo': 872,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 872,
+		'label': {
 			'vtr': {
-				'x': 0.871,
-				'y': 0.1832,
-				'z': 0.4559
+				'x': 0.1381,
+				'y': - 0.9392,
+				'z': - 0.3143
 			},
 			'orthogVtr': {
-				'x': 0.3141,
-				'y': - 0.9212,
-				'z': - 0.2298
+				'x': - 0.9155,
+				'y': 0,
+				'z': - 0.4023
 			},
-			'minZoom': 1.3
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30753,20 +25399,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '86',
 		'bsNo': '8789',
-		'serialNo': 873,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 873,
+		'label': {
 			'vtr': {
-				'x': 0.1461,
-				'y': - 0.1787,
-				'z': - 0.973
+				'x': - 0.116,
+				'y': - 0.6477,
+				'z': - 0.753
 			},
 			'orthogVtr': {
-				'x': - 0.4274,
-				'y': - 0.8984,
-				'z': 0.1008
+				'x': - 0.4365,
+				'y': - 0.6477,
+				'z': 0.6244
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30778,9 +25424,9 @@ let allStars =
 		'constell': 'Cir',
 		'desigNo': '',
 		'bsNo': '5704',
-		'serialNo': 874,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 874,
+		'label': {
 			'vtr': {
 				'x': 0.1999,
 				'y': - 0.4706,
@@ -30791,7 +25437,7 @@ let allStars =
 				'y': 0.1949,
 				'z': - 0.3223
 			},
-			'minZoom': 1.7
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30805,18 +25451,18 @@ let allStars =
 		'bsNo': '193',
 		'main': false,
 		'serialNo': 875,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4635,
-				'y': - 0.2542,
-				'z': 0.8489
+				'x': 0.7193,
+				'y': - 0.5523,
+				'z': 0.4214
 			},
 			'orthogVtr': {
-				'x': - 0.6011,
-				'y': 0.6136,
-				'z': 0.512
+				'x': - 0.2423,
+				'y': 0.369,
+				'z': 0.8973
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30828,20 +25474,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '4',
 		'bsNo': '8773',
-		'serialNo': 876,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 876,
+		'label': {
 			'vtr': {
-				'x': - 0.2387,
-				'y': 0,
-				'z': 0.9711
+				'x': 0.1115,
+				'y': - 0.9785,
+				'z': - 0.1735
 			},
 			'orthogVtr': {
-				'x': - 0.0662,
-				'y': 0.9977,
-				'z': - 0.0163
+				'x': - 0.2212,
+				'y': - 0.1946,
+				'z': 0.9556
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30853,9 +25499,9 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '71',
 		'bsNo': '1394',
-		'serialNo': 877,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 877,
+		'label': {
 			'vtr': {
 				'x': - 0.0752,
 				'y': - 0.9444,
@@ -30866,7 +25512,7 @@ let allStars =
 				'y': - 0.1878,
 				'z': 0.3373
 			},
-			'minZoom': 2.7
+			'minZoom': 3.2
 		}
 	},
 	{
@@ -30877,20 +25523,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '18',
 		'bsNo': '2506',
-		'serialNo': 878,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 878,
+		'label': {
 			'vtr': {
+				'x': - 0.9604,
+				'y': - 0.1949,
+				'z': 0.1991
+			},
+			'orthogVtr': {
 				'x': 0.1821,
 				'y': - 0.9799,
 				'z': - 0.0812
 			},
-			'orthogVtr': {
-				'x': 0.9604,
-				'y': 0.1949,
-				'z': - 0.1991
-			},
-			'minZoom': 0.5
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30902,20 +25548,20 @@ let allStars =
 		'constell': 'Sex',
 		'desigNo': '15',
 		'bsNo': '3981',
-		'serialNo': 879,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 879,
+		'label': {
 			'vtr': {
-				'x': 0.4559,
-				'y': 0.1951,
-				'z': - 0.8684
+				'x': 0.2649,
+				'y': - 0.8314,
+				'z': - 0.4884
 			},
 			'orthogVtr': {
-				'x': - 0.0979,
-				'y': 0.9808,
-				'z': 0.1689
+				'x': 0.3837,
+				'y': 0.5556,
+				'z': - 0.7376
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3335
 		}
 	},
 	{
@@ -30927,20 +25573,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '18',
 		'bsNo': '8984',
-		'serialNo': 880,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 880,
+		'label': {
 			'vtr': {
-				'x': 0.0561,
-				'y': 0.3825,
-				'z': - 0.9223
+				'x': 0.0792,
+				'y': - 0.195,
+				'z': - 0.9776
 			},
 			'orthogVtr': {
-				'x': 0.0587,
-				'y': - 0.9234,
-				'z': - 0.3794
+				'x': 0.0176,
+				'y': - 0.9803,
+				'z': 0.1969
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -30952,20 +25598,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '9076',
-		'serialNo': 881,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 881,
+		'label': {
 			'vtr': {
-				'x': - 0.9098,
-				'y': - 0.415,
-				'z': 0.0032
+				'x': 0.8419,
+				'y': 0.3834,
+				'z': 0.3797
 			},
 			'orthogVtr': {
-				'x': 0.0035,
-				'y': 0,
-				'z': 1
+				'x': 0.3449,
+				'y': 0.1588,
+				'z': - 0.9251
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -30976,20 +25622,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '21',
 		'bsNo': '3974',
-		'serialNo': 882,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 882,
+		'label': {
 			'vtr': {
-				'x': 0.6269,
-				'y': 0.3129,
-				'z': - 0.7135
+				'x': 0.5581,
+				'y': 0.1595,
+				'z': - 0.8143
 			},
 			'orthogVtr': {
-				'x': 0.2912,
-				'y': 0.7553,
-				'z': 0.5871
+				'x': 0.4079,
+				'y': 0.8018,
+				'z': 0.4366
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31001,20 +25647,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '3084',
-		'serialNo': 883,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 883,
+		'label': {
 			'vtr': {
-				'x': - 0.6122,
-				'y': 0.7189,
-				'z': - 0.3293
+				'x': - 0.7368,
+				'y': 0.647,
+				'z': - 0.1962
 			},
 			'orthogVtr': {
-				'x': - 0.6993,
-				'y': - 0.2978,
-				'z': 0.6499
+				'x': - 0.5664,
+				'y': - 0.4323,
+				'z': 0.7016
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31025,20 +25671,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '24',
 		'bsNo': '8080',
-		'serialNo': 884,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 884,
+		'label': {
 			'vtr': {
-				'x': 0.4355,
-				'y': 0.8894,
-				'z': 0.139
+				'x': 0.7,
+				'y': 0.6412,
+				'z': - 0.3144
 			},
 			'orthogVtr': {
-				'x': 0.6082,
-				'y': - 0.1769,
-				'z': - 0.7738
+				'x': 0.2638,
+				'y': - 0.6412,
+				'z': - 0.7206
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31050,20 +25696,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2740',
-		'serialNo': 885,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 885,
+		'label': {
 			'vtr': {
-				'x': - 0.1523,
+				'x': 0.5745,
 				'y': - 0.6326,
-				'z': 0.7594
+				'z': 0.5195
 			},
 			'orthogVtr': {
-				'x': 0.9647,
-				'y': - 0.262,
-				'z': - 0.0248
+				'x': 0.7899,
+				'y': 0.262,
+				'z': - 0.5545
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31075,20 +25721,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '105',
 		'bsNo': '8988',
-		'serialNo': 886,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 886,
+		'label': {
 			'vtr': {
-				'x': 0.1185,
-				'y': 0.1889,
-				'z': - 0.9748
+				'x': 0.2264,
+				'y': 0.6847,
+				'z': - 0.6927
 			},
 			'orthogVtr': {
-				'x': - 0.2302,
-				'y': - 0.9498,
-				'z': - 0.212
+				'x': - 0.1256,
+				'y': - 0.6847,
+				'z': - 0.7179
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31102,18 +25748,18 @@ let allStars =
 		'bsNo': '7469',
 		'main': false,
 		'serialNo': 887,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5829,
-				'y': - 0.3552,
-				'z': 0.7308
-			},
-			'orthogVtr': {
 				'x': - 0.769,
 				'y': 0.5316,
 				'z': - 0.355
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.5829,
+				'y': 0.3552,
+				'z': - 0.7308
+			},
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31125,20 +25771,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '50',
 		'bsNo': '1453',
-		'serialNo': 888,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 888,
+		'label': {
 			'vtr': {
-				'x': 0.7864,
-				'y': 0.614,
-				'z': - 0.0678
+				'x': 0.8775,
+				'y': - 0.1694,
+				'z': 0.4487
 			},
 			'orthogVtr': {
-				'x': - 0.5299,
-				'y': 0.614,
-				'z': - 0.585
+				'x': 0.3594,
+				'y': 0.8517,
+				'z': - 0.3814
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31149,9 +25795,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '30',
 		'bsNo': '2478',
-		'serialNo': 889,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 889,
+		'label': {
 			'vtr': {
 				'x': 0.725,
 				'y': 0.6884,
@@ -31162,7 +25808,7 @@ let allStars =
 				'y': 0.6884,
 				'z': 0.2963
 			},
-			'minZoom': 0.5
+			'minZoom': 2.355
 		}
 	},
 	{
@@ -31176,18 +25822,18 @@ let allStars =
 		'bsNo': '4527',
 		'main': false,
 		'serialNo': 890,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.2087,
-				'y': 0.664,
-				'z': 0.7181
+				'x': 0.3436,
+				'y': 0.939,
+				'z': 0.0167
 			},
 			'orthogVtr': {
-				'x': - 0.2772,
-				'y': - 0.664,
-				'z': 0.6945
+				'x': - 0.0485,
+				'y': 0,
+				'z': 0.9988
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31199,20 +25845,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '4',
 		'bsNo': '5185',
-		'serialNo': 891,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 891,
+		'label': {
 			'vtr': {
-				'x': - 0.1332,
-				'y': 0.6749,
-				'z': - 0.7258
+				'x': - 0.3937,
+				'y': 0.1862,
+				'z': - 0.9002
 			},
 			'orthogVtr': {
-				'x': 0.5093,
-				'y': 0.6749,
-				'z': 0.534
+				'x': 0.3495,
+				'y': 0.9361,
+				'z': 0.0408
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31224,20 +25870,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3498',
-		'serialNo': 892,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 892,
+		'label': {
 			'vtr': {
-				'x': - 0.878,
-				'y': 0.4549,
-				'z': - 0.1487
+				'x': 0.6224,
+				'y': 0.1067,
+				'z': - 0.7754
 			},
 			'orthogVtr': {
-				'x': - 0.31,
-				'y': - 0.304,
-				'z': 0.9008
+				'x': - 0.6926,
+				'y': 0.5366,
+				'z': - 0.4821
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31248,20 +25894,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '36',
 		'bsNo': '8213',
-		'serialNo': 893,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 893,
+		'label': {
 			'vtr': {
-				'x': 0.2935,
-				'y': 0.9289,
-				'z': 0.2257
+				'x': - 0.2236,
+				'y': 0.6569,
+				'z': 0.7201
 			},
 			'orthogVtr': {
-				'x': 0.6097,
-				'y': 0,
-				'z': - 0.7926
+				'x': 0.6386,
+				'y': 0.6569,
+				'z': - 0.4008
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31273,9 +25919,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '13',
 		'bsNo': '8093',
-		'serialNo': 894,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 894,
+		'label': {
 			'vtr': {
 				'x': 0.3916,
 				'y': 0.906,
@@ -31286,7 +25932,7 @@ let allStars =
 				'y': - 0.3753,
 				'z': - 0.7332
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31298,9 +25944,9 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '2042',
-		'serialNo': 895,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 895,
+		'label': {
 			'vtr': {
 				'x': 0.9991,
 				'y': 0,
@@ -31311,7 +25957,7 @@ let allStars =
 				'y': 0.5569,
 				'z': - 0.8298
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31323,9 +25969,9 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '14',
 		'bsNo': '8431',
-		'serialNo': 896,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 896,
+		'label': {
 			'vtr': {
 				'x': 0.0121,
 				'y': 0.5937,
@@ -31336,7 +25982,7 @@ let allStars =
 				'y': 0.5937,
 				'z': - 0.4481
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31347,20 +25993,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '11',
 		'bsNo': '8632',
-		'serialNo': 897,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 897,
+		'label': {
 			'vtr': {
-				'x': 0.0592,
-				'y': 0.2736,
-				'z': - 0.96
+				'x': - 0.5801,
+				'y': 0.7011,
+				'z': - 0.4147
 			},
 			'orthogVtr': {
-				'x': 0.7372,
-				'y': - 0.6604,
-				'z': - 0.1428
+				'x': 0.4588,
+				'y': - 0.1395,
+				'z': - 0.8776
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31371,9 +26017,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8485',
-		'serialNo': 898,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 898,
+		'label': {
 			'vtr': {
 				'x': - 0.1904,
 				'y': - 0.294,
@@ -31384,7 +26030,7 @@ let allStars =
 				'y': 0.7098,
 				'z': 0.0806
 			},
-			'minZoom': 1.8
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31396,20 +26042,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1264',
-		'serialNo': 899,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 899,
+		'label': {
 			'vtr': {
-				'x': - 0.2614,
-				'y': - 0.458,
-				'z': 0.8496
+				'x': 0.6338,
+				'y': - 0.1787,
+				'z': 0.7526
 			},
 			'orthogVtr': {
-				'x': 0.9369,
-				'y': 0.0911,
-				'z': 0.3374
+				'x': 0.7379,
+				'y': 0.4315,
+				'z': - 0.519
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3768
 		}
 	},
 	{
@@ -31421,20 +26067,20 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '7920',
-		'serialNo': 900,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 900,
+		'label': {
 			'vtr': {
-				'x': 0.8983,
-				'y': 0.4367,
-				'z': - 0.0494
+				'x': 0.9129,
+				'y': 0.3431,
+				'z': - 0.221
 			},
 			'orthogVtr': {
-				'x': 0.1637,
-				'y': - 0.4367,
-				'z': - 0.8846
+				'x': - 0.0147,
+				'y': - 0.5135,
+				'z': - 0.858
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31446,20 +26092,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '83',
 		'bsNo': '352',
-		'serialNo': 901,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 901,
+		'label': {
 			'vtr': {
-				'x': - 0.5606,
-				'y': 0.7986,
-				'z': - 0.2189
+				'x': - 0.3117,
+				'y': 0,
+				'z': - 0.9502
 			},
 			'orthogVtr': {
-				'x': - 0.1051,
-				'y': - 0.3308,
-				'z': - 0.9378
+				'x': 0.4777,
+				'y': - 0.8645,
+				'z': - 0.1567
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31471,20 +26117,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '8540',
-		'serialNo': 902,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 902,
+		'label': {
 			'vtr': {
-				'x': - 0.3885,
-				'y': 0,
-				'z': 0.9215
+				'x': - 0.0396,
+				'y': 0.1625,
+				'z': 0.9859
 			},
 			'orthogVtr': {
-				'x': 0.8343,
-				'y': 0.4245,
-				'z': 0.3517
+				'x': 0.9195,
+				'y': 0.3922,
+				'z': - 0.0277
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31496,9 +26142,9 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '3765',
-		'serialNo': 903,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 903,
+		'label': {
 			'vtr': {
 				'x': - 0.2471,
 				'y': - 0.4493,
@@ -31509,7 +26155,7 @@ let allStars =
 				'y': - 0.6724,
 				'z': - 0.1429
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31521,20 +26167,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '25',
 		'bsNo': '68',
-		'serialNo': 904,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 904,
+		'label': {
 			'vtr': {
-				'x': 0.2625,
-				'y': - 0.4444,
-				'z': - 0.8565
+				'x': 0.598,
+				'y': - 0.7999,
+				'z': - 0.0503
 			},
 			'orthogVtr': {
-				'x': 0.5438,
-				'y': - 0.6651,
-				'z': 0.5118
+				'x': 0.0839,
+				'y': 0,
+				'z': 0.9965
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31548,18 +26194,18 @@ let allStars =
 		'bsNo': '9045',
 		'main': false,
 		'serialNo': 905,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6904,
-				'y': - 0.4455,
-				'z': 0.5699
+				'x': 0.772,
+				'y': - 0.495,
+				'z': 0.3987
 			},
 			'orthogVtr': {
-				'x': - 0.4861,
-				'y': 0.2977,
-				'z': 0.8216
+				'x': - 0.3421,
+				'y': 0.2051,
+				'z': 0.917
 			},
-			'minZoom': 0.5
+			'minZoom': 2.3988
 		}
 	},
 	{
@@ -31571,20 +26217,20 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '6783',
-		'serialNo': 906,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 906,
+		'label': {
 			'vtr': {
-				'x': - 0.9075,
-				'y': 0.2661,
-				'z': 0.3251
+				'x': - 0.8084,
+				'y': 0.3863,
+				'z': 0.4441
 			},
 			'orthogVtr': {
-				'x': 0.4184,
-				'y': 0.6424,
-				'z': 0.6421
+				'x': 0.5874,
+				'y': 0.5781,
+				'z': 0.5664
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31596,9 +26242,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '100',
 		'bsNo': '5359',
-		'serialNo': 907,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 907,
+		'label': {
 			'vtr': {
 				'x': 0.583,
 				'y': - 0.5403,
@@ -31609,7 +26255,7 @@ let allStars =
 				'y': - 0.8087,
 				'z': - 0.566
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31620,20 +26266,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5035',
-		'serialNo': 908,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 908,
+		'label': {
 			'vtr': {
-				'x': - 0.3253,
-				'y': 0.3419,
-				'z': 0.8816
+				'x': - 0.157,
+				'y': 0.2687,
+				'z': 0.9503
 			},
 			'orthogVtr': {
-				'x': 0.8308,
-				'y': - 0.3419,
-				'z': 0.4392
+				'x': 0.8783,
+				'y': - 0.4021,
+				'z': 0.2588
 			},
-			'minZoom': 1.8
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31644,20 +26290,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '7955',
-		'serialNo': 909,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 909,
+		'label': {
 			'vtr': {
-				'x': 0.0485,
-				'y': - 0.445,
-				'z': 0.8942
+				'x': - 0.1346,
+				'y': - 0.3785,
+				'z': 0.9158
 			},
 			'orthogVtr': {
-				'x': - 0.9339,
-				'y': 0.2974,
-				'z': 0.1987
+				'x': - 0.9254,
+				'y': 0.3785,
+				'z': 0.0204
 			},
-			'minZoom': 1.8
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31668,20 +26314,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '2',
 		'bsNo': '8225',
-		'serialNo': 910,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 910,
+		'label': {
 			'vtr': {
-				'x': - 0.6817,
-				'y': 0.5086,
-				'z': 0.5259
+				'x': - 0.6548,
+				'y': 0.6474,
+				'z': 0.39
 			},
 			'orthogVtr': {
-				'x': 0.0707,
-				'y': 0.7612,
-				'z': - 0.6446
+				'x': 0.2024,
+				'y': 0.6474,
+				'z': - 0.7348
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31693,20 +26339,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '43',
 		'bsNo': '5616',
-		'serialNo': 911,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 911,
+		'label': {
 			'vtr': {
-				'x': 0.3124,
-				'y': 0.892,
-				'z': - 0.3269
+				'x': 0.7747,
+				'y': 0.4955,
+				'z': 0.3928
 			},
 			'orthogVtr': {
-				'x': 0.723,
-				'y': 0,
-				'z': 0.6909
+				'x': 0.1419,
+				'y': - 0.7416,
+				'z': 0.6556
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31720,18 +26366,18 @@ let allStars =
 		'bsNo': '7342',
 		'main': false,
 		'serialNo': 912,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.2775,
-				'y': 0.9432,
-				'z': 0.1828
+				'x': 0.0969,
+				'y': 0.9616,
+				'z': 0.2566
 			},
 			'orthogVtr': {
-				'x': 0.8987,
-				'y': - 0.1876,
-				'z': - 0.3964
+				'x': 0.9356,
+				'y': 0,
+				'z': - 0.3531
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31742,20 +26388,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '6',
 		'bsNo': '8579',
-		'serialNo': 913,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 913,
+		'label': {
 			'vtr': {
-				'x': 0.4412,
-				'y': - 0.6734,
-				'z': 0.5932
+				'x': 0.634,
+				'y': - 0.7288,
+				'z': 0.2586
 			},
 			'orthogVtr': {
-				'x': - 0.5915,
-				'y': 0.2789,
-				'z': 0.7565
+				'x': - 0.3777,
+				'y': 0,
+				'z': 0.9259
 			},
-			'minZoom': 0.5
+			'minZoom': 2.421
 		}
 	},
 	{
@@ -31769,18 +26415,18 @@ let allStars =
 		'bsNo': '6616',
 		'main': false,
 		'serialNo': 914,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8176,
-				'y': 0.4913,
-				'z': 0.3002
+				'x': - 0.0231,
+				'y': 0.8843,
+				'z': 0.4664
 			},
 			'orthogVtr': {
-				'x': 0.5741,
-				'y': - 0.7352,
-				'z': - 0.3604
+				'x': 0.9988,
+				'y': 0,
+				'z': 0.0494
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4434
 		}
 	},
 	{
@@ -31791,20 +26437,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2937',
-		'serialNo': 915,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 915,
+		'label': {
 			'vtr': {
-				'x': 0.8461,
-				'y': 0.1598,
-				'z': - 0.5086
+				'x': 0.9389,
+				'y': - 0.1598,
+				'z': - 0.3049
 			},
 			'orthogVtr': {
-				'x': - 0.4109,
+				'x': - 0.0558,
 				'y': 0.8033,
-				'z': - 0.4311
+				'z': - 0.5929
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4434
 		}
 	},
 	{
@@ -31818,18 +26464,18 @@ let allStars =
 		'bsNo': '7963',
 		'main': false,
 		'serialNo': 916,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7429,
-				'y': 0,
-				'z': 0.6694
+				'x': - 0.8389,
+				'y': 0.3074,
+				'z': 0.4491
 			},
 			'orthogVtr': {
-				'x': - 0.3987,
-				'y': 0.8032,
-				'z': - 0.4425
+				'x': - 0.0841,
+				'y': 0.7421,
+				'z': - 0.665
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4434
 		}
 	},
 	{
@@ -31841,20 +26487,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '35',
 		'bsNo': '226',
-		'serialNo': 917,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 917,
+		'label': {
 			'vtr': {
-				'x': - 0.4118,
-				'y': 0.6259,
-				'z': 0.6623
+				'x': - 0.587,
+				'y': 0.7383,
+				'z': 0.3323
 			},
 			'orthogVtr': {
-				'x': - 0.5396,
-				'y': 0.4182,
-				'z': - 0.7307
+				'x': - 0.3409,
+				'y': 0.1469,
+				'z': - 0.9286
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4434
 		}
 	},
 	{
@@ -31865,9 +26511,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6493',
-		'serialNo': 918,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 918,
+		'label': {
 			'vtr': {
 				'x': - 0.99,
 				'y': 0,
@@ -31878,7 +26524,7 @@ let allStars =
 				'y': 0.996,
 				'z': 0.088
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4434
 		}
 	},
 	{
@@ -31889,20 +26535,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '55',
 		'bsNo': '8795',
-		'serialNo': 919,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 919,
+		'label': {
 			'vtr': {
-				'x': - 0.2768,
-				'y': 0.548,
-				'z': 0.7894
+				'x': - 0.1608,
+				'y': 0.9863,
+				'z': - 0.0372
 			},
 			'orthogVtr': {
-				'x': - 0.0084,
-				'y': 0.8201,
-				'z': - 0.5722
+				'x': 0.2255,
+				'y': 0,
+				'z': - 0.9743
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -31913,20 +26559,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '70',
 		'bsNo': '8923',
-		'serialNo': 920,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 920,
+		'label': {
 			'vtr': {
-				'x': - 0.2049,
-				'y': 0.3731,
-				'z': 0.9049
+				'x': 0.231,
+				'y': - 0.5416,
+				'z': - 0.8083
 			},
 			'orthogVtr': {
-				'x': - 0.154,
-				'y': 0.9007,
-				'z': - 0.4062
+				'x': 0.1111,
+				'y': - 0.8106,
+				'z': 0.575
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -31938,20 +26584,20 @@ let allStars =
 		'constell': 'CMa',
 		'desigNo': '5',
 		'bsNo': '2414',
-		'serialNo': 921,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 921,
+		'label': {
 			'vtr': {
-				'x': - 0.7414,
-				'y': 0.651,
-				'z': - 0.1627
+				'x': - 0.9359,
+				'y': 0.3523,
+				'z': - 0.0039
 			},
 			'orthogVtr': {
-				'x': - 0.6555,
-				'y': - 0.651,
-				'z': 0.3827
+				'x': - 0.3219,
+				'y': - 0.8506,
+				'z': 0.4158
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -31963,20 +26609,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '10',
 		'bsNo': '3800',
-		'serialNo': 922,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 922,
+		'label': {
 			'vtr': {
-				'x': - 0.7564,
-				'y': - 0.4476,
-				'z': 0.4769
+				'x': - 0.4857,
+				'y': 0.1572,
+				'z': 0.8599
 			},
 			'orthogVtr': {
-				'x': - 0.0695,
-				'y': - 0.6699,
-				'z': - 0.7392
+				'x': - 0.5841,
+				'y': - 0.7902,
+				'z': - 0.1855
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -31988,9 +26634,9 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5712',
-		'serialNo': 923,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 923,
+		'label': {
 			'vtr': {
 				'x': - 0.2832,
 				'y': - 0.5653,
@@ -32001,7 +26647,7 @@ let allStars =
 				'y': 0.5653,
 				'z': - 0.1139
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -32013,20 +26659,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '24',
 		'bsNo': '3771',
-		'serialNo': 924,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 924,
+		'label': {
 			'vtr': {
-				'x': 0.759,
-				'y': 0.3461,
-				'z': 0.5515
+				'x': 0.8591,
+				'y': 0.3395,
+				'z': 0.383
 			},
 			'orthogVtr': {
-				'x': - 0.5878,
-				'y': 0,
-				'z': 0.809
+				'x': - 0.4284,
+				'y': 0.0675,
+				'z': 0.9011
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -32038,9 +26684,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '24',
 		'bsNo': '5652',
-		'serialNo': 925,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 925,
+		'label': {
 			'vtr': {
 				'x': 0.6027,
 				'y': - 0.782,
@@ -32051,7 +26697,7 @@ let allStars =
 				'y': - 0.5225,
 				'z': - 0.694
 			},
-			'minZoom': 0.5
+			'minZoom': 2.466
 		}
 	},
 	{
@@ -32062,20 +26708,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '2',
 		'bsNo': '9098',
-		'serialNo': 926,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 926,
+		'label': {
 			'vtr': {
-				'x': 0.1478,
-				'y': 0.5306,
-				'z': - 0.8346
+				'x': 0.2351,
+				'y': 0.7941,
+				'z': - 0.5604
 			},
 			'orthogVtr': {
-				'x': - 0.2576,
-				'y': - 0.7941,
-				'z': - 0.5505
+				'x': - 0.1815,
+				'y': - 0.5306,
+				'z': - 0.828
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4889
 		}
 	},
 	{
@@ -32088,18 +26734,18 @@ let allStars =
 		'bsNo': '8317',
 		'main': false,
 		'serialNo': 927,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9641,
-				'y': - 0.2653,
-				'z': - 0.0122
+				'x': 0.9385,
+				'y': - 0.2948,
+				'z': 0.1799
 			},
 			'orthogVtr': {
-				'x': - 0.0363,
-				'y': - 0.1773,
-				'z': 0.9835
+				'x': - 0.2237,
+				'y': - 0.1221,
+				'z': 0.967
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4889
 		}
 	},
 	{
@@ -32110,9 +26756,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2527',
-		'serialNo': 928,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 928,
+		'label': {
 			'vtr': {
 				'x': 0.9629,
 				'y': 0,
@@ -32123,7 +26769,7 @@ let allStars =
 				'y': 0.2258,
 				'z': 0.9381
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4889
 		}
 	},
 	{
@@ -32134,20 +26780,20 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '6',
 		'bsNo': '2864',
-		'serialNo': 929,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 929,
+		'label': {
 			'vtr': {
-				'x': 0.2585,
-				'y': 0.9595,
-				'z': 0.1124
+				'x': - 0.4461,
+				'y': 0.8134,
+				'z': 0.3734
 			},
 			'orthogVtr': {
-				'x': - 0.8893,
-				'y': 0.1908,
-				'z': 0.4157
+				'x': - 0.8116,
+				'y': - 0.5435,
+				'z': 0.2144
 			},
-			'minZoom': 0.5
+			'minZoom': 2.4889
 		}
 	},
 	{
@@ -32158,9 +26804,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1040',
-		'serialNo': 930,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 930,
+		'label': {
 			'vtr': {
 				'x': 0.7968,
 				'y': 0,
@@ -32171,7 +26817,7 @@ let allStars =
 				'y': 0.5159,
 				'z': 0.6826
 			},
-			'minZoom': 1.8
+			'minZoom': 2.4889
 		}
 	},
 	{
@@ -32183,20 +26829,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1247',
-		'serialNo': 931,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 931,
+		'label': {
 			'vtr': {
-				'x': 0.0777,
-				'y': 0.443,
-				'z': - 0.8932
+				'x': - 0.7611,
+				'y': 0.0935,
+				'z': - 0.6419
 			},
 			'orthogVtr': {
-				'x': - 0.9673,
-				'y': - 0.1835,
-				'z': - 0.1752
+				'x': - 0.602,
+				'y': - 0.4702,
+				'z': 0.6453
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5119
 		}
 	},
 	{
@@ -32207,20 +26853,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '136',
 		'bsNo': '2034',
-		'serialNo': 932,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 932,
+		'label': {
 			'vtr': {
-				'x': - 0.393,
-				'y': 0.8187,
-				'z': 0.4188
+				'x': - 0.9827,
+				'y': 0.1729,
+				'z': 0.0666
 			},
 			'orthogVtr': {
-				'x': - 0.9193,
-				'y': - 0.3391,
-				'z': - 0.1997
+				'x': - 0.184,
+				'y': - 0.8691,
+				'z': - 0.4591
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5119
 		}
 	},
 	{
@@ -32231,9 +26877,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3612',
-		'serialNo': 933,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 933,
+		'label': {
 			'vtr': {
 				'x': 0.0025,
 				'y': - 0.6518,
@@ -32244,7 +26890,7 @@ let allStars =
 				'y': 0.4355,
 				'z': - 0.3716
 			},
-			'minZoom': 1.8
+			'minZoom': 2.5119
 		}
 	},
 	{
@@ -32256,20 +26902,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '',
 		'bsNo': '5395',
-		'serialNo': 934,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 934,
+		'label': {
 			'vtr': {
-				'x': - 0.4412,
-				'y': 0.6899,
-				'z': 0.574
+				'x': - 0.569,
+				'y': 0.7034,
+				'z': 0.426
 			},
 			'orthogVtr': {
-				'x': 0.6988,
-				'y': - 0.1372,
-				'z': 0.702
+				'x': 0.5993,
+				'y': 0,
+				'z': 0.8005
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5119
 		}
 	},
 	{
@@ -32281,20 +26927,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '24',
 		'bsNo': '6117',
-		'serialNo': 935,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 935,
+		'label': {
 			'vtr': {
-				'x': 0.8108,
-				'y': - 0.3713,
-				'z': 0.4524
+				'x': 0.7094,
+				'y': - 0.5391,
+				'z': 0.454
 			},
 			'orthogVtr': {
-				'x': - 0.4399,
-				'y': - 0.8965,
-				'z': 0.0527
+				'x': - 0.5897,
+				'y': - 0.8068,
+				'z': - 0.0366
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5351
 		}
 	},
 	{
@@ -32308,7 +26954,7 @@ let allStars =
 		'bsNo': '6636',
 		'main': false,
 		'serialNo': 936,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.4905,
 				'y': 0.255,
@@ -32319,7 +26965,7 @@ let allStars =
 				'y': 0.1704,
 				'z': - 0.4606
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5351
 		}
 	},
 	{
@@ -32330,9 +26976,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1106',
-		'serialNo': 937,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 937,
+		'label': {
 			'vtr': {
 				'x': - 0.8134,
 				'y': 0,
@@ -32343,7 +26989,7 @@ let allStars =
 				'y': - 0.7636,
 				'z': 0.5252
 			},
-			'minZoom': 1.8
+			'minZoom': 2.5351
 		}
 	},
 	{
@@ -32357,18 +27003,18 @@ let allStars =
 		'bsNo': '5226',
 		'main': false,
 		'serialNo': 938,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.616,
-				'y': - 0.0836,
-				'z': - 0.7833
+				'x': - 0.7389,
+				'y': - 0.1639,
+				'z': - 0.6535
 			},
 			'orthogVtr': {
-				'x': 0.691,
-				'y': 0.4201,
-				'z': - 0.5882
+				'x': 0.5576,
+				'y': 0.3957,
+				'z': - 0.7297
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5586
 		}
 	},
 	{
@@ -32380,9 +27026,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '62',
 		'bsNo': '8880',
-		'serialNo': 939,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 939,
+		'label': {
 			'vtr': {
 				'x': 0.2385,
 				'y': - 0.7605,
@@ -32393,7 +27039,7 @@ let allStars =
 				'y': 0.5082,
 				'z': 0.7823
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5586
 		}
 	},
 	{
@@ -32405,20 +27051,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '9016',
-		'serialNo': 940,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 940,
+		'label': {
 			'vtr': {
-				'x': 0.3006,
-				'y': 0.6242,
-				'z': 0.7211
+				'x': 0.1387,
+				'y': 0.3378,
+				'z': 0.9309
 			},
 			'orthogVtr': {
-				'x': 0.3633,
-				'y': 0.6242,
-				'z': - 0.6917
+				'x': 0.4507,
+				'y': 0.8155,
+				'z': - 0.3631
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5823
 		}
 	},
 	{
@@ -32433,29 +27079,16 @@ let allStars =
 		'bsNo': '5889',
 		'main': true,
 		'serialNo': 941,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.085,
-				'y': - 0.885,
-				'z': 0.4578
+				'x': - 0.5403,
+				'y': - 0.8302,
+				'z': 0.137
 			},
 			'orthogVtr': {
-				'x': - 0.8722,
-				'y': - 0.156,
-				'z': - 0.4637
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.085,
-				'y': - 0.885,
-				'z': 0.4578
-			},
-			'orthogVtr': {
-				'x': - 0.8722,
-				'y': - 0.156,
-				'z': - 0.4637
+				'x': - 0.6899,
+				'y': 0.3439,
+				'z': - 0.637
 			},
 			'minZoom': 0.5
 		}
@@ -32470,7 +27103,7 @@ let allStars =
 		'bsNo': '7440',
 		'main': false,
 		'serialNo': 942,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.9104,
 				'y': 0,
@@ -32481,7 +27114,7 @@ let allStars =
 				'y': 0.9075,
 				'z': 0.3824
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5823
 		}
 	},
 	{
@@ -32493,20 +27126,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '',
 		'bsNo': '1148',
-		'serialNo': 943,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 943,
+		'label': {
 			'vtr': {
-				'x': 0.9301,
-				'y': - 0.0623,
-				'z': 0.362
+				'x': - 0.2456,
+				'y': - 0.2258,
+				'z': - 0.9427
 			},
 			'orthogVtr': {
-				'x': - 0.3262,
-				'y': 0.3132,
-				'z': 0.8919
+				'x': 0.9546,
+				'y': - 0.2258,
+				'z': - 0.1946
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5823
 		}
 	},
 	{
@@ -32518,20 +27151,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '180',
-		'serialNo': 944,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 944,
+		'label': {
 			'vtr': {
-				'x': 0.6578,
-				'y': 0.6814,
-				'z': - 0.3208
+				'x': 0.1016,
+				'y': 0.2659,
+				'z': - 0.9586
 			},
 			'orthogVtr': {
-				'x': - 0.3174,
-				'y': - 0.1355,
-				'z': - 0.9386
+				'x': - 0.7233,
+				'y': - 0.6419,
+				'z': - 0.2547
 			},
-			'minZoom': 0.5
+			'minZoom': 2.5823
 		}
 	},
 	{
@@ -32543,9 +27176,9 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '4273',
-		'serialNo': 945,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 945,
+		'label': {
 			'vtr': {
 				'x': - 0.6341,
 				'y': 0.662,
@@ -32556,7 +27189,7 @@ let allStars =
 				'y': - 0.4424,
 				'z': 0.8913
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6062
 		}
 	},
 	{
@@ -32568,20 +27201,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '40',
 		'bsNo': '3970',
-		'serialNo': 946,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 946,
+		'label': {
 			'vtr': {
-				'x': 0.4773,
-				'y': 0,
-				'z': - 0.8787
+				'x': 0.099,
+				'y': 0.8097,
+				'z': - 0.5785
 			},
 			'orthogVtr': {
-				'x': - 0.1999,
-				'y': 0.9738,
-				'z': - 0.1086
+				'x': - 0.5079,
+				'y': 0.541,
+				'z': 0.6703
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6062
 		}
 	},
 	{
@@ -32593,20 +27226,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '1',
 		'bsNo': '5914',
-		'serialNo': 947,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 947,
+		'label': {
 			'vtr': {
-				'x': - 0.1783,
-				'y': 0.614,
-				'z': - 0.7689
+				'x': 0.0015,
+				'y': 0.6822,
+				'z': - 0.7311
 			},
 			'orthogVtr': {
-				'x': 0.9043,
-				'y': 0.4103,
-				'z': 0.1179
+				'x': 0.9217,
+				'y': 0.2826,
+				'z': 0.2656
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6062
 		}
 	},
 	{
@@ -32617,20 +27250,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '37',
 		'bsNo': '5777',
-		'serialNo': 948,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 948,
+		'label': {
 			'vtr': {
-				'x': 0.3619,
-				'y': 0.8185,
-				'z': 0.4461
+				'x': 0.497,
+				'y': 0.6961,
+				'z': 0.5181
 			},
 			'orthogVtr': {
-				'x': 0.7285,
-				'y': - 0.5469,
-				'z': 0.4125
+				'x': 0.6439,
+				'y': - 0.6961,
+				'z': 0.3176
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6303
 		}
 	},
 	{
@@ -32642,20 +27275,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '111',
 		'bsNo': '549',
-		'serialNo': 949,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 949,
+		'label': {
 			'vtr': {
-				'x': 0.0443,
-				'y': 0.9792,
-				'z': 0.1981
+				'x': - 0.2296,
+				'y': 0.9224,
+				'z': - 0.3107
 			},
 			'orthogVtr': {
-				'x': - 0.4796,
-				'y': 0.1948,
-				'z': - 0.8556
+				'x': - 0.4234,
+				'y': - 0.3821,
+				'z': - 0.8215
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6303
 		}
 	},
 	{
@@ -32666,20 +27299,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3131',
-		'serialNo': 950,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 950,
+		'label': {
 			'vtr': {
-				'x': 0.3482,
-				'y': 0.7887,
-				'z': - 0.5066
+				'x': - 0.159,
+				'y': 0.9486,
+				'z': - 0.2736
 			},
 			'orthogVtr': {
-				'x': - 0.8072,
-				'y': 0.527,
-				'z': 0.2657
+				'x': - 0.8646,
+				'y': 0,
+				'z': 0.5024
 			},
-			'minZoom': 1.8
+			'minZoom': 2.6303
 		}
 	},
 	{
@@ -32691,20 +27324,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '33',
 		'bsNo': '3',
-		'serialNo': 951,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 951,
+		'label': {
 			'vtr': {
-				'x': 0.0122,
-				'y': 0.3809,
-				'z': - 0.9246
+				'x': 0.0905,
+				'y': 0.9761,
+				'z': - 0.1976
 			},
 			'orthogVtr': {
-				'x': - 0.1007,
-				'y': - 0.9195,
-				'z': - 0.3801
+				'x': - 0.0458,
+				'y': - 0.1942,
+				'z': - 0.9799
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6303
 		}
 	},
 	{
@@ -32718,29 +27351,16 @@ let allStars =
 		'bsNo': '6951',
 		'main': true,
 		'serialNo': 952,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4722,
-				'y': - 0.6833,
-				'z': - 0.5568
+				'x': - 0.6337,
+				'y': - 0.615,
+				'z': - 0.4692
 			},
 			'orthogVtr': {
-				'x': - 0.8744,
-				'y': 0.283,
-				'z': 0.3942
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.4722,
-				'y': - 0.6833,
-				'z': - 0.5568
-			},
-			'orthogVtr': {
-				'x': - 0.8744,
-				'y': 0.283,
-				'z': 0.3942
+				'x': - 0.7654,
+				'y': 0.4109,
+				'z': 0.4952
 			},
 			'minZoom': 0.5
 		}
@@ -32754,9 +27374,9 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '63',
 		'bsNo': '7141',
-		'serialNo': 953,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 953,
+		'label': {
 			'vtr': {
 				'x': 0.7957,
 				'y': 0.5541,
@@ -32767,7 +27387,7 @@ let allStars =
 				'y': - 0.8292,
 				'z': - 0.0775
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6546
 		}
 	},
 	{
@@ -32781,18 +27401,18 @@ let allStars =
 		'bsNo': '4310',
 		'main': false,
 		'serialNo': 954,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0237,
-				'y': 0.9165,
-				'z': 0.3993
+				'x': - 0.0787,
+				'y': 0.7015,
+				'z': 0.7083
 			},
 			'orthogVtr': {
-				'x': - 0.2629,
-				'y': - 0.3796,
-				'z': 0.887
+				'x': - 0.252,
+				'y': - 0.7015,
+				'z': 0.6667
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6546
 		}
 	},
 	{
@@ -32804,20 +27424,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '102',
 		'bsNo': '1620',
-		'serialNo': 955,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 955,
+		'label': {
 			'vtr': {
-				'x': - 0.9692,
-				'y': 0.1814,
-				'z': - 0.1669
+				'x': - 0.4535,
+				'y': 0.8589,
+				'z': 0.2379
 			},
 			'orthogVtr': {
-				'x': - 0.1022,
-				'y': - 0.9118,
-				'z': - 0.3976
+				'x': - 0.8626,
+				'y': - 0.3558,
+				'z': - 0.3597
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6546
 		}
 	},
 	{
@@ -32831,29 +27451,16 @@ let allStars =
 		'bsNo': '7125',
 		'main': true,
 		'serialNo': 956,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8248,
-				'y': - 0.3598,
-				'z': 0.4361
+				'x': 0.5501,
+				'y': - 0.4702,
+				'z': 0.6902
 			},
 			'orthogVtr': {
-				'x': - 0.5539,
-				'y': - 0.3598,
-				'z': 0.7508
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.8248,
-				'y': - 0.3598,
-				'z': 0.4361
-			},
-			'orthogVtr': {
-				'x': - 0.5539,
-				'y': - 0.3598,
-				'z': 0.7508
+				'x': - 0.8274,
+				'y': - 0.1947,
+				'z': 0.5268
 			},
 			'minZoom': 0.5
 		}
@@ -32867,20 +27474,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '84',
 		'bsNo': '9064',
-		'serialNo': 957,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 957,
+		'label': {
 			'vtr': {
-				'x': - 0.3057,
-				'y': 0.6396,
-				'z': 0.7053
+				'x': 0.089,
+				'y': - 0.1765,
+				'z': - 0.9803
 			},
 			'orthogVtr': {
-				'x': - 0.2973,
-				'y': 0.6396,
-				'z': - 0.7089
+				'x': 0.4171,
+				'y': - 0.8871,
+				'z': 0.1976
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6792
 		}
 	},
 	{
@@ -32895,18 +27502,18 @@ let allStars =
 		'labelAngle': - 40,
 		'main': false,
 		'serialNo': 958,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9552,
-				'y': - 0.2629,
-				'z': - 0.1357
+				'x': - 0.6512,
+				'y': - 0.409,
+				'z': 0.6393
 			},
 			'orthogVtr': {
-				'x': 0.0486,
-				'y': 0.3133,
-				'z': - 0.9484
+				'x': - 0.7005,
+				'y': 0,
+				'z': - 0.7136
 			},
-			'minZoom': 0.5
+			'minZoom': 2.6792
 		}
 	},
 	{
@@ -32920,18 +27527,18 @@ let allStars =
 		'bsNo': '2135',
 		'main': false,
 		'serialNo': 959,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1877,
-				'y': - 0.9208,
-				'z': - 0.3418
+				'x': - 0.0075,
+				'y': - 0.9389,
+				'z': - 0.3442
 			},
 			'orthogVtr': {
-				'x': 0.982,
-				'y': 0.1832,
-				'z': 0.0459
+				'x': 0.9998,
+				'y': 0,
+				'z': - 0.0216
 			},
-			'minZoom': 0.5
+			'minZoom': 2.704
 		}
 	},
 	{
@@ -32942,9 +27549,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '20',
 		'bsNo': '6243',
-		'serialNo': 960,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 960,
+		'label': {
 			'vtr': {
 				'x': 0.8248,
 				'y': - 0.5457,
@@ -32955,7 +27562,7 @@ let allStars =
 				'y': - 0.8167,
 				'z': - 0.3141
 			},
-			'minZoom': 0.5
+			'minZoom': 2.704
 		}
 	},
 	{
@@ -32967,20 +27574,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '8',
 		'bsNo': '4589',
-		'serialNo': 961,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 961,
+		'label': {
 			'vtr': {
-				'x': - 0.0857,
-				'y': - 0.7025,
-				'z': - 0.7065
+				'x': - 0.0505,
+				'y': - 0.3802,
+				'z': - 0.9235
 			},
 			'orthogVtr': {
-				'x': 0.0749,
-				'y': 0.7025,
-				'z': - 0.7077
+				'x': 0.102,
+				'y': 0.9179,
+				'z': - 0.3835
 			},
-			'minZoom': 0.5
+			'minZoom': 2.729
 		}
 	},
 	{
@@ -32991,20 +27598,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '35',
 		'bsNo': '801',
-		'serialNo': 962,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 962,
+		'label': {
 			'vtr': {
-				'x': 0.4732,
-				'y': 0.3386,
-				'z': 0.8133
+				'x': 0.7133,
+				'y': - 0.6256,
+				'z': 0.316
 			},
 			'orthogVtr': {
-				'x': - 0.5761,
-				'y': 0.8174,
-				'z': - 0.0051
+				'x': 0.2167,
+				'y': 0.6256,
+				'z': 0.7494
 			},
-			'minZoom': 0.5
+			'minZoom': 2.729
 		}
 	},
 	{
@@ -33018,18 +27625,18 @@ let allStars =
 		'bsNo': '1638',
 		'main': false,
 		'serialNo': 963,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9719,
-				'y': 0,
-				'z': - 0.2353
+				'x': - 0.9655,
+				'y': 0.1881,
+				'z': - 0.1803
 			},
 			'orthogVtr': {
-				'x': 0.0626,
-				'y': - 0.964,
-				'z': - 0.2586
+				'x': - 0.1282,
+				'y': - 0.9454,
+				'z': - 0.2995
 			},
-			'minZoom': 0.5
+			'minZoom': 2.729
 		}
 	},
 	{
@@ -33041,20 +27648,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '86',
 		'bsNo': '1444',
-		'serialNo': 964,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 964,
+		'label': {
 			'vtr': {
-				'x': - 0.9318,
-				'y': 0,
-				'z': - 0.3631
+				'x': - 0.8957,
+				'y': - 0.1885,
+				'z': - 0.4028
 			},
 			'orthogVtr': {
-				'x': 0.0932,
-				'y': - 0.9665,
-				'z': - 0.2393
+				'x': 0.2732,
+				'y': - 0.9479,
+				'z': - 0.1638
 			},
-			'minZoom': 0.5
+			'minZoom': 2.729
 		}
 	},
 	{
@@ -33066,20 +27673,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '84',
 		'bsNo': '351',
-		'serialNo': 965,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 965,
+		'label': {
 			'vtr': {
-				'x': 0.4575,
-				'y': - 0.7756,
-				'z': 0.435
+				'x': 0.462,
+				'y': - 0.6596,
+				'z': 0.5929
 			},
 			'orthogVtr': {
-				'x': 0.068,
-				'y': 0.5182,
-				'z': 0.8525
+				'x': - 0.0226,
+				'y': 0.6596,
+				'z': 0.7513
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33091,9 +27698,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '53',
 		'bsNo': '531',
-		'serialNo': 966,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 966,
+		'label': {
 			'vtr': {
 				'x': 0.2948,
 				'y': - 0.5461,
@@ -33104,7 +27711,7 @@ let allStars =
 				'y': 0.8173,
 				'z': 0.4214
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33116,20 +27723,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '43',
 		'bsNo': '3449',
-		'serialNo': 967,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 967,
+		'label': {
 			'vtr': {
-				'x': - 0.3636,
-				'y': 0.6584,
-				'z': 0.6591
-			},
-			'orthogVtr': {
 				'x': - 0.7026,
 				'y': - 0.6584,
 				'z': 0.27
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.3636,
+				'y': - 0.6584,
+				'z': - 0.6591
+			},
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33141,20 +27748,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '15',
 		'bsNo': '2456',
-		'serialNo': 968,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 968,
+		'label': {
 			'vtr': {
-				'x': - 0.0312,
-				'y': - 0.9852,
-				'z': - 0.1687
+				'x': - 0.8965,
+				'y': 0.377,
+				'z': 0.2328
 			},
 			'orthogVtr': {
-				'x': 0.9833,
-				'y': 0,
-				'z': - 0.1821
+				'x': - 0.4051,
+				'y': - 0.9102,
+				'z': - 0.0862
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33166,20 +27773,20 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '15',
 		'bsNo': '7653',
-		'serialNo': 969,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 969,
+		'label': {
 			'vtr': {
-				'x': - 0.7767,
-				'y': 0.6255,
-				'z': 0.0742
+				'x': - 0.8915,
+				'y': 0.1726,
+				'z': 0.4188
 			},
 			'orthogVtr': {
-				'x': 0.4423,
-				'y': 0.6255,
-				'z': - 0.6427
+				'x': - 0.0637,
+				'y': 0.8676,
+				'z': - 0.4932
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33191,9 +27798,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '26',
 		'bsNo': '4813',
-		'serialNo': 970,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 970,
+		'label': {
 			'vtr': {
 				'x': - 0.068,
 				'y': - 0.55,
@@ -33204,7 +27811,7 @@ let allStars =
 				'y': 0.8232,
 				'z': - 0.5267
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33218,18 +27825,18 @@ let allStars =
 		'bsNo': '6742',
 		'main': false,
 		'serialNo': 971,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0132,
-				'y': 0.8697,
-				'z': 0.4935
+				'x': - 0.1821,
+				'y': 0.853,
+				'z': 0.4892
 			},
 			'orthogVtr': {
-				'x': 0.9996,
-				'y': 0,
-				'z': - 0.0267
+				'x': 0.983,
+				'y': 0.1697,
+				'z': 0.0701
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7542
 		}
 	},
 	{
@@ -33240,20 +27847,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '93',
 		'bsNo': '6713',
-		'serialNo': 972,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 972,
+		'label': {
 			'vtr': {
-				'x': - 0.9806,
-				'y': - 0.1868,
-				'z': 0.0598
+				'x': 0.8321,
+				'y': - 0.532,
+				'z': 0.1571
 			},
 			'orthogVtr': {
-				'x': - 0.1961,
-				'y': 0.9392,
-				'z': - 0.2819
+				'x': - 0.5547,
+				'y': - 0.7962,
+				'z': 0.2417
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7797
 		}
 	},
 	{
@@ -33265,9 +27872,9 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '6930',
-		'serialNo': 973,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 973,
+		'label': {
 			'vtr': {
 				'x': - 0.8426,
 				'y': - 0.5378,
@@ -33278,7 +27885,7 @@ let allStars =
 				'y': 0.8048,
 				'z': 0.2801
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7797
 		}
 	},
 	{
@@ -33292,18 +27899,18 @@ let allStars =
 		'bsNo': '7462',
 		'main': false,
 		'serialNo': 974,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3676,
-				'y': - 0.3471,
-				'z': 0.8628
+				'x': 0.5401,
+				'y': - 0.3404,
+				'z': 0.7697
 			},
 			'orthogVtr': {
-				'x': - 0.92,
-				'y': 0,
-				'z': 0.392
+				'x': - 0.8306,
+				'y': - 0.0677,
+				'z': 0.5528
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7797
 		}
 	},
 	{
@@ -33315,20 +27922,20 @@ let allStars =
 		'constell': 'Mic',
 		'desigNo': '',
 		'bsNo': '8039',
-		'serialNo': 975,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 975,
+		'label': {
 			'vtr': {
-				'x': - 0.7933,
-				'y': - 0.4702,
-				'z': 0.3868
+				'x': - 0.7922,
+				'y': - 0.3239,
+				'z': 0.5173
 			},
 			'orthogVtr': {
-				'x': - 0.0724,
-				'y': 0.7037,
-				'z': 0.7068
+				'x': 0.0838,
+				'y': 0.7819,
+				'z': 0.6178
 			},
-			'minZoom': 0.5
+			'minZoom': 2.7797
 		}
 	},
 	{
@@ -33340,20 +27947,20 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '612',
-		'serialNo': 976,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 976,
+		'label': {
 			'vtr': {
-				'x': 0.6624,
-				'y': 0.6172,
-				'z': 0.4247
+				'x': 0.3075,
+				'y': 0.8561,
+				'z': - 0.4155
 			},
 			'orthogVtr': {
-				'x': - 0.0728,
-				'y': 0.6172,
-				'z': - 0.7834
+				'x': - 0.5912,
+				'y': - 0.1703,
+				'z': - 0.7884
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33365,20 +27972,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '6020',
-		'serialNo': 977,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 977,
+		'label': {
 			'vtr': {
-				'x': - 0.4028,
-				'y': 0.1953,
-				'z': 0.8942
+				'x': - 0.3599,
+				'y': - 0.1381,
+				'z': - 0.9227
 			},
 			'orthogVtr': {
-				'x': 0.9118,
-				'y': 0,
-				'z': 0.4107
+				'x': - 0.9295,
+				'y': 0.1381,
+				'z': 0.3419
 			},
-			'minZoom': 1.5
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33390,20 +27997,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '23',
 		'bsNo': '8264',
-		'serialNo': 978,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 978,
+		'label': {
 			'vtr': {
-				'x': 0.0046,
-				'y': - 0.9718,
-				'z': - 0.2358
+				'x': 0.5421,
+				'y': 0.5505,
+				'z': - 0.6349
 			},
 			'orthogVtr': {
-				'x': - 0.5887,
-				'y': - 0.1933,
-				'z': 0.7849
+				'x': 0.2296,
+				'y': - 0.8238,
+				'z': - 0.5183
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33415,20 +28022,20 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '570',
-		'serialNo': 979,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 979,
+		'label': {
 			'vtr': {
-				'x': 0.9136,
-				'y': 0.2699,
-				'z': 0.304
+				'x': 0.3153,
+				'y': - 0.0745,
+				'z': 0.9461
 			},
 			'orthogVtr': {
-				'x': 0.2313,
-				'y': 0.2699,
-				'z': - 0.9347
+				'x': 0.8881,
+				'y': 0.3744,
+				'z': - 0.2665
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33439,20 +28046,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '37',
 		'bsNo': '4166',
-		'serialNo': 980,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 980,
+		'label': {
 			'vtr': {
-				'x': 0.6031,
-				'y': 0.706,
-				'z': - 0.3711
+				'x': 0.4961,
+				'y': 0.8492,
+				'z': 0.1812
 			},
 			'orthogVtr': {
-				'x': - 0.0097,
-				'y': 0.4718,
-				'z': 0.8817
+				'x': - 0.3432,
+				'y': 0,
+				'z': 0.9393
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33463,20 +28070,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3834',
-		'serialNo': 981,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 981,
+		'label': {
 			'vtr': {
-				'x': - 0.5759,
-				'y': 0,
-				'z': 0.8175
+				'x': 0.4426,
+				'y': - 0.5538,
+				'z': - 0.7053
 			},
 			'orthogVtr': {
-				'x': - 0.0651,
-				'y': - 0.9968,
-				'z': - 0.0459
+				'x': 0.3741,
+				'y': 0.8288,
+				'z': - 0.4161
 			},
-			'minZoom': 1.8
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33490,18 +28097,18 @@ let allStars =
 		'bsNo': '3950',
 		'main': false,
 		'serialNo': 982,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4356,
-				'y': - 0.7003,
-				'z': 0.5655
-			},
-			'orthogVtr': {
 				'x': 0.2655,
 				'y': - 0.7003,
 				'z': - 0.6626
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.4356,
+				'y': 0.7003,
+				'z': - 0.5655
+			},
+			'minZoom': 2.8054
 		}
 	},
 	{
@@ -33513,20 +28120,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '15',
 		'bsNo': '1729',
-		'serialNo': 983,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 983,
+		'label': {
 			'vtr': {
-				'x': - 0.7575,
-				'y': - 0.4249,
-				'z': - 0.4957
+				'x': - 0.1109,
+				'y': 0.7648,
+				'z': 0.6346
 			},
 			'orthogVtr': {
-				'x': 0.6395,
-				'y': - 0.6359,
-				'z': - 0.4321
+				'x': - 0.9851,
+				'y': 0,
+				'z': - 0.1721
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8314
 		}
 	},
 	{
@@ -33538,20 +28145,20 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '8387',
-		'serialNo': 984,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 984,
+		'label': {
 			'vtr': {
-				'x': - 0.7323,
-				'y': - 0.5489,
-				'z': - 0.4031
+				'x': - 0.8123,
+				'y': - 0.5383,
+				'z': - 0.2244
 			},
 			'orthogVtr': {
-				'x': - 0.4822,
-				'y': 0,
-				'z': 0.8761
+				'x': - 0.3301,
+				'y': 0.1071,
+				'z': 0.9379
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8314
 		}
 	},
 	{
@@ -33563,20 +28170,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '8949',
-		'serialNo': 985,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 985,
+		'label': {
 			'vtr': {
-				'x': 0.2865,
-				'y': 0.4095,
-				'z': 0.8662
+				'x': - 0.0286,
+				'y': - 0.1438,
+				'z': - 0.9892
 			},
 			'orthogVtr': {
-				'x': 0.6169,
-				'y': 0.6128,
-				'z': - 0.4938
+				'x': - 0.6796,
+				'y': - 0.7229,
+				'z': 0.1247
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8314
 		}
 	},
 	{
@@ -33588,9 +28195,9 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '7020',
-		'serialNo': 986,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 986,
+		'label': {
 			'vtr': {
 				'x': - 0.8331,
 				'y': - 0.5487,
@@ -33601,7 +28208,7 @@ let allStars =
 				'y': 0.8212,
 				'z': 0.2324
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8576
 		}
 	},
 	{
@@ -33613,20 +28220,20 @@ let allStars =
 		'constell': 'Equ',
 		'desigNo': '5',
 		'bsNo': '8097',
-		'serialNo': 987,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 987,
+		'label': {
 			'vtr': {
-				'x': 0.6314,
-				'y': - 0.5468,
-				'z': - 0.5499
+				'x': 0.4823,
+				'y': - 0.8183,
+				'z': - 0.3127
 			},
 			'orthogVtr': {
-				'x': - 0.2641,
-				'y': - 0.8183,
-				'z': 0.5105
+				'x': - 0.4856,
+				'y': - 0.5468,
+				'z': 0.682
 			},
-			'minZoom': 1.9
+			'minZoom': 2.8576
 		}
 	},
 	{
@@ -33638,9 +28245,9 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '21',
 		'bsNo': '4468',
-		'serialNo': 988,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 988,
+		'label': {
 			'vtr': {
 				'x': - 0.1487,
 				'y': 0.9662,
@@ -33651,7 +28258,7 @@ let allStars =
 				'y': 0.1922,
 				'z': 0.9728
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8576
 		}
 	},
 	{
@@ -33662,20 +28269,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8748',
-		'serialNo': 989,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 989,
+		'label': {
 			'vtr': {
-				'x': 0.4747,
-				'y': - 0.0685,
-				'z': 0.8775
+				'x': 0.0915,
+				'y': 0.0189,
+				'z': - 0.9956
 			},
 			'orthogVtr': {
-				'x': - 0.8752,
-				'y': 0.0685,
-				'z': 0.4789
+				'x': 0.9915,
+				'y': - 0.095,
+				'z': 0.0893
 			},
-			'minZoom': 1.8
+			'minZoom': 2.8576
 		}
 	},
 	{
@@ -33687,20 +28294,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4494',
-		'serialNo': 990,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 990,
+		'label': {
 			'vtr': {
-				'x': 0.1919,
-				'y': - 0.1601,
-				'z': - 0.9683
+				'x': 0.5745,
+				'y': - 0.805,
+				'z': - 0.1482
 			},
 			'orthogVtr': {
-				'x': - 0.5423,
-				'y': 0.805,
-				'z': - 0.2406
+				'x': - 0.0302,
+				'y': 0.1601,
+				'z': - 0.9866
 			},
-			'minZoom': 0.5
+			'minZoom': 2.8576
 		}
 	},
 	{
@@ -33712,20 +28319,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '91',
 		'bsNo': '896',
-		'serialNo': 991,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 991,
+		'label': {
 			'vtr': {
-				'x': - 0.4855,
-				'y': 0.8213,
-				'z': - 0.2997
+				'x': 0.4236,
+				'y': 0.6984,
+				'z': 0.5769
 			},
 			'orthogVtr': {
-				'x': - 0.5284,
-				'y': - 0.5488,
-				'z': - 0.6478
+				'x': - 0.5792,
+				'y': 0.6984,
+				'z': - 0.4203
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33737,20 +28344,20 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '27',
 		'bsNo': '4514',
-		'serialNo': 992,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 992,
+		'label': {
 			'vtr': {
-				'x': 0.3159,
-				'y': - 0.9486,
-				'z': 0.0198
+				'x': 0.3158,
+				'y': - 0.8764,
+				'z': - 0.3636
 			},
 			'orthogVtr': {
-				'x': 0.0626,
-				'y': 0,
-				'z': - 0.998
+				'x': - 0.063,
+				'y': 0.363,
+				'z': - 0.9297
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33762,20 +28369,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '25',
 		'bsNo': '1843',
-		'serialNo': 993,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 993,
+		'label': {
 			'vtr': {
-				'x': - 0.9411,
-				'y': 0.3238,
-				'z': 0.0975
+				'x': - 0.8597,
+				'y': 0.4701,
+				'z': 0.1996
 			},
 			'orthogVtr': {
-				'x': - 0.3242,
-				'y': - 0.7818,
-				'z': - 0.5326
+				'x': - 0.5016,
+				'y': - 0.7036,
+				'z': - 0.5034
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33787,20 +28394,20 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1674',
-		'serialNo': 994,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 994,
+		'label': {
 			'vtr': {
-				'x': - 0.7043,
-				'y': - 0.4474,
-				'z': 0.5512
+				'x': 0.918,
+				'y': 0.2989,
+				'z': - 0.2605
 			},
 			'orthogVtr': {
-				'x': 0.6986,
-				'y': - 0.2989,
-				'z': 0.6501
+				'x': - 0.3759,
+				'y': 0.4474,
+				'z': - 0.8115
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33812,20 +28419,20 @@ let allStars =
 		'constell': 'Mic',
 		'desigNo': '',
 		'bsNo': '8135',
-		'serialNo': 995,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 995,
+		'label': {
 			'vtr': {
-				'x': 0.7437,
-				'y': 0.599,
-				'z': - 0.2969
+				'x': 0.7626,
+				'y': 0.4706,
+				'z': - 0.4438
 			},
 			'orthogVtr': {
-				'x': 0.1701,
-				'y': - 0.599,
-				'z': - 0.7825
+				'x': 0.0217,
+				'y': - 0.7044,
+				'z': - 0.7095
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33837,20 +28444,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1083',
-		'serialNo': 996,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 996,
+		'label': {
 			'vtr': {
-				'x': 0.5428,
-				'y': 0.4559,
-				'z': - 0.7054
+				'x': 0.5245,
+				'y': - 0.1744,
+				'z': 0.8334
 			},
 			'orthogVtr': {
-				'x': - 0.7925,
-				'y': 0,
-				'z': - 0.6099
+				'x': 0.8048,
+				'y': 0.4212,
+				'z': - 0.4183
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33864,18 +28471,18 @@ let allStars =
 		'bsNo': '1556',
 		'main': false,
 		'serialNo': 997,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.2561,
-				'y': 0.9505,
-				'z': 0.176
+				'x': - 0.7275,
+				'y': 0.6853,
+				'z': - 0.0351
 			},
 			'orthogVtr': {
-				'x': - 0.926,
-				'y': - 0.1891,
-				'z': - 0.3266
+				'x': - 0.6277,
+				'y': - 0.6853,
+				'z': - 0.3694
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33886,9 +28493,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5241',
-		'serialNo': 998,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 998,
+		'label': {
 			'vtr': {
 				'x': 0.779,
 				'y': - 0.442,
@@ -33899,7 +28506,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.8684
 			},
-			'minZoom': 1.8
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33911,20 +28518,20 @@ let allStars =
 		'constell': 'Pyx',
 		'desigNo': '',
 		'bsNo': '3718',
-		'serialNo': 999,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 999,
+		'label': {
 			'vtr': {
-				'x': 0.3397,
-				'y': 0.4992,
-				'z': - 0.7971
+				'x': 0.2093,
+				'y': 0.6353,
+				'z': - 0.7433
 			},
 			'orthogVtr': {
-				'x': - 0.6348,
-				'y': 0.7471,
-				'z': 0.1973
+				'x': - 0.6889,
+				'y': 0.6353,
+				'z': 0.349
 			},
-			'minZoom': 0.5
+			'minZoom': 2.884
 		}
 	},
 	{
@@ -33938,18 +28545,18 @@ let allStars =
 		'bsNo': '399',
 		'main': false,
 		'serialNo': 1000,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3714,
-				'y': 0,
-				'z': - 0.9285
+				'x': 0.5106,
+				'y': - 0.3085,
+				'z': - 0.8026
 			},
 			'orthogVtr': {
-				'x': 0.8622,
-				'y': - 0.371,
-				'z': - 0.3449
+				'x': 0.7878,
+				'y': - 0.2061,
+				'z': 0.5804
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9107
 		}
 	},
 	{
@@ -33962,18 +28569,18 @@ let allStars =
 		'bsNo': '1765',
 		'main': false,
 		'serialNo': 1001,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9112,
-				'y': - 0.3827,
-				'z': 0.1524
+				'x': 0.6985,
+				'y': 0.7071,
+				'z': 0.1103
 			},
 			'orthogVtr': {
-				'x': 0.3786,
-				'y': 0.9239,
-				'z': 0.0562
+				'x': - 0.697,
+				'y': 0.7071,
+				'z': - 0.1193
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9107
 		}
 	},
 	{
@@ -33985,20 +28592,20 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '2212',
-		'serialNo': 1002,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1002,
+		'label': {
 			'vtr': {
-				'x': - 0.6795,
-				'y': - 0.4059,
-				'z': 0.6112
+				'x': - 0.8095,
+				'y': - 0.3189,
+				'z': 0.493
 			},
 			'orthogVtr': {
-				'x': 0.7332,
-				'y': - 0.4059,
-				'z': 0.5456
+				'x': 0.5866,
+				'y': - 0.4773,
+				'z': 0.6543
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9107
 		}
 	},
 	{
@@ -34010,20 +28617,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '20',
 		'bsNo': '5017',
-		'serialNo': 1003,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1003,
+		'label': {
 			'vtr': {
+				'x': 0.4368,
+				'y': 0.7027,
+				'z': - 0.5615
+			},
+			'orthogVtr': {
 				'x': 0.5437,
 				'y': 0.2911,
 				'z': 0.7872
 			},
-			'orthogVtr': {
-				'x': - 0.4368,
-				'y': - 0.7027,
-				'z': 0.5615
-			},
-			'minZoom': 0.5
+			'minZoom': 2.9107
 		}
 	},
 	{
@@ -34035,20 +28642,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '6',
 		'bsNo': '7990',
-		'serialNo': 1004,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1004,
+		'label': {
 			'vtr': {
-				'x': 0.7334,
-				'y': 0.1927,
-				'z': - 0.6519
+				'x': 0.3765,
+				'y': 0.9127,
+				'z': - 0.1589
 			},
 			'orthogVtr': {
-				'x': 0.0373,
-				'y': - 0.9689,
-				'z': - 0.2445
+				'x': 0.6305,
+				'y': - 0.3781,
+				'z': - 0.6779
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9376
 		}
 	},
 	{
@@ -34060,20 +28667,20 @@ let allStars =
 		'constell': 'Nor',
 		'desigNo': '',
 		'bsNo': '5980',
-		'serialNo': 1005,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1005,
+		'label': {
 			'vtr': {
-				'x': 0.8003,
-				'y': 0.1374,
-				'z': 0.5837
+				'x': 0.943,
+				'y': - 0.2696,
+				'z': 0.195
 			},
 			'orthogVtr': {
-				'x': 0.4997,
-				'y': - 0.6909,
-				'z': - 0.5225
+				'x': - 0.0291,
+				'y': - 0.6508,
+				'z': - 0.7587
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9376
 		}
 	},
 	{
@@ -34087,18 +28694,18 @@ let allStars =
 		'bsNo': '6018',
 		'main': false,
 		'serialNo': 1006,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4429,
-				'y': 0.7889,
-				'z': - 0.426
+				'x': 0.2753,
+				'y': 0.8044,
+				'z': - 0.5265
 			},
 			'orthogVtr': {
-				'x': 0.8155,
-				'y': - 0.1569,
-				'z': 0.5571
+				'x': 0.8862,
+				'y': 0,
+				'z': 0.4633
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9376
 		}
 	},
 	{
@@ -34111,18 +28718,18 @@ let allStars =
 		'bsNo': '7426',
 		'main': false,
 		'serialNo': 1007,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0386,
-				'y': - 0.8084,
-				'z': 0.5874
+				'x': - 0.8587,
+				'y': - 0.1608,
+				'z': 0.4866
 			},
 			'orthogVtr': {
-				'x': - 0.9454,
-				'y': 0.1608,
-				'z': 0.2833
+				'x': - 0.3974,
+				'y': 0.8084,
+				'z': - 0.4342
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34134,20 +28741,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '76',
 		'bsNo': '740',
-		'serialNo': 1008,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1008,
+		'label': {
 			'vtr': {
-				'x': 0.4003,
-				'y': - 0.5362,
-				'z': 0.7431
+				'x': 0.1729,
+				'y': - 0.8025,
+				'z': 0.5711
 			},
 			'orthogVtr': {
-				'x': 0.5147,
-				'y': 0.8025,
-				'z': 0.3018
+				'x': 0.6287,
+				'y': 0.5362,
+				'z': 0.5632
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34158,20 +28765,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '61',
 		'bsNo': '5019',
-		'serialNo': 1009,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1009,
+		'label': {
 			'vtr': {
-				'x': - 0.3907,
-				'y': 0.1851,
-				'z': - 0.9017
+				'x': - 0.4471,
+				'y': 0.5271,
+				'z': - 0.7226
 			},
 			'orthogVtr': {
-				'x': - 0.2252,
-				'y': 0.9306,
-				'z': 0.2886
+				'x': - 0.0586,
+				'y': 0.7889,
+				'z': 0.6117
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34182,20 +28789,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8959',
-		'serialNo': 1010,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1010,
+		'label': {
 			'vtr': {
-				'x': - 0.186,
-				'y': - 0.2687,
-				'z': - 0.9451
+				'x': - 0.6773,
+				'y': - 0.6887,
+				'z': - 0.2588
 			},
 			'orthogVtr': {
-				'x': - 0.6904,
-				'y': - 0.6487,
-				'z': 0.3203
+				'x': - 0.2289,
+				'y': - 0.137,
+				'z': 0.9638
 			},
-			'minZoom': 1.8
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34206,9 +28813,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '17',
 		'bsNo': '1070',
-		'serialNo': 1011,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1011,
+		'label': {
 			'vtr': {
 				'x': - 0.6336,
 				'y': 0.5534,
@@ -34219,7 +28826,7 @@ let allStars =
 				'y': - 0.8283,
 				'z': - 0.2773
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34231,20 +28838,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '90',
 		'bsNo': '383',
-		'serialNo': 1012,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1012,
+		'label': {
 			'vtr': {
-				'x': - 0.0461,
-				'y': - 0.4934,
-				'z': - 0.8686
+				'x': - 0.4214,
+				'y': 0.1733,
+				'z': - 0.8902
 			},
 			'orthogVtr': {
-				'x': 0.5498,
-				'y': - 0.7385,
-				'z': 0.3903
+				'x': 0.3562,
+				'y': - 0.8711,
+				'z': - 0.3382
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34256,20 +28863,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '8',
 		'bsNo': '3576',
-		'serialNo': 1013,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1013,
+		'label': {
 			'vtr': {
-				'x': - 0.7878,
-				'y': - 0.3744,
-				'z': - 0.4891
+				'x': - 0.8802,
+				'y': - 0.3527,
+				'z': - 0.3176
 			},
 			'orthogVtr': {
-				'x': 0.5513,
-				'y': - 0.0745,
-				'z': - 0.831
+				'x': 0.387,
+				'y': - 0.1461,
+				'z': - 0.9104
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34283,18 +28890,18 @@ let allStars =
 		'bsNo': '8047',
 		'main': false,
 		'serialNo': 1014,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7057,
-				'y': 0,
-				'z': - 0.7085
+				'x': - 0.7942,
+				'y': 0.1316,
+				'z': 0.5932
 			},
 			'orthogVtr': {
-				'x': 0.5231,
-				'y': - 0.6744,
-				'z': 0.5211
+				'x': - 0.3753,
+				'y': 0.6615,
+				'z': - 0.6493
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9648
 		}
 	},
 	{
@@ -34306,20 +28913,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '43',
 		'bsNo': '5838',
-		'serialNo': 1015,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1015,
+		'label': {
 			'vtr': {
-				'x': - 0.6909,
-				'y': - 0.3602,
-				'z': - 0.6269
+				'x': - 0.7188,
+				'y': 0.6656,
+				'z': - 0.2008
 			},
 			'orthogVtr': {
-				'x': - 0.4919,
-				'y': 0.8696,
-				'z': 0.0423
+				'x': 0.45,
+				'y': 0.6656,
+				'z': 0.5954
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9923
 		}
 	},
 	{
@@ -34331,20 +28938,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '21',
 		'bsNo': '5350',
-		'serialNo': 1016,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1016,
+		'label': {
 			'vtr': {
-				'x': - 0.7663,
-				'y': - 0.2393,
-				'z': - 0.5963
+				'x': - 0.7426,
+				'y': - 0.6134,
+				'z': 0.2688
 			},
 			'orthogVtr': {
-				'x': 0.3812,
-				'y': 0.5778,
-				'z': - 0.7217
+				'x': - 0.4254,
+				'y': 0.122,
+				'z': - 0.8968
 			},
-			'minZoom': 0.5
+			'minZoom': 2.9923
 		}
 	},
 	{
@@ -34355,20 +28962,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '55',
 		'bsNo': '4380',
-		'serialNo': 1017,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1017,
+		'label': {
 			'vtr': {
-				'x': 0.1934,
-				'y': 0.4373,
-				'z': 0.8783
+				'x': - 0.3926,
+				'y': - 0.3012,
+				'z': 0.869
 			},
 			'orthogVtr': {
-				'x': - 0.6015,
-				'y': - 0.6544,
-				'z': 0.4583
+				'x': - 0.495,
+				'y': - 0.7271,
+				'z': - 0.4757
 			},
-			'minZoom': 0.5
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34380,20 +28987,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '2',
 		'bsNo': '850',
-		'serialNo': 1018,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1018,
+		'label': {
 			'vtr': {
-				'x': 0.4214,
-				'y': - 0.5189,
-				'z': 0.7437
+				'x': 0.5296,
+				'y': - 0.3574,
+				'z': 0.7693
 			},
 			'orthogVtr': {
-				'x': 0.596,
-				'y': 0.7766,
-				'z': 0.2042
+				'x': 0.5023,
+				'y': 0.8629,
+				'z': 0.0551
 			},
-			'minZoom': 0.5
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34405,20 +29012,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '125',
-		'serialNo': 1019,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1019,
+		'label': {
 			'vtr': {
-				'x': 0.7023,
-				'y': 0.6472,
-				'z': - 0.2965
+				'x': 0.0076,
+				'y': 0.1287,
+				'z': - 0.9916
 			},
 			'orthogVtr': {
-				'x': - 0.2827,
-				'y': - 0.1287,
-				'z': - 0.9505
+				'x': - 0.757,
+				'y': - 0.6472,
+				'z': - 0.0898
 			},
-			'minZoom': 0.5
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34432,18 +29039,18 @@ let allStars =
 		'bsNo': '8279',
 		'main': false,
 		'serialNo': 1020,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7208,
-				'y': 0.467,
-				'z': - 0.5122
+				'x': - 0.0812,
+				'y': - 0.2595,
+				'z': 0.9623
 			},
 			'orthogVtr': {
-				'x': 0.5793,
-				'y': 0,
-				'z': - 0.8151
+				'x': - 0.9211,
+				'y': 0.3883,
+				'z': 0.027
 			},
-			'minZoom': 0.5
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34454,9 +29061,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2209',
-		'serialNo': 1021,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1021,
+		'label': {
 			'vtr': {
 				'x': - 0.4593,
 				'y': - 0.3264,
@@ -34467,7 +29074,7 @@ let allStars =
 				'y': - 0.1352,
 				'z': - 0.4401
 			},
-			'minZoom': 1.8
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34478,9 +29085,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3113',
-		'serialNo': 1022,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1022,
+		'label': {
 			'vtr': {
 				'x': 0.5843,
 				'y': 0.4793,
@@ -34491,7 +29098,7 @@ let allStars =
 				'y': 0.7173,
 				'z': - 0.0913
 			},
-			'minZoom': 1.8
+			'minZoom': 3.02
 		}
 	},
 	{
@@ -34505,18 +29112,18 @@ let allStars =
 		'bsNo': '7763',
 		'main': false,
 		'serialNo': 1023,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8297,
-				'y': - 0.5565,
-				'z': - 0.0426
+				'x': 0.879,
+				'y': - 0.4373,
+				'z': - 0.1902
 			},
 			'orthogVtr': {
-				'x': - 0.3342,
-				'y': - 0.5565,
-				'z': 0.7606
+				'x': - 0.1659,
+				'y': - 0.6544,
+				'z': 0.7377
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0479
 		}
 	},
 	{
@@ -34528,20 +29135,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '40',
 		'bsNo': '4902',
-		'serialNo': 1024,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1024,
+		'label': {
 			'vtr': {
-				'x': 0.2838,
-				'y': - 0.6971,
-				'z': 0.6584
+				'x': 0.1624,
+				'y': - 0.9859,
+				'z': - 0.04
 			},
 			'orthogVtr': {
-				'x': - 0.054,
-				'y': - 0.6971,
-				'z': - 0.7149
+				'x': - 0.2389,
+				'y': 0,
+				'z': - 0.9711
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0479
 		}
 	},
 	{
@@ -34555,29 +29162,16 @@ let allStars =
 		'bsNo': '6596',
 		'main': true,
 		'serialNo': 1025,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.77,
-				'y': 0.2563,
-				'z': - 0.5843
+				'x': 0.9941,
+				'y': 0.0707,
+				'z': - 0.082
 			},
 			'orthogVtr': {
-				'x': 0.637,
-				'y': - 0.2563,
-				'z': 0.727
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.77,
-				'y': 0.2563,
-				'z': - 0.5843
-			},
-			'orthogVtr': {
-				'x': 0.637,
-				'y': - 0.2563,
-				'z': 0.727
+				'x': 0.1019,
+				'y': - 0.3555,
+				'z': 0.9291
 			},
 			'minZoom': 0.5
 		}
@@ -34591,9 +29185,9 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '3871',
-		'serialNo': 1026,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1026,
+		'label': {
 			'vtr': {
 				'x': - 0.2726,
 				'y': 0.8672,
@@ -34604,7 +29198,7 @@ let allStars =
 				'y': 0.1725,
 				'z': 0.7649
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34616,20 +29210,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '9084',
-		'serialNo': 1027,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1027,
+		'label': {
 			'vtr': {
-				'x': 0.5502,
-				'y': 0.1253,
-				'z': 0.8256
+				'x': - 0.1794,
+				'y': - 0.044,
+				'z': 0.9828
 			},
 			'orthogVtr': {
-				'x': 0.804,
-				'y': 0.1875,
-				'z': - 0.5643
+				'x': 0.9576,
+				'y': 0.2211,
+				'z': 0.1847
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34640,20 +29234,20 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '12',
 		'bsNo': '4707',
-		'serialNo': 1028,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1028,
+		'label': {
 			'vtr': {
-				'x': - 0.416,
-				'y': - 0.7489,
-				'z': - 0.5159
+				'x': - 0.1843,
+				'y': - 0.1757,
+				'z': - 0.967
 			},
 			'orthogVtr': {
-				'x': 0.1554,
-				'y': 0.5004,
-				'z': - 0.8517
+				'x': 0.404,
+				'y': 0.8834,
+				'z': - 0.2375
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34665,20 +29259,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '60',
 		'bsNo': '5015',
-		'serialNo': 1029,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1029,
+		'label': {
 			'vtr': {
-				'x': 0.1521,
-				'y': 0.9765,
-				'z': 0.1529
+				'x': 0.2101,
+				'y': 0.9198,
+				'z': 0.3314
 			},
 			'orthogVtr': {
-				'x': 0.3121,
-				'y': - 0.1942,
-				'z': 0.93
+				'x': 0.2764,
+				'y': - 0.381,
+				'z': 0.8823
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34689,20 +29283,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '27',
 		'bsNo': '3173',
-		'serialNo': 1030,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1030,
+		'label': {
 			'vtr': {
-				'x': 0.8934,
-				'y': 0.4407,
-				'z': 0.0874
+				'x': 0.5761,
+				'y': 0.6112,
+				'z': 0.5427
 			},
 			'orthogVtr': {
-				'x': - 0.3001,
-				'y': 0.4407,
-				'z': 0.846
+				'x': - 0.7459,
+				'y': 0.1216,
+				'z': 0.6549
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34713,20 +29307,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '20',
 		'bsNo': '248',
-		'serialNo': 1031,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1031,
+		'label': {
 			'vtr': {
-				'x': 0.0727,
-				'y': - 0.9237,
-				'z': 0.3761
+				'x': 0.028,
+				'y': - 0.9806,
+				'z': 0.1939
 			},
 			'orthogVtr': {
-				'x': 0.2222,
-				'y': 0.3826,
-				'z': 0.8968
+				'x': 0.2321,
+				'y': 0.1951,
+				'z': 0.9529
 			},
-			'minZoom': 0.5
+			'minZoom': 3.0761
 		}
 	},
 	{
@@ -34738,20 +29332,20 @@ let allStars =
 		'constell': 'Mus',
 		'desigNo': '',
 		'bsNo': '4993',
-		'serialNo': 1032,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1032,
+		'label': {
 			'vtr': {
-				'x': 0.9103,
-				'y': - 0.3116,
-				'z': 0.2726
+				'x': 0.8509,
+				'y': - 0.265,
+				'z': 0.4535
 			},
 			'orthogVtr': {
-				'x': 0.2145,
-				'y': - 0.2082,
-				'z': - 0.9543
+				'x': 0.3879,
+				'y': - 0.265,
+				'z': - 0.8828
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1046
 		}
 	},
 	{
@@ -34764,18 +29358,18 @@ let allStars =
 		'bsNo': '8468',
 		'main': false,
 		'serialNo': 1033,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9596,
-				'y': 0.251,
-				'z': 0.1274
+				'x': - 0.958,
+				'y': 0.2789,
+				'z': - 0.0666
 			},
 			'orthogVtr': {
-				'x': - 0.0866,
-				'y': 0.1677,
-				'z': - 0.982
+				'x': 0.1023,
+				'y': 0.1155,
+				'z': - 0.988
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1046
 		}
 	},
 	{
@@ -34789,18 +29383,18 @@ let allStars =
 		'bsNo': '5901',
 		'main': false,
 		'serialNo': 1034,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5334,
-				'y': 0.4517,
-				'z': - 0.7152
+				'x': 0.3087,
+				'y': 0.8131,
+				'z': - 0.4935
 			},
 			'orthogVtr': {
-				'x': 0.7277,
-				'y': 0.6761,
-				'z': - 0.1157
+				'x': 0.8478,
+				'y': 0,
+				'z': 0.5304
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1046
 		}
 	},
 	{
@@ -34812,9 +29406,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '89',
 		'bsNo': '45',
-		'serialNo': 1035,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1035,
+		'label': {
 			'vtr': {
 				'x': 0.0012,
 				'y': - 0.183,
@@ -34825,7 +29419,7 @@ let allStars =
 				'y': - 0.9199,
 				'z': 0.1716
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1046
 		}
 	},
 	{
@@ -34837,20 +29431,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '52',
 		'bsNo': '8539',
-		'serialNo': 1036,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1036,
+		'label': {
 			'vtr': {
-				'x': - 0.0235,
-				'y': 0.9997,
-				'z': - 0.0102
+				'x': 0.0546,
+				'y': 0.9805,
+				'z': - 0.189
 			},
 			'orthogVtr': {
-				'x': 0.3981,
-				'y': 0,
-				'z': - 0.9173
+				'x': 0.3951,
+				'y': - 0.195,
+				'z': - 0.8977
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34863,20 +29457,20 @@ let allStars =
 		'desigNo': '34',
 		'bsNo': '5490',
 		'labelAngle': - 60,
-		'serialNo': 1037,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1037,
+		'label': {
 			'vtr': {
-				'x': - 0.6193,
-				'y': - 0.7754,
-				'z': - 0.1237
+				'x': - 0.6441,
+				'y': - 0.7444,
+				'z': - 0.1758
 			},
 			'orthogVtr': {
-				'x': - 0.4008,
-				'y': 0.4477,
-				'z': - 0.7994
+				'x': - 0.3594,
+				'y': 0.4974,
+				'z': - 0.7896
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34888,20 +29482,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '13',
 		'bsNo': '984',
-		'serialNo': 1038,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1038,
+		'label': {
 			'vtr': {
-				'x': 0.7372,
-				'y': 0.3782,
-				'z': 0.5599
+				'x': 0.4646,
+				'y': - 0.6989,
+				'z': 0.5438
 			},
 			'orthogVtr': {
-				'x': - 0.1976,
-				'y': 0.9131,
-				'z': - 0.3567
+				'x': 0.6054,
+				'y': 0.6989,
+				'z': 0.3808
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34912,20 +29506,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5361',
-		'serialNo': 1039,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1039,
+		'label': {
 			'vtr': {
-				'x': 0.4767,
-				'y': 0.8148,
-				'z': - 0.3298
+				'x': 0.7081,
+				'y': 0.3118,
+				'z': 0.6335
 			},
 			'orthogVtr': {
-				'x': 0.569,
-				'y': 0,
-				'z': 0.8223
+				'x': - 0.2227,
+				'y': - 0.7528,
+				'z': 0.6194
 			},
-			'minZoom': 1.8
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34939,18 +29533,18 @@ let allStars =
 		'labelAngle': 0,
 		'main': false,
 		'serialNo': 1040,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5329,
-				'y': 0,
-				'z': - 0.8462
+				'x': - 0.902,
+				'y': - 0.1205,
+				'z': - 0.4146
 			},
 			'orthogVtr': {
-				'x': 0.826,
-				'y': 0.217,
-				'z': - 0.5202
+				'x': 0.3908,
+				'y': 0.1804,
+				'z': - 0.9026
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34962,20 +29556,20 @@ let allStars =
 		'constell': 'Mic',
 		'desigNo': '',
 		'bsNo': '8151',
-		'serialNo': 1041,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1041,
+		'label': {
 			'vtr': {
-				'x': - 0.2214,
-				'y': - 0.7001,
-				'z': - 0.6788
+				'x': - 0.5033,
+				'y': - 0.7578,
+				'z': - 0.4153
 			},
 			'orthogVtr': {
-				'x': - 0.7806,
-				'y': - 0.29,
-				'z': 0.5537
+				'x': - 0.6365,
+				'y': 0,
+				'z': 0.7713
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -34986,9 +29580,9 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '23',
 		'bsNo': '4789',
-		'serialNo': 1042,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1042,
+		'label': {
 			'vtr': {
 				'x': - 0.2261,
 				'y': - 0.1802,
@@ -34999,7 +29593,7 @@ let allStars =
 				'y': 0.9059,
 				'z': - 0.2511
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1333
 		}
 	},
 	{
@@ -35011,9 +29605,9 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1744',
-		'serialNo': 1043,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1043,
+		'label': {
 			'vtr': {
 				'x': 0.9172,
 				'y': 0.2156,
@@ -35024,7 +29618,7 @@ let allStars =
 				'y': 0.3226,
 				'z': - 0.8621
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1623
 		}
 	},
 	{
@@ -35035,9 +29629,9 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '29',
 		'bsNo': '7891',
-		'serialNo': 1044,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1044,
+		'label': {
 			'vtr': {
 				'x': - 0.7679,
 				'y': 0,
@@ -35048,7 +29642,7 @@ let allStars =
 				'y': 0.9319,
 				'z': - 0.2785
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1623
 		}
 	},
 	{
@@ -35060,9 +29654,9 @@ let allStars =
 		'constell': 'Col',
 		'desigNo': '',
 		'bsNo': '1743',
-		'serialNo': 1045,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1045,
+		'label': {
 			'vtr': {
 				'x': 0.6327,
 				'y': 0.6821,
@@ -35073,7 +29667,7 @@ let allStars =
 				'y': 0.4558,
 				'z': - 0.4635
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1623
 		}
 	},
 	{
@@ -35085,20 +29679,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '105',
 		'bsNo': '5409',
-		'serialNo': 1046,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1046,
+		'label': {
 			'vtr': {
-				'x': - 0.1496,
-				'y': 0.98,
-				'z': - 0.1313
+				'x': 0.4056,
+				'y': 0.7065,
+				'z': 0.5799
 			},
 			'orthogVtr': {
-				'x': 0.5878,
-				'y': 0.1949,
-				'z': 0.7852
+				'x': 0.451,
+				'y': - 0.7065,
+				'z': 0.5454
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1623
 		}
 	},
 	{
@@ -35112,18 +29706,18 @@ let allStars =
 		'bsNo': '7977',
 		'main': false,
 		'serialNo': 1047,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.3329,
-				'y': - 0.6791,
-				'z': 0.6542
-			},
-			'orthogVtr': {
 				'x': - 0.8194,
 				'y': 0.1351,
 				'z': 0.5571
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.3329,
+				'y': 0.6791,
+				'z': - 0.6542
+			},
+			'minZoom': 3.1623
 		}
 	},
 	{
@@ -35134,20 +29728,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '36',
 		'bsNo': '4112',
-		'serialNo': 1048,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1048,
+		'label': {
 			'vtr': {
-				'x': 0.2188,
-				'y': - 0.1094,
-				'z': - 0.9696
+				'x': 0.8082,
+				'y': 0.3965,
+				'z': - 0.4353
 			},
 			'orthogVtr': {
-				'x': 0.8259,
-				'y': 0.55,
-				'z': 0.1243
+				'x': 0.2769,
+				'y': 0.3965,
+				'z': 0.8753
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35158,9 +29752,9 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '30',
 		'bsNo': '6318',
-		'serialNo': 1049,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1049,
+		'label': {
 			'vtr': {
 				'x': - 0.9459,
 				'y': - 0.1946,
@@ -35171,7 +29765,7 @@ let allStars =
 				'y': 0.9781,
 				'z': 0.0215
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35185,18 +29779,18 @@ let allStars =
 		'bsNo': '7180',
 		'main': false,
 		'serialNo': 1050,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5306,
-				'y': 0.2265,
-				'z': - 0.8168
+				'x': 0.7245,
+				'y': - 0.2663,
+				'z': 0.6357
 			},
 			'orthogVtr': {
-				'x': 0.8443,
-				'y': - 0.2265,
-				'z': 0.4857
+				'x': - 0.6851,
+				'y': - 0.1779,
+				'z': 0.7063
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35208,9 +29802,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '31',
 		'bsNo': '8520',
-		'serialNo': 1051,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1051,
+		'label': {
 			'vtr': {
 				'x': - 0.3372,
 				'y': 0.9027,
@@ -35221,7 +29815,7 @@ let allStars =
 				'y': 0.3739,
 				'z': - 0.875
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35232,20 +29826,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4080',
-		'serialNo': 1052,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1052,
+		'label': {
 			'vtr': {
-				'x': - 0.521,
-				'y': 0.1456,
-				'z': 0.8411
+				'x': 0.2768,
+				'y': - 0.6204,
+				'z': 0.7338
 			},
 			'orthogVtr': {
-				'x': 0.5154,
-				'y': - 0.7318,
-				'z': 0.4459
+				'x': 0.6785,
+				'y': - 0.4146,
+				'z': - 0.6064
 			},
-			'minZoom': 1.8
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35257,20 +29851,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '50',
 		'bsNo': '6093',
-		'serialNo': 1053,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1053,
+		'label': {
 			'vtr': {
-				'x': - 0.8928,
-				'y': 0.1951,
-				'z': - 0.4061
+				'x': - 0.5006,
+				'y': 0.8313,
+				'z': - 0.2414
 			},
 			'orthogVtr': {
-				'x': 0.1848,
-				'y': 0.9806,
-				'z': 0.0647
+				'x': 0.762,
+				'y': 0.5555,
+				'z': 0.3329
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35282,20 +29876,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '57',
 		'bsNo': '8573',
-		'serialNo': 1054,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1054,
+		'label': {
 			'vtr': {
-				'x': - 0.4024,
-				'y': - 0.1918,
-				'z': 0.8952
+				'x': - 0.3507,
+				'y': - 0.8173,
+				'z': 0.4572
 			},
 			'orthogVtr': {
-				'x': 0.0936,
-				'y': 0.9641,
-				'z': 0.2486
+				'x': - 0.2184,
+				'y': 0.5461,
+				'z': 0.8088
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35306,20 +29900,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '12',
 		'bsNo': '5304',
-		'serialNo': 1055,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1055,
+		'label': {
 			'vtr': {
-				'x': - 0.5417,
-				'y': 0,
-				'z': - 0.8406
+				'x': 0.6006,
+				'y': 0.1768,
+				'z': 0.7797
 			},
 			'orthogVtr': {
-				'x': 0.3554,
-				'y': 0.9062,
-				'z': - 0.229
+				'x': - 0.2429,
+				'y': - 0.8888,
+				'z': 0.3886
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35331,9 +29925,9 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '11',
 		'bsNo': '1689',
-		'serialNo': 1056,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1056,
+		'label': {
 			'vtr': {
 				'x': - 0.0712,
 				'y': - 0.7676,
@@ -35344,7 +29938,7 @@ let allStars =
 				'y': - 0.1527,
 				'z': 0.0738
 			},
-			'minZoom': 0.5
+			'minZoom': 3.1915
 		}
 	},
 	{
@@ -35355,20 +29949,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '7064',
-		'serialNo': 1057,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1057,
+		'label': {
 			'vtr': {
-				'x': - 0.8648,
-				'y': 0.4964,
-				'z': - 0.0757
+				'x': 0.9426,
+				'y': 0.1743,
+				'z': - 0.2847
 			},
 			'orthogVtr': {
-				'x': 0.4683,
-				'y': 0.7429,
-				'z': - 0.4782
+				'x': 0.2803,
+				'y': - 0.8764,
+				'z': 0.3917
 			},
-			'minZoom': 1.8
+			'minZoom': 3.2211
 		}
 	},
 	{
@@ -35380,20 +29974,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '48',
 		'bsNo': '417',
-		'serialNo': 1058,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1058,
+		'label': {
 			'vtr': {
-				'x': - 0.2414,
-				'y': - 0.1367,
-				'z': - 0.9607
+				'x': - 0.734,
+				'y': 0.4956,
+				'z': - 0.4644
 			},
 			'orthogVtr': {
-				'x': 0.7214,
-				'y': - 0.6874,
-				'z': - 0.0834
+				'x': 0.2001,
+				'y': - 0.4956,
+				'z': - 0.8452
 			},
-			'minZoom': 0.5
+			'minZoom': 3.2211
 		}
 	},
 	{
@@ -35404,20 +29998,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3282',
-		'serialNo': 1059,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1059,
+		'label': {
 			'vtr': {
-				'x': - 0.8602,
-				'y': 0.1634,
-				'z': 0.4831
+				'x': - 0.8139,
+				'y': 0,
+				'z': 0.581
 			},
 			'orthogVtr': {
-				'x': 0.1525,
-				'y': - 0.8215,
-				'z': 0.5494
+				'x': 0.3174,
+				'y': - 0.8376,
+				'z': 0.4446
 			},
-			'minZoom': 1.8
+			'minZoom': 3.2211
 		}
 	},
 	{
@@ -35430,18 +30024,18 @@ let allStars =
 		'bsNo': '4291',
 		'main': false,
 		'serialNo': 1060,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0909,
-				'y': - 0.8299,
-				'z': - 0.5505
+				'x': 0.177,
+				'y': - 0.5545,
+				'z': - 0.8131
 			},
 			'orthogVtr': {
-				'x': 0.243,
-				'y': 0.5545,
-				'z': - 0.7959
+				'x': 0.1897,
+				'y': 0.8299,
+				'z': - 0.5247
 			},
-			'minZoom': 0.5
+			'minZoom': 3.2509
 		}
 	},
 	{
@@ -35453,20 +30047,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '96',
 		'bsNo': '996',
-		'serialNo': 1061,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1061,
+		'label': {
 			'vtr': {
-				'x': - 0.7232,
-				'y': 0.382,
-				'z': - 0.5754
+				'x': - 0.6589,
+				'y': 0.5546,
+				'z': - 0.5082
 			},
 			'orthogVtr': {
-				'x': - 0.258,
-				'y': - 0.9222,
-				'z': - 0.288
+				'x': - 0.3941,
+				'y': - 0.83,
+				'z': - 0.3947
 			},
-			'minZoom': 0.5
+			'minZoom': 3.2509
 		}
 	},
 	{
@@ -35477,20 +30071,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6237',
-		'serialNo': 1062,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1062,
+		'label': {
 			'vtr': {
-				'x': - 0.2666,
-				'y': - 0.5483,
-				'z': 0.7927
+				'x': 0.1164,
+				'y': - 0.5066,
+				'z': 0.8543
 			},
 			'orthogVtr': {
-				'x': - 0.9478,
-				'y': 0,
-				'z': - 0.3188
+				'x': - 0.9777,
+				'y': - 0.2098,
+				'z': 0.0088
 			},
-			'minZoom': 1.8
+			'minZoom': 3.2509
 		}
 	},
 	{
@@ -35501,20 +30095,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '74',
 		'bsNo': '6866',
-		'serialNo': 1063,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1063,
+		'label': {
 			'vtr': {
-				'x': 0.1887,
-				'y': 0.9791,
-				'z': - 0.0762
+				'x': - 0.0056,
+				'y': 0.9983,
+				'z': - 0.0589
 			},
 			'orthogVtr': {
-				'x': 0.9775,
-				'y': - 0.1947,
-				'z': - 0.0815
+				'x': 0.9955,
+				'y': 0,
+				'z': - 0.0948
 			},
-			'minZoom': 0.5
+			'minZoom': 3.281
 		}
 	},
 	{
@@ -35526,9 +30120,9 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '7134',
-		'serialNo': 1064,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1064,
+		'label': {
 			'vtr': {
 				'x': 0.0135,
 				'y': 0.5915,
@@ -35539,7 +30133,7 @@ let allStars =
 				'y': 0.1177,
 				'z': - 0.1028
 			},
-			'minZoom': 0.5
+			'minZoom': 3.281
 		}
 	},
 	{
@@ -35550,20 +30144,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '42',
 		'bsNo': '6200',
-		'serialNo': 1065,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1065,
+		'label': {
 			'vtr': {
-				'x': - 0.1189,
-				'y': 0.6075,
-				'z': - 0.7854
+				'x': - 0.3052,
+				'y': 0.5467,
+				'z': - 0.7797
 			},
 			'orthogVtr': {
-				'x': 0.9666,
-				'y': 0.2516,
-				'z': 0.0482
+				'x': 0.9248,
+				'y': 0.3653,
+				'z': - 0.1059
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3113
 		}
 	},
 	{
@@ -35574,20 +30168,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4126',
-		'serialNo': 1066,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1066,
+		'label': {
 			'vtr': {
-				'x': - 0.8182,
-				'y': - 0.2436,
-				'z': - 0.5207
+				'x': - 0.8919,
+				'y': - 0.1756,
+				'z': 0.4167
 			},
 			'orthogVtr': {
-				'x': 0.526,
-				'y': 0.0485,
-				'z': - 0.8491
+				'x': - 0.3881,
+				'y': - 0.1756,
+				'z': - 0.9047
 			},
-			'minZoom': 1.8
+			'minZoom': 3.3113
 		}
 	},
 	{
@@ -35598,20 +30192,20 @@ let allStars =
 		'constell': 'Oph',
 		'desigNo': '58',
 		'bsNo': '6595',
-		'serialNo': 1067,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1067,
+		'label': {
 			'vtr': {
-				'x': 0.9977,
-				'y': 0,
-				'z': 0.0677
+				'x': 0.9834,
+				'y': - 0.1813,
+				'z': - 0.0056
 			},
 			'orthogVtr': {
-				'x': 0.025,
-				'y': - 0.9292,
-				'z': - 0.3687
+				'x': - 0.1701,
+				'y': - 0.9113,
+				'z': - 0.3749
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3113
 		}
 	},
 	{
@@ -35625,7 +30219,7 @@ let allStars =
 		'bsNo': '6555',
 		'main': false,
 		'serialNo': 1068,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.6328,
 				'y': - 0.404,
@@ -35636,7 +30230,7 @@ let allStars =
 				'y': - 0.404,
 				'z': 0.4919
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3113
 		}
 	},
 	{
@@ -35648,20 +30242,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '58',
 		'bsNo': '972',
-		'serialNo': 1069,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1069,
+		'label': {
 			'vtr': {
-				'x': - 0.379,
-				'y': 0.915,
-				'z': 0.1385
+				'x': 0.2226,
+				'y': 0.7757,
+				'z': 0.5906
 			},
 			'orthogVtr': {
-				'x': - 0.6939,
-				'y': - 0.182,
-				'z': - 0.6967
+				'x': - 0.7587,
+				'y': 0.5183,
+				'z': - 0.3947
 			},
-			'minZoom': 0.5
+			'minZoom': 3.342
 		}
 	},
 	{
@@ -35674,7 +30268,7 @@ let allStars =
 		'bsNo': '7515',
 		'main': false,
 		'serialNo': 1070,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.6572,
 				'y': - 0.523,
@@ -35685,7 +30279,7 @@ let allStars =
 				'y': - 0.7827,
 				'z': 0.0006
 			},
-			'minZoom': 0.5
+			'minZoom': 3.342
 		}
 	},
 	{
@@ -35697,20 +30291,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '78',
 		'bsNo': '754',
-		'serialNo': 1071,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1071,
+		'label': {
 			'vtr': {
-				'x': 0.4148,
-				'y': - 0.8274,
-				'z': 0.3786
+				'x': 0.6049,
+				'y': 0.1941,
+				'z': 0.7722
 			},
 			'orthogVtr': {
-				'x': 0.483,
-				'y': 0.5529,
-				'z': 0.679
+				'x': - 0.1984,
+				'y': 0.976,
+				'z': - 0.0899
 			},
-			'minZoom': 0.5
+			'minZoom': 3.342
 		}
 	},
 	{
@@ -35722,20 +30316,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '46',
 		'bsNo': '390',
-		'serialNo': 1072,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1072,
+		'label': {
 			'vtr': {
-				'x': 0.2186,
-				'y': 0.1364,
-				'z': 0.9662
+				'x': 0.753,
+				'y': - 0.5815,
+				'z': 0.3078
 			},
 			'orthogVtr': {
-				'x': - 0.7245,
-				'y': 0.686,
-				'z': 0.0671
+				'x': - 0.0753,
+				'y': 0.3886,
+				'z': 0.9183
 			},
-			'minZoom': 0.5
+			'minZoom': 3.342
 		}
 	},
 	{
@@ -35747,9 +30341,9 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '7424',
-		'serialNo': 1073,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1073,
+		'label': {
 			'vtr': {
 				'x': - 0.1202,
 				'y': - 0.6555,
@@ -35760,7 +30354,7 @@ let allStars =
 				'y': - 0.1304,
 				'z': 0.2685
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35773,18 +30367,18 @@ let allStars =
 		'bsNo': '7304',
 		'main': false,
 		'serialNo': 1074,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.8283,
-				'y': 0.362,
-				'z': 0.4277
+				'x': - 0.5887,
+				'y': 0.6689,
+				'z': 0.4538
 			},
 			'orthogVtr': {
-				'x': 0.4612,
-				'y': 0.874,
-				'z': 0.1534
+				'x': 0.743,
+				'y': 0.6689,
+				'z': - 0.022
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35796,9 +30390,9 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '7032',
-		'serialNo': 1075,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1075,
+		'label': {
 			'vtr': {
 				'x': 0.9171,
 				'y': 0.3787,
@@ -35809,7 +30403,7 @@ let allStars =
 				'y': - 0.9143,
 				'z': - 0.204
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35821,20 +30415,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '30',
 		'bsNo': '4828',
-		'serialNo': 1076,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1076,
+		'label': {
 			'vtr': {
-				'x': 0.1335,
-				'y': 0.9655,
-				'z': - 0.2237
+				'x': 0.2535,
+				'y': 0.6961,
+				'z': 0.6717
 			},
 			'orthogVtr': {
-				'x': 0.2157,
-				'y': 0.192,
-				'z': 0.9574
+				'x': 0.0088,
+				'y': - 0.6961,
+				'z': 0.7179
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35845,20 +30439,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '27',
 		'bsNo': '9067',
-		'serialNo': 1077,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1077,
+		'label': {
 			'vtr': {
-				'x': 0.0249,
-				'y': 0.382,
-				'z': - 0.9238
+				'x': 0.0596,
+				'y': 0.979,
+				'z': - 0.195
 			},
 			'orthogVtr': {
-				'x': - 0.055,
-				'y': - 0.9222,
-				'z': - 0.3828
+				'x': - 0.0099,
+				'y': - 0.1947,
+				'z': - 0.9808
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35870,20 +30464,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '72',
 		'bsNo': '708',
-		'serialNo': 1078,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1078,
+		'label': {
 			'vtr': {
-				'x': 0.5531,
-				'y': - 0.1907,
-				'z': 0.811
+				'x': - 0.3027,
+				'y': 0.6911,
+				'z': - 0.6563
 			},
 			'orthogVtr': {
-				'x': 0.2829,
-				'y': 0.9586,
-				'z': 0.0325
+				'x': - 0.5425,
+				'y': - 0.6911,
+				'z': - 0.4776
 			},
-			'minZoom': 0.5
+			'minZoom': 3.3729
 		}
 	},
 	{
@@ -35896,18 +30490,18 @@ let allStars =
 		'bsNo': '7517',
 		'main': false,
 		'serialNo': 1079,
-		'letterLabel': {
+		'label': {
 			'vtr': {
+				'x': - 0.8274,
+				'y': - 0.155,
+				'z': 0.5398
+			},
+			'orthogVtr': {
 				'x': - 0.4383,
 				'y': 0.7792,
 				'z': - 0.4481
 			},
-			'orthogVtr': {
-				'x': 0.8274,
-				'y': 0.155,
-				'z': - 0.5398
-			},
-			'minZoom': 0.5
+			'minZoom': 3.4041
 		}
 	},
 	{
@@ -35918,20 +30512,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '81',
 		'bsNo': '3003',
-		'serialNo': 1080,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1080,
+		'label': {
 			'vtr': {
-				'x': - 0.6147,
-				'y': - 0.7886,
-				'z': 0.0152
+				'x': - 0.2098,
+				'y': 0.8763,
+				'z': 0.4337
 			},
 			'orthogVtr': {
-				'x': 0.663,
-				'y': - 0.527,
-				'z': - 0.5318
+				'x': - 0.8794,
+				'y': - 0.363,
+				'z': 0.308
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4041
 		}
 	},
 	{
@@ -35942,20 +30536,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '10',
 		'bsNo': '8622',
-		'serialNo': 1081,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1081,
+		'label': {
 			'vtr': {
-				'x': 0.3419,
-				'y': 0,
-				'z': - 0.9398
+				'x': 0.0888,
+				'y': 0.2968,
+				'z': - 0.9508
 			},
 			'orthogVtr': {
-				'x': 0.5932,
-				'y': - 0.7756,
-				'z': 0.2158
+				'x': 0.6789,
+				'y': - 0.7166,
+				'z': - 0.1603
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4041
 		}
 	},
 	{
@@ -35966,9 +30560,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1533',
-		'serialNo': 1082,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1082,
+		'label': {
 			'vtr': {
 				'x': 0.8944,
 				'y': - 0.4406,
@@ -35979,7 +30573,7 @@ let allStars =
 				'y': 0.6595,
 				'z': 0.6482
 			},
-			'minZoom': 1.8
+			'minZoom': 3.4041
 		}
 	},
 	{
@@ -35993,20 +30587,7 @@ let allStars =
 		'bsNo': '6554',
 		'main': true,
 		'serialNo': 1083,
-		'letterLabel': {
-			'vtr': {
-				'x': - 0.6326,
-				'y': 0.4039,
-				'z': - 0.6608
-			},
-			'orthogVtr': {
-				'x': 0.7715,
-				'y': 0.4039,
-				'z': - 0.4917
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.6326,
 				'y': 0.4039,
@@ -36028,20 +30609,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '60',
 		'bsNo': '6355',
-		'serialNo': 1084,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1084,
+		'label': {
 			'vtr': {
-				'x': - 0.7802,
-				'y': 0.5419,
-				'z': - 0.3124
+				'x': - 0.4977,
+				'y': 0.8111,
+				'z': - 0.3073
 			},
 			'orthogVtr': {
-				'x': 0.5829,
-				'y': 0.8111,
-				'z': - 0.0488
+				'x': 0.8371,
+				'y': 0.5419,
+				'z': 0.0744
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4041
 		}
 	},
 	{
@@ -36053,9 +30634,9 @@ let allStars =
 		'constell': 'Sco',
 		'desigNo': '8',
 		'bsNo': '5985',
-		'serialNo': 1085,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1085,
+		'label': {
 			'vtr': {
 				'x': 0.8944,
 				'y': - 0.1835,
@@ -36077,20 +30658,20 @@ let allStars =
 		'constell': 'TrA',
 		'desigNo': '',
 		'bsNo': '6098',
-		'serialNo': 1086,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1086,
+		'label': {
 			'vtr': {
-				'x': - 0.9072,
-				'y': 0.2405,
-				'z': 0.3452
+				'x': 0.3585,
+				'y': - 0.3401,
+				'z': - 0.8694
 			},
 			'orthogVtr': {
-				'x': 0.4002,
-				'y': 0.2405,
-				'z': 0.8843
+				'x': - 0.9245,
+				'y': 0,
+				'z': - 0.3812
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4356
 		}
 	},
 	{
@@ -36101,9 +30682,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4874',
-		'serialNo': 1087,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1087,
+		'label': {
 			'vtr': {
 				'x': - 0.3301,
 				'y': 0.6886,
@@ -36114,7 +30695,7 @@ let allStars =
 				'y': - 0.4601,
 				'z': 0.7409
 			},
-			'minZoom': 1.8
+			'minZoom': 3.4356
 		}
 	},
 	{
@@ -36125,20 +30706,20 @@ let allStars =
 		'constell': 'Lup',
 		'desigNo': '1',
 		'bsNo': '5660',
-		'serialNo': 1088,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1088,
+		'label': {
 			'vtr': {
-				'x': 0.7049,
-				'y': - 0.7083,
-				'z': 0.0368
+				'x': 0.7763,
+				'y': - 0.6024,
+				'z': 0.1855
 			},
 			'orthogVtr': {
-				'x': - 0.4356,
-				'y': - 0.4733,
-				'z': - 0.7657
+				'x': - 0.2897,
+				'y': - 0.6024,
+				'z': - 0.7438
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36150,9 +30731,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '19',
 		'bsNo': '5586',
-		'serialNo': 1089,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1089,
+		'label': {
 			'vtr': {
 				'x': 0.309,
 				'y': 0.8221,
@@ -36163,7 +30744,7 @@ let allStars =
 				'y': - 0.5493,
 				'z': 0.5238
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36174,20 +30755,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6196',
-		'serialNo': 1090,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1090,
+		'label': {
 			'vtr': {
-				'x': 0.9451,
-				'y': - 0.1858,
-				'z': 0.2688
+				'x': 0.9104,
+				'y': - 0.3644,
+				'z': 0.1959
 			},
 			'orthogVtr': {
-				'x': - 0.0849,
-				'y': - 0.934,
-				'z': - 0.3471
+				'x': - 0.2676,
+				'y': - 0.8798,
+				'z': - 0.3928
 			},
-			'minZoom': 1.8
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36199,20 +30780,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '',
 		'bsNo': '5110',
-		'serialNo': 1091,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1091,
+		'label': {
 			'vtr': {
-				'x': - 0.6198,
+				'x': - 0.4618,
 				'y': - 0.7824,
-				'z': 0.0612
+				'z': 0.4179
 			},
 			'orthogVtr': {
-				'x': - 0.2896,
-				'y': 0.1556,
-				'z': - 0.9444
+				'x': - 0.5048,
+				'y': - 0.1556,
+				'z': - 0.8491
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36223,20 +30804,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '63',
 		'bsNo': '2696',
-		'serialNo': 1092,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1092,
+		'label': {
 			'vtr': {
-				'x': 0.8931,
-				'y': - 0.151,
-				'z': - 0.4238
+				'x': - 0.5463,
+				'y': - 0.715,
+				'z': - 0.4362
 			},
 			'orthogVtr': {
-				'x': 0.3794,
-				'y': 0.7591,
-				'z': 0.529
+				'x': 0.8019,
+				'y': - 0.2962,
+				'z': - 0.5189
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36247,20 +30828,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '20',
 		'bsNo': '2701',
-		'serialNo': 1093,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1093,
+		'label': {
 			'vtr': {
-				'x': 0.9523,
-				'y': 0,
-				'z': - 0.3052
+				'x': 0.6894,
+				'y': - 0.7051,
+				'z': - 0.1657
 			},
 			'orthogVtr': {
-				'x': - 0.0227,
-				'y': 0.9972,
-				'z': - 0.0709
+				'x': 0.6573,
+				'y': 0.7051,
+				'z': - 0.2659
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36271,20 +30852,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '69',
 		'bsNo': '7831',
-		'serialNo': 1094,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1094,
+		'label': {
 			'vtr': {
-				'x': - 0.7919,
-				'y': 0,
-				'z': 0.6107
+				'x': - 0.1841,
+				'y': - 0.9796,
+				'z': 0.0808
 			},
 			'orthogVtr': {
-				'x': 0.0302,
-				'y': 0.9988,
-				'z': 0.0391
+				'x': - 0.7708,
+				'y': 0.1949,
+				'z': 0.6066
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4674
 		}
 	},
 	{
@@ -36296,20 +30877,20 @@ let allStars =
 		'constell': 'Lep',
 		'desigNo': '17',
 		'bsNo': '2148',
-		'serialNo': 1095,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1095,
+		'label': {
 			'vtr': {
-				'x': 0.202,
-				'y': - 0.9404,
-				'z': 0.2734
+				'x': 0.3892,
+				'y': - 0.8859,
+				'z': 0.2525
 			},
 			'orthogVtr': {
-				'x': 0.9791,
-				'y': 0.1871,
-				'z': - 0.08
+				'x': 0.9209,
+				'y': 0.3669,
+				'z': - 0.1318
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4995
 		}
 	},
 	{
@@ -36321,9 +30902,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '78',
 		'bsNo': '5105',
-		'serialNo': 1096,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1096,
+		'label': {
 			'vtr': {
 				'x': 0.4063,
 				'y': 0.1947,
@@ -36334,7 +30915,7 @@ let allStars =
 				'y': - 0.9789,
 				'z': 0.2032
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4995
 		}
 	},
 	{
@@ -36346,9 +30927,9 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4314',
-		'serialNo': 1097,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1097,
+		'label': {
 			'vtr': {
 				'x': 0.055,
 				'y': - 0.4933,
@@ -36359,7 +30940,7 @@ let allStars =
 				'y': - 0.7383,
 				'z': - 0.4513
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4995
 		}
 	},
 	{
@@ -36371,9 +30952,9 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '46',
 		'bsNo': '2289',
-		'serialNo': 1098,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1098,
+		'label': {
 			'vtr': {
 				'x': 0.0866,
 				'y': 0.6524,
@@ -36384,7 +30965,7 @@ let allStars =
 				'y': 0,
 				'z': 0.1142
 			},
-			'minZoom': 0.5
+			'minZoom': 3.4995
 		}
 	},
 	{
@@ -36395,20 +30976,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '78',
 		'bsNo': '4931',
-		'serialNo': 1099,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1099,
+		'label': {
 			'vtr': {
-				'x': 0.6659,
-				'y': 0.3085,
-				'z': 0.6793
-			},
-			'orthogVtr': {
 				'x': - 0.5195,
 				'y': - 0.4617,
 				'z': 0.719
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.6659,
+				'y': - 0.3085,
+				'z': - 0.6793
+			},
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36420,20 +31001,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3582',
-		'serialNo': 1100,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1100,
+		'label': {
 			'vtr': {
-				'x': 0.829,
-				'y': - 0.4717,
-				'z': 0.3006
+				'x': - 0.729,
+				'y': 0.5007,
+				'z': - 0.4667
 			},
 			'orthogVtr': {
-				'x': 0.4306,
-				'y': 0.1954,
-				'z': - 0.8811
+				'x': - 0.5841,
+				'y': - 0.0996,
+				'z': 0.8056
 			},
-			'minZoom': 3.3
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36444,9 +31025,9 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '24',
 		'bsNo': '2946',
-		'serialNo': 1101,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1101,
+		'label': {
 			'vtr': {
 				'x': 0.3761,
 				'y': 0.52,
@@ -36457,7 +31038,7 @@ let allStars =
 				'y': 0,
 				'z': 0.4403
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36468,9 +31049,9 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '31',
 		'bsNo': '4883',
-		'serialNo': 1102,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1102,
+		'label': {
 			'vtr': {
 				'x': 0.3277,
 				'y': 0.8199,
@@ -36481,7 +31062,7 @@ let allStars =
 				'y': 0.3396,
 				'z': 0.8596
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36493,20 +31074,20 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '7673',
-		'serialNo': 1103,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1103,
+		'label': {
 			'vtr': {
-				'x': 0.716,
-				'y': 0.5582,
-				'z': 0.4193
+				'x': 0.2511,
+				'y': 0.5926,
+				'z': 0.7654
 			},
 			'orthogVtr': {
-				'x': 0.6195,
-				'y': - 0.2312,
-				'z': - 0.7501
+				'x': 0.9129,
+				'y': 0.1179,
+				'z': - 0.3908
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36518,20 +31099,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '39',
 		'bsNo': '7446',
-		'serialNo': 1104,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1104,
+		'label': {
 			'vtr': {
-				'x': - 0.6793,
-				'y': - 0.7019,
-				'z': 0.2145
+				'x': 0.8217,
+				'y': - 0.3798,
+				'z': - 0.4249
 			},
 			'orthogVtr': {
-				'x': - 0.608,
-				'y': 0.7019,
-				'z': 0.3711
+				'x': - 0.3949,
+				'y': - 0.917,
+				'z': 0.0561
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36542,9 +31123,9 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '54',
 		'bsNo': '1343',
-		'serialNo': 1105,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1105,
+		'label': {
 			'vtr': {
 				'x': 0.8101,
 				'y': - 0.582,
@@ -36555,7 +31136,7 @@ let allStars =
 				'y': 0.582,
 				'z': 0.6596
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36566,20 +31147,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '27',
 		'bsNo': '3122',
-		'serialNo': 1106,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1106,
+		'label': {
 			'vtr': {
-				'x': 0.5076,
-				'y': - 0.8297,
-				'z': - 0.2323
+				'x': - 0.1367,
+				'y': - 0.9787,
+				'z': 0.1532
 			},
 			'orthogVtr': {
-				'x': 0.7008,
-				'y': 0.5544,
-				'z': - 0.4489
+				'x': 0.8545,
+				'y': - 0.1947,
+				'z': - 0.4816
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36590,20 +31171,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2934',
-		'serialNo': 1107,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1107,
+		'label': {
 			'vtr': {
-				'x': - 0.9589,
-				'y': 0.1186,
-				'z': 0.2577
+				'x': 0.9589,
+				'y': - 0.1186,
+				'z': - 0.2577
 			},
 			'orthogVtr': {
-				'x': 0.1388,
-				'y': - 0.5961,
-				'z': 0.7908
+				'x': - 0.1388,
+				'y': 0.5961,
+				'z': - 0.7908
 			},
-			'minZoom': 1.8
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36617,18 +31198,18 @@ let allStars =
 		'bsNo': '7708',
 		'main': false,
 		'serialNo': 1108,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.8244,
-				'y': 0.5655,
-				'z': 0.0222
+				'x': - 0.8804,
+				'y': 0.4443,
+				'z': 0.1658
 			},
 			'orthogVtr': {
-				'x': 0.368,
-				'y': 0.5655,
-				'z': - 0.738
+				'x': 0.2001,
+				'y': 0.665,
+				'z': - 0.7195
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36639,20 +31220,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '45',
 		'bsNo': '5634',
-		'serialNo': 1109,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1109,
+		'label': {
 			'vtr': {
-				'x': - 0.4232,
-				'y': - 0.8903,
-				'z': 0.168
+				'x': - 0.7853,
+				'y': - 0.3474,
+				'z': - 0.5124
 			},
 			'orthogVtr': {
-				'x': - 0.6617,
-				'y': 0.1771,
-				'z': - 0.7285
+				'x': - 0.0158,
+				'y': 0.8387,
+				'z': - 0.5444
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5318
 		}
 	},
 	{
@@ -36664,9 +31245,9 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '67',
 		'bsNo': '7724',
-		'serialNo': 1110,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1110,
+		'label': {
 			'vtr': {
 				'x': 0.712,
 				'y': 0.3692,
@@ -36677,7 +31258,7 @@ let allStars =
 				'y': - 0.8913,
 				'z': - 0.0107
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36688,20 +31269,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3923',
-		'serialNo': 1111,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1111,
+		'label': {
 			'vtr': {
-				'x': 0.3754,
-				'y': - 0.9268,
-				'z': - 0.0015
+				'x': - 0.167,
+				'y': - 0.6682,
+				'z': 0.725
 			},
 			'orthogVtr': {
-				'x': 0.4517,
-				'y': 0.1844,
-				'z': - 0.8729
+				'x': 0.5631,
+				'y': - 0.6682,
+				'z': - 0.4862
 			},
-			'minZoom': 1.8
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36712,20 +31293,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4072',
-		'serialNo': 1112,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1112,
+		'label': {
 			'vtr': {
-				'x': - 0.1293,
-				'y': - 0.2306,
-				'z': - 0.9644
+				'x': - 0.8956,
+				'y': - 0.407,
+				'z': - 0.1794
 			},
 			'orthogVtr': {
-				'x': 0.9159,
-				'y': 0.3451,
-				'z': - 0.2053
+				'x': 0.231,
+				'y': - 0.081,
+				'z': - 0.9696
 			},
-			'minZoom': 1.8
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36738,18 +31319,18 @@ let allStars =
 		'bsNo': '6161',
 		'main': false,
 		'serialNo': 1113,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.5368,
-				'y': - 0.3558,
-				'z': 0.765
+				'x': - 0.711,
+				'y': 0.1388,
+				'z': - 0.6894
 			},
 			'orthogVtr': {
-				'x': - 0.8317,
-				'y': 0.0708,
-				'z': - 0.5507
+				'x': 0.6888,
+				'y': 0.3351,
+				'z': - 0.6429
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36761,20 +31342,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '',
 		'bsNo': '3149',
-		'serialNo': 1114,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1114,
+		'label': {
 			'vtr': {
-				'x': - 0.1051,
-				'y': 0.8177,
-				'z': 0.566
+				'x': - 0.2408,
+				'y': - 0.8851,
+				'z': - 0.3983
 			},
 			'orthogVtr': {
-				'x': - 0.8828,
-				'y': - 0.3387,
-				'z': 0.3255
+				'x': 0.8558,
+				'y': 0,
+				'z': - 0.5173
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36785,20 +31366,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '24',
 		'bsNo': '882',
-		'serialNo': 1115,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1115,
+		'label': {
 			'vtr': {
-				'x': - 0.4977,
-				'y': - 0.3125,
-				'z': - 0.8091
+				'x': - 0.3618,
+				'y': - 0.4537,
+				'z': - 0.8144
 			},
 			'orthogVtr': {
-				'x': 0.6476,
-				'y': - 0.7545,
-				'z': - 0.1069
+				'x': 0.7322,
+				'y': - 0.679,
+				'z': 0.053
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5645
 		}
 	},
 	{
@@ -36810,20 +31391,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '48',
 		'bsNo': '5941',
-		'serialNo': 1116,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1116,
+		'label': {
 			'vtr': {
-				'x': 0.8642,
-				'y': 0,
-				'z': 0.5032
+				'x': 0.2157,
+				'y': 0.8951,
+				'z': 0.3902
 			},
 			'orthogVtr': {
-				'x': 0.1245,
-				'y': - 0.9689,
-				'z': - 0.2139
+				'x': 0.8461,
+				'y': - 0.3708,
+				'z': 0.383
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5975
 		}
 	},
 	{
@@ -36835,20 +31416,20 @@ let allStars =
 		'constell': 'Nor',
 		'desigNo': '',
 		'bsNo': '6024',
-		'serialNo': 1117,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1117,
+		'label': {
 			'vtr': {
-				'x': 0.9462,
-				'y': - 0.3213,
-				'z': - 0.0383
+				'x': 0.8966,
+				'y': 0,
+				'z': 0.4428
 			},
 			'orthogVtr': {
-				'x': - 0.1978,
-				'y': - 0.4808,
-				'z': - 0.8542
+				'x': 0.3612,
+				'y': - 0.5783,
+				'z': - 0.7315
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5975
 		}
 	},
 	{
@@ -36860,20 +31441,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '8',
 		'bsNo': '8911',
-		'serialNo': 1118,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1118,
+		'label': {
 			'vtr': {
-				'x': - 0.032,
-				'y': - 0.9236,
-				'z': 0.382
+				'x': - 0.0971,
+				'y': 0.8312,
+				'z': 0.5474
 			},
 			'orthogVtr': {
-				'x': - 0.1381,
-				'y': 0.3826,
-				'z': 0.9135
+				'x': 0.1033,
+				'y': 0.5554,
+				'z': - 0.8251
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5975
 		}
 	},
 	{
@@ -36887,18 +31468,18 @@ let allStars =
 		'bsNo': '382',
 		'main': false,
 		'serialNo': 1119,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.496,
-				'y': 0.1025,
-				'z': - 0.8623
+				'x': - 0.1846,
+				'y': - 0.1025,
+				'z': - 0.9775
 			},
 			'orthogVtr': {
-				'x': 0.7151,
+				'x': 0.8505,
 				'y': - 0.5151,
-				'z': - 0.4725
+				'z': - 0.1066
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5975
 		}
 	},
 	{
@@ -36912,18 +31493,18 @@ let allStars =
 		'bsNo': '4418',
 		'main': false,
 		'serialNo': 1120,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.0862,
-				'y': - 0.5549,
-				'z': - 0.8274
+				'x': 0.0621,
+				'y': - 0.7063,
+				'z': - 0.7052
 			},
 			'orthogVtr': {
-				'x': 0.115,
-				'y': 0.8305,
-				'z': - 0.545
+				'x': 0.1296,
+				'y': 0.7063,
+				'z': - 0.696
 			},
-			'minZoom': 0.5
+			'minZoom': 3.5975
 		}
 	},
 	{
@@ -36938,29 +31519,16 @@ let allStars =
 		'labelAngle': 160,
 		'main': true,
 		'serialNo': 1121,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.9904,
-				'y': 0.0844,
-				'z': 0.1097
+				'x': 0.8013,
+				'y': - 0.0482,
+				'z': 0.5964
 			},
 			'orthogVtr': {
-				'x': - 0.0876,
-				'y': - 0.2319,
-				'z': 0.9688
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.9904,
-				'y': 0.0844,
-				'z': 0.1097
-			},
-			'orthogVtr': {
-				'x': - 0.0876,
-				'y': - 0.2319,
-				'z': 0.9688
+				'x': - 0.5886,
+				'y': - 0.2421,
+				'z': 0.7713
 			},
 			'minZoom': 0.5
 		}
@@ -36975,18 +31543,18 @@ let allStars =
 		'bsNo': '8904',
 		'main': false,
 		'serialNo': 1122,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8761,
-				'y': - 0.4636,
-				'z': 0.1323
+				'x': 0.7251,
+				'y': - 0.3278,
+				'z': - 0.6056
 			},
 			'orthogVtr': {
-				'x': - 0.1494,
-				'y': 0,
-				'z': 0.9888
+				'x': 0.5139,
+				'y': - 0.3278,
+				'z': 0.7928
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6308
 		}
 	},
 	{
@@ -36997,20 +31565,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '89',
 		'bsNo': '5196',
-		'serialNo': 1123,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1123,
+		'label': {
 			'vtr': {
-				'x': 0.5355,
-				'y': - 0.3635,
-				'z': 0.7623
+				'x': 0.465,
+				'y': 0,
+				'z': 0.8853
 			},
 			'orthogVtr': {
-				'x': 0.0778,
-				'y': - 0.8776,
-				'z': - 0.4731
+				'x': 0.2768,
+				'y': - 0.9499,
+				'z': - 0.1454
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6308
 		}
 	},
 	{
@@ -37022,20 +31590,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '30',
 		'bsNo': '2029',
-		'serialNo': 1124,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1124,
+		'label': {
 			'vtr': {
-				'x': 0.824,
-				'y': 0.313,
-				'z': 0.4723
+				'x': 0.8387,
+				'y': - 0.313,
+				'z': - 0.4456
 			},
 			'orthogVtr': {
-				'x': - 0.5665,
+				'x': 0.5445,
 				'y': 0.4684,
-				'z': 0.6779
+				'z': 0.6958
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6308
 		}
 	},
 	{
@@ -37049,18 +31617,18 @@ let allStars =
 		'bsNo': '5960',
 		'main': false,
 		'serialNo': 1125,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9547,
-				'y': - 0.2211,
-				'z': - 0.199
+				'x': - 0.712,
+				'y': - 0.5339,
+				'z': 0.4561
 			},
 			'orthogVtr': {
-				'x': 0.0522,
-				'y': 0.5339,
-				'z': - 0.844
+				'x': - 0.6382,
+				'y': 0.2211,
+				'z': - 0.7375
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6308
 		}
 	},
 	{
@@ -37071,20 +31639,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '52',
 		'bsNo': '5407',
-		'serialNo': 1126,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1126,
+		'label': {
 			'vtr': {
-				'x': - 0.5032,
-				'y': 0.853,
-				'z': 0.1381
+				'x': - 0.5946,
+				'y': 0.8035,
+				'z': - 0.0281
 			},
 			'orthogVtr': {
-				'x': 0.5178,
-				'y': 0.1697,
-				'z': 0.8385
+				'x': 0.4096,
+				'y': 0.3328,
+				'z': 0.8494
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6644
 		}
 	},
 	{
@@ -37095,20 +31663,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '16',
 		'bsNo': '4695',
-		'serialNo': 1127,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1127,
+		'label': {
 			'vtr': {
-				'x': 0.105,
-				'y': 0.706,
-				'z': 0.7004
+				'x': 0.108,
+				'y': 0.5547,
+				'z': 0.825
 			},
 			'orthogVtr': {
-				'x': 0.0259,
-				'y': - 0.706,
-				'z': 0.7077
+				'x': 0.0049,
+				'y': - 0.8302,
+				'z': 0.5575
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6644
 		}
 	},
 	{
@@ -37119,20 +31687,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '70',
 		'bsNo': '5072',
-		'serialNo': 1128,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1128,
+		'label': {
 			'vtr': {
-				'x': - 0.0569,
-				'y': - 0.8976,
-				'z': 0.4371
+				'x': - 0.393,
+				'y': - 0.8078,
+				'z': - 0.4392
 			},
 			'orthogVtr': {
-				'x': - 0.4347,
-				'y': - 0.3718,
-				'z': - 0.8203
+				'x': - 0.1941,
+				'y': 0.5398,
+				'z': - 0.8191
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6644
 		}
 	},
 	{
@@ -37144,20 +31712,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '20',
 		'bsNo': '9003',
-		'serialNo': 1129,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1129,
+		'label': {
 			'vtr': {
-				'x': 0.4499,
-				'y': - 0.3823,
-				'z': - 0.8071
+				'x': 0.634,
+				'y': - 0.5721,
+				'z': - 0.5203
 			},
 			'orthogVtr': {
-				'x': 0.5707,
-				'y': - 0.5721,
-				'z': 0.5891
+				'x': 0.355,
+				'y': - 0.3823,
+				'z': 0.8531
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6644
 		}
 	},
 	{
@@ -37169,20 +31737,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '83',
 		'bsNo': '3067',
-		'serialNo': 1130,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1130,
+		'label': {
 			'vtr': {
-				'x': - 0.535,
-				'y': - 0.8252,
-				'z': - 0.1812
+				'x': - 0.2155,
+				'y': - 0.8932,
+				'z': - 0.3946
 			},
 			'orthogVtr': {
-				'x': 0.7284,
-				'y': - 0.3418,
-				'z': - 0.5938
+				'x': 0.8776,
+				'y': 0,
+				'z': - 0.4793
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6644
 		}
 	},
 	{
@@ -37193,20 +31761,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '6',
 		'bsNo': '3431',
-		'serialNo': 1131,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1131,
+		'label': {
 			'vtr': {
-				'x': - 0.1402,
-				'y': 0.9761,
-				'z': - 0.1658
+				'x': - 0.6391,
+				'y': 0.6902,
+				'z': 0.3393
 			},
 			'orthogVtr': {
-				'x': - 0.7637,
-				'y': 0,
-				'z': 0.6456
+				'x': - 0.4409,
+				'y': - 0.6902,
+				'z': 0.5737
 			},
-			'minZoom': 0.5
+			'minZoom': 3.6983
 		}
 	},
 	{
@@ -37217,9 +31785,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '500',
-		'serialNo': 1132,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1132,
+		'label': {
 			'vtr': {
 				'x': 0.3819,
 				'y': - 0.3819,
@@ -37230,7 +31798,7 @@ let allStars =
 				'y': 0.9221,
 				'z': 0.3189
 			},
-			'minZoom': 1.8
+			'minZoom': 3.6983
 		}
 	},
 	{
@@ -37241,20 +31809,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '20',
 		'bsNo': '3229',
-		'serialNo': 1133,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1133,
+		'label': {
 			'vtr': {
-				'x': - 0.1508,
-				'y': 0.962,
-				'z': - 0.2275
+				'x': - 0.8278,
+				'y': 0.3682,
+				'z': 0.4233
 			},
 			'orthogVtr': {
-				'x': - 0.8336,
-				'y': 0,
-				'z': 0.5524
+				'x': - 0.1797,
+				'y': - 0.8888,
+				'z': 0.4216
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37268,18 +31836,18 @@ let allStars =
 		'bsNo': '3782',
 		'main': false,
 		'serialNo': 1134,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4622,
-				'y': 0.8156,
-				'z': - 0.3481
+				'x': 0.2031,
+				'y': - 0.8156,
+				'z': - 0.5418
 			},
 			'orthogVtr': {
-				'x': - 0.4113,
+				'x': 0.5844,
 				'y': 0.545,
-				'z': 0.7307
+				'z': - 0.6012
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37291,20 +31859,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '95',
 		'bsNo': '8865',
-		'serialNo': 1135,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1135,
+		'label': {
 			'vtr': {
-				'x': - 0.217,
-				'y': - 0.9112,
-				'z': 0.3502
+				'x': - 0.2352,
+				'y': - 0.5479,
+				'z': 0.8028
 			},
 			'orthogVtr': {
-				'x': - 0.0986,
-				'y': 0.3774,
-				'z': 0.9208
+				'x': 0.0385,
+				'y': 0.82,
+				'z': 0.571
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37317,7 +31885,7 @@ let allStars =
 		'bsNo': '6850',
 		'main': false,
 		'serialNo': 1136,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.9981,
 				'y': 0,
@@ -37328,7 +31896,7 @@ let allStars =
 				'y': 0.4321,
 				'z': - 0.9002
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37339,20 +31907,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '4',
 		'bsNo': '590',
-		'serialNo': 1137,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1137,
+		'label': {
 			'vtr': {
-				'x': - 0.7417,
-				'y': 0.2218,
-				'z': - 0.633
+				'x': 0.7417,
+				'y': - 0.2218,
+				'z': 0.633
 			},
 			'orthogVtr': {
-				'x': 0.4498,
-				'y': - 0.5356,
-				'z': - 0.7147
+				'x': - 0.4498,
+				'y': 0.5356,
+				'z': 0.7147
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37363,20 +31931,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8726',
-		'serialNo': 1138,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1138,
+		'label': {
 			'vtr': {
-				'x': - 0.1837,
-				'y': 0.3584,
-				'z': - 0.9153
+				'x': - 0.3288,
+				'y': 0.4561,
+				'z': - 0.8269
 			},
 			'orthogVtr': {
-				'x': 0.762,
-				'y': - 0.5363,
-				'z': - 0.3629
+				'x': 0.7115,
+				'y': - 0.4561,
+				'z': - 0.5345
 			},
-			'minZoom': 1.8
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37388,20 +31956,20 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '1134',
-		'serialNo': 1139,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1139,
+		'label': {
 			'vtr': {
-				'x': - 0.212,
-				'y': 0.706,
-				'z': - 0.6757
+				'x': - 0.3742,
+				'y': 0.6004,
+				'z': - 0.7067
 			},
 			'orthogVtr': {
-				'x': - 0.8524,
-				'y': - 0.4718,
-				'z': - 0.2256
+				'x': - 0.7947,
+				'y': - 0.6004,
+				'z': - 0.0894
 			},
-			'minZoom': 0.5
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37412,9 +31980,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5943',
-		'serialNo': 1140,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1140,
+		'label': {
 			'vtr': {
 				'x': 0.9284,
 				'y': - 0.2853,
@@ -37425,7 +31993,7 @@ let allStars =
 				'y': - 0.6888,
 				'z': - 0.7245
 			},
-			'minZoom': 1.8
+			'minZoom': 3.7325
 		}
 	},
 	{
@@ -37436,20 +32004,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6791',
-		'serialNo': 1141,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1141,
+		'label': {
 			'vtr': {
-				'x': 0.3603,
-				'y': 0.6705,
-				'z': - 0.6486
+				'x': 0.1714,
+				'y': 0.7118,
+				'z': - 0.6812
 			},
 			'orthogVtr': {
-				'x': 0.9325,
-				'y': - 0.2777,
-				'z': 0.2309
+				'x': 0.9849,
+				'y': - 0.1416,
+				'z': 0.0999
 			},
-			'minZoom': 1.8
+			'minZoom': 3.767
 		}
 	},
 	{
@@ -37461,20 +32029,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '7',
 		'bsNo': '6008',
-		'serialNo': 1142,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1142,
+		'label': {
 			'vtr': {
-				'x': 0.722,
-				'y': 0.6762,
-				'z': 0.1467
+				'x': 0.4645,
+				'y': 0.8835,
+				'z': - 0.0606
 			},
 			'orthogVtr': {
-				'x': 0.5293,
-				'y': - 0.6762,
-				'z': 0.5125
+				'x': 0.7652,
+				'y': - 0.366,
+				'z': 0.5296
 			},
-			'minZoom': 0.5
+			'minZoom': 3.767
 		}
 	},
 	{
@@ -37486,20 +32054,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '4511',
-		'serialNo': 1143,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1143,
+		'label': {
 			'vtr': {
-				'x': - 0.8553,
-				'y': 0.4515,
-				'z': - 0.254
+				'x': - 0.4019,
+				'y': 0.1762,
+				'z': 0.8986
 			},
 			'orthogVtr': {
-				'x': - 0.2397,
-				'y': 0.0898,
-				'z': 0.9667
+				'x': 0.7922,
+				'y': - 0.4253,
+				'z': 0.4377
 			},
-			'minZoom': 0.5
+			'minZoom': 3.767
 		}
 	},
 	{
@@ -37512,18 +32080,18 @@ let allStars =
 		'bsNo': '7614',
 		'main': false,
 		'serialNo': 1144,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6486,
-				'y': - 0.5355,
-				'z': - 0.5409
+				'x': 0.7517,
+				'y': - 0.3689,
+				'z': - 0.5468
 			},
 			'orthogVtr': {
-				'x': - 0.5922,
-				'y': - 0.8015,
-				'z': 0.0834
+				'x': - 0.4543,
+				'y': - 0.8905,
+				'z': - 0.0237
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8019
 		}
 	},
 	{
@@ -37534,20 +32102,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4181',
-		'serialNo': 1145,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1145,
+		'label': {
 			'vtr': {
-				'x': - 0.0382,
-				'y': - 0.1373,
-				'z': - 0.9898
+				'x': 0.8537,
+				'y': 0.2536,
+				'z': - 0.4547
 			},
 			'orthogVtr': {
-				'x': 0.9399,
-				'y': 0.3314,
-				'z': - 0.0822
+				'x': 0.395,
+				'y': 0.2536,
+				'z': 0.883
 			},
-			'minZoom': 1.8
+			'minZoom': 3.8019
 		}
 	},
 	{
@@ -37558,20 +32126,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '22',
 		'bsNo': '27',
-		'serialNo': 1146,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1146,
+		'label': {
 			'vtr': {
-				'x': 0.4748,
-				'y': - 0.4897,
-				'z': - 0.7313
+				'x': - 0.7162,
+				'y': 0.6792,
+				'z': - 0.1602
 			},
 			'orthogVtr': {
-				'x': 0.5442,
-				'y': - 0.4897,
-				'z': 0.6812
+				'x': 0.0925,
+				'y': - 0.1351,
+				'z': - 0.9865
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8019
 		}
 	},
 	{
@@ -37582,20 +32150,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '6',
 		'bsNo': '4728',
-		'serialNo': 1147,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1147,
+		'label': {
 			'vtr': {
-				'x': - 0.4434,
-				'y': - 0.4322,
-				'z': - 0.7852
+				'x': 0.1313,
+				'y': 0.2977,
+				'z': - 0.9456
 			},
 			'orthogVtr': {
-				'x': 0.4542,
-				'y': 0.6469,
-				'z': - 0.6126
+				'x': 0.621,
+				'y': 0.7188,
+				'z': 0.3126
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8019
 		}
 	},
 	{
@@ -37607,20 +32175,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '',
 		'bsNo': '6452',
-		'serialNo': 1148,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1148,
+		'label': {
 			'vtr': {
-				'x': - 0.9565,
-				'y': 0.1855,
-				'z': - 0.2253
+				'x': - 0.5041,
+				'y': 0.7906,
+				'z': - 0.3477
 			},
 			'orthogVtr': {
-				'x': 0.2436,
-				'y': 0.9326,
-				'z': - 0.2664
+				'x': 0.8486,
+				'y': 0.5283,
+				'z': - 0.0291
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8019
 		}
 	},
 	{
@@ -37633,7 +32201,7 @@ let allStars =
 		'bsNo': '6701',
 		'main': false,
 		'serialNo': 1149,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.6722,
 				'y': 0.1595,
@@ -37644,7 +32212,7 @@ let allStars =
 				'y': 0.1595,
 				'z': - 0.6531
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8371
 		}
 	},
 	{
@@ -37655,20 +32223,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4143',
-		'serialNo': 1150,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1150,
+		'label': {
 			'vtr': {
-				'x': - 0.77,
-				'y': 0.629,
-				'z': 0.107
+				'x': - 0.3678,
+				'y': 0,
+				'z': 0.9299
 			},
 			'orthogVtr': {
-				'x': - 0.0792,
-				'y': - 0.2605,
-				'z': 0.9622
+				'x': 0.6811,
+				'y': - 0.6808,
+				'z': 0.2694
 			},
-			'minZoom': 1.8
+			'minZoom': 3.8371
 		}
 	},
 	{
@@ -37679,20 +32247,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3808',
-		'serialNo': 1151,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1151,
+		'label': {
 			'vtr': {
-				'x': - 0.2906,
-				'y': 0.9324,
-				'z': - 0.215
+				'x': 0.0889,
+				'y': 0.7753,
+				'z': - 0.6254
 			},
 			'orthogVtr': {
-				'x': - 0.5948,
-				'y': 0,
-				'z': 0.8039
+				'x': - 0.656,
+				'y': 0.518,
+				'z': 0.5489
 			},
-			'minZoom': 1.8
+			'minZoom': 3.8371
 		}
 	},
 	{
@@ -37703,20 +32271,20 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '32',
 		'bsNo': '8008',
-		'serialNo': 1152,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1152,
+		'label': {
 			'vtr': {
-				'x': 0.7712,
-				'y': - 0.172,
-				'z': - 0.6129
+				'x': 0.7914,
+				'y': - 0.3375,
+				'z': - 0.5096
 			},
 			'orthogVtr': {
-				'x': 0.1795,
-				'y': - 0.8649,
-				'z': 0.4687
+				'x': 0.0256,
+				'y': - 0.8148,
+				'z': 0.5792
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37727,20 +32295,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '36',
 		'bsNo': '7414',
-		'serialNo': 1153,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1153,
+		'label': {
 			'vtr': {
-				'x': - 0.9213,
-				'y': 0,
-				'z': 0.389
+				'x': 0.4963,
+				'y': - 0.8305,
+				'z': - 0.2528
 			},
 			'orthogVtr': {
-				'x': 0.0187,
-				'y': 0.9988,
-				'z': 0.0442
+				'x': - 0.7764,
+				'y': - 0.5549,
+				'z': 0.2989
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37751,20 +32319,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '47',
 		'bsNo': '4277',
-		'serialNo': 1154,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1154,
+		'label': {
 			'vtr': {
-				'x': 0.6241,
-				'y': 0.539,
-				'z': - 0.5657
+				'x': 0.1339,
+				'y': 0.4235,
+				'z': 0.896
 			},
 			'orthogVtr': {
-				'x': 0.2607,
-				'y': 0.539,
-				'z': 0.801
+				'x': - 0.6629,
+				'y': - 0.6338,
+				'z': 0.3986
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37775,20 +32343,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '4',
 		'bsNo': '3015',
-		'serialNo': 1155,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1155,
+		'label': {
 			'vtr': {
+				'x': 0.8688,
+				'y': - 0.3703,
+				'z': - 0.3287
+			},
+			'orthogVtr': {
 				'x': 0.2372,
 				'y': 0.894,
 				'z': - 0.3801
 			},
-			'orthogVtr': {
-				'x': - 0.8688,
-				'y': 0.3703,
-				'z': 0.3287
-			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37799,20 +32367,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '51',
 		'bsNo': '6270',
-		'serialNo': 1156,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1156,
+		'label': {
 			'vtr': {
-				'x': - 0.9569,
-				'y': 0,
-				'z': - 0.2904
+				'x': 0.068,
+				'y': - 0.8916,
+				'z': 0.4478
 			},
 			'orthogVtr': {
-				'x': 0.121,
-				'y': 0.909,
-				'z': - 0.3988
+				'x': - 0.9621,
+				'y': - 0.1773,
+				'z': - 0.207
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37823,20 +32391,20 @@ let allStars =
 		'constell': 'Com',
 		'desigNo': '24',
 		'bsNo': '4792',
-		'serialNo': 1157,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1157,
+		'label': {
 			'vtr': {
+				'x': - 0.1084,
+				'y': - 0.6714,
+				'z': 0.7331
+			},
+			'orthogVtr': {
 				'x': - 0.3297,
 				'y': - 0.6714,
 				'z': - 0.6637
 			},
-			'orthogVtr': {
-				'x': 0.1084,
-				'y': 0.6714,
-				'z': - 0.7331
-			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37847,9 +32415,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '82',
 		'bsNo': '5150',
-		'serialNo': 1158,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1158,
+		'label': {
 			'vtr': {
 				'x': 0.3549,
 				'y': - 0.8217,
@@ -37860,7 +32428,7 @@ let allStars =
 				'y': - 0.549,
 				'z': - 0.7864
 			},
-			'minZoom': 0.5
+			'minZoom': 3.8726
 		}
 	},
 	{
@@ -37873,18 +32441,18 @@ let allStars =
 		'bsNo': '2241',
 		'main': false,
 		'serialNo': 1159,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9274,
-				'y': - 0.3739,
-				'z': - 0.0109
+				'x': - 0.7165,
+				'y': - 0.691,
+				'z': - 0.0961
 			},
 			'orthogVtr': {
-				'x': 0.3666,
-				'y': - 0.9028,
-				'z': - 0.2249
+				'x': 0.6936,
+				'y': - 0.691,
+				'z': - 0.2036
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -37896,20 +32464,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '52',
 		'bsNo': '5763',
-		'serialNo': 1160,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1160,
+		'label': {
 			'vtr': {
-				'x': - 0.586,
-				'y': 0.2898,
-				'z': - 0.7567
+				'x': 0.2308,
+				'y': 0.7428,
+				'z': - 0.6285
 			},
 			'orthogVtr': {
-				'x': 0.6692,
-				'y': 0.6997,
-				'z': - 0.2502
+				'x': 0.859,
+				'y': 0.1477,
+				'z': 0.4902
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -37921,20 +32489,20 @@ let allStars =
 		'constell': 'Cae',
 		'desigNo': '',
 		'bsNo': '1503',
-		'serialNo': 1161,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1161,
+		'label': {
 			'vtr': {
-				'x': - 0.9436,
-				'y': 0,
-				'z': - 0.331
+				'x': - 0.6736,
+				'y': 0.4431,
+				'z': - 0.5915
 			},
 			'orthogVtr': {
-				'x': - 0.1997,
-				'y': - 0.7975,
-				'z': 0.5693
+				'x': - 0.6903,
+				'y': - 0.6631,
+				'z': 0.2895
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -37947,18 +32515,18 @@ let allStars =
 		'bsNo': '8266',
 		'main': false,
 		'serialNo': 1162,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7849,
-				'y': - 0.5378,
-				'z': - 0.3078
+				'x': 0.6738,
+				'y': - 0.1484,
+				'z': - 0.7239
 			},
 			'orthogVtr': {
-				'x': - 0.0382,
-				'y': - 0.5378,
-				'z': 0.8422
+				'x': 0.4043,
+				'y': - 0.7459,
+				'z': 0.5293
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -37970,9 +32538,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '45',
 		'bsNo': '5902',
-		'serialNo': 1163,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1163,
+		'label': {
 			'vtr': {
 				'x': - 0.8574,
 				'y': 0.3591,
@@ -37983,7 +32551,7 @@ let allStars =
 				'y': 0.8669,
 				'z': 0.472
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -37995,20 +32563,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '63',
 		'bsNo': '8610',
-		'serialNo': 1164,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1164,
+		'label': {
 			'vtr': {
-				'x': - 0.1342,
-				'y': - 0.9782,
-				'z': 0.1583
+				'x': - 0.2935,
+				'y': - 0.7053,
+				'z': 0.6453
 			},
 			'orthogVtr': {
-				'x': - 0.3275,
-				'y': 0.1946,
-				'z': 0.9246
+				'x': - 0.1978,
+				'y': 0.7053,
+				'z': 0.6808
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9084
 		}
 	},
 	{
@@ -38019,9 +32587,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '9013',
-		'serialNo': 1165,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1165,
+		'label': {
 			'vtr': {
 				'x': - 0.049,
 				'y': 0,
@@ -38032,7 +32600,7 @@ let allStars =
 				'y': 0.3762,
 				'z': - 0.0454
 			},
-			'minZoom': 1.8
+			'minZoom': 3.9446
 		}
 	},
 	{
@@ -38046,18 +32614,18 @@ let allStars =
 		'bsNo': '2609',
 		'main': false,
 		'serialNo': 1166,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.4537,
-				'y': - 0.0527,
-				'z': - 0.8896
+				'x': 0.3091,
+				'y': - 0.0373,
+				'z': - 0.9503
 			},
 			'orthogVtr': {
-				'x': 0.8908,
-				'y': 0,
-				'z': - 0.4543
+				'x': 0.9507,
+				'y': 0.0373,
+				'z': 0.3078
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9446
 		}
 	},
 	{
@@ -38071,18 +32639,18 @@ let allStars =
 		'bsNo': '8469',
 		'main': false,
 		'serialNo': 1167,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0495,
-				'y': 0.282,
-				'z': - 0.9581
+				'x': 0.295,
+				'y': 0.099,
+				'z': - 0.9504
 			},
 			'orthogVtr': {
-				'x': 0.8905,
-				'y': - 0.422,
-				'z': - 0.1702
+				'x': 0.8416,
+				'y': - 0.4978,
+				'z': 0.2094
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9446
 		}
 	},
 	{
@@ -38094,20 +32662,20 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '1663',
-		'serialNo': 1168,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1168,
+		'label': {
 			'vtr': {
-				'x': 0.9718,
-				'y': 0,
-				'z': 0.2358
+				'x': 0.9181,
+				'y': - 0.1266,
+				'z': 0.3756
 			},
 			'orthogVtr': {
-				'x': 0.1795,
-				'y': 0.6488,
-				'z': - 0.7395
+				'x': 0.3656,
+				'y': 0.6363,
+				'z': - 0.6793
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9446
 		}
 	},
 	{
@@ -38119,9 +32687,9 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '',
 		'bsNo': '1105',
-		'serialNo': 1169,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1169,
+		'label': {
 			'vtr': {
 				'x': - 0.7147,
 				'y': - 0.0877,
@@ -38132,7 +32700,7 @@ let allStars =
 				'y': - 0.4411,
 				'z': - 0.6162
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38143,20 +32711,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '7495',
-		'serialNo': 1170,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1170,
+		'label': {
 			'vtr': {
-				'x': - 0.9213,
-				'y': 0.3889,
-				'z': - 0.0027
+				'x': - 0.4761,
+				'y': 0.6866,
+				'z': - 0.5495
 			},
 			'orthogVtr': {
-				'x': 0.248,
-				'y': 0.5821,
-				'z': - 0.7744
+				'x': 0.8268,
+				'y': 0.1366,
+				'z': - 0.5457
 			},
-			'minZoom': 1.8
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38168,20 +32736,20 @@ let allStars =
 		'constell': 'Pav',
 		'desigNo': '',
 		'bsNo': '8092',
-		'serialNo': 1171,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1171,
+		'label': {
 			'vtr': {
-				'x': - 0.7066,
-				'y': - 0.3412,
-				'z': - 0.6199
+				'x': 0.4005,
+				'y': 0.3152,
+				'z': 0.8604
 			},
 			'orthogVtr': {
-				'x': - 0.6595,
-				'y': 0,
-				'z': 0.7517
+				'x': 0.8797,
+				'y': 0.1306,
+				'z': - 0.4573
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38193,9 +32761,9 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '2221',
-		'serialNo': 1172,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1172,
+		'label': {
 			'vtr': {
 				'x': 0.7315,
 				'y': - 0.2551,
@@ -38206,7 +32774,7 @@ let allStars =
 				'y': 0.2551,
 				'z': - 0.6857
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38219,18 +32787,18 @@ let allStars =
 		'bsNo': '7489',
 		'main': false,
 		'serialNo': 1173,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.8775,
-				'y': 0.3677,
-				'z': - 0.3079
+				'x': 0.3993,
+				'y': - 0.7989,
+				'z': - 0.4497
 			},
 			'orthogVtr': {
-				'x': 0.2326,
-				'y': - 0.8877,
-				'z': - 0.3973
+				'x': - 0.8152,
+				'y': - 0.5338,
+				'z': 0.2245
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38241,20 +32809,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '10',
 		'bsNo': '2344',
-		'serialNo': 1174,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1174,
+		'label': {
 			'vtr': {
-				'x': - 0.9126,
-				'y': - 0.3814,
-				'z': 0.1475
+				'x': - 0.8307,
+				'y': 0.5536,
+				'z': 0.0585
 			},
 			'orthogVtr': {
-				'x': 0.3893,
-				'y': - 0.9207,
-				'z': 0.0282
+				'x': - 0.5425,
+				'y': - 0.8286,
+				'z': 0.1383
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38266,9 +32834,9 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '81',
 		'bsNo': '9036',
-		'serialNo': 1175,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1175,
+		'label': {
 			'vtr': {
 				'x': - 0.0288,
 				'y': 0,
@@ -38279,7 +32847,7 @@ let allStars =
 				'y': 0.9443,
 				'z': - 0.0095
 			},
-			'minZoom': 0.5
+			'minZoom': 3.9811
 		}
 	},
 	{
@@ -38291,20 +32859,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '38',
 		'bsNo': '3849',
-		'serialNo': 1176,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1176,
+		'label': {
 			'vtr': {
-				'x': 0.258,
-				'y': 0.6849,
-				'z': - 0.6815
+				'x': 0.0289,
+				'y': 0.8948,
+				'z': - 0.4455
 			},
 			'orthogVtr': {
-				'x': - 0.5473,
-				'y': 0.6849,
-				'z': 0.4811
+				'x': - 0.6044,
+				'y': 0.3706,
+				'z': 0.7052
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38317,18 +32885,18 @@ let allStars =
 		'bsNo': '6566',
 		'main': false,
 		'serialNo': 1177,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7821,
-				'y': - 0.2635,
-				'z': 0.5647
+				'x': - 0.9956,
+				'y': - 0.0727,
+				'z': 0.0596
 			},
 			'orthogVtr': {
-				'x': - 0.6215,
-				'y': 0.2635,
-				'z': - 0.7378
+				'x': - 0.0822,
+				'y': 0.3655,
+				'z': - 0.9272
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38339,20 +32907,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '94',
 		'bsNo': '962',
-		'serialNo': 1178,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1178,
+		'label': {
 			'vtr': {
-				'x': 0.1331,
-				'y': - 0.9806,
-				'z': 0.1439
+				'x': 0.4047,
+				'y': - 0.8313,
+				'z': 0.381
 			},
 			'orthogVtr': {
-				'x': 0.7362,
-				'y': 0.1951,
-				'z': 0.648
+				'x': 0.6292,
+				'y': 0.5555,
+				'z': 0.5436
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38363,20 +32931,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '64',
 		'bsNo': '225',
-		'serialNo': 1179,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1179,
+		'label': {
 			'vtr': {
-				'x': 0.3469,
-				'y': - 0.8834,
-				'z': 0.3152
+				'x': 0.3578,
+				'y': - 0.795,
+				'z': 0.4898
 			},
 			'orthogVtr': {
-				'x': 0.0902,
-				'y': 0.3659,
-				'z': 0.9263
+				'x': 0.0208,
+				'y': 0.5312,
+				'z': 0.847
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38388,20 +32956,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '51',
 		'bsNo': '2717',
-		'serialNo': 1180,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1180,
+		'label': {
 			'vtr': {
-				'x': 0.7389,
-				'y': - 0.5337,
-				'z': - 0.4114
+				'x': 0.098,
+				'y': - 0.9422,
+				'z': - 0.3205
 			},
 			'orthogVtr': {
-				'x': 0.6002,
-				'y': 0.7987,
-				'z': 0.0418
+				'x': 0.9469,
+				'y': 0.1874,
+				'z': - 0.2613
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38412,20 +32980,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '14',
 		'bsNo': '8343',
-		'serialNo': 1181,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1181,
+		'label': {
 			'vtr': {
-				'x': - 0.6814,
-				'y': 0.4799,
-				'z': 0.5526
+				'x': - 0.5219,
+				'y': 0.8472,
+				'z': - 0.0997
 			},
 			'orthogVtr': {
-				'x': - 0.0567,
-				'y': 0.7182,
-				'z': - 0.6935
+				'x': 0.4418,
+				'y': 0.1685,
+				'z': - 0.8812
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38439,18 +33007,18 @@ let allStars =
 		'bsNo': '7896',
 		'main': false,
 		'serialNo': 1182,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3314,
-				'y': - 0.8185,
-				'z': 0.4694
+				'x': - 0.4616,
+				'y': - 0.696,
+				'z': 0.55
 			},
 			'orthogVtr': {
-				'x': - 0.6999,
-				'y': 0.5469,
-				'z': 0.4595
+				'x': - 0.6218,
+				'y': 0.696,
+				'z': 0.3591
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38463,18 +33031,18 @@ let allStars =
 		'bsNo': '8428',
 		'main': false,
 		'serialNo': 1183,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.778,
-				'y': - 0.4638,
-				'z': 0.4238
+				'x': 0.5357,
+				'y': - 0.4285,
+				'z': 0.7276
 			},
 			'orthogVtr': {
-				'x': - 0.4784,
-				'y': 0,
-				'z': 0.8782
+				'x': - 0.7397,
+				'y': 0.1775,
+				'z': 0.6491
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38486,20 +33054,20 @@ let allStars =
 		'constell': 'Cae',
 		'desigNo': '',
 		'bsNo': '1443',
-		'serialNo': 1184,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1184,
+		'label': {
 			'vtr': {
-				'x': 0.4665,
-				'y': - 0.5007,
-				'z': 0.7291
+				'x': 0.6221,
+				'y': - 0.3934,
+				'z': 0.6769
 			},
 			'orthogVtr': {
-				'x': 0.8432,
-				'y': 0.5007,
-				'z': - 0.1957
+				'x': 0.736,
+				'y': 0.5888,
+				'z': - 0.3342
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0179
 		}
 	},
 	{
@@ -38510,20 +33078,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3881',
-		'serialNo': 1185,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1185,
+		'label': {
 			'vtr': {
-				'x': - 0.0476,
-				'y': - 0.4917,
-				'z': - 0.8694
+				'x': 0.1112,
+				'y': - 0.3863,
+				'z': - 0.9156
 			},
 			'orthogVtr': {
-				'x': 0.8089,
-				'y': 0.4917,
-				'z': - 0.3224
+				'x': 0.8026,
+				'y': 0.5782,
+				'z': - 0.1465
 			},
-			'minZoom': 1.8
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38536,18 +33104,18 @@ let allStars =
 		'bsNo': '8615',
 		'main': false,
 		'serialNo': 1186,
-		'letterLabel': {
+		'label': {
 			'vtr': {
+				'x': - 0.0127,
+				'y': 0.1072,
+				'z': - 0.9942
+			},
+			'orthogVtr': {
 				'x': 0.9651,
 				'y': - 0.2588,
 				'z': - 0.0403
 			},
-			'orthogVtr': {
-				'x': 0.0127,
-				'y': - 0.1072,
-				'z': 0.9942
-			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38559,9 +33127,9 @@ let allStars =
 		'constell': 'Men',
 		'desigNo': '',
 		'bsNo': '2261',
-		'serialNo': 1187,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1187,
+		'label': {
 			'vtr': {
 				'x': 0.4201,
 				'y': - 0.2429,
@@ -38572,7 +33140,7 @@ let allStars =
 				'y': 0.1006,
 				'z': - 0.4081
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38583,9 +33151,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1686',
-		'serialNo': 1188,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1188,
+		'label': {
 			'vtr': {
 				'x': 0.9887,
 				'y': 0,
@@ -38596,7 +33164,7 @@ let allStars =
 				'y': 0.1865,
 				'z': 0.9713
 			},
-			'minZoom': 1.8
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38607,20 +33175,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '41',
 		'bsNo': '4192',
-		'serialNo': 1189,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1189,
+		'label': {
 			'vtr': {
-				'x': 0.2454,
-				'y': - 0.1794,
-				'z': - 0.9527
+				'x': 0.4757,
+				'y': 0.511,
+				'z': - 0.716
 			},
 			'orthogVtr': {
-				'x': 0.4273,
-				'y': 0.9021,
-				'z': - 0.0599
+				'x': 0.1286,
+				'y': 0.7648,
+				'z': 0.6313
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38632,20 +33200,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '51',
 		'bsNo': '8351',
-		'serialNo': 1190,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1190,
+		'label': {
 			'vtr': {
-				'x': 0.1987,
-				'y': 0.9725,
-				'z': 0.1215
+				'x': 0.0932,
+				'y': 0.9538,
+				'z': 0.2856
 			},
 			'orthogVtr': {
-				'x': 0.5216,
-				'y': 0,
-				'z': - 0.8532
+				'x': 0.5504,
+				'y': 0.1897,
+				'z': - 0.8131
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38658,20 +33226,20 @@ let allStars =
 		'labelAngle': 180,
 		'desigNo': '97',
 		'bsNo': '1547',
-		'serialNo': 1191,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1191,
+		'label': {
 			'vtr': {
-				'x': - 0.9568,
-				'y': 0,
-				'z': - 0.2907
+				'x': - 0.2789,
+				'y': 0.9281,
+				'z': 0.2468
 			},
 			'orthogVtr': {
-				'x': 0.094,
-				'y': - 0.9463,
-				'z': - 0.3095
+				'x': - 0.9201,
+				'y': - 0.1846,
+				'z': - 0.3455
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38682,20 +33250,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '44',
 		'bsNo': '4145',
-		'serialNo': 1192,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1192,
+		'label': {
 			'vtr': {
-				'x': 0.0927,
-				'y': 0.5082,
-				'z': - 0.8563
+				'x': - 0.209,
+				'y': 0.8451,
+				'z': - 0.4922
 			},
 			'orthogVtr': {
-				'x': - 0.5149,
-				'y': 0.7605,
-				'z': 0.3956
+				'x': - 0.4796,
+				'y': 0.35,
+				'z': 0.8047
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0551
 		}
 	},
 	{
@@ -38708,18 +33276,18 @@ let allStars =
 		'bsNo': '8284',
 		'main': false,
 		'serialNo': 1193,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1519,
-				'y': - 0.6046,
-				'z': 0.7819
+				'x': - 0.4495,
+				'y': - 0.1419,
+				'z': 0.882
 			},
 			'orthogVtr': {
-				'x': - 0.7875,
-				'y': 0.404,
-				'z': 0.4654
+				'x': - 0.6643,
+				'y': 0.7132,
+				'z': - 0.2238
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0926
 		}
 	},
 	{
@@ -38730,20 +33298,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '16',
 		'bsNo': '8356',
-		'serialNo': 1194,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1194,
+		'label': {
 			'vtr': {
-				'x': 0.6341,
-				'y': - 0.6355,
-				'z': - 0.4406
+				'x': 0.3738,
+				'y': - 0.8987,
+				'z': 0.2293
 			},
 			'orthogVtr': {
-				'x': - 0.1055,
-				'y': - 0.6355,
-				'z': 0.7649
+				'x': - 0.5229,
+				'y': 0,
+				'z': 0.8524
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0926
 		}
 	},
 	{
@@ -38755,20 +33323,20 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '236',
-		'serialNo': 1195,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1195,
+		'label': {
 			'vtr': {
-				'x': 0.943,
-				'y': 0.2617,
-				'z': - 0.2056
+				'x': 0.9527,
+				'y': 0.2418,
+				'z': 0.1839
 			},
 			'orthogVtr': {
-				'x': - 0.213,
-				'y': 0,
-				'z': - 0.977
+				'x': 0.1641,
+				'y': 0.1001,
+				'z': - 0.9814
 			},
-			'minZoom': 0.5
+			'minZoom': 4.0926
 		}
 	},
 	{
@@ -38779,20 +33347,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2395',
-		'serialNo': 1196,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1196,
+		'label': {
 			'vtr': {
-				'x': 0.9691,
-				'y': 0.195,
-				'z': - 0.1513
+				'x': - 0.9147,
+				'y': 0.3826,
+				'z': 0.1305
 			},
 			'orthogVtr': {
-				'x': - 0.196,
-				'y': 0.9806,
-				'z': 0.0085
+				'x': - 0.3754,
+				'y': - 0.9237,
+				'z': 0.077
 			},
-			'minZoom': 1.8
+			'minZoom': 4.0926
 		}
 	},
 	{
@@ -38804,20 +33372,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '8481',
-		'serialNo': 1197,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1197,
+		'label': {
 			'vtr': {
+				'x': - 0.0403,
+				'y': 0.0641,
+				'z': 0.9971
+			},
+			'orthogVtr': {
 				'x': 0.9875,
 				'y': 0.1549,
 				'z': 0.03
 			},
-			'orthogVtr': {
-				'x': 0.0403,
-				'y': - 0.0641,
-				'z': - 0.9971
-			},
-			'minZoom': 0.5
+			'minZoom': 4.0926
 		}
 	},
 	{
@@ -38829,20 +33397,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '',
 		'bsNo': '4532',
-		'serialNo': 1198,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1198,
+		'label': {
 			'vtr': {
-				'x': 0.0452,
-				'y': 0,
-				'z': - 0.999
+				'x': 0.2882,
+				'y': - 0.4957,
+				'z': - 0.8193
 			},
 			'orthogVtr': {
-				'x': - 0.4512,
-				'y': 0.8922,
-				'z': - 0.0204
+				'x': - 0.35,
+				'y': 0.7418,
+				'z': - 0.572
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1305
 		}
 	},
 	{
@@ -38856,18 +33424,18 @@ let allStars =
 		'bsNo': '8752',
 		'main': false,
 		'serialNo': 1199,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.663,
-				'y': - 0.3023,
-				'z': - 0.6849
+				'x': - 0.0746,
+				'y': 0.2082,
+				'z': - 0.9752
 			},
 			'orthogVtr': {
-				'x': 0.5327,
-				'y': - 0.4524,
-				'z': 0.7153
+				'x': 0.8472,
+				'y': - 0.5026,
+				'z': - 0.1721
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1305
 		}
 	},
 	{
@@ -38878,20 +33446,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5392',
-		'serialNo': 1200,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1200,
+		'label': {
 			'vtr': {
-				'x': 0.3009,
-				'y': 0.9192,
-				'z': 0.2539
+				'x': 0.5645,
+				'y': - 0.1941,
+				'z': 0.8023
 			},
 			'orthogVtr': {
-				'x': 0.5157,
-				'y': - 0.3808,
-				'z': 0.7675
+				'x': - 0.1945,
+				'y': - 0.9759,
+				'z': - 0.0993
 			},
-			'minZoom': 1.8
+			'minZoom': 4.1305
 		}
 	},
 	{
@@ -38902,9 +33470,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5006',
-		'serialNo': 1201,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1201,
+		'label': {
 			'vtr': {
 				'x': - 0.3289,
 				'y': 0.7869,
@@ -38915,7 +33483,7 @@ let allStars =
 				'y': - 0.3259,
 				'z': 0.8042
 			},
-			'minZoom': 1.8
+			'minZoom': 4.1305
 		}
 	},
 	{
@@ -38926,20 +33494,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '48',
 		'bsNo': '433',
-		'serialNo': 1202,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1202,
+		'label': {
 			'vtr': {
-				'x': 0.2255,
-				'y': - 0.356,
-				'z': 0.9069
+				'x': 0.3109,
+				'y': - 0.1815,
+				'z': 0.9329
 			},
 			'orthogVtr': {
-				'x': 0.4603,
-				'y': 0.8594,
-				'z': 0.2229
+				'x': 0.4074,
+				'y': 0.9123,
+				'z': 0.0417
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1687
 		}
 	},
 	{
@@ -38950,20 +33518,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '19',
 		'bsNo': '3928',
-		'serialNo': 1203,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1203,
+		'label': {
 			'vtr': {
+				'x': - 0.1903,
+				'y': - 0.6278,
+				'z': - 0.7548
+			},
+			'orthogVtr': {
 				'x': 0.7341,
 				'y': 0.4195,
 				'z': - 0.534
 			},
-			'orthogVtr': {
-				'x': 0.1903,
-				'y': 0.6278,
-				'z': 0.7548
-			},
-			'minZoom': 0.5
+			'minZoom': 4.1687
 		}
 	},
 	{
@@ -38974,20 +33542,20 @@ let allStars =
 		'constell': 'Lac',
 		'desigNo': '13',
 		'bsNo': '8656',
-		'serialNo': 1204,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1204,
+		'label': {
 			'vtr': {
-				'x': 0.4391,
-				'y': - 0.1452,
-				'z': - 0.8866
+				'x': - 0.4611,
+				'y': 0.6875,
+				'z': - 0.561
 			},
 			'orthogVtr': {
-				'x': 0.5574,
-				'y': - 0.7299,
-				'z': 0.3956
+				'x': 0.5394,
+				'y': - 0.2848,
+				'z': - 0.7924
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1687
 		}
 	},
 	{
@@ -38999,9 +33567,9 @@ let allStars =
 		'constell': 'Mic',
 		'desigNo': '',
 		'bsNo': '7943',
-		'serialNo': 1205,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1205,
+		'label': {
 			'vtr': {
 				'x': - 0.7382,
 				'y': 0,
@@ -39012,7 +33580,7 @@ let allStars =
 				'y': 0.7203,
 				'z': 0.5121
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1687
 		}
 	},
 	{
@@ -39023,9 +33591,9 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '43',
 		'bsNo': '2511',
-		'serialNo': 1206,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1206,
+		'label': {
 			'vtr': {
 				'x': - 0.7256,
 				'y': - 0.2997,
@@ -39036,7 +33604,7 @@ let allStars =
 				'y': - 0.2003,
 				'z': - 0.7028
 			},
-			'minZoom': 0.5
+			'minZoom': 4.1687
 		}
 	},
 	{
@@ -39048,20 +33616,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '',
 		'bsNo': '8767',
-		'serialNo': 1207,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1207,
+		'label': {
 			'vtr': {
-				'x': 0.343,
-				'y': 0.1605,
-				'z': - 0.9255
+				'x': 0.1276,
+				'y': - 0.1605,
+				'z': - 0.9788
 			},
 			'orthogVtr': {
-				'x': - 0.4946,
+				'x': - 0.5882,
 				'y': - 0.8068,
-				'z': - 0.3232
+				'z': 0.0556
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39073,20 +33641,20 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '13',
 		'bsNo': '3059',
-		'serialNo': 1208,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1208,
+		'label': {
 			'vtr': {
-				'x': 0.6135,
-				'y': - 0.7068,
-				'z': - 0.3523
+				'x': 0.3243,
+				'y': - 0.9235,
+				'z': - 0.205
 			},
 			'orthogVtr': {
-				'x': 0.6335,
-				'y': 0.7068,
-				'z': - 0.3149
+				'x': 0.82,
+				'y': 0.3825,
+				'z': - 0.4257
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39098,20 +33666,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '934',
-		'serialNo': 1209,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1209,
+		'label': {
 			'vtr': {
-				'x': - 0.0987,
-				'y': - 0.4199,
-				'z': 0.9022
+				'x': 0.5887,
+				'y': - 0.0985,
+				'z': 0.8023
 			},
 			'orthogVtr': {
-				'x': 0.9313,
-				'y': 0.2806,
-				'z': 0.2325
+				'x': 0.7283,
+				'y': 0.4953,
+				'z': - 0.4736
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39123,20 +33691,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '558',
-		'serialNo': 1210,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1210,
+		'label': {
 			'vtr': {
-				'x': 0.5912,
-				'y': 0.7383,
-				'z': - 0.3246
+				'x': 0.362,
+				'y': 0.6821,
+				'z': - 0.6353
 			},
 			'orthogVtr': {
-				'x': - 0.4813,
-				'y': 0,
-				'z': - 0.8766
+				'x': - 0.6709,
+				'y': - 0.2825,
+				'z': - 0.6856
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39148,20 +33716,20 @@ let allStars =
 		'constell': 'Ara',
 		'desigNo': '',
 		'bsNo': '6585',
-		'serialNo': 1211,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1211,
+		'label': {
 			'vtr': {
-				'x': - 0.2434,
-				'y': 0.606,
-				'z': 0.7573
+				'x': 0.8574,
+				'y': - 0.3433,
+				'z': - 0.3835
 			},
 			'orthogVtr': {
-				'x': 0.9691,
-				'y': 0.1205,
-				'z': 0.215
+				'x': - 0.5132,
+				'y': - 0.5137,
+				'z': - 0.6875
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39172,9 +33740,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '47',
 		'bsNo': '8516',
-		'serialNo': 1212,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1212,
+		'label': {
 			'vtr': {
 				'x': 0.2471,
 				'y': 0.9125,
@@ -39185,7 +33753,7 @@ let allStars =
 				'y': 0.1815,
 				'z': - 0.864
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2073
 		}
 	},
 	{
@@ -39197,20 +33765,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '',
 		'bsNo': '5299',
-		'serialNo': 1213,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1213,
+		'label': {
 			'vtr': {
-				'x': - 0.6782,
-				'y': - 0.7082,
-				'z': 0.196
+				'x': - 0.6363,
+				'y': - 0.1409,
+				'z': - 0.7585
 			},
 			'orthogVtr': {
-				'x': - 0.4078,
-				'y': 0.1409,
-				'z': - 0.9021
+				'x': 0.4705,
+				'y': 0.7082,
+				'z': - 0.5263
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39221,20 +33789,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1009',
-		'serialNo': 1214,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1214,
+		'label': {
 			'vtr': {
-				'x': 0.1564,
-				'y': 0.3027,
-				'z': 0.9401
+				'x': 0.339,
+				'y': 0.2379,
+				'z': 0.9102
 			},
 			'orthogVtr': {
-				'x': - 0.9511,
-				'y': 0.3027,
-				'z': 0.0607
+				'x': - 0.9023,
+				'y': 0.356,
+				'z': 0.243
 			},
-			'minZoom': 1.8
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39246,20 +33814,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '8021',
-		'serialNo': 1215,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1215,
+		'label': {
 			'vtr': {
-				'x': - 0.9642,
-				'y': - 0.1254,
-				'z': 0.2338
-			},
-			'orthogVtr': {
 				'x': 0.2083,
 				'y': 0.1877,
 				'z': 0.9599
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': 0.9642,
+				'y': 0.1254,
+				'z': - 0.2338
+			},
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39271,20 +33839,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '18',
 		'bsNo': '3262',
-		'serialNo': 1216,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1216,
+		'label': {
 			'vtr': {
-				'x': - 0.8252,
-				'y': - 0.4943,
-				'z': 0.2732
+				'x': - 0.5323,
+				'y': 0.4943,
+				'z': 0.6873
 			},
 			'orthogVtr': {
-				'x': 0.2343,
+				'x': - 0.6727,
 				'y': - 0.7398,
-				'z': - 0.6307
+				'z': 0.011
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39295,20 +33863,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '89',
 		'bsNo': '378',
-		'serialNo': 1217,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1217,
+		'label': {
 			'vtr': {
-				'x': 0.2378,
-				'y': - 0.8297,
-				'z': 0.505
+				'x': 0.2812,
+				'y': - 0.7056,
+				'z': 0.6504
 			},
 			'orthogVtr': {
-				'x': 0.2462,
-				'y': 0.5544,
-				'z': 0.795
+				'x': 0.195,
+				'y': 0.7056,
+				'z': 0.6812
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39320,20 +33888,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '9069',
-		'serialNo': 1218,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1218,
+		'label': {
 			'vtr': {
-				'x': 0.3036,
-				'y': 0.2322,
-				'z': 0.9241
+				'x': 0.1544,
+				'y': 0.1184,
+				'z': 0.9809
 			},
 			'orthogVtr': {
-				'x': 0.7347,
-				'y': 0.5605,
-				'z': - 0.3822
+				'x': 0.7798,
+				'y': 0.595,
+				'z': - 0.1945
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2462
 		}
 	},
 	{
@@ -39345,20 +33913,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '2683',
-		'serialNo': 1219,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1219,
+		'label': {
 			'vtr': {
-				'x': 0.2328,
-				'y': - 0.5479,
-				'z': 0.8035
+				'x': 0.041,
+				'y': - 0.5373,
+				'z': 0.8424
 			},
 			'orthogVtr': {
-				'x': 0.9605,
-				'y': 0,
-				'z': - 0.2783
+				'x': 0.9875,
+				'y': - 0.1069,
+				'z': - 0.1162
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2855
 		}
 	},
 	{
@@ -39369,20 +33937,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '25',
 		'bsNo': '2927',
-		'serialNo': 1220,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1220,
+		'label': {
 			'vtr': {
-				'x': - 0.7731,
-				'y': 0.5541,
-				'z': 0.3088
+				'x': - 0.2069,
+				'y': 0.9782,
+				'z': 0.0165
 			},
 			'orthogVtr': {
-				'x': - 0.4804,
-				'y': - 0.8293,
-				'z': 0.2855
+				'x': - 0.8863,
+				'y': - 0.1946,
+				'z': 0.4202
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2855
 		}
 	},
 	{
@@ -39393,20 +33961,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4646',
-		'serialNo': 1221,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1221,
+		'label': {
 			'vtr': {
-				'x': - 0.842,
-				'y': - 0.1797,
-				'z': - 0.5087
+				'x': - 0.9223,
+				'y': - 0.1996,
+				'z': - 0.3309
 			},
 			'orthogVtr': {
-				'x': 0.4944,
-				'y': 0.1201,
-				'z': - 0.8609
+				'x': 0.3207,
+				'y': 0.0827,
+				'z': - 0.9436
 			},
-			'minZoom': 1.8
+			'minZoom': 4.2855
 		}
 	},
 	{
@@ -39418,20 +33986,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '80',
 		'bsNo': '3013',
-		'serialNo': 1222,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1222,
+		'label': {
 			'vtr': {
-				'x': - 0.9216,
-				'y': - 0.1629,
-				'z': 0.3522
+				'x': - 0.6003,
+				'y': 0.464,
+				'z': 0.6514
 			},
 			'orthogVtr': {
-				'x': - 0.0727,
-				'y': - 0.8191,
-				'z': - 0.569
+				'x': - 0.7031,
+				'y': - 0.6944,
+				'z': - 0.1533
 			},
-			'minZoom': 0.5
+			'minZoom': 4.2855
 		}
 	},
 	{
@@ -39442,20 +34010,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2999',
-		'serialNo': 1223,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1223,
+		'label': {
 			'vtr': {
-				'x': - 0.266,
-				'y': 0.6599,
-				'z': 0.7027
+				'x': 0.2757,
+				'y': 0.7937,
+				'z': 0.5423
 			},
 			'orthogVtr': {
-				'x': - 0.8944,
-				'y': - 0.4409,
-				'z': 0.0756
+				'x': - 0.8914,
+				'y': 0,
+				'z': 0.4532
 			},
-			'minZoom': 1.8
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39466,20 +34034,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5691',
-		'serialNo': 1224,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1224,
+		'label': {
 			'vtr': {
-				'x': - 0.4504,
-				'y': - 0.3788,
-				'z': 0.8085
+				'x': 0.6182,
+				'y': - 0.0753,
+				'z': 0.7824
 			},
 			'orthogVtr': {
-				'x': - 0.8557,
-				'y': - 0.0753,
-				'z': - 0.512
+				'x': - 0.7436,
+				'y': - 0.3788,
+				'z': 0.551
 			},
-			'minZoom': 1.8
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39491,20 +34059,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '15',
 		'bsNo': '7900',
-		'serialNo': 1225,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1225,
+		'label': {
 			'vtr': {
-				'x': - 0.3456,
-				'y': - 0.9324,
-				'z': - 0.1062
+				'x': - 0.7818,
+				'y': - 0.3638,
+				'z': 0.5064
 			},
 			'orthogVtr': {
-				'x': - 0.7093,
-				'y': 0.1855,
-				'z': 0.68
+				'x': - 0.1067,
+				'y': 0.8783,
+				'z': 0.4661
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39515,9 +34083,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4600',
-		'serialNo': 1226,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1226,
+		'label': {
 			'vtr': {
 				'x': - 0.492,
 				'y': 0.5211,
@@ -39528,7 +34096,7 @@ let allStars =
 				'y': 0.5211,
 				'z': 0.7165
 			},
-			'minZoom': 1.8
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39540,9 +34108,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '8',
 		'bsNo': '5530',
-		'serialNo': 1227,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1227,
+		'label': {
 			'vtr': {
 				'x': - 0.6248,
 				'y': 0.6795,
@@ -39553,7 +34121,7 @@ let allStars =
 				'y': 0.6795,
 				'z': 0.6512
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39566,18 +34134,18 @@ let allStars =
 		'bsNo': '736',
 		'main': false,
 		'serialNo': 1228,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6196,
-				'y': 0,
-				'z': - 0.7849
+				'x': - 0.5173,
+				'y': - 0.1574,
+				'z': - 0.8412
 			},
 			'orthogVtr': {
-				'x': 0.4638,
-				'y': - 0.8068,
-				'z': - 0.3661
+				'x': 0.5758,
+				'y': - 0.7913,
+				'z': - 0.206
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39588,20 +34156,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '59',
 		'bsNo': '8826',
-		'serialNo': 1229,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1229,
+		'label': {
 			'vtr': {
-				'x': 0.247,
-				'y': - 0.3782,
-				'z': - 0.8922
+				'x': 0.1072,
+				'y': - 0.9692,
+				'z': 0.2218
 			},
 			'orthogVtr': {
-				'x': 0.0601,
-				'y': - 0.913,
-				'z': 0.4036
+				'x': - 0.2305,
+				'y': 0.1928,
+				'z': 0.9538
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3251
 		}
 	},
 	{
@@ -39612,9 +34180,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2049',
-		'serialNo': 1230,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1230,
+		'label': {
 			'vtr': {
 				'x': 0.9993,
 				'y': 0,
@@ -39625,7 +34193,7 @@ let allStars =
 				'y': 0.6141,
 				'z': - 0.7886
 			},
-			'minZoom': 1.8
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39636,20 +34204,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '37',
 		'bsNo': '4141',
-		'serialNo': 1231,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1231,
+		'label': {
 			'vtr': {
-				'x': - 0.6298,
-				'y': - 0.2085,
-				'z': 0.7483
+				'x': - 0.8497,
+				'y': - 0.453,
+				'z': 0.2698
 			},
 			'orthogVtr': {
-				'x': - 0.5869,
-				'y': - 0.5033,
-				'z': - 0.6342
+				'x': - 0.1381,
+				'y': - 0.3027,
+				'z': - 0.943
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39660,20 +34228,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '875',
-		'serialNo': 1232,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1232,
+		'label': {
 			'vtr': {
-				'x': 0.5563,
-				'y': - 0.5544,
-				'z': 0.6189
+				'x': 0.2257,
+				'y': - 0.922,
+				'z': 0.3145
 			},
 			'orthogVtr': {
-				'x': 0.4263,
-				'y': 0.8298,
-				'z': 0.3602
+				'x': 0.6635,
+				'y': 0.3819,
+				'z': 0.6433
 			},
-			'minZoom': 1.8
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39685,20 +34253,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '27',
 		'bsNo': '82',
-		'serialNo': 1233,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1233,
+		'label': {
 			'vtr': {
-				'x': 0.2612,
-				'y': - 0.4374,
-				'z': - 0.8605
+				'x': 0.5303,
+				'y': - 0.7273,
+				'z': - 0.4356
 			},
 			'orthogVtr': {
-				'x': 0.5637,
-				'y': - 0.6546,
-				'z': 0.5038
+				'x': 0.3236,
+				'y': - 0.3013,
+				'z': 0.897
 			},
-			'minZoom': 1.4
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39710,20 +34278,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '9',
 		'bsNo': '5739',
-		'serialNo': 1234,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1234,
+		'label': {
 			'vtr': {
-				'x': - 0.6708,
-				'y': - 0.6818,
-				'z': - 0.2918
+				'x': - 0.7875,
+				'y': - 0.369,
+				'z': - 0.4937
 			},
 			'orthogVtr': {
-				'x': - 0.4383,
-				'y': 0.6818,
-				'z': - 0.5857
+				'x': - 0.1482,
+				'y': 0.8908,
+				'z': - 0.4295
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39735,20 +34303,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '77',
 		'bsNo': '3627',
-		'serialNo': 1235,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1235,
+		'label': {
 			'vtr': {
-				'x': - 0.4025,
-				'y': - 0.9096,
-				'z': - 0.1034
+				'x': - 0.6044,
+				'y': - 0.7711,
+				'z': 0.2004
 			},
 			'orthogVtr': {
-				'x': 0.6076,
-				'y': - 0.1809,
-				'z': - 0.7734
+				'x': 0.4073,
+				'y': - 0.5152,
+				'z': - 0.7541
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39759,20 +34327,20 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '29',
 		'bsNo': '987',
-		'serialNo': 1236,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1236,
+		'label': {
 			'vtr': {
-				'x': 0.6347,
-				'y': - 0.6266,
-				'z': - 0.4523
+				'x': 0.1916,
+				'y': 0.4518,
+				'z': 0.8713
 			},
 			'orthogVtr': {
-				'x': 0.6545,
-				'y': 0.1246,
-				'z': 0.7457
+				'x': - 0.8913,
+				'y': 0.4518,
+				'z': - 0.0383
 			},
-			'minZoom': 0.5
+			'minZoom': 4.3652
 		}
 	},
 	{
@@ -39783,20 +34351,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '743',
-		'serialNo': 1237,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1237,
+		'label': {
 			'vtr': {
-				'x': - 0.4315,
-				'y': 0.2718,
-				'z': 0.8602
+				'x': 0.4315,
+				'y': - 0.2718,
+				'z': - 0.8602
 			},
 			'orthogVtr': {
-				'x': - 0.8735,
-				'y': 0.1126,
-				'z': - 0.4737
+				'x': 0.8735,
+				'y': - 0.1126,
+				'z': 0.4737
 			},
-			'minZoom': 1.8
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39810,7 +34378,7 @@ let allStars =
 		'bsNo': '321',
 		'main': false,
 		'serialNo': 1238,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.5749,
 				'y': - 0.2194,
@@ -39821,7 +34389,7 @@ let allStars =
 				'y': 0.5298,
 				'z': 0.5911
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39832,20 +34400,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '31',
 		'bsNo': '7373',
-		'serialNo': 1239,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1239,
+		'label': {
 			'vtr': {
-				'x': 0.6045,
-				'y': 0.6917,
-				'z': - 0.3952
+				'x': 0.7317,
+				'y': 0.5435,
+				'z': - 0.4114
 			},
 			'orthogVtr': {
-				'x': 0.7118,
-				'y': - 0.6917,
-				'z': - 0.122
+				'x': 0.5802,
+				'y': - 0.8134,
+				'z': - 0.0425
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39857,9 +34425,9 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '30',
 		'bsNo': '4567',
-		'serialNo': 1240,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1240,
+		'label': {
 			'vtr': {
 				'x': - 0.2192,
 				'y': 0.6753,
@@ -39870,7 +34438,7 @@ let allStars =
 				'y': - 0.6753,
 				'z': 0.7099
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39882,20 +34450,20 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '19',
 		'bsNo': '235',
-		'serialNo': 1241,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1241,
+		'label': {
 			'vtr': {
-				'x': 0.2823,
-				'y': 0.6952,
-				'z': 0.6611
+				'x': 0.0843,
+				'y': - 0.5462,
+				'z': 0.8334
 			},
 			'orthogVtr': {
-				'x': - 0.0298,
-				'y': 0.6952,
-				'z': - 0.7182
+				'x': 0.2711,
+				'y': 0.8174,
+				'z': 0.5083
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39907,20 +34475,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '42',
 		'bsNo': '1383',
-		'serialNo': 1242,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1242,
+		'label': {
 			'vtr': {
-				'x': 0.6652,
-				'y': 0.7056,
-				'z': 0.2442
+				'x': - 0.1527,
+				'y': 0.9787,
+				'z': - 0.137
 			},
 			'orthogVtr': {
-				'x': - 0.6282,
-				'y': 0.7056,
-				'z': - 0.3279
+				'x': - 0.9021,
+				'y': - 0.1947,
+				'z': - 0.3852
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39931,20 +34499,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '118',
-		'serialNo': 1243,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1243,
+		'label': {
 			'vtr': {
-				'x': - 0.3776,
-				'y': - 0.6475,
-				'z': - 0.6619
+				'x': - 0.3341,
+				'y': - 0.5088,
+				'z': - 0.7934
 			},
 			'orthogVtr': {
-				'x': - 0.1854,
-				'y': - 0.6475,
-				'z': 0.7392
+				'x': - 0.2555,
+				'y': - 0.7614,
+				'z': 0.5958
 			},
-			'minZoom': 1.8
+			'minZoom': 4.4055
 		}
 	},
 	{
@@ -39955,20 +34523,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4191',
-		'serialNo': 1244,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1244,
+		'label': {
 			'vtr': {
-				'x': - 0.0377,
-				'y': 0.2653,
-				'z': 0.9634
+				'x': 0.2537,
+				'y': 0.4902,
+				'z': 0.8339
 			},
 			'orthogVtr': {
-				'x': - 0.7538,
-				'y': - 0.6405,
-				'z': 0.1469
+				'x': - 0.7108,
+				'y': - 0.4902,
+				'z': 0.5044
 			},
-			'minZoom': 1.8
+			'minZoom': 4.4463
 		}
 	},
 	{
@@ -39980,9 +34548,9 @@ let allStars =
 		'constell': 'Men',
 		'desigNo': '',
 		'bsNo': '1953',
-		'serialNo': 1245,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1245,
+		'label': {
 			'vtr': {
 				'x': 0.0741,
 				'y': - 0.2318,
@@ -39993,7 +34561,7 @@ let allStars =
 				'y': 0.0461,
 				'z': - 0.0651
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4463
 		}
 	},
 	{
@@ -40007,7 +34575,7 @@ let allStars =
 		'bsNo': '7879',
 		'main': false,
 		'serialNo': 1246,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5922,
 				'y': 0.2587,
@@ -40018,7 +34586,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.613
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4463
 		}
 	},
 	{
@@ -40029,20 +34597,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3153',
-		'serialNo': 1247,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1247,
+		'label': {
 			'vtr': {
-				'x': 0.9622,
-				'y': - 0.2724,
-				'z': 0.0039
+				'x': 0.8434,
+				'y': - 0.4077,
+				'z': 0.3501
 			},
 			'orthogVtr': {
-				'x': 0.1191,
-				'y': 0.4077,
-				'z': - 0.9053
+				'x': 0.4783,
+				'y': 0.2724,
+				'z': - 0.8349
 			},
-			'minZoom': 1.8
+			'minZoom': 4.4875
 		}
 	},
 	{
@@ -40053,20 +34621,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5886',
-		'serialNo': 1248,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1248,
+		'label': {
 			'vtr': {
-				'x': 0.4868,
-				'y': 0.461,
-				'z': - 0.742
-			},
-			'orthogVtr': {
 				'x': 0.8361,
 				'y': 0,
 				'z': 0.5486
 			},
-			'minZoom': 1.8
+			'orthogVtr': {
+				'x': - 0.4868,
+				'y': - 0.461,
+				'z': 0.742
+			},
+			'minZoom': 4.4875
 		}
 	},
 	{
@@ -40078,20 +34646,20 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '695',
-		'serialNo': 1249,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1249,
+		'label': {
 			'vtr': {
-				'x': 0.4161,
-				'y': - 0.3503,
-				'z': 0.8392
+				'x': - 0.4343,
+				'y': - 0.8978,
+				'z': 0.073
 			},
 			'orthogVtr': {
-				'x': 0.5256,
-				'y': 0.8457,
-				'z': 0.0924
+				'x': 0.5106,
+				'y': - 0.1786,
+				'z': 0.8411
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4875
 		}
 	},
 	{
@@ -40104,7 +34672,7 @@ let allStars =
 		'bsNo': '8627',
 		'main': false,
 		'serialNo': 1250,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.6407,
 				'y': - 0.1697,
@@ -40115,7 +34683,7 @@ let allStars =
 				'y': - 0.4096,
 				'z': 0.6449
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4875
 		}
 	},
 	{
@@ -40127,9 +34695,9 @@ let allStars =
 		'constell': 'Sex',
 		'desigNo': '29',
 		'bsNo': '4116',
-		'serialNo': 1251,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1251,
+		'label': {
 			'vtr': {
 				'x': 0.1738,
 				'y': 0.8305,
@@ -40140,7 +34708,7 @@ let allStars =
 				'y': 0.5549,
 				'z': 0.7582
 			},
-			'minZoom': 0.5
+			'minZoom': 4.4875
 		}
 	},
 	{
@@ -40152,20 +34720,20 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '42',
 		'bsNo': '2630',
-		'serialNo': 1252,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1252,
+		'label': {
 			'vtr': {
-				'x': 0.7375,
-				'y': - 0.5068,
-				'z': - 0.4463
+				'x': 0.4412,
+				'y': - 0.7585,
+				'z': - 0.4796
 			},
 			'orthogVtr': {
-				'x': 0.6276,
-				'y': 0.7585,
-				'z': 0.1758
+				'x': 0.862,
+				'y': 0.5068,
+				'z': - 0.0084
 			},
-			'minZoom': 0.5
+			'minZoom': 4.529
 		}
 	},
 	{
@@ -40176,20 +34744,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '47',
 		'bsNo': '5250',
-		'serialNo': 1253,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1253,
+		'label': {
 			'vtr': {
-				'x': 0.0926,
-				'y': 0.6405,
-				'z': 0.7623
+				'x': - 0.4574,
+				'y': 0.8885,
+				'z': 0.0378
 			},
 			'orthogVtr': {
-				'x': 0.612,
-				'y': - 0.6405,
-				'z': 0.4639
+				'x': 0.417,
+				'y': 0.1767,
+				'z': 0.8916
 			},
-			'minZoom': 0.5
+			'minZoom': 4.529
 		}
 	},
 	{
@@ -40200,20 +34768,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2666',
-		'serialNo': 1254,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1254,
+		'label': {
 			'vtr': {
-				'x': 0.0036,
-				'y': 0.7247,
-				'z': - 0.689
+				'x': - 0.6895,
+				'y': 0.6144,
+				'z': - 0.3836
 			},
 			'orthogVtr': {
-				'x': - 0.9786,
-				'y': 0.1442,
-				'z': 0.1465
+				'x': - 0.6945,
+				'y': - 0.4105,
+				'z': 0.5908
 			},
-			'minZoom': 1.8
+			'minZoom': 4.529
 		}
 	},
 	{
@@ -40224,20 +34792,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '14',
 		'bsNo': '4943',
-		'serialNo': 1255,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1255,
+		'label': {
 			'vtr': {
-				'x': - 0.4071,
-				'y': - 0.7502,
-				'z': 0.5211
+				'x': 0.0505,
+				'y': - 0.3107,
+				'z': 0.9492
 			},
 			'orthogVtr': {
-				'x': - 0.4786,
-				'y': - 0.3107,
-				'z': - 0.8212
+				'x': - 0.6263,
+				'y': - 0.7502,
+				'z': - 0.2122
 			},
-			'minZoom': 0.5
+			'minZoom': 4.529
 		}
 	},
 	{
@@ -40251,18 +34819,18 @@ let allStars =
 		'bsNo': '8085',
 		'main': false,
 		'serialNo': 1256,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7603,
-				'y': 0.6476,
-				'z': 0.0496
+				'x': - 0.8069,
+				'y': 0.5508,
+				'z': 0.2136
 			},
 			'orthogVtr': {
-				'x': 0.3134,
-				'y': 0.4327,
-				'z': - 0.8453
+				'x': 0.1591,
+				'y': 0.5508,
+				'z': - 0.8194
 			},
-			'minZoom': 1.6
+			'minZoom': 4.529
 		}
 	},
 	{
@@ -40274,20 +34842,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '802',
-		'serialNo': 1257,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1257,
+		'label': {
 			'vtr': {
-				'x': - 0.4826,
-				'y': - 0.5698,
-				'z': 0.6651
+				'x': - 0.0184,
+				'y': 0.4108,
+				'z': - 0.9115
 			},
 			'orthogVtr': {
-				'x': 0.7555,
-				'y': 0.1133,
-				'z': 0.6453
+				'x': - 0.8963,
+				'y': - 0.4108,
+				'z': - 0.167
 			},
-			'minZoom': 0.5
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40298,20 +34866,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2305',
-		'serialNo': 1258,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1258,
+		'label': {
 			'vtr': {
-				'x': 0.7183,
-				'y': - 0.6928,
-				'z': 0.0636
+				'x': - 0.1726,
+				'y': - 0.961,
+				'z': 0.2163
 			},
 			'orthogVtr': {
-				'x': 0.6875,
-				'y': 0.6928,
-				'z': - 0.2176
+				'x': 0.9792,
+				'y': - 0.1911,
+				'z': - 0.068
 			},
-			'minZoom': 1.8
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40323,20 +34891,20 @@ let allStars =
 		'constell': 'Phe',
 		'desigNo': '',
 		'bsNo': '331',
-		'serialNo': 1259,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1259,
+		'label': {
 			'vtr': {
-				'x': 0.6318,
-				'y': 0.7502,
-				'z': - 0.195
+				'x': 0.3615,
+				'y': 0.6238,
+				'z': - 0.693
 			},
 			'orthogVtr': {
-				'x': - 0.2949,
-				'y': 0,
-				'z': - 0.9555
+				'x': - 0.5962,
+				'y': - 0.4168,
+				'z': - 0.6862
 			},
-			'minZoom': 0.5
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40348,20 +34916,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '86',
 		'bsNo': '361',
-		'serialNo': 1260,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1260,
+		'label': {
 			'vtr': {
-				'x': - 0.2829,
-				'y': 0.824,
-				'z': - 0.4909
+				'x': - 0.2393,
+				'y': 0.9156,
+				'z': - 0.3231
 			},
 			'orthogVtr': {
-				'x': - 0.1958,
-				'y': - 0.5506,
-				'z': - 0.8115
+				'x': - 0.2472,
+				'y': - 0.3793,
+				'z': - 0.8917
 			},
-			'minZoom': 0.5
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40374,18 +34942,18 @@ let allStars =
 		'bsNo': '2103',
 		'main': false,
 		'serialNo': 1261,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3827,
-				'y': 0.9238,
-				'z': 0.0084
+				'x': - 0.1951,
+				'y': 0.9807,
+				'z': 0.0092
 			},
 			'orthogVtr': {
-				'x': - 0.9239,
-				'y': - 0.3827,
-				'z': - 0.0048
+				'x': - 0.9808,
+				'y': - 0.1951,
+				'z': - 0.0031
 			},
-			'minZoom': 0.5
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40397,9 +34965,9 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '59',
 		'bsNo': '8592',
-		'serialNo': 1262,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1262,
+		'label': {
 			'vtr': {
 				'x': 0.2521,
 				'y': 0.918,
@@ -40410,7 +34978,7 @@ let allStars =
 				'y': 0.1826,
 				'z': - 0.8904
 			},
-			'minZoom': 0.5
+			'minZoom': 4.5709
 		}
 	},
 	{
@@ -40423,18 +34991,18 @@ let allStars =
 		'bsNo': '8228',
 		'main': false,
 		'serialNo': 1263,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1415,
-				'y': 0.5711,
-				'z': - 0.8086
+				'x': - 0.7657,
+				'y': 0.6346,
+				'z': - 0.1049
 			},
 			'orthogVtr': {
-				'x': 0.8264,
-				'y': - 0.3816,
-				'z': - 0.4141
+				'x': 0.3414,
+				'y': 0.2628,
+				'z': - 0.9024
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6132
 		}
 	},
 	{
@@ -40446,20 +35014,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '57',
 		'bsNo': '2487',
-		'serialNo': 1264,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1264,
+		'label': {
 			'vtr': {
-				'x': - 0.7239,
-				'y': 0.3662,
-				'z': 0.5847
+				'x': - 0.5782,
+				'y': 0.466,
+				'z': 0.6697
 			},
 			'orthogVtr': {
-				'x': - 0.6756,
-				'y': - 0.548,
-				'z': - 0.4932
+				'x': - 0.8038,
+				'y': - 0.466,
+				'z': - 0.3697
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6132
 		}
 	},
 	{
@@ -40471,20 +35039,20 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '32',
 		'bsNo': '4847',
-		'serialNo': 1265,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1265,
+		'label': {
 			'vtr': {
-				'x': - 0.1292,
-				'y': - 0.9913,
-				'z': 0.0266
+				'x': - 0.2394,
+				'y': - 0.5507,
+				'z': - 0.7996
 			},
 			'orthogVtr': {
-				'x': - 0.2016,
-				'y': 0,
-				'z': - 0.9795
+				'x': - 0.0046,
+				'y': 0.8242,
+				'z': - 0.5663
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6132
 		}
 	},
 	{
@@ -40495,20 +35063,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5495',
-		'serialNo': 1266,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1266,
+		'label': {
 			'vtr': {
-				'x': 0.8617,
-				'y': - 0.5066,
-				'z': - 0.0292
+				'x': 0.8442,
+				'y': - 0.2332,
+				'z': 0.4827
 			},
 			'orthogVtr': {
-				'x': - 0.2299,
-				'y': - 0.3385,
-				'z': - 0.9124
+				'x': 0.2875,
+				'y': - 0.5629,
+				'z': - 0.7749
 			},
-			'minZoom': 1.8
+			'minZoom': 4.6132
 		}
 	},
 	{
@@ -40519,20 +35087,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3037',
-		'serialNo': 1267,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1267,
+		'label': {
 			'vtr': {
-				'x': 0.8635,
-				'y': - 0.4854,
-				'z': 0.137
+				'x': 0.9243,
+				'y': - 0.3814,
+				'z': - 0.0177
 			},
 			'orthogVtr': {
-				'x': 0.3965,
-				'y': 0.4854,
-				'z': - 0.7792
+				'x': 0.2204,
+				'y': 0.5708,
+				'z': - 0.791
 			},
-			'minZoom': 1.8
+			'minZoom': 4.6132
 		}
 	},
 	{
@@ -40545,18 +35113,18 @@ let allStars =
 		'bsNo': '4916',
 		'main': false,
 		'serialNo': 1268,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6915,
-				'y': - 0.2318,
-				'z': - 0.6841
+				'x': - 0.795,
+				'y': - 0.295,
+				'z': - 0.5301
 			},
 			'orthogVtr': {
-				'x': 0.5983,
-				'y': 0.3469,
-				'z': - 0.7223
+				'x': 0.4519,
+				'y': 0.295,
+				'z': - 0.8419
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40567,20 +35135,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '56',
 		'bsNo': '5516',
-		'serialNo': 1269,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1269,
+		'label': {
 			'vtr': {
-				'x': - 0.6447,
-				'y': 0.7463,
-				'z': - 0.1654
+				'x': - 0.7224,
+				'y': 0.1751,
+				'z': - 0.6689
 			},
 			'orthogVtr': {
-				'x': 0.3769,
-				'y': 0.4987,
-				'z': 0.7806
+				'x': - 0.1894,
+				'y': 0.8803,
+				'z': 0.4349
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40592,20 +35160,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '76',
 		'bsNo': '3623',
-		'serialNo': 1270,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1270,
+		'label': {
 			'vtr': {
-				'x': - 0.6797,
-				'y': - 0.3762,
-				'z': 0.6297
+				'x': - 0.4903,
+				'y': 0.5461,
+				'z': 0.6793
 			},
 			'orthogVtr': {
-				'x': 0.1355,
-				'y': - 0.9081,
-				'z': - 0.3962
+				'x': - 0.4899,
+				'y': - 0.8173,
+				'z': 0.3035
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40617,20 +35185,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '64',
 		'bsNo': '3575',
-		'serialNo': 1271,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1271,
+		'label': {
 			'vtr': {
-				'x': 0.2304,
-				'y': - 0.5974,
-				'z': - 0.7682
+				'x': - 0.2345,
+				'y': - 0.8286,
+				'z': - 0.5084
 			},
 			'orthogVtr': {
-				'x': 0.7669,
-				'y': 0.5974,
-				'z': - 0.2345
+				'x': 0.7657,
+				'y': 0.1648,
+				'z': - 0.6217
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40642,20 +35210,20 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '3947',
-		'serialNo': 1272,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1272,
+		'label': {
 			'vtr': {
-				'x': - 0.1345,
-				'y': - 0.4496,
-				'z': 0.8831
+				'x': 0.0049,
+				'y': - 0.5722,
+				'z': 0.8201
 			},
 			'orthogVtr': {
-				'x': 0.7012,
-				'y': - 0.6728,
-				'z': - 0.2358
+				'x': 0.714,
+				'y': - 0.5722,
+				'z': - 0.4035
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40666,20 +35234,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '66',
 		'bsNo': '2805',
-		'serialNo': 1273,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1273,
+		'label': {
 			'vtr': {
-				'x': - 0.9314,
-				'y': 0,
-				'z': 0.3639
+				'x': 0.5754,
+				'y': 0.7011,
+				'z': 0.4212
 			},
 			'orthogVtr': {
-				'x': - 0.237,
-				'y': - 0.7588,
-				'z': - 0.6066
+				'x': - 0.7698,
+				'y': 0.2904,
+				'z': 0.5684
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6559
 		}
 	},
 	{
@@ -40690,20 +35258,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '68',
 		'bsNo': '8670',
-		'serialNo': 1274,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1274,
+		'label': {
 			'vtr': {
-				'x': 0.3632,
-				'y': 0.1839,
-				'z': - 0.9134
-			},
-			'orthogVtr': {
 				'x': - 0.252,
 				'y': - 0.9244,
 				'z': - 0.2863
 			},
-			'minZoom': 0.5
+			'orthogVtr': {
+				'x': - 0.3632,
+				'y': - 0.1839,
+				'z': 0.9134
+			},
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40714,20 +35282,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '106',
 		'bsNo': '8998',
-		'serialNo': 1275,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1275,
+		'label': {
 			'vtr': {
-				'x': - 0.0592,
-				'y': - 0.3636,
-				'z': - 0.9297
+				'x': - 0.2228,
+				'y': - 0.79,
+				'z': - 0.5712
 			},
 			'orthogVtr': {
-				'x': - 0.3125,
-				'y': - 0.8778,
-				'z': 0.3632
+				'x': - 0.2269,
+				'y': - 0.5278,
+				'z': 0.8185
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40738,9 +35306,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5635',
-		'serialNo': 1276,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1276,
+		'label': {
 			'vtr': {
 				'x': - 0.4056,
 				'y': - 0.5697,
@@ -40751,7 +35319,7 @@ let allStars =
 				'y': - 0.1133,
 				'z': - 0.5571
 			},
-			'minZoom': 1.8
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40763,20 +35331,20 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '20',
 		'bsNo': '1100',
-		'serialNo': 1277,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1277,
+		'label': {
 			'vtr': {
-				'x': 0.8303,
-				'y': 0.1862,
-				'z': 0.5254
+				'x': 0.772,
+				'y': 0.5301,
+				'z': 0.3506
 			},
 			'orthogVtr': {
-				'x': 0.013,
-				'y': 0.9359,
-				'z': - 0.3521
+				'x': - 0.3057,
+				'y': 0.7934,
+				'z': - 0.5264
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40788,20 +35356,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '56',
 		'bsNo': '2483',
-		'serialNo': 1278,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1278,
+		'label': {
 			'vtr': {
-				'x': - 0.9585,
-				'y': - 0.2773,
-				'z': - 0.0659
+				'x': - 0.5067,
+				'y': - 0.6695,
+				'z': - 0.5432
 			},
 			'orthogVtr': {
-				'x': 0.242,
-				'y': - 0.6695,
-				'z': - 0.7023
+				'x': 0.8489,
+				'y': - 0.2773,
+				'z': - 0.45
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40813,9 +35381,9 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '35',
-		'serialNo': 1279,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1279,
+		'label': {
 			'vtr': {
 				'x': - 0.573,
 				'y': - 0.803,
@@ -40826,7 +35394,7 @@ let allStars =
 				'y': - 0.1597,
 				'z': 0.9855
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40838,20 +35406,20 @@ let allStars =
 		'constell': 'Ret',
 		'desigNo': '',
 		'bsNo': '1395',
-		'serialNo': 1280,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1280,
+		'label': {
 			'vtr': {
-				'x': - 0.1857,
-				'y': - 0.4399,
-				'z': 0.8786
+				'x': 0.3817,
+				'y': - 0.3172,
+				'z': 0.8682
 			},
 			'orthogVtr': {
-				'x': 0.9649,
-				'y': 0.0875,
-				'z': 0.2477
+				'x': 0.9054,
+				'y': 0.3172,
+				'z': - 0.2822
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40862,9 +35430,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '24',
 		'bsNo': '1146',
-		'serialNo': 1281,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1281,
+		'label': {
 			'vtr': {
 				'x': - 0.765,
 				'y': 0.3826,
@@ -40875,7 +35443,7 @@ let allStars =
 				'y': - 0.9237,
 				'z': - 0.1972
 			},
-			'minZoom': 0.5
+			'minZoom': 4.6989
 		}
 	},
 	{
@@ -40886,20 +35454,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4084',
-		'serialNo': 1282,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1282,
+		'label': {
 			'vtr': {
-				'x': 0.831,
-				'y': 0.1285,
-				'z': 0.5412
+				'x': 0.9714,
+				'y': 0.109,
+				'z': - 0.2109
 			},
 			'orthogVtr': {
-				'x': - 0.5428,
-				'y': - 0.0256,
-				'z': 0.8395
+				'x': 0.2038,
+				'y': 0.0728,
+				'z': 0.9763
 			},
-			'minZoom': 1.8
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -40913,18 +35481,18 @@ let allStars =
 		'bsNo': '7262',
 		'main': false,
 		'serialNo': 1283,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.798,
-				'y': - 0.5711,
-				'z': 0.1922
+				'x': 0.1722,
+				'y': - 0.8077,
+				'z': 0.5639
 			},
 			'orthogVtr': {
-				'x': - 0.5545,
-				'y': - 0.5711,
-				'z': 0.6053
+				'x': - 0.9564,
+				'y': 0,
+				'z': 0.292
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -40936,20 +35504,20 @@ let allStars =
 		'constell': 'Sex',
 		'desigNo': '22',
 		'bsNo': '4042',
-		'serialNo': 1284,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1284,
+		'label': {
 			'vtr': {
-				'x': 0.4285,
-				'y': 0,
-				'z': - 0.9036
+				'x': 0.285,
+				'y': 0.5499,
+				'z': - 0.7851
 			},
 			'orthogVtr': {
-				'x': - 0.1282,
-				'y': 0.9899,
-				'z': - 0.0608
+				'x': - 0.3447,
+				'y': 0.8231,
+				'z': 0.4514
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -40960,20 +35528,20 @@ let allStars =
 		'constell': 'CMi',
 		'desigNo': '11',
 		'bsNo': '3008',
-		'serialNo': 1285,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1285,
+		'label': {
 			'vtr': {
-				'x': - 0.859,
-				'y': 0.1917,
-				'z': 0.4748
+				'x': - 0.5718,
+				'y': 0.6948,
+				'z': 0.4363
 			},
 			'orthogVtr': {
-				'x': - 0.2564,
-				'y': - 0.9637,
-				'z': - 0.0748
+				'x': - 0.6904,
+				'y': - 0.6948,
+				'z': 0.2015
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -40985,20 +35553,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '497',
-		'serialNo': 1286,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1286,
+		'label': {
 			'vtr': {
-				'x': - 0.556,
+				'x': - 0.3866,
 				'y': - 0.8296,
-				'z': 0.0514
+				'z': 0.4029
 			},
 			'orthogVtr': {
-				'x': 0.332,
-				'y': - 0.165,
-				'z': 0.9287
+				'x': 0.5195,
+				'y': 0.165,
+				'z': 0.8384
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -41010,20 +35578,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '54',
 		'bsNo': '5823',
-		'serialNo': 1287,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1287,
+		'label': {
 			'vtr': {
-				'x': 0.6098,
-				'y': - 0.2919,
-				'z': 0.7368
+				'x': - 0.3746,
+				'y': - 0.7627,
+				'z': 0.5273
 			},
 			'orthogVtr': {
-				'x': - 0.658,
-				'y': - 0.7046,
-				'z': 0.2655
+				'x': - 0.8152,
+				'y': 0,
+				'z': - 0.5791
 			},
-			'minZoom': 0.5
+			'minZoom': 4.7424
 		}
 	},
 	{
@@ -41034,20 +35602,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1327',
-		'serialNo': 1288,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1288,
+		'label': {
 			'vtr': {
-				'x': - 0.6976,
-				'y': - 0.1606,
-				'z': - 0.6982
+				'x': - 0.3785,
+				'y': - 0.2968,
+				'z': - 0.8767
 			},
 			'orthogVtr': {
-				'x': 0.6951,
-				'y': - 0.3878,
-				'z': - 0.6053
+				'x': 0.9092,
+				'y': - 0.2968,
+				'z': - 0.292
 			},
-			'minZoom': 1.8
+			'minZoom': 4.7863
 		}
 	},
 	{
@@ -41058,9 +35626,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4466',
-		'serialNo': 1289,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1289,
+		'label': {
 			'vtr': {
 				'x': - 0.6416,
 				'y': 0.6213,
@@ -41071,7 +35639,7 @@ let allStars =
 				'y': 0.2574,
 				'z': 0.8905
 			},
-			'minZoom': 1.8
+			'minZoom': 4.7863
 		}
 	},
 	{
@@ -41082,9 +35650,9 @@ let allStars =
 		'constell': 'Vir',
 		'desigNo': '68',
 		'bsNo': '5064',
-		'serialNo': 1290,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1290,
+		'label': {
 			'vtr': {
 				'x': 0.4234,
 				'y': - 0.3732,
@@ -41095,7 +35663,7 @@ let allStars =
 				'y': - 0.9009,
 				'z': - 0.4314
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41106,20 +35674,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '7',
 		'bsNo': '2273',
-		'serialNo': 1291,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1291,
+		'label': {
 			'vtr': {
-				'x': - 0.9155,
-				'y': - 0.3791,
-				'z': 0.1347
+				'x': 0.5635,
+				'y': - 0.8237,
+				'z': 0.063
 			},
 			'orthogVtr': {
-				'x': 0.3924,
-				'y': - 0.9153,
-				'z': 0.0911
+				'x': 0.8213,
+				'y': 0.5504,
+				'z': - 0.1499
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41131,20 +35699,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '61',
 		'bsNo': '1005',
-		'serialNo': 1292,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1292,
+		'label': {
 			'vtr': {
-				'x': - 0.5079,
-				'y': 0.8613,
-				'z': 0.015
+				'x': - 0.0832,
+				'y': - 0.8613,
+				'z': - 0.5012
 			},
 			'orthogVtr': {
-				'x': - 0.6256,
+				'x': 0.8015,
 				'y': - 0.3568,
-				'z': - 0.6938
+				'z': 0.48
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41156,9 +35724,9 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '776',
-		'serialNo': 1293,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1293,
+		'label': {
 			'vtr': {
 				'x': 0.6135,
 				'y': 0,
@@ -41169,7 +35737,7 @@ let allStars =
 				'y': 0.1903,
 				'z': - 0.6022
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41182,7 +35750,7 @@ let allStars =
 		'bsNo': '8426',
 		'main': false,
 		'serialNo': 1294,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5386,
 				'y': 0.4213,
@@ -41193,7 +35761,7 @@ let allStars =
 				'y': - 0.1745,
 				'z': - 0.648
 			},
-			'minZoom': 1.3
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41204,20 +35772,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '59',
 		'bsNo': '6332',
-		'serialNo': 1295,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1295,
+		'label': {
 			'vtr': {
-				'x': - 0.4235,
-				'y': 0.693,
-				'z': - 0.5834
+				'x': 0.1378,
+				'y': 0.8335,
+				'z': - 0.5351
 			},
 			'orthogVtr': {
-				'x': 0.8817,
-				'y': 0.4631,
-				'z': - 0.0899
+				'x': 0.9684,
+				'y': 0,
+				'z': 0.2494
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41229,20 +35797,20 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8546',
 		'labelAngle': 120,
-		'serialNo': 1296,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1296,
+		'label': {
 			'vtr': {
-				'x': - 0.541,
-				'y': 0.0574,
-				'z': - 0.839
+				'x': - 0.0815,
+				'y': - 0.0254,
+				'z': 0.9964
 			},
 			'orthogVtr': {
-				'x': 0.8389,
-				'y': - 0.0331,
-				'z': - 0.5432
+				'x': - 0.9949,
+				'y': 0.0612,
+				'z': - 0.0798
 			},
-			'minZoom': 1.8
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41254,20 +35822,20 @@ let allStars =
 		'constell': 'For',
 		'desigNo': '',
 		'bsNo': '652',
-		'serialNo': 1297,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1297,
+		'label': {
 			'vtr': {
-				'x': - 0.6902,
-				'y': - 0.6084,
-				'z': - 0.3917
+				'x': - 0.3098,
+				'y': - 0.8439,
+				'z': 0.4381
 			},
 			'orthogVtr': {
-				'x': 0.0887,
-				'y': - 0.6084,
-				'z': 0.7887
+				'x': 0.6232,
+				'y': 0.1679,
+				'z': 0.7639
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41278,20 +35846,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2518',
-		'serialNo': 1298,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1298,
+		'label': {
 			'vtr': {
-				'x': 0.9526,
-				'y': - 0.3018,
-				'z': 0.0383
+				'x': 0.8843,
+				'y': - 0.4381,
+				'z': 0.1615
 			},
 			'orthogVtr': {
-				'x': 0.2563,
-				'y': 0.7285,
-				'z': - 0.6353
+				'x': 0.4372,
+				'y': 0.6557,
+				'z': - 0.6156
 			},
-			'minZoom': 1.8
+			'minZoom': 4.8306
 		}
 	},
 	{
@@ -41302,20 +35870,20 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '3',
 		'bsNo': '4690',
-		'serialNo': 1299,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1299,
+		'label': {
 			'vtr': {
-				'x': 0.342,
-				'y': 0.3653,
-				'z': - 0.8658
+				'x': 0.7535,
+				'y': 0.6449,
+				'z': 0.1277
 			},
 			'orthogVtr': {
-				'x': 0.674,
-				'y': 0.5467,
-				'z': 0.4969
+				'x': - 0.058,
+				'y': - 0.1283,
+				'z': 0.99
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8753
 		}
 	},
 	{
@@ -41327,20 +35895,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '25',
 		'bsNo': '7315',
-		'serialNo': 1300,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1300,
+		'label': {
 			'vtr': {
-				'x': - 0.4668,
-				'y': - 0.8144,
-				'z': 0.3448
+				'x': - 0.6179,
+				'y': - 0.6926,
+				'z': 0.3721
 			},
 			'orthogVtr': {
-				'x': - 0.8207,
-				'y': 0.5442,
-				'z': 0.1743
+				'x': - 0.7138,
+				'y': 0.6926,
+				'z': 0.1037
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8753
 		}
 	},
 	{
@@ -41351,9 +35919,9 @@ let allStars =
 		'constell': 'Eri',
 		'desigNo': '35',
 		'bsNo': '1244',
-		'serialNo': 1301,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1301,
+		'label': {
 			'vtr': {
 				'x': - 0.7173,
 				'y': 0.5554,
@@ -41364,7 +35932,7 @@ let allStars =
 				'y': - 0.8312,
 				'z': - 0.2537
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8753
 		}
 	},
 	{
@@ -41377,18 +35945,18 @@ let allStars =
 		'bsNo': '456',
 		'main': false,
 		'serialNo': 1302,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6397,
-				'y': 0.2681,
-				'z': 0.7204
+				'x': - 0.4865,
+				'y': 0.2413,
+				'z': 0.8397
 			},
 			'orthogVtr': {
-				'x': - 0.7222,
-				'y': 0.1111,
-				'z': - 0.6827
+				'x': - 0.8332,
+				'y': 0.1612,
+				'z': - 0.529
 			},
-			'minZoom': 0.5
+			'minZoom': 4.8753
 		}
 	},
 	{
@@ -41400,20 +35968,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '514',
-		'serialNo': 1303,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1303,
+		'label': {
 			'vtr': {
-				'x': 0.1629,
-				'y': - 0.5036,
-				'z': 0.8484
+				'x': - 0.1772,
+				'y': - 0.8375,
+				'z': 0.5169
 			},
 			'orthogVtr': {
-				'x': 0.5627,
-				'y': 0.7538,
-				'z': 0.3394
+				'x': 0.5584,
+				'y': 0.3469,
+				'z': 0.7536
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9204
 		}
 	},
 	{
@@ -41426,18 +35994,18 @@ let allStars =
 		'bsNo': '717',
 		'main': false,
 		'serialNo': 1304,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.5173,
-				'y': 0.1694,
-				'z': 0.8389
+				'x': 0.7109,
+				'y': - 0.3322,
+				'z': 0.6198
 			},
 			'orthogVtr': {
-				'x': - 0.5054,
-				'y': 0.8515,
-				'z': 0.1397
+				'x': - 0.1328,
+				'y': 0.8021,
+				'z': 0.5822
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9204
 		}
 	},
 	{
@@ -41449,20 +36017,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '6721',
-		'serialNo': 1305,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1305,
+		'label': {
 			'vtr': {
-				'x': - 0.781,
-				'y': 0.0162,
-				'z': 0.6244
+				'x': - 0.4825,
+				'y': 0.0299,
+				'z': 0.8754
 			},
 			'orthogVtr': {
-				'x': 0.6245,
-				'y': 0.039,
-				'z': 0.7801
+				'x': 0.8758,
+				'y': 0.0299,
+				'z': 0.4818
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9204
 		}
 	},
 	{
@@ -41473,20 +36041,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '4',
 		'bsNo': '1511',
-		'serialNo': 1306,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1306,
+		'label': {
 			'vtr': {
+				'x': - 0.953,
+				'y': 0,
+				'z': - 0.3029
+			},
+			'orthogVtr': {
 				'x': 0.2534,
 				'y': - 0.5477,
 				'z': - 0.7974
 			},
-			'orthogVtr': {
-				'x': 0.953,
-				'y': 0,
-				'z': 0.3029
-			},
-			'minZoom': 0.5
+			'minZoom': 4.9204
 		}
 	},
 	{
@@ -41498,20 +36066,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '8975',
-		'serialNo': 1307,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1307,
+		'label': {
 			'vtr': {
-				'x': - 0.5185,
-				'y': - 0.7837,
-				'z': 0.3421
+				'x': 0.0242,
+				'y': 0.1655,
+				'z': 0.9859
 			},
 			'orthogVtr': {
-				'x': 0.1278,
-				'y': 0.3246,
-				'z': 0.9372
+				'x': 0.5334,
+				'y': 0.8319,
+				'z': - 0.1527
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41523,20 +36091,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '82',
 		'bsNo': '9039',
-		'serialNo': 1308,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1308,
+		'label': {
 			'vtr': {
-				'x': 0.1299,
-				'y': - 0.5453,
-				'z': - 0.8281
+				'x': 0.0651,
+				'y': - 0.1915,
+				'z': - 0.9793
 			},
 			'orthogVtr': {
-				'x': 0.1435,
-				'y': - 0.8161,
-				'z': 0.5598
+				'x': 0.1822,
+				'y': - 0.9626,
+				'z': 0.2003
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41549,18 +36117,18 @@ let allStars =
 		'bsNo': '7476',
 		'main': false,
 		'serialNo': 1309,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9031,
-				'y': 0,
-				'z': 0.4294
+				'x': - 0.2346,
+				'y': 0.887,
+				'z': 0.3978
 			},
 			'orthogVtr': {
-				'x': 0.1202,
-				'y': 0.96,
-				'z': 0.2527
+				'x': 0.8803,
+				'y': 0.3674,
+				'z': - 0.3
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41572,20 +36140,20 @@ let allStars =
 		'constell': 'Hya',
 		'desigNo': '14',
 		'bsNo': '3500',
-		'serialNo': 1310,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1310,
+		'label': {
 			'vtr': {
-				'x': - 0.1031,
-				'y': - 0.9789,
-				'z': 0.1762
+				'x': - 0.3748,
+				'y': - 0.8299,
+				'z': 0.4133
 			},
 			'orthogVtr': {
-				'x': 0.7305,
-				'y': - 0.1947,
-				'z': - 0.6546
+				'x': 0.6354,
+				'y': - 0.5545,
+				'z': - 0.5373
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41596,20 +36164,20 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '33',
 		'bsNo': '8032',
-		'serialNo': 1311,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1311,
+		'label': {
 			'vtr': {
-				'x': - 0.1245,
-				'y': 0.9068,
-				'z': - 0.4026
+				'x': 0.7101,
+				'y': 0,
+				'z': - 0.7041
 			},
 			'orthogVtr': {
-				'x': 0.7487,
-				'y': - 0.1804,
-				'z': - 0.6378
+				'x': 0.2682,
+				'y': - 0.9246,
+				'z': 0.2705
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41620,20 +36188,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '36',
 		'bsNo': '3652',
-		'serialNo': 1312,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1312,
+		'label': {
 			'vtr': {
+				'x': - 0.1029,
+				'y': 0.516,
+				'z': 0.8504
+			},
+			'orthogVtr': {
 				'x': - 0.8298,
 				'y': - 0.516,
 				'z': 0.2127
 			},
-			'orthogVtr': {
-				'x': 0.1029,
-				'y': - 0.516,
-				'z': - 0.8504
-			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41644,9 +36212,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '7794',
-		'serialNo': 1313,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1313,
+		'label': {
 			'vtr': {
 				'x': 0.7826,
 				'y': 0.1942,
@@ -41657,7 +36225,7 @@ let allStars =
 				'y': - 0.9764,
 				'z': - 0.04
 			},
-			'minZoom': 1.8
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41668,9 +36236,9 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '24',
 		'bsNo': '7753',
-		'serialNo': 1314,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1314,
+		'label': {
 			'vtr': {
 				'x': - 0.8253,
 				'y': 0,
@@ -41681,7 +36249,7 @@ let allStars =
 				'y': 0.9083,
 				'z': - 0.3453
 			},
-			'minZoom': 0.5
+			'minZoom': 4.9659
 		}
 	},
 	{
@@ -41692,20 +36260,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '645',
-		'serialNo': 1315,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1315,
+		'label': {
 			'vtr': {
-				'x': 0.7606,
-				'y': - 0.2401,
-				'z': 0.6033
+				'x': 0.6706,
+				'y': - 0.1224,
+				'z': 0.7317
 			},
 			'orthogVtr': {
-				'x': - 0.3863,
-				'y': 0.5795,
-				'z': 0.7176
+				'x': - 0.5272,
+				'y': 0.6152,
+				'z': 0.5861
 			},
-			'minZoom': 1.8
+			'minZoom': 5.0119
 		}
 	},
 	{
@@ -41716,20 +36284,20 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '61',
 		'bsNo': '4496',
-		'serialNo': 1316,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1316,
+		'label': {
 			'vtr': {
-				'x': - 0.5465,
-				'y': - 0.765,
-				'z': 0.3408
+				'x': - 0.2865,
+				'y': - 0.3169,
+				'z': 0.9041
 			},
 			'orthogVtr': {
-				'x': - 0.1412,
-				'y': - 0.3169,
-				'z': - 0.9379
+				'x': - 0.4863,
+				'y': - 0.765,
+				'z': - 0.4222
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0119
 		}
 	},
 	{
@@ -41740,20 +36308,20 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '62',
 		'bsNo': '670',
-		'serialNo': 1317,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1317,
+		'label': {
 			'vtr': {
-				'x': 0.6816,
-				'y': - 0.1319,
-				'z': 0.7198
+				'x': 0.8328,
+				'y': - 0.4781,
+				'z': 0.2789
 			},
 			'orthogVtr': {
-				'x': - 0.4791,
-				'y': 0.6631,
-				'z': 0.5751
+				'x': - 0.0197,
+				'y': 0.4781,
+				'z': 0.8781
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0119
 		}
 	},
 	{
@@ -41766,18 +36334,18 @@ let allStars =
 		'bsNo': '4504',
 		'main': false,
 		'serialNo': 1318,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.884,
-				'y': - 0.3887,
-				'z': - 0.2596
+				'x': - 0.5965,
+				'y': - 0.2803,
+				'z': - 0.7521
 			},
 			'orthogVtr': {
-				'x': 0.2495,
-				'y': 0.0773,
-				'z': - 0.9653
+				'x': 0.6986,
+				'y': 0.2803,
+				'z': - 0.6584
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41788,20 +36356,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5558',
-		'serialNo': 1319,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1319,
+		'label': {
 			'vtr': {
-				'x': - 0.776,
-				'y': 0.5867,
-				'z': - 0.2316
+				'x': - 0.7201,
+				'y': 0.6899,
+				'z': - 0.0746
 			},
 			'orthogVtr': {
-				'x': 0.2101,
-				'y': 0.5867,
-				'z': 0.7821
+				'x': 0.3575,
+				'y': 0.461,
+				'z': 0.8122
 			},
-			'minZoom': 1.8
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41815,18 +36383,18 @@ let allStars =
 		'bsNo': '7552',
 		'main': false,
 		'serialNo': 1320,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.4693,
-				'y': 0.7532,
-				'z': 0.461
+				'x': 0.9298,
+				'y': 0.2939,
+				'z': - 0.2215
 			},
 			'orthogVtr': {
-				'x': 0.8047,
-				'y': - 0.1498,
-				'z': - 0.5744
+				'x': 0.0569,
+				'y': - 0.7095,
+				'z': - 0.7024
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41838,20 +36406,20 @@ let allStars =
 		'constell': 'Mic',
 		'desigNo': '',
 		'bsNo': '8048',
-		'serialNo': 1321,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1321,
+		'label': {
 			'vtr': {
-				'x': 0.3044,
+				'x': 0.5754,
 				'y': 0.7669,
-				'z': 0.5649
+				'z': 0.2841
 			},
 			'orthogVtr': {
-				'x': 0.7686,
-				'y': 0.1526,
-				'z': - 0.6213
+				'x': 0.5936,
+				'y': - 0.1526,
+				'z': - 0.7902
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41862,20 +36430,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '3',
 		'bsNo': '5675',
-		'serialNo': 1322,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1322,
+		'label': {
 			'vtr': {
-				'x': - 0.5967,
-				'y': 0.5536,
-				'z': - 0.581
+				'x': - 0.4944,
+				'y': 0.7045,
+				'z': - 0.5091
 			},
 			'orthogVtr': {
-				'x': 0.4658,
-				'y': 0.8285,
-				'z': 0.3109
+				'x': 0.5733,
+				'y': 0.7045,
+				'z': 0.4183
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41886,20 +36454,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3315',
-		'serialNo': 1323,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1323,
+		'label': {
 			'vtr': {
-				'x': - 0.8362,
-				'y': 0.1781,
-				'z': 0.5186
+				'x': - 0.6503,
+				'y': - 0.3493,
+				'z': 0.6746
 			},
 			'orthogVtr': {
-				'x': 0.081,
-				'y': - 0.8953,
-				'z': 0.438
+				'x': 0.532,
+				'y': - 0.8433,
+				'z': 0.0761
 			},
-			'minZoom': 1.8
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41912,18 +36480,18 @@ let allStars =
 		'bsNo': '4227',
 		'main': false,
 		'serialNo': 1324,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1112,
+				'x': - 0.2282,
 				'y': - 0.9645,
-				'z': - 0.2395
+				'z': 0.1327
 			},
 			'orthogVtr': {
-				'x': 0.328,
-				'y': 0.1919,
-				'z': - 0.925
+				'x': 0.2605,
+				'y': - 0.1919,
+				'z': - 0.9462
 			},
-			'minZoom': 0.5
+			'minZoom': 5.0582
 		}
 	},
 	{
@@ -41935,20 +36503,20 @@ let allStars =
 		'constell': 'Tel',
 		'desigNo': '',
 		'bsNo': '7510',
-		'serialNo': 1325,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1325,
+		'label': {
 			'vtr': {
-				'x': 0.6932,
-				'y': 0.5123,
-				'z': 0.5069
+				'x': 0.2018,
+				'y': 0.5439,
+				'z': 0.8145
 			},
 			'orthogVtr': {
-				'x': 0.6742,
-				'y': - 0.2122,
-				'z': - 0.7074
+				'x': 0.9457,
+				'y': 0.1082,
+				'z': - 0.3066
 			},
-			'minZoom': 0.5
+			'minZoom': 5.105
 		}
 	},
 	{
@@ -41960,20 +36528,20 @@ let allStars =
 		'constell': 'Cnc',
 		'desigNo': '33',
 		'bsNo': '3366',
-		'serialNo': 1326,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1326,
+		'label': {
 			'vtr': {
-				'x': 0.7261,
-				'y': - 0.1829,
-				'z': - 0.6628
+				'x': 0.707,
+				'y': 0.6628,
+				'z': - 0.2466
 			},
 			'orthogVtr': {
-				'x': 0.3651,
-				'y': 0.9194,
-				'z': 0.1463
+				'x': - 0.4009,
+				'y': 0.6628,
+				'z': 0.6324
 			},
-			'minZoom': 0.5
+			'minZoom': 5.105
 		}
 	},
 	{
@@ -41984,20 +36552,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3182',
-		'serialNo': 1327,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1327,
+		'label': {
 			'vtr': {
-				'x': - 0.6675,
-				'y': - 0.3607,
-				'z': - 0.6513
+				'x': - 0.8908,
+				'y': - 0.3058,
+				'z': - 0.3361
 			},
 			'orthogVtr': {
-				'x': 0.7162,
-				'y': - 0.0718,
-				'z': - 0.6942
+				'x': 0.4062,
+				'y': - 0.2043,
+				'z': - 0.8907
 			},
-			'minZoom': 1.8
+			'minZoom': 5.1523
 		}
 	},
 	{
@@ -42008,9 +36576,9 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '29',
 		'bsNo': '1153',
-		'serialNo': 1328,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1328,
+		'label': {
 			'vtr': {
 				'x': 0.632,
 				'y': - 0.7031,
@@ -42021,7 +36589,7 @@ let allStars =
 				'y': 0.7031,
 				'z': 0.4515
 			},
-			'minZoom': 0.5
+			'minZoom': 5.1523
 		}
 	},
 	{
@@ -42032,20 +36600,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4086',
-		'serialNo': 1329,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1329,
+		'label': {
 			'vtr': {
-				'x': - 0.508,
-				'y': 0.1535,
-				'z': 0.8476
+				'x': - 0.6943,
+				'y': 0.6543,
+				'z': 0.2996
 			},
 			'orthogVtr': {
-				'x': 0.474,
-				'y': - 0.7718,
-				'z': 0.4239
+				'x': - 0.0241,
+				'y': - 0.4372,
+				'z': 0.899
 			},
-			'minZoom': 1.8
+			'minZoom': 5.1523
 		}
 	},
 	{
@@ -42056,20 +36624,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5390',
-		'serialNo': 1330,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1330,
+		'label': {
 			'vtr': {
-				'x': - 0.3384,
-				'y': 0.9072,
-				'z': 0.25
+				'x': - 0.6115,
+				'y': 0.7543,
+				'z': - 0.2391
 			},
 			'orthogVtr': {
-				'x': 0.5941,
-				'y': 0,
-				'z': 0.8044
+				'x': 0.306,
+				'y': 0.504,
+				'z': 0.8077
 			},
-			'minZoom': 1.8
+			'minZoom': 5.1523
 		}
 	},
 	{
@@ -42080,20 +36648,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '53',
 		'bsNo': '6279',
-		'serialNo': 1331,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1331,
+		'label': {
 			'vtr': {
-				'x': - 0.2283,
-				'y': 0.7863,
-				'z': - 0.5741
+				'x': - 0.0399,
+				'y': 0.8347,
+				'z': - 0.5492
 			},
 			'orthogVtr': {
-				'x': 0.9428,
-				'y': 0.3257,
-				'z': 0.0712
+				'x': 0.9692,
+				'y': 0.166,
+				'z': 0.1819
 			},
-			'minZoom': 0.5
+			'minZoom': 5.1523
 		}
 	},
 	{
@@ -42104,20 +36672,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '34',
 		'bsNo': '3422',
-		'serialNo': 1332,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1332,
+		'label': {
 			'vtr': {
-				'x': 0.8667,
-				'y': 0.4932,
-				'z': - 0.0749
+				'x': 0.6542,
+				'y': - 0.1361,
+				'z': - 0.744
 			},
 			'orthogVtr': {
-				'x': - 0.2077,
-				'y': 0.4932,
-				'z': 0.8447
+				'x': 0.6052,
+				'y': 0.6841,
+				'z': 0.4071
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2
 		}
 	},
 	{
@@ -42128,20 +36696,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '20',
 		'bsNo': '7279',
-		'serialNo': 1333,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1333,
+		'label': {
 			'vtr': {
-				'x': 0.7016,
-				'y': 0.7004,
-				'z': - 0.131
+				'x': 0.3229,
+				'y': - 0.9151,
+				'z': - 0.2415
 			},
 			'orthogVtr': {
-				'x': 0.6402,
-				'y': - 0.7004,
-				'z': - 0.3156
+				'x': - 0.8932,
+				'y': - 0.379,
+				'z': 0.2418
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2
 		}
 	},
 	{
@@ -42152,9 +36720,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '233',
-		'serialNo': 1334,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1334,
+		'label': {
 			'vtr': {
 				'x': 0.2241,
 				'y': 0,
@@ -42165,7 +36733,7 @@ let allStars =
 				'y': 0.433,
 				'z': 0.202
 			},
-			'minZoom': 1.8
+			'minZoom': 5.2
 		}
 	},
 	{
@@ -42179,7 +36747,7 @@ let allStars =
 		'bsNo': '3866',
 		'main': false,
 		'serialNo': 1335,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': 0.3979,
 				'y': 0.8967,
@@ -42190,7 +36758,7 @@ let allStars =
 				'y': 0.3714,
 				'z': 0.8188
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42201,20 +36769,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6819',
-		'serialNo': 1336,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1336,
+		'label': {
 			'vtr': {
-				'x': - 0.4978,
+				'x': 0.6096,
 				'y': 0.4647,
-				'z': 0.7323
+				'z': 0.6422
 			},
 			'orthogVtr': {
-				'x': 0.8661,
-				'y': 0.3105,
-				'z': 0.3918
+				'x': 0.7914,
+				'y': - 0.3105,
+				'z': - 0.5266
 			},
-			'minZoom': 1.8
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42226,20 +36794,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '332',
-		'serialNo': 1337,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1337,
+		'label': {
 			'vtr': {
-				'x': 0.052,
-				'y': 0.1815,
-				'z': - 0.982
+				'x': - 0.7108,
+				'y': - 0.2636,
+				'z': - 0.6521
 			},
 			'orthogVtr': {
-				'x': - 0.8897,
-				'y': - 0.4383,
-				'z': - 0.1282
+				'x': - 0.5375,
+				'y': - 0.3944,
+				'z': 0.7453
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42250,20 +36818,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '36',
 		'bsNo': '2165',
-		'serialNo': 1338,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1338,
+		'label': {
 			'vtr': {
-				'x': - 0.6027,
-				'y': - 0.342,
-				'z': - 0.721
+				'x': - 0.058,
+				'y': - 0.4114,
+				'z': - 0.9096
 			},
 			'orthogVtr': {
-				'x': 0.7975,
-				'y': - 0.2285,
-				'z': - 0.5583
+				'x': 0.998,
+				'y': 0,
+				'z': - 0.0637
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42274,20 +36842,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '42',
 		'bsNo': '4203',
-		'serialNo': 1339,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1339,
+		'label': {
 			'vtr': {
-				'x': - 0.5665,
-				'y': - 0.7953,
-				'z': 0.2158
+				'x': - 0.5761,
+				'y': - 0.7158,
+				'z': 0.3947
 			},
 			'orthogVtr': {
-				'x': 0.105,
-				'y': - 0.3294,
-				'z': - 0.9383
+				'x': - 0.0075,
+				'y': - 0.4783,
+				'z': - 0.8782
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42299,20 +36867,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '714',
-		'serialNo': 1340,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1340,
+		'label': {
 			'vtr': {
-				'x': - 0.252,
-				'y': - 0.4128,
-				'z': 0.8752
+				'x': - 0.1044,
+				'y': 0.2759,
+				'z': - 0.9555
 			},
 			'orthogVtr': {
-				'x': 0.8812,
-				'y': 0.2759,
-				'z': 0.3838
+				'x': - 0.9106,
+				'y': - 0.4128,
+				'z': - 0.0197
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2481
 		}
 	},
 	{
@@ -42323,20 +36891,20 @@ let allStars =
 		'constell': 'LMi',
 		'desigNo': '20',
 		'bsNo': '3951',
-		'serialNo': 1341,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1341,
+		'label': {
 			'vtr': {
-				'x': 0.6307,
-				'y': 0.3251,
-				'z': - 0.7047
+				'x': 0.3934,
+				'y': - 0.1657,
+				'z': - 0.9043
 			},
 			'orthogVtr': {
-				'x': 0.2358,
-				'y': 0.7849,
-				'z': 0.5731
+				'x': 0.5464,
+				'y': 0.8332,
+				'z': 0.085
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42349,7 +36917,7 @@ let allStars =
 		'bsNo': '7124',
 		'main': false,
 		'serialNo': 1342,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5526,
 				'y': 0.2321,
@@ -42360,7 +36928,7 @@ let allStars =
 				'y': 0.0961,
 				'z': - 0.5464
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42371,20 +36939,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3075',
-		'serialNo': 1343,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1343,
+		'label': {
 			'vtr': {
-				'x': - 0.7808,
-				'y': - 0.2567,
-				'z': - 0.5697
+				'x': - 0.9398,
+				'y': - 0.0542,
+				'z': 0.3373
 			},
 			'orthogVtr': {
-				'x': 0.6086,
-				'y': - 0.1063,
-				'z': - 0.7863
+				'x': - 0.311,
+				'y': - 0.2725,
+				'z': - 0.9105
 			},
-			'minZoom': 1.8
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42395,9 +36963,9 @@ let allStars =
 		'constell': 'UMa',
 		'desigNo': '74',
 		'bsNo': '4760',
-		'serialNo': 1344,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1344,
+		'label': {
 			'vtr': {
 				'x': 0.6268,
 				'y': 0.4368,
@@ -42408,7 +36976,7 @@ let allStars =
 				'y': 0.2919,
 				'z': 0.7607
 			},
-			'minZoom': 0.5
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42419,9 +36987,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '513',
-		'serialNo': 1345,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1345,
+		'label': {
 			'vtr': {
 				'x': - 0.325,
 				'y': 0.5529,
@@ -42432,7 +37000,7 @@ let allStars =
 				'y': - 0.8274,
 				'z': - 0.4594
 			},
-			'minZoom': 1.8
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42443,20 +37011,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4350',
-		'serialNo': 1346,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1346,
+		'label': {
 			'vtr': {
-				'x': - 0.6877,
-				'y': 0.6409,
-				'z': - 0.3411
+				'x': - 0.7623,
+				'y': 0.6037,
+				'z': 0.2334
 			},
 			'orthogVtr': {
-				'x': - 0.3429,
-				'y': 0.1275,
-				'z': 0.9307
+				'x': 0.097,
+				'y': - 0.2501,
+				'z': 0.9634
 			},
-			'minZoom': 1.8
+			'minZoom': 5.2966
 		}
 	},
 	{
@@ -42467,20 +37035,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '72',
 		'bsNo': '6458',
-		'serialNo': 1347,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1347,
+		'label': {
 			'vtr': {
-				'x': 0.294,
-				'y': - 0.7796,
-				'z': 0.553
+				'x': - 0.2807,
+				'y': - 0.8276,
+				'z': 0.486
 			},
 			'orthogVtr': {
-				'x': - 0.9452,
-				'y': - 0.3229,
-				'z': 0.0472
+				'x': - 0.9493,
+				'y': 0.1646,
+				'z': - 0.2679
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42491,20 +37059,20 @@ let allStars =
 		'constell': 'Ser',
 		'desigNo': '60',
 		'bsNo': '6935',
-		'serialNo': 1348,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1348,
+		'label': {
 			'vtr': {
-				'x': - 0.5544,
-				'y': - 0.831,
-				'z': 0.0456
+				'x': - 0.704,
+				'y': - 0.7067,
+				'z': 0.07
 			},
 			'orthogVtr': {
-				'x': - 0.8215,
-				'y': 0.5552,
-				'z': 0.1296
+				'x': - 0.6976,
+				'y': 0.7067,
+				'z': 0.1182
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42516,9 +37084,9 @@ let allStars =
 		'constell': 'Sct',
 		'desigNo': '',
 		'bsNo': '7066',
-		'serialNo': 1349,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1349,
+		'label': {
 			'vtr': {
 				'x': - 0.3933,
 				'y': - 0.9193,
@@ -42529,7 +37097,7 @@ let allStars =
 				'y': 0.3808,
 				'z': 0.2307
 			},
-			'minZoom': 1.2
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42540,20 +37108,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '51',
 		'bsNo': '7553',
-		'serialNo': 1350,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1350,
+		'label': {
 			'vtr': {
-				'x': - 0.6861,
-				'y': 0.5459,
-				'z': 0.4809
+				'x': - 0.8495,
+				'y': 0.1917,
+				'z': 0.4916
 			},
 			'orthogVtr': {
-				'x': 0.5633,
-				'y': 0.817,
-				'z': - 0.1237
+				'x': 0.2578,
+				'y': 0.9637,
+				'z': 0.0698
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42564,20 +37132,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6985',
-		'serialNo': 1351,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1351,
+		'label': {
 			'vtr': {
-				'x': - 0.0257,
-				'y': 0.9873,
-				'z': - 0.1568
+				'x': - 0.2177,
+				'y': 0.9683,
+				'z': - 0.1221
 			},
 			'orthogVtr': {
-				'x': 0.9868,
-				'y': 0,
-				'z': - 0.1619
+				'x': 0.9628,
+				'y': 0.1926,
+				'z': - 0.1894
 			},
-			'minZoom': 1.8
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42588,9 +37156,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1367',
-		'serialNo': 1352,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1352,
+		'label': {
 			'vtr': {
 				'x': 0.9089,
 				'y': 0,
@@ -42601,7 +37169,7 @@ let allStars =
 				'y': 0.9361,
 				'z': - 0.3198
 			},
-			'minZoom': 1.8
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42612,20 +37180,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '41',
 		'bsNo': '80',
-		'serialNo': 1353,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1353,
+		'label': {
 			'vtr': {
-				'x': 0.0673,
-				'y': - 0.8228,
-				'z': - 0.5644
+				'x': 0.0018,
+				'y': - 0.5498,
+				'z': - 0.8353
 			},
 			'orthogVtr': {
-				'x': 0.1577,
-				'y': - 0.5498,
-				'z': 0.8203
+				'x': 0.1714,
+				'y': - 0.8228,
+				'z': 0.5419
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3456
 		}
 	},
 	{
@@ -42636,20 +37204,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '33',
 		'bsNo': '5468',
-		'serialNo': 1354,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1354,
+		'label': {
 			'vtr': {
-				'x': 0.8021,
-				'y': 0.5948,
-				'z': 0.0539
+				'x': 0.831,
+				'y': 0.3974,
+				'z': 0.3893
 			},
 			'orthogVtr': {
-				'x': 0.235,
-				'y': - 0.3974,
-				'z': 0.887
+				'x': - 0.0898,
+				'y': - 0.5948,
+				'z': 0.7989
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3951
 		}
 	},
 	{
@@ -42661,9 +37229,9 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '44',
 		'bsNo': '1287',
-		'serialNo': 1355,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1355,
+		'label': {
 			'vtr': {
 				'x': - 0.7734,
 				'y': 0.6326,
@@ -42674,7 +37242,7 @@ let allStars =
 				'y': - 0.6326,
 				'z': - 0.6026
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3951
 		}
 	},
 	{
@@ -42686,20 +37254,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '6411',
-		'serialNo': 1356,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1356,
+		'label': {
 			'vtr': {
-				'x': 0.6709,
-				'y': - 0.2825,
-				'z': - 0.6856
+				'x': 0.8563,
+				'y': 0.13,
+				'z': 0.4999
 			},
 			'orthogVtr': {
-				'x': - 0.7396,
-				'y': - 0.1887,
-				'z': - 0.646
+				'x': 0.5138,
+				'y': - 0.3139,
+				'z': - 0.7985
 			},
-			'minZoom': 0.5
+			'minZoom': 5.3951
 		}
 	},
 	{
@@ -42710,20 +37278,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '22',
 		'bsNo': '5405',
-		'serialNo': 1357,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1357,
+		'label': {
 			'vtr': {
-				'x': 0.1146,
-				'y': - 0.7855,
-				'z': 0.6082
+				'x': 0.2381,
+				'y': - 0.668,
+				'z': 0.7051
 			},
 			'orthogVtr': {
-				'x': - 0.6442,
-				'y': - 0.5248,
-				'z': - 0.5564
+				'x': - 0.6095,
+				'y': - 0.668,
+				'z': - 0.427
 			},
-			'minZoom': 0.5
+			'minZoom': 5.445
 		}
 	},
 	{
@@ -42734,20 +37302,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '115',
 		'bsNo': '1808',
-		'serialNo': 1358,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1358,
+		'label': {
 			'vtr': {
-				'x': - 0.5147,
-				'y': - 0.7909,
-				'z': - 0.331
+				'x': - 0.7998,
+				'y': - 0.5284,
+				'z': - 0.2848
 			},
 			'orthogVtr': {
-				'x': 0.8472,
-				'y': - 0.5284,
-				'z': - 0.0548
+				'x': 0.5857,
+				'y': - 0.7909,
+				'z': - 0.1774
 			},
-			'minZoom': 0.5
+			'minZoom': 5.445
 		}
 	},
 	{
@@ -42758,20 +37326,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5085',
-		'serialNo': 1359,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1359,
+		'label': {
 			'vtr': {
-				'x': 0.5278,
-				'y': 0.098,
-				'z': 0.8437
+				'x': 0.6564,
+				'y': 0.1922,
+				'z': 0.7295
 			},
 			'orthogVtr': {
-				'x': - 0.711,
-				'y': - 0.4925,
-				'z': 0.502
+				'x': - 0.5943,
+				'y': - 0.4639,
+				'z': 0.6569
 			},
-			'minZoom': 1.8
+			'minZoom': 5.445
 		}
 	},
 	{
@@ -42783,20 +37351,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '5730',
-		'serialNo': 1360,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1360,
+		'label': {
 			'vtr': {
-				'x': - 0.9719,
-				'y': 0.2014,
-				'z': 0.1219
+				'x': 0.4045,
+				'y': - 0.2794,
+				'z': - 0.8708
 			},
 			'orthogVtr': {
-				'x': 0.1629,
-				'y': 0.2014,
-				'z': 0.9659
+				'x': - 0.8986,
+				'y': 0.0556,
+				'z': - 0.4353
 			},
-			'minZoom': 0.5
+			'minZoom': 5.445
 		}
 	},
 	{
@@ -42808,9 +37376,9 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '34',
-		'serialNo': 1361,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1361,
+		'label': {
 			'vtr': {
 				'x': 0.0544,
 				'y': 0,
@@ -42821,7 +37389,7 @@ let allStars =
 				'y': 0.8854,
 				'z': - 0.0253
 			},
-			'minZoom': 0.5
+			'minZoom': 5.4954
 		}
 	},
 	{
@@ -42832,20 +37400,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8110',
-		'serialNo': 1362,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1362,
+		'label': {
 			'vtr': {
-				'x': - 0.7428,
-				'y': - 0.4926,
-				'z': 0.4535
+				'x': - 0.7131,
+				'y': - 0.6269,
+				'z': 0.3139
 			},
 			'orthogVtr': {
-				'x': - 0.0792,
-				'y': 0.7372,
-				'z': 0.671
+				'x': - 0.2226,
+				'y': 0.6269,
+				'z': 0.7466
 			},
-			'minZoom': 1.8
+			'minZoom': 5.4954
 		}
 	},
 	{
@@ -42856,20 +37424,20 @@ let allStars =
 		'constell': 'Boo',
 		'desigNo': '18',
 		'bsNo': '5365',
-		'serialNo': 1363,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1363,
+		'label': {
 			'vtr': {
-				'x': - 0.4711,
-				'y': - 0.8104,
-				'z': - 0.3482
+				'x': 0.5273,
+				'y': - 0.1902,
+				'z': 0.8282
 			},
 			'orthogVtr': {
-				'x': - 0.3756,
-				'y': 0.5415,
-				'z': - 0.7522
+				'x': - 0.2916,
+				'y': - 0.956,
+				'z': - 0.0339
 			},
-			'minZoom': 0.5
+			'minZoom': 5.4954
 		}
 	},
 	{
@@ -42881,20 +37449,20 @@ let allStars =
 		'constell': 'Vol',
 		'desigNo': '',
 		'bsNo': '2602',
-		'serialNo': 1364,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1364,
+		'label': {
 			'vtr': {
-				'x': 0.9155,
-				'y': 0.0636,
-				'z': - 0.3973
+				'x': 0.8377,
+				'y': - 0.2304,
+				'z': 0.4951
 			},
 			'orthogVtr': {
-				'x': - 0.3958,
-				'y': 0.3196,
-				'z': - 0.8609
+				'x': 0.5413,
+				'y': 0.2304,
+				'z': - 0.8086
 			},
-			'minZoom': 0.5
+			'minZoom': 5.4954
 		}
 	},
 	{
@@ -42905,20 +37473,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4783',
-		'serialNo': 1365,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1365,
+		'label': {
 			'vtr': {
-				'x': - 0.0417,
-				'y': 0.1633,
-				'z': - 0.9857
+				'x': 0.0683,
+				'y': 0.3204,
+				'z': - 0.9448
 			},
 			'orthogVtr': {
-				'x': 0.5595,
-				'y': 0.8212,
-				'z': 0.1124
+				'x': 0.5569,
+				'y': 0.7735,
+				'z': 0.3025
 			},
-			'minZoom': 1.8
+			'minZoom': 5.5463
 		}
 	},
 	{
@@ -42930,9 +37498,9 @@ let allStars =
 		'constell': 'CVn',
 		'desigNo': '',
 		'bsNo': '4846',
-		'serialNo': 1366,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1366,
+		'label': {
 			'vtr': {
 				'x': - 0.3314,
 				'y': - 0.1371,
@@ -42943,7 +37511,7 @@ let allStars =
 				'y': 0.6894,
 				'z': - 0.3301
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5463
 		}
 	},
 	{
@@ -42954,9 +37522,9 @@ let allStars =
 		'constell': 'Per',
 		'desigNo': '14',
 		'bsNo': '800',
-		'serialNo': 1367,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1367,
+		'label': {
 			'vtr': {
 				'x': 0.7499,
 				'y': - 0.1395,
@@ -42967,7 +37535,7 @@ let allStars =
 				'y': 0.7011,
 				'z': 0.5993
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -42980,18 +37548,18 @@ let allStars =
 		'bsNo': '4127',
 		'main': false,
 		'serialNo': 1368,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0667,
-				'y': - 0.8962,
-				'z': - 0.4385
+				'x': 0.0181,
+				'y': - 0.8066,
+				'z': - 0.5908
 			},
 			'orthogVtr': {
-				'x': 0.4282,
-				'y': 0.3712,
-				'z': - 0.8239
+				'x': 0.433,
+				'y': 0.5389,
+				'z': - 0.7225
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43004,18 +37572,18 @@ let allStars =
 		'bsNo': '1672',
 		'main': false,
 		'serialNo': 1369,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.9506,
-				'y': - 0.1922,
-				'z': - 0.2437
+				'x': - 0.3397,
+				'y': - 0.9103,
+				'z': - 0.2367
 			},
 			'orthogVtr': {
-				'x': 0.2266,
-				'y': - 0.9663,
-				'z': - 0.1219
+				'x': 0.9163,
+				'y': - 0.377,
+				'z': 0.1349
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43027,20 +37595,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '3678',
-		'serialNo': 1370,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1370,
+		'label': {
 			'vtr': {
-				'x': 0.726,
-				'y': 0,
-				'z': - 0.6877
+				'x': 0.5782,
+				'y': 0.0145,
+				'z': - 0.8157
 			},
 			'orthogVtr': {
-				'x': - 0.6858,
-				'y': 0.0745,
-				'z': - 0.724
+				'x': - 0.8143,
+				'y': 0.073,
+				'z': - 0.5759
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43051,20 +37619,20 @@ let allStars =
 		'constell': 'Cam',
 		'desigNo': '17',
 		'bsNo': '1802',
-		'serialNo': 1371,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1371,
+		'label': {
 			'vtr': {
-				'x': - 0.8751,
-				'y': - 0.1733,
-				'z': - 0.4519
+				'x': - 0.0864,
+				'y': - 0.444,
+				'z': - 0.8918
 			},
 			'orthogVtr': {
-				'x': 0.4808,
-				'y': - 0.4183,
-				'z': - 0.7707
+				'x': 0.9947,
+				'y': - 0.0883,
+				'z': - 0.0524
 			},
-			'minZoom': 0.5
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43075,9 +37643,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5798',
-		'serialNo': 1372,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1372,
+		'label': {
 			'vtr': {
 				'x': - 0.9337,
 				'y': 0.3387,
@@ -43088,7 +37656,7 @@ let allStars =
 				'y': 0.507,
 				'z': 0.8585
 			},
-			'minZoom': 1.8
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43099,9 +37667,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8685',
-		'serialNo': 1373,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1373,
+		'label': {
 			'vtr': {
 				'x': 0.0393,
 				'y': - 0.2971,
@@ -43112,7 +37680,7 @@ let allStars =
 				'y': - 0.7174,
 				'z': 0.1959
 			},
-			'minZoom': 1.8
+			'minZoom': 5.5976
 		}
 	},
 	{
@@ -43123,9 +37691,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2401',
-		'serialNo': 1374,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1374,
+		'label': {
 			'vtr': {
 				'x': 0.977,
 				'y': 0,
@@ -43136,7 +37704,7 @@ let allStars =
 				'y': 0.1815,
 				'z': 0.9608
 			},
-			'minZoom': 1.8
+			'minZoom': 5.6494
 		}
 	},
 	{
@@ -43147,20 +37715,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5784',
-		'serialNo': 1375,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1375,
+		'label': {
 			'vtr': {
-				'x': 0.9069,
-				'y': - 0.2732,
-				'z': 0.3207
+				'x': 0.9024,
+				'y': - 0.3966,
+				'z': 0.1685
 			},
 			'orthogVtr': {
-				'x': 0.0661,
-				'y': - 0.6595,
-				'z': - 0.7488
+				'x': - 0.1121,
+				'y': - 0.5936,
+				'z': - 0.797
 			},
-			'minZoom': 1.8
+			'minZoom': 5.6494
 		}
 	},
 	{
@@ -43171,20 +37739,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '961',
-		'serialNo': 1376,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1376,
+		'label': {
 			'vtr': {
-				'x': 0.6197,
-				'y': - 0.2113,
-				'z': - 0.7558
+				'x': 0.8685,
+				'y': - 0.1952,
+				'z': - 0.4556
 			},
 			'orthogVtr': {
-				'x': 0.7733,
-				'y': 0,
-				'z': 0.6341
+				'x': 0.4773,
+				'y': 0.0809,
+				'z': 0.875
 			},
-			'minZoom': 1.8
+			'minZoom': 5.6494
 		}
 	},
 	{
@@ -43196,20 +37764,20 @@ let allStars =
 		'constell': 'Pic',
 		'desigNo': '',
 		'bsNo': '1767',
-		'serialNo': 1377,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1377,
+		'label': {
 			'vtr': {
-				'x': 0.9394,
-				'y': - 0.1239,
-				'z': 0.3196
+				'x': 0.8581,
+				'y': - 0.243,
+				'z': 0.4524
 			},
 			'orthogVtr': {
-				'x': 0.3243,
-				'y': 0.6227,
-				'z': - 0.7121
+				'x': 0.5014,
+				'y': 0.5865,
+				'z': - 0.6361
 			},
-			'minZoom': 0.5
+			'minZoom': 5.6494
 		}
 	},
 	{
@@ -43220,20 +37788,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '68',
 		'bsNo': '274',
-		'serialNo': 1378,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1378,
+		'label': {
 			'vtr': {
-				'x': 0.4703,
-				'y': - 0.8739,
-				'z': - 0.1234
+				'x': 0.512,
+				'y': - 0.6179,
+				'z': 0.5967
 			},
 			'orthogVtr': {
-				'x': 0.2538,
-				'y': 0,
-				'z': 0.9673
+				'x': - 0.1531,
+				'y': 0.6179,
+				'z': 0.7712
 			},
-			'minZoom': 0.5
+			'minZoom': 5.6494
 		}
 	},
 	{
@@ -43247,18 +37815,18 @@ let allStars =
 		'bsNo': '8591',
 		'main': false,
 		'serialNo': 1379,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.3706,
-				'y': 0.136,
-				'z': - 0.9188
+				'x': - 0.9841,
+				'y': 0.1777,
+				'z': 0.0068
 			},
 			'orthogVtr': {
-				'x': 0.9116,
-				'y': - 0.136,
-				'z': - 0.3879
+				'x': 0.0064,
+				'y': 0.0736,
+				'z': - 0.9973
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43270,20 +37838,20 @@ let allStars =
 		'constell': 'Tuc',
 		'desigNo': '',
 		'bsNo': '270',
-		'serialNo': 1380,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1380,
+		'label': {
 			'vtr': {
-				'x': 0.2404,
-				'y': 0,
-				'z': 0.9707
+				'x': 0.5699,
+				'y': 0.1345,
+				'z': 0.8107
 			},
 			'orthogVtr': {
-				'x': 0.9088,
-				'y': 0.3514,
-				'z': - 0.2251
+				'x': 0.7476,
+				'y': 0.3246,
+				'z': - 0.5794
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43295,20 +37863,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '4870',
-		'serialNo': 1381,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1381,
+		'label': {
 			'vtr': {
-				'x': - 0.597,
-				'y': 0.0319,
-				'z': - 0.8016
+				'x': - 0.857,
+				'y': 0.0589,
+				'z': - 0.5119
 			},
 			'orthogVtr': {
-				'x': - 0.7981,
-				'y': 0.077,
-				'z': 0.5975
+				'x': - 0.5089,
+				'y': 0.0589,
+				'z': 0.8588
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43319,20 +37887,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4748',
-		'serialNo': 1382,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1382,
+		'label': {
 			'vtr': {
-				'x': - 0.6272,
-				'y': 0.7166,
-				'z': - 0.3052
+				'x': - 0.5914,
+				'y': 0.6449,
+				'z': - 0.4841
 			},
 			'orthogVtr': {
-				'x': - 0.1217,
-				'y': 0.2968,
-				'z': 0.9471
+				'x': - 0.2417,
+				'y': 0.4309,
+				'z': 0.8694
 			},
-			'minZoom': 1.8
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43344,20 +37912,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '32',
 		'bsNo': '773',
-		'serialNo': 1383,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1383,
+		'label': {
 			'vtr': {
-				'x': - 0.5737,
-				'y': - 0.1808,
-				'z': - 0.7989
+				'x': - 0.7033,
+				'y': 0.3547,
+				'z': - 0.616
 			},
 			'orthogVtr': {
-				'x': 0.4074,
-				'y': - 0.9091,
-				'z': - 0.0868
+				'x': 0.02,
+				'y': - 0.8564,
+				'z': - 0.516
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43368,20 +37936,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '157',
-		'serialNo': 1384,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1384,
+		'label': {
 			'vtr': {
-				'x': - 0.2748,
-				'y': 0.1588,
-				'z': - 0.9483
+				'x': - 0.3727,
+				'y': 0.3115,
+				'z': - 0.8741
 			},
 			'orthogVtr': {
-				'x': 0.5292,
-				'y': - 0.7985,
-				'z': - 0.2871
+				'x': 0.4654,
+				'y': - 0.7521,
+				'z': - 0.4666
 			},
-			'minZoom': 1.8
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43393,20 +37961,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '7228',
-		'serialNo': 1385,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1385,
+		'label': {
 			'vtr': {
-				'x': - 0.4743,
-				'y': - 0.0181,
-				'z': - 0.8802
+				'x': - 0.6369,
+				'y': - 0.0192,
+				'z': - 0.7707
 			},
 			'orthogVtr': {
-				'x': - 0.8803,
-				'y': - 0.0075,
-				'z': 0.4744
+				'x': - 0.7708,
+				'y': - 0.0038,
+				'z': 0.637
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43418,20 +37986,20 @@ let allStars =
 		'constell': 'PsA',
 		'desigNo': '16',
 		'bsNo': '8478',
-		'serialNo': 1386,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1386,
+		'label': {
 			'vtr': {
-				'x': - 0.1351,
-				'y': 0.492,
-				'z': 0.8601
+				'x': 0.3229,
+				'y': 0.8685,
+				'z': 0.376
 			},
 			'orthogVtr': {
-				'x': 0.5917,
-				'y': 0.7363,
-				'z': - 0.3283
+				'x': 0.5139,
+				'y': 0.1728,
+				'z': - 0.8403
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7016
 		}
 	},
 	{
@@ -43443,9 +38011,9 @@ let allStars =
 		'constell': 'Cha',
 		'desigNo': '',
 		'bsNo': '3502',
-		'serialNo': 1387,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1387,
+		'label': {
 			'vtr': {
 				'x': 0.2926,
 				'y': - 0.1758,
@@ -43456,7 +38024,7 @@ let allStars =
 				'y': - 0.0728,
 				'z': - 0.3089
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43467,9 +38035,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '4839',
-		'serialNo': 1388,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1388,
+		'label': {
 			'vtr': {
 				'x': 0.1949,
 				'y': 0,
@@ -43480,7 +38048,7 @@ let allStars =
 				'y': - 0.8795,
 				'z': - 0.0928
 			},
-			'minZoom': 1.8
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43494,29 +38062,16 @@ let allStars =
 		'bsNo': '7062',
 		'main': true,
 		'serialNo': 1389,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7285,
-				'y': - 0.4019,
-				'z': - 0.5548
+				'x': - 0.1498,
+				'y': - 0.7234,
+				'z': - 0.6739
 			},
 			'orthogVtr': {
-				'x': - 0.6669,
-				'y': - 0.6015,
-				'z': - 0.4398
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': 0.5844,
-				'y': - 0.5116,
-				'z': - 0.63
-			},
-			'orthogVtr': {
-				'x': - 0.7962,
-				'y': - 0.5116,
-				'z': - 0.3231
+				'x': - 0.9762,
+				'y': 0,
+				'z': 0.217
 			},
 			'minZoom': 0.5
 		}
@@ -43530,20 +38085,20 @@ let allStars =
 		'constell': 'Aur',
 		'desigNo': '27',
 		'bsNo': '1971',
-		'serialNo': 1390,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1390,
+		'label': {
 			'vtr': {
-				'x': 0.1531,
-				'y': 0.6327,
-				'z': 0.7591
+				'x': 0.971,
+				'y': 0.1258,
+				'z': 0.2034
 			},
 			'orthogVtr': {
-				'x': - 0.9876,
-				'y': 0.1258,
-				'z': 0.0943
+				'x': - 0.2365,
+				'y': 0.6327,
+				'z': 0.7374
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43554,20 +38109,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1856',
-		'serialNo': 1391,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1391,
+		'label': {
 			'vtr': {
-				'x': - 0.9918,
-				'y': 0,
-				'z': - 0.1278
+				'x': - 0.9545,
+				'y': 0.1329,
+				'z': - 0.267
 			},
 			'orthogVtr': {
-				'x': - 0.0935,
-				'y': - 0.6811,
-				'z': 0.7262
+				'x': - 0.2852,
+				'y': - 0.668,
+				'z': 0.6873
 			},
-			'minZoom': 1.8
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43578,20 +38133,20 @@ let allStars =
 		'constell': 'Peg',
 		'desigNo': '5',
 		'bsNo': '8267',
-		'serialNo': 1392,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1392,
+		'label': {
 			'vtr': {
-				'x': - 0.4717,
-				'y': 0.8714,
-				'z': 0.1345
+				'x': 0.0963,
+				'y': 0.7843,
+				'z': - 0.6129
 			},
 			'orthogVtr': {
-				'x': 0.431,
-				'y': 0.361,
-				'z': - 0.827
+				'x': 0.6317,
+				'y': - 0.524,
+				'z': - 0.5713
 			},
-			'minZoom': 0.5
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43602,9 +38157,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '3821',
-		'serialNo': 1393,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1393,
+		'label': {
 			'vtr': {
 				'x': 0.6028,
 				'y': 0,
@@ -43615,7 +38170,7 @@ let allStars =
 				'y': 0.2897,
 				'z': - 0.5769
 			},
-			'minZoom': 2.3
+			'minZoom': 5.7544
 		}
 	},
 	{
@@ -43626,20 +38181,20 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '49',
 		'bsNo': '5954',
-		'serialNo': 1394,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1394,
+		'label': {
 			'vtr': {
-				'x': 0.8689,
-				'y': 0,
-				'z': 0.495
+				'x': 0.8568,
+				'y': - 0.3668,
+				'z': 0.3624
 			},
 			'orthogVtr': {
-				'x': 0.1413,
-				'y': - 0.9584,
-				'z': - 0.2479
+				'x': - 0.202,
+				'y': - 0.8855,
+				'z': - 0.4185
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43651,9 +38206,9 @@ let allStars =
 		'constell': 'Men',
 		'desigNo': '',
 		'bsNo': '1629',
-		'serialNo': 1395,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1395,
+		'label': {
 			'vtr': {
 				'x': 0.6471,
 				'y': - 0.1446,
@@ -43664,7 +38219,7 @@ let allStars =
 				'y': 0.2165,
 				'z': - 0.6142
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43676,20 +38231,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '89',
 		'bsNo': '6685',
-		'serialNo': 1396,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1396,
+		'label': {
 			'vtr': {
-				'x': 0.1878,
+				'x': - 0.2024,
 				'y': - 0.8811,
-				'z': 0.434
+				'z': 0.4274
 			},
 			'orthogVtr': {
-				'x': - 0.9821,
-				'y': - 0.1753,
-				'z': 0.0691
+				'x': - 0.9792,
+				'y': 0.1753,
+				'z': - 0.1023
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43700,20 +38255,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '130',
 		'bsNo': '1990',
-		'serialNo': 1397,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1397,
+		'label': {
 			'vtr': {
-				'x': - 0.1798,
-				'y': - 0.9342,
-				'z': - 0.3081
+				'x': - 0.368,
+				'y': - 0.88,
+				'z': - 0.3003
 			},
 			'orthogVtr': {
-				'x': 0.9825,
-				'y': - 0.1858,
-				'z': - 0.0099
+				'x': 0.9286,
+				'y': - 0.3645,
+				'z': - 0.0698
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43724,20 +38279,20 @@ let allStars =
 		'constell': 'Lyn',
 		'desigNo': '26',
 		'bsNo': '3066',
-		'serialNo': 1398,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1398,
+		'label': {
 			'vtr': {
-				'x': 0.8713,
-				'y': 0.4775,
-				'z': 0.1133
+				'x': 0.665,
+				'y': 0.6239,
+				'z': 0.4104
 			},
 			'orthogVtr': {
-				'x': - 0.3656,
-				'y': 0.4775,
-				'z': 0.7989
+				'x': - 0.6712,
+				'y': 0.2584,
+				'z': 0.6948
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43749,9 +38304,9 @@ let allStars =
 		'constell': 'Gru',
 		'desigNo': '',
 		'bsNo': '8552',
-		'serialNo': 1399,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1399,
+		'label': {
 			'vtr': {
 				'x': - 0.384,
 				'y': 0,
@@ -43762,7 +38317,7 @@ let allStars =
 				'y': 0.7767,
 				'z': 0.2419
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8076
 		}
 	},
 	{
@@ -43773,20 +38328,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5552',
-		'serialNo': 1400,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1400,
+		'label': {
 			'vtr': {
-				'x': - 0.916,
-				'y': - 0.2843,
-				'z': - 0.2831
+				'x': - 0.4836,
+				'y': - 0.5019,
+				'z': 0.7171
 			},
 			'orthogVtr': {
-				'x': 0.144,
-				'y': 0.4255,
-				'z': - 0.8934
+				'x': - 0.7912,
+				'y': - 0.0998,
+				'z': - 0.6034
 			},
-			'minZoom': 1.8
+			'minZoom': 5.8614
 		}
 	},
 	{
@@ -43798,9 +38353,9 @@ let allStars =
 		'constell': 'Lib',
 		'desigNo': '15',
 		'bsNo': '5564',
-		'serialNo': 1401,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1401,
+		'label': {
 			'vtr': {
 				'x': - 0.661,
 				'y': 0.5445,
@@ -43811,7 +38366,7 @@ let allStars =
 				'y': 0.8148,
 				'z': 0.5126
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8614
 		}
 	},
 	{
@@ -43825,18 +38380,18 @@ let allStars =
 		'labelAngle': 20,
 		'main': false,
 		'serialNo': 1402,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.6815,
-				'y': 0.0837,
-				'z': - 0.727
+				'x': - 0.7836,
+				'y': 0.0478,
+				'z': - 0.6194
 			},
 			'orthogVtr': {
-				'x': 0.7231,
-				'y': 0.23,
-				'z': - 0.6514
+				'x': 0.611,
+				'y': 0.2401,
+				'z': - 0.7544
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8614
 		}
 	},
 	{
@@ -43847,20 +38402,20 @@ let allStars =
 		'constell': 'Aqr',
 		'desigNo': '18',
 		'bsNo': '8187',
-		'serialNo': 1403,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1403,
+		'label': {
 			'vtr': {
-				'x': 0.2916,
-				'y': 0.9564,
-				'z': - 0.0163
+				'x': 0.399,
+				'y': 0.9009,
+				'z': - 0.1706
 			},
 			'orthogVtr': {
-				'x': 0.5796,
-				'y': - 0.1902,
-				'z': - 0.7924
+				'x': 0.5116,
+				'y': - 0.3732,
+				'z': - 0.7739
 			},
-			'minZoom': 0.5
+			'minZoom': 5.8614
 		}
 	},
 	{
@@ -43871,20 +38426,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '881',
-		'serialNo': 1404,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1404,
+		'label': {
 			'vtr': {
-				'x': - 0.799,
-				'y': 0.1789,
-				'z': 0.5742
+				'x': 0.0454,
+				'y': 0.129,
+				'z': 0.9906
 			},
 			'orthogVtr': {
-				'x': - 0.5885,
-				'y': - 0.0356,
-				'z': - 0.8077
+				'x': - 0.9912,
+				'y': 0.129,
+				'z': 0.0286
 			},
-			'minZoom': 1.8
+			'minZoom': 5.9156
 		}
 	},
 	{
@@ -43895,9 +38450,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2180',
-		'serialNo': 1405,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1405,
+		'label': {
 			'vtr': {
 				'x': 0.7179,
 				'y': - 0.6536,
@@ -43908,7 +38463,7 @@ let allStars =
 				'y': 0.6536,
 				'z': - 0.2995
 			},
-			'minZoom': 1.8
+			'minZoom': 5.9156
 		}
 	},
 	{
@@ -43919,20 +38474,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '20',
 		'bsNo': '9012',
-		'serialNo': 1406,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1406,
+		'label': {
 			'vtr': {
-				'x': - 0.0627,
-				'y': - 0.3823,
-				'z': 0.9219
+				'x': - 0.055,
+				'y': - 0.9797,
+				'z': 0.1926
 			},
 			'orthogVtr': {
-				'x': 0.0242,
-				'y': 0.9229,
-				'z': 0.3843
+				'x': - 0.0387,
+				'y': 0.1949,
+				'z': 0.9801
 			},
-			'minZoom': 0.5
+			'minZoom': 5.9156
 		}
 	},
 	{
@@ -43944,20 +38499,20 @@ let allStars =
 		'constell': 'Oct',
 		'desigNo': '',
 		'bsNo': '8862',
-		'serialNo': 1407,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1407,
+		'label': {
 			'vtr': {
-				'x': 0.7923,
-				'y': 0.0322,
-				'z': - 0.6093
+				'x': 0.3207,
+				'y': 0.0089,
+				'z': - 0.9471
 			},
 			'orthogVtr': {
-				'x': - 0.6084,
-				'y': - 0.0322,
-				'z': - 0.7929
+				'x': - 0.9461,
+				'y': - 0.0447,
+				'z': - 0.3208
 			},
-			'minZoom': 0.5
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -43968,20 +38523,20 @@ let allStars =
 		'constell': 'Vul',
 		'desigNo': '10',
 		'bsNo': '7506',
-		'serialNo': 1408,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1408,
+		'label': {
 			'vtr': {
-				'x': - 0.1666,
-				'y': - 0.8317,
-				'z': 0.5296
+				'x': - 0.3396,
+				'y': - 0.7485,
+				'z': 0.5696
 			},
 			'orthogVtr': {
-				'x': - 0.9029,
-				'y': 0.3445,
-				'z': 0.257
+				'x': - 0.8531,
+				'y': 0.5001,
+				'z': 0.1487
 			},
-			'minZoom': 0.5
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -43992,9 +38547,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5139',
-		'serialNo': 1409,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1409,
+		'label': {
 			'vtr': {
 				'x': 0.3173,
 				'y': 0.2285,
@@ -44005,7 +38560,7 @@ let allStars =
 				'y': 0.2285,
 				'z': 0.3675
 			},
-			'minZoom': 1.8
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -44018,18 +38573,18 @@ let allStars =
 		'bsNo': '4208',
 		'main': false,
 		'serialNo': 1410,
-		'letterLabel': {
+		'label': {
 			'vtr': {
+				'x': 0.4293,
+				'y': 0.5259,
+				'z': - 0.7343
+			},
+			'orthogVtr': {
 				'x': 0.0815,
 				'y': 0.7871,
 				'z': 0.6114
 			},
-			'orthogVtr': {
-				'x': - 0.4293,
-				'y': - 0.5259,
-				'z': 0.7343
-			},
-			'minZoom': 0.5
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -44041,20 +38596,20 @@ let allStars =
 		'constell': 'Scl',
 		'desigNo': '',
 		'bsNo': '293',
-		'serialNo': 1411,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1411,
+		'label': {
 			'vtr': {
-				'x': - 0.5021,
-				'y': - 0.853,
-				'z': 0.1423
+				'x': - 0.1623,
+				'y': - 0.6032,
+				'z': 0.7809
 			},
 			'orthogVtr': {
-				'x': 0.2726,
-				'y': 0,
-				'z': 0.9621
+				'x': 0.5478,
+				'y': 0.6032,
+				'z': 0.5797
 			},
-			'minZoom': 0.5
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -44065,20 +38620,20 @@ let allStars =
 		'constell': 'Psc',
 		'desigNo': '94',
 		'bsNo': '414',
-		'serialNo': 1412,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1412,
+		'label': {
 			'vtr': {
-				'x': - 0.4809,
-				'y': 0.5243,
-				'z': - 0.7028
+				'x': - 0.4627,
+				'y': 0.7846,
+				'z': - 0.4127
 			},
 			'orthogVtr': {
-				'x': 0.048,
-				'y': - 0.7846,
-				'z': - 0.6181
+				'x': - 0.1396,
+				'y': - 0.5243,
+				'z': - 0.84
 			},
-			'minZoom': 0.5
+			'minZoom': 5.9704
 		}
 	},
 	{
@@ -44089,20 +38644,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '43',
 		'bsNo': '1283',
-		'serialNo': 1413,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1413,
+		'label': {
 			'vtr': {
-				'x': 0.8792,
-				'y': - 0.3604,
-				'z': 0.3117
+				'x': 0.5179,
+				'y': 0.6659,
+				'z': 0.537
 			},
 			'orthogVtr': {
-				'x': 0.1964,
-				'y': 0.8701,
-				'z': 0.4521
+				'x': - 0.7371,
+				'y': 0.6659,
+				'z': - 0.1149
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0256
 		}
 	},
 	{
@@ -44113,9 +38668,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '67',
 		'bsNo': '666',
-		'serialNo': 1414,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1414,
+		'label': {
 			'vtr': {
 				'x': 0.2387,
 				'y': - 0.8264,
@@ -44126,7 +38681,7 @@ let allStars =
 				'y': 0.5522,
 				'z': 0.6509
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0256
 		}
 	},
 	{
@@ -44138,20 +38693,20 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '939',
-		'serialNo': 1415,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1415,
+		'label': {
 			'vtr': {
-				'x': 0.3411,
-				'y': 0.2881,
-				'z': - 0.8948
+				'x': - 0.9633,
+				'y': - 0.1732,
+				'z': - 0.2049
 			},
 			'orthogVtr': {
-				'x': - 0.9144,
-				'y': - 0.1193,
-				'z': - 0.3869
+				'x': - 0.1561,
+				'y': - 0.2593,
+				'z': 0.9531
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0256
 		}
 	},
 	{
@@ -44163,20 +38718,20 @@ let allStars =
 		'constell': 'Ind',
 		'desigNo': '',
 		'bsNo': '8333',
-		'serialNo': 1416,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1416,
+		'label': {
 			'vtr': {
-				'x': 0.3637,
-				'y': - 0.0682,
-				'z': - 0.929
+				'x': 0.1845,
+				'y': - 0.1337,
+				'z': - 0.9737
 			},
 			'orthogVtr': {
-				'x': - 0.8831,
-				'y': - 0.3427,
-				'z': - 0.3206
+				'x': - 0.937,
+				'y': - 0.3228,
+				'z': - 0.1332
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0814
 		}
 	},
 	{
@@ -44188,20 +38743,20 @@ let allStars =
 		'constell': 'Ari',
 		'desigNo': '43',
 		'bsNo': '847',
-		'serialNo': 1417,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1417,
+		'label': {
 			'vtr': {
-				'x': 0.0853,
-				'y': 0.8918,
-				'z': 0.4444
+				'x': 0.4624,
+				'y': 0.5363,
+				'z': 0.7062
 			},
 			'orthogVtr': {
-				'x': - 0.7045,
-				'y': 0.3694,
-				'z': - 0.606
+				'x': - 0.5384,
+				'y': 0.8026,
+				'z': - 0.257
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0814
 		}
 	},
 	{
@@ -44213,20 +38768,20 @@ let allStars =
 		'constell': 'Ant',
 		'desigNo': '',
 		'bsNo': '4049',
-		'serialNo': 1418,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1418,
+		'label': {
 			'vtr': {
-				'x': - 0.2427,
+				'x': - 0.5694,
 				'y': 0.8074,
-				'z': - 0.5377
+				'z': 0.1544
 			},
 			'orthogVtr': {
-				'x': - 0.5626,
-				'y': 0.3344,
-				'z': 0.7561
+				'x': - 0.2262,
+				'y': - 0.3344,
+				'z': 0.9149
 			},
-			'minZoom': 0.5
+			'minZoom': 6.0814
 		}
 	},
 	{
@@ -44239,18 +38794,18 @@ let allStars =
 		'bsNo': '4564',
 		'main': false,
 		'serialNo': 1419,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.1364,
-				'y': 0.5352,
-				'z': 0.8336
+				'x': 0.26,
+				'y': 0.9449,
+				'z': 0.199
 			},
 			'orthogVtr': {
-				'x': - 0.2312,
-				'y': - 0.801,
-				'z': 0.5522
+				'x': - 0.067,
+				'y': - 0.1879,
+				'z': 0.9799
 			},
-			'minZoom': 0.5
+			'minZoom': 6.1376
 		}
 	},
 	{
@@ -44263,18 +38818,18 @@ let allStars =
 		'bsNo': '7921',
 		'main': false,
 		'serialNo': 1420,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7611,
-				'y': 0,
-				'z': 0.6487
+				'x': - 0.8258,
+				'y': 0.4692,
+				'z': 0.313
 			},
 			'orthogVtr': {
-				'x': - 0.3473,
-				'y': 0.8446,
-				'z': - 0.4075
+				'x': 0.1341,
+				'y': 0.7023,
+				'z': - 0.6992
 			},
-			'minZoom': 0.5
+			'minZoom': 6.1376
 		}
 	},
 	{
@@ -44285,20 +38840,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '6077',
-		'serialNo': 1421,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1421,
+		'label': {
 			'vtr': {
-				'x': 0.0349,
-				'y': - 0.8411,
-				'z': - 0.5397
+				'x': - 0.8479,
+				'y': - 0.1673,
+				'z': - 0.5031
 			},
 			'orthogVtr': {
-				'x': - 0.9322,
-				'y': 0.1673,
-				'z': - 0.321
+				'x': - 0.3889,
+				'y': 0.8411,
+				'z': 0.3758
 			},
-			'minZoom': 1.8
+			'minZoom': 6.1376
 		}
 	},
 	{
@@ -44310,20 +38865,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '57',
 		'bsNo': '1351',
-		'serialNo': 1422,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1422,
+		'label': {
 			'vtr': {
-				'x': 0.2771,
+				'x': - 0.0772,
 				'y': - 0.9513,
-				'z': - 0.135
+				'z': - 0.2984
 			},
 			'orthogVtr': {
-				'x': 0.8707,
-				'y': 0.1892,
-				'z': 0.4539
+				'x': 0.9105,
+				'y': - 0.1892,
+				'z': 0.3677
 			},
-			'minZoom': 0.5
+			'minZoom': 6.4269
 		}
 	},
 	{
@@ -44335,20 +38890,20 @@ let allStars =
 		'constell': 'Dor',
 		'desigNo': '',
 		'bsNo': '1492',
-		'serialNo': 1423,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1423,
+		'label': {
 			'vtr': {
-				'x': 0.3131,
-				'y': 0.4689,
-				'z': - 0.8259
+				'x': - 0.2592,
+				'y': 0.3898,
+				'z': - 0.8837
 			},
 			'orthogVtr': {
-				'x': - 0.9351,
-				'y': 0,
-				'z': - 0.3545
+				'x': - 0.9514,
+				'y': - 0.2605,
+				'z': 0.1641
 			},
-			'minZoom': 0.5
+			'minZoom': 6.4863
 		}
 	},
 	{
@@ -44359,20 +38914,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '7589',
-		'serialNo': 1424,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1424,
+		'label': {
 			'vtr': {
-				'x': 0.2029,
-				'y': 0.5663,
-				'z': - 0.7988
+				'x': 0.5415,
+				'y': 0.3784,
+				'z': - 0.7507
 			},
 			'orthogVtr': {
-				'x': 0.925,
-				'y': - 0.3784,
-				'z': - 0.0333
+				'x': 0.777,
+				'y': - 0.5663,
+				'z': 0.2749
 			},
-			'minZoom': 1.8
+			'minZoom': 6.5464
 		}
 	},
 	{
@@ -44384,20 +38939,20 @@ let allStars =
 		'constell': 'Aql',
 		'desigNo': '',
 		'bsNo': '7575',
-		'serialNo': 1425,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1425,
+		'label': {
 			'vtr': {
-				'x': - 0.0256,
-				'y': - 0.9986,
-				'z': - 0.047
+				'x': 0.8017,
+				'y': - 0.3821,
+				'z': - 0.4597
 			},
 			'orthogVtr': {
-				'x': - 0.8783,
-				'y': 0,
-				'z': 0.4781
+				'x': - 0.3598,
+				'y': - 0.9226,
+				'z': 0.1395
 			},
-			'minZoom': 0.5
+			'minZoom': 6.7298
 		}
 	},
 	{
@@ -44408,20 +38963,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '63',
 		'bsNo': '1376',
-		'serialNo': 1426,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1426,
+		'label': {
 			'vtr': {
-				'x': 0.1172,
-				'y': - 0.9572,
-				'z': - 0.2646
+				'x': - 0.0634,
+				'y': - 0.9388,
+				'z': - 0.3385
 			},
 			'orthogVtr': {
-				'x': 0.9143,
-				'y': 0,
-				'z': 0.405
+				'x': 0.9196,
+				'y': - 0.1867,
+				'z': 0.3456
 			},
-			'minZoom': 2
+			'minZoom': 6.792
 		}
 	},
 	{
@@ -44433,20 +38988,20 @@ let allStars =
 		'constell': 'Aps',
 		'desigNo': '',
 		'bsNo': '5261',
-		'serialNo': 1427,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1427,
+		'label': {
 			'vtr': {
-				'x': - 0.9664,
+				'x': - 0.5635,
 				'y': 0.2097,
-				'z': 0.1484
+				'z': 0.7991
 			},
 			'orthogVtr': {
-				'x': 0.1696,
-				'y': 0.0869,
-				'z': 0.9817
+				'x': 0.8033,
+				'y': - 0.0869,
+				'z': 0.5892
 			},
-			'minZoom': 0.5
+			'minZoom': 7.1121
 		}
 	},
 	{
@@ -44458,20 +39013,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '977',
-		'serialNo': 1428,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1428,
+		'label': {
 			'vtr': {
-				'x': 0.0512,
-				'y': 0.4497,
-				'z': - 0.8917
+				'x': - 0.6225,
+				'y': 0.1055,
+				'z': - 0.7755
 			},
 			'orthogVtr': {
-				'x': - 0.9315,
-				'y': - 0.3005,
-				'z': - 0.205
+				'x': - 0.6949,
+				'y': - 0.5304,
+				'z': 0.4856
 			},
-			'minZoom': 0.5
+			'minZoom': 7.2444
 		}
 	},
 	{
@@ -44482,20 +39037,20 @@ let allStars =
 		'constell': 'Her',
 		'desigNo': '84',
 		'bsNo': '6608',
-		'serialNo': 1429,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1429,
+		'label': {
 			'vtr': {
-				'x': 0.1666,
-				'y': - 0.8937,
-				'z': 0.4165
+				'x': - 0.4082,
+				'y': - 0.8419,
+				'z': 0.353
 			},
 			'orthogVtr': {
-				'x': - 0.984,
-				'y': - 0.1778,
-				'z': 0.0121
+				'x': - 0.9107,
+				'y': 0.3487,
+				'z': - 0.2213
 			},
-			'minZoom': 0.5
+			'minZoom': 7.379
 		}
 	},
 	{
@@ -44508,18 +39063,18 @@ let allStars =
 		'bsNo': '8371',
 		'main': false,
 		'serialNo': 1430,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.0324,
-				'y': - 0.3051,
-				'z': 0.9518
+				'x': - 0.2039,
+				'y': - 0.2102,
+				'z': 0.9562
 			},
 			'orthogVtr': {
-				'x': - 0.882,
-				'y': 0.4566,
-				'z': 0.1163
+				'x': - 0.8588,
+				'y': 0.5074,
+				'z': - 0.0716
 			},
-			'minZoom': 0.5
+			'minZoom': 7.4473
 		}
 	},
 	{
@@ -44531,20 +39086,20 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5134',
-		'serialNo': 1431,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1431,
+		'label': {
 			'vtr': {
-				'x': - 0.2835,
-				'y': - 0.1253,
-				'z': - 0.9508
+				'x': - 0.6596,
+				'y': 0.2458,
+				'z': - 0.7103
 			},
 			'orthogVtr': {
-				'x': - 0.7631,
-				'y': 0.6299,
-				'z': 0.1445
+				'x': - 0.477,
+				'y': 0.5934,
+				'z': 0.6484
 			},
-			'minZoom': 1.1
+			'minZoom': 7.4473
 		}
 	},
 	{
@@ -44555,20 +39110,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '753',
-		'serialNo': 1432,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1432,
+		'label': {
 			'vtr': {
-				'x': - 0.5139,
-				'y': 0.7019,
-				'z': - 0.4932
+				'x': - 0.5487,
+				'y': - 0.3799,
+				'z': - 0.7447
 			},
 			'orthogVtr': {
-				'x': - 0.381,
-				'y': - 0.7019,
-				'z': - 0.6018
+				'x': 0.329,
+				'y': - 0.9171,
+				'z': 0.2254
 			},
-			'minZoom': 1.8
+			'minZoom': 7.7983
 		}
 	},
 	{
@@ -44579,9 +39134,9 @@ let allStars =
 		'constell': 'Gem',
 		'desigNo': '48',
 		'bsNo': '2706',
-		'serialNo': 1433,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1433,
+		'label': {
 			'vtr': {
 				'x': - 0.0589,
 				'y': 0.8953,
@@ -44592,7 +39147,7 @@ let allStars =
 				'y': - 0.1781,
 				'z': 0.2337
 			},
-			'minZoom': 0.5
+			'minZoom': 8.2414
 		}
 	},
 	{
@@ -44603,20 +39158,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8952',
-		'serialNo': 1434,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1434,
+		'label': {
 			'vtr': {
-				'x': - 0.5931,
-				'y': 0.2216,
-				'z': - 0.774
+				'x': 0.0807,
+				'y': - 0.0611,
+				'z': 0.9949
 			},
 			'orthogVtr': {
-				'x': 0.7424,
-				'y': - 0.2216,
-				'z': - 0.6323
+				'x': - 0.9468,
+				'y': 0.3073,
+				'z': 0.0957
 			},
-			'minZoom': 1.8
+			'minZoom': 8.3176
 		}
 	},
 	{
@@ -44629,18 +39184,18 @@ let allStars =
 		'bsNo': '8209',
 		'main': false,
 		'serialNo': 1435,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.753,
-				'y': - 0.3067,
-				'z': - 0.5822
+				'x': 0.7348,
+				'y': - 0.6663,
+				'z': - 0.1268
 			},
 			'orthogVtr': {
-				'x': 0.1957,
-				'y': - 0.7404,
-				'z': 0.6431
+				'x': - 0.2556,
+				'y': - 0.4452,
+				'z': 0.8582
 			},
-			'minZoom': 0.5
+			'minZoom': 8.8716
 		}
 	},
 	{
@@ -44651,20 +39206,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8023',
-		'serialNo': 1436,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1436,
+		'label': {
 			'vtr': {
-				'x': 0.6056,
-				'y': 0.138,
-				'z': - 0.7837
+				'x': - 0.4723,
+				'y': - 0.2706,
+				'z': 0.8389
 			},
 			'orthogVtr': {
-				'x': 0.6239,
-				'y': - 0.6936,
-				'z': 0.36
+				'x': - 0.7301,
+				'y': 0.6534,
+				'z': - 0.2002
 			},
-			'minZoom': 1.8
+			'minZoom': 9.1201
 		}
 	},
 	{
@@ -44677,18 +39232,18 @@ let allStars =
 		'bsNo': '7503',
 		'main': false,
 		'serialNo': 1437,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.7784,
-				'y': 0.5281,
-				'z': - 0.3395
+				'x': - 0.6532,
+				'y': 0.5868,
+				'z': - 0.4785
 			},
 			'orthogVtr': {
-				'x': 0.5648,
-				'y': 0.3529,
-				'z': - 0.746
+				'x': 0.7058,
+				'y': 0.2431,
+				'z': - 0.6654
 			},
-			'minZoom': 0.5
+			'minZoom': 9.3756
 		}
 	},
 	{
@@ -44700,20 +39255,20 @@ let allStars =
 		'constell': 'Hyi',
 		'desigNo': '',
 		'bsNo': '715',
-		'serialNo': 1438,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1438,
+		'label': {
 			'vtr': {
-				'x': 0.4956,
-				'y': 0.2613,
-				'z': - 0.8283
+				'x': 0.9636,
+				'y': 0.2,
+				'z': 0.1776
 			},
 			'orthogVtr': {
-				'x': - 0.8377,
-				'y': - 0.1082,
-				'z': - 0.5353
+				'x': 0.1373,
+				'y': 0.2,
+				'z': - 0.9701
 			},
-			'minZoom': 0.5
+			'minZoom': 9.3756
 		}
 	},
 	{
@@ -44724,20 +39279,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1279',
-		'serialNo': 1439,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1439,
+		'label': {
 			'vtr': {
-				'x': 0.8843,
-				'y': 0,
-				'z': 0.4668
+				'x': 0.8639,
+				'y': - 0.3693,
+				'z': 0.3425
 			},
 			'orthogVtr': {
-				'x': - 0.1225,
-				'y': 0.965,
-				'z': 0.232
+				'x': 0.2253,
+				'y': 0.8915,
+				'z': 0.393
 			},
-			'minZoom': 1.8
+			'minZoom': 9.6383
 		}
 	},
 	{
@@ -44748,20 +39303,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8626',
-		'serialNo': 1440,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1440,
+		'label': {
 			'vtr': {
-				'x': - 0.4461,
-				'y': 0.1544,
-				'z': 0.8816
+				'x': - 0.2219,
+				'y': - 0.1544,
+				'z': 0.9628
 			},
 			'orthogVtr': {
-				'x': - 0.4972,
+				'x': - 0.6301,
 				'y': 0.7762,
-				'z': - 0.3876
+				'z': - 0.0207
 			},
-			'minZoom': 1.8
+			'minZoom': 9.7275
 		}
 	},
 	{
@@ -44774,18 +39329,18 @@ let allStars =
 		'bsNo': '8086',
 		'main': false,
 		'serialNo': 1441,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.6845,
-				'y': - 0.7197,
-				'z': 0.116
+				'x': 0.8068,
+				'y': - 0.5508,
+				'z': - 0.2138
 			},
 			'orthogVtr': {
-				'x': - 0.4556,
-				'y': - 0.2981,
-				'z': 0.8388
+				'x': - 0.159,
+				'y': - 0.5508,
+				'z': 0.8193
 			},
-			'minZoom': 2
+			'minZoom': 9.9083
 		}
 	},
 	{
@@ -44796,20 +39351,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1029',
-		'serialNo': 1442,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1442,
+		'label': {
 			'vtr': {
-				'x': 0.8257,
-				'y': - 0.5435,
-				'z': - 0.1509
+				'x': 0.8621,
+				'y': - 0.1275,
+				'z': 0.4905
 			},
 			'orthogVtr': {
-				'x': 0.3934,
-				'y': 0.3632,
-				'z': 0.8446
+				'x': - 0.3057,
+				'y': 0.6411,
+				'z': 0.7039
 			},
-			'minZoom': 1.8
+			'minZoom': 10.2802
 		}
 	},
 	{
@@ -44821,20 +39376,20 @@ let allStars =
 		'constell': 'Crt',
 		'desigNo': '',
 		'bsNo': '4369',
-		'serialNo': 1443,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1443,
+		'label': {
 			'vtr': {
-				'x': 0.2168,
-				'y': - 0.7015,
-				'z': - 0.6789
+				'x': 0.2208,
+				'y': - 0.5512,
+				'z': - 0.8047
 			},
 			'orthogVtr': {
-				'x': 0.0419,
-				'y': 0.7015,
-				'z': - 0.7115
+				'x': - 0.0013,
+				'y': 0.8249,
+				'z': - 0.5653
 			},
-			'minZoom': 0.5
+			'minZoom': 10.4713
 		}
 	},
 	{
@@ -44845,20 +39400,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8732',
-		'serialNo': 1444,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1444,
+		'label': {
 			'vtr': {
-				'x': - 0.0942,
-				'y': - 0.4527,
-				'z': - 0.8867
+				'x': - 0.3205,
+				'y': - 0.6775,
+				'z': - 0.662
 			},
 			'orthogVtr': {
-				'x': - 0.6102,
-				'y': - 0.6775,
-				'z': 0.4107
+				'x': - 0.5277,
+				'y': - 0.4527,
+				'z': 0.7188
 			},
-			'minZoom': 1.8
+			'minZoom': 10.8643
 		}
 	},
 	{
@@ -44869,20 +39424,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '5270',
-		'serialNo': 1445,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1445,
+		'label': {
 			'vtr': {
-				'x': - 0.3285,
-				'y': - 0.9109,
-				'z': - 0.2495
+				'x': - 0.475,
+				'y': 0.1924,
+				'z': - 0.8587
 			},
 			'orthogVtr': {
-				'x': - 0.419,
-				'y': 0.3773,
-				'z': - 0.8259
+				'x': 0.2405,
+				'y': 0.9671,
+				'z': 0.0836
 			},
-			'minZoom': 1.8
+			'minZoom': 11.1686
 		}
 	},
 	{
@@ -44893,20 +39448,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1891',
-		'serialNo': 1446,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1446,
+		'label': {
 			'vtr': {
-				'x': 0.008,
-				'y': 0.997,
-				'z': - 0.0765
+				'x': 0.2018,
+				'y': 0.9779,
+				'z': - 0.0548
 			},
 			'orthogVtr': {
-				'x': - 0.9946,
-				'y': 0,
-				'z': - 0.1035
+				'x': - 0.974,
+				'y': 0.1945,
+				'z': - 0.1164
 			},
-			'minZoom': 1.8
+			'minZoom': 11.8032
 		}
 	},
 	{
@@ -44919,18 +39474,18 @@ let allStars =
 		'bsNo': '7574',
 		'main': false,
 		'serialNo': 1447,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.1521,
-				'y': 0.9471,
-				'z': - 0.2826
+				'x': - 0.321,
+				'y': 0.9289,
+				'z': - 0.1847
 			},
 			'orthogVtr': {
-				'x': 0.8806,
-				'y': 0,
-				'z': - 0.4739
+				'x': 0.834,
+				'y': 0.1848,
+				'z': - 0.52
 			},
-			'minZoom': 1.2
+			'minZoom': 11.8032
 		}
 	},
 	{
@@ -44943,18 +39498,18 @@ let allStars =
 		'bsNo': '7504',
 		'main': false,
 		'serialNo': 1448,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.7784,
-				'y': - 0.5282,
-				'z': 0.3393
+				'x': 0.6532,
+				'y': - 0.5869,
+				'z': 0.4783
 			},
 			'orthogVtr': {
-				'x': - 0.5647,
-				'y': - 0.3529,
-				'z': 0.746
+				'x': - 0.7057,
+				'y': - 0.2431,
+				'z': 0.6655
 			},
-			'minZoom': 0.5
+			'minZoom': 11.9124
 		}
 	},
 	{
@@ -44965,20 +39520,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '8924',
-		'serialNo': 1449,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1449,
+		'label': {
 			'vtr': {
-				'x': 0.1496,
-				'y': 0.5539,
-				'z': - 0.819
+				'x': - 0.0367,
+				'y': 0.705,
+				'z': 0.7083
 			},
 			'orthogVtr': {
-				'x': 0.0076,
-				'y': - 0.829,
-				'z': - 0.5592
+				'x': 0.1452,
+				'y': 0.705,
+				'z': - 0.6942
 			},
-			'minZoom': 1.8
+			'minZoom': 12.0226
 		}
 	},
 	{
@@ -44990,20 +39545,20 @@ let allStars =
 		'constell': 'Cap',
 		'desigNo': '20',
 		'bsNo': '8033',
-		'serialNo': 1450,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1450,
+		'label': {
 			'vtr': {
-				'x': - 0.6617,
-				'y': - 0.6687,
-				'z': 0.3392
+				'x': - 0.5634,
+				'y': 0.3619,
+				'z': 0.7427
 			},
 			'orthogVtr': {
-				'x': - 0.3357,
-				'y': 0.6687,
-				'z': 0.6634
+				'x': 0.4828,
+				'y': 0.8737,
+				'z': - 0.0595
 			},
-			'minZoom': 0.5
+			'minZoom': 12.0226
 		}
 	},
 	{
@@ -45014,9 +39569,9 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '1270',
-		'serialNo': 1451,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1451,
+		'label': {
 			'vtr': {
 				'x': - 0.7945,
 				'y': - 0.0977,
@@ -45027,7 +39582,7 @@ let allStars =
 				'y': - 0.4911,
 				'z': - 0.6653
 			},
-			'minZoom': 1.8
+			'minZoom': 12.3595
 		}
 	},
 	{
@@ -45038,20 +39593,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2392',
-		'serialNo': 1452,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1452,
+		'label': {
 			'vtr': {
-				'x': - 0.5732,
-				'y': 0.8157,
-				'z': - 0.0783
+				'x': - 0.2208,
+				'y': 0.9622,
+				'z': - 0.1596
 			},
 			'orthogVtr': {
-				'x': - 0.8068,
-				'y': - 0.545,
-				'z': 0.228
+				'x': - 0.9647,
+				'y': - 0.1914,
+				'z': 0.1807
 			},
-			'minZoom': 1.8
+			'minZoom': 12.4738
 		}
 	},
 	{
@@ -45063,20 +39618,20 @@ let allStars =
 		'constell': 'Mon',
 		'desigNo': '',
 		'bsNo': '2534',
-		'serialNo': 1453,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1453,
+		'label': {
 			'vtr': {
-				'x': - 0.4019,
-				'y': 0.9148,
-				'z': - 0.0409
+				'x': 0.1595,
+				'y': 0.9711,
+				'z': - 0.1776
 			},
 			'orthogVtr': {
-				'x': - 0.8886,
-				'y': - 0.3789,
-				'z': 0.2584
+				'x': - 0.9622,
+				'y': 0.1932,
+				'z': 0.1921
 			},
-			'minZoom': 0.5
+			'minZoom': 12.5893
 		}
 	},
 	{
@@ -45087,20 +39642,20 @@ let allStars =
 		'constell': 'Tau',
 		'desigNo': '48',
 		'bsNo': '1319',
-		'serialNo': 1454,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1454,
+		'label': {
 			'vtr': {
-				'x': 0.8603,
-				'y': 0.188,
-				'z': 0.4738
+				'x': 0.8761,
+				'y': - 0.3689,
+				'z': 0.3105
 			},
 			'orthogVtr': {
-				'x': - 0.2893,
-				'y': 0.9454,
-				'z': 0.1501
+				'x': 0.2374,
+				'y': 0.8905,
+				'z': 0.388
 			},
-			'minZoom': 0.5
+			'minZoom': 12.5893
 		}
 	},
 	{
@@ -45112,20 +39667,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2591',
-		'serialNo': 1455,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1455,
+		'label': {
 			'vtr': {
-				'x': 0.8361,
-				'y': 0.2826,
-				'z': - 0.4702
+				'x': 0.6729,
+				'y': - 0.6141,
+				'z': 0.4124
 			},
 			'orthogVtr': {
-				'x': - 0.5198,
-				'y': 0.6824,
-				'z': - 0.514
+				'x': 0.7186,
+				'y': 0.4103,
+				'z': - 0.5614
 			},
-			'minZoom': 0.5
+			'minZoom': 12.7057
 		}
 	},
 	{
@@ -45137,9 +39692,9 @@ let allStars =
 		'constell': 'Cen',
 		'desigNo': '',
 		'bsNo': '5171',
-		'serialNo': 1456,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1456,
+		'label': {
 			'vtr': {
 				'x': 0.6868,
 				'y': - 0.4501,
@@ -45150,7 +39705,7 @@ let allStars =
 				'y': 0.0895,
 				'z': - 0.7941
 			},
-			'minZoom': 0.5
+			'minZoom': 13.6773
 		}
 	},
 	{
@@ -45161,20 +39716,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '641',
-		'serialNo': 1457,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1457,
+		'label': {
 			'vtr': {
-				'x': - 0.8686,
-				'y': 0.4808,
-				'z': 0.12
+				'x': - 0.5554,
+				'y': 0,
+				'z': - 0.8316
 			},
 			'orthogVtr': {
-				'x': - 0.2414,
-				'y': - 0.1992,
-				'z': - 0.9498
+				'x': 0.7101,
+				'y': - 0.5204,
+				'z': - 0.4743
 			},
-			'minZoom': 1.8
+			'minZoom': 14.0605
 		}
 	},
 	{
@@ -45186,9 +39741,9 @@ let allStars =
 		'constell': 'Cet',
 		'desigNo': '68',
 		'bsNo': '681',
-		'serialNo': 1458,
 		'main': true,
-		'letterLabel': {
+		'serialNo': 1458,
+		'label': {
 			'vtr': {
 				'x': - 0.3769,
 				'y': 0.7062,
@@ -45198,19 +39753,6 @@ let allStars =
 				'x': - 0.4355,
 				'y': - 0.7062,
 				'z': - 0.5583
-			},
-			'minZoom': 0.5
-		},
-		'shortNameLabel': {
-			'vtr': {
-				'x': - 0.5466,
-				'y': - 0.3822,
-				'z': - 0.7451
-			},
-			'orthogVtr': {
-				'x': 0.1816,
-				'y': - 0.9227,
-				'z': 0.3401
 			},
 			'minZoom': 0.5
 		}
@@ -45223,20 +39765,20 @@ let allStars =
 		'constell': '',
 		'desigNo': '',
 		'bsNo': '2513',
-		'serialNo': 1459,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1459,
+		'label': {
 			'vtr': {
-				'x': 0.0372,
-				'y': 0.6009,
-				'z': - 0.7985
+				'x': 0.4139,
+				'y': 0.5094,
+				'z': - 0.7544
 			},
 			'orthogVtr': {
-				'x': - 0.9919,
-				'y': 0.1195,
-				'z': 0.0437
+				'x': - 0.9021,
+				'y': 0.3404,
+				'z': - 0.2652
 			},
-			'minZoom': 1.8
+			'minZoom': 15.8489
 		}
 	},
 	{
@@ -45250,7 +39792,7 @@ let allStars =
 		'bsNo': '1890',
 		'main': false,
 		'serialNo': 1460,
-		'letterLabel': {
+		'label': {
 			'vtr': {
 				'x': - 0.5593,
 				'y': - 0.8289,
@@ -45261,7 +39803,7 @@ let allStars =
 				'y': - 0.5539,
 				'z': 0.1292
 			},
-			'minZoom': 0.5
+			'minZoom': 15.9956
 		}
 	},
 	{
@@ -45273,20 +39815,20 @@ let allStars =
 		'constell': 'Pup',
 		'desigNo': '',
 		'bsNo': '2974',
-		'serialNo': 1461,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1461,
+		'label': {
 			'vtr': {
-				'x': 0.8421,
-				'y': 0.166,
-				'z': - 0.5132
+				'x': 0.93,
+				'y': - 0.166,
+				'z': - 0.3279
 			},
 			'orthogVtr': {
-				'x': - 0.3972,
+				'x': - 0.0447,
 				'y': 0.8345,
-				'z': - 0.3819
+				'z': - 0.5492
 			},
-			'minZoom': 0.5
+			'minZoom': 16.4437
 		}
 	},
 	{
@@ -45298,20 +39840,20 @@ let allStars =
 		'constell': 'Hor',
 		'desigNo': '',
 		'bsNo': '868',
-		'serialNo': 1462,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1462,
+		'label': {
 			'vtr': {
-				'x': - 0.5531,
-				'y': - 0.6452,
-				'z': 0.5271
+				'x': 0.0967,
+				'y': - 0.4562,
+				'z': 0.8846
 			},
 			'orthogVtr': {
-				'x': 0.6899,
-				'y': 0,
-				'z': 0.7239
+				'x': 0.8789,
+				'y': 0.4562,
+				'z': 0.1392
 			},
-			'minZoom': 0.5
+			'minZoom': 29.1072
 		}
 	},
 	{
@@ -45323,20 +39865,20 @@ let allStars =
 		'constell': 'Car',
 		'desigNo': '',
 		'bsNo': '3816',
-		'serialNo': 1463,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1463,
+		'label': {
 			'vtr': {
-				'x': - 0.0798,
-				'y': 0.3224,
-				'z': - 0.9432
+				'x': 0.8875,
+				'y': - 0.4213,
+				'z': 0.1866
 			},
 			'orthogVtr': {
-				'x': - 0.9276,
-				'y': 0.3224,
-				'z': 0.1887
+				'x': 0.2812,
+				'y': 0.1745,
+				'z': - 0.9436
 			},
-			'minZoom': 0.5
+			'minZoom': 35.3183
 		}
 	},
 	{
@@ -45350,18 +39892,18 @@ let allStars =
 		'bsNo': '7564',
 		'main': false,
 		'serialNo': 1464,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': - 0.72,
-				'y': - 0.3211,
-				'z': 0.6152
+				'x': - 0.818,
+				'y': - 0.1637,
+				'z': 0.5515
 			},
 			'orthogVtr': {
-				'x': - 0.573,
-				'y': 0.7752,
-				'z': - 0.266
+				'x': - 0.4215,
+				'y': 0.8229,
+				'z': - 0.381
 			},
-			'minZoom': 0.5
+			'minZoom': 54.9541
 		}
 	},
 	{
@@ -45375,18 +39917,18 @@ let allStars =
 		'bsNo': '3882',
 		'main': false,
 		'serialNo': 1465,
-		'letterLabel': {
+		'label': {
 			'vtr': {
-				'x': 0.439,
-				'y': 0.8152,
-				'z': - 0.3777
+				'x': 0.0551,
+				'y': - 0.9058,
+				'z': - 0.4201
 			},
 			'orthogVtr': {
-				'x': - 0.3596,
-				'y': 0.5447,
-				'z': 0.7576
+				'x': 0.5648,
+				'y': 0.3752,
+				'z': - 0.735
 			},
-			'minZoom': 0.5
+			'minZoom': 519.996
 		}
 	},
 	{
@@ -45398,446 +39940,24 @@ let allStars =
 		'constell': 'And',
 		'desigNo': '',
 		'bsNo': '90',
-		'serialNo': 1466,
 		'main': false,
-		'letterLabel': {
+		'serialNo': 1466,
+		'label': {
 			'vtr': {
-				'x': - 0.2547,
-				'y': 0.4338,
-				'z': 0.8643
+				'x': - 0.5323,
+				'y': 0.7213,
+				'z': 0.4432
 			},
 			'orthogVtr': {
-				'x': - 0.5768,
-				'y': 0.6492,
-				'z': - 0.4958
+				'x': - 0.3381,
+				'y': 0.2988,
+				'z': - 0.8924
 			},
-			'minZoom': 0.5
+			'minZoom': 724.436
 		}
 	}
 ];
 
-let mainStars =
-[
-	0,
-	1,
-	2,
-	3,
-	4,
-	5,
-	6,
-	7,
-	8,
-	9,
-	10,
-	11,
-	12,
-	13,
-	14,
-	15,
-	16,
-	17,
-	18,
-	19,
-	20,
-	21,
-	22,
-	23,
-	24,
-	25,
-	26,
-	27,
-	28,
-	29,
-	30,
-	31,
-	32,
-	33,
-	34,
-	35,
-	36,
-	37,
-	38,
-	39,
-	40,
-	41,
-	42,
-	43,
-	44,
-	45,
-	46,
-	47,
-	48,
-	49,
-	50,
-	51,
-	52,
-	53,
-	54,
-	55,
-	56,
-	57,
-	58,
-	59,
-	60,
-	61,
-	62,
-	63,
-	64,
-	65,
-	66,
-	67,
-	68,
-	69,
-	70,
-	71,
-	72,
-	73,
-	74,
-	75,
-	76,
-	77,
-	78,
-	79,
-	80,
-	81,
-	82,
-	83,
-	84,
-	85,
-	86,
-	87,
-	88,
-	89,
-	90,
-	91,
-	92,
-	93,
-	94,
-	95,
-	96,
-	97,
-	98,
-	99,
-	100,
-	101,
-	102,
-	103,
-	104,
-	105,
-	106,
-	107,
-	108,
-	109,
-	110,
-	111,
-	112,
-	113,
-	114,
-	115,
-	116,
-	117,
-	118,
-	119,
-	120,
-	121,
-	122,
-	123,
-	124,
-	125,
-	126,
-	127,
-	128,
-	129,
-	130,
-	131,
-	132,
-	133,
-	134,
-	135,
-	136,
-	137,
-	138,
-	139,
-	140,
-	141,
-	142,
-	143,
-	144,
-	145,
-	146,
-	147,
-	148,
-	149,
-	150,
-	151,
-	153,
-	154,
-	155,
-	156,
-	157,
-	158,
-	159,
-	160,
-	161,
-	162,
-	163,
-	164,
-	165,
-	166,
-	167,
-	168,
-	169,
-	170,
-	171,
-	172,
-	173,
-	174,
-	175,
-	176,
-	177,
-	178,
-	179,
-	180,
-	181,
-	182,
-	183,
-	184,
-	185,
-	186,
-	187,
-	188,
-	190,
-	191,
-	192,
-	193,
-	194,
-	195,
-	196,
-	197,
-	198,
-	199,
-	201,
-	202,
-	203,
-	204,
-	205,
-	206,
-	207,
-	208,
-	209,
-	210,
-	212,
-	214,
-	215,
-	216,
-	217,
-	218,
-	219,
-	220,
-	221,
-	222,
-	223,
-	224,
-	225,
-	226,
-	227,
-	228,
-	229,
-	230,
-	231,
-	232,
-	233,
-	234,
-	235,
-	236,
-	237,
-	238,
-	239,
-	240,
-	241,
-	242,
-	243,
-	244,
-	246,
-	247,
-	248,
-	249,
-	250,
-	251,
-	252,
-	253,
-	254,
-	255,
-	256,
-	257,
-	258,
-	259,
-	261,
-	262,
-	263,
-	264,
-	265,
-	266,
-	267,
-	268,
-	269,
-	270,
-	271,
-	272,
-	274,
-	275,
-	276,
-	277,
-	278,
-	279,
-	280,
-	281,
-	282,
-	283,
-	284,
-	285,
-	286,
-	287,
-	288,
-	289,
-	290,
-	292,
-	294,
-	295,
-	296,
-	297,
-	298,
-	299,
-	300,
-	301,
-	302,
-	303,
-	304,
-	305,
-	306,
-	307,
-	308,
-	309,
-	310,
-	311,
-	312,
-	313,
-	314,
-	315,
-	317,
-	318,
-	319,
-	320,
-	321,
-	322,
-	323,
-	324,
-	325,
-	326,
-	327,
-	328,
-	329,
-	330,
-	331,
-	332,
-	333,
-	334,
-	335,
-	337,
-	338,
-	339,
-	340,
-	341,
-	342,
-	343,
-	344,
-	345,
-	346,
-	347,
-	348,
-	349,
-	350,
-	351,
-	352,
-	353,
-	355,
-	356,
-	357,
-	358,
-	359,
-	360,
-	361,
-	362,
-	364,
-	365,
-	366,
-	367,
-	368,
-	370,
-	371,
-	372,
-	373,
-	374,
-	375,
-	376,
-	377,
-	379,
-	381,
-	383,
-	384,
-	386,
-	388,
-	389,
-	390,
-	392,
-	393,
-	394,
-	395,
-	396,
-	397,
-	398,
-	399,
-	401,
-	402,
-	403,
-	406,
-	407,
-	410,
-	416,
-	429,
-	436,
-	447,
-	454,
-	460,
-	522,
-	527,
-	552,
-	554,
-	570,
-	582,
-	599,
-	601,
-	614,
-	627,
-	633,
-	685,
-	702,
-	744,
-	757,
-	760,
-	789,
-	791,
-	821,
-	845,
-	868,
-	941,
-	952,
-	956,
-	1025,
-	1083,
-	1121,
-	1389,
-	1458
-];
 
-export { constellations, allStars, mainStars };
+
+export { constellations, allStars };

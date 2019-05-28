@@ -51,7 +51,6 @@ class LabelManager {
 		this.renderer = renderer;
 		this.up = new Vector3();
 
-		this.displayGroups = [];
 		this.shortNameGroup = new Group();
 		this.commonGroup = new Group();
 		this.commonGroup.visible = false;
@@ -59,12 +58,9 @@ class LabelManager {
 		LabeledStar.infoTextGroup.add( this.commonGroup );
 
 		//this.planetInfoGroup = planetInfoGroup;
-		LabeledStar.shortNameGroup = LabeledStar.shortNameGroup || new Group();
-		LabeledStar.letterGroup = LabeledStar.letterGroup || new Group();
-		this.displayGroups.push( LabeledStar.shortNameGroup );
-		this.displayGroups.push( LabeledStar.letterGroup );
+		this.displayGroup = LabeledStar.labelGroup;
 
-		this.displayMode = 0;
+		this.displayLabels = false;
 		this.enabled = true;
 
 	}
@@ -82,39 +78,23 @@ class LabelManager {
 
 	}
 
-	displayOff() {
-
-		return this.displayMode === this.noDisplay;
-
-	}
-
 	nextDisplayMode() {
 
-		this.displayMode = ( this.displayMode + 1 ) % this.displayModeMax;
+		this.displayLabels = ! this.displayLabels;
 		this.setUpDirection();
 
-		for ( var idx = 0; idx < this.displayModeMax - 1; idx ++ ) {
+		if ( this.displayLabels ) {
 
-			if ( this.displayMode === idx + 1 ) {
+			ShadowStar.recomputeLabelVectors = true;
+			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
+			ShadowStar.recomputeLabelVectors = false;
+			this.displayGroup.visible = true;
+			this.commonGroup.visible = true;
 
-				ShadowStar.recomputeLabelVectors = true;
-				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, idx === 0 );
-				ShadowStar.recomputeLabelVectors = false;
-				this.displayGroups[ idx ].visible = true;
-				this.commonGroup.visible = true;
-				//this.planetInfoGroup.visible = ( idx === 0 );
+		} else {
 
-			} else {
-
-				this.displayGroups[ idx ].visible = false;
-
-			}
-
-		}
-		if ( this.displayOff() ) {
-
+			this.displayGroup.visible = false;
 			this.commonGroup.visible = false;
-			//this.planetInfoGroup.visible = false;
 
 		}
 
@@ -122,10 +102,10 @@ class LabelManager {
 
 	orientDisplay() {
 
-		if ( this.enabled && ! this.displayOff() ) {
+		if ( this.enabled && this.displayLabels ) {
 
 			this.setUpDirection();
-			LabeledStar.orientLabels( this.camera, this.up, this.displayMode === 1 );
+			LabeledStar.orientLabels( this.camera, this.up );
 
 		}
 
@@ -133,19 +113,19 @@ class LabelManager {
 
 	updateDisplay( starLabels, planetLabels ) {
 
-		if ( this.enabled && ! this.displayOff() ) {
+		if ( this.enabled && this.displayLabels ) {
 
 			this.setUpDirection();
 			if ( starLabels ) {
 
-				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, this.displayMode === 1 );
+				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up );
 
 			} else if ( planetLabels ) {
 
-				LabeledStar.updatePlanetLabels( this.camera, this.up, this.displayMode === 1 );
+				LabeledStar.updatePlanetLabels( this.camera, this.up );
 
 			}
-			LabeledStar.orientLabels( this.camera, this.up, this.displayMode === 1 );
+			LabeledStar.orientLabels( this.camera, this.up );
 
 			//this.positionConstellationLabels();
 			for ( let constell in constellations ) {
@@ -262,141 +242,6 @@ class LabelManager {
 
 	}
 
-	// constellationHasOnscreenStar( constellation, frustum ) {
-
-	// 	let stars = constellation.stars;
-	// 	for ( let idx = 0; idx < stars.length; idx ++ ) {
-
-	// 		let star = allStars[ stars[ idx ] ];
-	// 		if ( star.letter && frustum.containsPoint( star.getPosition() ) ) {
-
-	// 			return true;
-
-	// 		}
-
-	// 	}
-	// 	return false;
-
-	// }
-
-	// positionConstellationLabels() {
-
-	// 	let frustum = LabeledStar.getCameraFrustum( this.camera );
-
-	// 	for ( let constell in constellations ) {
-
-	// 		if ( constellations.hasOwnProperty( constell ) && constell !== '' ) {
-
-	// 			let constellation = constellations[ constell ];
-	// 			if ( frustum.intersectsBox( constellation.box ) ) { // &&
-
-	// 				//this.constellationHasOnscreenStar( constellation, frustum ) ) {
-
-	// 				for ( var idx = 0; idx < constellation.labelPos.length; idx ++ ) {
-
-	// 					let pos = constellation.labelPos[ idx ];
-	// 					//let pos = constellation.labelObjs[ 0 ].getPosition();
-	// 					let f = LabelManager.constellationDistanceFunction(
-	// 						constell, frustum, this.camera.zoom
-	// 					);
-	// 					let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
-	// 					let soln = result.solution;
-	// 					pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
-	// 					pos.multiplyScalar( distance / pos.length() );
-	// 					constellation.labelObjs[ idx ].getPosition().copy( pos );
-
-	// 					if ( constellation.labelObjs[ idx ].parent !== this.commonGroup ) {
-
-	// 						constellation.labelObjs[ idx ].setVisible( true, this.commonGroup );
-
-	// 					}
-
-	// 				}
-
-	// 			} else {
-
-	// 				// remove labels
-	// 				let len = constellation.labelObjs.length;
-	// 				for ( let idx = 0; idx < len; idx ++ ) {
-
-	// 					constellation.labelObjs[ idx ].setVisible( false, this.commonGroup );
-
-	// 				}
-
-	// 			}
-
-	// 		}
-
-	// 	}
-
-	// }
-
-	// static constellationDistanceFunction( constell, frustum, zoom ) {
-
-	// 	return function ( position ) {
-
-	// 		let pos = new Vector3( position[ 0 ], position[ 1 ], position[ 2 ] );
-	// 		pos.multiplyScalar( distance / pos.length() );
-	// 		let val = 0;
-
-	// 		for ( let constell2 in constellations ) {
-
-	// 			if ( constellations.hasOwnProperty( constell2 ) && constell2 !== '' ) {
-
-	// 				let isConstell = constell === constell2;
-	// 				let constellation = constellations[ constell2 ];
-	// 				if ( frustum.intersectsBox( constellation.box ) ) {
-
-	// 					let starList = constellation.stars;
-	// 					let len = starList.length;
-	// 					for ( let idx = 0; idx < len; idx ++ ) {
-
-	// 						let star = allStars[ starList[ idx ] ];
-	// 						let pos2 = star.getPosition();
-	// 						if ( star.letter && frustum.containsPoint( pos2 ) ) {
-
-	// 							let distSq = zoom * pos.distanceToSquared( pos2 );
-	// 							if ( isConstell ) {
-
-	// 								val += 1.0e16 / distSq;
-	// 								val += pos.distanceToSquared( pos2 ) * 1.0e-16;
-
-	// 							} else {
-
-	// 								val += 1.0e18 / distSq;
-
-	// 							}
-	// 							if ( isNaN( val ) ) val = Infinity;
-
-	// 						}
-
-	// 						// off-screen label penalty
-	// 						let planes = frustum.planes;
-	// 						let len = planes.length;
-	// 						let penalty = 0;
-	// 						for ( let idx = 0; idx < len; idx ++ ) {
-
-	// 							let dist = planes[ idx ].distanceToPoint( pos );
-	// 							if ( dist < 0 ) penalty -= dist;
-
-	// 						}
-
-	// 						val += penalty * 1.0e-8;
-
-	// 					}
-
-	// 				}
-
-	// 			}
-
-	// 		}
-
-	// 		return val;
-
-	// 	};
-
-	// }
-
 }
 
 Object.assign(
@@ -404,13 +249,10 @@ Object.assign(
 	{
 
 		noDisplay: 0,
-		shortNames: 1,
-		all: 2,
 		greekOrBright: 3,
 		bsNos: 4,
 		greekLettersBright: 5,
 		greekLetters: 6,
-		displayModeMax: 3,
 
 	}
 );

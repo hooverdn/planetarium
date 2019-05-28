@@ -381,7 +381,7 @@ const constellations = {
            labelPos: [ { latitude: -57.7, longitude: 287 } ],
            neighbors: [ 'Ara', 'CrA', 'Ind', 'Mic', 'Pav', 'Sco', 'Sgr', ], },
     Tri: { abbr: 'Tri', nom: 'Triangulum', gen: 'Trianguli',
-           labelPos: [ { latitude: 34.5, longitude: 27 } ],
+           labelPos: [ { latitude: 36, longitude: 28 } ],
 		   main: [ 'alpha', 'beta', 'gamma' ],
            neighbors: [ 'And', 'Ari', 'Per', 'Psc', ] },
     TrA: { abbr: 'TrA', nom: 'Triangulum Australe', gen: 'Trianguli Austalis',
@@ -517,10 +517,10 @@ if ( found ) {
     // set constellation stars
 
 	let allStars = [];
-	let mainStars = [];
+	//let mainStars = [];
 
 	//setMain( constellations );
-	makeStarList( constellations, allStars, mainStars );
+	makeStarList( constellations, allStars );
 
     let fs = require( 'fs' );
 
@@ -532,11 +532,11 @@ if ( found ) {
 	writer.write( 'let allStars =\n' );
     writer.write( JSON.stringify( allStars, undefined, '\t' ) );
 	writer.write( ';\n\n' );
-	writer.write( 'let mainStars =\n' );
-    writer.write( JSON.stringify( mainStars, undefined, '\t' ) );
-	writer.write( ';\n\n' );
+	// writer.write( 'let mainStars =\n' );
+    // writer.write( JSON.stringify( mainStars, undefined, '\t' ) );
+	// writer.write( ';\n\n' );
 	
-	writer.write( 'export { constellations, allStars, mainStars };\n' );
+	writer.write( 'export { constellations, allStars };\n' );
 
     writer.end( '' );
 
@@ -544,7 +544,7 @@ if ( found ) {
 }
 
 
-function makeStarList( constellations, list, mainStars ) {
+function makeStarList( constellations, list ) {
 
     let point = new THREE.Vector3();
     let spherical = new THREE.Spherical();
@@ -560,11 +560,9 @@ function makeStarList( constellations, list, mainStars ) {
 
 				let star = stardata[ idx ];
 				star.constell = cnstl;
-				if ( constell.main ) {
-
-					star.main = constell.main.indexOf( star.letter ) >= 0;
-
-				}
+				star.main = constell.main
+					? constell.main.indexOf( star.letter ) >= 0
+					: isMain( star );
 
 				list.push( star );
 
@@ -591,11 +589,11 @@ function makeStarList( constellations, list, mainStars ) {
 		star.serialNo = idx;
 		constellations[ star.constell ].stars.push( idx );
 
-		if ( isMain( star ) ) {
+		// if ( isMain( star ) ) {
 
-			mainStars.push( idx );
+		// 	mainStars.push( idx );
 
-		}
+		// }
 
 	}
 

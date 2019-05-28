@@ -39,7 +39,6 @@ const StarLabel = planetLib.StarLabel;
 const LabelManager = planetLib.LabelManager;
 const defaultSettings = planetLib.defaultSettings;
 const allStars = planetLib.allStars;
-const mainStars = planetLib.mainStars;
 const constellations = planetLib.constellations;
 
 const fs = require( 'fs' );
@@ -54,7 +53,6 @@ StarLabel.createCanvas = function () {
 };
 
 const allStars2 = allStars.slice( 0 );
-const mainStars2 = mainStars.slice( 0 );
 
 let zoom = defaultSettings.view.zoom;
 let colorlevel = defaultSettings.stars.colorlevel;
@@ -78,28 +76,21 @@ for ( let idx = 0; idx < len; idx ++ ) {
 	const starData = allStars2[ idx ];
 	const star = allStars[ idx ];
 
-	const letterLabel = star.letterLabel;
+	const label = star.label;
 
 	// Because the stars don't yet have label vectors, this command
 	// will create them.
-	createLabelData( starData, 'letterLabel', letterLabel );
-
-	const shortNameLabel = star.shortNameLabel;
-	if ( shortNameLabel ) {
-
-		createLabelData( starData, 'shortNameLabel', shortNameLabel );
-
-	}
+	createLabelData( starData, label );
 
 }
 
-function createLabelData( starData, labelName, label ) {
+function createLabelData( starData, label ) {
 
 	if ( label && label.vtr ) {
 
-		starData[ labelName ] = starData[ labelName ] || {};
-		starData[ labelName ].vtr = new THREE.Vector3().copy( label.vtr );
-		starData[ labelName ].orthogVtr = new THREE.Vector3().copy( label.orthogVtr );
+		starData.label = starData.label || {};
+		starData.label.vtr = new THREE.Vector3().copy( label.vtr );
+		starData.label.orthogVtr = new THREE.Vector3().copy( label.orthogVtr );
 
 	}
 	return starData;
@@ -117,43 +108,24 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 	zoom = tenZoom / 10;
 	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
 	
-	found = false;
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		let star = allStars[ idx ];
 		let starData = allStars2[ idx ];
-		if ( star.main ) {
+		//if ( star.letterLabel && star.letterLabel.vtr ) {
+		star.setLabelPosition( zoom, tmp, up, true );
 
-			star.setLabelPosition( zoom, tmp, up, true );
+		if ( typeof starData.label.minZoom === 'undefined' ) {
 
-			if ( typeof starData.shortNameLabel.minZoom === 'undefined' ) {
+			if ( starData.main ) {
 
-				found = true;
-				if ( star.setLabelVisibility( true, zoom ) ) {
+				starData.label.minZoom = 0.5;
 
-					starData.shortNameLabel.minZoom = zoom;
+			} else if ( star.setLabelVisibility( true, zoom ) ) {
 
-				}
-
-			}
-
-		}
-		if ( star.letterLabel && star.letterLabel.vtr ) {
-
-			if ( star.getLabel() || zoom >= 1.8 ) {
-
-				star.setLabelPosition( zoom, tmp, up, false );
-
-				if ( typeof starData.letterLabel.minZoom === 'undefined' ) {
-
-					found = true;
-					if ( star.setLabelVisibility( false, zoom ) ) {
-
-						starData.letterLabel.minZoom = zoom;
-
-					}
-
-				}
+				let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
+				starData.label.minZoom =
+					Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 100 * intensity ) ) );
 
 			}
 
@@ -182,11 +154,9 @@ writer.write( ';\n\n' );
 writer.write( 'let allStars =\n' );
 writer.write( JSON.stringify( allStars2, undefined, '\t' ) );
 writer.write( ';\n\n' );
-writer.write( 'let mainStars =\n' );
-writer.write( JSON.stringify( mainStars2, undefined, '\t' ) );
 writer.write( ';\n\n' );
 	
-writer.write( 'export { constellations, allStars, mainStars };\n' );
+writer.write( 'export { constellations, allStars };\n' );
 
 writer.end( '' );
 
