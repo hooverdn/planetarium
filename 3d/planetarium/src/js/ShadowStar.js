@@ -219,7 +219,6 @@ class ShadowStar {
 		let cand = candIdx * 2 * Math.PI / slices;
 		let start = cand;
 		let val = f( [ cand ] );
-		//console.log( this.name, this.index, val );
 		for ( let idx = 0; idx < slices; idx ++ ) {
 
 			candIdx = ( candIdx + 1 ) % slices;
@@ -258,7 +257,7 @@ class ShadowStar {
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
 
-		var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.7 ) );
+		var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
 		labelObj.setScaleFactor( starScaleFactor );
 
 		let pos = labelObj.getPosition();
