@@ -634,8 +634,6 @@ class Viewer {
 
 	setLatLong( latitude, longitude ) {
 
-		console.log( 'setLatLong', latitude, longitude );
-		//latitude = Math3js.clamp( latitude, - 89.999, 89.999 );
 		this.latitude = latitude;
 		this.longitude = longitude;
 
@@ -667,13 +665,6 @@ class Viewer {
 	rotateEquatorial( ra, decl ) {
 
 		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
-		// console.log(
-		// 	'euler degrees',
-		// 	Utils.degrees( euler.x ),
-		// 	90 + Utils.degrees( euler.y ),
-		// 	Utils.degrees( euler.z ),
-		// 	'ra', ra, 'decl', decl
-		// );
 		euler.x = Utils.radians( decl );
 		euler.y = Utils.radians( ra - 90 );
 		this.cameraWorldQuaternion.setFromEuler( euler );
