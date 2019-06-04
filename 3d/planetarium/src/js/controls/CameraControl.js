@@ -31,7 +31,7 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector2, Vector3, Quaternion } from 'three';
+import { MOUSE, Vector2, Vector3, Quaternion, Raycaster, Spherical } from 'three';
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 
@@ -40,6 +40,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 	let camera = viewer.camera;
 	let enabled = true;
+	let mouse = new Vector2();
 	let startCoords = new Vector2();
 	let endCoords = new Vector2();
 	let startNCoords = new Vector2();
@@ -49,6 +50,13 @@ var CameraControl = function ( viewer, renderer ) {
 	let qxyz = new Vector3();
 	let cameraParentWqInverse = new Quaternion();
 	let localQ = new Quaternion();
+	let raycaster = new Raycaster();
+	let domElement = renderer.domElement;
+	let inHomePlanet = undefined;
+	let crossedBounds = true;
+	let startIntersections = undefined;
+	let endIntersections = undefined;
+	let spherical = new Spherical();
 
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
@@ -74,9 +82,10 @@ var CameraControl = function ( viewer, renderer ) {
 		event.stopPropagation();
 
 		startCoords.set( event.clientX, event.clientY );
-
 		document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
+		crossedBounds = false;
+		inHomePlanet = undefined;
 
 	}
 
@@ -87,6 +96,15 @@ var CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
+
+			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+			if ( spaceTravel ) {
+
+				startIntersections =
+					getIntersections( event.touches[ 0 ].clientX,
+									  event.touches[ 0 ].clientY );
+
+			}
 			startCoords.set(
 				event.touches[ 0 ].clientX,
 				event.touches[ 0 ].clientY
@@ -94,6 +112,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 			document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
+			crossedBounds = false;
 
 			break;
 
@@ -104,16 +123,89 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
+	function getIntersections( clientX, clientY ) {
+
+		let rect = domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+		raycaster.setFromCamera( mouse, camera );
+		return raycaster.intersectObject( viewer.homePlanet.mesh );
+
+	}
+
+	function getQuaternionFromIntersections() {
+
+		// we need to clone endPoint because we will use is as
+		// startPoint next time.
+		let startPoint = startIntersections[ 0 ].point.clone();
+		let endPoint = endIntersections[ 0 ].point.clone();
+
+		viewer.homePlanet.worldToLocal( startPoint );
+		viewer.homePlanet.worldToLocal( endPoint );
+		startPoint.normalize();
+		endPoint.normalize();
+
+		localQ.setFromUnitVectors( endPoint, startPoint );
+
+	}
+
 	let reportChange = function () {
 
 
 		return function ( x, y ) {
 
-			let noRoll = ssettings.get( 'general', 'mode' ) !== 'st';
-
 			endCoords.set( x, y );
-
+			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 			camera.updateWorldMatrix( true );
+
+			if ( spaceTravel ) {
+
+				startIntersections = getIntersections( startCoords.x, startCoords.y );
+				endIntersections = getIntersections( endCoords.x, endCoords.y );
+				if ( ( ( endIntersections.length > 0 ) !==
+					   ( startIntersections.length > 0 ) )
+					 || ( ( inHomePlanet !== undefined ) &&
+						  ( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) {
+
+					crossedBounds = true;
+					return;
+
+				}
+
+				inHomePlanet = endIntersections.length > 0;
+				if ( inHomePlanet ) {
+
+					getQuaternionFromIntersections();
+
+					// Here, we are essentially finding the full
+					// rotation of the cameraGroup and tnen transferring the
+					// roll component to the camera.
+					viewer.cameraGroup.quaternion.premultiply( localQ );
+
+					let rotation = viewer.cameraGroup.rotation.clone();
+					rotation.reorder( 'YXZ' );
+					let roll =
+						Utils.degrees( rotation.x ) + ssettings.get( 'view', 'roll' );
+					viewer.rotateDegrees(
+						ssettings.get( 'view', 'elevation' ),
+						ssettings.get( 'view', 'rotation' ),
+						roll
+					);
+					viewer.setLatLong(
+						Utils.degrees( rotation.z ) + 90,
+						Utils.degrees( rotation.y )
+					);
+
+					viewer.saveViewElements();
+
+					startCoords.copy( endCoords );
+					startIntersections = endIntersections;
+					return;
+
+				}
+
+			}
+
 			Utils.screenCoordsToWorldDirection(
 				camera, renderer, startCoords, startDir, startNCoords
 			);
@@ -127,7 +219,7 @@ var CameraControl = function ( viewer, renderer ) {
 			endDir.applyQuaternion( cameraParentWqInverse );
 
 			localQ.setFromUnitVectors( endDir, startDir );
-			if ( ! noRoll && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+			if ( spaceTravel && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
 
 				qxyz.set( localQ.x, localQ.y, localQ.z );
 				localQ.x = 0;
@@ -148,10 +240,10 @@ var CameraControl = function ( viewer, renderer ) {
 
 			camera.quaternion.premultiply( localQ );
 
-			if ( noRoll ) {
+			if ( ! spaceTravel ) {
 
 				// zero out the roll part of the rotation
-				camera.rotation.reorder( 'YXZ' );
+				camera.rotation.reorder( 'YZX' );
 				camera.rotation.z = 0;
 
 			}
@@ -194,7 +286,8 @@ var CameraControl = function ( viewer, renderer ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		reportChange( event.clientX, event.clientY );
+		if ( ! crossedBounds )
+			reportChange( event.clientX, event.clientY );
 
 	}
 
@@ -208,7 +301,8 @@ var CameraControl = function ( viewer, renderer ) {
 			event.preventDefault();
 			//event.stopPropagation();
 
-			reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
+			if ( ! crossedBounds )
+				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 			break;
 
 		default:

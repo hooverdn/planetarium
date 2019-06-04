@@ -19,7 +19,7 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 5,
+		'color': 4,
 		'stars': [
 			54,
 			58,
@@ -65,7 +65,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			688,
 			903,
@@ -96,7 +96,7 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			419,
 			444,
@@ -129,7 +129,7 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			158,
 			164,
@@ -188,7 +188,7 @@ let constellations =
 			'Sge',
 			'Sgr'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			11,
 			117,
@@ -234,7 +234,7 @@ let constellations =
 			'Tel',
 			'TrA'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			140,
 			141,
@@ -264,7 +264,7 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 2,
+		'color': 5,
 		'stars': [
 			49,
 			104,
@@ -295,7 +295,7 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 4,
+		'color': 3,
 		'stars': [
 			5,
 			41,
@@ -341,7 +341,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			2,
 			81,
@@ -390,7 +390,7 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			832,
 			1161,
@@ -480,7 +480,7 @@ let constellations =
 			'Com',
 			'UMa'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			153,
 			655,
@@ -510,7 +510,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			0,
 			22,
@@ -580,7 +580,7 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			145,
 			184,
@@ -619,7 +619,7 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			1,
 			28,
@@ -667,7 +667,7 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			63,
 			71,
@@ -716,7 +716,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			3,
 			10,
@@ -827,7 +827,7 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			51,
 			93,
@@ -877,7 +877,7 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			545,
 			576,
@@ -961,7 +961,7 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 0,
+		'color': 2,
 		'stars': [
 			646,
 			749,
@@ -994,7 +994,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			570,
 			582,
@@ -1026,7 +1026,7 @@ let constellations =
 			'Her',
 			'Ser'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			67,
 			344,
@@ -1055,7 +1055,7 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 1,
+		'color': 4,
 		'stars': [
 			98,
 			107,
@@ -1111,7 +1111,7 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 3,
+		'color': 5,
 		'stars': [
 			12,
 			18,
@@ -1152,7 +1152,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			19,
 			70,
@@ -1221,7 +1221,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			338,
 			394,
@@ -1250,7 +1250,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			231,
 			384,
@@ -1306,7 +1306,7 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			72,
 			119,
@@ -1358,7 +1358,7 @@ let constellations =
 			'Del',
 			'Peg'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			470,
 			862,
@@ -1394,7 +1394,7 @@ let constellations =
 			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 0,
+		'color': 5,
 		'stars': [
 			9,
 			126,
@@ -1453,7 +1453,7 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			407,
 			842,
@@ -1482,7 +1482,7 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			16,
 			23,
@@ -1532,7 +1532,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 1,
 		'stars': [
 			30,
 			57,
@@ -1568,7 +1568,7 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
+		'color': 1,
 		'stars': [
 			127,
 			128,
@@ -1626,7 +1626,7 @@ let constellations =
 			'Hyi',
 			'Ret'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			433,
 			1209,
@@ -1666,7 +1666,7 @@ let constellations =
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 0,
+		'color': 1,
 		'stars': [
 			48,
 			169,
@@ -1721,7 +1721,7 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			135,
 			146,
@@ -1754,7 +1754,7 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			190,
 			346,
@@ -1783,7 +1783,7 @@ let constellations =
 			'Cyg',
 			'Peg'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			383,
 			598,
@@ -1880,7 +1880,7 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			402,
 			623,
@@ -1912,7 +1912,7 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 2,
+		'color': 1,
 		'stars': [
 			99,
 			132,
@@ -1947,7 +1947,7 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			102,
 			123,
@@ -1987,7 +1987,7 @@ let constellations =
 			'Nor',
 			'Sco'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			78,
 			110,
@@ -2033,7 +2033,7 @@ let constellations =
 			'LMi',
 			'UMa'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			199,
 			414,
@@ -2103,7 +2103,7 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 2,
+		'color': 0,
 		'stars': [
 			1187,
 			1245,
@@ -2128,7 +2128,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			975,
 			995,
@@ -2157,7 +2157,7 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 5,
+		'color': 3,
 		'stars': [
 			480,
 			507,
@@ -2195,7 +2195,7 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 0,
+		'color': 1,
 		'stars': [
 			113,
 			182,
@@ -2224,7 +2224,7 @@ let constellations =
 			'Sco',
 			'TrA'
 		],
-		'color': 0,
+		'color': 3,
 		'stars': [
 			516,
 			855,
@@ -2285,7 +2285,7 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 1,
+		'color': 2,
 		'stars': [
 			59,
 			86,
@@ -2352,7 +2352,7 @@ let constellations =
 			'pi^5',
 			'pi^6'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			6,
 			8,
@@ -2410,7 +2410,7 @@ let constellations =
 			'TrA',
 			'Tuc'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			45,
 			265,
@@ -2447,7 +2447,7 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			82,
 			87,
@@ -2550,7 +2550,7 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 1,
+		'color': 3,
 		'stars': [
 			84,
 			236,
@@ -2588,7 +2588,7 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			218,
 			437,
@@ -2666,7 +2666,7 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 3,
+		'color': 2,
 		'stars': [
 			17,
 			613,
@@ -2700,7 +2700,7 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			66,
 			115,
@@ -2741,7 +2741,7 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 5,
+		'color': 2,
 		'stars': [
 			350,
 			495,
@@ -2767,7 +2767,7 @@ let constellations =
 			'Hyi',
 			'Men'
 		],
-		'color': 3,
+		'color': 4,
 		'stars': [
 			241,
 			427,
@@ -2802,7 +2802,7 @@ let constellations =
 			'Her',
 			'Vul'
 		],
-		'color': 1,
+		'color': 5,
 		'stars': [
 			289,
 			351,
@@ -2899,7 +2899,7 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			15,
 			25,
@@ -2943,7 +2943,7 @@ let constellations =
 			'Phe',
 			'PsA'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			712,
 			780,
@@ -2973,7 +2973,7 @@ let constellations =
 			'Sgr',
 			'Ser'
 		],
-		'color': 4,
+		'color': 2,
 		'stars': [
 			431,
 			632,
@@ -3014,7 +3014,7 @@ let constellations =
 			'Vir',
 			'Vul'
 		],
-		'color': 0,
+		'color': 5,
 		'stars': [
 			103,
 			215,
@@ -3077,7 +3077,7 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 5,
+		'color': 2,
 		'stars': [
 			13,
 			27,
@@ -3142,7 +3142,7 @@ let constellations =
 			'Sco',
 			'Sgr'
 		],
-		'color': 5,
+		'color': 4,
 		'stars': [
 			281,
 			569,
@@ -3174,7 +3174,7 @@ let constellations =
 			'Per',
 			'Psc'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			175,
 			266,
@@ -3203,7 +3203,7 @@ let constellations =
 			'Cir',
 			'Nor'
 		],
-		'color': 1,
+		'color': 0,
 		'stars': [
 			42,
 			137,
@@ -3231,7 +3231,7 @@ let constellations =
 			'Oct',
 			'Phe'
 		],
-		'color': 2,
+		'color': 4,
 		'stars': [
 			148,
 			510,
@@ -3264,7 +3264,7 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 3,
+		'color': 0,
 		'stars': [
 			33,
 			36,
@@ -3323,7 +3323,7 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 5,
+		'color': 0,
 		'stars': [
 			46,
 			55,
@@ -3356,7 +3356,7 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 0,
+		'color': 4,
 		'stars': [
 			32,
 			43,
@@ -3388,7 +3388,7 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 4,
+		'color': 0,
 		'stars': [
 			14,
 			120,
@@ -3441,7 +3441,7 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 4,
+		'color': 5,
 		'stars': [
 			388,
 			401,
@@ -3471,7 +3471,7 @@ let constellations =
 			'Peg',
 			'Sge'
 		],
-		'color': 2,
+		'color': 3,
 		'stars': [
 			837,
 			969,
@@ -16511,7 +16511,7 @@ let allStars =
 				'y': 0.6202,
 				'z': 0.1603
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16535,7 +16535,7 @@ let allStars =
 				'y': - 0.7742,
 				'z': - 0.5409
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16560,7 +16560,7 @@ let allStars =
 				'y': - 0.6278,
 				'z': - 0.7661
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16585,7 +16585,7 @@ let allStars =
 				'y': 0.5203,
 				'z': - 0.0461
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16609,7 +16609,7 @@ let allStars =
 				'y': - 0.7966,
 				'z': 0.6042
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16634,7 +16634,7 @@ let allStars =
 				'y': 0.1771,
 				'z': 0.6789
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16659,7 +16659,7 @@ let allStars =
 				'y': - 0.4959,
 				'z': - 0.032
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16684,7 +16684,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.3158
 			},
-			'minZoom': 1.5136
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16734,7 +16734,7 @@ let allStars =
 				'y': 0.9076,
 				'z': 0.0171
 			},
-			'minZoom': 1.5276
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16759,7 +16759,7 @@ let allStars =
 				'y': - 0.1884,
 				'z': - 0.2065
 			},
-			'minZoom': 1.5276
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16783,7 +16783,7 @@ let allStars =
 				'y': - 0.5528,
 				'z': 0.1711
 			},
-			'minZoom': 1.5276
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16808,7 +16808,7 @@ let allStars =
 				'y': - 0.8677,
 				'z': 0.2027
 			},
-			'minZoom': 1.5276
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16858,7 +16858,7 @@ let allStars =
 				'y': 0.6933,
 				'z': 0.3313
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16882,7 +16882,7 @@ let allStars =
 				'y': - 0.555,
 				'z': 0.0472
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16907,7 +16907,7 @@ let allStars =
 				'y': - 0.7019,
 				'z': - 0.7072
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16932,7 +16932,7 @@ let allStars =
 				'y': - 0.4834,
 				'z': - 0.7826
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16957,7 +16957,7 @@ let allStars =
 				'y': 0.1055,
 				'z': 0.9915
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -16982,7 +16982,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.6684
 			},
-			'minZoom': 1.5417
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17007,7 +17007,7 @@ let allStars =
 				'y': - 0.9239,
 				'z': - 0.3576
 			},
-			'minZoom': 1.556
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17032,7 +17032,7 @@ let allStars =
 				'y': 0.993,
 				'z': - 0.1055
 			},
-			'minZoom': 1.556
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17057,7 +17057,7 @@ let allStars =
 				'y': 0.9181,
 				'z': - 0.3761
 			},
-			'minZoom': 1.556
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17082,7 +17082,7 @@ let allStars =
 				'y': - 0.2368,
 				'z': 0.9217
 			},
-			'minZoom': 1.556
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17107,7 +17107,7 @@ let allStars =
 				'y': 0.4575,
 				'z': - 0.0788
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17131,7 +17131,7 @@ let allStars =
 				'y': - 0.5196,
 				'z': - 0.1058
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17156,7 +17156,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.9544
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17181,7 +17181,7 @@ let allStars =
 				'y': - 0.438,
 				'z': 0.4796
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17206,7 +17206,7 @@ let allStars =
 				'y': - 0.8894,
 				'z': - 0.2234
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17231,7 +17231,7 @@ let allStars =
 				'y': - 0.827,
 				'z': 0.5338
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17256,7 +17256,7 @@ let allStars =
 				'y': - 0.54,
 				'z': - 0.8315
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17281,7 +17281,7 @@ let allStars =
 				'y': 0.0863,
 				'z': 0.2162
 			},
-			'minZoom': 1.5704
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17305,7 +17305,7 @@ let allStars =
 				'y': 0.5775,
 				'z': 0.8009
 			},
-			'minZoom': 1.5849
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17330,7 +17330,7 @@ let allStars =
 				'y': - 0.1169,
 				'z': 0.0987
 			},
-			'minZoom': 1.5849
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17355,7 +17355,7 @@ let allStars =
 				'y': 0.174,
 				'z': - 0.3225
 			},
-			'minZoom': 1.5849
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17380,7 +17380,7 @@ let allStars =
 				'y': - 0.143,
 				'z': 0.8922
 			},
-			'minZoom': 1.5849
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17430,7 +17430,7 @@ let allStars =
 				'y': 0.3644,
 				'z': - 0.931
 			},
-			'minZoom': 1.5849
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17480,7 +17480,7 @@ let allStars =
 				'y': 0.7028,
 				'z': 0.5246
 			},
-			'minZoom': 1.5996
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17530,7 +17530,7 @@ let allStars =
 				'y': 0.9187,
 				'z': 0.3714
 			},
-			'minZoom': 1.5996
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17555,7 +17555,7 @@ let allStars =
 				'y': 0.3657,
 				'z': 0.0046
 			},
-			'minZoom': 1.5996
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17580,7 +17580,7 @@ let allStars =
 				'y': - 0.0712,
 				'z': 0.9038
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17605,7 +17605,7 @@ let allStars =
 				'y': 0.1404,
 				'z': - 0.3682
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17629,7 +17629,7 @@ let allStars =
 				'y': - 0.3599,
 				'z': - 0.6328
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17654,7 +17654,7 @@ let allStars =
 				'y': 0.5093,
 				'z': 0.4206
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17679,7 +17679,7 @@ let allStars =
 				'y': - 0.1864,
 				'z': - 0.7536
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17704,7 +17704,7 @@ let allStars =
 				'y': - 1,
 				'z': - 0.0045
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17728,7 +17728,7 @@ let allStars =
 				'y': - 0.3609,
 				'z': - 0.2105
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17753,7 +17753,7 @@ let allStars =
 				'y': 0.1777,
 				'z': 0.9759
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17778,7 +17778,7 @@ let allStars =
 				'y': - 0.3631,
 				'z': - 0.8621
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17803,7 +17803,7 @@ let allStars =
 				'y': - 0.3742,
 				'z': 0.2973
 			},
-			'minZoom': 1.6144
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -17828,7 +17828,7 @@ let allStars =
 				'y': - 0.9679,
 				'z': - 0.139
 			},
-			'minZoom': 1.6293
+			'minZoom': 1.5086
 		}
 	},
 	{
@@ -17853,7 +17853,7 @@ let allStars =
 				'y': - 0.3638,
 				'z': 0.5981
 			},
-			'minZoom': 1.6293
+			'minZoom': 1.5086
 		}
 	},
 	{
@@ -17878,7 +17878,7 @@ let allStars =
 				'y': 0,
 				'z': 0.1312
 			},
-			'minZoom': 1.6444
+			'minZoom': 1.5226
 		}
 	},
 	{
@@ -17928,7 +17928,7 @@ let allStars =
 				'y': 0.7347,
 				'z': 0.4466
 			},
-			'minZoom': 1.6444
+			'minZoom': 1.5226
 		}
 	},
 	{
@@ -17952,7 +17952,7 @@ let allStars =
 				'y': - 0.5732,
 				'z': 0.7906
 			},
-			'minZoom': 1.6444
+			'minZoom': 1.5226
 		}
 	},
 	{
@@ -17977,7 +17977,7 @@ let allStars =
 				'y': 0.3623,
 				'z': 0.9024
 			},
-			'minZoom': 1.6444
+			'minZoom': 1.5226
 		}
 	},
 	{
@@ -18002,7 +18002,7 @@ let allStars =
 				'y': - 0.3333,
 				'z': - 0.9428
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18026,7 +18026,7 @@ let allStars =
 				'y': - 0.1839,
 				'z': 0.941
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18051,7 +18051,7 @@ let allStars =
 				'y': - 0.1089,
 				'z': 0.9718
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18076,7 +18076,7 @@ let allStars =
 				'y': 0.2321,
 				'z': 0.9707
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18101,7 +18101,7 @@ let allStars =
 				'y': - 0.3685,
 				'z': 0.3561
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18125,7 +18125,7 @@ let allStars =
 				'y': 0.406,
 				'z': 0.2373
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18150,7 +18150,7 @@ let allStars =
 				'y': 0.427,
 				'z': - 0.8639
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18175,7 +18175,7 @@ let allStars =
 				'y': - 0.5368,
 				'z': - 0.6301
 			},
-			'minZoom': 1.6596
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18225,7 +18225,7 @@ let allStars =
 				'y': 0.1741,
 				'z': 0.7359
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18250,7 +18250,7 @@ let allStars =
 				'y': - 0.2769,
 				'z': 0.7545
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18275,7 +18275,7 @@ let allStars =
 				'y': - 0.6505,
 				'z': - 0.5746
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18300,7 +18300,7 @@ let allStars =
 				'y': - 0.9108,
 				'z': - 0.1605
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18325,7 +18325,7 @@ let allStars =
 				'y': - 0.0725,
 				'z': - 0.6353
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18350,7 +18350,7 @@ let allStars =
 				'y': - 0.9887,
 				'z': 0.004
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18375,7 +18375,7 @@ let allStars =
 				'y': 0.6196,
 				'z': 0.7547
 			},
-			'minZoom': 1.6749
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18400,7 +18400,7 @@ let allStars =
 				'y': - 0.7036,
 				'z': - 0.6988
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18424,7 +18424,7 @@ let allStars =
 				'y': - 0.7006,
 				'z': 0.2029
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18449,7 +18449,7 @@ let allStars =
 				'y': - 0.3462,
 				'z': - 0.7371
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18474,7 +18474,7 @@ let allStars =
 				'y': 0.3591,
 				'z': 0.0104
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18499,7 +18499,7 @@ let allStars =
 				'y': - 0.1399,
 				'z': 0.0807
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18524,7 +18524,7 @@ let allStars =
 				'y': 0.8845,
 				'z': 0.0292
 			},
-			'minZoom': 1.6904
+			'minZoom': 1.5652
 		}
 	},
 	{
@@ -18548,7 +18548,7 @@ let allStars =
 				'y': 0.9002,
 				'z': - 0.0646
 			},
-			'minZoom': 1.7061
+			'minZoom': 1.5797
 		}
 	},
 	{
@@ -18573,7 +18573,7 @@ let allStars =
 				'y': 0.1757,
 				'z': - 0.8635
 			},
-			'minZoom': 1.7061
+			'minZoom': 1.5797
 		}
 	},
 	{
@@ -18597,7 +18597,7 @@ let allStars =
 				'y': 0.5584,
 				'z': 0.4476
 			},
-			'minZoom': 1.7061
+			'minZoom': 1.5797
 		}
 	},
 	{
@@ -18648,7 +18648,7 @@ let allStars =
 				'y': 0.1635,
 				'z': - 0.9116
 			},
-			'minZoom': 1.7061
+			'minZoom': 1.5797
 		}
 	},
 	{
@@ -18699,7 +18699,7 @@ let allStars =
 				'y': 0.7037,
 				'z': 0.5047
 			},
-			'minZoom': 1.7061
+			'minZoom': 1.5797
 		}
 	},
 	{
@@ -18749,7 +18749,7 @@ let allStars =
 				'y': 0.5049,
 				'z': - 0.7451
 			},
-			'minZoom': 1.7219
+			'minZoom': 1.5943
 		}
 	},
 	{
@@ -18774,7 +18774,7 @@ let allStars =
 				'y': 0.9807,
 				'z': - 0.0694
 			},
-			'minZoom': 1.7219
+			'minZoom': 1.5943
 		}
 	},
 	{
@@ -18799,7 +18799,7 @@ let allStars =
 				'y': 0.1659,
 				'z': - 0.2815
 			},
-			'minZoom': 1.7378
+			'minZoom': 1.6091
 		}
 	},
 	{
@@ -18823,7 +18823,7 @@ let allStars =
 				'y': 0.3516,
 				'z': 0.172
 			},
-			'minZoom': 1.7378
+			'minZoom': 1.6091
 		}
 	},
 	{
@@ -18847,7 +18847,7 @@ let allStars =
 				'y': - 0.645,
 				'z': - 0.3869
 			},
-			'minZoom': 1.7378
+			'minZoom': 1.6091
 		}
 	},
 	{
@@ -18872,7 +18872,7 @@ let allStars =
 				'y': 0.991,
 				'z': 0.0578
 			},
-			'minZoom': 1.7539
+			'minZoom': 1.624
 		}
 	},
 	{
@@ -18896,7 +18896,7 @@ let allStars =
 				'y': - 0.792,
 				'z': 0.5929
 			},
-			'minZoom': 1.7539
+			'minZoom': 1.624
 		}
 	},
 	{
@@ -18921,7 +18921,7 @@ let allStars =
 				'y': - 0.0885,
 				'z': 0.9443
 			},
-			'minZoom': 1.7539
+			'minZoom': 1.624
 		}
 	},
 	{
@@ -18946,7 +18946,7 @@ let allStars =
 				'y': - 0.5775,
 				'z': 0.7959
 			},
-			'minZoom': 1.7701
+			'minZoom': 1.639
 		}
 	},
 	{
@@ -18971,7 +18971,7 @@ let allStars =
 				'y': 0.6303,
 				'z': - 0.5587
 			},
-			'minZoom': 1.7701
+			'minZoom': 1.639
 		}
 	},
 	{
@@ -19021,7 +19021,7 @@ let allStars =
 				'y': 0.6956,
 				'z': 0.66
 			},
-			'minZoom': 1.7701
+			'minZoom': 1.639
 		}
 	},
 	{
@@ -19045,7 +19045,7 @@ let allStars =
 				'y': 0.7541,
 				'z': 0.3648
 			},
-			'minZoom': 1.7701
+			'minZoom': 1.639
 		}
 	},
 	{
@@ -19069,7 +19069,7 @@ let allStars =
 				'y': - 0.865,
 				'z': 0.2409
 			},
-			'minZoom': 1.7865
+			'minZoom': 1.6542
 		}
 	},
 	{
@@ -19094,7 +19094,7 @@ let allStars =
 				'y': 0.1607,
 				'z': - 0.8177
 			},
-			'minZoom': 1.7865
+			'minZoom': 1.6542
 		}
 	},
 	{
@@ -19119,7 +19119,7 @@ let allStars =
 				'y': 0.2826,
 				'z': - 0.5764
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19143,7 +19143,7 @@ let allStars =
 				'y': 0.5117,
 				'z': 0.2196
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19167,7 +19167,7 @@ let allStars =
 				'y': - 0.3806,
 				'z': 0.0743
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19192,7 +19192,7 @@ let allStars =
 				'y': - 0.3229,
 				'z': 0.8333
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19217,7 +19217,7 @@ let allStars =
 				'y': 0,
 				'z': 0.922
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19242,7 +19242,7 @@ let allStars =
 				'y': 0.374,
 				'z': - 0.9034
 			},
-			'minZoom': 1.803
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19267,7 +19267,7 @@ let allStars =
 				'y': - 0.16,
 				'z': - 0.9419
 			},
-			'minZoom': 1.8197
+			'minZoom': 1.6849
 		}
 	},
 	{
@@ -19292,7 +19292,7 @@ let allStars =
 				'y': 0.3205,
 				'z': - 0.0701
 			},
-			'minZoom': 1.8197
+			'minZoom': 1.6849
 		}
 	},
 	{
@@ -19343,7 +19343,7 @@ let allStars =
 				'y': - 0.7691,
 				'z': - 0.0693
 			},
-			'minZoom': 1.8197
+			'minZoom': 1.6849
 		}
 	},
 	{
@@ -19367,7 +19367,7 @@ let allStars =
 				'y': 0.2778,
 				'z': - 0.1223
 			},
-			'minZoom': 1.8197
+			'minZoom': 1.6849
 		}
 	},
 	{
@@ -19392,7 +19392,7 @@ let allStars =
 				'y': 0.5526,
 				'z': - 0.8045
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19417,7 +19417,7 @@ let allStars =
 				'y': - 0.9015,
 				'z': 0.2171
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19442,7 +19442,7 @@ let allStars =
 				'y': - 0.9774,
 				'z': - 0.0384
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19491,7 +19491,7 @@ let allStars =
 				'y': 0.5547,
 				'z': - 0.8092
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19515,7 +19515,7 @@ let allStars =
 				'y': - 0.8426,
 				'z': 0.5049
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19540,7 +19540,7 @@ let allStars =
 				'y': 0.4289,
 				'z': - 0.8618
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19564,7 +19564,7 @@ let allStars =
 				'y': 0.7687,
 				'z': 0.2719
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19589,7 +19589,7 @@ let allStars =
 				'y': - 0.7393,
 				'z': - 0.3089
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19614,7 +19614,7 @@ let allStars =
 				'y': - 0.0911,
 				'z': 0.0605
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19639,7 +19639,7 @@ let allStars =
 				'y': - 0.2261,
 				'z': 0.7305
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19664,7 +19664,7 @@ let allStars =
 				'y': 0.7885,
 				'z': 0.4597
 			},
-			'minZoom': 1.8365
+			'minZoom': 1.7005
 		}
 	},
 	{
@@ -19689,7 +19689,7 @@ let allStars =
 				'y': - 0.3936,
 				'z': - 0.0389
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19714,7 +19714,7 @@ let allStars =
 				'y': - 0.3826,
 				'z': 0.7999
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19739,7 +19739,7 @@ let allStars =
 				'y': 0.43,
 				'z': 0.0628
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19764,7 +19764,7 @@ let allStars =
 				'y': - 0.1709,
 				'z': 0.347
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19789,7 +19789,7 @@ let allStars =
 				'y': - 0.4915,
 				'z': 0.8708
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19814,7 +19814,7 @@ let allStars =
 				'y': - 0.1524,
 				'z': - 0.4289
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19839,7 +19839,7 @@ let allStars =
 				'y': - 0.4603,
 				'z': - 0.2986
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19863,7 +19863,7 @@ let allStars =
 				'y': - 0.3205,
 				'z': 0.7317
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19888,7 +19888,7 @@ let allStars =
 				'y': - 0.3938,
 				'z': 0.4574
 			},
-			'minZoom': 1.8535
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19912,7 +19912,7 @@ let allStars =
 				'y': - 0.0588,
 				'z': - 0.6471
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -19937,7 +19937,7 @@ let allStars =
 				'y': 0.3744,
 				'z': - 0.9113
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -19962,7 +19962,7 @@ let allStars =
 				'y': 0.9877,
 				'z': 0.0293
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -19987,7 +19987,7 @@ let allStars =
 				'y': 0.8105,
 				'z': 0.2274
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -20012,7 +20012,7 @@ let allStars =
 				'y': - 0.6945,
 				'z': - 0.2868
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -20037,7 +20037,7 @@ let allStars =
 				'y': - 0.0703,
 				'z': - 0.9524
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -20062,7 +20062,7 @@ let allStars =
 				'y': - 0.5396,
 				'z': - 0.5379
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.7321
 		}
 	},
 	{
@@ -20086,7 +20086,7 @@ let allStars =
 				'y': - 0.806,
 				'z': - 0.446
 			},
-			'minZoom': 1.8707
+			'minZoom': 1.8
 		}
 	},
 	{
@@ -20110,7 +20110,7 @@ let allStars =
 				'y': 0.7298,
 				'z': 0.553
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20135,7 +20135,7 @@ let allStars =
 				'y': - 0.3541,
 				'z': - 0.7686
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20160,7 +20160,7 @@ let allStars =
 				'y': 0.2065,
 				'z': - 0.9278
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20184,7 +20184,7 @@ let allStars =
 				'y': 0.292,
 				'z': 0.9561
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20208,7 +20208,7 @@ let allStars =
 				'y': 0.7368,
 				'z': 0.5379
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20233,7 +20233,7 @@ let allStars =
 				'y': 0.5491,
 				'z': - 0.2623
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20258,7 +20258,7 @@ let allStars =
 				'y': 0.4006,
 				'z': 0.061
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20282,7 +20282,7 @@ let allStars =
 				'y': - 0.3766,
 				'z': 0.2655
 			},
-			'minZoom': 1.888
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20307,7 +20307,7 @@ let allStars =
 				'y': 0.3552,
 				'z': - 0.8499
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20332,7 +20332,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.4365
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20357,7 +20357,7 @@ let allStars =
 				'y': 0.8139,
 				'z': - 0.2715
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20382,7 +20382,7 @@ let allStars =
 				'y': 0.6262,
 				'z': 0.5704
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20406,7 +20406,7 @@ let allStars =
 				'y': - 0.7314,
 				'z': 0.5237
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20431,7 +20431,7 @@ let allStars =
 				'y': 0.5484,
 				'z': - 0.7037
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20456,7 +20456,7 @@ let allStars =
 				'y': - 0.4008,
 				'z': - 0.8804
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20481,7 +20481,7 @@ let allStars =
 				'y': 0.3559,
 				'z': 0.4344
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20505,7 +20505,7 @@ let allStars =
 				'y': 0.1524,
 				'z': 0.0262
 			},
-			'minZoom': 1.9055
+			'minZoom': 1.7643
 		}
 	},
 	{
@@ -20530,7 +20530,7 @@ let allStars =
 				'y': - 0.1927,
 				'z': 0.4008
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20555,7 +20555,7 @@ let allStars =
 				'y': 0.379,
 				'z': 0.9029
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20580,7 +20580,7 @@ let allStars =
 				'y': 0.5114,
 				'z': - 0.0682
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20605,7 +20605,7 @@ let allStars =
 				'y': - 0.557,
 				'z': - 0.83
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20630,7 +20630,7 @@ let allStars =
 				'y': 0,
 				'z': 0.3603
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20655,7 +20655,7 @@ let allStars =
 				'y': - 0.246,
 				'z': - 0.9692
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20680,7 +20680,7 @@ let allStars =
 				'y': - 0.552,
 				'z': - 0.8153
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20704,7 +20704,7 @@ let allStars =
 				'y': - 0.3736,
 				'z': 0.2413
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20729,7 +20729,7 @@ let allStars =
 				'y': 0.8184,
 				'z': - 0.3189
 			},
-			'minZoom': 1.9231
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20778,7 +20778,7 @@ let allStars =
 				'y': 0.389,
 				'z': - 0.1029
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20803,7 +20803,7 @@ let allStars =
 				'y': 0.7123,
 				'z': - 0.0379
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20828,7 +20828,7 @@ let allStars =
 				'y': - 0.6051,
 				'z': - 0.5078
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20853,7 +20853,7 @@ let allStars =
 				'y': - 0.6771,
 				'z': - 0.6768
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20878,7 +20878,7 @@ let allStars =
 				'y': - 0.32,
 				'z': 0.9172
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20902,7 +20902,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.1371
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20926,7 +20926,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.8177
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20951,7 +20951,7 @@ let allStars =
 				'y': 0.7662,
 				'z': 0.0783
 			},
-			'minZoom': 1.9409
+			'minZoom': 1.7971
 		}
 	},
 	{
@@ -20976,7 +20976,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.928
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21000,7 +21000,7 @@ let allStars =
 				'y': - 0.11,
 				'z': 0.9768
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21025,7 +21025,7 @@ let allStars =
 				'y': - 0.541,
 				'z': 0.2676
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21050,7 +21050,7 @@ let allStars =
 				'y': - 0.1869,
 				'z': 0.3149
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21075,7 +21075,7 @@ let allStars =
 				'y': - 0.8289,
 				'z': 0.0151
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21100,7 +21100,7 @@ let allStars =
 				'y': - 0.5396,
 				'z': - 0.7956
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21124,7 +21124,7 @@ let allStars =
 				'y': 0.7071,
 				'z': 0.4158
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21149,7 +21149,7 @@ let allStars =
 				'y': - 0.6044,
 				'z': 0.6055
 			},
-			'minZoom': 1.9588
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21201,7 +21201,7 @@ let allStars =
 				'y': 0.5285,
 				'z': - 0.1725
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21226,7 +21226,7 @@ let allStars =
 				'y': - 0.382,
 				'z': - 0.6233
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21251,7 +21251,7 @@ let allStars =
 				'y': 0.5782,
 				'z': 0.6005
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21275,7 +21275,7 @@ let allStars =
 				'y': - 0.8913,
 				'z': 0.0758
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21300,7 +21300,7 @@ let allStars =
 				'y': - 0.9238,
 				'z': - 0.3795
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21324,7 +21324,7 @@ let allStars =
 				'y': 0.5524,
 				'z': 0.4828
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21374,7 +21374,7 @@ let allStars =
 				'y': 0.9699,
 				'z': 0.2435
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21398,7 +21398,7 @@ let allStars =
 				'y': 0.4066,
 				'z': - 0.4165
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21423,7 +21423,7 @@ let allStars =
 				'y': - 0.6169,
 				'z': - 0.5948
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21448,7 +21448,7 @@ let allStars =
 				'y': - 0.1873,
 				'z': 0.9628
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21473,7 +21473,7 @@ let allStars =
 				'y': 0.9022,
 				'z': - 0.0537
 			},
-			'minZoom': 1.977
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21498,7 +21498,7 @@ let allStars =
 				'y': 0.1924,
 				'z': - 0.8494
 			},
-			'minZoom': 1.9953
+			'minZoom': 1.8475
 		}
 	},
 	{
@@ -21522,7 +21522,7 @@ let allStars =
 				'y': - 0.9806,
 				'z': - 0.1386
 			},
-			'minZoom': 1.9953
+			'minZoom': 1.8475
 		}
 	},
 	{
@@ -21548,7 +21548,7 @@ let allStars =
 				'y': - 0.519,
 				'z': - 0.5642
 			},
-			'minZoom': 1.9953
+			'minZoom': 1.8475
 		}
 	},
 	{
@@ -21573,7 +21573,7 @@ let allStars =
 				'y': - 0.077,
 				'z': - 0.9888
 			},
-			'minZoom': 1.9953
+			'minZoom': 1.8475
 		}
 	},
 	{
@@ -21598,7 +21598,7 @@ let allStars =
 				'y': 0.4418,
 				'z': 0.2572
 			},
-			'minZoom': 1.9953
+			'minZoom': 1.8475
 		}
 	},
 	{
@@ -21623,7 +21623,7 @@ let allStars =
 				'y': - 0.5232,
 				'z': 0.4561
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21648,7 +21648,7 @@ let allStars =
 				'y': 0.6701,
 				'z': 0.1417
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21673,7 +21673,7 @@ let allStars =
 				'y': - 0.2487,
 				'z': 0.8229
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21698,7 +21698,7 @@ let allStars =
 				'y': 0.6685,
 				'z': 0.7155
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21723,7 +21723,7 @@ let allStars =
 				'y': - 0.1299,
 				'z': - 0.6888
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21748,7 +21748,7 @@ let allStars =
 				'y': - 0.3331,
 				'z': - 0.1215
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21772,7 +21772,7 @@ let allStars =
 				'y': 0.54,
 				'z': - 0.6517
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21797,7 +21797,7 @@ let allStars =
 				'y': 0.9007,
 				'z': 0.1393
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21822,7 +21822,7 @@ let allStars =
 				'y': - 0.6514,
 				'z': - 0.7309
 			},
-			'minZoom': 2.0137
+			'minZoom': 1.8646
 		}
 	},
 	{
@@ -21846,7 +21846,7 @@ let allStars =
 				'y': - 0.1279,
 				'z': - 0.988
 			},
-			'minZoom': 2.0324
+			'minZoom': 1.8818
 		}
 	},
 	{
@@ -21871,7 +21871,7 @@ let allStars =
 				'y': - 0.1368,
 				'z': - 0.8684
 			},
-			'minZoom': 2.0324
+			'minZoom': 1.8818
 		}
 	},
 	{
@@ -21896,7 +21896,7 @@ let allStars =
 				'y': - 0.1697,
 				'z': - 0.3012
 			},
-			'minZoom': 2.0324
+			'minZoom': 1.8818
 		}
 	},
 	{
@@ -21921,7 +21921,7 @@ let allStars =
 				'y': 0.8215,
 				'z': 0.3295
 			},
-			'minZoom': 2.0324
+			'minZoom': 1.8818
 		}
 	},
 	{
@@ -21946,7 +21946,7 @@ let allStars =
 				'y': 0.7468,
 				'z': - 0.5759
 			},
-			'minZoom': 2.0324
+			'minZoom': 1.8818
 		}
 	},
 	{
@@ -21971,7 +21971,7 @@ let allStars =
 				'y': - 0.7217,
 				'z': - 0.6552
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -21995,7 +21995,7 @@ let allStars =
 				'y': - 0.5585,
 				'z': - 0.2785
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22019,7 +22019,7 @@ let allStars =
 				'y': - 0.4948,
 				'z': 0.7997
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -22043,7 +22043,7 @@ let allStars =
 				'y': - 0.5408,
 				'z': 0.8195
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22068,7 +22068,7 @@ let allStars =
 				'y': - 0.4939,
 				'z': 0.3495
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22093,7 +22093,7 @@ let allStars =
 				'y': 0.8544,
 				'z': - 0.1096
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22118,7 +22118,7 @@ let allStars =
 				'y': 0.7629,
 				'z': - 0.2485
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22143,7 +22143,7 @@ let allStars =
 				'y': 0.1573,
 				'z': - 0.2869
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22168,7 +22168,7 @@ let allStars =
 				'y': 0.9974,
 				'z': - 0.0713
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22193,7 +22193,7 @@ let allStars =
 				'y': - 0.5267,
 				'z': - 0.599
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22243,7 +22243,7 @@ let allStars =
 				'y': 0.6908,
 				'z': 0.6241
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22268,7 +22268,7 @@ let allStars =
 				'y': 0.0421,
 				'z': - 0.7188
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22292,7 +22292,7 @@ let allStars =
 				'y': 0.1853,
 				'z': 0.1435
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22316,7 +22316,7 @@ let allStars =
 				'y': 0.5301,
 				'z': 0.5997
 			},
-			'minZoom': 2.0512
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22341,7 +22341,7 @@ let allStars =
 				'y': - 0.8816,
 				'z': 0.0571
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22366,7 +22366,7 @@ let allStars =
 				'y': - 0.6653,
 				'z': 0.2933
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22391,7 +22391,7 @@ let allStars =
 				'y': 0.2653,
 				'z': 0.3953
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22415,7 +22415,7 @@ let allStars =
 				'y': - 0.3705,
 				'z': - 0.762
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22440,7 +22440,7 @@ let allStars =
 				'y': - 0.7035,
 				'z': 0.4237
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22465,7 +22465,7 @@ let allStars =
 				'y': - 0.7862,
 				'z': 0.5835
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22489,7 +22489,7 @@ let allStars =
 				'y': 0.6111,
 				'z': 0.7285
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22514,7 +22514,7 @@ let allStars =
 				'y': - 0.3567,
 				'z': 0.6714
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22563,7 +22563,7 @@ let allStars =
 				'y': 0.1174,
 				'z': - 0.3047
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22588,7 +22588,7 @@ let allStars =
 				'y': 0.1637,
 				'z': - 0.7593
 			},
-			'minZoom': 2.0701
+			'minZoom': 1.9168
 		}
 	},
 	{
@@ -22639,7 +22639,7 @@ let allStars =
 				'y': - 0.4535,
 				'z': 0.3275
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22664,7 +22664,7 @@ let allStars =
 				'y': - 0.373,
 				'z': 0.2679
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22689,7 +22689,7 @@ let allStars =
 				'y': - 0.3813,
 				'z': 0.808
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22714,7 +22714,7 @@ let allStars =
 				'y': 0.1942,
 				'z': 0.2619
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22739,7 +22739,7 @@ let allStars =
 				'y': - 0.7069,
 				'z': 0.2782
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22764,7 +22764,7 @@ let allStars =
 				'y': - 0.2877,
 				'z': 0.6525
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22789,7 +22789,7 @@ let allStars =
 				'y': 0.3226,
 				'z': - 0.7885
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22814,7 +22814,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.2458
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22839,7 +22839,7 @@ let allStars =
 				'y': 0.9127,
 				'z': 0.3983
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22864,7 +22864,7 @@ let allStars =
 				'y': 0,
 				'z': 0.6025
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22888,7 +22888,7 @@ let allStars =
 				'y': 0.7702,
 				'z': 0.0094
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22913,7 +22913,7 @@ let allStars =
 				'y': 0.1948,
 				'z': 0.5164
 			},
-			'minZoom': 2.0893
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22937,7 +22937,7 @@ let allStars =
 				'y': - 0.1442,
 				'z': 0.9819
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -22962,7 +22962,7 @@ let allStars =
 				'y': - 0.3129,
 				'z': 0.1506
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -22986,7 +22986,7 @@ let allStars =
 				'y': - 0.7772,
 				'z': 0.3183
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -23011,7 +23011,7 @@ let allStars =
 				'y': 0.3806,
 				'z': 0.9233
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -23036,7 +23036,7 @@ let allStars =
 				'y': - 0.7536,
 				'z': 0.1416
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -23061,7 +23061,7 @@ let allStars =
 				'y': - 0.6792,
 				'z': - 0.6941
 			},
-			'minZoom': 2.1086
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -23086,7 +23086,7 @@ let allStars =
 				'y': 0.3808,
 				'z': 0.8915
 			},
-			'minZoom': 2.1281
+			'minZoom': 1.9705
 		}
 	},
 	{
@@ -23111,7 +23111,7 @@ let allStars =
 				'y': - 0.7308,
 				'z': - 0.4444
 			},
-			'minZoom': 2.1281
+			'minZoom': 1.9705
 		}
 	},
 	{
@@ -23135,7 +23135,7 @@ let allStars =
 				'y': - 0.6621,
 				'z': - 0.7354
 			},
-			'minZoom': 2.1281
+			'minZoom': 1.9705
 		}
 	},
 	{
@@ -23160,7 +23160,7 @@ let allStars =
 				'y': 0.0414,
 				'z': - 0.6823
 			},
-			'minZoom': 2.1281
+			'minZoom': 1.9705
 		}
 	},
 	{
@@ -23184,7 +23184,7 @@ let allStars =
 				'y': 0.7067,
 				'z': 0.4737
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23209,7 +23209,7 @@ let allStars =
 				'y': 0.8201,
 				'z': 0.195
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23233,7 +23233,7 @@ let allStars =
 				'y': - 0.5538,
 				'z': 0.0453
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23258,7 +23258,7 @@ let allStars =
 				'y': 0.183,
 				'z': 0.0481
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23283,7 +23283,7 @@ let allStars =
 				'y': 0.2283,
 				'z': - 0.5144
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23308,7 +23308,7 @@ let allStars =
 				'y': 0.7756,
 				'z': 0.3872
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23359,7 +23359,7 @@ let allStars =
 				'y': 0.4892,
 				'z': - 0.8652
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23409,7 +23409,7 @@ let allStars =
 				'y': 0.9844,
 				'z': - 0.169
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23433,7 +23433,7 @@ let allStars =
 				'y': - 0.8191,
 				'z': - 0.5582
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23457,7 +23457,7 @@ let allStars =
 				'y': - 0.5551,
 				'z': 0.4066
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23482,7 +23482,7 @@ let allStars =
 				'y': 0.1582,
 				'z': - 0.1976
 			},
-			'minZoom': 2.1478
+			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23506,7 +23506,7 @@ let allStars =
 				'y': - 0.9257,
 				'z': 0.3782
 			},
-			'minZoom': 2.1677
+			'minZoom': 2.0071
 		}
 	},
 	{
@@ -23531,7 +23531,7 @@ let allStars =
 				'y': - 0.4065,
 				'z': - 0.9023
 			},
-			'minZoom': 2.1677
+			'minZoom': 2.0071
 		}
 	},
 	{
@@ -23556,7 +23556,7 @@ let allStars =
 				'y': 0,
 				'z': 0.968
 			},
-			'minZoom': 2.1677
+			'minZoom': 2.0071
 		}
 	},
 	{
@@ -23581,7 +23581,7 @@ let allStars =
 				'y': 0.2152,
 				'z': 0.7063
 			},
-			'minZoom': 2.1677
+			'minZoom': 2.0071
 		}
 	},
 	{
@@ -23606,7 +23606,7 @@ let allStars =
 				'y': 0.7474,
 				'z': - 0.07
 			},
-			'minZoom': 2.1677
+			'minZoom': 2.0071
 		}
 	},
 	{
@@ -23631,7 +23631,7 @@ let allStars =
 				'y': - 0.1599,
 				'z': 0.82
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23656,7 +23656,7 @@ let allStars =
 				'y': - 0.1686,
 				'z': 0.2107
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23681,7 +23681,7 @@ let allStars =
 				'y': - 0.4689,
 				'z': - 0.8707
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23706,7 +23706,7 @@ let allStars =
 				'y': 0.3437,
 				'z': - 0.0522
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23731,7 +23731,7 @@ let allStars =
 				'y': 0.6112,
 				'z': - 0.353
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23756,7 +23756,7 @@ let allStars =
 				'y': - 0.5486,
 				'z': - 0.8338
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23781,7 +23781,7 @@ let allStars =
 				'y': 0.4281,
 				'z': - 0.4642
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23806,7 +23806,7 @@ let allStars =
 				'y': - 0.2459,
 				'z': 0.402
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23831,7 +23831,7 @@ let allStars =
 				'y': 0.1157,
 				'z': - 0.3666
 			},
-			'minZoom': 2.1878
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23855,7 +23855,7 @@ let allStars =
 				'y': - 0.7809,
 				'z': 0.4687
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23880,7 +23880,7 @@ let allStars =
 				'y': - 0.9728,
 				'z': - 0.0025
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23904,7 +23904,7 @@ let allStars =
 				'y': 0.4231,
 				'z': - 0.7606
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23928,7 +23928,7 @@ let allStars =
 				'y': - 0.8657,
 				'z': - 0.4564
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23953,7 +23953,7 @@ let allStars =
 				'y': - 0.4322,
 				'z': - 0.4192
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23978,7 +23978,7 @@ let allStars =
 				'y': 0.37,
 				'z': 0.063
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24002,7 +24002,7 @@ let allStars =
 				'y': 0,
 				'z': 0.0115
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24027,7 +24027,7 @@ let allStars =
 				'y': 0.3951,
 				'z': - 0.6345
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24052,7 +24052,7 @@ let allStars =
 				'y': - 0.7896,
 				'z': 0.1634
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24077,7 +24077,7 @@ let allStars =
 				'y': 0.4977,
 				'z': 0.0334
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24102,7 +24102,7 @@ let allStars =
 				'y': - 0.6485,
 				'z': - 0.6581
 			},
-			'minZoom': 2.208
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -24152,7 +24152,7 @@ let allStars =
 				'y': - 0.8284,
 				'z': - 0.4263
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24176,7 +24176,7 @@ let allStars =
 				'y': - 0.5795,
 				'z': - 0.7115
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24201,7 +24201,7 @@ let allStars =
 				'y': - 0.8687,
 				'z': - 0.4908
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24226,7 +24226,7 @@ let allStars =
 				'y': 0.6915,
 				'z': 0.2644
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24251,7 +24251,7 @@ let allStars =
 				'y': - 0.9721,
 				'z': 0.0316
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24276,7 +24276,7 @@ let allStars =
 				'y': 0.7603,
 				'z': - 0.5251
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24300,7 +24300,7 @@ let allStars =
 				'y': 0.8295,
 				'z': - 0.5377
 			},
-			'minZoom': 2.2284
+			'minZoom': 2.0634
 		}
 	},
 	{
@@ -24325,7 +24325,7 @@ let allStars =
 				'y': 0.4495,
 				'z': 0.8932
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24350,7 +24350,7 @@ let allStars =
 				'y': 0.824,
 				'z': - 0.5187
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24375,7 +24375,7 @@ let allStars =
 				'y': - 0.4722,
 				'z': 0.5484
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24400,7 +24400,7 @@ let allStars =
 				'y': 0.6884,
 				'z': - 0.7091
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24425,7 +24425,7 @@ let allStars =
 				'y': - 0.3642,
 				'z': - 0.6687
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24450,7 +24450,7 @@ let allStars =
 				'y': - 0.8744,
 				'z': 0.402
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24474,7 +24474,7 @@ let allStars =
 				'y': - 0.5669,
 				'z': 0.7506
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24498,7 +24498,7 @@ let allStars =
 				'y': - 0.8546,
 				'z': 0.1676
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24523,7 +24523,7 @@ let allStars =
 				'y': 0.5047,
 				'z': 0.1016
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24548,7 +24548,7 @@ let allStars =
 				'y': - 0.64,
 				'z': 0.7477
 			},
-			'minZoom': 2.2491
+			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24573,7 +24573,7 @@ let allStars =
 				'y': 0.0905,
 				'z': - 0.9625
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24597,7 +24597,7 @@ let allStars =
 				'y': - 0.1044,
 				'z': 0.9749
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24622,7 +24622,7 @@ let allStars =
 				'y': 0.7038,
 				'z': - 0.608
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24647,7 +24647,7 @@ let allStars =
 				'y': 0.5975,
 				'z': 0.2664
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24672,7 +24672,7 @@ let allStars =
 				'y': 0.8297,
 				'z': 0.5361
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24697,7 +24697,7 @@ let allStars =
 				'y': 0.5437,
 				'z': - 0.2806
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24747,7 +24747,7 @@ let allStars =
 				'y': 0.6579,
 				'z': - 0.0208
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24772,7 +24772,7 @@ let allStars =
 				'y': 0.9161,
 				'z': 0.0448
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24797,7 +24797,7 @@ let allStars =
 				'y': - 0.371,
 				'z': - 0.0417
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24821,7 +24821,7 @@ let allStars =
 				'y': 0.6245,
 				'z': 0.0072
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24846,7 +24846,7 @@ let allStars =
 				'y': 0.9224,
 				'z': - 0.205
 			},
-			'minZoom': 2.2699
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24870,7 +24870,7 @@ let allStars =
 				'y': 0.4399,
 				'z': 0.8954
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -24895,7 +24895,7 @@ let allStars =
 				'y': - 0.1797,
 				'z': 0.9754
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -24919,7 +24919,7 @@ let allStars =
 				'y': 0.4473,
 				'z': 0.7281
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -24944,7 +24944,7 @@ let allStars =
 				'y': - 0.0747,
 				'z': 0.6667
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -24969,7 +24969,7 @@ let allStars =
 				'y': - 0.6231,
 				'z': - 0.4797
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -24994,7 +24994,7 @@ let allStars =
 				'y': 0.164,
 				'z': - 0.9095
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -25019,7 +25019,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.1985
 			},
-			'minZoom': 2.2909
+			'minZoom': 2.1212
 		}
 	},
 	{
@@ -25043,7 +25043,7 @@ let allStars =
 				'y': - 0.8247,
 				'z': - 0.1865
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25068,7 +25068,7 @@ let allStars =
 				'y': - 0.5423,
 				'z': 0.2723
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25093,7 +25093,7 @@ let allStars =
 				'y': - 0.7885,
 				'z': - 0.2415
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25118,7 +25118,7 @@ let allStars =
 				'y': 0.7133,
 				'z': 0.6148
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25143,7 +25143,7 @@ let allStars =
 				'y': - 0.9096,
 				'z': - 0.1816
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25168,7 +25168,7 @@ let allStars =
 				'y': - 0.5958,
 				'z': 0.4666
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25193,7 +25193,7 @@ let allStars =
 				'y': 0.7466,
 				'z': 0.6625
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25217,7 +25217,7 @@ let allStars =
 				'y': - 0.3423,
 				'z': 0.4154
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25242,7 +25242,7 @@ let allStars =
 				'y': 0.7225,
 				'z': - 0.6908
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25266,7 +25266,7 @@ let allStars =
 				'y': 0.4976,
 				'z': 0.6892
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25315,7 +25315,7 @@ let allStars =
 				'y': - 0.705,
 				'z': 0.4659
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25339,7 +25339,7 @@ let allStars =
 				'y': 0.4854,
 				'z': 0.7387
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25363,7 +25363,7 @@ let allStars =
 				'y': 0.2979,
 				'z': - 0.6595
 			},
-			'minZoom': 2.3121
+			'minZoom': 2.1408
 		}
 	},
 	{
@@ -25388,7 +25388,7 @@ let allStars =
 				'y': - 0.8677,
 				'z': - 0.4443
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25412,7 +25412,7 @@ let allStars =
 				'y': 0.8463,
 				'z': 0.4567
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25437,7 +25437,7 @@ let allStars =
 				'y': 0.1949,
 				'z': - 0.3223
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25462,7 +25462,7 @@ let allStars =
 				'y': 0.4697,
 				'z': 0.7978
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25487,7 +25487,7 @@ let allStars =
 				'y': 0.7055,
 				'z': 0.6752
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25536,7 +25536,7 @@ let allStars =
 				'y': - 0.9231,
 				'z': - 0.1185
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25561,7 +25561,7 @@ let allStars =
 				'y': 0.9808,
 				'z': 0.1689
 			},
-			'minZoom': 2.3335
+			'minZoom': 2.1606
 		}
 	},
 	{
@@ -25586,7 +25586,7 @@ let allStars =
 				'y': - 0.831,
 				'z': - 0.552
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25611,7 +25611,7 @@ let allStars =
 				'y': 0.081,
 				'z': - 0.9814
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25635,7 +25635,7 @@ let allStars =
 				'y': 0.7553,
 				'z': 0.5871
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25660,7 +25660,7 @@ let allStars =
 				'y': - 0.5502,
 				'z': 0.7264
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25684,7 +25684,7 @@ let allStars =
 				'y': 0.8894,
 				'z': 0.4245
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25709,7 +25709,7 @@ let allStars =
 				'y': 0.4841,
 				'z': - 0.7111
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25734,7 +25734,7 @@ let allStars =
 				'y': - 0.8052,
 				'z': - 0.569
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25759,7 +25759,7 @@ let allStars =
 				'y': 0.627,
 				'z': - 0.7678
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25784,7 +25784,7 @@ let allStars =
 				'y': 0.8684,
 				'z': - 0.4616
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25808,7 +25808,7 @@ let allStars =
 				'y': 0.6884,
 				'z': 0.2963
 			},
-			'minZoom': 2.355
+			'minZoom': 2.1806
 		}
 	},
 	{
@@ -25833,7 +25833,7 @@ let allStars =
 				'y': - 0.5217,
 				'z': 0.8212
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25858,7 +25858,7 @@ let allStars =
 				'y': 0.9361,
 				'z': 0.0408
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25883,7 +25883,7 @@ let allStars =
 				'y': 0.5366,
 				'z': - 0.4821
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25907,7 +25907,7 @@ let allStars =
 				'y': 0.6569,
 				'z': - 0.4008
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25932,7 +25932,7 @@ let allStars =
 				'y': - 0.9618,
 				'z': - 0.2736
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25957,7 +25957,7 @@ let allStars =
 				'y': 0.5569,
 				'z': - 0.8298
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -25982,7 +25982,7 @@ let allStars =
 				'y': 0.5937,
 				'z': - 0.4481
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -26006,7 +26006,7 @@ let allStars =
 				'y': - 0.1395,
 				'z': - 0.8776
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -26030,7 +26030,7 @@ let allStars =
 				'y': 0.6388,
 				'z': 0.2617
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -26055,7 +26055,7 @@ let allStars =
 				'y': 0.4315,
 				'z': - 0.519
 			},
-			'minZoom': 2.3768
+			'minZoom': 2.2008
 		}
 	},
 	{
@@ -26080,7 +26080,7 @@ let allStars =
 				'y': - 0.3431,
 				'z': - 0.8772
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26105,7 +26105,7 @@ let allStars =
 				'y': - 0.7188,
 				'z': - 0.6582
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26130,7 +26130,7 @@ let allStars =
 				'y': 0.4164,
 				'z': 0.1652
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26155,7 +26155,7 @@ let allStars =
 				'y': - 0.6724,
 				'z': - 0.1429
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26180,7 +26180,7 @@ let allStars =
 				'y': - 0.5656,
 				'z': 0.669
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26205,7 +26205,7 @@ let allStars =
 				'y': 0,
 				'z': 0.9998
 			},
-			'minZoom': 2.3988
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26230,7 +26230,7 @@ let allStars =
 				'y': 0.5781,
 				'z': 0.5664
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26255,7 +26255,7 @@ let allStars =
 				'y': - 0.8087,
 				'z': - 0.566
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26279,7 +26279,7 @@ let allStars =
 				'y': - 0.4021,
 				'z': 0.2588
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26303,7 +26303,7 @@ let allStars =
 				'y': 0.3785,
 				'z': 0.0204
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26327,7 +26327,7 @@ let allStars =
 				'y': 0.7612,
 				'z': - 0.6446
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26352,7 +26352,7 @@ let allStars =
 				'y': - 0.7416,
 				'z': 0.6556
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26377,7 +26377,7 @@ let allStars =
 				'y': 0.68,
 				'z': - 0.0683
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26401,7 +26401,7 @@ let allStars =
 				'y': 0,
 				'z': 0.9259
 			},
-			'minZoom': 2.421
+			'minZoom': 2.2417
 		}
 	},
 	{
@@ -26426,7 +26426,7 @@ let allStars =
 				'y': 0,
 				'z': 0.0494
 			},
-			'minZoom': 2.4434
+			'minZoom': 2.2624
 		}
 	},
 	{
@@ -26450,7 +26450,7 @@ let allStars =
 				'y': 0.8033,
 				'z': - 0.5929
 			},
-			'minZoom': 2.4434
+			'minZoom': 2.2624
 		}
 	},
 	{
@@ -26475,7 +26475,7 @@ let allStars =
 				'y': 0.8032,
 				'z': - 0.4425
 			},
-			'minZoom': 2.4434
+			'minZoom': 2.2624
 		}
 	},
 	{
@@ -26500,7 +26500,7 @@ let allStars =
 				'y': 0.5323,
 				'z': - 0.5875
 			},
-			'minZoom': 2.4434
+			'minZoom': 2.2624
 		}
 	},
 	{
@@ -26524,7 +26524,7 @@ let allStars =
 				'y': 0.996,
 				'z': 0.088
 			},
-			'minZoom': 2.4434
+			'minZoom': 2.2624
 		}
 	},
 	{
@@ -26548,7 +26548,7 @@ let allStars =
 				'y': 0.548,
 				'z': 0.7894
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26572,7 +26572,7 @@ let allStars =
 				'y': - 0.9562,
 				'z': 0.2219
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26597,7 +26597,7 @@ let allStars =
 				'y': - 0.7655,
 				'z': 0.2342
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26622,7 +26622,7 @@ let allStars =
 				'y': 0.3083,
 				'z': - 0.6119
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26647,7 +26647,7 @@ let allStars =
 				'y': 0.5653,
 				'z': - 0.1139
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26672,7 +26672,7 @@ let allStars =
 				'y': 0,
 				'z': 0.809
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26697,7 +26697,7 @@ let allStars =
 				'y': - 0.5225,
 				'z': - 0.694
 			},
-			'minZoom': 2.466
+			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26721,7 +26721,7 @@ let allStars =
 				'y': - 0.5306,
 				'z': - 0.828
 			},
-			'minZoom': 2.4889
+			'minZoom': 2.3045
 		}
 	},
 	{
@@ -26745,7 +26745,7 @@ let allStars =
 				'y': - 0.1221,
 				'z': 0.967
 			},
-			'minZoom': 2.4889
+			'minZoom': 2.3045
 		}
 	},
 	{
@@ -26769,7 +26769,7 @@ let allStars =
 				'y': 0.2258,
 				'z': 0.9381
 			},
-			'minZoom': 2.4889
+			'minZoom': 2.3045
 		}
 	},
 	{
@@ -26793,7 +26793,7 @@ let allStars =
 				'y': - 0.5435,
 				'z': 0.2144
 			},
-			'minZoom': 2.4889
+			'minZoom': 2.3045
 		}
 	},
 	{
@@ -26817,7 +26817,7 @@ let allStars =
 				'y': 0.5159,
 				'z': 0.6826
 			},
-			'minZoom': 2.4889
+			'minZoom': 2.3045
 		}
 	},
 	{
@@ -26842,7 +26842,7 @@ let allStars =
 				'y': - 0.4702,
 				'z': 0.6453
 			},
-			'minZoom': 2.5119
+			'minZoom': 2.3258
 		}
 	},
 	{
@@ -26866,7 +26866,7 @@ let allStars =
 				'y': 0.1729,
 				'z': 0.0666
 			},
-			'minZoom': 2.5119
+			'minZoom': 2.3258
 		}
 	},
 	{
@@ -26890,7 +26890,7 @@ let allStars =
 				'y': 0.4355,
 				'z': - 0.3716
 			},
-			'minZoom': 2.5119
+			'minZoom': 2.3258
 		}
 	},
 	{
@@ -26915,7 +26915,7 @@ let allStars =
 				'y': 0.1372,
 				'z': 0.8682
 			},
-			'minZoom': 2.5119
+			'minZoom': 2.3258
 		}
 	},
 	{
@@ -26940,7 +26940,7 @@ let allStars =
 				'y': - 0.8068,
 				'z': - 0.0366
 			},
-			'minZoom': 2.5351
+			'minZoom': 2.3473
 		}
 	},
 	{
@@ -26965,7 +26965,7 @@ let allStars =
 				'y': 0.1704,
 				'z': - 0.4606
 			},
-			'minZoom': 2.5351
+			'minZoom': 2.3473
 		}
 	},
 	{
@@ -26989,7 +26989,7 @@ let allStars =
 				'y': - 0.7636,
 				'z': 0.5252
 			},
-			'minZoom': 2.5351
+			'minZoom': 2.3473
 		}
 	},
 	{
@@ -27014,7 +27014,7 @@ let allStars =
 				'y': 0.3957,
 				'z': - 0.0539
 			},
-			'minZoom': 2.5586
+			'minZoom': 2.3691
 		}
 	},
 	{
@@ -27039,7 +27039,7 @@ let allStars =
 				'y': 0.5082,
 				'z': 0.7823
 			},
-			'minZoom': 2.5586
+			'minZoom': 2.3691
 		}
 	},
 	{
@@ -27064,7 +27064,7 @@ let allStars =
 				'y': 0.8155,
 				'z': - 0.3631
 			},
-			'minZoom': 2.5823
+			'minZoom': 2.391
 		}
 	},
 	{
@@ -27114,7 +27114,7 @@ let allStars =
 				'y': 0.9075,
 				'z': 0.3824
 			},
-			'minZoom': 2.5823
+			'minZoom': 2.391
 		}
 	},
 	{
@@ -27139,7 +27139,7 @@ let allStars =
 				'y': - 0.1774,
 				'z': - 0.0069
 			},
-			'minZoom': 2.5823
+			'minZoom': 2.391
 		}
 	},
 	{
@@ -27164,7 +27164,7 @@ let allStars =
 				'y': - 0.4913,
 				'z': - 0.6021
 			},
-			'minZoom': 2.5823
+			'minZoom': 2.391
 		}
 	},
 	{
@@ -27189,7 +27189,7 @@ let allStars =
 				'y': - 0.3047,
 				'z': 0.9521
 			},
-			'minZoom': 2.6062
+			'minZoom': 2.4131
 		}
 	},
 	{
@@ -27214,7 +27214,7 @@ let allStars =
 				'y': 0.541,
 				'z': 0.6703
 			},
-			'minZoom': 2.6062
+			'minZoom': 2.4131
 		}
 	},
 	{
@@ -27239,7 +27239,7 @@ let allStars =
 				'y': 0.2826,
 				'z': 0.2656
 			},
-			'minZoom': 2.6062
+			'minZoom': 2.4131
 		}
 	},
 	{
@@ -27263,7 +27263,7 @@ let allStars =
 				'y': - 0.9095,
 				'z': 0.0952
 			},
-			'minZoom': 2.6303
+			'minZoom': 2.4354
 		}
 	},
 	{
@@ -27288,7 +27288,7 @@ let allStars =
 				'y': - 0.9792,
 				'z': - 0.1981
 			},
-			'minZoom': 2.6303
+			'minZoom': 2.4354
 		}
 	},
 	{
@@ -27312,7 +27312,7 @@ let allStars =
 				'y': - 0.363,
 				'z': 0.5689
 			},
-			'minZoom': 2.6303
+			'minZoom': 2.4354
 		}
 	},
 	{
@@ -27337,7 +27337,7 @@ let allStars =
 				'y': - 0.1942,
 				'z': - 0.9799
 			},
-			'minZoom': 2.6303
+			'minZoom': 2.4354
 		}
 	},
 	{
@@ -27387,7 +27387,7 @@ let allStars =
 				'y': - 0.7052,
 				'z': - 0.1237
 			},
-			'minZoom': 2.6546
+			'minZoom': 2.458
 		}
 	},
 	{
@@ -27412,7 +27412,7 @@ let allStars =
 				'y': - 0.7015,
 				'z': 0.6667
 			},
-			'minZoom': 2.6546
+			'minZoom': 2.458
 		}
 	},
 	{
@@ -27437,7 +27437,7 @@ let allStars =
 				'y': 0.3558,
 				'z': - 0.0861
 			},
-			'minZoom': 2.6546
+			'minZoom': 2.458
 		}
 	},
 	{
@@ -27487,7 +27487,7 @@ let allStars =
 				'y': - 0.8871,
 				'z': 0.1976
 			},
-			'minZoom': 2.6792
+			'minZoom': 2.4807
 		}
 	},
 	{
@@ -27513,7 +27513,7 @@ let allStars =
 				'y': - 0.2892,
 				'z': - 0.0526
 			},
-			'minZoom': 2.6792
+			'minZoom': 2.4807
 		}
 	},
 	{
@@ -27538,7 +27538,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.0216
 			},
-			'minZoom': 2.704
+			'minZoom': 2.5037
 		}
 	},
 	{
@@ -27562,7 +27562,7 @@ let allStars =
 				'y': - 0.9075,
 				'z': - 0.0516
 			},
-			'minZoom': 2.704
+			'minZoom': 2.5037
 		}
 	},
 	{
@@ -27587,7 +27587,7 @@ let allStars =
 				'y': 0.8261,
 				'z': - 0.5563
 			},
-			'minZoom': 2.729
+			'minZoom': 2.5268
 		}
 	},
 	{
@@ -27611,7 +27611,7 @@ let allStars =
 				'y': 0.7356,
 				'z': 0.6734
 			},
-			'minZoom': 2.729
+			'minZoom': 2.5268
 		}
 	},
 	{
@@ -27636,7 +27636,7 @@ let allStars =
 				'y': - 0.5355,
 				'z': - 0.3393
 			},
-			'minZoom': 2.729
+			'minZoom': 2.5268
 		}
 	},
 	{
@@ -27661,7 +27661,7 @@ let allStars =
 				'y': - 0.9479,
 				'z': - 0.1638
 			},
-			'minZoom': 2.729
+			'minZoom': 2.5268
 		}
 	},
 	{
@@ -27686,7 +27686,7 @@ let allStars =
 				'y': 0.182,
 				'z': 0.9541
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27711,7 +27711,7 @@ let allStars =
 				'y': 0.8173,
 				'z': 0.4214
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27736,7 +27736,7 @@ let allStars =
 				'y': 0.1816,
 				'z': 0.698
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27761,7 +27761,7 @@ let allStars =
 				'y': - 0.8191,
 				'z': - 0.2414
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27786,7 +27786,7 @@ let allStars =
 				'y': 0.8172,
 				'z': - 0.5654
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27811,7 +27811,7 @@ let allStars =
 				'y': 0.8232,
 				'z': - 0.5267
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27836,7 +27836,7 @@ let allStars =
 				'y': 0.1697,
 				'z': 0.0701
 			},
-			'minZoom': 2.7542
+			'minZoom': 2.5502
 		}
 	},
 	{
@@ -27860,7 +27860,7 @@ let allStars =
 				'y': - 0.7962,
 				'z': 0.2417
 			},
-			'minZoom': 2.7797
+			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27885,7 +27885,7 @@ let allStars =
 				'y': 0.9493,
 				'z': 0.2699
 			},
-			'minZoom': 2.7797
+			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27910,7 +27910,7 @@ let allStars =
 				'y': - 0.0677,
 				'z': 0.5528
 			},
-			'minZoom': 2.7797
+			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27935,7 +27935,7 @@ let allStars =
 				'y': 0.4702,
 				'z': 0.8011
 			},
-			'minZoom': 2.7797
+			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27960,7 +27960,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.8543
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -27985,7 +27985,7 @@ let allStars =
 				'y': 0.1381,
 				'z': 0.3419
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28010,7 +28010,7 @@ let allStars =
 				'y': - 0.8238,
 				'z': - 0.5183
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28035,7 +28035,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.8759
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28059,7 +28059,7 @@ let allStars =
 				'y': 0.1657,
 				'z': 0.9566
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28083,7 +28083,7 @@ let allStars =
 				'y': - 0.8288,
 				'z': - 0.4924
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28108,7 +28108,7 @@ let allStars =
 				'y': - 0.1932,
 				'z': - 0.8652
 			},
-			'minZoom': 2.8054
+			'minZoom': 2.5976
 		}
 	},
 	{
@@ -28133,7 +28133,7 @@ let allStars =
 				'y': - 0.6359,
 				'z': - 0.6233
 			},
-			'minZoom': 2.8314
+			'minZoom': 2.6217
 		}
 	},
 	{
@@ -28158,7 +28158,7 @@ let allStars =
 				'y': 0,
 				'z': 0.8761
 			},
-			'minZoom': 2.8314
+			'minZoom': 2.6217
 		}
 	},
 	{
@@ -28183,7 +28183,7 @@ let allStars =
 				'y': - 0.6128,
 				'z': - 0.6113
 			},
-			'minZoom': 2.8314
+			'minZoom': 2.6217
 		}
 	},
 	{
@@ -28208,7 +28208,7 @@ let allStars =
 				'y': 0.9686,
 				'z': 0.1878
 			},
-			'minZoom': 2.8576
+			'minZoom': 2.6459
 		}
 	},
 	{
@@ -28233,7 +28233,7 @@ let allStars =
 				'y': - 0.5468,
 				'z': 0.682
 			},
-			'minZoom': 2.8576
+			'minZoom': 2.6459
 		}
 	},
 	{
@@ -28258,7 +28258,7 @@ let allStars =
 				'y': 0.1922,
 				'z': 0.9728
 			},
-			'minZoom': 2.8576
+			'minZoom': 2.6459
 		}
 	},
 	{
@@ -28282,7 +28282,7 @@ let allStars =
 				'y': - 0.0806,
 				'z': 0.7672
 			},
-			'minZoom': 2.8576
+			'minZoom': 2.6459
 		}
 	},
 	{
@@ -28307,7 +28307,7 @@ let allStars =
 				'y': 0.805,
 				'z': 0.1482
 			},
-			'minZoom': 2.8576
+			'minZoom': 2.6459
 		}
 	},
 	{
@@ -28332,7 +28332,7 @@ let allStars =
 				'y': - 0.9126,
 				'z': 0.1676
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28357,7 +28357,7 @@ let allStars =
 				'y': 0.363,
 				'z': - 0.9297
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28382,7 +28382,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.1137
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28407,7 +28407,7 @@ let allStars =
 				'y': 0.2059,
 				'z': - 0.5301
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28432,7 +28432,7 @@ let allStars =
 				'y': - 0.3242,
 				'z': - 0.8365
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28457,7 +28457,7 @@ let allStars =
 				'y': 0.4212,
 				'z': - 0.4183
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28482,7 +28482,7 @@ let allStars =
 				'y': - 0.6853,
 				'z': - 0.3694
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28506,7 +28506,7 @@ let allStars =
 				'y': - 0.3125,
 				'z': - 0.9286
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28531,7 +28531,7 @@ let allStars =
 				'y': 0.7471,
 				'z': 0.1973
 			},
-			'minZoom': 2.884
+			'minZoom': 2.6704
 		}
 	},
 	{
@@ -28556,7 +28556,7 @@ let allStars =
 				'y': - 0.2624,
 				'z': 0.4127
 			},
-			'minZoom': 2.9107
+			'minZoom': 2.6951
 		}
 	},
 	{
@@ -28580,7 +28580,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.1623
 			},
-			'minZoom': 2.9107
+			'minZoom': 2.6951
 		}
 	},
 	{
@@ -28605,7 +28605,7 @@ let allStars =
 				'y': - 0.4059,
 				'z': 0.5456
 			},
-			'minZoom': 2.9107
+			'minZoom': 2.6951
 		}
 	},
 	{
@@ -28630,7 +28630,7 @@ let allStars =
 				'y': 0.7606,
 				'z': - 0.2176
 			},
-			'minZoom': 2.9107
+			'minZoom': 2.6951
 		}
 	},
 	{
@@ -28655,7 +28655,7 @@ let allStars =
 				'y': - 0.8214,
 				'z': 0.2881
 			},
-			'minZoom': 2.9376
+			'minZoom': 2.72
 		}
 	},
 	{
@@ -28680,7 +28680,7 @@ let allStars =
 				'y': - 0.6508,
 				'z': - 0.7587
 			},
-			'minZoom': 2.9376
+			'minZoom': 2.72
 		}
 	},
 	{
@@ -28705,7 +28705,7 @@ let allStars =
 				'y': - 0.1569,
 				'z': 0.5571
 			},
-			'minZoom': 2.9376
+			'minZoom': 2.72
 		}
 	},
 	{
@@ -28729,7 +28729,7 @@ let allStars =
 				'y': - 0.3154,
 				'z': 0.5619
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28754,7 +28754,7 @@ let allStars =
 				'y': 0.5362,
 				'z': 0.5632
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28778,7 +28778,7 @@ let allStars =
 				'y': 0.9306,
 				'z': - 0.0784
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28802,7 +28802,7 @@ let allStars =
 				'y': - 0.6887,
 				'z': - 0.2588
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28826,7 +28826,7 @@ let allStars =
 				'y': - 0.8283,
 				'z': - 0.2773
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28851,7 +28851,7 @@ let allStars =
 				'y': - 0.628,
 				'z': 0.5523
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28876,7 +28876,7 @@ let allStars =
 				'y': - 0.0745,
 				'z': - 0.831
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28901,7 +28901,7 @@ let allStars =
 				'y': - 0.6615,
 				'z': 0.3729
 			},
-			'minZoom': 2.9648
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28926,7 +28926,7 @@ let allStars =
 				'y': 0.6656,
 				'z': 0.5954
 			},
-			'minZoom': 2.9923
+			'minZoom': 2.7706
 		}
 	},
 	{
@@ -28951,7 +28951,7 @@ let allStars =
 				'y': 0.122,
 				'z': - 0.8968
 			},
-			'minZoom': 2.9923
+			'minZoom': 2.7706
 		}
 	},
 	{
@@ -28975,7 +28975,7 @@ let allStars =
 				'y': - 0.7719,
 				'z': 0.0873
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29000,7 +29000,7 @@ let allStars =
 				'y': 0.7766,
 				'z': 0.2042
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29025,7 +29025,7 @@ let allStars =
 				'y': - 0.6096,
 				'z': - 0.2816
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29050,7 +29050,7 @@ let allStars =
 				'y': 0.3883,
 				'z': 0.027
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29074,7 +29074,7 @@ let allStars =
 				'y': - 0.1963,
 				'z': - 0.5928
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29098,7 +29098,7 @@ let allStars =
 				'y': 0.7173,
 				'z': - 0.0913
 			},
-			'minZoom': 3.02
+			'minZoom': 2.7963
 		}
 	},
 	{
@@ -29123,7 +29123,7 @@ let allStars =
 				'y': - 0.6544,
 				'z': 0.7377
 			},
-			'minZoom': 3.0479
+			'minZoom': 2.8221
 		}
 	},
 	{
@@ -29148,7 +29148,7 @@ let allStars =
 				'y': 0.6971,
 				'z': - 0.6584
 			},
-			'minZoom': 3.0479
+			'minZoom': 2.8221
 		}
 	},
 	{
@@ -29198,7 +29198,7 @@ let allStars =
 				'y': 0.1725,
 				'z': 0.7649
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29223,7 +29223,7 @@ let allStars =
 				'y': 0.2211,
 				'z': - 0.2054
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29247,7 +29247,7 @@ let allStars =
 				'y': 0.9007,
 				'z': - 0.0443
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29272,7 +29272,7 @@ let allStars =
 				'y': - 0.5531,
 				'z': 0.8007
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29296,7 +29296,7 @@ let allStars =
 				'y': 0.4407,
 				'z': 0.846
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29320,7 +29320,7 @@ let allStars =
 				'y': 0.9806,
 				'z': 0.1855
 			},
-			'minZoom': 3.0761
+			'minZoom': 2.8482
 		}
 	},
 	{
@@ -29345,7 +29345,7 @@ let allStars =
 				'y': - 0.2082,
 				'z': - 0.9543
 			},
-			'minZoom': 3.1046
+			'minZoom': 2.8746
 		}
 	},
 	{
@@ -29369,7 +29369,7 @@ let allStars =
 				'y': 0.1677,
 				'z': - 0.982
 			},
-			'minZoom': 3.1046
+			'minZoom': 2.8746
 		}
 	},
 	{
@@ -29394,7 +29394,7 @@ let allStars =
 				'y': 0,
 				'z': 0.5304
 			},
-			'minZoom': 3.1046
+			'minZoom': 2.8746
 		}
 	},
 	{
@@ -29419,7 +29419,7 @@ let allStars =
 				'y': - 0.9199,
 				'z': 0.1716
 			},
-			'minZoom': 3.1046
+			'minZoom': 2.8746
 		}
 	},
 	{
@@ -29444,7 +29444,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.9173
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29470,7 +29470,7 @@ let allStars =
 				'y': 0.4974,
 				'z': - 0.7896
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29495,7 +29495,7 @@ let allStars =
 				'y': 0.6989,
 				'z': 0.3808
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29519,7 +29519,7 @@ let allStars =
 				'y': - 0.6775,
 				'z': 0.7311
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29544,7 +29544,7 @@ let allStars =
 				'y': 0.2004,
 				'z': - 0.8044
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29569,7 +29569,7 @@ let allStars =
 				'y': 0,
 				'z': 0.7713
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29593,7 +29593,7 @@ let allStars =
 				'y': 0.9059,
 				'z': - 0.2511
 			},
-			'minZoom': 3.1333
+			'minZoom': 2.9012
 		}
 	},
 	{
@@ -29618,7 +29618,7 @@ let allStars =
 				'y': 0.0757,
 				'z': - 0.3727
 			},
-			'minZoom': 3.1623
+			'minZoom': 2.928
 		}
 	},
 	{
@@ -29642,7 +29642,7 @@ let allStars =
 				'y': 0.9319,
 				'z': - 0.2785
 			},
-			'minZoom': 3.1623
+			'minZoom': 2.928
 		}
 	},
 	{
@@ -29667,7 +29667,7 @@ let allStars =
 				'y': 0.4558,
 				'z': - 0.4635
 			},
-			'minZoom': 3.1623
+			'minZoom': 2.928
 		}
 	},
 	{
@@ -29692,7 +29692,7 @@ let allStars =
 				'y': 0.9992,
 				'z': 0.0244
 			},
-			'minZoom': 3.1623
+			'minZoom': 2.928
 		}
 	},
 	{
@@ -29717,7 +29717,7 @@ let allStars =
 				'y': 0.6791,
 				'z': - 0.3912
 			},
-			'minZoom': 3.1623
+			'minZoom': 2.928
 		}
 	},
 	{
@@ -29741,7 +29741,7 @@ let allStars =
 				'y': 0.3116,
 				'z': 0.9434
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29765,7 +29765,7 @@ let allStars =
 				'y': 0.9781,
 				'z': 0.0215
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29790,7 +29790,7 @@ let allStars =
 				'y': - 0.1779,
 				'z': 0.7063
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29815,7 +29815,7 @@ let allStars =
 				'y': 0.3739,
 				'z': - 0.875
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29839,7 +29839,7 @@ let allStars =
 				'y': - 0.6204,
 				'z': - 0.2794
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29864,7 +29864,7 @@ let allStars =
 				'y': 0.5555,
 				'z': 0.3329
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29889,7 +29889,7 @@ let allStars =
 				'y': 0.3762,
 				'z': 0.8824
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29913,7 +29913,7 @@ let allStars =
 				'y': - 0.8888,
 				'z': 0.3886
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29938,7 +29938,7 @@ let allStars =
 				'y': 0.6507,
 				'z': 0.6167
 			},
-			'minZoom': 3.1915
+			'minZoom': 2.9551
 		}
 	},
 	{
@@ -29962,7 +29962,7 @@ let allStars =
 				'y': 0.8255,
 				'z': - 0.4838
 			},
-			'minZoom': 3.2211
+			'minZoom': 2.9825
 		}
 	},
 	{
@@ -29987,7 +29987,7 @@ let allStars =
 				'y': - 0.6476,
 				'z': - 0.6031
 			},
-			'minZoom': 3.2211
+			'minZoom': 2.9825
 		}
 	},
 	{
@@ -30011,7 +30011,7 @@ let allStars =
 				'y': - 0.7739,
 				'z': 0.6331
 			},
-			'minZoom': 3.2211
+			'minZoom': 2.9825
 		}
 	},
 	{
@@ -30035,7 +30035,7 @@ let allStars =
 				'y': 0.8299,
 				'z': - 0.5247
 			},
-			'minZoom': 3.2509
+			'minZoom': 3.0101
 		}
 	},
 	{
@@ -30060,7 +30060,7 @@ let allStars =
 				'y': - 0.979,
 				'z': 0.0802
 			},
-			'minZoom': 3.2509
+			'minZoom': 3.0101
 		}
 	},
 	{
@@ -30084,7 +30084,7 @@ let allStars =
 				'y': 0.3877,
 				'z': - 0.7859
 			},
-			'minZoom': 3.2509
+			'minZoom': 3.0101
 		}
 	},
 	{
@@ -30108,7 +30108,7 @@ let allStars =
 				'y': 0.5546,
 				'z': - 0.1115
 			},
-			'minZoom': 3.281
+			'minZoom': 3.0379
 		}
 	},
 	{
@@ -30133,7 +30133,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.2581
 			},
-			'minZoom': 3.281
+			'minZoom': 3.0379
 		}
 	},
 	{
@@ -30157,7 +30157,7 @@ let allStars =
 				'y': - 0.4649,
 				'z': 0.7441
 			},
-			'minZoom': 3.3113
+			'minZoom': 3.066
 		}
 	},
 	{
@@ -30181,7 +30181,7 @@ let allStars =
 				'y': 0.0485,
 				'z': - 0.8491
 			},
-			'minZoom': 3.3113
+			'minZoom': 3.066
 		}
 	},
 	{
@@ -30205,7 +30205,7 @@ let allStars =
 				'y': 0.7726,
 				'z': 0.3442
 			},
-			'minZoom': 3.3113
+			'minZoom': 3.066
 		}
 	},
 	{
@@ -30230,7 +30230,7 @@ let allStars =
 				'y': - 0.404,
 				'z': 0.4919
 			},
-			'minZoom': 3.3113
+			'minZoom': 3.066
 		}
 	},
 	{
@@ -30255,7 +30255,7 @@ let allStars =
 				'y': 0.357,
 				'z': - 0.5024
 			},
-			'minZoom': 3.342
+			'minZoom': 3.0944
 		}
 	},
 	{
@@ -30279,7 +30279,7 @@ let allStars =
 				'y': - 0.7827,
 				'z': 0.0006
 			},
-			'minZoom': 3.342
+			'minZoom': 3.0944
 		}
 	},
 	{
@@ -30304,7 +30304,7 @@ let allStars =
 				'y': 0.9951,
 				'z': 0.0624
 			},
-			'minZoom': 3.342
+			'minZoom': 3.0944
 		}
 	},
 	{
@@ -30329,7 +30329,7 @@ let allStars =
 				'y': 0.5815,
 				'z': 0.7306
 			},
-			'minZoom': 3.342
+			'minZoom': 3.0944
 		}
 	},
 	{
@@ -30354,7 +30354,7 @@ let allStars =
 				'y': 0,
 				'z': 0.4088
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30378,7 +30378,7 @@ let allStars =
 				'y': 0.6689,
 				'z': - 0.022
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30403,7 +30403,7 @@ let allStars =
 				'y': - 0.9706,
 				'z': - 0.1759
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30428,7 +30428,7 @@ let allStars =
 				'y': 0.9655,
 				'z': - 0.2237
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30452,7 +30452,7 @@ let allStars =
 				'y': - 0.1947,
 				'z': - 0.9808
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30477,7 +30477,7 @@ let allStars =
 				'y': - 0.6911,
 				'z': - 0.4776
 			},
-			'minZoom': 3.3729
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30501,7 +30501,7 @@ let allStars =
 				'y': 0.7339,
 				'z': - 0.6725
 			},
-			'minZoom': 3.4041
+			'minZoom': 3.1519
 		}
 	},
 	{
@@ -30525,7 +30525,7 @@ let allStars =
 				'y': - 0.9485,
 				'z': - 0.2828
 			},
-			'minZoom': 3.4041
+			'minZoom': 3.1519
 		}
 	},
 	{
@@ -30549,7 +30549,7 @@ let allStars =
 				'y': - 0.7166,
 				'z': - 0.1603
 			},
-			'minZoom': 3.4041
+			'minZoom': 3.1519
 		}
 	},
 	{
@@ -30573,7 +30573,7 @@ let allStars =
 				'y': 0.5608,
 				'z': 0.6208
 			},
-			'minZoom': 3.4041
+			'minZoom': 3.1519
 		}
 	},
 	{
@@ -30622,7 +30622,7 @@ let allStars =
 				'y': 0.8111,
 				'z': - 0.0488
 			},
-			'minZoom': 3.4041
+			'minZoom': 3.1519
 		}
 	},
 	{
@@ -30671,7 +30671,7 @@ let allStars =
 				'y': 0.2405,
 				'z': 0.8843
 			},
-			'minZoom': 3.4356
+			'minZoom': 3.1811
 		}
 	},
 	{
@@ -30695,7 +30695,7 @@ let allStars =
 				'y': - 0.5856,
 				'z': 0.6007
 			},
-			'minZoom': 3.4356
+			'minZoom': 3.1811
 		}
 	},
 	{
@@ -30719,7 +30719,7 @@ let allStars =
 				'y': - 0.6024,
 				'z': - 0.7438
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30744,7 +30744,7 @@ let allStars =
 				'y': - 0.9135,
 				'z': 0.1699
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30768,7 +30768,7 @@ let allStars =
 				'y': - 0.6734,
 				'z': 0.0307
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30793,7 +30793,7 @@ let allStars =
 				'y': - 0.7824,
 				'z': 0.4179
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30817,7 +30817,7 @@ let allStars =
 				'y': - 0.151,
 				'z': - 0.4238
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30841,7 +30841,7 @@ let allStars =
 				'y': 0.9781,
 				'z': - 0.1291
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30865,7 +30865,7 @@ let allStars =
 				'y': 0.9988,
 				'z': 0.0391
 			},
-			'minZoom': 3.4674
+			'minZoom': 3.2105
 		}
 	},
 	{
@@ -30890,7 +30890,7 @@ let allStars =
 				'y': 0.1871,
 				'z': - 0.0307
 			},
-			'minZoom': 3.4995
+			'minZoom': 3.2402
 		}
 	},
 	{
@@ -30915,7 +30915,7 @@ let allStars =
 				'y': - 0.8299,
 				'z': 0.5293
 			},
-			'minZoom': 3.4995
+			'minZoom': 3.2402
 		}
 	},
 	{
@@ -30940,7 +30940,7 @@ let allStars =
 				'y': - 0.8203,
 				'z': - 0.2732
 			},
-			'minZoom': 3.4995
+			'minZoom': 3.2402
 		}
 	},
 	{
@@ -30965,7 +30965,7 @@ let allStars =
 				'y': 0,
 				'z': 0.1142
 			},
-			'minZoom': 3.4995
+			'minZoom': 3.2402
 		}
 	},
 	{
@@ -30989,7 +30989,7 @@ let allStars =
 				'y': - 0.1083,
 				'z': 0.9887
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31014,7 +31014,7 @@ let allStars =
 				'y': - 0.1954,
 				'z': 0.8811
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31038,7 +31038,7 @@ let allStars =
 				'y': - 0.4323,
 				'z': - 0.8823
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31062,7 +31062,7 @@ let allStars =
 				'y': 0.3396,
 				'z': 0.8596
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31087,7 +31087,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.5326
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31112,7 +31112,7 @@ let allStars =
 				'y': 0.917,
 				'z': - 0.0561
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31136,7 +31136,7 @@ let allStars =
 				'y': 0.4573,
 				'z': 0.6331
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31160,7 +31160,7 @@ let allStars =
 				'y': - 0.1947,
 				'z': - 0.4816
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31184,7 +31184,7 @@ let allStars =
 				'y': 0.5961,
 				'z': - 0.7908
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31209,7 +31209,7 @@ let allStars =
 				'y': 0.665,
 				'z': - 0.7195
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31233,7 +31233,7 @@ let allStars =
 				'y': 0.8387,
 				'z': - 0.5444
 			},
-			'minZoom': 3.5318
+			'minZoom': 3.2702
 		}
 	},
 	{
@@ -31258,7 +31258,7 @@ let allStars =
 				'y': - 0.8913,
 				'z': - 0.0107
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31282,7 +31282,7 @@ let allStars =
 				'y': - 0.6682,
 				'z': - 0.4862
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31306,7 +31306,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.9159
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31330,7 +31330,7 @@ let allStars =
 				'y': 0.2565,
 				'z': - 0.8829
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31355,7 +31355,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.5173
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31379,7 +31379,7 @@ let allStars =
 				'y': - 0.801,
 				'z': - 0.2627
 			},
-			'minZoom': 3.5645
+			'minZoom': 3.3005
 		}
 	},
 	{
@@ -31404,7 +31404,7 @@ let allStars =
 				'y': - 0.8951,
 				'z': - 0.0051
 			},
-			'minZoom': 3.5975
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31429,7 +31429,7 @@ let allStars =
 				'y': - 0.5672,
 				'z': - 0.6311
 			},
-			'minZoom': 3.5975
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31454,7 +31454,7 @@ let allStars =
 				'y': 0.7069,
 				'z': 0.6978
 			},
-			'minZoom': 3.5975
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31479,7 +31479,7 @@ let allStars =
 				'y': - 0.5151,
 				'z': - 0.4725
 			},
-			'minZoom': 3.5975
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31504,7 +31504,7 @@ let allStars =
 				'y': 0.9796,
 				'z': - 0.1869
 			},
-			'minZoom': 3.5975
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31554,7 +31554,7 @@ let allStars =
 				'y': - 0.2576,
 				'z': 0.8957
 			},
-			'minZoom': 3.6308
+			'minZoom': 3.3618
 		}
 	},
 	{
@@ -31578,7 +31578,7 @@ let allStars =
 				'y': - 0.5277,
 				'z': 0.6553
 			},
-			'minZoom': 3.6308
+			'minZoom': 3.3618
 		}
 	},
 	{
@@ -31603,7 +31603,7 @@ let allStars =
 				'y': 0.5526,
 				'z': 0.8133
 			},
-			'minZoom': 3.6308
+			'minZoom': 3.3618
 		}
 	},
 	{
@@ -31628,7 +31628,7 @@ let allStars =
 				'y': 0.5339,
 				'z': - 0.844
 			},
-			'minZoom': 3.6308
+			'minZoom': 3.3618
 		}
 	},
 	{
@@ -31652,7 +31652,7 @@ let allStars =
 				'y': 0.7232,
 				'z': 0.6906
 			},
-			'minZoom': 3.6644
+			'minZoom': 3.3929
 		}
 	},
 	{
@@ -31676,7 +31676,7 @@ let allStars =
 				'y': - 0.5547,
 				'z': 0.8308
 			},
-			'minZoom': 3.6644
+			'minZoom': 3.3929
 		}
 	},
 	{
@@ -31700,7 +31700,7 @@ let allStars =
 				'y': 0.8976,
 				'z': 0.271
 			},
-			'minZoom': 3.6644
+			'minZoom': 3.3929
 		}
 	},
 	{
@@ -31725,7 +31725,7 @@ let allStars =
 				'y': - 0.3823,
 				'z': 0.8531
 			},
-			'minZoom': 3.6644
+			'minZoom': 3.3929
 		}
 	},
 	{
@@ -31750,7 +31750,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.4793
 			},
-			'minZoom': 3.6644
+			'minZoom': 3.3929
 		}
 	},
 	{
@@ -31774,7 +31774,7 @@ let allStars =
 				'y': - 0.6902,
 				'z': 0.5737
 			},
-			'minZoom': 3.6983
+			'minZoom': 3.4243
 		}
 	},
 	{
@@ -31798,7 +31798,7 @@ let allStars =
 				'y': 0.9221,
 				'z': 0.3189
 			},
-			'minZoom': 3.6983
+			'minZoom': 3.4243
 		}
 	},
 	{
@@ -31822,7 +31822,7 @@ let allStars =
 				'y': - 0.1877,
 				'z': 0.5861
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31847,7 +31847,7 @@ let allStars =
 				'y': 0.8156,
 				'z': - 0.3481
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31872,7 +31872,7 @@ let allStars =
 				'y': 0.82,
 				'z': 0.571
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31896,7 +31896,7 @@ let allStars =
 				'y': 0.4321,
 				'z': - 0.9002
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31920,7 +31920,7 @@ let allStars =
 				'y': 0.5356,
 				'z': 0.7147
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31944,7 +31944,7 @@ let allStars =
 				'y': - 0.5363,
 				'z': - 0.3629
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31969,7 +31969,7 @@ let allStars =
 				'y': - 0.4718,
 				'z': - 0.2256
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -31993,7 +31993,7 @@ let allStars =
 				'y': - 0.7313,
 				'z': - 0.6641
 			},
-			'minZoom': 3.7325
+			'minZoom': 3.456
 		}
 	},
 	{
@@ -32017,7 +32017,7 @@ let allStars =
 				'y': - 0.1416,
 				'z': 0.0999
 			},
-			'minZoom': 3.767
+			'minZoom': 3.488
 		}
 	},
 	{
@@ -32042,7 +32042,7 @@ let allStars =
 				'y': - 0.366,
 				'z': 0.5296
 			},
-			'minZoom': 3.767
+			'minZoom': 3.488
 		}
 	},
 	{
@@ -32067,7 +32067,7 @@ let allStars =
 				'y': - 0.2558,
 				'z': 0.8632
 			},
-			'minZoom': 3.767
+			'minZoom': 3.488
 		}
 	},
 	{
@@ -32091,7 +32091,7 @@ let allStars =
 				'y': - 0.8905,
 				'z': - 0.0237
 			},
-			'minZoom': 3.8019
+			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32115,7 +32115,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.9459
 			},
-			'minZoom': 3.8019
+			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32139,7 +32139,7 @@ let allStars =
 				'y': 0.265,
 				'z': - 0.9092
 			},
-			'minZoom': 3.8019
+			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32163,7 +32163,7 @@ let allStars =
 				'y': 0.7188,
 				'z': 0.3126
 			},
-			'minZoom': 3.8019
+			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32188,7 +32188,7 @@ let allStars =
 				'y': 0.7906,
 				'z': - 0.1599
 			},
-			'minZoom': 3.8019
+			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32212,7 +32212,7 @@ let allStars =
 				'y': 0.1595,
 				'z': - 0.6531
 			},
-			'minZoom': 3.8371
+			'minZoom': 3.5528
 		}
 	},
 	{
@@ -32236,7 +32236,7 @@ let allStars =
 				'y': - 0.6808,
 				'z': 0.2694
 			},
-			'minZoom': 3.8371
+			'minZoom': 3.5528
 		}
 	},
 	{
@@ -32260,7 +32260,7 @@ let allStars =
 				'y': 0.518,
 				'z': 0.5489
 			},
-			'minZoom': 3.8371
+			'minZoom': 3.5528
 		}
 	},
 	{
@@ -32284,7 +32284,7 @@ let allStars =
 				'y': - 0.8649,
 				'z': 0.4687
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32308,7 +32308,7 @@ let allStars =
 				'y': 0.5549,
 				'z': - 0.2989
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32332,7 +32332,7 @@ let allStars =
 				'y': - 0.7042,
 				'z': 0.2162
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32356,7 +32356,7 @@ let allStars =
 				'y': 0.9491,
 				'z': - 0.3087
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32380,7 +32380,7 @@ let allStars =
 				'y': 0.3479,
 				'z': - 0.4209
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32404,7 +32404,7 @@ let allStars =
 				'y': 0.9313,
 				'z': - 0.2408
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32428,7 +32428,7 @@ let allStars =
 				'y': - 0.9883,
 				'z': - 0.0661
 			},
-			'minZoom': 3.8726
+			'minZoom': 3.5857
 		}
 	},
 	{
@@ -32452,7 +32452,7 @@ let allStars =
 				'y': - 0.691,
 				'z': - 0.2036
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32477,7 +32477,7 @@ let allStars =
 				'y': 0.1477,
 				'z': 0.4902
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32502,7 +32502,7 @@ let allStars =
 				'y': - 0.6631,
 				'z': 0.2895
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32526,7 +32526,7 @@ let allStars =
 				'y': - 0.291,
 				'z': 0.8959
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32551,7 +32551,7 @@ let allStars =
 				'y': 0.8669,
 				'z': 0.472
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32576,7 +32576,7 @@ let allStars =
 				'y': 0.9215,
 				'z': 0.382
 			},
-			'minZoom': 3.9084
+			'minZoom': 3.6189
 		}
 	},
 	{
@@ -32600,7 +32600,7 @@ let allStars =
 				'y': 0.3762,
 				'z': - 0.0454
 			},
-			'minZoom': 3.9446
+			'minZoom': 3.6524
 		}
 	},
 	{
@@ -32625,7 +32625,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.4543
 			},
-			'minZoom': 3.9446
+			'minZoom': 3.6524
 		}
 	},
 	{
@@ -32650,7 +32650,7 @@ let allStars =
 				'y': - 0.4978,
 				'z': 0.2094
 			},
-			'minZoom': 3.9446
+			'minZoom': 3.6524
 		}
 	},
 	{
@@ -32675,7 +32675,7 @@ let allStars =
 				'y': 0.6363,
 				'z': - 0.6793
 			},
-			'minZoom': 3.9446
+			'minZoom': 3.6524
 		}
 	},
 	{
@@ -32700,7 +32700,7 @@ let allStars =
 				'y': - 0.4411,
 				'z': - 0.6162
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32724,7 +32724,7 @@ let allStars =
 				'y': 0.1366,
 				'z': - 0.5457
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32749,7 +32749,7 @@ let allStars =
 				'y': 0.0666,
 				'z': 0.8582
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32774,7 +32774,7 @@ let allStars =
 				'y': 0.2551,
 				'z': - 0.6857
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32798,7 +32798,7 @@ let allStars =
 				'y': - 0.8877,
 				'z': - 0.3973
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32822,7 +32822,7 @@ let allStars =
 				'y': 0.1944,
 				'z': 0.107
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32847,7 +32847,7 @@ let allStars =
 				'y': 0.9443,
 				'z': - 0.0095
 			},
-			'minZoom': 3.9811
+			'minZoom': 3.6862
 		}
 	},
 	{
@@ -32872,7 +32872,7 @@ let allStars =
 				'y': 0.3706,
 				'z': 0.7052
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -32896,7 +32896,7 @@ let allStars =
 				'y': 0.3655,
 				'z': - 0.9272
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -32920,7 +32920,7 @@ let allStars =
 				'y': 0.9806,
 				'z': - 0.1439
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -32944,7 +32944,7 @@ let allStars =
 				'y': - 0.1865,
 				'z': 0.9453
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -32969,7 +32969,7 @@ let allStars =
 				'y': 0.1874,
 				'z': - 0.2613
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -32993,7 +32993,7 @@ let allStars =
 				'y': 0.1685,
 				'z': - 0.8812
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -33018,7 +33018,7 @@ let allStars =
 				'y': 0.696,
 				'z': 0.3591
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -33042,7 +33042,7 @@ let allStars =
 				'y': 0.1775,
 				'z': 0.6491
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -33067,7 +33067,7 @@ let allStars =
 				'y': 0.5888,
 				'z': - 0.3342
 			},
-			'minZoom': 4.0179
+			'minZoom': 3.7203
 		}
 	},
 	{
@@ -33091,7 +33091,7 @@ let allStars =
 				'y': 0.5782,
 				'z': - 0.1465
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33115,7 +33115,7 @@ let allStars =
 				'y': 0.1072,
 				'z': - 0.9942
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33140,7 +33140,7 @@ let allStars =
 				'y': 0.1006,
 				'z': - 0.4081
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33164,7 +33164,7 @@ let allStars =
 				'y': 0.1865,
 				'z': 0.9713
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33188,7 +33188,7 @@ let allStars =
 				'y': 0.8498,
 				'z': 0.4795
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33213,7 +33213,7 @@ let allStars =
 				'y': - 0.8086,
 				'z': - 0.575
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33239,7 +33239,7 @@ let allStars =
 				'y': 0.3621,
 				'z': - 0.1502
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33263,7 +33263,7 @@ let allStars =
 				'y': 0.6468,
 				'z': 0.5551
 			},
-			'minZoom': 4.0551
+			'minZoom': 3.7547
 		}
 	},
 	{
@@ -33287,7 +33287,7 @@ let allStars =
 				'y': - 0.2783,
 				'z': 0.9087
 			},
-			'minZoom': 4.0926
+			'minZoom': 3.7895
 		}
 	},
 	{
@@ -33311,7 +33311,7 @@ let allStars =
 				'y': 0,
 				'z': 0.8524
 			},
-			'minZoom': 4.0926
+			'minZoom': 3.7895
 		}
 	},
 	{
@@ -33336,7 +33336,7 @@ let allStars =
 				'y': 0.1001,
 				'z': - 0.9814
 			},
-			'minZoom': 4.0926
+			'minZoom': 3.7895
 		}
 	},
 	{
@@ -33360,7 +33360,7 @@ let allStars =
 				'y': 0.3826,
 				'z': 0.1305
 			},
-			'minZoom': 4.0926
+			'minZoom': 3.7895
 		}
 	},
 	{
@@ -33385,7 +33385,7 @@ let allStars =
 				'y': - 0.0931,
 				'z': - 0.9838
 			},
-			'minZoom': 4.0926
+			'minZoom': 3.7895
 		}
 	},
 	{
@@ -33410,7 +33410,7 @@ let allStars =
 				'y': 0.875,
 				'z': 0.1749
 			},
-			'minZoom': 4.1305
+			'minZoom': 3.8245
 		}
 	},
 	{
@@ -33435,7 +33435,7 @@ let allStars =
 				'y': - 0.5026,
 				'z': - 0.1721
 			},
-			'minZoom': 4.1305
+			'minZoom': 3.8245
 		}
 	},
 	{
@@ -33459,7 +33459,7 @@ let allStars =
 				'y': - 0.995,
 				'z': 0.0592
 			},
-			'minZoom': 4.1305
+			'minZoom': 3.8245
 		}
 	},
 	{
@@ -33483,7 +33483,7 @@ let allStars =
 				'y': - 0.4732,
 				'z': 0.6869
 			},
-			'minZoom': 4.1305
+			'minZoom': 3.8245
 		}
 	},
 	{
@@ -33507,7 +33507,7 @@ let allStars =
 				'y': 0.8594,
 				'z': 0.2229
 			},
-			'minZoom': 4.1687
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33531,7 +33531,7 @@ let allStars =
 				'y': 0.6976,
 				'z': - 0.0247
 			},
-			'minZoom': 4.1687
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33555,7 +33555,7 @@ let allStars =
 				'y': - 0.2848,
 				'z': - 0.7924
 			},
-			'minZoom': 4.1687
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33580,7 +33580,7 @@ let allStars =
 				'y': 0.7203,
 				'z': 0.5121
 			},
-			'minZoom': 4.1687
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33604,7 +33604,7 @@ let allStars =
 				'y': - 0.2997,
 				'z': - 0.8863
 			},
-			'minZoom': 4.1687
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33629,7 +33629,7 @@ let allStars =
 				'y': - 0.8068,
 				'z': 0.0556
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33654,7 +33654,7 @@ let allStars =
 				'y': 0.3825,
 				'z': - 0.4257
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33679,7 +33679,7 @@ let allStars =
 				'y': 0.4953,
 				'z': - 0.4736
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33704,7 +33704,7 @@ let allStars =
 				'y': - 0.2825,
 				'z': - 0.6856
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33729,7 +33729,7 @@ let allStars =
 				'y': - 0.2364,
 				'z': - 0.242
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33753,7 +33753,7 @@ let allStars =
 				'y': 0.356,
 				'z': - 0.7838
 			},
-			'minZoom': 4.2073
+			'minZoom': 3.8956
 		}
 	},
 	{
@@ -33778,7 +33778,7 @@ let allStars =
 				'y': 0.6004,
 				'z': - 0.7765
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33802,7 +33802,7 @@ let allStars =
 				'y': 0.3027,
 				'z': 0.0607
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33827,7 +33827,7 @@ let allStars =
 				'y': 0.2215,
 				'z': 0.5134
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33852,7 +33852,7 @@ let allStars =
 				'y': - 0.7398,
 				'z': 0.011
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33876,7 +33876,7 @@ let allStars =
 				'y': 0.7056,
 				'z': 0.6812
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33901,7 +33901,7 @@ let allStars =
 				'y': 0.5605,
 				'z': - 0.3822
 			},
-			'minZoom': 4.2462
+			'minZoom': 3.9317
 		}
 	},
 	{
@@ -33926,7 +33926,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.2783
 			},
-			'minZoom': 4.2855
+			'minZoom': 3.968
 		}
 	},
 	{
@@ -33950,7 +33950,7 @@ let allStars =
 				'y': - 0.1946,
 				'z': 0.4202
 			},
-			'minZoom': 4.2855
+			'minZoom': 3.968
 		}
 	},
 	{
@@ -33974,7 +33974,7 @@ let allStars =
 				'y': 0.1201,
 				'z': - 0.8609
 			},
-			'minZoom': 4.2855
+			'minZoom': 3.968
 		}
 	},
 	{
@@ -33999,7 +33999,7 @@ let allStars =
 				'y': - 0.7716,
 				'z': - 0.2775
 			},
-			'minZoom': 4.2855
+			'minZoom': 3.968
 		}
 	},
 	{
@@ -34023,7 +34023,7 @@ let allStars =
 				'y': - 0.4409,
 				'z': 0.0756
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34047,7 +34047,7 @@ let allStars =
 				'y': 0.2731,
 				'z': - 0.0235
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34072,7 +34072,7 @@ let allStars =
 				'y': 0.9506,
 				'z': 0.2368
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34096,7 +34096,7 @@ let allStars =
 				'y': 0.5211,
 				'z': 0.7165
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34121,7 +34121,7 @@ let allStars =
 				'y': 0.6795,
 				'z': 0.6512
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34145,7 +34145,7 @@ let allStars =
 				'y': - 0.7913,
 				'z': - 0.206
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34169,7 +34169,7 @@ let allStars =
 				'y': - 0.549,
 				'z': - 0.7963
 			},
-			'minZoom': 4.3251
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34193,7 +34193,7 @@ let allStars =
 				'y': 0.6141,
 				'z': - 0.7886
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34217,7 +34217,7 @@ let allStars =
 				'y': - 0.3027,
 				'z': 0.6102
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34241,7 +34241,7 @@ let allStars =
 				'y': 0.922,
 				'z': 0.2325
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34266,7 +34266,7 @@ let allStars =
 				'y': - 0.6546,
 				'z': 0.5038
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34291,7 +34291,7 @@ let allStars =
 				'y': 0.8908,
 				'z': - 0.4295
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34316,7 +34316,7 @@ let allStars =
 				'y': - 0.6558,
 				'z': - 0.7005
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34340,7 +34340,7 @@ let allStars =
 				'y': 0.2445,
 				'z': - 0.3688
 			},
-			'minZoom': 4.3652
+			'minZoom': 4.0418
 		}
 	},
 	{
@@ -34364,7 +34364,7 @@ let allStars =
 				'y': 0.0574,
 				'z': - 0.6324
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34389,7 +34389,7 @@ let allStars =
 				'y': 0.5298,
 				'z': 0.5911
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34413,7 +34413,7 @@ let allStars =
 				'y': 0.3743,
 				'z': - 0.4118
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34438,7 +34438,7 @@ let allStars =
 				'y': - 0.6753,
 				'z': 0.7099
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34463,7 +34463,7 @@ let allStars =
 				'y': 0.9083,
 				'z': - 0.4106
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34488,7 +34488,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.4045
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34512,7 +34512,7 @@ let allStars =
 				'y': - 0.8981,
 				'z': 0.2468
 			},
-			'minZoom': 4.4055
+			'minZoom': 4.0792
 		}
 	},
 	{
@@ -34536,7 +34536,7 @@ let allStars =
 				'y': - 0.5764,
 				'z': 0.332
 			},
-			'minZoom': 4.4463
+			'minZoom': 4.117
 		}
 	},
 	{
@@ -34561,7 +34561,7 @@ let allStars =
 				'y': 0.0461,
 				'z': - 0.0651
 			},
-			'minZoom': 4.4463
+			'minZoom': 4.117
 		}
 	},
 	{
@@ -34586,7 +34586,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.613
 			},
-			'minZoom': 4.4463
+			'minZoom': 4.117
 		}
 	},
 	{
@@ -34610,7 +34610,7 @@ let allStars =
 				'y': 0.1876,
 				'z': - 0.7506
 			},
-			'minZoom': 4.4875
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34634,7 +34634,7 @@ let allStars =
 				'y': 0.1764,
 				'z': - 0.7908
 			},
-			'minZoom': 4.4875
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34659,7 +34659,7 @@ let allStars =
 				'y': - 0.7611,
 				'z': - 0.2544
 			},
-			'minZoom': 4.4875
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34683,7 +34683,7 @@ let allStars =
 				'y': - 0.4096,
 				'z': 0.6449
 			},
-			'minZoom': 4.4875
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34708,7 +34708,7 @@ let allStars =
 				'y': 0.5549,
 				'z': 0.7582
 			},
-			'minZoom': 4.4875
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34733,7 +34733,7 @@ let allStars =
 				'y': 0.5068,
 				'z': - 0.0084
 			},
-			'minZoom': 4.529
+			'minZoom': 4.1935
 		}
 	},
 	{
@@ -34757,7 +34757,7 @@ let allStars =
 				'y': - 0.3467,
 				'z': 0.7203
 			},
-			'minZoom': 4.529
+			'minZoom': 4.1935
 		}
 	},
 	{
@@ -34781,7 +34781,7 @@ let allStars =
 				'y': - 0.1442,
 				'z': 0.3991
 			},
-			'minZoom': 4.529
+			'minZoom': 4.1935
 		}
 	},
 	{
@@ -34805,7 +34805,7 @@ let allStars =
 				'y': - 0.7502,
 				'z': - 0.2122
 			},
-			'minZoom': 4.529
+			'minZoom': 4.1935
 		}
 	},
 	{
@@ -34830,7 +34830,7 @@ let allStars =
 				'y': 0.2981,
 				'z': - 0.8387
 			},
-			'minZoom': 4.529
+			'minZoom': 4.1935
 		}
 	},
 	{
@@ -34855,7 +34855,7 @@ let allStars =
 				'y': 0,
 				'z': 0.7627
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -34879,7 +34879,7 @@ let allStars =
 				'y': - 0.1911,
 				'z': - 0.068
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -34904,7 +34904,7 @@ let allStars =
 				'y': - 0.1464,
 				'z': - 0.8991
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -34929,7 +34929,7 @@ let allStars =
 				'y': - 0.3793,
 				'z': - 0.8917
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -34953,7 +34953,7 @@ let allStars =
 				'y': - 0.1951,
 				'z': - 0.0031
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -34978,7 +34978,7 @@ let allStars =
 				'y': 0.3582,
 				'z': - 0.8135
 			},
-			'minZoom': 4.5709
+			'minZoom': 4.2323
 		}
 	},
 	{
@@ -35002,7 +35002,7 @@ let allStars =
 				'y': - 0.5711,
 				'z': - 0.0732
 			},
-			'minZoom': 4.6132
+			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35027,7 +35027,7 @@ let allStars =
 				'y': - 0.548,
 				'z': - 0.4932
 			},
-			'minZoom': 4.6132
+			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35052,7 +35052,7 @@ let allStars =
 				'y': - 0.9722,
 				'z': 0.2172
 			},
-			'minZoom': 4.6132
+			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35076,7 +35076,7 @@ let allStars =
 				'y': - 0.5629,
 				'z': - 0.7749
 			},
-			'minZoom': 4.6132
+			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35100,7 +35100,7 @@ let allStars =
 				'y': 0.5708,
 				'z': - 0.791
 			},
-			'minZoom': 4.6132
+			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35124,7 +35124,7 @@ let allStars =
 				'y': 0.295,
 				'z': - 0.8419
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35148,7 +35148,7 @@ let allStars =
 				'y': 0.8803,
 				'z': 0.4349
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35173,7 +35173,7 @@ let allStars =
 				'y': - 0.695,
 				'z': 0.4301
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35198,7 +35198,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.709
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35223,7 +35223,7 @@ let allStars =
 				'y': - 0.6728,
 				'z': - 0.2358
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35247,7 +35247,7 @@ let allStars =
 				'y': 0.148,
 				'z': 0.4753
 			},
-			'minZoom': 4.6559
+			'minZoom': 4.311
 		}
 	},
 	{
@@ -35271,7 +35271,7 @@ let allStars =
 				'y': 0.3607,
 				'z': - 0.84
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35295,7 +35295,7 @@ let allStars =
 				'y': - 0.5278,
 				'z': - 0.841
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35319,7 +35319,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.6858
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35344,7 +35344,7 @@ let allStars =
 				'y': 0.9359,
 				'z': - 0.1243
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35369,7 +35369,7 @@ let allStars =
 				'y': - 0.5124,
 				'z': - 0.6236
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35394,7 +35394,7 @@ let allStars =
 				'y': - 0.1597,
 				'z': 0.9855
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35419,7 +35419,7 @@ let allStars =
 				'y': 0.3172,
 				'z': - 0.2822
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35443,7 +35443,7 @@ let allStars =
 				'y': - 0.9237,
 				'z': - 0.1972
 			},
-			'minZoom': 4.6989
+			'minZoom': 4.3509
 		}
 	},
 	{
@@ -35467,7 +35467,7 @@ let allStars =
 				'y': - 0.0256,
 				'z': 0.8395
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35492,7 +35492,7 @@ let allStars =
 				'y': - 0.6716,
 				'z': 0.6311
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35517,7 +35517,7 @@ let allStars =
 				'y': 0.8231,
 				'z': 0.4514
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35541,7 +35541,7 @@ let allStars =
 				'y': - 0.6948,
 				'z': 0.2015
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35566,7 +35566,7 @@ let allStars =
 				'y': - 0.165,
 				'z': 0.9287
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35591,7 +35591,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.5791
 			},
-			'minZoom': 4.7424
+			'minZoom': 4.3911
 		}
 	},
 	{
@@ -35615,7 +35615,7 @@ let allStars =
 				'y': - 0.3878,
 				'z': - 0.6053
 			},
-			'minZoom': 4.7863
+			'minZoom': 4.4318
 		}
 	},
 	{
@@ -35639,7 +35639,7 @@ let allStars =
 				'y': - 0.3736,
 				'z': - 0.7857
 			},
-			'minZoom': 4.7863
+			'minZoom': 4.4318
 		}
 	},
 	{
@@ -35663,7 +35663,7 @@ let allStars =
 				'y': - 0.1902,
 				'z': - 0.9261
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35687,7 +35687,7 @@ let allStars =
 				'y': 0.7005,
 				'z': - 0.1593
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35712,7 +35712,7 @@ let allStars =
 				'y': - 0.1819,
 				'z': 0.5686
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35737,7 +35737,7 @@ let allStars =
 				'y': 0.1903,
 				'z': - 0.6022
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35761,7 +35761,7 @@ let allStars =
 				'y': - 0.1745,
 				'z': - 0.648
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35785,7 +35785,7 @@ let allStars =
 				'y': 0.319,
 				'z': 0.0256
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35810,7 +35810,7 @@ let allStars =
 				'y': 0.065,
 				'z': - 0.2726
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35835,7 +35835,7 @@ let allStars =
 				'y': 0,
 				'z': 0.8347
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35859,7 +35859,7 @@ let allStars =
 				'y': 0.5576,
 				'z': - 0.5723
 			},
-			'minZoom': 4.8306
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35883,7 +35883,7 @@ let allStars =
 				'y': 0.3653,
 				'z': - 0.8658
 			},
-			'minZoom': 4.8753
+			'minZoom': 4.5142
 		}
 	},
 	{
@@ -35908,7 +35908,7 @@ let allStars =
 				'y': 0.3748,
 				'z': 0.2382
 			},
-			'minZoom': 4.8753
+			'minZoom': 4.5142
 		}
 	},
 	{
@@ -35932,7 +35932,7 @@ let allStars =
 				'y': - 0.8312,
 				'z': - 0.2537
 			},
-			'minZoom': 4.8753
+			'minZoom': 4.5142
 		}
 	},
 	{
@@ -35956,7 +35956,7 @@ let allStars =
 				'y': 0.2052,
 				'z': - 0.355
 			},
-			'minZoom': 4.8753
+			'minZoom': 4.5142
 		}
 	},
 	{
@@ -35981,7 +35981,7 @@ let allStars =
 				'y': 0.3469,
 				'z': 0.7536
 			},
-			'minZoom': 4.9204
+			'minZoom': 4.5559
 		}
 	},
 	{
@@ -36005,7 +36005,7 @@ let allStars =
 				'y': 0.7219,
 				'z': 0.692
 			},
-			'minZoom': 4.9204
+			'minZoom': 4.5559
 		}
 	},
 	{
@@ -36030,7 +36030,7 @@ let allStars =
 				'y': 0.0351,
 				'z': 0.6433
 			},
-			'minZoom': 4.9204
+			'minZoom': 4.5559
 		}
 	},
 	{
@@ -36054,7 +36054,7 @@ let allStars =
 				'y': - 0.5477,
 				'z': - 0.7974
 			},
-			'minZoom': 4.9204
+			'minZoom': 4.5559
 		}
 	},
 	{
@@ -36079,7 +36079,7 @@ let allStars =
 				'y': 0.3246,
 				'z': 0.9372
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36104,7 +36104,7 @@ let allStars =
 				'y': - 0.9815,
 				'z': 0.0054
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36128,7 +36128,7 @@ let allStars =
 				'y': 0.887,
 				'z': 0.3978
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36153,7 +36153,7 @@ let allStars =
 				'y': - 0.5545,
 				'z': - 0.5373
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36177,7 +36177,7 @@ let allStars =
 				'y': - 0.9068,
 				'z': 0.4026
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36201,7 +36201,7 @@ let allStars =
 				'y': - 0.516,
 				'z': 0.2127
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36225,7 +36225,7 @@ let allStars =
 				'y': - 0.9764,
 				'z': - 0.04
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36249,7 +36249,7 @@ let allStars =
 				'y': 0.9083,
 				'z': - 0.3453
 			},
-			'minZoom': 4.9659
+			'minZoom': 4.5981
 		}
 	},
 	{
@@ -36273,7 +36273,7 @@ let allStars =
 				'y': - 0.4436,
 				'z': - 0.8938
 			},
-			'minZoom': 5.0119
+			'minZoom': 4.6406
 		}
 	},
 	{
@@ -36297,7 +36297,7 @@ let allStars =
 				'y': - 0.765,
 				'z': 0.3408
 			},
-			'minZoom': 5.0119
+			'minZoom': 4.6406
 		}
 	},
 	{
@@ -36321,7 +36321,7 @@ let allStars =
 				'y': 0.5622,
 				'z': 0.8068
 			},
-			'minZoom': 5.0119
+			'minZoom': 4.6406
 		}
 	},
 	{
@@ -36345,7 +36345,7 @@ let allStars =
 				'y': 0.2202,
 				'z': - 0.7925
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36369,7 +36369,7 @@ let allStars =
 				'y': 0.3175,
 				'z': 0.8112
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36394,7 +36394,7 @@ let allStars =
 				'y': - 0.7095,
 				'z': - 0.7024
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36419,7 +36419,7 @@ let allStars =
 				'y': - 0.5529,
 				'z': - 0.8149
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36443,7 +36443,7 @@ let allStars =
 				'y': 0.7045,
 				'z': 0.4183
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36467,7 +36467,7 @@ let allStars =
 				'y': - 0.8433,
 				'z': 0.5308
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36491,7 +36491,7 @@ let allStars =
 				'y': - 0.3763,
 				'z': - 0.9021
 			},
-			'minZoom': 5.0582
+			'minZoom': 4.6836
 		}
 	},
 	{
@@ -36516,7 +36516,7 @@ let allStars =
 				'y': - 0.2122,
 				'z': 0.1418
 			},
-			'minZoom': 5.105
+			'minZoom': 4.7269
 		}
 	},
 	{
@@ -36541,7 +36541,7 @@ let allStars =
 				'y': 0.9194,
 				'z': 0.3888
 			},
-			'minZoom': 5.105
+			'minZoom': 4.7269
 		}
 	},
 	{
@@ -36565,7 +36565,7 @@ let allStars =
 				'y': - 0.1408,
 				'z': - 0.808
 			},
-			'minZoom': 5.1523
+			'minZoom': 4.7706
 		}
 	},
 	{
@@ -36589,7 +36589,7 @@ let allStars =
 				'y': 0.9186,
 				'z': 0.2924
 			},
-			'minZoom': 5.1523
+			'minZoom': 4.7706
 		}
 	},
 	{
@@ -36613,7 +36613,7 @@ let allStars =
 				'y': - 0.6543,
 				'z': - 0.2996
 			},
-			'minZoom': 5.1523
+			'minZoom': 4.7706
 		}
 	},
 	{
@@ -36637,7 +36637,7 @@ let allStars =
 				'y': 0,
 				'z': 0.8044
 			},
-			'minZoom': 5.1523
+			'minZoom': 4.7706
 		}
 	},
 	{
@@ -36661,7 +36661,7 @@ let allStars =
 				'y': 0.166,
 				'z': 0.1819
 			},
-			'minZoom': 5.1523
+			'minZoom': 4.7706
 		}
 	},
 	{
@@ -36685,7 +36685,7 @@ let allStars =
 				'y': 0.6841,
 				'z': 0.6608
 			},
-			'minZoom': 5.2
+			'minZoom': 4.8148
 		}
 	},
 	{
@@ -36709,7 +36709,7 @@ let allStars =
 				'y': - 0.379,
 				'z': 0.2418
 			},
-			'minZoom': 5.2
+			'minZoom': 4.8148
 		}
 	},
 	{
@@ -36733,7 +36733,7 @@ let allStars =
 				'y': 0.433,
 				'z': 0.202
 			},
-			'minZoom': 5.2
+			'minZoom': 4.8148
 		}
 	},
 	{
@@ -36758,7 +36758,7 @@ let allStars =
 				'y': 0.807,
 				'z': 0.573
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36782,7 +36782,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.0811
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36807,7 +36807,7 @@ let allStars =
 				'y': - 0.3944,
 				'z': 0.7453
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36831,7 +36831,7 @@ let allStars =
 				'y': - 0.2285,
 				'z': - 0.5583
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36855,7 +36855,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.9495
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36880,7 +36880,7 @@ let allStars =
 				'y': - 0.4128,
 				'z': 0.8752
 			},
-			'minZoom': 5.2481
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36904,7 +36904,7 @@ let allStars =
 				'y': 0.8495,
 				'z': 0.2598
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -36928,7 +36928,7 @@ let allStars =
 				'y': 0.0961,
 				'z': - 0.5464
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -36952,7 +36952,7 @@ let allStars =
 				'y': - 0.2725,
 				'z': - 0.9105
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -36976,7 +36976,7 @@ let allStars =
 				'y': - 0.1025,
 				'z': 0.9942
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -37000,7 +37000,7 @@ let allStars =
 				'y': - 0.8274,
 				'z': - 0.4594
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -37024,7 +37024,7 @@ let allStars =
 				'y': - 0.363,
 				'z': 0.8993
 			},
-			'minZoom': 5.2966
+			'minZoom': 4.9043
 		}
 	},
 	{
@@ -37048,7 +37048,7 @@ let allStars =
 				'y': - 0.4688,
 				'z': 0.1542
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37072,7 +37072,7 @@ let allStars =
 				'y': 0.7067,
 				'z': 0.1182
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37097,7 +37097,7 @@ let allStars =
 				'y': 0.976,
 				'z': 0.054
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37121,7 +37121,7 @@ let allStars =
 				'y': 0.9637,
 				'z': 0.0698
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37145,7 +37145,7 @@ let allStars =
 				'y': 0.5485,
 				'z': - 0.2217
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37169,7 +37169,7 @@ let allStars =
 				'y': 0.9361,
 				'z': - 0.3198
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37193,7 +37193,7 @@ let allStars =
 				'y': - 0.5498,
 				'z': - 0.8353
 			},
-			'minZoom': 5.3456
+			'minZoom': 4.9497
 		}
 	},
 	{
@@ -37217,7 +37217,7 @@ let allStars =
 				'y': - 0.5948,
 				'z': 0.7989
 			},
-			'minZoom': 5.3951
+			'minZoom': 4.9955
 		}
 	},
 	{
@@ -37242,7 +37242,7 @@ let allStars =
 				'y': - 0.6326,
 				'z': - 0.6026
 			},
-			'minZoom': 5.3951
+			'minZoom': 4.9955
 		}
 	},
 	{
@@ -37267,7 +37267,7 @@ let allStars =
 				'y': - 0.2402,
 				'z': - 0.7674
 			},
-			'minZoom': 5.3951
+			'minZoom': 4.9955
 		}
 	},
 	{
@@ -37291,7 +37291,7 @@ let allStars =
 				'y': - 0.3615,
 				'z': - 0.6644
 			},
-			'minZoom': 5.445
+			'minZoom': 5.0417
 		}
 	},
 	{
@@ -37315,7 +37315,7 @@ let allStars =
 				'y': - 0.7909,
 				'z': - 0.1774
 			},
-			'minZoom': 5.445
+			'minZoom': 5.0417
 		}
 	},
 	{
@@ -37339,7 +37339,7 @@ let allStars =
 				'y': - 0.4925,
 				'z': 0.502
 			},
-			'minZoom': 5.445
+			'minZoom': 5.0417
 		}
 	},
 	{
@@ -37364,7 +37364,7 @@ let allStars =
 				'y': 0.2014,
 				'z': 0.9659
 			},
-			'minZoom': 5.445
+			'minZoom': 5.0417
 		}
 	},
 	{
@@ -37389,7 +37389,7 @@ let allStars =
 				'y': 0.8854,
 				'z': - 0.0253
 			},
-			'minZoom': 5.4954
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37413,7 +37413,7 @@ let allStars =
 				'y': - 0.8191,
 				'z': - 0.5697
 			},
-			'minZoom': 5.4954
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37437,7 +37437,7 @@ let allStars =
 				'y': - 0.9005,
 				'z': - 0.1948
 			},
-			'minZoom': 5.4954
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37462,7 +37462,7 @@ let allStars =
 				'y': 0.3196,
 				'z': - 0.9474
 			},
-			'minZoom': 5.4954
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37486,7 +37486,7 @@ let allStars =
 				'y': 0.7735,
 				'z': 0.3025
 			},
-			'minZoom': 5.5463
+			'minZoom': 5.1354
 		}
 	},
 	{
@@ -37511,7 +37511,7 @@ let allStars =
 				'y': 0.6894,
 				'z': - 0.3301
 			},
-			'minZoom': 5.5463
+			'minZoom': 5.1354
 		}
 	},
 	{
@@ -37535,7 +37535,7 @@ let allStars =
 				'y': 0.7148,
 				'z': 0.4616
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37559,7 +37559,7 @@ let allStars =
 				'y': 0.9701,
 				'z': 0.0898
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37583,7 +37583,7 @@ let allStars =
 				'y': 0.1922,
 				'z': 0.2437
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37608,7 +37608,7 @@ let allStars =
 				'y': 0.0745,
 				'z': - 0.724
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37632,7 +37632,7 @@ let allStars =
 				'y': - 0.3201,
 				'z': - 0.5391
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37656,7 +37656,7 @@ let allStars =
 				'y': 0.507,
 				'z': 0.8585
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37680,7 +37680,7 @@ let allStars =
 				'y': - 0.7174,
 				'z': 0.1959
 			},
-			'minZoom': 5.5976
+			'minZoom': 5.1829
 		}
 	},
 	{
@@ -37704,7 +37704,7 @@ let allStars =
 				'y': 0.1815,
 				'z': 0.9608
 			},
-			'minZoom': 5.6494
+			'minZoom': 5.2309
 		}
 	},
 	{
@@ -37728,7 +37728,7 @@ let allStars =
 				'y': - 0.5936,
 				'z': - 0.797
 			},
-			'minZoom': 5.6494
+			'minZoom': 5.2309
 		}
 	},
 	{
@@ -37752,7 +37752,7 @@ let allStars =
 				'y': 0.0412,
 				'z': 0.7693
 			},
-			'minZoom': 5.6494
+			'minZoom': 5.2309
 		}
 	},
 	{
@@ -37777,7 +37777,7 @@ let allStars =
 				'y': 0.5865,
 				'z': - 0.6361
 			},
-			'minZoom': 5.6494
+			'minZoom': 5.2309
 		}
 	},
 	{
@@ -37801,7 +37801,7 @@ let allStars =
 				'y': - 0.3344,
 				'z': 0.8464
 			},
-			'minZoom': 5.6494
+			'minZoom': 5.2309
 		}
 	},
 	{
@@ -37826,7 +37826,7 @@ let allStars =
 				'y': 0.1069,
 				'z': - 0.9768
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37851,7 +37851,7 @@ let allStars =
 				'y': 0.3446,
 				'z': - 0.4101
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37876,7 +37876,7 @@ let allStars =
 				'y': 0.0463,
 				'z': 0.9422
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37900,7 +37900,7 @@ let allStars =
 				'y': 0.5484,
 				'z': 0.7583
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37925,7 +37925,7 @@ let allStars =
 				'y': - 0.8564,
 				'z': - 0.516
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37949,7 +37949,7 @@ let allStars =
 				'y': - 0.7521,
 				'z': - 0.4666
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37974,7 +37974,7 @@ let allStars =
 				'y': - 0.0075,
 				'z': 0.4744
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37999,7 +37999,7 @@ let allStars =
 				'y': 0.3389,
 				'z': - 0.7508
 			},
-			'minZoom': 5.7016
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -38024,7 +38024,7 @@ let allStars =
 				'y': - 0.0728,
 				'z': - 0.3089
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38048,7 +38048,7 @@ let allStars =
 				'y': - 0.8795,
 				'z': - 0.0928
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38098,7 +38098,7 @@ let allStars =
 				'y': 0.6327,
 				'z': 0.7374
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38122,7 +38122,7 @@ let allStars =
 				'y': - 0.668,
 				'z': 0.6873
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38146,7 +38146,7 @@ let allStars =
 				'y': - 0.524,
 				'z': - 0.5713
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38170,7 +38170,7 @@ let allStars =
 				'y': 0.2897,
 				'z': - 0.5769
 			},
-			'minZoom': 5.7544
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38194,7 +38194,7 @@ let allStars =
 				'y': - 0.7969,
 				'z': 0.0689
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38219,7 +38219,7 @@ let allStars =
 				'y': 0.2165,
 				'z': - 0.6142
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38244,7 +38244,7 @@ let allStars =
 				'y': - 0.3438,
 				'z': 0.1524
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38268,7 +38268,7 @@ let allStars =
 				'y': - 0.3645,
 				'z': - 0.0698
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38292,7 +38292,7 @@ let allStars =
 				'y': 0.6624,
 				'z': 0.5381
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38317,7 +38317,7 @@ let allStars =
 				'y': 0.7767,
 				'z': 0.2419
 			},
-			'minZoom': 5.8076
+			'minZoom': 5.3774
 		}
 	},
 	{
@@ -38341,7 +38341,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.7317
 			},
-			'minZoom': 5.8614
+			'minZoom': 5.4272
 		}
 	},
 	{
@@ -38366,7 +38366,7 @@ let allStars =
 				'y': 0.98,
 				'z': 0.1393
 			},
-			'minZoom': 5.8614
+			'minZoom': 5.4272
 		}
 	},
 	{
@@ -38391,7 +38391,7 @@ let allStars =
 				'y': 0.2401,
 				'z': - 0.7544
 			},
-			'minZoom': 5.8614
+			'minZoom': 5.4272
 		}
 	},
 	{
@@ -38415,7 +38415,7 @@ let allStars =
 				'y': - 0.9009,
 				'z': - 0.4266
 			},
-			'minZoom': 5.8614
+			'minZoom': 5.4272
 		}
 	},
 	{
@@ -38439,7 +38439,7 @@ let allStars =
 				'y': - 0.0356,
 				'z': - 0.8077
 			},
-			'minZoom': 5.9156
+			'minZoom': 5.4774
 		}
 	},
 	{
@@ -38463,7 +38463,7 @@ let allStars =
 				'y': - 0.6536,
 				'z': 0.2396
 			},
-			'minZoom': 5.9156
+			'minZoom': 5.4774
 		}
 	},
 	{
@@ -38487,7 +38487,7 @@ let allStars =
 				'y': 0.1949,
 				'z': 0.9801
 			},
-			'minZoom': 5.9156
+			'minZoom': 5.4774
 		}
 	},
 	{
@@ -38512,7 +38512,7 @@ let allStars =
 				'y': - 0.0421,
 				'z': - 0.4994
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38536,7 +38536,7 @@ let allStars =
 				'y': 0.5001,
 				'z': 0.1487
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38560,7 +38560,7 @@ let allStars =
 				'y': 0.2285,
 				'z': 0.3675
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38584,7 +38584,7 @@ let allStars =
 				'y': 0.8746,
 				'z': 0.4564
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38609,7 +38609,7 @@ let allStars =
 				'y': 0.6032,
 				'z': 0.5797
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38633,7 +38633,7 @@ let allStars =
 				'y': - 0.7846,
 				'z': - 0.6181
 			},
-			'minZoom': 5.9704
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38657,7 +38657,7 @@ let allStars =
 				'y': 0.783,
 				'z': - 0.008
 			},
-			'minZoom': 6.0256
+			'minZoom': 5.5793
 		}
 	},
 	{
@@ -38681,7 +38681,7 @@ let allStars =
 				'y': 0.5522,
 				'z': 0.6509
 			},
-			'minZoom': 6.0256
+			'minZoom': 5.5793
 		}
 	},
 	{
@@ -38706,7 +38706,7 @@ let allStars =
 				'y': - 0.0608,
 				'z': 0.8189
 			},
-			'minZoom': 6.0256
+			'minZoom': 5.5793
 		}
 	},
 	{
@@ -38731,7 +38731,7 @@ let allStars =
 				'y': - 0.3228,
 				'z': - 0.1332
 			},
-			'minZoom': 6.0814
+			'minZoom': 5.6309
 		}
 	},
 	{
@@ -38756,7 +38756,7 @@ let allStars =
 				'y': 0.8026,
 				'z': - 0.257
 			},
-			'minZoom': 6.0814
+			'minZoom': 5.6309
 		}
 	},
 	{
@@ -38781,7 +38781,7 @@ let allStars =
 				'y': 0.3344,
 				'z': 0.7561
 			},
-			'minZoom': 6.0814
+			'minZoom': 5.6309
 		}
 	},
 	{
@@ -38805,7 +38805,7 @@ let allStars =
 				'y': - 0.8901,
 				'z': - 0.3864
 			},
-			'minZoom': 6.1376
+			'minZoom': 5.683
 		}
 	},
 	{
@@ -38829,7 +38829,7 @@ let allStars =
 				'y': 0.7803,
 				'z': - 0.6247
 			},
-			'minZoom': 6.1376
+			'minZoom': 5.683
 		}
 	},
 	{
@@ -38853,7 +38853,7 @@ let allStars =
 				'y': 0.7923,
 				'z': 0.2704
 			},
-			'minZoom': 6.1376
+			'minZoom': 5.683
 		}
 	},
 	{
@@ -38878,7 +38878,7 @@ let allStars =
 				'y': - 0.1892,
 				'z': 0.3677
 			},
-			'minZoom': 6.4269
+			'minZoom': 5.9508
 		}
 	},
 	{
@@ -38903,7 +38903,7 @@ let allStars =
 				'y': - 0.2605,
 				'z': 0.1641
 			},
-			'minZoom': 6.4863
+			'minZoom': 6.0059
 		}
 	},
 	{
@@ -38927,7 +38927,7 @@ let allStars =
 				'y': - 0.5663,
 				'z': 0.2749
 			},
-			'minZoom': 6.5464
+			'minZoom': 6.0614
 		}
 	},
 	{
@@ -38952,7 +38952,7 @@ let allStars =
 				'y': - 0.5548,
 				'z': 0.3714
 			},
-			'minZoom': 6.7298
+			'minZoom': 6.2313
 		}
 	},
 	{
@@ -38976,7 +38976,7 @@ let allStars =
 				'y': - 0.1867,
 				'z': 0.3456
 			},
-			'minZoom': 6.792
+			'minZoom': 6.2889
 		}
 	},
 	{
@@ -39001,7 +39001,7 @@ let allStars =
 				'y': 0.0869,
 				'z': 0.9817
 			},
-			'minZoom': 7.1121
+			'minZoom': 6.5853
 		}
 	},
 	{
@@ -39026,7 +39026,7 @@ let allStars =
 				'y': - 0.5304,
 				'z': 0.4856
 			},
-			'minZoom': 7.2444
+			'minZoom': 6.7077
 		}
 	},
 	{
@@ -39050,7 +39050,7 @@ let allStars =
 				'y': - 0.1778,
 				'z': 0.0121
 			},
-			'minZoom': 7.379
+			'minZoom': 6.8324
 		}
 	},
 	{
@@ -39074,7 +39074,7 @@ let allStars =
 				'y': 0.5074,
 				'z': - 0.0716
 			},
-			'minZoom': 7.4473
+			'minZoom': 6.8957
 		}
 	},
 	{
@@ -39099,7 +39099,7 @@ let allStars =
 				'y': 0.6423,
 				'z': 0.3272
 			},
-			'minZoom': 7.4473
+			'minZoom': 6.8957
 		}
 	},
 	{
@@ -39123,7 +39123,7 @@ let allStars =
 				'y': - 0.9735,
 				'z': 0.0757
 			},
-			'minZoom': 7.7983
+			'minZoom': 7.2206
 		}
 	},
 	{
@@ -39147,7 +39147,7 @@ let allStars =
 				'y': 0,
 				'z': 0.3153
 			},
-			'minZoom': 8.2414
+			'minZoom': 7.6309
 		}
 	},
 	{
@@ -39171,7 +39171,7 @@ let allStars =
 				'y': 0.3133,
 				'z': - 0.1003
 			},
-			'minZoom': 8.3176
+			'minZoom': 7.7015
 		}
 	},
 	{
@@ -39195,7 +39195,7 @@ let allStars =
 				'y': - 0.1563,
 				'z': 0.8414
 			},
-			'minZoom': 8.8716
+			'minZoom': 8.2144
 		}
 	},
 	{
@@ -39219,7 +39219,7 @@ let allStars =
 				'y': 0.588,
 				'z': - 0.0327
 			},
-			'minZoom': 9.1201
+			'minZoom': 8.4445
 		}
 	},
 	{
@@ -39243,7 +39243,7 @@ let allStars =
 				'y': 0.2431,
 				'z': - 0.6654
 			},
-			'minZoom': 9.3756
+			'minZoom': 8.6811
 		}
 	},
 	{
@@ -39268,7 +39268,7 @@ let allStars =
 				'y': 0.1082,
 				'z': - 0.9642
 			},
-			'minZoom': 9.3756
+			'minZoom': 8.6811
 		}
 	},
 	{
@@ -39292,7 +39292,7 @@ let allStars =
 				'y': 0.8915,
 				'z': 0.0357
 			},
-			'minZoom': 9.6383
+			'minZoom': 8.9243
 		}
 	},
 	{
@@ -39316,7 +39316,7 @@ let allStars =
 				'y': 0.7762,
 				'z': - 0.0207
 			},
-			'minZoom': 9.7275
+			'minZoom': 9.0069
 		}
 	},
 	{
@@ -39340,7 +39340,7 @@ let allStars =
 				'y': - 0.4328,
 				'z': 0.8453
 			},
-			'minZoom': 9.9083
+			'minZoom': 9.1744
 		}
 	},
 	{
@@ -39364,7 +39364,7 @@ let allStars =
 				'y': 0.6411,
 				'z': 0.7039
 			},
-			'minZoom': 10.2802
+			'minZoom': 9.5187
 		}
 	},
 	{
@@ -39389,7 +39389,7 @@ let allStars =
 				'y': 0.7015,
 				'z': - 0.7115
 			},
-			'minZoom': 10.4713
+			'minZoom': 9.6956
 		}
 	},
 	{
@@ -39413,7 +39413,7 @@ let allStars =
 				'y': - 0.4527,
 				'z': 0.7188
 			},
-			'minZoom': 10.8643
+			'minZoom': 10.0595
 		}
 	},
 	{
@@ -39437,7 +39437,7 @@ let allStars =
 				'y': 0.9671,
 				'z': - 0.2514
 			},
-			'minZoom': 11.1686
+			'minZoom': 10.3413
 		}
 	},
 	{
@@ -39461,7 +39461,7 @@ let allStars =
 				'y': 0.1945,
 				'z': - 0.1164
 			},
-			'minZoom': 11.8032
+			'minZoom': 10.9289
 		}
 	},
 	{
@@ -39485,7 +39485,7 @@ let allStars =
 				'y': 0,
 				'z': - 0.4739
 			},
-			'minZoom': 11.8032
+			'minZoom': 10.9289
 		}
 	},
 	{
@@ -39509,7 +39509,7 @@ let allStars =
 				'y': - 0.3529,
 				'z': 0.746
 			},
-			'minZoom': 11.9124
+			'minZoom': 11.03
 		}
 	},
 	{
@@ -39533,7 +39533,7 @@ let allStars =
 				'y': - 0.1945,
 				'z': - 0.9746
 			},
-			'minZoom': 12.0226
+			'minZoom': 11.1321
 		}
 	},
 	{
@@ -39558,7 +39558,7 @@ let allStars =
 				'y': 0.1845,
 				'z': 0.7401
 			},
-			'minZoom': 12.0226
+			'minZoom': 11.1321
 		}
 	},
 	{
@@ -39582,7 +39582,7 @@ let allStars =
 				'y': - 0.4911,
 				'z': - 0.6653
 			},
-			'minZoom': 12.3595
+			'minZoom': 11.444
 		}
 	},
 	{
@@ -39606,7 +39606,7 @@ let allStars =
 				'y': - 0.1914,
 				'z': 0.1807
 			},
-			'minZoom': 12.4738
+			'minZoom': 11.5498
 		}
 	},
 	{
@@ -39631,7 +39631,7 @@ let allStars =
 				'y': 0.1932,
 				'z': 0.1921
 			},
-			'minZoom': 12.5893
+			'minZoom': 11.6567
 		}
 	},
 	{
@@ -39655,7 +39655,7 @@ let allStars =
 				'y': 0.8015,
 				'z': - 0.0426
 			},
-			'minZoom': 12.5893
+			'minZoom': 11.6567
 		}
 	},
 	{
@@ -39680,7 +39680,7 @@ let allStars =
 				'y': 0.1441,
 				'z': - 0.3609
 			},
-			'minZoom': 12.7057
+			'minZoom': 11.7646
 		}
 	},
 	{
@@ -39705,7 +39705,7 @@ let allStars =
 				'y': - 0.0895,
 				'z': - 0.9521
 			},
-			'minZoom': 13.6773
+			'minZoom': 12.6642
 		}
 	},
 	{
@@ -39729,7 +39729,7 @@ let allStars =
 				'y': - 0.2891,
 				'z': - 0.9549
 			},
-			'minZoom': 14.0605
+			'minZoom': 13.019
 		}
 	},
 	{
@@ -39754,7 +39754,7 @@ let allStars =
 				'y': - 0.7062,
 				'z': - 0.5583
 			},
-			'minZoom': 14.5881
+			'minZoom': 13.5075
 		}
 	},
 	{
@@ -39778,7 +39778,7 @@ let allStars =
 				'y': 0.3404,
 				'z': - 0.2652
 			},
-			'minZoom': 15.8489
+			'minZoom': 14.6749
 		}
 	},
 	{
@@ -39803,7 +39803,7 @@ let allStars =
 				'y': - 0.5539,
 				'z': 0.1292
 			},
-			'minZoom': 15.9956
+			'minZoom': 14.8107
 		}
 	},
 	{
@@ -39828,7 +39828,7 @@ let allStars =
 				'y': - 0.166,
 				'z': - 0.3279
 			},
-			'minZoom': 16.4437
+			'minZoom': 15.2257
 		}
 	},
 	{
@@ -39853,7 +39853,7 @@ let allStars =
 				'y': 0,
 				'z': 0.7239
 			},
-			'minZoom': 29.1072
+			'minZoom': 26.9511
 		}
 	},
 	{
@@ -39878,7 +39878,7 @@ let allStars =
 				'y': 0.1745,
 				'z': - 0.9436
 			},
-			'minZoom': 35.3183
+			'minZoom': 32.7021
 		}
 	},
 	{
@@ -39903,7 +39903,7 @@ let allStars =
 				'y': - 0.7752,
 				'z': 0.6231
 			},
-			'minZoom': 54.9541
+			'minZoom': 50.8834
 		}
 	},
 	{
@@ -39928,7 +39928,7 @@ let allStars =
 				'y': - 0.8152,
 				'z': - 0.5554
 			},
-			'minZoom': 519.996
+			'minZoom': 481.4778
 		}
 	},
 	{
@@ -39953,7 +39953,7 @@ let allStars =
 				'y': 0.6492,
 				'z': - 0.4958
 			},
-			'minZoom': 724.436
+			'minZoom': 670.774
 		}
 	}
 ];

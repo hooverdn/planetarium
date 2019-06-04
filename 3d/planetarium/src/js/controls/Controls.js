@@ -34,7 +34,7 @@ class Controls {
 
 		let cameraControl = new CameraControl( viewer, renderer );
 
-		let zoomControl = new ZoomControl( renderer.domElement );
+		let zoomControl = new ZoomControl( viewer, renderer.domElement );
 
 		zoomControl.zoomCallback = function ( scale ) {
 
@@ -64,12 +64,6 @@ class Controls {
 
 		this._cameraControl.disable();
 		this._zoomControl.disable();
-
-	}
-
-	setShellMesh( shellMesh ) {
-
-		this.cameraControl.shellMesh = shellMesh;
 
 	}
 

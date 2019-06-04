@@ -125,7 +125,7 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 
 				let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
 				starData.label.minZoom =
-					Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 100 * intensity ) ) );
+					Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 108 * intensity ) ) );
 
 			}
 

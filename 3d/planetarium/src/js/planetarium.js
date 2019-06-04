@@ -47,7 +47,6 @@ import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
-let justFocused = false;
 let disablePPointerEvents = false;
 let disableMouseEvents = false;
 
@@ -70,8 +69,6 @@ let controls = null;
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobile ) {
-
-	SettingsControl.initValues( window, isMobile );
 
 	let raycaster = new THREE.Raycaster();
 	let mouse = new THREE.Vector2();
@@ -101,6 +98,7 @@ function init( window, isMobile ) {
 		1.1 * Bands.radius,
 		isMobile
 	);
+
 	// We didn't have a home planet when we created planets, so we
 	// have to update radii now.
 	DecoratedPlanet.updatePlanetRadii();
@@ -152,7 +150,7 @@ function init( window, isMobile ) {
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
 	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
-	SettingsControl.applyMode();
+	SettingsControl.initValues( window, isMobile );
 
 	controls = new Controls( viewer, renderer );
 
@@ -289,38 +287,38 @@ function init( window, isMobile ) {
 	loadFont();
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
-	loadMilkyWayTexture();
+	//loadMilkyWayTexture();
 
-	let shellMesh;
-	function loadMilkyWayTexture() {
+	//let shellMesh;
+	// function loadMilkyWayTexture() {
 
-	    // let loader = new THREE.TextureLoader();
-	    // //let image = 'images/2000px-MessierStarChart.svg.png';
-	    // let image = 'images/MilkyWayRev.png';
-	    // let texture = loader.load( image, function (texture) {
-	    //     if (texture) {
-	    //         render();
-	    //     }
-	    // } );
+	//     // let loader = new THREE.TextureLoader();
+	//     // //let image = 'images/2000px-MessierStarChart.svg.png';
+	//     // let image = 'images/MilkyWayRev.png';
+	//     // let texture = loader.load( image, function (texture) {
+	//     //     if (texture) {
+	//     //         render();
+	//     //     }
+	//     // } );
 
-	    let shellGeom =
-	        new THREE.SphereBufferGeometry( 510000.0, 180, 180 );
-	    let shellMaterial = new THREE.MeshBasicMaterial(
-			{
+	//     let shellGeom =
+	//         new THREE.SphereBufferGeometry( 510000.0, 180, 180 );
+	//     let shellMaterial = new THREE.MeshBasicMaterial(
+	// 		{
 
-				//map: texture,
-				color: 0x000000,
-				transparent: true,
-				opacity: 0.0,
-				side: THREE.BackSide,
+	// 			//map: texture,
+	// 			color: 0x000000,
+	// 			transparent: true,
+	// 			opacity: 0.0,
+	// 			side: THREE.BackSide,
 
-			}
-		);
-	    shellMesh = new THREE.Mesh( shellGeom, shellMaterial );
-	    scene.add( shellMesh );
-	    controls.setShellMesh = shellMesh;
+	// 		}
+	// 	);
+	//     shellMesh = new THREE.Mesh( shellGeom, shellMaterial );
+	//     scene.add( shellMesh );
+	//     controls.setShellMesh( shellMesh );
 
-	}
+	// }
 
 
 	function loadFont() {
@@ -356,12 +354,6 @@ function init( window, isMobile ) {
 	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
-		if ( justFocused ) {
-
-			justFocused = false;
-			return;
-
-		}
 		if ( disablePPointerEvents || event.button !== 0 ) return;
 		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
 			return;
@@ -578,7 +570,17 @@ function init( window, isMobile ) {
 		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
 			return;
 
-		mouseUp( event, event.clientX, event.clientY );
+		let now = Date.now();
+		if ( now - lastTouch < 500 ) {
+
+			lastTouch = 0;
+			mouseUp( event, event.clientX, event.clientY );
+
+		} else {
+
+			lastTouch = now;
+
+		}
 
 	}
 
@@ -638,7 +640,7 @@ function init( window, isMobile ) {
 			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
 				return;
 
-			if ( Date.now() - lastTouch < 250 ) {
+			if ( Date.now() - lastTouch < 500 ) {
 
 				lastTouch = 0;
 				mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
@@ -861,31 +863,6 @@ function init( window, isMobile ) {
 	ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
-
-	window.onblur = function () {
-
-		disablePPointerEvents = true;
-
-	};
-	window.onfocus = function () {
-
-		disablePPointerEvents = false;
-		// If this was triggered by a mouse click on our scene, prevent
-		// that click from triggering a labeling change.
-		justFocused = true;
-
-		// So that we don't stay in "justFocused" state if we get
-		// focus by, say, a click on the frame.
-		setTimeout(
-			function () {
-
-				justFocused = false;
-
-			},
-			50
-		);
-
-	};
 
 }
 

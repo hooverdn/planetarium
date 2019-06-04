@@ -355,7 +355,6 @@ class Viewer {
 			return;
 
 		}
-		console.log( 'setHomePlanet', planetName );
 		this.getWorldZenith();
 		// should be unnecessary - cameraWQ should always be up-to-date
 		this.camera.updateWorldMatrix( true );
@@ -635,6 +634,7 @@ class Viewer {
 
 	setLatLong( latitude, longitude ) {
 
+		console.log( 'setLatLong', latitude, longitude );
 		//latitude = Math3js.clamp( latitude, - 89.999, 89.999 );
 		this.latitude = latitude;
 		this.longitude = longitude;

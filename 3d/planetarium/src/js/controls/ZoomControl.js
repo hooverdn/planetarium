@@ -37,11 +37,12 @@ THE SOFTWARE.
 //
 //    Zoom - middle mouse, or mousewheel / touch: two finger spread or squish
 
-import { MOUSE, Vector2, EventDispatcher } from 'three';
+import { MOUSE, Vector2, EventDispatcher, Raycaster } from 'three';
 
-let ZoomControl = function ( domElement ) {
+let ZoomControl = function ( viewer, domElement ) {
 
-
+	this.viewer = viewer;
+	this.camera = viewer.camera;
 	this.domElement = domElement || document;
 
 	// Set to false to disable this control
@@ -80,6 +81,9 @@ let ZoomControl = function ( domElement ) {
 
 	var scope = this;
 
+	var inHomePlanet = false;
+	var raycaster = new Raycaster();
+	var mouse = new Vector2();
 	var zoomStart = new Vector2();
 	var zoomEnd = new Vector2();
 	var zoomDelta = new Vector2();
@@ -91,12 +95,25 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
+	function isInHomePlanet( clientX, clientY ) {
+
+		let rect = domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+		raycaster.setFromCamera( mouse, scope.camera );
+		let intersections = raycaster.intersectObject( viewer.homePlanet.mesh );
+		console.log( 'isInHomePlanet(', clientX, clientY, ')', intersections.length );
+		return intersections.length > 0;
+
+	}
+
 	//
 	// event callbacks - update the object state
 	//
 
 	function handleMouseDownZoom( event ) {
 
+		inHomePlanet = isInHomePlanet( event.clientX, event.clientY );
 		zoomStart.set( event.clientX, event.clientY );
 
 	}
@@ -110,7 +127,17 @@ let ZoomControl = function ( domElement ) {
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			var scale = getZoomScale();
-			scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+			if ( inHomePlanet ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( zoomDelta.y > 0 ? 1 / scale : scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+
+			}
 
 		}
 

@@ -278,6 +278,10 @@ class SettingsControl {
 				document.getElementById( 'altitude-row' ).style.display = '';
 				document.getElementById( 'roll-row' ).style.display = '';
 				document.getElementById( 'float-row' ).style.display = '';
+				document.getElementById( 'geolocate' ).style.display =
+					( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
+					  ? '' : 'none' );
+				viewer.setDirectionTextVisible( false );
 
 			}
 			break;
@@ -291,13 +295,14 @@ class SettingsControl {
 				document.getElementById( 'altitude-row' ).style.display = 'none';
 				document.getElementById( 'roll-row' ).style.display = 'none';
 				document.getElementById( 'float-row' ).style.display = 'none';
+				document.getElementById( 'geolocate' ).style.display = '';
 
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
 				if ( viewer ) {
 
 					viewer.rotateDegrees(
-						ssettings.get( 'view', 'elevations' ),
+						ssettings.get( 'view', 'elevation' ),
 						ssettings.get( 'view', 'rotation' ),
 						0
 					);
@@ -308,6 +313,7 @@ class SettingsControl {
 				}
 				SettingsControl.setViewValues();
 				SettingsControl.setLocationValues();
+				viewer.setDirectionTextVisible( true );
 
 			}
 
@@ -331,6 +337,8 @@ class SettingsControl {
 
 		case 'location-planet':
 			Bands.bands.setPlanet( value );
+			document.getElementById( 'geolocate' ).style.display =
+				value === 'earth' ? '' : 'none';
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
 			break;
@@ -395,7 +403,8 @@ class SettingsControl {
 
 	static geolocate() {
 
-		if ( navigator && navigator.geolocation ) {
+		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
+			 navigator && navigator.geolocation ) {
 
 			if ( devicePosition ) {
 
