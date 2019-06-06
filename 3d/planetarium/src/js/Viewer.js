@@ -100,8 +100,13 @@ class Viewer {
 		this.altitude = ssettings.get( 'location', 'altitude' );
 		this.worldZenith = new Vector3();
 
-		this.viewedPlanet = planets[ ssettings.get( 'view', 'view-planet' ) ];
-		this.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+		let scope = this;
+
+		ssettings.addListener( 'view', 'tracking', function ( e ) {
+
+			scope.setTracking( e );
+
+		} );
 
 	}
 
@@ -188,7 +193,7 @@ class Viewer {
 
 	savePlanetCameraQuaternion() {
 
-		if ( ! this.viewedPlanet ) return undefined;
+		if ( ! this.trackedPlanet ) return undefined;
 
 		if ( this.planetCameraQuaternion === undefined ) {
 
@@ -196,7 +201,7 @@ class Viewer {
 
 		}
 
-		let planetQuaternion = this.getQuaternionToPlanet( this.viewedPlanet, new Quaternion() );
+		let planetQuaternion = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
 		this.planetCameraQuaternion.multiplyQuaternions(
 			this.cameraWorldQuaternion,
 			planetQuaternion.inverse()
@@ -211,17 +216,6 @@ class Viewer {
 	}
 
 	saveViewElements() {
-
-		/*
-		ssettings.set( 'location', 'float', this.floating );
-		ssettings.set( 'location', 'planet', this.homePlanet );
-		ssettings.set( 'location', 'latitude', this.latitude );
-		ssettings.set( 'location', 'longitude', this.longitude );
-		ssettings.set( 'location', 'altitude', this.altitude );
-		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
-		ssettings.set( 'view', 'tracking', this.tracking );
-		ssettings.set( 'view', 'view-planet', this.viewPlanet.name );
-		*/
 
 		let mode = ssettings.get( 'general', 'mode' );
 
@@ -252,10 +246,12 @@ class Viewer {
 		ssettings.set( 'view', 'declination', decl );
 		ssettings.set( 'view', 'rt_ascension', ra );
 
-		ssettings.set( 'view', 'cwq', this.cameraWorldQuaternion );
-		ssettings.set( 'view', 'pcq', this.planetCameraQuaternion );
+		ssettings.set(
+			'view', 'cwq',
+			Utils.quaternionToObject( this.cameraWorldQuaternion )
+		);
 
-		if ( this.viewedPlanet ) this.savePlanetCameraQuaternion();
+		if ( this.trackedPlanet ) this.savePlanetCameraQuaternion();
 
 		if ( this.viewListener ) this.viewListener();
 
@@ -268,7 +264,6 @@ class Viewer {
 	setInitialHomePlanet( planetName ) {
 
 		this.homePlanet = planets[ planetName ] || planets.earth;
-		this.viewedPlanet = planets[ ssettings.get( 'view', 'view-planet' ) ];
 		this.homePlanet.group.add( this.cameraGroup );
 
 		// planet magnification stuff
@@ -307,7 +302,8 @@ class Viewer {
 		this.camera.updateWorldMatrix( true );
 
 		// set elev and rotation
-		switch ( ssettings.get( 'view', 'tracking' ) ) {
+		let tracking = ssettings.get( 'view', 'tracking' );
+		switch ( tracking ) {
 
 		case 'none':
 			this.rotateDegrees(
@@ -321,23 +317,14 @@ class Viewer {
 			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 			break;
 
-		case 'planet':
+		default:
 
-			if ( this.viewedPlanet ) {
-
-				this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
-
-			} else {
-
-				ssettings.set( 'view', 'view-planet', 'sun' );
-				ssettings.set( 'view', 'tracking', 'none' );
-				this.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					ssettings.get( 'view', 'roll' )
-				);
-
-			}
+			this.trackedPlanet = planets[ ssettings.get( 'location', 'planet' ) ];
+			this.setTracking( ssettings.get( 'view', 'tracking' ) );
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
 			break;
 
 		}
@@ -406,14 +393,19 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 		let tracking = ssettings.get( 'view', 'tracking' );
-		if ( tracking === 'planet' && this.viewedPlanet ) {
 
-			this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
+		switch ( tracking ) {
 
-		} else {
-
-			console.log( 'tracking:', tracking, this.cameraWorldQuaternion );
+		case 'none':
+		case 'point':
 			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+			break;
+
+		default:
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
 
 		}
 
@@ -461,10 +453,20 @@ class Viewer {
 
 	}
 
-	setViewedPlanet( planetName ) {
+	setTracking( tracking ) {
 
-		this.viewedPlanet = planets[ planetName ];
-		this.savePlanetCameraQuaternion();
+		switch ( tracking ) {
+
+		case 'none':
+		case 'point':
+			this.trackedPlanet = undefined;
+			break;
+
+		default:
+			this.trackedPlanet = planets[ tracking ];
+			this.savePlanetCameraQuaternion();
+
+		}
 
 	}
 
@@ -478,26 +480,41 @@ class Viewer {
 
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
-		if ( ssettings.get( 'view', 'tracking' ) === 'point' &&
-					this.cameraWorldQuaternion ) {
+		let tracking = ssettings.get( 'view', 'tracking' );
+		switch ( tracking ) {
 
-			console.log( 'updatePV ', this.cameraWorldQuaternion );
-			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+		case 'none':
+			break;
 
-		} else if ( ssettings.get( 'view', 'tracking' ) === 'planet' ) {
+		case 'point':
+			if ( this.cameraWorldQuaternion ) {
 
-			// Define new direction of view so quaternion between it and direction to planet
-			// is the came as old direction of view and old position of planet.
+				this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+
+			}
+			break;
+
+		default:
+
+			// Define new direction of view so quaternion between it
+			// and direction to planet is the came as old direction of
+			// view and old position of planet.
 
 			// We need to record that when we enter tracking state.
 
-			if ( this.homePlanet && this.viewedPlanet ) {
+			if ( this.homePlanet && this.trackedPlanet ) {
 
 				// I don't understand why this is necessary, but
 				// otherwise there is a jerk at the next update.
-				this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
 				this.saveViewElements();
-				this.rotateCameraByPlanetQuaternion( this.planetCameraQuaternion );
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
 
 			}
 
@@ -506,10 +523,11 @@ class Viewer {
 
 	}
 
-	rotateCameraByPlanetQuaternion( postQ ) {
+	rotateCameraByPlanetQuaternion( planet, postQ ) {
 
+		planet = planet || this.trackedPlanet;
 		let planetWQ =
-			this.getQuaternionToPlanet( this.viewedPlanet, new Quaternion() );
+			this.getQuaternionToPlanet( planet, new Quaternion() );
 
 		if ( postQ ) planetWQ.premultiply( postQ );
 
@@ -553,15 +571,19 @@ class Viewer {
 
 	}
 
-	viewPlanet() {
+	viewPlanet( planetName ) {
 
 		// If we don't have a home planet yet, we can't find direction
 		// to a planet in terms of elevation and rotation.
 		if ( ! this.homePlanet ) return;
 
-		//this.camera.updateWorldMatrix( true );
-		this.rotateCameraByPlanetQuaternion();
-		this.saveViewElements();
+		let planet = planets[ planetName ];
+		if ( planet ) {
+
+			this.rotateCameraByPlanetQuaternion( planet );
+			this.saveViewElements();
+
+		}
 
 	}
 

@@ -232,16 +232,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td colspan="2">
               <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
 				<option value="none">None
-				<option value="point">Point
-				<option value="planet">Planet
+				<option value="point">Current Point
+				<option value="sun">Sun
+				<option value="mercury">Mercury
+				<option value="venus">Venus
+				<option value="earth">Earth
+				<option value="moon">Moon
+				<option value="mars">Mars
+				<option value="jupiter">Jupiter
+				<option value="saturn">Saturn
+				<option value="uranus">Uranus
+				<option value="neptune">Neptune
 			  </select>
             </td>
 		  </tr>
 		  <tr>
-			<td>Target</td>
+			<td>Look At Planet&nbsp;&nbsp;</td>
 			<td>
-			  <select id="view-planet" onchange="SC.updateValue('view', 'view-planet')"
-					  title="Planet to track or to look at by pressing View.">
+			  <select id="view-planet" onchange="SC.viewPlanet('view', 'view-planet')"
+					  title="Select a planet to look directly at it.">
 				<option value="sun" id="sun-view">Sun
 				<option value="mercury" id="mercury-view">Mercury
 				<option value="venus" id="venus-view">Venus
@@ -255,9 +264,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </select>
 			</td>
 			<td> <input type="button" class="option"
-						title="Look at to the planet at left"
-						onclick="SC.viewPlanet( 'view-planet' )" value="View"></td>
-
+						title="Look at the planet at left"
+						onclick="SC.viewPlanet( 'view', 'view-planet' )"
+						value="View"></td>
 		  </tr>
 		</table>
         <table class="nonoption">
@@ -618,13 +627,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Sun/Moon Magnification&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"
+              <input type="range" id="sunmoonmag-range" min="1" max="40" step=".1"
                      oninput="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
                      onchange="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
+              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="40" step=".1"
                      oninput="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
                      onchange="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
                      >

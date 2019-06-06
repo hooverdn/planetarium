@@ -237,7 +237,6 @@ var defaultSettings = {
 	},
 	view: {
 		tracking: 'none',
-		'view-planet': 'sun',
 		elevation: 25,
 		rotation: 0,
 		declination: 0,

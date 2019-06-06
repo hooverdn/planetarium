@@ -144,7 +144,6 @@ function init( window, isMobile ) {
 	let zoom = ssettings.get( 'view', 'zoom' );
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
-	bands.setPlanet( viewer.homePlanet );
 	viewer.setZoom( zoom );
 
 	bands.setVisible( ssettings.get( 'view', 'lines' ) );
@@ -174,6 +173,9 @@ function init( window, isMobile ) {
 	// Has to be done after first refresh.
 	// Planets don't have real positions till now?
 	ShadowStar.updateShadowPositions();
+	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+	bands.setPlanet( viewer.homePlanet );
+	redrawPlanets();
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };

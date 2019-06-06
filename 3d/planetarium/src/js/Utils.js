@@ -117,6 +117,12 @@ class Utils {
 
 	}
 
+ 	static quaternionToObject( q ) {
+
+		return { x: q.x, y: q.y, z: q.z, w: q.w };
+
+	}
+
 	static quaternionToDirection( q, dir ) {
 
 		dir = dir || new Vector3();

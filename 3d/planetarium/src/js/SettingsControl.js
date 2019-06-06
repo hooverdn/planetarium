@@ -321,13 +321,12 @@ class SettingsControl {
 
 	}
 
+	static viewPlanet( section, item ) {
 
-	static viewPlanet() {
-
-		viewer.viewPlanet();
+		let planet = document.getElementById( item ).value;
+		viewer.viewPlanet( planet );
 
 	}
-
 
 	static updateValue( section, item ) {
 
@@ -339,13 +338,12 @@ class SettingsControl {
 			Bands.bands.setPlanet( value );
 			document.getElementById( 'geolocate' ).style.display =
 				value === 'earth' ? '' : 'none';
+			document.getElementById( 'sun_mag' ).innerHTML =
+				( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
+				' Magnification&nbsp;&nbsp;';
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
-			break;
 
-		case 'view-view-planet':
-			viewer.setViewedPlanet( value );
-			ssettings.set( section, item, value );
 			break;
 
 		default:
@@ -368,7 +366,13 @@ class SettingsControl {
 
 		}
 		if ( elem ) elem.value = value;
+		if ( section === 'location' && item === 'planet' ) {
 
+			document.getElementById( 'sun_mag' ).innerHTML =
+				( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
+				' Magnification&nbsp;&nbsp;';
+
+		}
 		return value;
 
 	}
@@ -496,7 +500,6 @@ class SettingsControl {
 	static setViewValues() {
 
 		SettingsControl.setValue( 'view', 'tracking' );
-		SettingsControl.setValue( 'view', 'view-planet' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'declination' );
