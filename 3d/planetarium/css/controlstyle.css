@@ -9,6 +9,7 @@ div#container {
 
 div.controls {
     position: absolute;
+	font-size: 20px;
     z-index: 999;
     //color: blue;
     background-color: #d8d8ff; //lightblue;
@@ -62,9 +63,16 @@ div.controls .heading {
     display: block;
 }
 
-.option:active, .option:hover {
+.optionnonblock {
+    padding: 4px 16px;
+    color: black;
+	display: inline;
+}
+
+.option:active, .option:hover .optionnonblock:active, .optionnonblock:hover {
     background-color: #7070ff; //limegreen;
 }
+
 
 input.option, input.nonoption {
   margin: 0;
@@ -72,7 +80,7 @@ input.option, input.nonoption {
   border: 1px solid #777;
   background-color: #9090ff;
   padding: 0px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: normal;
   cursor: pointer;  
 }
@@ -82,18 +90,21 @@ input[type=button] {
   //margin: 6px;
   width: auto;
   border: 1px solid #777;
-  color: white;
-  //background-color: #c0c0ff;
+  color: black;
+  background-color: #a0a0ff;
   padding: 4px 4px 4px 4px;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: normal;
   //cursor: pointer;
   text-align: center;
   align: center;
 }
 
+input[type=button]:hover {
+  background-color: #8080ff;
+}
 input[type=button]:active {
-  background-color: #7070ff;
+  background-color: #5050ff;
 }
 
 select {
@@ -101,7 +112,7 @@ select {
     border: none;
     color: white;
     background-color: #7070ff;
-    font-size: 22px;
+    font-size: 20px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
@@ -109,7 +120,7 @@ select {
 
 input[type="number"] {
     -moz-appearance: textfield;
-	font-size: 22px;
+	font-size: 20px;
 	background-color: #cfcfff;
     text-align: right;
 }
@@ -117,6 +128,10 @@ input[type="number"] {
 input[type="number"]:hover,
 input[type="number"]:focus {
     -moz-appearance: number-input;
+}
+
+.centered {
+	margin: 1% 5%;
 }
 
 input[type="number"].d2 {

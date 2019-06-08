@@ -411,7 +411,7 @@ class DecoratedPlanet {
 		} else {
 
 			materialColor.multiplyScalar( colorDefect );
-			radiusBoostFactor /= colorDefect;
+			radiusBoostFactor = 1.0; // /= colorDefect;
 
 		}
 

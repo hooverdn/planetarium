@@ -117,7 +117,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 
   <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
-    <span class="heading">Controls</span>
+    <span class="heading">Control Panel</span>
     <div draggable="true" ondragstart="event.preventDefault()">
 	  <span class="element">
 		Mode&nbsp;&nbsp;
@@ -213,10 +213,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      oninput="SC.updateNumberLogarithmic('location', 'altitude', 'number', 'range')"
                      onchange="SC.updateNumberLogarithmic('location', 'altitude', 'number', 'range')"
                      >
+			</td>
+		  </tr>
+		  <tr>
+			<td colspan="2">
+			  <input type="button"
+					 id="geolocate"
+					 onclick="SC.geolocate()"
+					 value="Set From Geolocation">
             </td>
           </tr>
         </table>
-        <span class="option" onclick="SC.geolocate()" id="geolocate">Set From Geolocation</span>
       </div>
     
       <span class="accordion"
@@ -224,51 +231,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		View
 	  </span>
       <div id="view" class="control">
-        <table class="nonoption">
-          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
-			<td>
-                Tracking&nbsp;&nbsp;
-			</td>
-            <td colspan="2">
-              <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
-				<option value="none">None
-				<option value="point">Current Point
-				<option value="sun">Sun
-				<option value="mercury">Mercury
-				<option value="venus">Venus
-				<option value="earth">Earth
-				<option value="moon">Moon
-				<option value="mars">Mars
-				<option value="jupiter">Jupiter
-				<option value="saturn">Saturn
-				<option value="uranus">Uranus
-				<option value="neptune">Neptune
-			  </select>
-            </td>
-		  </tr>
-		  <tr>
-			<td>Look At Planet&nbsp;&nbsp;</td>
-			<td>
-			  <select id="view-planet" onchange="SC.viewPlanet('view', 'view-planet')"
-					  title="Select a planet to look directly at it.">
-				<option value="sun" id="sun-view">Sun
-				<option value="mercury" id="mercury-view">Mercury
-				<option value="venus" id="venus-view">Venus
-				<option value="earth" id="earth-view">Earth
-				<option value="moon" id="moon-view">Moon
-				<option value="mars" id="mars-view">Mars
-				<option value="jupiter" id="jupiter-view">Jupiter
-				<option value="saturn" id="saturn-view">Saturn
-				<option value="uranus" id="uranus-view">Uranus
-				<option value="neptune" id="neptune-view">Neptune
-			  </select>
-			</td>
-			<td> <input type="button" class="option"
-						title="Look at the planet at left"
-						onclick="SC.viewPlanet( 'view', 'view-planet' )"
-						value="View"></td>
-		  </tr>
-		</table>
         <table class="nonoption">
 		  <tr id="elevation-row">
             <td>
@@ -304,6 +266,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
+          <tr id="roll-row">
+            <td>
+              Roll
+            </td>
+            <td>
+              <input type="range" id="roll-range" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'roll', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'roll', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="roll-number" min="-180" max="180" step=".1"
+                     oninput="SC.updateNumber('view', 'roll', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'roll', 'number', 'range')"
+                     >
+            </td>
+          </tr>
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
 		  <tr>
             <td>
               Declination
@@ -338,23 +320,55 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr id="roll-row">
-            <td>
-              Roll
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
+		  <tr>
+			<td>Look At Planet&nbsp;&nbsp;</td>
+			<td>
+			  <select id="view-planet" onchange="SC.viewPlanet('view', 'view-planet')"
+					  title="Select a planet to look directly at it.">
+				<option value="sun" id="sun-view">Sun
+				<option value="mercury" id="mercury-view">Mercury
+				<option value="venus" id="venus-view">Venus
+				<option value="earth" id="earth-view">Earth
+				<option value="moon" id="moon-view">Moon
+				<option value="mars" id="mars-view">Mars
+				<option value="jupiter" id="jupiter-view">Jupiter
+				<option value="saturn" id="saturn-view">Saturn
+				<option value="uranus" id="uranus-view">Uranus
+				<option value="neptune" id="neptune-view">Neptune
+			  </select>
+			</td>
+			<td> <input type="button" class="option"
+						title="Look at the planet at left"
+						onclick="SC.viewPlanet( 'view', 'view-planet' )"
+						value="View"></td>
+		  </tr>
+          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
+			<td>
+                Tracking&nbsp;&nbsp;
+			</td>
+            <td colspan="2">
+              <select id="tracking" onclick="SC.updateValue('view', 'tracking')">
+				<option value="none">None
+				<option value="point">Current Point
+				<option value="sun">Sun
+				<option value="mercury">Mercury
+				<option value="venus">Venus
+				<option value="earth">Earth
+				<option value="moon">Moon
+				<option value="mars">Mars
+				<option value="jupiter">Jupiter
+				<option value="saturn">Saturn
+				<option value="uranus">Uranus
+				<option value="neptune">Neptune
+			  </select>
             </td>
-            <td>
-              <input type="range" id="roll-range" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'roll', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'roll', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="roll-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'roll', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'roll', 'number', 'range')"
-                     >
-            </td>
-          </tr>
+		  </tr>
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
           <tr>
             <td>
               Zoom
@@ -391,11 +405,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<option value="true">Colorblind-Friendly</select>
             </td>
           </tr>
-        </table>
-        <span class="option" onclick="SC.restoreViewDefaults()"
-			  title="Set no tracking, elevation 25, rotation 0, roll 0, altitude 1, lines ON, default colors.">
-		  Restore View Defaults
-		</span>
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
+		  <tr>
+			<td colspan="3">
+			  <input type="button"
+					 onclick="SC.restoreViewDefaults()"
+					 value="Restore View Defaults"
+					 title="Set no tracking, elevation 25, rotation 0, roll 0, altitude 1, lines ON, default colors.">
+			</td>
+		  </tr>
+		</table>
       </div>
     
       <span class="accordion" title="Set date/time and rate of passage of time.">Time</span>
@@ -405,38 +426,45 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="timetable">
           <tr>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {years: 1}, 250, 'y+' )"
-						onmouseup="SC.clearInterval( 'y+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {years: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {months: 1}, 250, 'm+' )"
-						onmouseup="SC.clearInterval( 'm+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {months: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {days: 1}, 250, 'd+' )"
-						onmouseup="SC.clearInterval( 'd+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {days: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {hours: 1}, 250, 'H+' )"
-						onmouseup="SC.clearInterval( 'H+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {minutes: 1}, 250, 'M+' )"
-						onmouseup="SC.clearInterval( 'M+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {seconds: 1}, 250, 'S+' )"
-						onmouseup="SC.clearInterval( 'S+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {millis: 1}, 250, 'MS+' )"
-						onmouseup="SC.clearInterval( 'MS+' )"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="+"></td>
           </tr>
           <tr>
@@ -457,46 +485,60 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {years: - 1}, 250, 'y-' )"
-						onmouseup="SC.clearInterval( 'y-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {years: - 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
 						onmousedown="SC.setInterval( SC.changeTime, {months: - 1}, 250, 'm-' )"
-						onmouseup="SC.clearInterval( 'm-' )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
 						onmousedown="SC.setInterval( SC.changeTime, {days: - 1}, 250, 'd-' )"
-						onmouseup="SC.clearInterval( 'd-' )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {hours: - 1}, 250, 'H-' )"
-						onmouseup="SC.clearInterval( 'H-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: - 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {minutes: - 1}, 250, 'M-' )"
-						onmouseup="SC.clearInterval( 'M-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: - 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {seconds: - 1}, 250, 'S-' )"
-						onmouseup="SC.clearInterval( 'S-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: - 1}, 250 )"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" class="option"
-						onmousedown="SC.setInterval( SC.changeTime, {millis: - 1}, 250, 'MS-' )"
-						onmouseup="SC.clearInterval( 'MS-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: - 1}, 250,)"
+						onmouseup="SC.clearInterval()"
+						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
           </tr>
-        </table>
-        </div>
-        <span class="option" id="real-time" onclick="realTime()"
-			  title="Set current time and time rate 1"
-			  >Use Real Time</span>
-
+		  <tr>
+			<td colspan="13"><hr></td>
+		  </tr>
+		  <tr>
+			<td colspan="13">
+			  <input type="button" class="nonoption centered" id="real-time"
+					 onclick="realTime()"
+ 					 title="Set current time and time rate 1"
+					 value="Use Real Time">
+			</td>
+		  </tr>
+		</table>
+		</div>
         <table class="nonoption" style="width: 100%;">
           <tr>
             <td style="width:5em;"
@@ -511,7 +553,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
             <td>
-              <input type="button" class="option"  style="align:right;" id="rate-1"
+              <input type="button" class="nonoption"  style="align:right;" id="rate-1"
                      onclick="SC.updateTimeRate('time', 1)"
                      value="Set Rate To 1">
             </td>
@@ -521,7 +563,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Clock is Started
             </td>
             <td>
-              <input type="button" class="option" id="toggle-clock"
+              <input type="button" class="nonoption" id="toggle-clock"
                      onclick="SC.toggleTimeStopped()"
                      value="Stop Clock">
             </td>
@@ -586,7 +628,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
-        <span class="option" onclick="SC.restoreStarDefaults()">Restore Star Defaults</span>
+		<input type="button" class="centered"
+               onclick="SC.restoreStarDefaults()"
+               value="Restore Star Defaults">
       </div>
       
       <span class="accordion" title="Size and color of planets.">Planets</span>
@@ -657,11 +701,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
         </table>
-		<span class="option" onclick="SC.restorePlanetDefaults()">Restore Planet Defaults</span>
+      <input type="button" class="centered"
+             onclick="SC.restorePlanetDefaults()"
+             value="Restore Planet Defaults">
       </div>
 
-      <span class="option" onclick="SC.restoreAllDefaults()">Restore All Defaults</span>
-      <span class="option" onclick="DOGULEAN.dismissContextMenu()">Dismiss</span>
+	  <!-- Can do without?
+      <input type="button" class="optionnonblock"
+             onclick="SC.restoreAllDefaults()"
+             value="Restore All Defaults">
+      -->
+	  <input type="button" class="centered"
+             onclick="SC.dismissContextMenu()"
+             value="Dismiss">
     </div>
   </div>
   <script>

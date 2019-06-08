@@ -631,20 +631,23 @@ class Viewer {
 
 			let oldRotation = this.homePlanetRotation;
 
-			// sets this.homePlanetRotation
-			this.saveHomePlanetRotation();
-			let delta = this.homePlanetRotation - oldRotation;
+			if ( this.homePlanet ) {
 
-			if ( delta !== 0 ) {
+				// sets this.homePlanetRotation
+				this.saveHomePlanetRotation();
+				let delta = this.homePlanetRotation - oldRotation;
 
-				this.longitude -= delta;
-				if ( this.longitude > 180 ) this.longitude -= 360;
-				else if ( this.longitude < - 180 ) this.longitude += 360;
+				if ( delta !== 0 ) {
 
-				ssettings.set( 'location', 'longitude', this.longitude );
+					this.longitude -= delta;
+					if ( this.longitude > 180 ) this.longitude -= 360;
+					else if ( this.longitude < - 180 ) this.longitude += 360;
+
+					ssettings.set( 'location', 'longitude', this.longitude );
+
+				}
 
 			}
-
 			this.setCameraPosition();
 
 		}
@@ -733,7 +736,7 @@ class Viewer {
 		} );
 		var tmE = new THREE.Mesh( tgE, material );
 		tmE.position.x = - 0.00035 * unit;
-		tmE.position.y = 0;
+		tmE.position.y = 0.001;
 		tmE.position.z = - 0.05 * unit;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		this.cameraInnerGroup.add( tmE );
@@ -745,7 +748,7 @@ class Viewer {
 		} );
 		var tmNE = new THREE.Mesh( tgNE, material );
 		tmNE.position.x = - 0.05 * unit / sqrt2;
-		tmNE.position.y = 0;
+		tmNE.position.y = 0.001;
 		tmNE.position.z = - 0.05 * unit / sqrt2;
 		tmNE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNE );
@@ -757,7 +760,7 @@ class Viewer {
 		} );
 		var tmN = new THREE.Mesh( tgN, material );
 		tmN.position.x = - 0.05 * unit;
-		tmN.position.y = 0;
+		tmN.position.y = 0.001;
 		tmN.position.z = 0.0004 * unit;
 		tmN.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmN );
@@ -769,7 +772,7 @@ class Viewer {
 		} );
 		var tmNW = new THREE.Mesh( tgNW, material );
 		tmNW.position.x = - 0.05 * unit / sqrt2;
-		tmNW.position.y = 0;
+		tmNW.position.y = 0.001;
 		tmNW.position.z = 0.05 * unit / sqrt2;
 		tmNW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNW );
@@ -781,7 +784,7 @@ class Viewer {
 		} );
 		var tmW = new THREE.Mesh( tgW, material );
 		tmW.position.x = 0.00055 * unit;
-		tmW.position.y = 0;
+		tmW.position.y = 0.001;
 		tmW.position.z = 0.05 * unit;
 		tmW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmW );
@@ -793,7 +796,7 @@ class Viewer {
 		} );
 		var tmSW = new THREE.Mesh( tgSW, material );
 		tmSW.position.x = 0.05 * unit / sqrt2;
-		tmSW.position.y = 0;
+		tmSW.position.y = 0.001;
 		tmSW.position.z = 0.05 * unit / sqrt2;
 		tmSW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSW );
@@ -805,7 +808,7 @@ class Viewer {
 		} );
 		var tmS = new THREE.Mesh( tgS, material );
 		tmS.position.x = 0.05 * unit;
-		tmS.position.y = 0;
+		tmS.position.y = 0.001;
 		tmS.position.z = - 0.0003 * unit;
 		tmS.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmS );
@@ -817,7 +820,7 @@ class Viewer {
 		} );
 		var tmSE = new THREE.Mesh( tgSE, material );
 		tmSE.position.x = 0.05 * unit / sqrt2;
-		tmSE.position.y = 0;
+		tmSE.position.y = 0.001;
 		tmSE.position.z = - 0.05 * unit / sqrt2;
 		tmSE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSE );
@@ -830,7 +833,7 @@ class Viewer {
 			} );
 		var nameMesh = new THREE.Mesh( nameGeom, material );
 		nameMesh.position.x = - 0.0022;
-		nameMesh.position.y = - 0.0015;
+		nameMesh.position.y = - 0.0002;
 		nameMesh.position.z = - 0.05;
 		nameMesh.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( nameMesh );

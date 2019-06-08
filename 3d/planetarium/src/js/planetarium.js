@@ -538,7 +538,7 @@ function init( window, isMobile ) {
 
 					msg.style.opacity = 0.8;
 					msg.style.display = '';
-					msg.style[ 'font-size' ] = '28px';
+					msg.style[ 'font-size' ] = '22px';
 
 				}
 

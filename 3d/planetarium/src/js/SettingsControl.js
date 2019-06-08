@@ -29,6 +29,7 @@ import Time from './Time.js';
 import { planets } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import Bands from './Bands.js';
+import { dismissContextMenu } from './ContextMenu.js';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
@@ -53,14 +54,16 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 }
 
 
-let intervals = {};
+let intervalID = undefined;
 
 class SettingsControl {
 
-	static setInterval( func, arg, interval, id ) {
+	static setInterval( func, arg, interval ) {
 
+		clearInterval( intervalID );
+		console.log( 'setInterval' );
 		func( arg );
-		intervals[ id ] = setInterval(
+		intervalID = setInterval(
 			function () {
 
 				func( arg );
@@ -71,10 +74,11 @@ class SettingsControl {
 
 	}
 
-	static clearInterval( id ) {
+	static clearInterval() {
 
-		clearInterval( intervals[ id ] );
-		intervals[ id ] = undefined;
+		console.log( 'clearInterval' );
+		clearInterval( intervalID );
+		intervalID = undefined;
 
 	}
 
@@ -847,6 +851,11 @@ class SettingsControl {
 	// 	addListenerById(
 	// }
 
+	static dismissContextMenu() {
+
+		dismissContextMenu();
+
+	}
 
 }
 

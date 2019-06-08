@@ -102,7 +102,6 @@ let ZoomControl = function ( viewer, domElement ) {
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 		raycaster.setFromCamera( mouse, scope.camera );
 		let intersections = raycaster.intersectObject( viewer.homePlanet.mesh );
-		console.log( 'isInHomePlanet(', clientX, clientY, ')', intersections.length );
 		return intersections.length > 0;
 
 	}
