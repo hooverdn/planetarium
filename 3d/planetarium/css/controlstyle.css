@@ -92,7 +92,7 @@ input[type=button] {
   border: 1px solid #777;
   color: black;
   background-color: #a0a0ff;
-  padding: 4px 4px 4px 4px;
+  padding: 2px 2px 2px 2px;
   font-size: 20px;
   font-weight: normal;
   //cursor: pointer;
@@ -108,7 +108,7 @@ input[type=button]:active {
 }
 
 select {
-    margin: 10px 10px 10px auto;
+    margin: 2px 4px 2px auto;
     border: none;
     color: white;
     background-color: #7070ff;
