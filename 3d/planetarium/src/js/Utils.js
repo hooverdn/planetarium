@@ -360,7 +360,7 @@ class Utils {
 
 		vector = vector || new Vector3();
 
-		obj.updateMatrixWorld();
+		obj.updateWorldMatrix( true );
 		vector.setFromMatrixPosition( obj.matrixWorld );
 
 		return vector;

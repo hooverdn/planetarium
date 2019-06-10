@@ -60,10 +60,12 @@ class Viewer {
 		const aspect = window.innerWidth / window.innerHeight;
 		this.camera = new PerspectiveCamera( fov, aspect, near, far );
 
-		// CameraControl needs this helper
+		// CameraControl uses this helper to determine the screen
+		// coordinates of the zenith in stargazer mode.
 		var cameraHelper = new THREE.Object3D();
 		cameraHelper.visible = false;
 		this.camera.helper = cameraHelper;
+		cameraHelper.position.set( 0, 10000, 0 ); // high above the camera
 
 		// We get snapback problems dragging the view if we don't put the
 		// camera up a bit (!?)

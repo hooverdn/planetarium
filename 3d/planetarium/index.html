@@ -29,111 +29,133 @@
 
       </div>
 
-    <h1>The Dogulean Planetarium</h1>
+    <h1>The Dogulean Planetarium 2.0 &ndash; Space Traveler Edition</h1>
 
-    <h2>Quick Start</h2>
+	<p>
+	  The Planetarium now has two modes &ndash; <em>Stargazer</em>
+	  and <em>Space Traveler</em>.
+	</p>
 
-      <p>
-        By all means just <a href="heliocentric.html">Enter the
-          Planetarium</a> and try things out.  But note:
-        <ul>
-          <li>
-            You can change the direction of view by holding the left
-            mouse button down and dragging the mouse.  With a
-            touchpad press with one finger and drag.
-          </li>
-          <li>
-            You can change the scale of the display (zoom or unzoom)
-            by turning the mouse wheel or by holding down the mouse
-            and moving the mouse up or down.  With touchpad,
-            get this effect by dragging two fingers vertically,
-            without pressing.  With a Mac OS X-type mouse (MS now has
-            similar mice) stroke two fingers on the mouse. 
-          <li>
-            Right-clicking anywhere will bring up a control panel.
-            Right-clicking again or clicking "Dismiss" will dismiss
-            it.  With a touchpad, press with two fingers, or possibly
-            press on the lower right corner of the touchpad.
-          </li>
-          <li>
-            You can drag the control panel by its top line.
-          </li>
-		  <li>
-			<i>NEW!</i> You can choose what planet you are on,
-			including the Sun.
-		  </li>
-          <li>
-            Besides the obvious sliders, select boxes, etc., anything
-            that changes color when you mouse-over it can be clicked on
-            with some effect or other.
-          </li>
-          <li>
-            If you put the mouse on any heavenly body, a "tooltip" should
-            appear, telling you what it is and its position.
-          </li>
-          <li>
-            Clicking the left mouse button (without dragging) cycles through constellation,
-            star, and planet labels.
-            <ul>
-              <li>No labels.</li>
-              <li>Planet names, constellation names, names of well-known
-                stars, letters of fairly bright stars.</li>
-              <li>Constellation names, designations for stars, but no
-                planet names.  <i>All</i> stars will have labels in
-                this mode, but things will be rather cluttered and not
-                all labels will appear until you zoom in. </li>
-            </ul>
-			With a touchpad, this would be just a touch or possibly a click.
-		  </li>
-        </ul>
+	  <p>
+		<em>Stargazer</em> mode is the traditional mode, designed to help
+		you see what the night sky looks like from a given place at a
+		given time.
+	  </p>
+	  <p>
+		<em>Space Traveler</em> lets you travel to the neighborhood of
+		other planets to see what they look like and what the solar system
+		looks like from there.
+	  </p>
 
-	<h2>Source Code</h2>
-
-	See our github
-	<a href="https://github.com/hooverdn/planetarium" target="_blank">planetarium repository</a>.
-	
-    <h2>The Planetarium On Laptop or Desktop</h2>
+      <h2>The Planetarium On Laptop or Desktop</h2>
     
-    <h3>Requirements and Recommendations</h3>
+      <h3>Requirements and Recommendations</h3>
 
-    <ul>
-      <li>
-        You need a browser that supports HTML5 and WebGL,so the
-        system needs to support OpenGL.  A reasonably recent
-        middle-of-the-line graphics processor should do.
-      </li>
-      <li>
-        Chrome, Opera, Firefox, Phoenix, DuckDuckGo and
-        MS Edge are all ok on Windows or Linux.  Firefox does not
-        perform as well as the others.
-      </li>
-      <li>
-        Chrome, Opera, and Safari should all perform about the same on
-        Mac OS X.
-      </li>
-      <li>
-        A reasonably high-definition monitor should suffice, but
-        higher definition is better.  A big UHD TV is excellent!
-      </li>
-    </ul>
+      <ul>
+		<li>
+          You need a browser that supports HTML5 and WebGL,so the
+          system needs to support OpenGL.  A reasonably recent
+          middle-of-the-line graphics processor should do.
+		</li>
+		<li>
+          Chrome, Opera, Firefox, Phoenix, DuckDuckGo and
+          MS Edge are all ok on Windows or Linux.  Firefox does not
+          perform as well as the others.
+		</li>
+		<li>
+          Chrome, Opera, and Safari should all perform about the same on
+          Mac OS X.
+		</li>
+		<li>
+          A reasonably high-definition monitor should suffice, but
+          higher definition is better.  A big UHD TV is excellent!
+		</li>
+      </ul>
+	  The Planetarium is a static web page running a large Javascript
+	  application.  It does not communicate with the web server using
+	  cookies or by any other means, but it uses the browser's
+	  persistent storage to preserve your control settings between
+	  sessions.
 
-    <h3>Controls and Settings in Detail</h3>
+
+	  <h2>Stargazer Mode</h2>
+
+	  <h3>The Basics</h3>
+
+      <ul>
+        <li>
+		  In Stargazer mode, you are on the surface of the Earth.  (Or
+		  actually, for technical reasons, 1/10,000th of the Earth's
+		  radius above it.  That is why the horizon appears curved.)
+        </li>
+		<li>
+		  The first time you open the Planetarium, you will probably
+		  be asked to let it get your location.  You should say
+		  "yes".  If you prefer not to or if you are not asked, you
+		  will need to set an approximate latitude and longitude under
+		  "Viewer Location" on the Control Panel.
+		</li>
+        <li>
+          You can change the direction of view by holding the left
+          mouse button down and dragging the mouse.  With a
+          touchpad press with one finger and drag.
+        </li>
+        <li>
+          You can change the scale of the display (zoom or unzoom) by
+          turning the mouse wheel or by holding down the mouse wheel.
+          and moving the mouse up or down.  With a touchpad, get this
+          effect by dragging two fingers vertically, without pressing.
+          With a Mac OS X-type buttonless mouse (MS now has similar
+          mice) stroke two fingers on the mouse.
+        </li>
+		<li>
+          Right-clicking anywhere will bring up the Control Panel.
+          Right-click again or click "Dismiss" to get rid of it.  With
+          a touchpad, press with two fingers, or possibly press on the
+          lower right corner of the touchpad.
+        </li>
+        <li>
+          You can drag the control panel by its top line.
+        </li>
+        <li>
+          Besides the obvious sliders, select boxes, buttons, etc.,
+          anything that changes color when you mouse-over it can be
+          clicked on with some effect or other.
+        </li>
+        <li>
+          If you put the mouse on any heavenly body, a "tooltip" should
+          appear, telling you what it is and its position.
+        </li>
+        <li>
+          Double-clicking the left mouse button turns star and planet
+          labels on or off.  If you increase zoom, more labels will
+          appear.
+		</li>
+		<li>
+		  Constellations are color-coded and the constellation name will
+          have the same color as the labels of its stars.
+		</li>
+      </ul>
+
+    <h4>Stargazer Mode Controls and Settings</h4>
 
     All settings are saved, so if you reload the page, or close it and
     then revisit it some time later, it will be in the same state.
 
-	<h4>Planet</h4>
-	For kicks, you can choose which home planet to observe from.
+	<h5>Mode</h5>
+	Switch to Space Travel mode.
 	
-    <h4>Viewer Location</h4>
+    <h5>Viewer Location</h5>
     By default, the Planetarium will try to use the HTML5 geolocate
-    function to set your latitude and longitude.  If you want to be in
+    function to set your <b>latitude</b> and <b>longitude</b>.  If you want to be in
     some other place, any map web site will tell you its coordinates
     and you can enter them manually.
-	<p>Get a good close-up view of your home planet by increasing
-	the Altitude and looking down (Elevation under View).
 
-    <h4>View</h4>
+	<p>If you have manually changed your location, you can press
+	<b>Set From Geolocation</b> to set location back to where your
+	computer thinks it actually is.
+
+    <h5>View</h5>
 
     <p>
       <b>Elevation</b> (altitude) and <b>Rotation</b> (azimuth)
@@ -142,9 +164,46 @@
       determined by the vertical part of the drag, rotation by the
       horizontal part.
     </p>
+	<p>
+	  <b>Declination</b> and <b>Right Ascension</b> (equatorial
+	  coordinates &ndash; the sky version of longitude and latitude)
+	  give another way of determining the point you are looking at the
+	  sky, in coordinates the same as the ones shown when you put the
+	  mouse over a heavenly body.  We give right ascension in degrees,
+	  not hours.
+	</p>
+	<p>
+	  Of course, if you change elevation or rotation, then declination
+	  and right ascension will change, and vice-versa.
+	</p>
+	<p>
+	  <b>Look At Planet</b> changes your direction of view to point
+	  directly at the planet you select in the drop menu.  If the
+	  planet you want is already selected, press the <b>View</b>
+	  button.
+	</p>
+	<p>
+	  If you try to look at a planet and you end up looking down at
+	  the Earth instead, that is because the planet you suggested is
+	  not in the sky right now &ndash; it is on the other side.
+	</p>
+	<p>
+	  <b>Tracking</b> allows you to continue looking at the same point
+	  in the heavens as time passes.  You can track either the current
+	  point you are looking at in the sky, or a particular planet, or
+	  nothing at all.
+	</p>
+	<p>
+	  You can track a planet without looking directly at it &ndash;
+	  the angle between the point you are looking at and the tracked
+	  planet will stay the same as time goes by.  If you change the
+	  point you are looking at while tracking, tracking will continue
+	  based on your new point of view.
+	</p>
     <p>
       <b>Zoom</b> magnifies everything and thereby reduces the field of
-      view, like using a telescope.
+      view, like using a telescope.  Labels will be bigger as you
+      zoom, but not as fast as the zooming.
     </p>
     <p>
       <b>Lines</b>, when <b>ON</b> displays reference lines of right
@@ -169,9 +228,22 @@
         </li>
       </ul>
     </p>
+	<p>
+	  <b>Label colors</b> determines which palette is used for the
+	  colors of star labels, either a rather garish one in which the
+	  six colors used are (mostly) evenly spaced around a color wheel
+	  or else containing more subdued colors, supposed to be helpful
+	  for colorblind people, especially those with red-green
+	  colorblindness.  You might prefer these regardless of your color
+	  vision status.  Planet labels are always green.
+    </p>
+    <p>
+	  Press <b>Restore View Defaults</b> to put all the view settings
+	  back as they were the first time you opened the planetarium web
+	  page.
+	</p>
 
-    
-    <h4>Time</h4>
+    <h5>Time</h5>
 
     <p>
       <b>Time Currently Set</b> shows the current date and time of the
@@ -198,7 +270,7 @@
     </p>
 	<p>No matter what your home planet is, time is always earth time.</p>
 
-    <h4>Stars</h4>
+    <h5>Stars</h5>
     <p>
       We model stars as disks, placed far away in the "sphere of fixed stars".
     <p>
@@ -208,7 +280,9 @@
           Monitor resolution is far lower than that of the sky.
         </li>
         <li>
-          Pixels have a maximum brightness that is not very high at all.
+          The brightest color on a computer is about as bright as a
+          sheet of white paper.  Not bright at all, compared to
+          Sirius, Jupiter, or Venus, let alone the Sun or moon.
         </li>
       </ul>
       We try to compensate for these shortcomings by providing size
@@ -244,18 +318,12 @@
       look a bit dim.
     </p>
     
-    <h4>Planets</h4>
+    <h5>Planets</h5>
 
     <p>
-      We model planets as oblate spheres orbiting the Sun.  Their diameters
-      are scaled from their actual diameters and the orbital positions
-      are computed using their Keplerian orbital elements.  Their light
-      is the Sun's light reflecting off them.
-    </p>
-    <p>
       Sun and Moon are treated as planets, but differently from the
-      others because they appear much larger in the sky and because
-      the Sun shines.
+      others because from Earth they appear much larger in the sky and
+      appear to be the same size,  and because the Sun shines.
     </p>
 
     <p>
@@ -269,73 +337,183 @@
     </p>
 	<p>The default planet magnification is 40.</p>
     <p>
-      <b>Planet Color</b> has four options: Green, Blue, White, and Natural.  These
-      do not apply to Sun, Moon, or Earth, which always have a natural
-      color.
-      <ul>
-        <li>
-          <b>Green</b>.  There are no green stars, so this makes the
-          planets easy to pick out.
-        </li>
-        <li>
-          <b>Blue</b> makes the planets light blue.  If you are
-          red-green color-blind, try setting the Color Level for stars
-          to 0 and using this option.
-        </li>
-        <li>
-          <b>White</b>, the  brightest.
-        </li>
-        <li>
-          <b>Natural</b>.  Except for the Sun and Venus, for which I
-          do not have a good Mercator projection image, "natural" now
-		  represents each planet using an image of it.
-        </li>
-      </ul>
+      <b>Sun/Moon Magnification</b>.  At their real size Sun and
+      Moon look too small &ndash; although they look big in the sky,
+      each spans only half a degree.  The default magnification
+      of 5 seems about right for normal use.  
     </p>
     <p>
-      <b>Sun/Moon/Earth Magnification</b>.  At their real size Sun and
-      Moon look too small&mdash;although they look big in the sky,
-      each subtends only half a degree.  The default magnification
-      of 5 seems about right for normal use.  If the current home
-      planet is the Earth, then this setting affects the size of Sun
-      and Moon.  If the home planet is the Moon, then it affects the
-      size of Sun and Earth.  If the home planet is the Sun, it
-      doesn't affect anything.  Otherwise it affects only the Sun.
-    </p>
-    <p>
-      <b>Sun Brightness</b>.  The default value of 3 should be
-      optimal.
+      <b>Sun Brightness</b>.  The default value of 3 seems
+      optimal.  Making it higher washes out the colors of planets.
     </p>
 
-	<h4>Star Labels</h4>
-    The Planetarium can show three levels of star labels.
-    Click on the screen to change levels.
-    <ol>
-      <li>
-        Level 0 (default on desktop or laptop): no labels.
-      </li>
-      <li>
-        Level 1 (default on mobile devices): Names of well-known
-        stars, letters for fairly bright stars.  You should be able to
-        make out the shapes of constellations.
-      </li>
-      <li>
-        Level 2: Constellation names, designators for all
-                stars, but no planet names.  Things will be rather
-                cluttered and not all labels will appear until you
-                zoom in.  In particular, for stars that have no
-                designation but their bright star number, the number
-                will not appear until zoom is at least 1.8.
+	<h5>Star Labels</h5>
+	Turn labels on or off by double-clicking on the screen.
 
-      </li>
-    </ol>
+	  <p>Labels for dimmer stars will appear as you increase the zoom.</p>
 
 
+    <h2>Space Traveler Mode</h2>
+
+	Select <b>Space Traveler</b> from the <b>Mode</b>
+	selection drop menu on the control panel.
+
+	In stargazer mode, you were standing at a particular point near the
+	surface of the Earth.  You determined where you were looking by
+	tilting your head higher or lower (elevation) and turning around
+	(rotation).
+
+	In space travel mode, you are flying in your space ship near one
+	of the planets of the solar system (including the Sun and the
+	Moon).  The set of controls and what the mouse does are a bit
+	different.
+
+    <h4>Space Traveler Mode Controls and Settings</h4>
+
+	<h5>Home Planet</h5>
+	Choose which planet to use as your home base.
+
+	When you arrive on a new planet:
+	<ul>
+	  <li>
+		If you have Lines on, the lines will now be those for the new
+		planet &ndash; tilted with the new planet's different tilt.
+	  </li>
+	  <li>
+		If you are tracking a point or not tracking, you will be
+		looking at exactly the same point in the sky, from the same
+		angle.  The only difference will the lines, if you have them
+		turned on, and the apparent location of planets.
+	  </li>
+	  <li>
+		If you are tracking a planet, then you will be looking at a
+		point that makes that same angle to the planet as before.  So
+		if you were looking directly at the planet before, you will
+		still be looking directly at it.  But the planet's apparent
+		location among the stars will have changed.
+	  </li>
+	  <li>
+	</ul>
+
+	<h5>Location</h5>
+
+	  <p>
+		<b>Position Type</b>
+		<ul>
+		  <li>
+			<b>Fixed To Planet</b> means that your position moves with
+			your planet as it rotates, as in Stargazer mode.
+		  </li>
+		  <li>
+			<b>Floating</b> means that your position does not rotate
+			with the planet, though it does move with the planet as it
+			revolves around the sun.  This can be helpful if you want
+			to track another planet without your home planet getting
+			in the way or if you want to rise high above your planet
+			and look down and watch it rotate beneath your.
+		  </li>
+		</ul>
+		If you are floating 
+	  </p>
+
+	  <p>
+		<b>Altitude</b> lets you set how high above your home planet
+		you want to be.  The unit of measurement is the radius of the
+		planet.
+	  </p>
+	  <p>
+		<b>Set From Geolocation</b> is available only when Earth is
+		your home planet.
+	  </p>
+	  <p>
+		<b>Declination</b> and <b>Right Ascension</b> are the same as
+		on Earth.
+	  </p>
+
+      <h5>View</h5>
+
+	  <p>
+		Since you are flying in a space ship, you obviously
+		can <b>roll</b> it over any way you like to get a different
+		view on things.
+	  </p>
+	  <p>
+		<b>Look At Planet</b> will automatically roll your view so
+		that the planet's north pole is at the top.  (I know this is
+		north-centric, but I think is better to know which way up is
+		pointing.)
+	  </p>
+	  <p>
+		<b>Tracking</b> will adjust your roll to preserve the
+		orientation of the thing you are tracking.
+	  </p>
+	  <p>
+		<b>Elevation</b> and <b>Rotation</b> are not especially useful
+		in Space Travel mode, except that if you set elevation to -90,
+		you will be looking directly at your home planet.
+	  </p>
+
+	  <h5>Time</h5>
+
+	  Time still uses Earth years, months, days, hours, etc.
+
+		  
+	<h4>The Mouse In Space Traveler Mode</h4>
+
+	<h5>Dragging On The Sky</h5>
+	<ul>
+	  <li>
+		When you hold the left mouse button and drag the mouse, it
+		will just drag the point where you press to the point where
+		you let the mouse go, with no apparent rotation of the sky.
+	  </li>
+	  <li>
+		Doing this will actually cause your point of view to roll,
+		though you will not notice unless you can see your planet.
+	  </li>
+	  <li>
+		If you want to adjust your roll, hold the left mouse button
+		drag the mouse horizontally near the bottom of the window.
+	  </li>
+	</ul>
+
+	<h5>Dragging On Your Home Planet</h5>
+
+	When you visit a planet, you probably want to look down and have a
+	good look at it.  We treat mouse drags <i>on</i> the planet
+	specially in order to help you do that.
+	<ul>
+	  <li>
+		If you press the left mouse button and drag on your home
+		planet, it will turn the planet.  Actually you will
+		fly around it.
+	  </li>
+	  <li>
+		If you hold down the middle button (mouse wheel) and drag the
+		mouse vertically, that will change the size of your planet.
+		Or actually, you will fly toward or away from your planet.
+	</ul>
 	
+	<h2>Source Code</h2>
+
+	See the planetarium github repository
+	<a href="https://github.com/hooverdn/planetarium"
+	target="_blank">planetarium repository</a>.  (Currently, this code
+	is rather old.  It will be updated once the current code is
+	cleaned up.)
+
+
     <h2>The Planetarium On a Mobile Device</h2>
 
     The point of using the Planetarium on a mobile device is that you
-    can take it outside to and see what stars there are.
+    can take it outside to and see what stars there are.  Therefore
+    only stargazer mode is supported for mobile devices.
+
+	Also please note that there are many good, free stargazing apps
+	available that are more polished than the planetarium and have
+	similar capabilities on a mobile device.  You probably want to use
+	the Planetarium on a mobile device only if you like it and don't
+	want to learn something new.
 
     <h3>The Basics</h3>
 
@@ -344,7 +522,7 @@
     <p>Browser:
 	  <ul>
 		<li>On Android, use Chrome, Opera, Phoenix, or DuckDuckGo.
-		  Firefox is too slow.  With MS Edge, the view slosh may
+		  Firefox is too slow.  With MS Edge, the view may slosh
 		  around when you move the phone.
 		<li>On iOS, Safari, Chrome, Firefox, and Opera all seem to be
 		  different skins on the same thing, so they are all equally
@@ -415,8 +593,7 @@
     of the settings menu are very small, but
     the system enlarges them if you touch them.
 
-	<p><b>Star labels</b> work the same as on a desktop or laptop,
-	except that you double-tap the screen to change the level of labeling.
+	<p><b>Star labels</b> work the same as on a desktop or laptop.
 	If you touch on any heavenly body, a "tooltip" should
     appear, telling you what it is and its position.
 
@@ -435,8 +612,8 @@
         Refraction effects near the horizon are not modeled.
       </li>
       <li>
-        Oblateness is modeled as far as viewing them goes, but does
-        not affect camera direction as it should.
+        Oblateness is modeled as far as viewing planets goes, but does
+        not affect camera direction as it ought to.
       </li>
     </ul>
     
@@ -524,8 +701,8 @@
       Although we do compute the right ascension and declination of
       planets to display in their tooltip description, we actually set
       their position in the solar system using their
-      heliocentric ecliptic coordinates and then tilt the solar system
-      by the J2000 obliquity of the Earth and then tilt the Earth back
+      heliocentric ecliptic coordinates, then tilt the solar system
+      by the J2000 obliquity of the Earth, then tilt the Earth back
       so that its north pole points to the celestial north pole.
     </p>
     <p>
@@ -566,10 +743,14 @@
 		</li>
 	  </ul>
 	</p>
+
 	<p>
-	  I have used the <a href="http://www.numericjs.com" target="_blank"><code>numeric.js</code></a> javascript library to determine star
-	  and planet label positions.
-	</p>	
+	  I don't have any information about where longitude zero is for
+	  planets other than earth or how rotated they are at any given
+	  moment, so I have determined that arbitrarily.  Longitude 0
+	  is the left edge of the image I have used for the planet and I
+	  have used 0 as the rotation of the planet at the start of 
+	</p>
     <!--
     <p>
       The diagram of the <a href="images/MilkyWayRev.png"
@@ -607,7 +788,7 @@
 		After the Planetarium loads, no internet connection
 		is necessary.
 
-		<h3>Platforms and Browsers</h3>
+		<h2>Platforms and Browsers</h2>
 		<!--<ul>
 	      <li>
             On iOS: Use any browser.
@@ -622,7 +803,7 @@
 		  <li>On Android: Chrome, Opera, Phoenix, DuckDuckGo</li>
 		</ul>
 
-		<h3>Power Consumption</h3>
+		<h2>Power Consumption</h2>
 		The Planetarium consumes power at a
 		rate similar to other screen-intensive web pages.  Use it
 		sparingly or not at all if your battery level is low.
@@ -697,24 +878,19 @@
 		press that button.  You will have to repeat this if your
 		device goes to sleep or you leave the planetarium page.
 
-		<h3>Other Menu Items</h3>
+		<h4>Other Menu Items</h4>
         The other items on the menu are the ones available on the
         desktop or laptop.  It is best to try them out there.
 
-		<h2>Zoom</h2>
+		<h3>Zoom</h3>
 		Zoom in by touching the screen with two fingers and moving
 		them apart.
 		<p>Zoom out by pinching them together.</p>
 		  
-        <h2>Star Labels</h2>
-		The Planetarium can show three levels of star labels.
-
-		<ol>
-		  <li>None</li>
-		  <li>Main stars and planets</li>
-		  <li>All stars</li>
-		</ol>
-		Double-tap the screen to change levels.
+        <h3>Star Labels</h3>
+		You can turn star labels on or off by double tapping on the
+		screen.
+		<p>Labels for dimmer stars will appear as you increase the zoom.
 
 		<p>If you touch a star or planet, more information about it
 		should appear.

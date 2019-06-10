@@ -31,7 +31,13 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector2, Vector3, Quaternion, Raycaster, Spherical } from 'three';
+import {
+	MOUSE,
+	Quaternion,
+	Raycaster,
+	Vector2,
+	Vector3,
+} from 'three';
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 
@@ -48,6 +54,8 @@ var CameraControl = function ( viewer, renderer ) {
 	let startDir = new Vector3();
 	let endDir = new Vector3();
 	let qxyz = new Vector3();
+	let zenith = new Vector3();
+	let zenithScreen = new Vector2();
 	let cameraParentWqInverse = new Quaternion();
 	let localQ = new Quaternion();
 	let raycaster = new Raycaster();
@@ -56,7 +64,6 @@ var CameraControl = function ( viewer, renderer ) {
 	let crossedBounds = true;
 	let startIntersections = undefined;
 	let endIntersections = undefined;
-	let spherical = new Spherical();
 
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
@@ -149,112 +156,143 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	let reportChange = function () {
+	function reportChange( x, y ) {
 
+		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
 
-		return function ( x, y ) {
+			return reportChangeST( x, y );
 
-			endCoords.set( x, y );
-			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
-			camera.updateWorldMatrix( true );
+		} else {
 
-			if ( spaceTravel ) {
+			return reportChangeSG( x, y );
 
-				startIntersections = getIntersections( startCoords.x, startCoords.y );
-				endIntersections = getIntersections( endCoords.x, endCoords.y );
-				if ( ( ( endIntersections.length > 0 ) !==
-					   ( startIntersections.length > 0 ) )
-					 || ( ( inHomePlanet !== undefined ) &&
-						  ( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) {
+		}
 
-					crossedBounds = true;
-					return;
+	}
 
-				}
+	function reportChangeST( x, y ) {
 
-				inHomePlanet = endIntersections.length > 0;
-				if ( inHomePlanet ) {
+		endCoords.set( x, y );
+		camera.updateWorldMatrix( true );
 
-					getQuaternionFromIntersections();
+		startIntersections = getIntersections( startCoords.x, startCoords.y );
+		endIntersections = getIntersections( endCoords.x, endCoords.y );
+		if ( ( ( endIntersections.length > 0 ) !==
+			   ( startIntersections.length > 0 ) )
+			 || ( ( inHomePlanet !== undefined ) &&
+				  ( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) {
 
-					// Here, we are essentially finding the full
-					// rotation of the cameraGroup and tnen transferring the
-					// roll component to the camera.
-					viewer.cameraGroup.quaternion.premultiply( localQ );
+			crossedBounds = true;
+			return;
 
-					let rotation = viewer.cameraGroup.rotation.clone();
-					rotation.reorder( 'YXZ' );
-					let roll =
-						Utils.degrees( rotation.x ) + ssettings.get( 'view', 'roll' );
-					viewer.rotateDegrees(
-						ssettings.get( 'view', 'elevation' ),
-						ssettings.get( 'view', 'rotation' ),
-						roll
-					);
-					viewer.setLatLong(
-						Utils.degrees( rotation.z ) + 90,
-						Utils.degrees( rotation.y )
-					);
+		}
 
-					viewer.saveViewElements();
+		inHomePlanet = endIntersections.length > 0;
+		if ( inHomePlanet ) {
 
-					startCoords.copy( endCoords );
-					startIntersections = endIntersections;
-					return;
+			getQuaternionFromIntersections();
 
-				}
+			// Here, we are essentially finding the full
+			// rotation of the cameraGroup and tnen transferring the
+			// roll component to the camera.
+			viewer.cameraGroup.quaternion.premultiply( localQ );
 
-			}
-
-			Utils.screenCoordsToWorldDirection(
-				camera, renderer, startCoords, startDir, startNCoords
+			let rotation = viewer.cameraGroup.rotation.clone();
+			rotation.reorder( 'YXZ' );
+			let roll =
+				Utils.degrees( rotation.x ) + ssettings.get( 'view', 'roll' );
+			viewer.rotateDegrees(
+				ssettings.get( 'view', 'elevation' ),
+				ssettings.get( 'view', 'rotation' ),
+				roll
 			);
-			cameraParentWqInverse =
-				camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
-			startDir.applyQuaternion( cameraParentWqInverse );
-
-			Utils.screenCoordsToWorldDirection(
-				camera, renderer, endCoords, endDir, endNCoords
+			viewer.setLatLong(
+				Utils.degrees( rotation.z ) + 90,
+				Utils.degrees( rotation.y )
 			);
-			endDir.applyQuaternion( cameraParentWqInverse );
-
-			localQ.setFromUnitVectors( endDir, startDir );
-			if ( spaceTravel && startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
-
-				qxyz.set( localQ.x, localQ.y, localQ.z );
-				localQ.x = 0;
-				localQ.y = 0;
-
-				let z = qxyz.length();
-				if ( startCoords.x > endCoords.x ) z *= - 1;
-
-				Utils.quaternionToDirection( camera.quaternion, qxyz );
-
-				qxyz.multiplyScalar( z );
-
-				localQ.x = qxyz.x;
-				localQ.y = qxyz.y;
-				localQ.z = qxyz.z;
-
-			}
-
-			camera.quaternion.premultiply( localQ );
-
-			if ( ! spaceTravel ) {
-
-				// zero out the roll part of the rotation
-				camera.rotation.reorder( 'YZX' );
-				camera.rotation.z = 0;
-
-			}
-
-			startCoords.copy( endCoords );
 
 			viewer.saveViewElements();
 
-		};
+			startCoords.copy( endCoords );
+			startIntersections = endIntersections;
+			return;
 
-	}();
+		}
+
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, startCoords, startDir, startNCoords
+		);
+		cameraParentWqInverse =
+			camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
+		startDir.applyQuaternion( cameraParentWqInverse );
+
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, endCoords, endDir, endNCoords
+		);
+		endDir.applyQuaternion( cameraParentWqInverse );
+
+		localQ.setFromUnitVectors( endDir, startDir );
+		if ( startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+
+			qxyz.set( localQ.x, localQ.y, localQ.z );
+			localQ.x = 0;
+			localQ.y = 0;
+
+			let z = qxyz.length();
+			if ( startCoords.x > endCoords.x ) z *= - 1;
+
+			Utils.quaternionToDirection( camera.quaternion, qxyz );
+
+			qxyz.multiplyScalar( z );
+
+			localQ.x = qxyz.x;
+			localQ.y = qxyz.y;
+			localQ.z = qxyz.z;
+
+		}
+
+		camera.quaternion.premultiply( localQ );
+
+		startCoords.copy( endCoords );
+
+		viewer.saveViewElements();
+
+	}
+
+	function reportChangeSG( x, y ) {
+
+		console.log( 'start', startCoords, 'end', x, y );
+
+		let elevation = ssettings.get( 'view', 'elevation' );
+		let rotation = ssettings.get( 'view', 'rotation' );
+
+		let angles = getAngleChange( x, y );
+		elevation += angles.elevation;
+		rotation += angles.rotation;
+
+		console.log( 'angles', angles );
+		//elevation = Math.round( elevation * 10 ) / 10;
+		//rotation = ( Math.round( rotation * 10 ) / 10 );
+
+		elevation = Math.max( Math.min( elevation, 89 ), - 89 );
+		rotation %= 360;
+		if ( rotation > 180 ) {
+
+			rotation -= 360;
+
+		} else if ( rotation < - 180 ) {
+
+			rotation += 360;
+
+		}
+		viewer.rotateDegrees( elevation, rotation, 0 );
+
+		viewer.saveViewElements();
+
+		startCoords.x = x;
+		startCoords.y = y;
+
+	}
 
 	function mouseup( event ) {
 
@@ -309,6 +347,39 @@ var CameraControl = function ( viewer, renderer ) {
 			break;
 
 		}
+
+	}
+
+	function getAngleChange( currX, currY ) {
+
+		// we have camera helper *object* because we need to find its
+		// screen position as the zenith. (Prob. not necessary.)
+		//viewer.camera.helper.position.copy( viewer.camera.position );
+
+		// helper is positioned high up directly over the camera, approximates the zenith
+		// viewer.camera.helper.position.multiplyScalar( 10000 );
+		Utils.toScreenPosition(
+			viewer.camera.helper, viewer.camera, renderer,
+			zenith, zenithScreen
+		);
+		let factor = viewer.camera.rotation.x > 0 ? - 1 : 1;
+
+		let height = renderer.domElement.height * viewer.camera.zoom;
+
+		let deltaAngle = {
+			elevation: ( currY - startCoords.y ) * viewer.camera.fov / height,
+			rotation: - ( currX - startCoords.x ) * viewer.camera.fov / height,
+		};
+		if ( zenithScreen !== null &&
+			 zenithScreen.y > ( currY + startCoords.y ) / 2 ) {
+
+			factor *= - 1;
+
+		}
+
+		deltaAngle.rotation *= factor;
+
+		return deltaAngle;
 
 	}
 
