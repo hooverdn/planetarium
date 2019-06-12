@@ -429,21 +429,13 @@ class Viewer {
 	rotateCameraByQuaternion( localQ ) {
 
 		this.camera.quaternion.copy( localQ );
-		/*
-		euler.setFromQuaternion( localQ, 'YXZ' );
-		let elevation = Utils.degrees( euler.x );
-		let rotation = Utils.degrees( euler.y );
-		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
 
-		if ( rotation > 180 ) rotation -= 360;
-		else if ( rotation < - 180 ) rotation += 360;
-		this.rotateDegrees( elevation, rotation, roll );
-		ssettings.set( 'view', 'elevation', elevation );
-		ssettings.set( 'view', 'rotation', rotation );
-		ssettings.set( 'view', 'roll', roll );
-		this.camera.updateWorldMatrix( true );
-		this.saveCameraWorldQuaternion();
-		*/
+		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
+
+		}
 
 	}
 
