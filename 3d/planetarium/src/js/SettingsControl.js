@@ -29,13 +29,37 @@ import Time from './Time.js';
 import { planets } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import Bands from './Bands.js';
+import LabelManager from './LabelManager.js';
 import { dismissContextMenu } from './ContextMenu.js';
+import { MOUSE } from 'three';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let screenfull;
 let devicePosition;
 let roundToStepAsString = Utils.roundToStepAsString;
+
+let homePlanets = [
+	'H: Sun', 'H: Mercury', 'H: Venus', 'H: Earth',
+	'H: Moon', 'H: Mars', 'H: Jupiter', 'H: Saturn',
+	'H: Uranus', 'H: Neptune'
+];
+let viewPlanets = [
+	'V: None', 'V: Sun', 'V: Mercury', 'V: Venus', 'V: Earth',
+	'V: Moon', 'V: Mars', 'V: Jupiter', 'V: Saturn',
+	'V: Uranus', 'V: Neptune'
+];
+let trackingNames = [
+	'Tr: None', 'Tr: Point', 'Tr: Sun', 'Tr: Mercury', 'Tr: Venus',
+	'Tr: Earth', 'Tr: Moon', 'Tr: Mars', 'Tr: Jupiter',
+	'Tr: Saturn', 'Tr: Uranus', 'Tr: Neptune'
+];
+
+function capitalize( str ) {
+
+	return str.charAt( 0 ).toUpperCase() + str.slice( 1 );
+
+}
 
 var time;
 
@@ -60,23 +84,28 @@ class SettingsControl {
 
 	static setInterval( func, arg, interval ) {
 
-		clearInterval( intervalID );
-		console.log( 'setInterval' );
-		func( arg );
-		intervalID = setInterval(
-			function () {
+		return function ( ev ) {
 
-				func( arg );
+			if ( ev ) ev.stopPropagation();
 
-			},
-			interval
-		);
+			clearInterval( intervalID );
+			func( arg );
+			intervalID = setInterval(
+				function () {
+
+					func( arg );
+
+				},
+				interval
+			);
+
+		};
 
 	}
 
-	static clearInterval() {
+	static clearInterval( ev ) {
 
-		console.log( 'clearInterval' );
+		if ( ev ) ev.stopPropagation();
 		clearInterval( intervalID );
 		intervalID = undefined;
 
@@ -395,6 +424,64 @@ class SettingsControl {
 
 	}
 
+	static toggleFloat( ev ) {
+
+		ev.stopPropagation();
+		let floating = ! ssettings.get( 'location', 'float' );
+		ssettings.set( 'location', 'float', floating );
+		SettingsControl.setBoolean( 'location', 'float', floating );
+		document.getElementById( 'toggleFloat' ).value =
+			floating ? 'Floating' : 'Fixed';
+
+	}
+
+	static toggleLines( ev ) {
+
+		ev.stopPropagation();
+		let linesOn = ! ssettings.get( 'view', 'lines' );
+		ssettings.set( 'view', 'lines', linesOn );
+		SettingsControl.setBoolean( 'view', 'lines', linesOn );
+		Bands.bands.setVisible( linesOn );
+
+	}
+
+	static lookDown( ev ) {
+
+		ev.stopPropagation();
+		viewer.rotateDegrees(
+			- 90,
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
+		);
+
+	}
+
+	static straighten( ev ) {
+
+		ev.stopPropagation();
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			ssettings.get( 'view', 'rotation' ),
+			0
+		);
+
+	}
+
+	static toggleColors( ev ) {
+
+		ev.stopPropagation();
+		StarLabel.setColorScheme( ! ssettings.get( 'view', 'colorblind' ) );
+
+	}
+
+	static toggleLabels( ev ) {
+
+		ev.stopPropagation();
+		LabelManager.getLabelManager().nextDisplayMode();
+
+	}
+
+
 	static updateColorblind( section, item ) {
 
 		let colorblind = document.getElementById( item ).value === 'true';
@@ -469,6 +556,7 @@ class SettingsControl {
 			SettingsControl.setValue( 'location', 'planet' );
 
 		}
+		SettingsControl.setHomePlanet();
 
 	}
 
@@ -506,12 +594,53 @@ class SettingsControl {
 		SettingsControl.setValue( 'view', 'tracking' );
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
-		SettingsControl.setNumber( 'view', 'declination' );
-		SettingsControl.setNumber( 'view', 'rt_ascension' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
 		SettingsControl.setBoolean( 'view', 'lines' );
 		SettingsControl.setBoolean( 'view', 'colorblind' );
+
+		SettingsControl.setRaAndDecl();
+		SettingsControl.setTracking();
+
+	}
+
+	static setRaAndDecl( ra, decl ) {
+
+		ra = ra || ssettings.get( 'view', 'rt_ascension' );
+		decl = decl || ssettings.get( 'view', 'declination' );
+		let elem = document.getElementById( 'equ_pos' );
+		elem.innerHTML =
+			'RA: ' + Utils.roundToStepAsString( ra, 0.1 ) +
+			', D: ' + Utils.roundToStepAsString( decl, 0.1 );
+
+		SettingsControl.setNumber( 'view', 'declination' );
+		SettingsControl.setNumber( 'view', 'rt_ascension' );
+
+	}
+
+	static setHomePlanet( planetName ) {
+
+		if ( document.getElementById( 'home-planet' ) ) {
+
+			planetName = planetName || ssettings.get( 'location', 'planet' );
+			let hPlanetName = SettingsControl.matchLcName( planetName, homePlanets );
+			document.getElementById( 'os-home-planet' ).value = hPlanetName;
+			SettingsControl.setValue( 'location', 'planet' );
+
+		}
+
+	}
+
+	static setTracking( trackingName ) {
+
+		if ( document.getElementById( 'tracking' ) ) {
+
+			trackingName = trackingName || ssettings.get( 'view', 'tracking' );
+			let trName = SettingsControl.matchLcName( trackingName, trackingNames );
+			document.getElementById( 'os-tracking' ).value = trName;
+			SettingsControl.setValue( 'view', 'tracking' );
+
+		}
 
 	}
 
@@ -557,8 +686,9 @@ class SettingsControl {
 
 	}
 
-	static realTime() {
+	static realTime( ev ) {
 
+		ev.stopPropagation();
 		time.setRate( 1 );
 		time.start();
 		time.setTime( Date.now() );
@@ -571,6 +701,60 @@ class SettingsControl {
 	static changeTime( timeMod ) {
 
 		time.incrementTime( timeMod );
+
+	}
+
+	static scrollYear( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { years: increm }, 250
+		)( ev );
+
+	}
+
+	static scrollMonth( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { months: increm }, 250
+		)( ev );
+
+	}
+
+	static scrollDay( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { days: increm }, 250
+		)( ev );
+
+	}
+
+	static scrollHour( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { hours: increm }, 250
+		)( ev );
+
+	}
+
+	static scrollMinute( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { minutes: increm }, 250
+		)( ev );
+
+	}
+
+	static scrollMinute( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			SettingsControl.changeTime, { minutes: increm }, 250
+		)( ev );
 
 	}
 
@@ -594,6 +778,7 @@ class SettingsControl {
 
 	static setTimeRate() {
 
+		document.getElementById( 'time-rate' ).value = '' + time.getRate();
 
 	}
 
@@ -622,6 +807,17 @@ class SettingsControl {
 				SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
 			document.getElementById( 'datetime-millis' ).innerHTML =
 				SettingsControl.intToString( datetime.getUTCMilliseconds(), 3 );
+
+			document.getElementById( 'os-year' ).value =
+				SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
+			document.getElementById( 'os-month' ).value =
+				SettingsControl.intToString( datetime.getUTCMonth() + 1, 2 );
+			document.getElementById( 'os-day' ).value =
+				SettingsControl.intToString( datetime.getUTCDate(), 2 );
+			document.getElementById( 'os-hour' ).value =
+				SettingsControl.intToString( datetime.getUTCHours(), 2 );
+			document.getElementById( 'os-minute' ).value =
+				SettingsControl.intToString( datetime.getUTCMinutes(), 2 );
 
 			document.getElementById( 'toggle-clock' ).value =
 				time.stopped ? 'Start Clock' : 'Stop Clock';
@@ -854,6 +1050,119 @@ class SettingsControl {
 	static dismissContextMenu() {
 
 		dismissContextMenu();
+
+	}
+
+	static matchLcName( str, strs ) {
+
+		return strs.find( function ( x ) {
+
+			x = x.substring( x.indexOf( ':' ) + 2 ).toLowerCase();
+			return x === str;
+
+		} );
+
+	}
+
+	static findNext( str, strs, increm ) {
+
+		increm = increm || 1;
+		
+		let idx = strs.findIndex( function ( x ) {
+
+			return x === str;
+
+		} );
+		if ( idx !== undefined ) {
+
+			return strs[ ( idx + increm + strs.length ) % strs.length ];
+
+		}
+		return undefined;
+
+	}
+
+
+	static osCycleHomePlanets( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+
+		SettingsControl.setInterval(
+			function ( list ) {
+			
+				ev.target.value
+					= SettingsControl.findNext( ev.target.value, list, increm );
+
+			},
+			homePlanets,
+			500
+		)( ev );
+
+	}
+
+	static osCycleViewPlanets( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			function ( list ) {
+			
+				ev.target.value
+					= SettingsControl.findNext( ev.target.value, list, increm );
+
+			},
+			viewPlanets,
+			500
+		)( ev );
+									 
+	}
+
+	static osCycleTracking( ev ) {
+
+		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		SettingsControl.setInterval(
+			function ( list ) {
+			
+				ev.target.value
+					= SettingsControl.findNext( ev.target.value, list, increm );
+
+			},
+			trackingNames,
+			500
+		)( ev );
+
+	}
+
+	static osHomePlanet( ev ) {
+
+		ev.stopPropagation();
+		SettingsControl.clearInterval();
+		
+		let planetName = ev.target.value.substring( 3 ).toLowerCase();
+		SettingsControl.setHomePlanet( planetName );
+		document.getElementById( 'planet' ).value = planetName;
+		SettingsControl.updateValue( 'location', 'planet' );
+
+	}
+
+	static osViewPlanet( ev ) {
+
+		ev.stopPropagation();
+		SettingsControl.clearInterval();
+
+		let planetName = ev.target.value.substring( 3 ).toLowerCase();
+		document.getElementById( 'view-planet' ).value = planetName;
+		SettingsControl.viewPlanet( 'view', 'view-planet' );
+
+	}
+
+	static osTracking( ev ) {
+
+		ev.stopPropagation();
+		SettingsControl.clearInterval();
+
+		let planetName = ev.target.value.substring( 4 ).toLowerCase();
+		document.getElementById( 'tracking' ).value = planetName;
+		SettingsControl.updateValue( 'view', 'tracking' );
 
 	}
 

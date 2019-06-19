@@ -90,6 +90,7 @@ class LabelManager {
 			ShadowStar.recomputeLabelVectors = false;
 			this.displayGroup.visible = true;
 			this.commonGroup.visible = true;
+			//this.planetInfoGroup.visible = ( idx === 0 );
 
 		} else {
 
@@ -242,6 +243,141 @@ class LabelManager {
 
 	}
 
+	// constellationHasOnscreenStar( constellation, frustum ) {
+
+	// 	let stars = constellation.stars;
+	// 	for ( let idx = 0; idx < stars.length; idx ++ ) {
+
+	// 		let star = allStars[ stars[ idx ] ];
+	// 		if ( star.letter && frustum.containsPoint( star.getPosition() ) ) {
+
+	// 			return true;
+
+	// 		}
+
+	// 	}
+	// 	return false;
+
+	// }
+
+	// positionConstellationLabels() {
+
+	// 	let frustum = LabeledStar.getCameraFrustum( this.camera );
+
+	// 	for ( let constell in constellations ) {
+
+	// 		if ( constellations.hasOwnProperty( constell ) && constell !== '' ) {
+
+	// 			let constellation = constellations[ constell ];
+	// 			if ( frustum.intersectsBox( constellation.box ) ) { // &&
+
+	// 				//this.constellationHasOnscreenStar( constellation, frustum ) ) {
+
+	// 				for ( var idx = 0; idx < constellation.labelPos.length; idx ++ ) {
+
+	// 					let pos = constellation.labelPos[ idx ];
+	// 					//let pos = constellation.labelObjs[ 0 ].getPosition();
+	// 					let f = LabelManager.constellationDistanceFunction(
+	// 						constell, frustum, this.camera.zoom
+	// 					);
+	// 					let result = numeric.uncmin( f, [ pos.x, pos.y, pos.z ] );
+	// 					let soln = result.solution;
+	// 					pos.set( soln[ 0 ], soln[ 1 ], soln[ 2 ] );
+	// 					pos.multiplyScalar( distance / pos.length() );
+	// 					constellation.labelObjs[ idx ].getPosition().copy( pos );
+
+	// 					if ( constellation.labelObjs[ idx ].parent !== this.commonGroup ) {
+
+	// 						constellation.labelObjs[ idx ].setVisible( true, this.commonGroup );
+
+	// 					}
+
+	// 				}
+
+	// 			} else {
+
+	// 				// remove labels
+	// 				let len = constellation.labelObjs.length;
+	// 				for ( let idx = 0; idx < len; idx ++ ) {
+
+	// 					constellation.labelObjs[ idx ].setVisible( false, this.commonGroup );
+
+	// 				}
+
+	// 			}
+
+	// 		}
+
+	// 	}
+
+	// }
+
+	// static constellationDistanceFunction( constell, frustum, zoom ) {
+
+	// 	return function ( position ) {
+
+	// 		let pos = new Vector3( position[ 0 ], position[ 1 ], position[ 2 ] );
+	// 		pos.multiplyScalar( distance / pos.length() );
+	// 		let val = 0;
+
+	// 		for ( let constell2 in constellations ) {
+
+	// 			if ( constellations.hasOwnProperty( constell2 ) && constell2 !== '' ) {
+
+	// 				let isConstell = constell === constell2;
+	// 				let constellation = constellations[ constell2 ];
+	// 				if ( frustum.intersectsBox( constellation.box ) ) {
+
+	// 					let starList = constellation.stars;
+	// 					let len = starList.length;
+	// 					for ( let idx = 0; idx < len; idx ++ ) {
+
+	// 						let star = allStars[ starList[ idx ] ];
+	// 						let pos2 = star.getPosition();
+	// 						if ( star.letter && frustum.containsPoint( pos2 ) ) {
+
+	// 							let distSq = zoom * pos.distanceToSquared( pos2 );
+	// 							if ( isConstell ) {
+
+	// 								val += 1.0e16 / distSq;
+	// 								val += pos.distanceToSquared( pos2 ) * 1.0e-16;
+
+	// 							} else {
+
+	// 								val += 1.0e18 / distSq;
+
+	// 							}
+	// 							if ( isNaN( val ) ) val = Infinity;
+
+	// 						}
+
+	// 						// off-screen label penalty
+	// 						let planes = frustum.planes;
+	// 						let len = planes.length;
+	// 						let penalty = 0;
+	// 						for ( let idx = 0; idx < len; idx ++ ) {
+
+	// 							let dist = planes[ idx ].distanceToPoint( pos );
+	// 							if ( dist < 0 ) penalty -= dist;
+
+	// 						}
+
+	// 						val += penalty * 1.0e-8;
+
+	// 					}
+
+	// 				}
+
+	// 			}
+
+	// 		}
+
+	// 		return val;
+
+	// 	};
+
+	// }
+
 }
 
 Object.assign(
@@ -249,10 +385,12 @@ Object.assign(
 	{
 
 		noDisplay: 0,
+		all: 1,
 		greekOrBright: 3,
 		bsNos: 4,
 		greekLettersBright: 5,
 		greekLetters: 6,
+		displayModeMax: 2,
 
 	}
 );

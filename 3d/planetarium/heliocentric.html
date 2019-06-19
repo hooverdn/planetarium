@@ -111,6 +111,72 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
+	<div id="onscreen_time" class="onscreen_controls">
+
+	  <input type="button" id="os-set-real-time" value="Use Real Time">&nbsp;
+	  <input type="button" id="os-year" value="year">&ndash;
+	  <input type="button" id="os-month" value="month">&ndash;
+	  <input type="button" id="os-day" value="day">&nbsp;
+	  <input type="button" id="os-hour" value="hour">:
+	  <input type="button" id="os-minute" value="minute">
+	</div>
+	<div id="os_controls">
+	  <input type="button" id="toggleFloat" value="Fixed"</input>
+	  <input type="button" id="toggleLines" value="Lines"</input>			 
+	  <input type="button" id="lookDown" value="Look Down"</input>
+	</div>				
+	  <!--<input type="button" id="straighten" value="Straighten"</input>-->
+	  <!--<input type="button" id="toggleColors" value="Label Colors"</input>-->
+	  <!--<input type="button" id="toggleLabels" value="Labels"</input>-->
+	<div id="os_planets">
+	  <input type="button" id="os-home-planet" value="H: Earth"</input>
+	  <input type="button" id="os-view-planet" value="V: Sun"</input>
+	  <input type="button" id="os-tracking" value="Tr: None"</input>
+	</div>
+	<!--
+      <select id="os-home-planet">
+        <option value="title">Home Planet
+        <option value="sun">Sun
+        <option value="mercury">Mercury
+        <option value="venus">Venus
+        <option value="earth">Earth
+        <option value="moon">Moon
+        <option value="mars">Mars
+        <option value="jupiter">Jupiter
+        <option value="saturn">Saturn
+        <option value="uranus">Uranus
+        <option value="neptune">Neptune
+      </select>
+	  <select id="os-view-planet"
+			  title="Select a planet to look directly at it.">
+		<option value="title">View Planet
+		<option value="sun">Sun
+		<option value="mercury">Mercury
+		<option value="venus">Venus
+		<option value="earth">Earth
+		<option value="moon">Moon
+		<option value="mars">Mars
+		<option value="jupiter">Jupiter
+		<option value="saturn">Saturn
+		<option value="uranus">Uranus
+		<option value="neptune">Neptune
+	  </select>
+      <select id="os-tracking">
+		<option value="none">Tracking: None
+		<option value="point">Tracking: Current Point
+		<option value="sun">Tracking: Sun
+		<option value="mercury">Tracking: Mercury
+		<option value="venus">Tracking: Venus
+		<option value="earth">Tracking: Earth
+		<option value="moon">Tracking: Moon
+		<option value="mars">Tracking: Mars
+		<option value="jupiter">Tracking: Jupiter
+		<option value="saturn">Tracking: Saturn
+		<option value="uranus">Tracking: Uranus
+		<option value="neptune">Tracking: Neptune
+	  </select>
+	-->
+	<div id="equ_pos" class="onscreen_controls">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
     <div id="msg"></div>
@@ -175,7 +241,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('location', 'latitude', 'number', 'range')"
                      onchange="SC.updateNumber('location', 'latitude', 'number', 'range')"
                      >
             </td>
@@ -192,7 +257,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('location', 'longitude', 'number', 'range')"
                      onchange="SC.updateNumber('location', 'longitude', 'number', 'range')"
                      >
             </td>
@@ -210,7 +274,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td>
               <input type="number" class="d4" id="altitude-number"
 					 min="1" max="100000" step=".1"
-                     oninput="SC.updateNumberLogarithmic('location', 'altitude', 'number', 'range')"
                      onchange="SC.updateNumberLogarithmic('location', 'altitude', 'number', 'range')"
                      >
 			</td>
@@ -244,7 +307,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="elevation-number" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('view', 'elevation', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'elevation', 'number', 'range')"
                      >
             </td>
@@ -261,7 +323,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="rotation-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'rotation', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'rotation', 'number', 'range')"
                      >
             </td>
@@ -278,11 +339,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="roll-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'roll', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'roll', 'number', 'range')"
                      >
             </td>
           </tr>
+		  <!--
 		  <tr>
 			<td colspan="3"><hr></td>
 		  </tr>
@@ -298,7 +359,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="declination-number" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('view', 'declination', 'number', 'range')"
                      onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
                      >
             </td>
@@ -320,30 +380,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
+		  -->
 		  <tr>
 			<td colspan="3"><hr></td>
 		  </tr>
 		  <tr>
-			<td>Look At Planet&nbsp;&nbsp;</td>
+			<td>View Planet&nbsp;&nbsp;</td>
 			<td>
-			  <select id="view-planet" onchange="SC.viewPlanet('view', 'view-planet')"
+			  <select id="view-planet" onclick="SC.viewPlanet('view', 'view-planet')"
 					  title="Select a planet to look directly at it.">
-				<option value="sun" id="sun-view">Sun
-				<option value="mercury" id="mercury-view">Mercury
-				<option value="venus" id="venus-view">Venus
-				<option value="earth" id="earth-view">Earth
-				<option value="moon" id="moon-view">Moon
-				<option value="mars" id="mars-view">Mars
-				<option value="jupiter" id="jupiter-view">Jupiter
-				<option value="saturn" id="saturn-view">Saturn
-				<option value="uranus" id="uranus-view">Uranus
-				<option value="neptune" id="neptune-view">Neptune
+				<option value="sun">Sun
+				<option value="mercury">Mercury
+				<option value="venus">Venus
+				<option value="earth">Earth
+				<option value="moon">Moon
+				<option value="mars">Mars
+				<option value="jupiter">Jupiter
+				<option value="saturn">Saturn
+				<option value="uranus">Uranus
+				<option value="neptune">Neptune
 			  </select>
 			</td>
-			<td> <input type="button"
-						title="Look at the planet at left"
-						onclick="SC.viewPlanet( 'view', 'view-planet' )"
-						value="View"></td>
 		  </tr>
           <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
 			<td>
@@ -426,43 +483,43 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="timetable">
           <tr>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {years: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {years: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {months: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {months: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {days: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {days: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {hours: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {minutes: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {seconds: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {millis: 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="+"></td>
@@ -485,43 +542,43 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
           <tr>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {years: - 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {years: - 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {months: - 1}, 250, 'm-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {months: - 1}, 250, 'm-' )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {days: - 1}, 250, 'd-' )"
+						onmousedown="SC.setInterval( SC.changeTime, {days: - 1}, 250, 'd-' )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {hours: - 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {hours: - 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {minutes: - 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {minutes: - 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {seconds: - 1}, 250 )"
+						onmousedown="SC.setInterval( SC.changeTime, {seconds: - 1}, 250 )()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" 
-						onmousedown="SC.setInterval( SC.changeTime, {millis: - 1}, 250,)"
+						onmousedown="SC.setInterval( SC.changeTime, {millis: - 1}, 250,)()"
 						onmouseup="SC.clearInterval()"
 						onmouseleave="SC.clearInterval()"
 						value="&ndash;"></td>
@@ -532,7 +589,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
 			<td colspan="13">
 			  <input type="button" class="centered" id="real-time"
-					 onclick="realTime()"
+					 onclick="SC.realTime()"
  					 title="Set current time and time rate 1"
 					 value="Use Real Time">
 			</td>
@@ -718,6 +775,61 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
   <script>
 	window.onload = function () {
+
+		document.getElementById( 'toggleFloat' )
+			.addEventListener( 'click', SC.toggleFloat );
+		document.getElementById( 'toggleLines' )
+			.addEventListener( 'click', SC.toggleLines );
+		//document.getElementById( 'toggleColors' )
+		//	.addEventListener( 'click', SC.toggleColors );
+		//document.getElementById( 'toggleLabels' )
+		//	.addEventListener( 'click', SC.toggleLabels );
+		document.getElementById( 'os-set-real-time' )
+			.addEventListener( 'click', SC.realTime );
+		document.getElementById( 'lookDown' )
+			.addEventListener( 'click', SC.lookDown );
+		//document.getElementById( 'straighten' )
+		//	.addEventListener( 'click', SC.straighten );
+
+		let year = document.getElementById( 'os-year' );
+		year.addEventListener( 'mousedown', SC.scrollYear );
+		year.addEventListener( 'mouseup', SC.clearInterval );
+		year.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let month = document.getElementById( 'os-month' );
+		month.addEventListener( 'mousedown', SC.scrollMonth );
+		month.addEventListener( 'mouseup', SC.clearInterval );
+		month.addEventListener( 'mouseleave', SC.clearInterval );
+		
+		let day = document.getElementById( 'os-day' );
+		day.addEventListener( 'mousedown', SC.scrollDay );
+		day.addEventListener( 'mouseup', SC.clearInterval );
+		day.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let hour = document.getElementById( 'os-hour' );
+		hour.addEventListener( 'mousedown', SC.scrollHour );
+		hour.addEventListener( 'mouseup', SC.clearInterval );
+		hour.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let minute = document.getElementById( 'os-minute' );
+		minute.addEventListener( 'mousedown', SC.scrollMinute );
+		minute.addEventListener( 'mouseup', SC.clearInterval );
+		minute.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let home = document.getElementById( 'os-home-planet' )
+		home.addEventListener( 'mousedown', SC.osCycleHomePlanets );
+		home.addEventListener( 'mouseup', SC.osHomePlanet );
+		home.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let view = document.getElementById( 'os-view-planet' );
+		view.addEventListener( 'mousedown', SC.osCycleViewPlanets );
+		view.addEventListener( 'mouseup', SC.osViewPlanet );
+		view.addEventListener( 'mouseleave', SC.clearInterval );
+
+		let tracking = document.getElementById( 'os-tracking' );
+		tracking.addEventListener( 'mousedown', SC.osCycleTracking );
+		tracking.addEventListener( 'mouseup', SC.osTracking );
+		tracking.addEventListener( 'mouseleave', SC.clearInterval );
 
 		DOGULEAN.init( window, isMobile, isApple );
 

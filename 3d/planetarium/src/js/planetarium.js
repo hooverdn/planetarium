@@ -779,11 +779,13 @@ function init( window, isMobile ) {
 	ssettings.addListener( 'view', 'declination', function ( decl ) {
 
 		SettingsControl.setNumber( 'view', 'declination', decl );
+		SettingsControl.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
 
 	} );
 	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
 
 		SettingsControl.setNumber( 'view', 'rt_ascension', ra );
+		SettingsControl.setRaAndDecl( ra, ssettings.get( 'view', 'declination' ) );
 
 	} );
 

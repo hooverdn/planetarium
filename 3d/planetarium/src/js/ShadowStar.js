@@ -257,8 +257,9 @@ class ShadowStar {
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
 
-		var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
-		labelObj.setScaleFactor( starScaleFactor );
+		//var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
+		//labelObj.setScaleFactor( starScaleFactor );
+		labelObj.setScaleFactor( LabeledStar.getStarScaleFactor( zoom ) );
 
 		let pos = labelObj.getPosition();
 		pos.addVectors(

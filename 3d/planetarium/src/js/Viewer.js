@@ -307,6 +307,7 @@ class Viewer {
 		let tracking = ssettings.get( 'view', 'tracking' );
 		switch ( tracking ) {
 
+		case '':
 		case 'none':
 			this.rotateDegrees(
 				ssettings.get( 'view', 'elevation' ),
@@ -404,6 +405,7 @@ class Viewer {
 			break;
 
 		default:
+			// 'planet'
 			this.rotateCameraByPlanetQuaternion(
 				this.trackedPlanet,
 				this.planetCameraQuaternion
@@ -432,7 +434,7 @@ class Viewer {
 
 		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
-			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.reorder( 'YZX' );
 			this.camera.rotation.z = 0;
 
 		}

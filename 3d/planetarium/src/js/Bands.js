@@ -188,7 +188,8 @@ class Bands {
 			side: BackSide,
 		} );
 
-		this._eclipticMesh = this._createBand( Bands.radius, 0, 0, eclipticMaterial );
+		// Put ecliptic inside lines of lat and long.
+		this._eclipticMesh = this._createBand( Bands.radius * 0.99, 0, 0, eclipticMaterial );
 		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
 
 	}

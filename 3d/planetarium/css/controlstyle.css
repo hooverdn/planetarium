@@ -8,7 +8,7 @@ div#container {
 }
 
 div.controls {
-    position: absolute;
+	position: absolute;
 	font-size: 20px;
     z-index: 999;
     //color: blue;
@@ -225,4 +225,75 @@ input[type=range]::-ms-thumb {
     border-radius: 8px;
     background: #6060ff;
     cursor: pointer;
+}
+
+.onscreen_controls {
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	height: 200;
+	width: auto;
+	position: absolute;
+	margin: 2px auto 2px 4px;
+}
+
+.onscreen_controls input[type=button] {
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(127,127,127,0.42);
+}
+
+#equ_pos {
+	position: absolute;
+	top: 0.5%;
+	right: 2%;
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	height: 200;
+	width: auto;
+	position: absolute;
+	margin: 2px auto 2px 4px;
+}
+#os_controls {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	height: 200;
+	width: auto;
+	position: absolute;
+	margin: 2px auto 2px 4px;
+}
+#os_planets {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 600;
+	height: 200;
+	width: auto;
+	position: absolute;
+	margin: 2px auto 2px 4px;
+}
+
+
+.onscreen_controls select {
+	margin: 2px 4px 2px auto;
+    border: none;
+	color: white;
+	background-color: #7070ff;
+	//color: #777;
+	//background-color: rgba(127,127,127,0.42);
+	font-size: 20px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
 }
