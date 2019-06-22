@@ -111,7 +111,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-	<div id="onscreen_time" class="onscreen_controls">
+	<div id="os-time" class="onscreen_controls top_left">
 
 	  <input type="button" id="os-set-real-time" value="Use Real Time">&nbsp;
 	  <input type="button" id="os-year" value="year">&ndash;
@@ -120,7 +120,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <input type="button" id="os-hour" value="hour">:
 	  <input type="button" id="os-minute" value="minute">
 	</div>
-	<div id="os_controls">
+	<div id="os-controls" class="onscreen_controls bottom_left">
 	  <input type="button" id="toggleFloat" value="Fixed"</input>
 	  <input type="button" id="toggleLines" value="Lines"</input>			 
 	  <input type="button" id="lookDown" value="Look Down"</input>
@@ -128,7 +128,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <!--<input type="button" id="straighten" value="Straighten"</input>-->
 	  <!--<input type="button" id="toggleColors" value="Label Colors"</input>-->
 	  <!--<input type="button" id="toggleLabels" value="Labels"</input>-->
-	<div id="os_planets">
+	<div id="os-planets" class="onscreen_controls bottom_right">
 	  <input type="button" id="os-home-planet" value="H: Earth"</input>
 	  <input type="button" id="os-view-planet" value="V: Sun"</input>
 	  <input type="button" id="os-tracking" value="Tr: None"</input>
@@ -176,7 +176,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<option value="neptune">Tracking: Neptune
 	  </select>
 	-->
-	<div id="equ_pos" class="onscreen_controls">RA: ra, D: dd</div>
+	<div id="equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
     <div id="msg"></div>
@@ -343,6 +343,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
+          <tr>
+            <td>
+              Zoom
+            </td>
+            <td>
+              <input type="range" id="zoom-range" min="0" max="4" step=".01"
+                     oninput="SC.updateNumberExponential('view', 'zoom', 'range', 'number')"
+                     onchange="SC.updateNumberExponential('view', 'zoom', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="zoom-number"
+					 min="1", max="10000" step=".1"
+                     oninput="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
+                     onchange="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
+                     >
+            </td>
+          </tr>
 		  <!--
 		  <tr>
 			<td colspan="3"><hr></td>
@@ -428,22 +446,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </tr>
           <tr>
             <td>
-              Zoom
+              On-Screen Controls&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="zoom-range" min="0" max="4" step=".01"
-                     oninput="SC.updateNumberExponential('view', 'zoom', 'range', 'number')"
-                     onchange="SC.updateNumberExponential('view', 'zoom', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="zoom-number"
-					 min="1", max="10000" step=".1"
-                     oninput="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
-                     onchange="SC.updateNumberLogarithmic('view', 'zoom', 'number', 'range')"
-                     >
+              <select id="os-controls-on" onclick="SC.updateOsControls('view', 'os-controls-on')"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
+		  
           <tr title="Toggle lines of latitude, longitude, and ecliptic.">
             <td>
               Lines

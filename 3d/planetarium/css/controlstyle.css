@@ -233,56 +233,76 @@ input[type=range]::-ms-thumb {
 	font-size: 24px;
     z-index: 500;
 	height: 200;
-	width: auto;
 	position: absolute;
-	margin: 2px auto 2px 4px;
+	width: auto;
+	display: none;
 }
 
 .onscreen_controls input[type=button] {
 	font-size: 24px;
 	color: #777;
-	background-color: rgba(127,127,127,0.42);
+	background-color: rgba(64,64,64,0.15);
+	margin: 2px auto 2px 4px;
+}
+.onscreen_controls input[type=button]:hover {
+	color: #aaa;
+	background-color: rgba(127,127,127,0.50);
+}
+.onscreen_controls input[type=button]:active {
+	color: #aaa;
+	background-color: #7f5050;
 }
 
-#equ_pos {
-	position: absolute;
+.top_left {
+}
+
+.top_right {
 	top: 0.5%;
 	right: 2%;
-	color: #777;
-	background-color: rgba(0,0,0,0);
-	font-size: 24px;
-    z-index: 500;
-	height: 200;
-	width: auto;
-	position: absolute;
-	margin: 2px auto 2px 4px;
 }
-#os_controls {
-	position: absolute;
+
+.bottom_left {
 	left: 0;
 	bottom: 0;
-	color: #777;
-	background-color: rgba(0,0,0,0);
-	font-size: 24px;
-    z-index: 500;
-	height: 200;
-	width: auto;
-	position: absolute;
-	margin: 2px auto 2px 4px;
 }
-#os_planets {
-	position: absolute;
+
+.bottom_right {
 	right: 0;
 	bottom: 0;
-	color: #777;
-	background-color: rgba(0,0,0,0);
-	font-size: 24px;
-    z-index: 600;
-	height: 200;
-	width: auto;
-	position: absolute;
-	margin: 2px auto 2px 4px;
 }
+
+/* #equ_pos { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 500; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* } */
+/* #os_controls { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 500; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* 	margin: 2px auto 2px 4px; */
+/* } */
+/* #os_planets { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 600; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* 	margin: 2px auto 2px 4px; */
+/* } */
 
 
 .onscreen_controls select {

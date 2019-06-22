@@ -496,6 +496,18 @@ class SettingsControl {
 
 	}
 
+	static updateOsControls( section, item ) {
+
+		let osControlsOn = document.getElementById( item ).value === 'true';
+		ssettings.set( 'view', 'os-controls-on', osControlsOn );
+		let display = osControlsOn ? 'block' : 'none';
+		document.getElementById( 'os-time' ).style.display = display;
+		document.getElementById( 'os-controls' ).style.display = display;
+		document.getElementById( 'os-planets' ).style.display = display;
+		document.getElementById( 'equ-pos' ).style.display = display;
+
+	}
+
 	static geolocate() {
 
 		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
@@ -596,6 +608,7 @@ class SettingsControl {
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
+		SettingsControl.setBoolean( 'view', 'os-controls-on' );
 		SettingsControl.setBoolean( 'view', 'lines' );
 		SettingsControl.setBoolean( 'view', 'colorblind' );
 
@@ -608,7 +621,7 @@ class SettingsControl {
 
 		ra = ra || ssettings.get( 'view', 'rt_ascension' );
 		decl = decl || ssettings.get( 'view', 'declination' );
-		let elem = document.getElementById( 'equ_pos' );
+		let elem = document.getElementById( 'equ-pos' );
 		elem.innerHTML =
 			'RA: ' + Utils.roundToStepAsString( ra, 0.1 ) +
 			', D: ' + Utils.roundToStepAsString( decl, 0.1 );
@@ -860,6 +873,15 @@ class SettingsControl {
 		SettingsControl.setStarValues();
 		SettingsControl.setPlanetValues();
 
+		if ( ssettings.get( 'view', 'os-controls-on' ) ) {
+
+			document.getElementById( 'os-time' ).style.display = 'block';
+			document.getElementById( 'os-controls' ).style.display = 'block';
+			document.getElementById( 'os-planets' ).style.display = 'block';
+			document.getElementById( 'equ-pos' ).style.display = 'block';
+
+		}
+
 	}
 
 	static toggleFullScreen() {
@@ -1067,7 +1089,7 @@ class SettingsControl {
 	static findNext( str, strs, increm ) {
 
 		increm = increm || 1;
-		
+
 		let idx = strs.findIndex( function ( x ) {
 
 			return x === str;
@@ -1089,7 +1111,7 @@ class SettingsControl {
 
 		SettingsControl.setInterval(
 			function ( list ) {
-			
+
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
 
@@ -1105,7 +1127,7 @@ class SettingsControl {
 		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
 		SettingsControl.setInterval(
 			function ( list ) {
-			
+
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
 
@@ -1113,7 +1135,7 @@ class SettingsControl {
 			viewPlanets,
 			500
 		)( ev );
-									 
+
 	}
 
 	static osCycleTracking( ev ) {
@@ -1121,7 +1143,7 @@ class SettingsControl {
 		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
 		SettingsControl.setInterval(
 			function ( list ) {
-			
+
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
 
@@ -1136,7 +1158,7 @@ class SettingsControl {
 
 		ev.stopPropagation();
 		SettingsControl.clearInterval();
-		
+
 		let planetName = ev.target.value.substring( 3 ).toLowerCase();
 		SettingsControl.setHomePlanet( planetName );
 		document.getElementById( 'planet' ).value = planetName;

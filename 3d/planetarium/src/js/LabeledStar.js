@@ -458,11 +458,11 @@ class LabeledStar extends DecoratedStar {
 			star.index = idx;
 			allStars[ idx ] = star;
 
-			if ( star.getBrightness() >= .01 ) {
+			//if ( star.getBrightness() >= .01 ) {
 
-				star.addToGroup( group );
+			star.addToGroup( group );
 
-			}
+			//}
 
 		}
 
@@ -525,15 +525,15 @@ class LabeledStar extends DecoratedStar {
 				baseRadius
 			);
 
-			if ( allStars[ idx ].getBrightness() < .01 ) {
+			// if ( allStars[ idx ].getBrightness() < .01 ) {
 
-				allStars[ idx ].removeFromGroup();
+			// 	allStars[ idx ].removeFromGroup();
 
-			} else {
+			// } else {
 
-				allStars[ idx ].addToGroup( group );
+			// 	allStars[ idx ].addToGroup( group );
 
-			}
+			// }
 
 		}
 
@@ -548,7 +548,7 @@ class LabeledStar extends DecoratedStar {
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
-			if ( star.getBrightness() > .01 &&
+			if ( //star.getBrightness() > .01 &&
 				 ray.distanceSqToPoint( star.getPosition() ) < zoom * ( star.getRadius() + tol ) ) {
 
 				starsNearRay.push( star );
@@ -610,6 +610,21 @@ class LabeledStar extends DecoratedStar {
 
 			star.setLabelPosition( camera.zoom, v3tmp, up );
 			star.setLabelVisibility( camera.zoom );
+
+		}
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+
+			if ( shadow.label.vtr ) {
+
+				let noVtrs = true
+				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up,
+										 noVtrs );
+			}
+			//shadow.label.setScaleFactor(
+			//	LabeledStar.getStarScaleFactor( camera.zoom )
+			//);
 
 		}
 

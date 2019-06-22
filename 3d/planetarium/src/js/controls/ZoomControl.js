@@ -151,7 +151,17 @@ let ZoomControl = function ( viewer, domElement ) {
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
 			var scale = getZoomScale();
-			scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+			if ( isInHomePlanet( event.clientX, event.clientY ) ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( event.deltaY < 0 ? 1 / scale : scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+
+			}
 
 		}
 

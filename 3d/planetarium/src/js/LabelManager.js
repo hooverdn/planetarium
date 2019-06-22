@@ -153,7 +153,8 @@ class LabelManager {
 	orientConstellationLabels( constellation, zoom ) {
 
 		zoom = zoom || this.camera.zoom;
-		var starScaleFactor = baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
+		var starScaleFactor = LabeledStar.getStarScaleFactor( zoom );
+		// baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
 		var labelObj;

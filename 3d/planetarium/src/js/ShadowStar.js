@@ -250,9 +250,13 @@ class ShadowStar {
 	}
 
 
-	setLabelPosition( zoom, onscreen, lookAtPos, up ) {
+	setLabelPosition( zoom, onscreen, lookAtPos, up, noVtrs ) {
 
-		this.computeLabelVectors( onscreen, zoom );
+		if ( ! noVtrs ) {
+			
+			this.computeLabelVectors( onscreen, zoom );
+
+		}
 		let unitVtr = new Vector3();
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );

@@ -189,7 +189,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 		inHomePlanet = endIntersections.length > 0;
 		if ( inHomePlanet
-			 && ssettings.get( 'location', 'altitude' ) >= 2.5 ) {
+			 && ssettings.get( 'location', 'altitude' ) >= 1.75 ) {
 
 			getQuaternionFromIntersections();
 

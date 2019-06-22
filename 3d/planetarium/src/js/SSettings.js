@@ -243,6 +243,7 @@ var defaultSettings = {
 		rt_ascension: 0,
 		roll: 0,
 		zoom: 1,
+		'os-controls-on': true,
 		lines: true,
 		colorblind: false,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
