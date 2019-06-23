@@ -253,7 +253,7 @@ class ShadowStar {
 	setLabelPosition( zoom, onscreen, lookAtPos, up, noVtrs ) {
 
 		if ( ! noVtrs ) {
-			
+
 			this.computeLabelVectors( onscreen, zoom );
 
 		}

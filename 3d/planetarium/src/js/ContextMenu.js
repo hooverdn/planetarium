@@ -29,8 +29,8 @@ let contextMenu;
 
 // we should look at screen size among other things to decide how to do the menu
 // do we need an "Android" clause as heliocentric-mobile.html?
-let isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 
 

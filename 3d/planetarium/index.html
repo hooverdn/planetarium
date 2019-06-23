@@ -238,6 +238,15 @@
 	  vision status.  Planet labels are always green.
     </p>
     <p>
+	  <b>Onscreen controls</b>.  If turned on, some controls that may
+	  be used frequently will appear on the main planetarium screen.
+	  That way you don't need to use the controls menu so often.
+	</p>
+    <p>
+	  Some controls repeat, going "up" if you click or hold the left
+	  mouse button and "down" if you click or hold the middle button.
+	</p>		
+    <p>
 	  Press <b>Restore View Defaults</b> to put all the view settings
 	  back as they were the first time you opened the planetarium web
 	  page.
@@ -292,30 +301,18 @@
     </p>
 
     <p>
-      <b>Base Radius</b>.  If "Brightness Boost" is 1, a white magnitude
-      0 star will be represented by a disk of radius 1 and color
-      rgb(1.0, 1.0, 1.0) (equivalently 0xFFFFFF).  Stars that are
-      brighter will have a bigger radius so the amount of light emitted on
-      screen is equivalently bigger than that of the maginitude 0 star.
-    </p>
+      <b>Base Radius</b> and <b>brightness boost</b>.  If you want dim
+      stars to be tiny bright dots, make base radius smaller and
+      brightness boost bigger.  If you would rather have larger, dim
+      disks, make base radius bigger and brightness boost smaller.
+	</p>
     <p>
-      Stars that are dimmer than magnitude 0 will just be dimmer.
-      Stars that are not white will have their size or brightness
-      boosted by a factor of 3*max(r, g, b)/(r + g + b).
-    </p>
-    <p>
-      <b>Brightness Boost</b> is a number by which to multiply the
-      brightness of stars before computing the radius and
-      RGB components to use for it.
-    </p>
-
-    <p>
-      We derive a color for each star from the B &ndash; V value given
-      for it in the star catalog we use.  The <b>Color level</b> value
-      determines how intense this color will be.  A level of 0 means
-      all stars are white.  At level 10, colors are very striking.  In
-      between, reds and yellows are noticeable but blues tend to just
-      look a bit dim.
+      <b>Color level</b>.  We derive a color for each star from the B
+	  &ndash; V value given for it in the star catalog we use.  The
+	  color level value determines how intense this color will be.  A
+	  level of 0 means all stars are white.  At level 10, colors are
+	  very striking, even rather garish.  In between, reds and
+	  yellows are noticeable but blues tend to just look a bit dim.
     </p>
     
     <h5>Planets</h5>

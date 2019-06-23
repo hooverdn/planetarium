@@ -224,7 +224,7 @@ class Viewer {
 		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
-		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
+		let roll = Utils.degrees( euler.z );
 
 		if ( elevation > 90 ) elevation -= 180;
 		else if ( elevation < - 90 ) elevation += 180;
@@ -434,7 +434,7 @@ class Viewer {
 
 		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
-			this.camera.rotation.reorder( 'YZX' );
+			this.camera.rotation.reorder( 'YXZ' );
 			this.camera.rotation.z = 0;
 
 		}
@@ -850,7 +850,8 @@ class Viewer {
 		const fov = this.degreesPerPixel * window.innerHeight;
 		const aspect = window.innerWidth / window.innerHeight;
 
-		this.camera.fov = fov;
+		// XXX: camera.fov is read-only
+		//this.camera.fov = fov;
 		this.camera.aspect = aspect;
 		this.camera.updateProjectionMatrix();
 

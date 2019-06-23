@@ -316,6 +316,11 @@ class SettingsControl {
 					  ? '' : 'none' );
 				viewer.setDirectionTextVisible( false );
 
+				// onscreen
+				document.getElementById( 'os-float' ).style.display = '';
+				document.getElementById( 'os-look-down' ).style.display = '';
+				document.getElementById( 'os-home-planet' ).style.display = '';
+
 			}
 			break;
 
@@ -347,6 +352,11 @@ class SettingsControl {
 				SettingsControl.setViewValues();
 				SettingsControl.setLocationValues();
 				viewer.setDirectionTextVisible( true );
+
+				// onscreen
+				document.getElementById( 'os-float' ).style.display = 'none';
+				document.getElementById( 'os-look-down' ).style.display = 'none';
+				document.getElementById( 'os-home-planet' ).style.display = 'none';
 
 			}
 
@@ -430,7 +440,7 @@ class SettingsControl {
 		let floating = ! ssettings.get( 'location', 'float' );
 		ssettings.set( 'location', 'float', floating );
 		SettingsControl.setBoolean( 'location', 'float', floating );
-		document.getElementById( 'toggleFloat' ).value =
+		document.getElementById( 'os-float' ).value =
 			floating ? 'Floating' : 'Fixed';
 
 	}
@@ -504,7 +514,7 @@ class SettingsControl {
 		document.getElementById( 'os-time' ).style.display = display;
 		document.getElementById( 'os-controls' ).style.display = display;
 		document.getElementById( 'os-planets' ).style.display = display;
-		document.getElementById( 'equ-pos' ).style.display = display;
+		document.getElementById( 'os-equ-pos' ).style.display = display;
 
 	}
 
@@ -621,11 +631,14 @@ class SettingsControl {
 
 		ra = ra || ssettings.get( 'view', 'rt_ascension' );
 		decl = decl || ssettings.get( 'view', 'declination' );
-		let elem = document.getElementById( 'equ-pos' );
-		elem.innerHTML =
-			'RA: ' + Utils.roundToStepAsString( ra, 0.1 ) +
-			', D: ' + Utils.roundToStepAsString( decl, 0.1 );
+		let elem = document.getElementById( 'os-equ-pos' );
+		if ( elem ) {
 
+			elem.innerHTML =
+				'RA: ' + Utils.roundToStepAsString( ra, 0.1 ) +
+				', D: ' + Utils.roundToStepAsString( decl, 0.1 );
+
+		}
 		SettingsControl.setNumber( 'view', 'declination' );
 		SettingsControl.setNumber( 'view', 'rt_ascension' );
 
@@ -821,18 +834,22 @@ class SettingsControl {
 			document.getElementById( 'datetime-millis' ).innerHTML =
 				SettingsControl.intToString( datetime.getUTCMilliseconds(), 3 );
 
-			document.getElementById( 'os-year' ).value =
-				SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
-			document.getElementById( 'os-month' ).value =
-				SettingsControl.intToString( datetime.getUTCMonth() + 1, 2 );
-			document.getElementById( 'os-day' ).value =
-				SettingsControl.intToString( datetime.getUTCDate(), 2 );
-			document.getElementById( 'os-hour' ).value =
-				SettingsControl.intToString( datetime.getUTCHours(), 2 );
-			document.getElementById( 'os-minute' ).value =
-				SettingsControl.intToString( datetime.getUTCMinutes(), 2 );
+			if ( document.getElementById( 'os-time' ) ) {
 
-			document.getElementById( 'toggle-clock' ).value =
+				document.getElementById( 'os-year' ).value =
+					SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
+				document.getElementById( 'os-month' ).value =
+					SettingsControl.intToString( datetime.getUTCMonth() + 1, 2 );
+				document.getElementById( 'os-day' ).value =
+					SettingsControl.intToString( datetime.getUTCDate(), 2 );
+				document.getElementById( 'os-hour' ).value =
+					SettingsControl.intToString( datetime.getUTCHours(), 2 );
+				document.getElementById( 'os-minute' ).value =
+					SettingsControl.intToString( datetime.getUTCMinutes(), 2 );
+
+			}
+
+		    document.getElementById( 'toggle-clock' ).value =
 				time.stopped ? 'Start Clock' : 'Stop Clock';
 			document.getElementById( 'clock-state' ).innerHTML =
 				time.stopped ? 'Clock is Stopped' : 'Clock is Started';
@@ -873,12 +890,13 @@ class SettingsControl {
 		SettingsControl.setStarValues();
 		SettingsControl.setPlanetValues();
 
-		if ( ssettings.get( 'view', 'os-controls-on' ) ) {
+		if ( document.getElementById( 'os-time' )
+			 && ssettings.get( 'view', 'os-controls-on' ) ) {
 
 			document.getElementById( 'os-time' ).style.display = 'block';
 			document.getElementById( 'os-controls' ).style.display = 'block';
 			document.getElementById( 'os-planets' ).style.display = 'block';
-			document.getElementById( 'equ-pos' ).style.display = 'block';
+			document.getElementById( 'os-equ-pos' ).style.display = 'block';
 
 		}
 
@@ -926,7 +944,9 @@ class SettingsControl {
 
 		if ( screenfull.enabled ) {
 
-			screenfull.request();
+			// HTML element being fullscreened no longer seems to have
+			//fullscreenrequest element.
+			//screenfull.request();
 
 		}
 

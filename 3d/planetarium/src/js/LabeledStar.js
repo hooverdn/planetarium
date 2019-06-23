@@ -618,9 +618,10 @@ class LabeledStar extends DecoratedStar {
 
 			if ( shadow.label.vtr ) {
 
-				let noVtrs = true
+				let noVtrs = true;
 				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up,
 										 noVtrs );
+
 			}
 			//shadow.label.setScaleFactor(
 			//	LabeledStar.getStarScaleFactor( camera.zoom )

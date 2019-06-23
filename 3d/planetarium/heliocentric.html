@@ -121,9 +121,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <input type="button" id="os-minute" value="minute">
 	</div>
 	<div id="os-controls" class="onscreen_controls bottom_left">
-	  <input type="button" id="toggleFloat" value="Fixed"</input>
-	  <input type="button" id="toggleLines" value="Lines"</input>			 
-	  <input type="button" id="lookDown" value="Look Down"</input>
+	  <input type="button" id="os-float" value="Fixed"</input>
+	  <input type="button" id="os-lines" value="Lines"</input>			 
+	  <input type="button" id="os-look-down" value="Look Down"</input>
 	</div>				
 	  <!--<input type="button" id="straighten" value="Straighten"</input>-->
 	  <!--<input type="button" id="toggleColors" value="Label Colors"</input>-->
@@ -176,7 +176,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<option value="neptune">Tracking: Neptune
 	  </select>
 	-->
-	<div id="equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
+	<div id="os-equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
     <div id="msg"></div>
@@ -443,16 +443,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </tr>
 		  <tr>
 			<td colspan="3"><hr></td>
-		  </tr>
-          <tr>
-            <td>
-              On-Screen Controls&nbsp;&nbsp;
-            </td>
-            <td>
-              <select id="os-controls-on" onclick="SC.updateOsControls('view', 'os-controls-on')"><option value="true">ON <option value="false">OFF</select>
-            </td>
-          </tr>
-		  
+		  </tr>		  
           <tr title="Toggle lines of latitude, longitude, and ecliptic.">
             <td>
               Lines
@@ -469,6 +460,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               <select id="colorblind" onchange="SC.updateColorblind('view', 'colorblind')">
 				<option value="false">Equally spaced
 				<option value="true">Colorblind-Friendly</select>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              On-Screen Controls&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="os-controls-on" onclick="SC.updateOsControls('view', 'os-controls-on')"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
 		  <tr>
@@ -664,13 +663,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Brightness Boost&nbsp&nbsp
             </td>
             <td>
-              <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
+              <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
                      oninput="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
                      onchange="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
+              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
                      oninput="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
                      onchange="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
                      >
@@ -785,20 +784,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script>
 	window.onload = function () {
 
-		document.getElementById( 'toggleFloat' )
+		document.getElementById( 'os-float' )
 			.addEventListener( 'click', SC.toggleFloat );
-		document.getElementById( 'toggleLines' )
+		document.getElementById( 'os-lines' )
 			.addEventListener( 'click', SC.toggleLines );
-		//document.getElementById( 'toggleColors' )
-		//	.addEventListener( 'click', SC.toggleColors );
-		//document.getElementById( 'toggleLabels' )
-		//	.addEventListener( 'click', SC.toggleLabels );
 		document.getElementById( 'os-set-real-time' )
 			.addEventListener( 'click', SC.realTime );
-		document.getElementById( 'lookDown' )
+		document.getElementById( 'os-look-down' )
 			.addEventListener( 'click', SC.lookDown );
-		//document.getElementById( 'straighten' )
-		//	.addEventListener( 'click', SC.straighten );
 
 		let year = document.getElementById( 'os-year' );
 		year.addEventListener( 'mousedown', SC.scrollYear );

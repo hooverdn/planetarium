@@ -256,8 +256,8 @@ var defaultSettings = {
 		sunbrightness: 3,
 	},
 	stars: {
-		starradius: 1,
-		starbrightness: 20,
+		starradius: 0.6,
+		starbrightness: 45,
 		colorlevel: 5,
 	},
 	time: {

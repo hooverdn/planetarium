@@ -52,6 +52,8 @@ let disableMouseEvents = false;
 
 let settingsElem = null;
 let controlsElem = document.getElementById( 'controls' );
+// to help export refresh()
+let refreshObj = { refresh: null };
 
 const pos = new THREE.Vector3();
 
@@ -164,16 +166,18 @@ function init( window, isMobile ) {
 	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
 
-	// start with short name labels on mobile
-	// this has to be done *after* render.domElement has been added to the page
-	if ( isMobile ) labelManager.nextDisplayMode();
-
 	refresh();
 
 	// Has to be done after first refresh.
 	// Planets don't have real positions till now?
 	ShadowStar.updateShadowPositions();
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+
+	// start with short name labels on mobile
+	// this has to be done *after* render.domElement has been added to the page
+	if ( isMobile ) labelManager.nextDisplayMode();
+
+	refresh();
 	bands.setPlanet( viewer.homePlanet );
 	redrawPlanets();
 
@@ -271,6 +275,7 @@ function init( window, isMobile ) {
 		}
 
 	}
+	refreshObj.refresh = refresh;
 
 	document.addEventListener( 'visibilitychange', function ( /* ev */ ) {
 
@@ -884,6 +889,7 @@ export {
 	controls,
 	disableMouseEvents,
 	disablePPointerEvents,
+	refreshObj,
 };
 export {
 	setTrueNorth,

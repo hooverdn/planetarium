@@ -193,11 +193,15 @@ var CameraControl = function ( viewer, renderer ) {
 
 			getQuaternionFromIntersections();
 
-			// Here, we are essentially finding the full
-			// rotation of the cameraGroup and tnen transferring the
-			// roll component to the camera.
+			// Here, we are essentially finding the full rotation of
+			// the cameraGroup and tnen transferring the roll
+			// component to the camera.
 			viewer.cameraGroup.quaternion.premultiply( localQ );
 
+			// I don't understand why we have to pick out a middle
+			// component as roll, but the others don't seem to work.
+			// It does not work perfectly, but about as well as
+			// tracking one's own planet with fixed position.
 			let rotation = viewer.cameraGroup.rotation.clone();
 			rotation.reorder( 'YXZ' );
 			let roll =
