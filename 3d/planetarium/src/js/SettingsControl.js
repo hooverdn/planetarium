@@ -82,14 +82,15 @@ let intervalID = undefined;
 
 class SettingsControl {
 
-	static setInterval( func, arg, interval ) {
+	static setInterval( func, arg, interval, callFirst ) {
 
+		if ( callFirst === undefined ) callFirst = true;
 		return function ( ev ) {
 
 			if ( ev ) ev.stopPropagation();
 
 			clearInterval( intervalID );
-			func( arg );
+			if ( callFirst ) func( arg );
 			intervalID = setInterval(
 				function () {
 
@@ -368,6 +369,8 @@ class SettingsControl {
 
 		let planet = document.getElementById( item ).value;
 		viewer.viewPlanet( planet );
+		document.getElementById( 'os-view-planet' ).value
+ 			= SettingsControl.matchLcName( planet, viewPlanets );
 
 	}
 
@@ -386,7 +389,15 @@ class SettingsControl {
 				' Magnification&nbsp;&nbsp;';
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
+			document.getElementById( 'os-home-planet' ).value
+				= SettingsControl.matchLcName( value, homePlanets );
+			break;
 
+		case 'view-tracking':
+			document.getElementById( 'os-tracking' ).value
+				= SettingsControl.matchLcName( value, trackingNames );
+
+			ssettings.set( section, item, value );
 			break;
 
 		default:
@@ -422,7 +433,19 @@ class SettingsControl {
 
 	static updateBoolean( section, item ) {
 
-		ssettings.set( section, item, document.getElementById( item ).value === 'true' );
+
+		let value = document.getElementById( item ).value === 'true';
+		ssettings.set( section, item, value );
+
+		switch ( item ) {
+
+		case 'float':
+			document.getElementById( 'os-float' ).value =
+				value ? 'Floating' : 'Fixed';
+			break;
+
+		}
+
 
 	}
 
@@ -1127,6 +1150,7 @@ class SettingsControl {
 
 	static osCycleHomePlanets( ev ) {
 
+		ev.stopPropagation();
 		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
 
 		SettingsControl.setInterval(
@@ -1137,13 +1161,15 @@ class SettingsControl {
 
 			},
 			homePlanets,
-			500
+			500,
+			false
 		)( ev );
 
 	}
 
 	static osCycleViewPlanets( ev ) {
 
+		ev.stopPropagation();
 		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
 		SettingsControl.setInterval(
 			function ( list ) {
@@ -1153,13 +1179,15 @@ class SettingsControl {
 
 			},
 			viewPlanets,
-			500
+			500,
+			false
 		)( ev );
 
 	}
 
 	static osCycleTracking( ev ) {
 
+		ev.stopPropagation();
 		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
 		SettingsControl.setInterval(
 			function ( list ) {
@@ -1169,7 +1197,8 @@ class SettingsControl {
 
 			},
 			trackingNames,
-			500
+			500,
+			false
 		)( ev );
 
 	}

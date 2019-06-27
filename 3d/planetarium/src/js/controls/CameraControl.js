@@ -266,8 +266,6 @@ var CameraControl = function ( viewer, renderer ) {
 
 	function reportChangeSG( x, y ) {
 
-		console.log( 'start', startCoords, 'end', x, y );
-
 		let elevation = ssettings.get( 'view', 'elevation' );
 		let rotation = ssettings.get( 'view', 'rotation' );
 
@@ -275,7 +273,6 @@ var CameraControl = function ( viewer, renderer ) {
 		elevation += angles.elevation;
 		rotation += angles.rotation;
 
-		console.log( 'angles', angles );
 		//elevation = Math.round( elevation * 10 ) / 10;
 		//rotation = ( Math.round( rotation * 10 ) / 10 );
 
