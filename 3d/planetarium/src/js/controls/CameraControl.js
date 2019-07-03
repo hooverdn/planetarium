@@ -243,7 +243,8 @@ var CameraControl = function ( viewer, renderer ) {
 			localQ.x = 0;
 			localQ.y = 0;
 
-			let z = qxyz.length();
+			// increase the roll
+			let z = 4 * qxyz.length();
 			if ( startCoords.x > endCoords.x ) z *= - 1;
 
 			Utils.quaternionToDirection( camera.quaternion, qxyz );

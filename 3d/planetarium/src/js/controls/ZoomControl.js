@@ -38,6 +38,7 @@ THE SOFTWARE.
 //    Zoom - middle mouse, or mousewheel / touch: two finger spread or squish
 
 import { MOUSE, Vector2, EventDispatcher, Raycaster } from 'three';
+import { ssettings } from '../SSettings.js';
 
 let ZoomControl = function ( viewer, domElement ) {
 
@@ -123,10 +124,11 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			var scale = getZoomScale();
-			if ( inHomePlanet ) {
+			if ( spaceTravel && inHomePlanet ) {
 
 				let newAltitude =
 					scope.viewer.altitude * ( zoomDelta.y > 0 ? 1 / scale : scale );
@@ -148,10 +150,11 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function handleMouseWheel( event ) {
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
-			var scale = getZoomScale();
-			if ( isInHomePlanet( event.clientX, event.clientY ) ) {
+			var scale = 1.5 * getZoomScale();
+			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =
 					scope.viewer.altitude * ( event.deltaY < 0 ? 1 / scale : scale );

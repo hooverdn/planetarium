@@ -705,7 +705,11 @@ class SettingsControl {
 			val = parseFloat( document.getElementById( item ).value );
 
 		}
-		time.setRate( val );
+		if ( typeof val === 'number' && ! isNaN( val ) ) {
+
+			time.setRate( val );
+
+		}
 
 	}
 
@@ -720,6 +724,10 @@ class SettingsControl {
 			time.stop();
 
 		}
+		document.getElementById( 'toggle-clock' ).value =
+			time.stopped ? 'Start Clock' : 'Stop Clock';
+		document.getElementById( 'clock-state' ).innerHTML =
+			time.stopped ? 'Clock is Stopped' : 'Clock is Started';
 
 	}
 

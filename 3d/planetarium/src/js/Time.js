@@ -56,6 +56,7 @@ class Time {
 
 		}
 		ssettings.set( 'time', 'rate', rate );
+		this.setUpdateInterval( this.updateInterval );
 
 	}
 
@@ -81,6 +82,7 @@ class Time {
 			this.clockStarted = Date.now();
 			this.stopped = false;
 			ssettings.set( 'time', 'stopped', false );
+			this.setUpdateInterval( this.updateInterval );
 
 		}
 

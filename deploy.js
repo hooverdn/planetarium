@@ -27,7 +27,7 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/duality': [ 'LICENSE', 'examples/index.html', 'examples/duality.html' ],
 		'3d/duality/js': [ '../build/js/object-controls.min.js', '../build/js/duality-main.min.js' ],
 		'3d/duality/js/three.js': [ '../../examples/js/three.js/Detector.js' ],
-		'3d/planetarium': [ 'LICENSE', 'heliocentric.html', 'heliocentric-mobile.html', 'index.html' ],
+		'3d/planetarium': [ 'LICENSE', 'heliocentric.html', 'heliocentric-mobile.html', 'index.html', 'index2.html' ],
 		'3d/planetarium/css': [ 'controlstyle.css', 'controlstyle-mobile.css' ],
 		'3d/planetarium/js': [ 'planetarium.min.js', 'screenfull.min.js' ],
 		'3d/planetarium/js/three.js': [ '../../js/three.js/Detector.js' ],
@@ -38,7 +38,7 @@ fs.mkdirs( destDir, function ( err ) {
 								   'saturnringcolor.jpg', 'saturnringpattern.gif',
 								   'uranusmap.jpg',
 								   'uranusringcolour.jpg', 'uranusringtrans.gif',
-								   'neptunemap.jpg' ]
+								   'neptunemap.jpg', 'canismajor.png' ]
 	};
 
 	function copyFiles( err ) {
