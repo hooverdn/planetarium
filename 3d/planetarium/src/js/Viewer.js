@@ -290,13 +290,9 @@ class Viewer {
 		let floating = ssettings.get( 'location', 'float' );
 		this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
 
-		if ( floating ) {
+		if ( this.homePlanetRotation === 0 ) {
 
-			if ( this.homePlanetRotation === 0 ) {
-
-				this.saveHomePlanetRotation();
-
-			}
+			this.saveHomePlanetRotation();
 
 		}
 
@@ -623,14 +619,15 @@ class Viewer {
 
 	timeUpdate() {
 
-		if ( ssettings.get( 'location', 'float' ) ) {
+		if ( this.homePlanet ) {
 
 			let oldRotation = this.homePlanetRotation;
 
-			if ( this.homePlanet ) {
+			// sets this.homePlanetRotation
+			this.saveHomePlanetRotation();
 
-				// sets this.homePlanetRotation
-				this.saveHomePlanetRotation();
+			if ( ssettings.get( 'location', 'float' ) ) {
+
 				let delta = this.homePlanetRotation - oldRotation;
 
 				if ( delta !== 0 ) {

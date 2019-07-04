@@ -455,6 +455,15 @@ class SettingsControl {
 		var elem = document.getElementById( item );
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
+		switch ( item ) {
+
+		case 'float':
+			document.getElementById( 'os-float' ).value =
+				value ? 'Floating' : 'Fixed';
+			break;
+
+		}
+
 	}
 
 	static toggleFloat( ev ) {
