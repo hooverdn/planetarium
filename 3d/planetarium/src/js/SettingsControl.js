@@ -370,7 +370,8 @@ class SettingsControl {
 		let planet = document.getElementById( item ).value;
 		viewer.viewPlanet( planet );
 		document.getElementById( 'os-view-planet' ).value
- 			= SettingsControl.matchLcName( planet, viewPlanets );
+ 			= SettingsControl.matchLcName( planet, viewPlanets )
+			    || 'V: None';
 
 	}
 
