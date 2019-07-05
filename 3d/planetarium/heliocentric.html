@@ -754,41 +754,49 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		year.addEventListener( 'mousedown', SC.scrollYear );
 		year.addEventListener( 'mouseup', SC.clearInterval );
 		year.addEventListener( 'mouseleave', SC.clearInterval );
+		year.addEventListener( 'wheel', SC.wheelTime( 'years' ) );
 
 		let month = document.getElementById( 'os-month' );
 		month.addEventListener( 'mousedown', SC.scrollMonth );
 		month.addEventListener( 'mouseup', SC.clearInterval );
 		month.addEventListener( 'mouseleave', SC.clearInterval );
+		month.addEventListener( 'wheel', SC.wheelTime( 'months' ) );
 		
 		let day = document.getElementById( 'os-day' );
 		day.addEventListener( 'mousedown', SC.scrollDay );
 		day.addEventListener( 'mouseup', SC.clearInterval );
 		day.addEventListener( 'mouseleave', SC.clearInterval );
+		day.addEventListener( 'wheel', SC.wheelTime( 'days' ) );
 
 		let hour = document.getElementById( 'os-hour' );
 		hour.addEventListener( 'mousedown', SC.scrollHour );
 		hour.addEventListener( 'mouseup', SC.clearInterval );
 		hour.addEventListener( 'mouseleave', SC.clearInterval );
+		hour.addEventListener( 'wheel', SC.wheelTime( 'hours' ) );
 
 		let minute = document.getElementById( 'os-minute' );
 		minute.addEventListener( 'mousedown', SC.scrollMinute );
 		minute.addEventListener( 'mouseup', SC.clearInterval );
 		minute.addEventListener( 'mouseleave', SC.clearInterval );
+		minute.addEventListener( 'wheel', SC.wheelTime( 'minutes' ) );
 
 		let home = document.getElementById( 'os-home-planet' )
 		home.addEventListener( 'mousedown', SC.osCycleHomePlanets );
 		home.addEventListener( 'mouseup', SC.osHomePlanet );
 		home.addEventListener( 'mouseleave', SC.clearInterval );
+		home.addEventListener( 'wheel', SC.wheelList( 'home' ) );
 
 		let view = document.getElementById( 'os-view-planet' );
 		view.addEventListener( 'mousedown', SC.osCycleViewPlanets );
 		view.addEventListener( 'mouseup', SC.osViewPlanet );
 		view.addEventListener( 'mouseleave', SC.clearInterval );
+		view.addEventListener( 'wheel', SC.wheelList( 'view' ) );
 
 		let tracking = document.getElementById( 'os-tracking' );
 		tracking.addEventListener( 'mousedown', SC.osCycleTracking );
 		tracking.addEventListener( 'mouseup', SC.osTracking );
 		tracking.addEventListener( 'mouseleave', SC.clearInterval );
+		tracking.addEventListener( 'wheel', SC.wheelList( 'tracking' ) );
 
 		DOGULEAN.init( window, isMobile, isApple );
 

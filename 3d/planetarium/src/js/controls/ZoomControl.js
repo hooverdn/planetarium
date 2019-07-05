@@ -153,7 +153,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
-			var scale = 1.5 * getZoomScale();
+			var scale = getZoomScale();
 			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =

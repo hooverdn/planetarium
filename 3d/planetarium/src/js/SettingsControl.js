@@ -551,6 +551,21 @@ class SettingsControl {
 
 	}
 
+	static setOsControls( section, item, value ) {
+
+		let osControlsOn =
+			value
+			|| ssettings.get( 'view', 'os-controls-on' );
+		document.getElementById( item ).value
+			= osControlsOn ? 'true' : 'false';
+		let display = osControlsOn ? 'block' : 'none';
+		document.getElementById( 'os-time' ).style.display = display;
+		document.getElementById( 'os-controls' ).style.display = display;
+		document.getElementById( 'os-planets' ).style.display = display;
+		document.getElementById( 'os-equ-pos' ).style.display = display;
+
+	}
+
 	static geolocate() {
 
 		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
@@ -651,7 +666,7 @@ class SettingsControl {
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
-		SettingsControl.setBoolean( 'view', 'os-controls-on' );
+		SettingsControl.setOsControls( 'view', 'os-controls-on' );
 		SettingsControl.setBoolean( 'view', 'lines' );
 		SettingsControl.setBoolean( 'view', 'colorblind' );
 
@@ -816,12 +831,17 @@ class SettingsControl {
 
 	}
 
-	static scrollMinute( ev ) {
+	static wheelTime( field ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { minutes: increm }, 250
-		)( ev );
+		return function ( ev ) {
+
+			ev.stopPropagation();
+			let increm = ev.deltaY > 0 ? 1 : - 1;
+			let obj = {};
+			obj[ field ] = increm;
+			SettingsControl.changeTime( obj );
+
+		};
 
 	}
 
@@ -1182,6 +1202,45 @@ class SettingsControl {
 			500,
 			false
 		)( ev );
+
+	}
+
+	static wheelList( categ ) {
+
+		let list;
+		switch ( categ ) {
+
+		case 'home':
+			list = homePlanets;
+			break;
+
+		case 'view':
+			list = viewPlanets;
+			break;
+
+		case 'tracking':
+			list = trackingNames;
+			break;
+
+		default:
+			console.log(
+				'Unknown planet list type in wheelList '
+					+ categ
+			);
+
+		}
+
+		return function ( ev ) {
+
+			ev.stopPropagation();
+			let increm = ev.deltaY > 0 ? 1 : - 1;
+			ev.target.value
+				= SettingsControl.findNext(
+					ev.target.value,
+					list,
+					increm );
+
+		};
 
 	}
 
