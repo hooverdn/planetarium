@@ -742,61 +742,64 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	window.onload = function () {
 
 		document.getElementById( 'os-float' )
-			.addEventListener( 'click', SC.toggleFloat );
+			.addEventListener( 'click', SC.toggleFloat, { passive: false } );
 		document.getElementById( 'os-lines' )
-			.addEventListener( 'click', SC.toggleLines );
+			.addEventListener( 'click', SC.toggleLines, { passive: false } );
 		document.getElementById( 'os-set-real-time' )
-			.addEventListener( 'click', SC.realTime );
+			.addEventListener( 'click', SC.realTime, { passive: false } );
 		document.getElementById( 'os-look-down' )
-			.addEventListener( 'click', SC.lookDown );
+			.addEventListener( 'click', SC.lookDown, { passive: false } );
 
 		let year = document.getElementById( 'os-year' );
-		year.addEventListener( 'mousedown', SC.scrollYear );
-		year.addEventListener( 'mouseup', SC.clearInterval );
-		year.addEventListener( 'mouseleave', SC.clearInterval );
-		year.addEventListener( 'wheel', SC.wheelTime( 'years' ) );
+		year.addEventListener( 'mousedown', SC.scrollYear, { passive: false } );
+		year.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
+		year.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		year.addEventListener( 'wheel', SC.wheelTime( 'years' ), { passive: false } );
 
 		let month = document.getElementById( 'os-month' );
-		month.addEventListener( 'mousedown', SC.scrollMonth );
-		month.addEventListener( 'mouseup', SC.clearInterval );
-		month.addEventListener( 'mouseleave', SC.clearInterval );
-		month.addEventListener( 'wheel', SC.wheelTime( 'months' ) );
+		month.addEventListener( 'mousedown', SC.scrollMonth, { passive: false } );
+		month.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
+		month.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		month.addEventListener( 'wheel', SC.wheelTime( 'months', { passive: false } ) );
 		
 		let day = document.getElementById( 'os-day' );
-		day.addEventListener( 'mousedown', SC.scrollDay );
-		day.addEventListener( 'mouseup', SC.clearInterval );
-		day.addEventListener( 'mouseleave', SC.clearInterval );
-		day.addEventListener( 'wheel', SC.wheelTime( 'days' ) );
+		day.addEventListener( 'mousedown', SC.scrollDay, { passive: false } );
+		day.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
+		day.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		day.addEventListener( 'wheel', SC.wheelTime( 'days', { passive: false } ) );
 
 		let hour = document.getElementById( 'os-hour' );
-		hour.addEventListener( 'mousedown', SC.scrollHour );
-		hour.addEventListener( 'mouseup', SC.clearInterval );
-		hour.addEventListener( 'mouseleave', SC.clearInterval );
-		hour.addEventListener( 'wheel', SC.wheelTime( 'hours' ) );
+		hour.addEventListener( 'mousedown', SC.scrollHour, { passive: false } );
+		hour.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
+		hour.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		hour.addEventListener( 'wheel', SC.wheelTime( 'hours' ), { passive: false } );
 
 		let minute = document.getElementById( 'os-minute' );
-		minute.addEventListener( 'mousedown', SC.scrollMinute );
-		minute.addEventListener( 'mouseup', SC.clearInterval );
-		minute.addEventListener( 'mouseleave', SC.clearInterval );
-		minute.addEventListener( 'wheel', SC.wheelTime( 'minutes' ) );
+		minute.addEventListener( 'mousedown', SC.scrollMinute, { passive: false } );
+		minute.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
+		minute.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		minute.addEventListener( 'wheel', SC.wheelTime( 'minutes' ), { passive: false } );
 
 		let home = document.getElementById( 'os-home-planet' )
-		home.addEventListener( 'mousedown', SC.osCycleHomePlanets );
-		home.addEventListener( 'mouseup', SC.osHomePlanet );
-		home.addEventListener( 'mouseleave', SC.clearInterval );
-		home.addEventListener( 'wheel', SC.wheelList( 'home' ) );
+		home.style.width = '6em';
+		home.addEventListener( 'mousedown', SC.osCycleHomePlanets, { passive: false } );
+		home.addEventListener( 'mouseup', SC.osHomePlanet, { passive: false } );
+		home.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		home.addEventListener( 'wheel', SC.wheelList( 'home' ), { passive: false } );
 
 		let view = document.getElementById( 'os-view-planet' );
-		view.addEventListener( 'mousedown', SC.osCycleViewPlanets );
-		view.addEventListener( 'mouseup', SC.osViewPlanet );
-		view.addEventListener( 'mouseleave', SC.clearInterval );
-		view.addEventListener( 'wheel', SC.wheelList( 'view' ) );
+		view.style.width = '6em';
+		view.addEventListener( 'mousedown', SC.osCycleViewPlanets, { passive: false } );
+		view.addEventListener( 'mouseup', SC.osViewPlanet, { passive: false } );
+		view.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		view.addEventListener( 'wheel', SC.wheelList( 'view' ), { passive: false } );
 
 		let tracking = document.getElementById( 'os-tracking' );
-		tracking.addEventListener( 'mousedown', SC.osCycleTracking );
-		tracking.addEventListener( 'mouseup', SC.osTracking );
-		tracking.addEventListener( 'mouseleave', SC.clearInterval );
-		tracking.addEventListener( 'wheel', SC.wheelList( 'tracking' ) );
+		tracking.style.width = '6em';
+		tracking.addEventListener( 'mousedown', SC.osCycleTracking, { passive: false } );
+		tracking.addEventListener( 'mouseup', SC.osTracking, { passive: false } );
+		tracking.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		tracking.addEventListener( 'wheel', SC.wheelList( 'tracking' ), { passive: false } );
 
 		DOGULEAN.init( window, isMobile, isApple );
 

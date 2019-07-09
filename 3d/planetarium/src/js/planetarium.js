@@ -852,7 +852,15 @@ function init( window, isMobile ) {
 			redrawPlanets();
 
 		} );
-	ssettings.addListener( 'planets', 'restore', redrawPlanets );
+	ssettings.addListener( 'planets', 'restore',
+		function () {
+
+			let brt = ssettings.get( 'planets', 'sunbrightness' );
+			pointLight.intensity = brt * sunBaseBrightness;
+
+			redrawPlanets();
+
+		} );
 
 	function timeUpdate() {
 

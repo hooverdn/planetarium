@@ -663,7 +663,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						);
 
 					},
-					{ once: true }
+					{ once: true, passive: false }
 
 				);
 
@@ -692,7 +692,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				DOGULEAN.setTrueNorth();
 				DOGULEAN.doOrient = true;
 
-			} );
+			}, { passive: false } );
 
 			if ( navigator.geolocation ) {
 
@@ -711,7 +711,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						}
 					);
 
-				} );
+				}, { passive: false } );
 			}
 
 			document.getElementById( 'body_div' ).style.display = 'block';
@@ -737,8 +737,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 			}
 
-			document.getElementById( 'useDoc' ).addEventListener( 'click', useDocCb );
-			document.getElementById( 'useDrag' ).addEventListener( 'click', useDragCb );
+			document.getElementById( 'useDoc' )
+				.addEventListener( 'click', useDocCb, { passive: false } );
+			document.getElementById( 'useDrag' )
+				.addEventListener( 'click', useDragCb, { passive: false } );
 			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
 
 			if ( DOGULEAN.ssettings.get( 'view', 'colorblind' ) ) {

@@ -211,10 +211,42 @@ var CameraControl = function ( viewer, renderer ) {
 				ssettings.get( 'view', 'rotation' ),
 				roll
 			);
+
+			let lat = Utils.degrees( rotation.z ) + 90;
+			let longt = Utils.degrees( rotation.y );
 			viewer.setLatLong(
-				Utils.degrees( rotation.z ) + 90,
-				Utils.degrees( rotation.y )
+				lat,
+				longt
 			);
+
+			// If lat/long need to be adjusted to keep
+			// -90 <= lat <= 90, preserve the camera's
+			// world quaternion.
+			let wq = undefined;
+			if ( lat > 90 ) {
+
+				lat = 180 - lat;
+			    longt += 180;
+				wq = camera.getWorldQuaternion( new Quaternion() );
+
+			} else if ( lat < - 90 ) {
+
+				lat = - 180 - lat;
+				longt += 180;
+				wq = camera.getWorldQuaternion( new Quaternion() );
+
+			}
+			if ( longt > 180 ) longt -= 360;
+
+			if ( wq ) {
+
+				viewer.setLatLong(
+					lat,
+					longt
+				);
+				viewer.rotateCameraByWorldQuaternion( wq );
+
+			}
 
 			viewer.saveViewElements();
 
