@@ -55,6 +55,8 @@ let controlsElem = document.getElementById( 'controls' );
 // to help export refresh()
 let refreshObj = { refresh: null };
 
+let screenshot1 = undefined;
+
 const pos = new THREE.Vector3();
 
 function isInElem( elem, pageX, pageY ) {
@@ -260,6 +262,24 @@ function init( window, isMobile ) {
 		renderer.render( scene, viewer.camera );
 
 	}
+
+	screenshot1 = function () {
+
+		render();
+		let dataURL = renderer.domElement.toDataURL();
+		let tab = window.open( '', 'Screenshot' );
+		// On chrome, at least, it seems we need to wait for the window to be properly
+		// open before setting the image.
+		setTimeout( function () {
+
+			tab.document.open();
+			tab.document.write( '<img src = \''
+								+ dataURL + '\' width = \'100%\' height = \'100%\'>' );
+			tab.document.close();
+
+		}, 1000 );
+
+	};
 
 	function refresh() {
 
@@ -898,6 +918,7 @@ export {
 	disableMouseEvents,
 	disablePPointerEvents,
 	refreshObj,
+	screenshot1,
 };
 export {
 	setTrueNorth,
