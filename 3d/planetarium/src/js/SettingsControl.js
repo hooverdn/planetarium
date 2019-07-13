@@ -1212,7 +1212,7 @@ class SettingsControl {
 
 	}
 
-	static wheelList( categ ) {
+	static wheelList( categ, update ) {
 
 		let list;
 		switch ( categ ) {
@@ -1246,6 +1246,8 @@ class SettingsControl {
 					ev.target.value,
 					list,
 					increm );
+
+			if ( update ) update( ev.target.value );
 
 		};
 
@@ -1286,6 +1288,32 @@ class SettingsControl {
 		)( ev );
 
 	}
+
+	static updateHomePlanet( name ) {
+
+		let planetName = name.substring( 3 ).toLowerCase();
+		SettingsControl.setHomePlanet( planetName );
+		document.getElementById( 'planet' ).value = planetName;
+		SettingsControl.updateValue( 'location', 'planet' );
+
+	}
+
+	static updateViewPlanet( name ) {
+
+		let planetName = name.substring( 3 ).toLowerCase();
+		document.getElementById( 'view-planet' ).value = planetName;
+		SettingsControl.viewPlanet( 'view', 'view-planet' );
+
+	}
+
+	static updateTracking( name ) {
+
+		let planetName = name.substring( 4 ).toLowerCase();
+		document.getElementById( 'tracking' ).value = planetName;
+		SettingsControl.updateValue( 'view', 'tracking' );
+
+	}
+
 
 	static osHomePlanet( ev ) {
 

@@ -744,8 +744,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <script>
 	window.onload = function () {
 
-		document.getElementById( 'os-float' )
-			.addEventListener( 'click', SC.toggleFloat, { passive: false } );
+		let floatFixed = document.getElementById( 'os-float' );
+		floatFixed.style.width = '4em';
+		floatFixed.addEventListener( 'click', SC.toggleFloat, { passive: false } );
 		document.getElementById( 'os-lines' )
 			.addEventListener( 'click', SC.toggleLines, { passive: false } );
 		document.getElementById( 'os-set-real-time' )
@@ -788,21 +789,21 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		home.addEventListener( 'mousedown', SC.osCycleHomePlanets, { passive: false } );
 		home.addEventListener( 'mouseup', SC.osHomePlanet, { passive: false } );
 		home.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
-		home.addEventListener( 'wheel', SC.wheelList( 'home' ), { passive: false } );
+		home.addEventListener( 'wheel', SC.wheelList( 'home', SC.updateHomePlanet ), { passive: false } );
 
 		let view = document.getElementById( 'os-view-planet' );
 		view.style.width = '6em';
 		view.addEventListener( 'mousedown', SC.osCycleViewPlanets, { passive: false } );
 		view.addEventListener( 'mouseup', SC.osViewPlanet, { passive: false } );
 		view.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
-		view.addEventListener( 'wheel', SC.wheelList( 'view' ), { passive: false } );
+		view.addEventListener( 'wheel', SC.wheelList( 'view', SC.updateViewPlanet ), { passive: false } );
 
 		let tracking = document.getElementById( 'os-tracking' );
 		tracking.style.width = '6em';
 		tracking.addEventListener( 'mousedown', SC.osCycleTracking, { passive: false } );
 		tracking.addEventListener( 'mouseup', SC.osTracking, { passive: false } );
 		tracking.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
-		tracking.addEventListener( 'wheel', SC.wheelList( 'tracking' ), { passive: false } );
+		tracking.addEventListener( 'wheel', SC.wheelList( 'tracking', SC.updateTracking ), { passive: false } );
 
 		DOGULEAN.init( window, isMobile, isApple );
 
