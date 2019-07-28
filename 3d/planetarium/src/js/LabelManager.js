@@ -32,6 +32,7 @@ import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
+import { ssettings } from './SSettings.js';
 
 import { constellations } from './constellations.js';
 
@@ -80,7 +81,15 @@ class LabelManager {
 
 	nextDisplayMode() {
 
-		this.displayLabels = ! this.displayLabels;
+		this.setLabels( ! this.displayLabels );
+
+	}
+
+	setLabels( labelsOn ) {
+
+		this.displayLabels = labelsOn;
+		ssettings.set( 'decoration', 'labels', labelsOn );
+
 		this.setUpDirection();
 
 		if ( this.displayLabels ) {

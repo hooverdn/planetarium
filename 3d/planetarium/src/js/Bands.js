@@ -79,7 +79,7 @@ class Bands {
 
 		}
 		this.visible = visible;
-		ssettings.set( 'view', 'lines', visible );
+		ssettings.set( 'decoration', 'lines', visible );
 
 	}
 

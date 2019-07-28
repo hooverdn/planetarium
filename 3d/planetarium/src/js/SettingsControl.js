@@ -352,6 +352,7 @@ class SettingsControl {
 
 				}
 				SettingsControl.setViewValues();
+				SettingsControl.setDecorationValues();
 				SettingsControl.setLocationValues();
 				viewer.setDirectionTextVisible( true );
 
@@ -482,9 +483,9 @@ class SettingsControl {
 	static toggleLines( ev ) {
 
 		ev.stopPropagation();
-		let linesOn = ! ssettings.get( 'view', 'lines' );
-		ssettings.set( 'view', 'lines', linesOn );
-		SettingsControl.setBoolean( 'view', 'lines', linesOn );
+		let linesOn = ! ssettings.get( 'decoration', 'lines' );
+		ssettings.set( 'decoration', 'lines', linesOn );
+		SettingsControl.setBoolean( 'decoration', 'lines', linesOn );
 		Bands.bands.setVisible( linesOn );
 
 	}
@@ -514,7 +515,7 @@ class SettingsControl {
 	static toggleColors( ev ) {
 
 		ev.stopPropagation();
-		StarLabel.setColorScheme( ! ssettings.get( 'view', 'colorblind' ) );
+		StarLabel.setColorScheme( ! ssettings.get( 'decoration', 'colorblind' ) );
 
 	}
 
@@ -540,10 +541,17 @@ class SettingsControl {
 
 	}
 
+	static updateLabels( section, item ) {
+
+		let labelsOn = document.getElementById( item ).value === 'true';
+		LabelManager.getLabelManager().setLabels( labelsOn );
+
+	}
+
 	static updateOsControls( section, item ) {
 
 		let osControlsOn = document.getElementById( item ).value === 'true';
-		ssettings.set( 'view', 'os-controls-on', osControlsOn );
+		ssettings.set( 'decoration', 'os-controls-on', osControlsOn );
 		let display = osControlsOn ? 'block' : 'none';
 		document.getElementById( 'os-time' ).style.display = display;
 		document.getElementById( 'os-controls' ).style.display = display;
@@ -556,7 +564,7 @@ class SettingsControl {
 
 		let osControlsOn =
 			value
-			|| ssettings.get( 'view', 'os-controls-on' );
+			|| ssettings.get( 'decoration', 'os-controls-on' );
 		document.getElementById( item ).value
 			= osControlsOn ? 'true' : 'false';
 		let display = osControlsOn ? 'block' : 'none';
@@ -667,12 +675,18 @@ class SettingsControl {
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
-		SettingsControl.setOsControls( 'view', 'os-controls-on' );
-		SettingsControl.setBoolean( 'view', 'lines' );
-		SettingsControl.setBoolean( 'view', 'colorblind' );
 
 		SettingsControl.setRaAndDecl();
 		SettingsControl.setTracking();
+
+	}
+
+	static setDecorationValues() {
+
+		SettingsControl.setOsControls( 'decoration', 'os-controls-on' );
+		SettingsControl.setBoolean( 'decoration', 'lines' );
+		SettingsControl.setBoolean( 'decoration', 'labels' );
+		SettingsControl.setBoolean( 'decoration', 'colorblind' );
 
 	}
 
@@ -948,12 +962,13 @@ class SettingsControl {
 		SettingsControl.setGeneralValues();
 		SettingsControl.setLocationValues();
 		SettingsControl.setViewValues();
+		SettingsControl.setDecorationValues();
 		SettingsControl.setTimeValues();
 		SettingsControl.setStarValues();
 		SettingsControl.setPlanetValues();
 
 		if ( document.getElementById( 'os-time' )
-			 && ssettings.get( 'view', 'os-controls-on' ) ) {
+			 && ssettings.get( 'decoration', 'os-controls-on' ) ) {
 
 			document.getElementById( 'os-time' ).style.display = 'block';
 			document.getElementById( 'os-controls' ).style.display = 'block';
@@ -1025,6 +1040,13 @@ class SettingsControl {
 
 		ssettings.restoreDefaults( 'view' );
 		SettingsControl.setViewValues();
+
+	}
+
+	static restoreDecorationDefaults() {
+
+		ssettings.restoreDefaults( 'decoration' );
+		SettingsControl.setDecorationValues();
 
 	}
 

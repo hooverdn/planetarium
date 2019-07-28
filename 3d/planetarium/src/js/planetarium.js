@@ -150,9 +150,6 @@ function init( window, isMobile ) {
 	bands.setZoom( zoom );
 	viewer.setZoom( zoom );
 
-	bands.setVisible( ssettings.get( 'view', 'lines' ) );
-	StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
-
 	SettingsControl.initValues( window, isMobile );
 
 	controls = new Controls( viewer, renderer );
@@ -177,7 +174,9 @@ function init( window, isMobile ) {
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
-	if ( isMobile ) labelManager.nextDisplayMode();
+	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
 
 	refresh();
 	bands.setPlanet( viewer.homePlanet );
@@ -820,15 +819,21 @@ function init( window, isMobile ) {
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
 
 	} );
-	ssettings.addListener( 'view', 'lines', function ( val ) {
+	ssettings.addListener( 'decoration', 'lines', function ( val ) {
 
-		SettingsControl.setBoolean( 'view', 'lines', val );
+		SettingsControl.setBoolean( 'decoration', 'lines', val );
 		render();
 
 	} );
-	ssettings.addListener( 'view', 'colorblind', function ( val ) {
+	ssettings.addListener( 'decoration', 'labels', function ( val ) {
 
-		SettingsControl.setBoolean( 'view', 'colorblind', val );
+		SettingsControl.setBoolean( 'decoration', 'labels', val );
+		render();
+
+	} );
+	ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
+
+		SettingsControl.setBoolean( 'decoration', 'colorblind', val );
 		render();
 
 	} );
@@ -839,11 +844,18 @@ function init( window, isMobile ) {
 			ssettings.get( 'view', 'rotation' ),
 			ssettings.get( 'view', 'roll' )
 		);
-		bands.setVisible( ssettings.get( 'view', 'lines' ) );
-		StarLabel.setColorScheme( ssettings.get( 'view', 'colorblind' ) );
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
-		//redraw();
+		refresh();
+
+	} );
+
+	ssettings.addListener( 'decoration', 'restore', function () {
+
+		bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+		labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+		StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+
 		refresh();
 
 	} );
@@ -928,5 +940,5 @@ export {
 	orientationChangeHandler,
 } from './Orientation.js';
 export {
-	dismissContextMenu
+	dismissContextMenu,
 } from './ContextMenu.js';

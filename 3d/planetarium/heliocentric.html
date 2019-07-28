@@ -391,42 +391,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<option value="earth">Earth
 				<option value="moon">Moon
 				<option value="mars">Mars
-				<option value="jupiter">Jupiter
+	            <option value="jupiter">Jupiter
 				<option value="saturn">Saturn
 				<option value="uranus">Uranus
 				<option value="neptune">Neptune
 			  </select>
             </td>
 		  </tr>
-		  <tr>
-			<td colspan="3"><hr></td>
-		  </tr>		  
-          <tr title="Toggle lines of latitude, longitude, and ecliptic.">
-            <td>
-              Lines
-            </td>
-            <td>
-              <select id="lines" onclick="SC.updateLines('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
-            </td>
-          </tr>
-          <tr title="Use equally spaced colors or a colorblind-friendly palette">
-            <td>
-              Label Colors&nbsp;&nbsp;
-            </td>
-            <td colspan="2">
-              <select id="colorblind" onchange="SC.updateColorblind('view', 'colorblind')">
-				<option value="false">Equally spaced
-				<option value="true">Colorblind-Friendly</select>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              On-Screen Controls&nbsp;&nbsp;
-            </td>
-            <td>
-              <select id="os-controls-on" onclick="SC.updateOsControls('view', 'os-controls-on')"><option value="true">ON <option value="false">OFF</select>
-            </td>
-          </tr>
 		  <tr>
 			<td colspan="3"><hr></td>
 		  </tr>
@@ -441,6 +412,55 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		</table>
       </div>
     
+      <span class="accordion" title="Size, brightness, and color intensity of stars.">
+		Screen Decorations
+	  </span>
+      <div id="decorations" class="control">
+	    <table class="nonoption">
+          <tr title="Toggle lines of latitude, longitude, and ecliptic.">
+            <td>
+              Lines
+            </td>
+            <td>
+              <select id="lines" onclick="SC.updateLines('decoration', 'lines')"><option value="true">ON <option value="false">OFF</select>
+            </td>
+          </tr>
+          <tr title="Toggle star and planet labels.">
+            <td>
+              Labels
+            </td>
+            <td>
+              <select id="labels" onclick="SC.updateLabels('decoration', 'labels')"><option value="true">ON <option value="false">OFF</select>
+            </td>
+          </tr>
+          <tr title="Use equally spaced colors or a colorblind-friendly palette">
+            <td>
+              Label Colors&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="colorblind" onchange="SC.updateColorblind('decoration', 'colorblind')">
+				<option value="false">Equally spaced
+				<option value="true">Colorblind-Friendly</select>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              On-Screen Controls&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="os-controls-on" onclick="SC.updateOsControls('decoration', 'os-controls-on')"><option value="true">ON <option value="false">OFF</select>
+            </td>
+          </tr>
+	      <tr>
+			<td colspan="3">
+		      <input type="button"
+					 onclick="SC.restoreDecorationDefaults()"
+					 value="Restore Decoration Defaults">
+			</td>
+          </tr>
+	    </table>
+      </div>
+
       <span class="accordion" title="Set date/time and rate of passage of time.">Date and Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>

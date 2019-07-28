@@ -691,7 +691,7 @@ class StarLabel {
 				}
 
 			}
-			ssettings.set( 'view', 'colorblind', colors === colorBlindFriendlyColors );
+			ssettings.set( 'decoration', 'colorblind', colors === colorBlindFriendlyColors );
 
 		}
 

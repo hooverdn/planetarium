@@ -34,14 +34,30 @@ class SSettings {
 	constructor( defaults, source ) {
 
 		this.source = source;
-		var settingsJSON = source ? localStorage.getItem( source ) : null;
-		this.settings = ( settingsJSON && JSON.parse( settingsJSON ) ) || {};
+		try {
 
+			var settingsJSON = source ? localStorage.getItem( source ) : null;
+			this.settings = ( settingsJSON && JSON.parse( settingsJSON ) ) || {};
+
+		} catch ( e ) {
+
+			alert( 'Exception reading in ssettings ' + e );
+			this.settings = {};
+
+		}
 		if ( defaults ) {
 
 			this.defaults = deepCopy( defaults );
 			SSettings.reconcile( this.settings, this.defaults );
-			localStorage.setItem( source, JSON.stringify( this.settings ) );
+			try {
+
+				localStorage.setItem( source, JSON.stringify( this.settings ) );
+
+			} catch ( e ) {
+
+				alert( 'Exception saving reconciled ssettings ' + e );
+
+			}
 
 		}
 		this.listeners = {};
@@ -190,7 +206,11 @@ class SSettings {
 
 			if ( this.source ) {
 
-				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+				try {
+
+					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+				} catch ( e ) {}
 
 			}
 
@@ -207,7 +227,12 @@ class SSettings {
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
-				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+				try {
+
+					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+				} catch ( e ) {}
+
 				this.fireListeners( section, 'restore' );
 
 			}
@@ -215,7 +240,11 @@ class SSettings {
 		} else {
 
 			this.settings = deepCopy( this.defaults );
-			localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+			try {
+
+				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+			} catch ( e ) {}
 
 		}
 
@@ -243,11 +272,17 @@ var defaultSettings = {
 		rt_ascension: 0,
 		roll: 0,
 		zoom: 1,
-		'os-controls-on': false,
 		lines: true,
+		labels: false,
 		colorblind: false,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
+	},
+	decoration: {
+		lines: true,
+		labels: false,
+		colorblind: false,
+		'os-controls-on': false,
 	},
 	planets: {
 		planetmag: 40,

@@ -43,6 +43,8 @@ let viewer;
 let euler = new Euler();
 let spherical = new Spherical();
 
+let MIN_ALT = 1.0001;
+
 /**
  *  A class representing the person viewing the stars.  It has a
  *  camera, location (planet, latitude, longitude, altitude) and
@@ -591,7 +593,7 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				this.altitude * this.homePlanet.eqRadius * 1.0001,
+				Math.max( this.altitude, MIN_ALT ) * this.homePlanet.eqRadius,
 				0
 			);
 
@@ -607,7 +609,7 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				altitude * this.homePlanet.eqRadius * 1.0001,
+				Math.max( altitude, MIN_ALT ) * this.homePlanet.eqRadius,
 				0
 			);
 			this.camera.updateWorldMatrix( true );
