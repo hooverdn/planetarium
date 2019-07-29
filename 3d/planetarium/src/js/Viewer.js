@@ -43,7 +43,7 @@ let viewer;
 let euler = new Euler();
 let spherical = new Spherical();
 
-let MIN_ALT = 1.0001;
+let MIN_ALT = 1.000001;
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -55,7 +55,7 @@ class Viewer {
 	constructor( near, far, isMobile ) {
 
 		//this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
-		this.degreesPerPixel = 45 / 1000;
+		this.degreesPerPixel = 50 / 1000;
 
 
 		const fov = this.degreesPerPixel * window.innerHeight;
