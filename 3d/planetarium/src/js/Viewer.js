@@ -141,6 +141,8 @@ class Viewer {
 
 		this.camera.zoom = zoom;
 		this.updateProjectionMatrix();
+		ssettings.set( 'view', 'zoom', zoom );
+
 		if ( this.viewListener ) this.viewListener();
 		return zoom;
 
@@ -226,7 +228,9 @@ class Viewer {
 		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
-		let roll = Utils.degrees( euler.z );
+		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
+
+		console.log( 'saveViewElements roll ' + roll );
 
 		if ( elevation > 90 ) elevation -= 180;
 		else if ( elevation < - 90 ) elevation += 180;
@@ -496,7 +500,9 @@ class Viewer {
 
 			// We need to record that when we enter tracking state.
 
-			if ( this.homePlanet && this.trackedPlanet ) {
+			// Don't adjust if tracked planet is same as home (same as 'none').
+			if ( this.homePlanet && this.trackedPlanet
+			   && this.homePlanet != this.trackedPlanet ) {
 
 				// I don't understand why this is necessary, but
 				// otherwise there is a jerk at the next update.

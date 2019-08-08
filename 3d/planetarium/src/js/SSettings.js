@@ -292,7 +292,7 @@ var defaultSettings = {
 	},
 	stars: {
 		starradius: 0.6,
-		starbrightness: 45,
+		starbrightness: 20,
 		colorlevel: 5,
 	},
 	time: {
@@ -300,6 +300,7 @@ var defaultSettings = {
 		rate: 1,
 		timeset: 0,
 		stopped: false,
+		gmt_offset: '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
 	},
 };
 

@@ -143,7 +143,10 @@ input[type="number"].d3 {
     text-align: center;
 }
 input[type="number"].d4 {
-    width: 4.0em;
+    width: 3.2em;
+}
+input[type="number"].d5 {
+    width: 4em;
 }
 
 

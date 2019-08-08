@@ -205,6 +205,7 @@ class SettingsControl {
 
 			case 'view-zoom':
 				viewer.setZoom( val );
+				break;
 
 			default:
 				ssettings.set( section, item, val );
@@ -317,11 +318,13 @@ class SettingsControl {
 					( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
 					  ? '' : 'none' );
 				viewer.setDirectionTextVisible( false );
+				document.getElementById( 'tracking-row' ).style.display = '';
 
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = '';
 				document.getElementById( 'os-look-down' ).style.display = '';
 				document.getElementById( 'os-home-planet' ).style.display = '';
+				document.getElementById( 'os-tracking' ).style.display = '';
 
 			}
 			break;
@@ -336,6 +339,8 @@ class SettingsControl {
 				document.getElementById( 'roll-row' ).style.display = 'none';
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
+				document.getElementById( 'tracking-row' ).style.display = 'none';
+				document.getElementById( 'tracking' ).value = 'none';
 
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
@@ -360,6 +365,9 @@ class SettingsControl {
 				document.getElementById( 'os-float' ).style.display = 'none';
 				document.getElementById( 'os-look-down' ).style.display = 'none';
 				document.getElementById( 'os-home-planet' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).value = 'Tr: None';
+				ssettings.set( 'view', 'tracking', 'none' );
 
 			}
 
@@ -401,6 +409,11 @@ class SettingsControl {
 				= SettingsControl.matchLcName( value, trackingNames );
 
 			ssettings.set( section, item, value );
+			break;
+
+		case 'time-gmt_offset':
+			ssettings.set( section, item, value );
+			SettingsControl.setTimeValues();
 			break;
 
 		default:
@@ -783,9 +796,18 @@ class SettingsControl {
 
 	}
 
+	static setLocalTime( ev ) {
+
+		//ev.stopPropagation();
+		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+		ssettings.set( 'time', 'gmt_offset', offsetStr );
+		SettingsControl.setTimeValues();
+
+	}
+
 	static realTime( ev ) {
 
-		ev.stopPropagation();
+		//ev.stopPropagation();
 		time.setRate( 1 );
 		time.start();
 		time.setTime( Date.now() );
@@ -893,7 +915,16 @@ class SettingsControl {
 				! ( ssettings.get( 'time', 'realtime' ) &&
 					time.getRate() === 1 && ! time.stopped ) );
 
-			var datetime = new Date( time.getTime() );
+			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			document.getElementById( 'gmt_offset' ).value =	gmtOffset;
+			let offset = gmtOffset * 3600 * 1000;
+			var datetime = new Date( time.getTime() + offset );
+
+			let offsetElem = document.getElementById( 'gmt_offset' );
+			let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+			SettingsControl.enableOptionElement(
+				document.getElementById( 'localtime' ),
+				offsetStr !== offsetElem.value );
 
 			document.getElementById( 'datetime-year' ).innerHTML =
 				SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
@@ -931,6 +962,8 @@ class SettingsControl {
 				time.stopped ? 'Clock is Stopped' : 'Clock is Started';
 
 			document.getElementById( 'time-rate' ).value = '' + time.getRate();
+			document.getElementById( 'gmt_offset' ).value =
+				'' + ssettings.get( 'time', 'gmt_offset' );
 
 		}
 

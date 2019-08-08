@@ -10,7 +10,7 @@ export default {
 		'Detector': 'Detector',
 		'numericjs': 'numeric',
 	},
-	input: 'src/js/planetarium.js',
+	input: 'src/js/onload.js',
 	output: [
 		{
 			format: 'umd',

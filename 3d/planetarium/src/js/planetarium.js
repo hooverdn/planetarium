@@ -72,7 +72,7 @@ function isInElem( elem, pageX, pageY ) {
 let controls = null;
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile ) {
+function init( window, isMobile, isAndroid, isApple ) {
 
 	let raycaster = new THREE.Raycaster();
 	let mouse = new THREE.Vector2();
@@ -184,6 +184,9 @@ function init( window, isMobile ) {
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
+	// XXX: check for mobile
+	disableMouseEvents = isMobile || isAndroid;
+	disablePPointerEvents = false;
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
