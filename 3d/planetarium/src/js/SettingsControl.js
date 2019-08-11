@@ -413,6 +413,7 @@ class SettingsControl {
 
 		case 'time-gmt_offset':
 			ssettings.set( section, item, value );
+			ssettings.set( 'time', 'local_time', false );
 			SettingsControl.setTimeValues();
 			break;
 
@@ -801,6 +802,7 @@ class SettingsControl {
 		//ev.stopPropagation();
 		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
 		ssettings.set( 'time', 'gmt_offset', offsetStr );
+		ssettings.set( 'time', 'local_time', true );
 		SettingsControl.setTimeValues();
 
 	}
@@ -915,27 +917,57 @@ class SettingsControl {
 				! ( ssettings.get( 'time', 'realtime' ) &&
 					time.getRate() === 1 && ! time.stopped ) );
 
+			let local_time = ssettings.get( 'time', 'local_time' );
+			// if local_time, need to set gmt_offset to offset for current time.
+			if ( local_time ) {
+
+				let offsetStr = '' + ( - Math.round( new Date( time.getTime() ).getTimezoneOffset() / 30 ) / 2 );
+				ssettings.set( 'time', 'gmt_offset', offsetStr );
+
+			}
 			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value =	gmtOffset;
 			let offset = gmtOffset * 3600 * 1000;
-			var datetime = new Date( time.getTime() + offset );
+			var datetime = new Date( time.getTime() + ( local_time ? 0 : offset ) );
 
 			let offsetElem = document.getElementById( 'gmt_offset' );
 			let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+			offsetElem.value = offsetStr;
 			SettingsControl.enableOptionElement(
 				document.getElementById( 'localtime' ),
-				offsetStr !== offsetElem.value );
+				! local_time );
 
 			document.getElementById( 'datetime-year' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
+				SettingsControl.intToString(
+					local_time
+						? datetime.getFullYear()
+						: datetime.getUTCFullYear(),
+					4 );
 			document.getElementById( 'datetime-month' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCMonth() + 1, 2 );
+				SettingsControl.intToString(
+					local_time
+						? datetime.getMonth() + 1
+						: datetime.getUTCMonth() + 1,
+					2 );
 			document.getElementById( 'datetime-date' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCDate(), 2 );
+				SettingsControl.intToString(
+					local_time
+						? datetime.getDate()
+						: datetime.getUTCDate(),
+					2 );
 			document.getElementById( 'datetime-hours' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCHours(), 2 );
+				SettingsControl.intToString(
+					local_time
+						? datetime.getHours()
+						: datetime.getUTCHours(),
+					2 );
 			document.getElementById( 'datetime-minutes' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCMinutes(), 2 );
+				SettingsControl.intToString(
+					local_time
+						? datetime.getMinutes()
+						: datetime.getUTCMinutes(),
+					2 );
+			// I don't think seconds or millis can be differ between timezones.
 			document.getElementById( 'datetime-seconds' ).innerHTML =
 				SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
 			document.getElementById( 'datetime-millis' ).innerHTML =
@@ -944,15 +976,15 @@ class SettingsControl {
 			if ( document.getElementById( 'os-time' ) ) {
 
 				document.getElementById( 'os-year' ).value =
-					SettingsControl.intToString( datetime.getUTCFullYear(), 4 );
+					document.getElementById( 'datetime-year' ).innerHTML;
 				document.getElementById( 'os-month' ).value =
-					SettingsControl.intToString( datetime.getUTCMonth() + 1, 2 );
+					document.getElementById( 'datetime-month' ).innerHTML;
 				document.getElementById( 'os-day' ).value =
-					SettingsControl.intToString( datetime.getUTCDate(), 2 );
+					document.getElementById( 'datetime-date' ).innerHTML;
 				document.getElementById( 'os-hour' ).value =
-					SettingsControl.intToString( datetime.getUTCHours(), 2 );
+					document.getElementById( 'datetime-hours' ).innerHTML;
 				document.getElementById( 'os-minute' ).value =
-					SettingsControl.intToString( datetime.getUTCMinutes(), 2 );
+					document.getElementById( 'datetime-minutes' ).innerHTML;
 
 			}
 
