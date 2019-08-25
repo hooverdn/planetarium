@@ -38,7 +38,8 @@ fs.mkdirs( destDir, function ( err ) {
 								   'saturnringcolor.jpg', 'saturnringpattern.gif',
 								   'uranusmap.jpg',
 								   'uranusringcolour.jpg', 'uranusringtrans.gif',
-								   'neptunemap.jpg', 'canismajor.png' ],
+								   'neptunemap.jpg', 'canismajor.png',
+								   'dogtooth-55-50.png' ],
 		'3d/planetarium/videos': [ 'planetariumguide.mkv' ]
 	};
 

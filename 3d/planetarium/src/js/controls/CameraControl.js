@@ -291,6 +291,7 @@ var CameraControl = function ( viewer, renderer ) {
 		}
 
 		camera.quaternion.premultiply( localQ );
+		camera.quaternion.normalize();
 
 		startCoords.copy( endCoords );
 

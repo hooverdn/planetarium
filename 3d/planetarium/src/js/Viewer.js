@@ -221,21 +221,45 @@ class Viewer {
 
 	}
 
-	saveViewElements() {
+	// The arguments are a hack so that when elevation is +- 90d and
+	// roll and rotation are the same, changes to roll on the control
+	// panel end up changing the roll and not the rotation.
+	// But updates are still changing it.
+	saveViewElements( elevationR, rotationR, rollR ) {
 
 		let mode = ssettings.get( 'general', 'mode' );
 
-		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
+		if ( elevationR !== undefined ) {
+
+			euler.x = elevationR;
+			euler.y = rotationR;
+			euler.z = rollR;
+
+		} else {
+
+			euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
+
+		}
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
 		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
-
-		console.log( 'saveViewElements roll ' + roll );
 
 		if ( elevation > 90 ) elevation -= 180;
 		else if ( elevation < - 90 ) elevation += 180;
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
+
+		if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
+
+			// A hack to prevent roll from getting lumped into
+			// rotation in gimbal lock situation.
+			// A better solution would be to make set from quaternion
+			// give the closest solution to the old rotation.
+			let oldRotation = ssettings.get( 'view', 'rotation' );
+			roll = rotation - oldRotation;
+			rotation = oldRotation;
+
+		}
 
 		ssettings.set( 'view', 'elevation', elevation );
 		ssettings.set( 'view', 'rotation', rotation );
@@ -674,7 +698,7 @@ class Viewer {
 
 		Utils.rotate( this.camera, elevation, rotation, roll );
 		this.camera.updateWorldMatrix( true );
-		this.saveViewElements();
+		this.saveViewElements( elevation, rotation, roll );
 
 	}
 
@@ -714,21 +738,6 @@ class Viewer {
 		} );
 
 		let sqrt2 = Math.sqrt( 2 );
-
-		// Zenith marker
-		// var tgPlus = new THREE.TextGeometry( '+', {
-		//     font: font,
-		//     size: 0.15,
-		//     height: 0.1,
-		// });
-		// var tmPlus = new THREE.Mesh(tgPlus, material);
-		// var bBox = new THREE.Box3().setFromObject( tmPlus );
-		// console.log( 'zenith bbox ' + JSON.stringify( bBox ) );
-		// tmPlus.position.x = - 0.5 * ( bBox.max.x - bBox.min.x );
-		// tmPlus.position.y = 5;
-		// tmPlus.position.z = - 0.5 * ( bBox.max.z - bBox.min.z );
-		// tmPlus.lookAt(camera.position);
-		// cameraInnerGroup.add(tmPlus);
 
 		var tgE = new THREE.TextGeometry( 'E', {
 			font: font,

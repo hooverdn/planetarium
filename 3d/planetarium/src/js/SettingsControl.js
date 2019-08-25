@@ -396,7 +396,9 @@ class SettingsControl {
 			document.getElementById( 'geolocate' ).style.display =
 				value === 'earth' ? '' : 'none';
 			document.getElementById( 'sun_mag' ).innerHTML =
-				( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
+				( value === 'earth' ? 'Sun/Moon'
+				  : ( value === 'moon' ? 'Sun/Earth'
+					  : 'Sun' ) ) +
 				' Magnification&nbsp;&nbsp;';
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
@@ -712,8 +714,8 @@ class SettingsControl {
 		if ( elem ) {
 
 			elem.innerHTML =
-				'RA: ' + Utils.roundToStepAsString( ra, 0.1 ) +
-				', D: ' + Utils.roundToStepAsString( decl, 0.1 );
+				'RA: ' + Utils.roundToStepAsString( ra, 0.01 ) +
+				', D: ' + Utils.roundToStepAsString( decl, 0.01 );
 
 		}
 		SettingsControl.setNumber( 'view', 'declination' );

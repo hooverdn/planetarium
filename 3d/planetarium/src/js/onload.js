@@ -65,11 +65,17 @@ function addListenerById( id, eventType, handler ) {
 
 window.onload = function () {
 
+	// places where drop is allowed
 	addListenerById( 'WebGL-output', 'drop', drop );
 	addListenerById( 'WebGL-output', 'dragover', allowDrop );
+	addListenerById( 'controls', 'drop', drop );
+	addListenerById( 'controls', 'dragover', allowDrop );
 
+	// What can be dragged - the whole of controls, but not what is
+	// inside it, as then we couldn't use the sliders.
 	addListenerById( 'controls', 'dragstart', drag );
 	addListenerById( 'controls-inner', 'dragstart', ev => ev.preventDefault() );
+
 	addListenerById( 'mode', 'change', SC.updateMode );
 	addListenerById( 'planet', 'click', () => SC.updateValue( 'location', 'planet' ) );
 	addListenerById( 'planet', 'change', () => SC.updateValue( 'location', 'planet' ) );

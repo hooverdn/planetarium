@@ -42,7 +42,7 @@ import LabeledStar from './LabeledStar.js';
 import ShadowStar from './ShadowStar.js';
 
 import LabelManager from './LabelManager.js';
-import { initContextMenu } from './ContextMenu.js';
+import { contextMenu, initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
@@ -749,6 +749,9 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 		}
 	);
+	if ( isMobile ) contextMenu.menuOn();
+
+
 
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
