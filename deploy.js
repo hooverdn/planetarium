@@ -27,8 +27,11 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/duality': [ 'LICENSE', 'examples/index.html', 'examples/duality.html' ],
 		'3d/duality/js': [ '../build/js/object-controls.min.js', '../build/js/duality-main.min.js' ],
 		'3d/duality/js/three.js': [ '../../examples/js/three.js/Detector.js' ],
-		'3d/planetarium': [ 'LICENSE', 'heliocentric.html', 'heliocentric-sf.html', 'index.html', 'index2.html', 'video.html' ],
-		'3d/planetarium/css': [ 'controlstyle.css', 'controlstyle-mobile.css', 'text.css' ],
+		'3d/planetarium': [ 'LICENSE', 'heliocentric.html',
+							'index.html', 'index2.html',
+							'stargazer-basics.html', 'stargazer-eclipse.html',
+							'spacetraveler-basics.html', 'spacetraveler-tour.html' ],
+		'3d/planetarium/css': [ 'controlstyle.css', 'text.css' ],
 		'3d/planetarium/js': [ 'planetarium.min.js', 'screenfull.min.js' ],
 		'3d/planetarium/js/three.js': [ '../../js/three.js/Detector.js' ],
 		'3d/planetarium/js/three.js/fonts': [ '../../../js/three.js/fonts/helvetiker_regular.typeface.json' ],
@@ -40,7 +43,8 @@ fs.mkdirs( destDir, function ( err ) {
 								   'uranusringcolour.jpg', 'uranusringtrans.gif',
 								   'neptunemap.jpg', 'canismajor.png',
 								   'dogtooth-55-50.png' ],
-		'3d/planetarium/videos': [ 'planetariumguide.mkv' ]
+		'3d/planetarium/videos': [ 'stargazer-basics.mkv', 'stargazer-eclipse.mkv',
+								   'space-travel-basics.mkv', 'space-travel-tour.mkv' ]
 	};
 
 	function copyFiles( err ) {

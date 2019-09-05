@@ -40,7 +40,7 @@ class Controls {
 
 			var zoom = scale * ssettings.get( 'view', 'zoom' );
 			let min = 1;
-			let max = 10000;
+			let max = 100000;
 			zoom = Math.min( max, Math.max( min, zoom ) );
 
 			ssettings.set( 'view', 'zoom', zoom );

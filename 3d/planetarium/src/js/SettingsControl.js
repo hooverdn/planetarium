@@ -1292,6 +1292,10 @@ class SettingsControl {
 
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
+				let planetName = ev.target.value.substring( 3 ).toLowerCase();
+				SettingsControl.setHomePlanet( planetName );
+				document.getElementById( 'planet' ).value = planetName;
+				SettingsControl.updateValue( 'location', 'planet' );
 
 			},
 			homePlanets,
@@ -1351,6 +1355,9 @@ class SettingsControl {
 
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
+				let planetName = ev.target.value.substring( 3 ).toLowerCase();
+				document.getElementById( 'view-planet' ).value = planetName;
+				SettingsControl.viewPlanet( 'view', 'view-planet' );
 
 			},
 			viewPlanets,
@@ -1369,6 +1376,9 @@ class SettingsControl {
 
 				ev.target.value
 					= SettingsControl.findNext( ev.target.value, list, increm );
+				let planetName = ev.target.value.substring( 4 ).toLowerCase();
+				document.getElementById( 'tracking' ).value = planetName;
+				SettingsControl.updateValue( 'view', 'tracking' );
 
 			},
 			trackingNames,

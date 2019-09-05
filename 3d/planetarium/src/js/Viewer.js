@@ -524,9 +524,7 @@ class Viewer {
 
 			// We need to record that when we enter tracking state.
 
-			// Don't adjust if tracked planet is same as home (same as 'none').
-			if ( this.homePlanet && this.trackedPlanet
-			   && this.homePlanet != this.trackedPlanet ) {
+			if ( this.homePlanet && this.trackedPlanet ) {
 
 				// I don't understand why this is necessary, but
 				// otherwise there is a jerk at the next update.
