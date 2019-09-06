@@ -253,8 +253,8 @@ let constellations =
 		'gen': 'Arietis',
 		'labelPos': [
 			{
-				'latitude': 20,
-				'longitude': 35
+				'latitude': 22,
+				'longitude': 39
 			}
 		],
 		'neighbors': [
@@ -470,7 +470,7 @@ let constellations =
 		'gen': 'Canum Venaticorum',
 		'labelPos': [
 			{
-				'latitude': 48,
+				'latitude': 45,
 				'longitude': 198
 			}
 		],
@@ -1237,8 +1237,8 @@ let constellations =
 		'gen': 'Doradus',
 		'labelPos': [
 			{
-				'latitude': - 66,
-				'longitude': 98
+				'latitude': - 59,
+				'longitude': 91
 			}
 		],
 		'neighbors': [
@@ -1375,7 +1375,7 @@ let constellations =
 				'longitude': 65
 			},
 			{
-				'latitude': - 44,
+				'latitude': - 46,
 				'longitude': 44
 			}
 		],
@@ -1974,8 +1974,8 @@ let constellations =
 		'gen': 'Lupi',
 		'labelPos': [
 			{
-				'latitude': - 37,
-				'longitude': - 125
+				'latitude': - 36,
+				'longitude': 236
 			}
 		],
 		'explan': 'Wolf',
@@ -3159,8 +3159,8 @@ let constellations =
 		'gen': 'Trianguli',
 		'labelPos': [
 			{
-				'latitude': 36,
-				'longitude': 28
+				'latitude': 37,
+				'longitude': 26
 			}
 		],
 		'main': [

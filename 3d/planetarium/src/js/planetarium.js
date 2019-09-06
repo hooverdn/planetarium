@@ -852,6 +852,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 		);
 
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+		bands.setZoom( ssettings.get( 'view', 'zoom' ) );
 		refresh();
 
 	} );

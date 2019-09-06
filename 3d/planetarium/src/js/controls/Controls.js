@@ -26,7 +26,7 @@ import CameraControl from './CameraControl.js';
 import ZoomControl from './ZoomControl.js';
 
 import { ssettings } from '../SSettings.js';
-
+import Bands from '../Bands.js';
 
 class Controls {
 
@@ -45,6 +45,7 @@ class Controls {
 
 			ssettings.set( 'view', 'zoom', zoom );
 			viewer.setZoom( zoom );
+			Bands.bands.setZoom( zoom );
 
 		};
 

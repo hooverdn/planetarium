@@ -205,6 +205,7 @@ class SettingsControl {
 
 			case 'view-zoom':
 				viewer.setZoom( val );
+				Bands.bands.setZoom( val );
 				break;
 
 			default:
@@ -243,6 +244,7 @@ class SettingsControl {
 
 			case 'view-zoom':
 				viewer.setZoom( val );
+				Bands.bands.setZoom( val );
 				break;
 
 			default:
