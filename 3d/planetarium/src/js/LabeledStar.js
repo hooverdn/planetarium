@@ -64,7 +64,8 @@ class LabeledStar extends DecoratedStar {
 
 	static getStarScaleFactor( zoom ) {
 
-		return StarLabel.baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.75 ) );
+		// 0.90 keeps label size steady, 0.88 lets them grow a bit.
+		return StarLabel.baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.88 ) );
 
 	}
 

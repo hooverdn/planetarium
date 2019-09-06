@@ -174,13 +174,16 @@ var CameraControl = function ( viewer, renderer ) {
 
 		endCoords.set( x, y );
 		camera.updateWorldMatrix( true );
+		let couldRollPlanet = ssettings.get( 'location', 'altitude' ) >= 1.75;
 
+		// not sure why, but it seems we need to compute both start
+		// and end intersections here
 		startIntersections = getIntersections( startCoords.x, startCoords.y );
 		endIntersections = getIntersections( endCoords.x, endCoords.y );
-		if ( ( ( endIntersections.length > 0 ) !==
-			   ( startIntersections.length > 0 ) )
-			 || ( ( inHomePlanet !== undefined ) &&
-				  ( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) {
+		if ( couldRollPlanet &&
+			 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
+			   || ( ( inHomePlanet !== undefined ) &&
+					( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
 
 			crossedBounds = true;
 			return;
@@ -188,8 +191,7 @@ var CameraControl = function ( viewer, renderer ) {
 		}
 
 		inHomePlanet = endIntersections.length > 0;
-		if ( inHomePlanet
-			 && ssettings.get( 'location', 'altitude' ) >= 1.75 ) {
+		if ( inHomePlanet && couldRollPlanet ) {
 
 			getQuaternionFromIntersections();
 
