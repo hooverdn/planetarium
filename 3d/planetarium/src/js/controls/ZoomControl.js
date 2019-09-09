@@ -298,8 +298,8 @@ let ZoomControl = function ( viewer, domElement ) {
 		switch ( event.touches.length ) {
 
 		case 2:
-			    event.preventDefault();
-			    event.stopPropagation();
+			event.preventDefault();
+			event.stopPropagation();
 			handleTouchMoveZoom( event );
 			break;
 

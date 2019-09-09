@@ -47,10 +47,8 @@ import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
-let disablePPointerEvents = false;
 let disableMouseEvents = false;
 
-let settingsElem = null;
 let controlsElem = document.getElementById( 'controls' );
 // to help export refresh()
 let refreshObj = { refresh: null };
@@ -186,14 +184,13 @@ function init( window, isMobile, isAndroid, isApple ) {
 	//let options = { capture: true, passive: false };
 	// XXX: check for mobile
 	disableMouseEvents = isMobile || isAndroid;
-	disablePPointerEvents = false;
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
 		document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
-		// Mac OS X m ay be more likely to get the click event, maybe.
+		// Mac OS X may be more likely to get the click event, maybe.
 		//document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		document.addEventListener( 'click', onDocumentMouseUp, options1 );
 
@@ -201,7 +198,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 		document.addEventListener( 'click', function ( ev ) {
 
-			if ( ! disablePPointerEvents ) {
+			if ( isInElem( controlsElem, ev.clientX, ev.clientY ) ) {
 
 				ev.stopPropagation();
 				ev.preventDefault();
@@ -285,16 +282,13 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	function refresh() {
 
-		if ( ! ( isMobile && disablePPointerEvents ) ) {
+		refreshPlanets();
+		viewer.timeUpdate();
 
-			refreshPlanets();
-			viewer.timeUpdate();
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		render();
 
-			LabeledStar.updateStars( group );
-			labelManager.updateDisplay( true, true );
-			render();
-
-		}
 
 	}
 	refreshObj.refresh = refresh;
@@ -383,7 +377,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
-		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( event.button !== 0 ) return;
 		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
 			return;
 
@@ -401,7 +395,9 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( disablePPointerEvents || event.buttons !== 0 ) return;
+		if ( event.buttons !== 0 ) return;
+		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+			return;
 
 		showInfo( event.clientX, event.clientY );
 
@@ -530,18 +526,6 @@ function init( window, isMobile, isAndroid, isApple ) {
 					msg.style.opacity = 0.8;
 					msg.style.display = '';
 
-					if ( isMobile ) {
-
-						timeoutId = setTimeout( function () {
-
-							msg.style.opacity = 0;
-							//msg.style.display = 'none';
-							//msg.innerHTML = '';
-
-						}, 3000 );
-
-					}
-
 				} else {
 
 					if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
@@ -595,7 +579,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	function onDocumentMouseUp( event ) {
 
-		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( event.button !== 0 ) return;
 		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
 			return;
 
@@ -614,22 +598,38 @@ function init( window, isMobile, isAndroid, isApple ) {
 	}
 
 
-	function onDocumentTouchStart( event ) {
+	function onDocumentTouchStart( ev ) {
 
-		if ( disablePPointerEvents ) return;
-		event.preventDefault();
 
-		let touches = event.changedTouches || event.touches;
+		let touches = ev.changedTouches || ev.touches;
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
-			   	 isInElem( settingsElem, event.clientX, event.clientY ) )
+			if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
+			   	 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
 				return;
 
+			ev.preventDefault();
 			downX = touches[ 0 ].pageX;
 			downY = touches[ 0 ].pageY;
+
+			if ( infoTimeoutId !== undefined ) {
+
+				window.clearTimeout( infoTimeoutId );
+				infoTimeoutId = undefined;
+
+			}
+
+			let pageX = touches[ 0 ].pageX;
+			let pageY = touches[ 0 ].pageY;
+			ctxTimeoutId = window.setTimeout( function () {
+
+				ctxTimeoutId = undefined;
+				// ignore contextmenu events while contextMenu is up.
+				contextMenu.listener( { x: pageX, y: pageY } );
+
+			}, 700 );
 
 			break;
 
@@ -642,51 +642,91 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	function onDocumentTouchMove( ev ) {
 
-		if ( disablePPointerEvents ) return;
-
 		let touches = ev.changedTouches || ev.touches;
-
-		if ( touches.length === 1 &&
-             isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ) {
-
+		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
+			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
 			return;
+
+		ev.preventDefault();
+		switch ( touches.length ) {
+
+		case 1:
+			let pageX = touches[ 0 ].pageX;
+			let pageY = touches[ 0 ].pageY;
+			if ( ctxTimeoutId !== undefined &&
+				 Math.abs( downX - pageX ) > 5 ||
+				 Math.abs( downY - pageY ) > 5
+			   ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
+			break;
+
+		default:
+			if ( ctxTimeoutId !== undefined ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
 
 		}
 
 	}
 
 	let lastTouch = 0;
-	let timeoutId = undefined;
-	function onDocumentTouchEnd( event ) {
+	let ctxTimeoutId = undefined;
+	let infoTimeoutId = undefined;
+	function onDocumentTouchEnd( ev ) {
 
-		if ( disablePPointerEvents ) return;
+		let touches = ev.changedTouches || ev.touches;
+		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
+			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
+			return;
 
-		let touches = event.changedTouches || event.touches;
+		ev.preventDefault();
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
+			if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
 				return;
 
 			if ( Date.now() - lastTouch < 500 ) {
 
 				lastTouch = 0;
-				mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
+				mouseUp( ev, touches[ 0 ].pageX, touches[ 0 ].pageY );
+
+				if ( ctxTimeoutId !== undefined ) {
+
+					window.clearTimeout( ctxTimeoutId );
+					ctxTimeoutId = undefined;
+
+				}
 
 			} else {
 
-				if ( timeoutId !== undefined ) {
+				if ( ctxTimeoutId !== undefined ) {
 
-					window.clearTimeout( timeoutId );
-					timeoutId = undefined;
+					window.clearTimeout( ctxTimeoutId );
+					ctxTimeoutId = undefined;
 
 				}
 				lastTouch = Date.now();
-				timeoutId = window.setTimeout( function () {
+				infoTimeoutId = window.setTimeout( function () {
 
-					timeoutId = undefined;
+					infoTimeoutId = undefined;
 					showInfo( touches[ 0 ].pageX, touches[ 0 ].pageY );
+					setTimeout( function () {
+
+						let msg = document.getElementById( 'msg' );
+						msg.style.opacity = 0;
+						//msg.style.display = 'none';
+						//msg.innerHTML = '';
+
+					}, 3000 );
 
 				}, 400 );
 
@@ -700,11 +740,11 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	}
 
-	function mouseUp( event, posX, posY ) {
+	function mouseUp( ev, posX, posY ) {
 
 		// if ( isApple && ! isMobile ) {
 
-		// 	if ( ! event.ctrlKey ) {
+		// 	if ( ! ev.ctrlKey ) {
 
 		// 		labelManager.nextDisplayMode();
 		// 		refresh();
@@ -737,15 +777,11 @@ function init( window, isMobile, isAndroid, isApple ) {
 		function () {
 
 			controls.disable();
-			disablePPointerEvents = true;
-			//console.log( 'opened context menu' );
 
 		},
 		function () {
 
 			controls.enable();
-			disablePPointerEvents = false;
-			//console.log( 'closed context menu' );
 
 		}
 	);
@@ -935,7 +971,6 @@ export {
 	SettingsControl,
 	controls,
 	disableMouseEvents,
-	disablePPointerEvents,
 	refreshObj,
 	screenshot1,
 };

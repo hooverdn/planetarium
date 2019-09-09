@@ -144,6 +144,7 @@ window.onload = function () {
 	addListenerById( 'tracking', 'click',
 					 () => SC.updateValue( 'view', 'tracking' ) );
 	addListenerById( 'restoreViewDefaults', 'click', SC.restoreViewDefaults );
+	//addListenerById( 'restoreViewDefaults', 'touchend', SC.restoreViewDefaults );
 
 	addListenerById( 'gmt_offset', 'input',
 					 () =>
@@ -206,6 +207,64 @@ window.onload = function () {
 	addListenerById( 'milliDown', 'mousedown', SC.setInterval( SC.changeTime, { millis: - 1 }, 250 ) );
 	addListenerById( 'milliDown', 'mouseup', SC.clearInterval );
 	addListenerById( 'milliDown', 'mouseleave', SC.clearInterval );
+
+	addListenerById( 'yearUp', 'touchstart', SC.setInterval( SC.changeTime, { years: 1 }, 250 ) );
+	addListenerById( 'yearUp', 'touchend', SC.clearInterval );
+	addListenerById( 'yearUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'monthUp', 'touchstart', SC.setInterval( SC.changeTime, { months: 1 }, 250 ) );
+	addListenerById( 'monthUp', 'touchend', SC.clearInterval );
+	addListenerById( 'monthUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'dayUp', 'touchstart', SC.setInterval( SC.changeTime, { days: 1 }, 250 ) );
+	addListenerById( 'dayUp', 'touchend', SC.clearInterval );
+	addListenerById( 'dayUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'hourUp', 'touchstart', SC.setInterval( SC.changeTime, { hours: 1 }, 250 ) );
+	addListenerById( 'hourUp', 'touchend', SC.clearInterval );
+	addListenerById( 'hourUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'minuteUp', 'touchstart', SC.setInterval( SC.changeTime, { minutes: 1 }, 250 ) );
+	addListenerById( 'minuteUp', 'touchend', SC.clearInterval );
+	addListenerById( 'minuteUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'secondUp', 'touchstart', SC.setInterval( SC.changeTime, { seconds: 1 }, 250 ) );
+	addListenerById( 'secondUp', 'touchend', SC.clearInterval );
+	addListenerById( 'secondUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'milliUp', 'touchstart', SC.setInterval( SC.changeTime, { millis: 1 }, 250 ) );
+	addListenerById( 'milliUp', 'touchend', SC.clearInterval );
+	addListenerById( 'milliUp', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'yearDown', 'touchstart', SC.setInterval( SC.changeTime, { years: - 1 }, 250 ) );
+	addListenerById( 'yearDown', 'touchend', SC.clearInterval );
+	addListenerById( 'yearDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'monthDown', 'touchstart', SC.setInterval( SC.changeTime, { months: - 1 }, 250 ) );
+	addListenerById( 'monthDown', 'touchend', SC.clearInterval );
+	addListenerById( 'monthDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'dayDown', 'touchstart', SC.setInterval( SC.changeTime, { days: - 1 }, 250 ) );
+	addListenerById( 'dayDown', 'touchend', SC.clearInterval );
+	addListenerById( 'dayDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'hourDown', 'touchstart', SC.setInterval( SC.changeTime, { hours: - 1 }, 250 ) );
+	addListenerById( 'hourDown', 'touchend', SC.clearInterval );
+	addListenerById( 'hourDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'minuteDown', 'touchstart', SC.setInterval( SC.changeTime, { minutes: - 1 }, 250 ) );
+	addListenerById( 'minuteDown', 'touchend', SC.clearInterval );
+	addListenerById( 'minuteDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'secondDown', 'touchstart', SC.setInterval( SC.changeTime, { seconds: - 1 }, 250 ) );
+	addListenerById( 'secondDown', 'touchend', SC.clearInterval );
+	addListenerById( 'secondDown', 'touchcancel', SC.clearInterval );
+
+	addListenerById( 'milliDown', 'touchstart', SC.setInterval( SC.changeTime, { millis: - 1 }, 250 ) );
+	addListenerById( 'milliDown', 'touchend', SC.clearInterval );
+	addListenerById( 'milliDown', 'touchcancel', SC.clearInterval );
+
+
 
 	addListenerById( 'real-time', 'click', SC.realTime );
 	addListenerById( 'localtime', 'click', SC.setLocalTime );
@@ -310,30 +369,45 @@ window.onload = function () {
 	year.addEventListener( 'mousedown', SC.scrollYear, { passive: false } );
 	year.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
 	year.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	year.addEventListener( 'touchstart', SC.scrollYear, { passive: false } );
+	year.addEventListener( 'touchend', SC.clearInterval, { passive: false } );
+	year.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	year.addEventListener( 'wheel', SC.wheelTime( 'years' ), { passive: false } );
 
 	let month = document.getElementById( 'os-month' );
 	month.addEventListener( 'mousedown', SC.scrollMonth, { passive: false } );
 	month.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
 	month.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	month.addEventListener( 'touchstart', SC.scrollMonth, { passive: false } );
+	month.addEventListener( 'touchend', SC.clearInterval, { passive: false } );
+	month.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	month.addEventListener( 'wheel', SC.wheelTime( 'months', { passive: false } ) );
 
 	let day = document.getElementById( 'os-day' );
 	day.addEventListener( 'mousedown', SC.scrollDay, { passive: false } );
 	day.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
 	day.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	day.addEventListener( 'touchstart', SC.scrollDay, { passive: false } );
+	day.addEventListener( 'touchend', SC.clearInterval, { passive: false } );
+	day.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	day.addEventListener( 'wheel', SC.wheelTime( 'days', { passive: false } ) );
 
 	let hour = document.getElementById( 'os-hour' );
 	hour.addEventListener( 'mousedown', SC.scrollHour, { passive: false } );
 	hour.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
 	hour.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	hour.addEventListener( 'touchstart', SC.scrollHour, { passive: false } );
+	hour.addEventListener( 'touchend', SC.clearInterval, { passive: false } );
+	hour.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	hour.addEventListener( 'wheel', SC.wheelTime( 'hours' ), { passive: false } );
 
 	let minute = document.getElementById( 'os-minute' );
 	minute.addEventListener( 'mousedown', SC.scrollMinute, { passive: false } );
 	minute.addEventListener( 'mouseup', SC.clearInterval, { passive: false } );
 	minute.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	minute.addEventListener( 'touchstart', SC.scrollMinute, { passive: false } );
+	minute.addEventListener( 'touchend', SC.clearInterval, { passive: false } );
+	minute.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	minute.addEventListener( 'wheel', SC.wheelTime( 'minutes' ), { passive: false } );
 
 	let home = document.getElementById( 'os-home-planet' );
@@ -341,6 +415,9 @@ window.onload = function () {
 	home.addEventListener( 'mousedown', SC.osCycleHomePlanets, { passive: false } );
 	home.addEventListener( 'mouseup', SC.osHomePlanet, { passive: false } );
 	home.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	home.addEventListener( 'touchstart', SC.osCycleHomePlanets, { passive: false } );
+	home.addEventListener( 'touchend', SC.osHomePlanet, { passive: false } );
+	home.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	home.addEventListener( 'wheel', SC.wheelList( 'home', SC.updateHomePlanet ), { passive: false } );
 
 	let view = document.getElementById( 'os-view-planet' );
@@ -348,6 +425,9 @@ window.onload = function () {
 	view.addEventListener( 'mousedown', SC.osCycleViewPlanets, { passive: false } );
 	view.addEventListener( 'mouseup', SC.osViewPlanet, { passive: false } );
 	view.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	view.addEventListener( 'touchstart', SC.osCycleViewPlanets, { passive: false } );
+	view.addEventListener( 'touchend', SC.osViewPlanet, { passive: false } );
+	view.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	view.addEventListener( 'wheel', SC.wheelList( 'view', SC.updateViewPlanet ), { passive: false } );
 
 	let tracking = document.getElementById( 'os-tracking' );
@@ -355,6 +435,9 @@ window.onload = function () {
 	tracking.addEventListener( 'mousedown', SC.osCycleTracking, { passive: false } );
 	tracking.addEventListener( 'mouseup', SC.osTracking, { passive: false } );
 	tracking.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+	tracking.addEventListener( 'touchstart', SC.osCycleTracking, { passive: false } );
+	tracking.addEventListener( 'touchend', SC.osTracking, { passive: false } );
+	tracking.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );
 	tracking.addEventListener( 'wheel', SC.wheelList( 'tracking', SC.updateTracking ), { passive: false } );
 
 	init( window, isMobile, isAndroid, isApple );

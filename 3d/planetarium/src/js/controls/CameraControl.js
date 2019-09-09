@@ -378,7 +378,6 @@ var CameraControl = function ( viewer, renderer ) {
 
 		case 1:
 			event.preventDefault();
-			//event.stopPropagation();
 
 			if ( ! crossedBounds )
 				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );

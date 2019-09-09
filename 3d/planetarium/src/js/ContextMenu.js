@@ -170,7 +170,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 		for ( i = 0; i < acc.length; i ++ ) {
 
-			acc[ i ].addEventListener( 'click', function ( event ) {
+			let handler = function ( event ) {
 
 				event.stopPropagation();
 				event.preventDefault();
@@ -191,7 +191,10 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 				}
 
-			}, { passive: false } );
+			};
+
+			acc[ i ].addEventListener( 'click', handler, { passive: false } );
+			acc[ i ].addEventListener( 'touchend', handler, { passive: false } );
 
 		}
 
@@ -284,7 +287,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function menuOn() {
 
-		return isMobile ? window.disablePPointerEvents : menu.style.display === 'block';
+		return menu.style.display === 'block';
 
 	}
 

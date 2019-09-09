@@ -88,8 +88,12 @@ class SettingsControl {
 		if ( callFirst === undefined ) callFirst = true;
 		return function ( ev ) {
 
-			if ( ev ) ev.stopPropagation();
+			if ( ev ) {
 
+				ev.stopPropagation();
+				ev.preventDefault();
+
+			}
 			clearInterval( intervalID );
 			if ( callFirst ) func( arg );
 			intervalID = setInterval(
@@ -829,9 +833,20 @@ class SettingsControl {
 
 	}
 
+	static increm( ev ) {
+
+		if ( ev.type === 'touchstart' ) return 1;
+		if ( ev.button === MOUSE.LEFT ) return 1;
+		return - 1;
+
+	}
+
 	static scrollYear( ev ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			SettingsControl.changeTime, { years: increm }, 250
 		)( ev );
@@ -840,7 +855,10 @@ class SettingsControl {
 
 	static scrollMonth( ev ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			SettingsControl.changeTime, { months: increm }, 250
 		)( ev );
@@ -849,7 +867,10 @@ class SettingsControl {
 
 	static scrollDay( ev ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			SettingsControl.changeTime, { days: increm }, 250
 		)( ev );
@@ -858,7 +879,10 @@ class SettingsControl {
 
 	static scrollHour( ev ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			SettingsControl.changeTime, { hours: increm }, 250
 		)( ev );
@@ -867,7 +891,10 @@ class SettingsControl {
 
 	static scrollMinute( ev ) {
 
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			SettingsControl.changeTime, { minutes: increm }, 250
 		)( ev );
@@ -1286,8 +1313,10 @@ class SettingsControl {
 
 	static osCycleHomePlanets( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+
+		let increm = SettingsControl.increm( ev );
 
 		SettingsControl.setInterval(
 			function ( list ) {
@@ -1350,8 +1379,10 @@ class SettingsControl {
 
 	static osCycleViewPlanets( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			function ( list ) {
 
@@ -1371,8 +1402,10 @@ class SettingsControl {
 
 	static osCycleTracking( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
-		let increm = ev.button === MOUSE.LEFT ? 1 : - 1;
+
+		let increm = SettingsControl.increm( ev );
 		SettingsControl.setInterval(
 			function ( list ) {
 

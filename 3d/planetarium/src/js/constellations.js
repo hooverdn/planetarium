@@ -2784,8 +2784,8 @@ let constellations =
 		'gen': 'Sagittae',
 		'labelPos': [
 			{
-				'latitude': 14,
-				'longitude': 300
+				'latitude': 16,
+				'longitude': 300.5
 			}
 		],
 		'explan': 'Arrow',
