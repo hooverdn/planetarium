@@ -62,6 +62,27 @@ function capitalize( str ) {
 
 }
 
+function message( msg ) {
+
+	let msgElem = document.getElementById( 'msg' );
+	msgElem.innerHTML = msg;
+	msgElem.style.display = 'block';
+	msgElem.style[ 'font-size' ] = '22px';
+	msgElem.style.left = '0px';
+	msgElem.style.width = '400px';
+	msgElem.style.height = '60px';
+	msgElem.style.top = '0px';
+	msgElem.style.opacity = 0.8;
+
+	setTimeout( function () {
+
+		msgElem.style.opacity = 0;
+
+	}, 20000 );
+
+}
+
+
 var time;
 
 if ( ssettings.get( 'time', 'realtime' ) ) {
@@ -85,6 +106,7 @@ class SettingsControl {
 
 	static setInterval( func, arg, interval, callFirst ) {
 
+		//message( 'setInterval' );
 		if ( callFirst === undefined ) callFirst = true;
 		return function ( ev ) {
 
@@ -96,10 +118,13 @@ class SettingsControl {
 			}
 			clearInterval( intervalID );
 			if ( callFirst ) func( arg );
-			intervalID = setInterval(
-				function () {
+			intervalID = setTimeout(
+				function intFunc() {
 
+					message( 'setInterval callback' );
 					func( arg );
+					// iOS Safari doesn't, or didn't, have setInterval.
+					intervalID = setTimeout( intFunc, interval );
 
 				},
 				interval
@@ -112,7 +137,9 @@ class SettingsControl {
 	static clearInterval( ev ) {
 
 		if ( ev ) ev.stopPropagation();
-		clearInterval( intervalID );
+
+		//message( 'clearInterval' );
+		clearTimeout( intervalID );
 		intervalID = undefined;
 
 	}

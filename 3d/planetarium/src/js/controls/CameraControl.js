@@ -41,6 +41,19 @@ import {
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 
+let controlsElem = document.getElementById( 'controls' );
+function inControlsElem( pageX, pageY ) {
+
+	if ( ! controlsElem ) return false;
+
+	let domRect = controlsElem.getBoundingClientRect();
+	let left = domRect.x || domRect.left;
+	let top = domRect.y || domRect.top;
+
+	return left <= pageX && pageX <= left + domRect.width &&
+        top <= pageY && pageY <= top + domRect.height;
+
+}
 
 var CameraControl = function ( viewer, renderer ) {
 
@@ -103,6 +116,10 @@ var CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
+
+			if ( inControlsElem( event.touches[ 0 ].clientX,
+								 event.touches[ 0 ].clientY ) )
+				return;
 
 			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 			if ( spaceTravel ) {
@@ -348,7 +365,11 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function touchend( /* event */ ) {
+	function touchend( event ) {
+
+		if ( inControlsElem( event.changedTouches[ 0 ].clientX,
+							 event.changedTouches[ 0 ].clientY ) )
+			return;
 
 		if ( enabled === false ) return;
 
@@ -377,6 +398,9 @@ var CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
+			if ( inControlsElem( event.touches[ 0 ].clientX,
+								 event.touches[ 0 ].clientY ) )
+				return;
 			event.preventDefault();
 
 			if ( ! crossedBounds )

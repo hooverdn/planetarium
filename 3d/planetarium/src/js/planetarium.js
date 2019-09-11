@@ -56,21 +56,31 @@ let refreshObj = { refresh: null };
 let screenshot1 = undefined;
 
 const pos = new THREE.Vector3();
+let isApple;
+let isAndroid;
+let isMobile;
 
 function isInElem( elem, pageX, pageY ) {
 
 	if ( ! elem ) return false;
 
 	let domRect = elem.getBoundingClientRect();
-	return domRect.x <= pageX && pageX <= domRect.x + domRect.width &&
-        domRect.y <= pageY && pageY <= domRect.y + domRect.height;
+	let left = domRect.x || domRect.left;
+	let top = domRect.y || domRect.top;
+
+	return left <= pageX && pageX <= left + domRect.width &&
+        top <= pageY && pageY <= top + domRect.height;
 
 }
 
 let controls = null;
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile, isAndroid, isApple ) {
+function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
+
+	isMobile = isMobileIn;
+	isApple = isAppleIn;
+	isAndroid = isAndroidIn;
 
 	let raycaster = new THREE.Raycaster();
 	let mouse = new THREE.Vector2();
@@ -601,7 +611,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 	function onDocumentTouchStart( ev ) {
 
 
-		let touches = ev.changedTouches || ev.touches;
+		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 
 		switch ( touches.length ) {
 
@@ -621,8 +631,8 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 			}
 
-			let pageX = touches[ 0 ].pageX;
-			let pageY = touches[ 0 ].pageY;
+			let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+			let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 			ctxTimeoutId = window.setTimeout( function () {
 
 				ctxTimeoutId = undefined;
@@ -642,7 +652,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 
 	function onDocumentTouchMove( ev ) {
 
-		let touches = ev.changedTouches || ev.touches;
+		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
 			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
 			return;
@@ -651,8 +661,8 @@ function init( window, isMobile, isAndroid, isApple ) {
 		switch ( touches.length ) {
 
 		case 1:
-			let pageX = touches[ 0 ].pageX;
-			let pageY = touches[ 0 ].pageY;
+			let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+			let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 			if ( ctxTimeoutId !== undefined &&
 				 Math.abs( downX - pageX ) > 5 ||
 				 Math.abs( downY - pageY ) > 5
@@ -681,7 +691,7 @@ function init( window, isMobile, isAndroid, isApple ) {
 	let infoTimeoutId = undefined;
 	function onDocumentTouchEnd( ev ) {
 
-		let touches = ev.changedTouches || ev.touches;
+		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
 			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
 			return;

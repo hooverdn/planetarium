@@ -109,31 +109,22 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 		windowWidth = window.innerWidth;
 		windowHeight = window.innerHeight;
 
-		if ( isMobile && isApple ) {
+		if ( ( windowWidth - clickCoordsX ) < menuWidth ) {
 
-			menu.style.left = '0px';
-			menu.style.top = '0px';
+			menu.style.left = windowWidth - menuWidth + 'px';
 
 		} else {
 
-			if ( ( windowWidth - clickCoordsX ) < menuWidth ) {
+			menu.style.left = ( clickCoordsX - 15 ) + 'px';
 
-				menu.style.left = windowWidth - menuWidth + 'px';
+		}
+		if ( ( windowHeight - clickCoordsY ) < menuHeight ) {
 
-			} else {
+			menu.style.top = windowHeight - menuHeight + 'px';
 
-				menu.style.left = ( clickCoordsX - 15 ) + 'px';
+		} else {
 
-			}
-			if ( ( windowHeight - clickCoordsY ) < menuHeight ) {
-
-				menu.style.top = windowHeight - menuHeight + 'px';
-
-			} else {
-
-				menu.style.top = ( clickCoordsY - 15 ) + 'px';
-
-			}
+			menu.style.top = ( clickCoordsY - 15 ) + 'px';
 
 		}
 

@@ -342,7 +342,7 @@ const constellations = {
            explan: 'Crosshairs',
 		   neighbors: [ 'Dor', 'Eri', 'Hor', 'Hyi', 'Men', ], },
     Sge: { abbr: 'Sge', nom: 'Sagitta', gen: 'Sagittae',
-           labelPos: [ { latitude: 14, longitude: 300 } ],
+           labelPos: [ { latitude: 16, longitude: 300.5 } ],
            explan: 'Arrow',
 		   main: [ 'alpha', 'beta', 'gamma', 'delta' ],
 		   neighbors: [ 'Aql', 'Cyg', 'Del', 'Her', 'Vul' ], },
