@@ -106,7 +106,6 @@ class SettingsControl {
 
 	static setInterval( func, arg, interval, callFirst ) {
 
-		//message( 'setInterval' );
 		if ( callFirst === undefined ) callFirst = true;
 		return function ( ev ) {
 
@@ -121,7 +120,6 @@ class SettingsControl {
 			intervalID = setTimeout(
 				function intFunc() {
 
-					message( 'setInterval callback' );
 					func( arg );
 					// iOS Safari doesn't, or didn't, have setInterval.
 					intervalID = setTimeout( intFunc, interval );
@@ -348,7 +346,7 @@ class SettingsControl {
 				document.getElementById( 'roll-row' ).style.display = '';
 				document.getElementById( 'float-row' ).style.display = '';
 				document.getElementById( 'geolocate' ).style.display =
-					( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
+					( ! viewer.homePlanet || viewer.homePlanet.name === 'earth'
 					  ? '' : 'none' );
 				viewer.setDirectionTextVisible( false );
 				document.getElementById( 'tracking-row' ).style.display = '';

@@ -30,7 +30,9 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/planetarium': [ 'LICENSE', 'heliocentric.html',
 							'index.html', 'index2.html',
 							'stargazer-basics.html', 'stargazer-eclipse.html',
-							'spacetraveler-basics.html', 'spacetraveler-tour.html' ],
+							'spacetraveler-basics.html', 'spacetraveler-tour.html',
+							'controlpanel-video.html',
+						  ],
 		'3d/planetarium/css': [ 'controlstyle.css', 'text.css' ],
 		'3d/planetarium/js': [ 'planetarium.min.js', 'screenfull.min.js' ],
 		'3d/planetarium/js/three.js': [ '../../js/three.js/Detector.js' ],
@@ -44,7 +46,9 @@ fs.mkdirs( destDir, function ( err ) {
 								   'neptunemap.jpg', 'canismajor.png',
 								   'dogtooth-55-50.png' ],
 		'3d/planetarium/videos': [ 'stargazer-basics.mkv', 'stargazer-eclipse.mkv',
-								   'space-travel-basics.mkv', 'space-travel-tour.mkv' ]
+								   'space-travel-basics.mkv', 'space-travel-tour.mkv',
+								   'controlpanel.mkv',
+								 ]
 	};
 
 	function copyFiles( err ) {

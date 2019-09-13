@@ -249,7 +249,7 @@ class Viewer {
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
 
-		if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
+		if ( mode === 'st' && Math.abs( elevation ) > 89.8 && roll === 0 ) {
 
 			// A hack to prevent roll from getting lumped into
 			// rotation in gimbal lock situation.
