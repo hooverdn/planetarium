@@ -540,7 +540,7 @@ class Geometry {
 	}
 
 	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
-							 entityLists, posFn, lineFn, radiusFn, logs ) {
+							 entityLists, posFn, lineFn, radiusFn, heightFn, logs ) {
 
 		let center = new Vector3();
 		center.copy( thisEntity.getPosition() );
@@ -609,7 +609,11 @@ class Geometry {
 					let increm;
 					if ( hasLine ) {
 
-						increm = 1 / line.distanceToLineSquared( otherLine );
+						increm = 1 / Math.max(
+							0,
+							line.distanceToLineSquared( otherLine )
+								- heightFn( entity ) - heightFn( thisEntity )
+						);
 						// if ( logs ) {
 
 						// 	if ( entity.desigNo === '78' ) {

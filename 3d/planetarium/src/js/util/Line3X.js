@@ -200,9 +200,6 @@ Line3X.prototype.distanceToLineSquared = function () {
 	return function ( line ) {
 
 		this.lineClosestPoints( line, true, true, thatTarget, thisTarget );
-		let nearest = new Vector3();
-		this.closestPointToPoint( thisTarget, true, nearest );
-		line.closestPointToPoint( thatTarget, true, nearest );
 		return thisTarget.distanceToSquared( thatTarget );
 
 	};

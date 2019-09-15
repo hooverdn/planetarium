@@ -83,6 +83,12 @@ class ShadowStar {
 
 	}
 
+	getLabelHeight() {
+
+		return this.label.labelMesh.height;
+
+	}
+
 	getShortName() {
 
 		return this.planet.getShortName();
@@ -129,16 +135,16 @@ class ShadowStar {
 
 		ShadowStar.allShadows = [];
 		let allShadows = ShadowStar.allShadows;
-		allShadows.push( new ShadowStar( planets.sun, camera ) );
-		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
-		allShadows.push( new ShadowStar( planets.saturn, camera ) );
-		allShadows.push( new ShadowStar( planets.earth, camera ) );
-		allShadows.push( new ShadowStar( planets.moon, camera ) );
-		allShadows.push( new ShadowStar( planets.venus, camera ) );
-		allShadows.push( new ShadowStar( planets.mars, camera ) );
 		allShadows.push( new ShadowStar( planets.mercury, camera ) );
-		allShadows.push( new ShadowStar( planets.uranus, camera ) );
+		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
 		allShadows.push( new ShadowStar( planets.neptune, camera ) );
+		allShadows.push( new ShadowStar( planets.saturn, camera ) );
+		allShadows.push( new ShadowStar( planets.uranus, camera ) );
+		allShadows.push( new ShadowStar( planets.earth, camera ) );
+		allShadows.push( new ShadowStar( planets.venus, camera ) );
+		allShadows.push( new ShadowStar( planets.moon, camera ) );
+		allShadows.push( new ShadowStar( planets.mars, camera ) );
+		allShadows.push( new ShadowStar( planets.sun, camera ) );
 
 		LabeledStar.shadows =
 			allShadows.filter( shadow => shadow.planet !== planets.moon );
@@ -210,6 +216,7 @@ class ShadowStar {
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
 			( entity => entity.getRadius() ),
+			( entity => ( entity.getLabelHeight() / 2 ) ),
 			false
 		);
 

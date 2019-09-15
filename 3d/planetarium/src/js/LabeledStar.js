@@ -69,6 +69,12 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
+	getLabelHeight() {
+
+		return this.label.labelMesh.height;
+
+	}
+
 	setLabelPosition( zoom, lookAtPos, up ) {
 
 		let unitVtr = v3tmp;
@@ -330,6 +336,7 @@ class LabeledStar extends DecoratedStar {
 			( ( star, vtr ) => vtr.copy( star.getPosition() ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
 			( entity => entity.getRadius() ),
+			( entity => ( entity.getLabelHeight() / 2 ) ),
 			ourStar //false //this.desigNo === '77'
 		);
 
@@ -659,27 +666,40 @@ class LabeledStar extends DecoratedStar {
 		}
 		if ( needAdjust ) {
 
-			for ( let jdx = 0; jdx < 2; jdx ++ ) {
+			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
-				for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+				let shadow = LabeledStar.shadows[ idx ];
 
-					let shadow = LabeledStar.shadows[ idx ];
+				if ( shadow.planet === viewer.homePlanet ||
+					 ( shadow.planet.name === 'Sun' &&
+					   viewer.homePlanet.isInnerPlanet() ) ) {
 
-					if ( shadow.planet === viewer.homePlanet ||
-						 ( shadow.planet.name === 'Sun' &&
-						   viewer.homePlanet.isInnerPlanet() ) ) {
-
-						shadow.setLabelVisibility( false );
-						continue;
-
-					}
-					shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
-					shadow.setLabelVisibility();
-					shadow.setStarLabelVisible( true );
+					shadow.setLabelVisibility( false );
+					continue;
 
 				}
+				shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
+				shadow.setLabelVisibility();
+				shadow.setStarLabelVisible( true );
 
 			}
+			// for ( let idx = LabeledStar.shadows.length - 1; idx >= 0; idx -- ) {
+
+			// 	let shadow = LabeledStar.shadows[ idx ];
+
+			// 	if ( shadow.planet === viewer.homePlanet ||
+			// 		 ( shadow.planet.name === 'Sun' &&
+			// 		   viewer.homePlanet.isInnerPlanet() ) ) {
+
+			// 		shadow.setLabelVisibility( false );
+			// 		continue;
+
+			// 	}
+			// 	shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
+			// 	shadow.setLabelVisibility();
+			// 	shadow.setStarLabelVisible( true );
+
+			// }
 
 		}
 
@@ -775,26 +795,39 @@ class LabeledStar extends DecoratedStar {
 		}
 		if ( needAdjust ) {
 
-			for ( let jdx = 0; jdx < 2; jdx ++ ) {
+			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
-				for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+				let shadow = LabeledStar.shadows[ idx ];
 
-					let shadow = LabeledStar.shadows[ idx ];
+				if ( shadow.planet === viewer.homePlanet ||
+					 ( shadow.planet.name === 'Sun' &&
+					   viewer.homePlanet.isInnerPlanet() ) ) {
 
-					if ( shadow.planet === viewer.homePlanet ||
-						 ( shadow.planet.name === 'Sun' &&
-						   viewer.homePlanet.isInnerPlanet() ) ) {
-
-						shadow.setLabelVisibility( false );
-						continue;
-
-					}
-					shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
-					shadow.setStarLabelVisible( true );
+					shadow.setLabelVisibility( false );
+					continue;
 
 				}
+				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
+				shadow.setStarLabelVisible( true );
 
 			}
+
+			// for ( let idx = LabeledStar.shadows.length - 1; idx >= 0; idx -- ) {
+
+			// 	let shadow = LabeledStar.shadows[ idx ];
+
+			// 	if ( shadow.planet === viewer.homePlanet ||
+			// 		 ( shadow.planet.name === 'Sun' &&
+			// 		   viewer.homePlanet.isInnerPlanet() ) ) {
+
+			// 		shadow.setLabelVisibility( false );
+			// 		continue;
+
+			// 	}
+			// 	shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
+			// 	shadow.setStarLabelVisible( true );
+
+			// }
 
 		}
 
