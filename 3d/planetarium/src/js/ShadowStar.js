@@ -191,7 +191,7 @@ class ShadowStar {
 
 		return ! label.lastPosition ||
 			 label.lastPosition.distanceToSquared( this.position ) >=
-				 0.00001 * this.position.lengthSq();
+				 0.000001 * this.position.lengthSq();
 
 	}
 
@@ -215,7 +215,7 @@ class ShadowStar {
 			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getRadius() ),
+			( entity => entity.getLabelRadius( zoom ) ),
 			( entity => ( entity.getLabelHeight() / 2 ) ),
 			false
 		);
@@ -231,13 +231,30 @@ class ShadowStar {
 			candIdx = ( candIdx + 1 ) % slices;
 			cand = candIdx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2 < 0.85 * val ) {
+			if ( val2 < 0.95 * val ) {
 
 				this.index = candIdx;
 				start = cand;
 				val = val2;
 
 			}
+
+		}
+		// second stage
+		let subdiv = 11;
+		let half = subdiv / 2;
+		let step = ( 2 * Math.PI ) / ( subdiv * slices );
+		cand = start - half * step;
+		for ( let idx = 0; idx < subdiv; idx ++ ) {
+
+			let val2 = f( [ cand ] );
+			if ( val2 < 0.95 * val ) {
+
+				start = cand;
+				val = val2;
+
+			}
+			cand += step;
 
 		}
 
@@ -385,6 +402,14 @@ class ShadowStar {
 	getRadius() {
 
 		return this.radius;
+
+	}
+
+	getLabelRadius( zoom ) {
+
+		return this.radius
+			+ this.label.labelMesh.radius
+			* LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 

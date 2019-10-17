@@ -70,8 +70,8 @@ class ConstellationLabel extends StarLabel {
 			// Starting from the far edge of the star prevents putting
 			// labels on the opposite sides of close doubles.
 			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.vtr ).multiplyScalar( - labelRadius );
-			line.end.copy( this.vtr ).multiplyScalar( labelRadius );
+			line.start.copy( this.vtr ).multiplyScalar( - labelRadius / 2 );
+			line.end.copy( this.vtr ).multiplyScalar( labelRadius / 2 );
 			line.start.add( this.getPosition() );
 			line.end.add( this.getPosition() );
 			this.labelMesh.localToWorld( line.start );
@@ -83,10 +83,20 @@ class ConstellationLabel extends StarLabel {
 
 	}
 
-	getRadius() {
+	getRadius( zoom ) {
 
+		zoom = zoom || 1.0;
+		const labelRadius =
+			  this.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / this.scaleFactor;
 		// shouldn't zoom come in here?
-		return this.labelMesh.radius;
+		// Over 2 because, for now, the position is always in the middle.
+		return labelRadius / 2;
+
+	}
+
+	getLabelRadius( zoom ) {
+
+		return this.getRadius( zoom );
 
 	}
 
