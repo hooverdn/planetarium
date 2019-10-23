@@ -24,6 +24,7 @@
 
 import {
 	Line3,
+	Plane,
 	Vector2,
 	Vector3,
 } from 'three';
@@ -539,11 +540,151 @@ class Geometry {
 
 	}
 
+	// static averageAngles( angle1, angle2 ) {
+
+	// 	console.log( angle1 );
+	// 	console.log( angle2 );
+	// 	if ( angle2.angle < angle1.angle ) {
+
+	// 		angle2.angle += 2 * Math.PI;
+
+	// 	}
+
+	// 	let angle =
+	// 		( angle1.angle * angle1.distance + angle2.angle * angle2.distance )
+	// 		/ ( angle1.distance + angle2.distance );
+	// 	// let angleB = ( angle1.angle + angle2.angle ) / 2;
+	// 	// let angle = ( ( angleA + angleB ) / 2 ) % ( 2 * Math.PI );
+	// 	console.log( angle );
+	// 	return angle;
+
+	// }
+
+	// /**
+	//  *  Return the largest interval between successive values in an
+	//  *  array of increasing angles, in radians, between 0 and 2&pi;,
+	//  *  including the interval between <code>angles[ angles.length - 1 ]</code>
+	//  *  and <code>angles[ 0 ] + 2 * Math.PI</code>.
+	//  *
+	//  *  @param angles - an increasing array of nonnegative numbers smaller
+	//  *         than <code>2 * Math.PI</code>.
+	//  */
+	// static bestAngle( angles ) {
+
+	// 	if ( angles.length === 0 ) return 0;
+	// 	if ( angles.length === 1 ) {
+
+	// 		return ( angles[ 0 ].angle + Math.PI ) % ( 2 * Math.PI );
+
+	// 	}
+
+	// 	let max = angles.length - 1;
+	// 	let interval = 0;
+	// 	let index = 0;
+	// 	let newInterval;
+
+	// 	for ( let idx = 0; idx < max; idx ++ ) {
+
+	// 		if ( angles[ idx ].name !== angles[ idx + 1 ].name ) {
+
+	// 			newInterval = angles[ idx + 1 ].angle - angles[ idx ].angle;
+	// 			if ( newInterval > interval ) {
+
+	// 				interval = newInterval;
+	// 				index = idx;
+
+	// 			}
+
+	// 		}
+
+	// 	}
+	// 	if ( angles[ 0 ].name !== angles[ max ].name ) {
+
+	// 		newInterval = angles[ 0 ].angle + 2 * Math.PI - angles[ max ].angle;
+	// 		if ( newInterval > interval ) {
+
+	// 			index = max;
+
+	// 		}
+
+	// 	}
+	// 	return Geometry.averageAngles(
+	// 		angles[ index ],
+	// 		angles[ ( index + 1 ) % angles.length ]
+	// 	);
+
+	// }
+
+	// static angleInPlane( normal, xVtr, yVtr, vtr ) {
+
+	// 	let planar = vtr.clone().projectOnPlane( normal );
+	// 	if ( planar.lengthSq() < 0.0000001 ) return 0;
+
+	// 	let theta = xVtr.angleTo( planar );
+
+	// 	return planar.dot( yVtr ) >= 0 ? theta : 2 * Math.PI - theta;
+
+	// }
+
+	// static furthestAngle( thisEntity, xVtr, yVtr, entityLists,
+	// 					  posFn, labelRadiusFn ) {
+
+	// 	let thisPos = new Vector3();
+	// 	posFn( thisEntity, thisPos );
+	// 	let thisNormal = thisPos.clone().normalize();
+	// 	let thisLabelRadius = labelRadiusFn( thisEntity );
+	// 	let angles = [];
+	// 	let diff = new Vector3();
+	// 	let thatPos = new Vector3();
+
+	// 	console.log( thisEntity.name );
+	// 	for ( var idx = 0; idx < entityLists.length; idx ++ ) {
+
+	// 		let entityList = entityLists[ idx ];
+	// 		for ( var jdx = 0; jdx < entityList.length; jdx ++ ) {
+
+	// 			let entity = entityList[ jdx ];
+	// 			if ( entity != thisEntity ) {
+
+	// 				posFn( entity, thatPos );
+	// 				let labelRadius = labelRadiusFn( entity );
+	// 				let dist = thisPos.distanceTo( thatPos );
+	// 				if ( dist < 1.5 * ( thisLabelRadius + labelRadius ) ) {
+
+	// 					diff.copy( thatPos ).sub( thisPos );
+	// 					let angle = Geometry.angleInPlane( thisNormal, xVtr, yVtr, diff );
+	// 					angles.push( { angle: angle, distance: dist, name: entity.name } );
+	// 					if ( entity.label.theta ) {
+
+	// 						angles.push( { angle: entity.label.theta,
+	// 									   distance: dist, name:
+	// 									   entity.name } );
+
+	// 					}
+
+	// 				}
+
+	// 			}
+
+	// 		}
+
+	// 	}
+	// 	angles.sort( ( x, y ) => x.angle - y.angle );
+	// 	return Geometry.bestAngle( angles );
+
+	// }
+
 	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
 							 entityLists, posFn, lineFn, radiusFn, heightFn, logs ) {
 
 		let center = new Vector3();
-		center.copy( thisEntity.getPosition() );
+		//center.copy( thisEntity.getPosition() );
+		posFn( thisEntity, center );
+		let normal = center.clone();
+		let thisLen = normal.length();
+		normal.divideScalar( thisLen );
+		let thisPlane = new Plane( normal, - thisLen );
+
 		//let worldCenter = new Vector3().copy( center );
 		//thisEntity.localToWorld( worldCenter );
 		let vtr = new Vector3();
@@ -586,11 +727,13 @@ class Geometry {
 
 			line.start.copy( tmp2 );
 			line.end.copy( tmp1 );
+			line.projectOnPlane( thisPlane );
 
 			if ( logs ) console.log( 'line', Utils.vectorToString( tmp2 ),
 									 Utils.vectorToString( tmp1 ) );
 
-			let val = 0;
+			let val1 = 0;
+			let val2 = 0;
 
 			// XXX: skip constellation labels for now
 			for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
@@ -606,14 +749,18 @@ class Geometry {
 					// 	 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 /*10*/ ) continue;
 
 					let hasLine = lineFn( entity, otherLine );
-					let increm;
+					let increm1, increm2;
 					if ( hasLine ) {
 
-						increm = 1 / Math.max(
+						otherLine.projectOnPlane( thisPlane );
+						let distSq = line.distanceToLineSquared( otherLine );
+						//console.log( distSq );
+						increm1 = 1 / Math.max(
 							0,
-							line.distanceToLineSquared( otherLine )
-								- heightFn( entity ) - heightFn( thisEntity )
+							distSq - heightFn( entity ) - heightFn( thisEntity )
 						);
+						increm2 = 1 / distSq;
+
 						// if ( logs ) {
 
 						// 	if ( entity.desigNo === '78' ) {
@@ -653,26 +800,28 @@ class Geometry {
 						let distance = Math.max( 0,
 												 nearest.distanceTo( pos ) -
 												 entity.getRadius() );
-						increm = 1 / ( distance * distance );
-						if ( logs ) console.log( entity.getShortName(), ' point increm ', increm );
+						increm1 = 1 / ( distance * distance );
+						increm2 = increm1;
+						if ( logs ) console.log( entity.getShortName(), ' point increm ', increm1 );
 						if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
 												 Utils.vectorToString( pos ),
 												 'nearest', Utils.vectorToString( nearest ),
-												 increm );
+												 increm1 );
 
 					}
 
 					// if, by chance, tmp1 coincided with the position,
 					// use Infinity instead of NaN.
-					val += isNaN( increm ) ? Infinity : increm;
+					val1 += isNaN( increm1 ) ? Infinity : increm1;
+					val1 += isNaN( increm1 ) ? Infinity : increm1;
 					//if ( logs ) console.log( 'val ' + val );
 
 				}
-				if ( logs ) console.log( theta, 'subtotal ', val );
+				if ( logs ) console.log( theta, 'subtotal ', val1 );
 
 			}
 
-			return val; // * ( strong ? 1.0e16 : 1.0e16 );
+			return [ val1, val2 ]; // * ( strong ? 1.0e16 : 1.0e16 );
 
 		};
 

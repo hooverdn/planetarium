@@ -83,9 +83,11 @@ class ShadowStar {
 
 	}
 
-	getLabelHeight() {
+	getLabelHeight( zoom ) {
 
-		return this.label.labelMesh.height;
+		zoom = zoom || 1.0;
+		return 0.5 * this.label.labelMesh.height
+			* LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
@@ -191,7 +193,7 @@ class ShadowStar {
 
 		return ! label.lastPosition ||
 			 label.lastPosition.distanceToSquared( this.position ) >=
-				 0.000001 * this.position.lengthSq();
+				 0.00000001 * this.position.lengthSq();
 
 	}
 
@@ -216,7 +218,7 @@ class ShadowStar {
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
 			( entity => entity.getLabelRadius( zoom ) ),
-			( entity => ( entity.getLabelHeight() / 2 ) ),
+			( entity => ( entity.getLabelHeight( zoom ) * 6.0 ) ),
 			false
 		);
 
@@ -231,7 +233,9 @@ class ShadowStar {
 			candIdx = ( candIdx + 1 ) % slices;
 			cand = candIdx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2 < 0.95 * val ) {
+			if ( val2[ 0 ] < 0.95 * val[ 0 ]
+				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+					  && val2[ 1 ] < 0.85 * val[ 1 ] ) ) {
 
 				this.index = candIdx;
 				start = cand;
@@ -248,7 +252,9 @@ class ShadowStar {
 		for ( let idx = 0; idx < subdiv; idx ++ ) {
 
 			let val2 = f( [ cand ] );
-			if ( val2 < 0.95 * val ) {
+			if ( val2[ 0 ] < 0.95 * val[ 0 ]
+				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+					  && val2[ 1 ] < 0.85 * val[ 1 ] ) ) {
 
 				start = cand;
 				val = val2;
@@ -354,7 +360,9 @@ class ShadowStar {
 
 			this.getWorldPosition( line.start );
 			line.end.copy( labelObj.vtr ).
-				multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius );
+				multiplyScalar( this.radius
+								+ labelObj.getPositionOffset()
+								+ labelRadius * 3.0 );
 			line.end.add( this.position );
 
 			return line;

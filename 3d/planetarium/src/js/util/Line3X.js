@@ -43,6 +43,23 @@ class Line3X extends Line3 {
 
 }
 
+Line3X.prototype.projectOnPlane = function () {
+
+	const target = new Vector3();
+
+	return function ( plane ) {
+
+		plane.projectPoint( this.start, target );
+		this.start.copy( target );
+
+		plane.projectPoint( this.end, target );
+		this.end.copy( target );
+
+	};
+
+}();
+
+
 // Really the same as closestPointToPoint, except that we change
 // the point and returm whether it has been moved.  Intended for
 // moving points on the line into the segment.
@@ -200,7 +217,11 @@ Line3X.prototype.distanceToLineSquared = function () {
 	return function ( line ) {
 
 		this.lineClosestPoints( line, true, true, thatTarget, thisTarget );
-		return thisTarget.distanceToSquared( thatTarget );
+		let distSq = thisTarget.distanceToSquared( thatTarget );
+		// console.log( //'this line', this, 'that line', line,
+		// 			 //'closest points', thisTarget, thatTarget,
+		// 			 'distance sq', distSq );
+		return distSq;
 
 	};
 
