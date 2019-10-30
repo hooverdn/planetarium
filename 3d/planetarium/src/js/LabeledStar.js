@@ -335,8 +335,8 @@ class LabeledStar extends DecoratedStar {
 			[ ConstellationLabel.labels, nearbyStars ],
 			( ( star, vtr ) => vtr.copy( star.getPosition() ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getRadius() ),
-			( entity => ( entity.getLabelHeight() / 2 ) ),
+			( entity => entity.getRadius( zoom ) ),
+			( entity => ( entity.getLabelHeight( zoom ) / 2 ) ),
 			ourStar //false //this.desigNo === '77'
 		);
 
@@ -358,7 +358,9 @@ class LabeledStar extends DecoratedStar {
 			let val2 = f( [ cand ] );
 
 			if ( ourStar ) console.log( idx, ' val = ', val2 );
-			if ( val2 < val ) {
+			if ( val2[ 0 ] < val[ 0 ]
+				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+					  && val2[ 1 ] < val[ 1 ] ) ) {
 
 				val = val2;
 				start = cand;
