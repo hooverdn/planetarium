@@ -100,7 +100,6 @@ class DecoratedStar extends Star {
 			color: 0xffffff,
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
-			lights: false,
 			side: FrontSide,
 		} );
 

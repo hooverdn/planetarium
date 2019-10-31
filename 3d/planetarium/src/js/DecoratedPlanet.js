@@ -42,7 +42,7 @@ import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
-import { createRingMaterial } from './RingedPlanet.js';
+import { createRingMaterial, createRingedPlanetMaterial } from './RingedPlanet.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -86,79 +86,17 @@ class DecoratedPlanet {
 		// find here?
 		this.albedoAdj = 0.4; //1.0;
 
-		let material;
-
-		if ( this.name === 'Sun' ) {
-
-			material = new MeshBasicMaterial( {
-				side: FrontSide,
-			} );
-
-		// } else if ( textures[ this.name ] && textures[ this.name ].normal ) {
-
-		// 	material = new MeshPhongMaterial( {
-		// 		side: FrontSide,
-		// 		emissive: 0x010101,
-		// 		emissiveIntensity: 0.1,
-		// 		shininess: 0,
-		// 		reflectivity: 0,
-		// 	} );
-
-
-		} else if ( this.name === 'Moon' ) {
-
-			material = new MeshStandardMaterial( {
-				side: FrontSide,
-				emissive: 0x010101,
-				emissiveIntensity: 0.01,
-				roughness: 1.0,
-				metalness: 0.0,
-			} );
-
-		} else {
-
-			material = new MeshStandardMaterial( {
-				side: FrontSide,
-				roughness: 1.0,
-				metalness: 0.0,
-			} );
-
-		}
-
-		this.mesh = new Mesh( planetGeom, material );
-		switch ( this.name ) {
-
-		case 'Earth':
-		case 'Saturn':
-		case 'Moon':
-			//this.mesh.castShadow = true;
-			//this.mesh.receiveShadow = true;
-			break;
-
-		default:
-			break;
-
-		}
-		this.mesh.planet = this;
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
 		this.posGroup = new Group(); // position group
 		this.posGroup.name = this.name + '_position_group';
 		this.posGroup.add( this.group );
-		this.group.add( this.mesh );
 
-		if ( this.planet.rings ) {
+		this.createPlanetMesh();
 
-			this.createRingMesh( this.group );
-
-		}
 		this.spherical = new Spherical();
 
 		this.meanDistance = this.planet.meanDistance * unit;
-
-		this.updateRadius();
-
-		this.tryLoadTexture();
 
 		if ( parent ) {
 
@@ -331,7 +269,7 @@ class DecoratedPlanet {
 				break;
 
 			case 'natural':
-				if ( this.hasTexture() ) { //return; // successfully set texture
+				if ( this.setTexture() ) { //return; // successfully set texture
 
 					color = new Color( 0x7f7f7f );
 
@@ -351,11 +289,11 @@ class DecoratedPlanet {
 
 	}
 
-	hasTexture() {
+	setTexture() {
 
 		if ( this.textureData ) {
 
-			if ( ! this.mesh.material.texture ) {
+			if ( ! this.mesh.material.map ) {
 
 				this.mesh.material.map = this.textureData.texture;
 
@@ -619,107 +557,259 @@ class DecoratedPlanet {
 
 	}
 
-	tryLoadTexture() {
+	loadTextures( loader, textureRecord, ringAlphaMap ) {
 
-		const textureRecord = textures[ this.name ];
-		if ( textureRecord ) {
+		const self = this;
+		if ( textureRecord.normal ) {
 
-			const loader = new TextureLoader();
-			const self = this;
-			loader.load(
-				textureRecord.path,
+			loader.load( textureRecord.normal,
+						 // onload
+						 function ( normalMap ) {
 
-				// onload
-				function ( texture ) {
+							 self.loadMapTexture( loader, textureRecord,
+												  ringAlphaMap, normalMap );
 
-					self.textureData = { texture: texture,
-										 rotationDegrees: textureRecord.rotationDegrees };
-					self.albedoAdj = textureRecord.albedoAdj;
+						 },
+						 function ( progress ) {
 
-					self.updateRadius();
+							 console.log( 'Loading for ' + self.name +
+										  ', total ' + progress.total +
+										  ', loaded ' + progress.total );
 
+						 },
+						 // onerror
+						 function ( error ) {
 
-					if ( textureRecord.normal ) {
+							 console.log( 'error loading ' +
+										  textureRecord.normal + ': ' +
+										  JSON.stringify( error ) );
 
-						console.log( 'try loading normal map' );
-						loader.load( textureRecord.normal,
-									 function ( normalMap ) {
+						 }
+					   );
 
-										 console.log( 'loaded normal map' );
-										 self.textureData.normal = normalMap;
-										 self.updateRadius();
+		} else {
 
-									 },
-									 function ( progress ) {
-
-										 console.log( 'Loading for ' + self.name +
-													  ', total ' + progress.total +
-													  ', loaded ' + progress.total );
-
-									 },
-									 // onerror
-									 function ( error ) {
-
-										 console.log( 'error loading ' +
-													  textureRecord.normal + ': ' +
-													  JSON.stringify( error ) );
-
-									 }
-
-								   );
-
-					}
-
-				},
-
-				// onprogress
-				function ( progress ) {
-
-					console.log( 'Loading for ' + self.name +
-								 ', total ' + progress.total +
-								 ', loaded ' + progress.total );
-
-				},
-
-				// onerror
-				function ( error ) {
-
-					console.log( 'error ' + JSON.stringify( error ) );
-
-				}
-			);
+			this.loadMapTexture( loader, textureRecord, ringAlphaMap );
 
 		}
-		return !! textureRecord;
 
 	}
 
-	createRingMesh( group ) {
+	loadMapTexture( loader, textureRecord, ringAlphaMap, normalMap ) {
 
-		const ringGeom = new RingBufferGeometry(
-			this.planet.rings.innerRadius * unit,
-			this.planet.rings.outerRadius * unit,
-			180, 1
-		);
+		const self = this;
+		loader.load(
+			textureRecord.path,
 
-		var uvs = ringGeom.attributes.uv.array;
+			// onload
+			function ( map ) {
 
-		// loop and initialization taken from RingBufferGeometry
-		var phiSegments = ringGeom.parameters.phiSegments || 8;
-		var thetaSegments = ringGeom.parameters.thetaSegments || 8;
+				self.textureData = { texture: map,
+									 rotationDegrees: textureRecord.rotationDegrees };
+				self.albedoAdj = textureRecord.albedoAdj;
 
-		for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
+				let material;
+				if ( self.planet.rings ) {
 
-			for ( var i = 0; i <= thetaSegments; i ++ ) {
+					material = createRingedPlanetMaterial( map,
+														   new Color( 0xffffff ),
+														   ringAlphaMap,
+														   normalMap );
 
-				uvs[ c ++ ] = 0.5;//i / thetaSegments,
-				uvs[ c ++ ] = j / phiSegments;
+				} else if ( normalMap ) {
 
-			}
+					material = new MeshStandardMaterial( {
+						side: FrontSide,
+						roughness: 1.0,
+						metalness: 0.0,
+						map: map,
+						normalMap: normalMap,
+					} );
+
+				} else {
+
+					material = new MeshStandardMaterial( {
+						side: FrontSide,
+						roughness: 1.0,
+						metalness: 0.0,
+						map: map,
+					} );
+
+				}
+				self.mesh = new Mesh( planetGeom, material );
+				if ( self.planet.rings ) {
+
+					self.mesh.onBeforeRender = function () {
+
+						let ringMeshWorldPosition = new THREE.Vector3();
+						let ringMeshWorldScale = new THREE.Vector3();
+						let lightWorldPosition = new THREE.Vector3();
+
+						return function ( renderer, scene, camera, geometry, material ) {
+
+							if ( self.ringMesh ) {
+
+								self.ringMesh.getWorldPosition( ringMeshWorldPosition );
+								self.ringMesh.getWorldScale( ringMeshWorldScale );
+								material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
+								material.uniforms.ringInnerRadius.value
+									= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+								material.uniforms.ringOuterRadius.value
+									= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+
+							}
+
+							if ( planets.sun && planets.sun.mesh ) {
+
+								planets.sun.mesh.getWorldPosition( lightWorldPosition );
+								material.uniforms.sunCenter.value.copy( lightWorldPosition );
+
+							}
+							if ( self.northPole ) {
+
+								material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
+
+							}
+							material.uniformsNeedUpdate = true;
+
+						};
+
+					}();
+
+				}
+				self.mesh.planet = self;
+				self.group.add( self.mesh );
+				self.updateRadius();
+
+			} );
+
+	}
+
+	createPlanetMesh() {
+
+		let material;
+
+		if ( this.name === 'Sun' ) {
+
+			material = new MeshBasicMaterial( {
+				side: FrontSide,
+			} );
+
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+			return;
 
 		}
 
-		this.createRingMaterialOuter( ringGeom, group );
+		const textureRecord = textures[ this.name ];
+		if ( ! textureRecord ) {
+
+			material = new MeshStandardMaterial( {
+				side: FrontSide,
+				roughness: 1.0,
+				metalness: 0.0,
+			} );
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+			return;
+
+		}
+
+		this.mesh = new Mesh( planetGeom, material );
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+
+		const loader = new TextureLoader();
+		this.loadRingTextures( textureRecord, loader );
+
+	}
+
+	loadRingTextures( textureRecord, loader ) {
+
+		const self = this;
+		const rings = textureRecord.rings;
+		if ( rings ) {
+
+			loader.load( rings.map, function ( map ) {
+
+				loader.load( rings.alphaMap, function ( alphaMap ) {
+
+					let material = createRingMaterial( map, alphaMap, new Color( 0xffffff ) );
+
+					const ringGeom = new RingBufferGeometry(
+						self.planet.rings.innerRadius * unit,
+						self.planet.rings.outerRadius * unit,
+						180, 1
+					);
+
+					var uvs = ringGeom.attributes.uv.array;
+
+					// loop and initialization taken from RingBufferGeometry
+					var phiSegments = ringGeom.parameters.phiSegments || 8;
+					var thetaSegments = ringGeom.parameters.thetaSegments || 8;
+
+					for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
+
+						for ( var i = 0; i <= thetaSegments; i ++ ) {
+
+							uvs[ c ++ ] = 0.5;//i / thetaSegments,
+							uvs[ c ++ ] = j / phiSegments;
+
+						}
+
+					}
+
+					self.ringMesh = new Mesh( ringGeom, material );
+					//mesh.castShadow = true;
+					//mesh.receiveShadow = true;
+					self.ringMesh.rotation.x = Math.PI / 2;
+					self.ringMesh.onBeforeRender = function () {
+
+						let planetWorldPosition = new THREE.Vector3();
+						let planetWorldScale = new THREE.Vector3();
+						let lightWorldPosition = new THREE.Vector3();
+						return function ( renderer, scene, camera, geometry, material ) {
+
+							if ( self.mesh ) {
+
+								self.mesh.getWorldPosition( planetWorldPosition );
+								self.mesh.getWorldScale( planetWorldScale );
+								material.uniforms.planetCenter.value.copy( planetWorldPosition );
+								// Scale assumed same in all directions, though it actually isn't.
+								let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
+								material.uniforms.planetRadiusSq.value
+									= planetRadius * planetRadius;
+
+								if ( planets.sun && planets.sun.mesh ) {
+
+									planets.sun.mesh.getWorldPosition( lightWorldPosition );
+									material.uniforms.sunCenter.value.copy( lightWorldPosition );
+
+								}
+								material.uniformsNeedUpdate = true;
+
+							}
+
+						};
+
+					}();
+
+					self.group.add( self.ringMesh );
+					self.loadTextures( loader, textureRecord, alphaMap );
+
+				} );
+
+			} );
+
+		} else {
+
+			this.loadTextures( loader, textureRecord );
+
+		}
 
 	}
 
@@ -751,38 +841,6 @@ class DecoratedPlanet {
 
 				let material = createRingMaterial( map, alphaMap, color );
 
-				self.ringMesh = new Mesh( ringGeom, material );
-				//mesh.castShadow = true;
-				//mesh.receiveShadow = true;
-				self.ringMesh.rotation.x = Math.PI / 2;
-				self.ringMesh.onBeforeRender = function () {
-
-					let planetWorldPosition = new THREE.Vector3();
-					let planetWorldScale = new THREE.Vector3();
-					let lightWorldPosition = new THREE.Vector3();
-					return function ( renderer, scene, camera, geometry, material ) {
-
-						self.mesh.getWorldPosition( planetWorldPosition );
-						self.mesh.getWorldScale( planetWorldScale );
-						material.uniforms.planetCenter.value.copy( planetWorldPosition );
-						// Scale assumed same in all directions, though it actually isn't.
-						let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
-						material.uniforms.planetRadiusSq.value
-							= planetRadius * planetRadius;
-
-						if ( planets.sun ) {
-
-							planets.sun.mesh.getWorldPosition( lightWorldPosition );
-							material.uniforms.sunCenter.value.copy( lightWorldPosition );
-
-						}
-						material.uniformsNeedUpdate = true;
-
-					};
-
-				}();
-
-				group.add( self.ringMesh );
 
 			} );
 

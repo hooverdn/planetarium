@@ -223,9 +223,9 @@ IncidentLight directLight;
 
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
-		// #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
-		// directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
-		// #endif
+		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
+		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
+		#endif
         lightFraction = distanceSqFromLine(vWorldPosition, sunCenter,
 		/*pointLights[ i ].position,*/
                                            planetCenter, planetRadiusSq);
@@ -346,7 +346,6 @@ IncidentLight directLight;
 `;
 
 
-
 function createRingMaterial( map, alphaMap, color ) {
 
 	let uniforms = THREE.UniformsUtils.merge( [
@@ -364,8 +363,8 @@ function createRingMaterial( map, alphaMap, color ) {
 			emissive: { value: new THREE.Color( 0x000000 ) },
 			diffuse: { value: new THREE.Color( 0xffffff ) },
 			opacity: { value: 1.0 },
-			metalness: { value: 0.5 },
-			roughness: { value: 0.5 },
+			roughness: { value: 1.0 },
+			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunCenter: { value: new THREE.Vector3() },
 			planetCenter: { value: new THREE.Vector3() },
@@ -425,11 +424,12 @@ uniform float roughness;
 uniform float metalness;
 uniform float opacity;
 varying vec3 vWorldPosition;
-uniform vec3 planetPole;
+uniform vec3 planetNorthPole;
 uniform vec3 planetCenter;
 uniform vec3 sunCenter;
 uniform float ringInnerRadius;
 uniform float ringOuterRadius;
+uniform sampler2D ringAlphaMap;
 float lightFraction;
 
 #ifdef TRANSPARENCY
@@ -494,16 +494,22 @@ varying vec3 vViewPosition;
 // discard intersection if it is on the other side of the planet.
 vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos ) {
 
-	vec3 direction = vec3( lightPos ) - pos;
-    if ( dot( direction, pos ) - dot( direction, center ) <= 0 )
-		 return vec3( center ); // sun on other size of planet
+	vec3 direction = lightPos - pos;
+    pos = pos - center;
+    lightPos = lightPos - center;
+    if ( dot( lightPos, pos ) <= 0.0 )
+		 return vec3( 0.0 ); // sun on other side of planet
 
 	float denom = dot( normal, direction );
-	if ( denom == 0 ) return vec3( center );
+	if ( denom == 0.0 ) return vec3( 0.0 );
 
-	float t = dot( normal, pos ) / denom;
+	float t = - dot( normal, pos ) / denom;
 
-	return vec3( direction ) * t + pos;
+    vec3 intersection = direction * t + pos;
+
+    if ( dot( lightPos, intersection ) < 0.0 ) return vec3( 0.0 );
+
+	return intersection;
 
 }
 
@@ -511,12 +517,14 @@ float computeLightFraction( in vec3 pole, in vec3 center, in vec3 pos, in vec3 l
                      float ringInner, float ringOuter ) {
 
     vec3 intersection = linePlaneIntersection( pole, center, pos, lightPos );
-    radius = length( intersection );
+    float radius = length( intersection );
     if ( radius < ringInner || radius > ringOuter ) return 1.0;
-
+    //if ( dot( pole, pos - center ) > radius ) return 1.0;
+	//return 0.0;
     float u = ( radius - ringInner ) / ( ringOuter - ringInner );
+	//return saturate( u / 2.0 );
 
-	vec4 texelColor = texture2D( map, vec2( 0.5, u ) );
+	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
 	texelColor = mapTexelToLinear( texelColor );
 
     return 1.0 - texelColor.g;
@@ -572,11 +580,11 @@ IncidentLight directLight;
 
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
-		// #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
-		// directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
-		// #endif
-        lightFraction = computeLightFraction(planetPole, planetCenter, wWorldPos, sunCenter,
-											 ringInnerRadius, ringOuterRadius );
+		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
+		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
+		#endif
+        lightFraction = computeLightFraction(planetNorthPole, planetCenter, vWorldPosition,
+											 sunCenter, ringInnerRadius, ringOuterRadius );
         directLight.color *= lightFraction;
 		//directLight.color = vec3( 0.0, 1.0, 0.0 );
 		RE_Direct( directLight, geometry, material, reflectedLight );
@@ -693,7 +701,67 @@ IncidentLight directLight;
 }
 `;
 
+function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
+
+	let uniforms = THREE.UniformsUtils.merge( [
+		THREE.UniformsLib.specularmap,
+		THREE.UniformsLib.envmap,
+		THREE.UniformsLib.aomap,
+		THREE.UniformsLib.lightmap,
+		THREE.UniformsLib.emissivemap,
+		THREE.UniformsLib.fog,
+		THREE.UniformsLib.lights,
+		{
+			map: { value: map },
+			ringAlphaMap: { value: ringAlphaMap },
+			color: { value: new THREE.Color( 0 ) }, //color },
+			emissive: { value: new THREE.Color( 0x000000 ) },
+			diffuse: { value: new THREE.Color( 0xffffff ) },
+			transparent: true,
+			opacity: { value: 1.0 },
+			roughness: { value: 1.0 },
+			metalness: { value: 0.0 },
+			uvTransform: { value: new THREE.Matrix3() },
+			sunCenter: { value: new THREE.Vector3() },
+			planetCenter: { value: new THREE.Vector3() },
+			planetNorthPole: { value: new THREE.Vector3() },
+			ringInnerRadius: { value: 1.0 },
+			ringOuterRadius: { value: 1.0 },
+		}
+	] );
+	uniforms.map.value.needsUpdate = true;
+	uniforms.ringAlphaMap.value.needsUpdate = true;
+
+
+	let defines = {
+		USE_UV: '',
+		USE_MAP: '',
+		DISTANCE: '',
+		NUM_POINT_LIGHTS: '1',
+		//FLAT_SHADED: '',
+		//PHYSICAL: '',
+		//TRANSPARENCY: '',
+		USE_LOGDEPTHBUF: '',
+		//USE_LOGDEPTHBUF_EXT: '',
+	};
+
+	const ringMaterial = new THREE.ShaderMaterial( {
+
+		defines: defines,
+		uniforms: uniforms,
+		side: THREE.FrontSide,
+		lights: true,
+
+		vertexShader: ringVertexShader,
+		fragmentShader: ringedPlanetFragmentShader
+
+	} );
+
+	return ringMaterial;
+
+}
 
 export {
-	createRingMaterial
+	createRingMaterial,
+	createRingedPlanetMaterial,
 };
