@@ -23,7 +23,8 @@
  */
 
 import * as THREE from 'three';
-import { webgl, getWebGLErrorMessage } from 'Detector';
+import * as DETECTOR from 'Detector';
+//var DETECTOR;
 import { ssettings, } from './SSettings.js';
 import SettingsControl, { time, } from './SettingsControl.js';
 import Bands from './Bands.js';
@@ -49,7 +50,7 @@ const xaxis = Utils.xaxis;
 
 let disableMouseEvents = false;
 
-let controlsElem = document.getElementById( 'controls' );
+let controlsElem = document ? document.getElementById( 'controls' ) : null;
 // to help export refresh()
 let refreshObj = { refresh: null };
 
@@ -81,6 +82,16 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 	isMobile = isMobileIn;
 	isApple = isAppleIn;
 	isAndroid = isAndroidIn;
+
+	DecoratedPlanet.loadTextures( function () {
+
+		init2( window );
+
+	} );
+
+}
+
+function init2( window ) {
 
 	let raycaster = new THREE.Raycaster();
 	let mouse = new THREE.Vector2();
@@ -968,9 +979,9 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
 }
 
-if ( ! webgl ) {
+if ( DETECTOR && ! DETECTOR.webgl ) {
 
-	let warning = getWebGLErrorMessage();
+	let warning = DETECTOR.getWebGLErrorMessage();
 	document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 }

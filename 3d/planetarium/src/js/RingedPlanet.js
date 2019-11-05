@@ -92,9 +92,10 @@ uniform float roughness;
 uniform float metalness;
 uniform float opacity;
 varying vec3 vWorldPosition;
-uniform vec3 planetCenter;
 uniform vec3 sunCenter;
-uniform float planetRadiusSq;
+uniform float sunRadius;
+uniform vec3 planetCenter;
+uniform float planetRadius;
 float lightFraction;
 
 #ifdef TRANSPARENCY
@@ -174,6 +175,78 @@ float distanceSqFromLine( in vec3 p, in vec3 q, in vec3 r, float radiusSq ) {
         return 1.0;
 }
 
+
+// Return t such that dot( ( 1 - t ) * start + t * end ), normal ) = c.
+float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3 end ) {
+
+	//vec3 direction = end - start;
+    //float denom = dot( normal, direction );
+
+    //if ( denom == 0.0 ) return 0.0;  // no solution unless dot( normal, start ) == c
+    return ( c - dot( normal, start ) ) / dot( normal, end - start);
+
+}
+
+// Given angle alpha, 0 <= alpha < 2*PI and radius r, return the area above an arc
+// subtended by angle alpha.
+float areaAboveArc( in float r, in float alpha, in float x, in float y ) {
+
+	float sectionArea = (alpha / 2.0) * r * r;
+	float triangleArea = x * y;
+
+	return sectionArea - triangleArea;
+
+}
+
+// Find the area of overlap of two circles of radii r1 and r2 with centers distance dist apart.
+float overlap( in float r1, in float r2, in float dist ) {
+
+	// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
+	// vec2( dist, 0 ).
+	if ( r2 - dist >= r1 ) return PI * r1 * r1;
+    else if ( r1 - dist >= r2 ) return PI * r2 * r2;
+
+    float x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
+    if ( x < - r1 || x > r1 || ( dist - x ) < -r2 || ( dist - x ) > r2 ) return 0.0;
+
+	float y = sqrt( r1 * r1 - x * x );
+	float alpha = acos( x / r1 );
+	float beta = acos( ( dist - x ) / r2 );
+
+	return areaAboveArc( r1, 2.0 * alpha, x, y ) + areaAboveArc( r2, 2.0 * beta, dist - x, y );
+
+}
+
+
+// Find the proportion of the sun disk eclipsed by the planet disk.
+// We assume that the planet is much closer than the sun so that
+// the whole disk of the planet is closer and the proportion of overlap
+// is the proportion of eclipse.
+float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
+	  		              in vec3 planetCenter, in float planetRadius ) {
+
+	// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
+	sunCenter = sunCenter - pos;
+	float sunDist = length( sunCenter );
+	sunCenter = sunCenter / sunDist;
+	sunRadius = sunRadius / sunDist;
+
+	planetCenter = planetCenter - pos;
+
+    float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
+    // unless planet and sun are in the same direction, there can't be any eclipse.
+    if ( t < 0.0 ) return 0.0;
+
+	planetCenter = t * planetCenter;
+	planetRadius = t * planetRadius;
+
+	float dist = length( sunCenter - planetCenter );
+
+    return overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
+
+}
+
+
 void main() {
 
 	#include <clipping_planes_fragment>
@@ -226,9 +299,9 @@ IncidentLight directLight;
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
 		#endif
-        lightFraction = distanceSqFromLine(vWorldPosition, sunCenter,
-		/*pointLights[ i ].position,*/
-                                           planetCenter, planetRadiusSq);
+        //lightFraction = distanceSqFromLine(vWorldPosition, sunCenter,
+        lightFraction = 1.0 - proportionEclipsed(vWorldPosition, sunCenter, sunRadius,
+                                           planetCenter, planetRadius);
         directLight.color *= lightFraction;
 		//directLight.color = vec3( 0.0, 1.0, 0.0 );
 		RE_Direct( directLight, geometry, material, reflectedLight );
@@ -367,8 +440,9 @@ function createRingMaterial( map, alphaMap, color ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunCenter: { value: new THREE.Vector3() },
+			sunRadius: { value: 0.0 },
 			planetCenter: { value: new THREE.Vector3() },
-			planetRadiusSq: { value: 0.0 },
+			planetRadius: { value: 0.0 },
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;
@@ -761,7 +835,68 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 
 }
 
+function createShadowedPlanetMaterial( map, color ) {
+
+	let uniforms = THREE.UniformsUtils.merge( [
+		THREE.UniformsLib.specularmap,
+		THREE.UniformsLib.envmap,
+		THREE.UniformsLib.aomap,
+		THREE.UniformsLib.lightmap,
+		THREE.UniformsLib.emissivemap,
+		THREE.UniformsLib.fog,
+		THREE.UniformsLib.lights,
+		{
+			map: { value: map },
+			color: { value: color },
+			emissive: { value: new THREE.Color( 0x000000 ) },
+			diffuse: { value: new THREE.Color( 0xffffff ) },
+			opacity: { value: 1.0 },
+			roughness: { value: 1.0 },
+			metalness: { value: 0.0 },
+			uvTransform: { value: new THREE.Matrix3() },
+			sunCenter: { value: new THREE.Vector3() },
+			sunRadius: { value: 0.0 },
+			planetCenter: { value: new THREE.Vector3() },
+			planetRadius: { value: 0.0 },
+		}
+	] );
+	uniforms.map.value.needsUpdate = true;
+
+	let defines = {
+		USE_UV: '',
+		USE_MAP: '',
+		DISTANCE: '',
+		NUM_POINT_LIGHTS: '1',
+		//FLAT_SHADED: '',
+		//PHYSICAL: '',
+		//TRANSPARENCY: '',
+		USE_LOGDEPTHBUF: '',
+		DOUBLE_SIDED: '',
+		//FLIP_SIDED: '',
+		//USE_LOGDEPTHBUF_EXT: '',
+	};
+
+	const ringMaterial = new THREE.ShaderMaterial( {
+
+		defines: defines,
+		uniforms: uniforms,
+		side: THREE.DoubleSide,
+		lights: true,
+		transparent: true,
+		opacity: 1.0,
+
+		vertexShader: ringVertexShader,
+		fragmentShader: ringFragmentShader
+
+	} );
+
+	return ringMaterial;
+
+}
+
+
 export {
 	createRingMaterial,
 	createRingedPlanetMaterial,
+	createShadowedPlanetMaterial,
 };

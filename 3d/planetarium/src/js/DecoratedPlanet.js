@@ -42,7 +42,11 @@ import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
-import { createRingMaterial, createRingedPlanetMaterial } from './RingedPlanet.js';
+import {
+	createRingMaterial,
+	createRingedPlanetMaterial,
+	createShadowedPlanetMaterial,
+} from './RingedPlanet.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -97,6 +101,8 @@ class DecoratedPlanet {
 		this.spherical = new Spherical();
 
 		this.meanDistance = this.planet.meanDistance * unit;
+
+		this.updateRadius();
 
 		if ( parent ) {
 
@@ -557,133 +563,214 @@ class DecoratedPlanet {
 
 	}
 
-	loadTextures( loader, textureRecord, ringAlphaMap ) {
+	// loadTextures( loader, textureRecord, ringAlphaMap ) {
 
-		const self = this;
-		if ( textureRecord.normal ) {
+	// 	const self = this;
+	// 	if ( textureRecord.normal ) {
 
-			loader.load( textureRecord.normal,
-						 // onload
-						 function ( normalMap ) {
+	// 		loader.load( textureRecord.normal,
+	// 					 // onload
+	// 					 function ( normalMap ) {
 
-							 self.loadMapTexture( loader, textureRecord,
-												  ringAlphaMap, normalMap );
+	// 						 self.loadMapTexture( loader, textureRecord,
+	// 											  ringAlphaMap, normalMap );
 
-						 },
-						 function ( progress ) {
+	// 					 },
+	// 					 function ( progress ) {
 
-							 console.log( 'Loading for ' + self.name +
-										  ', total ' + progress.total +
-										  ', loaded ' + progress.total );
+	// 						 console.log( 'Loading for ' + self.name +
+	// 									  ', total ' + progress.total +
+	// 									  ', loaded ' + progress.total );
 
-						 },
-						 // onerror
-						 function ( error ) {
+	// 					 },
+	// 					 // onerror
+	// 					 function ( error ) {
 
-							 console.log( 'error loading ' +
-										  textureRecord.normal + ': ' +
-										  JSON.stringify( error ) );
+	// 						 console.log( 'error loading ' +
+	// 									  textureRecord.normal + ': ' +
+	// 									  JSON.stringify( error ) );
 
-						 }
-					   );
+	// 					 }
+	// 				   );
 
-		} else {
+	// 	} else {
 
-			this.loadMapTexture( loader, textureRecord, ringAlphaMap );
+	// 		this.loadMapTexture( loader, textureRecord, ringAlphaMap );
 
-		}
+	// 	}
 
-	}
+	// }
 
-	loadMapTexture( loader, textureRecord, ringAlphaMap, normalMap ) {
+	// loadMapTexture( loader, textureRecord, ringAlphaMap, normalMap ) {
 
-		const self = this;
-		loader.load(
-			textureRecord.path,
+	// 	const self = this;
+	// 	loader.load(
+	// 		textureRecord.path,
 
-			// onload
-			function ( map ) {
+	// 		// onload
+	// 		function ( map ) {
 
-				self.textureData = { texture: map,
-									 rotationDegrees: textureRecord.rotationDegrees };
-				self.albedoAdj = textureRecord.albedoAdj;
+	// 			self.textureData = { texture: map,
+	// 								 rotationDegrees: textureRecord.rotationDegrees };
+	// 			self.albedoAdj = textureRecord.albedoAdj;
 
-				let material;
-				if ( self.planet.rings ) {
+	// 			let material;
+	// 			if ( self.planet.rings ) {
 
-					material = createRingedPlanetMaterial( map,
-														   new Color( 0xffffff ),
-														   ringAlphaMap,
-														   normalMap );
+	// 				material = createRingedPlanetMaterial( map,
+	// 													   new Color( 0xffffff ),
+	// 													   ringAlphaMap,
+	// 													   normalMap );
 
-				} else if ( normalMap ) {
+	// 			} else if ( normalMap ) {
 
-					material = new MeshStandardMaterial( {
-						side: FrontSide,
-						roughness: 1.0,
-						metalness: 0.0,
-						map: map,
-						normalMap: normalMap,
-					} );
+	// 				material = new MeshStandardMaterial( {
+	// 					side: FrontSide,
+	// 					roughness: 1.0,
+	// 					metalness: 0.0,
+	// 					map: map,
+	// 					normalMap: normalMap,
+	// 				} );
 
-				} else {
+	// 			} if ( self.name === 'Earth' || self.name === 'Moon' ) {
 
-					material = new MeshStandardMaterial( {
-						side: FrontSide,
-						roughness: 1.0,
-						metalness: 0.0,
-						map: map,
-					} );
+	// 				material = createShadowedPlanetMaterial( map, new Color( 0xffffff ) );
 
-				}
-				self.mesh = new Mesh( planetGeom, material );
-				if ( self.planet.rings ) {
+	// 			} else {
 
-					self.mesh.onBeforeRender = function () {
+	// 				material = new MeshStandardMaterial( {
+	// 					side: FrontSide,
+	// 					roughness: 1.0,
+	// 					metalness: 0.0,
+	// 					map: map,
+	// 				} );
 
-						let ringMeshWorldPosition = new THREE.Vector3();
-						let ringMeshWorldScale = new THREE.Vector3();
-						let lightWorldPosition = new THREE.Vector3();
+	// 			}
+	// 			self.mesh = new Mesh( planetGeom, material );
+	// 			if ( self.planet.rings ) {
 
-						return function ( renderer, scene, camera, geometry, material ) {
+	// 				self.mesh.onBeforeRender = function () {
 
-							if ( self.ringMesh ) {
+	// 					let ringMeshWorldPosition = new THREE.Vector3();
+	// 					let ringMeshWorldScale = new THREE.Vector3();
+	// 					let lightWorldPosition = new THREE.Vector3();
 
-								self.ringMesh.getWorldPosition( ringMeshWorldPosition );
-								self.ringMesh.getWorldScale( ringMeshWorldScale );
-								material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
-								material.uniforms.ringInnerRadius.value
-									= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
-								material.uniforms.ringOuterRadius.value
-									= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+	// 					return function ( renderer, scene, camera, geometry, material ) {
 
-							}
+	// 						if ( self.ringMesh ) {
 
-							if ( planets.sun && planets.sun.mesh ) {
+	// 							self.ringMesh.getWorldPosition( ringMeshWorldPosition );
+	// 							self.ringMesh.getWorldScale( ringMeshWorldScale );
+	// 							material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
+	// 							material.uniforms.ringInnerRadius.value
+	// 								= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+	// 							material.uniforms.ringOuterRadius.value
+	// 								= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
 
-								planets.sun.mesh.getWorldPosition( lightWorldPosition );
-								material.uniforms.sunCenter.value.copy( lightWorldPosition );
+	// 						}
 
-							}
-							if ( self.northPole ) {
+	// 						if ( planets.sun && planets.sun.mesh ) {
 
-								material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
+	// 							planets.sun.mesh.getWorldPosition( lightWorldPosition );
+	// 							material.uniforms.sunCenter.value.copy( lightWorldPosition );
 
-							}
-							material.uniformsNeedUpdate = true;
+	// 						}
+	// 						if ( self.northPole ) {
 
-						};
+	// 							material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
 
-					}();
+	// 						}
+	// 						material.uniformsNeedUpdate = true;
 
-				}
-				self.mesh.planet = self;
-				self.group.add( self.mesh );
-				self.updateRadius();
+	// 					};
 
-			} );
+	// 				}();
 
-	}
+	// 			} else if ( self.planet.name === 'Earth' ) {
+
+	// 				self.mesh.onBeforeRender = function () {
+
+	// 					let moonMeshWorldPosition = new THREE.Vector3();
+	// 					let moonMeshWorldScale = new THREE.Vector3();
+	// 					let sunWorldPosition = new THREE.Vector3();
+	// 					let sunWorldScale = new THREE.Vector3();
+
+	// 					return function ( renderer, scene, camera, geometry, material ) {
+
+	// 						if ( planets.moon && planets.moon.mesh ) {
+
+	// 							let moonMesh = planets.moon.mesh;
+	// 							moonMesh.getWorldPosition( moonMeshWorldPosition );
+	// 							moonMesh.getWorldScale( moonMeshWorldScale );
+	// 							material.uniforms.planetCenter.value.copy( moonMeshWorldPosition );
+	// 							material.uniforms.planetRadius.value
+	// 								= moonMeshWorldScale.x * moonMesh.geometry.parameters.radius;
+
+	// 						}
+
+	// 						if ( planets.sun && planets.sun.mesh ) {
+
+	// 							let sunMesh = planets.sun.mesh;
+	// 							sunMesh.getWorldPosition( sunWorldPosition );
+	// 							material.uniforms.sunCenter.value.copy( sunWorldPosition );
+	// 							sunMesh.getWorldScale( sunWorldScale );
+	// 							material.uniforms.sunRadius.value =
+	// 								sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+	// 						}
+	// 						material.uniformsNeedUpdate = true;
+
+	// 					};
+
+	// 				}();
+
+	// 			} else if ( self.planet.name === 'Moon' ) {
+
+	// 				self.mesh.onBeforeRender = function () {
+
+	// 					let earthMeshWorldPosition = new THREE.Vector3();
+	// 					let earthMeshWorldScale = new THREE.Vector3();
+	// 					let sunWorldPosition = new THREE.Vector3();
+	// 					let sunWorldScale = new THREE.Vector3();
+
+	// 					return function ( renderer, scene, camera, geometry, material ) {
+
+	// 						if ( planets.earth && planets.earth.mesh ) {
+
+	// 							let earthMesh = planets.earth.mesh;
+	// 							earthMesh.getWorldPosition( earthMeshWorldPosition );
+	// 							earthMesh.getWorldScale( earthMeshWorldScale );
+	// 							material.uniforms.planetCenter.value.copy( earthMeshWorldPosition );
+	// 							material.uniforms.planetRadius.value
+	// 								= earthMeshWorldScale.x * earthMesh.geometry.parameters.radius;
+
+	// 						}
+
+	// 						if ( planets.sun && planets.sun.mesh ) {
+
+	// 							let sunMesh = planets.sun.mesh;
+	// 							sunMesh.getWorldPosition( sunWorldPosition );
+	// 							material.uniforms.sunCenter.value.copy( sunWorldPosition );
+	// 							sunMesh.getWorldScale( sunWorldScale );
+	// 							material.uniforms.sunRadius.value =
+	// 								sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+	// 						}
+	// 						material.uniformsNeedUpdate = true;
+
+	// 					};
+
+	// 				}();
+
+	// 			}
+
+	// 			self.mesh.planet = self;
+	// 			self.group.add( self.mesh );
+	// 			self.updateRadius();
+
+	// 		} );
+
+	// }
 
 	createPlanetMesh() {
 
@@ -703,8 +790,8 @@ class DecoratedPlanet {
 
 		}
 
-		const textureRecord = textures[ this.name ];
-		if ( ! textureRecord ) {
+		this.textureData = textures[ this.name ];
+		if ( ! this.textureData ) {
 
 			material = new MeshStandardMaterial( {
 				side: FrontSide,
@@ -719,134 +806,251 @@ class DecoratedPlanet {
 
 		}
 
-		this.mesh = new Mesh( planetGeom, material );
-		this.mesh.planet = this;
-		this.group.add( this.mesh );
+		if ( this.textureData.rings ) {
 
-		const loader = new TextureLoader();
-		this.loadRingTextures( textureRecord, loader );
+			this.addRingedPlanetMeshes( this.textureData );
 
-	}
+		} else if ( this.textureData.shadowingPlanet ) {
 
-	loadRingTextures( textureRecord, loader ) {
-
-		const self = this;
-		const rings = textureRecord.rings;
-		if ( rings ) {
-
-			loader.load( rings.map, function ( map ) {
-
-				loader.load( rings.alphaMap, function ( alphaMap ) {
-
-					let material = createRingMaterial( map, alphaMap, new Color( 0xffffff ) );
-
-					const ringGeom = new RingBufferGeometry(
-						self.planet.rings.innerRadius * unit,
-						self.planet.rings.outerRadius * unit,
-						180, 1
-					);
-
-					var uvs = ringGeom.attributes.uv.array;
-
-					// loop and initialization taken from RingBufferGeometry
-					var phiSegments = ringGeom.parameters.phiSegments || 8;
-					var thetaSegments = ringGeom.parameters.thetaSegments || 8;
-
-					for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
-
-						for ( var i = 0; i <= thetaSegments; i ++ ) {
-
-							uvs[ c ++ ] = 0.5;//i / thetaSegments,
-							uvs[ c ++ ] = j / phiSegments;
-
-						}
-
-					}
-
-					self.ringMesh = new Mesh( ringGeom, material );
-					//mesh.castShadow = true;
-					//mesh.receiveShadow = true;
-					self.ringMesh.rotation.x = Math.PI / 2;
-					self.ringMesh.onBeforeRender = function () {
-
-						let planetWorldPosition = new THREE.Vector3();
-						let planetWorldScale = new THREE.Vector3();
-						let lightWorldPosition = new THREE.Vector3();
-						return function ( renderer, scene, camera, geometry, material ) {
-
-							if ( self.mesh ) {
-
-								self.mesh.getWorldPosition( planetWorldPosition );
-								self.mesh.getWorldScale( planetWorldScale );
-								material.uniforms.planetCenter.value.copy( planetWorldPosition );
-								// Scale assumed same in all directions, though it actually isn't.
-								let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
-								material.uniforms.planetRadiusSq.value
-									= planetRadius * planetRadius;
-
-								if ( planets.sun && planets.sun.mesh ) {
-
-									planets.sun.mesh.getWorldPosition( lightWorldPosition );
-									material.uniforms.sunCenter.value.copy( lightWorldPosition );
-
-								}
-								material.uniformsNeedUpdate = true;
-
-							}
-
-						};
-
-					}();
-
-					self.group.add( self.ringMesh );
-					self.loadTextures( loader, textureRecord, alphaMap );
-
-				} );
-
-			} );
+			this.addShadowedPlanetMesh( this.textureData );
 
 		} else {
 
-			this.loadTextures( loader, textureRecord );
+			this.addMesh( this.textureData );
 
 		}
 
 	}
 
-	createRingMaterialOuter( ringGeom, group ) {
+	addRingedPlanetMeshes( textureData ) {
 
-		// const material = new MeshStandardMaterial( {
-		// 	side: DoubleSide,
-		// 	transparent: true,
-		// 	opacity: 1.0,
-		// 	roughness: 1.0,
-		// 	metalness: 0.0,
-		// } );
+		const self = this;
+		// already checked that we have rings
+		const rings = textureData.rings;
 
-		const loader = new TextureLoader();
-		//const loader2 = new TextureLoader();
-		const rings = textures[ this.name ].rings;
-		let self = this;
-		let color = this.mesh.material.color;
-		// let uvs2 = new Float32Array( uvs.length );
-		// ringGeom.setAttribute(
-		// 	'uv2',
-		// 	ringGeom.attributes.uv
-		// 	//new THREE.BufferAttribute( uvs2, 2 ).copyVector2sArray( uvs )
-		// );
+		let ringMap = loadedTextures[ rings.map ];
+		let ringAlphaMap = loadedTextures[ rings.alphaMap ];
+		let ringMaterial = createRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ) );
 
-		loader.load( rings.map, function ( map ) {
+		const ringGeom = new RingBufferGeometry(
+			self.planet.rings.innerRadius * unit,
+			self.planet.rings.outerRadius * unit,
+			180, 1
+		);
 
-			loader.load( rings.alphaMap, function ( alphaMap ) {
+		var uvs = ringGeom.attributes.uv.array;
 
-				let material = createRingMaterial( map, alphaMap, color );
+		// loop and initialization taken from RingBufferGeometry
+		var phiSegments = ringGeom.parameters.phiSegments || 8;
+		var thetaSegments = ringGeom.parameters.thetaSegments || 8;
 
+		for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
 
-			} );
+			for ( var i = 0; i <= thetaSegments; i ++ ) {
 
-		} );
+				uvs[ c ++ ] = 0.5;//i / thetaSegments,
+				uvs[ c ++ ] = j / phiSegments;
+
+			}
+
+		}
+
+		self.ringMesh = new Mesh( ringGeom, ringMaterial );
+		//mesh.castShadow = true;
+		//mesh.receiveShadow = true;
+		self.ringMesh.rotation.x = Math.PI / 2;
+		self.ringMesh.onBeforeRender = function () {
+
+			let planetWorldPosition = new THREE.Vector3();
+			let planetWorldScale = new THREE.Vector3();
+			let sunWorldPosition = new THREE.Vector3();
+			let sunWorldScale = new THREE.Vector3();
+			return function ( renderer, scene, camera, geometry, material ) {
+
+				if ( self.mesh ) {
+
+					self.mesh.getWorldPosition( planetWorldPosition );
+					self.mesh.getWorldScale( planetWorldScale );
+					material.uniforms.planetCenter.value.copy( planetWorldPosition );
+					// Scale assumed same in all directions, though it actually isn't.
+					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
+					material.uniforms.planetRadius.value
+						= planetRadius;
+
+					if ( planets.sun && planets.sun.mesh ) {
+
+						let sunMesh = planets.sun.mesh;
+						sunMesh.getWorldPosition( sunWorldPosition );
+
+						material.uniforms.sunCenter.value.copy( sunWorldPosition );
+						sunMesh.getWorldScale( sunWorldScale );
+						material.uniforms.sunRadius.value =
+							sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+					}
+					material.uniformsNeedUpdate = true;
+
+				}
+
+			};
+
+		}();
+
+		this.group.add( self.ringMesh );
+
+		let map = loadedTextures[ textureData.path ];
+
+		let material = createRingedPlanetMaterial(
+			map,
+			new Color( 0xffffff ),
+			ringAlphaMap
+		);
+		this.mesh = new Mesh( planetGeom, material );
+		this.mesh.onBeforeRender = function () {
+
+			let ringMeshWorldPosition = new THREE.Vector3();
+			let ringMeshWorldScale = new THREE.Vector3();
+			let lightWorldPosition = new THREE.Vector3();
+
+			return function ( renderer, scene, camera, geometry, material ) {
+
+				if ( self.ringMesh ) {
+
+					self.ringMesh.getWorldPosition( ringMeshWorldPosition );
+					self.ringMesh.getWorldScale( ringMeshWorldScale );
+					material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
+					material.uniforms.ringInnerRadius.value
+						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+					material.uniforms.ringOuterRadius.value
+						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+
+				}
+
+				if ( planets.sun && planets.sun.mesh ) {
+
+					planets.sun.mesh.getWorldPosition( lightWorldPosition );
+					material.uniforms.sunCenter.value.copy( lightWorldPosition );
+
+				}
+				if ( self.northPole ) {
+
+					material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
+
+				}
+				material.uniformsNeedUpdate = true;
+
+			};
+
+		}();
+
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+		this.updateRadius();
 
 	}
+
+	addShadowedPlanetMesh( textureData ) {
+
+		let map = loadedTextures[ textureData.path ];
+		let material = createShadowedPlanetMaterial( map, new Color( 0xffffff ) );
+
+		this.mesh = new Mesh( planetGeom, material );
+		let shadowName = textureData.shadowingPlanet.toLowerCase();
+
+		this.mesh.onBeforeRender = function () {
+
+			let shadowingMeshWorldPosition = new THREE.Vector3();
+			let shadowingMeshWorldScale = new THREE.Vector3();
+			let sunWorldPosition = new THREE.Vector3();
+			let sunWorldScale = new THREE.Vector3();
+
+			return function ( renderer, scene, camera, geometry, material ) {
+
+				if ( planets.moon && planets.moon.mesh ) {
+
+					let shadowingMesh = planets[ shadowName ].mesh;
+					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
+					shadowingMesh.getWorldScale( shadowingMeshWorldScale );
+					material.uniforms.planetCenter.value.copy( shadowingMeshWorldPosition );
+					material.uniforms.planetRadius.value
+						= shadowingMeshWorldScale.x * shadowingMesh.geometry.parameters.radius;
+
+				}
+
+				if ( planets.sun && planets.sun.mesh ) {
+
+					let sunMesh = planets.sun.mesh;
+					sunMesh.getWorldPosition( sunWorldPosition );
+					material.uniforms.sunCenter.value.copy( sunWorldPosition );
+					sunMesh.getWorldScale( sunWorldScale );
+					material.uniforms.sunRadius.value =
+						sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+				}
+				material.uniformsNeedUpdate = true;
+
+			};
+
+		}();
+
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+		this.updateRadius();
+
+	}
+
+	addMesh( textureData ) {
+
+		let material = new MeshStandardMaterial( {
+			side: FrontSide,
+			roughness: 1.0,
+			metalness: 0.0,
+			map: loadedTextures[ textureData.path ],
+			normalMap: loadedTextures[ textureData.normal ],
+		} );
+
+		this.mesh = new Mesh( planetGeom, material );
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+		this.updateRadius();
+
+
+	}
+
+	// createRingMaterialOuter( ringGeom ) {
+
+	// 	// const material = new MeshStandardMaterial( {
+	// 	// 	side: DoubleSide,
+	// 	// 	transparent: true,
+	// 	// 	opacity: 1.0,
+	// 	// 	roughness: 1.0,
+	// 	// 	metalness: 0.0,
+	// 	// } );
+
+	// 	const loader = new TextureLoader();
+	// 	//const loader2 = new TextureLoader();
+	// 	const rings = textures[ this.name ].rings;
+	// 	let self = this;
+	// 	let color = this.mesh.material.color;
+	// 	// let uvs2 = new Float32Array( uvs.length );
+	// 	// ringGeom.setAttribute(
+	// 	// 	'uv2',
+	// 	// 	ringGeom.attributes.uv
+	// 	// 	//new THREE.BufferAttribute( uvs2, 2 ).copyVector2sArray( uvs )
+	// 	// );
+
+	// 	loader.load( rings.map, function ( map ) {
+
+	// 		loader.load( rings.alphaMap, function ( alphaMap ) {
+
+	// 			let material = createRingMaterial( map, alphaMap, color );
+
+
+	// 		} );
+
+	// 	} );
+
+	// }
 
 	getShortName() {
 
@@ -857,20 +1061,32 @@ class DecoratedPlanet {
 }
 
 
-var textures = {
+const textures = {
 	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.3, /*0.75*/ },
 	// no suitable image of venus clouds
-	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
-			   rotationDegrees: 0, albedoAdj: 0.33, },
-	'Moon': { path: 'images/moon_color.jpg', rotationDegrees: 180,
-			  albedoAdj: 0.3, },
-	'Mars': { path: 'images/mars_1k_color.jpg',
-			  normal: 'images/mars_1k_normal.jpg',
-			  rotationDegrees: 0, albedoAdj: 0.80, },
-	'Jupiter': { path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-				 rotationDegrees: 0,
-				 albedoAdj: 0.33,
-			   },
+	'Earth': {
+		path: 'images/land_ocean_ice_cloud_2048.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.33,
+		shadowingPlanet: 'Moon',
+	},
+	'Moon': {
+		path: 'images/moon_color.jpg',
+		rotationDegrees: 180,
+		albedoAdj: 0.3,
+		shadowingPlanet: 'Earth',
+	},
+	'Mars': {
+		path: 'images/mars_1k_color.jpg',
+		normal: 'images/mars_1k_normal.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.80,
+	},
+	'Jupiter': {
+		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.33,
+	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
 		rings: {
@@ -885,13 +1101,79 @@ var textures = {
 			alphaMap: 'images/uranusringtrans.gif'
 		},
 	},
-	'Neptune': { path: 'images/neptunemap.jpg', rotationDegrees: 0,
-				 albedoAdj: 0.3, },
+	'Neptune': {
+		path: 'images/neptunemap.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.3,
+	},
 };
+
+const loadedTextures = {};
 
 const planets = {};
 const planetMeshes = [];
 const innerPlanets = [];
+
+DecoratedPlanet.loadTextures = function ( next ) {
+
+	const loader = new TextureLoader();
+	let count = 0;
+
+	let loadTexture = function ( path ) {
+
+		if ( path !== undefined ) {
+
+			count ++;
+			loader.load(
+				path,
+				function ( texture ) {
+
+					count --;
+					loadedTextures[ path ] = texture;
+					if ( count === 0 ) next();
+
+				},
+				function ( progress ) {
+
+					console.log( 'Loading ' + path +
+								 ', total ' + progress.total +
+								 ', loaded ' + progress.total );
+
+				},
+				// onerror
+				function ( error ) {
+
+					console.log( 'error loading ' +
+								 path + ': ' +
+								 JSON.stringify( error ) );
+					count --;
+					if ( count === 0 ) next();
+
+				} );
+
+		}
+
+	};
+
+	for ( let planetName in textures ) {
+
+		if ( textures.hasOwnProperty( planetName ) ) {
+
+			let textureData = textures[ planetName ];
+			loadTexture( textureData.path );
+			loadTexture( textureData.normal );
+			if ( textureData.rings ) {
+
+				loadTexture( textureData.rings.map );
+				loadTexture( textureData.rings.alphaMap );
+
+			}
+
+		}
+
+	}
+
+};
 
 DecoratedPlanet.init = function ( parent ) {
 
