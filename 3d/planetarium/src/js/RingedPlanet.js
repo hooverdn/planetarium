@@ -115,6 +115,12 @@ float lightFraction;
 	uniform vec3 sheen;
 #endif
 
+#ifdef SHINE_BACK
+	uniform vec3 planetCenterLocal;
+    uniform vec3 planetColor;
+    uniform float planetAlbedo;
+#endif
+
 varying vec3 vViewPosition;
 
 #ifndef FLAT_SHADED
@@ -308,6 +314,25 @@ IncidentLight directLight;
 
 	}
 
+#ifdef SHINE_BACK
+    // Treat "shineback" from shadowing planet as a pointlight from
+	// the center of that planet.
+	vec3 toPlanet = planetCenter - vWorldPosition;
+	float planetDist = length( toPlanet );
+	vec3 toSun = sunCenter - vWorldPosition;
+	float sunDist = length( toSun );
+
+	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
+    pointLight.position = planetCenterLocal;
+	// XXX: Am putting in planet color because in a way it makes sense
+	// and with  just white it looks too bright, but it doesn't seem
+    // right because the color should include the albedo.
+    pointLight.color = planetColor * planetAlbedo * ( angle / PI );
+    pointLight.distance = 0.0;
+    pointLight.decay = 1.0;
+	getPointDirectLightIrradiance( pointLight, geometry, directLight );
+	RE_Direct( directLight, geometry, material, reflectedLight );
+#endif
 #endif
 
 #if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
@@ -856,8 +881,11 @@ function createShadowedPlanetMaterial( map, color ) {
 			uvTransform: { value: new THREE.Matrix3() },
 			sunCenter: { value: new THREE.Vector3() },
 			sunRadius: { value: 0.0 },
+			planetCenterLocal: { value: new THREE.Vector3() },
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
+			planetAlbedo: { value: 0.0 },
+			planetColor: { value: color },
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;
@@ -867,16 +895,17 @@ function createShadowedPlanetMaterial( map, color ) {
 		USE_MAP: '',
 		DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
+		SHINE_BACK: '',
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
 		USE_LOGDEPTHBUF: '',
-		DOUBLE_SIDED: '',
+		//DOUBLE_SIDED: '',
 		//FLIP_SIDED: '',
 		//USE_LOGDEPTHBUF_EXT: '',
 	};
 
-	const ringMaterial = new THREE.ShaderMaterial( {
+	const material = new THREE.ShaderMaterial( {
 
 		defines: defines,
 		uniforms: uniforms,
@@ -890,7 +919,7 @@ function createShadowedPlanetMaterial( map, color ) {
 
 	} );
 
-	return ringMaterial;
+	return material;
 
 }
 

@@ -242,6 +242,7 @@ const planetInfo = {
 		eqRadius: 2439.7, // km
 		meanDistance: 57.9, // millions of km
 		color: 0x635e58, // color in hex; albedo 0.06
+		bondAlbedo: 0.068,
 		// orbital elements
 		a_0: 0.38709927, a_dot: 0.00000037, // a
 		e_0: 0.20563593, e_dot: 0.00001906, // e
@@ -261,6 +262,7 @@ const planetInfo = {
 		eqRadius: 6051.8,
 		meanDistance: 108.2, // millions of km
 		color: 0xf9d77d, // color in hex; albedo 0.75
+		bondAlbedo: 0.77,
 		a_0: 0.72333566, a_dot: 0.00000390, // a
 		e_0: 0.00677672, e_dot: - 0.00004107, // e
 		i_0: 3.39467605, i_dot: - 0.00078890, // I
@@ -279,6 +281,7 @@ const planetInfo = {
 		eqRadius: 6378.137,
 		meanDistance: 149.6, // millions of km
 		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
+		bondAlbedo: 0.306,
 		// orbital elements undefined
 		// rotation
 		celestialPole: { ra: 0, decl: 90 }, //     celestial north pole, degrees
@@ -293,6 +296,7 @@ const planetInfo = {
 		diamKM: 6792, // diameter in km
 		meanDistance: 227.9, // millions of km
 		color: 0x795b34, // color in hex, albedo 0.12
+		bondAlbedo: 0.250,
 		a_0: 1.52371034, a_dot: 0.00001847, // a
 		e_0: 0.09339410, e_dot: 0.00007882, // e
 		i_0: 1.84969142, i_dot: - 0.00813131, // I
@@ -314,6 +318,7 @@ const planetInfo = {
 		eqRadius: 71492,
 		meanDistance: 778.6, // millions of km
 		color: 0xc84b90, // color in hex, albedo 0.52
+		bondAlbedo: 0.343,
 		a_0: 5.20288700, a_dot: - 0.00011607, // a
 		e_0: 0.04838624, e_dot: - 0.00013253, // e
 		i_0: 1.30439695, i_dot: - 0.00183714, // I
@@ -336,6 +341,7 @@ const planetInfo = {
 		eqRadius: 60268,
 		meanDistance: 1433.5, // millions of km
 		color: 0xb89f76, // color in hex; albedo 0.47
+		bondAlbedo: 0.342,
 		a_0: 9.53667594, a_dot: - 0.00125060, // a
 		e_0: 0.05386179, e_dot: - 0.00050991, // e
 		i_0: 2.48599187, i_dot: 0.00193609, // I
@@ -355,6 +361,7 @@ const planetInfo = {
 		eqRadius: 25559,
 		meanDistance: 2872.5, // millions of km
 		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
+		bondAlbedo: 0.300,
 		a_0: 19.18916464, a_dot: - 0.00196176, // a
 		e_0: 0.04725744, e_dot: 0.00004397, // e
 		i_0: 0.77263783, i_dot: - 0.00242939, // I
@@ -375,6 +382,7 @@ const planetInfo = {
 		eqRadius: 24764,
 		meanDistance: 4495.1, // millions of km
 		color: 0x2fa0ff,
+		bondAlbedo: 0.290,
 		a_0: 30.06992276, a_dot: 0.00026291, // a
 		e_0: 0.00859048, e_dot: 0.00005105, // e
 		i_0: 1.77004347, i_dot: 0.00035372, // I
@@ -412,6 +420,7 @@ const planetInfo = {
 		eqRadius: 1738.1,
 		meanDistance: 149.6, // millions of km
 		color: 0x251e25,
+		bondAlbedo: 0.11,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
 		// added empirical correction term because I can't get actual

@@ -952,28 +952,40 @@ class DecoratedPlanet {
 	addShadowedPlanetMesh( textureData ) {
 
 		let map = loadedTextures[ textureData.path ];
-		let material = createShadowedPlanetMaterial( map, new Color( 0xffffff ) );
+		let material = createShadowedPlanetMaterial(
+			map,
+			new THREE.Color( this.planet.color )
+		);
 
 		this.mesh = new Mesh( planetGeom, material );
-		let shadowName = textureData.shadowingPlanet.toLowerCase();
 
 		this.mesh.onBeforeRender = function () {
 
 			let shadowingMeshWorldPosition = new THREE.Vector3();
+			let shadowingMeshLocalPosition = new THREE.Vector3();
 			let shadowingMeshWorldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
+			let sunLocalPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
+			let shadowName = textureData.shadowingPlanet.toLowerCase();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
-				if ( planets.moon && planets.moon.mesh ) {
+				let shadowPlanet = planets[ shadowName ];
 
-					let shadowingMesh = planets[ shadowName ].mesh;
+				if ( shadowPlanet && shadowPlanet.mesh ) {
+
+					let shadowingMesh = shadowPlanet.mesh;
 					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
+					shadowingMeshLocalPosition.copy( shadowingMesh.position );
+					shadowingMeshLocalPosition.applyMatrix4(
+						shadowingMesh.modelViewMatrix );
 					shadowingMesh.getWorldScale( shadowingMeshWorldScale );
+					material.uniforms.planetCenterLocal.value.copy( shadowingMeshLocalPosition );
 					material.uniforms.planetCenter.value.copy( shadowingMeshWorldPosition );
 					material.uniforms.planetRadius.value
 						= shadowingMeshWorldScale.x * shadowingMesh.geometry.parameters.radius;
+					material.uniforms.planetAlbedo.value = shadowPlanet.planet.bondAlbedo;
 
 				}
 
@@ -982,6 +994,8 @@ class DecoratedPlanet {
 					let sunMesh = planets.sun.mesh;
 					sunMesh.getWorldPosition( sunWorldPosition );
 					material.uniforms.sunCenter.value.copy( sunWorldPosition );
+					sunLocalPosition.copy( sunWorldPosition );
+					this.worldToLocal( sunLocalPosition );
 					sunMesh.getWorldScale( sunWorldScale );
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
