@@ -909,7 +909,7 @@ function createShadowedPlanetMaterial( map, color ) {
 
 		defines: defines,
 		uniforms: uniforms,
-		side: THREE.DoubleSide,
+		side: THREE.FrontSide,
 		lights: true,
 		transparent: true,
 		opacity: 1.0,
