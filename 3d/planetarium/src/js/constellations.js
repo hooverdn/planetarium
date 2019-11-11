@@ -10,6 +10,7 @@ let constellations =
 				'longitude': - 2
 			}
 		],
+		'color': 4,
 		'neighbors': [
 			'Cas',
 			'Lac',
@@ -19,32 +20,31 @@ let constellations =
 			'Tri'
 		],
 		'explan': '&AElig;thiopian Princess<br>To be Eaten by Cetus',
-		'color': 4,
 		'stars': [
 			54,
-			58,
+			55,
 			61,
-			226,
-			317,
+			225,
+			316,
 			332,
-			409,
-			442,
-			564,
-			571,
+			408,
+			439,
+			557,
+			569,
 			604,
-			670,
-			701,
-			739,
-			745,
-			798,
-			904,
-			917,
-			1058,
-			1072,
-			1129,
-			1146,
-			1233,
-			1317,
+			667,
+			694,
+			734,
+			735,
+			796,
+			900,
+			914,
+			1057,
+			1069,
+			1126,
+			1144,
+			1230,
+			1315,
 			1466
 		]
 	},
@@ -52,6 +52,7 @@ let constellations =
 		'abbr': 'Ant',
 		'nom': 'Antlia',
 		'gen': 'Antliae',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 31.5,
@@ -65,20 +66,20 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 1,
 		'stars': [
-			688,
-			903,
+			686,
+			901,
 			945,
 			1026,
-			1272,
-			1418
+			1268,
+			1416
 		]
 	},
 	'Aps': {
 		'abbr': 'Aps',
 		'nom': 'Apus',
 		'gen': 'Apodis',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 80,
@@ -96,14 +97,13 @@ let constellations =
 			'Psc',
 			'TrA'
 		],
-		'color': 2,
 		'stars': [
-			419,
-			444,
-			647,
-			977,
-			1356,
-			1360,
+			417,
+			440,
+			642,
+			976,
+			1354,
+			1357,
 			1427
 		]
 	},
@@ -111,6 +111,7 @@ let constellations =
 		'abbr': 'Aqr',
 		'nom': 'Aquarius',
 		'gen': 'Aquarii',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 15,
@@ -129,46 +130,46 @@ let constellations =
 			'PsA',
 			'Scl'
 		],
-		'color': 5,
 		'stars': [
-			158,
+			156,
 			164,
-			225,
+			226,
 			339,
 			348,
-			374,
-			398,
-			445,
+			371,
+			396,
+			441,
 			487,
 			534,
-			540,
+			538,
 			609,
 			630,
-			653,
-			699,
-			781,
-			806,
-			822,
-			873,
-			886,
-			894,
-			978,
+			651,
+			695,
+			779,
+			801,
+			821,
+			872,
+			880,
+			890,
+			977,
 			1004,
 			1036,
-			1054,
-			1135,
-			1164,
-			1212,
-			1262,
+			1048,
+			1133,
+			1159,
+			1207,
+			1257,
 			1274,
 			1275,
-			1403
+			1400
 		]
 	},
 	'Aql': {
 		'abbr': 'Aql',
 		'nom': 'Aquila',
 		'gen': 'Aquilae',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': 5,
@@ -188,29 +189,28 @@ let constellations =
 			'Sge',
 			'Sgr'
 		],
-		'color': 4,
 		'stars': [
 			11,
-			117,
-			171,
-			219,
+			116,
+			169,
+			218,
 			248,
-			269,
-			362,
-			449,
+			267,
+			361,
+			446,
+			523,
 			524,
-			525,
-			716,
-			765,
-			847,
-			1094,
-			1104,
+			715,
+			761,
+			839,
+			1088,
+			1099,
 			1110,
-			1153,
-			1239,
-			1300,
-			1333,
-			1350,
+			1152,
+			1237,
+			1299,
+			1332,
+			1347,
 			1425
 		]
 	},
@@ -218,6 +218,7 @@ let constellations =
 		'abbr': 'Ara',
 		'nom': 'Ara',
 		'gen': 'Arae',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 58,
@@ -234,23 +235,23 @@ let constellations =
 			'Tel',
 			'TrA'
 		],
-		'color': 3,
 		'stars': [
 			140,
 			141,
-			195,
-			234,
+			194,
+			233,
 			321,
-			341,
-			392,
-			547,
-			1211
+			340,
+			386,
+			546,
+			1208
 		]
 	},
 	'Ari': {
 		'abbr': 'Ari',
 		'nom': 'Aries',
 		'gen': 'Arietis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 22,
@@ -264,16 +265,15 @@ let constellations =
 			'Tau',
 			'Tri'
 		],
-		'color': 1,
 		'stars': [
 			49,
 			104,
-			330,
-			750,
-			962,
-			1069,
-			1292,
-			1383,
+			327,
+			749,
+			961,
+			1070,
+			1290,
+			1379,
 			1417
 		]
 	},
@@ -281,6 +281,7 @@ let constellations =
 		'abbr': 'Aur',
 		'nom': 'Auriga',
 		'gen': 'Aurigae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 46,
@@ -295,35 +296,35 @@ let constellations =
 			'Per',
 			'Tau'
 		],
-		'color': 5,
 		'stars': [
 			5,
 			41,
-			106,
-			112,
+			105,
+			111,
 			181,
 			206,
-			355,
-			370,
-			498,
-			705,
-			725,
+			352,
+			367,
+			495,
+			703,
+			720,
 			983,
-			993,
-			1056,
-			1092,
-			1098,
-			1124,
-			1264,
-			1273,
-			1278,
-			1390
+			991,
+			1049,
+			1089,
+			1095,
+			1122,
+			1263,
+			1269,
+			1276,
+			1387
 		]
 	},
 	'Boo': {
 		'abbr': 'Boo',
 		'nom': 'Boötes',
 		'gen': 'Boötis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': 32,
@@ -341,39 +342,39 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 4,
 		'stars': [
 			2,
 			81,
 			109,
-			183,
+			182,
 			271,
-			284,
-			313,
+			279,
+			310,
 			397,
-			537,
-			542,
+			535,
+			539,
 			612,
-			719,
-			866,
+			716,
+			858,
 			891,
-			911,
-			1016,
+			906,
+			1015,
 			1037,
-			1055,
-			1109,
+			1050,
+			1100,
 			1160,
 			1213,
-			1287,
-			1354,
-			1357,
-			1363
+			1282,
+			1355,
+			1358,
+			1361
 		]
 	},
 	'Cae': {
 		'abbr': 'Cae',
 		'nom': 'Caelum',
 		'gen': 'Caeli',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 42.4,
@@ -390,17 +391,17 @@ let constellations =
 			'Lep',
 			'Pic'
 		],
-		'color': 1,
 		'stars': [
-			832,
+			829,
 			1161,
-			1184
+			1176
 		]
 	},
 	'Cam': {
 		'abbr': 'Cam',
 		'nom': 'Camelopardalis',
 		'gen': 'Camelopardalis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 75,
@@ -418,24 +419,24 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 1,
 		'stars': [
-			531,
-			673,
-			795,
-			823,
-			943,
+			527,
+			668,
+			783,
+			822,
+			940,
 			1169,
-			1206,
-			1306,
-			1338,
-			1371
+			1202,
+			1303,
+			1335,
+			1367
 		]
 	},
 	'Cnc': {
 		'abbr': 'Cnc',
 		'nom': 'Cancer',
 		'gen': 'Cancri',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 14,
@@ -450,24 +451,24 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 0,
 		'stars': [
 			296,
-			484,
-			533,
+			480,
+			528,
 			669,
-			967,
-			1216,
-			1235,
+			965,
+			1214,
+			1231,
 			1270,
 			1271,
-			1326
+			1325
 		]
 	},
 	'CVn': {
 		'abbr': 'CVn',
 		'nom': 'Canes Venatici',
 		'gen': 'Canum Venaticorum',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 45,
@@ -480,22 +481,22 @@ let constellations =
 			'Com',
 			'UMa'
 		],
-		'color': 2,
 		'stars': [
 			153,
-			655,
-			1003,
-			1091,
-			1147,
-			1255,
-			1299,
-			1366
+			652,
+			1000,
+			1090,
+			1145,
+			1252,
+			1300,
+			1365
 		]
 	},
 	'CMa': {
 		'abbr': 'CMa',
 		'nom': 'Canis Major',
 		'gen': 'Canis Majoris',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 19,
@@ -510,35 +511,35 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 2,
 		'stars': [
 			0,
 			22,
 			37,
 			47,
 			88,
+			178,
 			179,
-			180,
-			283,
+			280,
 			285,
 			456,
 			485,
-			520,
-			566,
-			578,
-			740,
-			768,
-			777,
-			818,
-			819,
-			863,
-			921
+			514,
+			558,
+			574,
+			736,
+			762,
+			773,
+			810,
+			811,
+			859,
+			919
 		]
 	},
 	'CMi': {
 		'abbr': 'CMi',
 		'nom': 'Canis Minor',
 		'gen': 'Canis Minoris',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 7,
@@ -553,20 +554,20 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 5,
 		'stars': [
 			7,
 			154,
-			732,
-			929,
-			1208,
-			1285
+			729,
+			926,
+			1209,
+			1283
 		]
 	},
 	'Cap': {
 		'abbr': 'Cap',
 		'nom': 'Capri- cornus',
 		'gen': 'Capricorni',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 21,
@@ -580,29 +581,29 @@ let constellations =
 			'PsA',
 			'Sgr'
 		],
-		'color': 2,
 		'stars': [
-			145,
+			143,
 			184,
-			315,
-			357,
-			389,
-			561,
+			314,
+			353,
+			387,
+			559,
 			583,
-			592,
-			689,
-			714,
-			884,
-			893,
-			1190,
-			1225,
-			1450
+			590,
+			687,
+			704,
+			881,
+			892,
+			1185,
+			1223,
+			1449
 		]
 	},
 	'Car': {
 		'abbr': 'Car',
 		'nom': 'Carina',
 		'gen': 'Carinae',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 57,
@@ -619,25 +620,24 @@ let constellations =
 			'Vel',
 			'Vol'
 		],
-		'color': 0,
 		'stars': [
 			1,
 			28,
-			40,
+			39,
 			65,
-			121,
+			120,
 			160,
 			228,
-			232,
-			255,
-			267,
+			231,
+			252,
+			268,
 			272,
-			356,
-			473,
-			715,
-			809,
-			892,
-			1100,
+			354,
+			472,
+			717,
+			802,
+			893,
+			1101,
 			1219,
 			1463
 		]
@@ -646,6 +646,7 @@ let constellations =
 		'abbr': 'Cas',
 		'nom': 'Cassiopeia',
 		'gen': 'Cassiopeiae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 67.5,
@@ -667,33 +668,33 @@ let constellations =
 			'delta',
 			'epsilon'
 		],
-		'color': 5,
 		'stars': [
 			63,
 			71,
 			74,
 			108,
-			247,
+			244,
 			273,
-			354,
+			355,
 			486,
-			611,
-			743,
-			854,
-			875,
-			905,
-			1000,
-			1119,
-			1122,
-			1199,
+			610,
+			737,
+			851,
+			873,
+			902,
+			1001,
+			1116,
+			1123,
+			1198,
 			1238,
-			1302
+			1301
 		]
 	},
 	'Cen': {
 		'abbr': 'Cen',
 		'nom': 'Cen- taurus',
 		'gen': 'Centauri',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 55.5,
@@ -716,37 +717,36 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 4,
 		'stars': [
 			3,
 			10,
 			20,
 			53,
 			64,
-			77,
+			75,
 			79,
 			95,
-			100,
+			98,
 			122,
-			191,
+			190,
 			198,
-			258,
-			276,
+			257,
+			275,
 			418,
-			434,
-			448,
-			462,
-			466,
-			497,
-			541,
-			618,
-			649,
-			681,
+			430,
+			447,
+			461,
+			464,
+			496,
+			540,
+			617,
+			643,
+			676,
 			738,
-			766,
-			807,
-			1143,
-			1431,
+			763,
+			803,
+			1141,
+			1430,
 			1456
 		]
 	},
@@ -754,6 +754,7 @@ let constellations =
 		'abbr': 'Cep',
 		'nom': 'Cepheus',
 		'gen': 'Cephei',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': 67,
@@ -778,39 +779,39 @@ let constellations =
 			'iota'
 		],
 		'explan': '&AElig;thiopian King<br>Andromeda\'s Father',
-		'color': 3,
 		'stars': [
 			89,
 			212,
-			216,
-			252,
-			260,
-			287,
-			554,
-			614,
-			626,
+			215,
+			253,
+			258,
+			286,
+			553,
+			613,
+			625,
 			644,
-			665,
-			667,
-			782,
-			808,
+			659,
+			670,
+			780,
+			804,
 			927,
-			1020,
-			1033,
+			1017,
+			1032,
+			1165,
 			1166,
-			1167,
-			1183,
+			1177,
 			1186,
-			1250,
-			1294,
-			1379,
-			1430
+			1247,
+			1291,
+			1380,
+			1431
 		]
 	},
 	'Cet': {
 		'abbr': 'Cet',
 		'nom': 'Cetus',
 		'gen': 'Ceti',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 15,
@@ -827,35 +828,34 @@ let constellations =
 			'Scl',
 			'Tau'
 		],
-		'color': 4,
 		'stars': [
 			51,
 			93,
 			274,
-			275,
-			279,
+			276,
+			281,
 			306,
-			324,
+			322,
 			376,
-			508,
-			562,
-			657,
-			684,
-			710,
-			769,
-			834,
-			926,
+			506,
+			560,
+			653,
+			677,
+			705,
+			764,
+			830,
+			928,
 			966,
-			991,
-			1008,
-			1031,
-			1061,
+			992,
+			1007,
+			1027,
+			1060,
 			1071,
-			1078,
+			1073,
 			1178,
-			1202,
-			1241,
-			1414,
+			1203,
+			1239,
+			1413,
 			1458
 		]
 	},
@@ -863,6 +863,7 @@ let constellations =
 		'abbr': 'Cha',
 		'nom': 'Chamae- leon',
 		'gen': 'Chamaeleontis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 75,
@@ -877,20 +878,20 @@ let constellations =
 			'Oct',
 			'Vol'
 		],
-		'color': 1,
 		'stars': [
-			545,
-			576,
-			656,
-			746,
-			839,
-			1387
+			541,
+			575,
+			654,
+			739,
+			840,
+			1388
 		]
 	},
 	'Cir': {
 		'abbr': 'Cir',
 		'nom': 'Circinus',
 		'gen': 'Circini',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 56,
@@ -906,10 +907,9 @@ let constellations =
 			'Nor',
 			'TrA'
 		],
-		'color': 0,
 		'stars': [
 			207,
-			556,
+			554,
 			874
 		]
 	},
@@ -917,6 +917,7 @@ let constellations =
 		'abbr': 'Col',
 		'nom': 'Columba',
 		'gen': 'Columbae',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 30,
@@ -931,22 +932,22 @@ let constellations =
 			'Pic',
 			'Pup'
 		],
-		'color': 4,
 		'stars': [
-			105,
-			194,
-			438,
-			439,
-			492,
-			761,
+			106,
+			195,
+			431,
+			442,
+			488,
+			765,
 			774,
-			1045
+			1043
 		]
 	},
 	'Com': {
 		'abbr': 'Com',
 		'nom': 'Coma Berenices',
 		'gen': 'Comae Berenices',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 23,
@@ -961,20 +962,20 @@ let constellations =
 			'UMa',
 			'Vir'
 		],
-		'color': 1,
 		'stars': [
-			646,
-			749,
+			645,
+			750,
 			1028,
-			1042,
+			1038,
 			1102,
-			1157
+			1153
 		]
 	},
 	'CrA': {
 		'abbr': 'CrA',
 		'nom': 'Corona Australis',
 		'gen': 'Coronae Australis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 38,
@@ -994,10 +995,9 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 4,
 		'stars': [
 			570,
-			582,
+			576,
 			952,
 			1389
 		]
@@ -1006,6 +1006,7 @@ let constellations =
 		'abbr': 'CrB',
 		'nom': 'Corona Borealis',
 		'gen': 'Coronae Borealis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 31,
@@ -1026,22 +1027,22 @@ let constellations =
 			'Her',
 			'Ser'
 		],
-		'color': 1,
 		'stars': [
 			67,
 			344,
-			410,
-			599,
-			601,
+			409,
+			596,
+			597,
 			941,
-			1006,
-			1034
+			1005,
+			1033
 		]
 	},
 	'Crv': {
 		'abbr': 'Crv',
 		'nom': 'Corvus',
 		'gen': 'Corvi',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 28,
@@ -1055,20 +1056,20 @@ let constellations =
 			'Hya',
 			'Vir'
 		],
-		'color': 0,
 		'stars': [
-			98,
+			99,
 			107,
 			162,
-			178,
-			523,
-			713
+			180,
+			525,
+			706
 		]
 	},
 	'Crt': {
 		'abbr': 'Crt',
 		'nom': 'Crater',
 		'gen': 'Crateris',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 13.5,
@@ -1083,14 +1084,13 @@ let constellations =
 			'Sex',
 			'Vir'
 		],
-		'color': 5,
 		'stars': [
 			307,
-			551,
-			565,
+			547,
+			561,
 			852,
-			988,
-			992,
+			986,
+			993,
 			1240,
 			1443
 		]
@@ -1099,6 +1099,7 @@ let constellations =
 		'abbr': 'Cru',
 		'nom': 'Crux',
 		'gen': 'Crucis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 62.5,
@@ -1111,23 +1112,23 @@ let constellations =
 			'Mus',
 			'Vel'
 		],
-		'color': 1,
 		'stars': [
 			12,
 			18,
 			24,
 			129,
-			319,
-			532,
-			550,
-			600,
-			722
+			317,
+			529,
+			548,
+			598,
+			721
 		]
 	},
 	'Cyg': {
 		'abbr': 'Cyg',
 		'nom': 'Cygnus',
 		'gen': 'Cygni',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 52,
@@ -1152,43 +1153,42 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 1,
 		'stars': [
 			19,
-			70,
+			68,
 			91,
-			147,
+			146,
 			185,
 			213,
-			369,
-			378,
-			382,
+			368,
+			377,
+			381,
 			404,
 			405,
-			460,
-			482,
-			490,
-			505,
-			518,
-			635,
-			636,
-			648,
-			686,
-			801,
-			828,
-			887,
-			916,
-			1007,
-			1014,
+			457,
+			481,
+			489,
+			504,
+			515,
+			631,
+			632,
+			646,
+			688,
+			805,
+			823,
+			882,
+			915,
+			1008,
+			1009,
 			1023,
-			1047,
+			1044,
 			1079,
-			1108,
+			1103,
 			1162,
 			1193,
-			1256,
-			1263,
-			1420,
+			1253,
+			1264,
+			1419,
 			1435,
 			1437,
 			1441,
@@ -1200,6 +1200,7 @@ let constellations =
 		'abbr': 'Del',
 		'nom': 'Delphinus',
 		'gen': 'Delphini',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 15,
@@ -1221,20 +1222,20 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 2,
 		'stars': [
 			338,
-			394,
-			528,
-			685,
-			821,
-			1182
+			388,
+			530,
+			678,
+			824,
+			1179
 		]
 	},
 	'Dor': {
 		'abbr': 'Dor',
 		'nom': 'Dorado',
 		'gen': 'Doradus',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 59,
@@ -1250,15 +1251,14 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 2,
 		'stars': [
-			231,
-			384,
-			668,
-			741,
+			232,
+			382,
+			671,
+			740,
 			994,
-			1043,
-			1172,
+			1045,
+			1170,
 			1423
 		]
 	},
@@ -1266,6 +1266,7 @@ let constellations =
 		'abbr': 'Dra',
 		'nom': 'Draco',
 		'gen': 'Draconis',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 63,
@@ -1306,46 +1307,46 @@ let constellations =
 			'UMa',
 			'UMi'
 		],
-		'color': 2,
 		'stars': [
 			72,
-			119,
+			118,
 			130,
 			188,
-			204,
+			202,
 			229,
-			304,
-			347,
-			371,
-			416,
-			429,
-			436,
-			522,
-			640,
-			845,
-			936,
+			301,
+			346,
+			372,
+			412,
+			420,
+			432,
+			516,
+			633,
+			841,
+			935,
 			938,
 			956,
-			974,
-			1025,
-			1050,
-			1068,
-			1083,
-			1113,
-			1125,
-			1136,
+			972,
+			1024,
+			1051,
+			1065,
+			1080,
+			1111,
+			1124,
+			1134,
 			1149,
-			1177,
-			1246,
-			1268,
+			1180,
+			1244,
+			1272,
 			1318,
-			1342
+			1341
 		]
 	},
 	'Equ': {
 		'abbr': 'Equ',
 		'nom': 'Equuleus',
 		'gen': 'Equulei',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 6,
@@ -1358,10 +1359,9 @@ let constellations =
 			'Del',
 			'Peg'
 		],
-		'color': 1,
 		'stars': [
-			470,
-			862,
+			469,
+			860,
 			987
 		]
 	},
@@ -1369,6 +1369,7 @@ let constellations =
 		'abbr': 'Eri',
 		'nom': 'Eridanus',
 		'gen': 'Eridani',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 17,
@@ -1394,50 +1395,50 @@ let constellations =
 			'Tuc'
 		],
 		'explan': 'Mythical River',
-		'color': 3,
 		'stars': [
-			9,
+			8,
 			126,
 			151,
 			165,
-			295,
-			305,
-			309,
-			352,
+			290,
+			302,
+			308,
+			356,
 			358,
-			368,
-			411,
-			440,
-			457,
-			472,
-			503,
-			521,
-			535,
-			560,
-			580,
-			631,
-			652,
-			664,
-			674,
-			720,
-			764,
+			369,
+			410,
+			443,
+			458,
+			473,
+			497,
+			517,
+			536,
+			562,
+			577,
+			634,
+			655,
+			660,
+			672,
+			722,
+			766,
 			825,
 			826,
-			860,
-			888,
-			1011,
+			861,
+			883,
+			1010,
 			1018,
-			1038,
-			1242,
+			1039,
+			1241,
 			1277,
-			1281,
-			1301
+			1278,
+			1302
 		]
 	},
 	'For': {
 		'abbr': 'For',
 		'nom': 'Fornax',
 		'gen': 'Fornacis',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 35,
@@ -1453,20 +1454,20 @@ let constellations =
 			'Phe',
 			'Scl'
 		],
-		'color': 0,
 		'stars': [
-			407,
+			406,
 			842,
-			976,
-			1139,
-			1249,
-			1297
+			978,
+			1135,
+			1248,
+			1292
 		]
 	},
 	'Gem': {
 		'abbr': 'Gem',
 		'nom': 'Gemini',
 		'gen': 'Geminorum',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': 29,
@@ -1482,34 +1483,33 @@ let constellations =
 			'Ori',
 			'Tau'
 		],
-		'color': 4,
 		'stars': [
 			16,
 			23,
-			44,
-			149,
-			187,
-			233,
-			246,
-			286,
-			310,
-			314,
-			326,
-			399,
-			517,
-			548,
-			593,
+			43,
+			148,
+			186,
+			234,
+			245,
+			287,
+			311,
+			315,
+			323,
+			398,
+			518,
+			549,
+			591,
 			606,
 			607,
-			645,
-			802,
-			889,
-			1080,
-			1114,
-			1130,
-			1180,
-			1222,
-			1252,
+			647,
+			806,
+			884,
+			1081,
+			1112,
+			1127,
+			1181,
+			1220,
+			1254,
 			1433
 		]
 	},
@@ -1517,6 +1517,7 @@ let constellations =
 		'abbr': 'Gru',
 		'nom': 'Grus',
 		'gen': 'Gruis',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 49,
@@ -1532,25 +1533,25 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 2,
 		'stars': [
 			30,
-			57,
-			174,
-			280,
+			56,
+			172,
+			282,
 			452,
-			501,
-			577,
+			498,
+			578,
 			584,
-			687,
-			861,
-			1399
+			689,
+			862,
+			1394
 		]
 	},
 	'Her': {
 		'abbr': 'Her',
 		'nom': 'Hercules',
 		'gen': 'Herculis',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': 43,
@@ -1568,42 +1569,41 @@ let constellations =
 			'Sge',
 			'Vul'
 		],
-		'color': 3,
 		'stars': [
 			127,
 			128,
-			133,
-			197,
-			201,
-			264,
-			278,
+			132,
+			196,
+			200,
+			263,
+			277,
 			359,
-			377,
-			415,
+			378,
+			413,
 			421,
-			430,
-			441,
-			464,
-			471,
-			617,
+			433,
+			444,
+			465,
+			470,
+			618,
 			619,
-			642,
-			747,
+			648,
+			741,
 			775,
-			804,
-			805,
-			935,
-			947,
-			972,
-			1065,
-			1084,
+			807,
+			808,
+			936,
+			946,
+			973,
+			1066,
+			1082,
 			1142,
-			1148,
-			1156,
-			1295,
-			1331,
-			1347,
-			1396,
+			1146,
+			1154,
+			1293,
+			1327,
+			1348,
+			1395,
 			1429
 		]
 	},
@@ -1611,6 +1611,7 @@ let constellations =
 		'abbr': 'Hor',
 		'nom': 'Horo- logium',
 		'gen': 'Horologii',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 50,
@@ -1626,12 +1627,11 @@ let constellations =
 			'Hyi',
 			'Ret'
 		],
-		'color': 4,
 		'stars': [
-			433,
-			1209,
-			1257,
-			1340,
+			434,
+			1210,
+			1258,
+			1336,
 			1428,
 			1462
 		]
@@ -1640,6 +1640,7 @@ let constellations =
 		'abbr': 'Hya',
 		'nom': 'Hydra',
 		'gen': 'Hydrae',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 2.5,
@@ -1666,44 +1667,44 @@ let constellations =
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
-		'color': 2,
 		'stars': [
 			48,
-			169,
+			170,
+			191,
 			192,
-			193,
 			220,
-			251,
-			299,
+			250,
+			298,
 			328,
-			417,
-			458,
-			463,
-			581,
-			602,
-			698,
-			704,
-			726,
-			753,
-			813,
-			850,
-			946,
-			990,
-			1097,
-			1126,
+			419,
+			459,
+			462,
+			579,
+			599,
+			696,
+			707,
+			723,
+			751,
+			812,
+			843,
+			947,
+			988,
+			1096,
+			1128,
 			1131,
-			1176,
-			1192,
-			1198,
-			1253,
-			1269,
-			1310
+			1182,
+			1187,
+			1199,
+			1255,
+			1273,
+			1307
 		]
 	},
 	'Hyi': {
 		'abbr': 'Hyi',
 		'nom': 'Hydrus',
 		'gen': 'Hydri',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 78,
@@ -1721,17 +1722,16 @@ let constellations =
 			'Ret',
 			'Tuc'
 		],
-		'color': 1,
 		'stars': [
-			135,
-			146,
+			134,
+			147,
 			224,
-			557,
-			587,
+			563,
+			585,
 			979,
-			1195,
-			1293,
-			1415,
+			1194,
+			1294,
+			1414,
 			1438
 		]
 	},
@@ -1739,6 +1739,7 @@ let constellations =
 		'abbr': 'Ind',
 		'nom': 'Indus',
 		'gen': 'Indi',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 57,
@@ -1754,21 +1755,21 @@ let constellations =
 			'Tel',
 			'Tuc'
 		],
-		'color': 0,
 		'stars': [
-			190,
-			346,
-			787,
+			193,
+			347,
+			784,
 			797,
-			900,
+			903,
 			984,
-			1416
+			1418
 		]
 	},
 	'Lac': {
 		'abbr': 'Lac',
 		'nom': 'Lacerta',
 		'gen': 'Lacertae',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 45,
@@ -1783,15 +1784,14 @@ let constellations =
 			'Cyg',
 			'Peg'
 		],
-		'color': 0,
 		'stars': [
 			383,
-			598,
-			735,
-			814,
-			897,
-			913,
-			1081,
+			600,
+			742,
+			813,
+			894,
+			907,
+			1083,
 			1204
 		]
 	},
@@ -1799,6 +1799,7 @@ let constellations =
 		'abbr': 'Leo',
 		'nom': 'Leo',
 		'gen': 'Leonis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': 14.5,
@@ -1827,39 +1828,38 @@ let constellations =
 			'theta',
 			'mu'
 		],
-		'color': 4,
 		'stars': [
 			21,
 			50,
 			62,
-			97,
-			167,
-			242,
-			268,
-			277,
-			293,
+			96,
+			166,
+			241,
+			269,
+			278,
+			291,
 			422,
-			454,
-			513,
-			543,
-			706,
-			707,
-			728,
-			793,
-			810,
-			843,
-			864,
-			890,
-			954,
-			982,
-			1060,
-			1120,
-			1134,
-			1324,
-			1335,
+			453,
+			511,
+			542,
+			708,
+			709,
+			724,
+			785,
+			814,
+			844,
+			863,
+			895,
+			953,
+			980,
+			1061,
+			1117,
+			1136,
+			1319,
+			1337,
 			1368,
-			1410,
-			1419,
+			1407,
+			1420,
 			1465
 		]
 	},
@@ -1867,6 +1867,7 @@ let constellations =
 		'abbr': 'LMi',
 		'nom': 'Leo Minor',
 		'gen': 'Leonis Minoris',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': 29,
@@ -1880,23 +1881,23 @@ let constellations =
 			'Lyn',
 			'UMa'
 		],
-		'color': 1,
 		'stars': [
 			402,
-			623,
-			882,
-			922,
-			980,
-			1189,
-			1203,
-			1339,
-			1341
+			620,
+			885,
+			920,
+			981,
+			1188,
+			1205,
+			1338,
+			1342
 		]
 	},
 	'Lep': {
 		'abbr': 'Lep',
 		'nom': 'Lepus',
 		'gen': 'Leporis',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 16,
@@ -1912,26 +1913,26 @@ let constellations =
 			'Mon',
 			'Ori'
 		],
-		'color': 5,
 		'stars': [
-			99,
-			132,
-			210,
+			100,
+			133,
+			208,
 			230,
-			301,
+			303,
 			318,
-			361,
-			381,
-			696,
-			762,
-			844,
-			1095
+			362,
+			384,
+			697,
+			767,
+			845,
+			1097
 		]
 	},
 	'Lib': {
 		'abbr': 'Lib',
 		'nom': 'Libra',
 		'gen': 'Librae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 15.5,
@@ -1947,24 +1948,23 @@ let constellations =
 			'Ser',
 			'Vir'
 		],
-		'color': 5,
 		'stars': [
 			102,
 			123,
-			222,
-			322,
+			221,
+			324,
 			345,
-			465,
-			595,
-			869,
-			925,
+			466,
+			592,
+			864,
+			921,
 			948,
-			1015,
-			1089,
-			1116,
+			1016,
+			1091,
+			1118,
 			1163,
-			1227,
-			1394,
+			1224,
+			1396,
 			1401
 		]
 	},
@@ -1972,6 +1972,7 @@ let constellations =
 		'abbr': 'Lup',
 		'nom': 'Lupus',
 		'gen': 'Lupi',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 36,
@@ -1987,37 +1988,37 @@ let constellations =
 			'Nor',
 			'Sco'
 		],
-		'color': 3,
 		'stars': [
 			78,
 			110,
 			131,
 			214,
 			249,
-			261,
-			263,
-			303,
+			259,
+			264,
+			304,
 			312,
-			455,
-			502,
-			544,
-			553,
-			638,
+			454,
+			499,
+			543,
+			555,
+			635,
 			679,
-			723,
+			725,
 			730,
-			734,
-			755,
-			829,
-			923,
-			934,
-			1088
+			743,
+			752,
+			831,
+			922,
+			931,
+			1092
 		]
 	},
 	'Lyn': {
 		'abbr': 'Lyn',
 		'nom': 'Lynx',
 		'gen': 'Lyncis',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 40,
@@ -2033,24 +2034,24 @@ let constellations =
 			'LMi',
 			'UMa'
 		],
-		'color': 2,
 		'stars': [
 			199,
 			414,
-			659,
-			752,
-			833,
-			1030,
-			1101,
-			1312,
-			1332,
-			1398
+			661,
+			753,
+			832,
+			1029,
+			1104,
+			1308,
+			1333,
+			1397
 		]
 	},
 	'Lyr': {
 		'abbr': 'Lyr',
 		'nom': 'Lyra',
 		'gen': 'Lyrae',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 35,
@@ -2070,24 +2071,24 @@ let constellations =
 			'delta^2',
 			'zeta^1'
 		],
-		'color': 0,
 		'stars': [
 			4,
-			221,
-			294,
-			558,
-			633,
-			733,
+			222,
+			292,
+			564,
+			636,
+			731,
 			744,
 			754,
 			827,
-			1283
+			1284
 		]
 	},
 	'Men': {
 		'abbr': 'Men',
 		'nom': 'Mensa',
 		'gen': 'Mensae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 73,
@@ -2103,17 +2104,17 @@ let constellations =
 			'Ret',
 			'Vol'
 		],
-		'color': 5,
 		'stars': [
-			1187,
+			1189,
 			1245,
-			1395
+			1398
 		]
 	},
 	'Mic': {
 		'abbr': 'Mic',
 		'nom': 'Micro- scopium',
 		'gen': 'Microscopii',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 42,
@@ -2128,19 +2129,19 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 3,
 		'stars': [
-			975,
+			974,
 			995,
-			1041,
-			1205,
-			1321
+			1040,
+			1206,
+			1320
 		]
 	},
 	'Mon': {
 		'abbr': 'Mon',
 		'nom': 'Mono- ceros',
 		'gen': 'Monocerotis',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 8.5,
@@ -2157,21 +2158,20 @@ let constellations =
 			'Ori',
 			'Pup'
 		],
-		'color': 3,
 		'stars': [
-			480,
+			482,
 			507,
 			605,
-			772,
-			785,
-			858,
-			878,
-			968,
+			768,
+			786,
+			865,
+			875,
+			967,
 			1093,
-			1106,
-			1174,
-			1220,
-			1291,
+			1105,
+			1171,
+			1221,
+			1295,
 			1453
 		]
 	},
@@ -2179,6 +2179,7 @@ let constellations =
 		'abbr': 'Mus',
 		'nom': 'Musca',
 		'gen': 'Muscae',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 71,
@@ -2195,21 +2196,21 @@ let constellations =
 			'Cru',
 			'TrA'
 		],
-		'color': 3,
 		'stars': [
-			113,
-			182,
+			112,
+			183,
 			329,
 			337,
-			420,
-			549,
-			1032
+			423,
+			550,
+			1034
 		]
 	},
 	'Nor': {
 		'abbr': 'Nor',
 		'nom': 'Norma',
 		'gen': 'Normae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 50,
@@ -2224,18 +2225,18 @@ let constellations =
 			'Sco',
 			'TrA'
 		],
-		'color': 5,
 		'stars': [
-			516,
-			855,
-			1005,
-			1117
+			519,
+			853,
+			1006,
+			1119
 		]
 	},
 	'Oct': {
 		'abbr': 'Oct',
 		'nom': 'Octans',
 		'gen': 'Octantis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 83,
@@ -2251,25 +2252,25 @@ let constellations =
 			'Pav',
 			'Tuc'
 		],
-		'color': 4,
 		'stars': [
 			373,
-			594,
+			593,
 			718,
-			1027,
-			1197,
+			1030,
+			1195,
 			1215,
-			1305,
-			1370,
+			1304,
+			1369,
 			1381,
-			1385,
-			1407
+			1382,
+			1408
 		]
 	},
 	'Oph': {
 		'abbr': 'Oph',
 		'nom': 'Ophiuchus',
 		'gen': 'Ophiuchi',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 5,
@@ -2285,34 +2286,33 @@ let constellations =
 			'Ser',
 			'Sgr'
 		],
-		'color': 1,
 		'stars': [
 			59,
 			86,
 			94,
-			118,
+			119,
 			125,
 			209,
-			217,
+			216,
 			227,
-			239,
-			365,
+			235,
+			363,
 			379,
-			412,
-			475,
-			529,
+			415,
+			474,
+			531,
 			608,
-			641,
-			691,
-			697,
-			742,
+			637,
+			690,
+			698,
+			745,
+			787,
 			788,
-			792,
-			816,
+			815,
 			846,
-			872,
-			960,
-			1049,
+			876,
+			959,
+			1052,
 			1063,
 			1067
 		]
@@ -2321,6 +2321,7 @@ let constellations =
 		'abbr': 'Ori',
 		'nom': 'Orion',
 		'gen': 'Orionis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 3,
@@ -2352,42 +2353,41 @@ let constellations =
 			'pi^5',
 			'pi^6'
 		],
-		'color': 1,
 		'stars': [
 			6,
-			8,
+			9,
 			26,
 			29,
 			31,
-			56,
+			57,
 			73,
 			124,
-			208,
-			245,
-			253,
-			316,
+			210,
+			246,
+			254,
+			319,
 			349,
-			366,
-			387,
-			552,
+			364,
+			389,
+			551,
 			567,
 			586,
-			591,
+			594,
 			621,
-			757,
-			784,
-			786,
-			815,
-			848,
-			857,
-			868,
-			959,
-			963,
-			997,
-			1001,
-			1159,
-			1261,
-			1369,
+			755,
+			789,
+			790,
+			816,
+			847,
+			854,
+			866,
+			960,
+			962,
+			996,
+			1002,
+			1164,
+			1259,
+			1370,
 			1460
 		]
 	},
@@ -2395,6 +2395,7 @@ let constellations =
 		'abbr': 'Pav',
 		'nom': 'Pavo',
 		'gen': 'Pavonis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 69,
@@ -2410,26 +2411,26 @@ let constellations =
 			'TrA',
 			'Tuc'
 		],
-		'color': 1,
 		'stars': [
 			45,
 			265,
-			302,
-			327,
-			499,
-			519,
-			625,
-			639,
-			731,
-			751,
-			799,
-			1171
+			305,
+			330,
+			500,
+			520,
+			626,
+			638,
+			732,
+			756,
+			798,
+			1172
 		]
 	},
 	'Peg': {
 		'abbr': 'Peg',
 		'nom': 'Pegasus',
 		'gen': 'Pegasi',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': 20,
@@ -2447,43 +2448,43 @@ let constellations =
 			'Psc',
 			'Vul'
 		],
-		'color': 3,
 		'stars': [
 			82,
 			87,
 			92,
-			138,
+			137,
 			161,
-			262,
+			260,
 			288,
-			290,
-			395,
-			496,
-			559,
-			597,
-			624,
-			690,
-			748,
-			820,
-			910,
-			919,
-			920,
+			293,
+			390,
+			501,
+			565,
+			601,
+			622,
+			691,
+			746,
+			817,
+			908,
+			923,
+			924,
 			939,
 			957,
 			1035,
-			1051,
-			1175,
-			1181,
-			1194,
-			1229,
-			1308,
-			1392
+			1053,
+			1173,
+			1183,
+			1196,
+			1225,
+			1309,
+			1390
 		]
 	},
 	'Per': {
 		'abbr': 'Per',
 		'nom': 'Perseus',
 		'gen': 'Persei',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 56,
@@ -2500,42 +2501,42 @@ let constellations =
 			'Tri'
 		],
 		'explan': 'Andromeda\'s Rescuer',
-		'color': 0,
 		'stars': [
-			35,
+			34,
 			60,
 			142,
-			156,
+			157,
 			159,
 			177,
-			240,
-			390,
-			393,
+			236,
+			391,
+			392,
 			403,
-			423,
-			478,
-			494,
-			504,
-			514,
-			538,
-			573,
-			585,
-			637,
-			660,
+			424,
+			475,
+			490,
+			505,
+			521,
+			544,
+			571,
+			587,
+			639,
+			662,
 			663,
-			724,
-			770,
-			1105,
-			1115,
+			726,
+			769,
+			1106,
+			1113,
 			1137,
-			1236,
-			1367
+			1232,
+			1371
 		]
 	},
 	'Phe': {
 		'abbr': 'Phe',
 		'nom': 'Phoenix',
 		'gen': 'Phoenicis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 54.5,
@@ -2550,29 +2551,29 @@ let constellations =
 			'Scl',
 			'Tuc'
 		],
-		'color': 4,
 		'stars': [
 			84,
-			236,
-			257,
-			453,
+			237,
+			261,
+			455,
 			476,
-			479,
-			481,
-			763,
-			790,
-			944,
+			477,
+			483,
+			770,
+			791,
+			942,
 			985,
 			1019,
-			1210,
-			1218,
-			1259
+			1211,
+			1216,
+			1260
 		]
 	},
 	'Pic': {
 		'abbr': 'Pic',
 		'nom': 'Pictor',
 		'gen': 'Pictoris',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 53.5,
@@ -2588,20 +2589,20 @@ let constellations =
 			'Pup',
 			'Vol'
 		],
-		'color': 5,
 		'stars': [
-			218,
-			437,
-			895,
-			1002,
-			1168,
-			1377
+			219,
+			435,
+			896,
+			1003,
+			1167,
+			1374
 		]
 	},
 	'Psc': {
 		'abbr': 'Psc',
 		'nom': 'Pisces',
 		'gen': 'Piscium',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 0.5,
@@ -2617,41 +2618,41 @@ let constellations =
 			'Peg',
 			'Tri'
 		],
-		'color': 0,
 		'stars': [
-			334,
+			333,
 			360,
-			413,
-			530,
-			590,
-			672,
-			677,
-			682,
+			416,
+			532,
+			595,
+			673,
+			680,
+			681,
 			776,
-			830,
-			841,
-			876,
-			880,
-			901,
+			833,
+			848,
+			877,
+			886,
+			904,
 			949,
-			951,
-			965,
-			1012,
-			1077,
-			1118,
-			1179,
+			950,
+			968,
+			1011,
+			1074,
+			1120,
+			1184,
 			1217,
-			1260,
-			1353,
-			1378,
-			1406,
-			1412
+			1261,
+			1349,
+			1375,
+			1404,
+			1409
 		]
 	},
 	'PsA': {
 		'abbr': 'PsA',
 		'nom': 'Piscis Austrinus',
 		'gen': 'Piscis Austrini',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 37,
@@ -2666,23 +2667,23 @@ let constellations =
 			'Mic',
 			'Scl'
 		],
-		'color': 4,
 		'stars': [
 			17,
-			613,
-			622,
-			694,
-			759,
-			856,
-			896,
-			1207,
-			1386
+			614,
+			623,
+			699,
+			757,
+			855,
+			897,
+			1212,
+			1383
 		]
 	},
 	'Pup': {
 		'abbr': 'Pup',
 		'nom': 'Puppis',
 		'gen': 'Puppis',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 32,
@@ -2700,25 +2701,24 @@ let constellations =
 			'Pyx',
 			'Vel'
 		],
-		'color': 1,
 		'stars': [
 			66,
 			115,
-			139,
+			138,
 			163,
-			202,
+			203,
 			223,
 			243,
-			483,
-			620,
-			796,
+			484,
+			624,
+			799,
 			800,
-			817,
-			838,
-			859,
-			883,
-			885,
-			1133,
+			818,
+			834,
+			867,
+			887,
+			888,
+			1138,
 			1155,
 			1455,
 			1461
@@ -2728,6 +2728,7 @@ let constellations =
 		'abbr': 'Pyx',
 		'nom': 'Pyxis',
 		'gen': 'Pyxidis',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 38,
@@ -2741,18 +2742,18 @@ let constellations =
 			'Pup',
 			'Vel'
 		],
-		'color': 5,
 		'stars': [
 			350,
-			495,
+			502,
 			526,
-			999
+			997
 		]
 	},
 	'Ret': {
 		'abbr': 'Ret',
 		'nom': 'Reti- culum',
 		'gen': 'Reticuli',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 69,
@@ -2767,21 +2768,21 @@ let constellations =
 			'Hyi',
 			'Men'
 		],
-		'color': 0,
 		'stars': [
-			241,
-			427,
-			831,
-			899,
-			931,
-			996,
-			1280
+			242,
+			425,
+			835,
+			898,
+			932,
+			998,
+			1279
 		]
 	},
 	'Sge': {
 		'abbr': 'Sge',
 		'nom': 'Sagitta',
 		'gen': 'Sagittae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 16,
@@ -2802,19 +2803,19 @@ let constellations =
 			'Her',
 			'Vul'
 		],
-		'color': 5,
 		'stars': [
 			289,
 			351,
-			789,
-			791,
-			1447
+			792,
+			793,
+			1446
 		]
 	},
 	'Sgr': {
 		'abbr': 'Sgr',
 		'nom': 'Sagit- tarius',
 		'gen': 'Sagittarii',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 25,
@@ -2845,44 +2846,44 @@ let constellations =
 			'Sco',
 			'Tel'
 		],
-		'color': 5,
 		'stars': [
-			34,
+			35,
 			52,
 			101,
-			116,
-			134,
+			117,
+			135,
 			152,
 			168,
 			189,
-			203,
-			235,
-			291,
+			204,
+			238,
+			294,
 			385,
 			426,
-			469,
-			489,
-			493,
-			589,
-			680,
-			778,
-			824,
-			912,
-			914,
-			942,
-			971,
-			1070,
-			1074,
-			1144,
-			1173,
-			1309,
-			1320
+			471,
+			491,
+			492,
+			588,
+			682,
+			777,
+			828,
+			909,
+			916,
+			943,
+			969,
+			1072,
+			1075,
+			1147,
+			1174,
+			1310,
+			1321
 		]
 	},
 	'Sco': {
 		'abbr': 'Sco',
 		'nom': 'Scorpius',
 		'gen': 'Scorpii',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 30,
@@ -2899,28 +2900,27 @@ let constellations =
 			'Sgr',
 			'Tel'
 		],
-		'color': 0,
 		'stars': [
 			15,
 			25,
-			39,
-			75,
+			40,
 			76,
+			77,
 			83,
-			96,
+			97,
 			114,
 			136,
 			155,
-			157,
-			170,
-			172,
-			238,
-			308,
-			335,
-			450,
-			474,
-			511,
-			717,
+			158,
+			171,
+			173,
+			239,
+			309,
+			334,
+			448,
+			478,
+			512,
+			719,
 			1085
 		]
 	},
@@ -2928,6 +2928,7 @@ let constellations =
 		'abbr': 'Scl',
 		'nom': 'Sculptor',
 		'gen': 'Sculptoris',
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 31,
@@ -2943,24 +2944,24 @@ let constellations =
 			'Phe',
 			'PsA'
 		],
-		'color': 1,
 		'stars': [
-			712,
-			780,
-			803,
-			940,
-			1279,
-			1286,
-			1303,
-			1307,
-			1361,
-			1411
+			710,
+			781,
+			809,
+			944,
+			1280,
+			1285,
+			1305,
+			1311,
+			1362,
+			1410
 		]
 	},
 	'Sct': {
 		'abbr': 'Sct',
 		'nom': 'Scutum',
 		'gen': 'Scuti',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 14,
@@ -2973,20 +2974,20 @@ let constellations =
 			'Sgr',
 			'Ser'
 		],
-		'color': 2,
 		'stars': [
-			431,
-			632,
-			973,
-			986,
-			1075,
-			1349
+			436,
+			640,
+			975,
+			989,
+			1076,
+			1350
 		]
 	},
 	'Ser': {
 		'abbr': 'Ser',
 		'nom': 'Serpens',
 		'gen': 'Serpentis',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 9,
@@ -3014,31 +3015,31 @@ let constellations =
 			'Vir',
 			'Vul'
 		],
-		'color': 0,
 		'stars': [
 			103,
-			215,
-			298,
+			217,
+			299,
 			300,
-			343,
-			364,
-			406,
-			432,
+			341,
+			365,
+			407,
+			437,
 			568,
-			654,
+			656,
 			727,
-			811,
-			953,
-			1053,
-			1234,
+			819,
+			954,
+			1054,
+			1233,
 			1322,
-			1348
+			1351
 		]
 	},
 	'Sex': {
 		'abbr': 'Sex',
 		'nom': 'Sextans',
 		'gen': 'Sextantis',
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 6.5,
@@ -3050,11 +3051,10 @@ let constellations =
 			'Hya',
 			'Leo'
 		],
-		'color': 0,
 		'stars': [
-			879,
-			1251,
-			1284
+			878,
+			1249,
+			1286
 		]
 	},
 	'Tau': {
@@ -3070,6 +3070,7 @@ let constellations =
 			'Ori',
 			'Per'
 		],
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 28,
@@ -3077,47 +3078,46 @@ let constellations =
 			}
 		],
 		'explan': 'Bull, Protecting<br>Pleiades from Orion',
-		'color': 2,
 		'stars': [
 			13,
 			27,
-			143,
-			166,
+			144,
+			167,
 			256,
-			259,
+			262,
 			297,
 			331,
-			333,
+			335,
 			342,
-			367,
-			372,
-			386,
-			425,
-			447,
+			370,
+			374,
+			393,
+			427,
+			449,
 			467,
-			596,
+			602,
 			603,
-			628,
-			666,
-			676,
-			678,
+			627,
+			664,
 			683,
-			693,
+			684,
+			685,
+			692,
 			700,
-			703,
-			709,
-			721,
+			711,
+			712,
+			728,
 			771,
-			877,
-			932,
+			879,
+			933,
 			955,
-			964,
-			1191,
+			963,
+			1190,
 			1328,
-			1355,
-			1358,
-			1397,
-			1413,
+			1356,
+			1359,
+			1399,
+			1415,
 			1422,
 			1426,
 			1454
@@ -3127,6 +3127,7 @@ let constellations =
 		'abbr': 'Tel',
 		'nom': 'Tele- scopium',
 		'gen': 'Telescopii',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 57.7,
@@ -3142,21 +3143,21 @@ let constellations =
 			'Sco',
 			'Sgr'
 		],
-		'color': 2,
 		'stars': [
-			281,
-			569,
-			906,
+			283,
+			572,
+			910,
 			1064,
-			1073,
-			1103,
-			1325
+			1077,
+			1107,
+			1326
 		]
 	},
 	'Tri': {
 		'abbr': 'Tri',
 		'nom': 'Triangulum',
 		'gen': 'Trianguli',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 37,
@@ -3174,19 +3175,19 @@ let constellations =
 			'Per',
 			'Psc'
 		],
-		'color': 5,
 		'stars': [
-			175,
+			174,
 			266,
-			527,
-			1228,
-			1304
+			533,
+			1226,
+			1306
 		]
 	},
 	'TrA': {
 		'abbr': 'TrA',
 		'nom': 'Triangulum Australe',
 		'gen': 'Trianguli Austalis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 73,
@@ -3203,13 +3204,12 @@ let constellations =
 			'Cir',
 			'Nor'
 		],
-		'color': 4,
 		'stars': [
 			42,
-			137,
-			150,
-			443,
-			574,
+			139,
+			149,
+			445,
+			580,
 			1086
 		]
 	},
@@ -3217,6 +3217,7 @@ let constellations =
 		'abbr': 'Tuc',
 		'nom': 'Tucana',
 		'gen': 'Tucanae',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 65,
@@ -3231,22 +3232,22 @@ let constellations =
 			'Oct',
 			'Phe'
 		],
-		'color': 5,
 		'stars': [
-			148,
-			510,
-			650,
-			767,
-			881,
-			902,
-			1337,
-			1380
+			150,
+			508,
+			649,
+			772,
+			889,
+			905,
+			1339,
+			1384
 		]
 	},
 	'UMa': {
 		'abbr': 'UMa',
 		'nom': 'Ursa Major',
 		'gen': 'Ursae Majoris',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 50,
@@ -3264,7 +3265,6 @@ let constellations =
 			'LMi',
 			'Lyn'
 		],
-		'color': 5,
 		'stars': [
 			33,
 			36,
@@ -3272,36 +3272,37 @@ let constellations =
 			69,
 			80,
 			85,
-			173,
-			186,
-			196,
+			175,
+			187,
+			197,
 			205,
-			237,
-			244,
+			240,
+			247,
 			270,
-			282,
-			311,
-			340,
-			353,
-			396,
-			506,
-			851,
-			865,
-			924,
-			1013,
-			1017,
-			1048,
-			1099,
-			1154,
-			1231,
+			284,
+			313,
+			343,
+			357,
+			399,
+			509,
+			856,
+			868,
+			925,
+			1012,
+			1020,
+			1055,
+			1108,
+			1156,
+			1234,
 			1316,
-			1344
+			1343
 		]
 	},
 	'UMi': {
 		'abbr': 'UMi',
 		'nom': 'Ursa Minor',
 		'gen': 'Ursae Minoris',
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': 83,
@@ -3323,17 +3324,16 @@ let constellations =
 			'zeta',
 			'eta'
 		],
-		'color': 5,
 		'stars': [
 			46,
-			55,
+			58,
 			176,
-			627,
-			661,
-			702,
-			760,
+			628,
+			665,
+			701,
+			758,
 			958,
-			1040,
+			1041,
 			1121,
 			1402
 		]
@@ -3342,6 +3342,7 @@ let constellations =
 		'abbr': 'Vel',
 		'nom': 'Vela',
 		'gen': 'Velorum',
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 51,
@@ -3356,22 +3357,22 @@ let constellations =
 			'Pup',
 			'Pyx'
 		],
-		'color': 2,
 		'stars': [
 			32,
-			43,
-			68,
+			44,
+			70,
 			90,
-			111,
-			292,
-			323,
-			325
+			113,
+			295,
+			325,
+			326
 		]
 	},
 	'Vir': {
 		'abbr': 'Vir',
 		'nom': 'Virgo',
 		'gen': 'Virginis',
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 5.5,
@@ -3388,45 +3389,45 @@ let constellations =
 			'Lib',
 			'Ser'
 		],
-		'color': 3,
 		'stars': [
 			14,
-			120,
-			144,
-			250,
-			254,
+			121,
+			145,
+			251,
+			255,
 			320,
 			375,
-			451,
-			459,
-			536,
-			555,
-			588,
+			450,
+			460,
+			537,
+			556,
+			589,
 			615,
-			643,
-			779,
-			783,
-			907,
-			961,
+			650,
+			782,
+			794,
+			911,
+			964,
 			970,
-			1009,
-			1024,
-			1029,
+			1013,
+			1025,
+			1031,
 			1046,
-			1076,
-			1096,
-			1123,
-			1127,
-			1128,
-			1158,
+			1078,
+			1098,
+			1125,
+			1129,
+			1130,
+			1157,
 			1265,
-			1290
+			1296
 		]
 	},
 	'Vol': {
 		'abbr': 'Vol',
 		'nom': 'Volans',
 		'gen': 'Volantis',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': - 76,
@@ -3441,21 +3442,21 @@ let constellations =
 			'Men',
 			'Pic'
 		],
-		'color': 4,
 		'stars': [
-			388,
-			401,
-			477,
-			500,
-			512,
-			756,
-			1364
+			394,
+			400,
+			479,
+			503,
+			513,
+			759,
+			1363
 		]
 	},
 	'Vul': {
 		'abbr': 'Vul',
 		'nom': 'Vulpecula',
 		'gen': 'Vulpeculae',
+		'color': 4,
 		'labelPos': [
 			{
 				'latitude': 24,
@@ -3471,15 +3472,14 @@ let constellations =
 			'Peg',
 			'Sge'
 		],
-		'color': 4,
 		'stars': [
-			837,
-			969,
-			1044,
-			1152,
-			1311,
-			1314,
-			1408
+			836,
+			971,
+			1047,
+			1158,
+			1312,
+			1313,
+			1411
 		]
 	},
 	'': {
@@ -3488,153 +3488,153 @@ let constellations =
 		'gen': '',
 		'color': 6,
 		'stars': [
-			200,
+			201,
 			211,
 			336,
-			363,
+			366,
 			380,
-			391,
-			400,
-			408,
-			424,
+			395,
+			401,
+			411,
 			428,
-			435,
-			446,
-			461,
+			429,
+			438,
+			451,
+			463,
 			468,
-			488,
-			491,
-			509,
-			515,
-			539,
-			546,
-			563,
-			572,
-			575,
-			579,
-			610,
+			493,
+			494,
+			510,
+			522,
+			545,
+			552,
+			566,
+			573,
+			581,
+			582,
+			611,
 			616,
 			629,
-			634,
-			651,
+			641,
+			657,
 			658,
-			662,
-			671,
+			666,
+			674,
 			675,
-			692,
-			695,
-			708,
-			711,
-			729,
-			736,
-			737,
-			758,
-			773,
-			794,
-			812,
-			835,
-			836,
-			840,
+			693,
+			702,
+			713,
+			714,
+			733,
+			747,
+			748,
+			760,
+			778,
+			795,
+			820,
+			837,
+			838,
 			849,
-			853,
-			867,
+			850,
+			857,
+			869,
 			870,
 			871,
-			898,
-			908,
-			909,
-			915,
+			899,
+			912,
+			913,
+			917,
 			918,
-			928,
+			929,
 			930,
-			933,
+			934,
 			937,
-			950,
-			981,
-			989,
-			998,
-			1010,
+			951,
+			982,
+			990,
+			999,
+			1014,
 			1021,
 			1022,
-			1039,
-			1052,
-			1057,
+			1042,
+			1056,
+			1058,
 			1059,
 			1062,
-			1066,
-			1082,
+			1068,
+			1084,
 			1087,
-			1090,
-			1107,
-			1111,
-			1112,
+			1094,
+			1109,
+			1114,
+			1115,
 			1132,
-			1138,
+			1139,
 			1140,
-			1141,
-			1145,
+			1143,
+			1148,
 			1150,
 			1151,
-			1165,
-			1170,
-			1185,
-			1188,
-			1196,
+			1168,
+			1175,
+			1191,
+			1192,
+			1197,
 			1200,
 			1201,
-			1214,
-			1221,
-			1223,
-			1224,
-			1226,
-			1230,
-			1232,
-			1237,
+			1218,
+			1222,
+			1227,
+			1228,
+			1229,
+			1235,
+			1236,
+			1242,
 			1243,
-			1244,
-			1247,
-			1248,
-			1254,
-			1258,
+			1246,
+			1250,
+			1251,
+			1256,
+			1262,
 			1266,
 			1267,
-			1276,
-			1282,
+			1281,
+			1287,
 			1288,
 			1289,
-			1296,
+			1297,
 			1298,
-			1313,
-			1315,
-			1319,
+			1314,
+			1317,
 			1323,
-			1327,
+			1324,
 			1329,
 			1330,
+			1331,
 			1334,
-			1336,
-			1343,
+			1340,
+			1344,
 			1345,
 			1346,
-			1351,
 			1352,
-			1359,
-			1362,
-			1365,
+			1353,
+			1360,
+			1364,
+			1366,
 			1372,
 			1373,
-			1374,
-			1375,
 			1376,
-			1382,
-			1384,
-			1388,
+			1377,
+			1378,
+			1385,
+			1386,
 			1391,
+			1392,
 			1393,
-			1400,
-			1404,
+			1403,
 			1405,
-			1409,
+			1406,
+			1412,
 			1421,
 			1424,
 			1432,
@@ -3645,8 +3645,8 @@ let constellations =
 			1442,
 			1444,
 			1445,
-			1446,
-			1449,
+			1447,
+			1450,
 			1451,
 			1452,
 			1457,
@@ -3695,14 +3695,14 @@ let allStars =
 		'serialNo': 1,
 		'label': {
 			'vtr': {
-				'x': 0.4823,
-				'y': 0.5037,
-				'z': - 0.7167
+				'x': 0.3025,
+				'y': 0.5597,
+				'z': - 0.7715
 			},
 			'orthogVtr': {
-				'x': - 0.8737,
-				'y': 0.3366,
-				'z': - 0.3513
+				'x': - 0.951,
+				'y': 0.2318,
+				'z': - 0.2047
 			},
 			'minZoom': 0.5
 		}
@@ -3720,14 +3720,14 @@ let allStars =
 		'serialNo': 2,
 		'label': {
 			'vtr': {
-				'x': - 0.0865,
-				'y': 0.7857,
-				'z': - 0.6125
+				'x': 0.375,
+				'y': 0.9268,
+				'z': - 0.0184
 			},
 			'orthogVtr': {
-				'x': 0.6168,
-				'y': 0.525,
-				'z': 0.5864
+				'x': 0.4973,
+				'y': - 0.1844,
+				'z': 0.8477
 			},
 			'minZoom': 0.5
 		}
@@ -3745,14 +3745,14 @@ let allStars =
 		'serialNo': 3,
 		'label': {
 			'vtr': {
-				'x': - 0.0155,
-				'y': 0.3438,
-				'z': 0.9389
+				'x': 0.7633,
+				'y': - 0.0948,
+				'z': 0.6391
 			},
 			'orthogVtr': {
-				'x': 0.9284,
-				'y': - 0.3438,
-				'z': 0.1413
+				'x': 0.5287,
+				'y': - 0.4768,
+				'z': - 0.7022
 			},
 			'minZoom': 0.5
 		}
@@ -3770,14 +3770,14 @@ let allStars =
 		'serialNo': 4,
 		'label': {
 			'vtr': {
-				'x': - 0.2926,
+				'x': 0.0923,
 				'y': 0.7644,
-				'z': - 0.5746
+				'z': - 0.6381
 			},
 			'orthogVtr': {
-				'x': 0.9477,
-				'y': 0.152,
-				'z': - 0.2805
+				'x': 0.9876,
+				'y': - 0.152,
+				'z': - 0.0392
 			},
 			'minZoom': 0.5
 		}
@@ -3795,14 +3795,14 @@ let allStars =
 		'serialNo': 5,
 		'label': {
 			'vtr': {
-				'x': - 0.4974,
-				'y': 0.6417,
-				'z': 0.5838
+				'x': - 0.1311,
+				'y': 0.6945,
+				'z': 0.7074
 			},
 			'orthogVtr': {
-				'x': - 0.8582,
-				'y': - 0.2658,
-				'z': - 0.4391
+				'x': - 0.9833,
+				'y': 0,
+				'z': - 0.1822
 			},
 			'minZoom': 0.5
 		}
@@ -3820,14 +3820,14 @@ let allStars =
 		'serialNo': 6,
 		'label': {
 			'vtr': {
-				'x': - 0.4009,
-				'y': - 0.9145,
-				'z': 0.055
+				'x': - 0.7132,
+				'y': - 0.6999,
+				'z': - 0.038
 			},
 			'orthogVtr': {
-				'x': 0.8959,
-				'y': - 0.3788,
-				'z': 0.2321
+				'x': 0.6743,
+				'y': - 0.6999,
+				'z': 0.2354
 			},
 			'minZoom': 0.5
 		}
@@ -3845,39 +3845,14 @@ let allStars =
 		'serialNo': 7,
 		'label': {
 			'vtr': {
-				'x': 0.4715,
-				'y': - 0.8281,
-				'z': - 0.3032
+				'x': - 0.6136,
+				'y': 0.7042,
+				'z': 0.3572
 			},
 			'orthogVtr': {
-				'x': 0.7745,
-				'y': 0.5533,
-				'z': - 0.3066
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 89.03,
-		'latitude': 7.41,
-		'magnitude': 0.45,
-		'b_v': 1.5,
-		'letter': 'alpha',
-		'constell': 'Ori',
-		'desigNo': '58',
-		'bsNo': '2061',
-		'main': true,
-		'serialNo': 8,
-		'label': {
-			'vtr': {
-				'x': - 0.9229,
-				'y': - 0.3795,
-				'z': - 0.065
-			},
-			'orthogVtr': {
-				'x': 0.3846,
-				'y': - 0.9162,
-				'z': - 0.1127
+				'x': - 0.6676,
+				'y': - 0.7042,
+				'z': 0.2416
 			},
 			'minZoom': 0.5
 		}
@@ -3892,17 +3867,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '472',
 		'main': true,
-		'serialNo': 9,
+		'serialNo': 8,
 		'label': {
 			'vtr': {
-				'x': 0.8304,
-				'y': 0.532,
-				'z': - 0.1655
-			},
-			'orthogVtr': {
 				'x': - 0.2591,
 				'y': 0.1058,
 				'z': - 0.96
+			},
+			'orthogVtr': {
+				'x': - 0.8304,
+				'y': - 0.532,
+				'z': 0.1655
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 89.03,
+		'latitude': 7.41,
+		'magnitude': 0.45,
+		'b_v': 1.5,
+		'letter': 'alpha',
+		'constell': 'Ori',
+		'desigNo': '58',
+		'bsNo': '2061',
+		'main': true,
+		'serialNo': 9,
+		'label': {
+			'vtr': {
+				'x': - 0.8326,
+				'y': 0.5509,
+				'z': 0.0576
+			},
+			'orthogVtr': {
+				'x': - 0.5537,
+				'y': - 0.8245,
+				'z': - 0.1166
 			},
 			'minZoom': 0.5
 		}
@@ -3920,14 +3920,14 @@ let allStars =
 		'serialNo': 10,
 		'label': {
 			'vtr': {
-				'x': 0.8929,
-				'y': - 0.3486,
-				'z': 0.2851
+				'x': 0.0185,
+				'y': 0.2739,
+				'z': 0.9616
 			},
 			'orthogVtr': {
-				'x': 0.1588,
-				'y': - 0.3486,
-				'z': - 0.9237
+				'x': 0.9067,
+				'y': - 0.4099,
+				'z': 0.0994
 			},
 			'minZoom': 0.5
 		}
@@ -3945,14 +3945,14 @@ let allStars =
 		'serialNo': 11,
 		'label': {
 			'vtr': {
-				'x': - 0.4306,
-				'y': - 0.8214,
-				'z': 0.374
+				'x': 0.7886,
+				'y': 0.3781,
+				'z': - 0.4849
 			},
 			'orthogVtr': {
-				'x': - 0.7751,
-				'y': 0.5489,
-				'z': 0.3131
+				'x': 0.4052,
+				'y': - 0.9127,
+				'z': - 0.0525
 			},
 			'minZoom': 0.5
 		}
@@ -3970,14 +3970,14 @@ let allStars =
 		'serialNo': 12,
 		'label': {
 			'vtr': {
-				'x': - 0.8925,
-				'y': 0.4422,
-				'z': - 0.0885
-			},
-			'orthogVtr': {
 				'x': - 0.055,
 				'y': 0.088,
 				'z': 0.9946
+			},
+			'orthogVtr': {
+				'x': 0.8925,
+				'y': - 0.4422,
+				'z': 0.0885
 			},
 			'minZoom': 0.5
 		}
@@ -3996,14 +3996,14 @@ let allStars =
 		'serialNo': 13,
 		'label': {
 			'vtr': {
-				'x': - 0.4511,
-				'y': 0.8857,
-				'z': 0.1102
+				'x': - 0.2645,
+				'y': - 0.8857,
+				'z': - 0.3816
 			},
 			'orthogVtr': {
-				'x': - 0.8252,
+				'x': 0.9025,
 				'y': - 0.3668,
-				'z': - 0.4295
+				'z': 0.2258
 			},
 			'minZoom': 0.5
 		}
@@ -4021,14 +4021,14 @@ let allStars =
 		'serialNo': 14,
 		'label': {
 			'vtr': {
-				'x': - 0.2696,
-				'y': - 0.3753,
-				'z': - 0.8868
+				'x': - 0.3245,
+				'y': - 0.1913,
+				'z': - 0.9263
 			},
 			'orthogVtr': {
-				'x': - 0.3081,
-				'y': 0.9061,
-				'z': - 0.2898
+				'x': - 0.2496,
+				'y': 0.9619,
+				'z': - 0.1113
 			},
 			'minZoom': 0.5
 		}
@@ -4046,14 +4046,14 @@ let allStars =
 		'serialNo': 15,
 		'label': {
 			'vtr': {
-				'x': 0.7893,
-				'y': 0.3426,
-				'z': 0.5095
+				'x': 0.5338,
+				'y': 0.633,
+				'z': 0.5607
 			},
 			'orthogVtr': {
-				'x': 0.5107,
-				'y': - 0.827,
-				'z': - 0.2351
+				'x': 0.7739,
+				'y': - 0.633,
+				'z': - 0.0222
 			},
 			'minZoom': 0.5
 		}
@@ -4071,14 +4071,14 @@ let allStars =
 		'serialNo': 16,
 		'label': {
 			'vtr': {
-				'x': 0.3221,
-				'y': - 0.7343,
-				'z': - 0.5976
+				'x': 0.1481,
+				'y': - 0.8159,
+				'z': - 0.5589
 			},
 			'orthogVtr': {
-				'x': 0.8602,
-				'y': 0.4906,
-				'z': - 0.1392
+				'x': 0.9065,
+				'y': 0.338,
+				'z': - 0.2531
 			},
 			'minZoom': 0.5
 		}
@@ -4096,14 +4096,14 @@ let allStars =
 		'serialNo': 17,
 		'label': {
 			'vtr': {
-				'x': 0.4265,
-				'y': 0.333,
-				'z': - 0.841
+				'x': 0.1669,
+				'y': - 0.1697,
+				'z': - 0.9713
 			},
 			'orthogVtr': {
-				'x': - 0.3378,
-				'y': - 0.8039,
-				'z': - 0.4896
+				'x': - 0.5178,
+				'y': - 0.8534,
+				'z': 0.0602
 			},
 			'minZoom': 0.5
 		}
@@ -4121,14 +4121,14 @@ let allStars =
 		'serialNo': 18,
 		'label': {
 			'vtr': {
-				'x': - 0.8611,
-				'y': 0.465,
-				'z': - 0.2055
-			},
-			'orthogVtr': {
 				'x': - 0.1281,
 				'y': 0.1926,
 				'z': 0.9729
+			},
+			'orthogVtr': {
+				'x': 0.8611,
+				'y': - 0.465,
+				'z': 0.2055
 			},
 			'minZoom': 0.5
 		}
@@ -4147,14 +4147,14 @@ let allStars =
 		'serialNo': 19,
 		'label': {
 			'vtr': {
-				'x': - 0.2109,
-				'y': - 0.497,
-				'z': 0.8417
+				'x': 0.0382,
+				'y': 0.5844,
+				'z': - 0.8105
 			},
 			'orthogVtr': {
-				'x': - 0.8643,
-				'y': 0.497,
-				'z': 0.0769
+				'x': 0.8889,
+				'y': - 0.3905,
+				'z': - 0.2397
 			},
 			'minZoom': 0.5
 		}
@@ -4172,14 +4172,14 @@ let allStars =
 		'serialNo': 20,
 		'label': {
 			'vtr': {
-				'x': 0.9284,
-				'y': - 0.3438,
-				'z': 0.1413
-			},
-			'orthogVtr': {
 				'x': 0.0155,
 				'y': - 0.3438,
 				'z': - 0.9389
+			},
+			'orthogVtr': {
+				'x': - 0.9284,
+				'y': 0.3438,
+				'z': - 0.1413
 			},
 			'minZoom': 0.5
 		}
@@ -4197,14 +4197,14 @@ let allStars =
 		'serialNo': 21,
 		'label': {
 			'vtr': {
-				'x': 0.4573,
-				'y': 0.692,
-				'z': - 0.5586
+				'x': - 0.4644,
+				'y': 0,
+				'z': 0.8856
 			},
 			'orthogVtr': {
-				'x': - 0.1994,
-				'y': 0.692,
-				'z': 0.6938
+				'x': - 0.1823,
+				'y': - 0.9786,
+				'z': - 0.0956
 			},
 			'minZoom': 0.5
 		}
@@ -4222,14 +4222,14 @@ let allStars =
 		'serialNo': 22,
 		'label': {
 			'vtr': {
-				'x': 0.7348,
-				'y': 0.4859,
-				'z': - 0.4732
+				'x': 0.5958,
+				'y': 0.6184,
+				'z': - 0.5124
 			},
 			'orthogVtr': {
-				'x': - 0.6402,
-				'y': 0.7272,
-				'z': - 0.2475
+				'x': - 0.7713,
+				'y': 0.6184,
+				'z': - 0.1504
 			},
 			'minZoom': 0.5
 		}
@@ -4247,14 +4247,14 @@ let allStars =
 		'serialNo': 23,
 		'label': {
 			'vtr': {
-				'x': 0.3883,
+				'x': 0.0316,
 				'y': 0.8331,
-				'z': 0.3939
+				'z': 0.5522
 			},
 			'orthogVtr': {
-				'x': - 0.8547,
-				'y': 0.1657,
-				'z': 0.4919
+				'x': - 0.9382,
+				'y': - 0.1657,
+				'z': 0.3037
 			},
 			'minZoom': 0.5
 		}
@@ -4272,14 +4272,14 @@ let allStars =
 		'serialNo': 24,
 		'label': {
 			'vtr': {
-				'x': - 0.8437,
-				'y': 0.5312,
-				'z': - 0.0779
+				'x': - 0.5787,
+				'y': 0.3009,
+				'z': - 0.758
 			},
 			'orthogVtr': {
-				'x': - 0.0252,
-				'y': 0.1057,
-				'z': 0.9941
+				'x': - 0.6144,
+				'y': 0.4503,
+				'z': 0.6479
 			},
 			'minZoom': 0.5
 		}
@@ -4322,14 +4322,14 @@ let allStars =
 		'serialNo': 26,
 		'label': {
 			'vtr': {
-				'x': 0.8315,
-				'y': - 0.5522,
-				'z': 0.0617
+				'x': 0.9732,
+				'y': - 0.1939,
+				'z': 0.1233
 			},
 			'orthogVtr': {
-				'x': 0.5359,
-				'y': 0.8264,
-				'z': 0.173
+				'x': 0.1769,
+				'y': 0.9747,
+				'z': 0.1362
 			},
 			'minZoom': 0.5
 		}
@@ -4348,14 +4348,14 @@ let allStars =
 		'serialNo': 27,
 		'label': {
 			'vtr': {
-				'x': - 0.8886,
-				'y': - 0.3359,
-				'z': - 0.3124
+				'x': 0.0679,
+				'y': - 0.8778,
+				'z': - 0.4742
 			},
 			'orthogVtr': {
-				'x': 0.4416,
-				'y': - 0.811,
-				'z': - 0.3838
+				'x': 0.9899,
+				'y': 0,
+				'z': 0.1418
 			},
 			'minZoom': 0.5
 		}
@@ -4373,14 +4373,14 @@ let allStars =
 		'serialNo': 28,
 		'label': {
 			'vtr': {
-				'x': - 0.9022,
-				'y': 0.3192,
-				'z': - 0.2902
+				'x': - 0.8174,
+				'y': 0.3388,
+				'z': - 0.4659
 			},
 			'orthogVtr': {
-				'x': - 0.3456,
-				'y': - 0.1322,
-				'z': 0.929
+				'x': - 0.515,
+				'y': - 0.0674,
+				'z': 0.8545
 			},
 			'minZoom': 0.5
 		}
@@ -4398,14 +4398,14 @@ let allStars =
 		'serialNo': 29,
 		'label': {
 			'vtr': {
-				'x': 0.1961,
-				'y': 0.9806,
-				'z': - 0.0008
+				'x': - 0.3789,
+				'y': 0.9237,
+				'z': - 0.0572
 			},
 			'orthogVtr': {
-				'x': - 0.9755,
-				'y': 0.195,
-				'z': - 0.1018
+				'x': - 0.9201,
+				'y': - 0.3826,
+				'z': - 0.0842
 			},
 			'minZoom': 0.5
 		}
@@ -4423,14 +4423,14 @@ let allStars =
 		'serialNo': 30,
 		'label': {
 			'vtr': {
-				'x': - 0.4644,
-				'y': 0,
-				'z': 0.8856
+				'x': - 0.3293,
+				'y': 0.1333,
+				'z': 0.9347
 			},
 			'orthogVtr': {
-				'x': 0.6464,
-				'y': 0.6835,
-				'z': 0.339
+				'x': 0.7246,
+				'y': 0.6704,
+				'z': 0.1597
 			},
 			'minZoom': 0.5
 		}
@@ -4448,14 +4448,14 @@ let allStars =
 		'serialNo': 31,
 		'label': {
 			'vtr': {
-				'x': 0.0027,
-				'y': 0.9994,
-				'z': - 0.0336
+				'x': - 0.5515,
+				'y': 0.831,
+				'z': - 0.0724
 			},
 			'orthogVtr': {
-				'x': - 0.9968,
-				'y': 0,
-				'z': - 0.08
+				'x': - 0.8303,
+				'y': - 0.5553,
+				'z': - 0.0479
 			},
 			'minZoom': 0.5
 		}
@@ -4473,14 +4473,14 @@ let allStars =
 		'serialNo': 32,
 		'label': {
 			'vtr': {
-				'x': - 0.7498,
-				'y': - 0.1321,
-				'z': 0.6483
+				'x': - 0.7974,
+				'y': 0.5629,
+				'z': - 0.2173
 			},
 			'orthogVtr': {
-				'x': 0.5526,
-				'y': - 0.664,
-				'z': 0.5038
+				'x': - 0.4813,
+				'y': - 0.3761,
+				'z': 0.7918
 			},
 			'minZoom': 0.5
 		}
@@ -4511,31 +4511,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 276.33,
-		'latitude': - 34.37,
-		'magnitude': 1.79,
-		'b_v': - 0.03,
-		'letter': 'epsilon',
-		'constell': 'Sgr',
-		'desigNo': '20',
-		'bsNo': '6879',
-		'main': true,
-		'serialNo': 34,
-		'label': {
-			'vtr': {
-				'x': - 0.7918,
-				'y': 0.4586,
-				'z': 0.4034
-			},
-			'orthogVtr': {
-				'x': 0.6039,
-				'y': 0.6863,
-				'z': 0.4053
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 51.4,
 		'latitude': 49.92,
 		'magnitude': 1.79,
@@ -4545,7 +4520,7 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '1017',
 		'main': true,
-		'serialNo': 35,
+		'serialNo': 34,
 		'label': {
 			'vtr': {
 				'x': - 0.7401,
@@ -4556,6 +4531,31 @@ let allStars =
 				'x': - 0.5394,
 				'y': - 0.2464,
 				'z': - 0.8052
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 276.33,
+		'latitude': - 34.37,
+		'magnitude': 1.79,
+		'b_v': - 0.03,
+		'letter': 'epsilon',
+		'constell': 'Sgr',
+		'desigNo': '20',
+		'bsNo': '6879',
+		'main': true,
+		'serialNo': 35,
+		'label': {
+			'vtr': {
+				'x': 0.2549,
+				'y': 0.8095,
+				'z': 0.5288
+			},
+			'orthogVtr': {
+				'x': 0.9627,
+				'y': - 0.161,
+				'z': - 0.2176
 			},
 			'minZoom': 0.5
 		}
@@ -4573,14 +4573,14 @@ let allStars =
 		'serialNo': 36,
 		'label': {
 			'vtr': {
-				'x': 0.8849,
-				'y': 0.4656,
-				'z': 0.0165
+				'x': - 0.8432,
+				'y': - 0.3947,
+				'z': 0.365
 			},
 			'orthogVtr': {
-				'x': - 0.0672,
-				'y': 0.0926,
-				'z': 0.9934
+				'x': - 0.2765,
+				'y': - 0.2637,
+				'z': - 0.9241
 			},
 			'minZoom': 0.5
 		}
@@ -4598,14 +4598,14 @@ let allStars =
 		'serialNo': 37,
 		'label': {
 			'vtr': {
-				'x': 0.9107,
-				'y': 0.1747,
-				'z': - 0.3742
+				'x': 0.8316,
+				'y': 0.3427,
+				'z': - 0.437
 			},
 			'orthogVtr': {
-				'x': - 0.3159,
-				'y': 0.8783,
-				'z': - 0.3588
+				'x': - 0.4875,
+				'y': 0.8274,
+				'z': - 0.2789
 			},
 			'minZoom': 0.5
 		}
@@ -4623,39 +4623,14 @@ let allStars =
 		'serialNo': 38,
 		'label': {
 			'vtr': {
-				'x': 0.7502,
-				'y': 0.6405,
-				'z': - 0.1642
+				'x': - 0.4549,
+				'y': 0,
+				'z': - 0.8905
 			},
 			'orthogVtr': {
-				'x': 0.3146,
-				'y': - 0.1274,
-				'z': 0.9406
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 264.64,
-		'latitude': - 43.01,
-		'magnitude': 1.86,
-		'b_v': 0.41,
-		'letter': 'theta',
-		'constell': 'Sco',
-		'desigNo': '',
-		'bsNo': '6553',
-		'main': true,
-		'serialNo': 39,
-		'label': {
-			'vtr': {
-				'x': - 0.3221,
-				'y': - 0.6756,
-				'z': - 0.6632
-			},
-			'orthogVtr': {
-				'x': - 0.9442,
-				'y': 0.2798,
-				'z': 0.1736
+				'x': 0.6744,
+				'y': 0.653,
+				'z': - 0.3445
 			},
 			'minZoom': 0.5
 		}
@@ -4670,7 +4645,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3307',
 		'main': true,
-		'serialNo': 40,
+		'serialNo': 39,
 		'label': {
 			'vtr': {
 				'x': 0.6521,
@@ -4681,6 +4656,31 @@ let allStars =
 				'x': 0.6981,
 				'y': 0.0988,
 				'z': - 0.7092
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 264.64,
+		'latitude': - 43.01,
+		'magnitude': 1.86,
+		'b_v': 0.41,
+		'letter': 'theta',
+		'constell': 'Sco',
+		'desigNo': '',
+		'bsNo': '6553',
+		'main': true,
+		'serialNo': 40,
+		'label': {
+			'vtr': {
+				'x': - 0.3221,
+				'y': - 0.6756,
+				'z': - 0.6632
+			},
+			'orthogVtr': {
+				'x': - 0.9442,
+				'y': 0.2798,
+				'z': 0.1736
 			},
 			'minZoom': 0.5
 		}
@@ -4698,14 +4698,14 @@ let allStars =
 		'serialNo': 41,
 		'label': {
 			'vtr': {
-				'x': - 0.8328,
-				'y': - 0.3932,
-				'z': - 0.3896
+				'x': - 0.7088,
+				'y': - 0.5004,
+				'z': - 0.4971
 			},
 			'orthogVtr': {
-				'x': 0.5535,
-				'y': - 0.5885,
-				'z': - 0.5894
+				'x': 0.7054,
+				'y': - 0.5004,
+				'z': - 0.502
 			},
 			'minZoom': 0.5
 		}
@@ -4736,31 +4736,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 131.3,
-		'latitude': - 54.77,
-		'magnitude': 1.93,
-		'b_v': 0.04,
-		'letter': 'delta',
-		'constell': 'Vel',
-		'desigNo': '',
-		'bsNo': '3485',
-		'main': true,
-		'serialNo': 43,
-		'label': {
-			'vtr': {
-				'x': - 0.7856,
-				'y': 0.5329,
-				'z': - 0.3144
-			},
-			'orthogVtr': {
-				'x': - 0.4878,
-				'y': - 0.2208,
-				'z': 0.8446
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 99.68,
 		'latitude': 16.38,
 		'magnitude': 1.93,
@@ -4770,17 +4745,42 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '2421',
 		'main': true,
-		'serialNo': 44,
+		'serialNo': 43,
 		'label': {
 			'vtr': {
+				'x': 0.846,
+				'y': 0.533,
+				'z': 0.0146
+			},
+			'orthogVtr': {
 				'x': - 0.5082,
 				'y': 0.7977,
 				'z': 0.3246
 			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 131.3,
+		'latitude': - 54.77,
+		'magnitude': 1.93,
+		'b_v': 0.04,
+		'letter': 'delta',
+		'constell': 'Vel',
+		'desigNo': '',
+		'bsNo': '3485',
+		'main': true,
+		'serialNo': 44,
+		'label': {
+			'vtr': {
+				'x': - 0.8656,
+				'y': 0.4796,
+				'z': - 0.1436
+			},
 			'orthogVtr': {
-				'x': - 0.846,
-				'y': - 0.533,
-				'z': - 0.0146
+				'x': - 0.3251,
+				'y': - 0.3205,
+				'z': 0.8897
 			},
 			'minZoom': 0.5
 		}
@@ -4798,14 +4798,14 @@ let allStars =
 		'serialNo': 45,
 		'label': {
 			'vtr': {
-				'x': - 0.944,
-				'y': - 0.3052,
-				'z': 0.1257
+				'x': - 0.6468,
+				'y': - 0.5388,
+				'z': - 0.5398
 			},
 			'orthogVtr': {
-				'x': - 0.0293,
-				'y': 0.4567,
-				'z': 0.8891
+				'x': - 0.6882,
+				'y': 0.1072,
+				'z': 0.7176
 			},
 			'minZoom': 0.5
 		}
@@ -4824,14 +4824,14 @@ let allStars =
 		'serialNo': 46,
 		'label': {
 			'vtr': {
-				'x': 0.4083,
-				'y': - 0.0106,
-				'z': - 0.9128
+				'x': - 0.8156,
+				'y': 0.0022,
+				'z': - 0.5786
 			},
 			'orthogVtr': {
-				'x': 0.9128,
-				'y': - 0.0044,
-				'z': 0.4083
+				'x': 0.5785,
+				'y': - 0.0113,
+				'z': - 0.8156
 			},
 			'minZoom': 0.5
 		}
@@ -4849,14 +4849,14 @@ let allStars =
 		'serialNo': 47,
 		'label': {
 			'vtr': {
-				'x': 0.6811,
-				'y': 0.6726,
-				'z': - 0.2893
+				'x': 0.9818,
+				'y': - 0.1856,
+				'z': - 0.0404
 			},
 			'orthogVtr': {
-				'x': - 0.7257,
-				'y': 0.6726,
-				'z': - 0.1447
+				'x': 0.1631,
+				'y': 0.9329,
+				'z': - 0.321
 			},
 			'minZoom': 0.5
 		}
@@ -4874,14 +4874,14 @@ let allStars =
 		'serialNo': 48,
 		'label': {
 			'vtr': {
-				'x': 0.2374,
-				'y': - 0.9694,
-				'z': - 0.0624
+				'x': 0.6141,
+				'y': 0,
+				'z': - 0.7892
 			},
 			'orthogVtr': {
-				'x': 0.579,
-				'y': 0.1928,
-				'z': - 0.7922
+				'x': - 0.1199,
+				'y': 0.9884,
+				'z': - 0.0933
 			},
 			'minZoom': 0.5
 		}
@@ -4899,14 +4899,14 @@ let allStars =
 		'serialNo': 49,
 		'label': {
 			'vtr': {
-				'x': 0.5305,
-				'y': 0,
-				'z': 0.8477
+				'x': 0.1098,
+				'y': - 0.847,
+				'z': - 0.5201
 			},
 			'orthogVtr': {
-				'x': - 0.3386,
-				'y': 0.9168,
-				'z': 0.2119
+				'x': 0.6197,
+				'y': - 0.3508,
+				'z': 0.7021
 			},
 			'minZoom': 0.5
 		}
@@ -4924,14 +4924,14 @@ let allStars =
 		'serialNo': 50,
 		'label': {
 			'vtr': {
-				'x': 0.4708,
-				'y': 0.1836,
-				'z': - 0.8629
+				'x': 0.419,
+				'y': 0,
+				'z': - 0.908
 			},
 			'orthogVtr': {
-				'x': 0.2192,
-				'y': 0.9231,
-				'z': 0.316
+				'x': 0.3068,
+				'y': 0.9412,
+				'z': 0.1416
 			},
 			'minZoom': 0.5
 		}
@@ -4949,14 +4949,14 @@ let allStars =
 		'serialNo': 51,
 		'label': {
 			'vtr': {
-				'x': - 0.0768,
-				'y': - 0.6729,
-				'z': 0.7357
+				'x': - 0.3578,
+				'y': - 0.7913,
+				'z': - 0.4959
 			},
 			'orthogVtr': {
-				'x': 0.3495,
-				'y': 0.6729,
-				'z': 0.6519
+				'x': - 0.0071,
+				'y': - 0.5287,
+				'z': 0.8488
 			},
 			'minZoom': 0.5
 		}
@@ -4999,14 +4999,39 @@ let allStars =
 		'serialNo': 53,
 		'label': {
 			'vtr': {
-				'x': 0.0173,
-				'y': 0.5687,
-				'z': 0.8224
+				'x': - 0.3915,
+				'y': 0.7888,
+				'z': 0.4738
 			},
 			'orthogVtr': {
-				'x': 0.7306,
-				'y': - 0.5687,
-				'z': 0.3779
+				'x': 0.6171,
+				'y': - 0.1569,
+				'z': 0.7711
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 2.32,
+		'latitude': 29.19,
+		'magnitude': 2.07,
+		'b_v': - 0.04,
+		'letter': 'alpha',
+		'constell': 'And',
+		'desigNo': '21',
+		'bsNo': '15',
+		'main': true,
+		'serialNo': 54,
+		'label': {
+			'vtr': {
+				'x': - 0.0554,
+				'y': 0.1703,
+				'z': 0.9838
+			},
+			'orthogVtr': {
+				'x': - 0.4858,
+				'y': 0.8562,
+				'z': - 0.1756
 			},
 			'minZoom': 0.5
 		}
@@ -5021,68 +5046,17 @@ let allStars =
 		'desigNo': '43',
 		'bsNo': '337',
 		'main': true,
-		'serialNo': 54,
-		'label': {
-			'vtr': {
-				'x': 0.2937,
-				'y': - 0.6751,
-				'z': - 0.6767
-			},
-			'orthogVtr': {
-				'x': 0.5615,
-				'y': - 0.4511,
-				'z': 0.6937
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 222.67,
-		'latitude': 74.08,
-		'magnitude': 2.07,
-		'b_v': 1.47,
-		'letter': 'beta',
-		'constell': 'UMi',
-		'desigNo': '7',
-		'bsNo': '5563',
-		'labelAngle': - 40,
-		'main': true,
 		'serialNo': 55,
 		'label': {
 			'vtr': {
-				'x': 0.8968,
-				'y': 0.105,
-				'z': 0.4299
+				'x': - 0.1894,
+				'y': - 0.1584,
+				'z': - 0.969
 			},
 			'orthogVtr': {
-				'x': - 0.3939,
-				'y': - 0.2534,
-				'z': 0.8835
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 87.15,
-		'latitude': - 9.66,
-		'magnitude': 2.07,
-		'b_v': - 0.17,
-		'letter': 'kappa',
-		'constell': 'Ori',
-		'desigNo': '53',
-		'bsNo': '2004',
-		'main': true,
-		'serialNo': 56,
-		'label': {
-			'vtr': {
-				'x': 0.1867,
-				'y': - 0.9669,
-				'z': 0.1741
-			},
-			'orthogVtr': {
-				'x': 0.9812,
-				'y': 0.1923,
-				'z': 0.0161
+				'x': 0.6047,
+				'y': - 0.7964,
+				'z': 0.012
 			},
 			'minZoom': 0.5
 		}
@@ -5097,7 +5071,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8636',
 		'main': true,
-		'serialNo': 57,
+		'serialNo': 56,
 		'label': {
 			'vtr': {
 				'x': - 0.7614,
@@ -5113,26 +5087,52 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 2.32,
-		'latitude': 29.19,
+		'longitude': 87.15,
+		'latitude': - 9.66,
 		'magnitude': 2.07,
-		'b_v': - 0.04,
-		'letter': 'alpha',
-		'constell': 'And',
-		'desigNo': '21',
-		'bsNo': '15',
+		'b_v': - 0.17,
+		'letter': 'kappa',
+		'constell': 'Ori',
+		'desigNo': '53',
+		'bsNo': '2004',
+		'main': true,
+		'serialNo': 57,
+		'label': {
+			'vtr': {
+				'x': - 0.3899,
+				'y': - 0.9108,
+				'z': 0.1358
+			},
+			'orthogVtr': {
+				'x': 0.9195,
+				'y': - 0.3773,
+				'z': 0.1101
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 222.67,
+		'latitude': 74.08,
+		'magnitude': 2.07,
+		'b_v': 1.47,
+		'letter': 'beta',
+		'constell': 'UMi',
+		'desigNo': '7',
+		'bsNo': '5563',
+		'labelAngle': - 40,
 		'main': true,
 		'serialNo': 58,
 		'label': {
 			'vtr': {
-				'x': 0.1348,
-				'y': - 0.1703,
-				'z': 0.9761
+				'x': 0.5268,
+				'y': - 0.0535,
+				'z': 0.8483
 			},
 			'orthogVtr': {
-				'x': - 0.47,
-				'y': 0.8562,
-				'z': 0.2143
+				'x': - 0.8257,
+				'y': - 0.269,
+				'z': 0.4958
 			},
 			'minZoom': 0.5
 		}
@@ -5150,14 +5150,14 @@ let allStars =
 		'serialNo': 59,
 		'label': {
 			'vtr': {
-				'x': 0.6869,
-				'y': - 0.6902,
-				'z': 0.2274
+				'x': 0.5334,
+				'y': - 0.8116,
+				'z': 0.2383
 			},
 			'orthogVtr': {
-				'x': - 0.7194,
-				'y': - 0.6902,
-				'z': 0.0781
+				'x': - 0.8396,
+				'y': - 0.5423,
+				'z': 0.0323
 			},
 			'minZoom': 0.5
 		}
@@ -5175,14 +5175,14 @@ let allStars =
 		'serialNo': 60,
 		'label': {
 			'vtr': {
-				'x': 0.7353,
-				'y': 0,
-				'z': 0.6778
+				'x': 0.5091,
+				'y': 0.2887,
+				'z': 0.8109
 			},
 			'orthogVtr': {
-				'x': - 0.4448,
-				'y': 0.7545,
-				'z': 0.4826
+				'x': - 0.6924,
+				'y': 0.697,
+				'z': 0.1865
 			},
 			'minZoom': 0.5
 		}
@@ -5200,14 +5200,14 @@ let allStars =
 		'serialNo': 61,
 		'label': {
 			'vtr': {
-				'x': - 0.5188,
-				'y': 0,
-				'z': - 0.8549
+				'x': - 0.2586,
+				'y': - 0.2825,
+				'z': - 0.9237
 			},
 			'orthogVtr': {
-				'x': 0.5766,
-				'y': - 0.7383,
-				'z': - 0.3499
+				'x': 0.7312,
+				'y': - 0.6821,
+				'z': 0.0039
 			},
 			'minZoom': 0.5
 		}
@@ -5250,14 +5250,14 @@ let allStars =
 		'serialNo': 63,
 		'label': {
 			'vtr': {
-				'x': - 0.7741,
-				'y': 0.3449,
-				'z': - 0.5308
+				'x': - 0.4095,
+				'y': 0.0951,
+				'z': - 0.9073
 			},
 			'orthogVtr': {
-				'x': 0.4215,
-				'y': - 0.3449,
-				'z': - 0.8387
+				'x': 0.7805,
+				'y': - 0.4783,
+				'z': - 0.4024
 			},
 			'minZoom': 0.5
 		}
@@ -5300,14 +5300,14 @@ let allStars =
 		'serialNo': 65,
 		'label': {
 			'vtr': {
-				'x': 0.1814,
-				'y': - 0.4239,
-				'z': 0.8874
+				'x': 0.5136,
+				'y': - 0.5,
+				'z': 0.6973
 			},
 			'orthogVtr': {
-				'x': 0.9041,
-				'y': - 0.2832,
-				'z': - 0.3201
+				'x': 0.7658,
+				'y': - 0.0995,
+				'z': - 0.6353
 			},
 			'minZoom': 0.5
 		}
@@ -5325,14 +5325,14 @@ let allStars =
 		'serialNo': 66,
 		'label': {
 			'vtr': {
-				'x': 0.7519,
-				'y': - 0.6365,
-				'z': 0.1718
+				'x': - 0.3319,
+				'y': 0.7655,
+				'z': - 0.5513
 			},
 			'orthogVtr': {
-				'x': 0.5279,
-				'y': 0.4253,
-				'z': - 0.7351
+				'x': - 0.8567,
+				'y': 0,
+				'z': 0.5158
 			},
 			'minZoom': 0.5
 		}
@@ -5364,26 +5364,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 137.16,
-		'latitude': - 43.5,
+		'longitude': 305.71,
+		'latitude': 40.31,
 		'magnitude': 2.23,
-		'b_v': 1.67,
-		'letter': 'lambda',
-		'constell': 'Vel',
-		'desigNo': '',
-		'bsNo': '3634',
+		'b_v': 0.67,
+		'letter': 'gamma',
+		'constell': 'Cyg',
+		'desigNo': '37',
+		'bsNo': '7796',
 		'main': true,
 		'serialNo': 68,
 		'label': {
 			'vtr': {
-				'x': - 0.5684,
-				'y': - 0.1415,
-				'z': 0.8105
+				'x': - 0.5288,
+				'y': 0.7479,
+				'z': - 0.4013
 			},
 			'orthogVtr': {
-				'x': 0.6277,
-				'y': - 0.7114,
-				'z': 0.316
+				'x': 0.7227,
+				'y': 0.1488,
+				'z': - 0.6749
 			},
 			'minZoom': 0.5
 		}
@@ -5414,26 +5414,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 305.71,
-		'latitude': 40.31,
+		'longitude': 137.16,
+		'latitude': - 43.5,
 		'magnitude': 2.23,
-		'b_v': 0.67,
-		'letter': 'gamma',
-		'constell': 'Cyg',
-		'desigNo': '37',
-		'bsNo': '7796',
+		'b_v': 1.67,
+		'letter': 'lambda',
+		'constell': 'Vel',
+		'desigNo': '',
+		'bsNo': '3634',
 		'main': true,
 		'serialNo': 70,
 		'label': {
 			'vtr': {
-				'x': - 0.6057,
-				'y': - 0.2918,
-				'z': 0.7403
+				'x': - 0.2849,
+				'y': - 0.403,
+				'z': 0.8697
 			},
 			'orthogVtr': {
-				'x': - 0.6596,
-				'y': 0.7045,
-				'z': - 0.2619
+				'x': 0.7974,
+				'y': - 0.6031,
+				'z': - 0.0182
 			},
 			'minZoom': 0.5
 		}
@@ -5476,14 +5476,14 @@ let allStars =
 		'serialNo': 72,
 		'label': {
 			'vtr': {
-				'x': 0.8371,
-				'y': 0.3459,
-				'z': - 0.4238
-			},
-			'orthogVtr': {
 				'x': 0.547,
 				'y': - 0.5177,
 				'z': 0.6578
+			},
+			'orthogVtr': {
+				'x': - 0.8371,
+				'y': - 0.3459,
+				'z': 0.4238
 			},
 			'minZoom': 0.5
 		}
@@ -5501,14 +5501,14 @@ let allStars =
 		'serialNo': 73,
 		'label': {
 			'vtr': {
-				'x': 0.7026,
-				'y': 0.7071,
-				'z': 0.0798
+				'x': 0.3806,
+				'y': 0.9239,
+				'z': 0.0405
 			},
 			'orthogVtr': {
-				'x': - 0.7018,
-				'y': 0.7071,
-				'z': - 0.0869
+				'x': - 0.9172,
+				'y': 0.3827,
+				'z': - 0.1108
 			},
 			'minZoom': 0.5
 		}
@@ -5526,39 +5526,39 @@ let allStars =
 		'serialNo': 74,
 		'label': {
 			'vtr': {
-				'x': - 0.6893,
-				'y': 0.4251,
-				'z': 0.5866
+				'x': - 0.8507,
+				'y': 0.5015,
+				'z': - 0.1577
 			},
 			'orthogVtr': {
-				'x': - 0.5137,
-				'y': 0.2841,
-				'z': - 0.8096
+				'x': 0.1242,
+				'y': - 0.0997,
+				'z': - 0.9872
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 252.83,
-		'latitude': - 34.32,
+		'longitude': 205.25,
+		'latitude': - 53.55,
 		'magnitude': 2.29,
-		'b_v': 1.14,
+		'b_v': - 0.17,
 		'letter': 'epsilon',
-		'constell': 'Sco',
-		'desigNo': '26',
-		'bsNo': '6241',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '5132',
 		'main': true,
 		'serialNo': 75,
 		'label': {
 			'vtr': {
-				'x': 0.7933,
-				'y': - 0.584,
-				'z': - 0.1722
+				'x': - 0.2764,
+				'y': - 0.1159,
+				'z': - 0.954
 			},
 			'orthogVtr': {
-				'x': - 0.5579,
-				'y': - 0.584,
-				'z': - 0.5897
+				'x': - 0.7968,
+				'y': 0.5827,
+				'z': 0.1601
 			},
 			'minZoom': 0.5
 		}
@@ -5589,26 +5589,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 205.25,
-		'latitude': - 53.55,
+		'longitude': 252.83,
+		'latitude': - 34.32,
 		'magnitude': 2.29,
-		'b_v': - 0.17,
+		'b_v': 1.14,
 		'letter': 'epsilon',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '5132',
+		'constell': 'Sco',
+		'desigNo': '26',
+		'bsNo': '6241',
 		'main': true,
 		'serialNo': 77,
 		'label': {
 			'vtr': {
-				'x': 0.0495,
-				'y': - 0.3301,
-				'z': - 0.9427
+				'x': 0.819,
+				'y': 0.3161,
+				'z': 0.4789
 			},
 			'orthogVtr': {
-				'x': - 0.8419,
-				'y': 0.494,
-				'z': - 0.2172
+				'x': 0.5194,
+				'y': - 0.763,
+				'z': - 0.3847
 			},
 			'minZoom': 0.5
 		}
@@ -5626,14 +5626,14 @@ let allStars =
 		'serialNo': 78,
 		'label': {
 			'vtr': {
-				'x': 0.853,
-				'y': - 0.3756,
-				'z': 0.3622
+				'x': 0.0673,
+				'y': 0.4781,
+				'z': 0.8757
 			},
 			'orthogVtr': {
-				'x': 0.101,
-				'y': - 0.5622,
-				'z': - 0.8208
+				'x': 0.8564,
+				'y': - 0.4781,
+				'z': 0.1951
 			},
 			'minZoom': 0.5
 		}
@@ -5701,14 +5701,14 @@ let allStars =
 		'serialNo': 81,
 		'label': {
 			'vtr': {
-				'x': 0.6507,
-				'y': 0.7408,
-				'z': 0.1667
+				'x': 0.5677,
+				'y': 0.8232,
+				'z': 0.0093
 			},
 			'orthogVtr': {
-				'x': 0.3612,
-				'y': - 0.495,
-				'z': 0.7902
+				'x': 0.4812,
+				'y': - 0.341,
+				'z': 0.8076
 			},
 			'minZoom': 0.5
 		}
@@ -5726,14 +5726,14 @@ let allStars =
 		'serialNo': 82,
 		'label': {
 			'vtr': {
-				'x': 0.4282,
-				'y': - 0.8189,
-				'z': - 0.3821
+				'x': 0.5554,
+				'y': 0,
+				'z': - 0.8316
 			},
 			'orthogVtr': {
-				'x': - 0.3819,
-				'y': - 0.5472,
-				'z': 0.7448
+				'x': 0.1438,
+				'y': - 0.9849,
+				'z': 0.0961
 			},
 			'minZoom': 0.5
 		}
@@ -5776,14 +5776,14 @@ let allStars =
 		'serialNo': 84,
 		'label': {
 			'vtr': {
-				'x': 0.0142,
-				'y': 0.1445,
-				'z': - 0.9894
+				'x': 0.3881,
+				'y': 0.5237,
+				'z': - 0.7583
 			},
 			'orthogVtr': {
-				'x': - 0.6774,
-				'y': - 0.7265,
-				'z': - 0.1158
+				'x': - 0.5553,
+				'y': - 0.5237,
+				'z': - 0.646
 			},
 			'minZoom': 0.5
 		}
@@ -5826,14 +5826,14 @@ let allStars =
 		'serialNo': 86,
 		'label': {
 			'vtr': {
-				'x': - 0.97,
-				'y': 0.1878,
-				'z': - 0.1547
+				'x': - 0.9776,
+				'y': 0,
+				'z': - 0.2105
 			},
 			'orthogVtr': {
-				'x': 0.1347,
-				'y': 0.944,
-				'z': 0.3013
+				'x': - 0.0571,
+				'y': 0.9625,
+				'z': 0.2654
 			},
 			'minZoom': 0.5
 		}
@@ -5851,14 +5851,14 @@ let allStars =
 		'serialNo': 87,
 		'label': {
 			'vtr': {
-				'x': - 0.3321,
-				'y': 0.8144,
-				'z': - 0.4759
+				'x': - 0.1551,
+				'y': 0.6233,
+				'z': - 0.7665
 			},
 			'orthogVtr': {
-				'x': 0.3965,
-				'y': - 0.3373,
-				'z': - 0.8538
+				'x': 0.4934,
+				'y': - 0.6233,
+				'z': - 0.6067
 			},
 			'minZoom': 0.5
 		}
@@ -5876,14 +5876,14 @@ let allStars =
 		'serialNo': 88,
 		'label': {
 			'vtr': {
-				'x': 0.3557,
+				'x': - 0.0081,
 				'y': - 0.855,
-				'z': 0.3775
+				'z': 0.5186
 			},
 			'orthogVtr': {
-				'x': 0.8798,
-				'y': 0.1701,
-				'z': - 0.4438
+				'x': 0.949,
+				'y': - 0.1701,
+				'z': - 0.2656
 			},
 			'minZoom': 0.5
 		}
@@ -5901,14 +5901,14 @@ let allStars =
 		'serialNo': 89,
 		'label': {
 			'vtr': {
-				'x': - 0.1606,
-				'y': - 0.2552,
-				'z': 0.9535
+				'x': 0.0225,
+				'y': - 0.3248,
+				'z': 0.9455
 			},
 			'orthogVtr': {
-				'x': - 0.9227,
-				'y': 0.3819,
-				'z': - 0.0532
+				'x': - 0.9363,
+				'y': 0.3248,
+				'z': 0.1338
 			},
 			'minZoom': 0.5
 		}
@@ -5926,14 +5926,14 @@ let allStars =
 		'serialNo': 90,
 		'label': {
 			'vtr': {
-				'x': - 0.8284,
-				'y': 0.219,
-				'z': 0.5156
+				'x': - 0.0002,
+				'y': 0.4047,
+				'z': - 0.9145
 			},
 			'orthogVtr': {
-				'x': 0.3434,
-				'y': - 0.5287,
-				'z': 0.7762
+				'x': - 0.8967,
+				'y': 0.4047,
+				'z': 0.1793
 			},
 			'minZoom': 0.5
 		}
@@ -5951,14 +5951,14 @@ let allStars =
 		'serialNo': 91,
 		'label': {
 			'vtr': {
-				'x': 0.8046,
-				'y': - 0.1617,
-				'z': - 0.5713
+				'x': 0.8321,
+				'y': - 0.3171,
+				'z': - 0.4551
 			},
 			'orthogVtr': {
-				'x': 0.2198,
-				'y': - 0.8127,
-				'z': 0.5396
+				'x': 0.0586,
+				'y': - 0.7656,
+				'z': 0.6407
 			},
 			'minZoom': 0.5
 		}
@@ -5976,14 +5976,14 @@ let allStars =
 		'serialNo': 92,
 		'label': {
 			'vtr': {
-				'x': - 0.147,
+				'x': - 0.3269,
 				'y': 0.8911,
-				'z': - 0.4293
+				'z': 0.3147
 			},
 			'orthogVtr': {
-				'x': 0.3152,
-				'y': - 0.3691,
-				'z': - 0.8743
+				'x': 0.1189,
+				'y': 0.3691,
+				'z': - 0.9217
 			},
 			'minZoom': 0.5
 		}
@@ -6001,14 +6001,14 @@ let allStars =
 		'serialNo': 93,
 		'label': {
 			'vtr': {
-				'x': 0.5427,
-				'y': - 0.7052,
-				'z': 0.4562
+				'x': 0.6242,
+				'y': - 0.5541,
+				'z': 0.5508
 			},
 			'orthogVtr': {
-				'x': 0.4712,
-				'y': 0.7052,
-				'z': 0.5297
+				'x': 0.3562,
+				'y': 0.8293,
+				'z': 0.4306
 			},
 			'minZoom': 0.5
 		}
@@ -6026,14 +6026,14 @@ let allStars =
 		'serialNo': 94,
 		'label': {
 			'vtr': {
-				'x': - 0.8147,
-				'y': 0.5461,
-				'z': - 0.195
+				'x': - 0.8409,
+				'y': - 0.3762,
+				'z': - 0.389
 			},
 			'orthogVtr': {
-				'x': 0.467,
-				'y': 0.8173,
-				'z': 0.3376
+				'x': - 0.418,
+				'y': 0.9081,
+				'z': 0.0254
 			},
 			'minZoom': 0.5
 		}
@@ -6064,6 +6064,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 168.76,
+		'latitude': 20.43,
+		'magnitude': 2.56,
+		'b_v': 0.13,
+		'letter': 'delta',
+		'constell': 'Leo',
+		'desigNo': '68',
+		'bsNo': '4357',
+		'main': true,
+		'serialNo': 96,
+		'label': {
+			'vtr': {
+				'x': - 0.3909,
+				'y': - 0.8658,
+				'z': 0.3125
+			},
+			'orthogVtr': {
+				'x': 0.0491,
+				'y': - 0.3586,
+				'z': - 0.9322
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 241.61,
 		'latitude': - 19.85,
 		'magnitude': 2.56,
@@ -6073,7 +6098,7 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '5984',
 		'main': true,
-		'serialNo': 96,
+		'serialNo': 97,
 		'label': {
 			'vtr': {
 				'x': - 0.8943,
@@ -6089,26 +6114,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 168.76,
-		'latitude': 20.43,
-		'magnitude': 2.56,
-		'b_v': 0.13,
+		'longitude': 182.32,
+		'latitude': - 50.82,
+		'magnitude': 2.58,
+		'b_v': - 0.13,
 		'letter': 'delta',
-		'constell': 'Leo',
-		'desigNo': '68',
-		'bsNo': '4357',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '4621',
 		'main': true,
-		'serialNo': 97,
+		'serialNo': 98,
 		'label': {
 			'vtr': {
-				'x': 0.1764,
-				'y': 0.7792,
-				'z': 0.6015
+				'x': 0.6665,
+				'y': - 0.5253,
+				'z': 0.529
 			},
 			'orthogVtr': {
-				'x': - 0.3523,
-				'y': - 0.5206,
-				'z': 0.7777
+				'x': 0.3966,
+				'y': - 0.351,
+				'z': - 0.8482
 			},
 			'minZoom': 0.5
 		}
@@ -6123,17 +6148,17 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '4662',
 		'main': true,
-		'serialNo': 98,
+		'serialNo': 99,
 		'label': {
 			'vtr': {
-				'x': - 0.2822,
-				'y': 0.9347,
-				'z': 0.2162
+				'x': 0.1073,
+				'y': - 0.5294,
+				'z': - 0.8415
 			},
 			'orthogVtr': {
-				'x': 0.1305,
-				'y': - 0.1859,
-				'z': 0.9739
+				'x': - 0.2918,
+				'y': 0.7924,
+				'z': - 0.5357
 			},
 			'minZoom': 0.5
 		}
@@ -6148,7 +6173,7 @@ let allStars =
 		'desigNo': '11',
 		'bsNo': '1865',
 		'main': true,
-		'serialNo': 99,
+		'serialNo': 100,
 		'label': {
 			'vtr': {
 				'x': - 0.2284,
@@ -6159,31 +6184,6 @@ let allStars =
 				'x': 0.9674,
 				'y': - 0.1857,
 				'z': 0.1723
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 182.32,
-		'latitude': - 50.82,
-		'magnitude': 2.58,
-		'b_v': - 0.13,
-		'letter': 'delta',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '4621',
-		'main': true,
-		'serialNo': 100,
-		'label': {
-			'vtr': {
-				'x': 0.6665,
-				'y': - 0.5253,
-				'z': 0.529
-			},
-			'orthogVtr': {
-				'x': 0.3966,
-				'y': - 0.351,
-				'z': - 0.8482
 			},
 			'minZoom': 0.5
 		}
@@ -6226,14 +6226,14 @@ let allStars =
 		'serialNo': 102,
 		'label': {
 			'vtr': {
-				'x': 0.5729,
-				'y': 0.548,
-				'z': 0.6095
+				'x': 0.3337,
+				'y': 0.8202,
+				'z': 0.4647
 			},
 			'orthogVtr': {
-				'x': 0.5111,
-				'y': - 0.8202,
-				'z': 0.2571
+				'x': 0.6914,
+				'y': - 0.548,
+				'z': 0.4708
 			},
 			'minZoom': 0.5
 		}
@@ -6276,39 +6276,14 @@ let allStars =
 		'serialNo': 104,
 		'label': {
 			'vtr': {
-				'x': 0.4005,
+				'x': 0.2119,
 				'y': - 0.9163,
-				'z': 0.0018
+				'z': - 0.3398
 			},
 			'orthogVtr': {
-				'x': 0.4131,
-				'y': 0.1823,
-				'z': 0.8923
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 85.07,
-		'latitude': - 34.07,
-		'magnitude': 2.65,
-		'b_v': - 0.12,
-		'letter': 'alpha',
-		'constell': 'Col',
-		'desigNo': '',
-		'bsNo': '1956',
-		'main': true,
-		'serialNo': 105,
-		'label': {
-			'vtr': {
-				'x': 0.7385,
-				'y': 0.5857,
-				'z': - 0.3339
-			},
-			'orthogVtr': {
-				'x': - 0.6704,
-				'y': 0.5857,
-				'z': - 0.4554
+				'x': 0.5349,
+				'y': - 0.1823,
+				'z': 0.825
 			},
 			'minZoom': 0.5
 		}
@@ -6323,7 +6298,7 @@ let allStars =
 		'desigNo': '37',
 		'bsNo': '2095',
 		'main': true,
-		'serialNo': 106,
+		'serialNo': 105,
 		'label': {
 			'vtr': {
 				'x': - 1,
@@ -6334,6 +6309,31 @@ let allStars =
 				'x': - 0.0024,
 				'y': - 0.7964,
 				'z': - 0.6047
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 85.07,
+		'latitude': - 34.07,
+		'magnitude': 2.65,
+		'b_v': - 0.12,
+		'letter': 'alpha',
+		'constell': 'Col',
+		'desigNo': '',
+		'bsNo': '1956',
+		'main': true,
+		'serialNo': 106,
+		'label': {
+			'vtr': {
+				'x': 0.4257,
+				'y': 0.7653,
+				'z': - 0.4828
+			},
+			'orthogVtr': {
+				'x': - 0.902,
+				'y': 0.317,
+				'z': - 0.293
 			},
 			'minZoom': 0.5
 		}
@@ -6351,14 +6351,14 @@ let allStars =
 		'serialNo': 107,
 		'label': {
 			'vtr': {
-				'x': - 0.17,
-				'y': 0.6485,
-				'z': 0.742
+				'x': - 0.0912,
+				'y': 0.5095,
+				'z': 0.8556
 			},
 			'orthogVtr': {
-				'x': 0.387,
-				'y': - 0.6485,
-				'z': 0.6555
+				'x': 0.4128,
+				'y': - 0.7626,
+				'z': 0.4981
 			},
 			'minZoom': 0.5
 		}
@@ -6376,14 +6376,14 @@ let allStars =
 		'serialNo': 108,
 		'label': {
 			'vtr': {
-				'x': - 0.2058,
-				'y': - 0.0966,
-				'z': - 0.9738
+				'x': - 0.5207,
+				'y': 0.0966,
+				'z': - 0.8482
 			},
 			'orthogVtr': {
-				'x': 0.8638,
+				'x': 0.7193,
 				'y': - 0.4855,
-				'z': - 0.1344
+				'z': - 0.4969
 			},
 			'minZoom': 0.5
 		}
@@ -6401,14 +6401,14 @@ let allStars =
 		'serialNo': 109,
 		'label': {
 			'vtr': {
-				'x': 0.42,
-				'y': - 0.1852,
-				'z': 0.8884
+				'x': 0.439,
+				'y': 0.8771,
+				'z': 0.1949
 			},
 			'orthogVtr': {
-				'x': - 0.364,
-				'y': - 0.9311,
-				'z': - 0.022
+				'x': 0.3409,
+				'y': - 0.3633,
+				'z': 0.867
 			},
 			'minZoom': 0.5
 		}
@@ -6426,39 +6426,14 @@ let allStars =
 		'serialNo': 110,
 		'label': {
 			'vtr': {
-				'x': 0.7871,
-				'y': - 0.1422,
-				'z': 0.6002
+				'x': 0.8564,
+				'y': - 0.405,
+				'z': 0.3202
 			},
 			'orthogVtr': {
-				'x': 0.3377,
-				'y': - 0.715,
-				'z': - 0.6122
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 161.88,
-		'latitude': - 49.51,
-		'magnitude': 2.69,
-		'b_v': 0.9,
-		'letter': 'mu',
-		'constell': 'Vel',
-		'desigNo': '',
-		'bsNo': '4216',
-		'main': true,
-		'serialNo': 111,
-		'label': {
-			'vtr': {
-				'x': 0.7738,
-				'y': - 0.5399,
-				'z': - 0.3314
-			},
-			'orthogVtr': {
-				'x': - 0.143,
-				'y': 0.3607,
-				'z': - 0.9216
+				'x': 0.0107,
+				'y': - 0.6061,
+				'z': - 0.7953
 			},
 			'minZoom': 0.5
 		}
@@ -6473,17 +6448,17 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '1577',
 		'main': true,
-		'serialNo': 112,
+		'serialNo': 111,
 		'label': {
 			'vtr': {
-				'x': 0.9638,
-				'y': 0,
-				'z': 0.2667
+				'x': 0.3312,
+				'y': - 0.8208,
+				'z': - 0.4654
 			},
 			'orthogVtr': {
-				'x': - 0.146,
-				'y': 0.8369,
-				'z': 0.5276
+				'x': 0.9168,
+				'y': 0.1633,
+				'z': 0.3645
 			},
 			'minZoom': 0.5
 		}
@@ -6498,17 +6473,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4798',
 		'main': true,
+		'serialNo': 112,
+		'label': {
+			'vtr': {
+				'x': 0.7883,
+				'y': - 0.3276,
+				'z': - 0.5208
+			},
+			'orthogVtr': {
+				'x': - 0.5063,
+				'y': 0.1357,
+				'z': - 0.8516
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 161.88,
+		'latitude': - 49.51,
+		'magnitude': 2.69,
+		'b_v': 0.9,
+		'letter': 'mu',
+		'constell': 'Vel',
+		'desigNo': '',
+		'bsNo': '4216',
+		'main': true,
 		'serialNo': 113,
 		'label': {
 			'vtr': {
-				'x': 0.8719,
-				'y': - 0.3478,
-				'z': - 0.3447
+				'x': 0.7868,
+				'y': - 0.5999,
+				'z': - 0.1452
 			},
 			'orthogVtr': {
-				'x': - 0.3428,
-				'y': 0.0692,
-				'z': - 0.9369
+				'x': 0.0107,
+				'y': 0.2485,
+				'z': - 0.9686
 			},
 			'minZoom': 0.5
 		}
@@ -6551,39 +6551,14 @@ let allStars =
 		'serialNo': 115,
 		'label': {
 			'vtr': {
-				'x': 0.943,
-				'y': 0,
-				'z': - 0.3328
+				'x': - 0.9641,
+				'y': 0.1555,
+				'z': 0.2154
 			},
 			'orthogVtr': {
-				'x': - 0.2009,
-				'y': 0.7973,
-				'z': - 0.5692
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 275.53,
-		'latitude': - 29.82,
-		'magnitude': 2.72,
-		'b_v': 1.38,
-		'letter': 'delta',
-		'constell': 'Sgr',
-		'desigNo': '19',
-		'bsNo': '6859',
-		'main': true,
-		'serialNo': 116,
-		'label': {
-			'vtr': {
-				'x': 0.801,
-				'y': - 0.482,
-				'z': - 0.3551
-			},
-			'orthogVtr': {
-				'x': - 0.5928,
-				'y': - 0.7214,
-				'z': - 0.358
+				'x': 0.0131,
+				'y': - 0.7819,
+				'z': 0.6232
 			},
 			'minZoom': 0.5
 		}
@@ -6598,42 +6573,42 @@ let allStars =
 		'desigNo': '50',
 		'bsNo': '7525',
 		'main': true,
-		'serialNo': 117,
+		'serialNo': 116,
 		'label': {
 			'vtr': {
-				'x': - 0.8928,
-				'y': 0,
-				'z': 0.4504
+				'x': - 0.6961,
+				'y': - 0.546,
+				'z': 0.4663
 			},
 			'orthogVtr': {
-				'x': - 0.0833,
-				'y': 0.9827,
-				'z': - 0.1652
+				'x': - 0.5653,
+				'y': 0.8171,
+				'z': 0.1129
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 243.82,
-		'latitude': - 3.74,
-		'magnitude': 2.73,
-		'b_v': 1.58,
+		'longitude': 275.53,
+		'latitude': - 29.82,
+		'magnitude': 2.72,
+		'b_v': 1.38,
 		'letter': 'delta',
-		'constell': 'Oph',
-		'desigNo': '1',
-		'bsNo': '6056',
+		'constell': 'Sgr',
+		'desigNo': '19',
+		'bsNo': '6859',
 		'main': true,
-		'serialNo': 118,
+		'serialNo': 117,
 		'label': {
 			'vtr': {
-				'x': - 0.8181,
-				'y': - 0.3819,
-				'z': - 0.43
+				'x': 0.4252,
+				'y': 0.8016,
+				'z': 0.4204
 			},
 			'orthogVtr': {
-				'x': - 0.37,
-				'y': 0.9219,
-				'z': - 0.1148
+				'x': 0.9012,
+				'y': - 0.332,
+				'z': - 0.2784
 			},
 			'minZoom': 0.5
 		}
@@ -6648,7 +6623,7 @@ let allStars =
 		'desigNo': '14',
 		'bsNo': '6132',
 		'main': true,
-		'serialNo': 119,
+		'serialNo': 118,
 		'label': {
 			'vtr': {
 				'x': 0.9808,
@@ -6664,26 +6639,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 190.64,
-		'latitude': - 1.55,
-		'magnitude': 2.74,
-		'b_v': 0.37,
-		'letter': 'gamma^1',
-		'constell': 'Vir',
-		'desigNo': '29',
-		'bsNo': '4825',
+		'longitude': 243.82,
+		'latitude': - 3.74,
+		'magnitude': 2.73,
+		'b_v': 1.58,
+		'letter': 'delta',
+		'constell': 'Oph',
+		'desigNo': '1',
+		'bsNo': '6056',
 		'main': true,
-		'serialNo': 120,
+		'serialNo': 119,
 		'label': {
 			'vtr': {
-				'x': - 0.1388,
-				'y': - 0.5554,
-				'z': - 0.8199
+				'x': - 0.8746,
+				'y': - 0.1947,
+				'z': - 0.4441
 			},
 			'orthogVtr': {
-				'x': - 0.1247,
-				'y': 0.8312,
-				'z': - 0.5419
+				'x': - 0.2033,
+				'y': 0.9787,
+				'z': - 0.0287
 			},
 			'minZoom': 0.5
 		}
@@ -6698,7 +6673,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4199',
 		'main': true,
-		'serialNo': 121,
+		'serialNo': 120,
 		'label': {
 			'vtr': {
 				'x': 0.2017,
@@ -6709,6 +6684,31 @@ let allStars =
 				'x': 0.8909,
 				'y': - 0.3581,
 				'z': - 0.2794
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 190.64,
+		'latitude': - 1.55,
+		'magnitude': 2.74,
+		'b_v': 0.37,
+		'letter': 'gamma^1',
+		'constell': 'Vir',
+		'desigNo': '29',
+		'bsNo': '4825',
+		'main': true,
+		'serialNo': 121,
+		'label': {
+			'vtr': {
+				'x': 0.0952,
+				'y': - 0.9235,
+				'z': 0.3715
+			},
+			'orthogVtr': {
+				'x': - 0.1604,
+				'y': - 0.3825,
+				'z': - 0.9099
 			},
 			'minZoom': 0.5
 		}
@@ -6726,14 +6726,14 @@ let allStars =
 		'serialNo': 122,
 		'label': {
 			'vtr': {
-				'x': - 0.2323,
-				'y': - 0.1562,
-				'z': - 0.96
+				'x': - 0.5615,
+				'y': 0.8007,
+				'z': 0.2088
 			},
 			'orthogVtr': {
-				'x': - 0.6187,
-				'y': 0.7853,
-				'z': 0.0219
+				'x': 0.3486,
+				'y': 0,
+				'z': 0.9373
 			},
 			'minZoom': 0.5
 		}
@@ -6776,14 +6776,14 @@ let allStars =
 		'serialNo': 124,
 		'label': {
 			'vtr': {
-				'x': 0.8211,
-				'y': - 0.5526,
-				'z': 0.1427
+				'x': 0.9149,
+				'y': - 0.3807,
+				'z': 0.1346
 			},
 			'orthogVtr': {
-				'x': 0.5614,
-				'y': 0.8271,
-				'z': - 0.0276
+				'x': 0.3904,
+				'y': 0.919,
+				'z': - 0.0549
 			},
 			'minZoom': 0.5
 		}
@@ -6801,14 +6801,14 @@ let allStars =
 		'serialNo': 125,
 		'label': {
 			'vtr': {
-				'x': 0.7093,
-				'y': 0.7049,
-				'z': - 0.0077
+				'x': - 0.5498,
+				'y': 0.8288,
+				'z': - 0.1039
 			},
 			'orthogVtr': {
-				'x': 0.7016,
-				'y': - 0.7049,
-				'z': 0.1044
+				'x': 0.8325,
+				'y': 0.5538,
+				'z': 0.0128
 			},
 			'minZoom': 0.5
 		}
@@ -6826,14 +6826,14 @@ let allStars =
 		'serialNo': 126,
 		'label': {
 			'vtr': {
-				'x': 0.0196,
-				'y': 0.9961,
-				'z': - 0.086
+				'x': 0.3912,
+				'y': 0.9203,
+				'z': 0.0055
 			},
 			'orthogVtr': {
-				'x': - 0.9751,
-				'y': 0,
-				'z': - 0.2219
+				'x': - 0.8934,
+				'y': 0.3812,
+				'z': - 0.2379
 			},
 			'minZoom': 0.5
 		}
@@ -6851,14 +6851,14 @@ let allStars =
 		'serialNo': 127,
 		'label': {
 			'vtr': {
-				'x': - 0.399,
-				'y': 0.7739,
-				'z': - 0.4919
+				'x': - 0.0447,
+				'y': 0.9129,
+				'z': - 0.4058
 			},
 			'orthogVtr': {
-				'x': 0.8465,
-				'y': 0.5171,
-				'z': 0.1269
+				'x': 0.9347,
+				'y': 0.1816,
+				'z': 0.3055
 			},
 			'minZoom': 0.5
 		}
@@ -6876,14 +6876,14 @@ let allStars =
 		'serialNo': 128,
 		'label': {
 			'vtr': {
-				'x': 0.6599,
-				'y': - 0.685,
-				'z': 0.3088
+				'x': 0.5052,
+				'y': - 0.8055,
+				'z': 0.3098
 			},
 			'orthogVtr': {
-				'x': - 0.7277,
-				'y': - 0.685,
-				'z': 0.0356
+				'x': - 0.8424,
+				'y': - 0.5382,
+				'z': - 0.0254
 			},
 			'minZoom': 0.5
 		}
@@ -6901,14 +6901,14 @@ let allStars =
 		'serialNo': 129,
 		'label': {
 			'vtr': {
-				'x': - 0.8156,
-				'y': 0.4779,
-				'z': - 0.3263
+				'x': 0.0978,
+				'y': - 0.1009,
+				'z': - 0.9901
 			},
 			'orthogVtr': {
-				'x': - 0.2619,
-				'y': 0.198,
-				'z': 0.9446
+				'x': - 0.851,
+				'y': 0.5073,
+				'z': - 0.1358
 			},
 			'minZoom': 0.5
 		}
@@ -6926,14 +6926,14 @@ let allStars =
 		'serialNo': 130,
 		'label': {
 			'vtr': {
-				'x': - 0.7724,
-				'y': - 0.4325,
-				'z': 0.4652
+				'x': - 0.6345,
+				'y': - 0.5086,
+				'z': 0.582
 			},
 			'orthogVtr': {
-				'x': - 0.6304,
-				'y': 0.4325,
-				'z': - 0.6446
+				'x': - 0.769,
+				'y': 0.3398,
+				'z': - 0.5415
 			},
 			'minZoom': 0.5
 		}
@@ -6951,39 +6951,14 @@ let allStars =
 		'serialNo': 131,
 		'label': {
 			'vtr': {
-				'x': - 0.8697,
-				'y': 0.1467,
-				'z': - 0.4713
+				'x': - 0.8881,
+				'y': 0.4179,
+				'z': - 0.1913
 			},
 			'orthogVtr': {
-				'x': - 0.2212,
-				'y': 0.7377,
-				'z': 0.6378
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 82.25,
-		'latitude': - 20.75,
-		'magnitude': 2.81,
-		'b_v': 0.81,
-		'letter': 'beta',
-		'constell': 'Lep',
-		'desigNo': '9',
-		'bsNo': '1829',
-		'main': true,
-		'serialNo': 132,
-		'label': {
-			'vtr': {
-				'x': - 0.2402,
-				'y': - 0.9172,
-				'z': 0.318
-			},
-			'orthogVtr': {
-				'x': 0.9625,
-				'y': - 0.1824,
-				'z': 0.2007
+				'x': 0.1285,
+				'y': 0.6254,
+				'z': 0.7696
 			},
 			'minZoom': 0.5
 		}
@@ -6998,7 +6973,7 @@ let allStars =
 		'desigNo': '40',
 		'bsNo': '6212',
 		'main': true,
-		'serialNo': 133,
+		'serialNo': 132,
 		'label': {
 			'vtr': {
 				'x': - 0.1748,
@@ -7014,26 +6989,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 277.26,
-		'latitude': - 25.41,
-		'magnitude': 2.82,
-		'b_v': 1.03,
-		'letter': 'lambda',
-		'constell': 'Sgr',
-		'desigNo': '22',
-		'bsNo': '6913',
+		'longitude': 82.25,
+		'latitude': - 20.75,
+		'magnitude': 2.81,
+		'b_v': 0.81,
+		'letter': 'beta',
+		'constell': 'Lep',
+		'desigNo': '9',
+		'bsNo': '1829',
 		'main': true,
-		'serialNo': 134,
+		'serialNo': 133,
 		'label': {
 			'vtr': {
-				'x': 0.0542,
-				'y': 0.9033,
-				'z': 0.4257
+				'x': - 0.2402,
+				'y': - 0.9172,
+				'z': 0.318
 			},
 			'orthogVtr': {
-				'x': 0.992,
-				'y': 0,
-				'z': - 0.1264
+				'x': 0.9625,
+				'y': - 0.1824,
+				'z': 0.2007
 			},
 			'minZoom': 0.5
 		}
@@ -7048,17 +7023,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '98',
 		'main': true,
+		'serialNo': 134,
+		'label': {
+			'vtr': {
+				'x': - 0.9724,
+				'y': - 0.218,
+				'z': - 0.0829
+			},
+			'orthogVtr': {
+				'x': - 0.0752,
+				'y': - 0.0434,
+				'z': 0.9962
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 277.26,
+		'latitude': - 25.41,
+		'magnitude': 2.82,
+		'b_v': 1.03,
+		'letter': 'lambda',
+		'constell': 'Sgr',
+		'desigNo': '22',
+		'bsNo': '6913',
+		'main': true,
 		'serialNo': 135,
 		'label': {
 			'vtr': {
-				'x': - 0.8503,
-				'y': - 0.2053,
-				'z': 0.4846
+				'x': 0.4297,
+				'y': 0.8345,
+				'z': 0.3449
 			},
 			'orthogVtr': {
-				'x': 0.4777,
-				'y': 0.085,
-				'z': 0.8744
+				'x': 0.8957,
+				'y': - 0.3457,
+				'z': - 0.2796
 			},
 			'minZoom': 0.5
 		}
@@ -7076,39 +7076,14 @@ let allStars =
 		'serialNo': 136,
 		'label': {
 			'vtr': {
-				'x': - 0.7997,
-				'y': - 0.3371,
-				'z': - 0.4968
+				'x': 0.7997,
+				'y': 0.3371,
+				'z': 0.4968
 			},
 			'orthogVtr': {
-				'x': - 0.5128,
-				'y': 0.8138,
-				'z': 0.2733
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 239.18,
-		'latitude': - 63.48,
-		'magnitude': 2.83,
-		'b_v': 0.32,
-		'letter': 'beta',
-		'constell': 'TrA',
-		'desigNo': '',
-		'bsNo': '5897',
-		'main': true,
-		'serialNo': 137,
-		'label': {
-			'vtr': {
-				'x': - 0.9688,
-				'y': 0.1709,
-				'z': - 0.1793
-			},
-			'orthogVtr': {
-				'x': - 0.0949,
-				'y': 0.4125,
-				'z': 0.906
+				'x': 0.5128,
+				'y': - 0.8138,
+				'z': - 0.2733
 			},
 			'minZoom': 0.5
 		}
@@ -7123,17 +7098,17 @@ let allStars =
 		'desigNo': '88',
 		'bsNo': '39',
 		'main': true,
-		'serialNo': 138,
+		'serialNo': 137,
 		'label': {
 			'vtr': {
-				'x': - 0.0617,
-				'y': 0,
-				'z': - 0.9981
+				'x': - 0.0092,
+				'y': - 0.1882,
+				'z': - 0.9821
 			},
 			'orthogVtr': {
-				'x': 0.263,
-				'y': - 0.9646,
-				'z': - 0.0163
+				'x': 0.27,
+				'y': - 0.9461,
+				'z': 0.1788
 			},
 			'minZoom': 0.5
 		}
@@ -7148,7 +7123,7 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '3185',
 		'main': true,
-		'serialNo': 139,
+		'serialNo': 138,
 		'label': {
 			'vtr': {
 				'x': - 0.6991,
@@ -7164,26 +7139,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 263.3,
-		'latitude': - 49.89,
-		'magnitude': 2.84,
-		'b_v': - 0.14,
-		'letter': 'alpha',
-		'constell': 'Ara',
+		'longitude': 239.18,
+		'latitude': - 63.48,
+		'magnitude': 2.83,
+		'b_v': 0.32,
+		'letter': 'beta',
+		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '6510',
+		'bsNo': '5897',
 		'main': true,
-		'serialNo': 140,
+		'serialNo': 139,
 		'label': {
 			'vtr': {
-				'x': - 0.9932,
-				'y': 0,
-				'z': - 0.1167
+				'x': - 0.0949,
+				'y': 0.4125,
+				'z': 0.906
 			},
 			'orthogVtr': {
-				'x': - 0.0892,
-				'y': 0.6443,
-				'z': 0.7596
+				'x': 0.9688,
+				'y': - 0.1709,
+				'z': 0.1793
 			},
 			'minZoom': 0.5
 		}
@@ -7198,17 +7173,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6461',
 		'main': true,
+		'serialNo': 140,
+		'label': {
+			'vtr': {
+				'x': 0.7565,
+				'y': 0.3144,
+				'z': 0.5734
+			},
+			'orthogVtr': {
+				'x': 0.6488,
+				'y': - 0.4705,
+				'z': - 0.5981
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 263.3,
+		'latitude': - 49.89,
+		'magnitude': 2.84,
+		'b_v': - 0.14,
+		'letter': 'alpha',
+		'constell': 'Ara',
+		'desigNo': '',
+		'bsNo': '6510',
+		'main': true,
 		'serialNo': 141,
 		'label': {
 			'vtr': {
-				'x': 0.0762,
-				'y': 0.555,
-				'z': 0.8284
+				'x': 0.4776,
+				'y': 0.5357,
+				'z': 0.6964
 			},
 			'orthogVtr': {
-				'x': 0.9937,
-				'y': - 0.1104,
-				'z': - 0.0174
+				'x': 0.8754,
+				'y': - 0.3579,
+				'z': - 0.325
 			},
 			'minZoom': 0.5
 		}
@@ -7239,6 +7239,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 327,
+		'latitude': - 16.05,
+		'magnitude': 2.85,
+		'b_v': 0.18,
+		'letter': 'delta',
+		'constell': 'Cap',
+		'desigNo': '49',
+		'bsNo': '8322',
+		'main': true,
+		'serialNo': 143,
+		'label': {
+			'vtr': {
+				'x': - 0.0058,
+				'y': - 0.8879,
+				'z': - 0.4601
+			},
+			'orthogVtr': {
+				'x': - 0.5919,
+				'y': - 0.3678,
+				'z': 0.7172
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 57.13,
 		'latitude': 24.16,
 		'magnitude': 2.85,
@@ -7249,7 +7274,7 @@ let allStars =
 		'desigNo': '25',
 		'bsNo': '1165',
 		'main': true,
-		'serialNo': 143,
+		'serialNo': 144,
 		'label': {
 			'vtr': {
 				'x': 0.054,
@@ -7274,7 +7299,7 @@ let allStars =
 		'desigNo': '47',
 		'bsNo': '4932',
 		'main': true,
-		'serialNo': 144,
+		'serialNo': 145,
 		'label': {
 			'vtr': {
 				'x': 0.3018,
@@ -7290,56 +7315,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 327,
-		'latitude': - 16.05,
-		'magnitude': 2.85,
-		'b_v': 0.18,
-		'letter': 'delta',
-		'constell': 'Cap',
-		'desigNo': '49',
-		'bsNo': '8322',
-		'main': true,
-		'serialNo': 145,
-		'label': {
-			'vtr': {
-				'x': 0.0058,
-				'y': 0.8879,
-				'z': 0.4601
-			},
-			'orthogVtr': {
-				'x': 0.5919,
-				'y': 0.3678,
-				'z': - 0.7172
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 29.83,
-		'latitude': - 61.49,
-		'magnitude': 2.86,
-		'b_v': 0.29,
-		'letter': 'alpha',
-		'constell': 'Hyi',
-		'desigNo': '',
-		'bsNo': '591',
-		'main': true,
-		'serialNo': 146,
-		'label': {
-			'vtr': {
-				'x': - 0.8447,
-				'y': - 0.4681,
-				'z': 0.2595
-			},
-			'orthogVtr': {
-				'x': 0.3392,
-				'y': - 0.0931,
-				'z': 0.9361
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 296.38,
 		'latitude': 45.17,
 		'magnitude': 2.86,
@@ -7349,7 +7324,7 @@ let allStars =
 		'desigNo': '18',
 		'bsNo': '7528',
 		'main': true,
-		'serialNo': 147,
+		'serialNo': 146,
 		'label': {
 			'vtr': {
 				'x': 0.4838,
@@ -7365,26 +7340,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 334.92,
-		'latitude': - 60.17,
-		'magnitude': 2.87,
-		'b_v': 1.39,
+		'longitude': 29.83,
+		'latitude': - 61.49,
+		'magnitude': 2.86,
+		'b_v': 0.29,
 		'letter': 'alpha',
-		'constell': 'Tuc',
+		'constell': 'Hyi',
 		'desigNo': '',
-		'bsNo': '8502',
+		'bsNo': '591',
 		'main': true,
-		'serialNo': 148,
+		'serialNo': 147,
 		'label': {
 			'vtr': {
-				'x': 0.8888,
-				'y': 0.4136,
-				'z': - 0.1974
+				'x': - 0.1873,
+				'y': - 0.3375,
+				'z': 0.9225
 			},
 			'orthogVtr': {
-				'x': - 0.0841,
-				'y': - 0.2764,
-				'z': - 0.9574
+				'x': 0.8908,
+				'y': 0.3375,
+				'z': 0.3043
 			},
 			'minZoom': 0.5
 		}
@@ -7399,17 +7374,17 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '2286',
 		'main': true,
-		'serialNo': 149,
+		'serialNo': 148,
 		'label': {
 			'vtr': {
-				'x': - 0.1548,
-				'y': 0.9061,
-				'z': 0.3937
+				'x': - 0.9945,
+				'y': 0,
+				'z': 0.1045
 			},
 			'orthogVtr': {
-				'x': - 0.9832,
-				'y': - 0.1802,
-				'z': 0.0283
+				'x': - 0.04,
+				'y': - 0.9239,
+				'z': - 0.3806
 			},
 			'minZoom': 0.5
 		}
@@ -7424,17 +7399,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5671',
 		'main': true,
+		'serialNo': 149,
+		'label': {
+			'vtr': {
+				'x': - 0.8694,
+				'y': 0.0707,
+				'z': - 0.489
+			},
+			'orthogVtr': {
+				'x': - 0.4361,
+				'y': 0.3556,
+				'z': 0.8267
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 334.92,
+		'latitude': - 60.17,
+		'magnitude': 2.87,
+		'b_v': 1.39,
+		'letter': 'alpha',
+		'constell': 'Tuc',
+		'desigNo': '',
+		'bsNo': '8502',
+		'main': true,
 		'serialNo': 150,
 		'label': {
 			'vtr': {
-				'x': - 0.9701,
-				'y': 0.2015,
-				'z': - 0.1355
+				'x': - 0.8881,
+				'y': - 0.4596,
+				'z': 0.0069
 			},
 			'orthogVtr': {
-				'x': - 0.0702,
-				'y': 0.3015,
-				'z': 0.9509
+				'x': - 0.0909,
+				'y': 0.1904,
+				'z': 0.9775
 			},
 			'minZoom': 0.5
 		}
@@ -7452,14 +7452,14 @@ let allStars =
 		'serialNo': 151,
 		'label': {
 			'vtr': {
-				'x': 0.3128,
-				'y': 0.7487,
-				'z': - 0.5845
+				'x': 0.6933,
+				'y': 0.7052,
+				'z': - 0.1482
 			},
 			'orthogVtr': {
-				'x': - 0.7798,
-				'y': - 0.1489,
-				'z': - 0.6081
+				'x': - 0.4746,
+				'y': 0.2921,
+				'z': - 0.8303
 			},
 			'minZoom': 0.5
 		}
@@ -7477,14 +7477,14 @@ let allStars =
 		'serialNo': 152,
 		'label': {
 			'vtr': {
-				'x': - 0.4387,
-				'y': 0.7763,
-				'z': 0.4526
+				'x': 0.5966,
+				'y': - 0.6602,
+				'z': - 0.4563
 			},
 			'orthogVtr': {
-				'x': 0.8526,
-				'y': 0.5187,
-				'z': - 0.0632
+				'x': - 0.7506,
+				'y': - 0.6602,
+				'z': - 0.0263
 			},
 			'minZoom': 1.5
 		}
@@ -7527,14 +7527,14 @@ let allStars =
 		'serialNo': 154,
 		'label': {
 			'vtr': {
-				'x': - 0.8007,
-				'y': - 0.5498,
-				'z': 0.2378
+				'x': 0.8359,
+				'y': - 0.3787,
+				'z': - 0.3973
 			},
 			'orthogVtr': {
-				'x': 0.4703,
-				'y': - 0.8229,
-				'z': - 0.3189
+				'x': 0.4045,
+				'y': 0.9143,
+				'z': - 0.0206
 			},
 			'minZoom': 0.5
 		}
@@ -7552,64 +7552,14 @@ let allStars =
 		'serialNo': 155,
 		'label': {
 			'vtr': {
-				'x': - 0.8922,
-				'y': 0.1751,
-				'z': - 0.4162
+				'x': - 0.8844,
+				'y': 0.3435,
+				'z': - 0.3161
 			},
 			'orthogVtr': {
-				'x': - 0.0474,
-				'y': 0.8803,
-				'z': 0.472
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 59.76,
-		'latitude': 40.06,
-		'magnitude': 2.9,
-		'b_v': - 0.2,
-		'letter': 'epsilon',
-		'constell': 'Per',
-		'desigNo': '45',
-		'bsNo': '1220',
-		'main': true,
-		'serialNo': 156,
-		'label': {
-			'vtr': {
-				'x': - 0.8401,
-				'y': 0.5412,
-				'z': 0.037
-			},
-			'orthogVtr': {
-				'x': - 0.3817,
-				'y': - 0.5412,
-				'z': - 0.7493
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 245.56,
-		'latitude': - 25.63,
-		'magnitude': 2.9,
-		'b_v': 0.3,
-		'letter': 'sigma',
-		'constell': 'Sco',
-		'desigNo': '20',
-		'bsNo': '6084',
-		'main': true,
-		'serialNo': 157,
-		'label': {
-			'vtr': {
-				'x': - 0.7726,
-				'y': - 0.345,
-				'z': - 0.5329
-			},
-			'orthogVtr': {
-				'x': - 0.5137,
-				'y': 0.833,
-				'z': 0.2055
+				'x': 0.1276,
+				'y': 0.8292,
+				'z': 0.5441
 			},
 			'minZoom': 0.5
 		}
@@ -7624,17 +7574,67 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '8232',
 		'main': true,
+		'serialNo': 156,
+		'label': {
+			'vtr': {
+				'x': 0.0765,
+				'y': 0.9954,
+				'z': 0.0574
+			},
+			'orthogVtr': {
+				'x': 0.6001,
+				'y': 0,
+				'z': - 0.7999
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 59.76,
+		'latitude': 40.06,
+		'magnitude': 2.9,
+		'b_v': - 0.2,
+		'letter': 'epsilon',
+		'constell': 'Per',
+		'desigNo': '45',
+		'bsNo': '1220',
+		'main': true,
+		'serialNo': 157,
+		'label': {
+			'vtr': {
+				'x': - 0.7495,
+				'y': 0.6364,
+				'z': 0.1825
+			},
+			'orthogVtr': {
+				'x': - 0.5383,
+				'y': - 0.4252,
+				'z': - 0.7277
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 245.56,
+		'latitude': - 25.63,
+		'magnitude': 2.9,
+		'b_v': 0.3,
+		'letter': 'sigma',
+		'constell': 'Sco',
+		'desigNo': '20',
+		'bsNo': '6084',
+		'main': true,
 		'serialNo': 158,
 		'label': {
 			'vtr': {
-				'x': - 0.5252,
-				'y': 0.3809,
-				'z': 0.761
+				'x': - 0.5172,
+				'y': - 0.6375,
+				'z': - 0.571
 			},
 			'orthogVtr': {
-				'x': 0.3004,
-				'y': 0.9196,
-				'z': - 0.2531
+				'x': - 0.7703,
+				'y': 0.6375,
+				'z': - 0.0141
 			},
 			'minZoom': 0.5
 		}
@@ -7652,14 +7652,14 @@ let allStars =
 		'serialNo': 159,
 		'label': {
 			'vtr': {
-				'x': 0.0572,
-				'y': - 0.4938,
-				'z': - 0.8677
+				'x': - 0.5536,
+				'y': 0.5938,
+				'z': 0.5838
 			},
 			'orthogVtr': {
-				'x': 0.9109,
-				'y': - 0.3299,
-				'z': 0.2478
+				'x': - 0.7256,
+				'y': 0,
+				'z': - 0.6881
 			},
 			'minZoom': 0.5
 		}
@@ -7702,14 +7702,14 @@ let allStars =
 		'serialNo': 161,
 		'label': {
 			'vtr': {
-				'x': 0.1067,
-				'y': - 0.6105,
-				'z': 0.7848
-			},
-			'orthogVtr': {
 				'x': - 0.568,
 				'y': 0.6105,
 				'z': 0.552
+			},
+			'orthogVtr': {
+				'x': - 0.1067,
+				'y': 0.6105,
+				'z': - 0.7848
 			},
 			'minZoom': 0.5
 		}
@@ -7727,14 +7727,14 @@ let allStars =
 		'serialNo': 162,
 		'label': {
 			'vtr': {
-				'x': 0.2517,
-				'y': - 0.9399,
-				'z': - 0.2309
+				'x': 0.0461,
+				'y': - 0.5324,
+				'z': - 0.8452
 			},
 			'orthogVtr': {
-				'x': - 0.1865,
-				'y': 0.1869,
-				'z': - 0.9645
+				'x': - 0.3099,
+				'y': 0.7968,
+				'z': - 0.5188
 			},
 			'minZoom': 0.5
 		}
@@ -7752,14 +7752,14 @@ let allStars =
 		'serialNo': 163,
 		'label': {
 			'vtr': {
-				'x': 0.5709,
-				'y': 0.4484,
-				'z': - 0.6877
+				'x': 0.0251,
+				'y': 0.622,
+				'z': - 0.7826
 			},
 			'orthogVtr': {
-				'x': - 0.8093,
-				'y': 0.4484,
-				'z': - 0.3794
+				'x': - 0.9901,
+				'y': 0.1237,
+				'z': 0.0666
 			},
 			'minZoom': 0.5
 		}
@@ -7777,14 +7777,14 @@ let allStars =
 		'serialNo': 164,
 		'label': {
 			'vtr': {
-				'x': - 0.4647,
-				'y': 0.1951,
-				'z': 0.8637
+				'x': - 0.4398,
+				'y': - 0.3827,
+				'z': 0.8125
 			},
 			'orthogVtr': {
-				'x': 0.096,
-				'y': 0.9808,
-				'z': - 0.1699
+				'x': - 0.1783,
+				'y': 0.9239,
+				'z': 0.3386
 			},
 			'minZoom': 0.5
 		}
@@ -7802,39 +7802,14 @@ let allStars =
 		'serialNo': 165,
 		'label': {
 			'vtr': {
-				'x': - 0.222,
-				'y': 0.8985,
-				'z': - 0.3787
+				'x': 0.0533,
+				'y': - 0.9538,
+				'z': 0.2955
 			},
 			'orthogVtr': {
-				'x': - 0.8427,
-				'y': - 0.3722,
-				'z': - 0.3891
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 84.67,
-		'latitude': 21.15,
-		'magnitude': 2.97,
-		'b_v': - 0.15,
-		'letter': 'zeta',
-		'constell': 'Tau',
-		'desigNo': '123',
-		'bsNo': '1910',
-		'main': true,
-		'serialNo': 166,
-		'label': {
-			'vtr': {
-				'x': 0.1614,
-				'y': 0.9147,
-				'z': 0.3705
-			},
-			'orthogVtr': {
-				'x': - 0.9831,
-				'y': 0.1819,
-				'z': - 0.021
+				'x': 0.8698,
+				'y': 0.1897,
+				'z': 0.4555
 			},
 			'minZoom': 0.5
 		}
@@ -7849,17 +7824,42 @@ let allStars =
 		'desigNo': '17',
 		'bsNo': '3873',
 		'main': true,
+		'serialNo': 166,
+		'label': {
+			'vtr': {
+				'x': - 0.5203,
+				'y': - 0.846,
+				'z': 0.1161
+			},
+			'orthogVtr': {
+				'x': 0.3786,
+				'y': - 0.3504,
+				'z': - 0.8567
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 84.67,
+		'latitude': 21.15,
+		'magnitude': 2.97,
+		'b_v': - 0.15,
+		'letter': 'zeta',
+		'constell': 'Tau',
+		'desigNo': '123',
+		'bsNo': '1910',
+		'main': true,
 		'serialNo': 167,
 		'label': {
 			'vtr': {
-				'x': 0.0257,
-				'y': - 0.7614,
-				'z': - 0.6478
+				'x': - 0.2271,
+				'y': 0.9147,
+				'z': 0.3342
 			},
 			'orthogVtr': {
-				'x': 0.643,
-				'y': 0.5088,
-				'z': - 0.5725
+				'x': - 0.97,
+				'y': - 0.1819,
+				'z': - 0.1612
 			},
 			'minZoom': 0.5
 		}
@@ -7877,14 +7877,39 @@ let allStars =
 		'serialNo': 168,
 		'label': {
 			'vtr': {
-				'x': - 0.7176,
-				'y': - 0.6098,
-				'z': - 0.3365
+				'x': - 0.0153,
+				'y': - 0.8623,
+				'z': - 0.5061
 			},
 			'orthogVtr': {
-				'x': - 0.696,
-				'y': 0.6098,
-				'z': 0.3792
+				'x': - 0.9995,
+				'y': 0,
+				'z': 0.0302
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 286.55,
+		'latitude': 13.89,
+		'magnitude': 2.99,
+		'b_v': 0.01,
+		'letter': 'zeta',
+		'constell': 'Aql',
+		'desigNo': '17',
+		'bsNo': '7235',
+		'main': true,
+		'serialNo': 169,
+		'label': {
+			'vtr': {
+				'x': - 0.4757,
+				'y': - 0.8072,
+				'z': 0.3496
+			},
+			'orthogVtr': {
+				'x': - 0.835,
+				'y': 0.5393,
+				'z': 0.109
 			},
 			'minZoom': 0.5
 		}
@@ -7899,17 +7924,17 @@ let allStars =
 		'desigNo': '46',
 		'bsNo': '5020',
 		'main': true,
-		'serialNo': 169,
+		'serialNo': 170,
 		'label': {
 			'vtr': {
-				'x': 0.3415,
-				'y': 0,
-				'z': 0.9399
+				'x': 0.1189,
+				'y': - 0.7639,
+				'z': - 0.6343
 			},
 			'orthogVtr': {
-				'x': 0.3712,
-				'y': - 0.9187,
-				'z': - 0.1349
+				'x': - 0.4902,
+				'y': 0.5104,
+				'z': - 0.7065
 			},
 			'minZoom': 0.5
 		}
@@ -7924,7 +7949,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6615',
 		'main': true,
-		'serialNo': 170,
+		'serialNo': 171,
 		'label': {
 			'vtr': {
 				'x': - 0.164,
@@ -7940,81 +7965,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 286.55,
-		'latitude': 13.89,
-		'magnitude': 2.99,
-		'b_v': 0.01,
-		'letter': 'zeta',
-		'constell': 'Aql',
-		'desigNo': '17',
-		'bsNo': '7235',
-		'main': true,
-		'serialNo': 171,
-		'label': {
-			'vtr': {
-				'x': - 0.1199,
-				'y': - 0.9521,
-				'z': 0.2813
-			},
-			'orthogVtr': {
-				'x': - 0.9535,
-				'y': 0.1894,
-				'z': 0.2345
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 253.27,
-		'latitude': - 38.08,
-		'magnitude': 3,
-		'b_v': - 0.2,
-		'letter': 'mu^1',
-		'constell': 'Sco',
-		'desigNo': '',
-		'bsNo': '6247',
-		'main': true,
-		'serialNo': 172,
-		'label': {
-			'vtr': {
-				'x': - 0.8168,
-				'y': - 0.3012,
-				'z': - 0.492
-			},
-			'orthogVtr': {
-				'x': - 0.5305,
-				'y': 0.7272,
-				'z': 0.4355
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 167.66,
-		'latitude': 44.4,
-		'magnitude': 3,
-		'b_v': 1.14,
-		'letter': 'psi',
-		'constell': 'UMa',
-		'desigNo': '52',
-		'bsNo': '4335',
-		'main': true,
-		'serialNo': 173,
-		'label': {
-			'vtr': {
-				'x': - 0.459,
-				'y': - 0.2734,
-				'z': 0.8453
-			},
-			'orthogVtr': {
-				'x': - 0.5497,
-				'y': - 0.6601,
-				'z': - 0.512
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 328.75,
 		'latitude': - 37.28,
 		'magnitude': 3,
@@ -8024,7 +7974,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8353',
 		'main': true,
-		'serialNo': 174,
+		'serialNo': 172,
 		'label': {
 			'vtr': {
 				'x': - 0.4078,
@@ -8040,6 +7990,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 253.27,
+		'latitude': - 38.08,
+		'magnitude': 3,
+		'b_v': - 0.2,
+		'letter': 'mu^1',
+		'constell': 'Sco',
+		'desigNo': '',
+		'bsNo': '6247',
+		'main': true,
+		'serialNo': 173,
+		'label': {
+			'vtr': {
+				'x': - 0.8168,
+				'y': - 0.3012,
+				'z': - 0.492
+			},
+			'orthogVtr': {
+				'x': - 0.5305,
+				'y': 0.7272,
+				'z': 0.4355
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 32.65,
 		'latitude': 35.07,
 		'magnitude': 3,
@@ -8049,17 +8024,42 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '622',
 		'main': true,
+		'serialNo': 174,
+		'label': {
+			'vtr': {
+				'x': 0.7174,
+				'y': - 0.4547,
+				'z': 0.5279
+			},
+			'orthogVtr': {
+				'x': - 0.1025,
+				'y': 0.6805,
+				'z': 0.7255
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 167.66,
+		'latitude': 44.4,
+		'magnitude': 3,
+		'b_v': 1.14,
+		'letter': 'psi',
+		'constell': 'UMa',
+		'desigNo': '52',
+		'bsNo': '4335',
+		'main': true,
 		'serialNo': 175,
 		'label': {
 			'vtr': {
-				'x': 0.5395,
-				'y': 0,
-				'z': 0.842
+				'x': 0.0641,
+				'y': 0.2734,
+				'z': 0.9598
 			},
 			'orthogVtr': {
-				'x': - 0.4838,
-				'y': 0.8185,
-				'z': 0.31
+				'x': - 0.7133,
+				'y': - 0.6601,
+				'z': 0.2357
 			},
 			'minZoom': 0.5
 		}
@@ -8116,31 +8116,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 182.76,
-		'latitude': - 22.72,
-		'magnitude': 3.02,
-		'b_v': 1.33,
-		'letter': 'epsilon',
-		'constell': 'Crv',
-		'desigNo': '2',
-		'bsNo': '4630',
-		'main': true,
-		'serialNo': 178,
-		'label': {
-			'vtr': {
-				'x': - 0.3858,
-				'y': 0.9224,
-				'z': 0.0186
-			},
-			'orthogVtr': {
-				'x': 0.0482,
-				'y': 0,
-				'z': 0.9988
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 95.25,
 		'latitude': - 30.07,
 		'magnitude': 3.02,
@@ -8150,17 +8125,17 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '2282',
 		'main': true,
-		'serialNo': 179,
+		'serialNo': 178,
 		'label': {
 			'vtr': {
-				'x': - 0.0458,
-				'y': 0.8654,
-				'z': - 0.499
+				'x': 0.5151,
+				'y': 0.7196,
+				'z': - 0.4657
 			},
 			'orthogVtr': {
-				'x': - 0.9958,
-				'y': 0,
-				'z': 0.0915
+				'x': - 0.8535,
+				'y': 0.4808,
+				'z': - 0.2011
 			},
 			'minZoom': 0.5
 		}
@@ -8175,7 +8150,7 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '2653',
 		'main': true,
-		'serialNo': 180,
+		'serialNo': 179,
 		'label': {
 			'vtr': {
 				'x': 0.0786,
@@ -8186,6 +8161,31 @@ let allStars =
 				'x': - 0.9647,
 				'y': 0.1784,
 				'z': 0.1935
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 182.76,
+		'latitude': - 22.72,
+		'magnitude': 3.02,
+		'b_v': 1.33,
+		'letter': 'epsilon',
+		'constell': 'Crv',
+		'desigNo': '2',
+		'bsNo': '4630',
+		'main': true,
+		'serialNo': 180,
+		'label': {
+			'vtr': {
+				'x': - 0.2544,
+				'y': 0.5125,
+				'z': - 0.8202
+			},
+			'orthogVtr': {
+				'x': - 0.294,
+				'y': 0.767,
+				'z': 0.5704
 			},
 			'minZoom': 0.5
 		}
@@ -8216,31 +8216,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 191.84,
-		'latitude': - 68.2,
-		'magnitude': 3.04,
-		'b_v': - 0.18,
-		'letter': 'beta',
-		'constell': 'Mus',
-		'desigNo': '',
-		'bsNo': '4844',
-		'main': true,
-		'serialNo': 182,
-		'label': {
-			'vtr': {
-				'x': - 0.9087,
-				'y': 0.3714,
-				'z': 0.1905
-			},
-			'orthogVtr': {
-				'x': 0.2052,
-				'y': 0,
-				'z': 0.9787
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 218.2,
 		'latitude': 38.23,
 		'magnitude': 3.04,
@@ -8250,17 +8225,42 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '5435',
 		'main': true,
+		'serialNo': 182,
+		'label': {
+			'vtr': {
+				'x': 0.7811,
+				'y': 0.5555,
+				'z': 0.2851
+			},
+			'orthogVtr': {
+				'x': 0.0934,
+				'y': - 0.5555,
+				'z': 0.8263
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 191.84,
+		'latitude': - 68.2,
+		'magnitude': 3.04,
+		'b_v': - 0.18,
+		'letter': 'beta',
+		'constell': 'Mus',
+		'desigNo': '',
+		'bsNo': '4844',
+		'main': true,
 		'serialNo': 183,
 		'label': {
 			'vtr': {
-				'x': 0.5117,
-				'y': - 0.1532,
-				'z': 0.8454
+				'x': - 0.8512,
+				'y': 0.3642,
+				'z': 0.3778
 			},
 			'orthogVtr': {
-				'x': - 0.5976,
-				'y': - 0.7704,
-				'z': 0.222
+				'x': 0.3785,
+				'y': - 0.0725,
+				'z': 0.9228
 			},
 			'minZoom': 0.5
 		}
@@ -8278,14 +8278,14 @@ let allStars =
 		'serialNo': 184,
 		'label': {
 			'vtr': {
-				'x': 0.0141,
-				'y': - 0.9486,
-				'z': - 0.3162
+				'x': - 0.4479,
+				'y': - 0.8936,
+				'z': 0.0311
 			},
 			'orthogVtr': {
-				'x': - 0.8273,
-				'y': - 0.1887,
-				'z': 0.5292
+				'x': - 0.6957,
+				'y': 0.3701,
+				'z': 0.6157
 			},
 			'minZoom': 0.5
 		}
@@ -8303,39 +8303,14 @@ let allStars =
 		'serialNo': 185,
 		'label': {
 			'vtr': {
-				'x': - 0.7815,
-				'y': - 0.3379,
-				'z': 0.5245
+				'x': 0.3603,
+				'y': 0.7341,
+				'z': - 0.5755
 			},
 			'orthogVtr': {
-				'x': - 0.5211,
-				'y': 0.8157,
-				'z': - 0.251
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 155.84,
-		'latitude': 41.41,
-		'magnitude': 3.06,
-		'b_v': 1.6,
-		'letter': 'mu',
-		'constell': 'UMa',
-		'desigNo': '34',
-		'bsNo': '4069',
-		'main': true,
-		'serialNo': 186,
-		'label': {
-			'vtr': {
-				'x': - 0.1472,
-				'y': 0.287,
-				'z': 0.9466
-			},
-			'orthogVtr': {
-				'x': - 0.7142,
-				'y': - 0.6929,
-				'z': 0.0991
+				'x': 0.8675,
+				'y': - 0.4905,
+				'z': - 0.0827
 			},
 			'minZoom': 0.5
 		}
@@ -8350,17 +8325,42 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '2473',
 		'main': true,
+		'serialNo': 186,
+		'label': {
+			'vtr': {
+				'x': 0.9378,
+				'y': 0.3465,
+				'z': - 0.021
+			},
+			'orthogVtr': {
+				'x': - 0.2988,
+				'y': 0.8366,
+				'z': 0.4592
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 155.84,
+		'latitude': 41.41,
+		'magnitude': 3.06,
+		'b_v': 1.6,
+		'letter': 'mu',
+		'constell': 'UMa',
+		'desigNo': '34',
+		'bsNo': '4069',
+		'main': true,
 		'serialNo': 187,
 		'label': {
 			'vtr': {
-				'x': 0.1101,
-				'y': - 0.8881,
-				'z': - 0.4463
+				'x': - 0.1472,
+				'y': 0.287,
+				'z': 0.9466
 			},
 			'orthogVtr': {
-				'x': 0.9781,
-				'y': 0.1767,
-				'z': - 0.1101
+				'x': - 0.7142,
+				'y': - 0.6929,
+				'z': 0.0991
 			},
 			'minZoom': 0.5
 		}
@@ -8403,41 +8403,16 @@ let allStars =
 		'serialNo': 189,
 		'label': {
 			'vtr': {
-				'x': - 0.902,
-				'y': 0.3066,
-				'z': 0.3039
+				'x': - 0.2425,
+				'y': - 0.7859,
+				'z': - 0.5689
 			},
 			'orthogVtr': {
-				'x': 0.4267,
-				'y': 0.7403,
-				'z': 0.5196
+				'x': - 0.9679,
+				'y': 0.1563,
+				'z': 0.1967
 			},
 			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 309.7,
-		'latitude': - 47.23,
-		'magnitude': 3.11,
-		'b_v': 1,
-		'letter': 'alpha',
-		'constell': 'Ind',
-		'desigNo': '',
-		'bsNo': '7869',
-		'main': true,
-		'serialNo': 190,
-		'label': {
-			'vtr': {
-				'x': - 0.8756,
-				'y': - 0.4802,
-				'z': 0.0523
-			},
-			'orthogVtr': {
-				'x': - 0.2125,
-				'y': 0.4802,
-				'z': 0.8511
-			},
-			'minZoom': 0.5
 		}
 	},
 	{
@@ -8450,17 +8425,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4467',
 		'main': true,
+		'serialNo': 190,
+		'label': {
+			'vtr': {
+				'x': - 0.4082,
+				'y': 0.2512,
+				'z': - 0.8776
+			},
+			'orthogVtr': {
+				'x': - 0.7944,
+				'y': 0.3759,
+				'z': 0.4771
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 134.08,
+		'latitude': 5.88,
+		'magnitude': 3.11,
+		'b_v': 0.98,
+		'letter': 'zeta',
+		'constell': 'Hya',
+		'desigNo': '16',
+		'bsNo': '3547',
+		'main': true,
 		'serialNo': 191,
 		'label': {
 			'vtr': {
-				'x': 0.1019,
-				'y': 0,
-				'z': - 0.9948
+				'x': - 0.4584,
+				'y': - 0.8271,
+				'z': 0.3253
 			},
 			'orthogVtr': {
-				'x': - 0.8873,
-				'y': 0.4521,
-				'z': - 0.0909
+				'x': 0.5577,
+				'y': - 0.5526,
+				'z': - 0.6193
 			},
 			'minZoom': 0.5
 		}
@@ -8478,64 +8478,39 @@ let allStars =
 		'serialNo': 192,
 		'label': {
 			'vtr': {
-				'x': 0.0219,
-				'y': 0.6787,
-				'z': - 0.7341
+				'x': - 0.3885,
+				'y': 0.7981,
+				'z': 0.4605
 			},
 			'orthogVtr': {
-				'x': - 0.4005,
-				'y': 0.6787,
-				'z': 0.6156
+				'x': - 0.0996,
+				'y': - 0.5333,
+				'z': 0.8401
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 134.08,
-		'latitude': 5.88,
+		'longitude': 309.7,
+		'latitude': - 47.23,
 		'magnitude': 3.11,
-		'b_v': 0.98,
-		'letter': 'zeta',
-		'constell': 'Hya',
-		'desigNo': '16',
-		'bsNo': '3547',
+		'b_v': 1,
+		'letter': 'alpha',
+		'constell': 'Ind',
+		'desigNo': '',
+		'bsNo': '7869',
 		'main': true,
 		'serialNo': 193,
 		'label': {
 			'vtr': {
-				'x': - 0.5577,
-				'y': 0.5526,
-				'z': 0.6193
+				'x': - 0.8461,
+				'y': - 0.1325,
+				'z': 0.5163
 			},
 			'orthogVtr': {
-				'x': - 0.4584,
-				'y': - 0.8271,
-				'z': 0.3253
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 87.89,
-		'latitude': - 35.76,
-		'magnitude': 3.12,
-		'b_v': 1.15,
-		'letter': 'beta',
-		'constell': 'Col',
-		'desigNo': '',
-		'bsNo': '2040',
-		'main': true,
-		'serialNo': 194,
-		'label': {
-			'vtr': {
-				'x': - 0.4023,
-				'y': - 0.7497,
-				'z': 0.5255
-			},
-			'orthogVtr': {
-				'x': 0.915,
-				'y': - 0.3105,
-				'z': 0.2575
+				'x': 0.3098,
+				'y': 0.666,
+				'z': 0.6786
 			},
 			'minZoom': 0.5
 		}
@@ -8550,42 +8525,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6285',
 		'main': true,
-		'serialNo': 195,
+		'serialNo': 194,
 		'label': {
 			'vtr': {
-				'x': - 0.9056,
-				'y': - 0.109,
-				'z': - 0.4098
+				'x': - 0.5315,
+				'y': - 0.3952,
+				'z': - 0.7492
 			},
 			'orthogVtr': {
-				'x': - 0.3987,
-				'y': 0.5482,
-				'z': 0.7352
+				'x': - 0.8346,
+				'y': 0.3952,
+				'z': 0.3837
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 135.1,
-		'latitude': 47.97,
+		'longitude': 87.89,
+		'latitude': - 35.76,
 		'magnitude': 3.12,
-		'b_v': 0.22,
-		'letter': 'iota',
-		'constell': 'UMa',
-		'desigNo': '9',
-		'bsNo': '3569',
+		'b_v': 1.15,
+		'letter': 'beta',
+		'constell': 'Col',
+		'desigNo': '',
+		'bsNo': '2040',
 		'main': true,
-		'serialNo': 196,
+		'serialNo': 195,
 		'label': {
 			'vtr': {
-				'x': 0.4508,
-				'y': - 0.2562,
-				'z': - 0.8551
+				'x': - 0.0215,
+				'y': - 0.8115,
+				'z': 0.584
 			},
 			'orthogVtr': {
-				'x': 0.7562,
-				'y': 0.6186,
-				'z': 0.2133
+				'x': 0.9993,
+				'y': 0,
+				'z': 0.0368
 			},
 			'minZoom': 0.5
 		}
@@ -8600,17 +8575,42 @@ let allStars =
 		'desigNo': '65',
 		'bsNo': '6410',
 		'main': true,
+		'serialNo': 196,
+		'label': {
+			'vtr': {
+				'x': 0.4783,
+				'y': - 0.7547,
+				'z': 0.4491
+			},
+			'orthogVtr': {
+				'x': - 0.8608,
+				'y': - 0.5043,
+				'z': 0.0694
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 135.1,
+		'latitude': 47.97,
+		'magnitude': 3.12,
+		'b_v': 0.22,
+		'letter': 'iota',
+		'constell': 'UMa',
+		'desigNo': '9',
+		'bsNo': '3569',
+		'main': true,
 		'serialNo': 197,
 		'label': {
 			'vtr': {
-				'x': - 0.0805,
-				'y': - 0.9076,
-				'z': 0.412
+				'x': 0.7059,
+				'y': 0,
+				'z': - 0.7083
 			},
 			'orthogVtr': {
-				'x': - 0.9814,
-				'y': 0,
-				'z': - 0.1918
+				'x': 0.5262,
+				'y': 0.6695,
+				'z': 0.5243
 			},
 			'minZoom': 0.5
 		}
@@ -8628,14 +8628,14 @@ let allStars =
 		'serialNo': 198,
 		'label': {
 			'vtr': {
-				'x': - 0.6031,
-				'y': 0.7269,
-				'z': 0.3285
+				'x': - 0.8356,
+				'y': 0.2836,
+				'z': - 0.4705
 			},
 			'orthogVtr': {
-				'x': 0.602,
-				'y': 0.1446,
-				'z': 0.7853
+				'x': - 0.167,
+				'y': 0.6847,
+				'z': 0.7094
 			},
 			'minZoom': 0.5
 		}
@@ -8653,14 +8653,39 @@ let allStars =
 		'serialNo': 199,
 		'label': {
 			'vtr': {
-				'x': - 0.3029,
-				'y': - 0.81,
-				'z': - 0.5021
+				'x': - 0.0087,
+				'y': - 0.6867,
+				'z': - 0.7269
 			},
 			'orthogVtr': {
-				'x': 0.7084,
-				'y': 0.1611,
-				'z': - 0.6872
+				'x': 0.7704,
+				'y': 0.4588,
+				'z': - 0.4427
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 258.91,
+		'latitude': 36.79,
+		'magnitude': 3.16,
+		'b_v': 1.44,
+		'letter': 'pi',
+		'constell': 'Her',
+		'desigNo': '67',
+		'bsNo': '6418',
+		'main': true,
+		'serialNo': 200,
+		'label': {
+			'vtr': {
+				'x': 0.3044,
+				'y': 0.7854,
+				'z': - 0.5389
+			},
+			'orthogVtr': {
+				'x': 0.94,
+				'y': - 0.1562,
+				'z': 0.3033
 			},
 			'minZoom': 0.5
 		}
@@ -8674,42 +8699,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3803',
 		'main': false,
-		'serialNo': 200,
+		'serialNo': 201,
 		'label': {
 			'vtr': {
-				'x': 0.0477,
-				'y': - 0.384,
-				'z': 0.9221
+				'x': - 0.1288,
+				'y': - 0.3017,
+				'z': 0.9447
 			},
 			'orthogVtr': {
-				'x': 0.9,
-				'y': - 0.384,
-				'z': - 0.2064
+				'x': 0.892,
+				'y': - 0.4515,
+				'z': - 0.0226
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 258.91,
-		'latitude': 36.79,
-		'magnitude': 3.16,
-		'b_v': 1.44,
-		'letter': 'pi',
-		'constell': 'Her',
-		'desigNo': '67',
-		'bsNo': '6418',
+		'longitude': 257.21,
+		'latitude': 65.69,
+		'magnitude': 3.17,
+		'b_v': - 0.12,
+		'letter': 'zeta',
+		'constell': 'Dra',
+		'desigNo': '22',
+		'bsNo': '6396',
 		'main': true,
-		'serialNo': 201,
+		'serialNo': 202,
 		'label': {
 			'vtr': {
-				'x': 0.9849,
-				'y': 0.1562,
-				'z': 0.074
+				'x': - 0.9958,
+				'y': - 0.0803,
+				'z': - 0.0437
 			},
 			'orthogVtr': {
-				'x': 0.0785,
-				'y': - 0.7854,
-				'z': 0.6139
+				'x': 0.0076,
+				'y': 0.4038,
+				'z': - 0.9148
 			},
 			'minZoom': 0.5
 		}
@@ -8724,7 +8749,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2451',
 		'main': true,
-		'serialNo': 202,
+		'serialNo': 203,
 		'label': {
 			'vtr': {
 				'x': 0.6425,
@@ -8749,7 +8774,7 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '7039',
 		'main': true,
-		'serialNo': 203,
+		'serialNo': 204,
 		'label': {
 			'vtr': {
 				'x': 0.2898,
@@ -8760,31 +8785,6 @@ let allStars =
 				'x': - 0.9399,
 				'y': - 0.3411,
 				'z': 0.0172
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 257.21,
-		'latitude': 65.69,
-		'magnitude': 3.17,
-		'b_v': - 0.12,
-		'letter': 'zeta',
-		'constell': 'Dra',
-		'desigNo': '22',
-		'bsNo': '6396',
-		'main': true,
-		'serialNo': 204,
-		'label': {
-			'vtr': {
-				'x': - 0.9958,
-				'y': - 0.0803,
-				'z': - 0.0437
-			},
-			'orthogVtr': {
-				'x': 0.0076,
-				'y': 0.4038,
-				'z': - 0.9148
 			},
 			'minZoom': 0.5
 		}
@@ -8852,39 +8852,39 @@ let allStars =
 		'serialNo': 207,
 		'label': {
 			'vtr': {
-				'x': 0.9256,
-				'y': - 0.2344,
-				'z': 0.2972
+				'x': 0.0201,
+				'y': - 0.2983,
+				'z': - 0.9543
 			},
 			'orthogVtr': {
-				'x': 0.2046,
-				'y': - 0.3507,
-				'z': - 0.9138
+				'x': - 0.9477,
+				'y': 0.2983,
+				'z': - 0.1132
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 72.7,
-		'latitude': 6.99,
+		'longitude': 76.55,
+		'latitude': - 22.35,
 		'magnitude': 3.19,
-		'b_v': 0.48,
-		'letter': 'pi^3',
-		'constell': 'Ori',
-		'desigNo': '1',
-		'bsNo': '1543',
+		'b_v': 1.46,
+		'letter': 'epsilon',
+		'constell': 'Lep',
+		'desigNo': '2',
+		'bsNo': '1654',
 		'main': true,
 		'serialNo': 208,
 		'label': {
 			'vtr': {
-				'x': - 0.9548,
-				'y': 0,
-				'z': - 0.2974
+				'x': - 0.6139,
+				'y': - 0.769,
+				'z': 0.1783
 			},
 			'orthogVtr': {
-				'x': 0.0362,
-				'y': - 0.9926,
-				'z': - 0.1162
+				'x': 0.7595,
+				'y': - 0.5138,
+				'z': 0.3989
 			},
 			'minZoom': 0.5
 		}
@@ -8902,39 +8902,39 @@ let allStars =
 		'serialNo': 209,
 		'label': {
 			'vtr': {
-				'x': 0.9373,
-				'y': - 0.1925,
-				'z': 0.2907
+				'x': 0.1458,
+				'y': - 0.9678,
+				'z': 0.2054
 			},
 			'orthogVtr': {
-				'x': - 0.2304,
-				'y': - 0.9678,
-				'z': 0.1019
+				'x': - 0.9541,
+				'y': - 0.1925,
+				'z': - 0.2296
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 76.55,
-		'latitude': - 22.35,
+		'longitude': 72.7,
+		'latitude': 6.99,
 		'magnitude': 3.19,
-		'b_v': 1.46,
-		'letter': 'epsilon',
-		'constell': 'Lep',
-		'desigNo': '2',
-		'bsNo': '1654',
+		'b_v': 0.48,
+		'letter': 'pi^3',
+		'constell': 'Ori',
+		'desigNo': '1',
+		'bsNo': '1543',
 		'main': true,
 		'serialNo': 210,
 		'label': {
 			'vtr': {
-				'x': - 0.2765,
-				'y': - 0.9071,
-				'z': 0.3174
+				'x': - 0.9548,
+				'y': 0,
+				'z': - 0.2974
 			},
 			'orthogVtr': {
-				'x': 0.9366,
-				'y': - 0.1804,
-				'z': 0.3003
+				'x': 0.0362,
+				'y': - 0.9926,
+				'z': - 0.1162
 			},
 			'minZoom': 0.5
 		}
@@ -8976,14 +8976,14 @@ let allStars =
 		'serialNo': 212,
 		'label': {
 			'vtr': {
-				'x': - 0.8661,
-				'y': 0.1963,
-				'z': - 0.4596
+				'x': - 0.627,
+				'y': 0.1503,
+				'z': - 0.7644
 			},
 			'orthogVtr': {
-				'x': 0.4527,
-				'y': - 0.0813,
-				'z': - 0.8879
+				'x': 0.7497,
+				'y': - 0.1503,
+				'z': - 0.6445
 			},
 			'minZoom': 0.5
 		}
@@ -9001,14 +9001,14 @@ let allStars =
 		'serialNo': 213,
 		'label': {
 			'vtr': {
-				'x': 0.7245,
-				'y': - 0.1684,
-				'z': - 0.6683
+				'x': 0.7615,
+				'y': - 0.4797,
+				'z': - 0.4359
 			},
 			'orthogVtr': {
-				'x': 0.2407,
-				'y': - 0.8468,
-				'z': 0.4743
+				'x': - 0.0549,
+				'y': - 0.7179,
+				'z': 0.694
 			},
 			'minZoom': 1.5
 		}
@@ -9026,14 +9026,64 @@ let allStars =
 		'serialNo': 214,
 		'label': {
 			'vtr': {
-				'x': - 0.8389,
-				'y': 0.1479,
-				'z': - 0.5238
+				'x': - 0.8392,
+				'y': 0.536,
+				'z': - 0.092
 			},
 			'orthogVtr': {
-				'x': - 0.255,
-				'y': 0.7435,
-				'z': 0.6183
+				'x': 0.2541,
+				'y': 0.536,
+				'z': 0.8051
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 322.22,
+		'latitude': 70.64,
+		'magnitude': 3.23,
+		'b_v': - 0.2,
+		'letter': 'beta',
+		'constell': 'Cep',
+		'desigNo': '8',
+		'bsNo': '8238',
+		'main': true,
+		'serialNo': 215,
+		'label': {
+			'vtr': {
+				'x': - 0.9234,
+				'y': 0.3063,
+				'z': - 0.2315
+			},
+			'orthogVtr': {
+				'x': 0.2806,
+				'y': 0.1269,
+				'z': - 0.9514
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 244.81,
+		'latitude': - 4.73,
+		'magnitude': 3.23,
+		'b_v': 0.97,
+		'letter': 'epsilon',
+		'constell': 'Oph',
+		'desigNo': '2',
+		'bsNo': '6075',
+		'main': true,
+		'serialNo': 216,
+		'label': {
+			'vtr': {
+				'x': 0.8226,
+				'y': 0.3814,
+				'z': 0.4218
+			},
+			'orthogVtr': {
+				'x': 0.3787,
+				'y': - 0.9207,
+				'z': 0.0939
 			},
 			'minZoom': 0.5
 		}
@@ -9048,7 +9098,7 @@ let allStars =
 		'desigNo': '58',
 		'bsNo': '6869',
 		'main': true,
-		'serialNo': 215,
+		'serialNo': 217,
 		'label': {
 			'vtr': {
 				'x': - 0.557,
@@ -9064,51 +9114,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 322.22,
-		'latitude': 70.64,
-		'magnitude': 3.23,
-		'b_v': - 0.2,
-		'letter': 'beta',
-		'constell': 'Cep',
-		'desigNo': '8',
-		'bsNo': '8238',
+		'longitude': 303.05,
+		'latitude': - 0.77,
+		'magnitude': 3.24,
+		'b_v': - 0.07,
+		'letter': 'theta',
+		'constell': 'Aql',
+		'desigNo': '65',
+		'bsNo': '7710',
 		'main': true,
-		'serialNo': 216,
+		'serialNo': 218,
 		'label': {
 			'vtr': {
-				'x': - 0.9604,
-				'y': 0.2756,
-				'z': - 0.0415
+				'x': 0.8235,
+				'y': 0.1951,
+				'z': - 0.5327
 			},
 			'orthogVtr': {
-				'x': 0.0951,
-				'y': 0.1842,
-				'z': - 0.9783
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 244.81,
-		'latitude': - 4.73,
-		'magnitude': 3.23,
-		'b_v': 0.97,
-		'letter': 'epsilon',
-		'constell': 'Oph',
-		'desigNo': '2',
-		'bsNo': '6075',
-		'main': true,
-		'serialNo': 217,
-		'label': {
-			'vtr': {
-				'x': 0.7329,
-				'y': 0.5537,
-				'z': 0.3953
-			},
-			'orthogVtr': {
-				'x': 0.5319,
-				'y': - 0.8286,
-				'z': 0.1744
+				'x': 0.1563,
+				'y': - 0.9807,
+				'z': - 0.1174
 			},
 			'minZoom': 0.5
 		}
@@ -9123,42 +9148,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2550',
 		'main': true,
-		'serialNo': 218,
-		'label': {
-			'vtr': {
-				'x': - 0.1849,
-				'y': 0.4701,
-				'z': - 0.863
-			},
-			'orthogVtr': {
-				'x': - 0.9778,
-				'y': 0,
-				'z': 0.2094
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 303.05,
-		'latitude': - 0.77,
-		'magnitude': 3.24,
-		'b_v': - 0.07,
-		'letter': 'theta',
-		'constell': 'Aql',
-		'desigNo': '65',
-		'bsNo': '7710',
-		'main': true,
 		'serialNo': 219,
 		'label': {
 			'vtr': {
-				'x': - 0.8382,
-				'y': 0,
-				'z': 0.5454
+				'x': - 0.0095,
+				'y': - 0.4611,
+				'z': 0.8873
 			},
 			'orthogVtr': {
-				'x': 0.0073,
-				'y': 0.9999,
-				'z': 0.0113
+				'x': 0.9951,
+				'y': - 0.0917,
+				'z': - 0.0371
 			},
 			'minZoom': 0.5
 		}
@@ -9189,31 +9189,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 284.9,
-		'latitude': 32.71,
-		'magnitude': 3.25,
-		'b_v': - 0.05,
-		'letter': 'gamma',
-		'constell': 'Lyr',
-		'desigNo': '14',
-		'bsNo': '7178',
-		'main': true,
-		'serialNo': 221,
-		'label': {
-			'vtr': {
-				'x': 0.4982,
-				'y': - 0.7774,
-				'z': 0.3841
-			},
-			'orthogVtr': {
-				'x': - 0.8396,
-				'y': - 0.322,
-				'z': 0.4374
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 226.27,
 		'latitude': - 25.35,
 		'magnitude': 3.25,
@@ -9223,17 +9198,42 @@ let allStars =
 		'desigNo': '20',
 		'bsNo': '5603',
 		'main': true,
-		'serialNo': 222,
+		'serialNo': 221,
 		'label': {
 			'vtr': {
+				'x': - 0.7653,
+				'y': 0.5021,
+				'z': - 0.4029
+			},
+			'orthogVtr': {
 				'x': 0.1554,
 				'y': 0.7514,
 				'z': 0.6413
 			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 284.9,
+		'latitude': 32.71,
+		'magnitude': 3.25,
+		'b_v': - 0.05,
+		'letter': 'gamma',
+		'constell': 'Lyr',
+		'desigNo': '14',
+		'bsNo': '7178',
+		'main': true,
+		'serialNo': 222,
+		'label': {
+			'vtr': {
+				'x': 0.6524,
+				'y': - 0.6996,
+				'z': 0.2914
+			},
 			'orthogVtr': {
-				'x': 0.7653,
-				'y': - 0.5021,
-				'z': 0.4029
+				'x': - 0.7263,
+				'y': - 0.4675,
+				'z': 0.5039
 			},
 			'minZoom': 0.5
 		}
@@ -9251,14 +9251,14 @@ let allStars =
 		'serialNo': 223,
 		'label': {
 			'vtr': {
-				'x': 0.9242,
-				'y': 0,
-				'z': - 0.3819
+				'x': 0.5958,
+				'y': - 0.6719,
+				'z': 0.4399
 			},
 			'orthogVtr': {
-				'x': - 0.2621,
-				'y': 0.7273,
-				'z': - 0.6343
+				'x': 0.7536,
+				'y': 0.2783,
+				'z': - 0.5955
 			},
 			'minZoom': 0.5
 		}
@@ -9276,39 +9276,14 @@ let allStars =
 		'serialNo': 224,
 		'label': {
 			'vtr': {
-				'x': 0.2183,
-				'y': - 0.1928,
-				'z': 0.9566
+				'x': 0.026,
+				'y': - 0.2267,
+				'z': 0.9736
 			},
 			'orthogVtr': {
-				'x': 0.9644,
-				'y': 0.1928,
-				'z': - 0.1812
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 343.89,
-		'latitude': - 15.73,
-		'magnitude': 3.27,
-		'b_v': 0.07,
-		'letter': 'delta',
-		'constell': 'Aqr',
-		'desigNo': '76',
-		'bsNo': '8709',
-		'main': true,
-		'serialNo': 225,
-		'label': {
-			'vtr': {
-				'x': - 0.2013,
-				'y': - 0.9441,
-				'z': - 0.2612
-			},
-			'orthogVtr': {
-				'x': - 0.323,
-				'y': - 0.1878,
-				'z': 0.9276
+				'x': 0.9884,
+				'y': 0.1515,
+				'z': 0.0089
 			},
 			'minZoom': 0.5
 		}
@@ -9323,7 +9298,7 @@ let allStars =
 		'desigNo': '31',
 		'bsNo': '165',
 		'main': true,
-		'serialNo': 226,
+		'serialNo': 225,
 		'label': {
 			'vtr': {
 				'x': - 0.2703,
@@ -9334,6 +9309,31 @@ let allStars =
 				'x': 0.4627,
 				'y': - 0.841,
 				'z': - 0.2803
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 343.89,
+		'latitude': - 15.73,
+		'magnitude': 3.27,
+		'b_v': 0.07,
+		'letter': 'delta',
+		'constell': 'Aqr',
+		'desigNo': '76',
+		'bsNo': '8709',
+		'main': true,
+		'serialNo': 226,
+		'label': {
+			'vtr': {
+				'x': 0.356,
+				'y': 0.3684,
+				'z': - 0.8588
+			},
+			'orthogVtr': {
+				'x': - 0.1344,
+				'y': - 0.8893,
+				'z': - 0.4372
 			},
 			'minZoom': 0.5
 		}
@@ -9351,14 +9351,14 @@ let allStars =
 		'serialNo': 227,
 		'label': {
 			'vtr': {
-				'x': - 0.7459,
-				'y': 0.6408,
-				'z': 0.1818
+				'x': - 0.9813,
+				'y': 0.1768,
+				'z': - 0.0759
 			},
 			'orthogVtr': {
-				'x': 0.65,
-				'y': 0.6408,
-				'z': 0.4086
+				'x': 0.126,
+				'y': 0.8887,
+				'z': 0.4407
 			},
 			'minZoom': 0.5
 		}
@@ -9376,14 +9376,14 @@ let allStars =
 		'serialNo': 228,
 		'label': {
 			'vtr': {
-				'x': - 0.2728,
-				'y': - 0.0663,
-				'z': 0.9598
+				'x': - 0.9483,
+				'y': 0.3142,
+				'z': - 0.0445
 			},
 			'orthogVtr': {
-				'x': 0.9126,
-				'y': - 0.3335,
-				'z': 0.2363
+				'x': - 0.0895,
+				'y': - 0.1301,
+				'z': 0.9875
 			},
 			'minZoom': 0.5
 		}
@@ -9401,14 +9401,14 @@ let allStars =
 		'serialNo': 229,
 		'label': {
 			'vtr': {
-				'x': - 0.3725,
+				'x': - 0.6771,
 				'y': - 0.5065,
-				'z': 0.7777
+				'z': 0.5339
 			},
 			'orthogVtr': {
-				'x': - 0.8701,
-				'y': - 0.1007,
-				'z': - 0.4824
+				'x': - 0.6614,
+				'y': 0.1007,
+				'z': - 0.7433
 			},
 			'minZoom': 0.5
 		}
@@ -9439,6 +9439,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 158.16,
+		'latitude': - 61.78,
+		'magnitude': 3.3,
+		'b_v': - 0.09,
+		'letter': 'PP',
+		'constell': 'Car',
+		'desigNo': '',
+		'bsNo': '4140',
+		'main': true,
+		'serialNo': 231,
+		'label': {
+			'vtr': {
+				'x': 0.4734,
+				'y': - 0.3932,
+				'z': 0.7882
+			},
+			'orthogVtr': {
+				'x': 0.7637,
+				'y': - 0.2627,
+				'z': - 0.5897
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 68.59,
 		'latitude': - 55.01,
 		'magnitude': 3.3,
@@ -9448,7 +9473,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1465',
 		'main': true,
-		'serialNo': 231,
+		'serialNo': 232,
 		'label': {
 			'vtr': {
 				'x': - 0.2686,
@@ -9464,26 +9489,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 158.16,
-		'latitude': - 61.78,
-		'magnitude': 3.3,
-		'b_v': - 0.09,
-		'letter': 'PP',
-		'constell': 'Car',
+		'longitude': 261.72,
+		'latitude': - 56.39,
+		'magnitude': 3.31,
+		'b_v': - 0.15,
+		'letter': 'gamma',
+		'constell': 'Ara',
 		'desigNo': '',
-		'bsNo': '4140',
+		'bsNo': '6462',
 		'main': true,
-		'serialNo': 232,
+		'serialNo': 233,
 		'label': {
 			'vtr': {
-				'x': 0.8179,
-				'y': - 0.4729,
-				'z': 0.3278
+				'x': - 0.7562,
+				'y': - 0.3075,
+				'z': - 0.5776
 			},
 			'orthogVtr': {
-				'x': 0.372,
-				'y': 0,
-				'z': - 0.9282
+				'x': - 0.6495,
+				'y': 0.4602,
+				'z': 0.6052
 			},
 			'minZoom': 0.5
 		}
@@ -9498,142 +9523,17 @@ let allStars =
 		'desigNo': '7',
 		'bsNo': '2216',
 		'main': true,
-		'serialNo': 233,
-		'label': {
-			'vtr': {
-				'x': - 0.0266,
-				'y': - 0.9239,
-				'z': - 0.3818
-			},
-			'orthogVtr': {
-				'x': 0.9976,
-				'y': 0,
-				'z': - 0.0694
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 261.72,
-		'latitude': - 56.39,
-		'magnitude': 3.31,
-		'b_v': - 0.15,
-		'letter': 'gamma',
-		'constell': 'Ara',
-		'desigNo': '',
-		'bsNo': '6462',
-		'main': true,
 		'serialNo': 234,
 		'label': {
 			'vtr': {
-				'x': - 0.2679,
-				'y': - 0.5114,
-				'z': - 0.8165
+				'x': - 0.1686,
+				'y': 0.9061,
+				'z': 0.388
 			},
 			'orthogVtr': {
-				'x': - 0.9601,
-				'y': 0.2118,
-				'z': 0.1823
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 287.01,
-		'latitude': - 27.64,
-		'magnitude': 3.32,
-		'b_v': 1.17,
-		'letter': 'tau',
-		'constell': 'Sgr',
-		'desigNo': '40',
-		'bsNo': '7234',
-		'main': true,
-		'serialNo': 235,
-		'label': {
-			'vtr': {
-				'x': 0.5802,
-				'y': - 0.6264,
-				'z': - 0.5205
-			},
-			'orthogVtr': {
-				'x': - 0.7721,
-				'y': - 0.6264,
-				'z': - 0.1068
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 16.72,
-		'latitude': - 46.62,
-		'magnitude': 3.32,
-		'b_v': 0.89,
-		'letter': 'beta',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '322',
-		'main': true,
-		'serialNo': 236,
-		'label': {
-			'vtr': {
-				'x': 0.1475,
-				'y': 0.3816,
-				'z': - 0.9125
-			},
-			'orthogVtr': {
-				'x': - 0.7386,
-				'y': - 0.5711,
-				'z': - 0.3582
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 184.07,
-		'latitude': 56.94,
-		'magnitude': 3.32,
-		'b_v': 0.08,
-		'letter': 'delta',
-		'constell': 'UMa',
-		'desigNo': '69',
-		'bsNo': '4660',
-		'main': true,
-		'serialNo': 237,
-		'label': {
-			'vtr': {
-				'x': - 0.8061,
-				'y': - 0.535,
-				'z': 0.2529
-			},
-			'orthogVtr': {
-				'x': - 0.2327,
-				'y': - 0.1064,
-				'z': - 0.9667
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 258.35,
-		'latitude': - 43.26,
-		'magnitude': 3.32,
-		'b_v': 0.44,
-		'letter': 'eta',
-		'constell': 'Sco',
-		'desigNo': '',
-		'bsNo': '6380',
-		'main': true,
-		'serialNo': 238,
-		'label': {
-			'vtr': {
-				'x': - 0.0553,
-				'y': - 0.7143,
-				'z': - 0.6977
-			},
-			'orthogVtr': {
-				'x': - 0.9876,
-				'y': 0.1421,
-				'z': - 0.0671
+				'x': - 0.9836,
+				'y': - 0.1802,
+				'z': - 0.0064
 			},
 			'minZoom': 0.5
 		}
@@ -9648,17 +9548,17 @@ let allStars =
 		'desigNo': '64',
 		'bsNo': '6698',
 		'main': true,
-		'serialNo': 239,
+		'serialNo': 235,
 		'label': {
 			'vtr': {
-				'x': 0.7071,
-				'y': 0.6969,
-				'z': 0.12
+				'x': 0.5556,
+				'y': 0.8194,
+				'z': 0.1411
 			},
 			'orthogVtr': {
-				'x': 0.7071,
-				'y': - 0.6969,
-				'z': - 0.12
+				'x': 0.8315,
+				'y': - 0.5475,
+				'z': - 0.0943
 			},
 			'minZoom': 0.5
 		}
@@ -9673,7 +9573,7 @@ let allStars =
 		'desigNo': '25',
 		'bsNo': '921',
 		'main': true,
-		'serialNo': 240,
+		'serialNo': 236,
 		'label': {
 			'vtr': {
 				'x': - 0.3641,
@@ -9689,26 +9589,101 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 63.66,
-		'latitude': - 62.43,
-		'magnitude': 3.33,
-		'b_v': 0.92,
-		'letter': 'alpha',
-		'constell': 'Ret',
+		'longitude': 16.72,
+		'latitude': - 46.62,
+		'magnitude': 3.32,
+		'b_v': 0.89,
+		'letter': 'beta',
+		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '1336',
+		'bsNo': '322',
 		'main': true,
-		'serialNo': 241,
+		'serialNo': 237,
 		'label': {
 			'vtr': {
-				'x': - 0.3556,
-				'y': 0.3273,
-				'z': - 0.8755
+				'x': - 0.7388,
+				'y': - 0.6736,
+				'z': 0.0182
 			},
 			'orthogVtr': {
-				'x': - 0.9118,
-				'y': - 0.3273,
-				'z': 0.248
+				'x': 0.1464,
+				'y': - 0.134,
+				'z': 0.9801
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 287.01,
+		'latitude': - 27.64,
+		'magnitude': 3.32,
+		'b_v': 1.17,
+		'letter': 'tau',
+		'constell': 'Sgr',
+		'desigNo': '40',
+		'bsNo': '7234',
+		'main': true,
+		'serialNo': 238,
+		'label': {
+			'vtr': {
+				'x': 0.5802,
+				'y': - 0.6264,
+				'z': - 0.5205
+			},
+			'orthogVtr': {
+				'x': - 0.7721,
+				'y': - 0.6264,
+				'z': - 0.1068
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 258.35,
+		'latitude': - 43.26,
+		'magnitude': 3.32,
+		'b_v': 0.44,
+		'letter': 'eta',
+		'constell': 'Sco',
+		'desigNo': '',
+		'bsNo': '6380',
+		'main': true,
+		'serialNo': 239,
+		'label': {
+			'vtr': {
+				'x': - 0.0553,
+				'y': - 0.7143,
+				'z': - 0.6977
+			},
+			'orthogVtr': {
+				'x': - 0.9876,
+				'y': 0.1421,
+				'z': - 0.0671
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 184.07,
+		'latitude': 56.94,
+		'magnitude': 3.32,
+		'b_v': 0.08,
+		'letter': 'delta',
+		'constell': 'UMa',
+		'desigNo': '69',
+		'bsNo': '4660',
+		'main': true,
+		'serialNo': 240,
+		'label': {
+			'vtr': {
+				'x': - 0.8061,
+				'y': - 0.535,
+				'z': 0.2529
+			},
+			'orthogVtr': {
+				'x': - 0.2327,
+				'y': - 0.1064,
+				'z': - 0.9667
 			},
 			'minZoom': 0.5
 		}
@@ -9723,17 +9698,42 @@ let allStars =
 		'desigNo': '70',
 		'bsNo': '4359',
 		'main': true,
+		'serialNo': 241,
+		'label': {
+			'vtr': {
+				'x': - 0.3236,
+				'y': - 0.8019,
+				'z': 0.5022
+			},
+			'orthogVtr': {
+				'x': 0.0176,
+				'y': - 0.5358,
+				'z': - 0.8442
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 63.66,
+		'latitude': - 62.43,
+		'magnitude': 3.33,
+		'b_v': 0.92,
+		'letter': 'alpha',
+		'constell': 'Ret',
+		'desigNo': '',
+		'bsNo': '1336',
+		'main': true,
 		'serialNo': 242,
 		'label': {
 			'vtr': {
-				'x': - 0.1944,
-				'y': 0,
-				'z': 0.9809
+				'x': - 0.5266,
+				'y': 0.2571,
+				'z': - 0.8103
 			},
 			'orthogVtr': {
-				'x': - 0.2593,
-				'y': - 0.9644,
-				'z': - 0.0514
+				'x': - 0.8249,
+				'y': - 0.3848,
+				'z': 0.414
 			},
 			'minZoom': 0.5
 		}
@@ -9751,89 +9751,14 @@ let allStars =
 		'serialNo': 243,
 		'label': {
 			'vtr': {
-				'x': 0.8869,
-				'y': 0,
-				'z': - 0.4619
+				'x': 0.8319,
+				'y': 0.177,
+				'z': - 0.5259
 			},
 			'orthogVtr': {
-				'x': - 0.1945,
-				'y': 0.907,
-				'z': - 0.3734
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 127.93,
-		'latitude': 60.66,
-		'magnitude': 3.35,
-		'b_v': 0.86,
-		'letter': 'omicron',
-		'constell': 'UMa',
-		'desigNo': '1',
-		'bsNo': '3323',
-		'main': true,
-		'serialNo': 244,
-		'label': {
-			'vtr': {
-				'x': - 0.3717,
-				'y': - 0.4806,
-				'z': - 0.7943
-			},
-			'orthogVtr': {
-				'x': 0.8781,
-				'y': 0.0956,
-				'z': - 0.4687
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 81.34,
-		'latitude': - 2.38,
-		'magnitude': 3.35,
-		'b_v': - 0.24,
-		'letter': 'eta',
-		'constell': 'Ori',
-		'desigNo': '28',
-		'bsNo': '1788',
-		'main': false,
-		'serialNo': 245,
-		'label': {
-			'vtr': {
-				'x': - 0.0063,
-				'y': - 0.9991,
-				'z': 0.0411
-			},
-			'orthogVtr': {
-				'x': 0.9886,
-				'y': 0,
-				'z': 0.1506
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 101.57,
-		'latitude': 12.88,
-		'magnitude': 3.35,
-		'b_v': 0.44,
-		'letter': 'xi',
-		'constell': 'Gem',
-		'desigNo': '31',
-		'bsNo': '2484',
-		'main': true,
-		'serialNo': 246,
-		'label': {
-			'vtr': {
-				'x': - 0.8394,
-				'y': - 0.5416,
-				'z': 0.0454
-			},
-			'orthogVtr': {
-				'x': 0.5071,
-				'y': - 0.8105,
-				'z': - 0.293
+				'x': - 0.3638,
+				'y': 0.8896,
+				'z': - 0.2761
 			},
 			'minZoom': 0.5
 		}
@@ -9848,17 +9773,92 @@ let allStars =
 		'desigNo': '45',
 		'bsNo': '542',
 		'main': true,
+		'serialNo': 244,
+		'label': {
+			'vtr': {
+				'x': - 0.3211,
+				'y': - 0.0863,
+				'z': - 0.9431
+			},
+			'orthogVtr': {
+				'x': 0.8644,
+				'y': - 0.4336,
+				'z': - 0.2547
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 101.57,
+		'latitude': 12.88,
+		'magnitude': 3.35,
+		'b_v': 0.44,
+		'letter': 'xi',
+		'constell': 'Gem',
+		'desigNo': '31',
+		'bsNo': '2484',
+		'main': true,
+		'serialNo': 245,
+		'label': {
+			'vtr': {
+				'x': - 0.7244,
+				'y': - 0.6893,
+				'z': - 0.0126
+			},
+			'orthogVtr': {
+				'x': 0.6611,
+				'y': - 0.6893,
+				'z': - 0.2962
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 81.34,
+		'latitude': - 2.38,
+		'magnitude': 3.35,
+		'b_v': - 0.24,
+		'letter': 'eta',
+		'constell': 'Ori',
+		'desigNo': '28',
+		'bsNo': '1788',
+		'main': false,
+		'serialNo': 246,
+		'label': {
+			'vtr': {
+				'x': 0.3725,
+				'y': - 0.9231,
+				'z': 0.0955
+			},
+			'orthogVtr': {
+				'x': 0.9157,
+				'y': 0.3824,
+				'z': 0.1234
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 127.93,
+		'latitude': 60.66,
+		'magnitude': 3.35,
+		'b_v': 0.86,
+		'letter': 'omicron',
+		'constell': 'UMa',
+		'desigNo': '1',
+		'bsNo': '3323',
+		'main': true,
 		'serialNo': 247,
 		'label': {
 			'vtr': {
-				'x': - 0.1463,
-				'y': - 0.1692,
-				'z': - 0.9747
+				'x': - 0.1932,
+				'y': - 0.4527,
+				'z': - 0.8705
 			},
 			'orthogVtr': {
-				'x': 0.9104,
-				'y': - 0.4085,
-				'z': - 0.0658
+				'x': 0.9338,
+				'y': 0.1875,
+				'z': - 0.3048
 			},
 			'minZoom': 0.5
 		}
@@ -9901,39 +9901,14 @@ let allStars =
 		'serialNo': 249,
 		'label': {
 			'vtr': {
-				'x': 0.8873,
-				'y': - 0.2718,
-				'z': 0.3725
+				'x': - 0.8628,
+				'y': 0.5022,
+				'z': - 0.0586
 			},
 			'orthogVtr': {
-				'x': 0.1123,
-				'y': - 0.6561,
-				'z': - 0.7462
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 203.9,
-		'latitude': - 0.68,
-		'magnitude': 3.38,
-		'b_v': 0.11,
-		'letter': 'zeta',
-		'constell': 'Vir',
-		'desigNo': '79',
-		'bsNo': '5107',
-		'main': true,
-		'serialNo': 250,
-		'label': {
-			'vtr': {
-				'x': - 0.4051,
-				'y': 0,
-				'z': - 0.9143
-			},
-			'orthogVtr': {
-				'x': - 0.0109,
-				'y': 0.9999,
-				'z': 0.0048
+				'x': 0.2358,
+				'y': 0.5022,
+				'z': 0.832
 			},
 			'minZoom': 0.5
 		}
@@ -9948,17 +9923,67 @@ let allStars =
 		'desigNo': '11',
 		'bsNo': '3482',
 		'main': true,
+		'serialNo': 250,
+		'label': {
+			'vtr': {
+				'x': 0.4748,
+				'y': 0.8264,
+				'z': - 0.3028
+			},
+			'orthogVtr': {
+				'x': - 0.5775,
+				'y': 0.5522,
+				'z': 0.6013
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 203.9,
+		'latitude': - 0.68,
+		'magnitude': 3.38,
+		'b_v': 0.11,
+		'letter': 'zeta',
+		'constell': 'Vir',
+		'desigNo': '79',
+		'bsNo': '5107',
+		'main': true,
 		'serialNo': 251,
 		'label': {
 			'vtr': {
-				'x': 0.4738,
-				'y': - 0.7028,
-				'z': - 0.5307
+				'x': 0.145,
+				'y': 0.9238,
+				'z': 0.3543
 			},
 			'orthogVtr': {
-				'x': 0.5783,
-				'y': 0.7028,
-				'z': - 0.4143
+				'x': 0.3785,
+				'y': - 0.3827,
+				'z': 0.8428
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 154.42,
+		'latitude': - 61.42,
+		'magnitude': 3.39,
+		'b_v': 1.54,
+		'letter': 'v337',
+		'constell': 'Car',
+		'desigNo': '',
+		'bsNo': '4050',
+		'main': true,
+		'serialNo': 252,
+		'label': {
+			'vtr': {
+				'x': - 0.5666,
+				'y': 0.442,
+				'z': - 0.6955
+			},
+			'orthogVtr': {
+				'x': - 0.702,
+				'y': 0.1831,
+				'z': 0.6882
 			},
 			'minZoom': 0.5
 		}
@@ -9973,7 +9998,7 @@ let allStars =
 		'desigNo': '21',
 		'bsNo': '8465',
 		'main': true,
-		'serialNo': 252,
+		'serialNo': 253,
 		'label': {
 			'vtr': {
 				'x': 0.0415,
@@ -9998,7 +10023,7 @@ let allStars =
 		'desigNo': '39',
 		'bsNo': '1879',
 		'main': true,
-		'serialNo': 253,
+		'serialNo': 254,
 		'label': {
 			'vtr': {
 				'x': - 0.018,
@@ -10023,42 +10048,17 @@ let allStars =
 		'desigNo': '43',
 		'bsNo': '4910',
 		'main': true,
-		'serialNo': 254,
-		'label': {
-			'vtr': {
-				'x': 0.2467,
-				'y': 0.382,
-				'z': 0.8906
-			},
-			'orthogVtr': {
-				'x': 0.0418,
-				'y': - 0.9223,
-				'z': 0.3841
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 154.42,
-		'latitude': - 61.42,
-		'magnitude': 3.39,
-		'b_v': 1.54,
-		'letter': 'v337',
-		'constell': 'Car',
-		'desigNo': '',
-		'bsNo': '4050',
-		'main': true,
 		'serialNo': 255,
 		'label': {
 			'vtr': {
-				'x': - 0.2548,
-				'y': 0.3383,
-				'z': - 0.9059
+				'x': 0.0891,
+				'y': - 0.8301,
+				'z': 0.5505
 			},
 			'orthogVtr': {
-				'x': - 0.8654,
-				'y': 0.3383,
-				'z': 0.3697
+				'x': - 0.2339,
+				'y': - 0.5546,
+				'z': - 0.7985
 			},
 			'minZoom': 0.5
 		}
@@ -10077,39 +10077,14 @@ let allStars =
 		'serialNo': 256,
 		'label': {
 			'vtr': {
-				'x': - 0.2561,
-				'y': - 0.8885,
-				'z': - 0.3808
+				'x': - 0.0769,
+				'y': - 0.9432,
+				'z': - 0.3232
 			},
 			'orthogVtr': {
-				'x': 0.8933,
-				'y': - 0.368,
-				'z': 0.2579
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 22.28,
-		'latitude': - 43.23,
-		'magnitude': 3.41,
-		'b_v': 1.54,
-		'letter': 'gamma',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '429',
-		'main': true,
-		'serialNo': 257,
-		'label': {
-			'vtr': {
-				'x': 0.4405,
-				'y': 0.6731,
-				'z': - 0.594
-			},
-			'orthogVtr': {
-				'x': - 0.5928,
-				'y': - 0.2788,
-				'z': - 0.7555
+				'x': 0.9261,
+				'y': - 0.1876,
+				'z': 0.3272
 			},
 			'minZoom': 0.5
 		}
@@ -10124,42 +10099,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5190',
 		'main': true,
-		'serialNo': 258,
+		'serialNo': 257,
 		'label': {
 			'vtr': {
-				'x': 0.0579,
-				'y': 0.4144,
-				'z': 0.9083
+				'x': - 0.7227,
+				'y': 0.6891,
+				'z': - 0.0535
 			},
 			'orthogVtr': {
-				'x': 0.7484,
-				'y': - 0.6201,
-				'z': 0.2352
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 60.41,
-		'latitude': 12.54,
-		'magnitude': 3.41,
-		'b_v': - 0.1,
-		'letter': 'lambda',
-		'constell': 'Tau',
-		'desigNo': '35',
-		'bsNo': '1239',
-		'main': true,
-		'serialNo': 259,
-		'label': {
-			'vtr': {
-				'x': - 0.2337,
-				'y': - 0.9018,
-				'z': - 0.3634
-			},
-			'orthogVtr': {
-				'x': 0.8444,
-				'y': - 0.3736,
-				'z': 0.384
+				'x': 0.2028,
+				'y': 0.2854,
+				'z': 0.9367
 			},
 			'minZoom': 0.5
 		}
@@ -10174,7 +10124,7 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '7957',
 		'main': false,
-		'serialNo': 260,
+		'serialNo': 258,
 		'label': {
 			'vtr': {
 				'x': 0.0685,
@@ -10199,17 +10149,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5649',
 		'main': true,
-		'serialNo': 261,
+		'serialNo': 259,
 		'label': {
 			'vtr': {
-				'x': - 0.8995,
-				'y': 0.4338,
-				'z': - 0.052
+				'x': 0.0207,
+				'y': - 0.5101,
+				'z': - 0.8599
 			},
 			'orthogVtr': {
-				'x': 0.1579,
-				'y': 0.4338,
-				'z': 0.8871
+				'x': - 0.913,
+				'y': 0.3408,
+				'z': - 0.2241
 			},
 			'minZoom': 0.5
 		}
@@ -10224,7 +10174,7 @@ let allStars =
 		'desigNo': '42',
 		'bsNo': '8634',
 		'main': true,
-		'serialNo': 262,
+		'serialNo': 260,
 		'label': {
 			'vtr': {
 				'x': 0.2923,
@@ -10240,26 +10190,51 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 240.32,
-		'latitude': - 38.45,
-		'magnitude': 3.42,
-		'b_v': - 0.21,
-		'letter': 'eta',
-		'constell': 'Lup',
+		'longitude': 22.28,
+		'latitude': - 43.23,
+		'magnitude': 3.41,
+		'b_v': 1.54,
+		'letter': 'gamma',
+		'constell': 'Phe',
 		'desigNo': '',
-		'bsNo': '5948',
+		'bsNo': '429',
 		'main': true,
-		'serialNo': 263,
+		'serialNo': 261,
 		'label': {
 			'vtr': {
-				'x': 0.9122,
-				'y': - 0.1528,
-				'z': 0.3802
+				'x': 0.7306,
+				'y': 0.6731,
+				'z': 0.1142
 			},
 			'orthogVtr': {
-				'x': 0.1325,
-				'y': - 0.7681,
-				'z': - 0.6265
+				'x': - 0.1077,
+				'y': 0.2788,
+				'z': - 0.9543
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 60.41,
+		'latitude': 12.54,
+		'magnitude': 3.41,
+		'b_v': - 0.1,
+		'letter': 'lambda',
+		'constell': 'Tau',
+		'desigNo': '35',
+		'bsNo': '1239',
+		'main': true,
+		'serialNo': 262,
+		'label': {
+			'vtr': {
+				'x': 0.6907,
+				'y': - 0.6902,
+				'z': 0.2157
+			},
+			'orthogVtr': {
+				'x': 0.5391,
+				'y': 0.6902,
+				'z': 0.4827
 			},
 			'minZoom': 0.5
 		}
@@ -10274,7 +10249,7 @@ let allStars =
 		'desigNo': '86',
 		'bsNo': '6623',
 		'main': true,
-		'serialNo': 264,
+		'serialNo': 263,
 		'label': {
 			'vtr': {
 				'x': - 0.533,
@@ -10285,6 +10260,31 @@ let allStars =
 				'x': 0.8446,
 				'y': 0.4919,
 				'z': - 0.2114
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 240.32,
+		'latitude': - 38.45,
+		'magnitude': 3.42,
+		'b_v': - 0.21,
+		'letter': 'eta',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5948',
+		'main': true,
+		'serialNo': 264,
+		'label': {
+			'vtr': {
+				'x': - 0.792,
+				'y': - 0.1528,
+				'z': - 0.591
+			},
+			'orthogVtr': {
+				'x': - 0.4715,
+				'y': 0.7681,
+				'z': 0.4333
 			},
 			'minZoom': 0.5
 		}
@@ -10302,14 +10302,14 @@ let allStars =
 		'serialNo': 265,
 		'label': {
 			'vtr': {
+				'x': 0.7417,
+				'y': 0.3967,
+				'z': 0.5408
+			},
+			'orthogVtr': {
 				'x': 0.6146,
 				'y': - 0.0789,
 				'z': - 0.7849
-			},
-			'orthogVtr': {
-				'x': - 0.7417,
-				'y': - 0.3967,
-				'z': - 0.5408
 			},
 			'minZoom': 0.5
 		}
@@ -10327,14 +10327,39 @@ let allStars =
 		'serialNo': 266,
 		'label': {
 			'vtr': {
-				'x': 0.5844,
-				'y': - 0.8028,
-				'z': 0.118
+				'x': 0.6386,
+				'y': - 0.4828,
+				'z': 0.5993
 			},
 			'orthogVtr': {
-				'x': 0.2747,
-				'y': 0.3325,
-				'z': 0.9022
+				'x': - 0.0963,
+				'y': 0.7225,
+				'z': 0.6846
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 286.79,
+		'latitude': - 4.85,
+		'magnitude': 3.43,
+		'b_v': - 0.1,
+		'letter': 'lambda',
+		'constell': 'Aql',
+		'desigNo': '16',
+		'bsNo': '7236',
+		'main': true,
+		'serialNo': 267,
+		'label': {
+			'vtr': {
+				'x': - 0.1628,
+				'y': 0.9773,
+				'z': 0.1357
+			},
+			'orthogVtr': {
+				'x': 0.9437,
+				'y': 0.1944,
+				'z': - 0.2675
 			},
 			'minZoom': 0.5
 		}
@@ -10349,7 +10374,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3659',
 		'main': true,
-		'serialNo': 267,
+		'serialNo': 268,
 		'label': {
 			'vtr': {
 				'x': - 0.3307,
@@ -10374,42 +10399,17 @@ let allStars =
 		'desigNo': '36',
 		'bsNo': '4031',
 		'main': true,
-		'serialNo': 268,
-		'label': {
-			'vtr': {
-				'x': 0.4932,
-				'y': 0.1791,
-				'z': - 0.8513
-			},
-			'orthogVtr': {
-				'x': 0.2661,
-				'y': 0.9006,
-				'z': 0.3437
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 286.79,
-		'latitude': - 4.85,
-		'magnitude': 3.43,
-		'b_v': - 0.1,
-		'letter': 'lambda',
-		'constell': 'Aql',
-		'desigNo': '16',
-		'bsNo': '7236',
-		'main': true,
 		'serialNo': 269,
 		'label': {
 			'vtr': {
-				'x': - 0.5116,
-				'y': 0.8285,
-				'z': 0.2278
+				'x': 0.5369,
+				'y': 0.7635,
+				'z': - 0.3589
 			},
 			'orthogVtr': {
-				'x': 0.8096,
-				'y': 0.5536,
-				'z': - 0.1952
+				'x': - 0.1605,
+				'y': 0.5101,
+				'z': 0.845
 			},
 			'minZoom': 0.5
 		}
@@ -10452,14 +10452,14 @@ let allStars =
 		'serialNo': 271,
 		'label': {
 			'vtr': {
-				'x': - 0.28,
-				'y': 0.5913,
-				'z': - 0.7563
+				'x': - 0.8109,
+				'y': - 0.1632,
+				'z': - 0.562
 			},
 			'orthogVtr': {
-				'x': 0.7882,
-				'y': 0.5913,
-				'z': 0.1706
+				'x': 0.2051,
+				'y': 0.8202,
+				'z': - 0.534
 			},
 			'minZoom': 0.5
 		}
@@ -10477,14 +10477,14 @@ let allStars =
 		'serialNo': 272,
 		'label': {
 			'vtr': {
-				'x': - 0.7789,
-				'y': - 0.1173,
-				'z': 0.616
+				'x': - 0.5077,
+				'y': - 0.3341,
+				'z': 0.7941
 			},
 			'orthogVtr': {
-				'x': 0.5537,
-				'y': - 0.5898,
-				'z': 0.5878
+				'x': 0.8096,
+				'y': - 0.5,
+				'z': 0.3073
 			},
 			'minZoom': 0.5
 		}
@@ -10527,39 +10527,14 @@ let allStars =
 		'serialNo': 274,
 		'label': {
 			'vtr': {
-				'x': 0.3411,
-				'y': 0.547,
-				'z': 0.7645
+				'x': 0.3254,
+				'y': 0.1921,
+				'z': 0.9259
 			},
 			'orthogVtr': {
-				'x': - 0.0268,
-				'y': 0.8186,
-				'z': - 0.5737
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 41.05,
-		'latitude': 3.31,
-		'magnitude': 3.47,
-		'b_v': 0.09,
-		'letter': 'gamma',
-		'constell': 'Cet',
-		'desigNo': '86',
-		'bsNo': '804',
-		'main': true,
-		'serialNo': 275,
-		'label': {
-			'vtr': {
-				'x': 0.6567,
-				'y': 0,
-				'z': 0.7541
-			},
-			'orthogVtr': {
-				'x': - 0.0435,
-				'y': 0.9983,
-				'z': 0.0379
+				'x': 0.1058,
+				'y': 0.9656,
+				'z': - 0.2375
 			},
 			'minZoom': 0.5
 		}
@@ -10574,42 +10549,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5193',
 		'main': true,
-		'serialNo': 276,
+		'serialNo': 275,
 		'label': {
 			'vtr': {
+				'x': 0.7561,
+				'y': - 0.6124,
+				'z': 0.2309
+			},
+			'orthogVtr': {
 				'x': - 0.0533,
 				'y': - 0.4092,
 				'z': - 0.9109
-			},
-			'orthogVtr': {
-				'x': - 0.7561,
-				'y': 0.6124,
-				'z': - 0.2309
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 152.07,
-		'latitude': 16.68,
-		'magnitude': 3.48,
-		'b_v': - 0.03,
-		'letter': 'eta',
-		'constell': 'Leo',
-		'desigNo': '30',
-		'bsNo': '3975',
+		'longitude': 41.05,
+		'latitude': 3.31,
+		'magnitude': 3.47,
+		'b_v': 0.09,
+		'letter': 'gamma',
+		'constell': 'Cet',
+		'desigNo': '86',
+		'bsNo': '804',
 		'main': true,
-		'serialNo': 277,
+		'serialNo': 276,
 		'label': {
 			'vtr': {
-				'x': - 0.4684,
-				'y': 0,
-				'z': 0.8835
+				'x': 0.6526,
+				'y': - 0.1948,
+				'z': 0.7322
 			},
 			'orthogVtr': {
-				'x': - 0.2536,
-				'y': - 0.9579,
-				'z': - 0.1344
+				'x': 0.0854,
+				'y': 0.9791,
+				'z': 0.1843
 			},
 			'minZoom': 0.5
 		}
@@ -10624,17 +10599,92 @@ let allStars =
 		'desigNo': '44',
 		'bsNo': '6220',
 		'main': true,
+		'serialNo': 277,
+		'label': {
+			'vtr': {
+				'x': - 0.5516,
+				'y': - 0.7191,
+				'z': 0.4226
+			},
+			'orthogVtr': {
+				'x': - 0.7941,
+				'y': 0.2979,
+				'z': - 0.5298
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 152.07,
+		'latitude': 16.68,
+		'magnitude': 3.48,
+		'b_v': - 0.03,
+		'letter': 'eta',
+		'constell': 'Leo',
+		'desigNo': '30',
+		'bsNo': '3975',
+		'main': true,
 		'serialNo': 278,
 		'label': {
 			'vtr': {
-				'x': - 0.3861,
-				'y': - 0.7634,
-				'z': 0.5178
+				'x': 0.4684,
+				'y': 0,
+				'z': - 0.8835
 			},
 			'orthogVtr': {
-				'x': - 0.8865,
-				'y': 0.1518,
-				'z': - 0.4371
+				'x': 0.2536,
+				'y': 0.9579,
+				'z': 0.1344
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 225.65,
+		'latitude': 40.32,
+		'magnitude': 3.49,
+		'b_v': 0.96,
+		'letter': 'beta',
+		'constell': 'Boo',
+		'desigNo': '42',
+		'bsNo': '5602',
+		'main': true,
+		'serialNo': 279,
+		'label': {
+			'vtr': {
+				'x': - 0.8255,
+				'y': - 0.5391,
+				'z': - 0.1671
+			},
+			'orthogVtr': {
+				'x': - 0.1858,
+				'y': 0.5391,
+				'z': - 0.8215
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 105.6,
+		'latitude': - 27.96,
+		'magnitude': 3.49,
+		'b_v': 1.73,
+		'letter': 'sigma',
+		'constell': 'CMa',
+		'desigNo': '22',
+		'bsNo': '2646',
+		'main': true,
+		'serialNo': 280,
+		'label': {
+			'vtr': {
+				'x': - 0.5919,
+				'y': - 0.6246,
+				'z': 0.5095
+			},
+			'orthogVtr': {
+				'x': 0.7702,
+				'y': - 0.6246,
+				'z': 0.1292
 			},
 			'minZoom': 0.5
 		}
@@ -10649,7 +10699,7 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '509',
 		'main': true,
-		'serialNo': 279,
+		'serialNo': 281,
 		'label': {
 			'vtr': {
 				'x': 0.3144,
@@ -10674,17 +10724,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8675',
 		'main': true,
-		'serialNo': 280,
+		'serialNo': 282,
 		'label': {
 			'vtr': {
-				'x': - 0.7392,
-				'y': - 0.4429,
-				'z': 0.5073
+				'x': - 0.5637,
+				'y': - 0.2397,
+				'z': 0.7904
 			},
 			'orthogVtr': {
-				'x': 0.3116,
-				'y': 0.4429,
-				'z': 0.8407
+				'x': 0.5708,
+				'y': 0.5787,
+				'z': 0.5825
 			},
 			'minZoom': 0.5
 		}
@@ -10699,17 +10749,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6897',
 		'main': true,
-		'serialNo': 281,
+		'serialNo': 283,
 		'label': {
 			'vtr': {
-				'x': 0.776,
-				'y': - 0.3862,
-				'z': - 0.4987
+				'x': 0.9561,
+				'y': - 0.1356,
+				'z': - 0.2599
 			},
 			'orthogVtr': {
-				'x': - 0.6249,
-				'y': - 0.578,
-				'z': - 0.5248
+				'x': - 0.2804,
+				'y': - 0.6818,
+				'z': - 0.6757
 			},
 			'minZoom': 0.5
 		}
@@ -10724,67 +10774,17 @@ let allStars =
 		'desigNo': '54',
 		'bsNo': '4377',
 		'main': true,
-		'serialNo': 282,
-		'label': {
-			'vtr': {
-				'x': - 0.5436,
-				'y': - 0.6973,
-				'z': 0.4672
-			},
-			'orthogVtr': {
-				'x': - 0.1515,
-				'y': - 0.4659,
-				'z': - 0.8718
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 105.6,
-		'latitude': - 27.96,
-		'magnitude': 3.49,
-		'b_v': 1.73,
-		'letter': 'sigma',
-		'constell': 'CMa',
-		'desigNo': '22',
-		'bsNo': '2646',
-		'main': true,
-		'serialNo': 283,
-		'label': {
-			'vtr': {
-				'x': - 0.7308,
-				'y': - 0.4907,
-				'z': 0.4745
-			},
-			'orthogVtr': {
-				'x': 0.6399,
-				'y': - 0.7344,
-				'z': 0.2261
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 225.65,
-		'latitude': 40.32,
-		'magnitude': 3.49,
-		'b_v': 0.96,
-		'letter': 'beta',
-		'constell': 'Boo',
-		'desigNo': '42',
-		'bsNo': '5602',
-		'main': true,
 		'serialNo': 284,
 		'label': {
 			'vtr': {
-				'x': - 0.0212,
-				'y': 0.6339,
-				'z': - 0.7731
+				'x': - 0.1761,
+				'y': 0,
+				'z': 0.9844
 			},
 			'orthogVtr': {
-				'x': 0.8459,
-				'y': 0.4236,
-				'z': 0.3242
+				'x': - 0.5361,
+				'y': - 0.8387,
+				'z': - 0.0959
 			},
 			'minZoom': 0.5
 		}
@@ -10802,39 +10802,14 @@ let allStars =
 		'serialNo': 285,
 		'label': {
 			'vtr': {
-				'x': - 0.7461,
-				'y': - 0.4684,
-				'z': 0.4732
-			},
-			'orthogVtr': {
-				'x': 0.6398,
+				'x': - 0.4445,
 				'y': - 0.701,
-				'z': 0.3149
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 110.29,
-		'latitude': 21.95,
-		'magnitude': 3.5,
-		'b_v': 0.37,
-		'letter': 'delta',
-		'constell': 'Gem',
-		'desigNo': '55',
-		'bsNo': '2777',
-		'main': true,
-		'serialNo': 286,
-		'label': {
-			'vtr': {
-				'x': 0.2392,
-				'y': - 0.8569,
-				'z': - 0.4566
+				'z': 0.5577
 			},
 			'orthogVtr': {
-				'x': 0.9162,
-				'y': 0.3549,
-				'z': - 0.1862
+				'x': 0.8767,
+				'y': - 0.4684,
+				'z': 0.1099
 			},
 			'minZoom': 0.5
 		}
@@ -10849,17 +10824,42 @@ let allStars =
 		'desigNo': '32',
 		'bsNo': '8694',
 		'main': true,
+		'serialNo': 286,
+		'label': {
+			'vtr': {
+				'x': - 0.9217,
+				'y': 0.3715,
+				'z': 0.1119
+			},
+			'orthogVtr': {
+				'x': - 0.0577,
+				'y': 0.1539,
+				'z': - 0.9864
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 110.29,
+		'latitude': 21.95,
+		'magnitude': 3.5,
+		'b_v': 0.37,
+		'letter': 'delta',
+		'constell': 'Gem',
+		'desigNo': '55',
+		'bsNo': '2777',
+		'main': true,
 		'serialNo': 287,
 		'label': {
 			'vtr': {
-				'x': - 0.6109,
-				'y': 0.1539,
-				'z': 0.7766
+				'x': - 0.4787,
+				'y': - 0.8569,
+				'z': - 0.1912
 			},
 			'orthogVtr': {
-				'x': - 0.6925,
-				'y': 0.3715,
-				'z': - 0.6184
+				'x': 0.8169,
+				'y': - 0.3549,
+				'z': - 0.4545
 			},
 			'minZoom': 0.5
 		}
@@ -10877,14 +10877,14 @@ let allStars =
 		'serialNo': 288,
 		'label': {
 			'vtr': {
-				'x': 0.3693,
-				'y': - 0.1773,
-				'z': - 0.9122
+				'x': - 0.4967,
+				'y': 0.7555,
+				'z': 0.4272
 			},
 			'orthogVtr': {
-				'x': 0.3332,
-				'y': - 0.8911,
-				'z': 0.308
+				'x': 0.0255,
+				'y': 0.5048,
+				'z': - 0.8629
 			},
 			'minZoom': 0.5
 		}
@@ -10902,139 +10902,14 @@ let allStars =
 		'serialNo': 289,
 		'label': {
 			'vtr': {
-				'x': 0.3432,
-				'y': 0.7836,
-				'z': - 0.5179
+				'x': 0.7373,
+				'y': 0.3606,
+				'z': - 0.5712
 			},
 			'orthogVtr': {
-				'x': 0.8135,
-				'y': - 0.5236,
-				'z': - 0.2531
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 332.77,
-		'latitude': 6.28,
-		'magnitude': 3.52,
-		'b_v': 0.09,
-		'letter': 'theta',
-		'constell': 'Peg',
-		'desigNo': '26',
-		'bsNo': '8450',
-		'main': true,
-		'serialNo': 290,
-		'label': {
-			'vtr': {
-				'x': - 0.265,
-				'y': 0.9183,
-				'z': 0.294
-			},
-			'orthogVtr': {
-				'x': 0.3855,
-				'y': 0.3804,
-				'z': - 0.8406
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 284.69,
-		'latitude': - 21.08,
-		'magnitude': 3.52,
-		'b_v': 1.15,
-		'letter': 'xi^2',
-		'constell': 'Sgr',
-		'desigNo': '37',
-		'bsNo': '7150',
-		'main': false,
-		'serialNo': 291,
-		'label': {
-			'vtr': {
-				'x': - 0.0993,
-				'y': 0.9152,
-				'z': 0.3907
-			},
-			'orthogVtr': {
-				'x': 0.9665,
-				'y': 0.182,
-				'z': - 0.1808
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 149.37,
-		'latitude': - 54.65,
-		'magnitude': 3.52,
-		'b_v': - 0.07,
-		'letter': 'phi',
-		'constell': 'Vel',
-		'desigNo': '',
-		'bsNo': '3940',
-		'main': true,
-		'serialNo': 292,
-		'label': {
-			'vtr': {
-				'x': - 0.7877,
-				'y': 0.5675,
-				'z': - 0.2397
-			},
-			'orthogVtr': {
-				'x': - 0.3628,
-				'y': - 0.1129,
-				'z': 0.925
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 145.52,
-		'latitude': 9.81,
-		'magnitude': 3.52,
-		'b_v': 0.52,
-		'letter': 'omicron',
-		'constell': 'Leo',
-		'desigNo': '14',
-		'bsNo': '3852',
-		'main': false,
-		'serialNo': 293,
-		'label': {
-			'vtr': {
-				'x': 0.5278,
-				'y': - 0.1922,
-				'z': - 0.8273
-			},
-			'orthogVtr': {
-				'x': 0.2482,
-				'y': 0.9664,
-				'z': - 0.0662
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 282.68,
-		'latitude': 33.38,
-		'magnitude': 3.52,
-		'b_v': 0,
-		'letter': 'beta',
-		'constell': 'Lyr',
-		'desigNo': '10',
-		'bsNo': '7106',
-		'main': true,
-		'serialNo': 294,
-		'label': {
-			'vtr': {
-				'x': 0.4849,
-				'y': - 0.7715,
-				'z': 0.4119
-			},
-			'orthogVtr': {
-				'x': - 0.8551,
-				'y': - 0.3196,
-				'z': 0.4082
+				'x': 0.4858,
+				'y': - 0.8707,
+				'z': 0.0773
 			},
 			'minZoom': 0.5
 		}
@@ -11049,7 +10924,7 @@ let allStars =
 		'desigNo': '23',
 		'bsNo': '1136',
 		'main': true,
-		'serialNo': 295,
+		'serialNo': 290,
 		'label': {
 			'vtr': {
 				'x': - 0.5197,
@@ -11060,6 +10935,131 @@ let allStars =
 				'x': - 0.653,
 				'y': - 0.697,
 				'z': - 0.2963
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 145.52,
+		'latitude': 9.81,
+		'magnitude': 3.52,
+		'b_v': 0.52,
+		'letter': 'omicron',
+		'constell': 'Leo',
+		'desigNo': '14',
+		'bsNo': '3852',
+		'main': false,
+		'serialNo': 291,
+		'label': {
+			'vtr': {
+				'x': 0.4693,
+				'y': - 0.3771,
+				'z': - 0.7985
+			},
+			'orthogVtr': {
+				'x': 0.3464,
+				'y': 0.9104,
+				'z': - 0.2263
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 282.68,
+		'latitude': 33.38,
+		'magnitude': 3.52,
+		'b_v': 0,
+		'letter': 'beta',
+		'constell': 'Lyr',
+		'desigNo': '10',
+		'bsNo': '7106',
+		'main': true,
+		'serialNo': 292,
+		'label': {
+			'vtr': {
+				'x': 0.1208,
+				'y': - 0.835,
+				'z': 0.5368
+			},
+			'orthogVtr': {
+				'x': - 0.9756,
+				'y': 0,
+				'z': 0.2195
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 332.77,
+		'latitude': 6.28,
+		'magnitude': 3.52,
+		'b_v': 0.09,
+		'letter': 'theta',
+		'constell': 'Peg',
+		'desigNo': '26',
+		'bsNo': '8450',
+		'main': true,
+		'serialNo': 293,
+		'label': {
+			'vtr': {
+				'x': - 0.4576,
+				'y': 0,
+				'z': 0.8892
+			},
+			'orthogVtr': {
+				'x': - 0.0973,
+				'y': 0.994,
+				'z': - 0.0501
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 284.69,
+		'latitude': - 21.08,
+		'magnitude': 3.52,
+		'b_v': 1.15,
+		'letter': 'xi^2',
+		'constell': 'Sgr',
+		'desigNo': '37',
+		'bsNo': '7150',
+		'main': false,
+		'serialNo': 294,
+		'label': {
+			'vtr': {
+				'x': - 0.2859,
+				'y': 0.8621,
+				'z': 0.4185
+			},
+			'orthogVtr': {
+				'x': 0.9286,
+				'y': 0.3571,
+				'z': - 0.1011
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 149.37,
+		'latitude': - 54.65,
+		'magnitude': 3.52,
+		'b_v': - 0.07,
+		'letter': 'phi',
+		'constell': 'Vel',
+		'desigNo': '',
+		'bsNo': '3940',
+		'main': true,
+		'serialNo': 295,
+		'label': {
+			'vtr': {
+				'x': - 0.3005,
+				'y': 0.4811,
+				'z': - 0.8236
+			},
+			'orthogVtr': {
+				'x': - 0.8135,
+				'y': 0.3214,
+				'z': 0.4846
 			},
 			'minZoom': 0.5
 		}
@@ -11077,14 +11077,14 @@ let allStars =
 		'serialNo': 296,
 		'label': {
 			'vtr': {
-				'x': 0.7969,
-				'y': 0.3778,
-				'z': - 0.4714
+				'x': 0.3986,
+				'y': 0.9122,
+				'z': - 0.095
 			},
 			'orthogVtr': {
-				'x': - 0.2331,
-				'y': 0.9122,
-				'z': 0.337
+				'x': - 0.7283,
+				'y': 0.3778,
+				'z': 0.5717
 			},
 			'minZoom': 0.5
 		}
@@ -11103,39 +11103,14 @@ let allStars =
 		'serialNo': 297,
 		'label': {
 			'vtr': {
-				'x': 0.4078,
-				'y': 0.7851,
-				'z': 0.4661
+				'x': - 0.8046,
+				'y': - 0.3614,
+				'z': - 0.4712
 			},
 			'orthogVtr': {
-				'x': - 0.8379,
-				'y': 0.5246,
-				'z': - 0.1505
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 264.65,
-		'latitude': - 15.41,
-		'magnitude': 3.54,
-		'b_v': 0.26,
-		'letter': 'xi',
-		'constell': 'Ser',
-		'desigNo': '55',
-		'bsNo': '6561',
-		'main': true,
-		'serialNo': 298,
-		'label': {
-			'vtr': {
-				'x': - 0.9813,
-				'y': 0.1881,
-				'z': - 0.0398
-			},
-			'orthogVtr': {
-				'x': 0.1699,
-				'y': 0.9455,
-				'z': 0.2777
+				'x': 0.4702,
+				'y': - 0.8724,
+				'z': - 0.1338
 			},
 			'minZoom': 0.5
 		}
@@ -11150,17 +11125,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4450',
 		'main': true,
-		'serialNo': 299,
+		'serialNo': 298,
 		'label': {
 			'vtr': {
-				'x': - 0.5003,
+				'x': - 0.374,
 				'y': 0.7055,
-				'z': 0.5019
+				'z': - 0.602
 			},
 			'orthogVtr': {
-				'x': 0.1975,
-				'y': - 0.4714,
-				'z': 0.8595
+				'x': - 0.3866,
+				'y': 0.4714,
+				'z': 0.7926
 			},
 			'minZoom': 0.5
 		}
@@ -11175,92 +11150,42 @@ let allStars =
 		'desigNo': '32',
 		'bsNo': '5881',
 		'main': true,
+		'serialNo': 299,
+		'label': {
+			'vtr': {
+				'x': - 0.7679,
+				'y': - 0.382,
+				'z': - 0.5143
+			},
+			'orthogVtr': {
+				'x': - 0.3532,
+				'y': 0.9222,
+				'z': - 0.1575
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 264.65,
+		'latitude': - 15.41,
+		'magnitude': 3.54,
+		'b_v': 0.26,
+		'letter': 'xi',
+		'constell': 'Ser',
+		'desigNo': '55',
+		'bsNo': '6561',
+		'main': true,
 		'serialNo': 300,
 		'label': {
 			'vtr': {
-				'x': - 0.822,
-				'y': - 0.1947,
-				'z': - 0.5351
+				'x': 0.2185,
+				'y': - 0.9455,
+				'z': - 0.2413
 			},
 			'orthogVtr': {
-				'x': - 0.1966,
-				'y': 0.979,
-				'z': - 0.0542
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 86.94,
-		'latitude': - 14.82,
-		'magnitude': 3.55,
-		'b_v': 0.1,
-		'letter': 'zeta',
-		'constell': 'Lep',
-		'desigNo': '14',
-		'bsNo': '1998',
-		'main': true,
-		'serialNo': 301,
-		'label': {
-			'vtr': {
-				'x': - 0.0137,
-				'y': - 0.9667,
-				'z': 0.2554
-			},
-			'orthogVtr': {
-				'x': 0.9986,
-				'y': 0,
-				'z': 0.0534
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 302.61,
-		'latitude': - 66.14,
-		'magnitude': 3.55,
-		'b_v': 0.75,
-		'letter': 'delta',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '7665',
-		'main': true,
-		'serialNo': 302,
-		'label': {
-			'vtr': {
-				'x': 0.4929,
-				'y': 0.4045,
-				'z': 0.7704
-			},
-			'orthogVtr': {
-				'x': 0.8424,
-				'y': 0,
-				'z': - 0.5389
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 215.13,
-		'latitude': - 46.14,
-		'magnitude': 3.55,
-		'b_v': - 0.18,
-		'letter': 'iota',
-		'constell': 'Lup',
-		'desigNo': '',
-		'bsNo': '5354',
-		'main': true,
-		'serialNo': 303,
-		'label': {
-			'vtr': {
-				'x': 0.6906,
-				'y': - 0.6796,
-				'z': - 0.2474
-			},
-			'orthogVtr': {
-				'x': - 0.4493,
-				'y': - 0.1352,
-				'z': - 0.8831
+				'x': - 0.9717,
+				'y': - 0.1881,
+				'z': - 0.1431
 			},
 			'minZoom': 0.5
 		}
@@ -11275,7 +11200,7 @@ let allStars =
 		'desigNo': '44',
 		'bsNo': '6927',
 		'main': true,
-		'serialNo': 304,
+		'serialNo': 301,
 		'label': {
 			'vtr': {
 				'x': - 0.9532,
@@ -11299,17 +11224,92 @@ let allStars =
 		'desigNo': '41',
 		'bsNo': '1347',
 		'main': true,
+		'serialNo': 302,
+		'label': {
+			'vtr': {
+				'x': 0.5657,
+				'y': 0.7681,
+				'z': - 0.3
+			},
+			'orthogVtr': {
+				'x': - 0.7438,
+				'y': 0.3182,
+				'z': - 0.5879
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 86.94,
+		'latitude': - 14.82,
+		'magnitude': 3.55,
+		'b_v': 0.1,
+		'letter': 'zeta',
+		'constell': 'Lep',
+		'desigNo': '14',
+		'bsNo': '1998',
+		'main': true,
+		'serialNo': 303,
+		'label': {
+			'vtr': {
+				'x': 0.5661,
+				'y': 0.8038,
+				'z': - 0.1827
+			},
+			'orthogVtr': {
+				'x': - 0.8227,
+				'y': 0.5371,
+				'z': - 0.1863
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 215.13,
+		'latitude': - 46.14,
+		'magnitude': 3.55,
+		'b_v': - 0.18,
+		'letter': 'iota',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5354',
+		'main': true,
+		'serialNo': 304,
+		'label': {
+			'vtr': {
+				'x': 0.1706,
+				'y': - 0.5761,
+				'z': - 0.7994
+			},
+			'orthogVtr': {
+				'x': - 0.8061,
+				'y': 0.385,
+				'z': - 0.4495
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 302.61,
+		'latitude': - 66.14,
+		'magnitude': 3.55,
+		'b_v': 0.75,
+		'letter': 'delta',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '7665',
+		'main': true,
 		'serialNo': 305,
 		'label': {
 			'vtr': {
-				'x': 0.4097,
-				'y': 0.8154,
-				'z': - 0.409
+				'x': 0.3191,
+				'y': 0.3967,
+				'z': 0.8607
 			},
 			'orthogVtr': {
-				'x': - 0.8398,
-				'y': 0.1622,
-				'z': - 0.518
+				'x': 0.9223,
+				'y': 0.0789,
+				'z': - 0.3783
 			},
 			'minZoom': 0.5
 		}
@@ -11327,14 +11327,14 @@ let allStars =
 		'serialNo': 306,
 		'label': {
 			'vtr': {
-				'x': - 0.1695,
-				'y': - 0.6989,
-				'z': - 0.6948
+				'x': - 0.0574,
+				'y': 0.1928,
+				'z': - 0.9796
 			},
 			'orthogVtr': {
-				'x': - 0.0443,
-				'y': - 0.6989,
-				'z': 0.7138
+				'x': - 0.1656,
+				'y': - 0.9694,
+				'z': - 0.1811
 			},
 			'minZoom': 0.5
 		}
@@ -11352,14 +11352,39 @@ let allStars =
 		'serialNo': 307,
 		'label': {
 			'vtr': {
-				'x': - 0.0566,
-				'y': 0.6834,
-				'z': - 0.7278
+				'x': - 0.2142,
+				'y': 0.9479,
+				'z': - 0.2356
 			},
 			'orthogVtr': {
-				'x': - 0.3009,
-				'y': 0.6834,
-				'z': 0.6651
+				'x': - 0.2188,
+				'y': 0.1886,
+				'z': 0.9574
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 34.28,
+		'latitude': - 51.43,
+		'magnitude': 3.56,
+		'b_v': - 0.12,
+		'letter': 'phi',
+		'constell': 'Eri',
+		'desigNo': '',
+		'bsNo': '674',
+		'main': true,
+		'serialNo': 308,
+		'label': {
+			'vtr': {
+				'x': - 0.1094,
+				'y': 0.3464,
+				'z': - 0.9317
+			},
+			'orthogVtr': {
+				'x': - 0.8501,
+				'y': - 0.5184,
+				'z': - 0.0929
 			},
 			'minZoom': 0.5
 		}
@@ -11374,7 +11399,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6252',
 		'main': true,
-		'serialNo': 308,
+		'serialNo': 309,
 		'label': {
 			'vtr': {
 				'x': 0.8178,
@@ -11390,26 +11415,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 34.28,
-		'latitude': - 51.43,
-		'magnitude': 3.56,
-		'b_v': - 0.12,
-		'letter': 'phi',
-		'constell': 'Eri',
-		'desigNo': '',
-		'bsNo': '674',
+		'longitude': 218.15,
+		'latitude': 30.3,
+		'magnitude': 3.57,
+		'b_v': 1.3,
+		'letter': 'rho',
+		'constell': 'Boo',
+		'desigNo': '25',
+		'bsNo': '5429',
 		'main': true,
-		'serialNo': 309,
+		'serialNo': 310,
 		'label': {
 			'vtr': {
-				'x': - 0.8124,
-				'y': - 0.576,
-				'z': 0.0906
+				'x': 0.5096,
+				'y': 0.8468,
+				'z': - 0.1523
 			},
 			'orthogVtr': {
-				'x': 0.2731,
-				'y': - 0.2386,
-				'z': 0.9319
+				'x': 0.5284,
+				'y': - 0.1684,
+				'z': 0.8321
 			},
 			'minZoom': 0.5
 		}
@@ -11424,42 +11449,17 @@ let allStars =
 		'desigNo': '77',
 		'bsNo': '2985',
 		'main': true,
-		'serialNo': 310,
-		'label': {
-			'vtr': {
-				'x': - 0.5121,
-				'y': - 0.8417,
-				'z': - 0.1712
-			},
-			'orthogVtr': {
-				'x': 0.7576,
-				'y': - 0.3486,
-				'z': - 0.5519
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 136.2,
-		'latitude': 47.09,
-		'magnitude': 3.57,
-		'b_v': 0.01,
-		'letter': 'kappa',
-		'constell': 'UMa',
-		'desigNo': '12',
-		'bsNo': '3594',
-		'main': true,
 		'serialNo': 311,
 		'label': {
 			'vtr': {
-				'x': - 0.4372,
-				'y': 0.2605,
-				'z': 0.8608
+				'x': - 0.65,
+				'y': - 0.7575,
+				'z': - 0.0603
 			},
 			'orthogVtr': {
-				'x': - 0.7533,
-				'y': - 0.629,
-				'z': - 0.1921
+				'x': 0.6431,
+				'y': - 0.5061,
+				'z': - 0.5747
 			},
 			'minZoom': 0.5
 		}
@@ -11477,64 +11477,39 @@ let allStars =
 		'serialNo': 312,
 		'label': {
 			'vtr': {
-				'x': - 0.8125,
-				'y': 0.5697,
-				'z': - 0.1233
+				'x': - 0.8324,
+				'y': 0.1572,
+				'z': - 0.5314
 			},
 			'orthogVtr': {
-				'x': 0.2823,
-				'y': 0.5697,
-				'z': 0.7718
+				'x': - 0.2167,
+				'y': 0.7902,
+				'z': 0.5732
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 218.15,
-		'latitude': 30.3,
+		'longitude': 136.2,
+		'latitude': 47.09,
 		'magnitude': 3.57,
-		'b_v': 1.3,
-		'letter': 'rho',
-		'constell': 'Boo',
-		'desigNo': '25',
-		'bsNo': '5429',
+		'b_v': 0.01,
+		'letter': 'kappa',
+		'constell': 'UMa',
+		'desigNo': '12',
+		'bsNo': '3594',
 		'main': true,
 		'serialNo': 313,
 		'label': {
 			'vtr': {
-				'x': 0.7173,
-				'y': 0.6105,
-				'z': 0.3357
+				'x': - 0.6921,
+				'y': 0,
+				'z': 0.7218
 			},
 			'orthogVtr': {
-				'x': 0.1562,
-				'y': - 0.6105,
-				'z': 0.7764
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 109.77,
-		'latitude': 16.51,
-		'magnitude': 3.58,
-		'b_v': 0.11,
-		'letter': 'lambda',
-		'constell': 'Gem',
-		'desigNo': '54',
-		'bsNo': '2763',
-		'main': true,
-		'serialNo': 314,
-		'label': {
-			'vtr': {
-				'x': - 0.4429,
-				'y': 0.7972,
-				'z': 0.4103
-			},
-			'orthogVtr': {
-				'x': - 0.8359,
-				'y': - 0.5327,
-				'z': 0.1327
+				'x': - 0.5286,
+				'y': - 0.6808,
+				'z': - 0.5069
 			},
 			'minZoom': 0.5
 		}
@@ -11549,7 +11524,7 @@ let allStars =
 		'desigNo': '6',
 		'bsNo': '7754',
 		'main': true,
-		'serialNo': 315,
+		'serialNo': 314,
 		'label': {
 			'vtr': {
 				'x': 0.7118,
@@ -11565,28 +11540,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 79.61,
-		'latitude': - 6.83,
-		'magnitude': 3.59,
-		'b_v': - 0.12,
-		'letter': 'tau',
-		'constell': 'Ori',
-		'desigNo': '20',
-		'bsNo': '1735',
-		'main': false,
-		'serialNo': 316,
+		'longitude': 109.77,
+		'latitude': 16.51,
+		'magnitude': 3.58,
+		'b_v': 0.11,
+		'letter': 'lambda',
+		'constell': 'Gem',
+		'desigNo': '54',
+		'bsNo': '2763',
+		'main': true,
+		'serialNo': 315,
 		'label': {
 			'vtr': {
-				'x': 0.5643,
-				'y': 0.8256,
-				'z': 0.0029
+				'x': - 0.2713,
+				'y': 0.8858,
+				'z': 0.3765
 			},
 			'orthogVtr': {
-				'x': - 0.8059,
-				'y': 0.5516,
-				'z': - 0.2149
+				'x': - 0.9062,
+				'y': - 0.3669,
+				'z': 0.2102
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -11598,17 +11573,42 @@ let allStars =
 		'desigNo': '51',
 		'bsNo': '464',
 		'main': true,
+		'serialNo': 316,
+		'label': {
+			'vtr': {
+				'x': 0.126,
+				'y': 0.2525,
+				'z': 0.9594
+			},
+			'orthogVtr': {
+				'x': - 0.7907,
+				'y': 0.6095,
+				'z': - 0.0566
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 185.58,
+		'latitude': - 60.5,
+		'magnitude': 3.59,
+		'b_v': 1.39,
+		'letter': 'epsilon',
+		'constell': 'Cru',
+		'desigNo': '',
+		'bsNo': '4700',
+		'main': true,
 		'serialNo': 317,
 		'label': {
 			'vtr': {
-				'x': 0.544,
-				'y': - 0.1287,
-				'z': 0.8291
+				'x': - 0.2417,
+				'y': 0.1884,
+				'z': 0.9519
 			},
 			'orthogVtr': {
-				'x': - 0.5875,
-				'y': 0.6471,
-				'z': 0.486
+				'x': 0.8375,
+				'y': - 0.4549,
+				'z': 0.3027
 			},
 			'minZoom': 0.5
 		}
@@ -11626,41 +11626,41 @@ let allStars =
 		'serialNo': 318,
 		'label': {
 			'vtr': {
-				'x': - 0.4046,
-				'y': - 0.8539,
-				'z': 0.3272
+				'x': - 0.5749,
+				'y': - 0.7685,
+				'z': 0.2809
 			},
 			'orthogVtr': {
-				'x': 0.9125,
-				'y': - 0.3537,
-				'z': 0.2054
+				'x': 0.8161,
+				'y': - 0.5135,
+				'z': 0.2653
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 185.58,
-		'latitude': - 60.5,
+		'longitude': 79.61,
+		'latitude': - 6.83,
 		'magnitude': 3.59,
-		'b_v': 1.39,
-		'letter': 'epsilon',
-		'constell': 'Cru',
-		'desigNo': '',
-		'bsNo': '4700',
-		'main': true,
+		'b_v': - 0.12,
+		'letter': 'tau',
+		'constell': 'Ori',
+		'desigNo': '20',
+		'bsNo': '1735',
+		'main': false,
 		'serialNo': 319,
 		'label': {
 			'vtr': {
-				'x': - 0.8686,
-				'y': 0.483,
-				'z': - 0.1112
+				'x': 0.3962,
+				'y': 0.9173,
+				'z': - 0.0391
 			},
 			'orthogVtr': {
-				'x': - 0.0736,
-				'y': 0.0961,
-				'z': 0.9926
+				'x': - 0.9005,
+				'y': 0.38,
+				'z': - 0.2114
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -11701,64 +11701,14 @@ let allStars =
 		'serialNo': 321,
 		'label': {
 			'vtr': {
-				'x': - 0.2842,
-				'y': - 0.4521,
-				'z': - 0.8455
+				'x': - 0.768,
+				'y': - 0.2719,
+				'z': - 0.5799
 			},
 			'orthogVtr': {
-				'x': - 0.957,
-				'y': 0.1873,
-				'z': 0.2215
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 234.52,
-		'latitude': - 28.19,
-		'magnitude': 3.6,
-		'b_v': 1.36,
-		'letter': 'upsilon',
-		'constell': 'Lib',
-		'desigNo': '39',
-		'bsNo': '5794',
-		'main': true,
-		'serialNo': 322,
-		'label': {
-			'vtr': {
-				'x': - 0.8143,
-				'y': 0,
-				'z': - 0.5804
-			},
-			'orthogVtr': {
-				'x': - 0.2742,
-				'y': 0.8814,
-				'z': 0.3847
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 142.85,
-		'latitude': - 40.54,
-		'magnitude': 3.6,
-		'b_v': 0.37,
-		'letter': 'psi',
-		'constell': 'Vel',
-		'desigNo': '',
-		'bsNo': '3786',
-		'main': true,
-		'serialNo': 323,
-		'label': {
-			'vtr': {
-				'x': - 0.4912,
-				'y': - 0.1483,
-				'z': 0.8583
-			},
-			'orthogVtr': {
-				'x': 0.6259,
-				'y': - 0.7454,
-				'z': 0.2295
+				'x': - 0.6379,
+				'y': 0.4069,
+				'z': 0.6539
 			},
 			'minZoom': 0.5
 		}
@@ -11773,17 +11723,67 @@ let allStars =
 		'desigNo': '45',
 		'bsNo': '402',
 		'main': true,
+		'serialNo': 322,
+		'label': {
+			'vtr': {
+				'x': 0.3806,
+				'y': 0.1931,
+				'z': 0.9043
+			},
+			'orthogVtr': {
+				'x': 0.0581,
+				'y': 0.971,
+				'z': - 0.2318
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 103.49,
+		'latitude': 33.94,
+		'magnitude': 3.6,
+		'b_v': 0.1,
+		'letter': 'theta',
+		'constell': 'Gem',
+		'desigNo': '34',
+		'bsNo': '2540',
+		'main': true,
+		'serialNo': 323,
+		'label': {
+			'vtr': {
+				'x': 0.1302,
+				'y': 0.8296,
+				'z': 0.5429
+			},
+			'orthogVtr': {
+				'x': - 0.9724,
+				'y': 0,
+				'z': 0.2333
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 234.52,
+		'latitude': - 28.19,
+		'magnitude': 3.6,
+		'b_v': 1.36,
+		'letter': 'upsilon',
+		'constell': 'Lib',
+		'desigNo': '39',
+		'bsNo': '5794',
+		'main': true,
 		'serialNo': 324,
 		'label': {
 			'vtr': {
-				'x': 0.1632,
-				'y': - 0.7001,
-				'z': 0.6952
+				'x': - 0.8522,
+				'y': 0.1719,
+				'z': - 0.4942
 			},
 			'orthogVtr': {
-				'x': 0.3487,
-				'y': 0.7001,
-				'z': 0.6231
+				'x': - 0.1101,
+				'y': 0.8645,
+				'z': 0.4905
 			},
 			'minZoom': 0.5
 		}
@@ -11801,64 +11801,63 @@ let allStars =
 		'serialNo': 325,
 		'label': {
 			'vtr': {
-				'x': 0.5084,
-				'y': 0.2304,
-				'z': - 0.8297
-			},
-			'orthogVtr': {
 				'x': - 0.7684,
 				'y': 0.5563,
 				'z': - 0.3164
 			},
+			'orthogVtr': {
+				'x': - 0.5084,
+				'y': - 0.2304,
+				'z': 0.8297
+			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 103.49,
-		'latitude': 33.94,
+		'longitude': 142.85,
+		'latitude': - 40.54,
 		'magnitude': 3.6,
-		'b_v': 0.1,
-		'letter': 'theta',
-		'constell': 'Gem',
-		'desigNo': '34',
-		'bsNo': '2540',
+		'b_v': 0.37,
+		'letter': 'psi',
+		'constell': 'Vel',
+		'desigNo': '',
+		'bsNo': '3786',
 		'main': true,
 		'serialNo': 326,
 		'label': {
 			'vtr': {
-				'x': 0.3174,
-				'y': 0.8137,
-				'z': 0.487
+				'x': - 0.3597,
+				'y': - 0.2908,
+				'z': 0.8866
 			},
 			'orthogVtr': {
-				'x': - 0.9283,
-				'y': 0.1619,
-				'z': 0.3347
+				'x': 0.7097,
+				'y': - 0.7021,
+				'z': 0.0576
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 266.86,
-		'latitude': - 64.73,
+		'longitude': 42.75,
+		'latitude': 27.33,
 		'magnitude': 3.61,
-		'b_v': 1.16,
-		'letter': 'eta',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '6582',
+		'b_v': - 0.1,
+		'constell': 'Ari',
+		'desigNo': '41',
+		'bsNo': '838',
 		'main': true,
 		'serialNo': 327,
 		'label': {
 			'vtr': {
-				'x': - 0.3363,
-				'y': - 0.3944,
-				'z': - 0.8552
+				'x': - 0.7561,
+				'y': 0.34,
+				'z': - 0.5592
 			},
 			'orthogVtr': {
-				'x': - 0.9414,
-				'y': 0.1634,
-				'z': 0.2949
+				'x': 0.0517,
+				'y': - 0.8208,
+				'z': - 0.5689
 			},
 			'minZoom': 0.5
 		}
@@ -11876,14 +11875,14 @@ let allStars =
 		'serialNo': 328,
 		'label': {
 			'vtr': {
-				'x': - 0.187,
-				'y': - 0.6905,
-				'z': 0.6987
+				'x': - 0.2728,
+				'y': - 0.5425,
+				'z': 0.7945
 			},
 			'orthogVtr': {
-				'x': 0.4581,
-				'y': - 0.6905,
-				'z': - 0.5598
+				'x': 0.4128,
+				'y': - 0.8119,
+				'z': - 0.4127
 			},
 			'minZoom': 0.5
 		}
@@ -11901,38 +11900,39 @@ let allStars =
 		'serialNo': 329,
 		'label': {
 			'vtr': {
-				'x': 0.839,
-				'y': - 0.2227,
-				'z': 0.4965
+				'x': 0.4465,
+				'y': - 0.0615,
+				'z': 0.8927
 			},
 			'orthogVtr': {
-				'x': 0.452,
-				'y': - 0.2227,
-				'z': - 0.8638
+				'x': 0.842,
+				'y': - 0.3089,
+				'z': - 0.4424
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 42.75,
-		'latitude': 27.33,
+		'longitude': 266.86,
+		'latitude': - 64.73,
 		'magnitude': 3.61,
-		'b_v': - 0.1,
-		'constell': 'Ari',
-		'desigNo': '41',
-		'bsNo': '838',
+		'b_v': 1.16,
+		'letter': 'eta',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '6582',
 		'main': true,
 		'serialNo': 330,
 		'label': {
 			'vtr': {
-				'x': - 0.7561,
-				'y': 0.34,
-				'z': - 0.5592
+				'x': 0.0495,
+				'y': - 0.4269,
+				'z': - 0.9029
 			},
 			'orthogVtr': {
-				'x': 0.0517,
-				'y': - 0.8208,
-				'z': - 0.5689
+				'x': - 0.9985,
+				'y': 0,
+				'z': - 0.0548
 			},
 			'minZoom': 0.5
 		}
@@ -11950,14 +11950,14 @@ let allStars =
 		'serialNo': 331,
 		'label': {
 			'vtr': {
-				'x': 0.7477,
-				'y': 0.1926,
-				'z': 0.6355
+				'x': 0.6847,
+				'y': 0.3779,
+				'z': 0.6232
 			},
 			'orthogVtr': {
-				'x': - 0.2491,
-				'y': 0.9685,
-				'z': - 0.0004
+				'x': - 0.3902,
+				'y': 0.9123,
+				'z': - 0.1244
 			},
 			'minZoom': 0.5
 		}
@@ -11975,39 +11975,14 @@ let allStars =
 		'serialNo': 332,
 		'label': {
 			'vtr': {
-				'x': - 0.5092,
-				'y': 0.682,
-				'z': - 0.5249
+				'x': 0.3701,
+				'y': - 0.144,
+				'z': - 0.9178
 			},
 			'orthogVtr': {
-				'x': 0.4786,
-				'y': - 0.2825,
-				'z': - 0.8313
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 57.55,
-		'latitude': 24.11,
-		'magnitude': 3.62,
-		'b_v': - 0.07,
-		'constell': 'Tau',
-		'desigNo': '27',
-		'labelAngle': 135,
-		'bsNo': '1178',
-		'main': true,
-		'serialNo': 333,
-		'label': {
-			'vtr': {
-				'x': - 0.8234,
-				'y': 0.5071,
-				'z': - 0.2546
-			},
-			'orthogVtr': {
-				'x': - 0.2866,
-				'y': - 0.7589,
-				'z': - 0.5847
+				'x': 0.5928,
+				'y': - 0.724,
+				'z': 0.3527
 			},
 			'minZoom': 0.5
 		}
@@ -12022,7 +11997,7 @@ let allStars =
 		'desigNo': '99',
 		'bsNo': '437',
 		'main': true,
-		'serialNo': 334,
+		'serialNo': 333,
 		'label': {
 			'vtr': {
 				'x': 0.4624,
@@ -12047,7 +12022,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6271',
 		'main': true,
-		'serialNo': 335,
+		'serialNo': 334,
 		'label': {
 			'vtr': {
 				'x': - 0.8165,
@@ -12058,6 +12033,31 @@ let allStars =
 				'x': - 0.54,
 				'y': 0.6824,
 				'z': 0.4928
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 57.55,
+		'latitude': 24.11,
+		'magnitude': 3.62,
+		'b_v': - 0.07,
+		'constell': 'Tau',
+		'desigNo': '27',
+		'labelAngle': 135,
+		'bsNo': '1178',
+		'main': true,
+		'serialNo': 335,
+		'label': {
+			'vtr': {
+				'x': - 0.8234,
+				'y': 0.5071,
+				'z': - 0.2546
+			},
+			'orthogVtr': {
+				'x': - 0.2866,
+				'y': - 0.7589,
+				'z': - 0.5847
 			},
 			'minZoom': 0.5
 		}
@@ -12074,14 +12074,14 @@ let allStars =
 		'serialNo': 336,
 		'label': {
 			'vtr': {
-				'x': 0.9315,
-				'y': - 0.1537,
-				'z': - 0.3296
+				'x': 0.7256,
+				'y': - 0.6551,
+				'z': 0.2107
 			},
 			'orthogVtr': {
-				'x': - 0.0946,
-				'y': 0.7728,
-				'z': - 0.6276
+				'x': 0.5918,
+				'y': 0.4377,
+				'z': - 0.6769
 			},
 			'minZoom': 1.5
 		}
@@ -12099,14 +12099,14 @@ let allStars =
 		'serialNo': 337,
 		'label': {
 			'vtr': {
-				'x': - 0.7959,
-				'y': 0.3272,
-				'z': 0.5094
+				'x': 0.237,
+				'y': - 0.0768,
+				'z': - 0.9685
 			},
 			'orthogVtr': {
-				'x': 0.4607,
-				'y': - 0.2186,
-				'z': 0.8602
+				'x': - 0.8886,
+				'y': 0.3859,
+				'z': - 0.2481
 			},
 			'minZoom': 0.5
 		}
@@ -12125,14 +12125,14 @@ let allStars =
 		'serialNo': 338,
 		'label': {
 			'vtr': {
-				'x': - 0.7706,
-				'y': 0,
-				'z': 0.6373
+				'x': 0.4439,
+				'y': - 0.8938,
+				'z': - 0.0637
 			},
 			'orthogVtr': {
-				'x': - 0.1613,
-				'y': 0.9674,
-				'z': - 0.195
+				'x': - 0.6502,
+				'y': - 0.3702,
+				'z': 0.6634
 			},
 			'minZoom': 0.5
 		}
@@ -12163,30 +12163,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 143.22,
-		'latitude': 62.98,
-		'magnitude': 3.65,
-		'b_v': 0.36,
-		'constell': 'UMa',
-		'desigNo': '23',
-		'bsNo': '3757',
-		'main': true,
-		'serialNo': 340,
-		'label': {
-			'vtr': {
-				'x': - 0.0812,
-				'y': - 0.3212,
-				'z': - 0.9435
-			},
-			'orthogVtr': {
-				'x': 0.9279,
-				'y': 0.3212,
-				'z': - 0.1892
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 272,
 		'latitude': - 50.09,
 		'magnitude': 3.65,
@@ -12196,17 +12172,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6743',
 		'main': true,
+		'serialNo': 340,
+		'label': {
+			'vtr': {
+				'x': 0.6877,
+				'y': - 0.4537,
+				'z': - 0.5667
+			},
+			'orthogVtr': {
+				'x': - 0.7256,
+				'y': - 0.4537,
+				'z': - 0.5174
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 236.75,
+		'latitude': 15.37,
+		'magnitude': 3.65,
+		'b_v': 0.07,
+		'letter': 'beta',
+		'constell': 'Ser',
+		'desigNo': '28',
+		'bsNo': '5867',
+		'main': true,
 		'serialNo': 341,
 		'label': {
 			'vtr': {
-				'x': - 0.6877,
-				'y': 0.4537,
-				'z': 0.5667
+				'x': 0.1858,
+				'y': - 0.8908,
+				'z': 0.4146
 			},
 			'orthogVtr': {
-				'x': 0.7256,
-				'y': 0.4537,
-				'z': 0.5174
+				'x': - 0.8282,
+				'y': - 0.369,
+				'z': - 0.4217
 			},
 			'minZoom': 0.5
 		}
@@ -12225,39 +12226,38 @@ let allStars =
 		'serialNo': 342,
 		'label': {
 			'vtr': {
-				'x': 0.2427,
-				'y': 0.8895,
-				'z': 0.387
+				'x': 0.1133,
+				'y': - 0.9628,
+				'z': - 0.2452
 			},
 			'orthogVtr': {
-				'x': - 0.882,
-				'y': 0.3685,
-				'z': - 0.2937
+				'x': 0.9078,
+				'y': 0,
+				'z': 0.4195
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 236.75,
-		'latitude': 15.37,
+		'longitude': 143.22,
+		'latitude': 62.98,
 		'magnitude': 3.65,
-		'b_v': 0.07,
-		'letter': 'beta',
-		'constell': 'Ser',
-		'desigNo': '28',
-		'bsNo': '5867',
+		'b_v': 0.36,
+		'constell': 'UMa',
+		'desigNo': '23',
+		'bsNo': '3757',
 		'main': true,
 		'serialNo': 343,
 		'label': {
 			'vtr': {
-				'x': - 0.8486,
-				'y': - 0.1881,
-				'z': - 0.4945
+				'x': - 0.2606,
+				'y': - 0.3777,
+				'z': - 0.8885
 			},
 			'orthogVtr': {
-				'x': - 0.0206,
-				'y': 0.9457,
-				'z': - 0.3244
+				'x': 0.8942,
+				'y': 0.2524,
+				'z': - 0.3696
 			},
 			'minZoom': 0.5
 		}
@@ -12276,14 +12276,14 @@ let allStars =
 		'serialNo': 344,
 		'label': {
 			'vtr': {
-				'x': - 0.298,
-				'y': - 0.8742,
-				'z': 0.3834
+				'x': - 0.769,
+				'y': - 0.6182,
+				'z': - 0.1629
 			},
 			'orthogVtr': {
-				'x': - 0.7895,
-				'y': 0,
-				'z': - 0.6137
+				'x': - 0.3475,
+				'y': 0.6182,
+				'z': - 0.7051
 			},
 			'minZoom': 0.5
 		}
@@ -12301,39 +12301,14 @@ let allStars =
 		'serialNo': 345,
 		'label': {
 			'vtr': {
-				'x': 0.747,
-				'y': 0.1692,
-				'z': 0.643
+				'x': 0.8185,
+				'y': 0,
+				'z': 0.5746
 			},
 			'orthogVtr': {
-				'x': 0.44,
-				'y': - 0.8508,
-				'z': - 0.2872
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 314.04,
-		'latitude': - 58.39,
-		'magnitude': 3.67,
-		'b_v': 1.25,
-		'letter': 'beta',
-		'constell': 'Ind',
-		'desigNo': '',
-		'bsNo': '7986',
-		'main': true,
-		'serialNo': 346,
-		'label': {
-			'vtr': {
-				'x': - 0.9269,
-				'y': - 0.3706,
-				'z': 0.0587
-			},
-			'orthogVtr': {
-				'x': - 0.0897,
-				'y': 0.3706,
-				'z': 0.9244
+				'x': 0.2858,
+				'y': - 0.8675,
+				'z': - 0.4071
 			},
 			'minZoom': 0.5
 		}
@@ -12348,17 +12323,42 @@ let allStars =
 		'desigNo': '11',
 		'bsNo': '5291',
 		'main': true,
+		'serialNo': 346,
+		'label': {
+			'vtr': {
+				'x': - 0.6546,
+				'y': - 0.4255,
+				'z': 0.6249
+			},
+			'orthogVtr': {
+				'x': - 0.6587,
+				'y': - 0.0846,
+				'z': - 0.7476
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 314.04,
+		'latitude': - 58.39,
+		'magnitude': 3.67,
+		'b_v': 1.25,
+		'letter': 'beta',
+		'constell': 'Ind',
+		'desigNo': '',
+		'bsNo': '7986',
+		'main': true,
 		'serialNo': 347,
 		'label': {
 			'vtr': {
-				'x': 0.184,
-				'y': - 0.166,
-				'z': 0.9688
+				'x': - 0.7209,
+				'y': - 0.5141,
+				'z': - 0.4648
 			},
 			'orthogVtr': {
-				'x': - 0.9102,
-				'y': - 0.4008,
-				'z': 0.1042
+				'x': - 0.5895,
+				'y': 0.1023,
+				'z': 0.8012
 			},
 			'minZoom': 0.5
 		}
@@ -12375,14 +12375,14 @@ let allStars =
 		'serialNo': 348,
 		'label': {
 			'vtr': {
-				'x': - 0.2793,
-				'y': - 0.182,
-				'z': 0.9428
+				'x': - 0.2149,
+				'y': 0,
+				'z': 0.9766
 			},
 			'orthogVtr': {
-				'x': 0.3026,
-				'y': 0.9152,
-				'z': 0.2663
+				'x': 0.3513,
+				'y': 0.9331,
+				'z': 0.0773
 			},
 			'minZoom': 0.5
 		}
@@ -12400,14 +12400,14 @@ let allStars =
 		'serialNo': 349,
 		'label': {
 			'vtr': {
-				'x': 0.8947,
-				'y': - 0.3808,
-				'z': 0.2336
+				'x': 0.6966,
+				'y': - 0.7037,
+				'z': 0.1399
 			},
 			'orthogVtr': {
-				'x': 0.3396,
-				'y': 0.9194,
-				'z': 0.1983
+				'x': 0.6561,
+				'y': 0.7037,
+				'z': 0.2726
 			},
 			'minZoom': 0.5
 		}
@@ -12425,14 +12425,14 @@ let allStars =
 		'serialNo': 350,
 		'label': {
 			'vtr': {
-				'x': - 0.6691,
-				'y': - 0.1632,
-				'z': 0.725
+				'x': - 0.827,
+				'y': 0.4646,
+				'z': 0.3166
 			},
 			'orthogVtr': {
-				'x': 0.5004,
-				'y': - 0.8202,
-				'z': 0.2772
+				'x': - 0.1193,
+				'y': - 0.6953,
+				'z': 0.7087
 			},
 			'minZoom': 0.5
 		}
@@ -12450,91 +12450,16 @@ let allStars =
 		'serialNo': 351,
 		'label': {
 			'vtr': {
-				'x': - 0.3744,
-				'y': - 0.7881,
-				'z': 0.4885
+				'x': 0.3158,
+				'y': - 0.9297,
+				'z': 0.1897
 			},
 			'orthogVtr': {
-				'x': - 0.8211,
-				'y': 0.5266,
-				'z': 0.2203
+				'x': - 0.8453,
+				'y': - 0.1849,
+				'z': 0.5012
 			},
 			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 29.16,
-		'latitude': - 51.52,
-		'magnitude': 3.69,
-		'b_v': 0.84,
-		'letter': 'chi',
-		'constell': 'Eri',
-		'desigNo': '',
-		'bsNo': '566',
-		'main': true,
-		'serialNo': 352,
-		'label': {
-			'vtr': {
-				'x': - 0.7655,
-				'y': - 0.6103,
-				'z': 0.2037
-			},
-			'orthogVtr': {
-				'x': 0.3445,
-				'y': - 0.1214,
-				'z': 0.9309
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 176.74,
-		'latitude': 47.68,
-		'magnitude': 3.69,
-		'b_v': 1.18,
-		'letter': 'chi',
-		'constell': 'UMa',
-		'desigNo': '63',
-		'bsNo': '4518',
-		'main': true,
-		'serialNo': 353,
-		'label': {
-			'vtr': {
-				'x': - 0.7038,
-				'y': - 0.622,
-				'z': 0.3432
-			},
-			'orthogVtr': {
-				'x': - 0.23,
-				'y': - 0.2576,
-				'z': - 0.9385
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 9.49,
-		'latitude': 53.99,
-		'magnitude': 3.69,
-		'b_v': - 0.2,
-		'letter': 'zeta',
-		'constell': 'Cas',
-		'desigNo': '17',
-		'bsNo': '153',
-		'main': false,
-		'serialNo': 354,
-		'label': {
-			'vtr': {
-				'x': 0.6807,
-				'y': - 0.4157,
-				'z': 0.6031
-			},
-			'orthogVtr': {
-				'x': - 0.4476,
-				'y': 0.4157,
-				'z': 0.7917
-			},
-			'minZoom': 1.5
 		}
 	},
 	{
@@ -12547,7 +12472,7 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '1612',
 		'main': true,
-		'serialNo': 355,
+		'serialNo': 352,
 		'label': {
 			'vtr': {
 				'x': 0.1598,
@@ -12563,31 +12488,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 146.43,
-		'latitude': - 62.59,
-		'magnitude': 3.69,
-		'b_v': 1.01,
-		'letter': 'lambda',
-		'constell': 'Car',
-		'desigNo': '',
-		'bsNo': '3884',
-		'main': true,
-		'serialNo': 356,
-		'label': {
-			'vtr': {
-				'x': 0.3078,
-				'y': - 0.3828,
-				'z': 0.8711
-			},
-			'orthogVtr': {
-				'x': 0.8707,
-				'y': - 0.2558,
-				'z': - 0.4201
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 325.26,
 		'latitude': - 16.58,
 		'magnitude': 3.69,
@@ -12597,17 +12497,117 @@ let allStars =
 		'desigNo': '40',
 		'bsNo': '8278',
 		'main': true,
+		'serialNo': 353,
+		'label': {
+			'vtr': {
+				'x': 0.1188,
+				'y': 0.94,
+				'z': 0.3198
+			},
+			'orthogVtr': {
+				'x': 0.6047,
+				'y': 0.187,
+				'z': - 0.7742
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 146.43,
+		'latitude': - 62.59,
+		'magnitude': 3.69,
+		'b_v': 1.01,
+		'letter': 'lambda',
+		'constell': 'Car',
+		'desigNo': '',
+		'bsNo': '3884',
+		'main': true,
+		'serialNo': 354,
+		'label': {
+			'vtr': {
+				'x': 0.132,
+				'y': - 0.3255,
+				'z': 0.9363
+			},
+			'orthogVtr': {
+				'x': 0.914,
+				'y': - 0.3255,
+				'z': - 0.2421
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 9.49,
+		'latitude': 53.99,
+		'magnitude': 3.69,
+		'b_v': - 0.2,
+		'letter': 'zeta',
+		'constell': 'Cas',
+		'desigNo': '17',
+		'bsNo': '153',
+		'main': false,
+		'serialNo': 355,
+		'label': {
+			'vtr': {
+				'x': 0.5803,
+				'y': - 0.3266,
+				'z': 0.746
+			},
+			'orthogVtr': {
+				'x': - 0.5718,
+				'y': 0.4888,
+				'z': 0.6589
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 29.16,
+		'latitude': - 51.52,
+		'magnitude': 3.69,
+		'b_v': 0.84,
+		'letter': 'chi',
+		'constell': 'Eri',
+		'desigNo': '',
+		'bsNo': '566',
+		'main': true,
+		'serialNo': 356,
+		'label': {
+			'vtr': {
+				'x': 0.0253,
+				'y': - 0.3457,
+				'z': 0.938
+			},
+			'orthogVtr': {
+				'x': 0.8391,
+				'y': 0.5174,
+				'z': 0.168
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 176.74,
+		'latitude': 47.68,
+		'magnitude': 3.69,
+		'b_v': 1.18,
+		'letter': 'chi',
+		'constell': 'UMa',
+		'desigNo': '63',
+		'bsNo': '4518',
+		'main': true,
 		'serialNo': 357,
 		'label': {
 			'vtr': {
-				'x': - 0.1216,
-				'y': 0.7969,
-				'z': 0.5917
+				'x': - 0.7038,
+				'y': - 0.622,
+				'z': 0.3432
 			},
 			'orthogVtr': {
-				'x': 0.6041,
-				'y': 0.5325,
-				'z': - 0.5929
+				'x': - 0.23,
+				'y': - 0.2576,
+				'z': - 0.9385
 			},
 			'minZoom': 0.5
 		}
@@ -12625,14 +12625,14 @@ let allStars =
 		'serialNo': 358,
 		'label': {
 			'vtr': {
-				'x': 0.3823,
-				'y': 0.9113,
-				'z': - 0.1527
+				'x': 0.2372,
+				'y': 0.9292,
+				'z': - 0.2834
 			},
 			'orthogVtr': {
-				'x': - 0.7058,
-				'y': 0.1813,
-				'z': - 0.6848
+				'x': - 0.7668,
+				'y': 0,
+				'z': - 0.6419
 			},
 			'minZoom': 0.5
 		}
@@ -12675,39 +12675,14 @@ let allStars =
 		'serialNo': 360,
 		'label': {
 			'vtr': {
-				'x': 0.0214,
-				'y': - 0.9791,
-				'z': 0.2024
+				'x': - 0.016,
+				'y': - 0.9223,
+				'z': 0.3862
 			},
 			'orthogVtr': {
-				'x': - 0.1897,
-				'y': 0.1948,
-				'z': 0.9623
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 89.3,
-		'latitude': - 14.17,
-		'magnitude': 3.71,
-		'b_v': 0.34,
-		'letter': 'eta',
-		'constell': 'Lep',
-		'desigNo': '16',
-		'bsNo': '2085',
-		'main': true,
-		'serialNo': 361,
-		'label': {
-			'vtr': {
-				'x': - 0.1921,
-				'y': 0.9509,
-				'z': - 0.2425
-			},
-			'orthogVtr': {
-				'x': - 0.9813,
-				'y': - 0.1892,
-				'z': 0.0358
+				'x': - 0.1902,
+				'y': 0.382,
+				'z': 0.9044
 			},
 			'minZoom': 0.5
 		}
@@ -12722,66 +12697,42 @@ let allStars =
 		'desigNo': '60',
 		'bsNo': '7602',
 		'main': true,
-		'serialNo': 362,
+		'serialNo': 361,
 		'label': {
 			'vtr': {
-				'x': - 0.4404,
-				'y': - 0.8262,
-				'z': 0.3513
+				'x': - 0.5797,
+				'y': - 0.7026,
+				'z': 0.4127
 			},
 			'orthogVtr': {
-				'x': - 0.7572,
-				'y': 0.5521,
-				'z': 0.349
+				'x': - 0.6568,
+				'y': 0.7026,
+				'z': 0.2738
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 118.21,
-		'latitude': - 40.62,
+		'longitude': 89.3,
+		'latitude': - 14.17,
 		'magnitude': 3.71,
-		'b_v': 1.01,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3080',
-		'main': false,
-		'serialNo': 363,
-		'label': {
-			'vtr': {
-				'x': 0.7455,
-				'y': - 0.6311,
-				'z': 0.2144
-			},
-			'orthogVtr': {
-				'x': 0.5617,
-				'y': 0.4217,
-				'z': - 0.7118
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 237.92,
-		'latitude': 4.43,
-		'magnitude': 3.71,
-		'b_v': 0.15,
-		'letter': 'epsilon',
-		'constell': 'Ser',
-		'desigNo': '37',
-		'bsNo': '5892',
+		'b_v': 0.34,
+		'letter': 'eta',
+		'constell': 'Lep',
+		'desigNo': '16',
+		'bsNo': '2085',
 		'main': true,
-		'serialNo': 364,
+		'serialNo': 362,
 		'label': {
 			'vtr': {
-				'x': 0.4366,
-				'y': - 0.829,
-				'z': 0.3495
+				'x': - 0.553,
+				'y': 0.8062,
+				'z': - 0.2103
 			},
 			'orthogVtr': {
-				'x': - 0.7273,
-				'y': - 0.5539,
-				'z': - 0.4052
+				'x': - 0.8331,
+				'y': - 0.5387,
+				'z': 0.1258
 			},
 			'minZoom': 0.5
 		}
@@ -12795,17 +12746,17 @@ let allStars =
 		'desigNo': '72',
 		'bsNo': '6771',
 		'main': true,
-		'serialNo': 365,
+		'serialNo': 363,
 		'label': {
 			'vtr': {
-				'x': - 0.5602,
-				'y': 0.8199,
-				'z': - 0.1183
+				'x': 0.3769,
+				'y': 0.911,
+				'z': - 0.1672
 			},
 			'orthogVtr': {
-				'x': 0.8276,
-				'y': 0.5478,
-				'z': - 0.122
+				'x': 0.9256,
+				'y': - 0.3774,
+				'z': 0.0305
 			},
 			'minZoom': 0.5
 		}
@@ -12820,92 +12771,66 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '1567',
 		'main': true,
+		'serialNo': 364,
+		'label': {
+			'vtr': {
+				'x': 0.1755,
+				'y': 0.9799,
+				'z': 0.095
+			},
+			'orthogVtr': {
+				'x': - 0.9441,
+				'y': 0.1949,
+				'z': - 0.2657
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 237.92,
+		'latitude': 4.43,
+		'magnitude': 3.71,
+		'b_v': 0.15,
+		'letter': 'epsilon',
+		'constell': 'Ser',
+		'desigNo': '37',
+		'bsNo': '5892',
+		'main': true,
+		'serialNo': 365,
+		'label': {
+			'vtr': {
+				'x': 0.8473,
+				'y': 0,
+				'z': 0.5311
+			},
+			'orthogVtr': {
+				'x': - 0.041,
+				'y': - 0.997,
+				'z': 0.0654
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 118.21,
+		'latitude': - 40.62,
+		'magnitude': 3.71,
+		'b_v': 1.01,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3080',
+		'main': false,
 		'serialNo': 366,
 		'label': {
 			'vtr': {
-				'x': 0.6875,
-				'y': - 0.7064,
-				'z': 0.1681
+				'x': 0.8407,
+				'y': - 0.5367,
+				'z': 0.0714
 			},
 			'orthogVtr': {
-				'x': 0.6705,
-				'y': 0.7064,
-				'z': 0.2267
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 56.48,
-		'latitude': 24.17,
-		'magnitude': 3.72,
-		'b_v': - 0.11,
-		'constell': 'Tau',
-		'desigNo': '17',
-		'labelAngle': - 50,
-		'bsNo': '1142',
-		'main': true,
-		'serialNo': 367,
-		'label': {
-			'vtr': {
-				'x': 0.8188,
-				'y': - 0.5069,
-				'z': 0.2695
-			},
-			'orthogVtr': {
-				'x': 0.2752,
-				'y': 0.7586,
-				'z': 0.5906
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 53.44,
-		'latitude': - 9.4,
-		'magnitude': 3.72,
-		'b_v': 0.88,
-		'letter': 'epsilon',
-		'constell': 'Eri',
-		'desigNo': '18',
-		'bsNo': '1084',
-		'main': true,
-		'serialNo': 368,
-		'label': {
-			'vtr': {
-				'x': 0.4992,
-				'y': - 0.6976,
-				'z': 0.514
-			},
-			'orthogVtr': {
-				'x': 0.6368,
-				'y': 0.6976,
-				'z': 0.3284
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 316.39,
-		'latitude': 44,
-		'magnitude': 3.72,
-		'b_v': 1.61,
-		'letter': 'xi',
-		'constell': 'Cyg',
-		'desigNo': '62',
-		'bsNo': '8079',
-		'main': false,
-		'serialNo': 369,
-		'label': {
-			'vtr': {
-				'x': 0.1321,
-				'y': 0.5087,
-				'z': - 0.8508
-			},
-			'orthogVtr': {
-				'x': 0.8434,
-				'y': - 0.5087,
-				'z': - 0.1732
+				'x': 0.4055,
+				'y': 0.5367,
+				'z': - 0.7399
 			},
 			'minZoom': 1.5
 		}
@@ -12920,7 +12845,7 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '2077',
 		'main': true,
-		'serialNo': 370,
+		'serialNo': 367,
 		'label': {
 			'vtr': {
 				'x': - 0.9801,
@@ -12936,6 +12861,106 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 316.39,
+		'latitude': 44,
+		'magnitude': 3.72,
+		'b_v': 1.61,
+		'letter': 'xi',
+		'constell': 'Cyg',
+		'desigNo': '62',
+		'bsNo': '8079',
+		'main': false,
+		'serialNo': 368,
+		'label': {
+			'vtr': {
+				'x': 0.8434,
+				'y': - 0.5087,
+				'z': - 0.1732
+			},
+			'orthogVtr': {
+				'x': - 0.1321,
+				'y': - 0.5087,
+				'z': 0.8508
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 53.44,
+		'latitude': - 9.4,
+		'magnitude': 3.72,
+		'b_v': 0.88,
+		'letter': 'epsilon',
+		'constell': 'Eri',
+		'desigNo': '18',
+		'bsNo': '1084',
+		'main': true,
+		'serialNo': 369,
+		'label': {
+			'vtr': {
+				'x': 0.4992,
+				'y': - 0.6976,
+				'z': 0.514
+			},
+			'orthogVtr': {
+				'x': 0.6368,
+				'y': 0.6976,
+				'z': 0.3284
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 56.48,
+		'latitude': 24.17,
+		'magnitude': 3.72,
+		'b_v': - 0.11,
+		'constell': 'Tau',
+		'desigNo': '17',
+		'labelAngle': - 50,
+		'bsNo': '1142',
+		'main': true,
+		'serialNo': 370,
+		'label': {
+			'vtr': {
+				'x': 0.8188,
+				'y': - 0.5069,
+				'z': 0.2695
+			},
+			'orthogVtr': {
+				'x': 0.2752,
+				'y': 0.7586,
+				'z': 0.5906
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 343.38,
+		'latitude': - 7.49,
+		'magnitude': 3.73,
+		'b_v': 1.63,
+		'letter': 'lambda',
+		'constell': 'Aqr',
+		'desigNo': '73',
+		'bsNo': '8698',
+		'main': true,
+		'serialNo': 371,
+		'label': {
+			'vtr': {
+				'x': - 0.2906,
+				'y': - 0.7011,
+				'z': 0.6512
+			},
+			'orthogVtr': {
+				'x': - 0.1139,
+				'y': 0.7011,
+				'z': 0.7039
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 268.46,
 		'latitude': 56.87,
 		'magnitude': 3.73,
@@ -12945,42 +12970,17 @@ let allStars =
 		'desigNo': '32',
 		'bsNo': '6688',
 		'main': true,
-		'serialNo': 371,
-		'label': {
-			'vtr': {
-				'x': 0.9848,
-				'y': 0.1066,
-				'z': - 0.137
-			},
-			'orthogVtr': {
-				'x': 0.1729,
-				'y': - 0.536,
-				'z': 0.8263
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 52.03,
-		'latitude': 9.79,
-		'magnitude': 3.73,
-		'b_v': - 0.08,
-		'letter': 'xi',
-		'constell': 'Tau',
-		'desigNo': '2',
-		'bsNo': '1038',
-		'main': true,
 		'serialNo': 372,
 		'label': {
 			'vtr': {
-				'x': - 0.6883,
-				'y': - 0.3771,
-				'z': - 0.6197
+				'x': 0.8187,
+				'y': - 0.3036,
+				'z': 0.4874
 			},
 			'orthogVtr': {
-				'x': 0.3983,
-				'y': - 0.9104,
-				'z': 0.1116
+				'x': - 0.5741,
+				'y': - 0.4544,
+				'z': 0.6811
 			},
 			'minZoom': 0.5
 		}
@@ -12998,39 +12998,39 @@ let allStars =
 		'serialNo': 373,
 		'label': {
 			'vtr': {
-				'x': 0.5615,
-				'y': 0,
-				'z': - 0.8275
+				'x': 0.9607,
+				'y': 0.203,
+				'z': 0.1894
 			},
 			'orthogVtr': {
-				'x': - 0.8073,
-				'y': - 0.2197,
-				'z': - 0.5478
+				'x': 0.2098,
+				'y': - 0.0841,
+				'z': - 0.9741
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 343.38,
-		'latitude': - 7.49,
+		'longitude': 52.03,
+		'latitude': 9.79,
 		'magnitude': 3.73,
-		'b_v': 1.63,
-		'letter': 'lambda',
-		'constell': 'Aqr',
-		'desigNo': '73',
-		'bsNo': '8698',
+		'b_v': - 0.08,
+		'letter': 'xi',
+		'constell': 'Tau',
+		'desigNo': '2',
+		'bsNo': '1038',
 		'main': true,
 		'serialNo': 374,
 		'label': {
 			'vtr': {
-				'x': 0.1783,
-				'y': 0.9724,
-				'z': - 0.1504
+				'x': - 0.5974,
+				'y': - 0.5475,
+				'z': - 0.586
 			},
 			'orthogVtr': {
-				'x': 0.2562,
-				'y': - 0.1934,
-				'z': - 0.9471
+				'x': 0.525,
+				'y': - 0.8194,
+				'z': 0.2304
 			},
 			'minZoom': 0.5
 		}
@@ -13047,14 +13047,14 @@ let allStars =
 		'serialNo': 375,
 		'label': {
 			'vtr': {
-				'x': - 0.2331,
-				'y': 0.9234,
-				'z': - 0.3049
+				'x': - 0.3899,
+				'y': - 0.8311,
+				'z': - 0.3967
 			},
 			'orthogVtr': {
-				'x': 0.6246,
-				'y': 0.3825,
-				'z': 0.6808
+				'x': - 0.5408,
+				'y': 0.5553,
+				'z': - 0.6318
 			},
 			'minZoom': 0.5
 		}
@@ -13085,31 +13085,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 245.67,
-		'latitude': 19.11,
-		'magnitude': 3.74,
-		'b_v': 0.3,
-		'letter': 'gamma',
-		'constell': 'Her',
-		'desigNo': '20',
-		'bsNo': '6095',
-		'main': true,
-		'serialNo': 377,
-		'label': {
-			'vtr': {
-				'x': 0.5489,
-				'y': - 0.6681,
-				'z': 0.5023
-			},
-			'orthogVtr': {
-				'x': - 0.7397,
-				'y': - 0.6681,
-				'z': - 0.0804
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 318.87,
 		'latitude': 38.12,
 		'magnitude': 3.74,
@@ -13119,19 +13094,44 @@ let allStars =
 		'desigNo': '65',
 		'bsNo': '8130',
 		'main': false,
-		'serialNo': 378,
+		'serialNo': 377,
 		'label': {
 			'vtr': {
+				'x': 0.2886,
+				'y': 0.4371,
+				'z': - 0.8519
+			},
+			'orthogVtr': {
 				'x': 0.752,
 				'y': - 0.6541,
 				'z': - 0.0808
 			},
-			'orthogVtr': {
-				'x': - 0.2886,
-				'y': - 0.4371,
-				'z': 0.8519
-			},
 			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 245.67,
+		'latitude': 19.11,
+		'magnitude': 3.74,
+		'b_v': 0.3,
+		'letter': 'gamma',
+		'constell': 'Her',
+		'desigNo': '20',
+		'bsNo': '6095',
+		'main': true,
+		'serialNo': 378,
+		'label': {
+			'vtr': {
+				'x': 0.2241,
+				'y': - 0.873,
+				'z': 0.4333
+			},
+			'orthogVtr': {
+				'x': - 0.8934,
+				'y': - 0.3616,
+				'z': - 0.2665
+			},
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -13147,14 +13147,14 @@ let allStars =
 		'serialNo': 379,
 		'label': {
 			'vtr': {
-				'x': - 0.9237,
-				'y': - 0.3823,
-				'z': - 0.0273
+				'x': 0.553,
+				'y': - 0.8305,
+				'z': 0.0664
 			},
 			'orthogVtr': {
-				'x': - 0.3801,
-				'y': 0.9229,
-				'z': - 0.0622
+				'x': - 0.8318,
+				'y': - 0.555,
+				'z': - 0.0146
 			},
 			'minZoom': 0.5
 		}
@@ -13171,41 +13171,16 @@ let allStars =
 		'serialNo': 380,
 		'label': {
 			'vtr': {
-				'x': - 0.7822,
-				'y': 0.1326,
-				'z': 0.6087
+				'x': - 0.6923,
+				'y': 0,
+				'z': 0.7216
 			},
 			'orthogVtr': {
-				'x': 0.384,
-				'y': - 0.6668,
-				'z': 0.6387
+				'x': 0.5292,
+				'y': - 0.6798,
+				'z': 0.5077
 			},
 			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 88.02,
-		'latitude': - 20.88,
-		'magnitude': 3.76,
-		'b_v': 0.98,
-		'letter': 'delta',
-		'constell': 'Lep',
-		'desigNo': '15',
-		'bsNo': '2035',
-		'main': true,
-		'serialNo': 381,
-		'label': {
-			'vtr': {
-				'x': - 0.1829,
-				'y': 0.9164,
-				'z': - 0.3561
-			},
-			'orthogVtr': {
-				'x': - 0.9826,
-				'y': - 0.1823,
-				'z': 0.0356
-			},
-			'minZoom': 0.5
 		}
 	},
 	{
@@ -13218,7 +13193,7 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '7420',
 		'main': false,
-		'serialNo': 382,
+		'serialNo': 381,
 		'label': {
 			'vtr': {
 				'x': - 0.7635,
@@ -13234,6 +13209,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 83.44,
+		'latitude': - 62.48,
+		'magnitude': 3.76,
+		'b_v': 0.64,
+		'letter': 'beta',
+		'constell': 'Dor',
+		'desigNo': '',
+		'bsNo': '1922',
+		'main': true,
+		'serialNo': 382,
+		'label': {
+			'vtr': {
+				'x': 0.9566,
+				'y': 0.1768,
+				'z': - 0.2316
+			},
+			'orthogVtr': {
+				'x': - 0.2866,
+				'y': 0.4269,
+				'z': - 0.8577
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 338,
 		'latitude': 50.37,
 		'magnitude': 3.76,
@@ -13246,39 +13246,39 @@ let allStars =
 		'serialNo': 383,
 		'label': {
 			'vtr': {
-				'x': 0.0728,
-				'y': 0.2441,
-				'z': - 0.967
+				'x': - 0.0853,
+				'y': 0.3544,
+				'z': - 0.9312
 			},
 			'orthogVtr': {
-				'x': 0.8031,
-				'y': - 0.5893,
-				'z': - 0.0883
+				'x': 0.8019,
+				'y': - 0.5303,
+				'z': - 0.2752
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 83.44,
-		'latitude': - 62.48,
+		'longitude': 88.02,
+		'latitude': - 20.88,
 		'magnitude': 3.76,
-		'b_v': 0.64,
-		'letter': 'beta',
-		'constell': 'Dor',
-		'desigNo': '',
-		'bsNo': '1922',
+		'b_v': 0.98,
+		'letter': 'delta',
+		'constell': 'Lep',
+		'desigNo': '15',
+		'bsNo': '2035',
 		'main': true,
 		'serialNo': 384,
 		'label': {
 			'vtr': {
-				'x': - 0.2866,
-				'y': 0.4269,
-				'z': - 0.8577
+				'x': 0.7154,
+				'y': 0.6607,
+				'z': - 0.2274
 			},
 			'orthogVtr': {
-				'x': - 0.9566,
-				'y': - 0.1768,
-				'z': 0.2316
+				'x': - 0.698,
+				'y': 0.6607,
+				'z': - 0.2763
 			},
 			'minZoom': 0.5
 		}
@@ -13296,164 +13296,14 @@ let allStars =
 		'serialNo': 385,
 		'label': {
 			'vtr': {
-				'x': 0.0845,
-				'y': - 0.9112,
-				'z': - 0.4032
+				'x': 0.2704,
+				'y': - 0.8583,
+				'z': - 0.436
 			},
 			'orthogVtr': {
-				'x': - 0.9611,
-				'y': - 0.1813,
-				'z': 0.2082
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 65.99,
-		'latitude': 17.58,
-		'magnitude': 3.77,
-		'b_v': 0.98,
-		'letter': 'delta',
-		'labelAngle': 20,
-		'constell': 'Tau',
-		'desigNo': '61',
-		'bsNo': '1373',
-		'main': true,
-		'serialNo': 386,
-		'label': {
-			'vtr': {
-				'x': 0.4053,
-				'y': 0.7926,
-				'z': 0.4555
-			},
-			'orthogVtr': {
-				'x': - 0.8278,
-				'y': 0.5296,
-				'z': - 0.185
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 84.91,
-		'latitude': - 2.59,
-		'magnitude': 3.77,
-		'b_v': - 0.19,
-		'letter': 'sigma',
-		'constell': 'Ori',
-		'desigNo': '48',
-		'bsNo': '1931',
-		'main': false,
-		'serialNo': 387,
-		'label': {
-			'vtr': {
-				'x': - 0.5567,
-				'y': - 0.8306,
-				'z': - 0.0119
-			},
-			'orthogVtr': {
-				'x': 0.826,
-				'y': - 0.555,
-				'z': 0.0988
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 126.48,
-		'latitude': - 66.2,
-		'magnitude': 3.77,
-		'b_v': 1.13,
-		'letter': 'beta',
-		'constell': 'Vol',
-		'desigNo': '',
-		'bsNo': '3347',
-		'main': true,
-		'serialNo': 388,
-		'label': {
-			'vtr': {
-				'x': - 0.3767,
-				'y': 0.3958,
-				'z': - 0.8375
-			},
-			'orthogVtr': {
-				'x': - 0.8947,
-				'y': 0.0787,
-				'z': 0.4396
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 321.92,
-		'latitude': - 22.33,
-		'magnitude': 3.77,
-		'b_v': 1,
-		'letter': 'zeta',
-		'constell': 'Cap',
-		'desigNo': '34',
-		'bsNo': '8204',
-		'main': true,
-		'serialNo': 389,
-		'label': {
-			'vtr': {
-				'x': 0.094,
-				'y': - 0.7691,
-				'z': - 0.6322
-			},
-			'orthogVtr': {
-				'x': - 0.679,
-				'y': - 0.5139,
-				'z': 0.5243
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 43,
-		'latitude': 55.97,
-		'magnitude': 3.77,
-		'b_v': 1.69,
-		'letter': 'eta',
-		'constell': 'Per',
-		'desigNo': '15',
-		'bsNo': '834',
-		'main': true,
-		'serialNo': 390,
-		'label': {
-			'vtr': {
-				'x': 0.5506,
-				'y': 0.1092,
-				'z': 0.8276
-			},
-			'orthogVtr': {
-				'x': - 0.7275,
-				'y': 0.5489,
-				'z': 0.4117
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 130.3,
-		'latitude': - 46.71,
-		'magnitude': 3.77,
-		'b_v': 0.67,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3445',
-		'main': false,
-		'serialNo': 391,
-		'label': {
-			'vtr': {
-				'x': 0.8152,
-				'y': - 0.5701,
-				'z': 0.1022
-			},
-			'orthogVtr': {
-				'x': 0.3726,
-				'y': 0.3809,
-				'z': - 0.8462
+				'x': - 0.9262,
+				'y': - 0.3555,
+				'z': 0.1255
 			},
 			'minZoom': 1.5
 		}
@@ -13468,42 +13318,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6229',
 		'main': true,
-		'serialNo': 392,
+		'serialNo': 386,
 		'label': {
 			'vtr': {
-				'x': 0.062,
-				'y': - 0.5041,
-				'z': - 0.8614
+				'x': - 0.6537,
+				'y': - 0.2856,
+				'z': - 0.7008
 			},
 			'orthogVtr': {
-				'x': - 0.9865,
-				'y': 0.1003,
-				'z': - 0.1296
+				'x': - 0.7414,
+				'y': 0.4274,
+				'z': 0.5174
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 56.6,
-		'latitude': 42.63,
+		'longitude': 321.92,
+		'latitude': - 22.33,
 		'magnitude': 3.77,
-		'b_v': 0.43,
-		'letter': 'nu',
-		'constell': 'Per',
-		'desigNo': '41',
-		'bsNo': '1135',
+		'b_v': 1,
+		'letter': 'zeta',
+		'constell': 'Cap',
+		'desigNo': '34',
+		'bsNo': '8204',
 		'main': true,
-		'serialNo': 393,
+		'serialNo': 387,
 		'label': {
 			'vtr': {
-				'x': 0.7738,
-				'y': - 0.6117,
-				'z': - 0.1643
+				'x': - 0.0403,
+				'y': - 0.8546,
+				'z': - 0.5177
 			},
 			'orthogVtr': {
-				'x': 0.487,
-				'y': 0.4088,
-				'z': 0.7718
+				'x': - 0.6843,
+				'y': - 0.354,
+				'z': 0.6376
 			},
 			'minZoom': 0.5
 		}
@@ -13519,19 +13369,44 @@ let allStars =
 		'desigNo': '9',
 		'bsNo': '7906',
 		'main': true,
-		'serialNo': 394,
+		'serialNo': 388,
 		'label': {
 			'vtr': {
-				'x': - 0.6661,
-				'y': 0.6798,
-				'z': 0.3068
+				'x': - 0.4564,
+				'y': 0.8882,
+				'z': 0.0521
 			},
 			'orthogVtr': {
-				'x': 0.4155,
-				'y': 0.6798,
-				'z': - 0.6044
+				'x': 0.6388,
+				'y': 0.3679,
+				'z': - 0.6757
 			},
 			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 84.91,
+		'latitude': - 2.59,
+		'magnitude': 3.77,
+		'b_v': - 0.19,
+		'letter': 'sigma',
+		'constell': 'Ori',
+		'desigNo': '48',
+		'bsNo': '1931',
+		'main': false,
+		'serialNo': 389,
+		'label': {
+			'vtr': {
+				'x': - 0.5567,
+				'y': - 0.8306,
+				'z': - 0.0119
+			},
+			'orthogVtr': {
+				'x': 0.826,
+				'y': - 0.555,
+				'z': 0.0988
+			},
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -13544,7 +13419,7 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '8430',
 		'main': true,
-		'serialNo': 395,
+		'serialNo': 390,
 		'label': {
 			'vtr': {
 				'x': 0.4634,
@@ -13560,26 +13435,151 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 148.06,
-		'latitude': 58.96,
+		'longitude': 43,
+		'latitude': 55.97,
+		'magnitude': 3.77,
+		'b_v': 1.69,
+		'letter': 'eta',
+		'constell': 'Per',
+		'desigNo': '15',
+		'bsNo': '834',
+		'main': true,
+		'serialNo': 391,
+		'label': {
+			'vtr': {
+				'x': - 0.6061,
+				'y': 0.5596,
+				'z': 0.5652
+			},
+			'orthogVtr': {
+				'x': - 0.682,
+				'y': 0,
+				'z': - 0.7314
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 56.6,
+		'latitude': 42.63,
+		'magnitude': 3.77,
+		'b_v': 0.43,
+		'letter': 'nu',
+		'constell': 'Per',
+		'desigNo': '41',
+		'bsNo': '1135',
+		'main': true,
+		'serialNo': 392,
+		'label': {
+			'vtr': {
+				'x': 0.7738,
+				'y': - 0.6117,
+				'z': - 0.1643
+			},
+			'orthogVtr': {
+				'x': 0.487,
+				'y': 0.4088,
+				'z': 0.7718
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 65.99,
+		'latitude': 17.58,
+		'magnitude': 3.77,
+		'b_v': 0.98,
+		'letter': 'delta',
+		'labelAngle': 20,
+		'constell': 'Tau',
+		'desigNo': '61',
+		'bsNo': '1373',
+		'main': true,
+		'serialNo': 393,
+		'label': {
+			'vtr': {
+				'x': 0.0577,
+				'y': 0.935,
+				'z': 0.35
+			},
+			'orthogVtr': {
+				'x': - 0.9199,
+				'y': 0.186,
+				'z': - 0.3453
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 126.48,
+		'latitude': - 66.2,
+		'magnitude': 3.77,
+		'b_v': 1.13,
+		'letter': 'beta',
+		'constell': 'Vol',
+		'desigNo': '',
+		'bsNo': '3347',
+		'main': true,
+		'serialNo': 394,
+		'label': {
+			'vtr': {
+				'x': 0.5347,
+				'y': 0.1544,
+				'z': - 0.8308
+			},
+			'orthogVtr': {
+				'x': - 0.8103,
+				'y': 0.3728,
+				'z': - 0.4522
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 130.3,
+		'latitude': - 46.71,
+		'magnitude': 3.77,
+		'b_v': 0.67,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3445',
+		'main': false,
+		'serialNo': 395,
+		'label': {
+			'vtr': {
+				'x': 0.4708,
+				'y': - 0.6857,
+				'z': 0.5551
+			},
+			'orthogVtr': {
+				'x': 0.7627,
+				'y': 0,
+				'z': - 0.6468
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 312.16,
+		'latitude': - 9.43,
 		'magnitude': 3.78,
-		'b_v': 0.29,
-		'letter': 'upsilon',
-		'constell': 'UMa',
-		'desigNo': '29',
-		'bsNo': '3888',
+		'b_v': 0,
+		'letter': 'epsilon',
+		'constell': 'Aqr',
+		'desigNo': '2',
+		'bsNo': '7950',
 		'main': true,
 		'serialNo': 396,
 		'label': {
 			'vtr': {
-				'x': - 0.14,
-				'y': - 0.3646,
-				'z': - 0.9206
+				'x': - 0.5033,
+				'y': - 0.8202,
+				'z': 0.2719
 			},
 			'orthogVtr': {
-				'x': 0.8882,
-				'y': 0.3646,
-				'z': - 0.2795
+				'x': - 0.5552,
+				'y': 0.5481,
+				'z': 0.6256
 			},
 			'minZoom': 0.5
 		}
@@ -13597,39 +13597,14 @@ let allStars =
 		'serialNo': 397,
 		'label': {
 			'vtr': {
-				'x': 0.3323,
-				'y': - 0.6871,
-				'z': 0.6461
+				'x': - 0.1794,
+				'y': - 0.9718,
+				'z': 0.1533
 			},
 			'orthogVtr': {
-				'x': - 0.5861,
-				'y': - 0.6871,
-				'z': - 0.4293
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 312.16,
-		'latitude': - 9.43,
-		'magnitude': 3.78,
-		'b_v': 0,
-		'letter': 'epsilon',
-		'constell': 'Aqr',
-		'desigNo': '2',
-		'bsNo': '7950',
-		'main': true,
-		'serialNo': 398,
-		'label': {
-			'vtr': {
-				'x': - 0.5552,
-				'y': 0.5481,
-				'z': 0.6256
-			},
-			'orthogVtr': {
-				'x': 0.5033,
-				'y': 0.8202,
-				'z': - 0.2719
+				'x': - 0.6494,
+				'y': 0,
+				'z': - 0.7604
 			},
 			'minZoom': 0.5
 		}
@@ -13644,17 +13619,67 @@ let allStars =
 		'desigNo': '60',
 		'bsNo': '2821',
 		'main': true,
+		'serialNo': 398,
+		'label': {
+			'vtr': {
+				'x': 0.0124,
+				'y': - 0.8679,
+				'z': - 0.4966
+			},
+			'orthogVtr': {
+				'x': 0.9449,
+				'y': 0.1726,
+				'z': - 0.2782
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 148.06,
+		'latitude': 58.96,
+		'magnitude': 3.78,
+		'b_v': 0.29,
+		'letter': 'upsilon',
+		'constell': 'UMa',
+		'desigNo': '29',
+		'bsNo': '3888',
+		'main': true,
 		'serialNo': 399,
 		'label': {
 			'vtr': {
-				'x': 0.5147,
-				'y': 0.8175,
-				'z': 0.2583
+				'x': 0.0359,
+				'y': - 0.2865,
+				'z': - 0.9574
 			},
 			'orthogVtr': {
-				'x': - 0.7925,
-				'y': 0.3386,
-				'z': 0.5072
+				'x': 0.8985,
+				'y': 0.4287,
+				'z': - 0.0946
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 107.15,
+		'latitude': - 70.53,
+		'magnitude': 3.78,
+		'b_v': 1.01,
+		'letter': 'gamma^2',
+		'constell': 'Vol',
+		'desigNo': '',
+		'bsNo': '2736',
+		'main': true,
+		'serialNo': 400,
+		'label': {
+			'vtr': {
+				'x': - 0.4791,
+				'y': - 0.2357,
+				'z': 0.8455
+			},
+			'orthogVtr': {
+				'x': 0.8723,
+				'y': - 0.2357,
+				'z': 0.4285
 			},
 			'minZoom': 0.5
 		}
@@ -13668,44 +13693,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4257',
 		'main': false,
-		'serialNo': 400,
-		'label': {
-			'vtr': {
-				'x': - 0.7506,
-				'y': 0.5059,
-				'z': - 0.425
-			},
-			'orthogVtr': {
-				'x': - 0.438,
-				'y': 0.1006,
-				'z': 0.8933
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 107.15,
-		'latitude': - 70.53,
-		'magnitude': 3.78,
-		'b_v': 1.01,
-		'letter': 'gamma^2',
-		'constell': 'Vol',
-		'desigNo': '',
-		'bsNo': '2736',
-		'main': true,
 		'serialNo': 401,
 		'label': {
 			'vtr': {
-				'x': - 0.8723,
-				'y': 0.2357,
-				'z': - 0.4285
+				'x': - 0.8611,
+				'y': 0.5059,
+				'z': - 0.0508
 			},
 			'orthogVtr': {
-				'x': - 0.4791,
-				'y': - 0.2357,
-				'z': 0.8455
+				'x': - 0.1174,
+				'y': - 0.1006,
+				'z': 0.988
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -13720,14 +13720,14 @@ let allStars =
 		'serialNo': 402,
 		'label': {
 			'vtr': {
-				'x': - 0.5804,
-				'y': - 0.5854,
-				'z': 0.566
+				'x': - 0.1724,
+				'y': 0.1615,
+				'z': 0.9717
 			},
 			'orthogVtr': {
-				'x': - 0.1804,
-				'y': - 0.5854,
-				'z': - 0.7904
+				'x': - 0.5829,
+				'y': - 0.812,
+				'z': 0.0315
 			},
 			'minZoom': 0.5
 		}
@@ -13745,41 +13745,16 @@ let allStars =
 		'serialNo': 403,
 		'label': {
 			'vtr': {
-				'x': 0.865,
-				'y': - 0.271,
-				'z': 0.4224
+				'x': 0.6106,
+				'y': - 0.6945,
+				'z': - 0.3806
 			},
 			'orthogVtr': {
-				'x': - 0.1564,
-				'y': 0.6542,
-				'z': 0.74
+				'x': 0.6323,
+				'y': 0.1381,
+				'z': 0.7623
 			},
 			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 303.55,
-		'latitude': 46.79,
-		'magnitude': 3.8,
-		'b_v': 1.27,
-		'letter': 'omicron^1',
-		'constell': 'Cyg',
-		'desigNo': '31',
-		'bsNo': '7735',
-		'main': false,
-		'serialNo': 404,
-		'label': {
-			'vtr': {
-				'x': 0.7979,
-				'y': - 0.5693,
-				'z': 0.198
-			},
-			'orthogVtr': {
-				'x': - 0.4692,
-				'y': - 0.3804,
-				'z': 0.797
-			},
-			'minZoom': 1.5
 		}
 	},
 	{
@@ -13792,7 +13767,7 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '7328',
 		'main': false,
-		'serialNo': 405,
+		'serialNo': 404,
 		'label': {
 			'vtr': {
 				'x': - 0.7456,
@@ -13808,6 +13783,56 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 303.55,
+		'latitude': 46.79,
+		'magnitude': 3.8,
+		'b_v': 1.27,
+		'letter': 'omicron^1',
+		'constell': 'Cyg',
+		'desigNo': '31',
+		'bsNo': '7735',
+		'main': false,
+		'serialNo': 405,
+		'label': {
+			'vtr': {
+				'x': - 0.4692,
+				'y': - 0.3804,
+				'z': 0.797
+			},
+			'orthogVtr': {
+				'x': - 0.7979,
+				'y': 0.5693,
+				'z': - 0.198
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 48.21,
+		'latitude': - 28.92,
+		'magnitude': 3.8,
+		'b_v': 0.54,
+		'letter': 'alpha',
+		'constell': 'For',
+		'desigNo': '',
+		'bsNo': '963',
+		'main': true,
+		'serialNo': 406,
+		'label': {
+			'vtr': {
+				'x': - 0.4615,
+				'y': - 0.8585,
+				'z': 0.2236
+			},
+			'orthogVtr': {
+				'x': 0.6684,
+				'y': - 0.1708,
+				'z': 0.7239
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
 		'longitude': 233.91,
 		'latitude': 10.48,
 		'magnitude': 3.8,
@@ -13817,7 +13842,7 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '5789',
 		'main': true,
-		'serialNo': 406,
+		'serialNo': 407,
 		'label': {
 			'vtr': {
 				'x': - 0.8135,
@@ -13833,55 +13858,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 48.21,
-		'latitude': - 28.92,
-		'magnitude': 3.8,
-		'b_v': 0.54,
-		'letter': 'alpha',
-		'constell': 'For',
-		'desigNo': '',
-		'bsNo': '963',
-		'main': true,
-		'serialNo': 407,
-		'label': {
-			'vtr': {
-				'x': 0.3223,
-				'y': 0.8753,
-				'z': - 0.3606
-			},
-			'orthogVtr': {
-				'x': - 0.7456,
-				'y': 0,
-				'z': - 0.6664
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 157.13,
-		'latitude': - 58.83,
-		'magnitude': 3.81,
-		'b_v': 0.32,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4114',
-		'main': false,
-		'serialNo': 408,
-		'label': {
-			'vtr': {
-				'x': - 0.1149,
-				'y': 0.2876,
-				'z': - 0.9509
-			},
-			'orthogVtr': {
-				'x': - 0.8714,
-				'y': 0.4304,
-				'z': 0.2354
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
 		'longitude': 354.61,
 		'latitude': 46.55,
 		'magnitude': 3.81,
@@ -13891,17 +13867,17 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '8961',
 		'main': false,
-		'serialNo': 409,
+		'serialNo': 408,
 		'label': {
 			'vtr': {
-				'x': - 0.6531,
-				'y': 0.5718,
-				'z': 0.4964
+				'x': 0.5488,
+				'y': - 0.5718,
+				'z': 0.6098
 			},
 			'orthogVtr': {
-				'x': - 0.3234,
+				'x': - 0.4797,
 				'y': 0.3821,
-				'z': - 0.8657
+				'z': 0.7899
 			},
 			'minZoom': 1.5
 		}
@@ -13917,7 +13893,7 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '5849',
 		'main': true,
-		'serialNo': 410,
+		'serialNo': 409,
 		'label': {
 			'vtr': {
 				'x': 0.4048,
@@ -13942,7 +13918,7 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '1464',
 		'main': false,
-		'serialNo': 411,
+		'serialNo': 410,
 		'label': {
 			'vtr': {
 				'x': - 0.934,
@@ -13958,51 +13934,75 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 247.95,
-		'latitude': 1.95,
-		'magnitude': 3.82,
-		'b_v': 0.02,
-		'letter': 'lambda',
-		'constell': 'Oph',
-		'desigNo': '10',
-		'bsNo': '6149',
+		'longitude': 157.13,
+		'latitude': - 58.83,
+		'magnitude': 3.81,
+		'b_v': 0.32,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4114',
 		'main': false,
-		'serialNo': 412,
+		'serialNo': 411,
 		'label': {
 			'vtr': {
-				'x': 0.5043,
-				'y': - 0.831,
-				'z': 0.2348
+				'x': 0.1149,
+				'y': - 0.2876,
+				'z': 0.9509
 			},
 			'orthogVtr': {
-				'x': - 0.7778,
-				'y': - 0.5552,
-				'z': - 0.2946
+				'x': 0.8714,
+				'y': - 0.4304,
+				'z': - 0.2354
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 30.74,
-		'latitude': 2.85,
+		'longitude': 173.11,
+		'latitude': 69.23,
 		'magnitude': 3.82,
-		'b_v': 0.02,
-		'letter': 'alpha',
-		'constell': 'Psc',
-		'desigNo': '113',
-		'bsNo': '596',
+		'b_v': 1.61,
+		'letter': 'lambda',
+		'constell': 'Dra',
+		'desigNo': '1',
+		'bsNo': '4434',
+		'main': true,
+		'serialNo': 412,
+		'label': {
+			'vtr': {
+				'x': 0.8117,
+				'y': 0.3276,
+				'z': 0.4835
+			},
+			'orthogVtr': {
+				'x': - 0.4661,
+				'y': - 0.1357,
+				'z': 0.8743
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 264.99,
+		'latitude': 46,
+		'magnitude': 3.82,
+		'b_v': - 0.18,
+		'letter': 'iota',
+		'constell': 'Her',
+		'desigNo': '85',
+		'bsNo': '6588',
 		'main': false,
 		'serialNo': 413,
 		'label': {
 			'vtr': {
-				'x': 0.0427,
-				'y': - 0.9988,
-				'z': - 0.0254
+				'x': - 0.5012,
+				'y': 0.5776,
+				'z': - 0.6443
 			},
 			'orthogVtr': {
-				'x': 0.5111,
-				'y': 0,
-				'z': 0.8595
+				'x': 0.8632,
+				'y': 0.3859,
+				'z': - 0.3255
 			},
 			'minZoom': 1.5
 		}
@@ -14019,89 +14019,89 @@ let allStars =
 		'serialNo': 414,
 		'label': {
 			'vtr': {
-				'x': 0.177,
-				'y': 0.7405,
-				'z': 0.6484
+				'x': 0.0235,
+				'y': 0.6664,
+				'z': 0.7452
 			},
 			'orthogVtr': {
-				'x': - 0.7694,
-				'y': - 0.3067,
-				'z': 0.5604
+				'x': - 0.7891,
+				'y': - 0.4453,
+				'z': 0.4231
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 264.99,
-		'latitude': 46,
+		'longitude': 247.95,
+		'latitude': 1.95,
 		'magnitude': 3.82,
-		'b_v': - 0.18,
-		'letter': 'iota',
-		'constell': 'Her',
-		'desigNo': '85',
-		'bsNo': '6588',
+		'b_v': 0.02,
+		'letter': 'lambda',
+		'constell': 'Oph',
+		'desigNo': '10',
+		'bsNo': '6149',
 		'main': false,
 		'serialNo': 415,
 		'label': {
 			'vtr': {
-				'x': 0.8632,
-				'y': 0.3859,
-				'z': - 0.3255
+				'x': 0.7636,
+				'y': - 0.5552,
+				'z': 0.3297
 			},
 			'orthogVtr': {
-				'x': 0.5012,
-				'y': - 0.5776,
-				'z': 0.6443
+				'x': - 0.5256,
+				'y': - 0.831,
+				'z': - 0.1823
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 173.11,
-		'latitude': 69.23,
+		'longitude': 30.74,
+		'latitude': 2.85,
 		'magnitude': 3.82,
-		'b_v': 1.61,
-		'letter': 'lambda',
-		'constell': 'Dra',
-		'desigNo': '1',
-		'bsNo': '4434',
-		'main': true,
+		'b_v': 0.02,
+		'letter': 'alpha',
+		'constell': 'Psc',
+		'desigNo': '113',
+		'bsNo': '596',
+		'main': false,
 		'serialNo': 416,
 		'label': {
 			'vtr': {
-				'x': 0.5716,
-				'y': 0.2508,
-				'z': 0.7813
+				'x': 0.1416,
+				'y': - 0.9796,
+				'z': 0.1428
 			},
 			'orthogVtr': {
-				'x': - 0.7412,
-				'y': - 0.2508,
-				'z': 0.6227
+				'x': 0.493,
+				'y': 0.1948,
+				'z': 0.8479
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 156.73,
-		'latitude': - 16.93,
+		'longitude': 222.53,
+		'latitude': - 79.12,
 		'magnitude': 3.83,
-		'b_v': 1.46,
-		'letter': 'mu',
-		'constell': 'Hya',
-		'desigNo': '42',
-		'bsNo': '4094',
+		'b_v': 1.43,
+		'letter': 'alpha',
+		'constell': 'Aps',
+		'desigNo': '',
+		'bsNo': '5470',
 		'main': false,
 		'serialNo': 417,
 		'label': {
 			'vtr': {
-				'x': - 0.1799,
-				'y': - 0.5315,
-				'z': 0.8277
+				'x': - 0.676,
+				'y': 0,
+				'z': - 0.7369
 			},
 			'orthogVtr': {
-				'x': 0.4419,
-				'y': - 0.7954,
-				'z': - 0.4147
+				'x': - 0.7237,
+				'y': 0.1888,
+				'z': 0.6638
 			},
 			'minZoom': 1.5
 		}
@@ -14119,66 +14119,66 @@ let allStars =
 		'serialNo': 418,
 		'label': {
 			'vtr': {
-				'x': 0.4743,
-				'y': - 0.7267,
-				'z': - 0.497
+				'x': - 0.4743,
+				'y': 0.7267,
+				'z': 0.497
 			},
 			'orthogVtr': {
-				'x': - 0.6017,
-				'y': 0.1445,
-				'z': - 0.7856
+				'x': 0.6017,
+				'y': - 0.1445,
+				'z': 0.7856
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 222.53,
-		'latitude': - 79.12,
+		'longitude': 156.73,
+		'latitude': - 16.93,
 		'magnitude': 3.83,
-		'b_v': 1.43,
-		'letter': 'alpha',
-		'constell': 'Aps',
-		'desigNo': '',
-		'bsNo': '5470',
+		'b_v': 1.46,
+		'letter': 'mu',
+		'constell': 'Hya',
+		'desigNo': '42',
+		'bsNo': '4094',
 		'main': false,
 		'serialNo': 419,
 		'label': {
 			'vtr': {
-				'x': 0.2262,
-				'y': - 0.1569,
-				'z': - 0.9614
+				'x': - 0.2626,
+				'y': - 0.3661,
+				'z': 0.8928
 			},
 			'orthogVtr': {
-				'x': - 0.9641,
-				'y': 0.1049,
-				'z': - 0.2439
+				'x': 0.3983,
+				'y': - 0.8838,
+				'z': - 0.2453
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 188.38,
-		'latitude': - 72.23,
+		'longitude': 297.03,
+		'latitude': 70.31,
 		'magnitude': 3.84,
-		'b_v': - 0.16,
-		'letter': 'gamma',
-		'constell': 'Mus',
-		'desigNo': '',
-		'bsNo': '4773',
-		'main': false,
+		'b_v': 0.89,
+		'letter': 'epsilon',
+		'constell': 'Dra',
+		'desigNo': '63',
+		'bsNo': '7582',
+		'main': true,
 		'serialNo': 420,
 		'label': {
 			'vtr': {
-				'x': 0.8146,
-				'y': - 0.282,
-				'z': - 0.5068
+				'x': 0.9324,
+				'y': - 0.2382,
+				'z': 0.2717
 			},
 			'orthogVtr': {
-				'x': - 0.4952,
-				'y': 0.1168,
-				'z': - 0.8609
+				'x': - 0.3273,
+				'y': - 0.2382,
+				'z': 0.9144
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -14219,14 +14219,39 @@ let allStars =
 		'serialNo': 422,
 		'label': {
 			'vtr': {
-				'x': - 0.3281,
-				'y': - 0.8207,
-				'z': 0.4677
+				'x': - 0.0744,
+				'y': - 0.9681,
+				'z': - 0.2392
 			},
 			'orthogVtr': {
-				'x': 0.2229,
-				'y': - 0.5484,
-				'z': - 0.806
+				'x': 0.3896,
+				'y': 0.1926,
+				'z': - 0.9006
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 188.38,
+		'latitude': - 72.23,
+		'magnitude': 3.84,
+		'b_v': - 0.16,
+		'letter': 'gamma',
+		'constell': 'Mus',
+		'desigNo': '',
+		'bsNo': '4773',
+		'main': false,
+		'serialNo': 423,
+		'label': {
+			'vtr': {
+				'x': 0.7024,
+				'y': - 0.2538,
+				'z': - 0.665
+			},
+			'orthogVtr': {
+				'x': - 0.6446,
+				'y': 0.1696,
+				'z': - 0.7455
 			},
 			'minZoom': 1.5
 		}
@@ -14241,7 +14266,7 @@ let allStars =
 		'desigNo': '38',
 		'bsNo': '1131',
 		'main': false,
-		'serialNo': 423,
+		'serialNo': 424,
 		'label': {
 			'vtr': {
 				'x': 0.0448,
@@ -14257,50 +14282,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 159.51,
-		'latitude': - 48.32,
+		'longitude': 56.11,
+		'latitude': - 64.75,
 		'magnitude': 3.84,
-		'b_v': 0.3,
-		'constell': '',
+		'b_v': 1.13,
+		'letter': 'beta',
+		'constell': 'Ret',
 		'desigNo': '',
-		'bsNo': '4167',
-		'main': false,
-		'serialNo': 424,
-		'label': {
-			'vtr': {
-				'x': - 0.7422,
-				'y': 0.4702,
-				'z': 0.4775
-			},
-			'orthogVtr': {
-				'x': 0.2472,
-				'y': - 0.4702,
-				'z': 0.8472
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 67.39,
-		'latitude': 16,
-		'magnitude': 3.84,
-		'b_v': 0.95,
-		'letter': 'theta^1',
-		'constell': 'Tau',
-		'desigNo': '77',
-		'bsNo': '1411',
+		'bsNo': '1175',
 		'main': false,
 		'serialNo': 425,
 		'label': {
 			'vtr': {
-				'x': 0.2554,
-				'y': 0.8881,
-				'z': 0.3822
+				'x': 0.41,
+				'y': - 0.237,
+				'z': 0.8807
 			},
 			'orthogVtr': {
-				'x': - 0.8934,
-				'y': 0.3679,
-				'z': - 0.2578
+				'x': 0.8805,
+				'y': 0.3547,
+				'z': - 0.3145
 			},
 			'minZoom': 1.5
 		}
@@ -14318,39 +14319,39 @@ let allStars =
 		'serialNo': 426,
 		'label': {
 			'vtr': {
-				'x': 0.8426,
-				'y': 0.5185,
-				'z': 0.1455
+				'x': - 0.172,
+				'y': 0.9153,
+				'z': 0.3641
 			},
 			'orthogVtr': {
-				'x': 0.5351,
-				'y': - 0.776,
-				'z': - 0.3339
+				'x': 0.9833,
+				'y': 0.1821,
+				'z': 0.0066
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 56.11,
-		'latitude': - 64.75,
+		'longitude': 67.39,
+		'latitude': 16,
 		'magnitude': 3.84,
-		'b_v': 1.13,
-		'letter': 'beta',
-		'constell': 'Ret',
-		'desigNo': '',
-		'bsNo': '1175',
+		'b_v': 0.95,
+		'letter': 'theta^1',
+		'constell': 'Tau',
+		'desigNo': '77',
+		'bsNo': '1411',
 		'main': false,
 		'serialNo': 427,
 		'label': {
 			'vtr': {
-				'x': 0.5739,
-				'y': - 0.1632,
-				'z': 0.8025
+				'x': 0.0762,
+				'y': 0.9428,
+				'z': 0.3246
 			},
 			'orthogVtr': {
-				'x': 0.7836,
-				'y': 0.3941,
-				'z': - 0.4803
+				'x': - 0.9261,
+				'y': 0.1875,
+				'z': - 0.3274
 			},
 			'minZoom': 1.5
 		}
@@ -14367,138 +14368,38 @@ let allStars =
 		'serialNo': 428,
 		'label': {
 			'vtr': {
-				'x': 0.6043,
-				'y': - 0.4892,
-				'z': 0.6289
+				'x': 0.8342,
+				'y': - 0.452,
+				'z': 0.3158
 			},
 			'orthogVtr': {
-				'x': 0.721,
-				'y': 0,
-				'z': - 0.6929
+				'x': 0.4349,
+				'y': 0.1872,
+				'z': - 0.8808
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 297.03,
-		'latitude': 70.31,
+		'longitude': 159.51,
+		'latitude': - 48.32,
 		'magnitude': 3.84,
-		'b_v': 0.89,
-		'letter': 'epsilon',
-		'constell': 'Dra',
-		'desigNo': '63',
-		'bsNo': '7582',
-		'main': true,
+		'b_v': 0.3,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4167',
+		'main': false,
 		'serialNo': 429,
 		'label': {
 			'vtr': {
-				'x': 0.1391,
-				'y': 0.2801,
-				'z': - 0.9498
+				'x': - 0.7422,
+				'y': 0.4702,
+				'z': 0.4775
 			},
 			'orthogVtr': {
-				'x': 0.9784,
-				'y': - 0.1872,
-				'z': 0.0881
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 276.11,
-		'latitude': 21.78,
-		'magnitude': 3.85,
-		'b_v': 1.17,
-		'constell': 'Her',
-		'desigNo': '109',
-		'bsNo': '6895',
-		'main': false,
-		'serialNo': 430,
-		'label': {
-			'vtr': {
-				'x': 0.8048,
-				'y': 0.5159,
-				'z': - 0.2935
-			},
-			'orthogVtr': {
-				'x': 0.5853,
-				'y': - 0.7721,
-				'z': 0.2476
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 279.04,
-		'latitude': - 8.23,
-		'magnitude': 3.85,
-		'b_v': 1.32,
-		'letter': 'alpha',
-		'constell': 'Sct',
-		'desigNo': '',
-		'bsNo': '6973',
-		'main': false,
-		'serialNo': 431,
-		'label': {
-			'vtr': {
-				'x': - 0.9876,
-				'y': 0,
-				'z': 0.1571
-			},
-			'orthogVtr': {
-				'x': 0.0225,
-				'y': 0.9897,
-				'z': 0.1414
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 239.32,
-		'latitude': 15.61,
-		'magnitude': 3.85,
-		'b_v': 0.48,
-		'letter': 'gamma',
-		'constell': 'Ser',
-		'desigNo': '41',
-		'bsNo': '5933',
-		'main': false,
-		'serialNo': 432,
-		'label': {
-			'vtr': {
-				'x': - 0.456,
-				'y': - 0.8898,
-				'z': 0.0185
-			},
-			'orthogVtr': {
-				'x': - 0.742,
-				'y': 0.3686,
-				'z': - 0.56
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 63.65,
-		'latitude': - 42.25,
-		'magnitude': 3.85,
-		'b_v': 1.09,
-		'letter': 'alpha',
-		'constell': 'Hor',
-		'desigNo': '',
-		'bsNo': '1326',
-		'main': false,
-		'serialNo': 433,
-		'label': {
-			'vtr': {
-				'x': 0.7137,
-				'y': - 0.2833,
-				'z': 0.6406
-			},
-			'orthogVtr': {
-				'x': 0.6186,
-				'y': 0.6839,
-				'z': - 0.3868
+				'x': 0.2472,
+				'y': - 0.4702,
+				'z': 0.8472
 			},
 			'minZoom': 1.5
 		}
@@ -14513,7 +14414,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4802',
 		'main': false,
-		'serialNo': 434,
+		'serialNo': 430,
 		'label': {
 			'vtr': {
 				'x': - 0.5219,
@@ -14529,25 +14430,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 153.87,
-		'latitude': - 42.21,
+		'longitude': 95.69,
+		'latitude': - 33.45,
 		'magnitude': 3.85,
-		'b_v': 0.05,
-		'constell': '',
+		'b_v': 0.86,
+		'letter': 'delta',
+		'constell': 'Col',
 		'desigNo': '',
-		'bsNo': '4023',
+		'bsNo': '2296',
 		'main': false,
-		'serialNo': 435,
+		'serialNo': 431,
 		'label': {
 			'vtr': {
-				'x': - 0.2569,
-				'y': 0.6159,
-				'z': - 0.7448
+				'x': 0.665,
+				'y': 0.59,
+				'z': - 0.458
 			},
 			'orthogVtr': {
-				'x': - 0.7013,
-				'y': 0.4115,
-				'z': 0.5821
+				'x': - 0.7423,
+				'y': 0.59,
+				'z': - 0.3177
 			},
 			'minZoom': 1.5
 		}
@@ -14562,19 +14464,68 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '4787',
 		'main': true,
-		'serialNo': 436,
+		'serialNo': 432,
 		'label': {
 			'vtr': {
-				'x': - 0.761,
-				'y': - 0.2454,
-				'z': - 0.6005
+				'x': - 0.9137,
+				'y': - 0.3207,
+				'z': - 0.2495
 			},
 			'orthogVtr': {
-				'x': 0.5505,
-				'y': 0.2454,
-				'z': - 0.7979
+				'x': 0.2174,
+				'y': 0.1328,
+				'z': - 0.967
 			},
 			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 276.11,
+		'latitude': 21.78,
+		'magnitude': 3.85,
+		'b_v': 1.17,
+		'constell': 'Her',
+		'desigNo': '109',
+		'bsNo': '6895',
+		'main': false,
+		'serialNo': 433,
+		'label': {
+			'vtr': {
+				'x': 0.8048,
+				'y': 0.5159,
+				'z': - 0.2935
+			},
+			'orthogVtr': {
+				'x': 0.5853,
+				'y': - 0.7721,
+				'z': 0.2476
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 63.65,
+		'latitude': - 42.25,
+		'magnitude': 3.85,
+		'b_v': 1.09,
+		'letter': 'alpha',
+		'constell': 'Hor',
+		'desigNo': '',
+		'bsNo': '1326',
+		'main': false,
+		'serialNo': 434,
+		'label': {
+			'vtr': {
+				'x': 0.0672,
+				'y': - 0.6839,
+				'z': 0.7265
+			},
+			'orthogVtr': {
+				'x': 0.9421,
+				'y': 0.2833,
+				'z': 0.1795
+			},
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -14587,116 +14538,91 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2020',
 		'main': false,
-		'serialNo': 437,
+		'serialNo': 435,
 		'label': {
 			'vtr': {
-				'x': 0.9986,
-				'y': 0,
-				'z': 0.0536
+				'x': 0.5894,
+				'y': 0.5226,
+				'z': - 0.616
 			},
 			'orthogVtr': {
-				'x': 0.0417,
-				'y': 0.6285,
-				'z': - 0.7767
+				'x': - 0.8071,
+				'y': 0.3492,
+				'z': - 0.476
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 95.69,
-		'latitude': - 33.45,
+		'longitude': 279.04,
+		'latitude': - 8.23,
 		'magnitude': 3.85,
-		'b_v': 0.86,
-		'letter': 'delta',
-		'constell': 'Col',
+		'b_v': 1.32,
+		'letter': 'alpha',
+		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '2296',
+		'bsNo': '6973',
+		'main': false,
+		'serialNo': 436,
+		'label': {
+			'vtr': {
+				'x': - 0.9038,
+				'y': 0.3787,
+				'z': 0.1993
+			},
+			'orthogVtr': {
+				'x': 0.3987,
+				'y': 0.9144,
+				'z': 0.0705
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 239.32,
+		'latitude': 15.61,
+		'magnitude': 3.85,
+		'b_v': 0.48,
+		'letter': 'gamma',
+		'constell': 'Ser',
+		'desigNo': '41',
+		'bsNo': '5933',
+		'main': false,
+		'serialNo': 437,
+		'label': {
+			'vtr': {
+				'x': 0.2023,
+				'y': - 0.8898,
+				'z': 0.4091
+			},
+			'orthogVtr': {
+				'x': - 0.8471,
+				'y': - 0.3686,
+				'z': - 0.3828
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 153.87,
+		'latitude': - 42.21,
+		'magnitude': 3.85,
+		'b_v': 0.05,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4023',
 		'main': false,
 		'serialNo': 438,
 		'label': {
 			'vtr': {
-				'x': 0.5074,
-				'y': 0.6938,
-				'z': - 0.5111
+				'x': 0.7379,
+				'y': - 0.5237,
+				'z': - 0.4256
 			},
 			'orthogVtr': {
-				'x': - 0.8577,
-				'y': 0.4635,
-				'z': - 0.2223
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 82.96,
-		'latitude': - 35.46,
-		'magnitude': 3.86,
-		'b_v': 1.13,
-		'letter': 'epsilon',
-		'constell': 'Col',
-		'desigNo': '',
-		'bsNo': '1862',
-		'main': false,
-		'serialNo': 439,
-		'label': {
-			'vtr': {
-				'x': - 0.2634,
-				'y': - 0.7989,
-				'z': 0.5408
-			},
-			'orthogVtr': {
-				'x': 0.9595,
-				'y': - 0.1589,
-				'z': 0.2325
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 69.75,
-		'latitude': - 14.27,
-		'magnitude': 3.86,
-		'b_v': 1.08,
-		'constell': 'Eri',
-		'desigNo': '53',
-		'bsNo': '1481',
-		'main': false,
-		'serialNo': 440,
-		'label': {
-			'vtr': {
-				'x': 0.0853,
-				'y': 0.9691,
-				'z': - 0.2313
-			},
-			'orthogVtr': {
-				'x': - 0.9382,
-				'y': 0,
-				'z': - 0.3461
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 269.21,
-		'latitude': 37.25,
-		'magnitude': 3.86,
-		'b_v': 1.35,
-		'letter': 'theta',
-		'constell': 'Her',
-		'desigNo': '91',
-		'bsNo': '6695',
-		'main': false,
-		'serialNo': 441,
-		'label': {
-			'vtr': {
-				'x': - 0.8268,
-				'y': 0.4422,
-				'z': - 0.3477
-			},
-			'orthogVtr': {
-				'x': 0.5625,
-				'y': 0.6619,
-				'z': - 0.4956
+				'x': - 0.1151,
+				'y': 0.5237,
+				'z': - 0.8441
 			},
 			'minZoom': 1.5
 		}
@@ -14711,42 +14637,17 @@ let allStars =
 		'desigNo': '37',
 		'bsNo': '269',
 		'main': false,
-		'serialNo': 442,
+		'serialNo': 439,
 		'label': {
 			'vtr': {
-				'x': 0.3638,
-				'y': - 0.6499,
-				'z': - 0.6673
+				'x': - 0.2492,
+				'y': 0,
+				'z': - 0.9685
 			},
 			'orthogVtr': {
-				'x': 0.5428,
-				'y': - 0.4342,
-				'z': 0.7189
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 244.26,
-		'latitude': - 63.73,
-		'magnitude': 3.86,
-		'b_v': 1.11,
-		'letter': 'delta',
-		'constell': 'TrA',
-		'desigNo': '',
-		'bsNo': '6030',
-		'main': false,
-		'serialNo': 443,
-		'label': {
-			'vtr': {
-				'x': 0.9812,
-				'y': - 0.1694,
-				'z': 0.0921
-			},
-			'orthogVtr': {
-				'x': 0.0151,
-				'y': - 0.4089,
-				'z': - 0.9124
+				'x': 0.6041,
+				'y': - 0.7816,
+				'z': - 0.1554
 			},
 			'minZoom': 1.5
 		}
@@ -14761,17 +14662,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6102',
 		'main': false,
-		'serialNo': 444,
+		'serialNo': 440,
 		'label': {
 			'vtr': {
-				'x': - 0.0332,
-				'y': - 0.1774,
-				'z': - 0.9836
+				'x': 0.5816,
+				'y': 0.1067,
+				'z': 0.8065
 			},
 			'orthogVtr': {
-				'x': - 0.9971,
-				'y': 0.0735,
-				'z': 0.0204
+				'x': 0.8106,
+				'y': - 0.1596,
+				'z': - 0.5634
 			},
 			'minZoom': 1.5
 		}
@@ -14786,90 +14687,116 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '8518',
 		'main': false,
+		'serialNo': 441,
+		'label': {
+			'vtr': {
+				'x': - 0.2463,
+				'y': - 0.8313,
+				'z': 0.4983
+			},
+			'orthogVtr': {
+				'x': - 0.3315,
+				'y': 0.5554,
+				'z': 0.7626
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 82.96,
+		'latitude': - 35.46,
+		'magnitude': 3.86,
+		'b_v': 1.13,
+		'letter': 'epsilon',
+		'constell': 'Col',
+		'desigNo': '',
+		'bsNo': '1862',
+		'main': false,
+		'serialNo': 442,
+		'label': {
+			'vtr': {
+				'x': - 0.4455,
+				'y': - 0.7525,
+				'z': 0.485
+			},
+			'orthogVtr': {
+				'x': 0.8897,
+				'y': - 0.3117,
+				'z': 0.3336
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 69.75,
+		'latitude': - 14.27,
+		'magnitude': 3.86,
+		'b_v': 1.08,
+		'constell': 'Eri',
+		'desigNo': '53',
+		'bsNo': '1481',
+		'main': false,
+		'serialNo': 443,
+		'label': {
+			'vtr': {
+				'x': 0.5922,
+				'y': 0.8058,
+				'z': 0
+			},
+			'orthogVtr': {
+				'x': - 0.7327,
+				'y': 0.5384,
+				'z': - 0.4163
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 269.21,
+		'latitude': 37.25,
+		'magnitude': 3.86,
+		'b_v': 1.35,
+		'letter': 'theta',
+		'constell': 'Her',
+		'desigNo': '91',
+		'bsNo': '6695',
+		'main': false,
+		'serialNo': 444,
+		'label': {
+			'vtr': {
+				'x': - 0.7011,
+				'y': 0.5629,
+				'z': - 0.4377
+			},
+			'orthogVtr': {
+				'x': 0.7129,
+				'y': 0.5629,
+				'z': - 0.4182
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 244.26,
+		'latitude': - 63.73,
+		'magnitude': 3.86,
+		'b_v': 1.11,
+		'letter': 'delta',
+		'constell': 'TrA',
+		'desigNo': '',
+		'bsNo': '6030',
+		'main': false,
 		'serialNo': 445,
 		'label': {
 			'vtr': {
-				'x': - 0.3544,
-				'y': - 0.5554,
-				'z': 0.7522
+				'x': 0.6832,
+				'y': 0.1694,
+				'z': 0.7103
 			},
 			'orthogVtr': {
-				'x': - 0.212,
-				'y': 0.8313,
-				'z': 0.5139
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 131.66,
-		'latitude': - 46.11,
-		'magnitude': 3.87,
-		'b_v': 0.02,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3487',
-		'main': false,
-		'serialNo': 446,
-		'label': {
-			'vtr': {
-				'x': - 0.7285,
-				'y': 0.6405,
-				'z': - 0.2431
-			},
-			'orthogVtr': {
-				'x': - 0.5069,
-				'y': - 0.2653,
-				'z': 0.8202
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 56.72,
-		'latitude': 24.42,
-		'magnitude': 3.87,
-		'b_v': - 0.06,
-		'constell': 'Tau',
-		'desigNo': '20',
-		'bsNo': '1149',
-		'main': false,
-		'serialNo': 447,
-		'label': {
-			'vtr': {
-				'x': - 0.8211,
-				'y': 0.5059,
-				'z': - 0.2642
-			},
-			'orthogVtr': {
-				'x': - 0.2758,
-				'y': - 0.7571,
-				'z': - 0.5922
-			},
-			'minZoom': 2.2
-		}
-	},
-	{
-		'longitude': 209.94,
-		'latitude': - 44.89,
-		'magnitude': 3.87,
-		'b_v': - 0.21,
-		'letter': 'upsilon^1',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '5249',
-		'main': false,
-		'serialNo': 448,
-		'label': {
-			'vtr': {
-				'x': 0.0795,
-				'y': - 0.501,
-				'z': - 0.8618
-			},
-			'orthogVtr': {
-				'x': - 0.7854,
-				'y': 0.501,
-				'z': - 0.3637
+				'x': 0.7045,
+				'y': - 0.4089,
+				'z': - 0.5801
 			},
 			'minZoom': 1.5
 		}
@@ -14884,17 +14811,42 @@ let allStars =
 		'desigNo': '55',
 		'bsNo': '7570',
 		'main': false,
-		'serialNo': 449,
+		'serialNo': 446,
 		'label': {
 			'vtr': {
-				'x': - 0.4818,
-				'y': - 0.8313,
-				'z': 0.2771
+				'x': 0.8098,
+				'y': 0.3826,
+				'z': - 0.4447
 			},
 			'orthogVtr': {
-				'x': - 0.7366,
-				'y': 0.5555,
-				'z': 0.3857
+				'x': 0.3449,
+				'y': - 0.9237,
+				'z': - 0.1668
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 209.94,
+		'latitude': - 44.89,
+		'magnitude': 3.87,
+		'b_v': - 0.21,
+		'letter': 'upsilon^1',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '5249',
+		'main': false,
+		'serialNo': 447,
+		'label': {
+			'vtr': {
+				'x': 0.2312,
+				'y': - 0.5891,
+				'z': - 0.7743
+			},
+			'orthogVtr': {
+				'x': - 0.7547,
+				'y': 0.3936,
+				'z': - 0.5248
 			},
 			'minZoom': 1.5
 		}
@@ -14909,19 +14861,43 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '5928',
 		'main': false,
-		'serialNo': 450,
+		'serialNo': 448,
 		'label': {
 			'vtr': {
-				'x': 0.701,
-				'y': 0.3339,
-				'z': 0.6302
+				'x': 0.8615,
+				'y': 0,
+				'z': 0.5077
 			},
 			'orthogVtr': {
-				'x': 0.559,
-				'y': - 0.806,
-				'z': - 0.1948
+				'x': 0.2481,
+				'y': - 0.8724,
+				'z': - 0.4211
 			},
 			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 56.72,
+		'latitude': 24.42,
+		'magnitude': 3.87,
+		'b_v': - 0.06,
+		'constell': 'Tau',
+		'desigNo': '20',
+		'bsNo': '1149',
+		'main': false,
+		'serialNo': 449,
+		'label': {
+			'vtr': {
+				'x': - 0.8211,
+				'y': 0.5059,
+				'z': - 0.2642
+			},
+			'orthogVtr': {
+				'x': - 0.2758,
+				'y': - 0.7571,
+				'z': - 0.5922
+			},
+			'minZoom': 1.9
 		}
 	},
 	{
@@ -14934,17 +14910,41 @@ let allStars =
 		'desigNo': '107',
 		'bsNo': '5487',
 		'main': false,
+		'serialNo': 450,
+		'label': {
+			'vtr': {
+				'x': - 0.0541,
+				'y': - 0.9759,
+				'z': - 0.2115
+			},
+			'orthogVtr': {
+				'x': - 0.6582,
+				'y': 0.1941,
+				'z': - 0.7274
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 131.66,
+		'latitude': - 46.11,
+		'magnitude': 3.87,
+		'b_v': 0.02,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3487',
+		'main': false,
 		'serialNo': 451,
 		'label': {
 			'vtr': {
-				'x': - 0.1814,
-				'y': - 0.9193,
-				'z': - 0.3493
+				'x': - 0.3241,
+				'y': 0.68,
+				'z': - 0.6577
 			},
 			'orthogVtr': {
-				'x': - 0.635,
-				'y': 0.3808,
-				'z': - 0.6722
+				'x': - 0.8262,
+				'y': 0.1353,
+				'z': 0.5469
 			},
 			'minZoom': 1.5
 		}
@@ -14962,39 +14962,14 @@ let allStars =
 		'serialNo': 452,
 		'label': {
 			'vtr': {
-				'x': 0.3418,
-				'y': 0.1376,
-				'z': - 0.9296
+				'x': 0.4598,
+				'y': 0.2699,
+				'z': - 0.846
 			},
 			'orthogVtr': {
-				'x': - 0.6386,
-				'y': - 0.6917,
-				'z': - 0.3372
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 2.57,
-		'latitude': - 45.65,
-		'magnitude': 3.88,
-		'b_v': 1.01,
-		'letter': 'epsilon',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '25',
-		'main': false,
-		'serialNo': 453,
-		'label': {
-			'vtr': {
-				'x': - 0.2319,
-				'y': - 0.2675,
-				'z': 0.9352
-			},
-			'orthogVtr': {
-				'x': 0.6771,
-				'y': 0.6458,
-				'z': 0.3527
+				'x': - 0.5597,
+				'y': - 0.6516,
+				'z': - 0.5121
 			},
 			'minZoom': 1.5
 		}
@@ -15009,17 +14984,17 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '3905',
 		'main': true,
-		'serialNo': 454,
+		'serialNo': 453,
 		'label': {
 			'vtr': {
-				'x': 0.5234,
-				'y': 0,
-				'z': - 0.8521
+				'x': 0.5444,
+				'y': 0.8309,
+				'z': - 0.1147
 			},
 			'orthogVtr': {
-				'x': 0.3725,
-				'y': 0.8994,
-				'z': 0.2288
+				'x': - 0.341,
+				'y': 0.3442,
+				'z': 0.8748
 			},
 			'minZoom': 0.5
 		}
@@ -15034,7 +15009,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5646',
 		'main': false,
-		'serialNo': 455,
+		'serialNo': 454,
 		'label': {
 			'vtr': {
 				'x': - 0.8988,
@@ -15045,6 +15020,31 @@ let allStars =
 				'x': - 0.0015,
 				'y': 0.5477,
 				'z': 0.8367
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 2.57,
+		'latitude': - 45.65,
+		'magnitude': 3.88,
+		'b_v': 1.01,
+		'letter': 'epsilon',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '25',
+		'main': false,
+		'serialNo': 455,
+		'label': {
+			'vtr': {
+				'x': - 0.4734,
+				'y': - 0.4943,
+				'z': 0.7291
+			},
+			'orthogVtr': {
+				'x': 0.5368,
+				'y': 0.4943,
+				'z': 0.6837
 			},
 			'minZoom': 1.5
 		}
@@ -15062,89 +15062,14 @@ let allStars =
 		'serialNo': 456,
 		'label': {
 			'vtr': {
-				'x': 0.9338,
-				'y': 0.1779,
-				'z': - 0.3103
+				'x': 0.8603,
+				'y': 0.349,
+				'z': - 0.3716
 			},
 			'orthogVtr': {
-				'x': - 0.2849,
-				'y': 0.8945,
-				'z': - 0.3445
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 44.32,
-		'latitude': - 8.83,
-		'magnitude': 3.89,
-		'b_v': 1.09,
-		'letter': 'eta',
-		'constell': 'Eri',
-		'desigNo': '3',
-		'bsNo': '874',
-		'main': false,
-		'serialNo': 457,
-		'label': {
-			'vtr': {
-				'x': 0.5199,
-				'y': - 0.549,
-				'z': 0.6545
-			},
-			'orthogVtr': {
-				'x': 0.4795,
-				'y': 0.8216,
-				'z': 0.3083
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 138.82,
-		'latitude': 2.24,
-		'magnitude': 3.89,
-		'b_v': - 0.06,
-		'letter': 'theta',
-		'constell': 'Hya',
-		'desigNo': '22',
-		'bsNo': '3665',
-		'main': false,
-		'serialNo': 458,
-		'label': {
-			'vtr': {
-				'x': - 0.4448,
-				'y': 0.7066,
-				'z': 0.5504
-			},
-			'orthogVtr': {
-				'x': - 0.4864,
-				'y': - 0.7066,
-				'z': 0.514
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 185.2,
-		'latitude': - 0.76,
-		'magnitude': 3.89,
-		'b_v': 0.03,
-		'letter': 'eta',
-		'constell': 'Vir',
-		'desigNo': '15',
-		'bsNo': '4689',
-		'main': false,
-		'serialNo': 459,
-		'label': {
-			'vtr': {
-				'x': - 0.0547,
-				'y': - 0.707,
-				'z': - 0.705
-			},
-			'orthogVtr': {
-				'x': - 0.0734,
-				'y': 0.707,
-				'z': - 0.7033
+				'x': - 0.4616,
+				'y': 0.8426,
+				'z': - 0.2773
 			},
 			'minZoom': 1.5
 		}
@@ -15159,7 +15084,7 @@ let allStars =
 		'desigNo': '21',
 		'bsNo': '7615',
 		'main': true,
-		'serialNo': 460,
+		'serialNo': 457,
 		'label': {
 			'vtr': {
 				'x': - 0.5936,
@@ -15175,25 +15100,76 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 203.02,
-		'latitude': - 39.5,
-		'magnitude': 3.9,
-		'b_v': 1.19,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5089',
+		'longitude': 44.32,
+		'latitude': - 8.83,
+		'magnitude': 3.89,
+		'b_v': 1.09,
+		'letter': 'eta',
+		'constell': 'Eri',
+		'desigNo': '3',
+		'bsNo': '874',
 		'main': false,
-		'serialNo': 461,
+		'serialNo': 458,
 		'label': {
 			'vtr': {
-				'x': 0.1373,
-				'y': 0.2953,
-				'z': 0.9455
+				'x': 0.4164,
+				'y': - 0.6987,
+				'z': 0.5817
 			},
 			'orthogVtr': {
-				'x': 0.6905,
-				'y': - 0.7129,
-				'z': 0.1224
+				'x': 0.5717,
+				'y': 0.6987,
+				'z': 0.4301
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 138.82,
+		'latitude': 2.24,
+		'magnitude': 3.89,
+		'b_v': - 0.06,
+		'letter': 'theta',
+		'constell': 'Hya',
+		'desigNo': '22',
+		'bsNo': '3665',
+		'main': false,
+		'serialNo': 459,
+		'label': {
+			'vtr': {
+				'x': 0.64,
+				'y': - 0.1949,
+				'z': - 0.7432
+			},
+			'orthogVtr': {
+				'x': 0.1573,
+				'y': 0.98,
+				'z': - 0.1216
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 185.2,
+		'latitude': - 0.76,
+		'magnitude': 3.89,
+		'b_v': 0.03,
+		'letter': 'eta',
+		'constell': 'Vir',
+		'desigNo': '15',
+		'bsNo': '4689',
+		'main': false,
+		'serialNo': 460,
+		'label': {
+			'vtr': {
+				'x': - 0.0394,
+				'y': - 0.8314,
+				'z': - 0.5543
+			},
+			'orthogVtr': {
+				'x': - 0.0827,
+				'y': 0.5555,
+				'z': - 0.8274
 			},
 			'minZoom': 1.5
 		}
@@ -15208,7 +15184,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4390',
 		'main': false,
-		'serialNo': 462,
+		'serialNo': 461,
 		'label': {
 			'vtr': {
 				'x': - 0.8037,
@@ -15233,67 +15209,41 @@ let allStars =
 		'desigNo': '35',
 		'bsNo': '3845',
 		'main': false,
+		'serialNo': 462,
+		'label': {
+			'vtr': {
+				'x': - 0.5565,
+				'y': - 0.195,
+				'z': 0.8076
+			},
+			'orthogVtr': {
+				'x': 0.1285,
+				'y': - 0.9806,
+				'z': - 0.1483
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 203.02,
+		'latitude': - 39.5,
+		'magnitude': 3.9,
+		'b_v': 1.19,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5089',
+		'main': false,
 		'serialNo': 463,
 		'label': {
 			'vtr': {
-				'x': - 0.4649,
-				'y': - 0.5554,
-				'z': 0.6894
+				'x': - 0.5854,
+				'y': 0.7716,
+				'z': 0.2487
 			},
 			'orthogVtr': {
-				'x': 0.3317,
-				'y': - 0.8313,
-				'z': - 0.446
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 245.07,
-		'latitude': 46.27,
-		'magnitude': 3.91,
-		'b_v': - 0.15,
-		'letter': 'tau',
-		'constell': 'Her',
-		'desigNo': '22',
-		'bsNo': '6092',
-		'main': false,
-		'serialNo': 464,
-		'label': {
-			'vtr': {
-				'x': 0.1218,
-				'y': 0.678,
-				'z': - 0.7249
-			},
-			'orthogVtr': {
-				'x': 0.9488,
-				'y': 0.1349,
-				'z': 0.2856
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 234.13,
-		'latitude': - 14.85,
-		'magnitude': 3.91,
-		'b_v': 1.01,
-		'letter': 'gamma',
-		'constell': 'Lib',
-		'desigNo': '38',
-		'bsNo': '5787',
-		'main': false,
-		'serialNo': 465,
-		'label': {
-			'vtr': {
-				'x': - 0.6792,
-				'y': 0.6835,
-				'z': - 0.2675
-			},
-			'orthogVtr': {
-				'x': 0.4668,
-				'y': 0.6835,
-				'z': 0.5612
+				'x': 0.3911,
+				'y': 0,
+				'z': 0.9204
 			},
 			'minZoom': 1.5
 		}
@@ -15308,7 +15258,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4743',
 		'main': false,
-		'serialNo': 466,
+		'serialNo': 464,
 		'label': {
 			'vtr': {
 				'x': - 0.705,
@@ -15319,6 +15269,56 @@ let allStars =
 				'x': - 0.3193,
 				'y': 0.3547,
 				'z': 0.8788
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 245.07,
+		'latitude': 46.27,
+		'magnitude': 3.91,
+		'b_v': - 0.15,
+		'letter': 'tau',
+		'constell': 'Her',
+		'desigNo': '22',
+		'bsNo': '6092',
+		'main': false,
+		'serialNo': 465,
+		'label': {
+			'vtr': {
+				'x': - 0.2506,
+				'y': 0.5748,
+				'z': - 0.779
+			},
+			'orthogVtr': {
+				'x': 0.9232,
+				'y': 0.384,
+				'z': - 0.0136
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 234.13,
+		'latitude': - 14.85,
+		'magnitude': 3.91,
+		'b_v': 1.01,
+		'letter': 'gamma',
+		'constell': 'Lib',
+		'desigNo': '38',
+		'bsNo': '5787',
+		'main': false,
+		'serialNo': 466,
+		'label': {
+			'vtr': {
+				'x': - 0.6792,
+				'y': 0.6835,
+				'z': - 0.2675
+			},
+			'orthogVtr': {
+				'x': 0.4668,
+				'y': 0.6835,
+				'z': 0.5612
 			},
 			'minZoom': 1.5
 		}
@@ -15336,14 +15336,14 @@ let allStars =
 		'serialNo': 467,
 		'label': {
 			'vtr': {
-				'x': - 0.5825,
-				'y': - 0.7032,
-				'z': - 0.4077
+				'x': - 0.1207,
+				'y': - 0.9753,
+				'z': - 0.1848
 			},
 			'orthogVtr': {
-				'x': 0.6546,
-				'y': - 0.7032,
-				'z': 0.2775
+				'x': 0.8679,
+				'y': - 0.194,
+				'z': 0.4572
 			},
 			'minZoom': 1.5
 		}
@@ -15373,6 +15373,56 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 319.17,
+		'latitude': 5.32,
+		'magnitude': 3.92,
+		'b_v': 0.55,
+		'letter': 'alpha',
+		'constell': 'Equ',
+		'desigNo': '8',
+		'bsNo': '8131',
+		'main': false,
+		'serialNo': 469,
+		'label': {
+			'vtr': {
+				'x': 0.6538,
+				'y': 0,
+				'z': - 0.7567
+			},
+			'orthogVtr': {
+				'x': 0.0702,
+				'y': - 0.9957,
+				'z': 0.0606
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 255.24,
+		'latitude': 30.9,
+		'magnitude': 3.92,
+		'b_v': - 0.02,
+		'letter': 'epsilon',
+		'constell': 'Her',
+		'desigNo': '58',
+		'bsNo': '6324',
+		'main': false,
+		'serialNo': 470,
+		'label': {
+			'vtr': {
+				'x': - 0.4909,
+				'y': - 0.7927,
+				'z': 0.3613
+			},
+			'orthogVtr': {
+				'x': - 0.8433,
+				'y': 0.3284,
+				'z': - 0.4254
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
 		'longitude': 290.67,
 		'latitude': - 17.81,
 		'magnitude': 3.92,
@@ -15382,7 +15432,7 @@ let allStars =
 		'desigNo': '44',
 		'bsNo': '7340',
 		'main': false,
-		'serialNo': 469,
+		'serialNo': 471,
 		'label': {
 			'vtr': {
 				'x': 0.43,
@@ -15398,81 +15448,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 319.17,
-		'latitude': 5.32,
-		'magnitude': 3.92,
-		'b_v': 0.55,
-		'letter': 'alpha',
-		'constell': 'Equ',
-		'desigNo': '8',
-		'bsNo': '8131',
-		'main': false,
-		'serialNo': 470,
-		'label': {
-			'vtr': {
-				'x': 0.6549,
-				'y': - 0.1942,
-				'z': - 0.7303
-			},
-			'orthogVtr': {
-				'x': - 0.0587,
-				'y': - 0.9766,
-				'z': 0.2071
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 255.24,
-		'latitude': 30.9,
-		'magnitude': 3.92,
-		'b_v': - 0.02,
-		'letter': 'epsilon',
-		'constell': 'Her',
-		'desigNo': '58',
-		'bsNo': '6324',
-		'main': false,
-		'serialNo': 471,
-		'label': {
-			'vtr': {
-				'x': - 0.1308,
-				'y': - 0.8581,
-				'z': 0.4966
-			},
-			'orthogVtr': {
-				'x': - 0.967,
-				'y': 0,
-				'z': - 0.2548
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 69.3,
-		'latitude': - 3.32,
-		'magnitude': 3.93,
-		'b_v': - 0.21,
-		'letter': 'nu',
-		'constell': 'Eri',
-		'desigNo': '48',
-		'bsNo': '1463',
-		'main': false,
-		'serialNo': 472,
-		'label': {
-			'vtr': {
-				'x': 0.1624,
-				'y': - 0.9791,
-				'z': 0.1221
-			},
-			'orthogVtr': {
-				'x': 0.9215,
-				'y': 0.1948,
-				'z': 0.3361
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
 		'longitude': 167.34,
 		'latitude': - 59.07,
 		'magnitude': 3.93,
@@ -15482,7 +15457,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4337',
 		'main': false,
-		'serialNo': 473,
+		'serialNo': 472,
 		'label': {
 			'vtr': {
 				'x': - 0.8369,
@@ -15498,29 +15473,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 241.96,
-		'latitude': - 20.72,
+		'longitude': 69.3,
+		'latitude': - 3.32,
 		'magnitude': 3.93,
-		'b_v': - 0.05,
-		'letter': 'omega^1',
-		'constell': 'Sco',
-		'labelAngle': 0,
-		'desigNo': '9',
-		'bsNo': '5993',
+		'b_v': - 0.21,
+		'letter': 'nu',
+		'constell': 'Eri',
+		'desigNo': '48',
+		'bsNo': '1463',
 		'main': false,
-		'serialNo': 474,
+		'serialNo': 473,
 		'label': {
 			'vtr': {
-				'x': - 0.8981,
-				'y': 0.1825,
-				'z': - 0.4001
+				'x': - 0.0205,
+				'y': - 0.9983,
+				'z': 0.0542
 			},
 			'orthogVtr': {
-				'x': 0.0091,
-				'y': 0.9173,
-				'z': 0.398
+				'x': 0.9354,
+				'y': 0,
+				'z': 0.3535
 			},
-			'minZoom': 3
+			'minZoom': 1.5
 		}
 	},
 	{
@@ -15532,67 +15506,17 @@ let allStars =
 		'desigNo': '67',
 		'bsNo': '6714',
 		'main': false,
-		'serialNo': 475,
+		'serialNo': 474,
 		'label': {
 			'vtr': {
-				'x': 0.3824,
+				'x': - 0.383,
 				'y': 0.9227,
-				'z': - 0.0498
+				'z': - 0.0447
 			},
 			'orthogVtr': {
-				'x': 0.924,
-				'y': - 0.3822,
-				'z': 0.0134
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 22.99,
-		'latitude': - 48.98,
-		'magnitude': 3.93,
-		'b_v': 0.97,
-		'letter': 'delta',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '440',
-		'main': false,
-		'serialNo': 476,
-		'label': {
-			'vtr': {
-				'x': 0.4922,
-				'y': 0.6064,
-				'z': - 0.6245
-			},
-			'orthogVtr': {
-				'x': - 0.6266,
-				'y': - 0.2512,
-				'z': - 0.7377
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 115.4,
-		'latitude': - 72.65,
-		'magnitude': 3.93,
-		'b_v': 1.03,
-		'letter': 'zeta',
-		'constell': 'Vol',
-		'desigNo': '',
-		'bsNo': '3024',
-		'main': false,
-		'serialNo': 477,
-		'label': {
-			'vtr': {
-				'x': - 0.4094,
-				'y': 0.2982,
-				'z': - 0.8622
-			},
-			'orthogVtr': {
-				'x': - 0.9033,
-				'y': 0,
-				'z': 0.4289
+				'x': 0.9237,
+				'y': 0.3822,
+				'z': - 0.0257
 			},
 			'minZoom': 1.5
 		}
@@ -15607,17 +15531,17 @@ let allStars =
 		'desigNo': '18',
 		'bsNo': '854',
 		'main': false,
-		'serialNo': 478,
+		'serialNo': 475,
 		'label': {
 			'vtr': {
-				'x': 0.6932,
-				'y': 0,
-				'z': 0.7208
+				'x': 0.4281,
+				'y': - 0.5926,
+				'z': - 0.6823
 			},
 			'orthogVtr': {
-				'x': - 0.5744,
-				'y': 0.6042,
-				'z': 0.5523
+				'x': 0.7919,
+				'y': - 0.1179,
+				'z': 0.5992
 			},
 			'minZoom': 1.5
 		}
@@ -15632,67 +15556,118 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '100',
 		'main': false,
-		'serialNo': 479,
+		'serialNo': 476,
 		'label': {
 			'vtr': {
-				'x': 0.1179,
-				'y': 0,
-				'z': 0.993
+				'x': - 0.2823,
+				'y': - 0.4025,
+				'z': 0.8708
 			},
 			'orthogVtr': {
-				'x': 0.6846,
-				'y': 0.7244,
-				'z': - 0.0813
+				'x': 0.6347,
+				'y': 0.6023,
+				'z': 0.4841
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 115.52,
-		'latitude': - 9.59,
+		'longitude': 22.99,
+		'latitude': - 48.98,
+		'magnitude': 3.93,
+		'b_v': 0.97,
+		'letter': 'delta',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '440',
+		'main': false,
+		'serialNo': 477,
+		'label': {
+			'vtr': {
+				'x': 0.7574,
+				'y': 0.6437,
+				'z': - 0.1094
+			},
+			'orthogVtr': {
+				'x': - 0.2476,
+				'y': 0.128,
+				'z': - 0.9604
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 241.96,
+		'latitude': - 20.72,
+		'magnitude': 3.93,
+		'b_v': - 0.05,
+		'letter': 'omega^1',
+		'constell': 'Sco',
+		'labelAngle': 0,
+		'desigNo': '9',
+		'bsNo': '5993',
+		'main': false,
+		'serialNo': 478,
+		'label': {
+			'vtr': {
+				'x': - 0.8981,
+				'y': 0.1825,
+				'z': - 0.4001
+			},
+			'orthogVtr': {
+				'x': 0.0091,
+				'y': 0.9173,
+				'z': 0.398
+			},
+			'minZoom': 2.6
+		}
+	},
+	{
+		'longitude': 115.4,
+		'latitude': - 72.65,
+		'magnitude': 3.93,
+		'b_v': 1.03,
+		'letter': 'zeta',
+		'constell': 'Vol',
+		'desigNo': '',
+		'bsNo': '3024',
+		'main': false,
+		'serialNo': 479,
+		'label': {
+			'vtr': {
+				'x': - 0.5236,
+				'y': - 0.1657,
+				'z': 0.8357
+			},
+			'orthogVtr': {
+				'x': 0.8423,
+				'y': - 0.248,
+				'z': 0.4786
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 131.42,
+		'latitude': 18.09,
 		'magnitude': 3.94,
-		'b_v': 1.02,
-		'letter': 'alpha',
-		'constell': 'Mon',
-		'desigNo': '26',
-		'bsNo': '2970',
+		'b_v': 1.08,
+		'letter': 'delta',
+		'constell': 'Cnc',
+		'desigNo': '47',
+		'bsNo': '3461',
 		'main': false,
 		'serialNo': 480,
 		'label': {
 			'vtr': {
-				'x': - 0.8711,
-				'y': - 0.1924,
-				'z': 0.4519
+				'x': 0.0972,
+				'y': - 0.8782,
+				'z': - 0.4683
 			},
 			'orthogVtr': {
-				'x': 0.2465,
-				'y': - 0.9671,
-				'z': 0.0634
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 17.28,
-		'latitude': - 55.15,
-		'magnitude': 3.94,
-		'b_v': - 0.12,
-		'letter': 'zeta',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '338',
-		'main': false,
-		'serialNo': 481,
-		'label': {
-			'vtr': {
-				'x': 0.7836,
-				'y': 0.5714,
-				'z': - 0.2438
-			},
-			'orthogVtr': {
-				'x': - 0.297,
-				'y': 0,
-				'z': - 0.9549
+				'x': 0.7714,
+				'y': 0.3638,
+				'z': - 0.5221
 			},
 			'minZoom': 1.5
 		}
@@ -15707,7 +15682,7 @@ let allStars =
 		'desigNo': '58',
 		'bsNo': '8028',
 		'main': false,
-		'serialNo': 482,
+		'serialNo': 481,
 		'label': {
 			'vtr': {
 				'x': - 0.3369,
@@ -15723,6 +15698,56 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 115.52,
+		'latitude': - 9.59,
+		'magnitude': 3.94,
+		'b_v': 1.02,
+		'letter': 'alpha',
+		'constell': 'Mon',
+		'desigNo': '26',
+		'bsNo': '2970',
+		'main': false,
+		'serialNo': 482,
+		'label': {
+			'vtr': {
+				'x': - 0.4117,
+				'y': 0.911,
+				'z': 0.026
+			},
+			'orthogVtr': {
+				'x': - 0.8063,
+				'y': - 0.3773,
+				'z': 0.4556
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 17.28,
+		'latitude': - 55.15,
+		'magnitude': 3.94,
+		'b_v': - 0.12,
+		'letter': 'zeta',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '338',
+		'main': false,
+		'serialNo': 483,
+		'label': {
+			'vtr': {
+				'x': 0.8265,
+				'y': 0.5605,
+				'z': - 0.0528
+			},
+			'orthogVtr': {
+				'x': - 0.1385,
+				'y': 0.1115,
+				'z': - 0.9841
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
 		'longitude': 116.13,
 		'latitude': - 29,
 		'magnitude': 3.94,
@@ -15731,42 +15756,17 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '2996',
 		'main': false,
-		'serialNo': 483,
-		'label': {
-			'vtr': {
-				'x': 0.8978,
-				'y': 0,
-				'z': - 0.4404
-			},
-			'orthogVtr': {
-				'x': - 0.2135,
-				'y': 0.8746,
-				'z': - 0.4353
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 131.42,
-		'latitude': 18.09,
-		'magnitude': 3.94,
-		'b_v': 1.08,
-		'letter': 'delta',
-		'constell': 'Cnc',
-		'desigNo': '47',
-		'bsNo': '3461',
-		'main': false,
 		'serialNo': 484,
 		'label': {
 			'vtr': {
-				'x': - 0.7714,
-				'y': - 0.3638,
-				'z': 0.5221
+				'x': 0.4839,
+				'y': 0.6184,
+				'z': - 0.6192
 			},
 			'orthogVtr': {
-				'x': 0.0972,
-				'y': - 0.8782,
-				'z': - 0.4683
+				'x': - 0.7858,
+				'y': 0.6184,
+				'z': 0.0036
 			},
 			'minZoom': 1.5
 		}
@@ -15784,14 +15784,14 @@ let allStars =
 		'serialNo': 485,
 		'label': {
 			'vtr': {
-				'x': 0.6597,
-				'y': 0.6675,
-				'z': - 0.3453
+				'x': 0.891,
+				'y': 0.3612,
+				'z': - 0.2749
 			},
 			'orthogVtr': {
-				'x': - 0.7356,
-				'y': 0.6675,
-				'z': - 0.1153
+				'x': - 0.4272,
+				'y': 0.8721,
+				'z': - 0.2386
 			},
 			'minZoom': 1.5
 		}
@@ -15832,14 +15832,139 @@ let allStars =
 		'serialNo': 487,
 		'label': {
 			'vtr': {
-				'x': - 0.3182,
-				'y': - 0.5221,
-				'z': 0.7913
+				'x': - 0.2743,
+				'y': - 0.3596,
+				'z': 0.8919
 			},
 			'orthogVtr': {
-				'x': 0.1937,
-				'y': 0.7813,
-				'z': 0.5933
+				'x': 0.252,
+				'y': 0.8682,
+				'z': 0.4275
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 89.92,
+		'latitude': - 42.81,
+		'magnitude': 3.96,
+		'b_v': 1.15,
+		'letter': 'eta',
+		'constell': 'Col',
+		'desigNo': '',
+		'bsNo': '2120',
+		'main': false,
+		'serialNo': 488,
+		'label': {
+			'vtr': {
+				'x': 0.0009,
+				'y': 0.7336,
+				'z': - 0.6796
+			},
+			'orthogVtr': {
+				'x': - 1,
+				'y': 0,
+				'z': - 0.0014
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 304,
+		'latitude': 47.77,
+		'magnitude': 3.96,
+		'b_v': 1.45,
+		'letter': 'omicron^2',
+		'constell': 'Cyg',
+		'desigNo': '32',
+		'bsNo': '7751',
+		'main': false,
+		'serialNo': 489,
+		'label': {
+			'vtr': {
+				'x': 0.6075,
+				'y': 0.2572,
+				'z': - 0.7515
+			},
+			'orthogVtr': {
+				'x': 0.6998,
+				'y': - 0.6209,
+				'z': 0.3531
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 62.48,
+		'latitude': 47.76,
+		'magnitude': 3.96,
+		'b_v': - 0.03,
+		'letter': 'MX',
+		'constell': 'Per',
+		'desigNo': '48',
+		'bsNo': '1273',
+		'main': false,
+		'serialNo': 490,
+		'label': {
+			'vtr': {
+				'x': 0.8868,
+				'y': 0,
+				'z': 0.4621
+			},
+			'orthogVtr': {
+				'x': - 0.3421,
+				'y': 0.6722,
+				'z': 0.6566
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 290.97,
+		'latitude': - 44.42,
+		'magnitude': 3.96,
+		'b_v': - 0.09,
+		'letter': 'beta^1',
+		'constell': 'Sgr',
+		'desigNo': '',
+		'bsNo': '7337',
+		'main': false,
+		'serialNo': 491,
+		'label': {
+			'vtr': {
+				'x': - 0.3105,
+				'y': 0.5939,
+				'z': 0.7422
+			},
+			'orthogVtr': {
+				'x': 0.9156,
+				'y': 0.3968,
+				'z': 0.0655
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 291.27,
+		'latitude': - 40.58,
+		'magnitude': 3.96,
+		'b_v': - 0.11,
+		'letter': 'alpha',
+		'constell': 'Sgr',
+		'desigNo': '',
+		'bsNo': '7348',
+		'main': false,
+		'serialNo': 492,
+		'label': {
+			'vtr': {
+				'x': 0.4921,
+				'y': - 0.537,
+				'z': - 0.6852
+			},
+			'orthogVtr': {
+				'x': - 0.8258,
+				'y': - 0.537,
+				'z': - 0.1721
 			},
 			'minZoom': 1.5
 		}
@@ -15853,7 +15978,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3579',
 		'main': false,
-		'serialNo': 488,
+		'serialNo': 493,
 		'label': {
 			'vtr': {
 				'x': 0.0044,
@@ -15869,56 +15994,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 290.97,
-		'latitude': - 44.42,
-		'magnitude': 3.96,
-		'b_v': - 0.09,
-		'letter': 'beta^1',
-		'constell': 'Sgr',
-		'desigNo': '',
-		'bsNo': '7337',
-		'main': false,
-		'serialNo': 489,
-		'label': {
-			'vtr': {
-				'x': 0.0635,
-				'y': 0.7005,
-				'z': 0.7108
-			},
-			'orthogVtr': {
-				'x': 0.9647,
-				'y': 0.1393,
-				'z': - 0.2235
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 304,
-		'latitude': 47.77,
-		'magnitude': 3.96,
-		'b_v': 1.45,
-		'letter': 'omicron^2',
-		'constell': 'Cyg',
-		'desigNo': '32',
-		'bsNo': '7751',
-		'main': false,
-		'serialNo': 490,
-		'label': {
-			'vtr': {
-				'x': - 0.8049,
-				'y': 0.5588,
-				'z': - 0.1997
-			},
-			'orthogVtr': {
-				'x': 0.4593,
-				'y': 0.3734,
-				'z': - 0.806
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
 		'longitude': 137.92,
 		'latitude': - 62.39,
 		'magnitude': 3.96,
@@ -15927,167 +16002,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3663',
 		'main': false,
-		'serialNo': 491,
-		'label': {
-			'vtr': {
-				'x': - 0.0088,
-				'y': - 0.3277,
-				'z': 0.9447
-			},
-			'orthogVtr': {
-				'x': 0.9389,
-				'y': - 0.3277,
-				'z': - 0.1049
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 89.92,
-		'latitude': - 42.81,
-		'magnitude': 3.96,
-		'b_v': 1.15,
-		'letter': 'eta',
-		'constell': 'Col',
-		'desigNo': '',
-		'bsNo': '2120',
-		'main': false,
-		'serialNo': 492,
-		'label': {
-			'vtr': {
-				'x': 0.832,
-				'y': 0.4076,
-				'z': - 0.3764
-			},
-			'orthogVtr': {
-				'x': - 0.5548,
-				'y': 0.61,
-				'z': - 0.5658
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 291.27,
-		'latitude': - 40.58,
-		'magnitude': 3.96,
-		'b_v': - 0.11,
-		'letter': 'alpha',
-		'constell': 'Sgr',
-		'desigNo': '',
-		'bsNo': '7348',
-		'main': false,
-		'serialNo': 493,
-		'label': {
-			'vtr': {
-				'x': - 0.1386,
-				'y': 0.7017,
-				'z': 0.6989
-			},
-			'orthogVtr': {
-				'x': 0.9513,
-				'y': 0.2906,
-				'z': - 0.1032
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 62.48,
-		'latitude': 47.76,
-		'magnitude': 3.96,
-		'b_v': - 0.03,
-		'letter': 'MX',
-		'constell': 'Per',
-		'desigNo': '48',
-		'bsNo': '1273',
-		'main': false,
 		'serialNo': 494,
 		'label': {
 			'vtr': {
-				'x': 0.8031,
-				'y': 0.1311,
-				'z': 0.5813
+				'x': 0.5143,
+				'y': - 0.4545,
+				'z': 0.7272
 			},
 			'orthogVtr': {
-				'x': - 0.5085,
-				'y': 0.6593,
-				'z': 0.5538
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 130.2,
-		'latitude': - 35.37,
-		'magnitude': 3.97,
-		'b_v': 0.94,
-		'letter': 'beta',
-		'constell': 'Pyx',
-		'desigNo': '',
-		'bsNo': '3438',
-		'main': false,
-		'serialNo': 495,
-		'label': {
-			'vtr': {
-				'x': - 0.7638,
-				'y': 0,
-				'z': 0.6455
-			},
-			'orthogVtr': {
-				'x': 0.3736,
-				'y': - 0.8154,
-				'z': 0.4421
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 341.84,
-		'latitude': 23.66,
-		'magnitude': 3.97,
-		'b_v': 1.07,
-		'letter': 'lambda',
-		'constell': 'Peg',
-		'desigNo': '47',
-		'bsNo': '8667',
-		'main': false,
-		'serialNo': 496,
-		'label': {
-			'vtr': {
-				'x': - 0.3801,
-				'y': 0.1787,
-				'z': 0.9075
-			},
-			'orthogVtr': {
-				'x': - 0.3132,
-				'y': 0.8983,
-				'z': - 0.308
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 183.14,
-		'latitude': - 52.47,
-		'magnitude': 3.97,
-		'b_v': - 0.16,
-		'letter': 'rho',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '4638',
-		'main': false,
-		'serialNo': 497,
-		'label': {
-			'vtr': {
-				'x': 0.5987,
-				'y': - 0.4308,
-				'z': 0.6753
-			},
-			'orthogVtr': {
-				'x': 0.5212,
-				'y': - 0.4308,
-				'z': - 0.7368
+				'x': 0.7856,
+				'y': - 0.0904,
+				'z': - 0.6121
 			},
 			'minZoom': 1.5
 		}
@@ -16102,7 +16027,7 @@ let allStars =
 		'desigNo': '32',
 		'bsNo': '2012',
 		'main': false,
-		'serialNo': 498,
+		'serialNo': 495,
 		'label': {
 			'vtr': {
 				'x': 0.9842,
@@ -16118,51 +16043,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 300.65,
-		'latitude': - 72.86,
+		'longitude': 183.14,
+		'latitude': - 52.47,
 		'magnitude': 3.97,
-		'b_v': - 0.03,
-		'letter': 'epsilon',
-		'constell': 'Pav',
+		'b_v': - 0.16,
+		'letter': 'rho',
+		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '7590',
+		'bsNo': '4638',
 		'main': false,
-		'serialNo': 499,
+		'serialNo': 496,
 		'label': {
 			'vtr': {
-				'x': 0.6084,
-				'y': - 0.1128,
-				'z': - 0.7856
+				'x': 0.5987,
+				'y': - 0.4308,
+				'z': 0.6753
 			},
 			'orthogVtr': {
-				'x': - 0.7793,
-				'y': - 0.2723,
-				'z': - 0.5644
+				'x': 0.5212,
+				'y': - 0.4308,
+				'z': - 0.7368
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 109.2,
-		'latitude': - 67.99,
+		'longitude': 66.17,
+		'latitude': - 33.98,
 		'magnitude': 3.97,
-		'b_v': 0.76,
-		'letter': 'delta',
-		'constell': 'Vol',
-		'desigNo': '',
-		'bsNo': '2803',
+		'b_v': 1.47,
+		'constell': 'Eri',
+		'desigNo': '43',
+		'bsNo': '1393',
 		'main': false,
-		'serialNo': 500,
+		'serialNo': 497,
 		'label': {
 			'vtr': {
-				'x': - 0.8834,
-				'y': 0.265,
-				'z': - 0.3866
+				'x': - 0.5587,
+				'y': - 0.7661,
+				'z': 0.3177
 			},
 			'orthogVtr': {
-				'x': - 0.4522,
-				'y': - 0.265,
-				'z': 0.8517
+				'x': 0.7587,
+				'y': - 0.3173,
+				'z': 0.5689
 			},
 			'minZoom': 1.5
 		}
@@ -16177,17 +16101,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8556',
 		'main': false,
-		'serialNo': 501,
+		'serialNo': 498,
 		'label': {
 			'vtr': {
-				'x': 0.3163,
-				'y': 0.604,
-				'z': 0.7315
+				'x': 0.441,
+				'y': 0.6712,
+				'z': 0.5959
 			},
 			'orthogVtr': {
-				'x': 0.6701,
-				'y': 0.4036,
-				'z': - 0.623
+				'x': 0.5955,
+				'y': 0.278,
+				'z': - 0.7537
 			},
 			'minZoom': 1.5
 		}
@@ -16202,66 +16126,117 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '5883',
 		'main': false,
-		'serialNo': 502,
+		'serialNo': 499,
 		'label': {
 			'vtr': {
-				'x': 0.7746,
-				'y': 0.1623,
-				'z': 0.6112
+				'x': 0.6713,
+				'y': 0.3184,
+				'z': 0.6693
 			},
 			'orthogVtr': {
-				'x': 0.4535,
-				'y': - 0.8162,
-				'z': - 0.358
+				'x': 0.596,
+				'y': - 0.7688,
+				'z': - 0.2319
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 66.17,
-		'latitude': - 33.98,
+		'longitude': 300.65,
+		'latitude': - 72.86,
 		'magnitude': 3.97,
-		'b_v': 1.47,
-		'constell': 'Eri',
-		'desigNo': '43',
-		'bsNo': '1393',
+		'b_v': - 0.03,
+		'letter': 'epsilon',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '7590',
+		'main': false,
+		'serialNo': 500,
+		'label': {
+			'vtr': {
+				'x': - 0.6456,
+				'y': - 0.289,
+				'z': - 0.7068
+			},
+			'orthogVtr': {
+				'x': - 0.7487,
+				'y': 0.0575,
+				'z': 0.6604
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 341.84,
+		'latitude': 23.66,
+		'magnitude': 3.97,
+		'b_v': 1.07,
+		'letter': 'lambda',
+		'constell': 'Peg',
+		'desigNo': '47',
+		'bsNo': '8667',
+		'main': false,
+		'serialNo': 501,
+		'label': {
+			'vtr': {
+				'x': 0.49,
+				'y': - 0.6477,
+				'z': - 0.5834
+			},
+			'orthogVtr': {
+				'x': 0.0492,
+				'y': - 0.6477,
+				'z': 0.7603
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 130.2,
+		'latitude': - 35.37,
+		'magnitude': 3.97,
+		'b_v': 0.94,
+		'letter': 'beta',
+		'constell': 'Pyx',
+		'desigNo': '',
+		'bsNo': '3438',
+		'main': false,
+		'serialNo': 502,
+		'label': {
+			'vtr': {
+				'x': - 0.7638,
+				'y': 0,
+				'z': 0.6455
+			},
+			'orthogVtr': {
+				'x': 0.3736,
+				'y': - 0.8154,
+				'z': 0.4421
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 109.2,
+		'latitude': - 67.99,
+		'magnitude': 3.97,
+		'b_v': 0.76,
+		'letter': 'delta',
+		'constell': 'Vol',
+		'desigNo': '',
+		'bsNo': '2803',
 		'main': false,
 		'serialNo': 503,
 		'label': {
 			'vtr': {
-				'x': - 0.3999,
-				'y': - 0.8133,
-				'z': 0.4226
+				'x': - 0.1148,
+				'y': 0.3676,
+				'z': - 0.9229
 			},
 			'orthogVtr': {
-				'x': 0.8531,
-				'y': - 0.1618,
-				'z': 0.496
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 60.03,
-		'latitude': 35.84,
-		'magnitude': 3.98,
-		'b_v': 0.02,
-		'letter': 'xi',
-		'constell': 'Per',
-		'desigNo': '46',
-		'bsNo': '1228',
-		'main': false,
-		'serialNo': 504,
-		'label': {
-			'vtr': {
-				'x': 0.0613,
-				'y': 0.7489,
-				'z': 0.6598
-			},
-			'orthogVtr': {
-				'x': - 0.9123,
-				'y': 0.3102,
-				'z': - 0.2674
+				'x': - 0.9857,
+				'y': 0.0731,
+				'z': 0.1517
 			},
 			'minZoom': 1.5
 		}
@@ -16276,41 +16251,67 @@ let allStars =
 		'desigNo': '73',
 		'bsNo': '8252',
 		'main': false,
-		'serialNo': 505,
+		'serialNo': 504,
 		'label': {
 			'vtr': {
-				'x': 0.1499,
-				'y': - 0.581,
-				'z': 0.8
+				'x': 0.0116,
+				'y': 0.4941,
+				'z': - 0.8693
 			},
 			'orthogVtr': {
-				'x': - 0.8128,
-				'y': 0.3882,
-				'z': 0.4343
+				'x': 0.8265,
+				'y': - 0.4941,
+				'z': - 0.2699
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 201.48,
-		'latitude': 54.9,
+		'longitude': 60.03,
+		'latitude': 35.84,
+		'magnitude': 3.98,
+		'b_v': 0.02,
+		'letter': 'xi',
+		'constell': 'Per',
+		'desigNo': '46',
+		'bsNo': '1228',
+		'main': false,
+		'serialNo': 505,
+		'label': {
+			'vtr': {
+				'x': - 0.0613,
+				'y': - 0.7489,
+				'z': - 0.6598
+			},
+			'orthogVtr': {
+				'x': 0.9123,
+				'y': - 0.3102,
+				'z': 0.2674
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 30.21,
+		'latitude': - 20.99,
 		'magnitude': 3.99,
-		'b_v': 0.17,
-		'constell': 'UMa',
-		'desigNo': '80',
-		'bsNo': '5062',
+		'b_v': 1.55,
+		'letter': 'upsilon',
+		'constell': 'Cet',
+		'desigNo': '59',
+		'bsNo': '585',
 		'main': false,
 		'serialNo': 506,
 		'label': {
 			'vtr': {
-				'x': 0.6296,
-				'y': 0.22,
-				'z': 0.7451
+				'x': - 0.0222,
+				'y': 0.7763,
+				'z': - 0.63
 			},
 			'orthogVtr': {
-				'x': - 0.5632,
-				'y': - 0.5312,
-				'z': 0.6329
+				'x': - 0.5904,
+				'y': - 0.5187,
+				'z': - 0.6184
 			},
 			'minZoom': 1.5
 		}
@@ -16328,63 +16329,14 @@ let allStars =
 		'serialNo': 507,
 		'label': {
 			'vtr': {
-				'x': - 0.7107,
-				'y': 0.7029,
-				'z': - 0.0287
+				'x': - 0.5605,
+				'y': 0.8265,
+				'z': - 0.0527
 			},
 			'orthogVtr': {
-				'x': - 0.7001,
-				'y': - 0.7029,
-				'z': 0.1256
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 30.21,
-		'latitude': - 20.99,
-		'magnitude': 3.99,
-		'b_v': 1.55,
-		'letter': 'upsilon',
-		'constell': 'Cet',
-		'desigNo': '59',
-		'bsNo': '585',
-		'main': false,
-		'serialNo': 508,
-		'label': {
-			'vtr': {
-				'x': - 0.0222,
-				'y': 0.7763,
-				'z': - 0.63
-			},
-			'orthogVtr': {
-				'x': - 0.5904,
-				'y': - 0.5187,
-				'z': - 0.6184
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 156.18,
-		'latitude': - 74.12,
-		'magnitude': 3.99,
-		'b_v': 0.37,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4102',
-		'main': false,
-		'serialNo': 509,
-		'label': {
-			'vtr': {
-				'x': - 0.7098,
-				'y': 0.1047,
-				'z': 0.6965
-			},
-			'orthogVtr': {
-				'x': 0.6584,
-				'y': - 0.2528,
-				'z': 0.709
+				'x': - 0.8253,
+				'y': - 0.5522,
+				'z': 0.1176
 			},
 			'minZoom': 1.5
 		}
@@ -16399,17 +16351,90 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8848',
 		'main': false,
+		'serialNo': 508,
+		'label': {
+			'vtr': {
+				'x': 0.1803,
+				'y': 0,
+				'z': - 0.9836
+			},
+			'orthogVtr': {
+				'x': - 0.8354,
+				'y': - 0.5278,
+				'z': - 0.1532
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 201.48,
+		'latitude': 54.9,
+		'magnitude': 3.99,
+		'b_v': 0.17,
+		'constell': 'UMa',
+		'desigNo': '80',
+		'bsNo': '5062',
+		'main': false,
+		'serialNo': 509,
+		'label': {
+			'vtr': {
+				'x': 0.6296,
+				'y': 0.22,
+				'z': 0.7451
+			},
+			'orthogVtr': {
+				'x': - 0.5632,
+				'y': - 0.5312,
+				'z': 0.6329
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 156.18,
+		'latitude': - 74.12,
+		'magnitude': 3.99,
+		'b_v': 0.37,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4102',
+		'main': false,
 		'serialNo': 510,
 		'label': {
 			'vtr': {
-				'x': 0.8545,
-				'y': 0.5177,
-				'z': - 0.0417
+				'x': - 0.9675,
+				'y': 0.2528,
+				'z': - 0.0088
 			},
 			'orthogVtr': {
-				'x': 0.0139,
-				'y': - 0.103,
-				'z': - 0.9946
+				'x': - 0.0364,
+				'y': - 0.1047,
+				'z': 0.9938
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 171.21,
+		'latitude': 10.43,
+		'magnitude': 4,
+		'b_v': 0.42,
+		'letter': 'iota',
+		'constell': 'Leo',
+		'desigNo': '78',
+		'bsNo': '4399',
+		'main': false,
+		'serialNo': 511,
+		'label': {
+			'vtr': {
+				'x': - 0.1528,
+				'y': 0,
+				'z': 0.9883
+			},
+			'orthogVtr': {
+				'x': - 0.1789,
+				'y': - 0.9835,
+				'z': - 0.0277
 			},
 			'minZoom': 1.5
 		}
@@ -16424,7 +16449,7 @@ let allStars =
 		'desigNo': '14',
 		'bsNo': '6027',
 		'main': false,
-		'serialNo': 511,
+		'serialNo': 512,
 		'label': {
 			'vtr': {
 				'x': 0.9051,
@@ -16449,190 +16474,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3615',
 		'main': false,
-		'serialNo': 512,
-		'label': {
-			'vtr': {
-				'x': 0.9336,
-				'y': - 0.3319,
-				'z': 0.1351
-			},
-			'orthogVtr': {
-				'x': 0.2165,
-				'y': 0.2218,
-				'z': - 0.9508
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 171.21,
-		'latitude': 10.43,
-		'magnitude': 4,
-		'b_v': 0.42,
-		'letter': 'iota',
-		'constell': 'Leo',
-		'desigNo': '78',
-		'bsNo': '4399',
-		'main': false,
 		'serialNo': 513,
 		'label': {
 			'vtr': {
-				'x': - 0.115,
-				'y': 0.1919,
-				'z': 0.9747
+				'x': 0.8734,
+				'y': - 0.3688,
+				'z': 0.318
 			},
 			'orthogVtr': {
-				'x': - 0.2053,
-				'y': - 0.9646,
-				'z': 0.1657
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 26.19,
-		'latitude': 50.78,
-		'magnitude': 4.01,
-		'b_v': - 0.1,
-		'letter': 'phi',
-		'constell': 'Per',
-		'desigNo': '',
-		'bsNo': '496',
-		'main': false,
-		'serialNo': 514,
-		'label': {
-			'vtr': {
-				'x': 0.4413,
-				'y': 0,
-				'z': 0.8973
-			},
-			'orthogVtr': {
-				'x': - 0.6952,
-				'y': 0.6323,
-				'z': 0.3419
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 220.76,
-		'latitude': - 37.87,
-		'magnitude': 4.01,
-		'b_v': - 0.16,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5471',
-		'main': false,
-		'serialNo': 515,
-		'label': {
-			'vtr': {
-				'x': - 0.6794,
-				'y': 0.7293,
-				'z': 0.0804
-			},
-			'orthogVtr': {
-				'x': 0.4253,
-				'y': 0.3021,
-				'z': 0.8532
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 245.29,
-		'latitude': - 50.2,
-		'magnitude': 4.01,
-		'b_v': 1.08,
-		'letter': 'gamma^2',
-		'constell': 'Nor',
-		'desigNo': '',
-		'bsNo': '6072',
-		'main': false,
-		'serialNo': 516,
-		'label': {
-			'vtr': {
-				'x': 0.9536,
-				'y': - 0.1249,
-				'z': 0.2738
-			},
-			'orthogVtr': {
-				'x': 0.1378,
-				'y': - 0.6278,
-				'z': - 0.7661
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 106.29,
-		'latitude': 20.54,
-		'magnitude': 4.01,
-		'b_v': 0.9,
-		'letter': 'zeta',
-		'constell': 'Gem',
-		'desigNo': '43',
-		'bsNo': '2650',
-		'main': false,
-		'serialNo': 517,
-		'label': {
-			'vtr': {
-				'x': 0.6091,
-				'y': - 0.6622,
-				'z': - 0.4365
-			},
-			'orthogVtr': {
-				'x': 0.7483,
-				'y': 0.6622,
-				'z': 0.0398
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 307.53,
-		'latitude': 30.43,
-		'magnitude': 4.01,
-		'b_v': 0.4,
-		'constell': 'Cyg',
-		'desigNo': '41',
-		'bsNo': '7834',
-		'main': false,
-		'serialNo': 518,
-		'label': {
-			'vtr': {
-				'x': 0.838,
-				'y': - 0.1682,
-				'z': - 0.5191
-			},
-			'orthogVtr': {
-				'x': 0.1479,
-				'y': - 0.8457,
-				'z': 0.5128
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 281.27,
-		'latitude': - 71.41,
-		'magnitude': 4.01,
-		'b_v': 1.13,
-		'letter': 'zeta',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '6982',
-		'main': false,
-		'serialNo': 519,
-		'label': {
-			'vtr': {
-				'x': 0.2042,
-				'y': - 0.2945,
-				'z': - 0.9336
-			},
-			'orthogVtr': {
-				'x': - 0.977,
-				'y': - 0.122,
-				'z': - 0.1752
+				'x': 0.3945,
+				'y': 0.1528,
+				'z': - 0.9061
 			},
 			'minZoom': 1.5
 		}
@@ -16647,7 +16499,7 @@ let allStars =
 		'desigNo': '28',
 		'bsNo': '2749',
 		'main': false,
-		'serialNo': 520,
+		'serialNo': 514,
 		'label': {
 			'vtr': {
 				'x': - 0.2273,
@@ -16663,26 +16515,25 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 71.59,
-		'latitude': - 3.22,
+		'longitude': 307.53,
+		'latitude': 30.43,
 		'magnitude': 4.01,
-		'b_v': - 0.15,
-		'letter': 'mu',
-		'constell': 'Eri',
-		'desigNo': '57',
-		'bsNo': '1520',
+		'b_v': 0.4,
+		'constell': 'Cyg',
+		'desigNo': '41',
+		'bsNo': '7834',
 		'main': false,
-		'serialNo': 521,
+		'serialNo': 515,
 		'label': {
 			'vtr': {
-				'x': 0.0177,
-				'y': 0.9984,
-				'z': - 0.0533
+				'x': 0.8507,
+				'y': - 0.33,
+				'z': - 0.4091
 			},
 			'orthogVtr': {
-				'x': - 0.9488,
-				'y': 0,
-				'z': - 0.3158
+				'x': - 0.0184,
+				'y': - 0.7966,
+				'z': 0.6042
 			},
 			'minZoom': 1.5
 		}
@@ -16697,42 +16548,166 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '5986',
 		'main': true,
-		'serialNo': 522,
+		'serialNo': 516,
 		'label': {
 			'vtr': {
-				'x': - 0.4192,
-				'y': - 0.5222,
-				'z': 0.7427
+				'x': 0.965,
+				'y': 0.1998,
+				'z': 0.1699
 			},
 			'orthogVtr': {
-				'x': - 0.8709,
-				'y': 0,
-				'z': - 0.4915
+				'x': - 0.054,
+				'y': - 0.4825,
+				'z': 0.8743
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 182.33,
-		'latitude': - 24.83,
-		'magnitude': 4.02,
-		'b_v': 0.33,
-		'letter': 'alpha',
-		'constell': 'Crv',
-		'desigNo': '1',
-		'bsNo': '4623',
+		'longitude': 71.59,
+		'latitude': - 3.22,
+		'magnitude': 4.01,
+		'b_v': - 0.15,
+		'letter': 'mu',
+		'constell': 'Eri',
+		'desigNo': '57',
+		'bsNo': '1520',
 		'main': false,
-		'serialNo': 523,
+		'serialNo': 517,
 		'label': {
 			'vtr': {
-				'x': - 0.1217,
-				'y': 0.1771,
-				'z': - 0.9766
+				'x': - 0.1677,
+				'y': 0.9792,
+				'z': - 0.1139
 			},
 			'orthogVtr': {
-				'x': - 0.4036,
-				'y': 0.8901,
-				'z': 0.2117
+				'x': - 0.9341,
+				'y': - 0.1948,
+				'z': - 0.2993
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 106.29,
+		'latitude': 20.54,
+		'magnitude': 4.01,
+		'b_v': 0.9,
+		'letter': 'zeta',
+		'constell': 'Gem',
+		'desigNo': '43',
+		'bsNo': '2650',
+		'main': false,
+		'serialNo': 518,
+		'label': {
+			'vtr': {
+				'x': - 0.0984,
+				'y': - 0.9364,
+				'z': - 0.3368
+			},
+			'orthogVtr': {
+				'x': 0.9599,
+				'y': 0,
+				'z': - 0.2805
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 245.29,
+		'latitude': - 50.2,
+		'magnitude': 4.01,
+		'b_v': 1.08,
+		'letter': 'gamma^2',
+		'constell': 'Nor',
+		'desigNo': '',
+		'bsNo': '6072',
+		'main': false,
+		'serialNo': 519,
+		'label': {
+			'vtr': {
+				'x': 0.8695,
+				'y': - 0.4526,
+				'z': - 0.1979
+			},
+			'orthogVtr': {
+				'x': - 0.4153,
+				'y': - 0.4526,
+				'z': - 0.7891
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 281.27,
+		'latitude': - 71.41,
+		'magnitude': 4.01,
+		'b_v': 1.13,
+		'letter': 'zeta',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '6982',
+		'main': false,
+		'serialNo': 520,
+		'label': {
+			'vtr': {
+				'x': 0.0097,
+				'y': - 0.3127,
+				'z': - 0.9498
+			},
+			'orthogVtr': {
+				'x': - 0.998,
+				'y': - 0.0622,
+				'z': 0.0103
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 26.19,
+		'latitude': 50.78,
+		'magnitude': 4.01,
+		'b_v': - 0.1,
+		'letter': 'phi',
+		'constell': 'Per',
+		'desigNo': '',
+		'bsNo': '496',
+		'main': false,
+		'serialNo': 521,
+		'label': {
+			'vtr': {
+				'x': 0.2972,
+				'y': 0.1234,
+				'z': 0.9468
+			},
+			'orthogVtr': {
+				'x': - 0.7679,
+				'y': 0.6202,
+				'z': 0.1603
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 220.76,
+		'latitude': - 37.87,
+		'magnitude': 4.01,
+		'b_v': - 0.16,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5471',
+		'main': false,
+		'serialNo': 522,
+		'label': {
+			'vtr': {
+				'x': 0.7811,
+				'y': - 0.3021,
+				'z': 0.5464
+			},
+			'orthogVtr': {
+				'x': 0.1797,
+				'y': - 0.7293,
+				'z': - 0.6601
 			},
 			'minZoom': 1.5
 		}
@@ -16747,17 +16722,17 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '7176',
 		'main': false,
-		'serialNo': 524,
+		'serialNo': 523,
 		'label': {
 			'vtr': {
-				'x': 0.1218,
-				'y': 0.947,
-				'z': - 0.2973
+				'x': 0.48,
+				'y': 0.8028,
+				'z': - 0.3537
 			},
 			'orthogVtr': {
-				'x': 0.9602,
-				'y': - 0.1884,
-				'z': - 0.2065
+				'x': 0.8404,
+				'y': - 0.5364,
+				'z': - 0.077
 			},
 			'minZoom': 1.5
 		}
@@ -16771,17 +16746,42 @@ let allStars =
 		'desigNo': '12',
 		'bsNo': '7193',
 		'main': false,
+		'serialNo': 524,
+		'label': {
+			'vtr': {
+				'x': 0.1615,
+				'y': - 0.9759,
+				'z': - 0.1466
+			},
+			'orthogVtr': {
+				'x': - 0.9497,
+				'y': - 0.1941,
+				'z': 0.2459
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 182.33,
+		'latitude': - 24.83,
+		'magnitude': 4.02,
+		'b_v': 0.33,
+		'letter': 'alpha',
+		'constell': 'Crv',
+		'desigNo': '1',
+		'bsNo': '4623',
+		'main': false,
 		'serialNo': 525,
 		'label': {
 			'vtr': {
-				'x': 0.5127,
-				'y': - 0.8273,
-				'z': - 0.2295
+				'x': 0.2669,
+				'y': - 0.5042,
+				'z': 0.8213
 			},
 			'orthogVtr': {
-				'x': - 0.8156,
-				'y': - 0.5528,
-				'z': 0.1711
+				'x': 0.3263,
+				'y': - 0.7546,
+				'z': - 0.5693
 			},
 			'minZoom': 1.5
 		}
@@ -16799,113 +16799,14 @@ let allStars =
 		'serialNo': 526,
 		'label': {
 			'vtr': {
-				'x': - 0.7335,
-				'y': 0,
-				'z': 0.6797
+				'x': - 0.7859,
+				'y': 0.4915,
+				'z': 0.3752
 			},
 			'orthogVtr': {
-				'x': 0.3168,
-				'y': - 0.8847,
-				'z': 0.3419
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 34.59,
-		'latitude': 33.93,
-		'magnitude': 4.03,
-		'b_v': 0.02,
-		'letter': 'gamma',
-		'constell': 'Tri',
-		'desigNo': '9',
-		'bsNo': '664',
-		'main': true,
-		'serialNo': 527,
-		'label': {
-			'vtr': {
-				'x': - 0.5677,
-				'y': 0,
-				'z': - 0.8232
-			},
-			'orthogVtr': {
-				'x': 0.4595,
-				'y': - 0.8297,
-				'z': - 0.3169
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 308.51,
-		'latitude': 11.36,
-		'magnitude': 4.03,
-		'b_v': - 0.12,
-		'letter': 'epsilon',
-		'constell': 'Del',
-		'desigNo': '2',
-		'bsNo': '7852',
-		'main': false,
-		'serialNo': 528,
-		'label': {
-			'vtr': {
-				'x': - 0.4666,
-				'y': - 0.6933,
-				'z': 0.5493
-			},
-			'orthogVtr': {
-				'x': - 0.64,
-				'y': 0.6933,
-				'z': 0.3313
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 271.58,
-		'latitude': 2.5,
-		'magnitude': 4.03,
-		'b_v': 0.86,
-		'constell': 'Oph',
-		'desigNo': '70',
-		'bsNo': '6752',
-		'main': false,
-		'serialNo': 529,
-		'label': {
-			'vtr': {
-				'x': 0.924,
-				'y': - 0.3823,
-				'z': - 0.0088
-			},
-			'orthogVtr': {
-				'x': - 0.3814,
-				'y': - 0.923,
-				'z': 0.0508
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 0.05,
-		'latitude': 6.96,
-		'magnitude': 4.03,
-		'b_v': 0.42,
-		'letter': 'omega',
-		'constell': 'Psc',
-		'desigNo': '28',
-		'bsNo': '9072',
-		'main': false,
-		'serialNo': 530,
-		'label': {
-			'vtr': {
-				'x': - 0.1012,
-				'y': 0.8253,
-				'z': - 0.5555
-			},
-			'orthogVtr': {
-				'x': 0.0666,
-				'y': - 0.5515,
-				'z': - 0.8315
+				'x': - 0.1441,
+				'y': - 0.7356,
+				'z': 0.6619
 			},
 			'minZoom': 1.5
 		}
@@ -16920,42 +16821,17 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '1603',
 		'main': false,
-		'serialNo': 531,
+		'serialNo': 527,
 		'label': {
 			'vtr': {
-				'x': - 0.5406,
-				'y': - 0.3485,
-				'z': - 0.7657
+				'x': - 0.8183,
+				'y': - 0.1886,
+				'z': - 0.543
 			},
 			'orthogVtr': {
-				'x': 0.8331,
-				'y': - 0.3485,
-				'z': - 0.4296
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 193.91,
-		'latitude': - 57.27,
-		'magnitude': 4.03,
-		'b_v': - 0.18,
-		'letter': 'mu^1',
-		'constell': 'Cru',
-		'desigNo': '',
-		'bsNo': '4898',
-		'main': false,
-		'serialNo': 532,
-		'label': {
-			'vtr': {
-				'x': 0.0765,
-				'y': 0.1055,
-				'z': 0.9915
-			},
-			'orthogVtr': {
-				'x': 0.8478,
-				'y': - 0.5303,
-				'z': - 0.009
+				'x': 0.5628,
+				'y': - 0.4554,
+				'z': - 0.6899
 			},
 			'minZoom': 1.5
 		}
@@ -16970,19 +16846,143 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '3475',
 		'main': false,
+		'serialNo': 528,
+		'label': {
+			'vtr': {
+				'x': - 0.0118,
+				'y': - 0.8105,
+				'z': - 0.5857
+			},
+			'orthogVtr': {
+				'x': 0.81,
+				'y': 0.3357,
+				'z': - 0.4808
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 193.91,
+		'latitude': - 57.27,
+		'magnitude': 4.03,
+		'b_v': - 0.18,
+		'letter': 'mu^1',
+		'constell': 'Cru',
+		'desigNo': '',
+		'bsNo': '4898',
+		'main': false,
+		'serialNo': 529,
+		'label': {
+			'vtr': {
+				'x': - 0.0904,
+				'y': 0.2069,
+				'z': 0.9742
+			},
+			'orthogVtr': {
+				'x': 0.8464,
+				'y': - 0.4995,
+				'z': 0.1846
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 308.51,
+		'latitude': 11.36,
+		'magnitude': 4.03,
+		'b_v': - 0.12,
+		'letter': 'epsilon',
+		'constell': 'Del',
+		'desigNo': '2',
+		'bsNo': '7852',
+		'main': false,
+		'serialNo': 530,
+		'label': {
+			'vtr': {
+				'x': - 0.5367,
+				'y': 0.8152,
+				'z': 0.2178
+			},
+			'orthogVtr': {
+				'x': 0.5825,
+				'y': 0.5447,
+				'z': - 0.6033
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 271.58,
+		'latitude': 2.5,
+		'magnitude': 4.03,
+		'b_v': 0.86,
+		'constell': 'Oph',
+		'desigNo': '70',
+		'bsNo': '6752',
+		'main': false,
+		'serialNo': 531,
+		'label': {
+			'vtr': {
+				'x': 0.1962,
+				'y': - 0.9799,
+				'z': 0.0374
+			},
+			'orthogVtr': {
+				'x': - 0.9802,
+				'y': - 0.1949,
+				'z': 0.0355
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 0.05,
+		'latitude': 6.96,
+		'magnitude': 4.03,
+		'b_v': 0.42,
+		'letter': 'omega',
+		'constell': 'Psc',
+		'desigNo': '28',
+		'bsNo': '9072',
+		'main': false,
+		'serialNo': 532,
+		'label': {
+			'vtr': {
+				'x': - 0.068,
+				'y': 0.5515,
+				'z': - 0.8314
+			},
+			'orthogVtr': {
+				'x': 0.1003,
+				'y': - 0.8253,
+				'z': - 0.5557
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 34.59,
+		'latitude': 33.93,
+		'magnitude': 4.03,
+		'b_v': 0.02,
+		'letter': 'gamma',
+		'constell': 'Tri',
+		'desigNo': '9',
+		'bsNo': '664',
+		'main': true,
 		'serialNo': 533,
 		'label': {
 			'vtr': {
-				'x': - 0.1696,
-				'y': - 0.8604,
-				'z': - 0.4806
+				'x': - 0.7273,
+				'y': 0.461,
+				'z': - 0.5084
 			},
 			'orthogVtr': {
-				'x': 0.7921,
-				'y': 0.1711,
-				'z': - 0.5858
+				'x': 0.0667,
+				'y': - 0.6899,
+				'z': - 0.7208
 			},
-			'minZoom': 1.5
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -16998,64 +16998,14 @@ let allStars =
 		'serialNo': 534,
 		'label': {
 			'vtr': {
-				'x': 0.2531,
-				'y': 0.7071,
-				'z': - 0.6603
+				'x': 0.0005,
+				'y': 1,
+				'z': 0.0002
 			},
 			'orthogVtr': {
-				'x': 0.2524,
-				'y': - 0.7071,
-				'z': - 0.6605
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 63.18,
-		'latitude': - 6.79,
-		'magnitude': 4.04,
-		'b_v': 0.33,
-		'letter': 'omicron^1',
-		'constell': 'Eri',
-		'desigNo': '38',
-		'bsNo': '1298',
-		'main': false,
-		'serialNo': 535,
-		'label': {
-			'vtr': {
-				'x': - 0.1218,
-				'y': 0.9739,
-				'z': - 0.1915
-			},
-			'orthogVtr': {
-				'x': - 0.8857,
-				'y': - 0.1937,
-				'z': - 0.4219
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 176.69,
-		'latitude': 6.43,
-		'magnitude': 4.04,
-		'b_v': 1.5,
-		'letter': 'nu',
-		'constell': 'Vir',
-		'desigNo': '3',
-		'bsNo': '4517',
-		'main': false,
-		'serialNo': 536,
-		'label': {
-			'vtr': {
-				'x': 0.0577,
+				'x': 0.3574,
 				'y': 0,
-				'z': - 0.9983
-			},
-			'orthogVtr': {
-				'x': 0.1118,
-				'y': 0.9937,
-				'z': 0.0065
+				'z': - 0.934
 			},
 			'minZoom': 1.5
 		}
@@ -17070,66 +17020,67 @@ let allStars =
 		'desigNo': '23',
 		'bsNo': '5404',
 		'main': false,
+		'serialNo': 535,
+		'label': {
+			'vtr': {
+				'x': 0.6319,
+				'y': 0.6188,
+				'z': - 0.4667
+			},
+			'orthogVtr': {
+				'x': 0.5941,
+				'y': 0,
+				'z': 0.8044
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 63.18,
+		'latitude': - 6.79,
+		'magnitude': 4.04,
+		'b_v': 0.33,
+		'letter': 'omicron^1',
+		'constell': 'Eri',
+		'desigNo': '38',
+		'bsNo': '1298',
+		'main': false,
+		'serialNo': 536,
+		'label': {
+			'vtr': {
+				'x': - 0.2922,
+				'y': 0.9174,
+				'z': - 0.2701
+			},
+			'orthogVtr': {
+				'x': - 0.8449,
+				'y': - 0.38,
+				'z': - 0.3765
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 176.69,
+		'latitude': 6.43,
+		'magnitude': 4.04,
+		'b_v': 1.5,
+		'letter': 'nu',
+		'constell': 'Vir',
+		'desigNo': '3',
+		'bsNo': '4517',
+		'main': false,
 		'serialNo': 537,
 		'label': {
 			'vtr': {
-				'x': 0.8111,
-				'y': 0.5717,
-				'z': - 0.1234
+				'x': 0.0106,
+				'y': - 0.3803,
+				'z': - 0.9248
 			},
 			'orthogVtr': {
-				'x': 0.3071,
-				'y': - 0.2368,
-				'z': 0.9217
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 47.59,
-		'latitude': 49.68,
-		'magnitude': 4.05,
-		'b_v': 0.6,
-		'letter': 'iota',
-		'constell': 'Per',
-		'desigNo': '',
-		'bsNo': '937',
-		'main': false,
-		'serialNo': 538,
-		'label': {
-			'vtr': {
-				'x': 0.1585,
-				'y': 0.4575,
-				'z': 0.875
-			},
-			'orthogVtr': {
-				'x': - 0.8857,
-				'y': 0.4575,
-				'z': - 0.0788
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 131.26,
-		'latitude': - 42.71,
-		'magnitude': 4.05,
-		'b_v': 0.87,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3477',
-		'main': false,
-		'serialNo': 539,
-		'label': {
-			'vtr': {
-				'x': 0.7896,
-				'y': - 0.611,
-				'z': 0.0576
-			},
-			'orthogVtr': {
-				'x': 0.3765,
-				'y': 0.4082,
-				'z': - 0.8316
+				'x': 0.1254,
+				'y': 0.9181,
+				'z': - 0.3761
 			},
 			'minZoom': 1.5
 		}
@@ -17144,42 +17095,17 @@ let allStars =
 		'desigNo': '71',
 		'bsNo': '8679',
 		'main': false,
-		'serialNo': 540,
+		'serialNo': 538,
 		'label': {
 			'vtr': {
-				'x': 0.2228,
-				'y': 0.9724,
-				'z': 0.0697
+				'x': - 0.3611,
+				'y': - 0.3721,
+				'z': 0.8551
 			},
 			'orthogVtr': {
-				'x': 0.2985,
-				'y': 0,
-				'z': - 0.9544
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 215.41,
-		'latitude': - 37.97,
-		'magnitude': 4.05,
-		'b_v': - 0.03,
-		'letter': 'psi',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '5367',
-		'main': false,
-		'serialNo': 541,
-		'label': {
-			'vtr': {
-				'x': - 0.2415,
-				'y': 0.7283,
-				'z': 0.6413
-			},
-			'orthogVtr': {
-				'x': 0.7272,
-				'y': - 0.3017,
-				'z': 0.6166
+				'x': 0.0916,
+				'y': 0.8984,
+				'z': 0.4296
 			},
 			'minZoom': 1.5
 		}
@@ -17194,67 +17120,42 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '5200',
 		'main': false,
-		'serialNo': 542,
+		'serialNo': 539,
 		'label': {
 			'vtr': {
-				'x': 0.463,
-				'y': 0,
-				'z': 0.8864
+				'x': 0.0577,
+				'y': - 0.8004,
+				'z': 0.5967
 			},
 			'orthogVtr': {
-				'x': - 0.24,
-				'y': - 0.9626,
-				'z': 0.1254
+				'x': - 0.5183,
+				'y': - 0.5348,
+				'z': - 0.6673
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 170.51,
-		'latitude': 5.93,
+		'longitude': 215.41,
+		'latitude': - 37.97,
 		'magnitude': 4.05,
-		'b_v': - 0.06,
-		'letter': 'sigma',
-		'constell': 'Leo',
-		'desigNo': '77',
-		'bsNo': '4386',
-		'main': false,
-		'serialNo': 543,
-		'label': {
-			'vtr': {
-				'x': 0.1418,
-				'y': - 0.194,
-				'z': - 0.9707
-			},
-			'orthogVtr': {
-				'x': 0.1321,
-				'y': 0.9755,
-				'z': - 0.1757
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 219.77,
-		'latitude': - 49.5,
-		'magnitude': 4.05,
-		'b_v': - 0.15,
-		'letter': 'rho',
-		'constell': 'Lup',
+		'b_v': - 0.03,
+		'letter': 'psi',
+		'constell': 'Cen',
 		'desigNo': '',
-		'bsNo': '5453',
+		'bsNo': '5367',
 		'main': false,
-		'serialNo': 544,
+		'serialNo': 540,
 		'label': {
 			'vtr': {
-				'x': 0.8566,
-				'y': - 0.3608,
-				'z': 0.3688
+				'x': - 0.095,
+				'y': 0.6555,
+				'z': 0.7492
 			},
 			'orthogVtr': {
-				'x': 0.1306,
-				'y': - 0.54,
-				'z': - 0.8315
+				'x': 0.7604,
+				'y': - 0.438,
+				'z': 0.4796
 			},
 			'minZoom': 1.5
 		}
@@ -17269,41 +17170,116 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3318',
 		'main': false,
-		'serialNo': 545,
+		'serialNo': 541,
 		'label': {
 			'vtr': {
-				'x': - 0.1946,
-				'y': 0.2083,
-				'z': - 0.9585
+				'x': - 0.9159,
+				'y': 0.044,
+				'z': 0.399
 			},
 			'orthogVtr': {
-				'x': - 0.9725,
-				'y': 0.0863,
-				'z': 0.2162
+				'x': 0.3806,
+				'y': - 0.2211,
+				'z': 0.8979
 			},
 			'minZoom': 1.5
 		}
 	},
 	{
-		'longitude': 221.18,
-		'latitude': - 35.25,
-		'magnitude': 4.06,
-		'b_v': 1.36,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5485',
+		'longitude': 170.51,
+		'latitude': 5.93,
+		'magnitude': 4.05,
+		'b_v': - 0.06,
+		'letter': 'sigma',
+		'constell': 'Leo',
+		'desigNo': '77',
+		'bsNo': '4386',
 		'main': false,
-		'serialNo': 546,
+		'serialNo': 542,
 		'label': {
 			'vtr': {
-				'x': - 0.5545,
-				'y': 0.801,
-				'z': 0.2259
+				'x': 0.0805,
+				'y': - 0.5526,
+				'z': - 0.8296
 			},
 			'orthogVtr': {
-				'x': 0.561,
-				'y': 0.1593,
-				'z': 0.8123
+				'x': 0.1763,
+				'y': 0.827,
+				'z': - 0.5338
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 219.77,
+		'latitude': - 49.5,
+		'magnitude': 4.05,
+		'b_v': - 0.15,
+		'letter': 'rho',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5453',
+		'main': false,
+		'serialNo': 543,
+		'label': {
+			'vtr': {
+				'x': 0.2072,
+				'y': 0.3608,
+				'z': 0.9093
+			},
+			'orthogVtr': {
+				'x': 0.8414,
+				'y': - 0.54,
+				'z': 0.0226
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 47.59,
+		'latitude': 49.68,
+		'magnitude': 4.05,
+		'b_v': 0.6,
+		'letter': 'iota',
+		'constell': 'Per',
+		'desigNo': '',
+		'bsNo': '937',
+		'main': false,
+		'serialNo': 544,
+		'label': {
+			'vtr': {
+				'x': 0.6484,
+				'y': - 0.6346,
+				'z': - 0.4205
+			},
+			'orthogVtr': {
+				'x': 0.6238,
+				'y': 0.1262,
+				'z': 0.7713
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 131.26,
+		'latitude': - 42.71,
+		'magnitude': 4.05,
+		'b_v': 0.87,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3477',
+		'main': false,
+		'serialNo': 545,
+		'label': {
+			'vtr': {
+				'x': - 0.2921,
+				'y': 0.7207,
+				'z': - 0.6287
+			},
+			'orthogVtr': {
+				'x': - 0.8245,
+				'y': 0.1434,
+				'z': 0.5473
 			},
 			'minZoom': 1.5
 		}
@@ -17318,92 +17294,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6295',
 		'main': false,
-		'serialNo': 547,
+		'serialNo': 546,
 		'label': {
 			'vtr': {
-				'x': - 0.0113,
-				'y': 0.5877,
-				'z': 0.809
+				'x': 0.5397,
+				'y': 0.4237,
+				'z': 0.7275
 			},
 			'orthogVtr': {
-				'x': 0.9882,
-				'y': - 0.1169,
-				'z': 0.0987
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 114.25,
-		'latitude': 26.86,
-		'magnitude': 4.06,
-		'b_v': 1.54,
-		'letter': 'upsilon',
-		'constell': 'Gem',
-		'desigNo': '69',
-		'bsNo': '2905',
-		'main': false,
-		'serialNo': 548,
-		'label': {
-			'vtr': {
-				'x': 0.0041,
-				'y': 0.875,
-				'z': 0.4842
-			},
-			'orthogVtr': {
-				'x': - 0.9304,
-				'y': - 0.174,
-				'z': 0.3225
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 184.63,
-		'latitude': - 68.06,
-		'magnitude': 4.06,
-		'b_v': 1.6,
-		'letter': 'epsilon',
-		'constell': 'Mus',
-		'desigNo': '',
-		'bsNo': '4671',
-		'main': false,
-		'serialNo': 549,
-		'label': {
-			'vtr': {
-				'x': - 0.5967,
-				'y': 0.2642,
-				'z': 0.7577
-			},
-			'orthogVtr': {
-				'x': 0.7108,
-				'y': - 0.2642,
-				'z': 0.6519
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 184.85,
-		'latitude': - 64.1,
-		'magnitude': 4.06,
-		'b_v': - 0.17,
-		'letter': 'zeta',
-		'constell': 'Cru',
-		'desigNo': '',
-		'bsNo': '4679',
-		'main': false,
-		'serialNo': 550,
-		'label': {
-			'vtr': {
-				'x': 0.8956,
-				'y': - 0.4284,
-				'z': 0.1198
-			},
-			'orthogVtr': {
-				'x': 0.0919,
-				'y': - 0.0852,
-				'z': - 0.9921
+				'x': 0.8279,
+				'y': - 0.4237,
+				'z': - 0.3674
 			},
 			'minZoom': 1.5
 		}
@@ -17418,17 +17319,92 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '4405',
 		'main': false,
-		'serialNo': 551,
+		'serialNo': 547,
 		'label': {
 			'vtr': {
-				'x': 0.044,
-				'y': - 0.529,
-				'z': 0.8475
+				'x': 0.302,
+				'y': - 0.9522,
+				'z': 0.0455
 			},
 			'orthogVtr': {
-				'x': 0.3338,
-				'y': - 0.7918,
-				'z': - 0.5116
+				'x': 0.1488,
+				'y': 0,
+				'z': - 0.9889
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 184.85,
+		'latitude': - 64.1,
+		'magnitude': 4.06,
+		'b_v': - 0.17,
+		'letter': 'zeta',
+		'constell': 'Cru',
+		'desigNo': '',
+		'bsNo': '4679',
+		'main': false,
+		'serialNo': 548,
+		'label': {
+			'vtr': {
+				'x': 0.0845,
+				'y': 0,
+				'z': 0.9964
+			},
+			'orthogVtr': {
+				'x': 0.8963,
+				'y': - 0.4368,
+				'z': - 0.0761
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 114.25,
+		'latitude': 26.86,
+		'magnitude': 4.06,
+		'b_v': 1.54,
+		'letter': 'upsilon',
+		'constell': 'Gem',
+		'desigNo': '69',
+		'bsNo': '2905',
+		'main': false,
+		'serialNo': 549,
+		'label': {
+			'vtr': {
+				'x': 0.1775,
+				'y': - 0.8242,
+				'z': - 0.5378
+			},
+			'orthogVtr': {
+				'x': 0.9134,
+				'y': 0.3414,
+				'z': - 0.2218
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 184.63,
+		'latitude': - 68.06,
+		'magnitude': 4.06,
+		'b_v': 1.6,
+		'letter': 'epsilon',
+		'constell': 'Mus',
+		'desigNo': '',
+		'bsNo': '4671',
+		'main': false,
+		'serialNo': 550,
+		'label': {
+			'vtr': {
+				'x': 0.2792,
+				'y': - 0.143,
+				'z': - 0.9495
+			},
+			'orthogVtr': {
+				'x': - 0.8851,
+				'y': 0.3452,
+				'z': - 0.3123
 			},
 			'minZoom': 1.5
 		}
@@ -17443,42 +17419,41 @@ let allStars =
 		'desigNo': '9',
 		'bsNo': '1580',
 		'main': true,
-		'serialNo': 552,
+		'serialNo': 551,
 		'label': {
 			'vtr': {
-				'x': - 0.932,
-				'y': - 0.1897,
-				'z': - 0.3087
+				'x': 0.5875,
+				'y': - 0.8084,
+				'z': - 0.0375
 			},
 			'orthogVtr': {
-				'x': 0.2498,
-				'y': - 0.9535,
-				'z': - 0.1684
+				'x': 0.7655,
+				'y': 0.5401,
+				'z': 0.3497
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 227.51,
-		'latitude': - 45.35,
-		'magnitude': 4.07,
-		'b_v': - 0.16,
-		'letter': 'lambda',
-		'constell': 'Lup',
+		'longitude': 221.18,
+		'latitude': - 35.25,
+		'magnitude': 4.06,
+		'b_v': 1.36,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '5626',
+		'bsNo': '5485',
 		'main': false,
-		'serialNo': 553,
+		'serialNo': 552,
 		'label': {
 			'vtr': {
-				'x': 0.8801,
-				'y': - 0.3904,
-				'z': 0.2702
+				'x': - 0.7888,
+				'y': 0.4537,
+				'z': - 0.4147
 			},
 			'orthogVtr': {
-				'x': - 0.0101,
-				'y': - 0.5843,
-				'z': - 0.8114
+				'x': 0.0046,
+				'y': 0.679,
+				'z': 0.7341
 			},
 			'minZoom': 1.5
 		}
@@ -17493,7 +17468,7 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '8571',
 		'main': true,
-		'serialNo': 554,
+		'serialNo': 553,
 		'label': {
 			'vtr': {
 				'x': 0.5296,
@@ -17509,31 +17484,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 214.23,
-		'latitude': - 6.08,
-		'magnitude': 4.07,
-		'b_v': 0.51,
-		'letter': 'iota',
-		'constell': 'Vir',
-		'desigNo': '99',
-		'bsNo': '5338',
-		'main': false,
-		'serialNo': 555,
-		'label': {
-			'vtr': {
-				'x': - 0.4597,
-				'y': 0.7031,
-				'z': - 0.5425
-			},
-			'orthogVtr': {
-				'x': 0.3358,
-				'y': 0.7031,
-				'z': 0.6268
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
 		'longitude': 229.72,
 		'latitude': - 58.86,
 		'magnitude': 4.07,
@@ -17543,17 +17493,217 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5670',
 		'main': false,
+		'serialNo': 554,
+		'label': {
+			'vtr': {
+				'x': - 0.6403,
+				'y': - 0.1009,
+				'z': - 0.7615
+			},
+			'orthogVtr': {
+				'x': - 0.6916,
+				'y': 0.5072,
+				'z': 0.5143
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 227.51,
+		'latitude': - 45.35,
+		'magnitude': 4.07,
+		'b_v': - 0.16,
+		'letter': 'lambda',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5626',
+		'main': false,
+		'serialNo': 555,
+		'label': {
+			'vtr': {
+				'x': 0.8652,
+				'y': - 0.2689,
+				'z': 0.4233
+			},
+			'orthogVtr': {
+				'x': 0.1618,
+				'y': - 0.6493,
+				'z': - 0.7431
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 214.23,
+		'latitude': - 6.08,
+		'magnitude': 4.07,
+		'b_v': 0.51,
+		'letter': 'iota',
+		'constell': 'Vir',
+		'desigNo': '99',
+		'bsNo': '5338',
+		'main': false,
 		'serialNo': 556,
 		'label': {
 			'vtr': {
-				'x': - 0.1482,
-				'y': - 0.3657,
-				'z': - 0.9189
+				'x': - 0.5625,
+				'y': 0,
+				'z': - 0.8268
 			},
 			'orthogVtr': {
-				'x': - 0.9307,
-				'y': 0.3657,
-				'z': 0.0046
+				'x': - 0.0876,
+				'y': 0.9944,
+				'z': 0.0596
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 12.07,
+		'latitude': 24.36,
+		'magnitude': 4.08,
+		'b_v': 1.1,
+		'letter': 'zeta',
+		'constell': 'And',
+		'desigNo': '34',
+		'bsNo': '215',
+		'main': false,
+		'serialNo': 557,
+		'label': {
+			'vtr': {
+				'x': 0.4364,
+				'y': - 0.8935,
+				'z': 0.1062
+			},
+			'orthogVtr': {
+				'x': 0.1264,
+				'y': 0.1777,
+				'z': 0.9759
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 103.75,
+		'latitude': - 12.06,
+		'magnitude': 4.08,
+		'b_v': 1.42,
+		'letter': 'theta',
+		'constell': 'CMa',
+		'desigNo': '14',
+		'bsNo': '2574',
+		'main': false,
+		'serialNo': 558,
+		'label': {
+			'vtr': {
+				'x': - 0.4176,
+				'y': 0.9035,
+				'z': - 0.0965
+			},
+			'orthogVtr': {
+				'x': - 0.8784,
+				'y': - 0.3742,
+				'z': 0.2973
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 316.73,
+		'latitude': - 17.16,
+		'magnitude': 4.08,
+		'b_v': - 0.01,
+		'letter': 'theta',
+		'constell': 'Cap',
+		'desigNo': '23',
+		'bsNo': '8075',
+		'main': false,
+		'serialNo': 559,
+		'label': {
+			'vtr': {
+				'x': 0.2148,
+				'y': 0.9555,
+				'z': 0.2022
+			},
+			'orthogVtr': {
+				'x': 0.6854,
+				'y': 0,
+				'z': - 0.7281
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 40.1,
+		'latitude': 0.4,
+		'magnitude': 4.08,
+		'b_v': - 0.21,
+		'letter': 'delta',
+		'constell': 'Cet',
+		'desigNo': '82',
+		'bsNo': '779',
+		'main': false,
+		'serialNo': 560,
+		'label': {
+			'vtr': {
+				'x': 0.2514,
+				'y': - 0.9239,
+				'z': 0.2886
+			},
+			'orthogVtr': {
+				'x': 0.593,
+				'y': 0.3827,
+				'z': 0.7084
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 165.16,
+		'latitude': - 18.39,
+		'magnitude': 4.08,
+		'b_v': 1.08,
+		'letter': 'alpha',
+		'constell': 'Crt',
+		'desigNo': '7',
+		'bsNo': '4287',
+		'main': false,
+		'serialNo': 561,
+		'label': {
+			'vtr': {
+				'x': 0.1113,
+				'y': - 0.789,
+				'z': 0.6042
+			},
+			'orthogVtr': {
+				'x': 0.3824,
+				'y': - 0.5272,
+				'z': - 0.7588
+			},
+			'minZoom': 1.5
+		}
+	},
+	{
+		'longitude': 45.79,
+		'latitude': - 23.56,
+		'magnitude': 4.08,
+		'b_v': 0.16,
+		'letter': 'tau^3',
+		'constell': 'Eri',
+		'desigNo': '11',
+		'bsNo': '919',
+		'main': false,
+		'serialNo': 562,
+		'label': {
+			'vtr': {
+				'x': - 0.2787,
+				'y': - 0.9166,
+				'z': 0.2865
+			},
+			'orthogVtr': {
+				'x': 0.7168,
+				'y': 0,
+				'z': 0.6973
 			},
 			'minZoom': 1.5
 		}
@@ -17568,7 +17718,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '705',
 		'main': false,
-		'serialNo': 557,
+		'serialNo': 563,
 		'label': {
 			'vtr': {
 				'x': - 0.8565,
@@ -17593,17 +17743,17 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '7157',
 		'main': false,
-		'serialNo': 558,
+		'serialNo': 564,
 		'label': {
 			'vtr': {
-				'x': - 0.5262,
-				'y': 0.6649,
-				'z': - 0.5301
+				'x': 0.0249,
+				'y': 0.7059,
+				'z': - 0.7079
 			},
 			'orthogVtr': {
-				'x': 0.8324,
-				'y': 0.2754,
-				'z': - 0.4809
+				'x': 0.9845,
+				'y': - 0.1404,
+				'z': - 0.1053
 			},
 			'minZoom': 1.5
 		}
@@ -17617,92 +17767,17 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '8173',
 		'main': false,
-		'serialNo': 559,
+		'serialNo': 565,
 		'label': {
 			'vtr': {
-				'x': - 0.5706,
-				'y': 0.7819,
-				'z': 0.251
+				'x': - 0.5696,
+				'y': - 0.1835,
+				'z': 0.8012
 			},
 			'orthogVtr': {
-				'x': 0.3802,
-				'y': 0.5225,
-				'z': - 0.7632
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 45.79,
-		'latitude': - 23.56,
-		'magnitude': 4.08,
-		'b_v': 0.16,
-		'letter': 'tau^3',
-		'constell': 'Eri',
-		'desigNo': '11',
-		'bsNo': '919',
-		'main': false,
-		'serialNo': 560,
-		'label': {
-			'vtr': {
-				'x': 0.1665,
-				'y': - 0.7622,
-				'z': 0.6256
-			},
-			'orthogVtr': {
-				'x': 0.7508,
-				'y': 0.5093,
-				'z': 0.4206
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 316.73,
-		'latitude': - 17.16,
-		'magnitude': 4.08,
-		'b_v': - 0.01,
-		'letter': 'theta',
-		'constell': 'Cap',
-		'desigNo': '23',
-		'bsNo': '8075',
-		'main': false,
-		'serialNo': 561,
-		'label': {
-			'vtr': {
-				'x': - 0.3328,
-				'y': 0.6756,
-				'z': 0.6579
-			},
-			'orthogVtr': {
-				'x': 0.6366,
-				'y': 0.6756,
-				'z': - 0.3719
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 40.1,
-		'latitude': 0.4,
-		'magnitude': 4.08,
-		'b_v': - 0.21,
-		'letter': 'delta',
-		'constell': 'Cet',
-		'desigNo': '82',
-		'bsNo': '779',
-		'main': false,
-		'serialNo': 562,
-		'label': {
-			'vtr': {
-				'x': 0.2514,
-				'y': - 0.9239,
-				'z': 0.2886
-			},
-			'orthogVtr': {
-				'x': 0.593,
-				'y': 0.3827,
-				'z': 0.7084
+				'x': - 0.3817,
+				'y': 0.9223,
+				'z': - 0.0601
 			},
 			'minZoom': 1.5
 		}
@@ -17716,7 +17791,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3825',
 		'main': false,
-		'serialNo': 563,
+		'serialNo': 566,
 		'label': {
 			'vtr': {
 				'x': 0.248,
@@ -17727,81 +17802,6 @@ let allStars =
 				'x': 0.877,
 				'y': - 0.2836,
 				'z': - 0.3879
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 12.07,
-		'latitude': 24.36,
-		'magnitude': 4.08,
-		'b_v': 1.1,
-		'letter': 'zeta',
-		'constell': 'And',
-		'desigNo': '34',
-		'bsNo': '215',
-		'main': false,
-		'serialNo': 564,
-		'label': {
-			'vtr': {
-				'x': 0.4515,
-				'y': - 0.7574,
-				'z': 0.4716
-			},
-			'orthogVtr': {
-				'x': - 0.0502,
-				'y': 0.5061,
-				'z': 0.861
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 165.16,
-		'latitude': - 18.39,
-		'magnitude': 4.08,
-		'b_v': 1.08,
-		'letter': 'alpha',
-		'constell': 'Crt',
-		'desigNo': '7',
-		'bsNo': '4287',
-		'main': false,
-		'serialNo': 565,
-		'label': {
-			'vtr': {
-				'x': - 0.1113,
-				'y': 0.789,
-				'z': - 0.6042
-			},
-			'orthogVtr': {
-				'x': - 0.3824,
-				'y': 0.5272,
-				'z': 0.7588
-			},
-			'minZoom': 1.5
-		}
-	},
-	{
-		'longitude': 103.75,
-		'latitude': - 12.06,
-		'magnitude': 4.08,
-		'b_v': 1.42,
-		'letter': 'theta',
-		'constell': 'CMa',
-		'desigNo': '14',
-		'bsNo': '2574',
-		'main': false,
-		'serialNo': 566,
-		'label': {
-			'vtr': {
-				'x': - 0.4176,
-				'y': 0.9035,
-				'z': - 0.0965
-			},
-			'orthogVtr': {
-				'x': - 0.8784,
-				'y': - 0.3742,
-				'z': 0.2973
 			},
 			'minZoom': 1.5
 		}
@@ -17844,39 +17844,39 @@ let allStars =
 		'serialNo': 568,
 		'label': {
 			'vtr': {
-				'x': 0.477,
-				'y': 0.8782,
-				'z': - 0.0353
+				'x': 0.1674,
+				'y': 0.9506,
+				'z': - 0.2615
 			},
 			'orthogVtr': {
-				'x': 0.7141,
-				'y': - 0.3638,
-				'z': 0.5981
+				'x': 0.8423,
+				'y': 0,
+				'z': 0.5391
 			},
 			'minZoom': 1.5086
 		}
 	},
 	{
-		'longitude': 277.54,
-		'latitude': - 49.06,
+		'longitude': 24.46,
+		'latitude': 41.49,
 		'magnitude': 4.1,
-		'b_v': 1,
-		'letter': 'zeta',
-		'constell': 'Tel',
-		'desigNo': '',
-		'bsNo': '6905',
+		'b_v': 0.54,
+		'letter': 'upsilon',
+		'constell': 'And',
+		'desigNo': '50',
+		'bsNo': '458',
 		'main': false,
 		'serialNo': 569,
 		'label': {
 			'vtr': {
-				'x': 0.878,
-				'y': - 0.2508,
-				'z': - 0.4078
+				'x': 0.1518,
+				'y': 0.2867,
+				'z': 0.9459
 			},
 			'orthogVtr': {
-				'x': - 0.471,
-				'y': - 0.6054,
-				'z': - 0.6416
+				'x': - 0.7156,
+				'y': 0.6921,
+				'z': - 0.0949
 			},
 			'minZoom': 1.5226
 		}
@@ -17894,39 +17894,64 @@ let allStars =
 		'serialNo': 570,
 		'label': {
 			'vtr': {
-				'x': - 0.1938,
-				'y': - 0.7737,
-				'z': - 0.6032
+				'x': - 0.9538,
+				'y': - 0.2961,
+				'z': 0.0518
 			},
 			'orthogVtr': {
-				'x': - 0.9521,
-				'y': 0,
-				'z': 0.3059
+				'x': - 0.1853,
+				'y': 0.7148,
+				'z': 0.6743
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 24.46,
-		'latitude': 41.49,
+		'longitude': 41.35,
+		'latitude': 49.3,
 		'magnitude': 4.1,
-		'b_v': 0.54,
-		'letter': 'upsilon',
-		'constell': 'And',
-		'desigNo': '50',
-		'bsNo': '458',
+		'b_v': 0.51,
+		'letter': 'theta',
+		'constell': 'Per',
+		'desigNo': '13',
+		'bsNo': '799',
 		'main': false,
 		'serialNo': 571,
 		'label': {
 			'vtr': {
-				'x': 0.4141,
-				'y': 0,
-				'z': 0.9103
+				'x': 0.273,
+				'y': - 0.6025,
+				'z': - 0.75
 			},
 			'orthogVtr': {
-				'x': - 0.603,
-				'y': 0.7491,
-				'z': 0.2743
+				'x': 0.8282,
+				'y': - 0.2495,
+				'z': 0.5019
+			},
+			'minZoom': 1.5226
+		}
+	},
+	{
+		'longitude': 277.54,
+		'latitude': - 49.06,
+		'magnitude': 4.1,
+		'b_v': 1,
+		'letter': 'zeta',
+		'constell': 'Tel',
+		'desigNo': '',
+		'bsNo': '6905',
+		'main': false,
+		'serialNo': 572,
+		'label': {
+			'vtr': {
+				'x': 0.7692,
+				'y': - 0.364,
+				'z': - 0.5252
+			},
+			'orthogVtr': {
+				'x': - 0.6332,
+				'y': - 0.5448,
+				'z': - 0.5498
 			},
 			'minZoom': 1.5226
 		}
@@ -17940,7 +17965,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3055',
 		'main': false,
-		'serialNo': 572,
+		'serialNo': 573,
 		'label': {
 			'vtr': {
 				'x': - 0.9234,
@@ -17956,130 +17981,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 41.35,
-		'latitude': 49.3,
-		'magnitude': 4.1,
-		'b_v': 0.51,
-		'letter': 'theta',
-		'constell': 'Per',
-		'desigNo': '13',
-		'bsNo': '799',
-		'main': false,
-		'serialNo': 573,
-		'label': {
-			'vtr': {
-				'x': 0.6607,
-				'y': 0,
-				'z': 0.7507
-			},
-			'orthogVtr': {
-				'x': - 0.5691,
-				'y': 0.6521,
-				'z': 0.5009
-			},
-			'minZoom': 1.5226
-		}
-	},
-	{
-		'longitude': 234.59,
-		'latitude': - 66.37,
-		'magnitude': 4.11,
-		'b_v': 1.16,
-		'letter': 'epsilon',
-		'constell': 'TrA',
-		'desigNo': '',
-		'bsNo': '5771',
-		'main': false,
-		'serialNo': 574,
-		'label': {
-			'vtr': {
-				'x': 0.9726,
-				'y': - 0.2227,
-				'z': 0.0669
-			},
-			'orthogVtr': {
-				'x': - 0.0114,
-				'y': - 0.3333,
-				'z': - 0.9428
-			},
-			'minZoom': 1.5367
-		}
-	},
-	{
-		'longitude': 176.84,
-		'latitude': - 61.28,
-		'magnitude': 4.11,
-		'b_v': 0.9,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4522',
-		'main': false,
-		'serialNo': 575,
-		'label': {
-			'vtr': {
-				'x': - 0.8301,
-				'y': 0.444,
-				'z': 0.3374
-			},
-			'orthogVtr': {
-				'x': 0.2842,
-				'y': - 0.1839,
-				'z': 0.941
-			},
-			'minZoom': 1.5367
-		}
-	},
-	{
-		'longitude': 158.92,
-		'latitude': - 78.7,
-		'magnitude': 4.11,
-		'b_v': 1.58,
-		'letter': 'gamma',
-		'constell': 'Cha',
-		'desigNo': '',
-		'bsNo': '4174',
-		'main': false,
-		'serialNo': 576,
-		'label': {
-			'vtr': {
-				'x': - 0.9606,
-				'y': 0.1629,
-				'z': 0.2251
-			},
-			'orthogVtr': {
-				'x': 0.2093,
-				'y': - 0.1089,
-				'z': 0.9718
-			},
-			'minZoom': 1.5367
-		}
-	},
-	{
-		'longitude': 345.48,
-		'latitude': - 52.66,
-		'magnitude': 4.11,
-		'b_v': 0.96,
-		'letter': 'zeta',
-		'constell': 'Gru',
-		'desigNo': '',
-		'bsNo': '8747',
-		'main': false,
-		'serialNo': 577,
-		'label': {
-			'vtr': {
-				'x': - 0.807,
-				'y': - 0.5604,
-				'z': 0.1863
-			},
-			'orthogVtr': {
-				'x': 0.0629,
-				'y': 0.2321,
-				'z': 0.9707
-			},
-			'minZoom': 1.5367
-		}
-	},
-	{
 		'longitude': 106.14,
 		'latitude': - 15.66,
 		'magnitude': 4.11,
@@ -18089,7 +17990,7 @@ let allStars =
 		'desigNo': '23',
 		'bsNo': '2657',
 		'main': false,
-		'serialNo': 578,
+		'serialNo': 574,
 		'label': {
 			'vtr': {
 				'x': 0.2983,
@@ -18105,27 +18006,53 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 129.57,
-		'latitude': - 43.05,
+		'longitude': 158.92,
+		'latitude': - 78.7,
 		'magnitude': 4.11,
-		'b_v': 0.11,
-		'constell': '',
+		'b_v': 1.58,
+		'letter': 'gamma',
+		'constell': 'Cha',
 		'desigNo': '',
-		'bsNo': '3426',
+		'bsNo': '4174',
 		'main': false,
-		'serialNo': 579,
+		'serialNo': 575,
 		'label': {
 			'vtr': {
-				'x': - 0.8526,
-				'y': 0.5167,
-				'z': 0.0784
+				'x': - 0.983,
+				'y': 0.181,
+				'z': 0.0312
 			},
 			'orthogVtr': {
-				'x': - 0.2376,
-				'y': - 0.5167,
-				'z': 0.8225
+				'x': 0.0179,
+				'y': - 0.075,
+				'z': 0.997
 			},
-			'minZoom': 2.1
+			'minZoom': 1.5367
+		}
+	},
+	{
+		'longitude': 287.67,
+		'latitude': - 37.88,
+		'magnitude': 4.11,
+		'b_v': 0.04,
+		'letter': 'alpha',
+		'constell': 'CrA',
+		'desigNo': '',
+		'bsNo': '7254',
+		'main': true,
+		'serialNo': 576,
+		'label': {
+			'vtr': {
+				'x': 0.9709,
+				'y': 0.154,
+				'z': - 0.1836
+			},
+			'orthogVtr': {
+				'x': 0.0031,
+				'y': - 0.7741,
+				'z': - 0.633
+			},
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -18138,17 +18065,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '794',
 		'main': false,
-		'serialNo': 580,
+		'serialNo': 577,
 		'label': {
 			'vtr': {
-				'x': 0.7651,
-				'y': 0.639,
-				'z': 0.0791
+				'x': 0.8026,
+				'y': 0.5434,
+				'z': 0.2461
 			},
 			'orthogVtr': {
-				'x': - 0.2673,
-				'y': 0.427,
-				'z': - 0.8639
+				'x': - 0.1129,
+				'y': 0.5434,
+				'z': - 0.8318
+			},
+			'minZoom': 1.5367
+		}
+	},
+	{
+		'longitude': 345.48,
+		'latitude': - 52.66,
+		'magnitude': 4.11,
+		'b_v': 0.96,
+		'letter': 'zeta',
+		'constell': 'Gru',
+		'desigNo': '',
+		'bsNo': '8747',
+		'main': false,
+		'serialNo': 578,
+		'label': {
+			'vtr': {
+				'x': - 0.6151,
+				'y': - 0.5604,
+				'z': - 0.5546
+			},
+			'orthogVtr': {
+				'x': - 0.5262,
+				'y': - 0.2321,
+				'z': 0.8181
 			},
 			'minZoom': 1.5367
 		}
@@ -18163,7 +18115,7 @@ let allStars =
 		'desigNo': '39',
 		'bsNo': '3903',
 		'main': false,
-		'serialNo': 581,
+		'serialNo': 579,
 		'label': {
 			'vtr': {
 				'x': - 0.2192,
@@ -18179,28 +18131,76 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 287.67,
-		'latitude': - 37.88,
+		'longitude': 234.59,
+		'latitude': - 66.37,
 		'magnitude': 4.11,
-		'b_v': 0.04,
-		'letter': 'alpha',
-		'constell': 'CrA',
+		'b_v': 1.16,
+		'letter': 'epsilon',
+		'constell': 'TrA',
 		'desigNo': '',
-		'bsNo': '7254',
-		'main': true,
+		'bsNo': '5771',
+		'main': false,
+		'serialNo': 580,
+		'label': {
+			'vtr': {
+				'x': 0.9029,
+				'y': - 0.0782,
+				'z': 0.4226
+			},
+			'orthogVtr': {
+				'x': 0.3616,
+				'y': - 0.3931,
+				'z': - 0.8454
+			},
+			'minZoom': 1.5367
+		}
+	},
+	{
+		'longitude': 129.57,
+		'latitude': - 43.05,
+		'magnitude': 4.11,
+		'b_v': 0.11,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3426',
+		'main': false,
+		'serialNo': 581,
+		'label': {
+			'vtr': {
+				'x': - 0.4349,
+				'y': 0.7308,
+				'z': - 0.5262
+			},
+			'orthogVtr': {
+				'x': - 0.7708,
+				'y': 0,
+				'z': 0.637
+			},
+			'minZoom': 1.5367
+		}
+	},
+	{
+		'longitude': 176.84,
+		'latitude': - 61.28,
+		'magnitude': 4.11,
+		'b_v': 0.9,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4522',
+		'main': false,
 		'serialNo': 582,
 		'label': {
 			'vtr': {
-				'x': 0.3687,
-				'y': 0.7741,
-				'z': 0.5146
+				'x': - 0.8481,
+				'y': 0.4713,
+				'z': - 0.2422
 			},
 			'orthogVtr': {
-				'x': 0.8982,
-				'y': - 0.154,
-				'z': - 0.4118
+				'x': - 0.2249,
+				'y': 0.0937,
+				'z': 0.9699
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5367
 		}
 	},
 	{
@@ -18216,14 +18216,14 @@ let allStars =
 		'serialNo': 583,
 		'label': {
 			'vtr': {
-				'x': - 0.7916,
-				'y': - 0.3414,
-				'z': 0.5067
+				'x': - 0.734,
+				'y': - 0.6309,
+				'z': 0.2515
 			},
 			'orthogVtr': {
-				'x': 0.0069,
-				'y': 0.8243,
-				'z': 0.5661
+				'x': - 0.2966,
+				'y': 0.6309,
+				'z': 0.717
 			},
 			'minZoom': 1.5509
 		}
@@ -18254,26 +18254,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 64.05,
-		'latitude': 48.45,
+		'longitude': 39.97,
+		'latitude': - 68.19,
 		'magnitude': 4.12,
-		'b_v': 0.94,
-		'letter': 'mu',
-		'constell': 'Per',
-		'desigNo': '51',
-		'bsNo': '1303',
+		'b_v': - 0.06,
+		'letter': 'epsilon',
+		'constell': 'Hyi',
+		'desigNo': '',
+		'bsNo': '806',
 		'main': false,
 		'serialNo': 585,
 		'label': {
 			'vtr': {
-				'x': - 0.7054,
-				'y': - 0.2538,
-				'z': - 0.6618
+				'x': 0.5725,
+				'y': 0.3644,
+				'z': - 0.7345
 			},
 			'orthogVtr': {
-				'x': 0.6467,
-				'y': - 0.6128,
-				'z': - 0.4542
+				'x': - 0.7689,
+				'y': - 0.0725,
+				'z': - 0.6353
 			},
 			'minZoom': 1.5509
 		}
@@ -18291,64 +18291,39 @@ let allStars =
 		'serialNo': 586,
 		'label': {
 			'vtr': {
-				'x': - 0.9228,
-				'y': 0.3773,
-				'z': 0.0777
+				'x': 0.5576,
+				'y': 0.8197,
+				'z': 0.1312
 			},
 			'orthogVtr': {
-				'x': - 0.3849,
-				'y': - 0.9108,
-				'z': - 0.1492
+				'x': - 0.83,
+				'y': 0.5477,
+				'z': 0.1053
 			},
 			'minZoom': 1.5509
 		}
 	},
 	{
-		'longitude': 39.97,
-		'latitude': - 68.19,
+		'longitude': 64.05,
+		'latitude': 48.45,
 		'magnitude': 4.12,
-		'b_v': - 0.06,
-		'letter': 'epsilon',
-		'constell': 'Hyi',
-		'desigNo': '',
-		'bsNo': '806',
+		'b_v': 0.94,
+		'letter': 'mu',
+		'constell': 'Per',
+		'desigNo': '51',
+		'bsNo': '1303',
 		'main': false,
 		'serialNo': 587,
 		'label': {
 			'vtr': {
-				'x': 0.5725,
-				'y': 0.3644,
-				'z': - 0.7345
+				'x': - 0.818,
+				'y': - 0.1294,
+				'z': - 0.5605
 			},
 			'orthogVtr': {
-				'x': - 0.7689,
-				'y': - 0.0725,
-				'z': - 0.6353
-			},
-			'minZoom': 1.5509
-		}
-	},
-	{
-		'longitude': 181.53,
-		'latitude': 8.64,
-		'magnitude': 4.12,
-		'b_v': 0.97,
-		'letter': 'omicron',
-		'constell': 'Vir',
-		'desigNo': '9',
-		'bsNo': '4608',
-		'main': false,
-		'serialNo': 588,
-		'label': {
-			'vtr': {
-				'x': - 0.0031,
-				'y': - 0.1929,
-				'z': 0.9812
-			},
-			'orthogVtr': {
-				'x': - 0.1525,
-				'y': - 0.9697,
-				'z': - 0.1911
+				'x': 0.4966,
+				'y': - 0.6505,
+				'z': - 0.5746
 			},
 			'minZoom': 1.5509
 		}
@@ -18363,68 +18338,44 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7581',
 		'main': false,
-		'serialNo': 589,
+		'serialNo': 588,
 		'label': {
 			'vtr': {
-				'x': - 0.9066,
-				'y': - 0.414,
-				'z': 0.081
+				'x': 0.6829,
+				'y': - 0.2852,
+				'z': - 0.6725
 			},
 			'orthogVtr': {
-				'x': - 0.2155,
-				'y': 0.6196,
-				'z': 0.7547
+				'x': - 0.6341,
+				'y': - 0.6885,
+				'z': - 0.3519
 			},
 			'minZoom': 1.5509
 		}
 	},
 	{
-		'longitude': 355.21,
-		'latitude': 5.72,
-		'magnitude': 4.13,
-		'b_v': 0.51,
-		'letter': 'iota',
-		'constell': 'Psc',
-		'desigNo': '17',
-		'bsNo': '8969',
+		'longitude': 181.53,
+		'latitude': 8.64,
+		'magnitude': 4.12,
+		'b_v': 0.97,
+		'letter': 'omicron',
+		'constell': 'Vir',
+		'desigNo': '9',
+		'bsNo': '4608',
 		'main': false,
-		'serialNo': 590,
+		'serialNo': 589,
 		'label': {
 			'vtr': {
-				'x': - 0.0598,
-				'y': 0.9193,
-				'z': - 0.389
+				'x': 0.0267,
+				'y': 0,
+				'z': 0.9996
 			},
 			'orthogVtr': {
-				'x': 0.1152,
-				'y': - 0.3808,
-				'z': - 0.9175
+				'x': - 0.1502,
+				'y': - 0.9887,
+				'z': 0.004
 			},
-			'minZoom': 1.5652
-		}
-	},
-	{
-		'longitude': 81.2,
-		'latitude': - 7.79,
-		'magnitude': 4.13,
-		'b_v': 0.94,
-		'constell': 'Ori',
-		'desigNo': '29',
-		'bsNo': '1784',
-		'main': false,
-		'serialNo': 591,
-		'label': {
-			'vtr': {
-				'x': - 0.5663,
-				'y': - 0.8238,
-				'z': 0.0264
-			},
-			'orthogVtr': {
-				'x': 0.8102,
-				'y': - 0.5504,
-				'z': 0.2016
-			},
-			'minZoom': 1.5652
+			'minZoom': 1.5509
 		}
 	},
 	{
@@ -18437,17 +18388,17 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '7936',
 		'main': false,
-		'serialNo': 592,
+		'serialNo': 590,
 		'label': {
 			'vtr': {
-				'x': - 0.1783,
-				'y': 0.7523,
-				'z': 0.6343
+				'x': 0.1329,
+				'y': 0.8874,
+				'z': 0.4415
 			},
 			'orthogVtr': {
-				'x': 0.7777,
-				'y': 0.5027,
-				'z': - 0.3775
+				'x': 0.7867,
+				'y': 0.1765,
+				'z': - 0.5915
 			},
 			'minZoom': 1.5652
 		}
@@ -18462,42 +18413,17 @@ let allStars =
 		'desigNo': '18',
 		'bsNo': '2343',
 		'main': false,
-		'serialNo': 593,
+		'serialNo': 591,
 		'label': {
 			'vtr': {
-				'x': 0.3378,
-				'y': - 0.8671,
-				'z': - 0.3662
+				'x': - 0.9914,
+				'y': 0,
+				'z': 0.1305
 			},
 			'orthogVtr': {
-				'x': 0.9332,
-				'y': 0.3591,
-				'z': 0.0104
-			},
-			'minZoom': 1.5652
-		}
-	},
-	{
-		'longitude': 341.94,
-		'latitude': - 81.29,
-		'magnitude': 4.13,
-		'b_v': 0.21,
-		'letter': 'beta',
-		'constell': 'Oct',
-		'desigNo': '',
-		'bsNo': '8630',
-		'main': false,
-		'serialNo': 594,
-		'label': {
-			'vtr': {
-				'x': 0.1207,
-				'y': - 0.0295,
-				'z': - 0.9922
-			},
-			'orthogVtr': {
-				'x': - 0.9822,
-				'y': - 0.1485,
-				'z': - 0.1151
+				'x': - 0.0451,
+				'y': - 0.9385,
+				'z': - 0.3423
 			},
 			'minZoom': 1.5652
 		}
@@ -18512,7 +18438,7 @@ let allStars =
 		'desigNo': '46',
 		'bsNo': '5908',
 		'main': false,
-		'serialNo': 595,
+		'serialNo': 592,
 		'label': {
 			'vtr': {
 				'x': - 0.8469,
@@ -18528,25 +18454,201 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 52.96,
-		'latitude': 13,
-		'magnitude': 4.14,
-		'b_v': 1.11,
-		'constell': 'Tau',
-		'desigNo': '5',
-		'bsNo': '1066',
+		'longitude': 341.94,
+		'latitude': - 81.29,
+		'magnitude': 4.13,
+		'b_v': 0.21,
+		'letter': 'beta',
+		'constell': 'Oct',
+		'desigNo': '',
+		'bsNo': '8630',
 		'main': false,
+		'serialNo': 593,
+		'label': {
+			'vtr': {
+				'x': - 0.9822,
+				'y': - 0.1485,
+				'z': - 0.1151
+			},
+			'orthogVtr': {
+				'x': - 0.1207,
+				'y': 0.0295,
+				'z': 0.9922
+			},
+			'minZoom': 1.5652
+		}
+	},
+	{
+		'longitude': 81.2,
+		'latitude': - 7.79,
+		'magnitude': 4.13,
+		'b_v': 0.94,
+		'constell': 'Ori',
+		'desigNo': '29',
+		'bsNo': '1784',
+		'main': false,
+		'serialNo': 594,
+		'label': {
+			'vtr': {
+				'x': - 0.7134,
+				'y': - 0.7006,
+				'z': - 0.0135
+			},
+			'orthogVtr': {
+				'x': 0.6841,
+				'y': - 0.7006,
+				'z': 0.2029
+			},
+			'minZoom': 1.5652
+		}
+	},
+	{
+		'longitude': 355.21,
+		'latitude': 5.72,
+		'magnitude': 4.13,
+		'b_v': 0.51,
+		'letter': 'iota',
+		'constell': 'Psc',
+		'desigNo': '17',
+		'bsNo': '8969',
+		'main': false,
+		'serialNo': 595,
+		'label': {
+			'vtr': {
+				'x': - 0.0112,
+				'y': 0.7036,
+				'z': - 0.7105
+			},
+			'orthogVtr': {
+				'x': 0.1293,
+				'y': - 0.7036,
+				'z': - 0.6988
+			},
+			'minZoom': 1.5652
+		}
+	},
+	{
+		'longitude': 233.41,
+		'latitude': 31.3,
+		'magnitude': 4.14,
+		'b_v': - 0.13,
+		'letter': 'theta',
+		'constell': 'CrB',
+		'labelAngle': 30,
+		'desigNo': '4',
+		'bsNo': '5778',
+		'main': true,
 		'serialNo': 596,
 		'label': {
 			'vtr': {
-				'x': 0.6856,
-				'y': 0.3729,
-				'z': 0.6252
+				'x': 0.8397,
+				'y': 0.4747,
+				'z': 0.2639
 			},
 			'orthogVtr': {
-				'x': - 0.4307,
-				'y': 0.9002,
-				'z': - 0.0646
+				'x': 0.1886,
+				'y': - 0.7105,
+				'z': 0.678
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 239.58,
+		'latitude': 26.83,
+		'magnitude': 4.14,
+		'b_v': 1.23,
+		'letter': 'epsilon',
+		'labelAngle': - 110,
+		'constell': 'CrB',
+		'desigNo': '13',
+		'bsNo': '5947',
+		'main': true,
+		'serialNo': 597,
+		'label': {
+			'vtr': {
+				'x': 0.7092,
+				'y': - 0.3415,
+				'z': 0.6167
+			},
+			'orthogVtr': {
+				'x': - 0.5411,
+				'y': - 0.8244,
+				'z': 0.1658
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 181.95,
+		'latitude': - 64.71,
+		'magnitude': 4.14,
+		'b_v': 0.35,
+		'letter': 'eta',
+		'constell': 'Cru',
+		'desigNo': '',
+		'bsNo': '4616',
+		'main': false,
+		'serialNo': 598,
+		'label': {
+			'vtr': {
+				'x': 0.3144,
+				'y': - 0.1635,
+				'z': - 0.9351
+			},
+			'orthogVtr': {
+				'x': - 0.8479,
+				'y': 0.3947,
+				'z': - 0.354
+			},
+			'minZoom': 1.5797
+		}
+	},
+	{
+		'longitude': 129.65,
+		'latitude': 5.64,
+		'magnitude': 4.14,
+		'b_v': 0,
+		'letter': 'delta',
+		'constell': 'Hya',
+		'desigNo': '4',
+		'bsNo': '3410',
+		'main': false,
+		'serialNo': 599,
+		'label': {
+			'vtr': {
+				'x': 0.4799,
+				'y': 0.8274,
+				'z': - 0.2916
+			},
+			'orthogVtr': {
+				'x': - 0.6054,
+				'y': 0.5529,
+				'z': 0.5726
+			},
+			'minZoom': 1.5797
+		}
+	},
+	{
+		'longitude': 334.18,
+		'latitude': 37.84,
+		'magnitude': 4.14,
+		'b_v': 1.45,
+		'constell': 'Lac',
+		'desigNo': '1',
+		'bsNo': '8498',
+		'main': false,
+		'serialNo': 600,
+		'label': {
+			'vtr': {
+				'x': 0.4355,
+				'y': 0,
+				'z': - 0.9002
+			},
+			'orthogVtr': {
+				'x': 0.5522,
+				'y': - 0.7897,
+				'z': 0.2672
 			},
 			'minZoom': 1.5797
 		}
@@ -18561,7 +18663,7 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '8315',
 		'main': false,
-		'serialNo': 597,
+		'serialNo': 601,
 		'label': {
 			'vtr': {
 				'x': - 0.4626,
@@ -18577,127 +18679,25 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 334.18,
-		'latitude': 37.84,
+		'longitude': 52.96,
+		'latitude': 13,
 		'magnitude': 4.14,
-		'b_v': 1.45,
-		'constell': 'Lac',
-		'desigNo': '1',
-		'bsNo': '8498',
-		'main': false,
-		'serialNo': 598,
-		'label': {
-			'vtr': {
-				'x': 0.6769,
-				'y': - 0.7296,
-				'z': - 0.0976
-			},
-			'orthogVtr': {
-				'x': - 0.1911,
-				'y': - 0.3022,
-				'z': 0.9339
-			},
-			'minZoom': 1.5797
-		}
-	},
-	{
-		'longitude': 239.58,
-		'latitude': 26.83,
-		'magnitude': 4.14,
-		'b_v': 1.23,
-		'letter': 'epsilon',
-		'labelAngle': - 110,
-		'constell': 'CrB',
-		'desigNo': '13',
-		'bsNo': '5947',
-		'main': true,
-		'serialNo': 599,
-		'label': {
-			'vtr': {
-				'x': - 0.3924,
-				'y': - 0.8752,
-				'z': 0.283
-			},
-			'orthogVtr': {
-				'x': - 0.8012,
-				'y': 0.1741,
-				'z': - 0.5725
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 181.95,
-		'latitude': - 64.71,
-		'magnitude': 4.14,
-		'b_v': 0.35,
-		'letter': 'eta',
-		'constell': 'Cru',
-		'desigNo': '',
-		'bsNo': '4616',
-		'main': false,
-		'serialNo': 600,
-		'label': {
-			'vtr': {
-				'x': 0.8218,
-				'y': - 0.3947,
-				'z': - 0.4109
-			},
-			'orthogVtr': {
-				'x': - 0.3772,
-				'y': 0.1635,
-				'z': - 0.9116
-			},
-			'minZoom': 1.5797
-		}
-	},
-	{
-		'longitude': 233.41,
-		'latitude': 31.3,
-		'magnitude': 4.14,
-		'b_v': - 0.13,
-		'letter': 'theta',
-		'constell': 'CrB',
-		'labelAngle': 30,
-		'desigNo': '4',
-		'bsNo': '5778',
-		'main': true,
-		'serialNo': 601,
-		'label': {
-			'vtr': {
-				'x': - 0.0212,
-				'y': 0.7894,
-				'z': - 0.6135
-			},
-			'orthogVtr': {
-				'x': 0.8603,
-				'y': 0.327,
-				'z': 0.3911
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 129.65,
-		'latitude': 5.64,
-		'magnitude': 4.14,
-		'b_v': 0,
-		'letter': 'delta',
-		'constell': 'Hya',
-		'desigNo': '4',
-		'bsNo': '3410',
+		'b_v': 1.11,
+		'constell': 'Tau',
+		'desigNo': '5',
+		'bsNo': '1066',
 		'main': false,
 		'serialNo': 602,
 		'label': {
 			'vtr': {
-				'x': 0.3756,
-				'y': - 0.8274,
-				'z': - 0.4174
+				'x': 0.6856,
+				'y': 0.3729,
+				'z': 0.6252
 			},
 			'orthogVtr': {
-				'x': 0.675,
-				'y': 0.5529,
-				'z': - 0.4885
+				'x': - 0.4307,
+				'y': 0.9002,
+				'z': - 0.0646
 			},
 			'minZoom': 1.5797
 		}
@@ -18724,7 +18724,7 @@ let allStars =
 				'y': 0.3496,
 				'z': 0.6356
 			},
-			'minZoom': 4.8
+			'minZoom': 4.1
 		}
 	},
 	{
@@ -18740,14 +18740,14 @@ let allStars =
 		'serialNo': 604,
 		'label': {
 			'vtr': {
-				'x': - 0.6254,
-				'y': 0.5938,
-				'z': 0.5062
+				'x': - 0.1916,
+				'y': 0.2733,
+				'z': - 0.9427
 			},
 			'orthogVtr': {
-				'x': - 0.3198,
-				'y': 0.3967,
-				'z': - 0.8604
+				'x': 0.6758,
+				'y': - 0.6597,
+				'z': - 0.3286
 			},
 			'minZoom': 1.5943
 		}
@@ -18765,16 +18765,40 @@ let allStars =
 		'serialNo': 605,
 		'label': {
 			'vtr': {
-				'x': - 0.5302,
-				'y': 0.8314,
-				'z': 0.1663
+				'x': 0.1826,
+				'y': 0.9807,
+				'z': - 0.0694
 			},
 			'orthogVtr': {
-				'x': - 0.7883,
-				'y': - 0.5555,
-				'z': 0.2643
+				'x': - 0.9323,
+				'y': 0.1951,
+				'z': 0.3045
 			},
 			'minZoom': 1.5943
+		}
+	},
+	{
+		'longitude': 91.3,
+		'latitude': 23.26,
+		'magnitude': 4.16,
+		'b_v': 0.84,
+		'constell': 'Gem',
+		'desigNo': '1',
+		'bsNo': '2134',
+		'main': false,
+		'serialNo': 606,
+		'label': {
+			'vtr': {
+				'x': 0.3909,
+				'y': 0.8488,
+				'z': 0.3561
+			},
+			'orthogVtr': {
+				'x': - 0.9202,
+				'y': 0.3516,
+				'z': 0.172
+			},
+			'minZoom': 1.6091
 		}
 	},
 	{
@@ -18787,41 +18811,17 @@ let allStars =
 		'desigNo': '62',
 		'bsNo': '2852',
 		'main': false,
-		'serialNo': 606,
-		'label': {
-			'vtr': {
-				'x': 0.5399,
-				'y': 0.7856,
-				'z': 0.3021
-			},
-			'orthogVtr': {
-				'x': - 0.7759,
-				'y': 0.3254,
-				'z': 0.5404
-			},
-			'minZoom': 1.6091
-		}
-	},
-	{
-		'longitude': 91.3,
-		'latitude': 23.26,
-		'magnitude': 4.16,
-		'b_v': 0.84,
-		'constell': 'Gem',
-		'desigNo': '1',
-		'bsNo': '2134',
-		'main': false,
 		'serialNo': 607,
 		'label': {
 			'vtr': {
-				'x': 0.009,
-				'y': 0.9187,
-				'z': 0.3948
+				'x': - 0.2019,
+				'y': - 0.8504,
+				'z': - 0.4859
 			},
 			'orthogVtr': {
-				'x': - 0.9997,
+				'x': 0.9235,
 				'y': 0,
-				'z': 0.0227
+				'z': - 0.3837
 			},
 			'minZoom': 1.6091
 		}
@@ -18838,14 +18838,14 @@ let allStars =
 		'serialNo': 608,
 		'label': {
 			'vtr': {
-				'x': 0.741,
-				'y': - 0.645,
-				'z': - 0.1867
+				'x': 0.9822,
+				'y': - 0.178,
+				'z': 0.0597
 			},
 			'orthogVtr': {
-				'x': - 0.659,
-				'y': - 0.645,
-				'z': - 0.3869
+				'x': - 0.1362,
+				'y': - 0.8947,
+				'z': - 0.4255
 			},
 			'minZoom': 1.6091
 		}
@@ -18863,38 +18863,14 @@ let allStars =
 		'serialNo': 609,
 		'label': {
 			'vtr': {
-				'x': - 0.2916,
-				'y': 0.5506,
-				'z': 0.7822
+				'x': - 0.4449,
+				'y': - 0.3792,
+				'z': 0.8113
 			},
 			'orthogVtr': {
-				'x': 0.3402,
-				'y': 0.824,
-				'z': - 0.4531
-			},
-			'minZoom': 1.624
-		}
-	},
-	{
-		'longitude': 57.53,
-		'latitude': - 36.15,
-		'magnitude': 4.17,
-		'b_v': 0.93,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '1195',
-		'main': false,
-		'serialNo': 610,
-		'label': {
-			'vtr': {
-				'x': - 0.8892,
-				'y': - 0.1575,
-				'z': - 0.4294
-			},
-			'orthogVtr': {
-				'x': - 0.146,
-				'y': - 0.792,
-				'z': 0.5929
+				'x': - 0.0534,
+				'y': 0.9155,
+				'z': 0.3986
 			},
 			'minZoom': 1.624
 		}
@@ -18909,17 +18885,41 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '130',
 		'main': false,
+		'serialNo': 610,
+		'label': {
+			'vtr': {
+				'x': 0.8934,
+				'y': - 0.4448,
+				'z': 0.0637
+			},
+			'orthogVtr': {
+				'x': - 0.027,
+				'y': 0.0885,
+				'z': 0.9957
+			},
+			'minZoom': 1.624
+		}
+	},
+	{
+		'longitude': 57.53,
+		'latitude': - 36.15,
+		'magnitude': 4.17,
+		'b_v': 0.93,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '1195',
+		'main': false,
 		'serialNo': 611,
 		'label': {
 			'vtr': {
-				'x': 0.8357,
-				'y': - 0.4448,
-				'z': - 0.3222
+				'x': - 0.8774,
+				'y': - 0.4486,
+				'z': - 0.1699
 			},
 			'orthogVtr': {
-				'x': 0.3169,
-				'y': - 0.0885,
-				'z': 0.9443
+				'x': 0.2054,
+				'y': - 0.6714,
+				'z': 0.7121
 			},
 			'minZoom': 1.624
 		}
@@ -18937,39 +18937,14 @@ let allStars =
 		'serialNo': 612,
 		'label': {
 			'vtr': {
-				'x': 0.7984,
-				'y': 0.3859,
-				'z': 0.4622
+				'x': 0.5629,
+				'y': 0,
+				'z': 0.8265
 			},
 			'orthogVtr': {
-				'x': - 0.1817,
-				'y': - 0.5775,
-				'z': 0.7959
-			},
-			'minZoom': 1.639
-		}
-	},
-	{
-		'longitude': 340.41,
-		'latitude': - 26.95,
-		'magnitude': 4.18,
-		'b_v': - 0.11,
-		'letter': 'epsilon',
-		'constell': 'PsA',
-		'desigNo': '18',
-		'bsNo': '8628',
-		'main': false,
-		'serialNo': 613,
-		'label': {
-			'vtr': {
-				'x': - 0.0416,
-				'y': 0.4952,
-				'z': 0.8678
-			},
-			'orthogVtr': {
-				'x': 0.5413,
-				'y': 0.7412,
-				'z': - 0.3971
+				'x': - 0.5946,
+				'y': - 0.6945,
+				'z': 0.405
 			},
 			'minZoom': 1.639
 		}
@@ -18984,7 +18959,7 @@ let allStars =
 		'desigNo': '23',
 		'bsNo': '8494',
 		'main': true,
-		'serialNo': 614,
+		'serialNo': 613,
 		'label': {
 			'vtr': {
 				'x': 0.7846,
@@ -19000,6 +18975,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 340.41,
+		'latitude': - 26.95,
+		'magnitude': 4.18,
+		'b_v': - 0.11,
+		'letter': 'epsilon',
+		'constell': 'PsA',
+		'desigNo': '18',
+		'bsNo': '8628',
+		'main': false,
+		'serialNo': 614,
+		'label': {
+			'vtr': {
+				'x': - 0.2455,
+				'y': 0.1739,
+				'z': 0.9537
+			},
+			'orthogVtr': {
+				'x': 0.4842,
+				'y': 0.8743,
+				'z': - 0.0348
+			},
+			'minZoom': 1.639
+		}
+	},
+	{
 		'longitude': 213.46,
 		'latitude': - 10.35,
 		'magnitude': 4.18,
@@ -19012,14 +19012,14 @@ let allStars =
 		'serialNo': 615,
 		'label': {
 			'vtr': {
-				'x': - 0.4959,
-				'y': 0.6956,
-				'z': - 0.5199
+				'x': 0.1499,
+				'y': - 0.9837,
+				'z': - 0.0991
 			},
 			'orthogVtr': {
-				'x': 0.2839,
-				'y': 0.6956,
-				'z': 0.66
+				'x': - 0.5514,
+				'y': 0,
+				'z': - 0.8343
 			},
 			'minZoom': 1.639
 		}
@@ -19049,6 +19049,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 207.62,
+		'latitude': - 34.54,
+		'magnitude': 4.19,
+		'b_v': 1.52,
+		'letter': 'v806',
+		'constell': 'Cen',
+		'desigNo': '2',
+		'bsNo': '5192',
+		'main': false,
+		'serialNo': 617,
+		'label': {
+			'vtr': {
+				'x': 0.4023,
+				'y': - 0.8079,
+				'z': - 0.4307
+			},
+			'orthogVtr': {
+				'x': - 0.5527,
+				'y': 0.1607,
+				'z': - 0.8177
+			},
+			'minZoom': 1.6542
+		}
+	},
+	{
 		'longitude': 281.6,
 		'latitude': 20.56,
 		'magnitude': 4.19,
@@ -19057,7 +19082,7 @@ let allStars =
 		'desigNo': '110',
 		'bsNo': '7061',
 		'main': false,
-		'serialNo': 617,
+		'serialNo': 618,
 		'label': {
 			'vtr': {
 				'x': 0.947,
@@ -19068,31 +19093,6 @@ let allStars =
 				'x': 0.2604,
 				'y': - 0.9183,
 				'z': 0.2982
-			},
-			'minZoom': 1.6542
-		}
-	},
-	{
-		'longitude': 207.62,
-		'latitude': - 34.54,
-		'magnitude': 4.19,
-		'b_v': 1.52,
-		'letter': 'v806',
-		'constell': 'Cen',
-		'desigNo': '2',
-		'bsNo': '5192',
-		'main': false,
-		'serialNo': 618,
-		'label': {
-			'vtr': {
-				'x': - 0.0274,
-				'y': 0.5825,
-				'z': 0.8124
-			},
-			'orthogVtr': {
-				'x': 0.683,
-				'y': - 0.5825,
-				'z': 0.4407
 			},
 			'minZoom': 1.6542
 		}
@@ -19110,38 +19110,39 @@ let allStars =
 		'serialNo': 619,
 		'label': {
 			'vtr': {
-				'x': - 0.4223,
-				'y': - 0.7243,
-				'z': 0.5451
+				'x': 0.5831,
+				'y': 0.6822,
+				'z': - 0.4411
 			},
 			'orthogVtr': {
-				'x': - 0.8658,
-				'y': 0.1441,
-				'z': - 0.4793
+				'x': 0.7667,
+				'y': - 0.2826,
+				'z': 0.5764
 			},
 			'minZoom': 1.6695
 		}
 	},
 	{
-		'longitude': 119.4,
-		'latitude': - 22.93,
+		'longitude': 157.22,
+		'latitude': 36.62,
 		'magnitude': 4.2,
-		'b_v': 0.72,
-		'constell': 'Pup',
-		'desigNo': '11',
-		'bsNo': '3102',
+		'b_v': 0.91,
+		'letter': 'beta',
+		'constell': 'LMi',
+		'desigNo': '31',
+		'bsNo': '4100',
 		'main': false,
 		'serialNo': 620,
 		'label': {
 			'vtr': {
-				'x': - 0.8172,
-				'y': - 0.1797,
-				'z': 0.5477
+				'x': 0.3872,
+				'y': 0,
+				'z': - 0.922
 			},
 			'orthogVtr': {
-				'x': 0.3575,
-				'y': - 0.9033,
-				'z': 0.2371
+				'x': 0.55,
+				'y': 0.8026,
+				'z': 0.231
 			},
 			'minZoom': 1.6695
 		}
@@ -19158,64 +19159,14 @@ let allStars =
 		'serialNo': 621,
 		'label': {
 			'vtr': {
-				'x': - 0.8322,
-				'y': 0.5526,
-				'z': - 0.0451
+				'x': - 0.9758,
+				'y': 0.194,
+				'z': - 0.1006
 			},
 			'orthogVtr': {
-				'x': - 0.5407,
-				'y': - 0.827,
-				'z': - 0.1541
-			},
-			'minZoom': 1.6695
-		}
-	},
-	{
-		'longitude': 344.23,
-		'latitude': - 32.45,
-		'magnitude': 4.2,
-		'b_v': 0.95,
-		'letter': 'delta',
-		'constell': 'PsA',
-		'desigNo': '23',
-		'bsNo': '8720',
-		'main': false,
-		'serialNo': 622,
-		'label': {
-			'vtr': {
-				'x': - 0.3731,
-				'y': - 0.7796,
-				'z': - 0.503
-			},
-			'orthogVtr': {
-				'x': - 0.4487,
-				'y': - 0.3229,
-				'z': 0.8333
-			},
-			'minZoom': 1.6695
-		}
-	},
-	{
-		'longitude': 157.22,
-		'latitude': 36.62,
-		'magnitude': 4.2,
-		'b_v': 0.91,
-		'letter': 'beta',
-		'constell': 'LMi',
-		'desigNo': '31',
-		'bsNo': '4100',
-		'main': false,
-		'serialNo': 623,
-		'label': {
-			'vtr': {
-				'x': 0.55,
-				'y': 0.8026,
-				'z': 0.231
-			},
-			'orthogVtr': {
-				'x': - 0.3872,
-				'y': 0,
-				'z': 0.922
+				'x': - 0.1811,
+				'y': - 0.9755,
+				'z': - 0.1251
 			},
 			'minZoom': 1.6695
 		}
@@ -19230,7 +19181,7 @@ let allStars =
 		'desigNo': '46',
 		'bsNo': '8665',
 		'main': false,
-		'serialNo': 624,
+		'serialNo': 622,
 		'label': {
 			'vtr': {
 				'x': - 0.3054,
@@ -19246,28 +19197,52 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 321.97,
-		'latitude': - 65.29,
-		'magnitude': 4.21,
-		'b_v': 0.49,
-		'letter': 'gamma',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '8181',
+		'longitude': 344.23,
+		'latitude': - 32.45,
+		'magnitude': 4.2,
+		'b_v': 0.95,
+		'letter': 'delta',
+		'constell': 'PsA',
+		'desigNo': '23',
+		'bsNo': '8720',
 		'main': false,
-		'serialNo': 625,
+		'serialNo': 623,
 		'label': {
 			'vtr': {
-				'x': 0.4646,
-				'y': - 0.0816,
-				'z': - 0.8817
+				'x': 0.0535,
+				'y': - 0.3229,
+				'z': - 0.9449
 			},
 			'orthogVtr': {
-				'x': - 0.822,
-				'y': - 0.41,
-				'z': - 0.3952
+				'x': - 0.5811,
+				'y': - 0.7796,
+				'z': 0.2336
 			},
-			'minZoom': 1.6849
+			'minZoom': 1.6695
+		}
+	},
+	{
+		'longitude': 119.4,
+		'latitude': - 22.93,
+		'magnitude': 4.2,
+		'b_v': 0.72,
+		'constell': 'Pup',
+		'desigNo': '11',
+		'bsNo': '3102',
+		'main': false,
+		'serialNo': 624,
+		'label': {
+			'vtr': {
+				'x': - 0.8172,
+				'y': - 0.1797,
+				'z': 0.5477
+			},
+			'orthogVtr': {
+				'x': 0.3575,
+				'y': - 0.9033,
+				'z': 0.2371
+			},
+			'minZoom': 1.6695
 		}
 	},
 	{
@@ -19280,7 +19255,7 @@ let allStars =
 		'desigNo': '2',
 		'bsNo': '7850',
 		'main': false,
-		'serialNo': 626,
+		'serialNo': 625,
 		'label': {
 			'vtr': {
 				'x': 0.0099,
@@ -19296,29 +19271,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 251.06,
-		'latitude': 82.01,
+		'longitude': 321.97,
+		'latitude': - 65.29,
 		'magnitude': 4.21,
-		'b_v': 0.9,
-		'letter': 'epsilon',
-		'constell': 'UMi',
-		'desigNo': '22',
-		'bsNo': '6322',
-		'labelAngle': 180,
-		'main': true,
-		'serialNo': 627,
+		'b_v': 0.49,
+		'letter': 'gamma',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '8181',
+		'main': false,
+		'serialNo': 626,
 		'label': {
 			'vtr': {
-				'x': 0.4415,
-				'y': - 0.0983,
-				'z': 0.8918
+				'x': 0.8969,
+				'y': 0.3862,
+				'z': 0.2156
 			},
 			'orthogVtr': {
-				'x': - 0.8961,
-				'y': - 0.0983,
-				'z': 0.4328
+				'x': 0.2953,
+				'y': - 0.16,
+				'z': - 0.9419
 			},
-			'minZoom': 0.5
+			'minZoom': 1.6849
 		}
 	},
 	{
@@ -19331,19 +19305,45 @@ let allStars =
 		'desigNo': '65',
 		'bsNo': '1387',
 		'main': false,
+		'serialNo': 627,
+		'label': {
+			'vtr': {
+				'x': - 0.6793,
+				'y': - 0.5139,
+				'z': - 0.5239
+			},
+			'orthogVtr': {
+				'x': 0.6353,
+				'y': - 0.7691,
+				'z': - 0.0693
+			},
+			'minZoom': 1.6849
+		}
+	},
+	{
+		'longitude': 251.06,
+		'latitude': 82.01,
+		'magnitude': 4.21,
+		'b_v': 0.9,
+		'letter': 'epsilon',
+		'constell': 'UMi',
+		'desigNo': '22',
+		'bsNo': '6322',
+		'labelAngle': 180,
+		'main': true,
 		'serialNo': 628,
 		'label': {
 			'vtr': {
-				'x': - 0.5423,
-				'y': - 0.6541,
-				'z': - 0.5274
+				'x': 0.9459,
+				'y': 0,
+				'z': 0.3246
 			},
 			'orthogVtr': {
-				'x': 0.7556,
-				'y': - 0.6541,
-				'z': 0.0343
+				'x': - 0.3214,
+				'y': - 0.139,
+				'z': 0.9367
 			},
-			'minZoom': 1.6849
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -19358,14 +19358,14 @@ let allStars =
 		'serialNo': 629,
 		'label': {
 			'vtr': {
+				'x': 0.9336,
+				'y': - 0.3536,
+				'z': - 0.0575
+			},
+			'orthogVtr': {
 				'x': 0.1903,
 				'y': 0.3536,
 				'z': 0.9159
-			},
-			'orthogVtr': {
-				'x': - 0.9336,
-				'y': 0.3536,
-				'z': 0.0575
 			},
 			'minZoom': 1.6849
 		}
@@ -19383,113 +19383,14 @@ let allStars =
 		'serialNo': 630,
 		'label': {
 			'vtr': {
-				'x': 0.1682,
-				'y': 0.9189,
-				'z': - 0.3568
+				'x': 0.1924,
+				'y': 0.827,
+				'z': - 0.5283
 			},
 			'orthogVtr': {
-				'x': 0.1404,
-				'y': - 0.3806,
-				'z': - 0.914
-			},
-			'minZoom': 1.7005
-		}
-	},
-	{
-		'longitude': 56.9,
-		'latitude': - 23.2,
-		'magnitude': 4.22,
-		'b_v': 0.43,
-		'letter': 'tau^6',
-		'constell': 'Eri',
-		'desigNo': '27',
-		'bsNo': '1173',
-		'main': false,
-		'serialNo': 631,
-		'label': {
-			'vtr': {
-				'x': - 0.5193,
-				'y': - 0.8492,
-				'z': 0.0959
-			},
-			'orthogVtr': {
-				'x': 0.6916,
-				'y': - 0.3517,
-				'z': 0.6308
-			},
-			'minZoom': 1.7005
-		}
-	},
-	{
-		'longitude': 282.03,
-		'latitude': - 4.73,
-		'magnitude': 4.22,
-		'b_v': 1.09,
-		'letter': 'beta',
-		'constell': 'Sct',
-		'desigNo': '',
-		'bsNo': '7063',
-		'main': false,
-		'serialNo': 632,
-		'label': {
-			'vtr': {
-				'x': 0.9559,
-				'y': - 0.1944,
-				'z': - 0.2202
-			},
-			'orthogVtr': {
-				'x': - 0.2077,
-				'y': - 0.9774,
-				'z': - 0.0384
-			},
-			'minZoom': 1.7005
-		}
-	},
-	{
-		'longitude': 283.78,
-		'latitude': 36.92,
-		'magnitude': 4.22,
-		'b_v': 1.58,
-		'letter': 'delta^2',
-		'constell': 'Lyr',
-		'desigNo': '12',
-		'bsNo': '7139',
-		'main': true,
-		'serialNo': 633,
-		'label': {
-			'vtr': {
-				'x': 0.6585,
-				'y': - 0.6647,
-				'z': 0.3528
-			},
-			'orthogVtr': {
-				'x': - 0.728,
-				'y': - 0.4442,
-				'z': 0.5222
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 118.45,
-		'latitude': - 48.15,
-		'magnitude': 4.22,
-		'b_v': - 0.13,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3090',
-		'main': false,
-		'serialNo': 634,
-		'label': {
-			'vtr': {
-				'x': 0.9282,
-				'y': - 0.3707,
-				'z': - 0.0322
-			},
-			'orthogVtr': {
-				'x': 0.1934,
-				'y': 0.5547,
-				'z': - 0.8092
+				'x': 0.1049,
+				'y': - 0.5526,
+				'z': - 0.8268
 			},
 			'minZoom': 1.7005
 		}
@@ -19503,17 +19404,17 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '7942',
 		'main': false,
-		'serialNo': 635,
+		'serialNo': 631,
 		'label': {
 			'vtr': {
-				'x': 0.8209,
-				'y': - 0.3288,
-				'z': - 0.4669
+				'x': 0.8105,
+				'y': - 0.4773,
+				'z': - 0.3394
 			},
 			'orthogVtr': {
-				'x': 0.0277,
-				'y': - 0.7937,
-				'z': 0.6076
+				'x': - 0.133,
+				'y': - 0.7143,
+				'z': 0.687
 			},
 			'minZoom': 1.7005
 		}
@@ -19528,41 +19429,67 @@ let allStars =
 		'desigNo': '67',
 		'bsNo': '8143',
 		'main': false,
-		'serialNo': 636,
+		'serialNo': 632,
 		'label': {
 			'vtr': {
-				'x': - 0.7627,
-				'y': 0.6419,
-				'z': 0.0796
+				'x': - 0.6952,
+				'y': 0.7132,
+				'z': - 0.0901
 			},
 			'orthogVtr': {
-				'x': 0.271,
-				'y': 0.4289,
-				'z': - 0.8618
+				'x': 0.4146,
+				'y': 0.2954,
+				'z': - 0.8607
 			},
 			'minZoom': 1.7005
 		}
 	},
 	{
-		'longitude': 42.92,
-		'latitude': 38.39,
+		'longitude': 275.13,
+		'latitude': 71.35,
 		'magnitude': 4.22,
-		'b_v': 0.34,
-		'constell': 'Per',
-		'desigNo': '16',
-		'bsNo': '840',
+		'b_v': - 0.09,
+		'letter': 'phi',
+		'constell': 'Dra',
+		'desigNo': '43',
+		'bsNo': '6920',
 		'main': false,
-		'serialNo': 637,
+		'serialNo': 633,
 		'label': {
 			'vtr': {
-				'x': 0.681,
-				'y': 0,
-				'z': 0.7323
+				'x': 0.6238,
+				'y': - 0.2659,
+				'z': 0.735
 			},
 			'orthogVtr': {
-				'x': - 0.4548,
-				'y': 0.7838,
-				'z': 0.4229
+				'x': - 0.7811,
+				'y': - 0.1777,
+				'z': 0.5986
+			},
+			'minZoom': 1.7005
+		}
+	},
+	{
+		'longitude': 56.9,
+		'latitude': - 23.2,
+		'magnitude': 4.22,
+		'b_v': 0.43,
+		'letter': 'tau^6',
+		'constell': 'Eri',
+		'desigNo': '27',
+		'bsNo': '1173',
+		'main': false,
+		'serialNo': 634,
+		'label': {
+			'vtr': {
+				'x': - 0.3744,
+				'y': - 0.9015,
+				'z': 0.2171
+			},
+			'orthogVtr': {
+				'x': 0.7797,
+				'y': - 0.1793,
+				'z': 0.6
 			},
 			'minZoom': 1.7005
 		}
@@ -19577,7 +19504,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5987',
 		'main': false,
-		'serialNo': 638,
+		'serialNo': 635,
 		'label': {
 			'vtr': {
 				'x': 0.8825,
@@ -19593,53 +19520,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 283.46,
-		'latitude': - 62.17,
+		'longitude': 283.78,
+		'latitude': 36.92,
 		'magnitude': 4.22,
-		'b_v': - 0.15,
-		'letter': 'lambda',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '7074',
-		'main': false,
-		'serialNo': 639,
+		'b_v': 1.58,
+		'letter': 'delta^2',
+		'constell': 'Lyr',
+		'desigNo': '12',
+		'bsNo': '7139',
+		'main': true,
+		'serialNo': 636,
 		'label': {
 			'vtr': {
-				'x': - 0.0122,
-				'y': - 0.4579,
-				'z': - 0.8889
+				'x': 0.5039,
+				'y': - 0.7386,
+				'z': 0.4478
 			},
 			'orthogVtr': {
-				'x': - 0.994,
-				'y': - 0.0911,
-				'z': 0.0605
+				'x': - 0.8425,
+				'y': - 0.3059,
+				'z': 0.4433
 			},
-			'minZoom': 1.7005
-		}
-	},
-	{
-		'longitude': 275.13,
-		'latitude': 71.35,
-		'magnitude': 4.22,
-		'b_v': - 0.09,
-		'letter': 'phi',
-		'constell': 'Dra',
-		'desigNo': '43',
-		'bsNo': '6920',
-		'main': false,
-		'serialNo': 640,
-		'label': {
-			'vtr': {
-				'x': 0.7642,
-				'y': - 0.2261,
-				'z': 0.6041
-			},
-			'orthogVtr': {
-				'x': - 0.6444,
-				'y': - 0.2261,
-				'z': 0.7305
-			},
-			'minZoom': 1.7005
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -19652,67 +19554,164 @@ let allStars =
 		'desigNo': '7',
 		'bsNo': '6118',
 		'main': false,
-		'serialNo': 641,
+		'serialNo': 637,
 		'label': {
 			'vtr': {
-				'x': - 0.7385,
-				'y': 0.6706,
-				'z': - 0.0697
+				'x': - 0.8342,
+				'y': 0.5269,
+				'z': - 0.1625
 			},
 			'orthogVtr': {
-				'x': 0.5634,
-				'y': 0.6706,
-				'z': 0.4826
+				'x': 0.4085,
+				'y': 0.7885,
+				'z': 0.4597
 			},
 			'minZoom': 1.7005
 		}
 	},
 	{
-		'longitude': 242.33,
-		'latitude': 44.89,
+		'longitude': 283.46,
+		'latitude': - 62.17,
+		'magnitude': 4.22,
+		'b_v': - 0.15,
+		'letter': 'lambda',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '7074',
+		'main': false,
+		'serialNo': 638,
+		'label': {
+			'vtr': {
+				'x': 0.182,
+				'y': - 0.4313,
+				'z': - 0.8837
+			},
+			'orthogVtr': {
+				'x': - 0.9773,
+				'y': - 0.1787,
+				'z': - 0.1141
+			},
+			'minZoom': 1.7005
+		}
+	},
+	{
+		'longitude': 42.92,
+		'latitude': 38.39,
+		'magnitude': 4.22,
+		'b_v': 0.34,
+		'constell': 'Per',
+		'desigNo': '16',
+		'bsNo': '840',
+		'main': false,
+		'serialNo': 639,
+		'label': {
+			'vtr': {
+				'x': 0.3136,
+				'y': 0.4355,
+				'z': 0.8438
+			},
+			'orthogVtr': {
+				'x': - 0.7565,
+				'y': 0.6517,
+				'z': - 0.0552
+			},
+			'minZoom': 1.7005
+		}
+	},
+	{
+		'longitude': 282.03,
+		'latitude': - 4.73,
+		'magnitude': 4.22,
+		'b_v': 1.09,
+		'letter': 'beta',
+		'constell': 'Sct',
+		'desigNo': '',
+		'bsNo': '7063',
+		'main': false,
+		'serialNo': 640,
+		'label': {
+			'vtr': {
+				'x': 0.9626,
+				'y': 0.1944,
+				'z': - 0.1887
+			},
+			'orthogVtr': {
+				'x': 0.1739,
+				'y': - 0.9774,
+				'z': - 0.1198
+			},
+			'minZoom': 1.7005
+		}
+	},
+	{
+		'longitude': 118.45,
+		'latitude': - 48.15,
+		'magnitude': 4.22,
+		'b_v': - 0.13,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3090',
+		'main': false,
+		'serialNo': 641,
+		'label': {
+			'vtr': {
+				'x': 0.9282,
+				'y': - 0.3707,
+				'z': - 0.0322
+			},
+			'orthogVtr': {
+				'x': 0.1934,
+				'y': 0.5547,
+				'z': - 0.8092
+			},
+			'minZoom': 1.7005
+		}
+	},
+	{
+		'longitude': 251.4,
+		'latitude': - 77.55,
 		'magnitude': 4.23,
-		'b_v': - 0.05,
-		'letter': 'phi',
-		'constell': 'Her',
-		'desigNo': '11',
-		'bsNo': '6023',
+		'b_v': 1.06,
+		'letter': 'beta',
+		'constell': 'Aps',
+		'desigNo': '',
+		'bsNo': '6163',
 		'main': false,
 		'serialNo': 642,
 		'label': {
 			'vtr': {
-				'x': 0.0361,
-				'y': - 0.6545,
-				'z': 0.7552
+				'x': 0.615,
+				'y': 0.1198,
+				'z': 0.7794
 			},
 			'orthogVtr': {
-				'x': - 0.9436,
-				'y': - 0.2711,
-				'z': - 0.1898
+				'x': 0.7855,
+				'y': - 0.1793,
+				'z': - 0.5923
 			},
 			'minZoom': 1.7162
 		}
 	},
 	{
-		'longitude': 210.63,
-		'latitude': 1.46,
+		'longitude': 206.67,
+		'latitude': - 33.13,
 		'magnitude': 4.23,
-		'b_v': 0.12,
-		'letter': 'tau',
-		'constell': 'Vir',
-		'desigNo': '93',
-		'bsNo': '5264',
+		'b_v': 0.39,
+		'constell': 'Cen',
+		'desigNo': '1',
+		'bsNo': '5168',
 		'main': false,
 		'serialNo': 643,
 		'label': {
 			'vtr': {
-				'x': - 0.1209,
-				'y': - 0.9805,
-				'z': - 0.1551
+				'x': - 0.2794,
+				'y': 0.7737,
+				'z': 0.5686
 			},
 			'orthogVtr': {
-				'x': - 0.4954,
-				'y': 0.195,
-				'z': - 0.8465
+				'x': 0.6016,
+				'y': - 0.3205,
+				'z': 0.7317
 			},
 			'minZoom': 1.7162
 		}
@@ -19730,39 +19729,14 @@ let allStars =
 		'serialNo': 644,
 		'label': {
 			'vtr': {
-				'x': - 0.0706,
-				'y': - 0.2873,
-				'z': 0.9552
+				'x': - 0.2449,
+				'y': - 0.1979,
+				'z': 0.9491
 			},
 			'orthogVtr': {
-				'x': - 0.9007,
-				'y': 0.43,
-				'z': 0.0628
-			},
-			'minZoom': 1.7162
-		}
-	},
-	{
-		'longitude': 116.1,
-		'latitude': 28.84,
-		'magnitude': 4.23,
-		'b_v': 1.12,
-		'letter': 'sigma',
-		'constell': 'Gem',
-		'desigNo': '75',
-		'bsNo': '2973',
-		'main': false,
-		'serialNo': 645,
-		'label': {
-			'vtr': {
-				'x': - 0.3225,
-				'y': 0.7283,
-				'z': 0.6046
-			},
-			'orthogVtr': {
-				'x': - 0.8646,
-				'y': - 0.4867,
-				'z': 0.1251
+				'x': - 0.8696,
+				'y': 0.4778,
+				'z': - 0.1248
 			},
 			'minZoom': 1.7162
 		}
@@ -19777,7 +19751,7 @@ let allStars =
 		'desigNo': '43',
 		'bsNo': '4983',
 		'main': false,
-		'serialNo': 646,
+		'serialNo': 645,
 		'label': {
 			'vtr': {
 				'x': 0.5337,
@@ -19793,31 +19767,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 251.4,
-		'latitude': - 77.55,
-		'magnitude': 4.23,
-		'b_v': 1.06,
-		'letter': 'beta',
-		'constell': 'Aps',
-		'desigNo': '',
-		'bsNo': '6163',
-		'main': false,
-		'serialNo': 647,
-		'label': {
-			'vtr': {
-				'x': 0.615,
-				'y': 0.1198,
-				'z': 0.7794
-			},
-			'orthogVtr': {
-				'x': 0.7855,
-				'y': - 0.1793,
-				'z': - 0.5923
-			},
-			'minZoom': 1.7162
-		}
-	},
-	{
 		'longitude': 326.86,
 		'latitude': 49.39,
 		'magnitude': 4.23,
@@ -19827,41 +19776,67 @@ let allStars =
 		'desigNo': '81',
 		'bsNo': '8335',
 		'main': false,
-		'serialNo': 648,
+		'serialNo': 646,
 		'label': {
 			'vtr': {
-				'x': - 0.3781,
-				'y': 0.6014,
-				'z': - 0.7039
+				'x': 0.1014,
+				'y': 0.3616,
+				'z': - 0.9268
 			},
 			'orthogVtr': {
-				'x': 0.7483,
-				'y': - 0.2491,
-				'z': - 0.6148
+				'x': 0.8323,
+				'y': - 0.5412,
+				'z': - 0.1201
 			},
 			'minZoom': 1.7162
 		}
 	},
 	{
-		'longitude': 206.67,
-		'latitude': - 33.13,
+		'longitude': 116.1,
+		'latitude': 28.84,
 		'magnitude': 4.23,
-		'b_v': 0.39,
-		'constell': 'Cen',
-		'desigNo': '1',
-		'bsNo': '5168',
+		'b_v': 1.12,
+		'letter': 'sigma',
+		'constell': 'Gem',
+		'desigNo': '75',
+		'bsNo': '2973',
 		'main': false,
-		'serialNo': 649,
+		'serialNo': 647,
 		'label': {
 			'vtr': {
-				'x': - 0.5666,
-				'y': 0.8213,
-				'z': 0.0663
+				'x': - 0.1476,
+				'y': 0.8093,
+				'z': 0.5686
 			},
 			'orthogVtr': {
-				'x': 0.3449,
-				'y': 0.1634,
-				'z': 0.9243
+				'x': - 0.9109,
+				'y': - 0.3352,
+				'z': 0.2407
+			},
+			'minZoom': 1.7162
+		}
+	},
+	{
+		'longitude': 242.33,
+		'latitude': 44.89,
+		'magnitude': 4.23,
+		'b_v': - 0.05,
+		'letter': 'phi',
+		'constell': 'Her',
+		'desigNo': '11',
+		'bsNo': '6023',
+		'main': false,
+		'serialNo': 648,
+		'label': {
+			'vtr': {
+				'x': - 0.3277,
+				'y': - 0.7085,
+				'z': 0.625
+			},
+			'orthogVtr': {
+				'x': - 0.8856,
+				'y': 0,
+				'z': - 0.4644
 			},
 			'minZoom': 1.7162
 		}
@@ -19876,68 +19851,44 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '77',
 		'main': false,
-		'serialNo': 650,
+		'serialNo': 649,
 		'label': {
 			'vtr': {
-				'x': - 0.5764,
-				'y': - 0.2368,
-				'z': - 0.7821
+				'x': - 0.7016,
+				'y': - 0.3014,
+				'z': - 0.6457
 			},
 			'orthogVtr': {
-				'x': - 0.6983,
-				'y': - 0.3544,
-				'z': 0.6219
+				'x': - 0.5724,
+				'y': - 0.3014,
+				'z': 0.7626
 			},
 			'minZoom': 1.7162
 		}
 	},
 	{
-		'longitude': 17.87,
-		'latitude': 86.35,
-		'magnitude': 4.24,
-		'b_v': 1.21,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '285',
+		'longitude': 210.63,
+		'latitude': 1.46,
+		'magnitude': 4.23,
+		'b_v': 0.12,
+		'letter': 'tau',
+		'constell': 'Vir',
+		'desigNo': '93',
+		'bsNo': '5264',
 		'main': false,
-		'serialNo': 651,
+		'serialNo': 650,
 		'label': {
 			'vtr': {
-				'x': 0.8717,
-				'y': - 0.0624,
-				'z': - 0.486
+				'x': 0.2648,
+				'y': - 0.8312,
+				'z': 0.4888
 			},
 			'orthogVtr': {
-				'x': 0.4863,
-				'y': - 0.0124,
-				'z': 0.8737
+				'x': - 0.4358,
+				'y': - 0.5554,
+				'z': - 0.7082
 			},
-			'minZoom': 1.7321
-		}
-	},
-	{
-		'longitude': 36.91,
-		'latitude': - 47.63,
-		'magnitude': 4.24,
-		'b_v': - 0.14,
-		'letter': 'kappa',
-		'constell': 'Eri',
-		'desigNo': '',
-		'bsNo': '721',
-		'main': false,
-		'serialNo': 652,
-		'label': {
-			'vtr': {
-				'x': 0.8248,
-				'y': 0.5603,
-				'z': 0.0753
-			},
-			'orthogVtr': {
-				'x': - 0.1712,
-				'y': 0.3744,
-				'z': - 0.9113
-			},
-			'minZoom': 1.7321
+			'minZoom': 1.7162
 		}
 	},
 	{
@@ -19950,42 +19901,17 @@ let allStars =
 		'desigNo': '91',
 		'bsNo': '8841',
 		'main': false,
-		'serialNo': 653,
+		'serialNo': 651,
 		'label': {
 			'vtr': {
-				'x': - 0.2411,
-				'y': - 0.5487,
-				'z': 0.8005
+				'x': - 0.241,
+				'y': - 0.6984,
+				'z': 0.6739
 			},
 			'orthogVtr': {
-				'x': 0.0235,
-				'y': 0.8213,
-				'z': 0.5701
-			},
-			'minZoom': 1.7321
-		}
-	},
-	{
-		'longitude': 265.6,
-		'latitude': - 12.88,
-		'magnitude': 4.24,
-		'b_v': 0.09,
-		'letter': 'omicron',
-		'constell': 'Ser',
-		'desigNo': '56',
-		'bsNo': '6581',
-		'main': false,
-		'serialNo': 654,
-		'label': {
-			'vtr': {
-				'x': - 0.8385,
-				'y': 0.5416,
-				'z': 0.0597
-			},
-			'orthogVtr': {
-				'x': 0.5397,
-				'y': 0.8105,
-				'z': 0.2274
+				'x': - 0.024,
+				'y': 0.6984,
+				'z': 0.7153
 			},
 			'minZoom': 1.7321
 		}
@@ -20000,7 +19926,7 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '4785',
 		'main': false,
-		'serialNo': 655,
+		'serialNo': 652,
 		'label': {
 			'vtr': {
 				'x': 0.0201,
@@ -20016,31 +19942,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 184.85,
-		'latitude': - 79.41,
-		'magnitude': 4.24,
-		'b_v': - 0.12,
-		'letter': 'beta',
-		'constell': 'Cha',
-		'desigNo': '',
-		'bsNo': '4674',
-		'main': false,
-		'serialNo': 656,
-		'label': {
-			'vtr': {
-				'x': - 0.4739,
-				'y': 0.1021,
-				'z': 0.8747
-			},
-			'orthogVtr': {
-				'x': 0.8614,
-				'y': - 0.1528,
-				'z': 0.4845
-			},
-			'minZoom': 1.7321
-		}
-	},
-	{
 		'longitude': 41.24,
 		'latitude': - 13.79,
 		'magnitude': 4.24,
@@ -20050,17 +19951,116 @@ let allStars =
 		'desigNo': '89',
 		'bsNo': '811',
 		'main': false,
+		'serialNo': 653,
+		'label': {
+			'vtr': {
+				'x': - 0.6116,
+				'y': 0.1895,
+				'z': - 0.7682
+			},
+			'orthogVtr': {
+				'x': - 0.3044,
+				'y': - 0.9525,
+				'z': 0.0074
+			},
+			'minZoom': 1.7321
+		}
+	},
+	{
+		'longitude': 184.85,
+		'latitude': - 79.41,
+		'magnitude': 4.24,
+		'b_v': - 0.12,
+		'letter': 'beta',
+		'constell': 'Cha',
+		'desigNo': '',
+		'bsNo': '4674',
+		'main': false,
+		'serialNo': 654,
+		'label': {
+			'vtr': {
+				'x': 0.7524,
+				'y': - 0.13,
+				'z': 0.6458
+			},
+			'orthogVtr': {
+				'x': 0.6328,
+				'y': - 0.13,
+				'z': - 0.7633
+			},
+			'minZoom': 1.7321
+		}
+	},
+	{
+		'longitude': 36.91,
+		'latitude': - 47.63,
+		'magnitude': 4.24,
+		'b_v': - 0.14,
+		'letter': 'kappa',
+		'constell': 'Eri',
+		'desigNo': '',
+		'bsNo': '721',
+		'main': false,
+		'serialNo': 655,
+		'label': {
+			'vtr': {
+				'x': 0.7756,
+				'y': 0.6226,
+				'z': - 0.1039
+			},
+			'orthogVtr': {
+				'x': - 0.3288,
+				'y': 0.2579,
+				'z': - 0.9085
+			},
+			'minZoom': 1.7321
+		}
+	},
+	{
+		'longitude': 265.6,
+		'latitude': - 12.88,
+		'magnitude': 4.24,
+		'b_v': 0.09,
+		'letter': 'omicron',
+		'constell': 'Ser',
+		'desigNo': '56',
+		'bsNo': '6581',
+		'main': false,
+		'serialNo': 656,
+		'label': {
+			'vtr': {
+				'x': - 0.3974,
+				'y': 0.9006,
+				'z': 0.176
+			},
+			'orthogVtr': {
+				'x': 0.9146,
+				'y': 0.3731,
+				'z': 0.1559
+			},
+			'minZoom': 1.7321
+		}
+	},
+	{
+		'longitude': 17.87,
+		'latitude': 86.35,
+		'magnitude': 4.24,
+		'b_v': 1.21,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '285',
+		'main': false,
 		'serialNo': 657,
 		'label': {
 			'vtr': {
-				'x': - 0.2172,
-				'y': 0.8075,
-				'z': - 0.5484
+				'x': 0.2726,
+				'y': - 0.0354,
+				'z': - 0.9615
 			},
 			'orthogVtr': {
-				'x': - 0.6477,
-				'y': - 0.5396,
-				'z': - 0.5379
+				'x': 0.9602,
+				'y': - 0.0529,
+				'z': 0.2741
 			},
 			'minZoom': 1.7321
 		}
@@ -20086,7 +20086,57 @@ let allStars =
 				'y': - 0.8217,
 				'z': - 0.5288
 			},
-			'minZoom': 2.6
+			'minZoom': 2.3
+		}
+	},
+	{
+		'longitude': 326.49,
+		'latitude': 61.2,
+		'magnitude': 4.25,
+		'b_v': 0.47,
+		'letter': 'nu',
+		'constell': 'Cep',
+		'desigNo': '10',
+		'bsNo': '8334',
+		'main': false,
+		'serialNo': 659,
+		'label': {
+			'vtr': {
+				'x': 0.907,
+				'y': - 0.3407,
+				'z': - 0.2475
+			},
+			'orthogVtr': {
+				'x': 0.1263,
+				'y': - 0.3407,
+				'z': 0.9317
+			},
+			'minZoom': 1.7481
+		}
+	},
+	{
+		'longitude': 77.5,
+		'latitude': - 8.73,
+		'magnitude': 4.25,
+		'b_v': - 0.19,
+		'letter': 'lambda',
+		'constell': 'Eri',
+		'desigNo': '69',
+		'bsNo': '1679',
+		'main': false,
+		'serialNo': 660,
+		'label': {
+			'vtr': {
+				'x': 0.5697,
+				'y': 0.8218,
+				'z': - 0.003
+			},
+			'orthogVtr': {
+				'x': - 0.7935,
+				'y': 0.5491,
+				'z': - 0.2623
+			},
+			'minZoom': 1.7481
 		}
 	},
 	{
@@ -20098,17 +20148,17 @@ let allStars =
 		'desigNo': '31',
 		'bsNo': '3275',
 		'main': false,
-		'serialNo': 659,
+		'serialNo': 661,
 		'label': {
 			'vtr': {
-				'x': 0.715,
-				'y': - 0.1424,
-				'z': - 0.6845
+				'x': - 0.0618,
+				'y': - 0.6743,
+				'z': - 0.7359
 			},
 			'orthogVtr': {
-				'x': 0.552,
-				'y': 0.7158,
-				'z': 0.4277
+				'x': 0.9012,
+				'y': 0.2793,
+				'z': - 0.3315
 			},
 			'minZoom': 1.7481
 		}
@@ -20123,66 +20173,17 @@ let allStars =
 		'desigNo': '47',
 		'bsNo': '1261',
 		'main': false,
-		'serialNo': 660,
-		'label': {
-			'vtr': {
-				'x': - 0.9351,
-				'y': 0.3541,
-				'z': - 0.0129
-			},
-			'orthogVtr': {
-				'x': - 0.1893,
-				'y': - 0.53,
-				'z': - 0.8266
-			},
-			'minZoom': 1.7481
-		}
-	},
-	{
-		'longitude': 216.88,
-		'latitude': 75.62,
-		'magnitude': 4.25,
-		'b_v': 1.43,
-		'constell': 'UMi',
-		'desigNo': '5',
-		'bsNo': '5430',
-		'labelAngle': 0,
-		'main': false,
-		'serialNo': 661,
-		'label': {
-			'vtr': {
-				'x': - 0.9295,
-				'y': - 0.138,
-				'z': - 0.3421
-			},
-			'orthogVtr': {
-				'x': 0.3108,
-				'y': 0.2065,
-				'z': - 0.9278
-			},
-			'minZoom': 1.7481
-		}
-	},
-	{
-		'longitude': 193.6,
-		'latitude': - 40.27,
-		'magnitude': 4.25,
-		'b_v': 0.22,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4889',
-		'main': false,
 		'serialNo': 662,
 		'label': {
 			'vtr': {
-				'x': - 0.653,
-				'y': 0.6344,
-				'z': - 0.4136
+				'x': - 0.5273,
+				'y': 0.6252,
+				'z': 0.5754
 			},
 			'orthogVtr': {
-				'x': - 0.1535,
-				'y': 0.4239,
-				'z': 0.8926
+				'x': - 0.7951,
+				'y': - 0.1244,
+				'z': - 0.5936
 			},
 			'minZoom': 1.7481
 		}
@@ -20212,56 +20213,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 77.5,
-		'latitude': - 8.73,
-		'magnitude': 4.25,
-		'b_v': - 0.19,
-		'letter': 'lambda',
-		'constell': 'Eri',
-		'desigNo': '69',
-		'bsNo': '1679',
-		'main': false,
-		'serialNo': 664,
-		'label': {
-			'vtr': {
-				'x': 0.7136,
-				'y': 0.6989,
-				'z': 0.0483
-			},
-			'orthogVtr': {
-				'x': - 0.6671,
-				'y': 0.6989,
-				'z': - 0.2578
-			},
-			'minZoom': 1.7481
-		}
-	},
-	{
-		'longitude': 326.49,
-		'latitude': 61.2,
-		'magnitude': 4.25,
-		'b_v': 0.47,
-		'letter': 'nu',
-		'constell': 'Cep',
-		'desigNo': '10',
-		'bsNo': '8334',
-		'main': false,
-		'serialNo': 665,
-		'label': {
-			'vtr': {
-				'x': - 0.0531,
-				'y': - 0.2676,
-				'z': 0.9621
-			},
-			'orthogVtr': {
-				'x': - 0.9142,
-				'y': 0.4006,
-				'z': 0.061
-			},
-			'minZoom': 1.7481
-		}
-	},
-	{
 		'longitude': 69.15,
 		'latitude': 10.2,
 		'magnitude': 4.25,
@@ -20270,67 +20221,116 @@ let allStars =
 		'desigNo': '88',
 		'bsNo': '1458',
 		'main': false,
-		'serialNo': 666,
+		'serialNo': 664,
 		'label': {
 			'vtr': {
-				'x': 0.7054,
-				'y': - 0.6959,
-				'z': 0.1347
+				'x': - 0.2994,
+				'y': - 0.9093,
+				'z': - 0.2891
 			},
 			'orthogVtr': {
-				'x': 0.6162,
-				'y': 0.6959,
-				'z': 0.3687
+				'x': 0.8875,
+				'y': - 0.3766,
+				'z': 0.2655
 			},
 			'minZoom': 1.7481
 		}
 	},
 	{
-		'longitude': 331.07,
-		'latitude': 64.71,
+		'longitude': 216.88,
+		'latitude': 75.62,
+		'magnitude': 4.25,
+		'b_v': 1.43,
+		'constell': 'UMi',
+		'desigNo': '5',
+		'bsNo': '5430',
+		'labelAngle': 0,
+		'main': false,
+		'serialNo': 665,
+		'label': {
+			'vtr': {
+				'x': - 0.6001,
+				'y': 0,
+				'z': - 0.7999
+			},
+			'orthogVtr': {
+				'x': 0.7748,
+				'y': 0.2484,
+				'z': - 0.5813
+			},
+			'minZoom': 1.7481
+		}
+	},
+	{
+		'longitude': 193.6,
+		'latitude': - 40.27,
+		'magnitude': 4.25,
+		'b_v': 0.22,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4889',
+		'main': false,
+		'serialNo': 666,
+		'label': {
+			'vtr': {
+				'x': - 0.5703,
+				'y': 0.7483,
+				'z': 0.3387
+			},
+			'orthogVtr': {
+				'x': 0.3532,
+				'y': - 0.1489,
+				'z': 0.9236
+			},
+			'minZoom': 1.7481
+		}
+	},
+	{
+		'longitude': 17.63,
+		'latitude': 47.33,
 		'magnitude': 4.26,
-		'b_v': 0.38,
-		'letter': 'xi',
-		'constell': 'Cep',
-		'desigNo': '17',
-		'bsNo': '8417',
+		'b_v': 0.01,
+		'letter': 'phi',
+		'constell': 'And',
+		'desigNo': '42',
+		'bsNo': '335',
 		'main': false,
 		'serialNo': 667,
 		'label': {
 			'vtr': {
-				'x': - 0.7497,
-				'y': 0.1635,
-				'z': 0.6412
+				'x': 0.6411,
+				'y': - 0.3766,
+				'z': 0.6687
 			},
 			'orthogVtr': {
-				'x': - 0.546,
-				'y': 0.3947,
-				'z': - 0.739
+				'x': - 0.4144,
+				'y': 0.5635,
+				'z': 0.7146
 			},
 			'minZoom': 1.7643
 		}
 	},
 	{
-		'longitude': 64.12,
-		'latitude': - 51.44,
+		'longitude': 73.95,
+		'latitude': 66.37,
 		'magnitude': 4.26,
-		'b_v': 0.31,
-		'letter': 'gamma',
-		'constell': 'Dor',
-		'desigNo': '',
-		'bsNo': '1338',
+		'b_v': - 0.01,
+		'letter': 'alpha',
+		'constell': 'Cam',
+		'desigNo': '9',
+		'bsNo': '1542',
 		'main': false,
 		'serialNo': 668,
 		'label': {
 			'vtr': {
-				'x': - 0.2161,
-				'y': 0.5183,
-				'z': - 0.8275
+				'x': - 0.0609,
+				'y': 0.3931,
+				'z': 0.9175
 			},
 			'orthogVtr': {
-				'x': - 0.9377,
-				'y': - 0.3463,
-				'z': 0.0279
+				'x': - 0.992,
+				'y': 0.0782,
+				'z': - 0.0994
 			},
 			'minZoom': 1.7643
 		}
@@ -20361,100 +20361,51 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 17.63,
-		'latitude': 47.33,
+		'longitude': 331.07,
+		'latitude': 64.71,
 		'magnitude': 4.26,
-		'b_v': 0.01,
-		'letter': 'phi',
-		'constell': 'And',
-		'desigNo': '42',
-		'bsNo': '335',
+		'b_v': 0.38,
+		'letter': 'xi',
+		'constell': 'Cep',
+		'desigNo': '17',
+		'bsNo': '8417',
 		'main': false,
 		'serialNo': 670,
 		'label': {
 			'vtr': {
-				'x': 0.548,
-				'y': - 0.2594,
-				'z': 0.7953
+				'x': - 0.7913,
+				'y': 0.4272,
+				'z': - 0.4374
 			},
 			'orthogVtr': {
-				'x': - 0.5315,
-				'y': 0.6262,
-				'z': 0.5704
+				'x': 0.4837,
+				'y': 0,
+				'z': - 0.8752
 			},
 			'minZoom': 1.7643
 		}
 	},
 	{
-		'longitude': 50.16,
-		'latitude': - 43,
+		'longitude': 64.12,
+		'latitude': - 51.44,
 		'magnitude': 4.26,
-		'b_v': 0.71,
-		'constell': '',
+		'b_v': 0.31,
+		'letter': 'gamma',
+		'constell': 'Dor',
 		'desigNo': '',
-		'bsNo': '1008',
+		'bsNo': '1338',
 		'main': false,
 		'serialNo': 671,
 		'label': {
 			'vtr': {
-				'x': - 0.7678,
+				'x': 0.3413,
+				'y': 0.6233,
+				'z': - 0.7035
+			},
+			'orthogVtr': {
+				'x': - 0.8997,
 				'y': 0,
-				'z': - 0.6406
-			},
-			'orthogVtr': {
-				'x': - 0.4369,
-				'y': - 0.7314,
-				'z': 0.5237
-			},
-			'minZoom': 1.7643
-		}
-	},
-	{
-		'longitude': 26.58,
-		'latitude': 9.24,
-		'magnitude': 4.26,
-		'b_v': 0.94,
-		'letter': 'omicron',
-		'constell': 'Psc',
-		'desigNo': '110',
-		'bsNo': '510',
-		'main': false,
-		'serialNo': 672,
-		'label': {
-			'vtr': {
-				'x': - 0.2281,
-				'y': 0.9681,
-				'z': - 0.104
-			},
-			'orthogVtr': {
-				'x': - 0.4108,
-				'y': - 0.1926,
-				'z': - 0.8911
-			},
-			'minZoom': 1.7643
-		}
-	},
-	{
-		'longitude': 73.95,
-		'latitude': 66.37,
-		'magnitude': 4.26,
-		'b_v': - 0.01,
-		'letter': 'alpha',
-		'constell': 'Cam',
-		'desigNo': '9',
-		'bsNo': '1542',
-		'main': false,
-		'serialNo': 673,
-		'label': {
-			'vtr': {
-				'x': - 0.3233,
-				'y': - 0.3333,
-				'z': - 0.8857
-			},
-			'orthogVtr': {
-				'x': 0.9398,
-				'y': - 0.2227,
-				'z': - 0.2593
+				'z': - 0.4365
 			},
 			'minZoom': 1.7643
 		}
@@ -20469,17 +20420,66 @@ let allStars =
 		'desigNo': '19',
 		'bsNo': '1088',
 		'main': false,
+		'serialNo': 672,
+		'label': {
+			'vtr': {
+				'x': - 0.5095,
+				'y': - 0.8592,
+				'z': 0.0466
+			},
+			'orthogVtr': {
+				'x': 0.6606,
+				'y': - 0.3559,
+				'z': 0.661
+			},
+			'minZoom': 1.7643
+		}
+	},
+	{
+		'longitude': 26.58,
+		'latitude': 9.24,
+		'magnitude': 4.26,
+		'b_v': 0.94,
+		'letter': 'omicron',
+		'constell': 'Psc',
+		'desigNo': '110',
+		'bsNo': '510',
+		'main': false,
+		'serialNo': 673,
+		'label': {
+			'vtr': {
+				'x': 0.1292,
+				'y': 0.8207,
+				'z': 0.5566
+			},
+			'orthogVtr': {
+				'x': - 0.4518,
+				'y': 0.5484,
+				'z': - 0.7037
+			},
+			'minZoom': 1.7643
+		}
+	},
+	{
+		'longitude': 50.16,
+		'latitude': - 43,
+		'magnitude': 4.26,
+		'b_v': 0.71,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '1008',
+		'main': false,
 		'serialNo': 674,
 		'label': {
 			'vtr': {
-				'x': - 0.3709,
-				'y': - 0.9121,
-				'z': 0.1747
+				'x': 0.6975,
+				'y': 0.6757,
+				'z': - 0.2386
 			},
 			'orthogVtr': {
-				'x': 0.7473,
-				'y': - 0.1814,
-				'z': 0.6392
+				'x': - 0.5422,
+				'y': 0.2799,
+				'z': - 0.7923
 			},
 			'minZoom': 1.7643
 		}
@@ -20509,78 +20509,78 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 64.12,
-		'latitude': 8.94,
+		'longitude': 196.99,
+		'latitude': - 50,
 		'magnitude': 4.27,
-		'b_v': - 0.05,
-		'letter': 'mu',
-		'constell': 'Tau',
-		'desigNo': '49',
-		'bsNo': '1320',
+		'b_v': - 0.18,
+		'letter': 'xi^2',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '4942',
 		'main': false,
 		'serialNo': 676,
 		'label': {
 			'vtr': {
-				'x': 0.2421,
-				'y': - 0.9689,
-				'z': - 0.052
+				'x': 0.3114,
+				'y': - 0.4545,
+				'z': - 0.8345
 			},
 			'orthogVtr': {
-				'x': 0.8692,
-				'y': 0.1927,
-				'z': 0.4554
+				'x': - 0.7247,
+				'y': 0.4545,
+				'z': - 0.518
 			},
 			'minZoom': 1.7806
 		}
 	},
 	{
-		'longitude': 15.96,
-		'latitude': 7.98,
+		'longitude': 41.47,
+		'latitude': 10.19,
 		'magnitude': 4.27,
-		'b_v': 0.95,
-		'letter': 'epsilon',
-		'constell': 'Psc',
-		'desigNo': '71',
-		'bsNo': '294',
+		'b_v': 0.31,
+		'letter': 'mu',
+		'constell': 'Cet',
+		'desigNo': '87',
+		'bsNo': '813',
 		'main': false,
 		'serialNo': 677,
 		'label': {
 			'vtr': {
-				'x': 0.1846,
-				'y': - 0.9713,
-				'z': 0.1501
+				'x': - 0.6622,
+				'y': 0,
+				'z': - 0.7493
 			},
 			'orthogVtr': {
-				'x': 0.2436,
-				'y': 0.1932,
-				'z': 0.9504
+				'x': 0.1326,
+				'y': - 0.9842,
+				'z': - 0.1172
 			},
 			'minZoom': 1.7806
 		}
 	},
 	{
-		'longitude': 70.82,
-		'latitude': 22.99,
+		'longitude': 311.87,
+		'latitude': 16.19,
 		'magnitude': 4.27,
-		'b_v': - 0.11,
-		'letter': 'tau',
-		'constell': 'Tau',
-		'desigNo': '94',
-		'bsNo': '1497',
-		'main': false,
+		'b_v': 1.04,
+		'letter': 'gamma^2',
+		'constell': 'Del',
+		'desigNo': '12',
+		'bsNo': '7948',
+		'main': true,
 		'serialNo': 678,
 		'label': {
 			'vtr': {
-				'x': 0.418,
-				'y': 0.7654,
-				'z': 0.4892
+				'x': - 0.4569,
+				'y': 0.8872,
+				'z': 0.0636
 			},
 			'orthogVtr': {
-				'x': - 0.8566,
-				'y': 0.5114,
-				'z': - 0.0682
+				'x': 0.6168,
+				'y': 0.3675,
+				'z': - 0.6961
 			},
-			'minZoom': 1.7806
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -20609,51 +20609,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 291.12,
-		'latitude': - 44.77,
+		'longitude': 15.96,
+		'latitude': 7.98,
 		'magnitude': 4.27,
-		'b_v': 0.35,
-		'letter': 'beta^2',
-		'constell': 'Sgr',
-		'desigNo': '',
-		'bsNo': '7343',
+		'b_v': 0.95,
+		'letter': 'epsilon',
+		'constell': 'Psc',
+		'desigNo': '71',
+		'bsNo': '294',
 		'main': false,
 		'serialNo': 680,
 		'label': {
 			'vtr': {
-				'x': - 0.0669,
-				'y': - 0.6963,
-				'z': - 0.7146
+				'x': 0.2637,
+				'y': - 0.8234,
+				'z': 0.5024
 			},
 			'orthogVtr': {
-				'x': - 0.9644,
-				'y': - 0.1385,
-				'z': 0.2252
-			},
-			'minZoom': 1.7806
-		}
-	},
-	{
-		'longitude': 196.99,
-		'latitude': - 50,
-		'magnitude': 4.27,
-		'b_v': - 0.18,
-		'letter': 'xi^2',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '4942',
-		'main': false,
-		'serialNo': 681,
-		'label': {
-			'vtr': {
-				'x': - 0.1641,
-				'y': 0.3571,
-				'z': 0.9195
-			},
-			'orthogVtr': {
-				'x': 0.7715,
-				'y': - 0.5345,
-				'z': 0.3452
+				'x': 0.1545,
+				'y': 0.5502,
+				'z': 0.8206
 			},
 			'minZoom': 1.7806
 		}
@@ -20668,7 +20643,7 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '8916',
 		'main': false,
-		'serialNo': 682,
+		'serialNo': 681,
 		'label': {
 			'vtr': {
 				'x': - 0.0514,
@@ -20684,6 +20659,56 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 291.12,
+		'latitude': - 44.77,
+		'magnitude': 4.27,
+		'b_v': 0.35,
+		'letter': 'beta^2',
+		'constell': 'Sgr',
+		'desigNo': '',
+		'bsNo': '7343',
+		'main': false,
+		'serialNo': 682,
+		'label': {
+			'vtr': {
+				'x': - 0.0669,
+				'y': - 0.6963,
+				'z': - 0.7146
+			},
+			'orthogVtr': {
+				'x': - 0.9644,
+				'y': - 0.1385,
+				'z': 0.2252
+			},
+			'minZoom': 1.7806
+		}
+	},
+	{
+		'longitude': 64.12,
+		'latitude': 8.94,
+		'magnitude': 4.27,
+		'b_v': - 0.05,
+		'letter': 'mu',
+		'constell': 'Tau',
+		'desigNo': '49',
+		'bsNo': '1320',
+		'main': false,
+		'serialNo': 683,
+		'label': {
+			'vtr': {
+				'x': - 0.109,
+				'y': - 0.9689,
+				'z': - 0.2223
+			},
+			'orthogVtr': {
+				'x': 0.8957,
+				'y': - 0.1927,
+				'z': 0.4008
+			},
+			'minZoom': 1.7806
+		}
+	},
+	{
 		'longitude': 69.78,
 		'latitude': 12.54,
 		'magnitude': 4.27,
@@ -20692,118 +20717,44 @@ let allStars =
 		'desigNo': '90',
 		'bsNo': '1473',
 		'main': false,
-		'serialNo': 683,
-		'label': {
-			'vtr': {
-				'x': - 0.9057,
-				'y': - 0.1904,
-				'z': - 0.3787
-			},
-			'orthogVtr': {
-				'x': 0.2567,
-				'y': - 0.9574,
-				'z': - 0.1324
-			},
-			'minZoom': 1.7806
-		}
-	},
-	{
-		'longitude': 41.47,
-		'latitude': 10.19,
-		'magnitude': 4.27,
-		'b_v': 0.31,
-		'letter': 'mu',
-		'constell': 'Cet',
-		'desigNo': '87',
-		'bsNo': '813',
-		'main': false,
 		'serialNo': 684,
 		'label': {
 			'vtr': {
-				'x': 0.477,
-				'y': 0.5468,
-				'z': 0.6881
+				'x': 0.075,
+				'y': - 0.9761,
+				'z': - 0.2037
 			},
 			'orthogVtr': {
-				'x': - 0.4781,
-				'y': 0.8184,
-				'z': - 0.3189
+				'x': 0.9384,
+				'y': 0,
+				'z': 0.3456
 			},
 			'minZoom': 1.7806
 		}
 	},
 	{
-		'longitude': 311.87,
-		'latitude': 16.19,
+		'longitude': 70.82,
+		'latitude': 22.99,
 		'magnitude': 4.27,
-		'b_v': 1.04,
-		'letter': 'gamma^2',
-		'constell': 'Del',
-		'desigNo': '12',
-		'bsNo': '7948',
-		'main': true,
+		'b_v': - 0.11,
+		'letter': 'tau',
+		'constell': 'Tau',
+		'desigNo': '94',
+		'bsNo': '1497',
+		'main': false,
 		'serialNo': 685,
 		'label': {
 			'vtr': {
-				'x': - 0.5684,
-				'y': 0.7985,
-				'z': 0.1982
+				'x': 0.0584,
+				'y': 0.9029,
+				'z': 0.4259
 			},
 			'orthogVtr': {
-				'x': 0.5158,
-				'y': 0.5335,
-				'z': - 0.6703
+				'x': - 0.9514,
+				'y': 0.1796,
+				'z': - 0.2503
 			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 303.45,
-		'latitude': 56.62,
-		'magnitude': 4.28,
-		'b_v': 0.11,
-		'constell': 'Cyg',
-		'desigNo': '33',
-		'bsNo': '7740',
-		'main': false,
-		'serialNo': 686,
-		'label': {
-			'vtr': {
-				'x': - 0.2645,
-				'y': - 0.389,
-				'z': 0.8824
-			},
-			'orthogVtr': {
-				'x': - 0.9155,
-				'y': 0.389,
-				'z': - 0.1029
-			},
-			'minZoom': 1.7971
-		}
-	},
-	{
-		'longitude': 346.96,
-		'latitude': - 43.43,
-		'magnitude': 4.28,
-		'b_v': 0.42,
-		'letter': 'theta',
-		'constell': 'Gru',
-		'desigNo': '',
-		'bsNo': '8787',
-		'main': false,
-		'serialNo': 687,
-		'label': {
-			'vtr': {
-				'x': - 0.352,
-				'y': - 0.1417,
-				'z': 0.9252
-			},
-			'orthogVtr': {
-				'x': 0.6129,
-				'y': 0.7123,
-				'z': 0.3422
-			},
-			'minZoom': 1.7971
+			'minZoom': 1.7806
 		}
 	},
 	{
@@ -20816,17 +20767,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4104',
 		'main': false,
-		'serialNo': 688,
+		'serialNo': 686,
 		'label': {
 			'vtr': {
-				'x': 0.5434,
-				'y': - 0.8393,
-				'z': 0.0188
+				'x': - 0.5434,
+				'y': 0.3275,
+				'z': 0.773
 			},
 			'orthogVtr': {
-				'x': 0.2905,
-				'y': 0.1669,
-				'z': - 0.9422
+				'x': 0.2904,
+				'y': - 0.7906,
+				'z': 0.5391
 			},
 			'minZoom': 1.7971
 		}
@@ -20841,17 +20792,90 @@ let allStars =
 		'desigNo': '32',
 		'bsNo': '8167',
 		'main': false,
+		'serialNo': 687,
+		'label': {
+			'vtr': {
+				'x': - 0.0354,
+				'y': 0.8846,
+				'z': 0.4649
+			},
+			'orthogVtr': {
+				'x': 0.6694,
+				'y': 0.3664,
+				'z': - 0.6462
+			},
+			'minZoom': 1.7971
+		}
+	},
+	{
+		'longitude': 303.45,
+		'latitude': 56.62,
+		'magnitude': 4.28,
+		'b_v': 0.11,
+		'constell': 'Cyg',
+		'desigNo': '33',
+		'bsNo': '7740',
+		'main': false,
+		'serialNo': 688,
+		'label': {
+			'vtr': {
+				'x': - 0.9495,
+				'y': 0.3057,
+				'z': 0.0712
+			},
+			'orthogVtr': {
+				'x': 0.0808,
+				'y': 0.4575,
+				'z': - 0.8855
+			},
+			'minZoom': 1.7971
+		}
+	},
+	{
+		'longitude': 346.96,
+		'latitude': - 43.43,
+		'magnitude': 4.28,
+		'b_v': 0.42,
+		'letter': 'theta',
+		'constell': 'Gru',
+		'desigNo': '',
+		'bsNo': '8787',
+		'main': false,
 		'serialNo': 689,
 		'label': {
 			'vtr': {
-				'x': - 0.2889,
-				'y': 0.6771,
-				'z': 0.6768
+				'x': - 0.4648,
+				'y': - 0.2779,
+				'z': 0.8407
 			},
 			'orthogVtr': {
-				'x': 0.6049,
-				'y': 0.6771,
-				'z': - 0.4191
+				'x': 0.5324,
+				'y': 0.6709,
+				'z': 0.5161
+			},
+			'minZoom': 1.7971
+		}
+	},
+	{
+		'longitude': 262.12,
+		'latitude': - 29.88,
+		'magnitude': 4.28,
+		'b_v': 0.4,
+		'constell': 'Oph',
+		'desigNo': '45',
+		'bsNo': '6492',
+		'main': false,
+		'serialNo': 690,
+		'label': {
+			'vtr': {
+				'x': - 0.316,
+				'y': - 0.8011,
+				'z': - 0.5084
+			},
+			'orthogVtr': {
+				'x': - 0.9413,
+				'y': 0.3318,
+				'z': 0.0622
 			},
 			'minZoom': 1.7971
 		}
@@ -20866,65 +20890,17 @@ let allStars =
 		'desigNo': '29',
 		'bsNo': '8454',
 		'main': false,
-		'serialNo': 690,
-		'label': {
-			'vtr': {
-				'x': 0.6601,
-				'y': - 0.6953,
-				'z': - 0.2844
-			},
-			'orthogVtr': {
-				'x': - 0.1107,
-				'y': - 0.4646,
-				'z': 0.8786
-			},
-			'minZoom': 1.7971
-		}
-	},
-	{
-		'longitude': 262.12,
-		'latitude': - 29.88,
-		'magnitude': 4.28,
-		'b_v': 0.4,
-		'constell': 'Oph',
-		'desigNo': '45',
-		'bsNo': '6492',
-		'main': false,
 		'serialNo': 691,
 		'label': {
 			'vtr': {
-				'x': 0.8616,
-				'y': - 0.4817,
-				'z': - 0.1602
+				'x': 0.5675,
+				'y': - 0.8201,
+				'z': 0.0734
 			},
 			'orthogVtr': {
-				'x': - 0.4935,
-				'y': - 0.7209,
-				'z': - 0.4865
-			},
-			'minZoom': 1.7971
-		}
-	},
-	{
-		'longitude': 144.86,
-		'latitude': 81.25,
-		'magnitude': 4.28,
-		'b_v': 1.49,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3751',
-		'main': false,
-		'serialNo': 692,
-		'label': {
-			'vtr': {
-				'x': - 0.9918,
-				'y': - 0.1265,
-				'z': - 0.0187
-			},
-			'orthogVtr': {
-				'x': 0.0295,
-				'y': - 0.0845,
-				'z': - 0.996
+				'x': - 0.3549,
+				'y': - 0.1631,
+				'z': 0.9206
 			},
 			'minZoom': 1.7971
 		}
@@ -20939,66 +20915,116 @@ let allStars =
 		'desigNo': '69',
 		'bsNo': '1392',
 		'main': false,
-		'serialNo': 693,
+		'serialNo': 692,
 		'label': {
 			'vtr': {
-				'x': 0.5421,
-				'y': 0.6516,
-				'z': 0.5306
+				'x': 0.6796,
+				'y': 0.512,
+				'z': 0.5254
 			},
 			'orthogVtr': {
-				'x': - 0.7581,
-				'y': 0.6516,
-				'z': - 0.0257
+				'x': - 0.6378,
+				'y': 0.7662,
+				'z': 0.0783
 			},
 			'minZoom': 1.7971
 		}
 	},
 	{
-		'longitude': 338.12,
-		'latitude': - 32.26,
+		'longitude': 144.86,
+		'latitude': 81.25,
+		'magnitude': 4.28,
+		'b_v': 1.49,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3751',
+		'main': false,
+		'serialNo': 693,
+		'label': {
+			'vtr': {
+				'x': - 0.6804,
+				'y': - 0.1492,
+				'z': - 0.7175
+			},
+			'orthogVtr': {
+				'x': 0.7222,
+				'y': 0.0297,
+				'z': - 0.6911
+			},
+			'minZoom': 1.7971
+		}
+	},
+	{
+		'longitude': 354.75,
+		'latitude': 43.37,
 		'magnitude': 4.29,
-		'b_v': 0.01,
-		'letter': 'beta',
-		'constell': 'PsA',
+		'b_v': - 0.08,
+		'letter': 'iota',
+		'constell': 'And',
 		'desigNo': '17',
-		'bsNo': '8576',
+		'bsNo': '8965',
 		'main': false,
 		'serialNo': 694,
 		'label': {
 			'vtr': {
-				'x': 0.4953,
-				'y': 0.8456,
-				'z': 0.1989
+				'x': 0.1772,
+				'y': - 0.2782,
+				'z': 0.944
 			},
 			'orthogVtr': {
-				'x': 0.3727,
-				'y': 0,
-				'z': - 0.928
+				'x': - 0.6668,
+				'y': 0.6716,
+				'z': 0.323
 			},
 			'minZoom': 1.8137
 		}
 	},
 	{
-		'longitude': 160,
-		'latitude': - 55.69,
+		'longitude': 331.85,
+		'latitude': - 13.78,
 		'magnitude': 4.29,
-		'b_v': 1.03,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4180',
+		'b_v': - 0.08,
+		'letter': 'iota',
+		'constell': 'Aqr',
+		'desigNo': '33',
+		'bsNo': '8418',
 		'main': false,
 		'serialNo': 695,
 		'label': {
 			'vtr': {
-				'x': - 0.7762,
-				'y': 0.5637,
-				'z': - 0.2825
+				'x': 0.5037,
+				'y': 0.1895,
+				'z': - 0.8429
 			},
 			'orthogVtr': {
-				'x': - 0.342,
-				'y': 0,
-				'z': 0.9397
+				'x': - 0.1139,
+				'y': - 0.9526,
+				'z': - 0.2822
+			},
+			'minZoom': 1.8137
+		}
+	},
+	{
+		'longitude': 178.45,
+		'latitude': - 34.01,
+		'magnitude': 4.29,
+		'b_v': - 0.1,
+		'letter': 'beta',
+		'constell': 'Hya',
+		'desigNo': '',
+		'bsNo': '4552',
+		'main': false,
+		'serialNo': 696,
+		'label': {
+			'vtr': {
+				'x': - 0.5537,
+				'y': 0.813,
+				'z': 0.1802
+			},
+			'orthogVtr': {
+				'x': 0.0826,
+				'y': - 0.1617,
+				'z': 0.9834
 			},
 			'minZoom': 1.8137
 		}
@@ -21013,7 +21039,7 @@ let allStars =
 		'desigNo': '6',
 		'bsNo': '1756',
 		'main': false,
-		'serialNo': 696,
+		'serialNo': 697,
 		'label': {
 			'vtr': {
 				'x': - 0.5798,
@@ -21038,67 +21064,42 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '6147',
 		'main': false,
-		'serialNo': 697,
-		'label': {
-			'vtr': {
-				'x': - 0.4539,
-				'y': 0.8851,
-				'z': 0.1024
-			},
-			'orthogVtr': {
-				'x': 0.8158,
-				'y': 0.3666,
-				'z': 0.4472
-			},
-			'minZoom': 1.8137
-		}
-	},
-	{
-		'longitude': 178.45,
-		'latitude': - 34.01,
-		'magnitude': 4.29,
-		'b_v': - 0.1,
-		'letter': 'beta',
-		'constell': 'Hya',
-		'desigNo': '',
-		'bsNo': '4552',
-		'main': false,
 		'serialNo': 698,
 		'label': {
 			'vtr': {
-				'x': - 0.5537,
-				'y': 0.813,
-				'z': 0.1802
+				'x': - 0.8307,
+				'y': 0.5323,
+				'z': - 0.1633
 			},
 			'orthogVtr': {
-				'x': 0.0826,
-				'y': - 0.1617,
-				'z': 0.9834
+				'x': 0.4262,
+				'y': 0.7966,
+				'z': 0.4287
 			},
 			'minZoom': 1.8137
 		}
 	},
 	{
-		'longitude': 331.85,
-		'latitude': - 13.78,
+		'longitude': 338.12,
+		'latitude': - 32.26,
 		'magnitude': 4.29,
-		'b_v': - 0.08,
-		'letter': 'iota',
-		'constell': 'Aqr',
-		'desigNo': '33',
-		'bsNo': '8418',
+		'b_v': 0.01,
+		'letter': 'beta',
+		'constell': 'PsA',
+		'desigNo': '17',
+		'bsNo': '8576',
 		'main': false,
 		'serialNo': 699,
 		'label': {
 			'vtr': {
-				'x': 0.3746,
-				'y': 0.8973,
-				'z': - 0.2336
+				'x': - 0.0347,
+				'y': 0.4698,
+				'z': 0.8821
 			},
 			'orthogVtr': {
-				'x': 0.3555,
-				'y': - 0.3717,
-				'z': - 0.8576
+				'x': 0.6189,
+				'y': 0.7031,
+				'z': - 0.3502
 			},
 			'minZoom': 1.8137
 		}
@@ -21115,39 +21116,14 @@ let allStars =
 		'serialNo': 700,
 		'label': {
 			'vtr': {
-				'x': 0.5785,
-				'y': - 0.7071,
-				'z': 0.4066
+				'x': 0.7534,
+				'y': - 0.3827,
+				'z': 0.5348
 			},
 			'orthogVtr': {
-				'x': 0.5719,
-				'y': 0.7071,
-				'z': 0.4158
-			},
-			'minZoom': 1.8137
-		}
-	},
-	{
-		'longitude': 354.75,
-		'latitude': 43.37,
-		'magnitude': 4.29,
-		'b_v': - 0.08,
-		'letter': 'iota',
-		'constell': 'And',
-		'desigNo': '17',
-		'bsNo': '8965',
-		'main': false,
-		'serialNo': 701,
-		'label': {
-			'vtr': {
-				'x': 0.5482,
-				'y': - 0.514,
-				'z': - 0.6597
-			},
-			'orthogVtr': {
-				'x': 0.4188,
-				'y': - 0.514,
-				'z': 0.7486
+				'x': 0.307,
+				'y': 0.9238,
+				'z': 0.2286
 			},
 			'minZoom': 1.8137
 		}
@@ -21163,70 +21139,43 @@ let allStars =
 		'bsNo': '5903',
 		'labelAngle': 80,
 		'main': true,
-		'serialNo': 702,
+		'serialNo': 701,
 		'label': {
 			'vtr': {
-				'x': - 0.8278,
-				'y': 0,
-				'z': - 0.5611
+				'x': - 0.7049,
+				'y': 0.0414,
+				'z': - 0.7081
 			},
 			'orthogVtr': {
-				'x': 0.5483,
-				'y': 0.2123,
-				'z': - 0.8089
+				'x': 0.6992,
+				'y': 0.2083,
+				'z': - 0.6839
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 66.63,
-		'latitude': 17.97,
-		'magnitude': 4.3,
-		'b_v': 0.05,
-		'letter': 'v776',
-		'labelAngle': 50,
-		'constell': 'Tau',
-		'desigNo': '68',
-		'bsNo': '1389',
+		'longitude': 160,
+		'latitude': - 55.69,
+		'magnitude': 4.29,
+		'b_v': 1.03,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4180',
 		'main': false,
-		'serialNo': 703,
+		'serialNo': 702,
 		'label': {
 			'vtr': {
-				'x': - 0.8312,
-				'y': 0.5285,
-				'z': - 0.1725
+				'x': - 0.1468,
+				'y': 0.3132,
+				'z': - 0.9383
 			},
 			'orthogVtr': {
-				'x': - 0.4082,
-				'y': - 0.7909,
-				'z': - 0.4559
+				'x': - 0.8354,
+				'y': 0.4687,
+				'z': 0.2872
 			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 131.03,
-		'latitude': 3.33,
-		'magnitude': 4.3,
-		'b_v': - 0.19,
-		'letter': 'eta',
-		'constell': 'Hya',
-		'desigNo': '7',
-		'bsNo': '3454',
-		'main': false,
-		'serialNo': 704,
-		'label': {
-			'vtr': {
-				'x': - 0.7473,
-				'y': - 0.1948,
-				'z': 0.6353
-			},
-			'orthogVtr': {
-				'x': 0.1098,
-				'y': - 0.9791,
-				'z': - 0.171
-			},
-			'minZoom': 1.8305
+			'minZoom': 1.8137
 		}
 	},
 	{
@@ -21239,214 +21188,17 @@ let allStars =
 		'desigNo': '35',
 		'bsNo': '2091',
 		'main': false,
-		'serialNo': 705,
+		'serialNo': 703,
 		'label': {
 			'vtr': {
-				'x': 0.8336,
-				'y': 0.3863,
-				'z': 0.3947
+				'x': 0.7098,
+				'y': 0.4917,
+				'z': 0.5043
 			},
 			'orthogVtr': {
-				'x': - 0.5523,
-				'y': 0.5782,
-				'z': 0.6005
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 164.14,
-		'latitude': 24.66,
-		'magnitude': 4.3,
-		'b_v': 0.02,
-		'constell': 'Leo',
-		'desigNo': '54',
-		'bsNo': '4259',
-		'main': false,
-		'serialNo': 706,
-		'label': {
-			'vtr': {
-				'x': - 0.4061,
-				'y': - 0.3478,
-				'z': 0.8451
-			},
-			'orthogVtr': {
-				'x': - 0.2662,
-				'y': - 0.8396,
-				'z': - 0.4735
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 174.46,
-		'latitude': - 0.92,
-		'magnitude': 4.3,
-		'b_v': 0.98,
-		'letter': 'upsilon',
-		'constell': 'Leo',
-		'desigNo': '91',
-		'bsNo': '4471',
-		'main': false,
-		'serialNo': 707,
-		'label': {
-			'vtr': {
-				'x': - 0.057,
-				'y': - 0.707,
-				'z': 0.7049
-			},
-			'orthogVtr': {
-				'x': 0.0796,
-				'y': - 0.707,
-				'z': - 0.7027
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 215.39,
-		'latitude': - 56.47,
-		'magnitude': 4.3,
-		'b_v': 0.08,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5358',
-		'main': false,
-		'serialNo': 708,
-		'label': {
-			'vtr': {
-				'x': - 0.5791,
-				'y': 0,
-				'z': - 0.8152
-			},
-			'orthogVtr': {
-				'x': - 0.6796,
-				'y': 0.5524,
-				'z': 0.4828
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 56.56,
-		'latitude': 24.52,
-		'magnitude': 4.3,
-		'b_v': - 0.11,
-		'constell': 'Tau',
-		'labelAngle': 40,
-		'desigNo': '19',
-		'bsNo': '1145',
-		'main': false,
-		'serialNo': 709,
-		'label': {
-			'vtr': {
-				'x': - 0.0615,
-				'y': 0.8923,
-				'z': 0.4472
-			},
-			'orthogVtr': {
-				'x': - 0.863,
-				'y': 0.1775,
-				'z': - 0.4729
-			},
-			'minZoom': 5
-		}
-	},
-	{
-		'longitude': 37.27,
-		'latitude': 8.54,
-		'magnitude': 4.3,
-		'b_v': - 0.05,
-		'letter': 'xi^2',
-		'constell': 'Cet',
-		'desigNo': '73',
-		'bsNo': '718',
-		'main': false,
-		'serialNo': 710,
-		'label': {
-			'vtr': {
-				'x': 0.617,
-				'y': - 0.1929,
-				'z': 0.763
-			},
-			'orthogVtr': {
-				'x': 0.0022,
-				'y': 0.9699,
-				'z': 0.2435
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 177.64,
-		'latitude': - 63.89,
-		'magnitude': 4.3,
-		'b_v': - 0.15,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4537',
-		'main': false,
-		'serialNo': 711,
-		'label': {
-			'vtr': {
-				'x': 0.5327,
-				'y': - 0.2445,
-				'z': - 0.8102
-			},
-			'orthogVtr': {
-				'x': - 0.7231,
-				'y': 0.3659,
-				'z': - 0.5858
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 14.86,
-		'latitude': - 29.26,
-		'magnitude': 4.3,
-		'b_v': - 0.15,
-		'letter': 'alpha',
-		'constell': 'Scl',
-		'desigNo': '',
-		'bsNo': '280',
-		'main': false,
-		'serialNo': 712,
-		'label': {
-			'vtr': {
-				'x': 0.1527,
-				'y': 0.6169,
-				'z': - 0.7721
-			},
-			'orthogVtr': {
-				'x': - 0.5154,
-				'y': - 0.6169,
-				'z': - 0.5948
-			},
-			'minZoom': 1.8305
-		}
-	},
-	{
-		'longitude': 188.24,
-		'latitude': - 16.29,
-		'magnitude': 4.3,
-		'b_v': 0.39,
-		'letter': 'eta',
-		'constell': 'Crv',
-		'desigNo': '8',
-		'bsNo': '4775',
-		'main': false,
-		'serialNo': 713,
-		'label': {
-			'vtr': {
-				'x': - 0.2776,
-				'y': 0.9599,
-				'z': 0.0402
-			},
-			'orthogVtr': {
-				'x': 0.1433,
-				'y': 0,
-				'z': 0.9897
+				'x': - 0.7043,
+				'y': 0.4917,
+				'z': 0.512
 			},
 			'minZoom': 1.8305
 		}
@@ -21461,7 +21213,7 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '7747',
 		'main': false,
-		'serialNo': 714,
+		'serialNo': 704,
 		'label': {
 			'vtr': {
 				'x': - 0.7131,
@@ -21477,28 +21229,251 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 130.25,
-		'latitude': - 59.82,
-		'magnitude': 4.31,
-		'b_v': - 0.12,
-		'letter': 'v343',
-		'constell': 'Car',
-		'desigNo': '',
-		'bsNo': '3457',
+		'longitude': 37.27,
+		'latitude': 8.54,
+		'magnitude': 4.3,
+		'b_v': - 0.05,
+		'letter': 'xi^2',
+		'constell': 'Cet',
+		'desigNo': '73',
+		'bsNo': '718',
 		'main': false,
-		'serialNo': 715,
+		'serialNo': 705,
 		'label': {
 			'vtr': {
-				'x': 0.6967,
-				'y': - 0.4931,
-				'z': 0.521
+				'x': 0.6056,
+				'y': 0,
+				'z': 0.7958
 			},
 			'orthogVtr': {
-				'x': 0.6396,
-				'y': 0.0981,
-				'z': - 0.7624
+				'x': - 0.1182,
+				'y': 0.9889,
+				'z': 0.0899
 			},
-			'minZoom': 1.8475
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 188.24,
+		'latitude': - 16.29,
+		'magnitude': 4.3,
+		'b_v': 0.39,
+		'letter': 'eta',
+		'constell': 'Crv',
+		'desigNo': '8',
+		'bsNo': '4775',
+		'main': false,
+		'serialNo': 706,
+		'label': {
+			'vtr': {
+				'x': - 0.095,
+				'y': 0.6787,
+				'z': 0.7282
+			},
+			'orthogVtr': {
+				'x': 0.2976,
+				'y': - 0.6787,
+				'z': 0.6714
+			},
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 131.03,
+		'latitude': 3.33,
+		'magnitude': 4.3,
+		'b_v': - 0.19,
+		'letter': 'eta',
+		'constell': 'Hya',
+		'desigNo': '7',
+		'bsNo': '3454',
+		'main': false,
+		'serialNo': 707,
+		'label': {
+			'vtr': {
+				'x': - 0.1846,
+				'y': - 0.9791,
+				'z': 0.0851
+			},
+			'orthogVtr': {
+				'x': 0.7324,
+				'y': - 0.1948,
+				'z': - 0.6524
+			},
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 164.14,
+		'latitude': 24.66,
+		'magnitude': 4.3,
+		'b_v': 0.02,
+		'constell': 'Leo',
+		'desigNo': '54',
+		'bsNo': '4259',
+		'main': false,
+		'serialNo': 708,
+		'label': {
+			'vtr': {
+				'x': 0.477,
+				'y': 0.6426,
+				'z': - 0.5996
+			},
+			'orthogVtr': {
+				'x': 0.0906,
+				'y': 0.6426,
+				'z': 0.7608
+			},
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 174.46,
+		'latitude': - 0.92,
+		'magnitude': 4.3,
+		'b_v': 0.98,
+		'letter': 'upsilon',
+		'constell': 'Leo',
+		'desigNo': '91',
+		'bsNo': '4471',
+		'main': false,
+		'serialNo': 709,
+		'label': {
+			'vtr': {
+				'x': - 0.057,
+				'y': - 0.707,
+				'z': 0.7049
+			},
+			'orthogVtr': {
+				'x': 0.0796,
+				'y': - 0.707,
+				'z': - 0.7027
+			},
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 14.86,
+		'latitude': - 29.26,
+		'magnitude': 4.3,
+		'b_v': - 0.15,
+		'letter': 'alpha',
+		'constell': 'Scl',
+		'desigNo': '',
+		'bsNo': '280',
+		'main': false,
+		'serialNo': 710,
+		'label': {
+			'vtr': {
+				'x': 0.1527,
+				'y': 0.6169,
+				'z': - 0.7721
+			},
+			'orthogVtr': {
+				'x': - 0.5154,
+				'y': - 0.6169,
+				'z': - 0.5948
+			},
+			'minZoom': 1.8305
+		}
+	},
+	{
+		'longitude': 56.56,
+		'latitude': 24.52,
+		'magnitude': 4.3,
+		'b_v': - 0.11,
+		'constell': 'Tau',
+		'labelAngle': 40,
+		'desigNo': '19',
+		'bsNo': '1145',
+		'main': false,
+		'serialNo': 711,
+		'label': {
+			'vtr': {
+				'x': - 0.0615,
+				'y': 0.8923,
+				'z': 0.4472
+			},
+			'orthogVtr': {
+				'x': - 0.863,
+				'y': 0.1775,
+				'z': - 0.4729
+			},
+			'minZoom': 4.9
+		}
+	},
+	{
+		'longitude': 66.63,
+		'latitude': 17.97,
+		'magnitude': 4.3,
+		'b_v': 0.05,
+		'letter': 'v776',
+		'labelAngle': 50,
+		'constell': 'Tau',
+		'desigNo': '68',
+		'bsNo': '1389',
+		'main': false,
+		'serialNo': 712,
+		'label': {
+			'vtr': {
+				'x': 0.0591,
+				'y': 0.9329,
+				'z': 0.3552
+			},
+			'orthogVtr': {
+				'x': - 0.9242,
+				'y': 0.1856,
+				'z': - 0.3338
+			},
+			'minZoom': 2.3
+		}
+	},
+	{
+		'longitude': 177.64,
+		'latitude': - 63.89,
+		'magnitude': 4.3,
+		'b_v': - 0.15,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4537',
+		'main': false,
+		'serialNo': 713,
+		'label': {
+			'vtr': {
+				'x': - 0.8131,
+				'y': 0.4066,
+				'z': - 0.4165
+			},
+			'orthogVtr': {
+				'x': - 0.3814,
+				'y': 0.1684,
+				'z': 0.9089
+			},
+			'minZoom': 2.7
+		}
+	},
+	{
+		'longitude': 215.39,
+		'latitude': - 56.47,
+		'magnitude': 4.3,
+		'b_v': 0.08,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5358',
+		'main': false,
+		'serialNo': 714,
+		'label': {
+			'vtr': {
+				'x': - 0.5791,
+				'y': 0,
+				'z': - 0.8152
+			},
+			'orthogVtr': {
+				'x': - 0.6796,
+				'y': 0.5524,
+				'z': 0.4828
+			},
+			'minZoom': 1.8305
 		}
 	},
 	{
@@ -21510,43 +21485,67 @@ let allStars =
 		'desigNo': '71',
 		'bsNo': '7884',
 		'main': false,
-		'serialNo': 716,
+		'serialNo': 715,
 		'label': {
 			'vtr': {
-				'x': 0.7511,
-				'y': - 0.1951,
-				'z': - 0.6307
+				'x': 0.7557,
+				'y': 0.1951,
+				'z': - 0.6252
 			},
 			'orthogVtr': {
-				'x': - 0.1613,
+				'x': 0.1385,
 				'y': - 0.9806,
-				'z': 0.1112
+				'z': - 0.1386
 			},
 			'minZoom': 1.8475
 		}
 	},
 	{
-		'longitude': 242.11,
-		'latitude': - 20.91,
+		'longitude': 231.29,
+		'latitude': 37.32,
 		'magnitude': 4.31,
-		'b_v': 0.83,
-		'letter': 'omega^2',
-		'constell': 'Sco',
-		'labelAngle': 180,
-		'desigNo': '10',
-		'bsNo': '5997',
+		'b_v': 0.31,
+		'letter': 'mu^1',
+		'constell': 'Boo',
+		'desigNo': '51',
+		'bsNo': '5733',
+		'main': false,
+		'serialNo': 716,
+		'label': {
+			'vtr': {
+				'x': - 0.7803,
+				'y': 0,
+				'z': - 0.6254
+			},
+			'orthogVtr': {
+				'x': 0.3791,
+				'y': 0.7953,
+				'z': - 0.4731
+			},
+			'minZoom': 1.8475
+		}
+	},
+	{
+		'longitude': 130.25,
+		'latitude': - 59.82,
+		'magnitude': 4.31,
+		'b_v': - 0.12,
+		'letter': 'v343',
+		'constell': 'Car',
+		'desigNo': '',
+		'bsNo': '3457',
 		'main': false,
 		'serialNo': 717,
 		'label': {
 			'vtr': {
-				'x': 0.6299,
-				'y': - 0.7767,
-				'z': - 0.0024
+				'x': 0.8081,
+				'y': - 0.4645,
+				'z': 0.3623
 			},
 			'orthogVtr': {
-				'x': - 0.6421,
-				'y': - 0.519,
-				'z': - 0.5642
+				'x': 0.4914,
+				'y': 0.1924,
+				'z': - 0.8494
 			},
 			'minZoom': 1.8475
 		}
@@ -21564,89 +21563,65 @@ let allStars =
 		'serialNo': 718,
 		'label': {
 			'vtr': {
-				'x': - 0.1275,
-				'y': 0.077,
-				'z': 0.9888
+				'x': 0.7507,
+				'y': - 0.0212,
+				'z': 0.6603
 			},
 			'orthogVtr': {
-				'x': 0.9881,
-				'y': - 0.077,
-				'z': 0.1334
+				'x': 0.655,
+				'y': - 0.1068,
+				'z': - 0.7481
 			},
 			'minZoom': 1.8475
 		}
 	},
 	{
-		'longitude': 231.29,
-		'latitude': 37.32,
+		'longitude': 242.11,
+		'latitude': - 20.91,
 		'magnitude': 4.31,
-		'b_v': 0.31,
-		'letter': 'mu^1',
-		'constell': 'Boo',
-		'desigNo': '51',
-		'bsNo': '5733',
+		'b_v': 0.83,
+		'letter': 'omega^2',
+		'constell': 'Sco',
+		'labelAngle': 180,
+		'desigNo': '10',
+		'bsNo': '5997',
 		'main': false,
 		'serialNo': 719,
 		'label': {
 			'vtr': {
-				'x': 0.1183,
-				'y': - 0.6612,
-				'z': 0.7408
+				'x': 0.6299,
+				'y': - 0.7767,
+				'z': - 0.0024
 			},
 			'orthogVtr': {
-				'x': - 0.8595,
-				'y': - 0.4418,
-				'z': - 0.2572
+				'x': - 0.6421,
+				'y': - 0.519,
+				'z': - 0.5642
 			},
 			'minZoom': 1.8475
 		}
 	},
 	{
-		'longitude': 70.3,
-		'latitude': - 19.64,
+		'longitude': 94.12,
+		'latitude': 29.49,
 		'magnitude': 4.32,
-		'b_v': 1.6,
-		'letter': 'DM',
-		'constell': 'Eri',
-		'desigNo': '54',
-		'bsNo': '1496',
+		'b_v': 1.02,
+		'letter': 'kappa',
+		'constell': 'Aur',
+		'desigNo': '44',
+		'bsNo': '2219',
 		'main': false,
 		'serialNo': 720,
 		'label': {
 			'vtr': {
-				'x': 0.0725,
-				'y': - 0.9237,
-				'z': 0.3761
+				'x': - 0.349,
+				'y': 0.8042,
+				'z': 0.4811
 			},
 			'orthogVtr': {
-				'x': 0.9455,
-				'y': 0.1837,
-				'z': 0.2689
-			},
-			'minZoom': 1.8646
-		}
-	},
-	{
-		'longitude': 83.31,
-		'latitude': 18.61,
-		'magnitude': 4.32,
-		'b_v': 2.06,
-		'letter': 'CE',
-		'constell': 'Tau',
-		'desigNo': '119',
-		'bsNo': '1845',
-		'main': false,
-		'serialNo': 721,
-		'label': {
-			'vtr': {
-				'x': - 0.3457,
-				'y': - 0.8756,
-				'z': - 0.3374
-			},
-			'orthogVtr': {
-				'x': 0.9318,
-				'y': - 0.3627,
-				'z': - 0.0137
+				'x': - 0.935,
+				'y': - 0.3331,
+				'z': - 0.1215
 			},
 			'minZoom': 1.8646
 		}
@@ -21661,17 +21636,91 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4599',
 		'main': false,
+		'serialNo': 721,
+		'label': {
+			'vtr': {
+				'x': - 0.1577,
+				'y': 0.0873,
+				'z': 0.9836
+			},
+			'orthogVtr': {
+				'x': 0.8803,
+				'y': - 0.439,
+				'z': 0.1801
+			},
+			'minZoom': 1.8646
+		}
+	},
+	{
+		'longitude': 70.3,
+		'latitude': - 19.64,
+		'magnitude': 4.32,
+		'b_v': 1.6,
+		'letter': 'DM',
+		'constell': 'Eri',
+		'desigNo': '54',
+		'bsNo': '1496',
+		'main': false,
 		'serialNo': 722,
 		'label': {
 			'vtr': {
-				'x': - 0.7339,
-				'y': 0.3722,
-				'z': 0.5682
+				'x': - 0.465,
+				'y': - 0.8701,
+				'z': 0.1633
 			},
 			'orthogVtr': {
-				'x': 0.511,
-				'y': - 0.2487,
-				'z': 0.8229
+				'x': 0.8264,
+				'y': - 0.3604,
+				'z': 0.4325
+			},
+			'minZoom': 1.8646
+		}
+	},
+	{
+		'longitude': 131.8,
+		'latitude': - 13.61,
+		'magnitude': 4.32,
+		'b_v': 0.9,
+		'constell': 'Hya',
+		'desigNo': '12',
+		'bsNo': '3484',
+		'main': false,
+		'serialNo': 723,
+		'label': {
+			'vtr': {
+				'x': - 0.7618,
+				'y': 0.1896,
+				'z': 0.6195
+			},
+			'orthogVtr': {
+				'x': 0.0084,
+				'y': - 0.9532,
+				'z': 0.3021
+			},
+			'minZoom': 1.8646
+		}
+	},
+	{
+		'longitude': 143.18,
+		'latitude': 22.89,
+		'magnitude': 4.32,
+		'b_v': 1.54,
+		'letter': 'lambda',
+		'constell': 'Leo',
+		'desigNo': '4',
+		'bsNo': '3773',
+		'main': false,
+		'serialNo': 724,
+		'label': {
+			'vtr': {
+				'x': - 0.0583,
+				'y': - 0.8511,
+				'z': - 0.5217
+			},
+			'orthogVtr': {
+				'x': 0.6728,
+				'y': 0.3525,
+				'z': - 0.6504
 			},
 			'minZoom': 1.8646
 		}
@@ -21686,17 +21735,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5528',
 		'main': false,
-		'serialNo': 723,
+		'serialNo': 725,
 		'label': {
 			'vtr': {
-				'x': - 0.825,
-				'y': 0.2769,
-				'z': - 0.4927
+				'x': - 0.8398,
+				'y': 0.5116,
+				'z': - 0.1813
 			},
 			'orthogVtr': {
-				'x': - 0.2029,
-				'y': 0.6685,
-				'z': 0.7155
+				'x': 0.1283,
+				'y': 0.5116,
+				'z': 0.8496
 			},
 			'minZoom': 1.8646
 		}
@@ -21711,7 +21760,7 @@ let allStars =
 		'desigNo': '37',
 		'bsNo': '1087',
 		'main': false,
-		'serialNo': 724,
+		'serialNo': 726,
 		'label': {
 			'vtr': {
 				'x': - 0.7122,
@@ -21722,55 +21771,6 @@ let allStars =
 				'x': - 0.5855,
 				'y': - 0.2548,
 				'z': - 0.7695
-			},
-			'minZoom': 1.8646
-		}
-	},
-	{
-		'longitude': 94.12,
-		'latitude': 29.49,
-		'magnitude': 4.32,
-		'b_v': 1.02,
-		'letter': 'kappa',
-		'constell': 'Aur',
-		'desigNo': '44',
-		'bsNo': '2219',
-		'main': false,
-		'serialNo': 725,
-		'label': {
-			'vtr': {
-				'x': 0.0354,
-				'y': 0.8704,
-				'z': 0.491
-			},
-			'orthogVtr': {
-				'x': - 0.9974,
-				'y': 0,
-				'z': 0.0718
-			},
-			'minZoom': 1.8646
-		}
-	},
-	{
-		'longitude': 131.8,
-		'latitude': - 13.61,
-		'magnitude': 4.32,
-		'b_v': 0.9,
-		'constell': 'Hya',
-		'desigNo': '12',
-		'bsNo': '3484',
-		'main': false,
-		'serialNo': 726,
-		'label': {
-			'vtr': {
-				'x': 0.5446,
-				'y': - 0.8081,
-				'z': - 0.2244
-			},
-			'orthogVtr': {
-				'x': 0.5327,
-				'y': 0.54,
-				'z': - 0.6517
 			},
 			'minZoom': 1.8646
 		}
@@ -21788,63 +21788,64 @@ let allStars =
 		'serialNo': 727,
 		'label': {
 			'vtr': {
-				'x': - 0.9744,
-				'y': 0.1902,
-				'z': - 0.1199
+				'x': - 0.0369,
+				'y': 0.9749,
+				'z': 0.2195
 			},
 			'orthogVtr': {
-				'x': 0.1562,
-				'y': 0.9562,
-				'z': 0.2476
+				'x': 0.9861,
+				'y': 0,
+				'z': 0.1659
 			},
 			'minZoom': 1.8646
 		}
 	},
 	{
-		'longitude': 143.18,
-		'latitude': 22.89,
+		'longitude': 83.31,
+		'latitude': 18.61,
 		'magnitude': 4.32,
-		'b_v': 1.54,
-		'letter': 'lambda',
-		'constell': 'Leo',
-		'desigNo': '4',
-		'bsNo': '3773',
+		'b_v': 2.06,
+		'letter': 'CE',
+		'constell': 'Tau',
+		'desigNo': '119',
+		'bsNo': '1845',
 		'main': false,
 		'serialNo': 728,
 		'label': {
 			'vtr': {
-				'x': - 0.0583,
-				'y': - 0.8511,
-				'z': - 0.5217
+				'x': 0.676,
+				'y': 0.6701,
+				'z': 0.3065
 			},
 			'orthogVtr': {
-				'x': 0.6728,
-				'y': 0.3525,
-				'z': - 0.6504
+				'x': - 0.7286,
+				'y': 0.6701,
+				'z': 0.1417
 			},
 			'minZoom': 1.8646
 		}
 	},
 	{
-		'longitude': 193.53,
-		'latitude': - 49.04,
+		'longitude': 112.28,
+		'latitude': 8.89,
 		'magnitude': 4.33,
-		'b_v': 1.34,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4888',
+		'b_v': 1.43,
+		'letter': 'gamma',
+		'constell': 'CMi',
+		'desigNo': '4',
+		'bsNo': '2854',
 		'main': false,
 		'serialNo': 729,
 		'label': {
 			'vtr': {
-				'x': 0.6745,
-				'y': - 0.6429,
-				'z': - 0.363
+				'x': - 0.8961,
+				'y': 0.1927,
+				'z': 0.3997
 			},
 			'orthogVtr': {
-				'x': - 0.3727,
-				'y': 0.1279,
-				'z': - 0.9191
+				'x': - 0.238,
+				'y': - 0.969,
+				'z': - 0.0663
 			},
 			'minZoom': 1.8818
 		}
@@ -21862,64 +21863,14 @@ let allStars =
 		'serialNo': 730,
 		'label': {
 			'vtr': {
-				'x': 0.6765,
-				'y': - 0.6879,
-				'z': - 0.2629
+				'x': 0.5705,
+				'y': - 0.7014,
+				'z': - 0.4273
 			},
 			'orthogVtr': {
-				'x': - 0.4766,
-				'y': - 0.1368,
-				'z': - 0.8684
-			},
-			'minZoom': 1.8818
-		}
-	},
-	{
-		'longitude': 272.57,
-		'latitude': - 63.67,
-		'magnitude': 4.33,
-		'b_v': 0.23,
-		'letter': 'pi',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '6745',
-		'main': false,
-		'serialNo': 731,
-		'label': {
-			'vtr': {
-				'x': 0.1555,
-				'y': - 0.435,
-				'z': - 0.8869
-			},
-			'orthogVtr': {
-				'x': - 0.9876,
-				'y': - 0.0865,
-				'z': - 0.1307
-			},
-			'minZoom': 1.8818
-		}
-	},
-	{
-		'longitude': 112.28,
-		'latitude': 8.89,
-		'magnitude': 4.33,
-		'b_v': 1.43,
-		'letter': 'gamma',
-		'constell': 'CMi',
-		'desigNo': '4',
-		'bsNo': '2854',
-		'main': false,
-		'serialNo': 732,
-		'label': {
-			'vtr': {
-				'x': 0.8019,
-				'y': 0.5489,
-				'z': - 0.2358
-			},
-			'orthogVtr': {
-				'x': - 0.4654,
-				'y': 0.8215,
-				'z': 0.3295
+				'x': - 0.5994,
+				'y': 0,
+				'z': - 0.8004
 			},
 			'minZoom': 1.8818
 		}
@@ -21934,139 +21885,91 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '6872',
 		'main': false,
-		'serialNo': 733,
+		'serialNo': 731,
 		'label': {
 			'vtr': {
-				'x': - 0.9403,
-				'y': 0.3093,
-				'z': - 0.142
+				'x': - 0.597,
+				'y': 0.6721,
+				'z': - 0.438
 			},
 			'orthogVtr': {
-				'x': 0.3326,
-				'y': 0.7468,
-				'z': - 0.5759
+				'x': 0.799,
+				'y': 0.4491,
+				'z': - 0.4
 			},
 			'minZoom': 1.8818
 		}
 	},
 	{
-		'longitude': 234.81,
-		'latitude': - 42.62,
-		'magnitude': 4.34,
-		'b_v': 1.41,
-		'letter': 'omega',
-		'constell': 'Lup',
+		'longitude': 272.57,
+		'latitude': - 63.67,
+		'magnitude': 4.33,
+		'b_v': 0.23,
+		'letter': 'pi',
+		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '5797',
+		'bsNo': '6745',
+		'main': false,
+		'serialNo': 732,
+		'label': {
+			'vtr': {
+				'x': 0.3452,
+				'y': - 0.4098,
+				'z': - 0.8444
+			},
+			'orthogVtr': {
+				'x': - 0.9383,
+				'y': - 0.1697,
+				'z': - 0.3012
+			},
+			'minZoom': 1.8818
+		}
+	},
+	{
+		'longitude': 193.53,
+		'latitude': - 49.04,
+		'magnitude': 4.33,
+		'b_v': 1.34,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4888',
+		'main': false,
+		'serialNo': 733,
+		'label': {
+			'vtr': {
+				'x': - 0.6745,
+				'y': 0.6429,
+				'z': 0.363
+			},
+			'orthogVtr': {
+				'x': 0.3727,
+				'y': - 0.1279,
+				'z': 0.9191
+			},
+			'minZoom': 1.8818
+		}
+	},
+	{
+		'longitude': 9.46,
+		'latitude': 33.82,
+		'magnitude': 4.34,
+		'b_v': - 0.12,
+		'letter': 'pi',
+		'constell': 'And',
+		'desigNo': '29',
+		'bsNo': '154',
 		'main': false,
 		'serialNo': 734,
 		'label': {
 			'vtr': {
-				'x': 0.8172,
+				'x': 0.1644,
 				'y': 0,
-				'z': 0.5763
+				'z': 0.9864
 			},
 			'orthogVtr': {
-				'x': 0.3902,
-				'y': - 0.7359,
-				'z': - 0.5534
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 337.57,
-		'latitude': 47.8,
-		'magnitude': 4.34,
-		'b_v': 1.68,
-		'constell': 'Lac',
-		'desigNo': '5',
-		'bsNo': '8572',
-		'main': false,
-		'serialNo': 735,
-		'label': {
-			'vtr': {
-				'x': - 0.2144,
-				'y': 0.475,
-				'z': - 0.8535
-			},
-			'orthogVtr': {
-				'x': 0.754,
-				'y': - 0.475,
-				'z': - 0.4537
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 139.17,
-		'latitude': - 57.62,
-		'magnitude': 4.34,
-		'b_v': 1.6,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3696',
-		'main': false,
-		'serialNo': 736,
-		'label': {
-			'vtr': {
-				'x': - 0.3402,
-				'y': 0.4948,
-				'z': - 0.7997
-			},
-			'orthogVtr': {
-				'x': - 0.8486,
-				'y': 0.2049,
-				'z': 0.4878
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 144.36,
-		'latitude': - 49.43,
-		'magnitude': 4.34,
-		'b_v': 0.17,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3836',
-		'main': false,
-		'serialNo': 737,
-		'label': {
-			'vtr': {
-				'x': - 0.7746,
-				'y': 0.2489,
-				'z': 0.5814
-			},
-			'orthogVtr': {
-				'x': 0.3474,
-				'y': - 0.6009,
-				'z': 0.7199
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 210.71,
-		'latitude': - 45.69,
-		'magnitude': 4.34,
-		'b_v': 0.6,
-		'letter': 'upsilon^2',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '5260',
-		'main': false,
-		'serialNo': 738,
-		'label': {
-			'vtr': {
-				'x': - 0.2278,
-				'y': 0.5808,
-				'z': 0.7815
-			},
-			'orthogVtr': {
-				'x': 0.7664,
-				'y': - 0.3881,
-				'z': 0.5118
+				'x': - 0.549,
+				'y': 0.8308,
+				'z': 0.0915
 			},
 			'minZoom': 1.8992
 		}
@@ -22081,7 +21984,7 @@ let allStars =
 		'desigNo': '30',
 		'bsNo': '163',
 		'main': false,
-		'serialNo': 739,
+		'serialNo': 735,
 		'label': {
 			'vtr': {
 				'x': 0.2625,
@@ -22106,67 +22009,17 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '2387',
 		'main': false,
-		'serialNo': 740,
+		'serialNo': 736,
 		'label': {
 			'vtr': {
-				'x': 0.1378,
-				'y': 0.8999,
-				'z': - 0.4137
+				'x': 0.2484,
+				'y': - 0.8999,
+				'z': 0.3584
 			},
 			'orthogVtr': {
-				'x': - 0.9819,
+				'x': 0.9599,
 				'y': 0.179,
-				'z': 0.0623
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 86.2,
-		'latitude': - 65.73,
-		'magnitude': 4.34,
-		'b_v': 0.22,
-		'letter': 'delta',
-		'constell': 'Dor',
-		'desigNo': '',
-		'bsNo': '2015',
-		'main': false,
-		'serialNo': 741,
-		'label': {
-			'vtr': {
-				'x': 0.326,
-				'y': - 0.3797,
-				'z': 0.8657
-			},
-			'orthogVtr': {
-				'x': 0.945,
-				'y': 0.1573,
-				'z': - 0.2869
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 261.85,
-		'latitude': 4.13,
-		'magnitude': 4.34,
-		'b_v': 1.48,
-		'letter': 'sigma',
-		'constell': 'Oph',
-		'desigNo': '49',
-		'bsNo': '6498',
-		'main': false,
-		'serialNo': 742,
-		'label': {
-			'vtr': {
-				'x': - 0.8287,
-				'y': - 0.5541,
-				'z': - 0.0783
-			},
-			'orthogVtr': {
-				'x': - 0.5415,
-				'y': 0.8293,
-				'z': - 0.138
+				'z': - 0.2158
 			},
 			'minZoom': 1.8992
 		}
@@ -22181,7 +22034,7 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '343',
 		'main': false,
-		'serialNo': 743,
+		'serialNo': 737,
 		'label': {
 			'vtr': {
 				'x': - 0.5852,
@@ -22192,6 +22045,154 @@ let allStars =
 				'x': 0.6031,
 				'y': - 0.5267,
 				'z': - 0.599
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 210.71,
+		'latitude': - 45.69,
+		'magnitude': 4.34,
+		'b_v': 0.6,
+		'letter': 'upsilon^2',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '5260',
+		'main': false,
+		'serialNo': 738,
+		'label': {
+			'vtr': {
+				'x': - 0.373,
+				'y': 0.6454,
+				'z': 0.6666
+			},
+			'orthogVtr': {
+				'x': 0.7073,
+				'y': - 0.2673,
+				'z': 0.6545
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 125.02,
+		'latitude': - 77.54,
+		'magnitude': 4.34,
+		'b_v': 1.16,
+		'letter': 'theta',
+		'constell': 'Cha',
+		'desigNo': '',
+		'bsNo': '3340',
+		'main': false,
+		'serialNo': 739,
+		'label': {
+			'vtr': {
+				'x': 0.9125,
+				'y': - 0.0421,
+				'z': - 0.4068
+			},
+			'orthogVtr': {
+				'x': - 0.3898,
+				'y': 0.2116,
+				'z': - 0.8963
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 86.2,
+		'latitude': - 65.73,
+		'magnitude': 4.34,
+		'b_v': 0.22,
+		'letter': 'delta',
+		'constell': 'Dor',
+		'desigNo': '',
+		'bsNo': '2015',
+		'main': false,
+		'serialNo': 740,
+		'label': {
+			'vtr': {
+				'x': 0.4377,
+				'y': 0.3797,
+				'z': - 0.815
+			},
+			'orthogVtr': {
+				'x': - 0.8987,
+				'y': 0.1573,
+				'z': - 0.4093
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 281.95,
+		'latitude': 18.2,
+		'magnitude': 4.34,
+		'b_v': 0.15,
+		'constell': 'Her',
+		'desigNo': '111',
+		'bsNo': '7069',
+		'main': false,
+		'serialNo': 741,
+		'label': {
+			'vtr': {
+				'x': - 0.9783,
+				'y': 0,
+				'z': 0.2071
+			},
+			'orthogVtr': {
+				'x': - 0.0647,
+				'y': 0.95,
+				'z': - 0.3056
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 337.57,
+		'latitude': 47.8,
+		'magnitude': 4.34,
+		'b_v': 1.68,
+		'constell': 'Lac',
+		'desigNo': '5',
+		'bsNo': '8572',
+		'main': false,
+		'serialNo': 742,
+		'label': {
+			'vtr': {
+				'x': - 0.0632,
+				'y': 0.3732,
+				'z': - 0.9256
+			},
+			'orthogVtr': {
+				'x': 0.7813,
+				'y': - 0.5585,
+				'z': - 0.2785
+			},
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 234.81,
+		'latitude': - 42.62,
+		'magnitude': 4.34,
+		'b_v': 1.41,
+		'letter': 'omega',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5797',
+		'main': false,
+		'serialNo': 743,
+		'label': {
+			'vtr': {
+				'x': 0.9044,
+				'y': - 0.2816,
+				'z': 0.3207
+			},
+			'orthogVtr': {
+				'x': 0.0478,
+				'y': - 0.6798,
+				'z': - 0.7318
 			},
 			'minZoom': 1.8992
 		}
@@ -22209,88 +22210,39 @@ let allStars =
 		'serialNo': 744,
 		'label': {
 			'vtr': {
-				'x': - 0.12,
-				'y': 0.7921,
-				'z': - 0.5985
+				'x': 0.2643,
+				'y': 0.7318,
+				'z': - 0.6282
 			},
 			'orthogVtr': {
-				'x': 0.9805,
-				'y': 0,
-				'z': - 0.1966
+				'x': 0.9518,
+				'y': - 0.3031,
+				'z': 0.0474
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 9.46,
-		'latitude': 33.82,
+		'longitude': 261.85,
+		'latitude': 4.13,
 		'magnitude': 4.34,
-		'b_v': - 0.12,
-		'letter': 'pi',
-		'constell': 'And',
-		'desigNo': '29',
-		'bsNo': '154',
+		'b_v': 1.48,
+		'letter': 'sigma',
+		'constell': 'Oph',
+		'desigNo': '49',
+		'bsNo': '6498',
 		'main': false,
 		'serialNo': 745,
 		'label': {
 			'vtr': {
-				'x': 0.3619,
-				'y': - 0.3179,
-				'z': 0.8763
+				'x': - 0.5415,
+				'y': 0.8293,
+				'z': - 0.138
 			},
 			'orthogVtr': {
-				'x': - 0.4443,
-				'y': 0.7676,
-				'z': 0.462
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 125.02,
-		'latitude': - 77.54,
-		'magnitude': 4.34,
-		'b_v': 1.16,
-		'letter': 'theta',
-		'constell': 'Cha',
-		'desigNo': '',
-		'bsNo': '3340',
-		'main': false,
-		'serialNo': 746,
-		'label': {
-			'vtr': {
-				'x': 0.7093,
-				'y': - 0.2116,
-				'z': 0.6723
-			},
-			'orthogVtr': {
-				'x': 0.6939,
-				'y': 0.0421,
-				'z': - 0.7188
-			},
-			'minZoom': 1.8992
-		}
-	},
-	{
-		'longitude': 281.95,
-		'latitude': 18.2,
-		'magnitude': 4.34,
-		'b_v': 0.15,
-		'constell': 'Her',
-		'desigNo': '111',
-		'bsNo': '7069',
-		'main': false,
-		'serialNo': 747,
-		'label': {
-			'vtr': {
-				'x': - 0.9783,
-				'y': 0,
-				'z': 0.2071
-			},
-			'orthogVtr': {
-				'x': - 0.0647,
-				'y': 0.95,
-				'z': - 0.3056
+				'x': 0.8287,
+				'y': 0.5541,
+				'z': 0.0783
 			},
 			'minZoom': 1.8992
 		}
@@ -22304,44 +22256,67 @@ let allStars =
 		'desigNo': '9',
 		'bsNo': '8313',
 		'main': false,
-		'serialNo': 748,
+		'serialNo': 746,
 		'label': {
 			'vtr': {
-				'x': - 0.1007,
-				'y': - 0.7933,
-				'z': 0.6005
+				'x': 0.5544,
+				'y': 0,
+				'z': - 0.8322
 			},
 			'orthogVtr': {
-				'x': - 0.5995,
-				'y': 0.5301,
-				'z': 0.5997
+				'x': 0.2493,
+				'y': - 0.9541,
+				'z': 0.1661
 			},
 			'minZoom': 1.8992
 		}
 	},
 	{
-		'longitude': 186.95,
-		'latitude': 28.17,
-		'magnitude': 4.35,
-		'b_v': 1.13,
-		'letter': 'gamma',
-		'constell': 'Com',
-		'desigNo': '15',
-		'bsNo': '4737',
+		'longitude': 139.17,
+		'latitude': - 57.62,
+		'magnitude': 4.34,
+		'b_v': 1.6,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3696',
 		'main': false,
-		'serialNo': 749,
+		'serialNo': 747,
 		'label': {
 			'vtr': {
-				'x': 0.121,
-				'y': 0,
-				'z': 0.9927
+				'x': 0.3402,
+				'y': - 0.4948,
+				'z': 0.7997
 			},
 			'orthogVtr': {
-				'x': - 0.4686,
-				'y': - 0.8816,
-				'z': 0.0571
+				'x': 0.8486,
+				'y': - 0.2049,
+				'z': - 0.4878
 			},
-			'minZoom': 1.9168
+			'minZoom': 1.8992
+		}
+	},
+	{
+		'longitude': 144.36,
+		'latitude': - 49.43,
+		'magnitude': 4.34,
+		'b_v': 0.17,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3836',
+		'main': false,
+		'serialNo': 748,
+		'label': {
+			'vtr': {
+				'x': - 0.6919,
+				'y': 0.1269,
+				'z': 0.7107
+			},
+			'orthogVtr': {
+				'x': 0.4918,
+				'y': - 0.6379,
+				'z': 0.5927
+			},
+			'minZoom': 1.8992
 		}
 	},
 	{
@@ -22354,66 +22329,42 @@ let allStars =
 		'desigNo': '57',
 		'bsNo': '951',
 		'main': false,
+		'serialNo': 749,
+		'label': {
+			'vtr': {
+				'x': 0.2258,
+				'y': - 0.9409,
+				'z': - 0.2522
+			},
+			'orthogVtr': {
+				'x': 0.745,
+				'y': 0,
+				'z': 0.6671
+			},
+			'minZoom': 1.9168
+		}
+	},
+	{
+		'longitude': 186.95,
+		'latitude': 28.17,
+		'magnitude': 4.35,
+		'b_v': 1.13,
+		'letter': 'gamma',
+		'constell': 'Com',
+		'desigNo': '15',
+		'bsNo': '4737',
+		'main': false,
 		'serialNo': 750,
 		'label': {
 			'vtr': {
-				'x': - 0.3671,
-				'y': - 0.6653,
-				'z': - 0.65
+				'x': 0.2101,
+				'y': 0.172,
+				'z': 0.9624
 			},
 			'orthogVtr': {
-				'x': 0.6865,
-				'y': - 0.6653,
-				'z': 0.2933
-			},
-			'minZoom': 1.9168
-		}
-	},
-	{
-		'longitude': 276.21,
-		'latitude': - 61.48,
-		'magnitude': 4.35,
-		'b_v': 1.46,
-		'letter': 'xi',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '6855',
-		'main': false,
-		'serialNo': 751,
-		'label': {
-			'vtr': {
-				'x': - 0.2926,
-				'y': 0.4411,
-				'z': 0.8484
-			},
-			'orthogVtr': {
-				'x': 0.9548,
-				'y': 0.1827,
-				'z': 0.2343
-			},
-			'minZoom': 1.9168
-		}
-	},
-	{
-		'longitude': 104.7,
-		'latitude': 58.4,
-		'magnitude': 4.35,
-		'b_v': 0.85,
-		'constell': 'Lyn',
-		'desigNo': '15',
-		'bsNo': '2560',
-		'main': false,
-		'serialNo': 752,
-		'label': {
-			'vtr': {
-				'x': - 0.7171,
-				'y': - 0.4357,
-				'z': - 0.544
-			},
-			'orthogVtr': {
-				'x': 0.6842,
-				'y': - 0.2911,
-				'z': - 0.6687
+				'x': - 0.436,
+				'y': - 0.8646,
+				'z': 0.2497
 			},
 			'minZoom': 1.9168
 		}
@@ -22428,17 +22379,65 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '3492',
 		'main': false,
+		'serialNo': 751,
+		'label': {
+			'vtr': {
+				'x': - 0.3454,
+				'y': - 0.9192,
+				'z': 0.1891
+			},
+			'orthogVtr': {
+				'x': 0.657,
+				'y': - 0.3807,
+				'z': - 0.6507
+			},
+			'minZoom': 1.9168
+		}
+	},
+	{
+		'longitude': 229.73,
+		'latitude': - 30.21,
+		'magnitude': 4.35,
+		'b_v': 1.1,
+		'constell': 'Lup',
+		'desigNo': '2',
+		'bsNo': '5686',
+		'main': false,
+		'serialNo': 752,
+		'label': {
+			'vtr': {
+				'x': - 0.8151,
+				'y': 0.4801,
+				'z': - 0.3242
+			},
+			'orthogVtr': {
+				'x': 0.1535,
+				'y': 0.7185,
+				'z': 0.6783
+			},
+			'minZoom': 1.9168
+		}
+	},
+	{
+		'longitude': 104.7,
+		'latitude': 58.4,
+		'magnitude': 4.35,
+		'b_v': 0.85,
+		'constell': 'Lyn',
+		'desigNo': '15',
+		'bsNo': '2560',
+		'main': false,
 		'serialNo': 753,
 		'label': {
 			'vtr': {
-				'x': - 0.4748,
-				'y': 0.7035,
-				'z': 0.5288
+				'x': - 0.2161,
+				'y': - 0.524,
+				'z': - 0.8238
 			},
 			'orthogVtr': {
-				'x': - 0.5705,
-				'y': - 0.7035,
-				'z': 0.4237
+				'x': 0.9673,
+				'y': 0,
+				'z': - 0.2538
 			},
 			'minZoom': 1.9168
 		}
@@ -22469,55 +22468,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 229.73,
-		'latitude': - 30.21,
-		'magnitude': 4.35,
-		'b_v': 1.1,
-		'constell': 'Lup',
-		'desigNo': '2',
-		'bsNo': '5686',
-		'main': false,
-		'serialNo': 755,
-		'label': {
-			'vtr': {
-				'x': - 0.8118,
-				'y': 0.1686,
-				'z': - 0.5591
-			},
-			'orthogVtr': {
-				'x': - 0.1701,
-				'y': 0.8476,
-				'z': 0.5027
-			},
-			'minZoom': 1.9168
-		}
-	},
-	{
-		'longitude': 122,
-		'latitude': - 68.67,
-		'magnitude': 4.35,
-		'b_v': - 0.11,
-		'letter': 'epsilon',
-		'constell': 'Vol',
-		'desigNo': '',
-		'bsNo': '3223',
-		'main': false,
-		'serialNo': 756,
-		'label': {
-			'vtr': {
-				'x': - 0.3187,
-				'y': 0.3567,
-				'z': - 0.8782
-			},
-			'orthogVtr': {
-				'x': - 0.9281,
-				'y': 0.071,
-				'z': 0.3656
-			},
-			'minZoom': 1.9168
-		}
-	},
-	{
 		'longitude': 72.89,
 		'latitude': 8.93,
 		'magnitude': 4.35,
@@ -22527,41 +22477,42 @@ let allStars =
 		'desigNo': '2',
 		'bsNo': '1544',
 		'main': true,
-		'serialNo': 757,
+		'serialNo': 755,
 		'label': {
 			'vtr': {
-				'x': - 0.9463,
-				'y': 0.1927,
-				'z': - 0.2596
+				'x': - 0.9005,
+				'y': 0.378,
+				'z': - 0.215
 			},
 			'orthogVtr': {
-				'x': - 0.1417,
-				'y': - 0.9689,
-				'z': - 0.2029
+				'x': - 0.3236,
+				'y': - 0.9127,
+				'z': - 0.2497
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 98.84,
-		'latitude': - 52.99,
+		'longitude': 276.21,
+		'latitude': - 61.48,
 		'magnitude': 4.35,
-		'b_v': - 0.02,
-		'constell': '',
+		'b_v': 1.46,
+		'letter': 'xi',
+		'constell': 'Pav',
 		'desigNo': '',
-		'bsNo': '2435',
+		'bsNo': '6855',
 		'main': false,
-		'serialNo': 758,
+		'serialNo': 756,
 		'label': {
 			'vtr': {
-				'x': 0.1227,
-				'y': - 0.602,
-				'z': 0.789
+				'x': 0.4733,
+				'y': - 0.397,
+				'z': - 0.7864
 			},
 			'orthogVtr': {
-				'x': 0.9881,
-				'y': 0,
-				'z': - 0.1537
+				'x': - 0.8794,
+				'y': - 0.2653,
+				'z': - 0.3953
 			},
 			'minZoom': 1.9168
 		}
@@ -22576,17 +22527,17 @@ let allStars =
 		'desigNo': '9',
 		'bsNo': '8305',
 		'main': false,
-		'serialNo': 759,
+		'serialNo': 757,
 		'label': {
 			'vtr': {
-				'x': 0.0704,
-				'y': 0.6978,
-				'z': 0.7128
+				'x': - 0.0697,
+				'y': 0.5934,
+				'z': 0.8019
 			},
 			'orthogVtr': {
-				'x': 0.7108,
-				'y': 0.4663,
-				'z': - 0.5266
+				'x': 0.7109,
+				'y': 0.5934,
+				'z': - 0.3774
 			},
 			'minZoom': 1.9168
 		}
@@ -22602,19 +22553,168 @@ let allStars =
 		'bsNo': '6789',
 		'labelAngle': 180,
 		'main': true,
+		'serialNo': 758,
+		'label': {
+			'vtr': {
+				'x': - 0.1448,
+				'y': - 0.0598,
+				'z': 0.9877
+			},
+			'orthogVtr': {
+				'x': - 0.9894,
+				'y': 0,
+				'z': - 0.145
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 122,
+		'latitude': - 68.67,
+		'magnitude': 4.35,
+		'b_v': - 0.11,
+		'letter': 'epsilon',
+		'constell': 'Vol',
+		'desigNo': '',
+		'bsNo': '3223',
+		'main': false,
+		'serialNo': 759,
+		'label': {
+			'vtr': {
+				'x': 0.5946,
+				'y': 0.1392,
+				'z': - 0.7919
+			},
+			'orthogVtr': {
+				'x': - 0.7806,
+				'y': 0.3361,
+				'z': - 0.527
+			},
+			'minZoom': 1.9168
+		}
+	},
+	{
+		'longitude': 98.84,
+		'latitude': - 52.99,
+		'magnitude': 4.35,
+		'b_v': - 0.02,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2435',
+		'main': false,
 		'serialNo': 760,
 		'label': {
 			'vtr': {
-				'x': 0.5124,
-				'y': 0.0553,
-				'z': - 0.857
+				'x': 0.1227,
+				'y': - 0.602,
+				'z': 0.789
 			},
 			'orthogVtr': {
-				'x': 0.8587,
-				'y': - 0.0229,
-				'z': 0.512
+				'x': 0.9881,
+				'y': 0,
+				'z': - 0.1537
 			},
-			'minZoom': 0.5
+			'minZoom': 1.9168
+		}
+	},
+	{
+		'longitude': 294.41,
+		'latitude': - 1.25,
+		'magnitude': 4.36,
+		'b_v': - 0.08,
+		'letter': 'iota',
+		'constell': 'Aql',
+		'desigNo': '41',
+		'bsNo': '7447',
+		'main': false,
+		'serialNo': 761,
+		'label': {
+			'vtr': {
+				'x': - 0.6375,
+				'y': 0.7069,
+				'z': 0.3063
+			},
+			'orthogVtr': {
+				'x': 0.6503,
+				'y': 0.7069,
+				'z': - 0.2782
+			},
+			'minZoom': 1.9345
+		}
+	},
+	{
+		'longitude': 104.23,
+		'latitude': - 17.08,
+		'magnitude': 4.36,
+		'b_v': - 0.06,
+		'letter': 'iota',
+		'constell': 'CMa',
+		'desigNo': '20',
+		'bsNo': '2596',
+		'main': false,
+		'serialNo': 762,
+		'label': {
+			'vtr': {
+				'x': - 0.3042,
+				'y': - 0.8831,
+				'z': 0.3571
+			},
+			'orthogVtr': {
+				'x': 0.9232,
+				'y': - 0.3658,
+				'z': - 0.1182
+			},
+			'minZoom': 1.9345
+		}
+	},
+	{
+		'longitude': 211.78,
+		'latitude': - 41.26,
+		'magnitude': 4.36,
+		'b_v': - 0.2,
+		'letter': 'chi',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '5285',
+		'main': false,
+		'serialNo': 763,
+		'label': {
+			'vtr': {
+				'x': - 0.3164,
+				'y': 0.6945,
+				'z': 0.6462
+			},
+			'orthogVtr': {
+				'x': 0.7011,
+				'y': - 0.2877,
+				'z': 0.6525
+			},
+			'minZoom': 1.9345
+		}
+	},
+	{
+		'longitude': 33.48,
+		'latitude': 8.93,
+		'magnitude': 4.36,
+		'b_v': 0.88,
+		'letter': 'xi^1',
+		'constell': 'Cet',
+		'desigNo': '65',
+		'bsNo': '649',
+		'main': false,
+		'serialNo': 764,
+		'label': {
+			'vtr': {
+				'x': 0.5663,
+				'y': - 0.1927,
+				'z': 0.8013
+			},
+			'orthogVtr': {
+				'x': - 0.0194,
+				'y': 0.9689,
+				'z': 0.2467
+			},
+			'minZoom': 1.9345
 		}
 	},
 	{
@@ -22627,17 +22727,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2106',
 		'main': false,
-		'serialNo': 761,
+		'serialNo': 765,
 		'label': {
 			'vtr': {
-				'x': - 0.5594,
-				'y': - 0.6788,
-				'z': 0.4758
+				'x': 0.1996,
+				'y': 0.8007,
+				'z': - 0.5649
 			},
 			'orthogVtr': {
-				'x': 0.8289,
-				'y': - 0.4535,
-				'z': 0.3275
+				'x': - 0.9798,
+				'y': 0.1593,
+				'z': - 0.1205
+			},
+			'minZoom': 1.9345
+		}
+	},
+	{
+		'longitude': 73.44,
+		'latitude': - 5.42,
+		'magnitude': 4.36,
+		'b_v': 0.26,
+		'letter': 'omega',
+		'constell': 'Eri',
+		'desigNo': '61',
+		'bsNo': '1560',
+		'main': false,
+		'serialNo': 766,
+		'label': {
+			'vtr': {
+				'x': 0.1606,
+				'y': - 0.9764,
+				'z': 0.1444
+			},
+			'orthogVtr': {
+				'x': 0.9454,
+				'y': 0.1942,
+				'z': 0.2619
 			},
 			'minZoom': 1.9345
 		}
@@ -22652,7 +22777,7 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '1705',
 		'main': false,
-		'serialNo': 762,
+		'serialNo': 767,
 		'label': {
 			'vtr': {
 				'x': - 0.4162,
@@ -22668,176 +22793,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 11.03,
-		'latitude': - 57.37,
+		'longitude': 122.37,
+		'latitude': - 3.04,
 		'magnitude': 4.36,
-		'b_v': 0.02,
-		'letter': 'eta',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '191',
-		'main': false,
-		'serialNo': 763,
-		'label': {
-			'vtr': {
-				'x': - 0.7198,
-				'y': - 0.3813,
-				'z': - 0.5801
-			},
-			'orthogVtr': {
-				'x': - 0.4492,
-				'y': - 0.3813,
-				'z': 0.808
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 73.44,
-		'latitude': - 5.42,
-		'magnitude': 4.36,
-		'b_v': 0.26,
-		'letter': 'omega',
-		'constell': 'Eri',
-		'desigNo': '61',
-		'bsNo': '1560',
-		'main': false,
-		'serialNo': 764,
-		'label': {
-			'vtr': {
-				'x': - 0.0269,
-				'y': - 0.9955,
-				'z': 0.0905
-			},
-			'orthogVtr': {
-				'x': 0.9585,
-				'y': 0,
-				'z': 0.285
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 294.41,
-		'latitude': - 1.25,
-		'magnitude': 4.36,
-		'b_v': - 0.08,
-		'letter': 'iota',
-		'constell': 'Aql',
-		'desigNo': '41',
-		'bsNo': '7447',
-		'main': false,
-		'serialNo': 765,
-		'label': {
-			'vtr': {
-				'x': 0.8914,
-				'y': - 0.195,
-				'z': - 0.4092
-			},
-			'orthogVtr': {
-				'x': - 0.1865,
-				'y': - 0.9806,
-				'z': 0.0611
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 211.78,
-		'latitude': - 41.26,
-		'magnitude': 4.36,
-		'b_v': - 0.2,
-		'letter': 'chi',
-		'constell': 'Cen',
-		'desigNo': '',
-		'bsNo': '5285',
-		'main': false,
-		'serialNo': 766,
-		'label': {
-			'vtr': {
-				'x': - 0.5606,
-				'y': 0.7517,
-				'z': 0.3473
-			},
-			'orthogVtr': {
-				'x': 0.5267,
-				'y': 0,
-				'z': 0.8501
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 8.08,
-		'latitude': - 62.86,
-		'magnitude': 4.36,
-		'b_v': - 0.06,
-		'letter': 'beta^1',
-		'constell': 'Tuc',
-		'desigNo': '',
-		'bsNo': '126',
-		'main': false,
-		'serialNo': 767,
-		'label': {
-			'vtr': {
-				'x': 0.7224,
-				'y': 0.3226,
-				'z': 0.6116
-			},
-			'orthogVtr': {
-				'x': 0.5236,
-				'y': 0.3226,
-				'z': - 0.7885
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 104.23,
-		'latitude': - 17.08,
-		'magnitude': 4.36,
-		'b_v': - 0.06,
-		'letter': 'iota',
-		'constell': 'CMa',
-		'desigNo': '20',
-		'bsNo': '2596',
+		'b_v': 0.97,
+		'letter': 'zeta',
+		'constell': 'Mon',
+		'desigNo': '29',
+		'bsNo': '3188',
 		'main': false,
 		'serialNo': 768,
 		'label': {
 			'vtr': {
-				'x': 0.0722,
-				'y': - 0.9559,
-				'z': 0.2847
+				'x': 0.1369,
+				'y': 0.9794,
+				'z': - 0.1484
 			},
 			'orthogVtr': {
-				'x': 0.9693,
-				'y': 0,
-				'z': - 0.2458
-			},
-			'minZoom': 1.9345
-		}
-	},
-	{
-		'longitude': 33.48,
-		'latitude': 8.93,
-		'magnitude': 4.36,
-		'b_v': 0.88,
-		'letter': 'xi^1',
-		'constell': 'Cet',
-		'desigNo': '65',
-		'bsNo': '649',
-		'main': false,
-		'serialNo': 769,
-		'label': {
-			'vtr': {
-				'x': 0.5592,
-				'y': - 0.378,
-				'z': 0.7378
-			},
-			'orthogVtr': {
-				'x': 0.0915,
-				'y': 0.9127,
-				'z': 0.3983
+				'x': - 0.8339,
+				'y': 0.1948,
+				'z': 0.5164
 			},
 			'minZoom': 1.9345
 		}
@@ -22852,7 +22827,7 @@ let allStars =
 		'desigNo': '35',
 		'bsNo': '1052',
 		'main': false,
-		'serialNo': 770,
+		'serialNo': 769,
 		'label': {
 			'vtr': {
 				'x': 0.5952,
@@ -22863,6 +22838,31 @@ let allStars =
 				'x': 0.6954,
 				'y': 0.1304,
 				'z': 0.7067
+			},
+			'minZoom': 1.9345
+		}
+	},
+	{
+		'longitude': 11.03,
+		'latitude': - 57.37,
+		'magnitude': 4.36,
+		'b_v': 0.02,
+		'letter': 'eta',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '191',
+		'main': false,
+		'serialNo': 770,
+		'label': {
+			'vtr': {
+				'x': - 0.8481,
+				'y': - 0.5289,
+				'z': - 0.0335
+			},
+			'orthogVtr': {
+				'x': 0.0264,
+				'y': - 0.1052,
+				'z': 0.9941
 			},
 			'minZoom': 1.9345
 		}
@@ -22879,63 +22879,64 @@ let allStars =
 		'serialNo': 771,
 		'label': {
 			'vtr': {
-				'x': - 0.7484,
-				'y': 0.655,
-				'z': - 0.1042
+				'x': 0.5025,
+				'y': - 0.8558,
+				'z': - 0.1226
 			},
 			'orthogVtr': {
-				'x': - 0.4936,
-				'y': - 0.655,
-				'z': - 0.5721
+				'x': 0.7424,
+				'y': 0.3545,
+				'z': 0.5684
 			},
 			'minZoom': 1.9345
 		}
 	},
 	{
-		'longitude': 122.37,
-		'latitude': - 3.04,
+		'longitude': 8.08,
+		'latitude': - 62.86,
 		'magnitude': 4.36,
-		'b_v': 0.97,
-		'letter': 'zeta',
-		'constell': 'Mon',
-		'desigNo': '29',
-		'bsNo': '3188',
+		'b_v': - 0.06,
+		'letter': 'beta^1',
+		'constell': 'Tuc',
+		'desigNo': '',
+		'bsNo': '126',
 		'main': false,
 		'serialNo': 772,
 		'label': {
 			'vtr': {
-				'x': 0.1369,
-				'y': 0.9794,
-				'z': - 0.1484
+				'x': 0.6064,
+				'y': 0.2534,
+				'z': 0.7537
 			},
 			'orthogVtr': {
-				'x': - 0.8339,
-				'y': 0.1948,
-				'z': 0.5164
+				'x': 0.6545,
+				'y': 0.3793,
+				'z': - 0.6541
 			},
 			'minZoom': 1.9345
 		}
 	},
 	{
-		'longitude': 165.24,
-		'latitude': - 42.32,
+		'longitude': 109.86,
+		'latitude': - 24.99,
 		'magnitude': 4.37,
-		'b_v': 0.12,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4293',
+		'b_v': - 0.13,
+		'letter': 'tau',
+		'constell': 'CMa',
+		'desigNo': '30',
+		'bsNo': '2782',
 		'main': false,
 		'serialNo': 773,
 		'label': {
 			'vtr': {
-				'x': - 0.5735,
-				'y': 0.4108,
-				'z': 0.7087
+				'x': - 0.3242,
+				'y': 0.889,
+				'z': - 0.3234
 			},
 			'orthogVtr': {
-				'x': 0.3998,
-				'y': - 0.6148,
-				'z': 0.6799
+				'x': - 0.8945,
+				'y': - 0.1768,
+				'z': 0.4107
 			},
 			'minZoom': 1.9524
 		}
@@ -22953,14 +22954,14 @@ let allStars =
 		'serialNo': 774,
 		'label': {
 			'vtr': {
-				'x': - 0.5182,
-				'y': - 0.6798,
-				'z': 0.5189
+				'x': - 0.6747,
+				'y': - 0.5782,
+				'z': 0.4588
 			},
 			'orthogVtr': {
-				'x': 0.8531,
-				'y': - 0.4543,
-				'z': 0.2568
+				'x': 0.7356,
+				'y': - 0.5782,
+				'z': 0.3531
 			},
 			'minZoom': 1.9524
 		}
@@ -22977,14 +22978,14 @@ let allStars =
 		'serialNo': 775,
 		'label': {
 			'vtr': {
-				'x': 0.839,
-				'y': - 0.5193,
-				'z': 0.1628
+				'x': 0.7169,
+				'y': - 0.6609,
+				'z': 0.2217
 			},
 			'orthogVtr': {
-				'x': - 0.5428,
-				'y': - 0.7772,
-				'z': 0.3183
+				'x': - 0.6961,
+				'y': - 0.6609,
+				'z': 0.2805
 			},
 			'minZoom': 1.9524
 		}
@@ -23002,39 +23003,14 @@ let allStars =
 		'serialNo': 776,
 		'label': {
 			'vtr': {
-				'x': - 0.0905,
-				'y': - 0.919,
-				'z': 0.3838
+				'x': - 0.047,
+				'y': - 0.5526,
+				'z': 0.8321
 			},
 			'orthogVtr': {
-				'x': 0.0509,
-				'y': 0.3806,
-				'z': 0.9233
-			},
-			'minZoom': 1.9524
-		}
-	},
-	{
-		'longitude': 109.86,
-		'latitude': - 24.99,
-		'magnitude': 4.37,
-		'b_v': - 0.13,
-		'letter': 'tau',
-		'constell': 'CMa',
-		'desigNo': '30',
-		'bsNo': '2782',
-		'main': false,
-		'serialNo': 777,
-		'label': {
-			'vtr': {
-				'x': - 0.814,
-				'y': - 0.3469,
-				'z': 0.4659
-			},
-			'orthogVtr': {
-				'x': 0.4925,
-				'y': - 0.8374,
-				'z': 0.2371
+				'x': 0.0926,
+				'y': 0.827,
+				'z': 0.5545
 			},
 			'minZoom': 1.9524
 		}
@@ -23049,7 +23025,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7623',
 		'main': false,
-		'serialNo': 778,
+		'serialNo': 777,
 		'label': {
 			'vtr': {
 				'x': 0.8798,
@@ -23065,53 +23041,27 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 197.71,
-		'latitude': - 5.63,
-		'magnitude': 4.38,
-		'b_v': - 0.01,
-		'letter': 'theta',
-		'constell': 'Vir',
-		'desigNo': '51',
-		'bsNo': '4963',
-		'main': false,
-		'serialNo': 779,
-		'label': {
-			'vtr': {
-				'x': - 0.2453,
-				'y': - 0.3808,
-				'z': - 0.8915
-			},
-			'orthogVtr': {
-				'x': - 0.2028,
-				'y': 0.9194,
-				'z': - 0.337
-			},
-			'minZoom': 1.9705
-		}
-	},
-	{
-		'longitude': 353.48,
-		'latitude': - 37.72,
-		'magnitude': 4.38,
-		'b_v': - 0.1,
-		'letter': 'beta',
-		'constell': 'Scl',
+		'longitude': 165.24,
+		'latitude': - 42.32,
+		'magnitude': 4.37,
+		'b_v': 0.12,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '8937',
+		'bsNo': '4293',
 		'main': false,
-		'serialNo': 780,
+		'serialNo': 778,
 		'label': {
 			'vtr': {
-				'x': - 0.3495,
-				'y': - 0.5593,
-				'z': - 0.7517
+				'x': - 0.699,
+				'y': 0.6831,
+				'z': 0.2116
 			},
 			'orthogVtr': {
-				'x': - 0.5101,
-				'y': - 0.5593,
-				'z': 0.6534
+				'x': 0.0138,
+				'y': - 0.283,
+				'z': 0.959
 			},
-			'minZoom': 1.9705
+			'minZoom': 1.9524
 		}
 	},
 	{
@@ -23123,17 +23073,17 @@ let allStars =
 		'desigNo': '99',
 		'bsNo': '8906',
 		'main': false,
-		'serialNo': 781,
+		'serialNo': 779,
 		'label': {
 			'vtr': {
-				'x': 0.3472,
-				'y': 0.6621,
-				'z': - 0.6641
+				'x': 0.3124,
+				'y': 0.5202,
+				'z': - 0.7948
 			},
 			'orthogVtr': {
-				'x': - 0.1441,
-				'y': - 0.6621,
-				'z': - 0.7354
+				'x': - 0.209,
+				'y': - 0.7786,
+				'z': - 0.5917
 			},
 			'minZoom': 1.9705
 		}
@@ -23148,7 +23098,7 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '7750',
 		'main': false,
-		'serialNo': 782,
+		'serialNo': 780,
 		'label': {
 			'vtr': {
 				'x': - 0.3436,
@@ -23164,99 +23114,76 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 225.95,
-		'latitude': 2.02,
-		'magnitude': 4.39,
-		'b_v': 1.03,
+		'longitude': 353.48,
+		'latitude': - 37.72,
+		'magnitude': 4.38,
+		'b_v': - 0.1,
+		'letter': 'beta',
+		'constell': 'Scl',
+		'desigNo': '',
+		'bsNo': '8937',
+		'main': false,
+		'serialNo': 781,
+		'label': {
+			'vtr': {
+				'x': 0.1136,
+				'y': 0,
+				'z': - 0.9935
+			},
+			'orthogVtr': {
+				'x': - 0.6078,
+				'y': - 0.791,
+				'z': - 0.0695
+			},
+			'minZoom': 1.9705
+		}
+	},
+	{
+		'longitude': 197.71,
+		'latitude': - 5.63,
+		'magnitude': 4.38,
+		'b_v': - 0.01,
+		'letter': 'theta',
 		'constell': 'Vir',
-		'desigNo': '110',
-		'bsNo': '5601',
+		'desigNo': '51',
+		'bsNo': '4963',
+		'main': false,
+		'serialNo': 782,
+		'label': {
+			'vtr': {
+				'x': - 0.2028,
+				'y': 0.9194,
+				'z': - 0.337
+			},
+			'orthogVtr': {
+				'x': 0.2453,
+				'y': 0.3808,
+				'z': 0.8915
+			},
+			'minZoom': 1.9705
+		}
+	},
+	{
+		'longitude': 57.79,
+		'latitude': 65.58,
+		'magnitude': 4.39,
+		'b_v': 1.87,
+		'letter': 'BE',
+		'constell': 'Cam',
+		'desigNo': '',
+		'bsNo': '1155',
 		'main': false,
 		'serialNo': 783,
 		'label': {
 			'vtr': {
-				'x': 0.6546,
-				'y': - 0.3824,
-				'z': 0.6521
+				'x': - 0.9415,
+				'y': 0.2923,
+				'z': 0.1679
 			},
 			'orthogVtr': {
-				'x': - 0.2977,
-				'y': - 0.9233,
-				'z': - 0.2427
-			},
-			'minZoom': 1.9887
-		}
-	},
-	{
-		'longitude': 83.95,
-		'latitude': 9.5,
-		'magnitude': 4.39,
-		'b_v': - 0.16,
-		'letter': 'phi^1',
-		'constell': 'Ori',
-		'desigNo': '37',
-		'bsNo': '1876',
-		'main': false,
-		'serialNo': 784,
-		'label': {
-			'vtr': {
-				'x': 0.9254,
-				'y': - 0.3774,
-				'z': 0.0346
-			},
-			'orthogVtr': {
-				'x': 0.3645,
-				'y': 0.9112,
-				'z': 0.192
-			},
-			'minZoom': 1.9887
-		}
-	},
-	{
-		'longitude': 96.17,
-		'latitude': 4.58,
-		'magnitude': 4.39,
-		'b_v': 0.22,
-		'constell': 'Mon',
-		'desigNo': '8',
-		'bsNo': '2298',
-		'main': false,
-		'serialNo': 785,
-		'label': {
-			'vtr': {
-				'x': - 0.9152,
-				'y': 0.3815,
-				'z': 0.1297
-			},
-			'orthogVtr': {
-				'x': - 0.3884,
-				'y': - 0.9209,
-				'z': - 0.0322
-			},
-			'minZoom': 1.9887
-		}
-	},
-	{
-		'longitude': 88.86,
-		'latitude': 20.28,
-		'magnitude': 4.39,
-		'b_v': 0.59,
-		'letter': 'chi^1',
-		'constell': 'Ori',
-		'desigNo': '54',
-		'bsNo': '2047',
-		'main': false,
-		'serialNo': 786,
-		'label': {
-			'vtr': {
-				'x': 0.3762,
-				'y': 0.8666,
-				'z': 0.3278
-			},
-			'orthogVtr': {
-				'x': - 0.9263,
-				'y': 0.359,
-				'z': 0.1142
+				'x': - 0.2551,
+				'y': - 0.2923,
+				'z': - 0.9217
 			},
 			'minZoom': 1.9887
 		}
@@ -23271,17 +23198,90 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8140',
 		'main': false,
+		'serialNo': 784,
+		'label': {
+			'vtr': {
+				'x': 0.8883,
+				'y': 0.4219,
+				'z': - 0.1813
+			},
+			'orthogVtr': {
+				'x': 0.0154,
+				'y': - 0.4219,
+				'z': - 0.9065
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 152.21,
+		'latitude': 9.91,
+		'magnitude': 4.39,
+		'b_v': 1.45,
+		'constell': 'Leo',
+		'desigNo': '31',
+		'bsNo': '3980',
+		'main': false,
+		'serialNo': 785,
+		'label': {
+			'vtr': {
+				'x': - 0.4662,
+				'y': 0,
+				'z': 0.8847
+			},
+			'orthogVtr': {
+				'x': - 0.1523,
+				'y': - 0.9851,
+				'z': - 0.0802
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 96.17,
+		'latitude': 4.58,
+		'magnitude': 4.39,
+		'b_v': 0.22,
+		'constell': 'Mon',
+		'desigNo': '8',
+		'bsNo': '2298',
+		'main': false,
+		'serialNo': 786,
+		'label': {
+			'vtr': {
+				'x': - 0.0086,
+				'y': - 0.9968,
+				'z': - 0.0794
+			},
+			'orthogVtr': {
+				'x': 0.9942,
+				'y': 0,
+				'z': - 0.1075
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 253.71,
+		'latitude': 10.14,
+		'magnitude': 4.39,
+		'b_v': - 0.09,
+		'letter': 'iota',
+		'constell': 'Oph',
+		'desigNo': '25',
+		'bsNo': '6281',
+		'main': false,
 		'serialNo': 787,
 		'label': {
 			'vtr': {
-				'x': 0.6173,
-				'y': 0.5966,
-				'z': 0.5128
+				'x': - 0.1388,
+				'y': 0.9655,
+				'z': - 0.2205
 			},
 			'orthogVtr': {
-				'x': 0.639,
-				'y': 0,
-				'z': - 0.7692
+				'x': 0.951,
+				'y': 0.192,
+				'z': 0.2421
 			},
 			'minZoom': 1.9887
 		}
@@ -23299,14 +23299,89 @@ let allStars =
 		'serialNo': 788,
 		'label': {
 			'vtr': {
-				'x': - 0.8531,
-				'y': 0.5182,
-				'z': 0.0604
+				'x': - 0.979,
+				'y': 0.182,
+				'z': - 0.0923
 			},
 			'orthogVtr': {
-				'x': 0.4985,
-				'y': 0.7756,
-				'z': 0.3872
+				'x': 0.1341,
+				'y': 0.9148,
+				'z': 0.3809
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 83.95,
+		'latitude': 9.5,
+		'magnitude': 4.39,
+		'b_v': - 0.16,
+		'letter': 'phi^1',
+		'constell': 'Ori',
+		'desigNo': '37',
+		'bsNo': '1876',
+		'main': false,
+		'serialNo': 789,
+		'label': {
+			'vtr': {
+				'x': 0.9254,
+				'y': - 0.3774,
+				'z': 0.0346
+			},
+			'orthogVtr': {
+				'x': 0.3645,
+				'y': 0.9112,
+				'z': 0.192
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 88.86,
+		'latitude': 20.28,
+		'magnitude': 4.39,
+		'b_v': 0.59,
+		'letter': 'chi^1',
+		'constell': 'Ori',
+		'desigNo': '54',
+		'bsNo': '2047',
+		'main': false,
+		'serialNo': 790,
+		'label': {
+			'vtr': {
+				'x': 0.1883,
+				'y': 0.92,
+				'z': 0.3438
+			},
+			'orthogVtr': {
+				'x': - 0.9819,
+				'y': 0.183,
+				'z': 0.0481
+			},
+			'minZoom': 1.9887
+		}
+	},
+	{
+		'longitude': 28.59,
+		'latitude': - 46.22,
+		'magnitude': 4.39,
+		'b_v': 1.6,
+		'letter': 'psi',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '555',
+		'main': false,
+		'serialNo': 791,
+		'label': {
+			'vtr': {
+				'x': - 0.7867,
+				'y': - 0.4892,
+				'z': - 0.3766
+			},
+			'orthogVtr': {
+				'x': - 0.1099,
+				'y': - 0.4892,
+				'z': 0.8652
 			},
 			'minZoom': 1.9887
 		}
@@ -23322,44 +23397,19 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '7479',
 		'main': true,
-		'serialNo': 789,
+		'serialNo': 792,
 		'label': {
 			'vtr': {
-				'x': 0.5463,
-				'y': 0.6723,
-				'z': - 0.4996
+				'x': 0.2242,
+				'y': 0.8784,
+				'z': - 0.4222
 			},
 			'orthogVtr': {
-				'x': 0.7331,
-				'y': - 0.6723,
-				'z': - 0.103
+				'x': 0.8864,
+				'y': - 0.3638,
+				'z': - 0.2863
 			},
 			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 28.59,
-		'latitude': - 46.22,
-		'magnitude': 4.39,
-		'b_v': 1.6,
-		'letter': 'psi',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '555',
-		'main': false,
-		'serialNo': 790,
-		'label': {
-			'vtr': {
-				'x': 0.7151,
-				'y': 0.6786,
-				'z': - 0.1676
-			},
-			'orthogVtr': {
-				'x': - 0.3457,
-				'y': 0.135,
-				'z': - 0.9286
-			},
-			'minZoom': 1.9887
 		}
 	},
 	{
@@ -23372,66 +23422,41 @@ let allStars =
 		'desigNo': '6',
 		'bsNo': '7488',
 		'main': true,
-		'serialNo': 791,
+		'serialNo': 793,
 		'label': {
 			'vtr': {
-				'x': - 0.6788,
-				'y': - 0.5298,
-				'z': 0.5084
+				'x': - 0.394,
+				'y': - 0.7929,
+				'z': 0.4648
 			},
 			'orthogVtr': {
-				'x': - 0.6092,
-				'y': 0.7929,
-				'z': 0.0128
+				'x': - 0.8226,
+				'y': 0.5298,
+				'z': 0.2064
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 253.71,
-		'latitude': 10.14,
+		'longitude': 225.95,
+		'latitude': 2.02,
 		'magnitude': 4.39,
-		'b_v': - 0.09,
-		'letter': 'iota',
-		'constell': 'Oph',
-		'desigNo': '25',
-		'bsNo': '6281',
+		'b_v': 1.03,
+		'constell': 'Vir',
+		'desigNo': '110',
+		'bsNo': '5601',
 		'main': false,
-		'serialNo': 792,
+		'serialNo': 794,
 		'label': {
 			'vtr': {
-				'x': - 0.9599,
-				'y': 0,
-				'z': - 0.2805
+				'x': - 0.2524,
+				'y': 0.9233,
+				'z': - 0.2895
 			},
 			'orthogVtr': {
-				'x': 0.0494,
-				'y': 0.9844,
-				'z': - 0.169
-			},
-			'minZoom': 1.9887
-		}
-	},
-	{
-		'longitude': 152.21,
-		'latitude': 9.91,
-		'magnitude': 4.39,
-		'b_v': 1.45,
-		'constell': 'Leo',
-		'desigNo': '31',
-		'bsNo': '3980',
-		'main': false,
-		'serialNo': 793,
-		'label': {
-			'vtr': {
-				'x': - 0.4722,
-				'y': - 0.5473,
-				'z': 0.691
-			},
-			'orthogVtr': {
-				'x': 0.1324,
-				'y': - 0.8191,
-				'z': - 0.5582
+				'x': 0.6734,
+				'y': 0.3824,
+				'z': 0.6327
 			},
 			'minZoom': 1.9887
 		}
@@ -23445,66 +23470,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3145',
 		'main': false,
-		'serialNo': 794,
-		'label': {
-			'vtr': {
-				'x': - 0.3098,
-				'y': 0.9231,
-				'z': 0.2276
-			},
-			'orthogVtr': {
-				'x': - 0.8015,
-				'y': - 0.3824,
-				'z': 0.4598
-			},
-			'minZoom': 1.9887
-		}
-	},
-	{
-		'longitude': 57.79,
-		'latitude': 65.58,
-		'magnitude': 4.39,
-		'b_v': 1.87,
-		'letter': 'BE',
-		'constell': 'Cam',
-		'desigNo': '',
-		'bsNo': '1155',
-		'main': false,
 		'serialNo': 795,
 		'label': {
 			'vtr': {
-				'x': 0.596,
-				'y': 0.1582,
-				'z': 0.7873
+				'x': 0.0205,
+				'y': 0.9992,
+				'z': 0.0343
 			},
 			'orthogVtr': {
-				'x': - 0.7722,
-				'y': 0.382,
-				'z': 0.5078
+				'x': - 0.859,
+				'y': 0,
+				'z': 0.5119
 			},
 			'minZoom': 1.9887
 		}
 	},
 	{
-		'longitude': 122.45,
-		'latitude': - 19.3,
+		'longitude': 14.54,
+		'latitude': 23.51,
 		'magnitude': 4.4,
-		'b_v': - 0.16,
-		'constell': 'Pup',
-		'desigNo': '16',
-		'bsNo': '3192',
+		'b_v': 0.94,
+		'letter': 'eta',
+		'constell': 'And',
+		'desigNo': '38',
+		'bsNo': '271',
 		'main': false,
 		'serialNo': 796,
 		'label': {
 			'vtr': {
-				'x': - 0.793,
-				'y': - 0.1841,
-				'z': 0.5807
+				'x': - 0.4605,
+				'y': 0.7624,
+				'z': - 0.4545
 			},
 			'orthogVtr': {
-				'x': 0.3386,
-				'y': - 0.9257,
-				'z': 0.1689
+				'x': 0.0058,
+				'y': - 0.5095,
+				'z': - 0.8605
 			},
 			'minZoom': 2.0071
 		}
@@ -23522,39 +23523,14 @@ let allStars =
 		'serialNo': 797,
 		'label': {
 			'vtr': {
-				'x': 0.8559,
-				'y': 0.4065,
-				'z': - 0.3196
+				'x': 0.8675,
+				'y': 0.478,
+				'z': - 0.1375
 			},
 			'orthogVtr': {
-				'x': - 0.1439,
-				'y': - 0.4065,
-				'z': - 0.9023
-			},
-			'minZoom': 2.0071
-		}
-	},
-	{
-		'longitude': 14.54,
-		'latitude': 23.51,
-		'magnitude': 4.4,
-		'b_v': 0.94,
-		'letter': 'eta',
-		'constell': 'And',
-		'desigNo': '38',
-		'bsNo': '271',
-		'main': false,
-		'serialNo': 798,
-		'label': {
-			'vtr': {
-				'x': - 0.4605,
-				'y': 0.7624,
-				'z': - 0.4545
-			},
-			'orthogVtr': {
-				'x': 0.0058,
-				'y': - 0.5095,
-				'z': - 0.8605
+				'x': 0.0258,
+				'y': - 0.3194,
+				'z': - 0.9473
 			},
 			'minZoom': 2.0071
 		}
@@ -23569,17 +23545,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7107',
 		'main': false,
-		'serialNo': 799,
+		'serialNo': 798,
 		'label': {
 			'vtr': {
-				'x': - 0.343,
-				'y': 0.3221,
-				'z': 0.8824
+				'x': 0.5187,
+				'y': - 0.2739,
+				'z': - 0.8099
 			},
 			'orthogVtr': {
-				'x': 0.9342,
-				'y': 0.2152,
-				'z': 0.2846
+				'x': - 0.8493,
+				'y': - 0.2739,
+				'z': - 0.4513
 			},
 			'minZoom': 2.0071
 		}
@@ -23594,19 +23570,143 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3034',
 		'main': false,
+		'serialNo': 799,
+		'label': {
+			'vtr': {
+				'x': - 0.8333,
+				'y': - 0.1754,
+				'z': 0.5243
+			},
+			'orthogVtr': {
+				'x': 0.3699,
+				'y': - 0.8817,
+				'z': 0.293
+			},
+			'minZoom': 2.0071
+		}
+	},
+	{
+		'longitude': 122.45,
+		'latitude': - 19.3,
+		'magnitude': 4.4,
+		'b_v': - 0.16,
+		'constell': 'Pup',
+		'desigNo': '16',
+		'bsNo': '3192',
+		'main': false,
 		'serialNo': 800,
 		'label': {
 			'vtr': {
-				'x': - 0.8894,
-				'y': 0,
-				'z': 0.4571
+				'x': - 0.793,
+				'y': - 0.1841,
+				'z': 0.5807
 			},
 			'orthogVtr': {
-				'x': 0.2002,
-				'y': - 0.8989,
-				'z': 0.3896
+				'x': 0.3386,
+				'y': - 0.9257,
+				'z': 0.1689
 			},
 			'minZoom': 2.0071
+		}
+	},
+	{
+		'longitude': 349.7,
+		'latitude': - 9.09,
+		'magnitude': 4.41,
+		'b_v': - 0.14,
+		'letter': 'psi^2',
+		'constell': 'Aqr',
+		'desigNo': '93',
+		'bsNo': '8858',
+		'main': false,
+		'serialNo': 801,
+		'label': {
+			'vtr': {
+				'x': 0.235,
+				'y': 0.5486,
+				'z': - 0.8024
+			},
+			'orthogVtr': {
+				'x': - 0.0299,
+				'y': - 0.821,
+				'z': - 0.5701
+			},
+			'minZoom': 2.0257
+		}
+	},
+	{
+		'longitude': 102.56,
+		'latitude': - 53.64,
+		'magnitude': 4.41,
+		'b_v': 0.9,
+		'letter': 'v415',
+		'constell': 'Car',
+		'desigNo': '',
+		'bsNo': '2554',
+		'main': false,
+		'serialNo': 802,
+		'label': {
+			'vtr': {
+				'x': 0.1751,
+				'y': - 0.5929,
+				'z': 0.786
+			},
+			'orthogVtr': {
+				'x': 0.9761,
+				'y': 0,
+				'z': - 0.2175
+			},
+			'minZoom': 2.0257
+		}
+	},
+	{
+		'longitude': 216.03,
+		'latitude': - 39.59,
+		'magnitude': 4.41,
+		'b_v': - 0.19,
+		'letter': 'v761',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '5378',
+		'main': false,
+		'serialNo': 803,
+		'label': {
+			'vtr': {
+				'x': 0.6202,
+				'y': - 0.7558,
+				'z': - 0.2099
+			},
+			'orthogVtr': {
+				'x': - 0.4764,
+				'y': - 0.1503,
+				'z': - 0.8663
+			},
+			'minZoom': 2.0257
+		}
+	},
+	{
+		'longitude': 347.11,
+		'latitude': 75.48,
+		'magnitude': 4.41,
+		'b_v': 0.8,
+		'letter': 'pi',
+		'constell': 'Cep',
+		'desigNo': '33',
+		'bsNo': '8819',
+		'main': false,
+		'serialNo': 804,
+		'label': {
+			'vtr': {
+				'x': - 0.5095,
+				'y': 0.1773,
+				'z': - 0.842
+			},
+			'orthogVtr': {
+				'x': 0.825,
+				'y': - 0.1773,
+				'z': - 0.5366
+			},
+			'minZoom': 2.0257
 		}
 	},
 	{
@@ -23619,17 +23719,17 @@ let allStars =
 		'desigNo': '66',
 		'bsNo': '8146',
 		'main': false,
-		'serialNo': 801,
+		'serialNo': 805,
 		'label': {
 			'vtr': {
-				'x': 0.7666,
-				'y': - 0.5794,
-				'z': - 0.2766
+				'x': 0.7229,
+				'y': - 0.6813,
+				'z': - 0.115
 			},
 			'orthogVtr': {
-				'x': - 0.1488,
-				'y': - 0.5794,
-				'z': 0.8013
+				'x': - 0.2955,
+				'y': - 0.4553,
+				'z': 0.8399
 			},
 			'minZoom': 2.0257
 		}
@@ -23644,42 +23744,17 @@ let allStars =
 		'desigNo': '46',
 		'bsNo': '2697',
 		'main': false,
-		'serialNo': 802,
+		'serialNo': 806,
 		'label': {
 			'vtr': {
-				'x': 0.3385,
+				'x': - 0.0324,
 				'y': 0.8475,
-				'z': 0.4088
+				'z': 0.5298
 			},
 			'orthogVtr': {
-				'x': - 0.902,
-				'y': 0.1686,
-				'z': 0.3974
-			},
-			'minZoom': 2.0257
-		}
-	},
-	{
-		'longitude': 349.94,
-		'latitude': - 32.44,
-		'magnitude': 4.41,
-		'b_v': 1.11,
-		'letter': 'gamma',
-		'constell': 'Scl',
-		'desigNo': '',
-		'bsNo': '8863',
-		'main': false,
-		'serialNo': 803,
-		'label': {
-			'vtr': {
-				'x': 0.0683,
-				'y': - 0.1646,
-				'z': - 0.984
-			},
-			'orthogVtr': {
-				'x': - 0.5521,
-				'y': - 0.8277,
-				'z': 0.1002
+				'x': - 0.9629,
+				'y': - 0.1686,
+				'z': 0.2107
 			},
 			'minZoom': 2.0257
 		}
@@ -23694,17 +23769,17 @@ let allStars =
 		'desigNo': '76',
 		'bsNo': '6526',
 		'main': false,
-		'serialNo': 804,
+		'serialNo': 807,
 		'label': {
 			'vtr': {
-				'x': - 0.5058,
-				'y': 0.7467,
-				'z': - 0.432
+				'x': - 0.3292,
+				'y': 0.8297,
+				'z': - 0.4509
 			},
 			'orthogVtr': {
-				'x': 0.8554,
-				'y': 0.4989,
-				'z': - 0.1392
+				'x': 0.9376,
+				'y': 0.3437,
+				'z': - 0.0522
 			},
 			'minZoom': 2.0257
 		}
@@ -23719,7 +23794,7 @@ let allStars =
 		'desigNo': '94',
 		'bsNo': '6707',
 		'main': false,
-		'serialNo': 805,
+		'serialNo': 808,
 		'label': {
 			'vtr': {
 				'x': - 0.7058,
@@ -23735,103 +23810,127 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 349.7,
-		'latitude': - 9.09,
+		'longitude': 349.94,
+		'latitude': - 32.44,
 		'magnitude': 4.41,
-		'b_v': - 0.14,
-		'letter': 'psi^2',
-		'constell': 'Aqr',
-		'desigNo': '93',
-		'bsNo': '8858',
-		'main': false,
-		'serialNo': 806,
-		'label': {
-			'vtr': {
-				'x': 0.2247,
-				'y': 0.3779,
-				'z': - 0.8982
-			},
-			'orthogVtr': {
-				'x': - 0.0752,
-				'y': - 0.9123,
-				'z': - 0.4026
-			},
-			'minZoom': 2.0257
-		}
-	},
-	{
-		'longitude': 216.03,
-		'latitude': - 39.59,
-		'magnitude': 4.41,
-		'b_v': - 0.19,
-		'letter': 'v761',
-		'constell': 'Cen',
+		'b_v': 1.11,
+		'letter': 'gamma',
+		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '5378',
-		'main': false,
-		'serialNo': 807,
-		'label': {
-			'vtr': {
-				'x': - 0.2511,
-				'y': 0.712,
-				'z': 0.6558
-			},
-			'orthogVtr': {
-				'x': 0.7407,
-				'y': - 0.2949,
-				'z': 0.6037
-			},
-			'minZoom': 2.0257
-		}
-	},
-	{
-		'longitude': 347.11,
-		'latitude': 75.48,
-		'magnitude': 4.41,
-		'b_v': 0.8,
-		'letter': 'pi',
-		'constell': 'Cep',
-		'desigNo': '33',
-		'bsNo': '8819',
-		'main': false,
-		'serialNo': 808,
-		'label': {
-			'vtr': {
-				'x': 0.9691,
-				'y': - 0.2459,
-				'z': 0.0216
-			},
-			'orthogVtr': {
-				'x': - 0.0347,
-				'y': - 0.0489,
-				'z': 0.9982
-			},
-			'minZoom': 2.0257
-		}
-	},
-	{
-		'longitude': 102.56,
-		'latitude': - 53.64,
-		'magnitude': 4.41,
-		'b_v': 0.9,
-		'letter': 'v415',
-		'constell': 'Car',
-		'desigNo': '',
-		'bsNo': '2554',
+		'bsNo': '8863',
 		'main': false,
 		'serialNo': 809,
 		'label': {
 			'vtr': {
-				'x': - 0.7143,
-				'y': - 0.3294,
-				'z': 0.6175
+				'x': - 0.0407,
+				'y': - 0.323,
+				'z': - 0.9455
 			},
 			'orthogVtr': {
-				'x': 0.6879,
-				'y': - 0.4929,
-				'z': 0.5327
+				'x': - 0.5548,
+				'y': - 0.7797,
+				'z': 0.2902
 			},
 			'minZoom': 2.0257
+		}
+	},
+	{
+		'longitude': 99.67,
+		'latitude': - 18.25,
+		'magnitude': 4.42,
+		'b_v': 1.14,
+		'letter': 'nu^3',
+		'constell': 'CMa',
+		'desigNo': '8',
+		'bsNo': '2443',
+		'main': false,
+		'serialNo': 810,
+		'label': {
+			'vtr': {
+				'x': - 0.8906,
+				'y': - 0.3634,
+				'z': 0.2733
+			},
+			'orthogVtr': {
+				'x': 0.4258,
+				'y': - 0.8774,
+				'z': 0.2209
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 108.74,
+		'latitude': - 26.38,
+		'magnitude': 4.42,
+		'b_v': - 0.17,
+		'letter': 'EW',
+		'constell': 'CMa',
+		'desigNo': '27',
+		'bsNo': '2745',
+		'main': false,
+		'serialNo': 811,
+		'label': {
+			'vtr': {
+				'x': 0.2305,
+				'y': 0.8277,
+				'z': - 0.5117
+			},
+			'orthogVtr': {
+				'x': - 0.9295,
+				'y': 0.3428,
+				'z': 0.1358
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 222.83,
+		'latitude': - 28.03,
+		'magnitude': 4.42,
+		'b_v': 1.37,
+		'constell': 'Hya',
+		'desigNo': '58',
+		'bsNo': '5526',
+		'main': false,
+		'serialNo': 812,
+		'label': {
+			'vtr': {
+				'x': 0.76,
+				'y': - 0.3378,
+				'z': 0.5553
+			},
+			'orthogVtr': {
+				'x': 0.0582,
+				'y': - 0.8155,
+				'z': - 0.5758
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 336.06,
+		'latitude': 52.32,
+		'magnitude': 4.42,
+		'b_v': 1.02,
+		'letter': 'beta',
+		'constell': 'Lac',
+		'desigNo': '3',
+		'bsNo': '8538',
+		'main': false,
+		'serialNo': 813,
+		'label': {
+			'vtr': {
+				'x': 0.0645,
+				'y': - 0.3396,
+				'z': 0.9384
+			},
+			'orthogVtr': {
+				'x': - 0.8269,
+				'y': 0.5082,
+				'z': 0.2407
+			},
+			'minZoom': 2.0444
 		}
 	},
 	{
@@ -23843,17 +23942,116 @@ let allStars =
 		'desigNo': '60',
 		'bsNo': '4300',
 		'main': false,
-		'serialNo': 810,
+		'serialNo': 814,
 		'label': {
 			'vtr': {
-				'x': - 0.333,
-				'y': - 0.9392,
-				'z': - 0.0841
+				'x': 0.4014,
+				'y': 0.8677,
+				'z': - 0.2933
 			},
 			'orthogVtr': {
-				'x': 0.245,
+				'x': - 0.0989,
+				'y': 0.3594,
+				'z': 0.9279
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 270.66,
+		'latitude': 1.31,
+		'magnitude': 4.42,
+		'b_v': 0.05,
+		'constell': 'Oph',
+		'desigNo': '68',
+		'bsNo': '6723',
+		'main': false,
+		'serialNo': 815,
+		'label': {
+			'vtr': {
+				'x': 0.0003,
+				'y': - 0.9997,
+				'z': 0.0229
+			},
+			'orthogVtr': {
+				'x': - 0.9999,
 				'y': 0,
-				'z': - 0.9695
+				'z': 0.0115
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 92.14,
+		'latitude': 14.77,
+		'magnitude': 4.42,
+		'b_v': - 0.16,
+		'letter': 'nu',
+		'constell': 'Ori',
+		'desigNo': '67',
+		'bsNo': '2159',
+		'main': false,
+		'serialNo': 816,
+		'label': {
+			'vtr': {
+				'x': 0.5473,
+				'y': - 0.804,
+				'z': - 0.2326
+			},
+			'orthogVtr': {
+				'x': 0.8362,
+				'y': 0.5372,
+				'z': 0.1105
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 351.56,
+		'latitude': 23.5,
+		'magnitude': 4.42,
+		'b_v': 0.62,
+		'letter': 'upsilon',
+		'constell': 'Peg',
+		'desigNo': '68',
+		'bsNo': '8905',
+		'main': false,
+		'serialNo': 817,
+		'label': {
+			'vtr': {
+				'x': - 0.3582,
+				'y': 0.8994,
+				'z': - 0.2504
+			},
+			'orthogVtr': {
+				'x': 0.2209,
+				'y': - 0.1789,
+				'z': - 0.9587
+			},
+			'minZoom': 2.0444
+		}
+	},
+	{
+		'longitude': 108.52,
+		'latitude': - 44.67,
+		'magnitude': 4.42,
+		'b_v': 1.33,
+		'letter': 'L$_{2}',
+		'constell': 'Pup',
+		'desigNo': '',
+		'bsNo': '2748',
+		'main': false,
+		'serialNo': 818,
+		'label': {
+			'vtr': {
+				'x': - 0.7125,
+				'y': 0.5913,
+				'z': - 0.3778
+			},
+			'orthogVtr': {
+				'x': - 0.6643,
+				'y': - 0.3951,
+				'z': 0.6345
 			},
 			'minZoom': 2.0444
 		}
@@ -23868,7 +24066,7 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '5868',
 		'main': false,
-		'serialNo': 811,
+		'serialNo': 819,
 		'label': {
 			'vtr': {
 				'x': 0.8073,
@@ -23892,242 +24090,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3243',
 		'main': false,
-		'serialNo': 812,
-		'label': {
-			'vtr': {
-				'x': 0.7611,
-				'y': - 0.6332,
-				'z': 0.1405
-			},
-			'orthogVtr': {
-				'x': 0.4924,
-				'y': 0.4231,
-				'z': - 0.7606
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 222.83,
-		'latitude': - 28.03,
-		'magnitude': 4.42,
-		'b_v': 1.37,
-		'constell': 'Hya',
-		'desigNo': '58',
-		'bsNo': '5526',
-		'main': false,
-		'serialNo': 813,
-		'label': {
-			'vtr': {
-				'x': - 0.237,
-				'y': - 0.6242,
-				'z': - 0.7445
-			},
-			'orthogVtr': {
-				'x': - 0.7244,
-				'y': 0.6242,
-				'z': - 0.2927
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 336.06,
-		'latitude': 52.32,
-		'magnitude': 4.42,
-		'b_v': 1.02,
-		'letter': 'beta',
-		'constell': 'Lac',
-		'desigNo': '3',
-		'bsNo': '8538',
-		'main': false,
-		'serialNo': 814,
-		'label': {
-			'vtr': {
-				'x': 0.0645,
-				'y': - 0.3396,
-				'z': 0.9384
-			},
-			'orthogVtr': {
-				'x': - 0.8269,
-				'y': 0.5082,
-				'z': 0.2407
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 92.14,
-		'latitude': 14.77,
-		'magnitude': 4.42,
-		'b_v': - 0.16,
-		'letter': 'nu',
-		'constell': 'Ori',
-		'desigNo': '67',
-		'bsNo': '2159',
-		'main': false,
-		'serialNo': 815,
-		'label': {
-			'vtr': {
-				'x': 0.6999,
-				'y': - 0.6837,
-				'z': - 0.2065
-			},
-			'orthogVtr': {
-				'x': 0.7133,
-				'y': 0.6837,
-				'z': 0.1537
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 270.66,
-		'latitude': 1.31,
-		'magnitude': 4.42,
-		'b_v': 0.05,
-		'constell': 'Oph',
-		'desigNo': '68',
-		'bsNo': '6723',
-		'main': false,
-		'serialNo': 816,
-		'label': {
-			'vtr': {
-				'x': - 0.5553,
-				'y': - 0.8313,
-				'z': 0.0254
-			},
-			'orthogVtr': {
-				'x': - 0.8316,
-				'y': 0.5554,
-				'z': - 0.0031
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 108.52,
-		'latitude': - 44.67,
-		'magnitude': 4.42,
-		'b_v': 1.33,
-		'letter': 'L$_{2}',
-		'constell': 'Pup',
-		'desigNo': '',
-		'bsNo': '2748',
-		'main': false,
-		'serialNo': 817,
-		'label': {
-			'vtr': {
-				'x': 0.8864,
-				'y': 0.1387,
-				'z': - 0.4416
-			},
-			'orthogVtr': {
-				'x': - 0.404,
-				'y': 0.6975,
-				'z': - 0.5918
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 99.67,
-		'latitude': - 18.25,
-		'magnitude': 4.42,
-		'b_v': 1.14,
-		'letter': 'nu^3',
-		'constell': 'CMa',
-		'desigNo': '8',
-		'bsNo': '2443',
-		'main': false,
-		'serialNo': 818,
-		'label': {
-			'vtr': {
-				'x': - 0.6599,
-				'y': - 0.6715,
-				'z': 0.3371
-			},
-			'orthogVtr': {
-				'x': 0.7343,
-				'y': - 0.6715,
-				'z': 0.0995
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 108.74,
-		'latitude': - 26.38,
-		'magnitude': 4.42,
-		'b_v': - 0.17,
-		'letter': 'EW',
-		'constell': 'CMa',
-		'desigNo': '27',
-		'bsNo': '2745',
-		'main': false,
-		'serialNo': 819,
-		'label': {
-			'vtr': {
-				'x': 0.4074,
-				'y': 0.7449,
-				'z': - 0.5283
-			},
-			'orthogVtr': {
-				'x': - 0.8667,
-				'y': 0.4977,
-				'z': 0.0334
-			},
-			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 351.56,
-		'latitude': 23.5,
-		'magnitude': 4.42,
-		'b_v': 0.62,
-		'letter': 'upsilon',
-		'constell': 'Peg',
-		'desigNo': '68',
-		'bsNo': '8905',
-		'main': false,
 		'serialNo': 820,
 		'label': {
 			'vtr': {
-				'x': - 0.1751,
-				'y': 0.6485,
-				'z': - 0.7408
+				'x': 0.3593,
+				'y': - 0.7615,
+				'z': 0.5394
 			},
 			'orthogVtr': {
-				'x': 0.3827,
-				'y': - 0.6485,
-				'z': - 0.6581
+				'x': 0.8322,
+				'y': 0,
+				'z': - 0.5544
 			},
 			'minZoom': 2.0444
-		}
-	},
-	{
-		'longitude': 311.07,
-		'latitude': 15.14,
-		'magnitude': 4.43,
-		'b_v': 0.3,
-		'letter': 'delta',
-		'constell': 'Del',
-		'desigNo': '11',
-		'bsNo': '7928',
-		'main': true,
-		'serialNo': 821,
-		'label': {
-			'vtr': {
-				'x': 0.1716,
-				'y': - 0.9653,
-				'z': 0.1969
-			},
-			'orthogVtr': {
-				'x': - 0.7539,
-				'y': 0,
-				'z': 0.657
-			},
-			'minZoom': 0.5
 		}
 	},
 	{
@@ -24140,17 +24115,17 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '7951',
 		'main': false,
-		'serialNo': 822,
+		'serialNo': 821,
 		'label': {
 			'vtr': {
-				'x': 0.7412,
-				'y': 0,
-				'z': - 0.6713
+				'x': 0.5651,
+				'y': 0.7045,
+				'z': - 0.4294
 			},
 			'orthogVtr': {
-				'x': - 0.058,
-				'y': - 0.9963,
-				'z': - 0.0641
+				'x': 0.483,
+				'y': - 0.7045,
+				'z': - 0.52
 			},
 			'minZoom': 2.0634
 		}
@@ -24164,44 +24139,68 @@ let allStars =
 		'desigNo': '7',
 		'bsNo': '1568',
 		'main': false,
-		'serialNo': 823,
+		'serialNo': 822,
 		'label': {
 			'vtr': {
-				'x': 0.8328,
-				'y': - 0.4178,
-				'z': - 0.3632
+				'x': 0.7131,
+				'y': - 0.4913,
+				'z': - 0.5
 			},
 			'orthogVtr': {
-				'x': 0.5311,
-				'y': 0.4178,
-				'z': 0.7371
+				'x': 0.6834,
+				'y': 0.3283,
+				'z': 0.6521
 			},
 			'minZoom': 2.0634
 		}
 	},
 	{
-		'longitude': 300.93,
-		'latitude': - 27.66,
+		'longitude': 306.14,
+		'latitude': 32.25,
 		'magnitude': 4.43,
-		'b_v': 1.64,
-		'letter': 'v3872',
-		'constell': 'Sgr',
-		'desigNo': '62',
-		'bsNo': '7650',
+		'b_v': 1.33,
+		'constell': 'Cyg',
+		'desigNo': '39',
+		'bsNo': '7806',
 		'main': false,
+		'serialNo': 823,
+		'label': {
+			'vtr': {
+				'x': - 0.8076,
+				'y': 0,
+				'z': 0.5898
+			},
+			'orthogVtr': {
+				'x': - 0.3147,
+				'y': 0.8457,
+				'z': - 0.4309
+			},
+			'minZoom': 2.0634
+		}
+	},
+	{
+		'longitude': 311.07,
+		'latitude': 15.14,
+		'magnitude': 4.43,
+		'b_v': 0.3,
+		'letter': 'delta',
+		'constell': 'Del',
+		'desigNo': '11',
+		'bsNo': '7928',
+		'main': true,
 		'serialNo': 824,
 		'label': {
 			'vtr': {
-				'x': 0.8838,
-				'y': 0.3389,
-				'z': - 0.3225
+				'x': 0.5615,
+				'y': - 0.8026,
+				'z': - 0.2013
 			},
 			'orthogVtr': {
-				'x': 0.1078,
-				'y': - 0.8183,
-				'z': - 0.5646
+				'x': - 0.5315,
+				'y': - 0.5363,
+				'z': 0.6557
 			},
-			'minZoom': 2.0634
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -24217,14 +24216,14 @@ let allStars =
 		'serialNo': 825,
 		'label': {
 			'vtr': {
-				'x': 0.6317,
-				'y': - 0.5433,
-				'z': 0.553
+				'x': 0.5103,
+				'y': - 0.6915,
+				'z': 0.5112
 			},
 			'orthogVtr': {
-				'x': 0.5598,
-				'y': 0.8131,
-				'z': 0.1595
+				'x': 0.6722,
+				'y': 0.6915,
+				'z': 0.2644
 			},
 			'minZoom': 2.0634
 		}
@@ -24242,14 +24241,14 @@ let allStars =
 		'serialNo': 826,
 		'label': {
 			'vtr': {
-				'x': 0.1183,
-				'y': - 0.9721,
-				'z': 0.2025
+				'x': 0.2903,
+				'y': - 0.9157,
+				'z': 0.2779
 			},
 			'orthogVtr': {
-				'x': 0.893,
-				'y': 0.1934,
-				'z': 0.4064
+				'x': 0.8528,
+				'y': 0.3793,
+				'z': 0.359
 			},
 			'minZoom': 2.0634
 		}
@@ -24280,102 +24279,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 306.14,
-		'latitude': 32.25,
+		'longitude': 300.93,
+		'latitude': - 27.66,
 		'magnitude': 4.43,
-		'b_v': 1.33,
-		'constell': 'Cyg',
-		'desigNo': '39',
-		'bsNo': '7806',
+		'b_v': 1.64,
+		'letter': 'v3872',
+		'constell': 'Sgr',
+		'desigNo': '62',
+		'bsNo': '7650',
 		'main': false,
 		'serialNo': 828,
 		'label': {
 			'vtr': {
-				'x': - 0.8665,
-				'y': 0.3236,
-				'z': 0.38
+				'x': 0.8879,
+				'y': 0.1728,
+				'z': - 0.4264
 			},
 			'orthogVtr': {
-				'x': 0.0183,
-				'y': 0.7814,
-				'z': - 0.6238
+				'x': - 0.0667,
+				'y': - 0.8687,
+				'z': - 0.4908
 			},
 			'minZoom': 2.0634
-		}
-	},
-	{
-		'longitude': 218.45,
-		'latitude': - 50.53,
-		'magnitude': 4.44,
-		'b_v': - 0.18,
-		'letter': 'sigma',
-		'constell': 'Lup',
-		'desigNo': '',
-		'bsNo': '5425',
-		'main': false,
-		'serialNo': 829,
-		'label': {
-			'vtr': {
-				'x': - 0.8059,
-				'y': 0.2433,
-				'z': - 0.5398
-			},
-			'orthogVtr': {
-				'x': - 0.3206,
-				'y': 0.5873,
-				'z': 0.7432
-			},
-			'minZoom': 2.0825
-		}
-	},
-	{
-		'longitude': 12.4,
-		'latitude': 7.68,
-		'magnitude': 4.44,
-		'b_v': 1.5,
-		'letter': 'delta',
-		'constell': 'Psc',
-		'desigNo': '63',
-		'bsNo': '224',
-		'main': false,
-		'serialNo': 830,
-		'label': {
-			'vtr': {
-				'x': 0.2441,
-				'y': - 0.7008,
-				'z': 0.6703
-			},
-			'orthogVtr': {
-				'x': 0.0595,
-				'y': 0.7008,
-				'z': 0.7109
-			},
-			'minZoom': 2.0825
-		}
-	},
-	{
-		'longitude': 64.2,
-		'latitude': - 59.26,
-		'magnitude': 4.44,
-		'b_v': 1.08,
-		'letter': 'epsilon',
-		'constell': 'Ret',
-		'desigNo': '',
-		'bsNo': '1355',
-		'main': false,
-		'serialNo': 831,
-		'label': {
-			'vtr': {
-				'x': - 0.6886,
-				'y': 0.1956,
-				'z': - 0.6982
-			},
-			'orthogVtr': {
-				'x': - 0.6901,
-				'y': - 0.4722,
-				'z': 0.5484
-			},
-			'minZoom': 2.0825
 		}
 	},
 	{
@@ -24388,42 +24313,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1502',
 		'main': false,
-		'serialNo': 832,
+		'serialNo': 829,
 		'label': {
 			'vtr': {
-				'x': 0.9414,
-				'y': 0,
-				'z': 0.3374
+				'x': 0.7101,
+				'y': 0.6196,
+				'z': - 0.3345
 			},
 			'orthogVtr': {
-				'x': 0.225,
-				'y': 0.7451,
-				'z': - 0.6278
-			},
-			'minZoom': 2.0825
-		}
-	},
-	{
-		'longitude': 95.29,
-		'latitude': 59,
-		'magnitude': 4.44,
-		'b_v': 0.03,
-		'letter': 'UZ',
-		'constell': 'Lyn',
-		'desigNo': '2',
-		'bsNo': '2238',
-		'main': false,
-		'serialNo': 833,
-		'label': {
-			'vtr': {
-				'x': - 0.8718,
-				'y': - 0.2861,
-				'z': - 0.3975
-			},
-			'orthogVtr': {
-				'x': 0.4875,
-				'y': - 0.4282,
-				'z': - 0.7609
+				'x': - 0.6577,
+				'y': 0.414,
+				'z': - 0.6294
 			},
 			'minZoom': 2.0825
 		}
@@ -24438,90 +24338,92 @@ let allStars =
 		'desigNo': '7',
 		'bsNo': '48',
 		'main': false,
-		'serialNo': 834,
+		'serialNo': 830,
 		'label': {
 			'vtr': {
-				'x': - 0.2303,
-				'y': - 0.7869,
-				'z': 0.5725
-			},
-			'orthogVtr': {
-				'x': 0.2353,
+				'x': 0.1227,
 				'y': 0.5258,
-				'z': 0.8174
-			},
-			'minZoom': 2.0825
-		}
-	},
-	{
-		'longitude': 124.8,
-		'latitude': - 36.71,
-		'magnitude': 4.44,
-		'b_v': 0.22,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3270',
-		'main': false,
-		'serialNo': 835,
-		'label': {
-			'vtr': {
-				'x': - 0.8219,
-				'y': 0.5669,
-				'z': 0.0565
+				'z': - 0.8417
 			},
 			'orthogVtr': {
-				'x': - 0.3394,
-				'y': - 0.5669,
-				'z': 0.7506
+				'x': - 0.3055,
+				'y': - 0.7869,
+				'z': - 0.5361
 			},
 			'minZoom': 2.0825
 		}
 	},
 	{
-		'longitude': 113.7,
-		'latitude': - 22.33,
+		'longitude': 218.45,
+		'latitude': - 50.53,
 		'magnitude': 4.44,
-		'b_v': 0.52,
-		'constell': '',
+		'b_v': - 0.18,
+		'letter': 'sigma',
+		'constell': 'Lup',
 		'desigNo': '',
-		'bsNo': '2906',
+		'bsNo': '5425',
 		'main': false,
-		'serialNo': 836,
+		'serialNo': 831,
 		'label': {
 			'vtr': {
-				'x': - 0.7555,
-				'y': 0.6541,
-				'z': 0.0382
+				'x': - 0.3431,
+				'y': - 0.2433,
+				'z': - 0.9072
 			},
 			'orthogVtr': {
-				'x': - 0.5395,
-				'y': - 0.6541,
-				'z': 0.5302
+				'x': - 0.7965,
+				'y': 0.5873,
+				'z': 0.1438
 			},
 			'minZoom': 2.0825
 		}
 	},
 	{
-		'longitude': 292.36,
-		'latitude': 24.7,
+		'longitude': 95.29,
+		'latitude': 59,
+		'magnitude': 4.44,
+		'b_v': 0.03,
+		'letter': 'UZ',
+		'constell': 'Lyn',
+		'desigNo': '2',
+		'bsNo': '2238',
+		'main': false,
+		'serialNo': 832,
+		'label': {
+			'vtr': {
+				'x': - 0.9957,
+				'y': 0,
+				'z': 0.0922
+			},
+			'orthogVtr': {
+				'x': - 0.079,
+				'y': - 0.515,
+				'z': - 0.8535
+			},
+			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 12.4,
+		'latitude': 7.68,
 		'magnitude': 4.44,
 		'b_v': 1.5,
-		'letter': 'alpha',
-		'constell': 'Vul',
-		'desigNo': '6',
-		'bsNo': '7405',
+		'letter': 'delta',
+		'constell': 'Psc',
+		'desigNo': '63',
+		'bsNo': '224',
 		'main': false,
-		'serialNo': 837,
+		'serialNo': 833,
 		'label': {
 			'vtr': {
-				'x': 0.159,
-				'y': - 0.9085,
-				'z': 0.3864
+				'x': 0.2028,
+				'y': - 0.9156,
+				'z': 0.3472
 			},
 			'orthogVtr': {
-				'x': - 0.9248,
-				'y': 0,
-				'z': 0.3804
+				'x': 0.1484,
+				'y': 0.3793,
+				'z': 0.9133
 			},
 			'minZoom': 2.0825
 		}
@@ -24536,19 +24438,142 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3225',
 		'main': false,
+		'serialNo': 834,
+		'label': {
+			'vtr': {
+				'x': - 0.5046,
+				'y': 0.7549,
+				'z': - 0.4188
+			},
+			'orthogVtr': {
+				'x': - 0.7547,
+				'y': - 0.1502,
+				'z': 0.6386
+			},
+			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 64.2,
+		'latitude': - 59.26,
+		'magnitude': 4.44,
+		'b_v': 1.08,
+		'letter': 'epsilon',
+		'constell': 'Ret',
+		'desigNo': '',
+		'bsNo': '1355',
+		'main': false,
+		'serialNo': 835,
+		'label': {
+			'vtr': {
+				'x': - 0.5408,
+				'y': 0.284,
+				'z': - 0.7918
+			},
+			'orthogVtr': {
+				'x': - 0.8112,
+				'y': - 0.425,
+				'z': 0.4016
+			},
+			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 292.36,
+		'latitude': 24.7,
+		'magnitude': 4.44,
+		'b_v': 1.5,
+		'letter': 'alpha',
+		'constell': 'Vul',
+		'desigNo': '6',
+		'bsNo': '7405',
+		'main': false,
+		'serialNo': 836,
+		'label': {
+			'vtr': {
+				'x': - 0.3816,
+				'y': - 0.7554,
+				'z': 0.5327
+			},
+			'orthogVtr': {
+				'x': - 0.8573,
+				'y': 0.5047,
+				'z': 0.1016
+			},
+			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 113.7,
+		'latitude': - 22.33,
+		'magnitude': 4.44,
+		'b_v': 0.52,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2906',
+		'main': false,
+		'serialNo': 837,
+		'label': {
+			'vtr': {
+				'x': - 0.6357,
+				'y': 0.7691,
+				'z': - 0.066
+			},
+			'orthogVtr': {
+				'x': - 0.6765,
+				'y': - 0.5139,
+				'z': 0.5275
+			},
+			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 124.8,
+		'latitude': - 36.71,
+		'magnitude': 4.44,
+		'b_v': 0.22,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3270',
+		'main': false,
 		'serialNo': 838,
 		'label': {
 			'vtr': {
-				'x': - 0.8905,
-				'y': 0.4276,
-				'z': 0.1554
+				'x': - 0.1744,
+				'y': 0.7863,
+				'z': - 0.5928
 			},
 			'orthogVtr': {
-				'x': - 0.1769,
-				'y': - 0.64,
-				'z': 0.7477
+				'x': - 0.8719,
+				'y': 0.1564,
+				'z': 0.464
 			},
 			'minZoom': 2.0825
+		}
+	},
+	{
+		'longitude': 293.74,
+		'latitude': 7.42,
+		'magnitude': 4.45,
+		'b_v': 1.18,
+		'letter': 'mu',
+		'constell': 'Aql',
+		'desigNo': '38',
+		'bsNo': '7429',
+		'main': false,
+		'serialNo': 839,
+		'label': {
+			'vtr': {
+				'x': - 0.7322,
+				'y': - 0.5509,
+				'z': 0.4004
+			},
+			'orthogVtr': {
+				'x': - 0.5518,
+				'y': 0.8245,
+				'z': 0.1254
+			},
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24561,68 +24586,44 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4234',
 		'main': false,
-		'serialNo': 839,
-		'label': {
-			'vtr': {
-				'x': 0.9544,
-				'y': - 0.1354,
-				'z': - 0.2662
-			},
-			'orthogVtr': {
-				'x': - 0.2557,
-				'y': 0.0905,
-				'z': - 0.9625
-			},
-			'minZoom': 2.1017
-		}
-	},
-	{
-		'longitude': 159.07,
-		'latitude': - 57.65,
-		'magnitude': 4.45,
-		'b_v': 1.6,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4159',
-		'main': false,
 		'serialNo': 840,
 		'label': {
 			'vtr': {
-				'x': - 0.7042,
-				'y': 0.5248,
-				'z': - 0.4782
+				'x': 0.9859,
+				'y': - 0.1504,
+				'z': - 0.0733
 			},
 			'orthogVtr': {
-				'x': - 0.5043,
-				'y': 0.1044,
-				'z': 0.8572
+				'x': - 0.0646,
+				'y': 0.0623,
+				'z': - 0.996
 			},
 			'minZoom': 2.1017
 		}
 	},
 	{
-		'longitude': 25.59,
-		'latitude': 5.58,
+		'longitude': 288.8,
+		'latitude': 73.39,
 		'magnitude': 4.45,
-		'b_v': 1.35,
-		'letter': 'nu',
-		'constell': 'Psc',
-		'desigNo': '106',
-		'bsNo': '489',
-		'main': false,
+		'b_v': 1.26,
+		'letter': 'tau',
+		'constell': 'Dra',
+		'desigNo': '60',
+		'bsNo': '7352',
+		'main': true,
 		'serialNo': 841,
 		'label': {
 			'vtr': {
-				'x': - 0.0017,
-				'y': 0.9761,
-				'z': 0.2171
+				'x': 0.9587,
+				'y': - 0.1588,
+				'z': 0.236
 			},
 			'orthogVtr': {
-				'x': - 0.4407,
-				'y': 0.1942,
-				'z': - 0.8764
+				'x': - 0.2692,
+				'y': - 0.2377,
+				'z': 0.9333
 			},
-			'minZoom': 2.1017
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -24638,14 +24639,39 @@ let allStars =
 		'serialNo': 842,
 		'label': {
 			'vtr': {
-				'x': 0.6751,
-				'y': 0,
-				'z': 0.7377
+				'x': 0.6229,
+				'y': 0.7807,
+				'z': - 0.0512
 			},
 			'orthogVtr': {
-				'x': 0.3945,
-				'y': 0.845,
-				'z': - 0.361
+				'x': - 0.4727,
+				'y': 0.3234,
+				'z': - 0.8198
+			},
+			'minZoom': 2.1017
+		}
+	},
+	{
+		'longitude': 129.92,
+		'latitude': 3.28,
+		'magnitude': 4.45,
+		'b_v': 1.22,
+		'letter': 'sigma',
+		'constell': 'Hya',
+		'desigNo': '5',
+		'bsNo': '3418',
+		'main': false,
+		'serialNo': 843,
+		'label': {
+			'vtr': {
+				'x': 0.6945,
+				'y': - 0.3821,
+				'z': - 0.6097
+			},
+			'orthogVtr': {
+				'x': 0.3274,
+				'y': 0.9224,
+				'z': - 0.205
 			},
 			'minZoom': 2.1017
 		}
@@ -24660,17 +24686,17 @@ let allStars =
 		'desigNo': '74',
 		'bsNo': '4368',
 		'main': false,
-		'serialNo': 843,
+		'serialNo': 844,
 		'label': {
 			'vtr': {
-				'x': 0.0488,
-				'y': 0.8297,
-				'z': - 0.5561
-			},
-			'orthogVtr': {
 				'x': - 0.1888,
 				'y': 0.5544,
 				'z': 0.8106
+			},
+			'orthogVtr': {
+				'x': - 0.0488,
+				'y': - 0.8297,
+				'z': 0.5561
 			},
 			'minZoom': 2.1017
 		}
@@ -24685,44 +24711,19 @@ let allStars =
 		'desigNo': '3',
 		'bsNo': '1696',
 		'main': false,
-		'serialNo': 844,
-		'label': {
-			'vtr': {
-				'x': 0.5787,
-				'y': 0.8137,
-				'z': - 0.0543
-			},
-			'orthogVtr': {
-				'x': - 0.791,
-				'y': 0.5437,
-				'z': - 0.2806
-			},
-			'minZoom': 2.1017
-		}
-	},
-	{
-		'longitude': 288.8,
-		'latitude': 73.39,
-		'magnitude': 4.45,
-		'b_v': 1.26,
-		'letter': 'tau',
-		'constell': 'Dra',
-		'desigNo': '60',
-		'bsNo': '7352',
-		'main': true,
 		'serialNo': 845,
 		'label': {
 			'vtr': {
-				'x': 0.077,
-				'y': 0.2641,
-				'z': - 0.9614
+				'x': 0.4132,
+				'y': 0.9042,
+				'z': - 0.108
 			},
 			'orthogVtr': {
-				'x': 0.9928,
-				'y': - 0.1094,
-				'z': 0.0494
+				'x': - 0.8887,
+				'y': 0.3745,
+				'z': - 0.2646
 			},
-			'minZoom': 0.5
+			'minZoom': 2.1017
 		}
 	},
 	{
@@ -24738,39 +24739,14 @@ let allStars =
 		'serialNo': 846,
 		'label': {
 			'vtr': {
-				'x': 0.6289,
-				'y': - 0.7736,
-				'z': - 0.0776
+				'x': 0.7528,
+				'y': - 0.6579,
+				'z': 0.0208
 			},
 			'orthogVtr': {
-				'x': - 0.6972,
-				'y': - 0.5169,
-				'z': - 0.4967
-			},
-			'minZoom': 2.1017
-		}
-	},
-	{
-		'longitude': 293.74,
-		'latitude': 7.42,
-		'magnitude': 4.45,
-		'b_v': 1.18,
-		'letter': 'mu',
-		'constell': 'Aql',
-		'desigNo': '38',
-		'bsNo': '7429',
-		'main': false,
-		'serialNo': 847,
-		'label': {
-			'vtr': {
-				'x': - 0.4653,
-				'y': - 0.8245,
-				'z': 0.322
-			},
-			'orthogVtr': {
-				'x': - 0.79,
-				'y': 0.5509,
-				'z': 0.2691
+				'x': - 0.5611,
+				'y': - 0.6579,
+				'z': - 0.5023
 			},
 			'minZoom': 2.1017
 		}
@@ -24785,17 +24761,42 @@ let allStars =
 		'desigNo': '70',
 		'bsNo': '2199',
 		'main': false,
+		'serialNo': 847,
+		'label': {
+			'vtr': {
+				'x': - 0.5432,
+				'y': 0.8061,
+				'z': 0.2349
+			},
+			'orthogVtr': {
+				'x': - 0.8378,
+				'y': - 0.5386,
+				'z': - 0.0892
+			},
+			'minZoom': 2.1017
+		}
+	},
+	{
+		'longitude': 25.59,
+		'latitude': 5.58,
+		'magnitude': 4.45,
+		'b_v': 1.35,
+		'letter': 'nu',
+		'constell': 'Psc',
+		'desigNo': '106',
+		'bsNo': '489',
+		'main': false,
 		'serialNo': 848,
 		'label': {
 			'vtr': {
-				'x': - 0.6962,
-				'y': 0.6855,
-				'z': 0.213
+				'x': 0.4065,
+				'y': 0.1942,
+				'z': 0.8928
 			},
 			'orthogVtr': {
-				'x': - 0.7158,
-				'y': - 0.6855,
-				'z': - 0.1333
+				'x': - 0.1703,
+				'y': 0.9761,
+				'z': - 0.1348
 			},
 			'minZoom': 2.1017
 		}
@@ -24812,63 +24813,63 @@ let allStars =
 		'serialNo': 849,
 		'label': {
 			'vtr': {
-				'x': 0.5969,
-				'y': - 0.7366,
-				'z': 0.318
+				'x': - 0.3257,
+				'y': - 0.4173,
+				'z': 0.8484
 			},
 			'orthogVtr': {
-				'x': 0.5998,
-				'y': 0.1465,
-				'z': - 0.7866
+				'x': 0.781,
+				'y': - 0.6245,
+				'z': - 0.0072
 			},
 			'minZoom': 2.1017
 		}
 	},
 	{
-		'longitude': 129.92,
-		'latitude': 3.28,
+		'longitude': 159.07,
+		'latitude': - 57.65,
 		'magnitude': 4.45,
-		'b_v': 1.22,
-		'letter': 'sigma',
-		'constell': 'Hya',
-		'desigNo': '5',
-		'bsNo': '3418',
+		'b_v': 1.6,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4159',
 		'main': false,
 		'serialNo': 850,
 		'label': {
 			'vtr': {
-				'x': 0.6173,
-				'y': - 0.5547,
-				'z': - 0.5579
+				'x': 0.0281,
+				'y': 0.2048,
+				'z': - 0.9784
 			},
 			'orthogVtr': {
-				'x': 0.4566,
-				'y': 0.8301,
-				'z': - 0.32
+				'x': - 0.8657,
+				'y': 0.4944,
+				'z': 0.0786
 			},
 			'minZoom': 2.1017
 		}
 	},
 	{
-		'longitude': 137.52,
-		'latitude': 51.53,
+		'longitude': 37.63,
+		'latitude': 67.48,
 		'magnitude': 4.46,
-		'b_v': 0.29,
-		'constell': 'UMa',
-		'desigNo': '15',
-		'bsNo': '3619',
+		'b_v': 0.15,
+		'letter': 'iota',
+		'constell': 'Cas',
+		'desigNo': '',
+		'bsNo': '707',
 		'main': false,
 		'serialNo': 851,
 		'label': {
 			'vtr': {
-				'x': 0.7919,
-				'y': 0.5747,
-				'z': 0.2063
+				'x': - 0.9475,
+				'y': 0.3185,
+				'z': 0.029
 			},
 			'orthogVtr': {
-				'x': - 0.403,
-				'y': 0.2381,
-				'z': 0.8837
+				'x': - 0.1012,
+				'y': - 0.2128,
+				'z': - 0.9718
 			},
 			'minZoom': 2.1212
 		}
@@ -24886,14 +24887,113 @@ let allStars =
 		'serialNo': 852,
 		'label': {
 			'vtr': {
-				'x': - 0.1274,
-				'y': - 0.1797,
-				'z': 0.9754
+				'x': 0.124,
+				'y': - 0.6513,
+				'z': 0.7486
 			},
 			'orthogVtr': {
-				'x': 0.4139,
-				'y': - 0.9034,
-				'z': - 0.1124
+				'x': 0.4149,
+				'y': - 0.6513,
+				'z': - 0.6353
+			},
+			'minZoom': 2.1212
+		}
+	},
+	{
+		'longitude': 247.12,
+		'latitude': - 47.59,
+		'magnitude': 4.46,
+		'b_v': - 0.07,
+		'letter': 'epsilon',
+		'constell': 'Nor',
+		'desigNo': '',
+		'bsNo': '6115',
+		'main': false,
+		'serialNo': 853,
+		'label': {
+			'vtr': {
+				'x': 0.9255,
+				'y': - 0.3747,
+				'z': - 0.0546
+			},
+			'orthogVtr': {
+				'x': - 0.2732,
+				'y': - 0.5608,
+				'z': - 0.7816
+			},
+			'minZoom': 2.1212
+		}
+	},
+	{
+		'longitude': 78.55,
+		'latitude': 2.88,
+		'magnitude': 4.46,
+		'b_v': 1.17,
+		'letter': 'rho',
+		'constell': 'Ori',
+		'desigNo': '17',
+		'bsNo': '1698',
+		'main': false,
+		'serialNo': 854,
+		'label': {
+			'vtr': {
+				'x': - 0.9632,
+				'y': 0.1948,
+				'z': - 0.1851
+			},
+			'orthogVtr': {
+				'x': - 0.1814,
+				'y': - 0.9795,
+				'z': - 0.087
+			},
+			'minZoom': 2.1212
+		}
+	},
+	{
+		'longitude': 343.37,
+		'latitude': - 32.78,
+		'magnitude': 4.46,
+		'b_v': - 0.04,
+		'letter': 'gamma',
+		'constell': 'PsA',
+		'desigNo': '22',
+		'bsNo': '8695',
+		'main': false,
+		'serialNo': 855,
+		'label': {
+			'vtr': {
+				'x': 0.0503,
+				'y': 0.4671,
+				'z': 0.8828
+			},
+			'orthogVtr': {
+				'x': 0.5903,
+				'y': 0.6991,
+				'z': - 0.4035
+			},
+			'minZoom': 2.1212
+		}
+	},
+	{
+		'longitude': 137.52,
+		'latitude': 51.53,
+		'magnitude': 4.46,
+		'b_v': 0.29,
+		'constell': 'UMa',
+		'desigNo': '15',
+		'bsNo': '3619',
+		'main': false,
+		'serialNo': 856,
+		'label': {
+			'vtr': {
+				'x': 0.8858,
+				'y': 0.4399,
+				'z': - 0.1476
+			},
+			'orthogVtr': {
+				'x': - 0.0692,
+				'y': 0.4399,
+				'z': 0.8954
 			},
 			'minZoom': 2.1212
 		}
@@ -24907,7 +25007,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4618',
 		'main': false,
-		'serialNo': 853,
+		'serialNo': 857,
 		'label': {
 			'vtr': {
 				'x': - 0.6653,
@@ -24923,150 +25023,76 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 37.63,
-		'latitude': 67.48,
-		'magnitude': 4.46,
-		'b_v': 0.15,
-		'letter': 'iota',
-		'constell': 'Cas',
-		'desigNo': '',
-		'bsNo': '707',
-		'main': false,
-		'serialNo': 854,
-		'label': {
-			'vtr': {
-				'x': 0.7416,
-				'y': - 0.0747,
-				'z': 0.6667
-			},
-			'orthogVtr': {
-				'x': - 0.5984,
-				'y': 0.3756,
-				'z': 0.7077
-			},
-			'minZoom': 2.1212
-		}
-	},
-	{
-		'longitude': 247.12,
-		'latitude': - 47.59,
-		'magnitude': 4.46,
-		'b_v': - 0.07,
-		'letter': 'epsilon',
-		'constell': 'Nor',
-		'desigNo': '',
-		'bsNo': '6115',
-		'main': false,
-		'serialNo': 855,
-		'label': {
-			'vtr': {
-				'x': 0.8476,
-				'y': 0.1316,
-				'z': 0.514
-			},
-			'orthogVtr': {
-				'x': 0.4613,
-				'y': - 0.6615,
-				'z': - 0.5913
-			},
-			'minZoom': 2.1212
-		}
-	},
-	{
-		'longitude': 343.37,
-		'latitude': - 32.78,
-		'magnitude': 4.46,
-		'b_v': - 0.04,
-		'letter': 'gamma',
-		'constell': 'PsA',
-		'desigNo': '22',
-		'bsNo': '8695',
-		'main': false,
-		'serialNo': 856,
-		'label': {
-			'vtr': {
-				'x': 0.453,
-				'y': 0.8246,
-				'z': 0.3389
-			},
-			'orthogVtr': {
-				'x': 0.3819,
-				'y': 0.164,
-				'z': - 0.9095
-			},
-			'minZoom': 2.1212
-		}
-	},
-	{
-		'longitude': 78.55,
-		'latitude': 2.88,
-		'magnitude': 4.46,
-		'b_v': 1.17,
-		'letter': 'rho',
-		'constell': 'Ori',
-		'desigNo': '17',
-		'bsNo': '1698',
-		'main': false,
-		'serialNo': 857,
-		'label': {
-			'vtr': {
-				'x': - 0.8205,
-				'y': 0.5549,
-				'z': - 0.1377
-			},
-			'orthogVtr': {
-				'x': - 0.5362,
-				'y': - 0.8304,
-				'z': - 0.1512
-			},
-			'minZoom': 2.1212
-		}
-	},
-	{
-		'longitude': 98.46,
-		'latitude': 7.32,
+		'longitude': 218.86,
+		'latitude': 29.67,
 		'magnitude': 4.47,
-		'b_v': 0.02,
-		'constell': 'Mon',
-		'desigNo': '13',
-		'bsNo': '2385',
+		'b_v': 0.36,
+		'letter': 'sigma',
+		'constell': 'Boo',
+		'desigNo': '28',
+		'bsNo': '5447',
 		'main': false,
 		'serialNo': 858,
 		'label': {
 			'vtr': {
-				'x': - 0.9665,
-				'y': 0.1935,
-				'z': 0.1689
+				'x': - 0.5962,
+				'y': - 0.8028,
+				'z': - 0.0111
 			},
 			'orthogVtr': {
-				'x': - 0.2114,
-				'y': - 0.9728,
-				'z': - 0.0949
+				'x': - 0.4322,
+				'y': 0.3325,
+				'z': - 0.8383
 			},
 			'minZoom': 2.1408
 		}
 	},
 	{
-		'longitude': 119.69,
-		'latitude': - 49.29,
+		'longitude': 97.21,
+		'latitude': - 32.59,
 		'magnitude': 4.47,
-		'b_v': - 0.18,
-		'letter': 'V',
-		'constell': 'Pup',
+		'b_v': - 0.17,
+		'letter': 'lambda',
+		'constell': 'CMa',
 		'desigNo': '',
-		'bsNo': '3129',
+		'bsNo': '2361',
 		'main': false,
 		'serialNo': 859,
 		'label': {
 			'vtr': {
-				'x': - 0.6589,
-				'y': - 0.2496,
-				'z': 0.7096
+				'x': - 0.6537,
+				'y': - 0.5958,
+				'z': 0.4666
 			},
 			'orthogVtr': {
-				'x': 0.6793,
-				'y': - 0.6026,
-				'z': 0.4188
+				'x': 0.7493,
+				'y': - 0.5958,
+				'z': 0.2891
+			},
+			'minZoom': 2.1408
+		}
+	},
+	{
+		'longitude': 318.83,
+		'latitude': 10.08,
+		'magnitude': 4.47,
+		'b_v': 0.53,
+		'letter': 'delta',
+		'constell': 'Equ',
+		'desigNo': '7',
+		'bsNo': '8123',
+		'main': false,
+		'serialNo': 860,
+		'label': {
+			'vtr': {
+				'x': 0.6583,
+				'y': 0,
+				'z': - 0.7528
+			},
+			'orthogVtr': {
+				'x': 0.1318,
+				'y': - 0.9846,
+				'z': 0.1152
 			},
 			'minZoom': 2.1408
 		}
@@ -25081,17 +25107,17 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '818',
 		'main': false,
-		'serialNo': 860,
+		'serialNo': 861,
 		'label': {
 			'vtr': {
-				'x': - 0.521,
-				'y': 0.3629,
-				'z': - 0.7726
+				'x': - 0.4187,
+				'y': 0.5269,
+				'z': - 0.7397
 			},
 			'orthogVtr': {
-				'x': - 0.4731,
-				'y': - 0.8761,
-				'z': - 0.0925
+				'x': - 0.5656,
+				'y': - 0.7885,
+				'z': - 0.2415
 			},
 			'minZoom': 2.1408
 		}
@@ -25106,7 +25132,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8411',
 		'main': false,
-		'serialNo': 861,
+		'serialNo': 862,
 		'label': {
 			'vtr': {
 				'x': - 0.651,
@@ -25122,56 +25148,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 318.83,
-		'latitude': 10.08,
-		'magnitude': 4.47,
-		'b_v': 0.53,
-		'letter': 'delta',
-		'constell': 'Equ',
-		'desigNo': '7',
-		'bsNo': '8123',
-		'main': false,
-		'serialNo': 862,
-		'label': {
-			'vtr': {
-				'x': 0.5578,
-				'y': 0.3768,
-				'z': - 0.7396
-			},
-			'orthogVtr': {
-				'x': 0.3736,
-				'y': - 0.9096,
-				'z': - 0.1816
-			},
-			'minZoom': 2.1408
-		}
-	},
-	{
-		'longitude': 97.21,
-		'latitude': - 32.59,
-		'magnitude': 4.47,
-		'b_v': - 0.17,
-		'letter': 'lambda',
-		'constell': 'CMa',
-		'desigNo': '',
-		'bsNo': '2361',
-		'main': false,
-		'serialNo': 863,
-		'label': {
-			'vtr': {
-				'x': - 0.495,
-				'y': - 0.7006,
-				'z': 0.514
-			},
-			'orthogVtr': {
-				'x': 0.8625,
-				'y': - 0.4681,
-				'z': 0.1925
-			},
-			'minZoom': 2.1408
-		}
-	},
-	{
 		'longitude': 141.42,
 		'latitude': 26.11,
 		'magnitude': 4.47,
@@ -25181,17 +25157,115 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '3731',
 		'main': false,
+		'serialNo': 863,
+		'label': {
+			'vtr': {
+				'x': 0.0792,
+				'y': 0.8296,
+				'z': 0.5527
+			},
+			'orthogVtr': {
+				'x': - 0.7078,
+				'y': - 0.3436,
+				'z': 0.6172
+			},
+			'minZoom': 2.1408
+		}
+	},
+	{
+		'longitude': 224.53,
+		'latitude': - 4.42,
+		'magnitude': 4.47,
+		'b_v': 0.32,
+		'constell': 'Lib',
+		'desigNo': '16',
+		'bsNo': '5570',
+		'main': false,
 		'serialNo': 864,
 		'label': {
 			'vtr': {
-				'x': - 0.0604,
-				'y': 0.7466,
-				'z': 0.6625
+				'x': 0.5526,
+				'y': 0.5539,
+				'z': 0.6228
 			},
 			'orthogVtr': {
-				'x': - 0.7096,
-				'y': - 0.4989,
-				'z': 0.4975
+				'x': 0.4353,
+				'y': - 0.829,
+				'z': 0.3511
+			},
+			'minZoom': 2.1408
+		}
+	},
+	{
+		'longitude': 98.46,
+		'latitude': 7.32,
+		'magnitude': 4.47,
+		'b_v': 0.02,
+		'constell': 'Mon',
+		'desigNo': '13',
+		'bsNo': '2385',
+		'main': false,
+		'serialNo': 865,
+		'label': {
+			'vtr': {
+				'x': - 0.5651,
+				'y': - 0.8247,
+				'z': - 0.0231
+			},
+			'orthogVtr': {
+				'x': 0.812,
+				'y': - 0.551,
+				'z': - 0.1923
+			},
+			'minZoom': 2.1408
+		}
+	},
+	{
+		'longitude': 74.86,
+		'latitude': 1.74,
+		'magnitude': 4.47,
+		'b_v': 1.37,
+		'letter': 'pi^6',
+		'constell': 'Ori',
+		'desigNo': '10',
+		'bsNo': '1601',
+		'main': true,
+		'serialNo': 866,
+		'label': {
+			'vtr': {
+				'x': 0.0079,
+				'y': - 0.9995,
+				'z': - 0.0293
+			},
+			'orthogVtr': {
+				'x': 0.9653,
+				'y': 0,
+				'z': 0.2612
+			},
+			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 119.69,
+		'latitude': - 49.29,
+		'magnitude': 4.47,
+		'b_v': - 0.18,
+		'letter': 'V',
+		'constell': 'Pup',
+		'desigNo': '',
+		'bsNo': '3129',
+		'main': false,
+		'serialNo': 867,
+		'label': {
+			'vtr': {
+				'x': 0.6793,
+				'y': - 0.6026,
+				'z': 0.4188
+			},
+			'orthogVtr': {
+				'x': 0.6589,
+				'y': 0.2496,
+				'z': - 0.7096
 			},
 			'minZoom': 2.1408
 		}
@@ -25205,7 +25279,7 @@ let allStars =
 		'desigNo': '26',
 		'bsNo': '3799',
 		'main': false,
-		'serialNo': 865,
+		'serialNo': 868,
 		'label': {
 			'vtr': {
 				'x': 0.2033,
@@ -25221,26 +25295,49 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 218.86,
-		'latitude': 29.67,
+		'longitude': 50.35,
+		'latitude': 29.11,
 		'magnitude': 4.47,
-		'b_v': 0.36,
-		'letter': 'sigma',
-		'constell': 'Boo',
-		'desigNo': '28',
-		'bsNo': '5447',
+		'b_v': 1.56,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '999',
 		'main': false,
-		'serialNo': 866,
+		'serialNo': 869,
 		'label': {
 			'vtr': {
-				'x': - 0.7358,
-				'y': - 0.4827,
-				'z': - 0.4749
+				'x': 0.7639,
+				'y': - 0.6178,
+				'z': 0.1863
 			},
 			'orthogVtr': {
-				'x': - 0.0281,
-				'y': 0.7225,
-				'z': - 0.6908
+				'x': 0.3249,
+				'y': 0.6178,
+				'z': 0.7161
+			},
+			'minZoom': 2.1408
+		}
+	},
+	{
+		'longitude': 136.3,
+		'latitude': - 72.67,
+		'magnitude': 4.47,
+		'b_v': 0.61,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3643',
+		'main': false,
+		'serialNo': 870,
+		'label': {
+			'vtr': {
+				'x': - 0.19,
+				'y': 0.2477,
+				'z': - 0.95
+			},
+			'orthogVtr': {
+				'x': - 0.9579,
+				'y': 0.1655,
+				'z': 0.2347
 			},
 			'minZoom': 2.1408
 		}
@@ -25254,7 +25351,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4546',
 		'main': false,
-		'serialNo': 867,
+		'serialNo': 871,
 		'label': {
 			'vtr': {
 				'x': - 0.5711,
@@ -25270,128 +25367,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 74.86,
-		'latitude': 1.74,
-		'magnitude': 4.47,
-		'b_v': 1.37,
-		'letter': 'pi^6',
-		'constell': 'Ori',
-		'desigNo': '10',
-		'bsNo': '1601',
-		'main': true,
-		'serialNo': 868,
-		'label': {
-			'vtr': {
-				'x': - 0.1805,
-				'y': - 0.9803,
-				'z': - 0.0797
-			},
-			'orthogVtr': {
-				'x': 0.9483,
-				'y': - 0.195,
-				'z': 0.2504
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 224.53,
-		'latitude': - 4.42,
-		'magnitude': 4.47,
-		'b_v': 0.32,
-		'constell': 'Lib',
-		'desigNo': '16',
-		'bsNo': '5570',
-		'main': false,
-		'serialNo': 869,
-		'label': {
-			'vtr': {
-				'x': 0.0829,
-				'y': 0.9779,
-				'z': 0.1921
-			},
-			'orthogVtr': {
-				'x': 0.6985,
-				'y': - 0.1945,
-				'z': 0.6886
-			},
-			'minZoom': 2.1408
-		}
-	},
-	{
-		'longitude': 50.35,
-		'latitude': 29.11,
-		'magnitude': 4.47,
-		'b_v': 1.56,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '999',
-		'main': false,
-		'serialNo': 870,
-		'label': {
-			'vtr': {
-				'x': 0.8127,
-				'y': - 0.4854,
-				'z': 0.3225
-			},
-			'orthogVtr': {
-				'x': 0.1697,
-				'y': 0.7264,
-				'z': 0.666
-			},
-			'minZoom': 2.1408
-		}
-	},
-	{
-		'longitude': 136.3,
-		'latitude': - 72.67,
-		'magnitude': 4.47,
-		'b_v': 0.61,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3643',
-		'main': false,
-		'serialNo': 871,
-		'label': {
-			'vtr': {
-				'x': 0.6909,
-				'y': 0,
-				'z': - 0.723
-			},
-			'orthogVtr': {
-				'x': - 0.6901,
-				'y': 0.2979,
-				'z': - 0.6595
-			},
-			'minZoom': 2.1408
-		}
-	},
-	{
-		'longitude': 246.28,
-		'latitude': - 20.08,
-		'magnitude': 4.48,
-		'b_v': 1,
-		'letter': 'psi',
-		'constell': 'Oph',
-		'desigNo': '4',
-		'bsNo': '6104',
-		'main': false,
-		'serialNo': 872,
-		'label': {
-			'vtr': {
-				'x': 0.478,
-				'y': - 0.8677,
-				'z': - 0.1365
-			},
-			'orthogVtr': {
-				'x': - 0.793,
-				'y': - 0.3594,
-				'z': - 0.4919
-			},
-			'minZoom': 2.1606
-		}
-	},
-	{
 		'longitude': 346.9,
 		'latitude': - 23.65,
 		'magnitude': 4.48,
@@ -25400,17 +25375,42 @@ let allStars =
 		'desigNo': '86',
 		'bsNo': '8789',
 		'main': false,
+		'serialNo': 872,
+		'label': {
+			'vtr': {
+				'x': - 0.2985,
+				'y': - 0.1787,
+				'z': 0.9375
+			},
+			'orthogVtr': {
+				'x': 0.339,
+				'y': 0.8984,
+				'z': 0.2792
+			},
+			'minZoom': 2.1606
+		}
+	},
+	{
+		'longitude': 11.43,
+		'latitude': 48.38,
+		'magnitude': 4.48,
+		'b_v': - 0.07,
+		'letter': 'omicron',
+		'constell': 'Cas',
+		'desigNo': '22',
+		'bsNo': '193',
+		'main': false,
 		'serialNo': 873,
 		'label': {
 			'vtr': {
-				'x': - 0.3589,
-				'y': - 0.3505,
-				'z': 0.865
+				'x': 0.6583,
+				'y': - 0.4697,
+				'z': 0.5883
 			},
 			'orthogVtr': {
-				'x': 0.2742,
-				'y': 0.8463,
-				'z': 0.4567
+				'x': - 0.378,
+				'y': 0.4697,
+				'z': 0.7978
 			},
 			'minZoom': 2.1606
 		}
@@ -25428,39 +25428,63 @@ let allStars =
 		'serialNo': 874,
 		'label': {
 			'vtr': {
-				'x': 0.1999,
-				'y': - 0.4706,
-				'z': - 0.8594
+				'x': 0.5137,
+				'y': 0.1949,
+				'z': 0.8356
 			},
 			'orthogVtr': {
-				'x': - 0.9264,
-				'y': 0.1949,
-				'z': - 0.3223
+				'x': 0.7964,
+				'y': - 0.4706,
+				'z': - 0.3798
 			},
 			'minZoom': 2.1606
 		}
 	},
 	{
-		'longitude': 11.43,
-		'latitude': 48.38,
+		'longitude': 102.19,
+		'latitude': 2.39,
 		'magnitude': 4.48,
-		'b_v': - 0.07,
-		'letter': 'omicron',
-		'constell': 'Cas',
-		'desigNo': '22',
-		'bsNo': '193',
+		'b_v': 1.1,
+		'constell': 'Mon',
+		'desigNo': '18',
+		'bsNo': '2506',
 		'main': false,
 		'serialNo': 875,
 		'label': {
 			'vtr': {
-				'x': 0.5719,
-				'y': - 0.369,
-				'z': 0.7327
+				'x': - 0.3822,
+				'y': - 0.9231,
+				'z': 0.0431
 			},
 			'orthogVtr': {
-				'x': - 0.4992,
-				'y': 0.5523,
-				'z': 0.6677
+				'x': 0.8997,
+				'y': - 0.3824,
+				'z': - 0.2107
+			},
+			'minZoom': 2.1606
+		}
+	},
+	{
+		'longitude': 246.28,
+		'latitude': - 20.08,
+		'magnitude': 4.48,
+		'b_v': 1,
+		'letter': 'psi',
+		'constell': 'Oph',
+		'desigNo': '4',
+		'bsNo': '6104',
+		'main': false,
+		'serialNo': 876,
+		'label': {
+			'vtr': {
+				'x': 0.6235,
+				'y': - 0.7809,
+				'z': - 0.0379
+			},
+			'orthogVtr': {
+				'x': - 0.6845,
+				'y': - 0.5218,
+				'z': - 0.5091
 			},
 			'minZoom': 2.1606
 		}
@@ -25475,66 +25499,17 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '8773',
 		'main': false,
-		'serialNo': 876,
-		'label': {
-			'vtr': {
-				'x': 0.0184,
-				'y': - 0.9785,
-				'z': 0.2054
-			},
-			'orthogVtr': {
-				'x': - 0.247,
-				'y': 0.1946,
-				'z': 0.9493
-			},
-			'minZoom': 2.1606
-		}
-	},
-	{
-		'longitude': 66.84,
-		'latitude': 15.66,
-		'magnitude': 4.48,
-		'b_v': 0.26,
-		'letter': 'v777',
-		'constell': 'Tau',
-		'desigNo': '71',
-		'bsNo': '1394',
-		'main': false,
 		'serialNo': 877,
 		'label': {
 			'vtr': {
-				'x': - 0.0752,
-				'y': - 0.9444,
-				'z': - 0.3201
+				'x': - 0.0302,
+				'y': - 0.9217,
+				'z': 0.3867
 			},
 			'orthogVtr': {
-				'x': 0.9225,
-				'y': - 0.1878,
-				'z': 0.3373
-			},
-			'minZoom': 2.3
-		}
-	},
-	{
-		'longitude': 102.19,
-		'latitude': 2.39,
-		'magnitude': 4.48,
-		'b_v': 1.1,
-		'constell': 'Mon',
-		'desigNo': '18',
-		'bsNo': '2506',
-		'main': false,
-		'serialNo': 878,
-		'label': {
-			'vtr': {
-				'x': - 0.957,
-				'y': 0.1949,
-				'z': 0.215
-			},
-			'orthogVtr': {
-				'x': - 0.1993,
-				'y': - 0.9799,
-				'z': 0.0012
+				'x': - 0.2459,
+				'y': 0.3818,
+				'z': 0.8909
 			},
 			'minZoom': 2.1606
 		}
@@ -25549,167 +25524,44 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '3981',
 		'main': false,
-		'serialNo': 879,
+		'serialNo': 878,
 		'label': {
 			'vtr': {
-				'x': 0.1719,
-				'y': 0.9238,
-				'z': - 0.342
+				'x': 0.084,
+				'y': 0.9808,
+				'z': - 0.1763
 			},
 			'orthogVtr': {
-				'x': - 0.4335,
-				'y': 0.3827,
-				'z': 0.8159
+				'x': - 0.4587,
+				'y': 0.1951,
+				'z': 0.8669
 			},
 			'minZoom': 2.1606
 		}
 	},
 	{
-		'longitude': 355.74,
-		'latitude': 1.88,
-		'magnitude': 4.49,
-		'b_v': 0.2,
-		'letter': 'lambda',
-		'constell': 'Psc',
-		'desigNo': '18',
-		'bsNo': '8984',
+		'longitude': 66.84,
+		'latitude': 15.66,
+		'magnitude': 4.48,
+		'b_v': 0.26,
+		'letter': 'v777',
+		'constell': 'Tau',
+		'desigNo': '71',
+		'bsNo': '1394',
 		'main': false,
-		'serialNo': 880,
+		'serialNo': 879,
 		'label': {
 			'vtr': {
-				'x': 0.0141,
-				'y': 0.831,
-				'z': - 0.5561
+				'x': 0.1062,
+				'y': - 0.9629,
+				'z': - 0.2482
 			},
 			'orthogVtr': {
-				'x': 0.0799,
-				'y': - 0.5553,
-				'z': - 0.8278
-			},
-			'minZoom': 2.1806
-		}
-	},
-	{
-		'longitude': 0.2,
-		'latitude': - 65.48,
-		'magnitude': 4.49,
-		'b_v': - 0.08,
-		'letter': 'epsilon',
-		'constell': 'Tuc',
-		'desigNo': '',
-		'bsNo': '9076',
-		'main': false,
-		'serialNo': 881,
-		'label': {
-			'vtr': {
-				'x': - 0.9098,
-				'y': - 0.415,
-				'z': 0.0032
-			},
-			'orthogVtr': {
-				'x': 0.0035,
+				'x': 0.9194,
 				'y': 0,
-				'z': 1
+				'z': 0.3933
 			},
-			'minZoom': 2.1806
-		}
-	},
-	{
-		'longitude': 152.11,
-		'latitude': 35.16,
-		'magnitude': 4.49,
-		'b_v': 0.19,
-		'constell': 'LMi',
-		'desigNo': '21',
-		'bsNo': '3974',
-		'main': false,
-		'serialNo': 882,
-		'label': {
-			'vtr': {
-				'x': 0.5581,
-				'y': 0.1595,
-				'z': - 0.8143
-			},
-			'orthogVtr': {
-				'x': 0.4079,
-				'y': 0.8018,
-				'z': 0.4366
-			},
-			'minZoom': 2.1806
-		}
-	},
-	{
-		'longitude': 118.32,
-		'latitude': - 38.91,
-		'magnitude': 4.49,
-		'b_v': - 0.19,
-		'letter': 'QZ',
-		'constell': 'Pup',
-		'desigNo': '',
-		'bsNo': '3084',
-		'main': false,
-		'serialNo': 883,
-		'label': {
-			'vtr': {
-				'x': - 0.8332,
-				'y': 0.5502,
-				'z': - 0.0555
-			},
-			'orthogVtr': {
-				'x': - 0.4118,
-				'y': - 0.5502,
-				'z': 0.7264
-			},
-			'minZoom': 2.1806
-		}
-	},
-	{
-		'longitude': 317.04,
-		'latitude': - 24.93,
-		'magnitude': 4.49,
-		'b_v': 1.6,
-		'constell': 'Cap',
-		'desigNo': '24',
-		'bsNo': '8080',
-		'main': false,
-		'serialNo': 884,
-		'label': {
-			'vtr': {
-				'x': - 0.2638,
-				'y': 0.6412,
-				'z': 0.7206
-			},
-			'orthogVtr': {
-				'x': 0.7,
-				'y': 0.6412,
-				'z': - 0.3144
-			},
-			'minZoom': 2.1806
-		}
-	},
-	{
-		'longitude': 108.27,
-		'latitude': - 46.79,
-		'magnitude': 4.49,
-		'b_v': 0.32,
-		'letter': 'QW',
-		'constell': 'Pup',
-		'desigNo': '',
-		'bsNo': '2740',
-		'main': false,
-		'serialNo': 885,
-		'label': {
-			'vtr': {
-				'x': 0.9165,
-				'y': - 0.3804,
-				'z': 0.1239
-			},
-			'orthogVtr': {
-				'x': 0.3376,
-				'y': 0.5693,
-				'z': - 0.7496
-			},
-			'minZoom': 2.1806
+			'minZoom': 2.7
 		}
 	},
 	{
@@ -25722,7 +25574,7 @@ let allStars =
 		'desigNo': '105',
 		'bsNo': '8988',
 		'main': false,
-		'serialNo': 886,
+		'serialNo': 880,
 		'label': {
 			'vtr': {
 				'x': 0.1976,
@@ -25738,6 +25590,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 317.04,
+		'latitude': - 24.93,
+		'magnitude': 4.49,
+		'b_v': 1.6,
+		'constell': 'Cap',
+		'desigNo': '24',
+		'bsNo': '8080',
+		'main': false,
+		'serialNo': 881,
+		'label': {
+			'vtr': {
+				'x': 0.4355,
+				'y': 0.8894,
+				'z': 0.139
+			},
+			'orthogVtr': {
+				'x': 0.6082,
+				'y': - 0.1769,
+				'z': - 0.7738
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
 		'longitude': 294.23,
 		'latitude': 50.26,
 		'magnitude': 4.49,
@@ -25747,7 +25623,7 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '7469',
 		'main': false,
-		'serialNo': 887,
+		'serialNo': 882,
 		'label': {
 			'vtr': {
 				'x': - 0.9119,
@@ -25772,7 +25648,7 @@ let allStars =
 		'desigNo': '50',
 		'bsNo': '1453',
 		'main': false,
-		'serialNo': 888,
+		'serialNo': 883,
 		'label': {
 			'vtr': {
 				'x': 0.9307,
@@ -25796,42 +25672,166 @@ let allStars =
 		'desigNo': '30',
 		'bsNo': '2478',
 		'main': false,
-		'serialNo': 889,
+		'serialNo': 884,
 		'label': {
 			'vtr': {
-				'x': 0.725,
-				'y': 0.6884,
-				'z': 0.0207
+				'x': 0.8403,
+				'y': 0.5409,
+				'z': - 0.0375
 			},
 			'orthogVtr': {
-				'x': - 0.662,
-				'y': 0.6884,
-				'z': 0.2963
+				'x': - 0.5079,
+				'y': 0.8095,
+				'z': 0.2947
 			},
 			'minZoom': 2.1806
 		}
 	},
 	{
-		'longitude': 177.22,
-		'latitude': 20.12,
+		'longitude': 152.11,
+		'latitude': 35.16,
+		'magnitude': 4.49,
+		'b_v': 0.19,
+		'constell': 'LMi',
+		'desigNo': '21',
+		'bsNo': '3974',
+		'main': false,
+		'serialNo': 885,
+		'label': {
+			'vtr': {
+				'x': 0.4678,
+				'y': 0,
+				'z': - 0.8838
+			},
+			'orthogVtr': {
+				'x': 0.509,
+				'y': 0.8175,
+				'z': 0.2694
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
+		'longitude': 355.74,
+		'latitude': 1.88,
+		'magnitude': 4.49,
+		'b_v': 0.2,
+		'letter': 'lambda',
+		'constell': 'Psc',
+		'desigNo': '18',
+		'bsNo': '8984',
+		'main': false,
+		'serialNo': 886,
+		'label': {
+			'vtr': {
+				'x': 0.0436,
+				'y': 0.5553,
+				'z': - 0.8305
+			},
+			'orthogVtr': {
+				'x': 0.0685,
+				'y': - 0.831,
+				'z': - 0.552
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
+		'longitude': 108.27,
+		'latitude': - 46.79,
+		'magnitude': 4.49,
+		'b_v': 0.32,
+		'letter': 'QW',
+		'constell': 'Pup',
+		'desigNo': '',
+		'bsNo': '2740',
+		'main': false,
+		'serialNo': 887,
+		'label': {
+			'vtr': {
+				'x': 0.833,
+				'y': - 0.4841,
+				'z': 0.2677
+			},
+			'orthogVtr': {
+				'x': 0.5099,
+				'y': 0.4841,
+				'z': - 0.7111
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
+		'longitude': 118.32,
+		'latitude': - 38.91,
+		'magnitude': 4.49,
+		'b_v': - 0.19,
+		'letter': 'QZ',
+		'constell': 'Pup',
+		'desigNo': '',
+		'bsNo': '3084',
+		'main': false,
+		'serialNo': 888,
+		'label': {
+			'vtr': {
+				'x': - 0.464,
+				'y': 0.7632,
+				'z': - 0.4497
+			},
+			'orthogVtr': {
+				'x': - 0.8053,
+				'y': - 0.1518,
+				'z': 0.5732
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
+		'longitude': 0.2,
+		'latitude': - 65.48,
+		'magnitude': 4.49,
+		'b_v': - 0.08,
+		'letter': 'epsilon',
+		'constell': 'Tuc',
+		'desigNo': '',
+		'bsNo': '9076',
+		'main': false,
+		'serialNo': 889,
+		'label': {
+			'vtr': {
+				'x': 0.7584,
+				'y': 0.3451,
+				'z': 0.5529
+			},
+			'orthogVtr': {
+				'x': 0.5026,
+				'y': 0.2306,
+				'z': - 0.8332
+			},
+			'minZoom': 2.1806
+		}
+	},
+	{
+		'longitude': 317.64,
+		'latitude': - 11.3,
 		'magnitude': 4.5,
-		'b_v': 0.55,
-		'letter': 'DQ',
-		'constell': 'Leo',
-		'desigNo': '93',
-		'bsNo': '4527',
+		'b_v': 0.93,
+		'letter': 'nu',
+		'constell': 'Aqr',
+		'desigNo': '13',
+		'bsNo': '8093',
 		'main': false,
 		'serialNo': 890,
 		'label': {
 			'vtr': {
-				'x': - 0.1146,
-				'y': - 0.1832,
-				'z': 0.9764
+				'x': 0.0106,
+				'y': 0.9618,
+				'z': 0.2736
 			},
 			'orthogVtr': {
-				'x': - 0.3275,
-				'y': - 0.9209,
-				'z': - 0.2112
+				'x': 0.6891,
+				'y': 0.1913,
+				'z': - 0.699
 			},
 			'minZoom': 2.2008
 		}
@@ -25849,14 +25849,38 @@ let allStars =
 		'serialNo': 891,
 		'label': {
 			'vtr': {
-				'x': - 0.3937,
-				'y': 0.1862,
-				'z': - 0.9002
+				'x': - 0.1332,
+				'y': 0.6749,
+				'z': - 0.7258
 			},
 			'orthogVtr': {
-				'x': 0.3495,
-				'y': 0.9361,
-				'z': 0.0408
+				'x': 0.5093,
+				'y': 0.6749,
+				'z': 0.534
+			},
+			'minZoom': 2.2008
+		}
+	},
+	{
+		'longitude': 322.43,
+		'latitude': - 21.73,
+		'magnitude': 4.5,
+		'b_v': 0.89,
+		'constell': 'Cap',
+		'desigNo': '36',
+		'bsNo': '8213',
+		'main': false,
+		'serialNo': 892,
+		'label': {
+			'vtr': {
+				'x': - 0.0948,
+				'y': 0.7724,
+				'z': 0.628
+			},
+			'orthogVtr': {
+				'x': 0.67,
+				'y': 0.5161,
+				'z': - 0.5336
 			},
 			'minZoom': 2.2008
 		}
@@ -25871,66 +25895,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3498',
 		'main': false,
-		'serialNo': 892,
-		'label': {
-			'vtr': {
-				'x': 0.7456,
-				'y': 0,
-				'z': - 0.6664
-			},
-			'orthogVtr': {
-				'x': - 0.5578,
-				'y': 0.5471,
-				'z': - 0.6241
-			},
-			'minZoom': 2.2008
-		}
-	},
-	{
-		'longitude': 322.43,
-		'latitude': - 21.73,
-		'magnitude': 4.5,
-		'b_v': 0.89,
-		'constell': 'Cap',
-		'desigNo': '36',
-		'bsNo': '8213',
-		'main': false,
 		'serialNo': 893,
 		'label': {
 			'vtr': {
-				'x': - 0.2236,
-				'y': 0.6569,
-				'z': 0.7201
+				'x': 0.878,
+				'y': - 0.4549,
+				'z': 0.1487
 			},
 			'orthogVtr': {
-				'x': 0.6386,
-				'y': 0.6569,
-				'z': - 0.4008
+				'x': 0.31,
+				'y': 0.304,
+				'z': - 0.9008
 			},
 			'minZoom': 2.2008
 		}
 	},
 	{
-		'longitude': 317.64,
-		'latitude': - 11.3,
+		'longitude': 340.32,
+		'latitude': 44.37,
 		'magnitude': 4.5,
-		'b_v': 0.93,
-		'letter': 'nu',
-		'constell': 'Aqr',
-		'desigNo': '13',
-		'bsNo': '8093',
+		'b_v': 1.32,
+		'constell': 'Lac',
+		'desigNo': '11',
+		'bsNo': '8632',
 		'main': false,
 		'serialNo': 894,
 		'label': {
 			'vtr': {
-				'x': 0.6779,
-				'y': 0.3753,
-				'z': - 0.6322
+				'x': 0.3368,
+				'y': 0,
+				'z': - 0.9416
 			},
 			'orthogVtr': {
-				'x': 0.1241,
-				'y': - 0.906,
-				'z': - 0.4048
+				'x': 0.6584,
+				'y': - 0.7148,
+				'z': 0.2355
+			},
+			'minZoom': 2.2008
+		}
+	},
+	{
+		'longitude': 177.22,
+		'latitude': 20.12,
+		'magnitude': 4.5,
+		'b_v': 0.55,
+		'letter': 'DQ',
+		'constell': 'Leo',
+		'desigNo': '93',
+		'bsNo': '4527',
+		'main': false,
+		'serialNo': 895,
+		'label': {
+			'vtr': {
+				'x': 0.0195,
+				'y': 0.1832,
+				'z': 0.9829
+			},
+			'orthogVtr': {
+				'x': - 0.3464,
+				'y': - 0.9209,
+				'z': 0.1785
 			},
 			'minZoom': 2.2008
 		}
@@ -25945,17 +25969,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2042',
 		'main': false,
-		'serialNo': 895,
+		'serialNo': 896,
 		'label': {
 			'vtr': {
-				'x': 0.9991,
-				'y': 0,
-				'z': 0.0429
+				'x': 0.8109,
+				'y': - 0.3094,
+				'z': 0.4967
 			},
 			'orthogVtr': {
-				'x': 0.0357,
-				'y': 0.5569,
-				'z': - 0.8298
+				'x': 0.5847,
+				'y': 0.463,
+				'z': - 0.6661
 			},
 			'minZoom': 2.2008
 		}
@@ -25970,65 +25994,17 @@ let allStars =
 		'desigNo': '14',
 		'bsNo': '8431',
 		'main': false,
-		'serialNo': 896,
-		'label': {
-			'vtr': {
-				'x': 0.1422,
-				'y': 0.6981,
-				'z': 0.7017
-			},
-			'orthogVtr': {
-				'x': 0.6532,
-				'y': 0.4665,
-				'z': - 0.5965
-			},
-			'minZoom': 2.2008
-		}
-	},
-	{
-		'longitude': 340.32,
-		'latitude': 44.37,
-		'magnitude': 4.5,
-		'b_v': 1.32,
-		'constell': 'Lac',
-		'desigNo': '11',
-		'bsNo': '8632',
-		'main': false,
 		'serialNo': 897,
 		'label': {
 			'vtr': {
-				'x': - 0.5801,
-				'y': 0.7011,
-				'z': - 0.4147
+				'x': 0.0121,
+				'y': 0.5937,
+				'z': 0.8046
 			},
 			'orthogVtr': {
-				'x': 0.4588,
-				'y': - 0.1395,
-				'z': - 0.8776
-			},
-			'minZoom': 2.2008
-		}
-	},
-	{
-		'longitude': 333.66,
-		'latitude': 39.8,
-		'magnitude': 4.5,
-		'b_v': 1.39,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8485',
-		'main': false,
-		'serialNo': 898,
-		'label': {
-			'vtr': {
-				'x': 0.7235,
-				'y': - 0.6388,
-				'z': - 0.2617
-			},
-			'orthogVtr': {
-				'x': - 0.0502,
-				'y': - 0.4268,
-				'z': 0.9029
+				'x': 0.6684,
+				'y': 0.5937,
+				'z': - 0.4481
 			},
 			'minZoom': 2.2008
 		}
@@ -26043,92 +26019,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1264',
 		'main': false,
-		'serialNo': 899,
+		'serialNo': 898,
 		'label': {
 			'vtr': {
-				'x': 0.6338,
-				'y': - 0.1787,
-				'z': 0.7526
+				'x': 0.4777,
+				'y': - 0.2595,
+				'z': 0.8394
 			},
 			'orthogVtr': {
-				'x': 0.7379,
-				'y': 0.4315,
-				'z': - 0.519
+				'x': 0.8474,
+				'y': 0.3883,
+				'z': - 0.3622
 			},
 			'minZoom': 2.2008
 		}
 	},
 	{
-		'longitude': 311.33,
-		'latitude': - 51.86,
-		'magnitude': 4.51,
-		'b_v': 0.28,
-		'letter': 'eta',
-		'constell': 'Ind',
+		'longitude': 333.66,
+		'latitude': 39.8,
+		'magnitude': 4.5,
+		'b_v': 1.39,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '7920',
+		'bsNo': '8485',
+		'main': false,
+		'serialNo': 899,
+		'label': {
+			'vtr': {
+				'x': - 0.3233,
+				'y': - 0.1499,
+				'z': 0.9344
+			},
+			'orthogVtr': {
+				'x': - 0.6492,
+				'y': 0.7535,
+				'z': - 0.1037
+			},
+			'minZoom': 2.2008
+		}
+	},
+	{
+		'longitude': 4.81,
+		'latitude': 36.88,
+		'magnitude': 4.51,
+		'b_v': 0.05,
+		'letter': 'sigma',
+		'constell': 'And',
+		'desigNo': '25',
+		'bsNo': '68',
 		'main': false,
 		'serialNo': 900,
 		'label': {
 			'vtr': {
-				'x': 0.9129,
-				'y': 0.3431,
-				'z': - 0.221
+				'x': 0.5438,
+				'y': - 0.6651,
+				'z': 0.5118
 			},
 			'orthogVtr': {
-				'x': - 0.0147,
-				'y': - 0.5135,
-				'z': - 0.858
-			},
-			'minZoom': 2.2211
-		}
-	},
-	{
-		'longitude': 18.16,
-		'latitude': 30.18,
-		'magnitude': 4.51,
-		'b_v': 1.09,
-		'letter': 'tau',
-		'constell': 'Psc',
-		'desigNo': '83',
-		'bsNo': '352',
-		'main': false,
-		'serialNo': 901,
-		'label': {
-			'vtr': {
-				'x': - 0.2125,
-				'y': - 0.1686,
-				'z': - 0.9625
-			},
-			'orthogVtr': {
-				'x': 0.5293,
-				'y': - 0.8478,
-				'z': 0.0317
-			},
-			'minZoom': 2.2211
-		}
-	},
-	{
-		'longitude': 337.14,
-		'latitude': - 64.88,
-		'magnitude': 4.51,
-		'b_v': - 0.03,
-		'letter': 'delta',
-		'constell': 'Tuc',
-		'desigNo': '',
-		'bsNo': '8540',
-		'main': false,
-		'serialNo': 902,
-		'label': {
-			'vtr': {
-				'x': - 0.3885,
-				'y': 0,
-				'z': 0.9215
-			},
-			'orthogVtr': {
-				'x': 0.8343,
-				'y': 0.4245,
-				'z': 0.3517
+				'x': - 0.2625,
+				'y': 0.4444,
+				'z': 0.8565
 			},
 			'minZoom': 2.2211
 		}
@@ -26143,7 +26093,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3765',
 		'main': false,
-		'serialNo': 903,
+		'serialNo': 901,
 		'label': {
 			'vtr': {
 				'x': - 0.0497,
@@ -26159,31 +26109,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 4.81,
-		'latitude': 36.88,
-		'magnitude': 4.51,
-		'b_v': 0.05,
-		'letter': 'sigma',
-		'constell': 'And',
-		'desigNo': '25',
-		'bsNo': '68',
-		'main': false,
-		'serialNo': 904,
-		'label': {
-			'vtr': {
-				'x': 0.3636,
-				'y': - 0.5656,
-				'z': - 0.7402
-			},
-			'orthogVtr': {
-				'x': 0.4822,
-				'y': - 0.5656,
-				'z': 0.669
-			},
-			'minZoom': 2.2211
-		}
-	},
-	{
 		'longitude': 358.82,
 		'latitude': 57.6,
 		'magnitude': 4.51,
@@ -26193,141 +26118,94 @@ let allStars =
 		'desigNo': '7',
 		'bsNo': '9045',
 		'main': false,
-		'serialNo': 905,
+		'serialNo': 902,
 		'label': {
 			'vtr': {
-				'x': 0.8319,
-				'y': - 0.5255,
-				'z': - 0.178
+				'x': 0.8441,
+				'y': - 0.5358,
+				'z': 0.0174
 			},
 			'orthogVtr': {
-				'x': 0.1445,
-				'y': - 0.1045,
-				'z': 0.984
+				'x': - 0.0206,
+				'y': 0,
+				'z': 0.9998
 			},
 			'minZoom': 2.2211
 		}
 	},
 	{
-		'longitude': 273.13,
-		'latitude': - 45.95,
-		'magnitude': 4.52,
-		'b_v': 1.01,
-		'letter': 'epsilon',
-		'constell': 'Tel',
+		'longitude': 311.33,
+		'latitude': - 51.86,
+		'magnitude': 4.51,
+		'b_v': 0.28,
+		'letter': 'eta',
+		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '6783',
+		'bsNo': '7920',
 		'main': false,
-		'serialNo': 906,
+		'serialNo': 903,
 		'label': {
 			'vtr': {
-				'x': - 0.6783,
-				'y': 0.4916,
-				'z': 0.5461
+				'x': 0.8983,
+				'y': 0.4367,
+				'z': - 0.0494
 			},
 			'orthogVtr': {
-				'x': 0.7338,
-				'y': 0.4916,
-				'z': 0.4689
+				'x': 0.1637,
+				'y': - 0.4367,
+				'z': - 0.8846
 			},
-			'minZoom': 2.2417
+			'minZoom': 2.2211
 		}
 	},
 	{
-		'longitude': 215.02,
-		'latitude': - 13.45,
-		'magnitude': 4.52,
-		'b_v': 0.13,
-		'letter': 'lambda',
-		'constell': 'Vir',
-		'desigNo': '100',
-		'bsNo': '5359',
+		'longitude': 18.16,
+		'latitude': 30.18,
+		'magnitude': 4.51,
+		'b_v': 1.09,
+		'letter': 'tau',
+		'constell': 'Psc',
+		'desigNo': '83',
+		'bsNo': '352',
 		'main': false,
-		'serialNo': 907,
+		'serialNo': 904,
 		'label': {
 			'vtr': {
-				'x': 0.583,
-				'y': - 0.5403,
-				'z': 0.6068
+				'x': - 0.5606,
+				'y': 0.7986,
+				'z': - 0.2189
 			},
 			'orthogVtr': {
-				'x': - 0.1604,
-				'y': - 0.8087,
-				'z': - 0.566
+				'x': - 0.1051,
+				'y': - 0.3308,
+				'z': - 0.9378
 			},
-			'minZoom': 2.2417
+			'minZoom': 2.2211
 		}
 	},
 	{
-		'longitude': 200.94,
-		'latitude': - 61.08,
-		'magnitude': 4.52,
-		'b_v': - 0.14,
-		'constell': '',
+		'longitude': 337.14,
+		'latitude': - 64.88,
+		'magnitude': 4.51,
+		'b_v': - 0.03,
+		'letter': 'delta',
+		'constell': 'Tuc',
 		'desigNo': '',
-		'bsNo': '5035',
+		'bsNo': '8540',
 		'main': false,
-		'serialNo': 908,
+		'serialNo': 905,
 		'label': {
 			'vtr': {
-				'x': - 0.157,
-				'y': 0.2687,
-				'z': 0.9503
+				'x': - 0.8343,
+				'y': - 0.4245,
+				'z': - 0.3517
 			},
 			'orthogVtr': {
-				'x': 0.8783,
-				'y': - 0.4021,
-				'z': 0.2588
+				'x': - 0.3885,
+				'y': 0,
+				'z': 0.9215
 			},
-			'minZoom': 2.2417
-		}
-	},
-	{
-		'longitude': 311.45,
-		'latitude': 57.64,
-		'magnitude': 4.52,
-		'b_v': 0.54,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '7955',
-		'main': false,
-		'serialNo': 909,
-		'label': {
-			'vtr': {
-				'x': - 0.1346,
-				'y': - 0.3785,
-				'z': 0.9158
-			},
-			'orthogVtr': {
-				'x': - 0.9254,
-				'y': 0.3785,
-				'z': 0.0204
-			},
-			'minZoom': 2.2417
-		}
-	},
-	{
-		'longitude': 322.69,
-		'latitude': 23.72,
-		'magnitude': 4.52,
-		'b_v': 1.62,
-		'constell': 'Peg',
-		'desigNo': '2',
-		'bsNo': '8225',
-		'main': false,
-		'serialNo': 910,
-		'label': {
-			'vtr': {
-				'x': - 0.6028,
-				'y': 0.7612,
-				'z': 0.2391
-			},
-			'orthogVtr': {
-				'x': 0.3262,
-				'y': 0.5086,
-				'z': - 0.7968
-			},
-			'minZoom': 2.2417
+			'minZoom': 2.2211
 		}
 	},
 	{
@@ -26340,7 +26218,7 @@ let allStars =
 		'desigNo': '43',
 		'bsNo': '5616',
 		'main': false,
-		'serialNo': 911,
+		'serialNo': 906,
 		'label': {
 			'vtr': {
 				'x': 0.7747,
@@ -26356,6 +26234,54 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 337.81,
+		'latitude': 43.21,
+		'magnitude': 4.52,
+		'b_v': - 0.09,
+		'constell': 'Lac',
+		'desigNo': '6',
+		'bsNo': '8579',
+		'main': false,
+		'serialNo': 907,
+		'label': {
+			'vtr': {
+				'x': - 0.4941,
+				'y': 0.1422,
+				'z': 0.8577
+			},
+			'orthogVtr': {
+				'x': - 0.5481,
+				'y': 0.7148,
+				'z': - 0.4343
+			},
+			'minZoom': 2.2417
+		}
+	},
+	{
+		'longitude': 322.69,
+		'latitude': 23.72,
+		'magnitude': 4.52,
+		'b_v': 1.62,
+		'constell': 'Peg',
+		'desigNo': '2',
+		'bsNo': '8225',
+		'main': false,
+		'serialNo': 908,
+		'label': {
+			'vtr': {
+				'x': - 0.6824,
+				'y': 0.3504,
+				'z': 0.6415
+			},
+			'orthogVtr': {
+				'x': - 0.0636,
+				'y': 0.8458,
+				'z': - 0.5296
+			},
+			'minZoom': 2.2417
+		}
+	},
+	{
 		'longitude': 290.68,
 		'latitude': - 15.92,
 		'magnitude': 4.52,
@@ -26365,7 +26291,7 @@ let allStars =
 		'desigNo': '46',
 		'bsNo': '7342',
 		'main': false,
-		'serialNo': 912,
+		'serialNo': 909,
 		'label': {
 			'vtr': {
 				'x': - 0.5931,
@@ -26381,74 +26307,124 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 337.81,
-		'latitude': 43.21,
+		'longitude': 273.13,
+		'latitude': - 45.95,
 		'magnitude': 4.52,
-		'b_v': - 0.09,
-		'constell': 'Lac',
-		'desigNo': '6',
-		'bsNo': '8579',
+		'b_v': 1.01,
+		'letter': 'epsilon',
+		'constell': 'Tel',
+		'desigNo': '',
+		'bsNo': '6783',
 		'main': false,
-		'serialNo': 913,
+		'serialNo': 910,
 		'label': {
 			'vtr': {
-				'x': 0.634,
-				'y': - 0.7288,
-				'z': 0.2586
+				'x': - 0.9075,
+				'y': 0.2661,
+				'z': 0.3251
 			},
 			'orthogVtr': {
-				'x': - 0.3777,
-				'y': 0,
-				'z': 0.9259
+				'x': 0.4184,
+				'y': 0.6424,
+				'z': 0.6421
 			},
 			'minZoom': 2.2417
 		}
 	},
 	{
-		'longitude': 267.17,
-		'latitude': - 27.84,
+		'longitude': 215.02,
+		'latitude': - 13.45,
+		'magnitude': 4.52,
+		'b_v': 0.13,
+		'letter': 'lambda',
+		'constell': 'Vir',
+		'desigNo': '100',
+		'bsNo': '5359',
+		'main': false,
+		'serialNo': 911,
+		'label': {
+			'vtr': {
+				'x': 0.1905,
+				'y': - 0.9726,
+				'z': - 0.1335
+			},
+			'orthogVtr': {
+				'x': - 0.5739,
+				'y': 0,
+				'z': - 0.819
+			},
+			'minZoom': 2.2417
+		}
+	},
+	{
+		'longitude': 200.94,
+		'latitude': - 61.08,
+		'magnitude': 4.52,
+		'b_v': - 0.14,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5035',
+		'main': false,
+		'serialNo': 912,
+		'label': {
+			'vtr': {
+				'x': - 0.6185,
+				'y': 0.4468,
+				'z': 0.6464
+			},
+			'orthogVtr': {
+				'x': 0.643,
+				'y': - 0.1851,
+				'z': 0.7432
+			},
+			'minZoom': 2.2417
+		}
+	},
+	{
+		'longitude': 311.45,
+		'latitude': 57.64,
+		'magnitude': 4.52,
+		'b_v': 0.54,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '7955',
+		'main': false,
+		'serialNo': 913,
+		'label': {
+			'vtr': {
+				'x': - 0.1346,
+				'y': - 0.3785,
+				'z': 0.9158
+			},
+			'orthogVtr': {
+				'x': - 0.9254,
+				'y': 0.3785,
+				'z': 0.0204
+			},
+			'minZoom': 2.2417
+		}
+	},
+	{
+		'longitude': 12.7,
+		'latitude': 41.17,
 		'magnitude': 4.53,
-		'b_v': 0.6,
-		'letter': 'X',
-		'constell': 'Sgr',
-		'desigNo': '3',
-		'bsNo': '6616',
+		'b_v': - 0.14,
+		'letter': 'nu',
+		'constell': 'And',
+		'desigNo': '35',
+		'bsNo': '226',
 		'main': false,
 		'serialNo': 914,
 		'label': {
 			'vtr': {
-				'x': - 0.0231,
-				'y': 0.8843,
-				'z': 0.4664
+				'x': 0.3409,
+				'y': - 0.1469,
+				'z': 0.9286
 			},
 			'orthogVtr': {
-				'x': 0.9988,
-				'y': 0,
-				'z': 0.0494
-			},
-			'minZoom': 2.2624
-		}
-	},
-	{
-		'longitude': 114.5,
-		'latitude': - 35.01,
-		'magnitude': 4.53,
-		'b_v': - 0.08,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '2937',
-		'main': false,
-		'serialNo': 915,
-		'label': {
-			'vtr': {
-				'x': 0.91,
-				'y': 0,
-				'z': - 0.4147
-			},
-			'orthogVtr': {
-				'x': - 0.2379,
-				'y': 0.8191,
-				'z': - 0.5221
+				'x': - 0.587,
+				'y': 0.7383,
+				'z': 0.3323
 			},
 			'minZoom': 2.2624
 		}
@@ -26463,42 +26439,66 @@ let allStars =
 		'desigNo': '54',
 		'bsNo': '7963',
 		'main': false,
-		'serialNo': 916,
+		'serialNo': 915,
 		'label': {
 			'vtr': {
-				'x': - 0.8064,
-				'y': 0.1567,
-				'z': 0.5702
+				'x': - 0.8389,
+				'y': 0.3074,
+				'z': 0.4491
 			},
 			'orthogVtr': {
-				'x': - 0.2461,
-				'y': 0.7878,
-				'z': - 0.5646
+				'x': - 0.0841,
+				'y': 0.7421,
+				'z': - 0.665
 			},
 			'minZoom': 2.2624
 		}
 	},
 	{
-		'longitude': 12.7,
-		'latitude': 41.17,
+		'longitude': 267.17,
+		'latitude': - 27.84,
 		'magnitude': 4.53,
-		'b_v': - 0.14,
-		'letter': 'nu',
-		'constell': 'And',
-		'desigNo': '35',
-		'bsNo': '226',
+		'b_v': 0.6,
+		'letter': 'X',
+		'constell': 'Sgr',
+		'desigNo': '3',
+		'bsNo': '6616',
+		'main': false,
+		'serialNo': 916,
+		'label': {
+			'vtr': {
+				'x': - 0.1722,
+				'y': - 0.8673,
+				'z': - 0.4671
+			},
+			'orthogVtr': {
+				'x': - 0.9841,
+				'y': 0.1725,
+				'z': 0.0426
+			},
+			'minZoom': 2.2624
+		}
+	},
+	{
+		'longitude': 114.5,
+		'latitude': - 35.01,
+		'magnitude': 4.53,
+		'b_v': - 0.08,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2937',
 		'main': false,
 		'serialNo': 917,
 		'label': {
 			'vtr': {
-				'x': - 0.2986,
-				'y': 0.5323,
-				'z': 0.7921
+				'x': 0.9389,
+				'y': - 0.1598,
+				'z': - 0.3049
 			},
 			'orthogVtr': {
-				'x': - 0.6096,
-				'y': 0.5323,
-				'z': - 0.5875
+				'x': - 0.0558,
+				'y': 0.8033,
+				'z': - 0.5929
 			},
 			'minZoom': 2.2624
 		}
@@ -26515,64 +26515,16 @@ let allStars =
 		'serialNo': 918,
 		'label': {
 			'vtr': {
-				'x': - 0.99,
-				'y': 0,
-				'z': - 0.1411
+				'x': - 0.9098,
+				'y': - 0.3812,
+				'z': - 0.164
 			},
 			'orthogVtr': {
-				'x': - 0.0125,
-				'y': 0.996,
-				'z': 0.088
+				'x': - 0.3904,
+				'y': 0.9202,
+				'z': 0.0273
 			},
 			'minZoom': 2.2624
-		}
-	},
-	{
-		'longitude': 346.97,
-		'latitude': 9.5,
-		'magnitude': 4.54,
-		'b_v': 1.56,
-		'constell': 'Peg',
-		'desigNo': '55',
-		'bsNo': '8795',
-		'main': false,
-		'serialNo': 919,
-		'label': {
-			'vtr': {
-				'x': - 0.0623,
-				'y': 0.9112,
-				'z': - 0.4072
-			},
-			'orthogVtr': {
-				'x': 0.2698,
-				'y': - 0.3774,
-				'z': - 0.8859
-			},
-			'minZoom': 2.2834
-		}
-	},
-	{
-		'longitude': 352.51,
-		'latitude': 12.86,
-		'magnitude': 4.54,
-		'b_v': 0.94,
-		'constell': 'Peg',
-		'desigNo': '70',
-		'bsNo': '8923',
-		'main': false,
-		'serialNo': 920,
-		'label': {
-			'vtr': {
-				'x': 0.1709,
-				'y': - 0.1902,
-				'z': - 0.9668
-			},
-			'orthogVtr': {
-				'x': 0.191,
-				'y': - 0.9562,
-				'z': 0.2219
-			},
-			'minZoom': 2.2834
 		}
 	},
 	{
@@ -26585,17 +26537,17 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '2414',
 		'main': false,
-		'serialNo': 921,
+		'serialNo': 919,
 		'label': {
 			'vtr': {
-				'x': - 0.1331,
-				'y': - 0.903,
-				'z': 0.4086
+				'x': - 0.0607,
+				'y': 0.9206,
+				'z': - 0.3857
 			},
 			'orthogVtr': {
-				'x': 0.9807,
-				'y': - 0.1796,
-				'z': - 0.0773
+				'x': - 0.9878,
+				'y': 0,
+				'z': 0.1556
 			},
 			'minZoom': 2.2834
 		}
@@ -26610,67 +26562,17 @@ let allStars =
 		'desigNo': '10',
 		'bsNo': '3800',
 		'main': false,
-		'serialNo': 922,
+		'serialNo': 920,
 		'label': {
 			'vtr': {
-				'x': 0.3537,
-				'y': 0.7902,
-				'z': 0.5004
+				'x': - 0.0695,
+				'y': - 0.6699,
+				'z': - 0.7392
 			},
 			'orthogVtr': {
-				'x': - 0.6722,
-				'y': - 0.1572,
-				'z': 0.7234
-			},
-			'minZoom': 2.2834
-		}
-	},
-	{
-		'longitude': 231.07,
-		'latitude': - 36.92,
-		'magnitude': 4.54,
-		'b_v': - 0.16,
-		'letter': 'phi^2',
-		'constell': 'Lup',
-		'desigNo': '',
-		'bsNo': '5712',
-		'main': false,
-		'serialNo': 923,
-		'label': {
-			'vtr': {
-				'x': - 0.4371,
-				'y': - 0.4442,
-				'z': - 0.7821
-			},
-			'orthogVtr': {
-				'x': - 0.746,
-				'y': 0.6647,
-				'z': 0.0394
-			},
-			'minZoom': 2.2834
-		}
-	},
-	{
-		'longitude': 144,
-		'latitude': 69.75,
-		'magnitude': 4.54,
-		'b_v': 0.78,
-		'letter': 'DK',
-		'constell': 'UMa',
-		'desigNo': '24',
-		'bsNo': '3771',
-		'main': false,
-		'serialNo': 924,
-		'label': {
-			'vtr': {
-				'x': 0.8591,
-				'y': 0.3395,
-				'z': 0.383
-			},
-			'orthogVtr': {
-				'x': - 0.4284,
-				'y': 0.0675,
-				'z': 0.9011
+				'x': 0.7564,
+				'y': 0.4476,
+				'z': - 0.4769
 			},
 			'minZoom': 2.2834
 		}
@@ -26685,41 +26587,139 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '5652',
 		'main': false,
-		'serialNo': 925,
+		'serialNo': 921,
 		'label': {
 			'vtr': {
-				'x': 0.6027,
-				'y': - 0.782,
-				'z': 0.1586
+				'x': 0.6878,
+				'y': - 0.6651,
+				'z': 0.2909
 			},
 			'orthogVtr': {
-				'x': - 0.4954,
-				'y': - 0.5225,
-				'z': - 0.694
+				'x': - 0.3683,
+				'y': - 0.6651,
+				'z': - 0.6497
 			},
 			'minZoom': 2.2834
 		}
 	},
 	{
-		'longitude': 1.16,
-		'latitude': - 17.24,
+		'longitude': 231.07,
+		'latitude': - 36.92,
+		'magnitude': 4.54,
+		'b_v': - 0.16,
+		'letter': 'phi^2',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5712',
+		'main': false,
+		'serialNo': 922,
+		'label': {
+			'vtr': {
+				'x': 0.7779,
+				'y': 0,
+				'z': 0.6284
+			},
+			'orthogVtr': {
+				'x': 0.3775,
+				'y': - 0.7995,
+				'z': - 0.4673
+			},
+			'minZoom': 2.2834
+		}
+	},
+	{
+		'longitude': 346.97,
+		'latitude': 9.5,
+		'magnitude': 4.54,
+		'b_v': 1.56,
+		'constell': 'Peg',
+		'desigNo': '55',
+		'bsNo': '8795',
+		'main': false,
+		'serialNo': 923,
+		'label': {
+			'vtr': {
+				'x': - 0.1608,
+				'y': 0.9863,
+				'z': - 0.0372
+			},
+			'orthogVtr': {
+				'x': 0.2255,
+				'y': 0,
+				'z': - 0.9743
+			},
+			'minZoom': 2.2834
+		}
+	},
+	{
+		'longitude': 352.51,
+		'latitude': 12.86,
+		'magnitude': 4.54,
+		'b_v': 0.94,
+		'constell': 'Peg',
+		'desigNo': '70',
+		'bsNo': '8923',
+		'main': false,
+		'serialNo': 924,
+		'label': {
+			'vtr': {
+				'x': - 0.0142,
+				'y': 0.5416,
+				'z': - 0.8405
+			},
+			'orthogVtr': {
+				'x': 0.2559,
+				'y': - 0.8106,
+				'z': - 0.5267
+			},
+			'minZoom': 2.2834
+		}
+	},
+	{
+		'longitude': 144,
+		'latitude': 69.75,
+		'magnitude': 4.54,
+		'b_v': 0.78,
+		'letter': 'DK',
+		'constell': 'UMa',
+		'desigNo': '24',
+		'bsNo': '3771',
+		'main': false,
+		'serialNo': 925,
+		'label': {
+			'vtr': {
+				'x': 0.759,
+				'y': 0.3461,
+				'z': 0.5515
+			},
+			'orthogVtr': {
+				'x': - 0.5878,
+				'y': 0,
+				'z': 0.809
+			},
+			'minZoom': 2.2834
+		}
+	},
+	{
+		'longitude': 112.69,
+		'latitude': 11.97,
 		'magnitude': 4.55,
-		'b_v': - 0.05,
-		'constell': 'Cet',
-		'desigNo': '2',
-		'bsNo': '9098',
+		'b_v': 1.28,
+		'constell': 'CMi',
+		'desigNo': '6',
+		'bsNo': '2864',
 		'main': false,
 		'serialNo': 926,
 		'label': {
 			'vtr': {
-				'x': 0.2351,
-				'y': 0.7941,
-				'z': - 0.5604
+				'x': - 0.1015,
+				'y': 0.9595,
+				'z': 0.2629
 			},
 			'orthogVtr': {
-				'x': - 0.1815,
-				'y': - 0.5306,
-				'z': - 0.828
+				'x': - 0.9205,
+				'y': - 0.1908,
+				'z': 0.341
 			},
 			'minZoom': 2.3045
 		}
@@ -26736,62 +26736,38 @@ let allStars =
 		'serialNo': 927,
 		'label': {
 			'vtr': {
-				'x': 0.9385,
-				'y': - 0.2948,
-				'z': 0.1799
+				'x': 0.8768,
+				'y': - 0.313,
+				'z': 0.3651
 			},
 			'orthogVtr': {
-				'x': - 0.2237,
-				'y': - 0.1221,
-				'z': 0.967
+				'x': - 0.4025,
+				'y': - 0.0623,
+				'z': 0.9133
 			},
 			'minZoom': 2.3045
 		}
 	},
 	{
-		'longitude': 105.65,
-		'latitude': 76.95,
+		'longitude': 1.16,
+		'latitude': - 17.24,
 		'magnitude': 4.55,
-		'b_v': 1.37,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '2527',
+		'b_v': - 0.05,
+		'constell': 'Cet',
+		'desigNo': '2',
+		'bsNo': '9098',
 		'main': false,
 		'serialNo': 928,
 		'label': {
 			'vtr': {
-				'x': 0.9629,
-				'y': 0,
-				'z': - 0.2698
+				'x': 0.1952,
+				'y': 0.6753,
+				'z': - 0.7112
 			},
 			'orthogVtr': {
-				'x': 0.2628,
-				'y': 0.2258,
-				'z': 0.9381
-			},
-			'minZoom': 2.3045
-		}
-	},
-	{
-		'longitude': 112.69,
-		'latitude': 11.97,
-		'magnitude': 4.55,
-		'b_v': 1.28,
-		'constell': 'CMi',
-		'desigNo': '6',
-		'bsNo': '2864',
-		'main': false,
-		'serialNo': 929,
-		'label': {
-			'vtr': {
-				'x': 0.8116,
-				'y': 0.5435,
-				'z': - 0.2144
-			},
-			'orthogVtr': {
-				'x': - 0.4461,
-				'y': 0.8134,
-				'z': 0.3734
+				'x': - 0.2238,
+				'y': - 0.6753,
+				'z': - 0.7027
 			},
 			'minZoom': 2.3045
 		}
@@ -26805,19 +26781,68 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1040',
 		'main': false,
+		'serialNo': 929,
+		'label': {
+			'vtr': {
+				'x': - 0.9294,
+				'y': 0.3648,
+				'z': 0.0555
+			},
+			'orthogVtr': {
+				'x': - 0.1975,
+				'y': - 0.3648,
+				'z': - 0.9099
+			},
+			'minZoom': 2.3045
+		}
+	},
+	{
+		'longitude': 105.65,
+		'latitude': 76.95,
+		'magnitude': 4.55,
+		'b_v': 1.37,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2527',
+		'main': false,
 		'serialNo': 930,
 		'label': {
 			'vtr': {
-				'x': 0.7968,
-				'y': 0,
-				'z': 0.6042
+				'x': - 0.4456,
+				'y': - 0.2215,
+				'z': - 0.8674
 			},
 			'orthogVtr': {
-				'x': - 0.5176,
-				'y': 0.5159,
-				'z': 0.6826
+				'x': 0.8932,
+				'y': - 0.0441,
+				'z': - 0.4476
 			},
 			'minZoom': 2.3045
+		}
+	},
+	{
+		'longitude': 216.82,
+		'latitude': - 45.3,
+		'magnitude': 4.56,
+		'b_v': - 0.15,
+		'letter': 'tau^1',
+		'constell': 'Lup',
+		'desigNo': '',
+		'bsNo': '5395',
+		'main': false,
+		'serialNo': 931,
+		'label': {
+			'vtr': {
+				'x': - 0.4412,
+				'y': 0.6899,
+				'z': 0.574
+			},
+			'orthogVtr': {
+				'x': 0.6988,
+				'y': - 0.1372,
+				'z': 0.702
+			},
+			'minZoom': 2.3258
 		}
 	},
 	{
@@ -26830,17 +26855,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1247',
 		'main': false,
-		'serialNo': 931,
+		'serialNo': 932,
 		'label': {
 			'vtr': {
-				'x': - 0.7611,
-				'y': 0.0935,
-				'z': - 0.6419
+				'x': - 0.629,
+				'y': 0.1835,
+				'z': - 0.7554
 			},
 			'orthogVtr': {
-				'x': - 0.602,
-				'y': - 0.4702,
-				'z': 0.6453
+				'x': - 0.7389,
+				'y': - 0.443,
+				'z': 0.5077
 			},
 			'minZoom': 2.3258
 		}
@@ -26854,17 +26879,17 @@ let allStars =
 		'desigNo': '136',
 		'bsNo': '2034',
 		'main': false,
-		'serialNo': 932,
+		'serialNo': 933,
 		'label': {
 			'vtr': {
-				'x': - 0.2061,
-				'y': 0.8691,
-				'z': 0.4497
+				'x': 0.3722,
+				'y': 0.8187,
+				'z': 0.4373
 			},
 			'orthogVtr': {
-				'x': - 0.9783,
-				'y': - 0.1729,
-				'z': - 0.1142
+				'x': - 0.9279,
+				'y': 0.3391,
+				'z': 0.1549
 			},
 			'minZoom': 2.3258
 		}
@@ -26878,69 +26903,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3612',
 		'main': false,
-		'serialNo': 933,
-		'label': {
-			'vtr': {
-				'x': 0.0025,
-				'y': - 0.6518,
-				'z': - 0.7584
-			},
-			'orthogVtr': {
-				'x': 0.8199,
-				'y': 0.4355,
-				'z': - 0.3716
-			},
-			'minZoom': 2.3258
-		}
-	},
-	{
-		'longitude': 216.82,
-		'latitude': - 45.3,
-		'magnitude': 4.56,
-		'b_v': - 0.15,
-		'letter': 'tau^1',
-		'constell': 'Lup',
-		'desigNo': '',
-		'bsNo': '5395',
-		'main': false,
 		'serialNo': 934,
 		'label': {
 			'vtr': {
-				'x': - 0.569,
-				'y': 0.7034,
-				'z': 0.426
+				'x': 0.1624,
+				'y': - 0.5543,
+				'z': - 0.8163
 			},
 			'orthogVtr': {
-				'x': 0.5993,
-				'y': 0,
-				'z': 0.8005
+				'x': 0.8037,
+				'y': 0.5543,
+				'z': - 0.2165
 			},
 			'minZoom': 2.3258
-		}
-	},
-	{
-		'longitude': 246.56,
-		'latitude': 13.99,
-		'magnitude': 4.57,
-		'b_v': 0,
-		'letter': 'omega',
-		'constell': 'Her',
-		'desigNo': '24',
-		'bsNo': '6117',
-		'main': false,
-		'serialNo': 935,
-		'label': {
-			'vtr': {
-				'x': 0.7094,
-				'y': - 0.5391,
-				'z': 0.454
-			},
-			'orthogVtr': {
-				'x': - 0.5897,
-				'y': - 0.8068,
-				'z': - 0.0366
-			},
-			'minZoom': 2.3473
 		}
 	},
 	{
@@ -26953,7 +26928,7 @@ let allStars =
 		'desigNo': '31',
 		'bsNo': '6636',
 		'main': false,
-		'serialNo': 936,
+		'serialNo': 935,
 		'label': {
 			'vtr': {
 				'x': - 0.8918,
@@ -26964,6 +26939,31 @@ let allStars =
 				'x': 0.4518,
 				'y': 0.2833,
 				'z': - 0.8459
+			},
+			'minZoom': 2.3473
+		}
+	},
+	{
+		'longitude': 246.56,
+		'latitude': 13.99,
+		'magnitude': 4.57,
+		'b_v': 0,
+		'letter': 'omega',
+		'constell': 'Her',
+		'desigNo': '24',
+		'bsNo': '6117',
+		'main': false,
+		'serialNo': 936,
+		'label': {
+			'vtr': {
+				'x': 0.4298,
+				'y': - 0.8068,
+				'z': 0.4054
+			},
+			'orthogVtr': {
+				'x': - 0.8163,
+				'y': - 0.5391,
+				'z': - 0.2075
 			},
 			'minZoom': 2.3473
 		}
@@ -26980,14 +26980,14 @@ let allStars =
 		'serialNo': 937,
 		'label': {
 			'vtr': {
-				'x': - 0.8134,
-				'y': 0,
-				'z': - 0.5817
+				'x': - 0.6583,
+				'y': - 0.7054,
+				'z': 0.2626
 			},
 			'orthogVtr': {
-				'x': - 0.3756,
-				'y': - 0.7636,
-				'z': 0.5252
+				'x': 0.6077,
+				'y': - 0.2922,
+				'z': 0.7384
 			},
 			'minZoom': 2.3473
 		}
@@ -27005,14 +27005,14 @@ let allStars =
 		'serialNo': 938,
 		'label': {
 			'vtr': {
-				'x': - 0.1282,
-				'y': 0.1639,
-				'z': - 0.9781
+				'x': 0.8742,
+				'y': 0.4201,
+				'z': - 0.2437
 			},
 			'orthogVtr': {
-				'x': 0.9168,
-				'y': 0.3957,
-				'z': - 0.0539
+				'x': 0.3046,
+				'y': - 0.0836,
+				'z': 0.9488
 			},
 			'minZoom': 2.3691
 		}
@@ -27030,39 +27030,39 @@ let allStars =
 		'serialNo': 939,
 		'label': {
 			'vtr': {
-				'x': 0.2385,
-				'y': - 0.7605,
-				'z': 0.6039
+				'x': - 0.2416,
+				'y': 0.1784,
+				'z': 0.9538
 			},
 			'orthogVtr': {
-				'x': - 0.3603,
-				'y': 0.5082,
-				'z': 0.7823
+				'x': - 0.3582,
+				'y': 0.8971,
+				'z': - 0.2586
 			},
 			'minZoom': 2.3691
 		}
 	},
 	{
-		'longitude': 357.46,
-		'latitude': - 28.03,
+		'longitude': 58.06,
+		'latitude': 71.38,
 		'magnitude': 4.59,
-		'b_v': 0,
-		'letter': 'delta',
-		'constell': 'Scl',
+		'b_v': 0.06,
+		'letter': 'gamma',
+		'constell': 'Cam',
 		'desigNo': '',
-		'bsNo': '9016',
+		'bsNo': '1148',
 		'main': false,
 		'serialNo': 940,
 		'label': {
 			'vtr': {
-				'x': 0.1387,
-				'y': 0.3378,
-				'z': 0.9309
+				'x': - 0.9759,
+				'y': 0.1222,
+				'z': - 0.181
 			},
 			'orthogVtr': {
-				'x': 0.4507,
-				'y': 0.8155,
-				'z': - 0.3631
+				'x': 0.1384,
+				'y': - 0.295,
+				'z': - 0.9454
 			},
 			'minZoom': 2.391
 		}
@@ -27081,16 +27081,41 @@ let allStars =
 		'serialNo': 941,
 		'label': {
 			'vtr': {
-				'x': - 0.5403,
-				'y': - 0.8302,
-				'z': 0.137
+				'x': 0.4306,
+				'y': - 0.6354,
+				'z': 0.6409
 			},
 			'orthogVtr': {
-				'x': - 0.6899,
-				'y': 0.3439,
-				'z': - 0.637
+				'x': - 0.7632,
+				'y': - 0.6354,
+				'z': - 0.1172
 			},
 			'minZoom': 0.5
+		}
+	},
+	{
+		'longitude': 10.54,
+		'latitude': - 45.99,
+		'magnitude': 4.59,
+		'b_v': 0.95,
+		'letter': 'mu',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '180',
+		'main': false,
+		'serialNo': 942,
+		'label': {
+			'vtr': {
+				'x': 0.3706,
+				'y': 0.4913,
+				'z': - 0.7882
+			},
+			'orthogVtr': {
+				'x': - 0.6293,
+				'y': - 0.4913,
+				'z': - 0.6021
+			},
+			'minZoom': 2.391
 		}
 	},
 	{
@@ -27102,7 +27127,7 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '7440',
 		'main': false,
-		'serialNo': 942,
+		'serialNo': 943,
 		'label': {
 			'vtr': {
 				'x': - 0.9104,
@@ -27118,51 +27143,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 58.06,
-		'latitude': 71.38,
+		'longitude': 357.46,
+		'latitude': - 28.03,
 		'magnitude': 4.59,
-		'b_v': 0.06,
-		'letter': 'gamma',
-		'constell': 'Cam',
+		'b_v': 0,
+		'letter': 'delta',
+		'constell': 'Scl',
 		'desigNo': '',
-		'bsNo': '1148',
-		'main': false,
-		'serialNo': 943,
-		'label': {
-			'vtr': {
-				'x': 0.7879,
-				'y': - 0.295,
-				'z': - 0.5405
-			},
-			'orthogVtr': {
-				'x': 0.5922,
-				'y': 0.1222,
-				'z': 0.7965
-			},
-			'minZoom': 2.391
-		}
-	},
-	{
-		'longitude': 10.54,
-		'latitude': - 45.99,
-		'magnitude': 4.59,
-		'b_v': 0.95,
-		'letter': 'mu',
-		'constell': 'Phe',
-		'desigNo': '',
-		'bsNo': '180',
+		'bsNo': '9016',
 		'main': false,
 		'serialNo': 944,
 		'label': {
 			'vtr': {
-				'x': 0.2407,
-				'y': 0.386,
-				'z': - 0.8905
+				'x': 0.1387,
+				'y': 0.3378,
+				'z': 0.9309
 			},
 			'orthogVtr': {
-				'x': - 0.6895,
-				'y': - 0.5777,
-				'z': - 0.4368
+				'x': 0.4507,
+				'y': 0.8155,
+				'z': - 0.3631
 			},
 			'minZoom': 2.391
 		}
@@ -27180,39 +27180,14 @@ let allStars =
 		'serialNo': 945,
 		'label': {
 			'vtr': {
-				'x': - 0.624,
-				'y': 0.7809,
-				'z': 0.0281
+				'x': - 0.6341,
+				'y': 0.662,
+				'z': 0.3996
 			},
 			'orthogVtr': {
-				'x': - 0.1504,
-				'y': - 0.1553,
-				'z': 0.9763
-			},
-			'minZoom': 2.4131
-		}
-	},
-	{
-		'longitude': 151.49,
-		'latitude': - 13.15,
-		'magnitude': 4.6,
-		'b_v': - 0.09,
-		'letter': 'upsilon^2',
-		'constell': 'Hya',
-		'desigNo': '40',
-		'bsNo': '3970',
-		'main': false,
-		'serialNo': 946,
-		'label': {
-			'vtr': {
-				'x': 0.099,
-				'y': 0.8097,
-				'z': - 0.5785
-			},
-			'orthogVtr': {
-				'x': - 0.5079,
-				'y': 0.541,
-				'z': 0.6703
+				'x': 0.0998,
+				'y': - 0.4424,
+				'z': 0.8913
 			},
 			'minZoom': 2.4131
 		}
@@ -27227,17 +27202,42 @@ let allStars =
 		'desigNo': '1',
 		'bsNo': '5914',
 		'main': false,
+		'serialNo': 946,
+		'label': {
+			'vtr': {
+				'x': 0.3541,
+				'y': 0.7385,
+				'z': - 0.5738
+			},
+			'orthogVtr': {
+				'x': 0.851,
+				'y': 0,
+				'z': 0.5252
+			},
+			'minZoom': 2.4131
+		}
+	},
+	{
+		'longitude': 151.49,
+		'latitude': - 13.15,
+		'magnitude': 4.6,
+		'b_v': - 0.09,
+		'letter': 'upsilon^2',
+		'constell': 'Hya',
+		'desigNo': '40',
+		'bsNo': '3970',
+		'main': false,
 		'serialNo': 947,
 		'label': {
 			'vtr': {
-				'x': 0.0015,
-				'y': 0.6822,
-				'z': - 0.7311
+				'x': 0.1962,
+				'y': 0.6886,
+				'z': - 0.6981
 			},
 			'orthogVtr': {
-				'x': 0.9217,
-				'y': 0.2826,
-				'z': 0.2656
+				'x': - 0.4789,
+				'y': 0.6886,
+				'z': 0.5446
 			},
 			'minZoom': 2.4131
 		}
@@ -27254,63 +27254,14 @@ let allStars =
 		'serialNo': 948,
 		'label': {
 			'vtr': {
-				'x': 0.497,
-				'y': 0.6961,
-				'z': 0.5181
-			},
-			'orthogVtr': {
-				'x': 0.6439,
-				'y': - 0.6961,
-				'z': 0.3176
-			},
-			'minZoom': 2.4354
-		}
-	},
-	{
-		'longitude': 28.62,
-		'latitude': 3.27,
-		'magnitude': 4.61,
-		'b_v': 0.93,
-		'letter': 'xi',
-		'constell': 'Psc',
-		'desigNo': '111',
-		'bsNo': '549',
-		'main': false,
-		'serialNo': 949,
-		'label': {
-			'vtr': {
-				'x': - 0.0501,
-				'y': 0.9984,
-				'z': 0.0273
-			},
-			'orthogVtr': {
-				'x': - 0.479,
+				'x': 0.8068,
 				'y': 0,
-				'z': - 0.8778
-			},
-			'minZoom': 2.4354
-		}
-	},
-	{
-		'longitude': 120.16,
-		'latitude': - 18.45,
-		'magnitude': 4.61,
-		'b_v': 0.09,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3131',
-		'main': false,
-		'serialNo': 950,
-		'label': {
-			'vtr': {
-				'x': - 0.4778,
-				'y': 0.8764,
-				'z': - 0.0605
+				'z': 0.5909
 			},
 			'orthogVtr': {
-				'x': - 0.738,
-				'y': - 0.363,
-				'z': 0.5689
+				'x': 0.1038,
+				'y': - 0.9844,
+				'z': - 0.1418
 			},
 			'minZoom': 2.4354
 		}
@@ -27325,17 +27276,66 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '3',
 		'main': false,
+		'serialNo': 949,
+		'label': {
+			'vtr': {
+				'x': 0.0122,
+				'y': 0.3809,
+				'z': - 0.9246
+			},
+			'orthogVtr': {
+				'x': - 0.1007,
+				'y': - 0.9195,
+				'z': - 0.3801
+			},
+			'minZoom': 2.4354
+		}
+	},
+	{
+		'longitude': 28.62,
+		'latitude': 3.27,
+		'magnitude': 4.61,
+		'b_v': 0.93,
+		'letter': 'xi',
+		'constell': 'Psc',
+		'desigNo': '111',
+		'bsNo': '549',
+		'main': false,
+		'serialNo': 950,
+		'label': {
+			'vtr': {
+				'x': - 0.1426,
+				'y': 0.9792,
+				'z': - 0.1445
+			},
+			'orthogVtr': {
+				'x': - 0.46,
+				'y': - 0.1948,
+				'z': - 0.8663
+			},
+			'minZoom': 2.4354
+		}
+	},
+	{
+		'longitude': 120.16,
+		'latitude': - 18.45,
+		'magnitude': 4.61,
+		'b_v': 0.09,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3131',
+		'main': false,
 		'serialNo': 951,
 		'label': {
 			'vtr': {
-				'x': 0.0905,
-				'y': 0.9761,
-				'z': - 0.1976
+				'x': 0.817,
+				'y': 0.1851,
+				'z': - 0.5461
 			},
 			'orthogVtr': {
-				'x': - 0.0458,
-				'y': - 0.1942,
-				'z': - 0.9799
+				'x': - 0.3246,
+				'y': 0.9304,
+				'z': - 0.1704
 			},
 			'minZoom': 2.4354
 		}
@@ -27353,41 +27353,16 @@ let allStars =
 		'serialNo': 952,
 		'label': {
 			'vtr': {
-				'x': - 0.4722,
-				'y': - 0.6833,
-				'z': - 0.5568
+				'x': - 0.9885,
+				'y': 0,
+				'z': 0.1511
 			},
 			'orthogVtr': {
-				'x': - 0.8744,
-				'y': 0.283,
-				'z': 0.3942
+				'x': 0.1017,
+				'y': 0.7396,
+				'z': 0.6653
 			},
 			'minZoom': 0.5
-		}
-	},
-	{
-		'longitude': 284.27,
-		'latitude': 4.23,
-		'magnitude': 4.62,
-		'b_v': 0.16,
-		'letter': 'theta^1',
-		'constell': 'Ser',
-		'desigNo': '63',
-		'bsNo': '7141',
-		'main': false,
-		'serialNo': 953,
-		'label': {
-			'vtr': {
-				'x': 0.8884,
-				'y': 0.3816,
-				'z': - 0.2551
-			},
-			'orthogVtr': {
-				'x': 0.3877,
-				'y': - 0.9214,
-				'z': - 0.0283
-			},
-			'minZoom': 2.458
 		}
 	},
 	{
@@ -27400,17 +27375,42 @@ let allStars =
 		'desigNo': '63',
 		'bsNo': '4310',
 		'main': false,
+		'serialNo': 953,
+		'label': {
+			'vtr': {
+				'x': 0.2338,
+				'y': 0,
+				'z': - 0.9723
+			},
+			'orthogVtr': {
+				'x': 0.1225,
+				'y': 0.992,
+				'z': 0.0295
+			},
+			'minZoom': 2.458
+		}
+	},
+	{
+		'longitude': 284.27,
+		'latitude': 4.23,
+		'magnitude': 4.62,
+		'b_v': 0.16,
+		'letter': 'theta^1',
+		'constell': 'Ser',
+		'desigNo': '63',
+		'bsNo': '7141',
+		'main': false,
 		'serialNo': 954,
 		'label': {
 			'vtr': {
-				'x': 0.1691,
-				'y': - 0.3796,
-				'z': - 0.9096
+				'x': 0.3541,
+				'y': 0.9214,
+				'z': - 0.1604
 			},
 			'orthogVtr': {
-				'x': 0.2027,
-				'y': 0.9165,
-				'z': - 0.3449
+				'x': 0.9023,
+				'y': - 0.3816,
+				'z': - 0.2004
 			},
 			'minZoom': 2.458
 		}
@@ -27428,14 +27428,14 @@ let allStars =
 		'serialNo': 955,
 		'label': {
 			'vtr': {
-				'x': - 0.749,
-				'y': 0.6574,
-				'z': 0.0821
+				'x': - 0.2765,
+				'y': 0.9118,
+				'z': 0.3035
 			},
 			'orthogVtr': {
-				'x': - 0.6234,
-				'y': - 0.6574,
-				'z': - 0.4233
+				'x': - 0.9345,
+				'y': - 0.1814,
+				'z': - 0.3063
 			},
 			'minZoom': 2.458
 		}
@@ -27478,14 +27478,14 @@ let allStars =
 		'serialNo': 957,
 		'label': {
 			'vtr': {
-				'x': - 0.0774,
-				'y': 0.1765,
-				'z': - 0.9813
+				'x': 0.089,
+				'y': - 0.1765,
+				'z': - 0.9803
 			},
 			'orthogVtr': {
-				'x': 0.4194,
+				'x': 0.4171,
 				'y': - 0.8871,
-				'z': - 0.1926
+				'z': 0.1976
 			},
 			'minZoom': 2.4807
 		}
@@ -27517,6 +27517,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 252.7,
+		'latitude': - 10.81,
+		'magnitude': 4.64,
+		'b_v': 0.48,
+		'constell': 'Oph',
+		'desigNo': '20',
+		'bsNo': '6243',
+		'main': false,
+		'serialNo': 959,
+		'label': {
+			'vtr': {
+				'x': 0.7629,
+				'y': 0.5457,
+				'z': 0.3467
+			},
+			'orthogVtr': {
+				'x': 0.5768,
+				'y': - 0.8167,
+				'z': 0.0163
+			},
+			'minZoom': 2.5037
+		}
+	},
+	{
 		'longitude': 91.24,
 		'latitude': 20.14,
 		'magnitude': 4.64,
@@ -27526,68 +27550,19 @@ let allStars =
 		'desigNo': '62',
 		'bsNo': '2135',
 		'main': false,
-		'serialNo': 959,
-		'label': {
-			'vtr': {
-				'x': - 0.2024,
-				'y': - 0.9208,
-				'z': - 0.3334
-			},
-			'orthogVtr': {
-				'x': 0.9791,
-				'y': - 0.1832,
-				'z': - 0.0884
-			},
-			'minZoom': 2.5037
-		}
-	},
-	{
-		'longitude': 252.7,
-		'latitude': - 10.81,
-		'magnitude': 4.64,
-		'b_v': 0.48,
-		'constell': 'Oph',
-		'desigNo': '20',
-		'bsNo': '6243',
-		'main': false,
 		'serialNo': 960,
 		'label': {
 			'vtr': {
-				'x': 0.8248,
-				'y': - 0.5457,
-				'z': 0.1478
+				'x': - 0.5616,
+				'y': - 0.7806,
+				'z': - 0.2742
 			},
 			'orthogVtr': {
-				'x': - 0.4841,
-				'y': - 0.8167,
-				'z': - 0.3141
+				'x': 0.8271,
+				'y': - 0.5216,
+				'z': - 0.2092
 			},
 			'minZoom': 2.5037
-		}
-	},
-	{
-		'longitude': 180.44,
-		'latitude': 6.52,
-		'magnitude': 4.65,
-		'b_v': 0.12,
-		'letter': 'pi',
-		'constell': 'Vir',
-		'desigNo': '8',
-		'bsNo': '4589',
-		'main': false,
-		'serialNo': 961,
-		'label': {
-			'vtr': {
-				'x': 0.0146,
-				'y': 0.1938,
-				'z': - 0.9809
-			},
-			'orthogVtr': {
-				'x': 0.1129,
-				'y': 0.9744,
-				'z': 0.1942
-			},
-			'minZoom': 2.5268
 		}
 	},
 	{
@@ -27599,7 +27574,7 @@ let allStars =
 		'desigNo': '35',
 		'bsNo': '801',
 		'main': false,
-		'serialNo': 962,
+		'serialNo': 961,
 		'label': {
 			'vtr': {
 				'x': 0.7419,
@@ -27624,17 +27599,17 @@ let allStars =
 		'desigNo': '11',
 		'bsNo': '1638',
 		'main': false,
-		'serialNo': 963,
+		'serialNo': 962,
 		'label': {
 			'vtr': {
+				'x': - 0.4298,
+				'y': 0.8906,
+				'z': 0.1489
+			},
+			'orthogVtr': {
 				'x': - 0.874,
 				'y': - 0.3689,
 				'z': - 0.3164
-			},
-			'orthogVtr': {
-				'x': 0.4298,
-				'y': - 0.8906,
-				'z': - 0.1489
 			},
 			'minZoom': 2.5268
 		}
@@ -27649,42 +27624,67 @@ let allStars =
 		'desigNo': '86',
 		'bsNo': '1444',
 		'main': false,
-		'serialNo': 964,
+		'serialNo': 963,
 		'label': {
 			'vtr': {
-				'x': - 0.932,
-				'y': 0.1885,
-				'z': - 0.3094
+				'x': 0.0932,
+				'y': - 0.9665,
+				'z': - 0.2393
 			},
 			'orthogVtr': {
-				'x': - 0.0903,
-				'y': - 0.9479,
-				'z': - 0.3055
+				'x': 0.9318,
+				'y': 0,
+				'z': 0.3631
 			},
 			'minZoom': 2.5268
 		}
 	},
 	{
-		'longitude': 18.1,
-		'latitude': 21.13,
+		'longitude': 180.44,
+		'latitude': 6.52,
+		'magnitude': 4.65,
+		'b_v': 0.12,
+		'letter': 'pi',
+		'constell': 'Vir',
+		'desigNo': '8',
+		'bsNo': '4589',
+		'main': false,
+		'serialNo': 964,
+		'label': {
+			'vtr': {
+				'x': - 0.0077,
+				'y': 0,
+				'z': - 1
+			},
+			'orthogVtr': {
+				'x': 0.1135,
+				'y': 0.9935,
+				'z': - 0.0009
+			},
+			'minZoom': 2.5268
+		}
+	},
+	{
+		'longitude': 131.07,
+		'latitude': 21.4,
 		'magnitude': 4.66,
-		'b_v': 1.02,
-		'letter': 'chi',
-		'constell': 'Psc',
-		'desigNo': '84',
-		'bsNo': '351',
+		'b_v': 0.01,
+		'letter': 'gamma',
+		'constell': 'Cnc',
+		'desigNo': '43',
+		'bsNo': '3449',
 		'main': false,
 		'serialNo': 965,
 		'label': {
 			'vtr': {
-				'x': 0.4575,
-				'y': - 0.7756,
-				'z': 0.435
+				'x': - 0.067,
+				'y': 0.8602,
+				'z': 0.5056
 			},
 			'orthogVtr': {
-				'x': 0.068,
-				'y': 0.5182,
-				'z': 0.8525
+				'x': - 0.7883,
+				'y': - 0.3563,
+				'z': 0.5017
 			},
 			'minZoom': 2.5502
 		}
@@ -27715,31 +27715,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 131.07,
-		'latitude': 21.4,
-		'magnitude': 4.66,
-		'b_v': 0.01,
-		'letter': 'gamma',
-		'constell': 'Cnc',
-		'desigNo': '43',
-		'bsNo': '3449',
-		'main': false,
-		'serialNo': 967,
-		'label': {
-			'vtr': {
-				'x': - 0.067,
-				'y': 0.8602,
-				'z': 0.5056
-			},
-			'orthogVtr': {
-				'x': - 0.7883,
-				'y': - 0.3563,
-				'z': 0.5017
-			},
-			'minZoom': 2.5502
-		}
-	},
-	{
 		'longitude': 100.49,
 		'latitude': 9.88,
 		'magnitude': 4.66,
@@ -27749,42 +27724,67 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '2456',
 		'main': false,
-		'serialNo': 968,
+		'serialNo': 967,
 		'label': {
 			'vtr': {
-				'x': 0.9583,
-				'y': - 0.1922,
-				'z': - 0.2115
+				'x': - 0.5723,
+				'y': - 0.8191,
+				'z': - 0.0391
 			},
 			'orthogVtr': {
-				'x': 0.2225,
-				'y': 0.9662,
-				'z': 0.13
+				'x': 0.8002,
+				'y': - 0.5473,
+				'z': - 0.2451
 			},
 			'minZoom': 2.5502
 		}
 	},
 	{
-		'longitude': 300.46,
-		'latitude': 27.8,
+		'longitude': 18.1,
+		'latitude': 21.13,
 		'magnitude': 4.66,
-		'b_v': 0.18,
-		'letter': 'NT',
-		'constell': 'Vul',
-		'desigNo': '15',
-		'bsNo': '7653',
+		'b_v': 1.02,
+		'letter': 'chi',
+		'constell': 'Psc',
+		'desigNo': '84',
+		'bsNo': '351',
+		'main': false,
+		'serialNo': 968,
+		'label': {
+			'vtr': {
+				'x': 0.4575,
+				'y': - 0.7756,
+				'z': 0.435
+			},
+			'orthogVtr': {
+				'x': 0.068,
+				'y': 0.5182,
+				'z': 0.8525
+			},
+			'minZoom': 2.5502
+		}
+	},
+	{
+		'longitude': 271.53,
+		'latitude': - 29.58,
+		'magnitude': 4.66,
+		'b_v': 0.77,
+		'letter': 'W',
+		'constell': 'Sgr',
+		'desigNo': '',
+		'bsNo': '6742',
 		'main': false,
 		'serialNo': 969,
 		'label': {
 			'vtr': {
-				'x': 0.4423,
-				'y': 0.6255,
-				'z': - 0.6427
+				'x': - 0.1821,
+				'y': 0.853,
+				'z': 0.4892
 			},
 			'orthogVtr': {
-				'x': 0.7767,
-				'y': - 0.6255,
-				'z': - 0.0742
+				'x': 0.983,
+				'y': 0.1697,
+				'z': 0.0701
 			},
 			'minZoom': 2.5502
 		}
@@ -27815,77 +27815,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 271.53,
-		'latitude': - 29.58,
+		'longitude': 300.46,
+		'latitude': 27.8,
 		'magnitude': 4.66,
-		'b_v': 0.77,
-		'letter': 'W',
-		'constell': 'Sgr',
-		'desigNo': '',
-		'bsNo': '6742',
+		'b_v': 0.18,
+		'letter': 'NT',
+		'constell': 'Vul',
+		'desigNo': '15',
+		'bsNo': '7653',
 		'main': false,
 		'serialNo': 971,
 		'label': {
 			'vtr': {
-				'x': 0.8385,
-				'y': 0.4832,
-				'z': 0.252
+				'x': - 0.8915,
+				'y': 0.1726,
+				'z': 0.4188
 			},
 			'orthogVtr': {
-				'x': 0.5444,
-				'y': - 0.7231,
-				'z': - 0.4251
+				'x': - 0.0637,
+				'y': 0.8676,
+				'z': - 0.4932
 			},
 			'minZoom': 2.5502
-		}
-	},
-	{
-		'longitude': 270.21,
-		'latitude': 16.75,
-		'magnitude': 4.67,
-		'b_v': 1.25,
-		'constell': 'Her',
-		'desigNo': '93',
-		'bsNo': '6713',
-		'main': false,
-		'serialNo': 972,
-		'label': {
-			'vtr': {
-				'x': - 0.8321,
-				'y': 0.532,
-				'z': - 0.1571
-			},
-			'orthogVtr': {
-				'x': 0.5547,
-				'y': 0.7962,
-				'z': - 0.2417
-			},
-			'minZoom': 2.5738
-		}
-	},
-	{
-		'longitude': 277.55,
-		'latitude': - 14.55,
-		'magnitude': 4.67,
-		'b_v': 0.08,
-		'letter': 'gamma',
-		'constell': 'Sct',
-		'desigNo': '',
-		'bsNo': '6930',
-		'main': false,
-		'serialNo': 973,
-		'label': {
-			'vtr': {
-				'x': - 0.8426,
-				'y': - 0.5378,
-				'z': - 0.0291
-			},
-			'orthogVtr': {
-				'x': - 0.5233,
-				'y': 0.8048,
-				'z': 0.2801
-			},
-			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27898,17 +27849,41 @@ let allStars =
 		'desigNo': '61',
 		'bsNo': '7462',
 		'main': false,
-		'serialNo': 974,
+		'serialNo': 972,
 		'label': {
 			'vtr': {
-				'x': 0.5401,
-				'y': - 0.3404,
-				'z': 0.7697
+				'x': 0.8168,
+				'y': - 0.2886,
+				'z': 0.4996
 			},
 			'orthogVtr': {
-				'x': - 0.8306,
-				'y': - 0.0677,
-				'z': 0.5528
+				'x': - 0.5607,
+				'y': - 0.1928,
+				'z': 0.8053
+			},
+			'minZoom': 2.5738
+		}
+	},
+	{
+		'longitude': 270.21,
+		'latitude': 16.75,
+		'magnitude': 4.67,
+		'b_v': 1.25,
+		'constell': 'Her',
+		'desigNo': '93',
+		'bsNo': '6713',
+		'main': false,
+		'serialNo': 973,
+		'label': {
+			'vtr': {
+				'x': - 0.3817,
+				'y': - 0.8847,
+				'z': 0.2677
+			},
+			'orthogVtr': {
+				'x': - 0.9243,
+				'y': 0.3664,
+				'z': - 0.1069
 			},
 			'minZoom': 2.5738
 		}
@@ -27923,44 +27898,44 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8039',
 		'main': false,
-		'serialNo': 975,
+		'serialNo': 974,
 		'label': {
 			'vtr': {
-				'x': - 0.7606,
-				'y': - 0.1651,
-				'z': 0.6279
+				'x': - 0.7922,
+				'y': - 0.3239,
+				'z': 0.5173
 			},
 			'orthogVtr': {
-				'x': 0.2367,
-				'y': 0.83,
-				'z': 0.505
+				'x': 0.0838,
+				'y': 0.7819,
+				'z': 0.6178
 			},
 			'minZoom': 2.5738
 		}
 	},
 	{
-		'longitude': 31.32,
-		'latitude': - 29.21,
-		'magnitude': 4.68,
-		'b_v': - 0.16,
-		'letter': 'nu',
-		'constell': 'For',
+		'longitude': 277.55,
+		'latitude': - 14.55,
+		'magnitude': 4.67,
+		'b_v': 0.08,
+		'letter': 'gamma',
+		'constell': 'Sct',
 		'desigNo': '',
-		'bsNo': '612',
+		'bsNo': '6930',
 		'main': false,
-		'serialNo': 976,
+		'serialNo': 975,
 		'label': {
 			'vtr': {
-				'x': 0.3075,
-				'y': 0.8561,
-				'z': - 0.4155
+				'x': 0.161,
+				'y': - 0.9493,
+				'z': - 0.2699
 			},
 			'orthogVtr': {
-				'x': - 0.5912,
-				'y': - 0.1703,
-				'z': - 0.7884
+				'x': - 0.9787,
+				'y': - 0.1888,
+				'z': 0.0803
 			},
-			'minZoom': 2.5976
+			'minZoom': 2.5738
 		}
 	},
 	{
@@ -27973,17 +27948,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6020',
 		'main': false,
-		'serialNo': 977,
+		'serialNo': 976,
 		'label': {
 			'vtr': {
-				'x': - 0.8157,
-				'y': - 0.0381,
-				'z': - 0.5773
+				'x': - 0.5343,
+				'y': - 0.1085,
+				'z': - 0.8383
 			},
 			'orthogVtr': {
-				'x': - 0.5729,
-				'y': 0.1915,
-				'z': 0.7969
+				'x': - 0.8415,
+				'y': 0.1624,
+				'z': 0.5153
 			},
 			'minZoom': 2.5976
 		}
@@ -27998,17 +27973,42 @@ let allStars =
 		'desigNo': '23',
 		'bsNo': '8264',
 		'main': false,
+		'serialNo': 977,
+		'label': {
+			'vtr': {
+				'x': 0.4869,
+				'y': 0.7006,
+				'z': - 0.5216
+			},
+			'orthogVtr': {
+				'x': 0.3309,
+				'y': - 0.7006,
+				'z': - 0.6322
+			},
+			'minZoom': 2.5976
+		}
+	},
+	{
+		'longitude': 31.32,
+		'latitude': - 29.21,
+		'magnitude': 4.68,
+		'b_v': - 0.16,
+		'letter': 'nu',
+		'constell': 'For',
+		'desigNo': '',
+		'bsNo': '612',
+		'main': false,
 		'serialNo': 978,
 		'label': {
 			'vtr': {
-				'x': 0.5457,
-				'y': - 0.1933,
-				'z': - 0.8154
+				'x': 0.3075,
+				'y': 0.8561,
+				'z': - 0.4155
 			},
 			'orthogVtr': {
-				'x': - 0.221,
-				'y': - 0.9718,
-				'z': 0.0825
+				'x': - 0.5912,
+				'y': - 0.1703,
+				'z': - 0.7884
 			},
 			'minZoom': 2.5976
 		}
@@ -28026,62 +28026,14 @@ let allStars =
 		'serialNo': 979,
 		'label': {
 			'vtr': {
-				'x': 0.7556,
-				'y': 0.1461,
-				'z': 0.6385
+				'x': 0.8096,
+				'y': 0.3817,
+				'z': - 0.446
 			},
 			'orthogVtr': {
-				'x': 0.5633,
-				'y': 0.3527,
-				'z': - 0.7472
-			},
-			'minZoom': 2.5976
-		}
-	},
-	{
-		'longitude': 159.93,
-		'latitude': 31.88,
-		'magnitude': 4.68,
-		'b_v': 0.82,
-		'constell': 'LMi',
-		'desigNo': '37',
-		'bsNo': '4166',
-		'main': false,
-		'serialNo': 980,
-		'label': {
-			'vtr': {
-				'x': 0.6031,
-				'y': 0.706,
-				'z': - 0.3711
-			},
-			'orthogVtr': {
-				'x': - 0.0097,
-				'y': 0.4718,
-				'z': 0.8817
-			},
-			'minZoom': 2.5976
-		}
-	},
-	{
-		'longitude': 144.84,
-		'latitude': 4.57,
-		'magnitude': 4.68,
-		'b_v': 1.31,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3834',
-		'main': false,
-		'serialNo': 981,
-		'label': {
-			'vtr': {
-				'x': - 0.557,
-				'y': - 0.3815,
-				'z': 0.7378
-			},
-			'orthogVtr': {
-				'x': 0.1602,
-				'y': - 0.9209,
-				'z': - 0.3553
+				'x': - 0.4825,
+				'y': 0,
+				'z': - 0.8759
 			},
 			'minZoom': 2.5976
 		}
@@ -28096,17 +28048,65 @@ let allStars =
 		'desigNo': '29',
 		'bsNo': '3950',
 		'main': false,
+		'serialNo': 980,
+		'label': {
+			'vtr': {
+				'x': 0.4958,
+				'y': 0,
+				'z': - 0.8685
+			},
+			'orthogVtr': {
+				'x': 0.1203,
+				'y': 0.9904,
+				'z': 0.0687
+			},
+			'minZoom': 2.5976
+		}
+	},
+	{
+		'longitude': 159.93,
+		'latitude': 31.88,
+		'magnitude': 4.68,
+		'b_v': 0.82,
+		'constell': 'LMi',
+		'desigNo': '37',
+		'bsNo': '4166',
+		'main': false,
+		'serialNo': 981,
+		'label': {
+			'vtr': {
+				'x': 0.3432,
+				'y': 0,
+				'z': - 0.9393
+			},
+			'orthogVtr': {
+				'x': 0.4961,
+				'y': 0.8492,
+				'z': 0.1812
+			},
+			'minZoom': 2.5976
+		}
+	},
+	{
+		'longitude': 144.84,
+		'latitude': 4.57,
+		'magnitude': 4.68,
+		'b_v': 1.31,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3834',
+		'main': false,
 		'serialNo': 982,
 		'label': {
 			'vtr': {
-				'x': - 0.504,
-				'y': - 0.379,
-				'z': 0.7761
+				'x': 0.5759,
+				'y': 0,
+				'z': - 0.8175
 			},
 			'orthogVtr': {
-				'x': 0.0786,
-				'y': - 0.915,
-				'z': - 0.3958
+				'x': 0.0651,
+				'y': 0.9968,
+				'z': 0.0459
 			},
 			'minZoom': 2.5976
 		}
@@ -28149,14 +28149,14 @@ let allStars =
 		'serialNo': 984,
 		'label': {
 			'vtr': {
-				'x': 0.8588,
-				'y': 0.3881,
-				'z': - 0.3344
+				'x': - 0.8768,
+				'y': - 0.4564,
+				'z': 0.1516
 			},
 			'orthogVtr': {
-				'x': - 0.1768,
-				'y': - 0.3881,
-				'z': - 0.9045
+				'x': 0.0059,
+				'y': 0.3049,
+				'z': 0.9524
 			},
 			'minZoom': 2.6217
 		}
@@ -28174,39 +28174,39 @@ let allStars =
 		'serialNo': 985,
 		'label': {
 			'vtr': {
-				'x': 0.2336,
-				'y': 0.1438,
-				'z': - 0.9616
+				'x': 0.3538,
+				'y': 0.2821,
+				'z': - 0.8918
 			},
 			'orthogVtr': {
-				'x': - 0.6388,
-				'y': - 0.7229,
-				'z': - 0.2633
+				'x': - 0.581,
+				'y': - 0.6809,
+				'z': - 0.4459
 			},
 			'minZoom': 2.6217
 		}
 	},
 	{
-		'longitude': 280.81,
-		'latitude': - 9.03,
+		'longitude': 174.39,
+		'latitude': - 9.9,
 		'magnitude': 4.7,
-		'b_v': 0.36,
-		'letter': 'delta',
-		'constell': 'Sct',
-		'desigNo': '',
-		'bsNo': '7020',
+		'b_v': - 0.07,
+		'letter': 'theta',
+		'constell': 'Crt',
+		'desigNo': '21',
+		'bsNo': '4468',
 		'main': false,
 		'serialNo': 986,
 		'label': {
 			'vtr': {
-				'x': - 0.9576,
-				'y': 0.1927,
-				'z': 0.214
+				'x': - 0.1966,
+				'y': 0.8191,
+				'z': 0.5389
 			},
 			'orthogVtr': {
-				'x': 0.2205,
-				'y': 0.9686,
-				'z': 0.1146
+				'x': 0.0138,
+				'y': - 0.5473,
+				'z': 0.8368
 			},
 			'minZoom': 2.6459
 		}
@@ -28224,63 +28224,14 @@ let allStars =
 		'serialNo': 987,
 		'label': {
 			'vtr': {
-				'x': 0.4856,
-				'y': 0.5468,
-				'z': - 0.682
+				'x': - 0.6717,
+				'y': 0,
+				'z': 0.7408
 			},
 			'orthogVtr': {
-				'x': 0.4823,
-				'y': - 0.8183,
-				'z': - 0.3127
-			},
-			'minZoom': 2.6459
-		}
-	},
-	{
-		'longitude': 174.39,
-		'latitude': - 9.9,
-		'magnitude': 4.7,
-		'b_v': - 0.07,
-		'letter': 'theta',
-		'constell': 'Crt',
-		'desigNo': '21',
-		'bsNo': '4468',
-		'main': false,
-		'serialNo': 988,
-		'label': {
-			'vtr': {
-				'x': - 0.1487,
-				'y': 0.9662,
-				'z': - 0.2106
-			},
-			'orthogVtr': {
-				'x': - 0.1293,
-				'y': 0.1922,
-				'z': 0.9728
-			},
-			'minZoom': 2.6459
-		}
-	},
-	{
-		'longitude': 343.55,
-		'latitude': 84.44,
-		'magnitude': 4.7,
-		'b_v': 1.42,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8748',
-		'main': false,
-		'serialNo': 989,
-		'label': {
-			'vtr': {
-				'x': 0.4747,
-				'y': - 0.0685,
-				'z': 0.8775
-			},
-			'orthogVtr': {
-				'x': - 0.8752,
-				'y': 0.0685,
-				'z': 0.4789
+				'x': - 0.1312,
+				'y': 0.9842,
+				'z': - 0.119
 			},
 			'minZoom': 2.6459
 		}
@@ -28295,7 +28246,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4494',
 		'main': false,
-		'serialNo': 990,
+		'serialNo': 988,
 		'label': {
 			'vtr': {
 				'x': 0.5745,
@@ -28311,6 +28262,80 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 280.81,
+		'latitude': - 9.03,
+		'magnitude': 4.7,
+		'b_v': 0.36,
+		'letter': 'delta',
+		'constell': 'Sct',
+		'desigNo': '',
+		'bsNo': '7020',
+		'main': false,
+		'serialNo': 989,
+		'label': {
+			'vtr': {
+				'x': - 0.9691,
+				'y': - 0.1927,
+				'z': 0.1539
+			},
+			'orthogVtr': {
+				'x': - 0.1628,
+				'y': 0.9686,
+				'z': 0.1878
+			},
+			'minZoom': 2.6459
+		}
+	},
+	{
+		'longitude': 343.55,
+		'latitude': 84.44,
+		'magnitude': 4.7,
+		'b_v': 1.42,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '8748',
+		'main': false,
+		'serialNo': 990,
+		'label': {
+			'vtr': {
+				'x': 0.0915,
+				'y': 0.0189,
+				'z': - 0.9956
+			},
+			'orthogVtr': {
+				'x': 0.9915,
+				'y': - 0.095,
+				'z': 0.0893
+			},
+			'minZoom': 2.6459
+		}
+	},
+	{
+		'longitude': 83.47,
+		'latitude': 32.2,
+		'magnitude': 4.71,
+		'b_v': 0.28,
+		'letter': 'chi',
+		'constell': 'Aur',
+		'desigNo': '25',
+		'bsNo': '1843',
+		'main': false,
+		'serialNo': 991,
+		'label': {
+			'vtr': {
+				'x': - 0.0606,
+				'y': 0.8462,
+				'z': 0.5294
+			},
+			'orthogVtr': {
+				'x': - 0.9935,
+				'y': 0,
+				'z': - 0.1137
+			},
+			'minZoom': 2.6704
+		}
+	},
+	{
 		'longitude': 45.16,
 		'latitude': 8.98,
 		'magnitude': 4.71,
@@ -28320,17 +28345,17 @@ let allStars =
 		'desigNo': '91',
 		'bsNo': '896',
 		'main': false,
-		'serialNo': 991,
+		'serialNo': 992,
 		'label': {
 			'vtr': {
-				'x': 0.4236,
-				'y': 0.6984,
-				'z': 0.5769
+				'x': - 0.7091,
+				'y': 0,
+				'z': - 0.7051
 			},
 			'orthogVtr': {
-				'x': - 0.5792,
-				'y': 0.6984,
-				'z': - 0.4203
+				'x': 0.1101,
+				'y': - 0.9877,
+				'z': - 0.1107
 			},
 			'minZoom': 2.6704
 		}
@@ -28345,42 +28370,17 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '4514',
 		'main': false,
-		'serialNo': 992,
-		'label': {
-			'vtr': {
-				'x': 0.3159,
-				'y': - 0.9486,
-				'z': 0.0198
-			},
-			'orthogVtr': {
-				'x': 0.0626,
-				'y': 0,
-				'z': - 0.998
-			},
-			'minZoom': 2.6704
-		}
-	},
-	{
-		'longitude': 83.47,
-		'latitude': 32.2,
-		'magnitude': 4.71,
-		'b_v': 0.28,
-		'letter': 'chi',
-		'constell': 'Aur',
-		'desigNo': '25',
-		'bsNo': '1843',
-		'main': false,
 		'serialNo': 993,
 		'label': {
 			'vtr': {
-				'x': - 0.2533,
-				'y': 0.8299,
-				'z': 0.4971
+				'x': 0.322,
+				'y': - 0.9304,
+				'z': - 0.1753
 			},
 			'orthogVtr': {
-				'x': - 0.9626,
-				'y': - 0.1651,
-				'z': - 0.2148
+				'x': - 0.0002,
+				'y': 0.1851,
+				'z': - 0.9827
 			},
 			'minZoom': 2.6704
 		}
@@ -28398,14 +28398,14 @@ let allStars =
 		'serialNo': 994,
 		'label': {
 			'vtr': {
-				'x': 0.5545,
-				'y': 0.4971,
-				'z': - 0.6674
+				'x': 0.004,
+				'y': 0.5277,
+				'z': - 0.8494
 			},
 			'orthogVtr': {
-				'x': - 0.8226,
-				'y': 0.2059,
-				'z': - 0.5301
+				'x': - 0.992,
+				'y': - 0.105,
+				'z': - 0.0699
 			},
 			'minZoom': 2.6704
 		}
@@ -28423,39 +28423,14 @@ let allStars =
 		'serialNo': 995,
 		'label': {
 			'vtr': {
-				'x': 0.7521,
-				'y': 0.3242,
-				'z': - 0.5737
+				'x': 0.7626,
+				'y': 0.4706,
+				'z': - 0.4438
 			},
 			'orthogVtr': {
-				'x': - 0.1274,
-				'y': - 0.7826,
-				'z': - 0.6093
-			},
-			'minZoom': 2.6704
-		}
-	},
-	{
-		'longitude': 52.42,
-		'latitude': - 62.88,
-		'magnitude': 4.71,
-		'b_v': 0.41,
-		'letter': 'kappa',
-		'constell': 'Ret',
-		'desigNo': '',
-		'bsNo': '1083',
-		'main': false,
-		'serialNo': 996,
-		'label': {
-			'vtr': {
-				'x': 0.5245,
-				'y': - 0.1744,
-				'z': 0.8334
-			},
-			'orthogVtr': {
-				'x': 0.8048,
-				'y': 0.4212,
-				'z': - 0.4183
+				'x': 0.0217,
+				'y': - 0.7044,
+				'z': - 0.7095
 			},
 			'minZoom': 2.6704
 		}
@@ -28470,41 +28445,17 @@ let allStars =
 		'desigNo': '4',
 		'bsNo': '1556',
 		'main': false,
-		'serialNo': 997,
+		'serialNo': 996,
 		'label': {
 			'vtr': {
-				'x': 0.9536,
-				'y': - 0.1891,
-				'z': 0.2344
+				'x': - 0.591,
+				'y': 0.8058,
+				'z': 0.0376
 			},
 			'orthogVtr': {
-				'x': 0.1177,
-				'y': 0.9505,
-				'z': 0.2876
-			},
-			'minZoom': 2.6704
-		}
-	},
-	{
-		'longitude': 209.73,
-		'latitude': - 63.77,
-		'magnitude': 4.71,
-		'b_v': 1.08,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5241',
-		'main': false,
-		'serialNo': 998,
-		'label': {
-			'vtr': {
-				'x': 0.9015,
-				'y': - 0.3125,
-				'z': 0.2995
-			},
-			'orthogVtr': {
-				'x': 0.2001,
-				'y': - 0.3125,
-				'z': - 0.9286
+				'x': - 0.7575,
+				'y': - 0.5384,
+				'z': - 0.3691
 			},
 			'minZoom': 2.6704
 		}
@@ -28519,7 +28470,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3718',
 		'main': false,
-		'serialNo': 999,
+		'serialNo': 997,
 		'label': {
 			'vtr': {
 				'x': 0.2093,
@@ -28535,6 +28486,80 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 52.42,
+		'latitude': - 62.88,
+		'magnitude': 4.71,
+		'b_v': 0.41,
+		'letter': 'kappa',
+		'constell': 'Ret',
+		'desigNo': '',
+		'bsNo': '1083',
+		'main': false,
+		'serialNo': 998,
+		'label': {
+			'vtr': {
+				'x': 0.3574,
+				'y': - 0.2533,
+				'z': 0.899
+			},
+			'orthogVtr': {
+				'x': 0.8916,
+				'y': 0.379,
+				'z': - 0.2477
+			},
+			'minZoom': 2.6704
+		}
+	},
+	{
+		'longitude': 209.73,
+		'latitude': - 63.77,
+		'magnitude': 4.71,
+		'b_v': 1.08,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5241',
+		'main': false,
+		'serialNo': 999,
+		'label': {
+			'vtr': {
+				'x': 0.5299,
+				'y': - 0.4083,
+				'z': - 0.7433
+			},
+			'orthogVtr': {
+				'x': - 0.7563,
+				'y': 0.1691,
+				'z': - 0.632
+			},
+			'minZoom': 2.6704
+		}
+	},
+	{
+		'longitude': 199.58,
+		'latitude': 40.48,
+		'magnitude': 4.72,
+		'b_v': 0.31,
+		'letter': 'AO',
+		'constell': 'CVn',
+		'desigNo': '20',
+		'bsNo': '5017',
+		'main': false,
+		'serialNo': 1000,
+		'label': {
+			'vtr': {
+				'x': 0.2094,
+				'y': - 0.1484,
+				'z': 0.9665
+			},
+			'orthogVtr': {
+				'x': - 0.6653,
+				'y': - 0.746,
+				'z': 0.0296
+			},
+			'minZoom': 2.6951
+		}
+	},
+	{
 		'longitude': 21.8,
 		'latitude': 68.22,
 		'magnitude': 4.72,
@@ -28544,17 +28569,17 @@ let allStars =
 		'desigNo': '36',
 		'bsNo': '399',
 		'main': false,
-		'serialNo': 1000,
+		'serialNo': 1001,
 		'label': {
 			'vtr': {
-				'x': 0.5106,
-				'y': - 0.3085,
-				'z': - 0.8026
+				'x': - 0.8622,
+				'y': 0.371,
+				'z': 0.3449
 			},
 			'orthogVtr': {
-				'x': 0.7878,
-				'y': - 0.2061,
-				'z': 0.5804
+				'x': - 0.3714,
+				'y': 0,
+				'z': - 0.9285
 			},
 			'minZoom': 2.6951
 		}
@@ -28568,17 +28593,17 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '1765',
 		'main': false,
-		'serialNo': 1001,
+		'serialNo': 1002,
 		'label': {
 			'vtr': {
-				'x': 0.5491,
-				'y': 0.8315,
-				'z': 0.0849
+				'x': 0.1935,
+				'y': 0.9808,
+				'z': 0.0254
 			},
 			'orthogVtr': {
-				'x': - 0.8199,
-				'y': 0.5556,
-				'z': - 0.1385
+				'x': - 0.9676,
+				'y': 0.1951,
+				'z': - 0.1604
 			},
 			'minZoom': 2.6951
 		}
@@ -28593,42 +28618,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2212',
 		'main': false,
-		'serialNo': 1002,
-		'label': {
-			'vtr': {
-				'x': - 0.6795,
-				'y': - 0.4059,
-				'z': 0.6112
-			},
-			'orthogVtr': {
-				'x': 0.7332,
-				'y': - 0.4059,
-				'z': 0.5456
-			},
-			'minZoom': 2.6951
-		}
-	},
-	{
-		'longitude': 199.58,
-		'latitude': 40.48,
-		'magnitude': 4.72,
-		'b_v': 0.31,
-		'letter': 'AO',
-		'constell': 'CVn',
-		'desigNo': '20',
-		'bsNo': '5017',
-		'main': false,
 		'serialNo': 1003,
 		'label': {
 			'vtr': {
-				'x': 0.448,
-				'y': 0.1484,
-				'z': 0.8816
+				'x': - 0.2322,
+				'y': 0.563,
+				'z': - 0.7932
 			},
 			'orthogVtr': {
-				'x': - 0.5345,
-				'y': - 0.746,
-				'z': 0.3972
+				'x': - 0.9723,
+				'y': - 0.112,
+				'z': 0.2051
 			},
 			'minZoom': 2.6951
 		}
@@ -28646,39 +28646,14 @@ let allStars =
 		'serialNo': 1004,
 		'label': {
 			'vtr': {
-				'x': 0.5449,
-				'y': - 0.5489,
-				'z': - 0.6339
+				'x': 0.3765,
+				'y': 0.9127,
+				'z': - 0.1589
 			},
 			'orthogVtr': {
-				'x': - 0.4922,
-				'y': - 0.8214,
-				'z': 0.2881
-			},
-			'minZoom': 2.72
-		}
-	},
-	{
-		'longitude': 241.93,
-		'latitude': - 45.22,
-		'magnitude': 4.73,
-		'b_v': 0.23,
-		'letter': 'delta',
-		'constell': 'Nor',
-		'desigNo': '',
-		'bsNo': '5980',
-		'main': false,
-		'serialNo': 1005,
-		'label': {
-			'vtr': {
-				'x': 0.943,
-				'y': - 0.2696,
-				'z': 0.195
-			},
-			'orthogVtr': {
-				'x': - 0.0291,
-				'y': - 0.6508,
-				'z': - 0.7587
+				'x': 0.6305,
+				'y': - 0.3781,
+				'z': - 0.6779
 			},
 			'minZoom': 2.72
 		}
@@ -28693,43 +28668,44 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '6018',
 		'main': false,
-		'serialNo': 1006,
+		'serialNo': 1005,
 		'label': {
 			'vtr': {
-				'x': 0.2753,
-				'y': 0.8044,
-				'z': - 0.5265
+				'x': 0.4429,
+				'y': 0.7889,
+				'z': - 0.426
 			},
 			'orthogVtr': {
-				'x': 0.8862,
-				'y': 0,
-				'z': 0.4633
+				'x': 0.8155,
+				'y': - 0.1569,
+				'z': 0.5571
 			},
 			'minZoom': 2.72
 		}
 	},
 	{
-		'longitude': 293.11,
-		'latitude': 34.49,
-		'magnitude': 4.74,
-		'b_v': - 0.15,
-		'constell': 'Cyg',
-		'desigNo': '8',
-		'bsNo': '7426',
+		'longitude': 241.93,
+		'latitude': - 45.22,
+		'magnitude': 4.73,
+		'b_v': 0.23,
+		'letter': 'delta',
+		'constell': 'Nor',
+		'desigNo': '',
+		'bsNo': '5980',
 		'main': false,
-		'serialNo': 1007,
+		'serialNo': 1006,
 		'label': {
 			'vtr': {
-				'x': 0.5573,
-				'y': - 0.7615,
-				'z': 0.331
+				'x': 0.8601,
+				'y': - 0.4981,
+				'z': - 0.1101
 			},
 			'orthogVtr': {
-				'x': - 0.7647,
-				'y': - 0.3154,
-				'z': 0.5619
+				'x': - 0.3878,
+				'y': - 0.4981,
+				'z': - 0.7756
 			},
-			'minZoom': 2.7452
+			'minZoom': 2.72
 		}
 	},
 	{
@@ -28742,139 +28718,41 @@ let allStars =
 		'desigNo': '76',
 		'bsNo': '740',
 		'main': false,
+		'serialNo': 1007,
+		'label': {
+			'vtr': {
+				'x': 0.2922,
+				'y': - 0.6825,
+				'z': 0.67
+			},
+			'orthogVtr': {
+				'x': 0.5829,
+				'y': 0.6825,
+				'z': 0.441
+			},
+			'minZoom': 2.7452
+		}
+	},
+	{
+		'longitude': 293.11,
+		'latitude': 34.49,
+		'magnitude': 4.74,
+		'b_v': - 0.15,
+		'constell': 'Cyg',
+		'desigNo': '8',
+		'bsNo': '7426',
+		'main': false,
 		'serialNo': 1008,
 		'label': {
 			'vtr': {
-				'x': 0.1729,
-				'y': - 0.8025,
-				'z': 0.5711
+				'x': 0.3974,
+				'y': - 0.8084,
+				'z': 0.4342
 			},
 			'orthogVtr': {
-				'x': 0.6287,
-				'y': 0.5362,
-				'z': 0.5632
-			},
-			'minZoom': 2.7452
-		}
-	},
-	{
-		'longitude': 199.83,
-		'latitude': - 18.41,
-		'magnitude': 4.74,
-		'b_v': 0.71,
-		'constell': 'Vir',
-		'desigNo': '61',
-		'bsNo': '5019',
-		'main': false,
-		'serialNo': 1009,
-		'label': {
-			'vtr': {
-				'x': - 0.3392,
-				'y': 0,
-				'z': - 0.9407
-			},
-			'orthogVtr': {
-				'x': - 0.2971,
-				'y': 0.9488,
-				'z': 0.1071
-			},
-			'minZoom': 2.7452
-		}
-	},
-	{
-		'longitude': 354.7,
-		'latitude': - 45.4,
-		'magnitude': 4.74,
-		'b_v': 0.08,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8959',
-		'main': false,
-		'serialNo': 1010,
-		'label': {
-			'vtr': {
-				'x': 0.3567,
-				'y': 0.2687,
-				'z': - 0.8948
-			},
-			'orthogVtr': {
-				'x': - 0.6197,
-				'y': - 0.6487,
-				'z': - 0.4418
-			},
-			'minZoom': 2.7452
-		}
-	},
-	{
-		'longitude': 52.87,
-		'latitude': - 5.02,
-		'magnitude': 4.74,
-		'b_v': - 0.09,
-		'constell': 'Eri',
-		'desigNo': '17',
-		'bsNo': '1070',
-		'main': false,
-		'serialNo': 1011,
-		'label': {
-			'vtr': {
-				'x': - 0.6336,
-				'y': 0.5534,
-				'z': - 0.5407
-			},
-			'orthogVtr': {
-				'x': - 0.4869,
-				'y': - 0.8283,
-				'z': - 0.2773
-			},
-			'minZoom': 2.7452
-		}
-	},
-	{
-		'longitude': 20.11,
-		'latitude': 27.36,
-		'magnitude': 4.74,
-		'b_v': 0.03,
-		'letter': 'upsilon',
-		'constell': 'Psc',
-		'desigNo': '90',
-		'bsNo': '383',
-		'main': false,
-		'serialNo': 1012,
-		'label': {
-			'vtr': {
-				'x': - 0.3438,
-				'y': 0,
-				'z': - 0.939
-			},
-			'orthogVtr': {
-				'x': 0.4316,
-				'y': - 0.8881,
-				'z': - 0.158
-			},
-			'minZoom': 2.7452
-		}
-	},
-	{
-		'longitude': 136.02,
-		'latitude': 67.56,
-		'magnitude': 4.74,
-		'b_v': 1.54,
-		'letter': 'rho',
-		'constell': 'UMa',
-		'desigNo': '8',
-		'bsNo': '3576',
-		'main': false,
-		'serialNo': 1013,
-		'label': {
-			'vtr': {
-				'x': - 0.8802,
-				'y': - 0.3527,
-				'z': - 0.3176
-			},
-			'orthogVtr': {
-				'x': 0.387,
-				'y': - 0.1461,
-				'z': - 0.9104
+				'x': - 0.8587,
+				'y': - 0.1608,
+				'z': 0.4866
 			},
 			'minZoom': 2.7452
 		}
@@ -28889,44 +28767,141 @@ let allStars =
 		'desigNo': '59',
 		'bsNo': '8047',
 		'main': false,
-		'serialNo': 1014,
+		'serialNo': 1009,
 		'label': {
 			'vtr': {
-				'x': 0.7057,
-				'y': 0,
-				'z': - 0.7085
+				'x': 0.2962,
+				'y': 0.3747,
+				'z': - 0.8786
 			},
 			'orthogVtr': {
-				'x': 0.5231,
-				'y': - 0.6744,
-				'z': 0.5211
+				'x': 0.827,
+				'y': - 0.5608,
+				'z': 0.0397
 			},
 			'minZoom': 2.7452
 		}
 	},
 	{
-		'longitude': 235.74,
-		'latitude': - 19.73,
-		'magnitude': 4.75,
-		'b_v': 1.57,
-		'letter': 'kappa',
-		'constell': 'Lib',
-		'desigNo': '43',
-		'bsNo': '5838',
+		'longitude': 52.87,
+		'latitude': - 5.02,
+		'magnitude': 4.74,
+		'b_v': - 0.09,
+		'constell': 'Eri',
+		'desigNo': '17',
+		'bsNo': '1070',
 		'main': false,
-		'serialNo': 1015,
+		'serialNo': 1010,
 		'label': {
 			'vtr': {
-				'x': - 0.7188,
-				'y': 0.6656,
-				'z': - 0.2008
+				'x': 0.6336,
+				'y': - 0.5534,
+				'z': 0.5407
 			},
 			'orthogVtr': {
-				'x': 0.45,
-				'y': 0.6656,
-				'z': 0.5954
+				'x': 0.4869,
+				'y': 0.8283,
+				'z': 0.2773
 			},
-			'minZoom': 2.7706
+			'minZoom': 2.7452
+		}
+	},
+	{
+		'longitude': 20.11,
+		'latitude': 27.36,
+		'magnitude': 4.74,
+		'b_v': 0.03,
+		'letter': 'upsilon',
+		'constell': 'Psc',
+		'desigNo': '90',
+		'bsNo': '383',
+		'main': false,
+		'serialNo': 1011,
+		'label': {
+			'vtr': {
+				'x': 0.5498,
+				'y': - 0.7385,
+				'z': 0.3903
+			},
+			'orthogVtr': {
+				'x': 0.0461,
+				'y': 0.4934,
+				'z': 0.8686
+			},
+			'minZoom': 2.7452
+		}
+	},
+	{
+		'longitude': 136.02,
+		'latitude': 67.56,
+		'magnitude': 4.74,
+		'b_v': 1.54,
+		'letter': 'rho',
+		'constell': 'UMa',
+		'desigNo': '8',
+		'bsNo': '3576',
+		'main': false,
+		'serialNo': 1012,
+		'label': {
+			'vtr': {
+				'x': - 0.7878,
+				'y': - 0.3744,
+				'z': - 0.4891
+			},
+			'orthogVtr': {
+				'x': 0.5513,
+				'y': - 0.0745,
+				'z': - 0.831
+			},
+			'minZoom': 2.7452
+		}
+	},
+	{
+		'longitude': 199.83,
+		'latitude': - 18.41,
+		'magnitude': 4.74,
+		'b_v': 0.71,
+		'constell': 'Vir',
+		'desigNo': '61',
+		'bsNo': '5019',
+		'main': false,
+		'serialNo': 1013,
+		'label': {
+			'vtr': {
+				'x': - 0.0298,
+				'y': - 0.6709,
+				'z': - 0.7409
+			},
+			'orthogVtr': {
+				'x': - 0.4499,
+				'y': 0.6709,
+				'z': - 0.5894
+			},
+			'minZoom': 2.7452
+		}
+	},
+	{
+		'longitude': 354.7,
+		'latitude': - 45.4,
+		'magnitude': 4.74,
+		'b_v': 0.08,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '8959',
+		'main': false,
+		'serialNo': 1014,
+		'label': {
+			'vtr': {
+				'x': - 0.7134,
+				'y': - 0.6887,
+				'z': 0.1297
+			},
+			'orthogVtr': {
+				'x': 0.0477,
+				'y': 0.137,
+				'z': 0.9894
+			},
+			'minZoom': 2.7452
 		}
 	},
 	{
@@ -28939,41 +28914,67 @@ let allStars =
 		'desigNo': '21',
 		'bsNo': '5350',
 		'main': false,
-		'serialNo': 1016,
+		'serialNo': 1015,
 		'label': {
 			'vtr': {
-				'x': - 0.7426,
+				'x': - 0.5233,
 				'y': - 0.6134,
-				'z': 0.2688
+				'z': 0.5915
 			},
 			'orthogVtr': {
-				'x': - 0.4254,
-				'y': 0.122,
-				'z': - 0.8968
+				'x': - 0.6772,
+				'y': - 0.122,
+				'z': - 0.7256
 			},
 			'minZoom': 2.7706
 		}
 	},
 	{
-		'longitude': 170.02,
-		'latitude': 38.09,
+		'longitude': 235.74,
+		'latitude': - 19.73,
+		'magnitude': 4.75,
+		'b_v': 1.57,
+		'letter': 'kappa',
+		'constell': 'Lib',
+		'desigNo': '43',
+		'bsNo': '5838',
+		'main': false,
+		'serialNo': 1016,
+		'label': {
+			'vtr': {
+				'x': - 0.7928,
+				'y': 0.523,
+				'z': - 0.3131
+			},
+			'orthogVtr': {
+				'x': 0.3012,
+				'y': 0.7827,
+				'z': 0.5447
+			},
+			'minZoom': 2.7706
+		}
+	},
+	{
+		'longitude': 324.6,
+		'latitude': 62.16,
 		'magnitude': 4.76,
-		'b_v': 0.11,
-		'constell': 'UMa',
-		'desigNo': '55',
-		'bsNo': '4380',
+		'b_v': 0.25,
+		'letter': 'v337',
+		'constell': 'Cep',
+		'desigNo': '9',
+		'bsNo': '8279',
 		'main': false,
 		'serialNo': 1017,
 		'label': {
 			'vtr': {
-				'x': - 0.6015,
-				'y': - 0.6544,
-				'z': 0.4583
+				'x': - 0.8199,
+				'y': 0.458,
+				'z': - 0.3434
 			},
 			'orthogVtr': {
-				'x': - 0.1934,
-				'y': - 0.4373,
-				'z': - 0.8783
+				'x': 0.4275,
+				'y': 0.0911,
+				'z': - 0.8994
 			},
 			'minZoom': 2.7963
 		}
@@ -28991,14 +28992,14 @@ let allStars =
 		'serialNo': 1018,
 		'label': {
 			'vtr': {
-				'x': 0.5296,
-				'y': - 0.3574,
-				'z': 0.7693
+				'x': 0.4214,
+				'y': - 0.5189,
+				'z': 0.7437
 			},
 			'orthogVtr': {
-				'x': 0.5023,
-				'y': 0.8629,
-				'z': 0.0551
+				'x': 0.596,
+				'y': 0.7766,
+				'z': 0.2042
 			},
 			'minZoom': 2.7963
 		}
@@ -29016,39 +29017,38 @@ let allStars =
 		'serialNo': 1019,
 		'label': {
 			'vtr': {
-				'x': 0.1402,
-				'y': 0,
-				'z': 0.9901
+				'x': - 0.2967,
+				'y': - 0.3666,
+				'z': 0.8818
 			},
 			'orthogVtr': {
-				'x': 0.744,
-				'y': 0.6599,
-				'z': - 0.1054
+				'x': 0.6965,
+				'y': 0.5487,
+				'z': 0.4625
 			},
 			'minZoom': 2.7963
 		}
 	},
 	{
-		'longitude': 324.6,
-		'latitude': 62.16,
+		'longitude': 170.02,
+		'latitude': 38.09,
 		'magnitude': 4.76,
-		'b_v': 0.25,
-		'letter': 'v337',
-		'constell': 'Cep',
-		'desigNo': '9',
-		'bsNo': '8279',
+		'b_v': 0.11,
+		'constell': 'UMa',
+		'desigNo': '55',
+		'bsNo': '4380',
 		'main': false,
 		'serialNo': 1020,
 		'label': {
 			'vtr': {
-				'x': - 0.0812,
-				'y': - 0.2595,
-				'z': 0.9623
+				'x': 0.1934,
+				'y': 0.4373,
+				'z': 0.8783
 			},
 			'orthogVtr': {
-				'x': - 0.9211,
-				'y': 0.3883,
-				'z': 0.027
+				'x': - 0.6015,
+				'y': - 0.6544,
+				'z': 0.4583
 			},
 			'minZoom': 2.7963
 		}
@@ -29065,14 +29065,14 @@ let allStars =
 		'serialNo': 1021,
 		'label': {
 			'vtr': {
-				'x': - 0.4593,
-				'y': - 0.3264,
-				'z': - 0.8261
+				'x': - 0.9525,
+				'y': - 0.1352,
+				'z': - 0.273
 			},
 			'orthogVtr': {
-				'x': 0.8877,
-				'y': - 0.1352,
-				'z': - 0.4401
+				'x': 0.3029,
+				'y': - 0.3264,
+				'z': - 0.8954
 			},
 			'minZoom': 2.7963
 		}
@@ -29089,14 +29089,14 @@ let allStars =
 		'serialNo': 1022,
 		'label': {
 			'vtr': {
-				'x': 0.8696,
-				'y': 0,
-				'z': - 0.4938
+				'x': - 0.7915,
+				'y': 0.61,
+				'z': 0.0382
 			},
 			'orthogVtr': {
-				'x': - 0.2497,
-				'y': 0.8627,
-				'z': - 0.4398
+				'x': - 0.4383,
+				'y': - 0.61,
+				'z': 0.6601
 			},
 			'minZoom': 2.7963
 		}
@@ -29114,16 +29114,41 @@ let allStars =
 		'serialNo': 1023,
 		'label': {
 			'vtr': {
-				'x': 0.823,
-				'y': 0,
-				'z': - 0.568
+				'x': 0.6387,
+				'y': - 0.7271,
+				'z': 0.2517
 			},
 			'orthogVtr': {
-				'x': 0.3504,
-				'y': - 0.787,
-				'z': 0.5077
+				'x': - 0.6263,
+				'y': - 0.3012,
+				'z': 0.7191
 			},
 			'minZoom': 2.8221
+		}
+	},
+	{
+		'longitude': 264.21,
+		'latitude': 68.75,
+		'magnitude': 4.77,
+		'b_v': 0.43,
+		'letter': 'omega',
+		'constell': 'Dra',
+		'desigNo': '28',
+		'bsNo': '6596',
+		'main': true,
+		'serialNo': 1024,
+		'label': {
+			'vtr': {
+				'x': 0.8832,
+				'y': - 0.1387,
+				'z': 0.448
+			},
+			'orthogVtr': {
+				'x': - 0.4676,
+				'y': - 0.3348,
+				'z': 0.8181
+			},
+			'minZoom': 0.5
 		}
 	},
 	{
@@ -29136,7 +29161,7 @@ let allStars =
 		'desigNo': '40',
 		'bsNo': '4902',
 		'main': false,
-		'serialNo': 1024,
+		'serialNo': 1025,
 		'label': {
 			'vtr': {
 				'x': - 0.054,
@@ -29152,31 +29177,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 264.21,
-		'latitude': 68.75,
-		'magnitude': 4.77,
-		'b_v': 0.43,
-		'letter': 'omega',
-		'constell': 'Dra',
-		'desigNo': '28',
-		'bsNo': '6596',
-		'main': true,
-		'serialNo': 1025,
-		'label': {
-			'vtr': {
-				'x': 0.9949,
-				'y': 0,
-				'z': 0.1009
-			},
-			'orthogVtr': {
-				'x': - 0.094,
-				'y': - 0.3624,
-				'z': 0.9273
-			},
-			'minZoom': 0.5
-		}
-	},
-	{
 		'longitude': 146.25,
 		'latitude': - 27.85,
 		'magnitude': 4.78,
@@ -29189,39 +29189,38 @@ let allStars =
 		'serialNo': 1026,
 		'label': {
 			'vtr': {
-				'x': - 0.2726,
-				'y': 0.8672,
-				'z': - 0.4168
+				'x': 0.1182,
+				'y': 0.6252,
+				'z': - 0.7715
 			},
 			'orthogVtr': {
-				'x': - 0.6207,
-				'y': 0.1725,
-				'z': 0.7649
+				'x': - 0.6675,
+				'y': 0.6252,
+				'z': 0.4044
 			},
 			'minZoom': 2.8482
 		}
 	},
 	{
-		'longitude': 0.62,
-		'latitude': - 76.97,
+		'longitude': 13.48,
+		'latitude': - 1.05,
 		'magnitude': 4.78,
-		'b_v': 1.25,
-		'letter': 'theta',
-		'constell': 'Oct',
-		'desigNo': '',
-		'bsNo': '9084',
+		'b_v': 1.55,
+		'constell': 'Cet',
+		'desigNo': '20',
+		'bsNo': '248',
 		'main': false,
 		'serialNo': 1027,
 		'label': {
 			'vtr': {
-				'x': 0.5502,
-				'y': 0.1253,
-				'z': 0.8256
+				'x': 0.1522,
+				'y': - 0.707,
+				'z': 0.6906
 			},
 			'orthogVtr': {
-				'x': 0.804,
-				'y': 0.1875,
-				'z': - 0.5643
+				'x': 0.1774,
+				'y': 0.707,
+				'z': 0.6846
 			},
 			'minZoom': 2.8482
 		}
@@ -29238,14 +29237,63 @@ let allStars =
 		'serialNo': 1028,
 		'label': {
 			'vtr': {
-				'x': - 0.1019,
-				'y': 0,
-				'z': - 0.9948
+				'x': - 0.1843,
+				'y': - 0.1757,
+				'z': - 0.967
 			},
 			'orthogVtr': {
-				'x': 0.4322,
-				'y': 0.9007,
-				'z': - 0.0443
+				'x': 0.404,
+				'y': 0.8834,
+				'z': - 0.2375
+			},
+			'minZoom': 2.8482
+		}
+	},
+	{
+		'longitude': 122.44,
+		'latitude': 51.45,
+		'magnitude': 4.78,
+		'b_v': 0.05,
+		'constell': 'Lyn',
+		'desigNo': '27',
+		'bsNo': '3173',
+		'main': false,
+		'serialNo': 1029,
+		'label': {
+			'vtr': {
+				'x': - 0.1201,
+				'y': 0.5182,
+				'z': 0.8468
+			},
+			'orthogVtr': {
+				'x': - 0.9348,
+				'y': - 0.3462,
+				'z': 0.0793
+			},
+			'minZoom': 2.8482
+		}
+	},
+	{
+		'longitude': 0.62,
+		'latitude': - 76.97,
+		'magnitude': 4.78,
+		'b_v': 1.25,
+		'letter': 'theta',
+		'constell': 'Oct',
+		'desigNo': '',
+		'bsNo': '9084',
+		'main': false,
+		'serialNo': 1030,
+		'label': {
+			'vtr': {
+				'x': 0.9742,
+				'y': 0.2255,
+				'z': - 0.0105
+			},
+			'orthogVtr': {
+				'x': - 0.0108,
+				'y': 0,
+				'z': - 0.9999
 			},
 			'minZoom': 2.8482
 		}
@@ -29260,92 +29308,19 @@ let allStars =
 		'desigNo': '60',
 		'bsNo': '5015',
 		'main': false,
-		'serialNo': 1029,
-		'label': {
-			'vtr': {
-				'x': - 0.26,
-				'y': - 0.8278,
-				'z': - 0.4971
-			},
-			'orthogVtr': {
-				'x': - 0.2301,
-				'y': 0.5531,
-				'z': - 0.8007
-			},
-			'minZoom': 2.8482
-		}
-	},
-	{
-		'longitude': 122.44,
-		'latitude': 51.45,
-		'magnitude': 4.78,
-		'b_v': 0.05,
-		'constell': 'Lyn',
-		'desigNo': '27',
-		'bsNo': '3173',
-		'main': false,
-		'serialNo': 1030,
-		'label': {
-			'vtr': {
-				'x': 0.9348,
-				'y': 0.3462,
-				'z': - 0.0793
-			},
-			'orthogVtr': {
-				'x': - 0.1201,
-				'y': 0.5182,
-				'z': 0.8468
-			},
-			'minZoom': 2.8482
-		}
-	},
-	{
-		'longitude': 13.48,
-		'latitude': - 1.05,
-		'magnitude': 4.78,
-		'b_v': 1.55,
-		'constell': 'Cet',
-		'desigNo': '20',
-		'bsNo': '248',
-		'main': false,
 		'serialNo': 1031,
 		'label': {
 			'vtr': {
-				'x': 0.1147,
-				'y': - 0.8313,
-				'z': 0.5438
+				'x': 0.1521,
+				'y': 0.9765,
+				'z': 0.1529
 			},
 			'orthogVtr': {
-				'x': 0.2037,
-				'y': 0.5555,
-				'z': 0.8062
+				'x': 0.3121,
+				'y': - 0.1942,
+				'z': 0.93
 			},
 			'minZoom': 2.8482
-		}
-	},
-	{
-		'longitude': 199.11,
-		'latitude': - 67.99,
-		'magnitude': 4.79,
-		'b_v': - 0.08,
-		'letter': 'eta',
-		'constell': 'Mus',
-		'desigNo': '',
-		'bsNo': '4993',
-		'main': false,
-		'serialNo': 1032,
-		'label': {
-			'vtr': {
-				'x': 0.7589,
-				'y': - 0.2082,
-				'z': 0.617
-			},
-			'orthogVtr': {
-				'x': 0.5465,
-				'y': - 0.3116,
-				'z': - 0.7773
-			},
-			'minZoom': 2.8746
 		}
 	},
 	{
@@ -29357,17 +29332,17 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '8468',
 		'main': false,
-		'serialNo': 1033,
+		'serialNo': 1032,
 		'label': {
 			'vtr': {
-				'x': 0.9596,
-				'y': - 0.251,
-				'z': - 0.1274
+				'x': - 0.958,
+				'y': 0.2789,
+				'z': - 0.0666
 			},
 			'orthogVtr': {
-				'x': 0.0866,
-				'y': - 0.1677,
-				'z': 0.982
+				'x': 0.1023,
+				'y': 0.1155,
+				'z': - 0.988
 			},
 			'minZoom': 2.8746
 		}
@@ -29382,17 +29357,42 @@ let allStars =
 		'desigNo': '11',
 		'bsNo': '5901',
 		'main': false,
+		'serialNo': 1033,
+		'label': {
+			'vtr': {
+				'x': - 0.9014,
+				'y': - 0.3112,
+				'z': - 0.3011
+			},
+			'orthogVtr': {
+				'x': - 0.0392,
+				'y': 0.7512,
+				'z': - 0.6589
+			},
+			'minZoom': 2.8746
+		}
+	},
+	{
+		'longitude': 199.11,
+		'latitude': - 67.99,
+		'magnitude': 4.79,
+		'b_v': - 0.08,
+		'letter': 'eta',
+		'constell': 'Mus',
+		'desigNo': '',
+		'bsNo': '4993',
+		'main': false,
 		'serialNo': 1034,
 		'label': {
 			'vtr': {
-				'x': 0.4682,
-				'y': 0.7975,
-				'z': - 0.3806
+				'x': 0.876,
+				'y': - 0.3748,
+				'z': - 0.3035
 			},
 			'orthogVtr': {
-				'x': 0.7712,
-				'y': - 0.1586,
-				'z': 0.6165
+				'x': - 0.3274,
+				'y': 0,
+				'z': - 0.9449
 			},
 			'minZoom': 2.8746
 		}
@@ -29474,6 +29474,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 188.93,
+		'latitude': 22.53,
+		'magnitude': 4.8,
+		'b_v': 0.01,
+		'constell': 'Com',
+		'desigNo': '23',
+		'bsNo': '4789',
+		'main': false,
+		'serialNo': 1038,
+		'label': {
+			'vtr': {
+				'x': - 0.2883,
+				'y': - 0.3535,
+				'z': - 0.8899
+			},
+			'orthogVtr': {
+				'x': 0.2903,
+				'y': 0.8534,
+				'z': - 0.433
+			},
+			'minZoom': 2.9012
+		}
+	},
+	{
 		'longitude': 49.17,
 		'latitude': - 8.76,
 		'magnitude': 4.8,
@@ -29483,66 +29507,17 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '984',
 		'main': false,
-		'serialNo': 1038,
-		'label': {
-			'vtr': {
-				'x': 0.4646,
-				'y': - 0.6989,
-				'z': 0.5438
-			},
-			'orthogVtr': {
-				'x': 0.6054,
-				'y': 0.6989,
-				'z': 0.3808
-			},
-			'minZoom': 2.9012
-		}
-	},
-	{
-		'longitude': 214.68,
-		'latitude': 35.43,
-		'magnitude': 4.8,
-		'b_v': 1.06,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5361',
-		'main': false,
 		'serialNo': 1039,
 		'label': {
 			'vtr': {
-				'x': 0.3566,
-				'y': 0.7992,
-				'z': - 0.4839
+				'x': 0.661,
+				'y': - 0.3782,
+				'z': 0.6481
 			},
 			'orthogVtr': {
-				'x': 0.6511,
-				'y': 0.159,
-				'z': 0.7422
-			},
-			'minZoom': 2.9012
-		}
-	},
-	{
-		'longitude': 212.2,
-		'latitude': 77.47,
-		'magnitude': 4.8,
-		'b_v': 1.37,
-		'constell': 'UMi',
-		'desigNo': '4',
-		'bsNo': '5321',
-		'labelAngle': 0,
-		'main': false,
-		'serialNo': 1040,
-		'label': {
-			'vtr': {
-				'x': - 0.902,
-				'y': - 0.1205,
-				'z': - 0.4146
-			},
-			'orthogVtr': {
-				'x': 0.3908,
-				'y': 0.1804,
-				'z': - 0.9026
+				'x': 0.3816,
+				'y': 0.9131,
+				'z': 0.1437
 			},
 			'minZoom': 2.9012
 		}
@@ -29557,92 +29532,68 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8151',
 		'main': false,
-		'serialNo': 1041,
+		'serialNo': 1040,
 		'label': {
 			'vtr': {
-				'x': 0.7224,
-				'y': 0.1478,
-				'z': - 0.6754
+				'x': 0.0942,
+				'y': - 0.5358,
+				'z': - 0.839
 			},
 			'orthogVtr': {
-				'x': - 0.3694,
-				'y': - 0.7432,
-				'z': - 0.5578
+				'x': - 0.8059,
+				'y': - 0.5358,
+				'z': 0.2517
 			},
 			'minZoom': 2.9012
 		}
 	},
 	{
-		'longitude': 188.93,
-		'latitude': 22.53,
+		'longitude': 212.2,
+		'latitude': 77.47,
 		'magnitude': 4.8,
-		'b_v': 0.01,
-		'constell': 'Com',
-		'desigNo': '23',
-		'bsNo': '4789',
+		'b_v': 1.37,
+		'constell': 'UMi',
+		'desigNo': '4',
+		'bsNo': '5321',
+		'labelAngle': 0,
+		'main': false,
+		'serialNo': 1041,
+		'label': {
+			'vtr': {
+				'x': - 0.5329,
+				'y': 0,
+				'z': - 0.8462
+			},
+			'orthogVtr': {
+				'x': 0.826,
+				'y': 0.217,
+				'z': - 0.5202
+			},
+			'minZoom': 2.9012
+		}
+	},
+	{
+		'longitude': 214.68,
+		'latitude': 35.43,
+		'magnitude': 4.8,
+		'b_v': 1.06,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5361',
 		'main': false,
 		'serialNo': 1042,
 		'label': {
 			'vtr': {
-				'x': - 0.1552,
-				'y': 0,
-				'z': - 0.9879
+				'x': 0.7125,
+				'y': 0.6775,
+				'z': 0.1826
 			},
 			'orthogVtr': {
-				'x': 0.3785,
-				'y': 0.9237,
-				'z': - 0.0595
+				'x': 0.2082,
+				'y': - 0.4527,
+				'z': 0.867
 			},
 			'minZoom': 2.9012
-		}
-	},
-	{
-		'longitude': 78.44,
-		'latitude': - 67.17,
-		'magnitude': 4.81,
-		'b_v': 1.27,
-		'letter': 'theta',
-		'constell': 'Dor',
-		'desigNo': '',
-		'bsNo': '1744',
-		'main': false,
-		'serialNo': 1043,
-		'label': {
-			'vtr': {
-				'x': 0.5456,
-				'y': 0.3585,
-				'z': - 0.7575
-			},
-			'orthogVtr': {
-				'x': - 0.8345,
-				'y': 0.1485,
-				'z': - 0.5307
-			},
-			'minZoom': 2.928
-		}
-	},
-	{
-		'longitude': 309.83,
-		'latitude': 21.26,
-		'magnitude': 4.81,
-		'b_v': - 0.03,
-		'constell': 'Vul',
-		'desigNo': '29',
-		'bsNo': '7891',
-		'main': false,
-		'serialNo': 1044,
-		'label': {
-			'vtr': {
-				'x': - 0.7679,
-				'y': 0,
-				'z': 0.6405
-			},
-			'orthogVtr': {
-				'x': - 0.2323,
-				'y': 0.9319,
-				'z': - 0.2785
-			},
-			'minZoom': 2.928
 		}
 	},
 	{
@@ -29655,17 +29606,67 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1743',
 		'main': false,
+		'serialNo': 1043,
+		'label': {
+			'vtr': {
+				'x': 0.2938,
+				'y': 0.8046,
+				'z': - 0.5161
+			},
+			'orthogVtr': {
+				'x': - 0.9442,
+				'y': 0.16,
+				'z': - 0.2879
+			},
+			'minZoom': 2.928
+		}
+	},
+	{
+		'longitude': 312.38,
+		'latitude': 46.18,
+		'magnitude': 4.81,
+		'b_v': 0.57,
+		'letter': 'v1661',
+		'constell': 'Cyg',
+		'desigNo': '55',
+		'bsNo': '7977',
+		'main': false,
+		'serialNo': 1044,
+		'label': {
+			'vtr': {
+				'x': - 0.1784,
+				'y': - 0.4896,
+				'z': 0.8535
+			},
+			'orthogVtr': {
+				'x': - 0.8662,
+				'y': 0.4896,
+				'z': 0.0997
+			},
+			'minZoom': 3.6
+		}
+	},
+	{
+		'longitude': 78.44,
+		'latitude': - 67.17,
+		'magnitude': 4.81,
+		'b_v': 1.27,
+		'letter': 'theta',
+		'constell': 'Dor',
+		'desigNo': '',
+		'bsNo': '1744',
+		'main': false,
 		'serialNo': 1045,
 		'label': {
 			'vtr': {
-				'x': 0.1039,
-				'y': 0.8204,
-				'z': - 0.5623
+				'x': 0.3907,
+				'y': - 0.3226,
+				'z': 0.8621
 			},
 			'orthogVtr': {
-				'x': - 0.9834,
-				'y': 0,
-				'z': - 0.1817
+				'x': 0.9172,
+				'y': 0.2156,
+				'z': - 0.335
 			},
 			'minZoom': 2.928
 		}
@@ -29683,87 +29684,112 @@ let allStars =
 		'serialNo': 1046,
 		'label': {
 			'vtr': {
-				'x': 0.3098,
-				'y': 0.8308,
-				'z': 0.4624
+				'x': - 0.2022,
+				'y': - 0.9231,
+				'z': - 0.3271
 			},
 			'orthogVtr': {
-				'x': 0.5214,
-				'y': - 0.5551,
-				'z': 0.648
+				'x': - 0.5719,
+				'y': 0.3824,
+				'z': - 0.7258
 			},
 			'minZoom': 2.928
 		}
 	},
 	{
-		'longitude': 312.38,
-		'latitude': 46.18,
+		'longitude': 309.83,
+		'latitude': 21.26,
 		'magnitude': 4.81,
-		'b_v': 0.57,
-		'letter': 'v1661',
-		'constell': 'Cyg',
-		'desigNo': '55',
-		'bsNo': '7977',
+		'b_v': - 0.03,
+		'constell': 'Vul',
+		'desigNo': '29',
+		'bsNo': '7891',
 		'main': false,
 		'serialNo': 1047,
 		'label': {
 			'vtr': {
-				'x': - 0.8844,
-				'y': 0.3847,
-				'z': 0.2643
+				'x': 0.7984,
+				'y': - 0.3566,
+				'z': - 0.4852
 			},
 			'orthogVtr': {
-				'x': 0.006,
-				'y': 0.5757,
-				'z': - 0.8176
+				'x': - 0.0793,
+				'y': - 0.861,
+				'z': 0.5024
 			},
 			'minZoom': 2.928
 		}
 	},
 	{
-		'longitude': 157.93,
-		'latitude': 55.89,
+		'longitude': 337.89,
+		'latitude': - 10.59,
 		'magnitude': 4.82,
-		'b_v': 0.54,
-		'constell': 'UMa',
-		'desigNo': '36',
-		'bsNo': '4112',
+		'b_v': - 0.05,
+		'letter': 'sigma',
+		'constell': 'Aqr',
+		'desigNo': '57',
+		'bsNo': '8573',
 		'main': false,
 		'serialNo': 1048,
 		'label': {
 			'vtr': {
-				'x': 0.3757,
-				'y': 0,
-				'z': - 0.9267
+				'x': - 0.3865,
+				'y': - 0.6951,
+				'z': 0.6062
 			},
 			'orthogVtr': {
-				'x': 0.7673,
-				'y': 0.5608,
-				'z': 0.3111
+				'x': - 0.1457,
+				'y': 0.6951,
+				'z': 0.704
 			},
 			'minZoom': 2.9551
 		}
 	},
 	{
-		'longitude': 255.5,
-		'latitude': - 4.25,
+		'longitude': 78.66,
+		'latitude': 38.5,
 		'magnitude': 4.82,
-		'b_v': 1.48,
-		'constell': 'Oph',
-		'desigNo': '30',
-		'bsNo': '6318',
+		'b_v': 0.19,
+		'letter': 'mu',
+		'constell': 'Aur',
+		'desigNo': '11',
+		'bsNo': '1689',
 		'main': false,
 		'serialNo': 1049,
 		'label': {
 			'vtr': {
-				'x': - 0.9459,
-				'y': - 0.1946,
-				'z': - 0.2596
+				'x': 0.4883,
+				'y': - 0.723,
+				'z': - 0.4887
 			},
 			'orthogVtr': {
-				'x': - 0.2071,
-				'y': 0.9781,
-				'z': 0.0215
+				'x': 0.859,
+				'y': 0.2995,
+				'z': 0.4152
+			},
+			'minZoom': 2.9551
+		}
+	},
+	{
+		'longitude': 212.8,
+		'latitude': 25.01,
+		'magnitude': 4.82,
+		'b_v': 0.54,
+		'constell': 'Boo',
+		'desigNo': '12',
+		'bsNo': '5304',
+		'main': false,
+		'serialNo': 1050,
+		'label': {
+			'vtr': {
+				'x': - 0.4542,
+				'y': - 0.8888,
+				'z': 0.0606
+			},
+			'orthogVtr': {
+				'x': - 0.462,
+				'y': 0.1768,
+				'z': - 0.8691
 			},
 			'minZoom': 2.9551
 		}
@@ -29778,7 +29804,7 @@ let allStars =
 		'desigNo': '52',
 		'bsNo': '7180',
 		'main': false,
-		'serialNo': 1050,
+		'serialNo': 1051,
 		'label': {
 			'vtr': {
 				'x': 0.7245,
@@ -29794,6 +29820,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 255.5,
+		'latitude': - 4.25,
+		'magnitude': 4.82,
+		'b_v': 1.48,
+		'constell': 'Oph',
+		'desigNo': '30',
+		'bsNo': '6318',
+		'main': false,
+		'serialNo': 1052,
+		'label': {
+			'vtr': {
+				'x': - 0.8874,
+				'y': - 0.3816,
+				'z': - 0.2588
+			},
+			'orthogVtr': {
+				'x': - 0.3876,
+				'y': 0.9213,
+				'z': - 0.0295
+			},
+			'minZoom': 2.9551
+		}
+	},
+	{
 		'longitude': 335.6,
 		'latitude': 12.29,
 		'magnitude': 4.82,
@@ -29803,7 +29853,7 @@ let allStars =
 		'desigNo': '31',
 		'bsNo': '8520',
 		'main': false,
-		'serialNo': 1051,
+		'serialNo': 1053,
 		'label': {
 			'vtr': {
 				'x': - 0.3372,
@@ -29819,30 +29869,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 155.77,
-		'latitude': - 41.74,
-		'magnitude': 4.82,
-		'b_v': 1.1,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4080',
-		'main': false,
-		'serialNo': 1052,
-		'label': {
-			'vtr': {
-				'x': 0.2768,
-				'y': - 0.6204,
-				'z': 0.7338
-			},
-			'orthogVtr': {
-				'x': 0.6785,
-				'y': - 0.4146,
-				'z': - 0.6064
-			},
-			'minZoom': 2.9551
-		}
-	},
-	{
 		'longitude': 245.74,
 		'latitude': 0.99,
 		'magnitude': 4.82,
@@ -29852,117 +29878,67 @@ let allStars =
 		'desigNo': '50',
 		'bsNo': '6093',
 		'main': false,
-		'serialNo': 1053,
-		'label': {
-			'vtr': {
-				'x': - 0.5006,
-				'y': 0.8313,
-				'z': - 0.2414
-			},
-			'orthogVtr': {
-				'x': 0.762,
-				'y': 0.5555,
-				'z': 0.3329
-			},
-			'minZoom': 2.9551
-		}
-	},
-	{
-		'longitude': 337.89,
-		'latitude': - 10.59,
-		'magnitude': 4.82,
-		'b_v': - 0.05,
-		'letter': 'sigma',
-		'constell': 'Aqr',
-		'desigNo': '57',
-		'bsNo': '8573',
-		'main': false,
 		'serialNo': 1054,
 		'label': {
 			'vtr': {
-				'x': - 0.2404,
-				'y': - 0.9641,
-				'z': 0.1129
+				'x': - 0.7541,
+				'y': 0.5555,
+				'z': - 0.3504
 			},
 			'orthogVtr': {
-				'x': - 0.3359,
-				'y': 0.1918,
-				'z': 0.9222
+				'x': 0.5124,
+				'y': 0.8313,
+				'z': 0.2152
 			},
 			'minZoom': 2.9551
 		}
 	},
 	{
-		'longitude': 212.8,
-		'latitude': 25.01,
+		'longitude': 157.93,
+		'latitude': 55.89,
 		'magnitude': 4.82,
 		'b_v': 0.54,
-		'constell': 'Boo',
-		'desigNo': '12',
-		'bsNo': '5304',
+		'constell': 'UMa',
+		'desigNo': '36',
+		'bsNo': '4112',
 		'main': false,
 		'serialNo': 1055,
 		'label': {
 			'vtr': {
-				'x': 0.3645,
-				'y': - 0.3468,
-				'z': 0.8642
+				'x': - 0.8082,
+				'y': - 0.3965,
+				'z': 0.4353
 			},
 			'orthogVtr': {
-				'x': - 0.5356,
-				'y': - 0.8373,
-				'z': - 0.1101
+				'x': - 0.2769,
+				'y': - 0.3965,
+				'z': - 0.8753
 			},
 			'minZoom': 2.9551
 		}
 	},
 	{
-		'longitude': 78.66,
-		'latitude': 38.5,
+		'longitude': 155.77,
+		'latitude': - 41.74,
 		'magnitude': 4.82,
-		'b_v': 0.19,
-		'letter': 'mu',
-		'constell': 'Aur',
-		'desigNo': '11',
-		'bsNo': '1689',
+		'b_v': 1.1,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4080',
 		'main': false,
 		'serialNo': 1056,
 		'label': {
 			'vtr': {
-				'x': 0.8832,
-				'y': - 0.4348,
-				'z': - 0.1756
+				'x': - 0.7328,
+				'y': 0.6204,
+				'z': 0.2794
 			},
 			'orthogVtr': {
-				'x': 0.4429,
-				'y': 0.6507,
-				'z': 0.6167
+				'x': - 0.0039,
+				'y': - 0.4146,
+				'z': 0.91
 			},
 			'minZoom': 2.9551
-		}
-	},
-	{
-		'longitude': 281.7,
-		'latitude': 26.68,
-		'magnitude': 4.83,
-		'b_v': 1.2,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '7064',
-		'main': false,
-		'serialNo': 1057,
-		'label': {
-			'vtr': {
-				'x': 0.9782,
-				'y': - 0.1743,
-				'z': - 0.1131
-			},
-			'orthogVtr': {
-				'x': - 0.1017,
-				'y': - 0.8764,
-				'z': 0.4708
-			},
-			'minZoom': 2.9825
 		}
 	},
 	{
@@ -29975,7 +29951,7 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '417',
 		'main': false,
-		'serialNo': 1058,
+		'serialNo': 1057,
 		'label': {
 			'vtr': {
 				'x': - 0.6015,
@@ -29999,43 +29975,43 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3282',
 		'main': false,
-		'serialNo': 1059,
+		'serialNo': 1058,
 		'label': {
 			'vtr': {
-				'x': - 0.8734,
-				'y': 0.3205,
-				'z': 0.3666
+				'x': - 0.8531,
+				'y': 0.4654,
+				'z': 0.2361
 			},
 			'orthogVtr': {
-				'x': - 0.0183,
-				'y': - 0.7739,
-				'z': 0.6331
+				'x': - 0.1883,
+				'y': - 0.6965,
+				'z': 0.6924
 			},
 			'minZoom': 2.9825
 		}
 	},
 	{
-		'longitude': 165.37,
-		'latitude': 3.52,
-		'magnitude': 4.84,
-		'b_v': 1.14,
-		'constell': 'Leo',
-		'desigNo': '58',
-		'bsNo': '4291',
+		'longitude': 281.7,
+		'latitude': 26.68,
+		'magnitude': 4.83,
+		'b_v': 1.2,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '7064',
 		'main': false,
-		'serialNo': 1060,
+		'serialNo': 1059,
 		'label': {
 			'vtr': {
-				'x': 0.2106,
-				'y': - 0.382,
-				'z': - 0.8999
+				'x': 0.9782,
+				'y': - 0.1743,
+				'z': - 0.1131
 			},
 			'orthogVtr': {
-				'x': 0.1515,
-				'y': 0.9221,
-				'z': - 0.3559
+				'x': - 0.1017,
+				'y': - 0.8764,
+				'z': 0.4708
 			},
-			'minZoom': 3.0101
+			'minZoom': 2.9825
 		}
 	},
 	{
@@ -30048,17 +30024,41 @@ let allStars =
 		'desigNo': '96',
 		'bsNo': '996',
 		'main': false,
+		'serialNo': 1060,
+		'label': {
+			'vtr': {
+				'x': - 0.7596,
+				'y': 0.1947,
+				'z': - 0.6206
+			},
+			'orthogVtr': {
+				'x': - 0.1119,
+				'y': - 0.979,
+				'z': - 0.1702
+			},
+			'minZoom': 3.0101
+		}
+	},
+	{
+		'longitude': 165.37,
+		'latitude': 3.52,
+		'magnitude': 4.84,
+		'b_v': 1.14,
+		'constell': 'Leo',
+		'desigNo': '58',
+		'bsNo': '4291',
+		'main': false,
 		'serialNo': 1061,
 		'label': {
 			'vtr': {
-				'x': - 0.5694,
-				'y': 0.7058,
-				'z': - 0.4214
+				'x': 0.0909,
+				'y': - 0.8299,
+				'z': - 0.5505
 			},
 			'orthogVtr': {
-				'x': - 0.5151,
-				'y': - 0.7058,
-				'z': - 0.4863
+				'x': 0.243,
+				'y': 0.5545,
+				'z': - 0.7959
 			},
 			'minZoom': 3.0101
 		}
@@ -30075,14 +30075,14 @@ let allStars =
 		'serialNo': 1062,
 		'label': {
 			'vtr': {
-				'x': 0.1164,
-				'y': - 0.5066,
-				'z': 0.8543
+				'x': 0.4817,
+				'y': - 0.3877,
+				'z': 0.7859
 			},
 			'orthogVtr': {
-				'x': - 0.9777,
-				'y': - 0.2098,
-				'z': 0.0088
+				'x': - 0.8587,
+				'y': - 0.3877,
+				'z': 0.3351
 			},
 			'minZoom': 3.0101
 		}
@@ -30099,14 +30099,14 @@ let allStars =
 		'serialNo': 1063,
 		'label': {
 			'vtr': {
-				'x': - 0.0056,
-				'y': 0.9983,
-				'z': - 0.0589
+				'x': - 0.1997,
+				'y': 0.9791,
+				'z': - 0.0392
 			},
 			'orthogVtr': {
-				'x': 0.9955,
-				'y': 0,
-				'z': - 0.0948
+				'x': 0.9753,
+				'y': 0.1947,
+				'z': - 0.1045
 			},
 			'minZoom': 3.0379
 		}
@@ -30124,16 +30124,41 @@ let allStars =
 		'serialNo': 1064,
 		'label': {
 			'vtr': {
-				'x': 0.3904,
-				'y': 0.5915,
-				'z': 0.7055
+				'x': 0.9877,
+				'y': 0.1177,
+				'z': - 0.1028
 			},
 			'orthogVtr': {
-				'x': 0.9074,
-				'y': - 0.1177,
-				'z': - 0.4035
+				'x': - 0.0135,
+				'y': - 0.5915,
+				'z': - 0.8062
 			},
 			'minZoom': 3.0379
+		}
+	},
+	{
+		'longitude': 263.15,
+		'latitude': 55.16,
+		'magnitude': 4.86,
+		'b_v': 0.28,
+		'letter': 'nu^2',
+		'constell': 'Dra',
+		'desigNo': '25',
+		'bsNo': '6555',
+		'main': false,
+		'serialNo': 1065,
+		'label': {
+			'vtr': {
+				'x': 0.6328,
+				'y': - 0.404,
+				'z': 0.6606
+			},
+			'orthogVtr': {
+				'x': - 0.7713,
+				'y': - 0.404,
+				'z': 0.4919
+			},
+			'minZoom': 3.066
 		}
 	},
 	{
@@ -30145,41 +30170,17 @@ let allStars =
 		'desigNo': '42',
 		'bsNo': '6200',
 		'main': false,
-		'serialNo': 1065,
-		'label': {
-			'vtr': {
-				'x': 0.0719,
-				'y': 0.6449,
-				'z': - 0.7609
-			},
-			'orthogVtr': {
-				'x': 0.9713,
-				'y': 0.1283,
-				'z': 0.2005
-			},
-			'minZoom': 3.066
-		}
-	},
-	{
-		'longitude': 159.13,
-		'latitude': 75.62,
-		'magnitude': 4.86,
-		'b_v': 0.96,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4126',
-		'main': false,
 		'serialNo': 1066,
 		'label': {
 			'vtr': {
-				'x': - 0.8182,
-				'y': - 0.2436,
-				'z': - 0.5207
+				'x': - 0.1189,
+				'y': 0.6075,
+				'z': - 0.7854
 			},
 			'orthogVtr': {
-				'x': 0.526,
-				'y': 0.0485,
-				'z': - 0.8491
+				'x': 0.9666,
+				'y': 0.2516,
+				'z': 0.0482
 			},
 			'minZoom': 3.066
 		}
@@ -30196,41 +30197,65 @@ let allStars =
 		'serialNo': 1067,
 		'label': {
 			'vtr': {
-				'x': 0.9977,
-				'y': 0,
-				'z': 0.0677
+				'x': 0.9834,
+				'y': - 0.1813,
+				'z': - 0.0056
 			},
 			'orthogVtr': {
-				'x': 0.025,
-				'y': - 0.9292,
-				'z': - 0.3687
+				'x': - 0.1701,
+				'y': - 0.9113,
+				'z': - 0.3749
 			},
 			'minZoom': 3.066
 		}
 	},
 	{
-		'longitude': 263.15,
-		'latitude': 55.16,
+		'longitude': 159.13,
+		'latitude': 75.62,
 		'magnitude': 4.86,
-		'b_v': 0.28,
-		'letter': 'nu^2',
-		'constell': 'Dra',
-		'desigNo': '25',
-		'bsNo': '6555',
+		'b_v': 0.96,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4126',
 		'main': false,
 		'serialNo': 1068,
 		'label': {
 			'vtr': {
-				'x': 0.6328,
-				'y': - 0.404,
-				'z': 0.6606
+				'x': - 0.8182,
+				'y': - 0.2436,
+				'z': - 0.5207
 			},
 			'orthogVtr': {
-				'x': - 0.7713,
-				'y': - 0.404,
-				'z': 0.4919
+				'x': 0.526,
+				'y': 0.0485,
+				'z': - 0.8491
 			},
 			'minZoom': 3.066
+		}
+	},
+	{
+		'longitude': 20.84,
+		'latitude': 45.62,
+		'magnitude': 4.87,
+		'b_v': 1.08,
+		'letter': 'xi',
+		'constell': 'And',
+		'desigNo': '46',
+		'bsNo': '390',
+		'main': false,
+		'serialNo': 1069,
+		'label': {
+			'vtr': {
+				'x': 0.6669,
+				'y': - 0.3886,
+				'z': 0.6358
+			},
+			'orthogVtr': {
+				'x': - 0.3577,
+				'y': 0.5815,
+				'z': 0.7306
+			},
+			'minZoom': 3.0944
 		}
 	},
 	{
@@ -30243,41 +30268,17 @@ let allStars =
 		'desigNo': '58',
 		'bsNo': '972',
 		'main': false,
-		'serialNo': 1069,
-		'label': {
-			'vtr': {
-				'x': 0.0703,
-				'y': 0.8619,
-				'z': 0.5022
-			},
-			'orthogVtr': {
-				'x': - 0.7875,
-				'y': 0.357,
-				'z': - 0.5024
-			},
-			'minZoom': 3.0944
-		}
-	},
-	{
-		'longitude': 296.85,
-		'latitude': - 19.72,
-		'magnitude': 4.87,
-		'b_v': 1.06,
-		'constell': 'Sgr',
-		'desigNo': '56',
-		'bsNo': '7515',
-		'main': false,
 		'serialNo': 1070,
 		'label': {
 			'vtr': {
-				'x': 0.6572,
-				'y': - 0.523,
-				'z': - 0.5428
+				'x': - 0.0846,
+				'y': 0.915,
+				'z': 0.3946
 			},
 			'orthogVtr': {
-				'x': - 0.6224,
-				'y': - 0.7827,
-				'z': 0.0006
+				'x': - 0.7861,
+				'y': 0.182,
+				'z': - 0.5907
 			},
 			'minZoom': 3.0944
 		}
@@ -30308,28 +30309,125 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 20.84,
-		'latitude': 45.62,
+		'longitude': 296.85,
+		'latitude': - 19.72,
 		'magnitude': 4.87,
-		'b_v': 1.08,
-		'letter': 'xi',
-		'constell': 'And',
-		'desigNo': '46',
-		'bsNo': '390',
+		'b_v': 1.06,
+		'constell': 'Sgr',
+		'desigNo': '56',
+		'bsNo': '7515',
 		'main': false,
 		'serialNo': 1072,
 		'label': {
 			'vtr': {
-				'x': 0.6669,
-				'y': - 0.3886,
-				'z': 0.6358
+				'x': 0.369,
+				'y': - 0.7827,
+				'z': - 0.5012
 			},
 			'orthogVtr': {
-				'x': - 0.3577,
-				'y': 0.5815,
-				'z': 0.7306
+				'x': - 0.8265,
+				'y': - 0.523,
+				'z': 0.2083
 			},
 			'minZoom': 3.0944
+		}
+	},
+	{
+		'longitude': 36.7,
+		'latitude': - 12.21,
+		'magnitude': 4.88,
+		'b_v': - 0.03,
+		'letter': 'rho',
+		'constell': 'Cet',
+		'desigNo': '72',
+		'bsNo': '708',
+		'main': false,
+		'serialNo': 1073,
+		'label': {
+			'vtr': {
+				'x': 0.4027,
+				'y': - 0.543,
+				'z': 0.7369
+			},
+			'orthogVtr': {
+				'x': 0.473,
+				'y': 0.8127,
+				'z': 0.3403
+			},
+			'minZoom': 3.123
+		}
+	},
+	{
+		'longitude': 359.89,
+		'latitude': - 3.46,
+		'magnitude': 4.88,
+		'b_v': 0.93,
+		'constell': 'Psc',
+		'desigNo': '27',
+		'bsNo': '9067',
+		'main': false,
+		'serialNo': 1074,
+		'label': {
+			'vtr': {
+				'x': 0.0249,
+				'y': 0.382,
+				'z': - 0.9238
+			},
+			'orthogVtr': {
+				'x': - 0.055,
+				'y': - 0.9222,
+				'z': - 0.3828
+			},
+			'minZoom': 3.123
+		}
+	},
+	{
+		'longitude': 289.66,
+		'latitude': - 18.92,
+		'magnitude': 4.88,
+		'b_v': 1.01,
+		'constell': 'Sgr',
+		'desigNo': '43',
+		'bsNo': '7304',
+		'main': false,
+		'serialNo': 1075,
+		'label': {
+			'vtr': {
+				'x': - 0.7224,
+				'y': 0.5256,
+				'z': 0.4494
+			},
+			'orthogVtr': {
+				'x': 0.6139,
+				'y': 0.7865,
+				'z': 0.067
+			},
+			'minZoom': 3.123
+		}
+	},
+	{
+		'longitude': 281.12,
+		'latitude': - 8.26,
+		'magnitude': 4.88,
+		'b_v': 1.11,
+		'letter': 'epsilon',
+		'constell': 'Sct',
+		'desigNo': '',
+		'bsNo': '7032',
+		'main': false,
+		'serialNo': 1076,
+		'label': {
+			'vtr': {
+				'x': 0.9678,
+				'y': 0.1931,
+				'z': - 0.1617
+			},
+			'orthogVtr': {
+				'x': 0.1643,
+				'y': - 0.9706,
+				'z': - 0.1759
+			},
+			'minZoom': 3.123
 		}
 	},
 	{
@@ -30342,7 +30440,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7424',
 		'main': false,
-		'serialNo': 1073,
+		'serialNo': 1077,
 		'label': {
 			'vtr': {
 				'x': - 0.1202,
@@ -30358,55 +30456,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 289.66,
-		'latitude': - 18.92,
-		'magnitude': 4.88,
-		'b_v': 1.01,
-		'constell': 'Sgr',
-		'desigNo': '43',
-		'bsNo': '7304',
-		'main': false,
-		'serialNo': 1074,
-		'label': {
-			'vtr': {
-				'x': - 0.5887,
-				'y': 0.6689,
-				'z': 0.4538
-			},
-			'orthogVtr': {
-				'x': 0.743,
-				'y': 0.6689,
-				'z': - 0.022
-			},
-			'minZoom': 3.123
-		}
-	},
-	{
-		'longitude': 281.12,
-		'latitude': - 8.26,
-		'magnitude': 4.88,
-		'b_v': 1.11,
-		'letter': 'epsilon',
-		'constell': 'Sct',
-		'desigNo': '',
-		'bsNo': '7032',
-		'main': false,
-		'serialNo': 1075,
-		'label': {
-			'vtr': {
-				'x': 0.957,
-				'y': - 0.1931,
-				'z': - 0.2167
-			},
-			'orthogVtr': {
-				'x': - 0.2186,
-				'y': - 0.9706,
-				'z': - 0.1006
-			},
-			'minZoom': 3.123
-		}
-	},
-	{
 		'longitude': 190.69,
 		'latitude': 10.14,
 		'magnitude': 4.88,
@@ -30416,7 +30465,7 @@ let allStars =
 		'desigNo': '30',
 		'bsNo': '4828',
 		'main': false,
-		'serialNo': 1076,
+		'serialNo': 1078,
 		'label': {
 			'vtr': {
 				'x': 0.2535,
@@ -30427,55 +30476,6 @@ let allStars =
 				'x': 0.0088,
 				'y': - 0.6961,
 				'z': 0.7179
-			},
-			'minZoom': 3.123
-		}
-	},
-	{
-		'longitude': 359.89,
-		'latitude': - 3.46,
-		'magnitude': 4.88,
-		'b_v': 0.93,
-		'constell': 'Psc',
-		'desigNo': '27',
-		'bsNo': '9067',
-		'main': false,
-		'serialNo': 1077,
-		'label': {
-			'vtr': {
-				'x': 0.0596,
-				'y': 0.979,
-				'z': - 0.195
-			},
-			'orthogVtr': {
-				'x': - 0.0099,
-				'y': - 0.1947,
-				'z': - 0.9808
-			},
-			'minZoom': 3.123
-		}
-	},
-	{
-		'longitude': 36.7,
-		'latitude': - 12.21,
-		'magnitude': 4.88,
-		'b_v': - 0.03,
-		'letter': 'rho',
-		'constell': 'Cet',
-		'desigNo': '72',
-		'bsNo': '708',
-		'main': false,
-		'serialNo': 1078,
-		'label': {
-			'vtr': {
-				'x': - 0.3027,
-				'y': 0.6911,
-				'z': - 0.6563
-			},
-			'orthogVtr': {
-				'x': - 0.5425,
-				'y': - 0.6911,
-				'z': - 0.4776
 			},
 			'minZoom': 3.123
 		}
@@ -30505,78 +30505,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 116.78,
-		'latitude': 18.47,
-		'magnitude': 4.89,
-		'b_v': 1.43,
-		'constell': 'Gem',
-		'desigNo': '81',
-		'bsNo': '3003',
-		'main': false,
-		'serialNo': 1080,
-		'label': {
-			'vtr': {
-				'x': - 0.8794,
-				'y': - 0.363,
-				'z': 0.308
-			},
-			'orthogVtr': {
-				'x': 0.2098,
-				'y': - 0.8763,
-				'z': - 0.4337
-			},
-			'minZoom': 3.1519
-		}
-	},
-	{
-		'longitude': 340.01,
-		'latitude': 39.14,
-		'magnitude': 4.89,
-		'b_v': - 0.21,
-		'constell': 'Lac',
-		'desigNo': '10',
-		'bsNo': '8622',
-		'main': false,
-		'serialNo': 1081,
-		'label': {
-			'vtr': {
-				'x': 0.2196,
-				'y': 0.1513,
-				'z': - 0.9638
-			},
-			'orthogVtr': {
-				'x': 0.6485,
-				'y': - 0.7607,
-				'z': 0.0283
-			},
-			'minZoom': 3.1519
-		}
-	},
-	{
-		'longitude': 72.77,
-		'latitude': 37.52,
-		'magnitude': 4.89,
-		'b_v': 1.45,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '1533',
-		'main': false,
-		'serialNo': 1082,
-		'label': {
-			'vtr': {
-				'x': 0.8029,
-				'y': - 0.5608,
-				'z': - 0.2019
-			},
-			'orthogVtr': {
-				'x': 0.5478,
-				'y': 0.5608,
-				'z': 0.6208
-			},
-			'minZoom': 3.1519
-		}
-	},
-	{
 		'longitude': 263.13,
 		'latitude': 55.17,
 		'magnitude': 4.89,
@@ -30586,7 +30514,7 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '6554',
 		'main': true,
-		'serialNo': 1083,
+		'serialNo': 1080,
 		'label': {
 			'vtr': {
 				'x': - 0.6326,
@@ -30602,6 +30530,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 116.78,
+		'latitude': 18.47,
+		'magnitude': 4.89,
+		'b_v': 1.43,
+		'constell': 'Gem',
+		'desigNo': '81',
+		'bsNo': '3003',
+		'main': false,
+		'serialNo': 1081,
+		'label': {
+			'vtr': {
+				'x': - 0.7322,
+				'y': - 0.6707,
+				'z': 0.1186
+			},
+			'orthogVtr': {
+				'x': 0.5303,
+				'y': - 0.6707,
+				'z': - 0.5186
+			},
+			'minZoom': 3.1519
+		}
+	},
+	{
 		'longitude': 256.55,
 		'latitude': 12.72,
 		'magnitude': 4.89,
@@ -30610,17 +30562,65 @@ let allStars =
 		'desigNo': '60',
 		'bsNo': '6355',
 		'main': false,
+		'serialNo': 1082,
+		'label': {
+			'vtr': {
+				'x': - 0.4977,
+				'y': 0.8111,
+				'z': - 0.3073
+			},
+			'orthogVtr': {
+				'x': 0.8371,
+				'y': 0.5419,
+				'z': 0.0744
+			},
+			'minZoom': 3.1519
+		}
+	},
+	{
+		'longitude': 340.01,
+		'latitude': 39.14,
+		'magnitude': 4.89,
+		'b_v': - 0.21,
+		'constell': 'Lac',
+		'desigNo': '10',
+		'bsNo': '8622',
+		'main': false,
+		'serialNo': 1083,
+		'label': {
+			'vtr': {
+				'x': - 0.6138,
+				'y': 0.4309,
+				'z': 0.6615
+			},
+			'orthogVtr': {
+				'x': - 0.3033,
+				'y': 0.6449,
+				'z': - 0.7015
+			},
+			'minZoom': 3.1519
+		}
+	},
+	{
+		'longitude': 72.77,
+		'latitude': 37.52,
+		'magnitude': 4.89,
+		'b_v': 1.45,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '1533',
+		'main': false,
 		'serialNo': 1084,
 		'label': {
 			'vtr': {
-				'x': - 0.6515,
-				'y': 0.6898,
-				'z': - 0.3159
+				'x': 0.3633,
+				'y': - 0.7779,
+				'z': - 0.5127
 			},
 			'orthogVtr': {
-				'x': 0.7239,
-				'y': 0.6898,
-				'z': 0.013
+				'x': 0.9016,
+				'y': 0.1547,
+				'z': 0.404
 			},
 			'minZoom': 3.1519
 		}
@@ -30662,14 +30662,14 @@ let allStars =
 		'serialNo': 1086,
 		'label': {
 			'vtr': {
-				'x': - 0.9072,
-				'y': 0.2405,
-				'z': 0.3452
+				'x': 0.0226,
+				'y': 0.3142,
+				'z': 0.9491
 			},
 			'orthogVtr': {
-				'x': 0.4002,
-				'y': 0.2405,
-				'z': 0.8843
+				'x': 0.9913,
+				'y': - 0.1301,
+				'z': 0.0195
 			},
 			'minZoom': 3.1811
 		}
@@ -30686,87 +30686,62 @@ let allStars =
 		'serialNo': 1087,
 		'label': {
 			'vtr': {
-				'x': - 0.1178,
-				'y': 0.4601,
-				'z': 0.88
+				'x': - 0.4192,
+				'y': 0.7651,
+				'z': 0.4887
 			},
 			'orthogVtr': {
-				'x': 0.5784,
-				'y': - 0.6886,
-				'z': 0.4374
+				'x': 0.4155,
+				'y': - 0.3169,
+				'z': 0.8526
 			},
 			'minZoom': 3.1811
 		}
 	},
 	{
-		'longitude': 228.92,
-		'latitude': - 31.58,
+		'longitude': 307.64,
+		'latitude': - 2.83,
 		'magnitude': 4.91,
-		'b_v': 0.37,
-		'constell': 'Lup',
-		'desigNo': '1',
-		'bsNo': '5660',
+		'b_v': 1.16,
+		'constell': 'Aql',
+		'desigNo': '69',
+		'bsNo': '7831',
 		'main': false,
 		'serialNo': 1088,
 		'label': {
 			'vtr': {
-				'x': 0.8064,
-				'y': - 0.1662,
-				'z': 0.5675
+				'x': - 0.5813,
+				'y': - 0.7062,
+				'z': 0.4042
 			},
 			'orthogVtr': {
-				'x': 0.1905,
-				'y': - 0.8355,
-				'z': - 0.5154
+				'x': - 0.5386,
+				'y': 0.7062,
+				'z': 0.4595
 			},
 			'minZoom': 3.2105
 		}
 	},
 	{
-		'longitude': 225.48,
-		'latitude': - 8.59,
+		'longitude': 108.21,
+		'latitude': 39.29,
 		'magnitude': 4.91,
-		'b_v': 0,
-		'letter': 'delta',
-		'constell': 'Lib',
-		'desigNo': '19',
-		'bsNo': '5586',
+		'b_v': 1.45,
+		'constell': 'Aur',
+		'desigNo': '63',
+		'bsNo': '2696',
 		'main': false,
 		'serialNo': 1089,
 		'label': {
 			'vtr': {
-				'x': 0.1761,
-				'y': 0.9135,
-				'z': 0.3667
+				'x': - 0.1979,
+				'y': - 0.774,
+				'z': - 0.6015
 			},
 			'orthogVtr': {
-				'x': 0.6988,
-				'y': - 0.3784,
-				'z': 0.607
-			},
-			'minZoom': 3.2105
-		}
-	},
-	{
-		'longitude': 250.65,
-		'latitude': - 17.77,
-		'magnitude': 4.91,
-		'b_v': 1.1,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '6196',
-		'main': false,
-		'serialNo': 1090,
-		'label': {
-			'vtr': {
-				'x': 0.4545,
-				'y': - 0.8798,
-				'z': - 0.1392
-			},
-			'orthogVtr': {
-				'x': - 0.833,
-				'y': - 0.3644,
-				'z': - 0.4163
+				'x': 0.9499,
+				'y': 0,
+				'z': - 0.3125
 			},
 			'minZoom': 3.2105
 		}
@@ -30781,41 +30756,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5110',
 		'main': false,
-		'serialNo': 1091,
+		'serialNo': 1090,
 		'label': {
 			'vtr': {
-				'x': 0.6431,
-				'y': 0.4432,
-				'z': 0.6245
+				'x': 0.2896,
+				'y': - 0.1556,
+				'z': 0.9444
 			},
 			'orthogVtr': {
-				'x': - 0.2335,
-				'y': - 0.6633,
-				'z': 0.711
+				'x': - 0.6198,
+				'y': - 0.7824,
+				'z': 0.0612
 			},
 			'minZoom': 3.2105
 		}
 	},
 	{
-		'longitude': 108.21,
-		'latitude': 39.29,
+		'longitude': 225.48,
+		'latitude': - 8.59,
 		'magnitude': 4.91,
-		'b_v': 1.45,
-		'constell': 'Aur',
-		'desigNo': '63',
-		'bsNo': '2696',
+		'b_v': 0,
+		'letter': 'delta',
+		'constell': 'Lib',
+		'desigNo': '19',
+		'bsNo': '5586',
+		'main': false,
+		'serialNo': 1091,
+		'label': {
+			'vtr': {
+				'x': 0.5347,
+				'y': 0.5493,
+				'z': 0.6422
+			},
+			'orthogVtr': {
+				'x': 0.4832,
+				'y': - 0.8221,
+				'z': 0.301
+			},
+			'minZoom': 3.2105
+		}
+	},
+	{
+		'longitude': 228.92,
+		'latitude': - 31.58,
+		'magnitude': 4.91,
+		'b_v': 0.37,
+		'constell': 'Lup',
+		'desigNo': '1',
+		'bsNo': '5660',
 		'main': false,
 		'serialNo': 1092,
 		'label': {
 			'vtr': {
-				'x': - 0.3794,
-				'y': - 0.7591,
-				'z': - 0.529
+				'x': 0.8179,
+				'y': - 0.4733,
+				'z': 0.3271
 			},
 			'orthogVtr': {
-				'x': 0.8931,
-				'y': - 0.151,
-				'z': - 0.4238
+				'x': - 0.1327,
+				'y': - 0.7083,
+				'z': - 0.6933
 			},
 			'minZoom': 3.2105
 		}
@@ -30832,88 +30832,63 @@ let allStars =
 		'serialNo': 1093,
 		'label': {
 			'vtr': {
-				'x': - 0.6894,
-				'y': 0.7051,
-				'z': 0.1657
+				'x': - 0.3434,
+				'y': - 0.9213,
+				'z': 0.1823
 			},
 			'orthogVtr': {
-				'x': - 0.6573,
-				'y': - 0.7051,
-				'z': 0.2659
+				'x': 0.8885,
+				'y': - 0.3816,
+				'z': - 0.2548
 			},
 			'minZoom': 3.2105
 		}
 	},
 	{
-		'longitude': 307.64,
-		'latitude': - 2.83,
+		'longitude': 250.65,
+		'latitude': - 17.77,
 		'magnitude': 4.91,
-		'b_v': 1.16,
-		'constell': 'Aql',
-		'desigNo': '69',
-		'bsNo': '7831',
+		'b_v': 1.1,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '6196',
 		'main': false,
 		'serialNo': 1094,
 		'label': {
 			'vtr': {
-				'x': - 0.72,
-				'y': 0.3822,
-				'z': 0.5792
+				'x': 0.8407,
+				'y': - 0.5291,
+				'z': 0.1155
 			},
 			'orthogVtr': {
-				'x': 0.3309,
-				'y': 0.9228,
-				'z': - 0.1976
+				'x': - 0.4401,
+				'y': - 0.7918,
+				'z': - 0.4235
 			},
 			'minZoom': 3.2105
 		}
 	},
 	{
-		'longitude': 91.44,
-		'latitude': - 16.49,
+		'longitude': 96.56,
+		'latitude': 49.28,
 		'magnitude': 4.92,
-		'b_v': 0.2,
-		'letter': 'SS',
-		'constell': 'Lep',
-		'desigNo': '17',
-		'bsNo': '2148',
+		'b_v': 1.91,
+		'letter': 'psi^1',
+		'constell': 'Aur',
+		'desigNo': '46',
+		'bsNo': '2289',
 		'main': false,
 		'serialNo': 1095,
 		'label': {
 			'vtr': {
-				'x': - 0.202,
-				'y': 0.9404,
-				'z': - 0.2734
+				'x': 0.2787,
+				'y': 0.6398,
+				'z': 0.7162
 			},
 			'orthogVtr': {
-				'x': - 0.9791,
-				'y': - 0.1871,
-				'z': 0.08
-			},
-			'minZoom': 3.2402
-		}
-	},
-	{
-		'longitude': 203.76,
-		'latitude': 3.57,
-		'magnitude': 4.92,
-		'b_v': 0.03,
-		'letter': 'CW',
-		'constell': 'Vir',
-		'desigNo': '78',
-		'bsNo': '5105',
-		'main': false,
-		'serialNo': 1096,
-		'label': {
-			'vtr': {
-				'x': 0.2068,
-				'y': 0.9221,
-				'z': 0.3271
-			},
-			'orthogVtr': {
-				'x': 0.3504,
-				'y': - 0.3819,
-				'z': 0.8552
+				'x': - 0.9575,
+				'y': 0.1273,
+				'z': 0.2589
 			},
 			'minZoom': 3.2402
 		}
@@ -30928,66 +30903,116 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4314',
 		'main': false,
-		'serialNo': 1097,
+		'serialNo': 1096,
 		'label': {
 			'vtr': {
-				'x': - 0.0438,
-				'y': - 0.3398,
-				'z': 0.9395
+				'x': 0.3243,
+				'y': - 0.8203,
+				'z': 0.4711
 			},
 			'orthogVtr': {
-				'x': 0.5024,
-				'y': - 0.8203,
-				'z': - 0.2732
+				'x': 0.3863,
+				'y': - 0.3398,
+				'z': - 0.8575
 			},
 			'minZoom': 3.2402
 		}
 	},
 	{
-		'longitude': 96.56,
-		'latitude': 49.28,
+		'longitude': 91.44,
+		'latitude': - 16.49,
 		'magnitude': 4.92,
-		'b_v': 1.91,
-		'letter': 'psi^1',
-		'constell': 'Aur',
-		'desigNo': '46',
-		'bsNo': '2289',
+		'b_v': 0.2,
+		'letter': 'SS',
+		'constell': 'Lep',
+		'desigNo': '17',
+		'bsNo': '2148',
+		'main': false,
+		'serialNo': 1097,
+		'label': {
+			'vtr': {
+				'x': 0.5613,
+				'y': - 0.7973,
+				'z': 0.222
+			},
+			'orthogVtr': {
+				'x': 0.8272,
+				'y': 0.5327,
+				'z': - 0.1785
+			},
+			'minZoom': 3.2402
+		}
+	},
+	{
+		'longitude': 203.76,
+		'latitude': 3.57,
+		'magnitude': 4.92,
+		'b_v': 0.03,
+		'letter': 'CW',
+		'constell': 'Vir',
+		'desigNo': '78',
+		'bsNo': '5105',
 		'main': false,
 		'serialNo': 1098,
 		'label': {
 			'vtr': {
-				'x': 0.0866,
-				'y': 0.6524,
-				'z': 0.7529
+				'x': 0.2712,
+				'y': 0.8299,
+				'z': 0.4876
 			},
 			'orthogVtr': {
-				'x': - 0.9935,
-				'y': 0,
-				'z': 0.1142
+				'x': 0.3033,
+				'y': - 0.5545,
+				'z': 0.7749
 			},
 			'minZoom': 3.2402
 		}
 	},
 	{
-		'longitude': 195.37,
-		'latitude': 56.27,
+		'longitude': 294.46,
+		'latitude': - 6.99,
 		'magnitude': 4.93,
-		'b_v': 0.37,
-		'constell': 'UMa',
-		'desigNo': '78',
-		'bsNo': '4931',
+		'b_v': - 0.05,
+		'letter': 'kappa',
+		'constell': 'Aql',
+		'desigNo': '39',
+		'bsNo': '7446',
 		'main': false,
 		'serialNo': 1099,
 		'label': {
 			'vtr': {
-				'x': 0.8382,
-				'y': 0.5446,
-				'z': - 0.0281
+				'x': 0.1282,
+				'y': - 0.9735,
+				'z': - 0.1894
 			},
 			'orthogVtr': {
-				'x': 0.1035,
-				'y': - 0.1083,
-				'z': 0.9887
+				'x': - 0.9026,
+				'y': - 0.1936,
+				'z': 0.3845
+			},
+			'minZoom': 3.2702
+		}
+	},
+	{
+		'longitude': 227.02,
+		'latitude': 24.8,
+		'magnitude': 4.93,
+		'b_v': 0.43,
+		'constell': 'Boo',
+		'desigNo': '45',
+		'bsNo': '5634',
+		'main': false,
+		'serialNo': 1100,
+		'label': {
+			'vtr': {
+				'x': - 0.7853,
+				'y': - 0.3474,
+				'z': - 0.5124
+			},
+			'orthogVtr': {
+				'x': - 0.0158,
+				'y': 0.8387,
+				'z': - 0.5444
 			},
 			'minZoom': 3.2702
 		}
@@ -31002,41 +31027,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3582',
 		'main': false,
-		'serialNo': 1100,
-		'label': {
-			'vtr': {
-				'x': 0.2817,
-				'y': - 0.4717,
-				'z': 0.8356
-			},
-			'orthogVtr': {
-				'x': 0.8907,
-				'y': - 0.1954,
-				'z': - 0.4105
-			},
-			'minZoom': 3.2702
-		}
-	},
-	{
-		'longitude': 116.12,
-		'latitude': 58.67,
-		'magnitude': 4.93,
-		'b_v': 0.1,
-		'constell': 'Lyn',
-		'desigNo': '24',
-		'bsNo': '2946',
-		'main': false,
 		'serialNo': 1101,
 		'label': {
 			'vtr': {
-				'x': 0.691,
-				'y': 0.4804,
-				'z': 0.5401
+				'x': 0.829,
+				'y': - 0.4717,
+				'z': 0.3006
 			},
 			'orthogVtr': {
-				'x': - 0.6856,
-				'y': 0.199,
-				'z': 0.7002
+				'x': 0.4306,
+				'y': 0.1954,
+				'z': - 0.8811
 			},
 			'minZoom': 3.2702
 		}
@@ -31053,88 +31054,63 @@ let allStars =
 		'serialNo': 1102,
 		'label': {
 			'vtr': {
-				'x': 0.3959,
-				'y': 0.8704,
-				'z': - 0.2928
+				'x': 0.4995,
+				'y': 0.7379,
+				'z': 0.4539
 			},
 			'orthogVtr': {
-				'x': 0.3105,
-				'y': 0.1731,
-				'z': 0.9347
+				'x': - 0.0604,
+				'y': - 0.493,
+				'z': 0.8679
 			},
 			'minZoom': 3.2702
 		}
 	},
 	{
-		'longitude': 302.18,
-		'latitude': - 52.83,
+		'longitude': 302.52,
+		'latitude': 36.89,
 		'magnitude': 4.93,
-		'b_v': 1.59,
-		'letter': 'xi',
-		'constell': 'Tel',
-		'desigNo': '',
-		'bsNo': '7673',
+		'b_v': - 0.14,
+		'letter': 'v1624',
+		'constell': 'Cyg',
+		'desigNo': '28',
+		'bsNo': '7708',
 		'main': false,
 		'serialNo': 1103,
 		'label': {
 			'vtr': {
-				'x': 0.2511,
-				'y': 0.5926,
-				'z': 0.7654
+				'x': - 0.6208,
+				'y': 0.7389,
+				'z': - 0.2619
 			},
 			'orthogVtr': {
-				'x': 0.9129,
-				'y': 0.1179,
-				'z': - 0.3908
+				'x': 0.6555,
+				'y': 0.3061,
+				'z': - 0.6904
 			},
 			'minZoom': 3.2702
 		}
 	},
 	{
-		'longitude': 294.46,
-		'latitude': - 6.99,
+		'longitude': 116.12,
+		'latitude': 58.67,
 		'magnitude': 4.93,
-		'b_v': - 0.05,
-		'letter': 'kappa',
-		'constell': 'Aql',
-		'desigNo': '39',
-		'bsNo': '7446',
+		'b_v': 0.1,
+		'constell': 'Lyn',
+		'desigNo': '24',
+		'bsNo': '2946',
 		'main': false,
 		'serialNo': 1104,
 		'label': {
 			'vtr': {
-				'x': 0.9026,
-				'y': 0.1936,
-				'z': - 0.3845
+				'x': - 0.1937,
+				'y': - 0.51,
+				'z': - 0.8381
 			},
 			'orthogVtr': {
-				'x': 0.1282,
-				'y': - 0.9735,
-				'z': - 0.1894
-			},
-			'minZoom': 3.2702
-		}
-	},
-	{
-		'longitude': 65.39,
-		'latitude': 34.61,
-		'magnitude': 4.93,
-		'b_v': 0.95,
-		'constell': 'Per',
-		'desigNo': '54',
-		'bsNo': '1343',
-		'main': false,
-		'serialNo': 1105,
-		'label': {
-			'vtr': {
-				'x': - 0.0546,
-				'y': 0.8072,
-				'z': 0.5877
-			},
-			'orthogVtr': {
-				'x': - 0.9378,
-				'y': 0.1606,
-				'z': - 0.3077
+				'x': 0.954,
+				'y': 0.1014,
+				'z': - 0.2822
 			},
 			'minZoom': 3.2702
 		}
@@ -31148,7 +31124,7 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '3122',
 		'main': false,
-		'serialNo': 1106,
+		'serialNo': 1105,
 		'label': {
 			'vtr': {
 				'x': - 0.1367,
@@ -31164,6 +31140,79 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 65.39,
+		'latitude': 34.61,
+		'magnitude': 4.93,
+		'b_v': 0.95,
+		'constell': 'Per',
+		'desigNo': '54',
+		'bsNo': '1343',
+		'main': false,
+		'serialNo': 1106,
+		'label': {
+			'vtr': {
+				'x': - 0.0546,
+				'y': 0.8072,
+				'z': 0.5877
+			},
+			'orthogVtr': {
+				'x': - 0.9378,
+				'y': 0.1606,
+				'z': - 0.3077
+			},
+			'minZoom': 3.2702
+		}
+	},
+	{
+		'longitude': 302.18,
+		'latitude': - 52.83,
+		'magnitude': 4.93,
+		'b_v': 1.59,
+		'letter': 'xi',
+		'constell': 'Tel',
+		'desigNo': '',
+		'bsNo': '7673',
+		'main': false,
+		'serialNo': 1107,
+		'label': {
+			'vtr': {
+				'x': 0.4244,
+				'y': 0.6042,
+				'z': 0.6744
+			},
+			'orthogVtr': {
+				'x': 0.8464,
+				'y': 0,
+				'z': - 0.5326
+			},
+			'minZoom': 3.2702
+		}
+	},
+	{
+		'longitude': 195.37,
+		'latitude': 56.27,
+		'magnitude': 4.93,
+		'b_v': 0.37,
+		'constell': 'UMa',
+		'desigNo': '78',
+		'bsNo': '4931',
+		'main': false,
+		'serialNo': 1108,
+		'label': {
+			'vtr': {
+				'x': 0.8382,
+				'y': 0.5446,
+				'z': - 0.0281
+			},
+			'orthogVtr': {
+				'x': 0.1035,
+				'y': - 0.1083,
+				'z': 0.9887
+			},
+			'minZoom': 3.2702
+		}
+	},
+	{
 		'longitude': 114.02,
 		'latitude': - 52.57,
 		'magnitude': 4.93,
@@ -31172,66 +31221,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2934',
 		'main': false,
-		'serialNo': 1107,
-		'label': {
-			'vtr': {
-				'x': 0.9589,
-				'y': - 0.1186,
-				'z': - 0.2577
-			},
-			'orthogVtr': {
-				'x': - 0.1388,
-				'y': 0.5961,
-				'z': - 0.7908
-			},
-			'minZoom': 3.2702
-		}
-	},
-	{
-		'longitude': 302.52,
-		'latitude': 36.89,
-		'magnitude': 4.93,
-		'b_v': - 0.14,
-		'letter': 'v1624',
-		'constell': 'Cyg',
-		'desigNo': '28',
-		'bsNo': '7708',
-		'main': false,
-		'serialNo': 1108,
-		'label': {
-			'vtr': {
-				'x': 0.89,
-				'y': - 0.156,
-				'z': - 0.4285
-			},
-			'orthogVtr': {
-				'x': 0.152,
-				'y': - 0.7844,
-				'z': 0.6013
-			},
-			'minZoom': 3.2702
-		}
-	},
-	{
-		'longitude': 227.02,
-		'latitude': 24.8,
-		'magnitude': 4.93,
-		'b_v': 0.43,
-		'constell': 'Boo',
-		'desigNo': '45',
-		'bsNo': '5634',
-		'main': false,
 		'serialNo': 1109,
 		'label': {
 			'vtr': {
-				'x': - 0.7853,
-				'y': - 0.3474,
-				'z': - 0.5124
+				'x': 0.9676,
+				'y': - 0.2326,
+				'z': - 0.0985
 			},
 			'orthogVtr': {
-				'x': - 0.0158,
-				'y': 0.8387,
-				'z': - 0.5444
+				'x': 0.0509,
+				'y': 0.5615,
+				'z': - 0.8259
 			},
 			'minZoom': 3.2702
 		}
@@ -31249,14 +31249,87 @@ let allStars =
 		'serialNo': 1110,
 		'label': {
 			'vtr': {
-				'x': 0.7868,
-				'y': 0.1882,
-				'z': - 0.5878
+				'x': 0.5834,
+				'y': - 0.8022,
+				'z': - 0.127
 			},
 			'orthogVtr': {
-				'x': 0.3056,
-				'y': - 0.9462,
-				'z': 0.106
+				'x': - 0.61,
+				'y': - 0.536,
+				'z': 0.5837
+			},
+			'minZoom': 3.3005
+		}
+	},
+	{
+		'longitude': 246.99,
+		'latitude': 68.73,
+		'magnitude': 4.94,
+		'b_v': - 0.05,
+		'constell': 'Dra',
+		'desigNo': '15',
+		'bsNo': '6161',
+		'main': false,
+		'serialNo': 1111,
+		'label': {
+			'vtr': {
+				'x': - 0.9738,
+				'y': - 0.0708,
+				'z': - 0.216
+			},
+			'orthogVtr': {
+				'x': 0.1777,
+				'y': 0.3558,
+				'z': - 0.9175
+			},
+			'minZoom': 3.3005
+		}
+	},
+	{
+		'longitude': 121.15,
+		'latitude': 27.74,
+		'magnitude': 4.94,
+		'b_v': 1.13,
+		'letter': 'chi',
+		'constell': 'Gem',
+		'desigNo': '',
+		'bsNo': '3149',
+		'main': false,
+		'serialNo': 1112,
+		'label': {
+			'vtr': {
+				'x': - 0.1051,
+				'y': 0.8177,
+				'z': 0.566
+			},
+			'orthogVtr': {
+				'x': - 0.8828,
+				'y': - 0.3387,
+				'z': 0.3255
+			},
+			'minZoom': 3.3005
+		}
+	},
+	{
+		'longitude': 45.04,
+		'latitude': 35.25,
+		'magnitude': 4.94,
+		'b_v': 1.24,
+		'constell': 'Per',
+		'desigNo': '24',
+		'bsNo': '882',
+		'main': false,
+		'serialNo': 1113,
+		'label': {
+			'vtr': {
+				'x': - 0.3618,
+				'y': - 0.4537,
+				'z': - 0.8144
+			},
+			'orthogVtr': {
+				'x': 0.7322,
+				'y': - 0.679,
+				'z': 0.053
 			},
 			'minZoom': 3.3005
 		}
@@ -31270,7 +31343,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3923',
 		'main': false,
-		'serialNo': 1111,
+		'serialNo': 1114,
 		'label': {
 			'vtr': {
 				'x': - 0.2736,
@@ -31294,92 +31367,69 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4072',
 		'main': false,
-		'serialNo': 1112,
-		'label': {
-			'vtr': {
-				'x': - 0.8956,
-				'y': - 0.407,
-				'z': - 0.1794
-			},
-			'orthogVtr': {
-				'x': 0.231,
-				'y': - 0.081,
-				'z': - 0.9696
-			},
-			'minZoom': 3.3005
-		}
-	},
-	{
-		'longitude': 246.99,
-		'latitude': 68.73,
-		'magnitude': 4.94,
-		'b_v': - 0.05,
-		'constell': 'Dra',
-		'desigNo': '15',
-		'bsNo': '6161',
-		'main': false,
-		'serialNo': 1113,
-		'label': {
-			'vtr': {
-				'x': - 0.9677,
-				'y': - 0.2015,
-				'z': 0.1515
-			},
-			'orthogVtr': {
-				'x': - 0.2085,
-				'y': 0.3016,
-				'z': - 0.9304
-			},
-			'minZoom': 3.3005
-		}
-	},
-	{
-		'longitude': 121.15,
-		'latitude': 27.74,
-		'magnitude': 4.94,
-		'b_v': 1.13,
-		'letter': 'chi',
-		'constell': 'Gem',
-		'desigNo': '',
-		'bsNo': '3149',
-		'main': false,
-		'serialNo': 1114,
-		'label': {
-			'vtr': {
-				'x': - 0.2753,
-				'y': 0.7359,
-				'z': 0.6186
-			},
-			'orthogVtr': {
-				'x': - 0.8454,
-				'y': - 0.4917,
-				'z': 0.2088
-			},
-			'minZoom': 3.3005
-		}
-	},
-	{
-		'longitude': 45.04,
-		'latitude': 35.25,
-		'magnitude': 4.94,
-		'b_v': 1.24,
-		'constell': 'Per',
-		'desigNo': '24',
-		'bsNo': '882',
-		'main': false,
 		'serialNo': 1115,
 		'label': {
 			'vtr': {
-				'x': - 0.3618,
-				'y': - 0.4537,
-				'z': - 0.8144
+				'x': 0.0519,
+				'y': - 0.1588,
+				'z': - 0.9859
 			},
 			'orthogVtr': {
-				'x': 0.7322,
-				'y': - 0.679,
-				'z': 0.053
+				'x': 0.9235,
+				'y': 0.3834,
+				'z': - 0.0132
 			},
 			'minZoom': 3.3005
+		}
+	},
+	{
+		'longitude': 20.3,
+		'latitude': 58.32,
+		'magnitude': 4.95,
+		'b_v': 0.68,
+		'letter': 'phi',
+		'constell': 'Cas',
+		'desigNo': '34',
+		'bsNo': '382',
+		'main': false,
+		'serialNo': 1116,
+		'label': {
+			'vtr': {
+				'x': - 0.496,
+				'y': 0.1025,
+				'z': - 0.8623
+			},
+			'orthogVtr': {
+				'x': 0.7151,
+				'y': - 0.5151,
+				'z': - 0.4725
+			},
+			'minZoom': 3.331
+		}
+	},
+	{
+		'longitude': 172.21,
+		'latitude': 2.76,
+		'magnitude': 4.95,
+		'b_v': 1,
+		'letter': 'tau',
+		'constell': 'Leo',
+		'desigNo': '84',
+		'bsNo': '4418',
+		'main': false,
+		'serialNo': 1117,
+		'label': {
+			'vtr': {
+				'x': 0.107,
+				'y': - 0.3822,
+				'z': - 0.9179
+			},
+			'orthogVtr': {
+				'x': 0.0959,
+				'y': 0.9228,
+				'z': - 0.3731
+			},
+			'minZoom': 3.331
 		}
 	},
 	{
@@ -31392,7 +31442,7 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '5941',
 		'main': false,
-		'serialNo': 1116,
+		'serialNo': 1118,
 		'label': {
 			'vtr': {
 				'x': - 0.8719,
@@ -31417,17 +31467,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6024',
 		'main': false,
-		'serialNo': 1117,
+		'serialNo': 1119,
 		'label': {
 			'vtr': {
-				'x': 0.8089,
-				'y': 0.1128,
-				'z': 0.577
+				'x': 0.9499,
+				'y': - 0.1128,
+				'z': 0.2915
 			},
 			'orthogVtr': {
-				'x': 0.5292,
+				'x': 0.1794,
 				'y': - 0.5672,
-				'z': - 0.6311
+				'z': - 0.8038
 			},
 			'minZoom': 3.331
 		}
@@ -31442,67 +31492,17 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '8911',
 		'main': false,
-		'serialNo': 1118,
-		'label': {
-			'vtr': {
-				'x': 0.0583,
-				'y': 0.8312,
-				'z': - 0.5528
-			},
-			'orthogVtr': {
-				'x': 0.1293,
-				'y': - 0.5554,
-				'z': - 0.8215
-			},
-			'minZoom': 3.331
-		}
-	},
-	{
-		'longitude': 20.3,
-		'latitude': 58.32,
-		'magnitude': 4.95,
-		'b_v': 0.68,
-		'letter': 'phi',
-		'constell': 'Cas',
-		'desigNo': '34',
-		'bsNo': '382',
-		'main': false,
-		'serialNo': 1119,
-		'label': {
-			'vtr': {
-				'x': - 0.0151,
-				'y': - 0.201,
-				'z': - 0.9795
-			},
-			'orthogVtr': {
-				'x': 0.8702,
-				'y': - 0.4852,
-				'z': 0.0861
-			},
-			'minZoom': 3.331
-		}
-	},
-	{
-		'longitude': 172.21,
-		'latitude': 2.76,
-		'magnitude': 4.95,
-		'b_v': 1,
-		'letter': 'tau',
-		'constell': 'Leo',
-		'desigNo': '84',
-		'bsNo': '4418',
-		'main': false,
 		'serialNo': 1120,
 		'label': {
 			'vtr': {
-				'x': 0.0862,
-				'y': - 0.5549,
-				'z': - 0.8274
+				'x': - 0.0583,
+				'y': - 0.8312,
+				'z': 0.5528
 			},
 			'orthogVtr': {
-				'x': 0.115,
-				'y': 0.8305,
-				'z': - 0.545
+				'x': - 0.1293,
+				'y': 0.5554,
+				'z': 0.8215
 			},
 			'minZoom': 3.331
 		}
@@ -31534,54 +31534,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 351.41,
-		'latitude': 62.38,
-		'magnitude': 4.96,
-		'b_v': 1.68,
-		'constell': 'Cas',
-		'desigNo': '4',
-		'bsNo': '8904',
-		'main': false,
-		'serialNo': 1122,
-		'label': {
-			'vtr': {
-				'x': 0.8114,
-				'y': - 0.3855,
-				'z': - 0.4393
-			},
-			'orthogVtr': {
-				'x': 0.3625,
-				'y': - 0.2576,
-				'z': 0.8957
-			},
-			'minZoom': 3.3618
-		}
-	},
-	{
-		'longitude': 207.71,
-		'latitude': - 18.22,
-		'magnitude': 4.96,
-		'b_v': 1.06,
-		'constell': 'Vir',
-		'desigNo': '89',
-		'bsNo': '5196',
-		'main': false,
-		'serialNo': 1123,
-		'label': {
-			'vtr': {
-				'x': - 0.0778,
-				'y': 0.8776,
-				'z': 0.4731
-			},
-			'orthogVtr': {
-				'x': 0.5355,
-				'y': - 0.3635,
-				'z': 0.7623
-			},
-			'minZoom': 3.3618
-		}
-	},
-	{
 		'longitude': 89.08,
 		'latitude': 55.71,
 		'magnitude': 4.96,
@@ -31591,7 +31543,7 @@ let allStars =
 		'desigNo': '30',
 		'bsNo': '2029',
 		'main': false,
-		'serialNo': 1124,
+		'serialNo': 1122,
 		'label': {
 			'vtr': {
 				'x': 0.9288,
@@ -31607,6 +31559,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 351.41,
+		'latitude': 62.38,
+		'magnitude': 4.96,
+		'b_v': 1.68,
+		'constell': 'Cas',
+		'desigNo': '4',
+		'bsNo': '8904',
+		'main': false,
+		'serialNo': 1123,
+		'label': {
+			'vtr': {
+				'x': 0.5139,
+				'y': - 0.3278,
+				'z': 0.7928
+			},
+			'orthogVtr': {
+				'x': - 0.7251,
+				'y': 0.3278,
+				'z': 0.6056
+			},
+			'minZoom': 3.3618
+		}
+	},
+	{
 		'longitude': 239.55,
 		'latitude': 54.7,
 		'magnitude': 4.96,
@@ -31616,91 +31592,43 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5960',
 		'main': false,
-		'serialNo': 1125,
+		'serialNo': 1124,
 		'label': {
 			'vtr': {
-				'x': - 0.2375,
-				'y': - 0.5668,
-				'z': 0.7889
+				'x': - 0.9547,
+				'y': - 0.2211,
+				'z': - 0.199
 			},
 			'orthogVtr': {
-				'x': - 0.9262,
-				'y': - 0.1127,
-				'z': - 0.3598
+				'x': 0.0522,
+				'y': 0.5339,
+				'z': - 0.844
 			},
 			'minZoom': 3.3618
 		}
 	},
 	{
-		'longitude': 217.3,
-		'latitude': - 29.57,
-		'magnitude': 4.97,
-		'b_v': - 0.07,
-		'constell': 'Hya',
-		'desigNo': '52',
-		'bsNo': '5407',
-		'main': false,
-		'serialNo': 1126,
-		'label': {
-			'vtr': {
-				'x': 0.0103,
-				'y': 0.7232,
-				'z': 0.6906
-			},
-			'orthogVtr': {
-				'x': 0.722,
-				'y': - 0.4832,
-				'z': 0.4953
-			},
-			'minZoom': 3.3929
-		}
-	},
-	{
-		'longitude': 185.31,
-		'latitude': 3.22,
-		'magnitude': 4.97,
-		'b_v': 1.17,
+		'longitude': 207.71,
+		'latitude': - 18.22,
+		'magnitude': 4.96,
+		'b_v': 1.06,
 		'constell': 'Vir',
-		'desigNo': '16',
-		'bsNo': '4695',
+		'desigNo': '89',
+		'bsNo': '5196',
 		'main': false,
-		'serialNo': 1127,
+		'serialNo': 1125,
 		'label': {
 			'vtr': {
-				'x': 0.108,
-				'y': 0.5547,
-				'z': 0.825
+				'x': - 0.0778,
+				'y': 0.8776,
+				'z': 0.4731
 			},
 			'orthogVtr': {
-				'x': 0.0049,
-				'y': - 0.8302,
-				'z': 0.5575
+				'x': 0.5355,
+				'y': - 0.3635,
+				'z': 0.7623
 			},
-			'minZoom': 3.3929
-		}
-	},
-	{
-		'longitude': 202.32,
-		'latitude': 13.69,
-		'magnitude': 4.97,
-		'b_v': 0.71,
-		'constell': 'Vir',
-		'desigNo': '70',
-		'bsNo': '5072',
-		'main': false,
-		'serialNo': 1128,
-		'label': {
-			'vtr': {
-				'x': - 0.3298,
-				'y': 0.1895,
-				'z': - 0.9248
-			},
-			'orthogVtr': {
-				'x': 0.2888,
-				'y': 0.9529,
-				'z': 0.0923
-			},
-			'minZoom': 3.3929
+			'minZoom': 3.3618
 		}
 	},
 	{
@@ -31713,17 +31641,17 @@ let allStars =
 		'desigNo': '20',
 		'bsNo': '9003',
 		'main': false,
-		'serialNo': 1129,
+		'serialNo': 1126,
 		'label': {
 			'vtr': {
-				'x': 0.6911,
-				'y': - 0.6357,
-				'z': - 0.3438
+				'x': - 0.5707,
+				'y': 0.5721,
+				'z': - 0.5891
 			},
 			'orthogVtr': {
-				'x': 0.2245,
-				'y': - 0.2633,
-				'z': 0.9382
+				'x': 0.4499,
+				'y': - 0.3823,
+				'z': - 0.8071
 			},
 			'minZoom': 3.3929
 		}
@@ -31738,17 +31666,89 @@ let allStars =
 		'desigNo': '83',
 		'bsNo': '3067',
 		'main': false,
+		'serialNo': 1127,
+		'label': {
+			'vtr': {
+				'x': - 0.6668,
+				'y': - 0.7427,
+				'z': - 0.0618
+			},
+			'orthogVtr': {
+				'x': 0.61,
+				'y': - 0.4962,
+				'z': - 0.6178
+			},
+			'minZoom': 3.3929
+		}
+	},
+	{
+		'longitude': 217.3,
+		'latitude': - 29.57,
+		'magnitude': 4.97,
+		'b_v': - 0.07,
+		'constell': 'Hya',
+		'desigNo': '52',
+		'bsNo': '5407',
+		'main': false,
+		'serialNo': 1128,
+		'label': {
+			'vtr': {
+				'x': - 0.722,
+				'y': 0.4832,
+				'z': - 0.4953
+			},
+			'orthogVtr': {
+				'x': 0.0103,
+				'y': 0.7232,
+				'z': 0.6906
+			},
+			'minZoom': 3.3929
+		}
+	},
+	{
+		'longitude': 185.31,
+		'latitude': 3.22,
+		'magnitude': 4.97,
+		'b_v': 1.17,
+		'constell': 'Vir',
+		'desigNo': '16',
+		'bsNo': '4695',
+		'main': false,
+		'serialNo': 1129,
+		'label': {
+			'vtr': {
+				'x': 0.105,
+				'y': 0.706,
+				'z': 0.7004
+			},
+			'orthogVtr': {
+				'x': 0.0259,
+				'y': - 0.706,
+				'z': 0.7077
+			},
+			'minZoom': 3.3929
+		}
+	},
+	{
+		'longitude': 202.32,
+		'latitude': 13.69,
+		'magnitude': 4.97,
+		'b_v': 0.71,
+		'constell': 'Vir',
+		'desigNo': '70',
+		'bsNo': '5072',
+		'main': false,
 		'serialNo': 1130,
 		'label': {
 			'vtr': {
-				'x': - 0.535,
-				'y': - 0.8252,
-				'z': - 0.1812
+				'x': 0.0569,
+				'y': 0.8976,
+				'z': - 0.4371
 			},
 			'orthogVtr': {
-				'x': 0.7284,
-				'y': - 0.3418,
-				'z': - 0.5938
+				'x': 0.4347,
+				'y': 0.3718,
+				'z': 0.8203
 			},
 			'minZoom': 3.3929
 		}
@@ -31765,14 +31765,14 @@ let allStars =
 		'serialNo': 1131,
 		'label': {
 			'vtr': {
-				'x': - 0.6391,
-				'y': 0.6902,
-				'z': 0.3393
+				'x': 0.7764,
+				'y': - 0.1904,
+				'z': - 0.6008
 			},
 			'orthogVtr': {
-				'x': - 0.4409,
-				'y': - 0.6902,
-				'z': 0.5737
+				'x': 0.0115,
+				'y': 0.9574,
+				'z': - 0.2886
 			},
 			'minZoom': 3.4243
 		}
@@ -31789,38 +31789,88 @@ let allStars =
 		'serialNo': 1132,
 		'label': {
 			'vtr': {
-				'x': - 0.4174,
-				'y': 0.1947,
-				'z': - 0.8876
+				'x': 0.3318,
+				'y': - 0.5545,
+				'z': 0.7632
 			},
 			'orthogVtr': {
-				'x': - 0.1406,
-				'y': - 0.9788,
-				'z': - 0.1486
+				'x': 0.2896,
+				'y': 0.8298,
+				'z': 0.477
 			},
 			'minZoom': 3.4243
 		}
 	},
 	{
-		'longitude': 123.53,
-		'latitude': - 15.84,
+		'longitude': 349.97,
+		'latitude': - 9.51,
 		'magnitude': 4.99,
-		'b_v': 1.07,
-		'constell': 'Pup',
-		'desigNo': '20',
-		'bsNo': '3229',
+		'b_v': - 0.02,
+		'letter': 'psi^3',
+		'constell': 'Aqr',
+		'desigNo': '95',
+		'bsNo': '8865',
 		'main': false,
 		'serialNo': 1133,
 		'label': {
 			'vtr': {
-				'x': - 0.3105,
-				'y': 0.9435,
-				'z': - 0.1154
+				'x': - 0.2352,
+				'y': - 0.5479,
+				'z': 0.8028
 			},
 			'orthogVtr': {
-				'x': - 0.7882,
-				'y': - 0.1877,
-				'z': 0.5861
+				'x': 0.0385,
+				'y': 0.82,
+				'z': 0.571
+			},
+			'minZoom': 3.456
+		}
+	},
+	{
+		'longitude': 273.5,
+		'latitude': 64.4,
+		'magnitude': 4.99,
+		'b_v': 0.44,
+		'constell': 'Dra',
+		'desigNo': '36',
+		'bsNo': '6850',
+		'main': false,
+		'serialNo': 1134,
+		'label': {
+			'vtr': {
+				'x': - 0.9897,
+				'y': 0.0843,
+				'z': - 0.1157
+			},
+			'orthogVtr': {
+				'x': 0.1407,
+				'y': 0.4238,
+				'z': - 0.8948
+			},
+			'minZoom': 3.456
+		}
+	},
+	{
+		'longitude': 55.74,
+		'latitude': - 31.88,
+		'magnitude': 4.99,
+		'b_v': - 0.16,
+		'letter': 'delta',
+		'constell': 'For',
+		'desigNo': '',
+		'bsNo': '1134',
+		'main': false,
+		'serialNo': 1135,
+		'label': {
+			'vtr': {
+				'x': 0.4528,
+				'y': 0.8328,
+				'z': - 0.3183
+			},
+			'orthogVtr': {
+				'x': - 0.7526,
+				'y': 0.1657,
+				'z': - 0.6373
 			},
 			'minZoom': 3.456
 		}
@@ -31835,66 +31885,17 @@ let allStars =
 		'desigNo': '5',
 		'bsNo': '3782',
 		'main': false,
-		'serialNo': 1134,
+		'serialNo': 1136,
 		'label': {
 			'vtr': {
-				'x': 0.4935,
-				'y': - 0.3754,
-				'z': - 0.7846
-			},
-			'orthogVtr': {
 				'x': 0.3731,
 				'y': 0.9062,
 				'z': - 0.1989
 			},
-			'minZoom': 3.456
-		}
-	},
-	{
-		'longitude': 349.97,
-		'latitude': - 9.51,
-		'magnitude': 4.99,
-		'b_v': - 0.02,
-		'letter': 'psi^3',
-		'constell': 'Aqr',
-		'desigNo': '95',
-		'bsNo': '8865',
-		'main': false,
-		'serialNo': 1135,
-		'label': {
-			'vtr': {
-				'x': - 0.2232,
-				'y': - 0.3774,
-				'z': 0.8987
-			},
 			'orthogVtr': {
-				'x': 0.0837,
-				'y': 0.9112,
-				'z': 0.4034
-			},
-			'minZoom': 3.456
-		}
-	},
-	{
-		'longitude': 273.5,
-		'latitude': 64.4,
-		'magnitude': 4.99,
-		'b_v': 0.44,
-		'constell': 'Dra',
-		'desigNo': '36',
-		'bsNo': '6850',
-		'main': false,
-		'serialNo': 1136,
-		'label': {
-			'vtr': {
-				'x': - 0.9981,
-				'y': 0,
-				'z': 0.061
-			},
-			'orthogVtr': {
-				'x': - 0.0551,
-				'y': 0.4321,
-				'z': - 0.9002
+				'x': - 0.4935,
+				'y': 0.3754,
+				'z': 0.7846
 			},
 			'minZoom': 3.456
 		}
@@ -31911,63 +31912,38 @@ let allStars =
 		'serialNo': 1137,
 		'label': {
 			'vtr': {
-				'x': 0.3668,
-				'y': 0.1131,
-				'z': 0.9234
+				'x': - 0.7417,
+				'y': 0.2218,
+				'z': - 0.633
 			},
 			'orthogVtr': {
-				'x': - 0.7861,
-				'y': 0.5686,
-				'z': 0.2426
+				'x': 0.4498,
+				'y': - 0.5356,
+				'z': - 0.7147
 			},
 			'minZoom': 3.456
 		}
 	},
 	{
-		'longitude': 344.3,
-		'latitude': 49.83,
+		'longitude': 123.53,
+		'latitude': - 15.84,
 		'magnitude': 4.99,
-		'b_v': 1.78,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8726',
+		'b_v': 1.07,
+		'constell': 'Pup',
+		'desigNo': '20',
+		'bsNo': '3229',
 		'main': false,
 		'serialNo': 1138,
 		'label': {
 			'vtr': {
-				'x': - 0.3288,
-				'y': 0.4561,
-				'z': - 0.8269
+				'x': - 0.7882,
+				'y': - 0.1877,
+				'z': 0.5861
 			},
 			'orthogVtr': {
-				'x': 0.7115,
-				'y': - 0.4561,
-				'z': - 0.5345
-			},
-			'minZoom': 3.456
-		}
-	},
-	{
-		'longitude': 55.74,
-		'latitude': - 31.88,
-		'magnitude': 4.99,
-		'b_v': - 0.16,
-		'letter': 'delta',
-		'constell': 'For',
-		'desigNo': '',
-		'bsNo': '1134',
-		'main': false,
-		'serialNo': 1139,
-		'label': {
-			'vtr': {
-				'x': - 0.212,
-				'y': 0.706,
-				'z': - 0.6757
-			},
-			'orthogVtr': {
-				'x': - 0.8524,
-				'y': - 0.4718,
-				'z': - 0.2256
+				'x': 0.3105,
+				'y': - 0.9435,
+				'z': 0.1154
 			},
 			'minZoom': 3.456
 		}
@@ -31981,43 +31957,68 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5943',
 		'main': false,
-		'serialNo': 1140,
+		'serialNo': 1139,
 		'label': {
 			'vtr': {
-				'x': 0.9156,
-				'y': - 0.1455,
-				'z': 0.3749
+				'x': 0.9055,
+				'y': - 0.4142,
+				'z': 0.0923
 			},
 			'orthogVtr': {
-				'x': 0.1558,
-				'y': - 0.7313,
-				'z': - 0.6641
+				'x': - 0.2065,
+				'y': - 0.6199,
+				'z': - 0.757
 			},
 			'minZoom': 3.456
 		}
 	},
 	{
-		'longitude': 272,
-		'latitude': 43.47,
-		'magnitude': 5,
-		'b_v': 0.91,
+		'longitude': 344.3,
+		'latitude': 49.83,
+		'magnitude': 4.99,
+		'b_v': 1.78,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '6791',
+		'bsNo': '8726',
+		'main': false,
+		'serialNo': 1140,
+		'label': {
+			'vtr': {
+				'x': - 0.1837,
+				'y': 0.3584,
+				'z': - 0.9153
+			},
+			'orthogVtr': {
+				'x': 0.762,
+				'y': - 0.5363,
+				'z': - 0.3629
+			},
+			'minZoom': 3.456
+		}
+	},
+	{
+		'longitude': 176.09,
+		'latitude': - 62.59,
+		'magnitude': 5,
+		'b_v': 0.78,
+		'letter': 'v810',
+		'constell': 'Cen',
+		'desigNo': '',
+		'bsNo': '4511',
 		'main': false,
 		'serialNo': 1141,
 		'label': {
 			'vtr': {
-				'x': 0.1714,
-				'y': 0.7118,
-				'z': - 0.6812
+				'x': 0.7922,
+				'y': - 0.4253,
+				'z': 0.4377
 			},
 			'orthogVtr': {
-				'x': 0.9849,
-				'y': - 0.1416,
-				'z': 0.0999
+				'x': 0.4019,
+				'y': - 0.1762,
+				'z': - 0.8986
 			},
-			'minZoom': 3.488
+			'minZoom': 5.8
 		}
 	},
 	{
@@ -32033,89 +32034,40 @@ let allStars =
 		'serialNo': 1142,
 		'label': {
 			'vtr': {
-				'x': 0.4645,
+				'x': - 0.2127,
 				'y': 0.8835,
-				'z': - 0.0606
+				'z': - 0.4173
 			},
 			'orthogVtr': {
-				'x': 0.7652,
-				'y': - 0.366,
-				'z': 0.5296
+				'x': 0.8695,
+				'y': 0.366,
+				'z': 0.3316
 			},
 			'minZoom': 3.488
 		}
 	},
 	{
-		'longitude': 176.09,
-		'latitude': - 62.59,
+		'longitude': 272,
+		'latitude': 43.47,
 		'magnitude': 5,
-		'b_v': 0.78,
-		'letter': 'v810',
-		'constell': 'Cen',
+		'b_v': 0.91,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '4511',
+		'bsNo': '6791',
 		'main': false,
 		'serialNo': 1143,
 		'label': {
 			'vtr': {
-				'x': - 0.7743,
-				'y': 0.3828,
-				'z': 0.5039
+				'x': - 0.024,
+				'y': 0.7257,
+				'z': - 0.6876
 			},
 			'orthogVtr': {
-				'x': 0.4354,
-				'y': - 0.2558,
-				'z': 0.8632
+				'x': 0.9994,
+				'y': 0,
+				'z': - 0.0349
 			},
 			'minZoom': 3.488
-		}
-	},
-	{
-		'longitude': 299.74,
-		'latitude': - 15.44,
-		'magnitude': 5.01,
-		'b_v': 0.06,
-		'constell': 'Sgr',
-		'desigNo': '61',
-		'bsNo': '7614',
-		'main': false,
-		'serialNo': 1144,
-		'label': {
-			'vtr': {
-				'x': 0.6486,
-				'y': - 0.5355,
-				'z': - 0.5409
-			},
-			'orthogVtr': {
-				'x': - 0.5922,
-				'y': - 0.8015,
-				'z': 0.0834
-			},
-			'minZoom': 3.5203
-		}
-	},
-	{
-		'longitude': 161.07,
-		'latitude': 68.98,
-		'magnitude': 5.01,
-		'b_v': 1.41,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4181',
-		'main': false,
-		'serialNo': 1145,
-		'label': {
-			'vtr': {
-				'x': 0.6916,
-				'y': 0.3314,
-				'z': 0.6418
-			},
-			'orthogVtr': {
-				'x': - 0.6376,
-				'y': - 0.1373,
-				'z': 0.758
-			},
-			'minZoom': 3.5203
 		}
 	},
 	{
@@ -32127,17 +32079,17 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '27',
 		'main': false,
-		'serialNo': 1146,
+		'serialNo': 1144,
 		'label': {
 			'vtr': {
-				'x': - 0.5442,
-				'y': 0.4897,
-				'z': - 0.6812
+				'x': - 0.6263,
+				'y': 0.5758,
+				'z': - 0.5255
 			},
 			'orthogVtr': {
-				'x': 0.4748,
-				'y': - 0.4897,
-				'z': - 0.7313
+				'x': 0.3595,
+				'y': - 0.3847,
+				'z': - 0.8501
 			},
 			'minZoom': 3.5203
 		}
@@ -32151,17 +32103,17 @@ let allStars =
 		'desigNo': '6',
 		'bsNo': '4728',
 		'main': false,
-		'serialNo': 1147,
+		'serialNo': 1145,
 		'label': {
 			'vtr': {
-				'x': 0.2499,
-				'y': 0.4322,
-				'z': - 0.8664
+				'x': 0.359,
+				'y': 0.5501,
+				'z': - 0.754
 			},
 			'orthogVtr': {
-				'x': 0.5834,
-				'y': 0.6469,
-				'z': 0.491
+				'x': 0.5235,
+				'y': 0.5501,
+				'z': 0.6506
 			},
 			'minZoom': 3.5203
 		}
@@ -32176,17 +32128,65 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '6452',
 		'main': false,
+		'serialNo': 1146,
+		'label': {
+			'vtr': {
+				'x': - 0.5041,
+				'y': 0.7906,
+				'z': - 0.3477
+			},
+			'orthogVtr': {
+				'x': 0.8486,
+				'y': 0.5283,
+				'z': - 0.0291
+			},
+			'minZoom': 3.5203
+		}
+	},
+	{
+		'longitude': 299.74,
+		'latitude': - 15.44,
+		'magnitude': 5.01,
+		'b_v': 0.06,
+		'constell': 'Sgr',
+		'desigNo': '61',
+		'bsNo': '7614',
+		'main': false,
+		'serialNo': 1147,
+		'label': {
+			'vtr': {
+				'x': 0.7074,
+				'y': 0.6816,
+				'z': - 0.1873
+			},
+			'orthogVtr': {
+				'x': 0.5206,
+				'y': - 0.6816,
+				'z': - 0.5142
+			},
+			'minZoom': 3.5203
+		}
+	},
+	{
+		'longitude': 161.07,
+		'latitude': 68.98,
+		'magnitude': 5.01,
+		'b_v': 1.41,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4181',
+		'main': false,
 		'serialNo': 1148,
 		'label': {
 			'vtr': {
-				'x': 0.7904,
-				'y': - 0.5283,
-				'z': 0.3101
+				'x': 0.1459,
+				'y': - 0.07,
+				'z': - 0.9868
 			},
 			'orthogVtr': {
-				'x': - 0.5911,
-				'y': - 0.7906,
-				'z': 0.1599
+				'x': 0.9293,
+				'y': 0.3518,
+				'z': 0.1125
 			},
 			'minZoom': 3.5203
 		}
@@ -32216,30 +32216,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 158.42,
-		'latitude': - 47.09,
-		'magnitude': 5.02,
-		'b_v': 1.05,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4143',
-		'main': false,
-		'serialNo': 1150,
-		'label': {
-			'vtr': {
-				'x': 0.7417,
-				'y': - 0.4814,
-				'z': - 0.4671
-			},
-			'orthogVtr': {
-				'x': - 0.2215,
-				'y': 0.4814,
-				'z': - 0.848
-			},
-			'minZoom': 3.5528
-		}
-	},
-	{
 		'longitude': 143.5,
 		'latitude': - 21.19,
 		'magnitude': 5.02,
@@ -32248,7 +32224,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3808',
 		'main': false,
-		'serialNo': 1151,
+		'serialNo': 1150,
 		'label': {
 			'vtr': {
 				'x': 0.2151,
@@ -32264,27 +32240,27 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 313.83,
-		'latitude': 28.13,
-		'magnitude': 5.03,
-		'b_v': 1.48,
-		'constell': 'Vul',
-		'desigNo': '32',
-		'bsNo': '8008',
+		'longitude': 158.42,
+		'latitude': - 47.09,
+		'magnitude': 5.02,
+		'b_v': 1.05,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4143',
 		'main': false,
-		'serialNo': 1152,
+		'serialNo': 1151,
 		'label': {
 			'vtr': {
-				'x': 0.7712,
-				'y': - 0.172,
-				'z': - 0.6129
+				'x': 0.7417,
+				'y': - 0.4814,
+				'z': - 0.4671
 			},
 			'orthogVtr': {
-				'x': 0.1795,
-				'y': - 0.8649,
-				'z': 0.4687
+				'x': - 0.2215,
+				'y': 0.4814,
+				'z': - 0.848
 			},
-			'minZoom': 3.5857
+			'minZoom': 3.5528
 		}
 	},
 	{
@@ -32296,41 +32272,65 @@ let allStars =
 		'desigNo': '36',
 		'bsNo': '7414',
 		'main': false,
-		'serialNo': 1153,
+		'serialNo': 1152,
 		'label': {
 			'vtr': {
-				'x': - 0.844,
-				'y': 0.3822,
-				'z': 0.3763
+				'x': 0.6382,
+				'y': - 0.7063,
+				'z': - 0.3063
 			},
 			'orthogVtr': {
-				'x': 0.3698,
-				'y': 0.9228,
-				'z': - 0.108
+				'x': - 0.6646,
+				'y': - 0.7063,
+				'z': 0.2438
 			},
 			'minZoom': 3.5857
 		}
 	},
 	{
-		'longitude': 165.11,
-		'latitude': 40.34,
+		'longitude': 189,
+		'latitude': 18.28,
 		'magnitude': 5.03,
-		'b_v': 0.62,
-		'constell': 'UMa',
-		'desigNo': '47',
-		'bsNo': '4277',
+		'b_v': 1.15,
+		'constell': 'Com',
+		'desigNo': '24',
+		'bsNo': '4792',
+		'main': false,
+		'serialNo': 1153,
+		'label': {
+			'vtr': {
+				'x': - 0.3022,
+				'y': - 0.5275,
+				'z': - 0.794
+			},
+			'orthogVtr': {
+				'x': 0.1707,
+				'y': 0.7895,
+				'z': - 0.5895
+			},
+			'minZoom': 3.5857
+		}
+	},
+	{
+		'longitude': 253.12,
+		'latitude': 24.63,
+		'magnitude': 5.03,
+		'b_v': 1.25,
+		'constell': 'Her',
+		'desigNo': '51',
+		'bsNo': '6270',
 		'main': false,
 		'serialNo': 1154,
 		'label': {
 			'vtr': {
-				'x': - 0.6629,
-				'y': - 0.6338,
-				'z': 0.3986
+				'x': - 0.478,
+				'y': - 0.8398,
+				'z': 0.2573
 			},
 			'orthogVtr': {
-				'x': - 0.1339,
-				'y': - 0.4235,
-				'z': - 0.896
+				'x': - 0.8378,
+				'y': 0.3479,
+				'z': - 0.4209
 			},
 			'minZoom': 3.5857
 		}
@@ -32347,62 +32347,38 @@ let allStars =
 		'serialNo': 1155,
 		'label': {
 			'vtr': {
-				'x': - 0.8058,
-				'y': 0.5376,
-				'z': 0.2483
+				'x': - 0.5906,
+				'y': 0.8046,
+				'z': 0.0622
 			},
 			'orthogVtr': {
-				'x': - 0.4022,
-				'y': - 0.8046,
-				'z': 0.4369
+				'x': - 0.6799,
+				'y': - 0.5376,
+				'z': 0.4987
 			},
 			'minZoom': 3.5857
 		}
 	},
 	{
-		'longitude': 253.12,
-		'latitude': 24.63,
+		'longitude': 165.11,
+		'latitude': 40.34,
 		'magnitude': 5.03,
-		'b_v': 1.25,
-		'constell': 'Her',
-		'desigNo': '51',
-		'bsNo': '6270',
+		'b_v': 0.62,
+		'constell': 'UMa',
+		'desigNo': '47',
+		'bsNo': '4277',
 		'main': false,
 		'serialNo': 1156,
 		'label': {
 			'vtr': {
-				'x': 0.2544,
-				'y': - 0.8398,
-				'z': 0.4796
+				'x': - 0.002,
+				'y': - 0.2917,
+				'z': - 0.9565
 			},
 			'orthogVtr': {
-				'x': - 0.9304,
-				'y': - 0.3479,
-				'z': - 0.1157
-			},
-			'minZoom': 3.5857
-		}
-	},
-	{
-		'longitude': 189,
-		'latitude': 18.28,
-		'magnitude': 5.03,
-		'b_v': 1.15,
-		'constell': 'Com',
-		'desigNo': '24',
-		'bsNo': '4792',
-		'main': false,
-		'serialNo': 1157,
-		'label': {
-			'vtr': {
-				'x': - 0.3297,
-				'y': - 0.6714,
-				'z': - 0.6637
-			},
-			'orthogVtr': {
-				'x': 0.1084,
-				'y': 0.6714,
-				'z': - 0.7331
+				'x': 0.6763,
+				'y': 0.7042,
+				'z': - 0.2162
 			},
 			'minZoom': 3.5857
 		}
@@ -32416,41 +32392,66 @@ let allStars =
 		'desigNo': '82',
 		'bsNo': '5150',
 		'main': false,
-		'serialNo': 1158,
+		'serialNo': 1157,
 		'label': {
 			'vtr': {
-				'x': 0.4326,
-				'y': 0,
-				'z': 0.9016
+				'x': 0.3974,
+				'y': 0.1928,
+				'z': 0.8972
 			},
 			'orthogVtr': {
-				'x': 0.1378,
-				'y': - 0.9883,
-				'z': - 0.0661
+				'x': 0.2195,
+				'y': - 0.9693,
+				'z': 0.1111
 			},
 			'minZoom': 3.5857
 		}
 	},
 	{
-		'longitude': 94.36,
-		'latitude': 12.27,
+		'longitude': 313.83,
+		'latitude': 28.13,
+		'magnitude': 5.03,
+		'b_v': 1.48,
+		'constell': 'Vul',
+		'desigNo': '32',
+		'bsNo': '8008',
+		'main': false,
+		'serialNo': 1158,
+		'label': {
+			'vtr': {
+				'x': 0.7812,
+				'y': - 0.4899,
+				'z': - 0.3868
+			},
+			'orthogVtr': {
+				'x': - 0.1293,
+				'y': - 0.7333,
+				'z': 0.6675
+			},
+			'minZoom': 3.5857
+		}
+	},
+	{
+		'longitude': 339.67,
+		'latitude': - 4.14,
 		'magnitude': 5.04,
-		'b_v': 0.43,
-		'constell': 'Ori',
-		'desigNo': '74',
-		'bsNo': '2241',
+		'b_v': 1.14,
+		'letter': 'kappa',
+		'constell': 'Aqr',
+		'desigNo': '63',
+		'bsNo': '8610',
 		'main': false,
 		'serialNo': 1159,
 		'label': {
 			'vtr': {
-				'x': - 0.9748,
-				'y': 0.1906,
-				'z': 0.1159
+				'x': - 0.1342,
+				'y': - 0.9782,
+				'z': 0.1583
 			},
 			'orthogVtr': {
-				'x': - 0.2104,
-				'y': - 0.9584,
-				'z': - 0.193
+				'x': - 0.3275,
+				'y': 0.1946,
+				'z': 0.9246
 			},
 			'minZoom': 3.6189
 		}
@@ -32517,14 +32518,14 @@ let allStars =
 		'serialNo': 1162,
 		'label': {
 			'vtr': {
-				'x': 0.7105,
-				'y': - 0.7026,
-				'z': 0.0379
+				'x': 0.7624,
+				'y': - 0.6323,
+				'z': - 0.1376
 			},
 			'orthogVtr': {
-				'x': - 0.3356,
-				'y': - 0.291,
-				'z': 0.8959
+				'x': - 0.1905,
+				'y': - 0.4225,
+				'z': 0.8861
 			},
 			'minZoom': 3.6189
 		}
@@ -32555,52 +32556,27 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 339.67,
-		'latitude': - 4.14,
+		'longitude': 94.36,
+		'latitude': 12.27,
 		'magnitude': 5.04,
-		'b_v': 1.14,
-		'letter': 'kappa',
-		'constell': 'Aqr',
-		'desigNo': '63',
-		'bsNo': '8610',
+		'b_v': 0.43,
+		'constell': 'Ori',
+		'desigNo': '74',
+		'bsNo': '2241',
 		'main': false,
 		'serialNo': 1164,
 		'label': {
 			'vtr': {
-				'x': - 0.1955,
-				'y': - 0.9215,
-				'z': 0.3357
+				'x': - 0.6936,
+				'y': 0.691,
+				'z': 0.2036
 			},
 			'orthogVtr': {
-				'x': - 0.2951,
-				'y': 0.3817,
-				'z': 0.8759
+				'x': - 0.7165,
+				'y': - 0.691,
+				'z': - 0.0961
 			},
 			'minZoom': 3.6189
-		}
-	},
-	{
-		'longitude': 357.19,
-		'latitude': 67.9,
-		'magnitude': 5.05,
-		'b_v': 0.01,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '9013',
-		'main': false,
-		'serialNo': 1165,
-		'label': {
-			'vtr': {
-				'x': - 0.049,
-				'y': 0,
-				'z': 0.9988
-			},
-			'orthogVtr': {
-				'x': - 0.9254,
-				'y': 0.3762,
-				'z': - 0.0454
-			},
-			'minZoom': 3.6524
 		}
 	},
 	{
@@ -32613,17 +32589,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2609',
 		'main': false,
-		'serialNo': 1166,
+		'serialNo': 1165,
 		'label': {
 			'vtr': {
-				'x': 0.3091,
-				'y': - 0.0373,
-				'z': - 0.9503
+				'x': 0.4887,
+				'y': - 0.0293,
+				'z': - 0.872
 			},
 			'orthogVtr': {
-				'x': 0.9507,
-				'y': 0.0373,
-				'z': 0.3078
+				'x': 0.8721,
+				'y': 0.0438,
+				'z': 0.4873
 			},
 			'minZoom': 3.6524
 		}
@@ -32638,7 +32614,7 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '8469',
 		'main': false,
-		'serialNo': 1167,
+		'serialNo': 1166,
 		'label': {
 			'vtr': {
 				'x': 0.1251,
@@ -32663,17 +32639,41 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1663',
 		'main': false,
+		'serialNo': 1167,
+		'label': {
+			'vtr': {
+				'x': - 0.2061,
+				'y': 0.5994,
+				'z': - 0.7735
+			},
+			'orthogVtr': {
+				'x': - 0.9665,
+				'y': - 0.2483,
+				'z': 0.0651
+			},
+			'minZoom': 3.6524
+		}
+	},
+	{
+		'longitude': 357.19,
+		'latitude': 67.9,
+		'magnitude': 5.05,
+		'b_v': 0.01,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '9013',
+		'main': false,
 		'serialNo': 1168,
 		'label': {
 			'vtr': {
-				'x': 0.9181,
-				'y': - 0.1266,
-				'z': 0.3756
+				'x': 0.4734,
+				'y': - 0.209,
+				'z': 0.8557
 			},
 			'orthogVtr': {
-				'x': 0.3656,
-				'y': 0.6363,
-				'z': - 0.6793
+				'x': - 0.7967,
+				'y': 0.3128,
+				'z': 0.5171
 			},
 			'minZoom': 3.6524
 		}
@@ -32691,14 +32691,137 @@ let allStars =
 		'serialNo': 1169,
 		'label': {
 			'vtr': {
-				'x': - 0.7147,
-				'y': - 0.0877,
-				'z': - 0.6939
+				'x': - 0.9667,
+				'y': 0.2499,
+				'z': - 0.0549
 			},
 			'orthogVtr': {
-				'x': 0.6524,
-				'y': - 0.4411,
-				'z': - 0.6162
+				'x': - 0.044,
+				'y': - 0.374,
+				'z': - 0.9264
+			},
+			'minZoom': 3.6862
+		}
+	},
+	{
+		'longitude': 92.16,
+		'latitude': - 68.85,
+		'magnitude': 5.06,
+		'b_v': - 0.07,
+		'letter': 'nu',
+		'constell': 'Dor',
+		'desigNo': '',
+		'bsNo': '2221',
+		'main': false,
+		'serialNo': 1170,
+		'label': {
+			'vtr': {
+				'x': 0.3499,
+				'y': 0.3333,
+				'z': - 0.8755
+			},
+			'orthogVtr': {
+				'x': - 0.9367,
+				'y': 0.1381,
+				'z': - 0.3218
+			},
+			'minZoom': 3.6862
+		}
+	},
+	{
+		'longitude': 97.21,
+		'latitude': - 4.77,
+		'magnitude': 5.06,
+		'b_v': - 0.18,
+		'constell': 'Mon',
+		'desigNo': '10',
+		'bsNo': '2344',
+		'main': false,
+		'serialNo': 1171,
+		'label': {
+			'vtr': {
+				'x': - 0.2038,
+				'y': 0.9774,
+				'z': - 0.0564
+			},
+			'orthogVtr': {
+				'x': - 0.971,
+				'y': - 0.1944,
+				'z': 0.1392
+			},
+			'minZoom': 3.6862
+		}
+	},
+	{
+		'longitude': 318.74,
+		'latitude': - 70.05,
+		'magnitude': 5.06,
+		'b_v': 1.58,
+		'letter': 'omicron',
+		'constell': 'Pav',
+		'desigNo': '',
+		'bsNo': '8092',
+		'main': false,
+		'serialNo': 1172,
+		'label': {
+			'vtr': {
+				'x': - 0.8217,
+				'y': - 0.3346,
+				'z': - 0.4613
+			},
+			'orthogVtr': {
+				'x': - 0.509,
+				'y': 0.0666,
+				'z': 0.8582
+			},
+			'minZoom': 3.6862
+		}
+	},
+	{
+		'longitude': 358.35,
+		'latitude': 19.22,
+		'magnitude': 5.06,
+		'b_v': 1.59,
+		'letter': 'phi',
+		'constell': 'Peg',
+		'desigNo': '81',
+		'bsNo': '9036',
+		'main': false,
+		'serialNo': 1173,
+		'label': {
+			'vtr': {
+				'x': 0.0924,
+				'y': - 0.1842,
+				'z': - 0.9785
+			},
+			'orthogVtr': {
+				'x': 0.3171,
+				'y': - 0.9261,
+				'z': 0.2043
+			},
+			'minZoom': 3.6862
+		}
+	},
+	{
+		'longitude': 295.88,
+		'latitude': - 16.08,
+		'magnitude': 5.06,
+		'b_v': 0.32,
+		'constell': 'Sgr',
+		'desigNo': '55',
+		'bsNo': '7489',
+		'main': false,
+		'serialNo': 1174,
+		'label': {
+			'vtr': {
+				'x': 0.7217,
+				'y': 0.6794,
+				'z': - 0.1324
+			},
+			'orthogVtr': {
+				'x': 0.5507,
+				'y': - 0.6794,
+				'z': - 0.4849
 			},
 			'minZoom': 3.6862
 		}
@@ -32712,7 +32835,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7495',
 		'main': false,
-		'serialNo': 1170,
+		'serialNo': 1175,
 		'label': {
 			'vtr': {
 				'x': - 0.4761,
@@ -32728,173 +32851,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 318.74,
-		'latitude': - 70.05,
-		'magnitude': 5.06,
-		'b_v': 1.58,
-		'letter': 'omicron',
-		'constell': 'Pav',
-		'desigNo': '',
-		'bsNo': '8092',
-		'main': false,
-		'serialNo': 1171,
-		'label': {
-			'vtr': {
-				'x': - 0.2211,
-				'y': - 0.2837,
-				'z': - 0.9331
-			},
-			'orthogVtr': {
-				'x': - 0.9409,
-				'y': - 0.1896,
-				'z': 0.2806
-			},
-			'minZoom': 3.6862
-		}
-	},
-	{
-		'longitude': 92.16,
-		'latitude': - 68.85,
-		'magnitude': 5.06,
-		'b_v': - 0.07,
-		'letter': 'nu',
-		'constell': 'Dor',
-		'desigNo': '',
-		'bsNo': '2221',
-		'main': false,
-		'serialNo': 1172,
-		'label': {
-			'vtr': {
-				'x': 0.7315,
-				'y': - 0.2551,
-				'z': 0.6324
-			},
-			'orthogVtr': {
-				'x': 0.6817,
-				'y': 0.2551,
-				'z': - 0.6857
-			},
-			'minZoom': 3.6862
-		}
-	},
-	{
-		'longitude': 295.88,
-		'latitude': - 16.08,
-		'magnitude': 5.06,
-		'b_v': 0.32,
-		'constell': 'Sgr',
-		'desigNo': '55',
-		'bsNo': '7489',
-		'main': false,
-		'serialNo': 1173,
-		'label': {
-			'vtr': {
-				'x': 0.8775,
-				'y': 0.3677,
-				'z': - 0.3079
-			},
-			'orthogVtr': {
-				'x': 0.2326,
-				'y': - 0.8877,
-				'z': - 0.3973
-			},
-			'minZoom': 3.6862
-		}
-	},
-	{
-		'longitude': 97.21,
-		'latitude': - 4.77,
-		'magnitude': 5.06,
-		'b_v': - 0.18,
-		'constell': 'Mon',
-		'desigNo': '10',
-		'bsNo': '2344',
-		'main': false,
-		'serialNo': 1174,
-		'label': {
-			'vtr': {
-				'x': - 0.5599,
-				'y': 0.8286,
-				'z': 0.0011
-			},
-			'orthogVtr': {
-				'x': - 0.8191,
-				'y': - 0.5536,
-				'z': 0.1502
-			},
-			'minZoom': 3.6862
-		}
-	},
-	{
-		'longitude': 358.35,
-		'latitude': 19.22,
-		'magnitude': 5.06,
-		'b_v': 1.59,
-		'letter': 'phi',
-		'constell': 'Peg',
-		'desigNo': '81',
-		'bsNo': '9036',
-		'main': false,
-		'serialNo': 1175,
-		'label': {
-			'vtr': {
-				'x': - 0.0288,
-				'y': 0,
-				'z': 0.9996
-			},
-			'orthogVtr': {
-				'x': - 0.3291,
-				'y': 0.9443,
-				'z': - 0.0095
-			},
-			'minZoom': 3.6862
-		}
-	},
-	{
-		'longitude': 145.29,
-		'latitude': - 14.41,
+		'longitude': 67.84,
+		'latitude': - 44.92,
 		'magnitude': 5.07,
-		'b_v': - 0.15,
-		'letter': 'kappa',
-		'constell': 'Hya',
-		'desigNo': '38',
-		'bsNo': '3849',
+		'b_v': - 0.19,
+		'letter': 'delta',
+		'constell': 'Cae',
+		'desigNo': '',
+		'bsNo': '1443',
 		'main': false,
 		'serialNo': 1176,
 		'label': {
 			'vtr': {
-				'x': 0.1463,
-				'y': 0.8053,
-				'z': - 0.5745
+				'x': - 0.736,
+				'y': - 0.5888,
+				'z': 0.3342
 			},
 			'orthogVtr': {
-				'x': - 0.5871,
-				'y': 0.5381,
-				'z': 0.6048
+				'x': 0.6221,
+				'y': - 0.3934,
+				'z': 0.6769
 			},
 			'minZoom': 3.7203
 		}
 	},
 	{
-		'longitude': 262.97,
-		'latitude': 68.12,
+		'longitude': 331.42,
+		'latitude': 62.37,
 		'magnitude': 5.07,
-		'b_v': 1.08,
-		'constell': 'Dra',
-		'desigNo': '27',
-		'bsNo': '6566',
+		'b_v': 0.24,
+		'constell': 'Cep',
+		'desigNo': '19',
+		'bsNo': '8428',
 		'main': false,
 		'serialNo': 1177,
 		'label': {
 			'vtr': {
-				'x': - 0.9925,
-				'y': 0,
-				'z': - 0.1224
+				'x': 0.9127,
+				'y': - 0.3856,
+				'z': - 0.1355
 			},
 			'orthogVtr': {
-				'x': 0.1136,
-				'y': 0.3727,
-				'z': - 0.921
+				'x': 0.0345,
+				'y': - 0.2577,
+				'z': 0.9656
 			},
 			'minZoom': 3.7203
 		}
@@ -32911,38 +32911,63 @@ let allStars =
 		'serialNo': 1178,
 		'label': {
 			'vtr': {
-				'x': 0.2742,
-				'y': - 0.9237,
-				'z': 0.2676
+				'x': 0.6147,
+				'y': - 0.5555,
+				'z': 0.56
 			},
 			'orthogVtr': {
-				'x': 0.6961,
-				'y': 0.3826,
-				'z': 0.6075
+				'x': 0.4265,
+				'y': 0.8313,
+				'z': 0.3564
 			},
 			'minZoom': 3.7203
 		}
 	},
 	{
-		'longitude': 12.48,
-		'latitude': 17.03,
+		'longitude': 310,
+		'latitude': 10.15,
 		'magnitude': 5.07,
-		'b_v': 0.5,
-		'constell': 'Psc',
-		'desigNo': '64',
-		'bsNo': '225',
+		'b_v': 0.7,
+		'letter': 'kappa',
+		'constell': 'Del',
+		'desigNo': '7',
+		'bsNo': '7896',
 		'main': false,
 		'serialNo': 1179,
 		'label': {
 			'vtr': {
-				'x': 0.3469,
-				'y': - 0.8834,
-				'z': 0.3152
+				'x': 0.3978,
+				'y': - 0.9094,
+				'z': - 0.1213
 			},
 			'orthogVtr': {
-				'x': 0.0902,
-				'y': 0.3659,
-				'z': 0.9263
+				'x': - 0.6644,
+				'y': - 0.3767,
+				'z': 0.6455
+			},
+			'minZoom': 3.7203
+		}
+	},
+	{
+		'longitude': 262.97,
+		'latitude': 68.12,
+		'magnitude': 5.07,
+		'b_v': 1.08,
+		'constell': 'Dra',
+		'desigNo': '27',
+		'bsNo': '6566',
+		'main': false,
+		'serialNo': 1180,
+		'label': {
+			'vtr': {
+				'x': - 0.8735,
+				'y': 0.1426,
+				'z': - 0.4655
+			},
+			'orthogVtr': {
+				'x': 0.4847,
+				'y': 0.3443,
+				'z': - 0.804
 			},
 			'minZoom': 3.7203
 		}
@@ -32957,17 +32982,42 @@ let allStars =
 		'desigNo': '51',
 		'bsNo': '2717',
 		'main': false,
-		'serialNo': 1180,
+		'serialNo': 1181,
 		'label': {
 			'vtr': {
-				'x': 0.2809,
-				'y': - 0.8875,
-				'z': - 0.3653
+				'x': 0.098,
+				'y': - 0.9422,
+				'z': - 0.3205
 			},
 			'orthogVtr': {
-				'x': 0.9096,
-				'y': 0.3676,
-				'z': - 0.1938
+				'x': 0.9469,
+				'y': 0.1874,
+				'z': - 0.2613
+			},
+			'minZoom': 3.7203
+		}
+	},
+	{
+		'longitude': 145.29,
+		'latitude': - 14.41,
+		'magnitude': 5.07,
+		'b_v': - 0.15,
+		'letter': 'kappa',
+		'constell': 'Hya',
+		'desigNo': '38',
+		'bsNo': '3849',
+		'main': false,
+		'serialNo': 1182,
+		'label': {
+			'vtr': {
+				'x': 0.1463,
+				'y': 0.8053,
+				'z': - 0.5745
+			},
+			'orthogVtr': {
+				'x': - 0.5871,
+				'y': 0.5381,
+				'z': 0.6048
 			},
 			'minZoom': 3.7203
 		}
@@ -32981,7 +33031,7 @@ let allStars =
 		'desigNo': '14',
 		'bsNo': '8343',
 		'main': false,
-		'serialNo': 1181,
+		'serialNo': 1183,
 		'label': {
 			'vtr': {
 				'x': - 0.5219,
@@ -32997,99 +33047,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 310,
-		'latitude': 10.15,
+		'longitude': 12.48,
+		'latitude': 17.03,
 		'magnitude': 5.07,
-		'b_v': 0.7,
-		'letter': 'kappa',
-		'constell': 'Del',
-		'desigNo': '7',
-		'bsNo': '7896',
-		'main': false,
-		'serialNo': 1182,
-		'label': {
-			'vtr': {
-				'x': - 0.4616,
-				'y': - 0.696,
-				'z': 0.55
-			},
-			'orthogVtr': {
-				'x': - 0.6218,
-				'y': 0.696,
-				'z': 0.3591
-			},
-			'minZoom': 3.7203
-		}
-	},
-	{
-		'longitude': 331.42,
-		'latitude': 62.37,
-		'magnitude': 5.07,
-		'b_v': 0.24,
-		'constell': 'Cep',
-		'desigNo': '19',
-		'bsNo': '8428',
-		'main': false,
-		'serialNo': 1183,
-		'label': {
-			'vtr': {
-				'x': 0.5357,
-				'y': - 0.4285,
-				'z': 0.7276
-			},
-			'orthogVtr': {
-				'x': - 0.7397,
-				'y': 0.1775,
-				'z': 0.6491
-			},
-			'minZoom': 3.7203
-		}
-	},
-	{
-		'longitude': 67.84,
-		'latitude': - 44.92,
-		'magnitude': 5.07,
-		'b_v': - 0.19,
-		'letter': 'delta',
-		'constell': 'Cae',
-		'desigNo': '',
-		'bsNo': '1443',
+		'b_v': 0.5,
+		'constell': 'Psc',
+		'desigNo': '64',
+		'bsNo': '225',
 		'main': false,
 		'serialNo': 1184,
 		'label': {
 			'vtr': {
-				'x': 0.6221,
-				'y': - 0.3934,
-				'z': 0.6769
+				'x': 0.3469,
+				'y': - 0.8834,
+				'z': 0.3152
 			},
 			'orthogVtr': {
-				'x': 0.736,
-				'y': 0.5888,
-				'z': - 0.3342
+				'x': 0.0902,
+				'y': 0.3659,
+				'z': 0.9263
 			},
 			'minZoom': 3.7203
 		}
 	},
 	{
-		'longitude': 147.43,
-		'latitude': 45.94,
+		'longitude': 328.56,
+		'latitude': - 13.47,
 		'magnitude': 5.08,
-		'b_v': 0.62,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3881',
+		'b_v': 0.38,
+		'letter': 'mu',
+		'constell': 'Cap',
+		'desigNo': '51',
+		'bsNo': '8351',
 		'main': false,
 		'serialNo': 1185,
 		'label': {
 			'vtr': {
-				'x': - 0.0476,
-				'y': - 0.4917,
-				'z': - 0.8694
+				'x': - 0.1245,
+				'y': 0.8086,
+				'z': 0.575
 			},
 			'orthogVtr': {
-				'x': 0.8089,
-				'y': 0.4917,
-				'z': - 0.3224
+				'x': 0.5441,
+				'y': 0.5403,
+				'z': - 0.6419
 			},
 			'minZoom': 3.7547
 		}
@@ -33106,14 +33107,62 @@ let allStars =
 		'serialNo': 1186,
 		'label': {
 			'vtr': {
-				'x': - 0.9441,
-				'y': 0.2329,
-				'z': 0.2335
+				'x': - 0.8965,
+				'y': 0.2802,
+				'z': - 0.3432
 			},
 			'orthogVtr': {
-				'x': - 0.2008,
-				'y': 0.1557,
-				'z': - 0.9672
+				'x': 0.3576,
+				'y': 0,
+				'z': - 0.9339
+			},
+			'minZoom': 3.7547
+		}
+	},
+	{
+		'longitude': 158.71,
+		'latitude': - 23.84,
+		'magnitude': 5.08,
+		'b_v': 1.6,
+		'constell': 'Hya',
+		'desigNo': '44',
+		'bsNo': '4145',
+		'main': false,
+		'serialNo': 1187,
+		'label': {
+			'vtr': {
+				'x': 0.4296,
+				'y': - 0.1784,
+				'z': - 0.8852
+			},
+			'orthogVtr': {
+				'x': - 0.2985,
+				'y': 0.8971,
+				'z': - 0.3257
+			},
+			'minZoom': 3.7547
+		}
+	},
+	{
+		'longitude': 161.09,
+		'latitude': 23.1,
+		'magnitude': 5.08,
+		'b_v': 0.04,
+		'constell': 'LMi',
+		'desigNo': '41',
+		'bsNo': '4192',
+		'main': false,
+		'serialNo': 1188,
+		'label': {
+			'vtr': {
+				'x': 0.3903,
+				'y': 0.1794,
+				'z': - 0.903
+			},
+			'orthogVtr': {
+				'x': 0.3008,
+				'y': 0.9021,
+				'z': 0.3093
 			},
 			'minZoom': 3.7547
 		}
@@ -33128,90 +33177,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2261',
 		'main': false,
-		'serialNo': 1187,
-		'label': {
-			'vtr': {
-				'x': 0.4201,
-				'y': - 0.2429,
-				'z': 0.8744
-			},
-			'orthogVtr': {
-				'x': 0.9074,
-				'y': 0.1006,
-				'z': - 0.4081
-			},
-			'minZoom': 3.7547
-		}
-	},
-	{
-		'longitude': 81.37,
-		'latitude': 79.25,
-		'magnitude': 5.08,
-		'b_v': 0.51,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '1686',
-		'main': false,
-		'serialNo': 1188,
-		'label': {
-			'vtr': {
-				'x': 0.9887,
-				'y': 0,
-				'z': 0.1501
-			},
-			'orthogVtr': {
-				'x': - 0.1474,
-				'y': 0.1865,
-				'z': 0.9713
-			},
-			'minZoom': 3.7547
-		}
-	},
-	{
-		'longitude': 161.09,
-		'latitude': 23.1,
-		'magnitude': 5.08,
-		'b_v': 0.04,
-		'constell': 'LMi',
-		'desigNo': '41',
-		'bsNo': '4192',
-		'main': false,
 		'serialNo': 1189,
 		'label': {
 			'vtr': {
-				'x': 0.4757,
-				'y': 0.511,
-				'z': - 0.716
+				'x': 0.235,
+				'y': - 0.2578,
+				'z': 0.9372
 			},
 			'orthogVtr': {
-				'x': 0.1286,
-				'y': 0.7648,
-				'z': 0.6313
-			},
-			'minZoom': 3.7547
-		}
-	},
-	{
-		'longitude': 328.56,
-		'latitude': - 13.47,
-		'magnitude': 5.08,
-		'b_v': 0.38,
-		'letter': 'mu',
-		'constell': 'Cap',
-		'desigNo': '51',
-		'bsNo': '8351',
-		'main': false,
-		'serialNo': 1190,
-		'label': {
-			'vtr': {
-				'x': 0.3832,
-				'y': 0.8985,
-				'z': - 0.2142
-			},
-			'orthogVtr': {
-				'x': 0.4058,
-				'y': - 0.3722,
-				'z': - 0.8347
+				'x': 0.9719,
+				'y': 0.0513,
+				'z': - 0.2296
 			},
 			'minZoom': 3.7547
 		}
@@ -33227,41 +33203,65 @@ let allStars =
 		'desigNo': '97',
 		'bsNo': '1547',
 		'main': false,
-		'serialNo': 1191,
+		'serialNo': 1190,
 		'label': {
 			'vtr': {
-				'x': - 0.6098,
-				'y': 0.7868,
-				'z': 0.0958
+				'x': - 0.094,
+				'y': 0.9463,
+				'z': 0.3095
 			},
 			'orthogVtr': {
-				'x': - 0.7433,
-				'y': - 0.5257,
-				'z': - 0.4136
+				'x': - 0.9568,
+				'y': 0,
+				'z': - 0.2907
 			},
 			'minZoom': 3.7547
 		}
 	},
 	{
-		'longitude': 158.71,
-		'latitude': - 23.84,
+		'longitude': 81.37,
+		'latitude': 79.25,
 		'magnitude': 5.08,
-		'b_v': 1.6,
-		'constell': 'Hya',
-		'desigNo': '44',
-		'bsNo': '4145',
+		'b_v': 0.51,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '1686',
+		'main': false,
+		'serialNo': 1191,
+		'label': {
+			'vtr': {
+				'x': 0.4267,
+				'y': 0.1551,
+				'z': 0.891
+			},
+			'orthogVtr': {
+				'x': - 0.904,
+				'y': 0.1036,
+				'z': 0.4149
+			},
+			'minZoom': 3.7547
+		}
+	},
+	{
+		'longitude': 147.43,
+		'latitude': 45.94,
+		'magnitude': 5.08,
+		'b_v': 0.62,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3881',
 		'main': false,
 		'serialNo': 1192,
 		'label': {
 			'vtr': {
-				'x': - 0.0096,
-				'y': 0.6468,
-				'z': - 0.7626
+				'x': - 0.0476,
+				'y': - 0.4917,
+				'z': - 0.8694
 			},
 			'orthogVtr': {
-				'x': - 0.523,
-				'y': 0.6468,
-				'z': 0.5551
+				'x': 0.8089,
+				'y': 0.4917,
+				'z': - 0.3224
 			},
 			'minZoom': 3.7547
 		}
@@ -33278,14 +33278,64 @@ let allStars =
 		'serialNo': 1193,
 		'label': {
 			'vtr': {
-				'x': 0.7392,
-				'y': - 0.6718,
-				'z': 0.0474
+				'x': 0.7857,
+				'y': - 0.6046,
+				'z': - 0.1307
 			},
 			'orthogVtr': {
-				'x': - 0.3112,
-				'y': - 0.2783,
-				'z': 0.9087
+				'x': - 0.1611,
+				'y': - 0.404,
+				'z': 0.9005
+			},
+			'minZoom': 3.7895
+		}
+	},
+	{
+		'longitude': 12.3,
+		'latitude': - 74.83,
+		'magnitude': 5.09,
+		'b_v': 1.35,
+		'letter': 'lambda',
+		'constell': 'Hyi',
+		'desigNo': '',
+		'bsNo': '236',
+		'main': false,
+		'serialNo': 1194,
+		'label': {
+			'vtr': {
+				'x': 0.9527,
+				'y': 0.2418,
+				'z': 0.1839
+			},
+			'orthogVtr': {
+				'x': 0.1641,
+				'y': 0.1001,
+				'z': - 0.9814
+			},
+			'minZoom': 3.7895
+		}
+	},
+	{
+		'longitude': 335.47,
+		'latitude': - 80.35,
+		'magnitude': 5.09,
+		'b_v': 1.28,
+		'letter': 'epsilon',
+		'constell': 'Oct',
+		'desigNo': '',
+		'bsNo': '8481',
+		'main': false,
+		'serialNo': 1195,
+		'label': {
+			'vtr': {
+				'x': 0.9875,
+				'y': 0.1549,
+				'z': 0.03
+			},
+			'orthogVtr': {
+				'x': 0.0403,
+				'y': - 0.0641,
+				'z': - 0.9971
 			},
 			'minZoom': 3.7895
 		}
@@ -33299,7 +33349,7 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '8356',
 		'main': false,
-		'serialNo': 1194,
+		'serialNo': 1196,
 		'label': {
 			'vtr': {
 				'x': 0.3738,
@@ -33315,31 +33365,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 12.3,
-		'latitude': - 74.83,
-		'magnitude': 5.09,
-		'b_v': 1.35,
-		'letter': 'lambda',
-		'constell': 'Hyi',
-		'desigNo': '',
-		'bsNo': '236',
-		'main': false,
-		'serialNo': 1195,
-		'label': {
-			'vtr': {
-				'x': 0.943,
-				'y': 0.2617,
-				'z': - 0.2056
-			},
-			'orthogVtr': {
-				'x': - 0.213,
-				'y': 0,
-				'z': - 0.977
-			},
-			'minZoom': 3.7895
-		}
-	},
-	{
 		'longitude': 98.63,
 		'latitude': - 1.23,
 		'magnitude': 5.09,
@@ -33348,69 +33373,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2395',
 		'main': false,
-		'serialNo': 1196,
-		'label': {
-			'vtr': {
-				'x': - 0.7014,
-				'y': 0.7069,
-				'z': 0.0911
-			},
-			'orthogVtr': {
-				'x': - 0.6968,
-				'y': - 0.7069,
-				'z': 0.1211
-			},
-			'minZoom': 3.7895
-		}
-	},
-	{
-		'longitude': 335.47,
-		'latitude': - 80.35,
-		'magnitude': 5.09,
-		'b_v': 1.28,
-		'letter': 'epsilon',
-		'constell': 'Oct',
-		'desigNo': '',
-		'bsNo': '8481',
-		'main': false,
 		'serialNo': 1197,
 		'label': {
 			'vtr': {
-				'x': 0.9278,
-				'y': 0.1185,
-				'z': - 0.3539
+				'x': - 0.0032,
+				'y': 0.9998,
+				'z': - 0.0212
 			},
 			'orthogVtr': {
-				'x': - 0.3406,
-				'y': - 0.1185,
-				'z': - 0.9327
+				'x': - 0.9887,
+				'y': 0,
+				'z': 0.1501
 			},
 			'minZoom': 3.7895
-		}
-	},
-	{
-		'longitude': 177.41,
-		'latitude': - 26.85,
-		'magnitude': 5.1,
-		'b_v': 1.59,
-		'letter': 'II',
-		'constell': 'Hya',
-		'desigNo': '',
-		'bsNo': '4532',
-		'main': false,
-		'serialNo': 1198,
-		'label': {
-			'vtr': {
-				'x': - 0.1309,
-				'y': 0.3414,
-				'z': - 0.9307
-			},
-			'orthogVtr': {
-				'x': - 0.4341,
-				'y': 0.8243,
-				'z': 0.3634
-			},
-			'minZoom': 3.8245
 		}
 	},
 	{
@@ -33423,41 +33398,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8752',
 		'main': false,
-		'serialNo': 1199,
+		'serialNo': 1198,
 		'label': {
 			'vtr': {
-				'x': 0.5463,
-				'y': - 0.2082,
-				'z': - 0.8113
+				'x': 0.4086,
+				'y': - 0.1061,
+				'z': - 0.9065
 			},
 			'orthogVtr': {
-				'x': 0.6518,
-				'y': - 0.5026,
-				'z': 0.5679
+				'x': 0.7459,
+				'y': - 0.5336,
+				'z': 0.3987
 			},
 			'minZoom': 3.8245
 		}
 	},
 	{
-		'longitude': 216.27,
-		'latitude': 5.74,
+		'longitude': 177.41,
+		'latitude': - 26.85,
 		'magnitude': 5.1,
-		'b_v': 0.12,
-		'constell': '',
+		'b_v': 1.59,
+		'letter': 'II',
+		'constell': 'Hya',
 		'desigNo': '',
-		'bsNo': '5392',
+		'bsNo': '4532',
 		'main': false,
-		'serialNo': 1200,
+		'serialNo': 1199,
 		'label': {
 			'vtr': {
-				'x': - 0.1945,
-				'y': - 0.9759,
-				'z': - 0.0993
+				'x': - 0.2871,
+				'y': 0.6309,
+				'z': - 0.7208
 			},
 			'orthogVtr': {
-				'x': - 0.5645,
-				'y': 0.1941,
-				'z': - 0.8023
+				'x': - 0.351,
+				'y': 0.6309,
+				'z': 0.692
 			},
 			'minZoom': 3.8245
 		}
@@ -33471,19 +33447,67 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5006',
 		'main': false,
+		'serialNo': 1200,
+		'label': {
+			'vtr': {
+				'x': - 0.4195,
+				'y': 0.8354,
+				'z': 0.3552
+			},
+			'orthogVtr': {
+				'x': 0.4233,
+				'y': - 0.1662,
+				'z': 0.8906
+			},
+			'minZoom': 3.8245
+		}
+	},
+	{
+		'longitude': 216.27,
+		'latitude': 5.74,
+		'magnitude': 5.1,
+		'b_v': 0.12,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5392',
+		'main': false,
 		'serialNo': 1201,
 		'label': {
 			'vtr': {
-				'x': - 0.1136,
-				'y': 0.6023,
-				'z': 0.7902
+				'x': 0.0363,
+				'y': - 0.9759,
+				'z': 0.2153
 			},
 			'orthogVtr': {
-				'x': 0.585,
-				'y': - 0.6023,
-				'z': 0.5432
+				'x': - 0.596,
+				'y': - 0.1941,
+				'z': - 0.7792
 			},
 			'minZoom': 3.8245
+		}
+	},
+	{
+		'longitude': 103.9,
+		'latitude': 68.87,
+		'magnitude': 5.11,
+		'b_v': - 0.11,
+		'constell': 'Cam',
+		'desigNo': '43',
+		'bsNo': '2511',
+		'main': false,
+		'serialNo': 1202,
+		'label': {
+			'vtr': {
+				'x': - 0.9316,
+				'y': - 0.2003,
+				'z': - 0.3033
+			},
+			'orthogVtr': {
+				'x': 0.353,
+				'y': - 0.2997,
+				'z': - 0.8863
+			},
+			'minZoom': 3.8599
 		}
 	},
 	{
@@ -33495,7 +33519,7 @@ let allStars =
 		'desigNo': '48',
 		'bsNo': '433',
 		'main': false,
-		'serialNo': 1202,
+		'serialNo': 1203,
 		'label': {
 			'vtr': {
 				'x': 0.3109,
@@ -33506,30 +33530,6 @@ let allStars =
 				'x': 0.4074,
 				'y': 0.9123,
 				'z': 0.0417
-			},
-			'minZoom': 3.8599
-		}
-	},
-	{
-		'longitude': 149.69,
-		'latitude': 40.97,
-		'magnitude': 5.11,
-		'b_v': 0.48,
-		'constell': 'LMi',
-		'desigNo': '19',
-		'bsNo': '3928',
-		'main': false,
-		'serialNo': 1203,
-		'label': {
-			'vtr': {
-				'x': - 0.1903,
-				'y': - 0.6278,
-				'z': - 0.7548
-			},
-			'orthogVtr': {
-				'x': 0.7341,
-				'y': 0.4195,
-				'z': - 0.534
 			},
 			'minZoom': 3.8599
 		}
@@ -33546,14 +33546,38 @@ let allStars =
 		'serialNo': 1204,
 		'label': {
 			'vtr': {
-				'x': - 0.4611,
-				'y': 0.6875,
-				'z': - 0.561
+				'x': 0.4391,
+				'y': - 0.1452,
+				'z': - 0.8866
 			},
 			'orthogVtr': {
-				'x': 0.5394,
-				'y': - 0.2848,
-				'z': - 0.7924
+				'x': 0.5574,
+				'y': - 0.7299,
+				'z': 0.3956
+			},
+			'minZoom': 3.8599
+		}
+	},
+	{
+		'longitude': 149.69,
+		'latitude': 40.97,
+		'magnitude': 5.11,
+		'b_v': 0.48,
+		'constell': 'LMi',
+		'desigNo': '19',
+		'bsNo': '3928',
+		'main': false,
+		'serialNo': 1205,
+		'label': {
+			'vtr': {
+				'x': - 0.1903,
+				'y': - 0.6278,
+				'z': - 0.7548
+			},
+			'orthogVtr': {
+				'x': 0.7341,
+				'y': 0.4195,
+				'z': - 0.534
 			},
 			'minZoom': 3.8599
 		}
@@ -33568,66 +33592,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7943',
 		'main': false,
-		'serialNo': 1205,
-		'label': {
-			'vtr': {
-				'x': - 0.7382,
-				'y': 0,
-				'z': 0.6746
-			},
-			'orthogVtr': {
-				'x': 0.4679,
-				'y': 0.7203,
-				'z': 0.5121
-			},
-			'minZoom': 3.8599
-		}
-	},
-	{
-		'longitude': 103.9,
-		'latitude': 68.87,
-		'magnitude': 5.11,
-		'b_v': - 0.11,
-		'constell': 'Cam',
-		'desigNo': '43',
-		'bsNo': '2511',
-		'main': false,
 		'serialNo': 1206,
 		'label': {
 			'vtr': {
-				'x': - 0.8448,
-				'y': - 0.2549,
-				'z': - 0.4704
+				'x': 0.503,
+				'y': - 0.2757,
+				'z': - 0.8192
 			},
 			'orthogVtr': {
-				'x': 0.528,
-				'y': - 0.2549,
-				'z': - 0.8101
+				'x': - 0.7148,
+				'y': - 0.6655,
+				'z': - 0.2149
 			},
 			'minZoom': 3.8599
 		}
 	},
 	{
-		'longitude': 346.12,
-		'latitude': - 34.65,
+		'longitude': 335.64,
+		'latitude': - 21.51,
 		'magnitude': 5.12,
-		'b_v': 0.31,
-		'letter': 'pi',
-		'constell': 'PsA',
-		'desigNo': '',
-		'bsNo': '8767',
+		'b_v': 1.06,
+		'constell': 'Aqr',
+		'desigNo': '47',
+		'bsNo': '8516',
 		'main': false,
 		'serialNo': 1207,
 		'label': {
 			'vtr': {
-				'x': 0.0104,
-				'y': - 0.3148,
-				'z': - 0.9491
+				'x': 0.2471,
+				'y': 0.9125,
+				'z': 0.3261
 			},
 			'orthogVtr': {
-				'x': - 0.6017,
-				'y': - 0.76,
-				'z': 0.2455
+				'x': 0.4697,
+				'y': 0.1815,
+				'z': - 0.864
+			},
+			'minZoom': 3.8956
+		}
+	},
+	{
+		'longitude': 266.38,
+		'latitude': - 51.84,
+		'magnitude': 5.12,
+		'b_v': 0.69,
+		'letter': 'mu',
+		'constell': 'Ara',
+		'desigNo': '',
+		'bsNo': '6585',
+		'main': false,
+		'serialNo': 1208,
+		'label': {
+			'vtr': {
+				'x': 0.8022,
+				'y': 0.3433,
+				'z': 0.4885
+			},
+			'orthogVtr': {
+				'x': 0.5957,
+				'y': - 0.5137,
+				'z': - 0.6174
 			},
 			'minZoom': 3.8956
 		}
@@ -33642,17 +33666,17 @@ let allStars =
 		'desigNo': '13',
 		'bsNo': '3059',
 		'main': false,
-		'serialNo': 1208,
+		'serialNo': 1209,
 		'label': {
 			'vtr': {
-				'x': 0.1581,
-				'y': - 0.9803,
-				'z': - 0.118
+				'x': - 0.0142,
+				'y': - 0.9995,
+				'z': - 0.0265
 			},
 			'orthogVtr': {
-				'x': 0.8675,
-				'y': 0.195,
-				'z': - 0.4576
+				'x': 0.8817,
+				'y': 0,
+				'z': - 0.4718
 			},
 			'minZoom': 3.8956
 		}
@@ -33667,7 +33691,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '934',
 		'main': false,
-		'serialNo': 1209,
+		'serialNo': 1210,
 		'label': {
 			'vtr': {
 				'x': 0.5887,
@@ -33692,66 +33716,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '558',
 		'main': false,
-		'serialNo': 1210,
-		'label': {
-			'vtr': {
-				'x': 0.7304,
-				'y': 0.6821,
-				'z': 0.0356
-			},
-			'orthogVtr': {
-				'x': - 0.2184,
-				'y': 0.2825,
-				'z': - 0.9341
-			},
-			'minZoom': 3.8956
-		}
-	},
-	{
-		'longitude': 266.38,
-		'latitude': - 51.84,
-		'magnitude': 5.12,
-		'b_v': 0.69,
-		'letter': 'mu',
-		'constell': 'Ara',
-		'desigNo': '',
-		'bsNo': '6585',
-		'main': false,
 		'serialNo': 1211,
 		'label': {
 			'vtr': {
-				'x': 0.9691,
-				'y': 0.1205,
-				'z': 0.215
+				'x': 0.5912,
+				'y': 0.7383,
+				'z': - 0.3246
 			},
 			'orthogVtr': {
-				'x': 0.2434,
-				'y': - 0.606,
-				'z': - 0.7573
+				'x': - 0.4813,
+				'y': 0,
+				'z': - 0.8766
 			},
 			'minZoom': 3.8956
 		}
 	},
 	{
-		'longitude': 335.64,
-		'latitude': - 21.51,
+		'longitude': 346.12,
+		'latitude': - 34.65,
 		'magnitude': 5.12,
-		'b_v': 1.06,
-		'constell': 'Aqr',
-		'desigNo': '47',
-		'bsNo': '8516',
+		'b_v': 0.31,
+		'letter': 'pi',
+		'constell': 'PsA',
+		'desigNo': '',
+		'bsNo': '8767',
 		'main': false,
 		'serialNo': 1212,
 		'label': {
 			'vtr': {
-				'x': 0.2471,
-				'y': 0.9125,
-				'z': 0.3261
+				'x': 0.0104,
+				'y': - 0.3148,
+				'z': - 0.9491
 			},
 			'orthogVtr': {
-				'x': 0.4697,
-				'y': 0.1815,
-				'z': - 0.864
+				'x': - 0.6017,
+				'y': - 0.76,
+				'z': 0.2455
 			},
 			'minZoom': 3.8956
 		}
@@ -33769,38 +33769,39 @@ let allStars =
 		'serialNo': 1213,
 		'label': {
 			'vtr': {
-				'x': - 0.7159,
-				'y': - 0.2763,
-				'z': - 0.6412
+				'x': - 0.5323,
+				'y': 0,
+				'z': - 0.8466
 			},
 			'orthogVtr': {
-				'x': 0.3373,
-				'y': 0.6672,
-				'z': - 0.6642
+				'x': 0.5856,
+				'y': 0.7221,
+				'z': - 0.3682
 			},
 			'minZoom': 3.9317
 		}
 	},
 	{
-		'longitude': 51.55,
-		'latitude': 64.65,
+		'longitude': 125.28,
+		'latitude': 27.16,
 		'magnitude': 5.13,
-		'b_v': 2.04,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '1009',
+		'b_v': 0.49,
+		'letter': 'chi',
+		'constell': 'Cnc',
+		'desigNo': '18',
+		'bsNo': '3262',
 		'main': false,
 		'serialNo': 1214,
 		'label': {
 			'vtr': {
-				'x': 0.5085,
-				'y': 0.1638,
-				'z': 0.8453
+				'x': - 0.0688,
+				'y': 0.822,
+				'z': 0.5653
 			},
 			'orthogVtr': {
-				'x': - 0.8189,
-				'y': 0.3956,
-				'z': 0.4159
+				'x': - 0.8551,
+				'y': - 0.3405,
+				'z': 0.391
 			},
 			'minZoom': 3.9317
 		}
@@ -33818,39 +33819,39 @@ let allStars =
 		'serialNo': 1215,
 		'label': {
 			'vtr': {
-				'x': - 0.6859,
-				'y': 0,
-				'z': 0.7277
+				'x': - 0.9174,
+				'y': - 0.2086,
+				'z': - 0.3389
 			},
 			'orthogVtr': {
-				'x': 0.7089,
-				'y': 0.2258,
-				'z': 0.6682
+				'x': - 0.3625,
+				'y': 0.0864,
+				'z': 0.928
 			},
 			'minZoom': 3.9317
 		}
 	},
 	{
-		'longitude': 125.28,
-		'latitude': 27.16,
+		'longitude': 359.96,
+		'latitude': - 52.65,
 		'magnitude': 5.13,
-		'b_v': 0.49,
-		'letter': 'chi',
-		'constell': 'Cnc',
-		'desigNo': '18',
-		'bsNo': '3262',
+		'b_v': 1.12,
+		'letter': 'pi',
+		'constell': 'Phe',
+		'desigNo': '',
+		'bsNo': '9069',
 		'main': false,
 		'serialNo': 1216,
 		'label': {
 			'vtr': {
-				'x': - 0.2343,
-				'y': 0.7398,
-				'z': 0.6307
+				'x': - 0.3049,
+				'y': - 0.2322,
+				'z': 0.9237
 			},
 			'orthogVtr': {
-				'x': - 0.8252,
-				'y': - 0.4943,
-				'z': 0.2732
+				'x': 0.7342,
+				'y': 0.5605,
+				'z': 0.3832
 			},
 			'minZoom': 3.9317
 		}
@@ -33867,39 +33868,38 @@ let allStars =
 		'serialNo': 1217,
 		'label': {
 			'vtr': {
-				'x': 0.2378,
-				'y': - 0.8297,
-				'z': 0.505
+				'x': 0.3139,
+				'y': - 0.5544,
+				'z': 0.7708
 			},
 			'orthogVtr': {
-				'x': 0.2462,
-				'y': 0.5544,
-				'z': 0.795
+				'x': 0.1364,
+				'y': 0.8297,
+				'z': 0.5412
 			},
 			'minZoom': 3.9317
 		}
 	},
 	{
-		'longitude': 359.96,
-		'latitude': - 52.65,
+		'longitude': 51.55,
+		'latitude': 64.65,
 		'magnitude': 5.13,
-		'b_v': 1.12,
-		'letter': 'pi',
-		'constell': 'Phe',
+		'b_v': 2.04,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '9069',
+		'bsNo': '1009',
 		'main': false,
 		'serialNo': 1218,
 		'label': {
 			'vtr': {
-				'x': 0.1544,
-				'y': 0.1184,
-				'z': 0.9809
+				'x': 0.9023,
+				'y': - 0.356,
+				'z': - 0.243
 			},
 			'orthogVtr': {
-				'x': 0.7798,
-				'y': 0.595,
-				'z': - 0.1945
+				'x': 0.339,
+				'y': 0.2379,
+				'z': 0.9102
 			},
 			'minZoom': 3.9317
 		}
@@ -33930,6 +33930,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 117.16,
+		'latitude': 33.37,
+		'magnitude': 5.14,
+		'b_v': 1.64,
+		'letter': 'pi',
+		'constell': 'Gem',
+		'desigNo': '80',
+		'bsNo': '3013',
+		'main': false,
+		'serialNo': 1220,
+		'label': {
+			'vtr': {
+				'x': - 0.2855,
+				'y': 0.6944,
+				'z': 0.6605
+			},
+			'orthogVtr': {
+				'x': - 0.8793,
+				'y': - 0.464,
+				'z': 0.1077
+			},
+			'minZoom': 3.968
+		}
+	},
+	{
 		'longitude': 114.54,
 		'latitude': - 4.15,
 		'magnitude': 5.14,
@@ -33938,17 +33963,17 @@ let allStars =
 		'desigNo': '25',
 		'bsNo': '2927',
 		'main': false,
-		'serialNo': 1220,
+		'serialNo': 1221,
 		'label': {
 			'vtr': {
-				'x': - 0.0301,
-				'y': 0.9974,
-				'z': - 0.0658
+				'x': 0.148,
+				'y': 0.9782,
+				'z': - 0.1456
 			},
 			'orthogVtr': {
-				'x': - 0.9097,
-				'y': 0,
-				'z': 0.4153
+				'x': - 0.8981,
+				'y': 0.1946,
+				'z': 0.3945
 			},
 			'minZoom': 3.968
 		}
@@ -33962,92 +33987,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4646',
 		'main': false,
-		'serialNo': 1221,
-		'label': {
-			'vtr': {
-				'x': - 0.9223,
-				'y': - 0.1996,
-				'z': - 0.3309
-			},
-			'orthogVtr': {
-				'x': 0.3207,
-				'y': 0.0827,
-				'z': - 0.9436
-			},
-			'minZoom': 3.968
-		}
-	},
-	{
-		'longitude': 117.16,
-		'latitude': 33.37,
-		'magnitude': 5.14,
-		'b_v': 1.64,
-		'letter': 'pi',
-		'constell': 'Gem',
-		'desigNo': '80',
-		'bsNo': '3013',
-		'main': false,
 		'serialNo': 1222,
 		'label': {
 			'vtr': {
-				'x': - 0.4516,
-				'y': 0.5905,
-				'z': 0.6688
+				'x': - 0.842,
+				'y': - 0.1797,
+				'z': - 0.5087
 			},
 			'orthogVtr': {
-				'x': - 0.8067,
-				'y': - 0.5905,
-				'z': - 0.0233
+				'x': 0.4944,
+				'y': 0.1201,
+				'z': - 0.8609
 			},
 			'minZoom': 3.968
-		}
-	},
-	{
-		'longitude': 116.95,
-		'latitude': 37.47,
-		'magnitude': 5.15,
-		'b_v': 1.59,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '2999',
-		'main': false,
-		'serialNo': 1223,
-		'label': {
-			'vtr': {
-				'x': - 0.588,
-				'y': 0.4409,
-				'z': 0.6781
-			},
-			'orthogVtr': {
-				'x': - 0.7245,
-				'y': - 0.6599,
-				'z': - 0.1991
-			},
-			'minZoom': 4.0048
-		}
-	},
-	{
-		'longitude': 228.71,
-		'latitude': 67.28,
-		'magnitude': 5.15,
-		'b_v': 0.55,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5691',
-		'main': false,
-		'serialNo': 1224,
-		'label': {
-			'vtr': {
-				'x': 0.1009,
-				'y': - 0.2731,
-				'z': 0.9567
-			},
-			'orthogVtr': {
-				'x': - 0.9617,
-				'y': - 0.2731,
-				'z': 0.0235
-			},
-			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34060,41 +34012,17 @@ let allStars =
 		'desigNo': '15',
 		'bsNo': '7900',
 		'main': false,
-		'serialNo': 1225,
+		'serialNo': 1223,
 		'label': {
 			'vtr': {
-				'x': - 0.0478,
-				'y': - 0.9324,
-				'z': - 0.3584
+				'x': - 0.6814,
+				'y': - 0.6722,
+				'z': 0.2895
 			},
 			'orthogVtr': {
-				'x': - 0.7876,
-				'y': - 0.1855,
-				'z': 0.5876
-			},
-			'minZoom': 4.0048
-		}
-	},
-	{
-		'longitude': 181.14,
-		'latitude': - 42.53,
-		'magnitude': 5.15,
-		'b_v': 0.42,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4600',
-		'main': false,
-		'serialNo': 1226,
-		'label': {
-			'vtr': {
-				'x': - 0.6667,
-				'y': 0.7228,
-				'z': - 0.1819
-			},
-			'orthogVtr': {
-				'x': - 0.1123,
-				'y': 0.1438,
-				'z': 0.9832
+				'x': - 0.3978,
+				'y': 0.6722,
+				'z': 0.6244
 			},
 			'minZoom': 4.0048
 		}
@@ -34109,7 +34037,7 @@ let allStars =
 		'desigNo': '8',
 		'bsNo': '5530',
 		'main': false,
-		'serialNo': 1227,
+		'serialNo': 1224,
 		'label': {
 			'vtr': {
 				'x': - 0.6248,
@@ -34125,30 +34053,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 38.29,
-		'latitude': 36.22,
-		'magnitude': 5.15,
-		'b_v': 1.47,
-		'constell': 'Tri',
-		'desigNo': '14',
-		'bsNo': '736',
-		'main': false,
-		'serialNo': 1228,
-		'label': {
-			'vtr': {
-				'x': - 0.5173,
-				'y': - 0.1574,
-				'z': - 0.8412
-			},
-			'orthogVtr': {
-				'x': 0.5758,
-				'y': - 0.7913,
-				'z': - 0.206
-			},
-			'minZoom': 4.0048
-		}
-	},
-	{
 		'longitude': 348.16,
 		'latitude': 8.82,
 		'magnitude': 5.15,
@@ -34157,91 +34061,115 @@ let allStars =
 		'desigNo': '59',
 		'bsNo': '8826',
 		'main': false,
-		'serialNo': 1229,
+		'serialNo': 1225,
 		'label': {
 			'vtr': {
-				'x': 0.0108,
-				'y': - 0.8216,
-				'z': 0.5699
+				'x': 0.1072,
+				'y': - 0.9692,
+				'z': 0.2218
 			},
 			'orthogVtr': {
-				'x': - 0.254,
-				'y': 0.549,
-				'z': 0.7963
+				'x': - 0.2305,
+				'y': 0.1928,
+				'z': 0.9538
 			},
 			'minZoom': 4.0048
 		}
 	},
 	{
-		'longitude': 87.82,
-		'latitude': - 52.11,
-		'magnitude': 5.16,
-		'b_v': 0.96,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '2049',
+		'longitude': 38.29,
+		'latitude': 36.22,
+		'magnitude': 5.15,
+		'b_v': 1.47,
+		'constell': 'Tri',
+		'desigNo': '14',
+		'bsNo': '736',
 		'main': false,
-		'serialNo': 1230,
+		'serialNo': 1226,
 		'label': {
 			'vtr': {
-				'x': 0.9993,
-				'y': 0,
-				'z': 0.038
+				'x': - 0.75,
+				'y': 0.3087,
+				'z': - 0.585
 			},
 			'orthogVtr': {
-				'x': 0.03,
-				'y': 0.6141,
-				'z': - 0.7886
+				'x': 0.1913,
+				'y': - 0.7453,
+				'z': - 0.6386
 			},
-			'minZoom': 4.0418
+			'minZoom': 4.0048
 		}
 	},
 	{
-		'longitude': 159.07,
-		'latitude': 56.99,
-		'magnitude': 5.16,
-		'b_v': 0.35,
-		'constell': 'UMa',
-		'desigNo': '37',
-		'bsNo': '4141',
+		'longitude': 116.95,
+		'latitude': 37.47,
+		'magnitude': 5.15,
+		'b_v': 1.59,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2999',
 		'main': false,
-		'serialNo': 1231,
+		'serialNo': 1227,
 		'label': {
 			'vtr': {
-				'x': - 0.5032,
-				'y': - 0.1063,
-				'z': 0.8576
+				'x': 0.0965,
+				'y': 0.7784,
+				'z': 0.6203
 			},
 			'orthogVtr': {
-				'x': - 0.6985,
-				'y': - 0.5343,
-				'z': - 0.476
+				'x': - 0.9281,
+				'y': - 0.1548,
+				'z': 0.3387
 			},
-			'minZoom': 4.0418
+			'minZoom': 4.0048
 		}
 	},
 	{
-		'longitude': 44.38,
-		'latitude': - 3.64,
-		'magnitude': 5.16,
-		'b_v': 0.08,
+		'longitude': 181.14,
+		'latitude': - 42.53,
+		'magnitude': 5.15,
+		'b_v': 0.42,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '875',
+		'bsNo': '4600',
 		'main': false,
-		'serialNo': 1232,
+		'serialNo': 1228,
 		'label': {
 			'vtr': {
-				'x': 0.6288,
-				'y': - 0.3819,
-				'z': 0.6773
+				'x': - 0.659,
+				'y': 0.7228,
+				'z': 0.2082
 			},
 			'orthogVtr': {
-				'x': 0.3096,
-				'y': 0.922,
-				'z': 0.2325
+				'x': 0.1514,
+				'y': - 0.1438,
+				'z': 0.978
 			},
-			'minZoom': 4.0418
+			'minZoom': 4.0048
+		}
+	},
+	{
+		'longitude': 228.71,
+		'latitude': 67.28,
+		'magnitude': 5.15,
+		'b_v': 0.55,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5691',
+		'main': false,
+		'serialNo': 1229,
+		'label': {
+			'vtr': {
+				'x': - 0.1009,
+				'y': 0.2731,
+				'z': - 0.9567
+			},
+			'orthogVtr': {
+				'x': 0.9617,
+				'y': 0.2731,
+				'z': - 0.0235
+			},
+			'minZoom': 4.0048
 		}
 	},
 	{
@@ -34254,7 +34182,7 @@ let allStars =
 		'desigNo': '27',
 		'bsNo': '82',
 		'main': false,
-		'serialNo': 1233,
+		'serialNo': 1230,
 		'label': {
 			'vtr': {
 				'x': 0.2612,
@@ -34270,31 +34198,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 231.65,
-		'latitude': 15.37,
-		'magnitude': 5.16,
-		'b_v': 1.65,
-		'letter': 'tau^1',
-		'constell': 'Ser',
-		'desigNo': '9',
-		'bsNo': '5739',
-		'main': false,
-		'serialNo': 1234,
-		'label': {
-			'vtr': {
-				'x': - 0.7875,
-				'y': - 0.369,
-				'z': - 0.4937
-			},
-			'orthogVtr': {
-				'x': - 0.1482,
-				'y': 0.8908,
-				'z': - 0.4295
-			},
-			'minZoom': 4.0418
-		}
-	},
-	{
 		'longitude': 137.59,
 		'latitude': 21.97,
 		'magnitude': 5.16,
@@ -34304,17 +34207,17 @@ let allStars =
 		'desigNo': '77',
 		'bsNo': '3627',
 		'main': false,
-		'serialNo': 1235,
+		'serialNo': 1231,
 		'label': {
 			'vtr': {
-				'x': - 0.1393,
-				'y': - 0.9096,
-				'z': - 0.3915
+				'x': - 0.2762,
+				'y': - 0.9274,
+				'z': - 0.2523
 			},
 			'orthogVtr': {
-				'x': 0.7154,
-				'y': 0.1809,
-				'z': - 0.6749
+				'x': 0.6744,
+				'y': 0,
+				'z': - 0.7383
 			},
 			'minZoom': 4.0418
 		}
@@ -34328,41 +34231,138 @@ let allStars =
 		'desigNo': '29',
 		'bsNo': '987',
 		'main': false,
-		'serialNo': 1236,
+		'serialNo': 1232,
 		'label': {
 			'vtr': {
-				'x': - 0.3359,
-				'y': 0.6266,
-				'z': 0.7032
+				'x': 0.6347,
+				'y': - 0.6266,
+				'z': - 0.4523
 			},
 			'orthogVtr': {
-				'x': - 0.8475,
+				'x': 0.6545,
 				'y': 0.1246,
-				'z': - 0.5159
+				'z': 0.7457
 			},
 			'minZoom': 4.0418
 		}
 	},
 	{
-		'longitude': 39.93,
-		'latitude': 72.89,
-		'magnitude': 5.17,
-		'b_v': 0.9,
+		'longitude': 231.65,
+		'latitude': 15.37,
+		'magnitude': 5.16,
+		'b_v': 1.65,
+		'letter': 'tau^1',
+		'constell': 'Ser',
+		'desigNo': '9',
+		'bsNo': '5739',
+		'main': false,
+		'serialNo': 1233,
+		'label': {
+			'vtr': {
+				'x': - 0.1482,
+				'y': 0.8908,
+				'z': - 0.4295
+			},
+			'orthogVtr': {
+				'x': 0.7875,
+				'y': 0.369,
+				'z': 0.4937
+			},
+			'minZoom': 4.0418
+		}
+	},
+	{
+		'longitude': 159.07,
+		'latitude': 56.99,
+		'magnitude': 5.16,
+		'b_v': 0.35,
+		'constell': 'UMa',
+		'desigNo': '37',
+		'bsNo': '4141',
+		'main': false,
+		'serialNo': 1234,
+		'label': {
+			'vtr': {
+				'x': 0.8064,
+				'y': 0.3852,
+				'z': - 0.4486
+			},
+			'orthogVtr': {
+				'x': 0.3012,
+				'y': 0.3852,
+				'z': 0.8723
+			},
+			'minZoom': 4.0418
+		}
+	},
+	{
+		'longitude': 44.38,
+		'latitude': - 3.64,
+		'magnitude': 5.16,
+		'b_v': 0.08,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '743',
+		'bsNo': '875',
+		'main': false,
+		'serialNo': 1235,
+		'label': {
+			'vtr': {
+				'x': 0.5563,
+				'y': - 0.5544,
+				'z': 0.6189
+			},
+			'orthogVtr': {
+				'x': 0.4263,
+				'y': 0.8298,
+				'z': 0.3602
+			},
+			'minZoom': 4.0418
+		}
+	},
+	{
+		'longitude': 87.82,
+		'latitude': - 52.11,
+		'magnitude': 5.16,
+		'b_v': 0.96,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2049',
+		'main': false,
+		'serialNo': 1236,
+		'label': {
+			'vtr': {
+				'x': - 0.3547,
+				'y': 0.5674,
+				'z': - 0.7431
+			},
+			'orthogVtr': {
+				'x': - 0.9347,
+				'y': - 0.235,
+				'z': 0.2666
+			},
+			'minZoom': 4.0418
+		}
+	},
+	{
+		'longitude': 291.45,
+		'latitude': 11.98,
+		'magnitude': 5.17,
+		'b_v': 0.76,
+		'constell': 'Aql',
+		'desigNo': '31',
+		'bsNo': '7373',
 		'main': false,
 		'serialNo': 1237,
 		'label': {
 			'vtr': {
-				'x': 0.5936,
-				'y': - 0.2886,
-				'z': - 0.7513
+				'x': - 0.256,
+				'y': 0.9594,
+				'z': - 0.1181
 			},
 			'orthogVtr': {
-				'x': 0.7725,
-				'y': - 0.0574,
-				'z': 0.6324
+				'x': 0.898,
+				'y': 0.1908,
+				'z': - 0.3964
 			},
 			'minZoom': 4.0792
 		}
@@ -34393,25 +34393,26 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 291.45,
-		'latitude': 11.98,
+		'longitude': 12.75,
+		'latitude': - 10.55,
 		'magnitude': 5.17,
-		'b_v': 0.76,
-		'constell': 'Aql',
-		'desigNo': '31',
-		'bsNo': '7373',
+		'b_v': 0.51,
+		'letter': 'phi^2',
+		'constell': 'Cet',
+		'desigNo': '19',
+		'bsNo': '235',
 		'main': false,
 		'serialNo': 1239,
 		'label': {
 			'vtr': {
-				'x': - 0.256,
-				'y': 0.9594,
-				'z': - 0.1181
+				'x': 0.2722,
+				'y': 0.3762,
+				'z': 0.8856
 			},
 			'orthogVtr': {
-				'x': 0.898,
-				'y': 0.1908,
-				'z': - 0.3964
+				'x': 0.0805,
+				'y': 0.9083,
+				'z': - 0.4106
 			},
 			'minZoom': 4.0792
 		}
@@ -34429,39 +34430,14 @@ let allStars =
 		'serialNo': 1240,
 		'label': {
 			'vtr': {
-				'x': - 0.2192,
-				'y': 0.6753,
-				'z': 0.7042
+				'x': - 0.2965,
+				'y': 0.955,
+				'z': - 0.004
 			},
 			'orthogVtr': {
-				'x': 0.2002,
-				'y': - 0.6753,
-				'z': 0.7099
-			},
-			'minZoom': 4.0792
-		}
-	},
-	{
-		'longitude': 12.75,
-		'latitude': - 10.55,
-		'magnitude': 5.17,
-		'b_v': 0.51,
-		'letter': 'phi^2',
-		'constell': 'Cet',
-		'desigNo': '19',
-		'bsNo': '235',
-		'main': false,
-		'serialNo': 1241,
-		'label': {
-			'vtr': {
-				'x': 0.2823,
-				'y': 0.6952,
-				'z': 0.6611
-			},
-			'orthogVtr': {
-				'x': - 0.0298,
-				'y': 0.6952,
-				'z': - 0.7182
+				'x': - 0.0134,
+				'y': 0,
+				'z': 0.9999
 			},
 			'minZoom': 4.0792
 		}
@@ -34476,7 +34452,7 @@ let allStars =
 		'desigNo': '42',
 		'bsNo': '1383',
 		'main': false,
-		'serialNo': 1242,
+		'serialNo': 1241,
 		'label': {
 			'vtr': {
 				'x': 0.0262,
@@ -34500,41 +34476,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '118',
 		'main': false,
-		'serialNo': 1243,
+		'serialNo': 1242,
 		'label': {
 			'vtr': {
-				'x': - 0.1359,
-				'y': 0,
-				'z': - 0.9907
+				'x': - 0.3341,
+				'y': - 0.5088,
+				'z': - 0.7934
 			},
 			'orthogVtr': {
-				'x': - 0.3981,
-				'y': - 0.9157,
-				'z': 0.0546
+				'x': - 0.2555,
+				'y': - 0.7614,
+				'z': 0.5958
 			},
 			'minZoom': 4.0792
 		}
 	},
 	{
-		'longitude': 161.14,
-		'latitude': 46.11,
-		'magnitude': 5.18,
-		'b_v': 0.32,
+		'longitude': 39.93,
+		'latitude': 72.89,
+		'magnitude': 5.17,
+		'b_v': 0.9,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4191',
+		'bsNo': '743',
+		'main': false,
+		'serialNo': 1243,
+		'label': {
+			'vtr': {
+				'x': - 0.9227,
+				'y': 0.2718,
+				'z': 0.2733
+			},
+			'orthogVtr': {
+				'x': - 0.3125,
+				'y': - 0.1126,
+				'z': - 0.9432
+			},
+			'minZoom': 4.0792
+		}
+	},
+	{
+		'longitude': 307.81,
+		'latitude': 75.01,
+		'magnitude': 5.18,
+		'b_v': 0.1,
+		'letter': 'AF',
+		'constell': 'Dra',
+		'desigNo': '73',
+		'bsNo': '7879',
 		'main': false,
 		'serialNo': 1244,
 		'label': {
 			'vtr': {
-				'x': - 0.184,
-				'y': 0.1353,
-				'z': 0.9736
+				'x': 0.8494,
+				'y': - 0.239,
+				'z': 0.4705
 			},
 			'orthogVtr': {
-				'x': - 0.7319,
-				'y': - 0.68,
-				'z': - 0.0439
+				'x': - 0.5033,
+				'y': - 0.099,
+				'z': 0.8584
 			},
 			'minZoom': 4.117
 		}
@@ -34552,114 +34553,40 @@ let allStars =
 		'serialNo': 1245,
 		'label': {
 			'vtr': {
-				'x': 0.2672,
-				'y': - 0.2183,
-				'z': 0.9386
+				'x': 0.0741,
+				'y': - 0.2318,
+				'z': 0.9699
 			},
 			'orthogVtr': {
-				'x': 0.9632,
-				'y': 0.0904,
-				'z': - 0.2531
+				'x': 0.9968,
+				'y': 0.0461,
+				'z': - 0.0651
 			},
 			'minZoom': 4.117
 		}
 	},
 	{
-		'longitude': 307.81,
-		'latitude': 75.01,
+		'longitude': 161.14,
+		'latitude': 46.11,
 		'magnitude': 5.18,
-		'b_v': 0.1,
-		'letter': 'AF',
-		'constell': 'Dra',
-		'desigNo': '73',
-		'bsNo': '7879',
+		'b_v': 0.32,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4191',
 		'main': false,
 		'serialNo': 1246,
 		'label': {
 			'vtr': {
-				'x': - 0.0535,
-				'y': 0.2151,
-				'z': - 0.9751
+				'x': 0.2537,
+				'y': 0.4902,
+				'z': 0.8339
 			},
 			'orthogVtr': {
-				'x': 0.9859,
-				'y': - 0.1437,
-				'z': - 0.0857
+				'x': - 0.7108,
+				'y': - 0.4902,
+				'z': 0.5044
 			},
 			'minZoom': 4.117
-		}
-	},
-	{
-		'longitude': 119.98,
-		'latitude': - 60.64,
-		'magnitude': 5.19,
-		'b_v': 1.76,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3153',
-		'main': false,
-		'serialNo': 1247,
-		'label': {
-			'vtr': {
-				'x': 0.5961,
-				'y': - 0.4809,
-				'z': 0.6429
-			},
-			'orthogVtr': {
-				'x': 0.7646,
-				'y': 0.0957,
-				'z': - 0.6374
-			},
-			'minZoom': 4.155
-		}
-	},
-	{
-		'longitude': 236.73,
-		'latitude': 62.55,
-		'magnitude': 5.19,
-		'b_v': 0.06,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5886',
-		'main': false,
-		'serialNo': 1248,
-		'label': {
-			'vtr': {
-				'x': - 0.4868,
-				'y': - 0.461,
-				'z': 0.742
-			},
-			'orthogVtr': {
-				'x': - 0.8361,
-				'y': 0,
-				'z': - 0.5486
-			},
-			'minZoom': 4.155
-		}
-	},
-	{
-		'longitude': 35.84,
-		'latitude': - 23.74,
-		'magnitude': 5.19,
-		'b_v': 0.61,
-		'letter': 'kappa',
-		'constell': 'For',
-		'desigNo': '',
-		'bsNo': '695',
-		'main': false,
-		'serialNo': 1249,
-		'label': {
-			'vtr': {
-				'x': - 0.4343,
-				'y': - 0.8978,
-				'z': 0.073
-			},
-			'orthogVtr': {
-				'x': 0.5106,
-				'y': - 0.1786,
-				'z': 0.8411
-			},
-			'minZoom': 4.155
 		}
 	},
 	{
@@ -34671,7 +34598,7 @@ let allStars =
 		'desigNo': '30',
 		'bsNo': '8627',
 		'main': false,
-		'serialNo': 1250,
+		'serialNo': 1247,
 		'label': {
 			'vtr': {
 				'x': 0.7542,
@@ -34687,6 +34614,31 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 35.84,
+		'latitude': - 23.74,
+		'magnitude': 5.19,
+		'b_v': 0.61,
+		'letter': 'kappa',
+		'constell': 'For',
+		'desigNo': '',
+		'bsNo': '695',
+		'main': false,
+		'serialNo': 1248,
+		'label': {
+			'vtr': {
+				'x': - 0.4343,
+				'y': - 0.8978,
+				'z': 0.073
+			},
+			'orthogVtr': {
+				'x': 0.5106,
+				'y': - 0.1786,
+				'z': 0.8411
+			},
+			'minZoom': 4.155
+		}
+	},
+	{
 		'longitude': 157.59,
 		'latitude': - 2.83,
 		'magnitude': 5.19,
@@ -34696,92 +34648,67 @@ let allStars =
 		'desigNo': '29',
 		'bsNo': '4116',
 		'main': false,
-		'serialNo': 1251,
+		'serialNo': 1249,
 		'label': {
 			'vtr': {
-				'x': 0.1738,
-				'y': 0.8305,
-				'z': - 0.5293
+				'x': - 0.1881,
+				'y': 0.9228,
+				'z': 0.3364
 			},
 			'orthogVtr': {
-				'x': - 0.3423,
-				'y': 0.5549,
-				'z': 0.7582
+				'x': - 0.3347,
+				'y': - 0.3822,
+				'z': 0.8613
 			},
 			'minZoom': 4.155
 		}
 	},
 	{
-		'longitude': 105.87,
-		'latitude': 24.19,
-		'magnitude': 5.2,
-		'b_v': 0.95,
-		'letter': 'omega',
-		'constell': 'Gem',
-		'desigNo': '42',
-		'bsNo': '2630',
-		'main': false,
-		'serialNo': 1252,
-		'label': {
-			'vtr': {
-				'x': 0.6009,
-				'y': - 0.645,
-				'z': - 0.4721
-			},
-			'orthogVtr': {
-				'x': 0.7594,
-				'y': 0.645,
-				'z': 0.0853
-			},
-			'minZoom': 4.1935
-		}
-	},
-	{
-		'longitude': 209.88,
-		'latitude': - 25.06,
-		'magnitude': 5.2,
-		'b_v': - 0.09,
-		'constell': 'Hya',
-		'desigNo': '47',
-		'bsNo': '5250',
-		'main': false,
-		'serialNo': 1253,
-		'label': {
-			'vtr': {
-				'x': - 0.1487,
-				'y': 0.8369,
-				'z': 0.5268
-			},
-			'orthogVtr': {
-				'x': 0.6008,
-				'y': - 0.3467,
-				'z': 0.7203
-			},
-			'minZoom': 4.1935
-		}
-	},
-	{
-		'longitude': 106.15,
-		'latitude': - 42.36,
-		'magnitude': 5.2,
-		'b_v': 0.2,
+		'longitude': 119.98,
+		'latitude': - 60.64,
+		'magnitude': 5.19,
+		'b_v': 1.76,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '2666',
+		'bsNo': '3153',
 		'main': false,
-		'serialNo': 1254,
+		'serialNo': 1250,
 		'label': {
 			'vtr': {
-				'x': - 0.5407,
-				'y': 0.6827,
-				'z': - 0.4915
+				'x': 0.8434,
+				'y': - 0.4077,
+				'z': 0.3501
 			},
 			'orthogVtr': {
-				'x': - 0.8157,
-				'y': - 0.2828,
-				'z': 0.5047
+				'x': 0.4783,
+				'y': 0.2724,
+				'z': - 0.8349
 			},
-			'minZoom': 4.1935
+			'minZoom': 4.155
+		}
+	},
+	{
+		'longitude': 236.73,
+		'latitude': 62.55,
+		'magnitude': 5.19,
+		'b_v': 0.06,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5886',
+		'main': false,
+		'serialNo': 1251,
+		'label': {
+			'vtr': {
+				'x': - 0.6406,
+				'y': - 0.4521,
+				'z': 0.6207
+			},
+			'orthogVtr': {
+				'x': - 0.7251,
+				'y': 0.0899,
+				'z': - 0.6828
+			},
+			'minZoom': 4.155
 		}
 	},
 	{
@@ -34793,7 +34720,7 @@ let allStars =
 		'desigNo': '14',
 		'bsNo': '4943',
 		'main': false,
-		'serialNo': 1255,
+		'serialNo': 1252,
 		'label': {
 			'vtr': {
 				'x': 0.2864,
@@ -34818,7 +34745,7 @@ let allStars =
 		'desigNo': '61',
 		'bsNo': '8085',
 		'main': false,
-		'serialNo': 1256,
+		'serialNo': 1253,
 		'label': {
 			'vtr': {
 				'x': - 0.7603,
@@ -34834,6 +34761,104 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 105.87,
+		'latitude': 24.19,
+		'magnitude': 5.2,
+		'b_v': 0.95,
+		'letter': 'omega',
+		'constell': 'Gem',
+		'desigNo': '42',
+		'bsNo': '2630',
+		'main': false,
+		'serialNo': 1254,
+		'label': {
+			'vtr': {
+				'x': - 0.1121,
+				'y': - 0.9122,
+				'z': - 0.3941
+			},
+			'orthogVtr': {
+				'x': 0.9619,
+				'y': 0,
+				'z': - 0.2735
+			},
+			'minZoom': 4.1935
+		}
+	},
+	{
+		'longitude': 209.88,
+		'latitude': - 25.06,
+		'magnitude': 5.2,
+		'b_v': - 0.09,
+		'constell': 'Hya',
+		'desigNo': '47',
+		'bsNo': '5250',
+		'main': false,
+		'serialNo': 1255,
+		'label': {
+			'vtr': {
+				'x': - 0.1487,
+				'y': 0.8369,
+				'z': 0.5268
+			},
+			'orthogVtr': {
+				'x': 0.6008,
+				'y': - 0.3467,
+				'z': 0.7203
+			},
+			'minZoom': 4.1935
+		}
+	},
+	{
+		'longitude': 106.15,
+		'latitude': - 42.36,
+		'magnitude': 5.2,
+		'b_v': 0.2,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2666',
+		'main': false,
+		'serialNo': 1256,
+		'label': {
+			'vtr': {
+				'x': - 0.5407,
+				'y': 0.6827,
+				'z': - 0.4915
+			},
+			'orthogVtr': {
+				'x': - 0.8157,
+				'y': - 0.2828,
+				'z': 0.5047
+			},
+			'minZoom': 4.1935
+		}
+	},
+	{
+		'longitude': 338.91,
+		'latitude': - 20.62,
+		'magnitude': 5.21,
+		'b_v': 0.45,
+		'letter': 'upsilon',
+		'constell': 'Aqr',
+		'desigNo': '59',
+		'bsNo': '8592',
+		'main': false,
+		'serialNo': 1257,
+		'label': {
+			'vtr': {
+				'x': 0.1659,
+				'y': 0.8647,
+				'z': 0.4741
+			},
+			'orthogVtr': {
+				'x': 0.4582,
+				'y': 0.3582,
+				'z': - 0.8135
+			},
+			'minZoom': 4.2323
+		}
+	},
+	{
 		'longitude': 40.3,
 		'latitude': - 54.48,
 		'magnitude': 5.21,
@@ -34843,41 +34868,41 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '802',
 		'main': false,
-		'serialNo': 1257,
+		'serialNo': 1258,
 		'label': {
 			'vtr': {
-				'x': - 0.821,
-				'y': - 0.5368,
-				'z': 0.1945
+				'x': - 0.1929,
+				'y': 0.3228,
+				'z': - 0.9266
 			},
 			'orthogVtr': {
-				'x': 0.36,
-				'y': - 0.2223,
-				'z': 0.9061
+				'x': - 0.8755,
+				'y': - 0.4831,
+				'z': 0.014
 			},
 			'minZoom': 4.2323
 		}
 	},
 	{
-		'longitude': 96.25,
-		'latitude': - 11.54,
+		'longitude': 89.93,
+		'latitude': 0.55,
 		'magnitude': 5.21,
-		'b_v': 1.23,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '2305',
+		'b_v': 0.01,
+		'constell': 'Ori',
+		'desigNo': '60',
+		'bsNo': '2103',
 		'main': false,
-		'serialNo': 1258,
+		'serialNo': 1259,
 		'label': {
 			'vtr': {
-				'x': 0.5704,
-				'y': - 0.8147,
-				'z': 0.1049
+				'x': - 0.1951,
+				'y': 0.9807,
+				'z': 0.0092
 			},
 			'orthogVtr': {
-				'x': 0.8144,
-				'y': 0.5443,
-				'z': - 0.201
+				'x': - 0.9808,
+				'y': - 0.1951,
+				'z': - 0.0031
 			},
 			'minZoom': 4.2323
 		}
@@ -34892,17 +34917,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '331',
 		'main': false,
-		'serialNo': 1259,
+		'serialNo': 1260,
 		'label': {
 			'vtr': {
-				'x': 0.1058,
-				'y': 0.4168,
-				'z': - 0.9028
+				'x': 0.6772,
+				'y': 0.7358,
+				'z': - 0.0048
 			},
 			'orthogVtr': {
-				'x': - 0.6891,
-				'y': - 0.6238,
-				'z': - 0.3688
+				'x': - 0.166,
+				'y': 0.1464,
+				'z': - 0.9752
 			},
 			'minZoom': 4.2323
 		}
@@ -34917,92 +34942,43 @@ let allStars =
 		'desigNo': '86',
 		'bsNo': '361',
 		'main': false,
-		'serialNo': 1260,
-		'label': {
-			'vtr': {
-				'x': - 0.1864,
-				'y': 0.972,
-				'z': - 0.143
-			},
-			'orthogVtr': {
-				'x': - 0.2891,
-				'y': - 0.1933,
-				'z': - 0.9376
-			},
-			'minZoom': 4.2323
-		}
-	},
-	{
-		'longitude': 89.93,
-		'latitude': 0.55,
-		'magnitude': 5.21,
-		'b_v': 0.01,
-		'constell': 'Ori',
-		'desigNo': '60',
-		'bsNo': '2103',
-		'main': false,
 		'serialNo': 1261,
 		'label': {
 			'vtr': {
-				'x': 0.1951,
-				'y': 0.9807,
-				'z': 0.0097
+				'x': - 0.2829,
+				'y': 0.824,
+				'z': - 0.4909
 			},
 			'orthogVtr': {
-				'x': - 0.9808,
-				'y': 0.1951,
-				'z': 0.0007
+				'x': - 0.1958,
+				'y': - 0.5506,
+				'z': - 0.8115
 			},
 			'minZoom': 4.2323
 		}
 	},
 	{
-		'longitude': 338.91,
-		'latitude': - 20.62,
+		'longitude': 96.25,
+		'latitude': - 11.54,
 		'magnitude': 5.21,
-		'b_v': 0.45,
-		'letter': 'upsilon',
-		'constell': 'Aqr',
-		'desigNo': '59',
-		'bsNo': '8592',
+		'b_v': 1.23,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '2305',
 		'main': false,
 		'serialNo': 1262,
 		'label': {
 			'vtr': {
-				'x': 0.2521,
-				'y': 0.918,
-				'z': 0.3063
+				'x': 0.0218,
+				'y': - 0.9798,
+				'z': 0.1989
 			},
 			'orthogVtr': {
-				'x': 0.417,
-				'y': 0.1826,
-				'z': - 0.8904
+				'x': 0.9941,
+				'y': 0,
+				'z': - 0.1089
 			},
 			'minZoom': 4.2323
-		}
-	},
-	{
-		'longitude': 322.52,
-		'latitude': 46.62,
-		'magnitude': 5.22,
-		'b_v': 0.97,
-		'constell': 'Cyg',
-		'desigNo': '71',
-		'bsNo': '8228',
-		'main': false,
-		'serialNo': 1263,
-		'label': {
-			'vtr': {
-				'x': - 0.1415,
-				'y': 0.5711,
-				'z': - 0.8086
-			},
-			'orthogVtr': {
-				'x': 0.8264,
-				'y': - 0.3816,
-				'z': - 0.4141
-			},
-			'minZoom': 4.2715
 		}
 	},
 	{
@@ -35015,17 +34991,41 @@ let allStars =
 		'desigNo': '57',
 		'bsNo': '2487',
 		'main': false,
+		'serialNo': 1263,
+		'label': {
+			'vtr': {
+				'x': - 0.9896,
+				'y': - 0.1286,
+				'z': 0.0647
+			},
+			'orthogVtr': {
+				'x': 0.0341,
+				'y': - 0.6464,
+				'z': - 0.7622
+			},
+			'minZoom': 4.2715
+		}
+	},
+	{
+		'longitude': 322.52,
+		'latitude': 46.62,
+		'magnitude': 5.22,
+		'b_v': 0.97,
+		'constell': 'Cyg',
+		'desigNo': '71',
+		'bsNo': '8228',
+		'main': false,
 		'serialNo': 1264,
 		'label': {
 			'vtr': {
-				'x': - 0.8418,
-				'y': 0.2522,
-				'z': 0.4773
+				'x': 0.1415,
+				'y': - 0.5711,
+				'z': 0.8086
 			},
 			'orthogVtr': {
-				'x': - 0.5214,
-				'y': - 0.6089,
-				'z': - 0.5978
+				'x': - 0.8264,
+				'y': 0.3816,
+				'z': 0.4141
 			},
 			'minZoom': 4.2715
 		}
@@ -35056,30 +35056,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 222.06,
-		'latitude': - 52.46,
-		'magnitude': 5.22,
-		'b_v': 0.98,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5495',
-		'main': false,
-		'serialNo': 1266,
-		'label': {
-			'vtr': {
-				'x': 0.8442,
-				'y': - 0.2332,
-				'z': 0.4827
-			},
-			'orthogVtr': {
-				'x': 0.2875,
-				'y': - 0.5629,
-				'z': - 0.7749
-			},
-			'minZoom': 4.2715
-		}
-	},
-	{
 		'longitude': 117.01,
 		'latitude': - 46.65,
 		'magnitude': 5.22,
@@ -35088,7 +35064,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3037',
 		'main': false,
-		'serialNo': 1267,
+		'serialNo': 1266,
 		'label': {
 			'vtr': {
 				'x': 0.9243,
@@ -35104,74 +35080,74 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 194.04,
-		'latitude': 65.34,
+		'longitude': 222.06,
+		'latitude': - 52.46,
+		'magnitude': 5.22,
+		'b_v': 0.98,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5495',
+		'main': false,
+		'serialNo': 1267,
+		'label': {
+			'vtr': {
+				'x': 0.0574,
+				'y': 0.4309,
+				'z': 0.9006
+			},
+			'orthogVtr': {
+				'x': 0.89,
+				'y': - 0.4309,
+				'z': 0.1494
+			},
+			'minZoom': 4.2715
+		}
+	},
+	{
+		'longitude': 149.91,
+		'latitude': - 35.98,
 		'magnitude': 5.23,
 		'b_v': 0.3,
-		'constell': 'Dra',
-		'desigNo': '8',
-		'bsNo': '4916',
+		'letter': 'eta',
+		'constell': 'Ant',
+		'desigNo': '',
+		'bsNo': '3947',
 		'main': false,
 		'serialNo': 1268,
 		'label': {
 			'vtr': {
-				'x': 0.1133,
-				'y': 0.1597,
-				'z': - 0.9807
+				'x': - 0.5909,
+				'y': 0.1579,
+				'z': 0.7911
 			},
 			'orthogVtr': {
-				'x': 0.9074,
-				'y': 0.3855,
-				'z': 0.1676
+				'x': 0.4008,
+				'y': - 0.7937,
+				'z': 0.4577
 			},
 			'minZoom': 4.311
 		}
 	},
 	{
-		'longitude': 222.19,
-		'latitude': - 26.16,
+		'longitude': 111.34,
+		'latitude': 40.64,
 		'magnitude': 5.23,
-		'b_v': 0.94,
-		'constell': 'Hya',
-		'desigNo': '56',
-		'bsNo': '5516',
+		'b_v': 1.25,
+		'constell': 'Aur',
+		'desigNo': '66',
+		'bsNo': '2805',
 		'main': false,
 		'serialNo': 1269,
 		'label': {
 			'vtr': {
-				'x': 0.3769,
-				'y': 0.4987,
-				'z': 0.7806
+				'x': 0.237,
+				'y': 0.7588,
+				'z': 0.6066
 			},
 			'orthogVtr': {
-				'x': 0.6447,
-				'y': - 0.7463,
-				'z': 0.1654
-			},
-			'minZoom': 4.311
-		}
-	},
-	{
-		'longitude': 137.17,
-		'latitude': 10.6,
-		'magnitude': 5.23,
-		'b_v': - 0.09,
-		'letter': 'kappa',
-		'constell': 'Cnc',
-		'desigNo': '76',
-		'bsNo': '3623',
-		'main': false,
-		'serialNo': 1270,
-		'label': {
-			'vtr': {
-				'x': - 0.2655,
-				'y': 0.8173,
-				'z': 0.5114
-			},
-			'orthogVtr': {
-				'x': - 0.6402,
-				'y': - 0.5461,
-				'z': 0.5403
+				'x': - 0.9314,
+				'y': 0,
+				'z': 0.3639
 			},
 			'minZoom': 4.311
 		}
@@ -35186,66 +35162,90 @@ let allStars =
 		'desigNo': '64',
 		'bsNo': '3575',
 		'main': false,
-		'serialNo': 1271,
+		'serialNo': 1270,
 		'label': {
 			'vtr': {
-				'x': - 0.3794,
-				'y': - 0.8448,
-				'z': - 0.3774
+				'x': - 0.0806,
+				'y': - 0.7805,
+				'z': - 0.62
 			},
 			'orthogVtr': {
-				'x': 0.7053,
-				'y': 0,
-				'z': - 0.709
+				'x': 0.7967,
+				'y': 0.3233,
+				'z': - 0.5106
 			},
 			'minZoom': 4.311
 		}
 	},
 	{
-		'longitude': 149.91,
-		'latitude': - 35.98,
+		'longitude': 137.17,
+		'latitude': 10.6,
+		'magnitude': 5.23,
+		'b_v': - 0.09,
+		'letter': 'kappa',
+		'constell': 'Cnc',
+		'desigNo': '76',
+		'bsNo': '3623',
+		'main': false,
+		'serialNo': 1271,
+		'label': {
+			'vtr': {
+				'x': 0.0003,
+				'y': - 0.964,
+				'z': - 0.2657
+			},
+			'orthogVtr': {
+				'x': 0.6931,
+				'y': 0.1918,
+				'z': - 0.6949
+			},
+			'minZoom': 4.311
+		}
+	},
+	{
+		'longitude': 194.04,
+		'latitude': 65.34,
 		'magnitude': 5.23,
 		'b_v': 0.3,
-		'letter': 'eta',
-		'constell': 'Ant',
-		'desigNo': '',
-		'bsNo': '3947',
+		'constell': 'Dra',
+		'desigNo': '8',
+		'bsNo': '4916',
 		'main': false,
 		'serialNo': 1272,
 		'label': {
 			'vtr': {
-				'x': 0.0049,
-				'y': - 0.5722,
-				'z': 0.8201
+				'x': - 0.8678,
+				'y': - 0.3469,
+				'z': - 0.3557
 			},
 			'orthogVtr': {
-				'x': 0.714,
-				'y': - 0.5722,
-				'z': - 0.4035
+				'x': 0.2881,
+				'y': 0.2318,
+				'z': - 0.9291
 			},
 			'minZoom': 4.311
 		}
 	},
 	{
-		'longitude': 111.34,
-		'latitude': 40.64,
+		'longitude': 222.19,
+		'latitude': - 26.16,
 		'magnitude': 5.23,
-		'b_v': 1.25,
-		'constell': 'Aur',
-		'desigNo': '66',
-		'bsNo': '2805',
+		'b_v': 0.94,
+		'constell': 'Hya',
+		'desigNo': '56',
+		'bsNo': '5516',
 		'main': false,
 		'serialNo': 1273,
 		'label': {
 			'vtr': {
-				'x': 0.4142,
-				'y': 0.7442,
-				'z': 0.524
+				'x': - 0.7455,
+				'y': 0.3435,
+				'z': - 0.5712
 			},
 			'orthogVtr': {
-				'x': - 0.8673,
-				'y': 0.148,
-				'z': 0.4753
+				'x': - 0.0448,
+				'y': 0.8292,
+				'z': 0.5571
 			},
 			'minZoom': 4.311
 		}
@@ -35262,14 +35262,14 @@ let allStars =
 		'serialNo': 1274,
 		'label': {
 			'vtr': {
-				'x': 0.252,
-				'y': 0.9244,
-				'z': 0.2863
-			},
-			'orthogVtr': {
 				'x': 0.3632,
 				'y': 0.1839,
 				'z': - 0.9134
+			},
+			'orthogVtr': {
+				'x': - 0.252,
+				'y': - 0.9244,
+				'z': - 0.2863
 			},
 			'minZoom': 4.3509
 		}
@@ -35286,38 +35286,39 @@ let allStars =
 		'serialNo': 1275,
 		'label': {
 			'vtr': {
-				'x': 0.2949,
-				'y': 0.79,
-				'z': - 0.5376
+				'x': 0.266,
+				'y': 0.6718,
+				'z': - 0.6913
 			},
 			'orthogVtr': {
-				'x': - 0.119,
-				'y': - 0.5278,
-				'z': - 0.841
+				'x': - 0.1743,
+				'y': - 0.6718,
+				'z': - 0.7199
 			},
 			'minZoom': 4.3509
 		}
 	},
 	{
-		'longitude': 226.7,
-		'latitude': 54.49,
+		'longitude': 102,
+		'latitude': 43.56,
 		'magnitude': 5.24,
-		'b_v': 0.96,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5635',
+		'b_v': 0.58,
+		'letter': 'psi^5',
+		'constell': 'Aur',
+		'desigNo': '56',
+		'bsNo': '2483',
 		'main': false,
 		'serialNo': 1276,
 		'label': {
 			'vtr': {
-				'x': - 0.2373,
-				'y': - 0.5366,
-				'z': 0.8098
+				'x': - 0.1433,
+				'y': - 0.7247,
+				'z': - 0.6741
 			},
 			'orthogVtr': {
-				'x': - 0.886,
-				'y': - 0.2223,
-				'z': - 0.4069
+				'x': 0.9781,
+				'y': 0,
+				'z': - 0.2079
 			},
 			'minZoom': 4.3509
 		}
@@ -35335,64 +35336,38 @@ let allStars =
 		'serialNo': 1277,
 		'label': {
 			'vtr': {
-				'x': 0.772,
-				'y': 0.5301,
-				'z': 0.3506
+				'x': 0.6976,
+				'y': 0.6747,
+				'z': 0.2412
 			},
 			'orthogVtr': {
-				'x': - 0.3057,
-				'y': 0.7934,
-				'z': - 0.5264
+				'x': - 0.4505,
+				'y': 0.6747,
+				'z': - 0.5847
 			},
 			'minZoom': 4.3509
 		}
 	},
 	{
-		'longitude': 102,
-		'latitude': 43.56,
+		'longitude': 56.35,
+		'latitude': - 1.11,
 		'magnitude': 5.24,
-		'b_v': 0.58,
-		'letter': 'psi^5',
-		'constell': 'Aur',
-		'desigNo': '56',
-		'bsNo': '2483',
+		'b_v': - 0.09,
+		'constell': 'Eri',
+		'desigNo': '24',
+		'bsNo': '1146',
 		'main': false,
 		'serialNo': 1278,
 		'label': {
 			'vtr': {
-				'x': - 0.793,
-				'y': - 0.5124,
-				'z': - 0.3296
+				'x': - 0.6862,
+				'y': 0.5555,
+				'z': - 0.4697
 			},
 			'orthogVtr': {
-				'x': 0.5903,
-				'y': - 0.5124,
-				'z': - 0.6236
-			},
-			'minZoom': 4.3509
-		}
-	},
-	{
-		'longitude': 3.16,
-		'latitude': - 35.04,
-		'magnitude': 5.24,
-		'b_v': 0.46,
-		'letter': 'theta',
-		'constell': 'Scl',
-		'desigNo': '',
-		'bsNo': '35',
-		'main': false,
-		'serialNo': 1279,
-		'label': {
-			'vtr': {
-				'x': - 0.573,
-				'y': - 0.803,
-				'z': - 0.1638
-			},
-			'orthogVtr': {
-				'x': - 0.0578,
-				'y': - 0.1597,
-				'z': 0.9855
+				'x': - 0.4714,
+				'y': - 0.8313,
+				'z': - 0.2944
 			},
 			'minZoom': 4.3509
 		}
@@ -35407,65 +35382,115 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '1395',
 		'main': false,
-		'serialNo': 1280,
+		'serialNo': 1279,
 		'label': {
 			'vtr': {
-				'x': 0.3817,
-				'y': - 0.3172,
-				'z': 0.8682
+				'x': - 0.3704,
+				'y': - 0.4485,
+				'z': 0.8134
 			},
 			'orthogVtr': {
-				'x': 0.9054,
-				'y': 0.3172,
-				'z': - 0.2822
+				'x': 0.9101,
+				'y': 0,
+				'z': 0.4144
 			},
 			'minZoom': 4.3509
 		}
 	},
 	{
-		'longitude': 56.35,
-		'latitude': - 1.11,
+		'longitude': 3.16,
+		'latitude': - 35.04,
 		'magnitude': 5.24,
-		'b_v': - 0.09,
-		'constell': 'Eri',
-		'desigNo': '24',
-		'bsNo': '1146',
+		'b_v': 0.46,
+		'letter': 'theta',
+		'constell': 'Scl',
+		'desigNo': '',
+		'bsNo': '35',
+		'main': false,
+		'serialNo': 1280,
+		'label': {
+			'vtr': {
+				'x': - 0.3643,
+				'y': - 0.4549,
+				'z': - 0.8126
+			},
+			'orthogVtr': {
+				'x': - 0.446,
+				'y': - 0.6808,
+				'z': 0.581
+			},
+			'minZoom': 4.3509
+		}
+	},
+	{
+		'longitude': 226.7,
+		'latitude': 54.49,
+		'magnitude': 5.24,
+		'b_v': 0.96,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5635',
 		'main': false,
 		'serialNo': 1281,
 		'label': {
 			'vtr': {
-				'x': - 0.765,
-				'y': 0.3826,
-				'z': - 0.5181
+				'x': - 0.5583,
+				'y': - 0.5808,
+				'z': 0.5924
 			},
 			'orthogVtr': {
-				'x': - 0.3285,
-				'y': - 0.9237,
-				'z': - 0.1972
+				'x': - 0.7278,
+				'y': 0,
+				'z': - 0.6858
 			},
 			'minZoom': 4.3509
 		}
 	},
 	{
-		'longitude': 158.27,
-		'latitude': 82.47,
+		'longitude': 234.61,
+		'latitude': 40.3,
 		'magnitude': 5.25,
-		'b_v': 0.4,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4084',
+		'b_v': 0.89,
+		'letter': 'phi',
+		'constell': 'Boo',
+		'desigNo': '54',
+		'bsNo': '5823',
 		'main': false,
 		'serialNo': 1282,
 		'label': {
 			'vtr': {
-				'x': 0.9925,
-				'y': 0.1211,
-				'z': - 0.0164
+				'x': - 0.5264,
+				'y': - 0.748,
+				'z': 0.4042
 			},
 			'orthogVtr': {
-				'x': 0.0104,
-				'y': 0.0501,
-				'z': 0.9987
+				'x': - 0.7265,
+				'y': 0.1488,
+				'z': - 0.6709
+			},
+			'minZoom': 4.3911
+		}
+	},
+	{
+		'longitude': 116.81,
+		'latitude': 10.72,
+		'magnitude': 5.25,
+		'b_v': 0.02,
+		'constell': 'CMi',
+		'desigNo': '11',
+		'bsNo': '3008',
+		'main': false,
+		'serialNo': 1283,
+		'label': {
+			'vtr': {
+				'x': - 0.0918,
+				'y': 0.9637,
+				'z': 0.2508
+			},
+			'orthogVtr': {
+				'x': - 0.8917,
+				'y': - 0.1917,
+				'z': 0.41
 			},
 			'minZoom': 4.3911
 		}
@@ -35480,66 +35505,17 @@ let allStars =
 		'desigNo': '18',
 		'bsNo': '7262',
 		'main': false,
-		'serialNo': 1283,
-		'label': {
-			'vtr': {
-				'x': 0.5251,
-				'y': - 0.7462,
-				'z': 0.4092
-			},
-			'orthogVtr': {
-				'x': - 0.8177,
-				'y': - 0.3091,
-				'z': 0.4856
-			},
-			'minZoom': 4.3911
-		}
-	},
-	{
-		'longitude': 154.63,
-		'latitude': - 8.16,
-		'magnitude': 5.25,
-		'b_v': 0.34,
-		'letter': 'epsilon',
-		'constell': 'Sex',
-		'desigNo': '22',
-		'bsNo': '4042',
-		'main': false,
 		'serialNo': 1284,
 		'label': {
 			'vtr': {
-				'x': 0.285,
-				'y': 0.5499,
-				'z': - 0.7851
+				'x': 0.6745,
+				'y': - 0.6716,
+				'z': 0.3066
 			},
 			'orthogVtr': {
-				'x': - 0.3447,
-				'y': 0.8231,
-				'z': 0.4514
-			},
-			'minZoom': 4.3911
-		}
-	},
-	{
-		'longitude': 116.81,
-		'latitude': 10.72,
-		'magnitude': 5.25,
-		'b_v': 0.02,
-		'constell': 'CMi',
-		'desigNo': '11',
-		'bsNo': '3008',
-		'main': false,
-		'serialNo': 1285,
-		'label': {
-			'vtr': {
-				'x': - 0.6904,
-				'y': - 0.6948,
-				'z': 0.2015
-			},
-			'orthogVtr': {
-				'x': 0.5718,
-				'y': - 0.6948,
-				'z': - 0.4363
+				'x': - 0.6996,
+				'y': - 0.4487,
+				'z': 0.5561
 			},
 			'minZoom': 4.3911
 		}
@@ -35554,42 +35530,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '497',
 		'main': false,
-		'serialNo': 1286,
+		'serialNo': 1285,
 		'label': {
 			'vtr': {
-				'x': 0.094,
-				'y': - 0.4699,
-				'z': 0.8777
+				'x': - 0.3866,
+				'y': - 0.8296,
+				'z': 0.4029
 			},
 			'orthogVtr': {
-				'x': 0.6408,
-				'y': 0.7033,
-				'z': 0.3079
+				'x': 0.5195,
+				'y': 0.165,
+				'z': 0.8384
 			},
 			'minZoom': 4.3911
 		}
 	},
 	{
-		'longitude': 234.61,
-		'latitude': 40.3,
+		'longitude': 154.63,
+		'latitude': - 8.16,
 		'magnitude': 5.25,
-		'b_v': 0.89,
-		'letter': 'phi',
-		'constell': 'Boo',
-		'desigNo': '54',
-		'bsNo': '5823',
+		'b_v': 0.34,
+		'letter': 'epsilon',
+		'constell': 'Sex',
+		'desigNo': '22',
+		'bsNo': '4042',
+		'main': false,
+		'serialNo': 1286,
+		'label': {
+			'vtr': {
+				'x': - 0.0422,
+				'y': 0.9709,
+				'z': - 0.2359
+			},
+			'orthogVtr': {
+				'x': - 0.4452,
+				'y': 0.1931,
+				'z': 0.8743
+			},
+			'minZoom': 4.3911
+		}
+	},
+	{
+		'longitude': 158.27,
+		'latitude': 82.47,
+		'magnitude': 5.25,
+		'b_v': 0.4,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4084',
 		'main': false,
 		'serialNo': 1287,
 		'label': {
 			'vtr': {
-				'x': - 0.5264,
-				'y': - 0.748,
-				'z': 0.4042
+				'x': 0.7091,
+				'y': 0.1211,
+				'z': 0.6946
 			},
 			'orthogVtr': {
-				'x': - 0.7265,
-				'y': 0.1488,
-				'z': - 0.6709
+				'x': - 0.6945,
+				'y': - 0.0501,
+				'z': 0.7178
 			},
 			'minZoom': 4.3911
 		}
@@ -35606,14 +35606,14 @@ let allStars =
 		'serialNo': 1288,
 		'label': {
 			'vtr': {
-				'x': - 0.3785,
-				'y': - 0.2968,
-				'z': - 0.8767
+				'x': - 0.9656,
+				'y': 0.2332,
+				'z': 0.1154
 			},
 			'orthogVtr': {
-				'x': 0.9092,
-				'y': - 0.2968,
-				'z': - 0.292
+				'x': - 0.1939,
+				'y': - 0.349,
+				'z': - 0.9168
 			},
 			'minZoom': 4.4318
 		}
@@ -35643,54 +35643,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 201.91,
-		'latitude': - 12.8,
-		'magnitude': 5.27,
-		'b_v': 1.48,
-		'constell': 'Vir',
-		'desigNo': '68',
-		'bsNo': '5064',
-		'main': false,
-		'serialNo': 1290,
-		'label': {
-			'vtr': {
-				'x': 0.3782,
-				'y': - 0.8108,
-				'z': 0.4467
-			},
-			'orthogVtr': {
-				'x': - 0.1961,
-				'y': - 0.5418,
-				'z': - 0.8173
-			},
-			'minZoom': 4.4728
-		}
-	},
-	{
-		'longitude': 95.14,
-		'latitude': - 7.83,
-		'magnitude': 5.27,
-		'b_v': - 0.18,
-		'constell': 'Mon',
-		'desigNo': '7',
-		'bsNo': '2273',
-		'main': false,
-		'serialNo': 1291,
-		'label': {
-			'vtr': {
-				'x': 0.7129,
-				'y': - 0.7005,
-				'z': 0.0326
-			},
-			'orthogVtr': {
-				'x': 0.6956,
-				'y': 0.7005,
-				'z': - 0.1593
-			},
-			'minZoom': 4.4728
-		}
-	},
-	{
 		'longitude': 50.56,
 		'latitude': 21.21,
 		'magnitude': 5.27,
@@ -35700,42 +35652,17 @@ let allStars =
 		'desigNo': '61',
 		'bsNo': '1005',
 		'main': false,
-		'serialNo': 1292,
+		'serialNo': 1290,
 		'label': {
 			'vtr': {
-				'x': 0.0748,
-				'y': - 0.9143,
-				'z': - 0.398
+				'x': 0.6202,
+				'y': - 0.7751,
+				'z': 0.1206
 			},
 			'orthogVtr': {
-				'x': 0.8023,
-				'y': - 0.1819,
-				'z': 0.5686
-			},
-			'minZoom': 4.4728
-		}
-	},
-	{
-		'longitude': 37.84,
-		'latitude': - 79.03,
-		'magnitude': 5.27,
-		'b_v': 0.98,
-		'letter': 'mu',
-		'constell': 'Hyi',
-		'desigNo': '',
-		'bsNo': '776',
-		'main': false,
-		'serialNo': 1293,
-		'label': {
-			'vtr': {
-				'x': 0.6135,
-				'y': 0,
-				'z': 0.7897
-			},
-			'orthogVtr': {
-				'x': 0.7753,
-				'y': 0.1903,
-				'z': - 0.6022
+				'x': 0.5144,
+				'y': 0.5179,
+				'z': 0.6834
 			},
 			'minZoom': 4.4728
 		}
@@ -35749,66 +35676,17 @@ let allStars =
 		'desigNo': '20',
 		'bsNo': '8426',
 		'main': false,
-		'serialNo': 1294,
+		'serialNo': 1291,
 		'label': {
 			'vtr': {
-				'x': - 0.5386,
-				'y': 0.4213,
-				'z': - 0.7297
+				'x': - 0.8911,
+				'y': 0.3224,
+				'z': 0.3194
 			},
 			'orthogVtr': {
-				'x': 0.7414,
-				'y': - 0.1745,
-				'z': - 0.648
-			},
-			'minZoom': 4.4728
-		}
-	},
-	{
-		'longitude': 255.56,
-		'latitude': 33.54,
-		'magnitude': 5.27,
-		'b_v': 0.03,
-		'constell': 'Her',
-		'desigNo': '59',
-		'bsNo': '6332',
-		'main': false,
-		'serialNo': 1295,
-		'label': {
-			'vtr': {
-				'x': - 0.0538,
-				'y': 0.8175,
-				'z': - 0.5734
-			},
-			'orthogVtr': {
-				'x': 0.9767,
-				'y': 0.1626,
-				'z': 0.1402
-			},
-			'minZoom': 4.4728
-		}
-	},
-	{
-		'longitude': 332.87,
-		'latitude': 86.2,
-		'magnitude': 5.27,
-		'b_v': - 0.03,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8546',
-		'labelAngle': 120,
-		'main': false,
-		'serialNo': 1296,
-		'label': {
-			'vtr': {
-				'x': - 0.456,
-				'y': 0,
-				'z': 0.89
-			},
-			'orthogVtr': {
-				'x': - 0.888,
-				'y': 0.0663,
-				'z': - 0.455
+				'x': - 0.2139,
+				'y': 0.3224,
+				'z': - 0.9221
 			},
 			'minZoom': 4.4728
 		}
@@ -35823,7 +35701,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '652',
 		'main': false,
-		'serialNo': 1297,
+		'serialNo': 1292,
 		'label': {
 			'vtr': {
 				'x': - 0.3098,
@@ -35839,6 +35717,103 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 255.56,
+		'latitude': 33.54,
+		'magnitude': 5.27,
+		'b_v': 0.03,
+		'constell': 'Her',
+		'desigNo': '59',
+		'bsNo': '6332',
+		'main': false,
+		'serialNo': 1293,
+		'label': {
+			'vtr': {
+				'x': 0.3241,
+				'y': 0.8175,
+				'z': - 0.4761
+			},
+			'orthogVtr': {
+				'x': 0.9229,
+				'y': - 0.1626,
+				'z': 0.349
+			},
+			'minZoom': 4.4728
+		}
+	},
+	{
+		'longitude': 37.84,
+		'latitude': - 79.03,
+		'magnitude': 5.27,
+		'b_v': 0.98,
+		'letter': 'mu',
+		'constell': 'Hyi',
+		'desigNo': '',
+		'bsNo': '776',
+		'main': false,
+		'serialNo': 1294,
+		'label': {
+			'vtr': {
+				'x': - 0.8635,
+				'y': - 0.0728,
+				'z': - 0.4991
+			},
+			'orthogVtr': {
+				'x': - 0.4815,
+				'y': - 0.1758,
+				'z': 0.8586
+			},
+			'minZoom': 4.4728
+		}
+	},
+	{
+		'longitude': 95.14,
+		'latitude': - 7.83,
+		'magnitude': 5.27,
+		'b_v': - 0.18,
+		'constell': 'Mon',
+		'desigNo': '7',
+		'bsNo': '2273',
+		'main': false,
+		'serialNo': 1295,
+		'label': {
+			'vtr': {
+				'x': 0.5635,
+				'y': - 0.8237,
+				'z': 0.063
+			},
+			'orthogVtr': {
+				'x': 0.8213,
+				'y': 0.5504,
+				'z': - 0.1499
+			},
+			'minZoom': 4.4728
+		}
+	},
+	{
+		'longitude': 201.91,
+		'latitude': - 12.8,
+		'magnitude': 5.27,
+		'b_v': 1.48,
+		'constell': 'Vir',
+		'desigNo': '68',
+		'bsNo': '5064',
+		'main': false,
+		'serialNo': 1296,
+		'label': {
+			'vtr': {
+				'x': 0.2661,
+				'y': 0.3732,
+				'z': 0.8888
+			},
+			'orthogVtr': {
+				'x': 0.3327,
+				'y': - 0.9009,
+				'z': 0.2787
+			},
+			'minZoom': 4.4728
+		}
+	},
+	{
 		'longitude': 101.99,
 		'latitude': - 37.95,
 		'magnitude': 5.27,
@@ -35847,7 +35822,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2518',
 		'main': false,
-		'serialNo': 1298,
+		'serialNo': 1297,
 		'label': {
 			'vtr': {
 				'x': 0.782,
@@ -35863,27 +35838,28 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 185.17,
-		'latitude': 48.89,
-		'magnitude': 5.28,
-		'b_v': 1.62,
-		'constell': 'CVn',
-		'desigNo': '3',
-		'bsNo': '4690',
+		'longitude': 332.87,
+		'latitude': 86.2,
+		'magnitude': 5.27,
+		'b_v': - 0.03,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '8546',
+		'labelAngle': 120,
 		'main': false,
-		'serialNo': 1299,
+		'serialNo': 1298,
 		'label': {
 			'vtr': {
-				'x': 0.7504,
-				'y': 0.6575,
-				'z': - 0.0679
+				'x': - 0.0815,
+				'y': - 0.0254,
+				'z': 0.9964
 			},
 			'orthogVtr': {
-				'x': 0.0901,
-				'y': 0,
-				'z': 0.9959
+				'x': - 0.9949,
+				'y': 0.0612,
+				'z': - 0.0798
 			},
-			'minZoom': 4.5142
+			'minZoom': 4.4728
 		}
 	},
 	{
@@ -35896,7 +35872,7 @@ let allStars =
 		'desigNo': '25',
 		'bsNo': '7315',
 		'main': false,
-		'serialNo': 1300,
+		'serialNo': 1299,
 		'label': {
 			'vtr': {
 				'x': 0.423,
@@ -35912,25 +35888,25 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 60.61,
-		'latitude': - 1.5,
+		'longitude': 185.17,
+		'latitude': 48.89,
 		'magnitude': 5.28,
-		'b_v': - 0.13,
-		'constell': 'Eri',
-		'desigNo': '35',
-		'bsNo': '1244',
+		'b_v': 1.62,
+		'constell': 'CVn',
+		'desigNo': '3',
+		'bsNo': '4690',
 		'main': false,
-		'serialNo': 1301,
+		'serialNo': 1300,
 		'label': {
 			'vtr': {
-				'x': - 0.7173,
-				'y': 0.5554,
-				'z': - 0.4207
+				'x': 0.3704,
+				'y': 0.2516,
+				'z': 0.8941
 			},
 			'orthogVtr': {
-				'x': - 0.4947,
-				'y': - 0.8312,
-				'z': - 0.2537
+				'x': - 0.6588,
+				'y': - 0.6075,
+				'z': 0.4439
 			},
 			'minZoom': 4.5142
 		}
@@ -35944,7 +35920,7 @@ let allStars =
 		'desigNo': '40',
 		'bsNo': '456',
 		'main': false,
-		'serialNo': 1302,
+		'serialNo': 1301,
 		'label': {
 			'vtr': {
 				'x': - 0.963,
@@ -35960,6 +35936,79 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 60.61,
+		'latitude': - 1.5,
+		'magnitude': 5.28,
+		'b_v': - 0.13,
+		'constell': 'Eri',
+		'desigNo': '35',
+		'bsNo': '1244',
+		'main': false,
+		'serialNo': 1302,
+		'label': {
+			'vtr': {
+				'x': - 0.607,
+				'y': 0.7069,
+				'z': - 0.3631
+			},
+			'orthogVtr': {
+				'x': - 0.6252,
+				'y': - 0.7069,
+				'z': - 0.3309
+			},
+			'minZoom': 4.5142
+		}
+	},
+	{
+		'longitude': 72.37,
+		'latitude': 56.79,
+		'magnitude': 5.29,
+		'b_v': 0.25,
+		'constell': 'Cam',
+		'desigNo': '4',
+		'bsNo': '1511',
+		'main': false,
+		'serialNo': 1303,
+		'label': {
+			'vtr': {
+				'x': 0.7402,
+				'y': - 0.4554,
+				'z': - 0.4947
+			},
+			'orthogVtr': {
+				'x': 0.6516,
+				'y': 0.3043,
+				'z': 0.6948
+			},
+			'minZoom': 4.5559
+		}
+	},
+	{
+		'longitude': 286.16,
+		'latitude': - 87.58,
+		'magnitude': 5.29,
+		'b_v': 1.3,
+		'letter': 'chi',
+		'constell': 'Oct',
+		'desigNo': '',
+		'bsNo': '6721',
+		'main': false,
+		'serialNo': 1304,
+		'label': {
+			'vtr': {
+				'x': 0.9531,
+				'y': 0.0235,
+				'z': 0.3017
+			},
+			'orthogVtr': {
+				'x': 0.3024,
+				'y': - 0.0351,
+				'z': - 0.9525
+			},
+			'minZoom': 4.5559
+		}
+	},
+	{
 		'longitude': 26.62,
 		'latitude': - 24.97,
 		'magnitude': 5.29,
@@ -35969,7 +36018,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '514',
 		'main': false,
-		'serialNo': 1303,
+		'serialNo': 1305,
 		'label': {
 			'vtr': {
 				'x': - 0.1772,
@@ -35993,7 +36042,7 @@ let allStars =
 		'desigNo': '12',
 		'bsNo': '717',
 		'main': false,
-		'serialNo': 1304,
+		'serialNo': 1306,
 		'label': {
 			'vtr': {
 				'x': 0.7232,
@@ -36009,75 +36058,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 286.16,
-		'latitude': - 87.58,
-		'magnitude': 5.29,
-		'b_v': 1.3,
-		'letter': 'chi',
-		'constell': 'Oct',
-		'desigNo': '',
-		'bsNo': '6721',
-		'main': false,
-		'serialNo': 1305,
-		'label': {
-			'vtr': {
-				'x': - 0.4825,
-				'y': 0.0299,
-				'z': 0.8754
-			},
-			'orthogVtr': {
-				'x': 0.8758,
-				'y': 0.0299,
-				'z': 0.4818
-			},
-			'minZoom': 4.5559
-		}
-	},
-	{
-		'longitude': 72.37,
-		'latitude': 56.79,
-		'magnitude': 5.29,
-		'b_v': 0.25,
-		'constell': 'Cam',
-		'desigNo': '4',
-		'bsNo': '1511',
-		'main': false,
-		'serialNo': 1306,
-		'label': {
-			'vtr': {
-				'x': - 0.8853,
-				'y': - 0.1069,
-				'z': - 0.4526
-			},
-			'orthogVtr': {
-				'x': 0.4345,
-				'y': - 0.5372,
-				'z': - 0.723
-			},
-			'minZoom': 4.5559
-		}
-	},
-	{
-		'longitude': 355.39,
-		'latitude': - 31.98,
+		'longitude': 132.56,
+		'latitude': - 3.51,
 		'magnitude': 5.3,
-		'b_v': 0.97,
-		'letter': 'mu',
-		'constell': 'Scl',
-		'desigNo': '',
-		'bsNo': '8975',
+		'b_v': - 0.08,
+		'letter': 'KX',
+		'constell': 'Hya',
+		'desigNo': '14',
+		'bsNo': '3500',
 		'main': false,
 		'serialNo': 1307,
 		'label': {
 			'vtr': {
-				'x': 0.1278,
-				'y': 0.3246,
-				'z': 0.9372
+				'x': - 0.4916,
+				'y': - 0.7058,
+				'z': 0.5101
 			},
 			'orthogVtr': {
-				'x': 0.5185,
-				'y': 0.7837,
-				'z': - 0.3421
+				'x': 0.5501,
+				'y': - 0.7058,
+				'z': - 0.4464
+			},
+			'minZoom': 4.5981
+		}
+	},
+	{
+		'longitude': 138.74,
+		'latitude': 43.14,
+		'magnitude': 5.3,
+		'b_v': - 0.13,
+		'constell': 'Lyn',
+		'desigNo': '36',
+		'bsNo': '3652',
+		'main': false,
+		'serialNo': 1308,
+		'label': {
+			'vtr': {
+				'x': - 0.8339,
+				'y': - 0.4054,
+				'z': 0.3745
+			},
+			'orthogVtr': {
+				'x': - 0.061,
+				'y': - 0.6067,
+				'z': - 0.7926
 			},
 			'minZoom': 4.5981
 		}
@@ -36092,17 +36116,17 @@ let allStars =
 		'desigNo': '82',
 		'bsNo': '9039',
 		'main': false,
-		'serialNo': 1308,
+		'serialNo': 1309,
 		'label': {
 			'vtr': {
-				'x': - 0.1435,
-				'y': 0.8161,
-				'z': - 0.5598
+				'x': - 0.0828,
+				'y': 0.5453,
+				'z': - 0.8341
 			},
 			'orthogVtr': {
-				'x': 0.1299,
-				'y': - 0.5453,
-				'z': - 0.8281
+				'x': 0.1749,
+				'y': - 0.8161,
+				'z': - 0.5508
 			},
 			'minZoom': 4.5981
 		}
@@ -36116,114 +36140,42 @@ let allStars =
 		'desigNo': '54',
 		'bsNo': '7476',
 		'main': false,
-		'serialNo': 1309,
-		'label': {
-			'vtr': {
-				'x': - 0.8803,
-				'y': - 0.3674,
-				'z': 0.3
-			},
-			'orthogVtr': {
-				'x': - 0.2346,
-				'y': 0.887,
-				'z': 0.3978
-			},
-			'minZoom': 4.5981
-		}
-	},
-	{
-		'longitude': 132.56,
-		'latitude': - 3.51,
-		'magnitude': 5.3,
-		'b_v': - 0.08,
-		'letter': 'KX',
-		'constell': 'Hya',
-		'desigNo': '14',
-		'bsNo': '3500',
-		'main': false,
 		'serialNo': 1310,
 		'label': {
 			'vtr': {
-				'x': - 0.1031,
-				'y': - 0.9789,
-				'z': 0.1762
+				'x': - 0.7236,
+				'y': - 0.6789,
+				'z': 0.1249
 			},
 			'orthogVtr': {
-				'x': 0.7305,
-				'y': - 0.1947,
-				'z': - 0.6546
+				'x': - 0.5536,
+				'y': 0.6789,
+				'z': 0.4823
 			},
 			'minZoom': 4.5981
 		}
 	},
 	{
-		'longitude': 314.76,
-		'latitude': 22.39,
+		'longitude': 355.39,
+		'latitude': - 31.98,
 		'magnitude': 5.3,
-		'b_v': 1.42,
-		'constell': 'Vul',
-		'desigNo': '33',
-		'bsNo': '8032',
+		'b_v': 0.97,
+		'letter': 'mu',
+		'constell': 'Scl',
+		'desigNo': '',
+		'bsNo': '8975',
 		'main': false,
 		'serialNo': 1311,
 		'label': {
 			'vtr': {
-				'x': 0.7487,
-				'y': - 0.1804,
-				'z': - 0.6378
+				'x': 0.0804,
+				'y': 0,
+				'z': - 0.9968
 			},
 			'orthogVtr': {
-				'x': 0.1245,
-				'y': - 0.9068,
-				'z': 0.4026
-			},
-			'minZoom': 4.5981
-		}
-	},
-	{
-		'longitude': 138.74,
-		'latitude': 43.14,
-		'magnitude': 5.3,
-		'b_v': - 0.13,
-		'constell': 'Lyn',
-		'desigNo': '36',
-		'bsNo': '3652',
-		'main': false,
-		'serialNo': 1312,
-		'label': {
-			'vtr': {
-				'x': - 0.4126,
-				'y': 0.2792,
-				'z': 0.8671
-			},
-			'orthogVtr': {
-				'x': - 0.7273,
-				'y': - 0.6741,
-				'z': - 0.1289
-			},
-			'minZoom': 4.5981
-		}
-	},
-	{
-		'longitude': 306.01,
-		'latitude': 5.4,
-		'magnitude': 5.3,
-		'b_v': 0.98,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '7794',
-		'main': false,
-		'serialNo': 1313,
-		'label': {
-			'vtr': {
-				'x': 0.7826,
-				'y': 0.1942,
-				'z': - 0.5915
-			},
-			'orthogVtr': {
-				'x': 0.2121,
-				'y': - 0.9764,
-				'z': - 0.04
+				'x': - 0.5279,
+				'y': - 0.8482,
+				'z': - 0.0426
 			},
 			'minZoom': 4.5981
 		}
@@ -36237,41 +36189,89 @@ let allStars =
 		'desigNo': '24',
 		'bsNo': '7753',
 		'main': false,
-		'serialNo': 1314,
+		'serialNo': 1312,
 		'label': {
 			'vtr': {
-				'x': - 0.8253,
-				'y': 0,
-				'z': 0.5647
+				'x': - 0.8555,
+				'y': 0.1772,
+				'z': 0.4865
 			},
 			'orthogVtr': {
-				'x': - 0.2362,
-				'y': 0.9083,
-				'z': - 0.3453
+				'x': - 0.0707,
+				'y': 0.8908,
+				'z': - 0.4488
 			},
 			'minZoom': 4.5981
 		}
 	},
 	{
-		'longitude': 33.7,
-		'latitude': 51.15,
-		'magnitude': 5.31,
-		'b_v': 0.93,
+		'longitude': 314.76,
+		'latitude': 22.39,
+		'magnitude': 5.3,
+		'b_v': 1.42,
+		'constell': 'Vul',
+		'desigNo': '33',
+		'bsNo': '8032',
+		'main': false,
+		'serialNo': 1313,
+		'label': {
+			'vtr': {
+				'x': 0.7394,
+				'y': - 0.5137,
+				'z': - 0.4352
+			},
+			'orthogVtr': {
+				'x': - 0.1715,
+				'y': - 0.7688,
+				'z': 0.6161
+			},
+			'minZoom': 4.5981
+		}
+	},
+	{
+		'longitude': 306.01,
+		'latitude': 5.4,
+		'magnitude': 5.3,
+		'b_v': 0.98,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '645',
+		'bsNo': '7794',
+		'main': false,
+		'serialNo': 1314,
+		'label': {
+			'vtr': {
+				'x': 0.7033,
+				'y': - 0.5531,
+				'z': - 0.4465
+			},
+			'orthogVtr': {
+				'x': - 0.4034,
+				'y': - 0.8278,
+				'z': 0.3899
+			},
+			'minZoom': 4.5981
+		}
+	},
+	{
+		'longitude': 35.1,
+		'latitude': 47.46,
+		'magnitude': 5.31,
+		'b_v': 0.01,
+		'constell': 'And',
+		'desigNo': '62',
+		'bsNo': '670',
 		'main': false,
 		'serialNo': 1315,
 		'label': {
 			'vtr': {
-				'x': 0.4178,
-				'y': 0.1224,
-				'z': 0.9003
+				'x': 0.4464,
+				'y': 0.1319,
+				'z': 0.8851
 			},
 			'orthogVtr': {
-				'x': - 0.7437,
-				'y': 0.6152,
-				'z': 0.2615
+				'x': - 0.7034,
+				'y': 0.6631,
+				'z': 0.2559
 			},
 			'minZoom': 4.6406
 		}
@@ -36288,38 +36288,38 @@ let allStars =
 		'serialNo': 1316,
 		'label': {
 			'vtr': {
-				'x': - 0.5465,
-				'y': - 0.765,
-				'z': 0.3408
+				'x': - 0.1862,
+				'y': - 0.1615,
+				'z': 0.9691
 			},
 			'orthogVtr': {
-				'x': - 0.1412,
-				'y': - 0.3169,
-				'z': - 0.9379
+				'x': - 0.5328,
+				'y': - 0.8121,
+				'z': - 0.2377
 			},
 			'minZoom': 4.6406
 		}
 	},
 	{
-		'longitude': 35.1,
-		'latitude': 47.46,
+		'longitude': 33.7,
+		'latitude': 51.15,
 		'magnitude': 5.31,
-		'b_v': 0.01,
-		'constell': 'And',
-		'desigNo': '62',
-		'bsNo': '670',
+		'b_v': 0.93,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '645',
 		'main': false,
 		'serialNo': 1317,
 		'label': {
 			'vtr': {
-				'x': 0.575,
-				'y': 0,
-				'z': 0.8181
+				'x': - 0.7606,
+				'y': 0.2401,
+				'z': - 0.6033
 			},
 			'orthogVtr': {
-				'x': - 0.6028,
-				'y': 0.6761,
-				'z': 0.4237
+				'x': 0.3863,
+				'y': - 0.5795,
+				'z': - 0.7176
 			},
 			'minZoom': 4.6406
 		}
@@ -36336,63 +36336,38 @@ let allStars =
 		'serialNo': 1318,
 		'label': {
 			'vtr': {
-				'x': - 0.9157,
-				'y': - 0.3963,
-				'z': - 0.0663
+				'x': - 0.7213,
+				'y': - 0.3296,
+				'z': - 0.6092
 			},
 			'orthogVtr': {
-				'x': 0.0722,
-				'y': 0,
-				'z': - 0.9974
+				'x': 0.5688,
+				'y': 0.2202,
+				'z': - 0.7925
 			},
 			'minZoom': 4.6836
 		}
 	},
 	{
-		'longitude': 224.21,
-		'latitude': - 33.93,
+		'longitude': 162.54,
+		'latitude': 10.45,
 		'magnitude': 5.32,
-		'b_v': 0.05,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5558',
+		'b_v': 0.04,
+		'constell': 'Leo',
+		'desigNo': '53',
+		'bsNo': '4227',
 		'main': false,
 		'serialNo': 1319,
 		'label': {
 			'vtr': {
-				'x': - 0.5284,
-				'y': 0.8138,
-				'z': 0.2419
+				'x': - 0.2605,
+				'y': 0.1919,
+				'z': 0.9462
 			},
 			'orthogVtr': {
-				'x': 0.6058,
-				'y': 0.1619,
-				'z': 0.7789
-			},
-			'minZoom': 4.6836
-		}
-	},
-	{
-		'longitude': 298.26,
-		'latitude': - 39.83,
-		'magnitude': 5.32,
-		'b_v': - 0.05,
-		'letter': 'v3961',
-		'constell': 'Sgr',
-		'desigNo': '',
-		'bsNo': '7552',
-		'main': false,
-		'serialNo': 1320,
-		'label': {
-			'vtr': {
-				'x': 0.9298,
-				'y': 0.2939,
-				'z': - 0.2215
-			},
-			'orthogVtr': {
-				'x': 0.0569,
-				'y': - 0.7095,
-				'z': - 0.7024
+				'x': - 0.2282,
+				'y': - 0.9645,
+				'z': 0.1327
 			},
 			'minZoom': 4.6836
 		}
@@ -36407,17 +36382,42 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8048',
 		'main': false,
+		'serialNo': 1320,
+		'label': {
+			'vtr': {
+				'x': - 0.0128,
+				'y': 0.6502,
+				'z': 0.7597
+			},
+			'orthogVtr': {
+				'x': 0.8266,
+				'y': 0.4344,
+				'z': - 0.3578
+			},
+			'minZoom': 4.6836
+		}
+	},
+	{
+		'longitude': 298.26,
+		'latitude': - 39.83,
+		'magnitude': 5.32,
+		'b_v': - 0.05,
+		'letter': 'v3961',
+		'constell': 'Sgr',
+		'desigNo': '',
+		'bsNo': '7552',
+		'main': false,
 		'serialNo': 1321,
 		'label': {
 			'vtr': {
-				'x': 0.7686,
-				'y': 0.1526,
-				'z': - 0.6213
+				'x': - 0.6977,
+				'y': 0.2939,
+				'z': 0.6533
 			},
 			'orthogVtr': {
-				'x': - 0.3044,
-				'y': - 0.7669,
-				'z': - 0.5649
+				'x': 0.6173,
+				'y': 0.7095,
+				'z': 0.34
 			},
 			'minZoom': 4.6836
 		}
@@ -36434,14 +36434,14 @@ let allStars =
 		'serialNo': 1322,
 		'label': {
 			'vtr': {
-				'x': - 0.6761,
-				'y': 0.3813,
-				'z': - 0.6305
+				'x': 0.373,
+				'y': - 0.8285,
+				'z': 0.4177
 			},
 			'orthogVtr': {
-				'x': 0.3404,
-				'y': 0.9205,
-				'z': 0.1916
+				'x': - 0.6587,
+				'y': - 0.5536,
+				'z': - 0.5096
 			},
 			'minZoom': 4.6836
 		}
@@ -36471,52 +36471,27 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 162.54,
-		'latitude': 10.45,
+		'longitude': 224.21,
+		'latitude': - 33.93,
 		'magnitude': 5.32,
-		'b_v': 0.04,
-		'constell': 'Leo',
-		'desigNo': '53',
-		'bsNo': '4227',
+		'b_v': 0.05,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5558',
 		'main': false,
 		'serialNo': 1324,
 		'label': {
 			'vtr': {
-				'x': - 0.3,
-				'y': 0,
-				'z': 0.9539
+				'x': - 0.8021,
+				'y': 0.461,
+				'z': - 0.3798
 			},
 			'orthogVtr': {
-				'x': - 0.173,
-				'y': - 0.9834,
-				'z': - 0.0544
+				'x': 0.0547,
+				'y': 0.6899,
+				'z': 0.7218
 			},
 			'minZoom': 4.6836
-		}
-	},
-	{
-		'longitude': 297.36,
-		'latitude': - 56.32,
-		'magnitude': 5.33,
-		'b_v': 0.2,
-		'letter': 'nu',
-		'constell': 'Tel',
-		'desigNo': '',
-		'bsNo': '7510',
-		'main': false,
-		'serialNo': 1325,
-		'label': {
-			'vtr': {
-				'x': 0.2018,
-				'y': 0.5439,
-				'z': 0.8145
-			},
-			'orthogVtr': {
-				'x': 0.9457,
-				'y': 0.1082,
-				'z': - 0.3066
-			},
-			'minZoom': 4.7269
 		}
 	},
 	{
@@ -36529,41 +36504,66 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '3366',
 		'main': false,
-		'serialNo': 1326,
+		'serialNo': 1325,
 		'label': {
 			'vtr': {
+				'x': - 0.0595,
+				'y': - 0.9194,
+				'z': - 0.3888
+			},
+			'orthogVtr': {
 				'x': 0.8105,
 				'y': 0.1829,
 				'z': - 0.5564
-			},
-			'orthogVtr': {
-				'x': 0.0595,
-				'y': 0.9194,
-				'z': 0.3888
 			},
 			'minZoom': 4.7269
 		}
 	},
 	{
-		'longitude': 123.63,
-		'latitude': 68.42,
-		'magnitude': 5.34,
-		'b_v': 1.04,
-		'constell': '',
+		'longitude': 297.36,
+		'latitude': - 56.32,
+		'magnitude': 5.33,
+		'b_v': 0.2,
+		'letter': 'nu',
+		'constell': 'Tel',
 		'desigNo': '',
-		'bsNo': '3182',
+		'bsNo': '7510',
+		'main': false,
+		'serialNo': 1326,
+		'label': {
+			'vtr': {
+				'x': - 0.2018,
+				'y': - 0.5439,
+				'z': - 0.8145
+			},
+			'orthogVtr': {
+				'x': - 0.9457,
+				'y': - 0.1082,
+				'z': 0.3066
+			},
+			'minZoom': 4.7269
+		}
+	},
+	{
+		'longitude': 253.41,
+		'latitude': 31.67,
+		'magnitude': 5.34,
+		'b_v': 0.32,
+		'constell': 'Her',
+		'desigNo': '53',
+		'bsNo': '6279',
 		'main': false,
 		'serialNo': 1327,
 		'label': {
 			'vtr': {
-				'x': - 0.7944,
-				'y': - 0.3398,
-				'z': - 0.5034
+				'x': 0.1499,
+				'y': 0.8511,
+				'z': - 0.5032
 			},
 			'orthogVtr': {
-				'x': 0.5722,
-				'y': - 0.1408,
-				'z': - 0.808
+				'x': 0.9584,
+				'y': 0,
+				'z': 0.2855
 			},
 			'minZoom': 4.7706
 		}
@@ -36580,14 +36580,38 @@ let allStars =
 		'serialNo': 1328,
 		'label': {
 			'vtr': {
-				'x': 0.7941,
-				'y': - 0.3805,
-				'z': 0.4739
+				'x': 0.8353,
+				'y': 0,
+				'z': 0.5498
 			},
 			'orthogVtr': {
-				'x': 0.2657,
-				'y': 0.9186,
-				'z': 0.2924
+				'x': - 0.0584,
+				'y': 0.9943,
+				'z': 0.0888
+			},
+			'minZoom': 4.7706
+		}
+	},
+	{
+		'longitude': 123.63,
+		'latitude': 68.42,
+		'magnitude': 5.34,
+		'b_v': 1.04,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3182',
+		'main': false,
+		'serialNo': 1329,
+		'label': {
+			'vtr': {
+				'x': - 0.7944,
+				'y': - 0.3398,
+				'z': - 0.5034
+			},
+			'orthogVtr': {
+				'x': 0.5722,
+				'y': - 0.1408,
+				'z': - 0.808
 			},
 			'minZoom': 4.7706
 		}
@@ -36601,17 +36625,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4086',
 		'main': false,
-		'serialNo': 1329,
+		'serialNo': 1330,
 		'label': {
 			'vtr': {
-				'x': 0.1118,
-				'y': - 0.5564,
-				'z': 0.8233
+				'x': - 0.6943,
+				'y': 0.6543,
+				'z': 0.2996
 			},
 			'orthogVtr': {
-				'x': 0.6857,
-				'y': - 0.5564,
-				'z': - 0.4692
+				'x': - 0.0241,
+				'y': - 0.4372,
+				'z': 0.899
 			},
 			'minZoom': 4.7706
 		}
@@ -36625,67 +36649,19 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5390',
 		'main': false,
-		'serialNo': 1330,
-		'label': {
-			'vtr': {
-				'x': 0.1808,
-				'y': 0.6415,
-				'z': 0.7455
-			},
-			'orthogVtr': {
-				'x': 0.6594,
-				'y': - 0.6415,
-				'z': 0.392
-			},
-			'minZoom': 4.7706
-		}
-	},
-	{
-		'longitude': 253.41,
-		'latitude': 31.67,
-		'magnitude': 5.34,
-		'b_v': 0.32,
-		'constell': 'Her',
-		'desigNo': '53',
-		'bsNo': '6279',
-		'main': false,
 		'serialNo': 1331,
 		'label': {
 			'vtr': {
-				'x': 0.1499,
-				'y': 0.8511,
-				'z': - 0.5032
+				'x': - 0.682,
+				'y': 0.504,
+				'z': - 0.5299
 			},
 			'orthogVtr': {
-				'x': 0.9584,
-				'y': 0,
-				'z': 0.2855
+				'x': 0.0487,
+				'y': 0.7543,
+				'z': 0.6547
 			},
 			'minZoom': 4.7706
-		}
-	},
-	{
-		'longitude': 130.56,
-		'latitude': 45.77,
-		'magnitude': 5.35,
-		'b_v': 0.99,
-		'constell': 'Lyn',
-		'desigNo': '34',
-		'bsNo': '3422',
-		'main': false,
-		'serialNo': 1332,
-		'label': {
-			'vtr': {
-				'x': 0.7597,
-				'y': 0,
-				'z': - 0.6502
-			},
-			'orthogVtr': {
-				'x': 0.4659,
-				'y': 0.6975,
-				'z': 0.5444
-			},
-			'minZoom': 4.8148
 		}
 	},
 	{
@@ -36697,17 +36673,41 @@ let allStars =
 		'desigNo': '20',
 		'bsNo': '7279',
 		'main': false,
+		'serialNo': 1332,
+		'label': {
+			'vtr': {
+				'x': 0.1425,
+				'y': - 0.9715,
+				'z': - 0.1897
+			},
+			'orthogVtr': {
+				'x': - 0.9391,
+				'y': - 0.1932,
+				'z': 0.2843
+			},
+			'minZoom': 4.8148
+		}
+	},
+	{
+		'longitude': 130.56,
+		'latitude': 45.77,
+		'magnitude': 5.35,
+		'b_v': 0.99,
+		'constell': 'Lyn',
+		'desigNo': '34',
+		'bsNo': '3422',
+		'main': false,
 		'serialNo': 1333,
 		'label': {
 			'vtr': {
-				'x': 0.3229,
-				'y': - 0.9151,
-				'z': - 0.2415
+				'x': 0.8905,
+				'y': 0.3875,
+				'z': - 0.2382
 			},
 			'orthogVtr': {
-				'x': - 0.8932,
-				'y': - 0.379,
-				'z': 0.2418
+				'x': - 0.0347,
+				'y': 0.58,
+				'z': 0.8139
 			},
 			'minZoom': 4.8148
 		}
@@ -36724,90 +36724,16 @@ let allStars =
 		'serialNo': 1334,
 		'label': {
 			'vtr': {
-				'x': 0.2241,
-				'y': 0,
-				'z': 0.9746
+				'x': - 0.5432,
+				'y': 0.1657,
+				'z': - 0.8231
 			},
 			'orthogVtr': {
-				'x': - 0.8785,
-				'y': 0.433,
-				'z': 0.202
+				'x': 0.7258,
+				'y': - 0.4001,
+				'z': - 0.5596
 			},
 			'minZoom': 4.8148
-		}
-	},
-	{
-		'longitude': 146.17,
-		'latitude': 13.94,
-		'magnitude': 5.36,
-		'b_v': 1.61,
-		'letter': 'psi',
-		'constell': 'Leo',
-		'desigNo': '16',
-		'bsNo': '3866',
-		'main': false,
-		'serialNo': 1335,
-		'label': {
-			'vtr': {
-				'x': 0.5909,
-				'y': 0.3714,
-				'z': - 0.7161
-			},
-			'orthogVtr': {
-				'x': - 0.0282,
-				'y': 0.8967,
-				'z': 0.4418
-			},
-			'minZoom': 4.8593
-		}
-	},
-	{
-		'longitude': 274.65,
-		'latitude': - 56.02,
-		'magnitude': 5.36,
-		'b_v': - 0.05,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '6819',
-		'main': false,
-		'serialNo': 1336,
-		'label': {
-			'vtr': {
-				'x': 0.2604,
-				'y': 0.5482,
-				'z': 0.7948
-			},
-			'orthogVtr': {
-				'x': 0.9644,
-				'y': - 0.109,
-				'z': - 0.2408
-			},
-			'minZoom': 4.8593
-		}
-	},
-	{
-		'longitude': 17,
-		'latitude': - 61.68,
-		'magnitude': 5.36,
-		'b_v': 0.88,
-		'letter': 'iota',
-		'constell': 'Tuc',
-		'desigNo': '',
-		'bsNo': '332',
-		'main': false,
-		'serialNo': 1337,
-		'label': {
-			'vtr': {
-				'x': - 0.5923,
-				'y': - 0.1815,
-				'z': - 0.785
-			},
-			'orthogVtr': {
-				'x': - 0.6659,
-				'y': - 0.4383,
-				'z': 0.6037
-			},
-			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36819,41 +36745,17 @@ let allStars =
 		'desigNo': '36',
 		'bsNo': '2165',
 		'main': false,
-		'serialNo': 1338,
+		'serialNo': 1335,
 		'label': {
 			'vtr': {
-				'x': - 0.4355,
-				'y': - 0.38,
-				'z': - 0.816
+				'x': - 0.862,
+				'y': - 0.2285,
+				'z': - 0.4524
 			},
 			'orthogVtr': {
-				'x': 0.8998,
-				'y': - 0.1574,
-				'z': - 0.4069
-			},
-			'minZoom': 4.8593
-		}
-	},
-	{
-		'longitude': 161.71,
-		'latitude': 30.59,
-		'magnitude': 5.36,
-		'b_v': - 0.05,
-		'constell': 'LMi',
-		'desigNo': '42',
-		'bsNo': '4203',
-		'main': false,
-		'serialNo': 1339,
-		'label': {
-			'vtr': {
-				'x': - 0.5665,
-				'y': - 0.7953,
-				'z': 0.2158
-			},
-			'orthogVtr': {
-				'x': 0.105,
-				'y': - 0.3294,
-				'z': - 0.9383
+				'x': 0.5062,
+				'y': - 0.342,
+				'z': - 0.7917
 			},
 			'minZoom': 4.8593
 		}
@@ -36868,43 +36770,117 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '714',
 		'main': false,
-		'serialNo': 1340,
+		'serialNo': 1336,
 		'label': {
 			'vtr': {
-				'x': 0.8727,
-				'y': 0.4587,
-				'z': - 0.1671
+				'x': 0.252,
+				'y': 0.4128,
+				'z': - 0.8752
 			},
 			'orthogVtr': {
-				'x': - 0.2801,
-				'y': 0.19,
-				'z': - 0.941
+				'x': - 0.8812,
+				'y': - 0.2759,
+				'z': - 0.3838
 			},
 			'minZoom': 4.8593
 		}
 	},
 	{
-		'longitude': 150.5,
-		'latitude': 31.84,
-		'magnitude': 5.37,
-		'b_v': 0.68,
-		'constell': 'LMi',
-		'desigNo': '20',
-		'bsNo': '3951',
+		'longitude': 146.17,
+		'latitude': 13.94,
+		'magnitude': 5.36,
+		'b_v': 1.61,
+		'letter': 'psi',
+		'constell': 'Leo',
+		'desigNo': '16',
+		'bsNo': '3866',
 		'main': false,
-		'serialNo': 1341,
+		'serialNo': 1337,
 		'label': {
 			'vtr': {
-				'x': 0.3934,
-				'y': - 0.1657,
-				'z': - 0.9043
+				'x': 0.3979,
+				'y': 0.8967,
+				'z': - 0.194
 			},
 			'orthogVtr': {
-				'x': 0.5464,
-				'y': 0.8332,
-				'z': 0.085
+				'x': - 0.4378,
+				'y': 0.3714,
+				'z': 0.8188
 			},
-			'minZoom': 4.9043
+			'minZoom': 4.8593
+		}
+	},
+	{
+		'longitude': 161.71,
+		'latitude': 30.59,
+		'magnitude': 5.36,
+		'b_v': - 0.05,
+		'constell': 'LMi',
+		'desigNo': '42',
+		'bsNo': '4203',
+		'main': false,
+		'serialNo': 1338,
+		'label': {
+			'vtr': {
+				'x': - 0.3138,
+				'y': 0,
+				'z': 0.9495
+			},
+			'orthogVtr': {
+				'x': - 0.4832,
+				'y': - 0.8608,
+				'z': - 0.1597
+			},
+			'minZoom': 4.8593
+		}
+	},
+	{
+		'longitude': 17,
+		'latitude': - 61.68,
+		'magnitude': 5.36,
+		'b_v': 0.88,
+		'letter': 'iota',
+		'constell': 'Tuc',
+		'desigNo': '',
+		'bsNo': '332',
+		'main': false,
+		'serialNo': 1339,
+		'label': {
+			'vtr': {
+				'x': - 0.8827,
+				'y': - 0.4653,
+				'z': 0.0659
+			},
+			'orthogVtr': {
+				'x': 0.1225,
+				'y': - 0.0925,
+				'z': 0.9881
+			},
+			'minZoom': 4.8593
+		}
+	},
+	{
+		'longitude': 274.65,
+		'latitude': - 56.02,
+		'magnitude': 5.36,
+		'b_v': - 0.05,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '6819',
+		'main': false,
+		'serialNo': 1340,
+		'label': {
+			'vtr': {
+				'x': 0.7914,
+				'y': - 0.3105,
+				'z': - 0.5266
+			},
+			'orthogVtr': {
+				'x': - 0.6096,
+				'y': - 0.4647,
+				'z': - 0.6422
+			},
+			'minZoom': 4.8593
 		}
 	},
 	{
@@ -36916,7 +36892,7 @@ let allStars =
 		'desigNo': '50',
 		'bsNo': '7124',
 		'main': false,
-		'serialNo': 1342,
+		'serialNo': 1341,
 		'label': {
 			'vtr': {
 				'x': - 0.3797,
@@ -36932,25 +36908,25 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 120.56,
-		'latitude': 73.87,
+		'longitude': 150.5,
+		'latitude': 31.84,
 		'magnitude': 5.37,
-		'b_v': 1.42,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '3075',
+		'b_v': 0.68,
+		'constell': 'LMi',
+		'desigNo': '20',
+		'bsNo': '3951',
 		'main': false,
-		'serialNo': 1343,
+		'serialNo': 1342,
 		'label': {
 			'vtr': {
-				'x': - 0.8845,
-				'y': - 0.231,
-				'z': - 0.4053
+				'x': 0.3934,
+				'y': - 0.1657,
+				'z': - 0.9043
 			},
 			'orthogVtr': {
-				'x': 0.4446,
-				'y': - 0.1543,
-				'z': - 0.8823
+				'x': 0.5464,
+				'y': 0.8332,
+				'z': 0.085
 			},
 			'minZoom': 4.9043
 		}
@@ -36964,7 +36940,7 @@ let allStars =
 		'desigNo': '74',
 		'bsNo': '4760',
 		'main': false,
-		'serialNo': 1344,
+		'serialNo': 1343,
 		'label': {
 			'vtr': {
 				'x': 0.8009,
@@ -36988,17 +36964,41 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '513',
 		'main': false,
+		'serialNo': 1344,
+		'label': {
+			'vtr': {
+				'x': - 0.2558,
+				'y': 0.7037,
+				'z': - 0.6629
+			},
+			'orthogVtr': {
+				'x': - 0.3801,
+				'y': - 0.7037,
+				'z': - 0.6003
+			},
+			'minZoom': 4.9043
+		}
+	},
+	{
+		'longitude': 120.56,
+		'latitude': 73.87,
+		'magnitude': 5.37,
+		'b_v': 1.42,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '3075',
+		'main': false,
 		'serialNo': 1345,
 		'label': {
 			'vtr': {
-				'x': 0.4238,
-				'y': - 0.1941,
-				'z': 0.8847
+				'x': - 0.8845,
+				'y': - 0.231,
+				'z': - 0.4053
 			},
 			'orthogVtr': {
-				'x': 0.174,
-				'y': 0.976,
-				'z': 0.1308
+				'x': 0.4446,
+				'y': - 0.1543,
+				'z': - 0.8823
 			},
 			'minZoom': 4.9043
 		}
@@ -37028,6 +37028,30 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 297.94,
+		'latitude': - 10.72,
+		'magnitude': 5.38,
+		'b_v': 0.4,
+		'constell': 'Aql',
+		'desigNo': '51',
+		'bsNo': '7553',
+		'main': false,
+		'serialNo': 1347,
+		'label': {
+			'vtr': {
+				'x': 0.6863,
+				'y': 0.6948,
+				'z': - 0.2151
+			},
+			'orthogVtr': {
+				'x': 0.5631,
+				'y': - 0.6948,
+				'z': - 0.4475
+			},
+			'minZoom': 4.9497
+		}
+	},
+	{
 		'longitude': 260.33,
 		'latitude': 32.45,
 		'magnitude': 5.38,
@@ -37036,41 +37060,41 @@ let allStars =
 		'desigNo': '72',
 		'bsNo': '6458',
 		'main': false,
-		'serialNo': 1347,
+		'serialNo': 1348,
 		'label': {
 			'vtr': {
-				'x': - 0.0901,
-				'y': - 0.8439,
-				'z': 0.5289
+				'x': 0.4605,
+				'y': 0.7796,
+				'z': - 0.4244
 			},
 			'orthogVtr': {
-				'x': - 0.9858,
-				'y': 0,
-				'z': - 0.168
+				'x': 0.8763,
+				'y': - 0.3229,
+				'z': 0.3576
 			},
 			'minZoom': 4.9497
 		}
 	},
 	{
-		'longitude': 277.65,
-		'latitude': - 1.97,
+		'longitude': 5.38,
+		'latitude': 8.29,
 		'magnitude': 5.38,
-		'b_v': 0.96,
-		'constell': 'Ser',
-		'desigNo': '60',
-		'bsNo': '6935',
+		'b_v': 1.34,
+		'constell': 'Psc',
+		'desigNo': '41',
+		'bsNo': '80',
 		'main': false,
-		'serialNo': 1348,
+		'serialNo': 1349,
 		'label': {
 			'vtr': {
-				'x': - 0.3835,
-				'y': - 0.9233,
-				'z': 0.0195
+				'x': - 0.1577,
+				'y': 0.5498,
+				'z': - 0.8203
 			},
 			'orthogVtr': {
-				'x': - 0.9139,
-				'y': 0.3825,
-				'z': 0.136
+				'x': 0.0673,
+				'y': - 0.8228,
+				'z': - 0.5644
 			},
 			'minZoom': 4.9497
 		}
@@ -37085,65 +37109,41 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7066',
 		'main': false,
-		'serialNo': 1349,
-		'label': {
-			'vtr': {
-				'x': - 0.9549,
-				'y': 0.1941,
-				'z': 0.2245
-			},
-			'orthogVtr': {
-				'x': 0.2111,
-				'y': 0.976,
-				'z': 0.054
-			},
-			'minZoom': 4.9497
-		}
-	},
-	{
-		'longitude': 297.94,
-		'latitude': - 10.72,
-		'magnitude': 5.38,
-		'b_v': 0.4,
-		'constell': 'Aql',
-		'desigNo': '51',
-		'bsNo': '7553',
-		'main': false,
 		'serialNo': 1350,
 		'label': {
 			'vtr': {
-				'x': - 0.8835,
-				'y': - 0.1917,
-				'z': 0.4275
+				'x': - 0.963,
+				'y': - 0.1941,
+				'z': 0.1867
 			},
 			'orthogVtr': {
-				'x': - 0.0869,
-				'y': 0.9637,
-				'z': 0.2526
+				'x': - 0.1704,
+				'y': 0.976,
+				'z': 0.1358
 			},
 			'minZoom': 4.9497
 		}
 	},
 	{
-		'longitude': 279.32,
-		'latitude': 9.14,
+		'longitude': 277.65,
+		'latitude': - 1.97,
 		'magnitude': 5.38,
-		'b_v': 0.39,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '6985',
+		'b_v': 0.96,
+		'constell': 'Ser',
+		'desigNo': '60',
+		'bsNo': '6935',
 		'main': false,
 		'serialNo': 1351,
 		'label': {
 			'vtr': {
-				'x': - 0.2177,
-				'y': 0.9683,
-				'z': - 0.1221
+				'x': - 0.3835,
+				'y': - 0.9233,
+				'z': 0.0195
 			},
 			'orthogVtr': {
-				'x': 0.9628,
-				'y': 0.1926,
-				'z': - 0.1894
+				'x': - 0.9139,
+				'y': 0.3825,
+				'z': 0.136
 			},
 			'minZoom': 4.9497
 		}
@@ -37160,40 +37160,65 @@ let allStars =
 		'serialNo': 1352,
 		'label': {
 			'vtr': {
-				'x': 0.9089,
-				'y': 0,
-				'z': 0.4171
+				'x': - 0.4834,
+				'y': - 0.8648,
+				'z': 0.1358
 			},
 			'orthogVtr': {
-				'x': 0.1467,
-				'y': 0.9361,
-				'z': - 0.3198
+				'x': 0.7835,
+				'y': - 0.3582,
+				'z': 0.5077
 			},
 			'minZoom': 4.9497
 		}
 	},
 	{
-		'longitude': 5.38,
-		'latitude': 8.29,
+		'longitude': 279.32,
+		'latitude': 9.14,
 		'magnitude': 5.38,
-		'b_v': 1.34,
-		'constell': 'Psc',
-		'desigNo': '41',
-		'bsNo': '80',
+		'b_v': 0.39,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '6985',
 		'main': false,
 		'serialNo': 1353,
 		'label': {
 			'vtr': {
-				'x': - 0.1714,
-				'y': 0.8228,
-				'z': - 0.5419
+				'x': - 0.2177,
+				'y': 0.9683,
+				'z': - 0.1221
 			},
 			'orthogVtr': {
-				'x': 0.0018,
-				'y': - 0.5498,
-				'z': - 0.8353
+				'x': 0.9628,
+				'y': 0.1926,
+				'z': - 0.1894
 			},
 			'minZoom': 4.9497
+		}
+	},
+	{
+		'longitude': 261.01,
+		'latitude': - 70.14,
+		'magnitude': 5.39,
+		'b_v': - 0.04,
+		'letter': 'iota',
+		'constell': 'Aps',
+		'desigNo': '',
+		'bsNo': '6411',
+		'main': false,
+		'serialNo': 1354,
+		'label': {
+			'vtr': {
+				'x': 0.5138,
+				'y': - 0.3139,
+				'z': - 0.7985
+			},
+			'orthogVtr': {
+				'x': - 0.8563,
+				'y': - 0.13,
+				'z': - 0.4999
+			},
+			'minZoom': 4.9955
 		}
 	},
 	{
@@ -37205,17 +37230,17 @@ let allStars =
 		'desigNo': '33',
 		'bsNo': '5468',
 		'main': false,
-		'serialNo': 1354,
+		'serialNo': 1355,
 		'label': {
 			'vtr': {
-				'x': 0.831,
-				'y': 0.3974,
-				'z': 0.3893
+				'x': 0.7975,
+				'y': 0.2737,
+				'z': 0.5377
 			},
 			'orthogVtr': {
-				'x': - 0.0898,
-				'y': - 0.5948,
-				'z': 0.7989
+				'x': - 0.2502,
+				'y': - 0.6609,
+				'z': 0.7076
 			},
 			'minZoom': 4.9955
 		}
@@ -37230,44 +37255,44 @@ let allStars =
 		'desigNo': '44',
 		'bsNo': '1287',
 		'main': false,
-		'serialNo': 1355,
+		'serialNo': 1356,
 		'label': {
 			'vtr': {
-				'x': - 0.7734,
-				'y': 0.6326,
-				'z': - 0.0399
+				'x': - 0.8535,
+				'y': 0.4971,
+				'z': - 0.1567
 			},
 			'orthogVtr': {
-				'x': - 0.4864,
-				'y': - 0.6326,
-				'z': - 0.6026
+				'x': - 0.3262,
+				'y': - 0.7439,
+				'z': - 0.5832
 			},
 			'minZoom': 4.9955
 		}
 	},
 	{
-		'longitude': 261.01,
-		'latitude': - 70.14,
-		'magnitude': 5.39,
-		'b_v': - 0.04,
-		'letter': 'iota',
+		'longitude': 233.36,
+		'latitude': - 73.45,
+		'magnitude': 5.4,
+		'b_v': - 0.15,
+		'letter': 'kappa^1',
 		'constell': 'Aps',
 		'desigNo': '',
-		'bsNo': '6411',
+		'bsNo': '5730',
 		'main': false,
-		'serialNo': 1356,
+		'serialNo': 1357,
 		'label': {
 			'vtr': {
-				'x': 0.9029,
-				'y': - 0.1887,
-				'z': - 0.3862
+				'x': - 0.985,
+				'y': 0.1583,
+				'z': - 0.0689
 			},
 			'orthogVtr': {
-				'x': - 0.4265,
-				'y': - 0.2825,
-				'z': - 0.8592
+				'x': - 0.0299,
+				'y': 0.2368,
+				'z': 0.9711
 			},
-			'minZoom': 4.9955
+			'minZoom': 5.0417
 		}
 	},
 	{
@@ -37279,17 +37304,17 @@ let allStars =
 		'desigNo': '22',
 		'bsNo': '5405',
 		'main': false,
-		'serialNo': 1357,
+		'serialNo': 1358,
 		'label': {
 			'vtr': {
+				'x': 0.6542,
+				'y': 0.3615,
+				'z': 0.6644
+			},
+			'orthogVtr': {
 				'x': - 0.0133,
 				'y': - 0.8728,
 				'z': 0.488
-			},
-			'orthogVtr': {
-				'x': - 0.6542,
-				'y': - 0.3615,
-				'z': - 0.6644
 			},
 			'minZoom': 5.0417
 		}
@@ -37303,17 +37328,17 @@ let allStars =
 		'desigNo': '115',
 		'bsNo': '1808',
 		'main': false,
-		'serialNo': 1358,
+		'serialNo': 1359,
 		'label': {
 			'vtr': {
-				'x': 0.3396,
-				'y': 0.8788,
-				'z': 0.3354
+				'x': - 0.7998,
+				'y': - 0.5284,
+				'z': - 0.2848
 			},
 			'orthogVtr': {
-				'x': - 0.9313,
-				'y': 0.364,
-				'z': - 0.0108
+				'x': 0.5857,
+				'y': - 0.7909,
+				'z': - 0.1774
 			},
 			'minZoom': 5.0417
 		}
@@ -37327,44 +37352,43 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5085',
 		'main': false,
-		'serialNo': 1359,
+		'serialNo': 1360,
 		'label': {
 			'vtr': {
+				'x': 0.8003,
+				'y': 0.5021,
+				'z': - 0.3277
+			},
+			'orthogVtr': {
 				'x': 0.379,
 				'y': 0,
 				'z': 0.9254
-			},
-			'orthogVtr': {
-				'x': - 0.8003,
-				'y': - 0.5021,
-				'z': 0.3277
 			},
 			'minZoom': 5.0417
 		}
 	},
 	{
-		'longitude': 233.36,
-		'latitude': - 73.45,
-		'magnitude': 5.4,
-		'b_v': - 0.15,
-		'letter': 'kappa^1',
-		'constell': 'Aps',
-		'desigNo': '',
-		'bsNo': '5730',
+		'longitude': 215.03,
+		'latitude': 12.92,
+		'magnitude': 5.41,
+		'b_v': 0.39,
+		'constell': 'Boo',
+		'desigNo': '18',
+		'bsNo': '5365',
 		'main': false,
-		'serialNo': 1360,
+		'serialNo': 1361,
 		'label': {
 			'vtr': {
-				'x': - 0.9602,
-				'y': 0.109,
-				'z': - 0.257
+				'x': 0.0505,
+				'y': - 0.9005,
+				'z': 0.4319
 			},
 			'orthogVtr': {
-				'x': - 0.2215,
-				'y': 0.2632,
-				'z': 0.939
+				'x': - 0.6004,
+				'y': - 0.373,
+				'z': - 0.7074
 			},
-			'minZoom': 5.0417
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37377,65 +37401,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '34',
 		'main': false,
-		'serialNo': 1361,
+		'serialNo': 1362,
 		'label': {
 			'vtr': {
-				'x': 0.0544,
-				'y': 0,
-				'z': 0.9985
-			},
-			'orthogVtr': {
 				'x': 0.4642,
 				'y': 0.8854,
 				'z': - 0.0253
 			},
-			'minZoom': 5.0883
-		}
-	},
-	{
-		'longitude': 318.58,
-		'latitude': - 27.55,
-		'magnitude': 5.41,
-		'b_v': 1.43,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8110',
-		'main': false,
-		'serialNo': 1362,
-		'label': {
-			'vtr': {
-				'x': 0.4785,
-				'y': - 0.3393,
-				'z': - 0.8099
-			},
 			'orthogVtr': {
-				'x': - 0.5736,
-				'y': - 0.8191,
-				'z': 0.0043
-			},
-			'minZoom': 5.0883
-		}
-	},
-	{
-		'longitude': 215.03,
-		'latitude': 12.92,
-		'magnitude': 5.41,
-		'b_v': 0.39,
-		'constell': 'Boo',
-		'desigNo': '18',
-		'bsNo': '5365',
-		'main': false,
-		'serialNo': 1363,
-		'label': {
-			'vtr': {
-				'x': 0.2764,
-				'y': - 0.6892,
-				'z': 0.6698
-			},
-			'orthogVtr': {
-				'x': - 0.5353,
-				'y': - 0.6892,
-				'z': - 0.4883
+				'x': - 0.0544,
+				'y': 0,
+				'z': - 0.9985
 			},
 			'minZoom': 5.0883
 		}
@@ -37450,43 +37426,43 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2602',
 		'main': false,
-		'serialNo': 1364,
+		'serialNo': 1363,
 		'label': {
 			'vtr': {
-				'x': 0.8377,
-				'y': - 0.2304,
-				'z': 0.4951
+				'x': 0.3675,
+				'y': 0.271,
+				'z': - 0.8897
 			},
 			'orthogVtr': {
-				'x': 0.5413,
-				'y': 0.2304,
-				'z': - 0.8086
+				'x': - 0.9272,
+				'y': 0.1811,
+				'z': - 0.3278
 			},
 			'minZoom': 5.0883
 		}
 	},
 	{
-		'longitude': 188.63,
-		'latitude': 33.15,
-		'magnitude': 5.42,
-		'b_v': 1.01,
+		'longitude': 318.58,
+		'latitude': - 27.55,
+		'magnitude': 5.41,
+		'b_v': 1.43,
 		'constell': '',
 		'desigNo': '',
-		'bsNo': '4783',
+		'bsNo': '8110',
 		'main': false,
-		'serialNo': 1365,
+		'serialNo': 1364,
 		'label': {
 			'vtr': {
-				'x': - 0.1501,
-				'y': 0,
-				'z': - 0.9887
+				'x': - 0.6559,
+				'y': - 0.7372,
+				'z': 0.1622
 			},
 			'orthogVtr': {
-				'x': 0.5406,
-				'y': 0.8372,
-				'z': - 0.0821
+				'x': - 0.3574,
+				'y': 0.4926,
+				'z': 0.7935
 			},
-			'minZoom': 5.1354
+			'minZoom': 5.0883
 		}
 	},
 	{
@@ -37499,7 +37475,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '4846',
 		'main': false,
-		'serialNo': 1366,
+		'serialNo': 1365,
 		'label': {
 			'vtr': {
 				'x': - 0.1992,
@@ -37515,25 +37491,49 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 41.31,
-		'latitude': 44.37,
+		'longitude': 188.63,
+		'latitude': 33.15,
+		'magnitude': 5.42,
+		'b_v': 1.01,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4783',
+		'main': false,
+		'serialNo': 1366,
+		'label': {
+			'vtr': {
+				'x': - 0.1501,
+				'y': 0,
+				'z': - 0.9887
+			},
+			'orthogVtr': {
+				'x': 0.5406,
+				'y': 0.8372,
+				'z': - 0.0821
+			},
+			'minZoom': 5.1354
+		}
+	},
+	{
+		'longitude': 82.96,
+		'latitude': 63.08,
 		'magnitude': 5.43,
-		'b_v': 0.9,
-		'constell': 'Per',
-		'desigNo': '14',
-		'bsNo': '800',
+		'b_v': 1.7,
+		'constell': 'Cam',
+		'desigNo': '17',
+		'bsNo': '1802',
 		'main': false,
 		'serialNo': 1367,
 		'label': {
 			'vtr': {
-				'x': 0.6601,
-				'y': 0,
-				'z': 0.7511
+				'x': - 0.7645,
+				'y': - 0.2515,
+				'z': - 0.5935
 			},
 			'orthogVtr': {
-				'x': - 0.5253,
-				'y': 0.7148,
-				'z': 0.4616
+				'x': 0.6422,
+				'y': - 0.3764,
+				'z': - 0.6677
 			},
 			'minZoom': 5.1829
 		}
@@ -37550,38 +37550,14 @@ let allStars =
 		'serialNo': 1368,
 		'label': {
 			'vtr': {
-				'x': 0.319,
-				'y': - 0.1893,
-				'z': - 0.9287
+				'x': 0.407,
+				'y': 0.1893,
+				'z': - 0.8936
 			},
 			'orthogVtr': {
-				'x': 0.2934,
+				'x': 0.149,
 				'y': 0.9514,
-				'z': - 0.0931
-			},
-			'minZoom': 5.1829
-		}
-	},
-	{
-		'longitude': 77.57,
-		'latitude': 9.85,
-		'magnitude': 5.43,
-		'b_v': 0.25,
-		'constell': 'Ori',
-		'desigNo': '16',
-		'bsNo': '1672',
-		'main': false,
-		'serialNo': 1369,
-		'label': {
-			'vtr': {
-				'x': - 0.8324,
-				'y': 0.5474,
-				'z': - 0.0862
-			},
-			'orthogVtr': {
-				'x': - 0.5119,
-				'y': - 0.8192,
-				'z': - 0.2585
+				'z': 0.2694
 			},
 			'minZoom': 5.1829
 		}
@@ -37596,41 +37572,65 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3678',
 		'main': false,
-		'serialNo': 1370,
+		'serialNo': 1369,
 		'label': {
 			'vtr': {
-				'x': 0.726,
-				'y': 0,
-				'z': - 0.6877
+				'x': 0.9846,
+				'y': - 0.0414,
+				'z': - 0.1696
 			},
 			'orthogVtr': {
-				'x': - 0.6858,
-				'y': 0.0745,
-				'z': - 0.724
+				'x': - 0.1669,
+				'y': 0.0619,
+				'z': - 0.984
 			},
 			'minZoom': 5.1829
 		}
 	},
 	{
-		'longitude': 82.96,
-		'latitude': 63.08,
+		'longitude': 77.57,
+		'latitude': 9.85,
 		'magnitude': 5.43,
-		'b_v': 1.7,
-		'constell': 'Cam',
-		'desigNo': '17',
-		'bsNo': '1802',
+		'b_v': 0.25,
+		'constell': 'Ori',
+		'desigNo': '16',
+		'bsNo': '1672',
+		'main': false,
+		'serialNo': 1370,
+		'label': {
+			'vtr': {
+				'x': - 0.7166,
+				'y': 0.6967,
+				'z': - 0.0341
+			},
+			'orthogVtr': {
+				'x': - 0.6645,
+				'y': - 0.6967,
+				'z': - 0.2703
+			},
+			'minZoom': 5.1829
+		}
+	},
+	{
+		'longitude': 41.31,
+		'latitude': 44.37,
+		'magnitude': 5.43,
+		'b_v': 0.9,
+		'constell': 'Per',
+		'desigNo': '14',
+		'bsNo': '800',
 		'main': false,
 		'serialNo': 1371,
 		'label': {
 			'vtr': {
-				'x': - 0.2788,
-				'y': - 0.4183,
-				'z': - 0.8645
+				'x': 0.545,
+				'y': 0.1395,
+				'z': 0.8268
 			},
 			'orthogVtr': {
-				'x': 0.9587,
-				'y': - 0.1733,
-				'z': - 0.2254
+				'x': - 0.644,
+				'y': 0.7011,
+				'z': 0.3062
 			},
 			'minZoom': 5.1829
 		}
@@ -37647,14 +37647,14 @@ let allStars =
 		'serialNo': 1372,
 		'label': {
 			'vtr': {
-				'x': - 0.9337,
-				'y': 0.3387,
-				'z': - 0.1157
+				'x': 0.9309,
+				'y': - 0.2333,
+				'z': 0.281
 			},
 			'orthogVtr': {
-				'x': 0.0775,
-				'y': 0.507,
-				'z': 0.8585
+				'x': 0.1061,
+				'y': - 0.5633,
+				'z': - 0.8194
 			},
 			'minZoom': 5.1829
 		}
@@ -37684,49 +37684,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 102.3,
-		'latitude': 79.54,
+		'longitude': 79.95,
+		'latitude': - 50.59,
 		'magnitude': 5.44,
-		'b_v': 0.53,
-		'constell': '',
+		'b_v': 0.52,
+		'letter': 'zeta',
+		'constell': 'Pic',
 		'desigNo': '',
-		'bsNo': '2401',
+		'bsNo': '1767',
 		'main': false,
 		'serialNo': 1374,
 		'label': {
 			'vtr': {
-				'x': 0.977,
-				'y': 0,
-				'z': - 0.213
+				'x': 0.2522,
+				'y': - 0.5865,
+				'z': 0.7696
 			},
 			'orthogVtr': {
-				'x': 0.2095,
-				'y': 0.1815,
-				'z': 0.9608
+				'x': 0.9613,
+				'y': 0.243,
+				'z': - 0.1299
 			},
 			'minZoom': 5.2309
 		}
 	},
 	{
-		'longitude': 234.35,
-		'latitude': - 44.45,
+		'longitude': 14.7,
+		'latitude': 29.09,
 		'magnitude': 5.44,
-		'b_v': 1.5,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5784',
+		'b_v': 1.08,
+		'constell': 'Psc',
+		'desigNo': '68',
+		'bsNo': '274',
 		'main': false,
 		'serialNo': 1375,
 		'label': {
 			'vtr': {
-				'x': 0.9069,
-				'y': - 0.2732,
-				'z': 0.3207
+				'x': 0.3406,
+				'y': - 0.1705,
+				'z': 0.9246
 			},
 			'orthogVtr': {
-				'x': 0.0661,
-				'y': - 0.6595,
-				'z': - 0.7488
+				'x': - 0.4117,
+				'y': 0.8571,
+				'z': 0.3097
 			},
 			'minZoom': 5.2309
 		}
@@ -37743,65 +37744,89 @@ let allStars =
 		'serialNo': 1376,
 		'label': {
 			'vtr': {
-				'x': 0.8685,
-				'y': - 0.1952,
-				'z': - 0.4556
+				'x': - 0.6375,
+				'y': - 0.0412,
+				'z': - 0.7693
 			},
 			'orthogVtr': {
-				'x': 0.4773,
-				'y': 0.0809,
-				'z': 0.875
+				'x': 0.7587,
+				'y': - 0.2073,
+				'z': - 0.6176
 			},
 			'minZoom': 5.2309
 		}
 	},
 	{
-		'longitude': 79.95,
-		'latitude': - 50.59,
+		'longitude': 102.3,
+		'latitude': 79.54,
 		'magnitude': 5.44,
-		'b_v': 0.52,
-		'letter': 'zeta',
-		'constell': 'Pic',
+		'b_v': 0.53,
+		'constell': '',
 		'desigNo': '',
-		'bsNo': '1767',
+		'bsNo': '2401',
 		'main': false,
 		'serialNo': 1377,
 		'label': {
 			'vtr': {
-				'x': 0.8581,
-				'y': - 0.243,
-				'z': 0.4524
+				'x': - 0.9174,
+				'y': 0.0354,
+				'z': 0.3964
 			},
 			'orthogVtr': {
-				'x': 0.5014,
-				'y': 0.5865,
-				'z': - 0.6361
+				'x': - 0.3961,
+				'y': - 0.1781,
+				'z': - 0.9008
 			},
 			'minZoom': 5.2309
 		}
 	},
 	{
-		'longitude': 14.7,
-		'latitude': 29.09,
+		'longitude': 234.35,
+		'latitude': - 44.45,
 		'magnitude': 5.44,
-		'b_v': 1.08,
-		'constell': 'Psc',
-		'desigNo': '68',
-		'bsNo': '274',
+		'b_v': 1.5,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5784',
 		'main': false,
 		'serialNo': 1378,
 		'label': {
 			'vtr': {
-				'x': 0.4723,
-				'y': - 0.4855,
-				'z': 0.7357
+				'x': 0.8632,
+				'y': - 0.5048,
+				'z': 0.0097
 			},
 			'orthogVtr': {
-				'x': - 0.25,
-				'y': 0.7266,
-				'z': 0.64
+				'x': - 0.286,
+				'y': - 0.5048,
+				'z': - 0.8145
 			},
 			'minZoom': 5.2309
+		}
+	},
+	{
+		'longitude': 39.95,
+		'latitude': 22.04,
+		'magnitude': 5.45,
+		'b_v': 0.17,
+		'letter': 'nu',
+		'constell': 'Ari',
+		'desigNo': '32',
+		'bsNo': '773',
+		'main': false,
+		'serialNo': 1379,
+		'label': {
+			'vtr': {
+				'x': 0.6421,
+				'y': 0,
+				'z': 0.7666
+			},
+			'orthogVtr': {
+				'x': - 0.2877,
+				'y': 0.9269,
+				'z': 0.241
+			},
+			'minZoom': 5.2793
 		}
 	},
 	{
@@ -37814,42 +37839,17 @@ let allStars =
 		'desigNo': '29',
 		'bsNo': '8591',
 		'main': false,
-		'serialNo': 1379,
-		'label': {
-			'vtr': {
-				'x': - 0.3706,
-				'y': 0.136,
-				'z': - 0.9188
-			},
-			'orthogVtr': {
-				'x': 0.9116,
-				'y': - 0.136,
-				'z': - 0.3879
-			},
-			'minZoom': 5.2793
-		}
-	},
-	{
-		'longitude': 13.91,
-		'latitude': - 69.43,
-		'magnitude': 5.45,
-		'b_v': 1.1,
-		'letter': 'lambda^2',
-		'constell': 'Tuc',
-		'desigNo': '',
-		'bsNo': '270',
-		'main': false,
 		'serialNo': 1380,
 		'label': {
 			'vtr': {
-				'x': 0.4131,
-				'y': 0.0685,
-				'z': 0.9081
+				'x': - 0.9067,
+				'y': 0.1924,
+				'z': - 0.3754
 			},
 			'orthogVtr': {
-				'x': 0.8444,
-				'y': 0.3446,
-				'z': - 0.4101
+				'x': 0.3825,
+				'y': 0,
+				'z': - 0.9239
 			},
 			'minZoom': 5.2793
 		}
@@ -37867,87 +37867,14 @@ let allStars =
 		'serialNo': 1381,
 		'label': {
 			'vtr': {
-				'x': - 0.8993,
-				'y': 0.0817,
-				'z': 0.4297
+				'x': - 0.857,
+				'y': 0.0589,
+				'z': - 0.5119
 			},
 			'orthogVtr': {
-				'x': 0.4299,
-				'y': - 0.0163,
-				'z': 0.9028
-			},
-			'minZoom': 5.2793
-		}
-	},
-	{
-		'longitude': 187.33,
-		'latitude': - 39.14,
-		'magnitude': 5.45,
-		'b_v': - 0.07,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4748',
-		'main': false,
-		'serialNo': 1382,
-		'label': {
-			'vtr': {
-				'x': - 0.6272,
-				'y': 0.7166,
-				'z': - 0.3052
-			},
-			'orthogVtr': {
-				'x': - 0.1217,
-				'y': 0.2968,
-				'z': 0.9471
-			},
-			'minZoom': 5.2793
-		}
-	},
-	{
-		'longitude': 39.95,
-		'latitude': 22.04,
-		'magnitude': 5.45,
-		'b_v': 0.17,
-		'letter': 'nu',
-		'constell': 'Ari',
-		'desigNo': '32',
-		'bsNo': '773',
-		'main': false,
-		'serialNo': 1383,
-		'label': {
-			'vtr': {
-				'x': - 0.2506,
-				'y': - 0.6554,
-				'z': - 0.7125
-			},
-			'orthogVtr': {
-				'x': 0.6575,
-				'y': - 0.6554,
-				'z': 0.3717
-			},
-			'minZoom': 5.2793
-		}
-	},
-	{
-		'longitude': 9.57,
-		'latitude': 35.5,
-		'magnitude': 5.45,
-		'b_v': 0.89,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '157',
-		'main': false,
-		'serialNo': 1384,
-		'label': {
-			'vtr': {
-				'x': - 0.2748,
-				'y': 0.1588,
-				'z': - 0.9483
-			},
-			'orthogVtr': {
-				'x': 0.5292,
-				'y': - 0.7985,
-				'z': - 0.2871
+				'x': - 0.5089,
+				'y': 0.0589,
+				'z': 0.8588
 			},
 			'minZoom': 5.2793
 		}
@@ -37962,17 +37889,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '7228',
 		'main': false,
-		'serialNo': 1385,
+		'serialNo': 1382,
 		'label': {
 			'vtr': {
-				'x': 0.6318,
-				'y': 0,
-				'z': - 0.7752
-			},
-			'orthogVtr': {
 				'x': - 0.775,
 				'y': - 0.0195,
 				'z': - 0.6316
+			},
+			'orthogVtr': {
+				'x': - 0.6318,
+				'y': 0,
+				'z': 0.7752
 			},
 			'minZoom': 5.2793
 		}
@@ -37987,19 +37914,117 @@ let allStars =
 		'desigNo': '16',
 		'bsNo': '8478',
 		'main': false,
+		'serialNo': 1383,
+		'label': {
+			'vtr': {
+				'x': - 0.2479,
+				'y': 0.3389,
+				'z': 0.9076
+			},
+			'orthogVtr': {
+				'x': 0.554,
+				'y': 0.8181,
+				'z': - 0.1542
+			},
+			'minZoom': 5.2793
+		}
+	},
+	{
+		'longitude': 13.91,
+		'latitude': - 69.43,
+		'magnitude': 5.45,
+		'b_v': 1.1,
+		'letter': 'lambda^2',
+		'constell': 'Tuc',
+		'desigNo': '',
+		'bsNo': '270',
+		'main': false,
+		'serialNo': 1384,
+		'label': {
+			'vtr': {
+				'x': 0.5699,
+				'y': 0.1345,
+				'z': 0.8107
+			},
+			'orthogVtr': {
+				'x': 0.7476,
+				'y': 0.3246,
+				'z': - 0.5794
+			},
+			'minZoom': 5.2793
+		}
+	},
+	{
+		'longitude': 9.57,
+		'latitude': 35.5,
+		'magnitude': 5.45,
+		'b_v': 0.89,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '157',
+		'main': false,
+		'serialNo': 1385,
+		'label': {
+			'vtr': {
+				'x': - 0.0513,
+				'y': - 0.1588,
+				'z': - 0.986
+			},
+			'orthogVtr': {
+				'x': 0.5941,
+				'y': - 0.7985,
+				'z': 0.0977
+			},
+			'minZoom': 5.2793
+		}
+	},
+	{
+		'longitude': 187.33,
+		'latitude': - 39.14,
+		'magnitude': 5.45,
+		'b_v': - 0.07,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4748',
+		'main': false,
 		'serialNo': 1386,
 		'label': {
 			'vtr': {
-				'x': - 0.0171,
-				'y': 0.6262,
-				'z': 0.7795
+				'x': - 0.6261,
+				'y': 0.7756,
+				'z': 0.0805
 			},
 			'orthogVtr': {
-				'x': 0.6067,
-				'y': 0.6262,
-				'z': - 0.4898
+				'x': 0.1276,
+				'y': 0,
+				'z': 0.9918
 			},
 			'minZoom': 5.2793
+		}
+	},
+	{
+		'longitude': 86.81,
+		'latitude': 49.83,
+		'magnitude': 5.46,
+		'b_v': 0.03,
+		'letter': 'omicron',
+		'constell': 'Aur',
+		'desigNo': '27',
+		'bsNo': '1971',
+		'main': false,
+		'serialNo': 1387,
+		'label': {
+			'vtr': {
+				'x': 0.8066,
+				'y': 0.3584,
+				'z': 0.4701
+			},
+			'orthogVtr': {
+				'x': - 0.5901,
+				'y': 0.5363,
+				'z': 0.6035
+			},
+			'minZoom': 5.3281
 		}
 	},
 	{
@@ -38012,41 +38037,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3502',
 		'main': false,
-		'serialNo': 1387,
-		'label': {
-			'vtr': {
-				'x': 0.2926,
-				'y': - 0.1758,
-				'z': 0.9399
-			},
-			'orthogVtr': {
-				'x': 0.9483,
-				'y': - 0.0728,
-				'z': - 0.3089
-			},
-			'minZoom': 5.3281
-		}
-	},
-	{
-		'longitude': 191.24,
-		'latitude': - 28.42,
-		'magnitude': 5.46,
-		'b_v': 1.35,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '4839',
-		'main': false,
 		'serialNo': 1388,
 		'label': {
 			'vtr': {
-				'x': 0.1949,
-				'y': 0,
-				'z': 0.9808
+				'x': 0.8775,
+				'y': - 0.1758,
+				'z': 0.4462
 			},
 			'orthogVtr': {
-				'x': 0.4668,
-				'y': - 0.8795,
-				'z': - 0.0928
+				'x': 0.4636,
+				'y': 0.0728,
+				'z': - 0.883
 			},
 			'minZoom': 5.3281
 		}
@@ -38064,39 +38065,38 @@ let allStars =
 		'serialNo': 1389,
 		'label': {
 			'vtr': {
-				'x': 0.4178,
-				'y': - 0.6015,
-				'z': - 0.6809
+				'x': 0.9866,
+				'y': 0.1411,
+				'z': - 0.0813
 			},
 			'orthogVtr': {
-				'x': - 0.8949,
-				'y': - 0.4019,
-				'z': - 0.194
+				'x': 0.0435,
+				'y': - 0.7095,
+				'z': - 0.7033
 			},
 			'minZoom': 0.5
 		}
 	},
 	{
-		'longitude': 86.81,
-		'latitude': 49.83,
+		'longitude': 324.64,
+		'latitude': 19.4,
 		'magnitude': 5.46,
-		'b_v': 0.03,
-		'letter': 'omicron',
-		'constell': 'Aur',
-		'desigNo': '27',
-		'bsNo': '1971',
+		'b_v': 0.32,
+		'constell': 'Peg',
+		'desigNo': '5',
+		'bsNo': '8267',
 		'main': false,
 		'serialNo': 1390,
 		'label': {
 			'vtr': {
-				'x': - 0.9876,
-				'y': 0.1258,
-				'z': 0.0943
+				'x': - 0.5147,
+				'y': - 0.184,
+				'z': 0.8374
 			},
 			'orthogVtr': {
-				'x': - 0.1531,
-				'y': - 0.6327,
-				'z': - 0.7591
+				'x': - 0.3786,
+				'y': 0.9251,
+				'z': - 0.0294
 			},
 			'minZoom': 5.3281
 		}
@@ -38113,38 +38113,14 @@ let allStars =
 		'serialNo': 1391,
 		'label': {
 			'vtr': {
-				'x': - 0.9545,
-				'y': 0.1329,
-				'z': - 0.267
+				'x': - 0.1017,
+				'y': 0.668,
+				'z': - 0.7372
 			},
 			'orthogVtr': {
-				'x': - 0.2852,
-				'y': - 0.668,
-				'z': 0.6873
-			},
-			'minZoom': 5.3281
-		}
-	},
-	{
-		'longitude': 324.64,
-		'latitude': 19.4,
-		'magnitude': 5.46,
-		'b_v': 0.32,
-		'constell': 'Peg',
-		'desigNo': '5',
-		'bsNo': '8267',
-		'main': false,
-		'serialNo': 1392,
-		'label': {
-			'vtr': {
-				'x': 0.0963,
-				'y': 0.7843,
-				'z': - 0.6129
-			},
-			'orthogVtr': {
-				'x': 0.6317,
-				'y': - 0.524,
-				'z': - 0.5713
+				'x': - 0.991,
+				'y': - 0.1329,
+				'z': 0.0164
 			},
 			'minZoom': 5.3281
 		}
@@ -38158,66 +38134,66 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '3821',
 		'main': false,
-		'serialNo': 1393,
+		'serialNo': 1392,
 		'label': {
 			'vtr': {
-				'x': 0.6028,
-				'y': 0,
-				'z': - 0.7979
+				'x': - 0.9362,
+				'y': 0.2676,
+				'z': - 0.2277
 			},
 			'orthogVtr': {
-				'x': - 0.7637,
-				'y': 0.2897,
-				'z': - 0.5769
+				'x': - 0.2647,
+				'y': - 0.1109,
+				'z': 0.9579
 			},
 			'minZoom': 5.3281
 		}
 	},
 	{
-		'longitude': 240.33,
-		'latitude': - 16.58,
+		'longitude': 191.24,
+		'latitude': - 28.42,
+		'magnitude': 5.46,
+		'b_v': 1.35,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '4839',
+		'main': false,
+		'serialNo': 1393,
+		'label': {
+			'vtr': {
+				'x': - 0.2798,
+				'y': 0.7313,
+				'z': 0.622
+			},
+			'orthogVtr': {
+				'x': 0.4214,
+				'y': - 0.4886,
+				'z': 0.764
+			},
+			'minZoom': 5.3281
+		}
+	},
+	{
+		'longitude': 337.42,
+		'latitude': - 39.04,
 		'magnitude': 5.47,
-		'b_v': 0.52,
-		'constell': 'Lib',
-		'desigNo': '49',
-		'bsNo': '5954',
+		'b_v': 0.96,
+		'letter': 'nu',
+		'constell': 'Gru',
+		'desigNo': '',
+		'bsNo': '8552',
 		'main': false,
 		'serialNo': 1394,
 		'label': {
 			'vtr': {
-				'x': 0.8568,
-				'y': - 0.3668,
-				'z': 0.3624
+				'x': - 0.6453,
+				'y': - 0.7618,
+				'z': - 0.0571
 			},
 			'orthogVtr': {
-				'x': - 0.202,
-				'y': - 0.8855,
-				'z': - 0.4185
-			},
-			'minZoom': 5.3774
-		}
-	},
-	{
-		'longitude': 73.67,
-		'latitude': - 74.91,
-		'magnitude': 5.47,
-		'b_v': 1.52,
-		'letter': 'eta',
-		'constell': 'Men',
-		'desigNo': '',
-		'bsNo': '1629',
-		'main': false,
-		'serialNo': 1395,
-		'label': {
-			'vtr': {
-				'x': 0.6471,
-				'y': - 0.1446,
-				'z': 0.7486
-			},
-			'orthogVtr': {
-				'x': 0.7589,
-				'y': 0.2165,
-				'z': - 0.6142
+				'x': - 0.2631,
+				'y': 0.1515,
+				'z': 0.9528
 			},
 			'minZoom': 5.3774
 		}
@@ -38232,7 +38208,7 @@ let allStars =
 		'desigNo': '89',
 		'bsNo': '6685',
 		'main': false,
-		'serialNo': 1396,
+		'serialNo': 1395,
 		'label': {
 			'vtr': {
 				'x': 0.3758,
@@ -38248,6 +38224,79 @@ let allStars =
 		}
 	},
 	{
+		'longitude': 240.33,
+		'latitude': - 16.58,
+		'magnitude': 5.47,
+		'b_v': 0.52,
+		'constell': 'Lib',
+		'desigNo': '49',
+		'bsNo': '5954',
+		'main': false,
+		'serialNo': 1396,
+		'label': {
+			'vtr': {
+				'x': 0.8568,
+				'y': - 0.3668,
+				'z': 0.3624
+			},
+			'orthogVtr': {
+				'x': - 0.202,
+				'y': - 0.8855,
+				'z': - 0.4185
+			},
+			'minZoom': 5.3774
+		}
+	},
+	{
+		'longitude': 119,
+		'latitude': 47.52,
+		'magnitude': 5.47,
+		'b_v': 1.46,
+		'constell': 'Lyn',
+		'desigNo': '26',
+		'bsNo': '3066',
+		'main': false,
+		'serialNo': 1397,
+		'label': {
+			'vtr': {
+				'x': 0.1886,
+				'y': - 0.5615,
+				'z': - 0.8057
+			},
+			'orthogVtr': {
+				'x': 0.9259,
+				'y': 0.3752,
+				'z': - 0.0447
+			},
+			'minZoom': 5.3774
+		}
+	},
+	{
+		'longitude': 73.67,
+		'latitude': - 74.91,
+		'magnitude': 5.47,
+		'b_v': 1.52,
+		'letter': 'eta',
+		'constell': 'Men',
+		'desigNo': '',
+		'bsNo': '1629',
+		'main': false,
+		'serialNo': 1398,
+		'label': {
+			'vtr': {
+				'x': 0.1164,
+				'y': - 0.2405,
+				'z': 0.9636
+			},
+			'orthogVtr': {
+				'x': 0.9905,
+				'y': 0.0996,
+				'z': - 0.0948
+			},
+			'minZoom': 5.3774
+		}
+	},
+	{
 		'longitude': 87.11,
 		'latitude': 17.73,
 		'magnitude': 5.47,
@@ -38256,7 +38305,7 @@ let allStars =
 		'desigNo': '130',
 		'bsNo': '1990',
 		'main': false,
-		'serialNo': 1397,
+		'serialNo': 1399,
 		'label': {
 			'vtr': {
 				'x': - 0.5421,
@@ -38272,74 +38321,25 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 119,
-		'latitude': 47.52,
-		'magnitude': 5.47,
-		'b_v': 1.46,
-		'constell': 'Lyn',
-		'desigNo': '26',
-		'bsNo': '3066',
-		'main': false,
-		'serialNo': 1398,
-		'label': {
-			'vtr': {
-				'x': 0.6712,
-				'y': - 0.2584,
-				'z': - 0.6948
-			},
-			'orthogVtr': {
-				'x': 0.665,
-				'y': 0.6239,
-				'z': 0.4104
-			},
-			'minZoom': 5.3774
-		}
-	},
-	{
-		'longitude': 337.42,
-		'latitude': - 39.04,
-		'magnitude': 5.47,
-		'b_v': 0.96,
-		'letter': 'nu',
-		'constell': 'Gru',
-		'desigNo': '',
-		'bsNo': '8552',
-		'main': false,
-		'serialNo': 1399,
-		'label': {
-			'vtr': {
-				'x': - 0.384,
-				'y': 0,
-				'z': 0.9233
-			},
-			'orthogVtr': {
-				'x': 0.5816,
-				'y': 0.7767,
-				'z': 0.2419
-			},
-			'minZoom': 5.3774
-		}
-	},
-	{
-		'longitude': 222.97,
-		'latitude': 59.22,
+		'longitude': 321.29,
+		'latitude': - 12.8,
 		'magnitude': 5.48,
-		'b_v': 1.37,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5552',
+		'b_v': 0.3,
+		'constell': 'Aqr',
+		'desigNo': '18',
+		'bsNo': '8187',
 		'main': false,
 		'serialNo': 1400,
 		'label': {
 			'vtr': {
-				'x': - 0.3892,
-				'y': 0.1958,
-				'z': - 0.9001
+				'x': 0.1729,
+				'y': 0.9751,
+				'z': 0.1386
 			},
 			'orthogVtr': {
-				'x': 0.8416,
-				'y': 0.4728,
-				'z': - 0.261
+				'x': 0.6254,
+				'y': 0,
+				'z': - 0.7803
 			},
 			'minZoom': 5.4272
 		}
@@ -38357,14 +38357,14 @@ let allStars =
 		'serialNo': 1401,
 		'label': {
 			'vtr': {
-				'x': 0.2707,
-				'y': 0.8148,
-				'z': 0.5126
+				'x': - 0.7143,
+				'y': 0.1912,
+				'z': - 0.6732
 			},
 			'orthogVtr': {
-				'x': 0.661,
-				'y': - 0.5445,
-				'z': 0.5164
+				'x': - 0.0028,
+				'y': 0.9612,
+				'z': 0.276
 			},
 			'minZoom': 5.4272
 		}
@@ -38382,40 +38382,64 @@ let allStars =
 		'serialNo': 1402,
 		'label': {
 			'vtr': {
-				'x': - 0.8877,
-				'y': 0,
-				'z': - 0.4604
+				'x': - 0.7836,
+				'y': 0.0478,
+				'z': - 0.6194
 			},
 			'orthogVtr': {
-				'x': 0.4463,
-				'y': 0.2448,
-				'z': - 0.8607
+				'x': 0.611,
+				'y': 0.2401,
+				'z': - 0.7544
 			},
 			'minZoom': 5.4272
 		}
 	},
 	{
-		'longitude': 321.29,
-		'latitude': - 12.8,
+		'longitude': 222.97,
+		'latitude': 59.22,
 		'magnitude': 5.48,
-		'b_v': 0.3,
-		'constell': 'Aqr',
-		'desigNo': '18',
-		'bsNo': '8187',
+		'b_v': 1.37,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5552',
 		'main': false,
 		'serialNo': 1403,
 		'label': {
 			'vtr': {
-				'x': 0.616,
-				'y': 0.5418,
-				'z': - 0.5718
+				'x': - 0.6286,
+				'y': - 0.5117,
+				'z': 0.5856
 			},
 			'orthogVtr': {
-				'x': 0.2037,
-				'y': - 0.8108,
-				'z': - 0.5487
+				'x': - 0.6816,
+				'y': 0,
+				'z': - 0.7317
 			},
 			'minZoom': 5.4272
+		}
+	},
+	{
+		'longitude': 357.21,
+		'latitude': - 2.66,
+		'magnitude': 5.49,
+		'b_v': 0.94,
+		'constell': 'Psc',
+		'desigNo': '20',
+		'bsNo': '9012',
+		'main': false,
+		'serialNo': 1404,
+		'label': {
+			'vtr': {
+				'x': 0.0656,
+				'y': 0.8306,
+				'z': - 0.553
+			},
+			'orthogVtr': {
+				'x': 0.0147,
+				'y': - 0.555,
+				'z': - 0.8317
+			},
+			'minZoom': 5.4774
 		}
 	},
 	{
@@ -38427,17 +38451,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '881',
 		'main': false,
-		'serialNo': 1404,
+		'serialNo': 1405,
 		'label': {
 			'vtr': {
-				'x': - 0.8984,
-				'y': 0.1685,
-				'z': 0.4056
+				'x': 0.733,
+				'y': 0,
+				'z': 0.6802
 			},
 			'orthogVtr': {
-				'x': - 0.4213,
-				'y': - 0.0698,
-				'z': - 0.9042
+				'x': - 0.6688,
+				'y': 0.1824,
+				'z': 0.7207
 			},
 			'minZoom': 5.4774
 		}
@@ -38451,43 +38475,43 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '2180',
 		'main': false,
-		'serialNo': 1405,
+		'serialNo': 1406,
 		'label': {
 			'vtr': {
-				'x': - 0.695,
-				'y': - 0.6536,
-				'z': 0.2995
+				'x': - 0.5416,
+				'y': - 0.7686,
+				'z': 0.3405
 			},
 			'orthogVtr': {
-				'x': 0.7179,
-				'y': - 0.6536,
-				'z': 0.2396
+				'x': 0.8397,
+				'y': - 0.5135,
+				'z': 0.1765
 			},
 			'minZoom': 5.4774
 		}
 	},
 	{
-		'longitude': 357.21,
-		'latitude': - 2.66,
-		'magnitude': 5.49,
-		'b_v': 0.94,
-		'constell': 'Psc',
-		'desigNo': '20',
-		'bsNo': '9012',
+		'longitude': 161.84,
+		'latitude': 18.8,
+		'magnitude': 5.5,
+		'b_v': 1.13,
+		'constell': 'Leo',
+		'desigNo': '51',
+		'bsNo': '4208',
 		'main': false,
-		'serialNo': 1406,
+		'serialNo': 1407,
 		'label': {
 			'vtr': {
-				'x': - 0.055,
-				'y': - 0.9797,
-				'z': 0.1926
+				'x': 0.3117,
+				'y': 0,
+				'z': - 0.9502
 			},
 			'orthogVtr': {
-				'x': - 0.0387,
-				'y': 0.1949,
-				'z': 0.9801
+				'x': 0.3062,
+				'y': 0.9466,
+				'z': 0.1004
 			},
-			'minZoom': 5.4774
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38500,114 +38524,17 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '8862',
 		'main': false,
-		'serialNo': 1407,
-		'label': {
-			'vtr': {
-				'x': 0.9648,
-				'y': 0.0421,
-				'z': - 0.2594
-			},
-			'orthogVtr': {
-				'x': - 0.2589,
-				'y': - 0.0174,
-				'z': - 0.9657
-			},
-			'minZoom': 5.5281
-		}
-	},
-	{
-		'longitude': 296.11,
-		'latitude': 25.81,
-		'magnitude': 5.5,
-		'b_v': 0.94,
-		'constell': 'Vul',
-		'desigNo': '10',
-		'bsNo': '7506',
-		'main': false,
 		'serialNo': 1408,
 		'label': {
 			'vtr': {
-				'x': 0.1916,
-				'y': - 0.9002,
-				'z': 0.391
+				'x': 0.8958,
+				'y': 0.0379,
+				'z': - 0.4429
 			},
 			'orthogVtr': {
-				'x': - 0.898,
-				'y': 0,
-				'z': 0.4401
-			},
-			'minZoom': 5.5281
-		}
-	},
-	{
-		'longitude': 204.4,
-		'latitude': 71.15,
-		'magnitude': 5.5,
-		'b_v': 1.22,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '5139',
-		'main': false,
-		'serialNo': 1409,
-		'label': {
-			'vtr': {
-				'x': 0.3173,
-				'y': 0.2285,
-				'z': - 0.9204
-			},
-			'orthogVtr': {
-				'x': 0.9015,
-				'y': 0.2285,
-				'z': 0.3675
-			},
-			'minZoom': 5.5281
-		}
-	},
-	{
-		'longitude': 161.84,
-		'latitude': 18.8,
-		'magnitude': 5.5,
-		'b_v': 1.13,
-		'constell': 'Leo',
-		'desigNo': '51',
-		'bsNo': '4208',
-		'main': false,
-		'serialNo': 1410,
-		'label': {
-			'vtr': {
-				'x': 0.4051,
-				'y': 0.3623,
-				'z': - 0.8394
-			},
-			'orthogVtr': {
-				'x': 0.1636,
-				'y': 0.8746,
-				'z': 0.4564
-			},
-			'minZoom': 5.5281
-		}
-	},
-	{
-		'longitude': 15.82,
-		'latitude': - 31.46,
-		'magnitude': 5.5,
-		'b_v': 0.08,
-		'letter': 'sigma',
-		'constell': 'Scl',
-		'desigNo': '',
-		'bsNo': '293',
-		'main': false,
-		'serialNo': 1411,
-		'label': {
-			'vtr': {
-				'x': - 0.1623,
-				'y': - 0.6032,
-				'z': 0.7809
-			},
-			'orthogVtr': {
-				'x': 0.5478,
-				'y': 0.6032,
-				'z': 0.5797
+				'x': - 0.4422,
+				'y': - 0.0253,
+				'z': - 0.8966
 			},
 			'minZoom': 5.5281
 		}
@@ -38621,7 +38548,7 @@ let allStars =
 		'desigNo': '94',
 		'bsNo': '414',
 		'main': false,
-		'serialNo': 1412,
+		'serialNo': 1409,
 		'label': {
 			'vtr': {
 				'x': - 0.4809,
@@ -38637,27 +38564,76 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 62.55,
-		'latitude': 19.65,
-		'magnitude': 5.51,
-		'b_v': 1.08,
-		'constell': 'Tau',
-		'desigNo': '43',
-		'bsNo': '1283',
+		'longitude': 15.82,
+		'latitude': - 31.46,
+		'magnitude': 5.5,
+		'b_v': 0.08,
+		'letter': 'sigma',
+		'constell': 'Scl',
+		'desigNo': '',
+		'bsNo': '293',
 		'main': false,
-		'serialNo': 1413,
+		'serialNo': 1410,
 		'label': {
 			'vtr': {
-				'x': 0.8874,
-				'y': 0,
-				'z': 0.461
+				'x': - 0.1623,
+				'y': - 0.6032,
+				'z': 0.7809
 			},
 			'orthogVtr': {
-				'x': - 0.155,
-				'y': 0.9418,
-				'z': 0.2984
+				'x': 0.5478,
+				'y': 0.6032,
+				'z': 0.5797
 			},
-			'minZoom': 5.5793
+			'minZoom': 5.5281
+		}
+	},
+	{
+		'longitude': 296.11,
+		'latitude': 25.81,
+		'magnitude': 5.5,
+		'b_v': 0.94,
+		'constell': 'Vul',
+		'desigNo': '10',
+		'bsNo': '7506',
+		'main': false,
+		'serialNo': 1411,
+		'label': {
+			'vtr': {
+				'x': - 0.3396,
+				'y': - 0.7485,
+				'z': 0.5696
+			},
+			'orthogVtr': {
+				'x': - 0.8531,
+				'y': 0.5001,
+				'z': 0.1487
+			},
+			'minZoom': 5.5281
+		}
+	},
+	{
+		'longitude': 204.4,
+		'latitude': 71.15,
+		'magnitude': 5.5,
+		'b_v': 1.22,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '5139',
+		'main': false,
+		'serialNo': 1412,
+		'label': {
+			'vtr': {
+				'x': - 0.0518,
+				'y': 0.1236,
+				'z': - 0.991
+			},
+			'orthogVtr': {
+				'x': 0.9543,
+				'y': 0.2985,
+				'z': - 0.0127
+			},
+			'minZoom': 5.5281
 		}
 	},
 	{
@@ -38669,17 +38645,17 @@ let allStars =
 		'desigNo': '67',
 		'bsNo': '666',
 		'main': false,
-		'serialNo': 1414,
+		'serialNo': 1413,
 		'label': {
 			'vtr': {
-				'x': 0.4199,
-				'y': - 0.5522,
-				'z': 0.7203
+				'x': 0.1324,
+				'y': - 0.9182,
+				'z': 0.3733
 			},
 			'orthogVtr': {
-				'x': 0.3901,
-				'y': 0.8264,
-				'z': 0.4061
+				'x': 0.5576,
+				'y': 0.3803,
+				'z': 0.7378
 			},
 			'minZoom': 5.5793
 		}
@@ -38694,7 +38670,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '939',
 		'main': false,
-		'serialNo': 1415,
+		'serialNo': 1414,
 		'label': {
 			'vtr': {
 				'x': 0.5129,
@@ -38710,26 +38686,50 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 328.06,
-		'latitude': - 69.55,
+		'longitude': 62.55,
+		'latitude': 19.65,
+		'magnitude': 5.51,
+		'b_v': 1.08,
+		'constell': 'Tau',
+		'desigNo': '43',
+		'bsNo': '1283',
+		'main': false,
+		'serialNo': 1415,
+		'label': {
+			'vtr': {
+				'x': - 0.4828,
+				'y': 0.8701,
+				'z': 0.0993
+			},
+			'orthogVtr': {
+				'x': - 0.7605,
+				'y': - 0.3604,
+				'z': - 0.5401
+			},
+			'minZoom': 5.5793
+		}
+	},
+	{
+		'longitude': 154.73,
+		'latitude': - 29.08,
 		'magnitude': 5.52,
-		'b_v': 1.38,
-		'letter': 'omicron',
-		'constell': 'Ind',
+		'b_v': 0.28,
+		'letter': 'AG',
+		'constell': 'Ant',
 		'desigNo': '',
-		'bsNo': '8333',
+		'bsNo': '4049',
 		'main': false,
 		'serialNo': 1416,
 		'label': {
 			'vtr': {
-				'x': 0.529,
-				'y': 0,
-				'z': - 0.8486
+				'x': 0.5626,
+				'y': - 0.3344,
+				'z': - 0.7561
 			},
 			'orthogVtr': {
-				'x': - 0.7951,
-				'y': - 0.3494,
-				'z': - 0.4957
+				'x': - 0.2427,
+				'y': 0.8074,
+				'z': - 0.5377
 			},
 			'minZoom': 5.6309
 		}
@@ -38747,65 +38747,41 @@ let allStars =
 		'serialNo': 1417,
 		'label': {
 			'vtr': {
-				'x': 0.4624,
-				'y': 0.5363,
-				'z': 0.7062
+				'x': 0.6835,
+				'y': 0,
+				'z': 0.7299
 			},
 			'orthogVtr': {
-				'x': - 0.5384,
-				'y': 0.8026,
-				'z': - 0.257
+				'x': - 0.1908,
+				'y': 0.9652,
+				'z': 0.1786
 			},
 			'minZoom': 5.6309
 		}
 	},
 	{
-		'longitude': 154.73,
-		'latitude': - 29.08,
+		'longitude': 328.06,
+		'latitude': - 69.55,
 		'magnitude': 5.52,
-		'b_v': 0.28,
-		'letter': 'AG',
-		'constell': 'Ant',
+		'b_v': 1.38,
+		'letter': 'omicron',
+		'constell': 'Ind',
 		'desigNo': '',
-		'bsNo': '4049',
+		'bsNo': '8333',
 		'main': false,
 		'serialNo': 1418,
 		'label': {
 			'vtr': {
-				'x': - 0.5694,
-				'y': 0.8074,
-				'z': 0.1544
+				'x': - 0.7951,
+				'y': - 0.3494,
+				'z': - 0.4957
 			},
 			'orthogVtr': {
-				'x': - 0.2262,
-				'y': - 0.3344,
-				'z': 0.9149
+				'x': - 0.529,
+				'y': 0,
+				'z': 0.8486
 			},
 			'minZoom': 5.6309
-		}
-	},
-	{
-		'longitude': 179.14,
-		'latitude': 15.55,
-		'magnitude': 5.53,
-		'b_v': 0.12,
-		'constell': 'Leo',
-		'desigNo': '95',
-		'bsNo': '4564',
-		'main': false,
-		'serialNo': 1419,
-		'label': {
-			'vtr': {
-				'x': - 0.067,
-				'y': - 0.1879,
-				'z': 0.9799
-			},
-			'orthogVtr': {
-				'x': - 0.26,
-				'y': - 0.9449,
-				'z': - 0.199
-			},
-			'minZoom': 5.683
 		}
 	},
 	{
@@ -38817,17 +38793,41 @@ let allStars =
 		'desigNo': '49',
 		'bsNo': '7921',
 		'main': false,
+		'serialNo': 1419,
+		'label': {
+			'vtr': {
+				'x': - 0.836,
+				'y': 0.3232,
+				'z': 0.4433
+			},
+			'orthogVtr': {
+				'x': - 0.0296,
+				'y': 0.7803,
+				'z': - 0.6247
+			},
+			'minZoom': 5.683
+		}
+	},
+	{
+		'longitude': 179.14,
+		'latitude': 15.55,
+		'magnitude': 5.53,
+		'b_v': 0.12,
+		'constell': 'Leo',
+		'desigNo': '95',
+		'bsNo': '4564',
+		'main': false,
 		'serialNo': 1420,
 		'label': {
 			'vtr': {
-				'x': - 0.8142,
-				'y': 0.1648,
-				'z': 0.5567
+				'x': 0.0376,
+				'y': 0.1879,
+				'z': 0.9815
 			},
 			'orthogVtr': {
-				'x': - 0.1921,
-				'y': 0.8284,
-				'z': - 0.5262
+				'x': - 0.2658,
+				'y': - 0.9449,
+				'z': 0.1911
 			},
 			'minZoom': 5.683
 		}
@@ -38869,14 +38869,14 @@ let allStars =
 		'serialNo': 1422,
 		'label': {
 			'vtr': {
-				'x': - 0.0772,
-				'y': - 0.9513,
-				'z': - 0.2984
+				'x': - 0.1019,
+				'y': 0.97,
+				'z': 0.2209
 			},
 			'orthogVtr': {
-				'x': 0.9105,
-				'y': - 0.1892,
-				'z': 0.3677
+				'x': - 0.9081,
+				'y': 0,
+				'z': - 0.4188
 			},
 			'minZoom': 5.9508
 		}
@@ -38894,14 +38894,14 @@ let allStars =
 		'serialNo': 1423,
 		'label': {
 			'vtr': {
-				'x': - 0.2592,
-				'y': 0.3898,
-				'z': - 0.8837
+				'x': - 0.4398,
+				'y': 0.3315,
+				'z': - 0.8347
 			},
 			'orthogVtr': {
-				'x': - 0.9514,
-				'y': - 0.2605,
-				'z': 0.1641
+				'x': - 0.8826,
+				'y': - 0.3315,
+				'z': 0.3334
 			},
 			'minZoom': 6.0059
 		}
@@ -38918,14 +38918,14 @@ let allStars =
 		'serialNo': 1424,
 		'label': {
 			'vtr': {
-				'x': 0.6564,
-				'y': - 0.6293,
-				'z': 0.4161
+				'x': 0.5415,
+				'y': 0.3784,
+				'z': - 0.7507
 			},
 			'orthogVtr': {
-				'x': - 0.6826,
-				'y': - 0.2606,
-				'z': 0.6827
+				'x': 0.777,
+				'y': - 0.5663,
+				'z': 0.2749
 			},
 			'minZoom': 6.0614
 		}
@@ -38943,14 +38943,14 @@ let allStars =
 		'serialNo': 1425,
 		'label': {
 			'vtr': {
-				'x': 0.7161,
-				'y': - 0.5548,
-				'z': - 0.4236
+				'x': 0.603,
+				'y': - 0.7061,
+				'z': - 0.3713
 			},
 			'orthogVtr': {
-				'x': - 0.5093,
-				'y': - 0.8303,
-				'z': 0.2265
+				'x': - 0.6392,
+				'y': - 0.7061,
+				'z': 0.3048
 			},
 			'minZoom': 6.2313
 		}
@@ -38967,14 +38967,14 @@ let allStars =
 		'serialNo': 1426,
 		'label': {
 			'vtr': {
-				'x': - 0.0634,
-				'y': - 0.9388,
-				'z': - 0.3385
+				'x': 0.1172,
+				'y': - 0.9572,
+				'z': - 0.2646
 			},
 			'orthogVtr': {
-				'x': 0.9196,
-				'y': - 0.1867,
-				'z': 0.3456
+				'x': 0.9143,
+				'y': 0,
+				'z': 0.405
 			},
 			'minZoom': 6.2889
 		}
@@ -38992,14 +38992,14 @@ let allStars =
 		'serialNo': 1427,
 		'label': {
 			'vtr': {
-				'x': - 0.2132,
-				'y': 0.1605,
-				'z': 0.9637
+				'x': - 0.5265,
+				'y': 0,
+				'z': - 0.8502
 			},
 			'orthogVtr': {
-				'x': 0.9578,
-				'y': - 0.1605,
-				'z': 0.2386
+				'x': - 0.828,
+				'y': 0.227,
+				'z': 0.5128
 			},
 			'minZoom': 6.5853
 		}
@@ -39041,40 +39041,16 @@ let allStars =
 		'serialNo': 1429,
 		'label': {
 			'vtr': {
-				'x': 0.3554,
-				'y': - 0.8419,
-				'z': 0.4061
+				'x': 0.1666,
+				'y': - 0.8937,
+				'z': 0.4165
 			},
 			'orthogVtr': {
-				'x': - 0.9326,
-				'y': - 0.3487,
-				'z': 0.0931
+				'x': - 0.984,
+				'y': - 0.1778,
+				'z': 0.0121
 			},
 			'minZoom': 6.8324
-		}
-	},
-	{
-		'longitude': 328.87,
-		'latitude': 56.69,
-		'magnitude': 5.74,
-		'b_v': 0.66,
-		'constell': 'Cep',
-		'desigNo': '13',
-		'bsNo': '8371',
-		'main': false,
-		'serialNo': 1430,
-		'label': {
-			'vtr': {
-				'x': 0.1403,
-				'y': - 0.3883,
-				'z': 0.9108
-			},
-			'orthogVtr': {
-				'x': - 0.8714,
-				'y': 0.3883,
-				'z': 0.2998
-			},
-			'minZoom': 6.8957
 		}
 	},
 	{
@@ -39087,7 +39063,7 @@ let allStars =
 		'desigNo': '',
 		'bsNo': '5134',
 		'main': false,
-		'serialNo': 1431,
+		'serialNo': 1430,
 		'label': {
 			'vtr': {
 				'x': - 0.1291,
@@ -39098,6 +39074,30 @@ let allStars =
 				'x': - 0.8037,
 				'y': 0.5934,
 				'z': - 0.0438
+			},
+			'minZoom': 6.8957
+		}
+	},
+	{
+		'longitude': 328.87,
+		'latitude': 56.69,
+		'magnitude': 5.74,
+		'b_v': 0.66,
+		'constell': 'Cep',
+		'desigNo': '13',
+		'bsNo': '8371',
+		'main': false,
+		'serialNo': 1431,
+		'label': {
+			'vtr': {
+				'x': - 0.2039,
+				'y': - 0.2102,
+				'z': 0.9562
+			},
+			'orthogVtr': {
+				'x': - 0.8588,
+				'y': 0.5074,
+				'z': - 0.0716
 			},
 			'minZoom': 6.8957
 		}
@@ -39138,14 +39138,14 @@ let allStars =
 		'serialNo': 1433,
 		'label': {
 			'vtr': {
-				'x': - 0.2442,
-				'y': 0.8433,
-				'z': 0.4787
+				'x': 0.1288,
+				'y': 0.9128,
+				'z': 0.3875
 			},
 			'orthogVtr': {
-				'x': - 0.926,
-				'y': - 0.3493,
-				'z': 0.143
+				'x': - 0.949,
+				'y': 0,
+				'z': 0.3153
 			},
 			'minZoom': 7.6309
 		}
@@ -39162,14 +39162,14 @@ let allStars =
 		'serialNo': 1434,
 		'label': {
 			'vtr': {
-				'x': - 0.8321,
-				'y': 0.2895,
-				'z': - 0.4732
+				'x': - 0.4369,
+				'y': 0.1741,
+				'z': - 0.8825
 			},
 			'orthogVtr': {
-				'x': 0.4589,
-				'y': - 0.1199,
-				'z': - 0.8804
+				'x': 0.8438,
+				'y': - 0.2605,
+				'z': - 0.4691
 			},
 			'minZoom': 7.7015
 		}
@@ -39210,14 +39210,14 @@ let allStars =
 		'serialNo': 1436,
 		'label': {
 			'vtr': {
-				'x': - 0.1569,
-				'y': - 0.5001,
-				'z': 0.8516
+				'x': 0.3208,
+				'y': 0.3929,
+				'z': - 0.8618
 			},
 			'orthogVtr': {
-				'x': - 0.8552,
-				'y': 0.5001,
-				'z': 0.1361
+				'x': 0.8082,
+				'y': - 0.588,
+				'z': 0.0327
 			},
 			'minZoom': 8.4445
 		}
@@ -39259,14 +39259,14 @@ let allStars =
 		'serialNo': 1438,
 		'label': {
 			'vtr': {
-				'x': 0.9428,
-				'y': 0.2613,
-				'z': - 0.2072
+				'x': 0.8377,
+				'y': 0.1082,
+				'z': 0.5353
 			},
 			'orthogVtr': {
-				'x': - 0.2419,
-				'y': 0.1082,
-				'z': - 0.9642
+				'x': 0.4956,
+				'y': 0.2613,
+				'z': - 0.8283
 			},
 			'minZoom': 8.6811
 		}
@@ -39283,14 +39283,14 @@ let allStars =
 		'serialNo': 1439,
 		'label': {
 			'vtr': {
-				'x': 0.8843,
-				'y': 0,
-				'z': 0.4668
+				'x': 0.8434,
+				'y': 0.1883,
+				'z': 0.5031
 			},
 			'orthogVtr': {
-				'x': - 0.1225,
-				'y': 0.965,
-				'z': 0.232
+				'x': - 0.2927,
+				'y': 0.9464,
+				'z': 0.1365
 			},
 			'minZoom': 8.9243
 		}
@@ -39307,14 +39307,14 @@ let allStars =
 		'serialNo': 1440,
 		'label': {
 			'vtr': {
-				'x': 0.6613,
-				'y': - 0.7312,
-				'z': - 0.1675
+				'x': 0.6024,
+				'y': - 0.4397,
+				'z': - 0.6661
 			},
 			'orthogVtr': {
-				'x': - 0.0947,
-				'y': - 0.3029,
-				'z': 0.9483
+				'x': 0.2887,
+				'y': - 0.6581,
+				'z': 0.6954
 			},
 			'minZoom': 9.0069
 		}
@@ -39355,14 +39355,14 @@ let allStars =
 		'serialNo': 1442,
 		'label': {
 			'vtr': {
-				'x': 0.8257,
-				'y': - 0.5435,
-				'z': - 0.1509
+				'x': 0.6123,
+				'y': - 0.6411,
+				'z': - 0.4626
 			},
 			'orthogVtr': {
-				'x': 0.3934,
-				'y': 0.3632,
-				'z': 0.8446
+				'x': 0.6795,
+				'y': 0.1275,
+				'z': 0.7225
 			},
 			'minZoom': 9.5187
 		}
@@ -39380,14 +39380,14 @@ let allStars =
 		'serialNo': 1443,
 		'label': {
 			'vtr': {
-				'x': 0.0834,
-				'y': 0.5512,
-				'z': - 0.8302
+				'x': 0.2163,
+				'y': - 0.3796,
+				'z': - 0.8995
 			},
 			'orthogVtr': {
-				'x': - 0.2045,
-				'y': 0.8249,
-				'z': 0.5271
+				'x': - 0.0443,
+				'y': 0.9165,
+				'z': - 0.3975
 			},
 			'minZoom': 9.6956
 		}
@@ -39404,14 +39404,14 @@ let allStars =
 		'serialNo': 1444,
 		'label': {
 			'vtr': {
-				'x': - 0.3205,
-				'y': - 0.6775,
-				'z': - 0.662
+				'x': 0.0942,
+				'y': 0.4527,
+				'z': 0.8867
 			},
 			'orthogVtr': {
-				'x': - 0.5277,
-				'y': - 0.4527,
-				'z': 0.7188
+				'x': 0.6102,
+				'y': 0.6775,
+				'z': - 0.4107
 			},
 			'minZoom': 10.0595
 		}
@@ -39428,40 +39428,16 @@ let allStars =
 		'serialNo': 1445,
 		'label': {
 			'vtr': {
-				'x': - 0.2405,
+				'x': - 0.0404,
 				'y': - 0.9671,
-				'z': - 0.0836
+				'z': 0.2514
 			},
 			'orthogVtr': {
-				'x': - 0.475,
-				'y': 0.1924,
-				'z': - 0.8587
+				'x': - 0.5309,
+				'y': - 0.1924,
+				'z': - 0.8253
 			},
 			'minZoom': 10.3413
-		}
-	},
-	{
-		'longitude': 84.06,
-		'latitude': - 4.41,
-		'magnitude': 6.24,
-		'b_v': - 0.15,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '1891',
-		'main': false,
-		'serialNo': 1446,
-		'label': {
-			'vtr': {
-				'x': 0.2018,
-				'y': 0.9779,
-				'z': - 0.0548
-			},
-			'orthogVtr': {
-				'x': - 0.974,
-				'y': 0.1945,
-				'z': - 0.1164
-			},
-			'minZoom': 10.9289
 		}
 	},
 	{
@@ -39473,17 +39449,41 @@ let allStars =
 		'desigNo': '9',
 		'bsNo': '7574',
 		'main': false,
+		'serialNo': 1446,
+		'label': {
+			'vtr': {
+				'x': - 0.321,
+				'y': 0.9289,
+				'z': - 0.1847
+			},
+			'orthogVtr': {
+				'x': 0.834,
+				'y': 0.1848,
+				'z': - 0.52
+			},
+			'minZoom': 10.9289
+		}
+	},
+	{
+		'longitude': 84.06,
+		'latitude': - 4.41,
+		'magnitude': 6.24,
+		'b_v': - 0.15,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '1891',
+		'main': false,
 		'serialNo': 1447,
 		'label': {
 			'vtr': {
-				'x': 0.1964,
-				'y': 0.875,
-				'z': - 0.4425
+				'x': 0.388,
+				'y': 0.9211,
+				'z': - 0.0311
 			},
 			'orthogVtr': {
-				'x': 0.8717,
-				'y': - 0.3624,
-				'z': - 0.3297
+				'x': - 0.9159,
+				'y': 0.3816,
+				'z': - 0.1249
 			},
 			'minZoom': 10.9289
 		}
@@ -39513,30 +39513,6 @@ let allStars =
 		}
 	},
 	{
-		'longitude': 352.61,
-		'latitude': - 4.44,
-		'magnitude': 6.26,
-		'b_v': 1.12,
-		'constell': '',
-		'desigNo': '',
-		'bsNo': '8924',
-		'main': false,
-		'serialNo': 1449,
-		'label': {
-			'vtr': {
-				'x': 0.1004,
-				'y': 0.9778,
-				'z': - 0.1837
-			},
-			'orthogVtr': {
-				'x': 0.1112,
-				'y': - 0.1945,
-				'z': - 0.9746
-			},
-			'minZoom': 11.1321
-		}
-	},
-	{
 		'longitude': 315.15,
 		'latitude': - 18.97,
 		'magnitude': 6.26,
@@ -39546,17 +39522,41 @@ let allStars =
 		'desigNo': '20',
 		'bsNo': '8033',
 		'main': false,
+		'serialNo': 1449,
+		'label': {
+			'vtr': {
+				'x': - 0.2305,
+				'y': - 0.9457,
+				'z': - 0.2293
+			},
+			'orthogVtr': {
+				'x': - 0.7053,
+				'y': 0,
+				'z': 0.709
+			},
+			'minZoom': 11.1321
+		}
+	},
+	{
+		'longitude': 352.61,
+		'latitude': - 4.44,
+		'magnitude': 6.26,
+		'b_v': 1.12,
+		'constell': '',
+		'desigNo': '',
+		'bsNo': '8924',
+		'main': false,
 		'serialNo': 1450,
 		'label': {
 			'vtr': {
-				'x': 0.3357,
-				'y': - 0.6687,
-				'z': - 0.6634
+				'x': 0.1201,
+				'y': 0.9211,
+				'z': - 0.3703
 			},
 			'orthogVtr': {
-				'x': - 0.6617,
-				'y': - 0.6687,
-				'z': 0.3392
+				'x': 0.0895,
+				'y': - 0.3815,
+				'z': - 0.92
 			},
 			'minZoom': 11.1321
 		}
@@ -39573,14 +39573,14 @@ let allStars =
 		'serialNo': 1451,
 		'label': {
 			'vtr': {
-				'x': - 0.7945,
-				'y': - 0.0977,
-				'z': - 0.5993
+				'x': - 0.9089,
+				'y': 0.3541,
+				'z': 0.2202
 			},
 			'orthogVtr': {
-				'x': 0.5623,
-				'y': - 0.4911,
-				'z': - 0.6653
+				'x': - 0.3482,
+				'y': - 0.3541,
+				'z': - 0.868
 			},
 			'minZoom': 11.444
 		}
@@ -39597,14 +39597,14 @@ let allStars =
 		'serialNo': 1452,
 		'label': {
 			'vtr': {
-				'x': - 0.4047,
-				'y': 0.9063,
-				'z': - 0.1213
+				'x': 0.1652,
+				'y': 0.9622,
+				'z': - 0.2166
 			},
 			'orthogVtr': {
-				'x': - 0.9031,
-				'y': - 0.3754,
-				'z': 0.2084
+				'x': - 0.9758,
+				'y': 0.1914,
+				'z': 0.1059
 			},
 			'minZoom': 11.5498
 		}
@@ -39646,14 +39646,14 @@ let allStars =
 		'serialNo': 1454,
 		'label': {
 			'vtr': {
-				'x': 0.8603,
-				'y': 0.188,
-				'z': 0.4738
+				'x': - 0.1159,
+				'y': 0.9639,
+				'z': 0.2397
 			},
 			'orthogVtr': {
-				'x': - 0.2893,
-				'y': 0.9454,
-				'z': 0.1501
+				'x': - 0.9002,
+				'y': 0,
+				'z': - 0.4354
 			},
 			'minZoom': 11.6567
 		}
@@ -39696,14 +39696,14 @@ let allStars =
 		'serialNo': 1456,
 		'label': {
 			'vtr': {
+				'x': 0.1182,
+				'y': 0.1756,
+				'z': 0.9773
+			},
+			'orthogVtr': {
 				'x': 0.905,
 				'y': - 0.424,
 				'z': - 0.0333
-			},
-			'orthogVtr': {
-				'x': - 0.1182,
-				'y': - 0.1756,
-				'z': - 0.9773
 			},
 			'minZoom': 12.6642
 		}
@@ -39720,14 +39720,14 @@ let allStars =
 		'serialNo': 1457,
 		'label': {
 			'vtr': {
-				'x': - 0.8563,
-				'y': 0.2891,
-				'z': - 0.4279
+				'x': 0.6833,
+				'y': - 0.1015,
+				'z': 0.7231
 			},
 			'orthogVtr': {
-				'x': 0.2818,
-				'y': - 0.4327,
-				'z': - 0.8563
+				'x': - 0.5881,
+				'y': 0.5104,
+				'z': 0.6274
 			},
 			'minZoom': 13.019
 		}
@@ -39745,14 +39745,14 @@ let allStars =
 		'serialNo': 1458,
 		'label': {
 			'vtr': {
-				'x': 0.4546,
-				'y': - 0.5549,
-				'z': 0.6967
+				'x': - 0.1816,
+				'y': 0.9227,
+				'z': - 0.3401
 			},
 			'orthogVtr': {
-				'x': 0.3536,
-				'y': 0.8304,
-				'z': 0.4306
+				'x': - 0.5466,
+				'y': - 0.3822,
+				'z': - 0.7451
 			},
 			'minZoom': 13.5075
 		}
@@ -39769,14 +39769,14 @@ let allStars =
 		'serialNo': 1459,
 		'label': {
 			'vtr': {
-				'x': 0.7277,
-				'y': 0.3404,
-				'z': - 0.5956
+				'x': 0.0372,
+				'y': 0.6009,
+				'z': - 0.7985
 			},
 			'orthogVtr': {
-				'x': - 0.6751,
-				'y': 0.5094,
-				'z': - 0.5337
+				'x': - 0.9919,
+				'y': 0.1195,
+				'z': 0.0437
 			},
 			'minZoom': 14.6749
 		}
@@ -39819,14 +39819,14 @@ let allStars =
 		'serialNo': 1461,
 		'label': {
 			'vtr': {
-				'x': 0.8421,
-				'y': 0.166,
-				'z': - 0.5132
+				'x': - 0.4795,
+				'y': - 0.6016,
+				'z': 0.6389
 			},
 			'orthogVtr': {
-				'x': - 0.3972,
-				'y': 0.8345,
-				'z': - 0.3819
+				'x': 0.7981,
+				'y': - 0.6016,
+				'z': 0.0325
 			},
 			'minZoom': 15.2257
 		}
@@ -39844,14 +39844,14 @@ let allStars =
 		'serialNo': 1462,
 		'label': {
 			'vtr': {
+				'x': - 0.6899,
+				'y': 0,
+				'z': - 0.7239
+			},
+			'orthogVtr': {
 				'x': - 0.5531,
 				'y': - 0.6452,
 				'z': 0.5271
-			},
-			'orthogVtr': {
-				'x': 0.6899,
-				'y': 0,
-				'z': 0.7239
 			},
 			'minZoom': 26.9511
 		}
@@ -39869,14 +39869,14 @@ let allStars =
 		'serialNo': 1463,
 		'label': {
 			'vtr': {
-				'x': - 0.4287,
-				'y': 0.4213,
-				'z': - 0.7992
+				'x': 0.5817,
+				'y': - 0.4472,
+				'z': 0.6794
 			},
 			'orthogVtr': {
-				'x': - 0.8264,
-				'y': 0.1745,
-				'z': 0.5353
+				'x': 0.7269,
+				'y': - 0.089,
+				'z': - 0.681
 			},
 			'minZoom': 32.7021
 		}
@@ -39919,14 +39919,14 @@ let allStars =
 		'serialNo': 1465,
 		'label': {
 			'vtr': {
-				'x': - 0.5647,
-				'y': - 0.1913,
-				'z': 0.8028
+				'x': - 0.5002,
+				'y': 0.1913,
+				'z': 0.8445
 			},
 			'orthogVtr': {
-				'x': - 0.0562,
+				'x': - 0.268,
 				'y': - 0.9616,
-				'z': - 0.2686
+				'z': 0.0591
 			},
 			'minZoom': 481.4778
 		}

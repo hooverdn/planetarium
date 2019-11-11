@@ -41,7 +41,8 @@ import {
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 
-let controlsElem = document.getElementById( 'controls' );
+//var document;
+let controlsElem = document ? document.getElementById( 'controls' ) : null;
 function inControlsElem( pageX, pageY ) {
 
 	if ( ! controlsElem ) return false;

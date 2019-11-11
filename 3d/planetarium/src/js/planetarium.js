@@ -50,6 +50,7 @@ const xaxis = Utils.xaxis;
 
 let disableMouseEvents = false;
 
+//var document;
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
 // to help export refresh()
 let refreshObj = { refresh: null };

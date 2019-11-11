@@ -38,7 +38,7 @@ class Controls {
 
 		zoomControl.zoomCallback = function ( scale ) {
 
-			var zoom = scale * ssettings.get( 'view', 'zoom' );
+			let zoom = scale * ssettings.get( 'view', 'zoom' );
 			let min = 1;
 			let max = 100000;
 			zoom = Math.min( max, Math.max( min, zoom ) );

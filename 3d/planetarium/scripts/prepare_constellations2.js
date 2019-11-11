@@ -45,12 +45,8 @@ const fs = require( 'fs' );
 // In order to wait for debugger to attach; Ctrl-D to continue.
 // fs.readFileSync( '/dev/stdin' );
 
-const Canvas = require( 'canvas' );
-StarLabel.createCanvas = function () {
-
-	return new Canvas();
-
-};
+const { createCanvas, loadImage } = require( 'canvas' );
+StarLabel.createCanvas = createCanvas;
 
 const allStars2 = allStars.slice( 0 );
 
