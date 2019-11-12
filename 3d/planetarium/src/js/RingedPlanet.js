@@ -3,7 +3,6 @@ const ringVertexShader = `
 #define STANDARD
 
 varying vec3 vViewPosition;
-varying vec3 vWorldPosition;
 
 #ifndef FLAT_SHADED
 
@@ -63,11 +62,9 @@ void main() {
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
 
-	vViewPosition = - mvPosition.xyz;
+	vViewPosition = mvPosition.xyz;
 
 	#include <worldpos_vertex>
-    vWorldPosition = worldPosition.xyz;
-
 	#include <shadowmap_vertex>
 	#include <fog_vertex>
 
@@ -91,8 +88,6 @@ uniform vec3 emissive;
 uniform float roughness;
 uniform float metalness;
 uniform float opacity;
-varying vec3 vWorldPosition;
-uniform vec3 sunCenter;
 uniform float sunRadius;
 uniform vec3 planetCenter;
 uniform float planetRadius;
@@ -116,9 +111,7 @@ float lightFraction;
 #endif
 
 #ifdef SHINE_BACK
-	uniform vec3 planetCenterLocal;
     uniform vec3 planetColor;
-    uniform float planetAlbedo;
 #endif
 
 varying vec3 vViewPosition;
@@ -279,9 +272,9 @@ void main() {
 	//#include <lights_fragment_begin>
 GeometricContext geometry;
 
-geometry.position = - vViewPosition;
+geometry.position = vViewPosition;
 geometry.normal = normal;
-geometry.viewDir = normalize( vViewPosition );
+geometry.viewDir = - normalize( vViewPosition );
 
 #ifdef CLEARCOAT
 
@@ -305,34 +298,34 @@ IncidentLight directLight;
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
 		#endif
-        //lightFraction = distanceSqFromLine(vWorldPosition, sunCenter,
-        lightFraction = 1.0 - proportionEclipsed(vWorldPosition, sunCenter, sunRadius,
+        lightFraction = 1.0 - proportionEclipsed( geometry.position,
+                                           pointLight.position, sunRadius,
                                            planetCenter, planetRadius);
         directLight.color *= lightFraction;
 		//directLight.color = vec3( 0.0, 1.0, 0.0 );
 		RE_Direct( directLight, geometry, material, reflectedLight );
 
+#ifdef SHINE_BACK
+	    // Treat "shineback" from shadowing planet as a pointlight from
+		// the center of that planet.
+		vec3 toPlanet = planetCenter - geometry.position;
+		float planetDist = length( toPlanet );
+		vec3 toSun = pointLight.position - geometry.position;
+		float sunDist = length( toSun );
+
+		float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
+    	pointLight.position = planetCenter;
+		// the 5M is a fudge factor to make old-moon-in-the-new-moon's-arms
+		// look about right.  The Earth equivalent is barely visible.
+	    pointLight.color = planetColor * ( angle / PI ) *
+						   planetRadius * planetRadius * 150000000.0;
+	    pointLight.distance = 0.0;
+    	pointLight.decay = 1.0;
+		getPointDirectLightIrradiance( pointLight, geometry, directLight );
+		RE_Direct( directLight, geometry, material, reflectedLight );
+#endif
 	}
 
-#ifdef SHINE_BACK
-    // Treat "shineback" from shadowing planet as a pointlight from
-	// the center of that planet.
-	vec3 toPlanet = planetCenter - vWorldPosition;
-	float planetDist = length( toPlanet );
-	vec3 toSun = sunCenter - vWorldPosition;
-	float sunDist = length( toSun );
-
-	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
-    pointLight.position = planetCenterLocal;
-	// XXX: Am putting in planet color because in a way it makes sense
-	// and with  just white it looks too bright, but it doesn't seem
-    // right because the color should include the albedo.
-    pointLight.color = planetColor * planetAlbedo * ( angle / PI );
-    pointLight.distance = 0.0;
-    pointLight.decay = 1.0;
-	getPointDirectLightIrradiance( pointLight, geometry, directLight );
-	RE_Direct( directLight, geometry, material, reflectedLight );
-#endif
 #endif
 
 #if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
@@ -464,7 +457,6 @@ function createRingMaterial( map, alphaMap, color ) {
 			roughness: { value: 1.0 },
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
-			sunCenter: { value: new THREE.Vector3() },
 			sunRadius: { value: 0.0 },
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
@@ -522,10 +514,8 @@ uniform vec3 emissive;
 uniform float roughness;
 uniform float metalness;
 uniform float opacity;
-varying vec3 vWorldPosition;
 uniform vec3 planetNorthPole;
 uniform vec3 planetCenter;
-uniform vec3 sunCenter;
 uniform float ringInnerRadius;
 uniform float ringOuterRadius;
 uniform sampler2D ringAlphaMap;
@@ -618,10 +608,7 @@ float computeLightFraction( in vec3 pole, in vec3 center, in vec3 pos, in vec3 l
     vec3 intersection = linePlaneIntersection( pole, center, pos, lightPos );
     float radius = length( intersection );
     if ( radius < ringInner || radius > ringOuter ) return 1.0;
-    //if ( dot( pole, pos - center ) > radius ) return 1.0;
-	//return 0.0;
     float u = ( radius - ringInner ) / ( ringOuter - ringInner );
-	//return saturate( u / 2.0 );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
 	texelColor = mapTexelToLinear( texelColor );
@@ -656,9 +643,9 @@ void main() {
 	//#include <lights_fragment_begin>
 GeometricContext geometry;
 
-geometry.position = - vViewPosition;
+geometry.position = vViewPosition;
 geometry.normal = normal;
-geometry.viewDir = normalize( vViewPosition );
+geometry.viewDir = - normalize( vViewPosition );
 
 #ifdef CLEARCOAT
 
@@ -682,8 +669,8 @@ IncidentLight directLight;
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
 		#endif
-        lightFraction = computeLightFraction(planetNorthPole, planetCenter, vWorldPosition,
-											 sunCenter, ringInnerRadius, ringOuterRadius );
+        lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
+											 pointLight.position, ringInnerRadius, ringOuterRadius );
         directLight.color *= lightFraction;
 		//directLight.color = vec3( 0.0, 1.0, 0.0 );
 		RE_Direct( directLight, geometry, material, reflectedLight );
@@ -821,7 +808,6 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 			roughness: { value: 1.0 },
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
-			sunCenter: { value: new THREE.Vector3() },
 			planetCenter: { value: new THREE.Vector3() },
 			planetNorthPole: { value: new THREE.Vector3() },
 			ringInnerRadius: { value: 1.0 },
@@ -879,12 +865,9 @@ function createShadowedPlanetMaterial( map, color ) {
 			roughness: { value: 1.0 },
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
-			sunCenter: { value: new THREE.Vector3() },
 			sunRadius: { value: 0.0 },
-			planetCenterLocal: { value: new THREE.Vector3() },
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
-			planetAlbedo: { value: 0.0 },
 			planetColor: { value: color },
 		}
 	] );

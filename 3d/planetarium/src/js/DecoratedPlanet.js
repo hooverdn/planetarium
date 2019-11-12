@@ -47,6 +47,9 @@ import {
 	createRingedPlanetMaterial,
 	createShadowedPlanetMaterial,
 } from './RingedPlanet.js';
+import {
+	createMyStandardMaterial,
+} from './MyStandardMaterial.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -455,7 +458,14 @@ class DecoratedPlanet {
 
 		}
 
-		// position
+		this.updatePosition( unixtime );
+
+	}
+
+	updatePosition( unixtime ) {
+
+		unixtime = unixtime || time.getTime();
+
 		this.planet.getPosition( unixtime, tmp );
 		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
 		this.posGroup.position.multiplyScalar( unit );
@@ -563,215 +573,6 @@ class DecoratedPlanet {
 
 	}
 
-	// loadTextures( loader, textureRecord, ringAlphaMap ) {
-
-	// 	const self = this;
-	// 	if ( textureRecord.normal ) {
-
-	// 		loader.load( textureRecord.normal,
-	// 					 // onload
-	// 					 function ( normalMap ) {
-
-	// 						 self.loadMapTexture( loader, textureRecord,
-	// 											  ringAlphaMap, normalMap );
-
-	// 					 },
-	// 					 function ( progress ) {
-
-	// 						 console.log( 'Loading for ' + self.name +
-	// 									  ', total ' + progress.total +
-	// 									  ', loaded ' + progress.total );
-
-	// 					 },
-	// 					 // onerror
-	// 					 function ( error ) {
-
-	// 						 console.log( 'error loading ' +
-	// 									  textureRecord.normal + ': ' +
-	// 									  JSON.stringify( error ) );
-
-	// 					 }
-	// 				   );
-
-	// 	} else {
-
-	// 		this.loadMapTexture( loader, textureRecord, ringAlphaMap );
-
-	// 	}
-
-	// }
-
-	// loadMapTexture( loader, textureRecord, ringAlphaMap, normalMap ) {
-
-	// 	const self = this;
-	// 	loader.load(
-	// 		textureRecord.path,
-
-	// 		// onload
-	// 		function ( map ) {
-
-	// 			self.textureData = { texture: map,
-	// 								 rotationDegrees: textureRecord.rotationDegrees };
-	// 			self.albedoAdj = textureRecord.albedoAdj;
-
-	// 			let material;
-	// 			if ( self.planet.rings ) {
-
-	// 				material = createRingedPlanetMaterial( map,
-	// 													   new Color( 0xffffff ),
-	// 													   ringAlphaMap,
-	// 													   normalMap );
-
-	// 			} else if ( normalMap ) {
-
-	// 				material = new MeshStandardMaterial( {
-	// 					side: FrontSide,
-	// 					roughness: 1.0,
-	// 					metalness: 0.0,
-	// 					map: map,
-	// 					normalMap: normalMap,
-	// 				} );
-
-	// 			} if ( self.name === 'Earth' || self.name === 'Moon' ) {
-
-	// 				material = createShadowedPlanetMaterial( map, new Color( 0xffffff ) );
-
-	// 			} else {
-
-	// 				material = new MeshStandardMaterial( {
-	// 					side: FrontSide,
-	// 					roughness: 1.0,
-	// 					metalness: 0.0,
-	// 					map: map,
-	// 				} );
-
-	// 			}
-	// 			self.mesh = new Mesh( planetGeom, material );
-	// 			if ( self.planet.rings ) {
-
-	// 				self.mesh.onBeforeRender = function () {
-
-	// 					let ringMeshWorldPosition = new THREE.Vector3();
-	// 					let ringMeshWorldScale = new THREE.Vector3();
-	// 					let lightWorldPosition = new THREE.Vector3();
-
-	// 					return function ( renderer, scene, camera, geometry, material ) {
-
-	// 						if ( self.ringMesh ) {
-
-	// 							self.ringMesh.getWorldPosition( ringMeshWorldPosition );
-	// 							self.ringMesh.getWorldScale( ringMeshWorldScale );
-	// 							material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
-	// 							material.uniforms.ringInnerRadius.value
-	// 								= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
-	// 							material.uniforms.ringOuterRadius.value
-	// 								= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
-
-	// 						}
-
-	// 						if ( planets.sun && planets.sun.mesh ) {
-
-	// 							planets.sun.mesh.getWorldPosition( lightWorldPosition );
-	// 							material.uniforms.sunCenter.value.copy( lightWorldPosition );
-
-	// 						}
-	// 						if ( self.northPole ) {
-
-	// 							material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
-
-	// 						}
-	// 						material.uniformsNeedUpdate = true;
-
-	// 					};
-
-	// 				}();
-
-	// 			} else if ( self.planet.name === 'Earth' ) {
-
-	// 				self.mesh.onBeforeRender = function () {
-
-	// 					let moonMeshWorldPosition = new THREE.Vector3();
-	// 					let moonMeshWorldScale = new THREE.Vector3();
-	// 					let sunWorldPosition = new THREE.Vector3();
-	// 					let sunWorldScale = new THREE.Vector3();
-
-	// 					return function ( renderer, scene, camera, geometry, material ) {
-
-	// 						if ( planets.moon && planets.moon.mesh ) {
-
-	// 							let moonMesh = planets.moon.mesh;
-	// 							moonMesh.getWorldPosition( moonMeshWorldPosition );
-	// 							moonMesh.getWorldScale( moonMeshWorldScale );
-	// 							material.uniforms.planetCenter.value.copy( moonMeshWorldPosition );
-	// 							material.uniforms.planetRadius.value
-	// 								= moonMeshWorldScale.x * moonMesh.geometry.parameters.radius;
-
-	// 						}
-
-	// 						if ( planets.sun && planets.sun.mesh ) {
-
-	// 							let sunMesh = planets.sun.mesh;
-	// 							sunMesh.getWorldPosition( sunWorldPosition );
-	// 							material.uniforms.sunCenter.value.copy( sunWorldPosition );
-	// 							sunMesh.getWorldScale( sunWorldScale );
-	// 							material.uniforms.sunRadius.value =
-	// 								sunWorldScale.x * sunMesh.geometry.parameters.radius;
-
-	// 						}
-	// 						material.uniformsNeedUpdate = true;
-
-	// 					};
-
-	// 				}();
-
-	// 			} else if ( self.planet.name === 'Moon' ) {
-
-	// 				self.mesh.onBeforeRender = function () {
-
-	// 					let earthMeshWorldPosition = new THREE.Vector3();
-	// 					let earthMeshWorldScale = new THREE.Vector3();
-	// 					let sunWorldPosition = new THREE.Vector3();
-	// 					let sunWorldScale = new THREE.Vector3();
-
-	// 					return function ( renderer, scene, camera, geometry, material ) {
-
-	// 						if ( planets.earth && planets.earth.mesh ) {
-
-	// 							let earthMesh = planets.earth.mesh;
-	// 							earthMesh.getWorldPosition( earthMeshWorldPosition );
-	// 							earthMesh.getWorldScale( earthMeshWorldScale );
-	// 							material.uniforms.planetCenter.value.copy( earthMeshWorldPosition );
-	// 							material.uniforms.planetRadius.value
-	// 								= earthMeshWorldScale.x * earthMesh.geometry.parameters.radius;
-
-	// 						}
-
-	// 						if ( planets.sun && planets.sun.mesh ) {
-
-	// 							let sunMesh = planets.sun.mesh;
-	// 							sunMesh.getWorldPosition( sunWorldPosition );
-	// 							material.uniforms.sunCenter.value.copy( sunWorldPosition );
-	// 							sunMesh.getWorldScale( sunWorldScale );
-	// 							material.uniforms.sunRadius.value =
-	// 								sunWorldScale.x * sunMesh.geometry.parameters.radius;
-
-	// 						}
-	// 						material.uniformsNeedUpdate = true;
-
-	// 					};
-
-	// 				}();
-
-	// 			}
-
-	// 			self.mesh.planet = self;
-	// 			self.group.add( self.mesh );
-	// 			self.updateRadius();
-
-	// 		} );
-
-	// }
-
 	createPlanetMesh() {
 
 		let material;
@@ -797,6 +598,7 @@ class DecoratedPlanet {
 				side: FrontSide,
 				roughness: 1.0,
 				metalness: 0.0,
+				diffuse: new THREE.Color( 0xffffff ),
 			} );
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
@@ -863,13 +665,13 @@ class DecoratedPlanet {
 
 			let planetWorldPosition = new THREE.Vector3();
 			let planetWorldScale = new THREE.Vector3();
-			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				if ( self.mesh ) {
 
 					self.mesh.getWorldPosition( planetWorldPosition );
+					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.mesh.getWorldScale( planetWorldScale );
 					material.uniforms.planetCenter.value.copy( planetWorldPosition );
 					// Scale assumed same in all directions, though it actually isn't.
@@ -880,9 +682,6 @@ class DecoratedPlanet {
 					if ( planets.sun && planets.sun.mesh ) {
 
 						let sunMesh = planets.sun.mesh;
-						sunMesh.getWorldPosition( sunWorldPosition );
-
-						material.uniforms.sunCenter.value.copy( sunWorldPosition );
 						sunMesh.getWorldScale( sunWorldScale );
 						material.uniforms.sunRadius.value =
 							sunWorldScale.x * sunMesh.geometry.parameters.radius;
@@ -911,12 +710,14 @@ class DecoratedPlanet {
 			let ringMeshWorldPosition = new THREE.Vector3();
 			let ringMeshWorldScale = new THREE.Vector3();
 			let lightWorldPosition = new THREE.Vector3();
+			let tmp = new THREE.Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				if ( self.ringMesh ) {
 
 					self.ringMesh.getWorldPosition( ringMeshWorldPosition );
+					ringMeshWorldPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.ringMesh.getWorldScale( ringMeshWorldScale );
 					material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
 					material.uniforms.ringInnerRadius.value
@@ -929,12 +730,15 @@ class DecoratedPlanet {
 				if ( planets.sun && planets.sun.mesh ) {
 
 					planets.sun.mesh.getWorldPosition( lightWorldPosition );
-					material.uniforms.sunCenter.value.copy( lightWorldPosition );
 
 				}
 				if ( self.northPole ) {
 
 					material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
+					material.uniforms.planetNorthPole.value.applyMatrix4( camera.matrixWorldInverse );
+					// Subtract position because north pole is a direction.
+					tmp.setFromMatrixPosition( camera.matrixWorldInverse );
+					material.uniforms.planetNorthPole.value.sub( tmp );
 
 				}
 				material.uniformsNeedUpdate = true;
@@ -958,16 +762,16 @@ class DecoratedPlanet {
 		);
 
 		this.mesh = new Mesh( planetGeom, material );
+		let self = this;
 
 		this.mesh.onBeforeRender = function () {
 
 			let shadowingMeshWorldPosition = new THREE.Vector3();
 			let shadowingMeshLocalPosition = new THREE.Vector3();
 			let shadowingMeshWorldScale = new THREE.Vector3();
-			let sunWorldPosition = new THREE.Vector3();
-			let sunLocalPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
 			let shadowName = textureData.shadowingPlanet.toLowerCase();
+			let reduceRadius = shadowName === 'earth' || shadowName === 'moon';
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -975,27 +779,31 @@ class DecoratedPlanet {
 
 				if ( shadowPlanet && shadowPlanet.mesh ) {
 
+					//shadowPlanet.mesh.updateWorldMatrix( true );
+					//shadowPlanet.updatePosition();
 					let shadowingMesh = shadowPlanet.mesh;
 					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
-					shadowingMeshLocalPosition.copy( shadowingMesh.position );
-					shadowingMeshLocalPosition.applyMatrix4(
-						shadowingMesh.modelViewMatrix );
+					shadowingMeshLocalPosition.copy( shadowingMeshWorldPosition );
+					shadowingMeshLocalPosition.applyMatrix4( camera.matrixWorldInverse );
+					// console.log( self.planet.name, shadowName,
+					// 			 'shadowingMeshLocalPosition', shadowingMeshLocalPosition );
 					shadowingMesh.getWorldScale( shadowingMeshWorldScale );
-					material.uniforms.planetCenterLocal.value.copy( shadowingMeshLocalPosition );
-					material.uniforms.planetCenter.value.copy( shadowingMeshWorldPosition );
+					material.uniforms.planetCenter.value.copy( shadowingMeshLocalPosition );
 					material.uniforms.planetRadius.value
-						= shadowingMeshWorldScale.x * shadowingMesh.geometry.parameters.radius;
-					material.uniforms.planetAlbedo.value = shadowPlanet.planet.bondAlbedo;
+						= shadowingMeshWorldScale.x *
+						  shadowingMesh.geometry.parameters.radius;
+					// if ( reduceRadius ) {
+
+					// 	let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+					// 	material.uniforms.planetRadius.value /= sunmoonmag;
+
+					// }
 
 				}
 
 				if ( planets.sun && planets.sun.mesh ) {
 
 					let sunMesh = planets.sun.mesh;
-					sunMesh.getWorldPosition( sunWorldPosition );
-					material.uniforms.sunCenter.value.copy( sunWorldPosition );
-					sunLocalPosition.copy( sunWorldPosition );
-					this.worldToLocal( sunLocalPosition );
 					sunMesh.getWorldScale( sunWorldScale );
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
@@ -1015,12 +823,16 @@ class DecoratedPlanet {
 
 	addMesh( textureData ) {
 
+		// let material = createMyStandardMaterial( loadedTextures[ textureData.path ],
+		// 										 new THREE.Color( this.planet.color ) );
+
 		let material = new MeshStandardMaterial( {
 			side: FrontSide,
 			roughness: 1.0,
 			metalness: 0.0,
 			map: loadedTextures[ textureData.path ],
 			normalMap: loadedTextures[ textureData.normal ],
+			diffuse: new THREE.Color( 0xffffff ),
 		} );
 
 		this.mesh = new Mesh( planetGeom, material );
@@ -1028,6 +840,13 @@ class DecoratedPlanet {
 		this.group.add( this.mesh );
 		this.updateRadius();
 
+		let self = this;
+		// this.mesh.onBeforeRender =
+		// 	function ( renderer, scene, camera, geometry, material ) {
+
+		// 		console.log( 'rendering ' + self.planet.name );
+
+		// 	};
 
 	}
 
