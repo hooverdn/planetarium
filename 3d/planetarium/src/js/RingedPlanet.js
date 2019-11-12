@@ -112,6 +112,7 @@ float lightFraction;
 
 #ifdef SHINE_BACK
     uniform vec3 planetColor;
+	uniform float shadowingEclipsed;
 #endif
 
 varying vec3 vViewPosition;
@@ -317,7 +318,7 @@ IncidentLight directLight;
     	pointLight.position = planetCenter;
 		// the 5M is a fudge factor to make old-moon-in-the-new-moon's-arms
 		// look about right.  The Earth equivalent is barely visible.
-	    pointLight.color = planetColor * ( angle / PI ) *
+	    pointLight.color = planetColor * ( angle / PI ) * ( 1.0 - shadowingEclipsed ) *
 						   planetRadius * planetRadius * 150000000.0;
 	    pointLight.distance = 0.0;
     	pointLight.decay = 1.0;
@@ -869,6 +870,7 @@ function createShadowedPlanetMaterial( map, color ) {
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
 			planetColor: { value: color },
+			shadowingEclipsed: 0.0,
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;

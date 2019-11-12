@@ -50,6 +50,7 @@ import {
 import {
 	createMyStandardMaterial,
 } from './MyStandardMaterial.js';
+import Geometry from './Geometry.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -766,9 +767,13 @@ class DecoratedPlanet {
 
 		this.mesh.onBeforeRender = function () {
 
+
+			let worldPosition = new THREE.Vector3();
+			let worldScale = new THREE.Vector3();
 			let shadowingMeshWorldPosition = new THREE.Vector3();
 			let shadowingMeshLocalPosition = new THREE.Vector3();
 			let shadowingMeshWorldScale = new THREE.Vector3();
+			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
 			let shadowName = textureData.shadowingPlanet.toLowerCase();
 			let reduceRadius = shadowName === 'earth' || shadowName === 'moon';
@@ -776,13 +781,31 @@ class DecoratedPlanet {
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				let shadowPlanet = planets[ shadowName ];
+				if ( shadowPlanet && shadowPlanet.mesh &&
+					 planets.sun && planets.sun.mesh ) {
 
-				if ( shadowPlanet && shadowPlanet.mesh ) {
+					self.mesh.getWorldPosition( worldPosition );
+					self.mesh.getWorldScale( worldScale );
+
+					let sunMesh = planets.sun.mesh;
+					sunMesh.getWorldPosition( sunWorldPosition );
+					sunMesh.getWorldScale( sunWorldScale );
+
+					let shadowingMesh = shadowPlanet.mesh;
+					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
+
+					material.uniforms.shadowingEclipsed.value =
+						Geometry.proportionEclipsed(
+							shadowingMeshWorldPosition,
+							sunWorldPosition,
+							sunWorldScale.x * sunMesh.geometry.parameters.radius,
+							worldPosition,
+							worldScale.x * self.mesh.geometry.parameters.radius
+						);
+
 
 					//shadowPlanet.mesh.updateWorldMatrix( true );
 					//shadowPlanet.updatePosition();
-					let shadowingMesh = shadowPlanet.mesh;
-					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
 					shadowingMeshLocalPosition.copy( shadowingMeshWorldPosition );
 					shadowingMeshLocalPosition.applyMatrix4( camera.matrixWorldInverse );
 					// console.log( self.planet.name, shadowName,
@@ -799,12 +822,6 @@ class DecoratedPlanet {
 
 					// }
 
-				}
-
-				if ( planets.sun && planets.sun.mesh ) {
-
-					let sunMesh = planets.sun.mesh;
-					sunMesh.getWorldScale( sunWorldScale );
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
 
@@ -840,7 +857,7 @@ class DecoratedPlanet {
 		this.group.add( this.mesh );
 		this.updateRadius();
 
-		let self = this;
+		//let self = this;
 		// this.mesh.onBeforeRender =
 		// 	function ( renderer, scene, camera, geometry, material ) {
 

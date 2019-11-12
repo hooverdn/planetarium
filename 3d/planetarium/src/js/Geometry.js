@@ -41,6 +41,8 @@ let v3tmp1 = new Vector3();
 
 let l3tmp1 = new Line3();
 
+let eclipseTmp = new Vector3();
+
 class Geometry {
 
 	static spheresIntersect( p1, r1, p2, r2 ) {
@@ -1046,6 +1048,85 @@ class Geometry {
 		x /= 2 * a;
 
 		return x;
+
+	}
+
+	/**
+	 *  Return t such that ((1-t)*start + t*end).dot(normal) == c.
+	 */
+	static planeIntersectionParam( normal, c, start, end ) {
+
+		let dotStart = normal.dot( start );
+		return ( c - dotStart ) / ( normal.dot( end ) - dotStart );
+
+	}
+
+	/**
+	 *  Find the area of overlap of two circles of radii r1 and r2 with
+	 *  centers distance dist apart.
+	 */
+	static overlap( r1, r2, dist ) {
+
+		// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
+		// vec2( dist, 0 ).
+		if ( r2 - dist >= r1 ) return Math.PI * r1 * r1;
+		else if ( r1 - dist >= r2 ) return Math.PI * r2 * r2;
+
+		let x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
+		if ( x < - r1 || x > r1 || ( dist - x ) < - r2 || ( dist - x ) > r2 ) return 0.0;
+
+		let y = Math.sqrt( r1 * r1 - x * x );
+		let alpha = Math.acos( x / r1 );
+		let beta = Math.acos( ( dist - x ) / r2 );
+
+		return Geometry.areaAboveArc( r1, 2.0 * alpha, x, y ) +
+			Geometry.areaAboveArc( r2, 2.0 * beta, dist - x, y );
+
+	}
+
+	/**
+	 *  Given angle alpha, 0 <= alpha < 2*PI and radius r, return the area above an arc
+	 *  subtended by angle alpha.
+	 */
+	static areaAboveArc( r, alpha, x, y ) {
+
+		let sectionArea = ( alpha / 2.0 ) * r * r;
+		let triangleArea = x * y;
+
+		return sectionArea - triangleArea;
+
+	}
+
+	/**
+	 *  Compute what proportion of the sun is eclipsed by a planet, as
+	 *  viewed from a given point.
+	 */
+	static proportionEclipsed(
+		pos,
+		sunCenter, sunRadius,
+		planetCenter, planetRadius
+	) {
+
+		// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
+		sunCenter.sub( pos );
+		let sunDist = sunCenter.length();
+		sunCenter.divideScalar( sunDist );
+		sunRadius /= sunDist;
+
+		planetCenter.sub( pos );
+
+		eclipseTmp.set( 0, 0, 0 );
+		let t = Geometry.planeIntersectionParam( sunCenter, 1.0, eclipseTmp, planetCenter );
+		// unless planet and sun are in the same direction, there can't be any eclipse.
+		if ( t < 0.0 ) return 0.0;
+
+		planetCenter.multiplyScalar( t );
+		planetRadius *= t;
+
+		let dist = eclipseTmp.subVectors( sunCenter, planetCenter ).length();
+
+		return Geometry.overlap( sunRadius, planetRadius, dist ) /
+			( Math.PI * sunRadius * sunRadius );
 
 	}
 
