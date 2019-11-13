@@ -707,19 +707,18 @@ class DecoratedPlanet {
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.onBeforeRender = function () {
 
-			let ringMeshWorldPosition = new THREE.Vector3();
+			let ringMeshViewPosition = new THREE.Vector3();
 			let ringMeshWorldScale = new THREE.Vector3();
-			let lightWorldPosition = new THREE.Vector3();
 			let tmp = new THREE.Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				if ( self.ringMesh ) {
 
-					self.ringMesh.getWorldPosition( ringMeshWorldPosition );
-					ringMeshWorldPosition.applyMatrix4( camera.matrixWorldInverse );
+					self.ringMesh.getWorldPosition( ringMeshViewPosition );
+					ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.ringMesh.getWorldScale( ringMeshWorldScale );
-					material.uniforms.planetCenter.value.copy( ringMeshWorldPosition );
+					material.uniforms.planetCenter.value.copy( ringMeshViewPosition );
 					material.uniforms.ringInnerRadius.value
 						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
 					material.uniforms.ringOuterRadius.value
@@ -727,11 +726,6 @@ class DecoratedPlanet {
 
 				}
 
-				if ( planets.sun && planets.sun.mesh ) {
-
-					planets.sun.mesh.getWorldPosition( lightWorldPosition );
-
-				}
 				if ( self.northPole ) {
 
 					material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
@@ -762,7 +756,7 @@ class DecoratedPlanet {
 		);
 
 		this.mesh = new Mesh( planetGeom, material );
-		let self = this;
+		const self = this;
 
 		this.mesh.onBeforeRender = function () {
 
@@ -770,7 +764,7 @@ class DecoratedPlanet {
 			let worldPosition = new THREE.Vector3();
 			let worldScale = new THREE.Vector3();
 			let shadowingMeshWorldPosition = new THREE.Vector3();
-			let shadowingMeshLocalPosition = new THREE.Vector3();
+			let shadowingMeshViewPosition = new THREE.Vector3();
 			let shadowingMeshWorldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
@@ -802,15 +796,11 @@ class DecoratedPlanet {
 							worldScale.x * self.mesh.geometry.parameters.radius
 						);
 
-
-					//shadowPlanet.mesh.updateWorldMatrix( true );
-					//shadowPlanet.updatePosition();
-					shadowingMeshLocalPosition.copy( shadowingMeshWorldPosition );
-					shadowingMeshLocalPosition.applyMatrix4( camera.matrixWorldInverse );
-					// console.log( self.planet.name, shadowName,
-					// 			 'shadowingMeshLocalPosition', shadowingMeshLocalPosition );
+					shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
+					shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 					shadowingMesh.getWorldScale( shadowingMeshWorldScale );
-					material.uniforms.planetCenter.value.copy( shadowingMeshLocalPosition );
+
+					material.uniforms.planetCenter.value.copy( shadowingMeshViewPosition );
 					material.uniforms.planetRadius.value
 						= shadowingMeshWorldScale.x *
 						  shadowingMesh.geometry.parameters.radius;

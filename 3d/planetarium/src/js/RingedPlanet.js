@@ -298,6 +298,7 @@ IncidentLight directLight;
                                            pointLight.position, sunRadius,
                                            planetCenter, planetRadius);
         pointLight.color *= lightFraction;
+
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
@@ -671,6 +672,7 @@ IncidentLight directLight;
         lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
         pointLight.color *= lightFraction;
+
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
@@ -845,8 +847,6 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 		uniforms: uniforms,
 		side: THREE.FrontSide,
 		lights: true,
-		transparent: true,
-		opacity: 1.0,
 
 		vertexShader: vertexShader,
 		fragmentShader: ringedPlanetFragmentShader
