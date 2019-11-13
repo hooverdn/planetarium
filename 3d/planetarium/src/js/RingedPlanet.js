@@ -1,79 +1,7 @@
 import { ShaderChunk } from 'three';
-// Exactly the same as meshphysical_vert.glsl.js
+
 const vertexShader = ShaderChunk.meshphysical_vert;
-const ringVertexShader = `
-#define STANDARD
 
-varying vec3 vViewPosition;
-
-#ifndef FLAT_SHADED
-
-	varying vec3 vNormal;
-
-	#ifdef USE_TANGENT
-
-		varying vec3 vTangent;
-		varying vec3 vBitangent;
-
-	#endif
-
-#endif
-
-#include <common>
-#include <uv_pars_vertex>
-#include <uv2_pars_vertex>
-#include <displacementmap_pars_vertex>
-#include <color_pars_vertex>
-#include <fog_pars_vertex>
-#include <morphtarget_pars_vertex>
-#include <skinning_pars_vertex>
-#include <shadowmap_pars_vertex>
-#include <logdepthbuf_pars_vertex>
-#include <clipping_planes_pars_vertex>
-
-void main() {
-
-	#include <uv_vertex>
-	#include <uv2_vertex>
-	#include <color_vertex>
-
-	#include <beginnormal_vertex>
-	#include <morphnormal_vertex>
-	#include <skinbase_vertex>
-	#include <skinnormal_vertex>
-	#include <defaultnormal_vertex>
-
-#ifndef FLAT_SHADED // Normal computed with derivatives when FLAT_SHADED
-
-	vNormal = normalize( transformedNormal );
-
-	#ifdef USE_TANGENT
-
-		vTangent = normalize( transformedTangent );
-		vBitangent = normalize( cross( vNormal, vTangent ) * tangent.w );
-
-	#endif
-
-#endif
-
-	#include <begin_vertex>
-	#include <morphtarget_vertex>
-	#include <skinning_vertex>
-	#include <displacementmap_vertex>
-	#include <project_vertex>
-	#include <logdepthbuf_vertex>
-	#include <clipping_planes_vertex>
-
-	vViewPosition = - mvPosition.xyz;
-
-	#include <worldpos_vertex>
-	#include <shadowmap_vertex>
-	#include <fog_vertex>
-
-}
-`;
-
-// ***************************************
 
 const ringFragmentShader = `
 #define STANDARD
@@ -92,6 +20,7 @@ uniform float opacity;
 uniform float sunRadius;
 uniform vec3 planetCenter;
 uniform float planetRadius;
+uniform float brightnessFactor;
 float lightFraction;
 
 #ifdef TRANSPARENCY
@@ -114,6 +43,7 @@ float lightFraction;
 #ifdef SHINE_BACK
     uniform vec3 planetColor;
 	uniform float shadowingEclipsed;
+	uniform float sunIntensity;
 #endif
 
 varying vec3 vViewPosition;
@@ -297,7 +227,9 @@ IncidentLight directLight;
         lightFraction = 1.0 - proportionEclipsed( geometry.position,
                                            pointLight.position, sunRadius,
                                            planetCenter, planetRadius);
-        pointLight.color *= lightFraction;
+		// The division is a hack because I haven't figured out why things come out
+		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
+        pointLight.color *= lightFraction / brightnessFactor;
 
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
@@ -317,10 +249,11 @@ IncidentLight directLight;
 
 		float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
     	pointLight.position = planetCenter;
-		// the 5M is a fudge factor to make old-moon-in-the-new-moon's-arms
+		// The 50M is a fudge factor to make old-moon-in-the-new-moon's-arms
 		// look about right.  The Earth equivalent is barely visible.
+		// We assume default sunIntensity of 3.0.
 	    pointLight.color = planetColor * ( angle / PI ) * ( 1.0 - shadowingEclipsed ) *
-						   planetRadius * planetRadius * 150000000.0;
+						   planetRadius * planetRadius * sunIntensity * 50000000.0;
 	    pointLight.distance = 0.0;
     	pointLight.decay = 1.0;
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
@@ -467,6 +400,7 @@ function createRingMaterial( map, alphaMap, color ) {
 			sunRadius: { value: 0.0 },
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
+			brightnessFactor: { value: 1.0 }, // fudge factor because things come out too bright.
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;
@@ -671,7 +605,9 @@ IncidentLight directLight;
 		pointLight = pointLights[ i ];
         lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
-        pointLight.color *= lightFraction;
+		// The division is a hack because I haven't figured out why things come out
+		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
+        pointLight.color *= lightFraction / 3.3;
 
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
@@ -817,7 +753,7 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 			transparent: true,
 			opacity: { value: 1.0 },
 			roughness: { value: 1.0 },
-			metalness: { value: 0.0 },
+			metalness: { value: 0.5 },
 			uvTransform: { value: new THREE.Matrix3() },
 			planetCenter: { value: new THREE.Vector3() },
 			planetNorthPole: { value: new THREE.Vector3() },
@@ -884,8 +820,12 @@ function createShadowedPlanetMaterial( map, color ) {
 			sunRadius: { value: 0.0 },
 			planetCenter: { value: new THREE.Vector3() },
 			planetRadius: { value: 0.0 },
+			brightnessFactor: { value: 3.0 }, // fudge factor because things come out too bright.
+
+			// shineback uniforms
 			planetColor: { value: color },
 			shadowingEclipsed: 0.0,
+			sunIntensity: 1.0,
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;

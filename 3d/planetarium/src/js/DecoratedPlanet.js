@@ -769,7 +769,6 @@ class DecoratedPlanet {
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
 			let shadowName = textureData.shadowingPlanet.toLowerCase();
-			let reduceRadius = shadowName === 'earth' || shadowName === 'moon';
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -787,6 +786,10 @@ class DecoratedPlanet {
 					let shadowingMesh = shadowPlanet.mesh;
 					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
 
+					// If self is, say, Earth and it is magnified,
+					// proportionEclipsed will be high, and the
+					// reverse for Sun.  Do we want to undo scaling
+					// for this, too?
 					material.uniforms.shadowingEclipsed.value =
 						Geometry.proportionEclipsed(
 							shadowingMeshWorldPosition,
@@ -802,17 +805,26 @@ class DecoratedPlanet {
 
 					material.uniforms.planetCenter.value.copy( shadowingMeshViewPosition );
 					material.uniforms.planetRadius.value
-						= shadowingMeshWorldScale.x *
-						  shadowingMesh.geometry.parameters.radius;
-					// if ( reduceRadius ) {
+						= shadowingMeshWorldScale.x
+						  * shadowingMesh.geometry.parameters.radius;
 
-					// 	let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-					// 	material.uniforms.planetRadius.value /= sunmoonmag;
+					let viewer = Viewer.getViewer();
+					if ( viewer && viewer.homePlanet
+						 && self === viewer.homePlanet
+						 && ( shadowPlanet === planets.earth
+							  || shadowPlanet === planets.moon ) ) {
 
-					// }
+						// we don't want the artificial radius boost from
+						// sunmoonmag to increase the earthshine/moonshine
+						let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+						material.uniforms.planetRadius.value /= sunmoonmag;
+
+					}
 
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
+					material.uniforms.sunIntensity.value
+						= ssettings.get( 'planets', 'sunbrightness' );
 
 				}
 				material.uniformsNeedUpdate = true;
