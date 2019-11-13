@@ -1,4 +1,6 @@
-
+import { ShaderChunk } from 'three';
+// Exactly the same as meshphysical_vert.glsl.js
+const vertexShader = ShaderChunk.meshphysical_vert;
 const ringVertexShader = `
 #define STANDARD
 
@@ -62,7 +64,7 @@ void main() {
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
 
-	vViewPosition = mvPosition.xyz;
+	vViewPosition = - mvPosition.xyz;
 
 	#include <worldpos_vertex>
 	#include <shadowmap_vertex>
@@ -74,7 +76,6 @@ void main() {
 // ***************************************
 
 const ringFragmentShader = `
-//#extension GL_OES_standard_derivatives : enable
 #define STANDARD
 
 #ifdef PHYSICAL
@@ -251,7 +252,7 @@ void main() {
 
 	#include <clipping_planes_fragment>
 
-	vec4 diffuseColor = vec4( 1.0, 1.0, 1.0, /*diffuse,*/ opacity );
+	vec4 diffuseColor = vec4( diffuse, opacity );
 	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
 	vec3 totalEmissiveRadiance = emissive;
 
@@ -273,9 +274,9 @@ void main() {
 	//#include <lights_fragment_begin>
 GeometricContext geometry;
 
-geometry.position = vViewPosition;
+geometry.position = - vViewPosition;
 geometry.normal = normal;
-geometry.viewDir = - normalize( vViewPosition );
+geometry.viewDir = normalize( vViewPosition );
 
 #ifdef CLEARCOAT
 
@@ -293,17 +294,16 @@ IncidentLight directLight;
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
-
+        lightFraction = 1.0 - proportionEclipsed( geometry.position,
+                                           pointLight.position, sunRadius,
+                                           planetCenter, planetRadius);
+        pointLight.color *= lightFraction;
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
 		#endif
-        lightFraction = 1.0 - proportionEclipsed( geometry.position,
-                                           pointLight.position, sunRadius,
-                                           planetCenter, planetRadius);
-        directLight.color *= lightFraction;
-		//directLight.color = vec3( 0.0, 1.0, 0.0 );
+
 		RE_Direct( directLight, geometry, material, reflectedLight );
 
 #ifdef SHINE_BACK
@@ -446,6 +446,11 @@ function createRingMaterial( map, alphaMap, color ) {
 		THREE.UniformsLib.aomap,
 		THREE.UniformsLib.lightmap,
 		THREE.UniformsLib.emissivemap,
+		THREE.UniformsLib.bumpmap,
+		THREE.UniformsLib.normalmap,
+		THREE.UniformsLib.displacementmap,
+		THREE.UniformsLib.roughnessmap,
+		THREE.UniformsLib.metalnessmap,
 		THREE.UniformsLib.fog,
 		THREE.UniformsLib.lights,
 		{
@@ -491,7 +496,7 @@ function createRingMaterial( map, alphaMap, color ) {
 		transparent: true,
 		opacity: 1.0,
 
-		vertexShader: ringVertexShader,
+		vertexShader: vertexShader,
 		fragmentShader: ringFragmentShader
 
 	} );
@@ -501,7 +506,6 @@ function createRingMaterial( map, alphaMap, color ) {
 }
 
 const ringedPlanetFragmentShader = `
-//#extension GL_OES_standard_derivatives : enable
 #define STANDARD
 
 #ifdef PHYSICAL
@@ -622,7 +626,7 @@ void main() {
 
 	#include <clipping_planes_fragment>
 
-	vec4 diffuseColor = vec4( 1.0, 1.0, 1.0, /*diffuse,*/ opacity );
+	vec4 diffuseColor = vec4( diffuse, opacity );
 	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
 	vec3 totalEmissiveRadiance = emissive;
 
@@ -644,9 +648,9 @@ void main() {
 	//#include <lights_fragment_begin>
 GeometricContext geometry;
 
-geometry.position = vViewPosition;
+geometry.position = - vViewPosition;
 geometry.normal = normal;
-geometry.viewDir = - normalize( vViewPosition );
+geometry.viewDir = normalize( vViewPosition );
 
 #ifdef CLEARCOAT
 
@@ -664,16 +668,15 @@ IncidentLight directLight;
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
-
+        lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
+											 pointLight.position, ringInnerRadius, ringOuterRadius );
+        pointLight.color *= lightFraction;
 		getPointDirectLightIrradiance( pointLight, geometry, directLight );
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
 		#endif
-        lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
-											 pointLight.position, ringInnerRadius, ringOuterRadius );
-        directLight.color *= lightFraction;
-		//directLight.color = vec3( 0.0, 1.0, 0.0 );
+
 		RE_Direct( directLight, geometry, material, reflectedLight );
 
 	}
@@ -796,6 +799,11 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 		THREE.UniformsLib.aomap,
 		THREE.UniformsLib.lightmap,
 		THREE.UniformsLib.emissivemap,
+		THREE.UniformsLib.bumpmap,
+		THREE.UniformsLib.normalmap,
+		THREE.UniformsLib.displacementmap,
+		THREE.UniformsLib.roughnessmap,
+		THREE.UniformsLib.metalnessmap,
 		THREE.UniformsLib.fog,
 		THREE.UniformsLib.lights,
 		{
@@ -831,19 +839,21 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 		//USE_LOGDEPTHBUF_EXT: '',
 	};
 
-	const ringMaterial = new THREE.ShaderMaterial( {
+	const ringedPlanetMaterial = new THREE.ShaderMaterial( {
 
 		defines: defines,
 		uniforms: uniforms,
 		side: THREE.FrontSide,
 		lights: true,
+		transparent: true,
+		opacity: 1.0,
 
-		vertexShader: ringVertexShader,
+		vertexShader: vertexShader,
 		fragmentShader: ringedPlanetFragmentShader
 
 	} );
 
-	return ringMaterial;
+	return ringedPlanetMaterial;
 
 }
 
@@ -855,6 +865,11 @@ function createShadowedPlanetMaterial( map, color ) {
 		THREE.UniformsLib.aomap,
 		THREE.UniformsLib.lightmap,
 		THREE.UniformsLib.emissivemap,
+		THREE.UniformsLib.bumpmap,
+		THREE.UniformsLib.normalmap,
+		THREE.UniformsLib.displacementmap,
+		THREE.UniformsLib.roughnessmap,
+		THREE.UniformsLib.metalnessmap,
 		THREE.UniformsLib.fog,
 		THREE.UniformsLib.lights,
 		{
@@ -878,15 +893,13 @@ function createShadowedPlanetMaterial( map, color ) {
 	let defines = {
 		USE_UV: '',
 		USE_MAP: '',
-		DISTANCE: '',
+		//DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
 		SHINE_BACK: '',
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
 		USE_LOGDEPTHBUF: '',
-		//DOUBLE_SIDED: '',
-		//FLIP_SIDED: '',
 		//USE_LOGDEPTHBUF_EXT: '',
 	};
 
@@ -899,7 +912,7 @@ function createShadowedPlanetMaterial( map, color ) {
 		transparent: true,
 		opacity: 1.0,
 
-		vertexShader: ringVertexShader,
+		vertexShader: vertexShader,
 		fragmentShader: ringFragmentShader
 
 	} );

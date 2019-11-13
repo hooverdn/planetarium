@@ -599,7 +599,6 @@ class DecoratedPlanet {
 				side: FrontSide,
 				roughness: 1.0,
 				metalness: 0.0,
-				diffuse: new THREE.Color( 0xffffff ),
 			} );
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
@@ -843,14 +842,18 @@ class DecoratedPlanet {
 		// let material = createMyStandardMaterial( loadedTextures[ textureData.path ],
 		// 										 new THREE.Color( this.planet.color ) );
 
-		let material = new MeshStandardMaterial( {
+		let properties = {
 			side: FrontSide,
 			roughness: 1.0,
 			metalness: 0.0,
 			map: loadedTextures[ textureData.path ],
-			normalMap: loadedTextures[ textureData.normal ],
-			diffuse: new THREE.Color( 0xffffff ),
-		} );
+		};
+		if ( loadedTextures[ textureData.normal ] ) {
+
+			properties.normalMap = loadedTextures[ textureData.normal ];
+
+		}
+		let material = new MeshStandardMaterial( properties );
 
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.planet = this;
