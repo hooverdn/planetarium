@@ -40,7 +40,8 @@ import ShadowStar from './ShadowStar.js';
 import Utils from './Utils.js';
 
 let viewer;
-let euler = new Euler();
+let euler = new Euler( 0, 0, 0, 'YXZ' );
+let wEuler = new Euler( 0, 0, 0, 'YXZ' );
 let spherical = new Spherical();
 
 let MIN_ALT = 1.000001;
@@ -267,11 +268,11 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
-		let ra = Utils.degrees( Math.PI / 2 + euler.y );
+		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.degrees( euler.x );
+		let decl = Utils.degrees( wEuler.x );
 		if ( decl < - 90 ) decl += 180;
 		if ( decl > 90 ) decl -= 180;
 
@@ -712,10 +713,10 @@ class Viewer {
 
 	rotateEquatorial( ra, decl ) {
 
-		euler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
-		euler.x = Utils.radians( decl );
-		euler.y = Utils.radians( ra - 90 );
-		this.cameraWorldQuaternion.setFromEuler( euler );
+		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		wEuler.x = Utils.radians( decl );
+		wEuler.y = Utils.radians( ra - 90 );
+		this.cameraWorldQuaternion.setFromEuler( wEuler );
 		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 		this.saveViewElements();
 

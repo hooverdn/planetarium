@@ -170,8 +170,6 @@ function init2( window ) {
 	bands.setZoom( zoom );
 	viewer.setZoom( zoom );
 
-	SettingsControl.initValues( window, isMobile );
-
 	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
@@ -191,6 +189,7 @@ function init2( window ) {
 	// Planets don't have real positions till now?
 	ShadowStar.updateShadowPositions();
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+	SettingsControl.initValues( window, isMobile );
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
