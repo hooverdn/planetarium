@@ -217,6 +217,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		if ( event.button !== scope.mouseButton ) return;
 
 		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseDownZoom( event );
 		scope.active = true;
@@ -234,6 +235,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		if ( scope.active === false ) return;
 
 		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseMoveZoom( event );
 
@@ -242,6 +244,9 @@ let ZoomControl = function ( viewer, domElement ) {
 	function onMouseUp( event ) {
 
 		if ( scope.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseUp( event );
 
@@ -268,6 +273,9 @@ let ZoomControl = function ( viewer, domElement ) {
 	function onTouchStart( event ) {
 
 		if ( scope.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
 
 		switch ( event.touches.length ) {
 
@@ -313,6 +321,9 @@ let ZoomControl = function ( viewer, domElement ) {
 	function onTouchEnd( event ) {
 
 		if ( scope.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
 
 		handleTouchEnd( event );
 

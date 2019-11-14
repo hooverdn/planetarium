@@ -134,11 +134,19 @@ class SettingsControl {
 
 	static clearInterval( ev ) {
 
-		if ( ev ) ev.stopPropagation();
+		if ( ev ) {
 
-		//message( 'clearInterval' );
-		clearTimeout( intervalID );
-		intervalID = undefined;
+			ev.preventDefault();
+			ev.stopPropagation();
+
+		}
+
+		if ( intervalID !== undefined ) {
+
+			clearTimeout( intervalID );
+			intervalID = undefined;
+
+		}
 
 	}
 
@@ -152,7 +160,7 @@ class SettingsControl {
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				disp.value = value;
+				disp.value = input.value;
 
 			}
 
@@ -349,13 +357,11 @@ class SettingsControl {
 					( ! viewer.homePlanet || viewer.homePlanet.name === 'earth'
 					  ? '' : 'none' );
 				viewer.setDirectionTextVisible( false );
-				document.getElementById( 'tracking-row' ).style.display = '';
 
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = '';
 				document.getElementById( 'os-look-down' ).style.display = '';
 				document.getElementById( 'os-home-planet' ).style.display = '';
-				document.getElementById( 'os-tracking' ).style.display = '';
 
 			}
 			break;
@@ -370,8 +376,6 @@ class SettingsControl {
 				document.getElementById( 'roll-row' ).style.display = 'none';
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
-				document.getElementById( 'tracking-row' ).style.display = 'none';
-				document.getElementById( 'tracking' ).value = 'none';
 
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
@@ -396,9 +400,6 @@ class SettingsControl {
 				document.getElementById( 'os-float' ).style.display = 'none';
 				document.getElementById( 'os-look-down' ).style.display = 'none';
 				document.getElementById( 'os-home-planet' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).value = 'Tr: None';
-				ssettings.set( 'view', 'tracking', 'none' );
 
 			}
 
@@ -462,14 +463,18 @@ class SettingsControl {
 
 		value = value || ssettings.get( section, item );
 		let elem = document.getElementById( item );
-		if ( typeof value === 'number' &&
-			 ( elem.type === 'number' || elem.type === 'range' ) ) {
+		if ( elem ) {
 
-			let step = elem.step;
-			value = roundToStepAsString( value, step );
+			if ( typeof value === 'number' &&
+				 ( elem.type === 'number' || elem.type === 'range' ) ) {
+
+				let step = elem.step;
+				value = roundToStepAsString( value, step );
+
+			}
+			elem.value = value;
 
 		}
-		if ( elem ) elem.value = value;
 		if ( section === 'location' && item === 'planet' ) {
 
 			document.getElementById( 'sun_mag' ).innerHTML =
@@ -518,6 +523,7 @@ class SettingsControl {
 
 	static toggleFloat( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		let floating = ! ssettings.get( 'location', 'float' );
 		ssettings.set( 'location', 'float', floating );
@@ -529,6 +535,7 @@ class SettingsControl {
 
 	static toggleLines( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
 		ssettings.set( 'decoration', 'lines', linesOn );
@@ -539,6 +546,7 @@ class SettingsControl {
 
 	static lookDown( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		viewer.rotateDegrees(
 			- 90,
@@ -550,6 +558,7 @@ class SettingsControl {
 
 	static straighten( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		viewer.rotateDegrees(
 			ssettings.get( 'view', 'elevation' ),
@@ -561,6 +570,7 @@ class SettingsControl {
 
 	static toggleColors( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		StarLabel.setColorScheme( ! ssettings.get( 'decoration', 'colorblind' ) );
 
@@ -568,6 +578,7 @@ class SettingsControl {
 
 	static toggleLabels( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		LabelManager.getLabelManager().nextDisplayMode();
 
@@ -842,7 +853,8 @@ class SettingsControl {
 
 	static realTime( ev ) {
 
-		//ev.stopPropagation();
+		ev.preventDefault();
+		ev.stopPropagation();
 		time.setRate( 1 );
 		time.start();
 		time.setTime( Date.now() );
@@ -930,6 +942,7 @@ class SettingsControl {
 
 		return function ( ev ) {
 
+			ev.preventDefault();
 			ev.stopPropagation();
 			let increm = ev.deltaY > 0 ? 1 : - 1;
 			let obj = {};
@@ -1388,6 +1401,7 @@ class SettingsControl {
 
 		return function ( ev ) {
 
+			ev.preventDefault();
 			ev.stopPropagation();
 			let increm = ev.deltaY > 0 ? 1 : - 1;
 			ev.target.value
@@ -1476,6 +1490,7 @@ class SettingsControl {
 
 	static osHomePlanet( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		SettingsControl.clearInterval();
 
@@ -1488,6 +1503,7 @@ class SettingsControl {
 
 	static osViewPlanet( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		SettingsControl.clearInterval();
 
@@ -1499,6 +1515,7 @@ class SettingsControl {
 
 	static osTracking( ev ) {
 
+		ev.preventDefault();
 		ev.stopPropagation();
 		SettingsControl.clearInterval();
 

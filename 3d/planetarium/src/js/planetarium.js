@@ -454,12 +454,6 @@ function init2( window ) {
 
 		}
 
-		if ( intersections.length > 0 && planetsNearRay.length > 0 ) {
-
-			console.log( 'break' );
-
-		}
-
 		// should discard moon if we are on an outer planet.
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
