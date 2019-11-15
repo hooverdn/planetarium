@@ -189,6 +189,9 @@ function init2( window ) {
 	// Planets don't have real positions till now?
 	ShadowStar.updateShadowPositions();
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+	// SettingsControl.InitValues needs to happen *after* a home
+	// planet has been set, as it triggers Viewer actions that assume
+	// that the camera has been attached to a home planet.
 	SettingsControl.initValues( window, isMobile );
 
 	// start with short name labels on mobile
