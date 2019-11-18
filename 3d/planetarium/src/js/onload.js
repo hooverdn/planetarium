@@ -352,6 +352,8 @@ window.onload = function () {
 					 SC.restoreDecorationDefaults );
 	addListenerById( 'dismiss', 'click',
 					 SC.dismissContextMenu );
+	addListenerById( 'restoreDefaults', 'click', SC.restoreAllDefaults );
+
 	addListenerById( 'screenshot', 'click',
 					 SC.screenshot );
 

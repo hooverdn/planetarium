@@ -1163,6 +1163,13 @@ class SettingsControl {
 
 	}
 
+	static restoreGeneralDefaults() {
+
+		SettingsControl.applyMode( 'sg' );
+		SettingsControl.setGeneralValues();
+
+	}
+
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
@@ -1199,6 +1206,9 @@ class SettingsControl {
 			time.setTime( ssettings.get( 'time', 'timeset' ) );
 
 		}
+		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+		ssettings.set( 'time', 'gmt_offset', offsetStr );
+		ssettings.set( 'time', 'local_time', true );
 
 		SettingsControl.setTimeValues();
 
@@ -1220,6 +1230,7 @@ class SettingsControl {
 
 	static restoreAllDefaults() {
 
+		SettingsControl.restoreGeneralDefaults( 'sg' );
 		SettingsControl.restoreLocationDefaults();
 		SettingsControl.restoreViewDefaults();
 		SettingsControl.restoreTimeDefaults();
