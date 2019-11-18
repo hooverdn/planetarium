@@ -295,7 +295,7 @@ class SettingsControl {
 
 	static setNumber( section, item, value ) {
 
-		value = ssettings.get( section, item );
+		value = value || ssettings.get( section, item );
 
 
 		var range = document.getElementById( item + '-range' );
@@ -728,14 +728,13 @@ class SettingsControl {
 
 	static setViewValues() {
 
-		SettingsControl.setValue( 'view', 'tracking' );
+		SettingsControl.setTracking();
 		SettingsControl.setNumber( 'view', 'elevation' );
 		SettingsControl.setNumber( 'view', 'rotation' );
 		SettingsControl.setNumber( 'view', 'roll' );
 		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
 
 		SettingsControl.setRaAndDecl();
-		SettingsControl.setTracking();
 
 	}
 
@@ -1165,7 +1164,7 @@ class SettingsControl {
 
 	static restoreGeneralDefaults() {
 
-		SettingsControl.applyMode( 'sg' );
+		ssettings.set( 'general', 'mode', 'sg' );
 		SettingsControl.setGeneralValues();
 
 	}
@@ -1230,9 +1229,17 @@ class SettingsControl {
 
 	static restoreAllDefaults() {
 
+		// XXX:
+		// Problem here:
+		// restoreGeneralDefaults and restoreViewDefaults both trigger
+		// viewer.saveViewElements, which saves the wrong values.
+		// The timeout below tries to force restoreViewDefaults to happen after.
+		// It is a hack, but seems to work.
+		// The whole area still needs clarification.
 		SettingsControl.restoreGeneralDefaults( 'sg' );
 		SettingsControl.restoreLocationDefaults();
-		SettingsControl.restoreViewDefaults();
+
+		setTimeout( SettingsControl.restoreViewDefaults, 5 );
 		SettingsControl.restoreTimeDefaults();
 		SettingsControl.restoreStarDefaults();
 		SettingsControl.restorePlanetDefaults();
