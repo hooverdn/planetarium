@@ -347,6 +347,8 @@ window.onload = function () {
 					 () => SC.updateColorblind( 'decoration', 'colorblind' ) );
 	addListenerById( 'os-controls-on', 'change',
 					 () => SC.updateOsControls( 'decoration', 'os-controls-on' ) );
+	addListenerById( 'directions', 'change',
+					 () => SC.updateDirectionMarkers( 'decoration', 'directions' ) );
 
 	addListenerById( 'restoreDecorationDefaults', 'click',
 					 SC.restoreDecorationDefaults );

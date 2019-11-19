@@ -333,15 +333,7 @@ class SettingsControl {
 
 	static applyMode( mode ) {
 
-		if ( mode ) {
-
-			ssettings.set( 'general', 'mode', mode );
-
-		} else {
-
-			mode = ssettings.get( 'general', 'mode' );
-
-		}
+		mode = mode || ssettings.get( 'general', 'mode' );
 
 		switch ( mode ) {
 
@@ -356,12 +348,15 @@ class SettingsControl {
 				document.getElementById( 'geolocate' ).style.display =
 					( ! viewer.homePlanet || viewer.homePlanet.name === 'earth'
 					  ? '' : 'none' );
-				viewer.setDirectionTextVisible( false );
+				viewer.setDirectionTextVisible();
 
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = '';
 				document.getElementById( 'os-look-down' ).style.display = '';
 				document.getElementById( 'os-home-planet' ).style.display = '';
+
+				// turn off directions
+				document.getElementById( 'directions-row' ).style.display = 'none';
 
 			}
 			break;
@@ -394,16 +389,20 @@ class SettingsControl {
 				SettingsControl.setViewValues();
 				SettingsControl.setDecorationValues();
 				SettingsControl.setLocationValues();
-				viewer.setDirectionTextVisible( true );
+				viewer.setDirectionTextVisible();
 
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = 'none';
 				document.getElementById( 'os-look-down' ).style.display = 'none';
 				document.getElementById( 'os-home-planet' ).style.display = 'none';
 
+				// directions
+				document.getElementById( 'directions-row' ).style.display = '';
+
 			}
 
 		}
+		ssettings.set( 'general', 'mode', mode );
 
 	}
 
@@ -500,7 +499,6 @@ class SettingsControl {
 			break;
 
 		}
-
 
 	}
 
@@ -603,6 +601,13 @@ class SettingsControl {
 
 		let labelsOn = document.getElementById( item ).value === 'true';
 		LabelManager.getLabelManager().setLabels( labelsOn );
+
+	}
+
+	static updateDirectionMarkers( section, item ) {
+
+		let markersOn = document.getElementById( item ).value === 'true';
+		viewer.setDirectionTextVisible( markersOn );
 
 	}
 
@@ -744,6 +749,7 @@ class SettingsControl {
 		SettingsControl.setBoolean( 'decoration', 'lines' );
 		SettingsControl.setBoolean( 'decoration', 'labels' );
 		SettingsControl.setBoolean( 'decoration', 'colorblind' );
+		SettingsControl.setBoolean( 'decoration', 'directions' );
 
 	}
 

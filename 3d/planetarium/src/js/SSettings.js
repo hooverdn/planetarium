@@ -283,6 +283,7 @@ var defaultSettings = {
 		labels: false,
 		colorblind: false,
 		'os-controls-on': false,
+		directions: true,
 	},
 	planets: {
 		planetmag: 40,

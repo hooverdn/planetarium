@@ -44,7 +44,7 @@ let euler = new Euler( 0, 0, 0, 'YXZ' );
 let wEuler = new Euler( 0, 0, 0, 'YXZ' );
 let spherical = new Spherical();
 
-let MIN_ALT = 1.000001;
+let MIN_ALT = 1.000000001;
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -81,7 +81,7 @@ class Viewer {
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
-		this.setDirectionTextVisible( ssettings.get( 'general', 'mode' ) === 'sg' );
+		this.setDirectionTextVisible();
 
 		this.isMobile = isMobile;
 
@@ -744,8 +744,8 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmE = new THREE.Mesh( tgE, material );
-		tmE.position.x = - 0.00035 * unit;
-		tmE.position.y = 0.001;
+		tmE.position.x = - 0.00075 * unit;
+		tmE.position.y = - 0.001;
 		tmE.position.z = - 0.05 * unit;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		this.cameraInnerGroup.add( tmE );
@@ -757,31 +757,31 @@ class Viewer {
 		} );
 		var tmNE = new THREE.Mesh( tgNE, material );
 		tmNE.position.x = - 0.05 * unit / sqrt2;
-		tmNE.position.y = 0.001;
+		tmNE.position.y = - 0.001;
 		tmNE.position.z = - 0.05 * unit / sqrt2;
 		tmNE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNE );
 
 		var tgN = new THREE.TextGeometry( 'N', {
 			font: font,
-			size: 0.001 * unit,
+			size: 0.001,
 			height: 0.001 * unit,
 		} );
 		var tmN = new THREE.Mesh( tgN, material );
 		tmN.position.x = - 0.05 * unit;
-		tmN.position.y = 0.001;
+		tmN.position.y = - 0.001;
 		tmN.position.z = 0.0004 * unit;
 		tmN.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmN );
 
 		var tgNW = new THREE.TextGeometry( 'NW', {
 			font: font,
-			size: 0.001 * unit,
+			size: 0.001,
 			height: 0.001 * unit,
 		} );
 		var tmNW = new THREE.Mesh( tgNW, material );
 		tmNW.position.x = - 0.05 * unit / sqrt2;
-		tmNW.position.y = 0.001;
+		tmNW.position.y = - 0.001;
 		tmNW.position.z = 0.05 * unit / sqrt2;
 		tmNW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNW );
@@ -792,8 +792,8 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmW = new THREE.Mesh( tgW, material );
-		tmW.position.x = 0.00055 * unit;
-		tmW.position.y = 0.001;
+		tmW.position.x = 0.001 * unit;
+		tmW.position.y = - 0.001;
 		tmW.position.z = 0.05 * unit;
 		tmW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmW );
@@ -805,7 +805,7 @@ class Viewer {
 		} );
 		var tmSW = new THREE.Mesh( tgSW, material );
 		tmSW.position.x = 0.05 * unit / sqrt2;
-		tmSW.position.y = 0.001;
+		tmSW.position.y = - 0.001;
 		tmSW.position.z = 0.05 * unit / sqrt2;
 		tmSW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSW );
@@ -817,7 +817,7 @@ class Viewer {
 		} );
 		var tmS = new THREE.Mesh( tgS, material );
 		tmS.position.x = 0.05 * unit;
-		tmS.position.y = 0.001;
+		tmS.position.y = - 0.001;
 		tmS.position.z = - 0.0003 * unit;
 		tmS.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmS );
@@ -829,7 +829,7 @@ class Viewer {
 		} );
 		var tmSE = new THREE.Mesh( tgSE, material );
 		tmSE.position.x = 0.05 * unit / sqrt2;
-		tmSE.position.y = 0.001;
+		tmSE.position.y = - 0.001;
 		tmSE.position.z = - 0.05 * unit / sqrt2;
 		tmSE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSE );
@@ -841,8 +841,8 @@ class Viewer {
 				height: 0.0003,
 			} );
 		var nameMesh = new THREE.Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.0022;
-		nameMesh.position.y = - 0.0002;
+		nameMesh.position.x = - 0.003;
+		nameMesh.position.y = - 0.002;
 		nameMesh.position.z = - 0.05;
 		nameMesh.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( nameMesh );
@@ -851,7 +851,11 @@ class Viewer {
 
 	setDirectionTextVisible( visible ) {
 
-		this.cameraInnerGroup.visible = visible;
+		visible =
+			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
+		this.cameraInnerGroup.visible =
+			visible && ssettings.get( 'general', 'mode' ) === 'sg';
+		ssettings.set( 'decoration', 'directions', visible );
 
 	}
 

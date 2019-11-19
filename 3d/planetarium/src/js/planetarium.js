@@ -807,6 +807,11 @@ function init2( window ) {
 
 
 
+	ssettings.addListener( 'general', 'mode', function () {
+
+		render();
+
+	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
 		SettingsControl.setNumber( 'location', 'latitude', e );
@@ -897,6 +902,12 @@ function init2( window ) {
 		render();
 
 	} );
+	ssettings.addListener( 'decoration', 'directions', function ( val ) {
+
+		SettingsControl.setBoolean( 'decoration', 'decorations', val );
+		render();
+
+	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
 		viewer.rotateDegrees(
@@ -916,6 +927,7 @@ function init2( window ) {
 		bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
 		labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
 		StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+		viewer.setDirectionTextVisible();
 
 		refresh();
 
