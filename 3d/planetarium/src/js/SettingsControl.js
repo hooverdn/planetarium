@@ -157,6 +157,8 @@ class SettingsControl {
 		if ( input ) {
 
 			let value = parseFloat( input.value );
+			if ( isNaN( value ) ) return;
+
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
@@ -228,6 +230,8 @@ class SettingsControl {
 		if ( input ) {
 
 			let val = Math.pow( 10, parseFloat( input.value ) );
+			if ( isNaN( val ) ) return;
+
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
@@ -273,6 +277,8 @@ class SettingsControl {
 
 			}
 			let val = parseFloat( input.value );
+			if ( isNaN( val ) ) return;
+
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
@@ -806,6 +812,7 @@ class SettingsControl {
 		} else {
 
 			val = parseFloat( document.getElementById( item ).value );
+			if ( isNaN( val ) ) return;
 
 		}
 		if ( typeof val === 'number' && ! isNaN( val ) ) {
