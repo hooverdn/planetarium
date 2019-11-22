@@ -35,6 +35,7 @@ import {
 	MOUSE,
 	Quaternion,
 	Raycaster,
+	Spherical,
 	Vector2,
 	Vector3,
 } from 'three';
@@ -212,64 +213,23 @@ var CameraControl = function ( viewer, renderer ) {
 		if ( inHomePlanet && couldRollPlanet ) {
 
 			getQuaternionFromIntersections();
+			let zenith1 = new Vector3();
+			viewer.getLocalZenith( zenith1 );
 
 			// Here, we are essentially finding the full rotation of
 			// the cameraGroup and tnen transferring the roll
 			// component to the camera.
 			viewer.cameraGroup.quaternion.premultiply( localQ );
+			let zenith2 = zenith1.clone();
+			zenith2.applyQuaternion( localQ );
+			let zenithSph = new Spherical().setFromVector3( zenith2 );
 
-			//let roll = ssettings.get( 'view', 'roll' );
-
-			// I don't understand why we have to pick out a middle
-			// component as roll, but the others don't seem to work.
-			// It does not work perfectly, but about as well as
-			// tracking one's own planet with fixed position.
-			let rotation = viewer.cameraGroup.rotation.clone();
-			rotation.reorder( 'YXZ' );
-			let roll =
-				Utils.degrees( rotation.x ) + ssettings.get( 'view', 'roll' );
-
-			viewer.rotateDegrees(
-				ssettings.get( 'view', 'elevation' ),
-				ssettings.get( 'view', 'rotation' ),
-				roll
-			);
-
-			let lat = Utils.degrees( rotation.z ) + 90;
-			let longt = Utils.degrees( rotation.y );
-			viewer.setLatLong(
-				lat,
-				longt
-			);
-
-			// If lat/long need to be adjusted to keep
-			// -90 <= lat <= 90, preserve the camera's
-			// world quaternion.
-			let wq = undefined;
-			if ( lat > 90 ) {
-
-				lat = 180 - lat;
-			    longt += 180;
-				wq = camera.getWorldQuaternion( new Quaternion() );
-
-			} else if ( lat < - 90 ) {
-
-				lat = - 180 - lat;
-				longt += 180;
-				wq = camera.getWorldQuaternion( new Quaternion() );
-
-			}
-			if ( longt > 180 ) longt -= 360;
-
-			if ( wq ) {
-
-				viewer.setLatLong(
-					lat,
-					longt
-				);
-				viewer.rotateCameraByWorldQuaternion( wq );
-
-			}
+			camera.updateWorldMatrix( true );
+			let	wq = camera.getWorldQuaternion( new Quaternion() );
+			viewer.setLatLong( 90 - zenithSph.phi * 180 / Math.PI,
+							   zenithSph.theta * 180 / Math.PI - 90 );
+			camera.updateWorldMatrix( true );
+			viewer.rotateCameraByWorldQuaternion( wq );
 
 			viewer.saveViewElements();
 

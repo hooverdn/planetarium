@@ -161,10 +161,20 @@ class Viewer {
 
 	getWorldZenith() {
 
+		this.getLocalZenith( this.worldZenith );
+
+		Utils.localDirectionToWorld( this.cameraGroup, this.worldZenith );
+
+		return this.worldZenith;
+
+	}
+
+	getLocalZenith( zenith ) {
+
 		let lat = ssettings.get( 'location', 'latitude' );
 		let longt = ssettings.get( 'location', 'longitude' );
 
-		this.worldZenith.setFromSpherical(
+		zenith.setFromSpherical(
 			spherical.set(
 				1,
 				Math.PI / 2 - Utils.radians( lat ),
@@ -172,11 +182,7 @@ class Viewer {
 			)
 		);
 
-		Utils.localDirectionToWorld( this.cameraGroup, this.worldZenith );
-
-		//let q = this.worldZenith;
-	    //ssettings.set( 'view', 'cGrpWQ', { x: q.x, y: q.y, z: q.z, w: q.w } );
-		return this.worldZenith;
+		return zenith;
 
 	}
 
@@ -184,6 +190,12 @@ class Viewer {
 
 		let up = this.worldZenith.clone();
 		Utils.worldDirectionToLocal( this.cameraGroup, up );
+		this.setLatLongFromLocalZenith( up );
+
+	}
+
+	setLatLongFromLocalZenith( up ) {
+
 		let spherical = new Spherical().setFromVector3( up );
 		let lat = 90 - Utils.degrees( spherical.phi );
 		let longt = Utils.degrees( spherical.theta ) - 90;
@@ -191,10 +203,7 @@ class Viewer {
 		if ( longt > 180 ) longt -= 360;
 		if ( longt < - 180 ) longt += 360;
 
-		this.latitude = lat;
-		this.longitude = longt;
-		ssettings.set( 'location', 'latitude', lat );
-		ssettings.set( 'location', 'longitude', longt );
+		this.setLatLong( lat, longt );
 
 	}
 
@@ -318,7 +327,6 @@ class Viewer {
 		}
 
 		// set lat long
-		let floating = ssettings.get( 'location', 'float' );
 		this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
 
 		if ( this.homePlanetRotation === 0 ) {
@@ -643,6 +651,7 @@ class Viewer {
 			);
 			this.camera.updateWorldMatrix( true );
 			this.updatePositionAndView();
+			if ( this.viewListener ) this.viewListener();
 
 		}
 
@@ -690,6 +699,7 @@ class Viewer {
 		ssettings.set( 'location', 'latitude', latitude );
 		ssettings.set( 'location', 'longitude', longitude );
 		this.updatePositionAndView();
+		if ( this.viewListener ) this.viewListener();
 
 	}
 
@@ -864,7 +874,6 @@ class Viewer {
 		// In the mobile case, assume this is a change from portrait
 		// to landscape or vice-versa.
 		// Change fov to reflect the change in vertical dimension.
-		const fov = this.degreesPerPixel * window.innerHeight;
 		const aspect = window.innerWidth / window.innerHeight;
 
 		// XXX: camera.fov is read-only

@@ -789,7 +789,7 @@ class Geometry {
 
 						// }
 
-						if ( logs ) console.log( 'line', idx, entity.name, increm,
+						if ( logs ) console.log( 'line', idx, entity.name, increm2,
 												 'otherLine',
 												 Utils.vectorToString( otherLine.start ),
 												 Utils.vectorToString( otherLine.end ) );
