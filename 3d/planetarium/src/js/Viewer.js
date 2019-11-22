@@ -535,17 +535,28 @@ class Viewer {
 
 			if ( this.homePlanet && this.trackedPlanet ) {
 
-				// I don't understand why this is necessary, but
-				// otherwise there is a jerk at the next update.
-				this.rotateCameraByPlanetQuaternion(
-					this.trackedPlanet,
-					this.planetCameraQuaternion
-				);
-				this.saveViewElements();
-				this.rotateCameraByPlanetQuaternion(
-					this.trackedPlanet,
-					this.planetCameraQuaternion
-				);
+				if ( this.homePlanet !== this.trackedPlanet ) {
+
+					// We don't do this when tracking out home planet
+					// because it makes the planet go around the
+					// screen in a circle if it is off-center.  The
+					// direction of view gives the effect we want
+					// without any further assistance.
+
+					// I don't understand why it is necessary to
+					// rotate twice, but otherwise there is a jerk at
+					// the next update.
+					this.rotateCameraByPlanetQuaternion(
+						this.trackedPlanet,
+						this.planetCameraQuaternion
+					);
+					this.saveViewElements();
+					this.rotateCameraByPlanetQuaternion(
+						this.trackedPlanet,
+						this.planetCameraQuaternion
+					);
+
+				}
 
 			}
 
