@@ -63,6 +63,12 @@ function addListenerById( id, eventType, handler ) {
 
 }
 
+function preventMouseWheelDefault( ev ) {
+
+	if ( ev.button === 1 ) ev.preventDefault;
+
+}
+
 window.onload = function () {
 
 	// places where drop is allowed
@@ -91,7 +97,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
 	addListenerById( 'latitude-number', 'change',
 					 () => SC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
-	addListenerById( 'latitude-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'latitude-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'longitude-range', 'input',
 					 () => SC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
@@ -102,7 +108,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'location', 'longitude', 'number', 'range' ) );
 	addListenerById( 'longitude-number', 'change',
 					 () => SC.updateNumber( 'location', 'longitude', 'number', 'range' ) );
-	addListenerById( 'longitude-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'longitude-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'altitude-range', 'input',
 					 () => SC.updateNumberExponential( 'location', 'altitude', 'range', 'number' ) );
@@ -112,7 +118,7 @@ window.onload = function () {
 					 () => SC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
 	addListenerById( 'altitude-number', 'change',
 					 () => SC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
-	addListenerById( 'altitude-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'altitude-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'geolocate', 'click', SC.geolocate );
 
@@ -124,7 +130,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
 	addListenerById( 'elevation-number', 'change',
 					 () => SC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
-	addListenerById( 'elevation-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'elevation-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'rotation-range', 'input',
 					 () => SC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
@@ -134,7 +140,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'view', 'rotation', 'number', 'range' ) );
 	addListenerById( 'rotation-number', 'change',
 					 () => SC.updateNumber( 'view', 'rotation', 'number', 'range' ) );
-	addListenerById( 'rotation-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'rotation-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'roll-range', 'input',
 					 () => SC.updateNumber( 'view', 'roll', 'range', 'number' ) );
@@ -144,7 +150,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'view', 'roll', 'number', 'range' ) );
 	addListenerById( 'roll-number', 'change',
 					 () => SC.updateNumber( 'view', 'roll', 'number', 'range' ) );
-	addListenerById( 'roll-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'zoom-range', 'input',
 					 () => SC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
@@ -154,7 +160,7 @@ window.onload = function () {
 					 () => SC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
 	addListenerById( 'zoom-number', 'change',
 					 () => SC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
-	addListenerById( 'zoom-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'view-planet', 'change',
 					 () => SC.viewPlanet( 'view', 'view-planet' ) );
@@ -172,7 +178,7 @@ window.onload = function () {
 					 SC.updateValue( 'time', 'gmt_offset', 'number', 'range' ) );
 	addListenerById( 'gmt_offset', 'change',
 					 () => SC.updateValue( 'time', 'gmt_offset', 'number', 'range' ) );
-	addListenerById( 'gmt_offset', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'gmt_offset', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'yearUp', 'mousedown', SC.setInterval( SC.changeTime, { years: 1 }, 250 ) );
 	addListenerById( 'yearUp', 'mouseup', SC.clearInterval );
@@ -295,7 +301,7 @@ window.onload = function () {
 					 () => SC.updateTimeRate( 'time', 'time-rate' ) );
 	addListenerById( 'time-rate', 'change',
 					 () => SC.updateTimeRate( 'time', 'time-rate' ) );
-	addListenerById( 'time-rate', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'time-rate', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'time-rate-one', 'click',
 					 () => SC.updateTimeRate( 'time', 1 ) );
@@ -309,7 +315,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
 	addListenerById( 'starradius-number', 'change',
 					 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
-	addListenerById( 'starradius-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'starradius-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'starbrightness-range', 'input',
 					 () => SC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );
@@ -319,7 +325,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
 	addListenerById( 'starbrightness-number', 'change',
 					 () => SC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
-	addListenerById( 'starbrightness-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'starbrightness-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'colorlevel-range', 'input',
 					 () => SC.updateNumber( 'stars', 'colorlevel', 'range', 'number' ) );
@@ -329,7 +335,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
 	addListenerById( 'colorlevel-number', 'change',
 					 () => SC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
-	addListenerById( 'colorlevel-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'colorlevel-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'restoreStarDefaults', 'click', SC.restoreStarDefaults );
 
@@ -341,7 +347,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
 	addListenerById( 'planetmag-number', 'change',
 					 () => SC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
-	addListenerById( 'planetmag-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'planetmag-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'planetcolor', 'change',
 					 () => SC.updateValue( 'planets', 'planetcolor' ) );
@@ -354,7 +360,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
 	addListenerById( 'sunmoonmag-number', 'change',
 					 () => SC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
-	addListenerById( 'sunmoonmag-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'sunmoonmag-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'sunbrightness-range', 'input',
 					 () => SC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
@@ -364,7 +370,7 @@ window.onload = function () {
 					 () => SC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
 	addListenerById( 'sunbrightness-number', 'change',
 					 () => SC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
-	addListenerById( 'sunbrightness-number', 'mouseup', ( ev ) => ev.preventDefault() );
+	addListenerById( 'sunbrightness-number', 'mouseup', preventMouseWheelDefault );
 
 	addListenerById( 'restorePlanetDefaults', 'click', SC.restorePlanetDefaults );
 
