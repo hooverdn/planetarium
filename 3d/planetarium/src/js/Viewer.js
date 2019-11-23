@@ -641,7 +641,8 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				Math.max( this.altitude, MIN_ALT ) * this.homePlanet.eqRadius,
+				Math.max( this.altitude, MIN_ALT ) *
+					this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
 
@@ -657,7 +658,7 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				Math.max( altitude, MIN_ALT ) * this.homePlanet.eqRadius,
+				Math.max( altitude, MIN_ALT ) * this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -827,7 +828,7 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmSW = new THREE.Mesh( tgSW, material );
-		tmSW.position.x = 0.05215* unit / sqrt2;
+		tmSW.position.x = 0.05215 * unit / sqrt2;
 		tmSW.position.y = - 0.00 * unit;
 		tmSW.position.z = 0.05 * unit / sqrt2;
 		tmSW.lookAt( Utils.origin );

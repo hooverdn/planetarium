@@ -47,9 +47,6 @@ import {
 	createRingedPlanetMaterial,
 	createShadowedPlanetMaterial,
 } from './RingedPlanet.js';
-import {
-	createMyStandardMaterial,
-} from './MyStandardMaterial.js';
 import Geometry from './Geometry.js';
 
 const sind = Utils.sind;
@@ -443,6 +440,15 @@ class DecoratedPlanet {
 			);
 
 		}
+
+	}
+
+	radiusAtLatitude( latitude ) {
+
+		let angle = latitude * Math.PI / 180;
+		let x = Math.cos( angle ) * this.eqRadius;
+		let y = Math.sin( angle ) * this.polarRadius;
+		return Math.sqrt( x * x + y * y );
 
 	}
 
