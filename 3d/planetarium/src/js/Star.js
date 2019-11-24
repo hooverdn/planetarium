@@ -420,6 +420,7 @@ Star.wellKnownStarNames = {
 		gamma: 'Bellatrix',
 	},
 	Per: {
+		alpha: 'Mirfak',
 		beta: 'Algol',
 	},
 	PsA: {

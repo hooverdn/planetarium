@@ -226,8 +226,11 @@ var CameraControl = function ( viewer, renderer ) {
 
 			camera.updateWorldMatrix( true );
 			let	wq = camera.getWorldQuaternion( new Quaternion() );
-			viewer.setLatLong( 90 - zenithSph.phi * 180 / Math.PI,
-							   zenithSph.theta * 180 / Math.PI - 90 );
+			let lat = 90 - zenithSph.phi * 180 / Math.PI;
+			let longt = zenithSph.theta * 180 / Math.PI - 90;
+			if ( longt <= - 180 ) longt += 360;
+			viewer.setLatLong( lat, longt );
+
 			camera.updateWorldMatrix( true );
 			viewer.rotateCameraByWorldQuaternion( wq );
 
