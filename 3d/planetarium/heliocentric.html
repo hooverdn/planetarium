@@ -604,12 +604,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
              onclick="SC.restoreAllDefaults()"
              value="Restore All Defaults">
       -->
-	  <input type="button" class="centered" id="dismiss"
-             value="Dismiss">
-	  <input type="button" class="centered" id="restoreDefaults"
-             value="Restore Defaults">
-	  <input type="button" class="centered" id="screenshot"
-             value="Snapshot">
+	  <table class="nonoption">
+		<tr>
+		  <td><input type="button" class="centered" id="dismiss"
+					 value="Dismiss"></td>
+		  <td><input type="button" class="centered" id="restoreDefaults"
+					 value="All Defaults"></td>
+		  <td><input type="button" class="centered" id="screenshot"
+					 value="Snapshot"></td>
+	  </tr>
+	  </table>
     </div>
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/109/three.js"></script>
