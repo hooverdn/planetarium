@@ -233,7 +233,7 @@ class ShadowStar {
 			candIdx = ( candIdx + 1 ) % slices;
 			cand = candIdx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < 0.90 * val[ 0 ]
+			if ( val2[ 0 ] < 0.85 * val[ 0 ]
 				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
 					  && val2[ 1 ] < 0.85 * val[ 1 ] ) ) {
 

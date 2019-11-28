@@ -356,7 +356,7 @@ class StarLabel {
 				let orthogVtr = labelData.orthogVtr;
 				this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
 
-				this.minZoom = labelData.minZoom;
+				this.minZoom = labelData.minZoom * 0.75;
 
 			} else {
 

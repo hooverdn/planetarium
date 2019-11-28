@@ -233,7 +233,6 @@ var CameraControl = function ( viewer, renderer ) {
 
 			camera.updateWorldMatrix( true );
 			viewer.rotateCameraByWorldQuaternion( wq );
-
 			viewer.saveViewElements();
 
 			startCoords.copy( endCoords );
