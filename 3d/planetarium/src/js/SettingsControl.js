@@ -354,12 +354,14 @@ class SettingsControl {
 				document.getElementById( 'geolocate' ).style.display =
 					( ! viewer.homePlanet || viewer.homePlanet.name === 'earth'
 					  ? '' : 'none' );
+				document.getElementById( 'tracking-row' ).style.display = '';
 				viewer.setDirectionTextVisible();
 
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = '';
 				document.getElementById( 'os-look-down' ).style.display = '';
 				document.getElementById( 'os-home-planet' ).style.display = '';
+				document.getElementById( 'os-tracking' ).style.display = '';
 
 				// turn off directions
 				document.getElementById( 'directions-row' ).style.display = 'none';
@@ -377,6 +379,8 @@ class SettingsControl {
 				document.getElementById( 'roll-row' ).style.display = 'none';
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
+				document.getElementById( 'tracking-row' ).style.display = 'none';
+				document.getElementById( 'tracking' ).value = 'none';
 
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
@@ -401,6 +405,9 @@ class SettingsControl {
 				document.getElementById( 'os-float' ).style.display = 'none';
 				document.getElementById( 'os-look-down' ).style.display = 'none';
 				document.getElementById( 'os-home-planet' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).value = 'Tr: None';
+				ssettings.set( 'view', 'tracking', 'none' );
 
 				// directions
 				document.getElementById( 'directions-row' ).style.display = '';
