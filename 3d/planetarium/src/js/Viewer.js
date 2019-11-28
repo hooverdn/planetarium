@@ -26,6 +26,7 @@
 import {
 	Euler,
 	Group,
+	Math as Math3,
 	PerspectiveCamera,
 	Spherical,
 	Quaternion,
@@ -98,6 +99,12 @@ class Viewer {
 		if ( typeof obj === 'object' ) {
 
 			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
+
+		}
+		obj = ssettings.get( 'view', 'planetWDir' );
+		if ( typeof obj === 'object' ) {
+
+			this.planetWDir = new Vector3( obj.x, obj.y, obj.z );
 
 		}
 		this.latitude = ssettings.get( 'location', 'latitude' );
@@ -227,6 +234,12 @@ class Viewer {
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 		this.camera.updateWorldMatrix( true );
 
+		if ( this.planetWDir ) {
+
+			let pwd = this.planetWDir;
+			ssettings.set( 'view', 'planetWDir', { x: pwd.x, y: pwd.y, z: pwd.z } );
+
+		}
 		return this.planetCameraQuaternion;
 
 	}
@@ -277,6 +290,7 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+
 		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
 		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
 		if ( ra < 0 ) ra += 360;
@@ -340,6 +354,8 @@ class Viewer {
 
 		// set elev and rotation
 		let tracking = ssettings.get( 'view', 'tracking' );
+		this.trackedPlanet = undefined;
+
 		switch ( tracking ) {
 
 		case '':
@@ -496,6 +512,8 @@ class Viewer {
 		default:
 			this.trackedPlanet = planets[ tracking ];
 			this.savePlanetCameraQuaternion();
+			this.planetWDir = this.planetWDir || new Vector3();
+			this.getDirectionToPlanet( this.trackedPlanet, this.planetWDir );
 
 		}
 
@@ -535,28 +553,18 @@ class Viewer {
 
 			if ( this.homePlanet && this.trackedPlanet ) {
 
-				if ( this.homePlanet !== this.trackedPlanet ) {
-
-					// We don't do this when tracking out home planet
-					// because it makes the planet go around the
-					// screen in a circle if it is off-center.  The
-					// direction of view gives the effect we want
-					// without any further assistance.
-
-					// I don't understand why it is necessary to
-					// rotate twice, but otherwise there is a jerk at
-					// the next update.
-					this.rotateCameraByPlanetQuaternion(
-						this.trackedPlanet,
-						this.planetCameraQuaternion
-					);
-					this.saveViewElements();
-					this.rotateCameraByPlanetQuaternion(
-						this.trackedPlanet,
-						this.planetCameraQuaternion
-					);
-
-				}
+				// I don't understand why it is necessary to
+				// rotate twice, but otherwise there is a jerk at
+				// the next update.
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
+				this.saveViewElements();
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
 
 			}
 
@@ -571,9 +579,38 @@ class Viewer {
 		let planetWQ =
 			this.getQuaternionToPlanet( planet, new Quaternion() );
 
-		if ( postQ ) planetWQ.premultiply( postQ );
+		if ( postQ && ( postQ.w !== 1.0 ) ) {
+
+			// Planet has to be home planet.
+			let changeWQ = this.getDirectionChangeToPlanet( planet );
+			let q = postQ;
+			let axis = new Vector3().set( q.x, q.y, q.z ).normalize();
+			let angle = 2 * Math.acos( Math3.clamp( q.w, - 1.0, 1.0 ) );
+			axis.applyQuaternion( changeWQ );
+			postQ.setFromAxisAngle( axis, angle );
+			planetWQ.premultiply( postQ );
+
+		}
 
 		this.rotateCameraByWorldQuaternion( planetWQ );
+
+	}
+
+	getDirectionChangeToPlanet( planet ) {
+
+		let changeWQ = new Quaternion();
+		let newPlanetWDir = this.getDirectionToPlanet( planet, new Vector3() );
+		if ( this.planetWDir ) {
+
+			changeWQ.setFromUnitVectors( this.planetWDir, newPlanetWDir );
+			this.planetWDir.copy( newPlanetWDir );
+
+		} else {
+
+			this.planetWDir = newPlanetWDir;
+
+		}
+		return changeWQ;
 
 	}
 
@@ -592,12 +629,16 @@ class Viewer {
 
 		planetWQ.setFromUnitVectors( cameraWDir, planetWDir );
 
-		// rotate so the planet's north pole points "up" on the screen
-		let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
-		let planetPole = new Vector3().setFromSpherical( planet.northPole.clone() );
-		planetPole.projectOnPlane( planetWDir ).normalize();
-		planetWQ.premultiply( new Quaternion().setFromUnitVectors( yaxis, planetPole ) );
+		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
 
+			// rotate so the planet's north pole points "up" on the screen
+			let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
+			let planetPole = new Vector3().setFromSpherical( planet.northPole );
+			planetPole.projectOnPlane( planetWDir ).normalize();
+			let poleQ = new Quaternion().setFromUnitVectors( yaxis, planetPole );
+			planetWQ.premultiply( poleQ );
+
+		}
 		return planetWQ;
 
 	}
@@ -623,6 +664,12 @@ class Viewer {
 		if ( planet ) {
 
 			this.rotateCameraByPlanetQuaternion( planet );
+
+			if ( this.trackedPlanet ) {
+
+				this.planetWDir = this.getDirectionToPlanet( this.trackedPlanet, this.planetWDir );
+
+			}
 			this.saveViewElements();
 
 		}
@@ -645,6 +692,10 @@ class Viewer {
 					this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
+			this.camera.updateWorldMatrix( true );
+			// If we do the following during setInitialHomePlanet, we
+			// end up with 0 for elevation, rotation, and roll.
+			//this.updatePositionAndView();
 
 		}
 
@@ -707,10 +758,11 @@ class Viewer {
 		this.latitude = latitude;
 		this.longitude = longitude;
 
-		Utils.setLatLong( this.cameraGroup, latitude, longitude );
 		ssettings.set( 'location', 'latitude', latitude );
 		ssettings.set( 'location', 'longitude', longitude );
-		this.updatePositionAndView();
+		this.setCameraPosition();
+		// causes view to move when changing planets.
+		//this.updatePositionAndView();
 		if ( this.viewListener ) this.viewListener();
 
 	}

@@ -275,6 +275,7 @@ var defaultSettings = {
 		lines: true,
 		labels: false,
 		colorblind: false,
+		planetWDir: false,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
 	},
@@ -293,7 +294,7 @@ var defaultSettings = {
 	},
 	stars: {
 		starradius: 0.6,
-		starbrightness: 20,
+		starbrightness: 80,
 		colorlevel: 5,
 	},
 	time: {
