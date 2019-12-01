@@ -26,7 +26,6 @@
 import {
 	Euler,
 	Group,
-	Math as Math3,
 	PerspectiveCamera,
 	Spherical,
 	Quaternion,
@@ -583,11 +582,7 @@ class Viewer {
 
 			// Planet has to be home planet.
 			let changeWQ = this.getDirectionChangeToPlanet( planet );
-			let q = postQ;
-			let axis = new Vector3().set( q.x, q.y, q.z ).normalize();
-			let angle = 2 * Math.acos( Math3.clamp( q.w, - 1.0, 1.0 ) );
-			axis.applyQuaternion( changeWQ );
-			postQ.setFromAxisAngle( axis, angle );
+			postQ.premultiply( changeWQ ).multiply( changeWQ.conjugate() );
 			planetWQ.premultiply( postQ );
 
 		}
