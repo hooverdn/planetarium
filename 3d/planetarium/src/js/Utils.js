@@ -33,6 +33,7 @@ import {
 	Spherical,
 	Vector2,
 	Vector3,
+	Vector4,
 
 } from 'three';
 
@@ -139,17 +140,6 @@ class Utils {
 		qdir.multiplyScalar( - 1 );
 		q.premultiply( new Quaternion().setFromUnitVectors( qdir, dir ) );
 		return q;
-
-	}
-
-	static worldQuaternionToLocal( obj, worldQ, target ) {
-
-		target = target || new Quaternion();
-		let parentWorldQ = new Quaternion();
-		obj.parent.getWorldQuaternion( parentWorldQ );
-		target.multiplyQuaternions( parentWorldQ.inverse(), worldQ );
-
-		return target;
 
 	}
 
@@ -620,6 +610,42 @@ Utils.origin = new Vector3( 0, 0, 0 );
 Utils.xaxis = new Vector3( 1, 0, 0 );
 Utils.yaxis = new Vector3( 0, 1, 0 );
 Utils.zaxis = new Vector3( 0, 0, 1 );
+Utils.xaxis4 = new Vector4( 1, 0, 0, 0 );
+Utils.yaxis4 = new Vector4( 0, 1, 0, 0 );
+Utils.zaxis4 = new Vector4( 0, 0, 1, 0 );
 
+Utils.applyM4ToDirection = function () {
+
+	let vec4 = new Vector4();
+	return function ( m4, dir ) {
+
+		vec4.set( dir.x, dir.y, dir.z, 0 );
+		vec4.applyMatrix4( m4 );
+		if ( vec4.w !== 0 ) {
+
+			console.log( 'vec4.w unexpectedly nonzero', vec4 );
+
+		}
+		dir.set( vec4.x, vec4.y, vec4.z );
+		return dir;
+
+	};
+
+}();
+
+Utils.worldQuaternionToLocal = function () {
+
+	let objWorldQ = new Quaternion();
+	return function ( obj, worldQ, target ) {
+
+		target = target || new Quaternion();
+		obj.getWorldQuaternion( objWorldQ );
+		target.multiplyQuaternions( objWorldQ.conjugate(), worldQ );
+
+		return target;
+
+	};
+
+}();
 
 export default Utils;

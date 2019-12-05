@@ -224,10 +224,7 @@ class Viewer {
 		}
 
 		let planetQuaternion = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
-		this.planetCameraQuaternion.multiplyQuaternions(
-			this.cameraWorldQuaternion,
-			planetQuaternion.inverse()
-		);
+		this.planetCameraQuaternion.copy( planetQuaternion ).conjugate();
 
 		let q = this.planetCameraQuaternion;
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
@@ -480,7 +477,7 @@ class Viewer {
 
 	rotateCameraByQuaternion( localQ ) {
 
-		this.camera.quaternion.copy( localQ );
+		this.camera.quaternion.multiply( localQ );
 
 		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
@@ -580,14 +577,14 @@ class Viewer {
 
 		if ( postQ && ( postQ.w !== 1.0 ) ) {
 
-			// Planet has to be home planet.
-			let changeWQ = this.getDirectionChangeToPlanet( planet );
-			postQ.premultiply( changeWQ ).multiply( changeWQ.conjugate() );
+			// Planet has to be tracked planet.
+			// let changeWQ = this.getDirectionChangeToPlanet( planet );
+			// postQ.premultiply( changeWQ ).multiply( changeWQ.conjugate() );
 			planetWQ.premultiply( postQ );
 
 		}
 
-		this.rotateCameraByWorldQuaternion( planetWQ );
+		this.rotateCameraByQuaternion( planetWQ );
 
 	}
 
@@ -609,6 +606,7 @@ class Viewer {
 
 	}
 
+	// Returns camera-local quaternion
 	getQuaternionToPlanet( planet, planetWQ ) {
 
 		// Is there a more quaternion-ly way to do this?
@@ -616,6 +614,8 @@ class Viewer {
 
 		planetWQ = planetWQ || new Quaternion();
 		let planetWDir = this.getDirectionToPlanet( planet, new Vector3() );
+		let cameraWQInv = this.camera.getWorldQuaternion( new Quaternion() ).conjugate();
+		planetWDir.applyQuaternion( cameraWQInv );
 
 		// I don't understand why it is just zaxis here.
 		// Multiply by "-1" because in default position the camera looks
@@ -629,6 +629,7 @@ class Viewer {
 			// rotate so the planet's north pole points "up" on the screen
 			let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
 			let planetPole = new Vector3().setFromSpherical( planet.northPole );
+			planetPole.applyQuaternion( cameraWQInv );
 			planetPole.projectOnPlane( planetWDir ).normalize();
 			let poleQ = new Quaternion().setFromUnitVectors( yaxis, planetPole );
 			planetWQ.premultiply( poleQ );
