@@ -209,11 +209,11 @@ class Viewer {
 		if ( longt > 180 ) longt -= 360;
 		if ( longt < - 180 ) longt += 360;
 
-		this.setLatLong( lat, longt );
+		this.setLatLong( lat, longt, false );
 
 	}
 
-	savePlanetCameraQuaternion() {
+	computePlanetToCameraQuaternion() {
 
 		if ( ! this.trackedPlanet ) return undefined;
 
@@ -223,12 +223,25 @@ class Viewer {
 
 		}
 
-		let planetQuaternion = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
-		this.planetCameraQuaternion.copy( planetQuaternion ).conjugate();
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		this.trackedPlanet.updateWorldMatrix( true );
+
+		let planetWQ = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
+
+		this.planetCameraQuaternion.multiplyQuaternions(
+			planetWQ.conjugate(),
+			this.cameraWorldQuaternion
+		);
+
+		return this.planetCameraQuaternion.normalize();
+
+	}
+
+	savePlanetCameraQuaternion() {
 
 		let q = this.planetCameraQuaternion;
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
-		this.camera.updateWorldMatrix( true );
 
 		if ( this.planetWDir ) {
 
@@ -236,7 +249,6 @@ class Viewer {
 			ssettings.set( 'view', 'planetWDir', { x: pwd.x, y: pwd.y, z: pwd.z } );
 
 		}
-		return this.planetCameraQuaternion;
 
 	}
 
@@ -369,8 +381,7 @@ class Viewer {
 
 		default:
 
-			this.trackedPlanet = planets[ ssettings.get( 'location', 'planet' ) ];
-			this.setTracking( ssettings.get( 'view', 'tracking' ) );
+			this.trackedPlanet = planets[ tracking ];
 			this.rotateCameraByPlanetQuaternion(
 				this.trackedPlanet,
 				this.planetCameraQuaternion
@@ -507,9 +518,7 @@ class Viewer {
 
 		default:
 			this.trackedPlanet = planets[ tracking ];
-			this.savePlanetCameraQuaternion();
-			this.planetWDir = this.planetWDir || new Vector3();
-			this.getDirectionToPlanet( this.trackedPlanet, this.planetWDir );
+			this.computePlanetToCameraQuaternion();
 
 		}
 
@@ -549,14 +558,7 @@ class Viewer {
 
 			if ( this.homePlanet && this.trackedPlanet ) {
 
-				// I don't understand why it is necessary to
-				// rotate twice, but otherwise there is a jerk at
-				// the next update.
-				this.rotateCameraByPlanetQuaternion(
-					this.trackedPlanet,
-					this.planetCameraQuaternion
-				);
-				this.saveViewElements();
+				this.trackedPlanet.updateWorldMatrix( true );
 				this.rotateCameraByPlanetQuaternion(
 					this.trackedPlanet,
 					this.planetCameraQuaternion
@@ -577,36 +579,14 @@ class Viewer {
 
 		if ( postQ && ( postQ.w !== 1.0 ) ) {
 
-			// Planet has to be tracked planet.
-			// let changeWQ = this.getDirectionChangeToPlanet( planet );
-			// postQ.premultiply( changeWQ ).multiply( changeWQ.conjugate() );
-			planetWQ.premultiply( postQ );
+			planetWQ.multiply( postQ );
 
 		}
-
-		this.rotateCameraByQuaternion( planetWQ );
+		this.rotateCameraByWorldQuaternion( planetWQ );
+		this.camera.quaternion.normalize();
 
 	}
 
-	getDirectionChangeToPlanet( planet ) {
-
-		let changeWQ = new Quaternion();
-		let newPlanetWDir = this.getDirectionToPlanet( planet, new Vector3() );
-		if ( this.planetWDir ) {
-
-			changeWQ.setFromUnitVectors( this.planetWDir, newPlanetWDir );
-			this.planetWDir.copy( newPlanetWDir );
-
-		} else {
-
-			this.planetWDir = newPlanetWDir;
-
-		}
-		return changeWQ;
-
-	}
-
-	// Returns camera-local quaternion
 	getQuaternionToPlanet( planet, planetWQ ) {
 
 		// Is there a more quaternion-ly way to do this?
@@ -614,8 +594,6 @@ class Viewer {
 
 		planetWQ = planetWQ || new Quaternion();
 		let planetWDir = this.getDirectionToPlanet( planet, new Vector3() );
-		let cameraWQInv = this.camera.getWorldQuaternion( new Quaternion() ).conjugate();
-		planetWDir.applyQuaternion( cameraWQInv );
 
 		// I don't understand why it is just zaxis here.
 		// Multiply by "-1" because in default position the camera looks
@@ -629,7 +607,6 @@ class Viewer {
 			// rotate so the planet's north pole points "up" on the screen
 			let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
 			let planetPole = new Vector3().setFromSpherical( planet.northPole );
-			planetPole.applyQuaternion( cameraWQInv );
 			planetPole.projectOnPlane( planetWDir ).normalize();
 			let poleQ = new Quaternion().setFromUnitVectors( yaxis, planetPole );
 			planetWQ.premultiply( poleQ );
@@ -660,12 +637,8 @@ class Viewer {
 		if ( planet ) {
 
 			this.rotateCameraByPlanetQuaternion( planet );
+			this.planetCameraQuaternion.set( 0, 0, 0, 1 );
 
-			if ( this.trackedPlanet ) {
-
-				this.planetWDir = this.getDirectionToPlanet( this.trackedPlanet, this.planetWDir );
-
-			}
 			this.saveViewElements();
 
 		}
@@ -749,7 +722,7 @@ class Viewer {
 
 	}
 
-	setLatLong( latitude, longitude ) {
+	setLatLong( latitude, longitude, computeQ ) {
 
 		this.latitude = latitude;
 		this.longitude = longitude;
@@ -757,6 +730,14 @@ class Viewer {
 		ssettings.set( 'location', 'latitude', latitude );
 		ssettings.set( 'location', 'longitude', longitude );
 		this.setCameraPosition();
+		if ( computeQ !== false ) {
+
+			// Need to do this to avoid jerk on next update,
+			// but not when setting home planet.
+			this.computePlanetToCameraQuaternion();
+
+		}
+		this.camera.updateWorldMatrix( true );
 		// causes view to move when changing planets.
 		//this.updatePositionAndView();
 		if ( this.viewListener ) this.viewListener();
@@ -767,6 +748,8 @@ class Viewer {
 
 		Utils.rotate( this.camera, elevation, rotation, roll );
 		this.camera.updateWorldMatrix( true );
+		this.computePlanetToCameraQuaternion();
+
 		this.saveViewElements( elevation, rotation, roll );
 
 	}
@@ -788,6 +771,7 @@ class Viewer {
 		wEuler.y = Utils.radians( ra - 90 );
 		this.cameraWorldQuaternion.setFromEuler( wEuler );
 		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+		this.computePlanetToCameraQuaternion();
 		this.saveViewElements();
 
 	}

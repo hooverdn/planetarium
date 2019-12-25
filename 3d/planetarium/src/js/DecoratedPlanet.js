@@ -191,6 +191,11 @@ class DecoratedPlanet {
 
 	}
 
+	updateWorldMatrix( up, down ) {
+
+		this.mesh.updateWorldMatrix( up, down );
+
+	}
 
 	setParent( parent ) {
 
@@ -201,7 +206,7 @@ class DecoratedPlanet {
 		}
 
 		parent.add( this.posGroup );
-		parent.updateMatrixWorld();
+		this.updateWorldMatrix( true );
 
 		if ( this.planet.celestialPole ) {
 

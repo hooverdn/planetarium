@@ -641,6 +641,23 @@ Utils.worldQuaternionToLocal = function () {
 		target = target || new Quaternion();
 		obj.getWorldQuaternion( objWorldQ );
 		target.multiplyQuaternions( objWorldQ.conjugate(), worldQ );
+		target.normalize();
+
+		return target;
+
+	};
+
+}();
+
+Utils.localQuaternionToWorld = function () {
+
+	let objWorldQ = new Quaternion();
+	return function ( obj, localQ, target ) {
+
+		target = target || new Quaternion();
+		obj.getWorldQuaternion( objWorldQ );
+		target.multiplyQuaternions( objWorldQ, localQ );
+		target.normalize();
 
 		return target;
 

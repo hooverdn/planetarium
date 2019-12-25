@@ -274,8 +274,10 @@ var CameraControl = function ( viewer, renderer ) {
 
 		}
 
+		// XXX: move this stuff into Viewer.
 		camera.quaternion.premultiply( localQ );
 		camera.quaternion.normalize();
+		viewer.computePlanetToCameraQuaternion();
 
 		startCoords.copy( endCoords );
 
