@@ -110,13 +110,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <option value="neptune" id="neptune-hp">Neptune
         </select>
       </span>
-      <span class="accordion"
+      <span id="viewer-location" class="accordion"
 			title="Latitude, longitude, and altitude of the viewer.">
 		Viewer Location
 	  </span>
       <div id="location" class="control">
         <table class="nonoption">
-		  <tr id="float-row">
+		  <tr id="float-row"
+			  title="Whether location rotates with planet (fixed) or not (floating).">
 			<td>
               Position Type&nbsp;&nbsp;
             </td>
@@ -177,8 +178,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </table>
       </div>
     
-      <span class="accordion"
-			title="Control direction, etc., of view.">
+      <span id="view-span" class="accordion"
+			title="Direction of view, zoom, view planet, etc.">
 		View
 	  </span>
       <div id="view" class="control">
@@ -286,7 +287,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </select>
 			</td>
 		  </tr>
-          <tr title="Make the view follow a point in the sky or the planet selected below planet or leave it alone." id="tracking-row">
+          <tr title="Make the view follow a point in the sky or the planet selected." id="tracking-row">
 			<td>
                 Tracking&nbsp;&nbsp;
 			</td>
@@ -315,13 +316,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="button"
 					 id="restoreViewDefaults"
 					 value="Restore View Defaults"
-					 title="Set no tracking, elevation 25, rotation 0, roll 0, altitude 1, lines ON, default colors.">
+					 title="Set elevation 25, rotation 0, roll 0, zoom 1, no tracking.">
 			</td>
 		  </tr>
 		</table>
       </div>
     
-      <span class="accordion" title="Set date/time and rate of passage of time.">Date and Time</span>
+      <span class="accordion" title="Date/time, timezone, rate of passage of time.">Date and Time</span>
       <div id="time" class="control">
         <span id="current-time">Timezone: UTC &plus;
 		  <input type="number" class="d4" id="gmt_offset" min="-11.5" max="12" step=".5">
@@ -480,10 +481,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
         </table>
 		<input type="button" class="centered" id="restoreStarDefaults"
-               value="Restore Star Defaults">
+               value="Restore Star Defaults"
+			   title="Base radius 0.6, brightness boost 80, color level 5">
       </div>
       
-      <span class="accordion" title="Size and color of planets.">Planets</span>
+      <span class="accordion" title="Size of planets, brightness of Sun.">Planets</span>
       <div id="planets" class="control">
         <table class="nonoption">
           <tr>
@@ -540,9 +542,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </tr>
         </table>
       <input type="button" class="centered" id="restorePlanetDefaults"
-             value="Restore Planet Defaults">
+             value="Restore Planet Defaults"
+			 title="Planet mag. 40, sun mag. 5, sun brightness 3.">
       </div>
-      <span class="accordion" title="Size, brightness, and color intensity of stars.">
+      <span id="screen-decorations" class="accordion" title="Lines, labels, label colors, onscreen controls.">
 		Screen Decorations
 	  </span>
       <div id="decorations" class="control">
@@ -592,7 +595,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	      <tr>
 			<td colspan="3">
 		      <input type="button" id="restoreDecorationDefaults"
-					 value="Restore Decoration Defaults">
+					 value="Restore Decoration Defaults"
+					 title="Lines ON, labels OFF, equi-spaced colors, no onscreen controls.">
 			</td>
           </tr>
 	    </table>
@@ -609,9 +613,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td><input type="button" class="centered" id="dismiss"
 					 value="Dismiss"></td>
 		  <td><input type="button" class="centered" id="restoreDefaults"
-					 value="All Defaults"></td>
+					 value="All Defaults"
+					 title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets."></td>
 		  <td><input type="button" class="centered" id="screenshot"
-					 value="Snapshot"></td>
+					 value="Snapshot"
+					 title="Take a snapshot of the current contents of the planetarium window."></td>
 	  </tr>
 	  </table>
     </div>

@@ -347,12 +347,25 @@ class SettingsControl {
 			// turn on extra UI
 			if ( document.getElementById( 'home-planet' ) ) {
 
+				document.getElementById( 'viewer-location' ).title =
+					'Latitude, longitude, and altitude of the viewer and whether ' +
+					'the location is fixed or floating.';
+				document.getElementById( 'view-span' ).title =
+					'Direction of view, roll, zoom, view planet, tracking.';
+				document.getElementById( 'restoreViewDefaults' ).title =
+					'Set elevation 25, rotation 0, roll 0, zoom 1, no tracking.';
+				document.getElementById( 'screen-decorations' ).title =
+					'Lines, labels, label colors, onscreen controls.';
+				document.getElementById( 'restoreDecorationDefaults' ).title =
+					'Lines ON, labels OFF, equi-spaced colors, no onscreen controls.';
+
+
 				document.getElementById( 'home-planet' ).style.display = '';
 				document.getElementById( 'altitude-row' ).style.display = '';
 				document.getElementById( 'roll-row' ).style.display = '';
 				document.getElementById( 'float-row' ).style.display = '';
 				document.getElementById( 'geolocate' ).style.display =
-					( ! viewer.homePlanet || viewer.homePlanet.name === 'earth'
+					( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
 					  ? '' : 'none' );
 				document.getElementById( 'tracking-row' ).style.display = '';
 				viewer.setDirectionTextVisible();
@@ -373,6 +386,18 @@ class SettingsControl {
 			// stargazer mode
 			// turn off unwanted UI and set roll to 0, tracking to off?
 			if ( document.getElementById( 'home-planet' ) ) {
+
+				document.getElementById( 'viewer-location' ).title =
+					'Latitude and longitude of the viewer.';
+				document.getElementById( 'view-span' ).title =
+					'Direction of view, zoom, view planet.';
+				document.getElementById( 'restoreViewDefaults' ).title =
+					'Set elevation 25, rotation 0, zoom 1.';
+				document.getElementById( 'screen-decorations' ).title =
+					'Lines, labels, label colors, onscreen controls, direction markings.';
+				document.getElementById( 'restoreDecorationDefaults' ).title =
+					'Lines ON, labels OFF, equi-spaced colors, no onscreen controls,' +
+					'direction markings ON.';
 
 				document.getElementById( 'home-planet' ).style.display = 'none';
 				document.getElementById( 'altitude-row' ).style.display = 'none';
@@ -437,13 +462,19 @@ class SettingsControl {
 
 		case 'location-planet':
 			Bands.bands.setPlanet( value );
+			let planetIndicator =
+				value === 'earth' ? 'Sun/Moon'
+					: ( value === 'moon' ? 'Sun/Earth'
+						: 'Sun' );
+
 			document.getElementById( 'geolocate' ).style.display =
 				value === 'earth' ? '' : 'none';
 			document.getElementById( 'sun_mag' ).innerHTML =
-				( value === 'earth' ? 'Sun/Moon'
-				  : ( value === 'moon' ? 'Sun/Earth'
-					  : 'Sun' ) ) +
-				' Magnification&nbsp;&nbsp;';
+				planetIndicator + ' Magnification&nbsp;&nbsp;';
+			document.getElementById( 'restorePlanetDefaults' ).title =
+				'Planet mag. 40, ' +
+				planetIndicator +
+				' mag. 5, sun brightness 3.';
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
 			document.getElementById( 'os-home-planet' ).value
