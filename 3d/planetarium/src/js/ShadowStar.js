@@ -27,7 +27,7 @@ import {
 } from 'three';
 
 import { distance } from './Star.js';
-import { planets, innerPlanets } from './DecoratedPlanet.js';
+import { planets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
@@ -314,18 +314,19 @@ class ShadowStar {
 
 		}
 
+		return starLabel && visible;
+
 	}
 
 	setLabelVisibility() {
 
 		let homePlanet = Viewer.getViewer().homePlanet;
 		let invisible = this.planet === homePlanet ||
-			( innerPlanets.includes( homePlanet ) &&
-			  this.planet === planets.sun ) ||
+			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
 			this.planet === planets.moon ||
 			( homePlanet === planets.moon && this.planet === planets.earth );
 
-		this.setStarLabelVisible( ! invisible );
+		return this.setStarLabelVisible( ! invisible );
 
 	}
 

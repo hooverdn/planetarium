@@ -436,6 +436,7 @@ class LabeledStar extends DecoratedStar {
 			starLabel.setVisible( visible, LabeledStar.labelGroup );
 
 		}
+		return starLabel && visible;
 
 	}
 
@@ -672,17 +673,11 @@ class LabeledStar extends DecoratedStar {
 
 				let shadow = LabeledStar.shadows[ idx ];
 
-				if ( shadow.planet === viewer.homePlanet ||
-					 ( shadow.planet.name === 'Sun' &&
-					   viewer.homePlanet.isInnerPlanet() ) ) {
+				if ( shadow.setLabelVisibility() ) {
 
-					shadow.setLabelVisibility( false );
-					continue;
+					shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
 
 				}
-				shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
-				shadow.setLabelVisibility();
-				shadow.setStarLabelVisible( true );
 
 			}
 			// for ( let idx = LabeledStar.shadows.length - 1; idx >= 0; idx -- ) {
@@ -801,16 +796,11 @@ class LabeledStar extends DecoratedStar {
 
 				let shadow = LabeledStar.shadows[ idx ];
 
-				if ( shadow.planet === viewer.homePlanet ||
-					 ( shadow.planet.name === 'Sun' &&
-					   viewer.homePlanet.isInnerPlanet() ) ) {
+				if ( shadow.setLabelVisibility() ) {
 
-					shadow.setLabelVisibility( false );
-					continue;
+					shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
 
 				}
-				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
-				shadow.setStarLabelVisible( true );
 
 			}
 

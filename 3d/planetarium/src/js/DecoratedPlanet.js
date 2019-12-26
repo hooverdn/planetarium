@@ -1068,6 +1068,7 @@ DecoratedPlanet.init = function ( parent ) {
 	innerPlanets.push( planets.mercury );
 	innerPlanets.push( planets.venus );
 	innerPlanets.push( planets.earth );
+	innerPlanets.push( planets.moon );
 	innerPlanets.push( planets.mars );
 
 };
@@ -1079,6 +1080,5 @@ export {
 	j2000obliquity,
 	planets,
 	planetMeshes,
-	innerPlanets,
 	sunBaseBrightness,
 };
