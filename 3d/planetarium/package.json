@@ -47,7 +47,7 @@
     "rollup-watch": "^4.3.1"
   },
   "dependencies": {
-    "canvas": "^2.6.0",
+    "canvas": "^2.6.1",
     "marked": "^0.7.0",
     "numericjs": "^1.2.6",
     "quadprog": "^1.5.1"
