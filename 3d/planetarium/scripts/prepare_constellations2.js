@@ -27,7 +27,7 @@ const LocalStorage = require( 'node-localstorage' ).LocalStorage;
 localStorage = new LocalStorage( './localstorage.txt' );
 // SettingsControl needs navigator to be global
 navigator = {};
-
+document = null;
 
 THREE = require( 'three' );
 const numeric = require( 'numericjs' );

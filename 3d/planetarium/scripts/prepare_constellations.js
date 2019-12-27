@@ -148,7 +148,8 @@ const constellations = {
 		   color: 4,
            labelPos: [ { latitude: -55.5, longitude: 215 },
                        { latitude: -44, longitude: 196 } ],
-           neighbors: [ 'Ant', 'Car', 'Cir', 'Cru', 'Crv', 'Hya', 'Lib', 'Lup', 'Mus', 'Vel', ] },
+           neighbors: [ 'Ant', 'Car', 'Cir', 'Cru', 'Crv', 'Hya', 'Lib', 'Lup',
+						'Mus', 'TrA', 'Vel', ] },
     Cep: { abbr: 'Cep', nom: 'Cepheus', gen: 'Cephei',
 		   color: 3,
            labelPos: [ { latitude: 67, longitude: -48 } ],
@@ -349,7 +350,7 @@ const constellations = {
     Oct: { abbr: 'Oct', nom: 'Octans', gen: 'Octantis',
 		   color: 4,
            labelPos: [ { latitude: -83, longitude: -50 } ],
-           neighbors: [ 'Aps', 'Cha', 'Hyi', 'Ind', 'Men', 'Pav', 'Tuc', ] },
+           neighbors: [ 'Aps', 'Cha', 'Hyi', 'Ind', 'Men', 'Pav', 'Tuc', 'Vol', ] },
     Oph: { abbr: 'Oph', nom: 'Ophiuchus', gen: 'Ophiuchi',
 		   color: 1,
            labelPos: [ { latitude: -5, longitude: -95 } ],
@@ -465,7 +466,7 @@ const constellations = {
 		   main: [ 'alpha', 'beta', 'gamma' ],
            neighbors: [ 'And', 'Ari', 'Per', 'Psc', ] },
     TrA: { abbr: 'TrA', nom: 'Triangulum Australe', gen: 'Trianguli Austalis',
-		   color: 4,
+		   color: 6,
            labelPos: [ { latitude: -73, longitude: 240 } ],
 		   labelAngles: [ 135 ],
            explan: 'Southern Triangle',
@@ -497,7 +498,7 @@ const constellations = {
            labelPos: [ { latitude: -5.5, longitude: 203.5 } ],
            neighbors: [ 'Boo', 'Com', 'Crv', 'Crt', 'Hya', 'Leo', 'Lib', 'Ser', ], },
     Vol: { abbr: 'Vol', nom: 'Volans', gen: 'Volantis',
-		   color: 4,
+		   color: 3,
            labelPos: [ { latitude: -76, longitude: 107 } ],
            explan: 'Flying Fish',
 		   neighbors: [ 'Car', 'Cha', 'Dor', 'Men', 'Pic', ], },
@@ -540,9 +541,10 @@ function checkConstellationColors( constellationList ) {
     let constellation, neighbors, neighbor;
 
 	// First, go through the constellations backwards and
-	// check that no neighbor has the same color.  If on has, set its colors to
+	// check that no neighbor has the same color.  If one has, set its colors to
 	// [ 0 -5].
 
+	let fail = false;
 	for ( idx = constellationList.length - 1; idx >= 0; idx -- ) {
 
         constellation = constellationList[ idx ];
@@ -553,12 +555,10 @@ function checkConstellationColors( constellationList ) {
 			if ( neighbor.colors.length === 1 &&
 				 neighbor.colors[ 0 ] === constellation.colors[ 0 ] ) {
 
-				console.log( 'neighbors have same color ${constellation.abbr} '
-							 + ', ${neighbor.abbr}' );
+				console.log( `neighbors have same color ${constellation.abbr} ${constellation.colors}, ${neighbor.abbr}, ${neighbor.colors}` );
 
-				// start over for this constellation with copy of colorCandidates
 				constellation.colors = colorCandidates.slice( 0 );
-				break;
+				fail = true;
 
 			}
 
@@ -566,41 +566,10 @@ function checkConstellationColors( constellationList ) {
 
 	}
 
-	// Now go through all the constellations and if any have no
-	// available color, given the colors of their fixed-color neighbors,
-	// fail and star over.
-    for ( idx = 0; idx < constellationList.length; idx++ ) {
-
-        constellation = constellationList[ idx ];
-
-		if ( constellation.colors.length === 1 ) {
-
-			colorNo = constellation.colors[ 0 ];
-
-			neighbors = constellation.neighbors;
-			for ( jdx = 0; jdx < neighbors.length; jdx++ ) {
-
-				neighbor = constellations[ neighbors[ jdx ] ];
-				kdx = neighbor.colors.indexOf( colorNo );
-				if (kdx >= 0 ) {
-
-					neighbor.colors.splice( kdx, 1 );
-					if ( neighbor.colors.length === 0 ) {
-
-						return false;
-
-					}
-
-				}
-
-			}
-
-		}
-
-	}
-	return true;
+	return ! fail;
 
 }
+
 
 function colorConstellations( constellationList ) {
 
@@ -682,7 +651,7 @@ if ( ! found ) {
 	console.log( 'start over' );
 	for ( idx = 0; idx < constellationList.length; idx ++ ) {
 
-		constellationList[ idx ].colors = colorCandidates.slics( 0 );
+		constellationList[ idx ].colors = colorCandidates.slice( 0 );
 
 	}
 	for ( idx = 0; idx < 100 && !found; idx++ ) {
