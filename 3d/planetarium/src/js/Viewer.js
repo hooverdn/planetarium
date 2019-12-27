@@ -386,9 +386,11 @@ class Viewer {
 				this.trackedPlanet,
 				this.planetCameraQuaternion
 			);
+			this.computePlanetToCameraQuaternion();
 			break;
 
 		}
+		this.updatePositionAndView();
 
 	}
 
@@ -468,11 +470,12 @@ class Viewer {
 				this.trackedPlanet,
 				this.planetCameraQuaternion
 			);
+			this.computePlanetToCameraQuaternion();
 
 		}
 
 		this.saveHomePlanetRotation();
-		this.saveViewElements();
+		this.updatePositionAndView();
 		//this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
@@ -637,7 +640,7 @@ class Viewer {
 		if ( planet ) {
 
 			this.rotateCameraByPlanetQuaternion( planet );
-			this.planetCameraQuaternion.set( 0, 0, 0, 1 );
+			this.computePlanetToCameraQuaternion();
 
 			this.saveViewElements();
 
@@ -682,6 +685,7 @@ class Viewer {
 				0
 			);
 			this.camera.updateWorldMatrix( true );
+			this.computePlanetToCameraQuaternion();
 			this.updatePositionAndView();
 			if ( this.viewListener ) this.viewListener();
 

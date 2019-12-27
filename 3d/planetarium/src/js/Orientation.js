@@ -34,7 +34,7 @@ import { ssettings } from './SSettings.js';
 let needAlphaAdjustment = false;
 let alphaAdjustment = 0;
 let noDOC = false;
-let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 function setNoDOC( val ) {
 

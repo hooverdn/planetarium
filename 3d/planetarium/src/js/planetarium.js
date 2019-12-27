@@ -23,8 +23,6 @@
  */
 
 import * as THREE from 'three';
-import * as DETECTOR from 'Detector';
-//var DETECTOR;
 import { ssettings, } from './SSettings.js';
 import SettingsControl, { time, } from './SettingsControl.js';
 import Bands from './Bands.js';
@@ -183,7 +181,7 @@ function init2( window ) {
 	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
 
-	refresh();
+	refresh( false );
 
 	// Has to be done after first refresh.
 	// Planets don't have real positions till now?
@@ -304,15 +302,20 @@ function init2( window ) {
 
 	};
 
-	function refresh() {
+	function refresh( doRender ) {
 
+		console.log( 'refresh' );
 		refreshPlanets();
 		viewer.timeUpdate();
 
 		LabeledStar.updateStars( group );
 		labelManager.updateDisplay( true, true );
-		render();
+		if ( doRender !== false ) {
 
+			console.log( 'render' );
+			render();
+
+		}
 
 	}
 	refreshObj.refresh = refresh;
@@ -985,13 +988,6 @@ function init2( window ) {
 	ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
-
-}
-
-if ( DETECTOR && ! DETECTOR.webgl ) {
-
-	let warning = DETECTOR.getWebGLErrorMessage();
-	document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 }
 

@@ -29,7 +29,7 @@ import {
 	Vector3,
 } from 'three';
 
-import * as numeric from 'numericjs';
+//import * as numeric from 'numericjs';
 import Utils from './Utils.js';
 import Line3X from './util/Line3X.js';
 
@@ -926,101 +926,101 @@ class Geometry {
 
 	}
 
-	static pushFunctionLine( line1, r1, r2 ) {
+	// static pushFunctionLine( line1, r1, r2 ) {
 
-		if ( line1.start === line1.end ) {
+	// 	if ( line1.start === line1.end ) {
 
-			return Geometry.pushFunctionLine( line1.start, r1, r2 );
+	// 		return Geometry.pushFunctionLine( line1.start, r1, r2 );
 
-		}
+	// 	}
 
-		let sigma = r1 + r2;
-		let sigmaSquared = sigma * sigma;
+	// 	let sigma = r1 + r2;
+	// 	let sigmaSquared = sigma * sigma;
 
-		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+	// 	let pushAway = Geometry.pushAwayFunction( sigmaSquared );
 
-		return function ( line2 ) {
+	// 	return function ( line2 ) {
 
-			if ( Geometry.lineDistanceSquared( line1, line2 ) >
-				 2.5 * sigmaSquared ) {
+	// 		if ( Geometry.lineDistanceSquared( line1, line2 ) >
+	// 			 2.5 * sigmaSquared ) {
 
-				// if it's far enough away, we don't want to bother
-				// with computing the push, but will there be
-				// differentiability problems?
+	// 			// if it's far enough away, we don't want to bother
+	// 			// with computing the push, but will there be
+	// 			// differentiability problems?
 
-				return 0;
+	// 			return 0;
 
-			}
+	// 		}
 
-			let start = line2.start;
-			let delta = new Vector3().subVectors( line2.end, start );
-			let u = new Vector3();
-			let v = new Vector3();
+	// 		let start = line2.start;
+	// 		let delta = new Vector3().subVectors( line2.end, start );
+	// 		let u = new Vector3();
+	// 		let v = new Vector3();
 
-			function coeff( t ) {
+	// 		function coeff( t ) {
 
-				u.copy( delta );
-				u.multiplyScalar( t );
-				v.addvectors( start, u );
-				let dSquared = Geometry.pointToLineDistanceSquared( v, line1 );
-				return pushAway( dSquared );
+	// 			u.copy( delta );
+	// 			u.multiplyScalar( t );
+	// 			v.addvectors( start, u );
+	// 			let dSquared = Geometry.pointToLineDistanceSquared( v, line1 );
+	// 			return pushAway( dSquared );
 
-			}
+	// 		}
 
-			// this will integrate the push over all of line2
-			let sol = numeric.dopri( 0, 1, coeff );
+	// 		// this will integrate the push over all of line2
+	// 		let sol = numeric.dopri( 0, 1, coeff );
 
-			return sol.y[ sol.y.length - 1 ];
+	// 		return sol.y[ sol.y.length - 1 ];
 
-		};
+	// 	};
 
-	}
+	// }
 
-	static pushFunctionPoint( pt, r1, r2 ) {
+	// static pushFunctionPoint( pt, r1, r2 ) {
 
-		let sigma = r1 + r2;
-		let sigmaSquared = sigma * sigma;
+	// 	let sigma = r1 + r2;
+	// 	let sigmaSquared = sigma * sigma;
 
-		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+	// 	let pushAway = Geometry.pushAwayFunction( sigmaSquared );
 
-		return function ( line2 ) {
+	// 	return function ( line2 ) {
 
-			if ( Geometry.pointToLineDistanceSquared( pt, line2 ) >
-				 2.5 * sigmaSquared ) {
+	// 		if ( Geometry.pointToLineDistanceSquared( pt, line2 ) >
+	// 			 2.5 * sigmaSquared ) {
 
-				// if it's far enough away, we don't want to bother
-				// with computing the push, but will there be
-				// differentiability problems?
+	// 			// if it's far enough away, we don't want to bother
+	// 			// with computing the push, but will there be
+	// 			// differentiability problems?
 
-				return 0;
+	// 			return 0;
 
-			}
+	// 		}
 
-			let start = line2.start;
-			let delta = new Vector3().subVectors( line2.end, start );
-			let u = new Vector3();
-			let v = new Vector3();
+	// 		let start = line2.start;
+	// 		let delta = new Vector3().subVectors( line2.end, start );
+	// 		let u = new Vector3();
+	// 		let v = new Vector3();
 
-			function coeff( t ) {
+	// 		function coeff( t ) {
 
-				u.copy( delta );
-				u.multiplyScalar( t );
-				v.addvectors( start, u );
+	// 			u.copy( delta );
+	// 			u.multiplyScalar( t );
+	// 			v.addvectors( start, u );
 
-				let dSquared = pt.distanceTo( v );
+	// 			let dSquared = pt.distanceTo( v );
 
-				return pushAway( dSquared );
+	// 			return pushAway( dSquared );
 
-			}
+	// 		}
 
-			// this will integrate the push over all of line2
-			let sol = numeric.dopri( 0, 1, coeff );
+	// 		// this will integrate the push over all of line2
+	// 		let sol = numeric.dopri( 0, 1, coeff );
 
-			return sol.y[ sol.y.length - 1 ];
+	// 		return sol.y[ sol.y.length - 1 ];
 
-		};
+	// 	};
 
-	}
+	// }
 
 	/**
 	 *  Given vectors u and v, v nonzero, find a scalar x such that

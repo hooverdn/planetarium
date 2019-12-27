@@ -233,7 +233,8 @@ var CameraControl = function ( viewer, renderer ) {
 
 			camera.updateWorldMatrix( true );
 			viewer.rotateCameraByWorldQuaternion( wq );
-			viewer.saveViewElements();
+			viewer.computePlanetToCameraQuaternion();
+			viewer.updatePositionAndView();
 
 			startCoords.copy( endCoords );
 			startIntersections = endIntersections;
@@ -281,7 +282,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 		startCoords.copy( endCoords );
 
-		viewer.saveViewElements();
+		viewer.updatePositionAndView();
 
 	}
 
