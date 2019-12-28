@@ -137,16 +137,16 @@ class ShadowStar {
 
 		ShadowStar.allShadows = [];
 		let allShadows = ShadowStar.allShadows;
+		allShadows.push( new ShadowStar( planets.sun, camera ) );
 		allShadows.push( new ShadowStar( planets.mercury, camera ) );
-		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
-		allShadows.push( new ShadowStar( planets.neptune, camera ) );
-		allShadows.push( new ShadowStar( planets.saturn, camera ) );
-		allShadows.push( new ShadowStar( planets.uranus, camera ) );
-		allShadows.push( new ShadowStar( planets.earth, camera ) );
 		allShadows.push( new ShadowStar( planets.venus, camera ) );
+		allShadows.push( new ShadowStar( planets.earth, camera ) );
 		allShadows.push( new ShadowStar( planets.moon, camera ) );
 		allShadows.push( new ShadowStar( planets.mars, camera ) );
-		allShadows.push( new ShadowStar( planets.sun, camera ) );
+		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
+		allShadows.push( new ShadowStar( planets.saturn, camera ) );
+		allShadows.push( new ShadowStar( planets.uranus, camera ) );
+		allShadows.push( new ShadowStar( planets.neptune, camera ) );
 
 		LabeledStar.shadows =
 			allShadows.filter( shadow => shadow.planet !== planets.moon );
@@ -233,9 +233,9 @@ class ShadowStar {
 			candIdx = ( candIdx + 1 ) % slices;
 			cand = candIdx * 2 * Math.PI / slices;
 			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < 0.80 * val[ 0 ]
+			if ( val2[ 0 ] < val[ 0 ]
 				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < 0.85 * val[ 1 ] ) ) {
+					  && val2[ 1 ] < val[ 1 ] ) ) {
 
 				this.index = candIdx;
 				start = cand;
@@ -252,9 +252,9 @@ class ShadowStar {
 		for ( let idx = 0; idx < subdiv; idx ++ ) {
 
 			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < 0.95 * val[ 0 ]
+			if ( val2[ 0 ] < val[ 0 ]
 				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < 0.85 * val[ 1 ] ) ) {
+					  && val2[ 1 ] < val[ 1 ] ) ) {
 
 				start = cand;
 				val = val2;
@@ -364,7 +364,7 @@ class ShadowStar {
 				multiplyScalar( this.radius
 								+ labelObj.getPositionOffset()
 								+ labelRadius * 3.0 );
-			line.end.add( this.position );
+			line.end.add( line.start ); // world position // this.position );
 
 			return line;
 

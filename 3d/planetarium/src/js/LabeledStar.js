@@ -630,7 +630,7 @@ class LabeledStar extends DecoratedStar {
 			if ( shadow.label.vtr ) {
 
 				let noVtrs = true;
-				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up,
+				shadow.setLabelPosition( camera.zoom, LabeledStar.shadows/*onscreen*/, v3tmp, up,
 										 noVtrs );
 
 			}
@@ -669,9 +669,9 @@ class LabeledStar extends DecoratedStar {
 		}
 		if ( needAdjust ) {
 
-			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+			for ( let idx = 0; idx < shadows.length; idx ++ ) {
 
-				let shadow = LabeledStar.shadows[ idx ];
+				let shadow = shadows[ idx ];
 
 				if ( shadow.setLabelVisibility() ) {
 

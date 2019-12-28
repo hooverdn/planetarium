@@ -353,6 +353,7 @@ class StarLabel {
 
 				let vtr = labelData.vtr;
 				this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
+				// labelData.orthogVtr is just an object, not a Vector3.
 				let orthogVtr = labelData.orthogVtr;
 				this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
 

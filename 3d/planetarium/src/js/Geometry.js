@@ -804,18 +804,18 @@ class Geometry {
 												 entity.getRadius() );
 						increm1 = 1 / ( distance * distance );
 						increm2 = increm1;
-						if ( logs ) console.log( entity.getShortName(), ' point increm ', increm1 );
-						if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
-												 Utils.vectorToString( pos ),
-												 'nearest', Utils.vectorToString( nearest ),
-												 increm1 );
+						if ( logs && jdx !== 0 ) console.log( entity.getShortName(), ' point increm ', increm1, 'dist to center', nearest.distanceTo( pos ), 'radius', entity.getRadius() );
+						// if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
+						// 						 Utils.vectorToString( pos ),
+						// 						 'nearest', Utils.vectorToString( nearest ),
+						// 						 increm1 );
 
 					}
 
 					// if, by chance, tmp1 coincided with the position,
 					// use Infinity instead of NaN.
 					val1 += isNaN( increm1 ) ? Infinity : increm1;
-					val1 += isNaN( increm1 ) ? Infinity : increm1;
+					val2 += isNaN( increm1 ) ? Infinity : increm2;
 					//if ( logs ) console.log( 'val ' + val );
 
 				}
