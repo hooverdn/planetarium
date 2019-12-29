@@ -217,7 +217,7 @@ class ShadowStar {
 			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getLabelRadius( zoom ) ),
+			( entity => entity.getRadius( zoom ) ),
 			( entity => ( entity.getLabelHeight( zoom ) * 6.0 ) ),
 			false
 		);
@@ -408,16 +408,17 @@ class ShadowStar {
 
 	}
 
-	getRadius() {
+	getRadius( zoom ) {
 
-		return this.radius;
+		zoom = zoom || 1.0;
+		return this.radius * LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
 	getLabelRadius( zoom ) {
 
-		return this.radius
-			+ this.label.labelMesh.radius
+		return ( this.radius
+				 + this.label.labelMesh.radius )
 			* LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}

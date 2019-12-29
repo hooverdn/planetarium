@@ -181,11 +181,6 @@ function init2( window ) {
 	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
 
-	refresh( false );
-
-	// Has to be done after first refresh.
-	// Planets don't have real positions till now?
-	ShadowStar.updateShadowPositions();
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	// SettingsControl.InitValues needs to happen *after* a home
 	// planet has been set, as it triggers Viewer actions that assume
@@ -196,7 +191,16 @@ function init2( window ) {
 	// this has to be done *after* render.domElement has been added to the page
 	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
 	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+	labelManager.updateDisplay( true, true );
+	ShadowStar.updateShadowPositions();
 	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+	viewer.addViewListener( function () {
+
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		render();
+
+	} );
 
 	refresh();
 	bands.setPlanet( viewer.homePlanet );
@@ -236,15 +240,6 @@ function init2( window ) {
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	window.addEventListener( 'resize', onWindowResize );
-
-	viewer.addViewListener( function () {
-
-		LabeledStar.updateStars( group );
-		labelManager.updateDisplay( true, true );
-		render();
-
-	} );
-
 
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 5000 / viewer.getZoom() );
@@ -304,7 +299,6 @@ function init2( window ) {
 
 	function refresh( doRender ) {
 
-		console.log( 'refresh' );
 		refreshPlanets();
 		viewer.timeUpdate();
 
@@ -312,7 +306,6 @@ function init2( window ) {
 		labelManager.updateDisplay( true, true );
 		if ( doRender !== false ) {
 
-			console.log( 'render' );
 			render();
 
 		}

@@ -12061,3 +12061,469 @@ Total at 10:35
 
 Nov 14/19
 
+Looks like
+
+-36.5
+-141
+Time 16:15.
+
+
+Nov 16/19
+
+Put back Restore All Defaults?
+- We need it after all the fussy setup for eclipse.
+- What do we want to do in st mode?
+  - no change to home planet or location
+  - Tracking off?
+
+- current time and default timezone
+  - make setCurrentTime also set default timezone?
+
+
+Add screen decoration setting to turn directions on or off.
+Show only in sg mode, default on.
+
+
+Tracking home planet is actually nice, but gives nasty jumps at pole.
+- Need the longitude vs roll hack there?
+- Improve that hack?
+
+
+Nov 18/19
+Don't we treat two-letter labels as "round"?  Why not?
+
+Should restoreTimeDefaults get a button?
+
+
+Make star labels come on a bit quicker?
+
+
+Zoom doesn't turn on star labels from Uranus.  No, just a ring in the way.
+
+How keep position and view direction changes separate in Viewer mechanism?
+Problem must be in updatePositionAndView
+
+If we leave out the rotateCameraByPlanetQuaternion when we are on same
+planet, it is better, but planet still rolls around (in a circle
+around the center of the screen?).  Actually, I think that is the same
+as not tracking.  Should we make some othwer adjustment?
+
+Why is the roll changing at all?
+*How* is it being changed.
+
+Seems to roll around worst when we roll along the outside edge of the planet.
+
+Should there be any view adjustment when *we* are changing position?
+
+
+Nov 20/19
+
+"Good" turn.
+
+reportChangeST 1040 476
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.19251632334015684, y: 0.9637679282935849, z: -0.18463164853372105}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.1975799599681936, y: 0.9609094704416518, z: -0.19394625295300622}
+planetarium.min.js:5218 angle 0.6291438310303954
+planetarium.min.js:5219 axis Vector3 {x: 0.8656214312656562, y: 0.07816700528832775, z: -0.49455986191547285}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -0, _y: 2.178399717362135, _z: -0.012195185871246132, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: -0.0009725115486652286, _y: 2.1792527469352296, _z: -0.0012914343556530684, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.98172706916912 124.86198489167991
+
+planetarium.min.js:5230 reportChangeST 1039 476
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.19122577390618026, y: 0.9640668751972727, z: -0.1844119398014898}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.18876379952977068, y: 0.9649917426554775, z: -0.18209658040125112}
+planetarium.min.js:5218 angle 0.2007610050254691
+planetarium.min.js:5219 axis Vector3 {x: -0.6857202021911785, y: 0.0032138388779009526, z: 0.7278581424608482}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -5.421010862427522e-20, _y: 2.1792527469352296, _z: -0.0003189228069879757, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: -0.0007192388982180082, _y: 2.179265241295095, _z: -0.00374823323065574, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.82645140858227 124.8627007657679
+
+planetarium.min.js:5230 reportChangeST 1037 477
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.19026218335388595, y: 0.9642902125409943, z: -0.18424084124606097}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.18308360815328445, y: 0.9660959803497365, z: -0.18204106453670316}
+planetarium.min.js:5218 angle 0.4424482827214975
+planetarium.min.js:5219 axis Vector3 {x: -0.3177786507264589, y: 0.11707334988393271, z: 0.9409094323522457}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -0, _y: 2.179265241295095, _z: -0.003028994332437751, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: -0.004556302638556532, _y: 2.1801833608386527, _z: -0.009197875250315445, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.7340574790427 124.91530514070224
+
+
+"Bad" turn
+
+reportChangeST 964 440
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.09113132320302385, y: 0.993285198145903, z: 0.07127129208538614}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.09113132320302385, y: 0.993285198145903, z: 0.07127129208538614}
+planetarium.min.js:5218 angle 0
+planetarium.min.js:5219 axis Vector3 {x: 0, y: 0, z: 0}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: 4.336808689942018e-19, _y: 2.1801833608386536, _z: -0.004641572611758794, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: 8.673617379884035e-19, _y: 2.1801833608386536, _z: -0.004641572611758794, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.7340574790427 124.9153051407023
+
+planetarium.min.js:5230 reportChangeST 964 441
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.09113132320302385, y: 0.993285198145903, z: 0.07127129208538614}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.08887071632472898, y: 0.9936599505912607, z: 0.06886144328216687}
+planetarium.min.js:5218 angle 0.19053034398125052
+planetarium.min.js:5219 axis Vector3 {x: 0.7278504615228458, y: 0.017590895689511478, z: 0.6855102231548563}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -2.168404344971009e-19, _y: 2.1801833608386536, _z: -0.004641572611758792, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: -0.0032546166822189217, _y: 2.1802407509888733, _z: -0.003961709136687426, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.9594865866334 124.91859335409549
+
+planetarium.min.js:5230 reportChangeST 964 441
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.08662898916093051, y: 0.9936302175681436, z: 0.07207224828211499}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.08662898916093051, y: 0.9936302175681436, z: 0.07207224828211499}
+planetarium.min.js:5218 angle 0
+planetarium.min.js:5219 axis Vector3 {x: 0, y: 0, z: 0}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: 5.421010862427522e-20, _y: 2.1802407509888733, _z: -0.0007070924544685385, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: 5.421010862427522e-20, _y: 2.1802407509888733, _z: -0.0007070924544685385, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.9594865866334 124.91859335409549
+
+planetarium.min.js:5230 reportChangeST 964 442
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: -0.08662898916093051, y: 0.9936302175681436, z: 0.07207224828211499}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: -0.08436737845015348, y: 0.9939965692767992, z: 0.06966323075627336}
+planetarium.min.js:5218 angle 0.19048130072131889
+planetarium.min.js:5219 axis Vector3 {x: 0.7279476709530741, y: 0.013743754913118255, z: 0.6854949289053004}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: 5.421010862427522e-20, _y: 2.1802407509888733, _z: -0.0007070924544685385, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: -0.003253956886709137, _y: 2.180285336451507, _z: -0.000027275788420084355, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 89.8151247912334 -55.07885208706796
+planetarium.min.js:3476 setLatLong 89.8151247912334 -55.07885208706796
+
+==================================================================
+
+reportChangeST 951 467
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: 0.03559930132718923, y: 0.9948553456807524, z: 0.0948447727365434}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: 0.06183999772301362, y: 0.9937218734496066, z: 0.09323439767286427}
+planetarium.min.js:5218 angle 1.5077525366079658
+planetarium.min.js:5219 axis Vector3 {x: 0.05680200871845901, y: -0.09676576809502895, z: 0.9936850194757528}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -0, _y: -1.1502733994510894, _z: -0.0755140091111137, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: 0.02449253779459892, _y: -1.1527062936469663, _z: -0.06623282418949233, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 86.20513870871011 -66.0452056441389
+
+planetarium.min.js:5230 reportChangeST 950 466
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: 0.05845948377242567, y: 0.9947338295307292, z: 0.08418489855188789}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: 0.061996964043096445, y: 0.9942618665850843, z: 0.0871763563369276}
+planetarium.min.js:5218 angle 0.2668124534033872
+planetarium.min.js:5219 axis Vector3 {x: -0.6475425040303254, y: -0.02639687144913529, z: 0.7615719996506133}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -0, _y: -1.1527062936469663, _z: -0.0662328241894923, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: 0.002016917656674143, _y: -1.1528249866430968, _z: -0.06203731095440524, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 86.32996304061902 -66.05200625187496
+
+planetarium.min.js:5230 reportChangeST 948 465
+planetarium.min.js:5216 startPoint (normalized) Vector3 {x: 0.061106861887667174, y: 0.9944879612586011, z: 0.08520355827049056}
+planetarium.min.js:5217 endPoint (normalized) Vector3 {x: 0.06792132654798808, y: 0.9938090924420183, z: 0.0879214489162521}
+planetarium.min.js:5218 angle 0.4221457486439666
+planetarium.min.js:5219 axis Vector3 {x: -0.37470670890416413, y: -0.0562633009780743, z: 0.925434667205233}
+planetarium.min.js:5244 cameraGroup rotation before Euler {_x: -1.734723475976807e-17, _y: -1.1528249866430968, _z: -0.06405422861107946, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5246 cameraGroup rotation after Euler {_x: 0.005111930555067741, _y: -1.1532260066342157, _z: -0.058764471215319365, _order: "YXZ", _onChangeCallback: ƒ}
+planetarium.min.js:5270 lat, long 86.34015176807483 -66.07498300486644
+
+
+Is the issue rotation axis lining up with z-axis?
+
+
+Is change event needed as well as input for number events?
+
+
+Nov 21/19
+
+Plan:
+
+Apply localQ.
+Get new zenith and lat long from that.
+- Or is that the same as from Euler rotation?
+Compute new camera world quaternion.
+Set new lat long to get no-roll cameraGroup rotation.
+Compute camera local quaternion from world using that.
+And set view.
+
+Works!!
+
+
+
+Nov 22/19
+
+Tour
+- Should we have a "Space Traveller Mode - Advanced" and put onscreen controls in there?
+
+With examples, suggest things to try.
+
+Change in size registering only on refresh.
+
+Should BB be more like 100 or at least 40 with the lower base radius?
+Should be 60 with BR of 0.6?
+
+
+Do I need to explain Greek letters?  Maybe I do?
+
+
+Nov 23/19
+
+Is there something to take the long-term wave up and down out of track on ST?
+- roll correction would do most of it
+- no, not if it is to preserve orientation.
+To make it work better on SG?
+
+
+Nov 24/19
+
+For off-center tracking
+- move body to center without changing roll.
+- make a step, including updating roll if ST
+- invert first change
+
+
+Nov 25/19
+
+After "Use Real Time" sometimes not looking at tracking target?
+
+Elevation, rotation, roll all coming back as 0 when we refresh page.
+
+Neighbors:
+Octans, Volans
+Triang. Aust., Centaurus.
+
+
+Nov. 28/19
+
+Problem with Jupiter off-center.
+Usually happens after going through Jupiter, but also from Neptune in 2150.
+Reverses when go back through Jupiter.
+
+We are also getting a jump when look at a planet different from the one we are tracking.
+This happened before, too, and is probably related to motion of offcenter tracked planet.
+Now, however, there is a steady movement clockwise when one cycles through the planets.
+
+
+Dec 3/19
+
+39.0, 3.0, 1.1
+0.2, 80.5, -33.1
+
+
+Dec 4/19
+
+planetCameraQ = cameraWQ * planetWQ.inverse
+
+rotateCameraByPlanetQ
+planetDir = (planetWP - cameraWP).normalize()
+poleQ = rotation from Y-axis to proj of planet pole onto plane orthog to planetDir
+qToPlanet = poleQ * Q( neg Z-axis to planetDir )
+ - would make more sense if planetDir were camera-local.
+ - does it work because camera is looking at or near planet?
+   - which is when it does work well.
+
+Then
+rotateCameraByWQ( qToPlanet * planetCameraQ )
+
+cameraQ = cameraQ * cameraWQ.inv * qToPlanet * planetCameraQ
+
+======
+
+Camera-local planetQ is 
+
+  planetWQ * cameraWQ.inverse
+
+so planetCameraQ is its inverse.
+And camera-local planetQ is how planet is rotated in camera-space.
+
+
+Dec 4/19
+
+Reorg that could be done.
+
+Do all initialization before any refresh.
+Outer and inner viewer class, outer saving after each action.
+
+
+Dec 18/19
+
+Things to try:
+
+- straighten out Viewer.js so it needs only one rotateCameraByPlanetQuaternion in
+  updatePositionAndView.
+- should we factor out classes that coordinate different forms of position and view.
+- is there a non-incremental way to keep tracking solid?  Why is there a
+  difference between the quaternion method and the quaternionChangeToPlanet method?
+- should we be using world or view positions, directions, and quaternions.
+- or should we work with projected?
+
+- is it better to rotate by parent-local quaternion as having less roundoff error?
+
+- straighten out when an update is needed and when it is not.
+- can we do without constant world matrix updates?
+
+Need to get rid of circularity
+quaternion -> view euler -> settings control -> viewer -> quaternion
+
+
+Dec 20/19
+
+Position of a planet
+- if a quaternion, can we include direction of pole?
+  - not to include distance
+
+
+Camera
+
+- position
+- direction of view - quaternion
+
+Planet being tracked
+- where planet should appear on screen (?)
+- or camera local direction
+  - plus directin of pole
+  - are those the same?
+
+
+Dec 21/19
+
+Camera-planet quaternion always camera local.
+Recompute when view changes when tracking or when start tracking a planet.
+
+On camera position update update or change of planet, set camera quaternion to planet
+quaternion and then apply planet-to-camera quaternion.
+
+To compute planet-to-camera quaternion:
+- compute planet world quaternion
+- convert to camera-parent-local quaternion
+- multiply camera q (local) * inverse of planet local quaternion
+
+
+Dec 22/19
+
+Planet-local approach.
+
+Compute planet-camera quaternion:
+Get camera world pos.
+Get camera wq.
+
+Convert both to planet.
+Compute camera to planet quaternion from world pos.
+Return camera local q * cpq inverse.
+
+Get planet direction:
+
+
+
+Dec 23/19
+
+If localToWorld for vector is
+
+v -> MW4 * v,
+
+so for direction it should be
+
+v -> MW3 * v
+
+shouldn't localToWorld for Quaternion be
+
+WQ = MW3 * LQ * inv(MW3)
+
+Because then
+
+  WQ * wdir = MW3 * LQ * inv(MW3) * MW3 * ldir
+            = MW3 * LQ * ldir
+			= localToWorld( LQ * ldir )
+
+which it seems like it should be.
+But that doesn't work.  Is there more than one sense in which a Q can be localized or world-ized?
+Of have I just done it some other way somewhere?
+
+The two senses are applying it to a vector or setting the rotation of an object.
+
+Why does it work so perfectly for own planet?  Because the relative tilt never changes.
+
+
+So what do we want to do about that?
+Tilt the planet-camera quaternion by the change in Q to planet?
+
+Is the business of localizing the planet-camera quaternion pointless? apparently yes.
+
+
+Dec 25/19
+
+Sun label getting turned on somehow. x fixed
+Set from geolocate not showing up on earth in ST. x fixed
+
+Sometimes jerk on update after turning off tracking.  Is that significant?
+
+There is a twitch after rolling planet when we are tracking home planet.
+Maybe happens less often now, but still after a large turn. (?)
+Added proper updates to going off edge of planet.  Seems to be fixed.
+
+
+Have one more go at improving labels?
+
+
+Dec 26/19
+
+Need different titles for ST and SG.
+
+There is a jerk on first update after refresh.
+And a smaller one after changing planets.
+Planet labels don't take account of planet scale on first drawing.
+
+Direction to star seems to go along baseline instead of center of label.
+
+
+Dec 27/19
+
+How do we get angle of starlabel?
+Can we set a different basepoint (one whose position is the position?) for an object?
+
+
+7.94017 e-8
+
+3.3379421944391554 "subtotal " 5.022120607343734e-10
+planetarium.min.js:1247 line 0 Sun 1.9674076746348595e-8 otherLine (-488787.14, 50662.31, -94050.05) (-496143.63, 50526.73, -47613.42)
+planetarium.min.js:1247 line 1 Mercury 7.92996062380184e-8 otherLine (-490170.26, 47237.09, -87220.49) (-502434.73, 45725.91, -10521.82)
+planetarium.min.js:1247 line 2 Venus 2.3702912524935195e-9 otherLine (-488353.07, 51184.8, -96502.32) (-479560.39, 109607.13, -119424.23)
+planetarium.min.js:1247 line 3 Earth 8.967916871844478e-10 otherLine (-486064.61, 56593.21, -107946.92) (-477648.69, 51855.58, -163807.08)
+planetarium.min.js:1247 line 5 Jupiter 7.105954301218937e-10 otherLine (-504175.42, 17261.04, -15434.22) (-494810.4, 79441.72, -39873.08)
+planetarium.min.js:1247 line 6 Saturn 5.850707210215345e-11 otherLine (-517489.08, -10814.7, 53042.66) (-527892.01, -11006.44, 118709.35)
+planetarium.min.js:1247 line 7 Uranus 1.1292667730207732e-11 otherLine (-430852.82, 180153.16, -387933.6) (-440723.63, 114614.21, -362174.84)
+planetarium.min.js:1258 3.3379421944391554 "subtotal " 1.0393120811933918e-7
+planetarium.min.js:2908 Mars 0 3.3379421944391554 (2) [1.0393120811933918e-7, 1.035233731547336e-7] 3.5342917352885173
+
+
+Dec 28/19
+
+Labels:
+Are angles quite right yet?  Why doesn't Sun label turn more away from Venus? or Mercury from Sun?
+- Something about distance from the actual body.  Maybe handle it separately from the label since it has a different radius.
+- When a label is placed before other has a label, the body seems to be nearly ignored.
+Center long labels in middle of side.
+- hard?
+Can we make label texture a size that the browser won't adjust?  Would that make the text clearer?
+- I don't think it matters.  Changing size of text is not the way to do it.
+
+Why do we need to go through everything twice?  Shouldn't the second value be the same as the second time through?
+- the first go through with all the Infinity-s happens before planet positions are set.  We would be better to skip that.
+- problem is that planet positions are still not set on first go.  when *do* they get set?
+- need to updape planet world matrix before this happens.
+
+
+line (-403159.15, -114656.62, 272610.64) (-403775.89, -128903.3, 265709.02)
+planetarium.min.js:1247 line 86 TRIANGULUM AUSTRALE 1.0998306650572165e-20 otherLine (6118954967.23, -3108163933.95, 7742752593.24) (5637105444.41, -3241606833.19, 6974102408.29)
+planetarium.min.js:1258 5.105088062083414 "subtotal " 4.976690213124541e-10
+planetarium.min.js:1247 line 0 Sun 8.093652045134923e-8 otherLine (-409411.61, -110348.15, 265176.01) (-400325.6, -156327.77, 259281.42)
+planetarium.min.js:1247 line 1 Mercury 3.8143702633156425e-9 otherLine (-404884.4, -113491.88, 270549.06) (-401917.03, -43574.9, 304331.66)
+planetarium.min.js:1247 line 3 Earth 9.124600090152847e-10 otherLine (-422722.97, -103037.51, 248565.02) (-438349.2, -131630.5, 213436.23)
+planetarium.min.js:1247 line 4 Mars 6.920307695157391e-9 otherLine (-410237.81, -109874.16, 264153.52) (-419075.1, -151162.88, 233726.52)
+planetarium.min.js:1247 line 5 Jupiter 1.1879718512986422e-10 otherLine (-350310.17, -142663.64, 338987.78) (-338046.26, -91481.56, 378641.35)
+planetarium.min.js:1247 line 6 Saturn 2.6460207856707944e-11 otherLine (-289122.55, -175838.69, 415523.17) (-275761.29, -126174.4, 456161.38)
+planetarium.min.js:1247 line 7 Neptune 3.999973121391157e-12 otherLine (-107514.17, -282789.49, 639117.21) (-106309.84, -211215.12, 670989.46)
+planetarium.min.js:1258 5.105088062083414 "subtotal " 9.363435359054839e-8
+planetarium.min.js:2895 Venus 13 5.105088062083414 (2) [9.363435359054839e-8, 9.323058480625796e-8] 5.105088062083414
+
+line (-487873.1, 51291.31, -96690.46) (-486279.81, 67050.19, -96374.69)
+planetarium.min.js:1247 line 86 TRIANGULUM AUSTRALE 6.539605063182878e-17 otherLine (-63252603.98, 244885956.73, 446403413.12) (53252873.66, 63655397.1, -237535808.57)
+planetarium.min.js:1258 1.5707963267948966 "subtotal " 5.90891970879626e-10
+planetarium.min.js:1247 line 0 Sun 1.2005497453787022e-7 otherLine (-488486.74, 50615.31, -93952.58) (-487609.62, 93857.48, -75452.1)
+planetarium.min.js:1247 line 1 Mercury 2.0205541994291996e-9 otherLine (-490192.08, 47178.56, -87170.01) (-503211.08, -24168.42, -59306.6)
+planetarium.min.js:1247 line 3 Earth 4.147590025575997e-9 otherLine (-485156.77, 56447.2, -107662.7) (-485809.09, 4991.07, -131652.37)
+planetarium.min.js:1247 line 4 Mars 4.120019059284555e-9 otherLine (-492453.37, 43480.17, -77721.01) (-486407.27, 89337.83, -83915.06)
+planetarium.min.js:1247 line 5 Jupiter 1.2567005310504384e-10 otherLine (-507354.44, 17661.26, -16223.04) (-507796.23, -42688.29, -45990.09)
+planetarium.min.js:1247 line 6 Saturn 3.726822676436679e-11 otherLine (-523572.69, -9841.32, 51028.36) (-523164.96, 49104.62, 80223.09)
+planetarium.min.js:1247 line 7 Uranus 9.600917984377572e-12 otherLine (-416056.63, 180832.1, -390376.23) (-418390.38, 115395.2, -413294.19)
+planetarium.min.js:1258 1.5707963267948966 "subtotal " 1.319909295600252e-7
+planetarium.min.js:2895 Venus 4 1.5707963267948966 (2) [1.319909295600252e-7, 1.311065689908934e-7] 1.5707963267948966

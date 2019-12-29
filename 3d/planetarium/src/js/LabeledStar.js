@@ -639,6 +639,22 @@ class LabeledStar extends DecoratedStar {
 			//);
 
 		}
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+
+			if ( shadow.label.vtr ) {
+
+				let noVtrs = true;
+				shadow.setLabelPosition( camera.zoom, LabeledStar.shadows/*onscreen*/, v3tmp, up,
+										 noVtrs );
+
+			}
+			//shadow.label.setScaleFactor(
+			//	LabeledStar.getStarScaleFactor( camera.zoom )
+			//);
+
+		}
 
 		// Planets: do them last so they can take account of star
 		// label positions
@@ -680,6 +696,18 @@ class LabeledStar extends DecoratedStar {
 				}
 
 			}
+			for ( let idx = 0; idx < shadows.length; idx ++ ) {
+
+				let shadow = shadows[ idx ];
+
+				if ( shadow.setLabelVisibility() ) {
+
+					shadow.setLabelPosition( camera.zoom, shadows /* onscreen */, v3tmp, up );
+
+				}
+
+			}
+
 			// for ( let idx = LabeledStar.shadows.length - 1; idx >= 0; idx -- ) {
 
 			// 	let shadow = LabeledStar.shadows[ idx ];
@@ -792,6 +820,17 @@ class LabeledStar extends DecoratedStar {
 		}
 		if ( needAdjust ) {
 
+			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+				let shadow = LabeledStar.shadows[ idx ];
+
+				if ( shadow.setLabelVisibility() ) {
+
+					shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
+
+				}
+
+			}
 			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
 				let shadow = LabeledStar.shadows[ idx ];

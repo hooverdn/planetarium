@@ -121,6 +121,7 @@ class DecoratedPlanet {
 
 	getWorldPosition( vector ) {
 
+		this.group.updateWorldMatrix( true );
 		return this.group.getWorldPosition( vector );
 
 	}
