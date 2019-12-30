@@ -479,7 +479,7 @@ class Viewer {
 		//this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
-		LabelManager.updatePlanetLabels( false, true );
+		LabelManager.getLabelManager().updateDisplay( false, true );
 
 	}
 
