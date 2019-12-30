@@ -755,7 +755,7 @@ class Geometry {
 					if ( hasLine ) {
 
 						otherLine.projectOnPlane( thisPlane );
-						let distSq = line.distanceToLineSquared( otherLine );
+						let distSq = line.planarDistanceToLineSq( otherLine, xVtr, yVtr );
 						//console.log( distSq );
 						increm1 = 1 / Math.max(
 							0,
@@ -789,7 +789,9 @@ class Geometry {
 
 						// }
 
-						if ( logs ) console.log( 'line', idx, entity.name, increm2,
+						if ( logs ) console.log( 'line', idx, entity.name, increm1, increm2,
+												 distSq,
+												 line.end.distanceToSquared( otherLine.start ),
 												 'otherLine',
 												 Utils.vectorToString( otherLine.start ),
 												 Utils.vectorToString( otherLine.end ) );
@@ -814,8 +816,8 @@ class Geometry {
 
 					// if, by chance, tmp1 coincided with the position,
 					// use Infinity instead of NaN.
-					val1 += isNaN( increm1 ) ? Infinity : increm1;
-					val2 += isNaN( increm1 ) ? Infinity : increm2;
+					val1 += isNaN( increm1 ) ? Infinity : ( increm1 < 2.0e-10 ? 0 : increm1 );
+					val2 += isNaN( increm2 ) ? Infinity : ( increm2 < 2.0e-10 ? 0 : increm2 );
 					//if ( logs ) console.log( 'val ' + val );
 
 				}

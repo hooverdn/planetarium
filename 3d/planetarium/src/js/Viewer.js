@@ -36,7 +36,7 @@ import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
 import { planets } from './DecoratedPlanet.js';
-import ShadowStar from './ShadowStar.js';
+import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
 
 let viewer;
@@ -479,7 +479,7 @@ class Viewer {
 		//this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
-		ShadowStar.recomputeLabelVectors = true;
+		LabelManager.updatePlanetLabels( false, true );
 
 	}
 

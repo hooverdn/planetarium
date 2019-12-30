@@ -482,10 +482,7 @@ class LabeledStar extends DecoratedStar {
 			for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 				let star = allStars[ idx ];
-
-				// main first because it comes first when cycling through labels
-				if ( star.main ) star.computeLabelVectors( true, zoom, false, true );
-				star.computeLabelVectors( false, zoom, false, true );
+				star.computeLabelVectors( zoom, false, false );
 
 			}
 
@@ -494,24 +491,11 @@ class LabeledStar extends DecoratedStar {
 				for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 					let star = allStars[ idx ];
-
-					// main first because it comes first when cycling through labels
-					if ( star.main ) star.computeLabelVectors( true, zoom, true, true );
-					star.computeLabelVectors( false, zoom, false, true );
+					star.computeLabelVectors( zoom, false, false );
 
 				}
 
 			}
-
-		}
-
-		for ( let idx = 0; idx < allStars.length; idx ++ ) {
-
-			let star = allStars[ idx ];
-
-			// main first because it comes first when cycling through labels
-			if ( star.main ) star.computeLabelVectors( true, zoom );
-			star.computeLabelVectors( false, zoom );
 
 		}
 
@@ -812,53 +796,27 @@ class LabeledStar extends DecoratedStar {
 		};
 		let shadows = LabeledStar.shadows.filter( filter );
 		let shadowLen = shadows.length;
-		let needAdjust = false;
-		for ( let idx = 0; idx < shadowLen; idx ++ ) {
 
-			needAdjust = needAdjust || shadows[ idx ].needAdjustLabel();
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+
+			let shadow = LabeledStar.shadows[ idx ];
+
+			if ( shadow.setLabelVisibility() ) {
+
+				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
+
+			}
 
 		}
-		if ( needAdjust ) {
+		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 
-			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+			let shadow = LabeledStar.shadows[ idx ];
 
-				let shadow = LabeledStar.shadows[ idx ];
+			if ( shadow.setLabelVisibility() ) {
 
-				if ( shadow.setLabelVisibility() ) {
-
-					shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
-
-				}
+				shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
 
 			}
-			for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
-
-				let shadow = LabeledStar.shadows[ idx ];
-
-				if ( shadow.setLabelVisibility() ) {
-
-					shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
-
-				}
-
-			}
-
-			// for ( let idx = LabeledStar.shadows.length - 1; idx >= 0; idx -- ) {
-
-			// 	let shadow = LabeledStar.shadows[ idx ];
-
-			// 	if ( shadow.planet === viewer.homePlanet ||
-			// 		 ( shadow.planet.name === 'Sun' &&
-			// 		   viewer.homePlanet.isInnerPlanet() ) ) {
-
-			// 		shadow.setLabelVisibility( false );
-			// 		continue;
-
-			// 	}
-			// 	shadow.setLabelPosition( camera.zoom, shadows/*onscreen*/, v3tmp, up );
-			// 	shadow.setStarLabelVisible( true );
-
-			// }
 
 		}
 
