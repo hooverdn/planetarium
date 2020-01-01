@@ -684,7 +684,6 @@ class Viewer {
 				Math.max( altitude, MIN_ALT ) * this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
-			this.camera.updateWorldMatrix( true );
 			this.computePlanetToCameraQuaternion();
 			this.updatePositionAndView();
 			if ( this.viewListener ) this.viewListener();
@@ -742,6 +741,7 @@ class Viewer {
 
 		}
 		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		// causes view to move when changing planets.
 		//this.updatePositionAndView();
 		if ( this.viewListener ) this.viewListener();
@@ -752,6 +752,7 @@ class Viewer {
 
 		Utils.rotate( this.camera, elevation, rotation, roll );
 		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
 
 		this.saveViewElements( elevation, rotation, roll );
