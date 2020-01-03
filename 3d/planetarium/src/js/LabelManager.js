@@ -130,8 +130,7 @@ class LabelManager {
 
 				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up );
 
-			}
-			if ( planetLabels ) {
+			} else if ( planetLabels ) {
 
 				LabeledStar.updatePlanetLabels( this.camera, this.up );
 

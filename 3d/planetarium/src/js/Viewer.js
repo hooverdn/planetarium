@@ -100,12 +100,6 @@ class Viewer {
 			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
 
 		}
-		obj = ssettings.get( 'view', 'planetWDir' );
-		if ( typeof obj === 'object' ) {
-
-			this.planetWDir = new Vector3( obj.x, obj.y, obj.z );
-
-		}
 		this.latitude = ssettings.get( 'location', 'latitude' );
 		this.longitude = ssettings.get( 'location', 'longitude' );
 		this.altitude = ssettings.get( 'location', 'altitude' );
@@ -242,13 +236,6 @@ class Viewer {
 
 		let q = this.planetCameraQuaternion;
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
-
-		if ( this.planetWDir ) {
-
-			let pwd = this.planetWDir;
-			ssettings.set( 'view', 'planetWDir', { x: pwd.x, y: pwd.y, z: pwd.z } );
-
-		}
 
 	}
 

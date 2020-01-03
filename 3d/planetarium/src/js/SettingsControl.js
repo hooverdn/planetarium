@@ -994,7 +994,7 @@ class SettingsControl {
 
 			ev.preventDefault();
 			ev.stopPropagation();
-			let increm = ev.deltaY > 0 ? 1 : - 1;
+			let increm = ev.deltaY < 0 ? 1 : - 1;
 			let obj = {};
 			obj[ field ] = increm;
 			SettingsControl.changeTime( obj );
@@ -1472,7 +1472,7 @@ class SettingsControl {
 
 			ev.preventDefault();
 			ev.stopPropagation();
-			let increm = ev.deltaY > 0 ? 1 : - 1;
+			let increm = ev.deltaY < 0 ? 1 : - 1;
 			ev.target.value
 				= SettingsControl.findNext(
 					ev.target.value,
