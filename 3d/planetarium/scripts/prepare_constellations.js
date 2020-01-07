@@ -375,7 +375,7 @@ const constellations = {
 		   neighbors: [ 'And', 'Aqr', 'Cyg', 'Del', 'Equ', 'Lac', 'Psc', 'Vul' ], },
     Per: { abbr: 'Per', nom: 'Perseus', gen: 'Persei',
 		   color: 0,
-           labelPos: [ { latitude: 56, longitude: 55 } ],
+           labelPos: [ { latitude: 56, longitude: 59 } ],
            neighbors: [ 'And', 'Ari', 'Aur', 'Cam', 'Cas', 'Tau', 'Tri' ],
            explan: 'Andromeda\'s Rescuer' },
     Phe: { abbr: 'Phe', nom: 'Phoenix', gen: 'Phoenicis',

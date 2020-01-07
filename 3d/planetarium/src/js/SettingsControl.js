@@ -462,19 +462,32 @@ class SettingsControl {
 
 		case 'location-planet':
 			Bands.bands.setPlanet( value );
-			let planetIndicator =
-				value === 'earth' ? 'Sun/Moon'
-					: ( value === 'moon' ? 'Sun/Earth'
-						: 'Sun' );
 
 			document.getElementById( 'geolocate' ).style.display =
 				value === 'earth' ? '' : 'none';
-			document.getElementById( 'sun_mag' ).innerHTML =
-				planetIndicator + ' Magnification&nbsp;&nbsp;';
-			document.getElementById( 'restorePlanetDefaults' ).title =
-				'Planet mag. 40, ' +
-				planetIndicator +
-				' mag. 5, sun brightness 3.';
+
+			if ( value === 'sun' ) {
+
+				document.getElementById( 'sun_mag_row' ).style.display = 'none';
+				document.getElementById( 'restorePlanetDefaults' ).title =
+					'Planet mag. 40, Sun brightness 3.';
+
+			} else {
+
+				document.getElementById( 'sun_mag_row' ).style.display = '';
+				let planetIndicator =
+					value === 'earth' ? 'Sun/Moon'
+						: ( value === 'moon' ? 'Sun/Earth'
+							: 'Sun' );
+
+				document.getElementById( 'sun_mag' ).innerHTML =
+					planetIndicator + ' Magnification&nbsp;&nbsp;';
+				document.getElementById( 'restorePlanetDefaults' ).title =
+					'Planet mag. 40, ' +
+					planetIndicator +
+					' mag. 5, Sun brightness 3.';
+
+			}
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
 			document.getElementById( 'os-home-planet' ).value
@@ -520,9 +533,28 @@ class SettingsControl {
 		}
 		if ( section === 'location' && item === 'planet' ) {
 
-			document.getElementById( 'sun_mag' ).innerHTML =
-				( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
-				' Magnification&nbsp;&nbsp;';
+			if ( value === 'sun' ) {
+
+				document.getElementById( 'sun_mag_row' ).style.display = 'none';
+				document.getElementById( 'restorePlanetDefaults' ).title =
+					'Planet mag. 40, Sun brightness 3.';
+
+			} else {
+
+				document.getElementById( 'sun_mag_row' ).style.display = '';
+				let planetIndicator =
+					value === 'earth' ? 'Sun/Moon'
+						: ( value === 'moon' ? 'Sun/Earth'
+							: 'Sun' );
+
+				document.getElementById( 'sun_mag' ).innerHTML =
+					( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
+					' Magnification&nbsp;&nbsp;';
+
+				document.getElementById( 'restorePlanetDefaults' ).title =
+					'Planet mag. 40, Sun/Moon/Earth mag. 5, Sun brightness 3.';
+
+			}
 
 		}
 		return value;
@@ -1294,6 +1326,7 @@ class SettingsControl {
 		SettingsControl.restoreTimeDefaults();
 		SettingsControl.restoreStarDefaults();
 		SettingsControl.restorePlanetDefaults();
+		SettingsControl.restoreDecorationDefaults();
 
 	}
 

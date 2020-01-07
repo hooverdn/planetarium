@@ -35,7 +35,6 @@ fs.mkdirs( destDir, function ( err ) {
 						  ],
 		'3d/planetarium/css': [ 'controlstyle.css', 'text.css' ],
 		'3d/planetarium/js': [ 'planetarium.min.js', 'screenfull.min.js' ],
-		'3d/planetarium/js/three.js': [ '../../js/three.js/WebGL.js' ],
 		'3d/planetarium/js/three.js/fonts': [ '../../../js/three.js/fonts/helvetiker_regular.typeface.json' ],
 		'3d/planetarium/js/numericjs': [ 'numeric.js' ],
 		'3d/planetarium/images': [ 'mercurymap.jpg', 'land_ocean_ice_cloud_2048.jpg', 'moon_color.jpg',

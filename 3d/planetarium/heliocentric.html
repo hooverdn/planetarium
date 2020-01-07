@@ -435,6 +435,67 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </table>
       </div>
 
+      <span class="accordion" title="Size of planets, brightness of Sun.">Planets</span>
+      <div id="planets" class="control">
+        <table class="nonoption">
+          <tr>
+            <td>
+              Planet Magnification&nbsp;&nbsp;
+            </td>
+            <td>
+              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
+                     >
+            </td>
+          </tr>
+          <tr style="display:none;">
+            <td>
+              Planet Color
+            </td>
+            <td>
+              <select id="planetcolor">
+                <option value="green">Green
+                <option value="blue">Blue
+                <option value="white">White
+                <option value="natural">Natural
+              </select>
+            </td>
+          </tr>
+          <tr id="sun_mag_row">
+            <td id="sun_mag">
+              Sun/Moon Magnification&nbsp;&nbsp;
+            </td>
+            <td>
+              <input type="range" id="sunmoonmag-range" min="1" max="40" step=".1"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="40" step=".1"
+                     >
+            </td>
+          </tr>
+          <tr>
+            <td title="Affects brightness of planets">
+              Sun Brightness
+            </td>
+            <td>
+              <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
+                     >
+            </td>
+          </tr>
+        </table>
+      <input type="button" class="centered" id="restorePlanetDefaults"
+             value="Restore Planet Defaults"
+			 title="Planet mag. 40, sun mag. 5, sun brightness 3.">
+      </div>
+
       <span class="accordion" title="Size, brightness, and color intensity of stars.">
 		Stars
 	  </span>
@@ -484,67 +545,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                value="Restore Star Defaults"
 			   title="Base radius 0.6, brightness boost 80, color level 5">
       </div>
-      
-      <span class="accordion" title="Size of planets, brightness of Sun.">Planets</span>
-      <div id="planets" class="control">
-        <table class="nonoption">
-          <tr>
-            <td>
-              Planet Magnification&nbsp;&nbsp;
-            </td>
-            <td>
-              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
-                     >
-            </td>
-          </tr>
-          <tr style="display:none;">
-            <td>
-              Planet Color
-            </td>
-            <td>
-              <select id="planetcolor">
-                <option value="green">Green
-                <option value="blue">Blue
-                <option value="white">White
-                <option value="natural">Natural
-              </select>
-            </td>
-          </tr>
-          <tr>
-            <td id="sun_mag">
-              Sun/Moon Magnification&nbsp;&nbsp;
-            </td>
-            <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="40" step=".1"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="40" step=".1"
-                     >
-            </td>
-          </tr>
-          <tr>
-            <td title="Affects brightness of planets">
-              Sun Brightness
-            </td>
-            <td>
-              <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
-                     >
-            </td>
-          </tr>
-        </table>
-      <input type="button" class="centered" id="restorePlanetDefaults"
-             value="Restore Planet Defaults"
-			 title="Planet mag. 40, sun mag. 5, sun brightness 3.">
-      </div>
+
       <span id="screen-decorations" class="accordion" title="Lines, labels, label colors, onscreen controls.">
 		Screen Decorations
 	  </span>
@@ -576,20 +577,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<option value="true">Colorblind-Friendly</select>
             </td>
           </tr>
-          <tr>
-            <td>
-              On-Screen Controls&nbsp;&nbsp;
-            </td>
-            <td>
-              <select id="os-controls-on"><option value="true">ON <option value="false">OFF</select>
-            </td>
-          </tr>
           <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">
             <td>
               Direction Markings&nbsp;&nbsp;
             </td>
             <td>
               <select id="directions"><option value="true">ON <option value="false">OFF</select>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              On-Screen Controls&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="os-controls-on"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
 	      <tr>
