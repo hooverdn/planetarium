@@ -24,10 +24,10 @@ body {
 }
 
 .footer {
-    margin: 4em;
+    //margin: 4em;
     text-align: center;
     color:#557;
-    font-size: .7em;
+    font-size: .9em;
 }
 
 li {
@@ -40,4 +40,32 @@ h2 {
 
 h3 {
     margin-top: 3ex;
+}
+
+table.center {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+button.enterbutton {
+	font-size: 1.6em;
+    padding: 1.5ex;
+	margin-top: 3ex;
+	margin-bottom: 5ex;
+	background-color: rgb(127, 119, 109);
+	color: white;
+	border: none;
+	-webkit-transition-duration: 0.4s; /* Safari */
+	transition-duration: 0.4s;
+}
+
+button.enterbutton:hover {
+	background-color: rgb(159, 149, 135);
+}
+button.enterbutton:active {
+	transform: translateY(4px);
+}
+
+entertext {
+	font-size: 1.2em;
 }

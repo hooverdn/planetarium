@@ -4,27 +4,39 @@
     <title>About The Planetarium</title>
 
     <link rel="stylesheet" href="/css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+		  
+	  }
+	</script>
   </head>
 
   <body>
 
     <div class="header">
 
-      <div class="topleft">
+	  <div class="topleft">
         &nbsp;
       </div>
-
-      <div class="topright">
-        <a href="heliocentric.html">Enter the Planetarium</a>
-      </div>
-
       <div class="topcenter">
-        <img src="images/dogtooth-55-50.png">
+		<table class="center">
+		  <tr><td><img src="images/dogtooth-55-50.png"></td></tr>
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+						 Enter The Planetarium</button></td></tr>
+		</table>
       </div>
 
     </div>
 
-    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.0</h1>
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.1</h1>
 	<h1 style="margin-block-start: 0.3em;">Space Traveler Edition</h1>
 
     <h2>The Planetarium On Laptop or Desktop</h2>
@@ -63,7 +75,7 @@
 	The Planetarium is a static web page running a large Javascript
 	application.  It does not communicate with the web server using
 	cookies or by any other means.  It uses the browser's
-	persistent storage to preserve your control settings between
+	persistent storage to save your control settings between
 	sessions.
 
 	
@@ -81,7 +93,7 @@
 	<p>
 	  <em>Space Traveler</em> model lets you travel to the neighborhood of
 	  other planets to see what they look like and what the solar system
-	  looks like from there.  (That is why this is Space Traveler Edition.)
+	  looks like from there.  Not strictly useful, but enormous fun!
 	</p>
 
     <h2>Video Guides</h2>
@@ -90,22 +102,18 @@
 	offer the following video guides.  For now, you need to use the
 	Chrome browser to play them.
 
-	Introductions to the basics:
+	Introductory:
 	<ul>
-	  <li><a href="stargazer-basics.html"><b>Stargazer Mode: The Basics</b></a></li>
-	  <li><a href="spacetraveler-basics.html"><b>Space Traveler Mode: The Basics</b></a></li>
+	  <li><a href="stargazer-basics.html"><b>Introduction To Stargazer Mode</b></a></li>
+	  <li><a href="spacetraveler-basics.html"><b>Introduction Space Traveler Mode</b></a></li>
 	</ul>
 
 	More advanced examples:
 	<ul>
-	  <li><a href="stargazer-eclipse.html"><b>Stargazer Mode: Watching an Eclipse</b></a></li>
-	  <li><a href="spacetraveler-tour.html"><b>Space Traveler Mode: A Quick Tour of the Solar
+	  <li><a href="spacetraveler-tour.html"><b>Space Traveler Mode: Touring the Solar
 		  System</b></a></li>
-	</ul>
-
-	A sort of reference video:
-	<ul>
-	  <li><a href="controlpanel-video.html"><b>Details of the Control Panel</b></a></li>
+	  <li><a href="stargazer-eclipse.html"><b>Stargazer Mode: Watching a Solar Eclipse</b></a></li>
+	  <li><a href="stargazer-eclipse.html"><b>Stargazer Mode: Watching a Solar Eclipse From the Moon</b></a></li>
 	</ul>
 
 	<p>I regret the unprofessional quality of the videos &ndash; I hope
@@ -776,9 +784,10 @@
 	<p>
 	  I don't have any information about where longitude zero is for
 	  planets other than earth or how rotated they are at any given
-	  moment, so I have determined that arbitrarily.  Longitude 0
-	  is the left edge of the image I have used for the planet and I
-	  have used 0 as the rotation of the planet at the start of 
+	  moment, so I have determined that arbitrarily.  Longitude 0 is
+	  the left edge of the image I have used for the planet and I have
+	  used 0 as the rotation of the planet at the start of the J2000 Julian
+	  epoch.
 	</p>
     <!--
 		<p>
@@ -793,14 +802,20 @@
 			 target="_blank">Attribution-Share Alike 3.0
 			Unported</a> license, so that file is subject to the same license.
 		  -->
-		<p><a href="heliocentric.html">Enter the Planetarium</a>
 
-    <p style="margin: 4ex 0em;">
+	<p style="margin: 4ex 0em;">
     &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
     
     <footer class="footer">
       <div style="margin: 2em">
-        <img src="images/canismajor.png">
+    	<table class="center">
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+			  Enter The Planetarium</button>
+          </td></tr>
+          <tr><td>
+			  <img src="images/canismajor.png"></td></tr>
+		</table>
       </div>
       <div>
         <script>
