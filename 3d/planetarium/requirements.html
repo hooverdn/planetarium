@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Planetarium Requirements</title>
+
+    <link rel="stylesheet" href="/css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+		  
+	  }
+	</script>
+  </head>
+
+  <body>
+
+    <div class="header">
+
+	  <div class="topleft">
+        &nbsp;
+      </div>
+      <div class="topcenter">
+		<table class="center">
+		  <tr><td><img src="images/dogtooth-55-50.png"></td></tr>
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+			  Enter The Planetarium</button></td></tr>
+		</table>
+      </div>
+
+    </div>
+
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.1</h1>
+	<h1 style="margin-block-start: 0.3em;">Space Traveler Edition</h1>
+
+    <h2>Requirements and Recommendations</h2>
+
+    <ul>
+	  <li>
+        You will need a browser that supports HTML5 and WebGL.  That means your
+        system needs to support OpenGL.  A reasonably recent
+        middle-of-the-line graphics processor should do.
+	  </li>
+	  <li>
+        On Windows or Linux, Chrome, Opera, Firefox, Phoenix, DuckDuckGo and MS Edge are
+        all ok.  Firefox does not perform as well as the others.
+		The planetarium <i>does not</i> support Internet Explorer.
+	  </li>
+	  <li>
+        On Mac OS X, Chrome, Opera, Firefox, and Safari should all
+        perform about equally well.  (I believe the others are all
+        just Safari with different skins.)
+	  </li>
+	  <li>
+        A reasonably high-definition monitor should suffice, but
+        higher definition is better.  A big UHD TV is excellent!
+	  </li>
+	  <li>
+		At present, <b>touchscreens</b>, including tablets, are not
+		officially supported.  On reasonably recent
+		platforms, <i>except for iOS</i>, they may work.
+
+	  </li>
+    </ul>
+	The Planetarium is a static web page running a large Javascript
+	application.  It does not communicate with the web server using
+	cookies or by any other means.  It uses the browser's
+	persistent storage to save your control settings between
+	sessions.
+
+	<p style="margin: 4ex 0em;">
+    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
+    
+    <footer class="footer">
+      <div style="margin: 2em">
+    	<table class="center">
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+			  Enter The Planetarium</button>
+          </td></tr>
+          <tr><td>
+			  <img src="images/canismajor.png"></td></tr>
+		</table>
+      </div>
+      <div>
+        <script>
+		  var _ = '@';
+          var a = 'd';
+          var h = 'z';
+          var d = 'u';
+          var t3 = '6';
+          var c = 'g';
+          var f = 'e';
+          var t4 = '4';
+          var b = 'o';
+          var b1 = 'a';
+          var bb = 'w';
+          var e = 'l';
+          var t1 = '&';
+          var g = 'e';
+          var m = "gmail";
+          var n = "com";
+          var t2 = '#';
+          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          + m + '.' + n + '<br/>');
+          document.write(_ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+        </script>
+      </div>
+    </footer>
+    <script type="text/javascript">
+      //document.addEventListener( "contextmenu", function (e) {
+      //    e.preventDefault();
+      //});
+    </script>
+  </body>
+</html>

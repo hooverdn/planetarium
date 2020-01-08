@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>About The Planetarium</title>
+
+    <link rel="stylesheet" href="/css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+		  
+	  }
+	</script>
+  </head>
+
+  <body>
+
+    <div class="header">
+
+	  <div class="topleft">
+        &nbsp;
+      </div>
+      <div class="topcenter">
+		<table class="center">
+		  <tr><td><img src="images/dogtooth-55-50.png"></td></tr>
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+			  Enter The Planetarium</button></td></tr>
+		</table>
+      </div>
+
+    </div>
+
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.1</h1>
+	<h1 style="margin-block-start: 0.3em;">Space Traveler Edition</h1>
+
+	<h2>Technical Details</h2>
+	
+	<h3>Source Code</h3>
+
+	See the planetarium github repository
+	<a href="https://github.com/hooverdn/planetarium"
+	   target="_blank">planetarium repository</a>.  (Currently, this code
+	is rather old.  It will be updated once the current code is
+	cleaned up.)
+
+    <h3>Issues and Limitations</h3>
+
+    <ul>
+      <li>
+        Objects are distorted (stretched), especially near the edges of the
+        screen.  This is due to the nature of the projection of the model onto
+        the screen,
+      </li>
+      <li>
+        So far, neither the Milky Way nor Messier objects (nebulae) are represented.
+      </li>
+      <li>
+        Refraction effects near the horizon are not modeled.
+      </li>
+      <li>
+        Oblateness is modeled as far as shape and local diameter of planets goes, but does
+        not affect camera direction as it ought to.
+      </li>
+    </ul>
+    
+    <h3>Methods and Background</h3>
+
+    <h4>A Planetarium or Star Map Implemented in WebGL and three.js</h4>
+
+    <p>
+      The idea of implementing a planetarium using a 3-D graphics system
+      is an obvious one.  We do it this way:
+      <ul>
+		<li>Put the "fixed" stars far away at positions given in a star catalog.</li>
+		<li>Put the Sun in the middle.</li>
+		<li>Compute the heliocentric positions of the planets and the
+          geocentric position of our Moon.</li>
+		<li>Put a "camera" at the observer's location on Earth and let
+          the observer point it in the desired direction.</li>
+		<li>Let the 3-D system do the rest.</li>
+      </ul>
+      The model must be much the same as Kepler's model of the solar
+      system, and the method of computing the positions of the planets
+      is just a modernization of his in which the parameters change with
+      time.
+    </p>
+    <p>
+      With WebGL, this can be done on a web page that anybody can access;
+      and, with the three.js library, the 3-D part of the programming is relatively
+      easy.
+    </p>
+    <p>
+      Using this application is supposed to be like looking at the night
+      sky&ndash;even when it is daytime in the app. 
+    </p>
+
+    <h4>Stars</h4>
+
+    <p>
+      Most star data comes from the 2017 US Naval Observatory
+      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html" target="_blank">Table of Bright Stars</a>.
+    </p>
+    <p>
+      We convert star magnitudes to brightness according to the
+      formula in the
+      Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)"
+				   target="_blank">Magnitude</a>
+      article.  Converting the brightness number to screen values is a
+      matter of judgement which depends on the value chosen for a
+      reference brightness.
+    </p>
+    <p>
+      Star colors are derived from the <i>B &ndash; V</i>&thinsp; color index of
+      the star using a rough method derived from the table in a
+      Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate"
+				 target="_blank">Ask
+		an Astronomer</a> answer.  I would be happy to know a better
+      way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
+      color index, so we could use a method that relies on both.
+    </p>
+    <p>
+      Most common names of stars come from the
+      Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
+				   target="_blank">Proper
+        Names of Stars</a> article.
+    <p>
+      
+      <h4>Planets</h4>
+
+    <p>
+      For planets other than the Sun (which is at the origin) and Moon,
+      positions are computed from their Keplerian elements as given
+      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf" target="_blank">Keplerian
+        Elements for Approximate Positions of the Major Planets</a> by
+      E. M. Standish.  Thanks to the miracle of the WebGL graphics
+      engine, we only need to compute the heliocentric positions of
+      the planets.  The WebGL engine does the work of converting those
+      to positions in the sky relative to the observer.
+    </p>
+    <p>
+      The main reason for computing planet positions instead of
+      getting them from ephemerides is that we want positions in
+      space rather than in the Earth's sky.  A second is to avoid
+      dependencies on other sites.
+    </p>
+    <p>
+      Although we do compute the right ascension and declination of
+      planets to display in their tooltip description, we actually set
+      their position in the solar system using their
+      heliocentric ecliptic coordinates, then tilt the solar system
+      by the J2000 obliquity of the Earth, then tilt the Earth back
+      so that its north pole points to the celestial north pole.
+    </p>
+    <p>
+      The orbit Moon around the Earth is much more difficult to compute,
+      because the Moon is subject to gravitational pull of both Earth
+      and Sun, to the influence of the tides, and to much else.  I have
+      borrowed Javascript code to do this from
+      Martin V&eacute;zina's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
+        Positions</a> project, which was itself translated from Matlab
+      code by David Eagle, based in turn on programs in <i>Lunar Tables
+        and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
+      Chapront-Touz&eacute; and Jean Chapront.
+    </p>
+    <p>
+      Data on radii, oblateness, and rotation rates of planets are taken
+      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
+        planetary fact sheets</a>.
+    </p>
+	<p>
+	  Planet textures come from various sources.
+	  <ul>
+		<li>
+		  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
+		  rings, and Neptune from
+		  <a href="http://planetpixelemporium.com"
+			 target="_blank">JHT's Planetary Pixel Emporium</a>.
+		</li>
+		<li>
+		  The Moon image we are using doesn't seem to be online
+		  anymore, so I am not sure where it came from. 
+		</li>
+		<li>
+		  The Earth image is the familiar
+		  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
+			 target="_blank">Blue Marble</a> from
+		  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
+			Visible Earth</a>.
+		</li>
+	  </ul>
+	</p>
+
+	<p>
+	  I don't have any information about where longitude zero is for
+	  planets other than earth or how rotated they are at any given
+	  moment, so I have determined that arbitrarily.  Longitude 0 is
+	  the left edge of the image I have used for the planet and I have
+	  used 0 as the rotation of the planet at the start of the J2000 Julian
+	  epoch.
+	</p>
+    <!--
+		<p>
+		  The diagram of the <a href="images/MilkyWayRev.png"
+								target="_blank">Milky Way</a> is adapted from a
+		  <a href="https://commons.wikimedia.org/wiki/File:MessierStarChart.svg"
+			 target="_blank">Messier objects chart</a> by Jim Cornmell,
+		  licensed under the
+		  <a href="https://en.wikipedia.org/wiki/Creative_Commons"
+			 target="_blank">Creative Commons</a>
+		  <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+			 target="_blank">Attribution-Share Alike 3.0
+			Unported</a> license, so that file is subject to the same license.
+		  -->
+
+	<p style="margin: 4ex 0em;">
+    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
+    
+    <footer class="footer">
+      <div style="margin: 2em">
+    	<table class="center">
+		  <tr><td><button type="button" class="enterbutton"
+						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
+			  Enter The Planetarium</button>
+          </td></tr>
+          <tr><td>
+			  <img src="images/canismajor.png"></td></tr>
+		</table>
+      </div>
+      <div>
+        <script>
+		  var _ = '@';
+          var a = 'd';
+          var h = 'z';
+          var d = 'u';
+          var t3 = '6';
+          var c = 'g';
+          var f = 'e';
+          var t4 = '4';
+          var b = 'o';
+          var b1 = 'a';
+          var bb = 'w';
+          var e = 'l';
+          var t1 = '&';
+          var g = 'e';
+          var m = "gmail";
+          var n = "com";
+          var t2 = '#';
+          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          + m + '.' + n + '<br/>');
+          document.write(_ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+        </script>
+      </div>
+    </footer>
+    <script type="text/javascript">
+      //document.addEventListener( "contextmenu", function (e) {
+      //    e.preventDefault();
+      //});
+    </script>
+  </body>
+</html>
