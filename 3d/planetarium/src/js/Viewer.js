@@ -56,7 +56,7 @@ class Viewer {
 	constructor( near, far, isMobile ) {
 
 		//this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
-		this.degreesPerPixel = 50 / 1000;
+		this.degreesPerPixel = 57 / 1000;
 
 
 		const fov = this.degreesPerPixel * window.innerHeight;
