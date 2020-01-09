@@ -5,7 +5,7 @@ body {
 }
 
 .header {
-    margin: 1ex 1em;
+    //margin: 1ex 1em;
 }
 
 .topleft {
@@ -48,13 +48,17 @@ table.center {
 }
 
 button.enterbutton {
-	font-size: 1.6em;
-    padding: 1.5ex;
-	margin-top: 3ex;
+	font-size: 1.1em;
+    padding: 1.2ex;
+	margin-top: 1ex;
 	margin-bottom: 5ex;
+	vertical-align: middle;
 	background-color: rgb(127, 119, 109);
+
 	color: white;
 	border: none;
+	border-radius: 1ex;
+	box-shadow: 0 0.3ex rgb(105, 99, 90);
 	-webkit-transition-duration: 0.4s; /* Safari */
 	transition-duration: 0.4s;
 }
@@ -64,6 +68,7 @@ button.enterbutton:hover {
 }
 button.enterbutton:active {
 	transform: translateY(4px);
+	box-shadow: 0 0.2ex rgb(127, 119, 109);
 }
 
 entertext {
