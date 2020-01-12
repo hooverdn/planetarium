@@ -345,7 +345,6 @@ class Viewer {
 		}
 
 		this.setCameraPosition();
-		this.camera.updateWorldMatrix( true );
 
 		// set elev and rotation
 		let tracking = ssettings.get( 'view', 'tracking' );
@@ -392,9 +391,9 @@ class Viewer {
 			return;
 
 		}
+		this.camera.updateWorldMatrix( true );
 		this.getWorldZenith();
 		// should be unnecessary - cameraWQ should always be up-to-date
-		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		let planet = planets[ planetName ];
@@ -720,17 +719,17 @@ class Viewer {
 		ssettings.set( 'location', 'latitude', latitude );
 		ssettings.set( 'location', 'longitude', longitude );
 		this.setCameraPosition();
+		this.camera.updateWorldMatrix( true );
 		if ( computeQ !== false ) {
 
 			// Need to do this to avoid jerk on next update,
 			// but not when setting home planet.
-			this.computePlanetToCameraQuaternion();
+			//this.computePlanetToCameraQuaternion();
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			this.updatePositionAndView();
 
 		}
-		this.camera.updateWorldMatrix( true );
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		// causes view to move when changing planets.
-		//this.updatePositionAndView();
 		if ( this.viewListener ) this.viewListener();
 
 	}

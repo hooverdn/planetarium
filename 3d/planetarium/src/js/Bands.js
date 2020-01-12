@@ -51,7 +51,7 @@ class Bands {
 		this.parent = parent;
 		this._bandGroup = new Group();
 		this.visible = false;
-		this.bandWidth = isMobile ? 1400 * unit : 750 * unit;
+		this.bandWidth = isMobile ? 1400 * unit : 850 * unit;
 		this.bandGeom = new CylinderBufferGeometry( 1, 1, 1400 * unit, 128, 1, true );
 
 		this._createBands();

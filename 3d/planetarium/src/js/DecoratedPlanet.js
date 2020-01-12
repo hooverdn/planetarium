@@ -821,15 +821,25 @@ class DecoratedPlanet {
 						  * shadowingMesh.geometry.parameters.radius;
 
 					let viewer = Viewer.getViewer();
-					if ( viewer && viewer.homePlanet
-						 && self === viewer.homePlanet
-						 && ( shadowPlanet === planets.earth
-							  || shadowPlanet === planets.moon ) ) {
+					if ( viewer && viewer.homePlanet ) {
 
-						// we don't want the artificial radius boost from
-						// sunmoonmag to increase the earthshine/moonshine
-						let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-						material.uniforms.planetRadius.value /= sunmoonmag;
+						// we don't want the artificial radius
+						// boost from sunmoonmag or planetmag to
+						// increase the earthshine/moonshine
+						if ( self !== viewer.homePlanet
+							 && shadowPlanet !== viewer.homePlanet ) {
+
+							let planetmag = ssettings.get( 'planets', 'planetmag' );
+							material.uniforms.planetRadius.value /= planetmag;
+
+						} else if ( self === viewer.homePlanet
+									&& ( shadowPlanet === planets.earth
+										 || shadowPlanet === planets.moon ) ) {
+
+							let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+							material.uniforms.planetRadius.value /= sunmoonmag;
+
+						}
 
 					}
 

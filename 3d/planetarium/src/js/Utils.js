@@ -527,6 +527,16 @@ class Utils {
 
 	}
 
+	static printQuaternion( q ) {
+
+		return '(' +
+			Utils.roundTo2( q.w ) + ', ' +
+			Utils.roundTo2( q.x ) + ', ' +
+			Utils.roundTo2( q.y ) + ', ' +
+			Utils.roundTo2( q.z ) +
+			')';
+
+	}
 
 	// For debugging, mainly
 	static printWorldOrientationAndPosition( obj, name ) {
