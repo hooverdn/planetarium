@@ -906,6 +906,7 @@ function init2( window ) {
 	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
+		viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
 		viewer.rotateDegrees(
 			ssettings.get( 'view', 'elevation' ),
 			ssettings.get( 'view', 'rotation' ),

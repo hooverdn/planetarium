@@ -40,6 +40,8 @@ let screenfull;
 let devicePosition;
 let roundToStepAsString = Utils.roundToStepAsString;
 
+let savedView = {};
+
 let homePlanets = [
 	'H: Sun', 'H: Mercury', 'H: Venus', 'H: Earth',
 	'H: Moon', 'H: Mars', 'H: Jupiter', 'H: Saturn',
@@ -147,6 +149,13 @@ class SettingsControl {
 			intervalID = undefined;
 
 		}
+
+	}
+
+	static clearIntervalAndDiscardSavedView( ev ) {
+
+		SettingsControl.clearInterval( ev );
+		SettingsControl.discardSavedView();
 
 	}
 
@@ -303,7 +312,6 @@ class SettingsControl {
 
 		value = value || ssettings.get( section, item );
 
-
 		var range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
 
@@ -405,10 +413,10 @@ class SettingsControl {
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
 				document.getElementById( 'tracking-row' ).style.display = 'none';
-				document.getElementById( 'tracking' ).value = 'none';
 
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
+				ssettings.set( 'location', 'tracking', 'none' );
 				if ( viewer ) {
 
 					viewer.rotateDegrees(
@@ -417,6 +425,7 @@ class SettingsControl {
 						0
 					);
 					viewer.setAltitude( 1 );
+					viewer.setTracking( 'none' );
 					viewer.setHomePlanet( 'earth' );
 					Bands.bands.setPlanet( 'earth' );
 
@@ -447,10 +456,22 @@ class SettingsControl {
 	static viewPlanet( section, item ) {
 
 		let planet = document.getElementById( item ).value;
-		viewer.viewPlanet( planet );
-		document.getElementById( 'os-view-planet' ).value
- 			= SettingsControl.matchLcName( planet, viewPlanets )
+		if ( planet !== 'none' ) {
+
+			viewer.viewPlanet( planet );
+			document.getElementById( 'os-view-planet' ).value
+ 				= SettingsControl.matchLcName( planet, viewPlanets )
 			    || 'V: None';
+
+		} else if ( savedView.elevation !== undefined ) {
+
+			viewer.rotateDegrees(
+				savedView.elevation,
+				savedView.rotation,
+				savedView.roll
+			);
+
+		}
 
 	}
 
@@ -1261,8 +1282,13 @@ class SettingsControl {
 
 	static restoreViewDefaults() {
 
-		ssettings.restoreDefaults( 'view' );
+		ssettings.restoreDefaults( 'view', false );
 		SettingsControl.setViewValues();
+		viewer.saveViewElements(
+			ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
+			ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
+			ssettings.get( 'view', 'roll' ) * Math.PI / 180
+		);
 
 	}
 
@@ -1312,18 +1338,18 @@ class SettingsControl {
 
 	static restoreAllDefaults() {
 
-		// XXX:
-		// Problem here:
-		// restoreGeneralDefaults and restoreViewDefaults both trigger
-		// viewer.saveViewElements, which saves the wrong values.
-		// The timeout below tries to force restoreViewDefaults to happen after.
-		// It is a hack, but seems to work.
-		// The whole area still needs clarification.
-		SettingsControl.restoreGeneralDefaults( 'sg' );
-		SettingsControl.restoreLocationDefaults();
-
-		setTimeout( SettingsControl.restoreViewDefaults, 5 );
+		// XXX: Problem here: restoreGeneralDefaults and
+		// restoreViewDefaults both trigger callbacks from setting
+		// viewer values.  Those from restoreGeneralDefaults have the
+		// wrong values and are executed after restoreViewerDefaults.
+		// The longer timeout below plus saveViewElements with Euler
+		// values seems to fix things, but is a hack.
+		// Need to straighten out the callbacks.
+		SettingsControl.restoreGeneralDefaults();
 		SettingsControl.restoreTimeDefaults();
+		SettingsControl.restoreLocationDefaults();
+		setTimeout( SettingsControl.restoreViewDefaults, 150 );
+
 		SettingsControl.restoreStarDefaults();
 		SettingsControl.restorePlanetDefaults();
 		SettingsControl.restoreDecorationDefaults();
@@ -1515,6 +1541,22 @@ class SettingsControl {
 			if ( update ) update( ev.target.value );
 
 		};
+
+	}
+
+	static osSaveCurrentView() {
+
+		savedView.elevation = ssettings.get( 'view', 'elevation' );
+		savedView.rotation = ssettings.get( 'view', 'rotation' );
+		savedView.roll = ssettings.get( 'view', 'roll' );
+
+	}
+
+	static osDiscardSavedView() {
+
+		savedView.elevation = undefined;
+		savedView.rotation = undefined;
+		savedView.roll = undefined;
 
 	}
 

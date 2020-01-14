@@ -471,7 +471,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		view.style.width = '6em';
 		view.addEventListener( 'mousedown', SC.osCycleViewPlanets, { passive: false } );
 		view.addEventListener( 'mouseup', SC.osViewPlanet, { passive: false } );
-		view.addEventListener( 'mouseleave', SC.clearInterval, { passive: false } );
+		view.addEventListener( 'mouseleave', SC.clearIntervalAndDiscardSavedView, { passive: false } );
+		view.addEventListener( 'mouseenter', SC.osSaveCurrentView, { passive: false } );
 		view.addEventListener( 'touchstart', SC.osCycleViewPlanets, { passive: false } );
 		view.addEventListener( 'touchend', SC.osViewPlanet, { passive: false } );
 		view.addEventListener( 'touchcancel', SC.clearInterval, { passive: false } );

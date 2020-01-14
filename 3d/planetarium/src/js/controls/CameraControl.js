@@ -193,7 +193,8 @@ var CameraControl = function ( viewer, renderer ) {
 
 		endCoords.set( x, y );
 		camera.updateWorldMatrix( true );
-		let couldRollPlanet = ssettings.get( 'location', 'altitude' ) >= 1.75;
+		// XXX: The number here should be derived from degreesPerPixel in Viewer.
+		let couldRollPlanet = ssettings.get( 'location', 'altitude' ) >= 1.50;
 
 		// not sure why, but it seems we need to compute both start
 		// and end intersections here
