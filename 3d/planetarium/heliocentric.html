@@ -76,7 +76,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <!--<input type="button" id="toggleLabels" value="Labels"</input>-->
 	<div id="os-planets" class="onscreen_controls bottom_right">
 	  <input type="button" id="os-home-planet" value="H: Earth"</input>
-	  <input type="button" id="os-view-planet" value="V: Sun"</input>
+	  <input type="button" id="os-view-planet" value="V: None"</input>
 	  <input type="button" id="os-tracking" value="Tr: None"</input>
 	</div>
 	<div id="os-equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
@@ -123,8 +123,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td colspan="2">
               <select id="float">
-				<option value="true">Floating
 				<option value="false">Fixed To Planet
+				<option value="true">Floating
 			  </select>
             </td>
 		  </tr>
@@ -274,6 +274,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<td>View Planet&nbsp;&nbsp;</td>
 			<td>
 			  <select id="view-planet" title="Select a planet to look directly at it.">
+				<option value="none">None
 				<option value="sun">Sun
 				<option value="mercury">Mercury
 				<option value="venus">Venus
@@ -347,9 +348,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td></td>
             <td> <input type="button" id="secondUp"
 						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="milliUp"
-						value="+"></td>
           </tr>
           <tr>
             <td id="datetime-year"></td>
@@ -363,9 +361,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td id="datetime-minutes"></td>
             <td>:</td>
             <td id="datetime-seconds"></td>
-            <td>.</td>
-            <td id="datetime-millis"></td>
-            
           </tr>
           <tr>
             <td> <input type="button" id="yearDown"
@@ -384,9 +379,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						value="&ndash;"></td>
             <td></td>
             <td> <input type="button" id="secondDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="milliDown"
 						value="&ndash;"></td>
           </tr>
 		  <tr>
@@ -501,6 +493,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </span>
       <div id="stars" class="control">
         <table class="nonoption">
+		  <!--
           <tr>
             <td>
               Base Radius
@@ -514,6 +507,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
+		  -->
           <tr>
             <td>
               Brightness Boost&nbsp&nbsp
@@ -543,7 +537,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </table>
 		<input type="button" class="centered" id="restoreStarDefaults"
                value="Restore Star Defaults"
-			   title="Base radius 0.6, brightness boost 80, color level 5">
+			   title="Brightness boost 80, color level 5">
       </div>
 
       <span id="screen-decorations" class="accordion" title="Lines, labels, label colors, onscreen controls.">
@@ -559,7 +553,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               <select id="lines"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
-          <tr title="Toggle star and planet labels.">
+          <tr title="Toggle star and planet labels.  Same as double click.">
             <td>
               Labels
             </td>
@@ -567,14 +561,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               <select id="labels"><option value="true">ON <option value="false">OFF</select>
             </td>
           </tr>
-          <tr title="Use equally spaced colors or a colorblind-friendly palette">
+          <tr title="Use equally spaced colors or an alternate palette.">
             <td>
               Label Colors&nbsp;&nbsp;
             </td>
             <td>
               <select id="colorblind">
 				<option value="false">Equally spaced
-				<option value="true">Colorblind-Friendly</select>
+				<option value="true">Alternate</select>
             </td>
           </tr>
           <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">

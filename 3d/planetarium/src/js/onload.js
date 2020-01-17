@@ -315,15 +315,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 () => SC.updateTimeRate( 'time', 1 ) );
 		addListenerById( 'toggle-clock', 'click', SC.toggleTimeStopped );
 
-		addListenerById( 'starradius-range', 'input',
-						 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
-		addListenerById( 'starradius-range', 'change',
-						 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
-		addListenerById( 'starradius-number', 'input',
-						 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
-		addListenerById( 'starradius-number', 'change',
-						 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
-		addListenerById( 'starradius-number', 'mouseup', preventMouseWheelDefault );
+		// addListenerById( 'starradius-range', 'input',
+		// 				 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
+		// addListenerById( 'starradius-range', 'change',
+		// 				 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
+		// addListenerById( 'starradius-number', 'input',
+		// 				 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
+		// addListenerById( 'starradius-number', 'change',
+		// 				 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
+		// addListenerById( 'starradius-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'starbrightness-range', 'input',
 						 () => SC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );

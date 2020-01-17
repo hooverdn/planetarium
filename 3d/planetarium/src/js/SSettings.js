@@ -226,7 +226,16 @@ class SSettings {
 
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
+				// Set everything BUT the colorblind palette setting
+				var colorblind;
+				if ( section === 'decoration' )
+					colorblind = this.settings[ section ].colorblind;
+
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
+
+				if ( section === 'decoration' )
+					this.settings[ section ].colorblind = colorblind;
+
 				try {
 
 					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
@@ -272,9 +281,6 @@ var defaultSettings = {
 		rt_ascension: 0,
 		roll: 0,
 		zoom: 1,
-		lines: true,
-		labels: false,
-		colorblind: false,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
 	},

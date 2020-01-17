@@ -37,7 +37,7 @@ import { MOUSE } from 'three';
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let screenfull;
-let devicePosition;
+let devicePosition = undefined;
 let roundToStepAsString = Utils.roundToStepAsString;
 
 let savedView = {};
@@ -57,6 +57,8 @@ let trackingNames = [
 	'Tr: Earth', 'Tr: Moon', 'Tr: Mars', 'Tr: Jupiter',
 	'Tr: Saturn', 'Tr: Uranus', 'Tr: Neptune'
 ];
+
+let geolocateDone = true;
 
 function capitalize( str ) {
 
@@ -155,7 +157,7 @@ class SettingsControl {
 	static clearIntervalAndDiscardSavedView( ev ) {
 
 		SettingsControl.clearInterval( ev );
-		SettingsControl.discardSavedView();
+		SettingsControl.osDiscardSavedView();
 
 	}
 
@@ -414,9 +416,11 @@ class SettingsControl {
 				document.getElementById( 'geolocate' ).style.display = '';
 				document.getElementById( 'tracking-row' ).style.display = 'none';
 
+				// More trouble about init - setLocationValues is up here
+				// so setHomePlanet doesn't set it from zenith first.
+				SettingsControl.setLocationValues();
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
-				ssettings.set( 'location', 'tracking', 'none' );
 				if ( viewer ) {
 
 					viewer.rotateDegrees(
@@ -425,6 +429,7 @@ class SettingsControl {
 						0
 					);
 					viewer.setAltitude( 1 );
+					ssettings.set( 'view', 'tracking', 'none' );
 					viewer.setTracking( 'none' );
 					viewer.setHomePlanet( 'earth' );
 					Bands.bands.setPlanet( 'earth' );
@@ -432,7 +437,6 @@ class SettingsControl {
 				}
 				SettingsControl.setViewValues();
 				SettingsControl.setDecorationValues();
-				SettingsControl.setLocationValues();
 				viewer.setDirectionTextVisible();
 
 				// onscreen
@@ -746,6 +750,7 @@ class SettingsControl {
 
 			} else {
 
+				geolocateDone = false;
 				navigator.geolocation.getCurrentPosition(
 					SettingsControl.successCallback,
 					SettingsControl.errorCallback
@@ -806,6 +811,7 @@ class SettingsControl {
 		viewer.setLatLong( latitude, longitude );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
+		geolocateDone = true;
 
 	}
 
@@ -825,6 +831,8 @@ class SettingsControl {
 
 		}
 		// otherwise no change
+
+		geolocateDone = true;
 
 	}
 
@@ -1139,11 +1147,11 @@ class SettingsControl {
 						? datetime.getMinutes()
 						: datetime.getUTCMinutes(),
 					2 );
-			// I don't think seconds or millis can be differ between timezones.
+			// I don't think seconds or millis can be different between timezones.
 			document.getElementById( 'datetime-seconds' ).innerHTML =
 				SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
-			document.getElementById( 'datetime-millis' ).innerHTML =
-				SettingsControl.intToString( datetime.getUTCMilliseconds(), 3 );
+			// document.getElementById( 'datetime-millis' ).innerHTML =
+			// 	SettingsControl.intToString( datetime.getUTCMilliseconds(), 3 );
 
 			if ( document.getElementById( 'os-time' ) ) {
 
@@ -1175,7 +1183,7 @@ class SettingsControl {
 
 	static setStarValues() {
 
-		SettingsControl.setNumber( 'stars', 'starradius' );
+		//SettingsControl.setNumber( 'stars', 'starradius' );
 		SettingsControl.setNumber( 'stars', 'starbrightness' );
 		SettingsControl.setNumber( 'stars', 'colorlevel' );
 
@@ -1196,8 +1204,26 @@ class SettingsControl {
 		isMobile = isMobileIn;
 
 		// initialize controls from settings
-		SettingsControl.setGeneralValues();
 		SettingsControl.setLocationValues();
+		function timeoutFunc() {
+
+			if ( geolocateDone ) {
+
+				SettingsControl.initOtherValues( window );
+
+			} else {
+
+				setTimeout( timeoutFunc, 100 );
+
+			}
+
+		}
+		timeoutFunc();
+
+	}
+	static initOtherValues( window ) {
+
+		SettingsControl.setGeneralValues();
 		SettingsControl.setViewValues();
 		SettingsControl.setDecorationValues();
 		SettingsControl.setTimeValues();
