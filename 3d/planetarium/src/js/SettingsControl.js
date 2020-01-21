@@ -415,12 +415,13 @@ class SettingsControl {
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
 				document.getElementById( 'tracking-row' ).style.display = 'none';
+				//document.getElementById( 'sun_mag_row' ).style.display = '';
 
 				// More trouble about init - setLocationValues is up here
 				// so setHomePlanet doesn't set it from zenith first.
-				SettingsControl.setLocationValues();
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
+				SettingsControl.setLocationValues();
 				if ( viewer ) {
 
 					viewer.rotateDegrees(
@@ -599,6 +600,11 @@ class SettingsControl {
 				value ? 'Floating' : 'Fixed';
 			break;
 
+		// case 'colorblind':
+		// 	document.getElementById( 'os-colorblind' ).value =
+		// 		value ? 'Alt-Color' : 'Equi-Color';
+		// 	break;
+
 		}
 
 	}
@@ -615,6 +621,11 @@ class SettingsControl {
 			document.getElementById( 'os-float' ).value =
 				value ? 'Floating' : 'Fixed';
 			break;
+
+		// case 'colorblind':
+		// 	document.getElementById( 'os-colorblind' ).value =
+		// 		value ? 'Alt-Color' : 'Equi-Color';
+		// 	break;
 
 		}
 
@@ -671,7 +682,11 @@ class SettingsControl {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		StarLabel.setColorScheme( ! ssettings.get( 'decoration', 'colorblind' ) );
+		let colorblind = ! ssettings.get( 'decoration', 'colorblind' );
+		StarLabel.setColorScheme( colorblind );
+		SettingsControl.setBoolean( 'decoration', 'colorblind', colorblind );
+		// document.getElementById( 'os-colorblind' ).value =
+		// 	colorblind ? 'Alt-Color' : 'Equi-Color';
 
 	}
 

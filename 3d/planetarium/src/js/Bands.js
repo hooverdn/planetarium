@@ -183,7 +183,7 @@ class Bands {
 	_createEcliptic() {
 
 		var eclipticMaterial = new MeshBasicMaterial( {
-			color: 0x330033,
+			color: 0x300030,
 			transparent: false,
 			side: BackSide,
 		} );

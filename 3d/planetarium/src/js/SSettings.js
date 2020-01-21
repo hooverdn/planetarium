@@ -288,7 +288,7 @@ var defaultSettings = {
 		lines: true,
 		labels: false,
 		colorblind: false,
-		'os-controls-on': false,
+		'os-controls-on': true,
 		directions: true,
 	},
 	planets: {
