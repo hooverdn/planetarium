@@ -235,17 +235,44 @@ input[type=range]::-ms-thumb {
 	background-color: rgba(0,0,0,0);
 	font-size: 24px;
     z-index: 500;
-	height: 200;
+	height: auto;
 	position: absolute;
 	width: auto;
 	display: none;
+}
+
+.onscreen_controls2 {
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	//height: auto;
+	position: absolute;
+	//width: auto;
+	//display: none;
+}
+
+.onscreen_controls input[type=number] {
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(64,64,64,0.15);
+	border: 1px solid #777;
+	margin: .2ex 0px .2ex 0px;
+}
+.onscreen_controls input[type=number]:hover {
+	color: #aaa;
+	background-color: rgba(127,127,127,0.50);
+}
+.onscreen_controls input[type=number]:active {
+	color: #aaa;
+	background-color: #7f5050;
 }
 
 .onscreen_controls input[type=button] {
 	font-size: 24px;
 	color: #777;
 	background-color: rgba(64,64,64,0.15);
-	margin: 2px auto 2px 4px;
+	margin: .2ex 0px .2ex 0px;
 }
 .onscreen_controls input[type=button]:hover {
 	color: #aaa;
@@ -257,21 +284,23 @@ input[type=range]::-ms-thumb {
 }
 
 .top_left {
+	left: 0.4ex;
+	top: 0.2ex;
 }
 
 .top_right {
-	top: 0.5%;
-	right: 2%;
+	top: 0.2ex;
+	right: 0.4ex;
 }
 
 .bottom_left {
-	left: 0;
-	bottom: 0;
+	left: 0.4ex;
+	bottom: 0.2ex;
 }
 
 .bottom_right {
-	right: 0;
-	bottom: 0;
+	right: 0.4ex;
+	bottom: 0.2ex;
 }
 
 /* #equ_pos { */
@@ -309,14 +338,21 @@ input[type=range]::-ms-thumb {
 
 
 .onscreen_controls select {
-	margin: 2px 4px 2px auto;
-    border: none;
-	color: white;
-	background-color: #7070ff;
-	//color: #777;
-	//background-color: rgba(127,127,127,0.42);
-	font-size: 20px;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(64,64,64,0.15);
+	border: 1px solid #777;
+	margin: .2ex 0px .2ex 0px;
+    -webkit-border-radius: 1px;
+    -moz-border-radius: 1px;
+    border-radius: 1px;
+	z-index: 995;
+}
+.onscreen_controls select:hover {
+	color: #aaa;
+	background-color: rgba(127,127,127,0.50);
+}
+.onscreen_controls select:active {
+	color: #aaa;
+	background-color: #7f5050;
 }

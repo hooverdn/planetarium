@@ -73,6 +73,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		document.removeEventListener( 'mousemove', onMouseMove, false );
 		document.removeEventListener( 'mouseup', onMouseUp, false );
+		document.removeEventListener( 'mouseout', onMouseUp, false );
 
 	};
 
@@ -224,6 +225,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		document.addEventListener( 'mousemove', onMouseMove, false );
 		document.addEventListener( 'mouseup', onMouseUp, false );
+		document.addEventListener( 'mouseout', onMouseUp, false );
 
 	}
 

@@ -5,7 +5,7 @@ body {
 }
 
 .header {
-    margin: 1ex 1em;
+    //margin: 1ex 1em;
 }
 
 .topleft {
@@ -14,7 +14,6 @@ body {
 }
 
 .topcenter {
-	float: top;
     overflow: hidden;
     text-align: center;
 }
@@ -25,10 +24,10 @@ body {
 }
 
 .footer {
-    margin: 4em;
+    //margin: 4em;
     text-align: center;
     color:#557;
-    font-size: .7em;
+    font-size: .9em;
 }
 
 li {
@@ -41,4 +40,37 @@ h2 {
 
 h3 {
     margin-top: 3ex;
+}
+
+table.center {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+button.enterbutton {
+	font-size: 1.1em;
+	padding: 1.2ex;
+	margin-top: 1ex;
+	margin-bottom: 3ex;
+	vertical-align: middle;
+	background-color: rgb(20, 20, 90);
+
+	color: yellow;
+	border: none;
+	border-radius: 1ex;
+	box-shadow: 0 0.3ex rgb(0, 51, 102);
+	-webkit-transition-duration: 0.4s; /* Safari */
+	transition-duration: 0.4s;
+}
+
+button.enterbutton:hover {
+	background-color: #193670;
+}
+button.enterbutton:active {
+	transform: translateY(4px);
+	box-shadow: 0 0.2ex rgb(0, 51, 102);
+}
+
+entertext {
+	font-size: 1.2em;
 }

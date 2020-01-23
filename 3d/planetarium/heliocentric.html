@@ -60,24 +60,68 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	<div id="os-time" class="onscreen_controls top_left">
 
 	  <input type="button" id="os-set-real-time" value="Use Real Time">&nbsp;
-	  <input type="button" id="os-year" value="year">&ndash;
-	  <input type="button" id="os-month" value="month">&ndash;
-	  <input type="button" id="os-day" value="day">&nbsp;
-	  <input type="button" id="os-hour" value="hour">:
-	  <input type="button" id="os-minute" value="minute">
+	  <input type="number" id="os-year" class="d4" min="-999" max="9999">
+      &ndash;
+	  <input type="number" id="os-month" class="d2" min="0" max="13">
+      &ndash;
+	  <input type="number" id="os-date" class="d2" min="0" max="32">
+      &nbsp;
+	  <input type="number" id="os-hours" class="d2" min="-1" max="24">
+      :
+	  <input type="number" id="os-minutes" class="d2" min="-1" max="60">
 	</div>
 	<div id="os-controls" class="onscreen_controls bottom_left">
 	  <input type="button" id="os-float" value="Fixed"</input>
-	  <input type="button" id="os-lines" value="Lines"</input>			 
+	  <input type="button" id="os-lines" value="Lines"</input>
+	  <!--<input type="button" id="os-colorblind" value="Equi-Color"</input>-->
 	  <input type="button" id="os-look-down" value="Look Down"</input>
 	</div>				
 	  <!--<input type="button" id="straighten" value="Straighten"</input>-->
 	  <!--<input type="button" id="toggleColors" value="Label Colors"</input>-->
 	  <!--<input type="button" id="toggleLabels" value="Labels"</input>-->
 	<div id="os-planets" class="onscreen_controls bottom_right">
-	  <input type="button" id="os-home-planet" value="H: Earth"</input>
-	  <input type="button" id="os-view-planet" value="V: None"</input>
-	  <input type="button" id="os-tracking" value="Tr: None"</input>
+      <select id="os-planet" title="Select home planet">
+        <option value="sun">H: Sun
+        <option value="mercury">H: Mercury
+        <option value="venus">H: Venus
+        <option value="earth">H: Earth
+        <option value="moon">H: Moon
+        <option value="mars">H: Mars
+        <option value="jupiter">H: Jupiter
+        <option value="saturn">H: Saturn
+        <option value="uranus">H: Uranus
+        <option value="neptune">H: Neptune
+      </select>
+
+	  <select id="os-view-planet" title="Select a planet to look directly at it.">
+		<option value="none">V: None
+		<option value="sun">V: Sun
+		<option value="mercury">V: Mercury
+		<option value="venus">V: Venus
+		<option value="earth">V: Earth
+		<option value="moon">V: Moon
+		<option value="mars">V: Mars
+		<option value="jupiter">V: Jupiter
+		<option value="saturn">V: Saturn
+		<option value="uranus">V: Uranus
+		<option value="neptune">V: Neptune
+	  </select>
+
+      <select id="os-tracking"
+				title="Make the view follow a point in the sky or the planet selected." id="tracking-row">
+		<option value="none">Tr: None
+		<option value="point">Tr: Point
+		<option value="sun">Tr: Sun
+		<option value="mercury">Tr: Mercury
+		<option value="venus">Tr: Venus
+		<option value="earth">Tr: Earth
+		<option value="moon">Tr: Moon
+		<option value="mars">Tr: Mars
+	    <option value="jupiter">Tr: Jupiter
+		<option value="saturn">Tr: Saturn
+		<option value="uranus">Tr: Uranus
+		<option value="neptune">Tr: Neptune
+	  </select>
 	</div>
 	<div id="os-equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
@@ -91,8 +135,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <span class="element">
 		Mode&nbsp;&nbsp;
 		<select id="mode">
-		  <option value="sg" id="mode-sg">Stargazer
-		  <option value="st" id="mode-st">Space Traveler
+		  <option value="sg" id="mode-sg">Stargazing
+		  <option value="st" id="mode-st">Space Travel
 		</select>
 	  </span>
       <span id="home-planet" class="element" title="Planet where the viewer is located.">
@@ -326,63 +370,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span class="accordion" title="Date/time, timezone, rate of passage of time.">Date and Time</span>
       <div id="time" class="control">
         <span id="current-time">Timezone: UTC &plus;
-		  <input type="number" class="d4" id="gmt_offset" min="-11.5" max="12" step=".5">
+		  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25">
 		</span>
         <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td> <input type="button" id="yearUp"
-						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="monthUp"
-						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="dayUp"
-						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="hourUp"
-						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="minuteUp"
-						value="+"></td>
-            <td></td>
-            <td> <input type="button" id="secondUp"
-						value="+"></td>
-          </tr>
-          <tr>
-            <td id="datetime-year"></td>
-            <td>&ndash;</td>
-            <td id="datetime-month"></td>
-            <td>&ndash;</td>
-            <td id="datetime-date"></td>
-            <td>&nbsp;</td>
-            <td id="datetime-hours"></td>
-            <td>:</td>
-            <td id="datetime-minutes"></td>
-            <td>:</td>
-            <td id="datetime-seconds"></td>
-          </tr>
-          <tr>
-            <td> <input type="button" id="yearDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="monthDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="dayDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="hourDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="minuteDown"
-						value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" id="secondDown"
-						value="&ndash;"></td>
+            <td colspan="9">
+			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999">
+              &ndash;
+			  <input type="number" id="datetime-month" class="d2" min="0" max="13">
+              &ndash;
+			  <input type="number" id="datetime-date" class="d2" min="0" max="32">
+              &nbsp;
+			  <input type="number" id="datetime-hours" class="d2" min="-1" max="24">
+              :
+			  <input type="number" id="datetime-minutes" class="d2" min="-1" max="60">
+              :
+			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60">
+			</td>
           </tr>
 		  <tr>
-			<td colspan="13"><hr></td>
+			<td colspan="11"><hr></td>
 		  </tr>
 		  <tr>
 			<td colspan="6">

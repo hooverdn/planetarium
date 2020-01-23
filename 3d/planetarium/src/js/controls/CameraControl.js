@@ -89,6 +89,7 @@ var CameraControl = function ( viewer, renderer ) {
 		document.removeEventListener( 'mousedown', mousedown, { passive: false } );
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		document.removeEventListener( 'mouseout', mouseup, { passive: false } );
 		document.removeEventListener( 'touchstart', touchstart, { passive: false } );
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		document.removeEventListener( 'touchend', touchend, { passive: false } );
@@ -100,12 +101,13 @@ var CameraControl = function ( viewer, renderer ) {
 		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
-		event.preventDefault();
+		//event.preventDefault();
 		event.stopPropagation();
 
 		startCoords.set( event.clientX, event.clientY );
 		document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
+	    document.addEventListener( 'mouseout', mouseup, { passive: false } );
 		crossedBounds = false;
 		inHomePlanet = undefined;
 
@@ -325,7 +327,7 @@ var CameraControl = function ( viewer, renderer ) {
 		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
-		event.preventDefault();
+		//event.preventDefault();
 
 		// IE needs the parameter for remove to work.
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
