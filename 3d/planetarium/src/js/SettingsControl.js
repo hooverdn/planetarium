@@ -1074,6 +1074,7 @@ class SettingsControl {
 		ev.stopPropagation();
 
 		if ( ev.deltaY === 0 ) return;
+		if ( ev.target.step === '' ) ev.target.step = '1'; // default step
 		let offset = ( ev.deltaY < 0 ? 1 : - 1 ) * parseFloat( ev.target.step );
 
 		ev.target.value = parseFloat( ev.target.value ) + offset;
@@ -1105,66 +1106,6 @@ class SettingsControl {
 		if ( ev.type === 'touchstart' ) return 1;
 		if ( ev.button === MOUSE.LEFT ) return 1;
 		return - 1;
-
-	}
-
-	static scrollYear( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		let increm = SettingsControl.increm( ev );
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { years: increm }, 250
-		)( ev );
-
-	}
-
-	static scrollMonth( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		let increm = SettingsControl.increm( ev );
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { months: increm }, 250
-		)( ev );
-
-	}
-
-	static scrollDay( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		let increm = SettingsControl.increm( ev );
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { days: increm }, 250
-		)( ev );
-
-	}
-
-	static scrollHour( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		let increm = SettingsControl.increm( ev );
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { hours: increm }, 250
-		)( ev );
-
-	}
-
-	static scrollMinute( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		let increm = SettingsControl.increm( ev );
-		SettingsControl.setInterval(
-			SettingsControl.changeTime, { minutes: increm }, 250
-		)( ev );
 
 	}
 
@@ -1367,7 +1308,7 @@ class SettingsControl {
 
 		var menu = document.querySelector( '#fullscreen' );
 
-		//menu.style.alignSelf = "center";
+		//menu.style.alignSelf = 'center';
 		menu.style.left = '0';
 		menu.style.right = '0';
 		menu.style.top = '0';
