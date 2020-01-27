@@ -79,6 +79,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	function dropEvent( ev ) {
 
+		// is there a reason not to stop propagation here?
 		ev.preventDefault();
 		ev.stopPropagation();
 

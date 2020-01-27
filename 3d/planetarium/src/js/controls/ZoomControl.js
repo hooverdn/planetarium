@@ -158,12 +158,12 @@ let ZoomControl = function ( viewer, domElement ) {
 			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =
-					scope.viewer.altitude * ( event.deltaY > 0 ? 1 / scale : scale );
+					scope.viewer.altitude * ( event.deltaY < 0 ? 1 / scale : scale );
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
 
 			} else {
 
-				scope.zoomCallback( event.deltaY < 0 ? 1 / scale : scale );
+				scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
 
 			}
 

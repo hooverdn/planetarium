@@ -43,6 +43,13 @@ let savedView = {};
 
 let geolocateDone = true;
 
+let lastYear = undefined;
+let lastMonth = undefined;
+let lastDate = undefined;
+let lastHours = undefined;
+let lastMinutes = undefined;
+let lastSeconds = undefined;
+
 function capitalize( str ) {
 
 	return str.charAt( 0 ).toUpperCase() + str.slice( 1 );
@@ -179,6 +186,8 @@ class SettingsControl {
 				break;
 
 			case 'view-rotation':
+				value = - value + 90;
+				if ( value > 180 ) value -= 360;
 				viewer.rotateDegrees(
 					ssettings.get( 'view', 'elevation' ),
 					value,
@@ -520,6 +529,7 @@ class SettingsControl {
 			}
 			viewer.setHomePlanet( value );
 			ssettings.set( section, item, value );
+			document.getElementById( 'planet' ).value = value;
 			document.getElementById( 'os-planet' ).value = value;
 			break;
 
@@ -1063,6 +1073,7 @@ class SettingsControl {
 		}
 
 		time.setTime( dateObj.getTime() - offset );
+		ssettings.set( 'time', 'realtime', false );
 		SettingsControl.setTimeValues();
 
 	}
@@ -1169,54 +1180,85 @@ class SettingsControl {
 				document.getElementById( 'localtime' ),
 				! local_time );
 
-			document.getElementById( 'datetime-year' ).value =
-				SettingsControl.intToString(
-					local_time
-						? datetime.getFullYear()
-						: datetime.getUTCFullYear(),
-					4 );
-			document.getElementById( 'datetime-month' ).value =
-				SettingsControl.intToString(
-					local_time
-						? datetime.getMonth() + 1
-						: datetime.getUTCMonth() + 1,
-					2 );
-			document.getElementById( 'datetime-date' ).value =
-				SettingsControl.intToString(
-					local_time
-						? datetime.getDate()
-						: datetime.getUTCDate(),
-					2 );
-			document.getElementById( 'datetime-hours' ).value =
-				SettingsControl.intToString(
-					local_time
-						? datetime.getHours()
-						: datetime.getUTCHours(),
-					2 );
-			document.getElementById( 'datetime-minutes' ).value =
-				SettingsControl.intToString(
-					local_time
-						? datetime.getMinutes()
-						: datetime.getUTCMinutes(),
-					2 );
+			/*
+			 * We update time elements only if they have changed.  The hope is that that
+			 * will keep these updates from interfering with user changes wheh the refresh rate
+			 * is high.
+			 */
+			let year = SettingsControl.intToString(
+				local_time
+					? datetime.getFullYear()
+					: datetime.getUTCFullYear(),
+				4
+			);
+			if ( year !== lastYear ) {
+
+				document.getElementById( 'datetime-year' ).value = year;
+				document.getElementById( 'os-year' ).value = year;
+				lastYear = year;
+
+			}
+
+			let month = SettingsControl.intToString(
+				local_time
+					? datetime.getMonth() + 1
+					: datetime.getUTCMonth() + 1,
+				2
+			);
+			if ( month !== lastMonth ) {
+
+				document.getElementById( 'datetime-month' ).value = month;
+				document.getElementById( 'os-month' ).value = month;
+				lastMonth = month;
+
+			}
+
+			let date = SettingsControl.intToString(
+				local_time
+					? datetime.getDate()
+					: datetime.getUTCDate(),
+				2
+			);
+			if ( date !== lastDate ) {
+
+				document.getElementById( 'datetime-date' ).value = date;
+				document.getElementById( 'os-date' ).value = date;
+				lastDate = date;
+
+			}
+
+			let hours = SettingsControl.intToString(
+				local_time
+					? datetime.getHours()
+					: datetime.getUTCHours(),
+				2 );
+			if ( hours !== lastHours ) {
+
+				document.getElementById( 'datetime-hours' ).value = hours;
+				document.getElementById( 'os-hours' ).value = hours;
+				lastHours = hours;
+
+			}
+
+			let minutes = SettingsControl.intToString(
+				local_time
+					? datetime.getMinutes()
+					: datetime.getUTCMinutes(),
+				2 );
+			if ( minutes !== lastMinutes ) {
+
+				document.getElementById( 'datetime-minutes' ).value = minutes;
+				document.getElementById( 'os-minutes' ).value = minutes;
+				lastMinutes = minutes;
+
+			}
+
 			// I don't think seconds or millis can be different between timezones.
-			document.getElementById( 'datetime-seconds' ).value =
-				SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
-			// document.getElementById( 'datetime-millis' ).value =
-			// 	SettingsControl.intToString( datetime.getUTCMilliseconds(), 3 );
+			let seconds = SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
+			if ( seconds !== lastSeconds ) {
 
-			if ( document.getElementById( 'os-time' ) ) {
-
-				document.getElementById( 'os-year' ).value =
-					document.getElementById( 'datetime-year' ).value;
-				document.getElementById( 'os-month' ).value =
-					document.getElementById( 'datetime-month' ).value;
-				document.getElementById( 'os-date' ).value =
-					document.getElementById( 'datetime-date' ).value;
-				document.getElementById( 'os-hours' ).value =
-					document.getElementById( 'datetime-hours' ).value;
-				document.getElementById( 'os-minutes' ).value =
-					document.getElementById( 'datetime-minutes' ).value;
+				document.getElementById( 'datetime-seconds' ).value = seconds;
+				lastSeconds = seconds;
 
 			}
 
