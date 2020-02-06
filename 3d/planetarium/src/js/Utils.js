@@ -317,10 +317,23 @@ class Utils {
 
 	static roundToStepAsString( num, step ) {
 
+		// putting in a decimal point that is not strictly needed
+		// causes problems with editing number boxes.
+		if ( num === Math.round( num ) ) return num.toFixed( 0 );
+
 		// We assume that the step is of the form 10^{-digits}.
 		let digits = Math.round( Math.log( 1 / step ) / Math.LN10 );
 		//console.log( 'roundToStepAsString', num, step, digits, num.toFixed( digits ) );
-		return num.toFixed( digits );
+		let str = num.toFixed( digits );
+		let dotIndex = str.indexOf( '.' );
+		let allZeros = true;
+		for ( let idx = dotIndex + 1; allZeros && idx < str.length; idx ++ ) {
+
+			allZeros = str.charAt( idx ) === '0';
+
+		}
+
+		return allZeros ? str.substring( 0, dotIndex ) : str;
 
 	}
 

@@ -59,26 +59,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <body>
 	<div id="os-time" class="onscreen_controls top_left">
 
-	  <input type="button" id="os-set-real-time" value="Use Real Time">&nbsp;
-	  <input type="number" id="os-year" class="d4" min="-999" max="9999">
+	  <input type="button" id="os-set-real-time" value="Use Real Time"
+			 title="Set actual time, rate 1, clock started">&nbsp;
+	  <input type="number" id="os-year" class="d4" min="-999" max="9999" title="Year">
       &ndash;
-	  <input type="number" id="os-month" class="d2" min="0" max="13">
+	  <input type="number" id="os-month" class="d2" min="0" max="13" title="Month" >
       &ndash;
-	  <input type="number" id="os-date" class="d2" min="0" max="32">
+	  <input type="number" id="os-date" class="d2" min="0" max="32" title="Day of Month">
       &nbsp;
-	  <input type="number" id="os-hours" class="d2" min="-1" max="24">
+	  <input type="number" id="os-hours" class="d2" min="-1" max="24" title="Hour (0-23)">
       :
-	  <input type="number" id="os-minutes" class="d2" min="-1" max="60">
+	  <input type="number" id="os-minutes" class="d2" min="-1" max="60" title="Minute">
 	</div>
 	<div id="os-controls" class="onscreen_controls bottom_left">
-	  <input type="button" id="os-float" value="Fixed"</input>
-	  <input type="button" id="os-lines" value="Lines"</input>
+	  <input type="button" id="os-float" value="Fixed" title="Toggle Fixed/Floating Location">
+	  <input type="button" id="os-lines" value="Lines" title="Toggle Lines">
 	  <!--<input type="button" id="os-colorblind" value="Equi-Color"</input>-->
-	  <input type="button" id="os-look-down" value="Look Down"</input>
+	  <input type="button" id="os-look-down" value="Look Down" title="Look at Home Planet">
 	</div>				
-	  <!--<input type="button" id="straighten" value="Straighten"</input>-->
-	  <!--<input type="button" id="toggleColors" value="Label Colors"</input>-->
-	  <!--<input type="button" id="toggleLabels" value="Labels"</input>-->
 	<div id="os-planets" class="onscreen_controls bottom_right">
       <select id="os-planet" title="Select home planet">
         <option value="sun">H: Sun
@@ -93,7 +91,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <option value="neptune">H: Neptune
       </select>
 
-	  <select id="os-view-planet" title="Select a planet to look directly at it.">
+	  <select id="os-view-planet" title="Look directly at a planet.">
 		<option value="none">V: None
 		<option value="sun">V: Sun
 		<option value="mercury">V: Mercury
@@ -108,7 +106,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </select>
 
       <select id="os-tracking"
-				title="Make the view follow a point in the sky or the planet selected." id="tracking-row">
+			  title="Keep stars or selected planet at fixed position on or off screen.">
 		<option value="none">Tr: None
 		<option value="point">Tr: Stars
 		<option value="sun">Tr: Sun
@@ -123,7 +121,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<option value="neptune">Tr: Neptune
 	  </select>
 	</div>
-	<div id="os-equ-pos" class="onscreen_controls top_right">RA: ra, D: dd</div>
+	<div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output">
     <div id="msg"></div>
@@ -314,10 +312,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
 			<td colspan="3"><hr></td>
 		  </tr>
-		  <tr>
+		  <tr title="Look directly at a planet.">
 			<td>View Planet&nbsp;&nbsp;</td>
 			<td>
-			  <select id="view-planet" title="Select a planet to look directly at it.">
+			  <select id="view-planet">
 				<option value="none">None
 				<option value="sun">Sun
 				<option value="mercury">Mercury
@@ -332,7 +330,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </select>
 			</td>
 		  </tr>
-          <tr title="Make the view follow a point in the sky or the planet selected." id="tracking-row">
+          <tr title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
 			<td>
                 Tracking&nbsp;&nbsp;
 			</td>
@@ -361,7 +359,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="button"
 					 id="restoreViewDefaults"
 					 value="Restore View Defaults"
-					 title="Set elevation 25, rotation 0, roll 0, zoom 1, no tracking.">
+					 title="Set elevation 25, rotation 90 (due East), roll 0, zoom 1, no tracking.">
 			</td>
 		  </tr>
 		</table>
@@ -376,17 +374,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="timetable">
           <tr>
             <td colspan="9">
-			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999">
+			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999"
+					 title="Year">
               &ndash;
-			  <input type="number" id="datetime-month" class="d2" min="0" max="13">
+			  <input type="number" id="datetime-month" class="d2" min="0" max="13"
+					 title="Month">
               &ndash;
-			  <input type="number" id="datetime-date" class="d2" min="0" max="32">
+			  <input type="number" id="datetime-date" class="d2" min="0" max="32"
+					 title="Day of Month">
               &nbsp;
-			  <input type="number" id="datetime-hours" class="d2" min="-1" max="24">
+			  <input type="number" id="datetime-hours" class="d2" min="-1" max="24"
+					 title="Hour (0-23)">
               :
-			  <input type="number" id="datetime-minutes" class="d2" min="-1" max="60">
+			  <input type="number" id="datetime-minutes" class="d2" min="-1" max="60"
+					 title="Minute">
               :
-			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60">
+			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
+					 title="Second">
 			</td>
           </tr>
 		  <tr>
@@ -395,12 +399,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
 			<td colspan="6">
 			  <input type="button" class="centered" id="real-time"
- 					 title="Set current time and time rate 1."
+ 					 title="Set current time, rate 1, clock started."
 					 value="Use Real Time">
 			</td>
 			<td colspan="8">
 			  <input type="button" class="centered" id="localtime"
- 				 title="Set timezone to local time as set on the computer."
+ 				 title="Use local time as set on the computer."
 				 value="Use Local Time">
 			</td>
 		  </tr>
@@ -413,8 +417,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				>
               Time Rate
             </td>
-            <td>
-              <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
+            <td title="Number of planetarium seconds per real second.">
+              <input type="number" class="d4" id="time-rate" min="-500" max="500" step=".1"
                      >
             </td>
             <td>
@@ -516,7 +520,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
 		  -->
-          <tr>
+          <tr title="Affects size of bright stars, brightness of dim stars.">
             <td>
               Brightness Boost&nbsp&nbsp
             </td>
@@ -588,7 +592,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
           <tr>
-            <td>
+            <td title="Turn on-screen controls on or off.">
               On-Screen Controls&nbsp;&nbsp;
             </td>
             <td>

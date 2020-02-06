@@ -47,6 +47,29 @@ table.center {
     margin-right:auto;
 }
 
+
+table.videolist {
+	margin: 1ex 0 1ex 0;
+	border-spacing: 1em 1ex;
+	//border: 1px solid red;
+}
+
+table.videolist th {
+	text-align: left;
+    margin: 0ex 3em 3ex 3em;
+}
+table.videolist td {
+	width: 10%;
+	height: auto;
+    margin: 1ex 3em 0ex 3em;
+	vertical-align: top;
+}
+
+table.videolist td img {
+	width: 100%;
+	height: auto;
+}
+
 button.enterbutton {
 	font-size: 1.1em;
 	padding: 1.2ex;

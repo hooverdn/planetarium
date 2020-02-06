@@ -306,6 +306,12 @@ class SettingsControl {
 
 		value = value || ssettings.get( section, item );
 
+		if ( section === 'view' && item === 'rotation' ) {
+
+			value = - value + 90;
+			if ( value > 180 ) value -= 360;
+
+		}
 		var range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
 
@@ -355,7 +361,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, roll, zoom, view planet, tracking.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 25, rotation 0, roll 0, zoom 1, no tracking.';
+					'Set elevation 25, rotation 90 (due East), roll 0, zoom 1, no tracking.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -394,7 +400,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, zoom, view planet.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 25, rotation 0, zoom 1.';
+					'Set elevation 25, rotation 90, zoom 1.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls, direction markings.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -478,6 +484,9 @@ class SettingsControl {
 
 		}
 
+		document.getElementById( 'view-planet' ).value = planet;
+		document.getElementById( 'os-view-planet' ).value = planet;
+
 	}
 
 	static updateValue( section, item, ev ) {
@@ -491,9 +500,8 @@ class SettingsControl {
 
 		} else {
 
-			// For Onscreen Controls, this gives old value, hence
-			// getting it from the event, above.  On Control
-			// panel, it is ok.
+			// For Onscreen Controls, this gives old value from the
+			// control panel, hence we get it from the event, above.
 			value = document.getElementById( item ).value;
 
 		}
@@ -531,6 +539,12 @@ class SettingsControl {
 			ssettings.set( section, item, value );
 			document.getElementById( 'planet' ).value = value;
 			document.getElementById( 'os-planet' ).value = value;
+			break;
+
+		case 'view-tracking':
+			document.getElementById( 'tracking' ).value = value;
+			document.getElementById( 'os-tracking' ).value = value;
+			ssettings.set( section, item, value );
 			break;
 
 		case 'time-gmt_offset':
@@ -763,15 +777,13 @@ class SettingsControl {
 
 				SettingsControl.successCallback( devicePosition );
 
-			} else {
-
-				geolocateDone = false;
-				navigator.geolocation.getCurrentPosition(
-					SettingsControl.successCallback,
-					SettingsControl.errorCallback
-				);
-
 			}
+
+			geolocateDone = false;
+			navigator.geolocation.getCurrentPosition(
+				SettingsControl.successCallback,
+				SettingsControl.errorCallback
+			);
 
 			return true;
 
@@ -823,6 +835,7 @@ class SettingsControl {
 
 		let latitude = position.coords.latitude;
 		let longitude = position.coords.longitude;
+		devicePosition = position;
 		viewer.setLatLong( latitude, longitude );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
@@ -1036,8 +1049,10 @@ class SettingsControl {
 
 		case 'datetime-year':
 		case 'os-year':
-			if ( local_time ) dateObj.setFullYear( target.value );
-			else dateObj.setUTCFullYear( target.value );
+			let value = target.value;
+			if ( value < 0 ) value += 1;
+			if ( local_time ) dateObj.setFullYear( value );
+			else dateObj.setUTCFullYear( value );
 			break;
 
 		case 'datetime-month':
@@ -1185,11 +1200,11 @@ class SettingsControl {
 			 * will keep these updates from interfering with user changes wheh the refresh rate
 			 * is high.
 			 */
+			let value = local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
+			if ( value <= 0 ) value -= 1;
 			let year = SettingsControl.intToString(
-				local_time
-					? datetime.getFullYear()
-					: datetime.getUTCFullYear(),
-				4
+				value,
+				1
 			);
 			if ( year !== lastYear ) {
 

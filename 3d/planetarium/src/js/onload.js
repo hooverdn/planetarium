@@ -187,6 +187,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 () => SC.viewPlanet( 'view', 'view-planet' ) );
 		addListenerById( 'view-planet', 'click',
 						 () => SC.viewPlanet( 'view', 'view-planet' ) );
+
 		addListenerById( 'tracking', 'change',
 						 () => SC.updateValue( 'view', 'tracking' ) );
 		addListenerById( 'restoreViewDefaults', 'click', SC.restoreViewDefaults );
@@ -200,6 +201,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'gmt_offset', 'mouseup', preventMouseWheelDefault );
 		addListenerById( 'gmt_offset', 'wheel', SC.scrollNumber );
 
+		addListenerById( 'datetime-year', 'input', SC.changeTimeNumber );
+		addListenerById( 'datetime-month', 'input', SC.changeTimeNumber );
+		addListenerById( 'datetime-date', 'input', SC.changeTimeNumber );
+		addListenerById( 'datetime-hours', 'input', SC.changeTimeNumber );
+		addListenerById( 'datetime-minutes', 'input', SC.changeTimeNumber );
+		addListenerById( 'datetime-seconds', 'input', SC.changeTimeNumber );
 		addListenerById( 'datetime-year', 'change', SC.changeTimeNumber );
 		addListenerById( 'datetime-month', 'change', SC.changeTimeNumber );
 		addListenerById( 'datetime-date', 'change', SC.changeTimeNumber );
