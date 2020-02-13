@@ -42,9 +42,41 @@ h3 {
     margin-top: 3ex;
 }
 
+p {
+	margin-top: 4ex;
+}
+
 table.center {
     margin-left:auto;
     margin-right:auto;
+}
+
+table.videolist {
+    margin-left:auto;
+    margin-right:auto;
+	margin: 5ex auto 5ex auto;
+	border-spacing: 3em 3ex;
+	border: 1px solid red;
+}
+
+table.videolist th {
+    margin: 0ex 3em 3ex 3em;
+}
+table.videolist td {
+    margin: 1ex 3em 1ex 3em;
+}
+
+table.tutorial tr {
+	padding: 4em 0 4em 0;
+}
+
+table.tutorial td.text {
+	vertical-align: top;
+	width: 25%;
+}
+
+table.tutorial td.clip {
+	width: 50%;
 }
 
 button.enterbutton {

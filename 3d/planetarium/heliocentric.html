@@ -121,7 +121,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<option value="neptune">Tr: Neptune
 	  </select>
 	</div>
-	<div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window">RA: ra, D: dd</div>
+	<div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window&#010;RA = Right Ascension = Sky Longitude&#010;D = Declination = Sky Latitude&#010;Always in Earth Coordinates">RA: ra, D: dd</div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output">
     <div id="msg"></div>
@@ -359,7 +359,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="button"
 					 id="restoreViewDefaults"
 					 value="Restore View Defaults"
-					 title="Set elevation 25, rotation 90 (due East), roll 0, zoom 1, no tracking.">
+					 title="Set elevation 21.5, rotation 90 (due East), roll 0, zoom 1, no tracking.">
 			</td>
 		  </tr>
 		</table>
@@ -367,7 +367,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     
       <span class="accordion" title="Date/time, timezone, rate of passage of time.">Date and Time</span>
       <div id="time" class="control">
-        <span id="current-time">Timezone: UTC &plus;
+        <span id="current-time" title="Time offset from UTC">Timezone: UTC &plus;
 		  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25">
 		</span>
         <div class="nonoption">
@@ -533,7 +533,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                      >
             </td>
           </tr>
-          <tr>
+          <tr title="Color intensity of stars">
             <td>
               Color Level
             </td>
@@ -622,9 +622,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td><input type="button" class="centered" id="restoreDefaults"
 					 value="All Defaults"
 					 title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets."></td>
-		  <td><input type="button" class="centered" id="screenshot"
-					 value="Snapshot"
-					 title="Take a snapshot of the current contents of the planetarium window."></td>
 	  </tr>
 	  </table>
     </div>

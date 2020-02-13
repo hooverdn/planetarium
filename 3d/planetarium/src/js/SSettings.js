@@ -166,20 +166,25 @@ class SSettings {
 
 		}
 		var listeners = this.listeners[ section ][ item ];
-		if ( listeners && ! this.callbacks[ section ][ item ] ) {
+		if ( listeners ) {
 
 			let callbacks = this.callbacks;
-			callbacks[ section ][ item ] = true;
-			setTimeout( function () {
+			if ( callbacks[ section ][ item ] !== undefined ) {
 
-				for ( var idx = 0; idx < listeners.length; idx ++ ) {
+				clearTimeout( callbacks[ section ][ item ] );
 
-					listeners[ idx ]( val );
+			}
+			callbacks[ section ][ item ] =
+				setTimeout( function () {
 
-				}
-				callbacks[ section ][ item ] = false;
+					for ( var idx = 0; idx < listeners.length; idx ++ ) {
 
-			}, 1 );
+						listeners[ idx ]( val );
+
+					}
+					callbacks[ section ][ item ] = undefined;
+
+				}, 1 );
 
 		}
 
@@ -275,7 +280,7 @@ var defaultSettings = {
 	},
 	view: {
 		tracking: 'none',
-		elevation: 25,
+		elevation: 21.5,
 		rotation: 0,
 		declination: 0,
 		rt_ascension: 0,

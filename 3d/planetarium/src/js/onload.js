@@ -329,9 +329,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 SC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', SC.restoreAllDefaults );
 
-		addListenerById( 'screenshot', 'click',
-						 SC.screenshot );
-
 		let floatFixed = document.getElementById( 'os-float' );
 		floatFixed.style.width = '4em';
 		floatFixed.addEventListener( 'click', SC.toggleFloat, { passive: false } );
@@ -357,6 +354,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'os-date', 'change', SC.changeTimeNumber );
 		addListenerById( 'os-hours', 'change', SC.changeTimeNumber );
 		addListenerById( 'os-minutes', 'change', SC.changeTimeNumber );
+		addListenerById( 'os-year', 'input', SC.changeTimeNumber );
+		addListenerById( 'os-month', 'input', SC.changeTimeNumber );
+		addListenerById( 'os-date', 'input', SC.changeTimeNumber );
+		addListenerById( 'os-hours', 'input', SC.changeTimeNumber );
+		addListenerById( 'os-minutes', 'input', SC.changeTimeNumber );
 
 		addListenerById( 'os-year', 'wheel', SC.cycleTimeNumber );
 		addListenerById( 'os-month', 'wheel', SC.cycleTimeNumber );

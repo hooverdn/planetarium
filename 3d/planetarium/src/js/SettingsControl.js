@@ -30,7 +30,6 @@ import { viewer } from './Viewer.js';
 import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import { dismissContextMenu } from './ContextMenu.js';
-import { screenshot1 } from './planetarium.js';
 import { MOUSE } from 'three';
 
 let isMobile = navigator && navigator.userAgent ?
@@ -1494,12 +1493,6 @@ class SettingsControl {
 	static dismissContextMenu() {
 
 		dismissContextMenu();
-
-	}
-
-	static screenshot() {
-
-		screenshot1();
 
 	}
 
