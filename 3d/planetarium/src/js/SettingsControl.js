@@ -360,11 +360,11 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, roll, zoom, view planet, tracking.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 25, rotation 90 (due East), roll 0, zoom 1, no tracking.';
+					'Set elevation 21.5, rotation 90 (due East), roll 0, zoom 1, no tracking.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, no onscreen controls.';
+					'Lines ON, labels OFF, equi-spaced colors, onscreen controls ON.';
 
 
 				document.getElementById( 'home-planet' ).style.display = '';
@@ -399,12 +399,12 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, zoom, view planet.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 25, rotation 90, zoom 1.';
+					'Set elevation 21.5, rotation 90, zoom 1.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls, direction markings.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, no onscreen controls,' +
-					'direction markings ON.';
+					'Lines ON, labels OFF, equi-spaced colors, ' +
+					'direction markings ON, onscreen controls ON.';
 
 				document.getElementById( 'home-planet' ).style.display = 'none';
 				document.getElementById( 'altitude-row' ).style.display = 'none';

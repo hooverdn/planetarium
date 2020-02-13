@@ -26,13 +26,8 @@
         <img src="images/dogtooth-55-50.png">
       </div>
       <div class="topright">
-        <a href="../../index.html">Top</a><br>
-        2-D<br>
-        <a href="../index.html">3-D</a><br>
         <a href="requirements.html">Requirements</a><br>
         <a href="quickstart.html">Quick Start</a><br>
-        <a href="video-guides.html">Video Guides</a><br>
-        <a href="manual.html">Planetarium Manual</a><br>
         <a href="technical.html">Technical Background</a><br>
       </div>
       <div class="topcenter">
@@ -119,6 +114,24 @@
       //document.addEventListener( "contextmenu", function (e) {
       //    e.preventDefault();
       //});
+	  window.onload = function () {
+
+		  if ( window.location.pathname.indexOf( '3d/planetarium' ) != - 1 ) {
+
+			  let elem = document.getElementsByClassName( 'topright' )[ 0 ];
+			  if ( elem ) {
+
+				  let prefix = '<a href="../../index.html">Top</a><br>' +
+					  '2-D<br>' +
+					  '<a href="../index.html">3-D</a><br>';
+
+				  elem.innerHTML = prefix + elem.innerHTML;
+
+			  }
+
+		  }
+		  
+	  }
     </script>
   </body>
 </html>
