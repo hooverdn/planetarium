@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>About The Planetarium</title>
+
+    <link rel="stylesheet" href="/css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+		  
+	  }
+	</script>
+  </head>
+
+  <body>
+
+    <div class="header">
+
+	  <div class="topleft">
+        <img src="images/dogtooth-55-50.png">
+      </div>
+      <div class="topright">
+		<a href="index2.html">Main Page</a><br>
+        <a href="requirements.html">Requirements</a><br>
+        <a href="video.html">Video Guides</a><br>
+        <a href="manual.html">Planetarium Manual</a><br>
+        <a href="technical.html">Technical Background</a><br>
+      </div>
+      <div class="topcenter">
+		<button type="button" class="enterbutton"
+				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
+		      <span>Press Here To</span>
+			  <span style="font-size: 1.5em; display: block">Enter The Planetarium</span></button>
+		</table>
+      </div>
+    </div>
+
+    <h2 style="font-size: 1.7em; text-align: center;">
+	  The DOGULEAN Planetarium 2.1 &ndash; Space Traveler Edition
+	</h2>
+
+	  <video controls id="video"
+		 style="width:1240px; height:780px; margin:12px; margin-top: 3ex">
+		<source id="source"
+				src="videos/peek/Peek1.mp4"
+				type="video/webm" style="width:100%; height: auto;">
+		  Your browser does not support WebM video.
+	  </video>
+
+
+	<h3>Quick Start Instructions</h3>
+
+	<ol>
+	  <li>Press <i><a href="heliocentric.html">Enter the Planetarium</a></i>.
+	  <li>When your browser asks whether to allow www.dogulean.com to
+		access your position, <i>allow</i>.
+	  <li>To move around, press the left mouse button and drag.
+	  <li>To zoom in or out, turn the mouse wheel or press the mouse
+  	    wheel and drag the mouse wheel up or down.
+	  <li>Double-left-click the left mouse button to turn star labels on of off.
+	  <li>Point at a star or planet to get more information.
+	  <li>Right-click the mouse to open (or close) the Control Panel.
+	  <li>Left-click a heading on the Control Panel to expand or unexpand it.
+	  <li>Play with the controls!!
+	  <li>If you get messed up, press <i>All Defaults</i> at the
+		bottom of the Control Panel.
+	</ol>
+
+	If you have problems running the planetarium in your browser, see
+	our <a href="requirements.html"><b>Requirements Page</b></a>.
+
+	<h3>Learn More!</h3>
+
+	<b><a href="video.html">Video Guides</a></b>
+
+	  <p>Inductory Videos:
+		<ul>
+		  <li>Introduction to Stargazing.
+		  <li>Introduction to Space Travel.
+		</ul>
+
+	  <p>Adventures:
+		<ul>
+		  <li>The Total Solar Eclipse of July 2, 2019 &ndash; From the Earth.
+		  <li>The Total Solar Eclipse of July 2, 2019 &ndash; From the Moon.
+		  <li>Three Tours of the Solar System.
+		</ul>
+
+	  <p>Special Topics:
+		<ul>
+		  <li>Taking a Snapshot In the Planetarium.
+		  <li>Star and Planet Settings.
+		</ul>
+
+    <p style="margin-top: 3ex"><b><a href="manual.hrml">The Planetarium Manual</a></b>
+
+	  <p>All the details in writing.
+
+	  <p style="margin: 4ex 0em;">
+    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
+
+    <footer class="footer">
+      <div style="margin: 2em">
+		<img src="images/canismajor.png">
+      </div>
+      <div>
+        <script>
+		  var _ = '@';
+          var a = 'd';
+          var h = 'z';
+          var d = 'u';
+          var t3 = '6';
+          var c = 'g';
+          var f = 'e';
+          var t4 = '4';
+          var b = 'o';
+          var b1 = 'a';
+          var bb = 'w';
+          var e = 'l';
+          var t1 = '&';
+          var g = 'e';
+          var m = "gmail";
+          var n = "com";
+          var t2 = '#';
+          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          + m + '.' + n + '<br/>');
+          document.write(_ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+        </script>
+      </div>
+    </footer>
+    <script type="text/javascript">
+      //document.addEventListener( "contextmenu", function (e) {
+      //    e.preventDefault();
+      //});
+    </script>
+  </body>
+</html>

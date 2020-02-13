@@ -4,29 +4,104 @@
 
 <html>	
 <head>
-  <title>Video Guide to the Planetarium</title>
   <link rel="stylesheet" href="/css/text.css">
 </head>
 
 <body>
 
-<h1>Video Guide to the DOGULEAN Planetarium</h1>
+<h2 id="heading"></h2>
+<h3 id="subheading" style="display: none"></h3>
 
-I recommend watching the Video Guide <b>full screen</b>.
+I recommend watching Video Guides <b>full screen</b>.
 
-<ul>
-  <li>Error: "left mouse wheel" should be "left mouse button".
-  <li>Omission: 1 AU, an <i>astronomical unit</i> is the average
-	distance of the Earth from the Sun, about 93 million miles.
-  <li>Currently, the only browser that will play it is Chrome.  
-</ul>
-  
-  <video controls style="width:1440px; height:810px; margin:12px">
-	<source src="videos/planetariumguide.mkv"
+<p>Currently, the only browser that will <i>play</i> the videos is Chrome.
+<br>The Planetarium itself <i>runs</i> in many browsers.
+
+  <video controls id="video"
+		 style="width:1440px; height:810px; margin:12px; margin-top: 3ex">
+	<source id="source"
 			type="video/ogg" style="width:100%; height: auto;">
-	<p>Your browser does not support MKV video.</p>  
+	Your browser does not support MKV video.
   </video>
 
-  <p>
+  <script>
+	window.onload = function () {
 
+		let paths = {
+
+			'basics-stargazing': 'videos/stargazing-basics.mkv',
+			'basics-spacetravel': 'videos/spacetravel-basics.mkv',
+			'eclipse-earth': 'videos/eclipse-earth.mkv',
+			'eclipse-moon': 'videos/eclipse-moon.mkv',
+			'three-tours': 'videos/three-tours.mkv',
+			'location-view': 'videos/location-view.mkv',
+			'date-time': 'videos/date-time.mkv',
+			'stars-planets': 'videos/star-planet.mkv',
+			'screen-decorations': 'videos/screen-decorations.mkv',
+			'snapshot': 'videos/snapshot.mkv',
+
+		};
+		let titles = {
+
+			'basics-stargazing': 'Stargazing Basics',
+			'basics-spacetravel': 'Space Travel Basics',
+			'eclipse-earth': 'Eclipse From Earth',
+			'eclipse-moon': 'Eclipse From Moon',
+			'three-tours': 'Three Tours',
+			'location-view': 'Location and View',
+			'date-time': 'Date and Time',
+			'stars-planets': 'Stars and Planets',
+			'screen-decorations': 'Screen Decorations',
+			'snapshot': 'Snapshots',
+
+		};
+		let headings = {
+
+			'basics-stargazing': 'The Basics of Stargazing',
+			'basics-spacetravel': 'The Basics of Space Travel',
+			'eclipse-earth': 'The Total Solar Eclipse of July 2, 2019',
+			'eclipse-moon': 'The Total Solar Eclipse of July 2, 2019',
+			'three-tours': 'Three Tours of the Solar System',
+			'location-view': 'Viewer Location and View Settings',
+			'date-time': 'Date and Time Settings',
+			'stars-planets': 'Star and Planet Settings',
+			'screen-decorations': 'Screen Decorations Settings',
+			'snapshot': 'Taking a Snapshot',
+
+		};
+		let subheadings = {
+
+			'eclipse-earth': 'From the Earth',
+			'eclipse-moon': 'From the Moon',
+
+		};
+		
+		let url = window.location.href;
+		let idx = url.indexOf( '?' );
+		let query = url.substring( idx + 1 );
+
+		query = query || 'basics-stargazing';
+
+		let source = document.getElementById( 'source' );
+		source.src = paths[ query ];
+		let video =  document.getElementById( 'video' );
+		video.load();
+		document.title = titles[ query ];
+
+		let heading = document.getElementById( 'heading' );
+		heading.innerHTML = headings[ query ];
+		let subheadingText = subheadings[ query ];
+
+		if ( subheadingText ) {
+
+			let subheading = document.getElementById( 'subheading' );
+			subheading.innerHTML = subheadingText;
+			subheading.style.display = '';
+
+		}
+
+	};
+  </script>
 </body>
+
+</html>

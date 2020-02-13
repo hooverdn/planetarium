@@ -12502,28 +12502,293 @@ Why do we need to go through everything twice?  Shouldn't the second value be th
 - need to updape planet world matrix before this happens.
 
 
-line (-403159.15, -114656.62, 272610.64) (-403775.89, -128903.3, 265709.02)
-planetarium.min.js:1247 line 86 TRIANGULUM AUSTRALE 1.0998306650572165e-20 otherLine (6118954967.23, -3108163933.95, 7742752593.24) (5637105444.41, -3241606833.19, 6974102408.29)
-planetarium.min.js:1258 5.105088062083414 "subtotal " 4.976690213124541e-10
-planetarium.min.js:1247 line 0 Sun 8.093652045134923e-8 otherLine (-409411.61, -110348.15, 265176.01) (-400325.6, -156327.77, 259281.42)
-planetarium.min.js:1247 line 1 Mercury 3.8143702633156425e-9 otherLine (-404884.4, -113491.88, 270549.06) (-401917.03, -43574.9, 304331.66)
-planetarium.min.js:1247 line 3 Earth 9.124600090152847e-10 otherLine (-422722.97, -103037.51, 248565.02) (-438349.2, -131630.5, 213436.23)
-planetarium.min.js:1247 line 4 Mars 6.920307695157391e-9 otherLine (-410237.81, -109874.16, 264153.52) (-419075.1, -151162.88, 233726.52)
-planetarium.min.js:1247 line 5 Jupiter 1.1879718512986422e-10 otherLine (-350310.17, -142663.64, 338987.78) (-338046.26, -91481.56, 378641.35)
-planetarium.min.js:1247 line 6 Saturn 2.6460207856707944e-11 otherLine (-289122.55, -175838.69, 415523.17) (-275761.29, -126174.4, 456161.38)
-planetarium.min.js:1247 line 7 Neptune 3.999973121391157e-12 otherLine (-107514.17, -282789.49, 639117.21) (-106309.84, -211215.12, 670989.46)
-planetarium.min.js:1258 5.105088062083414 "subtotal " 9.363435359054839e-8
-planetarium.min.js:2895 Venus 13 5.105088062083414 (2) [9.363435359054839e-8, 9.323058480625796e-8] 5.105088062083414
+Dec 30/19
 
-line (-487873.1, 51291.31, -96690.46) (-486279.81, 67050.19, -96374.69)
-planetarium.min.js:1247 line 86 TRIANGULUM AUSTRALE 6.539605063182878e-17 otherLine (-63252603.98, 244885956.73, 446403413.12) (53252873.66, 63655397.1, -237535808.57)
-planetarium.min.js:1258 1.5707963267948966 "subtotal " 5.90891970879626e-10
-planetarium.min.js:1247 line 0 Sun 1.2005497453787022e-7 otherLine (-488486.74, 50615.31, -93952.58) (-487609.62, 93857.48, -75452.1)
-planetarium.min.js:1247 line 1 Mercury 2.0205541994291996e-9 otherLine (-490192.08, 47178.56, -87170.01) (-503211.08, -24168.42, -59306.6)
-planetarium.min.js:1247 line 3 Earth 4.147590025575997e-9 otherLine (-485156.77, 56447.2, -107662.7) (-485809.09, 4991.07, -131652.37)
-planetarium.min.js:1247 line 4 Mars 4.120019059284555e-9 otherLine (-492453.37, 43480.17, -77721.01) (-486407.27, 89337.83, -83915.06)
-planetarium.min.js:1247 line 5 Jupiter 1.2567005310504384e-10 otherLine (-507354.44, 17661.26, -16223.04) (-507796.23, -42688.29, -45990.09)
-planetarium.min.js:1247 line 6 Saturn 3.726822676436679e-11 otherLine (-523572.69, -9841.32, 51028.36) (-523164.96, 49104.62, 80223.09)
-planetarium.min.js:1247 line 7 Uranus 9.600917984377572e-12 otherLine (-416056.63, 180832.1, -390376.23) (-418390.38, 115395.2, -413294.19)
-planetarium.min.js:1258 1.5707963267948966 "subtotal " 1.319909295600252e-7
-planetarium.min.js:2895 Venus 4 1.5707963267948966 (2) [1.319909295600252e-7, 1.311065689908934e-7] 1.5707963267948966
+Dragging doesn't work when tracking point.  fixed.
+
+
+Jan 3/20
+
+Should we say in the "Restore Planet Defaults" that we are resetting
+Sun/Moon/Earth mag. even when it is Sun and that line doen't appear?
+Because we will reset them anyway.
+
+Or should we just keep the "Sun Mag" line when on the Sun, since we will reset it?
+
+
+Is there a theme I could add to each video to make it more interesting?
+Rise to some sort of achievement?
+
+
+Jan 7/20
+
+If FAQ, could use controls format for that, questions in bars that
+open or close on a click to reveal/hide the answer.
+
+
+Jan 8/20
+
+Should there be a "quick start" page?
+
+Quick start instructions for sg mode?
+
+Accept request to access position.  (We don't send it anywhere.)
+Left mouse drag to change what you are looking at.
+Mouse wheel turn or press mouse wheel and drag to zoom in or out.
+Double click left mouse button to turn star labels on or off.
+Click right mouse button to open (or close) controls menu.
+Play with the controls!!
+(If you get messed up, press "All Defaults" at the bottom.)
+
+If you think it is interesting, read the more detailed instructinos or watch a video.
+
+What would we need to do to track (offcenter) in stargazer mode, i.e. to keep camera up pointing to home planet up?
+
+
+Jan 9/20
+
+What should the start of the intro page do?
+
+Look at the sky from Earth or other planets.
+
+Band-width needs to be related to degrees per pixel.
+
+
+Jan 13/20
+
+Regarding restoreAllDefaults.
+- Each restore callback triggers a refresh when we only want one.
+- the restore callbacks don't seem to be up to date on everything
+  that is in that section.
+- it seems like there should only be one callback active for any
+  element and restore should override all for that section.  Maybe its
+  callback should combine those of all elements if those could be made
+  not to refresh or render.
+
+We could leave the refresh out of callbacks.
+
+When a callback is needed, we put it in a list or hash of callbacks
+and request that callbacks be handled by a timeout if no timeout is
+pending.  On the timeout, the handler executes sets a new, empty
+callback list, executes the old ones, and then refreshes.
+
+
+Jan 14/20
+
+Need to avoid doing apply mode when we are already in the right mode.
+
+Handle Bands visibility entirely in Viewer?
+
+The "None" does not help on onscreen, at least if using the mouse
+wheel.  Is there a way to fix that?  Save current settings when we put
+the mouse over the button and restore them if we go to None?
+
+Can we make turning a planet continue to work after we go off the edge
+of the planet?
+
+Would sunrises and sunsets be better if we had one high-res sphere to
+use for the home planet?
+It may help a bit, but it might help if we used the shadow planet method and treat the Sun as partially eclipsed by the home planet at sun rise/set.
+
+Something funny about setting time rate?  Apparent stopping?  Delays
+when pressing os time controls?  Probably just because we had planets
+at high res.
+
+Can we make restore defaults NOT change palette choice?  (yes)
+
+If we move mouse off the control panel, there is a timeout before the
+highlighting disapears.  That should happen immediately.  (Mouseout callback?)  - Is OK - high res planets again.
+
+
+Jan 15/20
+
+Geolocation not happening on startup.
+As things are, geolocate will set the previously fetched position
+unless we reload the page.
+I think that is ok - it is because it takes a long time.
+
+There is a problem with geolocate on init, though.
+Should we not do applyMode until everything else is done and settled?
+
+
+Jan 16/20
+
+tracd --port 8000 --auth="Trac,/usr/share/trac-projects/doguleez.com/.htpasswd" /usr/share/trac-projects/doguleez.com
+
+
+Jan 17/20
+
+Remove base radius setting from controls.
+Make special bands brighter - was hard to see ecliptic on videos.
+Retain label palette setting when restoring defaults.
+Add none to view planet on both control panel and onscreen
+so one can change one's mind and leave things the same.
+
+
+Jan 19/20
+
+Should I just make a separate video for each thing?
+
+Stargazer
+
+1. The basics: The mouse.  Dragging, zooming, labels, pointing.
+
+2. Control panel, screen decorations, onscreen controls.
+
+3. Viewer location, view.
+
+4. Date and Time.
+
+Space traveler
+
+1. Space travel: the basics.
+   Home planet.  Dragging, roll, altitude.
+
+2. Space travel: Viewing and TrackingTracking.
+
+=============================
+Time on the control panel - jave just boxes to type in instead of current thing?
+
+
+Jan 20/20
+
+Did planet turn backwards on first time click?
+
+
+Jan 22/20
+
+Is there a better term that "current point\"?  "Sky"? "Point"?
+x using Point
+
+Camera control and zoom control should cancel on mouse out. x done
+
+Put back mouse wheel roll on H, V, Tr. and time?
+
+Time offset not getting to settings.  x fixed
+
+Need mouse out for numbers, too, so they de-focus.
+- then we can't edit the number without keeping the mouse on it.
+
+
+Jan 23/20
+
+Revise "Basics" scripts and record.
+Try "off" platforms, touch, MacOS, iOS.
+
+
+Jan 24/20
+
+Changing home planet onscreen doesn't change it on control panel. x fixed
+
+Changing time doesn't make Use Real Time look enabled, though it does work.
+Changing time rate does enable it.
+
+Should probably make rotation the same as Azimuth. (North = 0, East = 90).
+Default could still be facing east.  Could be only the UI that changes.
+
+Jan 25/20
+
+Hard to change time at high rate.
+Cancelling the listeners callback does not seem to help.
+
+
+Jan 26/20
+
+What can we do about adjusting time at high zoom?
+Set update rate to normal and save on focus of a time element?
+Restore on blur.
+
+Should we have geolocate onscreen in stargazing mode?
+Use cached value only on timeout.
+
+I think we could change view depending on which element is highlighted
+in the dropmenu and go back if we leave it.
+
+
+Jan 28/20
+
+Why does more than half of a planet seem to be illuminated?  If I look
+from the side on the equinox and change longitude by 180d, it looks
+ok.
+
+Min and max in time rate seem to have no effect.
+
+
+Jan 30/20
+
+All defaults may make it say "Stargazing" when the control panel doesn't show that.
+
+Min and max of number inputs don't affect text input on any browser.
+Need to handle in SettingsControl.
+
+
+Jan 31/20
+
+View elevation 25 seems to include horizon sometimes and sometimes not.  Why?
+
+
+Feb 3/20
+
+After zoom, lines are wide but get smaller when click screen.
+But not always.
+
+
+Feb 5/20
+Peek window: 1020 x 854
+
+For accessibility:
+
+To what degree can we use this without a mouse kb only?
+
+Maybe if we have a keystroke to open and close the control panel.
+
+- and we need to be able to navigate control panel and its menus with up and down arrows.
+- add a "mobility-impaired"/"no mouse"/"kb only" preference that will hide onscreen controls?
+
+Eclipse-moon video link
+ https://youtu.be/u-tppdZRFNM 
+
+Comments:
+- explain what the planetarium is
+- setup seems terribly complicated
+  - leave out?
+  - explain sun-earth magnification better.
+  - explain length of eclipse better
+    - the basic thing is the length of the line across the planet.
+
+
+Feb 7/20
+
+Smaller window 1308 x 860
+3/4 size: 981 x 645
+
+
+Feb 9/20
+
+Default elevation should be set so earth is visible at the bottom?  (Depending on height of screen.
+
+
+Feb 11/20
+
+Why isn't ecliptic level when we face due south?
+At noon on the equinox.
+When should it appear level?
+Maybe it is when
+
+Rectangle: 1304x859
+
+
+Feb 12/20
+
+To do today:
+- connect parts of site
+- See if we can load just one video at a time, adjust sizes,
+  scroll text independently.
+- how are we going to handle adventures now? Half tutorial and half video?
+
+Next:
+- review tutorials.
+- add exercises.
+
+
+Should I change the moon image.
