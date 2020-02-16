@@ -43,7 +43,7 @@ h3 {
 }
 
 p {
-	margin-top: 4ex;
+	margin-top: 2ex;
 }
 
 table.center {
@@ -66,17 +66,36 @@ table.videolist td {
     margin: 1ex 3em 1ex 3em;
 }
 
+table.tutorial {
+
+	max-height: 30em;
+	width: 100%;
+	margin: 3ex 0 3ex 0;
+}
+
+.section-heading {
+	background-color: rgb(126,220,263);
+}
+.section-heading:hover {
+	background-color: rgb(240,228,66);
+}
+
 table.tutorial tr {
 	padding: 4em 0 4em 0;
 }
 
 table.tutorial td.text {
 	vertical-align: top;
-	width: 25%;
+	max-height: 30em;
+	width: 30%;
+	overflow: auto;
 }
 
 table.tutorial td.clip {
-	width: 50%;
+	vertical-align: top;
+	align: center;
+	margin: 0ex auto 0ex auto;
+	width: auto;
 }
 
 button.enterbutton {
@@ -96,7 +115,7 @@ button.enterbutton {
 }
 
 button.enterbutton:hover {
-	background-color: #193670;
+	background-color: rgb(40, 40, 180);
 }
 button.enterbutton:active {
 	transform: translateY(4px);
@@ -105,4 +124,8 @@ button.enterbutton:active {
 
 entertext {
 	font-size: 1.2em;
+}
+
+input[button].playbutton {
+	
 }
