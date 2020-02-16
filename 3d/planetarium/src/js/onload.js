@@ -48,7 +48,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	// If we are on this page, these should all be false.
 	let isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
 	let isAndroid = !! navigator.userAgent && navigator.userAgent.indexOf( 'Android' ) >= 0;
 	let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
@@ -213,14 +212,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'datetime-hours', 'change', SC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', 'change', SC.changeTimeNumber );
 		addListenerById( 'datetime-seconds', 'change', SC.changeTimeNumber );
-		// addListenerById( 'datetime-millis', 'change', SC.changeTime );
-
-		addListenerById( 'datetime-year', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'datetime-month', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'datetime-date', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'datetime-hours', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'datetime-minutes', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'datetime-seconds', 'wheel', SC.cycleTimeNumber );
 
 		// addListenerById( 'datetime-year', 'touchstart', SC.setInterval( SC.changeTime, { years: 1 }, 250 ) );
 		// addListenerById( 'datetime-month', 'touchstart', SC.setInterval( SC.changeTime, { months: 1 }, 250 ) );
@@ -341,14 +332,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		document.getElementById( 'os-look-down' )
 			.addEventListener( 'click', SC.lookDown, { passive: false } );
 
-		// So repeated clicks don't turn labels on and off.
-		addListenerById( 'os-year', 'click', dropEvent );
-		addListenerById( 'os-month', 'click', dropEvent );
-		addListenerById( 'os-date', 'click', dropEvent );
-		addListenerById( 'os-hours', 'click', dropEvent );
-		addListenerById( 'os-minutes', 'click', dropEvent );
-		addListenerById( 'os-seconds', 'click', dropEvent );
-
 		addListenerById( 'os-year', 'change', SC.changeTimeNumber );
 		addListenerById( 'os-month', 'change', SC.changeTimeNumber );
 		addListenerById( 'os-date', 'change', SC.changeTimeNumber );
@@ -359,12 +342,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'os-date', 'input', SC.changeTimeNumber );
 		addListenerById( 'os-hours', 'input', SC.changeTimeNumber );
 		addListenerById( 'os-minutes', 'input', SC.changeTimeNumber );
-
-		addListenerById( 'os-year', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'os-month', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'os-date', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'os-hours', 'wheel', SC.cycleTimeNumber );
-		addListenerById( 'os-minutes', 'wheel', SC.cycleTimeNumber );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the
@@ -378,17 +355,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'os-planet', 'change',
 						 ( ev ) => SC.updateValue( 'location', 'planet', ev ) );
-		addListenerById( 'os-planet', 'wheel', SC.osHomePlanet );
 
 		addListenerById( 'os-view-planet', 'click',
 						 ( ev ) => SC.viewPlanet( 'view', 'view-planet', ev ) );
 		addListenerById( 'os-view-planet', 'change',
 						 ( ev ) => SC.viewPlanet( 'view', 'view-planet', ev ) );
-		addListenerById( 'os-view-planet', 'wheel', SC.osViewPlanet );
 
 		addListenerById( 'os-tracking', 'change',
 						 ( ev ) => SC.updateValue( 'view', 'tracking', ev ) );
-		addListenerById( 'os-tracking', 'wheel', SC.osTracking );
 
 		init( window, isMobile, isAndroid, isApple );
 

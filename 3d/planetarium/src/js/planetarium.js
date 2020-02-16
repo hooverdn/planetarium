@@ -48,12 +48,10 @@ const xaxis = Utils.xaxis;
 
 let disableMouseEvents = false;
 
-//var document;
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
-// to help export refresh()
-let refreshObj = { refresh: null };
+let controlElements = document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 
-let screenshot1 = undefined;
+let scheduled = undefined;
 
 const pos = new THREE.Vector3();
 let isApple;
@@ -70,6 +68,19 @@ function isInElem( elem, pageX, pageY ) {
 
 	return left <= pageX && pageX <= left + domRect.width &&
         top <= pageY && pageY <= top + domRect.height;
+
+}
+
+function isInControlElem( pageX, pageY ) {
+
+	if ( isInElem( controlsElem, pageX, pageY ) ) return true;
+	for ( let idx = 0; idx < controlElements.length; idx ++ ) {
+
+		if ( isInElem( controlElements.item( idx ), pageX, pageY ) )
+			return true;
+
+	}
+	return false;
 
 }
 
@@ -218,13 +229,13 @@ function init2( window ) {
 		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		// Mac OS X may be more likely to get the click event, maybe.
 		//document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
-		document.addEventListener( 'click', onDocumentMouseUp, options1 );
+		document.addEventListener( 'dblclick', onDocumentMouseUp, options1 );
 
 	} else {
 
 		document.addEventListener( 'click', function ( ev ) {
 
-			if ( isInElem( controlsElem, ev.clientX, ev.clientY ) ) {
+			if ( isInControlElem( ev.clientX, ev.clientY ) ) {
 
 				ev.stopPropagation();
 				ev.preventDefault();
@@ -238,6 +249,8 @@ function init2( window ) {
 	document.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
 	document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
+
+	document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
 
 	window.addEventListener( 'resize', onWindowResize );
 
@@ -275,27 +288,18 @@ function init2( window ) {
 
 	function render() {
 
+		// if ( scheduled === undefined ) {
+
+		// 	scheduled = setTimeout( function render2() {
+
+		// scheduled = undefined;
 		renderer.render( scene, viewer.camera );
 
+		// 	}, 250 );
+
+		// }
+
 	}
-
-	screenshot1 = function () {
-
-		render();
-		let dataURL = renderer.domElement.toDataURL();
-		let tab = window.open( '', 'Screenshot' );
-		// On chrome, at least, it seems we need to wait for the window to be properly
-		// open before setting the image.
-		setTimeout( function () {
-
-			tab.document.open();
-			tab.document.write( '<img src = \''
-								+ dataURL + '\' width = \'100%\' height = \'100%\'>' );
-			tab.document.close();
-
-		}, 1000 );
-
-	};
 
 	function refresh( doRender ) {
 
@@ -311,7 +315,6 @@ function init2( window ) {
 		}
 
 	}
-	refreshObj.refresh = refresh;
 
 	document.addEventListener( 'visibilitychange', function ( /* ev */ ) {
 
@@ -398,7 +401,7 @@ function init2( window ) {
 	function onDocumentMouseDown( event ) {
 
 		if ( event.button !== 0 ) return;
-		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
 
 		if ( event.button == 0 && event.buttons == 1 ) {
@@ -416,7 +419,7 @@ function init2( window ) {
 	function onDocumentMouseMove( event ) {
 
 		if ( event.buttons !== 0 ) return;
-		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
 
 		showInfo( event.clientX, event.clientY );
@@ -594,49 +597,69 @@ function init2( window ) {
 	function onDocumentMouseUp( event ) {
 
 		if ( event.button !== 0 ) return;
-		if ( isInElem( controlsElem, event.clientX, event.clientY ) )
+		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
 
-		let now = Date.now();
-		if ( now - lastTouch < 500 ) {
+		event.preventDefault();
+		event.stopPropagation();
+		//let now = Date.now();
+		//if ( now - lastTouch < 500 ) {
 
-			lastTouch = 0;
-			mouseUp( event, event.clientX, event.clientY );
+		//	lastTouch = 0;
+		mouseUp( event, event.clientX, event.clientY );
 
-		} else {
+		//} else {
 
-			lastTouch = now;
+		//	lastTouch = now;
 
-		}
+		//}
 
 	}
 
+	function onDocumentContextEvent( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		let pageX = ev.clientX;
+		let pageY = ev.clientY;
+		if ( isInControlElem( pageX, pageY ) )
+			return;
+
+		contextMenu.listener( { x: pageX, y: pageY } );
+
+	}
 
 	function onDocumentTouchStart( ev ) {
 
+		if ( ctxTimeoutId !== undefined ) {
 
-		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+			window.clearTimeout( ctxTimeoutId );
+			ctxTimeoutId = undefined;
+
+		}
+		if ( infoTimeoutId !== undefined ) {
+
+			window.clearTimeout( infoTimeoutId );
+			infoTimeoutId = undefined;
+
+		}
+
+
+		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
-			   	 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
+			if ( isInControlElem( pageX, pageY ) )
 				return;
 
 			ev.preventDefault();
-			downX = touches[ 0 ].pageX;
-			downY = touches[ 0 ].pageY;
+			downX = pageX;
+			downY = pageY;
 
-			if ( infoTimeoutId !== undefined ) {
-
-				window.clearTimeout( infoTimeoutId );
-				infoTimeoutId = undefined;
-
-			}
-
-			let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
-			let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 			ctxTimeoutId = window.setTimeout( function () {
 
 				ctxTimeoutId = undefined;
@@ -644,6 +667,20 @@ function init2( window ) {
 				contextMenu.listener( { x: pageX, y: pageY } );
 
 			}, 700 );
+			infoTimeoutId = window.setTimeout( function () {
+
+				infoTimeoutId = undefined;
+				showInfo( pageX, pageY );
+				setTimeout( function () {
+
+					let msg = document.getElementById( 'msg' );
+					msg.style.opacity = 0;
+					//msg.style.display = 'none';
+					//msg.innerHTML = '';
+
+				}, 3000 );
+
+			}, 400 );
 
 			break;
 
@@ -656,24 +693,33 @@ function init2( window ) {
 
 	function onDocumentTouchMove( ev ) {
 
-		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
-		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
-			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
+		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
+
+		if ( isInControlElem( pageX, pageY ) )
 			return;
 
 		ev.preventDefault();
 		switch ( touches.length ) {
 
 		case 1:
-			let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
-			let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
-			if ( ctxTimeoutId !== undefined &&
-				 Math.abs( downX - pageX ) > 5 ||
-				 Math.abs( downY - pageY ) > 5
-			   ) {
+			if ( Math.abs( downX - pageX ) > 20 ||
+				 Math.abs( downY - pageY ) > 20 ) {
 
-				window.clearTimeout( ctxTimeoutId );
-				ctxTimeoutId = undefined;
+				if ( ctxTimeoutId !== undefined ) {
+
+					window.clearTimeout( ctxTimeoutId );
+					ctxTimeoutId = undefined;
+
+				}
+
+				if ( infoTimeoutId !== undefined ) {
+
+					window.clearTimeout( infoTimeoutId );
+					infoTimeoutId = undefined;
+
+				}
 
 			}
 			break;
@@ -683,6 +729,12 @@ function init2( window ) {
 
 				window.clearTimeout( ctxTimeoutId );
 				ctxTimeoutId = undefined;
+
+			}
+			if ( infoTimeoutId !== undefined ) {
+
+				window.clearTimeout( infoTimeoutId );
+				infoTimeoutId = undefined;
 
 			}
 
@@ -695,9 +747,17 @@ function init2( window ) {
 	let infoTimeoutId = undefined;
 	function onDocumentTouchEnd( ev ) {
 
-		let touches = ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
-		if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ||
-			 isInElem( controlsElem, touches[ 0 ].clientX, touches[ 0 ].clientY ) )
+		if ( ctxTimeoutId !== undefined ) {
+
+			window.clearTimeout( ctxTimeoutId );
+			ctxTimeoutId = undefined;
+
+		}
+
+		let touches = ev.changedTouches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
+		if ( isInControlElem( pageX, pageY ) )
 			return;
 
 		ev.preventDefault();
@@ -705,44 +765,14 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( controlsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
-				return;
-
 			if ( Date.now() - lastTouch < 500 ) {
 
 				lastTouch = 0;
-				mouseUp( ev, touches[ 0 ].pageX, touches[ 0 ].pageY );
-
-				if ( ctxTimeoutId !== undefined ) {
-
-					window.clearTimeout( ctxTimeoutId );
-					ctxTimeoutId = undefined;
-
-				}
+				mouseUp( ev, pageX, pageY );
 
 			} else {
 
-				if ( ctxTimeoutId !== undefined ) {
-
-					window.clearTimeout( ctxTimeoutId );
-					ctxTimeoutId = undefined;
-
-				}
 				lastTouch = Date.now();
-				infoTimeoutId = window.setTimeout( function () {
-
-					infoTimeoutId = undefined;
-					showInfo( touches[ 0 ].pageX, touches[ 0 ].pageY );
-					setTimeout( function () {
-
-						let msg = document.getElementById( 'msg' );
-						msg.style.opacity = 0;
-						//msg.style.display = 'none';
-						//msg.innerHTML = '';
-
-					}, 3000 );
-
-				}, 400 );
 
 			}
 			break;
@@ -991,8 +1021,6 @@ export {
 	SettingsControl,
 	controls,
 	disableMouseEvents,
-	refreshObj,
-	screenshot1,
 };
 export {
 	setTrueNorth,

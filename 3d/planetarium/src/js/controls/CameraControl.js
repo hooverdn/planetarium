@@ -141,6 +141,7 @@ var CameraControl = function ( viewer, renderer ) {
 			document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
 			crossedBounds = false;
+			inHomePlanet = undefined;
 
 			break;
 

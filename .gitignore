@@ -2,3 +2,4 @@ node_modules/
 three.js/
 .emacs*
 #*
+/3d/planetarium/js

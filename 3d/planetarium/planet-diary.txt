@@ -12791,4 +12791,40 @@ Next:
 - add exercises.
 
 
-Should I change the moon image.
+Should I change the moon image?
+
+
+Feb 13/20
+
+Check titles in SettingsControl for changing modes.
+
+Should I put touch back, just not bother with orientation?
+Can I do everything with clicks and wheel turns, avoiding mouse up and down?
+Probably not.
+
+
+Feb 14/20
+
+Is there a way to save up operations (scaling)?
+E.g. don't trigger an new update if one is already scheduled,
+just adjust the zoom or altitude.
+
+Issue: could zoom up until planet fills screen and have trouble
+zooming back down.  Is there a good solution?
+Make the altitude limit depend on zoom?
+Or make drag stop when planet is under us?
+
+
+Feb 15/20
+
+Try other moon image with normals?
+
+Why does the earth move around when we move it and then refresh?
+Did it do that before?
+Seems to happen only at extreme altitude + zoom, so forget as rounding error.
+
+
+Feb 16/20
+
+Should we use two finger up and down for zoom/altitude and let the
+system use the pinch gesture?

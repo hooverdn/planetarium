@@ -149,10 +149,8 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function init() {
 
-		if ( ! isMobile ) {
+		if ( true || ! isMobile ) {
 
-			contextListener();
-			//clickListener();
 			keyupListener();
 
 		}
@@ -191,18 +189,6 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	let listener = function ( e ) {
-
-		if ( e ) {
-
-			e.stopPropagation();
-			e.preventDefault();
-
-		}
-		listener2( getPosition( e ) );
-
-	};
-
 	let listener2 = function ( clickCoords ) {
 
 		positionMenu( clickCoords, menu );
@@ -222,12 +208,6 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 		}
 
 	};
-
-	function contextListener() {
-
-		document.addEventListener( 'contextmenu', listener, true );
-
-	}
 
 	function toggleMenuOff() {
 

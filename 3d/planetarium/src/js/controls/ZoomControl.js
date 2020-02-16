@@ -174,6 +174,12 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function handleTouchStartZoom( event ) {
 
+		inHomePlanet =
+			isInHomePlanet( event.touches[ 0 ].pageX,
+				event.touches[ 0 ].pageY ) &&
+			isInHomePlanet( event.touches[ 1 ].pageX,
+				event.touches[ 1 ].pageY );
+
 		var dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
 		var dy = event.touches[ 0 ].pageY - event.touches[ 1 ].pageY;
 
@@ -194,10 +200,21 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			var scale = getZoomScale( 1.5 );
-			scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+			if ( spaceTravel && inHomePlanet ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( zoomDelta.y > 0 ? scale : 1 / scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+
+			}
 
 		}
 
@@ -276,12 +293,12 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		if ( scope.enabled === false ) return;
 
-		event.preventDefault();
-		event.stopPropagation();
-
 		switch ( event.touches.length ) {
 
 		case 2:
+
+			event.preventDefault();
+			event.stopPropagation();
 
 			if ( scope.enableZoom === false ) return;
 
@@ -325,7 +342,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		if ( scope.enabled === false ) return;
 
 		event.preventDefault();
-		event.stopPropagation();
+		//event.stopPropagation();
 
 		handleTouchEnd( event );
 

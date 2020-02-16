@@ -144,9 +144,11 @@ input[type="number"].d3 {
 }
 input[type="number"].d4 {
     width: 3.2em;
+    text-align: center;
 }
 input[type="number"].d5 {
     width: 4em;
+	padding-right: 0.25em;
 }
 
 
@@ -286,21 +288,25 @@ input[type=range]::-ms-thumb {
 .top_left {
 	left: 0.4ex;
 	top: 0.2ex;
+	padding: .25ex .5em .5ex 0;
 }
 
 .top_right {
 	top: 0.2ex;
 	right: 0.4ex;
+	padding: 0 0 .5ex .5em;
 }
 
 .bottom_left {
 	left: 0.4ex;
 	bottom: 0.2ex;
+	padding: .5ex .5em 0 0;
 }
 
 .bottom_right {
 	right: 0.4ex;
 	bottom: 0.2ex;
+	padding: .5ex 0 0 .5em;
 }
 
 /* #equ_pos { */
