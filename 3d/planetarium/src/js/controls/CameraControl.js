@@ -57,6 +57,8 @@ function inControlsElem( pageX, pageY ) {
 
 }
 
+let couldRollPlanet = undefined;
+
 var CameraControl = function ( viewer, renderer ) {
 
 	let camera = viewer.camera;
@@ -162,6 +164,36 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
+	function canRoll() {
+
+		mouse.x = - 0.88;
+		mouse.y = 0.88;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = - 0.88;
+		mouse.y = - 0.88;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = 0.88;
+		mouse.y = - 0.88;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = 0.88;
+		mouse.y = 0.88;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		return false;
+
+	}
+
 	function getQuaternionFromIntersections() {
 
 		// we need to clone endPoint because we will use is as
@@ -197,7 +229,18 @@ var CameraControl = function ( viewer, renderer ) {
 		endCoords.set( x, y );
 		camera.updateWorldMatrix( true );
 		// XXX: The number here should be derived from degreesPerPixel in Viewer.
-		let couldRollPlanet = ssettings.get( 'location', 'altitude' ) >= 1.50;
+		if ( couldRollPlanet === undefined ) {
+
+			couldRollPlanet = canRoll();
+
+		} else if ( couldRollPlanet !== canRoll() ) {
+
+			couldRollPlanet = ! couldRollPlanet;
+			crossedBounds = true;
+			return;
+
+		}
+
 
 		// not sure why, but it seems we need to compute both start
 		// and end intersections here
@@ -259,7 +302,7 @@ var CameraControl = function ( viewer, renderer ) {
 		endDir.applyQuaternion( cameraParentWqInverse );
 
 		localQ.setFromUnitVectors( endDir, startDir );
-		if ( startNCoords.y < - 0.8 && endNCoords.y < - 0.8 ) {
+		if ( startNCoords.y < - 0.90 && endNCoords.y < - 0.90 ) {
 
 			qxyz.set( localQ.x, localQ.y, localQ.z );
 			localQ.x = 0;
