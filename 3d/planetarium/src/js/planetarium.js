@@ -697,13 +697,13 @@ function init2( window ) {
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
-		if ( isInControlElem( pageX, pageY ) )
-			return;
-
-		ev.preventDefault();
 		switch ( touches.length ) {
 
 		case 1:
+			if ( isInControlElem( pageX, pageY ) )
+				return;
+			ev.preventDefault();
+
 			if ( Math.abs( downX - pageX ) > 20 ||
 				 Math.abs( downY - pageY ) > 20 ) {
 
@@ -724,7 +724,31 @@ function init2( window ) {
 			}
 			break;
 
+		case 2:
+			ev.preventDefault();
+			if ( ctxTimeoutId !== undefined ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
+
+			if ( isInControlElem( pageX, pageY ) )
+				return;
+			break;
+
 		default:
+			ev.preventDefault();
+			if ( ctxTimeoutId !== undefined ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
+
+			if ( isInControlElem( pageX, pageY ) )
+				return;
+
 			if ( ctxTimeoutId !== undefined ) {
 
 				window.clearTimeout( ctxTimeoutId );
