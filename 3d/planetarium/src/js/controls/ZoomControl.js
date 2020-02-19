@@ -298,13 +298,14 @@ let ZoomControl = function ( viewer, domElement ) {
 		case 2:
 
 			event.preventDefault();
-			event.stopPropagation();
+			// Propagate to planetarium.js handler so it can kill
+			// context menu timeout.
+			//event.stopPropagation();
 
 			if ( scope.enableZoom === false ) return;
 
 			handleTouchStartZoom( event );
-
-		    	scope.active = true;
+		    scope.active = true;
 
 			break;
 

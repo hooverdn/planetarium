@@ -73,7 +73,13 @@ function isInElem( elem, pageX, pageY ) {
 
 function isInControlElem( pageX, pageY ) {
 
-	if ( isInElem( controlsElem, pageX, pageY ) ) return true;
+	return isInElem( controlsElem, pageX, pageY ) ||
+		isInOnscreenControlElem( controlsElem, pageX, pageY );
+
+}
+
+function isInOnscreenControlElem( pageX, pageY ) {
+
 	for ( let idx = 0; idx < controlElements.length; idx ++ ) {
 
 		if ( isInElem( controlElements.item( idx ), pageX, pageY ) )
@@ -250,7 +256,8 @@ function init2( window ) {
 	document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
-	document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
+	// Not supported by Chrome or Opera on Android.
+	//document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
 
 	window.addEventListener( 'resize', onWindowResize );
 
@@ -616,18 +623,18 @@ function init2( window ) {
 
 	}
 
-	function onDocumentContextEvent( ev ) {
+	// function onDocumentContextEvent( ev ) {
 
-		ev.preventDefault();
-		ev.stopPropagation();
-		let pageX = ev.clientX;
-		let pageY = ev.clientY;
-		if ( isInControlElem( pageX, pageY ) )
-			return;
+	// 	ev.preventDefault();
+	// 	ev.stopPropagation();
+	// 	let pageX = ev.clientX;
+	// 	let pageY = ev.clientY;
+	// 	if ( isInControlElem( pageX, pageY ) )
+	// 		return;
 
-		contextMenu.listener( { x: pageX, y: pageY } );
+	// 	contextMenu.listener( { x: pageX, y: pageY } );
 
-	}
+	// }
 
 	function onDocumentTouchStart( ev ) {
 
@@ -700,8 +707,6 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInControlElem( pageX, pageY ) )
-				return;
 			ev.preventDefault();
 
 			if ( Math.abs( downX - pageX ) > 20 ||
@@ -746,15 +751,6 @@ function init2( window ) {
 
 			}
 
-			if ( isInControlElem( pageX, pageY ) )
-				return;
-
-			if ( ctxTimeoutId !== undefined ) {
-
-				window.clearTimeout( ctxTimeoutId );
-				ctxTimeoutId = undefined;
-
-			}
 			if ( infoTimeoutId !== undefined ) {
 
 				window.clearTimeout( infoTimeoutId );
