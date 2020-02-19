@@ -257,7 +257,8 @@ function init2( window ) {
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	// Not supported by Chrome or Opera on Android.
-	//document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
+	if ( ! isMobile )
+		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
 
 	window.addEventListener( 'resize', onWindowResize );
 
@@ -623,18 +624,18 @@ function init2( window ) {
 
 	}
 
-	// function onDocumentContextEvent( ev ) {
+	function onDocumentContextEvent( ev ) {
 
-	// 	ev.preventDefault();
-	// 	ev.stopPropagation();
-	// 	let pageX = ev.clientX;
-	// 	let pageY = ev.clientY;
-	// 	if ( isInControlElem( pageX, pageY ) )
-	// 		return;
+		ev.preventDefault();
+		ev.stopPropagation();
+		let pageX = ev.clientX;
+		let pageY = ev.clientY;
+		if ( isInControlElem( pageX, pageY ) )
+			return;
 
-	// 	contextMenu.listener( { x: pageX, y: pageY } );
+		contextMenu.listener( { x: pageX, y: pageY } );
 
-	// }
+	}
 
 	function onDocumentTouchStart( ev ) {
 
