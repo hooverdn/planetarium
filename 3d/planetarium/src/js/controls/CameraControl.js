@@ -166,26 +166,26 @@ var CameraControl = function ( viewer, renderer ) {
 
 	function canRoll() {
 
-		mouse.x = - 0.88;
-		mouse.y = 0.88;
+		mouse.x = - 0.86;
+		mouse.y = 0.86;
 		raycaster.setFromCamera( mouse, camera );
 		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
 			return true;
 
-		mouse.x = - 0.88;
-		mouse.y = - 0.88;
+		mouse.x = - 0.86;
+		mouse.y = - 0.86;
 		raycaster.setFromCamera( mouse, camera );
 		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
 			return true;
 
-		mouse.x = 0.88;
-		mouse.y = - 0.88;
+		mouse.x = 0.86;
+		mouse.y = - 0.86;
 		raycaster.setFromCamera( mouse, camera );
 		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
 			return true;
 
-		mouse.x = 0.88;
-		mouse.y = 0.88;
+		mouse.x = 0.86;
+		mouse.y = 0.86;
 		raycaster.setFromCamera( mouse, camera );
 		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
 			return true;

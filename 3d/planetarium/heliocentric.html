@@ -57,71 +57,100 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-	<div id="os-time" class="onscreen_controls top_left">
+  <div id="os-time" class="onscreen_controls top_left">
 
-	  <input type="button" id="os-set-real-time" value="Use Real Time"
-			 title="Set actual time, rate 1, clock started">&nbsp;
-	  <input type="number" id="os-year" class="d4" min="-999" max="9999" title="Year">
-      &ndash;
-	  <input type="number" id="os-month" class="d2" min="0" max="13" title="Month" >
-      &ndash;
-	  <input type="number" id="os-date" class="d2" min="0" max="32" title="Day of Month">
-      &nbsp;
-	  <input type="number" id="os-hours" class="d2" min="-1" max="24" title="Hour (0-23)">
-      :
-	  <input type="number" id="os-minutes" class="d2" min="-1" max="60" title="Minute">
-	</div>
-	<div id="os-controls" class="onscreen_controls bottom_left">
-	  <input type="button" id="os-float" value="Fixed" title="Toggle Fixed/Floating Location">
-	  <input type="button" id="os-lines" value="Lines" title="Toggle Lines">
-	  <!--<input type="button" id="os-colorblind" value="Equi-Color"</input>-->
-	  <input type="button" id="os-look-down" value="Look Down" title="Look at Home Planet">
-	</div>				
-	<div id="os-planets" class="onscreen_controls bottom_right">
-      <select id="os-planet" title="Select home planet">
-        <option value="sun">H: Sun
-        <option value="mercury">H: Mercury
-        <option value="venus">H: Venus
-        <option value="earth">H: Earth
-        <option value="moon">H: Moon
-        <option value="mars">H: Mars
-        <option value="jupiter">H: Jupiter
-        <option value="saturn">H: Saturn
-        <option value="uranus">H: Uranus
-        <option value="neptune">H: Neptune
-      </select>
-
-	  <select id="os-view-planet" title="Look directly at a planet.">
-		<option value="none">V: None
-		<option value="sun">V: Sun
-		<option value="mercury">V: Mercury
-		<option value="venus">V: Venus
-		<option value="earth">V: Earth
-		<option value="moon">V: Moon
-		<option value="mars">V: Mars
-		<option value="jupiter">V: Jupiter
-		<option value="saturn">V: Saturn
-		<option value="uranus">V: Uranus
-		<option value="neptune">V: Neptune
-	  </select>
-
-      <select id="os-tracking"
-			  title="Keep stars or selected planet at fixed position on or off screen.">
-		<option value="none">Tr: None
-		<option value="point">Tr: Stars
-		<option value="sun">Tr: Sun
-		<option value="mercury">Tr: Mercury
-		<option value="venus">Tr: Venus
-		<option value="earth">Tr: Earth
-		<option value="moon">Tr: Moon
-		<option value="mars">Tr: Mars
-	    <option value="jupiter">Tr: Jupiter
-		<option value="saturn">Tr: Saturn
-		<option value="uranus">Tr: Uranus
-		<option value="neptune">Tr: Neptune
-	  </select>
-	</div>
-	<div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window&#010;RA = Right Ascension = Sky Longitude&#010;D = Declination = Sky Latitude&#010;Always in Earth Coordinates">RA: ra, D: dd</div>
+	<table>
+	  <tr><td>
+		  <input type="number" id="os-year" class="d4" min="-999" max="9999" title="Year">
+		  -
+		  <input type="number" id="os-month" class="d2" min="0" max="13" title="Month" >
+		  -
+		  <input type="number" id="os-date" class="d2" min="0" max="32" title="Day of Month">
+	  </td></tr>
+	  <tr><td>
+		  <input type="number" id="os-hours" class="d2" min="-1" max="24" title="Hour (0-23)">
+		  :
+		  <input type="number" id="os-minutes" class="d2" min="-1" max="60" title="Minute"><br>
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-set-real-time" value="Real Time"
+				 title="Set actual time, rate 1, clock started">
+	  </td></tr>
+	</table>
+  </div>
+  <div id="os-controls" class="onscreen_controls bottom_left">
+	<table>
+	  <tr><td>
+		  <input type="button" id="os-lines" value="Lines" title="Toggle Lines"><br>
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-float" value="Fixed" title="Toggle Fixed/Floating Location">
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-look-down" value="Look Down" title="Look at Home Planet">
+	  </td></tr>
+	</table>
+  </div>				
+  <div id="os-planets" class="onscreen_controls bottom_right">
+	<table>
+	  <tr><td>
+		  <select id="os-planet" title="Select home planet">
+			<option value="sun">H: Sun
+			<option value="mercury">H: Mercury
+			<option value="venus">H: Venus
+			<option value="earth">H: Earth
+			<option value="moon">H: Moon
+			<option value="mars">H: Mars
+			<option value="jupiter">H: Jupiter
+			<option value="saturn">H: Saturn
+			<option value="uranus">H: Uranus
+			<option value="neptune">H: Neptune
+		  </select>
+	  </td></tr>
+	  <tr><td>
+		  <select id="os-view-planet" title="Look directly at a planet.">
+			<option value="none">V: None
+			<option value="sun">V: Sun
+			<option value="mercury">V: Mercury
+			<option value="venus">V: Venus
+			<option value="earth">V: Earth
+			<option value="moon">V: Moon
+			<option value="mars">V: Mars
+			<option value="jupiter">V: Jupiter
+			<option value="saturn">V: Saturn
+			<option value="uranus">V: Uranus
+			<option value="neptune">V: Neptune
+		  </select>
+	  </td></tr>
+	  <tr><td>
+		  <select id="os-tracking"
+				  title="Keep stars or selected planet at fixed position on or off screen.">
+			<option value="none">Tr: None
+			<option value="point">Tr: Stars
+			<option value="sun">Tr: Sun
+			<option value="mercury">Tr: Mercury
+			<option value="venus">Tr: Venus
+			<option value="earth">Tr: Earth
+			<option value="moon">Tr: Moon
+			<option value="mars">Tr: Mars
+			<option value="jupiter">Tr: Jupiter
+			<option value="saturn">Tr: Saturn
+			<option value="uranus">Tr: Uranus
+			<option value="neptune">Tr: Neptune
+		  </select>
+	  </td></tr>
+	</table>	
+  </div>
+  <div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window&#010;RA = Right Ascension = Sky Longitude&#010;D = Declination = Sky Latitude&#010;Always in Earth Coordinates">
+	<table style="text-align:right">
+	  <tr><td id="os-RA">
+		  RA: ra
+	  </td></tr>
+	  <tr><td id="os-D">
+		  D: dd
+	  </td></tr>
+	</table>
+  </div>
   <!-- Div which will hold the renderer output -->
   <div id="WebGL-output">
     <div id="msg"></div>

@@ -34,7 +34,6 @@ import { MOUSE } from 'three';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
-let screenfull;
 let devicePosition = undefined;
 let roundToStepAsString = Utils.roundToStepAsString;
 
@@ -889,12 +888,18 @@ class SettingsControl {
 
 		ra = ra || ssettings.get( 'view', 'rt_ascension' );
 		decl = decl || ssettings.get( 'view', 'declination' );
-		let elem = document.getElementById( 'os-equ-pos' );
+		let elem = document.getElementById( 'os-RA' );
 		if ( elem ) {
 
 			elem.innerHTML =
-				'RA: ' + Utils.roundToStepAsString( ra, 0.01 ) +
-				', D: ' + Utils.roundToStepAsString( decl, 0.01 );
+				'RA: ' + Utils.roundToStepAsString( ra, 0.01 );
+
+		}
+		elem = document.getElementById( 'os-D' );
+		if ( elem ) {
+
+			elem.innerHTML =
+				'D: ' + Utils.roundToStepAsString( decl, 0.01 );
 
 		}
 		SettingsControl.setNumber( 'view', 'declination' );
@@ -1308,7 +1313,6 @@ class SettingsControl {
 
 	static initValues( window, isMobileIn ) {
 
-		screenfull = window.screenfull;
 		isMobile = isMobileIn;
 
 		// initialize controls from settings
@@ -1350,16 +1354,6 @@ class SettingsControl {
 
 	}
 
-	static toggleFullScreen() {
-
-		if ( screenfull.enabled ) {
-
-			screenfull.toggle();
-
-		}
-
-	}
-
 	static showFullScreenMenu() {
 
 		var menu = document.querySelector( '#fullscreen' );
@@ -1383,20 +1377,6 @@ class SettingsControl {
 
 		var menu = document.querySelector( '#fullscreen' );
 		menu.style.display = 'none';
-
-	}
-
-	static requestFullScreen( event ) {
-
-		SettingsControl.dismissFullScreenMenu( event );
-
-		if ( screenfull.enabled ) {
-
-			// HTML element being fullscreened no longer seems to have
-			//fullscreenrequest element.
-			//screenfull.request();
-
-		}
 
 	}
 
