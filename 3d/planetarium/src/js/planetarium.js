@@ -74,7 +74,7 @@ function isInElem( elem, pageX, pageY ) {
 function isInControlElem( pageX, pageY ) {
 
 	return isInElem( controlsElem, pageX, pageY ) ||
-		isInOnscreenControlElem( controlsElem, pageX, pageY );
+		isInOnscreenControlElem( pageX, pageY );
 
 }
 
