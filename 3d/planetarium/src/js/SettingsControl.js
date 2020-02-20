@@ -382,9 +382,6 @@ class SettingsControl {
 				document.getElementById( 'os-planet' ).style.display = '';
 				document.getElementById( 'os-tracking' ).style.display = '';
 
-				// turn off directions
-				document.getElementById( 'directions-row' ).style.display = 'none';
-
 			}
 			break;
 
@@ -443,9 +440,6 @@ class SettingsControl {
 				document.getElementById( 'os-tracking' ).style.display = 'none';
 				document.getElementById( 'os-tracking' ).value = 'none';
 				ssettings.set( 'view', 'tracking', 'none' );
-
-				// directions
-				document.getElementById( 'directions-row' ).style.display = '';
 
 			}
 

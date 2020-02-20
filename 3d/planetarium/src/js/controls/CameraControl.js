@@ -112,6 +112,7 @@ var CameraControl = function ( viewer, renderer ) {
 	    document.addEventListener( 'mouseout', mouseup, { passive: false } );
 		crossedBounds = false;
 		inHomePlanet = undefined;
+		couldRollPlanet = undefined;
 
 	}
 
@@ -144,6 +145,7 @@ var CameraControl = function ( viewer, renderer ) {
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
 			crossedBounds = false;
 			inHomePlanet = undefined;
+			couldRollPlanet = undefined;
 
 			break;
 
@@ -165,6 +167,9 @@ var CameraControl = function ( viewer, renderer ) {
 	}
 
 	function canRoll() {
+
+		// same as direction text visible
+		if ( viewer.altitude < 1.01 ) return false;
 
 		mouse.x = - 0.86;
 		mouse.y = 0.86;
@@ -256,8 +261,23 @@ var CameraControl = function ( viewer, renderer ) {
 
 		}
 
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, startCoords, startDir, startNCoords
+		);
+		cameraParentWqInverse =
+			camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
+		startDir.applyQuaternion( cameraParentWqInverse );
+
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, endCoords, endDir, endNCoords
+		);
+		endDir.applyQuaternion( cameraParentWqInverse );
+
+		localQ.setFromUnitVectors( endDir, startDir );
+		let changeRoll = startNCoords.y < - 0.90 && endNCoords.y < - 0.90;
+
 		inHomePlanet = endIntersections.length > 0;
-		if ( inHomePlanet && couldRollPlanet ) {
+		if ( inHomePlanet && couldRollPlanet && ! changeRoll ) {
 
 			getQuaternionFromIntersections();
 			let zenith1 = new Vector3();
@@ -289,20 +309,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 		}
 
-		Utils.screenCoordsToWorldDirection(
-			camera, renderer, startCoords, startDir, startNCoords
-		);
-		cameraParentWqInverse =
-			camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
-		startDir.applyQuaternion( cameraParentWqInverse );
-
-		Utils.screenCoordsToWorldDirection(
-			camera, renderer, endCoords, endDir, endNCoords
-		);
-		endDir.applyQuaternion( cameraParentWqInverse );
-
-		localQ.setFromUnitVectors( endDir, startDir );
-		if ( startNCoords.y < - 0.90 && endNCoords.y < - 0.90 ) {
+		if ( changeRoll ) {
 
 			qxyz.set( localQ.x, localQ.y, localQ.z );
 			localQ.x = 0;

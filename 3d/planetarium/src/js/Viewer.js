@@ -55,8 +55,8 @@ class Viewer {
 
 	constructor( near, far, isMobile ) {
 
-		//this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
-		this.degreesPerPixel = 55 / 1000;
+		this.degreesPerPixel = ( isMobile ? 45 : 56 ) / 1000;
+		//this.degreesPerPixel = 55 / 1000;
 
 
 		const fov = this.degreesPerPixel * window.innerHeight;
@@ -662,6 +662,8 @@ class Viewer {
 	setAltitude( altitude ) {
 
 		this.altitude = altitude;
+		// Catch render triggered by setting altitude.
+		this.setDirectionTextVisible();
 		ssettings.set( 'location', 'altitude', altitude );
 		if ( this.homePlanet ) {
 
@@ -900,8 +902,7 @@ class Viewer {
 
 		visible =
 			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
-		this.cameraInnerGroup.visible =
-			visible && ssettings.get( 'general', 'mode' ) === 'sg';
+		this.cameraInnerGroup.visible = visible && this.altitude < 1.01;
 		ssettings.set( 'decoration', 'directions', visible );
 
 	}
