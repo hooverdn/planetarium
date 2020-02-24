@@ -438,14 +438,21 @@ class Utils {
 
 		nCoords = nCoords || ncoords;
 		direction = direction || new Vector3();
+		Utils.normalizeCoords( coords, renderer, nCoords );
+		raycaster.setFromCamera( nCoords, camera );
+		direction.copy( raycaster.ray.direction );
+		return direction;
+
+	}
+
+	static normalizeCoords( coords, renderer, nCoords ) {
+
 		let rect = renderer.domElement.getBoundingClientRect();
 
 		nCoords.x = ( ( coords.x - rect.left ) / rect.width ) * 2 - 1;
 		nCoords.y = - ( ( coords.y - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( nCoords, camera );
-		direction.copy( raycaster.ray.direction );
-		return direction;
+		return nCoords;
 
 	}
 

@@ -57,8 +57,6 @@ function inControlsElem( pageX, pageY ) {
 
 }
 
-let couldRollPlanet = undefined;
-
 var CameraControl = function ( viewer, renderer ) {
 
 	let camera = viewer.camera;
@@ -81,6 +79,7 @@ var CameraControl = function ( viewer, renderer ) {
 	let crossedBounds = true;
 	let startIntersections = undefined;
 	let endIntersections = undefined;
+	let changeRoll = false;
 
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
@@ -107,12 +106,14 @@ var CameraControl = function ( viewer, renderer ) {
 		event.stopPropagation();
 
 		startCoords.set( event.clientX, event.clientY );
+		Utils.normalizeCoords( startCoords, renderer, startNCoords );
+		changeRoll = startNCoords.y < - 0.90;
+
 		document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
 	    document.addEventListener( 'mouseout', mouseup, { passive: false } );
 		crossedBounds = false;
 		inHomePlanet = undefined;
-		couldRollPlanet = undefined;
 
 	}
 
@@ -140,12 +141,13 @@ var CameraControl = function ( viewer, renderer ) {
 				event.touches[ 0 ].clientX,
 				event.touches[ 0 ].clientY
 			);
+			Utils.normalizeCoords( startCoords, renderer, startNCoords );
+			changeRoll = startNCoords.y < - 0.90;
 
 			document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
 			crossedBounds = false;
 			inHomePlanet = undefined;
-			couldRollPlanet = undefined;
 
 			break;
 
@@ -166,7 +168,7 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function canRoll() {
+	function canTurn() {
 
 		// same as direction text visible
 		if ( viewer.altitude < 1.01 ) return false;
@@ -233,25 +235,16 @@ var CameraControl = function ( viewer, renderer ) {
 
 		endCoords.set( x, y );
 		camera.updateWorldMatrix( true );
-		// XXX: The number here should be derived from degreesPerPixel in Viewer.
-		if ( couldRollPlanet === undefined ) {
 
-			couldRollPlanet = canRoll();
-
-		} else if ( couldRollPlanet !== canRoll() ) {
-
-			couldRollPlanet = ! couldRollPlanet;
-			crossedBounds = true;
-			return;
-
-		}
-
+		// This way, if off the surface, it will drag until you can
+		// see the horizon and then it will turn.
+ 		let canTurnPlanet = canTurn();
 
 		// not sure why, but it seems we need to compute both start
 		// and end intersections here
 		startIntersections = getIntersections( startCoords.x, startCoords.y );
 		endIntersections = getIntersections( endCoords.x, endCoords.y );
-		if ( couldRollPlanet &&
+		if ( canTurnPlanet &&
 			 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
 			   || ( ( inHomePlanet !== undefined ) &&
 					( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
@@ -274,10 +267,9 @@ var CameraControl = function ( viewer, renderer ) {
 		endDir.applyQuaternion( cameraParentWqInverse );
 
 		localQ.setFromUnitVectors( endDir, startDir );
-		let changeRoll = startNCoords.y < - 0.90 && endNCoords.y < - 0.90;
 
 		inHomePlanet = endIntersections.length > 0;
-		if ( inHomePlanet && couldRollPlanet && ! changeRoll ) {
+		if ( inHomePlanet && canTurnPlanet && ! changeRoll ) {
 
 			getQuaternionFromIntersections();
 			let zenith1 = new Vector3();
