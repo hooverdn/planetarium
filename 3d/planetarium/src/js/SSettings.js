@@ -232,15 +232,33 @@ class SSettings {
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
 				// Set everything BUT the colorblind palette setting
-				var colorblind;
+				let colorblind = undefined;
 				if ( section === 'decoration' )
 					colorblind = this.settings[ section ].colorblind;
+
+				// If geolocation doesn't work,  we want lat
+				// and long to stay the same.
+				let latitude = undefined;
+				let longitude = undefined;
+				if ( section === 'location' ) {
+
+					latitude = this.settings[ section ].latitude;
+					longitude = this.settings[ section ].longitude;
+
+
+				}
 
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
 				if ( section === 'decoration' )
 					this.settings[ section ].colorblind = colorblind;
 
+				if ( section === 'location' ) {
+
+					this.settings[ section ].latitude = latitude;
+					this.settings[ section ].longitude = longitude;
+
+				}
 				try {
 
 					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
@@ -280,7 +298,7 @@ var defaultSettings = {
 	},
 	view: {
 		tracking: 'none',
-		elevation: 21.5,
+		elevation: 24,
 		rotation: 0,
 		declination: 0,
 		rt_ascension: 0,

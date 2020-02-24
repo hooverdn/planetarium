@@ -359,7 +359,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, roll, zoom, view planet, tracking.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 21.5, rotation 90 (due East), roll 0, zoom 1, no tracking.';
+					'Set elevation 24, rotation 90 (due East), roll 0, zoom 1, no tracking.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -395,7 +395,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, zoom, view planet.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 21.5, rotation 90, zoom 1.';
+					'Set elevation 24, rotation 90, zoom 1.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls, direction markings.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -765,6 +765,8 @@ class SettingsControl {
 		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
 			 navigator && navigator.geolocation ) {
 
+			// In case we geolocated successfully before but fail now
+			// due to network failure.
 			if ( devicePosition ) {
 
 				SettingsControl.successCallback( devicePosition );
@@ -792,11 +794,15 @@ class SettingsControl {
 
 	}
 
-	static setLocationValues() {
+	static setLocationValues( forceGeolocate ) {
 
 		var latitude = ssettings.get( 'location', 'latitude' );
 		var longitude = ssettings.get( 'location', 'longitude' );
-		if ( latitude == 500 || longitude == 500 ) {
+		if ( forceGeolocate ) {
+
+			SettingsControl.geolocate();
+
+		} else if ( latitude == 500 || longitude == 500 ) {
 
 			// geolocate
 			if ( ! SettingsControl.geolocate() ) {
@@ -1384,7 +1390,7 @@ class SettingsControl {
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		SettingsControl.setLocationValues();
+		SettingsControl.setLocationValues( true );
 
 	}
 
