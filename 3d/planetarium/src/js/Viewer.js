@@ -44,7 +44,7 @@ let euler = new Euler( 0, 0, 0, 'YXZ' );
 let wEuler = new Euler( 0, 0, 0, 'YXZ' );
 let spherical = new Spherical();
 
-let MIN_ALT = 1.000000001;
+let MIN_ALT = 1.00001;
 
 /**
  *  A class representing the person viewing the stars.  It has a
