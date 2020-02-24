@@ -143,7 +143,7 @@ fs.mkdirs( destDir, function ( err ) {
 
 			var filePath = path.resolve( key + files[ idx ] );
 			fs.copy( filePath, destDir + key + path.basename( filePath ),
-					 { replace: true },
+					 { replace: true, preserveTimestamps: true },
 					 (err) => {
 						 if (err) {
 							 console.log( 'error ' + err + ' copying ' + files[idx] + '\n' +
