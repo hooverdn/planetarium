@@ -129,3 +129,11 @@ entertext {
 input[button].playbutton {
 	
 }
+
+.alist {
+	list-style-type: lower-alpha;
+}
+
+.rlist {
+	list-style-type: lower-roman;
+}
