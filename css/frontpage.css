@@ -7,6 +7,9 @@ body {
 	text-align: center;
 }
 
+a {
+	color: silver;
+}
 a:visited {
 	color: silver;
 }

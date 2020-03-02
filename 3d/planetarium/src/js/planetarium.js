@@ -630,9 +630,8 @@ function init2( window ) {
 		ev.stopPropagation();
 		let pageX = ev.clientX;
 		let pageY = ev.clientY;
-		if ( isInControlElem( pageX, pageY ) )
-			return;
 
+		// Toggle context menu wherever we are.
 		contextMenu.listener( { x: pageX, y: pageY } );
 
 	}

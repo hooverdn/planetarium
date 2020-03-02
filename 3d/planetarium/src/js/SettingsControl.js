@@ -359,7 +359,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, roll, zoom, view planet, tracking.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 24, rotation 90 (due East), roll 0, zoom 1, no tracking.';
+					'Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -395,7 +395,7 @@ class SettingsControl {
 				document.getElementById( 'view-span' ).title =
 					'Direction of view, zoom, view planet.';
 				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 24, rotation 90, zoom 1.';
+					'Set elevation 22, rotation 90, zoom 1.';
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls, direction markings.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
@@ -1397,12 +1397,19 @@ class SettingsControl {
 	static restoreViewDefaults() {
 
 		ssettings.restoreDefaults( 'view', false );
-		SettingsControl.setViewValues();
-		viewer.saveViewElements(
-			ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
-			ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
-			ssettings.get( 'view', 'roll' ) * Math.PI / 180
-		);
+		// Wait for tracking to turn off in Viewer before setting view elements.
+		setTimeout( function () {
+
+			let zoom = ssettings.get( 'view', 'zoom' );
+			time.setUpdateInterval( 5000 / zoom );
+			SettingsControl.setViewValues();
+			viewer.saveViewElements(
+				ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
+				ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
+				ssettings.get( 'view', 'roll' ) * Math.PI / 180
+			);
+
+		}, 100 );
 
 	}
 
@@ -1418,7 +1425,15 @@ class SettingsControl {
 		ssettings.restoreDefaults( 'time' );
 
 		time.setRate( ssettings.get( 'time', 'rate' ) );
+		if ( ssettings.get( 'time', 'stopped' ) ) {
 
+			time.stop();
+
+		} else {
+
+			time.start();
+
+		}
 		if ( ssettings.get( 'time', 'realtime' ) ) {
 
 			time.setTime( Date.now() );
@@ -1460,13 +1475,19 @@ class SettingsControl {
 		// values seems to fix things, but is a hack.
 		// Need to straighten out the callbacks.
 		SettingsControl.restoreGeneralDefaults();
-		SettingsControl.restoreTimeDefaults();
-		SettingsControl.restoreLocationDefaults();
-		setTimeout( SettingsControl.restoreViewDefaults, 150 );
+		// wait for home planet callback to be processed by Viewer
+		// before geolocating.
+		setTimeout( function () {
 
-		SettingsControl.restoreStarDefaults();
-		SettingsControl.restorePlanetDefaults();
-		SettingsControl.restoreDecorationDefaults();
+			SettingsControl.restoreTimeDefaults();
+			SettingsControl.restoreLocationDefaults();
+			setTimeout( SettingsControl.restoreViewDefaults, 150 );
+
+			SettingsControl.restoreStarDefaults();
+			SettingsControl.restorePlanetDefaults();
+			SettingsControl.restoreDecorationDefaults();
+
+		}, 500 );
 
 	}
 

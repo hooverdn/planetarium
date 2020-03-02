@@ -298,7 +298,7 @@ var defaultSettings = {
 	},
 	view: {
 		tracking: 'none',
-		elevation: 24,
+		elevation: 22,
 		rotation: 0,
 		declination: 0,
 		rt_ascension: 0,
