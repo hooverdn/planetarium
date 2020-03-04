@@ -12828,3 +12828,68 @@ Feb 16/20
 
 Should we use two finger up and down for zoom/altitude and let the
 system use the pinch gesture?
+Doesn't seem to work when I try it.
+
+
+Feb 18/20
+
+Should we offer a choice of size (fov) when we start?
+Could we separate zoom into two or three components
+- one which just zooms and makes everything bigger. "scale"
+- one which makes lines and labels grow more slowly
+  and makes more labels appear - the current zoom.
+
+Why is ctrl panel still going off or on with pinch? x (fixed?)
+
+Should not allow drag while in onscreen cntrols.
+
+
+Feb 19/20
+
+To make FOV variable, probably need to make CSS for onscreen controls
+(font size) change with it.
+
+Try stacking onscreen controls instead of spreading themout horizontally?
+
+
+Feb 20/20
+Do I need to stop drag when cross boundary at bottom of screen?
+
+Try onscreen controls with adjacent divs and no table?  Would like
+drag to work except on the actual control elements and the spaces
+between.
+
+Would like right click to work on the actual control panel.
+
+
+Feb 23/20
+
+Should I just do subtitles rather than coordinating text with video?
+
+
+Feb 24/20
+
+Tutorial and doc revisions
+On restore defaults, don't change lat long if not (500, 500) and geolocation fails.
+Mode for seeing through planet in Android (and iOS?)
+Changing roll if *start* along the bottom of the screen.
+Update deploy.
+
+We would like to save or checkpoint settings.
+
+
+Feb 26/20
+
+Restore view defaults doesn't seem to reset time update interval, though setting the zoom does.
+
+
+Mar 2/20
+
+Updates:
+Tutorial updates.
+Onscreen controls less transparent.
+Fill in links on planetarium/index.html.
+Threading fixes when restoriing defaults.
+Update deploy.
+
+

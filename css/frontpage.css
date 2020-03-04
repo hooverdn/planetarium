@@ -1,6 +1,6 @@
 
 body {
-    margin: 15% 20%;
+    margin: 11% 20%;
     font: 28px "Fira Sans", Helvetica, Arial, sans-serif;
 	background-color: rgb(12, 12, 56); //midnightblue;
 	color: silver;
@@ -12,6 +12,9 @@ a {
 }
 a:visited {
 	color: silver;
+}
+a:hover {
+	color: lightblue;
 }
 
 .header {
