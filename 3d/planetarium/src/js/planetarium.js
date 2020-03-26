@@ -51,12 +51,15 @@ let disableMouseEvents = false;
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
 let controlElements = document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 
-let scheduled = undefined;
-
 const pos = new THREE.Vector3();
 let isApple;
 let isAndroid;
 let isMobile;
+
+let firstBody = null;
+let msgHTML = '';
+let msgTimeout = undefined;
+
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -257,9 +260,11 @@ function init2( window ) {
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	// Not supported by Chrome or Opera on Android.
-	if ( ! isMobile )
+	if ( ! isMobile ) {
+
 		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
 
+	}
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
@@ -434,13 +439,37 @@ function init2( window ) {
 
 	}
 
+	function clearMsgTimeout() {
+
+		if ( msgTimeout !== undefined ) {
+
+			window.clearTimeout( msgTimeout );
+			msgTimeout = undefined;
+
+		}
+
+	}
+
+	function setMsgTimeout( msg ) {
+
+		clearMsgTimeout();
+		msgTimeout = window.setTimeout( function () {
+
+			msgTimeout = undefined;
+			msg.style.opacity = 0;
+
+		}, 3000 );
+
+	}
+
 	let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 	function showInfo( clientX, clientY ) {
 
 		let msg = document.getElementById( 'msg' );
 		if ( msg === null ) return; // nothing to do
 
-		msg.innerHTML = '';
+		let firstBodyThisTime = null;
+		msgHTML = '';
 
 		let rect = renderer.domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -466,26 +495,29 @@ function init2( window ) {
 		// should discard moon if we are on an outer planet.
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
-			if ( msg.innerHTML != '' ) {
+			if ( msgHTML != '' ) {
 
-				msg.innerHTML += '<br>';
+				msgHTML += '<br>';
 
 			}
 			let planet = intersections[ idx ].object.planet;
-			msg.innerHTML += planet.getDataString( unixtime, pos );
+			msgHTML += planet.getDataString( unixtime, pos );
 
 			planetsNearRay = planetsNearRay.filter( item => item !== planet );
+			firstBodyThisTime = firstBodyThisTime || planet;
 
 		}
 
 		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-			if ( msg.innerHTML != '' ) {
+			if ( msgHTML != '' ) {
 
-				msg.innerHTML += '<br>';
+				msgHTML += '<br>';
 
 			}
-			msg.innerHTML += planetsNearRay[ idx ].getDataString( unixtime, pos );
+			let planet = planetsNearRay[ idx ];
+			msgHTML += planet.getDataString( unixtime, pos );
+			firstBodyThisTime = firstBodyThisTime || planet;
 
 		}
 
@@ -497,27 +529,30 @@ function init2( window ) {
 
 		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
 
-			if ( msg.innerHTML != '' ) {
+			if ( msgHTML != '' ) {
 
-				msg.innerHTML += '<br>';
+				msgHTML += '<br>';
 
 			}
-			msg.innerHTML += starsNearRay[ idx ].getDataString();
+			let star = starsNearRay[ idx ];
+			msgHTML += star.getDataString();
+			firstBodyThisTime = firstBodyThisTime || star;
 			// for debugging:  + ' ' +  intersections[idx].distance;
 			//displayed[ intersections[ idx ] ] = true;
 
 			// for debugging:
 			// } else {
-			//     if (msg.innerHTML != '') {
-			//         msg.innerHTML += '<br>';
+			//     if (msgHTML != '') {
+			//         msgHTML += '<br>';
 			//     }
-			//     //msg.innerHTML += "other object " + intersections[idx].distance;
+			//     //msgHTML += "other object " + intersections[idx].distance;
 
 		}
 
-		if ( msg.innerHTML !== '' ) {
+		if ( msgHTML !== '' ) {
 
-			if ( msg.offsetWidth != 0 && msg.offsetHeight != 0 ) {
+			msg.innerHTML = msgHTML;
+			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
 
 				let msgWidth = msg.offsetWidth + 4;
 				let msgHeight = msg.offsetHeight + 4;
@@ -553,28 +588,34 @@ function init2( window ) {
 
 				} else {
 
-					if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
+					if ( firstBodyThisTime !== firstBody ) {
 
-						msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
+						firstBody = firstBodyThisTime;
+						if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
 
-					} else {
+							msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
 
-						msg.style.left = ( clientX + 8 ) + 'px';
+						} else {
+
+							msg.style.left = ( clientX + 8 ) + 'px';
+
+						}
+						if ( clientY < msgHeight + 16 ) {
+
+							msg.style.top = ( clientY + 16 ) + 'px';
+
+						} else {
+
+							msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
+
+						}
+
+						msg.style.opacity = 0.8;
+						msg.style.display = '';
+						msg.style[ 'font-size' ] = '22px';
+						setMsgTimeout( msg );
 
 					}
-					if ( clientY < msgHeight + 16 ) {
-
-						msg.style.top = ( clientY + 16 ) + 'px';
-
-					} else {
-
-						msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
-
-					}
-
-					msg.style.opacity = 0.8;
-					msg.style.display = '';
-					msg.style[ 'font-size' ] = '22px';
 
 				}
 
@@ -582,12 +623,15 @@ function init2( window ) {
 
 				msg.style.opacity = 0.0;
 				msg.style.display = '';
+				firstBody = null;
 
 			}
 
 		} else {
 
-		 	msg.style.opacity = 0;
+			firstBody = null;
+			msg.style.opacity = 0;
+			msg.innerHTML = msgHTML;
 
 		}
 

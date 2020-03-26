@@ -572,8 +572,8 @@ class DecoratedPlanet {
 		let decl = 90 - acosd( zeq / tmp.length() );
 
 
-		return this.name + '; RA: ' + roundTo2( ra ) + '&deg;, D: ' + roundTo2( decl ) +
-			'&deg;, dist. ' + roundTo4( distance / unit ) + ' AU';
+		return this.name + '; RA: ' + roundTo2( ra ) + '\u00b0, D: ' + roundTo2( decl ) +
+			'\u00b0, dist. ' + roundTo4( distance / unit ) + ' AU';
 
 	}
 
