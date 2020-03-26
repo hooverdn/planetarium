@@ -75,6 +75,13 @@ function message( msg ) {
 }
 
 
+// make reloading page a safe way to escape from high time rate eating
+// up too many cycles.
+let rate = ssettings.get( 'time', 'rate' );
+if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
+let zoom = ssettings.get( 'view', 'zoom' );
+if ( zoom > 5 ) ssettings.set( 'view', 'zoom', 5.0 );
+
 var time;
 
 if ( ssettings.get( 'time', 'realtime' ) ) {
@@ -1409,7 +1416,7 @@ class SettingsControl {
 				ssettings.get( 'view', 'roll' ) * Math.PI / 180
 			);
 
-		}, 100 );
+		}, 250 );  // 100 ms is not enough
 
 	}
 
