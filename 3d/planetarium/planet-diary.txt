@@ -12893,3 +12893,99 @@ Threading fixes when restoriing defaults.
 Update deploy.
 
 
+Mar 16/20
+
+jimht@shaw.ca
+
+Dear James,
+
+I have written a solar system simulation in three.js and am using some
+of your planet texture maps.  Since it is in three.js, that means it
+is a web page.
+
+First, I want to check that this use is ok with you.  It comes under
+the first category on your "Planet Texture Maps" page, but it is not
+clear that you were thinking of web pages - in the normal way of using
+images on a web page, it is not very hard for a user to get hold of
+the image files themselves.  But I think I am using only your free
+textures, so it would be easier for the user to get them from your
+site.
+
+Second, if it is ok for me to use the images, could you give me a
+letter stating that you claim copyright on the images and saying that
+and that I have permission to use them.  I would just like to have
+something in case your website ever disappears.  I don't mind paying a
+reasonable price for this.
+
+If you want to see what I am doing, the video at
+https://www.dogulean.com/three-tours.html should give you a good idea.
+I apologize for the poor narration, but baby steps first.
+
+The specific textures of yours that I am using are listed below.
+
+There is another one that I am using for the moon that I can no longer find online,
+moon_color.jpg (attached). Would you know where it comes from?
+
+
+Thanks,
+
+Doug Hoover
+
+
+mercurymap.jpg
+
+mars_1k_color.jpg
+mars_1k_normal.jpg
+
+jupiter_rgb_cyl_www_quarter.jpg
+
+saturnmap.jpg
+saturnringcolor.jpg
+saturnringpattern.jpg
+
+uranusmap.jpg
+uranusringcolor.jpg
+uranusringtrans.gif
+
+neptunemap.jpg
+
+
+
+Mar 18/20
+
+Notes on "Three Tours"
+
+Put topmatter into the left column so video will be on-screen at any size?
+
+First Tour
+
+Venus - remove parens?
+
+Would be ok if we can filter out whistling, though also better without swallows.
+Pop filter.
+
+
+Eclipse from Moon
+Same noise issue, need to point out where the eclipse is after it gets started.
+
+
+4/20
+
+What do we want to do to make info bars fade after timeout.
+
+1. collect message.
+2. if different from msg.innerHTML,
+   copy
+   if nonempty, set visible
+   set timeout
+
+
+4/22
+
+Make it so reload of any kind sets time rate to 1.
+
+Is 3 sec timeout on info bars actually ok?
+
+Update stargazing tutorial script to match videos.
+Rearrange front page.
+Put headmatter into divs.

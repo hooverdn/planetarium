@@ -50,8 +50,8 @@ follow the tutorial there.
 		<li>You can drag the Control Panel by holding down the left
 		  mouse button on its title bar.  This may not work with touch
 		  screens.
-		<li>We open or close a section of the Control Panel by putting
-		  the mouse pointer on its heading and left-clicking.
+		<li>We open or close a section of the Control Panel by
+		  clicking the left mouse button on ts heading.
 		<li>In this tutorial we will go through the Control Panel
 		  section by section and look at its capabilities in both
 		  modes, Stargazing and Space Travel.
@@ -84,8 +84,9 @@ follow the tutorial there.
 		  then nothing will happen when you press that button.  The
 		  first time you use geolocation, it may take a little while.
 		<li>Your browser will probably cache the results of
-		  geolocation, so if you move to a new location, you may need to
-		  restart your browser in order to get your new location.
+		  geolocation, so if you move to a new place, you may need to
+		  restart your browser for geolocation to set your new
+		  position.
 	  </ol>
 
 	  <p>
@@ -101,12 +102,12 @@ follow the tutorial there.
 		<li>There is a new setting, Position Type.  It selects either
 		  Fixed or Floating style of position, the same as the button
 		  at lower left.  The two controls always have the same value.
-		<li>The other new setting is Altitude.  It indicates distance
-		  from the center of the planet, measured in radii of the
-		  planet.  The minimum altitude is 1.
-		<li>We can control altitude either here or by putting the
-		  mouse on our planet and either turning the mouse wheel or
-		  holding down the mouse wheel and dragging vertically.
+		<li>The other new setting is Altitude.  It indicates our
+		  distance from the center of the planet, measured in radii of
+		  the planet.  The minimum altitude is 1, meaning that we are
+		  on, or actually just above, the surface of the planet.
+		<li>We can control altitude either here or by using the mouse
+		  wheel, as we did in the space travel tutorial.
 		<li>"Turning over" our planet by left-dragging on it is
 		  another way to change our latitude and longitude, though it
 		  is not as accurate as using the Control Panel.
@@ -115,33 +116,37 @@ follow the tutorial there.
 
 	  <p>
 	  <span class="section-heading" onclick="playVideo('4-view-sg')">
-	  <b>4. View in Stargazing</b></span>
+	  <b>4. View in Stargazing Mode</b></span>
 	  <ol class="alist">
 		<li>Change back to Stargazing mode and open View.
 		<li>Elevation is looking up or down &ndash;
 		  the same as left-dragging the mouse vertically.
 		<li>Rotation is turning around on the spot, like left-dragging
 		  horizontally.
-		<li>Elevation and rotation are alt-azimuth coorinates.
-		  Rotation (azimuth) 0&degree; is North.  The angle of
-		  rotation increases as we turn clockwise.
-		<li>Zoom is zoom.
-		  <li>View Planet is a menu that selects a planet to look at,
+		<li>Zoom tells us how many times the view is magnified.
+		<li>Elevation and rotation form alt-azimuth coorinates.  That
+		  means that rotation (azimuth) 0&degree; is North and the
+		  angle of rotation increases as we turn clockwise.
+		<li>View Planet is a menu that selects a planet to look at,
 		  the same as the "V:" button at lower right.
 		<li>Pressing Restore View Defaults sets Elevation 22&degree;
 		  Rotation 90&degree; (due East) and Zoom 1.
+		<li>Most settings will be preserved when you reload the
+		  planetarium page, or leave it and revisit it later, but the zoom
+		  will be reduced to at most 5 if you do that.  The reasons
+		  for this will be given in the section on Date and Time.
 	  </ol>
 
 	  <p>
 	  <span class="section-heading" onclick="playVideo('5-view-st')">
-	  <b>5. View in Space Travel</b></span>
+	  <b>5. View in Space Travel Mode</b></span>
 	  <ol class="alist">
 		<li>Switch to Space Travel mode.
 		<li>We can control Roll precisely.  Roll 0&degree; is Earth
 		  level beneath our feet.
-		<li>In Space Travel mode, View Planet orients the planet so
-		  its north pole is at the top, the same as the "V:" menu at
-		  lower right.
+		<li>In Space Travel mode, View Planet still does the same
+		  thing as the "V:" menu at lower right.  In particular, it
+		  orients the planet so north pole is at the top.
 		<li>The Tracking menu does the same thing as the "Tr:" menu as
 		  lower right.
 		<li>Restore View Defaults also sets Roll to 0&degree; and
@@ -160,12 +165,13 @@ follow the tutorial there.
 		  that are new.
 		<li>There is an extra time field, for seconds.  It is only
 		  updated when planetary positions are updated.  At zoom 1,
-		  that is once every 5 seconds.  We update planet positins
-		  more often as zoom increases, up to at most 10 times a
-		  second, but, of course, the seconds will only be updated
-		  at most once per second.
-		<li>You can set the timezone offset from UTC.  You would
-		  usually use it if you want to view some astronomical event,
+		  that is once every 5 clock seconds.  We update planet positions
+		  proportionally more often as zoom increases, up to at most
+		  10 times a second.  That keeps movement of the sky and planets
+		  reasonably smooth.  But, of course, the seconds field will
+		  never be updated more than once per clock second.
+		<li>You can set the clock's timezone offset from UTC.  You would
+		  usually do that if you want to view some astronomical event,
 		  like an eclipse, and the time you have for it is in GMT (=
 		  UTC + 0) or some other timezone.  Offsets of all existing
 		  timezones are supported.  The granularity is a quarter hour.
@@ -173,34 +179,60 @@ follow the tutorial there.
 		  25 minutes.
 		<li>When you want to go back to local time, press Use Local
 		  Time, don't just set the timezone offset.  When you press
-		  Use Local Time, the Planetarium will automatically change to
+		  Use Local Time, the Planetarium will know that it is on
+		  local time, and it can automatically change to or from
 		  Daylight Saving Time, or whatever summer time is called
 		  where you are, at the correct moment.
-		<li>You can set the time rate to make time go by faster.
+		<li>You can set the time rate to make the clock run faster.
 		  Pressing "Set Rate To 1" sets the time rate back to normal,
 		  which means that one second of real time equals one second
 		  of Planetarium time.
 		<li>If you have some time-consuming setup to do, but don't
 		  want planetarium time to change while you are doing it,
 		  press Stop Clock.  When you restart the clock, it will start
-		  running again with the same rate that you had before.
+		  running again with the same rate that you had before, unless
+		  you change the rate while it is stopped.
 		<li>Besides setting the current time, Use Real Time sets the
 		  time rate to 1 and starts the clock.  It <i>does not</i> set
 		  local time.  The Real Time button onscreen does the same
 		  things as Use Real Time.
-		<li>These additional time capabilities are used extensively in our
-		  Eclipse videos.
-		<li>One last thing: if you close your browser or close the
-		  Planetarium tab, and then visit the Planetarium again sometime
-		  later:
+		<li>One last thing: Suppose you reload the planetarium page or
+		  leave it in any way &ndash; close your browser, close the
+		  tab, or navigate to another page &ndash; and revisit the
+		  planetarium later.  Then:
 		  <ul>
 			<li>If you are in Real Time when you close the
 			  Planetarium, you will be in Real Time when you open it
 			  again.
-			<li>Otherwise you will have the same time on the clock, the
-			  same clock rate, and the same clock state (stopped or
-			  started) as when you closed the Planetarium.
+			<li>Otherwise you will have the same time on the clock,
+			  and the same clock state (stopped or started) as when
+			  you closed the Planetarium.
 			<li>In either case, the Timezone Offset will not be changed.
+			<li>If the clock rate is more than 1 when the planetarium
+			  page loads, it will be reduced to 1.  Otherwise it will
+			  stay the same.  If you still want a higher clock rate,
+			  you will need to set it again.
+			<li>Likewise, when we load the planetarium page, if
+			  zoom is more than 5, we set it to 5.  Otherwise it stays
+			  the same.
+			<li>We treat clock rate and zoom like this for the following reason:
+			  <ul>
+				<li>At clock rate 1 and zoom 1, if nothing else is
+				  happening, the planetarium refreshes the screen once
+				  every five seconds.  As clock rate or zoom increase,
+				  the planetarium increases the refresh rate
+				  proportional to rate times zoom, up to 10 times per
+				  second.
+				<li>On some devices, refreshing 10 times per second
+				  may eat up most of the cycles.  The planetarium
+				  doesn't have a good way to detect that problem, but
+				  if you react in the most reasonable way, by leaving
+				  the page, then when you come back, the planetarium
+				  will be refreshing at most once per second and the
+				  problem should be gone.  If it is not gone, you
+				  should probably use a different device to run the
+				  planetarium.
+			  </ul>
 		  </ul>
 
 	  </ol>
@@ -225,11 +257,13 @@ follow the tutorial there.
 		  looks a reasonable size onscreen.  But according to the
 		  second line under Planets, it has been magnified 5 times.
 		<li>Let's turn its magnification down to 1 &ndash; no
-		  magnification.  Yes, that is really how big the Sun is in the sky
-		  &ndash; about half a degree across.
+		  magnification.  Yes, that is really how big the Sun is in
+		  the sky &ndash; about half a degree across.  We could zoom
+		  in to bring the Sun back up to a reasonable size, but then
+		  we wouldn't see much else.  Try that for yourself.
 		<li>Press Restore Planet Defaults.
 		<li>We don't have really have any issue about how bright the
-		  Sun and Moon look onscreen.  They don't look as
+		  Sun and Moon look onscreen.  They don't look nearly as
 		  bright as they really are, but they look bright enough.
 		<li>For stars and planets, we can't make them bright enough to
 		  see at their true size, so we have to make up for it by making
@@ -239,12 +273,16 @@ follow the tutorial there.
 		  only magnified 5 times, and not the Earth, which is not
 		  magnified at all, because it does not need it.  All the
 		  other planets.
-		<li>There is an exercise suggesting that you look at this yourself.
+		<li>If we try this with a prominent planet, like Venus, we
+		  will see how it works.  With no magnification, we can't even
+		  see it.
 		<li>The last setting, Sun Brightness, does not control how
 		  bright the Sun looks, but how brightly it shines on the
 		  planets.  If we view a prominent planet, like Jupiter, and
-		  turn it down and up, you will see how it works.  Then press
-		  restore planet defaults.
+		  turn Sun brightness down and up, we see how it works.  You
+		  made want to adjust Sun Brightness depending on what you are
+		  looking at.
+		<li>Press restore planet defaults and let's go on.
 	  </ol>
 	  Exercise:
 	  <ol class="rlist">
@@ -266,18 +304,18 @@ follow the tutorial there.
 	  <span class="section-heading" onclick="playVideo('8-planets-st')">
 	  <b>8. Planet Settings &ndash; Space Travel.</b></span>
 	  <ol class="alist">
-		<li>Restore Planet Defaults and set Space Travel mode.
-		<li>The basic idea is the same, but there some differences
-		  about what magnification applies to what planets, depending
-		  on what your home planet is.
+		<li>Restore Planet Defaults, if you need to, and set Space Travel mode.
+		<li>The basic ideas are the same as in Stargazing, but there
+		  some differences about what magnification applies to what
+		  planets, depending on what your home planet is.
 		<li>Your home planet is <i>never</i> magnified.
 		<li>Change Home Planet to the Moon.  Now the Sun
 		  and <i>Earth</i> are magnified 5 times, or whatever the
 		  second line says.
-		<li>Change Home Planet to Mars. Now only the Sun is magnified
-		  according to the second line.  Earth and Moon are ordinary
-		  planets and are magnified according to the first line, by
-		  default 40 times.
+		<li>If your Home Planet is some other planet, like Mars, only
+		  the Sun is magnified according to the second line.  Earth
+		  and Moon are ordinary planets and are magnified according to
+		  the Planet Magnification line, by default 40 times.
 		<li>Change Home Planet to Sun.	Because the Sun is our home
 		  planet, it is not magnified, so the Sun/Moon Magnification
 		  line disappears altogether.  Nevertheless, if we press
@@ -295,7 +333,7 @@ follow the tutorial there.
 		<li>We treat stars like this:
 		  <ul>
 			<li>All stars have the same base size.
-			<li>Stars have a brightness derived from their magnitude.
+			<li>Each star has a brightness derived from its magnitude.
 			<li>We multiply this number by the Brightness
 			  Boost to get an ideal brightness for the star.
 			<li>If we cannot make the star that bright on a computer
@@ -304,7 +342,7 @@ follow the tutorial there.
 		  </ul>
 		<li>Therefore, if we increase Brightness Boost, dim stars will
 		  get brighter.  Stars that are already at the full brightness
-		  that a computer screen can support, will get bigger.  The
+		  will get bigger.  The
 		  reverse happens when we turn Brightness Boost down.
 		<li>As an example, view the Sun.  Turn Sun/Moon Magnification
 		  down to 1, no magnification.  The Sun does not look much
@@ -313,15 +351,13 @@ follow the tutorial there.
 		  Boost down, too, say to about 10.  That looks better, but then
 		  you can hardly see most stars.
 		<li>Restore Planet Defaults and Restore Star Defaults and
-		  let's look a Color Level.
+		  let's look at Color Level.
 		<li>Stars have a color in the range
 		  red-orange-yellow-white-blue.  Color Level controls how
 		  strong we make those colors.
 		<li>At 0 stars are all white.  At 10 there are some very
-		  strong reds, oranges, yellows and blues.  Look around to
-		  see the colors of you favorite stars, or to get some
-		  favorite stars.
-		<li>Restore star defaults when you are done and close Stars and Planets..
+		  strong reds, oranges, yellows and blues.
+		<li>Restore star defaults close Stars and Planets..
 	  </ol>
 	  Exercise:
 	  <ol class="rlist">
@@ -341,11 +377,14 @@ follow the tutorial there.
 	  <span class="section-heading" onclick="playVideo('10-screen-deco')">
 		<b>10. Screen Decorations.</b></span>
 	  <ol class="alist">
+		<li>Open Screen Decorations.
 		<li>The settings here are mostly self-explanatory.  For most,
 		  you will see what they do if you just try them.  There are
 		  some suggestions in the exercises.
 		<li>The Label Colors setting will not change back to the
-		  default if you press Restore Decoration Defaults.
+		  default if you press Restore Decoration Defaults.  The
+		  Planetarium assumes that that setting is a preference you
+		  want to keep.
 		<li>Direction Markings are the letters along the horizon,
 		  which indicate the compass points.  In Space Travel mode,
 		  they disappear once you are off the surface of your home
@@ -353,7 +392,7 @@ follow the tutorial there.
 		<li>You can turn off on-screen controls if you would rather
 		  just use the Control Panel or if you want to take a
 		  screenshot of the planetarium window and don't want them
-		  cluttering it up..
+		  cluttering it up.
 	  </ol>
 	  Exercises:
 	  <ul>
@@ -365,8 +404,9 @@ follow the tutorial there.
 		<li>In Stargazing mode, find the Direction Markings near the
 		  horizon and turn them off and back on using the Control Panel
 		  setting.
-		<li>Set Space Travel mode and turn Direction Markings off by
-		increasing your altitude.
+		<li>Set Space Travel mode, go to another planet, check that
+		  Direction Markings are there, and then turn them off and on by
+		  increasing and decreasing your altitude.
 	  </ul>
 
 	  <p>
@@ -375,7 +415,7 @@ follow the tutorial there.
 	  <ol class="alist">
 		<li>In Space Travel mode, there are some settings that do not
 		  appear on the Control Panel in Stargazing mode, but can be
-		  thought of being there with default values.
+		  thought of being there invisibly, with default values.
 		<li>They are:
 		  <ul>
 			<li>Home Planet (Earth).
@@ -414,7 +454,7 @@ follow the tutorial there.
 
 	  <p>
 	  <b>Summary.</b>
-	  <p>Here is a list of things you must use the Control Panel to do.
+	  <p>Here is a list of things you <i>must</i> use the Control Panel to do.
 	  <ol class="alist">
 		<li>Change modes.
 		<li>Location:
@@ -438,7 +478,7 @@ follow the tutorial there.
 			<li>Sun/Moon/Earth Magnification.
 			<li>Set Sun Brightness.
 		  </ol>
-		<li>Starss
+		<li>Stars
 		  <ol style="rlist">
 			<li>Set Brightness Boost.
 			<li>Set Color Level.
