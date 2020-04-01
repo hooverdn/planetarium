@@ -294,8 +294,9 @@ class SettingsControl {
 				break;
 
 			case 'view-zoom':
-				viewer.setZoom( val );
+				// Viewer.setZoom renders - must adjust band width first.
 				Bands.bands.setZoom( val );
+				viewer.setZoom( val );
 				break;
 
 			default:
@@ -1179,10 +1180,11 @@ class SettingsControl {
 
 	static setTimeValues() {
 
-		if ( document.getElementById( 'real-time' ) ) {
+		let realTimeButton = document.getElementById( 'real-time' );
+		if ( realTimeButton ) {
 
 			SettingsControl.enableOptionElement(
-				document.getElementById( 'real-time' ),
+				realTimeButton,
 				! ( ssettings.get( 'time', 'realtime' ) &&
 					time.getRate() === 1 && ! time.stopped ) );
 
@@ -1416,7 +1418,7 @@ class SettingsControl {
 				ssettings.get( 'view', 'roll' ) * Math.PI / 180
 			);
 
-		}, 250 );  // 100 ms is not enough
+		}, 250 ); // 100 ms is not enough
 
 	}
 
