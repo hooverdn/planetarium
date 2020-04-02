@@ -1007,8 +1007,8 @@ function init2( window ) {
 			ssettings.get( 'view', 'roll' )
 		);
 
-		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		bands.setZoom( ssettings.get( 'view', 'zoom' ) );
+		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		refresh();
 
 	} );
