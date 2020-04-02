@@ -12969,7 +12969,7 @@ Eclipse from Moon
 Same noise issue, need to point out where the eclipse is after it gets started.
 
 
-4/20
+Mar 20/20
 
 What do we want to do to make info bars fade after timeout.
 
@@ -12980,7 +12980,7 @@ What do we want to do to make info bars fade after timeout.
    set timeout
 
 
-4/22
+Mar 22/20
 
 Make it so reload of any kind sets time rate to 1.
 
@@ -12989,3 +12989,82 @@ Is 3 sec timeout on info bars actually ok?
 Update stargazing tutorial script to match videos.
 Rearrange front page.
 Put headmatter into divs.
+
+
+Mar 25/20
+
+Adjust timeout so we don't put up info bar again while same star or planet
+is in front?
+
+
+In videos, option to coordinate video and text.
+Move video onto screen when start playing?
+
+
+Mar 26/20
+
+Make info bar show position of center of object in sky?  Currently
+shows position of pointer.
+
+Make Irish and other constellations using our label and constellation
+machinery?
+And others, e.g. Scotch?
+
+
+Mar 30/20
+
+Set section when start a video.
+Play-all button or automatically play next when finish.
+- When terminate, what?  If it is autoplay on or off, could just
+  expect people to turn it off.
+Automatically go to start of next section when done?
+
+When go to a segment, need to set current segment to that. x
+
+
+Mar 31/20
+
+Jitter going playing eclipse in moon video.
+
+Zoom issue.
+
+Notes on Videos
+
+Eclipse from earth
+1.
+- Too brief look at mode menu.
+
+4. Final setup - improve timing.
+
+
+Eclipse from Moon
+
+1. Not loud enough?  Use control panel to set home to moon?
+
+
+Stargazing
+
+Too quiet.
+10. Redo?
+
+
+Space travel
+Also too quiet.
+
+We have this set not to go back to beginning from end - do for others?
+Video is not all on screen.
+
+
+Three tours
+- too quiet,
+- too much shaking noise.
+
+
+Apr 1/20
+
+Three tours
+1: 0:55
+2: 2:25
+3: 5:05
+
+Extend VideoControl so the video includes a start time?

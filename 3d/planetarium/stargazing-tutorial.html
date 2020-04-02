@@ -12,22 +12,28 @@
 
 <h2>Stargazing in the DOGULEAN Planetarium</h2>
 
-We suggest that open another browser window and follow along (and do
-the exercises!) in that window.
-<br>The description assumes a three-button mouse.  If you have some other
-pointing device and are in doubt, see 
-<a href="pointing-devices.html">Pointing Devices</a>.
 
-<br><br>Click on any highlighted text to play the video starting there.
-
+<input type="button" id="prev_seg" value="Prev Segment">
+<input type="button" id="current_seg" value="Current Text">
+<input type="button" id="next_seg" value="Next Segment">
 <table class="tutorial">
 
   <tr>
 	<td class="text">
-	  <div style="max-height: 30em">
+	  <div style="max-height: 30em;" id="textDiv">
 
-	  <span class="section-heading" onclick="playVideo('1-first-time')">
-		<b>1. The first time you use the Planetarium.</b></span>
+		We suggest that you open another browser window and follow along (and do
+		the exercises!) in that window.
+
+		<p>The description assumes a three-button mouse.  If you have some other
+		pointing device and are in doubt, see 
+		<a href="pointing-devices.html">Pointing Devices</a>.
+
+		<br><br>Click on any highlighted text to play the video starting there.
+
+		<p>
+	  <b><span class="section-heading" id="1-first-time">
+		1. The first time you use the Planetarium.</span></b>
 	  <ol class="alist">
 		<li>Go to <i>dogulean.com</i>
 		<li>Press "Enter the Planetarium", the button at top center.
@@ -46,8 +52,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('2-location')">
-		  <b>2. Setting your location manually.</b></span>
+		<b><span class="section-heading" id="2-location">
+		  2. Setting your location manually.</span></b>
 	  <ol class="alist">
 		<li>Click the right mouse button to open the control panel.
 		<li>Click the left mouse button on "Viewer Location".
@@ -73,8 +79,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('3-looking-around')">
-		  <b>3. Looking Around.</b></span>
+		<b><span class="section-heading" id="3-looking-around">
+		  3. Looking Around.</span></b>
 	  <ol class="alist">
 		<li>Now let's learn to look around in the sky &ndash; that
 		  means, to change the direction we are looking, which I will
@@ -97,8 +103,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('4-labels')">
-		  <b>4. Star and Planet Labels.</b></span>
+		<b><span class="section-heading" id="4-labels">
+		  4. Star and Planet Labels.</span></b>
 	  <ol class="alist">
 		<li>Now that we know how to look around, let's find out what we
 		  are looking at.
@@ -130,8 +136,8 @@ pointing device and are in doubt, see
 	  Astronomer, in 1603, not by the ancient Greeks.
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('5-label-colors')">
-		  <b>5. Changing Star Label Colors.</b></span>
+		<b><span class="section-heading" id="5-label-colors">
+		  5. Changing Star Label Colors.</span></b>
 	  <ol class="alist">
 		<li>If you have trouble distinguishing constellations with our
 		  default star label colors, you can try an alternate color
@@ -147,8 +153,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('6-info-bars')">
-		  <b>6. Star and Planet Info Bars.</b></span>
+		<b><span class="section-heading" id="6-info-bars">
+		  6. Star and Planet Info Bars.</span></b>
 	  <ol class="alist">
 		<li>If you put the mouse over a star or a planet, an information
 		  bar will appear.  Info bars will appear whether or not
@@ -182,8 +188,8 @@ pointing device and are in doubt, see
 		  from the Sun, about 93 million miles or 150 million
 		  kilometers.
 		<li>A planet's label will appear even if the planet is not
-		  visible, like Neptune here.  (What you see here, is not
-		  Neptune, but a star in the constellation Aquarius.)  If you
+		  visible, like Uranus here.  (What you see here, is not
+		  Uranus, but a star in the constellation Aquarius.)  If you
 		  put the mouse pointer near where the planet is, its info bar
 		  will appear.
 		<li> The planet will always be near one end or the other of
@@ -195,8 +201,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('7-zooming')">
-		  <b>7. Zooming in &ndash; making the sky bigger.</b></span>
+		<b><span class="section-heading" id="7-zooming">
+		  7. Zooming in &ndash; making the sky bigger.</span></b>
 	  <ol class="alist">
 		<li>Now let's learn how to take a closer look at the sky, or
 		  rather, to make things in the sky look bigger.  We call
@@ -235,8 +241,8 @@ pointing device and are in doubt, see
 	  </ul>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('8-lines')">
-		  <b>8. Lines.</b></span>
+		<b><span class="section-heading" id="8-lines">
+		  8. Lines.</span></b>
 	  <ol class="alist">
 		<li>So far in this tutorial, we have been ignoring the
 		  purple, gold, and grey lines that the Planetarium draws on the sky.
@@ -251,21 +257,21 @@ pointing device and are in doubt, see
 		<li>This gold line is the equator of the sky.  It is always
 		  directly above the Earth's equator.
 		<li>This other gold line, at right angles to the equator is
-		  the line of right ascension 0.  Once a day, it is over the
-		  line of longitude 0 on the Earth, and at that moment, every
+		  the line of right ascension 180&deg;.  Once a day, it is over the
+		  line of longitude 180&deg; on the Earth, and at that moment, every
 		  star is directly above a point on Earth whose longitude and
 		  latitude are the same as the star's right ascension and
 		  declination.
-		<li>The line of right ascension 180&deg;, on the other side
+		<li>The line of right ascension 0&deg;, on the other side
 		  of the Earth, is also gold.
 		<li>This point, where the purple line and the two gold lines
-		  cross, is called the vernal equinox.  When the Sun reaches
-		  that point, it will be spring in the northern hemisphere.
-		<li>The curved grey lines that are sort-of parallel to the
+		  cross, is called the autumnal equinox.  When the Sun reaches
+		  that point, fall will begin in the northern hemisphere.
+		<li>The curved grey lines that are not quite parallel to the
 		  equator are lines of declination.  They are 10&deg;
 		  apart.
 		<li>The other lines, straight and not quite parallel to the
-		  line of Right Ascension 0, are lines of Right Ascension.
+		  line of Right Ascension 180&deg;, are lines of Right Ascension.
 		  They are 15&deg; apart.  That is how far the Earth turns in
 		  one hour.
 		<li>The "Lines" button at the bottom left of the screen, turns
@@ -274,8 +280,8 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('9-view-planet')">
-		  <b>9. Viewing a planet.</b></span>
+		<b><span class="section-heading" id="9-view-planet">
+		  9. Viewing a planet.</span></b>
 	  <ol class="alist">
 		<li>At the bottom right of the screen is the "View Planet"
 		  button.  It is really a menu.  If you choose a planet on it,
@@ -295,33 +301,37 @@ pointing device and are in doubt, see
 	  </ol>
 
 	  <p>
-		<span class="section-heading" onclick="playVideo('10-date-time')">
-		  <b>10. Date and time.</b></span>
+		<b><span class="section-heading" id="10-date-time">
+		  10. Date and time.</span></b>
 	  <ol class="alist">
 		<li>At the top left of the screen there are controls for
 		  Planetarium date and time.
-		<li>By default date and time are given for the timezone you have set on
-		  your computer &ndash; local time.  We have year, month,
-		  day of the month, hour, and minute.
+		<li>By default date and time are given for the timezone you
+		  have set on your computer &ndash; local time.  We have year,
+		  month, day of the month, hour, and minute.
 		<li>You can change one of the time components by putting the
 		  mouse over it clicking one of the little buttons that will
 		  appear.  Or you can press and hold the little button to make
 		  things happen faster.
-		<li>You can also type numbers in the boxes.  If you type
-		  something wrong, you can type something else, or get back to
-		  something sensible by pressing "Real Time".  That sets the
-		  date and time back to Now.
+		<li>You can also type numbers in the boxes.  That makes
+		  sense mainly for the year, because for other components, the
+		  Planetarium makes a lot of automatic adjustments to keep the
+		  values in the right range.
+		<li>If you type something wrong, you can type something else,
+		  or get back to something sensible by pressing "Real Time".
+		  That sets the date and time back to Now.
 		<li>If you want to view a star, planet, or constellation that
 		  can sometimes be seen from your location, but just isn't in
 		  the sky now, changing time is usually the best way to find
 		  it.
-		<li>Going back to Mars, which had already set in the west
-		  when we last tried to look at it, we can back up a few
-		  hours and then find it with View Planet.
+		<li>For example, let's try to view the moon.  Since we are
+		  looking through the Earth toward the east, we know it is not
+		  up yet, so step forward an hour and a bit and we have a good
+		  view of it.
 		<li>You can also step through time to in order to watch
-		  something in "quick time" that really happens
-		  slowly.  For example, we can watch the Sun move along the
-		  ecliptic a day at a time.
+		  something in "quick time" that really happens slowly.  For
+		  example, if we view the Sun, we can step forward a day at a
+		  time to watch it move along the ecliptic.
 		<li>That completes this tutorial on Stargazing.  Try the
 		  exercises and then explore on your own.
 	  </ol>
@@ -335,10 +345,10 @@ pointing device and are in doubt, see
 	</td>
 	<td class="clip">
 	  <video controls id="video" width="984" height="726"
-			 style="width:656; height:484; margin:1ex">
-		<source id="mp4" src="videos/stargazing-tutorial/10-date-time.mp4",
+			 style="width:100%; height:auto; margin:1ex">
+		<source id="mp4" src="videos/stargazing-tutorial/1-first-time.mp4",
 				type="video/mp4">
-		<source id="webm" src="videos/stargazing-tutorial/10-date-time.webm",
+		<source id="webm" src="videos/stargazing-tutorial/1-first-time.webm",
 				type="video/webm">
 		  Your browser does not support MP4 or WebM video.
 	  </video>
@@ -348,22 +358,66 @@ pointing device and are in doubt, see
 
 </body>
 
-<script>
+<script type="module">
+  import VideoControl from './js/VideoControl.js';
 
-  function playVideo( name ) {
+  let videoPath = 'videos/stargazing-tutorial/';
 
-	  let mp4 = document.getElementById( 'mp4' );
-	  let webm = document.getElementById( 'webm' );
+  window.onload = function() {
 
-	  mp4.src = 'videos/stargazing-tutorial/' + name + '.mp4';
-	  webm.src = 'videos/stargazing-tutorial/' + name + '.webm';
+	  let textDiv = document.getElementById( 'textDiv' );
+	  let sections = document.getElementsByClassName( 'section-heading' );
+  
+	  let videoControl = new VideoControl(
+		  textDiv,
+		  videoPath,
+		  sections
+	  );
 
-	  let video = document.getElementById( 'video' );
-	  video.load();
-	  video.play();
+	  function playVideo( name ) {
+
+		  let video = videoControl.setVideoByName( name );
+		  video.play();
+
+	  }
+
+	  for ( let idx = 0; idx < sections.length; idx ++ ) {
+
+		  let elem = sections[ idx ];
+		  if ( elem !== null ) {
+
+			  elem.addEventListener(
+				  'click',
+				  function ( ev ) {
+					  videoControl.setCurrentById( ev.target.id );
+					  playVideo( ev.target.id );
+					  ev.target.scrollIntoView();
+				  },
+				  { passive: false }
+			  );
+
+		  }
+
+	  }
+
+	  let prev = document.getElementById( 'prev_seg' );
+	  prev.addEventListener( 'click',
+							 function () { videoControl.prev(); },
+							 { passive: false } );
+
+	  let next = document.getElementById( 'next_seg' );
+	  next.addEventListener( 'click',
+							 function () { videoControl.next(); },
+							 { passive: false } );
+
+	  let current = document.getElementById( 'current_seg' );
+	  current.addEventListener(
+		  'click',
+		  function () { videoControl.showCurrentText(); },
+		  { passive: false }
+	  );
 
   }
-
 </script>
 
 </html>

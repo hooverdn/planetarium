@@ -11,33 +11,40 @@
 
 <h2>Watching an Eclipse &ndash; FROM THE MOON!</h2>
 
-This is our second look at the total solar eclipse of July 2, 2019.
-This time, we will watch it from the Moon, because that is a good
-place from which to get an overall view of how a solar eclipse works.
-
-First, we will describe how to set up the Planetarium to watch the
-eclipse.  We will present the description as a tutorial.  Then we will
-watch the eclipse, with a commentary, in a standalone video that is
-meant for people who are interested in how eclipses work, but don't
-necessarily know anything about the planetarium.
-
-<h3>The Set-up: A Tutorial</h3>
-
-As usual, you will get the most from this tutorial if you open the
-planetarium in another browser window and follow along there.
-
-<p>It will be easier to do that if you have worked throught the Space
-Travel Tutorial.  We assume that you at least know how to enter the
-Planetarium, the first segment of the Stargazing Tutorial.
-
+<p>
+<input type="button" id="prev_seg" value="Prev Segment">
+<input type="button" id="current_seg" value="Current Text">
+<input type="button" id="next_seg" value="Next Segment">
+&nbsp;&nbsp;&nbsp;
+<input type="button" id="watch_eclipse" value="Just Watch Eclipse">
 <table class="tutorial">
 
   <tr>
 	<td class="text">
 	  <div style="max-height: 30em">
 
-	  <span class="section-heading" onclick="playVideo('1-to-moon')">
-		<b>1. Get onto the Moon.</b></span>
+		This is our second look at the total solar eclipse of July 2, 2019.
+		This time, we will watch it from the Moon, because that is a good
+		place from which to get an overall view of how a solar eclipse works.
+
+		<p>We will start with a series of short videos showing how to
+		  set up to watch the eclipse.  If you watch those, treat them
+		  as a tutorial and follow along in another window.  It will
+		  be easier to do that if you have worked throught the Space
+		  Travel Tutorial.  We assume that you at least know how to
+		  enter the Planetarium, the first segment of the Stargazing
+		  Tutorial.
+
+		<p>The last video is standalone.  In it, we
+		  <a id="watch_eclipse_link"><b>just watch the
+		  eclipse</b></a>, with some commentary.  If that is what you
+		  want to do, then just skip to that one.
+
+		<p>
+
+		<p>
+	  <b><span class="section-heading" id="1-to-moon">
+		1. Get onto the Moon.</span></b>
 
 	  <ol class="alist">
 		<li>Open the Control Panel by right clicking the mouse.
@@ -46,8 +53,8 @@ Planetarium, the first segment of the Stargazing Tutorial.
 		<li>Leave the Control Panel open.
 	  </ol>
 	
-	  <span class="section-heading" onclick="playVideo('2-date-time')">
-		<b>2. Set up date and time.</b></span>
+	  <b><span class="section-heading" id="2-date-time">
+		2. Set up date and time.</span></b>
 
 	  <ol class="alist">
 		<li>Open Date and Time on the Control Panel by left-clicking on that heading.
@@ -60,8 +67,8 @@ Planetarium, the first segment of the Stargazing Tutorial.
 		  will take only one minute of real time to go by.
 	  </ol>
 
-	  <span class="section-heading" onclick="playVideo('3-view-location')">
-		<b>3. Set up your view and your location on the Moon.</b></span>
+	  <b><span class="section-heading" id="3-view-location">
+		3. Set up your view and your location on the Moon.</span></b>
 
 	  <ol class="alist">
 		<li>On the Control Panel, open View by left-clicking on that
@@ -69,14 +76,14 @@ Planetarium, the first segment of the Stargazing Tutorial.
 		<li>Select Earth under Tracking and under View Planet.
 		<li>Close View by left-clicking on the heading again.
 		<li>Open Viewer Location.
-		<li>Set Latitude to 0.
+		<li>Set Latitude to about 0.
 		<li>If you need to, change Longitude until you cannot see the
 		  horizon.
 		<li>Close Viewer Location.
 	  </ol>
 
-	  <span class="section-heading" onclick="playVideo('4-sun-earth-mag')">
-		<b>4. Set Sun and Earth to correct size.</b></span>
+	  <b><span class="section-heading" id="4-sun-earth-mag">
+		4. Set Sun and Earth to correct size.</span></b>
 
 	  <ol class="alist">
 		<li>On the Control Panel, open Planets.
@@ -102,8 +109,8 @@ Planetarium, the first segment of the Stargazing Tutorial.
 	  the Control Panel tutorial.
 
 	  <p>
-	  <span class="section-heading" onclick="playVideo('5-clean-up-view')">
-		<b>5. Clean up.</b></span>
+	  <b><span class="section-heading" id="5-clean-up-view">
+		5. Clean up.</span></b>
 
 	  <ol class="alist">
 		<li>On the Control Panel, open Screen Decorations by left-clicking on it.
@@ -139,20 +146,20 @@ Planetarium, the first segment of the Stargazing Tutorial.
 	  your location to be more or less over the eclipse as it goes on.
 
 	  <p>
-	  <span class="section-heading" onclick="playVideo('6-eclipse-moon')">
-		<b>6. Watching a Solar Eclipse from the Moon.</b></span>
+	  <b><span class="section-heading" id="6-eclipse-moon">
+		6. Watching a Solar Eclipse from the Moon.</span></b>
 
 	  <p>
-	  This is intended as a standalone video, for YouTube, so at the
+	  This is intended as a standalone video for YouTube, so at the
 	  beginning there will be some repetition of things you already
 	  know.  And "link in the description" applies on YouTube, not here.
 	  <ol class="alist">
 
 		<li>This is the Dogulean Planetarium, a web page containing an
-		  interactive solar system simulation.  You can find it
-		  at <i>dogulean.com</i>, along with teaching videos to show
-		  you how to use it.  There is a link in the description
-		  below.
+		  interactive solar system simulation, written using the
+		  three.js WebGL library.  You can find the Planetarium
+		  at <i>dogulean.com</i>, along with videos showing how to
+		  use it.  There is a link in the description below.
 
 		<li>I have already set up <i>almost</i> everything to watch
 		  the Total Solar Eclipse of July 2, 2019, FROM THE
@@ -160,8 +167,8 @@ Planetarium, the first segment of the Stargazing Tutorial.
 
 		<li>We want to watch the eclipse from the Moon, because from
 		  there we can watch the whole course of the eclipse and we
-		  will not just learn, but <i>see</i> a lot about how an
-		  eclipse works.
+		  will not just learn, but actually <i>see</i> a lot about how
+		  an eclipse works.
 
 		<li>It is 16:30 hours, UTC or GMT, on July 2, 2019, with the
 		  clock stopped.  We are on the Moon, looking at the Earth, which is
@@ -174,19 +181,18 @@ Planetarium, the first segment of the Stargazing Tutorial.
 		  is behind us.
 
 		<li>Let's go back down to the surface now and look back at the
-		  Earth by selecting it with on the View Planet menu.  Let's
-		  get a good view by zooming in.  Let's also position the
-		  Earth so the path of the eclipse across the southern
-		  hemisphere, from about here to about here, is in the middle
-		  of the screen.
+		  Earth by selecting it on the View Planet menu.  Let's get a
+		  good view by zooming in.  Let's also position the Earth so
+		  the path of the eclipse across the southern hemisphere, from
+		  about here to about here, is near the middle of the screen.
 
 		<li>Lets open the the Control Panel by right-clicking the mouse.
 
 		<li>We have set the clock rate to 60 so that, once we start
 		  the clock, one minute of real time will correspond to one
 		  hour of planetarium time.  That way the eclipse, which ran
-		  for about 3 1/2 hours from beginning to end, will only take
-		  us about 3 1/2 minutes to watch.
+		  for about 3 1/2 hours from beginning to end in real life,
+		  will only take us about 3 1/2 minutes to watch.
 
 		<li>Now let's start the clock and close the Control Panel by
 		  right clicking again.
@@ -216,6 +222,14 @@ Planetarium, the first segment of the Stargazing Tutorial.
 		  ends.  If we drew the path on a flat map of the earth, our
 		  straight line would make a shallow, upside-down U.
 
+		<li>From our point of view, the eclipse moves along its path
+		  at a more-or-less constant rate.  But from the Earth, at the
+		  two ends of its path, the eclipse travels faster along the
+		  ground, basically because there the ground is at more of a
+		  slant to our straight line.  Therefore, at the ends, it
+		  takes less time from start to end of totality, as is appears
+		  from a spot on the ground, than it does in the middle.
+
 		<li>At only 3 1/2 hours, our eclipse will be rather brief.
 		  It takes place in the Southern Hemisphere in early
 		  July, at the beginning of winter, and the Eclipse is short
@@ -229,12 +243,12 @@ Planetarium, the first segment of the Stargazing Tutorial.
 
 		<li>At this point, we get a good view of the shadow because it
 		  is mostly over clouds.  The shadow is dark at the center where the
-		  eclipse is total, greyer outside where it is only partial.
+		  eclipse is total, greyer outside, where it is only partial,
+		  fading farther away, where less of the Sun is eclipsed.
 
-		<li>Totality continues until the dark part of the shadow falls
-		  off the east edge of the Earth's disk.  The Sun has set,
-		  totally eclipsed, somewhere in Argentina.  Even the partial
-		  part of the eclipse is soon over.
+		<li>Totality will continue until the dark part of the shadow falls
+		  off the east edge of the Earth's disk.  And now, the Sun has set,
+		  totally eclipsed, somewhere over Argentina.
 
 		<li>And that's the end of the total solar eclipse of July 2, 2019.
 
@@ -242,7 +256,7 @@ Planetarium, the first segment of the Stargazing Tutorial.
 	  </div>
 	</td>
 	<td class="clip">
-	  <video controls id="video" width="984" height="726"
+	  <video controls id="video"
 			 style="width: 100%; height: auto; margin:1ex">
 		<source id="mp4" src="videos/eclipse-moon/1-to-moon.mp4"
 				type="video/mp4">
@@ -256,22 +270,88 @@ Planetarium, the first segment of the Stargazing Tutorial.
 
 </body>
 
-<script>
+<script type="module">
+  import VideoControl from './js/VideoControl.js';
 
-  function playVideo( name ) {
+  let videoPath = 'videos/eclipse-moon/';
 
-	  let mp4 = document.getElementById( 'mp4' );
-	  let webm = document.getElementById( 'webm' );
+  window.onload = function() {
 
-	  mp4.src = 'videos/eclipse-moon/' + name + '.mp4';
-	  webm.src = 'videos/eclipse-moon/' + name + '.webm';
+	  let textDiv = document.getElementById( 'textDiv' );
+	  let sections = document.getElementsByClassName( 'section-heading' );
+	  let eclipseItemNo = sections.length - 1;
 
-	  let video = document.getElementById( 'video' );
-	  video.load();
-	  video.play();
+	  let videoControl = new VideoControl(
+		  textDiv,
+		  videoPath,
+		  sections
+	  );
+
+	  function playVideo( name ) {
+
+		  let video = videoControl.setVideoByName( name );
+		  video.play();
+
+	  }
+
+	  for ( let idx = 0; idx < sections.length; idx ++ ) {
+
+		  let elem = sections[ idx ];
+		  if ( elem !== null ) {
+
+			  elem.addEventListener( 'click',
+									 function ( ev) {
+										 videoControl.setCurrentById( ev.target.id );
+										 playVideo( ev.target.id );
+										 ev.target.scrollIntoView();
+									 },
+									 { passive: false } );
+
+		  }
+
+	  }
+
+	  let watch = document.getElementById( 'watch_eclipse' );
+	  watch.addEventListener( 'click',
+							  function() {
+								  videoControl.setCurrentSection(
+									  eclipseItemNo
+								  );
+								  let elem = sections[ eclipseItemNo ];
+								  playVideo( elem.id );
+								  elem.scrollIntoView();
+							  },
+							  { passive: false } );
+	  let watch_link = document.getElementById( 'watch_eclipse_link' );
+	  watch_link.addEventListener( 'click',
+							  function() {
+								  videoControl.setCurrentSection(
+									  eclipseItemNo
+								  );
+								  let elem = sections[ eclipseItemNo ];
+								  playVideo( elem.id );
+								  elem.scrollIntoView();
+							  },
+							  { passive: false } );
+	  
+	  let prev = document.getElementById( 'prev_seg' );
+	  prev.addEventListener( 'click',
+							 function () { videoControl.prev(); },
+							 { passive: false } );
+
+	  let next = document.getElementById( 'next_seg' );
+	  next.addEventListener( 'click',
+							 function () { videoControl.next(); },
+							 { passive: false } );
+	  
+	  let current = document.getElementById( 'current_seg' );
+	  current.addEventListener(
+		  'click',
+		  function () { videoControl.showCurrentText(); },
+		  { passive: false }
+	  );
 
   }
-
 </script>
 
 </html>
