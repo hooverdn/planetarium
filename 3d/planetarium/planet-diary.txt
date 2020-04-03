@@ -13068,3 +13068,14 @@ Three tours
 3: 5:05
 
 Extend VideoControl so the video includes a start time?
+
+Next:
+Revise intro pages
+Check all the videos on chrome and opera.
+Deploy and test again.
+
+
+April 3/20
+
+Planetarium refuse to run on a phone?
+I could put up a warning if it is mobile X.

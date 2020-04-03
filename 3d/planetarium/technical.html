@@ -23,17 +23,19 @@
     <div class="header">
 
 	  <div class="topleft">
-        &nbsp;
+        <img src="images/dogtooth-55-50.png">
+      </div>
+      <div class="topright">
+        <a href="index.html">Planetarium Main Page</a><br>
+        <a href="requirements.html">Requirements</a><br>
       </div>
       <div class="topcenter">
-		<table class="center">
-		  <tr><td><img src="images/dogtooth-55-50.png"></td></tr>
-		  <tr><td><button type="button" class="enterbutton"
-						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
-			  Enter The Planetarium</button></td></tr>
+		<button type="button" class="enterbutton"
+				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
+		      <span>Press Here To</span>
+			  <span style="font-size: 1.5em; display: block">Enter The Planetarium</span></button>
 		</table>
       </div>
-
     </div>
 
     <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.1</h1>
@@ -53,9 +55,9 @@
 
     <ul>
       <li>
-        Objects are distorted (stretched), especially near the edges of the
-        screen.  This is due to the nature of the projection of the model onto
-        the screen,
+        Objects are distorted (stretched), especially far from the
+        center of the screen.  This is due to the nature of the
+        projection of the model onto the screen,
       </li>
       <li>
         So far, neither the Milky Way nor Messier objects (nebulae) are represented.
@@ -64,8 +66,8 @@
         Refraction effects near the horizon are not modeled.
       </li>
       <li>
-        Oblateness is modeled as far as shape and local diameter of planets goes, but does
-        not affect camera direction as it ought to.
+        Oblateness is modeled as far as shape and local diameter of
+        planets goes, but does not affect which way is considered "up".
       </li>
     </ul>
     
@@ -91,13 +93,9 @@
       time.
     </p>
     <p>
-      With WebGL, this can be done on a web page that anybody can access;
-      and, with the three.js library, the 3-D part of the programming is relatively
-      easy.
-    </p>
-    <p>
-      Using this application is supposed to be like looking at the night
-      sky&ndash;even when it is daytime in the app. 
+      With WebGL, this can be done on a web page that anybody can
+      access.  With the three.js library, the 3-D part of the
+      programming is relatively easy.
     </p>
 
     <h4>Stars</h4>
@@ -145,9 +143,11 @@
     </p>
     <p>
       The main reason for computing planet positions instead of
-      getting them from ephemerides is that we want positions in
-      space rather than in the Earth's sky.  A second is to avoid
-      dependencies on other sites.
+      getting them from ephemerides is that we want positions in space
+      rather than in the Earth's sky.  A second is to avoid
+      dependencies on other sites &ndash; the Planetarium is meant to
+      run independently in a browser without needing an internet
+      connection once it is loaded.
     </p>
     <p>
       Although we do compute the right ascension and declination of
@@ -158,15 +158,16 @@
       so that its north pole points to the celestial north pole.
     </p>
     <p>
-      The orbit Moon around the Earth is much more difficult to compute,
-      because the Moon is subject to gravitational pull of both Earth
-      and Sun, to the influence of the tides, and to much else.  I have
-      borrowed Javascript code to do this from
-      Martin V&eacute;zina's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
-        Positions</a> project, which was itself translated from Matlab
-      code by David Eagle, based in turn on programs in <i>Lunar Tables
-        and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
-      Chapront-Touz&eacute; and Jean Chapront.
+      The orbit of the Moon around the Earth is much more difficult to
+      compute, because the Moon is subject to gravitational pull of
+      both Earth and Sun, to the influence of the tides, and to much
+      else.  I have borrowed Javascript code to do this from Martin
+      V&eacute;zina's <a href="https://github.com/mgvez/planet-positions"
+      target="_blank">Planet Positions</a> project, which was itself
+      translated from Matlab code by David Eagle, based in turn on
+      programs in <i>Lunar Tables and Programs From 4000 B.C. TO
+      A.D. 8000</i>&thinsp; by Michelle Chapront-Touz&eacute; and Jean
+      Chapront.
     </p>
     <p>
       Data on radii, oblateness, and rotation rates of planets are taken
@@ -181,10 +182,6 @@
 		  rings, and Neptune from
 		  <a href="http://planetpixelemporium.com"
 			 target="_blank">JHT's Planetary Pixel Emporium</a>.
-		</li>
-		<li>
-		  The Moon image we are using doesn't seem to be online
-		  anymore, so I am not sure where it came from. 
 		</li>
 		<li>
 		  The Earth image is the familiar
@@ -223,14 +220,7 @@
     
     <footer class="footer">
       <div style="margin: 2em">
-    	<table class="center">
-		  <tr><td><button type="button" class="enterbutton"
-						  onclick="document.location.href=resolveRelativeURL('heliocentric.html');"/>
-			  Enter The Planetarium</button>
-          </td></tr>
-          <tr><td>
-			  <img src="images/canismajor.png"></td></tr>
-		</table>
+			  <img src="images/canismajor.png">
       </div>
       <div>
         <script>
