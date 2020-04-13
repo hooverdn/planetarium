@@ -56,6 +56,41 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
+  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%;">
+	<span id="sorry-span" style="padding: 0; display: block;text-align: center">Sorry, the Planetarium does not support iOS devices.</span>
+	<div style="width: 100%">
+	  <input type="button" style="margin: 2ex auto 1ex auto; display: block"  id="back" value="BACK">
+	</div>
+  </div>
+
+  <div id="warning" class="controls" style="width: 50%; padding: 2ex 1em; margin: 2% 25%;">
+	I must ask you to use the Dogulean Planetarium at your own risk.
+	<ul>
+	  <li style="margin: 1ex 0">If ever you think it is causing problems, try closing the browser tab.
+	  <li style="margin: 1ex 0">If that doesn't seem to fix things try restarting your browser.
+	  <li style="margin: 1ex 0">If <i>that</i> doesn't fix things either, then either your browser
+		isn't cleaning up after itself properly, or you may have
+		some other program that is heavily using either CPU or
+		graphics processor.  Try rebooting your computer if you can't
+		think of anything to do.
+	</ul>
+	
+
+	<p>
+	  <div style="float: left">
+		<input type="button" id="back" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
+	  </div>
+	  <div style="float: right">
+		<input type="button" id="continue" value="I agree, continue to the Planetarium" style="padding: .5ex .5em">
+		<p>
+		  <label class="custom_checkbox">
+			<input type="checkbox" id="warningRead">
+			<span class="custom_checkmark" style="border: 1px solid #777;padding: 0"></span>
+			Don't show this message again.
+		  </label>
+	  </div>
+	</p>
+  </div>
   <div id="os-time" class="onscreen_controls top_left">
 
 	<table>

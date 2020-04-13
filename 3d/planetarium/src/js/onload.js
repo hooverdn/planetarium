@@ -92,6 +92,62 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	window.onload = function () {
 
+		let sorry = document.getElementById( 'sorry' );
+		addListenerById( 'back', 'click', function () {
+
+			history.back();
+
+		} );
+		if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
+			|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
+
+			sorry.style.display = 'block';
+			return;
+
+		}
+		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
+			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
+
+			let sorrySpan = document.getElementById( 'sorry-span' );
+			sorrySpan.innerHTML = 'Sorry, the Planetarium does ' +
+				'not support Microsoft Internet Exporer (MSIE).';
+			sorry.style.display = 'block';
+			return;
+
+		}
+
+		if ( ! localStorage.getItem( 'warningRead' ) ) {
+
+			let warning = document.getElementById( 'warning' );
+			warning.style.display = 'block';
+			addListenerById( 'back2', function () {
+
+				history.back();
+
+			} );
+			addListenerById( 'continue', 'click', function () {
+
+				warning.style.display = 'none';
+				let checked = document.getElementById( 'warningRead' ).checked;
+				if ( checked ) {
+
+					localStorage.setItem( 'warningRead', true );
+
+				}
+				doOnload();
+
+			} );
+
+		} else {
+
+			doOnload();
+
+		}
+
+	};
+
+	function doOnload() {
+
 		// places where drop is allowed
 		addListenerById( 'WebGL-output', 'drop', drop );
 		addListenerById( 'WebGL-output', 'dragover', allowDrop );
@@ -366,6 +422,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		init( window, isMobile, isAndroid, isApple );
 
-	};
+	}
 
 }

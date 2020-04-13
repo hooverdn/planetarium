@@ -13078,4 +13078,13 @@ Deploy and test again.
 April 3/20
 
 Planetarium refuse to run on a phone?
-I could put up a warning if it is mobile X.
+I could put up a warning if it is mobile.
+
+Put a picture on the front page?
+
+
+April 8/20
+Redis design?
+
+Flat file vs RDBMS
+
