@@ -32,8 +32,8 @@
 		exercises at the end before going on to the next section.
 
 	  <p>
-	  <span class="section-heading" id="prelims">
-		<b>0. Preliminaries.</b></span>
+		<b><span class="section-heading" id="prelims">
+		0. Preliminaries.</span></b>
 	  <ol class="alist">
 		<li>In this video, we will take three tours of the Solar
 		  System using the Dogulean Planetarium, a web page that
@@ -56,8 +56,8 @@
 	  </ol>
 
 	  <p>
-		<span class="section-heading" id="first">
-		  <b>1. FIRST TOUR.</b></span>
+		<b><span class="section-heading" id="first">
+		  1. FIRST TOUR.</span></b>
 		<li>For our first tour, we will go to Mercury (select on "H:"
 		  menu), then track the Sun (select on "Tr:" menu), and View
 		  the Sun.  There it is.  Then we will back out through the
@@ -86,8 +86,8 @@
 	  </ol>
 	  
 	  <p>
-		<span class="section-heading" id="second">
-		<b>2. SECOND TOUR.</b></span>
+		<b><span class="section-heading" id="second">
+		2. SECOND TOUR.</span></b>
 	  <ol class="alist">
 		<li>For our second tour, we will go back in toward the Sun,
 		  this time looking at our home planet, the planet we are on or near.
@@ -98,7 +98,6 @@
 		  left-dragging on it.)
 		<li>Uranus.  We are looking at it from the bottom of its rings
 		  and we can see some shadows that the rings cast.
-		<li>Saturn.
 		<li>Saturn.  Let's back away some more to see the rings.  It
 		  looks like they droop on the outside, but actually they are
 		  quite flat.
@@ -124,8 +123,8 @@
 	  </ol>
 
 	  <p>
-		<span class="section-heading" id="third">
-		<b>3. THIRD TOUR.</b></span>
+		<b><span class="section-heading" id="third">
+		3. THIRD TOUR.</span></b>
 	  <ol class="alist">
 		<li>For our third tour, let's go outward again, tracking the
 		  Earth.
@@ -136,8 +135,9 @@
 		<li>Let's zoom in for a closer look.
 		<li>The Earth and Moon look very cozy but that is because in
 		  fact they are magnified 40 times, relative to how big they
-		  should look in the sky.  Right click to open the control panel
-		  and then left-click on Planets to open the Planet settings.
+		  should look in the sky and relative to the distance between
+		  them.  Right click to open the control panel and then
+		  left-click on Planets to open the Planet settings.
 		<li>According to the Planet Magnification line, Earth and Moon
 		  are magnified 40 times relative to their distance, so they
 		  look 40 times closer together than they should.
@@ -212,6 +212,7 @@
 
 	  function playVideo( start ) {
 
+		  video.pause();
 		  video.currentTime = start;
 		  video.play();
 
