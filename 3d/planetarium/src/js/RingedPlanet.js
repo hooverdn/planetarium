@@ -177,6 +177,52 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 }
 
+// Height of center of disk is r0
+float getDiskComScalar( float r0 ) {
+
+    return ( 1.0 + r0 ) / 2.0;
+
+}
+
+float proportionAndComAboveHorizon(
+    const in float c,
+    const in vec3 normal,
+    const in vec3 sunCenter,
+    float radius,
+    out vec3 com
+) {
+
+    float offset = dot( normal, sunCenter ) - c;
+    com = sunCenter;
+
+    if ( offset >= radius ) return 1.0;
+    if ( offset <= - radius ) return 0.0;
+
+    float cos_alpha = - offset / radius;
+    float alpha = acos( cos_alpha );
+    float proportion = ( alpha - cos_alpha * sin( alpha ) ) / PI;
+    float comScalar = getDiskComScalar( cos_alpha );
+
+    com += normal * radius * comScalar;
+    return proportion;
+
+}
+
+void getPointDirectLightIrradianceWithPos( const in PointLight pointLight,
+          const in GeometricContext geometry,
+          const in vec3 lightPos,
+          out IncidentLight directLight ) {
+
+		vec3 lVector = lightPos - geometry.position;
+		directLight.direction = normalize( lVector );
+
+		float lightDistance = length( lVector );
+
+		directLight.color = pointLight.color;
+		directLight.color *= punctualLightIntensityToIrradianceFactor( lightDistance, pointLight.distance, pointLight.decay );
+		directLight.visible = ( directLight.color != vec3( 0.0 ) );
+
+	}
 
 void main() {
 
@@ -219,6 +265,8 @@ IncidentLight directLight;
 #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
 	PointLight pointLight;
+    vec3 com;
+    float proportion;
 
 	#pragma unroll_loop
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
@@ -231,7 +279,23 @@ IncidentLight directLight;
 		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
         pointLight.color *= lightFraction / brightnessFactor;
 
-		getPointDirectLightIrradiance( pointLight, geometry, directLight );
+        proportion = proportionAndComAboveHorizon(
+            dot( geometry.normal, geometry.position ),
+            geometry.normal,
+            pointLight.position,
+            sunRadius,
+            com );
+
+        //pointLight.color *= proportion;
+        pointLight.position = com;
+
+		//getPointDirectLightIrradianceWithPos(
+		getPointDirectLightIrradiance(
+            pointLight,
+            geometry,
+            //com,
+            directLight
+        );
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;

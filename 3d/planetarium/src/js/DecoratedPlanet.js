@@ -624,13 +624,9 @@ class DecoratedPlanet {
 
 			this.addRingedPlanetMeshes( this.textureData );
 
-		} else if ( this.textureData.shadowingPlanet ) {
-
-			this.addShadowedPlanetMesh( this.textureData );
-
 		} else {
 
-			this.addMesh( this.textureData );
+			this.addShadowedPlanetMesh( this.textureData );
 
 		}
 
@@ -766,6 +762,7 @@ class DecoratedPlanet {
 			map,
 			new THREE.Color( this.planet.color )
 		);
+		let shadowName = ( textureData.shadowingPlanet || '' ).toLowerCase();;
 
 		this.mesh = new Mesh( planetGeom, material );
 		const self = this;
@@ -780,48 +777,58 @@ class DecoratedPlanet {
 			let shadowingMeshWorldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
-			let shadowName = textureData.shadowingPlanet.toLowerCase();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
-				let shadowPlanet = planets[ shadowName ];
-				if ( shadowPlanet && shadowPlanet.mesh &&
-					 planets.sun && planets.sun.mesh ) {
+				if ( planets.sun && planets.sun.mesh ) {
 
 					self.mesh.getWorldPosition( worldPosition );
 					self.mesh.getWorldScale( worldScale );
 
 					let sunMesh = planets.sun.mesh;
+					let shadowPlanet = planets[ shadowName ] || null;
+					let shadowingMesh = undefined;
 					sunMesh.getWorldPosition( sunWorldPosition );
 					sunMesh.getWorldScale( sunWorldScale );
 
-					let shadowingMesh = shadowPlanet.mesh;
-					shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
+					if ( shadowPlanet && shadowPlanet.mesh ) {
 
-					// If self is, say, Earth and it is magnified,
-					// proportionEclipsed will be high, and the
-					// reverse for Sun.  Do we want to undo scaling
-					// for this, too?
-					material.uniforms.shadowingEclipsed.value =
-						Geometry.proportionEclipsed(
-							shadowingMeshWorldPosition,
-							sunWorldPosition,
-							sunWorldScale.x * sunMesh.geometry.parameters.radius,
-							worldPosition,
-							worldScale.x * self.mesh.geometry.parameters.radius
-						);
+						shadowingMesh = shadowPlanet.mesh;
+						shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
 
-					shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
-					shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-					shadowingMesh.getWorldScale( shadowingMeshWorldScale );
+						// If self is, say, Earth and it is magnified,
+						// proportionEclipsed will be high, and the
+						// reverse for Sun.  Do we want to undo scaling
+						// for this, too?
+						// I think the point here is to reduce backshine from
+						// the shadowing planet when it is partially eclipsed.
+						material.uniforms.shadowingEclipsed.value =
+							Geometry.proportionEclipsed(
+								shadowingMeshWorldPosition,
+								sunWorldPosition,
+								sunWorldScale.x * sunMesh.geometry.parameters.radius,
+								worldPosition,
+								worldScale.x * self.mesh.geometry.parameters.radius
+							) || 0.0;
 
-					material.uniforms.planetCenter.value.copy( shadowingMeshViewPosition );
-					material.uniforms.planetRadius.value
-						= shadowingMeshWorldScale.x
-						  * shadowingMesh.geometry.parameters.radius;
+						shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
+						shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+						shadowingMesh.getWorldScale( shadowingMeshWorldScale );
 
+						material.uniforms.planetCenter.value.copy( shadowingMeshViewPosition );
+						material.uniforms.planetRadius.value
+							= shadowingMeshWorldScale.x
+							* shadowingMesh.geometry.parameters.radius;
+
+					} else {
+
+						material.uniforms.shadowingEclipsed.value = 0.0;
+						material.uniforms.planetCenter.value.set( 0, 0, 0 );
+						material.uniforms.planetRadius.value = 0.0;
+
+					}
 					let viewer = Viewer.getViewer();
-					if ( viewer && viewer.homePlanet ) {
+					if ( shadowPlanet && viewer && viewer.homePlanet ) {
 
 						// we don't want the artificial radius
 						// boost from sunmoonmag or planetmag to

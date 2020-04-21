@@ -1132,6 +1132,55 @@ class Geometry {
 
 	}
 
+	/**
+	 *  Given a disk of radius 1 centered at the origin, return y_0
+     *  where (0, y_0 ) is approximately the barycenter of the set of
+     *  points (x, y) in the disk with y >= r0, -1 <= r0 <= 1.
+	 */
+	static getDiskComScalar( r0 ) {
+
+		// Probably we should have an array[0, 200)  mapping idx to
+		// the value for idx/100 - 1.
+
+		// This is a very crude approximation - halfway between the
+		// bottom and top of the remainder of the disk.
+		return ( 1 + r0 ) / 2;
+
+	}
+
+	/**
+	 *  Find the proportion of a disk with given center and radius
+	 *  that is above a plane with the given upward-pointing normal,
+	 *  consisting of all points whose dot with the normal is c.
+     */
+	static proportionAndComAbovePlane( c, normal, center, radius, com ) {
+
+		// Distance of center above the plane - negative if below.
+		let offset = normal.dot( center ) - c;
+
+		if ( offset >= radius ) {
+
+			com.copy( center );
+			return 1.0;
+
+		} else if ( offset <= - radius ) {
+
+			com.copy( center );
+			return 0.0;
+
+		}
+		let cos_alpha = - offset / radius;
+		let alpha = Math.acos( cos_alpha );
+		let proportion = ( alpha - cos_alpha * Math.sin( alpha ) ) / Math.PI;
+		let comScalar = Geometry.getDiskComScalar( - cos_alpha );
+
+		com.copy( normal );
+		com.multiplyScalar( radius * comScalar );
+		com.add( center );
+		return proportion;
+
+	}
+
 }
 
 export default Geometry;
