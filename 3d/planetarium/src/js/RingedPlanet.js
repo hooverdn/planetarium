@@ -18,8 +18,10 @@ uniform float roughness;
 uniform float metalness;
 uniform float opacity;
 uniform float sunRadius;
-uniform vec3 planetCenter;
-uniform float planetRadius;
+#if (NUM_SHADOW_PLANETS > 0)
+	uniform vec3 planetCenters[NUM_SHADOW_PLANETS];
+	uniform float planetRadii[NUM_SHADOW_PLANETS];
+#endif
 uniform float brightnessFactor;
 float lightFraction;
 
@@ -42,7 +44,7 @@ float lightFraction;
 
 #ifdef SHINE_BACK
     uniform vec3 planetColor;
-	uniform float shadowingEclipsed;
+	uniform float[NUM_SHADOW_PLANETS] shadowingEclipsed;
 	uniform float sunIntensity;
 #endif
 
@@ -148,13 +150,16 @@ float overlap( in float r1, in float r2, in float dist ) {
 
 }
 
-
+#if (NUM_SHADOW_PLANETS > 0)
 // Find the proportion of the sun disk eclipsed by the planet disk.
 // We assume that the planet is much closer than the sun so that
 // the whole disk of the planet is closer and the proportion of overlap
 // is the proportion of eclipse.
 float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
-	  		              in vec3 planetCenter, in float planetRadius ) {
+	  		              in vec3[NUM_SHADOW_PLANETS] planetCenters,
+						  in float[NUM_SHADOW_PLANETS] planetRadii ) {
+
+    float eclipsed = 0.0;
 
 	// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
 	sunCenter = sunCenter - pos;
@@ -162,20 +167,31 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 	sunCenter = sunCenter / sunDist;
 	sunRadius = sunRadius / sunDist;
 
-	planetCenter = planetCenter - pos;
+    for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
 
-    float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
-    // unless planet and sun are in the same direction, there can't be any eclipse.
-    if ( t < 0.0 ) return 0.0;
+	    vec3 planetCenter = planetCenters[idx];
+		float planetRadius = planetRadii[idx];
 
-	planetCenter = t * planetCenter;
-	planetRadius = t * planetRadius;
+        if (planetRadius != 0.0 ) {
 
-	float dist = length( sunCenter - planetCenter );
+			 planetCenter -= pos;
 
-    return overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
+	        float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
+    	    // unless planet and sun are in the same direction, there can't be any eclipse.
+        	if ( t < 0.0 ) return 0.0;
+
+			planetCenter = t * planetCenter;
+			planetRadius *= t;
+
+			float dist = length( sunCenter - planetCenter );
+
+		    eclipsed += overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
+		}
+	}
+	return eclipsed;
 
 }
+#endif
 
 // Height of center of disk is r0
 float getDiskComScalar( float r0 ) {
@@ -272,9 +288,13 @@ IncidentLight directLight;
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
+#if (NUM_SHADOW_PLANETS == 0)
+        lightFraction = 1.0;
+#else
         lightFraction = 1.0 - proportionEclipsed( geometry.position,
                                            pointLight.position, sunRadius,
-                                           planetCenter, planetRadius);
+                                           planetCenters, planetRadii);
+#endif
 		// The division is a hack because I haven't figured out why things come out
 		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
         pointLight.color *= lightFraction / brightnessFactor;
@@ -286,7 +306,7 @@ IncidentLight directLight;
             sunRadius,
             com );
 
-        //pointLight.color *= proportion;
+        pointLight.color *= proportion;
         pointLight.position = com;
 
 		//getPointDirectLightIrradianceWithPos(
@@ -462,8 +482,8 @@ function createRingMaterial( map, alphaMap, color ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenter: { value: new THREE.Vector3() },
-			planetRadius: { value: 0.0 },
+			planetCenters: { type: 'v3v', value: [] },
+			planetRadii: { type: 'fv', value: [] },
 			brightnessFactor: { value: 1.0 }, // fudge factor because things come out too bright.
 		}
 	] );
@@ -477,6 +497,7 @@ function createRingMaterial( map, alphaMap, color ) {
 		USE_ALPHAMAP: '',
 		DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
+		NUM_SHADOW_PLANETS: 0,
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
@@ -834,6 +855,7 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 		USE_MAP: '',
 		DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
+		NUM_SHADOW_PLANETS: 0,
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
@@ -857,7 +879,7 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 
 }
 
-function createShadowedPlanetMaterial( map, color ) {
+function createShadowedPlanetMaterial( map, color, num_shadows ) {
 
 	let uniforms = THREE.UniformsUtils.merge( [
 		THREE.UniformsLib.specularmap,
@@ -882,14 +904,14 @@ function createShadowedPlanetMaterial( map, color ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenter: { value: new THREE.Vector3() },
-			planetRadius: { value: 0.0 },
+			planetCenters: { type: 'v3v', value: [] },
+			planetRadii: { type: 'fv', value: [] },
 			brightnessFactor: { value: 3.0 }, // fudge factor because things come out too bright.
 
 			// shineback uniforms
-			planetColor: { value: color },
-			shadowingEclipsed: 0.0,
-			sunIntensity: 1.0,
+			//planetColor: { value: color },
+			//shadowingEclipsed: 0.0,
+			//sunIntensity: 1.0,
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;
@@ -899,7 +921,8 @@ function createShadowedPlanetMaterial( map, color ) {
 		USE_MAP: '',
 		//DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
-		SHINE_BACK: '',
+		NUM_SHADOW_PLANETS: '' + ( num_shadows || 0 ),
+		//   SHINE_BACK: '',
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',

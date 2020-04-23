@@ -681,11 +681,10 @@ class DecoratedPlanet {
 					self.mesh.getWorldPosition( planetWorldPosition );
 					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.mesh.getWorldScale( planetWorldScale );
-					material.uniforms.planetCenter.value.copy( planetWorldPosition );
+					material.uniforms.planetCenters.value = [ planetWorldPosition ];
 					// Scale assumed same in all directions, though it actually isn't.
 					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
-					material.uniforms.planetRadius.value
-						= planetRadius;
+					material.uniforms.planetRadii.value	= [ planetRadius ];
 
 					if ( planets.sun && planets.sun.mesh ) {
 
@@ -758,25 +757,28 @@ class DecoratedPlanet {
 	addShadowedPlanetMesh( textureData ) {
 
 		let map = loadedTextures[ textureData.path ];
+		let shadowNames = textureData.shadowingPlanets || [];
+		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
+
+			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
+
+		}
 		let material = createShadowedPlanetMaterial(
 			map,
-			new THREE.Color( this.planet.color )
+			new THREE.Color( this.planet.color ),
+			shadowNames.length
 		);
-		let shadowName = ( textureData.shadowingPlanet || '' ).toLowerCase();;
 
 		this.mesh = new Mesh( planetGeom, material );
 		const self = this;
 
 		this.mesh.onBeforeRender = function () {
 
-
 			let worldPosition = new THREE.Vector3();
 			let worldScale = new THREE.Vector3();
-			let shadowingMeshWorldPosition = new THREE.Vector3();
-			let shadowingMeshViewPosition = new THREE.Vector3();
-			let shadowingMeshWorldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
+			let shadowingMeshWorldScale = new THREE.Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -786,65 +788,85 @@ class DecoratedPlanet {
 					self.mesh.getWorldScale( worldScale );
 
 					let sunMesh = planets.sun.mesh;
-					let shadowPlanet = planets[ shadowName ] || null;
-					let shadowingMesh = undefined;
+					let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
+					let shadowingMeshes = shadowPlanets.map( pl => pl ? pl.mesh : null );
+					let shadowingMeshWorldPositions = shadowingMeshes.map(
+						mesh => ( mesh ? mesh.getWorldPosition( new Vector3() ) : new Vector3() ) );
 					sunMesh.getWorldPosition( sunWorldPosition );
 					sunMesh.getWorldScale( sunWorldScale );
 
-					if ( shadowPlanet && shadowPlanet.mesh ) {
+					// If self is, say, Earth and it is magnified,
+					// proportionEclipsed will be high, and the
+					// reverse for Sun.  Do we want to undo scaling
+					// for this, too?
+					// I think the point here is to reduce backshine from
+					// the shadowing planet when it is partially eclipsed.
+					// *******************
+					// material.uniforms.shadowingEclipsed.type = 'fv';
+					// material.uniforms.shadowingEclipsed.value =
+					// 	shadowingMeshWorldPositions.map(
+					// 		function ( pos ) {
 
-						shadowingMesh = shadowPlanet.mesh;
-						shadowingMesh.getWorldPosition( shadowingMeshWorldPosition );
+					// 			if ( ! pos ) return 0.0;
+					// 			return Geometry.proportionEclipsed(
+					// 				pos,
+					// 				sunWorldPosition,
+					// 				sunWorldScale.x * sunMesh.geometry.parameters.radius,
+					// 				worldPosition,
+					// 				worldScale.x * self.mesh.geometry.parameters.radius
+					// 			);
 
-						// If self is, say, Earth and it is magnified,
-						// proportionEclipsed will be high, and the
-						// reverse for Sun.  Do we want to undo scaling
-						// for this, too?
-						// I think the point here is to reduce backshine from
-						// the shadowing planet when it is partially eclipsed.
-						material.uniforms.shadowingEclipsed.value =
-							Geometry.proportionEclipsed(
-								shadowingMeshWorldPosition,
-								sunWorldPosition,
-								sunWorldScale.x * sunMesh.geometry.parameters.radius,
-								worldPosition,
-								worldScale.x * self.mesh.geometry.parameters.radius
-							) || 0.0;
+					// 		}
+					// 	);
 
-						shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
-						shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-						shadowingMesh.getWorldScale( shadowingMeshWorldScale );
+					// shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
+					// shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+					// shadowingMesh.getWorldScale( shadowingMeshWorldScale );
 
-						material.uniforms.planetCenter.value.copy( shadowingMeshViewPosition );
-						material.uniforms.planetRadius.value
-							= shadowingMeshWorldScale.x
-							* shadowingMesh.geometry.parameters.radius;
+					material.uniforms.planetCenters.value = shadowingMeshWorldPositions.map(
+						function ( pos ) {
 
-					} else {
+							if ( ! pos ) return new Vector3();
+							let viewPos = pos.clone();
+							viewPos.applyMatrix4( camera.matrixWorldInverse );
+							return viewPos;
 
-						material.uniforms.shadowingEclipsed.value = 0.0;
-						material.uniforms.planetCenter.value.set( 0, 0, 0 );
-						material.uniforms.planetRadius.value = 0.0;
+						}
+					);
+					material.uniforms.planetRadii.value = shadowingMeshes.map(
+						function ( mesh ) {
 
-					}
+							if ( ! mesh ) return 0.0;
+							mesh.getWorldScale( shadowingMeshWorldScale );
+							return shadowingMeshWorldScale.x
+								* mesh.geometry.parameters.radius;
+
+						}
+					);
+
 					let viewer = Viewer.getViewer();
-					if ( shadowPlanet && viewer && viewer.homePlanet ) {
+					if ( viewer && viewer.homePlanet ) {
 
-						// we don't want the artificial radius
-						// boost from sunmoonmag or planetmag to
-						// increase the earthshine/moonshine
-						if ( self !== viewer.homePlanet
-							 && shadowPlanet !== viewer.homePlanet ) {
+						for ( let idx = 0; idx < shadowPlanets.length; idx ++ ) {
 
-							let planetmag = ssettings.get( 'planets', 'planetmag' );
-							material.uniforms.planetRadius.value /= planetmag;
+							// we don't want the artificial radius
+							// boost from sunmoonmag or planetmag to
+							// increase the earthshine/moonshine
+							let shadowPlanet = shadowPlanets[ idx ];
+							if ( self !== viewer.homePlanet
+								 && shadowPlanet !== viewer.homePlanet ) {
 
-						} else if ( self === viewer.homePlanet
-									&& ( shadowPlanet === planets.earth
-										 || shadowPlanet === planets.moon ) ) {
+								let planetmag = ssettings.get( 'planets', 'planetmag' );
+								material.uniforms.planetRadii.value[ idx ] /= planetmag;
 
-							let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-							material.uniforms.planetRadius.value /= sunmoonmag;
+							} else if ( self === viewer.homePlanet
+										&& ( shadowPlanet === planets.earth
+											 || shadowPlanet === planets.moon ) ) {
+
+								let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
+								material.uniforms.planetRadii.value[ idx ] /= sunmoonmag;
+
+							}
 
 						}
 
@@ -852,8 +874,8 @@ class DecoratedPlanet {
 
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
-					material.uniforms.sunIntensity.value
-						= ssettings.get( 'planets', 'sunbrightness' );
+					// material.uniforms.sunIntensity.value
+					//	= ssettings.get( 'planets', 'sunbrightness' );
 
 				}
 				material.uniformsNeedUpdate = true;
@@ -952,13 +974,13 @@ const textures = {
 		path: 'images/land_ocean_ice_cloud_2048.jpg',
 		rotationDegrees: 0,
 		albedoAdj: 0.33,
-		shadowingPlanet: 'Moon',
+		shadowingPlanets: [ 'Moon' ],
 	},
 	'Moon': {
 		path: 'images/moon_color.jpg',
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
-		shadowingPlanet: 'Earth',
+		shadowingPlanet: [ 'Earth' ],
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
