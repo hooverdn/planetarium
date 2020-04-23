@@ -671,10 +671,10 @@ class DecoratedPlanet {
 					self.mesh.getWorldPosition( planetWorldPosition );
 					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.mesh.getWorldScale( planetWorldScale );
-					material.uniforms.planetCenters.value = [ planetWorldPosition ];
+					material.uniforms.planetCenters.value[ 0 ].copy( planetWorldPosition );
 					// Scale assumed same in all directions, though it actually isn't.
 					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
-					material.uniforms.planetRadii.value	= [ planetRadius ];
+					material.uniforms.planetRadii.value[ 0 ] = planetRadius;
 
 					if ( planets.sun && planets.sun.mesh ) {
 
@@ -748,6 +748,9 @@ class DecoratedPlanet {
 
 		let map = loadedTextures[ textureData.path ];
 		let shadowNames = textureData.shadowingPlanets || [];
+		let sunMesh = planets.sun.mesh;
+		let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
+
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
 
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
@@ -777,11 +780,9 @@ class DecoratedPlanet {
 					self.mesh.getWorldPosition( worldPosition );
 					self.mesh.getWorldScale( worldScale );
 
-					let sunMesh = planets.sun.mesh;
-					let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
 					let shadowingMeshes = shadowPlanets.map( pl => pl ? pl.mesh : null );
 					let shadowingMeshWorldPositions = shadowingMeshes.map(
-						mesh => ( mesh ? mesh.getWorldPosition( new Vector3() ) : new Vector3() ) );
+						mesh => ( mesh ? mesh.getWorldPosition( new Vector3() ) : null ) );
 					sunMesh.getWorldPosition( sunWorldPosition );
 					sunMesh.getWorldScale( sunWorldScale );
 
@@ -813,26 +814,31 @@ class DecoratedPlanet {
 					// shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 					// shadowingMesh.getWorldScale( shadowingMeshWorldScale );
 
-					material.uniforms.planetCenters.value = shadowingMeshWorldPositions.map(
-						function ( pos ) {
+					let radii = material.uniforms.planetRadii.value;
+					for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
 
-							if ( ! pos ) return new Vector3();
-							let viewPos = pos.clone();
-							viewPos.applyMatrix4( camera.matrixWorldInverse );
-							return viewPos;
+						let ctr = material.uniforms.planetCenters.value[ idx ];
+						let pos = shadowingMeshWorldPositions[ idx ];
 
-						}
-					);
-					material.uniforms.planetRadii.value = shadowingMeshes.map(
-						function ( mesh ) {
+						if ( ! pos ) {
 
-							if ( ! mesh ) return 0.0;
+							ctr.set( 0, 0, 0 );
+							radii[ idx ] = 0.0;
+
+						} else {
+
+							ctr.copy( pos );
+							ctr.applyMatrix4( camera.matrixWorldInverse );
+
+							let mesh = shadowingMeshes[ idx ];
 							mesh.getWorldScale( shadowingMeshWorldScale );
-							return shadowingMeshWorldScale.x
+
+							radii[ idx ] = shadowingMeshWorldScale.x
 								* mesh.geometry.parameters.radius;
 
 						}
-					);
+
+					}
 
 					let viewer = Viewer.getViewer();
 					if ( viewer && viewer.homePlanet ) {
@@ -970,7 +976,7 @@ const textures = {
 		path: 'images/moon_color.jpg',
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
-		shadowingPlanet: [ 'Earth' ],
+		shadowingPlanets: [ 'Earth' ],
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',

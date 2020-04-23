@@ -1,4 +1,4 @@
-import { ShaderChunk } from 'three';
+import { ShaderChunk, Vector3 } from 'three';
 
 const vertexShader = ShaderChunk.meshphysical_vert;
 
@@ -18,7 +18,7 @@ uniform float roughness;
 uniform float metalness;
 uniform float opacity;
 uniform float sunRadius;
-#if (NUM_SHADOW_PLANETS > 0)
+#if NUM_SHADOW_PLANETS > 0
 	uniform vec3 planetCenters[NUM_SHADOW_PLANETS];
 	uniform float planetRadii[NUM_SHADOW_PLANETS];
 #endif
@@ -150,7 +150,7 @@ float overlap( in float r1, in float r2, in float dist ) {
 
 }
 
-#if (NUM_SHADOW_PLANETS > 0)
+#if NUM_SHADOW_PLANETS > 0
 // Find the proportion of the sun disk eclipsed by the planet disk.
 // We assume that the planet is much closer than the sun so that
 // the whole disk of the planet is closer and the proportion of overlap
@@ -288,7 +288,7 @@ IncidentLight directLight;
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
-#if (NUM_SHADOW_PLANETS == 0)
+#if NUM_SHADOW_PLANETS == 0
         lightFraction = 1.0;
 #else
         lightFraction = 1.0 - proportionEclipsed( geometry.position,
@@ -482,8 +482,8 @@ function createRingMaterial( map, alphaMap, color ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenters: { type: 'v3v', value: [] },
-			planetRadii: { type: 'fv', value: [] },
+			planetCenters: { type: 'v3v', value: [ new Vector3() ] },
+			planetRadii: { type: 'fv', value: [ 0.0 ] },
 			brightnessFactor: { value: 1.0 }, // fudge factor because things come out too bright.
 		}
 	] );
@@ -497,7 +497,7 @@ function createRingMaterial( map, alphaMap, color ) {
 		USE_ALPHAMAP: '',
 		DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
-		NUM_SHADOW_PLANETS: 0,
+		NUM_SHADOW_PLANETS: '1',
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
@@ -879,6 +879,23 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 
 }
 
+function vec3Array( len ) {
+
+	let array = [];
+	for ( let idx = 0; idx < len; idx ++ ) {
+
+		array.push( new Vector3() );
+
+	}
+	return array;
+
+}
+function scalarArray( len ) {
+
+	return Array( len ).fill( 0 );
+
+}
+
 function createShadowedPlanetMaterial( map, color, num_shadows ) {
 
 	let uniforms = THREE.UniformsUtils.merge( [
@@ -904,8 +921,8 @@ function createShadowedPlanetMaterial( map, color, num_shadows ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenters: { type: 'v3v', value: [] },
-			planetRadii: { type: 'fv', value: [] },
+			planetCenters: { type: 'v3v', value: vec3Array( num_shadows ) },
+			planetRadii: { type: 'fv', value: scalarArray( num_shadows ) },
 			brightnessFactor: { value: 3.0 }, // fudge factor because things come out too bright.
 
 			// shineback uniforms
