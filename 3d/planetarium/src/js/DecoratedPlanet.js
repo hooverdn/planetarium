@@ -77,7 +77,7 @@ class DecoratedPlanet {
 	/**
 	 *  Is there a better way to get camera for position?
 	 */
-	constructor( properties, parent ) {
+	constructor( properties ) {
 
 		this.planet = new Planet( properties );
 		this.name = this.planet.getName();
@@ -97,19 +97,9 @@ class DecoratedPlanet {
 		this.posGroup.name = this.name + '_position_group';
 		this.posGroup.add( this.group );
 
-		this.createPlanetMesh();
-
 		this.spherical = new Spherical();
 
 		this.meanDistance = this.planet.meanDistance * unit;
-
-		this.updateRadius();
-
-		if ( parent ) {
-
-			this.setParent( parent );
-
-		}
 
 	}
 
@@ -1083,16 +1073,38 @@ DecoratedPlanet.loadTextures = function ( next ) {
 
 DecoratedPlanet.init = function ( parent ) {
 
-	planets.mercury = new DecoratedPlanet( planetInfo.mercury, parent );
-	planets.venus = new DecoratedPlanet( planetInfo.venus, parent );
-	planets.earth = new DecoratedPlanet( planetInfo.earth, parent );
-	planets.mars = new DecoratedPlanet( planetInfo.mars, parent );
-	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter, parent );
-	planets.saturn = new DecoratedPlanet( planetInfo.saturn, parent );
-	planets.uranus = new DecoratedPlanet( planetInfo.uranus, parent );
-	planets.neptune = new DecoratedPlanet( planetInfo.neptune, parent );
-	planets.sun = new DecoratedPlanet( planetInfo.sun, parent );
-	planets.moon = new DecoratedPlanet( planetInfo.moon, parent );
+	planets.mercury = new DecoratedPlanet( planetInfo.mercury );
+	planets.venus = new DecoratedPlanet( planetInfo.venus );
+	planets.earth = new DecoratedPlanet( planetInfo.earth );
+	planets.mars = new DecoratedPlanet( planetInfo.mars );
+	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter );
+	planets.saturn = new DecoratedPlanet( planetInfo.saturn );
+	planets.uranus = new DecoratedPlanet( planetInfo.uranus );
+	planets.neptune = new DecoratedPlanet( planetInfo.neptune );
+	planets.sun = new DecoratedPlanet( planetInfo.sun );
+	planets.moon = new DecoratedPlanet( planetInfo.moon );
+
+	planets.sun.createPlanetMesh();
+	planets.moon.createPlanetMesh();
+	planets.mercury.createPlanetMesh();
+	planets.venus.createPlanetMesh();
+	planets.earth.createPlanetMesh();
+	planets.mars.createPlanetMesh();
+	planets.jupiter.createPlanetMesh();
+	planets.saturn.createPlanetMesh();
+	planets.uranus.createPlanetMesh();
+	planets.neptune.createPlanetMesh();
+
+	planets.sun.setParent( parent );
+	planets.moon.setParent( parent );
+	planets.mercury.setParent( parent );
+	planets.venus.setParent( parent );
+	planets.earth.setParent( parent );
+	planets.mars.setParent( parent );
+	planets.jupiter.setParent( parent );
+	planets.saturn.setParent( parent );
+	planets.uranus.setParent( parent );
+	planets.neptune.setParent( parent );
 
 	planetMeshes.push( planets.sun.mesh );
 	planetMeshes.push( planets.mercury.mesh );
