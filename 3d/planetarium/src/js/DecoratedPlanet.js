@@ -42,11 +42,8 @@ import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
-import {
-	createRingMaterial,
-	createRingedPlanetMaterial,
-	createShadowedPlanetMaterial,
-} from './RingedPlanet.js';
+import MaterialBuilder from './MaterialBuilder.js';
+
 import Geometry from './Geometry.js';
 
 const sind = Utils.sind;
@@ -625,12 +622,20 @@ class DecoratedPlanet {
 	addRingedPlanetMeshes( textureData ) {
 
 		const self = this;
+
 		// already checked that we have rings
 		const rings = textureData.rings;
 
 		let ringMap = loadedTextures[ rings.map ];
 		let ringAlphaMap = loadedTextures[ rings.alphaMap ];
-		let ringMaterial = createRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ) );
+		let builder = new MaterialBuilder();
+		builder.setRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0 );
+		builder.addShadowPlanets( 1 );
+		let ringMaterial = builder.build();
+		// createRingMaterial(
+		// 	ringMap, ringAlphaMap, new Color( 0xffffff ),
+		// 	shadowNames.length + 1
+		// );
 
 		const ringGeom = new RingBufferGeometry(
 			self.planet.rings.innerRadius * unit,
@@ -671,10 +676,10 @@ class DecoratedPlanet {
 					self.mesh.getWorldPosition( planetWorldPosition );
 					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.mesh.getWorldScale( planetWorldScale );
-					material.uniforms.planetCenters.value[ 0 ].copy( planetWorldPosition );
+					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
 					// Scale assumed same in all directions, though it actually isn't.
 					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
-					material.uniforms.planetRadii.value[ 0 ] = planetRadius;
+					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
 
 					if ( planets.sun && planets.sun.mesh ) {
 
@@ -696,11 +701,11 @@ class DecoratedPlanet {
 
 		let map = loadedTextures[ textureData.path ];
 
-		let material = createRingedPlanetMaterial(
-			map,
-			new Color( 0xffffff ),
-			ringAlphaMap
-		);
+		builder = new MaterialBuilder();
+		builder.addMap( map, new Color( 0xffffff ) );
+		builder.addRing( ringAlphaMap );
+		let material = builder.build();
+
 		this.mesh = new Mesh( planetGeom, material );
 		this.mesh.onBeforeRender = function () {
 
@@ -715,23 +720,31 @@ class DecoratedPlanet {
 					self.ringMesh.getWorldPosition( ringMeshViewPosition );
 					ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 					self.ringMesh.getWorldScale( ringMeshWorldScale );
-					material.uniforms.planetCenter.value.copy( ringMeshViewPosition );
+					material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 					material.uniforms.ringInnerRadius.value
 						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
 					material.uniforms.ringOuterRadius.value
 						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
 
+					self.ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
+					material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
+					// Subtract position because ringNormal is a direction.
+					tmp.setFromMatrixPosition( camera.matrixWorldInverse );
+					material.uniforms.ringNormal.value.sub( tmp );
+
 				}
 
+				/*
 				if ( self.northPole ) {
 
-					material.uniforms.planetNorthPole.value.setFromSpherical( self.northPole );
-					material.uniforms.planetNorthPole.value.applyMatrix4( camera.matrixWorldInverse );
+					material.uniforms.ringNormal.value.setFromSpherical( self.northPole );
+					material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
 					// Subtract position because north pole is a direction.
 					tmp.setFromMatrixPosition( camera.matrixWorldInverse );
-					material.uniforms.planetNorthPole.value.sub( tmp );
+					material.uniforms.ringNormal.value.sub( tmp );
 
 				}
+				*/
 				material.uniformsNeedUpdate = true;
 
 			};
@@ -748,19 +761,28 @@ class DecoratedPlanet {
 
 		let map = loadedTextures[ textureData.path ];
 		let shadowNames = textureData.shadowingPlanets || [];
+		shadowNames = shadowNames.map( nm => nm.toLowerCase() );
 		let sunMesh = planets.sun.mesh;
 		let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
+		let shinebackName = textureData.shinebackPlanet || '';
+		let shinebackPlanet = planets[ shinebackName.toLowerCase() ];
 
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
 
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
-		let material = createShadowedPlanetMaterial(
-			map,
-			new THREE.Color( this.planet.color ),
-			shadowNames.length
-		);
+		let builder = new MaterialBuilder();
+		builder.addMap( map, new THREE.Color( this.planet.color ) );
+		builder.addShadowPlanets( shadowNames.length );
+		if ( shinebackPlanet ) builder.setShineback( shinebackPlanet.planet.color );
+		if ( loadedTextures[ textureData.normal ] ) {
+
+			builder.addNormalMap( loadedTextures[ textureData.normal ] );
+
+		}
+
+		let material = builder.build();
 
 		this.mesh = new Mesh( planetGeom, material );
 		const self = this;
@@ -771,7 +793,7 @@ class DecoratedPlanet {
 			let worldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
-			let shadowingMeshWorldScale = new THREE.Vector3();
+			let shinebackCenter = new THREE.Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -790,51 +812,50 @@ class DecoratedPlanet {
 					// proportionEclipsed will be high, and the
 					// reverse for Sun.  Do we want to undo scaling
 					// for this, too?
-					// I think the point here is to reduce backshine from
+					// I think the point here is to reduce shineback from
 					// the shadowing planet when it is partially eclipsed.
-					// *******************
-					// material.uniforms.shadowingEclipsed.type = 'fv';
-					// material.uniforms.shadowingEclipsed.value =
-					// 	shadowingMeshWorldPositions.map(
-					// 		function ( pos ) {
+					if ( shinebackPlanet ) {
 
-					// 			if ( ! pos ) return 0.0;
-					// 			return Geometry.proportionEclipsed(
-					// 				pos,
-					// 				sunWorldPosition,
-					// 				sunWorldScale.x * sunMesh.geometry.parameters.radius,
-					// 				worldPosition,
-					// 				worldScale.x * self.mesh.geometry.parameters.radius
-					// 			);
+						shinebackPlanet.getWorldPosition( shinebackCenter );
+						let proportionEclipsed =
+							Geometry.proportionEclipsed(
+								shinebackCenter,
+								sunWorldPosition,
+								sunWorldScale.x * sunMesh.geometry.parameters.radius,
+								worldPosition,
+								worldScale.x * self.mesh.geometry.parameters.radius
+							);
+						material.uniforms.shinebackEclipsed.value = proportionEclipsed;
 
-					// 		}
-					// 	);
+						shinebackCenter.applyMatrix4( camera.matrixWorldInverse );
+						shinebackPlanet.mesh.getWorldScale( worldScale );
 
-					// shadowingMeshViewPosition.copy( shadowingMeshWorldPosition );
-					// shadowingMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-					// shadowingMesh.getWorldScale( shadowingMeshWorldScale );
+					}
+					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
 
-					let radii = material.uniforms.planetRadii.value;
-					for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
+						let radii = material.uniforms.sPlanetRadii.value;
+						for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
 
-						let ctr = material.uniforms.planetCenters.value[ idx ];
-						let pos = shadowingMeshWorldPositions[ idx ];
+							let ctr = material.uniforms.sPlanetCenters.value[ idx ];
+							let pos = shadowingMeshWorldPositions[ idx ];
 
-						if ( ! pos ) {
+							if ( ! pos ) {
 
-							ctr.set( 0, 0, 0 );
-							radii[ idx ] = 0.0;
+								ctr.set( 0, 0, 0 );
+								radii[ idx ] = 0.0;
 
-						} else {
+							} else {
 
-							ctr.copy( pos );
-							ctr.applyMatrix4( camera.matrixWorldInverse );
+								ctr.copy( pos );
+								ctr.applyMatrix4( camera.matrixWorldInverse );
 
-							let mesh = shadowingMeshes[ idx ];
-							mesh.getWorldScale( shadowingMeshWorldScale );
+								let mesh = shadowingMeshes[ idx ];
+								mesh.getWorldScale( worldScale );
 
-							radii[ idx ] = shadowingMeshWorldScale.x
-								* mesh.geometry.parameters.radius;
+								radii[ idx ] = worldScale.x
+									* mesh.geometry.parameters.radius;
+
+							}
 
 						}
 
@@ -853,14 +874,14 @@ class DecoratedPlanet {
 								 && shadowPlanet !== viewer.homePlanet ) {
 
 								let planetmag = ssettings.get( 'planets', 'planetmag' );
-								material.uniforms.planetRadii.value[ idx ] /= planetmag;
+								material.uniforms.sPlanetRadii.value[ idx ] /= planetmag;
 
 							} else if ( self === viewer.homePlanet
 										&& ( shadowPlanet === planets.earth
 											 || shadowPlanet === planets.moon ) ) {
 
 								let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-								material.uniforms.planetRadii.value[ idx ] /= sunmoonmag;
+								material.uniforms.sPlanetRadii.value[ idx ] /= sunmoonmag;
 
 							}
 
@@ -870,8 +891,12 @@ class DecoratedPlanet {
 
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
-					// material.uniforms.sunIntensity.value
-					//	= ssettings.get( 'planets', 'sunbrightness' );
+					if ( shinebackPlanet ) {
+
+						material.uniforms.sunIntensity.value
+							= ssettings.get( 'planets', 'sunbrightness' );
+
+					}
 
 				}
 				material.uniformsNeedUpdate = true;
@@ -971,12 +996,14 @@ const textures = {
 		rotationDegrees: 0,
 		albedoAdj: 0.33,
 		shadowingPlanets: [ 'Moon' ],
+		shinebackPlanet: 'Moon',
 	},
 	'Moon': {
 		path: 'images/moon_color.jpg',
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
 		shadowingPlanets: [ 'Earth' ],
+		shinebackPlanet: 'Earth',
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',

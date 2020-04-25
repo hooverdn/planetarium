@@ -280,7 +280,7 @@ const planetInfo = {
 		polarRadius: 6356.752,
 		eqRadius: 6378.137,
 		meanDistance: 149.6, // millions of km
-		color: 0x151d65, //0x6b7084,               color in hex; est. albedo 0.30
+		color: 0x151d65, //0x6b7084, color in hex; est. albedo 0.30
 		bondAlbedo: 0.306,
 		// orbital elements undefined
 		// rotation
