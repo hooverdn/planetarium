@@ -359,8 +359,8 @@ IncidentLight directLight;
             sunRadius,
             com );
 
-        //pointLight.color *= proportion;
-        //pointLight.position = com;
+        pointLight.color *= proportion;
+        pointLight.position = com;
 
 #ifdef HAS_RINGS
         lightFraction = computeLightFraction(ringNormal, ringCenter, geometry.position,
