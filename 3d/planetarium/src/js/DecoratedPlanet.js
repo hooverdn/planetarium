@@ -523,6 +523,29 @@ class DecoratedPlanet {
 	}
 
 	/**
+	 *  Return the amount that the planet is magnified according to
+	 *  the Planets section of the Control Panel, as determined by
+	 *  which planet it is and what the home planet is.
+	 */
+	getPlanetMagnification() {
+
+		let homePlanet = Viewer.getViewer().homePlanet;
+
+		if ( this === homePlanet ) return 1.0;
+
+		if ( this === planets.sun
+			 || ( this === planets.moon && homePlanet === planets.earth )
+			 || ( this === planets.earth && homePlanet === planets.moon ) ) {
+
+			return ssettings.get( 'planets', 'sunmoonmag' );
+
+		}
+
+		return ssettings.get( 'planets', 'planetmag' );
+
+	}
+
+	/**
 	 *  Return a data string showing name, RA, declination, and
 	 *  distance of this planet from <code>fromPosition</code>, which
 	 *  is probably the location of the camera.
@@ -793,7 +816,6 @@ class DecoratedPlanet {
 			let worldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
-			let shinebackCenter = new THREE.Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -816,6 +838,7 @@ class DecoratedPlanet {
 					// the shadowing planet when it is partially eclipsed.
 					if ( shinebackPlanet ) {
 
+						let shinebackCenter = material.uniforms.shinebackCenter.value;
 						shinebackPlanet.getWorldPosition( shinebackCenter );
 						let proportionEclipsed =
 							Geometry.proportionEclipsed(
@@ -829,6 +852,12 @@ class DecoratedPlanet {
 
 						shinebackCenter.applyMatrix4( camera.matrixWorldInverse );
 						shinebackPlanet.mesh.getWorldScale( worldScale );
+
+						material.uniforms.shinebackRadius.value =
+							worldScale.x * shinebackPlanet.mesh.geometry.parameters.radius / shinebackPlanet.getPlanetMagnification();
+
+						material.uniforms.sunIntensity.value
+							= ssettings.get( 'planets', 'sunbrightness' );
 
 					}
 					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
@@ -861,45 +890,11 @@ class DecoratedPlanet {
 
 					}
 
-					let viewer = Viewer.getViewer();
-					if ( viewer && viewer.homePlanet ) {
-
-						for ( let idx = 0; idx < shadowPlanets.length; idx ++ ) {
-
-							// we don't want the artificial radius
-							// boost from sunmoonmag or planetmag to
-							// increase the earthshine/moonshine
-							let shadowPlanet = shadowPlanets[ idx ];
-							if ( self !== viewer.homePlanet
-								 && shadowPlanet !== viewer.homePlanet ) {
-
-								let planetmag = ssettings.get( 'planets', 'planetmag' );
-								material.uniforms.sPlanetRadii.value[ idx ] /= planetmag;
-
-							} else if ( self === viewer.homePlanet
-										&& ( shadowPlanet === planets.earth
-											 || shadowPlanet === planets.moon ) ) {
-
-								let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-								material.uniforms.sPlanetRadii.value[ idx ] /= sunmoonmag;
-
-							}
-
-						}
-
-					}
-
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
-					if ( shinebackPlanet ) {
-
-						material.uniforms.sunIntensity.value
-							= ssettings.get( 'planets', 'sunbrightness' );
-
-					}
+					material.uniformsNeedUpdate = true;
 
 				}
-				material.uniformsNeedUpdate = true;
 
 			};
 

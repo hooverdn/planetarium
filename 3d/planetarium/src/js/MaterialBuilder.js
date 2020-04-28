@@ -21,7 +21,7 @@ uniform float sunRadius;
 #if NUM_SHADOW_PLANETS > 0
 	uniform vec3 sPlanetCenters[NUM_SHADOW_PLANETS];
 	uniform float sPlanetRadii[NUM_SHADOW_PLANETS];
-#endif
+#endif // NUM_SHADOW_PLANETS > 0
 #ifdef HAS_RINGS
 	uniform vec3 ringNormal;
 	uniform vec3 ringCenter;
@@ -384,30 +384,36 @@ IncidentLight directLight;
 		#endif
 
 		RE_Direct( directLight, geometry, material, reflectedLight );
-
-#ifdef SHINE_BACK
-	    // Treat "shineback" from a planet as a pointlight from
-		// the center of that planet.
-		vec3 toPlanet = shinebackCenter - geometry.position;
-		float planetDist = length( toPlanet );
-		vec3 toSun = pointLight.position - geometry.position;
-		float sunDist = length( toSun );
-
-		float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
-    	pointLight.position = shinebackCenter;
-		// The 50M is a fudge factor to make old-moon-in-the-new-moon's-arms
-		// look about right.  The Earth equivalent is barely visible.
-		// We assume default sunIntensity of 3.0.
-	    pointLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
-						   shinebackRadius * shinebackRadius * sunIntensity * 50000000.0;
-	    pointLight.distance = 0.0;
-    	pointLight.decay = 1.0;
-		getPointDirectLightIrradiance( pointLight, geometry, directLight );
-		RE_Direct( directLight, geometry, material, reflectedLight );
-#endif // SHINE_BACK
 	}
 
-#endif
+#ifdef SHINE_BACK
+
+    // Treat "shineback" from a planet as a pointlight from
+	// the center of that planet.
+
+	PointLight shinebackLight;
+
+	vec3 toPlanet = shinebackCenter - geometry.position;
+	float planetDist = length( toPlanet );
+	vec3 toSun = pointLight.position - geometry.position;
+	float sunDist = length( toSun );
+
+	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
+   	shinebackLight.position = shinebackCenter;
+
+	// The 40M is a fudge factor to make old-moon-in-the-new-moon's-arms
+	// look about right.  The Earth equivalent is barely visible.
+	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
+	 				   shinebackRadius * shinebackRadius * sunIntensity * 40000000.0;
+    // PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
+    shinebackLight.distance = 0.0;
+  	shinebackLight.decay = 1.0;
+	getPointDirectLightIrradiance( shinebackLight, geometry, directLight );
+	RE_Direct( directLight, geometry, material, reflectedLight );
+#endif // SHINE_BACK
+
+#endif // ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
+
 
 #if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
 
@@ -428,7 +434,7 @@ IncidentLight directLight;
 
 	}
 
-#endif
+#endif // ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
 
 #if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
 
@@ -449,7 +455,7 @@ IncidentLight directLight;
 
 	}
 
-#endif
+#endif // ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
 
 #if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )
 
