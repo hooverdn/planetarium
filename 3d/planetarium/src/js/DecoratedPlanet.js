@@ -626,13 +626,6 @@ class DecoratedPlanet {
 			this.mesh.planet = this;
 			this.group.add( this.mesh );
 			this.updateRadius();
-			return;
-
-		}
-
-		if ( this.textureData.rings ) {
-
-			this.addRingedPlanetMeshes( this.textureData );
 
 		} else {
 
@@ -642,7 +635,7 @@ class DecoratedPlanet {
 
 	}
 
-	addRingedPlanetMeshes( textureData ) {
+	addRingMesh( textureData ) {
 
 		const self = this;
 
@@ -722,63 +715,8 @@ class DecoratedPlanet {
 
 		this.group.add( self.ringMesh );
 
-		let map = loadedTextures[ textureData.path ];
-
-		builder = new MaterialBuilder();
-		builder.addMap( map, new Color( 0xffffff ) );
-		builder.addRing( ringAlphaMap );
-		let material = builder.build();
-
-		this.mesh = new Mesh( planetGeom, material );
-		this.mesh.onBeforeRender = function () {
-
-			let ringMeshViewPosition = new THREE.Vector3();
-			let ringMeshWorldScale = new THREE.Vector3();
-			let tmp = new THREE.Vector3();
-
-			return function ( renderer, scene, camera, geometry, material ) {
-
-				if ( self.ringMesh ) {
-
-					self.ringMesh.getWorldPosition( ringMeshViewPosition );
-					ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-					self.ringMesh.getWorldScale( ringMeshWorldScale );
-					material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
-					material.uniforms.ringInnerRadius.value
-						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
-					material.uniforms.ringOuterRadius.value
-						= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
-
-					self.ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
-					material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
-					// Subtract position because ringNormal is a direction.
-					tmp.setFromMatrixPosition( camera.matrixWorldInverse );
-					material.uniforms.ringNormal.value.sub( tmp );
-
-				}
-
-				/*
-				if ( self.northPole ) {
-
-					material.uniforms.ringNormal.value.setFromSpherical( self.northPole );
-					material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
-					// Subtract position because north pole is a direction.
-					tmp.setFromMatrixPosition( camera.matrixWorldInverse );
-					material.uniforms.ringNormal.value.sub( tmp );
-
-				}
-				*/
-				material.uniformsNeedUpdate = true;
-
-			};
-
-		}();
-
-		this.mesh.planet = this;
-		this.group.add( this.mesh );
-		this.updateRadius();
-
 	}
+
 
 	addShadowedPlanetMesh( textureData ) {
 
@@ -805,6 +743,12 @@ class DecoratedPlanet {
 
 		}
 
+		if ( textureData.rings ) {
+
+			this.addRingMesh( textureData );
+			builder.addRing( loadedTextures[ textureData.rings.alphaMap ] );
+
+		}
 		let material = builder.build();
 
 		this.mesh = new Mesh( planetGeom, material );
@@ -816,6 +760,11 @@ class DecoratedPlanet {
 			let worldScale = new THREE.Vector3();
 			let sunWorldPosition = new THREE.Vector3();
 			let sunWorldScale = new THREE.Vector3();
+
+			let ringMeshViewPosition = new THREE.Vector3();
+			let ringMeshWorldScale = new THREE.Vector3();
+			let tmp = new THREE.Vector3();
+
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -892,6 +841,26 @@ class DecoratedPlanet {
 
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+					if ( self.ringMesh ) {
+
+						self.ringMesh.getWorldPosition( ringMeshViewPosition );
+						ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+						self.ringMesh.getWorldScale( ringMeshWorldScale );
+						material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
+						material.uniforms.ringInnerRadius.value
+							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+						material.uniforms.ringOuterRadius.value
+							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+
+						self.ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
+						material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
+						// Subtract position because ringNormal is a direction.
+						tmp.setFromMatrixPosition( camera.matrixWorldInverse );
+						material.uniforms.ringNormal.value.sub( tmp );
+
+					}
+
 					material.uniformsNeedUpdate = true;
 
 				}

@@ -19,8 +19,8 @@ uniform float metalness;
 uniform float opacity;
 uniform float sunRadius;
 #if NUM_SHADOW_PLANETS > 0
-	uniform vec3 planetCenters[NUM_SHADOW_PLANETS];
-	uniform float planetRadii[NUM_SHADOW_PLANETS];
+	uniform vec3 sPlanetCenters[NUM_SHADOW_PLANETS];
+	uniform float sPlanetRadii[NUM_SHADOW_PLANETS];
 #endif
 uniform float brightnessFactor;
 float lightFraction;
@@ -293,7 +293,7 @@ IncidentLight directLight;
 #else
         lightFraction = 1.0 - proportionEclipsed( geometry.position,
                                            pointLight.position, sunRadius,
-                                           planetCenters, planetRadii);
+                                           sPlanetCenters, sPlanetRadii);
 #endif
 		// The division is a hack because I haven't figured out why things come out
 		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
@@ -456,7 +456,7 @@ IncidentLight directLight;
 `;
 
 
-function createRingMaterial( map, alphaMap, color ) {
+function createRingMaterial( map, alphaMap, color, num_shadows ) {
 
 	let uniforms = THREE.UniformsUtils.merge( [
 		THREE.UniformsLib.specularmap,
@@ -482,9 +482,9 @@ function createRingMaterial( map, alphaMap, color ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenters: { type: 'v3v', value: [ new Vector3() ] },
-			planetRadii: { type: 'fv', value: [ 0.0 ] },
-			brightnessFactor: { value: 1.0 }, // fudge factor because things come out too bright.
+			sPlanetCenters: { type: 'v3v', value: vec3Array( num_shadows ) },
+			sPlanetRadii: { type: 'fv', value: scalarArray( num_shadows ) },
+			brightnessFactor: { value: 5.0 }, // fudge factor because things come out too bright.
 		}
 	] );
 	uniforms.map.value.needsUpdate = true;
@@ -497,7 +497,7 @@ function createRingMaterial( map, alphaMap, color ) {
 		USE_ALPHAMAP: '',
 		DISTANCE: '',
 		NUM_POINT_LIGHTS: '1',
-		NUM_SHADOW_PLANETS: '1',
+		NUM_SHADOW_PLANETS: '' + num_shadows,
 		//FLAT_SHADED: '',
 		//PHYSICAL: '',
 		//TRANSPARENCY: '',
@@ -539,8 +539,8 @@ uniform vec3 emissive;
 uniform float roughness;
 uniform float metalness;
 uniform float opacity;
-uniform vec3 planetNorthPole;
-uniform vec3 planetCenter;
+uniform vec3 ringNormal;
+uniform vec3 ringCenter;
 uniform float ringInnerRadius;
 uniform float ringOuterRadius;
 uniform sampler2D ringAlphaMap;
@@ -627,10 +627,10 @@ vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 
 }
 
-float computeLightFraction( in vec3 pole, in vec3 center, in vec3 pos, in vec3 lightPos,
+float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos,
                      float ringInner, float ringOuter ) {
 
-    vec3 intersection = linePlaneIntersection( pole, center, pos, lightPos );
+    vec3 intersection = linePlaneIntersection( normal, center, pos, lightPos );
     float radius = length( intersection );
     if ( radius < ringInner || radius > ringOuter ) return 1.0;
     float u = ( radius - ringInner ) / ( ringOuter - ringInner );
@@ -688,7 +688,7 @@ IncidentLight directLight;
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
-        lightFraction = computeLightFraction(planetNorthPole, planetCenter, geometry.position,
+        lightFraction = computeLightFraction(ringNormal, ringCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
 		// The division is a hack because I haven't figured out why things come out
 		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
@@ -831,17 +831,17 @@ function createRingedPlanetMaterial( map, color, ringAlphaMap, normalMap ) {
 		THREE.UniformsLib.lights,
 		{
 			map: { value: map },
-			ringAlphaMap: { value: ringAlphaMap },
 			color: { value: new THREE.Color( 0 ) }, //color },
 			emissive: { value: new THREE.Color( 0x000000 ) },
 			diffuse: { value: new THREE.Color( 0xffffff ) },
-			transparent: true,
+			//transparent: true,
 			opacity: { value: 1.0 },
 			roughness: { value: 1.0 },
 			metalness: { value: 0.5 },
 			uvTransform: { value: new THREE.Matrix3() },
-			planetCenter: { value: new THREE.Vector3() },
-			planetNorthPole: { value: new THREE.Vector3() },
+			ringCenter: { value: new THREE.Vector3() },
+			ringNormal: { value: new THREE.Vector3() },
+			ringAlphaMap: { value: ringAlphaMap },
 			ringInnerRadius: { value: 1.0 },
 			ringOuterRadius: { value: 1.0 },
 		}
@@ -921,8 +921,8 @@ function createShadowedPlanetMaterial( map, color, num_shadows ) {
 			metalness: { value: 0.0 },
 			uvTransform: { value: new THREE.Matrix3() },
 			sunRadius: { value: 0.0 },
-			planetCenters: { type: 'v3v', value: vec3Array( num_shadows ) },
-			planetRadii: { type: 'fv', value: scalarArray( num_shadows ) },
+			sPlanetCenters: { type: 'v3v', value: vec3Array( num_shadows ) },
+			sPlanetRadii: { type: 'fv', value: scalarArray( num_shadows ) },
 			brightnessFactor: { value: 3.0 }, // fudge factor because things come out too bright.
 
 			// shineback uniforms
@@ -953,7 +953,7 @@ function createShadowedPlanetMaterial( map, color, num_shadows ) {
 		uniforms: uniforms,
 		side: THREE.FrontSide,
 		lights: true,
-		transparent: true,
+		//transparent: true,
 		opacity: 1.0,
 
 		vertexShader: vertexShader,
