@@ -32,6 +32,7 @@ fs.mkdirs( destDir, function ( err ) {
 							'stargazing-tutorial.html',
 							'spacetravel-tutorial.html', 'three-tours.html',
 							'eclipse-earth.html', 'eclipse-moon.html',
+							'mercury-perihelion-sunset.html',
 							'controlpanel-tutorial.html',
 							'requirements.html',
 							'technical.html',
@@ -49,8 +50,10 @@ fs.mkdirs( destDir, function ( err ) {
 								   'neptunemap.jpg', 'canismajor.png',
 								   'dogtooth-55-50.png' ],
 		'3d/planetarium/videos': [ 
-								   'three-tours.mp4', 'three-tours.webm',
-								 ],
+			'three-tours.mp4',
+			'three-tours.webm',
+			'mercury-settings.png',
+		],
 		'3d/planetarium/videos/controlpanel-tutorial': [
 			'1-basics.mp4',
 			'1-basics.webm',
