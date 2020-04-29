@@ -53,7 +53,7 @@ div.controls .heading {
     cursor: pointer;
 }
 
-.accordion.active, .accordion:hover {
+.accordion.active, .accordion:hover .accordion:focus {
     background-color: #a0a0ff;//mediumblue;
 }
 
@@ -69,7 +69,7 @@ div.controls .heading {
 	display: inline;
 }
 
-.option:active, .option:hover .optionnonblock:active, .optionnonblock:hover {
+.option:active, .option:hover .option:focus .optionnonblock:active, .optionnonblock:hover .optionnonblock:focus {
     background-color: #7070ff; //limegreen;
 }
 
@@ -103,6 +103,9 @@ input[type=button] {
 input[type=button]:hover {
   background-color: #8080ff;
 }
+input[type=button]:focus {
+  background-color: #8080ff;
+}
 input[type=button]:active {
   background-color: #5050ff;
 }
@@ -116,6 +119,10 @@ select {
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
+}
+
+select:focus {
+    background-color: #5050ff;
 }
 
 input[type="number"] {
@@ -160,6 +167,8 @@ input[type=range] {
 }
 input[type=range]:focus {
     outline: none;
+    background: #9090ff;
+    background-color: #9090ff;
 }
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
@@ -170,6 +179,10 @@ input[type=range]::-webkit-slider-runnable-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
+input[type=range]:focus::-webkit-slider-runnable-track {
+    background: #9030ff;
+}
+
 input[type=range]::-webkit-slider-thumb {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
     border: 1px solid #000000;
@@ -193,7 +206,10 @@ input[type=range]::-moz-range-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
-input[type=range]::-moz-range-thumb {
+input[type=range]:focus::-moz-range-track {
+    background-color: #9030ff;
+}
+}input[type=range]::-moz-range-thumb {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
     border: 1px solid #000000;
     height: 16px;
@@ -217,6 +233,24 @@ input[type=range]::-ms-fill-lower {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
 }
 input[type=range]::-ms-fill-upper {
+    background: #1010ff;
+    border: 0.2px solid #010101;
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+}
+input[type=range]input[type=range]::-ms-fill-lower {
+    background: #9030ff;
+}
+input[type=range]::-ms-fill-upper {
+    background: #9030ff;
+}
+::-ms-fill-lower {
+    background: #1010ff;
+    border: 0.2px solid #010101;
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+}
+input[type=range]:focus::-ms-fill-upper {
     background: #1010ff;
     border: 0.2px solid #010101;
     border-radius: 2.6px;
@@ -279,6 +313,10 @@ input[type=range]::-ms-thumb {
 .onscreen_controls input[type=button]:hover {
 	color: #aaa;
 	background-color: rgba(64,64,64);
+}
+.onscreen_controls input[type=button]:focus {
+	color: #aaa;
+	background-color: rgba(64,64,255);
 }
 .onscreen_controls input[type=button]:active {
 	color: #aaa;
@@ -357,6 +395,10 @@ input[type=range]::-ms-thumb {
 .onscreen_controls select:hover {
 	color: #aaa;
 	background-color: rgba(64,64,64);
+}
+.onscreen_controls select:focus {
+	color: #aaa;
+	background-color: rgba(64,64,255);
 }
 .onscreen_controls select:active {
 	color: #aaa;

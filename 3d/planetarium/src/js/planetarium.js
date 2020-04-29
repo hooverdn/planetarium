@@ -263,6 +263,7 @@ function init2( window ) {
 	if ( ! isMobile ) {
 
 		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
+		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
 
 	}
 	window.addEventListener( 'resize', onWindowResize );
@@ -677,6 +678,26 @@ function init2( window ) {
 
 		// Toggle context menu wherever we are.
 		contextMenu.listener( { x: pageX, y: pageY } );
+
+	}
+	function onDocumentKeyEvent( ev ) {
+
+		switch ( ev.code ) {
+
+		case 'Escape':
+
+			ev.preventDefault();
+			ev.stopPropagation();
+			// Toggle context menu wherever we are.
+			contextMenu.listener( { x: 20, y: 160 } );
+			break;
+
+		case 'KeyL':
+			// toggle labels
+			labelManager.nextDisplayMode();
+			break;
+
+		}
 
 	}
 

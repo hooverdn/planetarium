@@ -149,11 +149,6 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function init() {
 
-		if ( true || ! isMobile ) {
-
-			keyupListener();
-
-		}
 		let acc = document.getElementsByClassName( 'accordion' );
 		let i;
 
@@ -182,8 +177,36 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 			};
 
+			let keyHandler = function ( e ) {
+
+				// enter key
+				if ( e.code === 'Enter' ) {
+
+					event.stopPropagation();
+					event.preventDefault();
+
+					/* Toggle between adding and removing the "active" class,
+					   to highlight the button that controls the panel */
+					this.classList.toggle( 'active' );
+
+					/* Toggle between hiding and showing the active panel */
+					let panel = this.nextElementSibling;
+					if ( panel.style.display === 'block' ) {
+
+						panel.style.display = 'none';
+
+					} else {
+
+						panel.style.display = 'block';
+
+					}
+
+				}
+
+			};
 			acc[ i ].addEventListener( 'click', handler, { passive: false } );
 			acc[ i ].addEventListener( 'touchend', handler, { passive: false } );
+			acc[ i ].addEventListener( 'keyup', keyHandler, { passive: false } );
 
 		}
 
@@ -204,6 +227,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 			menu.addEventListener( 'mouseenter', onActivate, { passive: false } );
 		    menu.addEventListener( 'mouseleave', onDeactivate, { passive: false } );
 			menu.style.display = 'block';
+			menu.focus();
 
 		}
 
@@ -216,43 +240,6 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 		menu.removeEventListener( 'mouseleave', onDeactivate, { passive: false } );
 		onDeactivate();
 		//console.log( 'toggleMenuOff' );
-
-	}
-
-	// function clickListener() {
-
-	// 	document.addEventListener(
-
-	// 		'click',
-	// 		function ( e ) {
-
-	// 			let touches = e.changedTouches || e.touches;
-
-	// 			if ( touches && touches.length !== 1 ) return;
-
-	// 			//let clickeElIsLink = clickInsideElement( e, 'controls' );
-
-	// 			// if ( !clickeElIsLink && menuOn() ) {
-	// 			//     toggleMenuOff();
-	// 			//     e.preventDefault();
-	// 			//     e.stopPropagation();
-	// 			// }
-
-	// 		}, true );
-
-	// }
-
-	function keyupListener() {
-
-		window.onkeyup = function ( e ) {
-
-			if ( e.keyCode === 27 ) {
-
-				toggleMenuOff();
-
-			}
-
-		};
 
 	}
 
