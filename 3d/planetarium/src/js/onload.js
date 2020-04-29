@@ -163,6 +163,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'planet', 'change', () => SC.updateValue( 'location', 'planet' ) );
 
 		addListenerById( 'float', 'change', () => SC.updateBoolean( 'location', 'float' ) );
+		addListenerById( 'decimals', 'change', () => SC.updateValue( 'location', 'decimals' ) );
 
 		addListenerById( 'latitude-range', 'input',
 						 () => SC.updateNumber( 'location', 'latitude', 'range', 'number' ) );

@@ -48,6 +48,8 @@ let lastHours = undefined;
 let lastMinutes = undefined;
 let lastSeconds = undefined;
 
+let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
+
 function capitalize( str ) {
 
 	return str.charAt( 0 ).toUpperCase() + str.slice( 1 );
@@ -158,7 +160,7 @@ class SettingsControl {
 
 	static updateNumber( section, item, type1, type2 ) {
 
-		var input = document.getElementById( item + '-' + type1 );
+		let input = document.getElementById( item + '-' + type1 );
 
 		if ( input ) {
 
@@ -541,6 +543,17 @@ class SettingsControl {
 			document.getElementById( 'os-planet' ).value = value;
 			break;
 
+		case 'location-decimals':
+			let step = decimalsToStep[ value ];
+			document.getElementById( 'latitude-range' ).step = step;
+			document.getElementById( 'latitude-number' ).step = step;
+			document.getElementById( 'longitude-range' ).step = step;
+			document.getElementById( 'longitude-number' ).step = step;
+			document.getElementById( 'altitude-range' ).step = step;
+			document.getElementById( 'altitude-number' ).step = step;
+			ssettings.set( section, item, value );
+			break;
+
 		case 'view-tracking':
 			document.getElementById( 'tracking' ).value = value;
 			document.getElementById( 'os-tracking' ).value = value;
@@ -599,6 +612,18 @@ class SettingsControl {
 			}
 
 		}
+		if ( section === 'location' && item === 'decimals' ) {
+
+			let step = decimalsToStep[ value ];
+			document.getElementById( 'latitude-range' ).step = step;
+			document.getElementById( 'latitude-number' ).step = step;
+			document.getElementById( 'longitude-range' ).step = step;
+			document.getElementById( 'longitude-number' ).step = step;
+			document.getElementById( 'altitude-range' ).step = step;
+			document.getElementById( 'altitude-number' ).step = step;
+
+		}
+
 		return value;
 
 	}
@@ -823,6 +848,7 @@ class SettingsControl {
 
 		}
 
+		SettingsControl.setValue( 'location', 'decimals' );
 		SettingsControl.setNumber( 'location', 'latitude' );
 		SettingsControl.setNumber( 'location', 'longitude' );
 
