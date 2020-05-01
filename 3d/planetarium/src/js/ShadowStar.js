@@ -310,7 +310,7 @@ class ShadowStar {
 		let starLabel = this.label;
 		if ( starLabel ) {
 
-			starLabel.setVisible( visible, LabeledStar.labelGroup );
+			starLabel.setVisible( visible, LabeledStar.planetLabelGroup );
 
 		}
 

@@ -73,8 +73,8 @@ class Planet {
 
 		Object.assign( this, planetInfoItem );
 		this.radius = this.diamKM / ( 2 * AU );
-		this.eqRadius /= AU;
-		this.polarRadius /= AU;
+		this.eqRadius = this.eqRadius / AU || this.radius;
+		this.polarRadius = this.polarRadius / AU || this.radius;
 		this.meanDistance *= 1000000 / AU;
 		if ( this.rings ) {
 
@@ -192,15 +192,24 @@ class Planet {
 
 	getPosition( unixtime, pos ) {
 
-		this.keplerEclipticCoords( unixtime );
+		if ( this === planetObjects.barycenter ) {
 
-		if ( pos ) {
-
-			pos.copy( this.ecl );
+			planetObjects.jupiter.getPosition( unixtime, pos );
+			pos.multiplyScalar( 1 / ( 1 + 1047.348644 ) );
 
 		} else {
 
-			pos = this.ecl.clone();
+			this.keplerEclipticCoords( unixtime );
+
+			if ( pos ) {
+
+				pos.copy( this.ecl );
+
+			} else {
+
+				pos = this.ecl.clone();
+
+			}
 
 		}
 		return pos;
@@ -413,6 +422,28 @@ const planetInfo = {
 		rotationAtJ2000: 0,
 
 	},
+	barycenter: { // of solar system
+		pseudoplanet: true,
+		name: 'Barycenter',
+		diamKM: 1391400,
+		polarRadius: 695700,
+		eqRadius: 695700,
+		color: 0x00000000,
+		a_0: 0.0, a_dot: 0.0, // a
+		e_0: 0.04838624, e_dot: - 0.00013253, // e
+		i_0: 1.30439695, i_dot: - 0.00183714, // I
+		l_0: 34.39644051, l_dot: 3034.74612775, // L
+		obar_0: 14.72847983, obar_dot: 0.21252668, // omega_bar
+		oMega_0: 100.47390909, oMega_dot: 0.20469106, // Omega
+		b: - 0.00012452, // b
+		c: 0.06064060, // c
+		s: - 0.35635438, // s
+		f: 38.35125000, // f
+		luminosity: 0, // Joules/sec. = watts
+		rotationRate: 0,
+		rotationAtJ2000: 0,
+
+	},
 	moon: {
 		name: 'Moon',
 		diamKM: 3474,
@@ -428,22 +459,36 @@ const planetInfo = {
 		rotationRate: 360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
 		rotationAtJ2000: 210,
 	},
+	earth_moon: { // barycenter
+		pseudoplanet: true,
+		name: 'Earth-Moon',
+		diamKM: 12756, // diameter in km
+		meanDistance: 149.6, // millions of km
+		color: 0x6b7084, // color in hex; est. albedo 0.30
+		a_0: 1.00000261, a_dot: 0.00000562, // a
+		e_0: 0.01671123, e_dot: - 0.00004392, // e
+		i_0: - 0.00001531, i_dot: - 0.01294668, // I
+		l_0: 100.46457166, l_dot: 35999.37244981, // L
+		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
+		oMega_0: 0.0, oMega_dot: 0.0 // Omega
+	},
 
 };
 
-// Used internally to compute coords of earth and moon.
-let earth_moon = new Planet( {
-	name: 'Earth-Moon Barycenter',
-	diamKM: 12756, // diameter in km
-	meanDistance: 149.6, // millions of km
-	color: 0x6b7084, // color in hex; est. albedo 0.30
-	a_0: 1.00000261, a_dot: 0.00000562, // a
-	e_0: 0.01671123, e_dot: - 0.00004392, // e
-	i_0: - 0.00001531, i_dot: - 0.01294668, // I
-	l_0: 100.46457166, l_dot: 35999.37244981, // L
-	obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
-	oMega_0: 0.0, oMega_dot: 0.0 // Omega
-} );
+let planetObjects = {
+	sun: new Planet( planetInfo.sun ),
+	mercury: new Planet( planetInfo.mercury ),
+	venus: new Planet( planetInfo.venus ),
+	earth: new Planet( planetInfo.earth ),
+	moon: new Planet( planetInfo.moon ),
+	mars: new Planet( planetInfo.mars ),
+	jupiter: new Planet( planetInfo.jupiter ),
+	saturn: new Planet( planetInfo.saturn ),
+	uranus: new Planet( planetInfo.uranus ),
+	neptune: new Planet( planetInfo.neptune ),
+	barycenter: new Planet( planetInfo.barycenter ),
+	earth_moon: new Planet( planetInfo.earth_moon ),
+};
 
 
 function moon_keplerEclipticCoords( unixtime, T ) {
@@ -483,10 +528,10 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 function earth_keplerEclipticCoords( unixtime, T ) {
 
-	earth_moon.keplerEclipticCoords( unixtime, T );
+	planetObjects.earth_moon.keplerEclipticCoords( unixtime, T );
 	moon.keplerEclipticCoords( unixtime, T );
 
-	this.ecl.copy( earth_moon.ecl );
+	this.ecl.copy( planetObjects.earth_moon.ecl );
 	tmp.copy( moon.ecl );
 	this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
 
@@ -516,8 +561,7 @@ function moon_getPosition( unixtime, pos ) {
 
 export {
 	Planet,
-	planetInfo,
+	planetObjects,
 	j2000obliquity,
-	earth_moon,
 	julianCenturiesSinceJ2000,
 };

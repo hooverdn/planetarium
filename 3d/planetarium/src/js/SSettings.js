@@ -291,7 +291,7 @@ var defaultSettings = {
 	location: {
 		'float': false,
 		planet: 'earth',
-		decimals: "1",
+		decimals: '1',
 		latitude: 500,
 		longitude: 500,
 		'home-planet-rotation': 0,
@@ -310,7 +310,7 @@ var defaultSettings = {
 	},
 	decoration: {
 		lines: true,
-		labels: false,
+		labels: 'false',
 		colorblind: false,
 		'os-controls-on': true,
 		directions: true,

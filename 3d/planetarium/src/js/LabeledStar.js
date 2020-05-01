@@ -455,6 +455,9 @@ class LabeledStar extends DecoratedStar {
 		LabeledStar.labelGroup = new Group();
 		LabeledStar.labelGroup.name = 'labelGroup';
 		LabeledStar.infoTextGroup.add( LabeledStar.labelGroup );
+		LabeledStar.planetLabelGroup = new Group();
+		LabeledStar.planetLabelGroup.name = 'planetLabelGroup';
+		LabeledStar.infoTextGroup.add( LabeledStar.planetLabelGroup );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 

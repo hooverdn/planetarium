@@ -55,10 +55,8 @@ const roundTo4 = Utils.roundTo4;
 import { unit } from './Star.js';
 
 import {
-	Planet,
-	planetInfo,
+	planetObjects,
 	j2000obliquity,
-	earth_moon,
 	julianCenturiesSinceJ2000,
 } from './Planet.js';
 
@@ -74,9 +72,9 @@ class DecoratedPlanet {
 	/**
 	 *  Is there a better way to get camera for position?
 	 */
-	constructor( properties ) {
+	constructor( planet ) {
 
-		this.planet = new Planet( properties );
+		this.planet = planet;
 		this.name = this.planet.getName();
 
 		// The idea of the albedo adjustment is that color or texture
@@ -146,7 +144,11 @@ class DecoratedPlanet {
 		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {
 
 			// can't compute for earth and moon, so use the barycenter
-			planet = earth_moon;
+			planet = planetObjects.earth_moon;
+
+		} else if ( this === planets.barycenter ) {
+
+			planet = planetObjects.jupiter;
 
 		}
 
@@ -196,9 +198,8 @@ class DecoratedPlanet {
 		parent.add( this.posGroup );
 		this.updateWorldMatrix( true );
 
+		this.northPole = new Spherical();
 		if ( this.planet.celestialPole ) {
-
-			this.northPole = new Spherical();
 
 			// Compute quaternion that will rotate the group so that
 			// local y-axis moves to local north pole.
@@ -208,14 +209,19 @@ class DecoratedPlanet {
 				Utils.radians( this.planet.celestialPole.ra ) + Math.PI / 2
 			);
 
-			tmp.setFromSpherical( this.northPole );
-			parent.worldToLocal( tmp );
+		} else {
 
-			// rotate group so y-axis points to celestial north pole
-			// no need to clone since getWorldQuaternion() creates a new quaternion.
-			this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
+			// if it depends on time, should we compute it every time
+			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+
+		tmp.setFromSpherical( this.northPole );
+		parent.worldToLocal( tmp );
+
+		// rotate group so y-axis points to celestial north pole
+		// no need to clone since getWorldQuaternion() creates a new quaternion.
+		this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
 
 		//this.updatePositionAndRotation();
 
@@ -604,6 +610,20 @@ class DecoratedPlanet {
 
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
+			} );
+
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+			return;
+
+		} else if ( this.name === 'Barycenter' || this.name === 'Earth-Moon' ) {
+
+			material = new MeshBasicMaterial( {
+				side: FrontSide,
+				transparent: true,
+				opacity: 0.0,
 			} );
 
 			this.mesh = new Mesh( planetGeom, material );
@@ -1070,16 +1090,18 @@ DecoratedPlanet.loadTextures = function ( next ) {
 
 DecoratedPlanet.init = function ( parent ) {
 
-	planets.mercury = new DecoratedPlanet( planetInfo.mercury );
-	planets.venus = new DecoratedPlanet( planetInfo.venus );
-	planets.earth = new DecoratedPlanet( planetInfo.earth );
-	planets.mars = new DecoratedPlanet( planetInfo.mars );
-	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter );
-	planets.saturn = new DecoratedPlanet( planetInfo.saturn );
-	planets.uranus = new DecoratedPlanet( planetInfo.uranus );
-	planets.neptune = new DecoratedPlanet( planetInfo.neptune );
-	planets.sun = new DecoratedPlanet( planetInfo.sun );
-	planets.moon = new DecoratedPlanet( planetInfo.moon );
+	planets.sun = new DecoratedPlanet( planetObjects.sun );
+	planets.earth_moon = new DecoratedPlanet( planetObjects.earth_moon );
+	planets.mercury = new DecoratedPlanet( planetObjects.mercury );
+	planets.venus = new DecoratedPlanet( planetObjects.venus );
+	planets.earth = new DecoratedPlanet( planetObjects.earth );
+	planets.moon = new DecoratedPlanet( planetObjects.moon );
+	planets.mars = new DecoratedPlanet( planetObjects.mars );
+	planets.jupiter = new DecoratedPlanet( planetObjects.jupiter );
+	planets.saturn = new DecoratedPlanet( planetObjects.saturn );
+	planets.uranus = new DecoratedPlanet( planetObjects.uranus );
+	planets.neptune = new DecoratedPlanet( planetObjects.neptune );
+	planets.barycenter = new DecoratedPlanet( planetObjects.barycenter );
 
 	planets.sun.createPlanetMesh();
 	planets.moon.createPlanetMesh();
@@ -1091,6 +1113,8 @@ DecoratedPlanet.init = function ( parent ) {
 	planets.saturn.createPlanetMesh();
 	planets.uranus.createPlanetMesh();
 	planets.neptune.createPlanetMesh();
+	planets.barycenter.createPlanetMesh();
+	planets.earth_moon.createPlanetMesh();
 
 	planets.sun.setParent( parent );
 	planets.moon.setParent( parent );
@@ -1102,6 +1126,8 @@ DecoratedPlanet.init = function ( parent ) {
 	planets.saturn.setParent( parent );
 	planets.uranus.setParent( parent );
 	planets.neptune.setParent( parent );
+	planets.barycenter.setParent( parent );
+	planets.earth_moon.setParent( parent );
 
 	planetMeshes.push( planets.sun.mesh );
 	planetMeshes.push( planets.mercury.mesh );
@@ -1113,6 +1139,8 @@ DecoratedPlanet.init = function ( parent ) {
 	planetMeshes.push( planets.uranus.mesh );
 	planetMeshes.push( planets.neptune.mesh );
 	planetMeshes.push( planets.moon.mesh );
+	planetMeshes.push( planets.barycenter.mesh );
+	planetMeshes.push( planets.earth_moon.mesh );
 
 	innerPlanets.push( planets.mercury );
 	innerPlanets.push( planets.venus );

@@ -52,7 +52,6 @@ class LabelManager {
 		this.renderer = renderer;
 		this.up = new Vector3();
 
-		this.shortNameGroup = new Group();
 		this.commonGroup = new Group();
 		this.commonGroup.visible = false;
 		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
@@ -60,7 +59,7 @@ class LabelManager {
 
 		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroup = LabeledStar.labelGroup;
-
+		this.planetGroup = LabeledStar.planetLabelGroup;
 		this.displayLabels = false;
 		this.enabled = true;
 
@@ -81,7 +80,20 @@ class LabelManager {
 
 	nextDisplayMode() {
 
-		this.setLabels( ! this.displayLabels );
+		switch ( this.displayLabels ) {
+
+		case 'false':
+			this.setLabels( 'true' );
+			break;
+
+		case 'true':
+			this.setLabels( 'planetsonly' );
+			break;
+
+		default:
+			this.setLabels( 'false' );
+
+		}
 
 	}
 
@@ -92,18 +104,30 @@ class LabelManager {
 
 		this.setUpDirection();
 
-		if ( this.displayLabels ) {
+		switch ( this.displayLabels ) {
 
+		case 'true':
 			ShadowStar.recomputeLabelVectors = true;
 			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
 			ShadowStar.recomputeLabelVectors = false;
 			this.displayGroup.visible = true;
+			this.planetGroup.visible = true;
 			this.commonGroup.visible = true;
 			//this.planetInfoGroup.visible = ( idx === 0 );
+			break;
 
-		} else {
-
+		case 'planetsonly':
+			ShadowStar.recomputeLabelVectors = true;
+			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
+			ShadowStar.recomputeLabelVectors = false;
 			this.displayGroup.visible = false;
+			this.planetGroup.visible = true;
+			this.commonGroup.visible = false;
+			break;
+
+		default:
+			this.displayGroup.visible = false;
+			this.planetGroup.visible = false;
 			this.commonGroup.visible = false;
 
 		}

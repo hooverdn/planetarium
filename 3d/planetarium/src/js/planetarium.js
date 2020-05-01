@@ -1003,7 +1003,7 @@ function init2( window ) {
 	} );
 	ssettings.addListener( 'decoration', 'labels', function ( val ) {
 
-		SettingsControl.setBoolean( 'decoration', 'labels', val );
+		SettingsControl.setValue( 'decoration', 'labels', val );
 		render();
 
 	} );

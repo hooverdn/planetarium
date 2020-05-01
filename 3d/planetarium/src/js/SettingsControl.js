@@ -729,15 +729,6 @@ class SettingsControl {
 
 	}
 
-	static toggleLabels( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-		LabelManager.getLabelManager().nextDisplayMode();
-
-	}
-
-
 	static updateColorblind( section, item ) {
 
 		let colorblind = document.getElementById( item ).value === 'true';
@@ -754,7 +745,7 @@ class SettingsControl {
 
 	static updateLabels( section, item ) {
 
-		let labelsOn = document.getElementById( item ).value === 'true';
+		let labelsOn = document.getElementById( item ).value;
 		LabelManager.getLabelManager().setLabels( labelsOn );
 
 	}
@@ -912,7 +903,7 @@ class SettingsControl {
 
 		SettingsControl.setOsControls( 'decoration', 'os-controls-on' );
 		SettingsControl.setBoolean( 'decoration', 'lines' );
-		SettingsControl.setBoolean( 'decoration', 'labels' );
+		SettingsControl.setValue( 'decoration', 'labels' );
 		SettingsControl.setBoolean( 'decoration', 'colorblind' );
 		SettingsControl.setBoolean( 'decoration', 'directions' );
 
@@ -1546,56 +1537,6 @@ class SettingsControl {
 
 		}
 		elem.selectedIndex = index;
-
-	}
-
-	// ev must be a wheel event
-	static osHomePlanet( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		if ( ev.deltaY === 0 ) return;
-		let offset = ev.deltaY < 0 ? 1 : - 1;
-
-		SettingsControl.offsetSelect( ev.target, offset );
-
-		let planetName = ev.target.value;
-		SettingsControl.setHomePlanet( planetName );
-		document.getElementById( 'planet' ).value = planetName;
-		SettingsControl.updateValue( 'location', 'planet' );
-
-	}
-
-	static osViewPlanet( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		if ( ev.deltaY === 0 ) return;
-		let offset = ev.deltaY < 0 ? 1 : - 1;
-
-		SettingsControl.offsetSelect( ev.target, offset );
-
-		let planetName = ev.target.value;
-		document.getElementById( 'view-planet' ).value = planetName;
-		SettingsControl.viewPlanet( 'view', 'view-planet' );
-
-	}
-
-	static osTracking( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		if ( ev.deltaY === 0 ) return;
-		let offset = ev.deltaY < 0 ? 1 : - 1;
-
-		SettingsControl.offsetSelect( ev.target, offset );
-
-		let planetName = ev.target.value;
-		document.getElementById( 'tracking' ).value = planetName;
-		SettingsControl.updateValue( 'view', 'tracking' );
 
 	}
 

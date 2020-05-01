@@ -130,9 +130,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <tr><td>
 		  <select id="os-planet" title="Select home planet">
 			<option value="sun">H: Sun
+			<option value="barycenter">H: Barycenter
 			<option value="mercury">H: Mercury
 			<option value="venus">H: Venus
 			<option value="earth">H: Earth
+			<option value="earth_moon">H: Earth-Moon
 			<option value="moon">H: Moon
 			<option value="mars">H: Mars
 			<option value="jupiter">H: Jupiter
@@ -145,9 +147,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <select id="os-view-planet" title="Look directly at a planet.">
 			<option value="none">V: None
 			<option value="sun">V: Sun
+			<option value="barycenter">V: Barycenter
 			<option value="mercury">V: Mercury
 			<option value="venus">V: Venus
 			<option value="earth">V: Earth
+			<option value="earth_moon">V: Earth-Moon
 			<option value="moon">V: Moon
 			<option value="mars">V: Mars
 			<option value="jupiter">V: Jupiter
@@ -162,9 +166,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="none">Tr: None
 			<option value="point">Tr: Stars
 			<option value="sun">Tr: Sun
+			<option value="barycenter">Tr: Barycenter
 			<option value="mercury">Tr: Mercury
 			<option value="venus">Tr: Venus
 			<option value="earth">Tr: Earth
+			<option value="earth_moon">Tr: Earth-Moon
 			<option value="moon">Tr: Moon
 			<option value="mars">Tr: Mars
 			<option value="jupiter">Tr: Jupiter
@@ -205,9 +211,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		Home Planet&nbsp;&nbsp;
         <select id="planet" tabindex="1">
           <option value="sun" id="sun-hp">Sun
+          <option value="barycenter" id="barycenter-hp">Barycenter
           <option value="mercury" id="mercury-hp">Mercury
           <option value="venus" id="venus-hp">Venus
           <option value="earth" id="earth-hp">Earth
+          <option value="earth_moon" id="earth_moon-hp">Earth-Moon
           <option value="moon" id="moon-hp">Moon
           <option value="mars" id="mars-hp">Mars
           <option value="jupiter" id="jupiter-hp">Jupiter
@@ -397,9 +405,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <select id="view-planet" tabindex="1">
 				<option value="none">None
 				<option value="sun">Sun
+				<option value="barycenter">Barycenter
 				<option value="mercury">Mercury
 				<option value="venus">Venus
 				<option value="earth">Earth
+				<option value="earth_moon">Earth-Moon
 				<option value="moon">Moon
 				<option value="mars">Mars
 				<option value="jupiter">Jupiter
@@ -418,9 +428,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<option value="none">None
 				<option value="point">Stars
 				<option value="sun">Sun
+				<option value="barycenter">Barycenter
 				<option value="mercury">Mercury
 				<option value="venus">Venus
 				<option value="earth">Earth
+				<option value="earth_moon">Earth-Moon
 				<option value="moon">Moon
 				<option value="mars">Mars
 	            <option value="jupiter">Jupiter
@@ -528,11 +540,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Planet Magnification&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
+              <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
                       tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="planetmag-number" min="1" max="200"
+              <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
 					 step=".1" tabindex="1">
             </td>
           </tr>
@@ -554,11 +566,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Sun/Moon Magnification&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="40" step=".1"
+              <input type="range" id="sunmoonmag-range" min="1" max="100" step=".1"
                      tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="40" step=".1"
+              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
                       tabindex="1">
             </td>
           </tr>
@@ -657,8 +669,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <select id="labels" tabindex="1">
-				<option value="true">ON
-				<option value="false">OFF
+				<option value="true">All
+				<option value="planetsonly">Planets Only
+				<option value="false">None
 			  </select>
             </td>
           </tr>

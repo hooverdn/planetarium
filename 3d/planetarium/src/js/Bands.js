@@ -216,8 +216,9 @@ Bands.prototype.setPlanet = function () {
 
 		if ( typeof planet === 'string' ) planet = planets[ planet ];
 
-		this.orientBands( planet.northPole.phi, planet.northPole.theta );
 		planet.computeOrbitalPole( undefined, sph );
+		let northPole = planet.northPole || sph;
+		this.orientBands( northPole.phi, northPole.theta );
 		this.orientEcliptic( sph.phi, sph.theta );
 
 	};

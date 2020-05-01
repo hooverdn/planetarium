@@ -45,6 +45,14 @@ let wEuler = new Euler( 0, 0, 0, 'YXZ' );
 let spherical = new Spherical();
 
 let MIN_ALT = 1.00001;
+let MIN_LAT = - 89.99999;
+let MAX_LAT = 89.99999;
+
+function modLat( lat ) {
+
+	return Math.max( MAX_LAT, Math.min( MIN_LAT, lat ) );
+
+}
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -100,7 +108,7 @@ class Viewer {
 			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
 
 		}
-		this.latitude = ssettings.get( 'location', 'latitude' );
+		this.latitude = modLat( ssettings.get( 'location', 'latitude' ) );
 		this.longitude = ssettings.get( 'location', 'longitude' );
 		this.altitude = ssettings.get( 'location', 'altitude' );
 		this.worldZenith = new Vector3();
@@ -566,7 +574,7 @@ class Viewer {
 		let planetWQ =
 			this.getQuaternionToPlanet( planet, new Quaternion() );
 
-		if ( postQ && ( postQ.w !== 1.0 ) ) {
+		if ( postQ ) {
 
 			planetWQ.multiply( postQ );
 
@@ -715,7 +723,7 @@ class Viewer {
 
 	setLatLong( latitude, longitude, computeQ ) {
 
-		this.latitude = latitude;
+		this.latitude = modLat( latitude );
 		this.longitude = longitude;
 
 		ssettings.set( 'location', 'latitude', latitude );
@@ -902,7 +910,7 @@ class Viewer {
 
 		visible =
 			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
-		this.cameraInnerGroup.visible = visible && this.altitude < 1.01;
+		this.cameraInnerGroup.visible = visible && this.altitude < 1.1;
 		ssettings.set( 'decoration', 'directions', visible );
 
 	}
