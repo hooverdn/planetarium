@@ -53,7 +53,7 @@ div.controls .heading {
     cursor: pointer;
 }
 
-.accordion.active, .accordion:hover .accordion:focus {
+.accordion:active, .accordion:hover, .kbAccessible .accordion:focus {
     background-color: #a0a0ff;//mediumblue;
 }
 
@@ -69,7 +69,13 @@ div.controls .heading {
 	display: inline;
 }
 
-.option:active, .option:hover .option:focus .optionnonblock:active, .optionnonblock:hover .optionnonblock:focus {
+.option:active, .option:hover, .optionnonblock:active, .optionnonblock:hover {
+    background-color: #7070ff; //limegreen;
+}
+.option:focus {
+    background-color: #7070ff; //limegreen;
+}
+.optionnonblock:focus {
     background-color: #7070ff; //limegreen;
 }
 
@@ -121,7 +127,7 @@ select {
     border-radius: 5px;
 }
 
-select:focus {
+.kbAccessible select:focus {
     background-color: #5050ff;
 }
 
@@ -133,7 +139,7 @@ input[type="number"] {
 }
 
 input[type="number"]:hover,
-input[type="number"]:focus {
+.kbAccessible input[type="number"]:focus {
     -moz-appearance: number-input;
 }
 
@@ -165,7 +171,7 @@ input[type=range] {
     width: 100%;
     margin: 13.8px 0;
 }
-input[type=range]:focus {
+.kbAccessible input[type=range]:focus {
     outline: none;
     background: #9090ff;
     background-color: #9090ff;
@@ -179,7 +185,7 @@ input[type=range]::-webkit-slider-runnable-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
-input[type=range]:focus::-webkit-slider-runnable-track {
+.kbAccessible input[type=range]:focus::-webkit-slider-runnable-track {
     background: #9030ff;
 }
 
@@ -206,7 +212,7 @@ input[type=range]::-moz-range-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
-input[type=range]:focus::-moz-range-track {
+.kbAccessible input[type=range]:focus::-moz-range-track {
     background-color: #9030ff;
 }
 }input[type=range]::-moz-range-thumb {
@@ -250,7 +256,7 @@ input[type=range]::-ms-fill-upper {
     border-radius: 2.6px;
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
 }
-input[type=range]:focus::-ms-fill-upper {
+.kbAccessible input[type=range]:focus::-ms-fill-upper {
     background: #1010ff;
     border: 0.2px solid #010101;
     border-radius: 2.6px;
@@ -314,7 +320,7 @@ input[type=range]::-ms-thumb {
 	color: #aaa;
 	background-color: rgba(64,64,64);
 }
-.onscreen_controls input[type=button]:focus {
+.kbAccessible .onscreen_controls input[type=button]:focus {
 	color: #aaa;
 	background-color: rgba(64,64,255);
 }
@@ -396,7 +402,7 @@ input[type=range]::-ms-thumb {
 	color: #aaa;
 	background-color: rgba(64,64,64);
 }
-.onscreen_controls select:focus {
+.kbAccessible .onscreen_controls select:focus {
 	color: #aaa;
 	background-color: rgba(64,64,255);
 }

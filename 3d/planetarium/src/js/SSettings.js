@@ -287,6 +287,7 @@ class SSettings {
 var defaultSettings = {
 	general: {
 		mode: 'sg',
+		kbAccessible: false,
 	},
 	location: {
 		'float': false,

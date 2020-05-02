@@ -680,6 +680,17 @@ function init2( window ) {
 		contextMenu.listener( { x: pageX, y: pageY } );
 
 	}
+
+	if ( ssettings.get( 'general', 'kbAccessible' ) ) {
+
+		document.body.className = 'kbAccessible';
+
+	} else {
+
+		document.body.className = '';
+
+	}
+
 	function onDocumentKeyEvent( ev ) {
 
 		switch ( ev.code ) {
@@ -695,6 +706,29 @@ function init2( window ) {
 		case 'KeyL':
 			// toggle labels
 			labelManager.nextDisplayMode();
+			break;
+
+		case 'KeyX':
+			// Toggle focus CSS for keyboard accessibility.
+			// Modify to support other classes on <body>!
+			let kbAccessible = ! ssettings.get( 'general', 'kbAccessible' );
+			if ( kbAccessible ) {
+
+				document.body.className = 'kbAccessible';
+
+			} else {
+
+				document.body.className = '';
+				// let str = document.body.className;
+				// if ( str.endsWith( ' kbAccessible' ) ) {
+
+				// 	document.body.className
+				// 		= str.substring( 0, str.length - ' kbAccessible'.length );
+
+				// }
+
+			}
+			ssettings.set( 'general', 'kbAccessible', kbAccessible );
 			break;
 
 		}
