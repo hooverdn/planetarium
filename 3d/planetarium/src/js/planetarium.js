@@ -677,7 +677,7 @@ function init2( window ) {
 		let pageY = ev.clientY;
 
 		// Toggle context menu wherever we are.
-		contextMenu.listener( { x: pageX, y: pageY } );
+		contextMenu.listener( { x: pageX, y: pageY }, true );
 
 	}
 

@@ -50,7 +50,7 @@ let MAX_LAT = 89.99999;
 
 function modLat( lat ) {
 
-	return Math.max( MAX_LAT, Math.min( MIN_LAT, lat ) );
+	return Math.min( MAX_LAT, Math.max( MIN_LAT, lat ) );
 
 }
 

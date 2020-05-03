@@ -212,7 +212,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	let listener2 = function ( clickCoords ) {
+	let listener2 = function ( clickCoords, doFocus ) {
 
 		positionMenu( clickCoords, menu );
 		if ( menu.style.display === 'block' ) {
@@ -227,7 +227,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 			menu.addEventListener( 'mouseenter', onActivate, { passive: false } );
 		    menu.addEventListener( 'mouseleave', onDeactivate, { passive: false } );
 			menu.style.display = 'block';
-			menu.focus();
+			if ( doFocus ) menu.focus();
 
 		}
 
