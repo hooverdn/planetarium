@@ -31,6 +31,7 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
+	planets,
 	planetMeshes,
 	sunBaseBrightness,
 } from './DecoratedPlanet.js';
@@ -502,10 +503,13 @@ function init2( window ) {
 
 			}
 			let planet = intersections[ idx ].object.planet;
-			msgHTML += planet.getDataString( unixtime, pos );
+			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
 
+				msgHTML += planet.getDataString( unixtime, pos );
+				firstBodyThisTime = firstBodyThisTime || planet;
+
+			}
 			planetsNearRay = planetsNearRay.filter( item => item !== planet );
-			firstBodyThisTime = firstBodyThisTime || planet;
 
 		}
 
@@ -517,8 +521,12 @@ function init2( window ) {
 
 			}
 			let planet = planetsNearRay[ idx ];
-			msgHTML += planet.getDataString( unixtime, pos );
-			firstBodyThisTime = firstBodyThisTime || planet;
+			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
+
+				msgHTML += planet.getDataString( unixtime, pos );
+				firstBodyThisTime = firstBodyThisTime || planet;
+
+			}
 
 		}
 
