@@ -182,9 +182,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 () => SC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
 
 		addListenerById( 'longitude-number', 'input',
-						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range' ) );
+						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'longitude-number', 'change',
-						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range' ) );
+						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'longitude-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'altitude-range', 'input',
@@ -214,9 +214,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'rotation-range', 'change',
 						 () => SC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
 		addListenerById( 'rotation-number', 'input',
-						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range' ) );
+						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'rotation-number', 'change',
-						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range' ) );
+						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'rotation-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'roll-range', 'input',
@@ -224,9 +224,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'roll-range', 'change',
 						 () => SC.updateNumber( 'view', 'roll', 'range', 'number' ) );
 		addListenerById( 'roll-number', 'input',
-						 () => SC.updateNumber( 'view', 'roll', 'number', 'range' ) );
+						 () => SC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'change',
-						 () => SC.updateNumber( 'view', 'roll', 'number', 'range' ) );
+						 () => SC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'zoom-range', 'input',

@@ -158,7 +158,7 @@ class SettingsControl {
 
 	}
 
-	static updateNumber( section, item, type1, type2 ) {
+	static updateNumber( section, item, type1, type2, lower, upper ) {
 
 		let input = document.getElementById( item + '-' + type1 );
 
@@ -167,7 +167,22 @@ class SettingsControl {
 			let value = parseFloat( input.value );
 			if ( isNaN( value ) ) return;
 
-			var disp = document.getElementById( item + '-' + type2 );
+			if ( lower !== undefined && upper !== undefined ) {
+
+				if ( value < lower ) {
+
+					value += upper - lower;
+					input.value = '' + value;
+
+				} else if ( value > upper ) {
+
+					value -= upper - lower;
+					input.value = '' + value;
+
+				}
+
+			}
+			let disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
 				disp.value = input.value;
