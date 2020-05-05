@@ -232,10 +232,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
 		  <tr id="float-row"
 			  title="Whether location rotates with planet (fixed) or not (floating).">
-			<td>
+			<td colspan="2">
               Position Type&nbsp;&nbsp;
             </td>
-            <td colspan="2">
+            <td colspan="3">
               <select id="float" tabindex="1">
 				<option value="false">Fixed To Planet
 				<option value="true">Floating
@@ -244,8 +244,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </tr>
 		  <tr id="decimals-row"
 			  title="Number of decimal places in Latitude, Longitude, and Altitude.">
-			<td colspan="2">
-              Decimal Places
+			<td colspan="3">
+              Decimal Places&nbsp;
             </td>
             <td>
               <select id="decimals" tabindex="1">
@@ -258,7 +258,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
 		  </tr>
           <tr>
-            <td>
+            <td colspan="1">
               Latitude
             </td>
             <!-- We are duplicating onchange with oninput because IE (11)
@@ -266,7 +266,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                  onchange works as expected for oninput.  Also, Chrome 
 				 (at least) uses oninput to for text entered into a number box.
               -->
-            <td>
+            <td colspan="3">
               <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="1">
             </td>
             <td>
@@ -275,10 +275,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
           <tr>
-            <td>
+            <td colspan="1">
               Longitude&nbsp;&nbsp;
             </td>
-            <td>
+            <td colspan="3">
               <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="1">
             </td>
             <td>
@@ -286,10 +286,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
           </tr>
           <tr id="altitude-row">
-            <td>
+            <td colspan="1">
               Altitude
             </td>
-            <td>
+            <td colspan="3">
               <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="1">
             </td>
             <td>
@@ -465,7 +465,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td colspan="9">
+            <td colspan="4">
 			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999"
 					 title="Year" tabindex="1">
               &ndash;
@@ -474,7 +474,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               &ndash;
 			  <input type="number" id="datetime-date" class="d2" min="0" max="32"
 					 title="Day of Month" tabindex="1">
-              &nbsp;
+              <br>
 			  <input type="number" id="datetime-hours" class="d2" min="-1" max="24"
 					 title="Hour (0-23)" tabindex="1">
               :
@@ -486,15 +486,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
           </tr>
 		  <tr>
-			<td colspan="11"><hr></td>
+			<td colspan="6"><hr></td>
 		  </tr>
 		  <tr>
-			<td colspan="6">
+			<td colspan="3">
 			  <input type="button" class="centered" id="real-time"
  					 title="Set current time, rate 1, clock started."
 					 value="Use Real Time" tabindex="1">
 			</td>
-			<td colspan="8">
+			<td colspan="3">
 			  <input type="button" class="centered" id="localtime"
  				 title="Use local time as set on the computer."
 				 value="Use Local Time" tabindex="1">
