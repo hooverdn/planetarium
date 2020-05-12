@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -33,7 +33,6 @@ import {
 
 import { ssettings } from './SSettings.js';
 import Star, { unit, distance } from './Star.js';
-//import { constellations } from './constellations.js';
 import Utils from './Utils.js';
 
 // Crudely derived from list of B - V and corresponding colors.
@@ -101,7 +100,6 @@ class DecoratedStar extends Star {
 			color: 0xffffff,
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
-			lights: false,
 			side: FrontSide,
 		} );
 
@@ -145,6 +143,12 @@ class DecoratedStar extends Star {
 		this.mesh.scale.set( radius, radius, radius );
 		this.mesh.material.color = color.multiplyScalar( Math.min( brightness, 1.0 ) );
 		this.radius = radius * unit;
+
+	}
+
+	getRadius() {
+
+		return this.radius;
 
 	}
 

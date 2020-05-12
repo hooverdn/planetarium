@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -25,63 +25,27 @@
 import CameraControl from './CameraControl.js';
 import ZoomControl from './ZoomControl.js';
 
-import {
-	ssettings,
-} from '../SSettings.js';
-
+import { ssettings } from '../SSettings.js';
+import Bands from '../Bands.js';
 
 class Controls {
 
-	constructor( camera, renderer ) {
+	constructor( viewer, renderer ) {
 
-		let cameraControl = new CameraControl( camera, renderer );
+		let cameraControl = new CameraControl( viewer, renderer );
 
-		cameraControl.startCallback = function () {
-
-			let angles = {};
-			angles.elevation = ssettings.get( 'view', 'elevation' );
-			angles.rotation = ssettings.get( 'view', 'rotation' );
-			return angles;
-
-		};
-
-		cameraControl.changeCallback = function ( elevation, rotation ) {
-
-			if ( elevation > 89 ) {
-
-				elevation = 89;
-
-			} else if ( elevation < - 89 ) {
-
-				elevation = - 89;
-
-			} else {
-
-				elevation = Math.round( elevation * 10 ) / 10;
-
-			}
-			rotation = ( Math.round( rotation * 10 ) / 10 );
-			if ( rotation > 180 ) {
-
-				rotation -= 360;
-
-			} else if ( rotation < - 180 ) {
-
-				rotation += 360;
-
-			}
-			ssettings.set( 'view', 'elevation', elevation );
-			ssettings.set( 'view', 'rotation', rotation );
-
-		};
-
-		let zoomControl = new ZoomControl( renderer.domElement );
+		let zoomControl = new ZoomControl( viewer, renderer.domElement );
 
 		zoomControl.zoomCallback = function ( scale ) {
 
-			var zoom = scale * ssettings.get( 'view', 'zoom' );
-			zoom = Math.max( Math.min( zoom, 50 ), 0.5 );
+			let zoom = scale * ssettings.get( 'view', 'zoom' );
+			let min = 1;
+			let max = 100000;
+			zoom = Math.min( max, Math.max( min, zoom ) );
+
 			ssettings.set( 'view', 'zoom', zoom );
+			viewer.setZoom( zoom );
+			Bands.bands.setZoom( zoom );
 
 		};
 

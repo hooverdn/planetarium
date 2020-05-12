@@ -1,6 +1,6 @@
 <!--
 (MIT License)
-Copyright 2017  Douglas N. Hoover
+Copyright © 2017-2019  Douglas N. Hoover
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -31,67 +31,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <link rel="stylesheet" href="css/controlstyle.css">
 
-  <!--<script src="http://10.0.0.5:8888/target/target-script-min.js"></script>-->
-
-  <script type="text/javascript">
-
-    function allowDrop(ev) {
-        ev.preventDefault();
-    }
-
-    function drag(ev) {
-        var left = ev.target.style.left;
-        var top = ev.target.style.top;
-        // units have to be px
-        left = left ? left.substr(0, left.length - 2) : 0;
-        top = top ? top.substr(0, top.length - 2) : 0;
-        var dispX = ev.clientX - left;
-        var dispY = ev.clientY - top;
-        ev.dataTransfer.setData("text", ev.target.id + ',' + dispX + ',' + dispY);
-    }
-
-    function drop(ev) {
-        ev.preventDefault();
-        var text = ev.dataTransfer.getData("text");
-        if (text) {
-            // control panel being dropped
-            var vals = text.split(',');
-            // are "units" always 2 chars?
-            //var data = ev.dataTransfer.getData("text");
-            var dragged = document.getElementById(vals[0]);
-            dragged.style.left = (ev.clientX - vals[1]) + 'px';
-            dragged.style.top = (ev.clientY - vals[2]) + 'px';
-        }
-    }
-
-    // If we are on this page, these should all be false.
-    var isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-    var isAndroid = navigator.userAgent.indexOf( 'Android' ) >= 0;
-    var isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
-
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>
-  <!--<script src="js/three.js/three.min.js"></script>-->
-  <script src="js/three.js/Detector.js"></script>
-  <script src="js/numericjs/numeric.js"></script>
-  <script src="js/planetarium.min.js"></script>
-  <script>
-	var SC = DOGULEAN.SettingsControl;
-
-    // Disable mouse events because touch events generate them,
-    // and we don't want duplicates.  This is a very rough test.
-    DOGULEAN.disableMouseEvents = isMobile || isAndroid;
-    DOGULEAN.disablePPointerEvents = false;
-
-  </script>
-  
   <style>
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
       margin: 0;
       overflow: hidden;
-      font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+      font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
     }
     div#msg {
       position: absolute;
@@ -111,20 +56,166 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-  <!-- Div which will hold the Output -->
-  <div id="WebGL-output" ondrop="drop(event)" ondragover="allowDrop(event)">
+  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%;">
+	<span id="sorry-span" style="padding: 0; display: block;text-align: center">Sorry, the Planetarium does not support iOS devices.</span>
+	<div style="width: 100%">
+	  <input type="button" style="margin: 2ex auto 1ex auto; display: block"  id="back" value="BACK">
+	</div>
+  </div>
+
+  <div id="warning" class="controls" style="width: 50%; padding: 2ex 1em; margin: 2% 25%;">
+	I must ask you to use the Dogulean Planetarium at your own risk.
+	<ul>
+	  <li style="margin: 1ex 0">If ever you think it is causing problems, try closing the browser tab.
+	  <li style="margin: 1ex 0">If that doesn't seem to fix things try restarting your browser.
+	  <li style="margin: 1ex 0">If <i>that</i> doesn't fix things either, then either your browser
+		isn't cleaning up after itself properly, or you may have
+		some other program that is heavily using either CPU or
+		graphics processor.  Try rebooting your computer if you can't
+		think of anything to do.
+	</ul>
+	
+
+	<p>
+	  <div style="float: left">
+		<input type="button" id="back" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
+	  </div>
+	  <div style="float: right">
+		<input type="button" id="continue" value="I agree, continue to the Planetarium" style="padding: .5ex .5em">
+		<p>
+		  <label class="custom_checkbox">
+			<input type="checkbox" id="warningRead">
+			<span class="custom_checkmark" style="border: 1px solid #777;padding: 0"></span>
+			Don't show this message again.
+		  </label>
+	  </div>
+	</p>
+  </div>
+  <div id="os-time" class="onscreen_controls top_left">
+
+	<table>
+	  <tr><td>
+		  <input type="number" id="os-year" class="d4" min="-999" max="9999" title="Year">
+		  -
+		  <input type="number" id="os-month" class="d2" min="0" max="13" title="Month">
+		  -
+		  <input type="number" id="os-date" class="d2" min="0" max="32" title="Day of Month">
+	  </td></tr>
+	  <tr><td>
+		  <input type="number" id="os-hours" class="d2" min="-1" max="24" title="Hour (0-23)">
+		  :
+		  <input type="number" id="os-minutes" class="d2" min="-1" max="60" title="Minute"><br>
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-set-real-time" value="Real Time"
+				 title="Set actual time, rate 1, clock started">
+	  </td></tr>
+	</table>
+  </div>
+  <div id="os-controls" class="onscreen_controls bottom_left">
+	<table>
+	  <tr><td>
+		  <input type="button" id="os-lines" value="Lines" title="Toggle Lines"><br>
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-float" value="Fixed" title="Toggle Fixed/Floating Location">
+	  </td></tr>
+	  <tr><td>
+		  <input type="button" id="os-look-down" value="Look Down" title="Look at Home Planet">
+	  </td></tr>
+	</table>
+  </div>				
+  <div id="os-planets" class="onscreen_controls bottom_right">
+	<table>
+	  <tr><td>
+		  <select id="os-planet" title="Select home planet">
+			<option value="sun">H: Sun
+			<option value="barycenter">H: Barycenter
+			<option value="mercury">H: Mercury
+			<option value="venus">H: Venus
+			<option value="earth">H: Earth
+			<option value="earth_moon">H: Earth-Moon
+			<option value="moon">H: Moon
+			<option value="mars">H: Mars
+			<option value="jupiter">H: Jupiter
+			<option value="saturn">H: Saturn
+			<option value="uranus">H: Uranus
+			<option value="neptune">H: Neptune
+		  </select>
+	  </td></tr>
+	  <tr><td>
+		  <select id="os-view-planet" title="Look directly at a planet.">
+			<option value="none">V: None
+			<option value="sun">V: Sun
+			<option value="barycenter">V: Barycenter
+			<option value="mercury">V: Mercury
+			<option value="venus">V: Venus
+			<option value="earth">V: Earth
+			<option value="earth_moon">V: Earth-Moon
+			<option value="moon">V: Moon
+			<option value="mars">V: Mars
+			<option value="jupiter">V: Jupiter
+			<option value="saturn">V: Saturn
+			<option value="uranus">V: Uranus
+			<option value="neptune">V: Neptune
+		  </select>
+	  </td></tr>
+	  <tr><td>
+		  <select id="os-tracking"
+				  title="Keep stars or selected planet at fixed position on or off screen.">
+			<option value="none">Tr: None
+			<option value="point">Tr: Stars
+			<option value="sun">Tr: Sun
+			<option value="barycenter">Tr: Barycenter
+			<option value="mercury">Tr: Mercury
+			<option value="venus">Tr: Venus
+			<option value="earth">Tr: Earth
+			<option value="earth_moon">Tr: Earth-Moon
+			<option value="moon">Tr: Moon
+			<option value="mars">Tr: Mars
+			<option value="jupiter">Tr: Jupiter
+			<option value="saturn">Tr: Saturn
+			<option value="uranus">Tr: Uranus
+			<option value="neptune">Tr: Neptune
+		  </select>
+	  </td></tr>
+	</table>	
+  </div>
+  <div id="os-equ-pos" class="onscreen_controls top_right" title="Coordinates of center of window&#010;RA = Right Ascension = Sky Longitude&#010;D = Declination = Sky Latitude&#010;Always in Earth Coordinates">
+	<table style="text-align:right">
+	  <tr><td id="os-RA" style="background-color: rgba(11,11,11, 0.6)">
+		  RA: ra
+	  </td></tr>
+	  <tr><td id="os-D" style="background-color: rgba(11,11,11, 0.6)">
+		  D: dd
+	  </td></tr>
+	</table>
+  </div>
+  <!-- Div which will hold the renderer output -->
+  <div id="WebGL-output">
     <div id="msg"></div>
   </div>
 
-  <div id="controls" class="controls" draggable="true" ondragstart="drag(event)">
-    <span class="heading">Controls</span>
-    <div draggable="true" ondragstart="event.preventDefault()">
-      <span id="home-planet">Planet&nbsp;&nbsp;
-        <select id="planet" onchange="SC.updateValue('location', 'planet')">
+  <div id="controls" class="controls" draggable="true" tabindex="1">
+    <span class="heading">Control Panel</span>
+    <div id="controls-inner" draggable="true">
+	  <span class="element">
+		Mode&nbsp;&nbsp;
+		<select id="mode" tabindex="1">
+		  <option value="sg" id="mode-sg">Stargazing
+		  <option value="st" id="mode-st">Space Travel
+		</select>
+	  </span>
+      <span id="home-planet" class="element"
+			title="Planet where the viewer is located.">
+		Home Planet&nbsp;&nbsp;
+        <select id="planet" tabindex="1">
           <option value="sun" id="sun-hp">Sun
+          <option value="barycenter" id="barycenter-hp">Barycenter
           <option value="mercury" id="mercury-hp">Mercury
           <option value="venus" id="venus-hp">Venus
           <option value="earth" id="earth-hp">Earth
+          <option value="earth_moon" id="earth_moon-hp">Earth-Moon
           <option value="moon" id="moon-hp">Moon
           <option value="mars" id="mars-hp">Mars
           <option value="jupiter" id="jupiter-hp">Jupiter
@@ -132,104 +223,127 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <option value="uranus" id="uranus-hp">Uranus
           <option value="neptune" id="neptune-hp">Neptune
         </select>
-        </span>
-      <span class="accordion">Viewer Location</span>
+      </span>
+      <span id="viewer-location" class="accordion" tabindex="1"
+			title="Latitude, longitude, and altitude of the viewer.">
+		Viewer Location
+	  </span>
       <div id="location" class="control">
         <table class="nonoption">
-          <tr>
+		  <tr id="float-row"
+			  title="Whether location rotates with planet (fixed) or not (floating).">
+			<td colspan="3">
+              Position Type&nbsp;&nbsp;
+            </td>
+            <td colspan="4">
+              <select id="float" tabindex="1">
+				<option value="false">Fixed
+				<option value="true">Floating
+			  </select>
+            </td>
+		  </tr>
+		  <tr id="decimals-row"
+			  title="Number of decimal places in Latitude, Longitude, and Altitude.">
+			<td colspan="3">
+              Decimal Places&nbsp;
+            </td>
             <td>
+              <select id="decimals" tabindex="1">
+				<option value="0">0
+				<option value="1">1
+				<option value="2">2
+				<option value="3">3
+				<option value="4">4
+			  </select>
+            </td>
+		  </tr>
+          <tr>
+            <td colspan="1">
               Latitude
             </td>
             <!-- We are duplicating onchange with oninput because IE (11)
                  does not support the latter, at least for sliders, but
-                 onchange works as expected for oninput.
+                 onchange works as expected for oninput.  Also, Chrome 
+				 (at least) uses oninput to for text entered into a number box.
               -->
-            <td>
-              <input type="range" id="latitude-range" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('location', 'latitude', 'range', 'number')"
-                     onchange="SC.updateNumber('location', 'latitude', 'range', 'number')"
-                     >
+            <td colspan="2">
+              <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="latitude-number" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('location', 'latitude', 'number', 'range')"
-                     onchange="SC.updateNumber('location', 'latitude', 'number', 'range')"
+              <input type="number" class="d5" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
                      >
             </td>
           </tr>
           <tr>
-            <td>
-              Longitude
+            <td colspan="1">
+              Longitude&nbsp;&nbsp;
+            </td>
+            <td colspan="2">
+              <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="1">
             </td>
             <td>
-              <input type="range" id="longitude-range" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('location', 'longitude', 'range', 'number')"
-                     onchange="SC.updateNumber('location', 'longitude', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="longitude-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('location', 'longitude', 'number', 'range')"
-                     onchange="SC.updateNumber('location', 'longitude', 'number', 'range')"
-                     >
+              <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
             </td>
           </tr>
-          <tr>
-            <td>
+          <tr id="altitude-row">
+            <td colspan="1">
               Altitude
             </td>
-            <td>
-              <input type="range" id="altitude-range" min="1" max="10" step=".1"
-                     oninput="SC.updateNumber('location', 'altitude', 'range', 'number')"
-                     onchange="SC.updateNumber('location', 'altitude', 'range', 'number')"
-                     >
+            <td colspan="2">
+              <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="altitude-number" min="1" max="10" step=".1"
-                     oninput="SC.updateNumber('location', 'altitude', 'number', 'range')"
-                     onchange="SC.updateNumber('location', 'altitude', 'number', 'range')"
-                     >
+              <input type="number" class="d5" id="altitude-number"
+					 min="1" max="100000" step=".1" tabindex="1">
+			</td>
+		  </tr>
+		  <tr>
+			<td colspan="5">
+			  <input type="button"
+					 id="geolocate"
+					 value="Set From Geolocation" tabindex="1">
             </td>
           </tr>
         </table>
-        <span class="option" onclick="SC.geolocate()" id="geolocate">Set From Geolocation</span>
       </div>
     
-      <span class="accordion">View</span>
+      <span id="view-span" class="accordion" tabindex="1"
+			title="Direction of view, zoom, view planet, etc.">
+		View
+	  </span>
       <div id="view" class="control">
         <table class="nonoption">
-          <tr>
+		  <tr id="elevation-row">
             <td>
               Elevation
             </td>
             <td>
-              <input type="range" id="elevation-range" min="-89" max="89" step=".1"
-                     oninput="SC.updateNumber('view', 'elevation', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'elevation', 'range', 'number')"
-                     >
+              <input type="range" id="elevation-range" min="-90" max="90" step=".1" tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="elevation-number" min="-89" max="89" step=".1"
-                     oninput="SC.updateNumber('view', 'elevation', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'elevation', 'number', 'range')"
-                     >
+              <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
             </td>
           </tr>
-          <tr>
+          <tr id="rotation-row">
             <td>
               Rotation
             </td>
             <td>
-              <input type="range" id="rotation-range" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'rotation', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'rotation', 'range', 'number')"
-                     >
+              <input type="range" id="rotation-range" min="-180" max="180" step=".1" tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="rotation-number" min="-180" max="180" step=".1"
-                     oninput="SC.updateNumber('view', 'rotation', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'rotation', 'number', 'range')"
-                     >
+              <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
+            </td>
+          </tr>
+          <tr id="roll-row">
+            <td>
+              Roll
+            </td>
+            <td>
+              <input type="range" id="roll-range" min="-180" max="180" step=".1" tabindex="1">
+            </td>
+            <td>
+              <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
             </td>
           </tr>
           <tr>
@@ -237,99 +351,172 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Zoom
             </td>
             <td>
-              <input type="range" id="zoom-range" min="0.5" max="50" step=".1"
-                     oninput="SC.updateNumber('view', 'zoom', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'zoom', 'range', 'number')"
+              <input type="range" id="zoom-range" min="0" max="5" step=".01" tabindex="1">
+            </td>
+            <td>
+              <input type="number" class="d5" id="zoom-number"
+					 min="1", max="100000" step=".1" tabindex="1">
+            </td>
+          </tr>
+		  <!--
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
+		  <tr>
+            <td>
+              Declination
+            </td>
+            <td>
+              <input type="range" id="declination-range" min="-90" max="90" step=".1"
+                     oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
                      >
             </td>
             <td>
-              <input type="number" class="d4" id="zoom-number" min="0.5" max="50" step=".1"
-                     oninput="SC.updateNumber('view', 'zoom', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'zoom', 'number', 'range')"
+              <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
+                     onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
                      >
             </td>
           </tr>
           <tr>
             <td>
-              Lines
+              Rt. Ascen.
             </td>
             <td>
-              <select id="lines" onclick="SC.updateBoolean('view', 'lines')"><option value="true">ON <option value="false">OFF</select>
+              <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
+                     oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+                     onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
+                     oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
+                     onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
+                     >
             </td>
           </tr>
-        </table>
-        <span class="option" onclick="SC.restoreViewDefaults()">Restore View Defaults</span>
+		  -->
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
+		  <tr title="Look directly at a planet.">
+			<td>View Planet&nbsp;&nbsp;</td>
+			<td>
+			  <select id="view-planet" tabindex="1">
+				<option value="none">None
+				<option value="sun">Sun
+				<option value="barycenter">Barycenter
+				<option value="mercury">Mercury
+				<option value="venus">Venus
+				<option value="earth">Earth
+				<option value="earth_moon">Earth-Moon
+				<option value="moon">Moon
+				<option value="mars">Mars
+				<option value="jupiter">Jupiter
+				<option value="saturn">Saturn
+				<option value="uranus">Uranus
+				<option value="neptune">Neptune
+			  </select>
+			</td>
+		  </tr>
+          <tr title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
+			<td>
+                Tracking&nbsp;&nbsp;
+			</td>
+            <td colspan="2">
+              <select id="tracking" tabindex="1">
+				<option value="none">None
+				<option value="point">Stars
+				<option value="sun">Sun
+				<option value="barycenter">Barycenter
+				<option value="mercury">Mercury
+				<option value="venus">Venus
+				<option value="earth">Earth
+				<option value="earth_moon">Earth-Moon
+				<option value="moon">Moon
+				<option value="mars">Mars
+	            <option value="jupiter">Jupiter
+				<option value="saturn">Saturn
+				<option value="uranus">Uranus
+				<option value="neptune">Neptune
+			  </select>
+            </td>
+		  </tr>
+		  <tr>
+			<td colspan="3"><hr></td>
+		  </tr>
+		  <tr>
+			<td colspan="3">
+			  <input type="button"
+					 id="restoreViewDefaults"
+					 value="Restore View Defaults"
+					 title="Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking." tabindex="1">
+			</td>
+		  </tr>
+		</table>
       </div>
     
-      <span class="accordion">Time</span>
+      <span class="accordion"  tabindex="1"
+			title="Date/time, timezone, rate of passage of time.">Date and Time</span>
       <div id="time" class="control">
-        <span id="current-time">Time Currently Set (UTC/GMT)</span>
+        <span id="current-time" title="Time offset from UTC">Timezone: UTC &plus;
+		  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+		</span>
         <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td> <input type="button" class="option" onclick="SC.changeTime({years: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({months: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({days: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({hours: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: 1})" value="+"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({millis: 1})" value="+"></td>
+            <td colspan="4">
+			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999"
+					 title="Year" tabindex="1">
+              &ndash;
+			  <input type="number" id="datetime-month" class="d2" min="0" max="13"
+					 title="Month" tabindex="1">
+              &ndash;
+			  <input type="number" id="datetime-date" class="d2" min="0" max="32"
+					 title="Day of Month" tabindex="1">
+              <br>
+			  <input type="number" id="datetime-hours" class="d2" min="-1" max="24"
+					 title="Hour (0-23)" tabindex="1">
+              :
+			  <input type="number" id="datetime-minutes" class="d2" min="-1" max="60"
+					 title="Minute" tabindex="1">
+              :
+			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
+					 title="Second" tabindex="1">
+			</td>
           </tr>
-          <tr>
-            <td id="datetime-year"></td>
-            <td>&ndash;</td>
-            <td id="datetime-month"></td>
-            <td>&ndash;</td>
-            <td id="datetime-date"></td>
-            <td>&nbsp;</td>
-            <td id="datetime-hours"></td>
-            <td>:</td>
-            <td id="datetime-minutes"></td>
-            <td>:</td>
-            <td id="datetime-seconds"></td>
-            <td>.</td>
-            <td id="datetime-millis"></td>
-            
-          </tr>
-          <tr>
-            <td> <input type="button" class="option" onclick="SC.changeTime({years: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({months: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({days: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({hours: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({minutes: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({seconds: -1})" value="&ndash;"></td>
-            <td></td>
-            <td> <input type="button" class="option" onclick="SC.changeTime({millis: -1})" value="&ndash;"></td>
-          </tr>
-        </table>
-        </div>
-        <span class="option" id="real-time" onclick="realTime()">Use Real Time</span>
-
+		  <tr>
+			<td colspan="6"><hr></td>
+		  </tr>
+		  <tr>
+			<td colspan="3">
+			  <input type="button" class="centered" id="real-time"
+ 					 title="Set current time, rate 1, clock started."
+					 value="Use Real Time" tabindex="1">
+			</td>
+			<td colspan="3">
+			  <input type="button" class="centered" id="localtime"
+ 				 title="Use local time as set on the computer."
+				 value="Use Local Time" tabindex="1">
+			</td>
+		  </tr>
+		</table>
+		</div>
         <table class="nonoption" style="width: 100%;">
           <tr>
-            <td style="width:5em;">
+            <td style="width:5em;"
+				title="Number of planetarium seconds per real second."
+				>
               Time Rate
             </td>
-            <td>
-              <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
-                     onchange="SC.updateTimeRate('time', 'time-rate')"
-                     >
+            <td title="Number of planetarium seconds per real second.">
+              <input type="number" class="d4" id="time-rate" min="-500" max="500"
+					 step=".1" tabindex="1">
             </td>
             <td>
-              <input type="button" class="option"  style="align:right;" id="rate-1"
-                     onclick="SC.updateTimeRate('time', 1)"
-                     value="Set Rate To 1">
+              <input type="button" class="nonoption" id="time-rate-one"
+					 style="align:right;" id="rate-1"
+                     value="Set Rate To 1" tabindex="1">
             </td>
           </tr>
           <tr>
@@ -337,98 +524,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               Clock is Started
             </td>
             <td>
-              <input type="button" class="option" id="toggle-clock"
-                     onclick="toggleTimeStopped()"
-                     value="Stop Clock">
+              <input type="button" class="nonoption" id="toggle-clock"
+                     value="Stop Clock" tabindex="1">
             </td>
           </tr>
         </table>
       </div>
 
-      <span class="accordion">Stars</span>
-      <div id="stars" class="control">
-        <table class="nonoption">
-          <tr>
-            <td>
-              Base Radius
-            </td>
-            <td>
-              <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
-                     oninput="SC.updateNumber('stars', 'starradius', 'range', 'number')"
-                     onchange="SC.updateNumber('stars', 'starradius', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
-                     oninput="SC.updateNumber('stars', 'starradius', 'number', 'range')"
-                     onchange="SC.updateNumber('stars', 'starradius', 'number', 'range')"
-                     >
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Brightness Boost
-            </td>
-            <td>
-              <input type="range" id="starbrightness-range" min="1.0" max="50" step=".1"
-                     oninput="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
-                     onchange="SC.updateNumber('stars', 'starbrightness', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="50" step=".1"
-                     oninput="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
-                     onchange="SC.updateNumber('stars', 'starbrightness', 'number', 'range')"
-                     >
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Color Level
-            </td>
-            <td>
-              <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
-                     oninput="SC.updateNumber('stars', 'colorlevel', 'range', 'number')"
-                     onchange="SC.updateNumber('stars', 'colorlevel', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
-                     oninput="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
-                     onchange="SC.updateNumber('stars', 'colorlevel', 'number', 'range')"
-                     >
-            </td>
-          </tr>
-        </table>
-        <span class="option" onclick="SC.restoreStarDefaults()">Restore Star Defaults</span>
-      </div>
-      
-      <span class="accordion">Planets</span>
+      <span class="accordion"  tabindex="1"
+			title="Size of planets, brightness of Sun.">Planets</span>
       <div id="planets" class="control">
         <table class="nonoption">
           <tr>
             <td>
-              Planet Magnification
+              Planet Magnification&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="planetmag-range" min="1" max="200" step=".1"
-                     oninput="SC.updateNumber('planets', 'planetmag', 'range', 'number')"
-                     onchange="SC.updateNumber('planets', 'planetmag', 'range', 'number')"
-                     >
+              <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
+                      tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="planetmag-number" min="1" max="200" step=".1"
-                     oninput="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
-                     onchange="SC.updateNumber('planets', 'planetmag', 'number', 'range')"
-                     >
+              <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
+					 step=".1" tabindex="1">
             </td>
           </tr>
-          <tr>
+          <tr style="display:none;">
             <td>
               Planet Color
             </td>
             <td>
-              <select id="planetcolor" onchange="SC.updateValue('planets', 'planetcolor')">
+              <select id="planetcolor" tabindex="1">
                 <option value="green">Green
                 <option value="blue">Blue
                 <option value="white">White
@@ -436,68 +561,181 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               </select>
             </td>
           </tr>
-          <tr>
+          <tr id="sun_mag_row">
             <td id="sun_mag">
-              Sun/Moon Magnification
+              Sun/Moon Magnification&nbsp;&nbsp;
             </td>
             <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="10" step=".1"
-                     oninput="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
-                     onchange="SC.updateNumber('planets', 'sunmoonmag', 'range', 'number')"
-                     >
+              <input type="range" id="sunmoonmag-range" min="1" max="100" step=".1"
+                     tabindex="1">
             </td>
             <td>
-              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="10" step=".1"
-                     oninput="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
-                     onchange="SC.updateNumber('planets', 'sunmoonmag', 'number', 'range')"
-                     >
+              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
+                      tabindex="1">
             </td>
           </tr>
           <tr>
-            <td>
+            <td title="Affects brightness of planets">
               Sun Brightness
             </td>
             <td>
               <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
-                     oninput="SC.updateNumber('planets', 'sunbrightness', 'range', 'number')"
-                     onchange="SC.updateNumber('planets', 'sunbrightness', 'range', 'number')"
-                     >
+                      tabindex="1">
             </td>
             <td>
               <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
-                     oninput="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
-                     onchange="SC.updateNumber('planets', 'sunbrightness', 'number', 'range')"
-                     >
+                      tabindex="1">
             </td>
           </tr>
         </table>
-		<span class="option" onclick="SC.restorePlanetDefaults()">Restore Planet Defaults</span>
+      <input type="button" class="centered" id="restorePlanetDefaults"
+             value="Restore Planet Defaults"
+			 title="Planet mag. 40, sun mag. 5, sun brightness 3." tabindex="1">
       </div>
 
-      <span class="option accordion">Planet Positions</span>
-      <div id="planet-location" class="control">
-        <span class="nonoption" id="sun-location"></span>
-        <span class="nonoption" id="mercury-location"></span>
-        <span class="nonoption" id="venus-location"></span>
-        <span class="nonoption" id="earth-location"></span>
-        <span class="nonoption" id="moon-location"></span>
-        <span class="nonoption" id="mars-location"></span>
-        <span class="nonoption" id="jupiter-location"></span>
-        <span class="nonoption" id="saturn-location"></span>
-        <span class="nonoption" id="uranus-location"></span>
-        <span class="nonoption" id="neptune-location"></span>
+      <span class="accordion"  tabindex="1"
+			title="Size, brightness, and color intensity of stars.">
+		Stars
+	  </span>
+      <div id="stars" class="control">
+        <table class="nonoption">
+		  <!--
+          <tr>
+            <td>
+              Base Radius
+            </td>
+            <td>
+              <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
+                     >
+            </td>
+            <td>
+              <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
+                     >
+            </td>
+          </tr>
+		  -->
+          <tr title="Affects size of bright stars, brightness of dim stars.">
+            <td>
+              Brightness Boost&nbsp&nbsp
+            </td>
+            <td>
+              <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
+                      tabindex="1">
+            </td>
+            <td>
+              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
+                      tabindex="1">
+            </td>
+          </tr>
+          <tr title="Color intensity of stars">
+            <td>
+              Color Level
+            </td>
+            <td>
+              <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
+                     tabindex="1">
+            </td>
+            <td>
+              <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
+                     tabindex="1">
+            </td>
+          </tr>
+        </table>
+		<input type="button" class="centered" id="restoreStarDefaults"
+               value="Restore Star Defaults"
+			   title="Brightness boost 80, color level 5" tabindex="1">
       </div>
-      
-      <span class="option" onclick="SC.restoreAllDefaults()">Restore All Defaults</span>
-      <span class="option" onclick="DOGULEAN.dismissContextMenu()">Dismiss</span>
+
+      <span id="screen-decorations" class="accordion"  tabindex="1"
+			title="Lines, labels, label colors, onscreen controls.">
+		Screen Decorations
+	  </span>
+      <div id="decorations" class="control">
+	    <table class="nonoption">
+          <tr title="Toggle lines of latitude, longitude, and ecliptic.">
+            <td>
+              Lines
+            </td>
+            <td>
+              <select id="lines" tabindex="1">
+				<option value="true">ON
+				<option value="false">OFF
+			  </select>
+            </td>
+          </tr>
+          <tr title="Toggle star and planet labels.  Same as double click.">
+            <td>
+              Labels
+            </td>
+            <td>
+              <select id="labels" tabindex="1">
+				<option value="true">All
+				<option value="planetsonly">Planets Only
+				<option value="false">None
+			  </select>
+            </td>
+          </tr>
+          <tr title="Use equally spaced colors or an alternate palette.">
+            <td>
+              Label Colors&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="colorblind" tabindex="1">
+				<option value="false">Equally spaced
+				<option value="true">Alternate</select>
+            </td>
+          </tr>
+          <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">
+            <td>
+              Direction Markings&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="directions" tabindex="1">
+				<option value="true">ON
+				<option value="false">OFF
+			  </select>
+            </td>
+          </tr>
+          <tr>
+            <td title="Turn on-screen controls on or off.">
+              On-Screen Controls&nbsp;&nbsp;
+            </td>
+            <td>
+              <select id="os-controls-on" tabindex="1">
+				<option value="true">ON
+				<option value="false">OFF
+			  </select>
+            </td>
+          </tr>
+	      <tr>
+			<td colspan="3">
+		      <input type="button" id="restoreDecorationDefaults"
+					 value="Restore Decoration Defaults"
+					 title="Lines ON, labels OFF, equi-spaced colors, no onscreen controls." tabindex="1">
+			</td>
+          </tr>
+	    </table>
+      </div>
+
+
+	  <!-- Can do without?
+      <input type="button"
+             onclick="SC.restoreAllDefaults()"
+             value="Restore All Defaults">
+      -->
+	  <table class="nonoption">
+		<tr>
+		  <td><input type="button" class="centered" id="dismiss"
+					 value="Dismiss" tabindex="1"></td>
+		  <td><input type="button" class="centered" id="restoreDefaults"
+					 value="All Defaults"
+					 title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
+	  </tr>
+	  </table>
     </div>
   </div>
-  <script>
-	window.onload = function () {
-
-		DOGULEAN.init( window, isMobile, isApple );
-
-	}
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/109/three.js"></script>
+  <!--<script src="js/three.js/three.min.js"></script>-->
+  <script src="js/planetarium.min.js"></script>
 </body>
 </html>

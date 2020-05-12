@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -30,7 +30,9 @@ import {
 
 import { distance } from './Star.js';
 import LabeledStar from './LabeledStar.js';
-import StarLabel from './StarLabel.js';
+import ConstellationLabel from './ConstellationLabel.js';
+import ShadowStar from './ShadowStar.js';
+import { ssettings } from './SSettings.js';
 
 import { constellations } from './constellations.js';
 
@@ -50,17 +52,15 @@ class LabelManager {
 		this.renderer = renderer;
 		this.up = new Vector3();
 
-		this.displayGroups = [];
-		this.shortNameGroup = new Group();
 		this.commonGroup = new Group();
 		this.commonGroup.visible = false;
+		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
 		LabeledStar.infoTextGroup.add( this.commonGroup );
 
 		//this.planetInfoGroup = planetInfoGroup;
-		this.displayGroups.push( LabeledStar.shortNameGroup );
-		this.displayGroups.push( LabeledStar.letterGroup );
-
-		this.displayMode = 0;
+		this.displayGroup = LabeledStar.labelGroup;
+		this.planetGroup = LabeledStar.planetLabelGroup;
+		this.displayLabels = false;
 		this.enabled = true;
 
 	}
@@ -78,37 +78,57 @@ class LabelManager {
 
 	}
 
-	displayOff() {
+	nextDisplayMode() {
 
-		return this.displayMode === this.noDisplay;
+		switch ( this.displayLabels ) {
+
+		case 'false':
+			this.setLabels( 'true' );
+			break;
+
+		case 'true':
+			this.setLabels( 'planetsonly' );
+			break;
+
+		default:
+			this.setLabels( 'false' );
+
+		}
 
 	}
 
-	nextDisplayMode() {
+	setLabels( labelsOn ) {
 
-		this.displayMode = ( this.displayMode + 1 ) % this.displayModeMax;
+		this.displayLabels = labelsOn;
+		ssettings.set( 'decoration', 'labels', labelsOn );
+
 		this.setUpDirection();
 
-		for ( var idx = 0; idx < this.displayModeMax - 1; idx ++ ) {
+		switch ( this.displayLabels ) {
 
-			if ( this.displayMode === idx + 1 ) {
+		case 'true':
+			ShadowStar.recomputeLabelVectors = true;
+			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
+			ShadowStar.recomputeLabelVectors = false;
+			this.displayGroup.visible = true;
+			this.planetGroup.visible = true;
+			this.commonGroup.visible = true;
+			//this.planetInfoGroup.visible = ( idx === 0 );
+			break;
 
-				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, idx === 0 );
-				this.displayGroups[ idx ].visible = true;
-				this.commonGroup.visible = true;
-				//this.planetInfoGroup.visible = ( idx === 0 );
-
-			} else {
-
-				this.displayGroups[ idx ].visible = false;
-
-			}
-
-		}
-		if ( this.displayOff() ) {
-
+		case 'planetsonly':
+			ShadowStar.recomputeLabelVectors = true;
+			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
+			ShadowStar.recomputeLabelVectors = false;
+			this.displayGroup.visible = false;
+			this.planetGroup.visible = true;
 			this.commonGroup.visible = false;
-			//this.planetInfoGroup.visible = false;
+			break;
+
+		default:
+			this.displayGroup.visible = false;
+			this.planetGroup.visible = false;
+			this.commonGroup.visible = false;
 
 		}
 
@@ -116,10 +136,10 @@ class LabelManager {
 
 	orientDisplay() {
 
-		if ( this.enabled && ! this.displayOff() ) {
+		if ( this.enabled && this.displayLabels ) {
 
 			this.setUpDirection();
-			LabeledStar.orientLabels( this.camera, this.up, this.displayMode === 1 );
+			LabeledStar.orientLabels( this.camera, this.up );
 
 		}
 
@@ -127,19 +147,19 @@ class LabelManager {
 
 	updateDisplay( starLabels, planetLabels ) {
 
-		if ( this.enabled && ! this.displayOff() ) {
+		if ( this.enabled && this.displayLabels ) {
 
 			this.setUpDirection();
 			if ( starLabels ) {
 
-				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, this.displayMode === 1 );
+				LabeledStar.setLabelPositionAndVisibility( this.camera, this.up );
 
 			} else if ( planetLabels ) {
 
-				LabeledStar.updatePlanetLabels( this.camera, this.up, this.displayMode === 1 );
+				LabeledStar.updatePlanetLabels( this.camera, this.up );
 
 			}
-			LabeledStar.orientLabels( this.camera, this.up, this.displayMode === 1 );
+			LabeledStar.orientLabels( this.camera, this.up );
 
 			//this.positionConstellationLabels();
 			for ( let constell in constellations ) {
@@ -166,7 +186,8 @@ class LabelManager {
 	orientConstellationLabels( constellation, zoom ) {
 
 		zoom = zoom || this.camera.zoom;
-		var starScaleFactor = baseStarScaleFactor / Math.max( 1, zoom - 0.2 );
+		var starScaleFactor = LabeledStar.getStarScaleFactor( zoom );
+		// baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
 		var labelObj;
@@ -174,7 +195,20 @@ class LabelManager {
 
 			labelObj = labelObjs[ idx ];
 
-			labelObj.labelMesh.up.copy( this.up );
+			if ( labelObj.orthogVtr ) {
+
+				labelObj.labelMesh.up = labelObj.orthogVtr;
+				if ( labelObj.orthogVtr.dot( this.up ) < 0 ) {
+
+					labelObj.orthogVtr.multiplyScalar( - 1 );
+
+				}
+
+			} else {
+
+				labelObj.labelMesh.up.copy( this.up );
+
+			}
 			labelObj.labelMesh.lookAt( this.camera.position );
 			labelObj.setScaleFactor( starScaleFactor );
 
@@ -182,9 +216,7 @@ class LabelManager {
 
 	}
 
-	addConstellationLabels( zoom ) {
-
-		zoom = zoom || this.camera.zoom;
+	addConstellationLabels() {
 
 		var constell;
 		var labelObj, labelPos;
@@ -200,7 +232,7 @@ class LabelManager {
 				for ( var idx = 0; idx < constell.labelPos.length; idx ++ ) {
 
 					labelPos = constell.labelPos[ idx ];
-					labelObj = new StarLabel(
+					labelObj = new ConstellationLabel(
 						constell.color,
 						constell.nom.toUpperCase(),
 						undefined,
@@ -217,15 +249,27 @@ class LabelManager {
 					);
 
 					labelObj.getPosition().setFromSpherical( spherical );
-					constell.labelPos[ idx ] = labelObj.getPosition().clone();
+					//constell.labelPos[ idx ] = labelObj.getPosition().clone();
 
+					if ( constell.labelAngles &&
+						 typeof constell.labelAngles[ idx ] === 'number' ) {
 
+						let angle = constell.labelAngles[ idx ];
+						let normal = labelObj.getPosition().clone().normalize();
+						labelObj.orthogVtr = Utils.yaxis.clone();
+						labelObj.orthogVtr.projectOnPlane( normal );
+						labelObj.orthogVtr.normalize();
+						labelObj.orthogVtr.applyAxisAngle( normal, - angle * Math.PI / 180 );
+						labelObj.vtr = new Vector3();
+						labelObj.vtr.crossVectors( normal, labelObj.orthogVtr );
+
+					}
 					this.commonGroup.add( labelObj.labelMesh );
 
 					constell.labelObjs.push( labelObj );
 
 				}
-				this.orientConstellationLabels( constell, zoom );
+				//this.orientConstellationLabels( constell, zoom );
 
 			}
 
@@ -375,13 +419,12 @@ Object.assign(
 	{
 
 		noDisplay: 0,
-		shortNames: 1,
-		all: 2,
+		all: 1,
 		greekOrBright: 3,
 		bsNos: 4,
 		greekLettersBright: 5,
 		greekLetters: 6,
-		displayModeMax: 3,
+		displayModeMax: 2,
 
 	}
 );

@@ -8,7 +8,8 @@ div#container {
 }
 
 div.controls {
-    position: absolute;
+	position: absolute;
+	font-size: 20px;
     z-index: 999;
     //color: blue;
     background-color: #d8d8ff; //lightblue;
@@ -40,6 +41,10 @@ div.controls .heading {
     padding: 2px 4px 2px 4px;
 }
 
+.element {
+	display: block;
+}
+
 .accordion {
     padding: 4px 16px;
     display: block;
@@ -48,7 +53,7 @@ div.controls .heading {
     cursor: pointer;
 }
 
-.accordion.active, .accordion:hover {
+.accordion:active, .accordion:hover, .kbAccessible .accordion:focus {
     background-color: #a0a0ff;//mediumblue;
 }
 
@@ -58,9 +63,22 @@ div.controls .heading {
     display: block;
 }
 
-.option:active, .option:hover {
+.optionnonblock {
+    padding: 4px 16px;
+    color: black;
+	display: inline;
+}
+
+.option:active, .option:hover, .optionnonblock:active, .optionnonblock:hover {
     background-color: #7070ff; //limegreen;
 }
+.option:focus {
+    background-color: #7070ff; //limegreen;
+}
+.optionnonblock:focus {
+    background-color: #7070ff; //limegreen;
+}
+
 
 input.option, input.nonoption {
   margin: 0;
@@ -68,7 +86,7 @@ input.option, input.nonoption {
   border: 1px solid #777;
   background-color: #9090ff;
   padding: 0px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: normal;
   cursor: pointer;  
 }
@@ -78,37 +96,55 @@ input[type=button] {
   //margin: 6px;
   width: auto;
   border: 1px solid #777;
-  //background-color: #c0c0ff;
-  padding: 4px 4px 4px 4px;
-  font-size: 18px;
+  color: black;
+  background-color: #a0a0ff;
+  padding: 2px 2px 2px 2px;
+  font-size: 20px;
   font-weight: normal;
   //cursor: pointer;
   text-align: center;
   align: center;
 }
 
+input[type=button]:hover {
+  background-color: #8080ff;
+}
+input[type=button]:focus {
+  background-color: #8080ff;
+}
 input[type=button]:active {
-  background-color: #7070ff;
+  background-color: #5050ff;
 }
 
 select {
-    margin: 10px 10px 10px auto;
+    margin: 2px 4px 2px auto;
     border: none;
     color: white;
     background-color: #7070ff;
-    font-size: 18px;
+    font-size: 20px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
     border-radius: 5px;
 }
 
+.kbAccessible select:focus {
+    background-color: #5050ff;
+}
+
 input[type="number"] {
     -moz-appearance: textfield;
+	font-size: 20px;
+	background-color: #cfcfff;
+    text-align: right;
 }
+
 input[type="number"]:hover,
-input[type="number"]:focus {
+.kbAccessible input[type="number"]:focus {
     -moz-appearance: number-input;
-    text-align: left;
+}
+
+.centered {
+	margin: 1% 5%;
 }
 
 input[type="number"].d2 {
@@ -120,8 +156,12 @@ input[type="number"].d3 {
     text-align: center;
 }
 input[type="number"].d4 {
-    width: 4.0em;
+    width: 3.2em;
     text-align: center;
+}
+input[type="number"].d5 {
+    width: 4em;
+	padding-right: 0.25em;
 }
 
 
@@ -131,8 +171,10 @@ input[type=range] {
     width: 100%;
     margin: 13.8px 0;
 }
-input[type=range]:focus {
+.kbAccessible input[type=range]:focus {
     outline: none;
+    background: #9090ff;
+    background-color: #9090ff;
 }
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
@@ -143,6 +185,10 @@ input[type=range]::-webkit-slider-runnable-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
+.kbAccessible input[type=range]:focus::-webkit-slider-runnable-track {
+    background: #9030ff;
+}
+
 input[type=range]::-webkit-slider-thumb {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
     border: 1px solid #000000;
@@ -166,7 +212,10 @@ input[type=range]::-moz-range-track {
     border-radius: 1.3px;
     border: 0.2px solid #010101;
 }
-input[type=range]::-moz-range-thumb {
+.kbAccessible input[type=range]:focus::-moz-range-track {
+    background-color: #9030ff;
+}
+}input[type=range]::-moz-range-thumb {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
     border: 1px solid #000000;
     height: 16px;
@@ -195,6 +244,24 @@ input[type=range]::-ms-fill-upper {
     border-radius: 2.6px;
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
 }
+input[type=range]input[type=range]::-ms-fill-lower {
+    background: #9030ff;
+}
+input[type=range]::-ms-fill-upper {
+    background: #9030ff;
+}
+::-ms-fill-lower {
+    background: #1010ff;
+    border: 0.2px solid #010101;
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+}
+.kbAccessible input[type=range]:focus::-ms-fill-upper {
+    background: #1010ff;
+    border: 0.2px solid #010101;
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+}
 input[type=range]::-ms-thumb {
     box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
     border: 1px solid #000000;
@@ -203,4 +270,213 @@ input[type=range]::-ms-thumb {
     border-radius: 8px;
     background: #6060ff;
     cursor: pointer;
+}
+
+.onscreen_controls {
+	color: #777;
+	background-color: rgba(0,0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	height: auto;
+	position: absolute;
+	width: auto;
+	display: none;
+}
+
+.onscreen_controls2 {
+	color: #777;
+	background-color: rgba(0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	//height: auto;
+	position: absolute;
+	//width: auto;
+	//display: none;
+}
+
+.onscreen_controls input[type=number] {
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(11,11,11, 0.6);
+	border: 1px solid #777;
+	margin: .2ex 0px .2ex 0px;
+}
+.onscreen_controls input[type=number]:hover {
+	color: #aaa;
+	background-color: rgba(64,64,64);
+}
+.onscreen_controls input[type=number]:active {
+	color: #aaa;
+	background-color: #7f5050;
+}
+
+.onscreen_controls input[type=button] {
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(11,11,11, 0.6);
+	margin: .2ex 0px .2ex 0px;
+}
+.onscreen_controls input[type=button]:hover {
+	color: #aaa;
+	background-color: rgba(64,64,64);
+}
+.kbAccessible .onscreen_controls input[type=button]:focus {
+	color: #aaa;
+	background-color: rgba(64,64,255);
+}
+.onscreen_controls input[type=button]:active {
+	color: #aaa;
+	background-color: #7f5050;
+}
+
+.top_left {
+	left: 0.4ex;
+	top: 0.2ex;
+	padding: .25ex .5em .5ex 0;
+}
+
+.top_right {
+	top: 0.2ex;
+	right: 0.4ex;
+	padding: 0 0 .5ex .5em;
+}
+
+.bottom_left {
+	left: 0.4ex;
+	bottom: 0.2ex;
+	padding: .5ex .5em 0 0;
+}
+
+.bottom_right {
+	right: 0.4ex;
+	bottom: 0.2ex;
+	padding: .5ex 0 0 .5em;
+}
+
+/* #equ_pos { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 500; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* } */
+/* #os_controls { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 500; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* 	margin: 2px auto 2px 4px; */
+/* } */
+/* #os_planets { */
+/* 	position: absolute; */
+/* 	color: #777; */
+/* 	background-color: rgba(0,0,0,0); */
+/* 	font-size: 24px; */
+/*     z-index: 600; */
+/* 	height: 200; */
+/* 	width: auto; */
+/* 	position: absolute; */
+/* 	margin: 2px auto 2px 4px; */
+/* } */
+
+
+.onscreen_controls select {
+	font-size: 24px;
+	color: #777;
+	background-color: rgba(11,11,11, 0.6);
+	border: 1px solid #777;
+	margin: .2ex 0px .2ex 0px;
+    -webkit-border-radius: 1px;
+    -moz-border-radius: 1px;
+    border-radius: 1px;
+	z-index: 995;
+}
+.onscreen_controls select:hover {
+	color: #aaa;
+	background-color: rgba(64,64,64);
+}
+.kbAccessible .onscreen_controls select:focus {
+	color: #aaa;
+	background-color: rgba(64,64,255);
+}
+.onscreen_controls select:active {
+	color: #aaa;
+	background-color: #7f5050;
+}
+
+
+/* Custom checkbox from W3Schools */
+ /* Customize the label (the container) */
+.custom_checkbox {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  //font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.custom_checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.custom_checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+}
+
+/* On mouse-over, add a grey background color */
+.custom_checkbox:hover input ~ .custom_checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.custom_checkbox input:checked ~ .custom_checkmark {
+  background-color: #50507f;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.custom_checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.custom_checkbox input:checked ~ .custom_checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.custom_checkbox .custom_checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
 }

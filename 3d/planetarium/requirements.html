@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Requirements</title>
+
+    <link rel="stylesheet" href="/css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+		  
+	  }
+	</script>
+  </head>
+
+  <body>
+
+   <div class="header">
+
+	  <div class="topleft">
+        <img src="images/dogtooth-55-50.png">
+      </div>
+      <div class="topright">
+        <a href="index.html">Planetarium Main Page</a><br>
+        <a href="technical.html">Technical Background</a><br>
+      </div>
+      <div class="topcenter">
+		<button type="button" class="enterbutton"
+				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
+		      <span>Press Here To</span>
+			  <span style="font-size: 1.5em; display: block">Enter The Planetarium</span></button>
+		</table>
+      </div>
+    </div>
+
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.1</h1>
+	<h1 style="margin-block-start: 0.3em;">Space Traveler Edition</h1>
+
+    <h2>Requirements and Recommendations</h2>
+
+	<h3>Basic Requirements</h3>
+    <ul>
+	  <li>
+        You will need a browser that supports HTML5 and WebGL.  That
+        means your system needs to support OpenGL.  A reasonably
+        recent middle-of-the-line graphics processor should be good enough.
+	  </li>
+	  <li>
+        On Windows or Linux, Chrome, Opera, Firefox, Phoenix,
+        DuckDuckGo and MS Edge are all ok.  Firefox does not perform
+        as well as the others.  The planetarium <i>does not</i>
+        support Internet Explorer.
+	  </li>
+	  <li>
+        On Mac OS X, Chrome, Opera, Firefox, and Safari should all
+        perform about equally well.  On some platforms, Safari has a
+        problem that stars, labels or lines behind a planet will show
+        through it.  This appears to be a problem with the WebGL
+        implementation in some versions of Safari.  If you run into
+        it, try Chrome.
+	  </li>
+	  <li>
+        A reasonably high-definition monitor should suffice, but
+        higher definition is better.  A big UHD TV is excellent!
+	  </li>
+	</ul>
+
+	<h3>If the Planetarium Seems to be Eating Up Too Many of Your Machine's Cycles</h3>
+
+	Depending on the zoom and time rate you have set, the Planetarium
+	may update the screen as often as 10 times per second.  If that
+	doesn't leave your machine enough cycles to do other things, then
+	maybe you shouldn't run the Planetarium on that machine.
+
+	<p><b>If you still want to run the Planetarium on that
+      machine</b>, try reloading the page.  After that, if your
+      machine is still too slow, don't use it to run the planetarium.
+
+    <p>If your machine's performance is ok after reloading, then, in
+	  future, don't zoom in so much or set the clock rate so high.
+	  Your device is probably marginal for using the Planetarium.
+
+	<h3>A Note on Privacy</h3> The Planetarium is a static web page
+	running a large Javascript application.  It does not communicate
+	with the web server using cookies.  It uses the browser's
+	persistent storage to save your control settings between sessions.
+
+
+	<h3 id="pointing-devices">What If I Don't Have a Mouse With Two
+	  Buttons and a Wheel?</h3>
+
+	To use the Planetarium, you need a pointing device that can imitate
+	the following things that you can do with a standard mouse that has
+	left and right buttons and a mouse wheel:
+
+	<ol>
+	  <li>Left-click:  Click the left mouse button.
+	  <li>Left-drag:  Hold the left mouse button down and drag the mouse.
+	  <li>Right click: Click the right mouse button.
+	  <li>Turn the mouse wheel.
+	</ol>
+	The following are descriptions of how to do this with various
+	pointing devices I know about.
+
+	<h4>Standard Touchpad</h4>
+
+	<ol>
+	  <li>Left-click: Press down on the touchpad with on finger and release.
+	  <li>Left-drag: Press down with one finger and either move that
+		same finger or glide another finger over the touchpad.  I find
+		that gliding with another finger is usually easier.
+	  <li>Right-click: Press down with two fingers.
+	  <li>Turn the mouse wheel: Touch two fingers to the mouse pad and
+		glide them on the pad.  If the touchpad is part of a laptop,
+		the direction to glide is toward you or away.
+	</ol>
+
+	<h4>Mice That Don't Have Obvious Buttons</h4>
+
+	The ones I am familiar with work as follows.
+	<ol>
+	  <li>Left-click:  Press the left side of the mouse and release.
+	  <li>Left-drag: Press and hold the left side of the mouse and
+		drag the mouse.
+	  <li>Right click: Press the right side of the mouse and release.
+	  <li>Turn the mouse wheel: Stroke the middle of the mouse.
+	</ol>
+
+
+	<h4>Touchscreens</h4>
+
+	Touchscreens are not officially supported, but the following may
+	work on platforms other than iOS.  iOS is <i>really</i> not supported.
+	<ul>
+	  <li>Left-click: Touch with one finger.
+	  <li>Left-drag: Touch one finger and drag.
+	  <li>Briefly touching a star or planet
+		will display its info bar for three seconds.
+	  <li>Right click: Long touch with one finger.
+	  <li>Mouse wheel: Touch the screen with two fingers and pinch them
+		together or spread them apart.
+	</ul>
+
+	<p>Sliders don't work very well and neither do the little up and
+	  down arrows in number entry boxes, but if you don't use the
+	  control panel much anyway, you may do all right.
+	</p>
+
+	<h3>Tablets, etc.</h3>
+
+	The discussion of touchscreens, above, applies.
+
+	<ul>
+	  <li>iOS is not supported.
+	  <li>
+		I have had reasonably good results with recent Android
+		tablets.  The main problem is that the browsers do not support
+		number input elements with the little "up" and "down" buttons,
+		so you have to type in the numbers.  Sliders do not work very
+		well either.
+
+	  <li>The Planetarium is not designed for smaller formats like
+		smartphones.  If you want functionality like Stargazing mode
+		so you can identify stars when you look at the sky, there
+		are <i>many</i> apps that do that.  Use one of those.
+	  </li>
+    </ul>
+
+	<p style="margin: 4ex 0em;">
+    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
+    
+    <footer class="footer">
+      <div style="margin: 2em">
+		<img src="images/canismajor.png">
+      </div>
+      <div>
+        <script>
+		  var _ = '@';
+          var a = 'd';
+          var h = 'z';
+          var d = 'u';
+          var t3 = '6';
+          var c = 'g';
+          var f = 'e';
+          var t4 = '4';
+          var b = 'o';
+          var b1 = 'a';
+          var bb = 'w';
+          var e = 'l';
+          var t1 = '&';
+          var g = 'e';
+          var m = "gmail";
+          var n = "com";
+          var t2 = '#';
+          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          + m + '.' + n + '<br/>');
+          document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+        </script>
+      </div>
+    </footer>
+    <script type="text/javascript">
+      //document.addEventListener( "contextmenu", function (e) {
+      //    e.preventDefault();
+      //});
+    </script>
+  </body>
+</html>

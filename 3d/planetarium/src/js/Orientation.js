@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -34,7 +34,7 @@ import { ssettings } from './SSettings.js';
 let needAlphaAdjustment = false;
 let alphaAdjustment = 0;
 let noDOC = false;
-let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 function setNoDOC( val ) {
 

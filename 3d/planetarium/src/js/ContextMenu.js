@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -29,8 +29,8 @@ let contextMenu;
 
 // we should look at screen size among other things to decide how to do the menu
 // do we need an "Android" clause as heliocentric-mobile.html?
-let isMobile = navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-let isApple = navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+let isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
 
 
@@ -109,31 +109,22 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 		windowWidth = window.innerWidth;
 		windowHeight = window.innerHeight;
 
-		if ( isMobile && isApple ) {
+		if ( ( windowWidth - clickCoordsX ) < menuWidth ) {
 
-			menu.style.left = '0px';
-			menu.style.top = '0px';
+			menu.style.left = windowWidth - menuWidth + 'px';
 
 		} else {
 
-			if ( ( windowWidth - clickCoordsX ) < menuWidth ) {
+			menu.style.left = ( clickCoordsX - 15 ) + 'px';
 
-				menu.style.left = windowWidth - menuWidth + 'px';
+		}
+		if ( ( windowHeight - clickCoordsY ) < menuHeight ) {
 
-			} else {
+			menu.style.top = windowHeight - menuHeight + 'px';
 
-				menu.style.left = ( clickCoordsX - 15 ) + 'px';
+		} else {
 
-			}
-			if ( ( windowHeight - clickCoordsY ) < menuHeight ) {
-
-				menu.style.top = windowHeight - menuHeight + 'px';
-
-			} else {
-
-				menu.style.top = ( clickCoordsY - 15 ) + 'px';
-
-			}
+			menu.style.top = ( clickCoordsY - 15 ) + 'px';
 
 		}
 
@@ -158,19 +149,12 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	function init() {
 
-		if ( ! isMobile ) {
-
-			contextListener();
-			//clickListener();
-			keyupListener();
-
-		}
 		let acc = document.getElementsByClassName( 'accordion' );
 		let i;
 
 		for ( i = 0; i < acc.length; i ++ ) {
 
-			acc[ i ].addEventListener( 'click', function ( event ) {
+			let handler = function ( event ) {
 
 				event.stopPropagation();
 				event.preventDefault();
@@ -191,25 +175,44 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 				}
 
-			}, { passive: false } );
+			};
+
+			let keyHandler = function ( e ) {
+
+				// enter key
+				if ( e.code === 'Enter' ) {
+
+					event.stopPropagation();
+					event.preventDefault();
+
+					/* Toggle between adding and removing the "active" class,
+					   to highlight the button that controls the panel */
+					this.classList.toggle( 'active' );
+
+					/* Toggle between hiding and showing the active panel */
+					let panel = this.nextElementSibling;
+					if ( panel.style.display === 'block' ) {
+
+						panel.style.display = 'none';
+
+					} else {
+
+						panel.style.display = 'block';
+
+					}
+
+				}
+
+			};
+			acc[ i ].addEventListener( 'click', handler, { passive: false } );
+			acc[ i ].addEventListener( 'touchend', handler, { passive: false } );
+			acc[ i ].addEventListener( 'keyup', keyHandler, { passive: false } );
 
 		}
 
 	}
 
-	let listener = function ( e ) {
-
-		if ( e ) {
-
-			e.stopPropagation();
-			e.preventDefault();
-
-		}
-		listener2( getPosition( e ) );
-
-	};
-
-	let listener2 = function ( clickCoords ) {
+	let listener2 = function ( clickCoords, doFocus ) {
 
 		positionMenu( clickCoords, menu );
 		if ( menu.style.display === 'block' ) {
@@ -224,16 +227,11 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 			menu.addEventListener( 'mouseenter', onActivate, { passive: false } );
 		    menu.addEventListener( 'mouseleave', onDeactivate, { passive: false } );
 			menu.style.display = 'block';
+			if ( doFocus ) menu.focus();
 
 		}
 
 	};
-
-	function contextListener() {
-
-		document.addEventListener( 'contextmenu', listener, true );
-
-	}
 
 	function toggleMenuOff() {
 
@@ -245,46 +243,9 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
-	// function clickListener() {
-
-	// 	document.addEventListener(
-
-	// 		'click',
-	// 		function ( e ) {
-
-	// 			let touches = e.changedTouches || e.touches;
-
-	// 			if ( touches && touches.length !== 1 ) return;
-
-	// 			//let clickeElIsLink = clickInsideElement( e, 'controls' );
-
-	// 			// if ( !clickeElIsLink && menuOn() ) {
-	// 			//     toggleMenuOff();
-	// 			//     e.preventDefault();
-	// 			//     e.stopPropagation();
-	// 			// }
-
-	// 		}, true );
-
-	// }
-
-	function keyupListener() {
-
-		window.onkeyup = function ( e ) {
-
-			if ( e.keyCode === 27 ) {
-
-				toggleMenuOff();
-
-			}
-
-		};
-
-	}
-
 	function menuOn() {
 
-		return isMobile ? window.disablePPointerEvents : menu.style.display === 'block';
+		return menu.style.display === 'block';
 
 	}
 

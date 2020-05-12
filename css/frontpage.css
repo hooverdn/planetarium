@@ -1,0 +1,56 @@
+
+body {
+    margin: 11% 20%;
+    font: 28px "Fira Sans", Helvetica, Arial, sans-serif;
+	background-color: rgb(12, 12, 56); //midnightblue;
+	color: silver;
+	text-align: center;
+}
+
+a {
+	color: silver;
+}
+a:visited {
+	color: silver;
+}
+a:hover {
+	color: lightblue;
+}
+
+.header {
+    margin: 1ex 1em;
+}
+
+.topleft {
+    float: left;
+    text-align: left;
+}
+
+.topcenter {
+    overflow: hidden;
+    text-align: center;
+}
+
+.topright {
+    float: right;
+    text-align: right;
+}
+
+.footer {
+    margin: 4em;
+    text-align: center;
+    color:#557;
+    font-size: .7em;
+}
+
+li {
+	margin: 1ex;
+}
+
+h1 {
+    margin-top: 3ex;
+}
+
+h3 {
+    margin-top: 3ex;
+}

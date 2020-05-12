@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -23,7 +23,6 @@
  */
 
 import * as THREE from 'three';
-import { webgl, getWebGLErrorMessage } from 'Detector';
 import { ssettings, } from './SSettings.js';
 import SettingsControl, { time, } from './SettingsControl.js';
 import Bands from './Bands.js';
@@ -32,59 +31,122 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	j2000obliquity,
+	planets,
+	planetMeshes,
 	sunBaseBrightness,
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
-import LabeledStar from './LabeledStar';
+import StarLabel from './StarLabel.js';
+import LabeledStar from './LabeledStar.js';
 import ShadowStar from './ShadowStar.js';
 
 import LabelManager from './LabelManager.js';
-import { initContextMenu } from './ContextMenu.js';
+import { contextMenu, initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
-let justFocused = false;
-let disablePPointerEvents = false;
 let disableMouseEvents = false;
 
-let settingsElem = null;
+let controlsElem = document ? document.getElementById( 'controls' ) : null;
+let controlElements = document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 
 const pos = new THREE.Vector3();
+let isApple;
+let isAndroid;
+let isMobile;
+
+let firstBody = null;
+let msgHTML = '';
+let msgTimeout = undefined;
+
 
 function isInElem( elem, pageX, pageY ) {
 
 	if ( ! elem ) return false;
 
 	let domRect = elem.getBoundingClientRect();
-	return domRect.x <= pageX && pageX <= domRect.x + domRect.width &&
-        domRect.y <= pageY && pageY <= domRect.y + domRect.height;
+	let left = domRect.x || domRect.left;
+	let top = domRect.y || domRect.top;
+
+	return left <= pageX && pageX <= left + domRect.width &&
+        top <= pageY && pageY <= top + domRect.height;
+
+}
+
+function isInControlElem( pageX, pageY ) {
+
+	return isInElem( controlsElem, pageX, pageY ) ||
+		isInOnscreenControlElem( pageX, pageY );
+
+}
+
+function isInOnscreenControlElem( pageX, pageY ) {
+
+	for ( let idx = 0; idx < controlElements.length; idx ++ ) {
+
+		if ( isInElem( controlElements.item( idx ), pageX, pageY ) )
+			return true;
+
+	}
+	return false;
 
 }
 
 let controls = null;
-let refreshObj = {};
 
 // once everything is loaded, we run our Three.js stuff.
-function init( window, isMobile, isApple ) {
+function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
-	SettingsControl.initValues( window, isMobile );
+	isMobile = isMobileIn;
+	isApple = isAppleIn;
+	isAndroid = isAndroidIn;
+
+	DecoratedPlanet.loadTextures( function () {
+
+		init2( window );
+
+	} );
+
+}
+
+function init2( window ) {
 
 	let raycaster = new THREE.Raycaster();
 	let mouse = new THREE.Vector2();
 
 	let scene = new THREE.Scene();
+	scene.name = 'scene';
 	scene.background = new THREE.Color( 0x000000 );
-	//let shellRadius = distance * 1.5;//0003; // + 5 * unit;
 
-	// 45 for mobile so the labels come out a bit bigger without zoom
-	let fov = isMobile ? 40 : 60;
+	let group = new THREE.Group();
+	group.name = 'group';
+	scene.add( group );
+
+	let solarSystem = new THREE.Group();
+	solarSystem.name = 'solarSystem';
+	group.add( solarSystem );
+	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
+
+	LabeledStar.initStars( group );
+	DecoratedPlanet.init( solarSystem );
+
+	// Planets have to exist before we can create viewer.
+	let unixtime = time.getTime();
+	addPlanets( unixtime );
+
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
-		1.3 * distance,
+		1.1 * Bands.radius,
 		isMobile
 	);
+
+	// We didn't have a home planet when we created planets, so we
+	// have to update radii now.
+	DecoratedPlanet.updatePlanetRadii();
+
+	ShadowStar.init( viewer.camera );
 
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
@@ -100,13 +162,6 @@ function init( window, isMobile, isApple ) {
 	//renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
-	let group = new THREE.Group();
-	group.name = 'group';
-	scene.add( group );
-
-	let solarSystem = new THREE.Group();
-	solarSystem.name = 'solarSystem';
-	group.add( solarSystem );
 	//let planetInfoGroup = new THREE.Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
 	//planetInfoGroup.visible = false;
@@ -128,34 +183,13 @@ function init( window, isMobile, isApple ) {
 
 	// The solarSystem is in Earth's ecliptic plane because
 	// star positions are in Earth equatorial coordinates.
-	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 
-	LabeledStar.initStars( group );
-	DecoratedPlanet.init( solarSystem );
-	// has to happen after initStars
-	ShadowStar.init( viewer.camera );
-
-	let unixtime = time.getTime();
-	addPlanets( unixtime );
-
+	let zoom = ssettings.get( 'view', 'zoom' );
 	let bands = new Bands( group, isMobile );
-	bands.setVisible( ssettings.get( 'view', 'lines' ) );
+	bands.setZoom( zoom );
+	viewer.setZoom( zoom );
 
-	viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
-	bands.setPlanet( viewer.homePlanet );
-
-	viewer.setLatLong(
-		ssettings.get( 'location', 'latitude' ),
-		ssettings.get( 'location', 'longitude' )
-	);
-	viewer.rotateDegrees(
-		ssettings.get( 'view', 'elevation' ),
-		ssettings.get( 'view', 'rotation' )
-	);
-	viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
-	viewer.updateProjectionMatrix();
-
-	controls = new Controls( viewer.camera, renderer );
+	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
 	let webglDiv = document.getElementById( 'WebGL-output' );
@@ -168,29 +202,50 @@ function init( window, isMobile, isApple ) {
 	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
 
+	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+	// SettingsControl.InitValues needs to happen *after* a home
+	// planet has been set, as it triggers Viewer actions that assume
+	// that the camera has been attached to a home planet.
+	SettingsControl.initValues( window, isMobile );
+
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
-	if ( isMobile ) labelManager.nextDisplayMode();
+	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+	labelManager.updateDisplay( true, true );
+	ShadowStar.updateShadowPositions();
+	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+	viewer.addViewListener( function () {
+
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		render();
+
+	} );
 
 	refresh();
+	bands.setPlanet( viewer.homePlanet );
+	redrawPlanets();
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
+	// XXX: check for mobile
+	disableMouseEvents = isMobile || isAndroid;
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
 		document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
-		// Mac OS X m ay be more likely to get the click event, maybe.
+		// Mac OS X may be more likely to get the click event, maybe.
 		//document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
-		document.addEventListener( 'click', onDocumentMouseUp, options1 );
+		document.addEventListener( 'dblclick', onDocumentMouseUp, options1 );
 
 	} else {
 
 		document.addEventListener( 'click', function ( ev ) {
 
-			if ( ! disablePPointerEvents ) {
+			if ( isInControlElem( ev.clientX, ev.clientY ) ) {
 
 				ev.stopPropagation();
 				ev.preventDefault();
@@ -205,12 +260,17 @@ function init( window, isMobile, isApple ) {
 	document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
+	// Not supported by Chrome or Opera on Android.
+	if ( ! isMobile ) {
+
+		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
+		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
+
+	}
 	window.addEventListener( 'resize', onWindowResize );
 
-	// call the render function
-	let refreshTurnedOn = true;
-	refreshSeries();
-
+	// trigger time updates that will invoke update and render
+	time.setUpdateInterval( 5000 / viewer.getZoom() );
 
 	function addPlanets( unixtime ) {
 
@@ -226,20 +286,7 @@ function init( window, isMobile, isApple ) {
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
-		getPositionInSolarSystem( viewer.camera, pos );
-		SettingsControl.setPlanetLocations( unixtime, pos, viewer.homePlanet );
-
-	}
-
-	function redraw() {
-
-		// only remove existing stars on case-by-case basis
-		LabeledStar.updateStars( group );
-		let unixtime = time.getTime();
-		redrawPlanets( unixtime );
-		labelManager.updateDisplay();
-
-		viewer.setCameraPosition();
+		//getPositionInSolarSystem( viewer.camera, pos );
 
 	}
 
@@ -256,41 +303,29 @@ function init( window, isMobile, isApple ) {
 
 	function render() {
 
+		// if ( scheduled === undefined ) {
+
+		// 	scheduled = setTimeout( function render2() {
+
+		// scheduled = undefined;
 		renderer.render( scene, viewer.camera );
 
+		// 	}, 250 );
+
+		// }
+
 	}
 
-	function refresh( starLabels, planetLabels ) {
+	function refresh( doRender ) {
 
-		if ( ! ( isMobile && disablePPointerEvents ) ) {
+		refreshPlanets();
+		viewer.timeUpdate();
 
-			refreshPlanets();
-			if ( starLabels ) LabeledStar.updateStars( group );
-			labelManager.updateDisplay( starLabels, planetLabels );
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		if ( doRender !== false ) {
 
 			render();
-
-		}
-
-	}
-	refreshObj.refresh = refresh;
-
-	function refreshSeries() {
-
-		if ( document.hidden ) {
-
-			refreshTurnedOn = false;
-
-		}
-
-		if ( refreshTurnedOn ) {
-
-			// XXX Restore!!
-			let timeNow = time.getTime();
-			ssettings.set( 'time', 'timeset', timeNow );
-			// setting time will trigger a refresh
-			// smaller interval with bigger zoom so no visible jerk
-			setTimeout( refreshSeries, 5000 / viewer.getZoom() );
 
 		}
 
@@ -298,14 +333,13 @@ function init( window, isMobile, isApple ) {
 
 	document.addEventListener( 'visibilitychange', function ( /* ev */ ) {
 
-		if ( ! document.hidden && ! refreshTurnedOn ) {
+		if ( ! document.hidden ) {
 
-			refreshTurnedOn = true;
-			refreshSeries();
+			time.setUpdateInterval( 5000 / viewer.getZoom() );
 
 		} else if ( document.hidden ) {
 
-			refreshTurnedOn = false;
+			time.setUpdateInterval( undefined );
 
 		}
 
@@ -316,8 +350,9 @@ function init( window, isMobile, isApple ) {
 	// if we load the milky way texture as it stands
 	//loadMilkyWayTexture();
 
-	// let shellMesh;
+	//let shellMesh;
 	// function loadMilkyWayTexture() {
+
 	//     // let loader = new THREE.TextureLoader();
 	//     // //let image = 'images/2000px-MessierStarChart.svg.png';
 	//     // let image = 'images/MilkyWayRev.png';
@@ -328,19 +363,21 @@ function init( window, isMobile, isApple ) {
 	//     // } );
 
 	//     let shellGeom =
-	//         new THREE.SphereBufferGeometry(shellRadius, 180, 180);
-	//     let shellMaterial =
-	//         new THREE.MeshBasicMaterial({
-	//             //map: texture,
-	//             color: 0x000000,
-	//             transparent: true,
-	//             opacity: 0.0,
-	//             side: THREE.BackSide,
-	//         });
-	//     shellMesh = new THREE.Mesh(shellGeom, shellMaterial);
-	//     shellMesh.rotateOnAxis(yaxis, Math.PI);
-	//     scene.add(shellMesh);
-	//     cameraControl.shellMesh = shellMesh;
+	//         new THREE.SphereBufferGeometry( 510000.0, 180, 180 );
+	//     let shellMaterial = new THREE.MeshBasicMaterial(
+	// 		{
+
+	// 			//map: texture,
+	// 			color: 0x000000,
+	// 			transparent: true,
+	// 			opacity: 0.0,
+	// 			side: THREE.BackSide,
+
+	// 		}
+	// 	);
+	//     shellMesh = new THREE.Mesh( shellGeom, shellMaterial );
+	//     scene.add( shellMesh );
+	//     controls.setShellMesh( shellMesh );
 
 	// }
 
@@ -354,7 +391,6 @@ function init( window, isMobile, isApple ) {
 
 				if ( font ) {
 
-					redraw();
 					viewer.displayDirectionText( font );
 					render();
 
@@ -379,13 +415,9 @@ function init( window, isMobile, isApple ) {
 	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
-		if ( justFocused ) {
-
-			justFocused = false;
+		if ( event.button !== 0 ) return;
+		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
-
-		}
-		if ( disablePPointerEvents || event.button !== 0 ) return;
 
 		if ( event.button == 0 && event.buttons == 1 ) {
 
@@ -401,9 +433,34 @@ function init( window, isMobile, isApple ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( disablePPointerEvents || event.buttons !== 0 ) return;
+		if ( event.buttons !== 0 ) return;
+		if ( isInControlElem( event.clientX, event.clientY ) )
+			return;
 
 		showInfo( event.clientX, event.clientY );
+
+	}
+
+	function clearMsgTimeout() {
+
+		if ( msgTimeout !== undefined ) {
+
+			window.clearTimeout( msgTimeout );
+			msgTimeout = undefined;
+
+		}
+
+	}
+
+	function setMsgTimeout( msg ) {
+
+		clearMsgTimeout();
+		msgTimeout = window.setTimeout( function () {
+
+			msgTimeout = undefined;
+			msg.style.opacity = 0;
+
+		}, 3000 );
 
 	}
 
@@ -413,68 +470,98 @@ function init( window, isMobile, isApple ) {
 		let msg = document.getElementById( 'msg' );
 		if ( msg === null ) return; // nothing to do
 
-		msg.innerHTML = '';
+		let firstBodyThisTime = null;
+		msgHTML = '';
 
 		let rect = renderer.domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
 		raycaster.setFromCamera( mouse, viewer.camera );
+		let intersections = raycaster.intersectObjects( planetMeshes );
 
 		let planetsNearRay =
-			LabeledStar.getPlanetsNearRay(
+			ShadowStar.getPlanetsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance, 2 )
+				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
 		let unixtime;
-		if ( planetsNearRay.length > 0 ) {
+		if ( intersections.length > 0 || planetsNearRay.length > 0 ) {
 
 			unixtime = time.getTime();
 			getPositionInSolarSystem( viewer.camera, pos );
 
 		}
 
-		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+		// should discard moon if we are on an outer planet.
+		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
-			if ( msg.innerHTML != '' ) {
+			if ( msgHTML != '' ) {
 
-				msg.innerHTML += '<br>';
+				msgHTML += '<br>';
 
 			}
-			msg.innerHTML += planetsNearRay[ idx ].getDataString( unixtime, pos );
+			let planet = intersections[ idx ].object.planet;
+			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
+
+				msgHTML += planet.getDataString( unixtime, pos );
+				firstBodyThisTime = firstBodyThisTime || planet;
+
+			}
+			planetsNearRay = planetsNearRay.filter( item => item !== planet );
+
+		}
+
+		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+
+			if ( msgHTML != '' ) {
+
+				msgHTML += '<br>';
+
+			}
+			let planet = planetsNearRay[ idx ];
+			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
+
+				msgHTML += planet.getDataString( unixtime, pos );
+				firstBodyThisTime = firstBodyThisTime || planet;
+
+			}
 
 		}
 
 		let starsNearRay =
 			LabeledStar.getStarsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance, 2 )
+				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
 		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
 
-			if ( msg.innerHTML != '' ) {
+			if ( msgHTML != '' ) {
 
-				msg.innerHTML += '<br>';
+				msgHTML += '<br>';
 
 			}
-			msg.innerHTML += starsNearRay[ idx ].getDataString();
+			let star = starsNearRay[ idx ];
+			msgHTML += star.getDataString();
+			firstBodyThisTime = firstBodyThisTime || star;
 			// for debugging:  + ' ' +  intersections[idx].distance;
 			//displayed[ intersections[ idx ] ] = true;
 
 			// for debugging:
 			// } else {
-			//     if (msg.innerHTML != '') {
-			//         msg.innerHTML += '<br>';
+			//     if (msgHTML != '') {
+			//         msgHTML += '<br>';
 			//     }
-			//     //msg.innerHTML += "other object " + intersections[idx].distance;
+			//     //msgHTML += "other object " + intersections[idx].distance;
 
 		}
 
-		if ( msg.innerHTML !== '' ) {
+		if ( msgHTML !== '' ) {
 
-			if ( msg.offsetWidth != 0 && msg.offsetHeight != 0 ) {
+			msg.innerHTML = msgHTML;
+			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
 
 				let msgWidth = msg.offsetWidth + 4;
 				let msgHeight = msg.offsetHeight + 4;
@@ -508,41 +595,36 @@ function init( window, isMobile, isApple ) {
 					msg.style.opacity = 0.8;
 					msg.style.display = '';
 
-					if ( isMobile ) {
-
-						timeoutId = setTimeout( function () {
-
-							msg.style.opacity = 0;
-							//msg.style.display = 'none';
-							//msg.innerHTML = '';
-
-						}, 3000 );
-
-					}
-
 				} else {
 
-					if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
+					if ( firstBodyThisTime !== firstBody ) {
 
-						msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
+						firstBody = firstBodyThisTime;
+						if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
 
-					} else {
+							msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
 
-						msg.style.left = ( clientX + 8 ) + 'px';
+						} else {
+
+							msg.style.left = ( clientX + 8 ) + 'px';
+
+						}
+						if ( clientY < msgHeight + 16 ) {
+
+							msg.style.top = ( clientY + 16 ) + 'px';
+
+						} else {
+
+							msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
+
+						}
+
+						msg.style.opacity = 0.8;
+						msg.style.display = '';
+						msg.style[ 'font-size' ] = '22px';
+						setMsgTimeout( msg );
 
 					}
-					if ( clientY < msgHeight + 16 ) {
-
-						msg.style.top = ( clientY + 16 ) + 'px';
-
-					} else {
-
-						msg.style.top = ( clientY - 16 - msgHeight ) + 'px';
-
-					}
-
-					msg.style.opacity = 0.8;
-					msg.style.display = '';
 
 				}
 
@@ -550,12 +632,15 @@ function init( window, isMobile, isApple ) {
 
 				msg.style.opacity = 0.0;
 				msg.style.display = '';
+				firstBody = null;
 
 			}
 
 		} else {
 
-		 	msg.style.opacity = 0;
+			firstBody = null;
+			msg.style.opacity = 0;
+			msg.innerHTML = msgHTML;
 
 		}
 
@@ -572,27 +657,144 @@ function init( window, isMobile, isApple ) {
 
 	function onDocumentMouseUp( event ) {
 
-		if ( disablePPointerEvents || event.button !== 0 ) return;
+		if ( event.button !== 0 ) return;
+		if ( isInControlElem( event.clientX, event.clientY ) )
+			return;
+
+		event.preventDefault();
+		event.stopPropagation();
+		//let now = Date.now();
+		//if ( now - lastTouch < 500 ) {
+
+		//	lastTouch = 0;
 		mouseUp( event, event.clientX, event.clientY );
+
+		//} else {
+
+		//	lastTouch = now;
+
+		//}
 
 	}
 
+	function onDocumentContextEvent( ev ) {
 
-	function onDocumentTouchStart( event ) {
+		ev.preventDefault();
+		ev.stopPropagation();
+		let pageX = ev.clientX;
+		let pageY = ev.clientY;
 
-		if ( disablePPointerEvents ) return;
-		event.preventDefault();
+		// Toggle context menu wherever we are.
+		contextMenu.listener( { x: pageX, y: pageY }, true );
 
-		let touches = event.changedTouches || event.touches;
+	}
+
+	if ( ssettings.get( 'general', 'kbAccessible' ) ) {
+
+		document.body.className = 'kbAccessible';
+
+	} else {
+
+		document.body.className = '';
+
+	}
+
+	function onDocumentKeyEvent( ev ) {
+
+		switch ( ev.code ) {
+
+		case 'Escape':
+
+			ev.preventDefault();
+			ev.stopPropagation();
+			// Toggle context menu wherever we are.
+			contextMenu.listener( { x: 20, y: 160 } );
+			break;
+
+		case 'KeyL':
+			// toggle labels
+			labelManager.nextDisplayMode();
+			break;
+
+		case 'KeyX':
+			// Toggle focus CSS for keyboard accessibility.
+			// Modify to support other classes on <body>!
+			let kbAccessible = ! ssettings.get( 'general', 'kbAccessible' );
+			if ( kbAccessible ) {
+
+				document.body.className = 'kbAccessible';
+
+			} else {
+
+				document.body.className = '';
+				// let str = document.body.className;
+				// if ( str.endsWith( ' kbAccessible' ) ) {
+
+				// 	document.body.className
+				// 		= str.substring( 0, str.length - ' kbAccessible'.length );
+
+				// }
+
+			}
+			ssettings.set( 'general', 'kbAccessible', kbAccessible );
+			break;
+
+		}
+
+	}
+
+	function onDocumentTouchStart( ev ) {
+
+		if ( ctxTimeoutId !== undefined ) {
+
+			window.clearTimeout( ctxTimeoutId );
+			ctxTimeoutId = undefined;
+
+		}
+		if ( infoTimeoutId !== undefined ) {
+
+			window.clearTimeout( infoTimeoutId );
+			infoTimeoutId = undefined;
+
+		}
+
+
+		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
+			if ( isInControlElem( pageX, pageY ) )
 				return;
 
-			downX = touches[ 0 ].pageX;
-			downY = touches[ 0 ].pageY;
+			ev.preventDefault();
+			downX = pageX;
+			downY = pageY;
+
+			ctxTimeoutId = window.setTimeout( function () {
+
+				ctxTimeoutId = undefined;
+				// ignore contextmenu events while contextMenu is up.
+				contextMenu.listener( { x: pageX, y: pageY } );
+
+			}, 700 );
+			infoTimeoutId = window.setTimeout( function () {
+
+				infoTimeoutId = undefined;
+				showInfo( pageX, pageY );
+				setTimeout( function () {
+
+					let msg = document.getElementById( 'msg' );
+					msg.style.opacity = 0;
+					//msg.style.display = 'none';
+					//msg.innerHTML = '';
+
+				}, 3000 );
+
+			}, 400 );
 
 			break;
 
@@ -605,53 +807,99 @@ function init( window, isMobile, isApple ) {
 
 	function onDocumentTouchMove( ev ) {
 
-		if ( disablePPointerEvents ) return;
+		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
-		let touches = ev.changedTouches || ev.touches;
+		switch ( touches.length ) {
 
-		if ( touches.length === 1 &&
-             isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) ) {
+		case 1:
+			ev.preventDefault();
 
-			return;
+			if ( Math.abs( downX - pageX ) > 20 ||
+				 Math.abs( downY - pageY ) > 20 ) {
+
+				if ( ctxTimeoutId !== undefined ) {
+
+					window.clearTimeout( ctxTimeoutId );
+					ctxTimeoutId = undefined;
+
+				}
+
+				if ( infoTimeoutId !== undefined ) {
+
+					window.clearTimeout( infoTimeoutId );
+					infoTimeoutId = undefined;
+
+				}
+
+			}
+			break;
+
+		case 2:
+			ev.preventDefault();
+			if ( ctxTimeoutId !== undefined ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
+
+			if ( isInControlElem( pageX, pageY ) )
+				return;
+			break;
+
+		default:
+			ev.preventDefault();
+			if ( ctxTimeoutId !== undefined ) {
+
+				window.clearTimeout( ctxTimeoutId );
+				ctxTimeoutId = undefined;
+
+			}
+
+			if ( infoTimeoutId !== undefined ) {
+
+				window.clearTimeout( infoTimeoutId );
+				infoTimeoutId = undefined;
+
+			}
 
 		}
 
 	}
 
 	let lastTouch = 0;
-	let timeoutId = undefined;
-	function onDocumentTouchEnd( event ) {
+	let ctxTimeoutId = undefined;
+	let infoTimeoutId = undefined;
+	function onDocumentTouchEnd( ev ) {
 
-		if ( disablePPointerEvents ) return;
+		if ( ctxTimeoutId !== undefined ) {
 
-		let touches = event.changedTouches || event.touches;
+			window.clearTimeout( ctxTimeoutId );
+			ctxTimeoutId = undefined;
+
+		}
+
+		let touches = ev.changedTouches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
+		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
+		if ( isInControlElem( pageX, pageY ) )
+			return;
+
+		ev.preventDefault();
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInElem( settingsElem, touches[ 0 ].pageX, touches[ 0 ].pageY ) )
-				return;
-
-			if ( Date.now() - lastTouch < 250 ) {
+			if ( Date.now() - lastTouch < 500 ) {
 
 				lastTouch = 0;
-				mouseUp( event, touches[ 0 ].pageX, touches[ 0 ].pageY );
+				mouseUp( ev, pageX, pageY );
 
 			} else {
 
-				if ( timeoutId !== undefined ) {
-
-					window.clearTimeout( timeoutId );
-					timeoutId = undefined;
-
-				}
 				lastTouch = Date.now();
-				timeoutId = window.setTimeout( function () {
-
-					timeoutId = undefined;
-					showInfo( touches[ 0 ].pageX, touches[ 0 ].pageY );
-
-				}, 400 );
 
 			}
 			break;
@@ -663,11 +911,11 @@ function init( window, isMobile, isApple ) {
 
 	}
 
-	function mouseUp( event, posX, posY ) {
+	function mouseUp( ev, posX, posY ) {
 
 		// if ( isApple && ! isMobile ) {
 
-		// 	if ( ! event.ctrlKey ) {
+		// 	if ( ! ev.ctrlKey ) {
 
 		// 		labelManager.nextDisplayMode();
 		// 		refresh();
@@ -700,126 +948,155 @@ function init( window, isMobile, isApple ) {
 		function () {
 
 			controls.disable();
-			disablePPointerEvents = true;
-			//console.log( 'opened context menu' );
 
 		},
 		function () {
 
 			controls.enable();
-			disablePPointerEvents = false;
-			//console.log( 'closed context menu' );
 
 		}
 	);
+	if ( isMobile ) contextMenu.menuOn();
 
-	ssettings.addListener( 'location', 'planet', function () {
 
-		viewer.setHomePlanet( ssettings.get( 'location', 'planet' ) );
-		bands.setPlanet( viewer.homePlanet );
-		refresh();
+
+	ssettings.addListener( 'general', 'mode', function () {
+
+		render();
 
 	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
-		viewer.setLatLong( e, ssettings.get( 'location', 'longitude' ) );
-		viewer.updateProjectionMatrix();
-		refresh();
+		SettingsControl.setNumber( 'location', 'latitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
-		viewer.setLatLong( ssettings.get( 'location', 'latitude' ), e );
-		viewer.updateProjectionMatrix();
-		refresh();
+		SettingsControl.setNumber( 'location', 'longitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
-		SettingsControl.setNumber( 'location', 'altitude', val );
-		viewer.setAltitude( val );
-		viewer.updateProjectionMatrix();
-		refresh();
+		SettingsControl.setNumberLogarithmic( 'location', 'altitude', val );
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
-		viewer.updateProjectionMatrix();
-		refresh();
+		LabeledStar.updateStars( group );
+		labelManager.updateDisplay( true, true );
+		//refresh();
+		render();
 
 	} );
+
+	ssettings.addListener( 'view', 'tracking', function ( tracking ) {
+
+		switch ( tracking ) {
+
+		case 'point':
+		case 'planet':
+			viewer.updatePositionAndView();
+			break;
+
+		}
+
+	} );
+
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
 		SettingsControl.setNumber( 'view', 'elevation', elev );
-		viewer.rotateDegrees(
-			elev,
-			ssettings.get( 'view', 'rotation' )
-		);
-		refresh();
 
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
 		SettingsControl.setNumber( 'view', 'rotation', rot );
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			rot
-		);
-		refresh();
 
 	} );
+	ssettings.addListener( 'view', 'roll', function ( roll ) {
+
+		SettingsControl.setNumber( 'view', 'roll', roll );
+
+	} );
+	ssettings.addListener( 'view', 'declination', function ( decl ) {
+
+		SettingsControl.setNumber( 'view', 'declination', decl );
+		SettingsControl.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
+
+	} );
+	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
+
+		SettingsControl.setNumber( 'view', 'rt_ascension', ra );
+		SettingsControl.setRaAndDecl( ra, ssettings.get( 'view', 'declination' ) );
+
+	} );
+
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
-		SettingsControl.setNumber( 'view', 'zoom', val );
-		viewer.setZoom( val );
-		viewer.updateProjectionMatrix();
-		bands.setZoom( val );
-		//redraw();
-		//render();
-		refresh( true, true );
+		time.setUpdateInterval( 5000 / val );
+		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
 
 	} );
-	ssettings.addListener( 'view', 'lines', function ( val ) {
+	ssettings.addListener( 'decoration', 'lines', function ( val ) {
 
-		SettingsControl.setBoolean( 'view', 'lines', val );
-		bands.setVisible( val );
+		SettingsControl.setBoolean( 'decoration', 'lines', val );
+		render();
+
+	} );
+	ssettings.addListener( 'decoration', 'labels', function ( val ) {
+
+		SettingsControl.setValue( 'decoration', 'labels', val );
+		render();
+
+	} );
+	ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
+
+		SettingsControl.setBoolean( 'decoration', 'colorblind', val );
+		render();
+
+	} );
+	ssettings.addListener( 'decoration', 'directions', function ( val ) {
+
+		SettingsControl.setBoolean( 'decoration', 'decorations', val );
 		render();
 
 	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
+		viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
 		viewer.rotateDegrees(
 			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' )
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
 		);
-		bands.setVisible( ssettings.get( 'view', 'lines' ) );
 
+		bands.setZoom( ssettings.get( 'view', 'zoom' ) );
 		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
-		viewer.updateProjectionMatrix();
-		//redraw();
-		refresh( true, true );
+		refresh();
 
 	} );
 
-	function redrawStars() {
+	ssettings.addListener( 'decoration', 'restore', function () {
 
-		refresh( true );
+		bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+		labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+		StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+		viewer.setDirectionTextVisible();
 
-	}
+		refresh();
 
-	ssettings.addListener( 'view', 'zoom', redrawStars );
-	ssettings.addListener( 'stars', 'starradius', redrawStars );
-	ssettings.addListener( 'stars', 'starbrightness', redrawStars );
-	ssettings.addListener( 'stars', 'colorlevel', redrawStars );
-	ssettings.addListener( 'stars', 'restore', redrawStars );
+	} );
+
+	ssettings.addListener( 'stars', 'starradius', refresh );
+	ssettings.addListener( 'stars', 'starbrightness', refresh );
+	ssettings.addListener( 'stars', 'colorlevel', refresh );
+	ssettings.addListener( 'stars', 'restore', refresh );
 
 
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
-		refresh( false, true );
-		render();
+		refresh();
 
 	}
 
@@ -834,51 +1111,34 @@ function init( window, isMobile, isApple ) {
 			redrawPlanets();
 
 		} );
-	ssettings.addListener( 'planets', 'restore', redrawPlanets );
+	ssettings.addListener( 'planets', 'restore',
+		function () {
+
+			let brt = ssettings.get( 'planets', 'sunbrightness' );
+			pointLight.intensity = brt * sunBaseBrightness;
+
+			redrawPlanets();
+
+		} );
 
 	function timeUpdate() {
 
 		SettingsControl.setTimeValues();
-		refresh( false, true );
+		refresh();
+
+	}
+
+	// To avoid race condition when rate is updated on time tick.
+	function timeRateUpdate() {
+
+		SettingsControl.setTimeRate();
 
 	}
 
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
-	ssettings.addListener( 'time', 'rate', timeUpdate );
+	ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
-
-	window.onblur = function () {
-
-		disablePPointerEvents = true;
-
-	};
-	window.onfocus = function () {
-
-		disablePPointerEvents = false;
-		// If this was triggered by a mouse click on our scene, prevent
-		// that click from triggering a labeling change.
-		justFocused = true;
-
-		// So that we don't stay in "justFocused" state if be get
-		// focus by, say, a click on the frame.
-		setTimeout(
-			function () {
-
-				justFocused = false;
-
-			},
-			50
-		);
-
-	};
-
-}
-
-if ( ! webgl ) {
-
-	let warning = getWebGLErrorMessage();
-	document.getElementById( 'WebGL-output' ).appendChild( warning );
 
 }
 
@@ -887,9 +1147,7 @@ export {
 	ssettings,
 	SettingsControl,
 	controls,
-	refreshObj,
 	disableMouseEvents,
-	disablePPointerEvents,
 };
 export {
 	setTrueNorth,
@@ -899,5 +1157,5 @@ export {
 	orientationChangeHandler,
 } from './Orientation.js';
 export {
-	dismissContextMenu
+	dismissContextMenu,
 } from './ContextMenu.js';

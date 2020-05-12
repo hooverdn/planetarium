@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -22,119 +22,174 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { ssettings, } from './SSettings.js';
 
-// If clockStarted is 0, clock is stopped; if clockStarted is
-// undefined, clock is started now.
-var Time = function ( baseTime, rate, stopped ) {
+class Time {
 
-	this.baseTime = baseTime || Date.now();
-	this.rate = rate;
-	this.clockStarted = Date.now();
-	this.stopped = !! stopped;
+	// If clockStarted is 0, clock is stopped; if clockStarted is
+	// undefined, clock is started now.
+	constructor( baseTime, rate, stopped ) {
 
-};
-
-Time.prototype = {};
-
-Time.prototype.constructor = Time;
-
-Time.prototype.setRate = function ( rate ) {
-
-	if ( ! this.stopped ) {
-
-		var now = Date.now();
-		this.baseTime += this.rate * ( now - this.clockStarted );
-		this.clockStarted = now;
-
-	}
-	this.rate = rate;
-
-};
-
-Time.prototype.stop = function () {
-
-	if ( ! this.stopped ) {
-
-		this.baseTime += this.rate * ( Date.now() - this.clockStarted );
-		this.stopped = true;
-
-	}
-
-};
-
-Time.prototype.start = function () {
-
-	if ( this.stopped ) {
-
+		this.baseTime = baseTime || Date.now();
+		this.rate = rate === undefined ? 1 : rate;
 		this.clockStarted = Date.now();
-		this.stopped = false;
+		this.stopped = !! stopped;
+		this.currentTime = this.baseTime;
 
 	}
 
-};
 
-Time.prototype.getRate = function () {
+	setRate( rate ) {
 
-	return this.rate;
+		if ( ! this.stopped ) {
 
-};
+			var now = Date.now();
+			this.baseTime += this.rate * ( now - this.clockStarted );
+			this.clockStarted = now;
+			this.currentTime = this.baseTime;
 
-Time.prototype.increment = function ( timeChange ) {
+		}
+		this.rate = rate;
+		if ( rate != 1 ) {
 
-	this.baseTime += timeChange;
+			ssettings.set( 'time', 'realtime', false );
 
-};
-
-Time.prototype.getTime = function () {
-
-	return this.baseTime +
-        ( this.stopped ? 0 : this.rate * ( Date.now() - this.clockStarted ) );
-
-};
-
-Time.prototype.setTime = function ( newTime ) {
-
-	this.baseTime = newTime;
-	this.clockStarted = Date.now();
-
-};
-
-Time.prototype.incrementTime = function ( timeMod ) {
-
-	var years = timeMod.years || 0;
-	var months = timeMod.months || 0;
-	var days = timeMod.days || 0;
-	var hours = timeMod.hours || 0;
-	var minutes = timeMod.minutes || 0;
-	var seconds = timeMod.seconds || 0;
-	var millis = timeMod.millis || 0;
-
-	if ( ! ( years || months || days || hours || minutes || seconds || millis ) ) {
-
-		return;
+		}
+		ssettings.set( 'time', 'rate', rate );
+		this.setUpdateInterval( this.updateInterval );
 
 	}
 
-	millis += seconds * 1000 + minutes * 60000 + hours * 3600000 + days * 24 * 3600000;
-	this.baseTime += millis;
+	stop() {
 
-	if ( months || years ) {
+		if ( ! this.stopped ) {
 
-		var date = new Date( this.getTime() );
-		months += date.getUTCMonth();
-		years += date.getUTCFullYear();
+			this.stopped = true;
+			if ( this.timeoutId ) clearTimeout( this.timeoutId );
+			this.baseTime += this.rate * ( Date.now() - this.clockStarted );
+			this.currentTime = this.baseTime;
+			ssettings.set( 'time', 'stopped', true );
+			ssettings.set( 'time', 'timeset', this.currentTime );
 
-		// normalize months and years
-		years += months / 12;
-		months = ( months + 12 ) % 12; // because we want -1 -> 11
-
-		date.setUTCFullYear( years );
-		date.setUTCMonth( months );
-		this.setTime( date.getTime() );
+		}
 
 	}
 
-};
+	start() {
 
+		if ( this.stopped ) {
+
+			this.clockStarted = Date.now();
+			this.stopped = false;
+			ssettings.set( 'time', 'stopped', false );
+			this.setUpdateInterval( this.updateInterval );
+
+		}
+
+	}
+
+	getRate() {
+
+		return this.rate;
+
+	}
+
+	increment( timeChange ) {
+
+		this.baseTime += timeChange;
+		this.currentTime = this.baseTime;
+
+	}
+
+	getTime() {
+
+		return this.currentTime;
+
+	}
+
+	setUpdateInterval( millis ) {
+
+		if ( this.timeoutId ) clearTimeout( this.timeoutId );
+		this._updateTime();
+		this.updateInterval = millis;
+		if ( ! this.stopped ) {
+
+			let self = this;
+			let updateFn = function () {
+
+				self._updateTime();
+				self.timeoutId = setTimeout(
+					updateFn,
+					Math.max( 100, millis / self.getRate() )
+				);
+
+			};
+			updateFn();
+
+		}
+
+	}
+
+	_updateTime() {
+
+		this.currentTime = this.baseTime +
+			( this.stopped ? 0 : this.rate * ( Date.now() - this.clockStarted ) );
+
+		ssettings.set( 'time', 'timeset', this.currentTime );
+		return this.currentTime;
+
+	}
+
+	setTime( newTime ) {
+
+		this.baseTime = newTime;
+		this.clockStarted = Date.now();
+		this.currentTime = this.baseTime;
+		ssettings.set( 'time', 'timeset', this.currentTime );
+
+	}
+
+	incrementTime( timeMod ) {
+
+		var years = timeMod.years || 0;
+		var months = timeMod.months || 0;
+		var days = timeMod.days || 0;
+		var hours = timeMod.hours || 0;
+		var minutes = timeMod.minutes || 0;
+		var seconds = timeMod.seconds || 0;
+		var millis = timeMod.millis || 0;
+
+		if ( ! ( years || months || days || hours || minutes || seconds || millis ) ) {
+
+			return;
+
+		}
+
+		millis += seconds * 1000 + minutes * 60000 + hours * 3600000 + days * 24 * 3600000;
+		this.baseTime += millis;
+		this.currentTime = this.baseTime;
+		this.clockStarted = Date.now();
+
+		if ( months || years ) {
+
+			var date = new Date( this.getTime() );
+			months += date.getUTCMonth();
+			years += date.getUTCFullYear();
+
+			// normalize months and years
+			years += months / 12;
+			months = ( months + 12 ) % 12; // because we want -1 -> 11
+
+			date.setUTCFullYear( years );
+			date.setUTCMonth( months );
+			this.setTime( date.getTime() );
+
+		}
+		ssettings.set( 'time', 'realtime', false );
+		ssettings.set( 'time', 'timeset', this.currentTime );
+
+	}
+
+}
 
 export default Time;

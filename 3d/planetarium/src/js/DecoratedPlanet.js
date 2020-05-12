@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -24,7 +24,6 @@
 
 import {
 	Color,
-	DoubleSide,
 	FrontSide,
 	Group,
 	Mesh,
@@ -43,18 +42,21 @@ import { ssettings } from './SSettings.js';
 import { time } from './SettingsControl.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
+import MaterialBuilder from './MaterialBuilder.js';
+
+import Geometry from './Geometry.js';
+
 const sind = Utils.sind;
 const cosd = Utils.cosd;
 const acosd = Utils.acosd;
 const roundTo2 = Utils.roundTo2;
+const roundTo4 = Utils.roundTo4;
 
 import { unit } from './Star.js';
 
 import {
-	Planet,
-	planetInfo,
+	planetObjects,
 	j2000obliquity,
-	earth_moon,
 	julianCenturiesSinceJ2000,
 } from './Planet.js';
 
@@ -70,9 +72,9 @@ class DecoratedPlanet {
 	/**
 	 *  Is there a better way to get camera for position?
 	 */
-	constructor( properties, parent ) {
+	constructor( planet ) {
 
-		this.planet = new Planet( properties );
+		this.planet = planet;
 		this.name = this.planet.getName();
 
 		// The idea of the albedo adjustment is that color or texture
@@ -82,98 +84,71 @@ class DecoratedPlanet {
 		// better for Venus, which is the point.  Should we just do
 		// something ad hoc for Venus or is there something more to
 		// find here?
-		this.albedoAdj = 1.0;
+		this.albedoAdj = 0.4; //1.0;
 
-		let material;
-
-		if ( this.name === 'Sun' ) {
-
-			material = new MeshBasicMaterial( {
-				side: FrontSide,
-			} );
-
-		// } else if ( textures[ this.name ] && textures[ this.name ].normal ) {
-
-		// 	material = new MeshPhongMaterial( {
-		// 		side: FrontSide,
-		// 		emissive: 0x010101,
-		// 		emissiveIntensity: 0.1,
-		// 		shininess: 0,
-		// 		reflectivity: 0,
-		// 	} );
-
-
-		} else if ( this.name === 'Moon' ) {
-
-			material = new MeshStandardMaterial( {
-				side: FrontSide,
-				emissive: 0x010101,
-				emissiveIntensity: 0.1,
-				roughness: 1.0,
-				metalness: 0.0,
-			} );
-
-		} else {
-
-			material = new MeshStandardMaterial( {
-				side: FrontSide,
-				roughness: 1.0,
-				metalness: 0.0,
-			} );
-
-		}
-
-		this.mesh = new Mesh( planetGeom, material );
-		switch ( this.name ) {
-
-		case 'Earth':
-		case 'Saturn':
-		case 'Moon':
-			//this.mesh.castShadow = true;
-			//this.mesh.receiveShadow = true;
-			break;
-
-		default:
-			break;
-
-		}
-		this.mesh.planet = this;
 		this.group = new Group(); //    rotation group
-		this.posGroup = this.group;//new Group(); // position group
-		//this.posGroup.add( this.group );
-		this.group.add( this.mesh );
+		this.group.name = this.name + '_rotation_group';
+		this.posGroup = new Group(); // position group
+		this.posGroup.name = this.name + '_position_group';
+		this.posGroup.add( this.group );
 
-		if ( this.planet.rings ) {
-
-			this.ringMesh = this.createRingMesh();
-			this.posGroup.add( this.ringMesh );
-
-		}
 		this.spherical = new Spherical();
 
 		this.meanDistance = this.planet.meanDistance * unit;
 
-		this.updateRadius();
+	}
 
-		this.tryLoadTexture();
+	isInnerPlanet() {
 
-		if ( parent ) {
+		return innerPlanets.includes( this );
 
-			this.setParent( parent );
+	}
 
-		}
+	getWorldPosition( vector ) {
+
+		this.group.updateWorldMatrix( true );
+		return this.group.getWorldPosition( vector );
+
+	}
+
+	localToWorld( vector ) {
+
+		return this.group.localToWorld( vector );
+
+	}
+
+	worldToLocal( vector ) {
+
+		return this.group.worldToLocal( vector );
+
+	}
+
+	getWorldQuaternion( q ) {
+
+		return this.group.getWorldQuaternion( q );
+
+	}
+
+	getRotationDegrees( unixtime ) {
+
+		unixtime = unixtime === undefined ? time.currentTime : unixtime;
+		return this.planet.getRotationDegrees( unixtime );
 
 	}
 
 	computeOrbitalPole( unixtime, sph ) {
 
-		unixtime = unixtime === undefined ? time.getTime() : unixtime;
+		unixtime = unixtime === undefined ? time.currentTime : unixtime;
 
 		let planet = this.planet;
 		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {
 
 			// can't compute for earth and moon, so use the barycenter
-			planet = earth_moon;
+			planet = planetObjects.earth_moon;
+
+		} else if ( this === planets.barycenter ) {
+
+			planet = planetObjects.jupiter;
 
 		}
 
@@ -206,6 +181,11 @@ class DecoratedPlanet {
 
 	}
 
+	updateWorldMatrix( up, down ) {
+
+		this.mesh.updateWorldMatrix( up, down );
+
+	}
 
 	setParent( parent ) {
 
@@ -216,14 +196,10 @@ class DecoratedPlanet {
 		}
 
 		parent.add( this.posGroup );
-		parent.updateMatrixWorld();
+		this.updateWorldMatrix( true );
 
+		this.northPole = new Spherical();
 		if ( this.planet.celestialPole ) {
-
-			// I don't know why we need the Math.PI/2 for RA, since we
-			// don't need it for data string, below, but we need it to
-			// get the Moon's celestial pole in the right place.
-			this.northPole = new Spherical();
 
 			// Compute quaternion that will rotate the group so that
 			// local y-axis moves to local north pole.
@@ -232,16 +208,20 @@ class DecoratedPlanet {
 				Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
 				Utils.radians( this.planet.celestialPole.ra ) + Math.PI / 2
 			);
-			tmp.setFromSpherical( this.northPole );
-			parent.worldToLocal( tmp );
 
-			// rotate group so y-axis points to celestial north pole
-			// no need to clone since getWorldQuaternion() creates a new quaternion.
-			this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
+		} else {
 
-			stmp.setFromVector3( parent.localToWorld( Utils.yaxis.clone().applyQuaternion( this.q ) ) );
+			// if it depends on time, should we compute it every time
+			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+
+		tmp.setFromSpherical( this.northPole );
+		parent.worldToLocal( tmp );
+
+		// rotate group so y-axis points to celestial north pole
+		// no need to clone since getWorldQuaternion() creates a new quaternion.
+		this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
 
 		//this.updatePositionAndRotation();
 
@@ -295,7 +275,7 @@ class DecoratedPlanet {
 				break;
 
 			case 'natural':
-				if ( this.hasTexture() ) { //return; // successfully set texture
+				if ( this.setTexture() ) { //return; // successfully set texture
 
 					color = new Color( 0x7f7f7f );
 
@@ -315,11 +295,11 @@ class DecoratedPlanet {
 
 	}
 
-	hasTexture() {
+	setTexture() {
 
 		if ( this.textureData ) {
 
-			if ( ! this.mesh.material.texture ) {
+			if ( ! this.mesh.material.map ) {
 
 				this.mesh.material.map = this.textureData.texture;
 
@@ -365,7 +345,6 @@ class DecoratedPlanet {
 		// boost radius for inner planets to reflect brightness
 		// trying to be principled, but is it a bit hokey that
 		// it doesn't affect outer planets?
-		let brightnessBoost;
 		let radiusBoostFactor =
 			Math.max( 1.0, Math.sqrt( sunbrightness / ( this.meanDistance * this.meanDistance ) ) );
 		if ( radiusBoostFactor <= colorDefect ) {
@@ -376,12 +355,13 @@ class DecoratedPlanet {
 		} else {
 
 			materialColor.multiplyScalar( colorDefect );
-			radiusBoostFactor /= colorDefect;
+			radiusBoostFactor = 1.0; // /= colorDefect;
 
 		}
 
 		// home planet does not get magnified.
-		if ( this !== Viewer.getViewer().homePlanet ) {
+		let viewer = Viewer.getViewer();
+		if ( viewer && viewer.homePlanet && this !== viewer.homePlanet ) {
 
 			switch ( this.name ) {
 
@@ -462,6 +442,15 @@ class DecoratedPlanet {
 
 	}
 
+	radiusAtLatitude( latitude ) {
+
+		let angle = latitude * Math.PI / 180;
+		let x = Math.cos( angle ) * this.eqRadius;
+		let y = Math.sin( angle ) * this.polarRadius;
+		return Math.sqrt( x * x + y * y );
+
+	}
+
 	updatePositionAndRotation( unixtime ) {
 
 		// rotation
@@ -475,7 +464,14 @@ class DecoratedPlanet {
 
 		}
 
-		// position
+		this.updatePosition( unixtime );
+
+	}
+
+	updatePosition( unixtime ) {
+
+		unixtime = unixtime || time.getTime();
+
 		this.planet.getPosition( unixtime, tmp );
 		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
 		this.posGroup.position.multiplyScalar( unit );
@@ -533,6 +529,29 @@ class DecoratedPlanet {
 	}
 
 	/**
+	 *  Return the amount that the planet is magnified according to
+	 *  the Planets section of the Control Panel, as determined by
+	 *  which planet it is and what the home planet is.
+	 */
+	getPlanetMagnification() {
+
+		let homePlanet = Viewer.getViewer().homePlanet;
+
+		if ( this === homePlanet ) return 1.0;
+
+		if ( this === planets.sun
+			 || ( this === planets.moon && homePlanet === planets.earth )
+			 || ( this === planets.earth && homePlanet === planets.moon ) ) {
+
+			return ssettings.get( 'planets', 'sunmoonmag' );
+
+		}
+
+		return ssettings.get( 'planets', 'planetmag' );
+
+	}
+
+	/**
 	 *  Return a data string showing name, RA, declination, and
 	 *  distance of this planet from <code>fromPosition</code>, which
 	 *  is probably the location of the camera.
@@ -569,8 +588,8 @@ class DecoratedPlanet {
 		let decl = 90 - acosd( zeq / tmp.length() );
 
 
-		return this.name + '; RA: ' + roundTo2( ra ) + '&deg;, D: ' + roundTo2( decl ) +
-			'&deg;, dist. ' + roundTo2( distance / unit ) + ' AU';
+		return this.name + '; RA: ' + roundTo2( ra ) + '\u00b0, D: ' + roundTo2( decl ) +
+			'\u00b0, dist. ' + roundTo4( distance / unit ) + ' AU';
 
 	}
 
@@ -583,86 +602,80 @@ class DecoratedPlanet {
 
 	}
 
-	tryLoadTexture() {
+	createPlanetMesh() {
 
-		const textureRecord = textures[ this.name ];
-		if ( textureRecord ) {
+		let material;
 
-			const loader = new TextureLoader();
-			const self = this;
-			loader.load(
-				textureRecord.path,
+		if ( this.name === 'Sun' ) {
 
-				// onload
-				function ( texture ) {
+			material = new MeshBasicMaterial( {
+				side: FrontSide,
+			} );
 
-					self.textureData = { texture: texture,
-										 rotationDegrees: textureRecord.rotationDegrees };
-					self.albedoAdj = textureRecord.albedoAdj;
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+			return;
 
-					self.updateRadius();
+		} else if ( this.name === 'Barycenter' || this.name === 'Earth-Moon' ) {
 
+			material = new MeshBasicMaterial( {
+				side: FrontSide,
+				transparent: true,
+				opacity: 0.0,
+			} );
 
-					if ( textureRecord.normal ) {
-
-						console.log( 'try loading normal map' );
-						loader.load( textureRecord.normal,
-									 function ( normalMap ) {
-
-										 console.log( 'loaded normal map' );
-										 self.textureData.normal = normalMap;
-										 self.updateRadius();
-
-									 },
-									 function ( progress ) {
-
-										 console.log( 'Loading for ' + self.name +
-													  ', total ' + progress.total +
-													  ', loaded ' + progress.total );
-
-									 },
-									 // onerror
-									 function ( error ) {
-
-										 console.log( 'error loading ' +
-													  textureRecord.normal + ': ' +
-													  JSON.stringify( error ) );
-
-									 }
-
-								   );
-
-					}
-
-				},
-
-				// onprogress
-				function ( progress ) {
-
-					console.log( 'Loading for ' + self.name +
-								 ', total ' + progress.total +
-								 ', loaded ' + progress.total );
-
-				},
-
-				// onerror
-				function ( error ) {
-
-					console.log( 'error ' + JSON.stringify( error ) );
-
-				}
-			);
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+			return;
 
 		}
-		return !! textureRecord;
+
+		this.textureData = textures[ this.name ];
+		if ( ! this.textureData ) {
+
+			material = new MeshStandardMaterial( {
+				side: FrontSide,
+				roughness: 1.0,
+				metalness: 0.0,
+			} );
+			this.mesh = new Mesh( planetGeom, material );
+			this.mesh.planet = this;
+			this.group.add( this.mesh );
+			this.updateRadius();
+
+		} else {
+
+			this.addShadowedPlanetMesh( this.textureData );
+
+		}
 
 	}
 
-	createRingMesh() {
+	addRingMesh( textureData ) {
+
+		const self = this;
+
+		// already checked that we have rings
+		const rings = textureData.rings;
+
+		let ringMap = loadedTextures[ rings.map ];
+		let ringAlphaMap = loadedTextures[ rings.alphaMap ];
+		let builder = new MaterialBuilder();
+		builder.setRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0 );
+		builder.addShadowPlanets( 1 );
+		let ringMaterial = builder.build();
+		// createRingMaterial(
+		// 	ringMap, ringAlphaMap, new Color( 0xffffff ),
+		// 	shadowNames.length + 1
+		// );
 
 		const ringGeom = new RingBufferGeometry(
-			this.planet.rings.innerRadius * unit,
-			this.planet.rings.outerRadius * unit,
+			self.planet.rings.innerRadius * unit,
+			self.planet.rings.outerRadius * unit,
 			180, 1
 		);
 
@@ -676,61 +689,279 @@ class DecoratedPlanet {
 
 			for ( var i = 0; i <= thetaSegments; i ++ ) {
 
-				uvs[ c ++ ] = i / thetaSegments,
+				uvs[ c ++ ] = 0.5;//i / thetaSegments,
 				uvs[ c ++ ] = j / phiSegments;
 
 			}
 
 		}
 
-		const material = this.createRingMaterial();
-
-		const mesh = new Mesh( ringGeom, material );
+		self.ringMesh = new Mesh( ringGeom, ringMaterial );
 		//mesh.castShadow = true;
 		//mesh.receiveShadow = true;
-		mesh.rotation.x = Math.PI / 2;
+		self.ringMesh.rotation.x = Math.PI / 2;
+		self.ringMesh.onBeforeRender = function () {
 
-		return mesh;
+			let planetWorldPosition = new THREE.Vector3();
+			let planetWorldScale = new THREE.Vector3();
+			let sunWorldScale = new THREE.Vector3();
+			return function ( renderer, scene, camera, geometry, material ) {
+
+				if ( self.mesh ) {
+
+					self.mesh.getWorldPosition( planetWorldPosition );
+					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
+					self.mesh.getWorldScale( planetWorldScale );
+					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
+					// Scale assumed same in all directions, though it actually isn't.
+					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
+					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
+
+					if ( planets.sun && planets.sun.mesh ) {
+
+						let sunMesh = planets.sun.mesh;
+						sunMesh.getWorldScale( sunWorldScale );
+						material.uniforms.sunRadius.value =
+							sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+					}
+					material.uniformsNeedUpdate = true;
+
+				}
+
+			};
+
+		}();
+
+		this.group.add( self.ringMesh );
 
 	}
 
-	createRingMaterial() {
 
-		const material = new MeshStandardMaterial( {
-			side: DoubleSide,
-			transparent: true,
-			opacity: 1.0,
+	addShadowedPlanetMesh( textureData ) {
+
+		let map = loadedTextures[ textureData.path ];
+		let shadowNames = textureData.shadowingPlanets || [];
+		shadowNames = shadowNames.map( nm => nm.toLowerCase() );
+		let sunMesh = planets.sun.mesh;
+		let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
+		let shinebackName = textureData.shinebackPlanet || '';
+		let shinebackPlanet = planets[ shinebackName.toLowerCase() ];
+
+		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
+
+			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
+
+		}
+		let builder = new MaterialBuilder();
+		builder.addMap( map, new THREE.Color( this.planet.color ) );
+		builder.addShadowPlanets( shadowNames.length );
+		if ( shinebackPlanet ) builder.setShineback( shinebackPlanet.planet.color );
+		if ( loadedTextures[ textureData.normal ] ) {
+
+			builder.addNormalMap( loadedTextures[ textureData.normal ] );
+
+		}
+
+		if ( textureData.rings ) {
+
+			this.addRingMesh( textureData );
+			builder.addRing( loadedTextures[ textureData.rings.alphaMap ] );
+
+		}
+		let material = builder.build();
+
+		this.mesh = new Mesh( planetGeom, material );
+		const self = this;
+
+		this.mesh.onBeforeRender = function () {
+
+			let worldPosition = new THREE.Vector3();
+			let worldScale = new THREE.Vector3();
+			let sunWorldPosition = new THREE.Vector3();
+			let sunWorldScale = new THREE.Vector3();
+
+			let ringMeshViewPosition = new THREE.Vector3();
+			let ringMeshWorldScale = new THREE.Vector3();
+			let tmp = new THREE.Vector3();
+
+
+			return function ( renderer, scene, camera, geometry, material ) {
+
+				if ( planets.sun && planets.sun.mesh ) {
+
+					self.mesh.getWorldPosition( worldPosition );
+					self.mesh.getWorldScale( worldScale );
+
+					let shadowingMeshes = shadowPlanets.map( pl => pl ? pl.mesh : null );
+					let shadowingMeshWorldPositions = shadowingMeshes.map(
+						mesh => ( mesh ? mesh.getWorldPosition( new Vector3() ) : null ) );
+					sunMesh.getWorldPosition( sunWorldPosition );
+					sunMesh.getWorldScale( sunWorldScale );
+
+					// If self is, say, Earth and it is magnified,
+					// proportionEclipsed will be high, and the
+					// reverse for Sun.  Do we want to undo scaling
+					// for this, too?
+					// I think the point here is to reduce shineback from
+					// the shadowing planet when it is partially eclipsed.
+					if ( shinebackPlanet ) {
+
+						let shinebackCenter = material.uniforms.shinebackCenter.value;
+						shinebackPlanet.getWorldPosition( shinebackCenter );
+						let proportionEclipsed =
+							Geometry.proportionEclipsed(
+								shinebackCenter,
+								sunWorldPosition,
+								sunWorldScale.x * sunMesh.geometry.parameters.radius,
+								worldPosition,
+								worldScale.x * self.mesh.geometry.parameters.radius
+							);
+						material.uniforms.shinebackEclipsed.value = proportionEclipsed;
+
+						shinebackCenter.applyMatrix4( camera.matrixWorldInverse );
+						shinebackPlanet.mesh.getWorldScale( worldScale );
+
+						material.uniforms.shinebackRadius.value =
+							worldScale.x * shinebackPlanet.mesh.geometry.parameters.radius / shinebackPlanet.getPlanetMagnification();
+
+						material.uniforms.sunIntensity.value
+							= ssettings.get( 'planets', 'sunbrightness' );
+
+					}
+					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
+
+						let radii = material.uniforms.sPlanetRadii.value;
+						for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
+
+							let ctr = material.uniforms.sPlanetCenters.value[ idx ];
+							let pos = shadowingMeshWorldPositions[ idx ];
+
+							if ( ! pos ) {
+
+								ctr.set( 0, 0, 0 );
+								radii[ idx ] = 0.0;
+
+							} else {
+
+								ctr.copy( pos );
+								ctr.applyMatrix4( camera.matrixWorldInverse );
+
+								let mesh = shadowingMeshes[ idx ];
+								mesh.getWorldScale( worldScale );
+
+								radii[ idx ] = worldScale.x
+									* mesh.geometry.parameters.radius;
+
+							}
+
+						}
+
+					}
+
+					material.uniforms.sunRadius.value =
+						sunWorldScale.x * sunMesh.geometry.parameters.radius;
+
+					if ( self.ringMesh ) {
+
+						self.ringMesh.getWorldPosition( ringMeshViewPosition );
+						ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+						self.ringMesh.getWorldScale( ringMeshWorldScale );
+						material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
+						material.uniforms.ringInnerRadius.value
+							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+						material.uniforms.ringOuterRadius.value
+							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+
+						self.ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
+						material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
+						// Subtract position because ringNormal is a direction.
+						tmp.setFromMatrixPosition( camera.matrixWorldInverse );
+						material.uniforms.ringNormal.value.sub( tmp );
+
+					}
+
+					material.uniformsNeedUpdate = true;
+
+				}
+
+			};
+
+		}();
+
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+		this.updateRadius();
+
+	}
+
+	addMesh( textureData ) {
+
+		// let material = createMyStandardMaterial( loadedTextures[ textureData.path ],
+		// 										 new THREE.Color( this.planet.color ) );
+
+		let properties = {
+			side: FrontSide,
 			roughness: 1.0,
 			metalness: 0.0,
-		} );
+			map: loadedTextures[ textureData.path ],
+		};
+		if ( loadedTextures[ textureData.normal ] ) {
 
-		const loader = new TextureLoader();
-		const rings = textures[ this.name ].rings;
+			properties.normalMap = loadedTextures[ textureData.normal ];
 
-		material.map = loader.load( rings.map );
-		material.alphaMap = loader.load( rings.alphaMap );
-		material.color = this.mesh.material.color;
-		// 	function ( texture ) {
+		}
+		let material = new MeshStandardMaterial( properties );
 
-		// 		material.map = texture;
+		this.mesh = new Mesh( planetGeom, material );
+		this.mesh.planet = this;
+		this.group.add( this.mesh );
+		this.updateRadius();
 
-		// 		loader.load(
-		// 			rings.alphaMap,
-		// 			function ( alpha ) {
+		//let self = this;
+		// this.mesh.onBeforeRender =
+		// 	function ( renderer, scene, camera, geometry, material ) {
 
-		// 				material.alphaMap = alpha;
-		// 				material.needsUpdate = true;
+		// 		console.log( 'rendering ' + self.planet.name );
 
-		// 			}
-		// 		);
-
-		// 	}
-
-		// );
-
-		return material;
+		// 	};
 
 	}
+
+	// createRingMaterialOuter( ringGeom ) {
+
+	// 	// const material = new MeshStandardMaterial( {
+	// 	// 	side: DoubleSide,
+	// 	// 	transparent: true,
+	// 	// 	opacity: 1.0,
+	// 	// 	roughness: 1.0,
+	// 	// 	metalness: 0.0,
+	// 	// } );
+
+	// 	const loader = new TextureLoader();
+	// 	//const loader2 = new TextureLoader();
+	// 	const rings = textures[ this.name ].rings;
+	// 	let self = this;
+	// 	let color = this.mesh.material.color;
+	// 	// let uvs2 = new Float32Array( uvs.length );
+	// 	// ringGeom.setAttribute(
+	// 	// 	'uv2',
+	// 	// 	ringGeom.attributes.uv
+	// 	// 	//new THREE.BufferAttribute( uvs2, 2 ).copyVector2sArray( uvs )
+	// 	// );
+
+	// 	loader.load( rings.map, function ( map ) {
+
+	// 		loader.load( rings.alphaMap, function ( alphaMap ) {
+
+	// 			let material = createRingMaterial( map, alphaMap, color );
+
+
+	// 		} );
+
+	// 	} );
+
+	// }
 
 	getShortName() {
 
@@ -741,20 +972,34 @@ class DecoratedPlanet {
 }
 
 
-var textures = {
-	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.75, },
+const textures = {
+	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.3, /*0.75*/ },
 	// no suitable image of venus clouds
-	'Earth': { path: 'images/land_ocean_ice_cloud_2048.jpg',
-			   rotationDegrees: 0, albedoAdj: 0.33, },
-	'Moon': { path: 'images/moon_color.jpg', rotationDegrees: 180,
-			  albedoAdj: 0.3, },
-	'Mars': { path: 'images/mars_1k_color.jpg',
-			  normal: 'images/mars_1k_normal.jpg',
-			  rotationDegrees: 0, albedoAdj: 0.80, },
-	'Jupiter': { path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-				 rotationDegrees: 0,
-				 albedoAdj: 0.33,
-			   },
+	'Earth': {
+		path: 'images/land_ocean_ice_cloud_2048.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.33,
+		shadowingPlanets: [ 'Moon' ],
+		shinebackPlanet: 'Moon',
+	},
+	'Moon': {
+		path: 'images/moon_color.jpg',
+		rotationDegrees: 180,
+		albedoAdj: 0.3,
+		shadowingPlanets: [ 'Earth' ],
+		shinebackPlanet: 'Earth',
+	},
+	'Mars': {
+		path: 'images/mars_1k_color.jpg',
+		normal: 'images/mars_1k_normal.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.80,
+	},
+	'Jupiter': {
+		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.33,
+	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
 		rings: {
@@ -769,25 +1014,120 @@ var textures = {
 			alphaMap: 'images/uranusringtrans.gif'
 		},
 	},
-	'Neptune': { path: 'images/neptunemap.jpg', rotationDegrees: 0,
-				 albedoAdj: 0.3, },
+	'Neptune': {
+		path: 'images/neptunemap.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.3,
+	},
 };
+
+const loadedTextures = {};
 
 const planets = {};
 const planetMeshes = [];
+const innerPlanets = [];
+
+DecoratedPlanet.loadTextures = function ( next ) {
+
+	const loader = new TextureLoader();
+	let count = 0;
+
+	let loadTexture = function ( path ) {
+
+		if ( path !== undefined ) {
+
+			count ++;
+			loader.load(
+				path,
+				function ( texture ) {
+
+					count --;
+					loadedTextures[ path ] = texture;
+					if ( count === 0 ) next();
+
+				},
+				function ( progress ) {
+
+					console.log( 'Loading ' + path +
+								 ', total ' + progress.total +
+								 ', loaded ' + progress.total );
+
+				},
+				// onerror
+				function ( error ) {
+
+					console.log( 'error loading ' +
+								 path + ': ' +
+								 JSON.stringify( error ) );
+					count --;
+					if ( count === 0 ) next();
+
+				} );
+
+		}
+
+	};
+
+	for ( let planetName in textures ) {
+
+		if ( textures.hasOwnProperty( planetName ) ) {
+
+			let textureData = textures[ planetName ];
+			loadTexture( textureData.path );
+			loadTexture( textureData.normal );
+			if ( textureData.rings ) {
+
+				loadTexture( textureData.rings.map );
+				loadTexture( textureData.rings.alphaMap );
+
+			}
+
+		}
+
+	}
+
+};
 
 DecoratedPlanet.init = function ( parent ) {
 
-	planets.mercury = new DecoratedPlanet( planetInfo.mercury, parent );
-	planets.venus = new DecoratedPlanet( planetInfo.venus, parent );
-	planets.earth = new DecoratedPlanet( planetInfo.earth, parent );
-	planets.mars = new DecoratedPlanet( planetInfo.mars, parent );
-	planets.jupiter = new DecoratedPlanet( planetInfo.jupiter, parent );
-	planets.saturn = new DecoratedPlanet( planetInfo.saturn, parent );
-	planets.uranus = new DecoratedPlanet( planetInfo.uranus, parent );
-	planets.neptune = new DecoratedPlanet( planetInfo.neptune, parent );
-	planets.sun = new DecoratedPlanet( planetInfo.sun, parent );
-	planets.moon = new DecoratedPlanet( planetInfo.moon, parent );
+	planets.sun = new DecoratedPlanet( planetObjects.sun );
+	planets.earth_moon = new DecoratedPlanet( planetObjects.earth_moon );
+	planets.mercury = new DecoratedPlanet( planetObjects.mercury );
+	planets.venus = new DecoratedPlanet( planetObjects.venus );
+	planets.earth = new DecoratedPlanet( planetObjects.earth );
+	planets.moon = new DecoratedPlanet( planetObjects.moon );
+	planets.mars = new DecoratedPlanet( planetObjects.mars );
+	planets.jupiter = new DecoratedPlanet( planetObjects.jupiter );
+	planets.saturn = new DecoratedPlanet( planetObjects.saturn );
+	planets.uranus = new DecoratedPlanet( planetObjects.uranus );
+	planets.neptune = new DecoratedPlanet( planetObjects.neptune );
+	planets.barycenter = new DecoratedPlanet( planetObjects.barycenter );
+
+	planets.sun.createPlanetMesh();
+	planets.moon.createPlanetMesh();
+	planets.mercury.createPlanetMesh();
+	planets.venus.createPlanetMesh();
+	planets.earth.createPlanetMesh();
+	planets.mars.createPlanetMesh();
+	planets.jupiter.createPlanetMesh();
+	planets.saturn.createPlanetMesh();
+	planets.uranus.createPlanetMesh();
+	planets.neptune.createPlanetMesh();
+	planets.barycenter.createPlanetMesh();
+	planets.earth_moon.createPlanetMesh();
+
+	planets.sun.setParent( parent );
+	planets.moon.setParent( parent );
+	planets.mercury.setParent( parent );
+	planets.venus.setParent( parent );
+	planets.earth.setParent( parent );
+	planets.mars.setParent( parent );
+	planets.jupiter.setParent( parent );
+	planets.saturn.setParent( parent );
+	planets.uranus.setParent( parent );
+	planets.neptune.setParent( parent );
+	planets.barycenter.setParent( parent );
+	planets.earth_moon.setParent( parent );
 
 	planetMeshes.push( planets.sun.mesh );
 	planetMeshes.push( planets.mercury.mesh );
@@ -799,8 +1139,17 @@ DecoratedPlanet.init = function ( parent ) {
 	planetMeshes.push( planets.uranus.mesh );
 	planetMeshes.push( planets.neptune.mesh );
 	planetMeshes.push( planets.moon.mesh );
+	planetMeshes.push( planets.barycenter.mesh );
+	planetMeshes.push( planets.earth_moon.mesh );
+
+	innerPlanets.push( planets.mercury );
+	innerPlanets.push( planets.venus );
+	innerPlanets.push( planets.earth );
+	innerPlanets.push( planets.moon );
+	innerPlanets.push( planets.mars );
 
 };
+
 
 
 export default DecoratedPlanet;

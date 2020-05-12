@@ -1,0 +1,139 @@
+
+body {
+    margin: 20px 100px;
+    font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+.header {
+    //margin: 1ex 1em;
+}
+
+.topleft {
+    float: left;
+    text-align: left;
+}
+
+.topcenter {
+    overflow: hidden;
+    text-align: center;
+}
+
+.topright {
+    float: right;
+    text-align: right;
+}
+
+.footer {
+    //margin: 4em;
+    text-align: center;
+    color:#557;
+    font-size: .9em;
+}
+
+li {
+	margin: 1ex;
+}
+
+h2 {
+    margin-top: 3ex;
+}
+
+h3 {
+    margin-top: 3ex;
+}
+
+p {
+	margin-top: 2ex;
+}
+
+table.center {
+    margin-left:auto;
+    margin-right:auto;
+}
+
+table.videolist {
+    margin-left:auto;
+    margin-right:auto;
+	margin: 5ex auto 5ex auto;
+	border-spacing: 3em 3ex;
+	border: 1px solid red;
+}
+
+table.videolist th {
+    margin: 0ex 3em 3ex 3em;
+}
+table.videolist td {
+    margin: 1ex 3em 1ex 3em;
+}
+
+table.tutorial {
+
+	max-height: 30em;
+	width: 100%;
+	margin: 3ex 0 3ex 0;
+}
+
+.section-heading {
+	background-color: rgb(126,220,263);
+}
+.section-heading:hover {
+	background-color: rgb(240,228,66);
+}
+
+table.tutorial tr {
+	padding: 4em 0 4em 0;
+}
+
+table.tutorial td.text {
+	vertical-align: top;
+	max-height: 30em;
+	width: 30%;
+	overflow: auto;
+}
+
+table.tutorial td.clip {
+	vertical-align: top;
+	align: center;
+	margin: 0ex auto 0ex auto;
+	width: 70%;
+}
+
+button.enterbutton {
+	font-size: 1.1em;
+	padding: 1.2ex;
+	margin-top: 1ex;
+	margin-bottom: 3ex;
+	vertical-align: middle;
+	background-color: rgb(20, 20, 90);
+
+	color: yellow;
+	border: none;
+	border-radius: 1ex;
+	box-shadow: 0 0.3ex rgb(0, 51, 102);
+	-webkit-transition-duration: 0.4s; /* Safari */
+	transition-duration: 0.4s;
+}
+
+button.enterbutton:hover {
+	background-color: rgb(40, 40, 180);
+}
+button.enterbutton:active {
+	transform: translateY(4px);
+	box-shadow: 0 0.2ex rgb(0, 51, 102);
+}
+
+entertext {
+	font-size: 1.2em;
+}
+
+input[button].playbutton {
+	
+}
+
+.alist {
+	list-style-type: lower-alpha;
+}
+
+.rlist {
+	list-style-type: lower-roman;
+}

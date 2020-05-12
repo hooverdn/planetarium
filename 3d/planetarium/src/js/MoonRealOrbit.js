@@ -14,7 +14,7 @@ const asind = Utils.asind;
  *
  *  "Lunar Tables and Programs From 4000 B.C. TO A.D. 8000"
  *
- *  by Michelle Chapront-Touze and Jean Chapront.
+ *  by Michelle Chapront-Touzé and Jean Chapront.
  */
 
 

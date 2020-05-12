@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -34,17 +34,34 @@ class SSettings {
 	constructor( defaults, source ) {
 
 		this.source = source;
-		var settingsJSON = source ? localStorage.getItem( source ) : null;
-		this.settings = ( settingsJSON && JSON.parse( settingsJSON ) ) || {};
+		try {
 
+			var settingsJSON = source ? localStorage.getItem( source ) : null;
+			this.settings = ( settingsJSON && JSON.parse( settingsJSON ) ) || {};
+
+		} catch ( e ) {
+
+			alert( 'Exception reading in ssettings ' + e );
+			this.settings = {};
+
+		}
 		if ( defaults ) {
 
 			this.defaults = deepCopy( defaults );
 			SSettings.reconcile( this.settings, this.defaults );
-			localStorage.setItem( source, JSON.stringify( this.settings ) );
+			try {
+
+				localStorage.setItem( source, JSON.stringify( this.settings ) );
+
+			} catch ( e ) {
+
+				alert( 'Exception saving reconciled ssettings ' + e );
+
+			}
 
 		}
 		this.listeners = {};
+		this.callbacks = {};
 
 	}
 
@@ -119,6 +136,7 @@ class SSettings {
 		if ( ! this.listeners[ section ] ) {
 
 			this.listeners[ section ] = {};
+			this.callbacks[ section ] = {};
 
 		}
 
@@ -150,11 +168,23 @@ class SSettings {
 		var listeners = this.listeners[ section ][ item ];
 		if ( listeners ) {
 
-			for ( var idx = 0; idx < listeners.length; idx ++ ) {
+			let callbacks = this.callbacks;
+			if ( callbacks[ section ][ item ] !== undefined ) {
 
-				listeners[ idx ]( val );
+				clearTimeout( callbacks[ section ][ item ] );
 
 			}
+			callbacks[ section ][ item ] =
+				setTimeout( function () {
+
+					for ( var idx = 0; idx < listeners.length; idx ++ ) {
+
+						listeners[ idx ]( val );
+
+					}
+					callbacks[ section ][ item ] = undefined;
+
+				}, 1 );
 
 		}
 
@@ -167,7 +197,7 @@ class SSettings {
 
 	}
 
-	set( section, item, value ) {
+	set( section, item, value, noFire ) {
 
 		if ( ! this.settings[ section ] || this.settings[ section ][ item ] !== value ) {
 
@@ -176,15 +206,20 @@ class SSettings {
 				this.settings[ section ] = {};
 
 			}
+			// for an object, should we copy?
 			this.settings[ section ][ item ] = value;
 
 			if ( this.source ) {
 
-				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+				try {
+
+					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+				} catch ( e ) {}
 
 			}
 
-			this.fireListeners( section, item, value );
+			if ( ! noFire ) this.fireListeners( section, item, value );
 
 		}
 
@@ -196,8 +231,40 @@ class SSettings {
 
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
+				// Set everything BUT the colorblind palette setting
+				let colorblind = undefined;
+				if ( section === 'decoration' )
+					colorblind = this.settings[ section ].colorblind;
+
+				// If geolocation doesn't work,  we want lat
+				// and long to stay the same.
+				let latitude = undefined;
+				let longitude = undefined;
+				if ( section === 'location' ) {
+
+					latitude = this.settings[ section ].latitude;
+					longitude = this.settings[ section ].longitude;
+
+
+				}
+
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
-				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+				if ( section === 'decoration' )
+					this.settings[ section ].colorblind = colorblind;
+
+				if ( section === 'location' ) {
+
+					this.settings[ section ].latitude = latitude;
+					this.settings[ section ].longitude = longitude;
+
+				}
+				try {
+
+					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+				} catch ( e ) {}
+
 				this.fireListeners( section, 'restore' );
 
 			}
@@ -205,7 +272,11 @@ class SSettings {
 		} else {
 
 			this.settings = deepCopy( this.defaults );
-			localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+			try {
+
+				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+
+			} catch ( e ) {}
 
 		}
 
@@ -214,17 +285,36 @@ class SSettings {
 }
 
 var defaultSettings = {
+	general: {
+		mode: 'sg',
+		kbAccessible: false,
+	},
 	location: {
+		'float': false,
 		planet: 'earth',
+		decimals: '1',
 		latitude: 500,
 		longitude: 500,
+		'home-planet-rotation': 0,
 		altitude: 1,
 	},
 	view: {
-		elevation: 25,
+		tracking: 'none',
+		elevation: 22,
 		rotation: 0,
+		declination: 0,
+		rt_ascension: 0,
+		roll: 0,
 		zoom: 1,
+		cwq: { x: 0, y: 0, z: 0, w: 1 },
+		pcq: { x: 0, y: 0, z: 0, w: 1 },
+	},
+	decoration: {
 		lines: true,
+		labels: 'false',
+		colorblind: false,
+		'os-controls-on': true,
+		directions: true,
 	},
 	planets: {
 		planetmag: 40,
@@ -233,8 +323,8 @@ var defaultSettings = {
 		sunbrightness: 3,
 	},
 	stars: {
-		starradius: 1,
-		starbrightness: 20,
+		starradius: 0.6,
+		starbrightness: 80,
 		colorlevel: 5,
 	},
 	time: {
@@ -242,6 +332,8 @@ var defaultSettings = {
 		rate: 1,
 		timeset: 0,
 		stopped: false,
+		gmt_offset: '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
+		local_time: true,
 	},
 };
 

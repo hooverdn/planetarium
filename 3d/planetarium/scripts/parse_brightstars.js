@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -146,12 +146,18 @@ let parseB_V = function(b_v) {
     return sgn * parseFloat(b_v.substring(3));
 };
 
+let roundTo4 = function( x ) {
+
+	return Math.round( x * 10000 ) / 10000;
+
+}
+
 let processStarData = function(star) {
     let stardatum = {};
-    stardatum.longitude = parseRtAscen(star.rtAscen);
-    stardatum.latitude = parseDecl(star.decl);
-    stardatum.magnitude = parseMagnitude(star.v);
-    stardatum.b_v = parseB_V(star.b_v);
+    stardatum.longitude = roundTo4(parseRtAscen(star.rtAscen));
+    stardatum.latitude = roundTo4(parseDecl(star.decl));
+    stardatum.magnitude = roundTo4(parseMagnitude(star.v));
+    stardatum.b_v = roundTo4(parseB_V(star.b_v));
     if (star.letter) stardatum.letter = star.letter;
     stardatum.constell = star.constell;
     stardatum.desigNo = star.desigNo;

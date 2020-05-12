@@ -1,6 +1,6 @@
 <!--
 (MIT License)
-Copyright 2017  Douglas N. Hoover
+Copyright © 2017-2019  Douglas N. Hoover
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -47,7 +47,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         //}
     </script>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/91/three.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/101/three.js"></script>
     <!--<script type="text/javascript" src="js/three.js/three.min.js"></script>-->
     <script type="text/javascript" src="js/three.js/Detector.js"></script>
 	<script src="js/numericjs/numeric.js"></script>
@@ -130,7 +130,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   </td>
                   <!-- We are duplicating onchange with oninput because IE (11)
                        does not support the latter, at least for sliders, but
-                       onchange works as expected for oninput.
+                       onchange works as expected for oninput.  Also, Chrome 
+					   (at least) uses oninput to for text entered into a number box.
                     -->
                   <script>
                     if ( !isIOS ) {
@@ -204,6 +205,31 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                value="Point North and Press">
       </div>
 
+      <span class="accordion active" style="display:block;">
+		Label Colors
+	  </span>
+	  <!--
+		  We are using radio buttons instead of select box here,
+		  partly because mobile Chrome sends the event before
+		  changing the value, whereas non-mobile changes value first.
+		-->
+      <div id="colors" class="nonoption" style="display:block;">
+		<table>
+		  <tr>
+			<td>
+			  <input name="colorblind" id="normal" type="radio"
+					   onclick="DOGULEAN.ssettings.set('view', 'colorblind', false)">
+			  <label for="normal">Normal</label>
+			</td>
+			<td>
+			  <input name="colorblind" id="colorblind" type="radio"
+					 onclick="DOGULEAN.ssettings.set('view', 'colorblind', true)">
+			  <label for="colorblind">Colorblind-Friendly</label>
+			</td>
+		  </tr>
+		</table>
+	  </div>
+
       <span class="accordion">Time</span>
       <div id="time" class="control">
         <span id="current-time">Time Currently Set (UTC/GMT)</span>
@@ -266,6 +292,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             </td>
             <td>
               <input type="number" class="d4" id="time-rate" min="-60" max="60" step=".1"
+                     oninput="SC.updateTimeRate('time', 'time-rate' )"
                      onchange="SC.updateTimeRate('time', 'time-rate')"
                      >
             </td>
@@ -498,7 +525,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 					} else {
                       
-						screenfull.request();
+						//screenfull.request();
 
 					}
 
@@ -521,7 +548,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 						if ( !isIOS ) {
 
-							screenfull.exit();
+							//screenfull.exit();
 
 						}
 
@@ -636,7 +663,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						);
 
 					},
-					{ once: true }
+					{ once: true, passive: false }
 
 				);
 
@@ -665,7 +692,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				DOGULEAN.setTrueNorth();
 				DOGULEAN.doOrient = true;
 
-			} );
+			}, { passive: false } );
 
 			if ( navigator.geolocation ) {
 
@@ -684,7 +711,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						}
 					);
 
-				} );
+				}, { passive: false } );
 			}
 
 			document.getElementById( 'body_div' ).style.display = 'block';
@@ -710,9 +737,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 			}
 
-			document.getElementById( 'useDoc' ).addEventListener( 'click', useDocCb );
-			document.getElementById( 'useDrag' ).addEventListener( 'click', useDragCb );
+			document.getElementById( 'useDoc' )
+				.addEventListener( 'click', useDocCb, { passive: false } );
+			document.getElementById( 'useDrag' )
+				.addEventListener( 'click', useDragCb, { passive: false } );
 			if ( DOGULEAN.controls ) DOGULEAN.controls.disable();
+
+			if ( DOGULEAN.ssettings.get( 'view', 'colorblind' ) ) {
+
+				document.getElementById( 'colorblind' ).checked = true;
+
+			} else {
+		
+				document.getElementById( 'normal' ).checked = true;
+			}
 
 		};
 

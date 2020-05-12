@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -25,8 +25,8 @@
 let starsByConstellation = {
     "Psc": [
         {
-            "longitude": 23.105833333333333,
-            "latitude": 15.435555555555556,
+            "longitude": 23.11,
+            "latitude": 15.44,
             "magnitude": 3.62,
             "b_v": 0.97,
             "letter": "eta",
@@ -35,8 +35,8 @@ let starsByConstellation = {
             "bsNo": "437"
         },
         {
-            "longitude": 349.5183333333333,
-            "latitude": 3.3780555555555556,
+            "longitude": 349.52,
+            "latitude": 3.38,
             "magnitude": 3.7,
             "b_v": 0.92,
             "letter": "gamma",
@@ -45,8 +45,8 @@ let starsByConstellation = {
             "bsNo": "8852"
         },
         {
-            "longitude": 30.73875,
-            "latitude": 2.8475,
+            "longitude": 30.74,
+            "latitude": 2.85,
             "magnitude": 3.82,
             "b_v": 0.02,
             "letter": "alpha",
@@ -55,8 +55,8 @@ let starsByConstellation = {
             "bsNo": "596"
         },
         {
-            "longitude": 0.05291666666666666,
-            "latitude": 6.960277777777778,
+            "longitude": 0.05,
+            "latitude": 6.96,
             "magnitude": 4.03,
             "b_v": 0.42,
             "letter": "omega",
@@ -65,8 +65,8 @@ let starsByConstellation = {
             "bsNo": "9072"
         },
         {
-            "longitude": 355.2129166666667,
-            "latitude": 5.721111111111111,
+            "longitude": 355.21,
+            "latitude": 5.72,
             "magnitude": 4.13,
             "b_v": 0.51,
             "letter": "iota",
@@ -76,7 +76,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 26.58,
-            "latitude": 9.245,
+            "latitude": 9.24,
             "magnitude": 4.26,
             "b_v": 0.94,
             "letter": "omicron",
@@ -85,8 +85,8 @@ let starsByConstellation = {
             "bsNo": "510"
         },
         {
-            "longitude": 15.963333333333333,
-            "latitude": 7.983888888888889,
+            "longitude": 15.96,
+            "latitude": 7.98,
             "magnitude": 4.27,
             "b_v": 0.95,
             "letter": "epsilon",
@@ -95,8 +95,8 @@ let starsByConstellation = {
             "bsNo": "294"
         },
         {
-            "longitude": 352.21416666666664,
-            "latitude": 6.4752777777777775,
+            "longitude": 352.21,
+            "latitude": 6.48,
             "magnitude": 4.27,
             "b_v": 1.06,
             "letter": "theta",
@@ -105,8 +105,8 @@ let starsByConstellation = {
             "bsNo": "8916"
         },
         {
-            "longitude": 0.7145833333333333,
-            "latitude": -5.916944444444445,
+            "longitude": 0.71,
+            "latitude": -5.92,
             "magnitude": 4.37,
             "b_v": 1.63,
             "letter": "YY",
@@ -115,8 +115,8 @@ let starsByConstellation = {
             "bsNo": "9089"
         },
         {
-            "longitude": 12.397916666666667,
-            "latitude": 7.680000000000001,
+            "longitude": 12.4,
+            "latitude": 7.68,
             "magnitude": 4.44,
             "b_v": 1.5,
             "letter": "delta",
@@ -125,8 +125,8 @@ let starsByConstellation = {
             "bsNo": "224"
         },
         {
-            "longitude": 25.58625,
-            "latitude": 5.575555555555555,
+            "longitude": 25.59,
+            "latitude": 5.58,
             "magnitude": 4.45,
             "b_v": 1.35,
             "letter": "nu",
@@ -135,8 +135,8 @@ let starsByConstellation = {
             "bsNo": "489"
         },
         {
-            "longitude": 346.19208333333336,
-            "latitude": 3.9144444444444444,
+            "longitude": 346.19,
+            "latitude": 3.91,
             "magnitude": 4.48,
             "b_v": -0.12,
             "letter": "beta",
@@ -145,8 +145,8 @@ let starsByConstellation = {
             "bsNo": "8773"
         },
         {
-            "longitude": 355.735,
-            "latitude": 1.8763888888888889,
+            "longitude": 355.74,
+            "latitude": 1.88,
             "magnitude": 4.49,
             "b_v": 0.2,
             "letter": "lambda",
@@ -155,8 +155,8 @@ let starsByConstellation = {
             "bsNo": "8984"
         },
         {
-            "longitude": 18.1575,
-            "latitude": 30.182222222222222,
+            "longitude": 18.16,
+            "latitude": 30.18,
             "magnitude": 4.51,
             "b_v": 1.09,
             "letter": "tau",
@@ -165,8 +165,8 @@ let starsByConstellation = {
             "bsNo": "352"
         },
         {
-            "longitude": 1.5579166666666666,
-            "latitude": -5.609722222222222,
+            "longitude": 1.56,
+            "latitude": -5.61,
             "magnitude": 4.61,
             "b_v": 1.03,
             "letter": "BC",
@@ -175,8 +175,8 @@ let starsByConstellation = {
             "bsNo": "3"
         },
         {
-            "longitude": 28.615833333333335,
-            "latitude": 3.2733333333333334,
+            "longitude": 28.62,
+            "latitude": 3.27,
             "magnitude": 4.61,
             "b_v": 0.93,
             "letter": "xi",
@@ -185,8 +185,8 @@ let starsByConstellation = {
             "bsNo": "549"
         },
         {
-            "longitude": 18.09958333333333,
-            "latitude": 21.127222222222223,
+            "longitude": 18.1,
+            "latitude": 21.13,
             "magnitude": 4.66,
             "b_v": 1.02,
             "letter": "chi",
@@ -195,8 +195,8 @@ let starsByConstellation = {
             "bsNo": "351"
         },
         {
-            "longitude": 20.108333333333334,
-            "latitude": 27.355555555555558,
+            "longitude": 20.11,
+            "latitude": 27.36,
             "magnitude": 4.74,
             "b_v": 0.03,
             "letter": "upsilon",
@@ -205,8 +205,8 @@ let starsByConstellation = {
             "bsNo": "383"
         },
         {
-            "longitude": 359.89208333333335,
-            "latitude": -3.458888888888889,
+            "longitude": 359.89,
+            "latitude": -3.46,
             "magnitude": 4.88,
             "b_v": 0.93,
             "constell": "Psc",
@@ -214,8 +214,8 @@ let starsByConstellation = {
             "bsNo": "9067"
         },
         {
-            "longitude": 351.9575,
-            "latitude": 1.3516666666666668,
+            "longitude": 351.96,
+            "latitude": 1.35,
             "magnitude": 4.95,
             "b_v": 0.04,
             "letter": "kappa",
@@ -224,8 +224,8 @@ let starsByConstellation = {
             "bsNo": "8911"
         },
         {
-            "longitude": 12.475,
-            "latitude": 17.034722222222225,
+            "longitude": 12.48,
+            "latitude": 17.03,
             "magnitude": 5.07,
             "b_v": 0.5,
             "constell": "Psc",
@@ -233,8 +233,8 @@ let starsByConstellation = {
             "bsNo": "225"
         },
         {
-            "longitude": 19.675833333333333,
-            "latitude": 3.7061111111111114,
+            "longitude": 19.68,
+            "latitude": 3.71,
             "magnitude": 5.13,
             "b_v": 0.07,
             "constell": "Psc",
@@ -242,8 +242,8 @@ let starsByConstellation = {
             "bsNo": "378"
         },
         {
-            "longitude": 18.66208333333333,
-            "latitude": 7.6675,
+            "longitude": 18.66,
+            "latitude": 7.67,
             "magnitude": 5.21,
             "b_v": 0.32,
             "letter": "zeta",
@@ -252,8 +252,8 @@ let starsByConstellation = {
             "bsNo": "361"
         },
         {
-            "longitude": 5.375,
-            "latitude": 8.287222222222223,
+            "longitude": 5.38,
+            "latitude": 8.29,
             "magnitude": 5.38,
             "b_v": 1.34,
             "constell": "Psc",
@@ -261,8 +261,8 @@ let starsByConstellation = {
             "bsNo": "80"
         },
         {
-            "longitude": 14.696666666666667,
-            "latitude": 29.086388888888887,
+            "longitude": 14.7,
+            "latitude": 29.09,
             "magnitude": 5.44,
             "b_v": 1.08,
             "constell": "Psc",
@@ -270,8 +270,8 @@ let starsByConstellation = {
             "bsNo": "274"
         },
         {
-            "longitude": 357.2104166666667,
-            "latitude": -2.6641666666666666,
+            "longitude": 357.21,
+            "latitude": -2.66,
             "magnitude": 5.49,
             "b_v": 0.94,
             "constell": "Psc",
@@ -279,8 +279,8 @@ let starsByConstellation = {
             "bsNo": "9012"
         },
         {
-            "longitude": 21.910833333333333,
-            "latitude": 19.330555555555556,
+            "longitude": 21.91,
+            "latitude": 19.33,
             "magnitude": 5.5,
             "b_v": 1.11,
             "constell": "Psc",
@@ -290,8 +290,8 @@ let starsByConstellation = {
     ],
     "Tuc": [
         {
-            "longitude": 334.92125,
-            "latitude": -60.17166666666667,
+            "longitude": 334.92,
+            "latitude": -60.17,
             "magnitude": 2.87,
             "b_v": 1.39,
             "letter": "alpha",
@@ -301,7 +301,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 349.61,
-            "latitude": -58.13944444444444,
+            "latitude": -58.14,
             "magnitude": 3.99,
             "b_v": 0.41,
             "letter": "gamma",
@@ -310,8 +310,8 @@ let starsByConstellation = {
             "bsNo": "8848"
         },
         {
-            "longitude": 5.242916666666667,
-            "latitude": -64.77222222222223,
+            "longitude": 5.24,
+            "latitude": -64.77,
             "magnitude": 4.23,
             "b_v": 0.58,
             "letter": "zeta",
@@ -320,8 +320,8 @@ let starsByConstellation = {
             "bsNo": "77"
         },
         {
-            "longitude": 8.084583333333333,
-            "latitude": -62.86194444444445,
+            "longitude": 8.08,
+            "latitude": -62.86,
             "magnitude": 4.36,
             "b_v": -0.06,
             "letter": "beta^1",
@@ -330,8 +330,8 @@ let starsByConstellation = {
             "bsNo": "126"
         },
         {
-            "longitude": 0.2033333333333333,
-            "latitude": -65.47972222222222,
+            "longitude": 0.2,
+            "latitude": -65.48,
             "magnitude": 4.49,
             "b_v": -0.08,
             "letter": "epsilon",
@@ -340,8 +340,8 @@ let starsByConstellation = {
             "bsNo": "9076"
         },
         {
-            "longitude": 337.13958333333335,
-            "latitude": -64.87666666666667,
+            "longitude": 337.14,
+            "latitude": -64.88,
             "magnitude": 4.51,
             "b_v": -0.03,
             "letter": "delta",
@@ -351,7 +351,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 17,
-            "latitude": -61.68222222222222,
+            "latitude": -61.68,
             "magnitude": 5.36,
             "b_v": 0.88,
             "letter": "iota",
@@ -360,8 +360,8 @@ let starsByConstellation = {
             "bsNo": "332"
         },
         {
-            "longitude": 13.913333333333334,
-            "latitude": -69.43277777777779,
+            "longitude": 13.91,
+            "latitude": -69.43,
             "magnitude": 5.45,
             "b_v": 1.1,
             "letter": "lambda^2",
@@ -372,8 +372,8 @@ let starsByConstellation = {
     ],
     "Oct": [
         {
-            "longitude": 325.84041666666667,
-            "latitude": -77.31083333333333,
+            "longitude": 325.84,
+            "latitude": -77.31,
             "magnitude": 3.73,
             "b_v": 1.01,
             "letter": "nu",
@@ -382,8 +382,8 @@ let starsByConstellation = {
             "bsNo": "8254"
         },
         {
-            "longitude": 341.9375,
-            "latitude": -81.28916666666666,
+            "longitude": 341.94,
+            "latitude": -81.29,
             "magnitude": 4.13,
             "b_v": 0.21,
             "letter": "beta",
@@ -392,8 +392,8 @@ let starsByConstellation = {
             "bsNo": "8630"
         },
         {
-            "longitude": 217.48291666666665,
-            "latitude": -83.74555555555555,
+            "longitude": 217.48,
+            "latitude": -83.75,
             "magnitude": 4.31,
             "b_v": 1.3,
             "letter": "delta",
@@ -402,8 +402,8 @@ let starsByConstellation = {
             "bsNo": "5339"
         },
         {
-            "longitude": 0.6179166666666667,
-            "latitude": -76.96916666666667,
+            "longitude": 0.62,
+            "latitude": -76.97,
             "magnitude": 4.78,
             "b_v": 1.25,
             "letter": "theta",
@@ -412,8 +412,8 @@ let starsByConstellation = {
             "bsNo": "9084"
         },
         {
-            "longitude": 335.47375,
-            "latitude": -80.35138888888888,
+            "longitude": 335.47,
+            "latitude": -80.35,
             "magnitude": 5.09,
             "b_v": 1.28,
             "letter": "epsilon",
@@ -422,8 +422,8 @@ let starsByConstellation = {
             "bsNo": "8481"
         },
         {
-            "longitude": 316.69458333333336,
-            "latitude": -76.955,
+            "longitude": 316.69,
+            "latitude": -76.95,
             "magnitude": 5.13,
             "b_v": 0.49,
             "letter": "alpha",
@@ -432,8 +432,8 @@ let starsByConstellation = {
             "bsNo": "8021"
         },
         {
-            "longitude": 286.1566666666667,
-            "latitude": -87.58138888888888,
+            "longitude": 286.16,
+            "latitude": -87.58,
             "magnitude": 5.29,
             "b_v": 1.3,
             "letter": "chi",
@@ -442,8 +442,8 @@ let starsByConstellation = {
             "bsNo": "6721"
         },
         {
-            "longitude": 133.45333333333335,
-            "latitude": -85.73055555555555,
+            "longitude": 133.45,
+            "latitude": -85.73,
             "magnitude": 5.43,
             "b_v": 0.31,
             "letter": "zeta",
@@ -452,8 +452,8 @@ let starsByConstellation = {
             "bsNo": "3678"
         },
         {
-            "longitude": 194.25208333333333,
-            "latitude": -85.21777777777778,
+            "longitude": 194.25,
+            "latitude": -85.22,
             "magnitude": 5.45,
             "b_v": 0.99,
             "letter": "iota",
@@ -462,8 +462,8 @@ let starsByConstellation = {
             "bsNo": "4870"
         },
         {
-            "longitude": 320.8154166666667,
-            "latitude": -88.88277777777778,
+            "longitude": 320.82,
+            "latitude": -88.88,
             "magnitude": 5.45,
             "b_v": 0.28,
             "letter": "sigma",
@@ -472,8 +472,8 @@ let starsByConstellation = {
             "bsNo": "7228"
         },
         {
-            "longitude": 352.53375,
-            "latitude": -87.38555555555556,
+            "longitude": 352.53,
+            "latitude": -87.39,
             "magnitude": 5.5,
             "b_v": 1.28,
             "letter": "tau",
@@ -484,8 +484,8 @@ let starsByConstellation = {
     ],
     "Cet": [
         {
-            "longitude": 11.116666666666667,
-            "latitude": -17.890833333333333,
+            "longitude": 11.12,
+            "latitude": -17.89,
             "magnitude": 2.04,
             "b_v": 1.02,
             "letter": "beta",
@@ -494,8 +494,8 @@ let starsByConstellation = {
             "bsNo": "188"
         },
         {
-            "longitude": 45.799166666666665,
-            "latitude": 4.157500000000001,
+            "longitude": 45.8,
+            "latitude": 4.16,
             "magnitude": 2.54,
             "b_v": 1.63,
             "letter": "alpha",
@@ -504,7 +504,7 @@ let starsByConstellation = {
             "bsNo": "911"
         },
         {
-            "longitude": 17.3675,
+            "longitude": 17.37,
             "latitude": -10.09,
             "magnitude": 3.46,
             "b_v": 1.16,
@@ -514,8 +514,8 @@ let starsByConstellation = {
             "bsNo": "334"
         },
         {
-            "longitude": 41.0525,
-            "latitude": 3.308611111111111,
+            "longitude": 41.05,
+            "latitude": 3.31,
             "magnitude": 3.47,
             "b_v": 0.09,
             "letter": "gamma",
@@ -524,8 +524,8 @@ let starsByConstellation = {
             "bsNo": "804"
         },
         {
-            "longitude": 26.220416666666665,
-            "latitude": -15.845833333333333,
+            "longitude": 26.22,
+            "latitude": -15.85,
             "magnitude": 3.49,
             "b_v": 0.73,
             "letter": "tau",
@@ -535,7 +535,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 5.08,
-            "latitude": -8.726944444444445,
+            "latitude": -8.73,
             "magnitude": 3.56,
             "b_v": 1.21,
             "letter": "iota",
@@ -544,8 +544,8 @@ let starsByConstellation = {
             "bsNo": "74"
         },
         {
-            "longitude": 21.22458333333333,
-            "latitude": -8.093333333333334,
+            "longitude": 21.22,
+            "latitude": -8.09,
             "magnitude": 3.6,
             "b_v": 1.07,
             "letter": "theta",
@@ -554,8 +554,8 @@ let starsByConstellation = {
             "bsNo": "402"
         },
         {
-            "longitude": 28.08125,
-            "latitude": -10.249166666666666,
+            "longitude": 28.08,
+            "latitude": -10.25,
             "magnitude": 3.74,
             "b_v": 1.14,
             "letter": "zeta",
@@ -564,8 +564,8 @@ let starsByConstellation = {
             "bsNo": "539"
         },
         {
-            "longitude": 30.2075,
-            "latitude": -20.99361111111111,
+            "longitude": 30.21,
+            "latitude": -20.99,
             "magnitude": 3.99,
             "b_v": 1.55,
             "letter": "upsilon",
@@ -574,8 +574,8 @@ let starsByConstellation = {
             "bsNo": "585"
         },
         {
-            "longitude": 40.095416666666665,
-            "latitude": 0.40305555555555556,
+            "longitude": 40.1,
+            "latitude": 0.4,
             "magnitude": 4.08,
             "b_v": -0.21,
             "letter": "delta",
@@ -584,8 +584,8 @@ let starsByConstellation = {
             "bsNo": "779"
         },
         {
-            "longitude": 41.23916666666667,
-            "latitude": -13.785277777777777,
+            "longitude": 41.24,
+            "latitude": -13.79,
             "magnitude": 4.24,
             "b_v": -0.12,
             "letter": "pi",
@@ -594,8 +594,8 @@ let starsByConstellation = {
             "bsNo": "811"
         },
         {
-            "longitude": 41.47291666666667,
-            "latitude": 10.187222222222223,
+            "longitude": 41.47,
+            "latitude": 10.19,
             "magnitude": 4.27,
             "b_v": 0.31,
             "letter": "mu",
@@ -604,8 +604,8 @@ let starsByConstellation = {
             "bsNo": "813"
         },
         {
-            "longitude": 37.27291666666667,
-            "latitude": 8.5375,
+            "longitude": 37.27,
+            "latitude": 8.54,
             "magnitude": 4.3,
             "b_v": -0.05,
             "letter": "xi^2",
@@ -614,8 +614,8 @@ let starsByConstellation = {
             "bsNo": "718"
         },
         {
-            "longitude": 33.4825,
-            "latitude": 8.928055555555554,
+            "longitude": 33.48,
+            "latitude": 8.93,
             "magnitude": 4.36,
             "b_v": 0.88,
             "letter": "xi^1",
@@ -624,8 +624,8 @@ let starsByConstellation = {
             "bsNo": "649"
         },
         {
-            "longitude": 3.882083333333333,
-            "latitude": -18.83611111111111,
+            "longitude": 3.88,
+            "latitude": -18.84,
             "magnitude": 4.44,
             "b_v": 1.64,
             "letter": "AE",
@@ -634,8 +634,8 @@ let starsByConstellation = {
             "bsNo": "48"
         },
         {
-            "longitude": 1.15875,
-            "latitude": -17.238611111111112,
+            "longitude": 1.16,
+            "latitude": -17.24,
             "magnitude": 4.55,
             "b_v": -0.05,
             "constell": "Cet",
@@ -643,8 +643,8 @@ let starsByConstellation = {
             "bsNo": "9098"
         },
         {
-            "longitude": 27.61125,
-            "latitude": -10.600555555555555,
+            "longitude": 27.61,
+            "latitude": -10.6,
             "magnitude": 4.66,
             "b_v": 0.33,
             "letter": "chi",
@@ -653,8 +653,8 @@ let starsByConstellation = {
             "bsNo": "531"
         },
         {
-            "longitude": 45.16375,
-            "latitude": 8.976111111111111,
+            "longitude": 45.16,
+            "latitude": 8.98,
             "magnitude": 4.71,
             "b_v": -0.11,
             "letter": "lambda",
@@ -663,8 +663,8 @@ let starsByConstellation = {
             "bsNo": "896"
         },
         {
-            "longitude": 38.229166666666664,
-            "latitude": -15.168888888888889,
+            "longitude": 38.23,
+            "latitude": -15.17,
             "magnitude": 4.74,
             "b_v": 0.45,
             "letter": "sigma",
@@ -673,8 +673,8 @@ let starsByConstellation = {
             "bsNo": "740"
         },
         {
-            "longitude": 13.475833333333334,
-            "latitude": -1.0494444444444446,
+            "longitude": 13.48,
+            "latitude": -1.05,
             "magnitude": 4.78,
             "b_v": 1.55,
             "constell": "Cet",
@@ -682,8 +682,8 @@ let starsByConstellation = {
             "bsNo": "248"
         },
         {
-            "longitude": 50.07041666666667,
-            "latitude": 3.4333333333333336,
+            "longitude": 50.07,
+            "latitude": 3.43,
             "magnitude": 4.84,
             "b_v": 0.68,
             "letter": "kappa",
@@ -692,8 +692,8 @@ let starsByConstellation = {
             "bsNo": "996"
         },
         {
-            "longitude": 39.19875,
-            "latitude": 5.6688888888888895,
+            "longitude": 39.2,
+            "latitude": 5.67,
             "magnitude": 4.87,
             "b_v": 0.88,
             "letter": "nu",
@@ -702,8 +702,8 @@ let starsByConstellation = {
             "bsNo": "754"
         },
         {
-            "longitude": 36.69916666666666,
-            "latitude": -12.212222222222222,
+            "longitude": 36.7,
+            "latitude": -12.21,
             "magnitude": 4.88,
             "b_v": -0.03,
             "letter": "rho",
@@ -712,8 +712,8 @@ let starsByConstellation = {
             "bsNo": "708"
         },
         {
-            "longitude": 48.41708333333333,
-            "latitude": -1.1316666666666666,
+            "longitude": 48.42,
+            "latitude": -1.13,
             "magnitude": 5.07,
             "b_v": 0.58,
             "constell": "Cet",
@@ -721,8 +721,8 @@ let starsByConstellation = {
             "bsNo": "962"
         },
         {
-            "longitude": 22.610416666666666,
-            "latitude": -21.539444444444445,
+            "longitude": 22.61,
+            "latitude": -21.54,
             "magnitude": 5.11,
             "b_v": 0.03,
             "constell": "Cet",
@@ -730,8 +730,8 @@ let starsByConstellation = {
             "bsNo": "433"
         },
         {
-            "longitude": 12.750833333333333,
-            "latitude": -10.550277777777778,
+            "longitude": 12.75,
+            "latitude": -10.55,
             "magnitude": 5.17,
             "b_v": 0.51,
             "letter": "phi^2",
@@ -740,8 +740,8 @@ let starsByConstellation = {
             "bsNo": "235"
         },
         {
-            "longitude": 34.46458333333333,
-            "latitude": -6.3422222222222215,
+            "longitude": 34.46,
+            "latitude": -6.34,
             "magnitude": 5.51,
             "b_v": 0.96,
             "constell": "Cet",
@@ -749,8 +749,8 @@ let starsByConstellation = {
             "bsNo": "666"
         },
         {
-            "longitude": 35.057916666666664,
-            "latitude": -2.898888888888889,
+            "longitude": 35.06,
+            "latitude": -2.9,
             "magnitude": 6.47,
             "b_v": 0.97,
             "letter": "omicron",
@@ -761,8 +761,8 @@ let starsByConstellation = {
     ],
     "And": [
         {
-            "longitude": 2.3241666666666667,
-            "latitude": 29.186944444444446,
+            "longitude": 2.32,
+            "latitude": 29.19,
             "magnitude": 2.07,
             "b_v": -0.04,
             "letter": "alpha",
@@ -771,8 +771,8 @@ let starsByConstellation = {
             "bsNo": "15"
         },
         {
-            "longitude": 17.679583333333333,
-            "latitude": 35.71277777777778,
+            "longitude": 17.68,
+            "latitude": 35.71,
             "magnitude": 2.07,
             "b_v": 1.58,
             "letter": "beta",
@@ -781,8 +781,8 @@ let starsByConstellation = {
             "bsNo": "337"
         },
         {
-            "longitude": 31.245416666666667,
-            "latitude": 42.41277777777778,
+            "longitude": 31.25,
+            "latitude": 42.41,
             "magnitude": 2.1,
             "b_v": 1.37,
             "letter": "gamma^1",
@@ -791,8 +791,8 @@ let starsByConstellation = {
             "bsNo": "603"
         },
         {
-            "longitude": 10.067083333333333,
-            "latitude": 30.956666666666667,
+            "longitude": 10.07,
+            "latitude": 30.96,
             "magnitude": 3.27,
             "b_v": 1.27,
             "letter": "delta",
@@ -801,8 +801,8 @@ let starsByConstellation = {
             "bsNo": "165"
         },
         {
-            "longitude": 24.769166666666667,
-            "latitude": 48.71611111111111,
+            "longitude": 24.77,
+            "latitude": 48.72,
             "magnitude": 3.59,
             "b_v": 1.28,
             "constell": "And",
@@ -810,8 +810,8 @@ let starsByConstellation = {
             "bsNo": "464"
         },
         {
-            "longitude": 345.6825,
-            "latitude": 42.42027777777778,
+            "longitude": 345.68,
+            "latitude": 42.42,
             "magnitude": 3.62,
             "b_v": -0.1,
             "letter": "omicron",
@@ -820,8 +820,8 @@ let starsByConstellation = {
             "bsNo": "8762"
         },
         {
-            "longitude": 354.6066666666667,
-            "latitude": 46.55305555555555,
+            "longitude": 354.61,
+            "latitude": 46.55,
             "magnitude": 3.81,
             "b_v": 0.98,
             "letter": "lambda",
@@ -830,8 +830,8 @@ let starsByConstellation = {
             "bsNo": "8961"
         },
         {
-            "longitude": 14.432916666666667,
-            "latitude": 38.59388888888889,
+            "longitude": 14.43,
+            "latitude": 38.59,
             "magnitude": 3.86,
             "b_v": 0.13,
             "letter": "mu",
@@ -840,8 +840,8 @@ let starsByConstellation = {
             "bsNo": "269"
         },
         {
-            "longitude": 12.0675,
-            "latitude": 24.362222222222222,
+            "longitude": 12.07,
+            "latitude": 24.36,
             "magnitude": 4.08,
             "b_v": 1.1,
             "letter": "zeta",
@@ -850,8 +850,8 @@ let starsByConstellation = {
             "bsNo": "215"
         },
         {
-            "longitude": 24.457916666666666,
-            "latitude": 41.4925,
+            "longitude": 24.46,
+            "latitude": 41.49,
             "magnitude": 4.1,
             "b_v": 0.54,
             "letter": "upsilon",
@@ -860,8 +860,8 @@ let starsByConstellation = {
             "bsNo": "458"
         },
         {
-            "longitude": 355.31875,
-            "latitude": 44.43083333333333,
+            "longitude": 355.32,
+            "latitude": 44.43,
             "magnitude": 4.15,
             "b_v": -0.07,
             "letter": "kappa",
@@ -870,8 +870,8 @@ let starsByConstellation = {
             "bsNo": "8976"
         },
         {
-            "longitude": 17.631666666666668,
-            "latitude": 47.334722222222226,
+            "longitude": 17.63,
+            "latitude": 47.33,
             "magnitude": 4.26,
             "b_v": 0.01,
             "letter": "phi",
@@ -881,7 +881,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 354.75,
-            "latitude": 43.365,
+            "latitude": 43.37,
             "magnitude": 4.29,
             "b_v": -0.08,
             "letter": "iota",
@@ -890,8 +890,8 @@ let starsByConstellation = {
             "bsNo": "8965"
         },
         {
-            "longitude": 9.455,
-            "latitude": 33.815555555555555,
+            "longitude": 9.46,
+            "latitude": 33.82,
             "magnitude": 4.34,
             "b_v": -0.12,
             "letter": "pi",
@@ -900,8 +900,8 @@ let starsByConstellation = {
             "bsNo": "154"
         },
         {
-            "longitude": 9.87125,
-            "latitude": 29.406388888888888,
+            "longitude": 9.87,
+            "latitude": 29.41,
             "magnitude": 4.34,
             "b_v": 0.87,
             "letter": "epsilon",
@@ -910,8 +910,8 @@ let starsByConstellation = {
             "bsNo": "163"
         },
         {
-            "longitude": 14.53625,
-            "latitude": 23.511666666666667,
+            "longitude": 14.54,
+            "latitude": 23.51,
             "magnitude": 4.4,
             "b_v": 0.94,
             "letter": "eta",
@@ -920,8 +920,8 @@ let starsByConstellation = {
             "bsNo": "271"
         },
         {
-            "longitude": 4.8116666666666665,
-            "latitude": 36.882222222222225,
+            "longitude": 4.81,
+            "latitude": 36.88,
             "magnitude": 4.51,
             "b_v": 0.05,
             "letter": "sigma",
@@ -930,8 +930,8 @@ let starsByConstellation = {
             "bsNo": "68"
         },
         {
-            "longitude": 12.69625,
-            "latitude": 41.17388888888889,
+            "longitude": 12.7,
+            "latitude": 41.17,
             "magnitude": 4.53,
             "b_v": -0.14,
             "letter": "nu",
@@ -940,8 +940,8 @@ let starsByConstellation = {
             "bsNo": "226"
         },
         {
-            "longitude": 22.17791666666667,
-            "latitude": 45.49638888888889,
+            "longitude": 22.18,
+            "latitude": 45.5,
             "magnitude": 4.83,
             "b_v": 0.42,
             "letter": "omega",
@@ -950,7 +950,7 @@ let starsByConstellation = {
             "bsNo": "417"
         },
         {
-            "longitude": 20.844583333333333,
+            "longitude": 20.84,
             "latitude": 45.62,
             "magnitude": 4.87,
             "b_v": 1.08,
@@ -960,8 +960,8 @@ let starsByConstellation = {
             "bsNo": "390"
         },
         {
-            "longitude": 356.7266666666667,
-            "latitude": 46.5175,
+            "longitude": 356.73,
+            "latitude": 46.52,
             "magnitude": 4.97,
             "b_v": 1.09,
             "letter": "psi",
@@ -970,8 +970,8 @@ let starsByConstellation = {
             "bsNo": "9003"
         },
         {
-            "longitude": 2.8091666666666666,
-            "latitude": 46.169444444444444,
+            "longitude": 2.81,
+            "latitude": 46.17,
             "magnitude": 5.01,
             "b_v": 0.41,
             "constell": "And",
@@ -979,8 +979,8 @@ let starsByConstellation = {
             "bsNo": "27"
         },
         {
-            "longitude": 5.512083333333333,
-            "latitude": 38.06527777777777,
+            "longitude": 5.51,
+            "latitude": 38.07,
             "magnitude": 5.16,
             "b_v": 0.44,
             "letter": "rho",
@@ -989,8 +989,8 @@ let starsByConstellation = {
             "bsNo": "82"
         },
         {
-            "longitude": 35.10458333333333,
-            "latitude": 47.459722222222226,
+            "longitude": 35.1,
+            "latitude": 47.46,
             "magnitude": 5.31,
             "b_v": 0.01,
             "constell": "And",
@@ -998,8 +998,8 @@ let starsByConstellation = {
             "bsNo": "670"
         },
         {
-            "longitude": 6.2404166666666665,
-            "latitude": 38.67361111111111,
+            "longitude": 6.24,
+            "latitude": 38.67,
             "magnitude": 10.71,
             "b_v": 2.08,
             "letter": "R",
@@ -1010,8 +1010,8 @@ let starsByConstellation = {
     ],
     "Cas": [
         {
-            "longitude": 14.444583333333334,
-            "latitude": 60.81111111111111,
+            "longitude": 14.44,
+            "latitude": 60.81,
             "magnitude": 2.15,
             "b_v": -0.05,
             "letter": "gamma",
@@ -1020,8 +1020,8 @@ let starsByConstellation = {
             "bsNo": "264"
         },
         {
-            "longitude": 10.377916666666666,
-            "latitude": 56.63305555555556,
+            "longitude": 10.38,
+            "latitude": 56.63,
             "magnitude": 2.24,
             "b_v": 1.17,
             "letter": "alpha",
@@ -1030,8 +1030,8 @@ let starsByConstellation = {
             "bsNo": "168"
         },
         {
-            "longitude": 2.5304166666666665,
-            "latitude": 59.24611111111111,
+            "longitude": 2.53,
+            "latitude": 59.25,
             "magnitude": 2.28,
             "b_v": 0.38,
             "letter": "beta",
@@ -1040,8 +1040,8 @@ let starsByConstellation = {
             "bsNo": "21"
         },
         {
-            "longitude": 21.74375,
-            "latitude": 60.32555555555556,
+            "longitude": 21.74,
+            "latitude": 60.33,
             "magnitude": 2.66,
             "b_v": 0.16,
             "letter": "delta",
@@ -1050,8 +1050,8 @@ let starsByConstellation = {
             "bsNo": "403"
         },
         {
-            "longitude": 28.918333333333333,
-            "latitude": 63.75527777777778,
+            "longitude": 28.92,
+            "latitude": 63.76,
             "magnitude": 3.35,
             "b_v": -0.15,
             "letter": "epsilon",
@@ -1060,8 +1060,8 @@ let starsByConstellation = {
             "bsNo": "542"
         },
         {
-            "longitude": 12.54375,
-            "latitude": 57.9075,
+            "longitude": 12.54,
+            "latitude": 57.91,
             "magnitude": 3.46,
             "b_v": 0.59,
             "letter": "eta",
@@ -1070,8 +1070,8 @@ let starsByConstellation = {
             "bsNo": "219"
         },
         {
-            "longitude": 9.489166666666666,
-            "latitude": 53.99305555555556,
+            "longitude": 9.49,
+            "latitude": 53.99,
             "magnitude": 3.69,
             "b_v": -0.2,
             "letter": "zeta",
@@ -1080,8 +1080,8 @@ let starsByConstellation = {
             "bsNo": "153"
         },
         {
-            "longitude": 31.24125,
-            "latitude": 72.505,
+            "longitude": 31.24,
+            "latitude": 72.51,
             "magnitude": 3.95,
             "b_v": 0,
             "constell": "Cas",
@@ -1089,8 +1089,8 @@ let starsByConstellation = {
             "bsNo": "580"
         },
         {
-            "longitude": 8.502083333333333,
-            "latitude": 63.028055555555554,
+            "longitude": 8.5,
+            "latitude": 63.03,
             "magnitude": 4.17,
             "b_v": 0.13,
             "letter": "kappa",
@@ -1099,8 +1099,8 @@ let starsByConstellation = {
             "bsNo": "130"
         },
         {
-            "longitude": 18.045,
-            "latitude": 55.2425,
+            "longitude": 18.05,
+            "latitude": 55.24,
             "magnitude": 4.34,
             "b_v": 0.17,
             "letter": "theta",
@@ -1109,7 +1109,7 @@ let starsByConstellation = {
             "bsNo": "343"
         },
         {
-            "longitude": 37.63291666666667,
+            "longitude": 37.63,
             "latitude": 67.48,
             "magnitude": 4.46,
             "b_v": 0.15,
@@ -1119,8 +1119,8 @@ let starsByConstellation = {
             "bsNo": "707"
         },
         {
-            "longitude": 11.427083333333334,
-            "latitude": 48.37972222222222,
+            "longitude": 11.43,
+            "latitude": 48.38,
             "magnitude": 4.48,
             "b_v": -0.07,
             "letter": "omicron",
@@ -1129,8 +1129,8 @@ let starsByConstellation = {
             "bsNo": "193"
         },
         {
-            "longitude": 358.81666666666666,
-            "latitude": 57.59666666666667,
+            "longitude": 358.82,
+            "latitude": 57.6,
             "magnitude": 4.51,
             "b_v": 1.19,
             "letter": "rho",
@@ -1139,8 +1139,8 @@ let starsByConstellation = {
             "bsNo": "9045"
         },
         {
-            "longitude": 21.798333333333332,
-            "latitude": 68.22055555555556,
+            "longitude": 21.8,
+            "latitude": 68.22,
             "magnitude": 4.72,
             "b_v": 1.05,
             "letter": "psi",
@@ -1149,8 +1149,8 @@ let starsByConstellation = {
             "bsNo": "399"
         },
         {
-            "longitude": 20.299166666666668,
-            "latitude": 58.323055555555555,
+            "longitude": 20.3,
+            "latitude": 58.32,
             "magnitude": 4.95,
             "b_v": 0.68,
             "letter": "phi",
@@ -1159,8 +1159,8 @@ let starsByConstellation = {
             "bsNo": "382"
         },
         {
-            "longitude": 351.4058333333333,
-            "latitude": 62.37916666666667,
+            "longitude": 351.41,
+            "latitude": 62.38,
             "magnitude": 4.96,
             "b_v": 1.68,
             "constell": "Cas",
@@ -1168,8 +1168,8 @@ let starsByConstellation = {
             "bsNo": "8904"
         },
         {
-            "longitude": 345.20708333333334,
-            "latitude": 57.03944444444444,
+            "longitude": 345.21,
+            "latitude": 57.04,
             "magnitude": 5.1,
             "b_v": 1.01,
             "letter": "v509",
@@ -1178,8 +1178,8 @@ let starsByConstellation = {
             "bsNo": "8752"
         },
         {
-            "longitude": 17.3625,
-            "latitude": 55.00555555555555,
+            "longitude": 17.36,
+            "latitude": 55.01,
             "magnitude": 5.17,
             "b_v": 0.7,
             "letter": "mu",
@@ -1188,8 +1188,8 @@ let starsByConstellation = {
             "bsNo": "321"
         },
         {
-            "longitude": 24.987083333333334,
-            "latitude": 73.12833333333333,
+            "longitude": 24.99,
+            "latitude": 73.13,
             "magnitude": 5.28,
             "b_v": 0.97,
             "constell": "Cas",
@@ -1199,8 +1199,8 @@ let starsByConstellation = {
     ],
     "Phe": [
         {
-            "longitude": 6.786666666666667,
-            "latitude": -42.21083333333333,
+            "longitude": 6.79,
+            "latitude": -42.21,
             "magnitude": 2.4,
             "b_v": 1.08,
             "letter": "alpha",
@@ -1209,8 +1209,8 @@ let starsByConstellation = {
             "bsNo": "99"
         },
         {
-            "longitude": 16.715416666666666,
-            "latitude": -46.625,
+            "longitude": 16.72,
+            "latitude": -46.62,
             "magnitude": 3.32,
             "b_v": 0.89,
             "letter": "beta",
@@ -1219,8 +1219,8 @@ let starsByConstellation = {
             "bsNo": "322"
         },
         {
-            "longitude": 22.280833333333334,
-            "latitude": -43.22916666666667,
+            "longitude": 22.28,
+            "latitude": -43.23,
             "magnitude": 3.41,
             "b_v": 1.54,
             "letter": "gamma",
@@ -1229,8 +1229,8 @@ let starsByConstellation = {
             "bsNo": "429"
         },
         {
-            "longitude": 2.5733333333333333,
-            "latitude": -45.651111111111106,
+            "longitude": 2.57,
+            "latitude": -45.65,
             "magnitude": 3.88,
             "b_v": 1.01,
             "letter": "epsilon",
@@ -1239,8 +1239,8 @@ let starsByConstellation = {
             "bsNo": "25"
         },
         {
-            "longitude": 6.765,
-            "latitude": -43.58277777777778,
+            "longitude": 6.77,
+            "latitude": -43.58,
             "magnitude": 3.93,
             "b_v": 0.18,
             "letter": "kappa",
@@ -1249,8 +1249,8 @@ let starsByConstellation = {
             "bsNo": "100"
         },
         {
-            "longitude": 22.994583333333335,
-            "latitude": -48.98222222222223,
+            "longitude": 22.99,
+            "latitude": -48.98,
             "magnitude": 3.93,
             "b_v": 0.97,
             "letter": "delta",
@@ -1259,8 +1259,8 @@ let starsByConstellation = {
             "bsNo": "440"
         },
         {
-            "longitude": 17.279166666666665,
-            "latitude": -55.152499999999996,
+            "longitude": 17.28,
+            "latitude": -55.15,
             "magnitude": 3.94,
             "b_v": -0.12,
             "letter": "zeta",
@@ -1269,8 +1269,8 @@ let starsByConstellation = {
             "bsNo": "338"
         },
         {
-            "longitude": 11.03375,
-            "latitude": -57.367222222222225,
+            "longitude": 11.03,
+            "latitude": -57.37,
             "magnitude": 4.36,
             "b_v": 0.02,
             "letter": "eta",
@@ -1279,8 +1279,8 @@ let starsByConstellation = {
             "bsNo": "191"
         },
         {
-            "longitude": 28.58625,
-            "latitude": -46.2175,
+            "longitude": 28.59,
+            "latitude": -46.22,
             "magnitude": 4.39,
             "b_v": 1.6,
             "letter": "psi",
@@ -1289,8 +1289,8 @@ let starsByConstellation = {
             "bsNo": "555"
         },
         {
-            "longitude": 10.537083333333333,
-            "latitude": -45.98916666666667,
+            "longitude": 10.54,
+            "latitude": -45.99,
             "magnitude": 4.59,
             "b_v": 0.95,
             "letter": "mu",
@@ -1299,8 +1299,8 @@ let starsByConstellation = {
             "bsNo": "180"
         },
         {
-            "longitude": 354.0029166666667,
-            "latitude": -42.518055555555556,
+            "longitude": 354,
+            "latitude": -42.52,
             "magnitude": 4.69,
             "b_v": 0.08,
             "letter": "iota",
@@ -1309,8 +1309,8 @@ let starsByConstellation = {
             "bsNo": "8949"
         },
         {
-            "longitude": 8.06375,
-            "latitude": -48.706944444444446,
+            "longitude": 8.06,
+            "latitude": -48.71,
             "magnitude": 4.76,
             "b_v": 0.02,
             "letter": "lambda^1",
@@ -1319,8 +1319,8 @@ let starsByConstellation = {
             "bsNo": "125"
         },
         {
-            "longitude": 28.772916666666667,
-            "latitude": -42.41166666666666,
+            "longitude": 28.77,
+            "latitude": -42.41,
             "magnitude": 5.12,
             "b_v": -0.06,
             "letter": "phi",
@@ -1329,8 +1329,8 @@ let starsByConstellation = {
             "bsNo": "558"
         },
         {
-            "longitude": 359.9575,
-            "latitude": -52.64805555555556,
+            "longitude": 359.96,
+            "latitude": -52.65,
             "magnitude": 5.13,
             "b_v": 1.12,
             "letter": "pi",
@@ -1339,8 +1339,8 @@ let starsByConstellation = {
             "bsNo": "9069"
         },
         {
-            "longitude": 17.14875,
-            "latitude": -41.39388888888889,
+            "longitude": 17.15,
+            "latitude": -41.39,
             "magnitude": 5.21,
             "b_v": 0.16,
             "letter": "upsilon",
@@ -1351,8 +1351,8 @@ let starsByConstellation = {
     ],
     "Scl": [
         {
-            "longitude": 14.862083333333333,
-            "latitude": -29.263333333333332,
+            "longitude": 14.86,
+            "latitude": -29.26,
             "magnitude": 4.3,
             "b_v": -0.15,
             "letter": "alpha",
@@ -1361,8 +1361,8 @@ let starsByConstellation = {
             "bsNo": "280"
         },
         {
-            "longitude": 353.47625,
-            "latitude": -37.72138888888889,
+            "longitude": 353.48,
+            "latitude": -37.72,
             "magnitude": 4.38,
             "b_v": -0.1,
             "letter": "beta",
@@ -1371,8 +1371,8 @@ let starsByConstellation = {
             "bsNo": "8937"
         },
         {
-            "longitude": 349.94125,
-            "latitude": -32.436388888888885,
+            "longitude": 349.94,
+            "latitude": -32.44,
             "magnitude": 4.41,
             "b_v": 1.11,
             "letter": "gamma",
@@ -1381,8 +1381,8 @@ let starsByConstellation = {
             "bsNo": "8863"
         },
         {
-            "longitude": 357.45875,
-            "latitude": -28.033333333333335,
+            "longitude": 357.46,
+            "latitude": -28.03,
             "magnitude": 4.59,
             "b_v": 0,
             "letter": "delta",
@@ -1391,8 +1391,8 @@ let starsByConstellation = {
             "bsNo": "9016"
         },
         {
-            "longitude": 3.155,
-            "latitude": -35.03527777777778,
+            "longitude": 3.16,
+            "latitude": -35.04,
             "magnitude": 5.24,
             "b_v": 0.46,
             "letter": "theta",
@@ -1401,8 +1401,8 @@ let starsByConstellation = {
             "bsNo": "35"
         },
         {
-            "longitude": 25.732916666666668,
-            "latitude": -32.239444444444445,
+            "longitude": 25.73,
+            "latitude": -32.24,
             "magnitude": 5.25,
             "b_v": 1.04,
             "letter": "pi",
@@ -1411,8 +1411,8 @@ let starsByConstellation = {
             "bsNo": "497"
         },
         {
-            "longitude": 26.61625,
-            "latitude": -24.965833333333332,
+            "longitude": 26.62,
+            "latitude": -24.97,
             "magnitude": 5.29,
             "b_v": 0.4,
             "letter": "epsilon",
@@ -1421,8 +1421,8 @@ let starsByConstellation = {
             "bsNo": "514"
         },
         {
-            "longitude": 355.3875,
-            "latitude": -31.976388888888888,
+            "longitude": 355.39,
+            "latitude": -31.98,
             "magnitude": 5.3,
             "b_v": 0.97,
             "letter": "mu",
@@ -1431,8 +1431,8 @@ let starsByConstellation = {
             "bsNo": "8975"
         },
         {
-            "longitude": 3.115,
-            "latitude": -27.7025,
+            "longitude": 3.12,
+            "latitude": -27.7,
             "magnitude": 5.41,
             "b_v": 1.35,
             "letter": "kappa^2",
@@ -1441,8 +1441,8 @@ let starsByConstellation = {
             "bsNo": "34"
         },
         {
-            "longitude": 15.81875,
-            "latitude": -31.458055555555553,
+            "longitude": 15.82,
+            "latitude": -31.46,
             "magnitude": 5.5,
             "b_v": 0.08,
             "letter": "sigma",
@@ -1453,8 +1453,8 @@ let starsByConstellation = {
     ],
     "Peg": [
         {
-            "longitude": 326.26125,
-            "latitude": 9.955833333333333,
+            "longitude": 326.26,
+            "latitude": 9.96,
             "magnitude": 2.38,
             "b_v": 1.52,
             "letter": "epsilon",
@@ -1463,8 +1463,8 @@ let starsByConstellation = {
             "bsNo": "8308"
         },
         {
-            "longitude": 346.15625,
-            "latitude": 28.178055555555556,
+            "longitude": 346.16,
+            "latitude": 28.18,
             "magnitude": 2.44,
             "b_v": 1.66,
             "letter": "beta",
@@ -1473,8 +1473,8 @@ let starsByConstellation = {
             "bsNo": "8775"
         },
         {
-            "longitude": 346.40833333333336,
-            "latitude": 15.299722222222222,
+            "longitude": 346.41,
+            "latitude": 15.3,
             "magnitude": 2.49,
             "b_v": 0,
             "letter": "alpha",
@@ -1483,8 +1483,8 @@ let starsByConstellation = {
             "bsNo": "8781"
         },
         {
-            "longitude": 3.535,
-            "latitude": 15.280833333333334,
+            "longitude": 3.54,
+            "latitude": 15.28,
             "magnitude": 2.83,
             "b_v": -0.19,
             "letter": "gamma",
@@ -1493,8 +1493,8 @@ let starsByConstellation = {
             "bsNo": "39"
         },
         {
-            "longitude": 340.95625,
-            "latitude": 30.313055555555557,
+            "longitude": 340.96,
+            "latitude": 30.31,
             "magnitude": 2.93,
             "b_v": 0.85,
             "letter": "eta",
@@ -1503,8 +1503,8 @@ let starsByConstellation = {
             "bsNo": "8650"
         },
         {
-            "longitude": 340.58375,
-            "latitude": 10.923055555555555,
+            "longitude": 340.58,
+            "latitude": 10.92,
             "magnitude": 3.41,
             "b_v": -0.09,
             "letter": "zeta",
@@ -1513,8 +1513,8 @@ let starsByConstellation = {
             "bsNo": "8634"
         },
         {
-            "longitude": 342.7125,
-            "latitude": 24.694444444444446,
+            "longitude": 342.71,
+            "latitude": 24.69,
             "magnitude": 3.51,
             "b_v": 0.93,
             "letter": "mu",
@@ -1523,8 +1523,8 @@ let starsByConstellation = {
             "bsNo": "8684"
         },
         {
-            "longitude": 332.7708333333333,
-            "latitude": 6.2844444444444445,
+            "longitude": 332.77,
+            "latitude": 6.28,
             "magnitude": 3.52,
             "b_v": 0.09,
             "letter": "theta",
@@ -1533,8 +1533,8 @@ let starsByConstellation = {
             "bsNo": "8450"
         },
         {
-            "longitude": 331.95666666666665,
-            "latitude": 25.43111111111111,
+            "longitude": 331.96,
+            "latitude": 25.43,
             "magnitude": 3.77,
             "b_v": 0.44,
             "letter": "iota",
@@ -1543,8 +1543,8 @@ let starsByConstellation = {
             "bsNo": "8430"
         },
         {
-            "longitude": 341.8441666666667,
-            "latitude": 23.658055555555553,
+            "longitude": 341.84,
+            "latitude": 23.66,
             "magnitude": 3.97,
             "b_v": 1.07,
             "letter": "lambda",
@@ -1553,7 +1553,7 @@ let starsByConstellation = {
             "bsNo": "8667"
         },
         {
-            "longitude": 320.7241666666667,
+            "longitude": 320.72,
             "latitude": 19.88,
             "magnitude": 4.08,
             "b_v": 1.11,
@@ -1563,7 +1563,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 326.36,
-            "latitude": 25.72611111111111,
+            "latitude": 25.73,
             "magnitude": 4.14,
             "b_v": 0.43,
             "letter": "kappa",
@@ -1572,8 +1572,8 @@ let starsByConstellation = {
             "bsNo": "8315"
         },
         {
-            "longitude": 341.89208333333335,
-            "latitude": 12.263055555555555,
+            "longitude": 341.89,
+            "latitude": 12.26,
             "magnitude": 4.2,
             "b_v": 0.5,
             "letter": "xi",
@@ -1582,8 +1582,8 @@ let starsByConstellation = {
             "bsNo": "8665"
         },
         {
-            "longitude": 332.69166666666666,
-            "latitude": 33.264722222222225,
+            "longitude": 332.69,
+            "latitude": 33.26,
             "magnitude": 4.28,
             "b_v": 0.47,
             "letter": "pi",
@@ -1592,8 +1592,8 @@ let starsByConstellation = {
             "bsNo": "8454"
         },
         {
-            "longitude": 326.335,
-            "latitude": 17.430833333333336,
+            "longitude": 326.33,
+            "latitude": 17.43,
             "magnitude": 4.34,
             "b_v": 1.16,
             "constell": "Peg",
@@ -1601,8 +1601,8 @@ let starsByConstellation = {
             "bsNo": "8313"
         },
         {
-            "longitude": 351.56375,
-            "latitude": 23.500555555555554,
+            "longitude": 351.56,
+            "latitude": 23.5,
             "magnitude": 4.42,
             "b_v": 0.62,
             "letter": "upsilon",
@@ -1611,8 +1611,8 @@ let starsByConstellation = {
             "bsNo": "8905"
         },
         {
-            "longitude": 322.68541666666664,
-            "latitude": 23.71611111111111,
+            "longitude": 322.69,
+            "latitude": 23.72,
             "magnitude": 4.52,
             "b_v": 1.62,
             "constell": "Peg",
@@ -1620,8 +1620,8 @@ let starsByConstellation = {
             "bsNo": "8225"
         },
         {
-            "longitude": 346.9716666666667,
-            "latitude": 9.504166666666666,
+            "longitude": 346.97,
+            "latitude": 9.5,
             "magnitude": 4.54,
             "b_v": 1.56,
             "constell": "Peg",
@@ -1629,8 +1629,8 @@ let starsByConstellation = {
             "bsNo": "8795"
         },
         {
-            "longitude": 352.5104166666667,
-            "latitude": 12.857222222222221,
+            "longitude": 352.51,
+            "latitude": 12.86,
             "magnitude": 4.54,
             "b_v": 0.94,
             "constell": "Peg",
@@ -1638,8 +1638,8 @@ let starsByConstellation = {
             "bsNo": "8923"
         },
         {
-            "longitude": 350.37666666666667,
-            "latitude": 23.836388888888887,
+            "longitude": 350.38,
+            "latitude": 23.84,
             "magnitude": 4.58,
             "b_v": 0.18,
             "letter": "tau",
@@ -1648,8 +1648,8 @@ let starsByConstellation = {
             "bsNo": "8880"
         },
         {
-            "longitude": 359.66333333333336,
-            "latitude": 25.238611111111112,
+            "longitude": 359.66,
+            "latitude": 25.24,
             "magnitude": 4.63,
             "b_v": 1.58,
             "letter": "psi",
@@ -1658,8 +1658,8 @@ let starsByConstellation = {
             "bsNo": "9064"
         },
         {
-            "longitude": 3.8779166666666667,
-            "latitude": 20.30388888888889,
+            "longitude": 3.88,
+            "latitude": 20.3,
             "magnitude": 4.79,
             "b_v": 1.57,
             "letter": "chi",
@@ -1668,8 +1668,8 @@ let starsByConstellation = {
             "bsNo": "45"
         },
         {
-            "longitude": 335.595,
-            "latitude": 12.293888888888889,
+            "longitude": 335.6,
+            "latitude": 12.29,
             "magnitude": 4.82,
             "b_v": -0.13,
             "letter": "IN",
@@ -1678,8 +1678,8 @@ let starsByConstellation = {
             "bsNo": "8520"
         },
         {
-            "longitude": 358.345,
-            "latitude": 19.217499999999998,
+            "longitude": 358.35,
+            "latitude": 19.22,
             "magnitude": 5.06,
             "b_v": 1.59,
             "letter": "phi",
@@ -1688,8 +1688,8 @@ let starsByConstellation = {
             "bsNo": "9036"
         },
         {
-            "longitude": 327.655,
-            "latitude": 30.25638888888889,
+            "longitude": 327.65,
+            "latitude": 30.26,
             "magnitude": 5.07,
             "b_v": 0.01,
             "constell": "Peg",
@@ -1697,8 +1697,8 @@ let starsByConstellation = {
             "bsNo": "8343"
         },
         {
-            "longitude": 328.465,
-            "latitude": 26.008055555555554,
+            "longitude": 328.47,
+            "latitude": 26.01,
             "magnitude": 5.09,
             "b_v": -0.16,
             "constell": "Peg",
@@ -1706,8 +1706,8 @@ let starsByConstellation = {
             "bsNo": "8356"
         },
         {
-            "longitude": 348.155,
-            "latitude": 8.815277777777778,
+            "longitude": 348.16,
+            "latitude": 8.82,
             "magnitude": 5.15,
             "b_v": 0.14,
             "constell": "Peg",
@@ -1715,8 +1715,8 @@ let starsByConstellation = {
             "bsNo": "8826"
         },
         {
-            "longitude": 358.37833333333333,
-            "latitude": 11.044722222222221,
+            "longitude": 358.38,
+            "latitude": 11.04,
             "magnitude": 5.3,
             "b_v": 0.19,
             "letter": "HT",
@@ -1725,8 +1725,8 @@ let starsByConstellation = {
             "bsNo": "9039"
         },
         {
-            "longitude": 324.64416666666665,
-            "latitude": 19.398055555555555,
+            "longitude": 324.64,
+            "latitude": 19.4,
             "magnitude": 5.46,
             "b_v": 0.32,
             "constell": "Peg",
@@ -1736,8 +1736,8 @@ let starsByConstellation = {
     ],
     "Hyi": [
         {
-            "longitude": 6.661666666666667,
-            "latitude": -77.15583333333333,
+            "longitude": 6.66,
+            "latitude": -77.16,
             "magnitude": 2.82,
             "b_v": 0.62,
             "letter": "beta",
@@ -1747,7 +1747,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 29.83,
-            "latitude": -61.48527777777778,
+            "latitude": -61.49,
             "magnitude": 2.86,
             "b_v": 0.29,
             "letter": "alpha",
@@ -1756,8 +1756,8 @@ let starsByConstellation = {
             "bsNo": "591"
         },
         {
-            "longitude": 56.74666666666667,
-            "latitude": -74.185,
+            "longitude": 56.75,
+            "latitude": -74.18,
             "magnitude": 3.26,
             "b_v": 1.59,
             "letter": "gamma",
@@ -1766,7 +1766,7 @@ let starsByConstellation = {
             "bsNo": "1208"
         },
         {
-            "longitude": 35.51625,
+            "longitude": 35.52,
             "latitude": -68.58,
             "magnitude": 4.08,
             "b_v": 0.03,
@@ -1776,8 +1776,8 @@ let starsByConstellation = {
             "bsNo": "705"
         },
         {
-            "longitude": 39.96625,
-            "latitude": -68.19222222222223,
+            "longitude": 39.97,
+            "latitude": -68.19,
             "magnitude": 4.12,
             "b_v": -0.06,
             "letter": "epsilon",
@@ -1786,8 +1786,8 @@ let starsByConstellation = {
             "bsNo": "806"
         },
         {
-            "longitude": 28.845416666666665,
-            "latitude": -67.56166666666667,
+            "longitude": 28.85,
+            "latitude": -67.56,
             "magnitude": 4.68,
             "b_v": 0.93,
             "letter": "eta^2",
@@ -1796,8 +1796,8 @@ let starsByConstellation = {
             "bsNo": "570"
         },
         {
-            "longitude": 12.297916666666667,
-            "latitude": -74.82833333333333,
+            "longitude": 12.3,
+            "latitude": -74.83,
             "magnitude": 5.09,
             "b_v": 1.35,
             "letter": "lambda",
@@ -1806,8 +1806,8 @@ let starsByConstellation = {
             "bsNo": "236"
         },
         {
-            "longitude": 37.83708333333333,
-            "latitude": -79.03277777777778,
+            "longitude": 37.84,
+            "latitude": -79.03,
             "magnitude": 5.27,
             "b_v": 0.98,
             "letter": "mu",
@@ -1816,8 +1816,8 @@ let starsByConstellation = {
             "bsNo": "776"
         },
         {
-            "longitude": 45.57666666666667,
-            "latitude": -71.83416666666666,
+            "longitude": 45.58,
+            "latitude": -71.83,
             "magnitude": 5.51,
             "b_v": -0.13,
             "letter": "theta",
@@ -1826,8 +1826,8 @@ let starsByConstellation = {
             "bsNo": "939"
         },
         {
-            "longitude": 35.7475,
-            "latitude": -73.56666666666666,
+            "longitude": 35.75,
+            "latitude": -73.57,
             "magnitude": 5.99,
             "b_v": 1.09,
             "letter": "kappa",
@@ -1838,8 +1838,8 @@ let starsByConstellation = {
     ],
     "": [
         {
-            "longitude": 142.93875,
-            "latitude": -57.11194444444445,
+            "longitude": 142.94,
+            "latitude": -57.11,
             "magnitude": 3.16,
             "b_v": 1.54,
             "constell": "",
@@ -1847,8 +1847,8 @@ let starsByConstellation = {
             "bsNo": "3803"
         },
         {
-            "longitude": 267.7625,
-            "latitude": -37.04722222222222,
+            "longitude": 267.76,
+            "latitude": -37.05,
             "magnitude": 3.19,
             "b_v": 1.19,
             "constell": "",
@@ -1856,8 +1856,8 @@ let starsByConstellation = {
             "bsNo": "6630"
         },
         {
-            "longitude": 116.46958333333333,
-            "latitude": -38.011944444444445,
+            "longitude": 116.47,
+            "latitude": -38.01,
             "magnitude": 3.62,
             "b_v": 1.71,
             "constell": "",
@@ -1865,8 +1865,8 @@ let starsByConstellation = {
             "bsNo": "3017"
         },
         {
-            "longitude": 118.205,
-            "latitude": -40.62166666666667,
+            "longitude": 118.21,
+            "latitude": -40.62,
             "magnitude": 3.71,
             "b_v": 1.01,
             "constell": "",
@@ -1875,7 +1875,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 136.19,
-            "latitude": -47.168055555555554,
+            "latitude": -47.17,
             "magnitude": 3.75,
             "b_v": 1.17,
             "constell": "",
@@ -1883,8 +1883,8 @@ let starsByConstellation = {
             "bsNo": "3614"
         },
         {
-            "longitude": 130.30166666666668,
-            "latitude": -46.711666666666666,
+            "longitude": 130.3,
+            "latitude": -46.71,
             "magnitude": 3.77,
             "b_v": 0.67,
             "constell": "",
@@ -1892,8 +1892,8 @@ let starsByConstellation = {
             "bsNo": "3445"
         },
         {
-            "longitude": 163.5525,
-            "latitude": -58.94638888888888,
+            "longitude": 163.55,
+            "latitude": -58.95,
             "magnitude": 3.78,
             "b_v": 0.95,
             "constell": "",
@@ -1901,8 +1901,8 @@ let starsByConstellation = {
             "bsNo": "4257"
         },
         {
-            "longitude": 157.13125,
-            "latitude": -58.82916666666667,
+            "longitude": 157.13,
+            "latitude": -58.83,
             "magnitude": 3.81,
             "b_v": 0.32,
             "constell": "",
@@ -1910,8 +1910,8 @@ let starsByConstellation = {
             "bsNo": "4114"
         },
         {
-            "longitude": 133.86041666666668,
-            "latitude": -60.71194444444445,
+            "longitude": 133.86,
+            "latitude": -60.71,
             "magnitude": 3.84,
             "b_v": -0.1,
             "constell": "",
@@ -1919,8 +1919,8 @@ let starsByConstellation = {
             "bsNo": "3571"
         },
         {
-            "longitude": 159.51041666666666,
-            "latitude": -48.316944444444445,
+            "longitude": 159.51,
+            "latitude": -48.32,
             "magnitude": 3.84,
             "b_v": 0.3,
             "constell": "",
@@ -1928,8 +1928,8 @@ let starsByConstellation = {
             "bsNo": "4167"
         },
         {
-            "longitude": 153.86833333333334,
-            "latitude": -42.20916666666667,
+            "longitude": 153.87,
+            "latitude": -42.21,
             "magnitude": 3.85,
             "b_v": 0.05,
             "constell": "",
@@ -1937,8 +1937,8 @@ let starsByConstellation = {
             "bsNo": "4023"
         },
         {
-            "longitude": 131.65541666666667,
-            "latitude": -46.10611111111111,
+            "longitude": 131.66,
+            "latitude": -46.11,
             "magnitude": 3.87,
             "b_v": 0.02,
             "constell": "",
@@ -1946,8 +1946,8 @@ let starsByConstellation = {
             "bsNo": "3487"
         },
         {
-            "longitude": 203.01625,
-            "latitude": -39.49722222222222,
+            "longitude": 203.02,
+            "latitude": -39.5,
             "magnitude": 3.9,
             "b_v": 1.19,
             "constell": "",
@@ -1955,8 +1955,8 @@ let starsByConstellation = {
             "bsNo": "5089"
         },
         {
-            "longitude": 126.63375,
-            "latitude": -3.9644444444444447,
+            "longitude": 126.63,
+            "latitude": -3.96,
             "magnitude": 3.91,
             "b_v": -0.01,
             "constell": "",
@@ -1964,8 +1964,8 @@ let starsByConstellation = {
             "bsNo": "3314"
         },
         {
-            "longitude": 135.4425,
-            "latitude": 41.71222222222222,
+            "longitude": 135.44,
+            "latitude": 41.71,
             "magnitude": 3.96,
             "b_v": 0.46,
             "constell": "",
@@ -1973,8 +1973,8 @@ let starsByConstellation = {
             "bsNo": "3579"
         },
         {
-            "longitude": 137.91875,
-            "latitude": -62.38916666666667,
+            "longitude": 137.92,
+            "latitude": -62.39,
             "magnitude": 3.96,
             "b_v": -0.18,
             "constell": "",
@@ -1982,8 +1982,8 @@ let starsByConstellation = {
             "bsNo": "3663"
         },
         {
-            "longitude": 156.18458333333334,
-            "latitude": -74.12083333333332,
+            "longitude": 156.18,
+            "latitude": -74.12,
             "magnitude": 3.99,
             "b_v": 0.37,
             "constell": "",
@@ -1991,8 +1991,8 @@ let starsByConstellation = {
             "bsNo": "4102"
         },
         {
-            "longitude": 220.76333333333332,
-            "latitude": -37.8675,
+            "longitude": 220.76,
+            "latitude": -37.87,
             "magnitude": 4.01,
             "b_v": -0.16,
             "constell": "",
@@ -2000,8 +2000,8 @@ let starsByConstellation = {
             "bsNo": "5471"
         },
         {
-            "longitude": 131.25625,
-            "latitude": -42.71333333333334,
+            "longitude": 131.26,
+            "latitude": -42.71,
             "magnitude": 4.05,
             "b_v": 0.87,
             "constell": "",
@@ -2009,8 +2009,8 @@ let starsByConstellation = {
             "bsNo": "3477"
         },
         {
-            "longitude": 221.18333333333334,
-            "latitude": -35.24805555555556,
+            "longitude": 221.18,
+            "latitude": -35.25,
             "magnitude": 4.06,
             "b_v": 1.36,
             "constell": "",
@@ -2018,8 +2018,8 @@ let starsByConstellation = {
             "bsNo": "5485"
         },
         {
-            "longitude": 143.73791666666668,
-            "latitude": -59.30833333333333,
+            "longitude": 143.74,
+            "latitude": -59.31,
             "magnitude": 4.08,
             "b_v": -0.01,
             "constell": "",
@@ -2027,8 +2027,8 @@ let starsByConstellation = {
             "bsNo": "3825"
         },
         {
-            "longitude": 117.44291666666666,
-            "latitude": -46.418055555555554,
+            "longitude": 117.44,
+            "latitude": -46.42,
             "magnitude": 4.1,
             "b_v": -0.16,
             "constell": "",
@@ -2036,8 +2036,8 @@ let starsByConstellation = {
             "bsNo": "3055"
         },
         {
-            "longitude": 129.565,
-            "latitude": -43.051111111111105,
+            "longitude": 129.57,
+            "latitude": -43.05,
             "magnitude": 4.11,
             "b_v": 0.11,
             "constell": "",
@@ -2045,8 +2045,8 @@ let starsByConstellation = {
             "bsNo": "3426"
         },
         {
-            "longitude": 176.8425,
-            "latitude": -61.27583333333333,
+            "longitude": 176.84,
+            "latitude": -61.28,
             "magnitude": 4.11,
             "b_v": 0.9,
             "constell": "",
@@ -2054,8 +2054,8 @@ let starsByConstellation = {
             "bsNo": "4522"
         },
         {
-            "longitude": 57.5275,
-            "latitude": -36.14805555555556,
+            "longitude": 57.53,
+            "latitude": -36.15,
             "magnitude": 4.17,
             "b_v": 0.93,
             "constell": "",
@@ -2063,8 +2063,8 @@ let starsByConstellation = {
             "bsNo": "1195"
         },
         {
-            "longitude": 249.3825,
-            "latitude": -35.28972222222222,
+            "longitude": 249.38,
+            "latitude": -35.29,
             "magnitude": 4.18,
             "b_v": 1.54,
             "constell": "",
@@ -2072,8 +2072,8 @@ let starsByConstellation = {
             "bsNo": "6166"
         },
         {
-            "longitude": 52.625,
-            "latitude": 59.999722222222225,
+            "longitude": 52.63,
+            "latitude": 60,
             "magnitude": 4.21,
             "b_v": 0.42,
             "constell": "",
@@ -2081,8 +2081,8 @@ let starsByConstellation = {
             "bsNo": "1035"
         },
         {
-            "longitude": 118.45416666666667,
-            "latitude": -48.149166666666666,
+            "longitude": 118.45,
+            "latitude": -48.15,
             "magnitude": 4.22,
             "b_v": -0.13,
             "constell": "",
@@ -2090,7 +2090,7 @@ let starsByConstellation = {
             "bsNo": "3090"
         },
         {
-            "longitude": 17.871666666666666,
+            "longitude": 17.87,
             "latitude": 86.35,
             "magnitude": 4.24,
             "b_v": 1.21,
@@ -2099,8 +2099,8 @@ let starsByConstellation = {
             "bsNo": "285"
         },
         {
-            "longitude": 248.1325,
-            "latitude": -34.740833333333335,
+            "longitude": 248.13,
+            "latitude": -34.74,
             "magnitude": 4.24,
             "b_v": -0.17,
             "constell": "",
@@ -2108,8 +2108,8 @@ let starsByConstellation = {
             "bsNo": "6143"
         },
         {
-            "longitude": 193.60291666666666,
-            "latitude": -40.27361111111111,
+            "longitude": 193.6,
+            "latitude": -40.27,
             "magnitude": 4.25,
             "b_v": 0.22,
             "constell": "",
@@ -2117,8 +2117,8 @@ let starsByConstellation = {
             "bsNo": "4889"
         },
         {
-            "longitude": 50.156666666666666,
-            "latitude": -43.00361111111111,
+            "longitude": 50.16,
+            "latitude": -43,
             "magnitude": 4.26,
             "b_v": 0.71,
             "constell": "",
@@ -2126,8 +2126,8 @@ let starsByConstellation = {
             "bsNo": "1008"
         },
         {
-            "longitude": 264.43833333333333,
-            "latitude": -38.645833333333336,
+            "longitude": 264.44,
+            "latitude": -38.65,
             "magnitude": 4.26,
             "b_v": 1.08,
             "constell": "",
@@ -2135,8 +2135,8 @@ let starsByConstellation = {
             "bsNo": "6546"
         },
         {
-            "longitude": 144.86416666666668,
-            "latitude": 81.24694444444445,
+            "longitude": 144.86,
+            "latitude": 81.25,
             "magnitude": 4.28,
             "b_v": 1.49,
             "constell": "",
@@ -2144,8 +2144,8 @@ let starsByConstellation = {
             "bsNo": "3751"
         },
         {
-            "longitude": 160.00166666666667,
-            "latitude": -55.69472222222222,
+            "longitude": 160,
+            "latitude": -55.69,
             "magnitude": 4.29,
             "b_v": 1.03,
             "constell": "",
@@ -2153,8 +2153,8 @@ let starsByConstellation = {
             "bsNo": "4180"
         },
         {
-            "longitude": 177.63666666666666,
-            "latitude": -63.88583333333333,
+            "longitude": 177.64,
+            "latitude": -63.89,
             "magnitude": 4.3,
             "b_v": -0.15,
             "constell": "",
@@ -2162,8 +2162,8 @@ let starsByConstellation = {
             "bsNo": "4537"
         },
         {
-            "longitude": 215.39041666666665,
-            "latitude": -56.46611111111111,
+            "longitude": 215.39,
+            "latitude": -56.47,
             "magnitude": 4.3,
             "b_v": 0.08,
             "constell": "",
@@ -2171,8 +2171,8 @@ let starsByConstellation = {
             "bsNo": "5358"
         },
         {
-            "longitude": 193.52833333333334,
-            "latitude": -49.038333333333334,
+            "longitude": 193.53,
+            "latitude": -49.04,
             "magnitude": 4.33,
             "b_v": 1.34,
             "constell": "",
@@ -2180,8 +2180,8 @@ let starsByConstellation = {
             "bsNo": "4888"
         },
         {
-            "longitude": 139.17375,
-            "latitude": -57.61527777777778,
+            "longitude": 139.17,
+            "latitude": -57.62,
             "magnitude": 4.34,
             "b_v": 1.6,
             "constell": "",
@@ -2189,8 +2189,8 @@ let starsByConstellation = {
             "bsNo": "3696"
         },
         {
-            "longitude": 144.36333333333334,
-            "latitude": -49.43388888888889,
+            "longitude": 144.36,
+            "latitude": -49.43,
             "magnitude": 4.34,
             "b_v": 0.17,
             "constell": "",
@@ -2198,8 +2198,8 @@ let starsByConstellation = {
             "bsNo": "3836"
         },
         {
-            "longitude": 98.84041666666667,
-            "latitude": -52.99055555555556,
+            "longitude": 98.84,
+            "latitude": -52.99,
             "magnitude": 4.35,
             "b_v": -0.02,
             "constell": "",
@@ -2207,7 +2207,7 @@ let starsByConstellation = {
             "bsNo": "2435"
         },
         {
-            "longitude": 165.24041666666668,
+            "longitude": 165.24,
             "latitude": -42.32,
             "magnitude": 4.37,
             "b_v": 0.12,
@@ -2216,8 +2216,8 @@ let starsByConstellation = {
             "bsNo": "4293"
         },
         {
-            "longitude": 120.79375,
-            "latitude": 2.2852777777777775,
+            "longitude": 120.79,
+            "latitude": 2.29,
             "magnitude": 4.39,
             "b_v": 1.25,
             "constell": "",
@@ -2225,8 +2225,8 @@ let starsByConstellation = {
             "bsNo": "3145"
         },
         {
-            "longitude": 123.6675,
-            "latitude": -40.40222222222222,
+            "longitude": 123.67,
+            "latitude": -40.4,
             "magnitude": 4.42,
             "b_v": 1.17,
             "constell": "",
@@ -2234,8 +2234,8 @@ let starsByConstellation = {
             "bsNo": "3243"
         },
         {
-            "longitude": 113.70041666666667,
-            "latitude": -22.334722222222222,
+            "longitude": 113.7,
+            "latitude": -22.33,
             "magnitude": 4.44,
             "b_v": 0.52,
             "constell": "",
@@ -2243,8 +2243,8 @@ let starsByConstellation = {
             "bsNo": "2906"
         },
         {
-            "longitude": 124.8025,
-            "latitude": -36.71416666666667,
+            "longitude": 124.8,
+            "latitude": -36.71,
             "magnitude": 4.44,
             "b_v": 0.22,
             "constell": "",
@@ -2252,8 +2252,8 @@ let starsByConstellation = {
             "bsNo": "3270"
         },
         {
-            "longitude": 135.18625,
-            "latitude": -41.32222222222222,
+            "longitude": 135.19,
+            "latitude": -41.32,
             "magnitude": 4.45,
             "b_v": 0.65,
             "constell": "",
@@ -2261,8 +2261,8 @@ let starsByConstellation = {
             "bsNo": "3591"
         },
         {
-            "longitude": 159.06625,
-            "latitude": -57.64861111111111,
+            "longitude": 159.07,
+            "latitude": -57.65,
             "magnitude": 4.45,
             "b_v": 1.6,
             "constell": "",
@@ -2271,7 +2271,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 182.25,
-            "latitude": -50.75861111111111,
+            "latitude": -50.76,
             "magnitude": 4.46,
             "b_v": -0.16,
             "constell": "",
@@ -2279,8 +2279,8 @@ let starsByConstellation = {
             "bsNo": "4618"
         },
         {
-            "longitude": 50.350833333333334,
-            "latitude": 29.110833333333336,
+            "longitude": 50.35,
+            "latitude": 29.11,
             "magnitude": 4.47,
             "b_v": 1.56,
             "constell": "",
@@ -2288,8 +2288,8 @@ let starsByConstellation = {
             "bsNo": "999"
         },
         {
-            "longitude": 136.29541666666665,
-            "latitude": -72.67305555555556,
+            "longitude": 136.3,
+            "latitude": -72.67,
             "magnitude": 4.47,
             "b_v": 0.61,
             "constell": "",
@@ -2297,8 +2297,8 @@ let starsByConstellation = {
             "bsNo": "3643"
         },
         {
-            "longitude": 178.00625,
-            "latitude": -45.270833333333336,
+            "longitude": 178.01,
+            "latitude": -45.27,
             "magnitude": 4.47,
             "b_v": 1.28,
             "constell": "",
@@ -2306,8 +2306,8 @@ let starsByConstellation = {
             "bsNo": "4546"
         },
         {
-            "longitude": 333.65791666666667,
-            "latitude": 39.80222222222222,
+            "longitude": 333.66,
+            "latitude": 39.8,
             "magnitude": 4.5,
             "b_v": 1.39,
             "constell": "",
@@ -2315,8 +2315,8 @@ let starsByConstellation = {
             "bsNo": "8485"
         },
         {
-            "longitude": 200.94458333333333,
-            "latitude": -61.07944444444445,
+            "longitude": 200.94,
+            "latitude": -61.08,
             "magnitude": 4.52,
             "b_v": -0.14,
             "constell": "",
@@ -2324,8 +2324,8 @@ let starsByConstellation = {
             "bsNo": "5035"
         },
         {
-            "longitude": 311.44666666666666,
-            "latitude": 57.643055555555556,
+            "longitude": 311.45,
+            "latitude": 57.64,
             "magnitude": 4.52,
             "b_v": 0.54,
             "constell": "",
@@ -2333,8 +2333,8 @@ let starsByConstellation = {
             "bsNo": "7955"
         },
         {
-            "longitude": 114.50416666666666,
-            "latitude": -35.00861111111111,
+            "longitude": 114.5,
+            "latitude": -35.01,
             "magnitude": 4.53,
             "b_v": -0.08,
             "constell": "",
@@ -2343,7 +2343,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 261.89,
-            "latitude": -5.100833333333333,
+            "latitude": -5.1,
             "magnitude": 4.53,
             "b_v": 0.39,
             "constell": "",
@@ -2351,8 +2351,8 @@ let starsByConstellation = {
             "bsNo": "6493"
         },
         {
-            "longitude": 52.83083333333333,
-            "latitude": 58.937777777777775,
+            "longitude": 52.83,
+            "latitude": 58.94,
             "magnitude": 4.55,
             "b_v": 0.49,
             "constell": "",
@@ -2360,8 +2360,8 @@ let starsByConstellation = {
             "bsNo": "1040"
         },
         {
-            "longitude": 105.64833333333333,
-            "latitude": 76.95166666666667,
+            "longitude": 105.65,
+            "latitude": 76.95,
             "magnitude": 4.55,
             "b_v": 1.37,
             "constell": "",
@@ -2369,8 +2369,8 @@ let starsByConstellation = {
             "bsNo": "2527"
         },
         {
-            "longitude": 136.90916666666666,
-            "latitude": 38.38111111111111,
+            "longitude": 136.91,
+            "latitude": 38.38,
             "magnitude": 4.56,
             "b_v": 1.04,
             "constell": "",
@@ -2378,8 +2378,8 @@ let starsByConstellation = {
             "bsNo": "3612"
         },
         {
-            "longitude": 54.43083333333333,
-            "latitude": -40.217777777777776,
+            "longitude": 54.43,
+            "latitude": -40.22,
             "magnitude": 4.57,
             "b_v": 1.02,
             "constell": "",
@@ -2387,8 +2387,8 @@ let starsByConstellation = {
             "bsNo": "1106"
         },
         {
-            "longitude": 120.16291666666666,
-            "latitude": -18.448333333333334,
+            "longitude": 120.16,
+            "latitude": -18.45,
             "magnitude": 4.61,
             "b_v": 0.09,
             "constell": "",
@@ -2396,8 +2396,8 @@ let starsByConstellation = {
             "bsNo": "3131"
         },
         {
-            "longitude": 144.84166666666667,
-            "latitude": 4.569444444444445,
+            "longitude": 144.84,
+            "latitude": 4.57,
             "magnitude": 4.68,
             "b_v": 1.31,
             "constell": "",
@@ -2405,8 +2405,8 @@ let starsByConstellation = {
             "bsNo": "3834"
         },
         {
-            "longitude": 343.5525,
-            "latitude": 84.43972222222223,
+            "longitude": 343.55,
+            "latitude": 84.44,
             "magnitude": 4.7,
             "b_v": 1.42,
             "constell": "",
@@ -2414,8 +2414,8 @@ let starsByConstellation = {
             "bsNo": "8748"
         },
         {
-            "longitude": 209.73333333333332,
-            "latitude": -63.77166666666667,
+            "longitude": 209.73,
+            "latitude": -63.77,
             "magnitude": 4.71,
             "b_v": 1.08,
             "constell": "",
@@ -2423,8 +2423,8 @@ let starsByConstellation = {
             "bsNo": "5241"
         },
         {
-            "longitude": 354.69666666666666,
-            "latitude": -45.39555555555555,
+            "longitude": 354.7,
+            "latitude": -45.4,
             "magnitude": 4.74,
             "b_v": 0.08,
             "constell": "",
@@ -2432,8 +2432,8 @@ let starsByConstellation = {
             "bsNo": "8959"
         },
         {
-            "longitude": 95.19291666666666,
-            "latitude": 69.31083333333333,
+            "longitude": 95.19,
+            "latitude": 69.31,
             "magnitude": 4.76,
             "b_v": 0.03,
             "constell": "",
@@ -2441,8 +2441,8 @@ let starsByConstellation = {
             "bsNo": "2209"
         },
         {
-            "longitude": 119.59166666666667,
-            "latitude": -30.3825,
+            "longitude": 119.59,
+            "latitude": -30.38,
             "magnitude": 4.76,
             "b_v": 0.15,
             "constell": "",
@@ -2450,8 +2450,8 @@ let starsByConstellation = {
             "bsNo": "3113"
         },
         {
-            "longitude": 214.68416666666667,
-            "latitude": 35.42944444444444,
+            "longitude": 214.68,
+            "latitude": 35.43,
             "magnitude": 4.8,
             "b_v": 1.06,
             "constell": "",
@@ -2460,7 +2460,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 155.77,
-            "latitude": -41.73833333333334,
+            "latitude": -41.74,
             "magnitude": 4.82,
             "b_v": 1.1,
             "constell": "",
@@ -2468,8 +2468,8 @@ let starsByConstellation = {
             "bsNo": "4080"
         },
         {
-            "longitude": 125.51833333333333,
-            "latitude": -33.11083333333333,
+            "longitude": 125.52,
+            "latitude": -33.11,
             "magnitude": 4.83,
             "b_v": 1.42,
             "constell": "",
@@ -2477,8 +2477,8 @@ let starsByConstellation = {
             "bsNo": "3282"
         },
         {
-            "longitude": 281.695,
-            "latitude": 26.681944444444447,
+            "longitude": 281.7,
+            "latitude": 26.68,
             "magnitude": 4.83,
             "b_v": 1.2,
             "constell": "",
@@ -2486,8 +2486,8 @@ let starsByConstellation = {
             "bsNo": "7064"
         },
         {
-            "longitude": 251.40791666666667,
-            "latitude": 56.75111111111111,
+            "longitude": 251.41,
+            "latitude": 56.75,
             "magnitude": 4.84,
             "b_v": 0.38,
             "constell": "",
@@ -2495,8 +2495,8 @@ let starsByConstellation = {
             "bsNo": "6237"
         },
         {
-            "longitude": 159.13291666666666,
-            "latitude": 75.62194444444444,
+            "longitude": 159.13,
+            "latitude": 75.62,
             "magnitude": 4.86,
             "b_v": 0.96,
             "constell": "",
@@ -2504,8 +2504,8 @@ let starsByConstellation = {
             "bsNo": "4126"
         },
         {
-            "longitude": 72.77291666666666,
-            "latitude": 37.5175,
+            "longitude": 72.77,
+            "latitude": 37.52,
             "magnitude": 4.89,
             "b_v": 1.45,
             "constell": "",
@@ -2514,7 +2514,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 192.91,
-            "latitude": -34.09444444444445,
+            "latitude": -34.09,
             "magnitude": 4.9,
             "b_v": -0.03,
             "constell": "",
@@ -2522,8 +2522,8 @@ let starsByConstellation = {
             "bsNo": "4874"
         },
         {
-            "longitude": 250.64666666666668,
-            "latitude": -17.77472222222222,
+            "longitude": 250.65,
+            "latitude": -17.77,
             "magnitude": 4.91,
             "b_v": 1.1,
             "constell": "",
@@ -2531,8 +2531,8 @@ let starsByConstellation = {
             "bsNo": "6196"
         },
         {
-            "longitude": 114.02375,
-            "latitude": -52.57333333333334,
+            "longitude": 114.02,
+            "latitude": -52.57,
             "magnitude": 4.93,
             "b_v": 1.37,
             "constell": "",
@@ -2540,8 +2540,8 @@ let starsByConstellation = {
             "bsNo": "2934"
         },
         {
-            "longitude": 148.92416666666668,
-            "latitude": -19.092777777777776,
+            "longitude": 148.92,
+            "latitude": -19.09,
             "magnitude": 4.94,
             "b_v": 1.56,
             "constell": "",
@@ -2549,8 +2549,8 @@ let starsByConstellation = {
             "bsNo": "3923"
         },
         {
-            "longitude": 156.34333333333333,
-            "latitude": 65.47722222222222,
+            "longitude": 156.34,
+            "latitude": 65.48,
             "magnitude": 4.94,
             "b_v": -0.05,
             "constell": "",
@@ -2558,8 +2558,8 @@ let starsByConstellation = {
             "bsNo": "4072"
         },
         {
-            "longitude": 25.902916666666666,
-            "latitude": -3.602777777777778,
+            "longitude": 25.9,
+            "latitude": -3.6,
             "magnitude": 4.98,
             "b_v": 1.38,
             "constell": "",
@@ -2567,8 +2567,8 @@ let starsByConstellation = {
             "bsNo": "500"
         },
         {
-            "longitude": 240.17541666666668,
-            "latitude": -41.793055555555554,
+            "longitude": 240.18,
+            "latitude": -41.79,
             "magnitude": 4.99,
             "b_v": 0.99,
             "constell": "",
@@ -2576,8 +2576,8 @@ let starsByConstellation = {
             "bsNo": "5943"
         },
         {
-            "longitude": 344.30125,
-            "latitude": 49.827222222222225,
+            "longitude": 344.3,
+            "latitude": 49.83,
             "magnitude": 4.99,
             "b_v": 1.78,
             "constell": "",
@@ -2585,8 +2585,8 @@ let starsByConstellation = {
             "bsNo": "8726"
         },
         {
-            "longitude": 272.00166666666667,
-            "latitude": 43.465,
+            "longitude": 272,
+            "latitude": 43.47,
             "magnitude": 5,
             "b_v": 0.91,
             "constell": "",
@@ -2594,8 +2594,8 @@ let starsByConstellation = {
             "bsNo": "6791"
         },
         {
-            "longitude": 161.07416666666666,
-            "latitude": 68.98416666666667,
+            "longitude": 161.07,
+            "latitude": 68.98,
             "magnitude": 5.01,
             "b_v": 1.41,
             "constell": "",
@@ -2603,8 +2603,8 @@ let starsByConstellation = {
             "bsNo": "4181"
         },
         {
-            "longitude": 143.50375,
-            "latitude": -21.19388888888889,
+            "longitude": 143.5,
+            "latitude": -21.19,
             "magnitude": 5.02,
             "b_v": 1.02,
             "constell": "",
@@ -2612,8 +2612,8 @@ let starsByConstellation = {
             "bsNo": "3808"
         },
         {
-            "longitude": 158.4225,
-            "latitude": -47.09388888888889,
+            "longitude": 158.42,
+            "latitude": -47.09,
             "magnitude": 5.02,
             "b_v": 1.05,
             "constell": "",
@@ -2621,8 +2621,8 @@ let starsByConstellation = {
             "bsNo": "4143"
         },
         {
-            "longitude": 357.1904166666667,
-            "latitude": 67.90416666666667,
+            "longitude": 357.19,
+            "latitude": 67.9,
             "magnitude": 5.05,
             "b_v": 0.01,
             "constell": "",
@@ -2630,8 +2630,8 @@ let starsByConstellation = {
             "bsNo": "9013"
         },
         {
-            "longitude": 295.3441666666667,
-            "latitude": 45.56722222222223,
+            "longitude": 295.34,
+            "latitude": 45.57,
             "magnitude": 5.06,
             "b_v": 0.43,
             "constell": "",
@@ -2639,8 +2639,8 @@ let starsByConstellation = {
             "bsNo": "7495"
         },
         {
-            "longitude": 81.36833333333334,
-            "latitude": 79.24722222222222,
+            "longitude": 81.37,
+            "latitude": 79.25,
             "magnitude": 5.08,
             "b_v": 0.51,
             "constell": "",
@@ -2648,8 +2648,8 @@ let starsByConstellation = {
             "bsNo": "1686"
         },
         {
-            "longitude": 147.4275,
-            "latitude": 45.93861111111111,
+            "longitude": 147.43,
+            "latitude": 45.94,
             "magnitude": 5.08,
             "b_v": 0.62,
             "constell": "",
@@ -2658,7 +2658,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 98.63,
-            "latitude": -1.2347222222222223,
+            "latitude": -1.23,
             "magnitude": 5.09,
             "b_v": -0.13,
             "constell": "",
@@ -2666,8 +2666,8 @@ let starsByConstellation = {
             "bsNo": "2395"
         },
         {
-            "longitude": 199.46583333333334,
-            "latitude": -31.598333333333333,
+            "longitude": 199.47,
+            "latitude": -31.6,
             "magnitude": 5.1,
             "b_v": 0.96,
             "constell": "",
@@ -2675,8 +2675,8 @@ let starsByConstellation = {
             "bsNo": "5006"
         },
         {
-            "longitude": 216.26541666666665,
-            "latitude": 5.741388888888889,
+            "longitude": 216.27,
+            "latitude": 5.74,
             "magnitude": 5.1,
             "b_v": 0.12,
             "constell": "",
@@ -2684,8 +2684,8 @@ let starsByConstellation = {
             "bsNo": "5392"
         },
         {
-            "longitude": 51.55375,
-            "latitude": 64.64694444444446,
+            "longitude": 51.55,
+            "latitude": 64.65,
             "magnitude": 5.13,
             "b_v": 2.04,
             "constell": "",
@@ -2694,7 +2694,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 183.25,
-            "latitude": 77.51916666666666,
+            "latitude": 77.52,
             "magnitude": 5.14,
             "b_v": 0.36,
             "constell": "",
@@ -2702,8 +2702,8 @@ let starsByConstellation = {
             "bsNo": "4646"
         },
         {
-            "longitude": 116.95458333333333,
-            "latitude": 37.47361111111111,
+            "longitude": 116.95,
+            "latitude": 37.47,
             "magnitude": 5.15,
             "b_v": 1.59,
             "constell": "",
@@ -2711,8 +2711,8 @@ let starsByConstellation = {
             "bsNo": "2999"
         },
         {
-            "longitude": 181.14291666666668,
-            "latitude": -42.53194444444444,
+            "longitude": 181.14,
+            "latitude": -42.53,
             "magnitude": 5.15,
             "b_v": 0.42,
             "constell": "",
@@ -2720,8 +2720,8 @@ let starsByConstellation = {
             "bsNo": "4600"
         },
         {
-            "longitude": 228.71166666666667,
-            "latitude": 67.28055555555555,
+            "longitude": 228.71,
+            "latitude": 67.28,
             "magnitude": 5.15,
             "b_v": 0.55,
             "constell": "",
@@ -2729,8 +2729,8 @@ let starsByConstellation = {
             "bsNo": "5691"
         },
         {
-            "longitude": 44.375416666666666,
-            "latitude": -3.642777777777778,
+            "longitude": 44.38,
+            "latitude": -3.64,
             "magnitude": 5.16,
             "b_v": 0.08,
             "constell": "",
@@ -2738,8 +2738,8 @@ let starsByConstellation = {
             "bsNo": "875"
         },
         {
-            "longitude": 87.82083333333334,
-            "latitude": -52.105555555555554,
+            "longitude": 87.82,
+            "latitude": -52.11,
             "magnitude": 5.16,
             "b_v": 0.96,
             "constell": "",
@@ -2747,8 +2747,8 @@ let starsByConstellation = {
             "bsNo": "2049"
         },
         {
-            "longitude": 7.812916666666666,
-            "latitude": -23.691111111111113,
+            "longitude": 7.81,
+            "latitude": -23.69,
             "magnitude": 5.17,
             "b_v": 0.13,
             "constell": "",
@@ -2756,8 +2756,8 @@ let starsByConstellation = {
             "bsNo": "118"
         },
         {
-            "longitude": 39.93416666666667,
-            "latitude": 72.89333333333335,
+            "longitude": 39.93,
+            "latitude": 72.89,
             "magnitude": 5.17,
             "b_v": 0.9,
             "constell": "",
@@ -2765,8 +2765,8 @@ let starsByConstellation = {
             "bsNo": "743"
         },
         {
-            "longitude": 161.1425,
-            "latitude": 46.11138888888889,
+            "longitude": 161.14,
+            "latitude": 46.11,
             "magnitude": 5.18,
             "b_v": 0.32,
             "constell": "",
@@ -2774,8 +2774,8 @@ let starsByConstellation = {
             "bsNo": "4191"
         },
         {
-            "longitude": 119.98083333333334,
-            "latitude": -60.635555555555555,
+            "longitude": 119.98,
+            "latitude": -60.64,
             "magnitude": 5.19,
             "b_v": 1.76,
             "constell": "",
@@ -2783,8 +2783,8 @@ let starsByConstellation = {
             "bsNo": "3153"
         },
         {
-            "longitude": 236.73458333333335,
-            "latitude": 62.545833333333334,
+            "longitude": 236.73,
+            "latitude": 62.55,
             "magnitude": 5.19,
             "b_v": 0.06,
             "constell": "",
@@ -2792,8 +2792,8 @@ let starsByConstellation = {
             "bsNo": "5886"
         },
         {
-            "longitude": 106.15041666666667,
-            "latitude": -42.36388888888889,
+            "longitude": 106.15,
+            "latitude": -42.36,
             "magnitude": 5.2,
             "b_v": 0.2,
             "constell": "",
@@ -2801,8 +2801,8 @@ let starsByConstellation = {
             "bsNo": "2666"
         },
         {
-            "longitude": 96.24708333333334,
-            "latitude": -11.540555555555555,
+            "longitude": 96.25,
+            "latitude": -11.54,
             "magnitude": 5.21,
             "b_v": 1.23,
             "constell": "",
@@ -2810,8 +2810,8 @@ let starsByConstellation = {
             "bsNo": "2305"
         },
         {
-            "longitude": 117.01375,
-            "latitude": -46.652499999999996,
+            "longitude": 117.01,
+            "latitude": -46.65,
             "magnitude": 5.22,
             "b_v": -0.15,
             "constell": "",
@@ -2819,8 +2819,8 @@ let starsByConstellation = {
             "bsNo": "3037"
         },
         {
-            "longitude": 222.06416666666667,
-            "latitude": -52.45638888888889,
+            "longitude": 222.06,
+            "latitude": -52.46,
             "magnitude": 5.22,
             "b_v": 0.98,
             "constell": "",
@@ -2828,8 +2828,8 @@ let starsByConstellation = {
             "bsNo": "5495"
         },
         {
-            "longitude": 226.695,
-            "latitude": 54.489444444444445,
+            "longitude": 226.7,
+            "latitude": 54.49,
             "magnitude": 5.24,
             "b_v": 0.96,
             "constell": "",
@@ -2837,8 +2837,8 @@ let starsByConstellation = {
             "bsNo": "5635"
         },
         {
-            "longitude": 158.26833333333335,
-            "latitude": 82.46833333333333,
+            "longitude": 158.27,
+            "latitude": 82.47,
             "magnitude": 5.25,
             "b_v": 0.4,
             "constell": "",
@@ -2846,8 +2846,8 @@ let starsByConstellation = {
             "bsNo": "4084"
         },
         {
-            "longitude": 65.58333333333333,
-            "latitude": 65.18111111111112,
+            "longitude": 65.58,
+            "latitude": 65.18,
             "magnitude": 5.26,
             "b_v": 0.82,
             "constell": "",
@@ -2855,8 +2855,8 @@ let starsByConstellation = {
             "bsNo": "1327"
         },
         {
-            "longitude": 174.195,
-            "latitude": -47.73888888888889,
+            "longitude": 174.2,
+            "latitude": -47.74,
             "magnitude": 5.26,
             "b_v": 0.26,
             "constell": "",
@@ -2864,7 +2864,7 @@ let starsByConstellation = {
             "bsNo": "4466"
         },
         {
-            "longitude": 101.98916666666666,
+            "longitude": 101.99,
             "latitude": -37.95,
             "magnitude": 5.27,
             "b_v": -0.08,
@@ -2873,16 +2873,18 @@ let starsByConstellation = {
             "bsNo": "2518"
         },
         {
-            "longitude": 332.8666666666667,
-            "latitude": 86.19500000000001,
+            "longitude": 332.87,
+            "latitude": 86.2,
             "magnitude": 5.27,
             "b_v": -0.03,
             "constell": "",
             "desigNo": "",
-            "bsNo": "8546"
+            "bsNo": "8546",
+			"labelAngle": 120,
+
         },
         {
-            "longitude": 306.01125,
+            "longitude": 306.01,
             "latitude": 5.4,
             "magnitude": 5.3,
             "b_v": 0.98,
@@ -2891,8 +2893,8 @@ let starsByConstellation = {
             "bsNo": "7794"
         },
         {
-            "longitude": 33.695,
-            "latitude": 51.14611111111111,
+            "longitude": 33.7,
+            "latitude": 51.15,
             "magnitude": 5.31,
             "b_v": 0.93,
             "constell": "",
@@ -2900,8 +2902,8 @@ let starsByConstellation = {
             "bsNo": "645"
         },
         {
-            "longitude": 126.45458333333333,
-            "latitude": -24.10388888888889,
+            "longitude": 126.45,
+            "latitude": -24.1,
             "magnitude": 5.32,
             "b_v": 1.48,
             "constell": "",
@@ -2909,8 +2911,8 @@ let starsByConstellation = {
             "bsNo": "3315"
         },
         {
-            "longitude": 224.20625,
-            "latitude": -33.92583333333333,
+            "longitude": 224.21,
+            "latitude": -33.93,
             "magnitude": 5.32,
             "b_v": 0.05,
             "constell": "",
@@ -2918,8 +2920,8 @@ let starsByConstellation = {
             "bsNo": "5558"
         },
         {
-            "longitude": 123.63333333333334,
-            "latitude": 68.42055555555557,
+            "longitude": 123.63,
+            "latitude": 68.42,
             "magnitude": 5.34,
             "b_v": 1.04,
             "constell": "",
@@ -2927,8 +2929,8 @@ let starsByConstellation = {
             "bsNo": "3182"
         },
         {
-            "longitude": 156.06416666666667,
-            "latitude": -38.09916666666667,
+            "longitude": 156.06,
+            "latitude": -38.1,
             "magnitude": 5.34,
             "b_v": 0.25,
             "constell": "",
@@ -2936,8 +2938,8 @@ let starsByConstellation = {
             "bsNo": "4086"
         },
         {
-            "longitude": 216.45333333333335,
-            "latitude": -24.884999999999998,
+            "longitude": 216.45,
+            "latitude": -24.88,
             "magnitude": 5.34,
             "b_v": 0.96,
             "constell": "",
@@ -2945,8 +2947,8 @@ let starsByConstellation = {
             "bsNo": "5390"
         },
         {
-            "longitude": 12.95125,
-            "latitude": 64.3425,
+            "longitude": 12.95,
+            "latitude": 64.34,
             "magnitude": 5.35,
             "b_v": 0.53,
             "constell": "",
@@ -2954,8 +2956,8 @@ let starsByConstellation = {
             "bsNo": "233"
         },
         {
-            "longitude": 274.64958333333334,
-            "latitude": -56.01583333333333,
+            "longitude": 274.65,
+            "latitude": -56.02,
             "magnitude": 5.36,
             "b_v": -0.05,
             "constell": "",
@@ -2963,8 +2965,8 @@ let starsByConstellation = {
             "bsNo": "6819"
         },
         {
-            "longitude": 26.716666666666665,
-            "latitude": -5.646388888888889,
+            "longitude": 26.72,
+            "latitude": -5.65,
             "magnitude": 5.37,
             "b_v": 1.52,
             "constell": "",
@@ -2972,8 +2974,8 @@ let starsByConstellation = {
             "bsNo": "513"
         },
         {
-            "longitude": 120.56416666666667,
-            "latitude": 73.86861111111111,
+            "longitude": 120.56,
+            "latitude": 73.87,
             "magnitude": 5.37,
             "b_v": 1.42,
             "constell": "",
@@ -2981,8 +2983,8 @@ let starsByConstellation = {
             "bsNo": "3075"
         },
         {
-            "longitude": 168.33833333333334,
-            "latitude": -49.19611111111111,
+            "longitude": 168.34,
+            "latitude": -49.2,
             "magnitude": 5.37,
             "b_v": 0.18,
             "constell": "",
@@ -2990,8 +2992,8 @@ let starsByConstellation = {
             "bsNo": "4350"
         },
         {
-            "longitude": 65.35375,
-            "latitude": -20.598888888888887,
+            "longitude": 65.35,
+            "latitude": -20.6,
             "magnitude": 5.38,
             "b_v": -0.03,
             "constell": "",
@@ -2999,8 +3001,8 @@ let starsByConstellation = {
             "bsNo": "1367"
         },
         {
-            "longitude": 279.32458333333335,
-            "latitude": 9.1375,
+            "longitude": 279.32,
+            "latitude": 9.14,
             "magnitude": 5.38,
             "b_v": 0.39,
             "constell": "",
@@ -3008,8 +3010,8 @@ let starsByConstellation = {
             "bsNo": "6985"
         },
         {
-            "longitude": 202.27291666666667,
-            "latitude": 59.85583333333334,
+            "longitude": 202.27,
+            "latitude": 59.86,
             "magnitude": 5.4,
             "b_v": -0.01,
             "constell": "",
@@ -3017,8 +3019,8 @@ let starsByConstellation = {
             "bsNo": "5085"
         },
         {
-            "longitude": 318.5808333333333,
-            "latitude": -27.546944444444446,
+            "longitude": 318.58,
+            "latitude": -27.55,
             "magnitude": 5.41,
             "b_v": 1.43,
             "constell": "",
@@ -3026,8 +3028,8 @@ let starsByConstellation = {
             "bsNo": "8110"
         },
         {
-            "longitude": 188.62708333333333,
-            "latitude": 33.151111111111106,
+            "longitude": 188.63,
+            "latitude": 33.15,
             "magnitude": 5.42,
             "b_v": 1.01,
             "constell": "",
@@ -3035,8 +3037,8 @@ let starsByConstellation = {
             "bsNo": "4783"
         },
         {
-            "longitude": 235.03375,
-            "latitude": -52.428888888888885,
+            "longitude": 235.03,
+            "latitude": -52.43,
             "magnitude": 5.43,
             "b_v": 0.01,
             "constell": "",
@@ -3044,8 +3046,8 @@ let starsByConstellation = {
             "bsNo": "5798"
         },
         {
-            "longitude": 343.00666666666666,
-            "latitude": -39.06388888888888,
+            "longitude": 343.01,
+            "latitude": -39.06,
             "magnitude": 5.43,
             "b_v": 1.44,
             "constell": "",
@@ -3053,8 +3055,8 @@ let starsByConstellation = {
             "bsNo": "8685"
         },
         {
-            "longitude": 50.65416666666667,
-            "latitude": 77.79666666666667,
+            "longitude": 50.65,
+            "latitude": 77.8,
             "magnitude": 5.44,
             "b_v": 0.21,
             "constell": "",
@@ -3062,8 +3064,8 @@ let starsByConstellation = {
             "bsNo": "961"
         },
         {
-            "longitude": 102.2975,
-            "latitude": 79.54166666666667,
+            "longitude": 102.3,
+            "latitude": 79.54,
             "magnitude": 5.44,
             "b_v": 0.53,
             "constell": "",
@@ -3071,8 +3073,8 @@ let starsByConstellation = {
             "bsNo": "2401"
         },
         {
-            "longitude": 234.35166666666666,
-            "latitude": -44.45416666666667,
+            "longitude": 234.35,
+            "latitude": -44.45,
             "magnitude": 5.44,
             "b_v": 1.5,
             "constell": "",
@@ -3080,8 +3082,8 @@ let starsByConstellation = {
             "bsNo": "5784"
         },
         {
-            "longitude": 9.574166666666667,
-            "latitude": 35.495555555555555,
+            "longitude": 9.57,
+            "latitude": 35.5,
             "magnitude": 5.45,
             "b_v": 0.89,
             "constell": "",
@@ -3089,8 +3091,8 @@ let starsByConstellation = {
             "bsNo": "157"
         },
         {
-            "longitude": 187.3275,
-            "latitude": -39.13777777777778,
+            "longitude": 187.33,
+            "latitude": -39.14,
             "magnitude": 5.45,
             "b_v": -0.07,
             "constell": "",
@@ -3099,7 +3101,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 82.66,
-            "latitude": -47.06583333333333,
+            "latitude": -47.07,
             "magnitude": 5.46,
             "b_v": 0.62,
             "constell": "",
@@ -3107,8 +3109,8 @@ let starsByConstellation = {
             "bsNo": "1856"
         },
         {
-            "longitude": 142.93125,
-            "latitude": -73.15861111111111,
+            "longitude": 142.93,
+            "latitude": -73.16,
             "magnitude": 5.46,
             "b_v": 1.56,
             "constell": "",
@@ -3116,8 +3118,8 @@ let starsByConstellation = {
             "bsNo": "3821"
         },
         {
-            "longitude": 191.23625,
-            "latitude": -28.419722222222223,
+            "longitude": 191.24,
+            "latitude": -28.42,
             "magnitude": 5.46,
             "b_v": 1.35,
             "constell": "",
@@ -3125,8 +3127,8 @@ let starsByConstellation = {
             "bsNo": "4839"
         },
         {
-            "longitude": 222.97166666666666,
-            "latitude": 59.223333333333336,
+            "longitude": 222.97,
+            "latitude": 59.22,
             "magnitude": 5.48,
             "b_v": 1.37,
             "constell": "",
@@ -3134,8 +3136,8 @@ let starsByConstellation = {
             "bsNo": "5552"
         },
         {
-            "longitude": 47.1375,
-            "latitude": 79.48527777777778,
+            "longitude": 47.14,
+            "latitude": 79.49,
             "magnitude": 5.49,
             "b_v": 1.57,
             "constell": "",
@@ -3143,8 +3145,8 @@ let starsByConstellation = {
             "bsNo": "881"
         },
         {
-            "longitude": 92.425,
-            "latitude": -22.43166666666667,
+            "longitude": 92.43,
+            "latitude": -22.43,
             "magnitude": 5.49,
             "b_v": -0.01,
             "constell": "",
@@ -3152,8 +3154,8 @@ let starsByConstellation = {
             "bsNo": "2180"
         },
         {
-            "longitude": 204.40166666666667,
-            "latitude": 71.15333333333334,
+            "longitude": 204.4,
+            "latitude": 71.15,
             "magnitude": 5.5,
             "b_v": 1.22,
             "constell": "",
@@ -3161,8 +3163,8 @@ let starsByConstellation = {
             "bsNo": "5139"
         },
         {
-            "longitude": 245.16416666666666,
-            "latitude": -30.947777777777777,
+            "longitude": 245.16,
+            "latitude": -30.95,
             "magnitude": 5.53,
             "b_v": 0.47,
             "constell": "",
@@ -3170,8 +3172,8 @@ let starsByConstellation = {
             "bsNo": "6077"
         },
         {
-            "longitude": 298.1279166666667,
-            "latitude": 47.073055555555555,
+            "longitude": 298.13,
+            "latitude": 47.07,
             "magnitude": 5.6,
             "b_v": -0.08,
             "constell": "",
@@ -3179,8 +3181,8 @@ let starsByConstellation = {
             "bsNo": "7589"
         },
         {
-            "longitude": 39.26083333333333,
-            "latitude": 6.969444444444445,
+            "longitude": 39.26,
+            "latitude": 6.97,
             "magnitude": 5.79,
             "b_v": 0.92,
             "constell": "",
@@ -3188,8 +3190,8 @@ let starsByConstellation = {
             "bsNo": "753"
         },
         {
-            "longitude": 353.93875,
-            "latitude": 71.7388888888889,
+            "longitude": 353.94,
+            "latitude": 71.74,
             "magnitude": 5.86,
             "b_v": 1.68,
             "constell": "",
@@ -3197,8 +3199,8 @@ let starsByConstellation = {
             "bsNo": "8952"
         },
         {
-            "longitude": 314.2995833333333,
-            "latitude": 44.99277777777778,
+            "longitude": 314.3,
+            "latitude": 44.99,
             "magnitude": 5.96,
             "b_v": 0.02,
             "constell": "",
@@ -3206,8 +3208,8 @@ let starsByConstellation = {
             "bsNo": "8023"
         },
         {
-            "longitude": 62.17333333333333,
-            "latitude": 15.208333333333332,
+            "longitude": 62.17,
+            "latitude": 15.21,
             "magnitude": 6.02,
             "b_v": 0.4,
             "constell": "",
@@ -3215,8 +3217,8 @@ let starsByConstellation = {
             "bsNo": "1279"
         },
         {
-            "longitude": 340.09166666666664,
-            "latitude": 37.68444444444444,
+            "longitude": 340.09,
+            "latitude": 37.68,
             "magnitude": 6.03,
             "b_v": 0.85,
             "constell": "",
@@ -3224,8 +3226,8 @@ let starsByConstellation = {
             "bsNo": "8626"
         },
         {
-            "longitude": 51.80166666666667,
-            "latitude": 49.18111111111111,
+            "longitude": 51.8,
+            "latitude": 49.18,
             "magnitude": 6.09,
             "b_v": -0.07,
             "constell": "",
@@ -3233,8 +3235,8 @@ let starsByConstellation = {
             "bsNo": "1029"
         },
         {
-            "longitude": 344.8883333333333,
-            "latitude": -35.42972222222222,
+            "longitude": 344.89,
+            "latitude": -35.43,
             "magnitude": 6.15,
             "b_v": 0.58,
             "constell": "",
@@ -3242,8 +3244,8 @@ let starsByConstellation = {
             "bsNo": "8732"
         },
         {
-            "longitude": 210.8475,
-            "latitude": 9.601944444444444,
+            "longitude": 210.85,
+            "latitude": 9.6,
             "magnitude": 6.18,
             "b_v": 0.85,
             "constell": "",
@@ -3251,8 +3253,8 @@ let starsByConstellation = {
             "bsNo": "5270"
         },
         {
-            "longitude": 84.05958333333334,
-            "latitude": -4.4141666666666675,
+            "longitude": 84.06,
+            "latitude": -4.41,
             "magnitude": 6.24,
             "b_v": -0.15,
             "constell": "",
@@ -3260,8 +3262,8 @@ let starsByConstellation = {
             "bsNo": "1891"
         },
         {
-            "longitude": 352.6095833333333,
-            "latitude": -4.437222222222222,
+            "longitude": 352.61,
+            "latitude": -4.44,
             "magnitude": 6.26,
             "b_v": 1.12,
             "constell": "",
@@ -3269,8 +3271,8 @@ let starsByConstellation = {
             "bsNo": "8924"
         },
         {
-            "longitude": 62.73833333333334,
-            "latitude": 59.95305555555556,
+            "longitude": 62.74,
+            "latitude": 59.95,
             "magnitude": 6.29,
             "b_v": 1.11,
             "constell": "",
@@ -3278,8 +3280,8 @@ let starsByConstellation = {
             "bsNo": "1270"
         },
         {
-            "longitude": 98.40041666666667,
-            "latitude": -11.180277777777777,
+            "longitude": 98.4,
+            "latitude": -11.18,
             "magnitude": 6.3,
             "b_v": 1.1,
             "constell": "",
@@ -3287,8 +3289,8 @@ let starsByConstellation = {
             "bsNo": "2392"
         },
         {
-            "longitude": 33.73583333333333,
-            "latitude": 58.641666666666666,
+            "longitude": 33.74,
+            "latitude": 58.64,
             "magnitude": 6.43,
             "b_v": 0.55,
             "constell": "",
@@ -3296,8 +3298,8 @@ let starsByConstellation = {
             "bsNo": "641"
         },
         {
-            "longitude": 101.45958333333333,
-            "latitude": -52.22027777777778,
+            "longitude": 101.46,
+            "latitude": -52.22,
             "magnitude": 6.56,
             "b_v": 1.08,
             "constell": "",
@@ -3307,8 +3309,8 @@ let starsByConstellation = {
     ],
     "Eri": [
         {
-            "longitude": 24.590833333333332,
-            "latitude": -57.14833333333333,
+            "longitude": 24.59,
+            "latitude": -57.15,
             "magnitude": 0.45,
             "b_v": -0.16,
             "letter": "alpha",
@@ -3317,8 +3319,8 @@ let starsByConstellation = {
             "bsNo": "472"
         },
         {
-            "longitude": 77.17791666666666,
-            "latitude": -5.0649999999999995,
+            "longitude": 77.18,
+            "latitude": -5.06,
             "magnitude": 2.78,
             "b_v": 0.16,
             "letter": "beta",
@@ -3327,8 +3329,8 @@ let starsByConstellation = {
             "bsNo": "1666"
         },
         {
-            "longitude": 44.73125,
-            "latitude": -40.23527777777778,
+            "longitude": 44.73,
+            "latitude": -40.24,
             "magnitude": 2.88,
             "b_v": 0.13,
             "letter": "theta^1",
@@ -3337,8 +3339,8 @@ let starsByConstellation = {
             "bsNo": "897"
         },
         {
-            "longitude": 59.711666666666666,
-            "latitude": -13.459722222222222,
+            "longitude": 59.71,
+            "latitude": -13.46,
             "magnitude": 2.97,
             "b_v": 1.59,
             "letter": "gamma",
@@ -3347,8 +3349,8 @@ let starsByConstellation = {
             "bsNo": "1231"
         },
         {
-            "longitude": 56.022083333333335,
-            "latitude": -9.705277777777777,
+            "longitude": 56.02,
+            "latitude": -9.71,
             "magnitude": 3.52,
             "b_v": 0.92,
             "letter": "delta",
@@ -3357,8 +3359,8 @@ let starsByConstellation = {
             "bsNo": "1136"
         },
         {
-            "longitude": 64.63916666666667,
-            "latitude": -33.75666666666667,
+            "longitude": 64.64,
+            "latitude": -33.76,
             "magnitude": 3.55,
             "b_v": -0.11,
             "constell": "Eri",
@@ -3366,8 +3368,8 @@ let starsByConstellation = {
             "bsNo": "1347"
         },
         {
-            "longitude": 34.28375,
-            "latitude": -51.431666666666665,
+            "longitude": 34.28,
+            "latitude": -51.43,
             "magnitude": 3.56,
             "b_v": -0.12,
             "letter": "phi",
@@ -3376,8 +3378,8 @@ let starsByConstellation = {
             "bsNo": "674"
         },
         {
-            "longitude": 29.159166666666668,
-            "latitude": -51.5225,
+            "longitude": 29.16,
+            "latitude": -51.52,
             "magnitude": 3.69,
             "b_v": 0.84,
             "letter": "chi",
@@ -3386,8 +3388,8 @@ let starsByConstellation = {
             "bsNo": "566"
         },
         {
-            "longitude": 50.07375,
-            "latitude": -21.695,
+            "longitude": 50.07,
+            "latitude": -21.69,
             "magnitude": 3.7,
             "b_v": 1.61,
             "letter": "tau^4",
@@ -3396,7 +3398,7 @@ let starsByConstellation = {
             "bsNo": "1003"
         },
         {
-            "longitude": 53.439166666666665,
+            "longitude": 53.44,
             "latitude": -9.4,
             "magnitude": 3.72,
             "b_v": 0.88,
@@ -3406,8 +3408,8 @@ let starsByConstellation = {
             "bsNo": "1084"
         },
         {
-            "longitude": 69.05791666666667,
-            "latitude": -30.5275,
+            "longitude": 69.06,
+            "latitude": -30.53,
             "magnitude": 3.81,
             "b_v": 0.96,
             "letter": "upsilon^2",
@@ -3416,8 +3418,8 @@ let starsByConstellation = {
             "bsNo": "1464"
         },
         {
-            "longitude": 69.74583333333334,
-            "latitude": -14.271111111111113,
+            "longitude": 69.75,
+            "latitude": -14.27,
             "magnitude": 3.86,
             "b_v": 1.08,
             "constell": "Eri",
@@ -3425,8 +3427,8 @@ let starsByConstellation = {
             "bsNo": "1481"
         },
         {
-            "longitude": 44.32083333333333,
-            "latitude": -8.829444444444444,
+            "longitude": 44.32,
+            "latitude": -8.83,
             "magnitude": 3.89,
             "b_v": 1.09,
             "letter": "eta",
@@ -3435,8 +3437,8 @@ let starsByConstellation = {
             "bsNo": "874"
         },
         {
-            "longitude": 69.29875,
-            "latitude": -3.3177777777777777,
+            "longitude": 69.3,
+            "latitude": -3.32,
             "magnitude": 3.93,
             "b_v": -0.21,
             "letter": "nu",
@@ -3445,8 +3447,8 @@ let starsByConstellation = {
             "bsNo": "1463"
         },
         {
-            "longitude": 66.17375,
-            "latitude": -33.977222222222224,
+            "longitude": 66.17,
+            "latitude": -33.98,
             "magnitude": 3.97,
             "b_v": 1.47,
             "constell": "Eri",
@@ -3454,8 +3456,8 @@ let starsByConstellation = {
             "bsNo": "1393"
         },
         {
-            "longitude": 71.59458333333333,
-            "latitude": -3.223888888888889,
+            "longitude": 71.59,
+            "latitude": -3.22,
             "magnitude": 4.01,
             "b_v": -0.15,
             "letter": "mu",
@@ -3464,8 +3466,8 @@ let starsByConstellation = {
             "bsNo": "1520"
         },
         {
-            "longitude": 63.180416666666666,
-            "latitude": -6.793055555555555,
+            "longitude": 63.18,
+            "latitude": -6.79,
             "magnitude": 4.04,
             "b_v": 0.33,
             "letter": "omicron^1",
@@ -3474,8 +3476,8 @@ let starsByConstellation = {
             "bsNo": "1298"
         },
         {
-            "longitude": 45.79083333333333,
-            "latitude": -23.55666666666667,
+            "longitude": 45.79,
+            "latitude": -23.56,
             "magnitude": 4.08,
             "b_v": 0.16,
             "letter": "tau^3",
@@ -3484,8 +3486,8 @@ let starsByConstellation = {
             "bsNo": "919"
         },
         {
-            "longitude": 40.33958333333333,
-            "latitude": -39.78111111111111,
+            "longitude": 40.34,
+            "latitude": -39.78,
             "magnitude": 4.11,
             "b_v": 1.01,
             "letter": "iota",
@@ -3494,8 +3496,8 @@ let starsByConstellation = {
             "bsNo": "794"
         },
         {
-            "longitude": 56.900416666666665,
-            "latitude": -23.198888888888888,
+            "longitude": 56.9,
+            "latitude": -23.2,
             "magnitude": 4.22,
             "b_v": 0.43,
             "letter": "tau^6",
@@ -3504,8 +3506,8 @@ let starsByConstellation = {
             "bsNo": "1173"
         },
         {
-            "longitude": 36.906666666666666,
-            "latitude": -47.62583333333333,
+            "longitude": 36.91,
+            "latitude": -47.63,
             "magnitude": 4.24,
             "b_v": -0.14,
             "letter": "kappa",
@@ -3514,8 +3516,8 @@ let starsByConstellation = {
             "bsNo": "721"
         },
         {
-            "longitude": 77.49625,
-            "latitude": -8.732777777777779,
+            "longitude": 77.5,
+            "latitude": -8.73,
             "magnitude": 4.25,
             "b_v": -0.19,
             "letter": "lambda",
@@ -3524,8 +3526,8 @@ let starsByConstellation = {
             "bsNo": "1679"
         },
         {
-            "longitude": 53.64041666666667,
-            "latitude": -21.575,
+            "longitude": 53.64,
+            "latitude": -21.57,
             "magnitude": 4.26,
             "b_v": -0.11,
             "letter": "tau^5",
@@ -3534,8 +3536,8 @@ let starsByConstellation = {
             "bsNo": "1088"
         },
         {
-            "longitude": 70.30208333333333,
-            "latitude": -19.63888888888889,
+            "longitude": 70.3,
+            "latitude": -19.64,
             "magnitude": 4.32,
             "b_v": 1.6,
             "letter": "DM",
@@ -3544,8 +3546,8 @@ let starsByConstellation = {
             "bsNo": "1496"
         },
         {
-            "longitude": 73.43875,
-            "latitude": -5.424722222222223,
+            "longitude": 73.44,
+            "latitude": -5.42,
             "magnitude": 4.36,
             "b_v": 0.26,
             "letter": "omega",
@@ -3554,8 +3556,8 @@ let starsByConstellation = {
             "bsNo": "1560"
         },
         {
-            "longitude": 56.7425,
-            "latitude": -12.047777777777778,
+            "longitude": 56.74,
+            "latitude": -12.05,
             "magnitude": 4.43,
             "b_v": 1.6,
             "letter": "pi",
@@ -3564,8 +3566,8 @@ let starsByConstellation = {
             "bsNo": "1162"
         },
         {
-            "longitude": 64.01958333333333,
-            "latitude": -7.626666666666667,
+            "longitude": 64.02,
+            "latitude": -7.63,
             "magnitude": 4.43,
             "b_v": 0.82,
             "letter": "omicron^2",
@@ -3575,7 +3577,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 41.48,
-            "latitude": -18.499166666666667,
+            "latitude": -18.5,
             "magnitude": 4.47,
             "b_v": 0.48,
             "letter": "tau^1",
@@ -3584,8 +3586,8 @@ let starsByConstellation = {
             "bsNo": "818"
         },
         {
-            "longitude": 68.54916666666666,
-            "latitude": -29.731944444444444,
+            "longitude": 68.55,
+            "latitude": -29.73,
             "magnitude": 4.49,
             "b_v": 0.97,
             "letter": "upsilon^1",
@@ -3594,8 +3596,8 @@ let starsByConstellation = {
             "bsNo": "1453"
         },
         {
-            "longitude": 52.87166666666667,
-            "latitude": -5.016111111111111,
+            "longitude": 52.87,
+            "latitude": -5.02,
             "magnitude": 4.74,
             "b_v": -0.09,
             "constell": "Eri",
@@ -3603,8 +3605,8 @@ let starsByConstellation = {
             "bsNo": "1070"
         },
         {
-            "longitude": 42.958333333333336,
-            "latitude": -20.93277777777778,
+            "longitude": 42.96,
+            "latitude": -20.93,
             "magnitude": 4.76,
             "b_v": 0.91,
             "letter": "tau^2",
@@ -3613,8 +3615,8 @@ let starsByConstellation = {
             "bsNo": "850"
         },
         {
-            "longitude": 49.17125,
-            "latitude": -8.755555555555556,
+            "longitude": 49.17,
+            "latitude": -8.76,
             "magnitude": 4.8,
             "b_v": 0.23,
             "letter": "zeta",
@@ -3623,8 +3625,8 @@ let starsByConstellation = {
             "bsNo": "984"
         },
         {
-            "longitude": 66.13833333333334,
-            "latitude": -3.7061111111111114,
+            "longitude": 66.14,
+            "latitude": -3.71,
             "magnitude": 5.17,
             "b_v": 0.07,
             "letter": "xi",
@@ -3633,7 +3635,7 @@ let starsByConstellation = {
             "bsNo": "1383"
         },
         {
-            "longitude": 54.272083333333335,
+            "longitude": 54.27,
             "latitude": -17.41,
             "magnitude": 5.24,
             "b_v": -0.12,
@@ -3643,8 +3645,8 @@ let starsByConstellation = {
             "bsNo": "1100"
         },
         {
-            "longitude": 56.349583333333335,
-            "latitude": -1.108888888888889,
+            "longitude": 56.35,
+            "latitude": -1.11,
             "magnitude": 5.24,
             "b_v": -0.09,
             "constell": "Eri",
@@ -3652,8 +3654,8 @@ let starsByConstellation = {
             "bsNo": "1146"
         },
         {
-            "longitude": 60.60583333333334,
-            "latitude": -1.5016666666666667,
+            "longitude": 60.61,
+            "latitude": -1.5,
             "magnitude": 5.28,
             "b_v": -0.13,
             "constell": "Eri",
@@ -3663,8 +3665,8 @@ let starsByConstellation = {
     ],
     "Per": [
         {
-            "longitude": 51.39541666666667,
-            "latitude": 49.92194444444444,
+            "longitude": 51.4,
+            "latitude": 49.92,
             "magnitude": 1.79,
             "b_v": 0.48,
             "letter": "alpha",
@@ -3673,8 +3675,8 @@ let starsByConstellation = {
             "bsNo": "1017"
         },
         {
-            "longitude": 47.32875,
-            "latitude": 41.02194444444444,
+            "longitude": 47.33,
+            "latitude": 41.02,
             "magnitude": 2.09,
             "b_v": 0,
             "letter": "beta",
@@ -3683,8 +3685,8 @@ let starsByConstellation = {
             "bsNo": "936"
         },
         {
-            "longitude": 58.80916666666667,
-            "latitude": 31.934166666666666,
+            "longitude": 58.81,
+            "latitude": 31.93,
             "magnitude": 2.84,
             "b_v": 0.27,
             "letter": "zeta",
@@ -3693,8 +3695,8 @@ let starsByConstellation = {
             "bsNo": "1203"
         },
         {
-            "longitude": 59.75833333333333,
-            "latitude": 40.059444444444445,
+            "longitude": 59.76,
+            "latitude": 40.06,
             "magnitude": 2.9,
             "b_v": -0.2,
             "letter": "epsilon",
@@ -3703,8 +3705,8 @@ let starsByConstellation = {
             "bsNo": "1220"
         },
         {
-            "longitude": 46.51875,
-            "latitude": 53.57361111111111,
+            "longitude": 46.52,
+            "latitude": 53.57,
             "magnitude": 2.91,
             "b_v": 0.72,
             "letter": "gamma",
@@ -3713,8 +3715,8 @@ let starsByConstellation = {
             "bsNo": "915"
         },
         {
-            "longitude": 56.044583333333335,
-            "latitude": 47.841944444444444,
+            "longitude": 56.04,
+            "latitude": 47.84,
             "magnitude": 3.01,
             "b_v": -0.13,
             "letter": "delta",
@@ -3723,8 +3725,8 @@ let starsByConstellation = {
             "bsNo": "1122"
         },
         {
-            "longitude": 46.57625,
-            "latitude": 38.90694444444444,
+            "longitude": 46.58,
+            "latitude": 38.91,
             "magnitude": 3.32,
             "b_v": 1.53,
             "letter": "rho",
@@ -3733,8 +3735,8 @@ let starsByConstellation = {
             "bsNo": "921"
         },
         {
-            "longitude": 42.99666666666667,
-            "latitude": 55.966944444444444,
+            "longitude": 43,
+            "latitude": 55.97,
             "magnitude": 3.77,
             "b_v": 1.69,
             "letter": "eta",
@@ -3743,8 +3745,8 @@ let starsByConstellation = {
             "bsNo": "834"
         },
         {
-            "longitude": 56.59708333333333,
-            "latitude": 42.6325,
+            "longitude": 56.6,
+            "latitude": 42.63,
             "magnitude": 3.77,
             "b_v": 0.43,
             "letter": "nu",
@@ -3753,8 +3755,8 @@ let starsByConstellation = {
             "bsNo": "1135"
         },
         {
-            "longitude": 47.670833333333334,
-            "latitude": 44.9225,
+            "longitude": 47.67,
+            "latitude": 44.92,
             "magnitude": 3.79,
             "b_v": 0.98,
             "letter": "kappa",
@@ -3763,8 +3765,8 @@ let starsByConstellation = {
             "bsNo": "941"
         },
         {
-            "longitude": 56.355,
-            "latitude": 32.3425,
+            "longitude": 56.36,
+            "latitude": 32.34,
             "magnitude": 3.84,
             "b_v": 0.02,
             "letter": "omicron",
@@ -3773,8 +3775,8 @@ let starsByConstellation = {
             "bsNo": "1131"
         },
         {
-            "longitude": 43.8775,
-            "latitude": 52.83277777777778,
+            "longitude": 43.88,
+            "latitude": 52.83,
             "magnitude": 3.93,
             "b_v": 0.76,
             "letter": "tau",
@@ -3783,8 +3785,8 @@ let starsByConstellation = {
             "bsNo": "854"
         },
         {
-            "longitude": 62.48458333333333,
-            "latitude": 47.7575,
+            "longitude": 62.48,
+            "latitude": 47.76,
             "magnitude": 3.96,
             "b_v": -0.03,
             "letter": "MX",
@@ -3793,7 +3795,7 @@ let starsByConstellation = {
             "bsNo": "1273"
         },
         {
-            "longitude": 60.02625,
+            "longitude": 60.03,
             "latitude": 35.84,
             "magnitude": 3.98,
             "b_v": 0.02,
@@ -3803,8 +3805,8 @@ let starsByConstellation = {
             "bsNo": "1228"
         },
         {
-            "longitude": 26.192083333333333,
-            "latitude": 50.77611111111111,
+            "longitude": 26.19,
+            "latitude": 50.78,
             "magnitude": 4.01,
             "b_v": -0.1,
             "letter": "phi",
@@ -3813,8 +3815,8 @@ let starsByConstellation = {
             "bsNo": "496"
         },
         {
-            "longitude": 47.585,
-            "latitude": 49.67861111111111,
+            "longitude": 47.59,
+            "latitude": 49.68,
             "magnitude": 4.05,
             "b_v": 0.6,
             "letter": "iota",
@@ -3823,8 +3825,8 @@ let starsByConstellation = {
             "bsNo": "937"
         },
         {
-            "longitude": 41.35125,
-            "latitude": 49.30138888888889,
+            "longitude": 41.35,
+            "latitude": 49.3,
             "magnitude": 4.1,
             "b_v": 0.51,
             "letter": "theta",
@@ -3833,8 +3835,8 @@ let starsByConstellation = {
             "bsNo": "799"
         },
         {
-            "longitude": 64.0475,
-            "latitude": 48.452222222222225,
+            "longitude": 64.05,
+            "latitude": 48.45,
             "magnitude": 4.12,
             "b_v": 0.94,
             "letter": "mu",
@@ -3843,8 +3845,8 @@ let starsByConstellation = {
             "bsNo": "1303"
         },
         {
-            "longitude": 42.92375,
-            "latitude": 38.38972222222222,
+            "longitude": 42.92,
+            "latitude": 38.39,
             "magnitude": 4.22,
             "b_v": 0.34,
             "constell": "Per",
@@ -3852,8 +3854,8 @@ let starsByConstellation = {
             "bsNo": "840"
         },
         {
-            "longitude": 61.97375,
-            "latitude": 50.39722222222222,
+            "longitude": 61.97,
+            "latitude": 50.4,
             "magnitude": 4.25,
             "b_v": -0.01,
             "letter": "lambda",
@@ -3862,8 +3864,8 @@ let starsByConstellation = {
             "bsNo": "1261"
         },
         {
-            "longitude": 69.47666666666667,
-            "latitude": 41.299166666666665,
+            "longitude": 69.48,
+            "latitude": 41.3,
             "magnitude": 4.25,
             "b_v": 1.17,
             "constell": "Per",
@@ -3871,8 +3873,8 @@ let starsByConstellation = {
             "bsNo": "1454"
         },
         {
-            "longitude": 54.43541666666667,
-            "latitude": 48.24944444444444,
+            "longitude": 54.44,
+            "latitude": 48.25,
             "magnitude": 4.32,
             "b_v": -0.06,
             "letter": "psi",
@@ -3881,8 +3883,8 @@ let starsByConstellation = {
             "bsNo": "1087"
         },
         {
-            "longitude": 52.954166666666666,
-            "latitude": 48.05416666666667,
+            "longitude": 52.95,
+            "latitude": 48.05,
             "magnitude": 4.36,
             "b_v": 1.37,
             "letter": "sigma",
@@ -3891,8 +3893,8 @@ let starsByConstellation = {
             "bsNo": "1052"
         },
         {
-            "longitude": 65.38791666666667,
-            "latitude": 34.6075,
+            "longitude": 65.39,
+            "latitude": 34.61,
             "magnitude": 4.93,
             "b_v": 0.95,
             "constell": "Per",
@@ -3900,8 +3902,8 @@ let starsByConstellation = {
             "bsNo": "1343"
         },
         {
-            "longitude": 45.03791666666667,
-            "latitude": 35.25222222222222,
+            "longitude": 45.04,
+            "latitude": 35.25,
             "magnitude": 4.94,
             "b_v": 1.24,
             "constell": "Per",
@@ -3910,7 +3912,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 30.87,
-            "latitude": 54.57138888888889,
+            "latitude": 54.57,
             "magnitude": 4.99,
             "b_v": -0.07,
             "constell": "Per",
@@ -3918,8 +3920,8 @@ let starsByConstellation = {
             "bsNo": "590"
         },
         {
-            "longitude": 49.97125,
-            "latitude": 50.285,
+            "longitude": 49.97,
+            "latitude": 50.29,
             "magnitude": 5.16,
             "b_v": -0.07,
             "constell": "Per",
@@ -3927,8 +3929,8 @@ let starsByConstellation = {
             "bsNo": "987"
         },
         {
-            "longitude": 41.30833333333333,
-            "latitude": 44.37027777777778,
+            "longitude": 41.31,
+            "latitude": 44.37,
             "magnitude": 5.43,
             "b_v": 0.9,
             "constell": "Per",
@@ -3938,8 +3940,8 @@ let starsByConstellation = {
     ],
     "Tri": [
         {
-            "longitude": 32.64791666666667,
-            "latitude": 35.06916666666667,
+            "longitude": 32.65,
+            "latitude": 35.07,
             "magnitude": 3,
             "b_v": 0.14,
             "letter": "beta",
@@ -3948,8 +3950,8 @@ let starsByConstellation = {
             "bsNo": "622"
         },
         {
-            "longitude": 28.52125,
-            "latitude": 29.66333333333333,
+            "longitude": 28.52,
+            "latitude": 29.66,
             "magnitude": 3.42,
             "b_v": 0.49,
             "letter": "alpha",
@@ -3959,7 +3961,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 34.59,
-            "latitude": 33.92722222222222,
+            "latitude": 33.93,
             "magnitude": 4.03,
             "b_v": 0.02,
             "letter": "gamma",
@@ -3968,8 +3970,8 @@ let starsByConstellation = {
             "bsNo": "664"
         },
         {
-            "longitude": 38.29416666666667,
-            "latitude": 36.223888888888894,
+            "longitude": 38.29,
+            "latitude": 36.22,
             "magnitude": 5.15,
             "b_v": 1.47,
             "constell": "Tri",
@@ -3977,8 +3979,8 @@ let starsByConstellation = {
             "bsNo": "736"
         },
         {
-            "longitude": 37.299166666666665,
-            "latitude": 29.746666666666666,
+            "longitude": 37.3,
+            "latitude": 29.75,
             "magnitude": 5.29,
             "b_v": 0.31,
             "constell": "Tri",
@@ -3988,8 +3990,8 @@ let starsByConstellation = {
     ],
     "Ari": [
         {
-            "longitude": 32.04083333333333,
-            "latitude": 23.544444444444448,
+            "longitude": 32.04,
+            "latitude": 23.54,
             "magnitude": 2.01,
             "b_v": 1.15,
             "letter": "alpha",
@@ -3998,8 +4000,8 @@ let starsByConstellation = {
             "bsNo": "617"
         },
         {
-            "longitude": 28.9025,
-            "latitude": 20.892777777777777,
+            "longitude": 28.9,
+            "latitude": 20.89,
             "magnitude": 2.64,
             "b_v": 0.17,
             "letter": "beta",
@@ -4008,8 +4010,8 @@ let starsByConstellation = {
             "bsNo": "553"
         },
         {
-            "longitude": 42.754583333333336,
-            "latitude": 27.331666666666667,
+            "longitude": 42.75,
+            "latitude": 27.33,
             "magnitude": 3.61,
             "b_v": -0.1,
             "constell": "Ari",
@@ -4017,8 +4019,8 @@ let starsByConstellation = {
             "bsNo": "838"
         },
         {
-            "longitude": 48.15833333333333,
-            "latitude": 19.791666666666668,
+            "longitude": 48.16,
+            "latitude": 19.79,
             "magnitude": 4.35,
             "b_v": 1.03,
             "letter": "delta",
@@ -4027,8 +4029,8 @@ let starsByConstellation = {
             "bsNo": "951"
         },
         {
-            "longitude": 41.12083333333333,
-            "latitude": 27.780555555555555,
+            "longitude": 41.12,
+            "latitude": 27.78,
             "magnitude": 4.65,
             "b_v": -0.12,
             "constell": "Ari",
@@ -4036,8 +4038,8 @@ let starsByConstellation = {
             "bsNo": "801"
         },
         {
-            "longitude": 48.977916666666665,
-            "latitude": 21.108055555555556,
+            "longitude": 48.98,
+            "latitude": 21.11,
             "magnitude": 4.87,
             "b_v": -0.01,
             "letter": "zeta",
@@ -4047,7 +4049,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 50.56,
-            "latitude": 21.20888888888889,
+            "latitude": 21.21,
             "magnitude": 5.27,
             "b_v": -0.07,
             "letter": "tau",
@@ -4056,8 +4058,8 @@ let starsByConstellation = {
             "bsNo": "1005"
         },
         {
-            "longitude": 39.95333333333333,
-            "latitude": 22.03611111111111,
+            "longitude": 39.95,
+            "latitude": 22.04,
             "magnitude": 5.45,
             "b_v": 0.17,
             "letter": "nu",
@@ -4066,8 +4068,8 @@ let starsByConstellation = {
             "bsNo": "773"
         },
         {
-            "longitude": 43.11541666666667,
-            "latitude": 15.153333333333334,
+            "longitude": 43.12,
+            "latitude": 15.15,
             "magnitude": 5.52,
             "b_v": -0.1,
             "letter": "sigma",
@@ -4078,8 +4080,8 @@ let starsByConstellation = {
     ],
     "For": [
         {
-            "longitude": 48.205,
-            "latitude": -28.919722222222223,
+            "longitude": 48.21,
+            "latitude": -28.92,
             "magnitude": 3.8,
             "b_v": 0.54,
             "letter": "alpha",
@@ -4088,8 +4090,8 @@ let starsByConstellation = {
             "bsNo": "963"
         },
         {
-            "longitude": 42.45583333333333,
-            "latitude": -32.33305555555556,
+            "longitude": 42.46,
+            "latitude": -32.33,
             "magnitude": 4.45,
             "b_v": 0.98,
             "letter": "beta",
@@ -4098,8 +4100,8 @@ let starsByConstellation = {
             "bsNo": "841"
         },
         {
-            "longitude": 31.31875,
-            "latitude": -29.21333333333333,
+            "longitude": 31.32,
+            "latitude": -29.21,
             "magnitude": 4.68,
             "b_v": -0.16,
             "letter": "nu",
@@ -4108,8 +4110,8 @@ let starsByConstellation = {
             "bsNo": "612"
         },
         {
-            "longitude": 55.73625,
-            "latitude": -31.883333333333333,
+            "longitude": 55.74,
+            "latitude": -31.88,
             "magnitude": 4.99,
             "b_v": -0.16,
             "letter": "delta",
@@ -4118,8 +4120,8 @@ let starsByConstellation = {
             "bsNo": "1134"
         },
         {
-            "longitude": 35.83583333333333,
-            "latitude": -23.737222222222222,
+            "longitude": 35.84,
+            "latitude": -23.74,
             "magnitude": 5.19,
             "b_v": 0.61,
             "letter": "kappa",
@@ -4128,8 +4130,8 @@ let starsByConstellation = {
             "bsNo": "695"
         },
         {
-            "longitude": 33.419583333333335,
-            "latitude": -30.6425,
+            "longitude": 33.42,
+            "latitude": -30.64,
             "magnitude": 5.27,
             "b_v": -0.01,
             "letter": "mu",
@@ -4140,8 +4142,8 @@ let starsByConstellation = {
     ],
     "Hor": [
         {
-            "longitude": 63.645833333333336,
-            "latitude": -42.25194444444445,
+            "longitude": 63.65,
+            "latitude": -42.25,
             "magnitude": 3.85,
             "b_v": 1.09,
             "letter": "alpha",
@@ -4150,8 +4152,8 @@ let starsByConstellation = {
             "bsNo": "1326"
         },
         {
-            "longitude": 46.007083333333334,
-            "latitude": -59.67027777777778,
+            "longitude": 46.01,
+            "latitude": -59.67,
             "magnitude": 5.12,
             "b_v": 0.35,
             "letter": "mu",
@@ -4160,8 +4162,8 @@ let starsByConstellation = {
             "bsNo": "934"
         },
         {
-            "longitude": 40.30125,
-            "latitude": -54.47555555555556,
+            "longitude": 40.3,
+            "latitude": -54.48,
             "magnitude": 5.21,
             "b_v": 0.41,
             "letter": "zeta",
@@ -4170,8 +4172,8 @@ let starsByConstellation = {
             "bsNo": "802"
         },
         {
-            "longitude": 36.34708333333333,
-            "latitude": -60.23416666666667,
+            "longitude": 36.35,
+            "latitude": -60.23,
             "magnitude": 5.36,
             "b_v": 0.4,
             "letter": "lambda",
@@ -4180,8 +4182,8 @@ let starsByConstellation = {
             "bsNo": "714"
         },
         {
-            "longitude": 48.249583333333334,
-            "latitude": -57.25666666666667,
+            "longitude": 48.25,
+            "latitude": -57.26,
             "magnitude": 5.71,
             "b_v": 2.42,
             "letter": "TW",
@@ -4190,8 +4192,8 @@ let starsByConstellation = {
             "bsNo": "977"
         },
         {
-            "longitude": 43.61541666666667,
-            "latitude": -49.81888888888889,
+            "longitude": 43.62,
+            "latitude": -49.82,
             "magnitude": 7.22,
             "b_v": 1.04,
             "letter": "R",
@@ -4202,147 +4204,161 @@ let starsByConstellation = {
     ],
     "UMi": [
         {
-            "longitude": 43.403333333333336,
-            "latitude": 89.33805555555556,
+            "longitude": 43.4,
+            "latitude": 89.34,
             "magnitude": 1.97,
             "b_v": 0.64,
             "letter": "alpha",
             "constell": "UMi",
             "desigNo": "1",
-            "bsNo": "424"
+            "bsNo": "424",
+			"labelAngle": - 120,
         },
         {
-            "longitude": 222.66791666666666,
-            "latitude": 74.08388888888888,
+            "longitude": 222.67,
+            "latitude": 74.08,
             "magnitude": 2.07,
             "b_v": 1.47,
             "letter": "beta",
             "constell": "UMi",
             "desigNo": "7",
-            "bsNo": "5563"
+            "bsNo": "5563",
+			"labelAngle": -40,
         },
         {
-            "longitude": 230.17833333333334,
-            "latitude": 71.77166666666666,
+            "longitude": 230.18,
+            "latitude": 71.77,
             "magnitude": 3,
             "b_v": 0.06,
             "letter": "gamma",
             "constell": "UMi",
             "desigNo": "13",
-            "bsNo": "5735"
+            "bsNo": "5735",
+			"labelAngle": - 90,
         },
         {
-            "longitude": 251.05916666666667,
-            "latitude": 82.00611111111111,
+            "longitude": 251.06,
+            "latitude": 82.01,
             "magnitude": 4.21,
             "b_v": 0.9,
             "letter": "epsilon",
             "constell": "UMi",
             "desigNo": "22",
-            "bsNo": "6322"
+            "bsNo": "6322",
+			"labelAngle": 180,
         },
         {
-            "longitude": 216.87708333333333,
-            "latitude": 75.61805555555554,
+            "longitude": 216.88,
+            "latitude": 75.62,
             "magnitude": 4.25,
             "b_v": 1.43,
             "constell": "UMi",
             "desigNo": "5",
-            "bsNo": "5430"
+            "bsNo": "5430",
+			"labelAngle": 0,
         },
         {
-            "longitude": 235.86708333333334,
+            "longitude": 235.87,
             "latitude": 77.74,
             "magnitude": 4.29,
             "b_v": 0.04,
             "letter": "zeta",
             "constell": "UMi",
             "desigNo": "16",
-            "bsNo": "5903"
+            "bsNo": "5903",
+			"labelAngle": 80,
         },
         {
-            "longitude": 261.66333333333336,
-            "latitude": 86.57388888888889,
+            "longitude": 261.66,
+            "latitude": 86.57,
             "magnitude": 4.35,
             "b_v": 0.02,
             "letter": "delta",
             "constell": "UMi",
             "desigNo": "23",
-            "bsNo": "6789"
+            "bsNo": "6789",
+			"labelAngle": 180,
         },
         {
-            "longitude": 224.46666666666667,
-            "latitude": 65.86305555555555,
+            "longitude": 224.47,
+            "latitude": 65.86,
             "magnitude": 4.63,
             "b_v": 1.59,
             "letter": "RR",
             "constell": "UMi",
             "desigNo": "",
-            "bsNo": "5589"
+            "bsNo": "5589",
+			"labelAngle": - 40,
         },
         {
-            "longitude": 212.20125,
-            "latitude": 77.46527777777779,
+            "longitude": 212.2,
+            "latitude": 77.47,
             "magnitude": 4.8,
             "b_v": 1.37,
             "constell": "UMi",
             "desigNo": "4",
-            "bsNo": "5321"
+            "bsNo": "5321",
+			"labelAngle": 0,
         },
         {
-            "longitude": 244.25333333333333,
-            "latitude": 75.71444444444445,
+            "longitude": 244.25,
+            "latitude": 75.71,
             "magnitude": 4.95,
             "b_v": 0.39,
             "letter": "eta",
             "constell": "UMi",
             "desigNo": "21",
-            "bsNo": "6116"
+            "bsNo": "6116",
+			"labelAngle": 160,
         },
         {
-            "longitude": 242.58708333333334,
-            "latitude": 75.83277777777778,
+            "longitude": 242.59,
+            "latitude": 75.83,
             "magnitude": 5.48,
             "b_v": -0.09,
             "constell": "UMi",
             "desigNo": "19",
-            "bsNo": "6079"
+            "bsNo": "6079",
+			"labelAngle": 20,
         }
     ],
     "Tau": [
         {
-            "longitude": 69.23166666666667,
-            "latitude": 16.543055555555558,
+            "longitude": 69.23,
+            "latitude": 16.54,
             "magnitude": 0.87,
             "b_v": 1.54,
             "letter": "alpha",
+			"labelAngle": 180,
             "constell": "Tau",
             "desigNo": "87",
             "bsNo": "1457"
         },
         {
             "longitude": 81.85,
-            "latitude": 28.620555555555555,
+            "latitude": 28.62,
             "magnitude": 1.65,
             "b_v": -0.13,
             "letter": "beta",
+			"labelAngle": 150,
             "constell": "Tau",
             "desigNo": "112",
             "bsNo": "1791"
         },
         {
-            "longitude": 57.132083333333334,
-            "latitude": 24.158055555555553,
+            "longitude": 57.13,
+            "latitude": 24.16,
             "magnitude": 2.85,
             "b_v": -0.09,
             "letter": "eta",
+			"labelAngle": - 110,
             "constell": "Tau",
             "desigNo": "25",
             "bsNo": "1165"
         },
         {
-            "longitude": 84.67291666666667,
-            "latitude": 21.151666666666664,
+            "longitude": 84.67,
+            "latitude": 21.15,
             "magnitude": 2.97,
             "b_v": -0.15,
             "letter": "zeta",
@@ -4351,18 +4367,19 @@ let starsByConstellation = {
             "bsNo": "1910"
         },
         {
-            "longitude": 67.41583333333334,
-            "latitude": 15.908333333333333,
+            "longitude": 67.42,
+            "latitude": 15.91,
             "magnitude": 3.4,
             "b_v": 0.18,
             "letter": "theta^2",
+			"labelAngle": - 110,
             "constell": "Tau",
             "desigNo": "78",
             "bsNo": "1412"
         },
         {
-            "longitude": 60.41291666666667,
-            "latitude": 12.538611111111111,
+            "longitude": 60.41,
+            "latitude": 12.54,
             "magnitude": 3.41,
             "b_v": -0.1,
             "letter": "lambda",
@@ -4371,18 +4388,19 @@ let starsByConstellation = {
             "bsNo": "1239"
         },
         {
-            "longitude": 67.41041666666666,
-            "latitude": 19.217777777777776,
+            "longitude": 67.41,
+            "latitude": 19.22,
             "magnitude": 3.53,
             "b_v": 1.01,
             "letter": "epsilon",
+			"labelAngle": 30,
             "constell": "Tau",
             "desigNo": "74",
             "bsNo": "1409"
         },
         {
-            "longitude": 51.439166666666665,
-            "latitude": 9.089444444444444,
+            "longitude": 51.44,
+            "latitude": 9.09,
             "magnitude": 3.61,
             "b_v": 0.89,
             "letter": "omicron",
@@ -4391,36 +4409,39 @@ let starsByConstellation = {
             "bsNo": "1030"
         },
         {
-            "longitude": 57.55166666666667,
-            "latitude": 24.105555555555558,
+            "longitude": 57.55,
+            "latitude": 24.11,
             "magnitude": 3.62,
             "b_v": -0.07,
             "constell": "Tau",
             "desigNo": "27",
+			"labelAngle": 135,
             "bsNo": "1178"
         },
         {
-            "longitude": 65.19791666666667,
-            "latitude": 15.66861111111111,
+            "longitude": 65.2,
+            "latitude": 15.67,
             "magnitude": 3.65,
             "b_v": 0.98,
             "letter": "gamma",
+			"labelAngle": - 80,
             "constell": "Tau",
             "desigNo": "54",
             "bsNo": "1346"
         },
         {
-            "longitude": 56.47958333333333,
-            "latitude": 24.16722222222222,
+            "longitude": 56.48,
+            "latitude": 24.17,
             "magnitude": 3.72,
             "b_v": -0.11,
             "constell": "Tau",
             "desigNo": "17",
+			"labelAngle": - 50,
             "bsNo": "1142"
         },
         {
             "longitude": 52.03,
-            "latitude": 9.7925,
+            "latitude": 9.79,
             "magnitude": 3.73,
             "b_v": -0.08,
             "letter": "xi",
@@ -4429,18 +4450,19 @@ let starsByConstellation = {
             "bsNo": "1038"
         },
         {
-            "longitude": 65.98666666666666,
-            "latitude": 17.58222222222222,
+            "longitude": 65.99,
+            "latitude": 17.58,
             "magnitude": 3.77,
             "b_v": 0.98,
             "letter": "delta",
+			"labelAngle": 20,
             "constell": "Tau",
             "desigNo": "61",
             "bsNo": "1373"
         },
         {
-            "longitude": 67.39416666666666,
-            "latitude": 15.999722222222221,
+            "longitude": 67.39,
+            "latitude": 16,
             "magnitude": 3.84,
             "b_v": 0.95,
             "letter": "theta^1",
@@ -4449,8 +4471,8 @@ let starsByConstellation = {
             "bsNo": "1411"
         },
         {
-            "longitude": 56.71791666666667,
-            "latitude": 24.421111111111113,
+            "longitude": 56.72,
+            "latitude": 24.42,
             "magnitude": 3.87,
             "b_v": -0.06,
             "constell": "Tau",
@@ -4458,8 +4480,8 @@ let starsByConstellation = {
             "bsNo": "1149"
         },
         {
-            "longitude": 61.0225,
-            "latitude": 6.036666666666666,
+            "longitude": 61.02,
+            "latitude": 6.04,
             "magnitude": 3.91,
             "b_v": 0.03,
             "letter": "nu",
@@ -4468,8 +4490,8 @@ let starsByConstellation = {
             "bsNo": "1251"
         },
         {
-            "longitude": 52.96041666666667,
-            "latitude": 12.995555555555555,
+            "longitude": 52.96,
+            "latitude": 13,
             "magnitude": 4.14,
             "b_v": 1.11,
             "constell": "Tau",
@@ -4477,8 +4499,8 @@ let starsByConstellation = {
             "bsNo": "1066"
         },
         {
-            "longitude": 56.842083333333335,
-            "latitude": 24.001666666666665,
+            "longitude": 56.84,
+            "latitude": 24,
             "magnitude": 4.14,
             "b_v": -0.05,
             "letter": "v971",
@@ -4487,8 +4509,8 @@ let starsByConstellation = {
             "bsNo": "1156"
         },
         {
-            "longitude": 66.60375,
-            "latitude": 22.3325,
+            "longitude": 66.6,
+            "latitude": 22.33,
             "magnitude": 4.21,
             "b_v": 0.14,
             "letter": "kappa^1",
@@ -4497,8 +4519,8 @@ let starsByConstellation = {
             "bsNo": "1387"
         },
         {
-            "longitude": 69.15416666666667,
-            "latitude": 10.195277777777777,
+            "longitude": 69.15,
+            "latitude": 10.2,
             "magnitude": 4.25,
             "b_v": 0.18,
             "constell": "Tau",
@@ -4506,8 +4528,8 @@ let starsByConstellation = {
             "bsNo": "1458"
         },
         {
-            "longitude": 64.12166666666667,
-            "latitude": 8.935,
+            "longitude": 64.12,
+            "latitude": 8.94,
             "magnitude": 4.27,
             "b_v": -0.05,
             "letter": "mu",
@@ -4516,8 +4538,8 @@ let starsByConstellation = {
             "bsNo": "1320"
         },
         {
-            "longitude": 69.78458333333333,
-            "latitude": 12.544722222222221,
+            "longitude": 69.78,
+            "latitude": 12.54,
             "magnitude": 4.27,
             "b_v": 0.12,
             "constell": "Tau",
@@ -4525,8 +4547,8 @@ let starsByConstellation = {
             "bsNo": "1473"
         },
         {
-            "longitude": 70.82458333333334,
-            "latitude": 22.989166666666666,
+            "longitude": 70.82,
+            "latitude": 22.99,
             "magnitude": 4.27,
             "b_v": -0.11,
             "letter": "tau",
@@ -4535,8 +4557,8 @@ let starsByConstellation = {
             "bsNo": "1497"
         },
         {
-            "longitude": 66.83958333333334,
-            "latitude": 22.851944444444445,
+            "longitude": 66.84,
+            "latitude": 22.85,
             "magnitude": 4.28,
             "b_v": 0.26,
             "letter": "upsilon",
@@ -4545,8 +4567,8 @@ let starsByConstellation = {
             "bsNo": "1392"
         },
         {
-            "longitude": 54.442083333333336,
-            "latitude": 0.45611111111111113,
+            "longitude": 54.44,
+            "latitude": 0.46,
             "magnitude": 4.29,
             "b_v": 0.58,
             "constell": "Tau",
@@ -4554,27 +4576,29 @@ let starsByConstellation = {
             "bsNo": "1101"
         },
         {
-            "longitude": 56.56333333333333,
-            "latitude": 24.520833333333332,
+            "longitude": 56.56,
+            "latitude": 24.52,
             "magnitude": 4.3,
             "b_v": -0.11,
             "constell": "Tau",
+			"labelAngle": 40,
             "desigNo": "19",
             "bsNo": "1145"
         },
         {
-            "longitude": 66.62625,
-            "latitude": 17.966666666666665,
+            "longitude": 66.63,
+            "latitude": 17.97,
             "magnitude": 4.3,
             "b_v": 0.05,
             "letter": "v776",
+			"labelAngle": 50,
             "constell": "Tau",
             "desigNo": "68",
             "bsNo": "1389"
         },
         {
             "longitude": 83.31,
-            "latitude": 18.605833333333333,
+            "latitude": 18.61,
             "magnitude": 4.32,
             "b_v": 2.06,
             "letter": "CE",
@@ -4583,8 +4607,8 @@ let starsByConstellation = {
             "bsNo": "1845"
         },
         {
-            "longitude": 61.43333333333333,
-            "latitude": 22.128333333333334,
+            "longitude": 61.43,
+            "latitude": 22.13,
             "magnitude": 4.36,
             "b_v": 1.06,
             "constell": "Tau",
@@ -4592,8 +4616,8 @@ let starsByConstellation = {
             "bsNo": "1256"
         },
         {
-            "longitude": 66.83625,
-            "latitude": 15.656666666666666,
+            "longitude": 66.84,
+            "latitude": 15.66,
             "magnitude": 4.48,
             "b_v": 0.26,
             "letter": "v777",
@@ -4602,8 +4626,8 @@ let starsByConstellation = {
             "bsNo": "1394"
         },
         {
-            "longitude": 88.60708333333334,
-            "latitude": 27.614722222222223,
+            "longitude": 88.61,
+            "latitude": 27.61,
             "magnitude": 4.56,
             "b_v": -0.01,
             "constell": "Tau",
@@ -4611,8 +4635,8 @@ let starsByConstellation = {
             "bsNo": "2034"
         },
         {
-            "longitude": 76.03583333333333,
-            "latitude": 21.613611111111112,
+            "longitude": 76.04,
+            "latitude": 21.61,
             "magnitude": 4.62,
             "b_v": 0.16,
             "letter": "iota",
@@ -4621,7 +4645,7 @@ let starsByConstellation = {
             "bsNo": "1620"
         },
         {
-            "longitude": 68.71083333333333,
+            "longitude": 68.71,
             "latitude": 14.88,
             "magnitude": 4.65,
             "b_v": 0.26,
@@ -4632,17 +4656,18 @@ let starsByConstellation = {
         },
         {
             "longitude": 73.1,
-            "latitude": 18.868333333333332,
+            "latitude": 18.87,
             "magnitude": 5.08,
             "b_v": 0.21,
             "letter": "v480",
             "constell": "Tau",
+			"labelAngle": 180,
             "desigNo": "97",
             "bsNo": "1547"
         },
         {
-            "longitude": 56.651666666666664,
-            "latitude": 6.10361111111111,
+            "longitude": 56.65,
+            "latitude": 6.1,
             "magnitude": 5.34,
             "b_v": -0.1,
             "constell": "Tau",
@@ -4650,8 +4675,8 @@ let starsByConstellation = {
             "bsNo": "1153"
         },
         {
-            "longitude": 62.975,
-            "latitude": 26.525277777777777,
+            "longitude": 62.98,
+            "latitude": 26.53,
             "magnitude": 5.39,
             "b_v": 0.35,
             "letter": "IM",
@@ -4660,8 +4685,8 @@ let starsByConstellation = {
             "bsNo": "1287"
         },
         {
-            "longitude": 82.0475,
-            "latitude": 17.97583333333333,
+            "longitude": 82.05,
+            "latitude": 17.98,
             "magnitude": 5.4,
             "b_v": -0.09,
             "constell": "Tau",
@@ -4669,8 +4694,8 @@ let starsByConstellation = {
             "bsNo": "1808"
         },
         {
-            "longitude": 87.11458333333333,
-            "latitude": 17.734166666666667,
+            "longitude": 87.11,
+            "latitude": 17.73,
             "magnitude": 5.47,
             "b_v": 0.3,
             "constell": "Tau",
@@ -4678,8 +4703,8 @@ let starsByConstellation = {
             "bsNo": "1990"
         },
         {
-            "longitude": 62.54708333333333,
-            "latitude": 19.654166666666665,
+            "longitude": 62.55,
+            "latitude": 19.65,
             "magnitude": 5.51,
             "b_v": 1.08,
             "constell": "Tau",
@@ -4687,8 +4712,8 @@ let starsByConstellation = {
             "bsNo": "1283"
         },
         {
-            "longitude": 65.2375,
-            "latitude": 14.07611111111111,
+            "longitude": 65.24,
+            "latitude": 14.08,
             "magnitude": 5.58,
             "b_v": 0.28,
             "letter": "v483",
@@ -4697,8 +4722,8 @@ let starsByConstellation = {
             "bsNo": "1351"
         },
         {
-            "longitude": 66.10583333333334,
-            "latitude": 16.816666666666666,
+            "longitude": 66.11,
+            "latitude": 16.82,
             "magnitude": 5.64,
             "b_v": 0.31,
             "constell": "Tau",
@@ -4706,8 +4731,8 @@ let starsByConstellation = {
             "bsNo": "1376"
         },
         {
-            "longitude": 64.19166666666666,
-            "latitude": 15.443055555555556,
+            "longitude": 64.19,
+            "latitude": 15.44,
             "magnitude": 6.31,
             "b_v": 0.4,
             "constell": "Tau",
@@ -4717,8 +4742,8 @@ let starsByConstellation = {
     ],
     "Ret": [
         {
-            "longitude": 63.663333333333334,
-            "latitude": -62.430277777777775,
+            "longitude": 63.66,
+            "latitude": -62.43,
             "magnitude": 3.33,
             "b_v": 0.92,
             "letter": "alpha",
@@ -4727,8 +4752,8 @@ let starsByConstellation = {
             "bsNo": "1336"
         },
         {
-            "longitude": 56.10583333333334,
-            "latitude": -64.75222222222222,
+            "longitude": 56.11,
+            "latitude": -64.75,
             "magnitude": 3.84,
             "b_v": 1.13,
             "letter": "beta",
@@ -4737,8 +4762,8 @@ let starsByConstellation = {
             "bsNo": "1175"
         },
         {
-            "longitude": 64.19708333333334,
-            "latitude": -59.260555555555555,
+            "longitude": 64.2,
+            "latitude": -59.26,
             "magnitude": 4.44,
             "b_v": 1.08,
             "letter": "epsilon",
@@ -4747,8 +4772,8 @@ let starsByConstellation = {
             "bsNo": "1355"
         },
         {
-            "longitude": 60.22416666666667,
-            "latitude": -62.159166666666664,
+            "longitude": 60.22,
+            "latitude": -62.16,
             "magnitude": 4.5,
             "b_v": 1.5,
             "letter": "gamma",
@@ -4757,8 +4782,8 @@ let starsByConstellation = {
             "bsNo": "1264"
         },
         {
-            "longitude": 59.75666666666667,
-            "latitude": -61.35111111111111,
+            "longitude": 59.76,
+            "latitude": -61.35,
             "magnitude": 4.56,
             "b_v": 1.59,
             "letter": "delta",
@@ -4767,8 +4792,8 @@ let starsByConstellation = {
             "bsNo": "1247"
         },
         {
-            "longitude": 52.42208333333333,
-            "latitude": -62.87638888888889,
+            "longitude": 52.42,
+            "latitude": -62.88,
             "magnitude": 4.71,
             "b_v": 0.41,
             "letter": "kappa",
@@ -4777,8 +4802,8 @@ let starsByConstellation = {
             "bsNo": "1083"
         },
         {
-            "longitude": 65.52041666666666,
-            "latitude": -63.34527777777778,
+            "longitude": 65.52,
+            "latitude": -63.35,
             "magnitude": 5.24,
             "b_v": 0.96,
             "letter": "eta",
@@ -4789,8 +4814,8 @@ let starsByConstellation = {
     ],
     "Cam": [
         {
-            "longitude": 76.24541666666667,
-            "latitude": 60.46555555555556,
+            "longitude": 76.25,
+            "latitude": 60.47,
             "magnitude": 4.03,
             "b_v": 0.92,
             "letter": "beta",
@@ -4799,8 +4824,8 @@ let starsByConstellation = {
             "bsNo": "1603"
         },
         {
-            "longitude": 73.95041666666667,
-            "latitude": 66.36999999999999,
+            "longitude": 73.95,
+            "latitude": 66.37,
             "magnitude": 4.26,
             "b_v": -0.01,
             "letter": "alpha",
@@ -4809,8 +4834,8 @@ let starsByConstellation = {
             "bsNo": "1542"
         },
         {
-            "longitude": 57.78541666666667,
-            "latitude": 65.57805555555555,
+            "longitude": 57.79,
+            "latitude": 65.58,
             "magnitude": 4.39,
             "b_v": 1.87,
             "letter": "BE",
@@ -4819,8 +4844,8 @@ let starsByConstellation = {
             "bsNo": "1155"
         },
         {
-            "longitude": 74.67375,
-            "latitude": 53.778055555555554,
+            "longitude": 74.67,
+            "latitude": 53.78,
             "magnitude": 4.43,
             "b_v": -0.02,
             "constell": "Cam",
@@ -4828,8 +4853,8 @@ let starsByConstellation = {
             "bsNo": "1568"
         },
         {
-            "longitude": 58.05875,
-            "latitude": 71.38388888888889,
+            "longitude": 58.06,
+            "latitude": 71.38,
             "magnitude": 4.59,
             "b_v": 0.06,
             "letter": "gamma",
@@ -4838,8 +4863,8 @@ let starsByConstellation = {
             "bsNo": "1148"
         },
         {
-            "longitude": 55.9225,
-            "latitude": 63.27166666666667,
+            "longitude": 55.92,
+            "latitude": 63.27,
             "magnitude": 5.06,
             "b_v": 1.65,
             "letter": "BD",
@@ -4848,8 +4873,8 @@ let starsByConstellation = {
             "bsNo": "1105"
         },
         {
-            "longitude": 103.89541666666666,
-            "latitude": 68.86527777777778,
+            "longitude": 103.9,
+            "latitude": 68.87,
             "magnitude": 5.11,
             "b_v": -0.11,
             "constell": "Cam",
@@ -4857,8 +4882,8 @@ let starsByConstellation = {
             "bsNo": "2511"
         },
         {
-            "longitude": 72.3675,
-            "latitude": 56.78638888888889,
+            "longitude": 72.37,
+            "latitude": 56.79,
             "magnitude": 5.29,
             "b_v": 0.25,
             "constell": "Cam",
@@ -4866,8 +4891,8 @@ let starsByConstellation = {
             "bsNo": "1511"
         },
         {
-            "longitude": 93.6525,
-            "latitude": 65.7125,
+            "longitude": 93.65,
+            "latitude": 65.71,
             "magnitude": 5.36,
             "b_v": 1.34,
             "constell": "Cam",
@@ -4875,8 +4900,8 @@ let starsByConstellation = {
             "bsNo": "2165"
         },
         {
-            "longitude": 82.95708333333333,
-            "latitude": 63.07944444444445,
+            "longitude": 82.96,
+            "latitude": 63.08,
             "magnitude": 5.43,
             "b_v": 1.7,
             "constell": "Cam",
@@ -4886,8 +4911,8 @@ let starsByConstellation = {
     ],
     "Dor": [
         {
-            "longitude": 68.59416666666667,
-            "latitude": -55.009166666666665,
+            "longitude": 68.59,
+            "latitude": -55.01,
             "magnitude": 3.3,
             "b_v": -0.08,
             "letter": "alpha",
@@ -4896,8 +4921,8 @@ let starsByConstellation = {
             "bsNo": "1465"
         },
         {
-            "longitude": 83.44458333333333,
-            "latitude": -62.478611111111114,
+            "longitude": 83.44,
+            "latitude": -62.48,
             "magnitude": 3.76,
             "b_v": 0.64,
             "letter": "beta",
@@ -4906,8 +4931,8 @@ let starsByConstellation = {
             "bsNo": "1922"
         },
         {
-            "longitude": 64.12166666666667,
-            "latitude": -51.44305555555555,
+            "longitude": 64.12,
+            "latitude": -51.44,
             "magnitude": 4.26,
             "b_v": 0.31,
             "letter": "gamma",
@@ -4916,8 +4941,8 @@ let starsByConstellation = {
             "bsNo": "1338"
         },
         {
-            "longitude": 86.20166666666667,
-            "latitude": -65.72916666666667,
+            "longitude": 86.2,
+            "latitude": -65.73,
             "magnitude": 4.34,
             "b_v": 0.22,
             "letter": "delta",
@@ -4926,8 +4951,8 @@ let starsByConstellation = {
             "bsNo": "2015"
         },
         {
-            "longitude": 76.45333333333333,
-            "latitude": -57.44916666666666,
+            "longitude": 76.45,
+            "latitude": -57.45,
             "magnitude": 4.71,
             "b_v": 0.53,
             "letter": "zeta",
@@ -4936,8 +4961,8 @@ let starsByConstellation = {
             "bsNo": "1674"
         },
         {
-            "longitude": 78.43708333333333,
-            "latitude": -67.16555555555556,
+            "longitude": 78.44,
+            "latitude": -67.17,
             "magnitude": 4.81,
             "b_v": 1.27,
             "letter": "theta",
@@ -4946,8 +4971,8 @@ let starsByConstellation = {
             "bsNo": "1744"
         },
         {
-            "longitude": 92.15625,
-            "latitude": -68.84694444444445,
+            "longitude": 92.16,
+            "latitude": -68.85,
             "magnitude": 5.06,
             "b_v": -0.07,
             "letter": "nu",
@@ -4956,8 +4981,8 @@ let starsByConstellation = {
             "bsNo": "2221"
         },
         {
-            "longitude": 69.24166666666666,
-            "latitude": -62.043055555555554,
+            "longitude": 69.24,
+            "latitude": -62.04,
             "magnitude": 5.59,
             "b_v": 1.5,
             "letter": "R",
@@ -4968,8 +4993,8 @@ let starsByConstellation = {
     ],
     "Cae": [
         {
-            "longitude": 70.28166666666667,
-            "latitude": -41.83111111111111,
+            "longitude": 70.28,
+            "latitude": -41.83,
             "magnitude": 4.44,
             "b_v": 0.34,
             "letter": "alpha",
@@ -4978,8 +5003,8 @@ let starsByConstellation = {
             "bsNo": "1502"
         },
         {
-            "longitude": 70.66958333333334,
-            "latitude": -37.111111111111114,
+            "longitude": 70.67,
+            "latitude": -37.11,
             "magnitude": 5.04,
             "b_v": 0.39,
             "letter": "beta",
@@ -4988,8 +5013,8 @@ let starsByConstellation = {
             "bsNo": "1503"
         },
         {
-            "longitude": 67.84291666666667,
-            "latitude": -44.91694444444444,
+            "longitude": 67.84,
+            "latitude": -44.92,
             "magnitude": 5.07,
             "b_v": -0.19,
             "letter": "delta",
@@ -5000,8 +5025,8 @@ let starsByConstellation = {
     ],
     "Ori": [
         {
-            "longitude": 78.845,
-            "latitude": -8.1825,
+            "longitude": 78.85,
+            "latitude": -8.18,
             "magnitude": 0.18,
             "b_v": -0.03,
             "letter": "beta",
@@ -5011,7 +5036,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 89.03,
-            "latitude": 7.408888888888889,
+            "latitude": 7.41,
             "magnitude": 0.45,
             "b_v": 1.5,
             "letter": "alpha",
@@ -5020,8 +5045,8 @@ let starsByConstellation = {
             "bsNo": "2061"
         },
         {
-            "longitude": 81.5175,
-            "latitude": 6.364166666666667,
+            "longitude": 81.52,
+            "latitude": 6.36,
             "magnitude": 1.64,
             "b_v": -0.22,
             "letter": "gamma",
@@ -5030,8 +5055,8 @@ let starsByConstellation = {
             "bsNo": "1790"
         },
         {
-            "longitude": 84.27541666666667,
-            "latitude": -1.1919444444444445,
+            "longitude": 84.28,
+            "latitude": -1.19,
             "magnitude": 1.69,
             "b_v": -0.18,
             "letter": "epsilon",
@@ -5040,8 +5065,8 @@ let starsByConstellation = {
             "bsNo": "1903"
         },
         {
-            "longitude": 85.41083333333333,
-            "latitude": -1.9344444444444444,
+            "longitude": 85.41,
+            "latitude": -1.93,
             "magnitude": 1.74,
             "b_v": -0.2,
             "letter": "zeta",
@@ -5050,8 +5075,8 @@ let starsByConstellation = {
             "bsNo": "1948"
         },
         {
-            "longitude": 87.14666666666666,
-            "latitude": -9.664722222222222,
+            "longitude": 87.15,
+            "latitude": -9.66,
             "magnitude": 2.07,
             "b_v": -0.17,
             "letter": "kappa",
@@ -5060,8 +5085,8 @@ let starsByConstellation = {
             "bsNo": "2004"
         },
         {
-            "longitude": 83.22541666666666,
-            "latitude": -0.2875,
+            "longitude": 83.23,
+            "latitude": -0.29,
             "magnitude": 2.25,
             "b_v": -0.18,
             "letter": "delta",
@@ -5070,8 +5095,8 @@ let starsByConstellation = {
             "bsNo": "1852"
         },
         {
-            "longitude": 84.0725,
-            "latitude": -5.899722222222222,
+            "longitude": 84.07,
+            "latitude": -5.9,
             "magnitude": 2.75,
             "b_v": -0.21,
             "letter": "iota",
@@ -5080,8 +5105,8 @@ let starsByConstellation = {
             "bsNo": "1899"
         },
         {
-            "longitude": 72.69791666666667,
-            "latitude": 6.990555555555556,
+            "longitude": 72.7,
+            "latitude": 6.99,
             "magnitude": 3.19,
             "b_v": 0.48,
             "letter": "pi^3",
@@ -5090,8 +5115,8 @@ let starsByConstellation = {
             "bsNo": "1543"
         },
         {
-            "longitude": 81.33958333333334,
-            "latitude": -2.3822222222222225,
+            "longitude": 81.34,
+            "latitude": -2.38,
             "magnitude": 3.35,
             "b_v": -0.24,
             "letter": "eta",
@@ -5100,8 +5125,8 @@ let starsByConstellation = {
             "bsNo": "1788"
         },
         {
-            "longitude": 84.02583333333334,
-            "latitude": 9.944444444444445,
+            "longitude": 84.03,
+            "latitude": 9.94,
             "magnitude": 3.39,
             "b_v": -0.16,
             "letter": "lambda",
@@ -5110,8 +5135,8 @@ let starsByConstellation = {
             "bsNo": "1879"
         },
         {
-            "longitude": 79.61416666666666,
-            "latitude": -6.826666666666666,
+            "longitude": 79.61,
+            "latitude": -6.83,
             "magnitude": 3.59,
             "b_v": -0.12,
             "letter": "tau",
@@ -5120,8 +5145,8 @@ let starsByConstellation = {
             "bsNo": "1735"
         },
         {
-            "longitude": 73.035,
-            "latitude": 5.633611111111111,
+            "longitude": 73.04,
+            "latitude": 5.63,
             "magnitude": 3.68,
             "b_v": -0.16,
             "letter": "pi^4",
@@ -5130,8 +5155,8 @@ let starsByConstellation = {
             "bsNo": "1552"
         },
         {
-            "longitude": 73.79125,
-            "latitude": 2.468055555555556,
+            "longitude": 73.79,
+            "latitude": 2.47,
             "magnitude": 3.71,
             "b_v": -0.18,
             "letter": "pi^5",
@@ -5140,8 +5165,8 @@ let starsByConstellation = {
             "bsNo": "1567"
         },
         {
-            "longitude": 84.90625,
-            "latitude": -2.591111111111111,
+            "longitude": 84.91,
+            "latitude": -2.59,
             "magnitude": 3.77,
             "b_v": -0.19,
             "letter": "sigma",
@@ -5150,8 +5175,8 @@ let starsByConstellation = {
             "bsNo": "1931"
         },
         {
-            "longitude": 74.33916666666667,
-            "latitude": 13.540833333333333,
+            "longitude": 74.34,
+            "latitude": 13.54,
             "magnitude": 4.06,
             "b_v": 1.16,
             "letter": "omicron^2",
@@ -5160,8 +5185,8 @@ let starsByConstellation = {
             "bsNo": "1580"
         },
         {
-            "longitude": 84.46708333333333,
-            "latitude": 9.29888888888889,
+            "longitude": 84.47,
+            "latitude": 9.3,
             "magnitude": 4.09,
             "b_v": 0.95,
             "letter": "phi^2",
@@ -5170,8 +5195,8 @@ let starsByConstellation = {
             "bsNo": "1907"
         },
         {
-            "longitude": 90.83666666666667,
-            "latitude": 9.645833333333332,
+            "longitude": 90.84,
+            "latitude": 9.65,
             "magnitude": 4.12,
             "b_v": 0.17,
             "letter": "mu",
@@ -5180,8 +5205,8 @@ let starsByConstellation = {
             "bsNo": "2124"
         },
         {
-            "longitude": 81.19791666666667,
-            "latitude": -7.793333333333333,
+            "longitude": 81.2,
+            "latitude": -7.79,
             "magnitude": 4.13,
             "b_v": 0.94,
             "constell": "Ori",
@@ -5189,8 +5214,8 @@ let starsByConstellation = {
             "bsNo": "1784"
         },
         {
-            "longitude": 82.93041666666667,
-            "latitude": 5.960277777777778,
+            "longitude": 82.93,
+            "latitude": 5.96,
             "magnitude": 4.2,
             "b_v": -0.14,
             "constell": "Ori",
@@ -5198,8 +5223,8 @@ let starsByConstellation = {
             "bsNo": "1839"
         },
         {
-            "longitude": 72.89166666666667,
-            "latitude": 8.928888888888888,
+            "longitude": 72.89,
+            "latitude": 8.93,
             "magnitude": 4.35,
             "b_v": 0.01,
             "letter": "pi^2",
@@ -5208,7 +5233,7 @@ let starsByConstellation = {
             "bsNo": "1544"
         },
         {
-            "longitude": 83.94541666666667,
+            "longitude": 83.95,
             "latitude": 9.5,
             "magnitude": 4.39,
             "b_v": -0.16,
@@ -5218,8 +5243,8 @@ let starsByConstellation = {
             "bsNo": "1876"
         },
         {
-            "longitude": 88.855,
-            "latitude": 20.27777777777778,
+            "longitude": 88.86,
+            "latitude": 20.28,
             "magnitude": 4.39,
             "b_v": 0.59,
             "letter": "chi^1",
@@ -5228,8 +5253,8 @@ let starsByConstellation = {
             "bsNo": "2047"
         },
         {
-            "longitude": 92.14291666666666,
-            "latitude": 14.765,
+            "longitude": 92.14,
+            "latitude": 14.77,
             "magnitude": 4.42,
             "b_v": -0.16,
             "letter": "nu",
@@ -5238,8 +5263,8 @@ let starsByConstellation = {
             "bsNo": "2159"
         },
         {
-            "longitude": 93.23375,
-            "latitude": 14.203333333333333,
+            "longitude": 93.23,
+            "latitude": 14.2,
             "magnitude": 4.45,
             "b_v": -0.18,
             "letter": "xi",
@@ -5248,8 +5273,8 @@ let starsByConstellation = {
             "bsNo": "2199"
         },
         {
-            "longitude": 78.55166666666666,
-            "latitude": 2.8808333333333334,
+            "longitude": 78.55,
+            "latitude": 2.88,
             "magnitude": 4.46,
             "b_v": 1.17,
             "letter": "rho",
@@ -5258,8 +5283,8 @@ let starsByConstellation = {
             "bsNo": "1698"
         },
         {
-            "longitude": 74.86416666666666,
-            "latitude": 1.7397222222222224,
+            "longitude": 74.86,
+            "latitude": 1.74,
             "magnitude": 4.47,
             "b_v": 1.37,
             "letter": "pi^6",
@@ -5269,7 +5294,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 91.24,
-            "latitude": 20.136666666666667,
+            "latitude": 20.14,
             "magnitude": 4.64,
             "b_v": 0.24,
             "letter": "chi^2",
@@ -5278,8 +5303,8 @@ let starsByConstellation = {
             "bsNo": "2135"
         },
         {
-            "longitude": 76.3925,
-            "latitude": 15.426944444444445,
+            "longitude": 76.39,
+            "latitude": 15.43,
             "magnitude": 4.65,
             "b_v": -0.06,
             "letter": "v1032",
@@ -5288,8 +5313,8 @@ let starsByConstellation = {
             "bsNo": "1638"
         },
         {
-            "longitude": 73.38125,
-            "latitude": 14.278333333333334,
+            "longitude": 73.38,
+            "latitude": 14.28,
             "magnitude": 4.71,
             "b_v": 1.77,
             "letter": "omicron^1",
@@ -5298,8 +5323,8 @@ let starsByConstellation = {
             "bsNo": "1556"
         },
         {
-            "longitude": 80.66416666666667,
-            "latitude": -0.3663888888888889,
+            "longitude": 80.66,
+            "latitude": -0.37,
             "magnitude": 4.72,
             "b_v": -0.17,
             "constell": "Ori",
@@ -5307,8 +5332,8 @@ let starsByConstellation = {
             "bsNo": "1765"
         },
         {
-            "longitude": 94.35666666666667,
-            "latitude": 12.265833333333333,
+            "longitude": 94.36,
+            "latitude": 12.27,
             "magnitude": 5.04,
             "b_v": 0.43,
             "constell": "Ori",
@@ -5316,8 +5341,8 @@ let starsByConstellation = {
             "bsNo": "2241"
         },
         {
-            "longitude": 89.93166666666667,
-            "latitude": 0.5533333333333333,
+            "longitude": 89.93,
+            "latitude": 0.55,
             "magnitude": 5.21,
             "b_v": 0.01,
             "constell": "Ori",
@@ -5325,8 +5350,8 @@ let starsByConstellation = {
             "bsNo": "2103"
         },
         {
-            "longitude": 77.57291666666667,
-            "latitude": 9.850833333333332,
+            "longitude": 77.57,
+            "latitude": 9.85,
             "magnitude": 5.43,
             "b_v": 0.25,
             "constell": "Ori",
@@ -5334,8 +5359,8 @@ let starsByConstellation = {
             "bsNo": "1672"
         },
         {
-            "longitude": 84.05791666666667,
-            "latitude": -4.483888888888889,
+            "longitude": 84.06,
+            "latitude": -4.48,
             "magnitude": 6.57,
             "b_v": -0.14,
             "letter": "v1046",
@@ -5346,8 +5371,8 @@ let starsByConstellation = {
     ],
     "Men": [
         {
-            "longitude": 92.42958333333333,
-            "latitude": -74.75833333333334,
+            "longitude": 92.43,
+            "latitude": -74.76,
             "magnitude": 5.08,
             "b_v": 0.71,
             "letter": "alpha",
@@ -5356,8 +5381,8 @@ let starsByConstellation = {
             "bsNo": "2261"
         },
         {
-            "longitude": 82.80041666666666,
-            "latitude": -76.3275,
+            "longitude": 82.8,
+            "latitude": -76.33,
             "magnitude": 5.18,
             "b_v": 1.13,
             "letter": "gamma",
@@ -5366,8 +5391,8 @@ let starsByConstellation = {
             "bsNo": "1953"
         },
         {
-            "longitude": 73.67416666666666,
-            "latitude": -74.90916666666668,
+            "longitude": 73.67,
+            "latitude": -74.91,
             "magnitude": 5.47,
             "b_v": 1.52,
             "letter": "eta",
@@ -5378,8 +5403,8 @@ let starsByConstellation = {
     ],
     "Aur": [
         {
-            "longitude": 79.49625,
-            "latitude": 46.013888888888886,
+            "longitude": 79.5,
+            "latitude": 46.01,
             "magnitude": 0.08,
             "b_v": 0.8,
             "letter": "alpha",
@@ -5388,8 +5413,8 @@ let starsByConstellation = {
             "bsNo": "1708"
         },
         {
-            "longitude": 90.20333333333333,
-            "latitude": 44.947222222222216,
+            "longitude": 90.2,
+            "latitude": 44.95,
             "magnitude": 1.9,
             "b_v": 0.08,
             "letter": "beta",
@@ -5398,8 +5423,8 @@ let starsByConstellation = {
             "bsNo": "2088"
         },
         {
-            "longitude": 90.22875,
-            "latitude": 37.21222222222222,
+            "longitude": 90.23,
+            "latitude": 37.21,
             "magnitude": 2.65,
             "b_v": -0.08,
             "letter": "theta",
@@ -5408,8 +5433,8 @@ let starsByConstellation = {
             "bsNo": "2095"
         },
         {
-            "longitude": 74.53416666666666,
-            "latitude": 33.19222222222222,
+            "longitude": 74.53,
+            "latitude": 33.19,
             "magnitude": 2.69,
             "b_v": 1.49,
             "letter": "iota",
@@ -5418,8 +5443,8 @@ let starsByConstellation = {
             "bsNo": "1577"
         },
         {
-            "longitude": 75.80708333333334,
-            "latitude": 43.847500000000004,
+            "longitude": 75.81,
+            "latitude": 43.85,
             "magnitude": 3.03,
             "b_v": 0.54,
             "letter": "epsilon",
@@ -5428,8 +5453,8 @@ let starsByConstellation = {
             "bsNo": "1605"
         },
         {
-            "longitude": 76.93625,
-            "latitude": 41.256388888888885,
+            "longitude": 76.94,
+            "latitude": 41.26,
             "magnitude": 3.18,
             "b_v": -0.15,
             "letter": "eta",
@@ -5438,8 +5463,8 @@ let starsByConstellation = {
             "bsNo": "1641"
         },
         {
-            "longitude": 75.92625,
-            "latitude": 41.099722222222226,
+            "longitude": 75.93,
+            "latitude": 41.1,
             "magnitude": 3.69,
             "b_v": 1.15,
             "letter": "zeta",
@@ -5448,8 +5473,8 @@ let starsByConstellation = {
             "bsNo": "1612"
         },
         {
-            "longitude": 90.24208333333333,
-            "latitude": 54.28388888888889,
+            "longitude": 90.24,
+            "latitude": 54.28,
             "magnitude": 3.72,
             "b_v": 1.01,
             "letter": "delta",
@@ -5458,8 +5483,8 @@ let starsByConstellation = {
             "bsNo": "2077"
         },
         {
-            "longitude": 88.17583333333333,
-            "latitude": 39.151944444444446,
+            "longitude": 88.18,
+            "latitude": 39.15,
             "magnitude": 3.97,
             "b_v": 1.13,
             "letter": "nu",
@@ -5468,8 +5493,8 @@ let starsByConstellation = {
             "bsNo": "2012"
         },
         {
-            "longitude": 90.30875,
-            "latitude": 45.936388888888885,
+            "longitude": 90.31,
+            "latitude": 45.94,
             "magnitude": 4.3,
             "b_v": 1.7,
             "letter": "pi",
@@ -5478,8 +5503,8 @@ let starsByConstellation = {
             "bsNo": "2091"
         },
         {
-            "longitude": 94.12333333333333,
-            "latitude": 29.490000000000002,
+            "longitude": 94.12,
+            "latitude": 29.49,
             "magnitude": 4.32,
             "b_v": 1.02,
             "letter": "kappa",
@@ -5488,8 +5513,8 @@ let starsByConstellation = {
             "bsNo": "2219"
         },
         {
-            "longitude": 80.09375,
-            "latitude": 40.11277777777778,
+            "longitude": 80.09,
+            "latitude": 40.11,
             "magnitude": 4.69,
             "b_v": 0.63,
             "letter": "lambda",
@@ -5498,8 +5523,8 @@ let starsByConstellation = {
             "bsNo": "1729"
         },
         {
-            "longitude": 83.46708333333333,
-            "latitude": 32.20333333333333,
+            "longitude": 83.47,
+            "latitude": 32.2,
             "magnitude": 4.71,
             "b_v": 0.28,
             "letter": "chi",
@@ -5508,8 +5533,8 @@ let starsByConstellation = {
             "bsNo": "1843"
         },
         {
-            "longitude": 78.65708333333333,
-            "latitude": 38.50361111111111,
+            "longitude": 78.66,
+            "latitude": 38.5,
             "magnitude": 4.82,
             "b_v": 0.19,
             "letter": "mu",
@@ -5518,8 +5543,8 @@ let starsByConstellation = {
             "bsNo": "1689"
         },
         {
-            "longitude": 108.21416666666667,
-            "latitude": 39.290277777777774,
+            "longitude": 108.21,
+            "latitude": 39.29,
             "magnitude": 4.91,
             "b_v": 1.45,
             "constell": "Aur",
@@ -5527,8 +5552,8 @@ let starsByConstellation = {
             "bsNo": "2696"
         },
         {
-            "longitude": 96.56125,
-            "latitude": 49.276944444444446,
+            "longitude": 96.56,
+            "latitude": 49.28,
             "magnitude": 4.92,
             "b_v": 1.91,
             "letter": "psi^1",
@@ -5537,8 +5562,8 @@ let starsByConstellation = {
             "bsNo": "2289"
         },
         {
-            "longitude": 89.07875,
-            "latitude": 55.70888888888889,
+            "longitude": 89.08,
+            "latitude": 55.71,
             "magnitude": 4.96,
             "b_v": 0.05,
             "letter": "xi",
@@ -5547,8 +5572,8 @@ let starsByConstellation = {
             "bsNo": "2029"
         },
         {
-            "longitude": 102.24791666666667,
-            "latitude": 48.76916666666666,
+            "longitude": 102.25,
+            "latitude": 48.77,
             "magnitude": 5.22,
             "b_v": 1.13,
             "letter": "psi^6",
@@ -5557,8 +5582,8 @@ let starsByConstellation = {
             "bsNo": "2487"
         },
         {
-            "longitude": 111.3375,
-            "latitude": 40.636944444444445,
+            "longitude": 111.34,
+            "latitude": 40.64,
             "magnitude": 5.23,
             "b_v": 1.25,
             "constell": "Aur",
@@ -5566,8 +5591,8 @@ let starsByConstellation = {
             "bsNo": "2805"
         },
         {
-            "longitude": 101.99958333333333,
-            "latitude": 43.55833333333333,
+            "longitude": 102,
+            "latitude": 43.56,
             "magnitude": 5.24,
             "b_v": 0.58,
             "letter": "psi^5",
@@ -5576,8 +5601,8 @@ let starsByConstellation = {
             "bsNo": "2483"
         },
         {
-            "longitude": 86.81458333333333,
-            "latitude": 49.831944444444446,
+            "longitude": 86.81,
+            "latitude": 49.83,
             "magnitude": 5.46,
             "b_v": 0.03,
             "letter": "omicron",
@@ -5588,8 +5613,8 @@ let starsByConstellation = {
     ],
     "Pic": [
         {
-            "longitude": 102.0925,
-            "latitude": -61.96055555555556,
+            "longitude": 102.09,
+            "latitude": -61.96,
             "magnitude": 3.24,
             "b_v": 0.23,
             "letter": "alpha",
@@ -5598,8 +5623,8 @@ let starsByConstellation = {
             "bsNo": "2550"
         },
         {
-            "longitude": 86.925,
-            "latitude": -51.06083333333333,
+            "longitude": 86.93,
+            "latitude": -51.06,
             "magnitude": 3.85,
             "b_v": 0.17,
             "letter": "beta",
@@ -5608,8 +5633,8 @@ let starsByConstellation = {
             "bsNo": "2020"
         },
         {
-            "longitude": 87.53666666666666,
-            "latitude": -56.16277777777778,
+            "longitude": 87.54,
+            "latitude": -56.16,
             "magnitude": 4.5,
             "b_v": 1.08,
             "letter": "gamma",
@@ -5619,7 +5644,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 92.66,
-            "latitude": -54.973055555555554,
+            "latitude": -54.97,
             "magnitude": 4.72,
             "b_v": -0.23,
             "letter": "delta",
@@ -5628,8 +5653,8 @@ let starsByConstellation = {
             "bsNo": "2212"
         },
         {
-            "longitude": 76.35541666666667,
-            "latitude": -49.55472222222222,
+            "longitude": 76.36,
+            "latitude": -49.55,
             "magnitude": 5.05,
             "b_v": 1.48,
             "letter": "eta^2",
@@ -5639,7 +5664,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 79.95,
-            "latitude": -50.58777777777778,
+            "latitude": -50.59,
             "magnitude": 5.44,
             "b_v": 0.52,
             "letter": "zeta",
@@ -5650,8 +5675,8 @@ let starsByConstellation = {
     ],
     "Lep": [
         {
-            "longitude": 83.37583333333333,
-            "latitude": -17.810833333333335,
+            "longitude": 83.38,
+            "latitude": -17.81,
             "magnitude": 2.58,
             "b_v": 0.21,
             "letter": "alpha",
@@ -5660,8 +5685,8 @@ let starsByConstellation = {
             "bsNo": "1865"
         },
         {
-            "longitude": 82.24916666666667,
-            "latitude": -20.746666666666666,
+            "longitude": 82.25,
+            "latitude": -20.75,
             "magnitude": 2.81,
             "b_v": 0.81,
             "letter": "beta",
@@ -5670,8 +5695,8 @@ let starsByConstellation = {
             "bsNo": "1829"
         },
         {
-            "longitude": 76.55083333333333,
-            "latitude": -22.34861111111111,
+            "longitude": 76.55,
+            "latitude": -22.35,
             "magnitude": 3.19,
             "b_v": 1.46,
             "letter": "epsilon",
@@ -5680,8 +5705,8 @@ let starsByConstellation = {
             "bsNo": "1654"
         },
         {
-            "longitude": 78.42958333333333,
-            "latitude": -16.185833333333335,
+            "longitude": 78.43,
+            "latitude": -16.19,
             "magnitude": 3.29,
             "b_v": -0.11,
             "letter": "mu",
@@ -5690,8 +5715,8 @@ let starsByConstellation = {
             "bsNo": "1702"
         },
         {
-            "longitude": 86.9375,
-            "latitude": -14.816666666666666,
+            "longitude": 86.94,
+            "latitude": -14.82,
             "magnitude": 3.55,
             "b_v": 0.1,
             "letter": "zeta",
@@ -5700,8 +5725,8 @@ let starsByConstellation = {
             "bsNo": "1998"
         },
         {
-            "longitude": 86.29833333333333,
-            "latitude": -22.44361111111111,
+            "longitude": 86.3,
+            "latitude": -22.44,
             "magnitude": 3.59,
             "b_v": 0.48,
             "letter": "gamma",
@@ -5710,8 +5735,8 @@ let starsByConstellation = {
             "bsNo": "1983"
         },
         {
-            "longitude": 89.30083333333333,
-            "latitude": -14.165555555555557,
+            "longitude": 89.3,
+            "latitude": -14.17,
             "magnitude": 3.71,
             "b_v": 0.34,
             "letter": "eta",
@@ -5720,8 +5745,8 @@ let starsByConstellation = {
             "bsNo": "2085"
         },
         {
-            "longitude": 88.01875,
-            "latitude": -20.878611111111113,
+            "longitude": 88.02,
+            "latitude": -20.88,
             "magnitude": 3.76,
             "b_v": 0.98,
             "letter": "delta",
@@ -5730,7 +5755,7 @@ let starsByConstellation = {
             "bsNo": "2035"
         },
         {
-            "longitude": 80.09541666666667,
+            "longitude": 80.1,
             "latitude": -13.16,
             "magnitude": 4.29,
             "b_v": -0.24,
@@ -5741,7 +5766,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 78.51,
-            "latitude": -12.921666666666667,
+            "latitude": -12.92,
             "magnitude": 4.36,
             "b_v": -0.09,
             "letter": "kappa",
@@ -5750,8 +5775,8 @@ let starsByConstellation = {
             "bsNo": "1705"
         },
         {
-            "longitude": 78.27875,
-            "latitude": -11.849444444444446,
+            "longitude": 78.28,
+            "latitude": -11.85,
             "magnitude": 4.45,
             "b_v": -0.1,
             "letter": "iota",
@@ -5760,8 +5785,8 @@ let starsByConstellation = {
             "bsNo": "1696"
         },
         {
-            "longitude": 91.44166666666666,
-            "latitude": -16.486666666666668,
+            "longitude": 91.44,
+            "latitude": -16.49,
             "magnitude": 4.92,
             "b_v": 0.2,
             "letter": "SS",
@@ -5772,8 +5797,8 @@ let starsByConstellation = {
     ],
     "Col": [
         {
-            "longitude": 85.07083333333334,
-            "latitude": -34.06583333333333,
+            "longitude": 85.07,
+            "latitude": -34.07,
             "magnitude": 2.65,
             "b_v": -0.12,
             "letter": "alpha",
@@ -5782,8 +5807,8 @@ let starsByConstellation = {
             "bsNo": "1956"
         },
         {
-            "longitude": 87.89458333333333,
-            "latitude": -35.7625,
+            "longitude": 87.89,
+            "latitude": -35.76,
             "magnitude": 3.12,
             "b_v": 1.15,
             "letter": "beta",
@@ -5792,8 +5817,8 @@ let starsByConstellation = {
             "bsNo": "2040"
         },
         {
-            "longitude": 95.68833333333333,
-            "latitude": -33.44611111111111,
+            "longitude": 95.69,
+            "latitude": -33.45,
             "magnitude": 3.85,
             "b_v": 0.86,
             "letter": "delta",
@@ -5802,8 +5827,8 @@ let starsByConstellation = {
             "bsNo": "2296"
         },
         {
-            "longitude": 82.95875,
-            "latitude": -35.45861111111111,
+            "longitude": 82.96,
+            "latitude": -35.46,
             "magnitude": 3.86,
             "b_v": 1.13,
             "letter": "epsilon",
@@ -5812,8 +5837,8 @@ let starsByConstellation = {
             "bsNo": "1862"
         },
         {
-            "longitude": 89.92083333333333,
-            "latitude": -42.815,
+            "longitude": 89.92,
+            "latitude": -42.81,
             "magnitude": 3.96,
             "b_v": 1.15,
             "letter": "eta",
@@ -5822,8 +5847,8 @@ let starsByConstellation = {
             "bsNo": "2120"
         },
         {
-            "longitude": 89.53958333333334,
-            "latitude": -35.282222222222224,
+            "longitude": 89.54,
+            "latitude": -35.28,
             "magnitude": 4.36,
             "b_v": -0.17,
             "letter": "gamma",
@@ -5832,8 +5857,8 @@ let starsByConstellation = {
             "bsNo": "2106"
         },
         {
-            "longitude": 94.29375,
-            "latitude": -35.14722222222222,
+            "longitude": 94.29,
+            "latitude": -35.15,
             "magnitude": 4.37,
             "b_v": 0.98,
             "letter": "kappa",
@@ -5842,8 +5867,8 @@ let starsByConstellation = {
             "bsNo": "2256"
         },
         {
-            "longitude": 79.52916666666667,
-            "latitude": -34.87888888888889,
+            "longitude": 79.53,
+            "latitude": -34.88,
             "magnitude": 4.81,
             "b_v": 0.99,
             "letter": "omicron",
@@ -5854,8 +5879,8 @@ let starsByConstellation = {
     ],
     "Gem": [
         {
-            "longitude": 116.59625,
-            "latitude": 27.982499999999998,
+            "longitude": 116.6,
+            "latitude": 27.98,
             "magnitude": 1.16,
             "b_v": 0.99,
             "letter": "beta",
@@ -5864,8 +5889,8 @@ let starsByConstellation = {
             "bsNo": "2990"
         },
         {
-            "longitude": 113.9275,
-            "latitude": 31.847777777777775,
+            "longitude": 113.93,
+            "latitude": 31.85,
             "magnitude": 1.58,
             "b_v": 0.03,
             "letter": "alpha^1",
@@ -5874,8 +5899,8 @@ let starsByConstellation = {
             "bsNo": "2891"
         },
         {
-            "longitude": 99.68041666666667,
-            "latitude": 16.38277777777778,
+            "longitude": 99.68,
+            "latitude": 16.38,
             "magnitude": 1.93,
             "b_v": 0,
             "letter": "gamma",
@@ -5884,8 +5909,8 @@ let starsByConstellation = {
             "bsNo": "2421"
         },
         {
-            "longitude": 96.00458333333333,
-            "latitude": 22.503055555555555,
+            "longitude": 96,
+            "latitude": 22.5,
             "magnitude": 2.87,
             "b_v": 1.62,
             "letter": "mu",
@@ -5894,8 +5919,8 @@ let starsByConstellation = {
             "bsNo": "2286"
         },
         {
-            "longitude": 101.25208333333333,
-            "latitude": 25.112222222222222,
+            "longitude": 101.25,
+            "latitude": 25.11,
             "magnitude": 3.06,
             "b_v": 1.38,
             "letter": "epsilon",
@@ -5904,8 +5929,8 @@ let starsByConstellation = {
             "bsNo": "2473"
         },
         {
-            "longitude": 93.98375,
-            "latitude": 22.50027777777778,
+            "longitude": 93.98,
+            "latitude": 22.5,
             "magnitude": 3.31,
             "b_v": 1.6,
             "letter": "eta",
@@ -5914,8 +5939,8 @@ let starsByConstellation = {
             "bsNo": "2216"
         },
         {
-            "longitude": 101.56791666666666,
-            "latitude": 12.875277777777779,
+            "longitude": 101.57,
+            "latitude": 12.88,
             "magnitude": 3.35,
             "b_v": 0.44,
             "letter": "xi",
@@ -5924,8 +5949,8 @@ let starsByConstellation = {
             "bsNo": "2484"
         },
         {
-            "longitude": 110.29166666666667,
-            "latitude": 21.948611111111113,
+            "longitude": 110.29,
+            "latitude": 21.95,
             "magnitude": 3.5,
             "b_v": 0.37,
             "letter": "delta",
@@ -5934,8 +5959,8 @@ let starsByConstellation = {
             "bsNo": "2777"
         },
         {
-            "longitude": 116.37541666666667,
-            "latitude": 24.354722222222225,
+            "longitude": 116.38,
+            "latitude": 24.35,
             "magnitude": 3.57,
             "b_v": 0.93,
             "letter": "kappa",
@@ -5944,8 +5969,8 @@ let starsByConstellation = {
             "bsNo": "2985"
         },
         {
-            "longitude": 109.77458333333334,
-            "latitude": 16.5075,
+            "longitude": 109.77,
+            "latitude": 16.51,
             "magnitude": 3.58,
             "b_v": 0.11,
             "letter": "lambda",
@@ -5954,8 +5979,8 @@ let starsByConstellation = {
             "bsNo": "2763"
         },
         {
-            "longitude": 103.48541666666667,
-            "latitude": 33.93861111111111,
+            "longitude": 103.49,
+            "latitude": 33.94,
             "magnitude": 3.6,
             "b_v": 0.1,
             "letter": "theta",
@@ -5964,8 +5989,8 @@ let starsByConstellation = {
             "bsNo": "2540"
         },
         {
-            "longitude": 111.70291666666667,
-            "latitude": 27.761944444444445,
+            "longitude": 111.7,
+            "latitude": 27.76,
             "magnitude": 3.78,
             "b_v": 1.02,
             "letter": "iota",
@@ -5974,8 +5999,8 @@ let starsByConstellation = {
             "bsNo": "2821"
         },
         {
-            "longitude": 106.28666666666666,
-            "latitude": 20.543055555555558,
+            "longitude": 106.29,
+            "latitude": 20.54,
             "magnitude": 4.01,
             "b_v": 0.9,
             "letter": "zeta",
@@ -5984,8 +6009,8 @@ let starsByConstellation = {
             "bsNo": "2650"
         },
         {
-            "longitude": 114.24958333333333,
-            "latitude": 26.85527777777778,
+            "longitude": 114.25,
+            "latitude": 26.86,
             "magnitude": 4.06,
             "b_v": 1.54,
             "letter": "upsilon",
@@ -5994,8 +6019,8 @@ let starsByConstellation = {
             "bsNo": "2905"
         },
         {
-            "longitude": 97.50041666666667,
-            "latitude": 20.199444444444445,
+            "longitude": 97.5,
+            "latitude": 20.2,
             "magnitude": 4.13,
             "b_v": -0.12,
             "letter": "nu",
@@ -6004,8 +6029,8 @@ let starsByConstellation = {
             "bsNo": "2343"
         },
         {
-            "longitude": 91.29625,
-            "latitude": 23.260833333333334,
+            "longitude": 91.3,
+            "latitude": 23.26,
             "magnitude": 4.16,
             "b_v": 0.84,
             "constell": "Gem",
@@ -6013,8 +6038,8 @@ let starsByConstellation = {
             "bsNo": "2134"
         },
         {
-            "longitude": 112.55875,
-            "latitude": 31.748333333333335,
+            "longitude": 112.56,
+            "latitude": 31.75,
             "magnitude": 4.16,
             "b_v": 0.32,
             "letter": "rho",
@@ -6023,8 +6048,8 @@ let starsByConstellation = {
             "bsNo": "2852"
         },
         {
-            "longitude": 116.10083333333333,
-            "latitude": 28.83972222222222,
+            "longitude": 116.1,
+            "latitude": 28.84,
             "magnitude": 4.23,
             "b_v": 1.12,
             "letter": "sigma",
@@ -6033,8 +6058,8 @@ let starsByConstellation = {
             "bsNo": "2973"
         },
         {
-            "longitude": 108.06291666666667,
-            "latitude": 30.215,
+            "longitude": 108.06,
+            "latitude": 30.22,
             "magnitude": 4.41,
             "b_v": 1.26,
             "letter": "tau",
@@ -6043,8 +6068,8 @@ let starsByConstellation = {
             "bsNo": "2697"
         },
         {
-            "longitude": 101.24375,
-            "latitude": 13.208888888888888,
+            "longitude": 101.24,
+            "latitude": 13.21,
             "magnitude": 4.49,
             "b_v": 1.17,
             "constell": "Gem",
@@ -6052,8 +6077,8 @@ let starsByConstellation = {
             "bsNo": "2478"
         },
         {
-            "longitude": 116.78416666666666,
-            "latitude": 18.46611111111111,
+            "longitude": 116.78,
+            "latitude": 18.47,
             "magnitude": 4.89,
             "b_v": 1.43,
             "constell": "Gem",
@@ -6061,8 +6086,8 @@ let starsByConstellation = {
             "bsNo": "3003"
         },
         {
-            "longitude": 121.1475,
-            "latitude": 27.74388888888889,
+            "longitude": 121.15,
+            "latitude": 27.74,
             "magnitude": 4.94,
             "b_v": 1.13,
             "letter": "chi",
@@ -6071,8 +6096,8 @@ let starsByConstellation = {
             "bsNo": "3149"
         },
         {
-            "longitude": 118.64125,
-            "latitude": 26.719166666666666,
+            "longitude": 118.64,
+            "latitude": 26.72,
             "magnitude": 4.97,
             "b_v": 0.1,
             "letter": "phi",
@@ -6081,8 +6106,8 @@ let starsByConstellation = {
             "bsNo": "3067"
         },
         {
-            "longitude": 108.59375,
-            "latitude": 16.12777777777778,
+            "longitude": 108.59,
+            "latitude": 16.13,
             "magnitude": 5.07,
             "b_v": 1.65,
             "letter": "BQ",
@@ -6091,8 +6116,8 @@ let starsByConstellation = {
             "bsNo": "2717"
         },
         {
-            "longitude": 117.1575,
-            "latitude": 33.37138888888889,
+            "longitude": 117.16,
+            "latitude": 33.37,
             "magnitude": 5.14,
             "b_v": 1.64,
             "letter": "pi",
@@ -6101,8 +6126,8 @@ let starsByConstellation = {
             "bsNo": "3013"
         },
         {
-            "longitude": 105.86958333333334,
-            "latitude": 24.18888888888889,
+            "longitude": 105.87,
+            "latitude": 24.19,
             "magnitude": 5.2,
             "b_v": 0.95,
             "letter": "omega",
@@ -6111,8 +6136,8 @@ let starsByConstellation = {
             "bsNo": "2630"
         },
         {
-            "longitude": 108.37541666666667,
-            "latitude": 24.097777777777775,
+            "longitude": 108.38,
+            "latitude": 24.1,
             "magnitude": 5.85,
             "b_v": 0.4,
             "constell": "Gem",
@@ -6122,8 +6147,8 @@ let starsByConstellation = {
     ],
     "Mon": [
         {
-            "longitude": 115.52083333333333,
-            "latitude": -9.593055555555557,
+            "longitude": 115.52,
+            "latitude": -9.59,
             "magnitude": 3.94,
             "b_v": 1.02,
             "letter": "alpha",
@@ -6132,8 +6157,8 @@ let starsByConstellation = {
             "bsNo": "2970"
         },
         {
-            "longitude": 93.9275,
-            "latitude": -6.2813888888888885,
+            "longitude": 93.93,
+            "latitude": -6.28,
             "magnitude": 3.99,
             "b_v": 1.32,
             "letter": "gamma",
@@ -6142,8 +6167,8 @@ let starsByConstellation = {
             "bsNo": "2227"
         },
         {
-            "longitude": 108.18958333333333,
-            "latitude": -0.5230555555555556,
+            "longitude": 108.19,
+            "latitude": -0.52,
             "magnitude": 4.15,
             "b_v": -0.01,
             "letter": "delta",
@@ -6152,8 +6177,8 @@ let starsByConstellation = {
             "bsNo": "2714"
         },
         {
-            "longitude": 122.36833333333334,
-            "latitude": -3.035833333333333,
+            "longitude": 122.37,
+            "latitude": -3.04,
             "magnitude": 4.36,
             "b_v": 0.97,
             "letter": "zeta",
@@ -6162,8 +6187,8 @@ let starsByConstellation = {
             "bsNo": "3188"
         },
         {
-            "longitude": 96.17375,
-            "latitude": 4.5825,
+            "longitude": 96.17,
+            "latitude": 4.58,
             "magnitude": 4.39,
             "b_v": 0.22,
             "constell": "Mon",
@@ -6171,8 +6196,8 @@ let starsByConstellation = {
             "bsNo": "2298"
         },
         {
-            "longitude": 98.4625,
-            "latitude": 7.318888888888889,
+            "longitude": 98.46,
+            "latitude": 7.32,
             "magnitude": 4.47,
             "b_v": 0.02,
             "constell": "Mon",
@@ -6180,8 +6205,8 @@ let starsByConstellation = {
             "bsNo": "2385"
         },
         {
-            "longitude": 102.19333333333333,
-            "latitude": 2.3916666666666666,
+            "longitude": 102.19,
+            "latitude": 2.39,
             "magnitude": 4.48,
             "b_v": 1.1,
             "constell": "Mon",
@@ -6189,8 +6214,8 @@ let starsByConstellation = {
             "bsNo": "2506"
         },
         {
-            "longitude": 100.48541666666667,
-            "latitude": 9.878333333333334,
+            "longitude": 100.49,
+            "latitude": 9.88,
             "magnitude": 4.66,
             "b_v": -0.23,
             "letter": "S",
@@ -6199,8 +6224,8 @@ let starsByConstellation = {
             "bsNo": "2456"
         },
         {
-            "longitude": 107.77416666666667,
-            "latitude": -4.265555555555555,
+            "longitude": 107.77,
+            "latitude": -4.27,
             "magnitude": 4.91,
             "b_v": 1.02,
             "constell": "Mon",
@@ -6208,8 +6233,8 @@ let starsByConstellation = {
             "bsNo": "2701"
         },
         {
-            "longitude": 120.1525,
-            "latitude": -3.7283333333333335,
+            "longitude": 120.15,
+            "latitude": -3.73,
             "magnitude": 4.93,
             "b_v": 1.21,
             "constell": "Mon",
@@ -6217,8 +6242,8 @@ let starsByConstellation = {
             "bsNo": "3122"
         },
         {
-            "longitude": 97.20583333333333,
-            "latitude": -4.774166666666667,
+            "longitude": 97.21,
+            "latitude": -4.77,
             "magnitude": 5.06,
             "b_v": -0.18,
             "constell": "Mon",
@@ -6226,8 +6251,8 @@ let starsByConstellation = {
             "bsNo": "2344"
         },
         {
-            "longitude": 114.53708333333333,
-            "latitude": -4.151111111111112,
+            "longitude": 114.54,
+            "latitude": -4.15,
             "magnitude": 5.14,
             "b_v": 0.44,
             "constell": "Mon",
@@ -6235,8 +6260,8 @@ let starsByConstellation = {
             "bsNo": "2927"
         },
         {
-            "longitude": 95.13916666666667,
-            "latitude": -7.831388888888888,
+            "longitude": 95.14,
+            "latitude": -7.83,
             "magnitude": 5.27,
             "b_v": -0.18,
             "constell": "Mon",
@@ -6244,8 +6269,8 @@ let starsByConstellation = {
             "bsNo": "2273"
         },
         {
-            "longitude": 102.88708333333334,
-            "latitude": -8.0625,
+            "longitude": 102.89,
+            "latitude": -8.06,
             "magnitude": 6.31,
             "b_v": 0.01,
             "letter": "v592",
@@ -6256,8 +6281,8 @@ let starsByConstellation = {
     ],
     "CMa": [
         {
-            "longitude": 101.47833333333334,
-            "latitude": -16.741666666666667,
+            "longitude": 101.48,
+            "latitude": -16.74,
             "magnitude": -1.44,
             "b_v": 0.01,
             "letter": "alpha",
@@ -6266,8 +6291,8 @@ let starsByConstellation = {
             "bsNo": "2491"
         },
         {
-            "longitude": 104.82833333333333,
-            "latitude": -28.996944444444445,
+            "longitude": 104.83,
+            "latitude": -29,
             "magnitude": 1.5,
             "b_v": -0.21,
             "letter": "epsilon",
@@ -6276,8 +6301,8 @@ let starsByConstellation = {
             "bsNo": "2618"
         },
         {
-            "longitude": 107.27583333333334,
-            "latitude": -26.421944444444446,
+            "longitude": 107.28,
+            "latitude": -26.42,
             "magnitude": 1.83,
             "b_v": 0.67,
             "letter": "delta",
@@ -6286,8 +6311,8 @@ let starsByConstellation = {
             "bsNo": "2693"
         },
         {
-            "longitude": 95.86791666666667,
-            "latitude": -17.965833333333332,
+            "longitude": 95.87,
+            "latitude": -17.97,
             "magnitude": 1.98,
             "b_v": -0.24,
             "letter": "beta",
@@ -6296,8 +6321,8 @@ let starsByConstellation = {
             "bsNo": "2294"
         },
         {
-            "longitude": 111.19708333333334,
-            "latitude": -29.338055555555556,
+            "longitude": 111.2,
+            "latitude": -29.34,
             "magnitude": 2.45,
             "b_v": -0.08,
             "letter": "eta",
@@ -6306,8 +6331,8 @@ let starsByConstellation = {
             "bsNo": "2827"
         },
         {
-            "longitude": 95.24625,
-            "latitude": -30.072222222222223,
+            "longitude": 95.25,
+            "latitude": -30.07,
             "magnitude": 3.02,
             "b_v": -0.16,
             "letter": "zeta",
@@ -6316,8 +6341,8 @@ let starsByConstellation = {
             "bsNo": "2282"
         },
         {
-            "longitude": 105.93875,
-            "latitude": -23.860000000000003,
+            "longitude": 105.94,
+            "latitude": -23.86,
             "magnitude": 3.02,
             "b_v": -0.08,
             "letter": "omicron^2",
@@ -6326,8 +6351,8 @@ let starsByConstellation = {
             "bsNo": "2653"
         },
         {
-            "longitude": 105.60416666666667,
-            "latitude": -27.960833333333333,
+            "longitude": 105.6,
+            "latitude": -27.96,
             "magnitude": 3.49,
             "b_v": 1.73,
             "letter": "sigma",
@@ -6336,8 +6361,8 @@ let starsByConstellation = {
             "bsNo": "2646"
         },
         {
-            "longitude": 102.62375,
-            "latitude": -32.52972222222222,
+            "longitude": 102.62,
+            "latitude": -32.53,
             "magnitude": 3.5,
             "b_v": -0.12,
             "letter": "kappa",
@@ -6346,8 +6371,8 @@ let starsByConstellation = {
             "bsNo": "2538"
         },
         {
-            "longitude": 103.715,
-            "latitude": -24.20722222222222,
+            "longitude": 103.72,
+            "latitude": -24.21,
             "magnitude": 3.89,
             "b_v": 1.74,
             "letter": "omicron^1",
@@ -6356,8 +6381,8 @@ let starsByConstellation = {
             "bsNo": "2580"
         },
         {
-            "longitude": 99.36208333333333,
-            "latitude": -19.271944444444443,
+            "longitude": 99.36,
+            "latitude": -19.27,
             "magnitude": 3.95,
             "b_v": 1.04,
             "letter": "nu^2",
@@ -6366,8 +6391,8 @@ let starsByConstellation = {
             "bsNo": "2429"
         },
         {
-            "longitude": 108.88041666666666,
-            "latitude": -26.80388888888889,
+            "longitude": 108.88,
+            "latitude": -26.8,
             "magnitude": 4.01,
             "b_v": -0.15,
             "letter": "omega",
@@ -6376,8 +6401,8 @@ let starsByConstellation = {
             "bsNo": "2749"
         },
         {
-            "longitude": 103.75083333333333,
-            "latitude": -12.061666666666667,
+            "longitude": 103.75,
+            "latitude": -12.06,
             "magnitude": 4.08,
             "b_v": 1.42,
             "letter": "theta",
@@ -6386,8 +6411,8 @@ let starsByConstellation = {
             "bsNo": "2574"
         },
         {
-            "longitude": 106.1375,
-            "latitude": -15.660277777777779,
+            "longitude": 106.14,
+            "latitude": -15.66,
             "magnitude": 4.11,
             "b_v": -0.11,
             "letter": "gamma",
@@ -6396,8 +6421,8 @@ let starsByConstellation = {
             "bsNo": "2657"
         },
         {
-            "longitude": 98.14625,
-            "latitude": -23.431944444444447,
+            "longitude": 98.15,
+            "latitude": -23.43,
             "magnitude": 4.34,
             "b_v": -0.25,
             "letter": "xi^1",
@@ -6406,8 +6431,8 @@ let starsByConstellation = {
             "bsNo": "2387"
         },
         {
-            "longitude": 104.22958333333334,
-            "latitude": -17.078055555555554,
+            "longitude": 104.23,
+            "latitude": -17.08,
             "magnitude": 4.36,
             "b_v": -0.06,
             "letter": "iota",
@@ -6416,8 +6441,8 @@ let starsByConstellation = {
             "bsNo": "2596"
         },
         {
-            "longitude": 109.85875,
-            "latitude": -24.987222222222222,
+            "longitude": 109.86,
+            "latitude": -24.99,
             "magnitude": 4.37,
             "b_v": -0.13,
             "letter": "tau",
@@ -6426,8 +6451,8 @@ let starsByConstellation = {
             "bsNo": "2782"
         },
         {
-            "longitude": 99.665,
-            "latitude": -18.253611111111113,
+            "longitude": 99.67,
+            "latitude": -18.25,
             "magnitude": 4.42,
             "b_v": 1.14,
             "letter": "nu^3",
@@ -6436,8 +6461,8 @@ let starsByConstellation = {
             "bsNo": "2443"
         },
         {
-            "longitude": 108.74166666666666,
-            "latitude": -26.38361111111111,
+            "longitude": 108.74,
+            "latitude": -26.38,
             "magnitude": 4.42,
             "b_v": -0.17,
             "letter": "EW",
@@ -6446,8 +6471,8 @@ let starsByConstellation = {
             "bsNo": "2745"
         },
         {
-            "longitude": 97.205,
-            "latitude": -32.591944444444444,
+            "longitude": 97.21,
+            "latitude": -32.59,
             "magnitude": 4.47,
             "b_v": -0.17,
             "letter": "lambda",
@@ -6456,8 +6481,8 @@ let starsByConstellation = {
             "bsNo": "2361"
         },
         {
-            "longitude": 98.9475,
-            "latitude": -22.97972222222222,
+            "longitude": 98.95,
+            "latitude": -22.98,
             "magnitude": 4.54,
             "b_v": -0.04,
             "letter": "xi^2",
@@ -6468,8 +6493,8 @@ let starsByConstellation = {
     ],
     "Lyn": [
         {
-            "longitude": 140.52916666666667,
-            "latitude": 34.3175,
+            "longitude": 140.53,
+            "latitude": 34.32,
             "magnitude": 3.14,
             "b_v": 1.55,
             "letter": "alpha",
@@ -6478,8 +6503,8 @@ let starsByConstellation = {
             "bsNo": "3705"
         },
         {
-            "longitude": 139.98208333333332,
-            "latitude": 36.7275,
+            "longitude": 139.98,
+            "latitude": 36.73,
             "magnitude": 3.82,
             "b_v": 0.07,
             "constell": "Lyn",
@@ -6487,8 +6512,8 @@ let starsByConstellation = {
             "bsNo": "3690"
         },
         {
-            "longitude": 126.00708333333333,
-            "latitude": 43.13055555555555,
+            "longitude": 126.01,
+            "latitude": 43.13,
             "magnitude": 4.25,
             "b_v": 1.55,
             "constell": "Lyn",
@@ -6496,8 +6521,8 @@ let starsByConstellation = {
             "bsNo": "3275"
         },
         {
-            "longitude": 104.69666666666667,
-            "latitude": 58.397777777777776,
+            "longitude": 104.7,
+            "latitude": 58.4,
             "magnitude": 4.35,
             "b_v": 0.85,
             "constell": "Lyn",
@@ -6505,8 +6530,8 @@ let starsByConstellation = {
             "bsNo": "2560"
         },
         {
-            "longitude": 95.29166666666667,
-            "latitude": 59.0025,
+            "longitude": 95.29,
+            "latitude": 59,
             "magnitude": 4.44,
             "b_v": 0.03,
             "letter": "UZ",
@@ -6515,8 +6540,8 @@ let starsByConstellation = {
             "bsNo": "2238"
         },
         {
-            "longitude": 122.44166666666666,
-            "latitude": 51.45472222222222,
+            "longitude": 122.44,
+            "latitude": 51.45,
             "magnitude": 4.78,
             "b_v": 0.05,
             "constell": "Lyn",
@@ -6524,8 +6549,8 @@ let starsByConstellation = {
             "bsNo": "3173"
         },
         {
-            "longitude": 116.11958333333334,
-            "latitude": 58.6675,
+            "longitude": 116.12,
+            "latitude": 58.67,
             "magnitude": 4.93,
             "b_v": 0.1,
             "constell": "Lyn",
@@ -6533,8 +6558,8 @@ let starsByConstellation = {
             "bsNo": "2946"
         },
         {
-            "longitude": 138.73541666666668,
-            "latitude": 43.144444444444446,
+            "longitude": 138.74,
+            "latitude": 43.14,
             "magnitude": 5.3,
             "b_v": -0.13,
             "constell": "Lyn",
@@ -6542,8 +6567,8 @@ let starsByConstellation = {
             "bsNo": "3652"
         },
         {
-            "longitude": 130.555,
-            "latitude": 45.771388888888886,
+            "longitude": 130.56,
+            "latitude": 45.77,
             "magnitude": 5.35,
             "b_v": 0.99,
             "constell": "Lyn",
@@ -6551,8 +6576,8 @@ let starsByConstellation = {
             "bsNo": "3422"
         },
         {
-            "longitude": 118.995,
-            "latitude": 47.5175,
+            "longitude": 119,
+            "latitude": 47.52,
             "magnitude": 5.47,
             "b_v": 1.46,
             "constell": "Lyn",
@@ -6562,8 +6587,8 @@ let starsByConstellation = {
     ],
     "Car": [
         {
-            "longitude": 96.085,
-            "latitude": -52.70583333333334,
+            "longitude": 96.09,
+            "latitude": -52.71,
             "magnitude": -0.62,
             "b_v": 0.16,
             "letter": "alpha",
@@ -6572,8 +6597,8 @@ let starsByConstellation = {
             "bsNo": "2326"
         },
         {
-            "longitude": 138.34625,
-            "latitude": -69.78944444444444,
+            "longitude": 138.35,
+            "latitude": -69.79,
             "magnitude": 1.67,
             "b_v": 0.07,
             "letter": "beta",
@@ -6582,8 +6607,8 @@ let starsByConstellation = {
             "bsNo": "3685"
         },
         {
-            "longitude": 125.71791666666667,
-            "latitude": -59.566111111111105,
+            "longitude": 125.72,
+            "latitude": -59.57,
             "magnitude": 1.86,
             "b_v": 1.2,
             "letter": "epsilon",
@@ -6592,8 +6617,8 @@ let starsByConstellation = {
             "bsNo": "3307"
         },
         {
-            "longitude": 139.38958333333332,
-            "latitude": -59.34916666666667,
+            "longitude": 139.39,
+            "latitude": -59.35,
             "magnitude": 2.21,
             "b_v": 0.19,
             "letter": "iota",
@@ -6602,8 +6627,8 @@ let starsByConstellation = {
             "bsNo": "3699"
         },
         {
-            "longitude": 160.89625,
-            "latitude": -64.4863888888889,
+            "longitude": 160.9,
+            "latitude": -64.49,
             "magnitude": 2.74,
             "b_v": -0.22,
             "letter": "theta",
@@ -6612,8 +6637,8 @@ let starsByConstellation = {
             "bsNo": "4199"
         },
         {
-            "longitude": 146.88458333333332,
-            "latitude": -65.15361111111112,
+            "longitude": 146.88,
+            "latitude": -65.15,
             "magnitude": 2.92,
             "b_v": 0.27,
             "letter": "upsilon",
@@ -6622,8 +6647,8 @@ let starsByConstellation = {
             "bsNo": "3890"
         },
         {
-            "longitude": 153.53791666666666,
-            "latitude": -70.125,
+            "longitude": 153.54,
+            "latitude": -70.12,
             "magnitude": 3.29,
             "b_v": -0.07,
             "letter": "omega",
@@ -6632,8 +6657,8 @@ let starsByConstellation = {
             "bsNo": "4037"
         },
         {
-            "longitude": 158.1625,
-            "latitude": -61.775555555555556,
+            "longitude": 158.16,
+            "latitude": -61.78,
             "magnitude": 3.3,
             "b_v": -0.09,
             "letter": "PP",
@@ -6642,8 +6667,8 @@ let starsByConstellation = {
             "bsNo": "4140"
         },
         {
-            "longitude": 154.4175,
-            "latitude": -61.419999999999995,
+            "longitude": 154.42,
+            "latitude": -61.42,
             "magnitude": 3.39,
             "b_v": 1.54,
             "letter": "v337",
@@ -6652,8 +6677,8 @@ let starsByConstellation = {
             "bsNo": "4050"
         },
         {
-            "longitude": 137.85708333333332,
-            "latitude": -59.038888888888884,
+            "longitude": 137.86,
+            "latitude": -59.04,
             "magnitude": 3.43,
             "b_v": -0.19,
             "letter": "v357",
@@ -6662,7 +6687,7 @@ let starsByConstellation = {
             "bsNo": "3659"
         },
         {
-            "longitude": 119.30583333333334,
+            "longitude": 119.31,
             "latitude": -53.03,
             "magnitude": 3.46,
             "b_v": -0.18,
@@ -6672,8 +6697,8 @@ let starsByConstellation = {
             "bsNo": "3117"
         },
         {
-            "longitude": 146.43208333333334,
-            "latitude": -62.58888888888889,
+            "longitude": 146.43,
+            "latitude": -62.59,
             "magnitude": 3.69,
             "b_v": 1.01,
             "letter": "lambda",
@@ -6682,7 +6707,7 @@ let starsByConstellation = {
             "bsNo": "3884"
         },
         {
-            "longitude": 167.33583333333334,
+            "longitude": 167.34,
             "latitude": -59.07,
             "magnitude": 3.93,
             "b_v": 1.23,
@@ -6692,8 +6717,8 @@ let starsByConstellation = {
             "bsNo": "4337"
         },
         {
-            "longitude": 130.25083333333333,
-            "latitude": -59.823888888888895,
+            "longitude": 130.25,
+            "latitude": -59.82,
             "magnitude": 4.31,
             "b_v": -0.12,
             "letter": "v343",
@@ -6702,8 +6727,8 @@ let starsByConstellation = {
             "bsNo": "3457"
         },
         {
-            "longitude": 102.55875,
-            "latitude": -53.64333333333333,
+            "longitude": 102.56,
+            "latitude": -53.64,
             "magnitude": 4.41,
             "b_v": 0.9,
             "letter": "v415",
@@ -6712,8 +6737,8 @@ let starsByConstellation = {
             "bsNo": "2554"
         },
         {
-            "longitude": 131.79041666666666,
-            "latitude": -56.834722222222226,
+            "longitude": 131.79,
+            "latitude": -56.83,
             "magnitude": 4.5,
             "b_v": -0.17,
             "letter": "v344",
@@ -6722,8 +6747,8 @@ let starsByConstellation = {
             "bsNo": "3498"
         },
         {
-            "longitude": 134.35041666666666,
-            "latitude": -59.29722222222222,
+            "longitude": 134.35,
+            "latitude": -59.3,
             "magnitude": 4.93,
             "b_v": -0.18,
             "letter": "v376",
@@ -6732,8 +6757,8 @@ let starsByConstellation = {
             "bsNo": "3582"
         },
         {
-            "longitude": 106.15791666666667,
-            "latitude": -56.776666666666664,
+            "longitude": 106.16,
+            "latitude": -56.78,
             "magnitude": 5.14,
             "b_v": -0.03,
             "letter": "v386",
@@ -6742,8 +6767,8 @@ let starsByConstellation = {
             "bsNo": "2683"
         },
         {
-            "longitude": 143.17083333333332,
-            "latitude": -62.86666666666667,
+            "longitude": 143.17,
+            "latitude": -62.87,
             "magnitude": 7.43,
             "b_v": 0.91,
             "letter": "R",
@@ -6755,7 +6780,7 @@ let starsByConstellation = {
     "Pup": [
         {
             "longitude": 121.05,
-            "latitude": -40.05333333333333,
+            "latitude": -40.05,
             "magnitude": 2.21,
             "b_v": -0.27,
             "letter": "zeta",
@@ -6764,8 +6789,8 @@ let starsByConstellation = {
             "bsNo": "3165"
         },
         {
-            "longitude": 109.44041666666666,
-            "latitude": -37.12972222222222,
+            "longitude": 109.44,
+            "latitude": -37.13,
             "magnitude": 2.71,
             "b_v": 1.62,
             "letter": "pi",
@@ -6774,8 +6799,8 @@ let starsByConstellation = {
             "bsNo": "2773"
         },
         {
-            "longitude": 122.0725,
-            "latitude": -24.355555555555558,
+            "longitude": 122.07,
+            "latitude": -24.36,
             "magnitude": 2.83,
             "b_v": 0.46,
             "letter": "rho",
@@ -6784,8 +6809,8 @@ let starsByConstellation = {
             "bsNo": "3185"
         },
         {
-            "longitude": 102.5925,
-            "latitude": -50.63611111111111,
+            "longitude": 102.59,
+            "latitude": -50.64,
             "magnitude": 2.94,
             "b_v": 1.21,
             "letter": "tau",
@@ -6794,8 +6819,8 @@ let starsByConstellation = {
             "bsNo": "2553"
         },
         {
-            "longitude": 99.57416666666667,
-            "latitude": -43.21194444444445,
+            "longitude": 99.57,
+            "latitude": -43.21,
             "magnitude": 3.17,
             "b_v": -0.1,
             "letter": "nu",
@@ -6804,8 +6829,8 @@ let starsByConstellation = {
             "bsNo": "2451"
         },
         {
-            "longitude": 112.44666666666667,
-            "latitude": -43.337500000000006,
+            "longitude": 112.45,
+            "latitude": -43.34,
             "magnitude": 3.25,
             "b_v": 1.51,
             "letter": "sigma",
@@ -6814,8 +6839,8 @@ let starsByConstellation = {
             "bsNo": "2878"
         },
         {
-            "longitude": 117.5075,
-            "latitude": -24.904722222222222,
+            "longitude": 117.51,
+            "latitude": -24.9,
             "magnitude": 3.34,
             "b_v": 1.22,
             "letter": "xi",
@@ -6824,8 +6849,8 @@ let starsByConstellation = {
             "bsNo": "3045"
         },
         {
-            "longitude": 116.1275,
-            "latitude": -28.997500000000002,
+            "longitude": 116.13,
+            "latitude": -29,
             "magnitude": 3.94,
             "b_v": 0.16,
             "constell": "Pup",
@@ -6833,8 +6858,8 @@ let starsByConstellation = {
             "bsNo": "2996"
         },
         {
-            "longitude": 119.40291666666667,
-            "latitude": -22.92777777777778,
+            "longitude": 119.4,
+            "latitude": -22.93,
             "magnitude": 4.2,
             "b_v": 0.72,
             "constell": "Pup",
@@ -6842,8 +6867,8 @@ let starsByConstellation = {
             "bsNo": "3102"
         },
         {
-            "longitude": 117.20333333333333,
-            "latitude": -25.981666666666666,
+            "longitude": 117.2,
+            "latitude": -25.98,
             "magnitude": 4.4,
             "b_v": -0.07,
             "letter": "omicron",
@@ -6852,8 +6877,8 @@ let starsByConstellation = {
             "bsNo": "3034"
         },
         {
-            "longitude": 122.45208333333333,
-            "latitude": -19.297222222222224,
+            "longitude": 122.45,
+            "latitude": -19.3,
             "magnitude": 4.4,
             "b_v": -0.16,
             "constell": "Pup",
@@ -6861,8 +6886,8 @@ let starsByConstellation = {
             "bsNo": "3192"
         },
         {
-            "longitude": 108.51833333333333,
-            "latitude": -44.66888888888889,
+            "longitude": 108.52,
+            "latitude": -44.67,
             "magnitude": 4.42,
             "b_v": 1.33,
             "letter": "L$_{2}",
@@ -6871,8 +6896,8 @@ let starsByConstellation = {
             "bsNo": "2748"
         },
         {
-            "longitude": 122.99583333333334,
-            "latitude": -39.671388888888885,
+            "longitude": 123,
+            "latitude": -39.67,
             "magnitude": 4.44,
             "b_v": 1.59,
             "letter": "NS",
@@ -6881,8 +6906,8 @@ let starsByConstellation = {
             "bsNo": "3225"
         },
         {
-            "longitude": 119.68583333333333,
-            "latitude": -49.293055555555554,
+            "longitude": 119.69,
+            "latitude": -49.29,
             "magnitude": 4.47,
             "b_v": -0.18,
             "letter": "V",
@@ -6891,8 +6916,8 @@ let starsByConstellation = {
             "bsNo": "3129"
         },
         {
-            "longitude": 108.265,
-            "latitude": -46.78916666666667,
+            "longitude": 108.27,
+            "latitude": -46.79,
             "magnitude": 4.49,
             "b_v": 0.32,
             "letter": "QW",
@@ -6901,8 +6926,8 @@ let starsByConstellation = {
             "bsNo": "2740"
         },
         {
-            "longitude": 118.31583333333333,
-            "latitude": -38.90888888888889,
+            "longitude": 118.32,
+            "latitude": -38.91,
             "magnitude": 4.49,
             "b_v": -0.19,
             "letter": "QZ",
@@ -6911,8 +6936,8 @@ let starsByConstellation = {
             "bsNo": "3084"
         },
         {
-            "longitude": 123.53416666666666,
-            "latitude": -15.841944444444445,
+            "longitude": 123.53,
+            "latitude": -15.84,
             "magnitude": 4.99,
             "b_v": 1.07,
             "constell": "Pup",
@@ -6920,8 +6945,8 @@ let starsByConstellation = {
             "bsNo": "3229"
         },
         {
-            "longitude": 116.68833333333333,
-            "latitude": -14.6075,
+            "longitude": 116.69,
+            "latitude": -14.61,
             "magnitude": 5.03,
             "b_v": 0.34,
             "constell": "Pup",
@@ -6929,8 +6954,8 @@ let starsByConstellation = {
             "bsNo": "3015"
         },
         {
-            "longitude": 103.74916666666667,
-            "latitude": -42.38861111111111,
+            "longitude": 103.75,
+            "latitude": -42.39,
             "magnitude": 6.32,
             "b_v": 2.29,
             "letter": "NP",
@@ -6939,8 +6964,8 @@ let starsByConstellation = {
             "bsNo": "2591"
         },
         {
-            "longitude": 115.38916666666667,
-            "latitude": -31.702777777777776,
+            "longitude": 115.39,
+            "latitude": -31.7,
             "magnitude": 6.6,
             "b_v": 1.07,
             "letter": "R",
@@ -6951,8 +6976,8 @@ let starsByConstellation = {
     ],
     "Vol": [
         {
-            "longitude": 126.48041666666667,
-            "latitude": -66.19555555555556,
+            "longitude": 126.48,
+            "latitude": -66.2,
             "magnitude": 3.77,
             "b_v": 1.13,
             "letter": "beta",
@@ -6961,8 +6986,8 @@ let starsByConstellation = {
             "bsNo": "3347"
         },
         {
-            "longitude": 107.14833333333333,
-            "latitude": -70.52722222222222,
+            "longitude": 107.15,
+            "latitude": -70.53,
             "magnitude": 3.78,
             "b_v": 1.01,
             "letter": "gamma^2",
@@ -6971,8 +6996,8 @@ let starsByConstellation = {
             "bsNo": "2736"
         },
         {
-            "longitude": 115.39875,
-            "latitude": -72.64777777777779,
+            "longitude": 115.4,
+            "latitude": -72.65,
             "magnitude": 3.93,
             "b_v": 1.03,
             "letter": "zeta",
@@ -6981,8 +7006,8 @@ let starsByConstellation = {
             "bsNo": "3024"
         },
         {
-            "longitude": 109.20458333333333,
-            "latitude": -67.98916666666666,
+            "longitude": 109.2,
+            "latitude": -67.99,
             "magnitude": 3.97,
             "b_v": 0.76,
             "letter": "delta",
@@ -6991,8 +7016,8 @@ let starsByConstellation = {
             "bsNo": "2803"
         },
         {
-            "longitude": 135.67958333333334,
-            "latitude": -66.46611111111112,
+            "longitude": 135.68,
+            "latitude": -66.47,
             "magnitude": 4,
             "b_v": 0.15,
             "letter": "alpha",
@@ -7001,8 +7026,8 @@ let starsByConstellation = {
             "bsNo": "3615"
         },
         {
-            "longitude": 121.995,
-            "latitude": -68.66861111111112,
+            "longitude": 122,
+            "latitude": -68.67,
             "magnitude": 4.35,
             "b_v": -0.11,
             "letter": "epsilon",
@@ -7011,8 +7036,8 @@ let starsByConstellation = {
             "bsNo": "3223"
         },
         {
-            "longitude": 102.81125,
-            "latitude": -70.985,
+            "longitude": 102.81,
+            "latitude": -70.98,
             "magnitude": 5.41,
             "b_v": -0.11,
             "letter": "iota",
@@ -7023,8 +7048,8 @@ let starsByConstellation = {
     ],
     "CMi": [
         {
-            "longitude": 115.05458333333333,
-            "latitude": 5.1786111111111115,
+            "longitude": 115.05,
+            "latitude": 5.18,
             "magnitude": 0.4,
             "b_v": 0.43,
             "letter": "alpha",
@@ -7033,8 +7058,8 @@ let starsByConstellation = {
             "bsNo": "2943"
         },
         {
-            "longitude": 112.02458333333334,
-            "latitude": 8.252777777777778,
+            "longitude": 112.02,
+            "latitude": 8.25,
             "magnitude": 2.89,
             "b_v": -0.1,
             "letter": "beta",
@@ -7043,8 +7068,8 @@ let starsByConstellation = {
             "bsNo": "2845"
         },
         {
-            "longitude": 112.27875,
-            "latitude": 8.88888888888889,
+            "longitude": 112.28,
+            "latitude": 8.89,
             "magnitude": 4.33,
             "b_v": 1.43,
             "letter": "gamma",
@@ -7053,8 +7078,8 @@ let starsByConstellation = {
             "bsNo": "2854"
         },
         {
-            "longitude": 112.6925,
-            "latitude": 11.969166666666666,
+            "longitude": 112.69,
+            "latitude": 11.97,
             "magnitude": 4.55,
             "b_v": 1.28,
             "constell": "CMi",
@@ -7062,8 +7087,8 @@ let starsByConstellation = {
             "bsNo": "2864"
         },
         {
-            "longitude": 118.15166666666667,
-            "latitude": 1.7211111111111113,
+            "longitude": 118.15,
+            "latitude": 1.72,
             "magnitude": 5.12,
             "b_v": -0.12,
             "letter": "zeta",
@@ -7072,8 +7097,8 @@ let starsByConstellation = {
             "bsNo": "3059"
         },
         {
-            "longitude": 116.80791666666667,
-            "latitude": 10.724444444444444,
+            "longitude": 116.81,
+            "latitude": 10.72,
             "magnitude": 5.25,
             "b_v": 0.02,
             "constell": "CMi",
@@ -7083,7 +7108,7 @@ let starsByConstellation = {
     ],
     "Cep": [
         {
-            "longitude": 319.74916666666667,
+            "longitude": 319.75,
             "latitude": 62.66,
             "magnitude": 2.45,
             "b_v": 0.26,
@@ -7093,7 +7118,7 @@ let starsByConstellation = {
             "bsNo": "8162"
         },
         {
-            "longitude": 355.0204166666667,
+            "longitude": 355.02,
             "latitude": 77.73,
             "magnitude": 3.21,
             "b_v": 1.03,
@@ -7104,7 +7129,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 322.22,
-            "latitude": 70.63777777777779,
+            "latitude": 70.64,
             "magnitude": 3.23,
             "b_v": -0.2,
             "letter": "beta",
@@ -7113,8 +7138,8 @@ let starsByConstellation = {
             "bsNo": "8238"
         },
         {
-            "longitude": 332.86583333333334,
-            "latitude": 58.28805555555555,
+            "longitude": 332.87,
+            "latitude": 58.29,
             "magnitude": 3.39,
             "b_v": 1.56,
             "letter": "zeta",
@@ -7123,8 +7148,8 @@ let starsByConstellation = {
             "bsNo": "8465"
         },
         {
-            "longitude": 311.41083333333336,
-            "latitude": 61.907222222222224,
+            "longitude": 311.41,
+            "latitude": 61.91,
             "magnitude": 3.41,
             "b_v": 0.91,
             "letter": "eta",
@@ -7133,8 +7158,8 @@ let starsByConstellation = {
             "bsNo": "7957"
         },
         {
-            "longitude": 342.57708333333335,
-            "latitude": 66.29277777777777,
+            "longitude": 342.58,
+            "latitude": 66.29,
             "magnitude": 3.5,
             "b_v": 1.05,
             "letter": "iota",
@@ -7143,8 +7168,8 @@ let starsByConstellation = {
             "bsNo": "8694"
         },
         {
-            "longitude": 337.45625,
-            "latitude": 58.505,
+            "longitude": 337.46,
+            "latitude": 58.51,
             "magnitude": 4.07,
             "b_v": 0.78,
             "letter": "delta",
@@ -7153,8 +7178,8 @@ let starsByConstellation = {
             "bsNo": "8571"
         },
         {
-            "longitude": 333.92125,
-            "latitude": 57.13138888888889,
+            "longitude": 333.92,
+            "latitude": 57.13,
             "magnitude": 4.18,
             "b_v": 0.28,
             "letter": "epsilon",
@@ -7163,8 +7188,8 @@ let starsByConstellation = {
             "bsNo": "8494"
         },
         {
-            "longitude": 307.46791666666667,
-            "latitude": 63.05333333333333,
+            "longitude": 307.47,
+            "latitude": 63.05,
             "magnitude": 4.21,
             "b_v": 0.2,
             "letter": "theta",
@@ -7173,8 +7198,8 @@ let starsByConstellation = {
             "bsNo": "7850"
         },
         {
-            "longitude": 326.0108333333333,
-            "latitude": 58.86083333333333,
+            "longitude": 326.01,
+            "latitude": 58.86,
             "magnitude": 4.23,
             "b_v": 2.24,
             "letter": "mu",
@@ -7183,8 +7208,8 @@ let starsByConstellation = {
             "bsNo": "8316"
         },
         {
-            "longitude": 326.48875,
-            "latitude": 61.20194444444445,
+            "longitude": 326.49,
+            "latitude": 61.2,
             "magnitude": 4.25,
             "b_v": 0.47,
             "letter": "nu",
@@ -7193,8 +7218,8 @@ let starsByConstellation = {
             "bsNo": "8334"
         },
         {
-            "longitude": 331.07458333333335,
-            "latitude": 64.71361111111112,
+            "longitude": 331.07,
+            "latitude": 64.71,
             "magnitude": 4.26,
             "b_v": 0.38,
             "letter": "xi",
@@ -7203,8 +7228,8 @@ let starsByConstellation = {
             "bsNo": "8417"
         },
         {
-            "longitude": 302.06708333333336,
-            "latitude": 77.76333333333334,
+            "longitude": 302.07,
+            "latitude": 77.76,
             "magnitude": 4.38,
             "b_v": -0.05,
             "letter": "kappa",
@@ -7213,8 +7238,8 @@ let starsByConstellation = {
             "bsNo": "7750"
         },
         {
-            "longitude": 347.1145833333333,
-            "latitude": 75.48222222222222,
+            "longitude": 347.11,
+            "latitude": 75.48,
             "magnitude": 4.41,
             "b_v": 0.8,
             "letter": "pi",
@@ -7223,8 +7248,8 @@ let starsByConstellation = {
             "bsNo": "8819"
         },
         {
-            "longitude": 325.54291666666666,
-            "latitude": 71.39222222222223,
+            "longitude": 325.54,
+            "latitude": 71.39,
             "magnitude": 4.55,
             "b_v": 1.11,
             "constell": "Cep",
@@ -7232,8 +7257,8 @@ let starsByConstellation = {
             "bsNo": "8317"
         },
         {
-            "longitude": 324.5975,
-            "latitude": 62.16138888888889,
+            "longitude": 324.6,
+            "latitude": 62.16,
             "magnitude": 4.76,
             "b_v": 0.25,
             "letter": "v337",
@@ -7242,8 +7267,8 @@ let starsByConstellation = {
             "bsNo": "8279"
         },
         {
-            "longitude": 332.535,
-            "latitude": 72.42750000000001,
+            "longitude": 332.54,
+            "latitude": 72.43,
             "magnitude": 4.79,
             "b_v": 0.92,
             "constell": "Cep",
@@ -7251,8 +7276,8 @@ let starsByConstellation = {
             "bsNo": "8468"
         },
         {
-            "longitude": 117.01541666666667,
-            "latitude": 86.97722222222222,
+            "longitude": 117.02,
+            "latitude": 86.98,
             "magnitude": 5.05,
             "b_v": 1.6,
             "letter": "OV",
@@ -7261,8 +7286,8 @@ let starsByConstellation = {
             "bsNo": "2609"
         },
         {
-            "longitude": 333.02666666666664,
-            "latitude": 59.50111111111111,
+            "longitude": 333.03,
+            "latitude": 59.5,
             "magnitude": 5.05,
             "b_v": 0.19,
             "letter": "lambda",
@@ -7271,8 +7296,8 @@ let starsByConstellation = {
             "bsNo": "8469"
         },
         {
-            "longitude": 331.4216666666667,
-            "latitude": 62.36527777777778,
+            "longitude": 331.42,
+            "latitude": 62.37,
             "magnitude": 5.07,
             "b_v": 0.24,
             "constell": "Cep",
@@ -7281,7 +7306,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 339.05,
-            "latitude": 73.73416666666667,
+            "latitude": 73.73,
             "magnitude": 5.08,
             "b_v": 0.4,
             "constell": "Cep",
@@ -7289,8 +7314,8 @@ let starsByConstellation = {
             "bsNo": "8615"
         },
         {
-            "longitude": 339.81875,
-            "latitude": 63.67583333333333,
+            "longitude": 339.82,
+            "latitude": 63.68,
             "magnitude": 5.19,
             "b_v": 0.08,
             "constell": "Cep",
@@ -7298,8 +7323,8 @@ let starsByConstellation = {
             "bsNo": "8627"
         },
         {
-            "longitude": 331.3854166666667,
-            "latitude": 62.87138888888889,
+            "longitude": 331.39,
+            "latitude": 62.87,
             "magnitude": 5.27,
             "b_v": 1.41,
             "constell": "Cep",
@@ -7307,8 +7332,8 @@ let starsByConstellation = {
             "bsNo": "8426"
         },
         {
-            "longitude": 337.5054166666667,
-            "latitude": 78.91416666666667,
+            "longitude": 337.51,
+            "latitude": 78.91,
             "magnitude": 5.45,
             "b_v": 0.09,
             "letter": "rho^2",
@@ -7317,8 +7342,8 @@ let starsByConstellation = {
             "bsNo": "8591"
         },
         {
-            "longitude": 328.8691666666667,
-            "latitude": 56.69444444444444,
+            "longitude": 328.87,
+            "latitude": 56.69,
             "magnitude": 5.74,
             "b_v": 0.66,
             "constell": "Cep",
@@ -7328,8 +7353,8 @@ let starsByConstellation = {
     ],
     "Vel": [
         {
-            "longitude": 122.51791666666666,
-            "latitude": -47.388888888888886,
+            "longitude": 122.52,
+            "latitude": -47.39,
             "magnitude": 1.75,
             "b_v": -0.15,
             "letter": "gamma^2",
@@ -7338,8 +7363,8 @@ let starsByConstellation = {
             "bsNo": "3207"
         },
         {
-            "longitude": 131.29666666666665,
-            "latitude": -54.77361111111111,
+            "longitude": 131.3,
+            "latitude": -54.77,
             "magnitude": 1.93,
             "b_v": 0.04,
             "letter": "delta",
@@ -7349,7 +7374,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 137.16,
-            "latitude": -43.50388888888889,
+            "latitude": -43.5,
             "magnitude": 2.23,
             "b_v": 1.67,
             "letter": "lambda",
@@ -7358,8 +7383,8 @@ let starsByConstellation = {
             "bsNo": "3634"
         },
         {
-            "longitude": 140.66416666666666,
-            "latitude": -55.08583333333333,
+            "longitude": 140.66,
+            "latitude": -55.09,
             "magnitude": 2.47,
             "b_v": -0.14,
             "letter": "kappa",
@@ -7368,8 +7393,8 @@ let starsByConstellation = {
             "bsNo": "3734"
         },
         {
-            "longitude": 161.88166666666666,
-            "latitude": -49.51305555555555,
+            "longitude": 161.88,
+            "latitude": -49.51,
             "magnitude": 2.69,
             "b_v": 0.9,
             "letter": "mu",
@@ -7378,8 +7403,8 @@ let starsByConstellation = {
             "bsNo": "4216"
         },
         {
-            "longitude": 149.36958333333334,
-            "latitude": -54.651666666666664,
+            "longitude": 149.37,
+            "latitude": -54.65,
             "magnitude": 3.52,
             "b_v": -0.07,
             "letter": "phi",
@@ -7388,8 +7413,8 @@ let starsByConstellation = {
             "bsNo": "3940"
         },
         {
-            "longitude": 130.19875,
-            "latitude": -52.98444444444444,
+            "longitude": 130.2,
+            "latitude": -52.98,
             "magnitude": 3.6,
             "b_v": -0.17,
             "letter": "omicron",
@@ -7398,8 +7423,8 @@ let starsByConstellation = {
             "bsNo": "3447"
         },
         {
-            "longitude": 142.84791666666666,
-            "latitude": -40.54416666666666,
+            "longitude": 142.85,
+            "latitude": -40.54,
             "magnitude": 3.6,
             "b_v": 0.37,
             "letter": "psi",
@@ -7410,8 +7435,8 @@ let starsByConstellation = {
     ],
     "Cnc": [
         {
-            "longitude": 124.36583333333333,
-            "latitude": 9.130555555555556,
+            "longitude": 124.37,
+            "latitude": 9.13,
             "magnitude": 3.53,
             "b_v": 1.48,
             "letter": "beta",
@@ -7420,8 +7445,8 @@ let starsByConstellation = {
             "bsNo": "3249"
         },
         {
-            "longitude": 131.41916666666665,
-            "latitude": 18.08888888888889,
+            "longitude": 131.42,
+            "latitude": 18.09,
             "magnitude": 3.94,
             "b_v": 1.08,
             "letter": "delta",
@@ -7430,8 +7455,8 @@ let starsByConstellation = {
             "bsNo": "3461"
         },
         {
-            "longitude": 131.93833333333333,
-            "latitude": 28.69472222222222,
+            "longitude": 131.94,
+            "latitude": 28.69,
             "magnitude": 4.03,
             "b_v": 1.01,
             "letter": "iota",
@@ -7440,8 +7465,8 @@ let starsByConstellation = {
             "bsNo": "3475"
         },
         {
-            "longitude": 134.86083333333335,
-            "latitude": 11.78888888888889,
+            "longitude": 134.86,
+            "latitude": 11.79,
             "magnitude": 4.26,
             "b_v": 0.14,
             "letter": "alpha",
@@ -7450,8 +7475,8 @@ let starsByConstellation = {
             "bsNo": "3572"
         },
         {
-            "longitude": 131.07416666666666,
-            "latitude": 21.404444444444444,
+            "longitude": 131.07,
+            "latitude": 21.4,
             "magnitude": 4.66,
             "b_v": 0.01,
             "letter": "gamma",
@@ -7460,8 +7485,8 @@ let starsByConstellation = {
             "bsNo": "3449"
         },
         {
-            "longitude": 125.28125,
-            "latitude": 27.15972222222222,
+            "longitude": 125.28,
+            "latitude": 27.16,
             "magnitude": 5.13,
             "b_v": 0.49,
             "letter": "chi",
@@ -7470,8 +7495,8 @@ let starsByConstellation = {
             "bsNo": "3262"
         },
         {
-            "longitude": 137.59041666666667,
-            "latitude": 21.973611111111108,
+            "longitude": 137.59,
+            "latitude": 21.97,
             "magnitude": 5.16,
             "b_v": 0.97,
             "letter": "xi",
@@ -7480,8 +7505,8 @@ let starsByConstellation = {
             "bsNo": "3627"
         },
         {
-            "longitude": 135.15375,
-            "latitude": 32.349444444444444,
+            "longitude": 135.15,
+            "latitude": 32.35,
             "magnitude": 5.23,
             "b_v": 0.91,
             "letter": "sigma^3",
@@ -7490,8 +7515,8 @@ let starsByConstellation = {
             "bsNo": "3575"
         },
         {
-            "longitude": 137.17333333333335,
-            "latitude": 10.596944444444444,
+            "longitude": 137.17,
+            "latitude": 10.6,
             "magnitude": 5.23,
             "b_v": -0.09,
             "letter": "kappa",
@@ -7500,8 +7525,8 @@ let starsByConstellation = {
             "bsNo": "3623"
         },
         {
-            "longitude": 128.42958333333334,
-            "latitude": 20.380555555555556,
+            "longitude": 128.43,
+            "latitude": 20.38,
             "magnitude": 5.33,
             "b_v": 1.25,
             "letter": "eta",
@@ -7512,8 +7537,8 @@ let starsByConstellation = {
     ],
     "Cha": [
         {
-            "longitude": 124.51208333333334,
-            "latitude": -76.97444444444444,
+            "longitude": 124.51,
+            "latitude": -76.97,
             "magnitude": 4.05,
             "b_v": 0.41,
             "letter": "alpha",
@@ -7522,8 +7547,8 @@ let starsByConstellation = {
             "bsNo": "3318"
         },
         {
-            "longitude": 158.91541666666666,
-            "latitude": -78.69861111111112,
+            "longitude": 158.92,
+            "latitude": -78.7,
             "magnitude": 4.11,
             "b_v": 1.58,
             "letter": "gamma",
@@ -7532,8 +7557,8 @@ let starsByConstellation = {
             "bsNo": "4174"
         },
         {
-            "longitude": 184.8525,
-            "latitude": -79.40916666666668,
+            "longitude": 184.85,
+            "latitude": -79.41,
             "magnitude": 4.24,
             "b_v": -0.12,
             "letter": "beta",
@@ -7542,8 +7567,8 @@ let starsByConstellation = {
             "bsNo": "4674"
         },
         {
-            "longitude": 125.02208333333333,
-            "latitude": -77.54027777777777,
+            "longitude": 125.02,
+            "latitude": -77.54,
             "magnitude": 4.34,
             "b_v": 1.16,
             "letter": "theta",
@@ -7552,8 +7577,8 @@ let starsByConstellation = {
             "bsNo": "3340"
         },
         {
-            "longitude": 161.48208333333332,
-            "latitude": -80.6325,
+            "longitude": 161.48,
+            "latitude": -80.63,
             "magnitude": 4.45,
             "b_v": -0.19,
             "letter": "delta^2",
@@ -7562,8 +7587,8 @@ let starsByConstellation = {
             "bsNo": "4234"
         },
         {
-            "longitude": 130.1725,
-            "latitude": -79.0261111111111,
+            "longitude": 130.17,
+            "latitude": -79.03,
             "magnitude": 5.46,
             "b_v": -0.1,
             "letter": "eta",
@@ -7574,8 +7599,8 @@ let starsByConstellation = {
     ],
     "UMa": [
         {
-            "longitude": 193.69875,
-            "latitude": 55.865,
+            "longitude": 193.7,
+            "latitude": 55.87,
             "magnitude": 1.76,
             "b_v": -0.02,
             "letter": "epsilon",
@@ -7584,8 +7609,8 @@ let starsByConstellation = {
             "bsNo": "4905"
         },
         {
-            "longitude": 166.19833333333332,
-            "latitude": 61.656388888888884,
+            "longitude": 166.2,
+            "latitude": 61.66,
             "magnitude": 1.81,
             "b_v": 1.06,
             "letter": "alpha",
@@ -7594,8 +7619,8 @@ let starsByConstellation = {
             "bsNo": "4301"
         },
         {
-            "longitude": 207.05708333333334,
-            "latitude": 49.22638888888889,
+            "longitude": 207.06,
+            "latitude": 49.23,
             "magnitude": 1.85,
             "b_v": -0.1,
             "letter": "eta",
@@ -7604,8 +7629,8 @@ let starsByConstellation = {
             "bsNo": "5191"
         },
         {
-            "longitude": 201.15708333333333,
-            "latitude": 54.83444444444444,
+            "longitude": 201.16,
+            "latitude": 54.83,
             "magnitude": 2.23,
             "b_v": 0.06,
             "letter": "zeta",
@@ -7614,8 +7639,8 @@ let starsByConstellation = {
             "bsNo": "5054"
         },
         {
-            "longitude": 165.72166666666666,
-            "latitude": 56.288333333333334,
+            "longitude": 165.72,
+            "latitude": 56.29,
             "magnitude": 2.34,
             "b_v": 0.03,
             "letter": "beta",
@@ -7624,8 +7649,8 @@ let starsByConstellation = {
             "bsNo": "4295"
         },
         {
-            "longitude": 178.68625,
-            "latitude": 53.597500000000004,
+            "longitude": 178.69,
+            "latitude": 53.6,
             "magnitude": 2.41,
             "b_v": 0.04,
             "letter": "gamma",
@@ -7634,8 +7659,8 @@ let starsByConstellation = {
             "bsNo": "4554"
         },
         {
-            "longitude": 167.66041666666666,
-            "latitude": 44.40333333333333,
+            "longitude": 167.66,
+            "latitude": 44.4,
             "magnitude": 3,
             "b_v": 1.14,
             "letter": "psi",
@@ -7644,8 +7669,8 @@ let starsByConstellation = {
             "bsNo": "4335"
         },
         {
-            "longitude": 155.84125,
-            "latitude": 41.41083333333333,
+            "longitude": 155.84,
+            "latitude": 41.41,
             "magnitude": 3.06,
             "b_v": 1.6,
             "letter": "mu",
@@ -7654,8 +7679,8 @@ let starsByConstellation = {
             "bsNo": "4069"
         },
         {
-            "longitude": 135.09958333333333,
-            "latitude": 47.971944444444446,
+            "longitude": 135.1,
+            "latitude": 47.97,
             "magnitude": 3.12,
             "b_v": 0.22,
             "letter": "iota",
@@ -7664,8 +7689,8 @@ let starsByConstellation = {
             "bsNo": "3569"
         },
         {
-            "longitude": 143.50458333333333,
-            "latitude": 51.59666666666667,
+            "longitude": 143.5,
+            "latitude": 51.6,
             "magnitude": 3.17,
             "b_v": 0.48,
             "letter": "theta",
@@ -7674,8 +7699,8 @@ let starsByConstellation = {
             "bsNo": "3775"
         },
         {
-            "longitude": 184.07125,
-            "latitude": 56.93555555555555,
+            "longitude": 184.07,
+            "latitude": 56.94,
             "magnitude": 3.32,
             "b_v": 0.08,
             "letter": "delta",
@@ -7684,8 +7709,8 @@ let starsByConstellation = {
             "bsNo": "4660"
         },
         {
-            "longitude": 127.92625,
-            "latitude": 60.658055555555556,
+            "longitude": 127.93,
+            "latitude": 60.66,
             "magnitude": 3.35,
             "b_v": 0.86,
             "letter": "omicron",
@@ -7694,8 +7719,8 @@ let starsByConstellation = {
             "bsNo": "3323"
         },
         {
-            "longitude": 154.53625,
-            "latitude": 42.82638888888889,
+            "longitude": 154.54,
+            "latitude": 42.83,
             "magnitude": 3.45,
             "b_v": 0.03,
             "letter": "lambda",
@@ -7704,8 +7729,8 @@ let starsByConstellation = {
             "bsNo": "4033"
         },
         {
-            "longitude": 169.855,
-            "latitude": 32.99861111111111,
+            "longitude": 169.86,
+            "latitude": 33,
             "magnitude": 3.49,
             "b_v": 1.4,
             "letter": "nu",
@@ -7714,8 +7739,8 @@ let starsByConstellation = {
             "bsNo": "4377"
         },
         {
-            "longitude": 136.20291666666665,
-            "latitude": 47.086111111111116,
+            "longitude": 136.2,
+            "latitude": 47.09,
             "magnitude": 3.57,
             "b_v": 0.01,
             "letter": "kappa",
@@ -7724,8 +7749,8 @@ let starsByConstellation = {
             "bsNo": "3594"
         },
         {
-            "longitude": 143.2225,
-            "latitude": 62.98416666666667,
+            "longitude": 143.22,
+            "latitude": 62.98,
             "magnitude": 3.65,
             "b_v": 0.36,
             "constell": "UMa",
@@ -7733,8 +7758,8 @@ let starsByConstellation = {
             "bsNo": "3757"
         },
         {
-            "longitude": 176.74208333333334,
-            "latitude": 47.68222222222222,
+            "longitude": 176.74,
+            "latitude": 47.68,
             "magnitude": 3.69,
             "b_v": 1.18,
             "letter": "chi",
@@ -7743,8 +7768,8 @@ let starsByConstellation = {
             "bsNo": "4518"
         },
         {
-            "longitude": 148.055,
-            "latitude": 58.955555555555556,
+            "longitude": 148.06,
+            "latitude": 58.96,
             "magnitude": 3.78,
             "b_v": 0.29,
             "letter": "upsilon",
@@ -7753,8 +7778,8 @@ let starsByConstellation = {
             "bsNo": "3888"
         },
         {
-            "longitude": 201.48083333333332,
-            "latitude": 54.89722222222222,
+            "longitude": 201.48,
+            "latitude": 54.9,
             "magnitude": 3.99,
             "b_v": 0.17,
             "constell": "UMa",
@@ -7762,8 +7787,8 @@ let starsByConstellation = {
             "bsNo": "5062"
         },
         {
-            "longitude": 137.52416666666667,
-            "latitude": 51.532777777777774,
+            "longitude": 137.52,
+            "latitude": 51.53,
             "magnitude": 4.46,
             "b_v": 0.29,
             "constell": "UMa",
@@ -7771,8 +7796,8 @@ let starsByConstellation = {
             "bsNo": "3619"
         },
         {
-            "longitude": 144.00333333333333,
-            "latitude": 51.972500000000004,
+            "longitude": 144,
+            "latitude": 51.97,
             "magnitude": 4.47,
             "b_v": 0.03,
             "constell": "UMa",
@@ -7781,7 +7806,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 144,
-            "latitude": 69.75222222222222,
+            "latitude": 69.75,
             "magnitude": 4.54,
             "b_v": 0.78,
             "letter": "DK",
@@ -7790,8 +7815,8 @@ let starsByConstellation = {
             "bsNo": "3771"
         },
         {
-            "longitude": 136.02458333333334,
-            "latitude": 67.55972222222222,
+            "longitude": 136.02,
+            "latitude": 67.56,
             "magnitude": 4.74,
             "b_v": 1.54,
             "letter": "rho",
@@ -7801,7 +7826,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 170.02,
-            "latitude": 38.089444444444446,
+            "latitude": 38.09,
             "magnitude": 4.76,
             "b_v": 0.11,
             "constell": "UMa",
@@ -7809,8 +7834,8 @@ let starsByConstellation = {
             "bsNo": "4380"
         },
         {
-            "longitude": 157.93375,
-            "latitude": 55.890277777777776,
+            "longitude": 157.93,
+            "latitude": 55.89,
             "magnitude": 4.82,
             "b_v": 0.54,
             "constell": "UMa",
@@ -7818,8 +7843,8 @@ let starsByConstellation = {
             "bsNo": "4112"
         },
         {
-            "longitude": 195.36875,
-            "latitude": 56.2725,
+            "longitude": 195.37,
+            "latitude": 56.27,
             "magnitude": 4.93,
             "b_v": 0.37,
             "constell": "UMa",
@@ -7827,8 +7852,8 @@ let starsByConstellation = {
             "bsNo": "4931"
         },
         {
-            "longitude": 165.11041666666668,
-            "latitude": 40.33638888888889,
+            "longitude": 165.11,
+            "latitude": 40.34,
             "magnitude": 5.03,
             "b_v": 0.62,
             "constell": "UMa",
@@ -7836,8 +7861,8 @@ let starsByConstellation = {
             "bsNo": "4277"
         },
         {
-            "longitude": 159.06916666666666,
-            "latitude": 56.99194444444444,
+            "longitude": 159.07,
+            "latitude": 56.99,
             "magnitude": 5.16,
             "b_v": 0.35,
             "constell": "UMa",
@@ -7845,8 +7870,8 @@ let starsByConstellation = {
             "bsNo": "4141"
         },
         {
-            "longitude": 175.49208333333334,
-            "latitude": 34.10277777777778,
+            "longitude": 175.49,
+            "latitude": 34.1,
             "magnitude": 5.31,
             "b_v": 0.72,
             "constell": "UMa",
@@ -7854,8 +7879,8 @@ let starsByConstellation = {
             "bsNo": "4496"
         },
         {
-            "longitude": 187.69166666666666,
-            "latitude": 58.30972222222222,
+            "longitude": 187.69,
+            "latitude": 58.31,
             "magnitude": 5.37,
             "b_v": 0.21,
             "constell": "UMa",
@@ -7865,8 +7890,8 @@ let starsByConstellation = {
     ],
     "Hya": [
         {
-            "longitude": 142.11166666666668,
-            "latitude": -8.735277777777776,
+            "longitude": 142.11,
+            "latitude": -8.74,
             "magnitude": 1.99,
             "b_v": 1.44,
             "letter": "alpha",
@@ -7875,8 +7900,8 @@ let starsByConstellation = {
             "bsNo": "3748"
         },
         {
-            "longitude": 199.96916666666667,
-            "latitude": -23.263333333333332,
+            "longitude": 199.97,
+            "latitude": -23.26,
             "magnitude": 2.99,
             "b_v": 0.92,
             "letter": "gamma",
@@ -7885,8 +7910,8 @@ let starsByConstellation = {
             "bsNo": "5020"
         },
         {
-            "longitude": 134.07958333333335,
-            "latitude": 5.878055555555556,
+            "longitude": 134.08,
+            "latitude": 5.88,
             "magnitude": 3.11,
             "b_v": 0.98,
             "letter": "zeta",
@@ -7895,8 +7920,8 @@ let starsByConstellation = {
             "bsNo": "3547"
         },
         {
-            "longitude": 162.6225,
-            "latitude": -16.285555555555558,
+            "longitude": 162.62,
+            "latitude": -16.29,
             "magnitude": 3.11,
             "b_v": 1.23,
             "letter": "nu",
@@ -7905,8 +7930,8 @@ let starsByConstellation = {
             "bsNo": "4232"
         },
         {
-            "longitude": 211.84333333333333,
-            "latitude": -26.765833333333333,
+            "longitude": 211.84,
+            "latitude": -26.77,
             "magnitude": 3.25,
             "b_v": 1.09,
             "letter": "pi",
@@ -7915,8 +7940,8 @@ let starsByConstellation = {
             "bsNo": "5287"
         },
         {
-            "longitude": 131.925,
-            "latitude": 6.35361111111111,
+            "longitude": 131.93,
+            "latitude": 6.35,
             "magnitude": 3.38,
             "b_v": 0.69,
             "letter": "epsilon",
@@ -7925,8 +7950,8 @@ let starsByConstellation = {
             "bsNo": "3482"
         },
         {
-            "longitude": 173.46666666666667,
-            "latitude": -31.954722222222223,
+            "longitude": 173.47,
+            "latitude": -31.95,
             "magnitude": 3.54,
             "b_v": 0.95,
             "letter": "xi",
@@ -7935,8 +7960,8 @@ let starsByConstellation = {
             "bsNo": "4450"
         },
         {
-            "longitude": 152.86041666666668,
-            "latitude": -12.44111111111111,
+            "longitude": 152.86,
+            "latitude": -12.44,
             "magnitude": 3.61,
             "b_v": 1.01,
             "letter": "lambda",
@@ -7945,8 +7970,8 @@ let starsByConstellation = {
             "bsNo": "3994"
         },
         {
-            "longitude": 156.73458333333335,
-            "latitude": -16.926111111111112,
+            "longitude": 156.73,
+            "latitude": -16.93,
             "magnitude": 3.83,
             "b_v": 1.46,
             "letter": "mu",
@@ -7955,8 +7980,8 @@ let starsByConstellation = {
             "bsNo": "4094"
         },
         {
-            "longitude": 138.81833333333333,
-            "latitude": 2.2397222222222224,
+            "longitude": 138.82,
+            "latitude": 2.24,
             "magnitude": 3.89,
             "b_v": -0.06,
             "letter": "theta",
@@ -7965,8 +7990,8 @@ let starsByConstellation = {
             "bsNo": "3665"
         },
         {
-            "longitude": 145.1875,
-            "latitude": -1.2230555555555558,
+            "longitude": 145.19,
+            "latitude": -1.22,
             "magnitude": 3.9,
             "b_v": 1.31,
             "letter": "iota",
@@ -7976,7 +8001,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 148.08,
-            "latitude": -14.929166666666665,
+            "latitude": -14.93,
             "magnitude": 4.11,
             "b_v": 0.92,
             "letter": "upsilon^1",
@@ -7985,8 +8010,8 @@ let starsByConstellation = {
             "bsNo": "3903"
         },
         {
-            "longitude": 129.64541666666668,
-            "latitude": 5.641666666666667,
+            "longitude": 129.65,
+            "latitude": 5.64,
             "magnitude": 4.14,
             "b_v": 0,
             "letter": "delta",
@@ -7995,8 +8020,8 @@ let starsByConstellation = {
             "bsNo": "3410"
         },
         {
-            "longitude": 178.44916666666666,
-            "latitude": -34.00555555555555,
+            "longitude": 178.45,
+            "latitude": -34.01,
             "magnitude": 4.29,
             "b_v": -0.1,
             "letter": "beta",
@@ -8005,8 +8030,8 @@ let starsByConstellation = {
             "bsNo": "4552"
         },
         {
-            "longitude": 131.03458333333333,
-            "latitude": 3.3347222222222226,
+            "longitude": 131.03,
+            "latitude": 3.33,
             "magnitude": 4.3,
             "b_v": -0.19,
             "letter": "eta",
@@ -8015,8 +8040,8 @@ let starsByConstellation = {
             "bsNo": "3454"
         },
         {
-            "longitude": 131.80083333333334,
-            "latitude": -13.612499999999999,
+            "longitude": 131.8,
+            "latitude": -13.61,
             "magnitude": 4.32,
             "b_v": 0.9,
             "constell": "Hya",
@@ -8024,8 +8049,8 @@ let starsByConstellation = {
             "bsNo": "3484"
         },
         {
-            "longitude": 132.33958333333334,
-            "latitude": 5.772222222222222,
+            "longitude": 132.34,
+            "latitude": 5.77,
             "magnitude": 4.35,
             "b_v": -0.04,
             "letter": "rho",
@@ -8035,7 +8060,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 222.83,
-            "latitude": -28.03222222222222,
+            "latitude": -28.03,
             "magnitude": 4.42,
             "b_v": 1.37,
             "constell": "Hya",
@@ -8043,8 +8068,8 @@ let starsByConstellation = {
             "bsNo": "5526"
         },
         {
-            "longitude": 129.91791666666666,
-            "latitude": 3.278888888888889,
+            "longitude": 129.92,
+            "latitude": 3.28,
             "magnitude": 4.45,
             "b_v": 1.22,
             "letter": "sigma",
@@ -8053,7 +8078,7 @@ let starsByConstellation = {
             "bsNo": "3418"
         },
         {
-            "longitude": 151.49416666666667,
+            "longitude": 151.49,
             "latitude": -13.15,
             "magnitude": 4.6,
             "b_v": -0.09,
@@ -8063,8 +8088,8 @@ let starsByConstellation = {
             "bsNo": "3970"
         },
         {
-            "longitude": 175.27166666666668,
-            "latitude": -34.84166666666667,
+            "longitude": 175.27,
+            "latitude": -34.84,
             "magnitude": 4.7,
             "b_v": -0.07,
             "letter": "omicron",
@@ -8073,8 +8098,8 @@ let starsByConstellation = {
             "bsNo": "4494"
         },
         {
-            "longitude": 166.54416666666665,
-            "latitude": -27.388333333333332,
+            "longitude": 166.54,
+            "latitude": -27.39,
             "magnitude": 4.92,
             "b_v": 0.37,
             "letter": "chi^1",
@@ -8083,8 +8108,8 @@ let starsByConstellation = {
             "bsNo": "4314"
         },
         {
-            "longitude": 217.30083333333334,
-            "latitude": -29.569444444444443,
+            "longitude": 217.3,
+            "latitude": -29.57,
             "magnitude": 4.97,
             "b_v": -0.07,
             "constell": "Hya",
@@ -8092,8 +8117,8 @@ let starsByConstellation = {
             "bsNo": "5407"
         },
         {
-            "longitude": 130.21333333333334,
-            "latitude": -12.538055555555555,
+            "longitude": 130.21,
+            "latitude": -12.54,
             "magnitude": 4.98,
             "b_v": 1.42,
             "constell": "Hya",
@@ -8101,8 +8126,8 @@ let starsByConstellation = {
             "bsNo": "3431"
         },
         {
-            "longitude": 145.28625,
-            "latitude": -14.4125,
+            "longitude": 145.29,
+            "latitude": -14.41,
             "magnitude": 5.07,
             "b_v": -0.15,
             "letter": "kappa",
@@ -8111,8 +8136,8 @@ let starsByConstellation = {
             "bsNo": "3849"
         },
         {
-            "longitude": 158.71208333333334,
-            "latitude": -23.835833333333333,
+            "longitude": 158.71,
+            "latitude": -23.84,
             "magnitude": 5.08,
             "b_v": 1.6,
             "constell": "Hya",
@@ -8120,8 +8145,8 @@ let starsByConstellation = {
             "bsNo": "4145"
         },
         {
-            "longitude": 177.40958333333333,
-            "latitude": -26.84722222222222,
+            "longitude": 177.41,
+            "latitude": -26.85,
             "magnitude": 5.1,
             "b_v": 1.59,
             "letter": "II",
@@ -8130,8 +8155,8 @@ let starsByConstellation = {
             "bsNo": "4532"
         },
         {
-            "longitude": 209.87625,
-            "latitude": -25.056944444444444,
+            "longitude": 209.88,
+            "latitude": -25.06,
             "magnitude": 5.2,
             "b_v": -0.09,
             "constell": "Hya",
@@ -8139,8 +8164,8 @@ let starsByConstellation = {
             "bsNo": "5250"
         },
         {
-            "longitude": 222.19291666666666,
-            "latitude": -26.15972222222222,
+            "longitude": 222.19,
+            "latitude": -26.16,
             "magnitude": 5.23,
             "b_v": 0.94,
             "constell": "Hya",
@@ -8148,8 +8173,8 @@ let starsByConstellation = {
             "bsNo": "5516"
         },
         {
-            "longitude": 132.56041666666667,
-            "latitude": -3.508888888888889,
+            "longitude": 132.56,
+            "latitude": -3.51,
             "magnitude": 5.3,
             "b_v": -0.08,
             "letter": "KX",
@@ -8160,8 +8185,8 @@ let starsByConstellation = {
     ],
     "Pyx": [
         {
-            "longitude": 131.07416666666666,
-            "latitude": -33.250277777777775,
+            "longitude": 131.07,
+            "latitude": -33.25,
             "magnitude": 3.68,
             "b_v": -0.18,
             "letter": "alpha",
@@ -8170,8 +8195,8 @@ let starsByConstellation = {
             "bsNo": "3468"
         },
         {
-            "longitude": 130.19708333333332,
-            "latitude": -35.37111111111111,
+            "longitude": 130.2,
+            "latitude": -35.37,
             "magnitude": 3.97,
             "b_v": 0.94,
             "letter": "beta",
@@ -8180,8 +8205,8 @@ let starsByConstellation = {
             "bsNo": "3438"
         },
         {
-            "longitude": 132.81875,
-            "latitude": -27.775555555555556,
+            "longitude": 132.82,
+            "latitude": -27.78,
             "magnitude": 4.02,
             "b_v": 1.27,
             "letter": "gamma",
@@ -8190,8 +8215,8 @@ let starsByConstellation = {
             "bsNo": "3518"
         },
         {
-            "longitude": 140.56708333333333,
-            "latitude": -26.040555555555557,
+            "longitude": 140.57,
+            "latitude": -26.04,
             "magnitude": 4.71,
             "b_v": 1.63,
             "letter": "theta",
@@ -8202,8 +8227,8 @@ let starsByConstellation = {
     ],
     "Leo": [
         {
-            "longitude": 152.32541666666665,
-            "latitude": 11.881111111111112,
+            "longitude": 152.33,
+            "latitude": 11.88,
             "magnitude": 1.36,
             "b_v": -0.09,
             "letter": "alpha",
@@ -8212,8 +8237,8 @@ let starsByConstellation = {
             "bsNo": "3982"
         },
         {
-            "longitude": 155.23375,
-            "latitude": 19.7525,
+            "longitude": 155.23,
+            "latitude": 19.75,
             "magnitude": 2.01,
             "b_v": 1.13,
             "letter": "gamma^1",
@@ -8222,8 +8247,8 @@ let starsByConstellation = {
             "bsNo": "4057"
         },
         {
-            "longitude": 177.48791666666668,
-            "latitude": 14.474166666666667,
+            "longitude": 177.49,
+            "latitude": 14.47,
             "magnitude": 2.14,
             "b_v": 0.09,
             "letter": "beta",
@@ -8232,8 +8257,8 @@ let starsByConstellation = {
             "bsNo": "4534"
         },
         {
-            "longitude": 168.75916666666666,
-            "latitude": 20.427500000000002,
+            "longitude": 168.76,
+            "latitude": 20.43,
             "magnitude": 2.56,
             "b_v": 0.13,
             "letter": "delta",
@@ -8242,8 +8267,8 @@ let starsByConstellation = {
             "bsNo": "4357"
         },
         {
-            "longitude": 146.71041666666667,
-            "latitude": 23.692777777777778,
+            "longitude": 146.71,
+            "latitude": 23.69,
             "magnitude": 2.97,
             "b_v": 0.81,
             "letter": "epsilon",
@@ -8252,8 +8277,8 @@ let starsByConstellation = {
             "bsNo": "3873"
         },
         {
-            "longitude": 168.78916666666666,
-            "latitude": 15.33361111111111,
+            "longitude": 168.79,
+            "latitude": 15.33,
             "magnitude": 3.33,
             "b_v": 0,
             "letter": "theta",
@@ -8262,8 +8287,8 @@ let starsByConstellation = {
             "bsNo": "4359"
         },
         {
-            "longitude": 154.415,
-            "latitude": 23.329444444444444,
+            "longitude": 154.42,
+            "latitude": 23.33,
             "magnitude": 3.43,
             "b_v": 0.31,
             "letter": "zeta",
@@ -8272,8 +8297,8 @@ let starsByConstellation = {
             "bsNo": "4031"
         },
         {
-            "longitude": 152.07125,
-            "latitude": 16.67666666666667,
+            "longitude": 152.07,
+            "latitude": 16.68,
             "magnitude": 3.48,
             "b_v": -0.03,
             "letter": "eta",
@@ -8282,8 +8307,8 @@ let starsByConstellation = {
             "bsNo": "3975"
         },
         {
-            "longitude": 145.52083333333334,
-            "latitude": 9.811944444444444,
+            "longitude": 145.52,
+            "latitude": 9.81,
             "magnitude": 3.52,
             "b_v": 0.52,
             "letter": "omicron",
@@ -8292,8 +8317,8 @@ let starsByConstellation = {
             "bsNo": "3852"
         },
         {
-            "longitude": 158.43291666666667,
-            "latitude": 9.216111111111111,
+            "longitude": 158.43,
+            "latitude": 9.22,
             "magnitude": 3.84,
             "b_v": -0.15,
             "letter": "rho",
@@ -8302,8 +8327,8 @@ let starsByConstellation = {
             "bsNo": "4133"
         },
         {
-            "longitude": 148.43875,
-            "latitude": 25.92388888888889,
+            "longitude": 148.44,
+            "latitude": 25.92,
             "magnitude": 3.88,
             "b_v": 1.22,
             "letter": "mu",
@@ -8312,8 +8337,8 @@ let starsByConstellation = {
             "bsNo": "3905"
         },
         {
-            "longitude": 171.20875,
-            "latitude": 10.432777777777778,
+            "longitude": 171.21,
+            "latitude": 10.43,
             "magnitude": 4,
             "b_v": 0.42,
             "letter": "iota",
@@ -8322,8 +8347,8 @@ let starsByConstellation = {
             "bsNo": "4399"
         },
         {
-            "longitude": 170.50958333333332,
-            "latitude": 5.933333333333334,
+            "longitude": 170.51,
+            "latitude": 5.93,
             "magnitude": 4.05,
             "b_v": -0.06,
             "letter": "sigma",
@@ -8332,8 +8357,8 @@ let starsByConstellation = {
             "bsNo": "4386"
         },
         {
-            "longitude": 164.13958333333332,
-            "latitude": 24.65611111111111,
+            "longitude": 164.14,
+            "latitude": 24.66,
             "magnitude": 4.3,
             "b_v": 0.02,
             "constell": "Leo",
@@ -8341,8 +8366,8 @@ let starsByConstellation = {
             "bsNo": "4259"
         },
         {
-            "longitude": 174.46125,
-            "latitude": -0.9205555555555556,
+            "longitude": 174.46,
+            "latitude": -0.92,
             "magnitude": 4.3,
             "b_v": 0.98,
             "letter": "upsilon",
@@ -8351,7 +8376,7 @@ let starsByConstellation = {
             "bsNo": "4471"
         },
         {
-            "longitude": 143.17916666666667,
+            "longitude": 143.18,
             "latitude": 22.89,
             "magnitude": 4.32,
             "b_v": 1.54,
@@ -8361,8 +8386,8 @@ let starsByConstellation = {
             "bsNo": "3773"
         },
         {
-            "longitude": 152.20791666666668,
-            "latitude": 9.911111111111111,
+            "longitude": 152.21,
+            "latitude": 9.91,
             "magnitude": 4.39,
             "b_v": 1.45,
             "constell": "Leo",
@@ -8370,8 +8395,8 @@ let starsByConstellation = {
             "bsNo": "3980"
         },
         {
-            "longitude": 165.81541666666666,
-            "latitude": 20.085555555555555,
+            "longitude": 165.82,
+            "latitude": 20.09,
             "magnitude": 4.42,
             "b_v": 0.05,
             "constell": "Leo",
@@ -8379,8 +8404,8 @@ let starsByConstellation = {
             "bsNo": "4300"
         },
         {
-            "longitude": 169.38791666666665,
-            "latitude": -3.7475,
+            "longitude": 169.39,
+            "latitude": -3.75,
             "magnitude": 4.45,
             "b_v": 0.21,
             "letter": "phi",
@@ -8389,8 +8414,8 @@ let starsByConstellation = {
             "bsNo": "4368"
         },
         {
-            "longitude": 141.4175,
-            "latitude": 26.10611111111111,
+            "longitude": 141.42,
+            "latitude": 26.11,
             "magnitude": 4.47,
             "b_v": 1.22,
             "letter": "kappa",
@@ -8399,8 +8424,8 @@ let starsByConstellation = {
             "bsNo": "3731"
         },
         {
-            "longitude": 177.22166666666666,
-            "latitude": 20.121666666666666,
+            "longitude": 177.22,
+            "latitude": 20.12,
             "magnitude": 4.5,
             "b_v": 0.55,
             "letter": "DQ",
@@ -8409,8 +8434,8 @@ let starsByConstellation = {
             "bsNo": "4527"
         },
         {
-            "longitude": 166.47958333333332,
-            "latitude": 7.2411111111111115,
+            "longitude": 166.48,
+            "latitude": 7.24,
             "magnitude": 4.62,
             "b_v": 0.33,
             "letter": "chi",
@@ -8419,8 +8444,8 @@ let starsByConstellation = {
             "bsNo": "4310"
         },
         {
-            "longitude": 150.28416666666666,
-            "latitude": 7.959722222222222,
+            "longitude": 150.28,
+            "latitude": 7.96,
             "magnitude": 4.68,
             "b_v": 1.59,
             "letter": "pi",
@@ -8429,8 +8454,8 @@ let starsByConstellation = {
             "bsNo": "3950"
         },
         {
-            "longitude": 165.36583333333334,
-            "latitude": 3.5233333333333334,
+            "longitude": 165.37,
+            "latitude": 3.52,
             "magnitude": 4.84,
             "b_v": 1.14,
             "constell": "Leo",
@@ -8438,8 +8463,8 @@ let starsByConstellation = {
             "bsNo": "4291"
         },
         {
-            "longitude": 172.20916666666668,
-            "latitude": 2.7597222222222224,
+            "longitude": 172.21,
+            "latitude": 2.76,
             "magnitude": 4.95,
             "b_v": 1,
             "letter": "tau",
@@ -8448,8 +8473,8 @@ let starsByConstellation = {
             "bsNo": "4418"
         },
         {
-            "longitude": 143.22166666666666,
-            "latitude": 11.221388888888889,
+            "longitude": 143.22,
+            "latitude": 11.22,
             "magnitude": 4.99,
             "b_v": 1.05,
             "letter": "xi",
@@ -8458,8 +8483,8 @@ let starsByConstellation = {
             "bsNo": "3782"
         },
         {
-            "longitude": 162.54375,
-            "latitude": 10.452222222222222,
+            "longitude": 162.54,
+            "latitude": 10.45,
             "magnitude": 5.32,
             "b_v": 0.04,
             "constell": "Leo",
@@ -8467,8 +8492,8 @@ let starsByConstellation = {
             "bsNo": "4227"
         },
         {
-            "longitude": 146.17083333333332,
-            "latitude": 13.940833333333334,
+            "longitude": 146.17,
+            "latitude": 13.94,
             "magnitude": 5.36,
             "b_v": 1.61,
             "letter": "psi",
@@ -8477,8 +8502,8 @@ let starsByConstellation = {
             "bsNo": "3866"
         },
         {
-            "longitude": 158.28208333333333,
-            "latitude": 14.046944444444444,
+            "longitude": 158.28,
+            "latitude": 14.05,
             "magnitude": 5.43,
             "b_v": 1.7,
             "constell": "Leo",
@@ -8486,8 +8511,8 @@ let starsByConstellation = {
             "bsNo": "4127"
         },
         {
-            "longitude": 161.8375,
-            "latitude": 18.79888888888889,
+            "longitude": 161.84,
+            "latitude": 18.8,
             "magnitude": 5.5,
             "b_v": 1.13,
             "constell": "Leo",
@@ -8495,8 +8520,8 @@ let starsByConstellation = {
             "bsNo": "4208"
         },
         {
-            "longitude": 179.14375,
-            "latitude": 15.549444444444445,
+            "longitude": 179.14,
+            "latitude": 15.55,
             "magnitude": 5.53,
             "b_v": 0.12,
             "constell": "Leo",
@@ -8504,8 +8529,8 @@ let starsByConstellation = {
             "bsNo": "4564"
         },
         {
-            "longitude": 147.12458333333333,
-            "latitude": 11.346944444444444,
+            "longitude": 147.12,
+            "latitude": 11.35,
             "magnitude": 10.35,
             "b_v": 1.5,
             "letter": "R",
@@ -8516,8 +8541,8 @@ let starsByConstellation = {
     ],
     "Ant": [
         {
-            "longitude": 156.98875,
-            "latitude": -31.15722222222222,
+            "longitude": 156.99,
+            "latitude": -31.16,
             "magnitude": 4.28,
             "b_v": 1.43,
             "letter": "alpha",
@@ -8526,8 +8551,8 @@ let starsByConstellation = {
             "bsNo": "4104"
         },
         {
-            "longitude": 142.49208333333334,
-            "latitude": -36.02861111111111,
+            "longitude": 142.49,
+            "latitude": -36.03,
             "magnitude": 4.51,
             "b_v": 1.41,
             "letter": "epsilon",
@@ -8536,8 +8561,8 @@ let starsByConstellation = {
             "bsNo": "3765"
         },
         {
-            "longitude": 164.38416666666666,
-            "latitude": -37.23222222222223,
+            "longitude": 164.38,
+            "latitude": -37.23,
             "magnitude": 4.6,
             "b_v": 1.01,
             "letter": "iota",
@@ -8546,8 +8571,8 @@ let starsByConstellation = {
             "bsNo": "4273"
         },
         {
-            "longitude": 146.24583333333334,
-            "latitude": -27.85027777777778,
+            "longitude": 146.25,
+            "latitude": -27.85,
             "magnitude": 4.78,
             "b_v": 0.52,
             "letter": "theta",
@@ -8556,8 +8581,8 @@ let starsByConstellation = {
             "bsNo": "3871"
         },
         {
-            "longitude": 149.90583333333333,
-            "latitude": -35.97527777777778,
+            "longitude": 149.91,
+            "latitude": -35.98,
             "magnitude": 5.23,
             "b_v": 0.3,
             "letter": "eta",
@@ -8566,7 +8591,7 @@ let starsByConstellation = {
             "bsNo": "3947"
         },
         {
-            "longitude": 154.7325,
+            "longitude": 154.73,
             "latitude": -29.08,
             "magnitude": 5.52,
             "b_v": 0.28,
@@ -8578,7 +8603,7 @@ let starsByConstellation = {
     ],
     "LMi": [
         {
-            "longitude": 163.57166666666666,
+            "longitude": 163.57,
             "latitude": 34.12,
             "magnitude": 3.79,
             "b_v": 1.04,
@@ -8587,8 +8612,8 @@ let starsByConstellation = {
             "bsNo": "4247"
         },
         {
-            "longitude": 157.2225,
-            "latitude": 36.61694444444444,
+            "longitude": 157.22,
+            "latitude": 36.62,
             "magnitude": 4.2,
             "b_v": 0.91,
             "letter": "beta",
@@ -8597,8 +8622,8 @@ let starsByConstellation = {
             "bsNo": "4100"
         },
         {
-            "longitude": 152.11416666666668,
-            "latitude": 35.15861111111111,
+            "longitude": 152.11,
+            "latitude": 35.16,
             "magnitude": 4.49,
             "b_v": 0.19,
             "constell": "LMi",
@@ -8606,8 +8631,8 @@ let starsByConstellation = {
             "bsNo": "3974"
         },
         {
-            "longitude": 143.8225,
-            "latitude": 36.31888888888889,
+            "longitude": 143.82,
+            "latitude": 36.32,
             "magnitude": 4.54,
             "b_v": 0.91,
             "letter": "SU",
@@ -8616,8 +8641,8 @@ let starsByConstellation = {
             "bsNo": "3800"
         },
         {
-            "longitude": 159.92541666666668,
-            "latitude": 31.884722222222223,
+            "longitude": 159.93,
+            "latitude": 31.88,
             "magnitude": 4.68,
             "b_v": 0.82,
             "constell": "LMi",
@@ -8625,8 +8650,8 @@ let starsByConstellation = {
             "bsNo": "4166"
         },
         {
-            "longitude": 161.09125,
-            "latitude": 23.09638888888889,
+            "longitude": 161.09,
+            "latitude": 23.1,
             "magnitude": 5.08,
             "b_v": 0.04,
             "constell": "LMi",
@@ -8634,8 +8659,8 @@ let starsByConstellation = {
             "bsNo": "4192"
         },
         {
-            "longitude": 149.6875,
-            "latitude": 40.97138888888889,
+            "longitude": 149.69,
+            "latitude": 40.97,
             "magnitude": 5.11,
             "b_v": 0.48,
             "constell": "LMi",
@@ -8643,8 +8668,8 @@ let starsByConstellation = {
             "bsNo": "3928"
         },
         {
-            "longitude": 161.70833333333334,
-            "latitude": 30.58972222222222,
+            "longitude": 161.71,
+            "latitude": 30.59,
             "magnitude": 5.36,
             "b_v": -0.05,
             "constell": "LMi",
@@ -8652,8 +8677,8 @@ let starsByConstellation = {
             "bsNo": "4203"
         },
         {
-            "longitude": 150.50375,
-            "latitude": 31.836944444444445,
+            "longitude": 150.5,
+            "latitude": 31.84,
             "magnitude": 5.37,
             "b_v": 0.68,
             "constell": "LMi",
@@ -8663,8 +8688,8 @@ let starsByConstellation = {
     ],
     "Sex": [
         {
-            "longitude": 152.20833333333334,
-            "latitude": -0.4577777777777778,
+            "longitude": 152.21,
+            "latitude": -0.46,
             "magnitude": 4.48,
             "b_v": -0.03,
             "letter": "alpha",
@@ -8673,8 +8698,8 @@ let starsByConstellation = {
             "bsNo": "3981"
         },
         {
-            "longitude": 157.59166666666667,
-            "latitude": -2.8291666666666666,
+            "longitude": 157.59,
+            "latitude": -2.83,
             "magnitude": 5.19,
             "b_v": -0.05,
             "letter": "delta",
@@ -8683,8 +8708,8 @@ let starsByConstellation = {
             "bsNo": "4116"
         },
         {
-            "longitude": 154.625,
-            "latitude": -8.156944444444445,
+            "longitude": 154.63,
+            "latitude": -8.16,
             "magnitude": 5.25,
             "b_v": 0.34,
             "letter": "epsilon",
@@ -8695,8 +8720,8 @@ let starsByConstellation = {
     ],
     "Crt": [
         {
-            "longitude": 170.05416666666667,
-            "latitude": -14.873333333333333,
+            "longitude": 170.05,
+            "latitude": -14.87,
             "magnitude": 3.56,
             "b_v": 1.11,
             "letter": "delta",
@@ -8705,8 +8730,8 @@ let starsByConstellation = {
             "bsNo": "4382"
         },
         {
-            "longitude": 171.43958333333333,
-            "latitude": -17.780277777777776,
+            "longitude": 171.44,
+            "latitude": -17.78,
             "magnitude": 4.06,
             "b_v": 0.22,
             "letter": "gamma",
@@ -8715,8 +8740,8 @@ let starsByConstellation = {
             "bsNo": "4405"
         },
         {
-            "longitude": 165.15708333333333,
-            "latitude": -18.392222222222223,
+            "longitude": 165.16,
+            "latitude": -18.39,
             "magnitude": 4.08,
             "b_v": 1.08,
             "letter": "alpha",
@@ -8725,8 +8750,8 @@ let starsByConstellation = {
             "bsNo": "4287"
         },
         {
-            "longitude": 168.13041666666666,
-            "latitude": -22.921666666666667,
+            "longitude": 168.13,
+            "latitude": -22.92,
             "magnitude": 4.46,
             "b_v": 0.03,
             "letter": "beta",
@@ -8735,8 +8760,8 @@ let starsByConstellation = {
             "bsNo": "4343"
         },
         {
-            "longitude": 174.39291666666668,
-            "latitude": -9.899166666666666,
+            "longitude": 174.39,
+            "latitude": -9.9,
             "magnitude": 4.7,
             "b_v": -0.07,
             "letter": "theta",
@@ -8745,8 +8770,8 @@ let starsByConstellation = {
             "bsNo": "4468"
         },
         {
-            "longitude": 176.41291666666666,
-            "latitude": -18.448055555555555,
+            "longitude": 176.41,
+            "latitude": -18.45,
             "magnitude": 4.71,
             "b_v": 0.96,
             "letter": "zeta",
@@ -8755,8 +8780,8 @@ let starsByConstellation = {
             "bsNo": "4514"
         },
         {
-            "longitude": 179.2275,
-            "latitude": -17.248333333333335,
+            "longitude": 179.23,
+            "latitude": -17.25,
             "magnitude": 5.17,
             "b_v": -0.02,
             "letter": "eta",
@@ -8765,8 +8790,8 @@ let starsByConstellation = {
             "bsNo": "4567"
         },
         {
-            "longitude": 169.46416666666667,
-            "latitude": -7.230277777777778,
+            "longitude": 169.46,
+            "latitude": -7.23,
             "magnitude": 6.11,
             "b_v": 0.21,
             "letter": "SV",
@@ -8777,8 +8802,8 @@ let starsByConstellation = {
     ],
     "Cen": [
         {
-            "longitude": 220.20125,
-            "latitude": -60.907222222222224,
+            "longitude": 220.2,
+            "latitude": -60.91,
             "magnitude": -0.01,
             "b_v": 0.71,
             "letter": "alpha^1",
@@ -8787,8 +8812,8 @@ let starsByConstellation = {
             "bsNo": "5459"
         },
         {
-            "longitude": 211.26833333333335,
-            "latitude": -60.45666666666667,
+            "longitude": 211.27,
+            "latitude": -60.46,
             "magnitude": 0.61,
             "b_v": -0.23,
             "letter": "beta",
@@ -8797,8 +8822,8 @@ let starsByConstellation = {
             "bsNo": "5267"
         },
         {
-            "longitude": 220.19958333333332,
-            "latitude": -60.906388888888884,
+            "longitude": 220.2,
+            "latitude": -60.91,
             "magnitude": 1.35,
             "b_v": 0.9,
             "letter": "alpha^2",
@@ -8807,8 +8832,8 @@ let starsByConstellation = {
             "bsNo": "5460"
         },
         {
-            "longitude": 211.92958333333334,
-            "latitude": -36.45527777777778,
+            "longitude": 211.93,
+            "latitude": -36.46,
             "magnitude": 2.06,
             "b_v": 1.01,
             "letter": "theta",
@@ -8817,8 +8842,8 @@ let starsByConstellation = {
             "bsNo": "5288"
         },
         {
-            "longitude": 190.6225,
-            "latitude": -49.05555555555555,
+            "longitude": 190.62,
+            "latitude": -49.06,
             "magnitude": 2.2,
             "b_v": -0.02,
             "letter": "gamma",
@@ -8827,8 +8852,8 @@ let starsByConstellation = {
             "bsNo": "4819"
         },
         {
-            "longitude": 205.25208333333333,
-            "latitude": -53.55472222222222,
+            "longitude": 205.25,
+            "latitude": -53.55,
             "magnitude": 2.29,
             "b_v": -0.17,
             "letter": "epsilon",
@@ -8837,8 +8862,8 @@ let starsByConstellation = {
             "bsNo": "5132"
         },
         {
-            "longitude": 219.15625,
-            "latitude": -42.23361111111111,
+            "longitude": 219.16,
+            "latitude": -42.23,
             "magnitude": 2.33,
             "b_v": -0.16,
             "letter": "eta",
@@ -8848,7 +8873,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 209.16,
-            "latitude": -47.37388888888889,
+            "latitude": -47.37,
             "magnitude": 2.55,
             "b_v": -0.18,
             "letter": "zeta",
@@ -8857,8 +8882,8 @@ let starsByConstellation = {
             "bsNo": "5231"
         },
         {
-            "longitude": 182.31791666666666,
-            "latitude": -50.819722222222225,
+            "longitude": 182.32,
+            "latitude": -50.82,
             "magnitude": 2.58,
             "b_v": -0.13,
             "letter": "delta",
@@ -8867,8 +8892,8 @@ let starsByConstellation = {
             "bsNo": "4621"
         },
         {
-            "longitude": 200.39666666666668,
-            "latitude": -36.80416666666667,
+            "longitude": 200.4,
+            "latitude": -36.8,
             "magnitude": 2.75,
             "b_v": 0.07,
             "letter": "iota",
@@ -8877,8 +8902,8 @@ let starsByConstellation = {
             "bsNo": "5028"
         },
         {
-            "longitude": 174.14916666666667,
-            "latitude": -63.11666666666667,
+            "longitude": 174.15,
+            "latitude": -63.12,
             "magnitude": 3.11,
             "b_v": -0.04,
             "letter": "lambda",
@@ -8887,8 +8912,8 @@ let starsByConstellation = {
             "bsNo": "4467"
         },
         {
-            "longitude": 225.07666666666665,
-            "latitude": -42.17333333333333,
+            "longitude": 225.08,
+            "latitude": -42.17,
             "magnitude": 3.13,
             "b_v": -0.21,
             "letter": "kappa",
@@ -8897,8 +8922,8 @@ let starsByConstellation = {
             "bsNo": "5576"
         },
         {
-            "longitude": 207.64041666666665,
-            "latitude": -41.774166666666666,
+            "longitude": 207.64,
+            "latitude": -41.77,
             "magnitude": 3.41,
             "b_v": -0.23,
             "letter": "nu",
@@ -8907,8 +8932,8 @@ let starsByConstellation = {
             "bsNo": "5190"
         },
         {
-            "longitude": 207.66958333333332,
-            "latitude": -42.56027777777778,
+            "longitude": 207.67,
+            "latitude": -42.56,
             "magnitude": 3.47,
             "b_v": -0.17,
             "letter": "mu",
@@ -8917,8 +8942,8 @@ let starsByConstellation = {
             "bsNo": "5193"
         },
         {
-            "longitude": 209.83541666666667,
-            "latitude": -42.18555555555555,
+            "longitude": 209.84,
+            "latitude": -42.19,
             "magnitude": 3.83,
             "b_v": -0.22,
             "letter": "phi",
@@ -8927,8 +8952,8 @@ let starsByConstellation = {
             "bsNo": "5248"
         },
         {
-            "longitude": 189.66666666666666,
-            "latitude": -48.6375,
+            "longitude": 189.67,
+            "latitude": -48.64,
             "magnitude": 3.85,
             "b_v": 0.05,
             "letter": "tau",
@@ -8937,8 +8962,8 @@ let starsByConstellation = {
             "bsNo": "4802"
         },
         {
-            "longitude": 209.94208333333333,
-            "latitude": -44.888333333333335,
+            "longitude": 209.94,
+            "latitude": -44.89,
             "magnitude": 3.87,
             "b_v": -0.21,
             "letter": "upsilon^1",
@@ -8947,8 +8972,8 @@ let starsByConstellation = {
             "bsNo": "5249"
         },
         {
-            "longitude": 170.4525,
-            "latitude": -54.58694444444445,
+            "longitude": 170.45,
+            "latitude": -54.59,
             "magnitude": 3.9,
             "b_v": -0.16,
             "letter": "pi",
@@ -8957,8 +8982,8 @@ let starsByConstellation = {
             "bsNo": "4390"
         },
         {
-            "longitude": 187.24833333333333,
-            "latitude": -50.327222222222225,
+            "longitude": 187.25,
+            "latitude": -50.33,
             "magnitude": 3.91,
             "b_v": -0.19,
             "letter": "sigma",
@@ -8967,8 +8992,8 @@ let starsByConstellation = {
             "bsNo": "4743"
         },
         {
-            "longitude": 183.14333333333335,
-            "latitude": -52.465833333333336,
+            "longitude": 183.14,
+            "latitude": -52.47,
             "magnitude": 3.97,
             "b_v": -0.16,
             "letter": "rho",
@@ -8977,8 +9002,8 @@ let starsByConstellation = {
             "bsNo": "4638"
         },
         {
-            "longitude": 215.40708333333333,
-            "latitude": -37.965,
+            "longitude": 215.41,
+            "latitude": -37.97,
             "magnitude": 4.05,
             "b_v": -0.03,
             "letter": "psi",
@@ -8987,8 +9012,8 @@ let starsByConstellation = {
             "bsNo": "5367"
         },
         {
-            "longitude": 207.61625,
-            "latitude": -34.5375,
+            "longitude": 207.62,
+            "latitude": -34.54,
             "magnitude": 4.19,
             "b_v": 1.52,
             "letter": "v806",
@@ -8997,8 +9022,8 @@ let starsByConstellation = {
             "bsNo": "5192"
         },
         {
-            "longitude": 206.67166666666665,
-            "latitude": -33.13166666666667,
+            "longitude": 206.67,
+            "latitude": -33.13,
             "magnitude": 4.23,
             "b_v": 0.39,
             "constell": "Cen",
@@ -9006,8 +9031,8 @@ let starsByConstellation = {
             "bsNo": "5168"
         },
         {
-            "longitude": 196.98541666666668,
-            "latitude": -49.99944444444444,
+            "longitude": 196.99,
+            "latitude": -50,
             "magnitude": 4.27,
             "b_v": -0.18,
             "letter": "xi^2",
@@ -9016,8 +9041,8 @@ let starsByConstellation = {
             "bsNo": "4942"
         },
         {
-            "longitude": 210.70625,
-            "latitude": -45.6875,
+            "longitude": 210.71,
+            "latitude": -45.69,
             "magnitude": 4.34,
             "b_v": 0.6,
             "letter": "upsilon^2",
@@ -9026,8 +9051,8 @@ let starsByConstellation = {
             "bsNo": "5260"
         },
         {
-            "longitude": 211.78041666666667,
-            "latitude": -41.26277777777778,
+            "longitude": 211.78,
+            "latitude": -41.26,
             "magnitude": 4.36,
             "b_v": -0.2,
             "letter": "chi",
@@ -9036,8 +9061,8 @@ let starsByConstellation = {
             "bsNo": "5285"
         },
         {
-            "longitude": 216.03041666666667,
-            "latitude": -39.590833333333336,
+            "longitude": 216.03,
+            "latitude": -39.59,
             "magnitude": 4.41,
             "b_v": -0.19,
             "letter": "v761",
@@ -9046,8 +9071,8 @@ let starsByConstellation = {
             "bsNo": "5378"
         },
         {
-            "longitude": 176.09083333333334,
-            "latitude": -62.586666666666666,
+            "longitude": 176.09,
+            "latitude": -62.59,
             "magnitude": 5,
             "b_v": 0.78,
             "letter": "v810",
@@ -9056,8 +9081,8 @@ let starsByConstellation = {
             "bsNo": "4511"
         },
         {
-            "longitude": 205.27208333333334,
-            "latitude": -50.03805555555555,
+            "longitude": 205.27,
+            "latitude": -50.04,
             "magnitude": 5.74,
             "b_v": 1.5,
             "letter": "v744",
@@ -9066,8 +9091,8 @@ let starsByConstellation = {
             "bsNo": "5134"
         },
         {
-            "longitude": 207.10458333333332,
-            "latitude": -62.67666666666666,
+            "longitude": 207.1,
+            "latitude": -62.68,
             "magnitude": 6.4,
             "b_v": null,
             "letter": "v766",
@@ -9078,8 +9103,8 @@ let starsByConstellation = {
     ],
     "Dra": [
         {
-            "longitude": 269.25333333333333,
-            "latitude": 51.487500000000004,
+            "longitude": 269.25,
+            "latitude": 51.49,
             "magnitude": 2.24,
             "b_v": 1.52,
             "letter": "gamma",
@@ -9088,8 +9113,8 @@ let starsByConstellation = {
             "bsNo": "6705"
         },
         {
-            "longitude": 246.05791666666667,
-            "latitude": 61.475,
+            "longitude": 246.06,
+            "latitude": 61.48,
             "magnitude": 2.73,
             "b_v": 0.91,
             "letter": "eta",
@@ -9098,8 +9123,8 @@ let starsByConstellation = {
             "bsNo": "6132"
         },
         {
-            "longitude": 262.70708333333334,
-            "latitude": 52.288888888888884,
+            "longitude": 262.71,
+            "latitude": 52.29,
             "magnitude": 2.79,
             "b_v": 0.95,
             "letter": "beta",
@@ -9108,8 +9133,8 @@ let starsByConstellation = {
             "bsNo": "6536"
         },
         {
-            "longitude": 288.13875,
-            "latitude": 67.69222222222223,
+            "longitude": 288.14,
+            "latitude": 67.69,
             "magnitude": 3.07,
             "b_v": 0.99,
             "letter": "delta",
@@ -9119,7 +9144,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 257.21,
-            "latitude": 65.69333333333334,
+            "latitude": 65.69,
             "magnitude": 3.17,
             "b_v": -0.12,
             "letter": "zeta",
@@ -9128,8 +9153,8 @@ let starsByConstellation = {
             "bsNo": "6396"
         },
         {
-            "longitude": 231.33041666666668,
-            "latitude": 58.905277777777776,
+            "longitude": 231.33,
+            "latitude": 58.91,
             "magnitude": 3.29,
             "b_v": 1.17,
             "letter": "iota",
@@ -9138,7 +9163,7 @@ let starsByConstellation = {
             "bsNo": "5744"
         },
         {
-            "longitude": 275.185,
+            "longitude": 275.19,
             "latitude": 72.74,
             "magnitude": 3.55,
             "b_v": 0.49,
@@ -9148,8 +9173,8 @@ let starsByConstellation = {
             "bsNo": "6927"
         },
         {
-            "longitude": 211.21583333333334,
-            "latitude": 64.2925,
+            "longitude": 211.22,
+            "latitude": 64.29,
             "magnitude": 3.67,
             "b_v": -0.05,
             "letter": "alpha",
@@ -9158,8 +9183,8 @@ let starsByConstellation = {
             "bsNo": "5291"
         },
         {
-            "longitude": 268.4579166666667,
-            "latitude": 56.87027777777778,
+            "longitude": 268.46,
+            "latitude": 56.87,
             "magnitude": 3.73,
             "b_v": 1.18,
             "letter": "xi",
@@ -9168,8 +9193,8 @@ let starsByConstellation = {
             "bsNo": "6688"
         },
         {
-            "longitude": 173.10625,
-            "latitude": 69.23416666666667,
+            "longitude": 173.11,
+            "latitude": 69.23,
             "magnitude": 3.82,
             "b_v": 1.61,
             "letter": "lambda",
@@ -9178,8 +9203,8 @@ let starsByConstellation = {
             "bsNo": "4434"
         },
         {
-            "longitude": 297.02625,
-            "latitude": 70.3125,
+            "longitude": 297.03,
+            "latitude": 70.31,
             "magnitude": 3.84,
             "b_v": 0.89,
             "letter": "epsilon",
@@ -9188,8 +9213,8 @@ let starsByConstellation = {
             "bsNo": "7582"
         },
         {
-            "longitude": 188.555,
-            "latitude": 69.69194444444445,
+            "longitude": 188.56,
+            "latitude": 69.69,
             "magnitude": 3.85,
             "b_v": -0.12,
             "letter": "kappa",
@@ -9198,8 +9223,8 @@ let starsByConstellation = {
             "bsNo": "4787"
         },
         {
-            "longitude": 240.555,
-            "latitude": 58.51888888888889,
+            "longitude": 240.56,
+            "latitude": 58.52,
             "magnitude": 4.01,
             "b_v": 0.53,
             "letter": "theta",
@@ -9208,8 +9233,8 @@ let starsByConstellation = {
             "bsNo": "5986"
         },
         {
-            "longitude": 275.12625,
-            "latitude": 71.34666666666666,
+            "longitude": 275.13,
+            "latitude": 71.35,
             "magnitude": 4.22,
             "b_v": -0.09,
             "letter": "phi",
@@ -9218,8 +9243,8 @@ let starsByConstellation = {
             "bsNo": "6920"
         },
         {
-            "longitude": 288.80125,
-            "latitude": 73.3875,
+            "longitude": 288.8,
+            "latitude": 73.39,
             "magnitude": 4.45,
             "b_v": 1.26,
             "letter": "tau",
@@ -9228,8 +9253,8 @@ let starsByConstellation = {
             "bsNo": "7352"
         },
         {
-            "longitude": 265.40791666666667,
-            "latitude": 72.13972222222223,
+            "longitude": 265.41,
+            "latitude": 72.14,
             "magnitude": 4.57,
             "b_v": 0.43,
             "letter": "psi",
@@ -9238,8 +9263,8 @@ let starsByConstellation = {
             "bsNo": "6636"
         },
         {
-            "longitude": 207.98583333333335,
-            "latitude": 64.63722222222223,
+            "longitude": 207.99,
+            "latitude": 64.64,
             "magnitude": 4.58,
             "b_v": 1.57,
             "letter": "CU",
@@ -9248,7 +9273,7 @@ let starsByConstellation = {
             "bsNo": "5226"
         },
         {
-            "longitude": 282.8645833333333,
+            "longitude": 282.86,
             "latitude": 59.41,
             "magnitude": 4.63,
             "b_v": 1.19,
@@ -9258,8 +9283,8 @@ let starsByConstellation = {
             "bsNo": "7125"
         },
         {
-            "longitude": 293.0808333333333,
-            "latitude": 69.69083333333333,
+            "longitude": 293.08,
+            "latitude": 69.69,
             "magnitude": 4.67,
             "b_v": 0.79,
             "letter": "sigma",
@@ -9268,8 +9293,8 @@ let starsByConstellation = {
             "bsNo": "7462"
         },
         {
-            "longitude": 264.2129166666667,
-            "latitude": 68.74972222222222,
+            "longitude": 264.21,
+            "latitude": 68.75,
             "magnitude": 4.77,
             "b_v": 0.43,
             "letter": "omega",
@@ -9278,8 +9303,8 @@ let starsByConstellation = {
             "bsNo": "6596"
         },
         {
-            "longitude": 283.5445833333333,
-            "latitude": 71.32027777777778,
+            "longitude": 283.54,
+            "latitude": 71.32,
             "magnitude": 4.82,
             "b_v": 1.15,
             "letter": "upsilon",
@@ -9288,8 +9313,8 @@ let starsByConstellation = {
             "bsNo": "7180"
         },
         {
-            "longitude": 263.1533333333333,
-            "latitude": 55.16166666666666,
+            "longitude": 263.15,
+            "latitude": 55.16,
             "magnitude": 4.86,
             "b_v": 0.28,
             "letter": "nu^2",
@@ -9298,8 +9323,8 @@ let starsByConstellation = {
             "bsNo": "6555"
         },
         {
-            "longitude": 263.1304166666667,
-            "latitude": 55.172777777777775,
+            "longitude": 263.13,
+            "latitude": 55.17,
             "magnitude": 4.89,
             "b_v": 0.25,
             "letter": "nu^1",
@@ -9308,8 +9333,8 @@ let starsByConstellation = {
             "bsNo": "6554"
         },
         {
-            "longitude": 246.98916666666668,
-            "latitude": 68.73027777777779,
+            "longitude": 246.99,
+            "latitude": 68.73,
             "magnitude": 4.94,
             "b_v": -0.05,
             "constell": "Dra",
@@ -9317,8 +9342,8 @@ let starsByConstellation = {
             "bsNo": "6161"
         },
         {
-            "longitude": 239.55208333333334,
-            "latitude": 54.700833333333335,
+            "longitude": 239.55,
+            "latitude": 54.7,
             "magnitude": 4.96,
             "b_v": 0.27,
             "letter": "CL",
@@ -9327,8 +9352,8 @@ let starsByConstellation = {
             "bsNo": "5960"
         },
         {
-            "longitude": 273.4995833333333,
-            "latitude": 64.40333333333334,
+            "longitude": 273.5,
+            "latitude": 64.4,
             "magnitude": 4.99,
             "b_v": 0.44,
             "constell": "Dra",
@@ -9336,8 +9361,8 @@ let starsByConstellation = {
             "bsNo": "6850"
         },
         {
-            "longitude": 267.1675,
-            "latitude": 76.95944444444444,
+            "longitude": 267.17,
+            "latitude": 76.96,
             "magnitude": 5.02,
             "b_v": 0.52,
             "constell": "Dra",
@@ -9345,8 +9370,8 @@ let starsByConstellation = {
             "bsNo": "6701"
         },
         {
-            "longitude": 262.9741666666667,
-            "latitude": 68.12388888888889,
+            "longitude": 262.97,
+            "latitude": 68.12,
             "magnitude": 5.07,
             "b_v": 1.08,
             "constell": "Dra",
@@ -9354,8 +9379,8 @@ let starsByConstellation = {
             "bsNo": "6566"
         },
         {
-            "longitude": 307.81416666666667,
-            "latitude": 75.01444444444445,
+            "longitude": 307.81,
+            "latitude": 75.01,
             "magnitude": 5.18,
             "b_v": 0.1,
             "letter": "AF",
@@ -9364,8 +9389,8 @@ let starsByConstellation = {
             "bsNo": "7879"
         },
         {
-            "longitude": 194.04166666666666,
-            "latitude": 65.34388888888888,
+            "longitude": 194.04,
+            "latitude": 65.34,
             "magnitude": 5.23,
             "b_v": 0.3,
             "constell": "Dra",
@@ -9373,8 +9398,8 @@ let starsByConstellation = {
             "bsNo": "4916"
         },
         {
-            "longitude": 175.85875,
-            "latitude": 66.64805555555556,
+            "longitude": 175.86,
+            "latitude": 66.65,
             "magnitude": 5.32,
             "b_v": 1.27,
             "constell": "Dra",
@@ -9382,8 +9407,8 @@ let starsByConstellation = {
             "bsNo": "4504"
         },
         {
-            "longitude": 281.44916666666666,
-            "latitude": 75.4538888888889,
+            "longitude": 281.45,
+            "latitude": 75.45,
             "magnitude": 5.37,
             "b_v": 0.05,
             "constell": "Dra",
@@ -9393,8 +9418,8 @@ let starsByConstellation = {
     ],
     "Mus": [
         {
-            "longitude": 189.56166666666667,
-            "latitude": -69.23166666666667,
+            "longitude": 189.56,
+            "latitude": -69.23,
             "magnitude": 2.69,
             "b_v": -0.18,
             "letter": "alpha",
@@ -9403,8 +9428,8 @@ let starsByConstellation = {
             "bsNo": "4798"
         },
         {
-            "longitude": 191.84291666666667,
-            "latitude": -68.20361111111112,
+            "longitude": 191.84,
+            "latitude": -68.2,
             "magnitude": 3.04,
             "b_v": -0.18,
             "letter": "beta",
@@ -9413,8 +9438,8 @@ let starsByConstellation = {
             "bsNo": "4844"
         },
         {
-            "longitude": 195.87541666666667,
-            "latitude": -71.64277777777778,
+            "longitude": 195.88,
+            "latitude": -71.64,
             "magnitude": 3.61,
             "b_v": 1.19,
             "letter": "delta",
@@ -9423,8 +9448,8 @@ let starsByConstellation = {
             "bsNo": "4923"
         },
         {
-            "longitude": 176.61083333333335,
-            "latitude": -66.82583333333334,
+            "longitude": 176.61,
+            "latitude": -66.83,
             "magnitude": 3.63,
             "b_v": 0.16,
             "letter": "lambda",
@@ -9433,8 +9458,8 @@ let starsByConstellation = {
             "bsNo": "4520"
         },
         {
-            "longitude": 188.38375,
-            "latitude": -72.22944444444444,
+            "longitude": 188.38,
+            "latitude": -72.23,
             "magnitude": 3.84,
             "b_v": -0.16,
             "letter": "gamma",
@@ -9443,8 +9468,8 @@ let starsByConstellation = {
             "bsNo": "4773"
         },
         {
-            "longitude": 184.63291666666666,
-            "latitude": -68.05805555555555,
+            "longitude": 184.63,
+            "latitude": -68.06,
             "magnitude": 4.06,
             "b_v": 1.6,
             "letter": "epsilon",
@@ -9453,8 +9478,8 @@ let starsByConstellation = {
             "bsNo": "4671"
         },
         {
-            "longitude": 199.11416666666668,
-            "latitude": -67.98666666666666,
+            "longitude": 199.11,
+            "latitude": -67.99,
             "magnitude": 4.79,
             "b_v": -0.08,
             "letter": "eta",
@@ -9465,8 +9490,8 @@ let starsByConstellation = {
     ],
     "Vir": [
         {
-            "longitude": 201.52916666666667,
-            "latitude": -11.252222222222223,
+            "longitude": 201.53,
+            "latitude": -11.25,
             "magnitude": 0.98,
             "b_v": -0.24,
             "letter": "alpha",
@@ -9475,8 +9500,8 @@ let starsByConstellation = {
             "bsNo": "5056"
         },
         {
-            "longitude": 190.63708333333332,
-            "latitude": -1.5455555555555553,
+            "longitude": 190.64,
+            "latitude": -1.55,
             "magnitude": 2.74,
             "b_v": 0.37,
             "letter": "gamma^1",
@@ -9485,8 +9510,8 @@ let starsByConstellation = {
             "bsNo": "4825"
         },
         {
-            "longitude": 195.76208333333332,
-            "latitude": 10.865555555555556,
+            "longitude": 195.76,
+            "latitude": 10.87,
             "magnitude": 2.85,
             "b_v": 0.93,
             "letter": "epsilon",
@@ -9495,8 +9520,8 @@ let starsByConstellation = {
             "bsNo": "4932"
         },
         {
-            "longitude": 203.89666666666668,
-            "latitude": -0.6847222222222222,
+            "longitude": 203.9,
+            "latitude": -0.68,
             "magnitude": 3.38,
             "b_v": 0.11,
             "letter": "zeta",
@@ -9505,8 +9530,8 @@ let starsByConstellation = {
             "bsNo": "5107"
         },
         {
-            "longitude": 194.12125,
-            "latitude": 3.3027777777777776,
+            "longitude": 194.12,
+            "latitude": 3.3,
             "magnitude": 3.39,
             "b_v": 1.57,
             "letter": "delta",
@@ -9515,8 +9540,8 @@ let starsByConstellation = {
             "bsNo": "4910"
         },
         {
-            "longitude": 177.90166666666667,
-            "latitude": 1.666111111111111,
+            "longitude": 177.9,
+            "latitude": 1.67,
             "magnitude": 3.59,
             "b_v": 0.52,
             "letter": "beta",
@@ -9525,7 +9550,7 @@ let starsByConstellation = {
             "bsNo": "4540"
         },
         {
-            "longitude": 221.78375,
+            "longitude": 221.78,
             "latitude": 1.82,
             "magnitude": 3.73,
             "b_v": -0.01,
@@ -9534,8 +9559,8 @@ let starsByConstellation = {
             "bsNo": "5511"
         },
         {
-            "longitude": 220.99625,
-            "latitude": -5.733333333333333,
+            "longitude": 221,
+            "latitude": -5.73,
             "magnitude": 3.87,
             "b_v": 0.39,
             "letter": "mu",
@@ -9544,8 +9569,8 @@ let starsByConstellation = {
             "bsNo": "5487"
         },
         {
-            "longitude": 185.20041666666665,
-            "latitude": -0.7638888888888888,
+            "longitude": 185.2,
+            "latitude": -0.76,
             "magnitude": 3.89,
             "b_v": 0.03,
             "letter": "eta",
@@ -9554,8 +9579,8 @@ let starsByConstellation = {
             "bsNo": "4689"
         },
         {
-            "longitude": 176.68958333333333,
-            "latitude": 6.431388888888889,
+            "longitude": 176.69,
+            "latitude": 6.43,
             "magnitude": 4.04,
             "b_v": 1.5,
             "letter": "nu",
@@ -9564,8 +9589,8 @@ let starsByConstellation = {
             "bsNo": "4517"
         },
         {
-            "longitude": 214.23333333333332,
-            "latitude": -6.083333333333333,
+            "longitude": 214.23,
+            "latitude": -6.08,
             "magnitude": 4.07,
             "b_v": 0.51,
             "letter": "iota",
@@ -9574,8 +9599,8 @@ let starsByConstellation = {
             "bsNo": "5338"
         },
         {
-            "longitude": 181.525,
-            "latitude": 8.635833333333332,
+            "longitude": 181.53,
+            "latitude": 8.64,
             "magnitude": 4.12,
             "b_v": 0.97,
             "letter": "omicron",
@@ -9584,8 +9609,8 @@ let starsByConstellation = {
             "bsNo": "4608"
         },
         {
-            "longitude": 213.45791666666668,
-            "latitude": -10.354444444444445,
+            "longitude": 213.46,
+            "latitude": -10.35,
             "magnitude": 4.18,
             "b_v": 1.32,
             "letter": "kappa",
@@ -9594,8 +9619,8 @@ let starsByConstellation = {
             "bsNo": "5315"
         },
         {
-            "longitude": 210.63458333333332,
-            "latitude": 1.4605555555555556,
+            "longitude": 210.63,
+            "latitude": 1.46,
             "magnitude": 4.23,
             "b_v": 0.12,
             "letter": "tau",
@@ -9604,8 +9629,8 @@ let starsByConstellation = {
             "bsNo": "5264"
         },
         {
-            "longitude": 197.71458333333334,
-            "latitude": -5.631944444444445,
+            "longitude": 197.71,
+            "latitude": -5.63,
             "magnitude": 4.38,
             "b_v": -0.01,
             "letter": "theta",
@@ -9614,8 +9639,8 @@ let starsByConstellation = {
             "bsNo": "4963"
         },
         {
-            "longitude": 225.94666666666666,
-            "latitude": 2.0236111111111112,
+            "longitude": 225.95,
+            "latitude": 2.02,
             "magnitude": 4.39,
             "b_v": 1.03,
             "constell": "Vir",
@@ -9623,8 +9648,8 @@ let starsByConstellation = {
             "bsNo": "5601"
         },
         {
-            "longitude": 215.015,
-            "latitude": -13.450833333333332,
+            "longitude": 215.02,
+            "latitude": -13.45,
             "magnitude": 4.52,
             "b_v": 0.13,
             "letter": "lambda",
@@ -9633,8 +9658,8 @@ let starsByConstellation = {
             "bsNo": "5359"
         },
         {
-            "longitude": 180.4425,
-            "latitude": 6.516666666666667,
+            "longitude": 180.44,
+            "latitude": 6.52,
             "magnitude": 4.65,
             "b_v": 0.12,
             "letter": "pi",
@@ -9643,8 +9668,8 @@ let starsByConstellation = {
             "bsNo": "4589"
         },
         {
-            "longitude": 190.03791666666666,
-            "latitude": -8.091666666666667,
+            "longitude": 190.04,
+            "latitude": -8.09,
             "magnitude": 4.66,
             "b_v": 1.24,
             "letter": "chi",
@@ -9653,8 +9678,8 @@ let starsByConstellation = {
             "bsNo": "4813"
         },
         {
-            "longitude": 199.83083333333335,
-            "latitude": -18.408055555555553,
+            "longitude": 199.83,
+            "latitude": -18.41,
             "magnitude": 4.74,
             "b_v": 0.71,
             "constell": "Vir",
@@ -9662,8 +9687,8 @@ let starsByConstellation = {
             "bsNo": "5019"
         },
         {
-            "longitude": 193.81625,
-            "latitude": -9.63361111111111,
+            "longitude": 193.82,
+            "latitude": -9.63,
             "magnitude": 4.77,
             "b_v": 1.59,
             "letter": "psi",
@@ -9672,8 +9697,8 @@ let starsByConstellation = {
             "bsNo": "4902"
         },
         {
-            "longitude": 199.62208333333334,
-            "latitude": 5.378055555555555,
+            "longitude": 199.62,
+            "latitude": 5.38,
             "magnitude": 4.78,
             "b_v": 1.64,
             "letter": "sigma",
@@ -9682,8 +9707,8 @@ let starsByConstellation = {
             "bsNo": "5015"
         },
         {
-            "longitude": 217.27625,
-            "latitude": -2.3055555555555554,
+            "longitude": 217.28,
+            "latitude": -2.31,
             "magnitude": 4.81,
             "b_v": 0.69,
             "letter": "phi",
@@ -9692,8 +9717,8 @@ let starsByConstellation = {
             "bsNo": "5409"
         },
         {
-            "longitude": 190.6925,
-            "latitude": 10.139444444444443,
+            "longitude": 190.69,
+            "latitude": 10.14,
             "magnitude": 4.88,
             "b_v": 0.08,
             "letter": "rho",
@@ -9702,8 +9727,8 @@ let starsByConstellation = {
             "bsNo": "4828"
         },
         {
-            "longitude": 203.755,
-            "latitude": 3.569722222222222,
+            "longitude": 203.76,
+            "latitude": 3.57,
             "magnitude": 4.92,
             "b_v": 0.03,
             "letter": "CW",
@@ -9712,8 +9737,8 @@ let starsByConstellation = {
             "bsNo": "5105"
         },
         {
-            "longitude": 207.70625,
-            "latitude": -18.220555555555553,
+            "longitude": 207.71,
+            "latitude": -18.22,
             "magnitude": 4.96,
             "b_v": 1.06,
             "constell": "Vir",
@@ -9721,8 +9746,8 @@ let starsByConstellation = {
             "bsNo": "5196"
         },
         {
-            "longitude": 185.30958333333334,
-            "latitude": 3.215277777777778,
+            "longitude": 185.31,
+            "latitude": 3.22,
             "magnitude": 4.97,
             "b_v": 1.17,
             "constell": "Vir",
@@ -9730,8 +9755,8 @@ let starsByConstellation = {
             "bsNo": "4695"
         },
         {
-            "longitude": 202.32166666666666,
-            "latitude": 13.685833333333333,
+            "longitude": 202.32,
+            "latitude": 13.69,
             "magnitude": 4.97,
             "b_v": 0.71,
             "constell": "Vir",
@@ -9739,8 +9764,8 @@ let starsByConstellation = {
             "bsNo": "5072"
         },
         {
-            "longitude": 205.63333333333333,
-            "latitude": -8.790833333333333,
+            "longitude": 205.63,
+            "latitude": -8.79,
             "magnitude": 5.03,
             "b_v": 1.62,
             "constell": "Vir",
@@ -9748,8 +9773,8 @@ let starsByConstellation = {
             "bsNo": "5150"
         },
         {
-            "longitude": 191.62541666666667,
-            "latitude": 7.5777777777777775,
+            "longitude": 191.63,
+            "latitude": 7.58,
             "magnitude": 5.22,
             "b_v": 0.32,
             "letter": "FM",
@@ -9758,8 +9783,8 @@ let starsByConstellation = {
             "bsNo": "4847"
         },
         {
-            "longitude": 201.91166666666666,
-            "latitude": -12.798333333333334,
+            "longitude": 201.91,
+            "latitude": -12.8,
             "magnitude": 5.27,
             "b_v": 1.48,
             "constell": "Vir",
@@ -9769,8 +9794,8 @@ let starsByConstellation = {
     ],
     "Cru": [
         {
-            "longitude": 186.89625,
-            "latitude": -63.19583333333333,
+            "longitude": 186.9,
+            "latitude": -63.2,
             "magnitude": 0.77,
             "b_v": -0.24,
             "letter": "alpha^1",
@@ -9779,8 +9804,8 @@ let starsByConstellation = {
             "bsNo": "4730"
         },
         {
-            "longitude": 192.18875,
-            "latitude": -59.784166666666664,
+            "longitude": 192.19,
+            "latitude": -59.78,
             "magnitude": 1.25,
             "b_v": -0.24,
             "letter": "beta",
@@ -9789,8 +9814,8 @@ let starsByConstellation = {
             "bsNo": "4853"
         },
         {
-            "longitude": 188.03666666666666,
-            "latitude": -57.211111111111116,
+            "longitude": 188.04,
+            "latitude": -57.21,
             "magnitude": 1.59,
             "b_v": 1.6,
             "letter": "gamma",
@@ -9799,8 +9824,8 @@ let starsByConstellation = {
             "bsNo": "4763"
         },
         {
-            "longitude": 184.02125,
-            "latitude": -58.846111111111114,
+            "longitude": 184.02,
+            "latitude": -58.85,
             "magnitude": 2.79,
             "b_v": -0.19,
             "letter": "delta",
@@ -9809,8 +9834,8 @@ let starsByConstellation = {
             "bsNo": "4656"
         },
         {
-            "longitude": 185.57875,
-            "latitude": -60.49777777777778,
+            "longitude": 185.58,
+            "latitude": -60.5,
             "magnitude": 3.59,
             "b_v": 1.39,
             "letter": "epsilon",
@@ -9819,8 +9844,8 @@ let starsByConstellation = {
             "bsNo": "4700"
         },
         {
-            "longitude": 193.90833333333333,
-            "latitude": -57.2725,
+            "longitude": 193.91,
+            "latitude": -57.27,
             "magnitude": 4.03,
             "b_v": -0.18,
             "letter": "mu^1",
@@ -9829,8 +9854,8 @@ let starsByConstellation = {
             "bsNo": "4898"
         },
         {
-            "longitude": 184.84958333333333,
-            "latitude": -64.10027777777778,
+            "longitude": 184.85,
+            "latitude": -64.1,
             "magnitude": 4.06,
             "b_v": -0.17,
             "letter": "zeta",
@@ -9839,8 +9864,8 @@ let starsByConstellation = {
             "bsNo": "4679"
         },
         {
-            "longitude": 181.95166666666665,
-            "latitude": -64.71138888888889,
+            "longitude": 181.95,
+            "latitude": -64.71,
             "magnitude": 4.14,
             "b_v": 0.35,
             "letter": "eta",
@@ -9849,8 +9874,8 @@ let starsByConstellation = {
             "bsNo": "4616"
         },
         {
-            "longitude": 180.98166666666665,
-            "latitude": -63.41027777777778,
+            "longitude": 180.98,
+            "latitude": -63.41,
             "magnitude": 4.32,
             "b_v": 0.28,
             "letter": "theta^1",
@@ -9861,8 +9886,8 @@ let starsByConstellation = {
     ],
     "Crv": [
         {
-            "longitude": 184.17708333333334,
-            "latitude": -17.63888888888889,
+            "longitude": 184.18,
+            "latitude": -17.64,
             "magnitude": 2.58,
             "b_v": -0.11,
             "letter": "gamma",
@@ -9871,8 +9896,8 @@ let starsByConstellation = {
             "bsNo": "4662"
         },
         {
-            "longitude": 188.8275,
-            "latitude": -23.493333333333336,
+            "longitude": 188.83,
+            "latitude": -23.49,
             "magnitude": 2.65,
             "b_v": 0.89,
             "letter": "beta",
@@ -9881,8 +9906,8 @@ let starsByConstellation = {
             "bsNo": "4786"
         },
         {
-            "longitude": 187.69291666666666,
-            "latitude": -16.61277777777778,
+            "longitude": 187.69,
+            "latitude": -16.61,
             "magnitude": 2.94,
             "b_v": -0.01,
             "letter": "delta",
@@ -9891,8 +9916,8 @@ let starsByConstellation = {
             "bsNo": "4757"
         },
         {
-            "longitude": 182.75708333333333,
-            "latitude": -22.716944444444444,
+            "longitude": 182.76,
+            "latitude": -22.72,
             "magnitude": 3.02,
             "b_v": 1.33,
             "letter": "epsilon",
@@ -9902,7 +9927,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 182.33,
-            "latitude": -24.82638888888889,
+            "latitude": -24.83,
             "magnitude": 4.02,
             "b_v": 0.33,
             "letter": "alpha",
@@ -9911,8 +9936,8 @@ let starsByConstellation = {
             "bsNo": "4623"
         },
         {
-            "longitude": 188.24375,
-            "latitude": -16.29277777777778,
+            "longitude": 188.24,
+            "latitude": -16.29,
             "magnitude": 4.3,
             "b_v": 0.39,
             "letter": "eta",
@@ -9923,8 +9948,8 @@ let starsByConstellation = {
     ],
     "CVn": [
         {
-            "longitude": 194.21083333333334,
-            "latitude": 38.22416666666667,
+            "longitude": 194.21,
+            "latitude": 38.22,
             "magnitude": 2.89,
             "b_v": -0.12,
             "letter": "alpha^2",
@@ -9933,8 +9958,8 @@ let starsByConstellation = {
             "bsNo": "4915"
         },
         {
-            "longitude": 188.6425,
-            "latitude": 41.2625,
+            "longitude": 188.64,
+            "latitude": 41.26,
             "magnitude": 4.24,
             "b_v": 0.59,
             "letter": "beta",
@@ -9943,8 +9968,8 @@ let starsByConstellation = {
             "bsNo": "4785"
         },
         {
-            "longitude": 199.58125,
-            "latitude": 40.48083333333334,
+            "longitude": 199.58,
+            "latitude": 40.48,
             "magnitude": 4.72,
             "b_v": 0.31,
             "letter": "AO",
@@ -9953,8 +9978,8 @@ let starsByConstellation = {
             "bsNo": "5017"
         },
         {
-            "longitude": 203.89416666666668,
-            "latitude": 37.093333333333334,
+            "longitude": 203.89,
+            "latitude": 37.09,
             "magnitude": 4.91,
             "b_v": 0.4,
             "letter": "BH",
@@ -9963,8 +9988,8 @@ let starsByConstellation = {
             "bsNo": "5110"
         },
         {
-            "longitude": 186.67708333333334,
-            "latitude": 38.92166666666667,
+            "longitude": 186.68,
+            "latitude": 38.92,
             "magnitude": 5.01,
             "b_v": 0.96,
             "constell": "CVn",
@@ -9972,8 +9997,8 @@ let starsByConstellation = {
             "bsNo": "4728"
         },
         {
-            "longitude": 196.63916666666665,
-            "latitude": 35.705555555555556,
+            "longitude": 196.64,
+            "latitude": 35.71,
             "magnitude": 5.2,
             "b_v": -0.06,
             "constell": "CVn",
@@ -9981,8 +10006,8 @@ let starsByConstellation = {
             "bsNo": "4943"
         },
         {
-            "longitude": 185.16708333333332,
-            "latitude": 48.88722222222222,
+            "longitude": 185.17,
+            "latitude": 48.89,
             "magnitude": 5.28,
             "b_v": 1.62,
             "constell": "CVn",
@@ -9990,8 +10015,8 @@ let starsByConstellation = {
             "bsNo": "4690"
         },
         {
-            "longitude": 191.4875,
-            "latitude": 45.344722222222224,
+            "longitude": 191.49,
+            "latitude": 45.34,
             "magnitude": 5.42,
             "b_v": 2.99,
             "letter": "Y",
@@ -10002,8 +10027,8 @@ let starsByConstellation = {
     ],
     "Com": [
         {
-            "longitude": 198.17208333333335,
-            "latitude": 27.789722222222224,
+            "longitude": 198.17,
+            "latitude": 27.79,
             "magnitude": 4.23,
             "b_v": 0.57,
             "letter": "beta",
@@ -10012,8 +10037,8 @@ let starsByConstellation = {
             "bsNo": "4983"
         },
         {
-            "longitude": 186.95208333333332,
-            "latitude": 28.17138888888889,
+            "longitude": 186.95,
+            "latitude": 28.17,
             "magnitude": 4.35,
             "b_v": 1.13,
             "letter": "gamma",
@@ -10022,8 +10047,8 @@ let starsByConstellation = {
             "bsNo": "4737"
         },
         {
-            "longitude": 185.84583333333333,
-            "latitude": 25.749166666666667,
+            "longitude": 185.85,
+            "latitude": 25.75,
             "magnitude": 4.78,
             "b_v": 0.52,
             "constell": "Com",
@@ -10031,8 +10056,8 @@ let starsByConstellation = {
             "bsNo": "4707"
         },
         {
-            "longitude": 188.93041666666667,
-            "latitude": 22.533055555555556,
+            "longitude": 188.93,
+            "latitude": 22.53,
             "magnitude": 4.8,
             "b_v": 0.01,
             "constell": "Com",
@@ -10040,8 +10065,8 @@ let starsByConstellation = {
             "bsNo": "4789"
         },
         {
-            "longitude": 193.1375,
-            "latitude": 27.445833333333333,
+            "longitude": 193.14,
+            "latitude": 27.45,
             "magnitude": 4.93,
             "b_v": 0.68,
             "constell": "Com",
@@ -10049,8 +10074,8 @@ let starsByConstellation = {
             "bsNo": "4883"
         },
         {
-            "longitude": 189.00166666666667,
-            "latitude": 18.280833333333334,
+            "longitude": 189,
+            "latitude": 18.28,
             "magnitude": 5.03,
             "b_v": 1.15,
             "constell": "Com",
@@ -10060,8 +10085,8 @@ let starsByConstellation = {
     ],
     "Boo": [
         {
-            "longitude": 214.115,
-            "latitude": 19.091944444444444,
+            "longitude": 214.12,
+            "latitude": 19.09,
             "magnitude": -0.05,
             "b_v": 1.24,
             "letter": "alpha",
@@ -10070,8 +10095,8 @@ let starsByConstellation = {
             "bsNo": "5340"
         },
         {
-            "longitude": 221.43791666666667,
-            "latitude": 27.00111111111111,
+            "longitude": 221.44,
+            "latitude": 27,
             "magnitude": 2.35,
             "b_v": 0.97,
             "letter": "epsilon",
@@ -10080,8 +10105,8 @@ let starsByConstellation = {
             "bsNo": "5506"
         },
         {
-            "longitude": 208.87958333333333,
-            "latitude": 18.310555555555556,
+            "longitude": 208.88,
+            "latitude": 18.31,
             "magnitude": 2.68,
             "b_v": 0.58,
             "letter": "eta",
@@ -10090,8 +10115,8 @@ let starsByConstellation = {
             "bsNo": "5235"
         },
         {
-            "longitude": 218.19541666666666,
-            "latitude": 38.23222222222223,
+            "longitude": 218.2,
+            "latitude": 38.23,
             "magnitude": 3.04,
             "b_v": 0.19,
             "letter": "gamma",
@@ -10100,8 +10125,8 @@ let starsByConstellation = {
             "bsNo": "5435"
         },
         {
-            "longitude": 229.05208333333334,
-            "latitude": 33.250277777777775,
+            "longitude": 229.05,
+            "latitude": 33.25,
             "magnitude": 3.46,
             "b_v": 0.96,
             "letter": "delta",
@@ -10110,8 +10135,8 @@ let starsByConstellation = {
             "bsNo": "5681"
         },
         {
-            "longitude": 225.65125,
-            "latitude": 40.32222222222222,
+            "longitude": 225.65,
+            "latitude": 40.32,
             "magnitude": 3.49,
             "b_v": 0.96,
             "letter": "beta",
@@ -10120,8 +10145,8 @@ let starsByConstellation = {
             "bsNo": "5602"
         },
         {
-            "longitude": 218.14583333333334,
-            "latitude": 30.29527777777778,
+            "longitude": 218.15,
+            "latitude": 30.3,
             "magnitude": 3.57,
             "b_v": 1.3,
             "letter": "rho",
@@ -10130,8 +10155,8 @@ let starsByConstellation = {
             "bsNo": "5429"
         },
         {
-            "longitude": 220.49625,
-            "latitude": 13.654166666666667,
+            "longitude": 220.5,
+            "latitude": 13.65,
             "magnitude": 3.78,
             "b_v": 0.04,
             "letter": "zeta",
@@ -10140,8 +10165,8 @@ let starsByConstellation = {
             "bsNo": "5478"
         },
         {
-            "longitude": 216.44791666666666,
-            "latitude": 51.77027777777778,
+            "longitude": 216.45,
+            "latitude": 51.77,
             "magnitude": 4.04,
             "b_v": 0.5,
             "letter": "theta",
@@ -10150,8 +10175,8 @@ let starsByConstellation = {
             "bsNo": "5404"
         },
         {
-            "longitude": 207.58041666666668,
-            "latitude": 15.711666666666666,
+            "longitude": 207.58,
+            "latitude": 15.71,
             "magnitude": 4.05,
             "b_v": 1.52,
             "letter": "upsilon",
@@ -10160,8 +10185,8 @@ let starsByConstellation = {
             "bsNo": "5200"
         },
         {
-            "longitude": 214.26208333333332,
-            "latitude": 46.00861111111111,
+            "longitude": 214.26,
+            "latitude": 46.01,
             "magnitude": 4.18,
             "b_v": 0.09,
             "letter": "lambda",
@@ -10170,8 +10195,8 @@ let starsByConstellation = {
             "bsNo": "5351"
         },
         {
-            "longitude": 231.28791666666666,
-            "latitude": 37.31666666666667,
+            "longitude": 231.29,
+            "latitude": 37.32,
             "magnitude": 4.31,
             "b_v": 0.31,
             "letter": "mu^1",
@@ -10180,8 +10205,8 @@ let starsByConstellation = {
             "bsNo": "5733"
         },
         {
-            "longitude": 218.86041666666668,
-            "latitude": 29.669722222222223,
+            "longitude": 218.86,
+            "latitude": 29.67,
             "magnitude": 4.47,
             "b_v": 0.36,
             "letter": "sigma",
@@ -10190,8 +10215,8 @@ let starsByConstellation = {
             "bsNo": "5447"
         },
         {
-            "longitude": 207.02333333333334,
-            "latitude": 17.37027777777778,
+            "longitude": 207.02,
+            "latitude": 17.37,
             "magnitude": 4.5,
             "b_v": 0.51,
             "letter": "tau",
@@ -10200,8 +10225,8 @@ let starsByConstellation = {
             "bsNo": "5185"
         },
         {
-            "longitude": 226.29916666666668,
-            "latitude": 26.880277777777778,
+            "longitude": 226.3,
+            "latitude": 26.88,
             "magnitude": 4.52,
             "b_v": 1.24,
             "letter": "psi",
@@ -10210,8 +10235,8 @@ let starsByConstellation = {
             "bsNo": "5616"
         },
         {
-            "longitude": 214.19625,
-            "latitude": 51.286944444444444,
+            "longitude": 214.2,
+            "latitude": 51.29,
             "magnitude": 4.75,
             "b_v": 0.24,
             "letter": "iota",
@@ -10220,18 +10245,19 @@ let starsByConstellation = {
             "bsNo": "5350"
         },
         {
-            "longitude": 221.04791666666668,
-            "latitude": 26.454166666666666,
+            "longitude": 221.05,
+            "latitude": 26.45,
             "magnitude": 4.8,
             "b_v": 1.67,
             "letter": "W",
             "constell": "Boo",
             "desigNo": "34",
-            "bsNo": "5490"
+            "bsNo": "5490",
+			"labelAngle": - 60
         },
         {
-            "longitude": 212.79916666666668,
-            "latitude": 25.009444444444444,
+            "longitude": 212.8,
+            "latitude": 25.01,
             "magnitude": 4.82,
             "b_v": 0.54,
             "constell": "Boo",
@@ -10239,8 +10265,8 @@ let starsByConstellation = {
             "bsNo": "5304"
         },
         {
-            "longitude": 227.0175,
-            "latitude": 24.801944444444445,
+            "longitude": 227.02,
+            "latitude": 24.8,
             "magnitude": 4.93,
             "b_v": 0.43,
             "constell": "Boo",
@@ -10248,8 +10274,8 @@ let starsByConstellation = {
             "bsNo": "5634"
         },
         {
-            "longitude": 232.88958333333332,
-            "latitude": 40.774166666666666,
+            "longitude": 232.89,
+            "latitude": 40.77,
             "magnitude": 5.04,
             "b_v": 1.59,
             "letter": "nu^1",
@@ -10258,8 +10284,8 @@ let starsByConstellation = {
             "bsNo": "5763"
         },
         {
-            "longitude": 212.15708333333333,
-            "latitude": 43.77166666666667,
+            "longitude": 212.16,
+            "latitude": 43.77,
             "magnitude": 5.13,
             "b_v": 1.49,
             "letter": "BY",
@@ -10268,8 +10294,8 @@ let starsByConstellation = {
             "bsNo": "5299"
         },
         {
-            "longitude": 234.61375,
-            "latitude": 40.29722222222222,
+            "longitude": 234.61,
+            "latitude": 40.3,
             "magnitude": 5.25,
             "b_v": 0.89,
             "letter": "phi",
@@ -10278,8 +10304,8 @@ let starsByConstellation = {
             "bsNo": "5823"
         },
         {
-            "longitude": 219.87208333333334,
-            "latitude": 44.32944444444445,
+            "longitude": 219.87,
+            "latitude": 44.33,
             "magnitude": 5.39,
             "b_v": 0.03,
             "constell": "Boo",
@@ -10287,8 +10313,8 @@ let starsByConstellation = {
             "bsNo": "5468"
         },
         {
-            "longitude": 216.8175,
-            "latitude": 19.148888888888887,
+            "longitude": 216.82,
+            "latitude": 19.15,
             "magnitude": 5.4,
             "b_v": 0.23,
             "constell": "Boo",
@@ -10296,8 +10322,8 @@ let starsByConstellation = {
             "bsNo": "5405"
         },
         {
-            "longitude": 215.02958333333333,
-            "latitude": 12.924166666666666,
+            "longitude": 215.03,
+            "latitude": 12.92,
             "magnitude": 5.41,
             "b_v": 0.39,
             "constell": "Boo",
@@ -10307,8 +10333,8 @@ let starsByConstellation = {
     ],
     "Aps": [
         {
-            "longitude": 222.52916666666667,
-            "latitude": -79.11694444444444,
+            "longitude": 222.53,
+            "latitude": -79.12,
             "magnitude": 3.83,
             "b_v": 1.43,
             "letter": "alpha",
@@ -10317,8 +10343,8 @@ let starsByConstellation = {
             "bsNo": "5470"
         },
         {
-            "longitude": 249.04708333333335,
-            "latitude": -78.93277777777779,
+            "longitude": 249.05,
+            "latitude": -78.93,
             "magnitude": 3.86,
             "b_v": 0.92,
             "letter": "gamma",
@@ -10327,8 +10353,8 @@ let starsByConstellation = {
             "bsNo": "6102"
         },
         {
-            "longitude": 251.40416666666667,
-            "latitude": -77.55083333333333,
+            "longitude": 251.4,
+            "latitude": -77.55,
             "magnitude": 4.23,
             "b_v": 1.06,
             "letter": "beta",
@@ -10337,8 +10363,8 @@ let starsByConstellation = {
             "bsNo": "6163"
         },
         {
-            "longitude": 245.75458333333333,
-            "latitude": -78.7363888888889,
+            "longitude": 245.75,
+            "latitude": -78.74,
             "magnitude": 4.68,
             "b_v": 1.68,
             "letter": "delta^1",
@@ -10347,8 +10373,8 @@ let starsByConstellation = {
             "bsNo": "6020"
         },
         {
-            "longitude": 261.01458333333335,
-            "latitude": -70.1388888888889,
+            "longitude": 261.01,
+            "latitude": -70.14,
             "magnitude": 5.39,
             "b_v": -0.04,
             "letter": "iota",
@@ -10357,8 +10383,8 @@ let starsByConstellation = {
             "bsNo": "6411"
         },
         {
-            "longitude": 233.36416666666668,
-            "latitude": -73.44805555555556,
+            "longitude": 233.36,
+            "latitude": -73.45,
             "magnitude": 5.4,
             "b_v": -0.15,
             "letter": "kappa^1",
@@ -10367,7 +10393,7 @@ let starsByConstellation = {
             "bsNo": "5730"
         },
         {
-            "longitude": 211.77333333333334,
+            "longitude": 211.77,
             "latitude": -76.88,
             "magnitude": 5.69,
             "b_v": 1.24,
@@ -10379,8 +10405,8 @@ let starsByConstellation = {
     ],
     "Lup": [
         {
-            "longitude": 220.77541666666667,
-            "latitude": -47.46222222222222,
+            "longitude": 220.78,
+            "latitude": -47.46,
             "magnitude": 2.3,
             "b_v": -0.15,
             "letter": "alpha",
@@ -10389,8 +10415,8 @@ let starsByConstellation = {
             "bsNo": "5469"
         },
         {
-            "longitude": 224.92125,
-            "latitude": -43.20333333333333,
+            "longitude": 224.92,
+            "latitude": -43.2,
             "magnitude": 2.68,
             "b_v": -0.18,
             "letter": "beta",
@@ -10399,8 +10425,8 @@ let starsByConstellation = {
             "bsNo": "5571"
         },
         {
-            "longitude": 234.07833333333335,
-            "latitude": -41.22416666666667,
+            "longitude": 234.08,
+            "latitude": -41.22,
             "magnitude": 2.8,
             "b_v": -0.22,
             "letter": "gamma",
@@ -10409,8 +10435,8 @@ let starsByConstellation = {
             "bsNo": "5776"
         },
         {
-            "longitude": 230.63166666666666,
-            "latitude": -40.709722222222226,
+            "longitude": 230.63,
+            "latitude": -40.71,
             "magnitude": 3.22,
             "b_v": -0.23,
             "letter": "delta",
@@ -10419,8 +10445,8 @@ let starsByConstellation = {
             "bsNo": "5695"
         },
         {
-            "longitude": 230.96916666666667,
-            "latitude": -44.75111111111111,
+            "longitude": 230.97,
+            "latitude": -44.75,
             "magnitude": 3.37,
             "b_v": -0.19,
             "letter": "epsilon",
@@ -10429,8 +10455,8 @@ let starsByConstellation = {
             "bsNo": "5708"
         },
         {
-            "longitude": 228.38791666666665,
-            "latitude": -52.16444444444444,
+            "longitude": 228.39,
+            "latitude": -52.16,
             "magnitude": 3.41,
             "b_v": 0.92,
             "letter": "zeta",
@@ -10439,8 +10465,8 @@ let starsByConstellation = {
             "bsNo": "5649"
         },
         {
-            "longitude": 240.32166666666666,
-            "latitude": -38.445277777777775,
+            "longitude": 240.32,
+            "latitude": -38.45,
             "magnitude": 3.42,
             "b_v": -0.21,
             "letter": "eta",
@@ -10449,8 +10475,8 @@ let starsByConstellation = {
             "bsNo": "5948"
         },
         {
-            "longitude": 215.13291666666666,
-            "latitude": -46.13805555555555,
+            "longitude": 215.13,
+            "latitude": -46.14,
             "magnitude": 3.55,
             "b_v": -0.18,
             "letter": "iota",
@@ -10459,8 +10485,8 @@ let starsByConstellation = {
             "bsNo": "5354"
         },
         {
-            "longitude": 230.73041666666666,
-            "latitude": -36.32361111111111,
+            "longitude": 230.73,
+            "latitude": -36.32,
             "magnitude": 3.57,
             "b_v": 1.53,
             "letter": "phi^1",
@@ -10470,7 +10496,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 228.29,
-            "latitude": -48.80305555555555,
+            "latitude": -48.8,
             "magnitude": 3.88,
             "b_v": -0.03,
             "letter": "kappa^1",
@@ -10479,8 +10505,8 @@ let starsByConstellation = {
             "bsNo": "5646"
         },
         {
-            "longitude": 238.01875,
-            "latitude": -33.67916666666667,
+            "longitude": 238.02,
+            "latitude": -33.68,
             "magnitude": 3.97,
             "b_v": -0.05,
             "letter": "chi",
@@ -10489,8 +10515,8 @@ let starsByConstellation = {
             "bsNo": "5883"
         },
         {
-            "longitude": 219.76833333333335,
-            "latitude": -49.50111111111111,
+            "longitude": 219.77,
+            "latitude": -49.5,
             "magnitude": 4.05,
             "b_v": -0.15,
             "letter": "rho",
@@ -10499,8 +10525,8 @@ let starsByConstellation = {
             "bsNo": "5453"
         },
         {
-            "longitude": 227.5075,
-            "latitude": -45.346111111111114,
+            "longitude": 227.51,
+            "latitude": -45.35,
             "magnitude": 4.07,
             "b_v": -0.16,
             "letter": "lambda",
@@ -10509,8 +10535,8 @@ let starsByConstellation = {
             "bsNo": "5626"
         },
         {
-            "longitude": 241.93666666666667,
-            "latitude": -36.84861111111111,
+            "longitude": 241.94,
+            "latitude": -36.85,
             "magnitude": 4.22,
             "b_v": -0.18,
             "letter": "theta",
@@ -10519,8 +10545,8 @@ let starsByConstellation = {
             "bsNo": "5987"
         },
         {
-            "longitude": 229.93958333333333,
-            "latitude": -47.93833333333333,
+            "longitude": 229.94,
+            "latitude": -47.94,
             "magnitude": 4.27,
             "b_v": -0.09,
             "letter": "mu",
@@ -10529,8 +10555,8 @@ let starsByConstellation = {
             "bsNo": "5683"
         },
         {
-            "longitude": 223.19708333333332,
-            "latitude": -43.64666666666667,
+            "longitude": 223.2,
+            "latitude": -43.65,
             "magnitude": 4.32,
             "b_v": -0.15,
             "letter": "omicron",
@@ -10539,8 +10565,8 @@ let starsByConstellation = {
             "bsNo": "5528"
         },
         {
-            "longitude": 216.82833333333335,
-            "latitude": -45.4575,
+            "longitude": 216.83,
+            "latitude": -45.46,
             "magnitude": 4.33,
             "b_v": 0.43,
             "letter": "tau^2",
@@ -10549,8 +10575,8 @@ let starsByConstellation = {
             "bsNo": "5396"
         },
         {
-            "longitude": 234.80958333333334,
-            "latitude": -42.623333333333335,
+            "longitude": 234.81,
+            "latitude": -42.62,
             "magnitude": 4.34,
             "b_v": 1.41,
             "letter": "omega",
@@ -10559,8 +10585,8 @@ let starsByConstellation = {
             "bsNo": "5797"
         },
         {
-            "longitude": 229.725,
-            "latitude": -30.211944444444445,
+            "longitude": 229.73,
+            "latitude": -30.21,
             "magnitude": 4.35,
             "b_v": 1.1,
             "constell": "Lup",
@@ -10568,8 +10594,8 @@ let starsByConstellation = {
             "bsNo": "5686"
         },
         {
-            "longitude": 218.45166666666665,
-            "latitude": -50.53361111111111,
+            "longitude": 218.45,
+            "latitude": -50.53,
             "magnitude": 4.44,
             "b_v": -0.18,
             "letter": "sigma",
@@ -10579,7 +10605,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 231.07,
-            "latitude": -36.919999999999995,
+            "latitude": -36.92,
             "magnitude": 4.54,
             "b_v": -0.16,
             "letter": "phi^2",
@@ -10588,8 +10614,8 @@ let starsByConstellation = {
             "bsNo": "5712"
         },
         {
-            "longitude": 216.81708333333333,
-            "latitude": -45.29972222222222,
+            "longitude": 216.82,
+            "latitude": -45.3,
             "magnitude": 4.56,
             "b_v": -0.15,
             "letter": "tau^1",
@@ -10598,8 +10624,8 @@ let starsByConstellation = {
             "bsNo": "5395"
         },
         {
-            "longitude": 228.92458333333335,
-            "latitude": -31.583333333333332,
+            "longitude": 228.92,
+            "latitude": -31.58,
             "magnitude": 4.91,
             "b_v": 0.37,
             "constell": "Lup",
@@ -10609,7 +10635,7 @@ let starsByConstellation = {
     ],
     "Cir": [
         {
-            "longitude": 220.98541666666668,
+            "longitude": 220.99,
             "latitude": -65.05,
             "magnitude": 3.18,
             "b_v": 0.26,
@@ -10619,8 +10645,8 @@ let starsByConstellation = {
             "bsNo": "5463"
         },
         {
-            "longitude": 229.72458333333333,
-            "latitude": -58.865,
+            "longitude": 229.72,
+            "latitude": -58.86,
             "magnitude": 4.07,
             "b_v": 0.09,
             "letter": "beta",
@@ -10629,8 +10655,8 @@ let starsByConstellation = {
             "bsNo": "5670"
         },
         {
-            "longitude": 231.19625,
-            "latitude": -59.382222222222225,
+            "longitude": 231.2,
+            "latitude": -59.38,
             "magnitude": 4.48,
             "b_v": 0.17,
             "letter": "gamma",
@@ -10641,8 +10667,8 @@ let starsByConstellation = {
     ],
     "Lib": [
         {
-            "longitude": 229.48791666666668,
-            "latitude": -9.446388888888889,
+            "longitude": 229.49,
+            "latitude": -9.45,
             "magnitude": 2.61,
             "b_v": -0.07,
             "letter": "beta",
@@ -10651,8 +10677,8 @@ let starsByConstellation = {
             "bsNo": "5685"
         },
         {
-            "longitude": 222.9625,
-            "latitude": -16.113611111111112,
+            "longitude": 222.96,
+            "latitude": -16.11,
             "magnitude": 2.75,
             "b_v": 0.15,
             "letter": "alpha^2",
@@ -10661,8 +10687,8 @@ let starsByConstellation = {
             "bsNo": "5531"
         },
         {
-            "longitude": 226.27458333333334,
-            "latitude": -25.349722222222223,
+            "longitude": 226.27,
+            "latitude": -25.35,
             "magnitude": 3.25,
             "b_v": 1.67,
             "letter": "sigma",
@@ -10671,8 +10697,8 @@ let starsByConstellation = {
             "bsNo": "5603"
         },
         {
-            "longitude": 234.5225,
-            "latitude": -28.191944444444445,
+            "longitude": 234.52,
+            "latitude": -28.19,
             "magnitude": 3.6,
             "b_v": 1.36,
             "letter": "upsilon",
@@ -10681,8 +10707,8 @@ let starsByConstellation = {
             "bsNo": "5794"
         },
         {
-            "longitude": 234.93375,
-            "latitude": -29.834166666666665,
+            "longitude": 234.93,
+            "latitude": -29.83,
             "magnitude": 3.66,
             "b_v": -0.18,
             "letter": "tau",
@@ -10691,8 +10717,8 @@ let starsByConstellation = {
             "bsNo": "5812"
         },
         {
-            "longitude": 234.12708333333333,
-            "latitude": -14.846666666666668,
+            "longitude": 234.13,
+            "latitude": -14.85,
             "magnitude": 3.91,
             "b_v": 1.01,
             "letter": "gamma",
@@ -10701,8 +10727,8 @@ let starsByConstellation = {
             "bsNo": "5787"
         },
         {
-            "longitude": 238.70625,
-            "latitude": -16.779444444444444,
+            "longitude": 238.71,
+            "latitude": -16.78,
             "magnitude": 4.13,
             "b_v": 1,
             "letter": "theta",
@@ -10711,8 +10737,8 @@ let starsByConstellation = {
             "bsNo": "5908"
         },
         {
-            "longitude": 224.525,
-            "latitude": -4.416666666666667,
+            "longitude": 224.53,
+            "latitude": -4.42,
             "magnitude": 4.47,
             "b_v": 0.32,
             "constell": "Lib",
@@ -10720,8 +10746,8 @@ let starsByConstellation = {
             "bsNo": "5570"
         },
         {
-            "longitude": 228.30541666666667,
-            "latitude": -19.856944444444444,
+            "longitude": 228.31,
+            "latitude": -19.86,
             "magnitude": 4.54,
             "b_v": -0.07,
             "letter": "iota",
@@ -10730,8 +10756,8 @@ let starsByConstellation = {
             "bsNo": "5652"
         },
         {
-            "longitude": 233.78416666666666,
-            "latitude": -10.123333333333333,
+            "longitude": 233.78,
+            "latitude": -10.12,
             "magnitude": 4.61,
             "b_v": 1,
             "constell": "Lib",
@@ -10739,8 +10765,8 @@ let starsByConstellation = {
             "bsNo": "5777"
         },
         {
-            "longitude": 235.73958333333334,
-            "latitude": -19.734444444444446,
+            "longitude": 235.74,
+            "latitude": -19.73,
             "magnitude": 4.75,
             "b_v": 1.57,
             "letter": "kappa",
@@ -10749,8 +10775,8 @@ let starsByConstellation = {
             "bsNo": "5838"
         },
         {
-            "longitude": 225.4775,
-            "latitude": -8.5875,
+            "longitude": 225.48,
+            "latitude": -8.59,
             "magnitude": 4.91,
             "b_v": 0,
             "letter": "delta",
@@ -10759,8 +10785,8 @@ let starsByConstellation = {
             "bsNo": "5586"
         },
         {
-            "longitude": 239.79291666666666,
-            "latitude": -14.32861111111111,
+            "longitude": 239.79,
+            "latitude": -14.33,
             "magnitude": 4.95,
             "b_v": -0.08,
             "letter": "FX",
@@ -10769,8 +10795,8 @@ let starsByConstellation = {
             "bsNo": "5941"
         },
         {
-            "longitude": 238.58833333333334,
-            "latitude": -20.218055555555555,
+            "longitude": 238.59,
+            "latitude": -20.22,
             "magnitude": 5.04,
             "b_v": -0.01,
             "letter": "lambda",
@@ -10779,8 +10805,8 @@ let starsByConstellation = {
             "bsNo": "5902"
         },
         {
-            "longitude": 222.91416666666666,
-            "latitude": -16.06888888888889,
+            "longitude": 222.91,
+            "latitude": -16.07,
             "magnitude": 5.15,
             "b_v": 0.4,
             "letter": "alpha^1",
@@ -10789,8 +10815,8 @@ let starsByConstellation = {
             "bsNo": "5530"
         },
         {
-            "longitude": 240.32791666666665,
-            "latitude": -16.58361111111111,
+            "longitude": 240.33,
+            "latitude": -16.58,
             "magnitude": 5.47,
             "b_v": 0.52,
             "constell": "Lib",
@@ -10799,7 +10825,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 224.43,
-            "latitude": -11.479444444444445,
+            "latitude": -11.48,
             "magnitude": 5.48,
             "b_v": 1.49,
             "letter": "xi^2",
@@ -10810,8 +10836,8 @@ let starsByConstellation = {
     ],
     "Ser": [
         {
-            "longitude": 236.28291666666667,
-            "latitude": 6.371666666666666,
+            "longitude": 236.28,
+            "latitude": 6.37,
             "magnitude": 2.63,
             "b_v": 1.17,
             "letter": "alpha",
@@ -10820,8 +10846,8 @@ let starsByConstellation = {
             "bsNo": "5854"
         },
         {
-            "longitude": 275.5541666666667,
-            "latitude": -2.8930555555555557,
+            "longitude": 275.55,
+            "latitude": -2.89,
             "magnitude": 3.23,
             "b_v": 0.94,
             "letter": "eta",
@@ -10830,8 +10856,8 @@ let starsByConstellation = {
             "bsNo": "6869"
         },
         {
-            "longitude": 237.63375,
-            "latitude": -3.4827777777777778,
+            "longitude": 237.63,
+            "latitude": -3.48,
             "magnitude": 3.54,
             "b_v": -0.04,
             "letter": "mu",
@@ -10840,8 +10866,8 @@ let starsByConstellation = {
             "bsNo": "5881"
         },
         {
-            "longitude": 264.6475,
-            "latitude": -15.408055555555556,
+            "longitude": 264.65,
+            "latitude": -15.41,
             "magnitude": 3.54,
             "b_v": 0.26,
             "letter": "xi",
@@ -10850,8 +10876,8 @@ let starsByConstellation = {
             "bsNo": "6561"
         },
         {
-            "longitude": 236.74916666666667,
-            "latitude": 15.368055555555555,
+            "longitude": 236.75,
+            "latitude": 15.37,
             "magnitude": 3.65,
             "b_v": 0.07,
             "letter": "beta",
@@ -10860,8 +10886,8 @@ let starsByConstellation = {
             "bsNo": "5867"
         },
         {
-            "longitude": 237.9225,
-            "latitude": 4.426111111111111,
+            "longitude": 237.92,
+            "latitude": 4.43,
             "magnitude": 3.71,
             "b_v": 0.15,
             "letter": "epsilon",
@@ -10871,7 +10897,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 233.91,
-            "latitude": 10.481388888888889,
+            "latitude": 10.48,
             "magnitude": 3.8,
             "b_v": 0.27,
             "letter": "delta",
@@ -10880,8 +10906,8 @@ let starsByConstellation = {
             "bsNo": "5789"
         },
         {
-            "longitude": 239.31583333333333,
-            "latitude": 15.605555555555556,
+            "longitude": 239.32,
+            "latitude": 15.61,
             "magnitude": 3.85,
             "b_v": 0.48,
             "letter": "gamma",
@@ -10890,8 +10916,8 @@ let starsByConstellation = {
             "bsNo": "5933"
         },
         {
-            "longitude": 237.38208333333333,
-            "latitude": 18.08861111111111,
+            "longitude": 237.38,
+            "latitude": 18.09,
             "magnitude": 4.09,
             "b_v": 1.62,
             "letter": "kappa",
@@ -10900,8 +10926,8 @@ let starsByConstellation = {
             "bsNo": "5879"
         },
         {
-            "longitude": 265.5995833333333,
-            "latitude": -12.883333333333333,
+            "longitude": 265.6,
+            "latitude": -12.88,
             "magnitude": 4.24,
             "b_v": 0.09,
             "letter": "omicron",
@@ -10910,8 +10936,8 @@ let starsByConstellation = {
             "bsNo": "6581"
         },
         {
-            "longitude": 260.4533333333333,
-            "latitude": -12.863333333333333,
+            "longitude": 260.45,
+            "latitude": -12.86,
             "magnitude": 4.32,
             "b_v": 0.04,
             "letter": "nu",
@@ -10920,8 +10946,8 @@ let starsByConstellation = {
             "bsNo": "6446"
         },
         {
-            "longitude": 236.82333333333332,
-            "latitude": 7.299166666666666,
+            "longitude": 236.82,
+            "latitude": 7.3,
             "magnitude": 4.42,
             "b_v": 0.6,
             "letter": "lambda",
@@ -10930,8 +10956,8 @@ let starsByConstellation = {
             "bsNo": "5868"
         },
         {
-            "longitude": 284.2725,
-            "latitude": 4.2275,
+            "longitude": 284.27,
+            "latitude": 4.23,
             "magnitude": 4.62,
             "b_v": 0.16,
             "letter": "theta^1",
@@ -10941,7 +10967,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 245.74,
-            "latitude": 0.9891666666666666,
+            "latitude": 0.99,
             "magnitude": 4.82,
             "b_v": 0.34,
             "letter": "sigma",
@@ -10950,8 +10976,8 @@ let starsByConstellation = {
             "bsNo": "6093"
         },
         {
-            "longitude": 231.65041666666667,
-            "latitude": 15.3675,
+            "longitude": 231.65,
+            "latitude": 15.37,
             "magnitude": 5.16,
             "b_v": 1.65,
             "letter": "tau^1",
@@ -10960,8 +10986,8 @@ let starsByConstellation = {
             "bsNo": "5739"
         },
         {
-            "longitude": 229.015,
-            "latitude": 4.875277777777778,
+            "longitude": 229.02,
+            "latitude": 4.88,
             "magnitude": 5.32,
             "b_v": 1.09,
             "constell": "Ser",
@@ -10969,8 +10995,8 @@ let starsByConstellation = {
             "bsNo": "5675"
         },
         {
-            "longitude": 277.6483333333333,
-            "latitude": -1.972777777777778,
+            "longitude": 277.65,
+            "latitude": -1.97,
             "magnitude": 5.38,
             "b_v": 0.96,
             "constell": "Ser",
@@ -10980,8 +11006,8 @@ let starsByConstellation = {
     ],
     "TrA": [
         {
-            "longitude": 252.63333333333333,
-            "latitude": -69.05722222222222,
+            "longitude": 252.63,
+            "latitude": -69.06,
             "magnitude": 1.91,
             "b_v": 1.45,
             "letter": "alpha",
@@ -10990,8 +11016,8 @@ let starsByConstellation = {
             "bsNo": "6217"
         },
         {
-            "longitude": 239.175,
-            "latitude": -63.48277777777778,
+            "longitude": 239.18,
+            "latitude": -63.48,
             "magnitude": 2.83,
             "b_v": 0.32,
             "letter": "beta",
@@ -11000,8 +11026,8 @@ let starsByConstellation = {
             "bsNo": "5897"
         },
         {
-            "longitude": 230.14208333333335,
-            "latitude": -68.7425,
+            "longitude": 230.14,
+            "latitude": -68.74,
             "magnitude": 2.87,
             "b_v": 0.01,
             "letter": "gamma",
@@ -11010,8 +11036,8 @@ let starsByConstellation = {
             "bsNo": "5671"
         },
         {
-            "longitude": 244.26083333333332,
-            "latitude": -63.72833333333333,
+            "longitude": 244.26,
+            "latitude": -63.73,
             "magnitude": 3.86,
             "b_v": 1.11,
             "letter": "delta",
@@ -11020,8 +11046,8 @@ let starsByConstellation = {
             "bsNo": "6030"
         },
         {
-            "longitude": 234.58541666666667,
-            "latitude": -66.37416666666665,
+            "longitude": 234.59,
+            "latitude": -66.37,
             "magnitude": 4.11,
             "b_v": 1.16,
             "letter": "epsilon",
@@ -11030,8 +11056,8 @@ let starsByConstellation = {
             "bsNo": "5771"
         },
         {
-            "longitude": 247.59291666666667,
-            "latitude": -70.12138888888889,
+            "longitude": 247.59,
+            "latitude": -70.12,
             "magnitude": 4.9,
             "b_v": 0.56,
             "letter": "zeta",
@@ -11042,68 +11068,74 @@ let starsByConstellation = {
     ],
     "CrB": [
         {
-            "longitude": 233.8575,
-            "latitude": 26.656666666666666,
+            "longitude": 233.86,
+            "latitude": 26.66,
             "magnitude": 2.22,
             "b_v": 0.03,
             "letter": "alpha",
             "constell": "CrB",
+			"labelAngle": - 45,
             "desigNo": "5",
             "bsNo": "5793"
         },
         {
-            "longitude": 232.13791666666665,
-            "latitude": 29.046111111111113,
+            "longitude": 232.14,
+            "latitude": 29.05,
             "magnitude": 3.66,
             "b_v": 0.32,
             "letter": "beta",
             "constell": "CrB",
+			"labelAngle": 0,
             "desigNo": "3",
             "bsNo": "5747"
         },
         {
-            "longitude": 235.86958333333334,
-            "latitude": 26.241111111111113,
+            "longitude": 235.87,
+            "latitude": 26.24,
             "magnitude": 3.81,
             "b_v": 0.02,
             "letter": "gamma",
             "constell": "CrB",
+			"labelAngle": - 90,
             "desigNo": "8",
             "bsNo": "5849"
         },
         {
-            "longitude": 233.40916666666666,
-            "latitude": 31.300833333333333,
+            "longitude": 233.41,
+            "latitude": 31.3,
             "magnitude": 4.14,
             "b_v": -0.13,
             "letter": "theta",
             "constell": "CrB",
+			"labelAngle": 30,
             "desigNo": "4",
             "bsNo": "5778"
         },
         {
-            "longitude": 239.57833333333335,
-            "latitude": 26.828055555555554,
+            "longitude": 239.58,
+            "latitude": 26.83,
             "magnitude": 4.14,
             "b_v": 1.23,
             "letter": "epsilon",
+			"labelAngle": - 110,
             "constell": "CrB",
             "desigNo": "13",
             "bsNo": "5947"
         },
         {
-            "longitude": 237.58208333333334,
-            "latitude": 26.015833333333333,
+            "longitude": 237.58,
+            "latitude": 26.02,
             "magnitude": 4.59,
             "b_v": 0.79,
             "letter": "delta",
             "constell": "CrB",
+			"labelAngle": - 100,
             "desigNo": "10",
             "bsNo": "5889"
         },
         {
-            "longitude": 242.40291666666667,
-            "latitude": 36.4475,
+            "longitude": 242.4,
+            "latitude": 36.45,
             "magnitude": 4.73,
             "b_v": 1.02,
             "letter": "tau",
@@ -11112,8 +11144,8 @@ let starsByConstellation = {
             "bsNo": "6018"
         },
         {
-            "longitude": 237.97291666666666,
-            "latitude": 35.60388888888889,
+            "longitude": 237.97,
+            "latitude": 35.6,
             "magnitude": 4.79,
             "b_v": 1,
             "letter": "kappa",
@@ -11121,9 +11153,10 @@ let starsByConstellation = {
             "desigNo": "11",
             "bsNo": "5901"
         },
+		/*
         {
-            "longitude": 240.05875,
-            "latitude": 25.87138888888889,
+            "longitude": 240.06,
+            "latitude": 25.87,
             "magnitude": 10.08,
             "b_v": 1.34,
             "letter": "T",
@@ -11131,11 +11164,12 @@ let starsByConstellation = {
             "desigNo": "",
             "bsNo": "5958"
         }
+		*/
     ],
     "Her": [
         {
-            "longitude": 247.74333333333334,
-            "latitude": 21.4525,
+            "longitude": 247.74,
+            "latitude": 21.45,
             "magnitude": 2.78,
             "b_v": 0.95,
             "letter": "beta",
@@ -11144,8 +11178,8 @@ let starsByConstellation = {
             "bsNo": "6148"
         },
         {
-            "longitude": 258.8616666666667,
-            "latitude": 14.37138888888889,
+            "longitude": 258.86,
+            "latitude": 14.37,
             "magnitude": 2.78,
             "b_v": 1.16,
             "letter": "alpha^1",
@@ -11154,8 +11188,8 @@ let starsByConstellation = {
             "bsNo": "6406"
         },
         {
-            "longitude": 250.48666666666668,
-            "latitude": 31.571666666666665,
+            "longitude": 250.49,
+            "latitude": 31.57,
             "magnitude": 2.81,
             "b_v": 0.65,
             "letter": "zeta",
@@ -11164,8 +11198,8 @@ let starsByConstellation = {
             "bsNo": "6212"
         },
         {
-            "longitude": 258.9379166666667,
-            "latitude": 24.81972222222222,
+            "longitude": 258.94,
+            "latitude": 24.82,
             "magnitude": 3.12,
             "b_v": 0.08,
             "letter": "delta",
@@ -11174,8 +11208,8 @@ let starsByConstellation = {
             "bsNo": "6410"
         },
         {
-            "longitude": 258.9141666666667,
-            "latitude": 36.790277777777774,
+            "longitude": 258.91,
+            "latitude": 36.79,
             "magnitude": 3.16,
             "b_v": 1.44,
             "letter": "pi",
@@ -11184,8 +11218,8 @@ let starsByConstellation = {
             "bsNo": "6418"
         },
         {
-            "longitude": 266.78625,
-            "latitude": 27.711388888888887,
+            "longitude": 266.79,
+            "latitude": 27.71,
             "magnitude": 3.42,
             "b_v": 0.75,
             "letter": "mu",
@@ -11194,8 +11228,8 @@ let starsByConstellation = {
             "bsNo": "6623"
         },
         {
-            "longitude": 250.87416666666667,
-            "latitude": 38.88972222222222,
+            "longitude": 250.87,
+            "latitude": 38.89,
             "magnitude": 3.48,
             "b_v": 0.92,
             "letter": "eta",
@@ -11204,8 +11238,8 @@ let starsByConstellation = {
             "bsNo": "6220"
         },
         {
-            "longitude": 269.61125,
-            "latitude": 29.246944444444445,
+            "longitude": 269.61,
+            "latitude": 29.25,
             "magnitude": 3.7,
             "b_v": 0.94,
             "letter": "xi",
@@ -11214,8 +11248,8 @@ let starsByConstellation = {
             "bsNo": "6703"
         },
         {
-            "longitude": 245.67333333333335,
-            "latitude": 19.113055555555558,
+            "longitude": 245.67,
+            "latitude": 19.11,
             "magnitude": 3.74,
             "b_v": 0.3,
             "letter": "gamma",
@@ -11225,7 +11259,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 264.99,
-            "latitude": 45.99777777777778,
+            "latitude": 46,
             "magnitude": 3.82,
             "b_v": -0.18,
             "letter": "iota",
@@ -11234,8 +11268,8 @@ let starsByConstellation = {
             "bsNo": "6588"
         },
         {
-            "longitude": 272.05625,
-            "latitude": 28.765833333333333,
+            "longitude": 272.06,
+            "latitude": 28.77,
             "magnitude": 3.84,
             "b_v": -0.02,
             "letter": "omicron",
@@ -11244,8 +11278,8 @@ let starsByConstellation = {
             "bsNo": "6779"
         },
         {
-            "longitude": 276.11125,
-            "latitude": 21.778888888888886,
+            "longitude": 276.11,
+            "latitude": 21.78,
             "magnitude": 3.85,
             "b_v": 1.17,
             "constell": "Her",
@@ -11253,8 +11287,8 @@ let starsByConstellation = {
             "bsNo": "6895"
         },
         {
-            "longitude": 269.2133333333333,
-            "latitude": 37.24916666666667,
+            "longitude": 269.21,
+            "latitude": 37.25,
             "magnitude": 3.86,
             "b_v": 1.35,
             "letter": "theta",
@@ -11263,8 +11297,8 @@ let starsByConstellation = {
             "bsNo": "6695"
         },
         {
-            "longitude": 245.06708333333333,
-            "latitude": 46.2725,
+            "longitude": 245.07,
+            "latitude": 46.27,
             "magnitude": 3.91,
             "b_v": -0.15,
             "letter": "tau",
@@ -11274,7 +11308,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 255.24,
-            "latitude": 30.901666666666664,
+            "latitude": 30.9,
             "magnitude": 3.92,
             "b_v": -0.02,
             "letter": "epsilon",
@@ -11283,8 +11317,8 @@ let starsByConstellation = {
             "bsNo": "6324"
         },
         {
-            "longitude": 281.60375,
-            "latitude": 20.56416666666667,
+            "longitude": 281.6,
+            "latitude": 20.56,
             "magnitude": 4.19,
             "b_v": 0.48,
             "constell": "Her",
@@ -11292,8 +11326,8 @@ let starsByConstellation = {
             "bsNo": "7061"
         },
         {
-            "longitude": 248.66708333333332,
-            "latitude": 42.401666666666664,
+            "longitude": 248.67,
+            "latitude": 42.4,
             "magnitude": 4.2,
             "b_v": -0.01,
             "letter": "sigma",
@@ -11302,8 +11336,8 @@ let starsByConstellation = {
             "bsNo": "6168"
         },
         {
-            "longitude": 242.33041666666668,
-            "latitude": 44.88972222222222,
+            "longitude": 242.33,
+            "latitude": 44.89,
             "magnitude": 4.23,
             "b_v": -0.05,
             "letter": "phi",
@@ -11312,8 +11346,8 @@ let starsByConstellation = {
             "bsNo": "6023"
         },
         {
-            "longitude": 281.94875,
-            "latitude": 18.202222222222222,
+            "longitude": 281.95,
+            "latitude": 18.2,
             "magnitude": 4.34,
             "b_v": 0.15,
             "constell": "Her",
@@ -11321,8 +11355,8 @@ let starsByConstellation = {
             "bsNo": "7069"
         },
         {
-            "longitude": 272.37666666666667,
-            "latitude": 20.81833333333333,
+            "longitude": 272.38,
+            "latitude": 20.82,
             "magnitude": 4.37,
             "b_v": -0.16,
             "constell": "Her",
@@ -11330,8 +11364,8 @@ let starsByConstellation = {
             "bsNo": "6787"
         },
         {
-            "longitude": 262.8616666666667,
-            "latitude": 26.09861111111111,
+            "longitude": 262.86,
+            "latitude": 26.1,
             "magnitude": 4.41,
             "b_v": 1.43,
             "letter": "lambda",
@@ -11340,8 +11374,8 @@ let starsByConstellation = {
             "bsNo": "6526"
         },
         {
-            "longitude": 269.79333333333335,
-            "latitude": 30.18888888888889,
+            "longitude": 269.79,
+            "latitude": 30.19,
             "magnitude": 4.41,
             "b_v": 0.38,
             "letter": "nu",
@@ -11350,8 +11384,8 @@ let starsByConstellation = {
             "bsNo": "6707"
         },
         {
-            "longitude": 246.55625,
-            "latitude": 13.994166666666667,
+            "longitude": 246.56,
+            "latitude": 13.99,
             "magnitude": 4.57,
             "b_v": 0,
             "letter": "omega",
@@ -11360,8 +11394,8 @@ let starsByConstellation = {
             "bsNo": "6117"
         },
         {
-            "longitude": 238.32041666666666,
-            "latitude": 42.40333333333333,
+            "longitude": 238.32,
+            "latitude": 42.4,
             "magnitude": 4.6,
             "b_v": 0.56,
             "letter": "chi",
@@ -11370,8 +11404,8 @@ let starsByConstellation = {
             "bsNo": "5914"
         },
         {
-            "longitude": 270.20916666666665,
-            "latitude": 16.75111111111111,
+            "longitude": 270.21,
+            "latitude": 16.75,
             "magnitude": 4.67,
             "b_v": 1.25,
             "constell": "Her",
@@ -11379,8 +11413,8 @@ let starsByConstellation = {
             "bsNo": "6713"
         },
         {
-            "longitude": 249.80583333333334,
-            "latitude": 48.89472222222222,
+            "longitude": 249.81,
+            "latitude": 48.89,
             "magnitude": 4.86,
             "b_v": 1.56,
             "constell": "Her",
@@ -11388,8 +11422,8 @@ let starsByConstellation = {
             "bsNo": "6200"
         },
         {
-            "longitude": 256.5475,
-            "latitude": 12.718055555555555,
+            "longitude": 256.55,
+            "latitude": 12.72,
             "magnitude": 4.89,
             "b_v": 0.13,
             "constell": "Her",
@@ -11397,8 +11431,8 @@ let starsByConstellation = {
             "bsNo": "6355"
         },
         {
-            "longitude": 242.21666666666667,
-            "latitude": 17.00138888888889,
+            "longitude": 242.22,
+            "latitude": 17,
             "magnitude": 5,
             "b_v": 0.93,
             "letter": "kappa",
@@ -11407,8 +11441,8 @@ let starsByConstellation = {
             "bsNo": "6008"
         },
         {
-            "longitude": 260.27166666666665,
-            "latitude": 18.040277777777778,
+            "longitude": 260.27,
+            "latitude": 18.04,
             "magnitude": 5.01,
             "b_v": 1.65,
             "letter": "v656",
@@ -11418,7 +11452,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 253.12,
-            "latitude": 24.628055555555555,
+            "latitude": 24.63,
             "magnitude": 5.03,
             "b_v": 1.25,
             "constell": "Her",
@@ -11426,8 +11460,8 @@ let starsByConstellation = {
             "bsNo": "6270"
         },
         {
-            "longitude": 255.56333333333333,
-            "latitude": 33.54388888888889,
+            "longitude": 255.56,
+            "latitude": 33.54,
             "magnitude": 5.27,
             "b_v": 0.03,
             "constell": "Her",
@@ -11435,8 +11469,8 @@ let starsByConstellation = {
             "bsNo": "6332"
         },
         {
-            "longitude": 253.40791666666667,
-            "latitude": 31.67361111111111,
+            "longitude": 253.41,
+            "latitude": 31.67,
             "magnitude": 5.34,
             "b_v": 0.32,
             "constell": "Her",
@@ -11444,8 +11478,8 @@ let starsByConstellation = {
             "bsNo": "6279"
         },
         {
-            "longitude": 260.32875,
-            "latitude": 32.44611111111111,
+            "longitude": 260.33,
+            "latitude": 32.45,
             "magnitude": 5.38,
             "b_v": 0.62,
             "constell": "Her",
@@ -11453,8 +11487,8 @@ let starsByConstellation = {
             "bsNo": "6458"
         },
         {
-            "longitude": 269.0316666666667,
-            "latitude": 26.048333333333336,
+            "longitude": 269.03,
+            "latitude": 26.05,
             "magnitude": 5.47,
             "b_v": 0.34,
             "letter": "v441",
@@ -11463,8 +11497,8 @@ let starsByConstellation = {
             "bsNo": "6685"
         },
         {
-            "longitude": 266.01958333333334,
-            "latitude": 24.32138888888889,
+            "longitude": 266.02,
+            "latitude": 24.32,
             "magnitude": 5.73,
             "b_v": 0.68,
             "constell": "Her",
@@ -11474,8 +11508,8 @@ let starsByConstellation = {
     ],
     "Sco": [
         {
-            "longitude": 247.62083333333334,
-            "latitude": -26.46944444444444,
+            "longitude": 247.62,
+            "latitude": -26.47,
             "magnitude": 1.06,
             "b_v": 1.87,
             "letter": "alpha",
@@ -11484,8 +11518,8 @@ let starsByConstellation = {
             "bsNo": "6134"
         },
         {
-            "longitude": 263.69958333333335,
-            "latitude": -37.115,
+            "longitude": 263.7,
+            "latitude": -37.11,
             "magnitude": 1.62,
             "b_v": -0.23,
             "letter": "lambda",
@@ -11494,8 +11528,8 @@ let starsByConstellation = {
             "bsNo": "6527"
         },
         {
-            "longitude": 264.64458333333334,
-            "latitude": -43.007222222222225,
+            "longitude": 264.64,
+            "latitude": -43.01,
             "magnitude": 1.86,
             "b_v": 0.41,
             "letter": "theta",
@@ -11504,8 +11538,8 @@ let starsByConstellation = {
             "bsNo": "6553"
         },
         {
-            "longitude": 240.34291666666667,
-            "latitude": -22.67027777777778,
+            "longitude": 240.34,
+            "latitude": -22.67,
             "magnitude": 2.29,
             "b_v": -0.12,
             "letter": "delta",
@@ -11514,8 +11548,8 @@ let starsByConstellation = {
             "bsNo": "5953"
         },
         {
-            "longitude": 252.825,
-            "latitude": -34.32361111111111,
+            "longitude": 252.83,
+            "latitude": -34.32,
             "magnitude": 2.29,
             "b_v": 1.14,
             "letter": "epsilon",
@@ -11524,8 +11558,8 @@ let starsByConstellation = {
             "bsNo": "6241"
         },
         {
-            "longitude": 265.925,
-            "latitude": -39.03722222222222,
+            "longitude": 265.93,
+            "latitude": -39.04,
             "magnitude": 2.39,
             "b_v": -0.17,
             "letter": "kappa",
@@ -11534,8 +11568,8 @@ let starsByConstellation = {
             "bsNo": "6580"
         },
         {
-            "longitude": 241.61416666666668,
-            "latitude": -19.851944444444445,
+            "longitude": 241.61,
+            "latitude": -19.85,
             "magnitude": 2.56,
             "b_v": -0.07,
             "letter": "beta^1",
@@ -11544,8 +11578,8 @@ let starsByConstellation = {
             "bsNo": "5984"
         },
         {
-            "longitude": 262.98875,
-            "latitude": -37.308055555555555,
+            "longitude": 262.99,
+            "latitude": -37.31,
             "magnitude": 2.7,
             "b_v": -0.18,
             "letter": "upsilon",
@@ -11554,8 +11588,8 @@ let starsByConstellation = {
             "bsNo": "6508"
         },
         {
-            "longitude": 249.24375,
-            "latitude": -28.250833333333333,
+            "longitude": 249.24,
+            "latitude": -28.25,
             "magnitude": 2.82,
             "b_v": -0.21,
             "letter": "tau",
@@ -11564,8 +11598,8 @@ let starsByConstellation = {
             "bsNo": "6165"
         },
         {
-            "longitude": 239.97833333333332,
-            "latitude": -26.163055555555555,
+            "longitude": 239.98,
+            "latitude": -26.16,
             "magnitude": 2.89,
             "b_v": -0.18,
             "letter": "pi",
@@ -11574,8 +11608,8 @@ let starsByConstellation = {
             "bsNo": "5944"
         },
         {
-            "longitude": 245.56375,
-            "latitude": -25.633333333333333,
+            "longitude": 245.56,
+            "latitude": -25.63,
             "magnitude": 2.9,
             "b_v": 0.3,
             "letter": "sigma",
@@ -11584,8 +11618,8 @@ let starsByConstellation = {
             "bsNo": "6084"
         },
         {
-            "longitude": 267.2025,
-            "latitude": -40.13194444444444,
+            "longitude": 267.2,
+            "latitude": -40.13,
             "magnitude": 2.99,
             "b_v": 0.51,
             "letter": "iota^1",
@@ -11594,8 +11628,8 @@ let starsByConstellation = {
             "bsNo": "6615"
         },
         {
-            "longitude": 253.265,
-            "latitude": -38.075833333333335,
+            "longitude": 253.27,
+            "latitude": -38.08,
             "magnitude": 3,
             "b_v": -0.2,
             "letter": "mu^1",
@@ -11604,8 +11638,8 @@ let starsByConstellation = {
             "bsNo": "6247"
         },
         {
-            "longitude": 258.3525,
-            "latitude": -43.260555555555555,
+            "longitude": 258.35,
+            "latitude": -43.26,
             "magnitude": 3.32,
             "b_v": 0.44,
             "letter": "eta",
@@ -11614,8 +11648,8 @@ let starsByConstellation = {
             "bsNo": "6380"
         },
         {
-            "longitude": 253.38083333333333,
-            "latitude": -38.045833333333334,
+            "longitude": 253.38,
+            "latitude": -38.05,
             "magnitude": 3.56,
             "b_v": -0.21,
             "letter": "mu^2",
@@ -11624,8 +11658,8 @@ let starsByConstellation = {
             "bsNo": "6252"
         },
         {
-            "longitude": 253.95458333333335,
-            "latitude": -42.38972222222222,
+            "longitude": 253.95,
+            "latitude": -42.39,
             "magnitude": 3.62,
             "b_v": 1.39,
             "letter": "zeta^2",
@@ -11634,8 +11668,8 @@ let starsByConstellation = {
             "bsNo": "6271"
         },
         {
-            "longitude": 239.49208333333334,
-            "latitude": -29.26388888888889,
+            "longitude": 239.49,
+            "latitude": -29.26,
             "magnitude": 3.87,
             "b_v": -0.2,
             "letter": "rho",
@@ -11644,18 +11678,19 @@ let starsByConstellation = {
             "bsNo": "5928"
         },
         {
-            "longitude": 241.95833333333334,
-            "latitude": -20.71527777777778,
+            "longitude": 241.96,
+            "latitude": -20.72,
             "magnitude": 3.93,
             "b_v": -0.05,
             "letter": "omega^1",
             "constell": "Sco",
+			"labelAngle": 0,
             "desigNo": "9",
             "bsNo": "5993"
         },
         {
-            "longitude": 243.25375,
-            "latitude": -19.505,
+            "longitude": 243.25,
+            "latitude": -19.5,
             "magnitude": 4,
             "b_v": 0.08,
             "letter": "nu",
@@ -11664,18 +11699,19 @@ let starsByConstellation = {
             "bsNo": "6027"
         },
         {
-            "longitude": 242.10875,
-            "latitude": -20.91472222222222,
+            "longitude": 242.11,
+            "latitude": -20.91,
             "magnitude": 4.31,
             "b_v": 0.83,
             "letter": "omega^2",
             "constell": "Sco",
+			"labelAngle": 180,
             "desigNo": "10",
             "bsNo": "5997"
         },
         {
-            "longitude": 241.61541666666668,
-            "latitude": -19.848333333333333,
+            "longitude": 241.62,
+            "latitude": -19.85,
             "magnitude": 4.9,
             "b_v": -0.02,
             "letter": "beta^2",
@@ -11686,8 +11722,8 @@ let starsByConstellation = {
     ],
     "Nor": [
         {
-            "longitude": 245.28916666666666,
-            "latitude": -50.196666666666665,
+            "longitude": 245.29,
+            "latitude": -50.2,
             "magnitude": 4.01,
             "b_v": 1.08,
             "letter": "gamma^2",
@@ -11696,8 +11732,8 @@ let starsByConstellation = {
             "bsNo": "6072"
         },
         {
-            "longitude": 247.11833333333334,
-            "latitude": -47.59305555555556,
+            "longitude": 247.12,
+            "latitude": -47.59,
             "magnitude": 4.46,
             "b_v": -0.07,
             "letter": "epsilon",
@@ -11706,8 +11742,8 @@ let starsByConstellation = {
             "bsNo": "6115"
         },
         {
-            "longitude": 241.93333333333334,
-            "latitude": -45.219166666666666,
+            "longitude": 241.93,
+            "latitude": -45.22,
             "magnitude": 4.73,
             "b_v": 0.23,
             "letter": "delta",
@@ -11716,8 +11752,8 @@ let starsByConstellation = {
             "bsNo": "5980"
         },
         {
-            "longitude": 243.71666666666667,
-            "latitude": -54.67388888888889,
+            "longitude": 243.72,
+            "latitude": -54.67,
             "magnitude": 4.95,
             "b_v": 1.02,
             "letter": "kappa",
@@ -11728,8 +11764,8 @@ let starsByConstellation = {
     ],
     "Oph": [
         {
-            "longitude": 263.93666666666667,
-            "latitude": 12.54861111111111,
+            "longitude": 263.94,
+            "latitude": 12.55,
             "magnitude": 2.08,
             "b_v": 0.16,
             "letter": "alpha",
@@ -11738,8 +11774,8 @@ let starsByConstellation = {
             "bsNo": "6556"
         },
         {
-            "longitude": 257.84583333333336,
-            "latitude": -15.745277777777776,
+            "longitude": 257.85,
+            "latitude": -15.75,
             "magnitude": 2.43,
             "b_v": 0.06,
             "letter": "eta",
@@ -11748,8 +11784,8 @@ let starsByConstellation = {
             "bsNo": "6378"
         },
         {
-            "longitude": 249.53125,
-            "latitude": -10.601111111111111,
+            "longitude": 249.53,
+            "latitude": -10.6,
             "magnitude": 2.54,
             "b_v": 0.04,
             "letter": "zeta",
@@ -11758,8 +11794,8 @@ let starsByConstellation = {
             "bsNo": "6175"
         },
         {
-            "longitude": 243.81625,
-            "latitude": -3.7380555555555555,
+            "longitude": 243.82,
+            "latitude": -3.74,
             "magnitude": 2.73,
             "b_v": 1.58,
             "letter": "delta",
@@ -11768,8 +11804,8 @@ let starsByConstellation = {
             "bsNo": "6056"
         },
         {
-            "longitude": 266.08458333333334,
-            "latitude": 4.561111111111111,
+            "longitude": 266.08,
+            "latitude": 4.56,
             "magnitude": 2.76,
             "b_v": 1.17,
             "letter": "beta",
@@ -11778,8 +11814,8 @@ let starsByConstellation = {
             "bsNo": "6603"
         },
         {
-            "longitude": 254.62416666666667,
-            "latitude": 9.34888888888889,
+            "longitude": 254.62,
+            "latitude": 9.35,
             "magnitude": 3.19,
             "b_v": 1.16,
             "letter": "kappa",
@@ -11788,8 +11824,8 @@ let starsByConstellation = {
             "bsNo": "6299"
         },
         {
-            "longitude": 244.81208333333333,
-            "latitude": -4.733888888888889,
+            "longitude": 244.81,
+            "latitude": -4.73,
             "magnitude": 3.23,
             "b_v": 0.97,
             "letter": "epsilon",
@@ -11798,8 +11834,8 @@ let starsByConstellation = {
             "bsNo": "6075"
         },
         {
-            "longitude": 260.77125,
-            "latitude": -25.015555555555554,
+            "longitude": 260.77,
+            "latitude": -25.02,
             "magnitude": 3.27,
             "b_v": -0.19,
             "letter": "theta",
@@ -11808,8 +11844,8 @@ let starsByConstellation = {
             "bsNo": "6453"
         },
         {
-            "longitude": 269.9975,
-            "latitude": -9.774444444444445,
+            "longitude": 270,
+            "latitude": -9.77,
             "magnitude": 3.32,
             "b_v": 0.99,
             "letter": "nu",
@@ -11818,8 +11854,8 @@ let starsByConstellation = {
             "bsNo": "6698"
         },
         {
-            "longitude": 272.045,
-            "latitude": 9.567499999999999,
+            "longitude": 272.05,
+            "latitude": 9.57,
             "magnitude": 3.71,
             "b_v": 0.16,
             "constell": "Oph",
@@ -11827,8 +11863,8 @@ let starsByConstellation = {
             "bsNo": "6771"
         },
         {
-            "longitude": 267.1925,
-            "latitude": 2.7019444444444445,
+            "longitude": 267.19,
+            "latitude": 2.7,
             "magnitude": 3.75,
             "b_v": 0.04,
             "letter": "gamma",
@@ -11837,8 +11873,8 @@ let starsByConstellation = {
             "bsNo": "6629"
         },
         {
-            "longitude": 247.94958333333332,
-            "latitude": 1.9469444444444444,
+            "longitude": 247.95,
+            "latitude": 1.95,
             "magnitude": 3.82,
             "b_v": 0.02,
             "letter": "lambda",
@@ -11847,8 +11883,8 @@ let starsByConstellation = {
             "bsNo": "6149"
         },
         {
-            "longitude": 270.3804166666667,
-            "latitude": 2.9319444444444445,
+            "longitude": 270.38,
+            "latitude": 2.93,
             "magnitude": 3.93,
             "b_v": 0.03,
             "constell": "Oph",
@@ -11856,8 +11892,8 @@ let starsByConstellation = {
             "bsNo": "6714"
         },
         {
-            "longitude": 271.58416666666665,
-            "latitude": 2.4980555555555557,
+            "longitude": 271.58,
+            "latitude": 2.5,
             "magnitude": 4.03,
             "b_v": 0.86,
             "constell": "Oph",
@@ -11875,7 +11911,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 247.01,
-            "latitude": -18.494722222222222,
+            "latitude": -18.49,
             "magnitude": 4.22,
             "b_v": 0.22,
             "letter": "chi",
@@ -11884,8 +11920,8 @@ let starsByConstellation = {
             "bsNo": "6118"
         },
         {
-            "longitude": 262.11833333333334,
-            "latitude": -29.88138888888889,
+            "longitude": 262.12,
+            "latitude": -29.88,
             "magnitude": 4.28,
             "b_v": 0.4,
             "constell": "Oph",
@@ -11893,8 +11929,8 @@ let starsByConstellation = {
             "bsNo": "6492"
         },
         {
-            "longitude": 248.03583333333333,
-            "latitude": -16.649444444444445,
+            "longitude": 248.04,
+            "latitude": -16.65,
             "magnitude": 4.29,
             "b_v": 0.92,
             "letter": "phi",
@@ -11903,8 +11939,8 @@ let starsByConstellation = {
             "bsNo": "6147"
         },
         {
-            "longitude": 261.84583333333336,
-            "latitude": 4.126388888888888,
+            "longitude": 261.85,
+            "latitude": 4.13,
             "magnitude": 4.34,
             "b_v": 1.48,
             "letter": "sigma",
@@ -11913,8 +11949,8 @@ let starsByConstellation = {
             "bsNo": "6498"
         },
         {
-            "longitude": 253.70916666666668,
-            "latitude": 10.137777777777778,
+            "longitude": 253.71,
+            "latitude": 10.14,
             "magnitude": 4.39,
             "b_v": -0.09,
             "letter": "iota",
@@ -11923,8 +11959,8 @@ let starsByConstellation = {
             "bsNo": "6281"
         },
         {
-            "longitude": 260.51416666666665,
-            "latitude": -21.130277777777778,
+            "longitude": 260.51,
+            "latitude": -21.13,
             "magnitude": 4.39,
             "b_v": 0.39,
             "letter": "xi",
@@ -11933,8 +11969,8 @@ let starsByConstellation = {
             "bsNo": "6445"
         },
         {
-            "longitude": 270.66041666666666,
-            "latitude": 1.3058333333333334,
+            "longitude": 270.66,
+            "latitude": 1.31,
             "magnitude": 4.42,
             "b_v": 0.05,
             "constell": "Oph",
@@ -11942,8 +11978,8 @@ let starsByConstellation = {
             "bsNo": "6723"
         },
         {
-            "longitude": 248.29416666666665,
-            "latitude": -21.5025,
+            "longitude": 248.29,
+            "latitude": -21.5,
             "magnitude": 4.45,
             "b_v": 0.13,
             "letter": "omega",
@@ -11952,8 +11988,8 @@ let starsByConstellation = {
             "bsNo": "6153"
         },
         {
-            "longitude": 246.2825,
-            "latitude": -20.076944444444443,
+            "longitude": 246.28,
+            "latitude": -20.08,
             "magnitude": 4.48,
             "b_v": 1,
             "letter": "psi",
@@ -11962,8 +11998,8 @@ let starsByConstellation = {
             "bsNo": "6104"
         },
         {
-            "longitude": 252.70083333333332,
-            "latitude": -10.8125,
+            "longitude": 252.7,
+            "latitude": -10.81,
             "magnitude": 4.64,
             "b_v": 0.48,
             "constell": "Oph",
@@ -11971,8 +12007,8 @@ let starsByConstellation = {
             "bsNo": "6243"
         },
         {
-            "longitude": 255.49583333333334,
-            "latitude": -4.2475000000000005,
+            "longitude": 255.5,
+            "latitude": -4.25,
             "magnitude": 4.82,
             "b_v": 1.48,
             "constell": "Oph",
@@ -11980,8 +12016,8 @@ let starsByConstellation = {
             "bsNo": "6318"
         },
         {
-            "longitude": 275.43541666666664,
-            "latitude": 3.386388888888889,
+            "longitude": 275.44,
+            "latitude": 3.39,
             "magnitude": 4.85,
             "b_v": 0.91,
             "constell": "Oph",
@@ -11990,7 +12026,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 266.12,
-            "latitude": -21.690277777777776,
+            "latitude": -21.69,
             "magnitude": 4.86,
             "b_v": 0.47,
             "constell": "Oph",
@@ -12000,8 +12036,8 @@ let starsByConstellation = {
     ],
     "Ara": [
         {
-            "longitude": 261.68958333333336,
-            "latitude": -55.544444444444444,
+            "longitude": 261.69,
+            "latitude": -55.54,
             "magnitude": 2.84,
             "b_v": 1.48,
             "letter": "beta",
@@ -12010,8 +12046,8 @@ let starsByConstellation = {
             "bsNo": "6461"
         },
         {
-            "longitude": 263.2991666666667,
-            "latitude": -49.88805555555555,
+            "longitude": 263.3,
+            "latitude": -49.89,
             "magnitude": 2.84,
             "b_v": -0.14,
             "letter": "alpha",
@@ -12020,8 +12056,8 @@ let starsByConstellation = {
             "bsNo": "6510"
         },
         {
-            "longitude": 255.01833333333335,
-            "latitude": -56.01583333333333,
+            "longitude": 255.02,
+            "latitude": -56.02,
             "magnitude": 3.12,
             "b_v": 1.55,
             "letter": "zeta",
@@ -12030,8 +12066,8 @@ let starsByConstellation = {
             "bsNo": "6285"
         },
         {
-            "longitude": 261.71791666666667,
-            "latitude": -56.39222222222222,
+            "longitude": 261.72,
+            "latitude": -56.39,
             "magnitude": 3.31,
             "b_v": -0.15,
             "letter": "gamma",
@@ -12040,8 +12076,8 @@ let starsByConstellation = {
             "bsNo": "6462"
         },
         {
-            "longitude": 263.17041666666665,
-            "latitude": -60.69611111111111,
+            "longitude": 263.17,
+            "latitude": -60.7,
             "magnitude": 3.6,
             "b_v": -0.1,
             "letter": "delta",
@@ -12050,8 +12086,8 @@ let starsByConstellation = {
             "bsNo": "6500"
         },
         {
-            "longitude": 271.99833333333333,
-            "latitude": -50.08833333333334,
+            "longitude": 272,
+            "latitude": -50.09,
             "magnitude": 3.65,
             "b_v": -0.1,
             "letter": "theta",
@@ -12060,8 +12096,8 @@ let starsByConstellation = {
             "bsNo": "6743"
         },
         {
-            "longitude": 252.82625,
-            "latitude": -59.07055555555556,
+            "longitude": 252.83,
+            "latitude": -59.07,
             "magnitude": 3.77,
             "b_v": 1.56,
             "letter": "eta",
@@ -12070,8 +12106,8 @@ let starsByConstellation = {
             "bsNo": "6229"
         },
         {
-            "longitude": 255.24583333333334,
-            "latitude": -53.18555555555555,
+            "longitude": 255.25,
+            "latitude": -53.19,
             "magnitude": 4.06,
             "b_v": 1.45,
             "letter": "epsilon^1",
@@ -12080,8 +12116,8 @@ let starsByConstellation = {
             "bsNo": "6295"
         },
         {
-            "longitude": 266.38416666666666,
-            "latitude": -51.84138888888889,
+            "longitude": 266.38,
+            "latitude": -51.84,
             "magnitude": 5.12,
             "b_v": 0.69,
             "letter": "mu",
@@ -12092,8 +12128,8 @@ let starsByConstellation = {
     ],
     "Pav": [
         {
-            "longitude": 306.7554166666667,
-            "latitude": -56.677499999999995,
+            "longitude": 306.76,
+            "latitude": -56.68,
             "magnitude": 1.94,
             "b_v": -0.12,
             "letter": "alpha",
@@ -12102,8 +12138,8 @@ let starsByConstellation = {
             "bsNo": "7790"
         },
         {
-            "longitude": 311.62875,
-            "latitude": -66.13861111111112,
+            "longitude": 311.63,
+            "latitude": -66.14,
             "magnitude": 3.42,
             "b_v": 0.16,
             "letter": "beta",
@@ -12112,8 +12148,8 @@ let starsByConstellation = {
             "bsNo": "7913"
         },
         {
-            "longitude": 302.6066666666667,
-            "latitude": -66.13527777777779,
+            "longitude": 302.61,
+            "latitude": -66.14,
             "magnitude": 3.55,
             "b_v": 0.75,
             "letter": "delta",
@@ -12122,8 +12158,8 @@ let starsByConstellation = {
             "bsNo": "7665"
         },
         {
-            "longitude": 266.86333333333334,
-            "latitude": -64.72972222222222,
+            "longitude": 266.86,
+            "latitude": -64.73,
             "magnitude": 3.61,
             "b_v": 1.16,
             "letter": "eta",
@@ -12132,8 +12168,8 @@ let starsByConstellation = {
             "bsNo": "6582"
         },
         {
-            "longitude": 300.64666666666665,
-            "latitude": -72.86194444444443,
+            "longitude": 300.65,
+            "latitude": -72.86,
             "magnitude": 3.97,
             "b_v": -0.03,
             "letter": "epsilon",
@@ -12142,8 +12178,8 @@ let starsByConstellation = {
             "bsNo": "7590"
         },
         {
-            "longitude": 281.2675,
-            "latitude": -71.41027777777778,
+            "longitude": 281.27,
+            "latitude": -71.41,
             "magnitude": 4.01,
             "b_v": 1.13,
             "letter": "zeta",
@@ -12152,8 +12188,8 @@ let starsByConstellation = {
             "bsNo": "6982"
         },
         {
-            "longitude": 321.96708333333333,
-            "latitude": -65.28583333333333,
+            "longitude": 321.97,
+            "latitude": -65.29,
             "magnitude": 4.21,
             "b_v": 0.49,
             "letter": "gamma",
@@ -12162,8 +12198,8 @@ let starsByConstellation = {
             "bsNo": "8181"
         },
         {
-            "longitude": 283.4583333333333,
-            "latitude": -62.165277777777774,
+            "longitude": 283.46,
+            "latitude": -62.17,
             "magnitude": 4.22,
             "b_v": -0.15,
             "letter": "lambda",
@@ -12172,8 +12208,8 @@ let starsByConstellation = {
             "bsNo": "7074"
         },
         {
-            "longitude": 272.56625,
-            "latitude": -63.66555555555556,
+            "longitude": 272.57,
+            "latitude": -63.67,
             "magnitude": 4.33,
             "b_v": 0.23,
             "letter": "pi",
@@ -12182,8 +12218,8 @@ let starsByConstellation = {
             "bsNo": "6745"
         },
         {
-            "longitude": 276.20916666666665,
-            "latitude": -61.48361111111111,
+            "longitude": 276.21,
+            "latitude": -61.48,
             "magnitude": 4.35,
             "b_v": 1.46,
             "letter": "xi",
@@ -12192,8 +12228,8 @@ let starsByConstellation = {
             "bsNo": "6855"
         },
         {
-            "longitude": 284.68625,
-            "latitude": -67.20916666666668,
+            "longitude": 284.69,
+            "latitude": -67.21,
             "magnitude": 4.4,
             "b_v": 0.53,
             "letter": "kappa",
@@ -12202,8 +12238,8 @@ let starsByConstellation = {
             "bsNo": "7107"
         },
         {
-            "longitude": 318.73833333333334,
-            "latitude": -70.05333333333333,
+            "longitude": 318.74,
+            "latitude": -70.05,
             "magnitude": 5.06,
             "b_v": 1.58,
             "letter": "omicron",
@@ -12214,8 +12250,8 @@ let starsByConstellation = {
     ],
     "Sgr": [
         {
-            "longitude": 276.3333333333333,
-            "latitude": -34.374722222222225,
+            "longitude": 276.33,
+            "latitude": -34.37,
             "magnitude": 1.79,
             "b_v": -0.03,
             "letter": "epsilon",
@@ -12224,8 +12260,8 @@ let starsByConstellation = {
             "bsNo": "6879"
         },
         {
-            "longitude": 284.0875,
-            "latitude": -26.27361111111111,
+            "longitude": 284.09,
+            "latitude": -26.27,
             "magnitude": 2.05,
             "b_v": -0.13,
             "letter": "sigma",
@@ -12234,8 +12270,8 @@ let starsByConstellation = {
             "bsNo": "7121"
         },
         {
-            "longitude": 285.93083333333334,
-            "latitude": -29.853611111111114,
+            "longitude": 285.93,
+            "latitude": -29.85,
             "magnitude": 2.6,
             "b_v": 0.06,
             "letter": "zeta",
@@ -12244,8 +12280,8 @@ let starsByConstellation = {
             "bsNo": "7194"
         },
         {
-            "longitude": 275.5283333333333,
-            "latitude": -29.819166666666668,
+            "longitude": 275.53,
+            "latitude": -29.82,
             "magnitude": 2.72,
             "b_v": 1.38,
             "letter": "delta",
@@ -12254,8 +12290,8 @@ let starsByConstellation = {
             "bsNo": "6859"
         },
         {
-            "longitude": 277.2625,
-            "latitude": -25.410555555555554,
+            "longitude": 277.26,
+            "latitude": -25.41,
             "magnitude": 2.82,
             "b_v": 1.03,
             "letter": "lambda",
@@ -12264,8 +12300,8 @@ let starsByConstellation = {
             "bsNo": "6913"
         },
         {
-            "longitude": 287.7008333333333,
-            "latitude": -20.994444444444447,
+            "longitude": 287.7,
+            "latitude": -20.99,
             "magnitude": 2.88,
             "b_v": 0.38,
             "letter": "pi",
@@ -12274,8 +12310,8 @@ let starsByConstellation = {
             "bsNo": "7264"
         },
         {
-            "longitude": 271.73291666666665,
-            "latitude": -30.422222222222224,
+            "longitude": 271.73,
+            "latitude": -30.42,
             "magnitude": 2.98,
             "b_v": 0.98,
             "letter": "gamma",
@@ -12284,8 +12320,8 @@ let starsByConstellation = {
             "bsNo": "6746"
         },
         {
-            "longitude": 274.7029166666667,
-            "latitude": -36.75472222222222,
+            "longitude": 274.7,
+            "latitude": -36.75,
             "magnitude": 3.1,
             "b_v": 1.58,
             "letter": "eta",
@@ -12294,8 +12330,8 @@ let starsByConstellation = {
             "bsNo": "6832"
         },
         {
-            "longitude": 281.6870833333333,
-            "latitude": -26.97138888888889,
+            "longitude": 281.69,
+            "latitude": -26.97,
             "magnitude": 3.17,
             "b_v": -0.11,
             "letter": "phi",
@@ -12304,8 +12340,8 @@ let starsByConstellation = {
             "bsNo": "7039"
         },
         {
-            "longitude": 287.0079166666667,
-            "latitude": -27.643333333333334,
+            "longitude": 287.01,
+            "latitude": -27.64,
             "magnitude": 3.32,
             "b_v": 1.17,
             "letter": "tau",
@@ -12314,8 +12350,8 @@ let starsByConstellation = {
             "bsNo": "7234"
         },
         {
-            "longitude": 284.6933333333333,
-            "latitude": -21.08222222222222,
+            "longitude": 284.69,
+            "latitude": -21.08,
             "magnitude": 3.52,
             "b_v": 1.15,
             "letter": "xi^2",
@@ -12324,8 +12360,8 @@ let starsByConstellation = {
             "bsNo": "7150"
         },
         {
-            "longitude": 286.4325,
-            "latitude": -21.714444444444442,
+            "longitude": 286.43,
+            "latitude": -21.71,
             "magnitude": 3.76,
             "b_v": 1.01,
             "letter": "omicron",
@@ -12334,8 +12370,8 @@ let starsByConstellation = {
             "bsNo": "7217"
         },
         {
-            "longitude": 273.7025,
-            "latitude": -21.052777777777777,
+            "longitude": 273.7,
+            "latitude": -21.05,
             "magnitude": 3.84,
             "b_v": 0.2,
             "letter": "mu",
@@ -12344,8 +12380,8 @@ let starsByConstellation = {
             "bsNo": "6812"
         },
         {
-            "longitude": 290.6716666666667,
-            "latitude": -17.81277777777778,
+            "longitude": 290.67,
+            "latitude": -17.81,
             "magnitude": 3.92,
             "b_v": 0.23,
             "letter": "rho^1",
@@ -12354,8 +12390,8 @@ let starsByConstellation = {
             "bsNo": "7340"
         },
         {
-            "longitude": 290.97291666666666,
-            "latitude": -44.42444444444444,
+            "longitude": 290.97,
+            "latitude": -44.42,
             "magnitude": 3.96,
             "b_v": -0.09,
             "letter": "beta^1",
@@ -12364,8 +12400,8 @@ let starsByConstellation = {
             "bsNo": "7337"
         },
         {
-            "longitude": 291.27375,
-            "latitude": -40.581388888888895,
+            "longitude": 291.27,
+            "latitude": -40.58,
             "magnitude": 3.96,
             "b_v": -0.11,
             "letter": "alpha",
@@ -12374,8 +12410,8 @@ let starsByConstellation = {
             "bsNo": "7348"
         },
         {
-            "longitude": 299.11625,
-            "latitude": -41.82083333333334,
+            "longitude": 299.12,
+            "latitude": -41.82,
             "magnitude": 4.12,
             "b_v": 1.06,
             "letter": "iota",
@@ -12385,7 +12421,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 291.12,
-            "latitude": -44.765277777777776,
+            "latitude": -44.77,
             "magnitude": 4.27,
             "b_v": 0.35,
             "letter": "beta^2",
@@ -12394,8 +12430,8 @@ let starsByConstellation = {
             "bsNo": "7343"
         },
         {
-            "longitude": 300.21791666666667,
-            "latitude": -35.2275,
+            "longitude": 300.22,
+            "latitude": -35.23,
             "magnitude": 4.37,
             "b_v": -0.15,
             "letter": "theta^1",
@@ -12404,7 +12440,7 @@ let starsByConstellation = {
             "bsNo": "7623"
         },
         {
-            "longitude": 300.93291666666664,
+            "longitude": 300.93,
             "latitude": -27.66,
             "magnitude": 4.43,
             "b_v": 1.64,
@@ -12414,8 +12450,8 @@ let starsByConstellation = {
             "bsNo": "7650"
         },
         {
-            "longitude": 290.6820833333333,
-            "latitude": -15.920833333333333,
+            "longitude": 290.68,
+            "latitude": -15.92,
             "magnitude": 4.52,
             "b_v": 0.08,
             "letter": "upsilon",
@@ -12424,8 +12460,8 @@ let starsByConstellation = {
             "bsNo": "7342"
         },
         {
-            "longitude": 267.16583333333335,
-            "latitude": -27.835833333333333,
+            "longitude": 267.17,
+            "latitude": -27.84,
             "magnitude": 4.53,
             "b_v": 0.6,
             "letter": "X",
@@ -12434,8 +12470,8 @@ let starsByConstellation = {
             "bsNo": "6616"
         },
         {
-            "longitude": 294.4425,
-            "latitude": -24.84361111111111,
+            "longitude": 294.44,
+            "latitude": -24.84,
             "magnitude": 4.59,
             "b_v": -0.08,
             "constell": "Sgr",
@@ -12443,8 +12479,8 @@ let starsByConstellation = {
             "bsNo": "7440"
         },
         {
-            "longitude": 271.53458333333333,
-            "latitude": -29.57777777777778,
+            "longitude": 271.53,
+            "latitude": -29.58,
             "magnitude": 4.66,
             "b_v": 0.77,
             "letter": "W",
@@ -12453,8 +12489,8 @@ let starsByConstellation = {
             "bsNo": "6742"
         },
         {
-            "longitude": 296.84541666666667,
-            "latitude": -19.717777777777776,
+            "longitude": 296.85,
+            "latitude": -19.72,
             "magnitude": 4.87,
             "b_v": 1.06,
             "constell": "Sgr",
@@ -12462,8 +12498,8 @@ let starsByConstellation = {
             "bsNo": "7515"
         },
         {
-            "longitude": 289.6641666666667,
-            "latitude": -18.92027777777778,
+            "longitude": 289.66,
+            "latitude": -18.92,
             "magnitude": 4.88,
             "b_v": 1.01,
             "constell": "Sgr",
@@ -12471,8 +12507,8 @@ let starsByConstellation = {
             "bsNo": "7304"
         },
         {
-            "longitude": 299.73541666666665,
-            "latitude": -15.443888888888889,
+            "longitude": 299.74,
+            "latitude": -15.44,
             "magnitude": 5.01,
             "b_v": 0.06,
             "constell": "Sgr",
@@ -12480,8 +12516,8 @@ let starsByConstellation = {
             "bsNo": "7614"
         },
         {
-            "longitude": 295.87958333333336,
-            "latitude": -16.081666666666667,
+            "longitude": 295.88,
+            "latitude": -16.08,
             "magnitude": 5.06,
             "b_v": 0.32,
             "constell": "Sgr",
@@ -12489,8 +12525,8 @@ let starsByConstellation = {
             "bsNo": "7489"
         },
         {
-            "longitude": 295.43083333333334,
-            "latitude": -16.251944444444444,
+            "longitude": 295.43,
+            "latitude": -16.25,
             "magnitude": 5.3,
             "b_v": 1.11,
             "constell": "Sgr",
@@ -12498,8 +12534,8 @@ let starsByConstellation = {
             "bsNo": "7476"
         },
         {
-            "longitude": 298.25708333333336,
-            "latitude": -39.828611111111115,
+            "longitude": 298.26,
+            "latitude": -39.83,
             "magnitude": 5.32,
             "b_v": -0.05,
             "letter": "v3961",
@@ -12510,8 +12546,8 @@ let starsByConstellation = {
     ],
     "Tel": [
         {
-            "longitude": 277.0675,
-            "latitude": -45.956944444444446,
+            "longitude": 277.07,
+            "latitude": -45.96,
             "magnitude": 3.49,
             "b_v": -0.18,
             "letter": "alpha",
@@ -12520,8 +12556,8 @@ let starsByConstellation = {
             "bsNo": "6897"
         },
         {
-            "longitude": 277.5445833333333,
-            "latitude": -49.05916666666666,
+            "longitude": 277.54,
+            "latitude": -49.06,
             "magnitude": 4.1,
             "b_v": 1,
             "letter": "zeta",
@@ -12530,8 +12566,8 @@ let starsByConstellation = {
             "bsNo": "6905"
         },
         {
-            "longitude": 273.13208333333336,
-            "latitude": -45.94944444444444,
+            "longitude": 273.13,
+            "latitude": -45.95,
             "magnitude": 4.52,
             "b_v": 1.01,
             "letter": "epsilon",
@@ -12540,8 +12576,8 @@ let starsByConstellation = {
             "bsNo": "6783"
         },
         {
-            "longitude": 284.96458333333334,
-            "latitude": -52.913888888888884,
+            "longitude": 284.96,
+            "latitude": -52.91,
             "magnitude": 4.85,
             "b_v": -0.05,
             "letter": "lambda",
@@ -12550,8 +12586,8 @@ let starsByConstellation = {
             "bsNo": "7134"
         },
         {
-            "longitude": 294.1275,
-            "latitude": -48.05972222222222,
+            "longitude": 294.13,
+            "latitude": -48.06,
             "magnitude": 4.88,
             "b_v": 1.1,
             "letter": "iota",
@@ -12560,8 +12596,8 @@ let starsByConstellation = {
             "bsNo": "7424"
         },
         {
-            "longitude": 302.1795833333333,
-            "latitude": -52.82916666666667,
+            "longitude": 302.18,
+            "latitude": -52.83,
             "magnitude": 4.93,
             "b_v": 1.59,
             "letter": "xi",
@@ -12571,7 +12607,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 297.36,
-            "latitude": -56.31888888888889,
+            "latitude": -56.32,
             "magnitude": 5.33,
             "b_v": 0.2,
             "letter": "nu",
@@ -12582,8 +12618,8 @@ let starsByConstellation = {
     ],
     "Lyr": [
         {
-            "longitude": 279.3829166666667,
-            "latitude": 38.80083333333333,
+            "longitude": 279.38,
+            "latitude": 38.8,
             "magnitude": 0.03,
             "b_v": 0,
             "letter": "alpha",
@@ -12592,8 +12628,8 @@ let starsByConstellation = {
             "bsNo": "7001"
         },
         {
-            "longitude": 284.89958333333334,
-            "latitude": 32.714444444444446,
+            "longitude": 284.9,
+            "latitude": 32.71,
             "magnitude": 3.25,
             "b_v": -0.05,
             "letter": "gamma",
@@ -12602,8 +12638,8 @@ let starsByConstellation = {
             "bsNo": "7178"
         },
         {
-            "longitude": 282.6816666666667,
-            "latitude": 33.38388888888889,
+            "longitude": 282.68,
+            "latitude": 33.38,
             "magnitude": 3.52,
             "b_v": 0,
             "letter": "beta",
@@ -12612,7 +12648,7 @@ let starsByConstellation = {
             "bsNo": "7106"
         },
         {
-            "longitude": 283.96708333333333,
+            "longitude": 283.97,
             "latitude": 43.97,
             "magnitude": 4.08,
             "b_v": 1.4,
@@ -12622,8 +12658,8 @@ let starsByConstellation = {
             "bsNo": "7157"
         },
         {
-            "longitude": 283.77916666666664,
-            "latitude": 36.92166666666667,
+            "longitude": 283.78,
+            "latitude": 36.92,
             "magnitude": 4.22,
             "b_v": 1.58,
             "letter": "delta^2",
@@ -12632,8 +12668,8 @@ let starsByConstellation = {
             "bsNo": "7139"
         },
         {
-            "longitude": 275.11875,
-            "latitude": 36.07333333333334,
+            "longitude": 275.12,
+            "latitude": 36.07,
             "magnitude": 4.33,
             "b_v": 1.16,
             "letter": "kappa",
@@ -12642,8 +12678,8 @@ let starsByConstellation = {
             "bsNo": "6872"
         },
         {
-            "longitude": 281.34375,
-            "latitude": 37.62416666666667,
+            "longitude": 281.34,
+            "latitude": 37.62,
             "magnitude": 4.34,
             "b_v": 0.19,
             "letter": "zeta^1",
@@ -12652,8 +12688,8 @@ let starsByConstellation = {
             "bsNo": "7056"
         },
         {
-            "longitude": 289.2441666666667,
-            "latitude": 38.16583333333333,
+            "longitude": 289.24,
+            "latitude": 38.17,
             "magnitude": 4.35,
             "b_v": 1.26,
             "letter": "theta",
@@ -12662,8 +12698,8 @@ let starsByConstellation = {
             "bsNo": "7314"
         },
         {
-            "longitude": 288.5883333333333,
-            "latitude": 39.176944444444445,
+            "longitude": 288.59,
+            "latitude": 39.18,
             "magnitude": 4.43,
             "b_v": -0.15,
             "letter": "eta",
@@ -12672,8 +12708,8 @@ let starsByConstellation = {
             "bsNo": "7298"
         },
         {
-            "longitude": 286.9816666666667,
-            "latitude": 36.12833333333333,
+            "longitude": 286.98,
+            "latitude": 36.13,
             "magnitude": 5.25,
             "b_v": -0.11,
             "letter": "iota",
@@ -12685,7 +12721,7 @@ let starsByConstellation = {
     "Sct": [
         {
             "longitude": 279.04,
-            "latitude": -8.230555555555556,
+            "latitude": -8.23,
             "magnitude": 3.85,
             "b_v": 1.32,
             "letter": "alpha",
@@ -12694,8 +12730,8 @@ let starsByConstellation = {
             "bsNo": "6973"
         },
         {
-            "longitude": 282.0258333333333,
-            "latitude": -4.727777777777778,
+            "longitude": 282.03,
+            "latitude": -4.73,
             "magnitude": 4.22,
             "b_v": 1.09,
             "letter": "beta",
@@ -12704,8 +12740,8 @@ let starsByConstellation = {
             "bsNo": "7063"
         },
         {
-            "longitude": 277.54875,
-            "latitude": -14.553333333333335,
+            "longitude": 277.55,
+            "latitude": -14.55,
             "magnitude": 4.67,
             "b_v": 0.08,
             "letter": "gamma",
@@ -12714,8 +12750,8 @@ let starsByConstellation = {
             "bsNo": "6930"
         },
         {
-            "longitude": 280.80791666666664,
-            "latitude": -9.034444444444444,
+            "longitude": 280.81,
+            "latitude": -9.03,
             "magnitude": 4.7,
             "b_v": 0.36,
             "letter": "delta",
@@ -12724,8 +12760,8 @@ let starsByConstellation = {
             "bsNo": "7020"
         },
         {
-            "longitude": 281.11833333333334,
-            "latitude": -8.256666666666666,
+            "longitude": 281.12,
+            "latitude": -8.26,
             "magnitude": 4.88,
             "b_v": 1.11,
             "letter": "epsilon",
@@ -12734,8 +12770,8 @@ let starsByConstellation = {
             "bsNo": "7032"
         },
         {
-            "longitude": 282.1041666666667,
-            "latitude": -5.6850000000000005,
+            "longitude": 282.1,
+            "latitude": -5.68,
             "magnitude": 5.38,
             "b_v": 1.28,
             "letter": "R",
@@ -12746,8 +12782,8 @@ let starsByConstellation = {
     ],
     "CrA": [
         {
-            "longitude": 287.8075,
-            "latitude": -39.311388888888885,
+            "longitude": 287.81,
+            "latitude": -39.31,
             "magnitude": 4.1,
             "b_v": 1.16,
             "letter": "beta",
@@ -12756,8 +12792,8 @@ let starsByConstellation = {
             "bsNo": "7259"
         },
         {
-            "longitude": 287.665,
-            "latitude": -37.87555555555556,
+            "longitude": 287.67,
+            "latitude": -37.88,
             "magnitude": 4.11,
             "b_v": 0.04,
             "letter": "alpha",
@@ -12766,8 +12802,8 @@ let starsByConstellation = {
             "bsNo": "7254"
         },
         {
-            "longitude": 278.6879166666667,
-            "latitude": -42.29805555555556,
+            "longitude": 278.69,
+            "latitude": -42.3,
             "magnitude": 4.62,
             "b_v": 0.99,
             "letter": "theta",
@@ -12776,8 +12812,8 @@ let starsByConstellation = {
             "bsNo": "6951"
         },
         {
-            "longitude": 282.5254166666667,
-            "latitude": -43.659166666666664,
+            "longitude": 282.53,
+            "latitude": -43.66,
             "magnitude": 5.46,
             "b_v": 0.13,
             "letter": "eta^1",
@@ -12788,8 +12824,8 @@ let starsByConstellation = {
     ],
     "Aql": [
         {
-            "longitude": 297.9091666666667,
-            "latitude": 8.915555555555557,
+            "longitude": 297.91,
+            "latitude": 8.92,
             "magnitude": 0.76,
             "b_v": 0.22,
             "letter": "alpha",
@@ -12798,8 +12834,8 @@ let starsByConstellation = {
             "bsNo": "7557"
         },
         {
-            "longitude": 296.7729166666667,
-            "latitude": 10.656944444444445,
+            "longitude": 296.77,
+            "latitude": 10.66,
             "magnitude": 2.72,
             "b_v": 1.51,
             "letter": "gamma",
@@ -12808,8 +12844,8 @@ let starsByConstellation = {
             "bsNo": "7525"
         },
         {
-            "longitude": 286.55375,
-            "latitude": 13.890555555555554,
+            "longitude": 286.55,
+            "latitude": 13.89,
             "magnitude": 2.99,
             "b_v": 0.01,
             "letter": "zeta",
@@ -12818,8 +12854,8 @@ let starsByConstellation = {
             "bsNo": "7235"
         },
         {
-            "longitude": 303.0516666666667,
-            "latitude": -0.7683333333333334,
+            "longitude": 303.05,
+            "latitude": -0.77,
             "magnitude": 3.24,
             "b_v": -0.07,
             "letter": "theta",
@@ -12828,8 +12864,8 @@ let starsByConstellation = {
             "bsNo": "7710"
         },
         {
-            "longitude": 291.595,
-            "latitude": 3.1508333333333334,
+            "longitude": 291.6,
+            "latitude": 3.15,
             "magnitude": 3.36,
             "b_v": 0.32,
             "letter": "delta",
@@ -12838,8 +12874,8 @@ let starsByConstellation = {
             "bsNo": "7377"
         },
         {
-            "longitude": 286.7941666666667,
-            "latitude": -4.8549999999999995,
+            "longitude": 286.79,
+            "latitude": -4.85,
             "magnitude": 3.43,
             "b_v": -0.1,
             "letter": "lambda",
@@ -12848,8 +12884,8 @@ let starsByConstellation = {
             "bsNo": "7236"
         },
         {
-            "longitude": 299.04333333333335,
-            "latitude": 6.451666666666667,
+            "longitude": 299.04,
+            "latitude": 6.45,
             "magnitude": 3.71,
             "b_v": 0.86,
             "letter": "beta",
@@ -12858,8 +12894,8 @@ let starsByConstellation = {
             "bsNo": "7602"
         },
         {
-            "longitude": 298.3408333333333,
-            "latitude": 1.0516666666666667,
+            "longitude": 298.34,
+            "latitude": 1.05,
             "magnitude": 3.87,
             "b_v": 0.63,
             "letter": "eta",
@@ -12868,8 +12904,8 @@ let starsByConstellation = {
             "bsNo": "7570"
         },
         {
-            "longitude": 285.1041666666667,
-            "latitude": 15.093055555555557,
+            "longitude": 285.1,
+            "latitude": 15.09,
             "magnitude": 4.02,
             "b_v": 1.08,
             "letter": "epsilon",
@@ -12878,8 +12914,8 @@ let starsByConstellation = {
             "bsNo": "7176"
         },
         {
-            "longitude": 285.65375,
-            "latitude": -5.713333333333334,
+            "longitude": 285.65,
+            "latitude": -5.71,
             "magnitude": 4.02,
             "b_v": 1.08,
             "constell": "Aql",
@@ -12888,7 +12924,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 309.81,
-            "latitude": -1.0430555555555556,
+            "latitude": -1.04,
             "magnitude": 4.31,
             "b_v": 0.95,
             "constell": "Aql",
@@ -12896,8 +12932,8 @@ let starsByConstellation = {
             "bsNo": "7884"
         },
         {
-            "longitude": 294.4066666666667,
-            "latitude": -1.2466666666666668,
+            "longitude": 294.41,
+            "latitude": -1.25,
             "magnitude": 4.36,
             "b_v": -0.08,
             "letter": "iota",
@@ -12906,8 +12942,8 @@ let starsByConstellation = {
             "bsNo": "7447"
         },
         {
-            "longitude": 293.73583333333335,
-            "latitude": 7.417222222222223,
+            "longitude": 293.74,
+            "latitude": 7.42,
             "magnitude": 4.45,
             "b_v": 1.18,
             "letter": "mu",
@@ -12916,8 +12952,8 @@ let starsByConstellation = {
             "bsNo": "7429"
         },
         {
-            "longitude": 307.6408333333333,
-            "latitude": -2.826388888888889,
+            "longitude": 307.64,
+            "latitude": -2.83,
             "magnitude": 4.91,
             "b_v": 1.16,
             "constell": "Aql",
@@ -12925,8 +12961,8 @@ let starsByConstellation = {
             "bsNo": "7831"
         },
         {
-            "longitude": 294.4579166666667,
-            "latitude": -6.987222222222222,
+            "longitude": 294.46,
+            "latitude": -6.99,
             "magnitude": 4.93,
             "b_v": -0.05,
             "letter": "kappa",
@@ -12935,8 +12971,8 @@ let starsByConstellation = {
             "bsNo": "7446"
         },
         {
-            "longitude": 303.77166666666665,
-            "latitude": 15.251944444444444,
+            "longitude": 303.77,
+            "latitude": 15.25,
             "magnitude": 4.94,
             "b_v": 0.07,
             "letter": "rho",
@@ -12945,8 +12981,8 @@ let starsByConstellation = {
             "bsNo": "7724"
         },
         {
-            "longitude": 292.89458333333334,
-            "latitude": -2.7511111111111113,
+            "longitude": 292.89,
+            "latitude": -2.75,
             "magnitude": 5.03,
             "b_v": 1.77,
             "constell": "Aql",
@@ -12954,8 +12990,8 @@ let starsByConstellation = {
             "bsNo": "7414"
         },
         {
-            "longitude": 291.45125,
-            "latitude": 11.983055555555556,
+            "longitude": 291.45,
+            "latitude": 11.98,
             "magnitude": 5.17,
             "b_v": 0.76,
             "constell": "Aql",
@@ -12963,8 +12999,8 @@ let starsByConstellation = {
             "bsNo": "7373"
         },
         {
-            "longitude": 289.65958333333333,
-            "latitude": 11.628055555555555,
+            "longitude": 289.66,
+            "latitude": 11.63,
             "magnitude": 5.28,
             "b_v": 0.2,
             "letter": "omega^1",
@@ -12973,8 +13009,8 @@ let starsByConstellation = {
             "bsNo": "7315"
         },
         {
-            "longitude": 288.4066666666667,
-            "latitude": -7.908888888888889,
+            "longitude": 288.41,
+            "latitude": -7.91,
             "magnitude": 5.35,
             "b_v": 0.09,
             "constell": "Aql",
@@ -12982,8 +13018,8 @@ let starsByConstellation = {
             "bsNo": "7279"
         },
         {
-            "longitude": 297.93541666666664,
-            "latitude": -10.717777777777778,
+            "longitude": 297.94,
+            "latitude": -10.72,
             "magnitude": 5.38,
             "b_v": 0.4,
             "constell": "Aql",
@@ -12991,8 +13027,8 @@ let starsByConstellation = {
             "bsNo": "7553"
         },
         {
-            "longitude": 298.5570833333333,
-            "latitude": -3.068055555555556,
+            "longitude": 298.56,
+            "latitude": -3.07,
             "magnitude": 5.63,
             "b_v": 0.23,
             "letter": "v1291",
@@ -13003,18 +13039,19 @@ let starsByConstellation = {
     ],
     "Cyg": [
         {
-            "longitude": 310.50708333333336,
-            "latitude": 45.343611111111116,
+            "longitude": 310.51,
+            "latitude": 45.34,
             "magnitude": 1.25,
             "b_v": 0.09,
             "letter": "alpha",
             "constell": "Cyg",
             "desigNo": "50",
-            "bsNo": "7924"
+            "bsNo": "7924",
+            "labelAngle": 80
         },
         {
-            "longitude": 305.71416666666664,
-            "latitude": 40.31333333333333,
+            "longitude": 305.71,
+            "latitude": 40.31,
             "magnitude": 2.23,
             "b_v": 0.67,
             "letter": "gamma",
@@ -13024,7 +13061,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 311.73,
-            "latitude": 34.03666666666666,
+            "latitude": 34.04,
             "magnitude": 2.48,
             "b_v": 1.02,
             "letter": "epsilon",
@@ -13033,8 +13070,8 @@ let starsByConstellation = {
             "bsNo": "7949"
         },
         {
-            "longitude": 296.3804166666667,
-            "latitude": 45.174166666666665,
+            "longitude": 296.38,
+            "latitude": 45.17,
             "magnitude": 2.86,
             "b_v": 0,
             "letter": "delta",
@@ -13043,8 +13080,8 @@ let starsByConstellation = {
             "bsNo": "7528"
         },
         {
-            "longitude": 292.8566666666667,
-            "latitude": 27.997222222222224,
+            "longitude": 292.86,
+            "latitude": 28,
             "magnitude": 3.05,
             "b_v": 1.09,
             "letter": "beta",
@@ -13053,8 +13090,8 @@ let starsByConstellation = {
             "bsNo": "7417"
         },
         {
-            "longitude": 318.42041666666665,
-            "latitude": 30.299444444444447,
+            "longitude": 318.42,
+            "latitude": 30.3,
             "magnitude": 3.21,
             "b_v": 0.99,
             "letter": "zeta",
@@ -13063,8 +13100,8 @@ let starsByConstellation = {
             "bsNo": "8115"
         },
         {
-            "longitude": 316.39208333333335,
-            "latitude": 43.998333333333335,
+            "longitude": 316.39,
+            "latitude": 44,
             "magnitude": 3.72,
             "b_v": 1.61,
             "letter": "xi",
@@ -13073,8 +13110,8 @@ let starsByConstellation = {
             "bsNo": "8079"
         },
         {
-            "longitude": 318.87291666666664,
-            "latitude": 38.120555555555555,
+            "longitude": 318.87,
+            "latitude": 38.12,
             "magnitude": 3.74,
             "b_v": 0.39,
             "letter": "tau",
@@ -13083,8 +13120,8 @@ let starsByConstellation = {
             "bsNo": "8130"
         },
         {
-            "longitude": 292.5366666666667,
-            "latitude": 51.76777777777777,
+            "longitude": 292.54,
+            "latitude": 51.77,
             "magnitude": 3.76,
             "b_v": 0.15,
             "letter": "iota^2",
@@ -13093,8 +13130,8 @@ let starsByConstellation = {
             "bsNo": "7420"
         },
         {
-            "longitude": 289.37666666666667,
-            "latitude": 53.40138888888889,
+            "longitude": 289.38,
+            "latitude": 53.4,
             "magnitude": 3.8,
             "b_v": 0.95,
             "letter": "kappa",
@@ -13103,8 +13140,8 @@ let starsByConstellation = {
             "bsNo": "7328"
         },
         {
-            "longitude": 303.54583333333335,
-            "latitude": 46.794999999999995,
+            "longitude": 303.55,
+            "latitude": 46.79,
             "magnitude": 3.8,
             "b_v": 1.27,
             "letter": "omicron^1",
@@ -13113,8 +13150,8 @@ let starsByConstellation = {
             "bsNo": "7735"
         },
         {
-            "longitude": 299.24083333333334,
-            "latitude": 35.130833333333335,
+            "longitude": 299.24,
+            "latitude": 35.13,
             "magnitude": 3.89,
             "b_v": 1.02,
             "letter": "eta",
@@ -13123,8 +13160,8 @@ let starsByConstellation = {
             "bsNo": "7615"
         },
         {
-            "longitude": 314.45666666666665,
-            "latitude": 41.23527777777778,
+            "longitude": 314.46,
+            "latitude": 41.24,
             "magnitude": 3.94,
             "b_v": 0.03,
             "letter": "nu",
@@ -13133,8 +13170,8 @@ let starsByConstellation = {
             "bsNo": "8028"
         },
         {
-            "longitude": 304.00333333333333,
-            "latitude": 47.76861111111111,
+            "longitude": 304,
+            "latitude": 47.77,
             "magnitude": 3.96,
             "b_v": 1.45,
             "letter": "omicron^2",
@@ -13144,7 +13181,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 323.66,
-            "latitude": 45.66972222222222,
+            "latitude": 45.67,
             "magnitude": 3.98,
             "b_v": 0.89,
             "letter": "rho",
@@ -13153,8 +13190,8 @@ let starsByConstellation = {
             "bsNo": "8252"
         },
         {
-            "longitude": 307.52791666666667,
-            "latitude": 30.42777777777778,
+            "longitude": 307.53,
+            "latitude": 30.43,
             "magnitude": 4.01,
             "b_v": 0.4,
             "constell": "Cyg",
@@ -13162,8 +13199,8 @@ let starsByConstellation = {
             "bsNo": "7834"
         },
         {
-            "longitude": 311.59625,
-            "latitude": 30.784444444444446,
+            "longitude": 311.6,
+            "latitude": 30.78,
             "magnitude": 4.22,
             "b_v": 1.05,
             "constell": "Cyg",
@@ -13171,8 +13208,8 @@ let starsByConstellation = {
             "bsNo": "7942"
         },
         {
-            "longitude": 319.52625,
-            "latitude": 39.468611111111116,
+            "longitude": 319.53,
+            "latitude": 39.47,
             "magnitude": 4.22,
             "b_v": 0.1,
             "letter": "sigma",
@@ -13181,8 +13218,8 @@ let starsByConstellation = {
             "bsNo": "8143"
         },
         {
-            "longitude": 326.86041666666665,
-            "latitude": 49.39111111111111,
+            "longitude": 326.86,
+            "latitude": 49.39,
             "magnitude": 4.23,
             "b_v": -0.12,
             "letter": "pi^2",
@@ -13191,8 +13228,8 @@ let starsByConstellation = {
             "bsNo": "8335"
         },
         {
-            "longitude": 303.4508333333333,
-            "latitude": 56.62166666666667,
+            "longitude": 303.45,
+            "latitude": 56.62,
             "magnitude": 4.28,
             "b_v": 0.11,
             "constell": "Cyg",
@@ -13200,8 +13237,8 @@ let starsByConstellation = {
             "bsNo": "7740"
         },
         {
-            "longitude": 319.65958333333333,
-            "latitude": 34.971111111111114,
+            "longitude": 319.66,
+            "latitude": 34.97,
             "magnitude": 4.41,
             "b_v": -0.1,
             "letter": "upsilon",
@@ -13211,7 +13248,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 306.14,
-            "latitude": 32.2475,
+            "latitude": 32.25,
             "magnitude": 4.43,
             "b_v": 1.33,
             "constell": "Cyg",
@@ -13219,8 +13256,8 @@ let starsByConstellation = {
             "bsNo": "7806"
         },
         {
-            "longitude": 294.22791666666666,
-            "latitude": 50.26222222222222,
+            "longitude": 294.23,
+            "latitude": 50.26,
             "magnitude": 4.49,
             "b_v": 0.4,
             "letter": "theta",
@@ -13229,8 +13266,8 @@ let starsByConstellation = {
             "bsNo": "7469"
         },
         {
-            "longitude": 312.0229166666667,
-            "latitude": 36.55583333333333,
+            "longitude": 312.02,
+            "latitude": 36.56,
             "magnitude": 4.53,
             "b_v": -0.08,
             "letter": "lambda",
@@ -13239,8 +13276,8 @@ let starsByConstellation = {
             "bsNo": "7963"
         },
         {
-            "longitude": 293.10583333333335,
-            "latitude": 34.49111111111111,
+            "longitude": 293.11,
+            "latitude": 34.49,
             "magnitude": 4.74,
             "b_v": -0.15,
             "constell": "Cyg",
@@ -13248,7 +13285,7 @@ let starsByConstellation = {
             "bsNo": "7426"
         },
         {
-            "longitude": 315.10541666666666,
+            "longitude": 315.11,
             "latitude": 47.59,
             "magnitude": 4.74,
             "b_v": -0.08,
@@ -13258,8 +13295,8 @@ let starsByConstellation = {
             "bsNo": "8047"
         },
         {
-            "longitude": 304.60791666666665,
-            "latitude": 38.088055555555556,
+            "longitude": 304.61,
+            "latitude": 38.09,
             "magnitude": 4.77,
             "b_v": 0.38,
             "letter": "P",
@@ -13268,8 +13305,8 @@ let starsByConstellation = {
             "bsNo": "7763"
         },
         {
-            "longitude": 312.38375,
-            "latitude": 46.17972222222222,
+            "longitude": 312.38,
+            "latitude": 46.18,
             "magnitude": 4.81,
             "b_v": 0.57,
             "letter": "v1661",
@@ -13278,8 +13315,8 @@ let starsByConstellation = {
             "bsNo": "7977"
         },
         {
-            "longitude": 296.2270833333333,
-            "latitude": 37.3975,
+            "longitude": 296.23,
+            "latitude": 37.4,
             "magnitude": 4.89,
             "b_v": 0.95,
             "constell": "Cyg",
@@ -13287,8 +13324,8 @@ let starsByConstellation = {
             "bsNo": "7517"
         },
         {
-            "longitude": 302.51916666666665,
-            "latitude": 36.89194444444444,
+            "longitude": 302.52,
+            "latitude": 36.89,
             "magnitude": 4.93,
             "b_v": -0.14,
             "letter": "v1624",
@@ -13297,8 +13334,8 @@ let starsByConstellation = {
             "bsNo": "7708"
         },
         {
-            "longitude": 324.41333333333336,
-            "latitude": 40.49277777777778,
+            "longitude": 324.41,
+            "latitude": 40.49,
             "magnitude": 5.04,
             "b_v": 0.2,
             "constell": "Cyg",
@@ -13306,8 +13343,8 @@ let starsByConstellation = {
             "bsNo": "8266"
         },
         {
-            "longitude": 325.2183333333333,
-            "latitude": 43.35388888888889,
+            "longitude": 325.22,
+            "latitude": 43.35,
             "magnitude": 5.09,
             "b_v": 1.6,
             "constell": "Cyg",
@@ -13315,8 +13352,8 @@ let starsByConstellation = {
             "bsNo": "8284"
         },
         {
-            "longitude": 316.92125,
-            "latitude": 38.83638888888889,
+            "longitude": 316.92,
+            "latitude": 38.84,
             "magnitude": 5.2,
             "b_v": 1.07,
             "letter": "v1803",
@@ -13325,8 +13362,8 @@ let starsByConstellation = {
             "bsNo": "8085"
         },
         {
-            "longitude": 322.52416666666664,
-            "latitude": 46.61833333333333,
+            "longitude": 322.52,
+            "latitude": 46.62,
             "magnitude": 5.22,
             "b_v": 0.97,
             "constell": "Cyg",
@@ -13334,8 +13371,8 @@ let starsByConstellation = {
             "bsNo": "8228"
         },
         {
-            "longitude": 310.4379166666667,
-            "latitude": 32.37027777777778,
+            "longitude": 310.44,
+            "latitude": 32.37,
             "magnitude": 5.53,
             "b_v": 0.87,
             "constell": "Cyg",
@@ -13343,8 +13380,8 @@ let starsByConstellation = {
             "bsNo": "7921"
         },
         {
-            "longitude": 321.625,
-            "latitude": 36.743611111111115,
+            "longitude": 321.63,
+            "latitude": 36.74,
             "magnitude": 5.93,
             "b_v": 0.03,
             "constell": "Cyg",
@@ -13352,8 +13389,8 @@ let starsByConstellation = {
             "bsNo": "8209"
         },
         {
-            "longitude": 295.5704166666667,
-            "latitude": 50.566111111111105,
+            "longitude": 295.57,
+            "latitude": 50.57,
             "magnitude": 5.99,
             "b_v": 0.64,
             "constell": "Cyg",
@@ -13361,8 +13398,8 @@ let starsByConstellation = {
             "bsNo": "7503"
         },
         {
-            "longitude": 316.9266666666667,
-            "latitude": 38.82833333333333,
+            "longitude": 316.93,
+            "latitude": 38.83,
             "magnitude": 6.05,
             "b_v": 1.31,
             "constell": "Cyg",
@@ -13370,8 +13407,8 @@ let starsByConstellation = {
             "bsNo": "8086"
         },
         {
-            "longitude": 295.5829166666667,
-            "latitude": 50.558611111111105,
+            "longitude": 295.58,
+            "latitude": 50.56,
             "magnitude": 6.25,
             "b_v": 0.66,
             "constell": "Cyg",
@@ -13379,8 +13416,8 @@ let starsByConstellation = {
             "bsNo": "7504"
         },
         {
-            "longitude": 297.8095833333333,
-            "latitude": 32.95916666666667,
+            "longitude": 297.81,
+            "latitude": 32.96,
             "magnitude": 7.91,
             "b_v": 2.1,
             "letter": "chi",
@@ -13391,8 +13428,8 @@ let starsByConstellation = {
     ],
     "Vul": [
         {
-            "longitude": 292.35833333333335,
-            "latitude": 24.70138888888889,
+            "longitude": 292.36,
+            "latitude": 24.7,
             "magnitude": 4.44,
             "b_v": 1.5,
             "letter": "alpha",
@@ -13401,8 +13438,8 @@ let starsByConstellation = {
             "bsNo": "7405"
         },
         {
-            "longitude": 300.4554166666667,
-            "latitude": 27.802777777777777,
+            "longitude": 300.46,
+            "latitude": 27.8,
             "magnitude": 4.66,
             "b_v": 0.18,
             "letter": "NT",
@@ -13411,8 +13448,8 @@ let starsByConstellation = {
             "bsNo": "7653"
         },
         {
-            "longitude": 309.82625,
-            "latitude": 21.263333333333332,
+            "longitude": 309.83,
+            "latitude": 21.26,
             "magnitude": 4.81,
             "b_v": -0.03,
             "constell": "Vul",
@@ -13420,8 +13457,8 @@ let starsByConstellation = {
             "bsNo": "7891"
         },
         {
-            "longitude": 313.82666666666665,
-            "latitude": 28.125,
+            "longitude": 313.83,
+            "latitude": 28.13,
             "magnitude": 5.03,
             "b_v": 1.48,
             "constell": "Vul",
@@ -13429,8 +13466,8 @@ let starsByConstellation = {
             "bsNo": "8008"
         },
         {
-            "longitude": 304.3833333333333,
-            "latitude": 24.72583333333333,
+            "longitude": 304.38,
+            "latitude": 24.73,
             "magnitude": 5.3,
             "b_v": 0.95,
             "constell": "Vul",
@@ -13438,8 +13475,8 @@ let starsByConstellation = {
             "bsNo": "7753"
         },
         {
-            "longitude": 314.76375,
-            "latitude": 22.394444444444446,
+            "longitude": 314.76,
+            "latitude": 22.39,
             "magnitude": 5.3,
             "b_v": 1.42,
             "constell": "Vul",
@@ -13447,8 +13484,8 @@ let starsByConstellation = {
             "bsNo": "8032"
         },
         {
-            "longitude": 296.11083333333335,
-            "latitude": 25.814722222222223,
+            "longitude": 296.11,
+            "latitude": 25.81,
             "magnitude": 5.5,
             "b_v": 0.94,
             "constell": "Vul",
@@ -13458,8 +13495,8 @@ let starsByConstellation = {
     ],
     "Sge": [
         {
-            "longitude": 299.88375,
-            "latitude": 19.540555555555557,
+            "longitude": 299.88,
+            "latitude": 19.54,
             "magnitude": 3.51,
             "b_v": 1.57,
             "letter": "gamma",
@@ -13468,8 +13505,8 @@ let starsByConstellation = {
             "bsNo": "7635"
         },
         {
-            "longitude": 297.0420833333333,
-            "latitude": 18.578611111111112,
+            "longitude": 297.04,
+            "latitude": 18.58,
             "magnitude": 3.68,
             "b_v": 1.31,
             "letter": "delta",
@@ -13478,18 +13515,19 @@ let starsByConstellation = {
             "bsNo": "7536"
         },
         {
-            "longitude": 295.21958333333333,
-            "latitude": 18.05527777777778,
+            "longitude": 295.22,
+            "latitude": 18.06,
             "magnitude": 4.39,
             "b_v": 0.78,
             "letter": "alpha",
             "constell": "Sge",
+			"labelAngle": 70,
             "desigNo": "5",
             "bsNo": "7479"
         },
         {
-            "longitude": 295.45875,
-            "latitude": 17.5175,
+            "longitude": 295.46,
+            "latitude": 17.52,
             "magnitude": 4.39,
             "b_v": 1.04,
             "letter": "beta",
@@ -13498,8 +13536,8 @@ let starsByConstellation = {
             "bsNo": "7488"
         },
         {
-            "longitude": 298.28583333333336,
-            "latitude": 18.717777777777776,
+            "longitude": 298.29,
+            "latitude": 18.72,
             "magnitude": 6.24,
             "b_v": -0.03,
             "constell": "Sge",
@@ -13509,8 +13547,8 @@ let starsByConstellation = {
     ],
     "Cap": [
         {
-            "longitude": 327.00125,
-            "latitude": -16.047222222222224,
+            "longitude": 327,
+            "latitude": -16.05,
             "magnitude": 2.85,
             "b_v": 0.18,
             "letter": "delta",
@@ -13519,8 +13557,8 @@ let starsByConstellation = {
             "bsNo": "8322"
         },
         {
-            "longitude": 305.49833333333333,
-            "latitude": -14.725,
+            "longitude": 305.5,
+            "latitude": -14.72,
             "magnitude": 3.05,
             "b_v": 0.79,
             "letter": "beta",
@@ -13529,8 +13567,8 @@ let starsByConstellation = {
             "bsNo": "7776"
         },
         {
-            "longitude": 304.7558333333333,
-            "latitude": -12.489444444444443,
+            "longitude": 304.76,
+            "latitude": -12.49,
             "magnitude": 3.58,
             "b_v": 0.88,
             "letter": "alpha^2",
@@ -13539,8 +13577,8 @@ let starsByConstellation = {
             "bsNo": "7754"
         },
         {
-            "longitude": 325.26458333333335,
-            "latitude": -16.5825,
+            "longitude": 325.26,
+            "latitude": -16.58,
             "magnitude": 3.69,
             "b_v": 0.32,
             "letter": "gamma",
@@ -13549,8 +13587,8 @@ let starsByConstellation = {
             "bsNo": "8278"
         },
         {
-            "longitude": 321.91583333333335,
-            "latitude": -22.334722222222222,
+            "longitude": 321.92,
+            "latitude": -22.33,
             "magnitude": 3.77,
             "b_v": 1,
             "letter": "zeta",
@@ -13559,8 +13597,8 @@ let starsByConstellation = {
             "bsNo": "8204"
         },
         {
-            "longitude": 316.7320833333333,
-            "latitude": -17.162499999999998,
+            "longitude": 316.73,
+            "latitude": -17.16,
             "magnitude": 4.08,
             "b_v": -0.01,
             "letter": "theta",
@@ -13569,8 +13607,8 @@ let starsByConstellation = {
             "bsNo": "8075"
         },
         {
-            "longitude": 313.2158333333333,
-            "latitude": -26.852500000000003,
+            "longitude": 313.22,
+            "latitude": -26.85,
             "magnitude": 4.12,
             "b_v": 1.63,
             "letter": "omega",
@@ -13579,8 +13617,8 @@ let starsByConstellation = {
             "bsNo": "7980"
         },
         {
-            "longitude": 311.78208333333333,
-            "latitude": -25.206944444444442,
+            "longitude": 311.78,
+            "latitude": -25.21,
             "magnitude": 4.13,
             "b_v": 0.43,
             "letter": "psi",
@@ -13589,8 +13627,8 @@ let starsByConstellation = {
             "bsNo": "7936"
         },
         {
-            "longitude": 320.8045833333333,
-            "latitude": -16.759166666666665,
+            "longitude": 320.8,
+            "latitude": -16.76,
             "magnitude": 4.28,
             "b_v": 0.89,
             "letter": "iota",
@@ -13599,8 +13637,8 @@ let starsByConstellation = {
             "bsNo": "8167"
         },
         {
-            "longitude": 304.65416666666664,
-            "latitude": -12.453055555555554,
+            "longitude": 304.65,
+            "latitude": -12.45,
             "magnitude": 4.3,
             "b_v": 0.93,
             "letter": "alpha^1",
@@ -13609,8 +13647,8 @@ let starsByConstellation = {
             "bsNo": "7747"
         },
         {
-            "longitude": 317.0370833333333,
-            "latitude": -24.935,
+            "longitude": 317.04,
+            "latitude": -24.93,
             "magnitude": 4.49,
             "b_v": 1.6,
             "constell": "Cap",
@@ -13618,8 +13656,8 @@ let starsByConstellation = {
             "bsNo": "8080"
         },
         {
-            "longitude": 322.4295833333333,
-            "latitude": -21.729999999999997,
+            "longitude": 322.43,
+            "latitude": -21.73,
             "magnitude": 4.5,
             "b_v": 0.89,
             "constell": "Cap",
@@ -13627,8 +13665,8 @@ let starsByConstellation = {
             "bsNo": "8213"
         },
         {
-            "longitude": 328.5620833333333,
-            "latitude": -13.46861111111111,
+            "longitude": 328.56,
+            "latitude": -13.47,
             "magnitude": 5.08,
             "b_v": 0.38,
             "letter": "mu",
@@ -13637,8 +13675,8 @@ let starsByConstellation = {
             "bsNo": "8351"
         },
         {
-            "longitude": 310.2608333333333,
-            "latitude": -18.075833333333332,
+            "longitude": 310.26,
+            "latitude": -18.08,
             "magnitude": 5.15,
             "b_v": 1.65,
             "letter": "upsilon",
@@ -13647,8 +13685,8 @@ let starsByConstellation = {
             "bsNo": "7900"
         },
         {
-            "longitude": 315.14875,
-            "latitude": -18.96638888888889,
+            "longitude": 315.15,
+            "latitude": -18.97,
             "magnitude": 6.26,
             "b_v": -0.11,
             "letter": "AO",
@@ -13659,28 +13697,30 @@ let starsByConstellation = {
     ],
     "Del": [
         {
-            "longitude": 309.5925,
-            "latitude": 14.656666666666666,
+            "longitude": 309.59,
+            "latitude": 14.66,
             "magnitude": 3.64,
             "b_v": 0.43,
             "letter": "beta",
             "constell": "Del",
+			"labelAngle": - 20,
             "desigNo": "6",
             "bsNo": "7882"
         },
         {
-            "longitude": 310.11291666666665,
-            "latitude": 15.974722222222223,
+            "longitude": 310.11,
+            "latitude": 15.97,
             "magnitude": 3.77,
             "b_v": -0.06,
             "letter": "alpha",
             "constell": "Del",
+			"labelAngle": 70,
             "desigNo": "9",
             "bsNo": "7906"
         },
         {
-            "longitude": 308.51208333333335,
-            "latitude": 11.36361111111111,
+            "longitude": 308.51,
+            "latitude": 11.36,
             "magnitude": 4.03,
             "b_v": -0.12,
             "letter": "epsilon",
@@ -13689,8 +13729,8 @@ let starsByConstellation = {
             "bsNo": "7852"
         },
         {
-            "longitude": 311.8675,
-            "latitude": 16.188333333333333,
+            "longitude": 311.87,
+            "latitude": 16.19,
             "magnitude": 4.27,
             "b_v": 1.04,
             "letter": "gamma^2",
@@ -13699,8 +13739,8 @@ let starsByConstellation = {
             "bsNo": "7948"
         },
         {
-            "longitude": 311.06916666666666,
-            "latitude": 15.138333333333334,
+            "longitude": 311.07,
+            "latitude": 15.14,
             "magnitude": 4.43,
             "b_v": 0.3,
             "letter": "delta",
@@ -13709,8 +13749,8 @@ let starsByConstellation = {
             "bsNo": "7928"
         },
         {
-            "longitude": 309.995,
-            "latitude": 10.148888888888889,
+            "longitude": 310,
+            "latitude": 10.15,
             "magnitude": 5.07,
             "b_v": 0.7,
             "letter": "kappa",
@@ -13721,8 +13761,8 @@ let starsByConstellation = {
     ],
     "Ind": [
         {
-            "longitude": 309.6975,
-            "latitude": -47.22916666666667,
+            "longitude": 309.7,
+            "latitude": -47.23,
             "magnitude": 3.11,
             "b_v": 1,
             "letter": "alpha",
@@ -13731,8 +13771,8 @@ let starsByConstellation = {
             "bsNo": "7869"
         },
         {
-            "longitude": 314.04125,
-            "latitude": -58.38666666666666,
+            "longitude": 314.04,
+            "latitude": -58.39,
             "magnitude": 3.67,
             "b_v": 1.25,
             "letter": "beta",
@@ -13741,8 +13781,8 @@ let starsByConstellation = {
             "bsNo": "7986"
         },
         {
-            "longitude": 320.2758333333333,
-            "latitude": -53.375,
+            "longitude": 320.28,
+            "latitude": -53.37,
             "magnitude": 4.39,
             "b_v": 0.19,
             "letter": "theta",
@@ -13751,8 +13791,8 @@ let starsByConstellation = {
             "bsNo": "8140"
         },
         {
-            "longitude": 329.77416666666664,
-            "latitude": -54.90861111111111,
+            "longitude": 329.77,
+            "latitude": -54.91,
             "magnitude": 4.4,
             "b_v": 0.3,
             "letter": "delta",
@@ -13761,8 +13801,8 @@ let starsByConstellation = {
             "bsNo": "8368"
         },
         {
-            "longitude": 311.32875,
-            "latitude": -51.85722222222223,
+            "longitude": 311.33,
+            "latitude": -51.86,
             "magnitude": 4.51,
             "b_v": 0.28,
             "letter": "eta",
@@ -13771,8 +13811,8 @@ let starsByConstellation = {
             "bsNo": "7920"
         },
         {
-            "longitude": 331.1716666666667,
-            "latitude": -56.713055555555556,
+            "longitude": 331.17,
+            "latitude": -56.71,
             "magnitude": 4.69,
             "b_v": 1.06,
             "letter": "epsilon",
@@ -13781,8 +13821,8 @@ let starsByConstellation = {
             "bsNo": "8387"
         },
         {
-            "longitude": 328.0595833333333,
-            "latitude": -69.54694444444445,
+            "longitude": 328.06,
+            "latitude": -69.55,
             "magnitude": 5.52,
             "b_v": 1.38,
             "letter": "omicron",
@@ -13793,8 +13833,8 @@ let starsByConstellation = {
     ],
     "Aqr": [
         {
-            "longitude": 323.1195833333333,
-            "latitude": -5.493333333333333,
+            "longitude": 323.12,
+            "latitude": -5.49,
             "magnitude": 2.9,
             "b_v": 0.83,
             "letter": "beta",
@@ -13803,8 +13843,8 @@ let starsByConstellation = {
             "bsNo": "8232"
         },
         {
-            "longitude": 331.67041666666665,
-            "latitude": -0.23416666666666666,
+            "longitude": 331.67,
+            "latitude": -0.23,
             "magnitude": 2.95,
             "b_v": 0.97,
             "letter": "alpha",
@@ -13813,8 +13853,8 @@ let starsByConstellation = {
             "bsNo": "8414"
         },
         {
-            "longitude": 343.89416666666665,
-            "latitude": -15.727500000000001,
+            "longitude": 343.89,
+            "latitude": -15.73,
             "magnitude": 3.27,
             "b_v": 0.07,
             "letter": "delta",
@@ -13823,8 +13863,8 @@ let starsByConstellation = {
             "bsNo": "8709"
         },
         {
-            "longitude": 337.43291666666664,
-            "latitude": 0.06999999999999999,
+            "longitude": 337.43,
+            "latitude": 0.07,
             "magnitude": 3.65,
             "b_v": 0.41,
             "letter": "zeta^2",
@@ -13833,8 +13873,8 @@ let starsByConstellation = {
             "bsNo": "8559"
         },
         {
-            "longitude": 347.5941666666667,
-            "latitude": -21.077222222222222,
+            "longitude": 347.59,
+            "latitude": -21.08,
             "magnitude": 3.68,
             "b_v": 1.2,
             "constell": "Aqr",
@@ -13842,8 +13882,8 @@ let starsByConstellation = {
             "bsNo": "8812"
         },
         {
-            "longitude": 343.38166666666666,
-            "latitude": -7.486111111111112,
+            "longitude": 343.38,
+            "latitude": -7.49,
             "magnitude": 3.73,
             "b_v": 1.63,
             "letter": "lambda",
@@ -13852,8 +13892,8 @@ let starsByConstellation = {
             "bsNo": "8698"
         },
         {
-            "longitude": 312.15541666666667,
-            "latitude": -9.430833333333332,
+            "longitude": 312.16,
+            "latitude": -9.43,
             "magnitude": 3.78,
             "b_v": 0,
             "letter": "epsilon",
@@ -13863,7 +13903,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 335.64,
-            "latitude": -1.298611111111111,
+            "latitude": -1.3,
             "magnitude": 3.86,
             "b_v": -0.06,
             "letter": "gamma",
@@ -13872,8 +13912,8 @@ let starsByConstellation = {
             "bsNo": "8518"
         },
         {
-            "longitude": 350.9716666666667,
-            "latitude": -20.005,
+            "longitude": 350.97,
+            "latitude": -20,
             "magnitude": 3.96,
             "b_v": 1.08,
             "constell": "Aqr",
@@ -13881,8 +13921,8 @@ let starsByConstellation = {
             "bsNo": "8892"
         },
         {
-            "longitude": 339.06375,
-            "latitude": -0.026944444444444444,
+            "longitude": 339.06,
+            "latitude": -0.03,
             "magnitude": 4.04,
             "b_v": -0.08,
             "letter": "eta",
@@ -13891,7 +13931,7 @@ let starsByConstellation = {
             "bsNo": "8597"
         },
         {
-            "longitude": 342.62916666666666,
+            "longitude": 342.63,
             "latitude": -13.5,
             "magnitude": 4.05,
             "b_v": 1.57,
@@ -13901,8 +13941,8 @@ let starsByConstellation = {
             "bsNo": "8679"
         },
         {
-            "longitude": 334.43916666666667,
-            "latitude": -7.695555555555556,
+            "longitude": 334.44,
+            "latitude": -7.7,
             "magnitude": 4.17,
             "b_v": 0.98,
             "letter": "theta",
@@ -13911,8 +13951,8 @@ let starsByConstellation = {
             "bsNo": "8499"
         },
         {
-            "longitude": 348.8070833333333,
-            "latitude": -5.954444444444444,
+            "longitude": 348.81,
+            "latitude": -5.95,
             "magnitude": 4.22,
             "b_v": 1.55,
             "letter": "phi",
@@ -13921,8 +13961,8 @@ let starsByConstellation = {
             "bsNo": "8834"
         },
         {
-            "longitude": 349.20166666666665,
-            "latitude": -8.992222222222221,
+            "longitude": 349.2,
+            "latitude": -8.99,
             "magnitude": 4.24,
             "b_v": 1.11,
             "letter": "psi^1",
@@ -13931,8 +13971,8 @@ let starsByConstellation = {
             "bsNo": "8841"
         },
         {
-            "longitude": 331.845,
-            "latitude": -13.784166666666666,
+            "longitude": 331.85,
+            "latitude": -13.78,
             "magnitude": 4.29,
             "b_v": -0.08,
             "letter": "iota",
@@ -13941,8 +13981,8 @@ let starsByConstellation = {
             "bsNo": "8418"
         },
         {
-            "longitude": 351.74083333333334,
-            "latitude": -20.545833333333334,
+            "longitude": 351.74,
+            "latitude": -20.55,
             "magnitude": 4.38,
             "b_v": 1.46,
             "constell": "Aqr",
@@ -13950,8 +13990,8 @@ let starsByConstellation = {
             "bsNo": "8906"
         },
         {
-            "longitude": 349.7029166666667,
-            "latitude": -9.086666666666668,
+            "longitude": 349.7,
+            "latitude": -9.09,
             "magnitude": 4.41,
             "b_v": -0.14,
             "letter": "psi^2",
@@ -13960,8 +14000,8 @@ let starsByConstellation = {
             "bsNo": "8858"
         },
         {
-            "longitude": 312.165,
-            "latitude": -4.962777777777778,
+            "longitude": 312.17,
+            "latitude": -4.96,
             "magnitude": 4.43,
             "b_v": 1.64,
             "letter": "EN",
@@ -13970,8 +14010,8 @@ let starsByConstellation = {
             "bsNo": "7951"
         },
         {
-            "longitude": 346.90458333333333,
-            "latitude": -23.648333333333333,
+            "longitude": 346.9,
+            "latitude": -23.65,
             "magnitude": 4.48,
             "b_v": 0.89,
             "constell": "Aqr",
@@ -13979,8 +14019,8 @@ let starsByConstellation = {
             "bsNo": "8789"
         },
         {
-            "longitude": 355.90708333333333,
-            "latitude": -14.448055555555555,
+            "longitude": 355.91,
+            "latitude": -14.45,
             "magnitude": 4.49,
             "b_v": -0.03,
             "letter": "omega^2",
@@ -13989,7 +14029,7 @@ let starsByConstellation = {
             "bsNo": "8988"
         },
         {
-            "longitude": 317.63625,
+            "longitude": 317.64,
             "latitude": -11.3,
             "magnitude": 4.5,
             "b_v": 0.93,
@@ -13999,8 +14039,8 @@ let starsByConstellation = {
             "bsNo": "8093"
         },
         {
-            "longitude": 324.67041666666665,
-            "latitude": -7.775,
+            "longitude": 324.67,
+            "latitude": -7.77,
             "magnitude": 4.68,
             "b_v": 0.18,
             "letter": "xi",
@@ -14009,8 +14049,8 @@ let starsByConstellation = {
             "bsNo": "8264"
         },
         {
-            "longitude": 313.39916666666664,
-            "latitude": -8.916666666666666,
+            "longitude": 313.4,
+            "latitude": -8.92,
             "magnitude": 4.73,
             "b_v": 0.33,
             "letter": "mu",
@@ -14019,8 +14059,8 @@ let starsByConstellation = {
             "bsNo": "7990"
         },
         {
-            "longitude": 336.5425,
-            "latitude": 1.4666666666666668,
+            "longitude": 336.54,
+            "latitude": 1.47,
             "magnitude": 4.8,
             "b_v": -0.17,
             "letter": "pi",
@@ -14029,8 +14069,8 @@ let starsByConstellation = {
             "bsNo": "8539"
         },
         {
-            "longitude": 337.8929166666667,
-            "latitude": -10.587777777777779,
+            "longitude": 337.89,
+            "latitude": -10.59,
             "magnitude": 4.82,
             "b_v": -0.05,
             "letter": "sigma",
@@ -14039,8 +14079,8 @@ let starsByConstellation = {
             "bsNo": "8573"
         },
         {
-            "longitude": 349.9675,
-            "latitude": -9.515,
+            "longitude": 349.97,
+            "latitude": -9.51,
             "magnitude": 4.99,
             "b_v": -0.02,
             "letter": "psi^3",
@@ -14049,8 +14089,8 @@ let starsByConstellation = {
             "bsNo": "8865"
         },
         {
-            "longitude": 339.66541666666666,
-            "latitude": -4.137222222222222,
+            "longitude": 339.67,
+            "latitude": -4.14,
             "magnitude": 5.04,
             "b_v": 1.14,
             "letter": "kappa",
@@ -14059,7 +14099,7 @@ let starsByConstellation = {
             "bsNo": "8610"
         },
         {
-            "longitude": 335.6383333333333,
+            "longitude": 335.64,
             "latitude": -21.51,
             "magnitude": 5.12,
             "b_v": 1.06,
@@ -14068,8 +14108,8 @@ let starsByConstellation = {
             "bsNo": "8516"
         },
         {
-            "longitude": 338.9120833333333,
-            "latitude": -20.618055555555557,
+            "longitude": 338.91,
+            "latitude": -20.62,
             "magnitude": 5.21,
             "b_v": 0.45,
             "letter": "upsilon",
@@ -14078,8 +14118,8 @@ let starsByConstellation = {
             "bsNo": "8592"
         },
         {
-            "longitude": 342.1225,
-            "latitude": -19.521666666666665,
+            "longitude": 342.12,
+            "latitude": -19.52,
             "magnitude": 5.24,
             "b_v": 0.94,
             "constell": "Aqr",
@@ -14087,8 +14127,8 @@ let starsByConstellation = {
             "bsNo": "8670"
         },
         {
-            "longitude": 356.27666666666664,
-            "latitude": -18.179722222222225,
+            "longitude": 356.28,
+            "latitude": -18.18,
             "magnitude": 5.24,
             "b_v": -0.08,
             "constell": "Aqr",
@@ -14096,8 +14136,8 @@ let starsByConstellation = {
             "bsNo": "8998"
         },
         {
-            "longitude": 321.2866666666667,
-            "latitude": -12.802222222222223,
+            "longitude": 321.29,
+            "latitude": -12.8,
             "magnitude": 5.48,
             "b_v": 0.3,
             "constell": "Aqr",
@@ -14108,7 +14148,7 @@ let starsByConstellation = {
     "Mic": [
         {
             "longitude": 315.59,
-            "latitude": -32.18833333333333,
+            "latitude": -32.19,
             "magnitude": 4.67,
             "b_v": 0.89,
             "letter": "gamma",
@@ -14117,8 +14157,8 @@ let starsByConstellation = {
             "bsNo": "8039"
         },
         {
-            "longitude": 319.74875,
-            "latitude": -32.098333333333336,
+            "longitude": 319.75,
+            "latitude": -32.1,
             "magnitude": 4.71,
             "b_v": 0.07,
             "letter": "epsilon",
@@ -14127,8 +14167,8 @@ let starsByConstellation = {
             "bsNo": "8135"
         },
         {
-            "longitude": 320.4683333333333,
-            "latitude": -40.73444444444444,
+            "longitude": 320.47,
+            "latitude": -40.73,
             "magnitude": 4.8,
             "b_v": 0.03,
             "letter": "theta^1",
@@ -14137,8 +14177,8 @@ let starsByConstellation = {
             "bsNo": "8151"
         },
         {
-            "longitude": 312.41625,
-            "latitude": -43.92361111111111,
+            "longitude": 312.42,
+            "latitude": -43.92,
             "magnitude": 5.11,
             "b_v": 0.36,
             "letter": "iota",
@@ -14147,8 +14187,8 @@ let starsByConstellation = {
             "bsNo": "7943"
         },
         {
-            "longitude": 316.01958333333334,
-            "latitude": -38.56194444444444,
+            "longitude": 316.02,
+            "latitude": -38.56,
             "magnitude": 5.32,
             "b_v": 0.42,
             "letter": "zeta",
@@ -14159,8 +14199,8 @@ let starsByConstellation = {
     ],
     "Equ": [
         {
-            "longitude": 319.1745833333333,
-            "latitude": 5.321111111111111,
+            "longitude": 319.17,
+            "latitude": 5.32,
             "magnitude": 3.92,
             "b_v": 0.55,
             "letter": "alpha",
@@ -14169,8 +14209,8 @@ let starsByConstellation = {
             "bsNo": "8131"
         },
         {
-            "longitude": 318.8329166666667,
-            "latitude": 10.07861111111111,
+            "longitude": 318.83,
+            "latitude": 10.08,
             "magnitude": 4.47,
             "b_v": 0.53,
             "letter": "delta",
@@ -14179,8 +14219,8 @@ let starsByConstellation = {
             "bsNo": "8123"
         },
         {
-            "longitude": 317.79791666666665,
-            "latitude": 10.202777777777778,
+            "longitude": 317.8,
+            "latitude": 10.2,
             "magnitude": 4.7,
             "b_v": 0.26,
             "letter": "gamma",
@@ -14191,8 +14231,8 @@ let starsByConstellation = {
     ],
     "PsA": [
         {
-            "longitude": 344.6533333333333,
-            "latitude": -29.529166666666665,
+            "longitude": 344.65,
+            "latitude": -29.53,
             "magnitude": 1.17,
             "b_v": 0.15,
             "letter": "alpha",
@@ -14201,8 +14241,8 @@ let starsByConstellation = {
             "bsNo": "8728"
         },
         {
-            "longitude": 340.405,
-            "latitude": -26.951944444444443,
+            "longitude": 340.41,
+            "latitude": -26.95,
             "magnitude": 4.18,
             "b_v": -0.11,
             "letter": "epsilon",
@@ -14211,8 +14251,8 @@ let starsByConstellation = {
             "bsNo": "8628"
         },
         {
-            "longitude": 344.22833333333335,
-            "latitude": -32.44583333333333,
+            "longitude": 344.23,
+            "latitude": -32.45,
             "magnitude": 4.2,
             "b_v": 0.95,
             "letter": "delta",
@@ -14221,8 +14261,8 @@ let starsByConstellation = {
             "bsNo": "8720"
         },
         {
-            "longitude": 338.12416666666667,
-            "latitude": -32.255833333333335,
+            "longitude": 338.12,
+            "latitude": -32.26,
             "magnitude": 4.29,
             "b_v": 0.01,
             "letter": "beta",
@@ -14231,8 +14271,8 @@ let starsByConstellation = {
             "bsNo": "8576"
         },
         {
-            "longitude": 326.49625,
-            "latitude": -32.94499999999999,
+            "longitude": 326.5,
+            "latitude": -32.94,
             "magnitude": 4.35,
             "b_v": -0.05,
             "letter": "iota",
@@ -14241,8 +14281,8 @@ let starsByConstellation = {
             "bsNo": "8305"
         },
         {
-            "longitude": 343.37333333333333,
-            "latitude": -32.782222222222224,
+            "longitude": 343.37,
+            "latitude": -32.78,
             "magnitude": 4.46,
             "b_v": -0.04,
             "letter": "gamma",
@@ -14252,7 +14292,7 @@ let starsByConstellation = {
         },
         {
             "longitude": 332.35,
-            "latitude": -32.902499999999996,
+            "latitude": -32.9,
             "magnitude": 4.5,
             "b_v": 0.05,
             "letter": "mu",
@@ -14261,8 +14301,8 @@ let starsByConstellation = {
             "bsNo": "8431"
         },
         {
-            "longitude": 346.11541666666665,
-            "latitude": -34.654444444444444,
+            "longitude": 346.12,
+            "latitude": -34.65,
             "magnitude": 5.12,
             "b_v": 0.31,
             "letter": "pi",
@@ -14271,8 +14311,8 @@ let starsByConstellation = {
             "bsNo": "8767"
         },
         {
-            "longitude": 333.825,
-            "latitude": -27.679444444444446,
+            "longitude": 333.83,
+            "latitude": -27.68,
             "magnitude": 5.45,
             "b_v": -0.12,
             "letter": "lambda",
@@ -14283,8 +14323,8 @@ let starsByConstellation = {
     ],
     "Gru": [
         {
-            "longitude": 332.33208333333334,
-            "latitude": -46.87555555555556,
+            "longitude": 332.33,
+            "latitude": -46.88,
             "magnitude": 1.73,
             "b_v": -0.07,
             "letter": "alpha",
@@ -14293,8 +14333,8 @@ let starsByConstellation = {
             "bsNo": "8425"
         },
         {
-            "longitude": 340.92625,
-            "latitude": -46.7925,
+            "longitude": 340.93,
+            "latitude": -46.79,
             "magnitude": 2.07,
             "b_v": 1.61,
             "letter": "beta",
@@ -14303,8 +14343,8 @@ let starsByConstellation = {
             "bsNo": "8636"
         },
         {
-            "longitude": 328.74583333333334,
-            "latitude": -37.281666666666666,
+            "longitude": 328.75,
+            "latitude": -37.28,
             "magnitude": 3,
             "b_v": -0.08,
             "letter": "gamma",
@@ -14313,8 +14353,8 @@ let starsByConstellation = {
             "bsNo": "8353"
         },
         {
-            "longitude": 342.4008333333333,
-            "latitude": -51.224444444444444,
+            "longitude": 342.4,
+            "latitude": -51.22,
             "magnitude": 3.49,
             "b_v": 0.08,
             "letter": "epsilon",
@@ -14323,8 +14363,8 @@ let starsByConstellation = {
             "bsNo": "8675"
         },
         {
-            "longitude": 347.8358333333333,
-            "latitude": -45.151666666666664,
+            "longitude": 347.84,
+            "latitude": -45.15,
             "magnitude": 3.88,
             "b_v": 1,
             "letter": "iota",
@@ -14333,8 +14373,8 @@ let starsByConstellation = {
             "bsNo": "8820"
         },
         {
-            "longitude": 337.57708333333335,
-            "latitude": -43.40555555555555,
+            "longitude": 337.58,
+            "latitude": -43.41,
             "magnitude": 3.97,
             "b_v": 1.02,
             "letter": "delta^1",
@@ -14343,7 +14383,7 @@ let starsByConstellation = {
             "bsNo": "8556"
         },
         {
-            "longitude": 345.47625,
+            "longitude": 345.48,
             "latitude": -52.66,
             "magnitude": 4.11,
             "b_v": 0.96,
@@ -14353,8 +14393,8 @@ let starsByConstellation = {
             "bsNo": "8747"
         },
         {
-            "longitude": 337.69875,
-            "latitude": -43.659166666666664,
+            "longitude": 337.7,
+            "latitude": -43.66,
             "magnitude": 4.12,
             "b_v": 1.57,
             "letter": "delta^2",
@@ -14363,8 +14403,8 @@ let starsByConstellation = {
             "bsNo": "8560"
         },
         {
-            "longitude": 346.96458333333334,
-            "latitude": -43.425555555555555,
+            "longitude": 346.96,
+            "latitude": -43.43,
             "magnitude": 4.28,
             "b_v": 0.42,
             "letter": "theta",
@@ -14373,8 +14413,8 @@ let starsByConstellation = {
             "bsNo": "8787"
         },
         {
-            "longitude": 331.79083333333335,
-            "latitude": -39.458333333333336,
+            "longitude": 331.79,
+            "latitude": -39.46,
             "magnitude": 4.47,
             "b_v": 1.35,
             "letter": "lambda",
@@ -14383,8 +14423,8 @@ let starsByConstellation = {
             "bsNo": "8411"
         },
         {
-            "longitude": 337.41833333333335,
-            "latitude": -39.04277777777778,
+            "longitude": 337.42,
+            "latitude": -39.04,
             "magnitude": 5.47,
             "b_v": 0.96,
             "letter": "nu",
@@ -14395,8 +14435,8 @@ let starsByConstellation = {
     ],
     "Lac": [
         {
-            "longitude": 338.00416666666666,
-            "latitude": 50.37277777777778,
+            "longitude": 338,
+            "latitude": 50.37,
             "magnitude": 3.76,
             "b_v": 0.03,
             "letter": "alpha",
@@ -14405,8 +14445,8 @@ let starsByConstellation = {
             "bsNo": "8585"
         },
         {
-            "longitude": 334.18375,
-            "latitude": 37.83638888888889,
+            "longitude": 334.18,
+            "latitude": 37.84,
             "magnitude": 4.14,
             "b_v": 1.45,
             "constell": "Lac",
@@ -14414,8 +14454,8 @@ let starsByConstellation = {
             "bsNo": "8498"
         },
         {
-            "longitude": 337.56583333333333,
-            "latitude": 47.79694444444444,
+            "longitude": 337.57,
+            "latitude": 47.8,
             "magnitude": 4.34,
             "b_v": 1.68,
             "constell": "Lac",
@@ -14423,8 +14463,8 @@ let starsByConstellation = {
             "bsNo": "8572"
         },
         {
-            "longitude": 336.0629166666667,
-            "latitude": 52.31722222222223,
+            "longitude": 336.06,
+            "latitude": 52.32,
             "magnitude": 4.42,
             "b_v": 1.02,
             "letter": "beta",
@@ -14433,8 +14473,8 @@ let starsByConstellation = {
             "bsNo": "8538"
         },
         {
-            "longitude": 340.32125,
-            "latitude": 44.36805555555556,
+            "longitude": 340.32,
+            "latitude": 44.37,
             "magnitude": 4.5,
             "b_v": 1.32,
             "constell": "Lac",
@@ -14442,8 +14482,8 @@ let starsByConstellation = {
             "bsNo": "8632"
         },
         {
-            "longitude": 337.81166666666667,
-            "latitude": 43.21361111111111,
+            "longitude": 337.81,
+            "latitude": 43.21,
             "magnitude": 4.52,
             "b_v": -0.09,
             "constell": "Lac",
@@ -14451,8 +14491,8 @@ let starsByConstellation = {
             "bsNo": "8579"
         },
         {
-            "longitude": 340.0125,
-            "latitude": 39.141666666666666,
+            "longitude": 340.01,
+            "latitude": 39.14,
             "magnitude": 4.89,
             "b_v": -0.21,
             "constell": "Lac",
@@ -14460,8 +14500,8 @@ let starsByConstellation = {
             "bsNo": "8622"
         },
         {
-            "longitude": 341.21875,
-            "latitude": 41.91138888888889,
+            "longitude": 341.22,
+            "latitude": 41.91,
             "magnitude": 5.11,
             "b_v": 0.96,
             "constell": "Lac",

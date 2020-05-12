@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -23,17 +23,25 @@
  */
 
 import {
+	Line3,
+	Plane,
 	Vector2,
 	Vector3,
 } from 'three';
 
-import * as numeric from 'numericjs';
+//import * as numeric from 'numericjs';
+import Utils from './Utils.js';
+import Line3X from './util/Line3X.js';
 
 // Routimes for basic spherical geometry computations
 
 let v2tmp1 = new Vector2();
 let v2tmp2 = new Vector2();
 let v3tmp1 = new Vector3();
+
+let l3tmp1 = new Line3();
+
+let eclipseTmp = new Vector3();
 
 class Geometry {
 
@@ -274,9 +282,7 @@ class Geometry {
 
 	}
 
-	static rotateVector2( v, angle, target ) {
-
-		target = target || new THREE.Vector2();
+	static rotateVector2( v, angle, target = new Vector2() ) {
 
 		target.set(
 			Math.cos( angle ) * v.x - Math.sin( angle ) * v.y,
@@ -464,40 +470,362 @@ class Geometry {
 
 	}
 
-	static sumInvDistanceFn( center, xVtr, yVtr, radius, entities, posFn ) {
+	static oppositeDirection( thisEntity, xVtr, yVtr, radius1, radius2,
+							  entityLists, posFn, lineFn, radiusFn, logs ) {
 
+		let center = thisEntity.getPosition();
+		let worldCenter = new Vector3().copy( center );
+		//thisEntity.localToWorld( worldCenter );
+		let tmp = new Vector3();
+		let pos = new Vector3();
+		let radiusSum = radius1 + radius2;
+
+		let nearest = new Vector3();
+		let otherLine = new Line3X();
+
+		if ( logs ) {
+
+			console.log( 'center ', Utils.vectorToString( center ),
+						 ', xVtr ', Utils.vectorToString( xVtr ),
+						 ', yVtr ', Utils.vectorToString( yVtr ),
+						 ', radius1 ', radius1, ', radius2 ', radius2 );
+
+		}
+
+		let vtr = new Vector3();
+
+		for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
+
+			let entities = entityLists[ jdx ];
+
+			for ( let idx = 0; idx < entities.length; idx ++ ) {
+
+				const entity = entities[ idx ];
+				if ( thisEntity === entity ) continue;
+				posFn( entity, pos );
+				if ( pos.distanceToSquared( worldCenter ) >
+					 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 ) continue;
+
+				// does otherLine need to be adjusted to be "world"
+				let hasLine = lineFn( entity, otherLine );
+
+				if ( hasLine ) {
+
+					otherLine.closestPointToPoint( worldCenter, true, nearest );
+					tmp.subVectors( worldCenter, nearest );
+					tmp.multiplyScalar( 1 / worldCenter.distanceToSquared( nearest ) );
+					vtr.add( tmp );
+
+				} else {
+
+					// should subtract radius of entity from distance,
+					// rounding up to 0, if necessary
+					let distance = Math.max( 0.0000000001,
+											 worldCenter.distanceTo( pos ) -
+											 entity.getRadius() );
+					tmp.subVectors( worldCenter, pos ).normalize();
+					tmp.multiplyScalar( 1 / distance );
+					vtr.add( tmp );
+
+				}
+
+			}
+
+		}
+
+		//
+		// localize, project onto plane, normalize
+		//
+		thisEntity.worldToLocal( vtr );
+		vtr.projectOnPlane( center );
+		return vtr.normalize();
+
+	}
+
+	// static averageAngles( angle1, angle2 ) {
+
+	// 	console.log( angle1 );
+	// 	console.log( angle2 );
+	// 	if ( angle2.angle < angle1.angle ) {
+
+	// 		angle2.angle += 2 * Math.PI;
+
+	// 	}
+
+	// 	let angle =
+	// 		( angle1.angle * angle1.distance + angle2.angle * angle2.distance )
+	// 		/ ( angle1.distance + angle2.distance );
+	// 	// let angleB = ( angle1.angle + angle2.angle ) / 2;
+	// 	// let angle = ( ( angleA + angleB ) / 2 ) % ( 2 * Math.PI );
+	// 	console.log( angle );
+	// 	return angle;
+
+	// }
+
+	// /**
+	//  *  Return the largest interval between successive values in an
+	//  *  array of increasing angles, in radians, between 0 and 2&pi;,
+	//  *  including the interval between <code>angles[ angles.length - 1 ]</code>
+	//  *  and <code>angles[ 0 ] + 2 * Math.PI</code>.
+	//  *
+	//  *  @param angles - an increasing array of nonnegative numbers smaller
+	//  *         than <code>2 * Math.PI</code>.
+	//  */
+	// static bestAngle( angles ) {
+
+	// 	if ( angles.length === 0 ) return 0;
+	// 	if ( angles.length === 1 ) {
+
+	// 		return ( angles[ 0 ].angle + Math.PI ) % ( 2 * Math.PI );
+
+	// 	}
+
+	// 	let max = angles.length - 1;
+	// 	let interval = 0;
+	// 	let index = 0;
+	// 	let newInterval;
+
+	// 	for ( let idx = 0; idx < max; idx ++ ) {
+
+	// 		if ( angles[ idx ].name !== angles[ idx + 1 ].name ) {
+
+	// 			newInterval = angles[ idx + 1 ].angle - angles[ idx ].angle;
+	// 			if ( newInterval > interval ) {
+
+	// 				interval = newInterval;
+	// 				index = idx;
+
+	// 			}
+
+	// 		}
+
+	// 	}
+	// 	if ( angles[ 0 ].name !== angles[ max ].name ) {
+
+	// 		newInterval = angles[ 0 ].angle + 2 * Math.PI - angles[ max ].angle;
+	// 		if ( newInterval > interval ) {
+
+	// 			index = max;
+
+	// 		}
+
+	// 	}
+	// 	return Geometry.averageAngles(
+	// 		angles[ index ],
+	// 		angles[ ( index + 1 ) % angles.length ]
+	// 	);
+
+	// }
+
+	// static angleInPlane( normal, xVtr, yVtr, vtr ) {
+
+	// 	let planar = vtr.clone().projectOnPlane( normal );
+	// 	if ( planar.lengthSq() < 0.0000001 ) return 0;
+
+	// 	let theta = xVtr.angleTo( planar );
+
+	// 	return planar.dot( yVtr ) >= 0 ? theta : 2 * Math.PI - theta;
+
+	// }
+
+	// static furthestAngle( thisEntity, xVtr, yVtr, entityLists,
+	// 					  posFn, labelRadiusFn ) {
+
+	// 	let thisPos = new Vector3();
+	// 	posFn( thisEntity, thisPos );
+	// 	let thisNormal = thisPos.clone().normalize();
+	// 	let thisLabelRadius = labelRadiusFn( thisEntity );
+	// 	let angles = [];
+	// 	let diff = new Vector3();
+	// 	let thatPos = new Vector3();
+
+	// 	console.log( thisEntity.name );
+	// 	for ( var idx = 0; idx < entityLists.length; idx ++ ) {
+
+	// 		let entityList = entityLists[ idx ];
+	// 		for ( var jdx = 0; jdx < entityList.length; jdx ++ ) {
+
+	// 			let entity = entityList[ jdx ];
+	// 			if ( entity != thisEntity ) {
+
+	// 				posFn( entity, thatPos );
+	// 				let labelRadius = labelRadiusFn( entity );
+	// 				let dist = thisPos.distanceTo( thatPos );
+	// 				if ( dist < 1.5 * ( thisLabelRadius + labelRadius ) ) {
+
+	// 					diff.copy( thatPos ).sub( thisPos );
+	// 					let angle = Geometry.angleInPlane( thisNormal, xVtr, yVtr, diff );
+	// 					angles.push( { angle: angle, distance: dist, name: entity.name } );
+	// 					if ( entity.label.theta ) {
+
+	// 						angles.push( { angle: entity.label.theta,
+	// 									   distance: dist, name:
+	// 									   entity.name } );
+
+	// 					}
+
+	// 				}
+
+	// 			}
+
+	// 		}
+
+	// 	}
+	// 	angles.sort( ( x, y ) => x.angle - y.angle );
+	// 	return Geometry.bestAngle( angles );
+
+	// }
+
+	static sumInvDistanceFn( thisEntity, xVtr, yVtr, radius1, radius2,
+							 entityLists, posFn, lineFn, radiusFn, heightFn, logs ) {
+
+		let center = new Vector3();
+		//center.copy( thisEntity.getPosition() );
+		posFn( thisEntity, center );
+		let normal = center.clone();
+		let thisLen = normal.length();
+		normal.divideScalar( thisLen );
+		let thisPlane = new Plane( normal, - thisLen );
+
+		//let worldCenter = new Vector3().copy( center );
+		//thisEntity.localToWorld( worldCenter );
+		let vtr = new Vector3();
 		let tmp1 = new Vector3();
 		let tmp2 = new Vector3();
+		let pos = new Vector3();
+		let radiusSum = radius1 + radius2;
+
+		let nearest = new Vector3();
+		let line = new Line3X();
+		let otherLine = new Line3X();
+
+		if ( logs ) {
+
+			console.log( 'center ', Utils.vectorToString( center ),
+						 ', xVtr ', Utils.vectorToString( xVtr ),
+						 ', yVtr ', Utils.vectorToString( yVtr ),
+						 ', radius1 ', radius1, ', radius2 ', radius2 );
+
+		}
 
 		return function ( theta ) {
 
 			// theta will be an array
 			theta = theta[ 0 ];
-			tmp1.copy( xVtr );
-			tmp1.multiplyScalar( Math.cos( theta ) );
+			vtr.copy( xVtr );
+			vtr.multiplyScalar( Math.cos( theta ) );
 
 			tmp2.copy( yVtr );
 			tmp2.multiplyScalar( Math.sin( theta ) );
 
-			tmp1.add( tmp2 );
-			tmp1.multiplyScalar( radius );
+			vtr.add( tmp2 );
 
-			tmp1.add( center );
+			tmp1.copy( vtr ).multiplyScalar( radius2 ).add( center );
+			// + radius1, not -, because we don't want to include the
+			// star in label's line segment
+			tmp2.copy( vtr ).multiplyScalar( radius1 ).add( center );
+			//thisEntity.localToWorld( tmp1 );
+			//thisEntity.localToWorld( tmp2 );
 
-			let val = 0;
+			line.start.copy( tmp2 );
+			line.end.copy( tmp1 );
+			line.projectOnPlane( thisPlane );
 
-			for ( let idx = 0; idx < entities.length; idx ++ ) {
+			if ( logs ) console.log( 'line', Utils.vectorToString( tmp2 ),
+									 Utils.vectorToString( tmp1 ) );
 
-				let pos = posFn( entities[ idx ] );
-				let increm = 1 / tmp1.distanceToSquared( pos );
+			let val1 = 0;
+			let val2 = 0;
 
-				// if, by chance, tmp1 coincided with the position,
-				// use Infinity instead of NaN.
-				val += isNaN( increm ) ? Infinity : increm;
+			// XXX: skip constellation labels for now
+			for ( let jdx = 0; jdx < entityLists.length; jdx ++ ) {
+
+				let entities = entityLists[ jdx ];
+
+				for ( let idx = 0; idx < entities.length; idx ++ ) {
+
+					const entity = entities[ idx ];
+					if ( thisEntity === entity ) continue;
+					posFn( entity, pos );
+					// if ( pos.distanceToSquared( worldCenter ) >
+					// 	 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 /*10*/ ) continue;
+
+					let hasLine = lineFn( entity, otherLine );
+					let increm1, increm2;
+					if ( hasLine ) {
+
+						otherLine.projectOnPlane( thisPlane );
+						let distSq = line.planarDistanceToLineSq( otherLine, xVtr, yVtr );
+						//console.log( distSq );
+						increm1 = 1 / Math.max(
+							0,
+							distSq - heightFn( entity ) - heightFn( thisEntity )
+						);
+						increm2 = 1 / distSq;
+
+						// if ( logs ) {
+
+						// 	if ( entity.desigNo === '78' ) {
+
+						// 		console.log( 'theta ', theta,
+						// 					 ' cos ', Math.cos( theta ),
+						// 					 ' sin ', Math.sin( theta ),
+						// 					 ' vtr ', vtr );
+						// 		line.lineClosestPoints( otherLine, true, true, tmp2, tmp1 );
+						// 		console.log(
+						// 			'this line ', line, 'this target ', tmp1,
+						// 			'\nthat line ', otherLine, 'that target ', tmp2,
+						// 			'\ndistanceSq ', tmp1.distanceToSquared( tmp2 )
+						// 		);
+
+						// 		line.start.sub( center );
+						// 		otherLine.start.sub( center );
+						// 		console.log( 'vtr center to start ', line.start );
+						// 		console.log( 'vtr center to otherLine start ', otherLine.start );
+
+						// 	}
+
+						// 	console.log( entity.getShortName() + ' line increm ', increm );
+
+						// }
+
+						if ( logs ) console.log( 'line', idx, entity.name, increm1, increm2,
+												 distSq,
+												 line.end.distanceToSquared( otherLine.start ),
+												 'otherLine',
+												 Utils.vectorToString( otherLine.start ),
+												 Utils.vectorToString( otherLine.end ) );
+
+					} else {
+
+						// should subtract radius of entity from distance,
+						// rounding up to 0, if necessary
+						line.closestPointToPoint( pos, true, nearest );
+						let distance = Math.max( 0,
+												 nearest.distanceTo( pos ) -
+												 entity.getRadius() );
+						increm1 = 1 / ( distance * distance );
+						increm2 = increm1;
+						if ( logs && jdx !== 0 ) console.log( entity.getShortName(), ' point increm ', increm1, 'dist to center', nearest.distanceTo( pos ), 'radius', entity.getRadius() );
+						// if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
+						// 						 Utils.vectorToString( pos ),
+						// 						 'nearest', Utils.vectorToString( nearest ),
+						// 						 increm1 );
+
+					}
+
+					// if, by chance, tmp1 coincided with the position,
+					// use Infinity instead of NaN.
+					val1 += isNaN( increm1 ) ? Infinity : ( increm1 < 2.0e-10 ? 0 : increm1 );
+					val2 += isNaN( increm2 ) ? Infinity : ( increm2 < 2.0e-10 ? 0 : increm2 );
+					//if ( logs ) console.log( 'val ' + val );
+
+				}
+				if ( logs ) console.log( theta, 'subtotal ', val1 );
 
 			}
 
-			return val * 1.0e21;
+			return [ val1, val2 ]; // * ( strong ? 1.0e16 : 1.0e16 );
 
 		};
 
@@ -509,20 +837,21 @@ class Geometry {
 	 */
 	static getOrthonormal( normal, v1, v2 ) {
 
-		if ( normal.x === 0 ) {
+		// If possible, use standard east-north-center orthonormal system.
+		// Note that normal, as z-axis is pointing the wrong way.
+		if ( normal.distanceToSquared( Utils.yaxis ) > 0.000001 ) {
 
-			v1.set( 1, 0, 0 );
+			v2.copy( Utils.yaxis );
 
 		} else {
 
-			v1.set( normal.y, - normal.x, 0 );
-			v1.normalize();
+			v2.copy( Utils.zaxis );
 
 		}
 
-		v2.copy( v1 );
-		v2.cross( normal );
-		v2.normalize();
+		v2.projectOnPlane( normal ).normalize();
+		// Because in the usual case, normal is pointing out and not in, it goes first.
+		v1.crossVectors( normal, v2 );
 
 	}
 
@@ -554,7 +883,20 @@ class Geometry {
 
 	}
 
-	static pointToLineDistanceSquared( pt, line ) {
+	static pointToLineDistanceSquared( pt, q1, q2 ) {
+
+		let line;
+		if ( ! q2 ) {
+
+			line = q1;
+
+		} else {
+
+			line = l3tmp1;
+			line.start.copy( q1 );
+			line.end.copy( q2 );
+
+		}
 
 		line.closestPointToPoint( pt, true, v3tmp1 );
 		return pt.distanceToSquared( v3tmp1 );
@@ -580,115 +922,262 @@ class Geometry {
 
 		} else {
 
-			// Assuming that the shortest distance between points on
-			// nonintersectiong line segments is the distance between
-			// one of the endpoints and the other line.  Seems
-			// obvious, but what is the mathematical proof?
-
-			return Math.min(
-				Geometry.pointToLineDistanceSquared( line1.start, line2 ),
-				Geometry.pointToLineDistanceSquared( line1.end, line2 ),
-				Geometry.pointToLineDistanceSquared( line2.start, line1 ),
-				Geometry.pointToLineDistanceSquared( line2.end, line1 )
-			);
+			return line1.distanceToLineSq( line2 );
 
 		}
 
 	}
 
-	static pushFunctionLine( line1, r1, r2 ) {
+	// static pushFunctionLine( line1, r1, r2 ) {
 
-		if ( line1.start === line1.end ) {
+	// 	if ( line1.start === line1.end ) {
 
-			return Geometry.pushFunctionLine( line1.start, r1, r2 );
+	// 		return Geometry.pushFunctionLine( line1.start, r1, r2 );
 
-		}
+	// 	}
 
-		let sigma = r1 + r2;
-		let sigmaSquared = sigma * sigma;
+	// 	let sigma = r1 + r2;
+	// 	let sigmaSquared = sigma * sigma;
 
-		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+	// 	let pushAway = Geometry.pushAwayFunction( sigmaSquared );
 
-		return function ( line2 ) {
+	// 	return function ( line2 ) {
 
-			if ( Geometry.lineDistanceSquared( line1, line2 ) >
-				 2.5 * sigmaSquared ) {
+	// 		if ( Geometry.lineDistanceSquared( line1, line2 ) >
+	// 			 2.5 * sigmaSquared ) {
 
-				// if it's far enough away, we don't want to bother
-				// with computing the push, but will there be
-				// differentiability problems?
+	// 			// if it's far enough away, we don't want to bother
+	// 			// with computing the push, but will there be
+	// 			// differentiability problems?
 
-				return 0;
+	// 			return 0;
 
-			}
+	// 		}
 
-			let start = line2.start;
-			let delta = new Vector3().subVectors( line2.end, start );
-			let u = new Vector3();
-			let v = new Vector3();
+	// 		let start = line2.start;
+	// 		let delta = new Vector3().subVectors( line2.end, start );
+	// 		let u = new Vector3();
+	// 		let v = new Vector3();
 
-			function coeff( t ) {
+	// 		function coeff( t ) {
 
-				u.copy( delta );
-				u.multiplyScalar( t );
-				v.addvectors( start, u );
-				let dSquared = Geometry.pointToLineDistanceSquared( v, line1 );
-				return pushAway( dSquared );
+	// 			u.copy( delta );
+	// 			u.multiplyScalar( t );
+	// 			v.addvectors( start, u );
+	// 			let dSquared = Geometry.pointToLineDistanceSquared( v, line1 );
+	// 			return pushAway( dSquared );
 
-			}
+	// 		}
 
-			// this will integrate the push over all of line2
-			let sol = numeric.dopri( 0, 1, coeff );
+	// 		// this will integrate the push over all of line2
+	// 		let sol = numeric.dopri( 0, 1, coeff );
 
-			return sol.y[ sol.y.length - 1 ];
+	// 		return sol.y[ sol.y.length - 1 ];
 
-		};
+	// 	};
+
+	// }
+
+	// static pushFunctionPoint( pt, r1, r2 ) {
+
+	// 	let sigma = r1 + r2;
+	// 	let sigmaSquared = sigma * sigma;
+
+	// 	let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+
+	// 	return function ( line2 ) {
+
+	// 		if ( Geometry.pointToLineDistanceSquared( pt, line2 ) >
+	// 			 2.5 * sigmaSquared ) {
+
+	// 			// if it's far enough away, we don't want to bother
+	// 			// with computing the push, but will there be
+	// 			// differentiability problems?
+
+	// 			return 0;
+
+	// 		}
+
+	// 		let start = line2.start;
+	// 		let delta = new Vector3().subVectors( line2.end, start );
+	// 		let u = new Vector3();
+	// 		let v = new Vector3();
+
+	// 		function coeff( t ) {
+
+	// 			u.copy( delta );
+	// 			u.multiplyScalar( t );
+	// 			v.addvectors( start, u );
+
+	// 			let dSquared = pt.distanceTo( v );
+
+	// 			return pushAway( dSquared );
+
+	// 		}
+
+	// 		// this will integrate the push over all of line2
+	// 		let sol = numeric.dopri( 0, 1, coeff );
+
+	// 		return sol.y[ sol.y.length - 1 ];
+
+	// 	};
+
+	// }
+
+	/**
+	 *  Given vectors u and v, v nonzero, find a scalar x such that
+	 *  u + x*v has length dist (>= 0).
+	 *
+	 *  <p>That means solve
+	 *
+	 *     dist^2 = || u + x*v ||^2
+	 *         = ||u||^2 + 2x*u.v + x^2||v||^2
+	 *
+	 *  or
+	 *
+	 *    x^2||v||^2 + 2x*u.v + ||u||^2 - dist^2 = 0
+	 *
+	 *  Solve with quadratic formula, a = ||v||^2, b = 2*u.v, c =
+	 *  ||u||^2 - dist^2.  We want a root with c positive.
+	 */
+	static projectToDistance( u, v, dist ) {
+
+		let a = v.lengthSq();
+		let b = 2 * u.dot( v );
+		let c = u.lengthSq() - dist * dist;
+
+		let x = - b + Math.sqrt( b * b - 4 * a * c );
+		x /= 2 * a;
+
+		return x;
 
 	}
 
-	static pushFunctionPoint( pt, r1, r2 ) {
+	/**
+	 *  Return t such that ((1-t)*start + t*end).dot(normal) == c.
+	 */
+	static planeIntersectionParam( normal, c, start, end ) {
 
-		let sigma = r1 + r2;
-		let sigmaSquared = sigma * sigma;
+		let dotStart = normal.dot( start );
+		return ( c - dotStart ) / ( normal.dot( end ) - dotStart );
 
-		let pushAway = Geometry.pushAwayFunction( sigmaSquared );
+	}
 
-		return function ( line2 ) {
+	/**
+	 *  Find the area of overlap of two circles of radii r1 and r2 with
+	 *  centers distance dist apart.
+	 */
+	static overlap( r1, r2, dist ) {
 
-			if ( Geometry.pointToLineDistanceSquared( pt, line2 ) >
-				 2.5 * sigmaSquared ) {
+		// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
+		// vec2( dist, 0 ).
+		if ( r2 - dist >= r1 ) return Math.PI * r1 * r1;
+		else if ( r1 - dist >= r2 ) return Math.PI * r2 * r2;
 
-				// if it's far enough away, we don't want to bother
-				// with computing the push, but will there be
-				// differentiability problems?
+		let x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
+		if ( x < - r1 || x > r1 || ( dist - x ) < - r2 || ( dist - x ) > r2 ) return 0.0;
 
-				return 0;
+		let y = Math.sqrt( r1 * r1 - x * x );
+		let alpha = Math.acos( x / r1 );
+		let beta = Math.acos( ( dist - x ) / r2 );
 
-			}
+		return Geometry.areaAboveArc( r1, 2.0 * alpha, x, y ) +
+			Geometry.areaAboveArc( r2, 2.0 * beta, dist - x, y );
 
-			let start = line2.start;
-			let delta = new Vector3().subVectors( line2.end, start );
-			let u = new Vector3();
-			let v = new Vector3();
+	}
 
-			function coeff( t ) {
+	/**
+	 *  Given angle alpha, 0 <= alpha < 2*PI and radius r, return the area above an arc
+	 *  subtended by angle alpha.
+	 */
+	static areaAboveArc( r, alpha, x, y ) {
 
-				u.copy( delta );
-				u.multiplyScalar( t );
-				v.addvectors( start, u );
+		let sectionArea = ( alpha / 2.0 ) * r * r;
+		let triangleArea = x * y;
 
-				let dSquared = pt.distanceTo( v );
+		return sectionArea - triangleArea;
 
-				return pushAway( dSquared );
+	}
 
-			}
+	/**
+	 *  Compute what proportion of the sun is eclipsed by a planet, as
+	 *  viewed from a given point.
+	 */
+	static proportionEclipsed(
+		pos,
+		sunCenter, sunRadius,
+		planetCenter, planetRadius
+	) {
 
-			// this will integrate the push over all of line2
-			let sol = numeric.dopri( 0, 1, coeff );
+		// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
+		sunCenter.sub( pos );
+		let sunDist = sunCenter.length();
+		sunCenter.divideScalar( sunDist );
+		sunRadius /= sunDist;
 
-			return sol.y[ sol.y.length - 1 ];
+		planetCenter.sub( pos );
 
-		};
+		eclipseTmp.set( 0, 0, 0 );
+		let t = Geometry.planeIntersectionParam( sunCenter, 1.0, eclipseTmp, planetCenter );
+		// unless planet and sun are in the same direction, there can't be any eclipse.
+		if ( t < 0.0 ) return 0.0;
+
+		planetCenter.multiplyScalar( t );
+		planetRadius *= t;
+
+		let dist = eclipseTmp.subVectors( sunCenter, planetCenter ).length();
+
+		return Geometry.overlap( sunRadius, planetRadius, dist ) /
+			( Math.PI * sunRadius * sunRadius );
+
+	}
+
+	/**
+	 *  Given a disk of radius 1 centered at the origin, return y_0
+     *  where (0, y_0 ) is approximately the barycenter of the set of
+     *  points (x, y) in the disk with y >= r0, -1 <= r0 <= 1.
+	 */
+	static getDiskComScalar( r0 ) {
+
+		// Probably we should have an array[0, 200)  mapping idx to
+		// the value for idx/100 - 1.
+
+		// This is a very crude approximation - halfway between the
+		// bottom and top of the remainder of the disk.
+		return ( 1 + r0 ) / 2;
+
+	}
+
+	/**
+	 *  Find the proportion of a disk with given center and radius
+	 *  that is above a plane with the given upward-pointing normal,
+	 *  consisting of all points whose dot with the normal is c.
+     */
+	static proportionAndComAbovePlane( c, normal, center, radius, com ) {
+
+		// Distance of center above the plane - negative if below.
+		let offset = normal.dot( center ) - c;
+
+		if ( offset >= radius ) {
+
+			com.copy( center );
+			return 1.0;
+
+		} else if ( offset <= - radius ) {
+
+			com.copy( center );
+			return 0.0;
+
+		}
+		let cos_alpha = - offset / radius;
+		let alpha = Math.acos( cos_alpha );
+		let proportion = ( alpha - cos_alpha * Math.sin( alpha ) ) / Math.PI;
+		let comScalar = Geometry.getDiskComScalar( - cos_alpha );
+
+		com.copy( normal );
+		com.multiplyScalar( radius * comScalar );
+		com.add( center );
+		return proportion;
 
 	}
 

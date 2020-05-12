@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -31,29 +31,66 @@
  *  @author Doguleez / http://www.doguleez.com
  */
 
-import { MOUSE, Vector2, Vector3 } from 'three';
+import {
+	MOUSE,
+	Quaternion,
+	Raycaster,
+	Spherical,
+	Vector2,
+	Vector3,
+} from 'three';
 import Utils from '../Utils.js';
+import { ssettings } from '../SSettings.js';
 
-var CameraControl = function ( camera, renderer ) {
+//var document;
+let controlsElem = document ? document.getElementById( 'controls' ) : null;
+function inControlsElem( pageX, pageY ) {
 
-	this.camera = camera;
-	this.renderer = renderer;
-	this.enabled = true;
-	this.startX = 0;
-	this.startY = 0;
-	this.startElevation = 0;
-	this.startRotation = 0;
-	this.enabled = true;
+	if ( ! controlsElem ) return false;
+
+	let domRect = controlsElem.getBoundingClientRect();
+	let left = domRect.x || domRect.left;
+	let top = domRect.y || domRect.top;
+
+	return left <= pageX && pageX <= left + domRect.width &&
+        top <= pageY && pageY <= top + domRect.height;
+
+}
+
+var CameraControl = function ( viewer, renderer ) {
+
+	let camera = viewer.camera;
+	let enabled = true;
+	let mouse = new Vector2();
+	let startCoords = new Vector2();
+	let endCoords = new Vector2();
+	let startNCoords = new Vector2();
+	let endNCoords = new Vector2();
+	let startDir = new Vector3();
+	let endDir = new Vector3();
+	let qxyz = new Vector3();
+	let zenith = new Vector3();
+	let zenithScreen = new Vector2();
+	let cameraParentWqInverse = new Quaternion();
+	let localQ = new Quaternion();
+	let raycaster = new Raycaster();
+	let domElement = renderer.domElement;
+	let inHomePlanet = undefined;
+	let crossedBounds = true;
+	let startIntersections = undefined;
+	let endIntersections = undefined;
+	let changeRoll = false;
+
 	this.callback = null;
 	document.addEventListener( 'mousedown', mousedown, { passive: false } );
 	document.addEventListener( 'touchstart', touchstart, { passive: false } );
 
-	let _this = this;
 	this.dispose = function () {
 
 		document.removeEventListener( 'mousedown', mousedown, { passive: false } );
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		document.removeEventListener( 'mouseout', mouseup, { passive: false } );
 		document.removeEventListener( 'touchstart', touchstart, { passive: false } );
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		document.removeEventListener( 'touchend', touchend, { passive: false } );
@@ -62,40 +99,55 @@ var CameraControl = function ( camera, renderer ) {
 
 	function mousedown( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
-		event.preventDefault();
+		//event.preventDefault();
 		event.stopPropagation();
 
-		_this.startX = event.clientX;
-		_this.startY = event.clientY;
-
-		var angles = _this.startCallback();
-		_this.startElevation = angles.elevation;
-		_this.startRotation = angles.rotation;
+		startCoords.set( event.clientX, event.clientY );
+		Utils.normalizeCoords( startCoords, renderer, startNCoords );
+		changeRoll = startNCoords.y < - 0.90;
 
 		document.addEventListener( 'mousemove', mousemove, { passive: false } );
 	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
+	    document.addEventListener( 'mouseout', mouseup, { passive: false } );
+		crossedBounds = false;
+		inHomePlanet = undefined;
 
 	}
 
 	function touchstart( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 
 		switch ( event.touches.length ) {
 
 		case 1:
-			_this.startX = event.touches[ 0 ].clientX;
-			_this.startY = event.touches[ 0 ].clientY;
 
-			var angles = _this.startCallback();
-			_this.startElevation = angles.elevation;
-			_this.startRotation = angles.rotation;
+			if ( inControlsElem( event.touches[ 0 ].clientX,
+								 event.touches[ 0 ].clientY ) )
+				return;
+
+			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+			if ( spaceTravel ) {
+
+				startIntersections =
+					getIntersections( event.touches[ 0 ].clientX,
+									  event.touches[ 0 ].clientY );
+
+			}
+			startCoords.set(
+				event.touches[ 0 ].clientX,
+				event.touches[ 0 ].clientY
+			);
+			Utils.normalizeCoords( startCoords, renderer, startNCoords );
+			changeRoll = startNCoords.y < - 0.90;
 
 			document.addEventListener( 'touchmove', touchmove, { passive: false } );
 	        document.addEventListener( 'touchend', touchend, { passive: false } );
+			crossedBounds = false;
+			inHomePlanet = undefined;
 
 			break;
 
@@ -106,28 +158,219 @@ var CameraControl = function ( camera, renderer ) {
 
 	}
 
+	function getIntersections( clientX, clientY ) {
+
+		let rect = domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+		raycaster.setFromCamera( mouse, camera );
+		return raycaster.intersectObject( viewer.homePlanet.mesh );
+
+	}
+
+	function canTurn() {
+
+		// same as direction text visible
+		if ( viewer.altitude < 1.01 ) return false;
+
+		mouse.x = - 0.86;
+		mouse.y = 0.86;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = - 0.86;
+		mouse.y = - 0.86;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = 0.86;
+		mouse.y = - 0.86;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		mouse.x = 0.86;
+		mouse.y = 0.86;
+		raycaster.setFromCamera( mouse, camera );
+		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+			return true;
+
+		return false;
+
+	}
+
+	function getQuaternionFromIntersections() {
+
+		// we need to clone endPoint because we will use is as
+		// startPoint next time.
+		let startPoint = startIntersections[ 0 ].point.clone();
+		let endPoint = endIntersections[ 0 ].point.clone();
+
+		viewer.homePlanet.worldToLocal( startPoint );
+		viewer.homePlanet.worldToLocal( endPoint );
+		startPoint.normalize();
+		endPoint.normalize();
+
+		localQ.setFromUnitVectors( endPoint, startPoint );
+
+	}
+
 	function reportChange( x, y ) {
 
-		if ( _this.changeCallback ) {
+		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
 
-			var angles = _this.getAngleChange( x, y );
+			return reportChangeST( x, y );
 
-			_this.startElevation += angles.elevation;
-			_this.startElevation = Math.max( Math.min( _this.startElevation, 89 ), - 89 );
-			_this.startRotation += angles.rotation;
-			_this.startRotation %= 360;
-			_this.changeCallback( _this.startElevation, _this.startRotation );
+		} else {
+
+			return reportChangeSG( x, y );
 
 		}
 
 	}
 
+	function reportChangeST( x, y ) {
+
+		endCoords.set( x, y );
+		camera.updateWorldMatrix( true );
+
+		// This way, if off the surface, it will drag until you can
+		// see the horizon and then it will turn.
+ 		let canTurnPlanet = canTurn();
+
+		// not sure why, but it seems we need to compute both start
+		// and end intersections here
+		startIntersections = getIntersections( startCoords.x, startCoords.y );
+		endIntersections = getIntersections( endCoords.x, endCoords.y );
+		if ( canTurnPlanet &&
+			 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
+			   || ( ( inHomePlanet !== undefined ) &&
+					( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
+
+			crossedBounds = true;
+			return;
+
+		}
+
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, startCoords, startDir, startNCoords
+		);
+		cameraParentWqInverse =
+			camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
+		startDir.applyQuaternion( cameraParentWqInverse );
+
+		Utils.screenCoordsToWorldDirection(
+			camera, renderer, endCoords, endDir, endNCoords
+		);
+		endDir.applyQuaternion( cameraParentWqInverse );
+
+		localQ.setFromUnitVectors( endDir, startDir );
+
+		inHomePlanet = endIntersections.length > 0;
+		if ( inHomePlanet && canTurnPlanet && ! changeRoll ) {
+
+			getQuaternionFromIntersections();
+			let zenith1 = new Vector3();
+			viewer.getLocalZenith( zenith1 );
+
+			// Here, we are essentially finding the full rotation of
+			// the cameraGroup and tnen transferring the roll
+			// component to the camera.
+			viewer.cameraGroup.quaternion.premultiply( localQ );
+			let zenith2 = zenith1.clone();
+			zenith2.applyQuaternion( localQ );
+			let zenithSph = new Spherical().setFromVector3( zenith2 );
+
+			camera.updateWorldMatrix( true );
+			let	wq = camera.getWorldQuaternion( new Quaternion() );
+			let lat = 90 - zenithSph.phi * 180 / Math.PI;
+			let longt = zenithSph.theta * 180 / Math.PI - 90;
+			if ( longt <= - 180 ) longt += 360;
+			viewer.setLatLong( lat, longt );
+
+			camera.updateWorldMatrix( true );
+			viewer.rotateCameraByWorldQuaternion( wq );
+			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+			viewer.updatePositionAndView();
+
+			startCoords.copy( endCoords );
+			startIntersections = endIntersections;
+			return;
+
+		}
+
+		if ( changeRoll ) {
+
+			qxyz.set( localQ.x, localQ.y, localQ.z );
+			localQ.x = 0;
+			localQ.y = 0;
+
+			// increase the roll
+			let z = 4 * qxyz.length() * viewer.camera.zoom;
+			if ( startCoords.x > endCoords.x ) z *= - 1;
+
+			Utils.quaternionToDirection( camera.quaternion, qxyz );
+
+			qxyz.multiplyScalar( z );
+
+			localQ.x = qxyz.x;
+			localQ.y = qxyz.y;
+			localQ.z = qxyz.z;
+
+		}
+
+		// XXX: move this stuff into Viewer.
+		camera.quaternion.premultiply( localQ );
+		camera.quaternion.normalize();
+		viewer.computePlanetToCameraQuaternion();
+
+		startCoords.copy( endCoords );
+
+		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+		viewer.updatePositionAndView();
+
+	}
+
+	function reportChangeSG( x, y ) {
+
+		let elevation = ssettings.get( 'view', 'elevation' );
+		let rotation = ssettings.get( 'view', 'rotation' );
+
+		let angles = getAngleChange( x, y );
+		elevation += angles.elevation;
+		rotation += angles.rotation;
+
+		//elevation = Math.round( elevation * 10 ) / 10;
+		//rotation = ( Math.round( rotation * 10 ) / 10 );
+
+		elevation = Math.max( Math.min( elevation, 89 ), - 89 );
+		rotation %= 360;
+		if ( rotation > 180 ) {
+
+			rotation -= 360;
+
+		} else if ( rotation < - 180 ) {
+
+			rotation += 360;
+
+		}
+		viewer.rotateDegrees( elevation, rotation, 0 );
+
+		viewer.saveViewElements();
+
+		startCoords.x = x;
+		startCoords.y = y;
+
+	}
+
 	function mouseup( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
-		event.preventDefault();
+		//event.preventDefault();
 
 		// IE needs the parameter for remove to work.
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
@@ -137,7 +380,11 @@ var CameraControl = function ( camera, renderer ) {
 
 	function touchend( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( inControlsElem( event.changedTouches[ 0 ].clientX,
+							 event.changedTouches[ 0 ].clientY ) )
+			return;
+
+		if ( enabled === false ) return;
 
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		document.removeEventListener( 'touchend', touchend, { passive: false } );
@@ -146,27 +393,31 @@ var CameraControl = function ( camera, renderer ) {
 
 	function mousemove( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
 		event.stopPropagation();
 
-		reportChange( event.clientX, event.clientY );
+		if ( ! crossedBounds )
+			reportChange( event.clientX, event.clientY );
 
 	}
 
 	function touchmove( event ) {
 
-		if ( _this.enabled === false ) return;
+		if ( enabled === false ) return;
 
 		switch ( event.touches.length ) {
 
 		case 1:
+			if ( inControlsElem( event.touches[ 0 ].clientX,
+								 event.touches[ 0 ].clientY ) )
+				return;
 			event.preventDefault();
-			//event.stopPropagation();
 
-			reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
+			if ( ! crossedBounds )
+				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 			break;
 
 		default:
@@ -176,9 +427,42 @@ var CameraControl = function ( camera, renderer ) {
 
 	}
 
+	function getAngleChange( currX, currY ) {
+
+		// we have camera helper *object* because we need to find its
+		// screen position as the zenith. (Prob. not necessary.)
+		//viewer.camera.helper.position.copy( viewer.camera.position );
+
+		// helper is positioned high up directly over the camera, approximates the zenith
+		// viewer.camera.helper.position.multiplyScalar( 10000 );
+		Utils.toScreenPosition(
+			viewer.camera.helper, viewer.camera, renderer,
+			zenith, zenithScreen
+		);
+		let factor = viewer.camera.rotation.x > 0 ? - 1 : 1;
+
+		let height = renderer.domElement.height * viewer.camera.zoom;
+
+		let deltaAngle = {
+			elevation: ( currY - startCoords.y ) * viewer.camera.fov / height,
+			rotation: - ( currX - startCoords.x ) * viewer.camera.fov / height,
+		};
+		if ( zenithScreen !== null &&
+			 zenithScreen.y > ( currY + startCoords.y ) / 2 ) {
+
+			factor *= - 1;
+
+		}
+
+		deltaAngle.rotation *= factor;
+
+		return deltaAngle;
+
+	}
+
 	this.disable = function () {
 
-		this.enabled = false;
+		enabled = false;
 		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
 		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
@@ -188,44 +472,9 @@ var CameraControl = function ( camera, renderer ) {
 
 	this.enable = function () {
 
-		this.enabled = true;
+		enabled = true;
 
 	};
-
-};
-
-let vtmp = new Vector3();
-let v2tmp = new Vector2();
-
-CameraControl.prototype.getAngleChange = function ( currX, currY ) {
-
-	// we have camera helper *object* because we need to find its
-	// screen position
-	this.camera.helper.position.copy( this.camera.position );
-
-	// point far up directly over the camera, approximates the zenith
-	this.camera.helper.position.multiplyScalar( 10000 );
-	Utils.toScreenPosition( this.camera.helper, this.camera, this.renderer, vtmp, v2tmp );
-	let factor = this.camera.rotation.x > 0 ? 1 : - 1;
-
-	let height = this.renderer.domElement.height * this.camera.zoom;
-
-	let deltaAngle = {
-		elevation: ( currY - this.startY ) * this.camera.fov / height,
-		rotation: - ( currX - this.startX ) * this.camera.fov / height,
-	};
-	if ( v2tmp !== null &&
-		 v2tmp.y > ( currY + this.startY ) / 2 ) {
-
-		factor *= - 1;
-
-	}
-
-	deltaAngle.rotation *= factor;
-	this.startX = currX;
-	this.startY = currY;
-
-	return deltaAngle;
 
 };
 

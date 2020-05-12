@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -34,9 +34,10 @@ import {
 	Vector3,
 } from 'three';
 
+import { ssettings, } from './SSettings.js';
 import Text from './Text.js';
 import Geometry from './Geometry.js';
-import { colors } from './constellations.js';
+import { distance } from './Star.js';
 
 let log2 = Math.log2;
 if ( ! log2 ) {
@@ -50,14 +51,49 @@ if ( ! log2 ) {
 
 }
 
+// From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/
+// but with the orange more orange, sky blue lighter.
+const colorBlindFriendlyColors = [
+
+	'rgb(0,114,178)', // blue
+	'rgb(230,100,0)', // orange
+	'rgb(96,190,243)', // sky blue
+	'rgb(204,121,167)', // reddish purple
+	'rgb(240,228,66)', // yellow
+	'rgb(0,158,115)', // bluish green
+	'green', // for planets
+	'grey', // for stars without constellation
+
+];
+
+const naturalColors = [
+
+	'hsl(0,100%,54%)',
+	'hsl(60,100%,52%)',
+	'hsl(105,100%,52%)',
+	'hsl(180,100%,52%)',
+	'hsl(230,100%,60%)',
+	'hsl(285,100%,60%)',
+	'green', // green for planets
+	'grey', // for stars without constellation
+
+];
+
+let colors = naturalColors;
+const planetColorCode = colors.length - 2;
+const noConstellationColorCode = colors.length - 1;
+
 let v3tmp = new Vector3();
 
 let stringAscends = Text.stringAscends;
 let stringDescends = Text.stringDescends;
 
-let fontFactor = 16.0;
+// A number to reduce font points to our dimensions; not sure
+// what it really should be.  A bigger number makes the text clearer,
+// but 2 seems to be enough.
+let fontFactor = 2;
 let baseOpacity = 0.9;
-let baseFontSize = 24;
+let baseFontSize = 18;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
 function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData ) {
@@ -71,20 +107,21 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData
 	//color.multiplyScalar( opacity );
 
 	let textureData = getTextureData( labels, fontFactor * fontSize, fontData, opacity, colorIndex );
-	let texture = textureData.texture;
+	// let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
-	let width = textureData.width;
-	let height = textureData.height;
-	//if ( ! width || ! height ) {
+	let width = textureData.width / fontFactor;
+	let height = textureData.height / fontFactor;
 
-	//console.log( 'textureData height ' + height + ', width ' + width );
+	// textureData.width, height and texture.image.width, height turn
+	// out to be the same, up to a fraction.  But, when loaded, the texture
+	// dimensions will be rounded down to a power of two, so maybe we
+	// should use those as width and height.
 
-	//}
-	mesh.radius = Math.sqrt( width * width + height * height ) / ( 2 * fontFactor );
+	mesh.radius = Math.sqrt( width * width + height * height ) / 2;
 	mesh.width = width;
 	mesh.height = height;
-	mesh.scale.set( texture.image.width / fontFactor, texture.image.height / fontFactor, 1 );
+	mesh.scale.set( width, height, 1 );
 	mesh.scaleFactor = 1;
 
 	return mesh;
@@ -240,6 +277,10 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		// when it is above or below.
 		let htOffset = ( canvas.height - height ); // / 2;
 
+		// Debugging
+		// context.fillStyle = 'rgb( 80, 80, 80 )';
+		// context.fillRect( 0, 0, canvas.width, canvas.height );
+
 		// font has to be repeated for some reason
 		context.font = font;
 		context.textAlign = 'center';
@@ -302,17 +343,27 @@ class StarLabel {
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
 		this.label = label;
-		this.isCircle = label.length <= 2;
+		this.isCircle = label.length <= 1 ||
+			( label.length == 2 && Text.isSuperOrSub( label.charAt( 1 ) ) );
 		this.scaleFactor = 1.0;
 
 		if ( labelData ) {
 
-			let vtr = labelData.vtr;
-			this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
-			let orthogVtr = labelData.orthogVtr;
-			this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+			if ( labelData.vtr ) {
 
-			this.minZoom = labelData.minZoom;
+				let vtr = labelData.vtr;
+				this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
+				// labelData.orthogVtr is just an object, not a Vector3.
+				let orthogVtr = labelData.orthogVtr;
+				this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+
+				this.minZoom = labelData.minZoom * 1.00;
+
+			} else {
+
+				this.angle = labelData.angle;
+
+			}
 
 		}
 		this.setScaleFactor( StarLabel.baseStarScaleFactor );
@@ -420,18 +471,22 @@ class StarLabel {
 		let tmp2 = new Vector3().copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
 		p1.addVectors( tmp1, tmp2 );
 		p1.add( center );
+		this.labelMesh.localToWorld( p1 );
 
 		tmp2.multiplyScalar( - 1 );
 		p2.addVectors( tmp1, tmp2 );
 		p2.add( center );
+		this.labelMesh.localToWorld( p2 );
 
 		tmp1.multiplyScalar( - 1 );
 		p3.addVectors( tmp1, tmp2 );
 		p3.add( center );
+		this.labelMesh.localToWorld( p2 );
 
 		tmp2.multiplyScalar( - 1 );
 		p4.addVectors( tmp1, tmp2 );
 		p4.add( center );
+		this.labelMesh.localToWorld( p4 );
 
 	}
 
@@ -491,6 +546,8 @@ class StarLabel {
 	localizeVector( p, q ) {
 
 		let p_rel = new Vector3().copy( p );
+		this.labelMesh.worldToLocal( p_rel );
+
 		p_rel.sub( this.labelMesh.position );
 
 		q = q || new Vector2();
@@ -532,7 +589,9 @@ class StarLabel {
 
 	lookAt( lookAtPos, up ) {
 
-		if ( ! this.isCircle ) {
+		// XXX: Need to do something to make sure that this.vtr and this.orthogVtr
+		// are defined at this point.
+		if ( ! this.isCircle && this.orthogVtr ) {
 
 			// long short name
 			this.labelMesh.up.copy( this.orthogVtr );
@@ -594,7 +653,54 @@ class StarLabel {
 
 	}
 
+	static setColorScheme( cbFriendly ) {
+
+		// If scheme changes, need to go through the textureCache and
+		// change the color of each material in each textureData object.
+		let changed = false;
+
+		if ( cbFriendly && colors !== colorBlindFriendlyColors ) {
+
+			colors = colorBlindFriendlyColors;
+			changed = true;
+
+		} else if ( ! cbFriendly && colors === colorBlindFriendlyColors ) {
+
+			colors = naturalColors;
+			changed = true;
+
+		}
+
+		if ( changed ) {
+
+			for ( let key in textureCache ) {
+
+				if ( textureCache.hasOwnProperty( key ) ) {
+
+					let textureData = textureCache[ key ];
+					for ( let idx = 0; idx < colors.length; idx ++ ) {
+
+						let material = textureData.materials[ idx ];
+						if ( material ) {
+
+							material.color.set( colors[ idx ] );
+
+						}
+
+					}
+
+				}
+
+			}
+			ssettings.set( 'decoration', 'colorblind', colors === colorBlindFriendlyColors );
+
+		}
+
+	}
+
 }
+StarLabel.baseStarScaleFactor = distance / 1000;
+
 
 export default StarLabel;
-export { createLabelPlane };
+export { createLabelPlane, planetColorCode, noConstellationColorCode };

@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -119,7 +119,7 @@ class Text {
 	static charAscends( ch ) {
 
 		// List only chars that can occur in a single-char string.
-		return ( //( 'A' <= ch && ch <= 'Z' ) ||
+		return ( ( 'A' <= ch && ch <= 'Z' ) ||
 			( '0' <= ch && ch <= '9' ) ||
 				ch === greekAlpha.beta || ch === greekAlpha.delta ||
 				ch === greekAlpha.zeta || ch === greekAlpha.theta ||
@@ -221,6 +221,18 @@ class Text {
 			return superscripts[ '4' ] <= ch && ch <= superscripts[ '9' ];
 
 		}
+
+	}
+
+	static isSubscript( ch ) {
+
+		return subscripts[ '0' ] <= ch && ch <= subscripts[ '9' ];
+
+	}
+
+	static isSuperOrSub( ch ) {
+
+		return Text.isSuperscript( ch ) || Text.isSubscript( ch );
 
 	}
 

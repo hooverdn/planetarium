@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -24,17 +24,35 @@
 
 
 import {
+	Euler,
 	Group,
 	PerspectiveCamera,
+	Spherical,
+	Quaternion,
+	Vector3,
 } from 'three';
 
 import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
+import { time } from './SettingsControl.js';
 import { planets } from './DecoratedPlanet.js';
+import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
 
 let viewer;
-//let camera;
+let euler = new Euler( 0, 0, 0, 'YXZ' );
+let wEuler = new Euler( 0, 0, 0, 'YXZ' );
+let spherical = new Spherical();
+
+let MIN_ALT = 1.00001;
+let MIN_LAT = - 89.99999;
+let MAX_LAT = 89.99999;
+
+function modLat( lat ) {
+
+	return Math.min( MAX_LAT, Math.max( MIN_LAT, lat ) );
+
+}
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -45,17 +63,20 @@ class Viewer {
 
 	constructor( near, far, isMobile ) {
 
-		this.degreesPerPixel = ( isMobile ? 45 : 60 ) / 1000;
+		this.degreesPerPixel = ( isMobile ? 45 : 56 ) / 1000;
+		//this.degreesPerPixel = 55 / 1000;
 
 
 		const fov = this.degreesPerPixel * window.innerHeight;
 		const aspect = window.innerWidth / window.innerHeight;
 		this.camera = new PerspectiveCamera( fov, aspect, near, far );
 
-		// CameraControl needs this helper
+		// CameraControl uses this helper to determine the screen
+		// coordinates of the zenith in stargazer mode.
 		var cameraHelper = new THREE.Object3D();
 		cameraHelper.visible = false;
 		this.camera.helper = cameraHelper;
+		cameraHelper.position.set( 0, 10000, 0 ); // high above the camera
 
 		// We get snapback problems dragging the view if we don't put the
 		// camera up a bit (!?)
@@ -64,11 +85,41 @@ class Viewer {
 		this.cameraGroup = new Group();
 		this.cameraGroup.name = 'cameraGroup';
 		this.cameraInnerGroup = new Group();
+		this.cameraInnerGroup.name = 'cameraInnerGroup';
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
+		this.setDirectionTextVisible();
 
 		this.isMobile = isMobile;
+
+		let obj = ssettings.get( 'view', 'cwq' );
+		this.cameraWorldQuaternion = new Quaternion();
+		if ( typeof obj === 'object' ) {
+
+			this.cameraWorldQuaternion.set( obj.x, obj.y, obj.z, obj.w );
+
+		}
+
+		obj = ssettings.get( 'view', 'pcq' );
+		this.planetCameraQuaternion = new Quaternion();
+		if ( typeof obj === 'object' ) {
+
+			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
+
+		}
+		this.latitude = modLat( ssettings.get( 'location', 'latitude' ) );
+		this.longitude = ssettings.get( 'location', 'longitude' );
+		this.altitude = ssettings.get( 'location', 'altitude' );
+		this.worldZenith = new Vector3();
+
+		let scope = this;
+
+		ssettings.addListener( 'view', 'tracking', function ( e ) {
+
+			scope.setTracking( e );
+
+		} );
 
 	}
 
@@ -79,7 +130,6 @@ class Viewer {
 			viewer = new Viewer( near, far, isMobile );
 
 		}
-		//camera = viewer.camera;
 		return viewer;
 
 	}
@@ -99,11 +149,260 @@ class Viewer {
 	setZoom( zoom ) {
 
 		this.camera.zoom = zoom;
+		this.updateProjectionMatrix();
+		ssettings.set( 'view', 'zoom', zoom );
+
+		if ( this.viewListener ) this.viewListener();
 		return zoom;
 
 	}
 
+	saveHomePlanetRotation() {
+
+		this.homePlanetRotation =
+			this.homePlanet.getRotationDegrees( time.currentTime );
+		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
+
+		return this.homePlanetRotation;
+
+	}
+
+	getWorldZenith() {
+
+		this.getLocalZenith( this.worldZenith );
+
+		Utils.localDirectionToWorld( this.cameraGroup, this.worldZenith );
+
+		return this.worldZenith;
+
+	}
+
+	getLocalZenith( zenith ) {
+
+		let lat = ssettings.get( 'location', 'latitude' );
+		let longt = ssettings.get( 'location', 'longitude' );
+
+		zenith.setFromSpherical(
+			spherical.set(
+				1,
+				Math.PI / 2 - Utils.radians( lat ),
+				Utils.radians( longt ) + Math.PI / 2
+			)
+		);
+
+		return zenith;
+
+	}
+
+	setLatLongFromWorldZenith() {
+
+		let up = this.worldZenith.clone();
+		Utils.worldDirectionToLocal( this.cameraGroup, up );
+		this.setLatLongFromLocalZenith( up );
+
+	}
+
+	setLatLongFromLocalZenith( up ) {
+
+		let spherical = new Spherical().setFromVector3( up );
+		let lat = 90 - Utils.degrees( spherical.phi );
+		let longt = Utils.degrees( spherical.theta ) - 90;
+
+		if ( longt > 180 ) longt -= 360;
+		if ( longt < - 180 ) longt += 360;
+
+		this.setLatLong( lat, longt, false );
+
+	}
+
+	computePlanetToCameraQuaternion() {
+
+		if ( ! this.trackedPlanet ) return undefined;
+
+		if ( this.planetCameraQuaternion === undefined ) {
+
+			this.planetCameraQuaternion = new Quaternion();
+
+		}
+
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		this.trackedPlanet.updateWorldMatrix( true );
+
+		let planetWQ = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
+
+		this.planetCameraQuaternion.multiplyQuaternions(
+			planetWQ.conjugate(),
+			this.cameraWorldQuaternion
+		);
+
+		return this.planetCameraQuaternion.normalize();
+
+	}
+
+	savePlanetCameraQuaternion() {
+
+		let q = this.planetCameraQuaternion;
+		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
+
+	}
+
+	// The arguments are a hack so that when elevation is +- 90d and
+	// roll and rotation are the same, changes to roll on the control
+	// panel end up changing the roll and not the rotation.
+	// But updates are still changing it.
+	saveViewElements( elevationR, rotationR, rollR ) {
+
+		let mode = ssettings.get( 'general', 'mode' );
+
+		if ( elevationR !== undefined ) {
+
+			euler.x = elevationR;
+			euler.y = rotationR;
+			euler.z = rollR;
+
+		} else {
+
+			euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
+
+		}
+		let elevation = Utils.degrees( euler.x );
+		let rotation = Utils.degrees( euler.y );
+		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
+
+		if ( elevation > 90 ) elevation -= 180;
+		else if ( elevation < - 90 ) elevation += 180;
+		if ( rotation > 180 ) rotation -= 360;
+		else if ( rotation < - 180 ) rotation += 360;
+
+		if ( mode === 'st' && Math.abs( elevation ) > 89.8 && roll === 0 ) {
+
+			// A hack to prevent roll from getting lumped into
+			// rotation in gimbal lock situation.
+			// A better solution would be to make set from quaternion
+			// give the closest solution to the old rotation.
+			let oldRotation = ssettings.get( 'view', 'rotation' );
+			roll = rotation - oldRotation;
+			rotation = oldRotation;
+
+		}
+
+		ssettings.set( 'view', 'elevation', elevation );
+		ssettings.set( 'view', 'rotation', rotation );
+		ssettings.set( 'view', 'roll', roll );
+
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+
+		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
+		if ( ra < 0 ) ra += 360;
+		if ( ra > 360 ) ra -= 360;
+		let decl = Utils.degrees( wEuler.x );
+		if ( decl < - 90 ) decl += 180;
+		if ( decl > 90 ) decl -= 180;
+
+		ssettings.set( 'view', 'declination', decl );
+		ssettings.set( 'view', 'rt_ascension', ra );
+
+		ssettings.set(
+			'view', 'cwq',
+			Utils.quaternionToObject( this.cameraWorldQuaternion )
+		);
+
+		if ( this.trackedPlanet ) this.savePlanetCameraQuaternion();
+
+		if ( this.viewListener ) this.viewListener();
+
+	}
+
+	/**
+	 *  Set home planet at start.  Current
+	 *  <code>this.homePlanet</code> must be undefined.
+	 */
+	setInitialHomePlanet( planetName ) {
+
+		this.homePlanet = planets[ planetName ] || planets.earth;
+		this.homePlanet.group.add( this.cameraGroup );
+
+		// planet magnification stuff
+		this.homePlanet.updateRadius();
+
+		switch ( this.homePlanet.name ) {
+
+		case 'Earth':
+			planets.moon.updateRadius();
+			break;
+
+		case 'Moon':
+			planets.earth.updateRadius();
+			break;
+
+		default:
+			break;
+
+		}
+
+		// set lat long
+		this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
+
+		if ( this.homePlanetRotation === 0 ) {
+
+			this.saveHomePlanetRotation();
+
+		}
+
+		this.setCameraPosition();
+
+		// set elev and rotation
+		let tracking = ssettings.get( 'view', 'tracking' );
+		this.trackedPlanet = undefined;
+
+		switch ( tracking ) {
+
+		case '':
+		case 'none':
+			this.rotateDegrees(
+				ssettings.get( 'view', 'elevation' ),
+				ssettings.get( 'view', 'rotation' ),
+				ssettings.get( 'view', 'roll' )
+			);
+			break;
+
+		case 'point':
+			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+			break;
+
+		default:
+
+			this.trackedPlanet = planets[ tracking ];
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
+			this.computePlanetToCameraQuaternion();
+			break;
+
+		}
+		this.updatePositionAndView();
+
+	}
+
+	/**
+	 *
+	 */
 	setHomePlanet( planetName ) {
+
+		if ( this.homePlanet === undefined ) {
+
+			this.setInitialHomePlanet( planetName );
+			return;
+
+		}
+		this.camera.updateWorldMatrix( true );
+		this.getWorldZenith();
+		// should be unnecessary - cameraWQ should always be up-to-date
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		let planet = planets[ planetName ];
 		planet = planet || planets.earth;
@@ -128,53 +427,218 @@ class Viewer {
 		}
 
 		planet.group.add( this.cameraGroup );
-		this.setAltitude( ssettings.get( 'location', 'altitude' ) );
-		planet.group.updateMatrixWorld();
-		if ( oldHomePlanet ) {
+		//planet.group.updateMatrixWorld();
 
-			oldHomePlanet.updateRadius();
-			switch ( oldHomePlanet.name ) {
+		oldHomePlanet.updateRadius();
+		switch ( oldHomePlanet.name ) {
 
-			case 'Earth':
-				planets.moon.updateRadius();
-				break;
+		case 'Earth':
+			planets.moon.updateRadius();
+			break;
 
-			case 'Moon':
-				planets.earth.updateRadius();
-				break;
+		case 'Moon':
+			planets.earth.updateRadius();
+			break;
 
-			default:
-				break;
+		default:
+			break;
+
+		}
+
+		this.setLatLongFromWorldZenith();
+		this.setCameraPosition();
+
+		this.camera.updateWorldMatrix( true );
+		let tracking = ssettings.get( 'view', 'tracking' );
+
+		switch ( tracking ) {
+
+		case 'none':
+		case 'point':
+			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+			break;
+
+		default:
+			// 'planet'
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		this.saveHomePlanetRotation();
+		this.updatePositionAndView();
+		//this.setCameraPosition();
+		this.camera.updateProjectionMatrix();
+		this.camera.updateWorldMatrix( true );
+		LabelManager.getLabelManager().updateDisplay( false, true );
+
+	}
+
+	addViewListener( listener ) {
+
+		this.viewListener = listener;
+
+	}
+
+	rotateCameraByQuaternion( localQ ) {
+
+		this.camera.quaternion.multiply( localQ );
+
+		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
+
+		}
+
+	}
+
+	rotateCameraByWorldQuaternion( worldQ ) {
+
+		let localQ = new Quaternion();
+		Utils.worldQuaternionToLocal( this.camera, worldQ, localQ );
+		this.rotateCameraByQuaternion( localQ );
+
+	}
+
+	setTracking( tracking ) {
+
+		switch ( tracking ) {
+
+		case 'none':
+		case 'point':
+			this.trackedPlanet = undefined;
+			break;
+
+		default:
+			this.trackedPlanet = planets[ tracking ];
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+	}
+
+	updatePositionAndView() {
+
+		// Location and view direction are in terms that don't make
+		// sense without a home planet.
+		if ( ! this.homePlanet ) return;
+
+		this.camera.updateWorldMatrix( true );
+
+		// Difference between tracking a point and not tracking will
+		// be slight, but real, if position is floating.
+		let tracking = ssettings.get( 'view', 'tracking' );
+		switch ( tracking ) {
+
+		case 'none':
+			break;
+
+		case 'point':
+			if ( this.cameraWorldQuaternion ) {
+
+				this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+
+			}
+			break;
+
+		default:
+
+			// Define new direction of view so quaternion between it
+			// and direction to planet is the came as old direction of
+			// view and old position of planet.
+
+			// We need to record that when we enter tracking state.
+
+			if ( this.homePlanet && this.trackedPlanet ) {
+
+				this.trackedPlanet.updateWorldMatrix( true );
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
 
 			}
 
 		}
-		this.setCameraPosition();
-		this.camera.updateProjectionMatrix();
+		this.saveViewElements();
 
 	}
 
-	setLatLong( latitude, longitude ) {
+	rotateCameraByPlanetQuaternion( planet, postQ ) {
 
-		Utils.setLatLong( this.cameraGroup, latitude, longitude );
+		planet = planet || this.trackedPlanet;
+		let planetWQ =
+			this.getQuaternionToPlanet( planet, new Quaternion() );
 
-	}
+		if ( postQ ) {
 
-	rotate( elevation, rotation ) {
+			planetWQ.multiply( postQ );
 
-		Utils.rotate( this.camera, elevation, rotation );
-
-	}
-
-	rotateDegrees( elevation, rotation ) {
-
-		this.rotate( Utils.radians( elevation ), Utils.radians( rotation ) );
+		}
+		this.rotateCameraByWorldQuaternion( planetWQ );
+		this.camera.quaternion.normalize();
 
 	}
 
-	updateProjectionMatrix() {
+	getQuaternionToPlanet( planet, planetWQ ) {
 
-		this.camera.updateProjectionMatrix();
+		// Is there a more quaternion-ly way to do this?
+		// Without directions and trigonometry, that is.
+
+		planetWQ = planetWQ || new Quaternion();
+		let planetWDir = this.getDirectionToPlanet( planet, new Vector3() );
+
+		// I don't understand why it is just zaxis here.
+		// Multiply by "-1" because in default position the camera looks
+		// toward the negative z-axis.
+		let cameraWDir = Utils.zaxis.clone().multiplyScalar( - 1 );
+
+		planetWQ.setFromUnitVectors( cameraWDir, planetWDir );
+
+		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
+
+			// rotate so the planet's north pole points "up" on the screen
+			let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
+			let planetPole = new Vector3().setFromSpherical( planet.northPole );
+			planetPole.projectOnPlane( planetWDir ).normalize();
+			let poleQ = new Quaternion().setFromUnitVectors( yaxis, planetPole );
+			planetWQ.premultiply( poleQ );
+
+		}
+		return planetWQ;
+
+	}
+
+	getDirectionToPlanet( planet, direction ) {
+
+		direction = direction || new Vector3();
+		let planetPos = planet.getWorldPosition( new Vector3() );
+		let cameraWorld = this.camera.getWorldPosition( new Vector3() );
+		direction.subVectors( planetPos, cameraWorld ).normalize();
+
+		return direction;
+
+	}
+
+	viewPlanet( planetName ) {
+
+		// If we don't have a home planet yet, we can't find direction
+		// to a planet in terms of elevation and rotation.
+		if ( ! this.homePlanet ) return;
+
+		let planet = planets[ planetName ];
+		if ( planet ) {
+
+			this.rotateCameraByPlanetQuaternion( planet );
+			this.computePlanetToCameraQuaternion();
+
+			this.saveViewElements();
+
+		}
 
 	}
 
@@ -185,25 +649,137 @@ class Viewer {
      */
 	setCameraPosition() {
 
-		this.setLatLong(
-			ssettings.get( 'location', 'latitude' ),
-			ssettings.get( 'location', 'longitude' )
-		);
-		this.setAltitude( ssettings.get( 'location', 'altitude' ) );
-
-	}
-
-	setAltitude( alt ) {
-
+		Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
 		if ( this.homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				alt * this.homePlanet.eqRadius * 1.001,
+				Math.max( this.altitude, MIN_ALT ) *
+					this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
+			this.camera.updateWorldMatrix( true );
+			// If we do the following during setInitialHomePlanet, we
+			// end up with 0 for elevation, rotation, and roll.
+			//this.updatePositionAndView();
 
 		}
+
+	}
+
+	setAltitude( altitude ) {
+
+		this.altitude = altitude;
+		// Catch render triggered by setting altitude.
+		this.setDirectionTextVisible();
+		ssettings.set( 'location', 'altitude', altitude );
+		if ( this.homePlanet ) {
+
+			this.cameraInnerGroup.position.set(
+				0,
+				Math.max( altitude, MIN_ALT ) * this.homePlanet.radiusAtLatitude( this.latitude ),
+				0
+			);
+			this.computePlanetToCameraQuaternion();
+			this.updatePositionAndView();
+			if ( this.viewListener ) this.viewListener();
+
+		}
+
+	}
+
+	timeUpdate() {
+
+		if ( this.homePlanet ) {
+
+			let oldRotation = this.homePlanetRotation;
+
+			// sets this.homePlanetRotation
+			this.saveHomePlanetRotation();
+
+			if ( ssettings.get( 'location', 'float' ) ) {
+
+				let delta = this.homePlanetRotation - oldRotation;
+
+				if ( delta !== 0 ) {
+
+					this.longitude -= delta;
+					if ( this.longitude > 180 ) this.longitude -= 360;
+					else if ( this.longitude < - 180 ) this.longitude += 360;
+
+					ssettings.set( 'location', 'longitude', this.longitude );
+
+				}
+
+			}
+			this.setCameraPosition();
+
+		}
+
+		this.camera.updateWorldMatrix( true );
+		this.updatePositionAndView();
+
+	}
+
+	setLatLong( latitude, longitude, computeQ ) {
+
+		this.latitude = modLat( latitude );
+		this.longitude = longitude;
+
+		ssettings.set( 'location', 'latitude', latitude );
+		ssettings.set( 'location', 'longitude', longitude );
+		this.setCameraPosition();
+		this.camera.updateWorldMatrix( true );
+		if ( computeQ !== false ) {
+
+			// Need to do this to avoid jerk on next update,
+			// but not when setting home planet.
+			//this.computePlanetToCameraQuaternion();
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			this.updatePositionAndView();
+
+		}
+		// causes view to move when changing planets.
+		if ( this.viewListener ) this.viewListener();
+
+	}
+
+	rotate( elevation, rotation, roll ) {
+
+		Utils.rotate( this.camera, elevation, rotation, roll );
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		this.computePlanetToCameraQuaternion();
+
+		this.saveViewElements( elevation, rotation, roll );
+
+	}
+
+	rotateDegrees( elevation, rotation, roll ) {
+
+		this.rotate(
+			Utils.radians( elevation ),
+			Utils.radians( rotation ),
+			Utils.radians( roll )
+		);
+
+	}
+
+	rotateEquatorial( ra, decl ) {
+
+		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		wEuler.x = Utils.radians( decl );
+		wEuler.y = Utils.radians( ra - 90 );
+		this.cameraWorldQuaternion.setFromEuler( wEuler );
+		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+		this.computePlanetToCameraQuaternion();
+		this.saveViewElements();
+
+	}
+
+	updateProjectionMatrix() {
+
+		this.camera.updateProjectionMatrix();
 
 	}
 
@@ -217,21 +793,6 @@ class Viewer {
 
 		let sqrt2 = Math.sqrt( 2 );
 
-		// Zenith marker
-		// var tgPlus = new THREE.TextGeometry( '+', {
-		//     font: font,
-		//     size: 0.15,
-		//     height: 0.1,
-		// });
-		// var tmPlus = new THREE.Mesh(tgPlus, material);
-		// var bBox = new THREE.Box3().setFromObject( tmPlus );
-		// console.log( 'zenith bbox ' + JSON.stringify( bBox ) );
-		// tmPlus.position.x = - 0.5 * ( bBox.max.x - bBox.min.x );
-		// tmPlus.position.y = 5;
-		// tmPlus.position.z = - 0.5 * ( bBox.max.z - bBox.min.z );
-		// tmPlus.lookAt(camera.position);
-		// cameraInnerGroup.add(tmPlus);
-
 		var tgE = new THREE.TextGeometry( 'E', {
 			font: font,
 			size: 0.001,
@@ -239,7 +800,7 @@ class Viewer {
 		} );
 		var tmE = new THREE.Mesh( tgE, material );
 		tmE.position.x = - 0.00035 * unit;
-		tmE.position.y = 0;
+		tmE.position.y = 0.001 * unit;
 		tmE.position.z = - 0.05 * unit;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		this.cameraInnerGroup.add( tmE );
@@ -250,32 +811,34 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmNE = new THREE.Mesh( tgNE, material );
-		tmNE.position.x = - 0.05 * unit / sqrt2;
-		tmNE.position.y = 0;
+		// for tmNE, tmNW, tmSE, tmSW, we should probably adjust x and
+		// z together
+		tmNE.position.x = - 0.0515 * unit / sqrt2;
+		tmNE.position.y = - 0.00 * unit;
 		tmNE.position.z = - 0.05 * unit / sqrt2;
 		tmNE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNE );
 
 		var tgN = new THREE.TextGeometry( 'N', {
 			font: font,
-			size: 0.001 * unit,
+			size: 0.001,
 			height: 0.001 * unit,
 		} );
 		var tmN = new THREE.Mesh( tgN, material );
 		tmN.position.x = - 0.05 * unit;
-		tmN.position.y = 0;
+		tmN.position.y = - 0.00 * unit;
 		tmN.position.z = 0.0004 * unit;
 		tmN.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmN );
 
 		var tgNW = new THREE.TextGeometry( 'NW', {
 			font: font,
-			size: 0.001 * unit,
+			size: 0.001,
 			height: 0.001 * unit,
 		} );
 		var tmNW = new THREE.Mesh( tgNW, material );
-		tmNW.position.x = - 0.05 * unit / sqrt2;
-		tmNW.position.y = 0;
+		tmNW.position.x = - 0.0477 * unit / sqrt2;
+		tmNW.position.y = - 0.00 * unit;
 		tmNW.position.z = 0.05 * unit / sqrt2;
 		tmNW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNW );
@@ -286,8 +849,8 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmW = new THREE.Mesh( tgW, material );
-		tmW.position.x = 0.00055 * unit;
-		tmW.position.y = 0;
+		tmW.position.x = 0.0007 * unit;
+		tmW.position.y = - 0.00 * unit;
 		tmW.position.z = 0.05 * unit;
 		tmW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmW );
@@ -298,8 +861,8 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmSW = new THREE.Mesh( tgSW, material );
-		tmSW.position.x = 0.05 * unit / sqrt2;
-		tmSW.position.y = 0;
+		tmSW.position.x = 0.05215 * unit / sqrt2;
+		tmSW.position.y = - 0.00 * unit;
 		tmSW.position.z = 0.05 * unit / sqrt2;
 		tmSW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSW );
@@ -311,7 +874,7 @@ class Viewer {
 		} );
 		var tmS = new THREE.Mesh( tgS, material );
 		tmS.position.x = 0.05 * unit;
-		tmS.position.y = 0;
+		tmS.position.y = - 0.00 * unit;
 		tmS.position.z = - 0.0003 * unit;
 		tmS.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmS );
@@ -322,8 +885,8 @@ class Viewer {
 			height: 0.001,
 		} );
 		var tmSE = new THREE.Mesh( tgSE, material );
-		tmSE.position.x = 0.05 * unit / sqrt2;
-		tmSE.position.y = 0;
+		tmSE.position.x = 0.0479 * unit / sqrt2;
+		tmSE.position.y = - 0.00 * unit;
 		tmSE.position.z = - 0.05 * unit / sqrt2;
 		tmSE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSE );
@@ -335,11 +898,20 @@ class Viewer {
 				height: 0.0003,
 			} );
 		var nameMesh = new THREE.Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.0022;
-		nameMesh.position.y = - 0.0015;
-		nameMesh.position.z = - 0.05;
+		nameMesh.position.x = - 0.0024 * unit;
+		nameMesh.position.y = - 0.0002 * unit;
+		nameMesh.position.z = - 0.05 * unit;
 		nameMesh.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( nameMesh );
+
+	}
+
+	setDirectionTextVisible( visible ) {
+
+		visible =
+			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
+		this.cameraInnerGroup.visible = visible && this.altitude < 1.1;
+		ssettings.set( 'decoration', 'directions', visible );
 
 	}
 
@@ -348,10 +920,11 @@ class Viewer {
 		// In the mobile case, assume this is a change from portrait
 		// to landscape or vice-versa.
 		// Change fov to reflect the change in vertical dimension.
-		this.camera.fov = this.degreesPerPixel * window.innerHeight;
-		console.log( 'changed fov ' + this.camera.fov );
+		const aspect = window.innerWidth / window.innerHeight;
 
-		this.camera.aspect = window.innerWidth / window.innerHeight;
+		// XXX: camera.fov is read-only
+		//this.camera.fov = fov;
+		this.camera.aspect = aspect;
 		this.camera.updateProjectionMatrix();
 
 	}

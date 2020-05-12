@@ -4,13 +4,11 @@ import uglify from 'rollup-plugin-uglify';
 import cleanup from 'rollup-plugin-cleanup';
 
 export default {
-	external: [ 'three', 'Detector', 'numericjs' ],
+	external: [ 'three' ],
 	globals: {
 		'three': 'THREE',
-		'Detector': 'Detector',
-		'numericjs': 'numeric',
 	},
-	input: 'src/js/planetarium.js',
+	input: 'src/js/onload.js',
 	output: [
 		{
 			format: 'umd',
@@ -26,6 +24,7 @@ export default {
 		eslint({
 			exclude: [
 				'src/styles/**',
+				'node_modules/**',
 			]
 		}),
 		babel({

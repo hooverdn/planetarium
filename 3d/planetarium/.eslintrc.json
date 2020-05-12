@@ -18,6 +18,7 @@
             "error",
             "unix"
         ],
+		"no-undef": "error",
         "quotes": [
             "error",
             "single"

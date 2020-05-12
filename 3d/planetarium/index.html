@@ -3,735 +3,103 @@
   <head>
     <title>About The Planetarium</title>
 
-    <link rel="stylesheet" href="/css/text.css">
-    <!--<script src="http://10.0.0.5:8888/target/target-script-min.js"></script>-->
+    <link rel="stylesheet" href="css/text.css">
+
+	<script>
+	  function resolveRelativeURL( relPath ) {
+
+		  let url = document.location.href;
+		  let idx = url.lastIndexOf( '/' );
+		  if ( idx === -1 ) return relPath; // or should we throw?
+
+		  return url.substring( 0, idx + 1 ) + relPath;
+
+	  }
+	</script>
   </head>
 
   <body>
-    <div id="desktop" style="display:none" >
 
-      <div class="header">
+    <div class="header">
 
-        <div class="topleft">
-          &nbsp;
-        </div>
-
-        <div class="topright">
-          <a href="../../index.html">Top</a><br>
-          2-D<br>
-          <a href="../index.html">3-D</a><br>
-          <a href="heliocentric.html">Enter the Planetarium</a>
-        </div>
-
-        <div class="topcenter">
-          <img src="/images/dogtooth-55-50.png">
-        </div>
-
+	  <div class="topleft">
+        <img src="images/dogtooth-55-50.png">
       </div>
-
-    <h1>The Dogulean Planetarium</h1>
-
-    <h2>Quick Start</h2>
-
-      <p>
-        By all means just <a href="heliocentric.html">Enter the
-          Planetarium</a> and try things out.  But note:
-        <ul>
-          <li>
-            You can change the direction of view by holding the left
-            mouse button down and dragging the mouse.  With a
-            touchpad press with one finger and drag.
-          </li>
-          <li>
-            You can change the scale of the display (zoom or unzoom)
-            by turning the mouse wheel or by holding down the mouse
-            and moving the mouse up or down.  With touchpad,
-            get this effect by dragging two fingers vertically,
-            without pressing.  With a Mac OS X-type mouse (MS now has
-            similar mice) stroke two fingers on the mouse. 
-          <li>
-            Right-clicking anywhere will bring up a control panel.
-            Right-clicking again or clicking "Dismiss" will dismiss
-            it.  With a touchpad, press with two fingers, or possibly
-            press on the lower right corner of the touchpad.
-          </li>
-          <li>
-            You can drag the control panel by its top line.
-          </li>
-		  <li>
-			<i>NEW!</i> You can choose what planet you are on,
-			including the Sun.
-		  </li>
-          <li>
-            Besides the obvious sliders, select boxes, etc., anything
-            that changes color when you mouse-over it can be clicked on
-            with some effect or other.
-          </li>
-          <li>
-            If you put the mouse on any heavenly body, a "tooltip" should
-            appear, telling you what it is and its position.
-          </li>
-          <li>
-            Clicking the left mouse button (without dragging) cycles through constellation,
-            star, and planet labels.
-            <ul>
-              <li>No labels.</li>
-              <li>Planet names, constellation names, names of well-known
-                stars, letters of fairly bright stars.</li>
-              <li>Constellation names, designations for stars, but no
-                planet names.  <i>All</i> stars will have labels in
-                this mode, but things will be rather cluttered and not
-                all labels will appear until you zoom in. </li>
-            </ul>
-			With a touchpad, this would be just a touch or possibly a click.
-		  </li>
-        </ul>
-
-	<h2>Source Code</h2>
-
-	See our github
-	<a href="https://github.com/hooverdn/planetarium" target="_blank">planetarium repository</a>.
-	
-    <h2>The Planetarium On Laptop or Desktop</h2>
-    
-    <h3>Requirements and Recommendations</h3>
-
-    <ul>
-      <li>
-        You need a browser that supports HTML5 and WebGL,so the
-        system needs to support OpenGL.  A reasonably recent
-        middle-of-the-line graphics processor should do.
-      </li>
-      <li>
-        Chrome, Opera, Firefox, Phoenix, DuckDuckGo and
-        MS Edge are all ok on Windows or Linux.  Firefox does not
-        perform as well as the others.
-      </li>
-      <li>
-        Chrome, Opera, and Safari should all perform about the same on
-        Mac OS X.
-      </li>
-      <li>
-        A reasonably high-definition monitor should suffice, but
-        higher definition is better.  A big UHD TV is excellent!
-      </li>
-    </ul>
-
-    <h3>Controls and Settings in Detail</h3>
-
-    All settings are saved, so if you reload the page, or close it and
-    then revisit it some time later, it will be in the same state.
-
-	<h4>Planet</h4>
-	For kicks, you can choose which home planet to observe from.
-	
-    <h4>Viewer Location</h4>
-    By default, the Planetarium will try to use the HTML5 geolocate
-    function to set your latitude and longitude.  If you want to be in
-    some other place, any map web site will tell you its coordinates
-    and you can enter them manually.
-	<p>Get a good close-up view of your home planet by increasing
-	the Altitude and looking down (Elevation under View).
-
-    <h4>View</h4>
-
-    <p>
-      <b>Elevation</b> (altitude) and <b>Rotation</b> (azimuth)
-      determine the direction of view.  Dragging the mouse has the
-      same effect&mdash;a drag changes elevation by an angle
-      determined by the vertical part of the drag, rotation by the
-      horizontal part.
-    </p>
-    <p>
-      <b>Zoom</b> magnifies everything and thereby reduces the field of
-      view, like using a telescope.
-    </p>
-    <p>
-      <b>Lines</b>, when <b>ON</b> displays reference lines of right
-      ascension and declination, as well as the ecliptic.  These lines
-      reflect the equator and ecliptic  of your current home planet.
-      <ul>
-        <li>
-          Lines of right ascension (longitude) are spaced 15 degrees
-          (one hour) apart, lines of declination (latitude) 10 degrees
-          apart.  The lines are not labeled, but you can mouse-over a
-          nearby object to find what a line represents.
-        </li>
-        <li>
-          The equator and 0&deg; and 180&deg; meridians are in
-          gold, the ecliptic in magenta.
-        </li>
-        <li>
-          The reason that the lines of right ascension, the equator,
-          and the ecliptic appear as straight lines is that they are
-          all great circles.  Lines of declination other than the
-          equator look curved because they are not great circles.
-        </li>
-      </ul>
-    </p>
-
-    
-    <h4>Time</h4>
-
-    <p>
-      <b>Time Currently Set</b> shows the current date and time of the
-      app in format YYYY-MM-DD hh:mm:ss.sss.
-    <p>
-     If <b>Use Real Time</b> is enabled and you click it, the app will
-      start using the time your computer's current time as its
-      internal time will be set to your computer's current time in
-      GMT/UTC and the time rate will be set to 1.  If you are already
-      on real time, this line will be disabled.
-    </p>
-    <p>
-      The clock <b>Rate</b> can be set to any number from -60 (clock
-      runs one minute per real second backwards) to 60 (one minute per
-      real second forward).
-      <ul>
-        <li> The "1" button will set the rate to 1 ("normal" passage
-        of time) and the "0" button will set the rate to 0, stopping
-          the clock.
-      </ul>
-    </p>
-    <p>
-      Real time is the default.
-    </p>
-	<p>No matter what your home planet is, time is always earth time.</p>
-
-    <h4>Stars</h4>
-    <p>
-      We model stars as disks, placed far away in the "sphere of fixed stars".
-    <p>
-      For the Planetarium, current technology has two shortcomings:
-      <ul>
-        <li>
-          Monitor resolution is far lower than that of the sky.
-        </li>
-        <li>
-          Pixels have a maximum brightness that is not very high at all.
-        </li>
-      </ul>
-      We try to compensate for these shortcomings by providing size
-      and brightness settings for you to use according to taste.  At
-      present, I don't have any scientific basis for recommending
-      particular settings.
-    </p>
-
-    <p>
-      <b>Base Radius</b>.  If "Brightness Boost" is 1, a white magnitude
-      0 star will be represented by a disk of radius 1 and color
-      rgb(1.0, 1.0, 1.0) (equivalently 0xFFFFFF).  Stars that are
-      brighter will have a bigger radius so the amount of light emitted on
-      screen is equivalently bigger than that of the maginitude 0 star.
-    </p>
-    <p>
-      Stars that are dimmer than magnitude 0 will just be dimmer.
-      Stars that are not white will have their size or brightness
-      boosted by a factor of 3*max(r, g, b)/(r + g + b).
-    </p>
-    <p>
-      <b>Brightness Boost</b> is a number by which to multiply the
-      brightness of stars before computing the radius and
-      RGB components to use for it.
-    </p>
-
-    <p>
-      We derive a color for each star from the B &ndash; V value given
-      for it in the star catalog we use.  The <b>Color level</b> value
-      determines how intense this color will be.  A level of 0 means
-      all stars are white.  At level 10, colors are very striking.  In
-      between, reds and yellows are noticeable but blues tend to just
-      look a bit dim.
-    </p>
-    
-    <h4>Planets</h4>
-
-    <p>
-      We model planets as oblate spheres orbiting the Sun.  Their diameters
-      are scaled from their actual diameters and the orbital positions
-      are computed using their Keplerian orbital elements.  Their light
-      is the Sun's light reflecting off them.
-    </p>
-    <p>
-      Sun and Moon are treated as planets, but differently from the
-      others because they appear much larger in the sky and because
-      the Sun shines.
-    </p>
-
-    <p>
-      <b>Planet Magnification</b> multiplies the apparent size of
-      planets other than the current home planet, the Sun, possibly
-      the Moon or Earth&mdash;see Sun/Moon/Earth Magnification below.
-      You won't see much without magnifying the planets and you won't
-      see Uranus and Neptune at all unless you turn magnification way
-      up.  Moderate magnification will let you make out the
-      phases of Venus and Mercury.
-    </p>
-	<p>The default planet magnification is 40.</p>
-    <p>
-      <b>Planet Color</b> has four options: Green, Blue, White, and Natural.  These
-      do not apply to Sun, Moon, or Earth, which always have a natural
-      color.
-      <ul>
-        <li>
-          <b>Green</b>.  There are no green stars, so this makes the
-          planets easy to pick out.
-        </li>
-        <li>
-          <b>Blue</b> makes the planets light blue.  If you are
-          red-green color-blind, try setting the Color Level for stars
-          to 0 and using this option.
-        </li>
-        <li>
-          <b>White</b>, the  brightest.
-        </li>
-        <li>
-          <b>Natural</b>.  Except for the Sun and Venus, for which I
-          do not have a good Mercator projection image, "natural" now
-		  represents each planet using an image of it.
-        </li>
-      </ul>
-    </p>
-    <p>
-      <b>Sun/Moon/Earth Magnification</b>.  At their real size Sun and
-      Moon look too small&mdash;although they look big in the sky,
-      each subtends only half a degree.  The default magnification
-      of 5 seems about right for normal use.  If the current home
-      planet is the Earth, then this setting affects the size of Sun
-      and Moon.  If the home planet is the Moon, then it affects the
-      size of Sun and Earth.  If the home planet is the Sun, it
-      doesn't affect anything.  Otherwise it affects only the Sun.
-    </p>
-    <p>
-      <b>Sun Brightness</b>.  The default value of 3 should be
-      optimal.
-    </p>
-
-	<h4>Star Labels</h4>
-    The Planetarium can show three levels of star labels.
-    Click on the screen to change levels.
-    <ol>
-      <li>
-        Level 0 (default on desktop or laptop): no labels.
-      </li>
-      <li>
-        Level 1 (default on mobile devices): Names of well-known
-        stars, letters for fairly bright stars.  You should be able to
-        make out the shapes of constellations.
-      </li>
-      <li>
-        Level 2: Constellation names, designators for all
-                stars, but no planet names.  Things will be rather
-                cluttered and not all labels will appear until you
-                zoom in.  In particular, for stars that have no
-                designation but their bright star number, the number
-                will not appear until zoom is at least 1.8.
-
-      </li>
-    </ol>
-
-
-	
-    <h2>The Planetarium On a Mobile Device</h2>
-
-    The point of using the Planetarium on a mobile device is that you
-    can take it outside to and see what stars there are.
-
-    <h3>The Basics</h3>
-
-    <p>Platforms: A moderately recent, middle-of-the-line or better
-        smartphone or tablet should do.  Either iOS or Android is OK.
-    <p>Browser:
-	  <ul>
-		<li>On Android, use Chrome, Opera, Phoenix, or DuckDuckGo.
-		  Firefox is too slow.  With MS Edge, the view slosh may
-		  around when you move the phone.
-		<li>On iOS, Safari, Chrome, Firefox, and Opera all seem to be
-		  different skins on the same thing, so they are all equally
-		  good.  I suspect the same is true of the others.
-	  </ul>
-    <p>When you open the Planetarium, a Mobile Setup menu will
-      appear.
-    <p>You can get this menu at any time by touching the "Setup"
-      button on the planetarium screen.
-    <p>Dismiss the setup menu by touching "Done Setup".
-
-    <h3>Key items on the Menu</h3>
-    <ol>
-      <li>
-        Your location.  Touch "Set Location From GPS" whenever you use
-        the Planetarium far enough from your last location that it
-        matters.  If it doesn't work, set it manually, if you know
-        your approximate latitude and longitude.
-		<br>You need to set at least an approximate location 
-		in order to see the sky as it is where you are.
-	  </li>
-	  <li>
-		If your phone has a gyroscope, under "Navigation" you will
-		have a choice about whether to use the automatic orientation
-		of your phone by the gyroscope ("Just point your device") or
-		not ("Drag one finger &hellip;").  If you have the choice,
-		normally you will want to choose "Just point &hellip;".
-	  </li>
-      <li>
-        If you choose "Just point &hellip;", the view will show the
-        part of the sky above the point where the end of your phone is
-        pointing, <i>if</i> the Planetarium knows which way north is.
-        There are two ways the Planetarium can find that out.
-        <ul>
-		  <li>
-			If your device has a compass, the Planetarium will use
-			that.<br>
-			If things don't look right, wave your phone in a flat
-			figure 8 to improve compass accuracy.
-		  </li>
-          <li>
-            If your device doen't have a compass, you will see a 
-            "Point North" button.  Point the end of your device north
-            and press that button.
-          </li>
-        </ul>
-      </li>
-	  <li>
-		If you have set north accurately and you point the end of your
-        device directly at a star, that star will appear in the middle
-        of the screen.
-	  </li>
-	  <li>
-		If you chose "Drag one finger &hellip;" as your
-		navigation, there will be an "Orient" button on the
-		planetarium screen.  <i>If</i> you have set your device's
-		orientation as above, then whenever you press this button,
-		whatever star you are pointing at will appear in the middle of
-		the screen.
-	  </li>
-	</ol>
-    The other items on the menu are the ones available on the
-    desktop.  You probably don't want to fiddle a lot with the menu on
-    a small screen, but if you are familiar with the menu, you might
-    want to use it now and then.
-
-    <p><b>Note:</b>  On iOS, sliders and data entry boxes on submenus
-    of the settings menu are very small, but
-    the system enlarges them if you touch them.
-
-	<p><b>Star labels</b> work the same as on a desktop or laptop,
-	except that you double-tap the screen to change the level of labeling.
-	If you touch on any heavenly body, a "tooltip" should
-    appear, telling you what it is and its position.
-
-    <h2>Issues and Limitations</h2>
-
-    <ul>
-      <li>
-        Objects are distorted (stretched), especially near the edges of the
-        screen.  This is due to the nature of the projection of the model onto
-        the screen,
-      </li>
-      <li>
-        So far, Messier objects (nebulae) are not represented.
-      </li>
-      <li>
-        Refraction effects near the horizon are not modeled.
-      </li>
-      <li>
-        Oblateness is modeled as far as viewing them goes, but does
-        not affect camera direction as it should.
-      </li>
-    </ul>
-    
-    <h2>Methods and Background</h2>
-
-    <h3>A Planetarium or Star Map Implemented in WebGL and three.js</h3>
-
-    <p>
-    The idea of implementing a planetarium using a 3-D graphics system
-    is an obvious one.  We do it this way:
-    <ul>
-      <li>Put the "fixed" stars far away at positions given in a star catalog.</li>
-      <li>Put the Sun in the middle.</li>
-      <li>Compute the heliocentric positions of the planets and the
-        geocentric position of our Moon.</li>
-      <li>Put a "camera" at the observer's location on Earth and let
-        the observer point it in the desired direction.</li>
-      <li>Let the 3-D system do the rest.</li>
-    </ul>
-    The model must be much the same as Kepler's model of the solar
-    system, and the method of computing the positions of the planets
-    is just a modernization of his in which the parameters change with
-    time.
-    </p>
-    <p>
-      With WebGL, this can be done on a web page that anybody can access;
-      and, with the three.js library, the 3-D part of the programming is relatively
-      easy.
-    </p>
-    <p>
-      Using this application is supposed to be like looking at the night
-      sky&ndash;even when it is daytime in the app. 
-    </p>
-
-    <h3>Stars</h3>
-
-    <p>
-      Most star data comes from the 2017 US Naval Observatory
-      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html" target="_blank">Table of Bright Stars</a>.
-    </p>
-    <p>
-      We convert star magnitudes to brightness according to the
-      formula in the
-      Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)"
-      target="_blank">Magnitude</a>
-      article.  Converting the brightness number to screen values is a
-      matter of judgement which depends on the value chosen for a
-      reference brightness.
-    </p>
-    <p>
-      Star colors are derived from the <i>B &ndash; V</i>&thinsp; color index of
-      the star using a rough method derived from the table in a
-      Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate"
-      target="_blank">Ask
-      an Astronomer</a> answer.  I would be happy to know a better
-      way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
-      color index, so we could use a method that relies on both.
-    </p>
-    <p>
-      Most common names of stars come from the
-      Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
-      target="_blank">Proper
-        Names of Stars</a> article.
-    <p>
-    
-    <h3>Planets</h3>
-
-    <p>
-      For planets other than the Sun (which is at the origin) and Moon,
-      positions are computed from their Keplerian elements as given
-      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf" target="_blank">Keplerian
-        Elements for Approximate Positions of the Major Planets</a> by
-      E. M. Standish.  Thanks to the miracle of the WebGL graphics
-      engine, we only need to compute the heliocentric positions of
-      the planets.  The WebGL engine does the work of converting those
-      to positions in the sky relative to the observer.
-    </p>
-    <p>
-      The main reason for computing planet positions instead of
-      getting them from ephemerides is that we want positions in
-      space rather than in the Earth's sky.  A second is to avoid
-      dependencies on other sites.
-    </p>
-    <p>
-      Although we do compute the right ascension and declination of
-      planets to display in their tooltip description, we actually set
-      their position in the solar system using their
-      heliocentric ecliptic coordinates and then tilt the solar system
-      by the J2000 obliquity of the Earth and then tilt the Earth back
-      so that its north pole points to the celestial north pole.
-    </p>
-    <p>
-      The orbit Moon around the Earth is much more difficult to compute,
-      because the Moon is subject to gravitational pull of both Earth
-      and Sun, to the influence of the tides, and to much else.  I have
-      borrowed Javascript code to do this from
-      Martin V&eacute;zina's <a href="https://github.com/mgvez/planet-positions" target="_blank">Planet
-        Positions</a> project, which was itself translated from Matlab
-      code by David Eagle, based in turn on programs in <i>Lunar Tables
-        and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
-      Chapront-Touz&eacute; and Jean Chapront.
-    </p>
-    <p>
-      Data on radii, oblateness, and rotation rates of planets are taken
-      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
-        planetary fact sheets</a>.
-    </p>
-	<p>
-	  Planet textures come from various sources.
-	  <ul>
-		<li>
-		  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
-		  rings, and Neptune from
-		  <a href="http://planetpixelemporium.com"
-			 target="_blank">JHT's Planetary Pixel Emporium</a>.
-		</li>
-		<li>
-		  The Moon image we are using doesn't seem to be online
-		  anymore, so I am not sure where it came from. 
-		</li>
-		<li>
-		  The Earth image is the familiar
-		  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
-			 target="_blank">Blue Marble</a> from
-		  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
-			Visible Earth</a>.
-		</li>
-	  </ul>
-	</p>
-	<p>
-	  I have used the <a href="http://www.numericjs.com" target="_blank"><code>numeric.js</code></a> javascript library to determine star
-	  and planet label positions.
-	</p>	
-    <!--
-    <p>
-      The diagram of the <a href="images/MilkyWayRev.png"
-      target="_blank">Milky Way</a> is adapted from a
-      <a href="https://commons.wikimedia.org/wiki/File:MessierStarChart.svg"
-      target="_blank">Messier objects chart</a> by Jim Cornmell,
-      licensed under the
-      <a href="https://en.wikipedia.org/wiki/Creative_Commons"
-      target="_blank">Creative Commons</a>
-      <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en"
-      target="_blank">Attribution-Share Alike 3.0
-      Unported</a> license, so that file is subject to the same license.
-      -->
-	<p><a href="heliocentric.html">Enter the Planetarium</a>
-    </div>
-    <div id="mobile" style="display:none; font-size:40px">
-      <div class="header">
-        <div class="topleft">
-          &nbsp;
-        </div>
-        <div class="topright" style="font-size: 36px;">
-          <a href="../../index.html">Top</a><br>
-          2-D<br>
-          <a href="../index.html">3-D</a><br>
-          <a href="heliocentric-mobile.html">Enter the Planetarium</a>
-        </div>
-        <div class="topcenter">
-          <img src="/images/dogtooth-55-50.png">
-        </div>
+      <div class="topright">
+        <a href="requirements.html">Requirements</a><br>
+        <a href="quickstart.html">Quick Start</a><br>
+        <a href="technical.html">Technical Background</a><br>
+		<a href="https://www.youtube.com/channel/UCdp90Lh23aOZTD3GKhGmHvg/featured" target="_blank">YouTube Channel</a><br>
       </div>
-      <div>
-        <h1 style="text-align: center; margin: 2ex 0em 1ex 0em;">Dogulean&nbsp;Planetarium<br> On a Mobile Device</h1>
-
-        You can take the Planetarium outside when you look at the stars.
-		After the Planetarium loads, no internet connection
-		is necessary.
-
-		<h3>Platforms and Browsers</h3>
-		<!--<ul>
-	      <li>
-            On iOS: Use any browser.
-          </li>
-          <li>
-			On Android: Use Chrome, Opera, Phoenix, or DuckDuckGo.
-          </li>
-		  </ul>-->
-		The following browsers are known to work well.
-		<ul>
-		  <li>On iOS:  Safari, Chrome, Firefox, Opera</li>
-		  <li>On Android: Chrome, Opera, Phoenix, DuckDuckGo</li>
-		</ul>
-
-		<h3>Power Consumption</h3>
-		The Planetarium consumes power at a
-		rate similar to other screen-intensive web pages.  Use it
-		sparingly or not at all if your battery level is low.
-		<p>The Planetarium should not consume a significant amount of
-		power when its page (including the setup menu) is not visible.
-		
-        <h2>Setup Menu</h2>
-		You may see different buttons, depending
-		on your device's capabilities.
-
-		<h3>Location</h3>
-		To show you the sky where you are, the
-		Planetarium needs to <i>know</i> where you are.  (The
-		planetarium stores this information on your device, but does
-		not send it anywhere.)
-
-		<p>Either:
-		  <p>Touch "Set Location From GPS".
-		  <p>Or:
-		  <p>Set your latitude and longitude
-				manually using the sliders.
-		  <p>If you are in roughly the same place as the last time you used
-		the Planetarium, you can skip this step.  The Planetarium will
-		remember your location.
-
-		<h3>Navigating the Sky</h3>
-
-		The Planetarium can show you
-		the sky in the direction your device is pointing, but it
-		needs to know what direction that is.
-
-		<h4>Navigation</h4>
-
-		If your device has a gyroscope, you will have two choices under
-		Navigation.
-
-		<ul>
-		  <li>Just point your device</li>
-		  <li>Drag one finger on planetarium screen</li>
-		</ul>
-		
-		You should not see that choice if your device does not
-		have a gyroscope.
-
-		<p>
-		  If you choose "Just point" <i>and</i> you set the device's
-		  direction properly, below, then the point in the sky that you are
-		  pointing at with the end of your device should appear in the
-		  middle of your device's screen.
-		</p>
-		<p>
-		  If you choose "Drag one finger &hellip;" and your device
-		  does have a gyroscope or a compass, there will be an
-		  "Orient" button on the planetarium screen.  If you touch
-		  that button, the spot you are pointing at appear in the
-		  middle of your screen.  You may need to set the compass
-		  heading for the "Orient" button to work properly.
-		</p>
-
-		<h4>Compass Heading</h4>
-		There are two ways to give the Planetarium your device's
-		compass heading.
-
-		<h5>If your device has a compass</h5>
-		The Planetarium will automatically use your device's compass
-		if it has one.  Wave your phone in a figure 8 a few times to
-		improve compass accuracy, if things don't look right on the
-		screen.
-
-		<h5>Point north</h5>If your device doesn't have a compass, you
-		will see a "Point North" button.  Point your device north and
-		press that button.  You will have to repeat this if your
-		device goes to sleep or you leave the planetarium page.
-
-		<h3>Other Menu Items</h3>
-        The other items on the menu are the ones available on the
-        desktop or laptop.  It is best to try them out there.
-
-		<h2>Zoom</h2>
-		Zoom in by touching the screen with two fingers and moving
-		them apart.
-		<p>Zoom out by pinching them together.</p>
-		  
-        <h2>Star Labels</h2>
-		The Planetarium can show three levels of star labels.
-
-		<ol>
-		  <li>None</li>
-		  <li>Main stars and planets</li>
-		  <li>All stars</li>
-		</ol>
-		Double-tap the screen to change levels.
-
-		<p>If you touch a star or planet, more information about it
-		should appear.
-		  
+      <div class="topcenter">
+		<button type="button" class="enterbutton"
+				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
+		      <span>Press Here To</span>
+			  <span style="font-size: 1.5em; display: block">Enter The Planetarium</span></button>
+		</table>
       </div>
-      <p><a href="heliocentric-mobile.html">Enter the Planetarium</a>
     </div>
 
-    <p style="margin: 4ex 0em;">
+    <h2 style="font-size: 1.7em; text-align: center;">
+	  The DOGULEAN Planetarium 2.1 &ndash; Space Traveler Edition<br>
+	  <div style="font-size: 0.85em; padding-top: 1ex">An Interactive 3-D Solar System Model on a Web Page</div></h2>
+
+	<div style="font-size: 1.2em; width: 65%; margin: 2em auto 0 auto">
+
+	<h3>Getting Started</h3>
+
+	<b><a href="quickstart.html">Quick Start</a></b>. Enough to just plunge in.
+
+	<h3>Tutorial Videos</h3>
+	<p><b>
+	<a href="stargazing-tutorial.html">Stargazing tutorial</a></b>.
+	The basics &ndash; look at the sky from the Earth.
+
+	<p><b><a href="spacetravel-tutorial.html">Space travel tutorial</a></b>.
+	Visit other planets and their neighborhoods.
+
+
+	h3>Advanced/Reference</h3>
+
+	<p><b>
+	<a href="controlpanel-tutorial.html">Using the Control Panel</a></b>.
+	More precise controls and control of more things.
+
+
+	<h3>Adventure Videos</h3>
+
+	Adventure videos are meant to get you interested in using the
+	planetarium.  Videos that I think may be of more general interest
+	will also appear on
+	our <a href="https://www.youtube.com/channel/UCdp90Lh23aOZTD3GKhGmHvg/featured"
+	target="_blank">YouTube channel</a>.
+
+	<p><b><a href="three-tours.html">Three tours of the Solar System</a></b>.
+
+	<p><b><a href="eclipse-earth.html">Watching a solar eclipse from the Earth</a>
+	</b>.
+
+	<p><b><a href="eclipse-moon.html">Watching a solar eclipse from the Moon</a>
+	</b>.
+
+	<p><b><a href="mercury-perihelion-sunset.html">Perihelion and Sunset On Mercury</a>
+	</b>.
+
+	<p>For announcements about new releases and videos, <a href="https://twitter.com/dawguleez?ref_src=twsrc%5Etfw" target="_blank">follow us on Twitter</a>.
+	  
+	</div>
+
+	<div style="margin: 5ex auto; width: 70%">
     &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
-    
+    </div>
+
     <footer class="footer">
-      <div>
-        <img src="/images/dogtooth-55-50.png">
+      <div style="margin: 2em">
+		<img src="images/canismajor.png">
       </div>
       <div>
         <script>
+		  var _ = '@';
           var a = 'd';
           var h = 'z';
           var d = 'u';
@@ -740,39 +108,43 @@
           var f = 'e';
           var t4 = '4';
           var b = 'o';
+          var b1 = 'a';
+          var bb = 'w';
           var e = 'l';
           var t1 = '&';
           var g = 'e';
           var m = "gmail";
           var n = "com";
           var t2 = '#';
-          document.write(a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
           + m + '.' + n + '<br/>');
+          document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+
         </script>
       </div>
     </footer>
     <script type="text/javascript">
-        document.addEventListener( "contextmenu", function (e) {
-            e.preventDefault();
-        });
-        window.onload = function () {
+      //document.addEventListener( "contextmenu", function (e) {
+      //    e.preventDefault();
+      //});
+	  window.onload = function () {
 
-            var isMobile =
-                navigator.userAgent.indexOf( 'Mobile' ) >= 0 ||
-                navigator.userAgent.indexOf( 'Android' ) >= 0;
-            if ( isMobile ) {
+		  if ( window.location.pathname.indexOf( '3d/planetarium' ) != - 1 ) {
 
-                document.body.style[ 'font-size' ] = '38px';
-                document.getElementById( 'mobile' ).style.display = "block";
+			  let elem = document.getElementsByClassName( 'topright' )[ 0 ];
+			  if ( elem ) {
 
-            } else {
+				  let prefix = '<a href="../../index.html">Top</a><br>' +
+					  '2-D<br>' +
+					  '<a href="../index.html">3-D</a><br>';
 
-                document.getElementById( 'desktop' ).style.display = "block";
+				  elem.innerHTML = prefix + elem.innerHTML;
 
-            }
+			  }
 
-		};
-
+		  }
+		  
+	  }
     </script>
   </body>
 </html>

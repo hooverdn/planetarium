@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -33,9 +33,9 @@ import {
 
 } from 'three';
 
+import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
-
-let radius = distance * 1.2;
+import { planets } from './DecoratedPlanet.js';
 
 
 /**
@@ -51,11 +51,13 @@ class Bands {
 		this.parent = parent;
 		this._bandGroup = new Group();
 		this.visible = false;
-		this.bandWidth = isMobile ? 1400 * unit : 700 * unit;
+		this.bandWidth = isMobile ? 1400 * unit : 850 * unit;
 		this.bandGeom = new CylinderBufferGeometry( 1, 1, 1400 * unit, 128, 1, true );
 
 		this._createBands();
 		this._createEcliptic();
+
+		Bands.bands = this;
 
 	}
 
@@ -77,6 +79,7 @@ class Bands {
 
 		}
 		this.visible = visible;
+		ssettings.set( 'decoration', 'lines', visible );
 
 	}
 
@@ -112,14 +115,14 @@ class Bands {
 		// Equator and 0, and 180 degree meridians are special and get
 		// a special color.
 		var specialBandMaterial = new MeshBasicMaterial( {
-			color: 0x111100,
+			color: 0x222200,
 			transparent: false,
 			side: BackSide,
 		} );
 
 		// lines of longitude
 		// 0 and 180 degrees
-		let band = this._createBand( radius,
+		let band = this._createBand( Bands.radius,
 									 Math.PI / 2, 0,
 									 specialBandMaterial );
 		band.bands_baseScale = band.scale.clone();
@@ -127,7 +130,7 @@ class Bands {
 
 		for ( var idx = 15; idx < 180; idx += 15 ) {
 
-			band = this._createBand( radius,
+			band = this._createBand( Bands.radius,
 									 Math.PI / 2, idx * Math.PI / 180,
 									 bandMaterial );
 			band.bands_baseScale = band.scale.clone();
@@ -139,9 +142,9 @@ class Bands {
 		for ( var idx = 1; idx < 18; idx ++ ) {
 
 			var phi = idx * Math.PI / 18;
-			band = this._createBand( radius * Math.sin( phi ), 0, 0,
+			band = this._createBand( Bands.radius * Math.sin( phi ), 0, 0,
 									 idx == 9 ? specialBandMaterial : bandMaterial,
-									 new Vector3( 0, radius * Math.cos( phi ), 0 ) );
+									 new Vector3( 0, Bands.radius * Math.cos( phi ), 0 ) );
 			band.scale.y /= Math.sin( phi );
 			band.bands_baseScale = band.scale.clone();
 			this._bandGroup.add( band );
@@ -154,7 +157,7 @@ class Bands {
 		// 	transparent: false,
 		// 	side: BackSide,
 		// } );
-		// this._earthEcliptic = this._createBand( radius, 0, 0, earthEclipticMaterial );
+		// this._earthEcliptic = this._createBand( Bands.radius, 0, 0, earthEclipticMaterial );
 		// this._earthEcliptic.rotation.x = Utils.radians( j2000obliquity );
 
 	}
@@ -180,12 +183,13 @@ class Bands {
 	_createEcliptic() {
 
 		var eclipticMaterial = new MeshBasicMaterial( {
-			color: 0x110011,
+			color: 0x300030,
 			transparent: false,
 			side: BackSide,
 		} );
 
-		this._eclipticMesh = this._createBand( radius, 0, 0, eclipticMaterial );
+		// Put ecliptic inside lines of lat and long.
+		this._eclipticMesh = this._createBand( Bands.radius * 0.99, 0, 0, eclipticMaterial );
 		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
 
 	}
@@ -210,12 +214,18 @@ Bands.prototype.setPlanet = function () {
 
 	return function ( planet ) {
 
-		this.orientBands( planet.northPole.phi, planet.northPole.theta );
+		if ( typeof planet === 'string' ) planet = planets[ planet ];
+
 		planet.computeOrbitalPole( undefined, sph );
+		let northPole = planet.northPole || sph;
+		this.orientBands( northPole.phi, northPole.theta );
 		this.orientEcliptic( sph.phi, sph.theta );
 
 	};
 
 }();
+
+Bands.radius = distance * 1.9;
+
 
 export default Bands;

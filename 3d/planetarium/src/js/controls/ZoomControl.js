@@ -37,11 +37,13 @@ THE SOFTWARE.
 //
 //    Zoom - middle mouse, or mousewheel / touch: two finger spread or squish
 
-import { MOUSE, Vector2, EventDispatcher } from 'three';
+import { MOUSE, Vector2, EventDispatcher, Raycaster } from 'three';
+import { ssettings } from '../SSettings.js';
 
-let ZoomControl = function ( domElement ) {
+let ZoomControl = function ( viewer, domElement ) {
 
-
+	this.viewer = viewer;
+	this.camera = viewer.camera;
 	this.domElement = domElement || document;
 
 	// Set to false to disable this control
@@ -71,6 +73,7 @@ let ZoomControl = function ( domElement ) {
 
 		document.removeEventListener( 'mousemove', onMouseMove, false );
 		document.removeEventListener( 'mouseup', onMouseUp, false );
+		document.removeEventListener( 'mouseout', onMouseUp, false );
 
 	};
 
@@ -80,8 +83,9 @@ let ZoomControl = function ( domElement ) {
 
 	var scope = this;
 
-	var zoomChanged = false;
-
+	var inHomePlanet = false;
+	var raycaster = new Raycaster();
+	var mouse = new Vector2();
 	var zoomStart = new Vector2();
 	var zoomEnd = new Vector2();
 	var zoomDelta = new Vector2();
@@ -93,12 +97,24 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
+	function isInHomePlanet( clientX, clientY ) {
+
+		let rect = domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+		raycaster.setFromCamera( mouse, scope.camera );
+		let intersections = raycaster.intersectObject( viewer.homePlanet.mesh );
+		return intersections.length > 0;
+
+	}
+
 	//
 	// event callbacks - update the object state
 	//
 
 	function handleMouseDownZoom( event ) {
 
+		inHomePlanet = isInHomePlanet( event.clientX, event.clientY );
 		zoomStart.set( event.clientX, event.clientY );
 
 	}
@@ -109,10 +125,21 @@ let ZoomControl = function ( domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			var scale = getZoomScale();
-			scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+			if ( spaceTravel && inHomePlanet ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( zoomDelta.y > 0 ? 1 / scale : scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+
+			}
 
 		}
 
@@ -120,14 +147,25 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
-	function handleMouseUp( event ) {}
+	function handleMouseUp( /* event */ ) {}
 
 	function handleMouseWheel( event ) {
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
 			var scale = getZoomScale();
-			scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( event.deltaY < 0 ? 1 / scale : scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+
+			}
 
 		}
 
@@ -135,6 +173,12 @@ let ZoomControl = function ( domElement ) {
 
 
 	function handleTouchStartZoom( event ) {
+
+		inHomePlanet =
+			isInHomePlanet( event.touches[ 0 ].pageX,
+				event.touches[ 0 ].pageY ) &&
+			isInHomePlanet( event.touches[ 1 ].pageX,
+				event.touches[ 1 ].pageY );
 
 		var dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
 		var dy = event.touches[ 0 ].pageY - event.touches[ 1 ].pageY;
@@ -156,10 +200,21 @@ let ZoomControl = function ( domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
+		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			var scale = getZoomScale( 1.5 );
-			scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+			if ( spaceTravel && inHomePlanet ) {
+
+				let newAltitude =
+					scope.viewer.altitude * ( zoomDelta.y > 0 ? scale : 1 / scale );
+				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+			} else {
+
+				scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+
+			}
 
 		}
 
@@ -167,8 +222,7 @@ let ZoomControl = function ( domElement ) {
 
 	}
 
-	function handleTouchEnd( event ) {
-	}
+	function handleTouchEnd( /* event */ ) {}
 
 	//
 	// event handlers - FSM: listen for events and reset state
@@ -181,12 +235,14 @@ let ZoomControl = function ( domElement ) {
 		if ( event.button !== scope.mouseButton ) return;
 
 		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseDownZoom( event );
 		scope.active = true;
 
 		document.addEventListener( 'mousemove', onMouseMove, false );
 		document.addEventListener( 'mouseup', onMouseUp, false );
+		document.addEventListener( 'mouseout', onMouseUp, false );
 
 	}
 
@@ -198,6 +254,7 @@ let ZoomControl = function ( domElement ) {
 		if ( scope.active === false ) return;
 
 		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseMoveZoom( event );
 
@@ -206,6 +263,9 @@ let ZoomControl = function ( domElement ) {
 	function onMouseUp( event ) {
 
 		if ( scope.enabled === false ) return;
+
+		event.preventDefault();
+		event.stopPropagation();
 
 		handleMouseUp( event );
 
@@ -237,11 +297,15 @@ let ZoomControl = function ( domElement ) {
 
 		case 2:
 
+			event.preventDefault();
+			// Propagate to planetarium.js handler so it can kill
+			// context menu timeout.
+			//event.stopPropagation();
+
 			if ( scope.enableZoom === false ) return;
 
 			handleTouchStartZoom( event );
-
-		    	scope.active = true;
+		    scope.active = true;
 
 			break;
 
@@ -262,8 +326,8 @@ let ZoomControl = function ( domElement ) {
 		switch ( event.touches.length ) {
 
 		case 2:
-			    event.preventDefault();
-			    event.stopPropagation();
+			event.preventDefault();
+			event.stopPropagation();
 			handleTouchMoveZoom( event );
 			break;
 
@@ -277,6 +341,9 @@ let ZoomControl = function ( domElement ) {
 	function onTouchEnd( event ) {
 
 		if ( scope.enabled === false ) return;
+
+		event.preventDefault();
+		//event.stopPropagation();
 
 		handleTouchEnd( event );
 

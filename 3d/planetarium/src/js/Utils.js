@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright 2017,2018  Douglas N. Hoover
+ * Copyright © 2017-2019  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -29,40 +29,188 @@ import {
 	Euler,
 	Frustum,
 	Quaternion,
+	Raycaster,
 	Spherical,
 	Vector2,
 	Vector3,
+	Vector4,
 
 } from 'three';
 
+let raycaster = new Raycaster();
+let ncoords = new Vector2();
 let v3tmp = new Vector3();
 
 class Utils {
 
 	static setLatLong( obj, latitude, longitude ) {
 
-		latitude = Math.PI / 2 - Utils.radians( latitude );
-		longitude = Utils.radians( longitude );
+		let phi = Utils.radians( latitude ) - Math.PI / 2;
+		let theta = Utils.radians( longitude );
 
 		let euler =
-            new THREE.Euler( 0, longitude, - latitude );
+            new THREE.Euler( 0, theta, phi );
 
 		obj.setRotationFromEuler( euler );
 
 	}
 
-	static rotate( obj, elevation, rotation ) {
+	static rotate( obj, elevation, rotation, roll ) {
 
+		// console.log(
+		// 	'elevation', elevation,
+		// 	'rotation', rotation,
+		// 	'roll', roll
+		// );
+		if ( roll === undefined ) roll = 0;
+
+		// The - is because XYZ forms a left hand system (because the
+		// Z-axis points "in", away from the viewer).  The extra PI/2
+		// is because the "direction" of an object at rest is along
+		// its positive Z-axis.  The PI/2 turns it onto its X-axis.  I
+		// would have thought removint the Math.PI/2 and moving
+		// elevation to the Z value would give the same result, but it
+		// doesn't.
 		let euler =
 			new THREE.Euler(
 				elevation,
-				- rotation + Math.PI / 2,
-				0,
+			    rotation,
+				roll,
 				'YXZ'
 			);
 
+		// let q = new Quaternion();
+		// console.log( 'elev', elevation, 'rotation', rotation );
+		// console.log(
+		// 	'euler', euler,
+		// 	q.setFromEuler( euler )
+		// );
+		// console.log(
+		// 	'euler2', euler.set( 0, - rotation, elevation, 'XYZ' ),
+		// 	q.setFromEuler( euler )
+		// );
+		// console.log(
+		// 	'euler3', euler.set( 0, rotation, elevation, 'XYZ' ),
+		// 	q.setFromEuler( euler )
+		// );
+
 		// assumes center at origin (?)
 		obj.setRotationFromEuler( euler );
+
+	}
+
+	/**
+	 *  Given a obj-local position pos, return a unit vector from
+	 *  world position of obj toward world position of pos.  The
+	 *  vector returned will be in target, if provided.
+	 */
+	static getWorldDirection( obj, obj2, target ) {
+
+		target = target || new Vector3();
+		Utils.getWorldCoordinates( obj2, target );
+		let worldPos = new Vector3();
+		target.sub( Utils.getWorldCoordinates( obj, worldPos ) );
+		target.normalize();
+
+		console.log( 'getWorldDirection',
+					 Utils.vectorToString( Utils.roundVectorTo4( target ) ) );
+		return target;
+
+	}
+
+	static directionToWorld( obj, dir, target ) {
+
+		target = target || new Vector3();
+		Utils.getWorldCoordinates( obj, target );
+		let worldPos = new Vector3();
+		target.sub( Utils.getWorldCoordinates( obj, worldPos ) );
+		target.normalize();
+
+		console.log( 'directionToWorld',
+					 Utils.vectorToString( Utils.roundVectorTo4( target ) ) );
+		return target;
+
+	}
+
+ 	static quaternionToObject( q ) {
+
+		return { x: q.x, y: q.y, z: q.z, w: q.w };
+
+	}
+
+	static quaternionToDirection( q, dir ) {
+
+		dir = dir || new Vector3();
+
+		dir.copy( Utils.zaxis ).applyQuaternion( q );
+		dir.multiplyScalar( - 1 );
+		return dir;
+
+	}
+
+	static rotateQuaternionToDirection( q, dir ) {
+
+		let qdir = Utils.quaternionToDirection( q, new Vector3() );
+		qdir.multiplyScalar( - 1 );
+		q.premultiply( new Quaternion().setFromUnitVectors( qdir, dir ) );
+		return q;
+
+	}
+
+	static worldDirectionToLocal( obj, worldDir ) {
+
+		let parentWorldQ = new Quaternion();
+		obj.parent.getWorldQuaternion( parentWorldQ );
+		worldDir.applyQuaternion( parentWorldQ.inverse() );
+
+		return worldDir;
+
+	}
+
+	static localDirectionToWorld( obj, dir ) {
+
+		let parentWorldQ = new Quaternion();
+		obj.parent.getWorldQuaternion( parentWorldQ );
+		dir.applyQuaternion( parentWorldQ );
+
+		return dir;
+
+	}
+
+	/**
+	 *  Convert <code>Vector3</code> <code>v</code> to spherical
+	 *  coordinates for a sphere with north pole <code>pole</code> and
+	 *  point <code>long0</code> on the equator with longitude 0.
+	 */
+	static toSpherical( pole, long0, v, target ) {
+
+		target = target || new Spherical();
+
+		let radius = v.length();
+
+		// project v onto equatorial plane
+		let w = v.clone();
+		w.projectOnPlane( pole );
+
+		if ( w.length() === 0 ) {
+
+			target.set( radius, 0, 0 );
+
+		} else {
+
+			let phi = Math.acos( v.dot( pole ) );
+
+			w.normalize();
+			let theta = Math.acos( w.dot( long0 ) );
+			if ( w.cross( long0 ).dot( pole ) < 0 ) {
+
+				theta *= - 1;
+
+			}
+			target.set( radius, phi, theta );
+
+		}
+		return target;
 
 	}
 
@@ -168,6 +316,51 @@ class Utils {
 
 	}
 
+	static roundTo4( num ) {
+
+		return Math.round( num * 10000 ) / 10000;
+
+	}
+
+	static roundToN( n, num ) {
+
+		const denom = Math.pow( 10, n );
+		return Math.round( num * denom ) / denom;
+
+	}
+
+	static roundToStepAsString( num, step ) {
+
+		// putting in a decimal point that is not strictly needed
+		// causes problems with editing number boxes.
+		if ( num === Math.round( num ) ) return num.toFixed( 0 );
+
+		// We assume that the step is of the form 10^{-digits}.
+		let digits = Math.round( Math.log( 1 / step ) / Math.LN10 );
+		//console.log( 'roundToStepAsString', num, step, digits, num.toFixed( digits ) );
+		let str = num.toFixed( digits );
+		let dotIndex = str.indexOf( '.' );
+		let allZeros = true;
+		for ( let idx = dotIndex + 1; allZeros && idx < str.length; idx ++ ) {
+
+			allZeros = str.charAt( idx ) === '0';
+
+		}
+
+		return allZeros ? str.substring( 0, dotIndex ) : str;
+
+	}
+
+	static roundVectorTo4( vtr ) {
+
+		vtr.x = Utils.roundTo4( vtr.x );
+		vtr.y = Utils.roundTo4( vtr.y );
+		vtr.z = Utils.roundTo4( vtr.z );
+
+		return vtr;
+
+	}
+
 	static clamp( x, min, max ) {
 
 		if ( x === undefined ) return undefined;
@@ -176,7 +369,7 @@ class Utils {
 
 	}
 
-	/**
+	/*
 	 *  From https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69
 	 */
 
@@ -184,7 +377,7 @@ class Utils {
 
 		vector = vector || new Vector3();
 
-		obj.updateMatrixWorld();
+		obj.updateWorldMatrix( true );
 		vector.setFromMatrixPosition( obj.matrixWorld );
 
 		return vector;
@@ -247,10 +440,33 @@ class Utils {
 		vector = vector || new Vector3();
 		vector = Utils.screenCoordinatesToProjected( coords, renderer, vector );
 
-		vector.z = - 1;
+		vector.z = 0.5;
 		vector.unproject( camera );
+		//console.log( 'unprojected', vector );
 
 		return vector;
+
+	}
+
+	static screenCoordsToWorldDirection( camera, renderer, coords, direction, nCoords ) {
+
+		nCoords = nCoords || ncoords;
+		direction = direction || new Vector3();
+		Utils.normalizeCoords( coords, renderer, nCoords );
+		raycaster.setFromCamera( nCoords, camera );
+		direction.copy( raycaster.ray.direction );
+		return direction;
+
+	}
+
+	static normalizeCoords( coords, renderer, nCoords ) {
+
+		let rect = renderer.domElement.getBoundingClientRect();
+
+		nCoords.x = ( ( coords.x - rect.left ) / rect.width ) * 2 - 1;
+		nCoords.y = - ( ( coords.y - rect.top ) / rect.height ) * 2 + 1;
+
+		return nCoords;
 
 	}
 
@@ -345,13 +561,25 @@ class Utils {
 
 	}
 
+	static printQuaternion( q ) {
+
+		return '(' +
+			Utils.roundTo2( q.w ) + ', ' +
+			Utils.roundTo2( q.x ) + ', ' +
+			Utils.roundTo2( q.y ) + ', ' +
+			Utils.roundTo2( q.z ) +
+			')';
+
+	}
 
 	// For debugging, mainly
 	static printWorldOrientationAndPosition( obj, name ) {
 
 		obj.parent.updateMatrixWorld();
-		let wpos = obj.getWorldPosition();
-		let wq = obj.getWorldQuaternion();
+		let wpos = new Vector3();
+		obj.getWorldPosition( wpos );
+		let wq = new Quaternion();
+		obj.getWorldQuaternion( wq );
 		let yaxis = Utils.yaxis.clone();
 		yaxis.applyQuaternion( wq );
 
@@ -389,6 +617,32 @@ class Utils {
 
 	}
 
+	static localToWorld( obj, vtr ) {
+
+		if ( obj.parent ) {
+
+			obj.parent.updateMatrixWorld();
+			obj.localToWorld( vtr );
+
+		}
+		// else no change
+		return vtr;
+
+	}
+
+	static worldToLocal( obj, vtr ) {
+
+		if ( obj.parent ) {
+
+			obj.parent.updateMatrixWorld();
+			obj.worldToLocal( vtr );
+
+		}
+		// else no change
+		return vtr;
+
+	}
+
 }
 
 // Constants
@@ -400,6 +654,59 @@ Utils.origin = new Vector3( 0, 0, 0 );
 Utils.xaxis = new Vector3( 1, 0, 0 );
 Utils.yaxis = new Vector3( 0, 1, 0 );
 Utils.zaxis = new Vector3( 0, 0, 1 );
+Utils.xaxis4 = new Vector4( 1, 0, 0, 0 );
+Utils.yaxis4 = new Vector4( 0, 1, 0, 0 );
+Utils.zaxis4 = new Vector4( 0, 0, 1, 0 );
 
+Utils.applyM4ToDirection = function () {
+
+	let vec4 = new Vector4();
+	return function ( m4, dir ) {
+
+		vec4.set( dir.x, dir.y, dir.z, 0 );
+		vec4.applyMatrix4( m4 );
+		if ( vec4.w !== 0 ) {
+
+			console.log( 'vec4.w unexpectedly nonzero', vec4 );
+
+		}
+		dir.set( vec4.x, vec4.y, vec4.z );
+		return dir;
+
+	};
+
+}();
+
+Utils.worldQuaternionToLocal = function () {
+
+	let objWorldQ = new Quaternion();
+	return function ( obj, worldQ, target ) {
+
+		target = target || new Quaternion();
+		obj.getWorldQuaternion( objWorldQ );
+		target.multiplyQuaternions( objWorldQ.conjugate(), worldQ );
+		target.normalize();
+
+		return target;
+
+	};
+
+}();
+
+Utils.localQuaternionToWorld = function () {
+
+	let objWorldQ = new Quaternion();
+	return function ( obj, localQ, target ) {
+
+		target = target || new Quaternion();
+		obj.getWorldQuaternion( objWorldQ );
+		target.multiplyQuaternions( objWorldQ, localQ );
+		target.normalize();
+
+		return target;
+
+	};
+
+}();
 
 export default Utils;
