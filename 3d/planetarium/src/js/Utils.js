@@ -118,6 +118,20 @@ class Utils {
 
 	}
 
+	static directionToWorld( obj, dir, target ) {
+
+		target = target || new Vector3();
+		Utils.getWorldCoordinates( obj, target );
+		let worldPos = new Vector3();
+		target.sub( Utils.getWorldCoordinates( obj, worldPos ) );
+		target.normalize();
+
+		console.log( 'directionToWorld',
+					 Utils.vectorToString( Utils.roundVectorTo4( target ) ) );
+		return target;
+
+	}
+
  	static quaternionToObject( q ) {
 
 		return { x: q.x, y: q.y, z: q.z, w: q.w };

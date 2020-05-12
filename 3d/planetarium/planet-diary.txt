@@ -13088,3 +13088,440 @@ Redis design?
 
 Flat file vs RDBMS
 
+
+April 13/20
+
+For planets and atmospheres, could I have a 2-sphere solution, an
+opaque sphere underneath and a not-very-transparent sphere above to
+model atmospheric refraction?
+
+
+April 17/20
+
+Perihelion and Sunset on Mercury
+
+The sun enters at the top, half sets, rises again, then sets
+definitively.
+This video is SILENT!
+Time rate is 43200: 4 seconds = 1 Earth day.
+
+As described in the Astrum Mercury video, 
+https://www.youtube.com/watch?v=m3ZUhpisWeQ
+When Mercury is closest to the Sun - near its perihelion, its motion
+around the Sun makes the Sun go backwards in the sky for a few Earth
+days, instead of forward.
+
+Done using the Dogulean Planetarium, https://www.dogulean.com
+
+
+===============================
+
+Sunsets -
+Generally, brightness of sun on a planet should depend on how much of
+the Sun is showing
+- above the horizon
+- not eclipsed by any of a list of objects (rings, moons)
+
+Above horizon = cutting disk by horizontal line.
+
+
+A rough solution:
+- For each object, compute how much of its disk is above the horizon.
+- For sun, proportion eclipsed by an object is proportion that would
+  be eclipsed times proportion of object's disk that is above horizon.
+
+
+April 20/20
+
+Can we do rings, disks, etc. all in one?
+We need to do planets that have rings and moons.
+We need to do rings when the planet also has moons whose shadows
+can fall on the rings, and the rings' shadow can fall on the moons.
+Conceivably, moons' shadows on other moons, but that would happen rarely.
+
+Forward scattering for rings would add another layer of complication.
+How much?
+
+Meanwhile, could I have one shader that where the object being
+rendered and the shadowing objects could be either rings or spheres?
+
+The two main situations are:
+- main object is a ring, there are a number of spheres, at least one, that could cast
+  shadows on it.
+- main object is a sphere, there may be a ring or other spheres that
+  could cast shadows on it.
+
+In both cases, the main object can "cast a shadow on itself" if the
+sun is on its horizon.
+We may need a way to add up several different shadows.  At least we
+need to discount minor shadows by big ones, like the horizon or, if we
+are a moon, our planet.
+
+
+April 21/20
+
+There can be a jump in tracking when yaxis and projected planetPole are near
+parallel, perhaps opposite.
+In fact at such a place, it seems that dragging does not work while
+tracking is on.
+But why would they ever be actually opposite?  Seems like an unstable
+point.
+
+Could we just turn toward whichever is nearer, up or down?
+
+
+April 22/20
+
+For multi-moon planets, shouldn't we have a limited set of shineback
+relationships?  In most cases, the only important relationship is the
+planet shining back at the moons.  Only for Earth-Moon is the other way
+worth looking at.
+
+Are we taking account of how much of the illuminated part of the other
+planet is visible?
+
+And what are we doing with the planet color?  It seems like it should
+be the color of the backshining planet(s) in the system.
+
+If there are rings, they could also be shineback.  Would it be worth
+bothering?
+
+To start, I am inclined to do moons with only main planet as
+shineback, planets no shineback, except earth.
+
+What would shineback from rings be like?  Complicated?  Issue of
+Partial eclipsing of rings?  Or of main planet by rings?
+
+For the planet meshes with the "same" shader do we get one shader for
+all or one for each?
+
+And the color being passed in - shouldn't that be the color of the
+back-shining planet?
+
+
+We could also have one cycle where we construct planets and another in
+which we do initialization that might require another planet object to
+exist.
+
+Best thing to do might be:
+- Turn off backshine for now, get what there is to work.
+- Switch to 2-stage init and get it to work.
+- Put in one-planet backshine.
+  - Could do that with rings as the shinee.
+
+Find adj and Pseudoplanet options available on mode/home line in
+space travel mode?
+
+Change logs to one per day?  Then I would get an idea of traffic
+volume just from looking at the size of the logs.
+
+
+Apr 23/20
+Not getting shadows on rings, but I think that is how things are
+supposed to be for now.
+And, I think, no shadow of moon on earth.
+
+
+In ringed planet, what are planet center and northpole for?  Just for
+the position and plane of the rings? (yes)
+As things are, it should be the y-direction for one of the groups.
+Or just the world direction of the y-axis of the ringmesh.  We
+should have that in onbeforerender.
+
+What causes the drooping-rings optical illusion?  Is there anything to
+do about it?
+
+What do
+
+   #define TRANSPARENT
+
+and
+
+   transparent: true
+
+do?
+Why don't we seem to need them for the rings?
+
+Make a material builder with
+- add rings
+- add shadowing planets
+- add shineback planet(s)
+
+
+Apr 24/20
+
+How would material builder work?
+
+Add this or add that setting a define and adding some uniforms.
+With each this or that, a method to update uniform values in
+onbeforerender.
+
+Is that all?
+
+For rings, how do we get the normal?
+
+What does USE_UV do?
+
+
+Apr 26/20
+
+What if I assembled shader from string pieces instead of using
+#ifdefs?
+Wouldn't that be better?
+Declaration piece, libary piece (ancillary functions), implementation piece (main())
+
+
+Apr 27/20
+
+How would we do shineback from planet to ring?
+Would want a sort of average of the light from the bottom half of the
+planet, though just what that would be would depend on 
+
+
+Apr 29/20
+
+Want planet labels only and in that case don't need to avoid stars (?)
+
+North pole of barycenter?  Equator should be same as ecliptic.
+Ecliptic should be that of Jupiter?
+
+And for earth-moon, plane of orbit of moon?
+Or how about ecliptic of home planet?  the it would change orientation
+as we move from planet to planet.
+
+
+April 30/20
+
+Issues about keybodard-only.
+
+- in ST, what drag and mouse wheel do depends on where the cursor is,
+  so shouldn't we have a way to place the cursor?
+  
+Strange behavior when directly over N pole of barycenter.
+
+
+If we want to allow zoom < 1, need an easy way to reset it.
+
+
+When moon label on?
+
+For barycenter we want north pole to be ecliptic pole of Jupiter.
+
+When tracking, can we move to the pole, can we move the pole
+gradually?
+Or should we just stay slightly off the pole?
+
+
+May 1/20
+
+Limit latitude to +- 89.99999, secretly as for altitude. x
+Fix barycenter north pole to be normal to Jupiter ecliptic x
+ - but that wasn't a problem - it was changing distance of Jupiter.
+Put min zoom back to 1. x
+
+Styling for keyboard accessibility.
+Think some more about whether I can imitate mouse drag/wheel.
+Make an X appear when styling is on.  Plain arrows move it,
+Shift-arrows drag it, pg up down is mouse wheel.
+
+
+Change name of doguleez@gmail.com. x
+Hook up newer Mercury sunset.  x
+
+Put link to channel/playlist on home page.
+Links to individual videos where they occur on adventure pages.
+
+Channel:
+https://www.youtube.com/channel/UCdp90Lh23aOZTD3GKhGmHvg/featured
+
+Should I just make a new gmail account dogulean, name Dogulean
+Planetarium, and move everything over there?
+
+
+Clean up redundancy in handling poles of barycenters.
+
+
+Add barycenter of solar system and of earth-moon system.
+Increase planet and sun-moon mag  upper limits.
+Add "planets only" labeling level.
+Prevent weird behavior of tracking at poles by limiting latitude to +=
+89.99999.
+
+
+May 2/20
+
+We could perhaps save focus and put it back where it was when we
+dismiss control panel.
+
+Elevation is changing when we open control panel.
+- No, it is just making space at the bottom for the control panel.
+Zoom about 160 is right.
+
+-----------------------------------------------
+
+Script for "Sunset on the Rings of Saturn"
+1) Default view, perhaps from today with the moon rising.
+   Control Panel
+   ST mode
+
+2) Location
+   Floating
+
+   Screen Deco
+   Everything off
+
+3) View Earth, back off.
+   
+4) Saturn
+   View Saturn
+   Center planet,
+
+   DECIMALS 0
+   Look around 360 and come back.
+   ALTITUDE 1
+
+5) VIEW sun
+   - STARS BB about 25
+   - PLANETS sun mag 40
+
+7) TURN RIGHT, Longitude all the way around.
+   VIEW Sun
+   - get rings in picture, level
+
+9) DECIMALS 2
+   Lat about 2
+	ALt to 1.15
+    DECIMALS 3 - CHANGE TO 2 when get to solid part
+	And do 7 then, lat to about 20 after turn
+	Lat back to 2
+ 	Track Sun
+	 DECIMALS 2
+	Alt to gap, then DECIMALS 3
+	Alt about 2.35 - beyond rings
+	Sun below middle
+	DECIMALS 2
+    Lat to about -2
+	Alt to about 1.15
+	Lat to about 2.5
+
+
+10) Sun to a little above middle
+    Alt about 1.3
+	LOCATION and DATE/TIME open
+	Time forward by months to about 2024/12.
+	Adjust to flatten rings and align.
+	CLOSE LOCATION
+	Forward by days until sun sets.
+	Pull down till sun is at lower 1/4.
+
+    DECIMALS 1
+	Lat down to about -1.7
+
+11) OSC on.
+    Tracking off
+    Close CP
+    Real time
+	VIEW Saturn
+	Center planet
+	Forward by months to 2049/04/03
+
+End.
+
+
+
+Could I track the Sun:
+- keeping rings level
+- staying at longitude nearest Sun.
+
+
+May 3/20
+
+Turn off osc when control panel up?
+And remove the button.
+
+-------------------------
+
+Putting control panel at the side
+- whenever there is a change, get control panel size and subtract it?
+
+- issue of changing size of renderer, too.
+
+
+May 7/20
+
+SG Tracking
+Ground does stay level, but sun moves if off center.
+Center of screen stays put with rotation, but moves with revolution.
+Camera direction sort of floats, though the camera does not.
+
+Could we use something like this for camera control to convert st
+"free" dragging to sg cpmstrained dragging.
+
+
+May 8/20
+
+Could I:
+- Record camera view position on screen.
+  - no need, it is always the center.
+- move camera to tracked item.
+- rotate so y-axis is up
+- move view back to same place on the screen, i.e. move same place
+  back to center.
+
+------------------------------------
+How to do longitudinal slip tracking
+
+Relative to home planet
+
+- old position of camera (spherical)
+- old and new position of tracked planet (spherical)
+
+Add difference in RA of tracked planet to pos of camera
+Point to planet at new lat long and old radius.
+Modify long only according to change in radius.  Or maybe position altogether.
+- Try that first anyway.
+
+
+May 9/20
+
+When setting planet does viewer need to do something different
+depending on tracking type?
+
+For slip, should go to a place with the same view of the tracked
+thing.  Maybe for all.
+
+
+May 10/20
+
+We don't need slip tracking to get a good sunset on the rings, just float.
+
+
+
+May 11/20
+
+Could I program the planetarium to run a script, with changes in
+settings timed?  Then I could make a script and just run it to get a
+video.
+
+Then the CP need not be visible and several things could change at the
+same time.  In rings things, time, zoom, and latitude.
+
+
+  3600
+    24
+  ----
+ 14400
+ 7200
+ -----
+ 86400
+
+
+Sunset outline
+- View Saturn from above somewhat before sunset, so we can see planet
+  and rings
+- Decrease latitude and altitude till we can see Sun and equinox
+  Start time, gradually apply zoom, decrease sun mag, continue others
+  more slowly till after sunset.
+- reset to before sunset, from below rings
+
+- same without lines

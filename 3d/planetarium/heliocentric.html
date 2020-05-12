@@ -232,12 +232,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="nonoption">
 		  <tr id="float-row"
 			  title="Whether location rotates with planet (fixed) or not (floating).">
-			<td colspan="2">
+			<td colspan="3">
               Position Type&nbsp;&nbsp;
             </td>
-            <td colspan="3">
+            <td colspan="4">
               <select id="float" tabindex="1">
-				<option value="false">Fixed To Planet
+				<option value="false">Fixed
 				<option value="true">Floating
 			  </select>
             </td>
@@ -266,7 +266,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                  onchange works as expected for oninput.  Also, Chrome 
 				 (at least) uses oninput to for text entered into a number box.
               -->
-            <td colspan="3">
+            <td colspan="2">
               <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="1">
             </td>
             <td>
@@ -278,7 +278,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td colspan="1">
               Longitude&nbsp;&nbsp;
             </td>
-            <td colspan="3">
+            <td colspan="2">
               <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="1">
             </td>
             <td>
@@ -289,7 +289,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td colspan="1">
               Altitude
             </td>
-            <td colspan="3">
+            <td colspan="2">
               <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="1">
             </td>
             <td>
@@ -298,7 +298,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
 		  </tr>
 		  <tr>
-			<td colspan="2">
+			<td colspan="5">
 			  <input type="button"
 					 id="geolocate"
 					 value="Set From Geolocation" tabindex="1">
