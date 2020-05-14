@@ -13525,3 +13525,170 @@ Sunset outline
 - reset to before sunset, from below rings
 
 - same without lines
+
+
+May 12/20
+
+git branch
+  change_planets
+  cp_column
+  dev
+  device_orientation_control
+  label
+* master
+  reorg1
+  rollup
+  slip-tracking
+  starinfo
+  tmp
+
+ change_planets             383522e Initial try at code for changing planets.
+  cp_column                  29e3553 First cut at putting control panel in a separate div and making webgl output resize when CP appears, disappears, or changes. Problems: - resizing renderer? - getting real size of webgl window as CP changes.
+  dev                        b0aa07b Another fix to a stray context menu click event during view dragging.
+  device_orientation_control 82bbda7 The control
+  label                      bf06003 Make Viewer Location narrower on ctrl panel. Add an experimental function to Utils.js.
+* master                     7c2c02d Merge branch 'label', containing recent development.
+  rollup                     28416ff Try multiple handlers for one mouse event.
+  slip-tracking              0094c26 Prelim work on slip tracking, where long. of camera follows tracked planet.
+  starinfo                   434146f Cleanup, slow down zoom.
+  tmp                        fa98a61 Finished main shader work. Shineback adjusts to sunbrightness but not to sunmoonmag. Fudge factor to turn down excess brightness in ringed planet material.
+
+
+May 13/20
+
+https://www.youtube.com/channel/UCdp90Lh23aOZTD3GKhGmHvg
+
+Things to look at for now.
+- Reducing star and planet magnification with zoom.
+- Increasing sun mag as we are farther from it?
+- maybe make whether to show sun label depend on how big it is.
+- straightening out refresh cycle
+- scripting
+
+------------------------------------------------------------------
+
+Refresh cycle:
+settings changes, including time
+compute planet positions
+compute viewer location (planet movement, float and maybe slip)
+compute view direction (tracking - otherwise doesn't change).
+sizes of things (zoom, mag and boost settings)?
+- zoom - camera
+- mag and boost - sizes of individual things
+eclipsing - at render time
+labels - parallel
+
+
+Files
+
+Input:
+ContextMenu
+onload
+SettingsControl
+
+State:
+SSettings
+
+Fixed position items, may be affected by zoom, mag:
+ConstellationLabel
+constellations
+DecoratedStar
+StarLabel
+Star
+Bands
+Text
+
+Moving items:
+DecoratedPlanet
+LabeledStar  - move stuff about shadow stars out so it is static?
+LabelManager
+ShadowStar (+ StarLabel)
+Time (in some sense)
+
+Planet positions:
+Planets
+MoonRealOrbit
+
+Materials, shadows:
+MaterialBuilder
+
+Initialization, listeners:
+planetarium
+
+Utilities:
+Utils
+Geometry
+
+Unused:
+Orientation
+
+=============================================
+
+Initialization:   (what is special about initialization, as opposed to
+refresh?)
+onload
+SettingsControl
+planetarium
+Viewer
+
+
+May 14/20
+
+Structure:
+
+We have
+- a star model
+- a solar system model
+
+We could consider those together as one thing.
+Are labels and shadow planets part of the models?
+
+Some of our settings affect the model(s)
+- star BB and color level (Stars)
+- planet/sun/moon mag and sun brightness
+- turning labels on/off?
+
+We have also
+- a viewer (camera)
+
+Most settings affect that:
+- mode
+- location, incl home planet
+- view direction
+- zoom
+- tracking
+
+Is Date/Time part of the model or is it "position in time" of the
+viewer or is it something else?
+
+Are lines part of model or something else.
+
+If labels are part of the model, then we have some feedback from
+viewer to model, because zoom affects size of labels
+(and width of lines).
+Is there anything else?
+
+Somethings can be thought of a just affecting display.
+- timezone
+- screen decorations
+- does turning labels/lines on/off, changing label color count here or
+  as changing the model.
+
+And all our clicks, drags, control panel, onscreen controls are controller.
+
+
+In star and planet models there are two layers
+Stars and Planets, the part unaffected at all by settings.
+Decorated..., the part affected by BB, color, mag, brightness(?) and
+which actually appear in the view.
+
+Sort of math model and 3D model.
+Bands and labels would be part of the outer (3D) model.
+Maybe screen decorations too?
+
+In MVC, I think settings would be part of model.  CP itself would be
+part of view.  Just pressing buttions, etc., would be part of control.
+
+Where exactly does planetarium fit in?
+- A mixed bag - initialization, controls, refresh, mostly.
+
