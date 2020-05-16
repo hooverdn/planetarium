@@ -1,4 +1,4 @@
-import SettingsControl from './SettingsControl.js';
+import HtmlController from './HtmlController.js';
 import { init } from './planetarium.js';
 import { WEBGL } from './WebGL';
 
@@ -9,7 +9,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 } else {
 
-	let SC = SettingsControl;
+	let HC = HtmlController;
 
 	function allowDrop( ev ) {
 
@@ -159,246 +159,246 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'controls', 'dragstart', drag );
 		addListenerById( 'controls-inner', 'dragstart', ev => ev.preventDefault() );
 
-		addListenerById( 'mode', 'change', SC.updateMode );
-		addListenerById( 'planet', 'change', () => SC.updateValue( 'location', 'planet' ) );
+		addListenerById( 'mode', 'change', HC.updateMode );
+		addListenerById( 'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 
-		addListenerById( 'float', 'change', () => SC.updateBoolean( 'location', 'float' ) );
-		addListenerById( 'decimals', 'change', () => SC.updateValue( 'location', 'decimals' ) );
+		addListenerById( 'float', 'change', () => HC.updateBoolean( 'location', 'float' ) );
+		addListenerById( 'decimals', 'change', () => HC.updateValue( 'location', 'decimals' ) );
 
 		addListenerById( 'latitude-range', 'input',
-						 () => SC.updateNumber( 'location', 'latitude', 'range', 'number' ) );
+						 () => HC.updateNumber( 'location', 'latitude', 'range', 'number' ) );
 		addListenerById( 'latitude-range', 'change',
-						 () => SC.updateNumber( 'location', 'latitude', 'range', 'number' ) );
+						 () => HC.updateNumber( 'location', 'latitude', 'range', 'number' ) );
 
 		addListenerById( 'latitude-number', 'input',
-						 () => SC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
+						 () => HC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
 		addListenerById( 'latitude-number', 'change',
-						 () => SC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
+						 () => HC.updateNumber( 'location', 'latitude', 'number', 'range' ) );
 		addListenerById( 'latitude-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'longitude-range', 'input',
-						 () => SC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
+						 () => HC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
 		addListenerById( 'longitude-range', 'change',
-						 () => SC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
+						 () => HC.updateNumber( 'location', 'longitude', 'range', 'number' ) );
 
 		addListenerById( 'longitude-number', 'input',
-						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'longitude-number', 'change',
-						 () => SC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'location', 'longitude', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'longitude-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'altitude-range', 'input',
-						 () => SC.updateNumberExponential( 'location', 'altitude', 'range', 'number' ) );
+						 () => HC.updateNumberExponential( 'location', 'altitude', 'range', 'number' ) );
 		addListenerById( 'altitude-range', 'change',
-						 () => SC.updateNumberExponential( 'location', 'altitude', 'range', 'number' ) );
+						 () => HC.updateNumberExponential( 'location', 'altitude', 'range', 'number' ) );
 		addListenerById( 'altitude-number', 'input',
-						 () => SC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
+						 () => HC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
 		addListenerById( 'altitude-number', 'change',
-						 () => SC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
+						 () => HC.updateNumberLogarithmic( 'location', 'altitude', 'number', 'range' ) );
 		addListenerById( 'altitude-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById( 'geolocate', 'click', SC.geolocate );
+		addListenerById( 'geolocate', 'click', HC.geolocate );
 
 		addListenerById( 'elevation-range', 'input',
-						 () => SC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
 		addListenerById( 'elevation-range', 'change',
-						 () => SC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
 		addListenerById( 'elevation-number', 'input',
-						 () => SC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
+						 () => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
 		addListenerById( 'elevation-number', 'change',
-						 () => SC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
+						 () => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
 		addListenerById( 'elevation-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'rotation-range', 'input',
-						 () => SC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
 		addListenerById( 'rotation-range', 'change',
-						 () => SC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
 		addListenerById( 'rotation-number', 'input',
-						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'rotation-number', 'change',
-						 () => SC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'view', 'rotation', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'rotation-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'roll-range', 'input',
-						 () => SC.updateNumber( 'view', 'roll', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
 		addListenerById( 'roll-range', 'change',
-						 () => SC.updateNumber( 'view', 'roll', 'range', 'number' ) );
+						 () => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
 		addListenerById( 'roll-number', 'input',
-						 () => SC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'change',
-						 () => SC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
+						 () => HC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'zoom-range', 'input',
-						 () => SC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
+						 () => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
 		addListenerById( 'zoom-range', 'change',
-						 () => SC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
+						 () => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
 		addListenerById( 'zoom-number', 'input',
-						 () => SC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
+						 () => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
 		addListenerById( 'zoom-number', 'change',
-						 () => SC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
+						 () => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
 		addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'view-planet', 'change',
-						 () => SC.viewPlanet( 'view', 'view-planet' ) );
+						 () => HC.viewPlanet( 'view', 'view-planet' ) );
 		addListenerById( 'view-planet', 'click',
-						 () => SC.viewPlanet( 'view', 'view-planet' ) );
+						 () => HC.viewPlanet( 'view', 'view-planet' ) );
 
 		addListenerById( 'tracking', 'change',
-						 () => SC.updateValue( 'view', 'tracking' ) );
-		addListenerById( 'restoreViewDefaults', 'click', SC.restoreViewDefaults );
-		//addListenerById( 'restoreViewDefaults', 'touchend', SC.restoreViewDefaults );
+						 () => HC.updateValue( 'view', 'tracking' ) );
+		addListenerById( 'restoreViewDefaults', 'click', HC.restoreViewDefaults );
+		//addListenerById( 'restoreViewDefaults', 'touchend', HC.restoreViewDefaults );
 
 		addListenerById( 'gmt_offset', 'input',
 						 () =>
-						 SC.updateValue( 'time', 'gmt_offset' ) );
+						 HC.updateValue( 'time', 'gmt_offset' ) );
 		addListenerById( 'gmt_offset', 'change',
-						 () => SC.updateValue( 'time', 'gmt_offset' ) );
+						 () => HC.updateValue( 'time', 'gmt_offset' ) );
 		addListenerById( 'gmt_offset', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'gmt_offset', 'wheel', SC.scrollNumber );
+		addListenerById( 'gmt_offset', 'wheel', HC.scrollNumber );
 
-		addListenerById( 'datetime-year', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-month', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-date', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-hours', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-minutes', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-seconds', 'input', SC.changeTimeNumber );
-		addListenerById( 'datetime-year', 'change', SC.changeTimeNumber );
-		addListenerById( 'datetime-month', 'change', SC.changeTimeNumber );
-		addListenerById( 'datetime-date', 'change', SC.changeTimeNumber );
-		addListenerById( 'datetime-hours', 'change', SC.changeTimeNumber );
-		addListenerById( 'datetime-minutes', 'change', SC.changeTimeNumber );
-		addListenerById( 'datetime-seconds', 'change', SC.changeTimeNumber );
+		addListenerById( 'datetime-year', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-month', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-date', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-hours', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-minutes', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-seconds', 'input', HC.changeTimeNumber );
+		addListenerById( 'datetime-year', 'change', HC.changeTimeNumber );
+		addListenerById( 'datetime-month', 'change', HC.changeTimeNumber );
+		addListenerById( 'datetime-date', 'change', HC.changeTimeNumber );
+		addListenerById( 'datetime-hours', 'change', HC.changeTimeNumber );
+		addListenerById( 'datetime-minutes', 'change', HC.changeTimeNumber );
+		addListenerById( 'datetime-seconds', 'change', HC.changeTimeNumber );
 
-		// addListenerById( 'datetime-year', 'touchstart', SC.setInterval( SC.changeTime, { years: 1 }, 250 ) );
-		// addListenerById( 'datetime-month', 'touchstart', SC.setInterval( SC.changeTime, { months: 1 }, 250 ) );
-		// addListenerById( 'datetime-date', 'touchstart', SC.setInterval( SC.changeTime, { days: 1 }, 250 ) );
-		// addListenerById( 'datetime-hours', 'touchstart', SC.setInterval( SC.changeTime, { hours: 1 }, 250 ) );
-		// addListenerById( 'datetime-minutes', 'touchstart', SC.setInterval( SC.changeTime, { minutes: 1 }, 250 ) );
-		// addListenerById( 'datetime-seconds', 'touchstart', SC.setInterval( SC.changeTime, { seconds: 1 }, 250 ) );
-		// addListenerById( 'datetime-millis', 'touchstart', SC.setInterval( SC.changeTime, { millis: 1 }, 250 ) );
+		// addListenerById( 'datetime-year', 'touchstart', HC.setInterval( HC.changeTime, { years: 1 }, 250 ) );
+		// addListenerById( 'datetime-month', 'touchstart', HC.setInterval( HC.changeTime, { months: 1 }, 250 ) );
+		// addListenerById( 'datetime-date', 'touchstart', HC.setInterval( HC.changeTime, { days: 1 }, 250 ) );
+		// addListenerById( 'datetime-hours', 'touchstart', HC.setInterval( HC.changeTime, { hours: 1 }, 250 ) );
+		// addListenerById( 'datetime-minutes', 'touchstart', HC.setInterval( HC.changeTime, { minutes: 1 }, 250 ) );
+		// addListenerById( 'datetime-seconds', 'touchstart', HC.setInterval( HC.changeTime, { seconds: 1 }, 250 ) );
+		// addListenerById( 'datetime-millis', 'touchstart', HC.setInterval( HC.changeTime, { millis: 1 }, 250 ) );
 
 
-		addListenerById( 'real-time', 'click', SC.realTime );
-		addListenerById( 'localtime', 'click', SC.setLocalTime );
+		addListenerById( 'real-time', 'click', HC.realTime );
+		addListenerById( 'localtime', 'click', HC.setLocalTime );
 
 		addListenerById( 'time-rate', 'input',
-						 () => SC.updateTimeRate( 'time', 'time-rate' ) );
+						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
 		addListenerById( 'time-rate', 'change',
-						 () => SC.updateTimeRate( 'time', 'time-rate' ) );
+						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
 		addListenerById( 'time-rate', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'time-rate', 'wheel', SC.scrollTimeRate );
+		addListenerById( 'time-rate', 'wheel', HC.scrollTimeRate );
 
 		addListenerById( 'time-rate-one', 'click',
-						 () => SC.updateTimeRate( 'time', 1 ) );
-		addListenerById( 'toggle-clock', 'click', SC.toggleTimeStopped );
+						 () => HC.updateTimeRate( 'time', 1 ) );
+		addListenerById( 'toggle-clock', 'click', HC.toggleTimeStopped );
 
 		// addListenerById( 'starradius-range', 'input',
-		// 				 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
+		// 				 () => HC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
 		// addListenerById( 'starradius-range', 'change',
-		// 				 () => SC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
+		// 				 () => HC.updateNumber( 'stars', 'starradius', 'range', 'number' ) );
 		// addListenerById( 'starradius-number', 'input',
-		// 				 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
+		// 				 () => HC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
 		// addListenerById( 'starradius-number', 'change',
-		// 				 () => SC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
+		// 				 () => HC.updateNumber( 'stars', 'starradius', 'number', 'range' ) );
 		// addListenerById( 'starradius-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'starbrightness-range', 'input',
-						 () => SC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );
+						 () => HC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );
 		addListenerById( 'starbrightness-range', 'change',
-						 () => SC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );
+						 () => HC.updateNumber( 'stars', 'starbrightness', 'range', 'number' ) );
 		addListenerById( 'starbrightness-number', 'input',
-						 () => SC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
+						 () => HC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
 		addListenerById( 'starbrightness-number', 'change',
-						 () => SC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
+						 () => HC.updateNumber( 'stars', 'starbrightness', 'number', 'range' ) );
 		addListenerById( 'starbrightness-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'colorlevel-range', 'input',
-						 () => SC.updateNumber( 'stars', 'colorlevel', 'range', 'number' ) );
+						 () => HC.updateNumber( 'stars', 'colorlevel', 'range', 'number' ) );
 		addListenerById( 'colorlevel-range', 'change',
-						 () => SC.updateNumber( 'stars', 'colorlevel', 'range', 'number' ) );
+						 () => HC.updateNumber( 'stars', 'colorlevel', 'range', 'number' ) );
 		addListenerById( 'colorlevel-number', 'input',
-						 () => SC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
+						 () => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
 		addListenerById( 'colorlevel-number', 'change',
-						 () => SC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
+						 () => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
 		addListenerById( 'colorlevel-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById( 'restoreStarDefaults', 'click', SC.restoreStarDefaults );
+		addListenerById( 'restoreStarDefaults', 'click', HC.restoreStarDefaults );
 
 		addListenerById( 'planetmag-range', 'input',
-						 () => SC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
 		addListenerById( 'planetmag-range', 'change',
-						 () => SC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
 		addListenerById( 'planetmag-number', 'input',
-						 () => SC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
 		addListenerById( 'planetmag-number', 'change',
-						 () => SC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
 		addListenerById( 'planetmag-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'planetcolor', 'change',
-						 () => SC.updateValue( 'planets', 'planetcolor' ) );
+						 () => HC.updateValue( 'planets', 'planetcolor' ) );
 
 		addListenerById( 'sunmoonmag-range', 'input',
-						 () => SC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
 		addListenerById( 'sunmoonmag-range', 'change',
-						 () => SC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
 		addListenerById( 'sunmoonmag-number', 'input',
-						 () => SC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
 		addListenerById( 'sunmoonmag-number', 'change',
-						 () => SC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
 		addListenerById( 'sunmoonmag-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'sunbrightness-range', 'input',
-						 () => SC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
 		addListenerById( 'sunbrightness-range', 'change',
-						 () => SC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
+						 () => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
 		addListenerById( 'sunbrightness-number', 'input',
-						 () => SC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
 		addListenerById( 'sunbrightness-number', 'change',
-						 () => SC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
+						 () => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
 		addListenerById( 'sunbrightness-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById( 'restorePlanetDefaults', 'click', SC.restorePlanetDefaults );
+		addListenerById( 'restorePlanetDefaults', 'click', HC.restorePlanetDefaults );
 
 		addListenerById( 'lines', 'change',
-						 () => SC.updateLines( 'decoration', 'lines' ) );
+						 () => HC.updateLines( 'decoration', 'lines' ) );
 		addListenerById( 'labels', 'change',
-						 () => SC.updateLabels( 'decoration', 'labels' ) );
+						 () => HC.updateLabels( 'decoration', 'labels' ) );
 		addListenerById( 'colorblind', 'change',
-						 () => SC.updateColorblind( 'decoration', 'colorblind' ) );
+						 () => HC.updateColorblind( 'decoration', 'colorblind' ) );
 		addListenerById( 'os-controls-on', 'change',
-						 () => SC.updateOsControls( 'decoration', 'os-controls-on' ) );
+						 () => HC.updateOsControls( 'decoration', 'os-controls-on' ) );
 		addListenerById( 'directions', 'change',
-						 () => SC.updateDirectionMarkers( 'decoration', 'directions' ) );
+						 () => HC.updateDirectionMarkers( 'decoration', 'directions' ) );
 
 		addListenerById( 'restoreDecorationDefaults', 'click',
-						 SC.restoreDecorationDefaults );
+						 HC.restoreDecorationDefaults );
 		addListenerById( 'dismiss', 'click',
-						 SC.dismissContextMenu );
-		addListenerById( 'restoreDefaults', 'click', SC.restoreAllDefaults );
+						 HC.dismissContextMenu );
+		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
 
 		let floatFixed = document.getElementById( 'os-float' );
 		floatFixed.style.width = '4em';
-		floatFixed.addEventListener( 'click', SC.toggleFloat, { passive: false } );
+		floatFixed.addEventListener( 'click', HC.toggleFloat, { passive: false } );
 		document.getElementById( 'os-lines' )
-			.addEventListener( 'click', SC.toggleLines, { passive: false } );
+			.addEventListener( 'click', HC.toggleLines, { passive: false } );
 		// document.getElementById( 'os-colorblind' )
-		// 	.addEventListener( 'click', SC.toggleColors, { passive: false } );
+		// 	.addEventListener( 'click', HC.toggleColors, { passive: false } );
 		document.getElementById( 'os-set-real-time' )
-			.addEventListener( 'click', SC.realTime, { passive: false } );
+			.addEventListener( 'click', HC.realTime, { passive: false } );
 		document.getElementById( 'os-look-down' )
-			.addEventListener( 'click', SC.lookDown, { passive: false } );
+			.addEventListener( 'click', HC.lookDown, { passive: false } );
 
-		addListenerById( 'os-year', 'change', SC.changeTimeNumber );
-		addListenerById( 'os-month', 'change', SC.changeTimeNumber );
-		addListenerById( 'os-date', 'change', SC.changeTimeNumber );
-		addListenerById( 'os-hours', 'change', SC.changeTimeNumber );
-		addListenerById( 'os-minutes', 'change', SC.changeTimeNumber );
-		addListenerById( 'os-year', 'input', SC.changeTimeNumber );
-		addListenerById( 'os-month', 'input', SC.changeTimeNumber );
-		addListenerById( 'os-date', 'input', SC.changeTimeNumber );
-		addListenerById( 'os-hours', 'input', SC.changeTimeNumber );
-		addListenerById( 'os-minutes', 'input', SC.changeTimeNumber );
+		addListenerById( 'os-year', 'change', HC.changeTimeNumber );
+		addListenerById( 'os-month', 'change', HC.changeTimeNumber );
+		addListenerById( 'os-date', 'change', HC.changeTimeNumber );
+		addListenerById( 'os-hours', 'change', HC.changeTimeNumber );
+		addListenerById( 'os-minutes', 'change', HC.changeTimeNumber );
+		addListenerById( 'os-year', 'input', HC.changeTimeNumber );
+		addListenerById( 'os-month', 'input', HC.changeTimeNumber );
+		addListenerById( 'os-date', 'input', HC.changeTimeNumber );
+		addListenerById( 'os-hours', 'input', HC.changeTimeNumber );
+		addListenerById( 'os-minutes', 'input', HC.changeTimeNumber );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the
@@ -411,15 +411,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		//addListenerById( 'os-minutes', 'mouseout', blurTarget );
 
 		addListenerById( 'os-planet', 'change',
-						 ( ev ) => SC.updateValue( 'location', 'planet', ev ) );
+						 ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
 
 		addListenerById( 'os-view-planet', 'click',
-						 ( ev ) => SC.viewPlanet( 'view', 'view-planet', ev ) );
+						 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
 		addListenerById( 'os-view-planet', 'change',
-						 ( ev ) => SC.viewPlanet( 'view', 'view-planet', ev ) );
+						 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
 
 		addListenerById( 'os-tracking', 'change',
-						 ( ev ) => SC.updateValue( 'view', 'tracking', ev ) );
+						 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
 
 		init( window, isMobile, isAndroid, isApple );
 

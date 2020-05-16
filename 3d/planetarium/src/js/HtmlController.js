@@ -50,33 +50,6 @@ let lastSeconds = undefined;
 
 let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 
-function capitalize( str ) {
-
-	return str.charAt( 0 ).toUpperCase() + str.slice( 1 );
-
-}
-
-function message( msg ) {
-
-	let msgElem = document.getElementById( 'msg' );
-	msgElem.innerHTML = msg;
-	msgElem.style.display = 'block';
-	msgElem.style[ 'font-size' ] = '22px';
-	msgElem.style.left = '0px';
-	msgElem.style.width = '400px';
-	msgElem.style.height = '60px';
-	msgElem.style.top = '0px';
-	msgElem.style.opacity = 0.8;
-
-	setTimeout( function () {
-
-		msgElem.style.opacity = 0;
-
-	}, 20000 );
-
-}
-
-
 // make reloading page a safe way to escape from high time rate eating
 // up too many cycles.
 let rate = ssettings.get( 'time', 'rate' );
@@ -101,62 +74,7 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 }
 
 
-let intervalID = undefined;
-
-class SettingsControl {
-
-	static setInterval( func, arg, interval, callFirst ) {
-
-		if ( callFirst === undefined ) callFirst = true;
-		return function ( ev ) {
-
-			if ( ev ) {
-
-				ev.stopPropagation();
-				ev.preventDefault();
-
-			}
-			clearInterval( intervalID );
-			if ( callFirst ) func( arg );
-			intervalID = setTimeout(
-				function intFunc() {
-
-					func( arg );
-					// iOS Safari doesn't, or didn't, have setInterval.
-					intervalID = setTimeout( intFunc, interval );
-
-				},
-				interval
-			);
-
-		};
-
-	}
-
-	static clearInterval( ev ) {
-
-		if ( ev ) {
-
-			ev.preventDefault();
-			ev.stopPropagation();
-
-		}
-
-		if ( intervalID !== undefined ) {
-
-			clearTimeout( intervalID );
-			intervalID = undefined;
-
-		}
-
-	}
-
-	static clearIntervalAndDiscardSavedView( ev ) {
-
-		SettingsControl.clearInterval( ev );
-		SettingsControl.osDiscardSavedView();
-
-	}
+class HtmlController {
 
 	static updateNumber( section, item, type1, type2, lower, upper ) {
 
@@ -362,8 +280,8 @@ class SettingsControl {
 
 	static updateMode() {
 
-		let mode = SettingsControl.updateValue( 'general', 'mode' );
-		SettingsControl.applyMode( mode );
+		let mode = Thizz.updateValue( 'general', 'mode' );
+		Thizz.applyMode( mode );
 		return mode;
 
 	}
@@ -439,7 +357,7 @@ class SettingsControl {
 				// so setHomePlanet doesn't set it from zenith first.
 				ssettings.set( 'location', 'planet', 'earth' );
 				ssettings.set( 'location', 'float', false );
-				SettingsControl.setLocationValues();
+				Thizz.setLocationValues();
 				if ( viewer ) {
 
 					viewer.rotateDegrees(
@@ -454,8 +372,8 @@ class SettingsControl {
 					Bands.bands.setPlanet( 'earth' );
 
 				}
-				SettingsControl.setViewValues();
-				SettingsControl.setDecorationValues();
+				Thizz.setViewValues();
+				Thizz.setDecorationValues();
 				viewer.setDirectionTextVisible();
 
 				// onscreen
@@ -578,7 +496,7 @@ class SettingsControl {
 		case 'time-gmt_offset':
 			ssettings.set( section, item, value );
 			ssettings.set( 'time', 'local_time', false );
-			SettingsControl.setTimeValues();
+			Thizz.setTimeValues();
 			break;
 
 		default:
@@ -693,7 +611,7 @@ class SettingsControl {
 		ev.stopPropagation();
 		let floating = ! ssettings.get( 'location', 'float' );
 		ssettings.set( 'location', 'float', floating );
-		SettingsControl.setBoolean( 'location', 'float', floating );
+		Thizz.setBoolean( 'location', 'float', floating );
 		document.getElementById( 'os-float' ).value =
 			floating ? 'Floating' : 'Fixed';
 
@@ -705,7 +623,7 @@ class SettingsControl {
 		ev.stopPropagation();
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
 		ssettings.set( 'decoration', 'lines', linesOn );
-		SettingsControl.setBoolean( 'decoration', 'lines', linesOn );
+		Thizz.setBoolean( 'decoration', 'lines', linesOn );
 		Bands.bands.setVisible( linesOn );
 
 	}
@@ -740,7 +658,7 @@ class SettingsControl {
 		ev.stopPropagation();
 		let colorblind = ! ssettings.get( 'decoration', 'colorblind' );
 		StarLabel.setColorScheme( colorblind );
-		SettingsControl.setBoolean( 'decoration', 'colorblind', colorblind );
+		Thizz.setBoolean( 'decoration', 'colorblind', colorblind );
 
 	}
 
@@ -808,14 +726,14 @@ class SettingsControl {
 			// due to network failure.
 			if ( devicePosition ) {
 
-				SettingsControl.successCallback( devicePosition );
+				Thizz.successCallback( devicePosition );
 
 			}
 
 			geolocateDone = false;
 			navigator.geolocation.getCurrentPosition(
-				SettingsControl.successCallback,
-				SettingsControl.errorCallback
+				Thizz.successCallback,
+				Thizz.errorCallback
 			);
 
 			return true;
@@ -828,8 +746,8 @@ class SettingsControl {
 
 	static setGeneralValues() {
 
-		let mode = SettingsControl.setValue( 'general', 'mode' );
-		SettingsControl.applyMode( mode );
+		let mode = Thizz.setValue( 'general', 'mode' );
+		Thizz.applyMode( mode );
 
 	}
 
@@ -839,12 +757,12 @@ class SettingsControl {
 		var longitude = ssettings.get( 'location', 'longitude' );
 		if ( forceGeolocate ) {
 
-			SettingsControl.geolocate();
+			Thizz.geolocate();
 
 		} else if ( latitude == 500 || longitude == 500 ) {
 
 			// geolocate
-			if ( ! SettingsControl.geolocate() ) {
+			if ( ! Thizz.geolocate() ) {
 
 				// use backup values
 				ssettings.set( 'location', 'latitude', 40.0 );
@@ -854,18 +772,18 @@ class SettingsControl {
 
 		}
 
-		SettingsControl.setValue( 'location', 'decimals' );
-		SettingsControl.setNumber( 'location', 'latitude' );
-		SettingsControl.setNumber( 'location', 'longitude' );
+		Thizz.setValue( 'location', 'decimals' );
+		Thizz.setNumber( 'location', 'latitude' );
+		Thizz.setNumber( 'location', 'longitude' );
 
 		if ( document.getElementById( 'home-planet' ) ) {
 
-			SettingsControl.setNumberLogarithmic( 'location', 'altitude' );
-			SettingsControl.setBoolean( 'location', 'float' );
-			SettingsControl.setValue( 'location', 'planet' );
+			Thizz.setNumberLogarithmic( 'location', 'altitude' );
+			Thizz.setBoolean( 'location', 'float' );
+			Thizz.setValue( 'location', 'planet' );
 
 		}
-		SettingsControl.setHomePlanet();
+		Thizz.setHomePlanet();
 
 	}
 
@@ -875,8 +793,8 @@ class SettingsControl {
 		let longitude = position.coords.longitude;
 		devicePosition = position;
 		viewer.setLatLong( latitude, longitude );
-		SettingsControl.setNumber( 'location', 'latitude' );
-		SettingsControl.setNumber( 'location', 'longitude' );
+		Thizz.setNumber( 'location', 'latitude' );
+		Thizz.setNumber( 'location', 'longitude' );
 		geolocateDone = true;
 
 	}
@@ -892,8 +810,8 @@ class SettingsControl {
 
 			ssettings.set( 'location', 'latitude', 40.0 );
 			ssettings.set( 'location', 'longitude', - 100.0 );
-			SettingsControl.setNumber( 'location', 'latitude', 40.0 );
-			SettingsControl.setNumber( 'location', 'longitude', - 100.0 );
+			Thizz.setNumber( 'location', 'latitude', 40.0 );
+			Thizz.setNumber( 'location', 'longitude', - 100.0 );
 
 		}
 		// otherwise no change
@@ -904,23 +822,23 @@ class SettingsControl {
 
 	static setViewValues() {
 
-		SettingsControl.setTracking();
-		SettingsControl.setNumber( 'view', 'elevation' );
-		SettingsControl.setNumber( 'view', 'rotation' );
-		SettingsControl.setNumber( 'view', 'roll' );
-		SettingsControl.setNumberLogarithmic( 'view', 'zoom' );
+		Thizz.setTracking();
+		Thizz.setNumber( 'view', 'elevation' );
+		Thizz.setNumber( 'view', 'rotation' );
+		Thizz.setNumber( 'view', 'roll' );
+		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 
-		SettingsControl.setRaAndDecl();
+		Thizz.setRaAndDecl();
 
 	}
 
 	static setDecorationValues() {
 
-		SettingsControl.setOsControls( 'decoration', 'os-controls-on' );
-		SettingsControl.setBoolean( 'decoration', 'lines' );
-		SettingsControl.setValue( 'decoration', 'labels' );
-		SettingsControl.setBoolean( 'decoration', 'colorblind' );
-		SettingsControl.setBoolean( 'decoration', 'directions' );
+		Thizz.setOsControls( 'decoration', 'os-controls-on' );
+		Thizz.setBoolean( 'decoration', 'lines' );
+		Thizz.setValue( 'decoration', 'labels' );
+		Thizz.setBoolean( 'decoration', 'colorblind' );
+		Thizz.setBoolean( 'decoration', 'directions' );
 
 	}
 
@@ -942,8 +860,8 @@ class SettingsControl {
 				'D: ' + Utils.roundToStepAsString( decl, 0.01 );
 
 		}
-		SettingsControl.setNumber( 'view', 'declination' );
-		SettingsControl.setNumber( 'view', 'rt_ascension' );
+		Thizz.setNumber( 'view', 'declination' );
+		Thizz.setNumber( 'view', 'rt_ascension' );
 
 	}
 
@@ -953,7 +871,7 @@ class SettingsControl {
 
 			planetName = planetName || ssettings.get( 'location', 'planet' );
 			document.getElementById( 'os-planet' ).value = planetName;
-			SettingsControl.setValue( 'location', 'planet' );
+			Thizz.setValue( 'location', 'planet' );
 
 		}
 
@@ -966,7 +884,7 @@ class SettingsControl {
 			trackingName = trackingName || ssettings.get( 'view', 'tracking' );
 			document.getElementById( 'tracking' ).value = trackingName;
 			document.getElementById( 'os-tracking' ).value = trackingName;
-			SettingsControl.setValue( 'view', 'tracking' );
+			Thizz.setValue( 'view', 'tracking' );
 
 		}
 
@@ -1050,7 +968,7 @@ class SettingsControl {
 		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
 		ssettings.set( 'time', 'gmt_offset', offsetStr );
 		ssettings.set( 'time', 'local_time', true );
-		SettingsControl.setTimeValues();
+		Thizz.setTimeValues();
 
 	}
 
@@ -1062,8 +980,8 @@ class SettingsControl {
 		time.start();
 		time.setTime( Date.now() );
 		ssettings.set( 'time', 'realtime', true );
-		SettingsControl.setTimeValues();
-		SettingsControl.setTimeRate();
+		Thizz.setTimeValues();
+		Thizz.setTimeRate();
 
 	}
 
@@ -1086,7 +1004,7 @@ class SettingsControl {
 			offset = gmtOffset * 3600 * 1000;
 
 		}
-		let dateObj = SettingsControl.getDateObject( offset );
+		let dateObj = Thizz.getDateObject( offset );
 		let target = ev.target;
 
 		switch ( target.id ) {
@@ -1133,7 +1051,7 @@ class SettingsControl {
 
 		time.setTime( dateObj.getTime() - offset );
 		ssettings.set( 'time', 'realtime', false );
-		SettingsControl.setTimeValues();
+		Thizz.setTimeValues();
 
 	}
 
@@ -1149,7 +1067,7 @@ class SettingsControl {
 
 		ev.target.value = parseFloat( ev.target.value ) + offset;
 
-		SettingsControl.changeTimeNumber( ev );
+		Thizz.changeTimeNumber( ev );
 
 	}
 
@@ -1165,7 +1083,7 @@ class SettingsControl {
 		if ( parseFloat( ev.target.min ) <= value && value <= parseFloat( ev.target.max ) )
 			ev.target.value = value;
 
-		SettingsControl.updateValue( 'time', 'gmt_offset', ev );
+		Thizz.updateValue( 'time', 'gmt_offset', ev );
 
 	}
 
@@ -1185,7 +1103,7 @@ class SettingsControl {
 
 			elem.style = {};
 			elem.className = 'option';
-			elem.onclick = SettingsControl.realTime;
+			elem.onclick = Thizz.realTime;
 
 		} else {
 
@@ -1215,7 +1133,7 @@ class SettingsControl {
 		let realTimeButton = document.getElementById( 'real-time' );
 		if ( realTimeButton ) {
 
-			SettingsControl.enableOptionElement(
+			Thizz.enableOptionElement(
 				realTimeButton,
 				! ( ssettings.get( 'time', 'realtime' ) &&
 					time.getRate() === 1 && ! time.stopped ) );
@@ -1231,12 +1149,12 @@ class SettingsControl {
 			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
 			let offset = gmtOffset * 3600 * 1000;
-			let datetime = SettingsControl.getDateObject( local_time ? 0 : offset );
+			let datetime = Thizz.getDateObject( local_time ? 0 : offset );
 
 			let offsetElem = document.getElementById( 'gmt_offset' );
 			let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
 			offsetElem.value = offsetStr;
-			SettingsControl.enableOptionElement(
+			Thizz.enableOptionElement(
 				document.getElementById( 'localtime' ),
 				! local_time );
 
@@ -1247,7 +1165,7 @@ class SettingsControl {
 			 */
 			let value = local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
 			if ( value <= 0 ) value -= 1;
-			let year = SettingsControl.intToString(
+			let year = Thizz.intToString(
 				value,
 				1
 			);
@@ -1259,7 +1177,7 @@ class SettingsControl {
 
 			}
 
-			let month = SettingsControl.intToString(
+			let month = Thizz.intToString(
 				local_time
 					? datetime.getMonth() + 1
 					: datetime.getUTCMonth() + 1,
@@ -1273,7 +1191,7 @@ class SettingsControl {
 
 			}
 
-			let date = SettingsControl.intToString(
+			let date = Thizz.intToString(
 				local_time
 					? datetime.getDate()
 					: datetime.getUTCDate(),
@@ -1287,7 +1205,7 @@ class SettingsControl {
 
 			}
 
-			let hours = SettingsControl.intToString(
+			let hours = Thizz.intToString(
 				local_time
 					? datetime.getHours()
 					: datetime.getUTCHours(),
@@ -1300,7 +1218,7 @@ class SettingsControl {
 
 			}
 
-			let minutes = SettingsControl.intToString(
+			let minutes = Thizz.intToString(
 				local_time
 					? datetime.getMinutes()
 					: datetime.getUTCMinutes(),
@@ -1314,7 +1232,7 @@ class SettingsControl {
 			}
 
 			// I don't think seconds or millis can be different between timezones.
-			let seconds = SettingsControl.intToString( datetime.getUTCSeconds(), 2 );
+			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
 			if ( seconds !== lastSeconds ) {
 
 				document.getElementById( 'datetime-seconds' ).value = seconds;
@@ -1337,18 +1255,18 @@ class SettingsControl {
 
 	static setStarValues() {
 
-		//SettingsControl.setNumber( 'stars', 'starradius' );
-		SettingsControl.setNumber( 'stars', 'starbrightness' );
-		SettingsControl.setNumber( 'stars', 'colorlevel' );
+		//Thizz.setNumber( 'stars', 'starradius' );
+		Thizz.setNumber( 'stars', 'starbrightness' );
+		Thizz.setNumber( 'stars', 'colorlevel' );
 
 	}
 
 	static setPlanetValues() {
 
-		SettingsControl.setNumber( 'planets', 'planetmag' );
-		SettingsControl.setValue( 'planets', 'planetcolor' );
-		SettingsControl.setNumber( 'planets', 'sunmoonmag' );
-		SettingsControl.setNumber( 'planets', 'sunbrightness' );
+		Thizz.setNumber( 'planets', 'planetmag' );
+		Thizz.setValue( 'planets', 'planetcolor' );
+		Thizz.setNumber( 'planets', 'sunmoonmag' );
+		Thizz.setNumber( 'planets', 'sunbrightness' );
 
 	}
 
@@ -1357,12 +1275,12 @@ class SettingsControl {
 		isMobile = isMobileIn;
 
 		// initialize controls from settings
-		SettingsControl.setLocationValues();
+		Thizz.setLocationValues();
 		function timeoutFunc() {
 
 			if ( geolocateDone ) {
 
-				SettingsControl.initOtherValues();
+				Thizz.initOtherValues();
 
 			} else {
 
@@ -1376,12 +1294,12 @@ class SettingsControl {
 	}
 	static initOtherValues() {
 
-		SettingsControl.setGeneralValues();
-		SettingsControl.setViewValues();
-		SettingsControl.setDecorationValues();
-		SettingsControl.setTimeValues();
-		SettingsControl.setStarValues();
-		SettingsControl.setPlanetValues();
+		Thizz.setGeneralValues();
+		Thizz.setViewValues();
+		Thizz.setDecorationValues();
+		Thizz.setTimeValues();
+		Thizz.setStarValues();
+		Thizz.setPlanetValues();
 
 		if ( document.getElementById( 'os-time' )
 			 && ssettings.get( 'decoration', 'os-controls-on' ) ) {
@@ -1424,14 +1342,14 @@ class SettingsControl {
 	static restoreGeneralDefaults() {
 
 		ssettings.set( 'general', 'mode', 'sg' );
-		SettingsControl.setGeneralValues();
+		Thizz.setGeneralValues();
 
 	}
 
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		SettingsControl.setLocationValues( true );
+		Thizz.setLocationValues( true );
 
 	}
 
@@ -1443,7 +1361,7 @@ class SettingsControl {
 
 			let zoom = ssettings.get( 'view', 'zoom' );
 			time.setUpdateInterval( 5000 / zoom );
-			SettingsControl.setViewValues();
+			Thizz.setViewValues();
 			viewer.saveViewElements(
 				ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
 				ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
@@ -1457,7 +1375,7 @@ class SettingsControl {
 	static restoreDecorationDefaults() {
 
 		ssettings.restoreDefaults( 'decoration' );
-		SettingsControl.setDecorationValues();
+		Thizz.setDecorationValues();
 
 	}
 
@@ -1488,21 +1406,21 @@ class SettingsControl {
 		ssettings.set( 'time', 'gmt_offset', offsetStr );
 		ssettings.set( 'time', 'local_time', true );
 
-		SettingsControl.setTimeValues();
+		Thizz.setTimeValues();
 
 	}
 
 	static restoreStarDefaults() {
 
 		ssettings.restoreDefaults( 'stars' );
-		SettingsControl.setStarValues();
+		Thizz.setStarValues();
 
 	}
 
 	static restorePlanetDefaults() {
 
 		ssettings.restoreDefaults( 'planets' );
-		SettingsControl.setPlanetValues();
+		Thizz.setPlanetValues();
 
 	}
 
@@ -1515,18 +1433,18 @@ class SettingsControl {
 		// The longer timeout below plus saveViewElements with Euler
 		// values seems to fix things, but is a hack.
 		// Need to straighten out the callbacks.
-		SettingsControl.restoreGeneralDefaults();
+		Thizz.restoreGeneralDefaults();
 		// wait for home planet callback to be processed by Viewer
 		// before geolocating.
 		setTimeout( function () {
 
-			SettingsControl.restoreTimeDefaults();
-			SettingsControl.restoreLocationDefaults();
-			setTimeout( SettingsControl.restoreViewDefaults, 150 );
+			Thizz.restoreTimeDefaults();
+			Thizz.restoreLocationDefaults();
+			setTimeout( Thizz.restoreViewDefaults, 150 );
 
-			SettingsControl.restoreStarDefaults();
-			SettingsControl.restorePlanetDefaults();
-			SettingsControl.restoreDecorationDefaults();
+			Thizz.restoreStarDefaults();
+			Thizz.restorePlanetDefaults();
+			Thizz.restoreDecorationDefaults();
 
 		}, 500 );
 
@@ -1557,5 +1475,7 @@ class SettingsControl {
 
 }
 
-export default SettingsControl;
+let Thizz = HtmlController;
+
+export default HtmlController;
 export { time };

@@ -39,7 +39,7 @@ import {
 
 import { bvToColor } from './DecoratedStar.js';
 import { ssettings } from './SSettings.js';
-import { time } from './SettingsControl.js';
+import { time } from './HtmlController.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';

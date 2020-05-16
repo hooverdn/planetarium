@@ -24,7 +24,7 @@
 
 import * as THREE from 'three';
 import { ssettings, } from './SSettings.js';
-import SettingsControl, { time, } from './SettingsControl.js';
+import HtmlController, { time } from './HtmlController.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 
@@ -203,10 +203,10 @@ function init2( window ) {
 	labelManager.addConstellationLabels();
 
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
-	// SettingsControl.InitValues needs to happen *after* a home
+	// HtmlController.InitValues needs to happen *after* a home
 	// planet has been set, as it triggers Viewer actions that assume
 	// that the camera has been attached to a home planet.
-	SettingsControl.initValues( window, isMobile );
+	HtmlController.initValues( window, isMobile );
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
@@ -967,17 +967,17 @@ function init2( window ) {
 	} );
 	ssettings.addListener( 'location', 'latitude', function ( e ) {
 
-		SettingsControl.setNumber( 'location', 'latitude', e );
+		HtmlController.setNumber( 'location', 'latitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'longitude', function ( e ) {
 
-		SettingsControl.setNumber( 'location', 'longitude', e );
+		HtmlController.setNumber( 'location', 'longitude', e );
 
 	} );
 	ssettings.addListener( 'location', 'altitude', function ( val ) {
 
-		SettingsControl.setNumberLogarithmic( 'location', 'altitude', val );
+		HtmlController.setNumberLogarithmic( 'location', 'altitude', val );
 
 	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
@@ -1005,59 +1005,59 @@ function init2( window ) {
 
 	ssettings.addListener( 'view', 'elevation', function ( elev ) {
 
-		SettingsControl.setNumber( 'view', 'elevation', elev );
+		HtmlController.setNumber( 'view', 'elevation', elev );
 
 	} );
 	ssettings.addListener( 'view', 'rotation', function ( rot ) {
 
-		SettingsControl.setNumber( 'view', 'rotation', rot );
+		HtmlController.setNumber( 'view', 'rotation', rot );
 
 	} );
 	ssettings.addListener( 'view', 'roll', function ( roll ) {
 
-		SettingsControl.setNumber( 'view', 'roll', roll );
+		HtmlController.setNumber( 'view', 'roll', roll );
 
 	} );
 	ssettings.addListener( 'view', 'declination', function ( decl ) {
 
-		SettingsControl.setNumber( 'view', 'declination', decl );
-		SettingsControl.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
+		HtmlController.setNumber( 'view', 'declination', decl );
+		HtmlController.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
 
 	} );
 	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
 
-		SettingsControl.setNumber( 'view', 'rt_ascension', ra );
-		SettingsControl.setRaAndDecl( ra, ssettings.get( 'view', 'declination' ) );
+		HtmlController.setNumber( 'view', 'rt_ascension', ra );
+		HtmlController.setRaAndDecl( ra, ssettings.get( 'view', 'declination' ) );
 
 	} );
 
 	ssettings.addListener( 'view', 'zoom', function ( val ) {
 
 		time.setUpdateInterval( 5000 / val );
-		SettingsControl.setNumberLogarithmic( 'view', 'zoom', val );
+		HtmlController.setNumberLogarithmic( 'view', 'zoom', val );
 
 	} );
 	ssettings.addListener( 'decoration', 'lines', function ( val ) {
 
-		SettingsControl.setBoolean( 'decoration', 'lines', val );
+		HtmlController.setBoolean( 'decoration', 'lines', val );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'labels', function ( val ) {
 
-		SettingsControl.setValue( 'decoration', 'labels', val );
+		HtmlController.setValue( 'decoration', 'labels', val );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
 
-		SettingsControl.setBoolean( 'decoration', 'colorblind', val );
+		HtmlController.setBoolean( 'decoration', 'colorblind', val );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'directions', function ( val ) {
 
-		SettingsControl.setBoolean( 'decoration', 'decorations', val );
+		HtmlController.setBoolean( 'decoration', 'decorations', val );
 		render();
 
 	} );
@@ -1123,7 +1123,7 @@ function init2( window ) {
 
 	function timeUpdate() {
 
-		SettingsControl.setTimeValues();
+		HtmlController.setTimeValues();
 		refresh();
 
 	}
@@ -1131,7 +1131,7 @@ function init2( window ) {
 	// To avoid race condition when rate is updated on time tick.
 	function timeRateUpdate() {
 
-		SettingsControl.setTimeRate();
+		HtmlController.setTimeRate();
 
 	}
 
@@ -1145,7 +1145,7 @@ function init2( window ) {
 export {
 	init,
 	ssettings,
-	SettingsControl,
+	HtmlController,
 	controls,
 	disableMouseEvents,
 };
