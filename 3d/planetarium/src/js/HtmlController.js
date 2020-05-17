@@ -22,6 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import API from './API.js';
 import Utils from './Utils.js';
 import { ssettings } from './SSettings.js';
 import StarLabel from './StarLabel.js';
@@ -35,6 +36,7 @@ import { MOUSE } from 'three';
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 let devicePosition = undefined;
+
 let roundToStepAsString = Utils.roundToStepAsString;
 
 let savedView = {};
@@ -50,6 +52,7 @@ let lastSeconds = undefined;
 
 let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 
+// Should this go into API?
 // make reloading page a safe way to escape from high time rate eating
 // up too many cycles.
 let rate = ssettings.get( 'time', 'rate' );
@@ -90,65 +93,45 @@ class HtmlController {
 				if ( value < lower ) {
 
 					value += upper - lower;
-					input.value = '' + value;
 
 				} else if ( value > upper ) {
 
 					value -= upper - lower;
-					input.value = '' + value;
 
 				}
-
-			}
-			let disp = document.getElementById( item + '-' + type2 );
-			if ( disp ) {
-
-				disp.value = input.value;
 
 			}
 
 			switch ( section + '-' + item ) {
 
 			case 'location-latitude':
-				viewer.setLatLong( value, ssettings.get( 'location', 'longitude' ) );
+				API.setLatLong( value, undefined );
 				break;
 
 			case 'location-longitude':
-				viewer.setLatLong( ssettings.get( 'location', 'latitude' ), value );
+				API.setLatLong( undefined, value );
 				break;
 
 			case 'view-elevation':
-				viewer.rotateDegrees(
-					value,
-					ssettings.get( 'view', 'rotation' ),
-					ssettings.get( 'view', 'roll' )
-				);
+				API.rotate( value, undefined, undefined );
 				break;
 
 			case 'view-rotation':
 				value = - value + 90;
 				if ( value > 180 ) value -= 360;
-				viewer.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					value,
-					ssettings.get( 'view', 'roll' )
-				);
+				API.rotate( undefined, value, undefined );
 				break;
 
 			case 'view-declination':
-				viewer.rotateEquatorial( ssettings.get( 'view', 'rt_ascension' ), value );
+				API.rotateEquatorial( undefined, value );
 				break;
 
 			case 'view-rt_ascension':
-				viewer.rotateEquatorial( value, ssettings.get( 'view', 'declination' ) );
+				API.rotateEquatorial( value, undefined );
 				break;
 
 			case 'view-roll':
-				viewer.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					value
-				);
+				API.rotate( undefined, undefined, value );
 				break;
 
 
@@ -184,12 +167,7 @@ class HtmlController {
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
-				viewer.setAltitude( val );
-				break;
-
-			case 'view-zoom':
-				Bands.bands.setZoom( val );
-				viewer.setZoom( val );
+				API.setAltitude( val );
 				break;
 
 			default:
@@ -225,7 +203,7 @@ class HtmlController {
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
-				viewer.setAltitude( val );
+				API.setAltitude( val );
 				break;
 
 			case 'view-zoom':
@@ -365,7 +343,7 @@ class HtmlController {
 						ssettings.get( 'view', 'rotation' ),
 						0
 					);
-					viewer.setAltitude( 1 );
+					API.setAltitude( 1 );
 					ssettings.set( 'view', 'tracking', 'none' );
 					viewer.setTracking( 'none' );
 					viewer.setHomePlanet( 'earth' );
@@ -477,13 +455,6 @@ class HtmlController {
 			break;
 
 		case 'location-decimals':
-			let step = decimalsToStep[ value ];
-			document.getElementById( 'latitude-range' ).step = step;
-			document.getElementById( 'latitude-number' ).step = step;
-			document.getElementById( 'longitude-range' ).step = step;
-			document.getElementById( 'longitude-number' ).step = step;
-			document.getElementById( 'altitude-range' ).step = step;
-			document.getElementById( 'altitude-number' ).step = step;
 			ssettings.set( section, item, value );
 			break;
 
@@ -582,7 +553,6 @@ class HtmlController {
 		}
 
 	}
-
 	static setBoolean( section, item, value ) {
 
 		value = value || ssettings.get( section, item );
@@ -595,11 +565,6 @@ class HtmlController {
 			document.getElementById( 'os-float' ).value =
 				value ? 'Floating' : 'Fixed';
 			break;
-
-		// case 'colorblind':
-		// 	document.getElementById( 'os-colorblind' ).value =
-		// 		value ? 'Alt-Color' : 'Equi-Color';
-		// 	break;
 
 		}
 
@@ -621,10 +586,7 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		let linesOn = ! ssettings.get( 'decoration', 'lines' );
-		ssettings.set( 'decoration', 'lines', linesOn );
-		Thizz.setBoolean( 'decoration', 'lines', linesOn );
-		Bands.bands.setVisible( linesOn );
+		API.toggleLines();
 
 	}
 
@@ -672,7 +634,7 @@ class HtmlController {
 	static updateLines( section, item ) {
 
 		let linesOn = document.getElementById( item ).value === 'true';
-		Bands.bands.setVisible( linesOn );
+		API.setSetting( 'decoration', 'lines', linesOn );
 
 	}
 
@@ -828,7 +790,7 @@ class HtmlController {
 		Thizz.setNumber( 'view', 'roll' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 
-		Thizz.setRaAndDecl();
+		//Thizz.setRaAndDecl();
 
 	}
 
@@ -842,28 +804,6 @@ class HtmlController {
 
 	}
 
-	static setRaAndDecl( ra, decl ) {
-
-		ra = ra || ssettings.get( 'view', 'rt_ascension' );
-		decl = decl || ssettings.get( 'view', 'declination' );
-		let elem = document.getElementById( 'os-RA' );
-		if ( elem ) {
-
-			elem.innerHTML =
-				'RA: ' + Utils.roundToStepAsString( ra, 0.01 );
-
-		}
-		elem = document.getElementById( 'os-D' );
-		if ( elem ) {
-
-			elem.innerHTML =
-				'D: ' + Utils.roundToStepAsString( decl, 0.01 );
-
-		}
-		Thizz.setNumber( 'view', 'declination' );
-		Thizz.setNumber( 'view', 'rt_ascension' );
-
-	}
 
 	static setHomePlanet( planetName ) {
 
@@ -1374,8 +1314,7 @@ class HtmlController {
 
 	static restoreDecorationDefaults() {
 
-		ssettings.restoreDefaults( 'decoration' );
-		Thizz.setDecorationValues();
+		API.restoreDecorationDefaults();
 
 	}
 
@@ -1412,15 +1351,14 @@ class HtmlController {
 
 	static restoreStarDefaults() {
 
-		ssettings.restoreDefaults( 'stars' );
-		Thizz.setStarValues();
+		API.restoreDefaults( 'stars' );
+		//Thizz.setStarValues();
 
 	}
 
 	static restorePlanetDefaults() {
 
-		ssettings.restoreDefaults( 'planets' );
-		Thizz.setPlanetValues();
+		API.restoreDefaults( 'planets' );
 
 	}
 

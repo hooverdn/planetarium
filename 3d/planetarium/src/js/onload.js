@@ -1,4 +1,5 @@
 import HtmlController from './HtmlController.js';
+import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
 import { WEBGL } from './WebGL';
 
@@ -147,6 +148,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	};
 
 	function doOnload() {
+
+		HtmlView.init();
 
 		// places where drop is allowed
 		addListenerById( 'WebGL-output', 'drop', drop );
@@ -325,51 +328,95 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'restoreStarDefaults', 'click', HC.restoreStarDefaults );
 
-		addListenerById( 'planetmag-range', 'input',
-						 () => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
-		addListenerById( 'planetmag-range', 'change',
-						 () => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' ) );
-		addListenerById( 'planetmag-number', 'input',
-						 () => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
-		addListenerById( 'planetmag-number', 'change',
-						 () => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' ) );
-		addListenerById( 'planetmag-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById(
+			'planetmag-range', 'input',
+			() => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' )
+		);
+		addListenerById(
+			'planetmag-range', 'change',
+			() => HC.updateNumber( 'planets', 'planetmag', 'range', 'number' )
+		);
+		addListenerById(
+			'planetmag-number', 'input',
+			() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
+		);
+		addListenerById(
+			'planetmag-number', 'change',
+			() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
+		);
+		addListenerById(
+			'planetmag-number', 'mouseup',
+			preventMouseWheelDefault
+		);
 
-		addListenerById( 'planetcolor', 'change',
-						 () => HC.updateValue( 'planets', 'planetcolor' ) );
+		addListenerById(
+			'planetcolor', 'change',
+			() => HC.updateValue( 'planets', 'planetcolor' )
+		);
 
-		addListenerById( 'sunmoonmag-range', 'input',
-						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
-		addListenerById( 'sunmoonmag-range', 'change',
-						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' ) );
-		addListenerById( 'sunmoonmag-number', 'input',
-						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
-		addListenerById( 'sunmoonmag-number', 'change',
-						 () => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' ) );
-		addListenerById( 'sunmoonmag-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById(
+			'sunmoonmag-range', 'input',
+			() => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' )
+		);
+		addListenerById(
+			'sunmoonmag-range', 'change',
+			() => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' )
+		);
+		addListenerById(
+			'sunmoonmag-number', 'input',
+			() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
+		);
+		addListenerById(
+			'sunmoonmag-number', 'change',
+			() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
+		);
+		addListenerById(
+			'sunmoonmag-number', 'mouseup',
+			preventMouseWheelDefault
+		);
 
-		addListenerById( 'sunbrightness-range', 'input',
-						 () => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
-		addListenerById( 'sunbrightness-range', 'change',
-						 () => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' ) );
-		addListenerById( 'sunbrightness-number', 'input',
-						 () => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
-		addListenerById( 'sunbrightness-number', 'change',
-						 () => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' ) );
-		addListenerById( 'sunbrightness-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById(
+			'sunbrightness-range', 'input',
+			() => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' )
+		);
+		addListenerById(
+			'sunbrightness-range', 'change',
+			() => HC.updateNumber( 'planets', 'sunbrightness', 'range', 'number' )
+		);
+		addListenerById(
+			'sunbrightness-number', 'input',
+			() => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' )
+		);
+		addListenerById(
+			'sunbrightness-number', 'change',
+			() => HC.updateNumber( 'planets', 'sunbrightness', 'number', 'range' )
+		);
+		addListenerById(
+			'sunbrightness-number', 'mouseup',
+			preventMouseWheelDefault
+		);
 
-		addListenerById( 'restorePlanetDefaults', 'click', HC.restorePlanetDefaults );
+		addListenerById(
+			'restorePlanetDefaults', 'click',
+			HC.restorePlanetDefaults
+		);
 
 		addListenerById( 'lines', 'change',
 						 () => HC.updateLines( 'decoration', 'lines' ) );
 		addListenerById( 'labels', 'change',
 						 () => HC.updateLabels( 'decoration', 'labels' ) );
-		addListenerById( 'colorblind', 'change',
-						 () => HC.updateColorblind( 'decoration', 'colorblind' ) );
-		addListenerById( 'os-controls-on', 'change',
-						 () => HC.updateOsControls( 'decoration', 'os-controls-on' ) );
-		addListenerById( 'directions', 'change',
-						 () => HC.updateDirectionMarkers( 'decoration', 'directions' ) );
+		addListenerById(
+			'colorblind', 'change',
+			() => HC.updateColorblind( 'decoration', 'colorblind' )
+		);
+		addListenerById(
+			'os-controls-on', 'change',
+			() => HC.updateOsControls( 'decoration', 'os-controls-on' )
+		);
+		addListenerById(
+			'directions', 'change',
+			() => HC.updateDirectionMarkers( 'decoration', 'directions' )
+		);
 
 		addListenerById( 'restoreDecorationDefaults', 'click',
 						 HC.restoreDecorationDefaults );

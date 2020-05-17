@@ -965,21 +965,6 @@ function init2( window ) {
 		render();
 
 	} );
-	ssettings.addListener( 'location', 'latitude', function ( e ) {
-
-		HtmlController.setNumber( 'location', 'latitude', e );
-
-	} );
-	ssettings.addListener( 'location', 'longitude', function ( e ) {
-
-		HtmlController.setNumber( 'location', 'longitude', e );
-
-	} );
-	ssettings.addListener( 'location', 'altitude', function ( val ) {
-
-		HtmlController.setNumberLogarithmic( 'location', 'altitude', val );
-
-	} );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
@@ -1003,61 +988,31 @@ function init2( window ) {
 
 	} );
 
-	ssettings.addListener( 'view', 'elevation', function ( elev ) {
+	ssettings.addListener( 'view', 'zoom', function ( zoom ) {
 
-		HtmlController.setNumber( 'view', 'elevation', elev );
-
-	} );
-	ssettings.addListener( 'view', 'rotation', function ( rot ) {
-
-		HtmlController.setNumber( 'view', 'rotation', rot );
+		time.setUpdateInterval( 5000 / zoom );
+		Bands.bands.setZoom( zoom );
+		viewer.setZoom( zoom );
 
 	} );
-	ssettings.addListener( 'view', 'roll', function ( roll ) {
+	ssettings.addListener( 'decoration', 'lines', function ( linesOn ) {
 
-		HtmlController.setNumber( 'view', 'roll', roll );
-
-	} );
-	ssettings.addListener( 'view', 'declination', function ( decl ) {
-
-		HtmlController.setNumber( 'view', 'declination', decl );
-		HtmlController.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
-
-	} );
-	ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
-
-		HtmlController.setNumber( 'view', 'rt_ascension', ra );
-		HtmlController.setRaAndDecl( ra, ssettings.get( 'view', 'declination' ) );
-
-	} );
-
-	ssettings.addListener( 'view', 'zoom', function ( val ) {
-
-		time.setUpdateInterval( 5000 / val );
-		HtmlController.setNumberLogarithmic( 'view', 'zoom', val );
-
-	} );
-	ssettings.addListener( 'decoration', 'lines', function ( val ) {
-
-		HtmlController.setBoolean( 'decoration', 'lines', val );
+		Bands.bands.setVisible( linesOn );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'labels', function ( val ) {
 
-		HtmlController.setValue( 'decoration', 'labels', val );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
 
-		HtmlController.setBoolean( 'decoration', 'colorblind', val );
 		render();
 
 	} );
 	ssettings.addListener( 'decoration', 'directions', function ( val ) {
 
-		HtmlController.setBoolean( 'decoration', 'decorations', val );
 		render();
 
 	} );
@@ -1076,17 +1031,7 @@ function init2( window ) {
 
 	} );
 
-	ssettings.addListener( 'decoration', 'restore', function () {
-
-		bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
-		labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
-		StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
-		viewer.setDirectionTextVisible();
-
-		refresh();
-
-	} );
-
+	ssettings.addListener( 'decoration', 'restore', refresh );
 	ssettings.addListener( 'stars', 'starradius', refresh );
 	ssettings.addListener( 'stars', 'starbrightness', refresh );
 	ssettings.addListener( 'stars', 'colorlevel', refresh );
