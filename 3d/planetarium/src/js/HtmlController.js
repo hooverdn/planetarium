@@ -26,56 +26,17 @@ import API from './API.js';
 import Utils from './Utils.js';
 import { ssettings } from './SSettings.js';
 import StarLabel from './StarLabel.js';
-import Time from './Time.js';
 import { viewer } from './Viewer.js';
 import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import { dismissContextMenu } from './ContextMenu.js';
 import { MOUSE } from 'three';
 
-let isMobile = navigator && navigator.userAgent ?
-	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
-let devicePosition = undefined;
-
 let roundToStepAsString = Utils.roundToStepAsString;
 
 let savedView = {};
 
-let geolocateDone = true;
-
-let lastYear = undefined;
-let lastMonth = undefined;
-let lastDate = undefined;
-let lastHours = undefined;
-let lastMinutes = undefined;
-let lastSeconds = undefined;
-
 let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
-
-// Should this go into API?
-// make reloading page a safe way to escape from high time rate eating
-// up too many cycles.
-let rate = ssettings.get( 'time', 'rate' );
-if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
-let zoom = ssettings.get( 'view', 'zoom' );
-if ( zoom > 5 ) ssettings.set( 'view', 'zoom', 5.0 );
-
-var time;
-
-if ( ssettings.get( 'time', 'realtime' ) ) {
-
-	time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
-
-} else {
-
-	time = new Time(
-		ssettings.get( 'time', 'timeset' ),
-		ssettings.get( 'time', 'rate' ),
-		ssettings.get( 'time', 'stopped' )
-	);
-
-}
-
 
 class HtmlController {
 
@@ -459,15 +420,12 @@ class HtmlController {
 			break;
 
 		case 'view-tracking':
-			document.getElementById( 'tracking' ).value = value;
-			document.getElementById( 'os-tracking' ).value = value;
 			ssettings.set( section, item, value );
 			break;
 
 		case 'time-gmt_offset':
 			ssettings.set( section, item, value );
 			ssettings.set( 'time', 'local_time', false );
-			Thizz.setTimeValues();
 			break;
 
 		default:
@@ -681,28 +639,7 @@ class HtmlController {
 
 	static geolocate() {
 
-		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
-			 navigator && navigator.geolocation ) {
-
-			// In case we geolocated successfully before but fail now
-			// due to network failure.
-			if ( devicePosition ) {
-
-				Thizz.successCallback( devicePosition );
-
-			}
-
-			geolocateDone = false;
-			navigator.geolocation.getCurrentPosition(
-				Thizz.successCallback,
-				Thizz.errorCallback
-			);
-
-			return true;
-
-		}
-
-		return false;
+		API.geolocate();
 
 	}
 
@@ -746,39 +683,6 @@ class HtmlController {
 
 		}
 		Thizz.setHomePlanet();
-
-	}
-
-	static successCallback( position ) {
-
-		let latitude = position.coords.latitude;
-		let longitude = position.coords.longitude;
-		devicePosition = position;
-		viewer.setLatLong( latitude, longitude );
-		Thizz.setNumber( 'location', 'latitude' );
-		Thizz.setNumber( 'location', 'longitude' );
-		geolocateDone = true;
-
-	}
-
-	static errorCallback() {
-
-		var latitude = ssettings.get( 'location', 'latitude' );
-		var longitude = ssettings.get( 'location', 'longitude' );
-
-		if ( latitude == 500 || longitude == 500 ) {
-
-			// fake values, use backup values
-
-			ssettings.set( 'location', 'latitude', 40.0 );
-			ssettings.set( 'location', 'longitude', - 100.0 );
-			Thizz.setNumber( 'location', 'latitude', 40.0 );
-			Thizz.setNumber( 'location', 'longitude', - 100.0 );
-
-		}
-		// otherwise no change
-
-		geolocateDone = true;
 
 	}
 
@@ -845,7 +749,7 @@ class HtmlController {
 		}
 		if ( typeof val === 'number' && ! isNaN( val ) ) {
 
-			time.setRate( val );
+			API.setTimeRate( val );
 
 		}
 
@@ -864,25 +768,18 @@ class HtmlController {
 		if ( parseFloat( ev.target.min ) <= value && value <= parseFloat( ev.target.max ) )
 			ev.target.value = value;
 
-		time.setRate( value );
+		API.setTimeRate( value );
 
 	}
 
 	static toggleTimeStopped() {
 
-		if ( time.stopped ) {
+		let stopped = API.toggleTimeStopped();
 
-			time.start();
-
-		} else {
-
-			time.stop();
-
-		}
 		document.getElementById( 'toggle-clock' ).value =
-			time.stopped ? 'Start Clock' : 'Stop Clock';
+			stopped ? 'Start Clock' : 'Stop Clock';
 		document.getElementById( 'clock-state' ).innerHTML =
-			time.stopped ? 'Clock is Stopped' : 'Clock is Started';
+			stopped ? 'Clock is Stopped' : 'Clock is Started';
 
 	}
 
@@ -905,10 +802,7 @@ class HtmlController {
 	static setLocalTime() {
 
 		//ev.stopPropagation();
-		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
-		ssettings.set( 'time', 'gmt_offset', offsetStr );
-		ssettings.set( 'time', 'local_time', true );
-		Thizz.setTimeValues();
+		API.setLocalTime();
 
 	}
 
@@ -916,18 +810,7 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		time.setRate( 1 );
-		time.start();
-		time.setTime( Date.now() );
-		ssettings.set( 'time', 'realtime', true );
-		Thizz.setTimeValues();
-		Thizz.setTimeRate();
-
-	}
-
-	static changeTime( timeMod ) {
-
-		time.incrementTime( timeMod );
+		API.realTime();
 
 	}
 
@@ -944,7 +827,7 @@ class HtmlController {
 			offset = gmtOffset * 3600 * 1000;
 
 		}
-		let dateObj = Thizz.getDateObject( offset );
+		let dateObj = API.getDateObject( offset );
 		let target = ev.target;
 
 		switch ( target.id ) {
@@ -989,9 +872,7 @@ class HtmlController {
 
 		}
 
-		time.setTime( dateObj.getTime() - offset );
-		ssettings.set( 'time', 'realtime', false );
-		Thizz.setTimeValues();
+		API.setTime( dateObj.getTime() - offset );
 
 	}
 
@@ -1055,143 +936,132 @@ class HtmlController {
 
 	}
 
-	static setTimeRate() {
+	// static setTimeValues() {
 
-		document.getElementById( 'time-rate' ).value = '' + time.getRate();
+	// 	let realTimeButton = document.getElementById( 'real-time' );
+	// 	if ( realTimeButton ) {
 
-	}
+	// 		Thizz.enableOptionElement(
+	// 			realTimeButton,
+	// 			! API.isRealTime()
+	// 		);
 
-	static getDateObject( offset ) {
+	// 		let local_time = ssettings.get( 'time', 'local_time' );
+	// 		// if local_time, need to set gmt_offset to offset for current time.
+	// 		if ( local_time ) {
 
-		offset = offset || 0;
-		return new Date( time.getTime() + offset );
+	// 			let offsetStr =
+	// 				'' + ( - Math.round( new Date( time.getTime() ).getTimezoneOffset() / 30 ) / 2 );
+	// 			ssettings.set( 'time', 'gmt_offset', offsetStr );
 
-	}
+	// 		}
+	// 		let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+	// 		document.getElementById( 'gmt_offset' ).value = gmtOffset;
+	// 		let offset = gmtOffset * 3600 * 1000;
+	// 		let datetime = API.getDateObject( local_time ? 0 : offset );
 
-	static setTimeValues() {
+	// 		let offsetElem = document.getElementById( 'gmt_offset' );
+	// 		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+	// 		offsetElem.value = offsetStr;
+	// 		Thizz.enableOptionElement(
+	// 			document.getElementById( 'localtime' ),
+	// 			! local_time );
 
-		let realTimeButton = document.getElementById( 'real-time' );
-		if ( realTimeButton ) {
+	// 		/*
+	// 		 * We update time elements only if they have changed.  The hope is that that
+	// 		 * will keep these updates from interfering with user changes wheh the refresh rate
+	// 		 * is high.
+	// 		 */
+	// 		let value = local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
+	// 		if ( value <= 0 ) value -= 1;
+	// 		let year = Thizz.intToString(
+	// 			value,
+	// 			1
+	// 		);
+	// 		if ( year !== lastYear ) {
 
-			Thizz.enableOptionElement(
-				realTimeButton,
-				! ( ssettings.get( 'time', 'realtime' ) &&
-					time.getRate() === 1 && ! time.stopped ) );
+	// 			document.getElementById( 'datetime-year' ).value = year;
+	// 			document.getElementById( 'os-year' ).value = year;
+	// 			lastYear = year;
 
-			let local_time = ssettings.get( 'time', 'local_time' );
-			// if local_time, need to set gmt_offset to offset for current time.
-			if ( local_time ) {
+	// 		}
 
-				let offsetStr = '' + ( - Math.round( new Date( time.getTime() ).getTimezoneOffset() / 30 ) / 2 );
-				ssettings.set( 'time', 'gmt_offset', offsetStr );
+	// 		let month = Thizz.intToString(
+	// 			local_time
+	// 				? datetime.getMonth() + 1
+	// 				: datetime.getUTCMonth() + 1,
+	// 			2
+	// 		);
+	// 		if ( month !== lastMonth ) {
 
-			}
-			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
-			document.getElementById( 'gmt_offset' ).value = gmtOffset;
-			let offset = gmtOffset * 3600 * 1000;
-			let datetime = Thizz.getDateObject( local_time ? 0 : offset );
+	// 			document.getElementById( 'datetime-month' ).value = month;
+	// 			document.getElementById( 'os-month' ).value = month;
+	// 			lastMonth = month;
 
-			let offsetElem = document.getElementById( 'gmt_offset' );
-			let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
-			offsetElem.value = offsetStr;
-			Thizz.enableOptionElement(
-				document.getElementById( 'localtime' ),
-				! local_time );
+	// 		}
 
-			/*
-			 * We update time elements only if they have changed.  The hope is that that
-			 * will keep these updates from interfering with user changes wheh the refresh rate
-			 * is high.
-			 */
-			let value = local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
-			if ( value <= 0 ) value -= 1;
-			let year = Thizz.intToString(
-				value,
-				1
-			);
-			if ( year !== lastYear ) {
+	// 		let date = Thizz.intToString(
+	// 			local_time
+	// 				? datetime.getDate()
+	// 				: datetime.getUTCDate(),
+	// 			2
+	// 		);
+	// 		if ( date !== lastDate ) {
 
-				document.getElementById( 'datetime-year' ).value = year;
-				document.getElementById( 'os-year' ).value = year;
-				lastYear = year;
+	// 			document.getElementById( 'datetime-date' ).value = date;
+	// 			document.getElementById( 'os-date' ).value = date;
+	// 			lastDate = date;
 
-			}
+	// 		}
 
-			let month = Thizz.intToString(
-				local_time
-					? datetime.getMonth() + 1
-					: datetime.getUTCMonth() + 1,
-				2
-			);
-			if ( month !== lastMonth ) {
+	// 		let hours = Thizz.intToString(
+	// 			local_time
+	// 				? datetime.getHours()
+	// 				: datetime.getUTCHours(),
+	// 			2 );
+	// 		if ( hours !== lastHours ) {
 
-				document.getElementById( 'datetime-month' ).value = month;
-				document.getElementById( 'os-month' ).value = month;
-				lastMonth = month;
+	// 			document.getElementById( 'datetime-hours' ).value = hours;
+	// 			document.getElementById( 'os-hours' ).value = hours;
+	// 			lastHours = hours;
 
-			}
+	// 		}
 
-			let date = Thizz.intToString(
-				local_time
-					? datetime.getDate()
-					: datetime.getUTCDate(),
-				2
-			);
-			if ( date !== lastDate ) {
+	// 		let minutes = Thizz.intToString(
+	// 			local_time
+	// 				? datetime.getMinutes()
+	// 				: datetime.getUTCMinutes(),
+	// 			2 );
+	// 		if ( minutes !== lastMinutes ) {
 
-				document.getElementById( 'datetime-date' ).value = date;
-				document.getElementById( 'os-date' ).value = date;
-				lastDate = date;
+	// 			document.getElementById( 'datetime-minutes' ).value = minutes;
+	// 			document.getElementById( 'os-minutes' ).value = minutes;
+	// 			lastMinutes = minutes;
 
-			}
+	// 		}
 
-			let hours = Thizz.intToString(
-				local_time
-					? datetime.getHours()
-					: datetime.getUTCHours(),
-				2 );
-			if ( hours !== lastHours ) {
+	// 		// I don't think seconds or millis can be different between timezones.
+	// 		let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
+	// 		if ( seconds !== lastSeconds ) {
 
-				document.getElementById( 'datetime-hours' ).value = hours;
-				document.getElementById( 'os-hours' ).value = hours;
-				lastHours = hours;
+	// 			document.getElementById( 'datetime-seconds' ).value = seconds;
+	// 			lastSeconds = seconds;
 
-			}
+	// 		}
 
-			let minutes = Thizz.intToString(
-				local_time
-					? datetime.getMinutes()
-					: datetime.getUTCMinutes(),
-				2 );
-			if ( minutes !== lastMinutes ) {
+	// 		document.getElementById( 'toggle-clock' ).value =
+	// 			API.timeStopped() ? 'Start Clock' : 'Stop Clock';
+	// 		document.getElementById( 'clock-state' ).innerHTML =
+	// 			API.timeStopped() ? 'Clock is Stopped' : 'Clock is Started';
 
-				document.getElementById( 'datetime-minutes' ).value = minutes;
-				document.getElementById( 'os-minutes' ).value = minutes;
-				lastMinutes = minutes;
+	// 		document.getElementById( 'time-rate' ).value =
+	// 			'' + API.getTimeRate();
+	// 		document.getElementById( 'gmt_offset' ).value =
+	// 			'' + ssettings.get( 'time', 'gmt_offset' );
 
-			}
+	// 	}
 
-			// I don't think seconds or millis can be different between timezones.
-			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
-			if ( seconds !== lastSeconds ) {
-
-				document.getElementById( 'datetime-seconds' ).value = seconds;
-				lastSeconds = seconds;
-
-			}
-
-		    document.getElementById( 'toggle-clock' ).value =
-				time.stopped ? 'Start Clock' : 'Stop Clock';
-			document.getElementById( 'clock-state' ).innerHTML =
-				time.stopped ? 'Clock is Stopped' : 'Clock is Started';
-
-			document.getElementById( 'time-rate' ).value = '' + time.getRate();
-			document.getElementById( 'gmt_offset' ).value =
-				'' + ssettings.get( 'time', 'gmt_offset' );
-
-		}
-
-	}
+	// }
 
 	static setStarValues() {
 
@@ -1207,49 +1077,6 @@ class HtmlController {
 		Thizz.setValue( 'planets', 'planetcolor' );
 		Thizz.setNumber( 'planets', 'sunmoonmag' );
 		Thizz.setNumber( 'planets', 'sunbrightness' );
-
-	}
-
-	static initValues( window, isMobileIn ) {
-
-		isMobile = isMobileIn;
-
-		// initialize controls from settings
-		Thizz.setLocationValues();
-		function timeoutFunc() {
-
-			if ( geolocateDone ) {
-
-				Thizz.initOtherValues();
-
-			} else {
-
-				setTimeout( timeoutFunc, 100 );
-
-			}
-
-		}
-		timeoutFunc();
-
-	}
-	static initOtherValues() {
-
-		Thizz.setGeneralValues();
-		Thizz.setViewValues();
-		Thizz.setDecorationValues();
-		Thizz.setTimeValues();
-		Thizz.setStarValues();
-		Thizz.setPlanetValues();
-
-		if ( document.getElementById( 'os-time' )
-			 && ssettings.get( 'decoration', 'os-controls-on' ) ) {
-
-			document.getElementById( 'os-time' ).style.display = 'block';
-			document.getElementById( 'os-controls' ).style.display = 'block';
-			document.getElementById( 'os-planets' ).style.display = 'block';
-			document.getElementById( 'os-equ-pos' ).style.display = 'block';
-
-		}
 
 	}
 
@@ -1282,33 +1109,19 @@ class HtmlController {
 	static restoreGeneralDefaults() {
 
 		ssettings.set( 'general', 'mode', 'sg' );
-		Thizz.setGeneralValues();
+		//Thizz.setGeneralValues();
 
 	}
 
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		Thizz.setLocationValues( true );
 
 	}
 
 	static restoreViewDefaults() {
 
-		ssettings.restoreDefaults( 'view', false );
-		// Wait for tracking to turn off in Viewer before setting view elements.
-		setTimeout( function () {
-
-			let zoom = ssettings.get( 'view', 'zoom' );
-			time.setUpdateInterval( 5000 / zoom );
-			Thizz.setViewValues();
-			viewer.saveViewElements(
-				ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
-				ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
-				ssettings.get( 'view', 'roll' ) * Math.PI / 180
-			);
-
-		}, 250 ); // 100 ms is not enough
+		API.restoreViewDefaults();
 
 	}
 
@@ -1322,30 +1135,31 @@ class HtmlController {
 
 		ssettings.restoreDefaults( 'time' );
 
-		time.setRate( ssettings.get( 'time', 'rate' ) );
-		if ( ssettings.get( 'time', 'stopped' ) ) {
+		// time.setRate( ssettings.get( 'time', 'rate' ) );
+		// if ( ssettings.get( 'time', 'stopped' ) ) {
 
-			time.stop();
+		// 	time.stop();
 
-		} else {
+		// } else {
 
-			time.start();
+		// 	time.start();
 
-		}
-		if ( ssettings.get( 'time', 'realtime' ) ) {
+		// }
+		// if ( ssettings.get( 'time', 'realtime' ) ) {
 
-			time.setTime( Date.now() );
+		// 	time.setTime( Date.now() );
 
-		} else {
+		// } else {
 
-			time.setTime( ssettings.get( 'time', 'timeset' ) );
+		// 	time.setTime( ssettings.get( 'time', 'timeset' ) );
 
-		}
-		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 15 ) / 4 );
-		ssettings.set( 'time', 'gmt_offset', offsetStr );
-		ssettings.set( 'time', 'local_time', true );
+		// }
+		// let offsetStr =
+		//     '' + ( - Math.round( new Date().getTimezoneOffset() / 15 ) / 4 );
+		// ssettings.set( 'time', 'gmt_offset', offsetStr );
+		// ssettings.set( 'time', 'local_time', true );
 
-		Thizz.setTimeValues();
+		// Thizz.setTimeValues();
 
 	}
 
@@ -1416,4 +1230,3 @@ class HtmlController {
 let Thizz = HtmlController;
 
 export default HtmlController;
-export { time };

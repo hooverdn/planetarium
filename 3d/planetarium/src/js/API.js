@@ -29,8 +29,12 @@ import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 
-let time;
+let rate = ssettings.get( 'time', 'rate' );
+if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
+let zoom = ssettings.get( 'view', 'zoom' );
+if ( zoom > 5 ) ssettings.set( 'view', 'zoom', 5.0 );
 
+let time;
 if ( ssettings.get( 'time', 'realtime' ) ) {
 
 	time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
@@ -45,6 +49,8 @@ if ( ssettings.get( 'time', 'realtime' ) ) {
 
 }
 
+let devicePosition = undefined;
+let geolocateDone = true;
 
 
 class API {
@@ -144,7 +150,182 @@ class API {
 		ssettings.restoreDefaults( section );
 
 	}
+	static geolocate() {
+
+		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
+			 navigator && navigator.geolocation ) {
+
+			// In case we geolocated successfully before but fail now
+			// due to network failure.
+			if ( devicePosition ) {
+
+				API.geolocateSuccess( devicePosition );
+
+			}
+
+			geolocateDone = false;
+			navigator.geolocation.getCurrentPosition(
+				API.geolocateSuccess,
+				API.geolocateError
+			);
+
+			return true;
+
+		}
+
+		return false;
+
+	}
+	static geolocateSuccess( position ) {
+
+		let latitude = position.coords.latitude;
+		let longitude = position.coords.longitude;
+		devicePosition = position;
+		viewer.setLatLong( latitude, longitude );
+		geolocateDone = true;
+
+	}
+
+	static geolocateError() {
+
+		var latitude = ssettings.get( 'location', 'latitude' );
+		var longitude = ssettings.get( 'location', 'longitude' );
+
+		if ( latitude == 500 || longitude == 500 ) {
+
+			// fake values, use backup values
+
+			ssettings.set( 'location', 'latitude', 40.0 );
+			ssettings.set( 'location', 'longitude', - 100.0 );
+
+		}
+		// otherwise no change
+
+		geolocateDone = true;
+
+	}
+	static restoreViewDefaults() {
+
+		ssettings.restoreDefaults( 'view', false );
+		viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
+		);
+
+		Bands.bands.setZoom( ssettings.get( 'view', 'zoom' ) );
+		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+		// Wait for tracking to turn off in Viewer before setting view elements.
+		//setTimeout( function () {
+
+		let zoom = ssettings.get( 'view', 'zoom' );
+		time.setUpdateInterval( 5000 / zoom );
+		viewer.saveViewElements(
+			ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
+			ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
+			ssettings.get( 'view', 'roll' ) * Math.PI / 180
+		);
+
+		//}, 250 ); // 100 ms is not enough
+
+	}
+	static getTimezoneOffsetMins() {
+
+		return new Date( time.getTime() ).getTimezoneOffset();
+
+	}
+	static isRealTime() {
+
+		return ssettings.get( 'time', 'realtime' ) &&
+			time.getRate() === 1 && ! time.stopped;
+
+	}
+	static isLocalTime() {
+
+		return ssettings.get( 'time', 'local_time' );
+
+	}
+	static isTimeStopped() {
+
+		return time.stopped;
+
+	}
+	static getTimeRate() {
+
+		return time.getRate();
+
+	}
+	static setTimeRate( rate ) {
+
+		let rate2 = rate || ssettings.get( 'time', 'rate' );
+		time.setRate( rate2 );
+		if ( rate !== undefined ) ssettings.set( 'time', 'rate', rate );
+		return rate2;
+
+	}
+
+	static realTime() {
+
+		time.setRate( 1 );
+		time.start();
+		time.setTime( Date.now() );
+		ssettings.set( 'time', 'realtime', true );
+
+	}
+
+	static toggleTimeStopped() {
+
+		if ( time.stopped() ) {
+
+			time.start();
+
+		} else {
+
+			time.stop();
+
+		}
+		return time.stopped;
+
+	}
+
+	static changeTime( timeMod ) {
+
+		time.incrementTime( timeMod );
+
+	}
+
+	static setTime( millis ) {
+
+		time.setTime( millis );
+		ssettings.set( 'time', 'realtime', false );
+
+	}
+
+	static getDateObject( offset ) {
+
+		offset = offset || 0;
+		return new Date( time.getTime() + offset );
+
+	}
+
+	static isRealTime() {
+
+		return ssettings.get( 'time', 'realtime' ) &&
+			time.getRate() === 1 && ! time.stopped;
+
+	}
+
+	static setLocalTime() {
+
+		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+
+		ssettings.set( 'time', 'gmt_offset', offsetStr );
+		ssettings.set( 'time', 'local_time', true );
+
+	}
 
 }
 
 export default API;
+export { time };

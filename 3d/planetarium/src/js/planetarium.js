@@ -24,7 +24,8 @@
 
 import * as THREE from 'three';
 import { ssettings, } from './SSettings.js';
-import HtmlController, { time } from './HtmlController.js';
+import HtmlView from './HtmlView.js';
+import { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 
@@ -199,14 +200,15 @@ function init2( window ) {
 
 	webglDiv.appendChild( renderer.domElement );
 
-	let labelManager = LabelManager.createLabelManager( viewer.camera, renderer );
+	let labelManager
+		= LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
 
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	// HtmlController.InitValues needs to happen *after* a home
 	// planet has been set, as it triggers Viewer actions that assume
 	// that the camera has been attached to a home planet.
-	HtmlController.initValues( window, isMobile );
+	HtmlView.initValues( window, isMobile );
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
@@ -1006,27 +1008,11 @@ function init2( window ) {
 		render();
 
 	} );
-	ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
+	ssettings.addListener( 'decoration', 'colorblind', render );
+	ssettings.addListener( 'decoration', 'directions', render );
 
-		render();
-
-	} );
-	ssettings.addListener( 'decoration', 'directions', function ( val ) {
-
-		render();
-
-	} );
 	ssettings.addListener( 'view', 'restore', function () {
 
-		viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' ),
-			ssettings.get( 'view', 'roll' )
-		);
-
-		bands.setZoom( ssettings.get( 'view', 'zoom' ) );
-		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
 		refresh();
 
 	} );
@@ -1068,20 +1054,20 @@ function init2( window ) {
 
 	function timeUpdate() {
 
-		HtmlController.setTimeValues();
+		HtmlView.setTimeValues();
 		refresh();
 
 	}
 
 	// To avoid race condition when rate is updated on time tick.
-	function timeRateUpdate() {
+	// function timeRateUpdate() {
 
-		HtmlController.setTimeRate();
+	// 	HtmlView.setTimeRate();
 
-	}
+	// }
 
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
-	ssettings.addListener( 'time', 'rate', timeRateUpdate );
+	//ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
 
@@ -1090,7 +1076,6 @@ function init2( window ) {
 export {
 	init,
 	ssettings,
-	HtmlController,
 	controls,
 	disableMouseEvents,
 };

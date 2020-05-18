@@ -13667,6 +13667,7 @@ If labels are part of the model, then we have some feedback from
 viewer to model, because zoom affects size of labels
 (and width of lines).
 Is there anything else?
+- mag depends on home planet, which is part of viewer.
 
 Somethings can be thought of a just affecting display.
 - timezone
@@ -13692,3 +13693,133 @@ part of view.  Just pressing buttions, etc., would be part of control.
 Where exactly does planetarium fit in?
 - A mixed bag - initialization, controls, refresh, mostly.
 
+
+Should we have a plain "control" class that does nothing but set
+listeners (initialization) and translate event handling to API calls?
+In onload or in another intermediate class (renamed settings
+control).
+
+Adding listeners is simplest just calling a function that takes an
+event.
+
+================================
+
+message() in SettingsControl.js is part of MVC View.
+
+onload.js does point everything (at least almost) to SettingsControl.
+ZoomControl and CameralControl are mostly controls.
+- API that hid Viewer would help.
+Call SettingsControl HtmlInputControl or something?
+In SettingsControl, should values be immediately set or should they go
+throught the model to a View component?
+If we had an API then to get CP right, wouldn't we need View do the
+display?
+It *is* working for Zoom/CameraControls, so I guess it is already
+there, though maybe mushed up with control part.  Uses some of same
+utilities (exponential, logarithmic numbers) in both?
+
+
+May 15/20
+
+Should there be one callback, called on any change, that triggers
+refresh or render?
+
+What should restore do?  Should Viewer set its own callbacks to handle
+the actual restored values?
+
+What about viewing a planet.  That doesn't go through ssettings, so we
+don't get a callback.
+
+
+Issue: geolocate() is part of setLocationValues, which should be in
+SettingsView, but it in turn sets things.
+
+Should there be a SettingsControl.init that sets this first?  Or - it
+should be in API - call directly from planetarium.  Note that it is
+only called if lat-long have never been set.
+
+Are things under screen decorations just part of the MVC View?
+Should they (direction markings) be moved out of Viewer?
+Should Viewer be split into MVC Control and View parts?
+
+Is there a pattern that would be more appropriate than MVC?
+
+Should there be a Control API and a View API?
+
+Should we separate out API (MVC Model) first and then split Control
+and View?
+Anyway, let's try separating it out and then decide whether to throw
+the other changes away.
+- To properly integrate API, need View calls to display what it sets.
+  But not needed initially?
+
+Wish: Nothing about SSettings in SettingsControl or SettingsView.
+Callbacks to SettingsView must be set elsewhere and pass all needed
+values, not just ssettings section-item to look at.
+
+Think of API has having Control part and View part?
+
+Should SSettings be subsumed in API?  So SettingsControl doesn't need
+to call it.
+
+I can and should do this one menu item at a time and test it as I go.
+
+What if running with no web page?  What does SettingsView do then?
+
+Would it be better to do controller so it doesn't assume a web page?
+But then it would be API.
+
+Where should HtmlView be initialized?
+Possibilities:
+- onload
+- HtmlController
+Not planetarium as want to free it from the web page.
+
+Need to address the issue of initializing HtmlController after home
+planet has been set?
+That part of init should end up in API.
+
+Could we initialize UI by triggering all settings callbacks?
+Needs to be done in a certain order?
+Can we somehow group settings so callbacks always come with all values
+needed to set?
+Save objects instead of individual values?
+
+Location decimals is something strictly within HTML - API won't
+actually use it.
+Should it be handled differently, NOT in the API, not stored in
+ssettings?
+Of course different APIs could use it differently, or almost the same.
+
+
+May 16/20
+
+Updates from range-number pairs.
+
+1) If using callbacks, have to update both or else signal somehow to
+   update just one.  Is both ok?  Could override later update from UI?
+
+2) If there are limits (wraparound), where should they be enforced?
+
+
+May 17/20
+
+Pass an extra callback to geolocate so we know really when it is done?
+
+Should all the API stuff be in the settings callbacks that are
+currently in planetarium?
+
+
+Principles?
+
+1. HtmlController is just a control interface and at most translates
+   from UI-specific formats to internal formats before calling an API
+   function.
+
+2. HtmlView is just a view interface and does at most:
+   a) Look up values to put in UI.
+   b) Translate them to UI-specific format.
+
+3. API is just a wrapper and shouldn't do anything itself, just call
+   internal stuff.  So, for example, actual initialization should
+   happen elsewhere.

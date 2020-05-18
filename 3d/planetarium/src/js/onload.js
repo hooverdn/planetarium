@@ -156,6 +156,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'WebGL-output', 'dragover', allowDrop );
 		addListenerById( 'controls', 'drop', drop );
 		addListenerById( 'controls', 'dragover', allowDrop );
+		addListenerById( 'os-time', 'drop', drop );
+		addListenerById( 'os-controls', 'drop', drop );
+		addListenerById( 'os-planets', 'drop', drop );
+		addListenerById( 'os-equ-pos', 'drop', drop );
+		addListenerById( 'os-time', 'dragover', allowDrop );
+		addListenerById( 'os-controls', 'dragover', allowDrop );
+		addListenerById( 'os-planets', 'dragover', allowDrop );
+		addListenerById( 'os-equ-pos', 'dragover', allowDrop );
 
 		// What can be dragged - the whole of controls, but not what is
 		// inside it, as then we couldn't use the sliders.
@@ -232,14 +240,22 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 () => HC.updateNumber( 'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById( 'zoom-range', 'input',
-						 () => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
-		addListenerById( 'zoom-range', 'change',
-						 () => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' ) );
-		addListenerById( 'zoom-number', 'input',
-						 () => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
-		addListenerById( 'zoom-number', 'change',
-						 () => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' ) );
+		addListenerById(
+			'zoom-range', 'input',
+			() => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' )
+		);
+		addListenerById(
+			'zoom-range', 'change',
+			() => HC.updateNumberExponential( 'view', 'zoom', 'range', 'number' )
+		);
+		addListenerById(
+			'zoom-number', 'input',
+			() => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' )
+		);
+		addListenerById(
+			'zoom-number', 'change',
+			() => HC.updateNumberLogarithmic( 'view', 'zoom', 'number', 'range' )
+		);
 		addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'view-planet', 'change',
@@ -249,7 +265,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'tracking', 'change',
 						 () => HC.updateValue( 'view', 'tracking' ) );
-		addListenerById( 'restoreViewDefaults', 'click', HC.restoreViewDefaults );
+		addListenerById(
+			'restoreViewDefaults', 'click',
+			HC.restoreViewDefaults
+		);
 		//addListenerById( 'restoreViewDefaults', 'touchend', HC.restoreViewDefaults );
 
 		addListenerById( 'gmt_offset', 'input',
@@ -290,7 +309,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'time-rate', 'change',
 						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
 		addListenerById( 'time-rate', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'time-rate', 'wheel', HC.scrollTimeRate );
+		//addListenerById( 'time-rate', 'wheel', HC.scrollTimeRate );
 
 		addListenerById( 'time-rate-one', 'click',
 						 () => HC.updateTimeRate( 'time', 1 ) );

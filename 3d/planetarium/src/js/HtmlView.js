@@ -24,7 +24,12 @@
 
 import { ssettings } from './SSettings.js';
 import Utils from './Utils.js';
+import API from './API.js';
+import HtmlController from './HtmlController.js';
 //import { viewer } from './Viewer.js';
+
+let isMobile = navigator && navigator.userAgent ?
+	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 
 let roundToStepAsString = Utils.roundToStepAsString;
 
@@ -122,6 +127,10 @@ class HtmlView {
 			Thizz.setLocationDecimals
 		);
 		ssettings.addListener(
+			'view', 'restore',
+			Thizz.setViewValues
+		);
+		ssettings.addListener(
 			'decoration', 'os-controls-on',
 			Thizz.setOsControls
 		);
@@ -172,6 +181,14 @@ class HtmlView {
 		ssettings.addListener(
 			'planets', 'sunbrightness',
 			( sb ) => Thizz.setNumber( 'planets', 'sunbrigheness', sb )
+		);
+		ssettings.addListener(
+			'time', 'rate',
+			Thizz.setTimeRate
+		);
+		ssettings.addListener(
+			'time', 'gmt_offset',
+			Thizz.setTimeValues
 		);
 
 	}
@@ -512,6 +529,240 @@ class HtmlView {
 		Thizz.setValue( 'decoration', 'labels' );
 		Thizz.setBoolean( 'decoration', 'colorblind' );
 		Thizz.setBoolean( 'decoration', 'directions' );
+
+	}
+	static setViewValues() {
+
+		Thizz.setTracking();
+		Thizz.setNumber( 'view', 'elevation' );
+		Thizz.setNumber( 'view', 'rotation' );
+		Thizz.setNumber( 'view', 'roll' );
+		Thizz.setNumberLogarithmic( 'view', 'zoom' );
+
+		//Thizz.setRaAndDecl();
+
+	}
+	static setTimeValues() {
+
+		let realTimeButton = document.getElementById( 'real-time' );
+		if ( realTimeButton ) {
+
+			Thizz.enableOptionElement( realTimeButton, ! API.isRealTime() );
+
+			let local_time = API.isLocalTime();
+			// if local_time, need to set gmt_offset to offset for current time.
+			if ( local_time ) {
+
+				let halfHours = API.getTimezoneOffsetMins() / 30;
+				let offsetStr
+					= '' + ( - Math.round( halfHours ) / 2 );
+				ssettings.set( 'time', 'gmt_offset', offsetStr );
+
+			}
+			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			document.getElementById( 'gmt_offset' ).value = gmtOffset;
+			let offset = gmtOffset * 3600 * 1000;
+			let datetime = API.getDateObject( local_time ? 0 : offset );
+
+			let offsetElem = document.getElementById( 'gmt_offset' );
+			let offsetStr =
+				'' +
+				( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
+			offsetElem.value = offsetStr;
+			Thizz.enableOptionElement(
+				document.getElementById( 'localtime' ),
+				! local_time );
+
+			/*
+			 * We update time elements only if they have changed.  The
+			 * hope is that that will keep these updates from
+			 * interfering with user changes wheh the refresh rate is
+			 * high.
+			 */
+			let value =
+				local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
+			if ( value <= 0 ) value -= 1;
+			let year = Thizz.intToString(
+				value,
+				1
+			);
+			document.getElementById( 'datetime-year' ).value = year;
+			document.getElementById( 'os-year' ).value = year;
+
+			let month = Thizz.intToString(
+				local_time
+					? datetime.getMonth() + 1
+					: datetime.getUTCMonth() + 1,
+				2
+			);
+			document.getElementById( 'datetime-month' ).value = month;
+			document.getElementById( 'os-month' ).value = month;
+
+			let date = Thizz.intToString(
+				local_time
+					? datetime.getDate()
+					: datetime.getUTCDate(),
+				2
+			);
+			document.getElementById( 'datetime-date' ).value = date;
+			document.getElementById( 'os-date' ).value = date;
+
+			let hours = Thizz.intToString(
+				local_time
+					? datetime.getHours()
+					: datetime.getUTCHours(),
+				2 );
+			document.getElementById( 'datetime-hours' ).value = hours;
+			document.getElementById( 'os-hours' ).value = hours;
+
+			let minutes = Thizz.intToString(
+				local_time
+					? datetime.getMinutes()
+					: datetime.getUTCMinutes(),
+				2 );
+			document.getElementById( 'datetime-minutes' ).value = minutes;
+			document.getElementById( 'os-minutes' ).value = minutes;
+
+			// Seconds or millis can't differ between timezones.
+			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
+			document.getElementById( 'datetime-seconds' ).value = seconds;
+
+			document.getElementById( 'toggle-clock' ).value =
+				API.isTimeStopped() ? 'Start Clock' : 'Stop Clock';
+			document.getElementById( 'clock-state' ).innerHTML =
+				API.isTimeStopped() ? 'Clock is Stopped' : 'Clock is Started';
+
+			document.getElementById( 'time-rate' ).value =
+				'' + API.getTimeRate();
+			document.getElementById( 'gmt_offset' ).value =
+				'' + ssettings.get( 'time', 'gmt_offset' );
+
+		}
+
+	}
+	static initValues( window, isMobileIn ) {
+
+		isMobile = isMobileIn;
+
+		// initialize controls from settings
+		Thizz.setLocationValues();
+		// function timeoutFunc() {
+
+		// 	if ( geolocateDone ) {
+
+		// 		Thizz.initOtherValues();
+
+		// 	} else {
+
+		// 		setTimeout( timeoutFunc, 100 );
+
+		// 	}
+
+		// }
+		// timeoutFunc();
+		Thizz.initOtherValues();
+
+	}
+	static initOtherValues() {
+
+		Thizz.setGeneralValues();
+		Thizz.setViewValues();
+		Thizz.setDecorationValues();
+		Thizz.setTimeValues();
+		Thizz.setStarValues();
+		Thizz.setPlanetValues();
+
+		if ( document.getElementById( 'os-time' )
+			 && ssettings.get( 'decoration', 'os-controls-on' ) ) {
+
+			document.getElementById( 'os-time' ).style.display = 'block';
+			document.getElementById( 'os-controls' ).style.display = 'block';
+			document.getElementById( 'os-planets' ).style.display = 'block';
+			document.getElementById( 'os-equ-pos' ).style.display = 'block';
+
+		}
+
+	}
+
+	static setLocationValues( forceGeolocate ) {
+
+		var latitude = ssettings.get( 'location', 'latitude' );
+		var longitude = ssettings.get( 'location', 'longitude' );
+		if ( forceGeolocate ) {
+
+			API.geolocate();
+
+		} else if ( latitude == 500 || longitude == 500 ) {
+
+			// geolocate
+			if ( ! API.geolocate() ) {
+
+				// use backup values
+				ssettings.set( 'location', 'latitude', 40.0 );
+				ssettings.set( 'location', 'longitude', - 100.0 );
+
+			}
+
+		}
+
+		Thizz.setValue( 'location', 'decimals' );
+		Thizz.setNumber( 'location', 'latitude' );
+		Thizz.setNumber( 'location', 'longitude' );
+
+		if ( document.getElementById( 'home-planet' ) ) {
+
+			Thizz.setNumberLogarithmic( 'location', 'altitude' );
+			Thizz.setBoolean( 'location', 'float' );
+			Thizz.setValue( 'location', 'planet' );
+
+		}
+		Thizz.setHomePlanet();
+
+	}
+
+	static setGeneralValues() {
+
+		HtmlController.setGeneralValues();
+
+	}
+
+	static enableOptionElement( elem, enabled ) {
+
+		if ( enabled ) {
+
+			elem.style = {};
+			elem.className = 'option';
+			elem.onclick = Thizz.realTime;
+
+		} else {
+
+			elem.style.color = 'grey';
+			elem.className = 'nonoption';
+			elem.onclick = null;
+
+		}
+
+	}
+
+	static intToString( number, minDigits ) {
+
+		var str = '' + number;
+		if ( number >= 0 ) {
+
+			for ( var ct = minDigits - str.length; ct > 0; ct -- ) {
+
+				str = '0' + str;
+
+			}
+
+		}
+		return str;
+
+	}
+
+	static setTimeRate( rate ) {
+
+		document.getElementById( 'time-rate' ).value = '' + rate;
 
 	}
 
