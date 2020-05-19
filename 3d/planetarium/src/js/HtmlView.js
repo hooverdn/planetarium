@@ -190,6 +190,14 @@ class HtmlView {
 			'time', 'gmt_offset',
 			Thizz.setTimeValues
 		);
+		ssettings.addListener(
+			'time', 'timeset',
+			Thizz.setTimeValues
+		);
+		ssettings.addListener(
+			'general', 'mode',
+			Thizz.applyMode
+		);
 
 	}
 
@@ -254,118 +262,6 @@ class HtmlView {
 
 	}
 
-
-	// static applyMode( mode ) {
-
-	// 	mode = mode || ssettings.get( 'general', 'mode' );
-
-	// 	switch ( mode ) {
-
-	// 	case 'st':
-	// 		// turn on extra UI
-	// 		if ( document.getElementById( 'home-planet' ) ) {
-
-	// 			document.getElementById( 'viewer-location' ).title =
-	// 				'Latitude, longitude, and altitude of the viewer and ' +
-	// 				'whether the location is fixed or floating.';
-	// 			document.getElementById( 'view-span' ).title =
-	// 				'Direction of view, roll, zoom, view planet, tracking.';
-	// 			document.getElementById( 'restoreViewDefaults' ).title =
-	// 				'Set elevation 22, rotation 90 (due East), roll 0, ' +
-	// 				'zoom 1, no tracking.';
-	// 			document.getElementById( 'screen-decorations' ).title =
-	// 				'Lines, labels, label colors, onscreen controls.';
-	// 			document.getElementById( 'restoreDecorationDefaults' ).title =
-	// 				'Lines ON, labels OFF, equi-spaced colors, ' +
-	// 				'onscreen controls ON.';
-
-
-	// 			document.getElementById( 'home-planet' ).style.display = '';
-	// 			document.getElementById( 'altitude-row' ).style.display = '';
-	// 			document.getElementById( 'roll-row' ).style.display = '';
-	// 			document.getElementById( 'float-row' ).style.display = '';
-	// 			document.getElementById( 'geolocate' ).style.display =
-	// 				( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
-	// 				  ? '' : 'none' );
-	// 			document.getElementById( 'tracking-row' ).style.display = '';
-	// 			viewer.setDirectionTextVisible();
-
-	// 			// onscreen
-	// 			document.getElementById( 'os-float' ).style.display = '';
-	// 			document.getElementById( 'os-look-down' ).style.display = '';
-	// 			document.getElementById( 'os-planet' ).style.display = '';
-	// 			document.getElementById( 'os-tracking' ).style.display = '';
-
-	// 		}
-	// 		break;
-
-	// 	default:
-	// 		// stargazer mode
-	// 		// turn off unwanted UI and set roll to 0, tracking to off?
-	// 		if ( document.getElementById( 'home-planet' ) ) {
-
-	// 			document.getElementById( 'viewer-location' ).title =
-	// 				'Latitude and longitude of the viewer.';
-	// 			document.getElementById( 'view-span' ).title =
-	// 				'Direction of view, zoom, view planet.';
-	// 			document.getElementById( 'restoreViewDefaults' ).title =
-	// 				'Set elevation 22, rotation 90, zoom 1.';
-	// 			document.getElementById( 'screen-decorations' ).title =
-	// 				'Lines, labels, label colors, onscreen controls, ' +
-	// 				'direction markings.';
-	// 			document.getElementById( 'restoreDecorationDefaults' ).title =
-	// 				'Lines ON, labels OFF, equi-spaced colors, ' +
-	// 				'direction markings ON, onscreen controls ON.';
-
-	// 			document.getElementById( 'home-planet' ).style.display = 'none';
-	// 			document.getElementById( 'altitude-row' ).style.display
-	// 				= 'none';
-	// 			document.getElementById( 'roll-row' ).style.display = 'none';
-	// 			document.getElementById( 'float-row' ).style.display = 'none';
-	// 			document.getElementById( 'geolocate' ).style.display = '';
-	// 			document.getElementById( 'tracking-row' ).style.display
-	// 				= 'none';
-	// 			//document.getElementById( 'sun_mag_row' ).style.display = '';
-
-	// 			// More trouble about init - setLocationValues is up here
-	// 			// so setHomePlanet doesn't set it from zenith first.
-	// 			ssettings.set( 'location', 'planet', 'earth' );
-	// 			ssettings.set( 'location', 'float', false );
-	// 			SettingsControl.setLocationValues();
-	// 			if ( viewer ) {
-
-	// 				viewer.rotateDegrees(
-	// 					ssettings.get( 'view', 'elevation' ),
-	// 					ssettings.get( 'view', 'rotation' ),
-	// 					0
-	// 				);
-	// 				viewer.setAltitude( 1 );
-	// 				ssettings.set( 'view', 'tracking', 'none' );
-	// 				viewer.setTracking( 'none' );
-	// 				viewer.setHomePlanet( 'earth' );
-	// 				Bands.bands.setPlanet( 'earth' );
-
-	// 			}
-	// 			SettingsControl.setViewValues();
-	// 			SettingsControl.setDecorationValues();
-	// 			viewer.setDirectionTextVisible();
-
-	// 			// onscreen
-	// 			document.getElementById( 'os-float' ).style.display = 'none';
-	// 			document.getElementById( 'os-look-down' ).style.display
-	// 				= 'none';
-	// 			document.getElementById( 'os-planet' ).style.display = 'none';
-	// 			document.getElementById( 'os-tracking' ).style.display = 'none';
-	// 			document.getElementById( 'os-tracking' ).value = 'none';
-	// 			ssettings.set( 'view', 'tracking', 'none' );
-
-	// 		}
-
-	// 	}
-	// 	ssettings.set( 'general', 'mode', mode );
-
-	// }
-
 	static viewPlanet( planet ) {
 
 		document.getElementById( 'view-planet' ).value = planet;
@@ -375,6 +271,7 @@ class HtmlView {
 
 	static setHomePlanet( planet ) {
 
+		planet = planet || API.getHomePlanet();
 		document.getElementById( 'geolocate' ).style.display =
 			planet === 'earth' ? '' : 'none';
 
@@ -722,7 +619,8 @@ class HtmlView {
 
 	static setGeneralValues() {
 
-		HtmlController.setGeneralValues();
+		API.applyMode();
+		Thizz.applyMode();
 
 	}
 
@@ -763,6 +661,101 @@ class HtmlView {
 	static setTimeRate( rate ) {
 
 		document.getElementById( 'time-rate' ).value = '' + rate;
+
+	}
+
+	static applyMode( mode ) {
+
+		mode = mode || API.getMode();
+		document.getElementById( 'mode' ).value = mode;
+
+		switch ( mode ) {
+
+		case 'st':
+			// turn on extra UI
+			if ( document.getElementById( 'home-planet' ) ) {
+
+				document.getElementById( 'viewer-location' ).title =
+					'Latitude, longitude, and ' +
+					'altitude of the viewer and whether ' +
+					'the location is fixed or floating.';
+				document.getElementById( 'view-span' ).title =
+					'Direction of view, roll, zoom, view planet, tracking.';
+				document.getElementById( 'restoreViewDefaults' ).title =
+					'Set elevation 22, rotation 90 (due East), ' +
+					'roll 0, zoom 1, no tracking.';
+				document.getElementById( 'screen-decorations' ).title =
+					'Lines, labels, label colors, onscreen controls.';
+				document.getElementById( 'restoreDecorationDefaults' ).title =
+					'Lines ON, labels OFF, equi-spaced colors, ' +
+					'onscreen controls ON.';
+
+
+				document.getElementById( 'home-planet' ).style.display = '';
+				document.getElementById( 'altitude-row' ).style.display = '';
+				document.getElementById( 'roll-row' ).style.display = '';
+				document.getElementById( 'float-row' ).style.display = '';
+				let homePlanetName = API.getHomePlanet();
+				document.getElementById( 'geolocate' ).style.display =
+					( ! homePlanetName || homePlanetName === 'Earth'
+					  ? '' : 'none' );
+				document.getElementById( 'tracking-row' ).style.display = '';
+
+				// onscreen
+				document.getElementById( 'os-float' ).style.display = '';
+				document.getElementById( 'os-look-down' ).style.display = '';
+				document.getElementById( 'os-planet' ).style.display = '';
+				document.getElementById( 'os-tracking' ).style.display = '';
+
+			}
+			break;
+
+		default:
+			// stargazer mode
+			// turn off unwanted UI and set roll to 0, tracking to off?
+			if ( document.getElementById( 'home-planet' ) ) {
+
+				document.getElementById( 'viewer-location' ).title =
+					'Latitude and longitude of the viewer.';
+				document.getElementById( 'view-span' ).title =
+					'Direction of view, zoom, view planet.';
+				document.getElementById( 'restoreViewDefaults' ).title =
+					'Set elevation 22, rotation 90, zoom 1.';
+				document.getElementById( 'screen-decorations' ).title =
+					'Lines, labels, label colors, onscreen controls, ' +
+					'direction markings.';
+				document.getElementById( 'restoreDecorationDefaults' ).title =
+					'Lines ON, labels OFF, equi-spaced colors, ' +
+					'direction markings ON, onscreen controls ON.';
+
+				document.getElementById( 'home-planet' ).style.display = 'none';
+				document.getElementById( 'altitude-row' ).style.display =
+					'none';
+				document.getElementById( 'roll-row' ).style.display = 'none';
+				document.getElementById( 'float-row' ).style.display = 'none';
+				document.getElementById( 'geolocate' ).style.display = '';
+				document.getElementById( 'tracking-row' ).style.display =
+					'none';
+				//document.getElementById( 'sun_mag_row' ).style.display = '';
+
+				// More trouble about init - setLocationValues is up here
+				// so setHomePlanet doesn't set it from zenith first.
+				Thizz.setLocationValues();
+				Thizz.setViewValues();
+				Thizz.setDecorationValues();
+
+				// onscreen
+				document.getElementById( 'os-float' ).style.display = 'none';
+				document.getElementById( 'os-look-down' ).style.display =
+					'none';
+				document.getElementById( 'os-planet' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).style.display = 'none';
+				document.getElementById( 'os-tracking' ).value = 'none';
+				ssettings.set( 'view', 'tracking', 'none' );
+
+			}
+
+		}
 
 	}
 

@@ -103,11 +103,20 @@ class API {
 
 	}
 
-	static setHomePlanet( planet ) {
+	static setHomePlanet( planetName ) {
 
-		Bands.bands.setPlanet( planet );
-		viewer.setHomePlanet( planet );
-		ssettings.set( 'location', 'planet', planet );
+		planetName = planetName || ssettings.get( 'location', 'planet' );
+		Bands.bands.setPlanet( planetName );
+		viewer.setHomePlanet( planetName );
+		ssettings.set( 'location', 'planet', planetName );
+
+	}
+
+	static getHomePlanet() {
+
+		//if ( ! viewer.homePlanet ) return undefined;
+		//return viewer.homePlanet.name;
+		return ssettings.get( 'location', 'planet' );
 
 	}
 
@@ -132,6 +141,51 @@ class API {
 
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
 		ssettings.set( 'decoration', 'lines', linesOn );
+
+	}
+
+	static toggleFloat() {
+
+		let floatOn = ! ssettings.get( 'location', 'float' );
+		ssettings.set( 'location', 'float', floatOn );
+
+	}
+
+	static lookDown() {
+
+		viewer.rotateDegrees(
+			- 90,
+			ssettings.get( 'view', 'rotation' ),
+			ssettings.get( 'view', 'roll' )
+		);
+
+	}
+
+	static straighten() {
+
+		viewer.rotateDegrees(
+			ssettings.get( 'view', 'elevation' ),
+			ssettings.get( 'view', 'rotation' ),
+			0
+		);
+
+	}
+
+	static setColorScheme( colorblind ) {
+
+		StarLabel.setColorScheme( colorblind );
+
+	}
+
+	static setLabelState( labelState ) {
+
+		LabelManager.getLabelManager().setLabels( labelState );
+
+	}
+
+	static setDirectionTextVisible( markersOn ) {
+
+		viewer.setDirectionTextVisible( markersOn );
 
 	}
 
@@ -204,6 +258,14 @@ class API {
 		geolocateDone = true;
 
 	}
+
+	static setTracking( tracked ) {
+
+		ssettings.set( 'view', 'tracking', tracked );
+		viewer.setTracking( tracked );
+
+	}
+
 	static restoreViewDefaults() {
 
 		ssettings.restoreDefaults( 'view', false );
@@ -295,6 +357,7 @@ class API {
 
 	}
 
+
 	static setTime( millis ) {
 
 		time.setTime( millis );
@@ -318,10 +381,124 @@ class API {
 
 	static setLocalTime() {
 
-		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+		let offsetStr =
+			'' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
 
 		ssettings.set( 'time', 'gmt_offset', offsetStr );
 		ssettings.set( 'time', 'local_time', true );
+
+	}
+
+	static setTimezoneOffset( value ) {
+
+		ssettings.set( 'time', 'gmt_offset', value );
+		ssettings.set( 'time', 'local_time', false );
+
+	}
+
+	static changeTimeComponent( field, change ) {
+
+		let offset = 0;
+		let local_time = ssettings.get( 'time', 'local_time' );
+		if ( ! local_time ) {
+
+			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			offset = gmtOffset * 3600 * 1000;
+
+		}
+		let dateObj = API.getDateObject( offset );
+
+		switch ( field ) {
+
+		case 'year':
+			let value = change;
+			if ( value < 0 ) value += 1; // ??? should have negative years
+			if ( local_time ) dateObj.setFullYear( value );
+			else dateObj.setUTCFullYear( value );
+			break;
+
+		case 'month':
+			if ( local_time ) dateObj.setMonth( change - 1 );
+			else dateObj.setUTCMonth( change - 1 );
+			break;
+
+		case 'date':
+			if ( local_time ) dateObj.setDate( change );
+			else dateObj.setUTCDate( change );
+			break;
+
+		case 'hours':
+			if ( local_time ) dateObj.setHours( change );
+			else dateObj.setUTCHours( change );
+			break;
+
+		case 'minutes':
+			if ( local_time ) dateObj.setMinutes( change );
+			else dateObj.setUTCMinutes( change );
+			break;
+
+		case 'seconds':
+			if ( local_time ) dateObj.setSeconds( change );
+			else dateObj.setUTCSeconds( change );
+			break;
+
+		}
+
+		API.setTime( dateObj.getTime() - offset );
+
+	}
+
+	static restoreTimeDefaults() {
+
+		ssettings.restoreDefaults( 'time' );
+
+	}
+
+	static restoreLocationDefaults() {
+
+		ssettings.restoreDefaults( 'location' );
+
+	}
+
+	static getMode() {
+
+		return ssettings.get( 'general', 'mode' );
+
+	}
+
+	static applyMode( mode ) {
+
+		if ( mode !== undefined ) {
+
+			ssettings.set( 'general', 'mode', mode );
+
+		} else {
+
+			mode = ssettings.get( 'general', 'mode' );
+
+		}
+		if ( mode === 'sg' ) {
+
+			ssettings.set( 'location', 'planet', 'earth' );
+			ssettings.set( 'location', 'float', false );
+			if ( viewer ) {
+
+				viewer.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					ssettings.get( 'view', 'rotation' ),
+					0
+				);
+				API.setAltitude( 1 );
+				ssettings.set( 'view', 'tracking', 'none' );
+				viewer.setTracking( 'none' );
+				viewer.setHomePlanet( 'earth' );
+				Bands.bands.setPlanet( 'earth' );
+				viewer.setDirectionTextVisible();
+
+			}
+
+		}
+		viewer.setDirectionTextVisible();
 
 	}
 

@@ -24,19 +24,10 @@
 
 import API from './API.js';
 import Utils from './Utils.js';
-import { ssettings } from './SSettings.js';
-import StarLabel from './StarLabel.js';
-import { viewer } from './Viewer.js';
-import Bands from './Bands.js';
-import LabelManager from './LabelManager.js';
 import { dismissContextMenu } from './ContextMenu.js';
 import { MOUSE } from 'three';
 
 let roundToStepAsString = Utils.roundToStepAsString;
-
-let savedView = {};
-
-let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 
 class HtmlController {
 
@@ -97,7 +88,7 @@ class HtmlController {
 
 
 			default:
-				ssettings.set( section, item, value );
+				API.setSetting( section, item, value );
 
 			}
 
@@ -132,7 +123,7 @@ class HtmlController {
 				break;
 
 			default:
-				ssettings.set( section, item, val );
+				API.setSetting( section, item, val );
 
 			}
 
@@ -169,49 +160,13 @@ class HtmlController {
 
 			case 'view-zoom':
 				// Viewer.setZoom renders - must adjust band width first.
-				Bands.bands.setZoom( val );
-				viewer.setZoom( val );
+				API.setZoom( val );
 				break;
 
 			default:
-				ssettings.set( section, item, val );
+				API.setSettings( section, item, val );
 
 			}
-
-		}
-
-	}
-
-	static setNumber( section, item, value ) {
-
-		value = value || ssettings.get( section, item );
-
-		if ( section === 'view' && item === 'rotation' ) {
-
-			value = - value + 90;
-			if ( value > 180 ) value -= 360;
-
-		}
-		var range = document.getElementById( item + '-range' );
-		if ( range ) range.value = roundToStepAsString( value, range.step );
-
-		var number = document.getElementById( item + '-number' );
-		if ( number ) number.value = roundToStepAsString( value, number.step );
-
-	}
-
-	static setNumberLogarithmic( section, item, value ) {
-
-		value = value || ssettings.get( section, item );
-
-		var range = document.getElementById( item + '-number' );
-		if ( range ) range.value = roundToStepAsString( value, range.step );
-
-		var number = document.getElementById( item + '-range' );
-		if ( number ) {
-
-			let exp = Math.log10( value );
-			number.value = roundToStepAsString( exp, number.step );
 
 		}
 
@@ -220,113 +175,8 @@ class HtmlController {
 	static updateMode() {
 
 		let mode = Thizz.updateValue( 'general', 'mode' );
-		Thizz.applyMode( mode );
+		API.applyMode( mode );
 		return mode;
-
-	}
-
-	static applyMode( mode ) {
-
-		mode = mode || ssettings.get( 'general', 'mode' );
-
-		switch ( mode ) {
-
-		case 'st':
-			// turn on extra UI
-			if ( document.getElementById( 'home-planet' ) ) {
-
-				document.getElementById( 'viewer-location' ).title =
-					'Latitude, longitude, and altitude of the viewer and whether ' +
-					'the location is fixed or floating.';
-				document.getElementById( 'view-span' ).title =
-					'Direction of view, roll, zoom, view planet, tracking.';
-				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking.';
-				document.getElementById( 'screen-decorations' ).title =
-					'Lines, labels, label colors, onscreen controls.';
-				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, onscreen controls ON.';
-
-
-				document.getElementById( 'home-planet' ).style.display = '';
-				document.getElementById( 'altitude-row' ).style.display = '';
-				document.getElementById( 'roll-row' ).style.display = '';
-				document.getElementById( 'float-row' ).style.display = '';
-				document.getElementById( 'geolocate' ).style.display =
-					( ! viewer.homePlanet || viewer.homePlanet.name === 'Earth'
-					  ? '' : 'none' );
-				document.getElementById( 'tracking-row' ).style.display = '';
-				viewer.setDirectionTextVisible();
-
-				// onscreen
-				document.getElementById( 'os-float' ).style.display = '';
-				document.getElementById( 'os-look-down' ).style.display = '';
-				document.getElementById( 'os-planet' ).style.display = '';
-				document.getElementById( 'os-tracking' ).style.display = '';
-
-			}
-			break;
-
-		default:
-			// stargazer mode
-			// turn off unwanted UI and set roll to 0, tracking to off?
-			if ( document.getElementById( 'home-planet' ) ) {
-
-				document.getElementById( 'viewer-location' ).title =
-					'Latitude and longitude of the viewer.';
-				document.getElementById( 'view-span' ).title =
-					'Direction of view, zoom, view planet.';
-				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 22, rotation 90, zoom 1.';
-				document.getElementById( 'screen-decorations' ).title =
-					'Lines, labels, label colors, onscreen controls, direction markings.';
-				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, ' +
-					'direction markings ON, onscreen controls ON.';
-
-				document.getElementById( 'home-planet' ).style.display = 'none';
-				document.getElementById( 'altitude-row' ).style.display = 'none';
-				document.getElementById( 'roll-row' ).style.display = 'none';
-				document.getElementById( 'float-row' ).style.display = 'none';
-				document.getElementById( 'geolocate' ).style.display = '';
-				document.getElementById( 'tracking-row' ).style.display = 'none';
-				//document.getElementById( 'sun_mag_row' ).style.display = '';
-
-				// More trouble about init - setLocationValues is up here
-				// so setHomePlanet doesn't set it from zenith first.
-				ssettings.set( 'location', 'planet', 'earth' );
-				ssettings.set( 'location', 'float', false );
-				Thizz.setLocationValues();
-				if ( viewer ) {
-
-					viewer.rotateDegrees(
-						ssettings.get( 'view', 'elevation' ),
-						ssettings.get( 'view', 'rotation' ),
-						0
-					);
-					API.setAltitude( 1 );
-					ssettings.set( 'view', 'tracking', 'none' );
-					viewer.setTracking( 'none' );
-					viewer.setHomePlanet( 'earth' );
-					Bands.bands.setPlanet( 'earth' );
-
-				}
-				Thizz.setViewValues();
-				Thizz.setDecorationValues();
-				viewer.setDirectionTextVisible();
-
-				// onscreen
-				document.getElementById( 'os-float' ).style.display = 'none';
-				document.getElementById( 'os-look-down' ).style.display = 'none';
-				document.getElementById( 'os-planet' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).value = 'none';
-				ssettings.set( 'view', 'tracking', 'none' );
-
-			}
-
-		}
-		ssettings.set( 'general', 'mode', mode );
 
 	}
 
@@ -346,15 +196,7 @@ class HtmlController {
 		}
 		if ( planet !== 'none' ) {
 
-			viewer.viewPlanet( planet );
-
-		} else if ( savedView.elevation !== undefined ) {
-
-			viewer.rotateDegrees(
-				savedView.elevation,
-				savedView.rotation,
-				savedView.roll
-			);
+			API.viewPlanet( planet );
 
 		}
 
@@ -382,149 +224,38 @@ class HtmlController {
 		switch ( section + '-' + item ) {
 
 		case 'location-planet':
-			Bands.bands.setPlanet( value );
-
-			document.getElementById( 'geolocate' ).style.display =
-				value === 'earth' ? '' : 'none';
-
-			if ( value === 'sun' ) {
-
-				document.getElementById( 'sun_mag_row' ).style.display = 'none';
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, Sun brightness 3.';
-
-			} else {
-
-				document.getElementById( 'sun_mag_row' ).style.display = '';
-				let planetIndicator =
-					value === 'earth' ? 'Sun/Moon'
-						: ( value === 'moon' ? 'Sun/Earth'
-							: 'Sun' );
-
-				document.getElementById( 'sun_mag' ).innerHTML =
-					planetIndicator + ' Magnification&nbsp;&nbsp;';
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, ' +
-					planetIndicator +
-					' mag. 5, Sun brightness 3.';
-
-			}
-			viewer.setHomePlanet( value );
-			ssettings.set( section, item, value );
-			document.getElementById( 'planet' ).value = value;
-			document.getElementById( 'os-planet' ).value = value;
+			API.setHomePlanet( value );
 			break;
 
 		case 'location-decimals':
-			ssettings.set( section, item, value );
+			API.setDecimals( value );
 			break;
 
 		case 'view-tracking':
-			ssettings.set( section, item, value );
+			API.setTracking( value );
 			break;
 
 		case 'time-gmt_offset':
-			ssettings.set( section, item, value );
-			ssettings.set( 'time', 'local_time', false );
+			API.setTimezoneOffset( value );
 			break;
 
 		default:
-			ssettings.set( section, item, value );
+			API.setSetting( section, item, value );
 
 		}
-		return value;
-
-	}
-
-	static setValue( section, item, value ) {
-
-		value = value || ssettings.get( section, item );
-		let elem = document.getElementById( item );
-		if ( elem ) {
-
-			if ( typeof value === 'number' &&
-				 ( elem.type === 'number' || elem.type === 'range' ) ) {
-
-				let step = elem.step;
-				value = roundToStepAsString( value, step );
-
-			}
-			elem.value = value;
-
-		}
-		if ( section === 'location' && item === 'planet' ) {
-
-			if ( value === 'sun' ) {
-
-				document.getElementById( 'sun_mag_row' ).style.display = 'none';
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, Sun brightness 3.';
-
-			} else {
-
-				document.getElementById( 'sun_mag_row' ).style.display = '';
-
-				document.getElementById( 'sun_mag' ).innerHTML =
-					( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
-					' Magnification&nbsp;&nbsp;';
-
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, Sun/Moon/Earth mag. 5, Sun brightness 3.';
-
-			}
-
-		}
-		if ( section === 'location' && item === 'decimals' ) {
-
-			let step = decimalsToStep[ value ];
-			document.getElementById( 'latitude-range' ).step = step;
-			document.getElementById( 'latitude-number' ).step = step;
-			document.getElementById( 'longitude-range' ).step = step;
-			document.getElementById( 'longitude-number' ).step = step;
-			document.getElementById( 'altitude-range' ).step = step;
-			document.getElementById( 'altitude-number' ).step = step;
-
-		}
-
 		return value;
 
 	}
 
 	static updateBoolean( section, item ) {
 
-
 		let value = document.getElementById( item ).value === 'true';
-		ssettings.set( section, item, value );
-
-		switch ( item ) {
-
-		case 'float':
-			document.getElementById( 'os-float' ).value =
-				value ? 'Floating' : 'Fixed';
-			break;
-
-		// case 'colorblind':
-		// 	document.getElementById( 'os-colorblind' ).value =
-		// 		value ? 'Alt-Color' : 'Equi-Color';
-		// 	break;
-
-		}
+		API.setSettings( section, item, value );
 
 	}
 	static setBoolean( section, item, value ) {
 
-		value = value || ssettings.get( section, item );
-		var elem = document.getElementById( item );
-		if ( elem ) elem.value = ( value ? 'true' : 'false' );
-
-		switch ( item ) {
-
-		case 'float':
-			document.getElementById( 'os-float' ).value =
-				value ? 'Floating' : 'Fixed';
-			break;
-
-		}
+		API.setSetting( section, item, value );
 
 	}
 
@@ -532,11 +263,7 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		let floating = ! ssettings.get( 'location', 'float' );
-		ssettings.set( 'location', 'float', floating );
-		Thizz.setBoolean( 'location', 'float', floating );
-		document.getElementById( 'os-float' ).value =
-			floating ? 'Floating' : 'Fixed';
+		API.toggleFloat();
 
 	}
 
@@ -552,11 +279,7 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		viewer.rotateDegrees(
-			- 90,
-			ssettings.get( 'view', 'rotation' ),
-			ssettings.get( 'view', 'roll' )
-		);
+		API.lookDown();
 
 	}
 
@@ -564,28 +287,14 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' ),
-			0
-		);
-
-	}
-
-	static toggleColors( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-		let colorblind = ! ssettings.get( 'decoration', 'colorblind' );
-		StarLabel.setColorScheme( colorblind );
-		Thizz.setBoolean( 'decoration', 'colorblind', colorblind );
+		API.straighten();
 
 	}
 
 	static updateColorblind( section, item ) {
 
 		let colorblind = document.getElementById( item ).value === 'true';
-		StarLabel.setColorScheme( colorblind );
+		API.setColorScheme( colorblind );
 
 	}
 
@@ -598,139 +307,28 @@ class HtmlController {
 
 	static updateLabels( section, item ) {
 
-		let labelsOn = document.getElementById( item ).value;
-		LabelManager.getLabelManager().setLabels( labelsOn );
+		let labelState = document.getElementById( item ).value;
+		API.setLabelState( labelState );
 
 	}
 
 	static updateDirectionMarkers( section, item ) {
 
 		let markersOn = document.getElementById( item ).value === 'true';
-		viewer.setDirectionTextVisible( markersOn );
+		API.setDirectionTextVisible( markersOn );
 
 	}
 
 	static updateOsControls( section, item ) {
 
 		let osControlsOn = document.getElementById( item ).value === 'true';
-		ssettings.set( 'decoration', 'os-controls-on', osControlsOn );
-		let display = osControlsOn ? 'block' : 'none';
-		document.getElementById( 'os-time' ).style.display = display;
-		document.getElementById( 'os-controls' ).style.display = display;
-		document.getElementById( 'os-planets' ).style.display = display;
-		document.getElementById( 'os-equ-pos' ).style.display = display;
-
-	}
-
-	static setOsControls( section, item, value ) {
-
-		let osControlsOn =
-			value
-			|| ssettings.get( 'decoration', 'os-controls-on' );
-		document.getElementById( item ).value
-			= osControlsOn ? 'true' : 'false';
-		let display = osControlsOn ? 'block' : 'none';
-		document.getElementById( 'os-time' ).style.display = display;
-		document.getElementById( 'os-controls' ).style.display = display;
-		document.getElementById( 'os-planets' ).style.display = display;
-		document.getElementById( 'os-equ-pos' ).style.display = display;
+		API.setSettings( 'decoration', 'os-controls-on', osControlsOn );
 
 	}
 
 	static geolocate() {
 
 		API.geolocate();
-
-	}
-
-	static setGeneralValues() {
-
-		let mode = Thizz.setValue( 'general', 'mode' );
-		Thizz.applyMode( mode );
-
-	}
-
-	static setLocationValues( forceGeolocate ) {
-
-		var latitude = ssettings.get( 'location', 'latitude' );
-		var longitude = ssettings.get( 'location', 'longitude' );
-		if ( forceGeolocate ) {
-
-			Thizz.geolocate();
-
-		} else if ( latitude == 500 || longitude == 500 ) {
-
-			// geolocate
-			if ( ! Thizz.geolocate() ) {
-
-				// use backup values
-				ssettings.set( 'location', 'latitude', 40.0 );
-				ssettings.set( 'location', 'longitude', - 100.0 );
-
-			}
-
-		}
-
-		Thizz.setValue( 'location', 'decimals' );
-		Thizz.setNumber( 'location', 'latitude' );
-		Thizz.setNumber( 'location', 'longitude' );
-
-		if ( document.getElementById( 'home-planet' ) ) {
-
-			Thizz.setNumberLogarithmic( 'location', 'altitude' );
-			Thizz.setBoolean( 'location', 'float' );
-			Thizz.setValue( 'location', 'planet' );
-
-		}
-		Thizz.setHomePlanet();
-
-	}
-
-	static setViewValues() {
-
-		Thizz.setTracking();
-		Thizz.setNumber( 'view', 'elevation' );
-		Thizz.setNumber( 'view', 'rotation' );
-		Thizz.setNumber( 'view', 'roll' );
-		Thizz.setNumberLogarithmic( 'view', 'zoom' );
-
-		//Thizz.setRaAndDecl();
-
-	}
-
-	static setDecorationValues() {
-
-		Thizz.setOsControls( 'decoration', 'os-controls-on' );
-		Thizz.setBoolean( 'decoration', 'lines' );
-		Thizz.setValue( 'decoration', 'labels' );
-		Thizz.setBoolean( 'decoration', 'colorblind' );
-		Thizz.setBoolean( 'decoration', 'directions' );
-
-	}
-
-
-	static setHomePlanet( planetName ) {
-
-		if ( document.getElementById( 'home-planet' ) ) {
-
-			planetName = planetName || ssettings.get( 'location', 'planet' );
-			document.getElementById( 'os-planet' ).value = planetName;
-			Thizz.setValue( 'location', 'planet' );
-
-		}
-
-	}
-
-	static setTracking( trackingName ) {
-
-		if ( document.getElementById( 'tracking' ) ) {
-
-			trackingName = trackingName || ssettings.get( 'view', 'tracking' );
-			document.getElementById( 'tracking' ).value = trackingName;
-			document.getElementById( 'os-tracking' ).value = trackingName;
-			Thizz.setValue( 'view', 'tracking' );
-
-		}
 
 	}
 
@@ -819,63 +417,44 @@ class HtmlController {
 		ev.preventDefault();
 		ev.stopPropagation();
 
-		let offset = 0;
-		let local_time = ssettings.get( 'time', 'local_time' );
-		if ( ! local_time ) {
-
-			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
-			offset = gmtOffset * 3600 * 1000;
-
-		}
-		let dateObj = API.getDateObject( offset );
 		let target = ev.target;
-
+		let field;
 		switch ( target.id ) {
 
 		case 'datetime-year':
 		case 'os-year':
-			let value = target.value;
-			if ( value < 0 ) value += 1;
-			if ( local_time ) dateObj.setFullYear( value );
-			else dateObj.setUTCFullYear( value );
+			field = 'year';
 			break;
 
 		case 'datetime-month':
 		case 'os-month':
-			if ( local_time ) dateObj.setMonth( target.value - 1 );
-			else dateObj.setUTCMonth( target.value - 1 );
+			field = 'month';
 			break;
 
 		case 'datetime-date':
 		case 'os-date':
-			if ( local_time ) dateObj.setDate( target.value );
-			else dateObj.setUTCDate( target.value );
+			field = 'date';
 			break;
 
 		case 'datetime-hours':
 		case 'os-hours':
-			if ( local_time ) dateObj.setHours( target.value );
-			else dateObj.setUTCHours( target.value );
+			field = 'hours';
 			break;
 
 		case 'datetime-minutes':
 		case 'os-minutes':
-			if ( local_time ) dateObj.setMinutes( target.value );
-			else dateObj.setUTCMinutes( target.value );
+			field = 'minutes';
 			break;
 
 		case 'datetime-seconds':
 		case 'os-seconds':
-			if ( local_time ) dateObj.setSeconds( target.value );
-			else dateObj.setUTCSeconds( target.value );
+			field = 'seconds';
 			break;
 
 		}
-
-		API.setTime( dateObj.getTime() - offset );
+		API.changeTimeComponent( field, target.value );
 
 	}
-
 
 	static cycleTimeNumber( ev ) {
 
@@ -901,7 +480,8 @@ class HtmlController {
 		let offset = ( ev.deltaY < 0 ? 1 : - 1 ) * parseFloat( ev.target.step );
 
 		let value = parseFloat( ev.target.value ) + offset;
-		if ( parseFloat( ev.target.min ) <= value && value <= parseFloat( ev.target.max ) )
+		if ( parseFloat( ev.target.min ) <= value &&
+			 value <= parseFloat( ev.target.max ) )
 			ev.target.value = value;
 
 		Thizz.updateValue( 'time', 'gmt_offset', ev );
@@ -936,149 +516,6 @@ class HtmlController {
 
 	}
 
-	// static setTimeValues() {
-
-	// 	let realTimeButton = document.getElementById( 'real-time' );
-	// 	if ( realTimeButton ) {
-
-	// 		Thizz.enableOptionElement(
-	// 			realTimeButton,
-	// 			! API.isRealTime()
-	// 		);
-
-	// 		let local_time = ssettings.get( 'time', 'local_time' );
-	// 		// if local_time, need to set gmt_offset to offset for current time.
-	// 		if ( local_time ) {
-
-	// 			let offsetStr =
-	// 				'' + ( - Math.round( new Date( time.getTime() ).getTimezoneOffset() / 30 ) / 2 );
-	// 			ssettings.set( 'time', 'gmt_offset', offsetStr );
-
-	// 		}
-	// 		let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
-	// 		document.getElementById( 'gmt_offset' ).value = gmtOffset;
-	// 		let offset = gmtOffset * 3600 * 1000;
-	// 		let datetime = API.getDateObject( local_time ? 0 : offset );
-
-	// 		let offsetElem = document.getElementById( 'gmt_offset' );
-	// 		let offsetStr = '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
-	// 		offsetElem.value = offsetStr;
-	// 		Thizz.enableOptionElement(
-	// 			document.getElementById( 'localtime' ),
-	// 			! local_time );
-
-	// 		/*
-	// 		 * We update time elements only if they have changed.  The hope is that that
-	// 		 * will keep these updates from interfering with user changes wheh the refresh rate
-	// 		 * is high.
-	// 		 */
-	// 		let value = local_time ? datetime.getFullYear() : datetime.getUTCFullYear();
-	// 		if ( value <= 0 ) value -= 1;
-	// 		let year = Thizz.intToString(
-	// 			value,
-	// 			1
-	// 		);
-	// 		if ( year !== lastYear ) {
-
-	// 			document.getElementById( 'datetime-year' ).value = year;
-	// 			document.getElementById( 'os-year' ).value = year;
-	// 			lastYear = year;
-
-	// 		}
-
-	// 		let month = Thizz.intToString(
-	// 			local_time
-	// 				? datetime.getMonth() + 1
-	// 				: datetime.getUTCMonth() + 1,
-	// 			2
-	// 		);
-	// 		if ( month !== lastMonth ) {
-
-	// 			document.getElementById( 'datetime-month' ).value = month;
-	// 			document.getElementById( 'os-month' ).value = month;
-	// 			lastMonth = month;
-
-	// 		}
-
-	// 		let date = Thizz.intToString(
-	// 			local_time
-	// 				? datetime.getDate()
-	// 				: datetime.getUTCDate(),
-	// 			2
-	// 		);
-	// 		if ( date !== lastDate ) {
-
-	// 			document.getElementById( 'datetime-date' ).value = date;
-	// 			document.getElementById( 'os-date' ).value = date;
-	// 			lastDate = date;
-
-	// 		}
-
-	// 		let hours = Thizz.intToString(
-	// 			local_time
-	// 				? datetime.getHours()
-	// 				: datetime.getUTCHours(),
-	// 			2 );
-	// 		if ( hours !== lastHours ) {
-
-	// 			document.getElementById( 'datetime-hours' ).value = hours;
-	// 			document.getElementById( 'os-hours' ).value = hours;
-	// 			lastHours = hours;
-
-	// 		}
-
-	// 		let minutes = Thizz.intToString(
-	// 			local_time
-	// 				? datetime.getMinutes()
-	// 				: datetime.getUTCMinutes(),
-	// 			2 );
-	// 		if ( minutes !== lastMinutes ) {
-
-	// 			document.getElementById( 'datetime-minutes' ).value = minutes;
-	// 			document.getElementById( 'os-minutes' ).value = minutes;
-	// 			lastMinutes = minutes;
-
-	// 		}
-
-	// 		// I don't think seconds or millis can be different between timezones.
-	// 		let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
-	// 		if ( seconds !== lastSeconds ) {
-
-	// 			document.getElementById( 'datetime-seconds' ).value = seconds;
-	// 			lastSeconds = seconds;
-
-	// 		}
-
-	// 		document.getElementById( 'toggle-clock' ).value =
-	// 			API.timeStopped() ? 'Start Clock' : 'Stop Clock';
-	// 		document.getElementById( 'clock-state' ).innerHTML =
-	// 			API.timeStopped() ? 'Clock is Stopped' : 'Clock is Started';
-
-	// 		document.getElementById( 'time-rate' ).value =
-	// 			'' + API.getTimeRate();
-	// 		document.getElementById( 'gmt_offset' ).value =
-	// 			'' + ssettings.get( 'time', 'gmt_offset' );
-
-	// 	}
-
-	// }
-
-	static setStarValues() {
-
-		//Thizz.setNumber( 'stars', 'starradius' );
-		Thizz.setNumber( 'stars', 'starbrightness' );
-		Thizz.setNumber( 'stars', 'colorlevel' );
-
-	}
-
-	static setPlanetValues() {
-
-		Thizz.setNumber( 'planets', 'planetmag' );
-		Thizz.setValue( 'planets', 'planetcolor' );
-		Thizz.setNumber( 'planets', 'sunmoonmag' );
-		Thizz.setNumber( 'planets', 'sunbrightness' );
-
-	}
 
 	static showFullScreenMenu() {
 
@@ -1108,14 +545,14 @@ class HtmlController {
 
 	static restoreGeneralDefaults() {
 
-		ssettings.set( 'general', 'mode', 'sg' );
+		API.applyMode( 'sg' );
 		//Thizz.setGeneralValues();
 
 	}
 
 	static restoreLocationDefaults() {
 
-		ssettings.restoreDefaults( 'location' );
+		API.restoreLocationDefaults();
 
 	}
 
@@ -1133,33 +570,7 @@ class HtmlController {
 
 	static restoreTimeDefaults() {
 
-		ssettings.restoreDefaults( 'time' );
-
-		// time.setRate( ssettings.get( 'time', 'rate' ) );
-		// if ( ssettings.get( 'time', 'stopped' ) ) {
-
-		// 	time.stop();
-
-		// } else {
-
-		// 	time.start();
-
-		// }
-		// if ( ssettings.get( 'time', 'realtime' ) ) {
-
-		// 	time.setTime( Date.now() );
-
-		// } else {
-
-		// 	time.setTime( ssettings.get( 'time', 'timeset' ) );
-
-		// }
-		// let offsetStr =
-		//     '' + ( - Math.round( new Date().getTimezoneOffset() / 15 ) / 4 );
-		// ssettings.set( 'time', 'gmt_offset', offsetStr );
-		// ssettings.set( 'time', 'local_time', true );
-
-		// Thizz.setTimeValues();
+		API.restoreTimeDefaults();
 
 	}
 

@@ -445,11 +445,13 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		let floatFixed = document.getElementById( 'os-float' );
 		floatFixed.style.width = '4em';
-		floatFixed.addEventListener( 'click', HC.toggleFloat, { passive: false } );
+		floatFixed.addEventListener(
+			'click',
+			HC.toggleFloat, { passive: false }
+		);
 		document.getElementById( 'os-lines' )
 			.addEventListener( 'click', HC.toggleLines, { passive: false } );
-		// document.getElementById( 'os-colorblind' )
-		// 	.addEventListener( 'click', HC.toggleColors, { passive: false } );
+
 		document.getElementById( 'os-set-real-time' )
 			.addEventListener( 'click', HC.realTime, { passive: false } );
 		document.getElementById( 'os-look-down' )
