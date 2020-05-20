@@ -374,7 +374,7 @@ let constellations =
 		'abbr': 'Cae',
 		'nom': 'Caelum',
 		'gen': 'Caeli',
-		'color': 1,
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 42.4,
@@ -1236,7 +1236,7 @@ let constellations =
 		'abbr': 'Dor',
 		'nom': 'Dorado',
 		'gen': 'Doradus',
-		'color': 2,
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 59,
@@ -1665,6 +1665,7 @@ let constellations =
 			'Mon',
 			'Pup',
 			'Sex',
+			'Vel',
 			'Vir'
 		],
 		'explan': 'Many-Headed<br>Swamp Serpent',
@@ -1705,7 +1706,7 @@ let constellations =
 		'abbr': 'Hyi',
 		'nom': 'Hydrus',
 		'gen': 'Hydri',
-		'color': 1,
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 78,
@@ -3344,7 +3345,7 @@ let constellations =
 		'abbr': 'Vel',
 		'nom': 'Vela',
 		'gen': 'Velorum',
-		'color': 2,
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': - 51,
@@ -3356,6 +3357,7 @@ let constellations =
 			'Ant',
 			'Car',
 			'Cen',
+			'Hya',
 			'Pup',
 			'Pyx'
 		],
@@ -14899,7 +14901,7 @@ let allStars =
 				'y': - 0.6438,
 				'z': - 0.6324
 			},
-			'minZoom': 7.6
+			'minZoom': 8.4
 		}
 	},
 	{
@@ -15621,7 +15623,7 @@ let allStars =
 				'y': 0.9353,
 				'z': 0.3123
 			},
-			'minZoom': 2.5
+			'minZoom': 2.6
 		}
 	},
 	{
@@ -18726,7 +18728,7 @@ let allStars =
 				'y': 0.1782,
 				'z': 0.6029
 			},
-			'minZoom': 20.4
+			'minZoom': 23.6
 		}
 	},
 	{
@@ -25563,7 +25565,7 @@ let allStars =
 				'y': 0,
 				'z': 0.3933
 			},
-			'minZoom': 2.2
+			'minZoom': 2.3
 		}
 	},
 	{
