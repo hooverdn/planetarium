@@ -22,11 +22,8 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { ssettings } from './SSettings.js';
 import Utils from './Utils.js';
 import API from './API.js';
-import HtmlController from './HtmlController.js';
-//import { viewer } from './Viewer.js';
 
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
@@ -39,107 +36,107 @@ class HtmlView {
 
 	static init() {
 
-		// ssettings.addListener( 'general', 'mode', function () {
+		// API.addSettingsListener( 'general', 'mode', function () {
 
 
 		// } );
-		ssettings.addListener( 'location', 'latitude', function ( lat ) {
+		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
 			Thizz.setNumber( 'location', 'latitude', lat );
 
 		} );
-		ssettings.addListener( 'location', 'longitude', function ( longt ) {
+		API.addSettingsListener( 'location', 'longitude', function ( longt ) {
 
 			Thizz.setNumber( 'location', 'longitude', longt );
 
 		} );
 
-		ssettings.addListener( 'view', 'elevation', function ( elev ) {
+		API.addSettingsListener( 'view', 'elevation', function ( elev ) {
 
 			Thizz.setNumber( 'view', 'elevation', elev );
 
 		} );
-		ssettings.addListener( 'view', 'rotation', function ( rot ) {
+		API.addSettingsListener( 'view', 'rotation', function ( rot ) {
 
 			Thizz.setNumber( 'view', 'rotation', rot );
 
 		} );
-		ssettings.addListener( 'view', 'roll', function ( roll ) {
+		API.addSettingsListener( 'view', 'roll', function ( roll ) {
 
 			Thizz.setNumber( 'view', 'roll', roll );
 
 		} );
 
-		ssettings.addListener( 'location', 'altitude', function ( val ) {
+		API.addSettingsListener( 'location', 'altitude', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
 
 		} );
 
-		ssettings.addListener( 'view', 'tracking', Thizz.setTracking );
+		API.addSettingsListener( 'view', 'tracking', Thizz.setTracking );
 
-		ssettings.addListener( 'view', 'declination', function ( decl ) {
+		API.addSettingsListener( 'view', 'declination', function ( decl ) {
 
 			Thizz.setNumber( 'view', 'declination', decl );
-			Thizz.setRaAndDecl( ssettings.get( 'view', 'rt_ascension' ), decl );
+			Thizz.setRaAndDecl( API.getSetting( 'view', 'rt_ascension' ), decl );
 
 		} );
-		ssettings.addListener( 'view', 'rt_ascension', function ( ra ) {
+		API.addSettingsListener( 'view', 'rt_ascension', function ( ra ) {
 
 			Thizz.setNumber( 'view', 'rt_ascension', ra );
 			Thizz.setRaAndDecl(
-				ra, ssettings.get( 'view', 'declination' )
+				ra, API.getSetting( 'view', 'declination' )
 			);
 
 		} );
-		ssettings.addListener( 'view', 'zoom', function ( val ) {
+		API.addSettingsListener( 'view', 'zoom', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'view', 'zoom', val );
 
 		} );
-		ssettings.addListener( 'decoration', 'lines', function ( val ) {
+		API.addSettingsListener( 'decoration', 'lines', function ( val ) {
 
 			Thizz.setBoolean( 'decoration', 'lines', val );
 
 		} );
-		ssettings.addListener( 'decoration', 'labels', function ( val ) {
+		API.addSettingsListener( 'decoration', 'labels', function ( val ) {
 
 			Thizz.setValue( 'decoration', 'labels', val );
 
 		} );
-		ssettings.addListener( 'decoration', 'colorblind', function ( val ) {
+		API.addSettingsListener( 'decoration', 'colorblind', function ( val ) {
 
 			Thizz.setBoolean( 'decoration', 'colorblind', val );
 
 		} );
-		ssettings.addListener( 'decoration', 'directions', function ( val ) {
+		API.addSettingsListener( 'decoration', 'directions', function ( val ) {
 
 			Thizz.setBoolean( 'decoration', 'decorations', val );
 
 		} );
-		ssettings.addListener(
+		API.addSettingsListener(
 			'location', 'planet',
 			Thizz.setHomePlanet
 		);
 
-		ssettings.addListener(
+		API.addSettingsListener(
 			'location', 'decimals',
 			Thizz.setLocationDecimals
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'view', 'restore',
 			Thizz.setViewValues
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'decoration', 'os-controls-on',
 			Thizz.setOsControls
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'decoration', 'restore',
 			Thizz.setDecorationValues
 		);
 
-		ssettings.addListener(
+		API.addSettingsListener(
 			'stars', 'starbrightness',
 			function ( bb ) {
 
@@ -148,7 +145,7 @@ class HtmlView {
 			}
 
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'stars', 'colorlevel',
 			function ( cl ) {
 
@@ -157,44 +154,44 @@ class HtmlView {
 			}
 
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'stars', 'restore',
 			Thizz.setStarValues
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'planets', 'restore',
 			Thizz.setPlanetValues
 		);
 
-		ssettings.addListener(
+		API.addSettingsListener(
 			'planets', 'planetmag',
 			( mag ) => Thizz.setNumber( 'planets', 'planetmag', mag )
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'planets', 'planetmag',
 			( pc ) => Thizz.setValue( 'planets', 'planetcolor', pc )
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'planets', 'sunmoonmag',
 			( mag ) => Thizz.setNumber( 'planets', 'sunmoonmag', mag )
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'planets', 'sunbrightness',
 			( sb ) => Thizz.setNumber( 'planets', 'sunbrigheness', sb )
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'time', 'rate',
 			Thizz.setTimeRate
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'time', 'gmt_offset',
 			Thizz.setTimeValues
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'time', 'timeset',
 			Thizz.setTimeValues
 		);
-		ssettings.addListener(
+		API.addSettingsListener(
 			'general', 'mode',
 			Thizz.applyMode
 		);
@@ -214,7 +211,7 @@ class HtmlView {
 
 	static setNumber( section, item, value ) {
 
-		value = value || ssettings.get( section, item );
+		value = value || API.getSetting( section, item );
 		if ( section === 'view' && item === 'rotation' ) {
 
 			value = - value + 90;
@@ -231,7 +228,7 @@ class HtmlView {
 
 	static setNumberLogarithmic( section, item, value ) {
 
-		value = value || ssettings.get( section, item );
+		value = value || API.getSetting( section, item );
 
 		var range = document.getElementById( item + '-number' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
@@ -247,7 +244,7 @@ class HtmlView {
 	}
 	static setBoolean( section, item, value ) {
 
-		value = value || ssettings.get( section, item );
+		value = value || API.getSetting( section, item );
 		var elem = document.getElementById( item );
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
@@ -317,20 +314,20 @@ class HtmlView {
 
 	static setRaAndDecl( ra, decl ) {
 
-		ra = ra || ssettings.get( 'view', 'rt_ascension' );
-		decl = decl || ssettings.get( 'view', 'declination' );
+		ra = ra || API.getSetting( 'view', 'rt_ascension' );
+		decl = decl || API.getSetting( 'view', 'declination' );
 		let elem = document.getElementById( 'os-RA' );
 		if ( elem ) {
 
 			elem.innerHTML =
-				'RA: ' + Utils.roundToStepAsString( ra, 0.01 );
+				'RA: ' + roundToStepAsString( ra, 0.01 );
 
 		}
 		elem = document.getElementById( 'os-D' );
 		if ( elem ) {
 
 			elem.innerHTML =
-				'D: ' + Utils.roundToStepAsString( decl, 0.01 );
+				'D: ' + roundToStepAsString( decl, 0.01 );
 
 		}
 		//Thizz.setNumber( 'view', 'declination' );
@@ -342,7 +339,7 @@ class HtmlView {
 
 		if ( document.getElementById( 'tracking' ) ) {
 
-			trackingName = trackingName || ssettings.get( 'view', 'tracking' );
+			trackingName = trackingName || API.getSetting( 'view', 'tracking' );
 			document.getElementById( 'tracking' ).value = trackingName;
 			document.getElementById( 'os-tracking' ).value = trackingName;
 
@@ -351,7 +348,7 @@ class HtmlView {
 	}
 	static setValue( section, item, value ) {
 
-		value = value || ssettings.get( section, item );
+		value = value || API.getSetting( section, item );
 		let elem = document.getElementById( item );
 		if ( elem ) {
 
@@ -453,10 +450,10 @@ class HtmlView {
 				let halfHours = API.getTimezoneOffsetMins() / 30;
 				let offsetStr
 					= '' + ( - Math.round( halfHours ) / 2 );
-				ssettings.set( 'time', 'gmt_offset', offsetStr );
+				API.setSetting( 'time', 'gmt_offset', offsetStr );
 
 			}
-			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			let gmtOffset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
 			let offset = gmtOffset * 3600 * 1000;
 			let datetime = API.getDateObject( local_time ? 0 : offset );
@@ -532,7 +529,7 @@ class HtmlView {
 			document.getElementById( 'time-rate' ).value =
 				'' + API.getTimeRate();
 			document.getElementById( 'gmt_offset' ).value =
-				'' + ssettings.get( 'time', 'gmt_offset' );
+				'' + API.getSetting( 'time', 'gmt_offset' );
 
 		}
 
@@ -570,7 +567,7 @@ class HtmlView {
 		Thizz.setPlanetValues();
 
 		if ( document.getElementById( 'os-time' )
-			 && ssettings.get( 'decoration', 'os-controls-on' ) ) {
+			 && API.getSetting( 'decoration', 'os-controls-on' ) ) {
 
 			document.getElementById( 'os-time' ).style.display = 'block';
 			document.getElementById( 'os-controls' ).style.display = 'block';
@@ -583,8 +580,8 @@ class HtmlView {
 
 	static setLocationValues( forceGeolocate ) {
 
-		var latitude = ssettings.get( 'location', 'latitude' );
-		var longitude = ssettings.get( 'location', 'longitude' );
+		var latitude = API.getSetting( 'location', 'latitude' );
+		var longitude = API.getSetting( 'location', 'longitude' );
 		if ( forceGeolocate ) {
 
 			API.geolocate();
@@ -595,8 +592,8 @@ class HtmlView {
 			if ( ! API.geolocate() ) {
 
 				// use backup values
-				ssettings.set( 'location', 'latitude', 40.0 );
-				ssettings.set( 'location', 'longitude', - 100.0 );
+				API.setSetting( 'location', 'latitude', 40.0 );
+				API.setSetting( 'location', 'longitude', - 100.0 );
 
 			}
 
@@ -751,7 +748,7 @@ class HtmlView {
 				document.getElementById( 'os-planet' ).style.display = 'none';
 				document.getElementById( 'os-tracking' ).style.display = 'none';
 				document.getElementById( 'os-tracking' ).value = 'none';
-				ssettings.set( 'view', 'tracking', 'none' );
+				API.setSetting( 'view', 'tracking', 'none' );
 
 			}
 

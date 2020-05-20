@@ -132,9 +132,19 @@ class API {
 		// Just use setSetting?
 
 	}
+	static getSetting( section, item ) {
+
+		return ssettings.get( section, item );
+
+	}
 	static setSetting( section, item, val ) {
 
 		ssettings.set( section, item, val );
+
+	}
+	static addSettingListener( section, item, listener ) {
+
+		ssettings.addListener( section, item, listener );
 
 	}
 	static toggleLines() {
