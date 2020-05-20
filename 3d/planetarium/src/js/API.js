@@ -142,7 +142,7 @@ class API {
 		ssettings.set( section, item, val );
 
 	}
-	static addSettingListener( section, item, listener ) {
+	static addSettingsListener( section, item, listener ) {
 
 		ssettings.addListener( section, item, listener );
 
