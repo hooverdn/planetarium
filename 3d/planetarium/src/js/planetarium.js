@@ -51,7 +51,8 @@ const xaxis = Utils.xaxis;
 let disableMouseEvents = false;
 
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
-let controlElements = document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
+let controlElements =
+	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 
 const pos = new THREE.Vector3();
 let isApple;
@@ -72,7 +73,7 @@ function isInElem( elem, pageX, pageY ) {
 	let top = domRect.y || domRect.top;
 
 	return left <= pageX && pageX <= left + domRect.width &&
-        top <= pageY && pageY <= top + domRect.height;
+		top <= pageY && pageY <= top + domRect.height;
 
 }
 
@@ -265,7 +266,8 @@ function init2( window ) {
 	// Not supported by Chrome or Opera on Android.
 	if ( ! isMobile ) {
 
-		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
+		document.addEventListener(
+			'contextmenu', onDocumentContextEvent, true );
 		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
 
 	}
@@ -505,7 +507,8 @@ function init2( window ) {
 
 			}
 			let planet = intersections[ idx ].object.planet;
-			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
+			if ( planet !== planets.barycenter &&
+				 planet !== planets.earth_moon ) {
 
 				msgHTML += planet.getDataString( unixtime, pos );
 				firstBodyThisTime = firstBodyThisTime || planet;
@@ -523,7 +526,8 @@ function init2( window ) {
 
 			}
 			let planet = planetsNearRay[ idx ];
-			if ( planet !== planets.barycenter && planet !== planets.earth_moon ) {
+			if ( planet !== planets.barycenter &&
+				 planet !== planets.earth_moon ) {
 
 				msgHTML += planet.getDataString( unixtime, pos );
 				firstBodyThisTime = firstBodyThisTime || planet;
@@ -883,7 +887,8 @@ function init2( window ) {
 
 		}
 
-		let touches = ev.changedTouches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
+		let touches = ev.changedTouches;
+		//  ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 		if ( isInControlElem( pageX, pageY ) )
