@@ -421,7 +421,7 @@ const constellations = {
 		   neighbors: [ 'Aql', 'Cyg', 'Del', 'Her', 'Vul' ], },
     Sgr: { abbr: 'Sgr', nom: 'Sagit- tarius', gen: 'Sagittarii',
 		   color: 5,
-           labelPos: [ { latitude: -25, longitude: 293 } ],
+           labelPos: [ { latitude: -29, longitude: 293 } ],
            explan: 'Archer',
 		   main: ['gamma', 'delta', 'epsilon', 'lambda', 'zeta', 'sigma', 'tau', 'phi' ],
 		   neighbors: [ 'Aql', 'Cap', 'CrA', 'Ind', 'Mic', 'Oph',

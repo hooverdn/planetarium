@@ -348,7 +348,7 @@ class API {
 
 	static toggleTimeStopped() {
 
-		if ( time.stopped() ) {
+		if ( time.stopped ) {
 
 			time.start();
 
