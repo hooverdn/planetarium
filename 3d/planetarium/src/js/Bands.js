@@ -36,7 +36,7 @@ import {
 import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
 import { planets } from './DecoratedPlanet.js';
-
+import Utils from './Utils.js';
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
@@ -189,20 +189,29 @@ class Bands {
 		} );
 
 		// Put ecliptic inside lines of lat and long.
-		this._eclipticMesh = this._createBand( Bands.radius * 0.99, 0, 0, eclipticMaterial );
+		this._eclipticMesh =
+			this._createBand( Bands.radius * 0.99, 0, 0, eclipticMaterial );
 		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
+
+	}
+
+	// Rotate bands around an axis, which will normally be the planet's axis
+	rotateBands( axis, angle ) {
+
+		this._bandGroup.rotateOnAxis( Utils.yaxis, angle );
 
 	}
 
 	orientBands( phi, theta ) {
 
 		this._bandGroup.rotation.set( 0, theta + Math.PI / 2, phi );
+		this._bandGroup.updateMatrixWorld();
 
 	}
 
 	orientEcliptic( phi, theta ) {
 
-		this._eclipticMesh.rotation.set( 0, theta - Math.PI / 2, - phi );
+		this._eclipticMesh.rotation.set( 0, theta + Math.PI / 2, phi );
 
 	}
 
@@ -211,6 +220,8 @@ class Bands {
 Bands.prototype.setPlanet = function () {
 
 	const sph = new THREE.Spherical();
+	const axis = new Vector3();
+	const node = new Vector3();
 
 	return function ( planet ) {
 
@@ -218,8 +229,14 @@ Bands.prototype.setPlanet = function () {
 
 		planet.computeOrbitalPole( undefined, sph );
 		let northPole = planet.northPole || sph;
+		axis.setFromSpherical( northPole );
+		node.setFromSpherical( sph );
+		node.cross( axis ).multiplyScalar( - 1 ).normalize();
 		this.orientBands( northPole.phi, northPole.theta );
 		this.orientEcliptic( sph.phi, sph.theta );
+		this._bandGroup.worldToLocal( node );
+		sph.setFromVector3( node );
+		this.rotateBands( axis, sph.theta - Math.PI / 2 );
 
 	};
 

@@ -141,7 +141,9 @@ class DecoratedPlanet {
 		unixtime = unixtime === undefined ? time.currentTime : unixtime;
 
 		let planet = this.planet;
-		if ( this === planets.moon || this === planets.earth || this === planets.sun ) {
+		if ( this === planets.moon ||
+			 this === planets.earth ||
+			 this === planets.sun ) {
 
 			// can't compute for earth and moon, so use the barycenter
 			planet = planetObjects.earth_moon;
@@ -168,9 +170,10 @@ class DecoratedPlanet {
 
 		tmp2.copy( Utils.yaxis );
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
+
+		// Parent is solar system - this puts in its inclination
 		this.posGroup.parent.localToWorld( tmp2 );
 		sph.setFromVector3( tmp2 );
-
 		return sph;
 
 	}
