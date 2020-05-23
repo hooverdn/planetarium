@@ -467,12 +467,19 @@ class API {
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
+		API.geolocate();
 
 	}
 
 	static getMode() {
 
 		return ssettings.get( 'general', 'mode' );
+
+	}
+
+	static setMode( mode ) {
+
+		API.applyMode( mode );
 
 	}
 

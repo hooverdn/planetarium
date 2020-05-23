@@ -694,7 +694,7 @@ class HtmlView {
 				document.getElementById( 'float-row' ).style.display = '';
 				let homePlanetName = API.getHomePlanet();
 				document.getElementById( 'geolocate' ).style.display =
-					( ! homePlanetName || homePlanetName === 'Earth'
+					( ! homePlanetName || homePlanetName === 'earth'
 					  ? '' : 'none' );
 				document.getElementById( 'tracking-row' ).style.display = '';
 
