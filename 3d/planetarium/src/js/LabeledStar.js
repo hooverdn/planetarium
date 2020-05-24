@@ -767,6 +767,16 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
+		let homePlanet = viewer.homePlanet;
+		var filter = function ( shadow ) {
+
+			return shadow.planet !== homePlanet ||
+				( shadow.planet.name === 'Sun' && homePlanet.isInnerPlanet() );
+
+		};
+		let shadows = LabeledStar.shadows.filter( filter );
+		let shadowLen = shadows.length;
+
 		let onscreen = LabeledStar.shadows; //.concat( starList );
 
 		let starLen = starList.length;
@@ -789,16 +799,6 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
-
-		let homePlanet = viewer.homePlanet;
-		var filter = function ( shadow ) {
-
-			return shadow.planet !== homePlanet ||
-				( shadow.planet.name === 'Sun' && homePlanet.isInnerPlanet() );
-
-		};
-		let shadows = LabeledStar.shadows.filter( filter );
-		let shadowLen = shadows.length;
 
 		for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
 

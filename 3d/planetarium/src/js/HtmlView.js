@@ -40,6 +40,10 @@ class HtmlView {
 
 
 		// } );
+		API.addSettingsListener(
+			'location', 'float',
+			( floating ) => Thizz.setBoolean( 'location', 'float', floating )
+		);
 		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
 			Thizz.setNumber( 'location', 'latitude', lat );
@@ -48,6 +52,11 @@ class HtmlView {
 		API.addSettingsListener( 'location', 'longitude', function ( longt ) {
 
 			Thizz.setNumber( 'location', 'longitude', longt );
+
+		} );
+		API.addSettingsListener( 'location', 'altitude', function ( val ) {
+
+			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
 
 		} );
 
@@ -64,12 +73,6 @@ class HtmlView {
 		API.addSettingsListener( 'view', 'roll', function ( roll ) {
 
 			Thizz.setNumber( 'view', 'roll', roll );
-
-		} );
-
-		API.addSettingsListener( 'location', 'altitude', function ( val ) {
-
-			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
 
 		} );
 

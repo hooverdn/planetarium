@@ -34,7 +34,7 @@ import {
 
 import { unit } from './Star.js';
 import { ssettings } from './SSettings.js';
-import { time } from './API.js';
+import { time } from './Time.js';
 import { planets } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';

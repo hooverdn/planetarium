@@ -192,4 +192,27 @@ class Time {
 
 }
 
+let rate = ssettings.get( 'time', 'rate' );
+if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
+let zoom = ssettings.get( 'view', 'zoom' );
+if ( zoom > 5 ) ssettings.set( 'view', 'zoom', 5.0 );
+
+let time;
+if ( ssettings.get( 'time', 'realtime' ) ) {
+
+	time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
+
+} else {
+
+	time = new Time(
+		ssettings.get( 'time', 'timeset' ),
+		ssettings.get( 'time', 'rate' ),
+		ssettings.get( 'time', 'stopped' )
+	);
+
+}
+
+
+
 export default Time;
+export { time };

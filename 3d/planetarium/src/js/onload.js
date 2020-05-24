@@ -506,6 +506,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'click',
 			HC.toggleFloat, { passive: false }
 		);
+		document.getElementById( 'os-float' )
+			.addEventListener( 'click', HC.toggleFloat, { passive: false } );
+
 		document.getElementById( 'os-lines' )
 			.addEventListener( 'click', HC.toggleLines, { passive: false } );
 
