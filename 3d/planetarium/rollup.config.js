@@ -5,15 +5,15 @@ import cleanup from 'rollup-plugin-cleanup';
 
 export default {
 	external: [ 'three' ],
-	globals: {
-		'three': 'THREE',
-	},
 	input: 'src/js/onload.js',
 	output: [
 		{
 			format: 'umd',
 			name: 'DOGULEAN',
-			file: 'js/planetarium.min.js'
+			file: 'js/planetarium.min.js',
+			globals: {
+				'three': 'THREE',
+			},
 		},
 		{
 			file: 'js/planetarium.module.js',
