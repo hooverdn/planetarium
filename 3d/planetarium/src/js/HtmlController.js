@@ -164,7 +164,7 @@ class HtmlController {
 				break;
 
 			default:
-				API.setSettings( section, item, val );
+				API.setSetting( section, item, val );
 
 			}
 
@@ -250,7 +250,7 @@ class HtmlController {
 	static updateBoolean( section, item ) {
 
 		let value = document.getElementById( item ).value === 'true';
-		API.setSettings( section, item, value );
+		API.setSetting( section, item, value );
 
 	}
 	static setBoolean( section, item, value ) {
@@ -322,7 +322,7 @@ class HtmlController {
 	static updateOsControls( section, item ) {
 
 		let osControlsOn = document.getElementById( item ).value === 'true';
-		API.setSettings( 'decoration', 'os-controls-on', osControlsOn );
+		API.setSetting( 'decoration', 'os-controls-on', osControlsOn );
 
 	}
 

@@ -180,7 +180,7 @@ class HtmlView {
 		);
 		API.addSettingsListener(
 			'planets', 'sunbrightness',
-			( sb ) => Thizz.setNumber( 'planets', 'sunbrigheness', sb )
+			( sb ) => Thizz.setNumber( 'planets', 'sunbrightness', sb )
 		);
 		API.addSettingsListener(
 			'time', 'rate',
