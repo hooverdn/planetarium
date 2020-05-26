@@ -448,9 +448,9 @@ class DecoratedPlanet {
 	radiusAtLatitude( latitude ) {
 
 		let angle = latitude * Math.PI / 180;
-		let x = Math.cos( angle ) * this.eqRadius;
-		let y = Math.sin( angle ) * this.polarRadius;
-		return Math.sqrt( x * x + y * y );
+		let x = Math.cos( angle ) * this.polarRadius;
+		let y = Math.sin( angle ) * this.eqRadius;
+		return this.eqRadius * this.polarRadius / Math.sqrt( x * x + y * y );
 
 	}
 
