@@ -37,25 +37,29 @@ class API {
 
 	static setLatLong( lat, longt ) {
 
-		lat = lat || ssettings.get( 'location', 'latitude' );
-		longt = longt || ssettings.get( 'location', 'longitude' );
+		lat = lat === undefined ? ssettings.get( 'location', 'latitude' ) : lat;
+		longt = longt === undefined
+			? ssettings.get( 'location', 'longitude' )
+			: longt;
 		viewer.setLatLong( lat, longt );
 
 	}
 
 	static rotate( elev, rot, roll ) {
 
-		elev = elev || ssettings.get( 'view', 'elevation' );
-		rot = rot || ssettings.get( 'view', 'rotation' );
-		roll = roll || ssettings.get( 'view', 'roll' );
+		elev = elev === undefined ? ssettings.get( 'view', 'elevation' ) : elev;
+		rot = rot === undefined ? ssettings.get( 'view', 'rotation' ) : rot;
+		roll = roll === undefined ? ssettings.get( 'view', 'roll' ) : roll;
 		viewer.rotateDegrees( elev, rot, roll );
 
 	}
 
 	static rotateEquatorial( ra, decl ) {
 
-		ra = ra || ssettings.get( 'view', 'rt_ascension' );
-		decl = decl || ssettings.get( 'view', 'declination' );
+		ra = ra === undefined ? ssettings.get( 'view', 'rt_ascension' ) : ra;
+		decl = decl === undefined
+			? ssettings.get( 'view', 'declination' )
+			: decl;
 		viewer.rotateEquatorial( ra, decl );
 
 	}
@@ -312,7 +316,7 @@ class API {
 	}
 	static setTimeRate( rate ) {
 
-		let rate2 = rate || ssettings.get( 'time', 'rate' );
+		let rate2 = rate === undefined ? ssettings.get( 'time', 'rate' ) : rate;
 		time.setRate( rate2 );
 		if ( rate !== undefined ) ssettings.set( 'time', 'rate', rate );
 		return rate2;

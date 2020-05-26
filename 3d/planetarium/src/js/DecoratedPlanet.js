@@ -457,7 +457,8 @@ class DecoratedPlanet {
 	updatePositionAndRotation( unixtime ) {
 
 		// rotation
-		let rotation = Utils.radians( this.planet.getRotationDegrees( unixtime ) );
+		let rotation =
+			Utils.radians( this.planet.getRotationDegrees( unixtime ) );
 		this.group.setRotationFromAxisAngle( Utils.yaxis,
 											 rotation );
 

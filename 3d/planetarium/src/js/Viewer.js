@@ -677,7 +677,8 @@ class Viewer {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				Math.max( altitude, MIN_ALT ) * this.homePlanet.radiusAtLatitude( this.latitude ),
+				Math.max( altitude, MIN_ALT ) *
+					this.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
 			this.computePlanetToCameraQuaternion();
