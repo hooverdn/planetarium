@@ -65,7 +65,8 @@ import {
 
 const tmp = new Vector3();
 const tmp2 = new Vector3();
-const stmp = new Spherical();
+const stmpRAAN = new Spherical();
+const stmpRaDecl = new Spherical();
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
 
 const sunBaseBrightness = 2.0 * unit * unit;
@@ -168,8 +169,8 @@ class DecoratedPlanet {
 		let i = planet.i_0 + planet.i_dot * T;
 
 		// Ascending node
-		stmp.set( 1, Math.PI / 2, Utils.radians( oMega ) - Math.PI / 2 );
-		tmp.setFromSpherical( stmp );
+		stmpRAAN.set( 1, Math.PI / 2, Utils.radians( oMega ) - Math.PI / 2 );
+		tmp.setFromSpherical( stmpRAAN );
 
 		tmp2.copy( Utils.yaxis );
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
@@ -185,10 +186,10 @@ class DecoratedPlanet {
 
 		node = node || new Vector3();
 
-		this.computeOrbitalPole( undefined, stmp );
-		normal = normal || this.northPole || stmp;
+		this.computeOrbitalPole( undefined, stmpRAAN );
+		normal = normal || this.northPole || stmpRAAN;
 		let axis = tmp.setFromSpherical( normal );
-		node.setFromSpherical( stmp );
+		node.setFromSpherical( stmpRAAN );
 		node.cross( axis ).multiplyScalar( - 1 ).normalize();
 
 		return node;
@@ -205,8 +206,8 @@ class DecoratedPlanet {
 		tmp2.applyQuaternion( this.poleQ );
 
 		//this.posGroup.worldToLocal( tmp2 );
-		stmp.setFromVector3( tmp2 );
-		let angle = Utils.degrees( stmp.theta ) - 90;
+		stmpRAAN.setFromVector3( tmp2 );
+		let angle = Utils.degrees( stmpRAAN.theta ) - 90;
 		if ( angle < - 180 ) angle += 360;
 
 		return angle;
@@ -633,8 +634,9 @@ class DecoratedPlanet {
 		let distance = tmp.length();
 		let ra = acosd( xeq / Math.sqrt( xeq * xeq + yeq * yeq ) );
 		if ( yeq < 0 ) ra *= - 1;
-		if ( ra < 0 ) ra += 360;
 		let decl = 90 - acosd( zeq / tmp.length() );
+		Utils.astroToSpherical( distance, decl, ra, stmpRaDecl );
+		tmp.setFromSpherical( stmpRaDecl );
 
 		if ( refPlanet !== planets.earth ) {
 
@@ -642,20 +644,21 @@ class DecoratedPlanet {
 			// could skip the Earth equatorial coordinages and go
 			// straight here, to the reference planet equatorial
 			// coordinates..
-			Utils.astroToSpherical( distance, decl, ra, stmp );
-			tmp.setFromSpherical( stmp );
 			tmp.applyQuaternion( refPlanet.poleQ.conjugate() );
 			refPlanet.poleQ.conjugate();
 
 		}
 
-		stmp.setFromVector3( tmp );
-		ra = Utils.degrees( stmp.theta + Math.PI / 2 );
-		decl = 90 - Utils.degrees( stmp.phi );
+		stmpRaDecl.setFromVector3( tmp );
+		ra = Utils.degrees( stmpRaDecl.theta + Math.PI / 2 ) -
+			refPlanet.findLocalRAAN();
+		decl = 90 - Utils.degrees( stmpRaDecl.phi );
+		if ( ra < 0 ) ra += 360;
+		else if ( ra > 360 ) ra -= 360;
 
 		out.ra = ra;
 		out.decl = decl;
-		out.distance = stmp.radius;//distance;
+		out.distance = stmpRaDecl.radius;//distance;
 
 		return out;
 

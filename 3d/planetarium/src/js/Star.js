@@ -164,7 +164,11 @@ class Star {
 		tmp.applyQuaternion( viewer.homePlanet.poleQ.conjugate() );
 		viewer.homePlanet.poleQ.conjugate();
 		sphTmp.setFromVector3( tmp );
-		let ra = Utils.degrees( sphTmp.theta ) + 90;
+		let ra = Utils.degrees( sphTmp.theta ) + 90 -
+			viewer.homePlanet.findLocalRAAN();
+		if ( ra < 0 ) ra += 360;
+		else if ( ra > 360 ) ra -= 360;
+
 		let decl = 90 - Utils.degrees( sphTmp.phi );
 
 		data += '; RA: ' + Utils.roundTo2( ra ) + '&deg;, D: ' +
