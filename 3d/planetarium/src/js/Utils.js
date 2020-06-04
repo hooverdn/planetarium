@@ -415,8 +415,8 @@ class Utils {
 
 	static projectedCoordinatesToScreen( vector, renderer, vector2 ) {
 
-		let widthHalf = 0.5 * renderer.context.canvas.width;
-		let heightHalf = 0.5 * renderer.context.canvas.height;
+		let widthHalf = 0.5 * renderer.getContext().canvas.width;
+		let heightHalf = 0.5 * renderer.getContext().canvas.height;
 
 		vector2 = vector2 || new Vector2();
 		vector2.set( ( vector.x * widthHalf ) + widthHalf,
@@ -614,6 +614,20 @@ class Utils {
 				 Math.PI / 2 - Utils.radians( decl ),
 				 Utils.radians( ra ) - Math.PI / 2 );
 		return sph;
+
+	}
+
+	static astroApplyQuaternion( decl, ra, q, out ) {
+
+		out = out || {};
+		let sph = Utils.astroToSpherical( 1, decl, ra, new Spherical() );
+		let pos = new Vector3().setFromSpherical( sph );
+		pos.applyQuaternion( q );
+		sph.setFromVector3( pos );
+		out.ra = Utils.degrees( sph.theta ) + 90;
+		out.decl = 90 - Utils.degrees( sph.phi );
+
+		return out;
 
 	}
 

@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019  Douglas N. Hoover
+ * Copyright © 2017-2020  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -28,6 +28,7 @@ import HtmlView from './HtmlView.js';
 import { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
+import Script from './Script.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -62,7 +63,7 @@ let isMobile;
 let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
-
+let getPositionInSolarSystem = undefined;
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -222,13 +223,14 @@ function init2( window ) {
 
 		LabeledStar.updateStars( group );
 		labelManager.updateDisplay( true, true );
-		render();
+		//render();
 
 	} );
 
-	refresh();
+	ssettings.setRender( render );
 	bands.setPlanet( viewer.homePlanet );
 	redrawPlanets();
+	render();
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
@@ -294,16 +296,16 @@ function init2( window ) {
 
 	}
 
-	function getPositionInSolarSystem( obj, local = new THREE.Vector3() ) {
+	getPositionInSolarSystem = function ( obj, local = new THREE.Vector3() ) {
 
-		obj.parent.updateMatrixWorld();
+		obj.parent.updateMatrixWorld( true );
 		obj.getWorldPosition( local );
-		solarSystem.updateMatrixWorld();
+		solarSystem.updateWorldMatrix( true );
 		solarSystem.worldToLocal( local );
 
 		return local;
 
-	}
+	};
 
 	function render() {
 
@@ -313,7 +315,6 @@ function init2( window ) {
 
 		// scheduled = undefined;
 		renderer.render( scene, viewer.camera );
-
 		// 	}, 250 );
 
 		// }
@@ -325,13 +326,14 @@ function init2( window ) {
 		refreshPlanets();
 		viewer.timeUpdate();
 
+		// LabeledStar.updateStars( group );
+		// labelManager.updateDisplay( true, true );
+
+	}
+
+	function refreshStars() {
+
 		LabeledStar.updateStars( group );
-		labelManager.updateDisplay( true, true );
-		if ( doRender !== false ) {
-
-			render();
-
-		}
 
 	}
 
@@ -490,7 +492,7 @@ function init2( window ) {
 				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
-		let unixtime;
+		let unixtime = undefined;
 		if ( intersections.length > 0 || planetsNearRay.length > 0 ) {
 
 			unixtime = time.getTime();
@@ -745,6 +747,10 @@ function init2( window ) {
 			ssettings.set( 'general', 'kbAccessible', kbAccessible );
 			break;
 
+		case 'KeyS':
+			Script.run();
+			break;
+
 		}
 
 	}
@@ -940,6 +946,7 @@ function init2( window ) {
 
 			labelManager.nextDisplayMode();
 			refresh();
+			render();
 
 		} else {
 
@@ -967,18 +974,18 @@ function init2( window ) {
 
 
 
-	ssettings.addListener( 'general', 'mode', function () {
+	// ssettings.addListener( 'general', 'mode', function () {
 
-		render();
+	// 	render();
 
-	} );
+	// } );
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
-		LabeledStar.updateStars( group );
-		labelManager.updateDisplay( true, true );
+		//LabeledStar.updateStars( group );
+		//labelManager.updateDisplay( true, true );
 		//refresh();
-		render();
+		//render();
 
 	} );
 
@@ -1005,34 +1012,30 @@ function init2( window ) {
 	ssettings.addListener( 'decoration', 'lines', function ( linesOn ) {
 
 		Bands.bands.setVisible( linesOn );
-		render();
+		//render();
 
 	} );
-	ssettings.addListener( 'decoration', 'labels', function ( val ) {
+	// ssettings.addListener( 'decoration', 'labels', render );
+	// ssettings.addListener( 'decoration', 'colorblind', render );
+	// ssettings.addListener( 'decoration', 'directions', render );
 
-		render();
+	// ssettings.addListener( 'view', 'restore', function () {
 
-	} );
-	ssettings.addListener( 'decoration', 'colorblind', render );
-	ssettings.addListener( 'decoration', 'directions', render );
+	// 	refresh();
 
-	ssettings.addListener( 'view', 'restore', function () {
+	// } );
 
-		refresh();
-
-	} );
-
-	ssettings.addListener( 'decoration', 'restore', refresh );
-	ssettings.addListener( 'stars', 'starradius', refresh );
-	ssettings.addListener( 'stars', 'starbrightness', refresh );
-	ssettings.addListener( 'stars', 'colorlevel', refresh );
-	ssettings.addListener( 'stars', 'restore', refresh );
+	// ssettings.addListener( 'decoration', 'restore', refresh );
+	ssettings.addListener( 'stars', 'starradius', refreshStars );
+	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
+	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
+	ssettings.addListener( 'stars', 'restore', refreshStars );
 
 
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
-		refresh();
+		//refresh();
 
 	}
 
@@ -1083,6 +1086,7 @@ export {
 	ssettings,
 	controls,
 	disableMouseEvents,
+	getPositionInSolarSystem,
 };
 export {
 	setTrueNorth,

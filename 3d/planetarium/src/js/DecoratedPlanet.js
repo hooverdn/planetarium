@@ -30,6 +30,7 @@ import {
 	MeshBasicMaterial,
 	MeshStandardMaterial,
 	//MeshPhongMaterial,
+	Quaternion,
 	RingBufferGeometry,
 	SphereBufferGeometry,
 	Spherical,
@@ -40,7 +41,7 @@ import {
 import { bvToColor } from './DecoratedStar.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
-import Viewer from './Viewer.js';
+import { viewer } from './Viewer.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 
@@ -51,6 +52,8 @@ const cosd = Utils.cosd;
 const acosd = Utils.acosd;
 const roundTo2 = Utils.roundTo2;
 const roundTo4 = Utils.roundTo4;
+
+const raDeclDist = {};
 
 import { unit } from './Star.js';
 
@@ -178,6 +181,38 @@ class DecoratedPlanet {
 
 	}
 
+	findAscendingNode( normal, node ) {
+
+		node = node || new Vector3();
+
+		this.computeOrbitalPole( undefined, stmp );
+		normal = normal || this.northPole || stmp;
+		let axis = tmp.setFromSpherical( normal );
+		node.setFromSpherical( stmp );
+		node.cross( axis ).multiplyScalar( - 1 ).normalize();
+
+		return node;
+
+	}
+
+	/**
+	 *  Find the longitude of the ascending node where the reference
+	 *  plane is the equatorial plane of the planet.
+	 */
+	findLocalRAAN() {
+
+		this.findAscendingNode( this.northPole, tmp2 );
+		tmp2.applyQuaternion( this.poleQ );
+
+		//this.posGroup.worldToLocal( tmp2 );
+		stmp.setFromVector3( tmp2 );
+		let angle = Utils.degrees( stmp.theta ) - 90;
+		if ( angle < - 180 ) angle += 360;
+
+		return angle;
+
+	}
+
 	getName() {
 
 		return this.name;
@@ -226,7 +261,9 @@ class DecoratedPlanet {
 		// no need to clone since getWorldQuaternion() creates a new quaternion.
 		this.q = Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp );
 
-		//this.updatePositionAndRotation();
+		// World quaterniont that rotates our north pole to the Y-axis.
+		let pole = new Vector3().setFromSpherical( this.northPole );
+		this.poleQ = new Quaternion().setFromUnitVectors( pole, Utils.yaxis );
 
 	}
 
@@ -238,7 +275,8 @@ class DecoratedPlanet {
 
 		case 'Sun':
 
-			// always use color level 5 for sun because it doesn't refresh with stars
+			// always use color level 5 for sun because it doesn't
+			// refresh with stars
 			color = bvToColor( 0.656, 5 );
 			break;
 
@@ -312,7 +350,8 @@ class DecoratedPlanet {
 
 				}
 				this.mesh.material.needsUpdate = true;
-				this.mesh.rotation.y = Utils.radians( this.textureData.rotationDegrees );
+				this.mesh.rotation.y =
+					Utils.radians( this.textureData.rotationDegrees );
 				this.mesh.material.color = null;
 
 			}
@@ -338,10 +377,12 @@ class DecoratedPlanet {
 		this.polarRadius = this.planet.polarRadius * unit;
 		let materialColor = this.mesh.material.color;
 		materialColor.multiplyScalar( this.albedoAdj );
-		let colorDefect = 1 / Math.max( materialColor.r, materialColor.g, materialColor.b );
+		let colorDefect =
+			1 / Math.max( materialColor.r, materialColor.g, materialColor.b );
 
 		let startRadius = this.eqRadius;
-		let sunbrightness = ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
+		let sunbrightness =
+			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
 		let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
 		let planetmag = ssettings.get( 'planets', 'planetmag' );
 
@@ -349,7 +390,10 @@ class DecoratedPlanet {
 		// trying to be principled, but is it a bit hokey that
 		// it doesn't affect outer planets?
 		let radiusBoostFactor =
-			Math.max( 1.0, Math.sqrt( sunbrightness / ( this.meanDistance * this.meanDistance ) ) );
+			Math.max(
+				1.0,
+				Math.sqrt( sunbrightness /
+						   ( this.meanDistance * this.meanDistance ) ) );
 		if ( radiusBoostFactor <= colorDefect ) {
 
 			materialColor.multiplyScalar( radiusBoostFactor );
@@ -363,7 +407,6 @@ class DecoratedPlanet {
 		}
 
 		// home planet does not get magnified.
-		let viewer = Viewer.getViewer();
 		if ( viewer && viewer.homePlanet && this !== viewer.homePlanet ) {
 
 			switch ( this.name ) {
@@ -375,8 +418,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Moon':
-				if ( Viewer.getViewer().homePlanet &&
-					 Viewer.getViewer().homePlanet.name === 'Earth' ) {
+				if ( viewer.homePlanet &&
+					 viewer.homePlanet.name === 'Earth' ) {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
@@ -395,8 +438,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
-				if ( Viewer.getViewer().homePlanet &&
-					 Viewer.getViewer().homePlanet.name === 'Moon' ) {
+				if ( viewer.homePlanet &&
+					 viewer.homePlanet.name === 'Moon' ) {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
@@ -539,7 +582,7 @@ class DecoratedPlanet {
 	 */
 	getPlanetMagnification() {
 
-		let homePlanet = Viewer.getViewer().homePlanet;
+		let homePlanet = viewer.homePlanet;
 
 		if ( this === homePlanet ) return 1.0;
 
@@ -556,22 +599,15 @@ class DecoratedPlanet {
 	}
 
 	/**
-	 *  Return a data string showing name, RA, declination, and
-	 *  distance of this planet from <code>fromPosition</code>, which
-	 *  is probably the location of the camera.
+	 *  Return RA, declination, and distance of this planet relative
+	 *  to <code>fromPosition</code>, returning them as fields of out.
 	 *
-	 *  @param fromPosition Position from which to measure RA,
-	 *  declination, and distance, in <i>Solar System-local</i>
-	 *  coordinates.
+	 *  <p>If <code>refPlanet</code> is defined and is not Earth, give RA
+	 *  and declination in its coordinate system.
 	 */
-	getDataString( unixtime, fromPosition ) {
+	getRaDeclDistance( unixtime, fromPosition, out, refPlanet ) {
 
-		// home planet
-		if ( this === Viewer.getViewer().homePlanet ) {
-
-			return this.name;
-
-		}
+		out = out || raDeclDist;
 
 		this.updatePositionAndRotation( unixtime );
 		tmp.subVectors( this.posGroup.position, fromPosition );
@@ -580,10 +616,19 @@ class DecoratedPlanet {
 		// for mesh position, but I don't quite understand why the signs
 		// are as they are.
 		let xeq = tmp.x;
-		let yeq = - cosd( j2000obliquity ) * tmp.z - sind( j2000obliquity ) * tmp.y;
-		let zeq = - sind( j2000obliquity ) * tmp.z + cosd( j2000obliquity ) * tmp.y;
-		tmp.y = yeq;
-		tmp.z = zeq;
+		let yeq = - cosd( j2000obliquity ) * tmp.z -
+			sind( j2000obliquity ) * tmp.y;
+		let zeq = - sind( j2000obliquity ) * tmp.z +
+			cosd( j2000obliquity ) * tmp.y;
+		// tmp.y = yeq;
+		// tmp.z = zeq;
+		// if ( refPlanet && refPlanet !== planets.earth ) {
+
+		// 	//tmp.applyQuaternion( refPlanet.poleQ );
+		// 	tmp.applyQuaternion( refPlanet.poleQ.conjugate() );
+		// 	refPlanet.poleQ.conjugate();
+
+		// }
 
 		let distance = tmp.length();
 		let ra = acosd( xeq / Math.sqrt( xeq * xeq + yeq * yeq ) );
@@ -591,9 +636,57 @@ class DecoratedPlanet {
 		if ( ra < 0 ) ra += 360;
 		let decl = 90 - acosd( zeq / tmp.length() );
 
+		if ( refPlanet !== planets.earth ) {
 
-		return this.name + '; RA: ' + roundTo2( ra ) + '\u00b0, D: ' + roundTo2( decl ) +
-			'\u00b0, dist. ' + roundTo4( distance / unit ) + ' AU';
+			// same as in Star.getDataString(), but it seems like we
+			// could skip the Earth equatorial coordinages and go
+			// straight here, to the reference planet equatorial
+			// coordinates..
+			Utils.astroToSpherical( distance, decl, ra, stmp );
+			tmp.setFromSpherical( stmp );
+			tmp.applyQuaternion( refPlanet.poleQ.conjugate() );
+			refPlanet.poleQ.conjugate();
+
+		}
+
+		stmp.setFromVector3( tmp );
+		ra = Utils.degrees( stmp.theta + Math.PI / 2 );
+		decl = 90 - Utils.degrees( stmp.phi );
+
+		out.ra = ra;
+		out.decl = decl;
+		out.distance = stmp.radius;//distance;
+
+		return out;
+
+	}
+
+	/**
+	 *  Return a data string showing name, RA, declination, and
+	 *  distance of this planet from <code>fromPosition</code>, which
+	 *  is probably the location of the camera.
+	 *
+	 *  @param fromPosition Position from which to measure RA,
+	 *  declination, and distance, in <i>Solar System-local</i>
+	 *  coordinates.
+	 */
+	getDataString( unixtime, fromPosition, refPlanet ) {
+
+		// home planet
+		if ( this === viewer.homePlanet ) {
+
+			return this.name;
+
+		}
+
+		refPlanet = refPlanet || viewer.homePlanet;
+		this.getRaDeclDistance(
+			unixtime, fromPosition, raDeclDist, refPlanet );
+
+		return this.name + '; RA: ' + roundTo2( raDeclDist.ra ) +
+			'\u00b0, D: ' + roundTo2( raDeclDist.decl ) +
+			'\u00b0, dist. ' +
+			roundTo4( raDeclDist.distance / unit ) + ' AU';
 
 	}
 
@@ -602,7 +695,8 @@ class DecoratedPlanet {
 	 */
 	distance() {
 
-		this.posGroup.position.distanceTo( Viewer.getViewer().homePlanet.posGroup.position );
+		this.posGroup.position.distanceTo(
+			viewer.homePlanet.posGroup.position );
 
 	}
 

@@ -25,6 +25,8 @@
 import {
 	Line3,
 	Plane,
+	Quaternion,
+	Spherical,
 	Vector2,
 	Vector3,
 } from 'three';
@@ -38,10 +40,16 @@ import Line3X from './util/Line3X.js';
 let v2tmp1 = new Vector2();
 let v2tmp2 = new Vector2();
 let v3tmp1 = new Vector3();
+let v3tmp2 = new Vector3();
+let v3tmp3 = new Vector3();
+let v3tmp4 = new Vector3();
 
 let l3tmp1 = new Line3();
 
 let eclipseTmp = new Vector3();
+
+let sphTmp = new Spherical();
+let qTmp = new Quaternion();
 
 class Geometry {
 
@@ -1109,7 +1117,8 @@ class Geometry {
 		planetCenter, planetRadius
 	) {
 
-		// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
+		// First reduce to a plant orthogonal to the line from pos to
+		// sunCenter, with const 1.
 		sunCenter.sub( pos );
 		let sunDist = sunCenter.length();
 		sunCenter.divideScalar( sunDist );
@@ -1118,8 +1127,12 @@ class Geometry {
 		planetCenter.sub( pos );
 
 		eclipseTmp.set( 0, 0, 0 );
-		let t = Geometry.planeIntersectionParam( sunCenter, 1.0, eclipseTmp, planetCenter );
-		// unless planet and sun are in the same direction, there can't be any eclipse.
+		let t =
+			Geometry.planeIntersectionParam(
+				sunCenter, 1.0, eclipseTmp, planetCenter
+			);
+		// unless planet and sun are in the same direction, there
+		// can't be any eclipse.
 		if ( t < 0.0 ) return 0.0;
 
 		planetCenter.multiplyScalar( t );
@@ -1178,6 +1191,28 @@ class Geometry {
 		com.multiplyScalar( radius * comScalar );
 		com.add( center );
 		return proportion;
+
+	}
+
+	static dirAndUpToQuaternion( dir, upDir, q ) {
+
+		q = q || new Quaternion();
+		dir = dir instanceof Spherical ?
+			v3tmp1.setFromSpherical( dir ) :
+			dir;
+		upDir = upDir instanceof Spherical ?
+			v3tmp2.setFromSpherical( upDir ) :
+			upDir;
+		// default direction of camera
+		v3tmp3.copy( Utils.zaxis ).multiplyScalar( - 1 );
+		q.setFromUnitVectors( v3tmp3, dir );
+
+		let yaxis = v3tmp4.copy( Utils.yaxis ).applyQuaternion( q );
+		upDir.projectOnPlane( dir ).normalize();
+		qTmp.setFromUnitVectors( yaxis, upDir );
+		q.premultiply( qTmp );
+
+		return q;
 
 	}
 

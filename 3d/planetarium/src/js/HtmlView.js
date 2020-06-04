@@ -81,7 +81,8 @@ class HtmlView {
 		API.addSettingsListener( 'view', 'declination', function ( decl ) {
 
 			Thizz.setNumber( 'view', 'declination', decl );
-			Thizz.setRaAndDecl( API.getSetting( 'view', 'rt_ascension' ), decl );
+			Thizz.setRaAndDecl(
+				API.getSetting( 'view', 'rt_ascension' ), decl );
 
 		} );
 		API.addSettingsListener( 'view', 'rt_ascension', function ( ra ) {
@@ -107,16 +108,19 @@ class HtmlView {
 			Thizz.setValue( 'decoration', 'labels', val );
 
 		} );
-		API.addSettingsListener( 'decoration', 'colorblind', function ( val ) {
-
-			Thizz.setBoolean( 'decoration', 'colorblind', val );
-
-		} );
 		API.addSettingsListener( 'decoration', 'directions', function ( val ) {
 
 			Thizz.setBoolean( 'decoration', 'decorations', val );
 
 		} );
+		API.addSettingsListener(
+			'decoration', 'os-controls-on',
+			Thizz.setOsControls
+		);
+		API.addSettingsListener(
+			'decoration', 'restore',
+			Thizz.setDecorationValues
+		);
 		API.addSettingsListener(
 			'location', 'planet',
 			Thizz.setHomePlanet
@@ -127,16 +131,12 @@ class HtmlView {
 			Thizz.setLocationDecimals
 		);
 		API.addSettingsListener(
+			'location', 'restore',
+			Thizz.setLocationValues
+		);
+		API.addSettingsListener(
 			'view', 'restore',
 			Thizz.setViewValues
-		);
-		API.addSettingsListener(
-			'decoration', 'os-controls-on',
-			Thizz.setOsControls
-		);
-		API.addSettingsListener(
-			'decoration', 'restore',
-			Thizz.setDecorationValues
 		);
 
 		API.addSettingsListener(
@@ -203,6 +203,9 @@ class HtmlView {
 
 	static setOsControls( osControlsOn ) {
 
+		osControlsOn = osControlsOn === undefined ?
+			API.getSetting( 'decoration', 'os-controls-on' ) :
+			osControlsOn;
 		Thizz.setBoolean( 'decoration', 'os-controls-on', osControlsOn );
 		let display = osControlsOn ? 'block' : 'none';
 		document.getElementById( 'os-time' ).style.display = display;
@@ -421,7 +424,7 @@ class HtmlView {
 
 	static setDecorationValues() {
 
-		Thizz.setOsControls( 'decoration', 'os-controls-on' );
+		Thizz.setOsControls();
 		Thizz.setBoolean( 'decoration', 'lines' );
 		Thizz.setValue( 'decoration', 'labels' );
 		Thizz.setBoolean( 'decoration', 'colorblind' );

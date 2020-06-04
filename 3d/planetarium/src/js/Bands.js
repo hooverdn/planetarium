@@ -51,8 +51,9 @@ class Bands {
 		this.parent = parent;
 		this._bandGroup = new Group();
 		this.visible = false;
-		this.bandWidth = isMobile ? 1400 * unit : 850 * unit;
-		this.bandGeom = new CylinderBufferGeometry( 1, 1, 1400 * unit, 128, 1, true );
+		this.bandwidth = 1400 * unit; //isMobile ? 1400 * unit : 850 * unit;
+		this.bandGeom =
+			new CylinderBufferGeometry( 1, 1, this.bandwidth, 128, 1, true );
 
 		this._createBands();
 		this._createEcliptic();
@@ -142,9 +143,12 @@ class Bands {
 		for ( var idx = 1; idx < 18; idx ++ ) {
 
 			var phi = idx * Math.PI / 18;
-			band = this._createBand( Bands.radius * Math.sin( phi ), 0, 0,
-									 idx == 9 ? specialBandMaterial : bandMaterial,
-									 new Vector3( 0, Bands.radius * Math.cos( phi ), 0 ) );
+			band = this._createBand(
+				Bands.radius * Math.sin( phi ), 0, 0,
+				idx == 9 ? specialBandMaterial : bandMaterial,
+				new Vector3(
+					0, Bands.radius * Math.cos( phi ), 0 )
+			);
 			band.scale.y /= Math.sin( phi );
 			band.bands_baseScale = band.scale.clone();
 			this._bandGroup.add( band );
@@ -157,7 +161,8 @@ class Bands {
 		// 	transparent: false,
 		// 	side: BackSide,
 		// } );
-		// this._earthEcliptic = this._createBand( Bands.radius, 0, 0, earthEclipticMaterial );
+		// this._earthEcliptic =
+		//     this._createBand( Bands.radius, 0, 0, earthEclipticMaterial );
 		// this._earthEcliptic.rotation.x = Utils.radians( j2000obliquity );
 
 	}
@@ -173,7 +178,7 @@ class Bands {
 
 		} else {
 
-			mesh.position.set( 0, - 300 * unit, 0 );
+			mesh.position.set( 0, 0, 0 );
 
 		}
 		return mesh;
@@ -228,10 +233,8 @@ Bands.prototype.setPlanet = function () {
 		if ( typeof planet === 'string' ) planet = planets[ planet ];
 
 		planet.computeOrbitalPole( undefined, sph );
-		let northPole = planet.northPole || sph;
-		axis.setFromSpherical( northPole );
-		node.setFromSpherical( sph );
-		node.cross( axis ).multiplyScalar( - 1 ).normalize();
+		let northPole = planet.northPole;
+		planet.findAscendingNode( northPole, node );
 		this.orientBands( northPole.phi, northPole.theta );
 		this.orientEcliptic( sph.phi, sph.theta );
 		this._bandGroup.worldToLocal( node );

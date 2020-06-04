@@ -120,7 +120,7 @@ class Time {
 				self._updateTime();
 				self.timeoutId = setTimeout(
 					updateFn,
-					Math.max( 100, millis / self.getRate() )
+					Math.max( 1, millis / self.getRate() )
 				);
 
 			};
@@ -133,7 +133,9 @@ class Time {
 	_updateTime() {
 
 		this.currentTime = this.baseTime +
-			( this.stopped ? 0 : this.rate * ( Date.now() - this.clockStarted ) );
+			( this.stopped
+			  ? 0
+			  : this.rate * ( Date.now() - this.clockStarted ) );
 
 		ssettings.set( 'time', 'timeset', this.currentTime );
 		return this.currentTime;
@@ -159,13 +161,15 @@ class Time {
 		var seconds = timeMod.seconds || 0;
 		var millis = timeMod.millis || 0;
 
-		if ( ! ( years || months || days || hours || minutes || seconds || millis ) ) {
+		if ( ! ( years || months || days ||
+				 hours || minutes || seconds || millis ) ) {
 
 			return;
 
 		}
 
-		millis += seconds * 1000 + minutes * 60000 + hours * 3600000 + days * 24 * 3600000;
+		millis += seconds * 1000 + minutes * 60000 + hours * 3600000 +
+			days * 24 * 3600000;
 		this.baseTime += millis;
 		this.currentTime = this.baseTime;
 		this.clockStarted = Date.now();

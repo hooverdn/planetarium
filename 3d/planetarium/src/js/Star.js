@@ -22,14 +22,21 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import {
+	Spherical,
+	Vector3,
+} from 'three';
+
 import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
+import { viewer } from './Viewer.js';
 import { constellations } from './constellations.js';
 
 // These belong somewhere else, DecoratedStar, mayube
 const unit = 1.0000;	 // stands for 1 AU; might it just as well be 1.0?
 const distance = 500000.0 * unit;
-
+const sphTmp = new Spherical();
+const tmp = new Vector3();
 
 class Star {
 
@@ -41,7 +48,8 @@ class Star {
 
 			if ( this.magnitude ) {
 
-				this.intensity = Math.pow( 10, - ( this.magnitude + 1.44 ) / 2.5 );
+				this.intensity =
+					Math.pow( 10, - ( this.magnitude + 1.44 ) / 2.5 );
 
 			} else {
 
@@ -93,8 +101,10 @@ class Star {
 
 		let longName = '';
 
-		longName += this.getGreekLetter() || this.desigNo || ( 'Bright Star #' + this.bsNo );
-		longName += ' ' + this.getConstellationName( 'gen' ); // genitive form of constell
+		longName += this.getGreekLetter() ||
+			this.desigNo || ( 'Bright Star #' + this.bsNo );
+		 // genitive form of constell
+		longName += ' ' + this.getConstellationName( 'gen' );
 
 		let starName = this.getCommonName();
 		if ( starName ) {
@@ -139,7 +149,8 @@ class Star {
 
 	getLetter() {
 
-		return this.getGreekLetter() || this.desigNo || this.getBrightStarNumber();
+		return this.getGreekLetter() ||
+			this.desigNo || this.getBrightStarNumber();
 
 	}
 
@@ -147,8 +158,17 @@ class Star {
 
 		let data = this.getLongName();
 
-		data += '; RA: ' + Utils.roundTo2( this.longitude ) + '&deg;, D: ' +
-			Utils.roundTo2( this.latitude ) + '&deg;';
+		Utils.astroToSpherical(
+			distance, this.latitude, this.longitude, sphTmp );
+		tmp.setFromSpherical( sphTmp );
+		tmp.applyQuaternion( viewer.homePlanet.poleQ.conjugate() );
+		viewer.homePlanet.poleQ.conjugate();
+		sphTmp.setFromVector3( tmp );
+		let ra = Utils.degrees( sphTmp.theta ) + 90;
+		let decl = 90 - Utils.degrees( sphTmp.phi );
+
+		data += '; RA: ' + Utils.roundTo2( ra ) + '&deg;, D: ' +
+			Utils.roundTo2( decl ) + '&deg;';
 		if ( this.magnitude ) {
 
 			data += '; mag: ' + this.magnitude;
@@ -186,7 +206,6 @@ class Star {
 
 	}
 
-
 	getConstellationName( idx ) {
 
 		if ( this.constell ) {
@@ -203,7 +222,6 @@ class Star {
 	}
 
 }
-
 
 Star.prototype.starNames = {
 	And: {

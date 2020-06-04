@@ -22,16 +22,24 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import {
+	Quaternion,
+	Spherical,
+	Vector3,
+} from 'three';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import { viewer } from './Viewer.js';
+import Geometry from './Geometry.js';
 import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
+import { planets } from './DecoratedPlanet.js';
+import { getPositionInSolarSystem } from './planetarium.js';
 
 let devicePosition = undefined;
 let geolocateDone = true;
-
+let tmp = new Vector3();
 
 class API {
 
@@ -112,7 +120,6 @@ class API {
 	static setZoom( zoom ) {
 
 		ssettings.set( 'view', 'zoom', zoom );
-
 		// Just use setSetting?
 
 	}
@@ -135,6 +142,12 @@ class API {
 
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
 		ssettings.set( 'decoration', 'lines', linesOn );
+
+	}
+
+	static osControls( on ) {
+
+		ssettings.set( 'decoration', 'os-controls-on', on );
 
 	}
 
@@ -325,10 +338,10 @@ class API {
 
 	static realTime() {
 
-		time.setRate( 1 );
-		time.start();
-		time.setTime( Date.now() );
 		ssettings.set( 'time', 'realtime', true );
+		time.setRate( 1 );
+		time.setTime( Date.now() );
+		time.start();
 
 	}
 
@@ -358,6 +371,12 @@ class API {
 
 		time.setTime( millis );
 		ssettings.set( 'time', 'realtime', false );
+
+	}
+
+	static getTime() {
+
+		return time.getTime();
 
 	}
 
@@ -446,6 +465,8 @@ class API {
 
 	static restoreTimeDefaults() {
 
+		API.realTime();
+		API.setLocalTime();
 		ssettings.restoreDefaults( 'time' );
 
 	}
@@ -502,6 +523,101 @@ class API {
 
 		}
 		viewer.setDirectionTextVisible();
+
+	}
+
+	static viewEquatorial( ra, decl, refPlanetName ) {
+
+		let refPlanet = planets[ refPlanetName || 'earth' ];
+		viewer.viewEquatorial( ra, decl, refPlanet );
+
+	}
+
+	static getViewEquatorial( refPlanetName, equ ) {
+
+		let refPlanet = planets[ refPlanetName || 'earth' ];
+		return viewer.getViewEquatorial( refPlanet, equ );
+
+	}
+
+	static getViewQuaternion( q ) {
+
+		q = q || new Quaternion();
+		return q.copy( viewer.cameraWorldQuaternion );
+
+	}
+
+	static setViewQuaternion( wq ) {
+
+		viewer.rotateCameraByWorldQuaternion( wq );
+
+	}
+
+	static getQuaternionToPoint( axis, upDir, wq ) {
+
+		return viewer.getQuaternionToWorldPosition( axis, upDir, wq );
+
+	}
+
+	static findAscendingNode( planetName, normal, node ) {
+
+		let planet = planets[ planetName ];
+		return planet.findAscendingNode( normal || planet.northPole, node );
+
+	}
+
+	static findLocalRAAN( planetName ) {
+
+		return planets[ planetName ].findLocalRAAN();
+
+	}
+
+	static getNorthPole( planetName, sph ) {
+
+		sph = sph || new Spherical();
+		sph.copy( planets[ planetName ].northPole );
+
+		return sph;
+
+	}
+
+	/**
+	 *  Get equatorial coordinates (from the camera's current position)
+	 *  of the target planet, in the coordinate system of the reference
+	 *  planet.  Return them in out.
+	 */
+	static getRaDecl( planetName, out, refPlanetName ) {
+
+		let planet = planets[ planetName ];
+		let refPlanet = planets[ refPlanetName ];
+		let cameraWorldPos = getPositionInSolarSystem( viewer.camera, tmp );
+
+		return planet.getRaDeclDistance(
+			time.getTime(), cameraWorldPos, out, refPlanet
+		);
+
+	}
+
+	// Should there be a planet arg? And in Viewer.
+	static getLatLongFromWorldZenith( zenith, latLong ) {
+
+		// let planet = planets[ planetName ];
+		return viewer.getLatLongFromWorldZenith( zenith, latLong || {} );
+
+	}
+
+	/**
+	 *  Create a quaternion which will point the camera in the given
+	 *  direction with <code>up</code> pointing up on the screen.
+	 *
+	 *  <p><code>dir</code> and <code>up</code> must be either
+	 *  <code>Vector3</code> or <code> Spherical</cdoe>, but must be
+	 *  of unit length.  Quaternion <code>q</code> will be created of
+	 *  not defined and will be returned.
+	 */
+	static dirAndUpToQ( dir, up, q ) {
+
+		return Geometry.dirAndUpToQuaternion( dir, up, q );
 
 	}
 

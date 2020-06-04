@@ -163,7 +163,8 @@ class Planet {
 		var M = l - obar;
 		if ( this.b ) {
 
-			M += this.b * T * T + this.c * cosd( this.f * T ) + this.s * sind( this.f * T );
+			M += this.b * T * T +
+				this.c * cosd( this.f * T ) + this.s * sind( this.f * T );
 
 		}
 		M %= 360;
@@ -178,14 +179,19 @@ class Planet {
 
 		// coords in J2000 ecliptic plane, x-axis pointing to spring equinox
 		var xecl =
-			( cosd( omega ) * cosd( oMega ) - sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
-			( - sind( omega ) * cosd( oMega ) - cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
+			( cosd( omega ) * cosd( oMega ) -
+			  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
+			( - sind( omega ) * cosd( oMega ) -
+			  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
 
 		var yecl =
-			( cosd( omega ) * sind( oMega ) + sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
-			( - sind( omega ) * sind( oMega ) + cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
+			( cosd( omega ) * sind( oMega ) +
+			  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
+			( - sind( omega ) * sind( oMega ) +
+			  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
-		var zecl = sind( omega ) * sind( i ) * xpr + cosd( omega ) * sind( i ) * ypr;
+		var zecl = sind( omega ) * sind( i ) * xpr +
+			cosd( omega ) * sind( i ) * ypr;
 		this.ecl.set( xecl, yecl, zecl );
 
 	}
@@ -201,15 +207,9 @@ class Planet {
 
 			this.keplerEclipticCoords( unixtime );
 
-			if ( pos ) {
+			pos = pos || new Vector3();
 
-				pos.copy( this.ecl );
-
-			} else {
-
-				pos = this.ecl.clone();
-
-			}
+			pos.copy( this.ecl );
 
 		}
 		return pos;
@@ -225,7 +225,8 @@ class Planet {
 			var nj = millisSinceJ2000 / millisPerDay;
 			var gmstHours = 24.06570982441908 * nj;
 
-			return ( gmstHours * this.rotationRate + this.rotationAtJ2000 ) % 360;
+			return ( gmstHours * this.rotationRate +
+					 this.rotationAtJ2000 ) % 360;
 
 		}
 
@@ -514,15 +515,21 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 	// coords in J2000 earth ecliptic plane, x-axis pointing to spring equinox
 	var xecl =
-        ( cosd( omega ) * cosd( oMega ) - sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
-        ( - sind( omega ) * cosd( oMega ) - cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
+        ( cosd( omega ) * cosd( oMega ) -
+		  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
+        ( - sind( omega ) * cosd( oMega ) -
+		  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
 
 	var yecl =
-        ( cosd( omega ) * sind( oMega ) + sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
-        ( - sind( omega ) * sind( oMega ) + cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
+        ( cosd( omega ) * sind( oMega ) +
+		  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
+        ( - sind( omega ) * sind( oMega ) +
+		  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
-	var zecl = sind( omega ) * sind( i ) * xpr + cosd( omega ) * sind( i ) * ypr;
-	this.ecl.set( xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+	var zecl = sind( omega ) * sind( i ) * xpr +
+		cosd( omega ) * sind( i ) * ypr;
+	this.ecl.set(
+		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
 
 }
 

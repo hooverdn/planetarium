@@ -112,14 +112,16 @@ class DecoratedStar extends Star {
 			new Spherical( distance, phi, Math.PI / 2 + theta );
 		this.mesh.position.setFromSpherical( this.spherical );
 
-		this.updateBrightnessAndRadius( zoom, colorLevel, baseBrightness, baseRadius );
+		this.updateBrightnessAndRadius(
+			zoom, colorLevel, baseBrightness, baseRadius );
 
 	}
 
 	updateBrightnessAndRadius( zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
-		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
+		baseBrightness =
+			baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
 		const color = this.getColor( colorLevel );
 		let brightness = this.intensity; // brightness as a star

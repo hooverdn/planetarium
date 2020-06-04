@@ -32,7 +32,7 @@ import {
 	Vector3,
 } from 'three';
 
-import { unit } from './Star.js';
+import { distance, unit } from './Star.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import { planets } from './DecoratedPlanet.js';
@@ -43,6 +43,11 @@ let viewer;
 let euler = new Euler( 0, 0, 0, 'YXZ' );
 let wEuler = new Euler( 0, 0, 0, 'YXZ' );
 let spherical = new Spherical();
+
+let wPosTmp = new Vector3();
+let upTmp = new Vector3();
+let qTmp = new Quaternion();
+let sphTmp = new Spherical();
 
 let MIN_ALT = 1.00001;
 let MIN_LAT = - 89.99999;
@@ -194,6 +199,33 @@ class Viewer {
 
 	}
 
+	getLatLongFromWorldZenith( zenith, latLong ) {
+
+		let up = zenith.clone();
+		Utils.worldDirectionToLocal( this.homePlanet.group, up );
+
+		return this.getLatLongFromLocalZenith( up, latLong );
+
+	}
+
+	getLatLongFromLocalZenith( up, latLong ) {
+
+		let spherical = new Spherical().setFromVector3( up );
+		let lat = 90 - Utils.degrees( spherical.phi );
+		// I don't understand why rotation isn't in planet group.
+		let longt = Utils.degrees( spherical.theta ) - 90 -
+			this.homePlanet.getRotationDegrees();
+
+		if ( longt > 180 ) longt -= 360;
+		if ( longt < - 180 ) longt += 360;
+
+		latLong.lat = lat;
+		latLong.longt = longt;
+
+		return latLong;
+
+	}
+
 	setLatLongFromWorldZenith() {
 
 		let up = this.worldZenith.clone();
@@ -225,18 +257,29 @@ class Viewer {
 
 		}
 
+		this.trackedPlanet.updateWorldMatrix( true );
+		this.trackedPlanet.getWorldPosition( wPosTmp );
+
+		this.computeWPosToCameraQuaternion(
+			wPosTmp, this.trackedPlanet.northPole,
+			this.planetCameraQuaternion );
+
+		return this.planetCameraQuaternion;
+
+	}
+
+	computeWPosToCameraQuaternion( wPos, upDir, posWQ ) {
+
+		posWQ = posWQ || new Quaternion();
+
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		this.trackedPlanet.updateWorldMatrix( true );
 
-		let planetWQ = this.getQuaternionToPlanet( this.trackedPlanet, new Quaternion() );
+		this.getQuaternionToWorldPosition( wPos, upDir, posWQ );
 
-		this.planetCameraQuaternion.multiplyQuaternions(
-			planetWQ.conjugate(),
-			this.cameraWorldQuaternion
-		);
+		posWQ.conjugate().multiply( this.cameraWorldQuaternion );
 
-		return this.planetCameraQuaternion.normalize();
+		return posWQ.normalize();
 
 	}
 
@@ -540,7 +583,9 @@ class Viewer {
 		case 'point':
 			if ( this.cameraWorldQuaternion ) {
 
-				this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+				this.rotateCameraByWorldQuaternion(
+					this.cameraWorldQuaternion
+				);
 
 			}
 			break;
@@ -588,37 +633,67 @@ class Viewer {
 
 		// Is there a more quaternion-ly way to do this?
 		// Without directions and trigonometry, that is.
+		planet.getWorldPosition( wPosTmp );
+		return this.getQuaternionToWorldPosition(
+			wPosTmp, planet.northPole, planetWQ
+		);
 
-		planetWQ = planetWQ || new Quaternion();
-		let planetWDir = this.getDirectionToPlanet( planet, new Vector3() );
+	}
+
+	/**
+	 *  Find a quaternion from the camera to a given world position
+	 *  so that <code>upDir</code> will point up on the screen.
+	 *
+	 *  <p>The direction <code>upDir</code> can be given as either
+	 *  Vector3 or Spherical.
+	 */
+	getQuaternionToWorldPosition( wPos, upDir, posWQ ) {
+
+		// Is there a more quaternion-ly way to do this?
+		// Without directions and trigonometry, that is.
+
+		posWQ = posWQ || new Quaternion();
+		let posWDir = this.getDirectionToWPos( wPos, new Vector3() );
 
 		// I don't understand why it is just zaxis here.
 		// Multiply by "-1" because in default position the camera looks
 		// toward the negative z-axis.
 		let cameraWDir = Utils.zaxis.clone().multiplyScalar( - 1 );
 
-		planetWQ.setFromUnitVectors( cameraWDir, planetWDir );
+		posWQ.setFromUnitVectors( cameraWDir, posWDir );
 
-		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
+		// rotate so home planet's north pole points "up" on the screen
+		let yaxis = Utils.yaxis.clone().applyQuaternion( posWQ );
+		if ( upDir instanceof Spherical ) {
 
-			// rotate so the planet's north pole points "up" on the screen
-			let yaxis = Utils.yaxis.clone().applyQuaternion( planetWQ );
-			let planetPole = new Vector3().setFromSpherical( planet.northPole );
-			planetPole.projectOnPlane( planetWDir ).normalize();
-			let poleQ = new Quaternion().setFromUnitVectors( yaxis, planetPole );
-			planetWQ.premultiply( poleQ );
+			upTmp.setFromSpherical( upDir );
+
+		} else {
+
+			upTmp.copy( upDir );
 
 		}
-		return planetWQ;
+		upTmp.projectOnPlane( posWDir ).normalize();
+		let upQ =
+			new Quaternion().setFromUnitVectors( yaxis, upTmp );
+		posWQ.premultiply( upQ );
+
+		return posWQ;
 
 	}
 
 	getDirectionToPlanet( planet, direction ) {
 
-		direction = direction || new Vector3();
 		let planetPos = planet.getWorldPosition( new Vector3() );
+		return this.getDirectionToWPos( planetPos, direction );
+
+	}
+
+	getDirectionToWPos( wPos, direction ) {
+
+		direction = direction || new Vector3();
 		let cameraWorld = this.camera.getWorldPosition( new Vector3() );
-		direction.subVectors( planetPos, cameraWorld ).normalize();
+		direction.subVectors( wPos, cameraWorld ).normalize();
 
 		return direction;
 
@@ -639,6 +714,67 @@ class Viewer {
 			this.saveViewElements();
 
 		}
+
+	}
+
+	viewWPos( wPos, upDir ) {
+
+		// If we don't have a home planet yet, we can't find direction
+		// to a planet in terms of elevation and rotation.
+		if ( ! this.homePlanet ) return;
+
+		if ( wPos instanceof Spherical )
+			wPos = wPosTmp.setFromSpherical( wPos );
+
+		this.getQuaternionToWorldPosition( wPos, upDir, qTmp );
+		this.rotateCameraByWorldQuaternion( qTmp );
+		this.camera.quaternion.normalize();
+
+		this.saveViewElements();
+
+	}
+
+	viewEquatorial( ra, decl, refPlanet ) {
+
+		sphTmp.set(
+			distance,
+			Utils.radians( 90 - decl ),
+			Utils.radians( ra + 90 )
+		);
+		wPosTmp.setFromSpherical( sphTmp );
+		let pole = new Vector3().setFromSpherical( refPlanet.northPole );
+		let q = new Quaternion().setFromUnitVectors( Utils.yaxis, pole );
+		wPosTmp.applyQuaternion( q );
+		// if ( refPlanet ) {
+
+		// 	refPlanet.updateWorldMatrix( true );
+		// 	refPlanet.posGroup.localToWorld( wPosTmp );
+
+		// }
+
+		this.viewWPos( wPosTmp, pole );
+
+	}
+
+	getViewEquatorial( refPlanet, equ ) {
+
+		equ = equ || {};
+
+		let pole = new Vector3().setFromSpherical( refPlanet.northPole );
+		let q = new Quaternion().setFromUnitVectors( pole, Utils.yaxis );
+		q.multiply( this.cameraWorldQuaternion );
+		let euler = new Euler().setFromQuaternion( q, 'YXZ' );
+		let ra = Utils.degrees( Math.PI / 2 + euler.y );
+		if ( ra < 0 ) ra += 360;
+		if ( ra > 360 ) ra -= 360;
+		let decl = Utils.degrees( euler.x );
+		if ( decl < - 90 ) decl += 180;
+		if ( decl > 90 ) decl -= 180;
+
+		equ.ra = ra;
+		equ.decl = decl;
+
+		return equ;
 
 	}
 

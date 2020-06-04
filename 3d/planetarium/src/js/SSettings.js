@@ -61,7 +61,14 @@ class SSettings {
 
 		}
 		this.listeners = {};
-		this.callbacks = {};
+		this.callback = null;
+		this.updates = {};
+
+	}
+
+	setRender( render ) {
+
+		this.render = render;
 
 	}
 
@@ -136,7 +143,6 @@ class SSettings {
 		if ( ! this.listeners[ section ] ) {
 
 			this.listeners[ section ] = {};
-			this.callbacks[ section ] = {};
 
 		}
 
@@ -152,41 +158,72 @@ class SSettings {
 
 	}
 
+	scheduleUpdate( section, item ) {
+
+		if ( ! this.updates[ section ] ) {
+
+			this.updates[ section ] = {};
+
+		}
+
+		this.updates[ section ][ item ] = true;
+
+		if ( ! this.callback ) {
+
+			self = this;
+			this.callback = setTimeout(
+				() => self.fireListeners(),
+				1
+			);
+
+		}
+
+	}
+
 	/**
 	 *  Remove change listener for section/item.
 	 */
 	//SSettings.prototype.removeListener( section, item, listener ) {
 	//}
 
-	fireListeners( section, item, val ) {
+	/**
+	 *  Fire callbacks for all registered updates.
+	 */
+	fireListeners() {
 
-		if ( ! this.listeners[ section ] ) {
+		if ( this.callback ) {
 
-			return;
+			clearTimeout( this.callback );
+			this.callback = null;
 
 		}
-		var listeners = this.listeners[ section ][ item ];
-		if ( listeners ) {
+		let updates = this.updates;
+		this.updates = {};
+		for ( let section in updates ) {
 
-			let callbacks = this.callbacks;
-			if ( callbacks[ section ][ item ] !== undefined ) {
+			if ( ! updates.hasOwnProperty( section ) ) continue;
 
-				clearTimeout( callbacks[ section ][ item ] );
+			for ( let item in updates[ section ] ) {
 
-			}
-			callbacks[ section ][ item ] =
-				setTimeout( function () {
+				if ( ! updates[ section ].hasOwnProperty( item ) )
+					continue;
 
+				let listeners = this.listeners[ section ][ item ];
+				if ( listeners ) {
+
+					let val = this.get( section, item );
 					for ( var idx = 0; idx < listeners.length; idx ++ ) {
 
 						listeners[ idx ]( val );
 
 					}
-					callbacks[ section ][ item ] = undefined;
 
-				}, 1 );
+				}
+
+			}
 
 		}
+		if ( this.render ) this.render();
 
 	}
 
@@ -197,15 +234,17 @@ class SSettings {
 
 	}
 
-	set( section, item, value, noFire ) {
+	set( section, item, value ) {
 
-		if ( ! this.settings[ section ] || this.settings[ section ][ item ] !== value ) {
+		if ( ! this.settings[ section ] ||
+			 this.settings[ section ][ item ] !== value ) {
 
 			if ( ! this.settings[ section ] ) {
 
 				this.settings[ section ] = {};
 
 			}
+
 			// for an object, should we copy?
 			this.settings[ section ][ item ] = value;
 
@@ -213,13 +252,15 @@ class SSettings {
 
 				try {
 
-					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+					localStorage.setItem(
+						this.source,
+						JSON.stringify( this.settings ) );
 
 				} catch ( e ) {}
 
 			}
 
-			if ( ! noFire ) this.fireListeners( section, item, value );
+			this.scheduleUpdate( section, item );
 
 		}
 
@@ -261,11 +302,13 @@ class SSettings {
 				}
 				try {
 
-					localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+					localStorage.setItem(
+						this.source, JSON.stringify( this.settings )
+					);
 
 				} catch ( e ) {}
 
-				this.fireListeners( section, 'restore' );
+				this.scheduleUpdate( section, 'restore' );
 
 			}
 
@@ -274,7 +317,10 @@ class SSettings {
 			this.settings = deepCopy( this.defaults );
 			try {
 
-				localStorage.setItem( this.source, JSON.stringify( this.settings ) );
+				localStorage.setItem(
+					this.source,
+					JSON.stringify( this.settings )
+				);
 
 			} catch ( e ) {}
 
@@ -332,7 +378,8 @@ var defaultSettings = {
 		rate: 1,
 		timeset: 0,
 		stopped: false,
-		gmt_offset: '' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
+		gmt_offset: '' +
+			( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
 		local_time: true,
 	},
 };

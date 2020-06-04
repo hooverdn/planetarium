@@ -133,7 +133,8 @@ class HtmlController {
 
 	/**
 	 *  For setting a type1 field containing the "real" number.  The
-	 *  value goes into settings, the base 10 logarithm of the value goes to type2.
+	 *  value goes into settings, the base 10 logarithm of the value
+	 *  goes to type2.
 	 */
 	static updateNumberLogarithmic( section, item, type1, type2 ) {
 
@@ -322,7 +323,7 @@ class HtmlController {
 	static updateOsControls( section, item ) {
 
 		let osControlsOn = document.getElementById( item ).value === 'true';
-		API.setSetting( 'decoration', 'os-controls-on', osControlsOn );
+		API.setSetting( section, item, osControlsOn );
 
 	}
 
@@ -363,7 +364,8 @@ class HtmlController {
 
 		let value = parseFloat( ev.target.value ) + offset;
 		value = Math.round( 100 * value ) / 100;
-		if ( parseFloat( ev.target.min ) <= value && value <= parseFloat( ev.target.max ) )
+		if ( parseFloat( ev.target.min ) <= value &&
+			 value <= parseFloat( ev.target.max ) )
 			ev.target.value = value;
 
 		API.setTimeRate( value );
