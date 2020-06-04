@@ -387,7 +387,8 @@ class Viewer {
 		}
 
 		// set lat long
-		this.homePlanetRotation = ssettings.get( 'location', 'home-planet-rotation' );
+		this.homePlanetRotation =
+			ssettings.get( 'location', 'home-planet-rotation' );
 
 		if ( this.homePlanetRotation === 0 ) {
 
@@ -578,6 +579,7 @@ class Viewer {
 		switch ( tracking ) {
 
 		case 'none':
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 			break;
 
 		case 'point':
@@ -872,7 +874,6 @@ class Viewer {
 			// Need to do this to avoid jerk on next update,
 			// but not when setting home planet.
 			//this.computePlanetToCameraQuaternion();
-			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 			this.updatePositionAndView();
 
 		}

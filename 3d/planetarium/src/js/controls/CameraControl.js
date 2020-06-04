@@ -291,7 +291,8 @@ var CameraControl = function ( viewer, renderer ) {
 			viewer.setLatLong( lat, longt );
 
 			camera.updateWorldMatrix( true );
-			viewer.rotateCameraByWorldQuaternion( wq );
+			if ( ssettings.get( 'view', 'tracking' ) === 'none' )
+				viewer.rotateCameraByWorldQuaternion( wq );
 			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 			viewer.updatePositionAndView();
 
