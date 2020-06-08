@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2020  Douglas N. Hoover
+ * Copyright © 2020  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -176,6 +176,8 @@ Script.run = function () {
 
 	// let planetName = API.getHomePlanet();
 	let planetName = 'saturn';
+	API.rotate( 6.0 );
+	API.setSetting( 'stars', 'starbrightness', 18 );
 	API.osControls( false );
 	API.realTime();
 	API.toggleTimeStopped();
@@ -185,7 +187,6 @@ Script.run = function () {
 	API.findAscendingNode( planetName, undefined, node );
 	node.multiplyScalar( - 1 ); // descending node
 
-	API.setDirectionTextVisible( false );
 	API.setMode( 'st' );
 	API.setSetting( 'location', 'float', true );
 	let latLong = {};
@@ -193,10 +194,10 @@ Script.run = function () {
 	let chain = new Chain(
 		[
 			{ timeout: 0, fn: noop },
-			{ timeout: 5000, fn: () => {
+			{ timeout: 2000, fn: () => {
 
 				API.setSetting( 'planets', 'sunmoonmag', 1 );
-				API.setSetting( 'stars', 'starbrightness', 20 );
+				API.setDirectionTextVisible( false );
 				API.setHomePlanet( planetName );
 				API.getLatLongFromWorldZenith( node, latLong );
 				API.rotate( 0, 90, 0 );
@@ -205,7 +206,7 @@ Script.run = function () {
 		]
 	);
 
-	chain.addStep( 500, function () {
+	chain.addStep( 1000, function () {
 
 		let longt = API.getSetting( 'location', 'longitude' );
 		let longGoal = latLong.longt;
@@ -304,7 +305,7 @@ Script.run = function () {
 				targetDate.setUTCDate( 1 );
 				let targetTime1 = targetDate.getTime();
 				let timeUpdater = new SmoothUpdate(
-					40, 25,
+					40, 50,
 					[ now ],
 					[ targetTime1 ],
 					vals => API.setTime( vals[ 0 ] ),
@@ -323,8 +324,8 @@ Script.run = function () {
 						'sun', {}, 'saturn' ).decl;
 					let startZoom =
 						API.getSetting( 'view', 'zoom' );
-					let startSunMag = API.getSetting(
-						'planets', 'sunmoonmag' );
+					// let startSunMag = API.getSetting(
+					// 	'planets', 'sunmoonmag' );
 					let startPlanetMag = API.getSetting(
 						'planets', 'planetmag' );
 					let startBB = API.getSetting(
@@ -334,7 +335,7 @@ Script.run = function () {
 					//console.log( 'targetTime2 - targetTime1', targetTime2 - targetTime1 );
 
 					let zoomUpdater = new SmoothUpdate(
-						240, 25,
+						240, 50,
 						[
 							targetTime1,
 						],
@@ -349,21 +350,24 @@ Script.run = function () {
 								'sun', {}, 'saturn' ).decl;
 							let multiple = startDecl / decl;
 							//let multiple = ( 1 + startDecl - decl );
-							let zoom = Math.min( 40, startZoom * multiple );
+							let zoom = startZoom * multiple;
+							if ( zoom > 48.8 ) {
+
+								zoom = 47.8 + Math.pow( zoom - 47.8, 0.70 );
+
+							}
 							API.setSetting(
 								'view', 'zoom',
 								zoom );
-							API.setSetting(
-								'planets', 'sunmoonmag',
-								Math.max(
-									1.0,
-									startSunMag /
-										Math.pow( multiple, 0.43 ) ) );
+							// API.setSetting(
+							// 	'planets', 'sunmoonmag',
+							// 	Math.max(
+							// 		1.0,
+							// 		startSunMag /
+							// 			Math.pow( multiple, 0.43 ) ) );
 							API.setSetting(
 								'stars', 'starbrightness',
-								Math.max(
-									8,
-									startBB / multiple ) );
+								7 + ( startBB - 8 ) / multiple );
 							API.setLatLong(
 								Math.min( 3, 2 * startLat, decl / 3 )
 							);
@@ -394,7 +398,7 @@ Script.run = function () {
 						//console.log( 'targetTime3 - targetTime2', targetTime3 - targetTime2 );
 
 						let sunset1 = new SmoothUpdate(
-							240, 25,
+							300, 50,
 							[ targetTime2 ],
 							[ targetTime3 ],
 							function ( vals ) {
@@ -419,7 +423,7 @@ Script.run = function () {
 							API.toggleLines();
 
 							let sunset2 = new SmoothUpdate(
-								320, 25,
+								480, 50,
 								[ targetTime2 - 20 * day ],
 								[ targetTime3 ],
 								function ( vals ) {
@@ -442,7 +446,7 @@ Script.run = function () {
 								//let startLat = API.getSetting(
 								//	'location', 'latitude' );
 								let sunset3 = new SmoothUpdate(
-									320, 25,
+									480, 50,
 									[ targetTime2 - 20 * day ],
 									[ targetTime3 ],
 									function ( vals ) {
@@ -451,9 +455,9 @@ Script.run = function () {
 										let decl = API.getRaDecl(
 											'sun', {}, 'saturn' ).decl;
 										API.setLatLong(
-											- Math.abs( decl ),
-											//- Math.min( startLat2, Math.abs( decl ) ),
-											//Math.max( startLat, - decl ),
+											decl >= 0 ?
+												- Math.min( startLat2, decl ) :
+												decl
 										);
 										API.setViewQuaternion( targetQ );
 

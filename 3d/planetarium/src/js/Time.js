@@ -120,7 +120,7 @@ class Time {
 				self._updateTime();
 				self.timeoutId = setTimeout(
 					updateFn,
-					Math.max( 1, millis / self.getRate() )
+					Math.max( 100, millis / self.getRate() )
 				);
 
 			};

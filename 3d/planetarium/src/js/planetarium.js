@@ -321,7 +321,7 @@ function init2( window ) {
 
 	}
 
-	function refresh( doRender ) {
+	function refresh() {
 
 		refreshPlanets();
 		viewer.timeUpdate();
