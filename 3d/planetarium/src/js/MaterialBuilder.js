@@ -1,4 +1,5 @@
 import { ShaderChunk, Vector3 } from 'three';
+import Utils from './Utils.js';
 
 const vertexShader = ShaderChunk.meshphysical_vert;
 
@@ -554,7 +555,7 @@ class MaterialBuilder {
 		};
 
 		this.myUniforms = {
-			emissive: { value: new THREE.Color( 0x000000 ) },
+			emissive: { value: Utils.black },
 			diffuse: { value: new THREE.Color( 0xffffff ) },
 			opacity: { value: 1.0 },
 			roughness: { value: 1.0 },
@@ -587,7 +588,7 @@ class MaterialBuilder {
 		this.mapUpdatesNeeded.push( 'map' );
 
 		this.myUniforms.color = {
-			value: color || new THREE.Color( 0xffffff )
+			value: color || Utils.white,
 		};
 
 	}
@@ -614,7 +615,7 @@ class MaterialBuilder {
 
 	setRingMaterial( map, alphaMap, color, brightnessFactor ) {
 
-		color = color || new THREE.Color( 0xffffff );
+		color = color || Utils.white;
 		this.materialParams.transparent = true;
 		this.materialParams.side = THREE.DoubleSide;
 
@@ -640,8 +641,10 @@ class MaterialBuilder {
 		if ( numShadows > 0 ) {
 
 			this.defines.NUM_SHADOW_PLANETS = '' + numShadows;
-			this.myUniforms.sPlanetCenters = { type: 'v3v', value: vec3Array( numShadows ) };
-			this.myUniforms.sPlanetRadii = { type: 'fv', value: scalarArray( numShadows ) };
+			this.myUniforms.sPlanetCenters =
+				{ type: 'v3v', value: vec3Array( numShadows ) };
+			this.myUniforms.sPlanetRadii =
+				{ type: 'fv', value: scalarArray( numShadows ) };
 
 		}
 

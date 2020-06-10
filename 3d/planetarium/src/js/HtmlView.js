@@ -28,9 +28,10 @@ import API from './API.js';
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 
-let roundToStepAsString = Utils.roundToStepAsString;
+const roundToStepAsString = Utils.roundToStepAsString;
 
-let decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
+const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
+const datetime = new Date();
 
 class HtmlView {
 
@@ -462,7 +463,7 @@ class HtmlView {
 			let gmtOffset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
 			let offset = gmtOffset * 3600 * 1000;
-			let datetime = API.getDateObject( local_time ? 0 : offset );
+			API.getDateObject( local_time ? 0 : offset, datetime );
 
 			let offsetElem = document.getElementById( 'gmt_offset' );
 			let offsetStr =

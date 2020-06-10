@@ -36,10 +36,8 @@ import Viewer from './Viewer.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
 
-let baseStarScaleFactor = distance / 1000;
+//let baseStarScaleFactor = distance / 1000;
 
-let v3tmp = new Vector3();
-let v3tmp2 = new Vector3();
 
 /**
  *	A shadow star is a pretend star located at the point in the sphere
@@ -97,38 +95,8 @@ class ShadowStar {
 
 	}
 
-	updatePositionEtc() {
-
-		// project a position at distance distance from camera
-		this.planet.getWorldPosition( v3tmp );
-
-		v3tmp2.copy( this.camera.position );
-		Utils.localToWorld( this.camera, v3tmp2 );
-
-		// Find a point at distance from center along line from camera
-		// to planet position.
-		// The following is approximate, based on camera position length
-		// being small compared to distance.
-
-		v3tmp.sub( v3tmp2 );
-		let c = Geometry.projectToDistance( v3tmp2, v3tmp, distance );
-		v3tmp.multiplyScalar( c );
-		v3tmp.add( v3tmp2 );
-
-		this.position.copy( v3tmp );
-		this.radius = this.planet.radius * c;
-		this.normal.copy( this.position );
-		this.normal.normalize();
-
-		// This position is world.	Would it be less confusing to have
-		// in in planet-local coordinates?
-		//this.worldToLocal( this.position );
-
-	}
-
 	getPosition( vtr ) {
 
-		vtr = vtr || new Vector3();
 		return vtr.copy( this.position );
 
 	}
@@ -164,29 +132,6 @@ class ShadowStar {
 
 	}
 
-	// Make tol relative (somehow) and use real planets?
-	static getPlanetsNearRay( ray, tol, planetsNearRay ) {
-
-		planetsNearRay = planetsNearRay || [];
-		let shadows = ShadowStar.allShadows;
-
-		for ( let idx = 0; idx < shadows.length; idx ++ ) {
-
-			let shadow = shadows[ idx ];
-
-			if ( ray.distanceSqToPoint( shadow.getPosition() ) < tol ) {
-
-				planetsNearRay.push( shadow.planet );
-
-			}
-
-		}
-
-		return planetsNearRay;
-
-	}
-
-
 	needAdjustLabel() {
 
 		let label = this.label;
@@ -197,113 +142,6 @@ class ShadowStar {
 
 	}
 
-
-	computeLabelVectors( onscreen, zoom ) {
-
-		let label = this.label;
-		label.lastPosition = label.lastPosition || new Vector3();
-		label.lastPosition.copy( this.position );
-
-		let radius =
-			this.radius +
-			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / label.scaleFactor;
-
-		let xVtr = new Vector3();
-		let yVtr = new Vector3();
-		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
-
-		let f = Geometry.sumInvDistanceFn(
-			this, xVtr, yVtr, this.radius, radius,
-			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
-			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
-			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getRadius( zoom ) ),
-			( entity => ( entity.getLabelHeight( zoom ) * 6.0 ) ),
-			false
-		);
-
-		let slices = 16;
-
-		let candIdx = this.index;
-		let cand = candIdx * 2 * Math.PI / slices;
-		let start = cand;
-		let val = f( [ cand ] );
-		for ( let idx = 0; idx < slices; idx ++ ) {
-
-			candIdx = ( candIdx + 1 ) % slices;
-			cand = candIdx * 2 * Math.PI / slices;
-			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < val[ 0 ]
-				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < val[ 1 ] ) ) {
-
-				this.index = candIdx;
-				start = cand;
-				val = val2;
-
-			}
-
-		}
-		// second stage
-		let subdiv = 11;
-		let half = subdiv / 2;
-		let step = ( 2 * Math.PI ) / ( subdiv * slices );
-		cand = start - half * step;
-		for ( let idx = 0; idx < subdiv; idx ++ ) {
-
-			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < val[ 0 ]
-				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < val[ 1 ] ) ) {
-
-				start = cand;
-				val = val2;
-
-			}
-			cand += step;
-
-		}
-
-		label.theta = start;
-		label.vtr = xVtr.clone();
-		label.vtr.multiplyScalar( Math.cos( label.theta ) );
-		let tmp = new Vector3();
-		tmp.copy( yVtr );
-		tmp.multiplyScalar( Math.sin( label.theta ) );
-		label.vtr.add( tmp );
-
-		label.orthogVtr = label.vtr.clone();
-		label.orthogVtr.cross( this.normal );
-
-		label.normal = this.normal.clone();
-
-	}
-
-
-	setLabelPosition( zoom, onscreen, lookAtPos, up, noVtrs ) {
-
-		if ( ! noVtrs ) {
-
-			this.computeLabelVectors( onscreen, zoom );
-
-		}
-		let unitVtr = new Vector3();
-		let labelObj = this.label;
-		unitVtr.copy( labelObj.vtr );
-
-		//var starScaleFactor = baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
-		//labelObj.setScaleFactor( starScaleFactor );
-		labelObj.setScaleFactor( LabeledStar.getStarScaleFactor( zoom ) );
-
-		let pos = labelObj.getPosition();
-		pos.addVectors(
-			this.getPosition(),
-			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
-		);
-
-		labelObj.lookAt( lookAtPos, up );
-
-	}
 
 	setStarLabelVisible( visible ) {
 
@@ -458,5 +296,189 @@ class ShadowStar {
 	}
 
 }
+
+
+ShadowStar.prototype.computeLabelVectors = function () {
+
+	const xVtr = new Vector3();
+	const yVtr = new Vector3();
+	const tmp = new Vector3();
+
+	return function ( onscreen, zoom ) {
+
+		let label = this.label;
+		label.lastPosition = label.lastPosition || new Vector3();
+		label.lastPosition.copy( this.position );
+
+		let radius =
+			this.radius +
+			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) /
+			label.scaleFactor;
+
+		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+
+		let f = Geometry.sumInvDistanceFn(
+			this, xVtr, yVtr, this.radius, radius,
+			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
+			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
+			( ( entity, line ) => entity.getAxis( zoom, line ) ),
+			( entity => entity.getRadius( zoom ) ),
+			( entity => ( entity.getLabelHeight( zoom ) * 6.0 ) ),
+			false
+		);
+
+		let slices = 16;
+
+		let candIdx = this.index;
+		let cand = candIdx * 2 * Math.PI / slices;
+		let start = cand;
+		let val = f( [ cand ] );
+		for ( let idx = 0; idx < slices; idx ++ ) {
+
+			candIdx = ( candIdx + 1 ) % slices;
+			cand = candIdx * 2 * Math.PI / slices;
+			let val2 = f( [ cand ] );
+			if ( val2[ 0 ] < val[ 0 ]
+				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+					  && val2[ 1 ] < val[ 1 ] ) ) {
+
+				this.index = candIdx;
+				start = cand;
+				val = val2;
+
+			}
+
+		}
+		// second stage
+		let subdiv = 11;
+		let half = subdiv / 2;
+		let step = ( 2 * Math.PI ) / ( subdiv * slices );
+		cand = start - half * step;
+		for ( let idx = 0; idx < subdiv; idx ++ ) {
+
+			let val2 = f( [ cand ] );
+			if ( val2[ 0 ] < val[ 0 ]
+				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+					  && val2[ 1 ] < val[ 1 ] ) ) {
+
+				start = cand;
+				val = val2;
+
+			}
+			cand += step;
+
+		}
+
+		label.theta = start;
+		label.vtr.copy( xVtr );
+		label.vtr.multiplyScalar( Math.cos( label.theta ) );
+
+		tmp.copy( yVtr );
+		tmp.multiplyScalar( Math.sin( label.theta ) );
+		label.vtr.add( tmp );
+
+		label.orthogVtr.copy( label.vtr );
+		label.orthogVtr.cross( this.normal );
+
+		label.normal.copy( this.normal );
+
+	};
+
+}();
+
+ShadowStar.prototype.setLabelPosition = function () {
+
+	const tmp = new Vector3();
+	return function ( zoom, onscreen, lookAtPos, up, noVtrs ) {
+
+		if ( ! noVtrs ) {
+
+			this.computeLabelVectors( onscreen, zoom );
+
+		}
+		let unitVtr = new Vector3();
+		let labelObj = this.label;
+		unitVtr.copy( labelObj.vtr );
+
+		//var starScaleFactor =
+		//    baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
+		//labelObj.setScaleFactor( starScaleFactor );
+		labelObj.setScaleFactor( LabeledStar.getStarScaleFactor( zoom ) );
+
+		const pos = labelObj.getPosition();
+		pos.addVectors(
+			this.getPosition( tmp ),
+			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
+		);
+
+		labelObj.lookAt( lookAtPos, up );
+
+	};
+
+}();
+
+
+// Make tol relative (somehow) and use real planets?
+ShadowStar.getPlanetsNearRay = function () {
+
+	const tmp = new Vector3();
+	return function ( ray, tol, planetsNearRay ) {
+
+		planetsNearRay = planetsNearRay || [];
+		let shadows = ShadowStar.allShadows;
+
+		for ( let idx = 0; idx < shadows.length; idx ++ ) {
+
+			let shadow = shadows[ idx ];
+
+			if ( ray.distanceSqToPoint( shadow.getPosition( tmp ) ) < tol ) {
+
+				planetsNearRay.push( shadow.planet );
+
+			}
+
+		}
+
+		return planetsNearRay;
+
+	};
+
+}();
+
+ShadowStar.prototype.updatePositionEtc = function () {
+
+	const v3tmp = new Vector3();
+	const v3tmp2 = new Vector3();
+	return function () {
+
+		// project a position at distance distance from camera
+		this.planet.getWorldPosition( v3tmp );
+
+		v3tmp2.copy( this.camera.position );
+		Utils.localToWorld( this.camera, v3tmp2 );
+
+		// Find a point at distance from center along line from camera
+		// to planet position.
+		// The following is approximate, based on camera position length
+		// being small compared to distance.
+
+		v3tmp.sub( v3tmp2 );
+		let c = Geometry.projectToDistance( v3tmp2, v3tmp, distance );
+		v3tmp.multiplyScalar( c );
+		v3tmp.add( v3tmp2 );
+
+		this.position.copy( v3tmp );
+		this.radius = this.planet.radius * c;
+		this.normal.copy( this.position );
+		this.normal.normalize();
+
+		// This position is world.	Would it be less confusing to have
+		// in in planet-local coordinates?
+		//this.worldToLocal( this.position );
+
+	};
+
+}();
+
 
 export default ShadowStar;

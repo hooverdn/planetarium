@@ -24,7 +24,6 @@
 
 import {
 	CircleBufferGeometry,
-	Color,
 	FrontSide,
 	Mesh,
 	MeshBasicMaterial,
@@ -36,7 +35,7 @@ import Star, { unit, distance } from './Star.js';
 import Utils from './Utils.js';
 
 // Crudely derived from list of B - V and corresponding colors.
-function bvToColor( b_v, level ) {
+function bvToColor( b_v, level, color ) {
 
 	var min = 1.0 - level / 10;
 	var comin = 1.0 - min;
@@ -72,7 +71,7 @@ function bvToColor( b_v, level ) {
 		r = 1.0;
 
 	}
-	return new Color( r, g, b );
+	return color.setRGB( r, g, b );
 
 }
 
@@ -123,7 +122,7 @@ class DecoratedStar extends Star {
 		baseBrightness =
 			baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
-		const color = this.getColor( colorLevel );
+		const color = this.getColor( colorLevel, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
@@ -143,7 +142,8 @@ class DecoratedStar extends Star {
 		}
 
 		this.mesh.scale.set( radius, radius, radius );
-		this.mesh.material.color = color.multiplyScalar( Math.min( brightness, 1.0 ) );
+		//this.mesh.material.color =
+		color.multiplyScalar( Math.min( brightness, 1.0 ) );
 		this.radius = radius * unit;
 
 	}
@@ -156,7 +156,8 @@ class DecoratedStar extends Star {
 
 	getBrightness() {
 
-		let radius = this.mesh.geometry.parameters.radius * this.mesh.scale.x * unit;
+		let radius =
+			this.mesh.geometry.parameters.radius * this.mesh.scale.x * unit;
 		let color = this.mesh.material.color;
 		let intrisicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
@@ -197,10 +198,12 @@ class DecoratedStar extends Star {
 
 	}
 
-	getColor( colorLevel ) {
+	getColor( colorLevel, color ) {
 
-		colorLevel = colorLevel === undefined ? ssettings.get( 'stars', 'colorlevel' ) : colorLevel;
-		return bvToColor( this.b_v, colorLevel );
+		colorLevel = colorLevel === undefined ?
+			ssettings.get( 'stars', 'colorlevel' ) :
+			colorLevel;
+		return bvToColor( this.b_v, colorLevel, color );
 
 	}
 

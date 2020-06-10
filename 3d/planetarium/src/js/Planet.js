@@ -41,31 +41,44 @@ let moon;
 // Everything here should be in "mathematical" coordinates - x = to right,
 // y = horizontally away, z = up.
 
-var secsPerDay = 24 * 60 * 60;
-var millisPerDay = secsPerDay * 1000;
-var j2000 = new Date( '2000-01-01T11:58:55.816Z' ); // = 12:00:00.000 TDT
-var j2000_millis = j2000.getTime();
+const secsPerDay = 24 * 60 * 60;
+const millisPerDay = secsPerDay * 1000;
+const j2000 = new Date( '2000-01-01T11:58:55.816Z' ); // = 12:00:00.000 TDT
+const j2000_millis = j2000.getTime();
 // Astronomical Unit in KM.
-var AU = 149597870.700;
+const AU = 149597870.700;
 
 // degrees
-var j2000obliquity = 23.43928;
+const j2000obliquity = 23.43928;
 
 // possibly we should start J2000 on Jan 0 at 00:00:00.000 for this
 // one instead of 11:58 on Jan 1.
-var julianCenturiesSinceJ2000 = function ( unixtime ) {
+const julianCenturiesSinceJ2000 = function ( unixtime ) {
 
-	var millisSinceJ2000 = unixtime - j2000_millis;
+	const millisSinceJ2000 = unixtime - j2000_millis;
 
-	var nj = millisSinceJ2000 / millisPerDay;
+	const nj = millisSinceJ2000 / millisPerDay;
 
 	// Julian centuries since Jan. 1, 2000 - Julian year = 365.25 days.
 	return nj / 36525;
 
 };
 
+const earth_keplerEclipticCoords = function () {
 
-let tmp = new Vector3();
+	const tmp = new Vector3();
+	return function ( unixtime, T ) {
+
+		planetObjects.earth_moon.keplerEclipticCoords( unixtime, T );
+		moon.keplerEclipticCoords( unixtime, T );
+
+		this.ecl.copy( planetObjects.earth_moon.ecl );
+		tmp.copy( moon.ecl );
+		this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
+
+	};
+
+}();
 
 class Planet {
 
@@ -124,16 +137,16 @@ class Planet {
 	solveKeplerEquation( M, e ) {
 
 		// solve M = E - degrees(e) * sind(E)) for E, iteratively
-		var e_deg = degrees( e );
-		var E = M + e_deg * sind( M );
+		const e_deg = degrees( e );
+		let E = M + e_deg * sind( M );
 
 		// Avoid infinite loop on failure to converge - helps if
 		// called with invalid elements.
 		for ( let idx = 0; idx < 100; idx ++ ) {
 
-			var dM = M - ( E - e_deg * sind( E ) );
+			const dM = M - ( E - e_deg * sind( E ) );
 			// paper has just e in the next, but that must be wrong
-			var dE = dM / ( 1 - e * cosd( E ) );
+			const dE = dM / ( 1 - e * cosd( E ) );
 			E += dE;
 			if ( Math.abs( dE ) < Planet.kepler_eq_tol ) {
 
@@ -152,15 +165,15 @@ class Planet {
 
 		T = T || julianCenturiesSinceJ2000( unixtime );
 
-		var a = this.a_0 + this.a_dot * T;
-		var e = this.e_0 + this.e_dot * T;
-		var i = this.i_0 + this.i_dot * T;
-		var l = this.l_0 + this.l_dot * T;
-		var obar = this.obar_0 + this.obar_dot * T;
-		var oMega = this.oMega_0 + this.oMega_dot * T;
+		const a = this.a_0 + this.a_dot * T;
+		const e = this.e_0 + this.e_dot * T;
+		const i = this.i_0 + this.i_dot * T;
+		const l = this.l_0 + this.l_dot * T;
+		const obar = this.obar_0 + this.obar_dot * T;
+		const oMega = this.oMega_0 + this.oMega_dot * T;
 
-		var omega = obar - oMega;
-		var M = l - obar;
+		const omega = obar - oMega;
+		let M = l - obar;
 		if ( this.b ) {
 
 			M += this.b * T * T +
@@ -172,25 +185,25 @@ class Planet {
 		M = M > 180 ? M - 360 : M;
 
 		// sind and cosd take degrees, which I think is intended.
-		var E = this.solveKeplerEquation( M, e );
+		const E = this.solveKeplerEquation( M, e );
 
-		var xpr = a * ( cosd( E ) - e );
-		var ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
+		const xpr = a * ( cosd( E ) - e );
+		const ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
 
 		// coords in J2000 ecliptic plane, x-axis pointing to spring equinox
-		var xecl =
+		const xecl =
 			( cosd( omega ) * cosd( oMega ) -
 			  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
 			( - sind( omega ) * cosd( oMega ) -
 			  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
 
-		var yecl =
+		const yecl =
 			( cosd( omega ) * sind( oMega ) +
 			  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
 			( - sind( omega ) * sind( oMega ) +
 			  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
-		var zecl = sind( omega ) * sind( i ) * xpr +
+		const zecl = sind( omega ) * sind( i ) * xpr +
 			cosd( omega ) * sind( i ) * ypr;
 		this.ecl.set( xecl, yecl, zecl );
 
@@ -207,8 +220,6 @@ class Planet {
 
 			this.keplerEclipticCoords( unixtime );
 
-			pos = pos || new Vector3();
-
 			pos.copy( this.ecl );
 
 		}
@@ -220,10 +231,10 @@ class Planet {
 
 		if ( this.rotationRate ) {
 
-			var millisSinceJ2000 = unixtime - j2000_millis;
+			const millisSinceJ2000 = unixtime - j2000_millis;
 
-			var nj = millisSinceJ2000 / millisPerDay;
-			var gmstHours = 24.06570982441908 * nj;
+			const nj = millisSinceJ2000 / millisPerDay;
+			const gmstHours = 24.06570982441908 * nj;
 
 			return ( gmstHours * this.rotationRate +
 					 this.rotationAtJ2000 ) % 360;
@@ -496,71 +507,52 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 	T = T || julianCenturiesSinceJ2000( unixtime );
 
-	var elements = moonElements( T );
+	const elements = moonElements( T );
 
-	var a = elements.a;
-	var e = elements.e;
-	var oMega = elements.o;
-	var omega = elements.w;
-	var i = elements.i;
-	var M = elements.M;
+	const a = elements.a;
+	const e = elements.e;
+	const oMega = elements.o;
+	const omega = elements.w;
+	const i = elements.i;
+	let M = elements.M;
 	M = M <= - 180 ? M + 360 : M;
 	M = M > 180 ? M - 360 : M;
 
-	var E = this.solveKeplerEquation( M, e );
+	const E = this.solveKeplerEquation( M, e );
 
 	// coords in own ecliptic plane
-	var xpr = a * ( cosd( E ) - e );
-	var ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
+	const xpr = a * ( cosd( E ) - e );
+	const ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
 
 	// coords in J2000 earth ecliptic plane, x-axis pointing to spring equinox
-	var xecl =
+	const xecl =
         ( cosd( omega ) * cosd( oMega ) -
 		  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
         ( - sind( omega ) * cosd( oMega ) -
 		  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
 
-	var yecl =
+	const yecl =
         ( cosd( omega ) * sind( oMega ) +
 		  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
         ( - sind( omega ) * sind( oMega ) +
 		  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
 
-	var zecl = sind( omega ) * sind( i ) * xpr +
+	const zecl = sind( omega ) * sind( i ) * xpr +
 		cosd( omega ) * sind( i ) * ypr;
 	this.ecl.set(
 		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
 
 }
 
-function earth_keplerEclipticCoords( unixtime, T ) {
-
-	planetObjects.earth_moon.keplerEclipticCoords( unixtime, T );
-	moon.keplerEclipticCoords( unixtime, T );
-
-	this.ecl.copy( planetObjects.earth_moon.ecl );
-	tmp.copy( moon.ecl );
-	this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
-
-}
-
-
 // moon.ecl is relative to earth, but getPosition returns ecl relative
 // to Sun.
 function moon_getPosition( unixtime, pos ) {
 
-	earth.keplerEclipticCoords( unixtime ); // also computes our keplerEclipticCoords
-	if ( pos ) {
+	// also computes our keplerEclipticCoords
+	earth.keplerEclipticCoords( unixtime );
 
-		pos.copy( this.ecl );
+	pos.addVectors( this.ecl, earth.ecl );
 
-	} else {
-
-		pos = this.ecl.clone();
-
-	}
-
-	pos.add( earth.ecl );
 	return pos;
 
 }

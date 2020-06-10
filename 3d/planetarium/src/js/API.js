@@ -23,8 +23,6 @@
  */
 
 import {
-	Quaternion,
-	Spherical,
 	Vector3,
 } from 'three';
 import { ssettings } from './SSettings.js';
@@ -301,11 +299,6 @@ class API {
 		//}, 250 ); // 100 ms is not enough
 
 	}
-	static getTimezoneOffsetMins() {
-
-		return new Date( time.getTime() ).getTimezoneOffset();
-
-	}
 	static isRealTime() {
 
 		return ssettings.get( 'time', 'realtime' ) &&
@@ -380,10 +373,10 @@ class API {
 
 	}
 
-	static getDateObject( offset ) {
+	static getDateObject( offset, date ) {
 
 		offset = offset || 0;
-		return new Date( time.getTime() + offset );
+		return date.setTime( time.getTime() + offset );
 
 	}
 
@@ -397,7 +390,7 @@ class API {
 	static setLocalTime() {
 
 		let offsetStr =
-			'' + ( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 );
+			'' + ( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
 
 		ssettings.set( 'time', 'gmt_offset', offsetStr );
 		ssettings.set( 'time', 'local_time', true );
@@ -408,58 +401,6 @@ class API {
 
 		ssettings.set( 'time', 'gmt_offset', value );
 		ssettings.set( 'time', 'local_time', false );
-
-	}
-
-	static changeTimeComponent( field, change ) {
-
-		let offset = 0;
-		let local_time = ssettings.get( 'time', 'local_time' );
-		if ( ! local_time ) {
-
-			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
-			offset = gmtOffset * 3600 * 1000;
-
-		}
-		let dateObj = API.getDateObject( offset );
-
-		switch ( field ) {
-
-		case 'year':
-			let value = change;
-			if ( value < 0 ) value += 1; // ??? should have negative years
-			if ( local_time ) dateObj.setFullYear( value );
-			else dateObj.setUTCFullYear( value );
-			break;
-
-		case 'month':
-			if ( local_time ) dateObj.setMonth( change - 1 );
-			else dateObj.setUTCMonth( change - 1 );
-			break;
-
-		case 'date':
-			if ( local_time ) dateObj.setDate( change );
-			else dateObj.setUTCDate( change );
-			break;
-
-		case 'hours':
-			if ( local_time ) dateObj.setHours( change );
-			else dateObj.setUTCHours( change );
-			break;
-
-		case 'minutes':
-			if ( local_time ) dateObj.setMinutes( change );
-			else dateObj.setUTCMinutes( change );
-			break;
-
-		case 'seconds':
-			if ( local_time ) dateObj.setSeconds( change );
-			else dateObj.setUTCSeconds( change );
-			break;
-
-		}
-
-		API.setTime( dateObj.getTime() - offset );
 
 	}
 
@@ -542,7 +483,6 @@ class API {
 
 	static getViewQuaternion( q ) {
 
-		q = q || new Quaternion();
 		return q.copy( viewer.cameraWorldQuaternion );
 
 	}
@@ -574,7 +514,6 @@ class API {
 
 	static getNorthPole( planetName, sph ) {
 
-		sph = sph || new Spherical();
 		sph.copy( planets[ planetName ].northPole );
 
 		return sph;
@@ -622,6 +561,76 @@ class API {
 	}
 
 }
+
+API.getTimezoneOffsetMins = function () {
+
+	const datetime = new Date();
+	return function () {
+
+		datetime.setTime( time.getTime() );
+		return datetime.getTimezoneOffset();
+
+	};
+
+}();
+
+API.changeTimeComponent = function () {
+
+	const dateObj = new Date();
+
+	return function ( field, change ) {
+
+		let offset = 0;
+		let local_time = ssettings.get( 'time', 'local_time' );
+		if ( ! local_time ) {
+
+			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			offset = gmtOffset * 3600 * 1000;
+
+		}
+		API.getDateObject( offset, dateObj );
+
+		switch ( field ) {
+
+		case 'year':
+			let value = change;
+			if ( value < 0 ) value += 1; // ??? should have negative years
+			if ( local_time ) dateObj.setFullYear( value );
+			else dateObj.setUTCFullYear( value );
+			break;
+
+		case 'month':
+			if ( local_time ) dateObj.setMonth( change - 1 );
+			else dateObj.setUTCMonth( change - 1 );
+			break;
+
+		case 'date':
+			if ( local_time ) dateObj.setDate( change );
+			else dateObj.setUTCDate( change );
+			break;
+
+		case 'hours':
+			if ( local_time ) dateObj.setHours( change );
+			else dateObj.setUTCHours( change );
+			break;
+
+		case 'minutes':
+			if ( local_time ) dateObj.setMinutes( change );
+			else dateObj.setUTCMinutes( change );
+			break;
+
+		case 'seconds':
+			if ( local_time ) dateObj.setSeconds( change );
+			else dateObj.setUTCSeconds( change );
+			break;
+
+		}
+
+		API.setTime( dateObj.getTime() - offset );
+
+	};
+
+}();
 
 export default API;
 export { time };

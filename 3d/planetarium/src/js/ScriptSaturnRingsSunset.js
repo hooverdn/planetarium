@@ -23,7 +23,9 @@
  */
 
 import {
+	Spherical,
 	Vector3,
+	Quaternion,
 } from 'three';
 
 import API from './API.js';
@@ -220,7 +222,7 @@ Script.run = function () {
 			  API.getSetting( 'location', 'latitude' ),
 			  longt,
 			  API.getSetting( 'view', 'elevation' ) ],
-			[ maxAlt, 89.9, - 22, - 89.9 ],
+			[ maxAlt, 89.9, longGoal, - 89.9 ],
 			function ( altLat ) {
 
 				//API.setSetting( 'location', 'altitude', altLat[ 0 ] );
@@ -242,10 +244,11 @@ Script.run = function () {
 
 		chain.addStep( 100, function () {
 
-			let cameraQ = API.getViewQuaternion();
+			let cameraQ = API.getViewQuaternion( new Quaternion() );
 			let targetQ = API.dirAndUpToQ(
 				node.clone().normalize(),
-				API.getNorthPole( planetName )
+				API.getNorthPole( planetName, new Spherical() ),
+				new Quaternion(),
 			);
 			let angle = cameraQ.angleTo( targetQ );
 			// API.setViewQuaternion( q );

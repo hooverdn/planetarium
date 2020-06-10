@@ -28,7 +28,8 @@ import HtmlView from './HtmlView.js';
 import { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
-import Script from './Script.js';
+//import Script from './Script.js';
+import Script from './ScriptSaturnRingsSunset.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -64,6 +65,7 @@ let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
 let getPositionInSolarSystem = undefined;
+const tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -296,7 +298,7 @@ function init2( window ) {
 
 	}
 
-	getPositionInSolarSystem = function ( obj, local = new THREE.Vector3() ) {
+	getPositionInSolarSystem = function ( obj, local ) {
 
 		obj.parent.updateMatrixWorld( true );
 		obj.getWorldPosition( local );
@@ -351,6 +353,30 @@ function init2( window ) {
 
 	}, false );
 
+	const loadFont = function () {
+
+		let loader = new THREE.FontLoader();
+
+		return function () {
+
+			loader.load(
+				'js/three.js/fonts/helvetiker_regular.typeface.json',
+				function ( font ) {
+
+					if ( font ) {
+
+						viewer.displayDirectionText( font );
+						render();
+
+					}
+
+				}
+			);
+
+		};
+
+	}();
+
 	loadFont();
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
@@ -386,26 +412,6 @@ function init2( window ) {
 	//     controls.setShellMesh( shellMesh );
 
 	// }
-
-
-	function loadFont() {
-
-		let loader = new THREE.FontLoader();
-		loader.load(
-			'js/three.js/fonts/helvetiker_regular.typeface.json',
-			function ( font ) {
-
-				if ( font ) {
-
-					viewer.displayDirectionText( font );
-					render();
-
-				}
-
-			}
-		);
-
-	}
 
 
 	function onWindowResize() {
@@ -470,7 +476,6 @@ function init2( window ) {
 
 	}
 
-	let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 	function showInfo( clientX, clientY ) {
 
 		let msg = document.getElementById( 'msg' );

@@ -57,7 +57,7 @@ function inControlsElem( pageX, pageY ) {
 
 }
 
-var CameraControl = function ( viewer, renderer ) {
+const CameraControl = function ( viewer, renderer ) {
 
 	let camera = viewer.camera;
 	let enabled = true;
@@ -201,21 +201,28 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function getQuaternionFromIntersections() {
+	const getQuaternionFromIntersections = function () {
 
-		// we need to clone endPoint because we will use is as
-		// startPoint next time.
-		let startPoint = startIntersections[ 0 ].point.clone();
-		let endPoint = endIntersections[ 0 ].point.clone();
+		const startPoint = new Vector3();
+		const endPoint = new Vector3();
 
-		viewer.homePlanet.worldToLocal( startPoint );
-		viewer.homePlanet.worldToLocal( endPoint );
-		startPoint.normalize();
-		endPoint.normalize();
+		return function () {
 
-		localQ.setFromUnitVectors( endPoint, startPoint );
+			// we need to copy endPoint because we will use is as
+			// startPoint next time.
+			startPoint.copy( startIntersections[ 0 ].point );
+			endPoint.copy( endIntersections[ 0 ].point );
 
-	}
+			viewer.homePlanet.worldToLocal( startPoint );
+			viewer.homePlanet.worldToLocal( endPoint );
+			startPoint.normalize();
+			endPoint.normalize();
+
+			localQ.setFromUnitVectors( endPoint, startPoint );
+
+		};
+
+	}();
 
 	function reportChange( x, y ) {
 
@@ -231,108 +238,117 @@ var CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function reportChangeST( x, y ) {
+	const reportChangeST = function () {
 
-		endCoords.set( x, y );
-		camera.updateWorldMatrix( true );
+		const zenith1 = new Vector3();
+		const zenith2 = new Vector3();
+		const zenithSph = new Spherical();
+		const wq = new Quaternion();
 
-		// This way, if off the surface, it will drag until you can
-		// see the horizon and then it will turn.
- 		let canTurnPlanet = canTurn();
+		return function ( x, y ) {
 
-		// not sure why, but it seems we need to compute both start
-		// and end intersections here
-		startIntersections = getIntersections( startCoords.x, startCoords.y );
-		endIntersections = getIntersections( endCoords.x, endCoords.y );
-		if ( canTurnPlanet &&
-			 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
-			   || ( ( inHomePlanet !== undefined ) &&
-					( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
-
-			crossedBounds = true;
-			return;
-
-		}
-
-		Utils.screenCoordsToWorldDirection(
-			camera, renderer, startCoords, startDir, startNCoords
-		);
-		cameraParentWqInverse =
-			camera.parent.getWorldQuaternion( cameraParentWqInverse ).inverse();
-		startDir.applyQuaternion( cameraParentWqInverse );
-
-		Utils.screenCoordsToWorldDirection(
-			camera, renderer, endCoords, endDir, endNCoords
-		);
-		endDir.applyQuaternion( cameraParentWqInverse );
-
-		localQ.setFromUnitVectors( endDir, startDir );
-
-		inHomePlanet = endIntersections.length > 0;
-		if ( inHomePlanet && canTurnPlanet && ! changeRoll ) {
-
-			getQuaternionFromIntersections();
-			let zenith1 = new Vector3();
-			viewer.getLocalZenith( zenith1 );
-
-			// Here, we are essentially finding the full rotation of
-			// the cameraGroup and tnen transferring the roll
-			// component to the camera.
-			viewer.cameraGroup.quaternion.premultiply( localQ );
-			let zenith2 = zenith1.clone();
-			zenith2.applyQuaternion( localQ );
-			let zenithSph = new Spherical().setFromVector3( zenith2 );
-
+			endCoords.set( x, y );
 			camera.updateWorldMatrix( true );
-			let	wq = camera.getWorldQuaternion( new Quaternion() );
-			let lat = 90 - zenithSph.phi * 180 / Math.PI;
-			let longt = zenithSph.theta * 180 / Math.PI - 90;
-			if ( longt <= - 180 ) longt += 360;
-			viewer.setLatLong( lat, longt );
 
-			camera.updateWorldMatrix( true );
-			if ( ssettings.get( 'view', 'tracking' ) === 'none' )
-				viewer.rotateCameraByWorldQuaternion( wq );
+			// This way, if off the surface, it will drag until you can
+			// see the horizon and then it will turn.
+ 			let canTurnPlanet = canTurn();
+
+			// not sure why, but it seems we need to compute both start
+			// and end intersections here
+			startIntersections = getIntersections( startCoords.x, startCoords.y );
+			endIntersections = getIntersections( endCoords.x, endCoords.y );
+			if ( canTurnPlanet &&
+				 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
+				   || ( ( inHomePlanet !== undefined ) &&
+						( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
+
+				crossedBounds = true;
+				return;
+
+			}
+
+			Utils.screenCoordsToWorldDirection(
+				camera, renderer, startCoords, startDir, startNCoords
+			);
+			cameraParentWqInverse =
+				camera.parent.getWorldQuaternion( cameraParentWqInverse )
+					.inverse();
+			startDir.applyQuaternion( cameraParentWqInverse );
+
+			Utils.screenCoordsToWorldDirection(
+				camera, renderer, endCoords, endDir, endNCoords
+			);
+			endDir.applyQuaternion( cameraParentWqInverse );
+
+			localQ.setFromUnitVectors( endDir, startDir );
+
+			inHomePlanet = endIntersections.length > 0;
+			if ( inHomePlanet && canTurnPlanet && ! changeRoll ) {
+
+				getQuaternionFromIntersections();
+				viewer.getLocalZenith( zenith1 );
+
+				// Here, we are essentially finding the full rotation of
+				// the cameraGroup and tnen transferring the roll
+				// component to the camera.
+				viewer.cameraGroup.quaternion.premultiply( localQ );
+				zenith2.copy( zenith1 );
+				zenith2.applyQuaternion( localQ );
+				zenithSph.setFromVector3( zenith2 );
+
+				camera.updateWorldMatrix( true );
+				camera.getWorldQuaternion( wq );
+				let lat = 90 - zenithSph.phi * 180 / Math.PI;
+				let longt = zenithSph.theta * 180 / Math.PI - 90;
+				if ( longt <= - 180 ) longt += 360;
+				viewer.setLatLong( lat, longt );
+
+				camera.updateWorldMatrix( true );
+				if ( ssettings.get( 'view', 'tracking' ) === 'none' )
+					viewer.rotateCameraByWorldQuaternion( wq );
+				camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+				viewer.updatePositionAndView();
+
+				startCoords.copy( endCoords );
+				startIntersections = endIntersections;
+				return;
+
+			}
+
+			if ( changeRoll ) {
+
+				qxyz.set( localQ.x, localQ.y, localQ.z );
+				localQ.x = 0;
+				localQ.y = 0;
+
+				// increase the roll
+				let z = 4 * qxyz.length() * viewer.camera.zoom;
+				if ( startCoords.x > endCoords.x ) z *= - 1;
+
+				Utils.quaternionToDirection( camera.quaternion, qxyz );
+
+				qxyz.multiplyScalar( z );
+
+				localQ.x = qxyz.x;
+				localQ.y = qxyz.y;
+				localQ.z = qxyz.z;
+
+			}
+
+			// XXX: move this stuff into Viewer.
+			camera.quaternion.premultiply( localQ );
+			camera.quaternion.normalize();
+			viewer.computePlanetToCameraQuaternion();
+
+			startCoords.copy( endCoords );
+
 			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 			viewer.updatePositionAndView();
 
-			startCoords.copy( endCoords );
-			startIntersections = endIntersections;
-			return;
+		};
 
-		}
-
-		if ( changeRoll ) {
-
-			qxyz.set( localQ.x, localQ.y, localQ.z );
-			localQ.x = 0;
-			localQ.y = 0;
-
-			// increase the roll
-			let z = 4 * qxyz.length() * viewer.camera.zoom;
-			if ( startCoords.x > endCoords.x ) z *= - 1;
-
-			Utils.quaternionToDirection( camera.quaternion, qxyz );
-
-			qxyz.multiplyScalar( z );
-
-			localQ.x = qxyz.x;
-			localQ.y = qxyz.y;
-			localQ.z = qxyz.z;
-
-		}
-
-		// XXX: move this stuff into Viewer.
-		camera.quaternion.premultiply( localQ );
-		camera.quaternion.normalize();
-		viewer.computePlanetToCameraQuaternion();
-
-		startCoords.copy( endCoords );
-
-		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-		viewer.updatePositionAndView();
-
-	}
+	}();
 
 	function reportChangeSG( x, y ) {
 

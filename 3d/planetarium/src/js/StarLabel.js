@@ -96,7 +96,8 @@ let baseOpacity = 0.9;
 let baseFontSize = 18;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
-function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData ) {
+function createLabelPlane(
+	colorIndex, label, fontSize, opacity, split, fontData ) {
 
 	if ( ! label ) return null;
 
@@ -106,7 +107,10 @@ function createLabelPlane( colorIndex, label, fontSize, opacity, split, fontData
 	opacity = opacity || baseOpacity;
 	//color.multiplyScalar( opacity );
 
-	let textureData = getTextureData( labels, fontFactor * fontSize, fontData, opacity, colorIndex );
+	let textureData =
+		getTextureData(
+			labels, fontFactor * fontSize,
+			fontData, opacity, colorIndex );
 	// let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
@@ -338,7 +342,8 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 class StarLabel {
 
-	constructor( colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
+	constructor(
+		colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
 
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
@@ -347,15 +352,17 @@ class StarLabel {
 			( label.length == 2 && Text.isSuperOrSub( label.charAt( 1 ) ) );
 		this.scaleFactor = 1.0;
 
+		this.vtr = new Vector3();
+		this.orthogVtr = new Vector3();
+		this.normal = new Vector3();
+
 		if ( labelData ) {
 
 			if ( labelData.vtr ) {
 
-				let vtr = labelData.vtr;
-				this.vtr = new Vector3( vtr.x, vtr.y, vtr.z );
+				this.vtr.copy( labelData.vtr );
 				// labelData.orthogVtr is just an object, not a Vector3.
-				let orthogVtr = labelData.orthogVtr;
-				this.orthogVtr = new Vector3( orthogVtr.x, orthogVtr.y, orthogVtr.z );
+				this.orthogVtr.copy( labelData.orthogVtr );
 
 				this.minZoom = labelData.minZoom * 1.00;
 
@@ -394,12 +401,6 @@ class StarLabel {
 
 	}
 
-	intersectsStar( star ) {
-
-		return this.intersectsDisk( star.getPosition(), star.radius );
-
-	}
-
 	intersects( starLabel ) {
 
 		if ( starLabel.isCircle ) {
@@ -427,37 +428,6 @@ class StarLabel {
 
 	}
 
-	intersectsDisk( center, radius ) {
-
-		let mesh = this.labelMesh;
-
-		let dsq = mesh.position.distanceToSquared( center );
-		let sumOfRadiiSq = ( mesh.radius + radius ) * ( mesh.radius + radius );
-
-		if ( dsq > sumOfRadiiSq ) return false;
-
-		if ( this.isCircle ) {
-
-			return true;
-
-		} else {
-
-			// project position onto star's tangent plane
-			let p1 = new Vector2();
-			let p2 = new Vector2();
-			let p3 = new Vector2();
-			let p4 = new Vector2();
-			this.getLocalRectangle( p1, p2, p3, p4 );
-
-			v3tmp.subVectors( center, mesh.position );
-			let c = new Vector2( v3tmp.dot( this.vtr ),
-								 v3tmp.dot( this.orthogVtr ) );
-
-			return Geometry.circleIntersectsRectangle( c, radius, p1, p2, p3, p4 );
-
-		}
-
-	}
 
 	/**
 	 *  For it to be "global" maybe we should use world positions.
@@ -467,8 +437,10 @@ class StarLabel {
 		let mesh = this.labelMesh;
 		let center = mesh.position;
 
-		let tmp1 = new Vector3().copy( this.vtr ).multiplyScalar( mesh.width / 2 );
-		let tmp2 = new Vector3().copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
+		let tmp1 = new Vector3()
+			.copy( this.vtr ).multiplyScalar( mesh.width / 2 );
+		let tmp2 = new Vector3()
+			.copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
 		p1.addVectors( tmp1, tmp2 );
 		p1.add( center );
 		this.labelMesh.localToWorld( p1 );
@@ -534,27 +506,6 @@ class StarLabel {
 												 [ r1, r2, r3, r4 ] );
 
 		}
-
-	}
-
-
-	/**
-	 *  Return in q the coordinates of the projection of p onto the
-	 *  plane of <code>this.vtr</code> and
-	 *  <code>this.orthogVtr</code>, in terms of that basis.
-	 */
-	localizeVector( p, q ) {
-
-		let p_rel = new Vector3().copy( p );
-		this.labelMesh.worldToLocal( p_rel );
-
-		p_rel.sub( this.labelMesh.position );
-
-		q = q || new Vector2();
-
-		q.set( p_rel.dot( this.vtr ), p_rel.dot( this.orthogVtr ) );
-
-		return q;
 
 	}
 
@@ -700,6 +651,78 @@ class StarLabel {
 
 }
 StarLabel.baseStarScaleFactor = distance / 1000;
+
+StarLabel.prototype.intersectsStar = function () {
+
+	const starPos = new Vector3();
+	return function ( star ) {
+
+		return this.intersectsDisk( star.getPosition( starPos ), star.radius );
+
+	};
+
+}();
+
+StarLabel.prototype.intersectsDisk = function () {
+
+	const p1 = new Vector2();
+	const p2 = new Vector2();
+	const p3 = new Vector2();
+	const p4 = new Vector2();
+
+	return function ( center, radius ) {
+
+		const mesh = this.labelMesh;
+
+		const dsq = mesh.position.distanceToSquared( center );
+		let sumOfRadiiSq = ( mesh.radius + radius ) * ( mesh.radius + radius );
+
+		if ( dsq > sumOfRadiiSq ) return false;
+
+		if ( this.isCircle ) {
+
+			return true;
+
+		} else {
+
+			// project position onto star's tangent plane
+			this.getLocalRectangle( p1, p2, p3, p4 );
+
+			v3tmp.subVectors( center, mesh.position );
+			let c = new Vector2( v3tmp.dot( this.vtr ),
+								 v3tmp.dot( this.orthogVtr ) );
+
+			return Geometry.circleIntersectsRectangle( c, radius, p1, p2, p3, p4 );
+
+		}
+
+	};
+
+}();
+
+
+/**
+ *  Return in q the coordinates of the projection of p onto the
+ *  plane of <code>this.vtr</code> and
+ *  <code>this.orthogVtr</code>, in terms of that basis.
+ */
+StarLabel.prototype.localizeVector = function () {
+
+	const p_rel = new Vector3();
+	return function ( p, q ) {
+
+		p_rel.copy( p );
+		this.labelMesh.worldToLocal( p_rel );
+
+		p_rel.sub( this.labelMesh.position );
+
+		q.set( p_rel.dot( this.vtr ), p_rel.dot( this.orthogVtr ) );
+
+		return q;
+
+	};
+
+}();
 
 
 export default StarLabel;

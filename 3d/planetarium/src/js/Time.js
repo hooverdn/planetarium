@@ -151,15 +151,22 @@ class Time {
 
 	}
 
-	incrementTime( timeMod ) {
+}
 
-		var years = timeMod.years || 0;
-		var months = timeMod.months || 0;
-		var days = timeMod.days || 0;
-		var hours = timeMod.hours || 0;
-		var minutes = timeMod.minutes || 0;
-		var seconds = timeMod.seconds || 0;
-		var millis = timeMod.millis || 0;
+
+Time.prototype.incrementTime = function () {
+
+	const date = new Date();
+
+	return function ( timeMod ) {
+
+		const years = timeMod.years || 0;
+		const months = timeMod.months || 0;
+		const days = timeMod.days || 0;
+		const hours = timeMod.hours || 0;
+		const minutes = timeMod.minutes || 0;
+		const seconds = timeMod.seconds || 0;
+		const millis = timeMod.millis || 0;
 
 		if ( ! ( years || months || days ||
 				 hours || minutes || seconds || millis ) ) {
@@ -176,7 +183,7 @@ class Time {
 
 		if ( months || years ) {
 
-			var date = new Date( this.getTime() );
+			date.setTime( this.getTime() );
 			months += date.getUTCMonth();
 			years += date.getUTCFullYear();
 
@@ -192,9 +199,9 @@ class Time {
 		ssettings.set( 'time', 'realtime', false );
 		ssettings.set( 'time', 'timeset', this.currentTime );
 
-	}
+	};
 
-}
+}();
 
 let rate = ssettings.get( 'time', 'rate' );
 if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );

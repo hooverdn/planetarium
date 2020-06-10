@@ -25,6 +25,7 @@
 
 import {
 
+	Color,
 	Euler,
 	Matrix4,
 	Quaternion,
@@ -52,6 +53,8 @@ Utils.xaxis4 = new Vector4( 1, 0, 0, 0 );
 Utils.yaxis4 = new Vector4( 0, 1, 0, 0 );
 Utils.zaxis4 = new Vector4( 0, 0, 1, 0 );
 
+Utils.white = new Color( 0xffffff );
+Utils.black = new Color( 0x000000 );
 
 Utils.setLatLong = function () {
 
@@ -194,42 +197,47 @@ Utils.localDirectionToWorld = function () {
  *  coordinates for a sphere with north pole <code>pole</code> and
  *  point <code>long0</code> on the equator with longitude 0.
  */
-Utils.toSpherical = function ( pole, long0, v, target ) {
+Utils.toSpherical = function () {
 
-	let radius = v.length();
+	const w = new Vector3();
 
-	// project v onto equatorial plane
-	let w = v.clone();
-	w.projectOnPlane( pole );
+	return function ( pole, long0, v, target ) {
 
-	if ( w.length() === 0 ) {
+		let radius = v.length();
 
-		target.set( radius, 0, 0 );
+		// project v onto equatorial plane
+		w.copy( v );
+		w.projectOnPlane( pole );
 
-	} else {
+		if ( w.length() === 0 ) {
 
-		let phi = Math.acos( v.dot( pole ) );
+			target.set( radius, 0, 0 );
 
-		w.normalize();
-		let theta = Math.acos( w.dot( long0 ) );
-		if ( w.cross( long0 ).dot( pole ) < 0 ) {
+		} else {
 
-			theta *= - 1;
+			let phi = Math.acos( v.dot( pole ) );
+
+			w.normalize();
+			let theta = Math.acos( w.dot( long0 ) );
+			if ( w.cross( long0 ).dot( pole ) < 0 ) {
+
+				theta *= - 1;
+
+			}
+			target.set( radius, phi, theta );
 
 		}
-		target.set( radius, phi, theta );
+		return target;
 
-	}
-	return target;
+	};
 
-};
+}();
 
 /**
  *  Rotate the object around the given point using the unit quaternion.
  */
-Utils.rotateAroundQuaternion = function ( obj, q, p ) {
+Utils.rotateAroundQuaternion = function ( obj, q, pos ) {
 
-	let pos = p || obj.position.clone();
 	obj.position.sub( pos );
 
 	// do we want to premultiply here instead?
@@ -242,9 +250,8 @@ Utils.rotateAroundQuaternion = function ( obj, q, p ) {
 /**
  *  Rotate the object around the given point using the given angle and axis.
  */
-Utils.rotateAroundAxisAngle = function ( obj, axis, angle, p ) {
+Utils.rotateAroundAxisAngle = function ( obj, axis, angle, pos ) {
 
-	let pos = p || obj.position.clone();
 	obj.position.sub( pos );
 	obj.setRotationFromAxisAngle( axis, angle );
 	//obj.rotateOnAxis(axis, angle);

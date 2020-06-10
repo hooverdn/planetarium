@@ -139,15 +139,16 @@ class Bands {
 
 		}
 
-		// lines of latitude
+		// Lines of latitude.
+		// We expect only one call, so, so no closure.
+		const latPos = new Vector3();
 		for ( var idx = 1; idx < 18; idx ++ ) {
 
 			var phi = idx * Math.PI / 18;
 			band = this._createBand(
 				Bands.radius * Math.sin( phi ), 0, 0,
 				idx == 9 ? specialBandMaterial : bandMaterial,
-				new Vector3(
-					0, Bands.radius * Math.cos( phi ), 0 )
+				latPos.set( 0, Bands.radius * Math.cos( phi ), 0 )
 			);
 			band.scale.y /= Math.sin( phi );
 			band.bands_baseScale = band.scale.clone();
