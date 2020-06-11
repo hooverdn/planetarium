@@ -13823,3 +13823,284 @@ Principles?
 3. API is just a wrapper and shouldn't do anything itself, just call
    internal stuff.  So, for example, actual initialization should
    happen elsewhere.
+   - Probably yes, but leave until later.
+
+
+May 19/20
+
+Make controls or at least browser-oriented part of controls into part
+of view-controller.
+
+UI-View-Controller)
+ContextMenu
+controls/Controls, CameraControl, ZoomControl
+HtmlController
+HtmlView
+onload
+
+
+
+core (Model)
+API
+Bands
+constellations
+ConstellationLabel
+DecoratedPlanet
+DecoratedStar
+LabeledStar
+LabelManager
+ShadowStar
+StarLabel
+SSettings
+Viewer
+
+Geometry
+Utils
+Text
+
+Star
+Planet
+MoonRealOrbit
+
+??
+planetarium
+
+
+May 20/20
+
+Orbital pole is calculated at a given time.
+Can we make bands vary with time?
+And celestial pole with precession? (mainly over long periods)
+
+Is there a simpler way to orient bands?
+If band group was in the planet group, wouldn't need to orient band
+group.
+Ecliptic could be oriented locally.
+And then if north pole varied, bands would vary with it.
+
+
+May 22/20
+
+1. Should moon ecliptic be different from its orbit?
+2. Do I have orbital planes of planets right?  I.e. are RAAN and
+   inclination wrt Earth eq plane or ecliptic?
+
+Should/can I brighten color of sun as we move away from it? Probably
+as bright as can be.
+
+Set from geolocation not happening in all-defaults. x fixed
+
+Can I make it so there is only one update per set of settings
+callbacks and related updates?
+- To start, make a list of the updated, call the fireListeners timeout
+  only once for the batch, and make all the callbacks for all changes
+  for each. x done
+- Ideally, just one update/callback with one update for each set of
+  changes.  x done, I think
+
+
+May 25/20
+
+- Find equatorial of where we are looking.
+  - that we have somewhere
+- Find equatorial of descending node.
+  - longitude of asc node as for bands
+- Find longitude on our planet of an equatorial point.
+  That would be its longitude +- our current rotation.
+
+
+May 26/20
+
+Note that we don't need to track a world position since that is the same as
+tracking stars.
+
+Ok, given a point in planet equatorial coords, how do we get earth eq coords.
+
+
+Why are we getting such a big error where ecliptic goes through the
+nodes.
+Even with Earth, even at only zoom 90.
+
+Should bands be centered at planet position?
+
+Would like to use (0, 0) and (0, 180) as (decl, RA) of ascending and
+descending nodes, but that would require some sort of J2000 alignment.
+
+
+May 28/20
+
+Accuracy of computations seems to be wanting.
+When changing planets, horizon moves.  Should it? (Due to oblateness,
+change in latitute, maybe.)
+On Jupiter, it seems to be due to the actual slant in the horizon,
+which is due to oblateness.
+
+
+Rotation is off by 90 between viewer and control panel.
+Where should the adjustment be made?  In API or in CP code?
+
+API seems better, but the settings cb in HtmlView gets the raw
+setting.
+
+Maybe do it way down in view?
+
+
+May 29/20
+
+Let position of sun control both lat and zoom
+
+May 30/20
+
+When tracking stars, direction of view moves when changing lat/long.
+Should it?
+Might be because cameraWorldQ has already been updated?
+Were complications in planet tracking because of that, too?  If so, it
+would have to happen elsewhere.
+
+Need to adjust planet rotations so ascending node is RA 0.
+
+Do I need to use getPositionInSolarSystem in many places
+instead of getWorldPosition?
+
+Should I do planet positions in ecliptic coords so there isn't any
+difference?
+Why is the error from using just getWorldPosition so small?
+
+
+May 31/20
+
+Would it be better to use a rate of change function instead of
+smoothers?
+Would have to check that they integrate to 1, or something.
+
+All defaults doesn't set real time in current version.
+The update does happen on new pageload.
+
+
+June 1/20
+
+What happens in our planet position computations?
+
+Planet.getPosition returns ecliptic coords.
+
+DecPlanet.updatePosition sets position to those ecliptic coords.
+
+this.q is quaternion from yaxis to north pole
+
+
+June 2/20
+
+Reset all doesn't reset decimial places on CP.
+But it seems to have been done in settings, because they are 1 on
+reload.
+
+To fix in video:
+
+- Change in speed from zoomUpdater to sunset2.
+  - And is there some sort of jump?
+  - length of updater (no of steps) must be proportional to time.
+- Not enough pre-sunset clouds in sunset3. x
+
+
+Jun 3/20
+
+targetTime2 - targetTime1 113875200000
+targetTime3 - targetTime2   6220800000
+
+Turning off osc may not work the first time.
+Or is it off but showing as on? Seems like that.
+
+
+June 4/20
+
+Maybe stop rolling if mouse gets far enough outside bottom strip.
+
+Make a render in SSettings cancel timeupdate render?
+But the timeupdate is just triggering the SSettings render.
+
+
+Autumn equinox on Saturn
+//https://youtu.be/MaqfaRmaJWQ
+https://youtu.be/cMiV6tAQZlg 
+
+
+June 8/20
+
+Precession
+Nutation?
+Remove transient memory usage.
+Change to old convention on method-local memory.
+
+Is there a way to avoid creating objects when creating distance
+funcion?
+Or do we only create one for each planet?
+It does seem to be only planets, but we create a new function every
+time we position a vector.  We should create just one and set the
+parameters for each use.
+
+
+June 9/10
+
+Transient memory
+
+RingedPlanet.js - unused
+API.js x
+LabeledStar.js x 
+ScriptSaturnRingsSunset.js
+controls/Controls.js
+controls/ZoomControl.js xx
+controls/CameraControl.js x
+Time.js x
+Bands.js x
+SSettings.js x
+ShadowStar.js x
+Geometry.js x
+Utils.js x
+Planet.js x
+util/PlaneX.js x
+util/Line3X.js x
+MaterialBuilder.js x
+StarLabel.js x
+planetarium.js x
+Viewer.js x
+Star.js  x
+DecoratedPlanet.js x
+DecoratedStar.js x
+LabelManager.js x
+ConstellationLabel.js x - const labels not looking at center
+                          nor orienting period
+
+
+
+Done:
+DecoratedPlanet
+Geometry
+Planet
+ShadowStar
+StarLabel
+Viewer
+planetarium
+
+
+June 10/20
+
+Planet labels are not orienting now - actually looks better.  x fixed,
+    though problem seems odd
+Funny cha-cha of constellation labels near pole. x problem with script
+
+Time adjustments from controls not working. x
+
+
+
+To do:
+
+- Fix up label distance fn so it doesn't create a lot of stuff.
+  - Why are there many lines with same beginning and end?
+  - Maybe make labels jiggle less while at it.
+
+- Make set/get position work the same for all stars, planets, shadow
+  stars, and labels.
+
+
+Why is drag response so much slower?
+Should I just undo that part in SSettings?

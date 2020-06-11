@@ -308,7 +308,7 @@ Script.run = function () {
 				targetDate.setUTCDate( 1 );
 				let targetTime1 = targetDate.getTime();
 				let timeUpdater = new SmoothUpdate(
-					40, 50,
+					80, 25,
 					[ now ],
 					[ targetTime1 ],
 					vals => API.setTime( vals[ 0 ] ),
@@ -338,7 +338,7 @@ Script.run = function () {
 					//console.log( 'targetTime2 - targetTime1', targetTime2 - targetTime1 );
 
 					let zoomUpdater = new SmoothUpdate(
-						240, 50,
+						480, 25,
 						[
 							targetTime1,
 						],
@@ -401,7 +401,7 @@ Script.run = function () {
 						//console.log( 'targetTime3 - targetTime2', targetTime3 - targetTime2 );
 
 						let sunset1 = new SmoothUpdate(
-							300, 50,
+							600, 25,
 							[ targetTime2 ],
 							[ targetTime3 ],
 							function ( vals ) {
@@ -426,7 +426,7 @@ Script.run = function () {
 							API.toggleLines();
 
 							let sunset2 = new SmoothUpdate(
-								480, 50,
+								960, 25,
 								[ targetTime2 - 20 * day ],
 								[ targetTime3 ],
 								function ( vals ) {
@@ -449,7 +449,7 @@ Script.run = function () {
 								//let startLat = API.getSetting(
 								//	'location', 'latitude' );
 								let sunset3 = new SmoothUpdate(
-									480, 50,
+									960, 25,
 									[ targetTime2 - 20 * day ],
 									[ targetTime3 ],
 									function ( vals ) {

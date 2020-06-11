@@ -28,8 +28,8 @@ import HtmlView from './HtmlView.js';
 import { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
-//import Script from './Script.js';
-import Script from './ScriptSaturnRingsSunset.js';
+import Script from './Script.js';
+//import Script from './ScriptSaturnRingsSunset.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
