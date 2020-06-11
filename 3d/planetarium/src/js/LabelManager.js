@@ -29,6 +29,7 @@ import {
 } from 'three';
 
 import { distance } from './Star.js';
+import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
@@ -188,7 +189,7 @@ class LabelManager {
 	orientConstellationLabels( constellation, zoom ) {
 
 		zoom = zoom || this.camera.zoom;
-		var starScaleFactor = LabeledStar.getStarScaleFactor( zoom );
+		var starScaleFactor = StarLabel.getStarScaleFactor( zoom );
 		// baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;

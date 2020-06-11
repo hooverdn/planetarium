@@ -30,11 +30,12 @@ import {
 import { ssettings, } from './SSettings.js';
 import { constellations, allStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
+import DecoratedPlanet from './DecoratedPlanet.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import Geometry from './Geometry.js';
 import Utils from './Utils.js';
-import { viewer } from './Viewer.js';
+import { sumInvDistanceFn } from './util/DistanceFn.js';
 
 let v3tmp = new Vector3();
 let v3tmp2 = new Vector3();
@@ -61,13 +62,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static getStarScaleFactor( zoom ) {
-
-		// 0.90 keeps label size steady, 0.88 lets them grow a bit.
-		return StarLabel.baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.84 ) );
-
-	}
-
 	getLabelHeight() {
 
 		return this.label.labelMesh.height;
@@ -80,7 +74,7 @@ class LabeledStar extends DecoratedStar {
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
 
-		labelObj.setScaleFactor( LabeledStar.getStarScaleFactor( zoom ) );
+		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
 
 		let pos = labelObj.getPosition();
 		pos.addVectors(
@@ -487,7 +481,7 @@ class LabeledStar extends DecoratedStar {
 
 			}
 			//shadow.label.setScaleFactor(
-			//	LabeledStar.getStarScaleFactor( camera.zoom )
+			//	StarLabel.getStarScaleFactor( camera.zoom )
 			//);
 
 		}
@@ -503,7 +497,7 @@ class LabeledStar extends DecoratedStar {
 
 			}
 			//shadow.label.setScaleFactor(
-			//	LabeledStar.getStarScaleFactor( camera.zoom )
+			//	StarLabel.getStarScaleFactor( camera.zoom )
 			//);
 
 		}
@@ -521,7 +515,7 @@ class LabeledStar extends DecoratedStar {
 		//LabeledStar.findOnscreenStars( frustum, mainStars, onscreen );
 
 		let needAdjust = false;
-		let homePlanet = viewer.homePlanet;
+		let homePlanet = DecoratedPlanet.homePlanet;
 		var filter = function ( shadow ) {
 
 			return shadow.planet !== homePlanet ||
@@ -566,9 +560,9 @@ class LabeledStar extends DecoratedStar {
 
 			// 	let shadow = LabeledStar.shadows[ idx ];
 
-			// 	if ( shadow.planet === viewer.homePlanet ||
+			// 	if ( shadow.planet === DecoratedPlanet.homePlanet ||
 			// 		 ( shadow.planet.name === 'Sun' &&
-			// 		   viewer.homePlanet.isInnerPlanet() ) ) {
+			// 		   DecoratedPlanet.homePlanet.isInnerPlanet() ) ) {
 
 			// 		shadow.setLabelVisibility( false );
 			// 		continue;
@@ -634,7 +628,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		let homePlanet = viewer.homePlanet;
+		let homePlanet = DecoratedPlanet.homePlanet;
 		var filter = function ( shadow ) {
 
 			return shadow.planet !== homePlanet ||
@@ -719,7 +713,7 @@ class LabeledStar extends DecoratedStar {
 			zoom = zoom || 1.0;
 			const labelRadius =
 				  ( labelObj.labelMesh.radius *
-					LabeledStar.getStarScaleFactor( zoom ) )
+					StarLabel.getStarScaleFactor( zoom ) )
 				  / labelObj.scaleFactor;
 
 			// Starting from the far edge of the star prevents putting
@@ -838,7 +832,7 @@ LabeledStar.computeLabelVectors = function () {
 
 		let radius = this.radius +
 			( label.labelMesh.radius *
-			 LabeledStar.getStarScaleFactor( zoom ) ) / label.scaleFactor;
+			 StarLabel.getStarScaleFactor( zoom ) ) / label.scaleFactor;
 
 		let ourStar = false;
 		// if ( this.constell === 'Del' && this.letter === 'delta' ) {
@@ -858,7 +852,7 @@ LabeledStar.computeLabelVectors = function () {
 		// );
 
 		// function to minimize to find a good direction from star to label
-		let f = Geometry.sumInvDistanceFn(
+		let f = sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
 			[ ConstellationLabel.labels, nearbyStars ],
 			( ( star, vtr ) => vtr.copy( star.getPosition() ) ),

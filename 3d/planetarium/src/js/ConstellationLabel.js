@@ -25,7 +25,6 @@
 import Utils from './Utils.js';
 import Line3X from './util/Line3X.js';
 import StarLabel from './StarLabel.js';
-import LabeledStar from './LabeledStar.js';
 
 
 /**
@@ -65,7 +64,7 @@ class ConstellationLabel extends StarLabel {
 			zoom = zoom || 1.0;
 			const labelRadius =
 				  ( this.labelMesh.radius *
-					LabeledStar.getStarScaleFactor( zoom ) ) /
+					StarLabel.getStarScaleFactor( zoom ) ) /
 				  this.scaleFactor;
 
 			// Starting from the far edge of the star prevents putting
@@ -88,7 +87,7 @@ class ConstellationLabel extends StarLabel {
 
 		zoom = zoom || 1.0;
 		const labelRadius =
-			  this.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom )
+			  this.labelMesh.radius * StarLabel.getStarScaleFactor( zoom )
 			  / this.scaleFactor;
 		// shouldn't zoom come in here?
 		// Over 2 because, for now, the position is always in the middle.

@@ -41,6 +41,7 @@ import {
 } from 'three';
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
+import DecoratedPlanet from '../DecoratedPlanet.js';
 
 //var document;
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
@@ -57,7 +58,7 @@ function inControlsElem( pageX, pageY ) {
 
 }
 
-const CameraControl = function ( viewer, renderer ) {
+let CameraControl = function ( viewer, renderer ) {
 
 	let camera = viewer.camera;
 	let enabled = true;
@@ -164,7 +165,7 @@ const CameraControl = function ( viewer, renderer ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 		raycaster.setFromCamera( mouse, camera );
-		return raycaster.intersectObject( viewer.homePlanet.mesh );
+		return raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
 
 	}
 
@@ -176,25 +177,25 @@ const CameraControl = function ( viewer, renderer ) {
 		mouse.x = - 0.86;
 		mouse.y = 0.86;
 		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
 			return true;
 
 		mouse.x = - 0.86;
 		mouse.y = - 0.86;
 		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
 			return true;
 
 		mouse.x = 0.86;
 		mouse.y = - 0.86;
 		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
 			return true;
 
 		mouse.x = 0.86;
 		mouse.y = 0.86;
 		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( viewer.homePlanet.mesh ).length === 0 )
+		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
 			return true;
 
 		return false;
@@ -213,8 +214,8 @@ const CameraControl = function ( viewer, renderer ) {
 			startPoint.copy( startIntersections[ 0 ].point );
 			endPoint.copy( endIntersections[ 0 ].point );
 
-			viewer.homePlanet.worldToLocal( startPoint );
-			viewer.homePlanet.worldToLocal( endPoint );
+			DecoratedPlanet.homePlanet.worldToLocal( startPoint );
+			DecoratedPlanet.homePlanet.worldToLocal( endPoint );
 			startPoint.normalize();
 			endPoint.normalize();
 

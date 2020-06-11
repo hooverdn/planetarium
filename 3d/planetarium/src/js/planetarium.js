@@ -25,7 +25,7 @@
 import * as THREE from 'three';
 import { ssettings, } from './SSettings.js';
 import HtmlView from './HtmlView.js';
-import { time } from './API.js';
+import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import Script from './Script.js';
@@ -64,7 +64,6 @@ let isMobile;
 let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
-let getPositionInSolarSystem = undefined;
 const tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
 function isInElem( elem, pageX, pageY ) {
@@ -230,7 +229,7 @@ function init2( window ) {
 	} );
 
 	ssettings.setRender( render );
-	bands.setPlanet( viewer.homePlanet );
+	bands.setPlanet( DecoratedPlanet.homePlanet );
 	redrawPlanets();
 	render();
 
@@ -298,7 +297,7 @@ function init2( window ) {
 
 	}
 
-	getPositionInSolarSystem = function ( obj, local ) {
+	function getPositionInSolarSystem( obj, local ) {
 
 		obj.parent.updateMatrixWorld( true );
 		obj.getWorldPosition( local );
@@ -308,6 +307,9 @@ function init2( window ) {
 		return local;
 
 	};
+
+	// Hack to avoid circular dependency.
+	API.getPositionInSolarSystem = getPositionInSolarSystem;
 
 	function render() {
 
@@ -1091,7 +1093,6 @@ export {
 	ssettings,
 	controls,
 	disableMouseEvents,
-	getPositionInSolarSystem,
 };
 export {
 	setTrueNorth,

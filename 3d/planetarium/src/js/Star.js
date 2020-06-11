@@ -27,14 +27,16 @@ import {
 	Vector3,
 } from 'three';
 
+import {
+	distance,
+	unit,
+} from './StarBase.js';
+
 import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
-import { viewer } from './Viewer.js';
 import { constellations } from './constellations.js';
+import DecoratedPlanet from './DecoratedPlanet.js';
 
-// These belong somewhere else, DecoratedStar, mayube
-const unit = 1.0000;	 // stands for 1 AU; might it just as well be 1.0?
-const distance = 500000.0 * unit;
 const sphTmp = new Spherical();
 const tmp = new Vector3();
 
@@ -161,11 +163,11 @@ class Star {
 		Utils.astroToSpherical(
 			distance, this.latitude, this.longitude, sphTmp );
 		tmp.setFromSpherical( sphTmp );
-		tmp.applyQuaternion( viewer.homePlanet.poleQ.conjugate() );
-		viewer.homePlanet.poleQ.conjugate();
+		tmp.applyQuaternion( DecoratedPlanet.homePlanet.poleQ.conjugate() );
+		DecoratedPlanet.homePlanet.poleQ.conjugate();
 		sphTmp.setFromVector3( tmp );
 		let ra = Utils.degrees( sphTmp.theta ) + 90 -
-			viewer.homePlanet.findLocalRAAN();
+			DecoratedPlanet.homePlanet.findLocalRAAN();
 		if ( ra < 0 ) ra += 360;
 		else if ( ra > 360 ) ra -= 360;
 

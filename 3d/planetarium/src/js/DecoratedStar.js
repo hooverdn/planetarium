@@ -31,50 +31,9 @@ import {
 } from 'three';
 
 import { ssettings } from './SSettings.js';
-import Star, { unit, distance } from './Star.js';
+import { unit, distance, bvToColor } from './StarBase.js';
+import Star from './Star.js';
 import Utils from './Utils.js';
-
-// Crudely derived from list of B - V and corresponding colors.
-function bvToColor( b_v, level, color ) {
-
-	var min = 1.0 - level / 10;
-	var comin = 1.0 - min;
-	var r, g, b;
-	if ( b_v < - 0.33 ) {
-
-		r = g = min;
-		b = 1.0;
-
-	} else if ( b_v <= .20 ) {
-
-		// blue (-0.33) to white (0.20)
-		b = 1.0;
-		r = g = 1.0 - comin * ( .20 - b_v ) / .53;
-
-	} else if ( b_v <= .60 ) {
-
-		// white (0.20) to yellow (0.68)
-		r = g = 1.0;
-		b = 1.0 + comin * ( 0.20 - b_v ) / 0.48;
-
-	} else if ( b_v <= 1.64 ) {
-
-		// yellow (0.68) to red
-		b = min;
-		g = 1.0 + comin * ( 0.68 - b_v ) / 0.94;
-		r = 1.0;
-
-	} else {
-
-		b = min;
-		g = min;
-		r = 1.0;
-
-	}
-	return color.setRGB( r, g, b );
-
-}
-
 
 const starGeom = new CircleBufferGeometry( unit, 32 );
 

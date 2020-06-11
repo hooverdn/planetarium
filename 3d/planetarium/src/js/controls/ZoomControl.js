@@ -39,6 +39,7 @@ THE SOFTWARE.
 
 import { MOUSE, Vector2, EventDispatcher, Raycaster } from 'three';
 import { ssettings } from '../SSettings.js';
+import DecoratedPlanet from '../DecoratedPlanet.js';
 
 let ZoomControl = function ( viewer, domElement ) {
 
@@ -103,7 +104,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 		raycaster.setFromCamera( mouse, scope.camera );
-		let intersections = raycaster.intersectObject( viewer.homePlanet.mesh );
+		let intersections = raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
 		return intersections.length > 0;
 
 	}

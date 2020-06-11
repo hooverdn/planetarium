@@ -32,9 +32,10 @@ import {
 	Vector3,
 } from 'three';
 
-import { distance, unit } from './Star.js';
+import { distance, unit } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
+import DecoratedPlanet from './DecoratedPlanet.js';
 import { planets } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
@@ -157,7 +158,7 @@ class Viewer {
 	saveHomePlanetRotation() {
 
 		this.homePlanetRotation =
-			this.homePlanet.getRotationDegrees( time.currentTime );
+			DecoratedPlanet.homePlanet.getRotationDegrees( time.currentTime );
 		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
 
 		return this.homePlanetRotation;
@@ -196,17 +197,17 @@ class Viewer {
 
 	/**
 	 *  Set home planet at start.  Current
-	 *  <code>this.homePlanet</code> must be undefined.
+	 *  <code>DecoratedPlanet.homePlanet</code> must be undefined.
 	 */
 	setInitialHomePlanet( planetName ) {
 
-		this.homePlanet = planets[ planetName ] || planets.earth;
-		this.homePlanet.group.add( this.cameraGroup );
+		DecoratedPlanet.homePlanet = planets[ planetName ] || planets.earth;
+		DecoratedPlanet.homePlanet.group.add( this.cameraGroup );
 
 		// planet magnification stuff
-		this.homePlanet.updateRadius();
+		DecoratedPlanet.homePlanet.updateRadius();
 
-		switch ( this.homePlanet.name ) {
+		switch ( DecoratedPlanet.homePlanet.name ) {
 
 		case 'Earth':
 			planets.moon.updateRadius();
@@ -272,7 +273,7 @@ class Viewer {
 	 */
 	setHomePlanet( planetName ) {
 
-		if ( this.homePlanet === undefined ) {
+		if ( DecoratedPlanet.homePlanet === undefined ) {
 
 			this.setInitialHomePlanet( planetName );
 			return;
@@ -285,8 +286,8 @@ class Viewer {
 
 		let planet = planets[ planetName ];
 		planet = planet || planets.earth;
-		let oldHomePlanet = this.homePlanet;
-		this.homePlanet = planet;
+		let oldHomePlanet = DecoratedPlanet.homePlanet;
+		DecoratedPlanet.homePlanet = planet;
 
 		planet.updateRadius();
 
@@ -396,7 +397,7 @@ class Viewer {
 
 		// Location and view direction are in terms that don't make
 		// sense without a home planet.
-		if ( ! this.homePlanet ) return;
+		if ( ! DecoratedPlanet.homePlanet ) return;
 
 		this.camera.updateWorldMatrix( true );
 
@@ -427,7 +428,7 @@ class Viewer {
 
 			// We need to record that when we enter tracking state.
 
-			if ( this.homePlanet && this.trackedPlanet ) {
+			if ( DecoratedPlanet.homePlanet && this.trackedPlanet ) {
 
 				this.trackedPlanet.updateWorldMatrix( true );
 				this.rotateCameraByPlanetQuaternion(
@@ -446,7 +447,7 @@ class Viewer {
 
 		// If we don't have a home planet yet, we can't find direction
 		// to a planet in terms of elevation and rotation.
-		if ( ! this.homePlanet ) return;
+		if ( ! DecoratedPlanet.homePlanet ) return;
 
 		let planet = planets[ planetName ];
 		if ( planet ) {
@@ -468,12 +469,12 @@ class Viewer {
 	setCameraPosition() {
 
 		Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
-		if ( this.homePlanet ) {
+		if ( DecoratedPlanet.homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude, MIN_ALT ) *
-					this.homePlanet.radiusAtLatitude( this.latitude ),
+					DecoratedPlanet.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -491,12 +492,12 @@ class Viewer {
 		// Catch render triggered by setting altitude.
 		this.setDirectionTextVisible();
 		ssettings.set( 'location', 'altitude', altitude );
-		if ( this.homePlanet ) {
+		if ( DecoratedPlanet.homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( altitude, MIN_ALT ) *
-					this.homePlanet.radiusAtLatitude( this.latitude ),
+					DecoratedPlanet.homePlanet.radiusAtLatitude( this.latitude ),
 				0
 			);
 			this.computePlanetToCameraQuaternion();
@@ -509,7 +510,7 @@ class Viewer {
 
 	timeUpdate() {
 
-		if ( this.homePlanet ) {
+		if ( DecoratedPlanet.homePlanet ) {
 
 			let oldRotation = this.homePlanetRotation;
 
@@ -692,7 +693,7 @@ Viewer.prototype.viewWPos = function () {
 
 		// If we don't have a home planet yet, we can't find direction
 		// to a planet in terms of elevation and rotation.
-		if ( ! this.homePlanet ) return;
+		if ( ! DecoratedPlanet.homePlanet ) return;
 
 		if ( wPos instanceof Spherical )
 			wPos = wPosTmp.setFromSpherical( wPos );
@@ -883,7 +884,7 @@ Viewer.prototype.getLatLongFromLocalZenith = function () {
 		let lat = 90 - Utils.degrees( spherical.phi );
 		// I don't understand why rotation isn't in planet group.
 		let longt = Utils.degrees( spherical.theta ) - 90 -
-			this.homePlanet.getRotationDegrees();
+			DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		if ( longt > 180 ) longt -= 360;
 		if ( longt < - 180 ) longt += 360;
@@ -1137,7 +1138,7 @@ Viewer.prototype.getLatLongFromWorldZenith = function () {
 	return function ( zenith, latLong ) {
 
 		up.copy( zenith );
-		Utils.worldDirectionToLocal( this.homePlanet.group, up );
+		Utils.worldDirectionToLocal( DecoratedPlanet.homePlanet.group, up );
 
 		return this.getLatLongFromLocalZenith( up, latLong );
 

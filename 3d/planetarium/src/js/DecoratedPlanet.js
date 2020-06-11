@@ -38,10 +38,9 @@ import {
 	Vector3,
 } from 'three';
 
-import { bvToColor } from './DecoratedStar.js';
+import { unit, bvToColor } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
-import { viewer } from './Viewer.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 
@@ -54,8 +53,6 @@ const roundTo2 = Utils.roundTo2;
 const roundTo4 = Utils.roundTo4;
 
 const raDeclDist = {};
-
-import { unit } from './Star.js';
 
 import {
 	planetObjects,
@@ -288,7 +285,8 @@ class DecoratedPlanet {
 		}
 
 		// home planet does not get magnified.
-		if ( viewer && viewer.homePlanet && this !== viewer.homePlanet ) {
+		if ( DecoratedPlanet.homePlanet &&
+			 this !== DecoratedPlanet.homePlanet ) {
 
 			switch ( this.name ) {
 
@@ -299,8 +297,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Moon':
-				if ( viewer.homePlanet &&
-					 viewer.homePlanet.name === 'Earth' ) {
+				if ( DecoratedPlanet.homePlanet &&
+					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
@@ -319,8 +317,8 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
-				if ( viewer.homePlanet &&
-					 viewer.homePlanet.name === 'Moon' ) {
+				if ( DecoratedPlanet.homePlanet &&
+					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
@@ -452,7 +450,7 @@ class DecoratedPlanet {
 	 */
 	getPlanetMagnification() {
 
-		let homePlanet = viewer.homePlanet;
+		let homePlanet = DecoratedPlanet.homePlanet;
 
 		if ( this === homePlanet ) return 1.0;
 
@@ -481,13 +479,13 @@ class DecoratedPlanet {
 	getDataString( unixtime, fromPosition, refPlanet ) {
 
 		// home planet
-		if ( this === viewer.homePlanet ) {
+		if ( this === DecoratedPlanet.homePlanet ) {
 
 			return this.name;
 
 		}
 
-		refPlanet = refPlanet || viewer.homePlanet;
+		refPlanet = refPlanet || DecoratedPlanet.homePlanet;
 		this.getRaDeclDistance(
 			unixtime, fromPosition, raDeclDist, refPlanet );
 
@@ -504,7 +502,7 @@ class DecoratedPlanet {
 	distance() {
 
 		this.posGroup.position.distanceTo(
-			viewer.homePlanet.posGroup.position );
+			DecoratedPlanet.homePlanet.posGroup.position );
 
 	}
 

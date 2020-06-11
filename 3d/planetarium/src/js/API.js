@@ -33,7 +33,6 @@ import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets } from './DecoratedPlanet.js';
-import { getPositionInSolarSystem } from './planetarium.js';
 
 let devicePosition = undefined;
 let geolocateDone = true;
@@ -529,7 +528,7 @@ class API {
 
 		let planet = planets[ planetName ];
 		let refPlanet = planets[ refPlanetName ];
-		let cameraWorldPos = getPositionInSolarSystem( viewer.camera, tmp );
+		let cameraWorldPos = API.getPositionInSolarSystem( viewer.camera, tmp );
 
 		return planet.getRaDeclDistance(
 			time.getTime(), cameraWorldPos, out, refPlanet

@@ -27,14 +27,14 @@ import {
 } from 'three';
 
 import { distance } from './Star.js';
-import { planets } from './DecoratedPlanet.js';
+import DecoratedPlanet, { planets } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
 import ConstellationLabel from './ConstellationLabel.js';
-import Viewer from './Viewer.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
+import { sumInvDistanceFn } from './util/DistanceFn.js';
 
 //let baseStarScaleFactor = distance / 1000;
 
@@ -85,7 +85,7 @@ class ShadowStar {
 
 		zoom = zoom || 1.0;
 		return 0.5 * this.label.labelMesh.height
-			* LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+			* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
@@ -158,7 +158,7 @@ class ShadowStar {
 
 	setLabelVisibility() {
 
-		let homePlanet = Viewer.getViewer().homePlanet;
+		let homePlanet = DecoratedPlanet.homePlanet;
 		let invisible = this.planet === homePlanet ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
 			this.planet === planets.moon ||
@@ -170,7 +170,7 @@ class ShadowStar {
 
 	orientLabel( lookAtPos, up ) {
 
-		if ( this.planet !== Viewer.getViewer().homePlanet ) {
+		if ( this.planet !== DecoratedPlanet.homePlanet ) {
 
 			// same as LabeledStar.prototype.orientLabel
 			let labelObj = this.label;
@@ -193,7 +193,7 @@ class ShadowStar {
 
 			zoom = zoom || 1.0;
 			const labelRadius =
-				  labelObj.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) / labelObj.scaleFactor;
+				  labelObj.labelMesh.radius * StarLabel.getStarScaleFactor( zoom ) / labelObj.scaleFactor;
 
 			line = line || new Line3X();
 
@@ -249,7 +249,7 @@ class ShadowStar {
 	getRadius( zoom ) {
 
 		zoom = zoom || 1.0;
-		return this.radius * LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+		return this.radius * StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
@@ -257,7 +257,7 @@ class ShadowStar {
 
 		return ( this.radius
 				 + this.label.labelMesh.radius )
-			* LabeledStar.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+			* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
@@ -312,12 +312,12 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 		let radius =
 			this.radius +
-			label.labelMesh.radius * LabeledStar.getStarScaleFactor( zoom ) /
+			label.labelMesh.radius * StarLabel.getStarScaleFactor( zoom ) /
 			label.scaleFactor;
 
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
-		let f = Geometry.sumInvDistanceFn(
+		let f = sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
 			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
@@ -403,7 +403,7 @@ ShadowStar.prototype.setLabelPosition = function () {
 		//var starScaleFactor =
 		//    baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
 		//labelObj.setScaleFactor( starScaleFactor );
-		labelObj.setScaleFactor( LabeledStar.getStarScaleFactor( zoom ) );
+		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
 
 		const pos = labelObj.getPosition();
 		pos.addVectors(
