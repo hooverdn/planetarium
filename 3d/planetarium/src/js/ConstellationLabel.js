@@ -22,6 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import Utils from './Utils.js';
 import Line3X from './util/Line3X.js';
 import StarLabel from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
@@ -55,7 +56,7 @@ class ConstellationLabel extends StarLabel {
 
 	getAxis( zoom, line ) {
 
-		if ( this.vtr === undefined ) {
+		if ( this.vtr.equals( Utils.origin ) ) {
 
 			return undefined;
 
