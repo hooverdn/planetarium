@@ -68,38 +68,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	setLabelPosition( zoom, lookAtPos, up ) {
-
-		let unitVtr = v3tmp;
-		let labelObj = this.label;
-		unitVtr.copy( labelObj.vtr );
-
-		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
-
-		let pos = labelObj.getPosition();
-		pos.addVectors(
-			this.mesh.position,
-			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
-		);
-		// if ( this.constell === 'Sco' &&
-		// 	 ( this.letter === 'mu^1' || this.letter === 'mu^2' ) ) {
-
-		// 	this.getWorldPosition( v3tmp );
-		// 	labelObj.labelMesh.getWorldPosition( v3tmp2 );
-		// 	console.log(
-		// 		this.letter + ' Sco', shortName,
-		// 		'radius', this.radius,
-		// 		'label obj position offset', labelObj.getPositionOffset(),
-		// 		'this.mesh.position', this.mesh.position,
-		// 		'world', v3tmp,
-		// 		'labelObj position', pos,
-		// 		'world', v3tmp2
-		// 	);
-
-		// }
-		labelObj.lookAt( lookAtPos, up );
-
-	}
 
 	orientLabel( lookAtPos, up ) {
 
@@ -394,28 +362,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static getStarsNearRay( ray, tol, starsNearRay ) {
-
-		starsNearRay = starsNearRay || [];
-
-		//for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
-		let zoom = ssettings.get( 'view', 'zoom' );
-		for ( let idx = 0; idx < allStars.length; idx ++ ) {
-
-			let star = allStars[ idx ];
-			if ( //star.getBrightness() > .01 &&
-				ray.distanceSqToPoint( star.getPosition() )
-					< zoom * ( star.getRadius() + tol ) ) {
-
-				starsNearRay.push( star );
-
-			}
-
-		}
-
-		return starsNearRay;
-
-	}
 
 	// static findOnscreenStars( frustum, candidates, onscreenStars ) {
 
@@ -700,39 +646,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	// Return a line from the far end of the label, if there is one,
-	// to the opposite side of the star.  Or if there is no label, the
-	// start and end of the line will just be the position of the
-	// star.
-	getAxis( zoom, line ) {
-
-		const labelObj = this.label;
-
-		if ( labelObj && labelObj.vtr ) {
-
-			zoom = zoom || 1.0;
-			const labelRadius =
-				  ( labelObj.labelMesh.radius *
-					StarLabel.getStarScaleFactor( zoom ) )
-				  / labelObj.scaleFactor;
-
-			// Starting from the far edge of the star prevents putting
-			// labels on the opposite sides of close doubles.
-			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.getPosition() );
-			line.end.copy( labelObj.vtr )
-				.multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius )
-				.add( line.start );
-
-			return line;
-
-		} else {
-
-			return undefined;
-
-		}
-
-	}
 
 	localToWorld( vtr ) {
 
@@ -909,6 +822,116 @@ LabeledStar.computeLabelVectors = function () {
 
 		Utils.roundVectorTo4( label.vtr );
 		Utils.roundVectorTo4( label.orthogVtr );
+
+	};
+
+}();
+
+LabeledStar.prototype.setLabelPosition = function () {
+
+	const pos = new Vector3();
+
+	return function ( zoom, lookAtPos, up ) {
+
+		let unitVtr = v3tmp;
+		let labelObj = this.label;
+		unitVtr.copy( labelObj.vtr );
+
+		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
+
+		pos.addVectors(
+			this.mesh.position,
+			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
+		);
+		labelObj.setPosition( pos );
+
+		// if ( this.constell === 'Sco' &&
+		// 	 ( this.letter === 'mu^1' || this.letter === 'mu^2' ) ) {
+
+		// 	this.getWorldPosition( v3tmp );
+		// 	labelObj.labelMesh.getWorldPosition( v3tmp2 );
+		// 	console.log(
+		// 		this.letter + ' Sco', shortName,
+		// 		'radius', this.radius,
+		// 		'label obj position offset', labelObj.getPositionOffset(),
+		// 		'this.mesh.position', this.mesh.position,
+		// 		'world', v3tmp,
+		// 		'labelObj position', pos,
+		// 		'world', v3tmp2
+		// 	);
+
+		// }
+		labelObj.lookAt( lookAtPos, up );
+
+	};
+
+}();
+
+LabeledStar.getStarsNearRay = function () {
+
+	const pos = new Vector3();
+
+	return function ( ray, tol, starsNearRay ) {
+
+		starsNearRay = starsNearRay || [];
+
+		//for ( let idx = 0; idx < LabeledStar.shadows.length; idx ++ ) {
+		let zoom = ssettings.get( 'view', 'zoom' );
+		for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+			let star = allStars[ idx ];
+			if ( //star.getBrightness() > .01 &&
+				ray.distanceSqToPoint( star.getPosition( pos ) )
+					< zoom * ( star.getRadius() + tol ) ) {
+
+				starsNearRay.push( star );
+
+			}
+
+		}
+
+		return starsNearRay;
+
+	};
+
+}();
+
+
+// Return a line from the far end of the label, if there is one,
+// to the opposite side of the star.  Or if there is no label, the
+// start and end of the line will just be the position of the
+// star.
+LabeledStar.prototype.getAxis = function () {
+
+	const pos = new Vector3();
+
+	return function ( zoom, line ) {
+
+		const labelObj = this.label;
+
+		if ( labelObj && labelObj.vtr ) {
+
+			zoom = zoom || 1.0;
+			const labelRadius =
+				  ( labelObj.labelMesh.radius *
+					StarLabel.getStarScaleFactor( zoom ) )
+				  / labelObj.scaleFactor;
+
+			// Starting from the far edge of the star prevents putting
+			// labels on the opposite sides of close doubles.
+			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
+			line.start.copy( this.getPosition( pos ) );
+			line.end.copy( labelObj.vtr )
+				.multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius )
+				.add( line.start );
+
+			return line;
+
+		} else {
+
+			return undefined;
+
+		}
 
 	};
 

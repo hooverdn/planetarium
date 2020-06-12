@@ -101,6 +101,12 @@ class ShadowStar {
 
 	}
 
+	setPosition( vtr ) {
+
+		this.position.copy( vtr );
+
+	}
+
 	static init( camera ) {
 
 		ShadowStar.allShadows = [];
@@ -388,7 +394,8 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 ShadowStar.prototype.setLabelPosition = function () {
 
-	const tmp = new Vector3();
+	const pos = new Vector3();
+
 	return function ( zoom, onscreen, lookAtPos, up, noVtrs ) {
 
 		if ( ! noVtrs ) {
@@ -405,11 +412,11 @@ ShadowStar.prototype.setLabelPosition = function () {
 		//labelObj.setScaleFactor( starScaleFactor );
 		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
 
-		const pos = labelObj.getPosition();
-		pos.addVectors(
-			this.getPosition( tmp ),
+		this.getPosition( pos );
+		pos.add(
 			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
 		);
+		labelObj.setPosition( pos );
 
 		labelObj.lookAt( lookAtPos, up );
 

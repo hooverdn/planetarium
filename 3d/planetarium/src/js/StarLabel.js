@@ -389,9 +389,15 @@ class StarLabel {
 
 	}
 
-	getPosition() {
+	getPosition( vtr ) {
 
-		return this.labelMesh.position;
+		return vtr.copy( this.labelMesh.position );
+
+	}
+
+	setPosition( vtr ) {
+
+		return this.labelMesh.position.copy( vtr );
 
 	}
 

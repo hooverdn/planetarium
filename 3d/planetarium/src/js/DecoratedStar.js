@@ -173,9 +173,9 @@ class DecoratedStar extends Star {
 
 	}
 
-	getPosition() {
+	getPosition( pos ) {
 
-		return this.mesh.position;
+		return pos.copy( this.mesh.position );
 
 	}
 

@@ -380,6 +380,7 @@ LabelManager.prototype.addConstellationLabels = function () {
 
 	const spherical = new Spherical();
 	const normal = new Vector3();
+	const pos = new Vector3();
 
 	return function () {
 
@@ -413,14 +414,15 @@ LabelManager.prototype.addConstellationLabels = function () {
 						radians( 90 + labelPos.longitude )
 					);
 
-					labelObj.getPosition().setFromSpherical( spherical );
-					//constell.labelPos[ idx ] = labelObj.getPosition().clone();
+					pos.setFromSpherical( spherical );
+					labelObj.setPosition( pos );
 
 					if ( constell.labelAngles &&
 						 typeof constell.labelAngles[ idx ] === 'number' ) {
 
 						let angle = constell.labelAngles[ idx ];
-						normal.copy( labelObj.getPosition() ).normalize();
+						labelObj.getPosition( normal );
+						normal.normalize();
 						labelObj.orthogVtr.copy( Utils.yaxis );
 						labelObj.orthogVtr.projectOnPlane( normal );
 						labelObj.orthogVtr.normalize();

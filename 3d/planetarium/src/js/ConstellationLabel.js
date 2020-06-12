@@ -22,8 +22,10 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import {
+	Vector3,
+} from 'three';
 import Utils from './Utils.js';
-import Line3X from './util/Line3X.js';
 import StarLabel from './StarLabel.js';
 
 
@@ -50,36 +52,6 @@ class ConstellationLabel extends StarLabel {
 	getShortName() {
 
 		return this.label;
-
-	}
-
-	getAxis( zoom, line ) {
-
-		if ( this.vtr.equals( Utils.origin ) ) {
-
-			return undefined;
-
-		} else {
-
-			zoom = zoom || 1.0;
-			const labelRadius =
-				  ( this.labelMesh.radius *
-					StarLabel.getStarScaleFactor( zoom ) ) /
-				  this.scaleFactor;
-
-			// Starting from the far edge of the star prevents putting
-			// labels on the opposite sides of close doubles.
-			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.vtr ).multiplyScalar( - labelRadius / 2 );
-			line.end.copy( this.vtr ).multiplyScalar( labelRadius / 2 );
-			line.start.add( this.getPosition() );
-			line.end.add( this.getPosition() );
-			this.labelMesh.localToWorld( line.start );
-			this.labelMesh.localToWorld( line.end );
-
-			return line;
-
-		}
 
 	}
 
@@ -141,6 +113,43 @@ class ConstellationLabel extends StarLabel {
 	}
 
 }
+
+ConstellationLabel.prototype.getAxis = function () {
+
+	const pos = new Vector3();
+
+	return function ( zoom, line ) {
+
+		if ( this.vtr.equals( Utils.origin ) ) {
+
+			return undefined;
+
+		} else {
+
+			zoom = zoom || 1.0;
+			const labelRadius =
+				  ( this.labelMesh.radius *
+					StarLabel.getStarScaleFactor( zoom ) ) /
+				  this.scaleFactor;
+
+			// Starting from the far edge of the star prevents putting
+			// labels on the opposite sides of close doubles.
+			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
+			line.start.copy( this.vtr ).multiplyScalar( - labelRadius / 2 );
+			line.end.copy( this.vtr ).multiplyScalar( labelRadius / 2 );
+			this.getPosition( pos );
+			line.start.add( pos );
+			line.end.add( pos );
+			this.labelMesh.localToWorld( line.start );
+			this.labelMesh.localToWorld( line.end );
+
+			return line;
+
+		}
+
+	};
+
+}();
 
 ConstellationLabel.labels = [];
 
