@@ -468,7 +468,7 @@ let constellations =
 		'abbr': 'CVn',
 		'nom': 'Canes Venatici',
 		'gen': 'Canum Venaticorum',
-		'color': 2,
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 45,
@@ -2964,7 +2964,7 @@ let constellations =
 		'abbr': 'Sct',
 		'nom': 'Scutum',
 		'gen': 'Scuti',
-		'color': 2,
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': - 14,
@@ -2990,7 +2990,7 @@ let constellations =
 		'abbr': 'Ser',
 		'nom': 'Serpens',
 		'gen': 'Serpentis',
-		'color': 0,
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': 9,
@@ -3190,7 +3190,7 @@ let constellations =
 		'abbr': 'TrA',
 		'nom': 'Triangulum Australe',
 		'gen': 'Trianguli Austalis',
-		'color': 6,
+		'color': 5,
 		'labelPos': [
 			{
 				'latitude': - 73,
@@ -3305,7 +3305,7 @@ let constellations =
 		'abbr': 'UMi',
 		'nom': 'Ursa Minor',
 		'gen': 'Ursae Minoris',
-		'color': 5,
+		'color': 0,
 		'labelPos': [
 			{
 				'latitude': 83,
