@@ -1518,7 +1518,7 @@ let constellations =
 		'abbr': 'Gru',
 		'nom': 'Grus',
 		'gen': 'Gruis',
-		'color': 2,
+		'color': 1,
 		'labelPos': [
 			{
 				'latitude': - 49,
@@ -2931,7 +2931,7 @@ let constellations =
 		'abbr': 'Scl',
 		'nom': 'Sculptor',
 		'gen': 'Sculptoris',
-		'color': 1,
+		'color': 2,
 		'labelPos': [
 			{
 				'latitude': - 31,
