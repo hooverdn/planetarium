@@ -281,7 +281,7 @@ let constellations =
 		'abbr': 'Aur',
 		'nom': 'Auriga',
 		'gen': 'Aurigae',
-		'color': 5,
+		'color': 3,
 		'labelPos': [
 			{
 				'latitude': 46,

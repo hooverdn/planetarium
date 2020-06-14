@@ -91,7 +91,7 @@ const constellations = {
            labelPos: [ { latitude: 22, longitude: 39 } ],
            neighbors: [ 'Cet', 'Per', 'Psc', 'Tau', 'Tri', ]},
     Aur: { abbr: 'Aur', nom: 'Auriga', gen: 'Aurigae',
-		   color: 5,
+		   color: 3,
            labelPos: [ { latitude: 46, longitude: 97 } ],
            explan: 'Charioteer',
            neighbors: [ 'Cam', 'Gem', 'Lyn', 'Per', 'Tau', ] },
