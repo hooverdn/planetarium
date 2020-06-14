@@ -68,12 +68,12 @@ const colorBlindFriendlyColors = [
 
 const naturalColors = [
 
-	'hsl(0,100%,54%)',
+	'hsl(0,85%,50%)',
 	'hsl(60,100%,52%)',
 	'hsl(105,100%,52%)',
-	'hsl(180,100%,52%)',
-	'hsl(230,100%,60%)',
-	'hsl(285,100%,60%)',
+	'hsl(180,100%,43%)',
+	'hsl(230,100%,58%)',
+	'hsl(285,100%,55%)',
 	'green', // green for planets
 	'grey', // for stars without constellation
 
