@@ -319,21 +319,31 @@ let CameraControl = function ( viewer, renderer ) {
 
 			if ( changeRoll ) {
 
-				qxyz.set( localQ.x, localQ.y, localQ.z );
-				localQ.x = 0;
-				localQ.y = 0;
+				// allow some leeway, but stop rolling if we get too
+				// far out of bottom strip.
+				if ( ! crossedBounds && endNCoords.y < - 0.85 ) {
 
-				// increase the roll
-				let z = 4 * qxyz.length() * viewer.camera.zoom;
-				if ( startCoords.x > endCoords.x ) z *= - 1;
+					qxyz.set( localQ.x, localQ.y, localQ.z );
+					localQ.x = 0;
+					localQ.y = 0;
 
-				Utils.quaternionToDirection( camera.quaternion, qxyz );
+					// increase the roll
+					let z = 4 * qxyz.length() * viewer.camera.zoom;
+					if ( startCoords.x > endCoords.x ) z *= - 1;
 
-				qxyz.multiplyScalar( z );
+					Utils.quaternionToDirection( camera.quaternion, qxyz );
 
-				localQ.x = qxyz.x;
-				localQ.y = qxyz.y;
-				localQ.z = qxyz.z;
+					qxyz.multiplyScalar( z );
+
+					localQ.x = qxyz.x;
+					localQ.y = qxyz.y;
+					localQ.z = qxyz.z;
+
+				} else {
+
+					crossedBounds = true;
+
+				}
 
 			}
 
