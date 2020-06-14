@@ -14104,3 +14104,18 @@ To do:
 
 Why is drag response so much slower?
 Should I just undo that part in SSettings?
+
+June 12/20
+
+To do:
+
+1. Get build-uglify to really uglify.
+   - for now, put back the way it was and just --mangle, don't --compress.
+2. Tack on copyright and license, deploy.
+3. Get gen_constellations scripts to work.
+4. General code maps and figure out why uglify --compress  doesn't work.
+
+June 13/20
+
+Things to do:
+
