@@ -14115,7 +14115,15 @@ To do:
 3. Get gen_constellations scripts to work.
 4. General code maps and figure out why uglify --compress  doesn't work.
 
-June 13/20
 
-Things to do:
+June 14/20
 
+In constellations:
+Constellations don't need main or neighbors.
+Need stars list for colors? or no??
+Anything else?
+Stars don't need main, only minzoom.
+
+Atmospheric effects
+- thickness and transparency/opacity of atmosphere.
+- refraction? color changes?

@@ -41,6 +41,7 @@ class SSettings {
 
 		} catch ( e ) {
 
+			// TODO: Use a message box of our own instead of alert().
 			alert( 'Exception reading in ssettings ' + e );
 			this.settings = {};
 
