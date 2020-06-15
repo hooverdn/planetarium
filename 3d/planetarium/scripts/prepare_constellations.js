@@ -206,6 +206,7 @@ const constellations = {
 		   color: 1,
            labelPos: [ { latitude: -62.5, longitude: 197 } ],
            explan: 'Cross',
+		   main: [ 'alpha^1', 'beta', 'gamma', 'delta'],
            neighbors: [ 'Cen', 'Mus', 'Vel' ] },
     Cyg: { abbr: 'Cyg', nom: 'Cygnus', gen: 'Cygni',
 		   color: 1,

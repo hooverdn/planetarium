@@ -1108,6 +1108,12 @@ let constellations =
 			}
 		],
 		'explan': 'Cross',
+		'main': [
+			'alpha^1',
+			'beta',
+			'gamma',
+			'delta'
+		],
 		'neighbors': [
 			'Cen',
 			'Mus',
@@ -11601,7 +11607,7 @@ let allStars =
 		'constell': 'Cru',
 		'desigNo': '',
 		'bsNo': '4700',
-		'main': true,
+		'main': false,
 		'serialNo': 317,
 		'label': {
 			'vtr': {
@@ -11614,7 +11620,7 @@ let allStars =
 				'y': 0.483,
 				'z': - 0.1112
 			},
-			'minZoom': 0.5
+			'minZoom': 1.5
 		}
 	},
 	{
