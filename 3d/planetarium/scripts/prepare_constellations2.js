@@ -103,7 +103,7 @@ for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
 
 	zoom = tenZoom / 10;
 	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
-	
+
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		let star = allStars[ idx ];
@@ -137,6 +137,9 @@ for ( let constell in constellations ) {
 	if ( constellations.hasOwnProperty( constell ) ) {
 
 		constellations[ constell ].labelObjs = undefined;
+		constellations[ constell ].neighbors = undefined;
+		constellations[ constell ].main = undefined;
+		constellations[ constell ].stars = undefined;
 
 	}
 

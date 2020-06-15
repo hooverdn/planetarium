@@ -345,7 +345,7 @@ const constellations = {
            explan: 'Fly',
            neighbors: [ 'Aps', 'Car', 'Cen', 'Cha', 'Cir', 'Cru', 'TrA' ] },
     Nor: { abbr: 'Nor', nom: 'Norma', gen: 'Normae',
-		   color: 5,
+		   color: 1,
            labelPos: [ { latitude: -50, longitude: 238 } ],
            explan: 'Set Square',
            neighbors: [ 'Ara', 'Cir', 'Lup', 'Sco', 'TrA', ] },

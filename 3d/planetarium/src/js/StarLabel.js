@@ -397,7 +397,8 @@ class StarLabel {
 
 	setPosition( vtr ) {
 
-		return this.labelMesh.position.copy( vtr );
+		this.labelMesh.position.copy( vtr );
+		return vtr;
 
 	}
 

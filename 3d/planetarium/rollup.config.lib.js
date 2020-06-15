@@ -4,15 +4,15 @@ import uglify from 'rollup-plugin-uglify';
 
 export default {
 	external: [ 'three', ],
-	globals: {
-		'three': 'THREE',
-	},
 	input: 'src/js/planetlib.js',
 	output: [
 		{
 			format: 'umd',
 			name: 'DOGULEAN',
-			file: 'js/planetlib.umd.js'
+			file: 'js/planetlib.umd.js',
+			globals: {
+				'three': 'THREE',
+			},
 		},
 	],
 	plugins: [

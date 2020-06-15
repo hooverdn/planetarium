@@ -319,7 +319,7 @@ class LabeledStar extends DecoratedStar {
 				for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 					let star = allStars[ idx ];
-					star.computeLabelVectors( zoom, false, false );
+					star.computeLabelVectors( zoom, true, false );
 
 				}
 
@@ -688,7 +688,7 @@ class LabeledStar extends DecoratedStar {
 
 }
 
-LabeledStar.computeLabelVectors = function () {
+LabeledStar.prototype.computeLabelVectors = function () {
 
 	const xVtr = new Vector3();
 	const yVtr = new Vector3();
@@ -768,7 +768,7 @@ LabeledStar.computeLabelVectors = function () {
 		let f = sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
 			[ ConstellationLabel.labels, nearbyStars ],
-			( ( star, vtr ) => vtr.copy( star.getPosition() ) ),
+			( ( star, vtr ) => star.getPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
 			( entity => entity.getRadius( zoom ) ),
 			( entity => ( entity.getLabelHeight( zoom ) / 2 ) ),
@@ -830,10 +830,10 @@ LabeledStar.computeLabelVectors = function () {
 LabeledStar.prototype.setLabelPosition = function () {
 
 	const pos = new Vector3();
+	const unitVtr = new Vector3();
 
 	return function ( zoom, lookAtPos, up ) {
 
-		let unitVtr = v3tmp;
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
 
@@ -908,6 +908,7 @@ LabeledStar.prototype.getAxis = function () {
 	return function ( zoom, line ) {
 
 		const labelObj = this.label;
+		this.getPosition( pos );
 
 		if ( labelObj && labelObj.vtr ) {
 
@@ -920,18 +921,19 @@ LabeledStar.prototype.getAxis = function () {
 			// Starting from the far edge of the star prevents putting
 			// labels on the opposite sides of close doubles.
 			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.getPosition( pos ) );
+			line.start.copy( pos );
 			line.end.copy( labelObj.vtr )
 				.multiplyScalar( this.radius + labelObj.getPositionOffset() + labelRadius )
 				.add( line.start );
 
-			return line;
-
 		} else {
 
-			return undefined;
+			line.start.copy( pos );
+			line.end.copy( pos );
 
 		}
+		return line;
+
 
 	};
 
