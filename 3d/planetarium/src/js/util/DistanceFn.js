@@ -172,8 +172,12 @@ const sumInvDistanceFn = function () {
 
 					// if, by chance, tmp1 coincided with the position,
 					// use Infinity instead of NaN.
-					val1 += isNaN( increm1 ) ? Infinity : ( increm1 < 2.0e-10 ? 0 : increm1 );
-					val2 += isNaN( increm2 ) ? Infinity : ( increm2 < 2.0e-10 ? 0 : increm2 );
+					val1 = isNaN( increm1 )
+						? Infinity
+						: Math.max( increm1 < 2.0e-10 ? 0 : increm1, val1 );
+					val2 = isNaN( increm2 )
+						? Infinity
+						: Math.max( increm2 < 2.0e-10 ? 0 : increm2, val2 );
 					//if ( logs ) console.log( 'val ' + val );
 
 				}

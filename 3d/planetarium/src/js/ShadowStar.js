@@ -339,18 +339,22 @@ ShadowStar.prototype.computeLabelVectors = function () {
 		let cand = candIdx * 2 * Math.PI / slices;
 		let start = cand;
 		let val = f( [ cand ] );
-		for ( let idx = 0; idx < slices; idx ++ ) {
+		if ( val[ 0 ] > 1.0 * zoom ) {
 
-			candIdx = ( candIdx + 1 ) % slices;
-			cand = candIdx * 2 * Math.PI / slices;
-			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < val[ 0 ]
-				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < val[ 1 ] ) ) {
+			for ( let idx = 0; idx < slices; idx ++ ) {
 
-				this.index = candIdx;
-				start = cand;
-				val = val2;
+				candIdx = ( candIdx + 1 ) % slices;
+				cand = candIdx * 2 * Math.PI / slices;
+				let val2 = f( [ cand ] );
+				if ( val2[ 0 ] < val[ 0 ]
+					 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
+						  && val2[ 1 ] < val[ 1 ] ) ) {
+
+					this.index = candIdx;
+					start = cand;
+					val = val2;
+
+				}
 
 			}
 
