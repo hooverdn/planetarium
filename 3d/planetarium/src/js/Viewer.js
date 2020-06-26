@@ -376,6 +376,19 @@ class Viewer {
 
 	}
 
+	setCameraQuaternion( localQ ) {
+
+		this.camera.quaternion.copy( localQ );
+
+		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
+
+		}
+
+	}
+
 	setTracking( tracking ) {
 
 		switch ( tracking ) {
@@ -718,25 +731,35 @@ Viewer.prototype.viewWPos = function () {
 Viewer.prototype.getQuaternionToWorldPosition = function () {
 
 	const upTmp = new Vector3();
-	const cameraWDir = new Vector3();
+	const cameraDir = new Vector3();
 	const yaxis = new Vector3();
+	const posDir = new Vector3();
+	const upQ = new Quaternion();
 
-	return function ( wPos, upDir, posWQ ) {
+	return function ( wPos, upDir, posQ ) {
+
+		console.log( '\ngetQuaternionWorldPosition' );
+		this.camera.updateWorldMatrix( true );
 
 		// Is there a more quaternion-ly way to do this?
 		// Without directions and trigonometry, that is.
 
-		let posWDir = this.getDirectionToWPos( wPos, new Vector3() );
+		Utils.getDirectionToWPos( this.camera, wPos, posDir );
 
 		// I don't understand why it is just zaxis here.
 		// Multiply by "-1" because in default position the camera looks
 		// toward the negative z-axis.
-		cameraWDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
 
-		posWQ.setFromUnitVectors( cameraWDir, posWDir );
+		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
+		console.log( 'cameraDir', cameraDir );
+		console.log( 'posDir', posDir );
+
+		posQ.setFromUnitVectors( cameraDir, posDir );
+		console.log( 'posQ', posQ, Utils.degrees( 2 * Math.acos( posQ.w ) ) );
 
 		// rotate so home planet's north pole points "up" on the screen
-		yaxis.copy( Utils.yaxis ).applyQuaternion( posWQ );
+		yaxis.copy( Utils.yaxis ); //applyQuaternion( posQ );
+
 		if ( upDir instanceof Spherical ) {
 
 			upTmp.setFromSpherical( upDir );
@@ -746,12 +769,35 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 			upTmp.copy( upDir );
 
 		}
-		upTmp.projectOnPlane( posWDir ).normalize();
-		let upQ =
-			new Quaternion().setFromUnitVectors( yaxis, upTmp );
-		posWQ.premultiply( upQ );
+		Utils.worldDirectionToLocal( this.camera.parent, upTmp );
+		upTmp.applyQuaternion( posQ.conjugate() );
+		posQ.conjugate();
 
-		return posWQ;
+		console.log(
+			'upTmp', upTmp, 'yaxis', yaxis,
+			'angle to yaxis', upTmp.angleTo( yaxis ) * 180 / Math.PI,
+			'angle to zaxis', upTmp.angleTo( Utils.zaxis ) * 180 / Math.PI );
+		upTmp.projectOnPlane( Utils.zaxis );
+		console.log( 'upTmp projected', upTmp );
+		upTmp.normalize();
+		console.log(
+			'upTmp normalized', upTmp, 'yaxis', yaxis,
+			'angle', upTmp.angleTo( yaxis ) * 180 / Math.PI );
+
+		upQ.setFromUnitVectors( yaxis, upTmp );
+
+		let posQ1 = posQ.clone();
+		let posQ2 = posQ.clone();
+		posQ1.premultiply( upQ );
+		posQ2.multiply( upQ );
+		posQ.multiply( upQ );
+		console.log(
+			'upQ', upQ, Utils.degrees( 2 * Math.acos( upQ.w ) ),
+			'\nposQ1', posQ2, Utils.degrees( 2 * Math.acos( posQ1.w ) ),
+			'\nposQ2', posQ2, Utils.degrees( 2 * Math.acos( posQ2.w ) )
+		);
+
+		return posQ;
 
 	};
 
@@ -942,34 +988,9 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 			planetWQ.multiply( postQ );
 
 		}
-		this.rotateCameraByWorldQuaternion( planetWQ );
+		//this.rotateCameraByWorldQuaternion( planetWQ );
+		this.rotateCameraByQuaternion( planetWQ );
 		this.camera.quaternion.normalize();
-
-	};
-
-}();
-
-Viewer.prototype.getDirectionToPlanet = function () {
-
-	const planetPos = new Vector3();
-	return function ( planet, direction ) {
-
-		planetPos = planet.getWorldPosition( planetPos );
-		return this.getDirectionToWPos( planetPos, direction );
-
-	};
-
-}();
-
-Viewer.prototype.getDirectionToWPos = function () {
-
-	const cameraWorld = new Vector3();
-	return function ( wPos, direction ) {
-
-		this.camera.getWorldPosition( cameraWorld );
-		direction.subVectors( wPos, cameraWorld ).normalize();
-
-		return direction;
 
 	};
 

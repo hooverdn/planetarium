@@ -123,13 +123,14 @@ Utils.getWorldDirection = function () {
 Utils.directionToWorld = function () {
 
 	const worldPos = new Vector3();
-	return function ( obj, dir, target ) {
+	return function ( obj, dir ) {
 
-		Utils.getWorldCoordinates( obj, target );
-		target.sub( Utils.getWorldCoordinates( obj, worldPos ) );
-		target.normalize();
+		Utils.localToWorld( obj, dir );
+		Utils.getWorldCoordinates( obj, worldPos );
+		dir.sub( worldPos );
+		dir.normalize();
 
-		return target;
+		return dir;
 
 	};
 
@@ -734,6 +735,33 @@ Utils.localQuaternionToWorld = function () {
 		target.normalize();
 
 		return target;
+
+	};
+
+}();
+
+Utils.getWDirectionToWPos = function () {
+
+	const worldPos = new Vector3();
+	return function getWDirectionToWPos( obj, wPos, direction ) {
+
+		obj.getWorldPosition( worldPos );
+		direction.subVectors( wPos, worldPos ).normalize();
+
+		return direction;
+
+	};
+
+}();
+
+Utils.getDirectionToWPos = function () {
+
+	return function getDirectionToWPos( obj, wPos, direction ) {
+
+		direction.copy( wPos );
+		obj.worldToLocal( direction );
+
+		return direction.normalize();
 
 	};
 
