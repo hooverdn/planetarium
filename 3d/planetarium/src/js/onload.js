@@ -543,8 +543,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'os-view-planet', 'click',
 						 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
-		addListenerById( 'os-view-planet', 'change',
-						 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
 
 		addListenerById( 'os-tracking', 'change',
 						 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
