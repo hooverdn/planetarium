@@ -727,39 +727,40 @@ Viewer.prototype.viewWPos = function () {
  *
  *  <p>The direction <code>upDir</code> can be given as either
  *  Vector3 or Spherical.
+ *
+ *  <p>This computation is done in camera local coordinates.  I had a
+ *  computation that used world coordinates, but didn't understand why
+ *  it worked.  It also had a jump sometimes when tracking because a
+ *  quaternion was being set from nearly parallel vectors.  (Planet up
+ *  was nearly opposite of Y-axis.)  I don't think that can happen
+ *  with this computation when tracking one planet from another,
+ *  though it might when tracking a planet from over one of its poles.
+ *
+ *  <p>At the end, we translate the quaternion into world coordinates,
+ *  because the rest of the code expects that.  Should we change the
+ *  other code?
  */
 Viewer.prototype.getQuaternionToWorldPosition = function () {
 
 	const upTmp = new Vector3();
 	const cameraDir = new Vector3();
-	const yaxis = new Vector3();
 	const posDir = new Vector3();
+	const localQ = new Quaternion();
 	const upQ = new Quaternion();
 
 	return function ( wPos, upDir, posQ ) {
 
-		console.log( '\ngetQuaternionWorldPosition' );
 		this.camera.updateWorldMatrix( true );
-
-		// Is there a more quaternion-ly way to do this?
-		// Without directions and trigonometry, that is.
 
 		Utils.getDirectionToWPos( this.camera, wPos, posDir );
 
-		// I don't understand why it is just zaxis here.
-		// Multiply by "-1" because in default position the camera looks
-		// toward the negative z-axis.
-
+		// In local coordinates, camera looks toward the negative z-axis.
 		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
-		console.log( 'cameraDir', cameraDir );
-		console.log( 'posDir', posDir );
 
+		// Rotation to make camera point in posDir.
 		posQ.setFromUnitVectors( cameraDir, posDir );
-		console.log( 'posQ', posQ, Utils.degrees( 2 * Math.acos( posQ.w ) ) );
 
-		// rotate so home planet's north pole points "up" on the screen
-		yaxis.copy( Utils.yaxis ); //applyQuaternion( posQ );
-
+		// Now rotate so home planet's north pole points "up" on the screen.
 		if ( upDir instanceof Spherical ) {
 
 			upTmp.setFromSpherical( upDir );
@@ -771,31 +772,19 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 		}
 		Utils.worldDirectionToLocal( this.camera.parent, upTmp );
 		upTmp.applyQuaternion( posQ.conjugate() );
+		localQ.copy( this.camera.quaternion );
+		upTmp.applyQuaternion( localQ.conjugate() );
 		posQ.conjugate();
 
-		console.log(
-			'upTmp', upTmp, 'yaxis', yaxis,
-			'angle to yaxis', upTmp.angleTo( yaxis ) * 180 / Math.PI,
-			'angle to zaxis', upTmp.angleTo( Utils.zaxis ) * 180 / Math.PI );
 		upTmp.projectOnPlane( Utils.zaxis );
-		console.log( 'upTmp projected', upTmp );
 		upTmp.normalize();
-		console.log(
-			'upTmp normalized', upTmp, 'yaxis', yaxis,
-			'angle', upTmp.angleTo( yaxis ) * 180 / Math.PI );
 
-		upQ.setFromUnitVectors( yaxis, upTmp );
+		upQ.setFromUnitVectors( Utils.yaxis, upTmp );
 
-		let posQ1 = posQ.clone();
-		let posQ2 = posQ.clone();
-		posQ1.premultiply( upQ );
-		posQ2.multiply( upQ );
 		posQ.multiply( upQ );
-		console.log(
-			'upQ', upQ, Utils.degrees( 2 * Math.acos( upQ.w ) ),
-			'\nposQ1', posQ2, Utils.degrees( 2 * Math.acos( posQ1.w ) ),
-			'\nposQ2', posQ2, Utils.degrees( 2 * Math.acos( posQ2.w ) )
-		);
+
+		localQ.copy( posQ );
+		Utils.localQuaternionToWorld( this.camera, localQ, posQ );
 
 		return posQ;
 
@@ -988,8 +977,7 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 			planetWQ.multiply( postQ );
 
 		}
-		//this.rotateCameraByWorldQuaternion( planetWQ );
-		this.rotateCameraByQuaternion( planetWQ );
+		this.rotateCameraByWorldQuaternion( planetWQ );
 		this.camera.quaternion.normalize();
 
 	};

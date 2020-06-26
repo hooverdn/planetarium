@@ -14127,3 +14127,43 @@ Stars don't need main, only minzoom.
 Atmospheric effects
 - thickness and transparency/opacity of atmosphere.
 - refraction? color changes?
+
+
+June 23/20
+
+object.WQ = object.parent.WQ * object.Q
+
+
+Jan 24/20
+
+Debugging rotations:
+
+Axis, angle
+Direction that it points camera or zaxis, but that leaves out roll.
+
+
+Jan 25/20
+
+We seem to get real time when wake up from overnight sleep.
+
+-----------------------------
+
+What should go in geometry and what in Utils?
+As all involve at least a sort of basic geometry.
+
+What is the difference between current "view planet", as far as it
+goes, and the old one?
+And so why isn't the final rotation right?
+
+
+posDir should be posWDir, differing by world quaternion of object.
+
+posQ and posWQ both start at ( 0, 0, -1 ) and go to posDir, posWDir.
+What exact difference does that make?
+Rotate destination of a rotation by another rotation.
+- Isn't that the same as composing the two rotaions?  (Initial rotation
+  first, so premult the second.)
+  - Not, I think, unless that vector is orthog to the axis of the
+    second rotaion.  But it is the composition of the first rotation
+	with *a* rotation, just (probably) not the camera's world quaternion.
+
