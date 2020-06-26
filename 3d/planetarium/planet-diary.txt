@@ -14167,3 +14167,23 @@ Rotate destination of a rotation by another rotation.
     second rotaion.  But it is the composition of the first rotation
 	with *a* rotation, just (probably) not the camera's world quaternion.
 
+
+June 26/20
+
+Getting oscillation while tracking.
+On time change, doesn't orient, but on next time update, it does.
+- Could it be render on settings CB before orientation?
+- Could other jitter be related?
+- Old version seems totally steady, so I don't think this can  be the problem.
+
+Does not seem quite straight up and down.  Direction of slant seems
+to depend.  Fix other problem first, though.
+View planet seems ok - it is just tracking that is off.
+Maybe just changing time again before things are straightened?
+
+------------
+
+Takes two views to get orientation approx right.
+Orientation tilts with our ecliptic
+
+It seems to have been the double call to viewplanet that made things work.

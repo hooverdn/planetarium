@@ -771,9 +771,9 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 
 		}
 		Utils.worldDirectionToLocal( this.camera.parent, upTmp );
-		upTmp.applyQuaternion( posQ.conjugate() );
 		localQ.copy( this.camera.quaternion );
 		upTmp.applyQuaternion( localQ.conjugate() );
+		upTmp.applyQuaternion( posQ.conjugate() );
 		posQ.conjugate();
 
 		upTmp.projectOnPlane( Utils.zaxis );
@@ -797,8 +797,7 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 	const wPosTmp = new Vector3();
 	return function ( planet, planetWQ ) {
 
-		// Is there a more quaternion-ly way to do this?
-		// Without directions and trigonometry, that is.
+		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 		return this.getQuaternionToWorldPosition(
 			wPosTmp, planet.northPole, planetWQ
