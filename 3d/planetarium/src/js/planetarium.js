@@ -306,7 +306,7 @@ function init2( window ) {
 
 		return local;
 
-	};
+	}
 
 	// Hack to avoid circular dependency.
 	API.getPositionInSolarSystem = getPositionInSolarSystem;
@@ -433,7 +433,7 @@ function init2( window ) {
 		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
 
-		if ( event.button == 0 && event.buttons == 1 ) {
+		if ( event.button === 0 && event.buttons === 1 ) {
 
 			// &&
 			//( !contextMenu || !contextMenu.menuOn() ) ) {
@@ -447,7 +447,10 @@ function init2( window ) {
 
 	function onDocumentMouseMove( event ) {
 
-		if ( event.buttons !== 0 ) return;
+		// event.buttons !== 1 is a hack because on Fedora 32
+		// event.buttons is 1 with no buttons down except when
+		// crossing into the window.
+		if ( event.buttons !== 0 && event.buttons !== 1 ) return;
 		if ( isInControlElem( event.clientX, event.clientY ) )
 			return;
 
