@@ -68,7 +68,7 @@ function doAfter( timeout, fn ) {
 
 	if ( timeout > 0 ) {
 
-		return new Promise( ( resolve, reject ) => {
+		return new Promise( ( resolve ) => {
 
 			setTimeout(
 				() => {
@@ -83,7 +83,7 @@ function doAfter( timeout, fn ) {
 
 	} else {
 
-		return new Promise( ( resolve, reject ) => {
+		return new Promise( ( resolve ) => {
 
 			if ( fn ) fn();
 			resolve();
@@ -150,15 +150,17 @@ class Chain {
 
 }
 
+const fps = 50;
+
 function noop() {}
 
 class SmoothUpdate {
 
-	constructor( steps, stepTimeMs, starts, goals, update, smoothers ) {
+	constructor( timeSpan, starts, goals, update, smoothers ) {
 
 		this.step = 0;
-		this.steps = steps;
-		this.stepTimeMs = stepTimeMs;
+		this.stepTimeMs = 1000 / fps;
+		this.steps = Math.round( timeSpan / this.stepTimeMs );
 		this.starts = Array.isArray( starts ) ? starts : [ starts ];
 		this.goals = Array.isArray( goals ) ? goals : [ goals ];
 		this.update = update;
@@ -213,7 +215,6 @@ Script.run = function () {
 	API.osControls( false );
 	API.realTime();
 	API.toggleTimeStopped();
-	API.setSetting( 'decoration', 'os-controls-on', false );
 
 	let node = new Vector3();
 	API.findAscendingNode( planetName, undefined, node );
@@ -247,7 +248,7 @@ Script.run = function () {
 		let maxAlt = 5.2;
 
 		let updater = new SmoothUpdate(
-			160, 25,
+			4000,
 			[ API.getSetting( 'location', 'altitude' ),
 			  API.getSetting( 'location', 'latitude' ),
 			  longt,
@@ -282,10 +283,8 @@ Script.run = function () {
 			);
 			let angle = cameraQ.angleTo( targetQ );
 			// API.setViewQuaternion( q );
-			let steps = 160;
-			let stepTime = 4000 / steps;
 			let updater2 = new SmoothUpdate(
-				steps, stepTime,
+				4000,
 				[
 					API.getSetting( 'location', 'latitude' ),
 					longGoal,
@@ -338,7 +337,7 @@ Script.run = function () {
 				targetDate.setUTCDate( 1 );
 				let targetTime1 = targetDate.getTime();
 				let timeUpdater = new SmoothUpdate(
-					80, 25,
+					2000,
 					[ now ],
 					[ targetTime1 ],
 					vals => API.setTime( vals[ 0 ] ),
@@ -368,7 +367,7 @@ Script.run = function () {
 					//console.log( 'targetTime2 - targetTime1', targetTime2 - targetTime1 );
 
 					let zoomUpdater = new SmoothUpdate(
-						480, 25,
+						12000,
 						[
 							targetTime1,
 						],
@@ -431,7 +430,7 @@ Script.run = function () {
 						//console.log( 'targetTime3 - targetTime2', targetTime3 - targetTime2 );
 
 						let sunset1 = new SmoothUpdate(
-							600, 25,
+							15000,
 							[ targetTime2 ],
 							[ targetTime3 ],
 							function ( vals ) {
@@ -456,7 +455,7 @@ Script.run = function () {
 							API.toggleLines();
 
 							let sunset2 = new SmoothUpdate(
-								960, 25,
+								20000,
 								[ targetTime2 - 20 * day ],
 								[ targetTime3 ],
 								function ( vals ) {
@@ -479,7 +478,7 @@ Script.run = function () {
 								//let startLat = API.getSetting(
 								//	'location', 'latitude' );
 								let sunset3 = new SmoothUpdate(
-									960, 25,
+									20000,
 									[ targetTime2 - 20 * day ],
 									[ targetTime3 ],
 									function ( vals ) {
@@ -513,32 +512,6 @@ Script.run = function () {
 
 	} );
 	chain.addStep( 250, noop );
-
-	// chain.addStep(
-	// 	250,
-	// 	() => console.log( 'Local RAAN', API.findLocalRAAN( planetName ) )
-	// );
-	// chain.addStep(
-	// 	250,
-	// 	//() => API.viewEquatorial( 180, 0, planetName )
-	// 	function () {
-
-	// 		API.findAscendingNode( planetName, undefined, node );
-	// 		API.getLatLongFromWorldZenith( node, latLong );
-	// 		API.setLatLong( latLong.lat, latLong.longt + 180 );
-	// 		//API.rotate( 90 );
-	// 		//API.findLocalRAAN( planetName );
-	// 		API.viewEquatorial(
-	// 			API.findLocalRAAN( planetName ) + 180,
-	// 			0, planetName );
-
-	// 	}
-
-	// );
-
-	//chain.addStep(
-	//);
-
 
 	chain.run().then( console.log );
 
