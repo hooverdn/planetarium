@@ -161,8 +161,16 @@ class SmoothUpdate {
 		this.step = 0;
 		this.stepTimeMs = 1000 / fps;
 		this.steps = Math.round( timeSpan / this.stepTimeMs );
-		this.starts = Array.isArray( starts ) ? starts : [ starts ];
-		this.goals = Array.isArray( goals ) ? goals : [ goals ];
+		if ( starts ) {
+
+			this.starts = Array.isArray( starts ) ? starts : [ starts ];
+
+		}
+		if ( goals ) {
+
+			this.goals = Array.isArray( goals ) ? goals : [ goals ];
+
+		}
 		this.update = update;
 		this.smoothers = smoothers;
 
@@ -201,6 +209,37 @@ class SmoothUpdate {
 
 }
 
+class ChainSection extends SmoothUpdate {
+
+	constructor( prevSection, initializer, timeSpan, update, smoothers ) {
+
+		super( timeSpan, undefined, undefined, update, smoothers );
+		this.prevSection = prevSection;
+		this.initializer = initializer;
+
+	}
+
+	addToChain( chain ) {
+
+		if ( this.initializer ) {
+
+			let self = this;
+			chain.addStep(
+				0,
+				function () {
+
+					self.initializer();
+
+				}
+			);
+
+		}
+		super.addToChain( chain );
+
+	}
+
+}
+
 
 class Script {
 
@@ -208,8 +247,8 @@ class Script {
 
 Script.run = function () {
 
-	// let planetName = API.getHomePlanet();
-	let planetName = 'saturn';
+	// const planetName = API.getHomePlanet();
+	const planetName = 'saturn';
 	API.rotate( 6.0 );
 	API.setSetting( 'stars', 'starbrightness', 18 );
 	API.osControls( false );
@@ -224,7 +263,7 @@ Script.run = function () {
 	API.setSetting( 'location', 'float', true );
 	let latLong = {};
 
-	let chain = new Chain(
+	const chain = new Chain(
 		[
 			{ timeout: 0, fn: noop },
 			{ timeout: 2000, fn: () => {
@@ -239,278 +278,280 @@ Script.run = function () {
 		]
 	);
 
-	chain.addStep( 1000, function () {
+	chain.addStep( 1000, noop );
 
-		let longt = API.getSetting( 'location', 'longitude' );
-		let longGoal = latLong.longt;
-		if ( longGoal - longt > 180 ) longGoal -= 360;
-		if ( longGoal - longt < - 180 ) longGoal += 360;
-		let maxAlt = 5.2;
+	const updater = new ChainSection(
+		null,
+		function () {
 
-		let updater = new SmoothUpdate(
-			4000,
-			[ API.getSetting( 'location', 'altitude' ),
-			  API.getSetting( 'location', 'latitude' ),
-			  longt,
-			  API.getSetting( 'view', 'elevation' ) ],
-			[ maxAlt, 89.9, longGoal, - 89.9 ],
-			function ( altLat ) {
+			this.longt = API.getSetting( 'location', 'longitude' );
+			this.longGoal = latLong.longt;
+			if ( this.longGoal - this.longt > 180 ) this.longGoal -= 360;
+			if ( this.longGoal - this.longt < - 180 ) this.longGoal += 360;
+			this.maxAlt = 5.2;
+			this.starts =
+				[ API.getSetting( 'location', 'altitude' ),
+				  API.getSetting( 'location', 'latitude' ),
+				  this.longt,
+				  API.getSetting( 'view', 'elevation' ) ];
+			this.goals = [ this.maxAlt, 89.9, this.longGoal, - 89.9 ];
 
-				//API.setSetting( 'location', 'altitude', altLat[ 0 ] );
-				API.setAltitude( altLat[ 0 ] );
-				//API.setSetting( 'location', 'latitude', altLat[ 1 ] );
-				API.setLatLong( altLat[ 1 ], altLat[ 2 ] );
-				//API.setSetting( 'view', 'elevation', altLat[ 3 ] );
-				API.rotate( altLat[ 3 ] );
+		},
+		4000,
+		function ( altLat ) {
 
-			},
-			[
-				smoother( - 8, 6 ),
-				smoother( - 8, 6 ),
-				smoother( - 8, 6 ),
-				smoother( - 6, 6 ),
-			]
-		);
-		updater.addToChain( chain );
+			//API.setSetting( 'location', 'altitude', altLat[ 0 ] );
+			API.setAltitude( altLat[ 0 ] );
+			//API.setSetting( 'location', 'latitude', altLat[ 1 ] );
+			API.setLatLong( altLat[ 1 ], altLat[ 2 ] );
+			//API.setSetting( 'view', 'elevation', altLat[ 3 ] );
+			API.rotate( altLat[ 3 ] );
 
-		chain.addStep( 100, function () {
+		},
+		[
+			smoother( - 8, 6 ),
+			smoother( - 8, 6 ),
+			smoother( - 8, 6 ),
+			smoother( - 6, 6 ),
+		]
+	);
+	updater.addToChain( chain );
 
-			let cameraQ = API.getViewQuaternion( new Quaternion() );
-			let targetQ = API.dirAndUpToQ(
+	chain.addStep( 100, noop );
+	const cameraQ = new Quaternion();
+	const targetQ = new Quaternion();
+	const targetDate = new Date();
+	let angle;
+	let startLat2;
+	let targetTime2, targetTime3;
+
+	const updater2 = new ChainSection(
+		updater,
+		function () {
+
+			API.getViewQuaternion( cameraQ );
+			API.dirAndUpToQ(
 				node.clone().normalize(),
 				API.getNorthPole( planetName, new Spherical() ),
-				new Quaternion(),
+				targetQ,
 			);
-			let angle = cameraQ.angleTo( targetQ );
-			// API.setViewQuaternion( q );
-			let updater2 = new SmoothUpdate(
-				4000,
+			angle = cameraQ.angleTo( targetQ );
+			this.starts =
 				[
 					API.getSetting( 'location', 'latitude' ),
-					longGoal,
-					maxAlt, //API.getSetting( 'location', 'altitude' ),
+					this.prevSection.longGoal,
+					this.prevSection.maxAlt,
 					0,
-					//equ.ra,
-					//equ.decl,
-				],
+				];
+			this.goals =
 				[
 					// position
 					3.0, // lat
-					longGoal, //long
+					this.prevSection.longGoal, //long
 					1.0, // alt
 					angle, // angle to target
-					// view
-					//API.findLocalRAAN( planetName ) + 180, // RA
-					//0, //decl
-				],
-				function () {
+				];
 
-					let lastAngle = 0;
-					return function ( vals ) {
+		},
+		4000,
+		function () {
 
-						API.setLatLong( vals[ 0 ], vals[ 1 ] );
-						API.setAltitude( vals[ 2 ] );
-						API.setViewQuaternion(
-							cameraQ.rotateTowards(
-								targetQ, vals[ 3 ] - lastAngle ) );
-						lastAngle = vals[ 3 ];
+			let lastAngle = 0;
+			return function ( vals ) {
 
-					};
+				API.setLatLong( vals[ 0 ], vals[ 1 ] );
+				API.setAltitude( vals[ 2 ] );
+				API.setViewQuaternion(
+					cameraQ.rotateTowards(
+						targetQ, vals[ 3 ] - lastAngle ) );
+				lastAngle = vals[ 3 ];
 
-				}(),
-				[
-					smoother( - 8, 8 ),
-					smoother( - 8, 8 ),
-					smoother( - 8, 8 ),
-					smoother( - 8, 8 ),
-					smoother( - 8, 8 )
-				]
+			};
+
+		}(),
+		[
+			smoother( - 8, 8 ),
+			smoother( - 8, 8 ),
+			smoother( - 8, 8 ),
+			smoother( - 8, 8 ),
+			smoother( - 8, 8 )
+		]
+	);
+	updater2.addToChain( chain );
+
+	const timeUpdater = new ChainSection(
+		updater2,
+		function () {
+
+			let now = API.getTime();
+			targetDate.setUTCFullYear( 2021 );
+			targetDate.setUTCMonth( 8 );
+			targetDate.setUTCDate( 1 );
+			let targetTime1 = targetDate.getTime();
+			this.starts = [ now ];
+			this.goals = [ targetTime1 ];
+
+		},
+		2000,
+		vals => API.setTime( vals[ 0 ] ),
+		[ smoother( - 4, 0 ) ]
+	);
+	timeUpdater.addToChain( chain );
+
+	const zoomUpdater = new ChainSection(
+		timeUpdater,
+		function () {
+
+			let targetDate = new Date();
+			targetDate.setUTCFullYear( 2021 );
+			targetDate.setUTCMonth( 8 );
+			targetDate.setUTCDate( 1 );
+			let targetTime1 = targetDate.getTime();
+
+			targetDate.setUTCFullYear( 2025 );
+			targetDate.setUTCMonth( 3 ); // May
+			targetDate.setUTCDate( 11 );
+			targetTime2 = targetDate.getTime();
+
+			this.starts = [ targetTime1, ];
+			this.goals = [ targetTime2, ];
+
+			this.startDecl = API.getRaDecl(
+				'sun', {}, 'saturn' ).decl;
+			this.startZoom =
+				API.getSetting( 'view', 'zoom' );
+			// let startSunMag = API.getSetting(
+			// 	'planets', 'sunmoonmag' );
+			this.startPlanetMag = API.getSetting(
+				'planets', 'planetmag' );
+			this.startBB = API.getSetting(
+				'stars', 'starbrightness' );
+			this.startLat = API.getSetting(
+				'location', 'latitude' );
+
+		},
+		12000,
+		function ( vals ) {
+
+			API.setTime( vals[ 0 ] );
+
+			let decl = API.getRaDecl(
+				'sun', {}, planetName ).decl;
+			let multiple = this.startDecl / decl;
+			let zoom = this.startZoom * multiple;
+			if ( zoom > 48.8 ) {
+
+				zoom = 47.8 + Math.pow( zoom - 47.8, 0.70 );
+
+			}
+			API.setSetting( 'view', 'zoom', zoom );
+			API.setSetting(
+				'stars', 'starbrightness',
+				7 + ( this.startBB - 8 ) / multiple );
+			API.setLatLong(
+				Math.min( 3, 2 * this.startLat, decl / 3 )
 			);
-			updater2.addToChain( chain );
+			API.setSetting(
+				'planets', 'planetmag',
+				Math.min(
+					5,
+					this.startPlanetMag / multiple )
+			);
+			API.setViewQuaternion( targetQ );
 
-			chain.addStep( 0, function () {
+		},
+		[
+			smoother( 0, 4 ), //x => x,
+		]
+	);
+	zoomUpdater.addToChain( chain );
 
-				let now = API.getTime();
-				let targetDate = new Date();
-				targetDate.setUTCFullYear( 2021 );
-				targetDate.setUTCMonth( 8 );
-				targetDate.setUTCDate( 1 );
-				let targetTime1 = targetDate.getTime();
-				let timeUpdater = new SmoothUpdate(
-					2000,
-					[ now ],
-					[ targetTime1 ],
-					vals => API.setTime( vals[ 0 ] ),
-					[ smoother( - 4, 0 ) ]
-				);
-				timeUpdater.addToChain( chain );
+	// Sunset 1 - from above
+	let sunset1 = new ChainSection(
+		zoomUpdater,
+		function () {
 
-				chain.addStep( 0, function () {
+			targetDate.setUTCFullYear( 2025 );
+			targetDate.setUTCMonth( 5 );
+			targetDate.setUTCDate( 22 );
+			targetTime3 = targetDate.getTime();
+			startLat2 = API.getSetting(
+				'location', 'latitude' );
+			this.starts = [ targetTime2 ];
+			this.goals = [ targetTime3 ];
 
-					targetDate.setUTCFullYear( 2025 );
-					targetDate.setUTCMonth( 3 ); // May
-					targetDate.setUTCDate( 11 );
-					let targetTime2 = targetDate.getTime();
+		},
+		15000,
+		function ( vals ) {
 
-					let startDecl = API.getRaDecl(
-						'sun', {}, 'saturn' ).decl;
-					let startZoom =
-						API.getSetting( 'view', 'zoom' );
-					// let startSunMag = API.getSetting(
-					// 	'planets', 'sunmoonmag' );
-					let startPlanetMag = API.getSetting(
-						'planets', 'planetmag' );
-					let startBB = API.getSetting(
-						'stars', 'starbrightness' );
-					let startLat = API.getSetting(
-						'location', 'latitude' );
-					//console.log( 'targetTime2 - targetTime1', targetTime2 - targetTime1 );
+			API.setTime( vals[ 0 ] );
+			let decl = API.getRaDecl(
+				'sun', {}, 'saturn' ).decl;
+			decl = decl >= 0 ? decl / 3 : - decl;
+			API.setLatLong(
+				Math.min( startLat2, Math.abs( decl ) ),
+			);
+			API.setViewQuaternion( targetQ );
 
-					let zoomUpdater = new SmoothUpdate(
-						12000,
-						[
-							targetTime1,
-						],
-						[
-							targetTime2,
-						],
-						function ( vals ) {
+		},
+		[ x => x ]
+	);
+	sunset1.addToChain( chain );
 
-							API.setTime( vals[ 0 ] );
 
-							let decl = API.getRaDecl(
-								'sun', {}, 'saturn' ).decl;
-							let multiple = startDecl / decl;
-							//let multiple = ( 1 + startDecl - decl );
-							let zoom = startZoom * multiple;
-							if ( zoom > 48.8 ) {
+	// Sunset 2 - follow the Sun
+	let sunset2 = new ChainSection(
+		sunset1,
+		function () {
 
-								zoom = 47.8 + Math.pow( zoom - 47.8, 0.70 );
+			API.toggleLines();
 
-							}
-							API.setSetting(
-								'view', 'zoom',
-								zoom );
-							// API.setSetting(
-							// 	'planets', 'sunmoonmag',
-							// 	Math.max(
-							// 		1.0,
-							// 		startSunMag /
-							// 			Math.pow( multiple, 0.43 ) ) );
-							API.setSetting(
-								'stars', 'starbrightness',
-								7 + ( startBB - 8 ) / multiple );
-							API.setLatLong(
-								Math.min( 3, 2 * startLat, decl / 3 )
-							);
-							API.setSetting(
-								'planets', 'planetmag',
-								Math.min(
-									5,
-									startPlanetMag / multiple )
-							);
-							API.setViewQuaternion( targetQ );
+			this.starts = [ targetTime2 - 20 * day ];
+			this.goals = [ targetTime3 ];
 
-						},
-						[
-							smoother( 0, 4 ), //x => x,
-						]
-					);
-					zoomUpdater.addToChain( chain );
+		},
+		20000,
+		function ( vals ) {
 
-					// Sunset 1 - from above
-					chain.addStep( 0, function () {
+			API.setTime( vals[ 0 ] );
+			let decl = API.getRaDecl(
+				'sun', {}, 'saturn' ).decl;
+			API.setLatLong(
+				decl / 3,
+			);
+			API.setViewQuaternion( targetQ );
 
-						targetDate.setUTCFullYear( 2025 );
-						targetDate.setUTCMonth( 5 );
-						targetDate.setUTCDate( 22 );
-						let targetTime3 = targetDate.getTime();
-						let startLat2 = API.getSetting(
-							'location', 'latitude' );
-						//console.log( 'targetTime3 - targetTime2', targetTime3 - targetTime2 );
+		},
+		[ x => x ]
+	);
+	sunset2.addToChain( chain );
 
-						let sunset1 = new SmoothUpdate(
-							15000,
-							[ targetTime2 ],
-							[ targetTime3 ],
-							function ( vals ) {
+	const sunset3 = new ChainSection(
+		sunset2,
+		function () {
 
-								API.setTime( vals[ 0 ] );
-								let decl = API.getRaDecl(
-									'sun', {}, 'saturn' ).decl;
-								decl = decl >= 0 ? decl / 3 : - decl;
-								API.setLatLong(
-									Math.min( startLat2, Math.abs( decl ) ),
-								);
-								API.setViewQuaternion( targetQ );
+			this.starts = [ targetTime2 - 20 * day ];
+			this.goals = [ targetTime3 ];
 
-							},
-							[ x => x ]
-						);
-						sunset1.addToChain( chain );
+		},
+		20000,
+		function ( vals ) {
 
-						// Sunset 2 - follow the Sun
-						chain.addStep( 0, function () {
+			API.setTime( vals[ 0 ] );
+			let decl = API.getRaDecl(
+				'sun', {}, 'saturn' ).decl;
+			API.setLatLong(
+				decl >= 0 ?
+					- Math.min( startLat2, decl ) :
+					decl
+			);
+			API.setViewQuaternion( targetQ );
 
-							API.toggleLines();
+		},
+		[ x => x ]
+	);
+	sunset3.addToChain( chain );
 
-							let sunset2 = new SmoothUpdate(
-								20000,
-								[ targetTime2 - 20 * day ],
-								[ targetTime3 ],
-								function ( vals ) {
-
-									API.setTime( vals[ 0 ] );
-									let decl = API.getRaDecl(
-										'sun', {}, 'saturn' ).decl;
-									API.setLatLong(
-										decl / 3,
-									);
-									API.setViewQuaternion( targetQ );
-
-								},
-								[ x => x ]
-							);
-							sunset2.addToChain( chain );
-
-							chain.addStep( 0, function () {
-
-								//let startLat = API.getSetting(
-								//	'location', 'latitude' );
-								let sunset3 = new SmoothUpdate(
-									20000,
-									[ targetTime2 - 20 * day ],
-									[ targetTime3 ],
-									function ( vals ) {
-
-										API.setTime( vals[ 0 ] );
-										let decl = API.getRaDecl(
-											'sun', {}, 'saturn' ).decl;
-										API.setLatLong(
-											decl >= 0 ?
-												- Math.min( startLat2, decl ) :
-												decl
-										);
-										API.setViewQuaternion( targetQ );
-
-									},
-									[ x => x ]
-								);
-								sunset3.addToChain( chain );
-
-							} );
-
-						} );
-
-					} );
-
-				} );
-
-			} );
-
-		} );
-
-	} );
 	chain.addStep( 250, noop );
 
 	chain.run().then( console.log );
