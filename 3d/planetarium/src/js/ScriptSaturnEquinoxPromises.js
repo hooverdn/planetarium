@@ -323,7 +323,7 @@ Script.run = function () {
 	const targetDate = new Date();
 	let angle;
 	let startLat2;
-	let targetTime2, targetTime3;
+	let targetTime1, targetTime2, targetTime3;
 
 	const updater2 = new ChainSection(
 		updater,
@@ -387,7 +387,7 @@ Script.run = function () {
 			targetDate.setUTCFullYear( 2021 );
 			targetDate.setUTCMonth( 8 );
 			targetDate.setUTCDate( 1 );
-			let targetTime1 = targetDate.getTime();
+			targetTime1 = targetDate.getTime();
 			this.starts = [ now ];
 			this.goals = [ targetTime1 ];
 
@@ -402,12 +402,6 @@ Script.run = function () {
 		timeUpdater,
 		function () {
 
-			let targetDate = new Date();
-			targetDate.setUTCFullYear( 2021 );
-			targetDate.setUTCMonth( 8 );
-			targetDate.setUTCDate( 1 );
-			let targetTime1 = targetDate.getTime();
-
 			targetDate.setUTCFullYear( 2025 );
 			targetDate.setUTCMonth( 3 ); // May
 			targetDate.setUTCDate( 11 );
@@ -420,8 +414,6 @@ Script.run = function () {
 				'sun', {}, 'saturn' ).decl;
 			this.startZoom =
 				API.getSetting( 'view', 'zoom' );
-			// let startSunMag = API.getSetting(
-			// 	'planets', 'sunmoonmag' );
 			this.startPlanetMag = API.getSetting(
 				'planets', 'planetmag' );
 			this.startBB = API.getSetting(
