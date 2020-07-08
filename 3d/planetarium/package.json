@@ -56,6 +56,7 @@
   },
   "dependencies": {
     "canvas": "^2.6.1",
+    "ccapture.js": "^1.1.0",
     "marked": "^0.7.0",
     "numericjs": "^1.2.6",
     "quadprog": "^1.5.1"
