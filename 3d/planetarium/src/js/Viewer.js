@@ -61,11 +61,9 @@ class Viewer {
 
 	constructor( near, far, isMobile ) {
 
-		this.degreesPerPixel = ( isMobile ? 45 : 56 ) / 1000;
-		//this.degreesPerPixel = 55 / 1000;
+		//this.degreesPerPixel = ( isMobile ? 45 : 75 ) / 1000;
 
-
-		const fov = this.degreesPerPixel * window.innerHeight;
+		const fov = isMobile ? 45 * window.innerHeight / 1000 : 50;
 		const aspect = window.innerWidth / window.innerHeight;
 		this.camera = new PerspectiveCamera( fov, aspect, near, far );
 
