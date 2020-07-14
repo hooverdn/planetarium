@@ -27,13 +27,17 @@ import {
 	Vector3,
 	Quaternion,
 } from 'three';
+import { ssettings, } from './SSettings.js';
 
 import API from './API.js';
+import Utils from './Utils.js';
 
 const sec = 1000;
 const min = 60 * sec;
 const hour = 60 * min;
 const day = 24 * hour;
+
+const makeRecording = true;
 
 /**
  *  Sigmoid function [0, 1]-> [0, 1].
@@ -94,6 +98,8 @@ function doAfter( timeout, fn ) {
 
 }
 
+let render = undefined;
+
 class Chain {
 
 	constructor( stepList ) {
@@ -141,16 +147,33 @@ class Chain {
 		for ( let idx = 0; idx < this.stepList.length; idx ++ ) {
 
 			let step = this.stepList[ idx ];
-			await doAfter( step.timeout, step.fn );
+			await doAfter( makeRecording ? 1000 : 1000 / fps, function () {
+
+				step.fn();
+				render();
+
+				if ( makeRecording ) {
+
+					let url = canvas.toDataURL( 'image/png' );
+					elem.href = url;
+					elem.download = 'script-video-' + fps + 'fps-' +
+						Utils.intDigits( idx, 6 ) + '.png';
+					elem.click();
+
+				}
+
+			} );
 
 		}
+
+		console.log( 'Final number of steps: ', this.stepList.length );
 		return true;
 
 	}
 
 }
 
-const fps = 50;
+const fps = makeRecording ? 75 : 10;
 
 function noop() {}
 
@@ -209,6 +232,16 @@ class SmoothUpdate {
 
 }
 
+/**
+ *  Return a SmoothUpdate that does nothing for <code>timeSpan</code>
+ *  milliseconds.
+ */
+function pauseSteps( timeSpan ) {
+
+	return new SmoothUpdate( timeSpan, [], [], noop, [] );
+
+}
+
 class ChainSection extends SmoothUpdate {
 
 	constructor( prevSection, initializer, timeSpan, update, smoothers ) {
@@ -245,7 +278,16 @@ class Script {
 
 }
 
-Script.run = function () {
+let elem;
+let canvas;
+Script.run = function ( canvasIn, renderIn ) {
+
+	ssettings.scriptRunning = true;
+
+	render = renderIn;
+	elem = document.createElement( 'a' );
+	document.body.appendChild( elem );
+	canvas = canvasIn;
 
 	// const planetName = API.getHomePlanet();
 	const planetName = 'saturn';
@@ -263,22 +305,21 @@ Script.run = function () {
 	API.setSetting( 'location', 'float', true );
 	let latLong = {};
 
-	const chain = new Chain(
-		[
-			{ timeout: 0, fn: noop },
-			{ timeout: 2000, fn: () => {
+	const chain = new Chain( [] );
+	pauseSteps( 500 ).addToChain( chain );
+	chain.addStep(
+		0, () => {
 
-				API.setSetting( 'planets', 'sunmoonmag', 1 );
-				API.setDirectionTextVisible( false );
-				API.setHomePlanet( planetName );
-				API.getLatLongFromWorldZenith( node, latLong );
-				API.rotate( 0, 90, 0 );
+			API.setSetting( 'planets', 'sunmoonmag', 1 );
+			API.setDirectionTextVisible( false );
+			API.setHomePlanet( planetName );
+			API.getLatLongFromWorldZenith( node, latLong );
+			API.rotate( 0, 90, 0 );
 
-			} },
-		]
+		}
 	);
 
-	chain.addStep( 1000, noop );
+	pauseSteps( 500 ).addToChain( chain );
 
 	const updater = new ChainSection(
 		null,
@@ -288,7 +329,7 @@ Script.run = function () {
 			this.longGoal = latLong.longt;
 			if ( this.longGoal - this.longt > 180 ) this.longGoal -= 360;
 			if ( this.longGoal - this.longt < - 180 ) this.longGoal += 360;
-			this.maxAlt = 5.2;
+			this.maxAlt = 5.3;
 			this.starts =
 				[ API.getSetting( 'location', 'altitude' ),
 				  API.getSetting( 'location', 'latitude' ),
@@ -317,7 +358,7 @@ Script.run = function () {
 	);
 	updater.addToChain( chain );
 
-	chain.addStep( 100, noop );
+	pauseSteps( 100 ).addToChain( chain );
 	const cameraQ = new Quaternion();
 	const targetQ = new Quaternion();
 	const targetDate = new Date();
@@ -433,7 +474,7 @@ Script.run = function () {
 			let zoom = this.startZoom * multiple;
 			if ( zoom > 48.8 ) {
 
-				zoom = 47.8 + Math.pow( zoom - 47.8, 0.70 );
+				zoom = 47.8 + Math.pow( zoom - 47.8, 0.75 );
 
 			}
 			API.setSetting( 'view', 'zoom', zoom );
@@ -465,7 +506,7 @@ Script.run = function () {
 
 			targetDate.setUTCFullYear( 2025 );
 			targetDate.setUTCMonth( 5 );
-			targetDate.setUTCDate( 22 );
+			targetDate.setUTCDate( 10 );
 			targetTime3 = targetDate.getTime();
 			startLat2 = API.getSetting(
 				'location', 'latitude' );
@@ -473,7 +514,7 @@ Script.run = function () {
 			this.goals = [ targetTime3 ];
 
 		},
-		15000,
+		10000,
 		function ( vals ) {
 
 			API.setTime( vals[ 0 ] );
@@ -498,11 +539,11 @@ Script.run = function () {
 
 			API.toggleLines();
 
-			this.starts = [ targetTime2 - 20 * day ];
-			this.goals = [ targetTime3 ];
+			this.starts = [ targetTime2 - 15 * day ];
+			this.goals = [ targetTime3 + 8 * day ];
 
 		},
-		20000,
+		14000,
 		function ( vals ) {
 
 			API.setTime( vals[ 0 ] );
@@ -522,8 +563,8 @@ Script.run = function () {
 		sunset2,
 		function () {
 
-			this.starts = [ targetTime2 - 20 * day ];
-			this.goals = [ targetTime3 ];
+			this.starts = [ targetTime2 - 12 * day ];
+			this.goals = [ targetTime3 + 30 * day ];
 
 		},
 		20000,
@@ -535,7 +576,7 @@ Script.run = function () {
 			API.setLatLong(
 				decl >= 0 ?
 					- Math.min( startLat2, decl ) :
-					decl
+					decl / 1.3
 			);
 			API.setViewQuaternion( targetQ );
 
@@ -546,7 +587,8 @@ Script.run = function () {
 
 	chain.addStep( 250, noop );
 
-	chain.run().then( console.log );
+	chain.run().then( console.log )
+		.finally( () => ssettings.scriptRunning = false );
 
 };
 

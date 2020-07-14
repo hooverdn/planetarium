@@ -29,7 +29,7 @@ import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import Script from './Script.js';
-//import Script from './ScriptSaturnRingsSunset.js';
+//import Script from './ScriptSaturnEquinoxPromises.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -59,12 +59,12 @@ let controlElements =
 const pos = new THREE.Vector3();
 let isApple;
 let isAndroid;
-let isMobile;
+let isMobile = false;
 
 let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
-const tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
+let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -106,6 +106,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 	isMobile = isMobileIn;
 	isApple = isAppleIn;
 	isAndroid = isAndroidIn;
+	tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
 	DecoratedPlanet.loadTextures( function () {
 
@@ -313,15 +314,7 @@ function init2( window ) {
 
 	function render() {
 
-		// if ( scheduled === undefined ) {
-
-		// 	scheduled = setTimeout( function render2() {
-
-		// scheduled = undefined;
 		renderer.render( scene, viewer.camera );
-		// 	}, 250 );
-
-		// }
 
 	}
 
@@ -758,7 +751,9 @@ function init2( window ) {
 			break;
 
 		case 'KeyS':
-			Script.run();
+			Script.run(
+				renderer.domElement,
+				() => ( refresh(), render() ) );
 			break;
 
 		}

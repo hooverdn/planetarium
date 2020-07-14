@@ -391,6 +391,24 @@ Utils.clamp = function ( x, min, max ) {
 
 };
 
+let zeros100 =
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000' +
+	'0000000000';
+Utils.intDigits = function ( n, digits ) {
+
+	let str = zeros100 + n;
+	return str.substring( str.length - digits );
+
+};
+
 /*
  *  From
  *  https://stackoverflow.com/questions/27409074/converting-3d-position-to-2d-screen-position-r69

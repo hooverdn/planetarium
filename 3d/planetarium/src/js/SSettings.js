@@ -169,13 +169,21 @@ class SSettings {
 
 		this.updates[ section ][ item ] = true;
 
-		if ( ! this.callback ) {
+		if ( this.scriptRunning ) {
 
-			self = this;
-			this.callback = setTimeout(
-				() => self.fireListeners(),
-				1
-			);
+			this.fireListeners();
+
+		} else {
+
+			if ( ! this.callback ) {
+
+				self = this;
+				this.callback = setTimeout(
+					() => self.fireListeners(),
+					1
+				);
+
+			}
 
 		}
 
@@ -209,7 +217,11 @@ class SSettings {
 				if ( ! updates[ section ].hasOwnProperty( item ) )
 					continue;
 
-				let listeners = this.listeners[ section ][ item ];
+				let listeners =
+					this.listeners[ section ]
+						? this.listeners[ section ][ item ]
+						: undefined;
+
 				if ( listeners ) {
 
 					let val = this.get( section, item );
@@ -224,7 +236,7 @@ class SSettings {
 			}
 
 		}
-		if ( this.render ) this.render();
+		if ( ! this.scriptRunning && this.render ) this.render();
 
 	}
 
