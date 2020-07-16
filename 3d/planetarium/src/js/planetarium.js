@@ -753,7 +753,9 @@ function init2( window ) {
 		case 'KeyS':
 			Script.run(
 				renderer.domElement,
-				() => ( refresh(), render() ) );
+				() => ( refresh(), render() ),
+				scene,
+			);
 			break;
 
 		}

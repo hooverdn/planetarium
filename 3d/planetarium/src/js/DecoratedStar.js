@@ -59,6 +59,7 @@ class DecoratedStar extends Star {
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
 			side: FrontSide,
+			dithering: true,
 		} );
 
 		this.mesh = new Mesh( starGeom, material );
