@@ -559,6 +559,7 @@ function moon_getPosition( unixtime, pos ) {
 
 
 export {
+	AU,
 	Planet,
 	planetObjects,
 	j2000obliquity,

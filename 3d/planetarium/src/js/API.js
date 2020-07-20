@@ -492,6 +492,12 @@ class API {
 
 	}
 
+	static getWorldPosition( planetName, pos ) {
+
+		return planets[ planetName ].getWorldPosition( pos );
+
+	}
+
 	static getQuaternionToPoint( axis, upDir, wq ) {
 
 		return viewer.getQuaternionToWorldPosition( axis, upDir, wq );

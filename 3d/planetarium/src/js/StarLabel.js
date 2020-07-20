@@ -741,4 +741,5 @@ StarLabel.prototype.localizeVector = function () {
 
 
 export default StarLabel;
-export { createLabelPlane, planetColorCode, noConstellationColorCode };
+export { createLabelPlane, planetColorCode, noConstellationColorCode,
+		 getTextureData };

@@ -14187,3 +14187,109 @@ Takes two views to get orientation approx right.
 Orientation tilts with our ecliptic
 
 It seems to have been the double call to viewplanet that made things work.
+
+Fixed - something was done in wrong order.
+
+
+July 2/20
+
+Things I might do:
+- Equinox with promises.  Year as well?
+  - try 25 frames per second? Could I do all the timing with animation?
+- Something with point cloud.
+- Different colors on points? different sizes of points?
+  - based on color resp. opacity of rings at that point.
+- How could we make points swirl around, maybe have several layers of points?
+- Try an independent experiment.  Will point size range (lower bound)
+  be a problem for us?  Increase value of unit?
+
+If we did things as animation, we would like to divide things into
+sections where each progresses the state a different way.
+
+
+        function render() {
+
+            requestAnimationFrame(render);
+            renderer.render(scene, camera);
+        }
+
+We could render 25 frames a sec (to Canvas), save frames to a file and
+make into a video.
+That is, we advance time by 40ms for each frame rendered.
+No other rendering.
+
+
+July 3/2020
+
+If we did rings as points, we would want to light particles as
+spheres.
+If we can't actually model them as spheres, we would need to do it
+mathematically.  I think we would also need to model shadows of
+particles on each other, which would be complicated.  Maybe model
+scattering on rings as they are.
+
+The geometry gives a set of points and we can move them individually
+as in the spin/drift animations.
+
+
+July 5/20
+If I used promises to control it, would it be easier to render when I
+want?
+
+To film, what would do we want?
+- One step per frame (unless paused).
+- Updates that notify when the render has occurred, at which point we
+  can save the frame.
+
+Do smoothUpdate based on intended user time length of segment and
+updates per sec.
+Planetarium time just built in?
+Would like a way to relate planetarium time to user time.  And maybe
+change relative speeds as the segment progresses.
+Just print planetarium time elapsed in a segment?
+In the current case, we seem to have target times.
+
+Find a way to smooth out the "addStep" stuff.
+
+After that, about two days ?
+
+Chaining sections of chains.  In last or post step of one section,
+construct or initialize and add the next.
+
+Could we use promises to make the values for prev section not be
+evaluuated until that step?
+It would be a resolve for the last step, which should happen after all
+actions are completed.
+Could be done when the action of the next step starts.
+
+
+Shouldn't the chain take care of connecting segments?
+And maybe global values, used in several sections?
+
+
+July 16/20
+
+Stars still have some jitter in mercury video.  Is it real or a
+playback artifact?
+
+
+To pad frames to even:
+ffmpeg -r 30 -f image2 -s 1920x1080 -i script-video-75fps-%06d.png -vcodec libx264 -crf 15 -pix_fmt yuv444p mercury-animated-75-50-7.mp4 -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2"
+
+
+
+----------
+Changes related to scripts.
+Dither star colors to (hopefully) reduce jitter.
+Factor basic script stuff out into ScriptUtils.
+Pass scene to scripts so canvas can be captured in onAfterRender.
+Mmore dependable about render being done at time of capture?
+Add script for perhelion and sunset on mercury.
+
+
+July 18/20
+
+Colors of text?
+Can I package up write lines etc in the sprite?
+And the sizing and scaling?
+And maybe the right font size?

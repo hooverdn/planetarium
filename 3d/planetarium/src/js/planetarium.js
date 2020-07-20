@@ -28,8 +28,9 @@ import HtmlView from './HtmlView.js';
 import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
-import Script from './Script.js';
-//import Script from './ScriptSaturnEquinoxPromises.js';
+//import Script from './Script.js';
+import Script from './ScriptMercuryPerihelion.js';
+import TitlePage from './TitlePage.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -163,6 +164,9 @@ function init2( window ) {
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.gammaInput = true;
 	renderer.gammaOutput = true;
+	// so title page can render on top of planetarium
+	renderer.autoClear = false;
+	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
 	//renderer.shadowMap.enabled = true;
 	//renderer.shadowMap.type = THREE.BasicShadowMap;
@@ -314,7 +318,11 @@ function init2( window ) {
 
 	function render() {
 
+		renderer.clear();
 		renderer.render( scene, viewer.camera );
+		// render title page second so its contents to in front.
+		renderer.clearDepth();
+		titlePage.render();
 
 	}
 
@@ -413,6 +421,7 @@ function init2( window ) {
 
 		viewer.onWindowResize();
 		renderer.setSize( window.innerWidth, window.innerHeight );
+		titlePage.resize( window.innerWidth, window.innerHeight );
 
 		render();
 
@@ -755,6 +764,7 @@ function init2( window ) {
 				renderer.domElement,
 				() => ( refresh(), render() ),
 				scene,
+				titlePage,
 			);
 			break;
 
@@ -1019,7 +1029,11 @@ function init2( window ) {
 	ssettings.addListener( 'decoration', 'lines', function ( linesOn ) {
 
 		Bands.bands.setVisible( linesOn );
-		//render();
+
+	} );
+	ssettings.addListener( 'decoration', 'directions', function ( markersOn ) {
+
+		viewer.setDirectionTextVisible( markersOn );
 
 	} );
 	// ssettings.addListener( 'decoration', 'labels', render );
