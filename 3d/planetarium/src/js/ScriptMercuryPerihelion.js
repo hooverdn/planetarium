@@ -61,9 +61,10 @@ let months = [
 
 function getDateString( dateObj ) {
 
+	let date = dateObj.getUTCDate();
+	let dayStr = ( date < 10 ? '0' : '' ) + date;
 	return dateObj.getUTCFullYear() + ', ' +
-		months[ dateObj.getUTCMonth() ] + ' ' +
-		dateObj.getUTCDate();
+		months[ dateObj.getUTCMonth() ] + ' ' + dayStr;
 
 }
 
@@ -72,8 +73,10 @@ let worldPos = new Vector3();
 function distanceToSun() {
 
 	API.getWorldPosition( 'mercury', worldPos );
-	let str = '' + ( worldPos.length() * AU / 1000000 );
-	return str.substring( 0, 4 );
+	let rounded = Math.round( worldPos.length() * AU / 10000 ) / 100 + 0.0001;
+	let str = '' + rounded;
+
+	return str.substr( 0, 5 );
 
 }
 
@@ -84,11 +87,13 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	setCanvasRenderScene( canvasIn, renderIn, sceneIn );
 
 	let titleCanvas = document.createElement( 'canvas' );
-	titleCanvas.height = 120;
-	titleCanvas.width = 1800;
+	titleCanvas.height = 400;
+	titleCanvas.width = 2000;
 
 	let titleSprite = new CanvasSprite(
-		titleCanvas, - 0.95, 0.98, 'yellow', 90 );
+		titleCanvas, 0.0, - 0.58, 'hsl(195,0%,55%)', 80 );
+	titleSprite.setTextAlign( 'center' );
+	titleSprite.setCenter( 0.5, 1.0 );
 
 	titlePage.addCanvasSprite( titleSprite );
 
@@ -97,7 +102,10 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	textCanvas.width = 1300;
 
 	let textSprite = new CanvasSprite(
-		textCanvas, - 0.95, 0.84, 'lightblue', 70 );
+		textCanvas, 0.0, - 0.60, 'hsl(195,0%,55%)', 70 );
+	textSprite.setTextAlign( 'center' );
+	textSprite.setCenter( 0.5, 0.65 );
+
 	titlePage.addCanvasSprite( textSprite );
 
 	const planetName = 'mercury';
@@ -112,22 +120,25 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	const targetDate = new Date();
 	targetDate.setUTCFullYear( 2020 );
 	targetDate.setUTCMonth( 6 );
-	targetDate.setUTCDate( 19 );
+	targetDate.setUTCDate( 14 );
 	targetDate.setUTCHours( 0 );
 	targetDate.setUTCMinutes( 0 );
 	targetDate.setUTCSeconds( 0 );
 	let startTime = targetDate.getTime();
-	titleSprite.writeLine(
-		getDateString( targetDate ) +
-			', Millions of KM to Sun ' + distanceToSun() );
 
-	textSprite.writeLines(
-		[
-			'On Mercury, the stars move across',
-			'the sky at the same rate as',
-			'the planet turns \u2013 very slowly.'
-		]
-	);
+	let textStep = 0;
+	const titleStrArray = [
+		[ 'Mercury', 'Distance to Sun: ', ' million KM', 'Earth date: ' ],
+		[ '', '', ' \u00D7 10\u2076 KM', '' ]
+	];
+	let titleStrs = titleStrArray[ 0 ];
+
+	titleSprite.writeLines( [
+		titleStrs[ 0 ],
+		titleStrs[ 1 ] + distanceToSun() + titleStrs[ 2 ],
+		titleStrs[ 3 ] + getDateString( targetDate ),
+	] );
+
 	API.setTime( startTime ),
 
 	API.setSetting( 'planets', 'planetmag', 10 );
@@ -140,14 +151,12 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	const chain = new Chain( [] );
 	chain.addStep( 0, noop );
 
-	let textStep = 0;
-
 	const timeUpdater = new ChainSection(
 		null,
 		function () {
 
 			this.starts = [ startTime ];
-			this.goals = [ startTime + 30 * day ];
+			this.goals = [ startTime + 36 * day ];
 
 		},
 		54000,
@@ -156,102 +165,78 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			let time = vals[ 0 ];
 			API.setTime( time );
 			targetDate.setTime( time );
-			if ( textStep < 8 ) {
 
-				titleSprite.writeLine(
-					getDateString( targetDate ) +
-						', Millions of KM to Sun ' + distanceToSun() );
+			titleSprite.writeLines( [
+				titleStrs[ 0 ],
+				titleStrs[ 1 ] + distanceToSun() + titleStrs[ 2 ],
+				titleStrs[ 3 ] + getDateString( targetDate ),
+			] );
 
-			}
 			if ( textStep < 1 && targetDate.getUTCMonth() === 6 &&
-				 targetDate.getUTCDate() === 21 ) {
-
-				textStep = 1;
-				textSprite.advance();
-				textSprite.appendLines(
-					[
-						'Mercury\'s orbital motion makes',
-						'the Sun move even more slowly,',
-						'and the stars pass it by.',
-					]
-				);
-
-			} else if ( textStep < 2 && targetDate.getUTCMonth() === 6 &&
-				 targetDate.getUTCDate() === 24 ) {
-
-				textStep = 2;
-				textSprite.writeLines(
-					[
-						'As Mercury gets closer to the Sun,',
-						'it orbits the Sun faster. That makes',
-						'the Sun move slower yet \u2026',
-					]
-				);
-
-			} if ( textStep < 3 && targetDate.getUTCMonth() === 7 &&
-				   targetDate.getUTCDate() === 1 ) {
-
-				textStep = 3;
-				textSprite.advance();
-				textSprite.appendLines(
-					[
-						'\u2026 until, finally, the Sun',
-						'comes to a complete stop.',
-					]
-				);
-
-			} else if ( textStep < 4 && targetDate.getUTCMonth() === 7 &&
-				 targetDate.getUTCDate() === 3 ) {
-
-				textStep = 4;
-				textSprite.advance();
-				textSprite.appendLines(
-					[
-						'Then it backs up.',
-					]
-				);
-
-			} else if ( textStep < 5 && targetDate.getUTCMonth() === 7 &&
-				 targetDate.getUTCDate() === 10 ) {
-
-				textStep = 5;
-				textSprite.writeLines(
-					[
-						'As Mercury gets farther away,',
-						'the Sun stops moving backwards \u2026',
-					]
-				);
-
-			} else if ( textStep < 6 && targetDate.getUTCMonth() === 7 &&
-				 targetDate.getUTCDate() === 12 ) {
-
-				textStep = 6;
-				textSprite.advance();
-				textSprite.appendLines(
-					[
-						'\u2026 resumes moving forward \u2026',
-					]
-				);
-
-			} else if ( textStep < 7 && targetDate.getUTCMonth() === 7 &&
-				 targetDate.getUTCDate() === 15 ) {
-
-				textStep = 7;
-				textSprite.advance();
-				textSprite.appendLines(
-					[
-						'\u2026 and finally sets.',
-					]
-				);
-
-			} else if ( textStep < 8 && targetDate.getUTCMonth() === 7 &&
 				 targetDate.getUTCDate() === 16 ) {
 
-				textStep = 8;
-				titleSprite.clear();
-				textSprite.clear();
+				textStep ++;
+				textSprite.fadeToLines(
+					0, 0, 0.4 * day,
+					[
+						'', '',
+						'The closer Mercury is to the Sun,',
+						'the faster it goes around the Sun.',
+					]
+				);
+				titleSprite.startFade( 0, 0.4 * day, function () {
+
+					titleStrs = titleStrArray[ 1 ];
+					titleSprite.setFont( 'courier new' );
+					titleSprite.startFade( 1, 0.4 * day );
+
+				} );
+
+			} else if ( textStep < 2 && targetDate.getUTCMonth() === 6 &&
+				 targetDate.getUTCDate() === 19 ) {
+
+				textStep ++;
+				//textSprite.advance();
+				textSprite.fadeToLines(
+					0.4 * day, 0.4 * day, 0.4 * day,
+					[
+						'',
+						'The faster Mercury goes around ',
+						'the Sun, the slower the Sun moves',
+						'forward across Mercury\'s sky.',
+					]
+				);
+
+			} else if ( textStep < 3 && targetDate.getUTCMonth() === 6 &&
+				 targetDate.getUTCDate() === 22 ) {
+
+				textStep ++;
+				//textSprite.advance();
+				textSprite.fadeToLines(
+					0.4 * day, 0.4 * day, 0.4 * day,
+					[
+						'From where we are watching,',
+						'sunset will occur just before',
+						'and just after Mercury reaches',
+						'its closest point to the Sun.',
+					]
+				);
+
+			} else if ( textStep < 4 && targetDate.getUTCMonth() === 6 &&
+						targetDate.getUTCDate() === 25 ) {
+
+				textStep ++;
+				textSprite.startFade( 0, 0.5 * day );
+
+			} else if ( textStep < 5 && targetDate.getUTCMonth() === 7 &&
+				 targetDate.getUTCDate() === 16 ) {
+
+				textStep ++;
+				titleSprite.startFade( 0, 0.75 * day );//titleSprite.clear();
 
 			}
+			textSprite.stepFade();
+			titleSprite.stepFade();
 
 		},
 		[ x => x ],

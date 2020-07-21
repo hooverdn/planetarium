@@ -5,6 +5,7 @@ import {
 	SpriteMaterial,
 
 } from 'three';
+import { time } from './Time.js';
 
 class CanvasSprite {
 
@@ -28,6 +29,7 @@ class CanvasSprite {
 			{
 				alphaMap: this.texture,
 				transparent: true,
+				opacity: 1.0,
 				useScreenCoordinates: false,
 				color: color,
 			}
@@ -59,6 +61,25 @@ class CanvasSprite {
 
 		}
 		this.ctx.font = fontStr;
+
+	}
+
+	setFont( font ) {
+
+		this.font = font;
+		this._setCtxFont();
+
+	}
+
+	setCenter( x, y ) {
+
+		this._sprite.center.set( x, y );
+
+	}
+
+	setTextAlign( str ) {
+
+		this.ctx.textAlign = str;
 
 	}
 
@@ -103,7 +124,7 @@ class CanvasSprite {
 		if ( lineCt === undefined ) lineCt = 0.5;
 		this.vOffset += this.fontSize * lineCt;
 
-	};
+	}
 
 	clear( update ) {
 
@@ -128,16 +149,90 @@ class CanvasSprite {
 
 	appendLines( lines ) {
 
+		let textStart;
+		switch ( this.ctx.textAlign ) {
+
+		case 'left':
+			textStart = 0;
+			break;
+
+		case 'center':
+			textStart = this.canvas.width / 2;
+			break;
+
+		case 'right':
+			textStart = this.canvas.width; // ???
+			break;
+
+		default:
+			console.log( 'Illegal text align ' + this.ctx.textAlign );
+
+		}
 		for ( let idx = 0; idx < lines.length; idx ++ ) {
 
 			this.vOffset += this.fontSize * 1.125;
-			this.ctx.fillText( lines[ idx ], 0, this.vOffset );
+			this.ctx.fillText( lines[ idx ], textStart, this.vOffset );
 
 		}
 		this.canvasUpdated();
 
 	}
 
-}
+	fadeToLines( from, wait, to, lines ) {
 
+		let self = this;
+		let savedOpacity = this.sprite.material.opacity;
+		this.startFade( 0, from, function () {
+
+			self.startFade( 0, wait, function () {
+
+				self.writeLines( lines );
+				self.startFade( savedOpacity, to );
+
+			} );
+
+		} );
+
+	}
+
+	startFade( goalOpacity, millis, doAfter ) {
+
+		this.fadeStart = time.getTime();
+		this.goalOpacity = goalOpacity;
+		this.startOpacity = this.sprite.material.opacity;
+		this.fadeMillis = millis;
+		this.doAfter = doAfter;
+
+	}
+
+	stepFade() {
+
+		if ( this.fadeStart ) {
+
+			let lambda = ( time.getTime() - this.fadeStart ) / this.fadeMillis;
+			if ( this.fadeMillis > 0 && lambda <= 1.0 ) {
+
+				this.sprite.material.opacity =
+					( 1 - lambda ) * this.startOpacity +
+					lambda * this.goalOpacity;
+
+			} else {
+
+				this.sprite.material.opacity = this.goalOpacity;
+				this.fadeStart = undefined;
+				if ( this.doAfter ) {
+
+					let doAfter = this.doAfter;
+					this.doAfter = undefined;
+					doAfter();
+
+				}
+
+			}
+
+		}
+
+	}
+
+}
 export default CanvasSprite;
