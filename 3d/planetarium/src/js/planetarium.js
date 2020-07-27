@@ -28,8 +28,9 @@ import HtmlView from './HtmlView.js';
 import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
-//import Script from './Script.js';
-import Script from './ScriptMercuryPerihelion.js';
+import Script from './Script.js';
+//import Script from './ScriptSaturnEquinoxPromises.js';
+//import Script from './ScriptMercuryPerihelion.js';
 import TitlePage from './TitlePage.js';
 
 import Utils from './Utils.js';

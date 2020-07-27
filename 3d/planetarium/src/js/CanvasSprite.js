@@ -50,6 +50,8 @@ class CanvasSprite {
 			this.canvas.width / 2, this.canvas.height / 2, 1
 		);
 
+		this._sprite.onBeforeRender = this.stepFade.bind( this );
+
 	}
 
 	_setCtxFont() {
@@ -61,6 +63,12 @@ class CanvasSprite {
 
 		}
 		this.ctx.font = fontStr;
+
+	}
+
+	setColor( color ) {
+
+		this._sprite.material.color = color;
 
 	}
 
@@ -134,6 +142,49 @@ class CanvasSprite {
 
 	}
 
+	getAlignPos( align ) {
+
+		let textStart;
+
+		switch ( align ) {
+
+		case 'left':
+			textStart = 0;
+			break;
+
+		case 'center':
+			textStart = this.canvas.width / 2;
+			break;
+
+		case 'right':
+			textStart = this.canvas.width; // ???
+			break;
+
+		default:
+			console.log( 'Illegal text align ' + align );
+			// throw?
+			textStart = 0;
+
+		}
+
+		return textStart;
+
+	}
+
+	writeString( str, align, pos ) {
+
+		if ( ! str ) return;
+
+		align = align || this.ctx.textAlign;
+		pos = pos === undefined ? this.getAlignPos( align ) : pos;
+
+		let savedAlign = this.ctx.textAlign;
+		this.ctx.textAlign = align;
+		this.ctx.fillText( str, pos, this.vOffset );
+		this.ctx.textAlign = savedAlign;
+
+	}
+
 	writeLine( line ) {
 
 		this.writeLines( [ line ] );
@@ -149,29 +200,21 @@ class CanvasSprite {
 
 	appendLines( lines ) {
 
-		let textStart;
-		switch ( this.ctx.textAlign ) {
-
-		case 'left':
-			textStart = 0;
-			break;
-
-		case 'center':
-			textStart = this.canvas.width / 2;
-			break;
-
-		case 'right':
-			textStart = this.canvas.width; // ???
-			break;
-
-		default:
-			console.log( 'Illegal text align ' + this.ctx.textAlign );
-
-		}
 		for ( let idx = 0; idx < lines.length; idx ++ ) {
 
 			this.vOffset += this.fontSize * 1.125;
-			this.ctx.fillText( lines[ idx ], textStart, this.vOffset );
+			let str = lines[ idx ];
+			if ( typeof str === 'string' ) {
+
+				this.writeString( str );
+
+			} else {
+
+				this.writeString( str[ 0 ], 'left' );
+				this.writeString( str[ 1 ], 'center' );
+				this.writeString( str[ 2 ], 'right' );
+
+			}
 
 		}
 		this.canvasUpdated();
@@ -195,6 +238,29 @@ class CanvasSprite {
 
 	}
 
+	fadeInOutLines( to, wait, from, lines ) {
+
+		let self = this;
+		this.sprite.material.opacity = 0;
+		this.writeLines( lines );
+		this.startFade( 1, to, function () {
+
+			self.startFade( 1, wait, function () {
+
+				self.startFade( 0, from );
+
+			} );
+
+		} );
+
+	}
+
+	setOpacity( opacity ) {
+
+		this.sprite.material.opacity = opacity;
+
+	}
+
 	startFade( goalOpacity, millis, doAfter ) {
 
 		this.fadeStart = time.getTime();
@@ -210,6 +276,7 @@ class CanvasSprite {
 		if ( this.fadeStart ) {
 
 			let lambda = ( time.getTime() - this.fadeStart ) / this.fadeMillis;
+
 			if ( this.fadeMillis > 0 && lambda <= 1.0 ) {
 
 				this.sprite.material.opacity =

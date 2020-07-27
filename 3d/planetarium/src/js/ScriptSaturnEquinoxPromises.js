@@ -23,31 +23,103 @@
  */
 
 import {
+	Color,
+	Quaternion,
 	Spherical,
 	Vector3,
-	Quaternion,
 } from 'three';
 import { ssettings, } from './SSettings.js';
+import { time, } from './Time.js';
 import {
 	Chain,
 	smoother,
 	pauseSteps, noop,
 	ChainSection,
-	setCanvasAndRender,
+	setCanvasRenderScene,
 	day,
+	getTimeString,
 } from './ScriptUtils.js';
 
+import CanvasSprite from './CanvasSprite.js';
+
 import API from './API.js';
+
+function roundLat( lat ) {
+
+	const eps = 0.0000001;
+	lat = Math.round( lat * 1000 ) / 1000;
+	lat += eps;
+	let latStr = lat >= 0 ? ' ' + lat : '' + lat;
+	if ( Math.abs( lat ) < 10 ) latStr = ' ' + latStr;
+	latStr = latStr.substr( 0, 6 );
+
+	return latStr + '\u00b0';
+
+}
+
+function getLatitude() {
+
+	let lat = API.getSetting( 'location', 'latitude' );
+	return roundLat( lat );
+
+}
+
+function getSunLatitude() {
+
+	let decl = API.getRaDecl( 'sun', {}, 'saturn' ).decl;
+	return roundLat( decl );
+
+}
 
 class Script {
 
 }
 
-Script.run = function ( canvasIn, renderIn ) {
+Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	ssettings.scriptRunning = true;
 
-	setCanvasAndRender( canvasIn, renderIn );
+	setCanvasRenderScene( canvasIn, renderIn, titlePage.scene );
+
+	let titleCanvas = document.createElement( 'canvas' );
+	titleCanvas.height = 400;
+	titleCanvas.width = 1000;
+
+	let titleSprite = new CanvasSprite(
+		titleCanvas, 0.64, - 0.46, 'hsl(195,0%,65%)', 85 );
+	titleSprite.setCenter( 0.59, 1.0 );
+
+	let textCanvas = document.createElement( 'canvas' );
+	textCanvas.height = 500;
+	textCanvas.width = 700;
+
+	let textSprite = new CanvasSprite(
+		textCanvas, 0.64, - 0.60, 'hsl(195,0%,15%)', 80 );
+	textSprite.setCenter( 0.40, 1.0 );
+	//textSprite.setFont( 'courier new' );
+
+	titlePage.addCanvasSprite( titleSprite );
+	titlePage.addCanvasSprite( textSprite );
+
+	let firstTimeWriteText = true;
+	function writeText() {
+
+		if ( firstTimeWriteText ) {
+
+			firstTimeWriteText = false;
+			textSprite.setOpacity( 0 );
+			textSprite.startFade( 1, 20 * day );
+
+		}
+		textSprite.writeLines(
+			[
+				getTimeString( time.getTime() ),
+				[ 'Our Latitude:', '', getLatitude() ],
+				[ 'Sun Latitude:', '', getSunLatitude() ],
+			]
+		);
+
+	}
 
 	// const planetName = API.getHomePlanet();
 	const planetName = 'saturn';
@@ -55,7 +127,7 @@ Script.run = function ( canvasIn, renderIn ) {
 	API.setSetting( 'stars', 'starbrightness', 18 );
 	API.osControls( false );
 	API.realTime();
-	API.toggleTimeStopped();
+	//API.toggleTimeStopped();
 
 	let node = new Vector3();
 	API.findAscendingNode( planetName, undefined, node );
@@ -65,8 +137,15 @@ Script.run = function ( canvasIn, renderIn ) {
 	API.setSetting( 'location', 'float', true );
 	let latLong = {};
 
+	titleSprite.writeLines( [[ '', '', 'Earth' ]] );
+
 	const chain = new Chain( [] );
+	chain.addStep(
+		0,
+		() => titleSprite.fadeToLines( 600, 0, 600, [[ '', '', 'Saturn' ]] )
+	);
 	pauseSteps( 500 ).addToChain( chain );
+
 	chain.addStep(
 		0, () => {
 
@@ -79,7 +158,9 @@ Script.run = function ( canvasIn, renderIn ) {
 		}
 	);
 
-	pauseSteps( 500 ).addToChain( chain );
+	pauseSteps( 1200 ).addToChain( chain );
+
+	chain.addStep( 0, () => titleSprite.fadeToLines( 600, 0, 0, [] ) );
 
 	const updater = new ChainSection(
 		null,
@@ -107,6 +188,7 @@ Script.run = function ( canvasIn, renderIn ) {
 			API.setLatLong( altLat[ 1 ], altLat[ 2 ] );
 			//API.setSetting( 'view', 'elevation', altLat[ 3 ] );
 			API.rotate( altLat[ 3 ] );
+			noop(); // update time
 
 		},
 		[
@@ -180,6 +262,7 @@ Script.run = function ( canvasIn, renderIn ) {
 	);
 	updater2.addToChain( chain );
 
+	let firstTime = true;
 	const timeUpdater = new ChainSection(
 		updater2,
 		function () {
@@ -192,9 +275,26 @@ Script.run = function ( canvasIn, renderIn ) {
 			this.starts = [ now ];
 			this.goals = [ targetTime1 ];
 
+			firstTime = true;
+
 		},
 		2000,
-		vals => API.setTime( vals[ 0 ] ),
+		function ( vals ) {
+
+			API.setTime( vals[ 0 ] );
+			if ( firstTime ) {
+
+				firstTime = false;
+				titleSprite.setColor( new Color( 'hsl(195,0%,20%)' ) );
+				titleSprite.fadeInOutLines(
+					40 * day, 80 * day, 80 * day,
+					[[ '', '', 'The Descending Node' ]]
+				 );
+
+			}
+			writeText();
+
+		},
 		[ smoother( - 4, 0 ) ]
 	);
 	timeUpdater.addToChain( chain );
@@ -221,6 +321,8 @@ Script.run = function ( canvasIn, renderIn ) {
 				'stars', 'starbrightness' );
 			this.startLat = API.getSetting(
 				'location', 'latitude' );
+
+			firstTime = true;
 
 		},
 		12000,
@@ -252,6 +354,18 @@ Script.run = function ( canvasIn, renderIn ) {
 			);
 			API.setViewQuaternion( targetQ );
 
+			if ( firstTime ) {
+
+				firstTime = false;
+				titleSprite.setColor( new Color( 'hsl(195,0%,25%)' ) );
+				titleSprite.fadeInOutLines(
+					40 * day, 4 * 320 * day, 80 * day,
+					[[ '', '', 'The Approach' ]]
+				 );
+
+			}
+			writeText();
+
 		},
 		[
 			smoother( 0, 4 ), //x => x,
@@ -273,6 +387,8 @@ Script.run = function ( canvasIn, renderIn ) {
 			this.starts = [ targetTime2 ];
 			this.goals = [ targetTime3 ];
 
+			firstTime = true;
+
 		},
 		10000,
 		function ( vals ) {
@@ -285,6 +401,16 @@ Script.run = function ( canvasIn, renderIn ) {
 				Math.min( startLat2, Math.abs( decl ) ),
 			);
 			API.setViewQuaternion( targetQ );
+
+			if ( firstTime ) {
+
+				firstTime = false;
+				titleSprite.fadeInOutLines(
+					20 * day, 30 * day, 20 * day,
+					[[ '', '', '1. Sunset From Above' ]] );
+
+			}
+			writeText();
 
 		},
 		[ x => x ]
@@ -302,6 +428,8 @@ Script.run = function ( canvasIn, renderIn ) {
 			this.starts = [ targetTime2 - 15 * day ];
 			this.goals = [ targetTime3 + 8 * day ];
 
+			firstTime = true;
+
 		},
 		14000,
 		function ( vals ) {
@@ -314,17 +442,31 @@ Script.run = function ( canvasIn, renderIn ) {
 			);
 			API.setViewQuaternion( targetQ );
 
+			if ( firstTime ) {
+
+				firstTime = false;
+				titleSprite.fadeInOutLines(
+					20 * day, 30 * day, 30 * day,
+					[[ '', '', '2. Falling Through' ]]
+				);
+
+			}
+			writeText();
+
 		},
 		[ x => x ]
 	);
 	sunset2.addToChain( chain );
 
+	let fading3 = false;
 	const sunset3 = new ChainSection(
 		sunset2,
 		function () {
 
 			this.starts = [ targetTime2 - 12 * day ];
 			this.goals = [ targetTime3 + 30 * day ];
+
+			firstTime = true;
 
 		},
 		20000,
@@ -339,6 +481,23 @@ Script.run = function ( canvasIn, renderIn ) {
 					decl / 1.3
 			);
 			API.setViewQuaternion( targetQ );
+
+			if ( firstTime ) {
+
+				firstTime = false;
+				titleSprite.fadeInOutLines(
+					20 * day, 40 * day, 30 * day,
+					[[ '', '', '3. Sunrise From Below' ]] );
+
+			}
+			writeText();
+
+			if ( vals[ 0 ] >= this.goals - 30 * day && ! fading3 ) {
+
+				fading3 = true;
+				textSprite.startFade( 0, 30 * day );
+
+			}
 
 		},
 		[ x => x ]

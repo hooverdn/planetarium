@@ -22,6 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { time } from './Time.js';
 import Utils from './Utils.js';
 
 const sec = 1000;
@@ -42,6 +43,41 @@ function setCanvasRenderScene( canvasIn, renderIn, sceneIn ) {
 	canvas = canvasIn;
 	render = renderIn;
 	scene = sceneIn;
+
+}
+
+
+let months = [
+	'Jan.',
+	'Feb.',
+	'Mar.',
+	'Apr.',
+	'May',
+	'June',
+	'July',
+	'Aug.',
+	'Sept.',
+	'Oct.',
+	'Nov.',
+	'Dec.'
+];
+
+function getDateString( dateObj ) {
+
+	let date = dateObj.getUTCDate();
+	let dayStr = ( date < 10 ? '0' : '' ) + date + ' ';
+	return [ dateObj.getUTCFullYear(),
+			 months[ dateObj.getUTCMonth() ],
+			 dayStr ];
+
+}
+
+const timeDateObj = new Date();
+function getTimeString( timeval ) {
+
+	timeDateObj.setTime( timeval );
+
+	return getDateString( timeDateObj );
 
 }
 
@@ -186,7 +222,11 @@ class Chain {
 
 const fps = makeRecording ? 75 : 10;
 
-function noop() {}
+function noop() {
+
+	time.incrementTime( { millis: 1000 / fps } );
+
+}
 
 class SmoothUpdate {
 
@@ -293,4 +333,6 @@ export {
 	ChainSection,
 	setCanvasRenderScene,
 	sec, min, hour, day,
+	getDateString,
+	getTimeString,
 };

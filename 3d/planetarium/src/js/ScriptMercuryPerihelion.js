@@ -33,6 +33,7 @@ import {
 	noop,
 	setCanvasRenderScene,
 	day,
+	getDateString,
 } from './ScriptUtils.js';
 
 import CanvasSprite from './CanvasSprite.js';
@@ -41,30 +42,6 @@ import API from './API.js';
 import { AU } from './Planet.js';
 
 class Script {
-
-}
-
-let months = [
-	'Jan.',
-	'Feb.',
-	'Mar.',
-	'Apr.',
-	'May',
-	'June',
-	'July',
-	'Aug.',
-	'Sept.',
-	'Oct.',
-	'Nov.',
-	'Dec.'
-];
-
-function getDateString( dateObj ) {
-
-	let date = dateObj.getUTCDate();
-	let dayStr = ( date < 10 ? '0' : '' ) + date;
-	return dateObj.getUTCFullYear() + ', ' +
-		months[ dateObj.getUTCMonth() ] + ' ' + dayStr;
 
 }
 
@@ -84,7 +61,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	ssettings.scriptRunning = true;
 
-	setCanvasRenderScene( canvasIn, renderIn, sceneIn );
+	setCanvasRenderScene( canvasIn, renderIn, titlePage.scene );
 
 	let titleCanvas = document.createElement( 'canvas' );
 	titleCanvas.height = 400;
@@ -92,7 +69,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	let titleSprite = new CanvasSprite(
 		titleCanvas, 0.0, - 0.58, 'hsl(195,0%,55%)', 80 );
-	titleSprite.setTextAlign( 'center' );
 	titleSprite.setCenter( 0.5, 1.0 );
 
 	titlePage.addCanvasSprite( titleSprite );
@@ -103,8 +79,8 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	let textSprite = new CanvasSprite(
 		textCanvas, 0.0, - 0.60, 'hsl(195,0%,55%)', 70 );
-	textSprite.setTextAlign( 'center' );
 	textSprite.setCenter( 0.5, 0.65 );
+	textSprite.setTextAlign( 'center' );
 
 	titlePage.addCanvasSprite( textSprite );
 
@@ -129,16 +105,32 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	let textStep = 0;
 	const titleStrArray = [
 		[ 'Mercury', 'Distance to Sun: ', ' million KM', 'Earth date: ' ],
-		[ '', '', ' \u00D7 10\u2076 KM', '' ]
+		[ '', '', ' \u00D7 10\u2076 KM' ]
 	];
 	let titleStrs = titleStrArray[ 0 ];
+	function writeTitle() {
 
-	titleSprite.writeLines( [
-		titleStrs[ 0 ],
-		titleStrs[ 1 ] + distanceToSun() + titleStrs[ 2 ],
-		titleStrs[ 3 ] + getDateString( targetDate ),
-	] );
+		let dateString = getDateString( targetDate );
+		if ( textStep === 0 ) {
 
+			titleSprite.writeLines( [
+				[ '', titleStrs[ 0 ], '' ],
+				[ '', titleStrs[ 1 ] + distanceToSun() + titleStrs[ 2 ] ],
+				[ '', titleStrs[ 3 ] + dateString.join( ' ' ) ]
+			] );
+
+		} else {
+
+			titleSprite.writeLines( [
+				'',
+				[ '', distanceToSun() + ' \u00D7 10\u2076 KM' ],
+				[ '', dateString.join( ' ' ) ],
+			] );
+
+		}
+
+	}
+	writeTitle();
 	API.setTime( startTime ),
 
 	API.setSetting( 'planets', 'planetmag', 10 );
@@ -166,16 +158,11 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			API.setTime( time );
 			targetDate.setTime( time );
 
-			titleSprite.writeLines( [
-				titleStrs[ 0 ],
-				titleStrs[ 1 ] + distanceToSun() + titleStrs[ 2 ],
-				titleStrs[ 3 ] + getDateString( targetDate ),
-			] );
+			writeTitle();
 
 			if ( textStep < 1 && targetDate.getUTCMonth() === 6 &&
 				 targetDate.getUTCDate() === 16 ) {
 
-				textStep ++;
 				textSprite.fadeToLines(
 					0, 0, 0.4 * day,
 					[
@@ -186,6 +173,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				);
 				titleSprite.startFade( 0, 0.4 * day, function () {
 
+					textStep ++;
 					titleStrs = titleStrArray[ 1 ];
 					titleSprite.setFont( 'courier new' );
 					titleSprite.startFade( 1, 0.4 * day );
@@ -235,8 +223,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				titleSprite.startFade( 0, 0.75 * day );//titleSprite.clear();
 
 			}
-			textSprite.stepFade();
-			titleSprite.stepFade();
 
 		},
 		[ x => x ],

@@ -166,7 +166,7 @@ Time.prototype.incrementTime = function () {
 		const hours = timeMod.hours || 0;
 		const minutes = timeMod.minutes || 0;
 		const seconds = timeMod.seconds || 0;
-		const millis = timeMod.millis || 0;
+		let millis = timeMod.millis || 0;
 
 		if ( ! ( years || months || days ||
 				 hours || minutes || seconds || millis ) ) {

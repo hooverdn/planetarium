@@ -14293,3 +14293,30 @@ Colors of text?
 Can I package up write lines etc in the sprite?
 And the sizing and scaling?
 And maybe the right font size?
+
+
+July 20/20
+
+Could use onbefore/after render to do fades.
+
+
+July 21/20
+
+Youtube custom url.
+
+New mercury video.
+https://youtu.be/UW_yRaOvqBg
+
+
+July 22/20
+
+What to do now?
+
+See about iOS, at least for tablets?
+Get Saturn to work again, merge, deploy.
+Annotated Saturn.
+Versions with labels?
+
+Save and restore settings.
+
+Need full set of settings for scripts?
