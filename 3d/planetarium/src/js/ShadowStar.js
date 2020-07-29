@@ -325,7 +325,7 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 		let f = sumInvDistanceFn(
 			this, xVtr, yVtr, this.radius, radius,
-			[ ConstellationLabel.labels, onscreen/*, nearbyStars*/ ],
+			[ /*ConstellationLabel.labels,*/ onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
 			( ( entity, line ) => entity.getAxis( zoom, line ) ),
 			( entity => entity.getRadius( zoom ) ),

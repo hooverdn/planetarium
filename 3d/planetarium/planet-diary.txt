@@ -14320,3 +14320,25 @@ Versions with labels?
 Save and restore settings.
 
 Need full set of settings for scripts?
+
+
+July 26/20
+
+Make an "animations" page with all our animations, including
+unpolished and near-dublicates.  Link to that from YT.
+
+Annotated Mercury with let time at the beginning - issue is enough
+time to see initial titles before switch to condensed form.
+Saturn with better timing on titles and maybe end of zoom smoothed
+out.
+
+Dance of planets?
+Earth/Moon from Mars?
+
+
+July 28/20
+
+Lazy year on Saturn and Uranus.
+On weekend.
+
+Need to rewrite shader materials to use current version of three.js.
