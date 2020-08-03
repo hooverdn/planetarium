@@ -81,7 +81,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	titleSprite.appendLines(
 		[
 			'',
-			'We sit above the north pole',
+			'We just sit above the north pole',
 			'and spend a year watching.'
 		]
 	);
@@ -91,7 +91,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	textCanvas.width = 1300;
 
 	let textSprite = new CanvasSprite(
-		textCanvas, - 0.94, - 1.84, 'hsl(195,0%,55%)', 70 );
+		textCanvas, - 0.94, - 1.84, 'hsl(195,0%,40%)', 70 );
 	textSprite.setCenter( 0.0, 0.0 );
 	textSprite.setTextAlign( 'left' );
 
@@ -100,7 +100,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.setSetting( 'planets', 'planetmag', 10 );
 	API.setSetting( 'planets', 'sunmoonmag', 1 );
 	API.setSetting( 'planets', 'sunbrightness', 3 );
-	API.setSetting( 'stars', 'starbrightness', 20 );
+	API.setSetting( 'stars', 'starbrightness', 30 );
 	API.setSetting( 'decoration', 'lines', false );
 	API.setSetting( 'decoration', 'directions', false );
 
@@ -124,20 +124,24 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	API.setTime( startTime );
 
+	const chain = new Chain( [] );
 
-	fadeSprite.startFade( 1, 2000, function () {
+	textSprite.clear();
+	textSprite.setOpacity( 0.0 );
 
-		textSprite.clear();
-		textSprite.startFade( 0, 0 );
-		// textSprite.writeLines( [
-		// 	'Sorry for beating this ring thing to death,',
-		// 	'but this will be short and, possibly, amusing.',
-		// ] );
-		titleSprite.startFade( 0, 2000, function () {
+	// This first fade just means "hold for two seconds
+	// before fading out".
+	chain.addStep( 0, function () {
 
-			fadeSprite.startFade( 0, 4000 );
-			titleSprite.fadeInOutLines(
-				2000, 2000, 4000, [ 'Saturn' ] );
+		fadeSprite.startFade( 1, 2000, true, function () {
+
+			titleSprite.startFade( 0, 2000, true, function () {
+
+				fadeSprite.startFade( 0, 2000, true );
+				titleSprite.fadeInOutLines(
+					2000, 2000, 2000, [ 'Saturn' ], true );
+
+			} );
 
 		} );
 
@@ -151,16 +155,14 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			dateObj.setTime( dateTime );
 			let dateStr = dateObj.getUTCFullYear() + ' ' +
 				months[ dateObj.getUTCMonth() ];
-			textSprite.writeLine( dateStr );
-			console.log( dateStr );
+			textSprite.writeLines( [ 'Earth Date:  ', dateStr ] );
 
 		};
 
 	}();
 
 	let textStep = 0;
-	const chain = new Chain( [] );
-	pauseSteps( 14000 ).addToChain( chain );
+	pauseSteps( 5000 ).addToChain( chain );
 
 	const saturnUpdater = new ChainSection(
 		null,
@@ -180,7 +182,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			// should fade this in initially
 			if ( textStep < 1 ) {
 
-				textSprite.startFade( 1, 1 * year );
+				textSprite.startFade( 1, 1000, true );
 				textStep ++;
 
 			} else if ( textStep < 2 && time + 2 * year > this.goals[ 0 ] ) {
@@ -206,22 +208,23 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			API.setLatLong( 90, 0 );
 			API.setAltitude( 4.6 );
 			API.rotate( - 90, 0, 0 );
-			textSprite.clear();
 
-			fadeSprite.startFade( 1, 2000, function () {
+			fadeSprite.startFade( 1, 2000, true, function () {
 
 				textSprite.clear();
 				textSprite.startFade( 0, 0 );
-				fadeSprite.startFade( 0, 4000 );
-				titleSprite.fadeInOutLines( 2000, 2000, 4000, [ 'Uranus' ] );
+				fadeSprite.startFade( 0, 4000, true );
+				titleSprite.fadeInOutLines(
+					2000, 2000, 2000, [ 'Uranus' ], true );
 
 			} );
 
 		}
 	);
 
-	pauseSteps( 12000 ).addToChain( chain );
-	chain.addStep( 0, () => textSprite.startFade( 1, 8 * year ) );
+	pauseSteps( 4000 ).addToChain( chain );
+	//chain.addStep(
+	//	0, () => textSprite.startFade( 1, 1000, true ) );
 
 	let uranusUpdater = new ChainSection(
 		null,
@@ -242,7 +245,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			// should fade this in initially
 			if ( textStep < 1 ) {
 
-				textSprite.startFade( 1, 4 * year );
+				textSprite.startFade( 1, 1000, true );
 				textStep ++;
 
 			} else if ( textStep < 2 && time + 8 * year > this.goals[ 0 ] ) {
