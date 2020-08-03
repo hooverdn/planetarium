@@ -79,6 +79,13 @@ class CanvasSprite {
 
 	}
 
+	setFontSize( fontSize ) {
+
+		this.fontSize = fontSize;
+		this._setCtxFont();
+
+	}
+
 	setCenter( x, y ) {
 
 		this._sprite.center.set( x, y );
@@ -124,6 +131,23 @@ class CanvasSprite {
 
 		this._sprite.position.x = this.xRelPos * width / 2;
 		this._sprite.position.y = this.yRelPos * height / 2;
+
+	}
+
+	setDepth( z ) {
+
+		this._sprite.position.z = z;
+
+	}
+
+	fill( color, x, y, width, height ) {
+
+		this.ctx.save();
+
+		this.ctx.fillStyle = color;
+		this.ctx.fillRect( x, y, width, height );
+
+		this.ctx.restore();
 
 	}
 

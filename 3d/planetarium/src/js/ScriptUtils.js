@@ -29,6 +29,7 @@ const sec = 1000;
 const min = 60 * sec;
 const hour = 60 * min;
 const day = 24 * hour;
+const year = 365.2425 * day;
 
 const makeRecording = false;
 let canvas;
@@ -332,7 +333,8 @@ export {
 	pauseSteps, noop,
 	ChainSection,
 	setCanvasRenderScene,
-	sec, min, hour, day,
+	sec, min, hour, day, year,
+	months,
 	getDateString,
 	getTimeString,
 };

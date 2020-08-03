@@ -148,6 +148,12 @@ class API {
 
 	}
 
+	static setFloat( floatOn ) {
+
+		ssettings.set( 'location', 'float', floatOn );
+
+	}
+
 	static toggleFloat() {
 
 		let floatOn = ! ssettings.get( 'location', 'float' );

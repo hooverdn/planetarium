@@ -4,8 +4,6 @@ import {
 	OrthographicCamera,
 } from 'three';
 
-import CanvasSprite from './CanvasSprite.js';
-
 
 class TitlePage {
 
