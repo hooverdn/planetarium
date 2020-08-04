@@ -6,6 +6,7 @@ import {
 
 } from 'three';
 import { time } from './Time.js';
+import { realTime } from './ScriptUtils.js';
 
 class CanvasSprite {
 
@@ -293,7 +294,7 @@ class CanvasSprite {
 			rtFade = undefined;
 
 		}
-		this.fadeStart = rtFade ? Date.now() : time.getTime();
+		this.fadeStart = rtFade ? realTime() : time.getTime();
 		this.rtFade = rtFade;
 		this.goalOpacity = goalOpacity;
 		this.startOpacity = this.sprite.material.opacity;
@@ -304,9 +305,9 @@ class CanvasSprite {
 
 	stepFade() {
 
-		if ( this.fadeStart ) {
+		if ( this.fadeStart !== undefined ) {
 
-			let now = this.rtFade ? Date.now() : time.getTime();
+			let now = this.rtFade ? realTime() : time.getTime();
 			let lambda = ( now - this.fadeStart ) / this.fadeMillis;
 
 			if ( this.fadeMillis > 0 && lambda <= 1.0 ) {
