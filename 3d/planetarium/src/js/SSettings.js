@@ -169,23 +169,31 @@ class SSettings {
 
 		this.updates[ section ][ item ] = true;
 
-		if ( this.scriptRunning ) {
+		// Firing listeners in a callback makes Chrome (and other
+		// webkit?)  "sticky" when dragging, so just fire the
+		// listeners (or actually listener).
+		// Is there a better way to group updates?
+		// An object set, perhaps.
+		this.fireListeners();
 
-			this.fireListeners();
+		// if ( this.scriptRunning ) {
 
-		} else {
+		// 	this.fireListeners();
 
-			if ( ! this.callback ) {
+		// } else {
 
-				self = this;
-				this.callback = setTimeout(
-					() => self.fireListeners(),
-					1
-				);
+		// 	if ( ! this.callback ) {
 
-			}
+		// 		self = this;
 
-		}
+		// 		this.callback = setTimeout(
+		// 			() => self.fireListeners(),
+		// 			1
+		// 		);
+
+		// 	}
+
+		// }
 
 	}
 
@@ -200,12 +208,12 @@ class SSettings {
 	 */
 	fireListeners() {
 
-		if ( this.callback ) {
+		// if ( this.callback ) {
 
-			clearTimeout( this.callback );
-			this.callback = null;
+		// 	clearTimeout( this.callback );
+		// 	this.callback = null;
 
-		}
+		// }
 		let updates = this.updates;
 		this.updates = {};
 		for ( let section in updates ) {

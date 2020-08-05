@@ -189,7 +189,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 	        float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
     	    // unless planet and sun are in the same direction, there can't be any eclipse.
-        	if ( t < 0.0 ) return 0.0;
+        	if ( t <= 0.0 ) return 0.0;
 
 			planetCenter = t * planetCenter;
 			planetRadius *= t;
@@ -199,7 +199,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 		    eclipsed += overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
 		}
 	}
-	return eclipsed;
+	return clamp( eclipsed, 0.0, 1.0 );
 
 }
 #endif  // NUM_SHADOW_PLANETS > 0
@@ -253,7 +253,7 @@ float getDiskComScalar( float r0 ) {
 
 }
 
-float proportionAndComAboveHorizon(
+float proportionAboveHorizonAndCom(
     const in float c,
     const in vec3 normal,
     const in vec3 sunCenter,
@@ -273,7 +273,7 @@ float proportionAndComAboveHorizon(
     float comScalar = getDiskComScalar( cos_alpha );
 
     com += normal * radius * comScalar;
-    return proportion;
+    return clamp( proportion, 0.0, 1.0 );
 
 }
 
@@ -353,7 +353,7 @@ IncidentLight directLight;
 		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
         pointLight.color *= lightFraction / brightnessFactor;
 
-        proportion = proportionAndComAboveHorizon(
+        proportion = proportionAboveHorizonAndCom(
             dot( geometry.normal, geometry.position ),
             geometry.normal,
             pointLight.position,

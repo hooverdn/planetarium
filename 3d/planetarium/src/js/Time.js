@@ -69,6 +69,7 @@ class Time {
 			this.baseTime += this.rate * ( Date.now() - this.clockStarted );
 			this.currentTime = this.baseTime;
 			ssettings.set( 'time', 'stopped', true );
+			ssettings.set( 'time', 'realtime', false );
 			ssettings.set( 'time', 'timeset', this.currentTime );
 
 		}

@@ -82,6 +82,7 @@ function getTimeString( timeval ) {
 
 }
 
+
 /**
  *  Sigmoid function [0, 1]-> [0, 1].
  */
@@ -140,6 +141,8 @@ function doAfter( timeout, fn ) {
 	}
 
 }
+
+let frameCt = 1;
 
 class Chain {
 
@@ -208,6 +211,7 @@ class Chain {
 
 				step.fn();
 				render();
+				frameCt ++;
 
 			} );
 
@@ -222,6 +226,12 @@ class Chain {
 }
 
 const fps = makeRecording ? 75 : 10;
+
+function realTime() {
+
+	return ( frameCt * 1000 ) / fps;
+
+}
 
 function noop() {
 
@@ -337,4 +347,5 @@ export {
 	months,
 	getDateString,
 	getTimeString,
+	realTime,
 };

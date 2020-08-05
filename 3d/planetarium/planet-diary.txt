@@ -14353,3 +14353,24 @@ Things I want to do with animations.
   - Schedule of events?
   - With timing either by wall clock or by planetarium time.
 
+
+Aug 3/20
+
+Should I set/clear onBeforeRender in startFade and end clause
+of stepFade instead of once for all?
+
+Need a simple way to run just a section of an animation.
+
+Need to expand RT fade times when making a recording of a script.
+
+
+Aug 4/20
+
+Date lower down?
+Greater altitude - more space around planet?
+More explanation?
+
+Why do we get exactly one duplicate png with chromium?
+
+Write a SSettings.set( obj ) that sets all the key-values in obj
+before calling the callback.

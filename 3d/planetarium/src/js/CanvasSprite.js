@@ -6,6 +6,7 @@ import {
 
 } from 'three';
 import { time } from './Time.js';
+import { realTime } from './ScriptUtils.js';
 
 class CanvasSprite {
 
@@ -245,16 +246,16 @@ class CanvasSprite {
 
 	}
 
-	fadeToLines( from, wait, to, lines ) {
+	fadeToLines( from, wait, to, lines, rtFade ) {
 
 		let self = this;
 		let savedOpacity = this.sprite.material.opacity;
-		this.startFade( 0, from, function () {
+		this.startFade( 0, from, rtFade, function () {
 
-			self.startFade( 0, wait, function () {
+			self.startFade( 0, wait, rtFade, function () {
 
 				self.writeLines( lines );
-				self.startFade( savedOpacity, to );
+				self.startFade( savedOpacity, to, rtFade );
 
 			} );
 
@@ -262,16 +263,16 @@ class CanvasSprite {
 
 	}
 
-	fadeInOutLines( to, wait, from, lines ) {
+	fadeInOutLines( to, wait, from, lines, rtFade ) {
 
 		let self = this;
 		this.sprite.material.opacity = 0;
 		this.writeLines( lines );
-		this.startFade( 1, to, function () {
+		this.startFade( 1, to, rtFade, function () {
 
-			self.startFade( 1, wait, function () {
+			self.startFade( 1, wait, rtFade, function () {
 
-				self.startFade( 0, from );
+				self.startFade( 0, from, rtFade );
 
 			} );
 
@@ -285,9 +286,16 @@ class CanvasSprite {
 
 	}
 
-	startFade( goalOpacity, millis, doAfter ) {
+	startFade( goalOpacity, millis, rtFade, doAfter ) {
 
-		this.fadeStart = time.getTime();
+		if ( typeof rtFade === 'function' ) {
+
+			doAfter = rtFade;
+			rtFade = undefined;
+
+		}
+		this.fadeStart = rtFade ? realTime() : time.getTime();
+		this.rtFade = rtFade;
 		this.goalOpacity = goalOpacity;
 		this.startOpacity = this.sprite.material.opacity;
 		this.fadeMillis = millis;
@@ -297,9 +305,10 @@ class CanvasSprite {
 
 	stepFade() {
 
-		if ( this.fadeStart ) {
+		if ( this.fadeStart !== undefined ) {
 
-			let lambda = ( time.getTime() - this.fadeStart ) / this.fadeMillis;
+			let now = this.rtFade ? realTime() : time.getTime();
+			let lambda = ( now - this.fadeStart ) / this.fadeMillis;
 
 			if ( this.fadeMillis > 0 && lambda <= 1.0 ) {
 
@@ -311,6 +320,7 @@ class CanvasSprite {
 
 				this.sprite.material.opacity = this.goalOpacity;
 				this.fadeStart = undefined;
+				this.rtFade = undefined;
 				if ( this.doAfter ) {
 
 					let doAfter = this.doAfter;
