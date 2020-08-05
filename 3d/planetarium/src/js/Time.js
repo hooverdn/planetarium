@@ -52,7 +52,7 @@ class Time {
 		this.rate = rate;
 		if ( rate != 1 ) {
 
-			ssettings.set( 'time', 'realtime', false );
+			ssettings.set( 'time', 'realtime', false, false );
 
 		}
 		ssettings.set( 'time', 'rate', rate );
@@ -68,8 +68,8 @@ class Time {
 			if ( this.timeoutId ) clearTimeout( this.timeoutId );
 			this.baseTime += this.rate * ( Date.now() - this.clockStarted );
 			this.currentTime = this.baseTime;
-			ssettings.set( 'time', 'stopped', true );
-			ssettings.set( 'time', 'realtime', false );
+			ssettings.set( 'time', 'stopped', true, false );
+			ssettings.set( 'time', 'realtime', false, false );
 			ssettings.set( 'time', 'timeset', this.currentTime );
 
 		}
@@ -197,7 +197,7 @@ Time.prototype.incrementTime = function () {
 			this.setTime( date.getTime() );
 
 		}
-		ssettings.set( 'time', 'realtime', false );
+		ssettings.set( 'time', 'realtime', false, false );
 		ssettings.set( 'time', 'timeset', this.currentTime );
 
 	};

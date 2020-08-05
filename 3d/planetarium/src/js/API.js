@@ -109,14 +109,14 @@ class API {
 
 	}
 
-	static setDecimals( num ) {
+	static setDecimals( num, doCallbacks ) {
 
-		ssettings.set( 'location', 'decimals', num );
+		ssettings.set( 'location', 'decimals', num, doCallbacks );
 
 	}
-	static setZoom( zoom ) {
+	static setZoom( zoom, doCallbacks ) {
 
-		ssettings.set( 'view', 'zoom', zoom );
+		ssettings.set( 'view', 'zoom', zoom, doCallbacks );
 		// Just use setSetting?
 
 	}
@@ -125,9 +125,9 @@ class API {
 		return ssettings.get( section, item );
 
 	}
-	static setSetting( section, item, val ) {
+	static setSetting( section, item, val, doCallbacks ) {
 
-		ssettings.set( section, item, val );
+		ssettings.set( section, item, val, doCallbacks );
 
 	}
 	static addSettingsListener( section, item, listener ) {
@@ -135,29 +135,29 @@ class API {
 		ssettings.addListener( section, item, listener );
 
 	}
-	static toggleLines() {
+	static toggleLines( doCallbacks ) {
 
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
-		ssettings.set( 'decoration', 'lines', linesOn );
+		ssettings.set( 'decoration', 'lines', linesOn, doCallbacks );
 
 	}
 
-	static osControls( on ) {
+	static osControls( on, doCallbacks ) {
 
-		ssettings.set( 'decoration', 'os-controls-on', on );
-
-	}
-
-	static setFloat( floatOn ) {
-
-		ssettings.set( 'location', 'float', floatOn );
+		ssettings.set( 'decoration', 'os-controls-on', on, doCallbacks );
 
 	}
 
-	static toggleFloat() {
+	static setFloat( floatOn, doCallbacks ) {
+
+		ssettings.set( 'location', 'float', floatOn, doCallbacks );
+
+	}
+
+	static toggleFloat( doCallbacks ) {
 
 		let floatOn = ! ssettings.get( 'location', 'float' );
-		ssettings.set( 'location', 'float', floatOn );
+		ssettings.set( 'location', 'float', floatOn, doCallbacks );
 
 	}
 
@@ -246,7 +246,7 @@ class API {
 		let longitude = position.coords.longitude;
 		devicePosition = position;
 		viewer.setLatLong( latitude, longitude );
-		ssettings.set( 'location', 'latitude', latitude );
+		ssettings.set( 'location', 'latitude', latitude, false );
 		ssettings.set( 'location', 'longitude', longitude );
 		geolocateDone = true;
 
@@ -261,7 +261,7 @@ class API {
 
 			// fake values, use backup values
 
-			ssettings.set( 'location', 'latitude', 40.0 );
+			ssettings.set( 'location', 'latitude', 40.0, false );
 			ssettings.set( 'location', 'longitude', - 100.0 );
 
 		}
@@ -271,9 +271,9 @@ class API {
 
 	}
 
-	static setTracking( tracked ) {
+	static setTracking( tracked, doCallbacks ) {
 
-		ssettings.set( 'view', 'tracking', tracked );
+		ssettings.set( 'view', 'tracking', tracked, doCallbacks );
 		viewer.setTracking( tracked );
 
 	}
@@ -325,11 +325,12 @@ class API {
 		return time.getRate();
 
 	}
-	static setTimeRate( rate ) {
+	static setTimeRate( rate, doCallbacks ) {
 
 		let rate2 = rate === undefined ? ssettings.get( 'time', 'rate' ) : rate;
 		time.setRate( rate2 );
-		if ( rate !== undefined ) ssettings.set( 'time', 'rate', rate );
+		if ( rate !== undefined )
+			ssettings.set( 'time', 'rate', rate, doCallbacks );
 		return rate2;
 
 	}

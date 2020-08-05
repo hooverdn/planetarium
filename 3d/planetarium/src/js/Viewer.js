@@ -557,7 +557,7 @@ class Viewer {
 		this.latitude = modLat( latitude );
 		this.longitude = longitude;
 
-		ssettings.set( 'location', 'latitude', latitude );
+		ssettings.set( 'location', 'latitude', latitude, false );
 		ssettings.set( 'location', 'longitude', longitude );
 		this.setCameraPosition();
 		this.camera.updateWorldMatrix( true );
@@ -849,9 +849,9 @@ Viewer.prototype.saveViewElements = function () {
 
 		}
 
-		ssettings.set( 'view', 'elevation', elevation );
-		ssettings.set( 'view', 'rotation', rotation );
-		ssettings.set( 'view', 'roll', roll );
+		ssettings.set( 'view', 'elevation', elevation, false );
+		ssettings.set( 'view', 'rotation', rotation, false );
+		ssettings.set( 'view', 'roll', roll, false );
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
@@ -864,8 +864,8 @@ Viewer.prototype.saveViewElements = function () {
 		if ( decl < - 90 ) decl += 180;
 		if ( decl > 90 ) decl -= 180;
 
-		ssettings.set( 'view', 'declination', decl );
-		ssettings.set( 'view', 'rt_ascension', ra );
+		ssettings.set( 'view', 'declination', decl, false );
+		ssettings.set( 'view', 'rt_ascension', ra, false );
 
 		ssettings.set(
 			'view', 'cwq',

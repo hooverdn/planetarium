@@ -137,8 +137,8 @@ function deviceOrientationHandler( e ) {
 
 		lastTrueAlpha = trueAlpha;
 		lastAlt = alt;
+		ssettings.set( 'view', 'elevation', alt, false );
 		ssettings.set( 'view', 'rotation', trueAlpha + orientationAngle );
-		ssettings.set( 'view', 'elevation', alt );
 
 	}
 
