@@ -14342,3 +14342,14 @@ Lazy year on Saturn and Uranus.
 On weekend.
 
 Need to rewrite shader materials to use current version of three.js.
+
+
+Aug. 1/20
+
+Things I want to do with animations.
+
+- Succession of fades, of various canvases, with timing, possibly
+  overlapping, coordinated.
+  - Schedule of events?
+  - With timing either by wall clock or by planetarium time.
+

@@ -31,6 +31,7 @@ import Viewer from './Viewer.js';
 import Script from './Script.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
 //import Script from './ScriptMercuryPerihelion.js';
+//import Script from './ScriptLazy.js';
 import TitlePage from './TitlePage.js';
 
 import Utils from './Utils.js';
