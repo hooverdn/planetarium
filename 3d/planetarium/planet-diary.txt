@@ -14370,3 +14370,7 @@ Date lower down?
 Greater altitude - more space around planet?
 More explanation?
 
+Why do we get exactly one duplicate png with chromium?
+
+Write a SSettings.set( obj ) that sets all the key-values in obj
+before calling the callback.
