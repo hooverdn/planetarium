@@ -964,8 +964,6 @@ function init2( window ) {
 		if ( dist < 5 ) {
 
 			labelManager.nextDisplayMode();
-			refresh();
-			render();
 
 		} else {
 

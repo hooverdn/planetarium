@@ -64,6 +64,12 @@ class LabelManager {
 		this.displayLabels = false;
 		this.enabled = true;
 
+		let self = this;
+		ssettings.addListener(
+			'decoration', 'labels',
+			labelsOn => self.setLabels( labelsOn )
+		);
+
 	}
 
 	static createLabelManager( camera, renderer ) {
@@ -84,15 +90,15 @@ class LabelManager {
 		switch ( this.displayLabels ) {
 
 		case 'false':
-			this.setLabels( 'true' );
+			ssettings.set( 'decoration', 'labels', 'true' );
 			break;
 
 		case 'true':
-			this.setLabels( 'planetsonly' );
+			ssettings.set( 'decoration', 'labels', 'planetsonly' );
 			break;
 
 		default:
-			this.setLabels( 'false' );
+			ssettings.set( 'decoration', 'labels', 'false' );
 
 		}
 
@@ -101,7 +107,6 @@ class LabelManager {
 	setLabels( labelsOn ) {
 
 		this.displayLabels = labelsOn;
-		ssettings.set( 'decoration', 'labels', labelsOn );
 
 		this.setUpDirection();
 

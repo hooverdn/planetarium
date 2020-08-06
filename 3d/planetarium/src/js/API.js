@@ -189,7 +189,7 @@ class API {
 
 	static setLabelState( labelState ) {
 
-		LabelManager.getLabelManager().setLabels( labelState );
+		ssettings.set( 'decoration', 'labels', labelState );
 
 	}
 
