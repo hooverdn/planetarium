@@ -99,7 +99,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	titlePage.addCanvasSprite( textSprite );
 
 	API.setSetting( 'planets', 'planetmag', 20 );
-	API.setSetting( 'planets', 'sunmoonmag', 5 );
+	API.setSetting( 'planets', 'sunmoonmag', 8 );
 	API.setSetting( 'planets', 'sunbrightness', 3 );
 	API.setSetting( 'stars', 'starbrightness', 30 );
 	API.setSetting( 'decoration', 'lines', false );
@@ -140,7 +140,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 				fadeSprite.startFade( 0, 2000, true );
 				titleSprite.fadeInOutLines(
-					2000, 2000, 2000, [ 'Saturn' ], true );
+					2000, 2000, 2000, [ '', 'Saturn' ], true );
 
 			} );
 
@@ -214,9 +214,13 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 				textSprite.clear();
 				textSprite.startFade( 0, 0 );
-				fadeSprite.startFade( 0, 2000, true );
-				titleSprite.fadeInOutLines(
-					2000, 2000, 2000, [ 'Uranus' ], true );
+				fadeSprite.startFade( 1, 1500, true, function () {
+
+					fadeSprite.startFade( 0, 2000, true );
+					titleSprite.fadeInOutLines(
+						2000, 2000, 2000, [ '', 'Uranus' ], true );
+
+				} );
 
 			} );
 

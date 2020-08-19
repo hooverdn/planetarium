@@ -225,7 +225,7 @@ class Chain {
 
 }
 
-const fps = makeRecording ? 75 : 10;
+const fps = makeRecording ? 30 : 10;
 
 function realTime() {
 

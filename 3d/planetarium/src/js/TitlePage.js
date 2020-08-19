@@ -22,12 +22,15 @@ class TitlePage {
 		this.camera.position.set( 0, 0, 10 );
 
 		this.scene.add( this.camera );
-		let self = this;
-		window.addEventListener(
-			'resize',
-			() => self.resize( window.innerWidth, window.innerHeight ),
-			false
-		);
+		// If the browser changes its window size to indicate frame downloads
+		// at the bottom, the following code will change the size of the
+		// camera's frames.  We don't want that.
+		// let self = this;
+		// window.addEventListener(
+		// 	'resize',
+		// 	() => self.resize( window.innerWidth, window.innerHeight ),
+		// 	false
+		// );
 		this.sprites = [];
 
 	}

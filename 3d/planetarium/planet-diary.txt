@@ -14374,3 +14374,36 @@ Why do we get exactly one duplicate png with chromium?
 
 Write a SSettings.set( obj ) that sets all the key-values in obj
 before calling the callback.
+
+
+Aug 6/20
+
+To do:
+
+Worm swallowning a ball.
+Go through other three.js examples.
+
+Animations section.
+
+
+Aug 14/20
+
+Things to do:
+
+Moons
+Dwarf planets
+More stars
+
+To do a lot of stars:
+- stars stored in local files
+- Categorized according to region and zoom needed to see them.
+  - More regions according to more zoom, maybe.
+- Maybe each of these to be loaded into a group when zoom is enough and their
+  region intersects the screen.
+  - Remove group and eontents when this is no longer so.
+    Note that increase of zoom reduces view area, so may push
+	regions off screen.
+
+
+Jump when after loading planetarium page.
+Need to adjust time earliier?
