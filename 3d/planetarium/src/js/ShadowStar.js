@@ -27,7 +27,7 @@ import {
 } from 'three';
 
 import { distance } from './Star.js';
-import DecoratedPlanet, { planets } from './DecoratedPlanet.js';
+import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
 import LabeledStar from './LabeledStar.js';
@@ -121,6 +121,10 @@ class ShadowStar {
 		allShadows.push( new ShadowStar( planets.saturn, camera ) );
 		allShadows.push( new ShadowStar( planets.uranus, camera ) );
 		allShadows.push( new ShadowStar( planets.neptune, camera ) );
+		allShadows.push( new ShadowStar( moons.io, camera ) );
+		allShadows.push( new ShadowStar( moons.europa, camera ) );
+		allShadows.push( new ShadowStar( moons.ganymede, camera ) );
+		allShadows.push( new ShadowStar( moons.callisto, camera ) );
 
 		LabeledStar.shadows =
 			allShadows.filter( shadow => shadow.planet !== planets.moon );

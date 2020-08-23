@@ -69,6 +69,21 @@ let msgHTML = '';
 let msgTimeout = undefined;
 let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
+let solarSystem = new THREE.Group();
+solarSystem.name = 'solarSystem';
+
+function getPositionInSolarSystem( obj, local ) {
+
+	obj.parent.updateMatrixWorld( true );
+	obj.getWorldPosition( local );
+	solarSystem.updateWorldMatrix( true );
+	solarSystem.worldToLocal( local );
+
+	return local;
+
+}
+
+
 function isInElem( elem, pageX, pageY ) {
 
 	if ( ! elem ) return false;
@@ -132,10 +147,8 @@ function init2( window ) {
 	group.name = 'group';
 	scene.add( group );
 
-	let solarSystem = new THREE.Group();
-	solarSystem.name = 'solarSystem';
-	group.add( solarSystem );
 	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
+	group.add( solarSystem );
 
 	LabeledStar.initStars( group );
 	DecoratedPlanet.init( solarSystem );
@@ -301,17 +314,6 @@ function init2( window ) {
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
 		//getPositionInSolarSystem( viewer.camera, pos );
-
-	}
-
-	function getPositionInSolarSystem( obj, local ) {
-
-		obj.parent.updateMatrixWorld( true );
-		obj.getWorldPosition( local );
-		solarSystem.updateWorldMatrix( true );
-		solarSystem.worldToLocal( local );
-
-		return local;
 
 	}
 
@@ -1107,6 +1109,7 @@ export {
 	ssettings,
 	controls,
 	disableMouseEvents,
+	getPositionInSolarSystem,
 };
 export {
 	setTrueNorth,

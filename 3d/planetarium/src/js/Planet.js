@@ -45,6 +45,11 @@ const secsPerDay = 24 * 60 * 60;
 const millisPerDay = secsPerDay * 1000;
 const j2000 = new Date( '2000-01-01T11:58:55.816Z' ); // = 12:00:00.000 TDT
 const j2000_millis = j2000.getTime();
+
+// Approx conversion from TT, 64.184 seconds ahead, to UTC.
+// http://njsas.org/projects/speed_of_light/roemer/tt-utc.html
+const e1997_01_16_00TT =
+	  new Date( '1997-01-16:T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
 
@@ -53,13 +58,14 @@ const j2000obliquity = 23.43928;
 
 // possibly we should start J2000 on Jan 0 at 00:00:00.000 for this
 // one instead of 11:58 on Jan 1.
-const julianCenturiesSinceJ2000 = function ( unixtime ) {
+const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 
-	const millisSinceJ2000 = unixtime - j2000_millis;
+	epochMillis = epochMillis === undefined ? j2000_millis : epochMillis;
+	const millisSinceEpoch = unixtime - epochMillis;
 
-	const nj = millisSinceJ2000 / millisPerDay;
+	const nj = millisSinceEpoch / millisPerDay;
 
-	// Julian centuries since Jan. 1, 2000 - Julian year = 365.25 days.
+	// Julian centuries since epoch, 2000 - Julian year = 365.25 days.
 	return nj / 36525;
 
 };
@@ -161,19 +167,28 @@ class Planet {
 	}
 
 
-	keplerEclipticCoords( unixtime, T ) {
+	keplerEclipticCoords( unixtime, T, epoch ) {
 
-		T = T || julianCenturiesSinceJ2000( unixtime );
+		T = T || julianCenturiesSinceEpoch( unixtime, epoch || j2000_millis );
 
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
-		const l = this.l_0 + this.l_dot * T;
 		const obar = this.obar_0 + this.obar_dot * T;
 		const oMega = this.oMega_0 + this.oMega_dot * T;
 
 		const omega = obar - oMega;
-		let M = l - obar;
+		let M;
+		if ( this.M_0 ) {
+
+			M = this.M_0 + this.M_dot * T;
+
+		} else {
+
+			const l = this.l_0 + this.l_dot * T;
+			M = l - obar;
+
+		}
 		if ( this.b ) {
 
 			M += this.b * T * T +
@@ -487,6 +502,87 @@ const planetInfo = {
 
 };
 
+// https://ssd.jpl.nasa.gov/?sat_elem
+let moonInfo = {
+	io: {
+		planet: 'jupiter',
+		name: 'Io',
+		diamKM: 1821.5 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0xff0000,
+		epoch: e1997_01_16_00TT,
+		a_0: 421800 / AU, a_dot: 0,
+		e_0: 0.0041, e_dot: 0,
+		i_0: 0.036, i_dot: 0,
+		M_0: 342.021, M_dot: 203.4889583 * 36525,
+		obar_0: 84.129, obar_dot: 36000 / 1.625,
+		oMega_0: 43.977, oMega_dot: 36000 / 7.420,
+		refPlane: { ra: 268.057, decl: 64.495 },
+		celestialPole: { ra: 268.057, decl: 64.495 },
+		rotationRate: 0.0, // synchronous
+		rotationAtJ2000: 0,
+	},
+	europa: {
+		planet: 'jupiter',
+		name: 'Europa',
+		diamKM: 1560.8 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0x00ff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 671100 / AU, a_dot: 0,
+		e_0: 0.0094, e_dot: 0,
+		i_0: 0.466, i_dot: 0,
+		M_0: 171.016, M_dot: 101.3747242 * 36525,
+		obar_0: 88.970, obar_dot: 36000 / 1.394,
+		oMega_0: 219.106, oMega_dot: 36000 / 30.184,
+		refPlane: { ra: 268.084, decl: 64.506 },
+		celestialPole: { ra: 268.084, decl: 64.506 },
+		rotationRate: 0.0, // synchronous
+		rotationAtJ2000: 0,
+	},
+	ganymede: {
+		planet: 'jupiter',
+		name: 'Ganymede',
+		diamKM: 2631.2 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0x0000ff,
+		epoch: e1997_01_16_00TT,
+		a_0: 1070400 / AU, a_dot: 0,
+		e_0: 0.0013, e_dot: 0,
+		i_0: 0.177, i_dot: 0,
+		M_0: 317.540, M_dot: 50.3176072 * 36525,
+		obar_0: 192.417, obar_dot: 36000 / 63.549,
+		oMega_0: 63.552, oMega_dot: 36000 / 132.654,
+		refPlane: { ra: 268.168, decl: 64.543 },
+		celestialPole: { ra: 268.168, decl: 64.543 },
+		rotationRate: 0.0, // synchronous
+		rotationAtJ2000: 0,
+	},
+	callisto: {
+		planet: 'Jupiter',
+		name: 'Callisto',
+		diamKM: 2410.3 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0xffff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 1882700 / AU, a_dot: 0,
+		e_0: 0.0074, e_dot: 0,
+		i_0: 0.192, i_dot: 0,
+		M_0: 181.408, M_dot: 21.5710728 * 36525,
+ 		obar_0: 52.643, obar_dot: 36000 / 205.75,
+		oMega_0: 298.848, oMega_dot: 36000 / 338.82,
+		refPlane: { ra: 268.639, decl: 64.749 },
+		celestialPole: { ra: 268.639, decl: 64.749 },
+		rotationRate: 0.0, // synchronous
+		rotationAtJ2000: 0,
+	},
+};
+
+// Amalthea	181400.	0.0032 	155.873	185.194	0.380	108.946 	722.6317143	0.498	0.196	0.393	268.057 	64.495	0.000 	11
+// Thebe	221900.	0.0176 	234.269	135.956	1.080	235.694 	533.7002568	0.675	0.398	0.797	268.057 	64.495	0.000 	11
+// Adrastea	129000.	0.0018 	328.047	135.673	0.054	228.378 	1206.9988064	0.298	0.058	0.116	268.057 	64.496	0.000 	11
+// Metis	128000.	0.0012 	297.177	276.047	0.019	146.912 	1221.2545982	0.295	0.057	0.115	268.057 	64.496	0.000 	11
+
 let planetObjects = {
 	sun: new Planet( planetInfo.sun ),
 	mercury: new Planet( planetInfo.mercury ),
@@ -502,10 +598,20 @@ let planetObjects = {
 	earth_moon: new Planet( planetInfo.earth_moon ),
 };
 
+let moonObjects = {
+	io: new Planet( moonInfo.io ),
+	europa: new Planet( moonInfo.europa ),
+	ganymede: new Planet( moonInfo.ganymede ),
+	callisto: new Planet( moonInfo.callisto ),
+};
+
+planetInfo.jupiter.moonNames =
+	[ 'io', 'europa', 'ganymede', 'callisto' ];
 
 function moon_keplerEclipticCoords( unixtime, T ) {
 
-	T = T || julianCenturiesSinceJ2000( unixtime );
+	// use default epoch = J2000
+	T = T || julianCenturiesSinceEpoch( unixtime );
 
 	const elements = moonElements( T );
 
@@ -562,6 +668,7 @@ export {
 	AU,
 	Planet,
 	planetObjects,
+	moonObjects,
 	j2000obliquity,
-	julianCenturiesSinceJ2000,
+	julianCenturiesSinceEpoch,
 };

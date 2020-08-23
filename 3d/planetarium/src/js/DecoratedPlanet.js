@@ -43,7 +43,7 @@ import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
-
+import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
 
 const sind = Utils.sind;
@@ -56,8 +56,9 @@ const raDeclDist = {};
 
 import {
 	planetObjects,
+	moonObjects,
 	j2000obliquity,
-	julianCenturiesSinceJ2000,
+	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
 const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
@@ -347,6 +348,21 @@ class DecoratedPlanet {
 
 			}
 
+			if ( this.moons ) {
+
+				let moons = this.moons;
+				for ( let moonName in moons ) {
+
+					if ( moons.hasOwnProperty( moonName ) ) {
+
+						moons[ moonName ].updateRadius();
+
+					}
+
+				}
+
+			}
+
 		}
 
 
@@ -392,6 +408,21 @@ class DecoratedPlanet {
 
 		this.updatePosition( unixtime );
 
+		if ( this.moons ) {
+
+			let moons = this.moons;
+			for ( let moonName in moons ) {
+
+				if ( moons.hasOwnProperty( moonName ) ) {
+
+					moons[ moonName ].updatePositionAndRotation( unixtime );
+
+				}
+
+			}
+
+		}
+
 	}
 
 	static updatePlanetPositionsAndRotations( unixtime ) {
@@ -415,6 +446,15 @@ class DecoratedPlanet {
 			if ( planets.hasOwnProperty( planetName ) ) {
 
 				planets[ planetName ].updateRadius();
+
+			}
+
+		}
+		for ( let moonName in moons ) {
+
+			if ( moons.hasOwnProperty( moonName ) ) {
+
+				moons[ moonName ].updateRadius();
 
 			}
 
@@ -879,8 +919,16 @@ class DecoratedPlanet {
 
 
 const textures = {
-	'Mercury': { path: 'images/mercurymap.jpg', rotationDegrees: 0, albedoAdj: 0.3, /*0.75*/ },
-	// no suitable image of venus clouds
+	'Mercury': {
+		path: 'images/mercurymap.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.3, /*0.75*/
+	},
+	'Venus': {
+		path: 'images/usgs/venuscyl4.jpg',
+		rotationDegrees: 0,
+		albedoAdj: 0.3, /*0.75*/
+	},
 	'Earth': {
 		path: 'images/land_ocean_ice_cloud_2048.jpg',
 		rotationDegrees: 0,
@@ -903,6 +951,7 @@ const textures = {
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto' ],
 		rotationDegrees: 0,
 		albedoAdj: 0.33,
 	},
@@ -924,6 +973,34 @@ const textures = {
 		path: 'images/neptunemap.jpg',
 		rotationDegrees: 0,
 		albedoAdj: 0.3,
+	},
+	'Io': {
+		path: 'images/usgs/iocyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		//albedoAdj: 0.3,
+	},
+	'Ganymede': {
+		path: 'images/usgs/ganymedecyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+	},
+	'Europa': {
+		path: 'images/usgs/' +
+			'europacyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		//albedoAdj: 0.3,
+	},
+	'Callisto': {
+		path: 'images/usgs/callistocyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		//albedoAdj: 0.3,
 	},
 };
 
@@ -954,6 +1031,7 @@ DecoratedPlanet.prototype.findLocalRAAN = function () {
 
 DecoratedPlanet.prototype.setParent = function () {
 
+	const refPlaneNormal = new Spherical();
 	const pole = new Vector3();
 	const tmp = new Vector3();
 	return function ( parent ) {
@@ -984,6 +1062,18 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+		if ( this.planet.refPlane ) {
+
+			refPlaneNormal.set(
+				1.0,
+				Math.PI / 2 - Utils.radians( this.planet.refPlane.decl ),
+				Utils.radians( this.planet.refPlane.ra ) + Math.PI / 2
+			);
+			tmp.setFromSpherical( refPlaneNormal );
+			this.orbitQ = this.orbitQ || new Quaternion();
+			this.orbitQ.setFromUnitVectors( tmp, Utils.yaxis );
+
+		}
 
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
@@ -992,7 +1082,7 @@ DecoratedPlanet.prototype.setParent = function () {
 		this.q = this.q || new Quaternion();
 		Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp, this.q );
 
-		// World quaterniont that rotates our north pole to the Y-axis.
+		// World quaternion that rotates our north pole to the Y-axis.
 		pole.setFromSpherical( this.northPole );
 		this.poleQ =
 			this.poleQ ||
@@ -1012,6 +1102,7 @@ DecoratedPlanet.prototype.updatePosition = function () {
 		this.planet.getPosition( unixtime, tmp );
 		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
 		this.posGroup.position.multiplyScalar( unit );
+		if ( this.orbitQ ) this.posGroup.quaternion.premultiply( this.orbitQ );
 
 	};
 
@@ -1033,7 +1124,9 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 		out = out || raDeclDist;
 
 		this.updatePositionAndRotation( unixtime );
-		tmp.subVectors( this.posGroup.position, fromPosition );
+		getPositionInSolarSystem( this.mesh, tmp );
+		tmp.sub( fromPosition );
+		//tmp.subVectors( this.posGroup.position, fromPosition );
 
 		// We have to undo the permutation of coordinates we did above
 		// for mesh position, but I don't quite understand why the signs
@@ -1130,7 +1223,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
 		}
 
-		let T = julianCenturiesSinceJ2000( unixtime );
+		let T = julianCenturiesSinceEpoch( unixtime );
 
 		// RAAN
 		let oMega = planet.oMega_0 + planet.oMega_dot * T;
@@ -1160,6 +1253,7 @@ const loadedTextures = {};
 const planets = {};
 const planetMeshes = [];
 const innerPlanets = [];
+const moons = {};
 
 DecoratedPlanet.loadTextures = function ( next ) {
 
@@ -1237,6 +1331,11 @@ DecoratedPlanet.init = function ( parent ) {
 	planets.neptune = new DecoratedPlanet( planetObjects.neptune );
 	planets.barycenter = new DecoratedPlanet( planetObjects.barycenter );
 
+	moons.io = new DecoratedPlanet( moonObjects.io );
+	moons.europa = new DecoratedPlanet( moonObjects.europa );
+	moons.ganymede = new DecoratedPlanet( moonObjects.ganymede );
+	moons.callisto = new DecoratedPlanet( moonObjects.callisto );
+
 	planets.sun.createPlanetMesh();
 	planets.moon.createPlanetMesh();
 	planets.mercury.createPlanetMesh();
@@ -1249,6 +1348,11 @@ DecoratedPlanet.init = function ( parent ) {
 	planets.neptune.createPlanetMesh();
 	planets.barycenter.createPlanetMesh();
 	planets.earth_moon.createPlanetMesh();
+
+	moons.io.createPlanetMesh();
+	moons.europa.createPlanetMesh();
+	moons.ganymede.createPlanetMesh();
+	moons.callisto.createPlanetMesh();
 
 	planets.sun.setParent( parent );
 	planets.moon.setParent( parent );
@@ -1263,6 +1367,26 @@ DecoratedPlanet.init = function ( parent ) {
 	planets.barycenter.setParent( parent );
 	planets.earth_moon.setParent( parent );
 
+	moons.io.setParent( planets.jupiter.posGroup );
+	moons.europa.setParent( planets.jupiter.posGroup );
+	moons.ganymede.setParent( planets.jupiter.posGroup );
+	moons.callisto.setParent( planets.jupiter.posGroup );
+	planets.jupiter.moons = {
+		io: moons.io,
+		europa: moons.europa,
+		ganymede: moons.ganymede,
+		callisto: moons.callisto,
+	};
+
+	planets.jupiter.posGroup.updateWorldMatrix( true );
+	let up = Utils.yaxis.clone();
+	let wq = new Quaternion();
+	planets.jupiter.mesh.getWorldQuaternion( wq );
+	up.applyQuaternion( wq );
+	let upS = new Spherical().setFromVector3( up );
+
+	// Planet meshes are used only for intersections, so we will throw
+	// the moon meshes in there, too.
 	planetMeshes.push( planets.sun.mesh );
 	planetMeshes.push( planets.mercury.mesh );
 	planetMeshes.push( planets.venus.mesh );
@@ -1275,6 +1399,11 @@ DecoratedPlanet.init = function ( parent ) {
 	planetMeshes.push( planets.moon.mesh );
 	planetMeshes.push( planets.barycenter.mesh );
 	planetMeshes.push( planets.earth_moon.mesh );
+
+	planetMeshes.push( moons.io.mesh );
+	planetMeshes.push( moons.europa.mesh );
+	planetMeshes.push( moons.ganymede.mesh );
+	planetMeshes.push( moons.callisto.mesh );
 
 	innerPlanets.push( planets.mercury );
 	innerPlanets.push( planets.venus );
@@ -1290,6 +1419,7 @@ export default DecoratedPlanet;
 export {
 	j2000obliquity,
 	planets,
+	moons,
 	planetMeshes,
 	sunBaseBrightness,
 };
