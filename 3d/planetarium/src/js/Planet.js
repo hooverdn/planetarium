@@ -56,14 +56,20 @@ const AU = 149597870.700;
 // degrees
 const j2000obliquity = 23.43928;
 
+function julianDaysSinceEpoch( unixtime, epoch ) {
+
+	epoch = epoch === undefined ? j2000_millis : epoch;
+	const millisSinceEpoch = unixtime - epoch;
+
+	return millisSinceEpoch / millisPerDay;
+
+}
+
 // possibly we should start J2000 on Jan 0 at 00:00:00.000 for this
 // one instead of 11:58 on Jan 1.
 const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 
-	epochMillis = epochMillis === undefined ? j2000_millis : epochMillis;
-	const millisSinceEpoch = unixtime - epochMillis;
-
-	const nj = millisSinceEpoch / millisPerDay;
+	const nj = julianDaysSinceEpoch( unixtime, epochMillis );
 
 	// Julian centuries since epoch, 2000 - Julian year = 365.25 days.
 	return nj / 36525;
@@ -167,10 +173,15 @@ class Planet {
 	}
 
 
-	keplerEclipticCoords( unixtime, T, epoch ) {
+	keplerEclipticCoords( unixtime, T ) {
 
-		T = T || julianCenturiesSinceEpoch( unixtime, epoch || j2000_millis );
+		if ( T === undefined ) {
 
+			const epochMillis =
+				  this.epoch === undefined ? j2000_millis : this.epoch;
+			T = julianCenturiesSinceEpoch( unixtime, epochMillis );
+
+		}
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
@@ -244,15 +255,13 @@ class Planet {
 
 	getRotationDegrees( unixtime ) {
 
-		if ( this.rotationRate ) {
+		if ( this.rotationRate !== undefined ) {
 
-			const millisSinceJ2000 = unixtime - j2000_millis;
-
-			const nj = millisSinceJ2000 / millisPerDay;
+			const nj = julianDaysSinceEpoch( unixtime, this.epoch );
 			const gmstHours = 24.06570982441908 * nj;
 
 			return ( gmstHours * this.rotationRate +
-					 this.rotationAtJ2000 ) % 360;
+							this.rotationAtJ2000 ) % 360;
 
 		}
 
@@ -519,7 +528,7 @@ let moonInfo = {
 		oMega_0: 43.977, oMega_dot: 36000 / 7.420,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		celestialPole: { ra: 268.057, decl: 64.495 },
-		rotationRate: 0.0, // synchronous
+		rotationRate: 15000 / 1769, // synchronous
 		rotationAtJ2000: 0,
 	},
 	europa: {
@@ -537,7 +546,7 @@ let moonInfo = {
 		oMega_0: 219.106, oMega_dot: 36000 / 30.184,
 		refPlane: { ra: 268.084, decl: 64.506 },
 		celestialPole: { ra: 268.084, decl: 64.506 },
-		rotationRate: 0.0, // synchronous
+		rotationRate: 15000 / 3551, // synchronous
 		rotationAtJ2000: 0,
 	},
 	ganymede: {
@@ -555,7 +564,7 @@ let moonInfo = {
 		oMega_0: 63.552, oMega_dot: 36000 / 132.654,
 		refPlane: { ra: 268.168, decl: 64.543 },
 		celestialPole: { ra: 268.168, decl: 64.543 },
-		rotationRate: 0.0, // synchronous
+		rotationRate: 15000 / 7155, // synchronous
 		rotationAtJ2000: 0,
 	},
 	callisto: {
@@ -573,7 +582,7 @@ let moonInfo = {
 		oMega_0: 298.848, oMega_dot: 36000 / 338.82,
 		refPlane: { ra: 268.639, decl: 64.749 },
 		celestialPole: { ra: 268.639, decl: 64.749 },
-		rotationRate: 0.0, // synchronous
+		rotationRate: 1500 / 1669, // synchronous
 		rotationAtJ2000: 0,
 	},
 };

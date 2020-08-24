@@ -1070,6 +1070,7 @@ DecoratedPlanet.prototype.setParent = function () {
 				Utils.radians( this.planet.refPlane.ra ) + Math.PI / 2
 			);
 			tmp.setFromSpherical( refPlaneNormal );
+			parent.worldToLocal( tmp );
 			this.orbitQ = this.orbitQ || new Quaternion();
 			this.orbitQ.setFromUnitVectors( tmp, Utils.yaxis );
 
@@ -1077,6 +1078,8 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
+
+		// Should these two take orbitQ into account if it exists?
 
 		// rotate group so y-axis points to celestial north pole
 		this.q = this.q || new Quaternion();
@@ -1102,7 +1105,11 @@ DecoratedPlanet.prototype.updatePosition = function () {
 		this.planet.getPosition( unixtime, tmp );
 		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
 		this.posGroup.position.multiplyScalar( unit );
-		if ( this.orbitQ ) this.posGroup.quaternion.premultiply( this.orbitQ );
+		if ( this.orbitQ ) {
+
+			this.posGroup.position.applyQuaternion( this.orbitQ );
+
+		}
 
 	};
 
@@ -1383,7 +1390,7 @@ DecoratedPlanet.init = function ( parent ) {
 	let wq = new Quaternion();
 	planets.jupiter.mesh.getWorldQuaternion( wq );
 	up.applyQuaternion( wq );
-	let upS = new Spherical().setFromVector3( up );
+	//let upS = new Spherical().setFromVector3( up );
 
 	// Planet meshes are used only for intersections, so we will throw
 	// the moon meshes in there, too.
