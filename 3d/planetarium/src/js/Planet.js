@@ -49,7 +49,7 @@ const j2000_millis = j2000.getTime();
 // Approx conversion from TT, 64.184 seconds ahead, to UTC.
 // http://njsas.org/projects/speed_of_light/roemer/tt-utc.html
 const e1997_01_16_00TT =
-	  new Date( '1997-01-16:T00:00:00.000Z' ).getTime() - 64184;
+	  new Date( '1997-01-16T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
 
@@ -261,7 +261,7 @@ class Planet {
 			const gmstHours = 24.06570982441908 * nj;
 
 			return ( gmstHours * this.rotationRate +
-							this.rotationAtJ2000 ) % 360;
+							this.rotationAtEpoch ) % 360;
 
 		}
 
@@ -298,7 +298,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 281.01, decl: 61.41 },
 		rotationRate: 360 / 1407.6,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	venus: {
 		name: 'Venus',
@@ -317,7 +317,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 272.76, decl: 67.16 },
 		rotationRate: - 360 / 5832.5,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	earth: {
 		name: 'Earth',
@@ -332,7 +332,7 @@ const planetInfo = {
 		celestialPole: { ra: 0, decl: 90 }, //     celestial north pole, degrees
 		rotationRate: 15, //                       degrees per earth hour
 		// initial rotation at epoch
-		rotationAtJ2000: 18.697374558 * 15 - 0.2682,
+		rotationAtEpoch: 18.697374558 * 15 - 0.2682,
 	},
 	mars: {
 		name: 'Mars',
@@ -351,7 +351,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 317.68, decl: 52.89 },
 		rotationRate: 360 / 24.6,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 
 	// Don't need extra fields for now, since
@@ -377,7 +377,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 268.06, decl: 64.50 },
 		rotationRate: 360 / 9.9,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	saturn: {
 		name: 'Saturn',
@@ -396,7 +396,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 40.60, decl: 83.54 },
 		rotationRate: 360 / 10.7,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 		rings: { innerRadius: 74500, outerRadius: 136780 /* A-ring */}, // in KM
 	},
 	uranus: {
@@ -416,7 +416,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 		rings: { innerRadius: 26800, outerRadius: 51207 }, // epsilon
 		// ring + avg(?) width//97700 }, // in KM
 	},
@@ -437,7 +437,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 299.36, decl: 43.46 },
 		rotationRate: 360 / 16.1,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	sun: {
 		name: 'Sun',
@@ -455,7 +455,7 @@ const planetInfo = {
 		luminosity: 382.8e24, // Joules/sec. = watts
 		celestialPole: { ra: 286.13, decl: 63.87 },
 		rotationRate: 360 / ( 25.05 * 24 ),
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 
 	},
 	barycenter: { // of solar system
@@ -477,7 +477,7 @@ const planetInfo = {
 		f: 38.35125000, // f
 		luminosity: 0, // Joules/sec. = watts
 		rotationRate: 0,
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 
 	},
 	moon: {
@@ -493,7 +493,7 @@ const planetInfo = {
 		// added empirical correction term because I can't get actual
 		// synchronous rotation to work
 		rotationRate: 360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
-		rotationAtJ2000: 210,
+		rotationAtEpoch: 210,
 	},
 	earth_moon: { // barycenter
 		pseudoplanet: true,
@@ -529,7 +529,7 @@ let moonInfo = {
 		refPlane: { ra: 268.057, decl: 64.495 },
 		celestialPole: { ra: 268.057, decl: 64.495 },
 		rotationRate: 15000 / 1769, // synchronous
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	europa: {
 		planet: 'jupiter',
@@ -547,7 +547,7 @@ let moonInfo = {
 		refPlane: { ra: 268.084, decl: 64.506 },
 		celestialPole: { ra: 268.084, decl: 64.506 },
 		rotationRate: 15000 / 3551, // synchronous
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	ganymede: {
 		planet: 'jupiter',
@@ -565,10 +565,10 @@ let moonInfo = {
 		refPlane: { ra: 268.168, decl: 64.543 },
 		celestialPole: { ra: 268.168, decl: 64.543 },
 		rotationRate: 15000 / 7155, // synchronous
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
 	},
 	callisto: {
-		planet: 'Jupiter',
+		planet: 'jupiter',
 		name: 'Callisto',
 		diamKM: 2410.3 * 2,
 		meanDistance: 778.6, // millions of km, same as jupiter
@@ -583,7 +583,61 @@ let moonInfo = {
 		refPlane: { ra: 268.639, decl: 64.749 },
 		celestialPole: { ra: 268.639, decl: 64.749 },
 		rotationRate: 1500 / 1669, // synchronous
-		rotationAtJ2000: 0,
+		rotationAtEpoch: 0,
+	},
+	titan: {
+		planet: 'saturn',
+		name: 'Titan',
+		diamKM: 2575 * 2,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 1221865 / AU, a_dot: 0,
+		e_0: 0.0288, e_dot: 0,
+		i_0: 0.306, i_dot: 0,
+		M_0: 163.310, M_dot: 22.5769756 * 36525,
+ 		obar_0: 180.532, obar_dot: 36000 / 352.12,
+		oMega_0: 28.060, oMega_dot: 36000 / 704.60,
+		refPlane: { ra: 36.214, decl: 83.949 },
+		celestialPole: { ra: 36.214, decl: 83.949 },
+		rotationRate: 1500 / 1595, // synchronous
+		rotationAtEpoch: 0,
+	},
+	rhea: {
+		planet: 'saturn',
+		name: 'Rhea',
+		diamKM: 754 * 2,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 527068 / AU, a_dot: 0,
+		e_0: 0.0002, e_dot: 0,
+		i_0: 0.333, i_dot: 0,
+		M_0: 179.781, M_dot: 79.6900459 * 36525,
+ 		obar_0: 241.619, obar_dot: 36000 / 17.939,
+		oMega_0: 351.042, oMega_dot: 36000 / 35.832,
+		refPlane: { ra: 40.328, decl: 83.559 },
+		celestialPole: { ra: 40.328, decl: 83.559 },
+		rotationRate: 15000 / 4518, // synchronous
+		rotationAtEpoch: 0,
+	},
+	triton: {
+		planet: 'neptune',
+		name: 'Triton',
+		diamKM: 1353.4 * 2,
+		meanDistance: 4495.1, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 354759 / AU, a_dot: 0,
+		e_0: 0, e_dot: 0,
+		i_0: 156.865, i_dot: 0,
+		M_0: 352.257, M_dot: 61.2572638 * 36525,
+		obar_0: 66.142, obar_dot: 36000 / 386.371,
+		oMega_0: 177.608, oMega_dot: 36000 / 687.446,
+		refPlane: { ra: 299.456, decl: 43.414 },
+		celestialPole: { ra: 299.456, decl: 43.414 },
+		rotationRate: - 15000 / 5877, // synchronous, backwards
+		rotationAtEpoch: 0,
 	},
 };
 
@@ -612,10 +666,17 @@ let moonObjects = {
 	europa: new Planet( moonInfo.europa ),
 	ganymede: new Planet( moonInfo.ganymede ),
 	callisto: new Planet( moonInfo.callisto ),
+	titan: new Planet( moonInfo.titan ),
+	rhea: new Planet( moonInfo.rhea ),
+	triton: new Planet( moonInfo.triton ),
 };
 
 planetInfo.jupiter.moonNames =
 	[ 'io', 'europa', 'ganymede', 'callisto' ];
+planetInfo.saturn.moonNames =
+	[ 'titan', 'rhea', ];
+planetInfo.neptune.moonNames =
+	[ 'triton' ];
 
 function moon_keplerEclipticCoords( unixtime, T ) {
 

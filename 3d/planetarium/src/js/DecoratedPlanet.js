@@ -86,7 +86,7 @@ class DecoratedPlanet {
 
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
-		this.posGroup = new Group(); // position group
+		this.posGroup = new Group(); // position and obliquity group
 		this.posGroup.name = this.name + '_position_group';
 		this.posGroup.add( this.group );
 
@@ -399,12 +399,6 @@ class DecoratedPlanet {
 			Utils.radians( this.planet.getRotationDegrees( unixtime ) );
 		this.group.setRotationFromAxisAngle( Utils.yaxis,
 											 rotation );
-
-		if ( this.q ) {
-
-			this.group.quaternion.premultiply( this.q );
-
-		}
 
 		this.updatePosition( unixtime );
 
@@ -957,6 +951,7 @@ const textures = {
 	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
+		shadowingPlanets: [ 'Titan', 'Rhea' ],
 		rings: {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif'
@@ -971,6 +966,7 @@ const textures = {
 	},
 	'Neptune': {
 		path: 'images/neptunemap.jpg',
+		shadowingPlanets: [ 'Triton' ],
 		rotationDegrees: 0,
 		albedoAdj: 0.3,
 	},
@@ -1000,6 +996,27 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
+		//albedoAdj: 0.3,
+	},
+	'Titan': {
+		path: 'images/usgs/titancyl1.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		//albedoAdj: 0.3,
+	},
+	'Rhea': {
+		path: 'images/usgs/rhea_PIA12803.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		//albedoAdj: 0.3,
+	},
+	'Triton': {
+		path: 'images/usgs/tritoncyl1b.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
 		//albedoAdj: 0.3,
 	},
 };
@@ -1078,12 +1095,12 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
+		tmp.normalize();
 
 		// Should these two take orbitQ into account if it exists?
 
-		// rotate group so y-axis points to celestial north pole
-		this.q = this.q || new Quaternion();
-		Utils.getQuaternion( Utils.origin, Utils.yaxis, tmp, this.q );
+		// rotate posGroup so y-axis points to celestial north pole
+		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, tmp );
 
 		// World quaternion that rotates our north pole to the Y-axis.
 		pole.setFromSpherical( this.northPole );
@@ -1342,6 +1359,9 @@ DecoratedPlanet.init = function ( parent ) {
 	moons.europa = new DecoratedPlanet( moonObjects.europa );
 	moons.ganymede = new DecoratedPlanet( moonObjects.ganymede );
 	moons.callisto = new DecoratedPlanet( moonObjects.callisto );
+	moons.titan = new DecoratedPlanet( moonObjects.titan );
+	moons.rhea = new DecoratedPlanet( moonObjects.rhea );
+	moons.triton = new DecoratedPlanet( moonObjects.triton );
 
 	planets.sun.createPlanetMesh();
 	planets.moon.createPlanetMesh();
@@ -1360,6 +1380,9 @@ DecoratedPlanet.init = function ( parent ) {
 	moons.europa.createPlanetMesh();
 	moons.ganymede.createPlanetMesh();
 	moons.callisto.createPlanetMesh();
+	moons.titan.createPlanetMesh();
+	moons.rhea.createPlanetMesh();
+	moons.triton.createPlanetMesh();
 
 	planets.sun.setParent( parent );
 	planets.moon.setParent( parent );
@@ -1384,13 +1407,16 @@ DecoratedPlanet.init = function ( parent ) {
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
 	};
-
-	planets.jupiter.posGroup.updateWorldMatrix( true );
-	let up = Utils.yaxis.clone();
-	let wq = new Quaternion();
-	planets.jupiter.mesh.getWorldQuaternion( wq );
-	up.applyQuaternion( wq );
-	//let upS = new Spherical().setFromVector3( up );
+	moons.titan.setParent( planets.saturn.posGroup );
+	moons.rhea.setParent( planets.saturn.posGroup );
+	planets.saturn.moons = {
+		titan: moons.titan,
+		rhea: moons.rhea,
+	};
+	moons.triton.setParent( planets.neptune.posGroup );
+	planets.neptune.moons = {
+		triton: moons.triton,
+	};
 
 	// Planet meshes are used only for intersections, so we will throw
 	// the moon meshes in there, too.
@@ -1411,6 +1437,9 @@ DecoratedPlanet.init = function ( parent ) {
 	planetMeshes.push( moons.europa.mesh );
 	planetMeshes.push( moons.ganymede.mesh );
 	planetMeshes.push( moons.callisto.mesh );
+	planetMeshes.push( moons.titan.mesh );
+	planetMeshes.push( moons.rhea.mesh );
+	planetMeshes.push( moons.triton.mesh );
 
 	innerPlanets.push( planets.mercury );
 	innerPlanets.push( planets.venus );
