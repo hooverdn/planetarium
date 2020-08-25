@@ -650,7 +650,8 @@ class StarLabel {
 				}
 
 			}
-			ssettings.set( 'decoration', 'colorblind', colors === colorBlindFriendlyColors );
+			ssettings.set( 'decoration', 'colorblind',
+						   colors === colorBlindFriendlyColors );
 
 		}
 
@@ -660,7 +661,7 @@ class StarLabel {
 
 		// 0.90 keeps label size steady, 0.88 lets them grow a bit.
 		return StarLabel.baseStarScaleFactor /
-			Math.max( 1, Math.pow( zoom, 0.84 ) );
+			Math.max( 1, Math.pow( zoom, 0.90 ), zoom * 0.60 );
 
 	}
 
