@@ -951,7 +951,7 @@ const textures = {
 	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
-		shadowingPlanets: [ 'Titan', 'Rhea' ],
+		shadowingPlanets: [ 'Titan', 'Rhea', 'Iapetus' ],
 		rings: {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif'
@@ -1007,6 +1007,27 @@ const textures = {
 	},
 	'Rhea': {
 		path: 'images/usgs/rhea_PIA12803.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		//albedoAdj: 0.3,
+	},
+	'Dione': {
+		path: 'images/usgs/dionecyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		//albedoAdj: 0.3,
+	},
+	'Tethys': {
+		path: 'images/usgs/tethyscyl1.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		//albedoAdj: 0.3,
+	},
+	'Iapetus': {
+		path: 'images/usgs/iapetuscyl2.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1342,104 +1363,62 @@ DecoratedPlanet.loadTextures = function ( next ) {
 
 DecoratedPlanet.init = function ( parent ) {
 
-	planets.sun = new DecoratedPlanet( planetObjects.sun );
-	planets.earth_moon = new DecoratedPlanet( planetObjects.earth_moon );
-	planets.mercury = new DecoratedPlanet( planetObjects.mercury );
-	planets.venus = new DecoratedPlanet( planetObjects.venus );
-	planets.earth = new DecoratedPlanet( planetObjects.earth );
-	planets.moon = new DecoratedPlanet( planetObjects.moon );
-	planets.mars = new DecoratedPlanet( planetObjects.mars );
-	planets.jupiter = new DecoratedPlanet( planetObjects.jupiter );
-	planets.saturn = new DecoratedPlanet( planetObjects.saturn );
-	planets.uranus = new DecoratedPlanet( planetObjects.uranus );
-	planets.neptune = new DecoratedPlanet( planetObjects.neptune );
-	planets.barycenter = new DecoratedPlanet( planetObjects.barycenter );
+	for ( let key in planetObjects ) {
 
-	moons.io = new DecoratedPlanet( moonObjects.io );
-	moons.europa = new DecoratedPlanet( moonObjects.europa );
-	moons.ganymede = new DecoratedPlanet( moonObjects.ganymede );
-	moons.callisto = new DecoratedPlanet( moonObjects.callisto );
-	moons.titan = new DecoratedPlanet( moonObjects.titan );
-	moons.rhea = new DecoratedPlanet( moonObjects.rhea );
-	moons.triton = new DecoratedPlanet( moonObjects.triton );
+		if ( ! planetObjects[ key ].pseudoplanet ) {
 
-	planets.sun.createPlanetMesh();
-	planets.moon.createPlanetMesh();
-	planets.mercury.createPlanetMesh();
-	planets.venus.createPlanetMesh();
-	planets.earth.createPlanetMesh();
-	planets.mars.createPlanetMesh();
-	planets.jupiter.createPlanetMesh();
-	planets.saturn.createPlanetMesh();
-	planets.uranus.createPlanetMesh();
-	planets.neptune.createPlanetMesh();
-	planets.barycenter.createPlanetMesh();
-	planets.earth_moon.createPlanetMesh();
+			planets[ key ] = new DecoratedPlanet( planetObjects[ key ] );
+			planets[ key ].createPlanetMesh();
+			planets[ key ].setParent( parent );
 
-	moons.io.createPlanetMesh();
-	moons.europa.createPlanetMesh();
-	moons.ganymede.createPlanetMesh();
-	moons.callisto.createPlanetMesh();
-	moons.titan.createPlanetMesh();
-	moons.rhea.createPlanetMesh();
-	moons.triton.createPlanetMesh();
+			// Planet meshes are used only for intersections.
+			planetMeshes.push( planets[ key ].mesh );
 
-	planets.sun.setParent( parent );
-	planets.moon.setParent( parent );
-	planets.mercury.setParent( parent );
-	planets.venus.setParent( parent );
-	planets.earth.setParent( parent );
-	planets.mars.setParent( parent );
-	planets.jupiter.setParent( parent );
-	planets.saturn.setParent( parent );
-	planets.uranus.setParent( parent );
-	planets.neptune.setParent( parent );
-	planets.barycenter.setParent( parent );
-	planets.earth_moon.setParent( parent );
+		}
 
-	moons.io.setParent( planets.jupiter.posGroup );
-	moons.europa.setParent( planets.jupiter.posGroup );
-	moons.ganymede.setParent( planets.jupiter.posGroup );
-	moons.callisto.setParent( planets.jupiter.posGroup );
+	}
+
+	for ( let key in moonObjects ) {
+
+		moons[ key ] = new DecoratedPlanet( moonObjects[ key ] );
+		moons[ key ].createPlanetMesh();
+
+		// We also need moon meshes for intersections.
+		planetMeshes.push( moons[ key ].mesh );
+
+	}
+
 	planets.jupiter.moons = {
 		io: moons.io,
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
 	};
-	moons.titan.setParent( planets.saturn.posGroup );
-	moons.rhea.setParent( planets.saturn.posGroup );
 	planets.saturn.moons = {
 		titan: moons.titan,
 		rhea: moons.rhea,
+		dione: moons.dione,
+		tethys: moons.tethys,
+		iapetus: moons.iapetus,
 	};
-	moons.triton.setParent( planets.neptune.posGroup );
 	planets.neptune.moons = {
 		triton: moons.triton,
 	};
 
-	// Planet meshes are used only for intersections, so we will throw
-	// the moon meshes in there, too.
-	planetMeshes.push( planets.sun.mesh );
-	planetMeshes.push( planets.mercury.mesh );
-	planetMeshes.push( planets.venus.mesh );
-	planetMeshes.push( planets.earth.mesh );
-	planetMeshes.push( planets.mars.mesh );
-	planetMeshes.push( planets.jupiter.mesh );
-	planetMeshes.push( planets.saturn.mesh );
-	planetMeshes.push( planets.uranus.mesh );
-	planetMeshes.push( planets.neptune.mesh );
-	planetMeshes.push( planets.moon.mesh );
-	planetMeshes.push( planets.barycenter.mesh );
-	planetMeshes.push( planets.earth_moon.mesh );
+	for ( let planetKey in planets ) {
 
-	planetMeshes.push( moons.io.mesh );
-	planetMeshes.push( moons.europa.mesh );
-	planetMeshes.push( moons.ganymede.mesh );
-	planetMeshes.push( moons.callisto.mesh );
-	planetMeshes.push( moons.titan.mesh );
-	planetMeshes.push( moons.rhea.mesh );
-	planetMeshes.push( moons.triton.mesh );
+		let planet = planets[ planetKey ];
+		if ( planet.moons ) {
+
+			for ( let key in planet.moons ) {
+
+				planet.moons[ key ].setParent( planet.posGroup );
+
+			}
+
+		}
+
+	}
 
 	innerPlanets.push( planets.mercury );
 	innerPlanets.push( planets.venus );

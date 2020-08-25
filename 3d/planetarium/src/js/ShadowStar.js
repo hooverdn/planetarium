@@ -111,20 +111,16 @@ class ShadowStar {
 
 		ShadowStar.allShadows = [];
 		let allShadows = ShadowStar.allShadows;
-		allShadows.push( new ShadowStar( planets.sun, camera ) );
-		allShadows.push( new ShadowStar( planets.mercury, camera ) );
-		allShadows.push( new ShadowStar( planets.venus, camera ) );
-		allShadows.push( new ShadowStar( planets.earth, camera ) );
-		allShadows.push( new ShadowStar( planets.moon, camera ) );
-		allShadows.push( new ShadowStar( planets.mars, camera ) );
-		allShadows.push( new ShadowStar( planets.jupiter, camera ) );
-		allShadows.push( new ShadowStar( planets.saturn, camera ) );
-		allShadows.push( new ShadowStar( planets.uranus, camera ) );
-		allShadows.push( new ShadowStar( planets.neptune, camera ) );
-		allShadows.push( new ShadowStar( moons.io, camera ) );
-		allShadows.push( new ShadowStar( moons.europa, camera ) );
-		allShadows.push( new ShadowStar( moons.ganymede, camera ) );
-		allShadows.push( new ShadowStar( moons.callisto, camera ) );
+		for ( let key in planets ) {
+
+			allShadows.push( new ShadowStar( planets[ key ], camera ) );
+
+		}
+		for ( let key in moons ) {
+
+			allShadows.push( new ShadowStar( moons[ key ], camera ) );
+
+		}
 
 		LabeledStar.shadows =
 			allShadows.filter( shadow => shadow.planet !== planets.moon );

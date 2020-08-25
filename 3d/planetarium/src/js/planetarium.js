@@ -508,47 +508,52 @@ function init2( window ) {
 				Math.pow( tolerance / viewer.getZoom(), 2 )
 			);
 
-		let unixtime = undefined;
-		if ( intersections.length > 0 || planetsNearRay.length > 0 ) {
+		if ( intersections.length || planetsNearRay.length > 0 ) {
 
-			unixtime = time.getTime();
+			let unixtime = time.getTime();
 			getPositionInSolarSystem( viewer.camera, pos );
 
-		}
+			// Should discard moon if we are on an outer planet.
 
-		// should discard moon if we are on an outer planet.
-		for ( let idx = 0; idx < intersections.length; idx ++ ) {
+			// We are keeping intersections and not just using
+			// planetsNearRay, because planetsNearRay finds only
+			// planets whose *center* is within a few degrees of the ray,
+			// whereas intersections can find objects whose disk is bigger
+			// than that.
+			for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
-			if ( msgHTML != '' ) {
+				if ( msgHTML != '' ) {
 
-				msgHTML += '<br>';
+					msgHTML += '<br>';
 
-			}
-			let planet = intersections[ idx ].object.planet;
-			if ( planet !== planets.barycenter &&
-				 planet !== planets.earth_moon ) {
+				}
+				let planet = intersections[ idx ].object.planet;
+				if ( planet !== planets.barycenter &&
+					 planet !== planets.earth_moon ) {
 
-				msgHTML += planet.getDataString( unixtime, pos );
-				firstBodyThisTime = firstBodyThisTime || planet;
+					msgHTML += planet.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || planet;
 
-			}
-			planetsNearRay = planetsNearRay.filter( item => item !== planet );
-
-		}
-
-		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
-
-			if ( msgHTML != '' ) {
-
-				msgHTML += '<br>';
+				}
+				planetsNearRay = planetsNearRay.filter( item => item !== planet );
 
 			}
-			let planet = planetsNearRay[ idx ];
-			if ( planet !== planets.barycenter &&
-				 planet !== planets.earth_moon ) {
 
-				msgHTML += planet.getDataString( unixtime, pos );
-				firstBodyThisTime = firstBodyThisTime || planet;
+			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+
+				if ( msgHTML != '' ) {
+
+					msgHTML += '<br>';
+
+				}
+				let planet = planetsNearRay[ idx ];
+				if ( planet !== planets.barycenter &&
+					 planet !== planets.earth_moon ) {
+
+					msgHTML += planet.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || planet;
+
+				}
 
 			}
 

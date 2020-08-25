@@ -280,6 +280,25 @@ Planet.kepler_eq_tol = 0.000001;
 // Orbital poles from https://en.wikipedia.org/wiki/Orbital_pole
 
 const planetInfo = {
+	sun: {
+		name: 'Sun',
+		diamKM: 1391400,
+		polarRadius: 695700,
+		eqRadius: 695700,
+		color: 0xffff00,
+		a_0: 0.0, a_dot: 0.0, // a
+		e_0: 0.0, e_dot: 0.0, // e
+		i_0: 0.0, i_dot: 0.0, // I
+		l_0: 0.0, l_dot: 0.0, // L
+		obar_0: 0.0, obar_dot: 0.0, // omega_bar - long. of perihelion
+		oMega_0: 0.0, oMega_dot: 0.0, // Omega - long of ascending node
+		b_v: 0.656,
+		luminosity: 382.8e24, // Joules/sec. = watts
+		celestialPole: { ra: 286.13, decl: 63.87 },
+		rotationRate: 360 / ( 25.05 * 24 ),
+		rotationAtEpoch: 0,
+
+	},
 	mercury: {
 		name: 'Mercury',
 		diamKM: 4879, // diam in km
@@ -438,25 +457,6 @@ const planetInfo = {
 		celestialPole: { ra: 299.36, decl: 43.46 },
 		rotationRate: 360 / 16.1,
 		rotationAtEpoch: 0,
-	},
-	sun: {
-		name: 'Sun',
-		diamKM: 1391400,
-		polarRadius: 695700,
-		eqRadius: 695700,
-		color: 0xffff00,
-		a_0: 0.0, a_dot: 0.0, // a
-		e_0: 0.0, e_dot: 0.0, // e
-		i_0: 0.0, i_dot: 0.0, // I
-		l_0: 0.0, l_dot: 0.0, // L
-		obar_0: 0.0, obar_dot: 0.0, // omega_bar - long. of perihelion
-		oMega_0: 0.0, oMega_dot: 0.0, // Omega - long of ascending node
-		b_v: 0.656,
-		luminosity: 382.8e24, // Joules/sec. = watts
-		celestialPole: { ra: 286.13, decl: 63.87 },
-		rotationRate: 360 / ( 25.05 * 24 ),
-		rotationAtEpoch: 0,
-
 	},
 	barycenter: { // of solar system
 		pseudoplanet: true,
@@ -621,6 +621,60 @@ let moonInfo = {
 		rotationRate: 15000 / 4518, // synchronous
 		rotationAtEpoch: 0,
 	},
+	dione: {
+		planet: 'saturn',
+		name: 'Dione',
+		diamKM: 561.5 * 2,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 294672 / AU, a_dot: 0,
+		e_0: 0.0001, e_dot: 0,
+		i_0: 1.091, i_dot: 0,
+		M_0: 243.367, M_dot: 190.6979109 * 36525,
+ 		obar_0: 284.315, obar_dot: 36000 / 5.852,
+		oMega_0: 259.842, oMega_dot: 36000 / 4.982,
+		refPlane: { ra: 40.578, decl: 83.537 },
+		celestialPole: { ra: 40.578, decl: 83.537 },
+		rotationRate: 15000 / 1888, // synchronous
+		rotationAtEpoch: 0,
+	},
+	tethys: {
+		planet: 'saturn',
+		name: 'Tethys',
+		diamKM: 539 * 2,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 377415 / AU, a_dot: 0,
+		e_0: 0.0022, e_dot: 0,
+		i_0: 0.028, i_dot: 0,
+		M_0: 322.232, M_dot: 131.5349307 * 36525,
+ 		obar_0: 284.315, obar_dot: 36000 / 5.852,
+		oMega_0: 290.415, oMega_dot: 36000 / 11.709,
+		refPlane: { ra: 40.544, decl: 83.540 },
+		celestialPole: { ra: 40.544, decl: 83.540 },
+		rotationRate: 15000 / 2737, // synchronous
+		rotationAtEpoch: 0,
+	},
+	iapetus: {
+		planet: 'saturn',
+		name: 'Iapetus',
+		diamKM: 722 * 2,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 3560854 / AU, a_dot: 0,
+		e_0: 0.0293, e_dot: 0,
+		i_0: 8.298, i_dot: 0,
+		M_0: 201.789, M_dot: 4.5379416 * 36525,
+ 		obar_0: 271.606, obar_dot: 3600000 / 167669,
+		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
+		refPlane: { ra: 284.715, decl: 78.749 },
+		celestialPole: { ra: 284.715, decl: 78.749 },
+		rotationRate: 1500 / 7933, // synchronous
+		rotationAtEpoch: 0,
+	},
 	triton: {
 		planet: 'neptune',
 		name: 'Triton',
@@ -646,37 +700,27 @@ let moonInfo = {
 // Adrastea	129000.	0.0018 	328.047	135.673	0.054	228.378 	1206.9988064	0.298	0.058	0.116	268.057 	64.496	0.000 	11
 // Metis	128000.	0.0012 	297.177	276.047	0.019	146.912 	1221.2545982	0.295	0.057	0.115	268.057 	64.496	0.000 	11
 
-let planetObjects = {
-	sun: new Planet( planetInfo.sun ),
-	mercury: new Planet( planetInfo.mercury ),
-	venus: new Planet( planetInfo.venus ),
-	earth: new Planet( planetInfo.earth ),
-	moon: new Planet( planetInfo.moon ),
-	mars: new Planet( planetInfo.mars ),
-	jupiter: new Planet( planetInfo.jupiter ),
-	saturn: new Planet( planetInfo.saturn ),
-	uranus: new Planet( planetInfo.uranus ),
-	neptune: new Planet( planetInfo.neptune ),
-	barycenter: new Planet( planetInfo.barycenter ),
-	earth_moon: new Planet( planetInfo.earth_moon ),
-};
-
-let moonObjects = {
-	io: new Planet( moonInfo.io ),
-	europa: new Planet( moonInfo.europa ),
-	ganymede: new Planet( moonInfo.ganymede ),
-	callisto: new Planet( moonInfo.callisto ),
-	titan: new Planet( moonInfo.titan ),
-	rhea: new Planet( moonInfo.rhea ),
-	triton: new Planet( moonInfo.triton ),
-};
 
 planetInfo.jupiter.moonNames =
 	[ 'io', 'europa', 'ganymede', 'callisto' ];
 planetInfo.saturn.moonNames =
-	[ 'titan', 'rhea', ];
+	[ 'titan', 'rhea', 'dione', 'tethys', 'iapetus' ];
 planetInfo.neptune.moonNames =
 	[ 'triton' ];
+
+let planetObjects = {};
+for ( let key in planetInfo ) {
+
+	planetObjects[ key ] = new Planet( planetInfo[ key ] );
+
+}
+
+let moonObjects = {};
+for ( let key in moonInfo ) {
+
+	moonObjects[ key ] = new Planet( moonInfo[ key ] );
+
+}
 
 function moon_keplerEclipticCoords( unixtime, T ) {
 
