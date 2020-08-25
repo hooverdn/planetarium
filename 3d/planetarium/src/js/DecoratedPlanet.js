@@ -970,6 +970,12 @@ const textures = {
 		rotationDegrees: 0,
 		albedoAdj: 0.3,
 	},
+	'Phobos': {
+		path: 'images/usgs/phoboscyl1.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Mars' ],
+		//albedoAdj: 0.3,
+	},
 	'Io': {
 		path: 'images/usgs/iocyl2.jpg',
 		rotationDegrees: 0,
@@ -1425,6 +1431,9 @@ DecoratedPlanet.init = function ( parent ) {
 
 	}
 
+	planets.mars.moons = {
+		phobos: moons.phobos,
+	};
 	planets.jupiter.moons = {
 		io: moons.io,
 		europa: moons.europa,

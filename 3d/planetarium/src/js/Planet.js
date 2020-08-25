@@ -515,6 +515,24 @@ const planetInfo = {
 
 // https://ssd.jpl.nasa.gov/?sat_elem
 let moonInfo = {
+	phobos: {
+		planet: 'mars',
+		name: 'Phobos',
+		diamKM: 10.2 * 2,
+		meanDistance: 227.9, // millions of km
+		color: 0xff0000,
+		epoch: e1997_01_16_00TT,
+		a_0: 9376 / AU, a_dot: 0,
+		e_0: 0.0151, e_dot: 0,
+		i_0: 1.075, i_dot: 0,
+		M_0: 91.059, M_dot: 1128.8447569 * 36525,
+		obar_0: 150.057, obar_dot: 36000 / 1.1316,
+		oMega_0: 207.784, oMega_dot: 36000 / 2.2617,
+		refPlane: { ra: 317.671, decl: 52.893 },
+		celestialPole: { ra: 317.671, decl: 52.893 },
+		rotationRate: 15 / 0.3189, // synchronous
+		rotationAtEpoch: 0,
+	},
 	io: {
 		planet: 'jupiter',
 		name: 'Io',
@@ -793,6 +811,7 @@ let moonInfo = {
 // Metis	128000.	0.0012 	297.177	276.047	0.019	146.912 	1221.2545982	0.295	0.057	0.115	268.057 	64.496	0.000 	11
 
 
+planetInfo.mars.moonNames = [ 'phobos' ];
 planetInfo.jupiter.moonNames =
 	[ 'io', 'europa', 'ganymede', 'callisto' ];
 planetInfo.saturn.moonNames =
