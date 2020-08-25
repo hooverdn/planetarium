@@ -50,6 +50,8 @@ const j2000_millis = j2000.getTime();
 // http://njsas.org/projects/speed_of_light/roemer/tt-utc.html
 const e1997_01_16_00TT =
 	  new Date( '1997-01-16T00:00:00.000Z' ).getTime() - 64184;
+const e1980_01_01_00TT =
+	  new Date( '1980-01-01T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
 
@@ -524,8 +526,8 @@ let moonInfo = {
 		e_0: 0.0041, e_dot: 0,
 		i_0: 0.036, i_dot: 0,
 		M_0: 342.021, M_dot: 203.4889583 * 36525,
-		obar_0: 84.129, obar_dot: 36000 / 1.625,
-		oMega_0: 43.977, oMega_dot: 36000 / 7.420,
+		obar_0: 84.129, obar_dot: 36000000 / 1625,
+		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		celestialPole: { ra: 268.057, decl: 64.495 },
 		rotationRate: 15000 / 1769, // synchronous
@@ -542,8 +544,8 @@ let moonInfo = {
 		e_0: 0.0094, e_dot: 0,
 		i_0: 0.466, i_dot: 0,
 		M_0: 171.016, M_dot: 101.3747242 * 36525,
-		obar_0: 88.970, obar_dot: 36000 / 1.394,
-		oMega_0: 219.106, oMega_dot: 36000 / 30.184,
+		obar_0: 88.970, obar_dot: 36000000 / 1394,
+		oMega_0: 219.106, oMega_dot: 36000000 / 30184,
 		refPlane: { ra: 268.084, decl: 64.506 },
 		celestialPole: { ra: 268.084, decl: 64.506 },
 		rotationRate: 15000 / 3551, // synchronous
@@ -560,8 +562,8 @@ let moonInfo = {
 		e_0: 0.0013, e_dot: 0,
 		i_0: 0.177, i_dot: 0,
 		M_0: 317.540, M_dot: 50.3176072 * 36525,
-		obar_0: 192.417, obar_dot: 36000 / 63.549,
-		oMega_0: 63.552, oMega_dot: 36000 / 132.654,
+		obar_0: 192.417, obar_dot: 36000000 / 63549,
+		oMega_0: 63.552, oMega_dot: 36000000 / 132654,
 		refPlane: { ra: 268.168, decl: 64.543 },
 		celestialPole: { ra: 268.168, decl: 64.543 },
 		rotationRate: 15000 / 7155, // synchronous
@@ -578,8 +580,8 @@ let moonInfo = {
 		e_0: 0.0074, e_dot: 0,
 		i_0: 0.192, i_dot: 0,
 		M_0: 181.408, M_dot: 21.5710728 * 36525,
- 		obar_0: 52.643, obar_dot: 36000 / 205.75,
-		oMega_0: 298.848, oMega_dot: 36000 / 338.82,
+ 		obar_0: 52.643, obar_dot: 36000000 / 205750,
+		oMega_0: 298.848, oMega_dot: 36000000 / 338820,
 		refPlane: { ra: 268.639, decl: 64.749 },
 		celestialPole: { ra: 268.639, decl: 64.749 },
 		rotationRate: 1500 / 1669, // synchronous
@@ -606,7 +608,7 @@ let moonInfo = {
 	rhea: {
 		planet: 'saturn',
 		name: 'Rhea',
-		diamKM: 754 * 2,
+		diamKM: 763 * 2,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -642,7 +644,7 @@ let moonInfo = {
 	tethys: {
 		planet: 'saturn',
 		name: 'Tethys',
-		diamKM: 539 * 2,
+		diamKM: 530 * 2,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -660,7 +662,7 @@ let moonInfo = {
 	iapetus: {
 		planet: 'saturn',
 		name: 'Iapetus',
-		diamKM: 722 * 2,
+		diamKM: 734 * 2,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -675,6 +677,96 @@ let moonInfo = {
 		rotationRate: 1500 / 7933, // synchronous
 		rotationAtEpoch: 0,
 	},
+	miranda: {
+		planet: 'uranus',
+		name: 'Miranda',
+		diamKM: 235 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1980_01_01_00TT,
+		a_0: 129900 / AU, a_dot: 0,
+		e_0: 0.0013, e_dot: 0,
+		i_0: 4.338, i_dot: 0,
+		M_0: 311.330, M_dot: 254.6906576 * 36525,
+ 		obar_0: 68.312, obar_dot: 3600000 / 8913,
+		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
+		// refPlane: { ra: 284.715, decl: 78.749 }, // Uranus's equatorial plane
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 15000 / 1413, // synchronous
+		rotationAtEpoch: 0,
+	},
+	ariel: {
+		planet: 'uranus',
+		name: 'Ariel',
+		diamKM: 578 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1980_01_01_00TT,
+		a_0: 190900 / AU, a_dot: 0,
+		e_0: 0.0012, e_dot: 0,
+		i_0: 0.041, i_dot: 0,
+		M_0: 39.481, M_dot: 142.8356579 * 36525,
+ 		obar_0: 115.349, obar_dot: 36000000 / 28788,
+		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
+		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 15000 / 2520, // synchronous
+		rotationAtEpoch: 0,
+	},
+	umbriel: {
+		planet: 'uranus',
+		name: 'Umbriel',
+		diamKM: 584.7 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1980_01_01_00TT,
+		a_0: 266000 / AU, a_dot: 0,
+		e_0: 0.0039, e_dot: 0,
+		i_0: 0.128, i_dot: 0,
+		M_0: 12.469, M_dot: 86.8688879 * 36525,
+ 		obar_0: 84.709, obar_dot: 36000000 / 63146,
+		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
+		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 15000 / 4144, // synchronous
+		rotationAtEpoch: 0,
+	},
+	titania: {
+		planet: 'uranus',
+		name: 'Titania',
+		diamKM: 788.9 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1980_01_01_00TT,
+		a_0: 436300 / AU, a_dot: 0,
+		e_0: 0.0011, e_dot: 0,
+		i_0: 0.079, i_dot: 0,
+		M_0: 24.614, M_dot: 41.3514246 * 36525,
+ 		obar_0: 284.400, obar_dot: 36000000 / 161525,
+		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
+		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 15000 / 8706, // synchronous
+		rotationAtEpoch: 0,
+	},
+	oberon: {
+		planet: 'uranus',
+		name: 'Oberon',
+		diamKM: 761.4 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1980_01_01_00TT,
+		a_0: 583500 / AU, a_dot: 0,
+		e_0: 0.0014, e_dot: 0,
+		i_0: 0.068, i_dot: 0,
+		M_0: 283.088, M_dot: 26.7394888 * 36525,
+ 		obar_0: 104.400, obar_dot: 36000000 / 161520,
+		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
+		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 15000 / 13460, // synchronous
+		rotationAtEpoch: 0,
+	},
 	triton: {
 		planet: 'neptune',
 		name: 'Triton',
@@ -686,8 +778,8 @@ let moonInfo = {
 		e_0: 0, e_dot: 0,
 		i_0: 156.865, i_dot: 0,
 		M_0: 352.257, M_dot: 61.2572638 * 36525,
-		obar_0: 66.142, obar_dot: 36000 / 386.371,
-		oMega_0: 177.608, oMega_dot: 36000 / 687.446,
+		obar_0: 66.142, obar_dot: 36000000 / 386371,
+		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
 		refPlane: { ra: 299.456, decl: 43.414 },
 		celestialPole: { ra: 299.456, decl: 43.414 },
 		rotationRate: - 15000 / 5877, // synchronous, backwards

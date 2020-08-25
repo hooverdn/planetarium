@@ -1033,6 +1033,41 @@ const textures = {
 		shinebackPlanet: 'Saturn',
 		//albedoAdj: 0.3,
 	},
+	'Miranda': {
+		path: 'images/usgs/mirandacyl1a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		//albedoAdj: 0.3,
+	},
+	'Ariel': {
+		path: 'images/usgs/arielcyl1a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		//albedoAdj: 0.3,
+	},
+	'Umbriel': {
+		path: 'images/usgs/umbrielcyl1a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		//albedoAdj: 0.3,
+	},
+	'Titania': {
+		path: 'images/usgs/titaniacyl1a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		//albedoAdj: 0.3,
+	},
+	'Oberon': {
+		path: 'images/usgs/oberoncyl1a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		//albedoAdj: 0.3,
+	},
 	'Triton': {
 		path: 'images/usgs/tritoncyl1b.jpg',
 		rotationDegrees: 0,
@@ -1109,8 +1144,10 @@ DecoratedPlanet.prototype.setParent = function () {
 			);
 			tmp.setFromSpherical( refPlaneNormal );
 			parent.worldToLocal( tmp );
+			// Quaternion that will turn y-axis of our posGroup to our
+			// actual celestial pole.
 			this.orbitQ = this.orbitQ || new Quaternion();
-			this.orbitQ.setFromUnitVectors( tmp, Utils.yaxis );
+			this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
 
 		}
 
@@ -1400,6 +1437,13 @@ DecoratedPlanet.init = function ( parent ) {
 		dione: moons.dione,
 		tethys: moons.tethys,
 		iapetus: moons.iapetus,
+	};
+	planets.uranus.moons = {
+		miranda: moons.miranda,
+		ariel: moons.ariel,
+		umbriel: moons.umbriel,
+		titania: moons.titania,
+		oberon: moons.oberon,
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,
