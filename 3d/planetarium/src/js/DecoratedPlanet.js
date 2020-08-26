@@ -684,6 +684,7 @@ class DecoratedPlanet {
 		let sunMesh = planets.sun.mesh;
 		let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
 		let shinebackName = textureData.shinebackPlanet || '';
+		let shinebackFF = textureData.shinebackFF || '1.0';
 		let shinebackPlanet = planets[ shinebackName.toLowerCase() ];
 
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
@@ -694,7 +695,11 @@ class DecoratedPlanet {
 		let builder = new MaterialBuilder();
 		builder.addMap( map, new Color( this.planet.color ) );
 		builder.addShadowPlanets( shadowNames.length );
-		if ( shinebackPlanet ) builder.setShineback( shinebackPlanet.planet.color );
+		if ( shinebackPlanet ) {
+
+			builder.setShineback( shinebackPlanet.planet.color, shinebackFF );
+
+		}
 		if ( loadedTextures[ textureData.normal ] ) {
 
 			builder.addNormalMap( loadedTextures[ textureData.normal ] );
@@ -718,6 +723,7 @@ class DecoratedPlanet {
 			let worldScale = new Vector3();
 			let sunWorldPosition = new Vector3();
 			let sunWorldScale = new Vector3();
+			let shinebackWorldScale = new Vector3();
 
 			let ringMeshViewPosition = new Vector3();
 			let ringMeshWorldScale = new Vector3();
@@ -749,13 +755,16 @@ class DecoratedPlanet {
 						let shinebackCenter =
 							material.uniforms.shinebackCenter.value;
 						shinebackPlanet.getWorldPosition( shinebackCenter );
+						shinebackPlanet.mesh.getWorldScale( shinebackWorldScale );
 						let proportionEclipsed =
-							Geometry.proportionEclipsed(
-								shinebackCenter,
+							Geometry.proportionShadowed(
 								sunWorldPosition,
 								sunWorldScale.x * sunMesh.geometry.parameters.radius,
 								worldPosition,
-								worldScale.x * self.mesh.geometry.parameters.radius
+								worldScale.x * self.mesh.geometry.parameters.radius,
+								shinebackCenter,
+								shinebackWorldScale.x *
+									shinebackPlanet.mesh.geometry.parameters.radius
 							);
 						material.uniforms.shinebackEclipsed.value = proportionEclipsed;
 
@@ -763,7 +772,9 @@ class DecoratedPlanet {
 						shinebackPlanet.mesh.getWorldScale( worldScale );
 
 						material.uniforms.shinebackRadius.value =
-							worldScale.x * shinebackPlanet.mesh.geometry.parameters.radius / shinebackPlanet.getPlanetMagnification();
+							shinebackWorldScale.x *
+							shinebackPlanet.mesh.geometry.parameters.radius /
+							shinebackPlanet.getPlanetMagnification();
 
 						material.uniforms.sunIntensity.value
 							= ssettings.get( 'planets', 'sunbrightness' );
@@ -929,6 +940,7 @@ const textures = {
 		albedoAdj: 0.33,
 		shadowingPlanets: [ 'Moon' ],
 		shinebackPlanet: 'Moon',
+		shinebackFF: '40000000.0',
 	},
 	'Moon': {
 		path: 'images/moon_color.jpg',
@@ -936,6 +948,7 @@ const textures = {
 		albedoAdj: 0.3,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
+		shinebackFF: '40000000.0',
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
@@ -981,6 +994,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
+		shinebackFF: '100000.0',
 		//albedoAdj: 0.3,
 	},
 	'Ganymede': {
@@ -988,13 +1002,14 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
+		shinebackFF: '500000.0',
 	},
 	'Europa': {
-		path: 'images/usgs/' +
-			'europacyl2.jpg',
+		path: 'images/usgs/europacyl2.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Callisto': {
@@ -1002,6 +1017,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Titan': {
@@ -1009,6 +1025,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Rhea': {
@@ -1016,6 +1033,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Dione': {
@@ -1023,6 +1041,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Tethys': {
@@ -1030,6 +1049,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Iapetus': {
@@ -1037,6 +1057,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Miranda': {
@@ -1044,6 +1065,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Ariel': {
@@ -1051,6 +1073,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Umbriel': {
@@ -1058,6 +1081,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Titania': {
@@ -1065,6 +1089,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Oberon': {
@@ -1072,6 +1097,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Triton': {
@@ -1079,6 +1105,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 };

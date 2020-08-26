@@ -24,7 +24,6 @@
 
 import {
 	Line3,
-	Plane,
 	Quaternion,
 	Spherical,
 	Vector2,
@@ -421,7 +420,7 @@ class Geometry {
 		planetCenter, planetRadius
 	) {
 
-		// First reduce to a plant orthogonal to the line from pos to
+		// First reduce to a plane orthogonal to the line from pos to
 		// sunCenter, with const 1.
 		sunCenter.sub( pos );
 		let sunDist = sunCenter.length();
@@ -448,6 +447,34 @@ class Geometry {
 			( Math.PI * sunRadius * sunRadius );
 
 	}
+
+	/**
+	 *  Find area of overlap of two planar disks with radii r1 and r2
+	 *  and distance dist between their centers.
+	 *
+	 *  <p>From https://mathworld.wolfram.com/Circle-CircleIntersection.html
+	 */
+	static diskOverlapArea( r1, r2, dist ) {
+
+		if ( r1 + r2 <= dist ) return 0;
+
+		let s1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2 * dist * r1 );
+		let s2 = ( dist * dist + r2 * r2 - r1 * r1 ) / ( 2 * dist * r2 );
+		let s3 =
+			( - dist + r1 + r2 ) *
+			( dist - r1 + r2 ) *
+			( dist + r1 - r2 ) *
+			( dist + r1 + r2 );
+
+		let t1 = r1 * r1 * Math.acos( Utils.clamp( s1, - 1, 1 ) );
+		let t2 = r2 * r2 * Math.acos( Utils.clamp( s2, - 1, 1 ) );
+		let t3 = 0.5 * Math.sqrt( Math.max( 0, s3 ) );
+
+		let A = t1 + t2 - t3;
+		return A;
+
+	}
+
 
 	/**
 	 *  Given a disk of radius 1 centered at the origin, return y_0
@@ -521,6 +548,45 @@ Geometry.dirAndUpToQuaternion = function () {
 		q.premultiply( qTmp );
 
 		return q;
+
+	};
+
+}();
+
+Geometry.proportionShadowed = function () {
+
+	let shadowCenter = new Vector3();
+
+	return function (
+		sunPos, sunRadius,
+		shadowingPos, shadowingRadius,
+		shadowedPos, shadowedRadius
+	) {
+
+		let line = new Line3( sunPos, shadowingPos );
+		line.closestPointToPoint( shadowedPos, false, shadowCenter );
+
+		let l1 = sunPos.distanceTo( shadowingPos );
+		if ( l1 >= sunPos.distanceTo( shadowedPos ) ) return 0;
+		let l2 = shadowCenter.distanceTo( shadowingPos );
+
+		// width of penumbra
+		let p = sunRadius * l2 / l1;
+		// diameter of umbra
+		let u = shadowingRadius * ( l1 + l2 ) / l1 - p;
+		// radius of umbra
+		u /= 2;
+
+		let shadowRadius = p + u;
+
+		let dist = shadowedPos.distanceTo( shadowCenter ) / shadowedRadius;
+
+		let penumbraProportion =
+			Geometry.diskOverlapArea( 1, shadowRadius / shadowedRadius, dist ) / Math.PI;
+		let umbraProportion =
+			Geometry.diskOverlapArea( 1, u / shadowedRadius, dist ) / Math.PI;
+
+		return ( penumbraProportion + umbraProportion ) / 2;
 
 	};
 

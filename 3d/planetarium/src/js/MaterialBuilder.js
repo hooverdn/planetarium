@@ -402,10 +402,10 @@ IncidentLight directLight;
 	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
    	shinebackLight.position = shinebackCenter;
 
-	// The 40M is a fudge factor to make old-moon-in-the-new-moon's-arms
+	// The shineback fudge factor is to make old-moon-in-the-new-moon's-arms
 	// look about right.  The Earth equivalent is barely visible.
 	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
-	 				   shinebackRadius * shinebackRadius * sunIntensity * 40000000.0;
+	 				   shinebackRadius * shinebackRadius * sunIntensity * SHINE_BACK_FF;
     // PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
     shinebackLight.distance = 0.0;
   	shinebackLight.decay = 1.0;
@@ -600,9 +600,10 @@ class MaterialBuilder {
 
 	}
 
-	setShineback( color ) {
+	setShineback( color, shinebackFF ) {
 
 		this.defines.SHINE_BACK = '';
+		this.defines.SHINE_BACK_FF = shinebackFF;
 
 		this.myUniforms.shinebackCenter = { value: new Vector3() };
 		this.myUniforms.shinebackRadius = { value: 0.0 };
