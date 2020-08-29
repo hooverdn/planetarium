@@ -525,6 +525,79 @@ class Geometry {
 
 	}
 
+	/**
+	 *  Given a rectangular array, return a function f( u, v ), 0 <=
+	 *  u, v <= 1, that interpolates the values in the array.
+	 */
+	static parameterizeArray( array ) {
+
+		let height = array.length;
+		let width = array[ 0 ].length;
+
+		return function ( u, v ) {
+
+			let uScaled = u * ( width );
+			let vScaled = v * ( height - 1 );
+			let ufloor = Math.floor( uScaled );
+			let uceil = Math.ceil( uScaled );
+			let vfloor = Math.floor( vScaled );
+			let vceil = Math.ceil( vScaled );
+
+			let lambda = uScaled - ufloor;
+			let mu = vScaled - vfloor;
+
+			// console.log( u, uScaled, ufloor, uceil );
+			// console.log( v, vScaled, vfloor, vceil );
+			// console.log( lambda, mu,
+			// 			 array[ ufloor ][ vfloor ], array[ uceil ][ vfloor ],
+			// 			 array[ ufloor ][ vceil ], array[ uceil ][ vceil ] );
+			// console.log( ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
+			// 			 lambda * ( 1 - mu ) * array[ uceil ][ vfloor ] +
+			// 			 ( 1 - lambda ) * mu * array[ ufloor ][ vceil ] +
+			// 			 lambda * mu * array[ uceil ][ vceil ] );
+			// console.log( '' );
+			// if ( ufloor !== ufloor % width ) {
+
+			// 	console.log( u, uScaled, 'floor', ufloor, width, ufloor % width );
+			// 	vfloor %= width;
+			// 	vceil %= width;
+			// 	console.log( lambda, mu,
+			// 			 array[ ufloor ][ vfloor ], array[ uceil ][ vfloor ],
+			// 			 array[ ufloor ][ vceil ], array[ uceil ][ vceil ] );
+			// 	console.log( 'averaged', ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
+			// 				 ( 1 - lambda ) * mu * array[ uceil ][ vfloor ] +
+			// 				 lambda * ( 1 - mu ) * array[ ufloor ][ vceil ] +
+			// 				 lambda * mu * array[ uceil ][ vceil ] );
+			// 	console.log( '' );
+
+			// } else if ( uceil !== uceil % width ) {
+
+			// 	console.log( u, uScaled, 'ceil', uceil, width, uceil % width );
+			// 	ufloor %= width;
+			// 	uceil %= width;
+			// 	console.log( lambda, mu,
+			// 			 array[ vfloor ][ ufloor ], array[ vceil ][ ufloor ],
+			// 			 array[ vfloor ][ uceil ], array[ vceil ][ uceil ] );
+			// 	console.log( 'averaged', ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
+			// 				 ( 1 - lambda ) * mu * array[ uceil ][ vfloor ] +
+			// 				 lambda * ( 1 - mu ) * array[ ufloor ][ vceil ] +
+			// 				 lambda * mu * array[ uceil ][ vceil ] );
+			// 	console.log( '' );
+
+			// }
+			ufloor %= width;
+			uceil %= width;
+			//vfloor %= height;
+			//vceil %= height;
+			return ( 1 - lambda ) * ( 1 - mu ) * array[ vfloor ][ ufloor ] +
+				( 1 - lambda ) * mu * array[ vceil ][ ufloor ] +
+				lambda * ( 1 - mu ) * array[ vfloor ][ uceil ] +
+				lambda * mu * array[ vceil ][ uceil ];
+
+		};
+
+	}
+
 }
 
 Geometry.dirAndUpToQuaternion = function () {

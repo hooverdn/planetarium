@@ -35,7 +35,7 @@ import {
 
 import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
-import { planets } from './DecoratedPlanet.js';
+import { planets, moons } from './DecoratedPlanet.js';
 import Utils from './Utils.js';
 
 /**
@@ -231,8 +231,11 @@ Bands.prototype.setPlanet = function () {
 
 	return function ( planet ) {
 
-		if ( typeof planet === 'string' ) planet = planets[ planet ];
+		if ( typeof planet === 'string' ) {
 
+			planet = planets[ planet ] || moons[ planet ];
+
+		}
 		planet.computeOrbitalPole( undefined, sph );
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );

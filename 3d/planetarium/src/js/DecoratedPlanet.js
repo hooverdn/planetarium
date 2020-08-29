@@ -29,7 +29,7 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	MeshStandardMaterial,
-	//MeshPhongMaterial,
+	ParametricBufferGeometry,
 	Quaternion,
 	RingBufferGeometry,
 	SphereBufferGeometry,
@@ -45,6 +45,9 @@ import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
+import {
+	phobosParam,
+} from './Topographical.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -61,7 +64,7 @@ import {
 	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
-const planetGeom = new SphereBufferGeometry( 1, 180, 180 );
+const planetGeom = new SphereBufferGeometry( 1, 180, 90 );
 
 const sunBaseBrightness = 2.0 * unit * unit;
 
@@ -353,11 +356,7 @@ class DecoratedPlanet {
 				let moons = this.moons;
 				for ( let moonName in moons ) {
 
-					if ( moons.hasOwnProperty( moonName ) ) {
-
-						moons[ moonName ].updateRadius();
-
-					}
+					moons[ moonName ].updateRadius();
 
 				}
 
@@ -407,11 +406,7 @@ class DecoratedPlanet {
 			let moons = this.moons;
 			for ( let moonName in moons ) {
 
-				if ( moons.hasOwnProperty( moonName ) ) {
-
-					moons[ moonName ].updatePositionAndRotation( unixtime );
-
-				}
+				moons[ moonName ].updatePositionAndRotation( unixtime );
 
 			}
 
@@ -423,11 +418,13 @@ class DecoratedPlanet {
 
 		for ( let planetName in planets ) {
 
-			if ( planets.hasOwnProperty( planetName ) ) {
+			planets[ planetName ].updatePositionAndRotation( unixtime );
 
-				planets[ planetName ].updatePositionAndRotation( unixtime );
+		}
 
-			}
+		for ( let planetName in moons ) {
+
+			moons[ planetName ].updatePositionAndRotation( unixtime );
 
 		}
 
@@ -437,20 +434,12 @@ class DecoratedPlanet {
 
 		for ( let planetName in planets ) {
 
-			if ( planets.hasOwnProperty( planetName ) ) {
-
-				planets[ planetName ].updateRadius();
-
-			}
+			planets[ planetName ].updateRadius();
 
 		}
 		for ( let moonName in moons ) {
 
-			if ( moons.hasOwnProperty( moonName ) ) {
-
-				moons[ moonName ].updateRadius();
-
-			}
+			moons[ moonName ].updateRadius();
 
 		}
 
@@ -460,11 +449,13 @@ class DecoratedPlanet {
 
 		for ( let planetName in planets ) {
 
-			if ( planets.hasOwnProperty( planetName ) ) {
+			planets[ planetName ].setParent( group );
 
-				planets[ planetName ].setParent( group );
+		}
 
-			}
+		for ( let planetName in moons ) {
+
+			moons[ planetName ].setParent( group );
 
 		}
 
@@ -527,6 +518,12 @@ class DecoratedPlanet {
 			'\u00b0, D: ' + roundTo2( raDeclDist.decl ) +
 			'\u00b0, dist. ' +
 			roundTo4( raDeclDist.distance / unit ) + ' AU';
+
+	}
+
+	getGeometryRadius() {
+
+		return this.mesh.geometry.parameters.radius || 1;
 
 	}
 
@@ -652,7 +649,7 @@ class DecoratedPlanet {
 					self.mesh.getWorldScale( planetWorldScale );
 					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
 					// Scale assumed same in all directions, though it actually isn't.
-					let planetRadius = planetWorldScale.x * self.mesh.geometry.parameters.radius;
+					let planetRadius = planetWorldScale.x * self.getGeometryRadius();
 					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
 
 					if ( planets.sun && planets.sun.mesh ) {
@@ -682,10 +679,13 @@ class DecoratedPlanet {
 		let shadowNames = textureData.shadowingPlanets || [];
 		shadowNames = shadowNames.map( nm => nm.toLowerCase() );
 		let sunMesh = planets.sun.mesh;
-		let shadowPlanets = shadowNames.map( nm => planets[ nm ] || null );
+		let shadowPlanets =
+			shadowNames.map( nm => planets[ nm ] || moons[ nm ] || null );
 		let shinebackName = textureData.shinebackPlanet || '';
 		let shinebackFF = textureData.shinebackFF || '1.0';
-		let shinebackPlanet = planets[ shinebackName.toLowerCase() ];
+		let shinebackPlanet =
+			planets[ shinebackName.toLowerCase() ] ||
+			moons[ shinebackName.toLowerCase() ];
 
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
 
@@ -714,7 +714,18 @@ class DecoratedPlanet {
 		}
 		let material = builder.build();
 
-		this.mesh = new Mesh( planetGeom, material );
+		let geometry;
+		if ( textureData.param ) {
+
+			geometry =
+				new ParametricBufferGeometry( textureData.param, 180, 90 );
+
+		} else {
+
+			geometry = planetGeom;
+
+		}
+		this.mesh = new Mesh( geometry, material );
 		const self = this;
 
 		this.mesh.onBeforeRender = function () {
@@ -761,10 +772,10 @@ class DecoratedPlanet {
 								sunWorldPosition,
 								sunWorldScale.x * sunMesh.geometry.parameters.radius,
 								worldPosition,
-								worldScale.x * self.mesh.geometry.parameters.radius,
+								worldScale.x * self.getGeometryRadius(),
 								shinebackCenter,
 								shinebackWorldScale.x *
-									shinebackPlanet.mesh.geometry.parameters.radius
+									shinebackPlanet.getGeometryRadius()
 							);
 						material.uniforms.shinebackEclipsed.value = proportionEclipsed;
 
@@ -773,7 +784,7 @@ class DecoratedPlanet {
 
 						material.uniforms.shinebackRadius.value =
 							shinebackWorldScale.x *
-							shinebackPlanet.mesh.geometry.parameters.radius /
+							shinebackPlanet.getGeometryRadius() /
 							shinebackPlanet.getPlanetMagnification();
 
 						material.uniforms.sunIntensity.value
@@ -984,9 +995,11 @@ const textures = {
 		albedoAdj: 0.3,
 	},
 	'Phobos': {
-		path: 'images/usgs/phoboscyl1.jpg',
+		path: 'images/usgs/phoboscyl1.jpg', //'images/usgs/phobos5-map.jpg', //
 		rotationDegrees: 0,
+		param: phobosParam,
 		shadowingPlanets: [ 'Mars' ],
+		shinebackPlanet: 'Mars',
 		//albedoAdj: 0.3,
 	},
 	'Io': {

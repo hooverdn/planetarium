@@ -32,7 +32,7 @@ import Geometry from './Geometry.js';
 import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
-import { planets } from './DecoratedPlanet.js';
+import { planets, moons } from './DecoratedPlanet.js';
 
 let devicePosition = undefined;
 let geolocateDone = true;
@@ -475,14 +475,14 @@ class API {
 
 	static viewEquatorial( ra, decl, refPlanetName ) {
 
-		let refPlanet = planets[ refPlanetName || 'earth' ];
+		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
 		viewer.viewEquatorial( ra, decl, refPlanet );
 
 	}
 
 	static getViewEquatorial( refPlanetName, equ ) {
 
-		let refPlanet = planets[ refPlanetName || 'earth' ];
+		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
 		return viewer.getViewEquatorial( refPlanet, equ );
 
 	}
@@ -499,9 +499,15 @@ class API {
 
 	}
 
+	static getPlanetOrMoon( planetName ) {
+
+		return planets[ planetName ] || moons[ planetName ];
+
+	}
+
 	static getWorldPosition( planetName, pos ) {
 
-		return planets[ planetName ].getWorldPosition( pos );
+		return API.getPlanetOrMoon( planetName ).getWorldPosition( pos );
 
 	}
 
@@ -513,20 +519,20 @@ class API {
 
 	static findAscendingNode( planetName, normal, node ) {
 
-		let planet = planets[ planetName ];
+		let planet = API.getPlanetOrMoon( planetName );
 		return planet.findAscendingNode( normal || planet.northPole, node );
 
 	}
 
 	static findLocalRAAN( planetName ) {
 
-		return planets[ planetName ].findLocalRAAN();
+		return API.getPlanetOrMoon( planetName ).findLocalRAAN();
 
 	}
 
 	static getNorthPole( planetName, sph ) {
 
-		sph.copy( planets[ planetName ].northPole );
+		sph.copy( API.getPlanetOrMoon( planetName ).northPole );
 
 		return sph;
 
@@ -539,8 +545,8 @@ class API {
 	 */
 	static getRaDecl( planetName, out, refPlanetName ) {
 
-		let planet = planets[ planetName ];
-		let refPlanet = planets[ refPlanetName ];
+		let planet = API.getPlanetOrMoon( planetName );
+		let refPlanet = API.getPlanetOrMoon( refPlanetName );
 		let cameraWorldPos = API.getPositionInSolarSystem( viewer.camera, tmp );
 
 		return planet.getRaDeclDistance(
@@ -552,7 +558,7 @@ class API {
 	// Should there be a planet arg? And in Viewer.
 	static getLatLongFromWorldZenith( zenith, latLong ) {
 
-		// let planet = planets[ planetName ];
+		// let planet = API.getPlanetOrMoon( planetName );
 		return viewer.getLatLongFromWorldZenith( zenith, latLong || {} );
 
 	}

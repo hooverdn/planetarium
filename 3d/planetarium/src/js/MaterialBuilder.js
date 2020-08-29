@@ -572,8 +572,9 @@ class MaterialBuilder {
 			opacity: 1.0,
 
 			vertexShader: vertexShader,
-			fragmentShader: fragmentShader
+			fragmentShader: fragmentShader,
 
+			//wireframe: true,
 		};
 
 		this.mapUpdatesNeeded = [];

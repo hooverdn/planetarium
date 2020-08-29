@@ -36,7 +36,7 @@ import { distance, unit } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
-import { planets } from './DecoratedPlanet.js';
+import { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
 
@@ -199,7 +199,8 @@ class Viewer {
 	 */
 	setInitialHomePlanet( planetName ) {
 
-		DecoratedPlanet.homePlanet = planets[ planetName ] || planets.earth;
+		DecoratedPlanet.homePlanet =
+			planets[ planetName ] || moons[ planetName ] || planets.earth;
 		DecoratedPlanet.homePlanet.group.add( this.cameraGroup );
 
 		// planet magnification stuff
@@ -253,7 +254,7 @@ class Viewer {
 
 		default:
 
-			this.trackedPlanet = planets[ tracking ];
+			this.trackedPlanet = planets[ tracking ] || moons[ tracking ];
 			this.rotateCameraByPlanetQuaternion(
 				this.trackedPlanet,
 				this.planetCameraQuaternion
@@ -282,7 +283,7 @@ class Viewer {
 		// should be unnecessary - cameraWQ should always be up-to-date
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		let planet = planets[ planetName ];
+		let planet = planets[ planetName ] || moons[ planetName ];
 		planet = planet || planets.earth;
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 		DecoratedPlanet.homePlanet = planet;
@@ -397,7 +398,7 @@ class Viewer {
 			break;
 
 		default:
-			this.trackedPlanet = planets[ tracking ];
+			this.trackedPlanet = planets[ tracking ] || moons[ tracking ];
 			this.computePlanetToCameraQuaternion();
 
 		}
@@ -460,7 +461,7 @@ class Viewer {
 		// to a planet in terms of elevation and rotation.
 		if ( ! DecoratedPlanet.homePlanet ) return;
 
-		let planet = planets[ planetName ];
+		let planet = planets[ planetName ] || moons[ planetName ];
 		if ( planet ) {
 
 			this.rotateCameraByPlanetQuaternion( planet );
