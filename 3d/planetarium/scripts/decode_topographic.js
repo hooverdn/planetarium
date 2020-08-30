@@ -317,10 +317,18 @@ function transform(hueLower, hueUpper, valLower, valUpper) {
 		let normalized = (hue - hueLower) / hueDiff;
 
 		let val = normalized * valDiff + valLower
-		console.log( hue, Math.round(val * 1000) / 1000 );
+		//console.log( hue, Math.round(val * 1000) / 1000 );
 		return Math.round(val * 1000) / 1000;
 	};
 }
 
-decodeFile(transform(3, 300, 14, 8.1));
+// Phobos
+//decodeFile(transform(3, 300, 14, 8.1));
+//Deimos
+//decodeFile(transform(3, 300, 8.4, 3.6 ));
+// Proteus
+//decodeFile(transform(3, 300, 232.5, 159.5));
+// Amalthea
+decodeFile(transform(3, 300, 148.3, 51.8));
+// For testing
 //decodeFile( hue => Math.round( hue * 100 ) / 100 );

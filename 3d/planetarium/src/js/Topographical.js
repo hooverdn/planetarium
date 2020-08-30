@@ -5,9 +5,14 @@ import {
 
 import Geometry from './Geometry.js';
 import phobosVals from './PhobosTopographicalData.js';
+import deimosVals from './DeimosTopographicalData.js';
+import proteusVals from './ProteusTopographicalData.js';
+import amaltheaVals from './AmaltheaTopographicalData.js';
+import { moonInfo } from './Planet.js';
 
-function topographical( f ) {
+function topographical( radius, f ) {
 
+	console.log( radius );
 	let sph = new Spherical();
 	return function ( u, v, pos ) {
 
@@ -16,7 +21,7 @@ function topographical( f ) {
 
 		sph.phi = v * Math.PI;
 		sph.theta = u * 2 * Math.PI;
-		sph.radius = - f( u, v ) / 10.2;
+		sph.radius = - f( u, v ) / radius;
 
 		pos.setFromSpherical( sph );
 
@@ -26,7 +31,21 @@ function topographical( f ) {
 
 }
 
+let phobosParam = topographical(
+	moonInfo.phobos.diamKM / 2,
+	Geometry.parameterizeArray( phobosVals )
+);
+let deimosParam = topographical(
+	moonInfo.deimos.diamKM / 2,
+	Geometry.parameterizeArray( deimosVals )
+);
+let proteusParam = topographical(
+	moonInfo.proteus.diamKM / 2,
+	Geometry.parameterizeArray( proteusVals )
+);
+let amaltheaParam = topographical(
+	moonInfo.amalthea.diamKM / 2,
+	Geometry.parameterizeArray( amaltheaVals )
+);
 
-let phobosParam = topographical( Geometry.parameterizeArray( phobosVals ) );
-
-export { phobosParam };
+export { phobosParam, deimosParam, proteusParam, amaltheaParam };

@@ -52,6 +52,8 @@ const e1997_01_16_00TT =
 	  new Date( '1997-01-16T00:00:00.000Z' ).getTime() - 64184;
 const e1980_01_01_00TT =
 	  new Date( '1980-01-01T00:00:00.000Z' ).getTime() - 64184;
+const e1950_01_01_00TT =
+	  new Date( '1957-01-01T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
 
@@ -521,7 +523,7 @@ let moonInfo = {
 		diamKM: 10.2 * 2,
 		meanDistance: 227.9, // millions of km
 		color: 0xff0000,
-		epoch: e1997_01_16_00TT,
+		epoch: e1950_01_01_00TT,
 		a_0: 9376 / AU, a_dot: 0,
 		e_0: 0.0151, e_dot: 0,
 		i_0: 1.075, i_dot: 0,
@@ -531,6 +533,24 @@ let moonInfo = {
 		refPlane: { ra: 317.671, decl: 52.893 },
 		celestialPole: { ra: 317.671, decl: 52.893 },
 		rotationRate: 15 / 0.3189, // synchronous
+		rotationAtEpoch: 0,
+	},
+	deimos: {
+		planet: 'mars',
+		name: 'Deimos',
+		diamKM: 6.2 * 2,
+		meanDistance: 227.9, // millions of km
+		color: 0x00ff00,
+		epoch: e1950_01_01_00TT,
+		a_0: 23458 / AU, a_dot: 0,
+		e_0: 0.0002, e_dot: 0,
+		i_0: 1.788, i_dot: 0,
+		M_0: 325.329, M_dot: 285.1618790 * 36525,
+		obar_0: 260.729, obar_dot: 36000 / 27.3703,
+		oMega_0: 24.525, oMega_dot: 36000 / 54.5367,
+		refPlane: { ra: 316.657, decl: 53.529 },
+		celestialPole: { ra: 317.671, decl: 52.893 },
+		rotationRate: 15 / 1.2624, // synchronous
 		rotationAtEpoch: 0,
 	},
 	io: {
@@ -605,6 +625,24 @@ let moonInfo = {
 		rotationRate: 1500 / 1669, // synchronous
 		rotationAtEpoch: 0,
 	},
+	amalthea: {
+		planet: 'jupiter',
+		name: 'Amalthea',
+		diamKM: 87 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0xffff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 181400 / AU, a_dot: 0,
+		e_0: 0.0032, e_dot: 0,
+		i_0: 0.380, i_dot: 0,
+		M_0: 185.194, M_dot: 722.6317143 * 36525,
+		obar_0: 155.873, obar_dot: 36000000 / 196,
+		oMega_0: 108.946, oMega_dot: 36000000 / 393,
+		refPlane: { ra: 268.057, decl: 64.495 },
+		celestialPole: { ra: 268.639, decl: 64.749 },
+		rotationRate: 15000 / 498, // synchronous
+		rotationAtEpoch: 0,
+	},
 	titan: {
 		planet: 'saturn',
 		name: 'Titan',
@@ -616,7 +654,7 @@ let moonInfo = {
 		e_0: 0.0288, e_dot: 0,
 		i_0: 0.306, i_dot: 0,
 		M_0: 163.310, M_dot: 22.5769756 * 36525,
- 		obar_0: 180.532, obar_dot: 36000 / 352.12,
+		obar_0: 180.532, obar_dot: 36000 / 352.12,
 		oMega_0: 28.060, oMega_dot: 36000 / 704.60,
 		refPlane: { ra: 36.214, decl: 83.949 },
 		celestialPole: { ra: 36.214, decl: 83.949 },
@@ -634,7 +672,7 @@ let moonInfo = {
 		e_0: 0.0002, e_dot: 0,
 		i_0: 0.333, i_dot: 0,
 		M_0: 179.781, M_dot: 79.6900459 * 36525,
- 		obar_0: 241.619, obar_dot: 36000 / 17.939,
+		obar_0: 241.619, obar_dot: 36000 / 17.939,
 		oMega_0: 351.042, oMega_dot: 36000 / 35.832,
 		refPlane: { ra: 40.328, decl: 83.559 },
 		celestialPole: { ra: 40.328, decl: 83.559 },
@@ -652,7 +690,7 @@ let moonInfo = {
 		e_0: 0.0001, e_dot: 0,
 		i_0: 1.091, i_dot: 0,
 		M_0: 243.367, M_dot: 190.6979109 * 36525,
- 		obar_0: 284.315, obar_dot: 36000 / 5.852,
+		obar_0: 284.315, obar_dot: 36000 / 5.852,
 		oMega_0: 259.842, oMega_dot: 36000 / 4.982,
 		refPlane: { ra: 40.578, decl: 83.537 },
 		celestialPole: { ra: 40.578, decl: 83.537 },
@@ -670,7 +708,7 @@ let moonInfo = {
 		e_0: 0.0022, e_dot: 0,
 		i_0: 0.028, i_dot: 0,
 		M_0: 322.232, M_dot: 131.5349307 * 36525,
- 		obar_0: 284.315, obar_dot: 36000 / 5.852,
+		obar_0: 284.315, obar_dot: 36000 / 5.852,
 		oMega_0: 290.415, oMega_dot: 36000 / 11.709,
 		refPlane: { ra: 40.544, decl: 83.540 },
 		celestialPole: { ra: 40.544, decl: 83.540 },
@@ -688,7 +726,7 @@ let moonInfo = {
 		e_0: 0.0293, e_dot: 0,
 		i_0: 8.298, i_dot: 0,
 		M_0: 201.789, M_dot: 4.5379416 * 36525,
- 		obar_0: 271.606, obar_dot: 3600000 / 167669,
+		obar_0: 271.606, obar_dot: 3600000 / 167669,
 		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
 		refPlane: { ra: 284.715, decl: 78.749 },
 		celestialPole: { ra: 284.715, decl: 78.749 },
@@ -706,7 +744,7 @@ let moonInfo = {
 		e_0: 0.0013, e_dot: 0,
 		i_0: 4.338, i_dot: 0,
 		M_0: 311.330, M_dot: 254.6906576 * 36525,
- 		obar_0: 68.312, obar_dot: 3600000 / 8913,
+		obar_0: 68.312, obar_dot: 3600000 / 8913,
 		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Uranus's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
@@ -724,7 +762,7 @@ let moonInfo = {
 		e_0: 0.0012, e_dot: 0,
 		i_0: 0.041, i_dot: 0,
 		M_0: 39.481, M_dot: 142.8356579 * 36525,
- 		obar_0: 115.349, obar_dot: 36000000 / 28788,
+		obar_0: 115.349, obar_dot: 36000000 / 28788,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
@@ -742,7 +780,7 @@ let moonInfo = {
 		e_0: 0.0039, e_dot: 0,
 		i_0: 0.128, i_dot: 0,
 		M_0: 12.469, M_dot: 86.8688879 * 36525,
- 		obar_0: 84.709, obar_dot: 36000000 / 63146,
+		obar_0: 84.709, obar_dot: 36000000 / 63146,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
@@ -760,7 +798,7 @@ let moonInfo = {
 		e_0: 0.0011, e_dot: 0,
 		i_0: 0.079, i_dot: 0,
 		M_0: 24.614, M_dot: 41.3514246 * 36525,
- 		obar_0: 284.400, obar_dot: 36000000 / 161525,
+		obar_0: 284.400, obar_dot: 36000000 / 161525,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
@@ -778,7 +816,7 @@ let moonInfo = {
 		e_0: 0.0014, e_dot: 0,
 		i_0: 0.068, i_dot: 0,
 		M_0: 283.088, M_dot: 26.7394888 * 36525,
- 		obar_0: 104.400, obar_dot: 36000000 / 161520,
+		obar_0: 104.400, obar_dot: 36000000 / 161520,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
@@ -803,6 +841,24 @@ let moonInfo = {
 		rotationRate: - 15000 / 5877, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
+	proteus: {
+		planet: 'neptune',
+		name: 'Proteus',
+		diamKM: 210 * 2,
+		meanDistance: 4495.1, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 117646 / AU, a_dot: 0,
+		e_0: 0.0005, e_dot: 0,
+		i_0: 0.075, i_dot: 0,
+		M_0: 250.938, M_dot: 320.7656245 * 36525,
+		obar_0: 67.968, obar_dot: 36000000 / 6380,
+		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
+		refPlane: { ra: 299.456, decl: 43.414 },
+		celestialPole: { ra: 299.406, decl: 42.432 },
+		rotationRate: 15000 / 1122, // synchronous, backwards
+		rotationAtEpoch: 0,
+	},
 };
 
 // Amalthea	181400.	0.0032 	155.873	185.194	0.380	108.946 	722.6317143	0.498	0.196	0.393	268.057 	64.495	0.000 	11
@@ -811,13 +867,13 @@ let moonInfo = {
 // Metis	128000.	0.0012 	297.177	276.047	0.019	146.912 	1221.2545982	0.295	0.057	0.115	268.057 	64.496	0.000 	11
 
 
-planetInfo.mars.moonNames = [ 'phobos' ];
+planetInfo.mars.moonNames = [ 'phobos', 'deimos' ];
 planetInfo.jupiter.moonNames =
-	[ 'io', 'europa', 'ganymede', 'callisto' ];
+	[ 'io', 'europa', 'ganymede', 'callisto', 'amalthea' ];
 planetInfo.saturn.moonNames =
 	[ 'titan', 'rhea', 'dione', 'tethys', 'iapetus' ];
 planetInfo.neptune.moonNames =
-	[ 'triton' ];
+	[ 'triton', 'proteus' ];
 
 let planetObjects = {};
 for ( let key in planetInfo ) {
@@ -894,6 +950,7 @@ export {
 	Planet,
 	planetObjects,
 	moonObjects,
+	moonInfo,
 	j2000obliquity,
 	julianCenturiesSinceEpoch,
 };

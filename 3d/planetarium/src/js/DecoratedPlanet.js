@@ -47,6 +47,9 @@ import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
 import {
 	phobosParam,
+	deimosParam,
+	proteusParam,
+	amaltheaParam,
 } from './Topographical.js';
 
 const sind = Utils.sind;
@@ -954,7 +957,7 @@ const textures = {
 		shinebackFF: '40000000.0',
 	},
 	'Moon': {
-		path: 'images/moon_color.jpg',
+		path: 'images/usgs/moonmap.jpg',
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
 		shadowingPlanets: [ 'Earth' ],
@@ -969,7 +972,8 @@ const textures = {
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto' ],
+		shadowingPlanets: [
+			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
 		rotationDegrees: 0,
 		albedoAdj: 0.33,
 	},
@@ -1002,8 +1006,16 @@ const textures = {
 		shinebackPlanet: 'Mars',
 		//albedoAdj: 0.3,
 	},
+	'Deimos': {
+		path: 'images/usgs/deimoscyl3.jpg', //'images/usgs/phobos5-map.jpg', //
+		rotationDegrees: 0,
+		param: deimosParam,
+		shadowingPlanets: [ 'Mars' ],
+		shinebackPlanet: 'Mars',
+		//albedoAdj: 0.3,
+	},
 	'Io': {
-		path: 'images/usgs/iocyl2.jpg',
+		path: 'images/usgs/IoColor.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1027,6 +1039,15 @@ const textures = {
 	},
 	'Callisto': {
 		path: 'images/usgs/callistocyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		shinebackFF: '500000.0',
+		//albedoAdj: 0.3,
+	},
+	'Amalthea': {
+		path: 'images/usgs/amalthea.jpg',
+		param: amaltheaParam,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1079,7 +1100,7 @@ const textures = {
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
 		shinebackFF: '500000.0',
-		//albedoAdj: 0.3,
+		albedoAdj: 0.9,
 	},
 	'Ariel': {
 		path: 'images/usgs/arielcyl1a.jpg',
@@ -1116,6 +1137,15 @@ const textures = {
 	'Triton': {
 		path: 'images/usgs/tritoncyl1b.jpg',
 		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
+		shinebackFF: '500000.0',
+		//albedoAdj: 0.3,
+	},
+	'Proteus': {
+		path: 'images/usgs/proteuscyl1.jpg', //'images/usgs/phobos5-map.jpg', //
+		rotationDegrees: 0,
+		param: proteusParam,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
 		shinebackFF: '500000.0',
@@ -1473,12 +1503,14 @@ DecoratedPlanet.init = function ( parent ) {
 
 	planets.mars.moons = {
 		phobos: moons.phobos,
+		deimos: moons.deimos,
 	};
 	planets.jupiter.moons = {
 		io: moons.io,
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
+		amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
 		titan: moons.titan,
@@ -1496,6 +1528,7 @@ DecoratedPlanet.init = function ( parent ) {
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,
+		proteus: moons.proteus,
 	};
 
 	for ( let planetKey in planets ) {
