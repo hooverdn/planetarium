@@ -102,7 +102,13 @@ class Planet {
 
 		Object.assign( this, planetInfoItem );
 		this.radius = this.diamKM / ( 2 * AU );
-		this.eqRadius = this.eqRadius / AU || this.radius;
+		// If one of this.eqRadius1, this.eqRadius2 is defined, so
+		// must be the other.
+		this.eqRadius =
+			( this.eqRadius || Math.max( this.eqRadius1, this.eqRadius2 ) ||
+			  this.radius ) / AU;
+		this.eqRadius1 = this.eqRadius1 / AU || this.eqRadius;
+		this.eqRadius2 = this.eqRadius2 / AU || this.eqRadius;
 		this.polarRadius = this.polarRadius / AU || this.radius;
 		this.meanDistance *= 1000000 / AU;
 		if ( this.rings ) {
@@ -665,6 +671,9 @@ let moonInfo = {
 		planet: 'saturn',
 		name: 'Rhea',
 		diamKM: 763 * 2,
+		eqRadius1: 765,
+		eqRadius2: 763,
+		polarRadius: 762,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -683,6 +692,9 @@ let moonInfo = {
 		planet: 'saturn',
 		name: 'Dione',
 		diamKM: 561.5 * 2,
+		eqRadius1: 563,
+		eqRadius2: 561,
+		polarRadius: 560,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -701,6 +713,9 @@ let moonInfo = {
 		planet: 'saturn',
 		name: 'Tethys',
 		diamKM: 530 * 2,
+		eqRadius1: 538,
+		eqRadius2: 528,
+		polarRadius: 526,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -719,6 +734,8 @@ let moonInfo = {
 		planet: 'saturn',
 		name: 'Iapetus',
 		diamKM: 734 * 2,
+		eqRadius: 746,
+		polarRadius: 712,
 		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
@@ -733,10 +750,34 @@ let moonInfo = {
 		rotationRate: 1500 / 7933, // synchronous
 		rotationAtEpoch: 0,
 	},
+	enceladus: {
+		planet: 'saturn',
+		name: 'Enceladus',
+		diamKM: 252 * 2,
+		eqRadius: 257,
+		eqRadius: 251,
+		polarRadius: 248,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 238042 / AU, a_dot: 0,
+		e_0: 0.0, e_dot: 0,
+		i_0: 8.003, i_dot: 0,
+		M_0: 199.686, M_dot: 262.7318978 * 36525,
+		obar_0: 0.076, obar_dot: 3600000 / 1184,
+		oMega_0: 342.507, oMega_dot: 3600000 / 2360,
+		refPlane: { ra: 40.586, decl: 83.536 },
+		celestialPole: { ra: 40.586, decl: 83.536 },
+		rotationRate: 1500 / 137, // synchronous
+		rotationAtEpoch: 0,
+	},
 	miranda: {
 		planet: 'uranus',
 		name: 'Miranda',
 		diamKM: 235 * 2,
+		eqRadius1: 240,
+		eqRadius2: 234.2,
+		polarRadius: 232.9,
 		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
@@ -755,6 +796,9 @@ let moonInfo = {
 		planet: 'uranus',
 		name: 'Ariel',
 		diamKM: 578 * 2,
+		eqRadius1: 581.1,
+		eqRadius2: 577.9,
+		polarRadius: 577.7,
 		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
@@ -764,7 +808,6 @@ let moonInfo = {
 		M_0: 39.481, M_dot: 142.8356579 * 36525,
 		obar_0: 115.349, obar_dot: 36000000 / 28788,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
-		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
 		rotationRate: 15000 / 2520, // synchronous
 		rotationAtEpoch: 0,
@@ -782,7 +825,6 @@ let moonInfo = {
 		M_0: 12.469, M_dot: 86.8688879 * 36525,
 		obar_0: 84.709, obar_dot: 36000000 / 63146,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
-		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
 		rotationRate: 15000 / 4144, // synchronous
 		rotationAtEpoch: 0,
@@ -800,7 +842,6 @@ let moonInfo = {
 		M_0: 24.614, M_dot: 41.3514246 * 36525,
 		obar_0: 284.400, obar_dot: 36000000 / 161525,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
-		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
 		rotationRate: 15000 / 8706, // synchronous
 		rotationAtEpoch: 0,
@@ -818,7 +859,6 @@ let moonInfo = {
 		M_0: 283.088, M_dot: 26.7394888 * 36525,
 		obar_0: 104.400, obar_dot: 36000000 / 161520,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
-		// refPlane: { ra: 284.715, decl: 78.749 }, // Saturn's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
 		rotationRate: 15000 / 13460, // synchronous
 		rotationAtEpoch: 0,
@@ -861,17 +901,12 @@ let moonInfo = {
 	},
 };
 
-// Amalthea	181400.	0.0032 	155.873	185.194	0.380	108.946 	722.6317143	0.498	0.196	0.393	268.057 	64.495	0.000 	11
-// Thebe	221900.	0.0176 	234.269	135.956	1.080	235.694 	533.7002568	0.675	0.398	0.797	268.057 	64.495	0.000 	11
-// Adrastea	129000.	0.0018 	328.047	135.673	0.054	228.378 	1206.9988064	0.298	0.058	0.116	268.057 	64.496	0.000 	11
-// Metis	128000.	0.0012 	297.177	276.047	0.019	146.912 	1221.2545982	0.295	0.057	0.115	268.057 	64.496	0.000 	11
-
 
 planetInfo.mars.moonNames = [ 'phobos', 'deimos' ];
 planetInfo.jupiter.moonNames =
 	[ 'io', 'europa', 'ganymede', 'callisto', 'amalthea' ];
 planetInfo.saturn.moonNames =
-	[ 'titan', 'rhea', 'dione', 'tethys', 'iapetus' ];
+	[ 'titan', 'rhea', 'dione', 'tethys', 'iapetus', 'enceladus' ];
 planetInfo.neptune.moonNames =
 	[ 'triton', 'proteus' ];
 

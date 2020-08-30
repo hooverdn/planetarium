@@ -259,6 +259,8 @@ class DecoratedPlanet {
 		// does not become cumulative.
 		this.radius = this.planet.radius * unit;
 		this.eqRadius = this.planet.eqRadius * unit;
+		this.eqRadius1 = this.planet.eqRadius1 * unit;
+		this.eqRadius2 = this.planet.eqRadius2 * unit;
 		this.polarRadius = this.planet.polarRadius * unit;
 		let materialColor = this.mesh.material.color;
 		materialColor.multiplyScalar( this.albedoAdj );
@@ -300,6 +302,8 @@ class DecoratedPlanet {
 			case 'Sun':
 				this.radius *= sunmoonmag;
 				this.eqRadius *= sunmoonmag;
+				this.eqRadius1 *= sunmoonmag;
+				this.eqRadius2 *= sunmoonmag;
 				this.polarRadius *= sunmoonmag;
 				break;
 
@@ -309,16 +313,17 @@ class DecoratedPlanet {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
+					this.eqRadius1 *= sunmoonmag;
+					this.eqRadius2 *= sunmoonmag;
 					this.polarRadius *= sunmoonmag;
 
 				} else {
 
-					this.radius *= planetmag;
-					this.eqRadius *= planetmag;
-					this.polarRadius *= planetmag;
-					this.radius *= radiusBoostFactor;
-					this.eqRadius *= radiusBoostFactor;
-					this.polarRadius *= radiusBoostFactor;
+					this.radius *= planetmag * radiusBoostFactor;
+					this.eqRadius *= planetmag * radiusBoostFactor;
+					this.eqRadius1 *= planetmag * radiusBoostFactor;
+					this.eqRadius2 *= planetmag * radiusBoostFactor;
+					this.polarRadius *= planetmag * radiusBoostFactor;
 
 				}
 				break;
@@ -329,28 +334,28 @@ class DecoratedPlanet {
 
 					this.radius *= sunmoonmag;
 					this.eqRadius *= sunmoonmag;
+					this.eqRadius1 *= sunmoonmag;
+					this.eqRadius2 *= sunmoonmag;
 					this.polarRadius *= sunmoonmag;
 
 				} else {
 
-					this.radius *= planetmag;
-					this.eqRadius *= planetmag;
-					this.polarRadius *= planetmag;
-					this.radius *= radiusBoostFactor;
-					this.eqRadius *= radiusBoostFactor;
-					this.polarRadius *= radiusBoostFactor;
+					this.radius *= planetmag * radiusBoostFactor;
+					this.eqRadius *= planetmag * radiusBoostFactor;
+					this.eqRadius1 *= planetmag * radiusBoostFactor;
+					this.eqRadius2 *= planetmag * radiusBoostFactor;
+					this.polarRadius *= planetmag * radiusBoostFactor;
 
 				}
 				break;
 
 			default:
 
-				this.radius *= planetmag;
-				this.eqRadius *= planetmag;
-				this.polarRadius *= planetmag;
-				this.radius *= radiusBoostFactor;
-				this.eqRadius *= radiusBoostFactor;
-				this.polarRadius *= radiusBoostFactor;
+				this.radius *= planetmag * radiusBoostFactor;
+				this.eqRadius *= planetmag * radiusBoostFactor;
+				this.eqRadius1 *= planetmag * radiusBoostFactor;
+				this.eqRadius2 *= planetmag * radiusBoostFactor;
+				this.polarRadius *= planetmag * radiusBoostFactor;
 
 			}
 
@@ -371,7 +376,7 @@ class DecoratedPlanet {
 
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
-		this.mesh.scale.set( this.eqRadius, this.polarRadius, this.eqRadius );
+		this.mesh.scale.set( this.eqRadius1, this.polarRadius, this.eqRadius2 );
 
 		if ( this.ringMesh ) {
 
@@ -386,6 +391,8 @@ class DecoratedPlanet {
 	}
 
 	radiusAtLatitude( latitude ) {
+
+		// XXX need to involve longitude and both eqRadii.
 
 		let angle = latitude * Math.PI / 180;
 		let x = Math.cos( angle ) * this.polarRadius;
@@ -979,7 +986,9 @@ const textures = {
 	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
-		shadowingPlanets: [ 'Titan', 'Rhea', 'Iapetus' ],
+		shadowingPlanets: [
+			'Titan', 'Rhea', 'Iapetus',
+			'Enceladus', 'Dione', 'Tethys' ],
 		rings: {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif'
@@ -1088,6 +1097,14 @@ const textures = {
 	},
 	'Iapetus': {
 		path: 'images/usgs/iapetuscyl2.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '500000.0',
+		//albedoAdj: 0.3,
+	},
+	'Enceladus': {
+		path: 'images/usgs/enceladuscyl2.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1518,6 +1535,7 @@ DecoratedPlanet.init = function ( parent ) {
 		dione: moons.dione,
 		tethys: moons.tethys,
 		iapetus: moons.iapetus,
+		enceladus: moons.enceladus,
 	};
 	planets.uranus.moons = {
 		miranda: moons.miranda,
