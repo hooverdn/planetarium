@@ -12,7 +12,7 @@ import { moonInfo } from './Planet.js';
 
 function topographical( radius, f ) {
 
-	console.log( radius );
+
 	let sph = new Spherical();
 	return function ( u, v, pos ) {
 

@@ -103,13 +103,13 @@ class Planet {
 		Object.assign( this, planetInfoItem );
 		this.radius = this.diamKM / ( 2 * AU );
 		// If one of this.eqRadius1, this.eqRadius2 is defined, so
-		// must be the other.
-		this.eqRadius =
-			( this.eqRadius || Math.max( this.eqRadius1, this.eqRadius2 ) ||
-			  this.radius ) / AU;
-		this.eqRadius1 = this.eqRadius1 / AU || this.eqRadius;
-		this.eqRadius2 = this.eqRadius2 / AU || this.eqRadius;
-		this.polarRadius = this.polarRadius / AU || this.radius;
+		// must be the othe.
+		this.eqRadius = this.eqRadius ? this.eqRadius / AU :
+			this.eqRadius1 ? this.eqRadius1 / AU : this.radius;
+		this.eqRadius1 = this.eqRadius1 ? this.eqRadius1 / AU : this.eqRadius;
+		this.eqRadius2 = this.eqRadius2 ? this.eqRadius2 / AU : this.eqRadius;
+		this.polarRadius =
+			this.polarRadius ? this.polarRadius / AU : this.radius;
 		this.meanDistance *= 1000000 / AU;
 		if ( this.rings ) {
 
