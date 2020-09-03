@@ -23,8 +23,11 @@
  */
 
 import {
+	BufferGeometry,
 	Color,
+	Float32BufferAttribute,
 	FrontSide,
+	BackSide,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -46,11 +49,11 @@ import MaterialBuilder from './MaterialBuilder.js';
 import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
 import {
-	phobosParam,
 	deimosParam,
 	proteusParam,
 	amaltheaParam,
 } from './Topographical.js';
+import phobosModel from './PhobosModel.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -533,7 +536,10 @@ class DecoratedPlanet {
 
 	getGeometryRadius() {
 
-		return this.mesh.geometry.parameters.radius || 1;
+		return ( this.mesh.geometry.parameters ?
+				 this.mesh.geometry.parameters.radius :
+				 undefined )
+			|| 1;
 
 	}
 
@@ -728,7 +734,56 @@ class DecoratedPlanet {
 		if ( textureData.param ) {
 
 			geometry =
-				new ParametricBufferGeometry( textureData.param, 180, 90 );
+				new ParametricBufferGeometry(
+					textureData.param( 1 / 72 ), 71, 37 );
+
+		} else if ( textureData.model ) {
+
+			let model = textureData.model;
+			geometry = new BufferGeometry();
+			geometry.setIndex( model.faces );
+			geometry.setAttribute(
+				'position', new Float32BufferAttribute(
+					model.vertices.map( x => 2 * x / this.planet.diamKM ), 3 ).onUpload(
+					() => this.array = null )
+			);
+			let normals = model.vertices.map(
+				( x, index ) => index % 3 === 2 ? 1 : 0
+			);
+			geometry.setAttribute(
+				'normal', new Float32BufferAttribute( normals, 3 )
+			);
+			// Need a uv for every vertex?
+			var uvs = [];
+			let sph = new Spherical();
+			let pos = new Vector3();
+			let umax = - 10;
+			let umin = 10;
+			let vmax = - 10;
+			let vmin = 10;
+			let q = new Quaternion().setFromAxisAngle( Utils.xaxis, Math.PI / 2 );
+			let q2 = new Quaternion().setFromAxisAngle( Utils.yaxis, - Math.PI / 2 );
+			for ( let idx = 0; idx < model.vertices.length; idx += 3 ) {
+
+				pos.set(
+					model.vertices[ idx ],
+					model.vertices[ idx + 1 ],
+					model.vertices[ idx + 2 ]
+				);
+				pos.applyQuaternion( q ).applyQuaternion( q2 );
+				sph.setFromVector3( pos );
+				let u = sph.theta / ( 2 * Math.PI );// + 0.25;
+				u = 0.5 - u; //u < 0 ? 1 + u : u;
+				let v = sph.phi / Math.PI;
+				umax = Math.max( umax, u );
+				umin = Math.min( umin, u );
+				vmax = Math.max( vmax, v );
+				vmin = Math.min( vmin, v );
+				uvs.push( u, v );
+
+			}
+			geometry.setAttribute( 'uv', new Float32BufferAttribute( uvs, 2 ) );
+			console.log( model.vertices.length, umin, umax, vmin, vmax );
 
 		} else {
 
@@ -1008,19 +1063,21 @@ const textures = {
 		albedoAdj: 0.3,
 	},
 	'Phobos': {
-		path: 'images/usgs/phoboscyl1.jpg', //'images/usgs/phobos5-map.jpg', //
+		path: 'images/usgs/phoboscyl1.jpg',
 		rotationDegrees: 0,
-		param: phobosParam,
+		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
+		shinebackFF: '200000000.0',
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
-		path: 'images/usgs/deimoscyl3.jpg', //'images/usgs/phobos5-map.jpg', //
+		path: 'images/usgs/deimoscyl3.jpg',
 		rotationDegrees: 0,
 		param: deimosParam,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
+		shinebackFF: '400000000.0',
 		//albedoAdj: 0.3,
 	},
 	'Io': {
@@ -1028,7 +1085,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
-		shinebackFF: '100000.0',
+		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
 	'Ganymede': {
