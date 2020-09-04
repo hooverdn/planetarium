@@ -747,9 +747,16 @@ class DecoratedPlanet {
 					model.vertices.map( x => 2 * x / this.planet.diamKM ), 3 ).onUpload(
 					() => this.array = null )
 			);
-			let normals = model.vertices.map(
-				( x, index ) => index % 3 === 2 ? 1 : 0
-			);
+			let normals = [];
+			let normal = new Vector3();
+			let vertices = model.vertices;
+			for ( let idx = 0; idx < vertices.length; idx += 3 ) {
+
+				normal.set( vertices[ idx ], vertices[ idx + 1 ], vertices[ idx + 2 ] );
+				normal.normalize();
+				normals.push( normal.x, normal.y, normal.z );
+
+			}
 			geometry.setAttribute(
 				'normal', new Float32BufferAttribute( normals, 3 )
 			);
@@ -761,8 +768,6 @@ class DecoratedPlanet {
 			let umin = 10;
 			let vmax = - 10;
 			let vmin = 10;
-			let q = new Quaternion().setFromAxisAngle( Utils.xaxis, Math.PI / 2 );
-			let q2 = new Quaternion().setFromAxisAngle( Utils.yaxis, - Math.PI / 2 );
 			for ( let idx = 0; idx < model.vertices.length; idx += 3 ) {
 
 				pos.set(
@@ -770,11 +775,10 @@ class DecoratedPlanet {
 					model.vertices[ idx + 1 ],
 					model.vertices[ idx + 2 ]
 				);
-				pos.applyQuaternion( q ).applyQuaternion( q2 );
 				sph.setFromVector3( pos );
 				let u = sph.theta / ( 2 * Math.PI );// + 0.25;
-				u = 0.5 - u; //u < 0 ? 1 + u : u;
-				let v = sph.phi / Math.PI;
+				u = u + 0.5;
+				let v = 1 - sph.phi / Math.PI;
 				umax = Math.max( umax, u );
 				umin = Math.min( umin, u );
 				vmax = Math.max( vmax, v );

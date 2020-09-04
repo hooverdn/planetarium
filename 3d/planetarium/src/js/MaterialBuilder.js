@@ -574,6 +574,7 @@ class MaterialBuilder {
 			vertexShader: vertexShader,
 			fragmentShader: fragmentShader,
 
+			// debugging
 			//wireframe: true,
 		};
 
