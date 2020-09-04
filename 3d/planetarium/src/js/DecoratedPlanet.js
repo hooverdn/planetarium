@@ -747,27 +747,13 @@ class DecoratedPlanet {
 					model.vertices.map( x => 2 * x / this.planet.diamKM ), 3 ).onUpload(
 					() => this.array = null )
 			);
-			let normals = [];
-			let normal = new Vector3();
-			let vertices = model.vertices;
-			for ( let idx = 0; idx < vertices.length; idx += 3 ) {
+			geometry.computeVertexNormals();
 
-				normal.set( vertices[ idx ], vertices[ idx + 1 ], vertices[ idx + 2 ] );
-				normal.normalize();
-				normals.push( normal.x, normal.y, normal.z );
-
-			}
-			geometry.setAttribute(
-				'normal', new Float32BufferAttribute( normals, 3 )
-			);
 			// Need a uv for every vertex?
 			var uvs = [];
 			let sph = new Spherical();
 			let pos = new Vector3();
-			let umax = - 10;
-			let umin = 10;
-			let vmax = - 10;
-			let vmin = 10;
+
 			for ( let idx = 0; idx < model.vertices.length; idx += 3 ) {
 
 				pos.set(
@@ -779,15 +765,10 @@ class DecoratedPlanet {
 				let u = sph.theta / ( 2 * Math.PI );// + 0.25;
 				u = u + 0.5;
 				let v = 1 - sph.phi / Math.PI;
-				umax = Math.max( umax, u );
-				umin = Math.min( umin, u );
-				vmax = Math.max( vmax, v );
-				vmin = Math.min( vmin, v );
 				uvs.push( u, v );
 
 			}
 			geometry.setAttribute( 'uv', new Float32BufferAttribute( uvs, 2 ) );
-			console.log( model.vertices.length, umin, umax, vmin, vmax );
 
 		} else {
 
