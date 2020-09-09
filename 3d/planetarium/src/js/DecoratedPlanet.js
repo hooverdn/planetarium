@@ -50,8 +50,8 @@ import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
 import {
 	deimosParam,
-	proteusParam,
-	amaltheaParam,
+	//proteusParam,
+	//amaltheaParam,
 } from './Topographical.js';
 import phobosModel from './PhobosModel.js';
 
@@ -1020,7 +1020,7 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
+			'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
 		rotationDegrees: 0,
 		albedoAdj: 0.33,
 	},
@@ -1096,15 +1096,15 @@ const textures = {
 		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
-	'Amalthea': {
-		path: 'images/usgs/amalthea.jpg',
-		param: amaltheaParam,
-		rotationDegrees: 0,
-		shadowingPlanets: [ 'Jupiter' ],
-		shinebackPlanet: 'Jupiter',
-		shinebackFF: '500000.0',
-		//albedoAdj: 0.3,
-	},
+	// 'Amalthea': {
+	// 	path: 'images/usgs/amalthea.jpg',
+	// 	param: amaltheaParam,
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Jupiter' ],
+	// 	shinebackPlanet: 'Jupiter',
+	// 	shinebackFF: '500000.0',
+	// 	//albedoAdj: 0.3,
+	// },
 	'Titan': {
 		path: 'images/usgs/titancyl1.jpg',
 		rotationDegrees: 0,
@@ -1201,15 +1201,15 @@ const textures = {
 		shinebackFF: '500000.0',
 		//albedoAdj: 0.3,
 	},
-	'Proteus': {
-		path: 'images/usgs/proteuscyl1.jpg', //'images/usgs/phobos5-map.jpg', //
-		rotationDegrees: 0,
-		param: proteusParam,
-		shadowingPlanets: [ 'Neptune' ],
-		shinebackPlanet: 'Neptune',
-		shinebackFF: '500000.0',
-		//albedoAdj: 0.3,
-	},
+	// 'Proteus': {
+	// 	path: 'images/usgs/proteuscyl1.jpg',
+	// 	rotationDegrees: 0,
+	// 	param: proteusParam,
+	// 	shadowingPlanets: [ 'Neptune' ],
+	// 	shinebackPlanet: 'Neptune',
+	// 	shinebackFF: '500000.0',
+	// 	//albedoAdj: 0.3,
+	// },
 };
 
 
@@ -1588,7 +1588,7 @@ DecoratedPlanet.init = function ( parent ) {
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,
-		proteus: moons.proteus,
+		//proteus: moons.proteus,
 	};
 
 	for ( let planetKey in planets ) {

@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019  Douglas N. Hoover
+ * Copyright © 2017-2020  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -12,7 +12,7 @@
  *
  * The above copyright notice and this permission notice shall be
  * included in all copies or substantial portions of the Software.
-
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
  * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
  * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -546,49 +546,9 @@ class Geometry {
 			let lambda = uScaled - ufloor;
 			let mu = vScaled - vfloor;
 
-			// console.log( u, uScaled, ufloor, uceil );
-			// console.log( v, vScaled, vfloor, vceil );
-			// console.log( lambda, mu,
-			// 			 array[ ufloor ][ vfloor ], array[ uceil ][ vfloor ],
-			// 			 array[ ufloor ][ vceil ], array[ uceil ][ vceil ] );
-			// console.log( ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
-			// 			 lambda * ( 1 - mu ) * array[ uceil ][ vfloor ] +
-			// 			 ( 1 - lambda ) * mu * array[ ufloor ][ vceil ] +
-			// 			 lambda * mu * array[ uceil ][ vceil ] );
-			// console.log( '' );
-			// if ( ufloor !== ufloor % width ) {
-
-			// 	console.log( u, uScaled, 'floor', ufloor, width, ufloor % width );
-			// 	vfloor %= width;
-			// 	vceil %= width;
-			// 	console.log( lambda, mu,
-			// 			 array[ ufloor ][ vfloor ], array[ uceil ][ vfloor ],
-			// 			 array[ ufloor ][ vceil ], array[ uceil ][ vceil ] );
-			// 	console.log( 'averaged', ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
-			// 				 ( 1 - lambda ) * mu * array[ uceil ][ vfloor ] +
-			// 				 lambda * ( 1 - mu ) * array[ ufloor ][ vceil ] +
-			// 				 lambda * mu * array[ uceil ][ vceil ] );
-			// 	console.log( '' );
-
-			// } else if ( uceil !== uceil % width ) {
-
-			// 	console.log( u, uScaled, 'ceil', uceil, width, uceil % width );
-			// 	ufloor %= width;
-			// 	uceil %= width;
-			// 	console.log( lambda, mu,
-			// 			 array[ vfloor ][ ufloor ], array[ vceil ][ ufloor ],
-			// 			 array[ vfloor ][ uceil ], array[ vceil ][ uceil ] );
-			// 	console.log( 'averaged', ( 1 - lambda ) * ( 1 - mu ) * array[ ufloor ][ vfloor ] +
-			// 				 ( 1 - lambda ) * mu * array[ uceil ][ vfloor ] +
-			// 				 lambda * ( 1 - mu ) * array[ ufloor ][ vceil ] +
-			// 				 lambda * mu * array[ uceil ][ vceil ] );
-			// 	console.log( '' );
-
-			// }
 			ufloor %= width;
 			uceil %= width;
-			//vfloor %= height;
-			//vceil %= height;
+
 			return ( 1 - lambda ) * ( 1 - mu ) * array[ vfloor ][ ufloor ] +
 				( 1 - lambda ) * mu * array[ vceil ][ ufloor ] +
 				lambda * ( 1 - mu ) * array[ vfloor ][ uceil ] +
