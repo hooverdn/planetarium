@@ -48,12 +48,13 @@ import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
-import {
-	deimosParam,
-	//proteusParam,
-	//amaltheaParam,
-} from './Topographical.js';
+// import {
+// 	deimosParam,
+// 	//proteusParam,
+// 	//amaltheaParam,
+// } from './Topographical.js';
 import phobosModel from './PhobosModel.js';
+import deimosModel from './DeimosModel.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -743,38 +744,19 @@ class DecoratedPlanet {
 			geometry = new BufferGeometry();
 			geometry.setIndex( model.faces );
 			geometry.setAttribute(
-				'position', new Float32BufferAttribute(
-					model.vertices.map( x => 2 * x / this.planet.diamKM ), 3 ).onUpload(
-					() => this.array = null )
+				'position',
+				new Float32BufferAttribute( model.vertices, 3 )
 			);
 			geometry.computeVertexNormals();
 
-			// Need a uv for every vertex?
-			var uvs = [];
-			let sph = new Spherical();
-			let pos = new Vector3();
-
-			for ( let idx = 0; idx < model.vertices.length; idx += 3 ) {
-
-				pos.set(
-					model.vertices[ idx ],
-					model.vertices[ idx + 1 ],
-					model.vertices[ idx + 2 ]
-				);
-				sph.setFromVector3( pos );
-				let u = sph.theta / ( 2 * Math.PI );// + 0.25;
-				u = u + 0.5;
-				let v = 1 - sph.phi / Math.PI;
-				uvs.push( u, v );
-
-			}
-			geometry.setAttribute( 'uv', new Float32BufferAttribute( uvs, 2 ) );
+			geometry.setAttribute( 'uv', new Float32BufferAttribute( model.uvs, 2 ) );
 
 		} else {
 
 			geometry = planetGeom;
 
 		}
+
 		this.mesh = new Mesh( geometry, material );
 		const self = this;
 
@@ -1059,7 +1041,7 @@ const textures = {
 	'Deimos': {
 		path: 'images/usgs/deimoscyl3.jpg',
 		rotationDegrees: 0,
-		param: deimosParam,
+		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
 		shinebackFF: '400000000.0',
@@ -1569,7 +1551,7 @@ DecoratedPlanet.init = function ( parent ) {
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
-		amalthea: moons.amalthea,
+		//amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
 		titan: moons.titan,

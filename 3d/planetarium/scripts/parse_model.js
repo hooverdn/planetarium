@@ -25,6 +25,7 @@
 THREE = require( 'three' );
 let LineByLineReader = require('line-by-line');
 let lr = new LineByLineReader(process.argv[3]); // nodel file name
+const vertices = [];
 
 console.log(
 	'let ' +
@@ -35,10 +36,6 @@ console.log(
 
 let row = 0;
 let col = 0;
-
-let parseLine = function(line) {
-
-}
 
 lr.on('error', function (err) {
 	// 'err' contains error object
@@ -67,9 +64,9 @@ lr.on('line', function (line) {
 	} else if ( row <= vertexCt ) {
 
 		tmp.set(
-			parseFloat(  pieces[ 2 ] ),
-			parseFloat( pieces[ 3 ] ),
-			parseFloat( pieces[ 4 ] )
+			parseFloat(  pieces[ 2 ] / 10.2 ),
+			parseFloat( pieces[ 3 ] / 10.2 ),
+			parseFloat( pieces[ 4 ] / 10.2 )
 		);
 		tmp.applyAxisAngle( zaxis, Math.PI / 2 );
 		tmp.applyAxisAngle( xaxis, - Math.PI / 2 );
@@ -81,6 +78,7 @@ lr.on('line', function (line) {
 			tmp.z + ',' +
 				' // ' + ( row - 1 )
 		);
+		vertices.push( tmp.clone() );
 
 	} else if ( row <= vertexCt + faceCt + 1 ) {
 
@@ -102,6 +100,34 @@ lr.on('line', function (line) {
 });
 
 lr.on('end', function () {
+
+	console.log( '\t],\n\n\tuvs: [' );
+	const sph = new THREE.Spherical();
+
+	for ( let idx = 0; idx < vertices.length; idx++ ) {
+
+		sph.setFromVector3( vertices[ idx ] );
+		let u = sph.theta / ( 2 * Math.PI );// + 0.25;
+		u = u + 0.5;
+		let v = 1 - sph.phi / Math.PI;
+		console.log( '\t\t' + u + ', ' + v + ',' );
+
+	}
+
+	console.log( '\t],\n\n\tuvs: [' );
+
+	console.log( 0.5 + ', ' + 0 + ',' );
+	for ( let h = 1; h < 38; h ++ ) {
+
+		for ( let w = 0; w < 72; w ++ ) {
+
+			let u = 1.5 - w / 72;
+			u = u >= 1 ? u - 1 : u;
+			console.log( '\t\t' + u + ', ' + ( h / 38 )  + ',' );
+
+		}
+
+	}
 
 	console.log( '\t]\n\n};\n\n' );
 	console.log( 'export default phobosModel;\n' );
