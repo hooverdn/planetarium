@@ -87,14 +87,13 @@ lr.on('end', function () {
 	writeSphereIndices( 37, 72 );
 
 	console.log( '\t],\n\n\tuvs: [' );
-	const sph = new THREE.Spherical();
 
 	console.log( 0.5 + ', ' + 0 + ',' );
 	for ( let h = 1; h < 38; h ++ ) {
 
 		for ( let w = 0; w < 72; w ++ ) {
 
-			let u = 1 - w / 72 + 0.5;
+			let u = 1.5 - w / 72;
 			u = u >= 1 ? u - 1 : u;
 			console.log( '\t\t' + u + ', ' + ( h / 38 )  + ',' );
 

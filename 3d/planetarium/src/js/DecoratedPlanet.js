@@ -459,22 +459,6 @@ class DecoratedPlanet {
 
 	}
 
-	static setPlanetParent( group ) {
-
-		for ( let planetName in planets ) {
-
-			planets[ planetName ].setParent( group );
-
-		}
-
-		for ( let planetName in moons ) {
-
-			moons[ planetName ].setParent( group );
-
-		}
-
-	}
-
 	getPosition( pos ) {
 
 		pos.copy( this.group.position );
@@ -963,6 +947,13 @@ class DecoratedPlanet {
 
 	}
 
+	setParentPlanet( planet ) {
+
+		this.parentPlanet = planet;
+		this.setParent( planet.posGroup );
+
+	}
+
 }
 
 
@@ -1403,6 +1394,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 	const stmpRAAN = new Spherical();
 	const tmp = new Vector3();
 	const tmp2 = new Vector3();
+	const wq = new Quaternion();
 
 	return function ( unixtime, sph ) {
 
@@ -1424,6 +1416,11 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
 		let T = julianCenturiesSinceEpoch( unixtime );
 
+		// For moons, we must do all this relative to the moon's
+		// reference plane instead of Earth's ecliptic.
+		// Should work the same for planets except with earth's
+		// ecliptic as the ref plane.
+
 		// RAAN
 		let oMega = planet.oMega_0 + planet.oMega_dot * T;
 
@@ -1437,9 +1434,20 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 		tmp2.copy( Utils.yaxis );
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
 
-		// Parent is solar system - this puts in its inclination
-		this.posGroup.parent.localToWorld( tmp2 );
-		sph.setFromVector3( tmp2 );
+		if ( this.orbitQ ) tmp2.applyQuaternion( this.orbitQ );
+		// For a moon, this gives the plane of the orbit of the moon
+		// around its planet.
+		this.posGroup.updateWorldMatrix( true );
+		if ( this.isMoon ) {
+
+			this.posGroup.getWorldQuaternion( wq );
+
+		} else {
+
+			this.posGroup.parent.getWorldQuaternion( wq );
+
+		}
+		sph.setFromVector3( tmp2.applyQuaternion( wq ) );
 		return sph;
 
 	};
@@ -1580,7 +1588,7 @@ DecoratedPlanet.init = function ( parent ) {
 
 			for ( let key in planet.moons ) {
 
-				planet.moons[ key ].setParent( planet.posGroup );
+				planet.moons[ key ].setParentPlanet( planet );
 
 			}
 

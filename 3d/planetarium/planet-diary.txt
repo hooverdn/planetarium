@@ -14407,3 +14407,347 @@ To do a lot of stars:
 
 Jump when after loading planetarium page.
 Need to adjust time earliier?
+
+
+Aug 19/20
+
+Note speed of light in relation to when what is seen where?
+e.g. when a moon disappears behind or appears from behind its planet.
+Sort of relativistic time.
+
+
+Terminology
+For planets
+
+Me    JPL
+a     a
+e     e
+i     I
+l     L
+obar  long.peri
+oMega long.node  long of asc. node
+
+Others in JPL:
+M
+node     oMega
+n        neab daily motion (deg/day)
+         = rate of change of mean anomaly
+P        orbital period
+P_w      period of obar?
+P_node   period of node?  giving obar_dot and oMega_dot?
+RA       - of what?
+Dec      - of what?
+Tilt     - of satellite rel to orbit?
+ - could these have to do with celestial pole?
+
+
+Aug 21/20
+
+Moon Issues:
+
+How much should moons be magnified?
+- not at all
+- separate setting
+
+When do we show moon labels?
+- When on the planet and labels on?
+- Also when zoomed in enough?
+
+
+Images:
+Titan just an orange fuzz
+
+
+Aug 22/20
+
+Moon issues
+- Backshine from Jupiter *much* too bright.
+  - issue with fudge factor
+- preferred direction is what?
+- set plane of orbit properly. x, maybe
+- When should labels be shown?
+- should we get rid of shadow planets, put a planet's label
+  near it, and make it the right size for that? i.e. depend
+  on distance of camera.
+  - still use "where they would be" to determine angles?
+- applying planet mag to moons.
+  - apply sunmoon mag to them?  because 5 looks good
+  - or separate number - seems better
+- shadows on Jupiter don't seem to be working
+  - but europa eclipsed well
+- synchronous rotation - and which side points to the planet?
+
+- Limit growth of labels with zoom. x done ??
+
+Synchronous rotation
+- Need direction (lat long, or just long) that should should
+  point to planet.
+- Turn planet so that vector points toward line through planet's poles.
+
+The problem is: rotate a line about a point so that it points to
+another line.
+Or actually - find point where a plane intersects a line, which is easy.
+
+
+Aug 23/20
+
+Synchronous rotation
+
+After looking at Wikipedia, should just set rotation rate to one
+rotation (360 degrees) per orbital period.
+Is there an automated way to get a more accurate orbital period?
+360 / n
+
+Aug 24/20
+
+Not properly taking account of obliquity in moon orbits, normal of
+Laplace plane? Obliquity moved to posGroup rotation. x
+
+Can Triton eclipse the Sun for Neptune?
+
+*** Need to float our longitude when we set real time.
+
+
+Should celestial pole of Triton be reversed?
+
+
+Aug 25/20
+
+Position of planet labels doesn't get adjusted for zoom until first refresh.
+Stars seem better.
+
+For moons, shineback seems to flash off and on then they might be
+eclipsing their planet.  Maybe shineback doesn't take account of
+original size?
+
+Funny "breathing" of dark horizon as we step forward in time on mars.
+Just because of triangulation?
+
+Try making parameterized geometry based on topographical map
+- for phobos and for some other non-spherical moons.
+
+
+Proportion eclipsed:
+- it needs to be an average over the whole shineback planet,
+  not just the value at the center.
+- If the Moon is totally eclipsed, we want no shineback
+  from moon to earth.  Among moons, this is a special cals
+- And even though no shineback, there is no eclipse on jupiter,
+  though that is something that *should* work.
+
+- We could look at it from the sun and judge how much shineback
+  there should be from how much of the shineback planet we can see.
+  A bit rough, but ?
+
+
+Aug 26/20
+
+Shadows: Umbra & Penumbra
+  	 
+Point Source: 	 
+D2 / L1 = U / (L1 + L2)
+
+D2 = Diameter of object between point source and Shadow
+L1 = Length from point source to L1
+L2 = Length from L1 to Umbra
+U  = Umbra
+
+Extended Source: 	 
+D2 / L1 = (P + U) / (L1 + L2)
+D1 / L1 = P /  L2
+Total Shadow = 2P + U
+
+D1 = Diameter of light source
+D2 = Diameter of object between light source and Shadow
+L1 = Length from light source to L1
+L2 = Length from L1 to Umbra
+U  = Umbra diameter
+P = Penumbra width
+
+
+To find "proportion eclipsed" for shineback:
+Say Earth eclipsing Moon.
+
+Project Earth-Moon line onto Earth-Sun line.
+That gives L2 and center of shadow.
+
+Compute how much umbra, penumbra intersect moon.
+Subtract 1/2 of penumbra area and another 1/2 of umbra area, divide by
+area of moon's disk.
+
+Stop drag from working when pressing on a button?
+
+
+Aug 27/20
+
+Scale:
+Left:  b933b8 hsl(300, 57%, 46%)
+       ba32b8 hsl(301, 58%, 46%)
+Right: 9f3025 hsl(5, 62%, 38%)
+       9c312b hsl(3, 57%, 39%)
+
+Hues 0-300?
+Or 5-300?
+
+
+Can we improve model by placing nodes where the slope changes most?
+
+Hues: min: 3, max 300
+Values: 8.1 - 14.
+
+
+Aug 28/20
+
+Shouldn't Phobos just be grey and let the geometry make the craters,
+etc.?
+In theory, but there are a lot of lines that don't show on the
+topographical map.
+
+
+Lighting seems backwards for Phobos.
+Also, when I turn Mars, Phobos turns in the opposite direction.
+
+What if dragging on any (reasonably large) planet turned it?
+
+Look at home planet doesn't work from a moon.
+Viewed from itself, Triton is dimly lit.
+
+Aug 29/30
+
+Look at home planet doesn't work from a moon.
+Viewed from itself, Triton is dimly lit.
+Also proteus, moons of Uranus other than Ariel.
+x Problem seems to have gone away.
+
+Moons too big for official radius?
+Probably have a fixed number in Topo... instead of Planet radius.
+Scaling for non-round moons (Uranus) that don't have top map.
+x fixed.
+
+Ref direction of orbit.
+Correct orientation of synchronous planets.
+
+Const top and bottom rows in top data?
+
+Problems with view planet and look down when on a moon.
+- Or was it a matter of being inside something.  Should we avoid that?
+- problem is that parent planet is magnified by planet mag  
+
+Free flight.
+- Drag to change direction.
+- Press mouse wheel to move forward.  Roll it to move fwd or back.
+- Turning any large enough object swings around it?
+
+Labels
+Allow direct jump to planet or ownly to own moons?
+
+We could give priorities to labels and not sho them if the are too
+close to a higher priority label.
+
+
+Aug 30/20
+
+Don't we need to involve all radii to get a proper view of lumpy
+planets?
+But how?
+
+Why do we change back to km in DecoratedPlanet?
+
+Check celestial poles
+
+Ref direction for orbits?
+
+
+For parameterized moons:
+- need positive smoothing near poles.
+- need to close the hole at the poles.
+
+
+Aug 31/20
+
+Notes on funny-shaped moons.
+
+- Our models seem to be reversed.
+- Visual artifacts seem to come from "double lobe" bottom of Phobos.
+
+- We need to do some sort of mapping of sample points so that we have
+  more points where the tangent is changing rapidly.
+
+- phoboscyl1.jpg seems to be generated directly from the multi-image
+  phobos phobos6.jpg.
+  The topographical map phobos5.jpg claims also to have been drawn
+  from that.
+
+
+Stooke small bodies maps
+
+https://sbnarchive.psi.edu/pds3/multi_mission/MULTI_SA_MULTI_6_STOOKEMAPS_V3_0/document/00_map_guide.html
+
+Seems like there are shape models and must be digital data.
+- Stooke small shape models, though those are spaced by 5d.
+
+Search in
+https://sbnapps.psi.edu/ferret/
+
+
+Sept 8/2020
+
+To fix:
+- hole in deimos and other parameterized planets
+  - or make it into a plain buffer geometry?
+  - and precompute uv's and maybe normal for all these.
+- light shining through from facing on other side
+
+- is there something wrong with interpolation in Geometry?
+
+- is there a feasible way to do self-shadowing for the irregular moons?
+  as if a directional light?
+  If each planet had a directional shadow buffer as if from directional
+  light in sun's direction.
+
+- labels overlapping
+- labels not refreshing immediately
+
+- moons on menu
+
+
+Sept 10/20
+
+Seams are visible from close up on phobos and deimos and they are not
+quite straight.
+Is that something about not including both ends 0 and 360?
+
+Ecliptic of moons.
+What should it be?  It should still be the line along which the sun moves, which means that it should be almost the same as its planet's ecliptic.
+Our ecliptics are turned about 90d from those of parent planet.
+
+With fix, they are better, but still not really accurate.
+Slightly turned, I think.  Where would that come from?
+Inclination of orbit around, perhaps.  That seems definitely to be
+missing for Triton.
+
+Ok, we are using inclination and oMega of out orbit as if relative to
+solar system when they are relative to pole of planet.
+
+
+Sept 11/20
+
+(Cont'd)
+
+Should a moon have a two ecliptics, one the plane of its orbit around
+the planet, one its planet's ecliptic, since the moon's orbit around
+the sun would lie approximately in that plane.
+
+Images: http://solarviews.com/
+
+
+Why mars not stay on ecliptic from Deimos?  Seems to be the only case, now.
+Why does nepture move when viewed from triton, even though rotation
+is synchronous?
+
+Which should the asccending node of a moon be?  Where its solar or planetary ecliptic crosses the equator?
+
+Should we draw the orbits of all the moons? as counterpart to
+planetary ecliptic?
+
+Need to force distance to phobos to be max radius rather than nominal radius, which is probably the average.

@@ -68,6 +68,7 @@ class Bands {
 
 			this.parent.add( this._bandGroup );
 			this.parent.add( this._eclipticMesh );
+			if ( this._isMoon ) this.parent.add( this._moonEclipticMesh );
 			// For debugging
 			// this.parent.add( this._earthEcliptic );
 
@@ -75,6 +76,7 @@ class Bands {
 
 			this.parent.remove( this._bandGroup );
 			this.parent.remove( this._eclipticMesh );
+			this.parent.remove( this._moonEclipticMesh );
 			// For debugging
 			//this.parent.remove( this._earthEcliptic );
 
@@ -103,6 +105,7 @@ class Bands {
 		}
 
 		Bands._zoomBand( zoom, this._eclipticMesh );
+		Bands._zoomBand( zoom, this._moonEclipticMesh );
 
 	}
 
@@ -199,6 +202,18 @@ class Bands {
 			this._createBand( Bands.radius * 0.99, 0, 0, eclipticMaterial );
 		this._eclipticMesh.bands_baseScale = this._eclipticMesh.scale.clone();
 
+
+		var moonEclipticMaterial = new MeshBasicMaterial( {
+			color: 0x106010,
+			transparent: false,
+			side: BackSide,
+		} );
+
+		// Put ecliptic inside lines of lat and long.
+		this._moonEclipticMesh =
+			this._createBand( Bands.radius * 0.98, 0, 0, moonEclipticMaterial );
+		this._moonEclipticMesh.bands_baseScale = this._moonEclipticMesh.scale.clone();
+
 	}
 
 	// Rotate bands around an axis, which will normally be the planet's axis
@@ -221,6 +236,12 @@ class Bands {
 
 	}
 
+	orientMoonEcliptic( phi, theta ) {
+
+		this._moonEclipticMesh.rotation.set( 0, theta + Math.PI / 2, phi );
+
+	}
+
 }
 
 Bands.prototype.setPlanet = function () {
@@ -236,10 +257,24 @@ Bands.prototype.setPlanet = function () {
 			planet = planets[ planet ] || moons[ planet ];
 
 		}
-		planet.computeOrbitalPole( undefined, sph );
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );
 		this.orientBands( northPole.phi, northPole.theta );
+		this.orientEcliptic( sph.phi, sph.theta );
+		planet.computeOrbitalPole( undefined, sph );
+		if ( planet.parentPlanet ) {
+
+			this.orientMoonEcliptic( sph.phi, sph.theta );
+			planet.parentPlanet.computeOrbitalPole( undefined, sph );
+			this.isMoon = true;
+			this.parent.add( this._moonEclipticMesh );
+
+		} else {
+
+			this.isMoon = false;
+			this.parent.remove( this._moonEclipticMesh );
+
+		}
 		this.orientEcliptic( sph.phi, sph.theta );
 		this._bandGroup.worldToLocal( node );
 		sph.setFromVector3( node );
