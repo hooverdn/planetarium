@@ -505,6 +505,13 @@ class API {
 
 	}
 
+	static isSystemPlanet( planetName ) {
+
+		const planet = API.getPlanetOrMoon( planetName );
+		return !! planet.parentPlanet || !! planet.moons
+
+	}
+
 	static getWorldPosition( planetName, pos ) {
 
 		return API.getPlanetOrMoon( planetName ).getWorldPosition( pos );

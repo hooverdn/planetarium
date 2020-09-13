@@ -183,8 +183,6 @@ function init2( window ) {
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
-	//renderer.shadowMap.enabled = true;
-	//renderer.shadowMap.type = THREE.BasicShadowMap;
 
 	//let planetInfoGroup = new THREE.Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
@@ -196,14 +194,10 @@ function init2( window ) {
 		distance - unit,
 		0
 	);
-	// pointLight.castShadow = true;
-	// pointLight.shadow.mapSize.width = 512; // default 512
-	// pointLight.shadow.mapSize.height = 512; // default 512
-	// pointLight.shadow.camera.near = camera.near;
-	// pointLight.shadow.camera.far = camera.far;//500 * unit;
 	scene.add( pointLight );
-	// let shadowHelper = new THREE.CameraHelper( pointLight.shadow.camera );
-	// scene.add( shadowHelper );
+	// for debugging
+	//let ambientLight = new THREE.AmbientLight( 0x404040 );
+	//scene.add( ambientLight );
 
 	// The solarSystem is in Earth's ecliptic plane because
 	// star positions are in Earth equatorial coordinates.
@@ -1068,6 +1062,7 @@ function init2( window ) {
 	}
 
 	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
+	ssettings.addListener( 'planets', 'localsystemmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'planetcolor', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',

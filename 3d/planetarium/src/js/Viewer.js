@@ -288,7 +288,18 @@ class Viewer {
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 		DecoratedPlanet.homePlanet = planet;
 
-		planet.updateRadius();
+		let parentPlanet = planet.parentPlanet || planet;
+		parentPlanet.updateRadius();
+
+		if ( parentPlanet.moons ) {
+
+			for ( let moon in parentPlanet.moons ) {
+
+				parentPlanet.moons[ moon ].updateRadius();
+
+			}
+
+		}
 
 		switch ( planet.name ) {
 

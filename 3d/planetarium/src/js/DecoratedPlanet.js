@@ -169,19 +169,8 @@ class DecoratedPlanet {
 			color = bvToColor( 0.656, 5, new Color() );
 			break;
 
-			//case 'Moon':
-			//case 'Earth':
-			//	break;
-			// 	// Earth here should be "home planet", or maybe we should
-			// 	// *add* the home planet.  Using own color should mean
-			// 	// using a texture if there is one.
-			// 	color = this.color;
-			// 	break;
-
 		default:
 
-			//let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-			//let planetmag = 1.0;//ssettings.get( 'planets', 'planetmag' );
 			let colorType = ssettings.get( 'planets', 'planetcolor' );
 
 			switch ( colorType ) {
@@ -253,6 +242,15 @@ class DecoratedPlanet {
 
 	}
 
+	inSystem( homePlanet ) {
+
+		let parentPlanet =
+			homePlanet.parentPlanet ? homePlanet.parentPlanet : homePlanet;
+
+		return parentPlanet === this.parentPlanet || parentPlanet === this;
+
+	}
+
 	updateRadius() {
 
 		// start fresh with colors, because we multiply them by
@@ -276,6 +274,7 @@ class DecoratedPlanet {
 			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
 		let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
 		let planetmag = ssettings.get( 'planets', 'planetmag' );
+		let localsystemmag = ssettings.get( 'planets', 'localsystemmag' );
 
 		// boost radius for inner planets to reflect brightness
 		// trying to be principled, but is it a bit hokey that
@@ -299,7 +298,8 @@ class DecoratedPlanet {
 
 		// home planet does not get magnified.
 		if ( DecoratedPlanet.homePlanet &&
-			 this !== DecoratedPlanet.homePlanet ) {
+			 this !== DecoratedPlanet.homePlanet &&
+			 ! this.pseudoplanet ) {
 
 			switch ( this.name ) {
 
@@ -355,11 +355,15 @@ class DecoratedPlanet {
 
 			default:
 
-				this.radius *= planetmag * radiusBoostFactor;
-				this.eqRadius *= planetmag * radiusBoostFactor;
-				this.eqRadius1 *= planetmag * radiusBoostFactor;
-				this.eqRadius2 *= planetmag * radiusBoostFactor;
-				this.polarRadius *= planetmag * radiusBoostFactor;
+				let mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
+					1.0 :
+					( this.inSystem( DecoratedPlanet.homePlanet ) ?
+					  localsystemmag : planetmag );
+				this.radius *= mag * radiusBoostFactor;
+				this.eqRadius *= mag * radiusBoostFactor;
+				this.eqRadius1 *= mag * radiusBoostFactor;
+				this.eqRadius2 *= mag * radiusBoostFactor;
+				this.polarRadius *= mag * radiusBoostFactor;
 
 			}
 
@@ -475,13 +479,21 @@ class DecoratedPlanet {
 
 		let homePlanet = DecoratedPlanet.homePlanet;
 
-		if ( this === homePlanet ) return 1.0;
+		if ( this === homePlanet ||
+			 this === homePlanet.parentPlanet ||
+			 this.pseudoplanet ) return 1.0;
 
 		if ( this === planets.sun
 			 || ( this === planets.moon && homePlanet === planets.earth )
 			 || ( this === planets.earth && homePlanet === planets.moon ) ) {
 
 			return ssettings.get( 'planets', 'sunmoonmag' );
+
+		}
+
+		if ( this.inSystem( homePlanet ) ) {
+
+			return ssettings.get( 'planets', 'localsystemmag' );
 
 		}
 
@@ -1527,16 +1539,12 @@ DecoratedPlanet.init = function ( parent ) {
 
 	for ( let key in planetObjects ) {
 
-		if ( ! planetObjects[ key ].pseudoplanet ) {
+		planets[ key ] = new DecoratedPlanet( planetObjects[ key ] );
+		planets[ key ].createPlanetMesh();
+		planets[ key ].setParent( parent );
 
-			planets[ key ] = new DecoratedPlanet( planetObjects[ key ] );
-			planets[ key ].createPlanetMesh();
-			planets[ key ].setParent( parent );
-
-			// Planet meshes are used only for intersections.
-			planetMeshes.push( planets[ key ].mesh );
-
-		}
+		// Planet meshes are used only for intersections.
+		planetMeshes.push( planets[ key ].mesh );
 
 	}
 

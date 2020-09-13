@@ -172,7 +172,11 @@ class HtmlView {
 			( mag ) => Thizz.setNumber( 'planets', 'planetmag', mag )
 		);
 		API.addSettingsListener(
-			'planets', 'planetmag',
+			'planets', 'localsystemmag',
+			( mag ) => Thizz.setNumber( 'planets', 'localsystemmag', mag )
+		);
+		API.addSettingsListener(
+			'planets', 'planetcolor',
 			( pc ) => Thizz.setValue( 'planets', 'planetcolor', pc )
 		);
 		API.addSettingsListener(
@@ -300,6 +304,10 @@ class HtmlView {
 				' mag. 5, Sun brightness 3.';
 
 		}
+
+		document.getElementById( 'localsystemmag-row' ).style.display =
+			API.isSystemPlanet( planet ) ? '' : 'none';
+
 		document.getElementById( 'planet' ).value = planet;
 		document.getElementById( 'os-planet' ).value = planet;
 
@@ -409,6 +417,7 @@ class HtmlView {
 	static setPlanetValues() {
 
 		Thizz.setNumber( 'planets', 'planetmag' );
+		Thizz.setNumber( 'planets', 'localsystemmag' );
 		Thizz.setValue( 'planets', 'planetcolor' );
 		Thizz.setNumber( 'planets', 'sunmoonmag' );
 		Thizz.setNumber( 'planets', 'sunbrightness' );
@@ -703,6 +712,10 @@ class HtmlView {
 				document.getElementById( 'geolocate' ).style.display =
 					( ! homePlanetName || homePlanetName === 'earth'
 					  ? '' : 'none' );
+
+				document.getElementById( 'localsystemmag-row' ).style.display =
+					API.isSystemPlanet( homePlanetName ) ? '' : 'none';
+
 				document.getElementById( 'tracking-row' ).style.display = '';
 
 				// onscreen
@@ -739,6 +752,8 @@ class HtmlView {
 				document.getElementById( 'float-row' ).style.display = 'none';
 				document.getElementById( 'geolocate' ).style.display = '';
 				document.getElementById( 'tracking-row' ).style.display =
+					'none';
+				document.getElementById( 'localsystemmag-row' ).style.display =
 					'none';
 				//document.getElementById( 'sun_mag_row' ).style.display = '';
 

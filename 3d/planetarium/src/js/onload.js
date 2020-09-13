@@ -422,6 +422,27 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		);
 
 		addListenerById(
+			'localsystemmag-range', 'input',
+			() => HC.updateNumber( 'planets', 'localsystemmag', 'range', 'number' )
+		);
+		addListenerById(
+			'localsystemmag-range', 'change',
+			() => HC.updateNumber( 'planets', 'localsystemmag', 'range', 'number' )
+		);
+		addListenerById(
+			'localsystemmag-number', 'input',
+			() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
+		);
+		addListenerById(
+			'localsystemmag-number', 'change',
+			() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
+		);
+		addListenerById(
+			'localsystemmag-number', 'mouseup',
+			preventMouseWheelDefault
+		);
+
+		addListenerById(
 			'planetcolor', 'change',
 			() => HC.updateValue( 'planets', 'planetcolor' )
 		);

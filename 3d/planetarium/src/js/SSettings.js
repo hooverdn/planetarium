@@ -360,6 +360,7 @@ var defaultSettings = {
 	},
 	planets: {
 		planetmag: 40,
+		localsystemmag: 1,
 		planetcolor: 'natural',
 		sunmoonmag: 5,
 		sunbrightness: 3,
