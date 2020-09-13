@@ -337,6 +337,7 @@ function init2( window ) {
 	function refreshStars() {
 
 		LabeledStar.updateStars( group );
+		viewer.timeUpdate();
 
 	}
 
@@ -1057,6 +1058,9 @@ function init2( window ) {
 	function redrawPlanets() {
 
 		DecoratedPlanet.updatePlanetRadii();
+		// Update labels for planets.  We need to updatePlanetRadii
+		// first for this to reflect changes in magnification.
+		labelManager.updateDisplay( false, true );
 		//refresh();
 
 	}
