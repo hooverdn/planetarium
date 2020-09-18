@@ -116,7 +116,7 @@ const q1 = new Vector2();
 const q2 = new Vector2();
 
 /**
- *  This line and otherLine in the same planet, with normal, xVtr,
+ *  This line and otherLine in the same plane, with normal, xVtr,
  *  and yVtr forming an orthonormal basis.
  */
 Line3X.prototype.planarDistanceToLineSq = function ( otherLine, xVtr, yVtr ) {

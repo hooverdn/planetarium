@@ -36,9 +36,11 @@ import TitlePage from './TitlePage.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
+	getPositionInSolarSystem,
 	j2000obliquity,
 	planets,
 	planetMeshes,
+	solarSystem,
 	sunBaseBrightness,
 } from './DecoratedPlanet.js';
 
@@ -68,21 +70,6 @@ let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
 let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
-
-let solarSystem = new THREE.Group();
-solarSystem.name = 'solarSystem';
-
-function getPositionInSolarSystem( obj, local ) {
-
-	obj.parent.updateMatrixWorld( true );
-	obj.getWorldPosition( local );
-	solarSystem.updateWorldMatrix( true );
-	solarSystem.worldToLocal( local );
-
-	return local;
-
-}
-
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -232,7 +219,7 @@ function init2( window ) {
 	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
 	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
 	labelManager.updateDisplay( true, true );
-	ShadowStar.updateShadowPositions();
+	ShadowStar.updateShadowPositions( zoom );
 	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
 	viewer.addViewListener( function () {
 

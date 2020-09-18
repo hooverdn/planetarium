@@ -60,7 +60,7 @@ class LabelManager {
 
 		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroup = LabeledStar.labelGroup;
-		this.planetGroup = LabeledStar.planetLabelGroup;
+		this.planetGroup = ShadowStar.planetLabelGroup;
 		this.displayLabels = false;
 		this.enabled = true;
 
@@ -69,6 +69,7 @@ class LabelManager {
 			'decoration', 'labels',
 			labelsOn => self.setLabels( labelsOn )
 		);
+
 
 	}
 
@@ -194,7 +195,7 @@ class LabelManager {
 	orientConstellationLabels( constellation, zoom ) {
 
 		zoom = zoom || this.camera.zoom;
-		var starScaleFactor = StarLabel.getStarScaleFactor( zoom );
+
 		// baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
 		var labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
@@ -223,7 +224,7 @@ class LabelManager {
 
 			}
 			labelObj.labelMesh.lookAt( this.camera.position );
-			labelObj.setScaleFactor( starScaleFactor );
+			labelObj.setZoom( zoom );
 
 		}
 

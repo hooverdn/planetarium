@@ -23,6 +23,9 @@
  */
 
 import {
+	Group,
+	Plane,
+	Quaternion,
 	Vector3,
 } from 'three';
 
@@ -30,14 +33,38 @@ import { distance } from './Star.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode } from './StarLabel.js';
-import LabeledStar from './LabeledStar.js';
-import ConstellationLabel from './ConstellationLabel.js';
+//import LabeledStar from './LabeledStar.js';
+//import ConstellationLabel from './ConstellationLabel.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
 import { sumInvDistanceFn } from './util/DistanceFn.js';
 
 //let baseStarScaleFactor = distance / 1000;
 
+const xaxis = Utils.xaxis;
+const yaxis = Utils.yaxis;
+const zaxis = Utils.zaxis;
+
+const planetPriority = [
+	'sun',
+	'jupiter',
+	'saturn',
+	'uranus',
+	'neptune',
+	'earth',
+	'venus',
+	'mars',
+	'mercury',
+	'moon',
+];
+
+const moonPriority = [
+	// 'ganymede', 'io', 'europa', 'callisto',
+	// 'titan', 'iapetus', 'rhea', 'dione', 'tethys', 'enceladus',
+	// 'phobos', 'deimos',
+	// 'titania', 'oberon', 'ariel', 'umbriel', 'miranda',
+	// 'triton',
+];
 
 /**
  *	A shadow star is a pretend star located at the point in the sphere
@@ -71,9 +98,14 @@ class ShadowStar {
 
 		this.label = new StarLabel( planetColorCode, planet.name );
 
-		this.index = 0;
+		//this.index = 0;
+
 		this.position = new Vector3();
 		this.normal = new Vector3();
+		this.xVtr = new Vector3();
+		this.yVtr = new Vector3();
+		this.plane = new Plane();
+
 
 		this.main = true;
 
@@ -111,28 +143,31 @@ class ShadowStar {
 
 		ShadowStar.allShadows = [];
 		let allShadows = ShadowStar.allShadows;
-		for ( let key in planets ) {
+		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
 
-			allShadows.push( new ShadowStar( planets[ key ], camera ) );
-
-		}
-		for ( let key in moons ) {
-
-			allShadows.push( new ShadowStar( moons[ key ], camera ) );
+			let planetName = planetPriority[ idx ];
+			allShadows.push( new ShadowStar( planets[ planetName ], camera ) );
 
 		}
+		for ( let idx = 0; idx < moonPriority.length; idx ++ ) {
 
-		LabeledStar.shadows =
-			allShadows.filter( shadow => shadow.planet !== planets.moon );
+			let moonName = moonPriority[ idx ];
+			allShadows.push( new ShadowStar( moons[ moonName ], camera ) );
+
+		}
+
+		// LabeledStar.shadows = allShadows;
+		// LabeledStar.shadows =
+		// 	allShadows.filter( shadow => shadow.planet !== planets.moon );
 
 	}
 
 	// Has to be done after first time update so planets have a real position.
-	static updateShadowPositions() {
+	static updateShadowPositions( zoom ) {
 
 		for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
 
-			ShadowStar.allShadows[ idx ].updatePositionEtc();
+			ShadowStar.allShadows[ idx ].updatePositionEtc( zoom );
 
 		}
 
@@ -154,7 +189,7 @@ class ShadowStar {
 		let starLabel = this.label;
 		if ( starLabel ) {
 
-			starLabel.setVisible( visible, LabeledStar.planetLabelGroup );
+			starLabel.setVisible( visible, ShadowStar.planetLabelGroup );
 
 		}
 
@@ -174,18 +209,6 @@ class ShadowStar {
 
 	}
 
-	orientLabel( lookAtPos, up ) {
-
-		if ( this.planet !== DecoratedPlanet.homePlanet ) {
-
-			// same as LabeledStar.prototype.orientLabel
-			let labelObj = this.label;
-			labelObj.lookAt( lookAtPos, up );
-
-
-		}
-
-	}
 
 	// Return a line from the far end of the label, if there is one,
 	// to the opposite side of the star.  Or if there is no label, the
@@ -261,9 +284,7 @@ class ShadowStar {
 
 	getLabelRadius( zoom ) {
 
-		return ( this.radius
-				 + this.label.labelMesh.radius )
-			* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+		return this.radius + this.label.getLabelRadius();
 
 	}
 
@@ -297,14 +318,231 @@ class ShadowStar {
 
 		let label = this.label;
 
-		return this.radius + ( label ? 2 * label.labelMesh.radius : 0 );
+		return this.radius + ( label ? label.labelMesh.radius : 0 );
+
+	}
+
+	orientLabel( cameraWPos, frustum, up ) {
+
+		if ( this.planet !== DecoratedPlanet.homePlanet &&
+			 frustum.containsPoint( this.position ) ) {
+
+			this.label.lookAt( cameraWPos, up );
+
+		}
+
+	}
+
+	static orientLabels( cameraWPos, frustum, up ) {
+
+		for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
+
+			ShadowStar.allShadows[ idx ].orientLabel( cameraWPos, frustum, up );
+
+		}
 
 	}
 
 }
 
+ShadowStar.prototype.setLine = function () {
+
+	// direction of the line
+	const vtr = new Vector3();
+
+	const tmp = new Vector3();
+
+	return function ( theta ) {
+
+		this.line = this.line || new Line3X();
+		vtr.copy( this.xVtr );
+		vtr.multiplyScalar( Math.cos( theta ) );
+
+		tmp.copy( this.yVtr );
+		tmp.multiplyScalar( Math.sin( theta ) );
+
+		vtr.add( tmp );
+
+		// WHERE should radius1 and radius2 come from?  Rename?
+		let radius1 = this.radius + this.label.height / 2;
+		let radius2 = radius1 + this.label.width;
+		this.line.start.copy( vtr ).multiplyScalar( radius1 ).add( this.position );
+		this.line.end.copy( vtr ).multiplyScalar( radius2 ).add( this.position );
+
+		this.label.vtr.copy( vtr );
+
+	};
+
+}();
+
+ShadowStar.prototype.prepare = function ( otherShadow, useLine ) {
+
+	if ( useLine && otherShadow.line && otherShadow.label.isVisible() ) {
+
+		otherShadow.projectedLine = otherShadow.projectedLine || new Line3X();
+
+		otherShadow.projectedLine.copy( otherShadow.line );
+		otherShadow.projectedLine.projectOnPlane( this.plane );
+
+	}
+
+	otherShadow.projectedPos = otherShadow.projectedPos || new Vector3();
+	otherShadow.projectedPos.copy( otherShadow.position );
+	otherShadow.projectedPos.sub( this.position ).projectOnPlane( this.normal );
+	otherShadow.projectedPos.add( this.position );
+
+};
+
+ShadowStar.prototype.prepareOtherShadows = function () {
+
+	let useLine = true;
+	const allShadows = ShadowStar.allShadows;
+	const len = allShadows.length;
+	for ( let idx = 0; idx < len; idx ++ ) {
+
+		if ( allShadows[ idx ] === this ) {
+
+			useLine = false;
+
+		} else {
+
+			this.prepare( allShadows[ idx ], useLine );
+
+		}
+
+	}
+
+};
+
+ShadowStar.prototype.distance = function ( otherShadow, minLimit, useLine ) {
+
+	const closestPoint = new Vector3();
+	const max = Math.max;
+	const min = Math.min;
+
+	let dist1 = 1000;
+	let dist2 = 1000;
+
+	// line to disk dist
+	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
+	dist1 = closestPoint.distanceTo( otherShadow.projectedPos );
+	dist2 = max( 0, dist1 - this.radius - otherShadow.radius );
+
+	if ( dist2 <= minLimit ) return dist2;
+
+	if ( useLine && otherShadow.projectedLine ) {
+
+		// line to line dist
+		dist2 = this.linePlanarDistanceToLineSq(
+			otherShadow.projectedLine,
+			this.xVtr, this.yVtr
+		) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
+
+	}
+
+	return min( dist1, dist2 );
+
+};
+
 
 ShadowStar.prototype.computeLabelVectors = function () {
+
+	this.prepareOtherShadows();
+
+	const allShadows = ShadowStar.allShadows;
+	const len = allShadows.length;
+
+	const min = 0.1;
+	let minDistance = 1000;
+	let useLine = true;
+	let extra = 1;
+
+	if ( this.theta !== undefined ) {
+
+		this.setLine( this.theta );
+
+		for ( let idx = 0; idx < len && minDistance > min; idx ++ ) {
+
+			if ( allShadows[ idx ] === this ) {
+
+				useLine = false;
+
+			} else {
+
+				minDistance =
+					Math.min( minDistance,
+							  this.distance( allShadows[ idx ], min, useLine ) );
+
+			}
+
+		}
+
+		if ( minDistance > min ) {
+
+			// leave line set at this.theta
+			return;
+
+		} else {
+
+			extra = 0;
+
+		}
+
+	}
+
+	let theta = this.theta || 0;
+	let lastTheta = undefined;
+	let lastMinDistance = min;
+
+	for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
+
+		minDistance = 1000;
+		this.setLine( theta );
+
+		for ( let idx = 0; idx < len && minDistance > min; idx ++ ) {
+
+			if ( allShadows[ idx ] === this ) {
+
+				useLine = false;
+
+			} else {
+
+				minDistance =
+					Math.min( minDistance, this.distance( allShadows[ idx ], min, useLine ) );
+
+			}
+
+		}
+
+		if ( minDistance > lastMinDistance ) {
+
+			lastTheta = theta;
+			lastMinDistance = minDistance;
+
+		}
+
+	}
+
+	this.setLabelVisibility( lastTheta !== undefined );
+	if ( lastTheta !== undefined ) {
+
+		this.setLine( lastTheta );
+
+		this.theta = lastTheta;
+		this.label.vtr.copy( this.xVtr );
+		this.label.vtr.multiplyScalar( Math.cos( this.theta ) );
+
+		const tmp = new Vector3();
+		tmp.copy( this.yVtr );
+		tmp.multiplyScalar( Math.sin( this.theta ) );
+
+		this.label.vtr.add( tmp );
+
+	}
+
+};
+
+ShadowStar.prototype.computeLabelVectorsOld = function () {
 
 	const xVtr = new Vector3();
 	const yVtr = new Vector3();
@@ -379,6 +617,7 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 		}
 
+		label.setVisible( val[ 0 ] < 1.0 * zoom, ShadowStar.planetLabelGroup );
 		label.theta = start;
 		label.vtr.copy( xVtr );
 		label.vtr.multiplyScalar( Math.cos( label.theta ) );
@@ -404,17 +643,12 @@ ShadowStar.prototype.setLabelPosition = function () {
 
 		if ( ! noVtrs ) {
 
-			this.computeLabelVectors( onscreen, zoom );
+			this.computeLabelVectors();
 
 		}
 		let unitVtr = new Vector3();
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
-
-		//var starScaleFactor =
-		//    baseStarScaleFactor / Math.max( 1, Math.pow( zoom, 0.8 ) );
-		//labelObj.setScaleFactor( starScaleFactor );
-		labelObj.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
 
 		this.getPosition( pos );
 		pos.add(
@@ -428,6 +662,36 @@ ShadowStar.prototype.setLabelPosition = function () {
 
 }();
 
+ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
+
+	for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
+
+		ShadowStar.allShadows[ idx ].updatePositionEtc( zoom );
+
+	}
+
+	let homePlanet = DecoratedPlanet.homePlanet;
+	// var filter = function ( shadow ) {
+
+	// 	return shadow.planet !== homePlanet &&
+	// 		( shadow.planet.name !== 'Sun' || homePlanet.isInnerPlanet() );
+
+	// };
+	let shadows = ShadowStar.allShadows; //.filter( filter );
+
+	for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
+
+		let shadow = ShadowStar.allShadows[ idx ];
+
+		if ( shadow.setLabelVisibility() ) {
+
+			shadow.setLabelPosition( zoom, shadows/*onscreen*/, cameraWPos, up );
+
+		}
+
+	}
+
+};
 
 // Make tol relative (somehow) and use real planets?
 ShadowStar.getPlanetsNearRay = function () {
@@ -458,38 +722,47 @@ ShadowStar.getPlanetsNearRay = function () {
 
 ShadowStar.prototype.updatePositionEtc = function () {
 
-	const v3tmp = new Vector3();
-	const v3tmp2 = new Vector3();
-	return function () {
+	const planetWPos = new Vector3();
+	const cameraWPos = new Vector3();
+	const q = new Quaternion();
+
+	return function ( zoom ) {
+
+		this.label.setZoom( zoom );
 
 		// project a position at distance distance from camera
-		this.planet.getWorldPosition( v3tmp );
+		this.planet.getWorldPosition( planetWPos );
 
-		v3tmp2.copy( this.camera.position );
-		Utils.localToWorld( this.camera, v3tmp2 );
+		this.camera.getWorldPosition( cameraWPos );
 
 		// Find a point at distance from center along line from camera
 		// to planet position.
 		// The following is approximate, based on camera position length
 		// being small compared to distance.
 
-		v3tmp.sub( v3tmp2 );
-		let c = Geometry.projectToDistance( v3tmp2, v3tmp, distance );
-		v3tmp.multiplyScalar( c );
-		v3tmp.add( v3tmp2 );
+		planetWPos.sub( cameraWPos );
+		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance );
+		planetWPos.multiplyScalar( c );
+		planetWPos.add( cameraWPos );
 
-		this.position.copy( v3tmp );
+		this.position.copy( planetWPos );
 		this.radius = this.planet.radius * c;
 		this.normal.copy( this.position );
-		this.normal.normalize();
+		let wDist = this.position.length();
+		this.normal.divideScalar( wDist );
+		this.plane.set( this.normal, - wDist );
+		this.labelReach = this.getLabelReach();
 
-		// This position is world.	Would it be less confusing to have
-		// in in planet-local coordinates?
-		//this.worldToLocal( this.position );
+		q.setFromUnitVectors( zaxis, this.normal );
+		this.xVtr.copy( xaxis ).applyQuaternion( q );
+		this.yVtr.copy( yaxis ).applyQuaternion( q );
 
 	};
 
 }();
 
+
+ShadowStar.planetLabelGroup = new Group();
+ShadowStar.planetLabelGroup.name = 'planetLabelGroup';
 
 export default ShadowStar;

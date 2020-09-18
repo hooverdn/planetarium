@@ -53,7 +53,7 @@ const sumInvDistanceFn = function () {
 		let thisLen = normal.length();
 		normal.divideScalar( thisLen );
 		thisPlane.set( normal, - thisLen );
-		let radiusSum = radius1 + radius2;
+		//let radiusSum = radius1 + radius2;
 
 		if ( logs ) {
 

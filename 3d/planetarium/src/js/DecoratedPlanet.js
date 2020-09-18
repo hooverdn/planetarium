@@ -46,7 +46,6 @@ import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
-import { getPositionInSolarSystem } from './planetarium.js';
 import Geometry from './Geometry.js';
 // import {
 // 	deimosParam,
@@ -1563,26 +1562,26 @@ DecoratedPlanet.init = function ( parent ) {
 		deimos: moons.deimos,
 	};
 	planets.jupiter.moons = {
+		ganymede: moons.ganymede,
 		io: moons.io,
 		europa: moons.europa,
-		ganymede: moons.ganymede,
 		callisto: moons.callisto,
 		//amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
 		titan: moons.titan,
+		iapetus: moons.iapetus,
 		rhea: moons.rhea,
 		dione: moons.dione,
 		tethys: moons.tethys,
-		iapetus: moons.iapetus,
 		enceladus: moons.enceladus,
 	};
 	planets.uranus.moons = {
-		miranda: moons.miranda,
-		ariel: moons.ariel,
-		umbriel: moons.umbriel,
 		titania: moons.titania,
 		oberon: moons.oberon,
+		ariel: moons.ariel,
+		umbriel: moons.umbriel,
+		miranda: moons.miranda,
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,
@@ -1612,13 +1611,27 @@ DecoratedPlanet.init = function ( parent ) {
 
 };
 
+let solarSystem = new THREE.Group();
+solarSystem.name = 'solarSystem';
 
+function getPositionInSolarSystem( obj, local ) {
+
+	obj.parent.updateMatrixWorld( true );
+	obj.getWorldPosition( local );
+	solarSystem.updateWorldMatrix( true );
+	solarSystem.worldToLocal( local );
+
+	return local;
+
+}
 
 export default DecoratedPlanet;
 export {
+	getPositionInSolarSystem,
 	j2000obliquity,
 	planets,
 	moons,
 	planetMeshes,
+	solarSystem,
 	sunBaseBrightness,
 };

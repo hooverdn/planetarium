@@ -377,15 +377,37 @@ class StarLabel {
 
 	}
 
+	setZoom( zoom ) {
+
+		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
+
+	}
+
 	setScaleFactor( scaleFactor ) {
 
-		let oldFactor = this.scaleFactor;
-		this.labelMesh.scale.multiplyScalar( scaleFactor / oldFactor );
-		this.labelMesh.width *= scaleFactor / oldFactor;
-		this.labelMesh.height *= scaleFactor / oldFactor;
-		this.labelMesh.radius *= scaleFactor / oldFactor;
+		if ( scaleFactor !== this.scaleFactor ) {
 
-		this.scaleFactor = scaleFactor;
+			let oldFactor = this.scaleFactor;
+			this.labelMesh.scale.multiplyScalar( scaleFactor / oldFactor );
+			this.labelMesh.width *= scaleFactor / oldFactor;
+			this.labelMesh.height *= scaleFactor / oldFactor;
+			this.labelMesh.radius *= scaleFactor / oldFactor;
+
+			this.scaleFactor = scaleFactor;
+
+		}
+
+	}
+
+	getLabelHeight() {
+
+		return this.labelMesh.height;
+
+	}
+
+	getLabelRadius() {
+
+		return this.labelMesh.radius;
 
 	}
 
@@ -516,7 +538,15 @@ class StarLabel {
 
 	}
 
+	isVisible() {
+
+		return !! this.isVisible;
+
+	}
+
 	setVisible( visible, group ) {
+
+		this.visible = visible;
 
 		let parent = this.labelMesh.parent;
 		if ( ! visible ) {
