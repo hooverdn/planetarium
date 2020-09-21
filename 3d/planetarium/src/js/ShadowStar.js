@@ -58,13 +58,13 @@ const planetPriority = [
 	'moon',
 ];
 
-const moonPriority = [
-	// 'ganymede', 'io', 'europa', 'callisto',
-	// 'titan', 'iapetus', 'rhea', 'dione', 'tethys', 'enceladus',
-	// 'phobos', 'deimos',
-	// 'titania', 'oberon', 'ariel', 'umbriel', 'miranda',
-	// 'triton',
-];
+const moonPriority = {
+	Jupiter: [ 'ganymede', 'io', 'europa', 'callisto', ],
+	Saturn: [ 'titan', 'iapetus', 'rhea', 'dione', 'tethys', 'enceladus', ],
+	Mars: [ 'phobos', 'deimos', ],
+	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda', ],
+	Neptune: [ 'triton', ],
+};
 
 /**
  *	A shadow star is a pretend star located at the point in the sphere
@@ -143,16 +143,28 @@ class ShadowStar {
 
 		ShadowStar.allShadows = [];
 		let allShadows = ShadowStar.allShadows;
+		ShadowStar.shadowMap = {};
+		let shadowMap = ShadowStar.shadowMap;
+
 		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
 
 			let planetName = planetPriority[ idx ];
-			allShadows.push( new ShadowStar( planets[ planetName ], camera ) );
+			let shadow = new ShadowStar( planets[ planetName ], camera );
+			allShadows.push( shadow );
+			shadowMap[ planetName ] = shadow;
 
 		}
-		for ( let idx = 0; idx < moonPriority.length; idx ++ ) {
+		for ( let planetName in moonPriority ) {
 
-			let moonName = moonPriority[ idx ];
-			allShadows.push( new ShadowStar( moons[ moonName ], camera ) );
+			let moonNames = moonPriority[ planetName ];
+			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
+
+				let moonName = moonNames[ idx ];
+				let shadow = new ShadowStar( moons[ moonName ], camera );
+				allShadows.push( shadow );
+				shadowMap[ moonName ] = shadow;
+
+			}
 
 		}
 
@@ -364,8 +376,8 @@ ShadowStar.prototype.setLine = function () {
 		vtr.add( tmp );
 
 		// WHERE should radius1 and radius2 come from?  Rename?
-		let radius1 = this.radius + this.label.height / 2;
-		let radius2 = radius1 + this.label.width;
+		let radius1 = this.radius + this.label.labelMesh.height / 2;
+		let radius2 = radius1 + this.label.labelMesh.width;
 		this.line.start.copy( vtr ).multiplyScalar( radius1 ).add( this.position );
 		this.line.end.copy( vtr ).multiplyScalar( radius2 ).add( this.position );
 
@@ -433,7 +445,7 @@ ShadowStar.prototype.distance = function ( otherShadow, minLimit, useLine ) {
 	if ( useLine && otherShadow.projectedLine ) {
 
 		// line to line dist
-		dist2 = this.linePlanarDistanceToLineSq(
+		dist2 = this.line.planarDistanceToLineSq(
 			otherShadow.projectedLine,
 			this.xVtr, this.yVtr
 		) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
@@ -452,16 +464,18 @@ ShadowStar.prototype.computeLabelVectors = function () {
 	const allShadows = ShadowStar.allShadows;
 	const len = allShadows.length;
 
-	const min = 0.1;
-	let minDistance = 1000;
+	const minLimit = 0.0001;
+	let minDistance = 1000000;
 	let useLine = true;
 	let extra = 1;
 
-	if ( this.theta !== undefined ) {
+	if ( this.label.theta !== undefined ) {
 
-		this.setLine( this.theta );
+		extra = 0;
 
-		for ( let idx = 0; idx < len && minDistance > min; idx ++ ) {
+		this.setLine( this.label.theta );
+
+		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
 			if ( allShadows[ idx ] === this ) {
 
@@ -471,55 +485,53 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 				minDistance =
 					Math.min( minDistance,
-							  this.distance( allShadows[ idx ], min, useLine ) );
+							  this.distance( allShadows[ idx ], minLimit, useLine ) );
 
 			}
-
-		}
-
-		if ( minDistance > min ) {
-
-			// leave line set at this.theta
-			return;
-
-		} else {
-
-			extra = 0;
 
 		}
 
 	}
 
-	let theta = this.theta || 0;
 	let lastTheta = undefined;
-	let lastMinDistance = min;
+	if ( this.label.theta === undefined || minDistance <= minLimit ) {
 
-	for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
+		let theta = this.label.theta || 0;
+		let lastMinDistance = 0;
 
-		minDistance = 1000;
-		this.setLine( theta );
+		for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
 
-		for ( let idx = 0; idx < len && minDistance > min; idx ++ ) {
+			minDistance = 1000000;
+			this.setLine( theta );
 
-			if ( allShadows[ idx ] === this ) {
+			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
-				useLine = false;
+				if ( allShadows[ idx ] === this ) {
 
-			} else {
+					useLine = false;
 
-				minDistance =
-					Math.min( minDistance, this.distance( allShadows[ idx ], min, useLine ) );
+				} else {
+
+					minDistance =
+						Math.min( minDistance, this.distance( allShadows[ idx ], minLimit, useLine ) );
+
+				}
+
+			}
+
+			if ( minDistance > lastMinDistance ) {
+
+				lastTheta = theta;
+				lastMinDistance = minDistance;
 
 			}
 
 		}
 
-		if ( minDistance > lastMinDistance ) {
+	} else {
 
-			lastTheta = theta;
-			lastMinDistance = minDistance;
-
-		}
+		// old theta was ok, just use it
+		lastTheta = this.label.theta;
 
 	}
 
@@ -528,15 +540,20 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 		this.setLine( lastTheta );
 
-		this.theta = lastTheta;
+		this.label.theta = lastTheta;
 		this.label.vtr.copy( this.xVtr );
-		this.label.vtr.multiplyScalar( Math.cos( this.theta ) );
+		this.label.vtr.multiplyScalar( Math.cos( this.label.theta ) );
 
 		const tmp = new Vector3();
 		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( this.theta ) );
+		tmp.multiplyScalar( Math.sin( this.label.theta ) );
 
 		this.label.vtr.add( tmp );
+
+		this.label.orthogVtr.copy( this.label.vtr );
+		this.label.orthogVtr.cross( this.normal );
+
+		this.label.normal.copy( this.normal );
 
 	}
 
@@ -677,15 +694,56 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 	// 		( shadow.planet.name !== 'Sun' || homePlanet.isInnerPlanet() );
 
 	// };
-	let shadows = ShadowStar.allShadows; //.filter( filter );
+	let shadowMap = ShadowStar.shadowMap; //.filter( filter );
+	let homePlanetMoonNames = moonPriority[ homePlanet.getName() ];
+	let planetShadows = planetPriority.map( name => shadowMap[ name ] );
+	if ( homePlanetMoonNames ) {
 
-	for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
+		for ( let idx = 0; idx < homePlanetMoonNames.length; idx ++ ) {
 
-		let shadow = ShadowStar.allShadows[ idx ];
+			planetShadows.push( shadowMap[ homePlanetMoonNames[ idx ] ] );
+
+		}
+
+	}
+	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
+
+		let shadow = planetShadows[ idx ];
 
 		if ( shadow.setLabelVisibility() ) {
 
-			shadow.setLabelPosition( zoom, shadows/*onscreen*/, cameraWPos, up );
+			shadow.setLabelPosition( zoom, planetShadows/*onscreen*/, cameraWPos, up );
+
+		}
+
+	}
+
+	for ( let planetName in moonPriority ) {
+
+		if ( planetName !== homePlanet.getName() ) {
+
+			let moonNames = moonPriority[ planetName ];
+			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
+
+				planetShadows.push( shadowMap[ moonNames[ idx ] ] );
+
+			}
+
+		}
+
+	}
+	for ( let planetName in moonPriority ) {
+
+		if ( planetName !== homePlanet.getName() ) {
+
+			let moonNames = moonPriority[ planetName ];
+			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
+
+				shadowMap[ moonNames[ idx ] ].setLabelPosition(
+					zoom, planetShadows, cameraWPos, up
+				);
+
+			}
 
 		}
 
