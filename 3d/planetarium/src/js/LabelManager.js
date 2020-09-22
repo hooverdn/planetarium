@@ -41,7 +41,7 @@ import Utils from './Utils.js';
 let radians = Utils.radians;
 
 let baseOpacity = 0.9;
-let baseStarScaleFactor = distance / 1000;
+let baseStarScaleFactor = StarLabel.baseStarScaleFactor;
 
 let labelManager = null;
 

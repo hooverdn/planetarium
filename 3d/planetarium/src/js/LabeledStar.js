@@ -406,21 +406,21 @@ class LabeledStar extends DecoratedStar {
 			let starLabel = star.label;
 			let visible = starLabel.minZoom <= camera.zoom;
 
-			let shadows = ShadowStar.allShadows;
-			let shadowLen = shadows.length;
+			// let shadows = ShadowStar.allShadows;
+			// let shadowLen = shadows.length;
 
-			for ( let jdx = 0; ( jdx < shadowLen ) && visible; jdx ++ ) {
+			// for ( let jdx = 0; ( jdx < shadowLen ) && visible; jdx ++ ) {
 
-				let shadow = shadows[ jdx ];
-				let shadowLabel = shadow.label;
-				if ( shadowLabel.isVisible() && shadowLabel.labelMesh.parent ) {
+			// 	let shadow = shadows[ jdx ];
+			// 	let shadowLabel = shadow.label;
+			// 	if ( shadowLabel.isVisible() && shadowLabel.labelMesh.parent ) {
 
-					visible = visible &&
-						! star.intersectsStarOrLabel( shadow, starLabel );
+			// 		visible = visible &&
+			// 			! star.intersectsStarOrLabel( shadow, starLabel );
 
-				}
+			// 	}
 
-			}
+			// }
 			starLabel.setVisible( visible, LabeledStar.labelGroup );
 
 		}

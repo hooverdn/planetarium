@@ -637,8 +637,8 @@ let constellations =
 		'color': 5,
 		'labelPos': [
 			{
-				'latitude': - 15.5,
-				'longitude': 228
+				'latitude': - 12.5,
+				'longitude': 229
 			}
 		]
 	},

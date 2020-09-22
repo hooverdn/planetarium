@@ -309,7 +309,7 @@ const constellations = {
            neighbors: [ 'Cae', 'CMa', 'Col', 'Eri', 'Mon', 'Ori' ] },
     Lib: { abbr: 'Lib', nom: 'Libra', gen: 'Librae',
 		   color: 5,
-           labelPos: [ { latitude: -15.5, longitude: 228 } ],
+           labelPos: [ { latitude: -12.5, longitude: 229 } ],
            neighbors: [ 'Cen', 'Hya', 'Lup', 'Oph', 'Sco', 'Ser', 'Vir', ] },
     Lup: { abbr: 'Lup', nom: 'Lupus', gen: 'Lupi',
 		   color: 3,

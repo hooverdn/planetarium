@@ -32,7 +32,7 @@ import {
 import { distance } from './Star.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import Geometry from './Geometry.js';
-import StarLabel, { planetColorCode } from './StarLabel.js';
+import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
 //import LabeledStar from './LabeledStar.js';
 //import ConstellationLabel from './ConstellationLabel.js';
 import Line3X from './util/Line3X.js';
@@ -96,7 +96,8 @@ class ShadowStar {
 		this.planet = planet;
 		this.camera = camera;
 
-		this.label = new StarLabel( planetColorCode, planet.name );
+		const colorCode = planet.parentPlanet ? moonColorCode : planetColorCode;
+		this.label = new StarLabel( colorCode, planet.name );
 
 		//this.index = 0;
 
@@ -434,8 +435,8 @@ ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine 
 	const max = Math.max;
 	const min = Math.min;
 
-	let dist1 = 1000;
-	let dist2 = 1000;
+	let dist1 = 10000;
+	let dist2 = 10000;
 
 	// line to disk dist
 	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
@@ -813,9 +814,16 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		planetWPos.sub( cameraWPos );
 		this.planetInvisible =
-			this.planet.parentPlanet !== undefined &&
-			( this.planet.radius * zoom / planetWPos.length() < 0.00075 );
-		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance );
+			(
+				this.planet.parentPlanet !== undefined &&
+					this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
+					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet &&
+					( this.planet.radius * zoom / planetWPos.length() < 0.00075 )
+			)
+			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
+
+		// make planet labels closer than star labels and a bit bigger
+		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance * 0.875 );
 		planetWPos.multiplyScalar( c );
 		planetWPos.add( cameraWPos );
 

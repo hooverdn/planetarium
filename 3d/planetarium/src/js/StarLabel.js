@@ -51,6 +51,9 @@ if ( ! log2 ) {
 
 }
 
+const planetColor = 'green';
+const moonColor = 'hsl(120, 40%, 22%)'; // moon ecliptic color, toned down
+
 // From "Conservative 7-Color Palette" in http://mkweb.bcgsc.ca/colorblind/
 // but with the orange more orange, sky blue lighter.
 const colorBlindFriendlyColors = [
@@ -61,7 +64,8 @@ const colorBlindFriendlyColors = [
 	'rgb(204,121,167)', // reddish purple
 	'rgb(240,228,66)', // yellow
 	'rgb(0,158,115)', // bluish green
-	'green', // for planets
+	planetColor,
+	moonColor,
 	'grey', // for stars without constellation
 
 ];
@@ -74,13 +78,15 @@ const naturalColors = [
 	'hsl(180,100%,43%)',
 	'hsl(230,100%,58%)',
 	'hsl(285,100%,55%)',
-	'green', // green for planets
+	planetColor,
+	moonColor,
 	'grey', // for stars without constellation
 
 ];
 
 let colors = naturalColors;
-const planetColorCode = colors.length - 2;
+const planetColorCode = colors.length - 3;
+const moonColorCode = colors.length - 2;
 const noConstellationColorCode = colors.length - 1;
 
 let v3tmp = new Vector3();
@@ -245,7 +251,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		// textureData for a set of labels
 
 		let canvas = StarLabel.createCanvas();
-	    let context = canvas.getContext( '2d' );
+		let context = canvas.getContext( '2d' );
 
 		context.font = font;
 
@@ -289,9 +295,9 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		context.font = font;
 		context.textAlign = 'center';
 		context.fillStyle = 'rgb(' +
-            Math.round( 255 * opacity ) + ',' +
-            Math.round( 255 * opacity ) + ',' +
-            Math.round( 255 * opacity ) + ')';
+			Math.round( 255 * opacity ) + ',' +
+			Math.round( 255 * opacity ) + ',' +
+			Math.round( 255 * opacity ) + ')';
 
 		for ( idx = 0; idx < labels.length; idx ++ ) {
 
@@ -772,5 +778,8 @@ StarLabel.prototype.localizeVector = function () {
 
 
 export default StarLabel;
-export { createLabelPlane, planetColorCode, noConstellationColorCode,
-		 getTextureData };
+export {
+	createLabelPlane,
+	planetColorCode, moonColorCode, noConstellationColorCode,
+	getTextureData
+};
