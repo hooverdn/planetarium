@@ -697,31 +697,16 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 	}
 
 	let homePlanet = DecoratedPlanet.homePlanet;
-	// var filter = function ( shadow ) {
-
-	// 	return shadow.planet !== homePlanet &&
-	// 		( shadow.planet.name !== 'Sun' || homePlanet.isInnerPlanet() );
-
-	// };
-	let shadowMap = ShadowStar.shadowMap; //.filter( filter );
+	let shadowMap = ShadowStar.shadowMap;
 	let homePlanetMoonNames = moonPriority[ homePlanet.getName() ];
+
 	let planetShadows = planetPriority.map( name => shadowMap[ name ] );
+
 	if ( homePlanetMoonNames ) {
 
 		for ( let idx = 0; idx < homePlanetMoonNames.length; idx ++ ) {
 
 			planetShadows.push( shadowMap[ homePlanetMoonNames[ idx ] ] );
-
-		}
-
-	}
-	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
-
-		let shadow = planetShadows[ idx ];
-
-		if ( shadow.setLabelVisibility() ) {
-
-			shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
 
 		}
 
@@ -741,23 +726,18 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 		}
 
 	}
-	for ( let planetName in moonPriority ) {
 
-		if ( planetName !== homePlanet.getName() ) {
+	planetShadows = planetShadows.filter( function ( shadow ) {
 
-			let moonNames = moonPriority[ planetName ];
-			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
+		return shadow.planet === homePlanet.parentPlanet || shadow.setLabelVisibility();
 
-				let shadow = shadowMap[ moonNames[ idx ] ];
-				if ( shadow.setLabelVisibility() ) {
+	} );
+	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
 
-					shadow.setLabelPosition(
-						zoom, planetShadows, 1000, cameraWPos, up
-					);
+		let shadow = planetShadows[ idx ];
+		if ( shadow.setLabelVisibility() ) {
 
-				}
-
-			}
+			shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
 
 		}
 
