@@ -144,7 +144,24 @@ class Viewer {
 
 	setZoom( zoom ) {
 
+		let tracking = ssettings.get( 'view', 'tracking' );
+		if ( tracking !== '' && tracking !== 'none' && tracking !== 'point' ) {
+
+			// Keep tracked planet at same place relative to center of screen.
+			let fraction = this.camera.zoom / zoom;
+			let q = this.planetCameraQuaternion;
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			this.cameraWorldQuaternion.premultiply( q );
+			let angle = 2 * Math.acos( q.w );
+			let axis = new Vector3( q.x, q.y, q.z ).normalize();
+			q.setFromAxisAngle( axis, angle * fraction );
+			this.cameraWorldQuaternion.premultiply( q.conjugate() );
+			q.conjugate();
+			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
+
+		}
 		this.camera.zoom = zoom;
+		this.updatePositionAndView();
 		this.updateProjectionMatrix();
 		ssettings.set( 'view', 'zoom', zoom );
 
