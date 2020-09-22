@@ -55,12 +55,12 @@ const planetPriority = [
 	'venus',
 	'mars',
 	'mercury',
-	'moon',
 ];
 
 const moonPriority = {
 	Jupiter: [ 'ganymede', 'io', 'europa', 'callisto', ],
 	Saturn: [ 'titan', 'iapetus', 'rhea', 'dione', 'tethys', 'enceladus', ],
+	Earth: [ 'moon' ],
 	Mars: [ 'phobos', 'deimos', ],
 	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda', ],
 	Neptune: [ 'triton', ],
@@ -160,7 +160,8 @@ class ShadowStar {
 			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
 
 				let moonName = moonNames[ idx ];
-				let shadow = new ShadowStar( moons[ moonName ], camera );
+				let shadow =
+					new ShadowStar( moons[ moonName ] || planets[ moonName ], camera );
 				allShadows.push( shadow );
 				shadowMap[ moonName ] = shadow;
 
@@ -214,8 +215,9 @@ class ShadowStar {
 		let homePlanet = DecoratedPlanet.homePlanet;
 		let invisible = this.planet === homePlanet ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
-			this.planet === planets.moon ||
-			( homePlanet === planets.moon && this.planet === planets.earth );
+			( homePlanet === planets.earth && this.planet === planets.moon ) ||
+			( homePlanet === planets.moon && this.planet === planets.earth ) ||
+			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
 
@@ -289,14 +291,14 @@ class ShadowStar {
 
 	getRadius( zoom ) {
 
-		zoom = zoom || 1.0;
-		return this.radius * StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+		//zoom = zoom || 1.0;
+		return this.radius;// * StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
 
 	getLabelRadius( zoom ) {
 
-		return this.radius + this.label.getLabelRadius();
+		return this.getRadius( zoom ) + this.label.getLabelRadius();
 
 	}
 
@@ -426,7 +428,7 @@ ShadowStar.prototype.prepareOtherShadows = function () {
 
 };
 
-ShadowStar.prototype.distance = function ( otherShadow, minLimit, useLine ) {
+ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
 
 	const closestPoint = new Vector3();
 	const max = Math.max;
@@ -438,17 +440,20 @@ ShadowStar.prototype.distance = function ( otherShadow, minLimit, useLine ) {
 	// line to disk dist
 	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
 	dist1 = closestPoint.distanceTo( otherShadow.projectedPos );
-	dist2 = max( 0, dist1 - this.radius - otherShadow.radius );
+	dist1 = max( 0, dist1 - this.getRadius( zoom ) - otherShadow.getRadius( zoom ) );
 
-	if ( dist2 <= minLimit ) return dist2;
+	if ( dist1 <= minLimit ) return dist1;
 
 	if ( useLine && otherShadow.projectedLine ) {
 
 		// line to line dist
-		dist2 = this.line.planarDistanceToLineSq(
-			otherShadow.projectedLine,
-			this.xVtr, this.yVtr
-		) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
+		dist2 =
+			Math.sqrt(
+				this.line.planarDistanceToLineSq(
+					otherShadow.projectedLine,
+					this.xVtr, this.yVtr
+				)
+			) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
 
 	}
 
@@ -457,15 +462,13 @@ ShadowStar.prototype.distance = function ( otherShadow, minLimit, useLine ) {
 };
 
 
-ShadowStar.prototype.computeLabelVectors = function () {
+ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) {
 
 	this.prepareOtherShadows();
 
-	const allShadows = ShadowStar.allShadows;
-	const len = allShadows.length;
+	const len = shadows.length;
 
-	const minLimit = 0.0001;
-	let minDistance = 1000000;
+	let minDistance = 10000000;
 	let useLine = true;
 	let extra = 1;
 
@@ -477,15 +480,17 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
-			if ( allShadows[ idx ] === this ) {
+			if ( shadows[ idx ] === this ) {
 
 				useLine = false;
 
 			} else {
 
 				minDistance =
-					Math.min( minDistance,
-							  this.distance( allShadows[ idx ], minLimit, useLine ) );
+					Math.min(
+						minDistance,
+						this.distance( shadows[ idx ], zoom, minLimit, useLine )
+					);
 
 			}
 
@@ -506,20 +511,23 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
-				if ( allShadows[ idx ] === this ) {
+				if ( shadows[ idx ] === this ) {
 
 					useLine = false;
 
 				} else {
 
 					minDistance =
-						Math.min( minDistance, this.distance( allShadows[ idx ], minLimit, useLine ) );
+						Math.min(
+							minDistance,
+							this.distance( shadows[ idx ], zoom, minLimit, useLine )
+						);
 
 				}
 
 			}
 
-			if ( minDistance > lastMinDistance ) {
+			if ( minDistance > lastMinDistance && minDistance > minLimit ) {
 
 				lastTheta = theta;
 				lastMinDistance = minDistance;
@@ -535,7 +543,7 @@ ShadowStar.prototype.computeLabelVectors = function () {
 
 	}
 
-	this.setLabelVisibility( lastTheta !== undefined );
+	this.label.setVisible( lastTheta !== undefined, ShadowStar.planetLabelGroup );
 	if ( lastTheta !== undefined ) {
 
 		this.setLine( lastTheta );
@@ -656,11 +664,11 @@ ShadowStar.prototype.setLabelPosition = function () {
 
 	const pos = new Vector3();
 
-	return function ( zoom, onscreen, lookAtPos, up, noVtrs ) {
+	return function ( zoom, shadows, minLimit, lookAtPos, up, noVtrs ) {
 
 		if ( ! noVtrs ) {
 
-			this.computeLabelVectors();
+			this.computeLabelVectors( shadows, zoom, minLimit / zoom );
 
 		}
 		let unitVtr = new Vector3();
@@ -712,7 +720,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 		if ( shadow.setLabelVisibility() ) {
 
-			shadow.setLabelPosition( zoom, planetShadows/*onscreen*/, cameraWPos, up );
+			shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
 
 		}
 
@@ -739,9 +747,14 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 			let moonNames = moonPriority[ planetName ];
 			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
 
-				shadowMap[ moonNames[ idx ] ].setLabelPosition(
-					zoom, planetShadows, cameraWPos, up
-				);
+				let shadow = shadowMap[ moonNames[ idx ] ];
+				if ( shadow.setLabelVisibility() ) {
+
+					shadow.setLabelPosition(
+						zoom, planetShadows, 1000, cameraWPos, up
+					);
+
+				}
 
 			}
 
@@ -799,6 +812,9 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// being small compared to distance.
 
 		planetWPos.sub( cameraWPos );
+		this.planetInvisible =
+			this.planet.parentPlanet !== undefined &&
+			( this.planet.radius * zoom / planetWPos.length() < 0.00075 );
 		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance );
 		planetWPos.multiplyScalar( c );
 		planetWPos.add( cameraWPos );

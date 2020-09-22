@@ -266,12 +266,12 @@ Bands.prototype.setPlanet = function () {
 
 			this.orientMoonEcliptic( sph.phi, sph.theta );
 			planet.parentPlanet.computeOrbitalPole( undefined, sph );
-			this.isMoon = true;
+			this._isMoon = true;
 			this.parent.add( this._moonEclipticMesh );
 
 		} else {
 
-			this.isMoon = false;
+			this._isMoon = false;
 			this.parent.remove( this._moonEclipticMesh );
 
 		}

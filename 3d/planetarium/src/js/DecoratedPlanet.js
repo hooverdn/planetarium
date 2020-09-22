@@ -1446,18 +1446,10 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
 
 		if ( this.orbitQ ) tmp2.applyQuaternion( this.orbitQ );
-		// For a moon, this gives the plane of the orbit of the moon
-		// around its planet.
+
 		this.posGroup.updateWorldMatrix( true );
-		if ( this.isMoon ) {
+		this.posGroup.parent.getWorldQuaternion( wq );
 
-			this.posGroup.getWorldQuaternion( wq );
-
-		} else {
-
-			this.posGroup.parent.getWorldQuaternion( wq );
-
-		}
 		sph.setFromVector3( tmp2.applyQuaternion( wq ) );
 		return sph;
 
