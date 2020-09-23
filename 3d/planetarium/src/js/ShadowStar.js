@@ -803,7 +803,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
 
 		// make planet labels closer than star labels and a bit bigger
-		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance * 0.875 );
+		let factor = this.planet.parentPlanet ? 0.875 : 0.75;
+		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance * factor );
 		planetWPos.multiplyScalar( c );
 		planetWPos.add( cameraWPos );
 
