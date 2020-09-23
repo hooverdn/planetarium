@@ -721,8 +721,8 @@ class HtmlView {
 				// onscreen
 				document.getElementById( 'os-float' ).style.display = '';
 				document.getElementById( 'os-look-down' ).style.display = '';
-				document.getElementById( 'os-planet' ).style.display = '';
-				document.getElementById( 'os-tracking' ).style.display = '';
+				document.getElementById( 'os-planet-row' ).style.display = '';
+				document.getElementById( 'os-tracking-row' ).style.display = '';
 
 			}
 			break;
@@ -767,8 +767,8 @@ class HtmlView {
 				document.getElementById( 'os-float' ).style.display = 'none';
 				document.getElementById( 'os-look-down' ).style.display =
 					'none';
-				document.getElementById( 'os-planet' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).style.display = 'none';
+				document.getElementById( 'os-planet-row' ).style.display = 'none';
+				document.getElementById( 'os-tracking-row' ).style.display = 'none';
 				document.getElementById( 'os-tracking' ).value = 'none';
 				API.setSetting( 'view', 'tracking', 'none' );
 
