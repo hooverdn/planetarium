@@ -22,7 +22,11 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-const unit = 1.0000;	 // stands for 1 AU; might it just as well be 1.0?
+// unit stands for 1 AU.
+// Making it 100 instead of 1.0 prevents some visual artifacts with
+// Phobos and Deimos. They seem to result from confusion about what is
+// in front and what is behind, apparently due to underflow.
+const unit = 100;
 const distance = 500000.0 * unit;
 
 // Crudely derived from list of B - V and corresponding colors.
