@@ -495,13 +495,17 @@ function init2( window ) {
 			let unixtime = time.getTime();
 			getPositionInSolarSystem( viewer.camera, pos );
 
-			// Should discard moon if we are on an outer planet.
-
 			// We are keeping intersections and not just using
 			// planetsNearRay, because planetsNearRay finds only
 			// planets whose *center* is within a few degrees of the ray,
 			// whereas intersections can find objects whose disk is bigger
 			// than that.
+			// If the raycaster finds any planets, we only show the first
+			// one, and not any from planetsNearRay.  That is to avoid
+			// listing a planet and moons that can't be seen.  If a moon
+			// is in front of the planet, only it will be listed, but for
+			// now that seems rather neat.
+
 			for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 				if ( msgHTML != '' ) {
@@ -515,25 +519,30 @@ function init2( window ) {
 
 					msgHTML += planet.getDataString( unixtime, pos );
 					firstBodyThisTime = firstBodyThisTime || planet;
+					break;
 
 				}
 				planetsNearRay = planetsNearRay.filter( item => item !== planet );
 
 			}
 
-			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+			if ( firstBodyThisTime === null ) {
 
-				if ( msgHTML != '' ) {
+				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-					msgHTML += '<br>';
+					if ( msgHTML != '' ) {
 
-				}
-				let planet = planetsNearRay[ idx ];
-				if ( planet !== planets.barycenter &&
-					 planet !== planets.earth_moon ) {
+						msgHTML += '<br>';
 
-					msgHTML += planet.getDataString( unixtime, pos );
-					firstBodyThisTime = firstBodyThisTime || planet;
+					}
+					let planet = planetsNearRay[ idx ];
+					if ( planet !== planets.barycenter &&
+						 planet !== planets.earth_moon ) {
+
+						msgHTML += planet.getDataString( unixtime, pos );
+						firstBodyThisTime = firstBodyThisTime || planet;
+
+					}
 
 				}
 

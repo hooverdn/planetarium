@@ -14750,4 +14750,252 @@ Which should the asccending node of a moon be?  Where its solar or planetary ecl
 Should we draw the orbits of all the moons? as counterpart to
 planetary ecliptic?
 
-Need to force distance to phobos to be max radius rather than nominal radius, which is probably the average.
+Need to force distance to phobos to be max radius rather than nominal
+radius, which is probably the average.
+
+
+Sept 11/20
+
+Can I make a select box center on its currently selected element when it opens?
+Apparently not.  Need some custom select element.
+
+Direction markers on moons.
+
+Do we need another magnification for parent of home planet when it is a moon?
+
+Add separate control for magnification in local system.  Currently
+parent planet stays at 1.0.
+Group planets and moons into systems.
+
+To do with labels:
+- remove pseudoplanets?
+- make moons nonvisible?
+  - just turn off
+  - priority system.
+
+Priority:
+- order of planets
+- order of moons
+- local moons have priority over other moons - and planets?
+- pseudoplanets off?
+
+When we place labels.
+- Place each label without regard for those of lower priority.
+- but keep it where it is (close to where it is?) if possible.
+- For a lower priority planet, if label plus planet plus margin
+  of error must overlap those of a higher priority planet, set
+  it non-visible.  That should turn off most moons.
+
+
+Sept 13/20
+
+If star and planet label positioning are now independent, would it be
+better to move planet label stuff to ShadowStar?
+
+Should we have different colors for the different bodies now?
+And can we just get rid of shadow stars?
+
+- Though stars don't matter, we still have the issue of intersection
+  with other planets and their labels.
+  And of label size.
+
+Should moon labels be smaller and a different color?
+
+For distances, from planets and labels for previous, from planets only
+for later.
+
+When zooming, a tracked object goes off the screen.
+Is that how it should be?  The camera's direction of view stays constant.
+We should move the camera's direction, as that is what we do as time moves.
+
+If a moon is inside (or overlaps?) its planet (because of planetmag),
+should not show its label, and perhaps should not list it in showInfo.
+
+
+Sept 14/20
+
+- positions, existing lines, radii are used unchanged for all
+  - "existing" means "already computed for this round" except that we
+    keep the previous line if new one is not an improvement or maybe
+    if it is just still ok.
+- so it would be more efficient to do all together in a ShadowStar
+  static method. 
+
+
+Sept 15/20
+
+Would like to calculate projections, etc. just once for each object.
+
+Either:
+Go through all, compute and store projected positions and lines on
+each object, then do distances for each angle, one at a time.
+We are done for a given angle once distance goes below minimum.
+
+Or:
+Compute an array of vectors, indexed by angle index.
+Keep array of min distances. 
+To measure distance, for each planet:
+- compute projected positions and lines.
+- distance for each, min with prev distance for that angle.
+- don't need to do an angle if already below a minimum.
+
+Should we just do the current angle first and if it is still above the
+limit, keep it?  Let's try that.  Issue is that normal and xVtr, yVtr
+change.
+Could we star with xaxis, yaxis, zaxis and apply rotation zaxis to
+normal to xaxis and yaxis?
+
+Don't show moon labels (viewed from other planets) unless
+the moon should be visible?
+How measure "visible"?  By zoom and mag-adjusted size, limit checked
+by trial and error.
+
+
+Should I set planet wPos at each time update?
+Radius, label height whenever zoom or mag changes?
+
+Don't want to look at moons except of own planet when positioning planet labels.
+Especially, own moons when a planet has a lot of them.
+
+
+Sept 16/20
+
+Meld set vectors with updatePositionEtc?  When does the latter get
+called?
+
+
+Sept 17/20
+
+Principle of positioning labels under zoom is that labels shrink in
+terms of distances and everything else stays the same.
+
+As long as scale factor is set according to zoom, we should not have
+to worry about that any more.
+
+
+Sept 18/20
+
+Why don't labels just face the right way?  A matter of rotation.
+
+Checkin:
+Checkpoint on labels with moons.
+Attempt to simplify computation of planet label vectors, but
+orientation not right yet.
+Move planet label stuff from LabeledStar to ShadowStar and straighten
+out circular dependencies.
+
+Besides moons there is issue of updating zoom so that tracked planet
+stays in the same place.
+
+-------------------------------------------------------------------
+
+Ok, if we are placing a planet's label, consider other planets and moons of
+home planet.
+If we are placing a moon's label, consider all, home planet moons
+having priority over others.  
+
+And allow more than one list?
+
+We could consider considering all planets and moons first and if we
+fail try the restricted list.
+
+
+Sept 21/20
+
+Prefer smallest change possible when moving a label?
+
+Earth label going invisible because moon is too near.
+Mars and Neptune each going invisible because the other is too near.
+Phobos, Deimos, Triton not going invisible when we wish.
+
+If object is inside another, no label?
+That should happen because we are taking account of planetmag, etc.,
+in shadow radius, but it seems like it should happen sooner.
+
+Maybe we should make an effort not to label moons that aren't
+visible. x done
+
+
+To do:
+Other color for moon labels. x
+Planet label placement avoid moons that are visible.
+- Make one list and filter with setLabelVisibility()? x done
+- should labels avoid others like moon or earth and sun?  wait and see.
+Moderate adjustment of labels when they have to be changed.
+Label fine adjustment layer?
+- I think neither is worth doing.
+  - on high time rates, labels will flop around anyway
+  - The purpose of fine adj was to pack more labels in.  That is
+    probably not necessary since they can disappear if there is no room.
+Planet labels overlapping star labels.
+- try moving planet labels closer and don't both with it as expensive.
+- works, but maybe not quite right.
+- and what about constellation labels?  Try to move them off the
+  ecliptic? x done for Libra
+
+- need to get prepare constellations working, if it isn't.
+- always turn on labels of local system's moons?  x done
+- or also turn off labels of planets that we can't see? no
+
+Bigger fontsize for planets, moons, and constellations?
+Or try text geometries?
+
+
+Sept 22/20
+
+Why does Enceladus label just disappear?
+x because too small - fixed by making home planet moon labels not do that.
+
+
+Move "LIBRA" label farther off the ecliptic so it overlaps planet
+labels less often.
+Put planet labels a bit closer than star labels and don't worry about
+overlap.  At least there is no order-of-rendering flickering for star
+and planet labels.
+Show labels for home system no matter how small they are, but not
+label of parent planet.
+
+Made zoom keep tracked object at same place on screen.
+That doesn't happen when we reduce zoom on reload.  Is that ok?
+
+----------------
+Forgotten requirement - what?
+----------------
+
+Should we drop moons from view and track menus if they are inside
+their parent planet?
+
+
+Sept 23/20
+
+The "see-through" errors with Phobos and Deimos seem to be round-off
+errors about in front vs behind.  They disappear if we multiply
+diameter by 100.
+Maybe just set unit = 100, but currently that makes the light too
+bright.
+Does that make objects look more 3-D?  Would a higher unit value make
+them any more 3-D? (probably not)
+
+Should moon visibility take into account whether it is an inner or
+outer planet?  E.g. Earth's moon.
+Problem was just that moon counted as a planet so its label was always visible.
+
+When a label becomes invisible its theta should be erased.
+Including when labels are turned off.
+Or: just not try to keep labels from moving.
+Or: allow a label to turn by one place when the old label is still valid.
+
+Don't show planet's moons in showInfo unless planet is not there?
+- i.e. if moon is close to planet.
+
+
+Sept 24/20
+
+Filter out moons on raycaster.
+- for now, just show first planet from raycaster, if the rc finds one.
+
+UI ideas
+- single click on a planet to go there (touch equiv?)
+  this way might go to opposite place on planet and look back.
+  - or right-click on a planet to get choices (home, view, track)
+- geolocate?  use to visually indicate actual position on earth?

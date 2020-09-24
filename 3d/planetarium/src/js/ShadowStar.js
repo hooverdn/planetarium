@@ -290,7 +290,7 @@ class ShadowStar {
 
 	}
 
-	getRadius( zoom ) {
+	getRadius() {
 
 		//zoom = zoom || 1.0;
 		return this.radius;// * StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
@@ -473,11 +473,42 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 	let useLine = true;
 	let extra = 1;
 
-	if ( this.label.theta !== undefined ) {
+	// if ( this.label.theta !== undefined ) {
 
-		extra = 0;
+	// 	extra = 0;
 
-		this.setLine( this.label.theta );
+	// 	this.setLine( this.label.theta );
+
+	// 	for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
+
+	// 		if ( shadows[ idx ] === this ) {
+
+	// 			useLine = false;
+
+	// 		} else {
+
+	// 			minDistance =
+	// 				Math.min(
+	// 					minDistance,
+	// 					this.distance( shadows[ idx ], zoom, minLimit, useLine )
+	// 				);
+
+	// 		}
+
+	// 	}
+
+	// }
+
+	let lastTheta = undefined;
+	//if ( this.label.theta === undefined || minDistance <= minLimit ) {
+
+	let theta = this.label.theta || 0;
+	let lastMinDistance = 0;
+
+	for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
+
+		minDistance = 1000000;
+		this.setLine( theta );
 
 		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
@@ -497,52 +528,21 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 		}
 
-	}
+		if ( minDistance > lastMinDistance && minDistance > minLimit ) {
 
-	let lastTheta = undefined;
-	if ( this.label.theta === undefined || minDistance <= minLimit ) {
-
-		let theta = this.label.theta || 0;
-		let lastMinDistance = 0;
-
-		for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
-
-			minDistance = 1000000;
-			this.setLine( theta );
-
-			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
-
-				if ( shadows[ idx ] === this ) {
-
-					useLine = false;
-
-				} else {
-
-					minDistance =
-						Math.min(
-							minDistance,
-							this.distance( shadows[ idx ], zoom, minLimit, useLine )
-						);
-
-				}
-
-			}
-
-			if ( minDistance > lastMinDistance && minDistance > minLimit ) {
-
-				lastTheta = theta;
-				lastMinDistance = minDistance;
-
-			}
+			lastTheta = theta;
+			lastMinDistance = minDistance;
 
 		}
 
-	} else {
-
-		// old theta was ok, just use it
-		lastTheta = this.label.theta;
-
 	}
+
+	// } else {
+
+	// 	// old theta was ok, just use it
+	// 	lastTheta = this.label.theta;
+
+	// }
 
 	this.label.setVisible( lastTheta !== undefined, ShadowStar.planetLabelGroup );
 	if ( lastTheta !== undefined ) {
@@ -752,15 +752,30 @@ ShadowStar.getPlanetsNearRay = function () {
 	return function ( ray, tol, planetsNearRay ) {
 
 		planetsNearRay = planetsNearRay || [];
-		let shadows = ShadowStar.allShadows;
+		let shadowMap = ShadowStar.shadowMap;
 
-		for ( let idx = 0; idx < shadows.length; idx ++ ) {
+		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
 
-			let shadow = shadows[ idx ];
+			let planetName = planetPriority[ idx ];
+			let shadow = shadowMap[ planetName ];
 
 			if ( ray.distanceSqToPoint( shadow.getPosition( tmp ) ) < tol ) {
 
 				planetsNearRay.push( shadow.planet );
+
+			} else {
+
+				let moons = moonPriority[ shadow.planet.getName() ] || [];
+				for ( let idx = 0; idx < moons.length; idx ++ ) {
+
+					let moonShadow = shadowMap[ moons[ idx ] ];
+					if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) < tol ) {
+
+						planetsNearRay.push( moonShadow.planet );
+
+					}
+
+				}
 
 			}
 
@@ -795,9 +810,10 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		planetWPos.sub( cameraWPos );
 		this.planetInvisible =
 			(
-				this.planet.parentPlanet !== undefined &&
+				( ( this.planet.parentPlanet !== undefined &&
 					this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
-					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet &&
+					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet ) ||
+				  this.planet.name === 'Moon' ) &&
 					( this.planet.radius * zoom / planetWPos.length() < 0.00075 )
 			)
 			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
