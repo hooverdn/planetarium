@@ -1091,7 +1091,7 @@ const textures = {
 	// 	//albedoAdj: 0.3,
 	// },
 	'Titan': {
-		path: 'images/usgs/titancyl1.jpg',
+		path: 'images/usgs/titancyl-yellow.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
