@@ -14999,3 +14999,34 @@ UI ideas
   this way might go to opposite place on planet and look back.
   - or right-click on a planet to get choices (home, view, track)
 - geolocate?  use to visually indicate actual position on earth?
+
+
+Should Mars have priority over Venus?
+Should priority depend on where you are viewing from, or just on which
+planet is closer?  Or is somehow expected to be more interesting.
+E.g. Mars seems more interesting because it has moons.
+Giving Mars higher priority does seem ok.
+
+
+Deimos does say what the rotation should be?
+
+M2 DEIMOS SHAPE MODEL
+
+time: 1976-06-22      file: m2deimos.tab      dataset: Small Body Shape Models V2.1
+
+	                    Numerical shape model of M2 Deimos,                   
+derived solely from Viking Orbiter data.  It has uncertainties
+of ~400 m in much of the region longitude 200-355 degrees.  This
+shape model consists of a grid with points every 5 degrees in
+latitude and longitude, with a radius in km associated with each
+point.  Model is written with both 0 and 360 longitude entries.
+Coordinates are planetocentric.  See Thomas (1993) for details of
+shape model.
+
+Deimos rotates synchronously with its orbital period.  Spin pole:
+RA= 316.65,  Dec=53.53 J2000 in degrees.  W = 79.41 + 285.1618970d
+in degrees, where d is the number of days from the standard epoch
+(JD 2451545.0).
+
+See Davies. et al. (1996) for slight variations with precession.
+	                  

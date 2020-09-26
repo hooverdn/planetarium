@@ -52,8 +52,8 @@ const planetPriority = [
 	'uranus',
 	'neptune',
 	'earth',
-	'venus',
 	'mars',
+	'venus',
 	'mercury',
 ];
 

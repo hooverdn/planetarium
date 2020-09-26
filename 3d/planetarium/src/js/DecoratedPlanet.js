@@ -27,7 +27,6 @@ import {
 	Color,
 	Float32BufferAttribute,
 	FrontSide,
-	BackSide,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -989,7 +988,7 @@ const textures = {
 		shinebackFF: '4000.0',
 	},
 	'Moon': {
-		path: 'images/usgs/moonmap.jpg',
+		path: 'images/usgs/moonmap.jpg', // NRL
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
 		shadowingPlanets: [ 'Earth' ],
@@ -1033,7 +1032,7 @@ const textures = {
 		albedoAdj: 0.3,
 	},
 	'Phobos': {
-		path: 'images/usgs/phoboscyl1.jpg',
+		path: 'images/usgs/phoboscyl1.jpg', // USGS
 		rotationDegrees: 0,
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
@@ -1042,7 +1041,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
-		path: 'images/usgs/deimoscyl3.jpg',
+		path: 'images/usgs/deimoscyl3a.jpg', // Calvin J. Hamilton
 		rotationDegrees: 0,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
@@ -1051,7 +1050,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Io': {
-		path: 'images/usgs/IoColor.jpg',
+		path: 'images/usgs/IoColor.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1059,14 +1058,14 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Ganymede': {
-		path: 'images/usgs/ganymedecyl2.jpg',
+		path: 'images/usgs/ganymedecyl2.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
 	},
 	'Europa': {
-		path: 'images/usgs/europacyl2.jpg',
+		path: 'images/usgs/europacyl2.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1074,7 +1073,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Callisto': {
-		path: 'images/usgs/callistocyl2.jpg',
+		path: 'images/usgs/callistocyl2.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1099,7 +1098,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Rhea': {
-		path: 'images/usgs/rhea_PIA12803.jpg',
+		path: 'images/usgs/rhea_PIA12803.jpg', // NASA/JPL/SSI
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1107,7 +1106,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Dione': {
-		path: 'images/usgs/dionecyl2.jpg',
+		path: 'images/usgs/dione-PIA12814.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1115,7 +1114,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Tethys': {
-		path: 'images/usgs/tethyscyl1.jpg',
+		path: 'images/usgs/tethyscyl1.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1123,7 +1122,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Iapetus': {
-		path: 'images/usgs/iapetuscyl2.jpg',
+		path: 'images/usgs/iapetuscyl2.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1131,7 +1130,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Enceladus': {
-		path: 'images/usgs/enceladuscyl2.jpg',
+		path: 'images/usgs/enceladuscyl2.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1139,7 +1138,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Miranda': {
-		path: 'images/usgs/mirandacyl1a.jpg',
+		path: 'images/usgs/mirandacyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1147,7 +1146,7 @@ const textures = {
 		albedoAdj: 0.9,
 	},
 	'Ariel': {
-		path: 'images/usgs/arielcyl1a.jpg',
+		path: 'images/usgs/arielcyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1155,7 +1154,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Umbriel': {
-		path: 'images/usgs/umbrielcyl1a.jpg',
+		path: 'images/usgs/umbrielcyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1163,7 +1162,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Titania': {
-		path: 'images/usgs/titaniacyl1a.jpg',
+		path: 'images/usgs/titaniacyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1171,7 +1170,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Oberon': {
-		path: 'images/usgs/oberoncyl1a.jpg',
+		path: 'images/usgs/oberoncyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1179,7 +1178,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Triton': {
-		path: 'images/usgs/tritoncyl1b.jpg',
+		path: 'images/usgs/tritoncyl1b.jpg', // NASA/USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',

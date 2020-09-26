@@ -26,6 +26,13 @@ THREE = require( 'three' );
 let LineByLineReader = require('line-by-line');
 let lr = new LineByLineReader(process.argv[3]); // 'm2deimos.tab'
 
+function str( n ) {
+
+	if ( n >= 0 ) return '' + n;
+	else return '- ' + ( - n );
+
+}
+
 console.log(
 	'let ' +
 		process.argv[2] + // model name
@@ -54,26 +61,14 @@ lr.on('line', function (line) {
 	const pieces = line.split( /\s+/ ).map( parseFloat );
 	//console.log( line, pieces );
 	// skip 360 - same as 0
-	if ( pieces[ 2 ] === 360 ) return;
-	if ( pieces[ 1 ] === -90 ) {
 
-		if ( minus90done ) return;
-		else minus90done = true;
-
-	} else if ( pieces[ 1 ] === 90 ) {
-
-		if ( plus90done ) return;
-		else plus90done = true;
-
-	}
-
-	sph.phi = Math.PI / 2 - ( pieces[ 1 ] / 180 )* Math.PI;
-	sph.theta = - ( pieces[ 2 ] / 180 ) * Math.PI;  // May need to reverse this.
+	sph.phi = Math.PI / 2 - ( pieces[ 1 ] / 180 ) * Math.PI;
+	sph.theta = - ( pieces[ 2 ] / 180 + 1 ) * Math.PI;
 	sph.radius = pieces[ 3 ] / 6.2;  // Radius of Deimos in km.
 
 	tmp.setFromSpherical( sph );
 
-	console.log( '\t\t' + tmp.x + ', ' + tmp.y + ', ' + tmp.z + ', // ' + line );
+	console.log( '\t\t' + str( tmp.x ) + ', ' + str( tmp.y ) + ', ' + str( tmp.z ) + ', // ' + line );
 
 	vertices.push( tmp.clone() );
 
@@ -84,24 +79,22 @@ lr.on('end', function () {
 	console.log( '\t],\n\n' );
 
 	console.log( '\tfaces: [\n' );
-	writeSphereIndices( 37, 72 );
+	writeSphereIndices( 73, 38 );
 
 	console.log( '\t],\n\n\tuvs: [' );
 
-	console.log( 0.5 + ', ' + 0 + ',' );
-	for ( let h = 1; h < 38; h ++ ) {
+	for ( let h = 0; h <= 36; h ++ ) {
 
-		for ( let w = 0; w < 72; w ++ ) {
+		for ( let w = 0; w <= 72; w ++ ) {
 
-			let u = 1.5 - w / 72;
-			u = u >= 1 ? u - 1 : u;
-			console.log( '\t\t' + u + ', ' + ( h / 38 )  + ',' );
+			let u = 1.0 - w / 72;
+			console.log( '\t\t' + str( u ) + ', ' + str( h / 36 )  + ',' );
 
 		}
 
 	}
 
-	console.log( '\t],\n\n}\n' );
+	console.log( '\t],\n\n};\n' );
 	console.log( 'export default', process.argv[ 2 ] + ';\n' );
 
 });
@@ -109,43 +102,35 @@ lr.on('end', function () {
 /**
  *  Substantially copying three.js SphereGeometry.js
  */
-function writeSphereIndices( height, width ) {
+function writeSphereIndices( width, height ) {
 
-	const grid = createGrid( height, width );
+	const grid = createGrid( width, height );
 
-	for ( let iy = 0; iy < height - 1; iy ++ ) {
+	for ( let iy = 0; iy < height - 2; iy ++ ) {
 
-			for ( let ix = 0; ix < width; ix ++ ) {
+		for ( let ix = 0; ix < width - 1; ix ++ ) {
 
-				const a = grid[ iy ][ ( ix + 1 ) % width ];
-				const b = grid[ iy ][ ix ];
-				const c = grid[ ( iy + 1 ) ][ ix ];
-				const d = grid[ ( iy + 1 ) ][ ( ix + 1 ) % width ];
+			const a = grid[ iy ][ ix + 1 ];
+			const b = grid[ iy ][ ix ];
+			const c = grid[ ( iy + 1 ) ][ ix ];
+			const d = grid[ ( iy + 1 ) ][ ix + 1 ];
 
-				if ( iy !== 0 ) console.log( '\t\t' + a + ', ' + b + ', ' + d + ',');
-				if ( iy !== height - 2 ) console.log( '\t\t' + b + ', ' + c + ', ' + d + ',' );
-
-			}
+			if ( iy !== 0 ) console.log( '\t\t' + a + ', ' + b + ', ' + d + ',');
+			if ( iy !== height - 1 ) console.log( '\t\t' + b + ', ' + c + ', ' + d + ',' );
 
 		}
 
+	}
+
 }
 
-function createGrid( v, h ) {
+function createGrid( h, v ) {
 
 	ct = 0;
 	let grid = [];
 	let row = [];
 
-	for ( let idx = 0; idx < h; idx ++ ) {
-
-		row.push( ct );
-
-	}
-	grid.push( row );
-	ct ++;
-
-	for ( let jdx = 0; jdx < v - 2; jdx ++ ) {
+	for ( let jdx = 0; jdx < v; jdx ++ ) {
 
 		row = [];
 		for ( let idx = 0; idx < h; idx ++ ) {
@@ -156,14 +141,6 @@ function createGrid( v, h ) {
 		grid.push( row );
 
 	}
-
-	row = [];
-	for ( let idx = 0; idx < h; idx ++ ) {
-
-		row.push( ct );
-
-	}
-	grid.push( row );
 
 	return grid;
 
