@@ -508,7 +508,7 @@ class API {
 	static isSystemPlanet( planetName ) {
 
 		const planet = API.getPlanetOrMoon( planetName );
-		return !! planet.parentPlanet || !! planet.moons
+		return !! planet.parentPlanet || !! planet.moons;
 
 	}
 

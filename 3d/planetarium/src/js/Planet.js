@@ -539,7 +539,7 @@ let moonInfo = {
 		refPlane: { ra: 317.671, decl: 52.893 },
 		celestialPole: { ra: 317.671, decl: 52.893 },
 		rotationRate: 15 / 0.3189, // synchronous
-		rotationAtEpoch: 0,
+		rotationAtEpoch: 355,
 	},
 	deimos: {
 		planet: 'mars',
@@ -557,7 +557,7 @@ let moonInfo = {
 		refPlane: { ra: 316.657, decl: 53.529 },
 		celestialPole: { ra: 317.671, decl: 52.893 },
 		rotationRate: 15 / 1.2624, // synchronous
-		rotationAtEpoch: 0,
+		rotationAtEpoch: 160, //- 19.41,
 	},
 	io: {
 		planet: 'jupiter',

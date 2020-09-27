@@ -63,7 +63,7 @@ lr.on('line', function (line) {
 	// skip 360 - same as 0
 
 	sph.phi = Math.PI / 2 - ( pieces[ 1 ] / 180 ) * Math.PI;
-	sph.theta = - ( pieces[ 2 ] / 180 + 1 ) * Math.PI;
+	sph.theta = - ( pieces[ 2 ] / 180 ) * Math.PI;
 	sph.radius = pieces[ 3 ] / 6.2;  // Radius of Deimos in km.
 
 	tmp.setFromSpherical( sph );

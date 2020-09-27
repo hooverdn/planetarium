@@ -121,7 +121,7 @@ ConstellationLabel.prototype.getAxis = function () {
 
 		} else {
 
-			const labelRadius = this.getLabelRadius( zoom ) * 2;
+			const labelRadius = this.getLabelRadius() * 2;
 
 			// Starting from the far edge of the star prevents putting
 			// labels on the opposite sides of close doubles.

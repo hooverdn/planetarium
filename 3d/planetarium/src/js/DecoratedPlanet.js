@@ -411,7 +411,7 @@ class DecoratedPlanet {
 
 		// rotation
 		let rotation =
-			Utils.radians( this.planet.getRotationDegrees( unixtime ) );
+			Utils.radians( this.getRotationDegrees( unixtime ) );
 		this.group.setRotationFromAxisAngle( Utils.yaxis,
 											 rotation );
 
@@ -1041,7 +1041,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
-		path: 'images/usgs/deimoscyl3a.jpg', // Calvin J. Hamilton
+		path: 'images/usgs/deimoscyl4a.jpg', // Calvin J. Hamilton
 		rotationDegrees: 0,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
@@ -1106,7 +1106,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Dione': {
-		path: 'images/usgs/dione-PIA12814.jpg',
+		path: 'images/usgs/dione-PIA12814.jpg', // NASA/JPL/SSI
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
