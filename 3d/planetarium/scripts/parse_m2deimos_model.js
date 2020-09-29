@@ -49,6 +49,7 @@ lr.on('error', function (err) {
 });
 
 const vertices = [];
+const vertexNormals = [];
 let minus90done = false;
 let plus90done = false;
 let tmp = new THREE.Vector3();
@@ -71,6 +72,7 @@ lr.on('line', function (line) {
 	console.log( '\t\t' + str( tmp.x ) + ', ' + str( tmp.y ) + ', ' + str( tmp.z ) + ', // ' + line );
 
 	vertices.push( tmp.clone() );
+	vertexNormals.push( new THREE.Vector3() );
 
 });
 
@@ -78,8 +80,11 @@ lr.on('end', function () {
 
 	console.log( '\t],\n\n' );
 
-	console.log( '\tfaces: [\n' );
+	console.log( '\tfaces: [' );
 	writeSphereIndices( 73, 38 );
+
+	console.log( '\t],\n\n\tvertexNormals: [' );
+	writeVertexNormals( 73, 37 );
 
 	console.log( '\t],\n\n\tuvs: [' );
 
@@ -115,10 +120,75 @@ function writeSphereIndices( width, height ) {
 			const c = grid[ ( iy + 1 ) ][ ix ];
 			const d = grid[ ( iy + 1 ) ][ ix + 1 ];
 
-			if ( iy !== 0 ) console.log( '\t\t' + a + ', ' + b + ', ' + d + ',');
-			if ( iy !== height - 1 ) console.log( '\t\t' + b + ', ' + c + ', ' + d + ',' );
+			if ( iy !== 0 ) {
+
+				accumulateFaceNormal( a, b, d );
+				console.log( '\t\t' + a + ', ' + b + ', ' + d + ',');
+
+			}
+			if ( iy !== height - 1 ) {
+
+				accumulateFaceNormal( b, c, d );
+				console.log( '\t\t' + b + ', ' + c + ', ' + d + ',' );
+
+			}
 
 		}
+
+	}
+
+}
+
+const processVertexNormals = function () {
+
+	const tmp = new THREE.Vector3();
+
+	return function( width, height ) {
+
+		tmp.set( 0, 0, 0 );
+		for ( let idx = 0; idx < width; idx ++ ) {
+
+			tmp.add( vertexNormals[ idx ] );
+
+		}
+		for ( let idx = 0; idx < width; idx ++ ) {
+
+			vertexNormals[ idx ].copy( tmp );
+
+		}
+		let offset = width * ( height - 1 );
+		tmp.set( 0, 0, 0 );
+		for ( let idx = 0; idx < width; idx ++ ) {
+
+			tmp.add( vertexNormals[ offset + idx ] );
+
+		}
+		for ( let idx = 0; idx < width; idx ++ ) {
+
+			vertexNormals[ offset + idx ].copy( tmp );
+
+		}
+
+		offset = width;
+		for ( let idx = 1; idx < height; idx ++, offset += width ) {
+
+			vertexNormals[ offset ].add( vertexNormals[ offset + width - 1 ] );
+			vertexNormals[ offset + width - 1 ].copy( vertexNormals[ offset ] );
+
+		}
+
+	};
+
+}();
+
+function writeVertexNormals( width, height ) {
+
+	processVertexNormals( width, height );
+
+	for ( let idx = 0; idx < vertexNormals.length; idx ++ ) {
+
+		let vertex = vertexNormals[ idx ].normalize();
+		console.log( '\t\t' + str( vertex.x ) + ', ' + str( vertex.y ) + ', ' + str( vertex.z ) + ',' );
 
 	}
 
@@ -145,3 +215,22 @@ function createGrid( h, v ) {
 	return grid;
 
 }
+
+let accumulateFaceNormal = function () {
+
+	const tmp1 = new THREE.Vector3();
+	const tmp2 = new THREE.Vector3();
+
+	return function ( a, b, c ) {
+
+		tmp1.subVectors( vertices[ b ], vertices[ a ] );
+		tmp2.subVectors( vertices[ c ], vertices[ a ] );
+		tmp1.cross( tmp2 );
+
+		vertexNormals[ a ].add( tmp1 );
+		vertexNormals[ b ].add( tmp1 );
+		vertexNormals[ c ].add( tmp1 );
+
+	}
+
+}();

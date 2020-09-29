@@ -741,8 +741,18 @@ class DecoratedPlanet {
 				'position',
 				new Float32BufferAttribute( model.vertices, 3 )
 			);
-			geometry.computeVertexNormals();
+			if ( model.vertexNormals ) {
 
+				geometry.setAttribute(
+					'normal',
+					new Float32BufferAttribute( model.vertexNormals, 3 )
+				);
+
+			} else {
+
+				geometry.computeVertexNormals();
+
+			}
 			geometry.setAttribute( 'uv', new Float32BufferAttribute( model.uvs, 2 ) );
 
 		} else {
@@ -1041,7 +1051,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
-		path: 'images/usgs/deimoscyl4a.jpg', // Calvin J. Hamilton
+		path: 'images/usgs/deimoscyl4a.jpg', // Philip Stooke
 		rotationDegrees: 0,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
