@@ -1195,6 +1195,39 @@ Viewer.prototype.setLatLongFromWorldZenith = function () {
 
 }();
 
+Viewer.prototype.isPlanetVisible = function () {
+
+	const planetWPos = new Vector3();
+	const parentWPos = new Vector3();
+	const cameraWPos = new Vector3();
+	const diff = new Vector3();
+
+	return function ( planet, zoom ) {
+
+		// Sometimes this.camera.zoom doesn't get updated till after this call.
+		if ( zoom === undefined ) {
+
+			zoom = this.camera.zoom;
+
+		}
+		planet.getWorldPosition( planetWPos );
+		this.camera.getWorldPosition( cameraWPos );
+		diff.subVectors( planetWPos, cameraWPos );
+		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
+		let tooClose = false;
+		if ( planet.parentPlanet ) {
+
+			planet.parentPlanet.getWorldPosition( parentWPos );
+			tooClose = planetWPos.distanceTo( parentWPos ) < planet.parentPlanet.radius;
+
+		}
+
+		return ! ( tooSmall || tooClose );
+
+	};
+
+}();
+
 
 export default Viewer;
 export { viewer };

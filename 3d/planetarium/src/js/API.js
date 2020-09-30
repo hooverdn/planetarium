@@ -75,13 +75,6 @@ class API {
 
 	}
 
-	static setZoom( zoom ) {
-
-		Bands.bands.setZoom( zoom );
-		viewer.setZoom( zoom );
-
-	}
-
 	static viewPlanet( planet ) {
 
 		viewer.viewPlanet( planet );
@@ -116,7 +109,7 @@ class API {
 	}
 	static setZoom( zoom, doCallbacks ) {
 
-		ssettings.set( 'view', 'zoom', zoom, doCallbacks );
+		API.setSetting( 'view', 'zoom', zoom, doCallbacks );
 		// Just use setSetting?
 
 	}
@@ -509,6 +502,41 @@ class API {
 
 		const planet = API.getPlanetOrMoon( planetName );
 		return !! planet.parentPlanet || !! planet.moons;
+
+	}
+
+	static sameSystem( planet1, planet2 ) {
+
+		if ( ( planet1 === 'earth' && ( planet2 === 'earth_moon' || planet2 === 'moon' ) ) ||
+			 ( planet2 === 'earth' && ( planet1 === 'earth_moon' || planet1 === 'moon' ) ) ||
+			 ( planet1 === 'moon' && planet2 === 'earth_moon' ) ||
+			 ( planet2 === 'moon' && planet1 === 'earth_moon' ) ) {
+
+			return true;
+
+		}
+
+		planet1 = planets[ planet1 ] || moons[ planet1 ];
+		planet2 = planets[ planet2 ] || moons[ planet2 ];
+
+		return planet1.parentPlanet === planet2 ||
+			planet2.parentPlanet === planet1 ||
+			( planet1.parentPlanet !== undefined &&
+			  planet1.parentPlanet === planet2.parentPlanet );
+
+	}
+
+	static isMoon( planetName ) {
+
+		return planetName === 'moon' || planetName === 'earth_moon' ||
+			moons[ planetName ];
+
+	}
+
+	static isPlanetVisible( planetName, zoom ) {
+
+		let planet = planets[ planetName ] || moons[ planetName ];
+		return viewer.isPlanetVisible( planet, zoom );
 
 	}
 

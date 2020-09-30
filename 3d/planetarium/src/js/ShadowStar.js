@@ -791,6 +791,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 	const planetWPos = new Vector3();
 	const cameraWPos = new Vector3();
+	const parentWPos = new Vector3();
+	const diff = new Vector3();
 	const q = new Quaternion();
 
 	return function ( zoom ) {
@@ -799,32 +801,40 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		// project a position at distance distance from camera
 		this.planet.getWorldPosition( planetWPos );
-
 		this.camera.getWorldPosition( cameraWPos );
+		diff.subVectors( planetWPos, cameraWPos );
+		let tooSmall = this.planet.radius * zoom / diff.length() < 0.00075;
+		let tooClose = false;
+		if ( this.planet.parentPlanet ) {
+
+			this.planet.parentPlanet.getWorldPosition( parentWPos );
+			tooClose = planetWPos.distanceTo( parentWPos ) < this.planet.parentPlanet.radius;
+
+		}
+
 
 		// Find a point at distance from center along line from camera
 		// to planet position.
 		// The following is approximate, based on camera position length
 		// being small compared to distance.
 
-		planetWPos.sub( cameraWPos );
 		this.planetInvisible =
 			(
 				( ( this.planet.parentPlanet !== undefined &&
 					this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
 					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet ) ||
 				  this.planet.name === 'Moon' ) &&
-					( this.planet.radius * zoom / planetWPos.length() < 0.00075 )
+					( tooSmall || tooClose )
 			)
 			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
 
 		// make planet labels closer than star labels and a bit bigger
 		let factor = this.planet.parentPlanet ? 0.875 : 0.75;
-		let c = Geometry.projectToDistance( cameraWPos, planetWPos, distance * factor );
-		planetWPos.multiplyScalar( c );
-		planetWPos.add( cameraWPos );
+		let c = Geometry.projectToDistance( cameraWPos, diff, distance * factor );
+		diff.multiplyScalar( c );
+		diff.add( cameraWPos );
 
-		this.position.copy( planetWPos );
+		this.position.copy( diff );
 		this.radius = this.planet.radius * c;
 		this.normal.copy( this.position );
 		let wDist = this.position.length();

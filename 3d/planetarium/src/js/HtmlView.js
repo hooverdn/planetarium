@@ -33,6 +33,31 @@ const roundToStepAsString = Utils.roundToStepAsString;
 const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 const datetime = new Date();
 
+// Table of visibility of moons.  Planets not in the table are always
+// visible and listed in drop menus.
+const planetVisibilityMap = {
+	earth_moon: false,
+	moon: false,
+	phobos: false,
+	deimos: false,
+	io: false,
+	europa: false,
+	ganymede: false,
+	callisto: false,
+	titan: false,
+	iapetus: false,
+	rhea: false,
+	dione: false,
+	tethys: false,
+	enceladus: false,
+	titania: false,
+	oberon: false,
+	ariel: false,
+	umbriel: false,
+	miranda: false,
+	triton: false,
+};
+
 class HtmlView {
 
 	static init() {
@@ -97,6 +122,7 @@ class HtmlView {
 		API.addSettingsListener( 'view', 'zoom', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'view', 'zoom', val );
+			Thizz.setPlanetOptionVisibility( undefined, val );
 
 		} );
 		API.addSettingsListener( 'decoration', 'lines', function ( val ) {
@@ -169,7 +195,13 @@ class HtmlView {
 
 		API.addSettingsListener(
 			'planets', 'planetmag',
-			( mag ) => Thizz.setNumber( 'planets', 'planetmag', mag )
+			( mag ) => {
+
+				Thizz.setNumber( 'planets', 'planetmag', mag );
+				Thizz.setPlanetOptionVisibility();
+
+			}
+
 		);
 		API.addSettingsListener(
 			'planets', 'localsystemmag',
@@ -239,7 +271,7 @@ class HtmlView {
 
 	static setNumberLogarithmic( section, item, value ) {
 
-		value = value || API.getSetting( section, item );
+		value = value === undefined ? API.getSetting( section, item ) : value;
 
 		var range = document.getElementById( item + '-number' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
@@ -310,6 +342,54 @@ class HtmlView {
 
 		document.getElementById( 'planet' ).value = planet;
 		document.getElementById( 'os-planet' ).value = planet;
+
+		Thizz.setPlanetOptionVisibility( planet );
+
+	}
+
+	static updatePlanetVisibilityMap( homePlanet, zoom ) {
+
+		for ( name in planetVisibilityMap ) {
+
+			planetVisibilityMap[ name ] =
+				! API.isMoon( name ) ||
+				API.sameSystem( name, homePlanet ) ||
+				API.isPlanetVisible( name, zoom );
+
+		}
+
+	}
+
+	static setPlanetOptionVisibility( homePlanet, zoom ) {
+
+		homePlanet = homePlanet || API.getHomePlanet();
+
+
+		Thizz.updatePlanetVisibilityMap( homePlanet, zoom );
+
+		Thizz.setPlanetSelectOptionVisibility( 'os-planet' );
+		Thizz.setPlanetSelectOptionVisibility( 'os-view-planet' );
+		Thizz.setPlanetSelectOptionVisibility( 'os-tracking' );
+		Thizz.setPlanetSelectOptionVisibility( 'planet' );
+		Thizz.setPlanetSelectOptionVisibility( 'view-planet' );
+		Thizz.setPlanetSelectOptionVisibility( 'tracking' );
+
+	}
+
+	static setPlanetSelectOptionVisibility( id ) {
+
+		const children = document.getElementById( id ).children;
+		for ( let idx = 0; idx < children.length; idx ++ ) {
+
+			const child = children[ idx ];
+
+			// Passing zoom to isPlanetVisible is a hack because
+			// camera.zoom doesn't get updated till after this.
+			const visible = planetVisibilityMap[ child.value ];
+
+			child.style.display = ( visible === undefined || visible ) ? 'block' : 'none';
+
+		}
 
 	}
 
@@ -448,6 +528,7 @@ class HtmlView {
 		Thizz.setNumber( 'view', 'rotation' );
 		Thizz.setNumber( 'view', 'roll' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
+		Thizz.setPlanetOptionVisibility();
 
 		//Thizz.setRaAndDecl();
 
