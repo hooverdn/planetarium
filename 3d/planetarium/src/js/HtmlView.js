@@ -351,10 +351,12 @@ class HtmlView {
 
 		for ( name in planetVisibilityMap ) {
 
+			// Earth-Moon barycenter should be interesting iff moon is.
+			let name2 = name === 'earth_moon' ? 'moon' : name;
 			planetVisibilityMap[ name ] =
 				! API.isMoon( name ) ||
 				API.sameSystem( name, homePlanet ) ||
-				API.isPlanetVisible( name, zoom );
+				API.isPlanetVisible( name2, zoom );
 
 		}
 

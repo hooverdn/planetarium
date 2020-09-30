@@ -1215,10 +1215,12 @@ Viewer.prototype.isPlanetVisible = function () {
 		diff.subVectors( planetWPos, cameraWPos );
 		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
 		let tooClose = false;
-		if ( planet.parentPlanet ) {
+		const parentPlanet = planet.parentPlanet ||
+			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' ? planets.earth : undefined );
+		if ( parentPlanet ) {
 
-			planet.parentPlanet.getWorldPosition( parentWPos );
-			tooClose = planetWPos.distanceTo( parentWPos ) < planet.parentPlanet.radius;
+			parentPlanet.getWorldPosition( parentWPos );
+			tooClose = planetWPos.distanceTo( parentWPos ) < parentPlanet.radius;
 
 		}
 
