@@ -695,9 +695,10 @@ class StarLabel {
 
 	static getStarScaleFactor( zoom ) {
 
-		// 0.90 keeps label size steady, 0.88 lets them grow a bit.
+		// The middle term makes labels grow not-too-fast.
+		// The last term limits label size increase to 1.33 times.
 		return StarLabel.baseStarScaleFactor /
-			Math.max( 1, Math.pow( zoom, 0.90 ), zoom * 0.60 );
+			Math.max( 1, Math.pow( zoom, 0.92 ), zoom * 0.75 );
 
 	}
 
