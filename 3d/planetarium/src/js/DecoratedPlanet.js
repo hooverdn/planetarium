@@ -90,7 +90,7 @@ class DecoratedPlanet {
 		// better for Venus, which is the point.  Should we just do
 		// something ad hoc for Venus or is there something more to
 		// find here?
-		this.albedoAdj = 0.4; //1.0;
+		//this.albedoAdj = 0.4; //1.0;
 
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
@@ -156,7 +156,13 @@ class DecoratedPlanet {
 
 	updateColor() {
 
-		let color;
+		// Material color can be either undefined or null.  Why?
+		if ( ! this.mesh.material.color ) {
+
+			this.mesh.material.color = new Color();
+
+		}
+		const color = this.mesh.material.color;
 
 		switch ( this.name ) {
 
@@ -164,7 +170,8 @@ class DecoratedPlanet {
 
 			// always use color level 5 for sun because it doesn't
 			// refresh with stars
-			color = bvToColor( 0.656, 5, new Color() );
+			bvToColor( 0.656, 5, color );
+			console.log( 'Sun color', color );
 			break;
 
 		default:
@@ -176,30 +183,30 @@ class DecoratedPlanet {
 			case 'green':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = new Color( 0x007f00 );
+				color.set( 0x007f00 );
 				break;
 
 			case 'blue':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = new Color( 0x10107f );
+				color.set( 0x10107f );
 				break;
 
 			case 'white':
 				this.mesh.material.map = null;
 				this.mesh.material.needsUpdate = true;
-				color = new Color( 0x7f7f7f );
+				color.set( 0x7f7f7f );
 				break;
 
 			case 'natural':
 				if ( this.setTexture() ) { //return; // successfully set texture
 
-					color = new Color( 0x7f7f7f );
+					color.set( 0x7f7f7f );
 
 				} else {
 
 					// no texture
-					color = new Color( this.color );
+					color.set( this.color );
 
 				}
 				break;
@@ -207,8 +214,6 @@ class DecoratedPlanet {
 			}
 
 		}
-
-		this.mesh.material.color = color;
 
 	}
 
@@ -228,7 +233,6 @@ class DecoratedPlanet {
 				this.mesh.material.needsUpdate = true;
 				this.mesh.rotation.y =
 					Utils.radians( this.textureData.rotationDegrees );
-				this.mesh.material.color = null;
 
 			}
 
@@ -253,7 +257,7 @@ class DecoratedPlanet {
 
 		// start fresh with colors, because we multiply them by
 		// something here
-		this.updateColor();
+		//this.updateColor();
 
 		// We reset these here so multiplication by factors below
 		// does not become cumulative.
@@ -262,37 +266,40 @@ class DecoratedPlanet {
 		this.eqRadius1 = this.planet.eqRadius1 * unit;
 		this.eqRadius2 = this.planet.eqRadius2 * unit;
 		this.polarRadius = this.planet.polarRadius * unit;
-		let materialColor = this.mesh.material.color;
-		materialColor.multiplyScalar( this.albedoAdj );
-		let colorDefect =
-			1 / Math.max( materialColor.r, materialColor.g, materialColor.b );
+		// let materialColor = this.mesh.material.color;
+		// materialColor.multiplyScalar( this.albedoAdj );
+		// let colorDefect =
+		// 	1 / Math.max( materialColor.r, materialColor.g, materialColor.b );
 
 		let startRadius = this.eqRadius;
+		let sqrtZoom = Math.sqrt( ssettings.get( 'view', 'zoom' ) );
+
 		let sunbrightness =
 			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
-		let sunmoonmag = ssettings.get( 'planets', 'sunmoonmag' );
-		let planetmag = ssettings.get( 'planets', 'planetmag' );
-		let localsystemmag = ssettings.get( 'planets', 'localsystemmag' );
+		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
+		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
+		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		// boost radius for inner planets to reflect brightness
 		// trying to be principled, but is it a bit hokey that
 		// it doesn't affect outer planets?
-		let radiusBoostFactor =
-			Math.max(
-				1.0,
-				Math.sqrt( sunbrightness /
-						   ( this.meanDistance * this.meanDistance ) ) );
-		if ( radiusBoostFactor <= colorDefect ) {
+		// let radiusBoostFactor =
+		// 	Math.max(
+		// 		1.0,
+		// 		Math.sqrt( sunbrightness /
+		// 				   ( this.meanDistance * this.meanDistance ) ) );
+		// if ( this.name === 'Sun' ) console.log( 'Sun color defect', colorDefect, 'material color', materialColor );
+		// if ( radiusBoostFactor <= colorDefect ) {
 
-			materialColor.multiplyScalar( radiusBoostFactor );
-			radiusBoostFactor = 1.0;
+		// 	materialColor.multiplyScalar( radiusBoostFactor );
+		// 	radiusBoostFactor = 1.0;
 
-		} else {
+		// } else {
 
-			materialColor.multiplyScalar( colorDefect );
-			radiusBoostFactor = 1.0; // /= colorDefect;
+		// 	materialColor.multiplyScalar( colorDefect );
+		// 	radiusBoostFactor = 1.0; // /= colorDefect;
 
-		}
+		// }
 
 		// home planet does not get magnified.
 		if ( DecoratedPlanet.homePlanet &&
@@ -321,11 +328,11 @@ class DecoratedPlanet {
 
 				} else {
 
-					this.radius *= planetmag * radiusBoostFactor;
-					this.eqRadius *= planetmag * radiusBoostFactor;
-					this.eqRadius1 *= planetmag * radiusBoostFactor;
-					this.eqRadius2 *= planetmag * radiusBoostFactor;
-					this.polarRadius *= planetmag * radiusBoostFactor;
+					this.radius *= planetmag;
+					this.eqRadius *= planetmag;
+					this.eqRadius1 *= planetmag;
+					this.eqRadius2 *= planetmag;
+					this.polarRadius *= planetmag;
 
 				}
 				break;
@@ -342,11 +349,11 @@ class DecoratedPlanet {
 
 				} else {
 
-					this.radius *= planetmag * radiusBoostFactor;
-					this.eqRadius *= planetmag * radiusBoostFactor;
-					this.eqRadius1 *= planetmag * radiusBoostFactor;
-					this.eqRadius2 *= planetmag * radiusBoostFactor;
-					this.polarRadius *= planetmag * radiusBoostFactor;
+					this.radius *= planetmag;
+					this.eqRadius *= planetmag;
+					this.eqRadius1 *= planetmag;
+					this.eqRadius2 *= planetmag;
+					this.polarRadius *= planetmag;
 
 				}
 				break;
@@ -357,11 +364,11 @@ class DecoratedPlanet {
 					1.0 :
 					( this.inSystem( DecoratedPlanet.homePlanet ) ?
 					  localsystemmag : planetmag );
-				this.radius *= mag * radiusBoostFactor;
-				this.eqRadius *= mag * radiusBoostFactor;
-				this.eqRadius1 *= mag * radiusBoostFactor;
-				this.eqRadius2 *= mag * radiusBoostFactor;
-				this.polarRadius *= mag * radiusBoostFactor;
+				this.radius *= mag;
+				this.eqRadius *= mag;
+				this.eqRadius1 *= mag;
+				this.eqRadius2 *= mag;
+				this.polarRadius *= mag;
 
 			}
 
@@ -982,17 +989,17 @@ const textures = {
 	'Mercury': {
 		path: 'images/mercurymap.jpg',
 		rotationDegrees: 0,
-		albedoAdj: 0.3, /*0.75*/
+		//albedoAdj: 0.3, /*0.75*/
 	},
 	'Venus': {
 		path: 'images/usgs/venuscyl4.jpg',
 		rotationDegrees: 0,
-		albedoAdj: 0.3, /*0.75*/
+		//albedoAdj: 0.3, /*0.75*/
 	},
 	'Earth': {
 		path: 'images/land_ocean_ice_cloud_2048.jpg',
 		rotationDegrees: 0,
-		albedoAdj: 0.33,
+		//albedoAdj: 0.33,
 		shadowingPlanets: [ 'Moon' ],
 		shinebackPlanet: 'Moon',
 		shinebackFF: '4000.0',
@@ -1000,7 +1007,7 @@ const textures = {
 	'Moon': {
 		path: 'images/usgs/moonmap.jpg', // NRL
 		rotationDegrees: 180,
-		albedoAdj: 0.3,
+		//albedoAdj: 0.3,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
@@ -1009,14 +1016,14 @@ const textures = {
 		path: 'images/mars_1k_color.jpg',
 		normal: 'images/mars_1k_normal.jpg',
 		rotationDegrees: 0,
-		albedoAdj: 0.80,
+		//albedoAdj: 0.80,
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
 			'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
 		rotationDegrees: 0,
-		albedoAdj: 0.33,
+		//albedoAdj: 0.33,
 	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
@@ -1039,7 +1046,7 @@ const textures = {
 		path: 'images/neptunemap.jpg',
 		shadowingPlanets: [ 'Triton' ],
 		rotationDegrees: 0,
-		albedoAdj: 0.3,
+		//albedoAdj: 0.3,
 	},
 	'Phobos': {
 		path: 'images/usgs/phoboscyl1.jpg', // USGS
