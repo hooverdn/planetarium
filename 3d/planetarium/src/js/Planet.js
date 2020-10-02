@@ -295,6 +295,7 @@ const planetInfo = {
 		diamKM: 1391400,
 		polarRadius: 695700,
 		eqRadius: 695700,
+		meanDistance: 0.0,
 		color: 0xffff00,
 		a_0: 0.0, a_dot: 0.0, // a
 		e_0: 0.0, e_dot: 0.0, // e
