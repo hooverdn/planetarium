@@ -160,6 +160,12 @@ class Viewer {
 			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 
 		}
+		this.setZoomNoAdjust( zoom );
+
+	}
+
+	setZoomNoAdjust( zoom ) {
+
 		this.camera.zoom = zoom;
 		this.updatePositionAndView();
 		this.updateProjectionMatrix();

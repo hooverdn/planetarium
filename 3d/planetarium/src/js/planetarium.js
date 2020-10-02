@@ -190,9 +190,20 @@ function init2( window ) {
 	// star positions are in Earth equatorial coordinates.
 
 	let zoom = ssettings.get( 'view', 'zoom' );
+	// Don't need to adjust position of a tracked planet since we
+	// aren't *changing* the zoom.
+	viewer.setZoomNoAdjust( zoom );
+	if ( zoom > 5 ) {
+
+		// Reduce zoom to 5 to avoid overheating.
+		zoom = 5;
+		// Set without callbacks as otherwise it slows the load a lot.
+		ssettings.set( 'view', 'zoom', zoom, false );
+		viewer.setZoom( zoom );
+
+	}
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
-	viewer.setZoom( zoom );
 
 	controls = new Controls( viewer, renderer );
 

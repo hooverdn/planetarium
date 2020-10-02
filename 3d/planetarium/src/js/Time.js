@@ -206,8 +206,6 @@ Time.prototype.incrementTime = function () {
 
 let rate = ssettings.get( 'time', 'rate' );
 if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
-let zoom = ssettings.get( 'view', 'zoom' );
-if ( zoom > 5 ) ssettings.set( 'view', 'zoom', 5.0 );
 
 let time;
 if ( ssettings.get( 'time', 'realtime' ) ) {
