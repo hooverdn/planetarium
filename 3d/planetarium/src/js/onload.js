@@ -167,6 +167,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'os-planets', 'dragover', allowDrop );
 		addListenerById( 'os-equ-pos', 'dragover', allowDrop );
 
+		addListenerById( 'os-time', 'mousemove', dropEvent );
+		addListenerById( 'os-controls', 'mousemove', dropEvent );
+		addListenerById( 'os-planets', 'mousemove', dropEvent );
+		addListenerById( 'os-equ-pos', 'mousemove', dropEvent );
+
 		// What can be dragged - the whole of controls, but not what is
 		// inside it, as then we couldn't use the sliders.
 		addListenerById( 'controls', 'dragstart', drag );
