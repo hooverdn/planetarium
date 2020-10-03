@@ -1033,6 +1033,7 @@ function init2( window ) {
 		time.setUpdateInterval( 5000 / zoom );
 		Bands.bands.setZoom( zoom );
 		viewer.setZoom( zoom );
+		redrawPlanets();
 
 	} );
 	ssettings.addListener( 'decoration', 'lines', function ( linesOn ) {
