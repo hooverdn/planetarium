@@ -473,42 +473,11 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 	let useLine = true;
 	let extra = 1;
 
-	// if ( this.label.theta !== undefined ) {
+	if ( this.label.theta !== undefined ) {
 
-	// 	extra = 0;
+		extra = 0;
 
-	// 	this.setLine( this.label.theta );
-
-	// 	for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
-
-	// 		if ( shadows[ idx ] === this ) {
-
-	// 			useLine = false;
-
-	// 		} else {
-
-	// 			minDistance =
-	// 				Math.min(
-	// 					minDistance,
-	// 					this.distance( shadows[ idx ], zoom, minLimit, useLine )
-	// 				);
-
-	// 		}
-
-	// 	}
-
-	// }
-
-	let lastTheta = undefined;
-	//if ( this.label.theta === undefined || minDistance <= minLimit ) {
-
-	let theta = this.label.theta || 0;
-	let lastMinDistance = 0;
-
-	for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
-
-		minDistance = 1000000;
-		this.setLine( theta );
+		this.setLine( this.label.theta );
 
 		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
@@ -528,21 +497,52 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 		}
 
-		if ( minDistance > lastMinDistance && minDistance > minLimit ) {
+	}
 
-			lastTheta = theta;
-			lastMinDistance = minDistance;
+	let lastTheta = undefined;
+	if ( this.label.theta === undefined || minDistance <= minLimit ) {
+
+		let theta = this.label.theta || 0;
+		let lastMinDistance = 0;
+
+		for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
+
+			minDistance = 1000000;
+			this.setLine( theta );
+
+			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
+
+				if ( shadows[ idx ] === this ) {
+
+					useLine = false;
+
+				} else {
+
+					minDistance =
+						Math.min(
+							minDistance,
+							this.distance( shadows[ idx ], zoom, minLimit, useLine )
+						);
+
+				}
+
+			}
+
+			if ( minDistance > lastMinDistance && minDistance > minLimit ) {
+
+				lastTheta = theta;
+				lastMinDistance = minDistance;
+
+			}
 
 		}
 
+	} else {
+
+		// old theta was ok, just use it
+		lastTheta = this.label.theta;
+
 	}
-
-	// } else {
-
-	// 	// old theta was ok, just use it
-	// 	lastTheta = this.label.theta;
-
-	// }
 
 	this.label.setVisible( lastTheta !== undefined, ShadowStar.planetLabelGroup );
 	if ( lastTheta !== undefined ) {
