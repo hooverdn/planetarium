@@ -26,8 +26,15 @@ THREE = require( 'three' );
 let LineByLineReader = require('line-by-line');
 let lr = new LineByLineReader(process.argv[3]); // 'm2deimos.tab'
 
+function roundTo3( x ) {
+
+	return Math.round( x * 1000 ) / 1000;
+
+}
+
 function str( n ) {
 
+	n = roundTo3( n );
 	if ( n >= 0 ) return '' + n;
 	else return '- ' + ( - n );
 
@@ -65,7 +72,7 @@ lr.on('line', function (line) {
 
 	sph.phi = Math.PI / 2 - ( pieces[ 1 ] / 180 ) * Math.PI;
 	sph.theta = - ( pieces[ 2 ] / 180 ) * Math.PI;
-	sph.radius = pieces[ 3 ] / 6.2;  // Radius of Deimos in km.
+	sph.radius = pieces[ 3 ];
 
 	tmp.setFromSpherical( sph );
 

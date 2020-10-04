@@ -63,6 +63,7 @@ const roundTo4 = Utils.roundTo4;
 const raDeclDist = {};
 
 import {
+	AU,
 	planetObjects,
 	moonObjects,
 	j2000obliquity,
@@ -197,7 +198,7 @@ class DecoratedPlanet {
 		let sunbrightness =
 			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
 		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
-		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
+		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / ( 2.5 * sqrtZoom ) );
 		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		if ( DecoratedPlanet.homePlanet &&
@@ -287,8 +288,19 @@ class DecoratedPlanet {
 
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
-		this.mesh.scale.set( this.eqRadius1, this.polarRadius, this.eqRadius2 );
 
+		// The point of this is to have only one spherical geometry
+		// for all planets.  That isn't relevant if there is a model.
+		// There we just scale to the right units..
+		if ( ! this.hasModel ) {
+
+			this.mesh.scale.set( this.eqRadius1, this.polarRadius, this.eqRadius2 );
+
+		} else {
+
+			this.mesh.scale.set( unit / AU, unit / AU, unit / AU );
+
+		}
 		if ( this.ringMesh ) {
 
 			this.ringMesh.scale.set(
@@ -298,17 +310,6 @@ class DecoratedPlanet {
 			);
 
 		}
-
-	}
-
-	radiusAtLatitude( latitude ) {
-
-		// XXX need to involve longitude and both eqRadii.
-
-		let angle = latitude * Math.PI / 180;
-		let x = Math.cos( angle ) * this.polarRadius;
-		let y = Math.sin( angle ) * this.eqRadius;
-		return this.eqRadius * this.polarRadius / Math.sqrt( x * x + y * y );
 
 	}
 
@@ -639,6 +640,7 @@ class DecoratedPlanet {
 
 		} else if ( textureData.model ) {
 
+			this.hasModel = true;
 			let model = textureData.model;
 			geometry = new BufferGeometry();
 			geometry.setIndex( model.faces );
@@ -940,7 +942,7 @@ const textures = {
 		rotationDegrees: 0,
 	},
 	'Phobos': {
-		path: 'images/usgs/phoboscyl1.jpg', // USGS
+		path: 'images/usgs/phoboscyl1a.jpg', // USGS
 		rotationDegrees: 0,
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
@@ -949,7 +951,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
-		path: 'images/usgs/deimoscyl4a.jpg', // Philip Stooke
+		path: 'images/usgs/deimoscyl2a.jpg', // USGS
 		rotationDegrees: 0,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
@@ -1365,6 +1367,23 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
 }();
 
+DecoratedPlanet.prototype.radiusAtPosition = function () {
+
+	let tmp = new Vector3();
+	return function ( latitude, longitude ) {
+
+		let theta = longitude * Math.PI / 180;
+		let phi = Math.PI / 2 - latitude * Math.PI / 180;
+		tmp.set(
+			Math.sin( phi ) * Math.cos( theta ) * this.eqRadius1,
+			Math.sin( phi ) * Math.sin( theta ) * this.eqRadius2,
+			Math.cos( phi ) * this.polarRadius
+		);
+		return tmp.length();
+
+	};
+
+}();
 
 const loadedTextures = {};
 

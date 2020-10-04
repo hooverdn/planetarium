@@ -183,7 +183,7 @@ function init2( window ) {
 	);
 	scene.add( pointLight );
 	// for debugging
-	//let ambientLight = new THREE.AmbientLight( 0x404040 );
+	//const ambientLight = new THREE.AmbientLight( 0x404040 );
 	//scene.add( ambientLight );
 
 	// The solarSystem is in Earth's ecliptic plane because
