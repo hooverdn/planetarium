@@ -87,6 +87,30 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
+	// Prevent drag on onscreen controls from changing view direction.
+	function preventDragAllowSelect( ev ) {
+
+		if ( ev.buttons && ( ev.buttons & 1 ) ) {
+
+			// Default is to select text, so allow that.
+			//ev.preventDefault();
+			ev.stopPropagation();
+
+		}
+
+	}
+
+	function preventDrag( ev ) {
+
+		if ( ev.buttons && ( ev.buttons & 1 ) ) {
+
+			ev.preventDefault();
+			ev.stopPropagation();
+
+		}
+
+	}
+
 	function blurTarget( ev ) {
 
 		ev.target.blur();
@@ -167,10 +191,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'os-planets', 'dragover', allowDrop );
 		addListenerById( 'os-equ-pos', 'dragover', allowDrop );
 
-		addListenerById( 'os-time', 'mousemove', dropEvent );
-		addListenerById( 'os-controls', 'mousemove', dropEvent );
-		addListenerById( 'os-planets', 'mousemove', dropEvent );
-		addListenerById( 'os-equ-pos', 'mousemove', dropEvent );
+		addListenerById( 'os-time', 'mousemove', preventDragAllowSelect );
+		addListenerById( 'os-controls', 'mousemove', preventDrag );
+		addListenerById( 'os-planets', 'mousemove', preventDrag );
+		addListenerById( 'os-equ-pos', 'mousemove', preventDrag );
 
 		// What can be dragged - the whole of controls, but not what is
 		// inside it, as then we couldn't use the sliders.
