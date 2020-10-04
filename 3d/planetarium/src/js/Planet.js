@@ -528,6 +528,9 @@ let moonInfo = {
 		planet: 'mars',
 		name: 'Phobos',
 		diamKM: 10.2 * 2,
+		polarRadius: 10.0,
+		eqRadius1: 12.37,
+		eqRadius2: 15.0,
 		meanDistance: 227.9, // millions of km
 		color: 0xff0000,
 		epoch: e1950_01_01_00TT,
@@ -546,6 +549,9 @@ let moonInfo = {
 		planet: 'mars',
 		name: 'Deimos',
 		diamKM: 6.2 * 2,
+		polarRadius: 5.65,
+		eqRadius2: 8.1,
+		eqRadius1: 7,
 		meanDistance: 227.9, // millions of km
 		color: 0x00ff00,
 		epoch: e1950_01_01_00TT,
