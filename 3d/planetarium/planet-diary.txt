@@ -15030,3 +15030,287 @@ in degrees, where d is the number of days from the standard epoch
 
 See Davies. et al. (1996) for slight variations with precession.
 	                  
+Note:
+The 285.1618970 is the same as the n = 285.1618790 but with the 7 and
+9 near the end switched.  But this one is J2000 (that is JD 2451545.0)
+and thor other is Jan 1.0, 1950 TT.
+The 79.41 is new, but what is the reference direction?
+
+
+Sept 26/20
+
+Drag to change direction, press wheel to move in that direction?  Turn
+wheel to increase or reduce speed?
+
+And "trade places" change of planet.
+
+
+Sept 27/20
+
+Deimos model does not join smoothly where the two ends meet and there
+is a shadow there in certain light.
+
+
+    0.0000  305.0000    5.7727
+    0.0000  310.0000    5.9122  .14
+    0.0000  315.0000    6.0852  .17
+    0.0000  320.0000    6.2929  .21
+    0.0000  325.0000    6.5065  .21
+    0.0000  330.0000    6.6809  .18
+    0.0000  335.0000    6.8407  .16
+    0.0000  340.0000    6.9915  .16
+    0.0000  345.0000    7.1203  .13
+    0.0000  350.0000    7.2126  .09
+    0.0000  355.0000    7.3790  .16
+    0.0000  360.0000    7.5466  .17
+    0.0000    0.0000    7.5466
+    0.0000    5.0000    7.4505 -0.09
+    0.0000   10.0000    7.3721 -0.08
+    0.0000   15.0000    7.3207 -0.08
+    0.0000   20.0000    7.2802 -0.04
+    0.0000   25.0000    7.2301 -0.05
+    0.0000   30.0000    7.1538 -0.08
+    0.0000   35.0000    7.0437 -0.11 
+    0.0000   40.0000    6.9222 -0.08
+    0.0000   45.0000    6.8141 -0.11
+    0.0000   50.0000    6.7144 -0.10
+
+What if we just replaced x 0 and x 360 heights by the average of the
+adjacent numbers.
+
+
+Note that Phobos and Deimos are supposed to be reddish brouwn.
+
+Should project the 79.41 for Deimos at J2000 back to the epoch we are
+using for the orbit and see how it matches.
+There should e a way to compute the rotation that keeps rounding error
+down.
+
+The problem is that we have two versions of the border vertices and
+they have different normals.
+We need either to have just one version or to average the normals.
+This must also cause some sort of problem at the poles.
+
+Plan:
+Construct grid of indices first.
+Grid of heights?
+
+With uvs, does it average the uvs and sample at that point?  That
+would seem to explain what is happening.
+Or maybe it compresses the whole part of the texture between the three
+uvs and puts that on the triangle.
+
+
+Sept 29/20
+
+Options for selecting moons for home, view, track
+
+1. Still use a select box
+
+   a) Show only planets and home system moons.
+      - good for home
+	  - for view/track?  what about tracking earth-moon?
+   b) Show those moons that are big enough to be visoble.  Show
+      earth-moon when moon is visible.
+	  - need to update regularly.
+
+2. Use accordions similar to control panel
+   Issues:
+   - Do we want to displace other stuff when it expands?
+   - Showing current selection in a default position.
+
+Did the select box.
+
+Need to change application of local moonmag when we change planets.
+
+Planet not visible if too close to parent. done
+
+Decrease various mag at half rate of zoom?  Or a quarter?
+What about things like viewing earth and moon from afar?
+- did a trial version of this.
+
+
+Sept 30/20
+
+Get rid of radiusBoostFactor? x and color updates and albedo
+adjustment. x done
+
+Why is earth-moon visible from Neptune?  fixed.
+
+Putting back fine adjustment of label angles would make changes
+smoother, at least at lower time rates.
+
+Should we shrink stars depending on our distance from the Sun?
+- or increase sun mag from outer planets?
+
+Need to straighten out business about updating radius and color.
+Why do we need to do anything about color there? x done
+- cleaned out stuff we aren't using
+
+Are we really using albedo adjustment?  Only the sun has a plain color
+now.  Are we using it on planets with textures? - got rid of it and friends.
+
+Find radius above phobos or deimos (irregular moons) at our current
+point.
+Should be able to do that given original data and planet-local coords.
+Find face we are in.
+
+Stop drag on random onscreen buttons. x
+
+Planet view or track remains current even after it ceases to be
+visible.  But doesn't seem inmportant.
+
+--------------------
+
+For many stars.
+We need a group for each "region" - part of the sky + magnitude.
+We need to load a region with stars when it comes on screen, if not
+before.
+We need to release all its stars when it isn't on screen or maybe is
+no longer near the screen.
+
+87475 stars.  A good number!!
+
+
+Oct 1/20
+
+We need to assign vectors incrementally.  
+Would it be good to have a database and fetch stars ordered by
+magnitude?
+- For each star, we could fetch nearby stars that way to
+  compute vectors.
+- Fetch stars that would be visible or near when on
+  zoom/window/view/location change.
+
+Tracking jupiter while on mars changes view on reload. x
+Fixed - don't need to adjust tracked planet position in initial zoom
+set.  But what about if we adjusted the zoom down?
+
+But load seems to take too long now. x fix by using no callbacks when
+setting zoom there.
+
+Is the zoom callback too expensive or does it contain some loop?
+
+Oct 2/20
+
+Cleanup about color and scaling.
+Remove albedo adj, and color update as only Sun has a color.
+Remove radius boost for inner planets (currently unused).
+
+I think planet mag needs to be gone by about zoom 200. - trying that
+
+Zoom adustment is making view rotate as we zoom.
+It happens if we look at Earth and track Earth-Moon.
+Strange, but not very important.
+
+Zoom adj needs to trigger mag adjustment. x done
+- now calls redrawPlanets.
+- helps with "gone by zoom 200".
+
+
+There is a seam visible at the poles of phobos.
+Is phobos too big?  No, our radii were being used to scale.  Should we
+just *not* scale?
+
+
+Time seems to move only backward when using onscreen constrols.
+- because or our event dropping
+- drop only if mouse down?
+- x fixed
+Direction markings are never on.
+- unit where it shouldn't be. x fixed
+
+
+Oct 3/20
+
+What to do about Phobos?
+Round any +- 179
+
+1. Do over into lat, long, radius
+2. round all >= 179.9, =< - 179.9 to +- 180 and duplicate.  I suppose those
+   can go at the end.
+3. Go through faces and if use duplicates if needed to make all the
+   same sign.
+   - will this suffice to rreplace all faces of mixed sign?
+   - will this use all the duplicates - check.
+
+
+M1 PHOBOS SHAPE MODEL
+Numerical shape model of M1 Phobos, derived           
+from Viking orbiter images with some checks with Mariner 9 and
+Phobos 2 data.  The model has uncertainties of a few hundred meters
+in places, especially between 35 and 190 degrees longitude.  This
+shape model consists of a grid with points every 2 degrees in
+latitude and longitude, with a radius in km associated with each
+point.  The model is written with both 0 and 360 longitude entries.
+Coordinates are planetocentric.  Generation is described in Thomas
+(1993).
+
+Phobos rotates synchronously with its orbital period, with libration
+of about 1 degree.  Spin pole: RA=317.68, Dec= 52.90  J2000 in degrees.
+Prime meridian W = 35.06 + 1128.8445850d   in degrees, where d is the
+number of days from the standard epoch (JD 2451545.0).
+
+See Davies, et al. (1996) for slight variations with precession;
+Duxbury and Callahan (1989) for libration.
+
+
+What if for altitude I just made it max of surface and overall
+radius x alt.  That would avoidthe getting closer and farther stuff,
+esp for phobos where it seems weird. x fixed
+
+
+Oct 4/20
+
+When zooming down by drag there is always a bump up at the end.
+Or by turning the wheel.  (only apparent).
+
+Also do more accurate rotation rates.
+
+New phobos models gets a sphincter at poles, like deimos.
+Fix or try reducing size of the other?
+Seems minor and only at SP.
+
+----------------
+Use simple phobos model.
+For it and deimos keep only 3 decimals and don't divide out radius.
+Speed ou phase-out of planet mag.
+Remove radius scaling for planets with models and just convert to
+*units*.
+Change images used for phobos and deimos.
+Compute radius at position (lat, long) using all three radii of a planet.
+To compute camera altitude, use radiusAtPosition as a minimum and
+otherwise multiply by plain radius.
+Remove unit when positioning direction text - apparently didn't
+belong.
+
+Is it right to be using gmst hours for rotation?  Or should I use just
+24 hr per julian day or just julian days?
+Basically, what does our ritation rate mean?
+The time *should* be sidereal day.
+
+Need to directly compute asynchronous orbits
+- Turn planet so a certain (local)  vector points to center of parent.
+
+Actually, turn so a given vector is orthogonal to vector from center
+of moon to center of planet.
+And axis of planet.
+
+What vector?  Seems like it should be orthog to pole and plane of
+orbit, but plane of orbit is hard.  Should it be plane of our orbit
+around planet or of planet around sun or some combination?
+
+
+-------------------------------------------
+
+Oct 5/20
+
+Decorated planet
+- Should we have two layers, one with all the groups, one with the
+  meshes?  Can we?
+
+- Do we need the functions with an arbitrary time rather than now?
+  If we do, how do we get synchronous rotation for an arbitrary time?
+
+Why is a double update necessary to get synchronous rotation right?
+

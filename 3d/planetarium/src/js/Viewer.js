@@ -179,7 +179,7 @@ class Viewer {
 	saveHomePlanetRotation() {
 
 		this.homePlanetRotation =
-			DecoratedPlanet.homePlanet.getRotationDegrees( time.currentTime );
+			DecoratedPlanet.homePlanet.getRotationDegrees();
 		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
 
 		return this.homePlanetRotation;

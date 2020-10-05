@@ -130,7 +130,10 @@ class DecoratedPlanet {
 	getRotationDegrees( unixtime ) {
 
 		unixtime = unixtime === undefined ? time.currentTime : unixtime;
-		return this.planet.getRotationDegrees( unixtime );
+		const degrees = this.planet.getRotationDegrees( unixtime );
+		return degrees === 'synchronous' ?
+			this.getSynchronousRotationDegrees( unixtime ) :
+			degrees;
 
 	}
 
@@ -341,6 +344,10 @@ class DecoratedPlanet {
 		for ( let planetName in planets ) {
 
 			planets[ planetName ].updatePositionAndRotation( unixtime );
+			// For some reason it is necessary to update a moon's positon
+			// twice to get synchronous rotation to work.
+			if ( planetName === 'earth' )
+				planets.moon.updatePositionAndRotation( unixtime );
 
 		}
 
@@ -902,7 +909,7 @@ const textures = {
 		shinebackFF: '4000.0',
 	},
 	'Moon': {
-		path: 'images/usgs/moonmap.jpg', // NRL
+		path: 'images/usgs/moonmap1.jpg', // NRL
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
@@ -1105,6 +1112,36 @@ const textures = {
 	// 	//albedoAdj: 0.3,
 	// },
 };
+
+DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
+
+	const vtrToParent = new Vector3();
+
+	return function ( unixtime ) {
+
+		// HACK: if this planet doesn't have a parent, it must be the Moon.
+		const parentPlanet =
+			  this.planet.planet ? planets[ this.planet.planet ] : planets.earth;
+
+		// need versions of the following that have a time
+		parentPlanet.getWorldPosition( vtrToParent );
+		this.posGroup.updateWorldMatrix( true );
+		this.posGroup.worldToLocal( vtrToParent );
+
+		// project on equatorial plane; must be near it, so this won't yield a 0 vector
+		vtrToParent.y = 0;
+
+		let degrees =
+			Geometry.signedAngle( Utils.xaxis, vtrToParent, Utils.yaxis ) * 180 / Math.PI +
+			this.planet.rotationAtEpoch;
+		degrees = - degrees;
+		degrees = degrees < 0 ? degrees + 360 : ( degrees >= 360 ? degrees - 360 : degrees );
+
+		return degrees;
+
+	};
+
+}();
 
 
 /**

@@ -98,7 +98,7 @@ const earth_keplerEclipticCoords = function () {
 
 class Planet {
 
-	constructor( planetInfoItem	) {
+	constructor( planetInfoItem ) {
 
 		Object.assign( this, planetInfoItem );
 		this.radius = this.diamKM / ( 2 * AU );
@@ -265,17 +265,15 @@ class Planet {
 
 	getRotationDegrees( unixtime ) {
 
-		if ( this.rotationRate !== undefined ) {
+		if ( this.rotationRate === undefined ) return 0;
 
-			const nj = julianDaysSinceEpoch( unixtime, this.epoch );
-			const gmstHours = 24.06570982441908 * nj;
+		if ( this.rotationRate === 'synchronous' ) return 'synchronous';
 
-			return ( gmstHours * this.rotationRate +
-							this.rotationAtEpoch ) % 360;
+		const nj = julianDaysSinceEpoch( unixtime, this.epoch );
+		const gmstHours = 24.06570982441908 * nj;
 
-		}
-
-		return 0;
+		return ( gmstHours * this.rotationRate +
+				 this.rotationAtEpoch ) % 360;
 
 	}
 
@@ -503,8 +501,8 @@ const planetInfo = {
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
 		// added empirical correction term because I can't get actual
 		// synchronous rotation to work
-		rotationRate: 360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
-		rotationAtEpoch: 210,
+		rotationRate: 'synchronous', //360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
+		rotationAtEpoch: 0,
 	},
 	earth_moon: { // barycenter
 		pseudoplanet: true,
@@ -542,8 +540,8 @@ let moonInfo = {
 		oMega_0: 207.784, oMega_dot: 36000 / 2.2617,
 		refPlane: { ra: 317.671, decl: 52.893 },
 		celestialPole: { ra: 317.671, decl: 52.893 },
-		rotationRate: 15 / 0.3189, // synchronous
-		rotationAtEpoch: 355,
+		rotationRate: 'synchronous', //1128.8447569 / 24, // synchronous
+		rotationAtEpoch: 270,
 	},
 	deimos: {
 		planet: 'mars',
@@ -563,8 +561,8 @@ let moonInfo = {
 		oMega_0: 24.525, oMega_dot: 36000 / 54.5367,
 		refPlane: { ra: 316.657, decl: 53.529 },
 		celestialPole: { ra: 317.671, decl: 52.893 },
-		rotationRate: 15 / 1.2624, // synchronous
-		rotationAtEpoch: 160, //- 19.41,
+		rotationRate: 'synchronous', //285.1618790 / 24, // synchronous
+		rotationAtEpoch: 270, //- 19.41,
 	},
 	io: {
 		planet: 'jupiter',
@@ -581,8 +579,8 @@ let moonInfo = {
 		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		celestialPole: { ra: 268.057, decl: 64.495 },
-		rotationRate: 15000 / 1769, // synchronous
-		rotationAtEpoch: 0,
+		rotationRate: 'synchronous', //203.4889583 / 24, // synchronous
+		rotationAtEpoch: 270,
 	},
 	europa: {
 		planet: 'jupiter',
@@ -599,7 +597,7 @@ let moonInfo = {
 		oMega_0: 219.106, oMega_dot: 36000000 / 30184,
 		refPlane: { ra: 268.084, decl: 64.506 },
 		celestialPole: { ra: 268.084, decl: 64.506 },
-		rotationRate: 15000 / 3551, // synchronous
+		rotationRate: 'synchronous', //101.3747242 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	ganymede: {
@@ -617,7 +615,7 @@ let moonInfo = {
 		oMega_0: 63.552, oMega_dot: 36000000 / 132654,
 		refPlane: { ra: 268.168, decl: 64.543 },
 		celestialPole: { ra: 268.168, decl: 64.543 },
-		rotationRate: 15000 / 7155, // synchronous
+		rotationRate: 'synchronous', //50.3176072 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	callisto: {
@@ -635,7 +633,7 @@ let moonInfo = {
 		oMega_0: 298.848, oMega_dot: 36000000 / 338820,
 		refPlane: { ra: 268.639, decl: 64.749 },
 		celestialPole: { ra: 268.639, decl: 64.749 },
-		rotationRate: 1500 / 1669, // synchronous
+		rotationRate: 'synchronous', //21.5710728 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	// amalthea: {
@@ -653,7 +651,7 @@ let moonInfo = {
 	// 	oMega_0: 108.946, oMega_dot: 36000000 / 393,
 	// 	refPlane: { ra: 268.057, decl: 64.495 },
 	// 	celestialPole: { ra: 268.639, decl: 64.749 },
-	// 	rotationRate: 15000 / 498, // synchronous
+	// 	rotationRate: 'synchronous', //15000 / 498, // synchronous
 	// 	rotationAtEpoch: 0,
 	// },
 	titan: {
@@ -671,7 +669,7 @@ let moonInfo = {
 		oMega_0: 28.060, oMega_dot: 36000 / 704.60,
 		refPlane: { ra: 36.214, decl: 83.949 },
 		celestialPole: { ra: 36.214, decl: 83.949 },
-		rotationRate: 1500 / 1595, // synchronous
+		rotationRate: 'synchronous', //22.5769756 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	rhea: {
@@ -692,7 +690,7 @@ let moonInfo = {
 		oMega_0: 351.042, oMega_dot: 36000 / 35.832,
 		refPlane: { ra: 40.328, decl: 83.559 },
 		celestialPole: { ra: 40.328, decl: 83.559 },
-		rotationRate: 15000 / 4518, // synchronous
+		rotationRate: 'synchronous', //79.6900459 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	dione: {
@@ -713,7 +711,7 @@ let moonInfo = {
 		oMega_0: 259.842, oMega_dot: 36000 / 4.982,
 		refPlane: { ra: 40.578, decl: 83.537 },
 		celestialPole: { ra: 40.578, decl: 83.537 },
-		rotationRate: 15000 / 1888, // synchronous
+		rotationRate: 'synchronous', //190.6979109 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	tethys: {
@@ -734,7 +732,7 @@ let moonInfo = {
 		oMega_0: 290.415, oMega_dot: 36000 / 11.709,
 		refPlane: { ra: 40.544, decl: 83.540 },
 		celestialPole: { ra: 40.544, decl: 83.540 },
-		rotationRate: 15000 / 2737, // synchronous
+		rotationRate: 'synchronous', //131.5349307 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	iapetus: {
@@ -754,7 +752,7 @@ let moonInfo = {
 		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
 		refPlane: { ra: 284.715, decl: 78.749 },
 		celestialPole: { ra: 284.715, decl: 78.749 },
-		rotationRate: 1500 / 7933, // synchronous
+		rotationRate: 'synchronous', //4.5379416 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	enceladus: {
@@ -775,7 +773,7 @@ let moonInfo = {
 		oMega_0: 342.507, oMega_dot: 3600000 / 2360,
 		refPlane: { ra: 40.586, decl: 83.536 },
 		celestialPole: { ra: 40.586, decl: 83.536 },
-		rotationRate: 1500 / 137, // synchronous
+		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	miranda: {
@@ -796,7 +794,7 @@ let moonInfo = {
 		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
 		// refPlane: { ra: 284.715, decl: 78.749 }, // Uranus's equatorial plane
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
-		rotationRate: 15000 / 1413, // synchronous
+		rotationRate: 'synchronous', //254.6906576 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	ariel: {
@@ -816,7 +814,7 @@ let moonInfo = {
 		obar_0: 115.349, obar_dot: 36000000 / 28788,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
-		rotationRate: 15000 / 2520, // synchronous
+		rotationRate: 'synchronous', //142.8356579 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	umbriel: {
@@ -833,7 +831,7 @@ let moonInfo = {
 		obar_0: 84.709, obar_dot: 36000000 / 63146,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
-		rotationRate: 15000 / 4144, // synchronous
+		rotationRate: 'synchronous', //86.8688879 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	titania: {
@@ -850,7 +848,7 @@ let moonInfo = {
 		obar_0: 284.400, obar_dot: 36000000 / 161525,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
-		rotationRate: 15000 / 8706, // synchronous
+		rotationRate: 'synchronous', //41.3514246 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	oberon: {
@@ -867,7 +865,7 @@ let moonInfo = {
 		obar_0: 104.400, obar_dot: 36000000 / 161520,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
-		rotationRate: 15000 / 13460, // synchronous
+		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
 	triton: {
@@ -885,7 +883,7 @@ let moonInfo = {
 		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
 		refPlane: { ra: 299.456, decl: 43.414 },
 		celestialPole: { ra: 299.456, decl: 43.414 },
-		rotationRate: - 15000 / 5877, // synchronous, backwards
+		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
 	// proteus: {
@@ -903,7 +901,7 @@ let moonInfo = {
 	// 	oMega_0: 315.131, oMega_dot: 36000000 / 12727,
 	// 	refPlane: { ra: 299.456, decl: 43.414 },
 	// 	celestialPole: { ra: 299.406, decl: 42.432 },
-	// 	rotationRate: 15000 / 1122, // synchronous, backwards
+	// 	rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
 	// 	rotationAtEpoch: 0,
 	// },
 };
@@ -985,7 +983,6 @@ function moon_getPosition( unixtime, pos ) {
 	return pos;
 
 }
-
 
 export {
 	AU,
