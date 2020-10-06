@@ -262,7 +262,7 @@ class DecoratedPlanet {
 
 			default:
 
-				let mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
+				var mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
 					1.0 :
 					( this.inSystem( DecoratedPlanet.homePlanet ) ?
 					  localsystemmag : planetmag );
@@ -287,8 +287,6 @@ class DecoratedPlanet {
 
 		}
 
-
-
 		// I thought of scaling the group instead of the mesh, but
 		// then the camera does not see the stars.
 
@@ -301,7 +299,7 @@ class DecoratedPlanet {
 
 		} else {
 
-			this.mesh.scale.set( unit / AU, unit / AU, unit / AU );
+			this.mesh.scale.set( mag * unit / AU, mag * unit / AU, mag * unit / AU );
 
 		}
 		if ( this.ringMesh ) {
