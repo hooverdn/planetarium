@@ -31,7 +31,7 @@ import {
 	distance,
 	unit,
 } from './StarBase.js';
-
+import StarData from './StarData';
 import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
 import { constellations } from './constellations.js';
@@ -46,7 +46,17 @@ class Star {
 
 		if ( values ) {
 
-			Object.assign( this, values );
+			this.longitude = values[ StarData.ra ];
+			this.latitude = values[ StarData.dec ];
+			this.magnitude = values[ StarData.mag ];
+			this.letter = StarData.getCommonId( values );
+			this.constell = values[ StarData.constell ];
+			this.desigNo = values[ StarData.flamsteed ];
+			this.bsNo = values[ StarData.hr ];
+			this.b_v = values[ StarData.b_v ];
+			this.main = values[ StarData.main ];
+
+			//Object.assign( this, values );
 
 			if ( this.magnitude ) {
 

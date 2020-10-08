@@ -55,7 +55,7 @@ class LabeledStar extends DecoratedStar {
 		this.normal.normalize();
 
 		let shortName = this.getShortName() || letter;
-		this.label = new StarLabel( colorCode, shortName, starData.label );
+		this.label = new StarLabel( colorCode, shortName, starData );
 
 		this.name = this.getLongName();
 
@@ -252,8 +252,8 @@ class LabeledStar extends DecoratedStar {
 				baseBrightness,
 				baseRadius
 			);
-			star.stardata = allStars[ idx ];
-			star.index = idx;
+			//star.stardata = allStars[ idx ];
+			//star.index = idx;
 			allStars[ idx ] = star;
 
 			//if ( star.getBrightness() >= .01 ) {

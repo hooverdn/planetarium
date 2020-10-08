@@ -38,6 +38,7 @@ import { ssettings, } from './SSettings.js';
 import Text from './Text.js';
 import Geometry from './Geometry.js';
 import { distance } from './Star.js';
+import StarData from './StarData.js';
 
 let log2 = Math.log2;
 if ( ! log2 ) {
@@ -349,7 +350,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 class StarLabel {
 
 	constructor(
-		colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
+		colorIndex, label, starData, fontSize, opacity, split, fontInfo ) {
 
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
@@ -362,19 +363,18 @@ class StarLabel {
 		this.orthogVtr = new Vector3();
 		this.normal = new Vector3();
 
-		if ( labelData ) {
+		if ( starData ) {
 
-			if ( labelData.vtr ) {
+			let vtr = starData[ StarData.vtr ];
+			if ( vtr ) {
 
-				this.vtr.copy( labelData.vtr );
-				// labelData.orthogVtr is just an object, not a Vector3.
-				this.orthogVtr.copy( labelData.orthogVtr );
+				let orthogVtr = starData[ StarData.orthogVtr ];
 
-				this.minZoom = labelData.minZoom * 1.00;
+				// vtr and orthogVtr are arrays
+				this.vtr.set( vtr[ 0 ], vtr[ 1 ], vtr[ 2 ] );
+				this.orthogVtr.set( orthogVtr[ 0 ], orthogVtr[ 1 ], orthogVtr[ 2 ] );
 
-			} else {
-
-				this.angle = labelData.angle;
+				this.minZoom = starData[ StarData.minZoom ];
 
 			}
 
@@ -463,86 +463,6 @@ class StarLabel {
 
 	}
 
-
-	/**
-	 *  For it to be "global" maybe we should use world positions.
-	 */
-	getGlobalRectangle( p1, p2, p3, p4 ) {
-
-		let mesh = this.labelMesh;
-		let center = mesh.position;
-
-		let tmp1 = new Vector3()
-			.copy( this.vtr ).multiplyScalar( mesh.width / 2 );
-		let tmp2 = new Vector3()
-			.copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
-		p1.addVectors( tmp1, tmp2 );
-		p1.add( center );
-		this.labelMesh.localToWorld( p1 );
-
-		tmp2.multiplyScalar( - 1 );
-		p2.addVectors( tmp1, tmp2 );
-		p2.add( center );
-		this.labelMesh.localToWorld( p2 );
-
-		tmp1.multiplyScalar( - 1 );
-		p3.addVectors( tmp1, tmp2 );
-		p3.add( center );
-		this.labelMesh.localToWorld( p2 );
-
-		tmp2.multiplyScalar( - 1 );
-		p4.addVectors( tmp1, tmp2 );
-		p4.add( center );
-		this.labelMesh.localToWorld( p4 );
-
-	}
-
-	intersectsRectangularLabel( rectLabel ) {
-
-		let mesh = this.labelMesh;
-		let center = rectLabel.labelMesh.position;
-		let radius = rectLabel.labelMesh.radius;
-
-		let dsq = mesh.position.distanceToSquared( center );
-		let sumOfRadiiSq = ( mesh.radius + radius ) * ( mesh.radius + radius );
-
-		if ( dsq > sumOfRadiiSq ) return false;
-
-
-		if ( this.isCircle ) {
-
-			return rectLabel.intersectsDisk( mesh.position, mesh.radius );
-
-		} else {
-
-			let p1 = new Vector3();
-			let p2 = new Vector3();
-			let p3 = new Vector3();
-			let p4 = new Vector3();
-			rectLabel.getGlobalRectangle( p1, p2, p3, p4 );
-
-			let q1 = new Vector2();
-			let q2 = new Vector2();
-			let q3 = new Vector2();
-			let q4 = new Vector2();
-
-			this.localizeVector( p1, q1 );
-			this.localizeVector( p2, q2 );
-			this.localizeVector( p3, q3 );
-			this.localizeVector( p4, q4 );
-
-			let r1 = new Vector2();
-			let r2 = new Vector2();
-			let r3 = new Vector2();
-			let r4 = new Vector2();
-			this.getLocalRectangle( r1, r2, r3, r4 );
-
-			return Geometry.rectanglesIntersect( [ q1, q2, q3, q4 ],
-												 [ r1, r2, r3, r4 ] );
-
-		}
-
-	}
 
 	isVisible() {
 
@@ -746,6 +666,96 @@ StarLabel.prototype.intersectsDisk = function () {
 								 v3tmp.dot( this.orthogVtr ) );
 
 			return Geometry.circleIntersectsRectangle( c, radius, p1, p2, p3, p4 );
+
+		}
+
+	};
+
+}();
+
+
+/**
+ *  For it to be "global" maybe we should use world positions.
+ */
+StarLabel.prototype.getGlobalRectangle = function () {
+
+	let tmp1 = new Vector3();
+	let tmp2 = new Vector3();
+
+	return function ( p1, p2, p3, p4 ) {
+
+		let mesh = this.labelMesh;
+		let center = mesh.position;
+
+		tmp1.copy( this.vtr ).multiplyScalar( mesh.width / 2 );
+		tmp2.copy( this.orthogVtr ).multiplyScalar( mesh.height / 2 );
+		p1.addVectors( tmp1, tmp2 );
+		p1.add( center );
+		this.labelMesh.localToWorld( p1 );
+
+		tmp2.multiplyScalar( - 1 );
+		p2.addVectors( tmp1, tmp2 );
+		p2.add( center );
+		this.labelMesh.localToWorld( p2 );
+
+		tmp1.multiplyScalar( - 1 );
+		p3.addVectors( tmp1, tmp2 );
+		p3.add( center );
+		this.labelMesh.localToWorld( p2 );
+
+		tmp2.multiplyScalar( - 1 );
+		p4.addVectors( tmp1, tmp2 );
+		p4.add( center );
+		this.labelMesh.localToWorld( p4 );
+
+	};
+
+}();
+
+StarLabel.prototype.intersectsRectangularLabel = function () {
+
+	let p1 = new Vector3();
+	let p2 = new Vector3();
+	let p3 = new Vector3();
+	let p4 = new Vector3();
+	let q1 = new Vector2();
+	let q2 = new Vector2();
+	let q3 = new Vector2();
+	let q4 = new Vector2();
+	let r1 = new Vector2();
+	let r2 = new Vector2();
+	let r3 = new Vector2();
+	let r4 = new Vector2();
+
+	return function ( rectLabel ) {
+
+		let mesh = this.labelMesh;
+		let center = rectLabel.labelMesh.position;
+		let radius = rectLabel.labelMesh.radius;
+
+		let dsq = mesh.position.distanceToSquared( center );
+		let sumOfRadiiSq = ( mesh.radius + radius ) * ( mesh.radius + radius );
+
+		if ( dsq > sumOfRadiiSq ) return false;
+
+
+		if ( this.isCircle ) {
+
+			return rectLabel.intersectsDisk( mesh.position, mesh.radius );
+
+		} else {
+
+			rectLabel.getGlobalRectangle( p1, p2, p3, p4 );
+
+			this.localizeVector( p1, q1 );
+			this.localizeVector( p2, q2 );
+			this.localizeVector( p3, q3 );
+			this.localizeVector( p4, q4 );
+
+			this.getLocalRectangle( r1, r2, r3, r4 );
+
+			return Geometry.rectanglesIntersect( [ q1, q2, q3, q4 ],
+												 [ r1, r2, r3, r4 ] );
 
 		}
 

@@ -81,14 +81,14 @@ class DecoratedStar extends Star {
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
 		let sqrtZoom = Math.sqrt( zoom );
 		baseBrightness =
-			Math.max( 1, ( baseBrightness || ssettings.get( 'stars', 'starbrightness' ) ) / zoom );
+			( baseBrightness || ssettings.get( 'stars', 'starbrightness' ) ) / zoom;
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
 		const color = this.getColor( colorLevel, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
-		brightness *= baseBrightness * zoom * sqrtZoom / intrinsicBrightness;
+		brightness *= baseBrightness * zoom * ( Math.log( Math.E + zoom ) ) / intrinsicBrightness;
 
 		// zoom doesn't increase radius until brightness goes over 1.0
 		let radius = baseRadius / zoom;

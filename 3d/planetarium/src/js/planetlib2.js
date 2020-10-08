@@ -1,3 +1,4 @@
+export { default as StarData } from './StarData.js';
 export { default as LabeledStar } from './LabeledStar.js';
 export { default as StarLabel } from './StarLabel.js';
 export { default as LabelManager } from './LabelManager.js';
