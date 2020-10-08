@@ -49,7 +49,17 @@ fs.mkdirs( destDir, function ( err ) {
 								   'uranusringcolour.jpg', 'uranusringtrans.gif',
 								   'neptunemap.jpg', 'canismajor.png',
 								   'dogtooth-55-50.png' ],
-		'3d/planetarium/videos': [ 
+		'3d/planetarium/images/usgs': [
+			'venuscyl4.jpg', 'moonmap1.jpg',
+			'phoboscyl1a.jpg', 'deimoscyl2a.jpg',
+			'IoColor.jpg', 'ganymedecyl2.jpg', 'europacyl2.jpg', 'callistocyl2.jpg',
+			'titancyl-yellow.jpg', 'rhea_PIA12803.jpg', 'dione-PIA12814.jpg',
+			'tethyscyl1.jpg', 'iapetuscyl2.jpg', 'enceladuscyl2.jpg',
+			'mirandacyl1a.jpg', 'arielcyl1a.jpg', 'umbrielcyl1a.jpg',
+			'titaniacyl1a.jpg', 'oberoncyl1a.jpg',
+			'tritoncyl1b.jpg',
+		],
+		'3d/planetarium/videos': [
 			'three-tours.mp4',
 			'three-tours.webm',
 			'mercury-settings.png',
