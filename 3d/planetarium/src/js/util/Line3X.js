@@ -32,7 +32,7 @@ class Line3X extends Line3 {
 
 	constructor( start, end ) {
 
-		super( start, end );
+		super( start || new Vector3(), end || new Vector3() );
 
 	}
 

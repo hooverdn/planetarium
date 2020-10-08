@@ -258,6 +258,11 @@ class Geometry {
 	 */
 	static signedAngle( u, v, normal ) {
 
+		// Degenerate case, angle indeterminate.
+		if ( ( u.x === 0 && u.y === 0 && u.z === 0 ) ||
+			 ( v.x === 0 && v.y === 0 && v.z === 0 ) )
+			return 0;
+
 		let theta = u.angleTo( v );
 		v3tmp1.crossVectors( u, v );
 

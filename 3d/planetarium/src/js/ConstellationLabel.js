@@ -113,7 +113,7 @@ ConstellationLabel.prototype.getAxis = function () {
 
 	const pos = new Vector3();
 
-	return function ( line ) {
+	return function ( zoom, line ) {
 
 		if ( this.vtr.equals( Utils.origin ) ) {
 
