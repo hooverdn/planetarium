@@ -145,16 +145,49 @@ for ( let constell in constellations ) {
 
 }
 
+function quote( str ) {
+
+	if ( str === undefined ) return undefined;
+
+	return '\'' + str + '\'';
+
+}
+
 let writer = fs.createWriteStream( process.argv[ 2 ] );
 
 writer.write( 'let constellations =\n' );
 writer.write( JSON.stringify( constellations, undefined, '\t' ) );
 writer.write( ';\n\n' );
-writer.write( 'let allStars =\n' );
-writer.write( JSON.stringify( allStars2, undefined, '\t' ) );
-writer.write( ';\n\n' );
-writer.write( ';\n\n' );
-	
+writer.write( 'let allStars = [\n' );
+for ( let idx = 0; idx < allStars2.length; idx ++ ) {
+
+	let star = allStars2[ idx ];
+	let str = '\t[ ' +
+		star[ StarData.hr ] + ', ' +
+		star[ StarData.flamsteed ] + ', ' +
+		quote( star[ StarData.bayer ] ) + ', ' +
+		star[ StarData.superscript ] + ', ' +
+		quote( star[ StarData.otherName ] ) + ', ' +
+		quote( star[ StarData.constell ] )  + ', ' +
+		quote( star[ StarData.variableStarName ] ) + ', ' +
+		star[ StarData.ra ] + ', ' +
+		star[ StarData.dec ] + ', ' +
+		star[ StarData.mag ] + ', ' +
+		star[ StarData.b_v ] + ', ' +
+		star[ StarData.main ] + ', ' +
+		'[ ' + star[ StarData.vtr ] + ' ], ' +
+		'[ ' + star[ StarData.orthogVtr ] + ' ], ' +
+		star[ StarData.minZoom ] +
+		' ],\n';
+
+	str = str.split( 'undefined' ).join( '' );
+	str = str.split( 'null' ).join( '' );
+
+	writer.write( str );
+
+}
+writer.write( '];\n\n' );
+
 writer.write( 'export { constellations, allStars };\n' );
 
 writer.end( '' );
