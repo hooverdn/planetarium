@@ -674,7 +674,7 @@ LabeledStar.getStarsNearRay = function () {
 			let star = allStars[ idx ];
 			if ( //star.getBrightness() > .01 &&
 				ray.distanceSqToPoint( star.getPosition( pos ) )
-					< zoom * ( star.getRadius() + tol ) ) {
+					< star.getRadius() + tol ) {
 
 				starsNearRay.push( star );
 
