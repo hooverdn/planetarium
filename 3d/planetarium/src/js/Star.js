@@ -276,7 +276,7 @@ Star.prototype.starNames = {
 		alpha: 'Canopus',
 	},
 	Cen: {
-		alpha: 'Rigil Kentaurus',
+		'alpha^1': 'Rigil Kentaurus',
 	},
 	Cep: {
 		alpha: 'Alderamin',
@@ -291,7 +291,7 @@ Star.prototype.starNames = {
 	Cru: {
 		alpha: 'Acrux',
 		beta: 'Mimosa',
-		gamma: 'Gacrux',
+		'gamma^1': 'Gacrux',
 	},
 	Cyg: {
 		alpha: 'Deneb',
@@ -328,9 +328,9 @@ Star.prototype.starNames = {
 		alpha: 'Betelgeuse',
 		beta: 'Rigel',
 		gamma: 'Bellatrix',
-		delta: 'Mintaka',
+		'delta^1': 'Mintaka',
 		epsilon: 'Alnilam',
-		zeta: 'Alnitak',
+		'zeta^1': 'Alnitak',
 	},
 	Peg: {
 		alpha: 'Markab',
@@ -420,7 +420,7 @@ Star.wellKnownStarNames = {
 		alpha: 'Canopus',
 	},
 	Cen: {
-		alpha: 'Rigil Kentaurus',
+		'alpha^1': 'Rigil Kentaurus',
 	},
 	Cet: {
 		omicron: 'Mira',

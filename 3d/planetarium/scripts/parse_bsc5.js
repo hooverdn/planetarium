@@ -121,7 +121,9 @@ let parseLine = function(line) {
 	// We are currently using those as "letter" but a separate one might be better.
 	starData += ', ';  // placeholder
 
-	starData += parseRA( line ) + ', ';
+	let ra = parseRA( line );
+	if ( isNaN( ra ) ) return undefined;
+	starData += ra + ', ';
 	starData += parseDec( line ) + ', ';
 	starData += line.substring( 102, 107) + ', '; // magnitude
 	starData += line.substring( 109, 114 ) + ' ],' // B - V.
@@ -170,20 +172,6 @@ let roundTo4 = function( x ) {
 
 }
 
-let processStarData = function(star) {
-    let stardatum = {};
-    stardatum.longitude = roundTo4(parseRtAscen(star.rtAscen));
-    stardatum.latitude = roundTo4(parseDecl(star.decl));
-    stardatum.magnitude = roundTo4(parseMagnitude(star.v));
-    stardatum.b_v = roundTo4(parseB_V(star.b_v));
-    if (star.letter) stardatum.letter = star.letter;
-    stardatum.constell = star.constell;
-    stardatum.desigNo = star.desigNo;
-    stardatum.bsNo = star.bsNo;
-
-    return stardatum;
-};
-
 lr.on('error', function (err) {
 	// 'err' contains error object
     console.error( JSON.stringify( err ) );
@@ -193,7 +181,11 @@ lr.on('line', function (line) {
 
     if ( line.startsWith( '//' ) ) return; // commented out
 
-    console.log( parseLine(line) );
+	// ParseLine should return undefined if it represents a
+	// "nonnormal" star that we can't represent.
+	let starDatum = parseLine(line);
+	if ( starDatum )
+		console.log( parseLine(line) );
 
 });
 

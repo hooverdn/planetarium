@@ -206,7 +206,7 @@ const constellations = {
 		   color: 1,
            labelPos: [ { latitude: -62.5, longitude: 197 } ],
            explan: 'Cross',
-		   main: [ 'alpha^1', 'beta', 'gamma', 'delta'],
+		   main: [ 'alpha^1', 'beta', 'gamma^1', 'delta'],
            neighbors: [ 'Cen', 'Mus', 'Vel' ] },
     Cyg: { abbr: 'Cyg', nom: 'Cygnus', gen: 'Cygni',
 		   color: 1,
@@ -362,8 +362,8 @@ const constellations = {
 		   color: 1,
            labelPos: [ { latitude: -3, longitude: 90 } ],
            explan: 'Hunter', neighbors: [ 'Eri', 'Gem', 'Lep', 'Mon', 'Tau', ],
-		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta',
-				   'iota', 'kappa', 'lambda',
+		   main: [ 'alpha', 'beta', 'gamma', 'delta^2', 'epsilon', 'zeta^1',
+				   'iota', 'kappa', 'lambda^1',
 				   'omicron^2', 'pi^1', 'pi^2', 'pi^3', 'pi^4', 'pi^5', 'pi^6', ], },
     Pav: { abbr: 'Pav', nom: 'Pavo', gen: 'Pavonis',
 		   color: 1,
@@ -684,7 +684,7 @@ function setMain( constellations, list ) {
 			if ( main ) {
 
 				star[ StarData.main ] =
-					main.indexOf( StarData.getLetter( star ) ) > 0 ? 1 : 0;
+					main.indexOf( StarData.getLetter( star ) ) >= 0 ? 1 : 0;
 
 			} else {
 
