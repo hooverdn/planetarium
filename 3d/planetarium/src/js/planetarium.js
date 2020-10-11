@@ -69,7 +69,7 @@ let isMobile = false;
 let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
-let tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
+let tolerance;
 
 function isInElem( elem, pageX, pageY ) {
 
@@ -111,6 +111,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 	isMobile = isMobileIn;
 	isApple = isAppleIn;
 	isAndroid = isAndroidIn;
+	tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
 
 	DecoratedPlanet.loadTextures( function () {
 
