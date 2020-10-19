@@ -162,7 +162,7 @@ class Star {
 	getLetter() {
 
 		return this.getGreekLetter() ||
-			this.desigNo; // || this.getBrightStarNumber();
+			this.desigNo;
 
 	}
 

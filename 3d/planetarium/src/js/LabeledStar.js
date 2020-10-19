@@ -64,10 +64,10 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	getLabelHeight( zoom ) {
+	getLabelHeight() {
 
 		return this.label
-			? this.label.labelMesh.height
+			? this.label.getLabelHeight()
 			: 0;
 
 	}
@@ -102,7 +102,22 @@ class LabeledStar extends DecoratedStar {
 
 		let label = this.label;
 
-		return this.radius + ( label ? label.getPositionOffset() + label.labelMesh.radius : 0 );
+		let labelDiam = 0;
+		if ( label ) {
+
+			// XXX: To get this to work properly with position, need to revise distance fn
+			// so it sets theta on the label before continuing.
+			if ( label.isCircle )
+				labelDiam = ( label.getPositionOffset( this.mesh.position ) +
+							  label.getRadiusFrom( this.mesh.position ) );
+			else
+				labelDiam = ( label.getPositionOffset() + label.getRadiusFrom() );
+
+		}
+		return this.radius + labelDiam;
+		// ( label ? ( label.getPositionOffset( this.mesh.position ) +
+		// 			label.getRadiusFrom( this.mesh.position ) ) : 0 );
+
 
 	}
 
@@ -120,11 +135,9 @@ class LabeledStar extends DecoratedStar {
 	}
 
 
-
 	findNearbyStars( label, candidates, nearbyStars ) {
 
 		nearbyStars = nearbyStars || [];
-		let labelReach = this.getLabelReach();
 		let len = candidates.length;
 		for ( let idx = 0; idx < len; idx ++ ) {
 
@@ -442,7 +455,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 		}
 
-		let radius = this.radius + label.getPositionOffset() + label.labelMesh.radius;
+		let radius = this.getLabelReach();
 
 		let ourStar = false;
 
@@ -451,9 +464,9 @@ LabeledStar.prototype.computeLabelVectors = function () {
 			this, xVtr, yVtr, this.radius, radius,
 			[ ConstellationLabel.labels, nearbyStars ],
 			( ( star, vtr ) => star.getPosition( vtr ) ),
-			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getRadius( zoom ) ),
-			( entity => ( entity.getLabelHeight( zoom ) ) ),
+			( ( entity, line ) => entity.getAxis( line ) ),
+			( entity => entity.getRadius() ),
+			( entity => ( entity.getLabelHeight() ) ),
 			ourStar //false //this.desigNo === '77'
 		);
 
@@ -544,7 +557,6 @@ LabeledStar.getStarsNearRay = function () {
 
 		starsNearRay = starsNearRay || [];
 
-		let zoom = ssettings.get( 'view', 'zoom' );
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
@@ -573,14 +585,13 @@ LabeledStar.prototype.getAxis = function () {
 
 	const pos = new Vector3();
 
-	return function ( zoom, line ) {
+	return function ( line ) {
 
 		const labelObj = this.label;
 		this.getPosition( pos );
 
 		if ( labelObj && labelObj.vtrDefined() ) {
 
-			zoom = zoom || 1.0;
 			// const labelDiam =
 			// 	  ( 2 * labelObj.labelMesh.radius *
 			// 		StarLabel.getStarScaleFactor( zoom ) )
@@ -591,7 +602,7 @@ LabeledStar.prototype.getAxis = function () {
 			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius ).add( pos );
 			line.start.copy( pos );
 			line.end.copy( labelObj.vtr )
-				.multiplyScalar( labelObj.getPositionOffset() + labelObj.labelMesh.radius )
+				.multiplyScalar( this.getLabelReach() )
 				.add( line.start );
 
 		} else {
@@ -677,7 +688,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 		}
 
-		this.getAxis( zoom, line );
+		this.getAxis( line );
 		// starLabel.getPosition( line.start );
 		// line.start.copy( starLabel.vtr );
 		// line.start.multiplyScalar( - starLabel.getPositionOffset() )
@@ -697,7 +708,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			if ( star === this ) break;
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
-			star.getAxis( zoom, otherAxis );
+			star.getAxis( otherAxis );
 			otherAxis.projectOnPlane( thisPlane );
 
 			if ( line.start.dot( otherAxis ) <= 0 ) continue;

@@ -47,24 +47,15 @@ class ConstellationLabel extends StarLabel {
 		ConstellationLabel.labels.push( this );
 		this.name = label;
 
+		let width = this.getLabelWidth();
+		let height = this.getLabelHeight();
+		this.radius = Math.sqrt( width * width + height * height ) / 2;
+
 	}
 
 	getShortName() {
 
 		return this.label;
-
-	}
-
-	getRadius() {
-
-		// Over 2 because, for now, the position is always in the middle.
-		return this.labelMesh.radius / 2;
-
-	}
-
-	getLabelRadius() {
-
-		return this.getRadius();
 
 	}
 
@@ -100,10 +91,9 @@ class ConstellationLabel extends StarLabel {
 
 	}
 
-	getLabelHeight( zoom ) {
+	getRadius() {
 
-		// and shouldn't zoom come in here, too?
-		return this.labelMesh.height;
+		return this.radius;
 
 	}
 
@@ -113,7 +103,7 @@ ConstellationLabel.prototype.getAxis = function () {
 
 	const pos = new Vector3();
 
-	return function ( zoom, line ) {
+	return function ( line ) {
 
 		if ( ! this.vtrDefined() ) {
 
@@ -121,13 +111,11 @@ ConstellationLabel.prototype.getAxis = function () {
 
 		} else {
 
-			const labelRadius = this.getLabelRadius() * 2;
-
 			// Starting from the far edge of the star prevents putting
 			// labels on the opposite sides of close doubles.
 			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.vtr ).multiplyScalar( - labelRadius / 2 );
-			line.end.copy( this.vtr ).multiplyScalar( labelRadius / 2 );
+			line.start.copy( this.vtr ).multiplyScalar( - this.radius );
+			line.end.copy( this.vtr ).multiplyScalar( this.radius );
 			this.getPosition( pos );
 			line.start.add( pos );
 			line.end.add( pos );

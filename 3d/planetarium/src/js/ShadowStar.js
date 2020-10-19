@@ -229,23 +229,20 @@ class ShadowStar {
 	// to the opposite side of the star.  Or if there is no label, the
 	// start and end of the line will just be the position of the
 	// star.
-	getAxis( zoom, line ) {
+	getAxis( line ) {
 
 		const labelObj = this.label;
 
 		if ( labelObj && labelObj.vtrDefined() ) {
 
-			zoom = zoom || 1.0;
-			const labelRadius =
-				  labelObj.labelMesh.radius * StarLabel.getStarScaleFactor( zoom ) / labelObj.scaleFactor;
-
 			line = line || new Line3X();
 
 			this.getWorldPosition( line.start );
+			// Position offset and label radius for rectangular label.
 			line.end.copy( labelObj.vtr ).
-				multiplyScalar( this.radius
-								+ labelObj.getPositionOffset()
-								+ labelRadius * 3.0 );
+				multiplyScalar( this.radius +
+								labelObj.getPositionOffset() +
+								labelObj.getRadiusFrom() );
 			line.end.add( line.start ); // world position // this.position );
 
 			return line;
@@ -292,14 +289,7 @@ class ShadowStar {
 
 	getRadius() {
 
-		//zoom = zoom || 1.0;
-		return this.radius;// * StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
-
-	}
-
-	getLabelRadius( zoom ) {
-
-		return this.getRadius( zoom ) + this.label.getLabelRadius();
+		return this.radius;
 
 	}
 
@@ -328,12 +318,14 @@ class ShadowStar {
 
 	}
 
-	// Same as LabeledStar.prototype.getLabelReach.
+	// Simpler LabeledStar.prototype.getLabelReach because we can assume
+	// that the star is at one end, width-wise.
 	getLabelReach() {
 
 		let label = this.label;
 
-		return this.radius + ( label ? label.labelMesh.radius : 0 );
+		return this.radius +
+			( label ? label.getPositionOffset() + 0.5 * label.getRadiusFrom() : 0 );
 
 	}
 
@@ -584,10 +576,7 @@ ShadowStar.prototype.computeLabelVectorsOld = function () {
 		label.lastPosition = label.lastPosition || new Vector3();
 		label.lastPosition.copy( this.position );
 
-		let radius =
-			this.radius +
-			label.labelMesh.radius * StarLabel.getStarScaleFactor( zoom ) /
-			label.scaleFactor;
+		let radius = this.getLabelReach();
 
 		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
 
@@ -595,9 +584,9 @@ ShadowStar.prototype.computeLabelVectorsOld = function () {
 			this, xVtr, yVtr, this.radius, radius,
 			[ /*ConstellationLabel.labels,*/ onscreen/*, nearbyStars*/ ],
 			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
-			( ( entity, line ) => entity.getAxis( zoom, line ) ),
-			( entity => entity.getRadius( zoom ) ),
-			( entity => ( entity.getLabelHeight( zoom ) * 6.0 ) ),
+			( ( entity, line ) => entity.getAxis( line ) ),
+			( entity => entity.getRadius() ),
+			( entity => ( entity.getLabelHeight() * 6.0 ) ),
 			false
 		);
 

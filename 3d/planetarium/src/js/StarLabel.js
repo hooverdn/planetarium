@@ -400,7 +400,6 @@ class StarLabel {
 			this.labelMesh.scale.z = 1;
 			this.labelMesh.width *= scaleFactor / oldFactor;
 			this.labelMesh.height *= scaleFactor / oldFactor;
-			this.labelMesh.radius *= scaleFactor / oldFactor;
 
 			this.scaleFactor = scaleFactor;
 
@@ -414,9 +413,9 @@ class StarLabel {
 
 	}
 
-	getLabelRadius() {
+	getLabelWidth() {
 
-		return this.labelMesh.radius;
+		return this.labelMesh.width;
 
 	}
 
@@ -433,39 +432,18 @@ class StarLabel {
 
 	}
 
-	getPositionOffset() {
+	/**
+	 *  Return what the position offset of the label should be if its
+	 *  star is at <code>pos</code>.
+	 *
+	 *  <p>If <code>pos</code>, return the offset for a star at one
+	 *  end of the label, as it would be for a rectangular label.
+	 */
+	getPositionOffset( pos ) {
 
-		return this.labelMesh.radius;
-
-	}
-
-	intersects( starLabel ) {
-
-		if ( starLabel.isCircle ) {
-
-			return this.intersectsDisk(
-				starLabel.labelMesh.position,
-				starLabel.labelMesh.radius
-			);
-
-		} else {
-
-			return this.intersectsRectangularLabel( starLabel );
-
-		}
+		return this.getRadiusFrom( pos );
 
 	}
-
-	getLocalRectangle( p1, p2, p3, p4 ) {
-
-		let mesh = this.labelMesh;
-		p1.set( mesh.width, mesh.height );
-		p2.set( mesh.width, - mesh.height );
-		p3.set( - mesh.width, - mesh.height );
-		p4.set( - mesh.width, mesh.height );
-
-	}
-
 
 	isVisible() {
 
@@ -603,19 +581,29 @@ class StarLabel {
 }
 StarLabel.baseStarScaleFactor = distance / 1000;
 
-StarLabel.prototype.intersectsStar = function () {
+/**
+ *  Return radius of label from a given point, normally the location of a star.
+ *
+ *  <p>If no point is given, return half the label width.  For a
+ *  rectangular label, that will be the radius from on end,
+ *  which is what it would be from the position of the label's star.
+ */
+StarLabel.prototype.getRadiusFrom = function () {
 
-	const starPos = new Vector3();
-	return function ( star ) {
+	const diff = new Vector3();
+	return function ( otherPos ) {
 
-		star.getPosition( starPos );
-		this.projectOnPlane( starPos );
-		return this.intersectsDisk( starPos, star.radius );
+		if ( ! otherPos ) return this.getLabelWidth() / 2;
+
+		this.getPosition( diff );
+		diff.subVectors( otherPos, diff ).normalize();
+
+		return 0.5 * ( this.vtr.dot( diff ) * this.getLabelWidth() +
+					   this.orthogVtr.dot( diff ) * this.getLabelHeight() );
 
 	};
 
 }();
-
 
 export default StarLabel;
 export {
