@@ -631,4 +631,27 @@ Geometry.proportionShadowed = function () {
 }();
 
 
+/**
+ *  Project the difference between u and v onto the plane through the
+ *  origin that is orthogonal to the unit vector n, and adjust v so
+ *  that is the new difference.  u and n are not changed.
+ *
+ *  If n is not given, we use the normalization of n.
+ */
+Geometry.projectDifference = function () {
+
+	let normal = new Vector3();
+	let diff = new Vector3();
+	return function ( u, v, n ) {
+
+		if ( ! n ) n = normal.copy( u ).normalize();
+		diff.subVectors( u, v );
+		diff.projectOnPlane( n );
+		v.addVectors( u, diff );
+
+	};
+
+}();
+
+
 export default Geometry;

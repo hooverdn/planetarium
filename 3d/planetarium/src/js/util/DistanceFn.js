@@ -103,20 +103,23 @@ const sumInvDistanceFn = function () {
 					const entity = entities[ idx ];
 					if ( thisEntity === entity ) continue;
 					posFn( entity, pos );
+					thisPlane.projectPoint( pos, pos );
 					// if ( pos.distanceToSquared( worldCenter ) >
 					// 	 Math.pow( radiusSum + entity.getRadius(), 2 ) * 2 /*10*/ ) continue;
 
 					let hasLine = lineFn( entity, otherLine );
-					let increm1, increm2;
+					let increm1 = 0, increm2 = 0;
 					if ( hasLine ) {
 
+						// isn't the projection done by planar distance?
 						otherLine.projectOnPlane( thisPlane );
 						let distSq = line.planarDistanceToLineSq( otherLine, xVtr, yVtr );
 						//console.log( distSq );
-						increm1 = 1 / Math.max(
+						let dist = Math.max(
 							0,
-							distSq - heightFn( entity ) - heightFn( thisEntity )
+							Math.sqrt( distSq ) - ( heightFn( entity ) + heightFn( thisEntity ) ) / 2
 						);
+						increm1 = 1 / dist;
 						increm2 = 1 / distSq;
 
 						// if ( logs ) {
@@ -145,24 +148,27 @@ const sumInvDistanceFn = function () {
 
 						// }
 
-						if ( logs ) console.log( 'line', idx, entity.name, increm1, increm2,
-												 distSq,
-												 line.end.distanceToSquared( otherLine.start ),
-												 'otherLine',
-												 Utils.vectorToString( otherLine.start ),
-												 Utils.vectorToString( otherLine.end ) );
+						if ( logs && ( isNaN( increm1 ) || increm1 === Infinity ) )
+							console.log( 'line', idx, thisEntity.getShortName(), thisEntity.constell,
+										 entity.getShortName(), entity.constell, increm1, increm2,
+										 Math.sqrt( distSq ), heightFn( entity ) / 2, heightFn( thisEntity ) / 2 );
+						// if ( logs ) console.log( 'line', idx, entity.name, increm1, increm2,
+						// 						 distSq );
 
 					} else {
 
-						// should subtract radius of entity from distance,
-						// rounding up to 0, if necessary
 						line.closestPointToPoint( pos, true, nearest );
 						let distance = Math.max( 0,
 												 nearest.distanceTo( pos ) -
-												 entity.getRadius() );
+												 entity.getRadius() - heightFn( thisEntity ) / 2 );
 						increm1 = 1 / ( distance * distance );
 						increm2 = increm1;
-						if ( logs && jdx !== 0 ) console.log( entity.getShortName(), ' point increm ', increm1, 'dist to center', nearest.distanceTo( pos ), 'radius', entity.getRadius() );
+						if ( logs && ( isNaN( increm1 ) || increm1 === Infinity ) )
+							console.log( thisEntity.getShortName(), thisEntity.constell,
+										 entity.getShortName(), entity.constell,
+										 'point increm', increm1,
+										 'dist to center', nearest.distanceTo( pos ),
+										 'radius', entity.getRadius() );
 						// if ( logs && idx === 10 ) console.log( 'circle', idx, entity.name,
 						// 						 Utils.vectorToString( pos ),
 						// 						 'nearest', Utils.vectorToString( nearest ),
@@ -174,14 +180,16 @@ const sumInvDistanceFn = function () {
 					// use Infinity instead of NaN.
 					val1 = isNaN( increm1 )
 						? Infinity
-						: Math.max( increm1 < 2.0e-10 ? 0 : increm1, val1 );
+						: ( increm1 + val1 );
 					val2 = isNaN( increm2 )
 						? Infinity
-						: Math.max( increm2 < 2.0e-10 ? 0 : increm2, val2 );
+						: ( increm2 + val2 );
 					//if ( logs ) console.log( 'val ' + val );
 
 				}
-				if ( logs ) console.log( theta, 'subtotal ', val1 );
+				if ( logs )
+					console.log( Math.round( ( theta * 180 / Math.PI ) * 1000 ) / 1000,
+								 'subtotal ', val1, '\n' );
 
 			}
 

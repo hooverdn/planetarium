@@ -115,7 +115,7 @@ ConstellationLabel.prototype.getAxis = function () {
 
 	return function ( zoom, line ) {
 
-		if ( this.vtr.equals( Utils.origin ) ) {
+		if ( ! this.vtrDefined() ) {
 
 			return undefined;
 

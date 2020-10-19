@@ -49,8 +49,8 @@ class Star {
 			this.longitude = values[ StarData.ra ];
 			this.latitude = values[ StarData.dec ];
 			this.magnitude = values[ StarData.mag ];
-			this.letter = StarData.getCommonId( values );
 			this.constell = values[ StarData.constell ];
+			this.letter = StarData.getCommonId( values );
 			this.desigNo = values[ StarData.flamsteed ];
 			this.bsNo = values[ StarData.hr ];
 			this.b_v = values[ StarData.b_v ];
@@ -162,7 +162,7 @@ class Star {
 	getLetter() {
 
 		return this.getGreekLetter() ||
-			this.desigNo || this.getBrightStarNumber();
+			this.desigNo; // || this.getBrightStarNumber();
 
 	}
 
@@ -295,7 +295,7 @@ Star.prototype.starNames = {
 	},
 	Cyg: {
 		alpha: 'Deneb',
-		beta: 'Albireo',
+		'beta^1': 'Albireo',
 		gamma: 'Sadr',
 	},
 	Eri: {
@@ -430,6 +430,7 @@ Star.wellKnownStarNames = {
 	},
 	Cyg: {
 		alpha: 'Deneb',
+		'beta^1': 'Albireo',
 	},
 	Eri: {
 		alpha: 'Achernar',

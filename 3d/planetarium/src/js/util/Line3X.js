@@ -109,44 +109,48 @@ Line3X.prototype.pointOnLine = function () {
 
 }();
 
-const pdlTmp = new Vector3();
-const p1 = new Vector2();
-const p2 = new Vector2();
-const q1 = new Vector2();
-const q2 = new Vector2();
-
 /**
  *  This line and otherLine in the same plane, with normal, xVtr,
  *  and yVtr forming an orthonormal basis.
  */
-Line3X.prototype.planarDistanceToLineSq = function ( otherLine, xVtr, yVtr ) {
+Line3X.prototype.planarDistanceToLineSq = function () {
 
-	// Express all vectors as combinations of xVtr and yVtr,
-	// relative to this.start in order to use the intersection test..
-	pdlTmp.copy( this.end ).sub( this.start );
-	p2.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
+	const pdlTmp = new Vector3();
+	const p1 = new Vector2();
+	const p2 = new Vector2();
+	const q1 = new Vector2();
+	const q2 = new Vector2();
 
-	pdlTmp.copy( otherLine.start ).sub( this.start );
-	q1.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
+	return function ( otherLine, xVtr, yVtr ) {
 
-	pdlTmp.copy( otherLine.end ).sub( this.start );
-	q2.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
+		// Express all vectors as combinations of xVtr and yVtr,
+		// relative to this.start in order to use the intersection test.
+		pdlTmp.copy( this.end ).sub( this.start );
+		p2.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
 
-	if ( Geometry.lineSegmentsIntersect( p1, p2, q1, q2 ) ) {
+		pdlTmp.copy( otherLine.start ).sub( this.start );
+		q1.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
 
-		return 0;
+		pdlTmp.copy( otherLine.end ).sub( this.start );
+		q2.set( pdlTmp.dot( xVtr ), pdlTmp.dot( yVtr ) );
 
-	}
+		if ( Geometry.lineSegmentsIntersect( p1, p2, q1, q2 ) ) {
 
-	// distance must be distance of one endpoint to the other line
-	return Math.min(
-		Geometry.pointToLineDistanceSquared( this.start, otherLine ),
-		Geometry.pointToLineDistanceSquared( this.end, otherLine ),
-		Geometry.pointToLineDistanceSquared( otherLine.start, this ),
-		Geometry.pointToLineDistanceSquared( otherLine.end, this )
-	);
+			return 0;
 
-};
+		}
+
+		// distance must be distance of one endpoint to the other line
+		return Math.min(
+			Geometry.pointToLineDistanceSquared( this.start, otherLine ),
+			Geometry.pointToLineDistanceSquared( this.end, otherLine ),
+			Geometry.pointToLineDistanceSquared( otherLine.start, this ),
+			Geometry.pointToLineDistanceSquared( otherLine.end, this )
+		);
+
+	};
+
+}();
 
 Line3X.prototype.lineClosestPoints = function () {
 

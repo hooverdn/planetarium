@@ -56,8 +56,11 @@ let colorlevel = defaultSettings.stars.colorlevel;
 let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
 
+console.log( 'addConstellationLabels' )
 const group = new THREE.Group();
 new LabelManager().addConstellationLabels( zoom );
+
+console.log( 'init stars' );
 LabeledStar.initStars(
 	group,
 	zoom,
@@ -67,6 +70,7 @@ LabeledStar.initStars(
 	true
 );
 
+console.log( 'createLabelData' );
 const len = allStars.length;
 for ( let idx = 0; idx < len; idx ++ ) {
 
@@ -96,37 +100,77 @@ function createLabelData( starData, label ) {
 
 let up = new THREE.Vector3( 0, 1, 0 );
 let tmp = new THREE.Vector3();
-let found = true;
+let found = 1;
 LabeledStar.shadows = [];
 
+console.log( 'find minzoom' );
 // find min zoom at which each label will become visible
-for ( let tenZoom = 5; tenZoom < 500 && found; tenZoom ++ ) {
+let tenZoom;
+for ( tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
 
+	if ( tenZoom % 100 === 0 ) {
+
+		console.error( 'tenZoom', tenZoom, 'found', found );
+		console.log( 'tenZoom', tenZoom, 'found', found );
+
+	}
 	zoom = tenZoom / 10;
 	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
+	found = 0;
+
+	for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+		allStars[ idx ].updateBrightnessAndRadius( zoom, 5 );
+
+	}
 
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		let star = allStars[ idx ];
 		let starData = allStars2[ idx ];
 		//if ( star.letterLabel && star.letterLabel.vtr ) {
-		star.setLabelPosition( zoom, tmp, up, true );
+		star.setLabelPosition( zoom, tmp, up, idx + 1000);
 
-		if ( typeof starData[ StarData.minZoom ] === 'undefined' ) {
+		if ( starData[ StarData.minZoom ] === undefined ) {
 
-			if ( starData[ StarData.main ] ) {
+			if ( star.setLabelVisibility( zoom ) ) {
 
-				starData[ StarData.minZoom ] = 0.5;
+				if ( starData[ StarData.main ] ) {
 
-			} else if ( star.setLabelVisibility( true, zoom ) ) {
+					starData[ StarData.minZoom ] = zoom;
 
-				let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
-				starData[ StarData.minZoom ] =
-					Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 108 * intensity ) ) );
+				} else {
+
+					let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
+					starData[ StarData.minZoom ] =
+						Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 99 * intensity ) ) );
+					// console.log( 'mag', star.magnitude, 'intensity', intensity,
+					// 			 'minZoom', starData[ StarData.minZoom ] );
+
+				}
+
+			} else {
+
+				found ++;
 
 			}
 
 		}
+
+	}
+
+	if ( found <= 9 ) break;
+
+}
+
+console.log( 'zoom at end', zoom );
+
+for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+	let starData = allStars2[ idx ];
+	if ( starData[ StarData.minZoom ] === undefined ) {
+
+		starData[ StarData.minZoom ] = zoom;
 
 	}
 

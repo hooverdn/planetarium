@@ -117,7 +117,7 @@ class ShadowStar {
 	getLabelHeight( zoom ) {
 
 		zoom = zoom || 1.0;
-		return 0.5 * this.label.labelMesh.height
+		return this.label.labelMesh.height
 			* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
 	}
@@ -233,7 +233,7 @@ class ShadowStar {
 
 		const labelObj = this.label;
 
-		if ( labelObj && labelObj.vtr ) {
+		if ( labelObj && labelObj.vtrDefined() ) {
 
 			zoom = zoom || 1.0;
 			const labelRadius =
@@ -437,6 +437,10 @@ ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine 
 
 	let dist1 = 10000;
 	let dist2 = 10000;
+
+	// Other shadnows that are on the other side of the sky are "far away".
+	// We need to eliminate them lest antipodal shadows project to near this one.
+	if ( this.position.dot( otherShadow.position ) <= 0 ) return 10000;
 
 	// line to disk dist
 	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
@@ -735,11 +739,13 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
 
 		let shadow = planetShadows[ idx ];
-		if ( shadow.setLabelVisibility() ) {
 
-			shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
+		// Already checked label visibility.
+		//if ( shadow.setLabelVisibility() ) {
 
-		}
+		shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
+
+		//}
 
 	}
 
