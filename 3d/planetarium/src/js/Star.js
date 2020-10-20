@@ -173,11 +173,17 @@ class Star {
 		Utils.astroToSpherical(
 			distance, this.latitude, this.longitude, sphTmp );
 		tmp.setFromSpherical( sphTmp );
-		tmp.applyQuaternion( DecoratedPlanet.homePlanet.poleQ.conjugate() );
-		DecoratedPlanet.homePlanet.poleQ.conjugate();
+		let ra = Utils.degrees( sphTmp.theta ) + 90;
+
+		if ( DecoratedPlanet.homePlanet ) {
+
+			tmp.applyQuaternion( DecoratedPlanet.homePlanet.poleQ.conjugate() );
+			DecoratedPlanet.homePlanet.poleQ.conjugate();
+			ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
+
+		}
+
 		sphTmp.setFromVector3( tmp );
-		let ra = Utils.degrees( sphTmp.theta ) + 90 -
-			DecoratedPlanet.homePlanet.findLocalRAAN();
 		if ( ra < 0 ) ra += 360;
 		else if ( ra > 360 ) ra -= 360;
 

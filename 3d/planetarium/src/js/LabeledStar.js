@@ -107,11 +107,16 @@ class LabeledStar extends DecoratedStar {
 
 			// XXX: To get this to work properly with position, need to revise distance fn
 			// so it sets theta on the label before continuing.
-			if ( label.isCircle )
+			if ( label.isCircle ) {
+
 				labelDiam = ( label.getPositionOffset( this.mesh.position ) +
 							  label.getRadiusFrom( this.mesh.position ) );
-			else
+
+			} else {
+
 				labelDiam = ( label.getPositionOffset() + label.getRadiusFrom() );
+
+			}
 
 		}
 		return this.radius + labelDiam;
@@ -124,13 +129,15 @@ class LabeledStar extends DecoratedStar {
 	isNearbyStar( label, star ) {
 
 		if ( this === star ) return false;
+		// No bsNo-only stars.
+		if ( ! star.label ) return false;
 
 		let labelReach = this.getLabelReach();
 		let dist = this.mesh.position.distanceToSquared( star.mesh.position );
 		let maxDist =
 			Math.pow( labelReach + star.getLabelReach(), 2 ) * 1.5;
 
-		return ( dist < maxDist ) && star.label;
+		return dist < maxDist;
 
 	}
 
@@ -156,10 +163,18 @@ class LabeledStar extends DecoratedStar {
 
 	computeLabelVectorsFromAngle( label, angle ) {
 
+		// XXX: shouldn't we conpute a reference frame for the star
+		// once for all when we find the normal?
 		label.orthogVtr.copy( Utils.yaxis );
 		label.orthogVtr.projectOnPlane( this.normal );
 		label.orthogVtr.normalize();
+		if ( label.orthogVtr.lengthSq() < 0.9 ) {
 
+			label.orthogVtr.copy( Utils.zaxis );
+			label.orthogVtr.projectOnPlane( this.normal );
+			label.orthogVtr.normalize();
+
+		}
 		// Measure angles counterclockwise from East.
 		label.vtr.crossVectors( this.normal, label.orthogVtr );
 		label.vtr.applyAxisAngle( this.normal, - angle * Math.PI / 180 );
@@ -414,7 +429,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 		if ( ! label ) return;
 
 		label.normal.copy( this.normal );
-		if ( label.vtr && ! recompute ) {
+		if ( label.vtrDefined() && ! recompute ) {
 
 			// we already have the necessary vectors
 			return;
@@ -651,18 +666,23 @@ LabeledStar.prototype.getAxis = function () {
  *  A label is visible if:
  *  <ul>
  *    <li>It does not intersect any constellation label.</li>
- *    <li>It does not intersect (or perhaps come too close to)
- *         any star of the given class.</li>
- *    <li>It does not intersect any label of a star in the
- *        class that has a lower serial number.</li>
+ *    <li>It does not intersect a higher priority star.
+ *    <li>It does not intersect the label of a higher priority star.
+ *    <li>Its star does not intersect the label of a higher priority star.
+ *  </ul>
+ *  "Higher priority" means comea earlier in <code>allStars</code>.
  */
 LabeledStar.prototype.setLabelVisibility = function () {
 
 	let line = new Line3X();
+	let axis = new Line3X();
+	let otherLine = new Line3X();
 	let otherAxis = new Line3X();
 	let nearbyStars = [];
 	let thisPlane = new Plane();
+	let otherPlane = new Plane();
 	let normal = new Vector3();
+	let otherNormal = new Vector3();
 	let thisPos = new Vector3();
 	let otherPos = new Vector3();
 
@@ -674,31 +694,25 @@ LabeledStar.prototype.setLabelVisibility = function () {
 		normal.normalize();
 		thisPlane.set( normal, - c );
 
-		let starLabel = this.label;
-		if ( ! starLabel ) return true;
+		if ( ! this.label ) return true;
 		let visible = true;
 
-		if ( starLabel.minZoom !== undefined ) {
+		if ( this.label.minZoom !== undefined ) {
 
-			visible = starLabel.minZoom <= zoom;
+			visible = this.label.minZoom <= zoom;
 
-			starLabel.setVisible( visible, LabeledStar.labelGroup );
+			this.label.setVisible( visible, LabeledStar.labelGroup );
 
 			return visible;
 
 		}
 
-		this.getAxis( line );
-		// starLabel.getPosition( line.start );
-		// line.start.copy( starLabel.vtr );
-		// line.start.multiplyScalar( - starLabel.getPositionOffset() )
-		// 	.add( starLabel.labelMesh.position );
-		// line.end.copy( starLabel.vtr );
-		// line.end.multiplyScalar( 2 * starLabel.labelMesh.radius )
-		// 	.add( line.start );
+		this.updateBrightnessAndRadius( zoom );
+		this.label.setZoom( zoom );
+		this.label.getLine( line );
+		this.getAxis( axis );
 
 		nearbyStars.length = 0;
-		//this.findNearbyStars( starLabel, allStars, nearbyStars );
 		let starList = allStars;
 
 		let starLen = limit ? Math.min( limit, starList.length ) : starList.length;
@@ -706,26 +720,47 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 			let star = starList[ idx ];
 			if ( star === this ) break;
-			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
-			star.getAxis( otherAxis );
-			otherAxis.projectOnPlane( thisPlane );
+			if ( this.letter === 'beta' && this.constell === 'Cen' &&
+				 star.letter === 'alpha' && star.constell === 'CMa' ) {
 
-			if ( line.start.dot( otherAxis ) <= 0 ) continue;
-			let distSq = line.planarDistanceToLineSq(
-				otherAxis, starLabel.vtr, starLabel.orthogVtr );
-			let dist = Math.sqrt( distSq );
-			visible = visible &&
-				( 4 * dist > this.getLabelHeight( zoom ) + star.getLabelHeight( zoom ) );
-
-			if ( ! visible ) {
-
-				star.getPosition( otherPos );
+				console.log( 'break' );
+				console.log( 'break' );
 
 			}
+			if ( ! this.isNearbyStar( this.label, star ) ) continue;
+
+			star.updateBrightnessAndRadius( zoom );
+			star.label.setZoom( zoom );
+
+			star.label.getLine( otherLine );
+			star.getAxis( otherAxis );
+			if ( axis.start.dot( otherAxis.start ) <= 0 ) continue;
+
+			star.getPosition( otherPos );
+			star.getPosition( otherNormal );
+			c = otherNormal.length();
+			otherNormal.normalize();
+			otherPlane.set( otherNormal, - c );
+
+
+			otherAxis.projectOnPlane( thisPlane );
+			axis.projectOnPlane( otherPlane );
+
+			let distSq1 = line.planarDistanceToLineSq(
+				otherAxis, this.label.vtr, this.label.orthogVtr );
+			let dist1 = Math.sqrt( distSq1 );
+
+			let distSq2 = otherLine.planarDistanceToLineSq(
+				axis, star.label.vtr, star.label.orthogVtr );
+			let dist2 = Math.sqrt( distSq2 );
+
+			let dist = Math.min( dist1, dist2 );
+			visible = visible &&
+				dist > 1.2 * ( this.getLabelHeight() + star.getLabelHeight() ) / 2;
 
 		}
-		starLabel.setVisible( visible, LabeledStar.labelGroup );
+		this.label.setVisible( visible, LabeledStar.labelGroup );
 
 		return visible;
 

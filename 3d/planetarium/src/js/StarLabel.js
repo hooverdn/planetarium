@@ -385,6 +385,7 @@ class StarLabel {
 
 	}
 
+	// Is there a way to take advantage of the fact that it is one zoom for everybody?
 	setZoom( zoom ) {
 
 		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
@@ -506,7 +507,6 @@ class StarLabel {
 
 	}
 
-
 	// On node, set this function to something suitable before
 	// creating labels.
 	static createCanvas() {
@@ -596,7 +596,7 @@ StarLabel.prototype.getRadiusFrom = function () {
 		if ( ! otherPos ) return this.getLabelWidth() / 2;
 
 		this.getPosition( diff );
-		diff.subVectors( otherPos, diff ).normalize();
+		diff.sub( otherPos ).normalize();
 
 		return 0.5 * ( this.vtr.dot( diff ) * this.getLabelWidth() +
 					   this.orthogVtr.dot( diff ) * this.getLabelHeight() );
@@ -604,6 +604,29 @@ StarLabel.prototype.getRadiusFrom = function () {
 	};
 
 }();
+
+StarLabel.prototype.getLine = function () {
+
+	let tmp = new Vector3();
+
+	return function ( line ) {
+
+		//if ( this.isCircle ) return undefined;
+
+		// XXX: use "radius from" here.
+		tmp.copy( this.vtr );
+		tmp.multiplyScalar( this.getLabelWidth() / 2 );
+		this.getPosition( line.start );
+		line.start.sub( tmp );
+		this.getPosition( line.end );
+		line.end.add( tmp );
+
+		return line;
+
+	};
+
+}();
+
 
 export default StarLabel;
 export {
