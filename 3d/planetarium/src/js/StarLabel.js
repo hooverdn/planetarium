@@ -593,7 +593,11 @@ StarLabel.prototype.getRadiusFrom = function () {
 	const diff = new Vector3();
 	return function ( otherPos ) {
 
-		if ( ! otherPos ) return this.getLabelWidth() / 2;
+		if ( ! otherPos ) {
+
+			return Math.max( this.getLabelWidth(), this.getLabelHeight() ) / 2;
+
+		}
 
 		this.getPosition( diff );
 		diff.sub( otherPos ).normalize();

@@ -552,9 +552,12 @@ LabeledStar.prototype.setLabelPosition = function () {
 
 		labelObj.setZoom( zoom );
 
+		// XXX: If we want to use fromPos well, we have to consider
+		// rotation (to point up) of the label letter.
+		const fromPos = labelObj.isCircle ? this.mesh.position : undefined;
 		pos.addVectors(
 			this.mesh.position,
-			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
+			unitVtr.multiplyScalar( this.radius + 1.1 * labelObj.getPositionOffset( fromPos ) )
 		);
 		labelObj.setPosition( pos );
 
@@ -711,6 +714,41 @@ LabeledStar.prototype.setLabelVisibility = function () {
 		this.label.setZoom( zoom );
 		this.label.getLine( line );
 		this.getAxis( axis );
+
+		for ( let idx = 0; idx < ConstellationLabel.labels.length && visible; idx ++ ) {
+
+			let cLabel = ConstellationLabel.labels[ idx ];
+			cLabel.setZoom( zoom );
+			cLabel.getPosition( otherPos );
+
+			if ( cLabel.getAxis( otherAxis ) ) {
+
+				otherNormal.copy( otherPos ).normalize();
+				let c = otherPos.length();
+				otherPlane.set( otherNormal, - c );
+				axis.projectOnPlane( otherPlane );
+				let distSq = otherAxis.planarDistanceToLineSq( axis, cLabel.vtr, cLabel.orthogVtr );
+
+				let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 2;
+				if ( distSq <= margin * margin ) {
+
+					visible = false;
+
+				}
+
+			} else {
+
+				let radius = cLabel.getRadiusFrom();
+				let dist = axis.distanceToPoint( otherPos );
+				if ( dist <= radius + this.label.getLabelHeight() / 2 ) {
+
+					visible = false;
+
+				}
+
+			}
+
+		}
 
 		nearbyStars.length = 0;
 		let starList = allStars;

@@ -276,4 +276,17 @@ Line3X.prototype.distanceToLine = function ( line ) {
 
 };
 
+Line3X.prototype.distanceToPoint = function () {
+
+	const target = new Vector3();
+
+	return function ( point ) {
+
+		this.closestPointToPoint( point, true, target );
+		return point.distanceTo( target );
+
+	};
+
+}();
+
 export default Line3X;
