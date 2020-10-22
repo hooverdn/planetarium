@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019  Douglas N. Hoover
+ * Copyright © 2017-2020  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -103,17 +103,56 @@ let tmp = new THREE.Vector3();
 let found = 1;
 LabeledStar.shadows = [];
 
-console.log( 'find minzoom' );
+console.log( 'compute label vectors' );
 // find min zoom at which each label will become visible
-let tenZoom;
-for ( tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
+const zooms = [ 0.5, 1, 2, 10, 20, 200000000 ]; 
+for ( jdx = 0; jdx < zooms.length; jdx ++ ) {
 
-	if ( tenZoom % 100 === 0 ) {
+	found = 0;
+	zoom = zooms[ jdx ];
 
-		console.error( 'tenZoom', tenZoom, 'found', found );
-		console.log( 'tenZoom', tenZoom, 'found', found );
+	for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+		let star = allStars[ idx ];
+		if ( star.label && ! star.label.vtrDefined() ) {
+
+			star.computeLabelVectors( zoom );
+			if ( ! star.label.vtrDefined() ) {
+
+				found ++;
+
+			} else {
+
+				const starData = allStars2[ idx ];
+				starData[ StarData.vtr][ 0 ] = star.label.vtr.x;
+				starData[ StarData.vtr][ 1 ] = star.label.vtr.y;
+				starData[ StarData.vtr][ 2 ] = star.label.vtr.z;
+				starData[ StarData.orthogVtr][ 0 ] = star.label.orthogVtr.x;
+				starData[ StarData.orthogVtr][ 1 ] = star.label.orthogVtr.y;
+				starData[ StarData.orthogVtr][ 2 ] = star.label.orthogVtr.z;
+
+			}
+
+		}
 
 	}
+	//if ( tenZoom % 100 === 0 ) {
+	//console.error( 'label vectors, tenZoom', zoom, ' found', found );
+	console.log( 'label vectors, tenZoom', zoom, ' found', found );
+	//}
+}
+
+
+console.log( 'find minzoom' );
+found = 1;
+for ( let tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
+
+	//if ( tenZoom % 100 === 0 ) {
+
+	console.error( 'tenZoom', tenZoom, 'found', found );
+	console.log( 'tenZoom', tenZoom, 'found', found );
+
+	//}
 	zoom = tenZoom / 10;
 	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
 	found = 0;
@@ -121,6 +160,7 @@ for ( tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		allStars[ idx ].updateBrightnessAndRadius( zoom, 5 );
+		allStars[ idx ].setLabelPosition( zoom, tmp, up );
 
 	}
 
@@ -129,9 +169,8 @@ for ( tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
 		let star = allStars[ idx ];
 		let starData = allStars2[ idx ];
 		//if ( star.letterLabel && star.letterLabel.vtr ) {
-		star.setLabelPosition( zoom, tmp, up, idx + 1000);
 
-		if ( starData[ StarData.minZoom ] === undefined ) {
+		if ( star.label && starData[ StarData.minZoom ] === undefined ) {
 
 			if ( star.setLabelVisibility( zoom ) ) {
 
@@ -159,7 +198,7 @@ for ( tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
 
 	}
 
-	if ( found <= 9 ) break;
+	//if ( found <= 9 ) break;
 
 }
 

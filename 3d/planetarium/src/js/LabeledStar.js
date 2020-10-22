@@ -195,7 +195,7 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius, precompute ) {
+	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
@@ -227,32 +227,15 @@ class LabeledStar extends DecoratedStar {
 
 			//if ( star.getBrightness() >= .01 ) {
 
-			if ( star.label ) star.label.setZoom( zoom );
+			if ( star.label ) {
+
+				star.label.setZoom( zoom );
+				star.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
+
+			}
 			star.addToGroup( group );
 
 			//}
-
-		}
-
-		if ( precompute ) {
-
-			for ( let idx = 0; idx < allStars.length; idx ++ ) {
-
-				let star = allStars[ idx ];
-				star.computeLabelVectors( zoom, true, false );
-
-			}
-
-			// for ( let jdx = 0; jdx < 3; jdx ++ ) {
-
-			// 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
-
-			// 		let star = allStars[ idx ];
-			// 		star.computeLabelVectors( zoom, true, false );
-
-			// 	}
-
-			// }
 
 		}
 
@@ -416,7 +399,7 @@ class LabeledStar extends DecoratedStar {
 
 }
 
-LabeledStar.prototype.computeLabelVectors = function () {
+LabeledStar.prototype.computeLabelVectorsOld = function () {
 
 	const xVtr = new Vector3();
 	const yVtr = new Vector3();
@@ -665,6 +648,180 @@ LabeledStar.prototype.getAxis = function () {
 
 // }();
 
+LabeledStar.prototype.computeLabelVectors = function () {
+
+	const xVtr = new Vector3();
+	const yVtr = new Vector3();
+
+	let line = new Line3X();
+	let axis = new Line3X();
+	let otherAxis = new Line3X();
+	let nearbyStars = [];
+	let thisNormal = new Vector3();
+	let thisPlane = new Plane();
+	let otherPos = new Vector3();
+
+	return function ( zoom ) {
+
+		if ( this.label.vtrDefined() ) return;
+
+		let bestAngle = undefined;
+		let bestDegrees = undefined;
+		let bestDistance = 0;
+
+		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
+
+		this.updateBrightnessAndRadius( zoom );
+
+		this.getPosition( thisNormal );
+		let d = thisNormal.length();
+		thisNormal.normalize();
+		thisPlane.set( thisNormal, d );
+
+		let dist;
+
+		// 120 slices
+		for ( let degrees = 0; degrees < 360; degrees += 3 ) {
+
+			let angle = degrees * Math.PI / 180;
+			this.computeLabelVectorsFromAngle( this.label, angle );
+			this.label.setZoom( zoom );
+			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
+			nearbyStars.length = 0;
+			this.findNearbyStars( this.label, allStars, nearbyStars );
+
+			//this.getAxis( axis );
+			this.label.getLine( line );
+			dist = 100000000000;
+
+			for ( let idx = 0; idx < ConstellationLabel.labels.length && dist > bestDistance; idx ++ ) {
+
+				let cLabel = ConstellationLabel.labels[ idx ];
+				cLabel.setZoom( zoom );
+				cLabel.getPosition( otherPos );
+
+				if ( cLabel.getAxis( otherAxis ) ) {
+
+					otherAxis.projectOnPlane( thisPlane );
+					let distSq = axis.planarDistanceToLineSq( otherAxis, this.label.vtr,
+															  this.label.orthogVtr );
+
+					let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 2;
+
+					let newDist = Math.max( 0, Math.sqrt( distSq ) - margin );
+					// if ( newDist < dist ) {
+
+					// 	console.log( 'new dist constell with angle', this.getShortName(),
+					// 				 this.constell, zoom, degrees,
+					// 				 cLabel.label, newDist );
+
+					// }
+					dist = Math.min( dist, newDist );
+
+				} else {
+
+					let radius = cLabel.getRadiusFrom();
+					let newDist = Math.max( 0, line.distanceToPoint( otherPos )
+											- ( radius + this.label.getLabelHeight() / 2 ) );
+					// if ( newDist < dist ) {
+
+					// 	console.log( 'new dist constell', this.getShortName(), this.constell, zoom, degrees,
+					// 				 cLabel.label, newDist );
+
+					// }
+					dist = Math.min( dist, newDist );
+
+				}
+
+			}
+
+			for ( let idx = 0; idx < nearbyStars.length && dist > bestDistance; idx ++ ) {
+
+				let star = nearbyStars[ idx ];
+				if ( star === this ) continue;
+
+				// if ( this.desigNo === 27 && this.constell === 'Tau' &&
+				// 	 star.letter === 'eta' && star.constell === 'Tau' ) {
+
+				// 	console.log( 'Atlas and Alcyone' );
+
+				// }
+				star.updateBrightnessAndRadius( zoom );
+				star.label.setZoom( zoom );
+
+				star.getPosition( otherPos );
+				if ( star.getAxis( otherAxis ) ) {
+
+					otherAxis.projectOnPlane( thisPlane );
+
+					let distSq1 = line.planarDistanceToLineSq(
+						otherAxis, this.label.vtr, this.label.orthogVtr );
+					let dist1 = Math.sqrt( distSq1 );
+
+					let newDist = Math.max(
+						0,
+						dist1 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
+					// if ( newDist < dist ) {
+
+					// 	console.log( 'new dist starLabel', this.getShortName(), this.constell, zoom, degrees,
+					// 				 star.getShortName(), star.constell, newDist );
+
+					// }
+					dist = Math.min( dist, newDist );
+
+				} else {
+
+					star.getPosition( otherPos );
+					let radius = star.getRadius();
+
+					let newDist = Math.max(
+						0,
+						line.distanceToPoint( otherPos )
+							- ( radius + this.label.getLabelHeight() / 2 )
+					);
+					// if ( newDist < dist ) {
+
+					// 	console.log( 'new dist star', this.getShortName(), this.constell, zoom, degrees,
+					// 				 star.getShortName(), star.constell, newDist );
+
+					// }
+					dist = Math.min( dist, newDist );
+
+				}
+
+			}
+
+			if ( dist > bestDistance ) {
+
+				bestDistance = dist;
+				bestAngle = angle;
+				bestDegrees = degrees;
+				//console.log( 'new best', this.getShortName(), this.constell, zoom, degrees, dist );
+
+			}
+
+		}
+
+		if ( bestAngle === undefined ) {
+
+			this.label.vtr.set( 0, 0, 0 );
+			this.label.orthogVtr.set( 0, 0, 0 );
+
+		} else {
+
+			let angle = bestDegrees * Math.PI / 180;
+			this.computeLabelVectorsFromAngle( this.label, angle );
+			this.label.setZoom( zoom );
+			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
+
+			//console.log( 'best', this.getShortName(), this.constell, bestDegrees );
+
+		}
+
+	};
+
+}();
+
 /**
  *  A label is visible if:
  *  <ul>
@@ -681,7 +838,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 	let axis = new Line3X();
 	let otherLine = new Line3X();
 	let otherAxis = new Line3X();
-	let nearbyStars = [];
 	let thisPlane = new Plane();
 	let otherPlane = new Plane();
 	let normal = new Vector3();
@@ -750,7 +906,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 		}
 
-		nearbyStars.length = 0;
 		let starList = allStars;
 
 		let starLen = limit ? Math.min( limit, starList.length ) : starList.length;
@@ -759,13 +914,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			let star = starList[ idx ];
 			if ( star === this ) break;
 
-			if ( this.letter === 'beta' && this.constell === 'Cen' &&
-				 star.letter === 'alpha' && star.constell === 'CMa' ) {
-
-				console.log( 'break' );
-				console.log( 'break' );
-
-			}
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
 			star.updateBrightnessAndRadius( zoom );
