@@ -41,7 +41,6 @@ import Utils from './Utils.js';
 let radians = Utils.radians;
 
 let baseOpacity = 0.9;
-let baseStarScaleFactor = StarLabel.baseStarScaleFactor;
 
 let labelManager = null;
 
@@ -289,14 +288,15 @@ LabelManager.prototype.addConstellationLabels = function () {
 					if ( constell.labelAngles &&
 						 typeof constell.labelAngles[ idx ] === 'number' ) {
 
-						let angle = constell.labelAngles[ idx ];
+						let degrees = constell.labelAngles[ idx ];
+						labelObj.degrees = degrees;
 						labelObj.getPosition( normal );
 						normal.normalize();
 						labelObj.orthogVtr.copy( Utils.yaxis );
 						labelObj.orthogVtr.projectOnPlane( normal );
 						labelObj.orthogVtr.normalize();
 						labelObj.orthogVtr.applyAxisAngle(
-							normal, - angle * Math.PI / 180 );
+							normal, - degrees * Math.PI / 180 );
 						labelObj.vtr.crossVectors( normal, labelObj.orthogVtr );
 
 					}

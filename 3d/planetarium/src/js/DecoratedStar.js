@@ -79,7 +79,6 @@ class DecoratedStar extends Star {
 	updateBrightnessAndRadius( zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
-		let sqrtZoom = Math.sqrt( zoom );
 		baseBrightness =
 			( baseBrightness || ssettings.get( 'stars', 'starbrightness' ) ) / zoom;
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );

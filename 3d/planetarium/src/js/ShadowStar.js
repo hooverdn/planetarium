@@ -37,7 +37,6 @@ import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
 //import ConstellationLabel from './ConstellationLabel.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
-import { sumInvDistanceFn } from './util/DistanceFn.js';
 
 //let baseStarScaleFactor = distance / 1000;
 
@@ -233,7 +232,7 @@ class ShadowStar {
 
 		const labelObj = this.label;
 
-		if ( labelObj && labelObj.vtrDefined() ) {
+		if ( labelObj && labelObj.degreesDefined() ) {
 
 			line = line || new Line3X();
 
@@ -469,11 +468,11 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 	let useLine = true;
 	let extra = 1;
 
-	if ( this.label.theta !== undefined ) {
+	if ( this.label.degrees !== undefined ) {
 
 		extra = 0;
 
-		this.setLine( this.label.theta );
+		this.setLine( this.label.degrees * Math.PI / 180 );
 
 		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
@@ -495,16 +494,16 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 	}
 
-	let lastTheta = undefined;
-	if ( this.label.theta === undefined || minDistance <= minLimit ) {
+	let lastDegrees = undefined;
+	if ( this.label.degrees === undefined || minDistance <= minLimit ) {
 
-		let theta = this.label.theta || 0;
+		let degrees = this.label.degrees || 0;
 		let lastMinDistance = 0;
 
-		for ( let jdx = 0; jdx < 15 + extra; jdx ++, theta += Math.PI / 8 ) {
+		for ( let jdx = 0; jdx < 35 + extra; jdx ++, degrees += 10 ) {
 
 			minDistance = 1000000;
-			this.setLine( theta );
+			this.setLine( degrees * Math.PI / 180 );
 
 			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
@@ -526,7 +525,7 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 			if ( minDistance > lastMinDistance && minDistance > minLimit ) {
 
-				lastTheta = theta;
+				lastDegrees = degrees;
 				lastMinDistance = minDistance;
 
 			}
@@ -535,124 +534,32 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 	} else {
 
-		// old theta was ok, just use it
-		lastTheta = this.label.theta;
+		// Old degrees were ok, just use them.
+		lastDegrees = this.label.degrees;
 
 	}
 
-	this.label.setVisible( lastTheta !== undefined, ShadowStar.planetLabelGroup );
-	if ( lastTheta !== undefined ) {
+	this.label.setVisible( lastDegrees !== undefined, ShadowStar.planetLabelGroup );
+	if ( lastDegrees !== undefined ) {
 
-		this.setLine( lastTheta );
+		this.setLine( lastDegrees * Math.PI / 180 );
 
-		this.label.theta = lastTheta;
+		this.label.degrees = lastDegrees;
 		this.label.vtr.copy( this.xVtr );
-		this.label.vtr.multiplyScalar( Math.cos( this.label.theta ) );
+		this.label.vtr.multiplyScalar( Math.cos( this.label.degrees * Math.PI / 180 ) );
 
 		const tmp = new Vector3();
 		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( this.label.theta ) );
+		tmp.multiplyScalar( Math.sin( this.label.degrees * Math.PI / 180 ) );
 
 		this.label.vtr.add( tmp );
 
 		this.label.orthogVtr.copy( this.label.vtr );
 		this.label.orthogVtr.cross( this.normal );
 
-		this.label.normal.copy( this.normal );
-
 	}
 
 };
-
-ShadowStar.prototype.computeLabelVectorsOld = function () {
-
-	const xVtr = new Vector3();
-	const yVtr = new Vector3();
-	const tmp = new Vector3();
-
-	return function ( onscreen, zoom ) {
-
-		let label = this.label;
-		label.lastPosition = label.lastPosition || new Vector3();
-		label.lastPosition.copy( this.position );
-
-		let radius = this.getLabelReach();
-
-		Geometry.getOrthonormal( this.normal, xVtr, yVtr );
-
-		let f = sumInvDistanceFn(
-			this, xVtr, yVtr, this.radius, radius,
-			[ /*ConstellationLabel.labels,*/ onscreen/*, nearbyStars*/ ],
-			( ( thing, vtr ) => thing.getWorldPosition( vtr ) ),
-			( ( entity, line ) => entity.getAxis( line ) ),
-			( entity => entity.getRadius() ),
-			( entity => ( entity.getLabelHeight() * 6.0 ) ),
-			false
-		);
-
-		let slices = 16;
-
-		let candIdx = this.index;
-		let cand = candIdx * 2 * Math.PI / slices;
-		let start = cand;
-		let val = f( [ cand ] );
-		if ( val[ 0 ] > 1.0 * zoom ) {
-
-			for ( let idx = 0; idx < slices; idx ++ ) {
-
-				candIdx = ( candIdx + 1 ) % slices;
-				cand = candIdx * 2 * Math.PI / slices;
-				let val2 = f( [ cand ] );
-				if ( val2[ 0 ] < val[ 0 ]
-					 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-						  && val2[ 1 ] < val[ 1 ] ) ) {
-
-					this.index = candIdx;
-					start = cand;
-					val = val2;
-
-				}
-
-			}
-
-		}
-		// second stage
-		let subdiv = 11;
-		let half = subdiv / 2;
-		let step = ( 2 * Math.PI ) / ( subdiv * slices );
-		cand = start - half * step;
-		for ( let idx = 0; idx < subdiv; idx ++ ) {
-
-			let val2 = f( [ cand ] );
-			if ( val2[ 0 ] < val[ 0 ]
-				 || ( val2[ 0 ] === Infinity && val[ 0 ] === Infinity
-					  && val2[ 1 ] < val[ 1 ] ) ) {
-
-				start = cand;
-				val = val2;
-
-			}
-			cand += step;
-
-		}
-
-		label.setVisible( val[ 0 ] < 1.0 * zoom, ShadowStar.planetLabelGroup );
-		label.theta = start;
-		label.vtr.copy( xVtr );
-		label.vtr.multiplyScalar( Math.cos( label.theta ) );
-
-		tmp.copy( yVtr );
-		tmp.multiplyScalar( Math.sin( label.theta ) );
-		label.vtr.add( tmp );
-
-		label.orthogVtr.copy( label.vtr );
-		label.orthogVtr.cross( this.normal );
-
-		label.normal.copy( this.normal );
-
-	};
-
-}();
 
 ShadowStar.prototype.setLabelPosition = function () {
 

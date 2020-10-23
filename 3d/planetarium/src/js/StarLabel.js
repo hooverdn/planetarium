@@ -357,18 +357,12 @@ class StarLabel {
 
 		this.vtr = new Vector3();
 		this.orthogVtr = new Vector3();
-		this.normal = new Vector3();
+		//this.normal = new Vector3();
 
 		if ( starData ) {
 
-			let vtr = starData[ StarData.vtr ];
-			if ( vtr ) {
-
-				let orthogVtr = starData[ StarData.orthogVtr ];
-
-				// vtr and orthogVtr are arrays
-				this.vtr.set( vtr[ 0 ], vtr[ 1 ], vtr[ 2 ] );
-				this.orthogVtr.set( orthogVtr[ 0 ], orthogVtr[ 1 ], orthogVtr[ 2 ] );
+			this.degrees = starData[ StarData.labelDegrees ];
+			if ( this.degrees !== undefined ) {
 
 				this.minZoom = starData[ StarData.minZoom ];
 
@@ -379,9 +373,9 @@ class StarLabel {
 
 	}
 
-	vtrDefined() {
+	degreesDefined() {
 
-		return this.vtr.x || this.vtr.y || this.vtr.z;
+		return this.degrees != undefined;
 
 	}
 
@@ -570,13 +564,13 @@ class StarLabel {
 
 	}
 
-	projectOnPlane( pos ) {
+	// projectOnPlane( pos ) {
 
-		pos.sub( this.labelMesh.position );
-		pos.projectOnPlanet( this.normal );
-		pos.add( this.labelMesh.position );
+	// 	pos.sub( this.labelMesh.position );
+	// 	pos.projectOnPlanet( this.normal );
+	// 	pos.add( this.labelMesh.position );
 
-	}
+	// }
 
 }
 StarLabel.baseStarScaleFactor = distance / 1000;

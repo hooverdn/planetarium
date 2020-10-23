@@ -30,10 +30,8 @@ navigator = {};
 document = null;
 
 THREE = require( 'three' );
-const numeric = require( 'numericjs' );
 const planetLib = require( '../js/planetlib2.umd.js' );
 const Utils = planetLib.Utils;
-const Star = planetLib.Star;
 const StarData = planetLib.StarData;
 const LabeledStar = planetLib.LabeledStar;
 const StarLabel = planetLib.StarLabel;
@@ -46,7 +44,7 @@ const fs = require( 'fs' );
 // In order to wait for debugger to attach; Ctrl-D to continue.
 // fs.readFileSync( '/dev/stdin' );
 
-const { createCanvas, loadImage } = require( 'canvas' );
+const { createCanvas } = require( 'canvas' );
 StarLabel.createCanvas = createCanvas;
 
 const allStars2 = allStars.slice( 0 );
@@ -56,7 +54,7 @@ let colorlevel = defaultSettings.stars.colorlevel;
 let baseBrightness = defaultSettings.stars.starbrightness;
 let baseRadius = 1000 * defaultSettings.stars.starradius;
 
-console.log( 'addConstellationLabels' )
+console.log( 'addConstellationLabels' );
 const group = new THREE.Group();
 new LabelManager().addConstellationLabels( zoom );
 
@@ -87,11 +85,11 @@ for ( let idx = 0; idx < len; idx ++ ) {
 
 function createLabelData( starData, label ) {
 
-	if ( label && label.vtr ) {
+	if ( label && label.degrees !== undefined ) {
 
-		starData[ StarData.vtr ] = [ label.vtr.x, label.vtr.y, label.vtr.z ];
-		starData[ StarData.orthogVtr ] =
-			[ label.orthogVtr.x, label.orthogVtr.y, label.orthogVtr.z ];
+		starData[ StarData.labelDegrees ] = label.degrees; //[ label.vtr.x, label.vtr.y, label.vtr.z ];
+		//starData[ StarData.orthogVtr ] =
+		//	[ label.orthogVtr.x, label.orthogVtr.y, label.orthogVtr.z ];
 
 	}
 	return starData;
@@ -105,8 +103,8 @@ LabeledStar.shadows = [];
 
 console.log( 'compute label vectors' );
 // find min zoom at which each label will become visible
-const zooms = [ 0.5, 1, 2, 10, 20, 200000000 ]; 
-for ( jdx = 0; jdx < zooms.length; jdx ++ ) {
+const zooms = [ 0.5, 1, 2, 10, 20, 200000000 ];
+for ( let jdx = 0; jdx < zooms.length; jdx ++ ) {
 
 	found = 0;
 	zoom = zooms[ jdx ];
@@ -114,22 +112,17 @@ for ( jdx = 0; jdx < zooms.length; jdx ++ ) {
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		let star = allStars[ idx ];
-		if ( star.label && ! star.label.vtrDefined() ) {
+		if ( star.label && ! star.label.degreesDefined() ) {
 
 			star.computeLabelVectors( zoom );
-			if ( ! star.label.vtrDefined() ) {
+			if ( ! star.label.degreesDefined() ) {
 
 				found ++;
 
 			} else {
 
 				const starData = allStars2[ idx ];
-				starData[ StarData.vtr][ 0 ] = star.label.vtr.x;
-				starData[ StarData.vtr][ 1 ] = star.label.vtr.y;
-				starData[ StarData.vtr][ 2 ] = star.label.vtr.z;
-				starData[ StarData.orthogVtr][ 0 ] = star.label.orthogVtr.x;
-				starData[ StarData.orthogVtr][ 1 ] = star.label.orthogVtr.y;
-				starData[ StarData.orthogVtr][ 2 ] = star.label.orthogVtr.z;
+				starData[ StarData.labelDegrees ] = star.label.degrees;
 
 			}
 
@@ -138,21 +131,22 @@ for ( jdx = 0; jdx < zooms.length; jdx ++ ) {
 	}
 	//if ( tenZoom % 100 === 0 ) {
 	//console.error( 'label vectors, tenZoom', zoom, ' found', found );
-	console.log( 'label vectors, tenZoom', zoom, ' found', found );
+	console.log( 'label vectors, zoom', zoom, ' found', found );
 	//}
+
 }
 
 
 console.log( 'find minzoom' );
 found = 1;
-for ( let tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
+for ( let tenZoom = 5; tenZoom < 10000 && found; tenZoom ++ ) {
 
-	//if ( tenZoom % 100 === 0 ) {
+	if ( tenZoom % 100 === 0 ) {
 
-	console.error( 'tenZoom', tenZoom, 'found', found );
-	console.log( 'tenZoom', tenZoom, 'found', found );
+		//console.error( 'tenZoom', tenZoom, 'found', found );
+		console.log( 'tenZoom', tenZoom, 'found', found );
 
-	//}
+	}
 	zoom = tenZoom / 10;
 	LabeledStar.updateStars( group, zoom, colorlevel, baseBrightness, baseRadius );
 	found = 0;
@@ -187,6 +181,9 @@ for ( let tenZoom = 5; tenZoom < 6000 && found; tenZoom ++ ) {
 					// 			 'minZoom', starData[ StarData.minZoom ] );
 
 				}
+				console.log(
+					star.getShortName(), star.constell,
+					'zoom', zoom, 'minZoom', starData[ StarData.minZoom ] );
 
 			} else {
 
@@ -251,15 +248,14 @@ for ( let idx = 0; idx < allStars2.length; idx ++ ) {
 		quote( star[ StarData.bayer ] ) + ', ' +
 		star[ StarData.superscript ] + ', ' +
 		quote( star[ StarData.otherName ] ) + ', ' +
-		quote( star[ StarData.constell ] )  + ', ' +
+		quote( star[ StarData.constell ] ) + ', ' +
 		quote( star[ StarData.variableStarName ] ) + ', ' +
 		star[ StarData.ra ] + ', ' +
 		star[ StarData.dec ] + ', ' +
 		star[ StarData.mag ] + ', ' +
 		star[ StarData.b_v ] + ', ' +
 		star[ StarData.main ] + ', ' +
-		'[ ' + star[ StarData.vtr ] + ' ], ' +
-		'[ ' + star[ StarData.orthogVtr ] + ' ], ' +
+		star[ StarData.labelDegrees ] + ', ' +
 		star[ StarData.minZoom ] +
 		' ],\n';
 
@@ -275,5 +271,5 @@ writer.write( 'export { constellations, allStars };\n' );
 
 writer.end( '' );
 
-writer.on( 'finish', () => { console.log( 'finished ' ); } );
+writer.on( 'finish', () => console.log( 'finished ' ) );
 

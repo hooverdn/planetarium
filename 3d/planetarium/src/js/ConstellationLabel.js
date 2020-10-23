@@ -25,7 +25,6 @@
 import {
 	Vector3,
 } from 'three';
-import Utils from './Utils.js';
 import StarLabel from './StarLabel.js';
 
 
@@ -105,7 +104,7 @@ ConstellationLabel.prototype.getAxis = function () {
 
 	return function ( line ) {
 
-		if ( ! this.vtrDefined() ) {
+		if ( ! this.degreesDefined() ) {
 
 			return undefined;
 
