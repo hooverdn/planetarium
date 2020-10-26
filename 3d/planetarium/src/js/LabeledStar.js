@@ -124,22 +124,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	isNearbyStar( label, star ) {
-
-		if ( this === star ) return false;
-		// No bsNo-only stars.
-		if ( ! star.label ) return false;
-
-		let labelReach = this.getLabelReach();
-		let dist = this.mesh.position.distanceToSquared( star.mesh.position );
-		let maxDist =
-			Math.pow( labelReach + star.getLabelReach(), 2 ) * 1.5;
-
-		return dist < maxDist;
-
-	}
-
-
 	findNearbyStars( label, candidates, nearbyStars ) {
 
 		nearbyStars = nearbyStars || [];
@@ -290,7 +274,9 @@ class LabeledStar extends DecoratedStar {
 					star.computeLabelVectorsFromAngle( star.label, star.label.degrees * Math.PI / 180 );
 
 				}
-				star.setLabelVisibility( camera.zoom );
+				// we don't need to do this here and if we do do it, it turns off any
+				// stars with visible labels.
+				//star.setLabelVisibility( camera.zoom );
 
 			}
 
@@ -657,7 +643,6 @@ LabeledStar.prototype.computeLabelVectors = function () {
 	let line = new Line3X();
 	let axis = new Line3X();
 	let otherAxis = new Line3X();
-	let nearbyStars = [];
 	let thisPlane = new Plane();
 	let otherPos = new Vector3();
 
@@ -675,7 +660,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 		this.updateBrightnessAndRadius( zoom );
 
-		thisPlane.set( this.normal, this.spherical.radius );
+		thisPlane.set( this.normal, - this.spherical.radius );
 
 		let dist;
 
@@ -686,15 +671,13 @@ LabeledStar.prototype.computeLabelVectors = function () {
 			this.computeLabelVectorsFromAngle( this.label, angle );
 			this.label.setZoom( zoom );
 			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
-			nearbyStars.length = 0;
-			this.findNearbyStars( this.label, allStars, nearbyStars );
 
 			//this.getAxis( axis );
-			this.label.getLine( line );
-			dist = 100000000000;
+			dist = 100000000000000;
 
 			for ( let idx = 0; idx < ConstellationLabel.labels.length && dist > bestDistance; idx ++ ) {
 
+				this.label.getLine( line );
 				let cLabel = ConstellationLabel.labels[ idx ];
 				cLabel.setZoom( zoom );
 				cLabel.getPosition( otherPos );
@@ -734,9 +717,9 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 			}
 
-			for ( let idx = 0; idx < nearbyStars.length && dist > bestDistance; idx ++ ) {
+			for ( let idx = 0; idx < allStars.length && dist > bestDistance; idx ++ ) {
 
-				let star = nearbyStars[ idx ];
+				let star = allStars[ idx ];
 				if ( star === this ) continue;
 
 				// if ( this.desigNo === 27 && this.constell === 'Tau' &&
@@ -746,9 +729,10 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 				// }
 				star.updateBrightnessAndRadius( zoom );
-				star.label.setZoom( zoom );
+				if ( star.label ) star.label.setZoom( zoom );
 
-				star.getPosition( otherPos );
+				if ( ! this.isNearbyStar( this.label, star ) ) continue;
+
 				if ( star.getAxis( otherAxis ) ) {
 
 					otherAxis.projectOnPlane( thisPlane );
@@ -759,7 +743,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 					let newDist = Math.max(
 						0,
-						dist1 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
+						dist1 - 1.3 * ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
 					// if ( newDist < dist ) {
 
 					// 	console.log( 'new dist starLabel', this.getShortName(), this.constell, zoom, degrees,
@@ -814,7 +798,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 			this.label.setZoom( zoom );
 			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
 
-			console.log( 'best', this.getShortName(), this.constell, bestDegrees, 'zoom', zoom );
+			//console.log( 'best', this.getShortName(), this.constell, bestDegrees, 'zoom', zoom );
 
 		}
 
@@ -845,8 +829,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 	return function ( zoom, limit ) {
 
-		thisPlane.set( this.normal, - this.spherical.radius );
-
 		if ( ! this.label ) return true;
 		let visible = true;
 
@@ -854,18 +836,20 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 			visible = this.label.minZoom <= zoom;
 
-			this.label.setVisible( visible, LabeledStar.labelGroup );
+			//this.label.setVisible( visible, LabeledStar.labelGroup );
 
 			return visible;
 
 		}
 
+		thisPlane.set( this.normal, - this.spherical.radius );
+
 		this.updateBrightnessAndRadius( zoom );
 		this.label.setZoom( zoom );
-		this.label.getLine( line );
-		this.getAxis( axis );
 
 		for ( let idx = 0; idx < ConstellationLabel.labels.length && visible; idx ++ ) {
+
+			this.getAxis( axis );
 
 			let cLabel = ConstellationLabel.labels[ idx ];
 			cLabel.setZoom( zoom );
@@ -907,19 +891,30 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 			let star = starList[ idx ];
 
+			// if ( this.desigNo === 20 && this.constell === 'Tau' ) {
+
+			// 	if ( star.letter === 'eta' && star.constell === 'Tau' ) {
+
+			// 		console.log( 'delta^2 and delta^1 Ori, zoom', zoom );
+
+			// 	}
+
+			// }
+
 			// precedence - if no higher priority star prevents it, we are visible.
 			if ( star === this ) break;
 
+			star.updateBrightnessAndRadius( zoom );
+			if ( star.label ) star.label.setZoom( zoom );
+
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
-			star.updateBrightnessAndRadius( zoom );
-			star.label.setZoom( zoom );
-
+			this.label.getLine( line );
+			this.getAxis( axis );
 			star.label.getLine( otherLine );
 			star.getAxis( otherAxis );
 			if ( axis.start.dot( otherAxis.start ) <= 0 ) continue;
 
-			star.getPosition( otherPos );
 			star.getPosition( otherNormal );
 			let c = otherNormal.length();
 			otherNormal.normalize();
@@ -939,12 +934,40 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 			let dist = Math.min( dist1, dist2 );
 			visible = visible &&
-				dist > 1.2 * ( this.getLabelHeight() + star.getLabelHeight() ) / 2;
+				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 2;
+			// if ( this.letter === 'omega^2' && this.constell === 'Sco' && zoom > 2.5 ) {
+
+			// 	console.log( 'omega^2 Sco' );
+
+			// }
 
 		}
 		this.label.setVisible( visible, LabeledStar.labelGroup );
 
 		return visible;
+
+	};
+
+}();
+
+LabeledStar.prototype.isNearbyStar = function () {
+
+	let pos = new Vector3();
+
+	return function ( label, star ) {
+
+		if ( this === star ) return false;
+		// No bsNo-only stars.
+		if ( ! star.label ) return false;
+
+		let labelReach = this.getLabelReach();
+		star.getPosition( pos );
+		let dist = pos.projectOnPlane( this.normal ).lengthSq();
+		//let dist = this.mesh.position.distanceToSquared( pos );
+		let maxDist =
+			Math.pow( labelReach + star.getLabelReach(), 2 ) * 1.5;
+
+		return dist < maxDist;
 
 	};
 

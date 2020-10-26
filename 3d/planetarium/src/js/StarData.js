@@ -46,8 +46,7 @@ StarData.dec = ct ++;
 StarData.mag = ct ++;
 StarData.b_v = ct ++;
 StarData.main = ct ++;
-StarData.vtr = ct ++;
-StarData.orthogVtr = ct ++;
+StarData.labelDegrees = ct ++;
 StarData.minZoom = ct ++;
 
 StarData.greekAlphaMap = {
