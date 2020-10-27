@@ -643,8 +643,10 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 	let line = new Line3X();
 	let axis = new Line3X();
+	let otherLine = new Line3X();
 	let otherAxis = new Line3X();
 	let thisPlane = new Plane();
+	let otherPlane = new Plane();
 	let otherPos = new Vector3();
 
 	return function ( zoom ) {
@@ -736,15 +738,26 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 				if ( star.getAxis( otherAxis ) ) {
 
+					this.getAxis( axis );
+					this.label.getLine( line );
+					star.getPosition( otherPos );
+					let c = otherPos.length();
+					otherPlane.set( otherPos.normalize(), - c );
 					otherAxis.projectOnPlane( thisPlane );
+					axis.projectOnPlane( otherPlane );
 
 					let distSq1 = line.planarDistanceToLineSq(
 						otherAxis, this.label.vtr, this.label.orthogVtr );
 					let dist1 = Math.sqrt( distSq1 );
 
+					let distSq2 = otherLine.planarDistanceToLineSq(
+						axis, star.label.vtr, star.label.orthogVtr );
+					let dist2 = Math.sqrt( distSq2 );
+
+					let dist3 = Math.min( dist1, dist2 );
 					let newDist = Math.max(
 						0,
-						dist1 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
+						dist3 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
 					// if ( newDist < dist ) {
 
 					// 	console.log( 'new dist starLabel', this.getShortName(), this.constell, zoom, degrees,
@@ -891,6 +904,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 		for ( let idx = 0; idx < starLen && visible; idx ++ ) {
 
 			let star = starList[ idx ];
+			if ( ! star.label ) continue;
 
 			// if ( this.desigNo === 20 && this.constell === 'Tau' ) {
 
@@ -906,7 +920,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			if ( star === this ) break;
 
 			star.updateBrightnessAndRadius( zoom );
-			if ( star.label ) star.label.setZoom( zoom );
+			star.label.setZoom( zoom );
 
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
@@ -936,11 +950,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			let dist = Math.min( dist1, dist2 );
 			visible = visible &&
 				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 2;
-			// if ( this.letter === 'omega^2' && this.constell === 'Sco' && zoom > 2.5 ) {
-
-			// 	console.log( 'omega^2 Sco' );
-
-			// }
 
 		}
 		this.label.setVisible( visible, LabeledStar.labelGroup );
