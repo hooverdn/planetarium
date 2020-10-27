@@ -744,7 +744,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 					let newDist = Math.max(
 						0,
-						dist1 - 1.3 * ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
+						dist1 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
 					// if ( newDist < dist ) {
 
 					// 	console.log( 'new dist starLabel', this.getShortName(), this.constell, zoom, degrees,
