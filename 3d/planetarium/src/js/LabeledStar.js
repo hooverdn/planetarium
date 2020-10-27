@@ -530,10 +530,11 @@ LabeledStar.prototype.setLabelPosition = function () {
 
 		// XXX: If we want to use fromPos well, we have to consider
 		// rotation (to point up) of the label letter.
-		const fromPos = labelObj.isCircle ? this.mesh.position : undefined;
+		//const fromPos = labelObj.isCircle ? this.mesh.position : undefined;
+		// on the first try label pos and vtrs are all 0, so internal "get radius from" won't work.
 		pos.addVectors(
 			this.mesh.position,
-			unitVtr.multiplyScalar( this.radius + 1.1 * labelObj.getPositionOffset( fromPos ) )
+			unitVtr.multiplyScalar( this.radius + 1.1 * labelObj.getPositionOffset( /* fromPos */ ) )
 		);
 		labelObj.setPosition( pos );
 
