@@ -129,16 +129,18 @@ let ZoomControl = function ( viewer, domElement ) {
 		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
-			var scale = getZoomScale();
+			let delta = 2 * zoomDelta.y / window.innerHeight;
+
+			let ratio = delta > 0 ? 1 / ( 1 + delta ) : 1 - delta;
+
 			if ( spaceTravel && inHomePlanet ) {
 
-				let newAltitude =
-					scope.viewer.altitude * ( zoomDelta.y > 0 ? 1 / scale : scale );
+				let newAltitude = scope.viewer.altitude / ratio;
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
 
 			} else {
 
-				scope.zoomCallback( zoomDelta.y < 0 ? 1 / scale : scale );
+				scope.zoomCallback( ratio );
 
 			}
 
@@ -199,21 +201,20 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		zoomEnd.set( 0, distance );
 
+		let ratio = zoomEnd.y / zoomStart.y;
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
 		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
-		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
+		if ( scope.zoomCallback && ratio != 1 ) {
 
-			var scale = getZoomScale( 1.5 );
 			if ( spaceTravel && inHomePlanet ) {
 
-				let newAltitude =
-					scope.viewer.altitude * ( zoomDelta.y > 0 ? scale : 1 / scale );
+				let newAltitude = scope.viewer.altitude / ratio;
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
 
 			} else {
 
-				scope.zoomCallback( zoomDelta.y > 0 ? 1 / scale : scale );
+				scope.zoomCallback( ratio );
 
 			}
 
