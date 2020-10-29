@@ -103,7 +103,8 @@ LabeledStar.shadows = [];
 
 console.log( 'compute label vectors' );
 // find min zoom at which each label will become visible
-const zooms = [ 1, 2, 5, 10, 20, 200000000 ];
+const zooms = [ 1, 2, 5, 10, 20, 40, 60, 80, 100, 200, 300, 500, 750, 1000, 1500, 2000,
+				2500, 3000, 3500, 4000, 4500, 5000, 10000, 20000, 30000, 40000, 50000, 200000000 ];
 for ( let jdx = 0; jdx < zooms.length; jdx ++ ) {
 
 	found = 0;

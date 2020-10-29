@@ -15314,3 +15314,236 @@ Decorated planet
 
 Why is a double update necessary to get synchronous rotation right?
 
+-------------------------
+
+More stars.
+
+Use csv format for final product? Except it is array of arrays.
+Constants corresponding to field names index to right elem of array.
+Look up star color from constellation?
+
+
+Oct 6/20
+
+Things to do:
+- Find Android tablet and debug. x works on that.
+  Maybe just too much for phone.
+
+- make baseSize for stars shrink proportionally to zoom, so effective
+  base doesn't change.
+  Stars *should* still get brighter with zoom so they eventually do
+  grow.
+  x Already doing that.
+
+- csv/array format for stars, even internally.
+
+- Sort hyg by brightness and see if we can support brightest
+  10/15/20,000 stars.
+  Issue of no variable star ids in hyg?
+  Or, how many in the longer ybs list? 9110
+
+- Dump settings, load settings as temporary, resetting on reload.
+
+- Phobos and deimos don't seem visible from mars
+  Local moons mag doesn't work for them.
+  x fixed.
+
+
+Oct 8/20
+
+Issues with new star format/larger list.
+
+- There seem to be duplicate labels - multi stars with same letter.
+  - should some be merged? e.g. if there is no b_v for second star.
+  Problem when star is listed as main.  Give them numbers?
+- Labels seem to be at right angles and seem to overlap nearby stars
+  too often. x fixed
+- minZoom too low?
+
+"Star/planet near ray" needs to be adjusted for zoom.  Or rather not -
+or maybe un-mag with zoom is doing it automatically.
+x fixed.
+
+
+Oct 9/20
+
+Try some fraction of stars for mobile.
+
+Make a min for minZoom, something like zoom * zoom * intensity > some minimum.
+
+
+Oct 10/20
+
+Sun is just white. x fixed.
+
+Write out and consume constellation data in format similar to stars.
+And use accessors instead of fields?  Would that help much?
+
+Tablet is ok with 4000 stars, but not phone.  Separate buttons
+depending on number of stars?
+
+
+Oct 11/20
+
+Could we switch from a short label to a long one as zoom increases?
+Different minZoom's for each.
+
+How about:
+- not showinging BS labels at all, or making them very small and/or
+  giving them a big minZoom.
+  Show variable star labels instead when available.
+  and get constellation from there if not given in the regular place.
+- Ignore BS-only stars when placing labels.
+
+*And* we need stronger overlap testing.
+- Compare with what it is for planets now.
+
+MinZoom should also relate to BB?
+
+We make planet labels invisible in computeLabelPosition.
+
+
+Oct 12/20
+
+Labeling
+
+- no overlap with higher priority.
+  - distance/overlap depends on label size, which depends on zoom.
+  - don't set, unset positions of star labels that overlap.
+- and maybe with some distance down the line.
+- don't label "BS" stars at all?
+
+Issue about 'distance' - projection from other side of globe.
+This could affect planets, too, though not too often.
+
+
+Oct 14/20
+
+Issue: for close doubles, the first label placed almost must be opposite the
+other partner.
+If our scale is wrong for label sizes, then it will be.
+
+
+Oct 15/20
+
+Try making stars visible in terms of bb * baseRadius * intensity, not just intensity.
+
+Try eliminating recomputes of label positions.
+
+scripts/bsc5_prepare_constellations.js
+scripts/bsc5_prepare_constellations2.js
+scripts/bsc5_stars.js
+src/js/ConstellationLabel.js
+src/js/Geometry.js
+src/js/LabeledStar.js
+src/js/ShadowStar.js
+src/js/Star.js
+src/js/StarLabel.js
+src/js/util/DistanceFn.js
+
+src/js/constellations.js
+
+Don't need "limit" in setLabelPosition if we are ignoring stars with
+only a BS number.
+
+
+Oct 18/20
+
+Radius needs to be directional.
+A lot of things are better, but directions of labels are often wrong -
+on wrong side of a nearby star.  Is a sign wrong somewhere?
+
+
+For visibility:
+
+Their star should not intersect our label.
+Our star and label should not intersect their label.
+
+
+Need a distance function from label to star or star plus label.
+
+Should be almost the same for placement and visibility.
+For placement we maximize min distance in some way, either actually
+max min or min of sum of inverses of either distances or squared
+distances.
+Exactly how to combine and get a value should be pluggable.
+
+
+How should circular labels be handled? (that's different from
+rectangular)
+As a disk of that radius, that's all.
+
+
+Oct 20/20
+
+Need to distinguish ascent and descent in positioning?
+Need to consider Constellation labels invisibility.
+
+
+Label vector plan.
+
+- distance function, label from star or axis.
+- constellation labels - can be handled completely separately.
+- make labels appear and disappear depending on angle of constl label?
+
+For each possible zoom
+- for stars that don't have vtr assigned.
+  - find an inverse sum or min of distances from
+  - all stars with labels and constl labels.
+    - if there is a nonzero non-infinity angle, assign that.
+    - if not, clear vtr.
+- if there are still stars left, go to next zoom.
+
+Could we assign minzoom that way?  No, if a high priority star
+requires a higher zoom to place than a nearby lower priority star, we
+still want the high priority star's label to show first if they overlap.
+
+Do we need to locate stars in order? i.e. go on to next zoom as soon
+as a star fails?  Well, no, but...
+
+Could we have short labels that can show if longer label overlaps
+something but it doesn't? (two labels, two minzooms)
+
+
+Maybe make and extension of LabeledStar that has all the position and
+visibility stuff in it.
+
+
+Oct 21/20
+
+Instead of storing vtr and orthogVtr, what if we just store angle?
+
+Is StarLabel.normal used?
+
+
+Oct 22/20
+
+Continue to use vtr and orthogVtr initially and just add degrees.  Use
+only angle in degrees in StarData.
+
+
+Oct 23/20
+
+Labels are not positioned properly until we either move or zoom the
+view.
+
+Oct 25/20
+
+pos: Vector3
+x: 18563996.31538723
+y: 18967874.668065745
+z: -42374494.34953577
+__proto__: Object
+
+
+Oct 26/20
+
+Why does it take 45 Ori and Sterope so long for labels to be visible?
+
+Stars initially off when zoom is reduced to 5.
+
+
+Oct 27/20
+
+Make zooming drag take account of how far mouse has moved.
+- "how far" should be as a proportion of screen height.
