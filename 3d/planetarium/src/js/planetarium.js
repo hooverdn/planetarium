@@ -200,6 +200,7 @@ function init2( window ) {
 		// Set without callbacks as otherwise it slows the load a lot.
 		ssettings.set( 'view', 'zoom', zoom, false );
 		viewer.setZoom( zoom );
+		LabeledStar.updateStars();
 
 	}
 	let bands = new Bands( group, isMobile );
