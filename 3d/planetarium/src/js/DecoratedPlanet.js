@@ -201,7 +201,7 @@ class DecoratedPlanet {
 		let sunbrightness =
 			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
 		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
-		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / ( 2.5 * sqrtZoom ) );
+		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
 		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		if ( DecoratedPlanet.homePlanet &&

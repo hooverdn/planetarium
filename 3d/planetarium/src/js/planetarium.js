@@ -198,7 +198,7 @@ function init2( window ) {
 		// Reduce zoom to 5 to avoid overheating.
 		zoom = 5;
 		// Set without callbacks as otherwise it slows the load a lot.
-		ssettings.set( 'view', 'zoom', zoom, false );
+		ssettings.set( 'view', 'zoom', zoom, true );
 		viewer.setZoom( zoom );
 		LabeledStar.updateStars();
 

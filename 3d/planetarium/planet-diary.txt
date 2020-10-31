@@ -15547,3 +15547,26 @@ Oct 27/20
 
 Make zooming drag take account of how far mouse has moved.
 - "how far" should be as a proportion of screen height.
+
+
+Oct 29/20
+
+Things that might be done
+
+- Change scale of zoom (display only) so 1 becomes 0.05 or something
+  like that.
+- Remove lower limit on brightness boost, base radius, as modified by
+  increasing zoom.  Or at least make it much smaller.
+
+
+Oct 30/20
+
+Can't see Phobos and Deimos when we are on them, can see them from
+elsewhere, can see other moons when we are on them.
+
+
+Oct 31/20
+
+Adjust zoom fadeout so it happens faster with larger mag?
+
+Should I also make all these things proportional to screen height?
