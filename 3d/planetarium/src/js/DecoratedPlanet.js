@@ -46,11 +46,7 @@ import { time } from './Time.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
-// import {
-// 	deimosParam,
-// 	//proteusParam,
-// 	//amaltheaParam,
-// } from './Topographical.js';
+
 import phobosModel from './PhobosModel.js';
 import deimosModel from './DeimosModel.js';
 
@@ -204,6 +200,8 @@ class DecoratedPlanet {
 		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
 		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
+		// We need mag to be 1.0 when Phobos or Deimos is home planet.
+		let mag = 1.0;
 		if ( DecoratedPlanet.homePlanet &&
 			 this !== DecoratedPlanet.homePlanet &&
 			 ! this.pseudoplanet ) {
@@ -262,7 +260,7 @@ class DecoratedPlanet {
 
 			default:
 
-				var mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
+				mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
 					1.0 :
 					( this.inSystem( DecoratedPlanet.homePlanet ) ?
 					  localsystemmag : planetmag );
@@ -472,6 +470,7 @@ class DecoratedPlanet {
 
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
+			this.mesh.name = this.name;
 			this.group.add( this.mesh );
 			this.updateRadius();
 			return;
@@ -486,6 +485,7 @@ class DecoratedPlanet {
 
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
+			this.mesh.name = this.name;
 			this.group.add( this.mesh );
 			this.updateRadius();
 			return;
@@ -502,6 +502,7 @@ class DecoratedPlanet {
 			} );
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
+			this.mesh.name = this.name;
 			this.group.add( this.mesh );
 			this.updateRadius();
 
@@ -675,6 +676,7 @@ class DecoratedPlanet {
 		}
 
 		this.mesh = new Mesh( geometry, material );
+		this.mesh.name = this.name;
 		const self = this;
 
 		this.mesh.onBeforeRender = function () {
