@@ -15570,3 +15570,20 @@ Oct 31/20
 Adjust zoom fadeout so it happens faster with larger mag?
 
 Should I also make all these things proportional to screen height?
+
+Need to do variable stars.
+
+
+Types of variable star ID
+
+Var?
+V640 Cas
+33
+AP Psc
+Alp And
+
+
+Note:
+- Constellation may be missing if no Bayer or Flamsteed.  Can use this one.
+- What are the plain numbers?
+- None of the stars we are using have "other" names.

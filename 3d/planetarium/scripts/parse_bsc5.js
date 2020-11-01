@@ -99,27 +99,41 @@ function parseFlamsteedBayer(line) {
 
 }
 
+function parseVariableStarId(line) {
+
+	let vbleStarId = line.substring(51, 60).trim();
+	if ( vbleStarId === '' ) return undefined;
+	let components = vbleStarId.split( new RegExp( '\\s+' ) );
+
+	return components.length === 2 ? components : undefined;
+
+}
+
 let parseLine = function(line) {
 
 	// What about quotation marks?
 	let starData = '\t[ ';
-	starData += line.substring(0, 4).trim() + ', '; // Harvard Revised Number/ YBS Number
+	starData += line.substring(0, 4).trim() + ', '; // HR/BSC Number
 	let bf = parseFlamsteedBayer( line );
+	// No variable star ID if there is a Bayer letter.
+	let vble = bf[ 1 ] ? undefined : parseVariableStarId( line );
+
 	starData += bf[ 0 ] + ', '; // Flamsteed
 	starData += bf[ 1 ] + ', '; // Bayer
 	starData += bf[ 2 ] + ', '; // Superscript
 	starData += bf[ 3 ] + ', '; // Other name if neither Flamsteed nor Bayer was found.
 
 	let constell = line.substring( 11, 14).trim();
+	if ( constell === '' && vble ) constell = vble[ 1 ];
 	if ( constell === '' )
 		starData += ', '
 	else
 		starData += '\'' + constell + '\', ';
 
 
-	// Variable star designation here?
-	// We are currently using those as "letter" but a separate one might be better.
-	starData += ', ';  // placeholder
+	// Variable star designation.
+	if ( vble ) starData += '\'' + vble[ 0 ] + '\'';
+	starData += ', ';
 
 	let ra = parseRA( line );
 	if ( isNaN( ra ) ) return undefined;

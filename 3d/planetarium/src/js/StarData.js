@@ -20,14 +20,19 @@ class StarData {
 		let letter = StarData.getLetter( starDatum );
 		if ( letter ) return letter;
 
-		let flamsteed = starDatum[ StarData.flamsteed ];
-		if ( flamsteed ) return '' + flamsteed;
-
 		let otherName = starDatum[ StarData.otherName ];
-		if ( otherName ) return otherName;
+		if ( otherName ) {
+
+			console.error( 'otherName', otherName );
+			return otherName;
+
+		}
 
 		let variableStarName = starDatum[ StarData.variableStarName ];
 		return variableStarName ? variableStarName : '';
+
+		let flamsteed = starDatum[ StarData.flamsteed ];
+		if ( flamsteed ) return '' + flamsteed;
 
 	}
 

@@ -114,7 +114,7 @@ class Star {
 		let longName = '';
 
 		longName += this.getGreekLetter() ||
-			this.desigNo || ( 'Bright Star #' + this.bsNo );
+			this.desigNo || ( 'BSC ' + this.bsNo );
 		 // genitive form of constell
 		longName += ' ' + this.getConstellationName( 'gen' );
 
