@@ -137,8 +137,19 @@ for ( let jdx = 0; jdx < zooms.length; jdx ++ ) {
 
 }
 
+console.log( '\nNo degrees at end' );
+for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
-console.log( 'find minzoom' );
+	let star = allStars[ idx ];
+	if ( star.label && ! star.label.degreesDefined() ) {
+
+		console.log( star.getLongName(), star.constell );
+
+	}
+
+}
+
+console.log( '\nfind minzoom' );
 found = 1;
 for ( let tenZoom = 5; tenZoom < 10000 && found; tenZoom ++ ) {
 

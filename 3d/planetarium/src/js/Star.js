@@ -367,9 +367,10 @@ Star.prototype.starNames = {
 		'21': 'Asterope',
 		'22': 'Sterope',
 		'23': 'Merope',
-		'v971': 'Merope',
+		'V971': 'Merope',
 		'27': 'Atlas',
 		'28': 'Pleione',
+		'BU': 'Pleione',
 	},
 	UMa: {
 		alpha: 'Dubhe',
@@ -480,9 +481,10 @@ Star.wellKnownStarNames = {
 		'21': 'Asterope',
 		'22': 'Sterope',
 		'23': 'Merope',
-		'v971': 'Merope',
+		'V971': 'Merope',
 		'27': 'Atlas',
 		'28': 'Pleione',
+		'BU': 'Pleione',
 	},
 	UMi: {
 		alpha: 'Polaris',

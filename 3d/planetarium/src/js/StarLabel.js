@@ -138,101 +138,6 @@ function createLabelPlane(
 
 let textureCache = {};
 
-// function getTextureData( labels, font, opacity, colorIndex ) {
-
-// 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
-
-// 	let textureData = textureCache[ key ];
-
-// 	if ( ! textureData ) {
-
-// 		// yes, we need a new canvas each time we create the
-// 		// textureData for a set of labels
-
-// 		let canvas = StarLabel.createCanvas();
-// 	    let context = canvas.getContext( '2d' );
-
-// 		context.font = font;
-
-// 		let ascends = stringAscends( labels );
-// 		let descends = stringDescends( labels );
-
-// 		let coascent = ascends ? 0 : fontSize / 8;
-// 		let codescent = descends ? 0 : fontSize / 8;
-// 		let descent = descends ? fontSize / 8 : 0;
-// 		let lineHeight = fontSize /* * 8 / 6 */ - coascent - codescent;
-
-// 		let height = labels.length * lineHeight;
-// 		let width = 0;
-// 		let metrics;
-// 		let idx;
-// 		for ( idx = 0; idx < labels.length; idx ++ ) {
-
-// 			metrics = context.measureText( ' ' + labels[ idx ] + ' ' );
-// 			width = Math.max( width, metrics.width );
-
-// 		}
-
-// 		canvas.width = Math.pow( 2, Math.ceil( log2( width ) ) );
-// 		canvas.height = Math.pow( 2, Math.ceil( log2( height ) ) );
-// 		let htOffset = ( canvas.height - height ) / 2;
-
-// 		// font has to be repeated for some reason
-// 		context.font = font;
-// 		context.textAlign = 'center';
-// 		context.fillStyle = 'rgb(' +
-//             Math.round( 255 * opacity ) + ',' +
-//             Math.round( 255 * opacity ) + ',' +
-//             Math.round( 255 * opacity ) + ')';
-
-// 		for ( idx = 0; idx < labels.length; idx ++ ) {
-
-// 			context.fillText(
-// 				labels[ idx ],
-// 				canvas.width / 2,
-// 				htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
-// 			);
-
-// 		}
-
-// 		textureData = {
-
-// 			texture: new CanvasTexture( canvas ),
-// 			width: width,
-// 			height: height,
-// 			materials: []
-
-// 		};
-
-// 		textureCache[ key ] = textureData;
-
-// 	}
-
-// 	let material = textureData.materials[ colorIndex ];
-
-// 	if ( ! material ) {
-
-// 		let texture = textureData.texture;
-// 		let color = new Color( colors[ colorIndex ] );
-
-// 		let material = new MeshBasicMaterial(
-
-// 			{ alphaMap: texture,
-// 			  transparent: true,
-// 			  color: color,
-// 			  side: FrontSide }
-
-// 		);
-
-// 		textureData.materials[ colorIndex ] = material;
-
-// 	}
-
-// 	return textureData;
-
-// }
-
-
 function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 	fontStyle = fontStyle || '';
@@ -256,9 +161,9 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		let descends = stringDescends( labels );
 
 		//let coascent = ascends ? 0 : fontSize / 8;
-		let codescent = descends ? 0 : fontSize / 8;
-		let ascent = ascends ? fontSize / 8 : 0;
-		let descent = descends ? fontSize / 8 : 0;
+		let codescent = descends ? 0 : fontSize / 4;
+		let ascent = ascends ? fontSize / 4 : 0;
+		let descent = descends ? fontSize / 4 : 0;
 
 		// I don't understand why we need toadd ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
@@ -301,7 +206,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 			context.fillText(
 				labels[ idx ],
 				canvas.width / 2,
-				htOffset + ( idx + 1 ) * lineHeight - descent - fontSize / 4
+				htOffset + ( idx + 1 ) * lineHeight - descent
 			);
 
 		}
@@ -357,7 +262,6 @@ class StarLabel {
 
 		this.vtr = new Vector3();
 		this.orthogVtr = new Vector3();
-		//this.normal = new Vector3();
 
 		if ( starData ) {
 

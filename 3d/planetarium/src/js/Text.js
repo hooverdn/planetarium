@@ -186,8 +186,10 @@ class Text {
 				return Text.charDescends( str );
 
 			case 2:
-				return ! ( Text.isLowerGreek( str.charAt( 0 ) ) &&
-						   Text.isSuperscript( str.charAt( 1 ) ) );
+				// First clause allows for lower Greek with descender, such as gamma.
+				return Text.charDescends( str.charAt( 0 ) ) ||
+					! ( Text.isLowerGreek( str.charAt( 0 ) ) &&
+						Text.isSuperscript( str.charAt( 1 ) ) );
 
 			default:
 				return true;
