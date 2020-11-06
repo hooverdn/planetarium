@@ -157,6 +157,10 @@ class DecoratedPlanet {
 
 					this.mesh.material.normalMap = this.textureData.normal;
 
+				} else if ( this.textureData.bump ) {
+
+					this.mesh.material.bumpMap = this.textureData.bump;
+
 				}
 				this.mesh.material.needsUpdate = true;
 				this.mesh.rotation.y =
@@ -535,7 +539,7 @@ class DecoratedPlanet {
 		const ringGeom = new RingBufferGeometry(
 			self.planet.rings.innerRadius * unit,
 			self.planet.rings.outerRadius * unit,
-			180, 1
+			720, 1
 		);
 
 		var uvs = ringGeom.attributes.uv.array;
@@ -910,7 +914,9 @@ const textures = {
 		shinebackFF: '4000.0',
 	},
 	'Moon': {
-		path: 'images/usgs/moonmap1.jpg', // NRL
+		path: 'images/lroc_color_poles_2k.jpg',
+		//'images/usgs/moonmap1.jpg', // NRL
+		bump: 'images/ldem_3_8bit.jpg',
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
@@ -1049,6 +1055,94 @@ const textures = {
 	},
 	'Enceladus': {
 		path: 'images/usgs/enceladuscyl2.jpg', // USGS
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Mimas': {
+		path: 'images/usgs/mimascyl1.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	// 'Methone': {
+	// 	path: 'images/usgs/grey.jpg',
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
+	// 'Anthe': {
+	// 	path: 'images/usgs/grey.jpg',
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
+	// 'Pallene': {
+	// 	path: 'images/usgs/grey.jpg',
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
+	// 'Atlas': {
+	// 	path: 'images/usgs/grey.jpg',
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
+	'Daphnis': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Pan': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Prometheus': {
+		path: 'images/usgs/prometh2a.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Pandora': {
+		path: 'images/usgs/Pandora-PIA07632-color.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Janus': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Epimetheus': {
+		path: 'images/usgs/grey.jpg',
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1532,6 +1626,17 @@ DecoratedPlanet.init = function ( parent ) {
 		dione: moons.dione,
 		tethys: moons.tethys,
 		enceladus: moons.enceladus,
+		mimas: moons.mimas,
+		// methone: moons.methone,
+		// anthe: moons.anthe,
+		// pallene: moons.pallene,
+		atlas: moons.atlas,
+		daphnis: moons.daphnis,
+		pan: moons.pan,
+		prometheus: moons.prometheus,
+		pandora: moons.pandora,
+		janus: moons.janus,
+		epimetheus: moons.epimetheus,
 	};
 	planets.uranus.moons = {
 		titania: moons.titania,
