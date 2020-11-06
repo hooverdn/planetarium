@@ -814,9 +814,6 @@ class DecoratedPlanet {
 
 	addMesh( textureData ) {
 
-		// let material = createMyStandardMaterial( loadedTextures[ textureData.path ],
-		// 										 new Color( this.planet.color ) );
-
 		let properties = {
 			side: FrontSide,
 			roughness: 1.0,
@@ -835,50 +832,8 @@ class DecoratedPlanet {
 		this.group.add( this.mesh );
 		this.updateRadius();
 
-		//let self = this;
-		// this.mesh.onBeforeRender =
-		// 	function ( renderer, scene, camera, geometry, material ) {
-
-		// 		console.log( 'rendering ' + self.planet.name );
-
-		// 	};
-
 	}
 
-	// createRingMaterialOuter( ringGeom ) {
-
-	// 	// const material = new MeshStandardMaterial( {
-	// 	// 	side: DoubleSide,
-	// 	// 	transparent: true,
-	// 	// 	opacity: 1.0,
-	// 	// 	roughness: 1.0,
-	// 	// 	metalness: 0.0,
-	// 	// } );
-
-	// 	const loader = new TextureLoader();
-	// 	//const loader2 = new TextureLoader();
-	// 	const rings = textures[ this.name ].rings;
-	// 	let self = this;
-	// 	let color = this.mesh.material.color;
-	// 	// let uvs2 = new Float32Array( uvs.length );
-	// 	// ringGeom.setAttribute(
-	// 	// 	'uv2',
-	// 	// 	ringGeom.attributes.uv
-	// 	// 	//new BufferAttribute( uvs2, 2 ).copyVector2sArray( uvs )
-	// 	// );
-
-	// 	loader.load( rings.map, function ( map ) {
-
-	// 		loader.load( rings.alphaMap, function ( alphaMap ) {
-
-	// 			let material = createRingMaterial( map, alphaMap, color );
-
-
-	// 		} );
-
-	// 	} );
-
-	// }
 
 	getShortName() {
 
@@ -1539,6 +1494,7 @@ DecoratedPlanet.loadTextures = function ( next ) {
 				function ( texture ) {
 
 					count --;
+					texture.encoding = THREE.GammaEncoding;
 					loadedTextures[ path ] = texture;
 					if ( count === 0 ) next();
 

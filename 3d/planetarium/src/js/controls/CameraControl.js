@@ -274,7 +274,7 @@ let CameraControl = function ( viewer, renderer ) {
 			);
 			cameraParentWqInverse =
 				camera.parent.getWorldQuaternion( cameraParentWqInverse )
-					.inverse();
+					.invert();
 			startDir.applyQuaternion( cameraParentWqInverse );
 
 			Utils.screenCoordsToWorldDirection(

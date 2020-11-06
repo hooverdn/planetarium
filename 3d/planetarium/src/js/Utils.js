@@ -171,7 +171,7 @@ Utils.worldDirectionToLocal = function () {
 	return function ( obj, worldDir ) {
 
 		obj.parent.getWorldQuaternion( parentWorldQ );
-		worldDir.applyQuaternion( parentWorldQ.inverse() );
+		worldDir.applyQuaternion( parentWorldQ.invert() );
 
 		return worldDir;
 
@@ -546,7 +546,7 @@ Utils.getCameraFrustum = function () {
 	const matrix = new Matrix4();
 	return function ( camera, frustum ) {
 
-		frustum.setFromMatrix(
+		frustum.setFromProjectionMatrix(
 			matrix.multiplyMatrices(
 				camera.projectionMatrix,
 				camera.matrixWorldInverse

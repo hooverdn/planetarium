@@ -95,7 +95,6 @@ varying vec3 vViewPosition;
 #include <shadowmap_pars_fragment>
 #include <bumpmap_pars_fragment>
 #include <normalmap_pars_fragment>
-#include <clearcoat_normalmap_pars_fragment>
 #include <roughnessmap_pars_fragment>
 #include <metalnessmap_pars_fragment>
 #include <logdepthbuf_pars_fragment>
@@ -310,8 +309,6 @@ void main() {
 	#include <metalnessmap_fragment>
 	#include <normal_fragment_begin>
 	#include <normal_fragment_maps>
-	#include <clearcoat_normal_fragment_begin>
-	#include <clearcoat_normal_fragment_maps>
 	#include <emissivemap_fragment>
 
 	// accumulation
@@ -337,7 +334,7 @@ IncidentLight directLight;
     vec3 com;
     float proportion;
 
-	#pragma unroll_loop
+	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
@@ -420,7 +417,7 @@ IncidentLight directLight;
 
 	SpotLight spotLight;
 
-	#pragma unroll_loop
+	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
 
 		spotLight = spotLights[ i ];
@@ -441,7 +438,7 @@ IncidentLight directLight;
 
 	DirectionalLight directionalLight;
 
-	#pragma unroll_loop
+	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
 
 		directionalLight = directionalLights[ i ];
@@ -462,7 +459,7 @@ IncidentLight directLight;
 
 	RectAreaLight rectAreaLight;
 
-	#pragma unroll_loop
+	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_RECT_AREA_LIGHTS; i ++ ) {
 
 		rectAreaLight = rectAreaLights[ i ];
@@ -482,7 +479,7 @@ IncidentLight directLight;
 
 	#if ( NUM_HEMI_LIGHTS > 0 )
 
-		#pragma unroll_loop
+		#pragma unroll_loop_start
 		for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
 
 			irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometry );
@@ -546,7 +543,6 @@ class MaterialBuilder {
 	constructor() {
 
 		this.defines = {
-			USE_UV: '',
 			DISTANCE: '',
 			NUM_POINT_LIGHTS: '1',
 			USE_LOGDEPTHBUF: '',
@@ -583,8 +579,6 @@ class MaterialBuilder {
 	}
 
 	addMap( map, color ) {
-
-		this.defines.USE_MAP = '';
 
 		this.myUniforms.map = { value: map };
 		this.mapUpdatesNeeded.push( 'map' );
@@ -623,7 +617,6 @@ class MaterialBuilder {
 		this.materialParams.side = THREE.DoubleSide;
 
 		this.defines.DOUBLE_SIDED = '';
-		this.defines.USE_MAP = '';
 		this.defines.USE_ALPHAMAP = '';
 
 		this.myUniforms.map = { value: map };
@@ -696,7 +689,14 @@ class MaterialBuilder {
 		}
 		this.materialParams.uniforms = uniforms;
 
-		return new THREE.ShaderMaterial( this.materialParams );
+		let material = new THREE.ShaderMaterial( this.materialParams );
+		if ( this.myUniforms.map ) {
+
+			material.map = this.myUniforms.map.value;
+
+		}
+
+		return material;
 
 	}
 

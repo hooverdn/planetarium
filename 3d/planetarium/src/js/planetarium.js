@@ -164,8 +164,7 @@ function init2( window ) {
 	);
 	renderer.setClearColor( new THREE.Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
-	renderer.gammaInput = true;
-	renderer.gammaOutput = true;
+	renderer.outputEncoding = THREE.GammaEncoding;
 	// so title page can render on top of planetarium
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
