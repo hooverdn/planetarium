@@ -27,7 +27,7 @@ import Line3X from './Line3X.js';
 import {
 	Plane,
 	Vector3,
-} from 'three';
+} from '../../../js/three.js/three.module.js';
 
 const sumInvDistanceFn = function () {
 

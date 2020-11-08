@@ -22,7 +22,19 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import * as THREE from 'three';
+import {
+	//AmbientLight,
+	Color,
+	FontLoader,
+	GammaEncoding,
+	Group,
+	PointLight,
+	Raycaster,
+	Scene,
+	Vector2,
+	Vector3,
+	WebGLRenderer,
+} from '../../js/three.js/three.module.js';
 import { ssettings, } from './SSettings.js';
 import HtmlView from './HtmlView.js';
 import API, { time } from './API.js';
@@ -61,7 +73,7 @@ let controlsElem = document ? document.getElementById( 'controls' ) : null;
 let controlElements =
 	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 
-const pos = new THREE.Vector3();
+const pos = new Vector3();
 let isApple;
 let isAndroid;
 let isMobile = false;
@@ -123,14 +135,14 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
 function init2( window ) {
 
-	let raycaster = new THREE.Raycaster();
-	let mouse = new THREE.Vector2();
+	let raycaster = new Raycaster();
+	let mouse = new Vector2();
 
-	let scene = new THREE.Scene();
+	let scene = new Scene();
 	scene.name = 'scene';
-	scene.background = new THREE.Color( 0x000000 );
+	scene.background = new Color( 0x000000 );
 
-	let group = new THREE.Group();
+	let group = new Group();
 	group.name = 'group';
 	scene.add( group );
 
@@ -159,22 +171,22 @@ function init2( window ) {
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
 	// front of stars or sun.
-	let renderer = new THREE.WebGLRenderer(
+	let renderer = new WebGLRenderer(
 		{ antialias: true, logarithmicDepthBuffer: true }
 	);
-	renderer.setClearColor( new THREE.Color( 0x000000, 1.0 ), 0 );
+	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
-	renderer.outputEncoding = THREE.GammaEncoding;
+	renderer.outputEncoding = GammaEncoding;
 	// so title page can render on top of planetarium
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
 
-	//let planetInfoGroup = new THREE.Group();
+	//let planetInfoGroup = new Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
 	//planetInfoGroup.visible = false;
 	//solarSystem.add( planetInfoGroup );
-	let pointLight = new THREE.PointLight(
+	let pointLight = new PointLight(
 		0xffffff,
 		ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness,
 		distance - unit,
@@ -182,7 +194,7 @@ function init2( window ) {
 	);
 	scene.add( pointLight );
 	// for debugging
-	//const ambientLight = new THREE.AmbientLight( 0x404040 );
+	//const ambientLight = new AmbientLight( 0x404040 );
 	//scene.add( ambientLight );
 
 	// The solarSystem is in Earth's ecliptic plane because
@@ -355,7 +367,7 @@ function init2( window ) {
 
 	const loadFont = function () {
 
-		let loader = new THREE.FontLoader();
+		let loader = new FontLoader();
 
 		return function () {
 
@@ -385,7 +397,7 @@ function init2( window ) {
 	//let shellMesh;
 	// function loadMilkyWayTexture() {
 
-	//     // let loader = new THREE.TextureLoader();
+	//     // let loader = new TextureLoader();
 	//     // //let image = 'images/2000px-MessierStarChart.svg.png';
 	//     // let image = 'images/MilkyWayRev.png';
 	//     // let texture = loader.load( image, function (texture) {
@@ -395,19 +407,19 @@ function init2( window ) {
 	//     // } );
 
 	//     let shellGeom =
-	//         new THREE.SphereBufferGeometry( 510000.0, 180, 180 );
-	//     let shellMaterial = new THREE.MeshBasicMaterial(
+	//         new SphereBufferGeometry( 510000.0, 180, 180 );
+	//     let shellMaterial = new MeshBasicMaterial(
 	// 		{
 
 	// 			//map: texture,
 	// 			color: 0x000000,
 	// 			transparent: true,
 	// 			opacity: 0.0,
-	// 			side: THREE.BackSide,
+	// 			side: BackSide,
 
 	// 		}
 	// 	);
-	//     shellMesh = new THREE.Mesh( shellGeom, shellMaterial );
+	//     shellMesh = new Mesh( shellGeom, shellMaterial );
 	//     scene.add( shellMesh );
 	//     controls.setShellMesh( shellMesh );
 

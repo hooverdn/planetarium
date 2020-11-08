@@ -27,7 +27,7 @@ import {
 	Plane,
 	Quaternion,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { distance } from './Star.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';

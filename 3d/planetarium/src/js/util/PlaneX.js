@@ -26,7 +26,7 @@
 import {
 	Plane,
 	Vector3,
-} from 'three';
+} from '../../../js/three.js/three.module.js';
 
 class PlaneX extends Plane {
 

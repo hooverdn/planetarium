@@ -28,7 +28,7 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { ssettings } from './SSettings.js';
 import { unit, distance, bvToColor } from './StarBase.js';

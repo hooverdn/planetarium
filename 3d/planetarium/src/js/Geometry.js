@@ -28,7 +28,7 @@ import {
 	Spherical,
 	Vector2,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 //import * as numeric from 'numericjs';
 import Utils from './Utils.js';

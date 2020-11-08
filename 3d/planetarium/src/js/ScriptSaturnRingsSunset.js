@@ -26,7 +26,7 @@ import {
 	Spherical,
 	Vector3,
 	Quaternion,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import API from './API.js';
 

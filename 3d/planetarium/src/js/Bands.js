@@ -23,15 +23,14 @@
  */
 
 import {
-
 	BackSide,
 	Group,
 	CylinderBufferGeometry,
 	Mesh,
 	MeshBasicMaterial,
+	Spherical,
 	Vector3,
-
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
@@ -246,7 +245,7 @@ class Bands {
 
 Bands.prototype.setPlanet = function () {
 
-	const sph = new THREE.Spherical();
+	const sph = new Spherical();
 	const axis = new Vector3();
 	const node = new Vector3();
 

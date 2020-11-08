@@ -1,7 +1,7 @@
 
 import {
 	Spherical,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 //import Geometry from './Geometry.js';
 //import phobosVals from './PhobosTopographicalData.js';

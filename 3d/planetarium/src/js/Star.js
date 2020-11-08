@@ -25,7 +25,7 @@
 import {
 	Spherical,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import {
 	distance,

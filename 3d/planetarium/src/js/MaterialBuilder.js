@@ -1,4 +1,14 @@
-import { ShaderChunk, Vector3 } from 'three';
+import {
+	Color,
+	DoubleSide,
+	FrontSide,
+	Matrix3,
+	ShaderChunk,
+	ShaderMaterial,
+	UniformsLib,
+	UniformsUtils,
+	Vector3
+} from '../../js/three.js/three.module.js';
 import Utils from './Utils.js';
 
 const vertexShader = ShaderChunk.meshphysical_vert;
@@ -552,18 +562,18 @@ class MaterialBuilder {
 
 		this.myUniforms = {
 			emissive: { value: Utils.black },
-			diffuse: { value: new THREE.Color( 0xffffff ) },
+			diffuse: { value: new Color( 0xffffff ) },
 			opacity: { value: 1.0 },
 			roughness: { value: 1.0 },
 			metalness: { value: 0.0 },
-			uvTransform: { value: new THREE.Matrix3() },
+			uvTransform: { value: new Matrix3() },
 			sunRadius: { value: 0.0 },
 			brightnessFactor: { value: 3.0 },
 		};
 
 		this.materialParams = {
 			defines: this.defines,
-			side: THREE.FrontSide,
+			side: FrontSide,
 			lights: true,
 			opacity: 1.0,
 
@@ -604,7 +614,7 @@ class MaterialBuilder {
 		this.myUniforms.shinebackCenter = { value: new Vector3() };
 		this.myUniforms.shinebackRadius = { value: 0.0 };
 
-		this.myUniforms.shinebackColor = { value: new THREE.Color( color ) };
+		this.myUniforms.shinebackColor = { value: new Color( color ) };
 		this.myUniforms.shinebackEclipsed = { value: 0.0 };
 		this.myUniforms.sunIntensity = { value: 1.0 };
 
@@ -614,7 +624,7 @@ class MaterialBuilder {
 
 		color = color || Utils.white;
 		this.materialParams.transparent = true;
-		this.materialParams.side = THREE.DoubleSide;
+		this.materialParams.side = DoubleSide;
 
 		this.defines.DOUBLE_SIDED = '';
 		this.defines.USE_ALPHAMAP = '';
@@ -626,7 +636,7 @@ class MaterialBuilder {
 		this.mapUpdatesNeeded.push( 'alphaMap' );
 
 		this.myUniforms.color = { value: color };
-		this.myUniforms.uvTransform = { value: new THREE.Matrix3() };
+		this.myUniforms.uvTransform = { value: new Matrix3() };
 
 		this.myUniforms.brightnessFactor.value = brightnessFactor || 5.0;
 
@@ -648,8 +658,8 @@ class MaterialBuilder {
 
 	addRing( ringAlphaMap ) {
 
-		this.myUniforms.ringCenter = { value: new THREE.Vector3() };
-		this.myUniforms.ringNormal = { value: new THREE.Vector3() };
+		this.myUniforms.ringCenter = { value: new Vector3() };
+		this.myUniforms.ringNormal = { value: new Vector3() };
 		this.myUniforms.ringAlphaMap = { value: ringAlphaMap };
 		this.myUniforms.ringInnerRadius = { value: 1.0 };
 		this.myUniforms.ringOuterRadius = { value: 1.0 };
@@ -663,20 +673,20 @@ class MaterialBuilder {
 	build() {
 
 		let uniforms =
-			THREE.UniformsUtils.merge(
+			UniformsUtils.merge(
 				[
-					THREE.UniformsLib.specularmap,
-					THREE.UniformsLib.envmap,
-					THREE.UniformsLib.aomap,
-					THREE.UniformsLib.lightmap,
-					THREE.UniformsLib.emissivemap,
-					THREE.UniformsLib.bumpmap,
-					THREE.UniformsLib.normalmap,
-					THREE.UniformsLib.displacementmap,
-					THREE.UniformsLib.roughnessmap,
-					THREE.UniformsLib.metalnessmap,
-					THREE.UniformsLib.fog,
-					THREE.UniformsLib.lights,
+					UniformsLib.specularmap,
+					UniformsLib.envmap,
+					UniformsLib.aomap,
+					UniformsLib.lightmap,
+					UniformsLib.emissivemap,
+					UniformsLib.bumpmap,
+					UniformsLib.normalmap,
+					UniformsLib.displacementmap,
+					UniformsLib.roughnessmap,
+					UniformsLib.metalnessmap,
+					UniformsLib.fog,
+					UniformsLib.lights,
 					this.myUniforms,
 				]
 			);
@@ -689,7 +699,7 @@ class MaterialBuilder {
 		}
 		this.materialParams.uniforms = uniforms;
 
-		let material = new THREE.ShaderMaterial( this.materialParams );
+		let material = new ShaderMaterial( this.materialParams );
 		if ( this.myUniforms.map ) {
 
 			material.map = this.myUniforms.map.value;

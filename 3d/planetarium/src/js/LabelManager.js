@@ -26,7 +26,7 @@ import {
 	Group,
 	Spherical,
 	Vector3
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { distance } from './Star.js';
 import StarLabel from './StarLabel.js';

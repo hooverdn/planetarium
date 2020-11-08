@@ -2,7 +2,7 @@
 import {
 	Scene,
 	OrthographicCamera,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 
 class TitlePage {

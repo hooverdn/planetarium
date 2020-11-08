@@ -31,7 +31,7 @@ import {
 	MeshBasicMaterial,
 	PlaneBufferGeometry,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { ssettings, } from './SSettings.js';
 import Text from './Text.js';

@@ -25,7 +25,7 @@
 import API from './API.js';
 import Utils from './Utils.js';
 import { dismissContextMenu } from './ContextMenu.js';
-import { MOUSE } from 'three';
+import { MOUSE } from '../../js/three.js/three.module.js';
 
 let roundToStepAsString = Utils.roundToStepAsString;
 

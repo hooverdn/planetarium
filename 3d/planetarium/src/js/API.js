@@ -24,7 +24,7 @@
 
 import {
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import { viewer } from './Viewer.js';

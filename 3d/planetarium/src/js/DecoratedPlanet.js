@@ -27,6 +27,7 @@ import {
 	Color,
 	Float32BufferAttribute,
 	FrontSide,
+	GammaEncoding,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -38,7 +39,7 @@ import {
 	Spherical,
 	TextureLoader,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { unit, bvToColor } from './StarBase.js';
 import { ssettings } from './SSettings.js';
@@ -1494,7 +1495,7 @@ DecoratedPlanet.loadTextures = function ( next ) {
 				function ( texture ) {
 
 					count --;
-					texture.encoding = THREE.GammaEncoding;
+					texture.encoding = GammaEncoding;
 					loadedTextures[ path ] = texture;
 					if ( count === 0 ) next();
 
@@ -1629,7 +1630,7 @@ DecoratedPlanet.init = function ( parent ) {
 
 };
 
-let solarSystem = new THREE.Group();
+let solarSystem = new Group();
 solarSystem.name = 'solarSystem';
 
 function getPositionInSolarSystem( obj, local ) {

@@ -23,7 +23,11 @@
  */
 
 
-import { Line3, Vector2, Vector3 } from 'three';
+import {
+	Line3,
+	Vector2,
+	Vector3
+} from '../../../js/three.js/three.module.js';
 import PlaneX from './PlaneX.js';
 import Utils from '../Utils.js';
 import Geometry from '../Geometry.js';

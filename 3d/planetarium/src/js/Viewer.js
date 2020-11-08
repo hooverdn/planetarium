@@ -26,11 +26,15 @@
 import {
 	Euler,
 	Group,
+	Mesh,
+	MeshBasicMaterial,
+	TextGeometry,
 	PerspectiveCamera,
-	Spherical,
+	Object3D,
 	Quaternion,
+	Spherical,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 import { distance, unit } from './StarBase.js';
 import { ssettings } from './SSettings.js';
@@ -69,7 +73,7 @@ class Viewer {
 
 		// CameraControl uses this helper to determine the screen
 		// coordinates of the zenith in stargazer mode.
-		var cameraHelper = new THREE.Object3D();
+		var cameraHelper = new Object3D();
 		cameraHelper.visible = false;
 		this.camera.helper = cameraHelper;
 		cameraHelper.position.set( 0, 10000, 0 ); // high above the camera
@@ -1049,7 +1053,7 @@ Viewer.prototype.getViewEquatorial = function () {
 
 Viewer.prototype.displayDirectionText = function () {
 
-	const material = new THREE.MeshBasicMaterial( {
+	const material = new MeshBasicMaterial( {
 		color: 0x444444,
 		transparent: true,
 		opacity: 0.5,
@@ -1059,24 +1063,24 @@ Viewer.prototype.displayDirectionText = function () {
 
 		let sqrt2 = Math.sqrt( 2 );
 
-		var tgE = new THREE.TextGeometry( 'E', {
+		var tgE = new TextGeometry( 'E', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmE = new THREE.Mesh( tgE, material );
+		var tmE = new Mesh( tgE, material );
 		tmE.position.x = - 0.00035;
 		tmE.position.y = 0.001;
 		tmE.position.z = - 0.05;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		this.cameraInnerGroup.add( tmE );
 
-		var tgNE = new THREE.TextGeometry( 'NE', {
+		var tgNE = new TextGeometry( 'NE', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmNE = new THREE.Mesh( tgNE, material );
+		var tmNE = new Mesh( tgNE, material );
 		// for tmNE, tmNW, tmSE, tmSW, we should probably adjust x and
 		// z together
 		tmNE.position.x = - 0.0515 / sqrt2;
@@ -1085,85 +1089,85 @@ Viewer.prototype.displayDirectionText = function () {
 		tmNE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNE );
 
-		var tgN = new THREE.TextGeometry( 'N', {
+		var tgN = new TextGeometry( 'N', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmN = new THREE.Mesh( tgN, material );
+		var tmN = new Mesh( tgN, material );
 		tmN.position.x = - 0.05;
 		tmN.position.y = - 0.00;
 		tmN.position.z = 0.0004;
 		tmN.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmN );
 
-		var tgNW = new THREE.TextGeometry( 'NW', {
+		var tgNW = new TextGeometry( 'NW', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmNW = new THREE.Mesh( tgNW, material );
+		var tmNW = new Mesh( tgNW, material );
 		tmNW.position.x = - 0.0477 / sqrt2;
 		tmNW.position.y = - 0.00;
 		tmNW.position.z = 0.05 / sqrt2;
 		tmNW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmNW );
 
-		var tgW = new THREE.TextGeometry( 'W', {
+		var tgW = new TextGeometry( 'W', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmW = new THREE.Mesh( tgW, material );
+		var tmW = new Mesh( tgW, material );
 		tmW.position.x = 0.0007;
 		tmW.position.y = - 0.00;
 		tmW.position.z = 0.05;
 		tmW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmW );
 
-		var tgSW = new THREE.TextGeometry( 'SW', {
+		var tgSW = new TextGeometry( 'SW', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmSW = new THREE.Mesh( tgSW, material );
+		var tmSW = new Mesh( tgSW, material );
 		tmSW.position.x = 0.05215 / sqrt2;
 		tmSW.position.y = - 0.00;
 		tmSW.position.z = 0.05 / sqrt2;
 		tmSW.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSW );
 
-		var tgS = new THREE.TextGeometry( 'S', {
+		var tgS = new TextGeometry( 'S', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmS = new THREE.Mesh( tgS, material );
+		var tmS = new Mesh( tgS, material );
 		tmS.position.x = 0.05;
 		tmS.position.y = - 0.00;
 		tmS.position.z = - 0.0003;
 		tmS.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmS );
 
-		var tgSE = new THREE.TextGeometry( 'SE', {
+		var tgSE = new TextGeometry( 'SE', {
 			font: font,
 			size: 0.001,
 			height: 0.001,
 		} );
-		var tmSE = new THREE.Mesh( tgSE, material );
+		var tmSE = new Mesh( tgSE, material );
 		tmSE.position.x = 0.0479 / sqrt2;
 		tmSE.position.y = - 0.00;
 		tmSE.position.z = - 0.05 / sqrt2;
 		tmSE.lookAt( Utils.origin );
 		this.cameraInnerGroup.add( tmSE );
 
-		var nameGeom = new THREE.TextGeometry(
+		var nameGeom = new TextGeometry(
 			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
 				font: font,
 				size: 0.00065,
 				height: 0.0003,
 			} );
-		var nameMesh = new THREE.Mesh( nameGeom, material );
+		var nameMesh = new Mesh( nameGeom, material );
 		nameMesh.position.x = - 0.0024;
 		nameMesh.position.y = - 0.0002;
 		nameMesh.position.z = - 0.05;

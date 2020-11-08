@@ -38,7 +38,7 @@ import {
 	Spherical,
 	Vector2,
 	Vector3,
-} from 'three';
+} from '../../../js/three.js/three.module.js';
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';

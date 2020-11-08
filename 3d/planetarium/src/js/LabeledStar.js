@@ -27,7 +27,7 @@ import {
 	Group,
 	Plane,
 	Vector3,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 import { ssettings, } from './SSettings.js';
 import { constellations, allStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';

@@ -25,7 +25,7 @@
 import {
 	Vector3,
 	Quaternion,
-} from 'three';
+} from '../../js/three.js/three.module.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
 

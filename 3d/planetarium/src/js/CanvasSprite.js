@@ -4,7 +4,7 @@ import {
 	Sprite,
 	SpriteMaterial,
 
-} from 'three';
+} from '../../js/three.js/three.module.js';
 import { time } from './Time.js';
 import { realTime } from './ScriptUtils.js';
 

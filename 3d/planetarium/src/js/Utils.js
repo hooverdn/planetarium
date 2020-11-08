@@ -34,7 +34,7 @@ import {
 	Vector3,
 	Vector4,
 
-} from 'three';
+} from '../../js/three.js/three.module.js';
 
 class Utils {
 
