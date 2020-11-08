@@ -24,6 +24,7 @@
 
 import {
 	Vector3,
+	Quaternion,
 } from 'three';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
@@ -136,6 +137,15 @@ class Planet {
 
 		}
 
+		if ( this.refPlane ) {
+
+			this.refQ = new Quaternion();
+			// At this level, z-axis is the vertical pole.
+			// Switches to y-axis in DecoratedPlanet.updatePosition.
+			this.refQ.setFromAxisAngle( Utils.zaxis, Utils.radians( this.refPlane.ra ) );
+
+		}
+
 	}
 
 	getName() {
@@ -242,6 +252,9 @@ class Planet {
 		const zecl = sind( omega ) * sind( i ) * xpr +
 			cosd( omega ) * sind( i ) * ypr;
 		this.ecl.set( xecl, yecl, zecl );
+
+		// rotate to node of ref plane if applicable
+		if ( this.refQ ) this.ecl.applyQuaternion( this.refQ );
 
 	}
 
