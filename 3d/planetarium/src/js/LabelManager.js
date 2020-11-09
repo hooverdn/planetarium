@@ -35,7 +35,7 @@ import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
 import { ssettings } from './SSettings.js';
 
-import { constellations } from './constellations.js';
+import { constellations } from './datalib.js';
 
 import Utils from './Utils.js';
 let radians = Utils.radians;

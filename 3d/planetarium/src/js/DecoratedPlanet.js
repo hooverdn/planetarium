@@ -48,8 +48,7 @@ import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 
-import phobosModel from './PhobosModel.js';
-import deimosModel from './DeimosModel.js';
+import { phobosModel, deimosModel } from './datalib.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;

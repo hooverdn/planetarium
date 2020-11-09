@@ -1,6 +1,5 @@
 import babel from 'rollup-plugin-babel';
 import eslint from 'rollup-plugin-eslint';
-import uglify from 'rollup-plugin-uglify';
 import cleanup from 'rollup-plugin-cleanup';
 import { terser } from 'rollup-plugin-terser';
 
@@ -14,7 +13,7 @@ export default [
 				file: 'js/datalib.min.js',
 			},
 			{
-				file: 'js/datalib.module.min.js',
+				file: 'js/datalib.js',
 				format: 'es',
 			},
 		],

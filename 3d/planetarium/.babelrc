@@ -3,8 +3,8 @@
 	  [
 		"@babel/preset-env",
 		{
-		  "modules": "auto",
-		  "useBuiltIns": "usage",
+		  "modules": false,
+		  //"useBuiltIns": "usage",
 		  "corejs": 3,
 		  "targets": "> 0.25%, not dead"
 		  //{
@@ -16,8 +16,7 @@
 		}
 	  ]
 	],
-	"plugins": [
-	  ["@babel/plugin-external-helpers" ],
-
-	]
+	//"plugins": [
+	//  ["@babel/plugin-external-helpers" ],
+	//]
 }

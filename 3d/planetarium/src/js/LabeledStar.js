@@ -28,8 +28,8 @@ import {
 	Plane,
 	Vector3,
 } from '../../js/three.js/three.module.js';
+import { constellations, allStars } from './datalib.js';
 import { ssettings, } from './SSettings.js';
-import { constellations, allStars } from './constellations.js';
 import DecoratedStar from './DecoratedStar.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import ConstellationLabel from './ConstellationLabel.js';

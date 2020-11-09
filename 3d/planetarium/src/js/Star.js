@@ -34,7 +34,7 @@ import {
 import StarData from './StarData';
 import { greekAlpha, subscripts, superscripts } from './Text.js';
 import Utils from './Utils.js';
-import { constellations } from './constellations.js';
+import { constellations } from './datalib.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
 
 const sphTmp = new Spherical();
