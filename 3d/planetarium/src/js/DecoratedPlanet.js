@@ -530,6 +530,13 @@ class DecoratedPlanet {
 		let builder = new MaterialBuilder();
 		builder.setRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0 );
 		builder.addShadowPlanets( 1 );
+		if ( rings.oppositionSurge ) {
+
+			let angle = rings.oppositionSurge.angle * Math.PI / 180;
+			let amount = rings.oppositionSurge.amount;
+			builder.setOppositionSurge( angle, amount );
+
+		}
 		let ringMaterial = builder.build();
 		// createRingMaterial(
 		// 	ringMap, ringAlphaMap, new Color( 0xffffff ),
@@ -623,6 +630,13 @@ class DecoratedPlanet {
 		let builder = new MaterialBuilder();
 		builder.addMap( map, new Color( this.planet.color ) );
 		builder.addShadowPlanets( shadowNames.length );
+		if ( textureData.oppositionSurge ) {
+
+			let angle = textureData.oppositionSurge.angle * Math.PI / 180;
+			let amount = textureData.oppositionSurge.amount;
+			builder.setOppositionSurge( angle, amount );
+
+		}
 		if ( shinebackPlanet ) {
 
 			builder.setShineback( shinebackPlanet.planet.color, shinebackFF );
@@ -876,6 +890,7 @@ const textures = {
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
+		oppositionSurge: { angle: 4, amount: 0.4 },
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
@@ -895,7 +910,8 @@ const textures = {
 			'Enceladus', 'Dione', 'Tethys' ],
 		rings: {
 			map: 'images/saturnringcolor.jpg',
-			alphaMap: 'images/saturnringpattern.gif'
+			alphaMap: 'images/saturnringpattern.gif',
+			oppositionSurge: { angle: 4, amount: 2.0 },
 		},
 	},
 	'Uranus': {

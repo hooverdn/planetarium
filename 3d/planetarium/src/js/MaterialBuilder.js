@@ -40,6 +40,10 @@ uniform float sunRadius;
 	uniform float ringOuterRadius;
 	uniform sampler2D ringAlphaMap;
 #endif // HAS_RINGS
+#ifdef HAS_OPP_SURGE
+	uniform float oppSurgeRadians;
+	uniform float oppSurgeAmount;
+#endif // HAS_OPP_SURGE
 
 uniform float brightnessFactor;
 float lightFraction;
@@ -378,6 +382,16 @@ IncidentLight directLight;
         pointLight.color *= lightFraction / 3.3;
 
 #endif // HAS_RINGS
+#ifdef HAS_OPP_SURGE
+		vec3 incidentDir = normalize( pointLight.position - geometry.position );
+		float angle = acos( dot( geometry.viewDir, incidentDir ) );
+		if ( angle < oppSurgeRadians ) {
+			float proportion = 1.0 - angle / oppSurgeRadians;
+			float boost = proportion * oppSurgeAmount;
+			pointLight.color *= ( 1.0 + boost );
+
+		}
+#endif // HAS_OPP_SURGE
 
 		//getPointDirectLightIrradianceWithPos(
 		getPointDirectLightIrradiance(
@@ -667,6 +681,14 @@ class MaterialBuilder {
 		this.defines.HAS_RINGS = '';
 
 		this.mapUpdatesNeeded.push( 'ringAlphaMap' );
+
+	}
+
+	setOppositionSurge( radians, amount ) {
+
+		this.myUniforms.oppSurgeRadians = { value: radians };
+		this.myUniforms.oppSurgeAmount = { value: amount };
+		this.defines.HAS_OPP_SURGE = '';
 
 	}
 
