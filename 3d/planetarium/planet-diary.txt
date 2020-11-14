@@ -15587,3 +15587,224 @@ Note:
 - Constellation may be missing if no Bayer or Flamsteed.  Can use this one.
 - What are the plain numbers?
 - None of the stars we are using have "other" names.
+
+
+Nov 1/20
+
+rsync -av alpha dhoover@167.99.182.226:~/doguleez.com
+
+
+Nov 2/20
+
+Label things to do
+Improve label directions?
+Let number labels rotate?
+If star has a name, use two minzooms
+- one for label without the name, one with.
+Merge stars until they start to be resolved?
+- and merge their labels?
+Partially merge when partially resolved?
+
+iOS/Android things to do
+- debug iPad
+- compare many stars or not
+- devise a way to have a variable number of stars, including downloading only those necessary.
+- can I figure out what capabilities of platform are to decide how many stars to have?
+
+Separate DecoratedPlanet into a mesh layer and all the groups and positions.
+
+Star distances
+Proper motion?
+
+Can we make stars come on incrementally?
+
+Colors for Phobos and Deimos, and maybe other moons.
+
+Should I use F in preference to V, but include V on info?
+
+-----------------------------
+
+Old and new pages seem the same on macbook - slow and jerky.
+Performance better with Safari.
+- on safari, moon hiding on planet menus doesn't work, but it scrolls well.
+
+Forward scattering on saturn rings.
+Different color (azure) in winter hemisphere of saturn?
+
+
+Nov 4/20
+
+Upgrade shaders to current three.js.
+
+
+Scattering from rings of Saturn
+
+- Ring optical depth = - ln( proportion of light stopped by ring )
+
+  when ring is between source and observer.
+
+
+
+What about moon opposition effect?  Should not be hard.
+
+
+To do for now
+
+- Docs - source of new moon images.
+- Separate "more stars" and "less stars" versions of page.
+
+- E, Pallene G rings for backlighting.
+
+
+Add shepherd moons
+- janus, epimetheus
+- methone, mimas?
+- anthe
+- pallene
+- phoebe
+- daphnis
+- pan
+- prometheus, pandora
+
+
+What is tilt? If it is rotational inclination, to where.
+
+
+Nov 5/20
+
+Moon images from NASA Scientific Visualization Studio.
+https://svs.gsfc.nasa.gov/4720.
+
+Can we measure label angles for planets based on "up"?
+
+Check celestial pole.
+Check orbital elements for moons.
+
+
+----------------------
+
+New image and bump map for moon. (NASA)
+Add inner moons of Saturn that are rel. large or involved with rings.  Adjust rings and a elements
+so they fit properly.
+Fix confusion between Tethys and Dione.
+
+
+Nov 6/20
+
+Check elements.
+Understand node comment and implement.
+Understand tilt and implement.
+Laplace plane vs reference plane.
+And find what their celestial poles are.
+And rotation at epoch.
+
+Check these things for planets, too, at least node stuff.
+
+
+Nov 7
+LaPlace plane = plane of planet's nodal precession.
+- Can we use that to set the celestial pole at a given time?
+  Would need an initial condition and a rate.
+  Not terribly important, but someone alert could tell, esp. for
+  phobos and deimos.
+
+
+Nov 8/20
+
+Separate constellation and model files so they don't need to be built?
+- Ok, that should work well because those files import no three.js.
+
+-------------------------------------
+
+Opposition surge model.
+
+Range in degrees. alpha
+Max amount max
+
+If angle between light and viewer is theta
+surge( theta ) = 0,  theta > alpha
+               = max * cos( (theta * pi / ( 2 * alpha ) )  theta <= alpha 
+
+Nov 9/20
+
+Should we compute the factor once for the whole planet?
+No, viewer direction could vary significantly, even if sun direction would not.
+
+
+Nov 10/20
+
+Hapke parameters for reflectance.
+Including strength and width of opppsition surge.
+
+Surge params for Saturn rings judged from:
+https://www.planetary.org/space-images/opposition-surge-of-saturns-rings
+
+Tracked planet goes off screen when I change altitude.
+
+Backshine of rings on dark side of saturn?
+Sun through rings of saturn?
+PIA17172
+How do we get rings across the back of saturn?  Shouldn't those rings be in shadow?
+
+Need a map of how much light gets through, how scattered, how colored.
+
+
+Principles for forward scattering:
+
+- same hue and saturation as color at that point
+- luminance proportional to 1 - alpha, depending on direction
+- or maybe uniform in all directions
+  but wouldn't that be the same as the sun shining on it with
+  intensity 1 - alpha times normal?
+
+Can try it, at least.
+
+
+Color of stars - should I shift them all a bit toward the blue from space.  Should I
+change them between modes.
+
+
+Nov 11/20
+
+For seeing through rings, shouldn't light color be something like
+
+    alpha * ( 1 - alpha ) * color
+
+Because with low alpha most goes through without scattering and with high alpha most is just stopped.
+Could there be an issue with some of this scattered light going through? due to alpha?
+Is alpha already going to be multiplied into the color?
+
+I think if emission didn't depend on normal, that *would* make a difference.
+
+Color change stargazing to space-travel:
+Double blue. (Divide by 0.525)
+If that is > 1, multiply color by 1/blue and brightness by blue.
+
+Maybe also involve color - brighter it is, less light must be getting through - on a per wavelength basis.
+Go by alpha times color, maybe.  Or something like that.
+
+
+Nov 12/20
+
+For ring shadowsm need to increase alpha depending on angle.
+Vertical - given alpha.
+Horizontal - 1
+
+Probably 1 - sin( theta ) * ( 1 - alpha )
+Actually 1.0 - min( 1.0, alpha / cos( theta ) ) 
+Could we apply this generally?  Looking at stars, etc., through the rings.
+
+Aren't the cos( theta )'s all the same, because the normals are all in the same direction and the
+light is essentially in the same direction.
+
+
+Nov 13/20
+
+To do backlit correctly, correct photo for alpha and make a new backlit image.
+
+My backlit rings look good with no alpha and sun turned up to 7.
+
+Still doesn't look good on the back.
+Change maps when we change sides?
+Alpha correction doesn't seem to do much.  Maybe looks sharper without it.
+Still looks much better on the front.

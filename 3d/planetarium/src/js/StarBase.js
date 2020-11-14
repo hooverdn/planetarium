@@ -46,7 +46,7 @@ function bvToColor( b_v, level, color ) {
 		b = 1.0;
 		r = g = 1.0 - comin * ( .20 - b_v ) / .53;
 
-	} else if ( b_v <= .60 ) {
+	} else if ( b_v <= .68 ) {
 
 		// white (0.20) to yellow (0.68)
 		r = g = 1.0;
