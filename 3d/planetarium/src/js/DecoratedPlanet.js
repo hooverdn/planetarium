@@ -467,9 +467,10 @@ class DecoratedPlanet {
 
 		if ( this.name === 'Sun' ) {
 
+			let sunColor = bvToColor( 0.656, 5, new Color() );
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
-				color: bvToColor( 0.656, 5, new Color() ),
+				color: sunColor,
 			} );
 
 			this.mesh = new Mesh( planetGeom, material );
@@ -535,6 +536,11 @@ class DecoratedPlanet {
 			let angle = rings.oppositionSurge.angle * Math.PI / 180;
 			let amount = rings.oppositionSurge.amount;
 			builder.setOppositionSurge( angle, amount );
+
+		}
+		if ( rings.fwdScatterMap ) {
+
+			builder.setFwdScatter( loadedTextures[ rings.fwdScatterMap ] );
 
 		}
 		let ringMaterial = builder.build();
@@ -909,8 +915,10 @@ const textures = {
 			'Titan', 'Rhea', 'Iapetus',
 			'Enceladus', 'Dione', 'Tethys' ],
 		rings: {
-			map: 'images/saturnringcolor.jpg',
+			//map: 'images/saturnringcolor.jpg',
+			map: 'images/Backlit_Saturn_Ring_Section2.jpg',
 			alphaMap: 'images/saturnringpattern.gif',
+			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 			oppositionSurge: { angle: 4, amount: 2.0 },
 		},
 	},
@@ -1548,6 +1556,8 @@ DecoratedPlanet.loadTextures = function ( next ) {
 
 				loadTexture( textureData.rings.map );
 				loadTexture( textureData.rings.alphaMap );
+				if ( textureData.rings.fwdScatterMap )
+					loadTexture( textureData.rings.fwdScatterMap );
 
 			}
 

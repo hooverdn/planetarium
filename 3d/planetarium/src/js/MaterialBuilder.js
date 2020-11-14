@@ -44,6 +44,9 @@ uniform float sunRadius;
 	uniform float oppSurgeRadians;
 	uniform float oppSurgeAmount;
 #endif // HAS_OPP_SURGE
+#ifdef FWD_SCATTER
+	uniform sampler2D fwdScatterMap;
+#endif // FWD_SCATTER
 
 uniform float brightnessFactor;
 float lightFraction;
@@ -250,14 +253,17 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
     float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
+
+	vec3 dirToIntersection = normalize( intersection - pos );
+	float cosTheta = dot( dirToIntersection, normalize( intersection ) );
 	texelColor = mapTexelToLinear( texelColor );
 
-    return 1.0 - texelColor.g;
+    return cosTheta < texelColor.g
+		? 0.0 : 1.0 - texelColor.g / cosTheta;
 
 }
 
 #endif // HAS_RINGS
-
 
 // Height of center of disk is r0
 float getDiskComScalar( float r0 ) {
@@ -348,10 +354,47 @@ IncidentLight directLight;
     vec3 com;
     float proportion;
 
+#ifdef FWD_SCATTER
+	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
+	alphaTexelColor = mapTexelToLinear( alphaTexelColor );
+	vec4 fwdScatterTexelColor = texture2D( fwdScatterMap, vec2( 0.5, vUv ) );
+	fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
+	fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
+#endif // FWD_SCATTER
+
 	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
+
+#ifdef FWD_SCATTER
+		vec3 diff = pointLight.position - geometry.position;
+		float c = dot( geometry.normal, diff );
+		if ( c < 0.0 ) {
+
+			diff = diff - 2.0 * c * geometry.normal;
+			pointLight.position = geometry.position + diff;
+			vec3 lightDir = normalize( diff );
+			material.diffuseColor /= alphaTexelColor.g;
+			//geometry.normal *= - 1.0;
+
+
+			float cosTheta = abs( dot( geometry.normal, lightDir ) );
+			//float alpha = cosTheta < alphaTexelColor.g
+			//	? 1.0 : alphaTexelColor.g / cosTheta;
+
+			float scatterCoeff = cosTheta < 0.001
+				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / cosTheta ) / alphaTexelColor.g;
+
+			// What if there is more than one light?
+			pointLight.color *= scatterCoeff;
+			//pointLight.color = vec3( 0.0, scatterCoeff, 0.0 );
+			//pointLight.color.r *= 0.5;
+			//pointLight.color.b *= 2.0;
+			//pointLight.color.b *= 2.0;
+	}
+#endif // FWD_SCATTER
+
         lightFraction = 1.0;
 
 #if NUM_SHADOW_PLANETS > 0
@@ -406,6 +449,9 @@ IncidentLight directLight;
 		#endif
 
 		RE_Direct( directLight, geometry, material, reflectedLight );
+#ifdef FWD_SCATTER
+		geometry.normal *= - 1.0;
+#endif // FWD_SCATTER
 	}
 
 #ifdef SHINE_BACK
@@ -634,6 +680,14 @@ class MaterialBuilder {
 
 	}
 
+	setFwdScatter( fwdScatterMap ) {
+
+		this.defines.FWD_SCATTER = '';
+		this.myUniforms.fwdScatterMap = { value: fwdScatterMap };
+		this.mapUpdatesNeeded.push( 'fwdScatterMap' );
+
+	}
+
 	setRingMaterial( map, alphaMap, color, brightnessFactor ) {
 
 		color = color || Utils.white;
@@ -641,14 +695,17 @@ class MaterialBuilder {
 		this.materialParams.side = DoubleSide;
 
 		this.defines.DOUBLE_SIDED = '';
-		this.defines.USE_ALPHAMAP = '';
 
 		this.myUniforms.map = { value: map };
 		this.mapUpdatesNeeded.push( 'map' );
 
-		this.myUniforms.alphaMap = { value: alphaMap };
-		this.mapUpdatesNeeded.push( 'alphaMap' );
+		if ( alphaMap ) {
 
+			this.defines.USE_ALPHAMAP = '';
+			this.myUniforms.alphaMap = { value: alphaMap };
+			this.mapUpdatesNeeded.push( 'alphaMap' );
+
+		}
 		this.myUniforms.color = { value: color };
 		this.myUniforms.uvTransform = { value: new Matrix3() };
 
@@ -716,7 +773,8 @@ class MaterialBuilder {
 		let len = this.mapUpdatesNeeded.length;
 		for ( let idx = 0; idx < len; idx ++ ) {
 
-			uniforms[ this.mapUpdatesNeeded[ idx ] ].value.needsUpdate = true;
+			if ( this.mapUpdatesNeeded[ idx ] )
+				uniforms[ this.mapUpdatesNeeded[ idx ] ].value.needsUpdate = true;
 
 		}
 		this.materialParams.uniforms = uniforms;
