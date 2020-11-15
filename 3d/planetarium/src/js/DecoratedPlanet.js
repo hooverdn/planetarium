@@ -198,8 +198,6 @@ class DecoratedPlanet {
 		let startRadius = this.eqRadius;
 		let sqrtZoom = Math.sqrt( ssettings.get( 'view', 'zoom' ) );
 
-		let sunbrightness =
-			ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness;
 		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
 		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
 		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
@@ -538,9 +536,12 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+		builder.setFwdScatter();
 		if ( rings.fwdScatterMap ) {
 
-			builder.setFwdScatter( loadedTextures[ rings.fwdScatterMap ] );
+			this.sameSide = true;
+			this.ringsMap = loadedTextures[ rings.map ];
+			this.ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
 
 		}
 		let ringMaterial = builder.build();
@@ -581,17 +582,13 @@ class DecoratedPlanet {
 			let planetWorldPosition = new Vector3();
 			let planetWorldScale = new Vector3();
 			let sunWorldScale = new Vector3();
+			let sunWorldPosition = new Vector3();
+			let cameraWorldPosition = new Vector3();
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				if ( self.mesh ) {
 
 					self.mesh.getWorldPosition( planetWorldPosition );
-					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
-					self.mesh.getWorldScale( planetWorldScale );
-					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
-					// Scale assumed same in all directions, though it actually isn't.
-					let planetRadius = planetWorldScale.x * self.getGeometryRadius();
-					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
 
 					if ( planets.sun && planets.sun.mesh ) {
 
@@ -600,7 +597,42 @@ class DecoratedPlanet {
 						material.uniforms.sunRadius.value =
 							sunWorldScale.x * sunMesh.geometry.parameters.radius;
 
+						if ( self.ringsFwdScatterMap ) {
+
+							sunMesh.getWorldPosition( sunWorldPosition );
+							camera.getWorldPosition( cameraWorldPosition );
+
+							sunWorldPosition.sub( planetWorldPosition );
+							cameraWorldPosition.sub( planetWorldPosition );
+
+							let sameSide = Geometry.sameSideOfPlane(
+								self.northPoleDir,
+								sunWorldPosition,
+								cameraWorldPosition
+							);
+							if ( sameSide !== self.sameSide ) {
+
+								self.sameSide = sameSide;
+								let uniforms = self.ringMesh.material.uniforms;
+								uniforms.map.value =
+									sameSide ?
+										self.ringsMap :
+										self.ringsFwdScatterMap;
+								uniforms.map.value.needsUpdate = true;
+
+							}
+
+						}
+
 					}
+
+					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
+					self.mesh.getWorldScale( planetWorldScale );
+					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
+					// Scale assumed same in all directions, though it actually isn't.
+					let planetRadius = planetWorldScale.x * self.getGeometryRadius();
+					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
+
 					material.uniformsNeedUpdate = true;
 
 				}
@@ -915,8 +947,7 @@ const textures = {
 			'Titan', 'Rhea', 'Iapetus',
 			'Enceladus', 'Dione', 'Tethys' ],
 		rings: {
-			//map: 'images/saturnringcolor.jpg',
-			map: 'images/Backlit_Saturn_Ring_Section2.jpg',
+			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif',
 			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 			oppositionSurge: { angle: 4, amount: 2.0 },
@@ -1275,6 +1306,8 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+		this.northPoleDir = this.northPoleDir || new Vector3();
+		this.northPoleDir.setFromSpherical( this.northPole );
 		if ( this.planet.refPlane ) {
 
 			refPlaneNormal.set(

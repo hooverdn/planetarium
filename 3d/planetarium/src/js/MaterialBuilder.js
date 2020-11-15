@@ -44,9 +44,6 @@ uniform float sunRadius;
 	uniform float oppSurgeRadians;
 	uniform float oppSurgeAmount;
 #endif // HAS_OPP_SURGE
-#ifdef FWD_SCATTER
-	uniform sampler2D fwdScatterMap;
-#endif // FWD_SCATTER
 
 uniform float brightnessFactor;
 float lightFraction;
@@ -357,7 +354,7 @@ IncidentLight directLight;
 #ifdef FWD_SCATTER
 	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
 	alphaTexelColor = mapTexelToLinear( alphaTexelColor );
-	vec4 fwdScatterTexelColor = texture2D( fwdScatterMap, vec2( 0.5, vUv ) );
+	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
 	fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
 	fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
 #endif // FWD_SCATTER
@@ -375,7 +372,7 @@ IncidentLight directLight;
 			diff = diff - 2.0 * c * geometry.normal;
 			pointLight.position = geometry.position + diff;
 			vec3 lightDir = normalize( diff );
-			material.diffuseColor /= alphaTexelColor.g;
+			//material.diffuseColor /= alphaTexelColor.g;
 			//geometry.normal *= - 1.0;
 
 
@@ -383,8 +380,11 @@ IncidentLight directLight;
 			//float alpha = cosTheta < alphaTexelColor.g
 			//	? 1.0 : alphaTexelColor.g / cosTheta;
 
-			float scatterCoeff = cosTheta < 0.001
-				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / cosTheta ) / alphaTexelColor.g;
+			float scatterCoeff = alphaTexelColor.g * ( 1.0 - alphaTexelColor.g );
+			//float scatterCoeff = alphaTexelColor.g;// < 0.3509 ? 1.0 : 0.0; //* ( 1.0 - alphaTexelColor.g );
+
+			//float scatterCoeff = cosTheta < 0.001
+			//	? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / cosTheta );// / alphaTexelColor.g;
 
 			// What if there is more than one light?
 			pointLight.color *= scatterCoeff;
@@ -680,9 +680,13 @@ class MaterialBuilder {
 
 	}
 
-	setFwdScatter( fwdScatterMap ) {
+	setFwdScatter() {
 
 		this.defines.FWD_SCATTER = '';
+	}
+
+	updateFwdScatterMap( fwdScatterMap ) {
+
 		this.myUniforms.fwdScatterMap = { value: fwdScatterMap };
 		this.mapUpdatesNeeded.push( 'fwdScatterMap' );
 

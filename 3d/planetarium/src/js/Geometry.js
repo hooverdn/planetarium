@@ -563,6 +563,15 @@ class Geometry {
 
 	}
 
+	static sameSideOfPlane( normal, pos1, pos2 ) {
+
+		let dot1 = normal.dot( pos1 );
+		let dot2 = normal.dot( pos2 );
+		return ( dot1 >= 0 && dot2 >= 0 ) ||
+			( dot1 <= 0 && dot2 <= 0 );
+
+	}
+
 }
 
 Geometry.dirAndUpToQuaternion = function () {
