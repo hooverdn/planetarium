@@ -66,9 +66,9 @@ float lightFraction;
 #endif
 
 #ifdef SHINE_BACK
-    uniform vec3 shinebackCenter;
+	uniform vec3 shinebackCenter;
 	uniform float shinebackRadius;
-    uniform vec3 shinebackColor;
+	uniform vec3 shinebackColor;
 	uniform float shinebackEclipsed;
 	uniform float sunIntensity;
 #endif
@@ -116,20 +116,20 @@ varying vec3 vViewPosition;
 
 float distanceSqFromLine( in vec3 p, in vec3 q, in vec3 r, float radiusSq ) {
 
-    vec3 u = q - p;
-    vec3 v = r - p;
-    float d = dot(u, v);
-    if ( d <= 0.0 ) return 1.0;
+	vec3 u = q - p;
+	vec3 v = r - p;
+	float d = dot(u, v);
+	if ( d <= 0.0 ) return 1.0;
 
-    float dotSq = d * d;
-    float uSq = dot(u, u);
-    float vSq = dot(v, v);
-    float distSq = vSq - dotSq / uSq;
+	float dotSq = d * d;
+	float uSq = dot(u, u);
+	float vSq = dot(v, v);
+	float distSq = vSq - dotSq / uSq;
 
-    if ( distSq < radiusSq )
-        return 0.0;
-    else
-        return 1.0;
+	if ( distSq < radiusSq )
+		return 0.0;
+	else
+		return 1.0;
 }
 
 
@@ -137,10 +137,10 @@ float distanceSqFromLine( in vec3 p, in vec3 q, in vec3 r, float radiusSq ) {
 float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3 end ) {
 
 	//vec3 direction = end - start;
-    //float denom = dot( normal, direction );
+	//float denom = dot( normal, direction );
 
-    //if ( denom == 0.0 ) return 0.0;  // no solution unless dot( normal, start ) == c
-    return ( c - dot( normal, start ) ) / dot( normal, end - start);
+	//if ( denom == 0.0 ) return 0.0;  // no solution unless dot( normal, start ) == c
+	return ( c - dot( normal, start ) ) / dot( normal, end - start);
 
 }
 
@@ -161,10 +161,10 @@ float overlap( in float r1, in float r2, in float dist ) {
 	// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
 	// vec2( dist, 0 ).
 	if ( r2 - dist >= r1 ) return PI * r1 * r1;
-    else if ( r1 - dist >= r2 ) return PI * r2 * r2;
+	else if ( r1 - dist >= r2 ) return PI * r2 * r2;
 
-    float x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
-    if ( x < - r1 || x > r1 || ( dist - x ) < -r2 || ( dist - x ) > r2 ) return 0.0;
+	float x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
+	if ( x < - r1 || x > r1 || ( dist - x ) < -r2 || ( dist - x ) > r2 ) return 0.0;
 
 	float y = sqrt( r1 * r1 - x * x );
 	float alpha = acos( x / r1 );
@@ -180,10 +180,10 @@ float overlap( in float r1, in float r2, in float dist ) {
 // the whole disk of the planet is closer and the proportion of overlap
 // is the proportion of eclipse.
 float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
-	  		              in vec3[NUM_SHADOW_PLANETS] planetCenters,
+						  in vec3[NUM_SHADOW_PLANETS] planetCenters,
 						  in float[NUM_SHADOW_PLANETS] planetRadii ) {
 
-    float eclipsed = 0.0;
+	float eclipsed = 0.0;
 
 	// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
 	sunCenter = sunCenter - pos;
@@ -191,31 +191,31 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 	sunCenter = sunCenter / sunDist;
 	sunRadius = sunRadius / sunDist;
 
-    for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
+	for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
 
-	    vec3 planetCenter = planetCenters[idx];
+		vec3 planetCenter = planetCenters[idx];
 		float planetRadius = planetRadii[idx];
 
-        if (planetRadius != 0.0 ) {
+		if (planetRadius != 0.0 ) {
 
 			 planetCenter -= pos;
 
-	        float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
-    	    // unless planet and sun are in the same direction, there can't be any eclipse.
-        	if ( t <= 0.0 ) return 0.0;
+			float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
+			// unless planet and sun are in the same direction, there can't be any eclipse.
+			if ( t <= 0.0 ) return 0.0;
 
 			planetCenter = t * planetCenter;
 			planetRadius *= t;
 
 			float dist = length( sunCenter - planetCenter );
 
-		    eclipsed += overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
+			eclipsed += overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
 		}
 	}
 	return clamp( eclipsed, 0.0, 1.0 );
 
 }
-#endif  // NUM_SHADOW_PLANETS > 0
+#endif	// NUM_SHADOW_PLANETS > 0
 
 #ifdef HAS_RINGS
 
@@ -223,9 +223,9 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos ) {
 
 	vec3 direction = lightPos - pos;
-    pos = pos - center;
-    lightPos = lightPos - center;
-    if ( dot( lightPos, pos ) <= 0.0 )
+	pos = pos - center;
+	lightPos = lightPos - center;
+	if ( dot( lightPos, pos ) <= 0.0 )
 		 return vec3( 0.0 ); // sun on other side of planet
 
 	float denom = dot( normal, direction );
@@ -233,30 +233,36 @@ vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 
 	float t = - dot( normal, pos ) / denom;
 
-    vec3 intersection = direction * t + pos;
+	vec3 intersection = direction * t + pos;
 
-    if ( dot( lightPos, intersection ) < 0.0 ) return vec3( 0.0 );
+	if ( dot( lightPos, intersection ) < 0.0 ) return vec3( 0.0 );
 
 	return intersection;
 
 }
 
 float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos,
-                     float ringInner, float ringOuter ) {
+					 float ringInner, float ringOuter ) {
 
-    vec3 intersection = linePlaneIntersection( normal, center, pos, lightPos );
-    float radius = length( intersection );
-    if ( radius < ringInner || radius > ringOuter ) return 1.0;
-    float u = ( radius - ringInner ) / ( ringOuter - ringInner );
+	vec3 intersection = linePlaneIntersection( normal, center, pos, lightPos );
+	float radius = length( intersection );
+	if ( radius < ringInner || radius > ringOuter ) return 1.0;
+	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
 
 	vec3 dirToIntersection = normalize( intersection - pos );
-	float cosTheta = dot( dirToIntersection, normalize( intersection ) );
+	float dotProd = dot( dirToIntersection, normalize( intersection ) );
+	float cosTheta = sqrt( 1.0 - dotProd * dotProd );
 	texelColor = mapTexelToLinear( texelColor );
 
-    return cosTheta < texelColor.g
-		? 0.0 : 1.0 - texelColor.g / cosTheta;
+	//return texelColor.g * ( 1.0 - texelColor.g );
+	float scatterCoeff = cosTheta < 0.001
+		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / cosTheta );
+	return scatterCoeff;
+
+	//return cosTheta < texelColor.g
+	//	? 0.0 : 1.0 - texelColor.g / ( 2.0 * cosTheta );
 
 }
 
@@ -265,38 +271,38 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 // Height of center of disk is r0
 float getDiskComScalar( float r0 ) {
 
-    return ( 1.0 + r0 ) / 2.0;
+	return ( 1.0 + r0 ) / 2.0;
 
 }
 
 float proportionAboveHorizonAndCom(
-    const in float c,
-    const in vec3 normal,
-    const in vec3 sunCenter,
-    float radius,
-    out vec3 com
+	const in float c,
+	const in vec3 normal,
+	const in vec3 sunCenter,
+	float radius,
+	out vec3 com
 ) {
 
-    float offset = dot( normal, sunCenter ) - c;
-    com = sunCenter;
+	float offset = dot( normal, sunCenter ) - c;
+	com = sunCenter;
 
-    if ( offset >= radius ) return 1.0;
-    if ( offset <= - radius ) return 0.0;
+	if ( offset >= radius ) return 1.0;
+	if ( offset <= - radius ) return 0.0;
 
-    float cos_alpha = - offset / radius;
-    float alpha = acos( cos_alpha );
-    float proportion = ( alpha - cos_alpha * sin( alpha ) ) / PI;
-    float comScalar = getDiskComScalar( cos_alpha );
+	float cos_alpha = - offset / radius;
+	float alpha = acos( cos_alpha );
+	float proportion = ( alpha - cos_alpha * sin( alpha ) ) / PI;
+	float comScalar = getDiskComScalar( cos_alpha );
 
-    com += normal * radius * comScalar;
-    return clamp( proportion, 0.0, 1.0 );
+	com += normal * radius * comScalar;
+	return clamp( proportion, 0.0, 1.0 );
 
 }
 
 void getPointDirectLightIrradianceWithPos( const in PointLight pointLight,
-          const in GeometricContext geometry,
-          const in vec3 lightPos,
-          out IncidentLight directLight ) {
+		  const in GeometricContext geometry,
+		  const in vec3 lightPos,
+		  out IncidentLight directLight ) {
 
 		vec3 lVector = lightPos - geometry.position;
 		directLight.direction = normalize( lVector );
@@ -329,7 +335,8 @@ void main() {
 	#include <emissivemap_fragment>
 
 	// accumulation
-	#include <lights_physical_fragment>
+	//#include <lights_physical_fragment>
+	PhysicalMaterial material;
 	//#include <lights_fragment_begin>
 GeometricContext geometry;
 
@@ -348,15 +355,18 @@ IncidentLight directLight;
 #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
 	PointLight pointLight;
-    vec3 com;
-    float proportion;
+	vec3 com;
+	float proportion;
 
 #ifdef FWD_SCATTER
 	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
 	alphaTexelColor = mapTexelToLinear( alphaTexelColor );
 	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
-	fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
-	fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
+	//fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
+	//fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
+	material.diffuseColor = diffuseColor.rgb / alphaTexelColor.g;
+#else
+material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
 
 	#pragma unroll_loop_start
@@ -372,57 +382,44 @@ IncidentLight directLight;
 			diff = diff - 2.0 * c * geometry.normal;
 			pointLight.position = geometry.position + diff;
 			vec3 lightDir = normalize( diff );
-			//material.diffuseColor /= alphaTexelColor.g;
-			//geometry.normal *= - 1.0;
-
 
 			float cosTheta = abs( dot( geometry.normal, lightDir ) );
-			//float alpha = cosTheta < alphaTexelColor.g
-			//	? 1.0 : alphaTexelColor.g / cosTheta;
+			float scatterCoeff = cosTheta < 0.001
+				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( 4.0 * cosTheta ) );
 
-			float scatterCoeff = alphaTexelColor.g * ( 1.0 - alphaTexelColor.g );
-			//float scatterCoeff = alphaTexelColor.g;// < 0.3509 ? 1.0 : 0.0; //* ( 1.0 - alphaTexelColor.g );
-
-			//float scatterCoeff = cosTheta < 0.001
-			//	? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / cosTheta );// / alphaTexelColor.g;
-
-			// What if there is more than one light?
 			pointLight.color *= scatterCoeff;
-			//pointLight.color = vec3( 0.0, scatterCoeff, 0.0 );
-			//pointLight.color.r *= 0.5;
-			//pointLight.color.b *= 2.0;
-			//pointLight.color.b *= 2.0;
+
 	}
 #endif // FWD_SCATTER
 
-        lightFraction = 1.0;
+		lightFraction = 1.0;
 
 #if NUM_SHADOW_PLANETS > 0
-        lightFraction -= proportionEclipsed(geometry.position,
-                                            pointLight.position, sunRadius,
-                                            sPlanetCenters, sPlanetRadii);
+		lightFraction -= proportionEclipsed(geometry.position,
+											pointLight.position, sunRadius,
+											sPlanetCenters, sPlanetRadii);
 #endif // NUM_SHADOW_PLANETS;
 
 		// The division is a hack because I haven't figured out why things come out
-		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
-        pointLight.color *= lightFraction / brightnessFactor;
+		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
+		pointLight.color *= lightFraction / brightnessFactor;
 
-        proportion = proportionAboveHorizonAndCom(
-            dot( geometry.normal, geometry.position ),
-            geometry.normal,
-            pointLight.position,
-            sunRadius,
-            com );
+		proportion = proportionAboveHorizonAndCom(
+			dot( geometry.normal, geometry.position ),
+			geometry.normal,
+			pointLight.position,
+			sunRadius,
+			com );
 
-        pointLight.color *= proportion;
-        pointLight.position = com;
+		pointLight.color *= proportion;
+		pointLight.position = com;
 
 #ifdef HAS_RINGS
-        lightFraction = computeLightFraction(ringNormal, ringCenter, geometry.position,
+		lightFraction = computeLightFraction(ringNormal, ringCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
 		// The division is a hack because I haven't figured out why things come out
-		//  too bright with a ShaderMaterial that imitates MeshStandardMaterial.
-        pointLight.color *= lightFraction / 3.3;
+		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
+		pointLight.color *= lightFraction / 3.3;
 
 #endif // HAS_RINGS
 #ifdef HAS_OPP_SURGE
@@ -438,11 +435,11 @@ IncidentLight directLight;
 
 		//getPointDirectLightIrradianceWithPos(
 		getPointDirectLightIrradiance(
-            pointLight,
-            geometry,
-            //com,
-            directLight
-        );
+			pointLight,
+			geometry,
+			//com,
+			directLight
+		);
 
 		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
 		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
@@ -456,7 +453,7 @@ IncidentLight directLight;
 
 #ifdef SHINE_BACK
 
-    // Treat "shineback" from a planet as a pointlight from
+	// Treat "shineback" from a planet as a pointlight from
 	// the center of that planet.
 
 	PointLight shinebackLight;
@@ -467,15 +464,15 @@ IncidentLight directLight;
 	float sunDist = length( toSun );
 
 	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
-   	shinebackLight.position = shinebackCenter;
+		shinebackLight.position = shinebackCenter;
 
 	// The shineback fudge factor is to make old-moon-in-the-new-moon's-arms
 	// look about right.  The Earth equivalent is barely visible.
 	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
-	 				   shinebackRadius * shinebackRadius * sunIntensity * SHINE_BACK_FF;
-    // PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
-    shinebackLight.distance = 0.0;
-  	shinebackLight.decay = 1.0;
+					   shinebackRadius * shinebackRadius * sunIntensity * SHINE_BACK_FF;
+	// PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
+	shinebackLight.distance = 0.0;
+	shinebackLight.decay = 1.0;
 	getPointDirectLightIrradiance( shinebackLight, geometry, directLight );
 	RE_Direct( directLight, geometry, material, reflectedLight );
 #endif // SHINE_BACK
@@ -683,6 +680,7 @@ class MaterialBuilder {
 	setFwdScatter() {
 
 		this.defines.FWD_SCATTER = '';
+
 	}
 
 	updateFwdScatterMap( fwdScatterMap ) {
