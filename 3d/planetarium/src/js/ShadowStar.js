@@ -64,7 +64,8 @@ const moonPriority = {
 			  'prometheus', 'pandora', 'janus', 'epimetheus', ],
 	Earth: [ 'moon' ],
 	Mars: [ 'phobos', 'deimos', ],
-	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda', ],
+	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda',
+			  'cordelia', 'ophelia', 'margaret' ],
 	Neptune: [ 'triton', ],
 };
 

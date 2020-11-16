@@ -51,6 +51,8 @@ const j2000_millis = j2000.getTime();
 // http://njsas.org/projects/speed_of_light/roemer/tt-utc.html
 const e1997_01_16_00TT =
 	  new Date( '1997-01-16T00:00:00.000Z' ).getTime() - 64184;
+const e1986_01_19_50TT =
+	  new Date( '1986-01-19T12:00:00.000Z' ).getTime() - 64184;
 const e1980_01_01_00TT =
 	  new Date( '1980-01-01T00:00:00.000Z' ).getTime() - 64184;
 const e1950_01_01_00TT =
@@ -459,7 +461,7 @@ const planetInfo = {
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
 		rotationAtEpoch: 0,
-		rings: { innerRadius: 26800, outerRadius: 51207 }, // epsilon
+		rings: { innerRadius: 26840, outerRadius: 53400 /* 51245.4*/ }, // epsilon
 		// ring + avg(?) width//97700 }, // in KM
 	},
 	neptune: {
@@ -1106,6 +1108,58 @@ let moonInfo = {
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
 		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
+		rotationAtEpoch: 0,
+	},
+	cordelia: {
+		planet: 'uranus',
+		name: 'Cordelia',
+		diamKM: 20 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1986_01_19_50TT,
+		a_0: 49800 / AU, a_dot: 0,
+		e_0: 0.0003, e_dot: 0,
+		obar_0: 136.827, obar_dot: 36000000 / 328,
+		M_0: 254.805, M_dot: 1074.5183162 * 36525,
+		i_0: 0.085, i_dot: 0,
+		oMega_0: 38.374, oMega_dot: 36000000 / 657,
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
+		rotationAtEpoch: 0,
+	},
+	ophelia: {
+		planet: 'uranus',
+		name: 'Ophelia',
+		diamKM: 21 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1986_01_19_50TT,
+		a_0: 53800 / AU, a_dot: 0,
+		e_0: 0.0099, e_dot: 0,
+		obar_0: 17.761, obar_dot: 36000000 / 376,
+		M_0: 116.259, M_dot: 956.4283330 * 36525,
+		i_0: 0.104, i_dot: 0,
+		oMega_0: 164.048, oMega_dot: 36000000 / 862,
+		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
+		rotationAtEpoch: 0,
+	},
+	margaret: {
+		planet: 'uranus',
+		name: 'Margaret',
+		diamKM: 10 * 2,
+		meanDistance: 2872.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: e1986_01_19_50TT,
+		a_0: 14146700 / AU, a_dot: 0,
+		e_0: 0.6772, e_dot: 0,
+		obar_0: 90.017, obar_dot: 36000000 / 12057739220,
+		M_0: 122.187, M_dot: 0.2167366 * 36525,
+		i_0: 57.367, i_dot: 0,
+		oMega_0: 7.067, oMega_dot: 36000000 / 987.080,
+		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
+		refPlane: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
+		rotationRate: 0,  // unknown
 		rotationAtEpoch: 0,
 	},
 	triton: {

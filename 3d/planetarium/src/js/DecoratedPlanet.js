@@ -1199,6 +1199,27 @@ const textures = {
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
+	'Cordelia': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Ophelia': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Uranus' ],
+		shinebackPlanet: 'Uranus',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Margaret': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		//albedoAdj: 0.3,
+	},
 	'Triton': {
 		path: 'images/usgs/tritoncyl1b.jpg', // NASA/USGS
 		rotationDegrees: 0,
@@ -1659,6 +1680,9 @@ DecoratedPlanet.init = function ( parent ) {
 		ariel: moons.ariel,
 		umbriel: moons.umbriel,
 		miranda: moons.miranda,
+		cordelia: moons.cordelia,
+		ophelia: moons.ophelia,
+		margaret: moons.margaret,
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,

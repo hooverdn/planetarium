@@ -66,6 +66,9 @@ const planetVisibilityMap = {
 	ariel: false,
 	umbriel: false,
 	miranda: false,
+	cordelia: false,
+	ophelia: false,
+	margaret: false,
 	triton: false,
 };
 
