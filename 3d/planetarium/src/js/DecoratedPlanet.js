@@ -933,19 +933,20 @@ const textures = {
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
 		normal: 'images/mars_1k_normal.jpg',
+		//shadowingPlanets: [ 'Phobos' ],
 		rotationDegrees: 0,
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
+		//shadowingPlanets: [
+		//	'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
 		rotationDegrees: 0,
 	},
 	'Saturn': {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
-		shadowingPlanets: [
-			'Titan', 'Rhea', 'Iapetus',
-			'Enceladus', 'Dione', 'Tethys' ],
+		// shadowingPlanets: [
+		// 	'Titan', 'Rhea', 'Iapetus',
+		// 	'Enceladus', 'Dione', 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
 		rings: {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif',

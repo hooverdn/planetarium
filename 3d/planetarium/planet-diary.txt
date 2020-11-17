@@ -15808,3 +15808,36 @@ Still doesn't look good on the back.
 Change maps when we change sides?
 Alpha correction doesn't seem to do much.  Maybe looks sharper without it.
 Still looks much better on the front.
+
+
+Nov 15/20
+
+Should we consider that the alpha we have already takes into account
+some unknown slant, a "typical" slant?  Say 30 or 45 degrees.
+What would that imply?
+
+
+Nov 16/20
+
+To do:
+
+- Adjust rings of Uranus with Cordelia and Ophelia?
+  Should they be not quite round since the planets have
+  some eccentricity.
+
+- Adjust/trim reverse side Saturn rings image.
+
+- Auto adjust lighting on reverse?  Would amount to the
+  same as adjusting the shine-through, as I am doing.  So no, I think.
+
+- Should I write specific shaders for planets and rings?
+
+- Shadowing for moons?  Shadows of moons on rings, rings on moons?
+  - next time
+
+- Color adjustment.
+- Make moon text smaller.
+
+
+Sat.	 	a 			e 		w 		M 		i 		node 	n 			P 		Pw	 		Pnode 	Ref.
+Margaret	14146700.	0.6772 	90.017	322.187	57.367	7.067	0.2167366 	1661.00	12057739.22	987.08 	16
