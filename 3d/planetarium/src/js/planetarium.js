@@ -54,6 +54,7 @@ import DecoratedPlanet, {
 	planetMeshes,
 	solarSystem,
 	sunBaseBrightness,
+	updateSunColor
 } from './DecoratedPlanet.js';
 
 import { unit, distance } from './Star.js';
@@ -1069,6 +1070,8 @@ function init2( window ) {
 	// } );
 
 	// ssettings.addListener( 'decoration', 'restore', refresh );
+	ssettings.addListener( 'general', 'mode', refreshStars );
+	ssettings.addListener( 'general', 'mode', updateSunColor );
 	ssettings.addListener( 'stars', 'starradius', refreshStars );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );

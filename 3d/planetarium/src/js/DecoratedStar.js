@@ -81,7 +81,8 @@ class DecoratedStar extends Star {
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
-		const color = this.getColor( colorLevel, this.mesh.material.color );
+		let mode = ssettings.get( 'general', 'mode' );
+		const color = this.getColor( colorLevel, mode, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
@@ -157,12 +158,12 @@ class DecoratedStar extends Star {
 
 	}
 
-	getColor( colorLevel, color ) {
+	getColor( colorLevel, mode, color ) {
 
 		colorLevel = colorLevel === undefined ?
 			ssettings.get( 'stars', 'colorlevel' ) :
 			colorLevel;
-		return bvToColor( this.b_v, colorLevel, color );
+		return bvToColor( this.b_v, colorLevel, mode, color );
 
 	}
 

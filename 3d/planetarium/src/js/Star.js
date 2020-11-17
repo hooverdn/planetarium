@@ -60,8 +60,10 @@ class Star {
 
 			if ( this.magnitude ) {
 
+				// this gives Sirius intensity 1.0 and
+				// makes +5 magnitudes give 1 / 100th the brightness.
 				this.intensity =
-					Math.pow( 10, - ( this.magnitude + 1.44 ) / 2.5 );
+					Math.pow( 10, - ( this.magnitude + 1.46 ) / 2.5 );
 
 			} else {
 

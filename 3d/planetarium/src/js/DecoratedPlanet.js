@@ -465,7 +465,7 @@ class DecoratedPlanet {
 
 		if ( this.name === 'Sun' ) {
 
-			let sunColor = bvToColor( 0.656, 5, new Color() );
+			let sunColor = bvToColor( 0.656, 5, ssettings.get( 'general', 'mode' ), new Color() );
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
 				color: sunColor,
@@ -1767,6 +1767,13 @@ function getPositionInSolarSystem( obj, local ) {
 
 }
 
+function updateSunColor() {
+
+	bvToColor( 0.656, 5, ssettings.get( 'general', 'mode' ),
+			   planets.sun.mesh.material.color );
+
+}
+
 export default DecoratedPlanet;
 export {
 	getPositionInSolarSystem,
@@ -1776,4 +1783,5 @@ export {
 	planetMeshes,
 	solarSystem,
 	sunBaseBrightness,
+	updateSunColor,
 };
