@@ -527,8 +527,11 @@ class DecoratedPlanet {
 		let ringMap = loadedTextures[ rings.map ];
 		let ringAlphaMap = loadedTextures[ rings.alphaMap ];
 		let builder = new MaterialBuilder();
+		let shadowPlanets = textureData.shadowingPlanets;
 		builder.setRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0 );
-		builder.addShadowPlanets( 1 );
+		builder.addShadowPlanets(
+			shadowPlanets ? shadowPlanets.length : 0
+		);
 		if ( rings.oppositionSurge ) {
 
 			let angle = rings.oppositionSurge.angle * Math.PI / 180;
@@ -584,6 +587,8 @@ class DecoratedPlanet {
 			let sunWorldScale = new Vector3();
 			let sunWorldPosition = new Vector3();
 			let cameraWorldPosition = new Vector3();
+			let worldScale = new Vector3();
+
 			return function ( renderer, scene, camera, geometry, material ) {
 
 				if ( self.mesh ) {
@@ -626,12 +631,45 @@ class DecoratedPlanet {
 
 					}
 
-					planetWorldPosition.applyMatrix4( camera.matrixWorldInverse );
-					self.mesh.getWorldScale( planetWorldScale );
-					material.uniforms.sPlanetCenters.value[ 0 ].copy( planetWorldPosition );
-					// Scale assumed same in all directions, though it actually isn't.
-					let planetRadius = planetWorldScale.x * self.getGeometryRadius();
-					material.uniforms.sPlanetRadii.value[ 0 ] = planetRadius;
+					if ( shadowPlanets ) {
+
+						let shadowingMeshes =
+							shadowPlanets.map( pl => pl ? pl.mesh : null );
+						let shadowingMeshWorldPositions = shadowingMeshes.map(
+							mesh =>
+								( mesh ? mesh.getWorldPosition( new Vector3() ) : null ) );
+
+						if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
+
+							let radii = material.uniforms.sPlanetRadii.value;
+							for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
+
+								let ctr = material.uniforms.sPlanetCenters.value[ idx ];
+								let pos = shadowingMeshWorldPositions[ idx ];
+
+								if ( ! pos ) {
+
+									ctr.set( 0, 0, 0 );
+									radii[ idx ] = 0.0;
+
+								} else {
+
+									ctr.copy( pos );
+									ctr.applyMatrix4( camera.matrixWorldInverse );
+
+									let mesh = shadowingMeshes[ idx ];
+									mesh.getWorldScale( worldScale );
+
+									radii[ idx ] = worldScale.x
+										* mesh.geometry.parameters.radius;
+
+								}
+
+							}
+
+						}
+
+					}
 
 					material.uniformsNeedUpdate = true;
 
@@ -952,13 +990,15 @@ const textures = {
 			alphaMap: 'images/saturnringpattern.gif',
 			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 			oppositionSurge: { angle: 4, amount: 2.0 },
+			shadowingPlanets: [ 'Saturn' ], //'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 		},
 	},
 	'Uranus': {
 		path: 'images/uranusmap.jpg', rotationDegrees: 0, albedoAdj: 0.3,
 		rings: {
 			map: 'images/uranusringcolour.jpg',
-			alphaMap: 'images/uranusringtrans.gif'
+			alphaMap: 'images/uranusringtrans.gif',
+			shadowingPlanets: [ 'Uranus' ], //'Ophelia' ],
 		},
 	},
 	'Neptune': {
