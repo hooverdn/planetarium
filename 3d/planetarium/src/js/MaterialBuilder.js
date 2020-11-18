@@ -202,7 +202,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 			float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
 			// unless planet and sun are in the same direction, there can't be any eclipse.
-			if ( t <= 0.0 ) return 0.0;
+			if ( t <= 0.0 ) continue;
 
 			planetCenter = t * planetCenter;
 			planetRadius *= t;
@@ -399,6 +399,13 @@ material.diffuseColor = diffuseColor.rgb;
 											pointLight.position, sunRadius,
 											sPlanetCenters, sPlanetRadii);
 #endif // NUM_SHADOW_PLANETS;
+#ifdef HAS_RINGS
+		lightFraction *= computeLightFraction(ringNormal, ringCenter, geometry.position,
+											 pointLight.position, ringInnerRadius, ringOuterRadius );
+		// The division is a hack because I haven't figured out why things come out
+		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
+
+#endif // HAS_RINGS
 
 		// The division is a hack because I haven't figured out why things come out
 		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
@@ -414,14 +421,6 @@ material.diffuseColor = diffuseColor.rgb;
 		pointLight.color *= proportion;
 		pointLight.position = com;
 
-#ifdef HAS_RINGS
-		lightFraction = computeLightFraction(ringNormal, ringCenter, geometry.position,
-											 pointLight.position, ringInnerRadius, ringOuterRadius );
-		// The division is a hack because I haven't figured out why things come out
-		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
-		pointLight.color *= lightFraction / 3.3;
-
-#endif // HAS_RINGS
 #ifdef HAS_OPP_SURGE
 		vec3 incidentDir = normalize( pointLight.position - geometry.position );
 		float angle = acos( dot( geometry.viewDir, incidentDir ) );

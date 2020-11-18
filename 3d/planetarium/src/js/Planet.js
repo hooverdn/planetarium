@@ -1159,7 +1159,7 @@ let moonInfo = {
 		oMega_0: 7.067, oMega_dot: 36000000 / 987.080,
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
 		refPlane: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
-		rotationRate: 0,  // unknown
+		rotationRate: 0, // unknown
 		rotationAtEpoch: 0,
 	},
 	triton: {
