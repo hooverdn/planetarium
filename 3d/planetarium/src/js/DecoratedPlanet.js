@@ -542,7 +542,7 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
-		builder.setFwdScatter();
+		builder.setFwdScatter( rings.fwdScatterFF );
 		if ( rings.fwdScatterMap ) {
 
 			this.sameSide = true;
@@ -589,6 +589,7 @@ class DecoratedPlanet {
 			let planetWorldPosition = new Vector3();
 			let sunWorldScale = new Vector3();
 			let sunWorldPosition = new Vector3();
+			let sunWorldPosition2 = new Vector3();
 			let cameraWorldPosition = new Vector3();
 			let worldScale = new Vector3();
 
@@ -610,6 +611,11 @@ class DecoratedPlanet {
 							sunMesh.getWorldPosition( sunWorldPosition );
 							camera.getWorldPosition( cameraWorldPosition );
 
+							sunWorldPosition2.copy( sunWorldPosition );
+							self.worldToLocal( sunWorldPosition2 );
+							sunWorldPosition2.normalize();
+							material.uniforms.cosTheta.value = Math.abs( sunWorldPosition2.y );
+
 							sunWorldPosition.sub( planetWorldPosition );
 							cameraWorldPosition.sub( planetWorldPosition );
 
@@ -621,15 +627,14 @@ class DecoratedPlanet {
 							if ( sameSide !== self.sameSide ) {
 
 								self.sameSide = sameSide;
-								let uniforms = self.ringMesh.material.uniforms;
-								uniforms.map.value =
+								material.uniforms.map.value =
 									sameSide ?
 										self.ringsMap :
 										self.ringsFwdScatterMap;
-								uniforms.map.value.needsUpdate = true;
+								material.uniforms.map.value.needsUpdate = true;
 								if ( self.ringsFwdScatterPremult ) {
 
-									uniforms.ringAlphaPremult.value = ! sameSide;
+									material.uniforms.ringAlphaPremult.value = ! sameSide;
 
 								}
 
@@ -877,6 +882,10 @@ class DecoratedPlanet {
 
 					if ( self.ringMesh ) {
 
+						self.worldToLocal( sunWorldPosition );
+						sunWorldPosition.normalize();
+						material.uniforms.cosTheta.value = Math.abs( sunWorldPosition.y );
+
 						self.ringMesh.getWorldPosition( ringMeshViewPosition );
 						ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 						self.ringMesh.getWorldScale( ringMeshWorldScale );
@@ -996,6 +1005,7 @@ const textures = {
 			alphaMap: 'images/saturnringpattern.gif',
 			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 			fwdScatterPremult: true,
+			fwdScatterFF: 32.0,
 			oppositionSurge: { angle: 4, amount: 2.0 },
 			shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 		},
@@ -1008,6 +1018,7 @@ const textures = {
 			alphaMap: 'images/uranusringtrans.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
+			fwdScatterFF: 16.0,
 		},
 	},
 	'Neptune': {

@@ -39,9 +39,12 @@ uniform float sunRadius;
 	uniform float ringInnerRadius;
 	uniform float ringOuterRadius;
 	uniform sampler2D ringAlphaMap;
+	uniform float cosTheta;
 #endif // HAS_RINGS
 #ifdef FWD_SCATTER
 	uniform bool ringAlphaPremult;
+	uniform float cosTheta;
+	uniform float fwdScatterFF;
 #endif // FWD_SCATTER
 #ifdef HAS_OPP_SURGE
 	uniform float oppSurgeRadians;
@@ -223,11 +226,11 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 #ifdef HAS_RINGS
 
 // discard intersection if it is on the other side of the planet.
-vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos ) {
+vec3 linePlaneIntersection( in vec3 normal, in vec3 pos, in vec3 lightPos ) {
 
 	vec3 direction = lightPos - pos;
-	pos = pos - center;
-	lightPos = lightPos - center;
+	//pos = pos - center;
+	//lightPos = lightPos - center;
 	if ( dot( lightPos, pos ) <= 0.0 )
 		 return vec3( 0.0 ); // sun on other side of planet
 
@@ -247,25 +250,19 @@ vec3 linePlaneIntersection( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3 lightPos,
 					 float ringInner, float ringOuter ) {
 
-	vec3 intersection = linePlaneIntersection( normal, center, pos, lightPos );
+	pos -= center;
+	lightPos -= center;
+	vec3 intersection = linePlaneIntersection( normal, pos, lightPos );
 	float radius = length( intersection );
 	if ( radius < ringInner || radius > ringOuter ) return 1.0;
 	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
-
-	vec3 dirToIntersection = normalize( intersection - pos );
-	float dotProd = dot( dirToIntersection, normalize( intersection ) );
-	float cosTheta = sqrt( 1.0 - dotProd * dotProd );
 	texelColor = mapTexelToLinear( texelColor );
 
-	//return texelColor.g * ( 1.0 - texelColor.g );
 	float scatterCoeff = cosTheta < 0.001
-		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / cosTheta );
+		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
 	return scatterCoeff;
-
-	//return cosTheta < texelColor.g
-	//	? 0.0 : 1.0 - texelColor.g / ( 2.0 * cosTheta );
 
 }
 
@@ -387,9 +384,8 @@ IncidentLight directLight;
 			pointLight.position = geometry.position + diff;
 			vec3 lightDir = normalize( diff );
 
-			float cosTheta = abs( dot( geometry.normal, lightDir ) );
 			float scatterCoeff = cosTheta < 0.001
-				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( 4.0 * cosTheta ) );
+				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( fwdScatterFF * cosTheta ) );
 
 			pointLight.color *= scatterCoeff;
 
@@ -680,10 +676,12 @@ class MaterialBuilder {
 
 	}
 
-	setFwdScatter() {
+	setFwdScatter( fwdScatterFF ) {
 
 		this.defines.FWD_SCATTER = '';
 		this.myUniforms.ringAlphaPremult = { value: false };
+		this.myUniforms.cosTheta = { value: 0 };
+		this.myUniforms.fwdScatterFF = { value: fwdScatterFF };
 
 	}
 
@@ -733,6 +731,7 @@ class MaterialBuilder {
 		this.myUniforms.ringAlphaMap = { value: ringAlphaMap };
 		this.myUniforms.ringInnerRadius = { value: 1.0 };
 		this.myUniforms.ringOuterRadius = { value: 1.0 };
+		this.myUniforms.cosTheta = { value: 0 };
 
 		this.defines.HAS_RINGS = '';
 
