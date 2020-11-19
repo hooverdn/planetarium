@@ -548,6 +548,7 @@ class DecoratedPlanet {
 			this.sameSide = true;
 			this.ringsMap = loadedTextures[ rings.map ];
 			this.ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
+			this.ringsFwdScatterPremult = rings.fwdScatterPremult;
 
 		}
 		let ringMaterial = builder.build();
@@ -626,6 +627,11 @@ class DecoratedPlanet {
 										self.ringsMap :
 										self.ringsFwdScatterMap;
 								uniforms.map.value.needsUpdate = true;
+								if ( self.ringsFwdScatterPremult ) {
+
+									uniforms.ringAlphaPremult.value = ! sameSide;
+
+								}
 
 							}
 
@@ -989,6 +995,7 @@ const textures = {
 			map: 'images/saturnringcolor.jpg',
 			alphaMap: 'images/saturnringpattern.gif',
 			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
+			fwdScatterPremult: true,
 			oppositionSurge: { angle: 4, amount: 2.0 },
 			shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 		},
@@ -999,7 +1006,7 @@ const textures = {
 		rings: {
 			map: 'images/uranusringcolour.jpg',
 			alphaMap: 'images/uranusringtrans.gif',
-			oppositionSurge: { angle: 4, amount: 2.0 },
+			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
 		},
 	},

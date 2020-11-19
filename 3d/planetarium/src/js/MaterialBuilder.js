@@ -40,6 +40,9 @@ uniform float sunRadius;
 	uniform float ringOuterRadius;
 	uniform sampler2D ringAlphaMap;
 #endif // HAS_RINGS
+#ifdef FWD_SCATTER
+	uniform bool ringAlphaPremult;
+#endif // FWD_SCATTER
 #ifdef HAS_OPP_SURGE
 	uniform float oppSurgeRadians;
 	uniform float oppSurgeAmount;
@@ -364,9 +367,10 @@ IncidentLight directLight;
 	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
 	//fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
 	//fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
-	material.diffuseColor = diffuseColor.rgb / alphaTexelColor.g;
+	material.diffuseColor = diffuseColor.rgb;
+	if ( ringAlphaPremult ) material.diffuseColor /= alphaTexelColor.g;
 #else
-material.diffuseColor = diffuseColor.rgb;
+	material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
 
 	#pragma unroll_loop_start
@@ -679,13 +683,7 @@ class MaterialBuilder {
 	setFwdScatter() {
 
 		this.defines.FWD_SCATTER = '';
-
-	}
-
-	updateFwdScatterMap( fwdScatterMap ) {
-
-		this.myUniforms.fwdScatterMap = { value: fwdScatterMap };
-		this.mapUpdatesNeeded.push( 'fwdScatterMap' );
+		this.myUniforms.ringAlphaPremult = { value: false };
 
 	}
 
