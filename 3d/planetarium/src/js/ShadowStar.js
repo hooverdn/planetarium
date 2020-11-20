@@ -99,8 +99,10 @@ class ShadowStar {
 		this.planet = planet;
 		this.camera = camera;
 
-		const colorCode = planet.parentPlanet ? moonColorCode : planetColorCode;
-		this.label = new StarLabel( colorCode, planet.name );
+		const isMoon = !! planet.parentPlanet;
+		const colorCode = isMoon ? moonColorCode : planetColorCode;
+		const fontSize = isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
+		this.label = new StarLabel( colorCode, planet.name, undefined, fontSize );
 
 		//this.index = 0;
 

@@ -96,7 +96,7 @@ let stringDescends = Text.stringDescends;
 // but 2 seems to be enough.
 let fontFactor = 2;
 let baseOpacity = 0.9;
-let baseFontSize = 18;
+let baseFontSize = 17;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
 function createLabelPlane(
@@ -529,6 +529,10 @@ StarLabel.prototype.getLine = function () {
 
 }();
 
+StarLabel.constellationFontSize = 21; // was 22
+StarLabel.starFontSize = baseFontSize; // was 18
+StarLabel.planetFontSize = 15;
+StarLabel.moonFontSize = 14;
 
 export default StarLabel;
 export {

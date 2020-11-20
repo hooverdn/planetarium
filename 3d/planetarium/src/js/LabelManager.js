@@ -270,7 +270,7 @@ LabelManager.prototype.addConstellationLabels = function () {
 						constell.color,
 						constell.nom.toUpperCase(),
 						undefined,
-						22,
+						StarLabel.constellationFontSize,
 						baseOpacity - 0.2,
 						split,
 						'italic'
