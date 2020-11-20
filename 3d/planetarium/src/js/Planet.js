@@ -461,7 +461,7 @@ const planetInfo = {
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
 		rotationAtEpoch: 0,
-		rings: { innerRadius: 26840, outerRadius: 53400 /* 51245.4*/ }, // epsilon
+		rings: { innerRadius: 26839.6, outerRadius: 51197.2 /* 51245.4*/ }, // epsilon
 		// ring + avg(?) width//97700 }, // in KM
 	},
 	neptune: {

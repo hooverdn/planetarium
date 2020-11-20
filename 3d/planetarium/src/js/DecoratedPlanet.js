@@ -533,7 +533,10 @@ class DecoratedPlanet {
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
-		builder.setRingMaterial( ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0 );
+		builder.setRingMaterial(
+			ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0,
+			this === planets.uranus
+		);
 		builder.addShadowPlanets( shadowNames.length );
 		if ( rings.oppositionSurge ) {
 
@@ -587,6 +590,7 @@ class DecoratedPlanet {
 		self.ringMesh.onBeforeRender = function () {
 
 			let planetWorldPosition = new Vector3();
+			let ringMeshViewPosition = new Vector3();
 			let sunWorldScale = new Vector3();
 			let sunWorldPosition = new Vector3();
 			let sunWorldPosition2 = new Vector3();
@@ -637,6 +641,16 @@ class DecoratedPlanet {
 									material.uniforms.ringAlphaPremult.value = ! sameSide;
 
 								}
+
+							}
+							if ( self === planets.uranus ) {
+
+								self.ringMesh.getWorldPosition( ringMeshViewPosition );
+								ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+								self.ringMesh.getWorldScale( worldScale );
+								material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
+								material.uniforms.ringScaleKM.value = worldScale.x * AU / unit;
+								//console.log( 'ringScaleKM', ringScaleKM );
 
 							}
 
@@ -1015,6 +1029,7 @@ const textures = {
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
 		rings: {
 			map: 'images/uranusringcolour.jpg',
+			fwdScatterMap: 'images/uranusringcolour.jpg',
 			alphaMap: 'images/uranusringtrans.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
