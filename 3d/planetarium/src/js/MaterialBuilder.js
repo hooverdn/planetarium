@@ -42,11 +42,13 @@ uniform float sunRadius;
 	uniform float cosTheta;
 #endif // HAS_RINGS
 #ifdef FWD_SCATTER
+	uniform vec3 ringCenter;
+	uniform float ringInnerRadius;
+	uniform float ringOuterRadius;
 	uniform bool ringAlphaPremult;
 	uniform float cosTheta;
 	uniform float fwdScatterFF;
 #ifdef URANUS_RINGS
-	uniform vec3 ringCenter;
 	uniform float ringScaleKM;
 #endif // URANUS_RINGS
 #endif // FWD_SCATTER
@@ -370,9 +372,6 @@ IncidentLight directLight;
 	//fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
 	material.diffuseColor = diffuseColor.rgb;
 	if ( ringAlphaPremult ) material.diffuseColor /= alphaTexelColor.g;
-#ifdef URANUS_RINGS
-	float radiusKM = length( geometry.position - ringCenter ) * ringScaleKM;
-#endif //URANUS_RINGS
 #else
 	material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
@@ -400,6 +399,7 @@ IncidentLight directLight;
 #ifdef URANUS_RINGS
 		if ( c > 0.0 ) {
 
+			float radiusKM = length( geometry.position - ringCenter ) * ringScaleKM;
 			if ( radiusKM >= 51149.0 - 48.2 && radiusKM <= 51149.0 + 48.2 ) {
 
 				diffuseColor.a =1.0; // eps
@@ -448,6 +448,19 @@ IncidentLight directLight;
 
 		}
 #endif // URANUS_RINGS
+#ifdef DUST_RING
+	if ( c > 0.0 ) {
+
+		material.diffuseColor *= 0.0;
+		diffuseColor *= 0.0;
+
+	}
+	float radius = length( geometry.position - ringCenter );
+	float uu =
+		( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
+	uu -= 0.5;
+	diffuseColor.a = 2.0 * ( 0.25 - uu * uu );
+#endif // DUST_RING
 #endif // FWD_SCATTER
 
 		lightFraction = 1.0;
@@ -736,10 +749,24 @@ class MaterialBuilder {
 
 	setFwdScatter( fwdScatterFF ) {
 
-		this.defines.FWD_SCATTER = '';
-		this.myUniforms.ringAlphaPremult = { value: false };
-		this.myUniforms.cosTheta = { value: 0 };
-		this.myUniforms.fwdScatterFF = { value: fwdScatterFF };
+		if ( fwdScatterFF ) {
+
+			this.defines.FWD_SCATTER = '';
+			this.myUniforms.ringAlphaPremult = { value: false };
+			this.myUniforms.cosTheta = { value: 0 };
+			this.myUniforms.fwdScatterFF = { value: fwdScatterFF };
+
+		}
+
+	}
+
+	setDustRing( dusty ) {
+
+		if ( dusty ) {
+
+			this.defines.DUST_RING = '';
+
+		}
 
 	}
 
@@ -765,11 +792,13 @@ class MaterialBuilder {
 		this.myUniforms.uvTransform = { value: new Matrix3() };
 
 		this.myUniforms.brightnessFactor.value = brightnessFactor || 5.0;
+		this.myUniforms.ringCenter = { value: new Vector3() };
+		this.myUniforms.ringInnerRadius = { value: 1.0 };
+		this.myUniforms.ringOuterRadius = { value: 1.0 };
 
 		if ( uranus ) {
 
 			this.defines.URANUS_RINGS = '';
-			this.myUniforms.ringCenter = { value: new Vector3() };
 			this.myUniforms.ringScaleKM = { value: 1.0 }; // dummy value
 
 		}

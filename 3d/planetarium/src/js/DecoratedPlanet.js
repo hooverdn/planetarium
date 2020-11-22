@@ -547,6 +547,7 @@ class DecoratedPlanet {
 
 		}
 		builder.setFwdScatter( rings.fwdScatterFF );
+		builder.setDustRing( rings.dusty );
 		let ringMaterial = builder.build();
 		// createRingMaterial(
 		// 	ringsMap, ringsAlphaMap, new Color( 0xffffff ),
@@ -636,12 +637,17 @@ class DecoratedPlanet {
 								}
 
 							}
+							ringMesh.getWorldPosition( ringMeshViewPosition );
+							ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
+							ringMesh.getWorldScale( worldScale );
+							material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
+							material.uniforms.ringInnerRadius.value
+								= worldScale.x * ringMesh.geometry.parameters.innerRadius;
+							material.uniforms.ringOuterRadius.value
+								= worldScale.x * ringMesh.geometry.parameters.outerRadius;
+
 							if ( self === planets.uranus ) {
 
-								ringMesh.getWorldPosition( ringMeshViewPosition );
-								ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-								ringMesh.getWorldScale( worldScale );
-								material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 								material.uniforms.ringScaleKM.value = worldScale.x * AU / unit;
 								//console.log( 'ringScaleKM', ringScaleKM );
 
@@ -1031,37 +1037,45 @@ const textures = {
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
 				fwdScatterMap: 'images/usgs/grey.jpg',
+				fwdScatterFF: 1.0,
 				shadowingPlanets: [ 'Saturn', ],
 				dusty: true,
 				innerRadius: 149000,
 				outerRadius: 154000, // Janus-Epimetheus
+				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
 				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
+				fwdScatterFF: 1.0,
 				dusty: true,
 				innerRadius: 166000,
 				outerRadius: 175000, // G-ring
+				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// Pallene-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
 				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
+				fwdScatterFF: 1.0,
 				dusty: true,
 				innerRadius: 211000,
 				outerRadius: 213000, // Pallene ring
+				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// E-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
 				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
+				fwdScatterFF: 1.0,
 				dusty: true,
 				innerRadius: 180000,
 				outerRadius: 480000, // E-ring
+				shadowingPlanets: [ 'Saturn', ],
 			},
 		],
 	},
