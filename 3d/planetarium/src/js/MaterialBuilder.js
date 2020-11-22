@@ -400,19 +400,17 @@ IncidentLight directLight;
 #ifdef URANUS_RINGS
 		if ( c > 0.0 ) {
 
-			material.diffuseColor = vec3( 1.0 );
-
 			if ( radiusKM >= 51149.0 - 48.2 && radiusKM <= 51149.0 + 48.2 ) {
 
-				diffuseColor.a = 0.8; // eps
+				diffuseColor.a =1.0; // eps
 
 			} else if ( radiusKM >= 50023.0 - 1.0 && radiusKM <= 50023.0 + 1.0 ) {
 
-				diffuseColor.a = 0.5; // lambda
+				diffuseColor.a = 0.7; // lambda
 
 			} else if ( radiusKM >= 48300.0 - 3.05 && radiusKM <= 48300.0 + 3.05 ) {
 
-				diffuseColor.a = 0.8; // delta
+				diffuseColor.a = 1.0; // delta
 
 			} else if ( radiusKM >= 47627.0 - 2.35 && radiusKM <= 47627.0 + 2.35 ) {
 
@@ -420,27 +418,27 @@ IncidentLight directLight;
 
 			} else if ( radiusKM >= 47175.0 - 1.35 && radiusKM <= 47175.0 + 1.35 ) {
 
-				diffuseColor.a = 0.4; // eta
+				diffuseColor.a = 0.5; // eta
 
 			} else if ( radiusKM >= 45661.0 - 5.7 && radiusKM <= 45661.0 + 5.7 ) {
 
-				diffuseColor.a = 0.45; // beta
+				diffuseColor.a = 0.55; // beta
 
 			} else if ( radiusKM >= 44718.0 -  5.0 && radiusKM <= 44718.0 + 5.0 ) {
 
-				diffuseColor.a = 0.6; // alpha
+				diffuseColor.a = 0.75; // alpha
 
 			} else if ( radiusKM >= 42570.0 - 2.2 && radiusKM <= 42570.0 + 2.2 ) {
 
-				diffuseColor.a = 0.4; // 4
+				diffuseColor.a = 0.5; // 4
 
 			} else if ( radiusKM >= 42234.0 - 2.45 && radiusKM <= 42234.0 + 2.45 ) {
 
-				diffuseColor.a = 0.4; // 4
+				diffuseColor.a = 0.5; // 4
 
 			} else if ( radiusKM >= 41837.0 - 1.1 && radiusKM <= 41837.0 + 1.1 ) {
 
-				diffuseColor.a = 0.4; // 6
+				diffuseColor.a = 0.5; // 6
 
 			} else {
 
