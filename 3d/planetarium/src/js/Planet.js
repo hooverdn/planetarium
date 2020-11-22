@@ -114,12 +114,6 @@ class Planet {
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
 		this.meanDistance *= 1000000 / AU;
-		if ( this.rings ) {
-
-			this.rings.innerRadius /= AU;
-			this.rings.outerRadius /= AU;
-
-		}
 		this.ecl = new Vector3();
 
 		// Special cases - moon orbit is relative to earth and earth is
@@ -440,8 +434,6 @@ const planetInfo = {
 		celestialPole: { ra: 40.60, decl: 83.54 },
 		rotationRate: 360 / 10.7,
 		rotationAtEpoch: 0,
-		rings: { innerRadius: 74500, outerRadius: 140040 /* F-ring */}, // in KM, adjusted
-		// rings: { innerRadius: 74500, outerRadius: 140220 /* F-ring */}, // in KM
 	},
 	uranus: {
 		name: 'Uranus',
@@ -461,8 +453,6 @@ const planetInfo = {
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
 		rotationAtEpoch: 0,
-		rings: { innerRadius: 26839.6, outerRadius: 51197.2 /* 51245.4*/ }, // epsilon
-		// ring + avg(?) width//97700 }, // in KM
 	},
 	neptune: {
 		name: 'Neptune',
@@ -849,27 +839,27 @@ let moonInfo = {
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 	// 	rotationAtEpoch: 0,
 	// },
-	// pallene: {
-	// 	planet: 'saturn',
-	// 	name: 'Pallene',
-	// 	diamKM: 2.6 * 2,
-	// 	eqRadius1: 2.9,
-	// 	eqRadius2: 2.8,
-	// 	polarRadius: 2.0,
-	// 	meanDistance: 1433.5, // millions of km
-	// 	color: 0x7f7f7f,
-	// 	epoch: j2000_millis,
-	// 	a_0: 212282 / AU, a_dot: 0,
-	// 	e_0: 0.0040, e_dot: 0,
-	// 	i_0: 0.013, i_dot: 0,
-	// 	M_0: 134.636, M_dot: 312.0270737 * 36525,
-	// 	obar_0: 16.074, obar_dot: 36000000 / 862,
-	// 	oMega_0: 123.180, oMega_dot: 3600000 / 1899,
-	// 	refPlane: { ra: 40.579, decl: 83.537 },
-	// 	celestialPole: { ra: 40.579, decl: 83.537 },
-	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
-	// 	rotationAtEpoch: 0,
-	// },
+	pallene: {
+		planet: 'saturn',
+		name: 'Pallene',
+		diamKM: 2.6 * 2,
+		eqRadius1: 2.9,
+		eqRadius2: 2.8,
+		polarRadius: 2.0,
+		meanDistance: 1433.5, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 212282 / AU, a_dot: 0,
+		e_0: 0.0040, e_dot: 0,
+		i_0: 0.013, i_dot: 0,
+		M_0: 134.636, M_dot: 312.0270737 * 36525,
+		obar_0: 16.074, obar_dot: 36000000 / 862,
+		oMega_0: 123.180, oMega_dot: 3600000 / 1899,
+		refPlane: { ra: 40.579, decl: 83.537 },
+		celestialPole: { ra: 40.579, decl: 83.537 },
+		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
+		rotationAtEpoch: 0,
+	},
 	atlas: {
 		planet: 'saturn',
 		name: 'Atlas',

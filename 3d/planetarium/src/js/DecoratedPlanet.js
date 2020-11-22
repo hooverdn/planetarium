@@ -517,24 +517,25 @@ class DecoratedPlanet {
 
 	}
 
-	addRingMesh( textureData ) {
+	addRingMesh( rings ) {
 
 		const self = this;
 
-		// already checked that we have rings
-		const rings = textureData.rings;
+		let ringsMap = loadedTextures[ rings.map ];
+		let ringsAlphaMap = loadedTextures[ rings.alphaMap ];
+		let sameSide = true;
+		let ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
+		let ringsFwdScatterPremult = rings.fwdScatterPremult;
 
-		let ringMap = loadedTextures[ rings.map ];
-		let ringAlphaMap = loadedTextures[ rings.alphaMap ];
 		let builder = new MaterialBuilder();
-		let shadowNames = textureData.rings.shadowingPlanets || [];
+		let shadowNames = rings.shadowingPlanets || [];
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
 
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
 		builder.setRingMaterial(
-			ringMap, ringAlphaMap, new Color( 0xffffff ), 5.0,
+			ringsMap, ringsAlphaMap, new Color( 0xffffff ), 5.0,
 			this === planets.uranus
 		);
 		builder.addShadowPlanets( shadowNames.length );
@@ -546,23 +547,15 @@ class DecoratedPlanet {
 
 		}
 		builder.setFwdScatter( rings.fwdScatterFF );
-		if ( rings.fwdScatterMap ) {
-
-			this.sameSide = true;
-			this.ringsMap = loadedTextures[ rings.map ];
-			this.ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
-			this.ringsFwdScatterPremult = rings.fwdScatterPremult;
-
-		}
 		let ringMaterial = builder.build();
 		// createRingMaterial(
-		// 	ringMap, ringAlphaMap, new Color( 0xffffff ),
+		// 	ringsMap, ringsAlphaMap, new Color( 0xffffff ),
 		// 	shadowNames.length + 1
 		// );
 
 		const ringGeom = new RingBufferGeometry(
-			self.planet.rings.innerRadius * unit,
-			self.planet.rings.outerRadius * unit,
+			rings.innerRadius * unit / AU,
+			rings.outerRadius * unit / AU,
 			720, 1
 		);
 
@@ -583,11 +576,11 @@ class DecoratedPlanet {
 
 		}
 
-		self.ringMesh = new Mesh( ringGeom, ringMaterial );
+		let ringMesh = new Mesh( ringGeom, ringMaterial );
 		//mesh.castShadow = true;
 		//mesh.receiveShadow = true;
-		self.ringMesh.rotation.x = Math.PI / 2;
-		self.ringMesh.onBeforeRender = function () {
+		ringMesh.rotation.x = Math.PI / 2;
+		ringMesh.onBeforeRender = function () {
 
 			let planetWorldPosition = new Vector3();
 			let ringMeshViewPosition = new Vector3();
@@ -610,7 +603,7 @@ class DecoratedPlanet {
 						material.uniforms.sunRadius.value =
 							sunWorldScale.x * sunMesh.geometry.parameters.radius;
 
-						if ( self.ringsFwdScatterMap ) {
+						if ( ringsFwdScatterMap ) {
 
 							sunMesh.getWorldPosition( sunWorldPosition );
 							camera.getWorldPosition( cameraWorldPosition );
@@ -623,20 +616,20 @@ class DecoratedPlanet {
 							sunWorldPosition.sub( planetWorldPosition );
 							cameraWorldPosition.sub( planetWorldPosition );
 
-							let sameSide = Geometry.sameSideOfPlane(
+							let newSameSide = Geometry.sameSideOfPlane(
 								self.northPoleDir,
 								sunWorldPosition,
 								cameraWorldPosition
 							);
-							if ( sameSide !== self.sameSide ) {
+							if ( newSameSide !== sameSide ) {
 
-								self.sameSide = sameSide;
+								sameSide = newSameSide;
 								material.uniforms.map.value =
 									sameSide ?
-										self.ringsMap :
-										self.ringsFwdScatterMap;
+										ringsMap :
+										ringsFwdScatterMap;
 								material.uniforms.map.value.needsUpdate = true;
-								if ( self.ringsFwdScatterPremult ) {
+								if ( ringsFwdScatterPremult ) {
 
 									material.uniforms.ringAlphaPremult.value = ! sameSide;
 
@@ -645,9 +638,9 @@ class DecoratedPlanet {
 							}
 							if ( self === planets.uranus ) {
 
-								self.ringMesh.getWorldPosition( ringMeshViewPosition );
+								ringMesh.getWorldPosition( ringMeshViewPosition );
 								ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-								self.ringMesh.getWorldScale( worldScale );
+								ringMesh.getWorldScale( worldScale );
 								material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 								material.uniforms.ringScaleKM.value = worldScale.x * AU / unit;
 								//console.log( 'ringScaleKM', ringScaleKM );
@@ -707,7 +700,8 @@ class DecoratedPlanet {
 
 		}();
 
-		this.group.add( self.ringMesh );
+		this.group.add( ringMesh );
+		return ringMesh;
 
 	}
 
@@ -751,8 +745,14 @@ class DecoratedPlanet {
 
 		if ( textureData.rings ) {
 
-			this.addRingMesh( textureData );
-			builder.addRing( loadedTextures[ textureData.rings.alphaMap ] );
+			this.ringMesh = this.addRingMesh( textureData.rings[ 0 ] );
+			for ( let idx = 1; idx < textureData.rings.length; idx ++ ) {
+
+				this.addRingMesh( textureData.rings[ idx ] );
+
+			}
+			// for now, just let first ring shadow the planet.
+			builder.addRing( loadedTextures[ textureData.rings[ 0 ].alphaMap ] );
 
 		}
 		let material = builder.build();
@@ -1014,27 +1014,71 @@ const textures = {
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
 			'Enceladus', 'Dione', 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
-		rings: {
-			map: 'images/saturnringcolor.jpg',
-			alphaMap: 'images/saturnringpattern.gif',
-			fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
-			fwdScatterPremult: true,
-			fwdScatterFF: 32.0,
-			oppositionSurge: { angle: 4, amount: 2.0 },
-			shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
-		},
+		rings: [
+			{
+				map: 'images/saturnringcolor.jpg',
+				alphaMap: 'images/saturnringpattern.gif',
+				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
+				fwdScatterPremult: true,
+				fwdScatterFF: 32.0,
+				oppositionSurge: { angle: 4, amount: 2.0 },
+				shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
+				innerRadius: 74500,
+				outerRadius: 140040, // CBAF, in KM, adjusted
+				// rings: { innerRadius: 74500, outerRadius: 140220 /* F-ring */}, // in KM
+			},
+			{	// Janus-Epimetheus ring
+				map: 'images/usgs/grey.jpg',
+				alphaMap: 'images/usgs/grey.jpg',
+				fwdScatterMap: 'images/usgs/grey.jpg',
+				shadowingPlanets: [ 'Saturn', ],
+				dusty: true,
+				innerRadius: 149000,
+				outerRadius: 154000, // Janus-Epimetheus
+			},
+			{	// G-ring
+				map: 'images/usgs/grey.jpg',
+				alphaMap: 'images/usgs/grey.jpg',
+				fwdScatterMap: 'images/usgs/grey.jpg',
+				shadowingPlanets: [ 'Saturn', ],
+				dusty: true,
+				innerRadius: 166000,
+				outerRadius: 175000, // G-ring
+			},
+			{	// Pallene-ring
+				map: 'images/usgs/grey.jpg',
+				alphaMap: 'images/usgs/grey.jpg',
+				fwdScatterMap: 'images/usgs/grey.jpg',
+				shadowingPlanets: [ 'Saturn', ],
+				dusty: true,
+				innerRadius: 211000,
+				outerRadius: 213000, // Pallene ring
+			},
+			{	// E-ring
+				map: 'images/usgs/grey.jpg',
+				alphaMap: 'images/usgs/grey.jpg',
+				fwdScatterMap: 'images/usgs/grey.jpg',
+				shadowingPlanets: [ 'Saturn', ],
+				dusty: true,
+				innerRadius: 180000,
+				outerRadius: 480000, // E-ring
+			},
+		],
 	},
 	'Uranus': {
 		path: 'images/uranusmap.jpg', rotationDegrees: 0, albedoAdj: 0.3,
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
-		rings: {
+		rings: [ {
 			map: 'images/uranusringcolour.jpg',
 			fwdScatterMap: 'images/uranusringcolour.jpg',
 			alphaMap: 'images/uranusringtrans.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
 			fwdScatterFF: 16.0,
-		},
+			innerRadius: 26839.6,
+			outerRadius: 51197.2, /* 51245.4*/ // epsilon
+			// ring + avg(?) width//97700 }, // in KM
+		}, ],
 	},
 	'Neptune': {
 		path: 'images/neptunemap.jpg',
@@ -1171,22 +1215,22 @@ const textures = {
 	// 	shinebackFF: '25.0',
 	// 	//albedoAdj: 0.3,
 	// },
-	// 'Pallene': {
-	// 	path: 'images/usgs/grey.jpg',
-	// 	rotationDegrees: 0,
-	// 	shadowingPlanets: [ 'Saturn' ],
-	// 	shinebackPlanet: 'Saturn',
-	// 	shinebackFF: '25.0',
-	// 	//albedoAdj: 0.3,
-	// },
-	// 'Atlas': {
-	// 	path: 'images/usgs/grey.jpg',
-	// 	rotationDegrees: 0,
-	// 	shadowingPlanets: [ 'Saturn' ],
-	// 	shinebackPlanet: 'Saturn',
-	// 	shinebackFF: '25.0',
-	// 	//albedoAdj: 0.3,
-	// },
+	'Pallene': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Atlas': {
+		path: 'images/usgs/grey.jpg',
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Saturn' ],
+		shinebackPlanet: 'Saturn',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
 	'Daphnis': {
 		path: 'images/usgs/grey.jpg',
 		rotationDegrees: 0,
@@ -1682,12 +1726,17 @@ DecoratedPlanet.loadTextures = function ( next ) {
 			let textureData = textures[ planetName ];
 			loadTexture( textureData.path );
 			loadTexture( textureData.normal );
+			loadTexture( textureData.bump );
 			if ( textureData.rings ) {
 
-				loadTexture( textureData.rings.map );
-				loadTexture( textureData.rings.alphaMap );
-				if ( textureData.rings.fwdScatterMap )
-					loadTexture( textureData.rings.fwdScatterMap );
+				for ( let idx = 0; idx < textureData.rings.length; idx ++ ) {
+
+					loadTexture( textureData.rings[ idx ].map );
+					loadTexture( textureData.rings[ idx ].alphaMap );
+					if ( textureData.rings[ idx ].fwdScatterMap )
+						loadTexture( textureData.rings[ idx ].fwdScatterMap );
+
+				}
 
 			}
 
@@ -1741,7 +1790,7 @@ DecoratedPlanet.init = function ( parent ) {
 		mimas: moons.mimas,
 		// methone: moons.methone,
 		// anthe: moons.anthe,
-		// pallene: moons.pallene,
+		pallene: moons.pallene,
 		atlas: moons.atlas,
 		daphnis: moons.daphnis,
 		pan: moons.pan,
