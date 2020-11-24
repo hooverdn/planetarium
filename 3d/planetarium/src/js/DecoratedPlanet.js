@@ -35,6 +35,7 @@ import {
 	ParametricBufferGeometry,
 	Quaternion,
 	RingBufferGeometry,
+	//TorusBufferGeometry,
 	SphereBufferGeometry,
 	Spherical,
 	TextureLoader,
@@ -547,28 +548,42 @@ class DecoratedPlanet {
 
 		}
 		builder.setFwdScatter( rings.fwdScatterFF );
-		builder.setDustRing( rings.dusty );
+		builder.setDustRing( rings.dusty, rings.alphaFF );
 		let ringMaterial = builder.build();
 		// createRingMaterial(
 		// 	ringsMap, ringsAlphaMap, new Color( 0xffffff ),
 		// 	shadowNames.length + 1
 		// );
 
-		const ringGeom = new RingBufferGeometry(
-			rings.innerRadius * unit / AU,
-			rings.outerRadius * unit / AU,
-			720, 1
-		);
+		const innerRadius = rings.innerRadius * unit / AU;
+		const outerRadius = rings.outerRadius * unit / AU;
 
-		var uvs = ringGeom.attributes.uv.array;
+		const ringGeom =
+			  new RingBufferGeometry(
+				  innerRadius,
+				  outerRadius,
+				  720, 1
+			  );
+		// const ringGeom = rings.thickNess ?
+		// 	  new TorusBufferGeometry(
+		// 		  ( innerRadius + outerRadius ) / 2.0,
+		// 		  ( outerRadius - innerRadius ) / 2.0,
+		// 		  720, 72 ) :
+		// 	  new RingBufferGeometry(
+		// 		  innerRadius,
+		// 		  outerRadius,
+		// 		  720, 1
+		// 	  );
+
+		const uvs = ringGeom.attributes.uv.array;
 
 		// loop and initialization taken from RingBufferGeometry
-		var phiSegments = ringGeom.parameters.phiSegments || 8;
-		var thetaSegments = ringGeom.parameters.thetaSegments || 8;
+		const phiSegments = ringGeom.parameters.phiSegments || 8;
+		const thetaSegments = ringGeom.parameters.thetaSegments || 8;
 
-		for ( var c = 0, j = 0; j <= phiSegments; j ++ ) {
+		for ( let c = 0, j = 0; j <= phiSegments; j ++ ) {
 
-			for ( var i = 0; i <= thetaSegments; i ++ ) {
+			for ( let i = 0; i <= thetaSegments; i ++ ) {
 
 				uvs[ c ++ ] = 0.5;//i / thetaSegments,
 				uvs[ c ++ ] = j / phiSegments;
@@ -577,9 +592,12 @@ class DecoratedPlanet {
 
 		}
 
-		let ringMesh = new Mesh( ringGeom, ringMaterial );
-		//mesh.castShadow = true;
-		//mesh.receiveShadow = true;
+		const ringMesh = new Mesh( ringGeom, ringMaterial );
+		if ( rings.thickness ) {
+
+			ringMesh.scale.y = 2.0 * rings.thickness / ( outerRadius - innerRadius );
+
+		}
 		ringMesh.rotation.x = Math.PI / 2;
 		ringMesh.onBeforeRender = function () {
 
@@ -1042,6 +1060,7 @@ const textures = {
 				dusty: true,
 				innerRadius: 149000,
 				outerRadius: 154000, // Janus-Epimetheus
+				alphaFF: '0.6',
 				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
@@ -1054,18 +1073,20 @@ const textures = {
 				innerRadius: 166000,
 				outerRadius: 175000, // G-ring
 				shadowingPlanets: [ 'Saturn', ],
+				alphaFF: '1.0',
 			},
-			{	// Pallene-ring
-				map: 'images/usgs/grey.jpg',
-				alphaMap: 'images/usgs/grey.jpg',
-				fwdScatterMap: 'images/usgs/grey.jpg',
-				shadowingPlanets: [ 'Saturn', ],
-				fwdScatterFF: 1.0,
-				dusty: true,
-				innerRadius: 211000,
-				outerRadius: 213000, // Pallene ring
-				shadowingPlanets: [ 'Saturn', ],
-			},
+			// {	// Pallene-ring
+			// 	map: 'images/usgs/grey.jpg',
+			// 	alphaMap: 'images/usgs/grey.jpg',
+			// 	fwdScatterMap: 'images/usgs/grey.jpg',
+			// 	shadowingPlanets: [ 'Saturn', ],
+			// 	fwdScatterFF: 1.0,
+			// 	dusty: true,
+			// 	innerRadius: 211000,
+			// 	outerRadius: 213000, // Pallene ring
+			// 	shadowingPlanets: [ 'Saturn', ],
+			// 	alphaFF: '1.0',
+			// },
 			{	// E-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
@@ -1075,7 +1096,9 @@ const textures = {
 				dusty: true,
 				innerRadius: 180000,
 				outerRadius: 480000, // E-ring
+				//thickness: 2000,
 				shadowingPlanets: [ 'Saturn', ],
+				alphaFF: '2.0',
 			},
 		],
 	},
@@ -1229,14 +1252,14 @@ const textures = {
 	// 	shinebackFF: '25.0',
 	// 	//albedoAdj: 0.3,
 	// },
-	'Pallene': {
-		path: 'images/usgs/grey.jpg',
-		rotationDegrees: 0,
-		shadowingPlanets: [ 'Saturn' ],
-		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
-		//albedoAdj: 0.3,
-	},
+	// 'Pallene': {
+	// 	path: 'images/usgs/grey.jpg',
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
 	'Atlas': {
 		path: 'images/usgs/grey.jpg',
 		rotationDegrees: 0,
@@ -1804,7 +1827,7 @@ DecoratedPlanet.init = function ( parent ) {
 		mimas: moons.mimas,
 		// methone: moons.methone,
 		// anthe: moons.anthe,
-		pallene: moons.pallene,
+		//pallene: moons.pallene,
 		atlas: moons.atlas,
 		daphnis: moons.daphnis,
 		pan: moons.pan,

@@ -459,7 +459,7 @@ IncidentLight directLight;
 	float uu =
 		( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
 	uu -= 0.5;
-	diffuseColor.a = 2.0 * ( 0.25 - uu * uu );
+	diffuseColor.a = ALPHA_FF * ( 0.25 - uu * uu );
 #endif // DUST_RING
 #endif // FWD_SCATTER
 
@@ -760,11 +760,12 @@ class MaterialBuilder {
 
 	}
 
-	setDustRing( dusty ) {
+	setDustRing( dusty, alphaFF ) {
 
 		if ( dusty ) {
 
 			this.defines.DUST_RING = '';
+			this.defines.ALPHA_FF = alphaFF;
 
 		}
 

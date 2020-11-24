@@ -839,27 +839,27 @@ let moonInfo = {
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 	// 	rotationAtEpoch: 0,
 	// },
-	pallene: {
-		planet: 'saturn',
-		name: 'Pallene',
-		diamKM: 2.6 * 2,
-		eqRadius1: 2.9,
-		eqRadius2: 2.8,
-		polarRadius: 2.0,
-		meanDistance: 1433.5, // millions of km
-		color: 0x7f7f7f,
-		epoch: j2000_millis,
-		a_0: 212282 / AU, a_dot: 0,
-		e_0: 0.0040, e_dot: 0,
-		i_0: 0.013, i_dot: 0,
-		M_0: 134.636, M_dot: 312.0270737 * 36525,
-		obar_0: 16.074, obar_dot: 36000000 / 862,
-		oMega_0: 123.180, oMega_dot: 3600000 / 1899,
-		refPlane: { ra: 40.579, decl: 83.537 },
-		celestialPole: { ra: 40.579, decl: 83.537 },
-		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
-		rotationAtEpoch: 0,
-	},
+	// pallene: {
+	// 	planet: 'saturn',
+	// 	name: 'Pallene',
+	// 	diamKM: 2.6 * 2,
+	// 	eqRadius1: 2.9,
+	// 	eqRadius2: 2.8,
+	// 	polarRadius: 2.0,
+	// 	meanDistance: 1433.5, // millions of km
+	// 	color: 0x7f7f7f,
+	// 	epoch: j2000_millis,
+	// 	a_0: 212282 / AU, a_dot: 0,
+	// 	e_0: 0.0040, e_dot: 0,
+	// 	i_0: 0.013, i_dot: 0,
+	// 	M_0: 134.636, M_dot: 312.0270737 * 36525,
+	// 	obar_0: 16.074, obar_dot: 36000000 / 862,
+	// 	oMega_0: 123.180, oMega_dot: 3600000 / 1899,
+	// 	refPlane: { ra: 40.579, decl: 83.537 },
+	// 	celestialPole: { ra: 40.579, decl: 83.537 },
+	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
+	// 	rotationAtEpoch: 0,
+	// },
 	atlas: {
 		planet: 'saturn',
 		name: 'Atlas',
