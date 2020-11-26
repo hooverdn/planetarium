@@ -15825,7 +15825,7 @@ To do:
   Should they be not quite round since the planets have
   some eccentricity.
 
-- Adjust/trim reverse side Saturn rings image.
+- Adjust/trim reverse side Saturn rings image. x trimmed
 
 - Auto adjust lighting on reverse?  Would amount to the
   same as adjusting the shine-through, as I am doing.  So no, I think.
@@ -15833,11 +15833,86 @@ To do:
 - Should I write specific shaders for planets and rings?
 
 - Shadowing for moons?  Shadows of moons on rings, rings on moons?
-  - next time
+  - next time?
+  - at least shadows of shepherd moons on rings might be worthwhile.
+    but at present we don't get any shadows from those.
+	- LOOK INTO shadows cast by moons to see if there is some error.
+	- There seems to be.  x fixexd
 
-- Color adjustment.
+- Dark side of rings of Uranus almost as bright as light side.
+  Do I need to make a dimmer ring map?
+  - Add some FFs to adjust this sort of thing for different images.
+    Where exactly should those go?
+
+- Actually, the image we have for Uranus rings is good for backlit/fwd scatter.
+  "Regular"/back scatter should have thinner, firmer rings.
+
+- "Dirty" artifact with ring shadows. x fixed
+
+- Color adjustment. x
 - Make moon text smaller.
 
 
 Sat.	 	a 			e 		w 		M 		i 		node 	n 			P 		Pw	 		Pnode 	Ref.
 Margaret	14146700.	0.6772 	90.017	322.187	57.367	7.067	0.2167366 	1661.00	12057739.22	987.08 	16
+
+
+Should a star shift more to the blue if it *is* blue?
+Subtracting .456 from B-V seems correct according to definition as difference of magnitudes.
+
+
+Nov 17/20
+
+https://spaceflight.nasa.gov/gallery/images/station/crew-6/html/iss006e40544.html
+"Blue" Big Dipper from space.
+
+ISS006-E-40544 (March 2003) --- The entire Big Dipper is visible in this photograph taken by astronaut Donald R. Pettit, Expedition Six NASA ISS science officer, on board the International Space Station (ISS). 
+
+
+Nov 18/20
+
+Sometimes labels don't appear if change planets while tracking (?)
+Do they end up turned the wrong way?
+- might be something I removed.
+
+It seems that planet labels get blown up bigger than star labels somewhere.
+- Probably because planet labels are not quite so far away as star labels.
+
+
+Rings of Uranus
+- make them not quite round
+- front and back
+
+Backward labels?
+
+
+Nov 23/20
+
+Thickness of E-ring.
+If a ring has thickness, use torus as geometry, scaled to right dimensions.
+- alpha at a point should be proportional to distance that the line
+  from the camera passes through the ring..
+- and likewise, the proportion of sunlight that a point gets should
+  be proportional to the distance that the line from the sun passes through the
+  ring.
+- How do we compute or approximate these distances?
+
+
+Nov 25/80
+
+More things to do before "real" release.
+
+1. Exporting and importing settings.
+
+- Import or export to or from file or buffer - is file possible?
+- Settings as query in URL - no -- reload would just load the same.
+- Button to save imported settings(?)
+- Auto restore from prev settings on reload page.
+
+2. Side panel for settings.  (Check other apps first.)
+
+- Same as the are now, but with a dedicated always-on panel?
+- Appear when mouse approaches boundary?
+- should be easy to try out.
+- could we keep many/all panels open?
+- could we have the CP dock if you move it over to the edge? undock if you drag it away.
