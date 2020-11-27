@@ -325,6 +325,26 @@ Utils.asind = function ( y ) {
 
 };
 
+// If you want the number rounded to a given number of places, do that first.
+Utils.formatNumber = function ( num ) {
+
+	let numStr = num.toString();
+	let dotIdx = numStr.indexOf( '.' );
+	if ( dotIdx === - 1 ) dotIdx = numStr.length;
+
+	// insert commas every three places numbering backwards from the dot.
+	let numStr2 = numStr.substring( dotIdx );
+	let marker = '';
+	for ( let idx = dotIdx; idx > 0; idx -= 3 ) {
+
+		numStr2 = numStr.substring( Math.max( idx - 3, 0 ), idx ) + marker + numStr2;
+		marker = ',';
+
+	}
+
+	return numStr2;
+
+};
 
 Utils.roundTo1 = function ( num ) {
 

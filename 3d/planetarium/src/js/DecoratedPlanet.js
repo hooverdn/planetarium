@@ -424,7 +424,8 @@ class DecoratedPlanet {
 	getDataString( unixtime, fromPosition, refPlanet ) {
 
 		// home planet
-		if ( this === DecoratedPlanet.homePlanet ) {
+		if ( this === DecoratedPlanet.homePlanet &&
+			 ssettings.get( 'location', 'altitude' ) < 1.5 ) {
 
 			return this.name;
 
@@ -434,10 +435,14 @@ class DecoratedPlanet {
 		this.getRaDeclDistance(
 			unixtime, fromPosition, raDeclDist, refPlanet );
 
+		const distance = raDeclDist.distance / unit;
+		const distanceStr = distance <= 0.01 ?
+			  Utils.formatNumber( Math.round( distance * AU ) ) + ' KM' :
+			  roundTo4( distance ) + ' AU';
+
 		return this.name + '; RA: ' + roundTo2( raDeclDist.ra ) +
 			'\u00b0, D: ' + roundTo2( raDeclDist.decl ) +
-			'\u00b0, dist. ' +
-			roundTo4( raDeclDist.distance / unit ) + ' AU';
+			'\u00b0, dist. ' + distanceStr;
 
 	}
 
