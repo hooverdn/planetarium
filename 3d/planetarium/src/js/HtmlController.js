@@ -202,7 +202,7 @@ class HtmlController {
 		}
 
 		document.getElementById( 'view-planet' ).value = planet;
-		document.getElementById( 'os-view-planet' ).value = planet;
+		//document.getElementById( 'os-view-planet' ).value = planet;
 
 	}
 
@@ -276,6 +276,14 @@ class HtmlController {
 
 	}
 
+	static toggleMode( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		API.toggleMode();
+
+	}
+
 	static lookDown( ev ) {
 
 		ev.preventDefault();
@@ -320,12 +328,12 @@ class HtmlController {
 
 	}
 
-	static updateOsControls( section, item ) {
+	// static updateOsControls( section, item ) {
 
-		let osControlsOn = document.getElementById( item ).value === 'true';
-		API.setSetting( section, item, osControlsOn );
+	// 	let osControlsOn = document.getElementById( item ).value === 'true';
+	// 	API.setSetting( section, item, osControlsOn );
 
-	}
+	// }
 
 	static geolocate() {
 
@@ -424,32 +432,32 @@ class HtmlController {
 		switch ( target.id ) {
 
 		case 'datetime-year':
-		case 'os-year':
+		//case 'os-year':
 			field = 'year';
 			break;
 
 		case 'datetime-month':
-		case 'os-month':
+		//case 'os-month':
 			field = 'month';
 			break;
 
 		case 'datetime-date':
-		case 'os-date':
+		//case 'os-date':
 			field = 'date';
 			break;
 
 		case 'datetime-hours':
-		case 'os-hours':
+		//case 'os-hours':
 			field = 'hours';
 			break;
 
 		case 'datetime-minutes':
-		case 'os-minutes':
+		//case 'os-minutes':
 			field = 'minutes';
 			break;
 
 		case 'datetime-seconds':
-		case 'os-seconds':
+		//case 'os-seconds':
 			field = 'seconds';
 			break;
 

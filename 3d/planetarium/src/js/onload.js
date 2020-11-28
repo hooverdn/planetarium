@@ -182,19 +182,19 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'WebGL-output', 'dragover', allowDrop );
 		addListenerById( 'controls', 'drop', drop );
 		addListenerById( 'controls', 'dragover', allowDrop );
-		addListenerById( 'os-time', 'drop', drop );
-		addListenerById( 'os-controls', 'drop', drop );
-		addListenerById( 'os-planets', 'drop', drop );
-		addListenerById( 'os-equ-pos', 'drop', drop );
-		addListenerById( 'os-time', 'dragover', allowDrop );
-		addListenerById( 'os-controls', 'dragover', allowDrop );
-		addListenerById( 'os-planets', 'dragover', allowDrop );
-		addListenerById( 'os-equ-pos', 'dragover', allowDrop );
+		// addListenerById( 'os-time', 'drop', drop );
+		// addListenerById( 'os-controls', 'drop', drop );
+		// addListenerById( 'os-planets', 'drop', drop );
+		// addListenerById( 'os-equ-pos', 'drop', drop );
+		// addListenerById( 'os-time', 'dragover', allowDrop );
+		// addListenerById( 'os-controls', 'dragover', allowDrop );
+		// addListenerById( 'os-planets', 'dragover', allowDrop );
+		// addListenerById( 'os-equ-pos', 'dragover', allowDrop );
 
-		addListenerById( 'os-time', 'mousemove', preventDragAllowSelect );
-		addListenerById( 'os-controls', 'mousemove', preventDrag );
-		addListenerById( 'os-planets', 'mousemove', preventDrag );
-		addListenerById( 'os-equ-pos', 'mousemove', preventDrag );
+		// addListenerById( 'os-time', 'mousemove', preventDragAllowSelect );
+		// addListenerById( 'os-controls', 'mousemove', preventDrag );
+		// addListenerById( 'os-planets', 'mousemove', preventDrag );
+		// addListenerById( 'os-equ-pos', 'mousemove', preventDrag );
 
 		// What can be dragged - the whole of controls, but not what is
 		// inside it, as then we couldn't use the sliders.
@@ -202,7 +202,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'controls-inner', 'dragstart', ev => ev.preventDefault() );
 
-		addListenerById( 'mode', 'change', HC.updateMode );
+		addListenerById( 'mode', 'click', HC.toggleMode );
 		addListenerById(
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 
@@ -527,18 +527,22 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			HC.restorePlanetDefaults
 		);
 
-		addListenerById( 'lines', 'change',
-						 () => HC.updateLines( 'decoration', 'lines' ) );
+		//addListenerById( 'lines', 'change',
+		//				 () => HC.updateLines( 'decoration', 'lines' ) );
+		document.getElementById( 'os-lines' )
+			.addEventListener( 'click', HC.toggleLines, { passive: false } );
+
+
 		addListenerById( 'labels', 'change',
 						 () => HC.updateLabels( 'decoration', 'labels' ) );
 		addListenerById(
 			'colorblind', 'change',
 			() => HC.updateColorblind( 'decoration', 'colorblind' )
 		);
-		addListenerById(
-			'os-controls-on', 'change',
-			() => HC.updateOsControls( 'decoration', 'os-controls-on' )
-		);
+		// addListenerById(
+		// 	'os-controls-on', 'change',
+		// 	() => HC.updateOsControls( 'decoration', 'os-controls-on' )
+		// );
 		addListenerById(
 			'directions', 'change',
 			() => HC.updateDirectionMarkers( 'decoration', 'directions' )
@@ -550,33 +554,33 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
 
-		let floatFixed = document.getElementById( 'os-float' );
-		floatFixed.style.width = '4em';
-		floatFixed.addEventListener(
-			'click',
-			HC.toggleFloat, { passive: false }
-		);
+		// let floatFixed = document.getElementById( 'os-float' );
+		// floatFixed.style.width = '4em';
+		// floatFixed.addEventListener(
+		// 	'click',
+		// 	HC.toggleFloat, { passive: false }
+		// );
 		document.getElementById( 'os-float' )
 			.addEventListener( 'click', HC.toggleFloat, { passive: false } );
 
-		document.getElementById( 'os-lines' )
-			.addEventListener( 'click', HC.toggleLines, { passive: false } );
+		// document.getElementById( 'os-lines' )
+		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 
-		document.getElementById( 'os-set-real-time' )
-			.addEventListener( 'click', HC.realTime, { passive: false } );
-		document.getElementById( 'os-look-down' )
-			.addEventListener( 'click', HC.lookDown, { passive: false } );
+		// document.getElementById( 'os-set-real-time' )
+		// 	.addEventListener( 'click', HC.realTime, { passive: false } );
+		// document.getElementById( 'os-look-down' )
+		// 	.addEventListener( 'click', HC.lookDown, { passive: false } );
 
-		addListenerById( 'os-year', 'change', HC.changeTimeNumber );
-		addListenerById( 'os-month', 'change', HC.changeTimeNumber );
-		addListenerById( 'os-date', 'change', HC.changeTimeNumber );
-		addListenerById( 'os-hours', 'change', HC.changeTimeNumber );
-		addListenerById( 'os-minutes', 'change', HC.changeTimeNumber );
-		addListenerById( 'os-year', 'input', HC.changeTimeNumber );
-		addListenerById( 'os-month', 'input', HC.changeTimeNumber );
-		addListenerById( 'os-date', 'input', HC.changeTimeNumber );
-		addListenerById( 'os-hours', 'input', HC.changeTimeNumber );
-		addListenerById( 'os-minutes', 'input', HC.changeTimeNumber );
+		// addListenerById( 'os-year', 'change', HC.changeTimeNumber );
+		// addListenerById( 'os-month', 'change', HC.changeTimeNumber );
+		// addListenerById( 'os-date', 'change', HC.changeTimeNumber );
+		// addListenerById( 'os-hours', 'change', HC.changeTimeNumber );
+		// addListenerById( 'os-minutes', 'change', HC.changeTimeNumber );
+		// addListenerById( 'os-year', 'input', HC.changeTimeNumber );
+		// addListenerById( 'os-month', 'input', HC.changeTimeNumber );
+		// addListenerById( 'os-date', 'input', HC.changeTimeNumber );
+		// addListenerById( 'os-hours', 'input', HC.changeTimeNumber );
+		// addListenerById( 'os-minutes', 'input', HC.changeTimeNumber );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the
@@ -588,14 +592,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		//addListenerById( 'os-hours', 'mouseout', blurTarget );
 		//addListenerById( 'os-minutes', 'mouseout', blurTarget );
 
-		addListenerById( 'os-planet', 'change',
-						 ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
+		// addListenerById( 'os-planet', 'change',
+		// 				 ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
 
-		addListenerById( 'os-view-planet', 'click',
-						 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
+		// addListenerById( 'os-view-planet', 'click',
+		// 				 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
 
-		addListenerById( 'os-tracking', 'change',
-						 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
+		// addListenerById( 'os-tracking', 'change',
+		// 				 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
 
 		init( window, isMobile, isAndroid, isApple );
 

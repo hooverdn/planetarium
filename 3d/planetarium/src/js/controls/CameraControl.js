@@ -83,18 +83,18 @@ let CameraControl = function ( viewer, renderer ) {
 	let changeRoll = false;
 
 	this.callback = null;
-	document.addEventListener( 'mousedown', mousedown, { passive: false } );
-	document.addEventListener( 'touchstart', touchstart, { passive: false } );
+	domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+	domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
 
 	this.dispose = function () {
 
-		document.removeEventListener( 'mousedown', mousedown, { passive: false } );
-		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
-		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
-		document.removeEventListener( 'mouseout', mouseup, { passive: false } );
-		document.removeEventListener( 'touchstart', touchstart, { passive: false } );
-		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
-		document.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.removeEventListener( 'mousedown', mousedown, { passive: false } );
+		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
+		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
+		domElement.removeEventListener( 'touchstart', touchstart, { passive: false } );
+		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
+		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
 
 	};
 
@@ -110,9 +110,9 @@ let CameraControl = function ( viewer, renderer ) {
 		Utils.normalizeCoords( startCoords, renderer, startNCoords );
 		changeRoll = startNCoords.y < - 0.90;
 
-		document.addEventListener( 'mousemove', mousemove, { passive: false } );
-	    document.addEventListener( 'mouseup', mouseup, { passive: false } );
-	    document.addEventListener( 'mouseout', mouseup, { passive: false } );
+		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
+	    domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
+	    domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 		crossedBounds = false;
 		inHomePlanet = undefined;
 
@@ -145,8 +145,8 @@ let CameraControl = function ( viewer, renderer ) {
 			Utils.normalizeCoords( startCoords, renderer, startNCoords );
 			changeRoll = startNCoords.y < - 0.90;
 
-			document.addEventListener( 'touchmove', touchmove, { passive: false } );
-	        document.addEventListener( 'touchend', touchend, { passive: false } );
+			domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
+	        domElement.addEventListener( 'touchend', touchend, { passive: false } );
 			crossedBounds = false;
 			inHomePlanet = undefined;
 
@@ -401,8 +401,8 @@ let CameraControl = function ( viewer, renderer ) {
 		//event.preventDefault();
 
 		// IE needs the parameter for remove to work.
-		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
-		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
+		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 
 	}
 
@@ -414,8 +414,8 @@ let CameraControl = function ( viewer, renderer ) {
 
 		if ( enabled === false ) return;
 
-		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
-		document.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
+		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
 
 	}
 
@@ -491,10 +491,10 @@ let CameraControl = function ( viewer, renderer ) {
 	this.disable = function () {
 
 		enabled = false;
-		document.removeEventListener( 'mousemove', mousemove, { passive: false } );
-		document.removeEventListener( 'mouseup', mouseup, { passive: false } );
-		document.removeEventListener( 'touchmove', touchmove, { passive: false } );
-		document.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
+		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
+		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
 
 	};
 

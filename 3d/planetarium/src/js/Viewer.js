@@ -652,12 +652,12 @@ class Viewer {
 
 	}
 
-	onWindowResize() {
+	onWindowResize( width, height ) {
 
 		// In the mobile case, assume this is a change from portrait
 		// to landscape or vice-versa.
 		// Change fov to reflect the change in vertical dimension.
-		const aspect = window.innerWidth / window.innerHeight;
+		const aspect = width / height;
 
 		// XXX: camera.fov is read-only
 		//this.camera.fov = fov;

@@ -355,7 +355,7 @@ var defaultSettings = {
 		lines: true,
 		labels: 'false',
 		colorblind: false,
-		'os-controls-on': true,
+		//'os-controls-on': true,
 		directions: true,
 	},
 	planets: {

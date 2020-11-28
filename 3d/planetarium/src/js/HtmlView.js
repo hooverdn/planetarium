@@ -154,10 +154,10 @@ class HtmlView {
 			Thizz.setBoolean( 'decoration', 'decorations', val );
 
 		} );
-		API.addSettingsListener(
-			'decoration', 'os-controls-on',
-			Thizz.setOsControls
-		);
+		// API.addSettingsListener(
+		// 	'decoration', 'os-controls-on',
+		// 	Thizz.setOsControls
+		// );
 		API.addSettingsListener(
 			'decoration', 'restore',
 			Thizz.setDecorationValues
@@ -252,19 +252,19 @@ class HtmlView {
 
 	}
 
-	static setOsControls( osControlsOn ) {
+	// static setOsControls( osControlsOn ) {
 
-		osControlsOn = osControlsOn === undefined ?
-			API.getSetting( 'decoration', 'os-controls-on' ) :
-			osControlsOn;
-		Thizz.setBoolean( 'decoration', 'os-controls-on', osControlsOn );
-		let display = osControlsOn ? 'block' : 'none';
-		document.getElementById( 'os-time' ).style.display = display;
-		document.getElementById( 'os-controls' ).style.display = display;
-		document.getElementById( 'os-planets' ).style.display = display;
-		document.getElementById( 'os-equ-pos' ).style.display = display;
+	// 	osControlsOn = osControlsOn === undefined ?
+	// 		API.getSetting( 'decoration', 'os-controls-on' ) :
+	// 		osControlsOn;
+	// 	Thizz.setBoolean( 'decoration', 'os-controls-on', osControlsOn );
+	// 	let display = osControlsOn ? 'block' : 'none';
+	// 	document.getElementById( 'os-time' ).style.display = display;
+	// 	document.getElementById( 'os-controls' ).style.display = display;
+	// 	document.getElementById( 'os-planets' ).style.display = display;
+	// 	document.getElementById( 'os-equ-pos' ).style.display = display;
 
-	}
+	// }
 
 	static setNumber( section, item, value ) {
 
@@ -309,8 +309,14 @@ class HtmlView {
 
 		case 'float':
 			document.getElementById( 'os-float' ).value =
-				value ? 'Floating' : 'Fixed';
+				value ? 'Floating Position' : 'Fixed Position';
 			break;
+
+		case 'lines':
+			document.getElementById( 'os-lines' ).value =
+				value ? 'Lines ON' : 'Lines OFF';
+			break;
+
 
 		}
 
@@ -319,7 +325,7 @@ class HtmlView {
 	static viewPlanet( planet ) {
 
 		document.getElementById( 'view-planet' ).value = planet;
-		document.getElementById( 'os-view-planet' ).value = planet;
+		//document.getElementById( 'os-view-planet' ).value = planet;
 
 	}
 
@@ -343,7 +349,7 @@ class HtmlView {
 					: ( planet === 'moon' ? 'Sun/Earth' : 'Sun' );
 
 			document.getElementById( 'sun_mag' ).innerHTML =
-				planetIndicator + ' Magnification&nbsp;&nbsp;';
+				planetIndicator;
 			document.getElementById( 'restorePlanetDefaults' ).title =
 				'Planet mag. 40, ' +
 				planetIndicator +
@@ -355,7 +361,7 @@ class HtmlView {
 			API.isSystemPlanet( planet ) ? '' : 'none';
 
 		document.getElementById( 'planet' ).value = planet;
-		document.getElementById( 'os-planet' ).value = planet;
+		//document.getElementById( 'os-planet' ).value = planet;
 
 		Thizz.setPlanetOptionVisibility( planet );
 
@@ -383,9 +389,9 @@ class HtmlView {
 
 		Thizz.updatePlanetVisibilityMap( homePlanet, zoom );
 
-		Thizz.setPlanetSelectOptionVisibility( 'os-planet' );
-		Thizz.setPlanetSelectOptionVisibility( 'os-view-planet' );
-		Thizz.setPlanetSelectOptionVisibility( 'os-tracking' );
+		// Thizz.setPlanetSelectOptionVisibility( 'os-planet' );
+		// Thizz.setPlanetSelectOptionVisibility( 'os-view-planet' );
+		// Thizz.setPlanetSelectOptionVisibility( 'os-tracking' );
 		Thizz.setPlanetSelectOptionVisibility( 'planet' );
 		Thizz.setPlanetSelectOptionVisibility( 'view-planet' );
 		Thizz.setPlanetSelectOptionVisibility( 'tracking' );
@@ -452,7 +458,7 @@ class HtmlView {
 
 			trackingName = trackingName || API.getSetting( 'view', 'tracking' );
 			document.getElementById( 'tracking' ).value = trackingName;
-			document.getElementById( 'os-tracking' ).value = trackingName;
+			//document.getElementById( 'os-tracking' ).value = trackingName;
 
 		}
 
@@ -486,8 +492,7 @@ class HtmlView {
 				document.getElementById( 'sun_mag_row' ).style.display = '';
 
 				document.getElementById( 'sun_mag' ).innerHTML =
-					( value === 'earth' ? 'Sun/Moon' : 'Sun' ) +
-					' Magnification&nbsp;&nbsp;';
+					( value === 'earth' ? 'Sun/Moon' : 'Sun' );
 
 				document.getElementById( 'restorePlanetDefaults' ).title =
 					'Planet mag. 40, Sun/Moon/Earth mag. 5, Sun brightness 3.';
@@ -530,7 +535,7 @@ class HtmlView {
 
 	static setDecorationValues() {
 
-		Thizz.setOsControls();
+		//Thizz.setOsControls();
 		Thizz.setBoolean( 'decoration', 'lines' );
 		Thizz.setValue( 'decoration', 'labels' );
 		Thizz.setBoolean( 'decoration', 'colorblind' );
@@ -594,7 +599,7 @@ class HtmlView {
 				1
 			);
 			document.getElementById( 'datetime-year' ).value = year;
-			document.getElementById( 'os-year' ).value = year;
+			//document.getElementById( 'os-year' ).value = year;
 
 			let month = Thizz.intToString(
 				local_time
@@ -603,7 +608,7 @@ class HtmlView {
 				2
 			);
 			document.getElementById( 'datetime-month' ).value = month;
-			document.getElementById( 'os-month' ).value = month;
+			//document.getElementById( 'os-month' ).value = month;
 
 			let date = Thizz.intToString(
 				local_time
@@ -612,7 +617,7 @@ class HtmlView {
 				2
 			);
 			document.getElementById( 'datetime-date' ).value = date;
-			document.getElementById( 'os-date' ).value = date;
+			//document.getElementById( 'os-date' ).value = date;
 
 			let hours = Thizz.intToString(
 				local_time
@@ -620,7 +625,7 @@ class HtmlView {
 					: datetime.getUTCHours(),
 				2 );
 			document.getElementById( 'datetime-hours' ).value = hours;
-			document.getElementById( 'os-hours' ).value = hours;
+			//document.getElementById( 'os-hours' ).value = hours;
 
 			let minutes = Thizz.intToString(
 				local_time
@@ -628,7 +633,7 @@ class HtmlView {
 					: datetime.getUTCMinutes(),
 				2 );
 			document.getElementById( 'datetime-minutes' ).value = minutes;
-			document.getElementById( 'os-minutes' ).value = minutes;
+			//document.getElementById( 'os-minutes' ).value = minutes;
 
 			// Seconds or millis can't differ between timezones.
 			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
@@ -679,15 +684,15 @@ class HtmlView {
 		Thizz.setStarValues();
 		Thizz.setPlanetValues();
 
-		if ( document.getElementById( 'os-time' )
-			 && API.getSetting( 'decoration', 'os-controls-on' ) ) {
+		// if ( document.getElementById( 'os-time' )
+		// 	 && API.getSetting( 'decoration', 'os-controls-on' ) ) {
 
-			document.getElementById( 'os-time' ).style.display = 'block';
-			document.getElementById( 'os-controls' ).style.display = 'block';
-			document.getElementById( 'os-planets' ).style.display = 'block';
-			document.getElementById( 'os-equ-pos' ).style.display = 'block';
+		// 	document.getElementById( 'os-time' ).style.display = 'block';
+		// 	document.getElementById( 'os-controls' ).style.display = 'block';
+		// 	document.getElementById( 'os-planets' ).style.display = 'block';
+		// 	document.getElementById( 'os-equ-pos' ).style.display = 'block';
 
-		}
+		// }
 
 	}
 
@@ -777,11 +782,11 @@ class HtmlView {
 	static applyMode( mode ) {
 
 		mode = mode || API.getMode();
-		document.getElementById( 'mode' ).value = mode;
 
 		switch ( mode ) {
 
 		case 'st':
+			document.getElementById( 'mode' ).value = 'Space Travel';
 			// turn on extra UI
 			if ( document.getElementById( 'home-planet' ) ) {
 
@@ -816,16 +821,17 @@ class HtmlView {
 				document.getElementById( 'tracking-row' ).style.display = '';
 
 				// onscreen
-				document.getElementById( 'os-float' ).style.display = '';
-				document.getElementById( 'os-look-down' ).style.display = '';
-				document.getElementById( 'os-planet-row' ).style.display = '';
-				document.getElementById( 'os-tracking-row' ).style.display = '';
+				// document.getElementById( 'os-float' ).style.display = '';
+				// document.getElementById( 'os-look-down' ).style.display = '';
+				// document.getElementById( 'os-planet-row' ).style.display = '';
+				// document.getElementById( 'os-tracking-row' ).style.display = '';
 
 			}
 			break;
 
 		default:
 			// stargazer mode
+			document.getElementById( 'mode' ).value = 'Stargazing';
 			// turn off unwanted UI and set roll to 0, tracking to off?
 			if ( document.getElementById( 'home-planet' ) ) {
 
@@ -861,12 +867,12 @@ class HtmlView {
 				Thizz.setDecorationValues();
 
 				// onscreen
-				document.getElementById( 'os-float' ).style.display = 'none';
-				document.getElementById( 'os-look-down' ).style.display =
-					'none';
-				document.getElementById( 'os-planet-row' ).style.display = 'none';
-				document.getElementById( 'os-tracking-row' ).style.display = 'none';
-				document.getElementById( 'os-tracking' ).value = 'none';
+				// document.getElementById( 'os-float' ).style.display = 'none';
+				// document.getElementById( 'os-look-down' ).style.display =
+				// 	'none';
+				// document.getElementById( 'os-planet-row' ).style.display = 'none';
+				// document.getElementById( 'os-tracking-row' ).style.display = 'none';
+				// document.getElementById( 'os-tracking' ).value = 'none';
 				API.setSetting( 'view', 'tracking', 'none' );
 
 			}

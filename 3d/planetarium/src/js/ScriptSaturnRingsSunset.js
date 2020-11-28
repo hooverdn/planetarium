@@ -183,7 +183,7 @@ Script.run = function () {
 	API.osControls( false );
 	API.realTime();
 	API.toggleTimeStopped();
-	API.setSetting( 'decoration', 'os-controls-on', false );
+	//API.setSetting( 'decoration', 'os-controls-on', false );
 
 	let node = new Vector3();
 	API.findAscendingNode( planetName, undefined, node );

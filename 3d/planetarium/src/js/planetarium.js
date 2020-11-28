@@ -63,16 +63,19 @@ import LabeledStar from './LabeledStar.js';
 import ShadowStar from './ShadowStar.js';
 
 import LabelManager from './LabelManager.js';
-import { contextMenu, initContextMenu } from './ContextMenu.js';
+//import { contextMenu, initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
 
 let disableMouseEvents = false;
 
-let controlsElem = document ? document.getElementById( 'controls' ) : null;
-let controlElements =
-	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
+//let controlsElem = document ? document.getElementById( 'controls' ) : null;
+// let controlElements =
+// 	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
+let webglDiv = document ? document.getElementById( 'WebGL-output' ) : null;
+let controlpanelDiv = document ? document.getElementById( 'controls' ) : null;
+
 
 const pos = new Vector3();
 let isApple;
@@ -84,37 +87,18 @@ let msgHTML = '';
 let msgTimeout = undefined;
 let tolerance;
 
-function isInElem( elem, pageX, pageY ) {
+// function isInElem( elem, pageX, pageY ) {
 
-	if ( ! elem ) return false;
+// 	if ( ! elem ) return false;
 
-	let domRect = elem.getBoundingClientRect();
-	let left = domRect.x || domRect.left;
-	let top = domRect.y || domRect.top;
+// 	let domRect = elem.getBoundingClientRect();
+// 	let left = domRect.x || domRect.left;
+// 	let top = domRect.y || domRect.top;
 
-	return left <= pageX && pageX <= left + domRect.width &&
-		top <= pageY && pageY <= top + domRect.height;
+// 	return left <= pageX && pageX <= left + domRect.width &&
+// 		top <= pageY && pageY <= top + domRect.height;
 
-}
-
-function isInControlElem( pageX, pageY ) {
-
-	return isInElem( controlsElem, pageX, pageY ) ||
-		isInOnscreenControlElem( pageX, pageY );
-
-}
-
-function isInOnscreenControlElem( pageX, pageY ) {
-
-	for ( let idx = 0; idx < controlElements.length; idx ++ ) {
-
-		if ( isInElem( controlElements.item( idx ), pageX, pageY ) )
-			return true;
-
-	}
-	return false;
-
-}
+// }
 
 let controls = null;
 
@@ -176,7 +160,7 @@ function init2( window ) {
 		{ antialias: true, logarithmicDepthBuffer: true }
 	);
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
-	renderer.setSize( window.innerWidth, window.innerHeight );
+	renderer.setSize( webglDiv.clientWidth, webglDiv.clientHeight );
 	renderer.outputEncoding = GammaEncoding;
 	// so title page can render on top of planetarium
 	renderer.autoClear = false;
@@ -221,7 +205,6 @@ function init2( window ) {
 	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
-	let webglDiv = document.getElementById( 'WebGL-output' );
 	// this helps with iOS
 	webglDiv.style.width = '100%';
 	webglDiv.style.height = '100%';
@@ -265,31 +248,31 @@ function init2( window ) {
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
-		document.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
-		document.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
-		document.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
+		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
+		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
+		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		// Mac OS X may be more likely to get the click event, maybe.
-		//document.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
-		document.addEventListener( 'dblclick', onDocumentMouseUp, options1 );
+		//webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
+		webglDiv.addEventListener( 'dblclick', onDocumentMouseUp, options1 );
 
-	} else {
+	// } else {
 
-		document.addEventListener( 'click', function ( ev ) {
+	// 	webglDiv.addEventListener( 'click', function ( ev ) {
 
-			if ( isInControlElem( ev.clientX, ev.clientY ) ) {
+	// 		if ( isInControlElem( ev.clientX, ev.clientY ) ) {
 
-				ev.stopPropagation();
-				ev.preventDefault();
+	// 			ev.stopPropagation();
+	// 			ev.preventDefault();
 
-			}
+	// 		}
 
-		}, options1 );
+	// 	}, options1 );
 
 	}
 
-	document.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
-	document.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
-	document.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
+	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
+	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
+	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	// Not supported by Chrome or Opera on Android.
 	if ( ! isMobile ) {
@@ -300,6 +283,9 @@ function init2( window ) {
 
 	}
 	window.addEventListener( 'resize', onWindowResize );
+	onWindowResize();
+	//const resizeObserver = new ResizeObserver( onElementResize );
+	//resizeObserver.observe( webglDiv );
 
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 5000 / viewer.getZoom() );
@@ -429,21 +415,39 @@ function init2( window ) {
 
 	function onWindowResize() {
 
-		viewer.onWindowResize();
-		renderer.setSize( window.innerWidth, window.innerHeight );
-		titlePage.resize( window.innerWidth, window.innerHeight );
+		let width = window.innerWidth -
+			( controlpanelDiv.style.display === 'none' ?
+			  0 :
+			  controlpanelDiv.scrollWidth );
+		console.log( window.innerWidth, controlpanelDiv.scrollWidth, width );
+		renderer.setSize( width, window.innerHeight );
+		titlePage.resize( width, window.innerHeight );
+		viewer.onWindowResize( width, window.innerHeight );
 
 		render();
 
 	}
+
+	function onElementResize( entries ) {
+
+		const entry = entries[ 0 ];
+		const width = entry.contentBoxSize[ 0 ].inlineSize;
+		renderer.setSize( width, window.innerHeight );
+		titlePage.resize( width, window.innerHeight );
+		viewer.onWindowResize( width, window.innerHeight );
+
+		render();
+
+	}
+
 
 	let downX = 0;
 	let downY = 0;
 	function onDocumentMouseDown( event ) {
 
 		if ( event.button !== 0 ) return;
-		if ( isInControlElem( event.clientX, event.clientY ) )
-			return;
+		// if ( isInControlElem( event.clientX, event.clientY ) )
+		// 	return;
 
 		if ( event.button === 0 && event.buttons === 1 ) {
 
@@ -463,8 +467,8 @@ function init2( window ) {
 		// event.buttons is 1 with no buttons down except when
 		// crossing into the window.
 		if ( event.buttons !== 0 && event.buttons !== 1 ) return;
-		if ( isInControlElem( event.clientX, event.clientY ) )
-			return;
+		// if ( isInControlElem( event.clientX, event.clientY ) )
+		// 	return;
 
 		showInfo( event.clientX, event.clientY );
 
@@ -702,16 +706,16 @@ function init2( window ) {
 	function onDocumentMouseUp( event ) {
 
 		if ( event.button !== 0 ) return;
-		if ( isInControlElem( event.clientX, event.clientY ) )
-			return;
+		// if ( isInControlElem( event.clientX, event.clientY ) )
+		// 	return;
 
 		event.preventDefault();
 		event.stopPropagation();
 		//let now = Date.now();
 		//if ( now - lastTouch < 500 ) {
 
-		//	lastTouch = 0;
-		mouseUp( event, event.clientX, event.clientY );
+		// we assume that this one is called only by doubleclick.
+		mouseUp( event, event.clientX, event.client, true );
 
 		//} else {
 
@@ -721,15 +725,29 @@ function init2( window ) {
 
 	}
 
+	function toggleControlPanel() {
+
+		if ( controlpanelDiv.style.display === 'none' ) {
+
+			controlpanelDiv.style.display = 'block';
+
+		} else {
+
+			controlpanelDiv.style.display = 'none';
+
+		}
+		onWindowResize();
+
+	}
+
 	function onDocumentContextEvent( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		let pageX = ev.clientX;
-		let pageY = ev.clientY;
 
 		// Toggle context menu wherever we are.
-		contextMenu.listener( { x: pageX, y: pageY }, true );
+		//contextMenu.listener( { x: pageX, y: pageY }, true );
+		toggleControlPanel();
 
 	}
 
@@ -751,8 +769,8 @@ function init2( window ) {
 
 			ev.preventDefault();
 			ev.stopPropagation();
-			// Toggle context menu wherever we are.
-			contextMenu.listener( { x: 20, y: 160 } );
+
+			toggleControlPanel();
 			break;
 
 		case 'KeyL':
@@ -820,8 +838,8 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( isInControlElem( pageX, pageY ) )
-				return;
+			// if ( isInControlElem( pageX, pageY ) )
+			// 	return;
 
 			ev.preventDefault();
 			downX = pageX;
@@ -831,7 +849,8 @@ function init2( window ) {
 
 				ctxTimeoutId = undefined;
 				// ignore contextmenu events while contextMenu is up.
-				contextMenu.listener( { x: pageX, y: pageY } );
+				//contextMenu.listener( { x: pageX, y: pageY } );
+				toggleControlPanel();
 
 			}, 700 );
 			infoTimeoutId = window.setTimeout( function () {
@@ -898,8 +917,8 @@ function init2( window ) {
 
 			}
 
-			if ( isInControlElem( pageX, pageY ) )
-				return;
+			// if ( isInControlElem( pageX, pageY ) )
+			// 	return;
 			break;
 
 		default:
@@ -938,8 +957,8 @@ function init2( window ) {
 		//  ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
-		if ( isInControlElem( pageX, pageY ) )
-			return;
+		// if ( isInControlElem( pageX, pageY ) )
+		// 	return;
 
 		ev.preventDefault();
 
@@ -965,7 +984,7 @@ function init2( window ) {
 
 	}
 
-	function mouseUp( ev, posX, posY ) {
+	function mouseUp( ev, posX, posY, force ) {
 
 		// if ( isApple && ! isMobile ) {
 
@@ -978,12 +997,17 @@ function init2( window ) {
 
 		// } else {
 
-		let dist = Math.sqrt(
-			( downX - posX ) * ( downX - posX ) +
-				( downY - posY ) * ( downY - posY )
-		);
+		if ( ! force ) {
 
-		if ( dist < 5 ) {
+			let dist = Math.sqrt(
+				( downX - posX ) * ( downX - posX ) +
+					( downY - posY ) * ( downY - posY )
+			);
+			force = dist < 5;
+
+		}
+
+		if ( force ) {
 
 			labelManager.nextDisplayMode();
 
@@ -997,19 +1021,19 @@ function init2( window ) {
 
 	}
 
-	initContextMenu(
-		function () {
+	// initContextMenu(
+	// 	function () {
 
-			controls.disable();
+	// 		controls.disable();
 
-		},
-		function () {
+	// 	},
+	// 	function () {
 
-			controls.enable();
+	// 		controls.enable();
 
-		}
-	);
-	if ( isMobile ) contextMenu.menuOn();
+	// 	}
+	// );
+	// if ( isMobile ) contextMenu.menuOn();
 
 
 

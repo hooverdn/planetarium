@@ -128,6 +128,24 @@ class API {
 		ssettings.addListener( section, item, listener );
 
 	}
+
+	static toggleMode() {
+
+		let mode = ssettings.get( 'general', 'mode' );
+		switch ( mode ) {
+
+		case 'sg':
+			API.setMode( 'st' );
+			break;
+
+		case 'st':
+			API.setMode( 'sg' );
+			break;
+
+		}
+
+	}
+
 	static toggleLines( doCallbacks ) {
 
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
@@ -135,11 +153,11 @@ class API {
 
 	}
 
-	static osControls( on, doCallbacks ) {
+	// static osControls( on, doCallbacks ) {
 
-		ssettings.set( 'decoration', 'os-controls-on', on, doCallbacks );
+	// 	ssettings.set( 'decoration', 'os-controls-on', on, doCallbacks );
 
-	}
+	// }
 
 	static setFloat( floatOn, doCallbacks ) {
 

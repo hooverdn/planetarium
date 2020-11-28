@@ -15912,7 +15912,43 @@ More things to do before "real" release.
 2. Side panel for settings.  (Check other apps first.)
 
 - Same as the are now, but with a dedicated always-on panel?
-- Appear when mouse approaches boundary?
+  - could cycle: off-on-docked
+  - Or appear when mouse approaches boundary?
+  - could we have the CP dock if you move it over to the edge? undock if you drag it away.
 - should be easy to try out.
 - could we keep many/all panels open?
-- could we have the CP dock if you move it over to the edge? undock if you drag it away.
+- can we use some of the brevity of OS?
+
+Seems good.  Issues:
+
+- Space at top/bottom of CP
+- At top of webgl window
+- Webgl window acts like full window pushed over by width of CP instead of
+  narrowed by that width.
+- Drag in cp drags window.
+  Need to use actual div instead of document or window?
+
+3. Fewer stars option.
+
+
+Nov 27/20
+
+Could we dispense with modes? (and put planet under location)
+E.g.
+- Set roll to 0 when alt is 1. (change alt to 0-based? give settings a version)
+- And use Earth-surface colors when on Earth surface.
+- Decimal setting for each number in location and view.
+
+- could we track something centered on screen with no-roll? 
+- could turning the planet over just do a const amount of turning by distance?
+  then it wouldn't have to stop when the mouse leaves the planet.  and it
+  should be easier to compute.  But direction matters.  And I am not sure we
+  could rotate the planet like a discus.
+
+- Shouldn't we give full info for our home planet when we are off it?
+
+- RA and D version of roll would be a reference direction ("up").  Angle from planet's pole.
+  - These are currently in earth coords only, not planet-centric.
+
+- Give full info for home planet once we are well off the surface (Alt 1.5).
+- Use KM instead of AU either for distances < 0.01AU or for bodies in the local system.

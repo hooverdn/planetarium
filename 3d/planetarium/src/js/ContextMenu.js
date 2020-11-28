@@ -249,12 +249,19 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 
 	}
 
+	function getWidth() {
+
+		return this.menuOn() ? menuWidth : 0;
+
+	}
+
 	init();
 
 	contextMenu = {
 		menuOn: menuOn,
 		menuOff: toggleMenuOff,
 		listener: listener2,
+		menuWidth: getWidth,
 	};
 
 };

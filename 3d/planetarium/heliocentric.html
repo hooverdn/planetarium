@@ -56,6 +56,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
+  <!--
   <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%;">
 	<span id="sorry-span" style="padding: 0; display: block;text-align: center">Sorry, the Planetarium does not support iOS devices.</span>
 	<div style="width: 100%">
@@ -90,6 +91,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </div>
 	</p>
   </div>
+  -->
+  <!--
   <div id="os-time" class="onscreen_controls top_left">
 
 	<table>
@@ -139,7 +142,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 			<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
 			<option value="jupiter">Jupiter</option>
-			<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
 			<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 			<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 			<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -169,7 +171,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 			<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
 			<option value="neptune">Neptune</option>
-			<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
 			<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 		  </select>
 	  </td></tr>
@@ -187,7 +188,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 			<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
 			<option value="jupiter">Jupiter</option>
-			<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
 			<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 			<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 			<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -217,7 +217,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 			<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
 			<option value="neptune">Neptune</option>
-			<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
 			<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 		  </select>
 	  </td></tr>
@@ -237,7 +236,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 			<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
 			<option value="jupiter">Jupiter</option>
-			<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
 			<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 			<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 			<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -267,7 +265,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 			<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
 			<option value="neptune">Neptune</option>
-			<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
 			<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 		  </select>
 	  </td></tr>
@@ -283,371 +280,362 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </td></tr>
 	</table>
   </div>
-  <!-- Div which will hold the renderer output -->
-  <div id="WebGL-output">
-    <div id="msg"></div>
-  </div>
+  -->
 
-  <div id="controls" class="controls" draggable="true" tabindex="1">
-    <span class="heading">Control Panel</span>
-    <div id="controls-inner" draggable="true">
-	  <span class="element">
-		Mode&nbsp;&nbsp;
-		<select class="cpselect" id="mode" tabindex="1">
-		  <option value="sg" id="mode-sg">Stargazing
-		  <option value="st" id="mode-st">Space Travel
-		</select>
-	  </span>
-      <span id="home-planet" class="element"
-			title="Planet where the viewer is located.">
-		Home Planet&nbsp;&nbsp;
-        <select class="cpselect" id="planet" tabindex="1">
-			<option value="sun">Sun</option>
-			<option value="barycenter">Barycenter</option>
-			<option value="mercury">Mercury</option>
-			<option value="venus">Venus</option>
-			<option value="earth">Earth</option>
-			<option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
-			<option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
-			<option value="mars">Mars</option>
-			<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
-			<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-			<option value="jupiter">Jupiter</option>
-			<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
-			<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
-			<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
-			<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
-			<option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
-			<option value="saturn">Saturn</option>
-			<option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
-			<option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
-			<option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
-			<option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-			<option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
-			<option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
-			<option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
-			<option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
-			<option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
-			<option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
-			<option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
-			<option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
-			<option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
-			<option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
-			<option value="uranus">Uranus</option>
-			<option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
-			<option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
-			<option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
-			<option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
-			<option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
-			<option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
-			<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
-			<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
-			<option value="neptune">Neptune</option>
-			<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
-			<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
-		  </select>
-      </span>
-      <span id="viewer-location" class="accordion" tabindex="1"
-			title="Latitude, longitude, and altitude of the viewer.">
-		Viewer Location
-	  </span>
-      <div id="location" class="control">
-        <table class="nonoption">
-		  <tr id="float-row"
-			  title="Whether location rotates with planet (fixed) or not (floating).">
-			<td colspan="3">
-              Position Type&nbsp;&nbsp;
-            </td>
-            <td colspan="4">
-              <select class="cpselect" id="float" tabindex="1">
-				<option value="false">Fixed
-				<option value="true">Floating
-			  </select>
-            </td>
-		  </tr>
-		  <tr id="decimals-row"
-			  title="Number of decimal places in Latitude, Longitude, and Altitude.">
-			<td colspan="3">
-              Decimal Places&nbsp;
-            </td>
-            <td>
-              <select class="cpselect" id="decimals" tabindex="1">
-				<option value="0">0
-				<option value="1">1
-				<option value="2">2
-				<option value="3">3
-				<option value="4">4
-			  </select>
-            </td>
-		  </tr>
-          <tr>
-            <td colspan="1">
-              Latitude
-            </td>
-            <!-- We are duplicating onchange with oninput because IE (11)
-                 does not support the latter, at least for sliders, but
-                 onchange works as expected for oninput.  Also, Chrome
-				 (at least) uses oninput to for text entered into a number box.
-              -->
-            <td colspan="2">
-              <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
-                     >
-            </td>
-          </tr>
-          <tr>
-            <td colspan="1">
-              Longitude&nbsp;&nbsp;
-            </td>
-            <td colspan="2">
-              <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr id="altitude-row">
-            <td colspan="1">
-              Altitude
-            </td>
-            <td colspan="2">
-              <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="altitude-number"
-					 min="1" max="100000" step=".1" tabindex="1">
-			</td>
-		  </tr>
-		  <tr>
-			<td colspan="5">
-			  <input type="button"
-					 id="geolocate"
-					 value="Set From Geolocation" tabindex="1">
-            </td>
-          </tr>
-        </table>
-      </div>
+  <table style="padding: 0px; margin: 0px; border-collapse:collapse">
+	<tr>
+	  <td style="padding: 0px; margin: 0px; width: 20%; height: 100%">
+		<div id="controls" class="controls" tabindex="1">
+		  <!--<span class="heading">Control Panel</span>-->
+		  <div id="controls-inner">
+			<table>
+			  <tr>
+				<td>
+				  <input type="button" id="mode" value="Stargazing">
+				</td>
+			  </tr>
+			</table>
+			<span id="viewer-location" class="accordion" tabindex="1"
+				  title="Latitude, longitude, and altitude of the viewer.">
+			  Viewer Location
+			</span>
+			<div id="location" class="control">
+			  <table class="nonoption">
+				<td id="home-planet" colspan="2"
+					title="Planet or moon where the viewer is located.">
+				  <select class="cpselect" id="planet" tabindex="1">
+					<option value="sun">Sun</option>
+					<option value="barycenter">Barycenter</option>
+					<option value="mercury">Mercury</option>
+					<option value="venus">Venus</option>
+					<option value="earth">Earth</option>
+					<option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
+					<option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
+					<option value="mars">Mars</option>
+					<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
+					<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
+					<option value="jupiter">Jupiter</option>
+					<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+					<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
+					<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
+					<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
+					<option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
+					<option value="saturn">Saturn</option>
+					<option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
+					<option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
+					<option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
+					<option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
+					<option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+					<option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+					<option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
+					<option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
+					<option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
+					<option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
+					<option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
+					<option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
+					<option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
+					<option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
+					<option value="uranus">Uranus</option>
+					<option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
+					<option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
+					<option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
+					<option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
+					<option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
+					<option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
+					<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
+					<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
+					<option value="neptune">Neptune</option>
+					<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
+					<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
+				  </select>
+				</td>
+				<td id="float-row" colspan="2"
+					title="Whether location rotates with planet (fixed) or not (floating).">
+				  <input type="button" id="os-float" value="Fixed Position">
+				</td>
+				<td colspan="2" id="decimals-row"
+					title="Number of decimal places in Latitude, Longitude, and Altitude.">
+				  &nbsp;&nbsp;Decimals&nbsp;
+				  <select class="cpselect" id="decimals" tabindex="1">
+					<option value="0">0
+					<option value="1">1
+					<option value="2">2
+					<option value="3">3
+					<option value="4">4
+				  </select>
+				</td>
+	</tr>
+    <tr>
+      <td colspan="1">
+        Latitude
+      </td>
+      <!-- We are duplicating onchange with oninput because IE (11)
+           does not support the latter, at least for sliders, but
+           onchange works as expected for oninput.  Also, Chrome
+		   (at least) uses oninput to for text entered into a number box.
+        -->
+      <td colspan="2">
+        <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="1">
+      </td>
+      <td>
+        <input type="number" class="d5" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
+               >
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        Longitude&nbsp;&nbsp;
+      </td>
+      <td colspan="2">
+        <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="1">
+      </td>
+      <td>
+        <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
+      </td>
+    </tr>
+    <tr id="altitude-row">
+      <td colspan="1">
+        Altitude
+      </td>
+      <td colspan="2">
+        <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="1">
+      </td>
+      <td>
+        <input type="number" class="d5" id="altitude-number"
+			   min="1" max="100000" step=".1" tabindex="1">
+	  </td>
+	</tr>
+	<tr>
+	  <td colspan="5">
+		<input type="button"
+			   id="geolocate"
+			   value="Set From Geolocation" tabindex="1">
+      </td>
+    </tr>
+    </table>
+    </div>
 
-      <span id="view-span" class="accordion" tabindex="1"
-			title="Direction of view, zoom, view planet, etc.">
-		View
-	  </span>
-      <div id="view" class="control">
-        <table class="nonoption">
-		  <tr id="elevation-row">
-            <td>
-              Elevation
-            </td>
-            <td>
-              <input type="range" id="elevation-range" min="-90" max="90" step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr id="rotation-row">
-            <td>
-              Rotation
-            </td>
-            <td>
-              <input type="range" id="rotation-range" min="-180" max="180" step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr id="roll-row">
-            <td>
-              Roll
-            </td>
-            <td>
-              <input type="range" id="roll-range" min="-180" max="180" step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Zoom
-            </td>
-            <td>
-              <input type="range" id="zoom-range" min="0" max="5" step=".01" tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d5" id="zoom-number"
-					 min="1", max="100000" step=".1" tabindex="1">
-            </td>
-          </tr>
-		  <!--
-		  <tr>
-			<td colspan="3"><hr></td>
-		  </tr>
-		  <tr>
-            <td>
-              Declination
-            </td>
-            <td>
-              <input type="range" id="declination-range" min="-90" max="90" step=".1"
-                     oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
-                     onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
-                     >
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Rt. Ascen.
-            </td>
-            <td>
-              <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
-                     oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
-                     onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
-                     oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
-                     onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
-                     >
-            </td>
-          </tr>
-		  -->
-		  <tr>
-			<td colspan="3"><hr></td>
-		  </tr>
-		  <tr title="Look directly at a planet.">
-			<td>View Planet&nbsp;&nbsp;</td>
-			<td>
-			  <select class="cpselect" id="view-planet" tabindex="1">
-				<option value="none">None
-				<option value="sun">Sun</option>
-				<option value="barycenter">Barycenter</option>
-				<option value="mercury">Mercury</option>
-				<option value="venus">Venus</option>
-				<option value="earth">Earth</option>
-				<option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
-				<option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
-				<option value="mars">Mars</option>
-				<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
-				<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-				<option value="jupiter">Jupiter</option>
-				<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
-				<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
-				<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
-				<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
-				<option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
-				<option value="saturn">Saturn</option>
-				<option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
-				<option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
-				<option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
-				<option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-				<option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
-				<option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
-				<option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
-				<option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
-				<option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
-				<option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
-				<option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
-				<option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
-				<option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
-				<option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
-				<option value="uranus">Uranus</option>
-				<option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
-				<option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
-				<option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
-				<option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
-				<option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
-				<option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
-				<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
-				<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
-				<option value="neptune">Neptune</option>
-				<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
-				<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
-			  </select>
-			</td>
-		  </tr>
-          <tr title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
-			<td>
-                Tracking&nbsp;&nbsp;
-			</td>
-            <td colspan="2">
-              <select class="cpselect" id="tracking" tabindex="1">
-				<option value="none">None</option>
-				<option value="point">Stars</option>
-				<option value="sun">Sun</option>
-				<option value="barycenter">Barycenter</option>
-				<option value="mercury">Mercury</option>
-				<option value="venus">Venus</option>
-				<option value="earth">Earth</option>
-				<option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
-				<option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
-				<option value="mars">Mars</option>
-				<option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
-				<option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-				<option value="jupiter">Jupiter</option>
-				<!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
-				<option value="io" style="display: none">&nbsp;&nbsp;Io</option>
-				<option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
-				<option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
-				<option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
-				<option value="saturn">Saturn</option>
-				<option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
-				<option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
-				<option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
-				<option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-				<option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
-				<option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
-				<option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
-				<option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
-				<option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
-				<option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
-				<option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
-				<option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
-				<option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
-				<option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
-				<option value="uranus">Uranus</option>
-				<option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
-				<option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
-				<option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
-				<option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
-				<option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
-				<option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
-				<option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
-				<option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
-				<option value="neptune">Neptune</option>
-				<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
-				<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
-			  </select>
-            </td>
-		  </tr>
-		  <tr>
-			<td colspan="3"><hr></td>
-		  </tr>
-		  <tr>
-			<td colspan="3">
-			  <input type="button"
-					 id="restoreViewDefaults"
-					 value="Restore View Defaults"
-					 title="Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking." tabindex="1">
-			</td>
-		  </tr>
-		</table>
-      </div>
+    <span id="view-span" class="accordion" tabindex="1"
+		  title="Direction of view, zoom, view planet, etc.">
+	  View
+	</span>
+    <div id="view" class="control">
+      <table class="nonoption">
+		<tr id="looking-at-row">
+		  <td>Looking at: </td>
+		  <td id="os-RA">
+			RA: ra
+		  </td>
+		  <td id="os-D">
+			D: dd
+		  </td>
+		</tr>
+		<tr id="elevation-row">
+          <td>
+            Elevation
+          </td>
+          <td>
+            <input type="range" id="elevation-range" min="-90" max="90" step=".1" tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
+          </td>
+        </tr>
+        <tr id="rotation-row">
+          <td>
+            Rotation
+          </td>
+          <td>
+            <input type="range" id="rotation-range" min="-180" max="180" step=".1" tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
+          </td>
+        </tr>
+        <tr id="roll-row">
+          <td>
+            Roll
+          </td>
+          <td>
+            <input type="range" id="roll-range" min="-180" max="180" step=".1" tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Zoom
+          </td>
+          <td>
+            <input type="range" id="zoom-range" min="0" max="5" step=".01" tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="zoom-number"
+				   min="1", max="100000" step=".1" tabindex="1">
+          </td>
+        </tr>
+		<!--
+			<tr>
+			  <td colspan="3"><hr></td>
+			</tr>
+		<tr>
+          <td>
+            Declination
+          </td>
+          <td>
+            <input type="range" id="declination-range" min="-90" max="90" step=".1"
+                   oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
+																					  onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
+				   >
+		  </td>
+          <td>
+            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
+                   onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
+                   >
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Rt. Ascen.
+          </td>
+          <td>
+            <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
+                   oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+				   onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
+				   >
+          </td>
+          <td>
+            <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
+                   oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
+																					   onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
+				   >
+          </td>
+        </tr>
+		-->
+		<tr>
+		  <td colspan="3"><hr></td>
+		</tr>
+		<tr>
+		  <td colspan="2" title="Look directly at a planet.">
+			View: <select class="cpselect" id="view-planet" tabindex="1">
+			  <option value="none">None
+			  <option value="sun">Sun</option>
+			  <option value="barycenter">Barycenter</option>
+			  <option value="mercury">Mercury</option>
+			  <option value="venus">Venus</option>
+			  <option value="earth">Earth</option>
+			  <option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
+			  <option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
+			  <option value="mars">Mars</option>
+			  <option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
+			  <option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
+			  <option value="jupiter">Jupiter</option>
+			  <!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+			  <option value="io" style="display: none">&nbsp;&nbsp;Io</option>
+			  <option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
+			  <option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
+			  <option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
+			  <option value="saturn">Saturn</option>
+			  <option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
+			  <option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
+			  <option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
+			  <option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
+			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+			  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+			  <option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
+			  <option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
+			  <option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
+			  <option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
+			  <option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
+			  <option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
+			  <option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
+			  <option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
+			  <option value="uranus">Uranus</option>
+			  <option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
+			  <option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
+			  <option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
+			  <option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
+			  <option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
+			  <option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
+			  <option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
+			  <option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
+			  <option value="neptune">Neptune</option>
+			  <!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
+			  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
+			</select>
+		  </td>
+          <td colspan="2" title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
+            Track: <select class="cpselect" id="tracking" tabindex="1">
+			  <option value="none">None</option>
+			  <option value="point">Stars</option>
+			  <option value="sun">Sun</option>
+			  <option value="barycenter">Barycenter</option>
+			  <option value="mercury">Mercury</option>
+			  <option value="venus">Venus</option>
+			  <option value="earth">Earth</option>
+			  <option value="earth_moon" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
+			  <option value="moon" style="display: none">&nbsp;&nbsp;Moon</option>
+			  <option value="mars">Mars</option>
+			  <option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
+			  <option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
+			  <option value="jupiter">Jupiter</option>
+			  <!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+			  <option value="io" style="display: none">&nbsp;&nbsp;Io</option>
+			  <option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
+			  <option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
+			  <option value="callisto" style="display: none">&nbsp;&nbsp;Callisto</option>
+			  <option value="saturn">Saturn</option>
+			  <option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
+			  <option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
+			  <option value="dione" style="display: none">&nbsp;&nbsp;Dione</option>
+			  <option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
+			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+			  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+			  <option value="mimas" style="display: none">&nbsp;&nbsp;Mimas</option>
+			  <option value="prometheus" style="display: none">&nbsp;&nbsp;Prometheus</option>
+			  <option value="pandora" style="display: none">&nbsp;&nbsp;Pandora</option>
+			  <option value="atlas" style="display: none">&nbsp;&nbsp;Atlas</option>
+			  <option value="daphnis" style="display: none">&nbsp;&nbsp;Daphnis</option>
+			  <option value="pan" style="display: none">&nbsp;&nbsp;Pan</option>
+			  <option value="janus" style="display: none">&nbsp;&nbsp;Janus</option>
+			  <option value="epimetheus" style="display: none">&nbsp;&nbsp;Epimethus</option>
+			  <option value="uranus">Uranus</option>
+			  <option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
+			  <option value="ariel" style="display: none">&nbsp;&nbsp;Ariel</option>
+			  <option value="umbriel" style="display: none">&nbsp;&nbsp;Umbriel</option>
+			  <option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
+			  <option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
+			  <option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
+			  <option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
+			  <option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
+			  <option value="neptune">Neptune</option>
+			  <!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
+			  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
+			</select>
+          </td>
+		</tr>
+		<tr>
+		  <td colspan="3"><hr></td>
+		</tr>
+		<tr>
+		  <td colspan="3">
+			<input type="button"
+				   id="restoreViewDefaults"
+				   value="Restore View Defaults"
+				   title="Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking." tabindex="1">
+		  </td>
+		</tr>
+	  </table>
+    </div>
 
-      <span class="accordion"  tabindex="1"
-			title="Date/time, timezone, rate of passage of time.">Date and Time</span>
-      <div id="time" class="control">
-        <span id="current-time" title="Time offset from UTC">Timezone: UTC &plus;
-		  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
-		</span>
-        <div class="nonoption">
+    <span class="accordion"  tabindex="1"
+		  title="Date/time, timezone, rate of passage of time.">Date and Time</span>
+    <div id="time" class="control">
+      <span id="current-time" class="nonoption" title="Time offset from UTC">Timezone: UTC &plus;
+		<input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+	  </span>
+      <div class="nonoption">
         <table class="timetable">
           <tr>
             <td colspan="4">
@@ -681,257 +669,232 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
 			<td colspan="3">
 			  <input type="button" class="centered" id="localtime"
- 				 title="Use local time as set on the computer."
-				 value="Use Local Time" tabindex="1">
+ 					 title="Use local time as set on the computer."
+					 value="Use Local Time" tabindex="1">
 			</td>
 		  </tr>
 		</table>
-		</div>
-        <table class="nonoption" style="width: 100%;">
-          <tr>
-            <td style="width:5em;"
-				title="Number of planetarium seconds per real second."
-				>
-              Time Rate
-            </td>
-            <td title="Number of planetarium seconds per real second.">
-              <input type="number" class="d4" id="time-rate" min="-500" max="500"
-					 step=".1" tabindex="1">
-            </td>
-            <td>
-              <input type="button" class="nonoption" id="time-rate-one"
-					 style="align:right;" id="rate-1"
-                     value="Set Rate To 1" tabindex="1">
-            </td>
-          </tr>
-          <tr>
-            <td id="clock-state" colspan="2">
-              Clock is Started
-            </td>
-            <td>
-              <input type="button" class="nonoption" id="toggle-clock"
-                     value="Stop Clock" tabindex="1">
-            </td>
-          </tr>
-        </table>
-      </div>
+	  </div>
+      <table class="nonoption" style="width: 100%;">
+        <tr>
+          <td style="width:5em;"
+			  title="Number of planetarium seconds per real second."
+			  >
+            Time Rate
+          </td>
+          <td title="Number of planetarium seconds per real second.">
+            <input type="number" class="d4" id="time-rate" min="-500" max="500"
+				   step=".1" tabindex="1">
+          </td>
+          <td>
+            <input type="button" class="nonoption" id="time-rate-one"
+				   style="align:right;" id="rate-1"
+                   value="Set Rate To 1" tabindex="1">
+          </td>
+        </tr>
+        <tr>
+          <td id="clock-state" colspan="2">
+            Clock is Started
+          </td>
+          <td>
+            <input type="button" class="nonoption" id="toggle-clock"
+                   value="Stop Clock" tabindex="1">
+          </td>
+        </tr>
+      </table>
+    </div>
 
-      <span class="accordion"  tabindex="1"
-			title="Size of planets, brightness of Sun.">Planets</span>
-      <div id="planets" class="control">
-        <table class="nonoption">
-          <tr>
-            <td>
-              Planet Magnification&nbsp;&nbsp;
-            </td>
-            <td>
-              <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
-                      tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
-					 step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr id="localsystemmag-row" style="display:none">
-            <td>
-              Local Moons Magnification&nbsp;&nbsp;
-            </td>
-            <td>
-              <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
-                      tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
-					 step=".1" tabindex="1">
-            </td>
-          </tr>
-          <tr style="display:none;">
-            <td>
-              Planet Color
-            </td>
-            <td>
-              <select class="cpselect" id="planetcolor" tabindex="1">
-                <option value="green">Green
-                <option value="blue">Blue
-                <option value="white">White
-                <option value="natural">Natural
-              </select>
-            </td>
-          </tr>
-          <tr id="sun_mag_row">
-            <td id="sun_mag">
-              Sun/Moon Magnification&nbsp;&nbsp;
-            </td>
-            <td>
-              <input type="range" id="sunmoonmag-range" min="1" max="100" step=".1"
-                     tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
-                      tabindex="1">
-            </td>
-          </tr>
-          <tr>
-            <td title="Affects brightness of planets">
-              Sun Brightness
-            </td>
-            <td>
-              <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
-                      tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
-                      tabindex="1">
-            </td>
-          </tr>
-        </table>
+    <span class="accordion"  tabindex="1"
+		  title="Size of planets, brightness of Sun.">Planets</span>
+    <div id="planets" class="control">
+      <table class="nonoption">
+		<tr><td>Magnification</td></tr>
+        <tr>
+          <td>
+            Planet
+          </td>
+          <td>
+            <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
+				   step=".1" tabindex="1">
+          </td>
+        </tr>
+        <tr id="localsystemmag-row" style="display:none">
+          <td>
+            Local Moons&nbsp;&nbsp;
+          </td>
+          <td>
+            <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
+				   step=".1" tabindex="1">
+          </td>
+        </tr>
+        <tr id="sun_mag_row">
+          <td id="sun_mag">
+            Sun/Moon
+          </td>
+          <td>
+            <input type="range" id="sunmoonmag-range" min="1" max="100" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
+                   tabindex="1">
+          </td>
+        </tr>
+        <tr>
+          <td title="Affects brightness of planets">
+            Sun Brightness
+          </td>
+          <td>
+            <input type="range" id="sunbrightness-range" min="0.5" max="10" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="sunbrightness-number" min="1" max="10" step=".1"
+                   tabindex="1">
+          </td>
+        </tr>
+      </table>
       <input type="button" class="centered" id="restorePlanetDefaults"
              value="Restore Planet Defaults"
 			 title="Planet mag. 40, sun mag. 5, sun brightness 3." tabindex="1">
-      </div>
+    </div>
 
-      <span class="accordion"  tabindex="1"
-			title="Size, brightness, and color intensity of stars.">
-		Stars
-	  </span>
-      <div id="stars" class="control">
-        <table class="nonoption">
-		  <!--
-          <tr>
-            <td>
-              Base Radius
-            </td>
-            <td>
-              <input type="range" id="starradius-range" min="0.2" max="5" step=".1"
-                     >
-            </td>
-            <td>
-              <input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
-                     >
-            </td>
-          </tr>
-		  -->
-          <tr title="Affects size of bright stars, brightness of dim stars.">
-            <td>
-              Brightness Boost&nbsp&nbsp
-            </td>
-            <td>
-              <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
-                      tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
-                      tabindex="1">
-            </td>
-          </tr>
-          <tr title="Color intensity of stars">
-            <td>
-              Color Level
-            </td>
-            <td>
-              <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
-                     tabindex="1">
-            </td>
-            <td>
-              <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
-                     tabindex="1">
-            </td>
-          </tr>
-        </table>
-		<input type="button" class="centered" id="restoreStarDefaults"
-               value="Restore Star Defaults"
-			   title="Brightness boost 80, color level 5" tabindex="1">
-      </div>
+    <span class="accordion"  tabindex="1"
+		  title="Size, brightness, and color intensity of stars.">
+	  Stars
+	</span>
+    <div id="stars" class="control">
+      <table class="nonoption">
+		<!--
+			<tr>
+              <td>
+				Base Radius
+              </td>
+              <td>
+				<input type="range" id="starradius-range" min="0.2" max="5" step=".1"
+                       >
+              </td>
+              <td>
+				<input type="number" class="d4" id="starradius-number" min="0.2" max="5" step=".1"
+                       >
+              </td>
+			</tr>
+			-->
+        <tr title="Affects size of bright stars, brightness of dim stars.">
+          <td>
+            Brightness Boost&nbsp&nbsp
+          </td>
+          <td>
+            <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
+                   tabindex="1">
+          </td>
+        </tr>
+        <tr title="Color intensity of stars">
+          <td>
+            Color Level
+          </td>
+          <td>
+            <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
+                   tabindex="1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
+                   tabindex="1">
+          </td>
+        </tr>
+      </table>
+	  <input type="button" class="centered" id="restoreStarDefaults"
+             value="Restore Star Defaults"
+			 title="Brightness boost 80, color level 5" tabindex="1">
+    </div>
 
-      <span id="screen-decorations" class="accordion"  tabindex="1"
-			title="Lines, labels, label colors, onscreen controls.">
-		Screen Decorations
-	  </span>
-      <div id="decorations" class="control">
-	    <table class="nonoption">
-          <tr title="Toggle lines of latitude, longitude, and ecliptic.">
-            <td>
-              Lines
-            </td>
-            <td>
-              <select class="cpselect" id="lines" tabindex="1">
-				<option value="true">ON
-				<option value="false">OFF
-			  </select>
-            </td>
-          </tr>
-          <tr title="Toggle star and planet labels.  Same as double click.">
-            <td>
-              Labels
-            </td>
-            <td>
-              <select class="cpselect" id="labels" tabindex="1">
-				<option value="true">All
-				<option value="planetsonly">Planets Only
-				<option value="false">None
-			  </select>
-            </td>
-          </tr>
-          <tr title="Use equally spaced colors or an alternate palette.">
-            <td>
-              Label Colors&nbsp;&nbsp;
-            </td>
-            <td>
-              <select class="cpselect" id="colorblind" tabindex="1">
-				<option value="false">Equally spaced
-				<option value="true">Alternate</select>
-            </td>
-          </tr>
-          <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">
-            <td>
-              Direction Markings&nbsp;&nbsp;
-            </td>
-            <td>
-              <select class="cpselect" id="directions" tabindex="1">
-				<option value="true">ON
-				<option value="false">OFF
-			  </select>
-            </td>
-          </tr>
-          <tr>
-            <td title="Turn on-screen controls on or off.">
-              On-Screen Controls&nbsp;&nbsp;
-            </td>
-            <td>
-              <select class="cpselect" id="os-controls-on" tabindex="1">
-				<option value="true">ON
-				<option value="false">OFF
-			  </select>
-            </td>
-          </tr>
-	      <tr>
-			<td colspan="3">
-		      <input type="button" id="restoreDecorationDefaults"
-					 value="Restore Decoration Defaults"
-					 title="Lines ON, labels OFF, equi-spaced colors, no onscreen controls." tabindex="1">
-			</td>
-          </tr>
-	    </table>
-      </div>
-
-
-	  <!-- Can do without?
-      <input type="button"
-             onclick="SC.restoreAllDefaults()"
-             value="Restore All Defaults">
-      -->
+    <span id="screen-decorations" class="accordion"  tabindex="1"
+		  title="Lines, labels, label colors.">
+	  Screen Decorations
+	</span>
+    <div id="decorations" class="control">
 	  <table class="nonoption">
-		<tr>
-		  <td><input type="button" class="centered" id="dismiss"
-					 value="Dismiss" tabindex="1"></td>
-		  <td><input type="button" class="centered" id="restoreDefaults"
-					 value="All Defaults"
-					 title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
-	  </tr>
+        <tr title="Toggle lines of latitude, longitude, and ecliptic.">
+          <td>
+			<input type="button" id="os-lines" value="Lines ON">
+          </td>
+		  <td title="Toggle star and planet labels.  Same as double click.">
+			<input type="button" id="os-lines" value="All Labels">
+		  </td>
+        </tr>
+        <tr title="Use equally spaced colors or an alternate palette.">
+          <td>
+            Label Colors&nbsp;&nbsp;
+          </td>
+          <td>
+            <select class="cpselect" id="colorblind" tabindex="1">
+			  <option value="false">Equally spaced
+			  <option value="true">Alternate</select>
+          </td>
+        </tr>
+        <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">
+          <td>
+            Direction Markings&nbsp;&nbsp;
+          </td>
+          <td>
+            <select class="cpselect" id="directions" tabindex="1">
+			  <option value="true">ON
+			  <option value="false">OFF
+			</select>
+          </td>
+        </tr>
+		<!--
+			<tr>
+              <td title="Turn on-screen controls on or off.">
+				On-Screen Controls&nbsp;&nbsp;
+              </td>
+              <td>
+				<select class="cpselect" id="os-controls-on" tabindex="1">
+				  <option value="true">ON
+				  <option value="false">OFF
+				</select>
+              </td>
+			</tr>
+			-->
+	    <tr>
+		  <td colspan="3">
+		    <input type="button" id="restoreDecorationDefaults"
+				   value="Restore Decoration Defaults"
+				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="1">
+		  </td>
+        </tr>
 	  </table>
     </div>
+	<table class="nonoption">
+	  <tr>
+		<td><input type="button" class="centered" id="dismiss"
+				   value="Dismiss" tabindex="1"></td>
+		<td><input type="button" class="centered" id="restoreDefaults"
+				   value="All Defaults"
+				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
+	  </tr>
+	</table>
+	</div>
+</td>
+<td style="width: auto; height: auto">
+  <!-- Div which will hold the renderer output -->
+  <div id="WebGL-output">
+	<div id="msg"></div>
   </div>
-  <script type="module" src="js/planetarium.module.min.js"></script>
+</td></tr>
+</table>
+<script type="module" src="js/planetarium.module.min.js"></script>
 </body>
 </html>
