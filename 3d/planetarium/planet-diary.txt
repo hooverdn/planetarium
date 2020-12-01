@@ -15952,3 +15952,18 @@ E.g.
 
 - Give full info for home planet once we are well off the surface (Alt 1.5).
 - Use KM instead of AU either for distances < 0.01AU or for bodies in the local system.
+
+
+Nov 30/20
+
+(Cont'd)
+
+Could have a "stay vertical button".
+Do away with elevation/rotation/roll once in space?  Just have a "down" button.
+Instead of roll, use a deviation from north when in space?
+Do still need zoom.  Should it be distinguished?
+Stars should load incrementally.
+- need to create and orient stars and labels incrementally.
+- do we need to recompute "up" as necessary?
+
+

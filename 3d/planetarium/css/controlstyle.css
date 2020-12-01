@@ -482,3 +482,7 @@ input[type=range]::-ms-thumb {
   -ms-transform: rotate(45deg);
   transform: rotate(45deg);
 }
+
+::-webkit-scrollbar {
+    width: 0px;
+}

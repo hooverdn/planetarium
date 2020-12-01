@@ -419,30 +419,38 @@ function init2( window ) {
 
 	function onWindowResize() {
 
-		let width = window.innerWidth -
-			( controlpanelDiv.style.display === 'none' ?
-			  0 :
-			  controlpanelDiv.scrollWidth );
-		console.log( window.innerWidth, controlpanelDiv.scrollWidth, width );
-		renderer.setSize( width, window.innerHeight );
-		titlePage.resize( width, window.innerHeight );
-		viewer.onWindowResize( width, window.innerHeight );
+		let canvas = renderer.domElement;
+		let width = window.innerWidth;
+		let height = window.innerHeight;//canvas.clientHeight;
+		if ( controlpanelDiv.style.display !== 'none' ) {
 
+			width -= canvas.parentElement.parentElement.offsetLeft;
+
+		}
+
+		if ( canvas.width !== width ||
+			 canvas.height !== height ) {
+
+			renderer.setSize( width, height );
+			titlePage.resize( width, height );
+			viewer.onWindowResize( width, height );
+
+		}
 		render();
 
 	}
 
-	function onElementResize( entries ) {
+	// function onElementResize( entries ) {
 
-		const entry = entries[ 0 ];
-		const width = entry.contentBoxSize[ 0 ].inlineSize;
-		renderer.setSize( width, window.innerHeight );
-		titlePage.resize( width, window.innerHeight );
-		viewer.onWindowResize( width, window.innerHeight );
+	// 	const entry = entries[ 0 ];
+	// 	const width = entry.contentBoxSize[ 0 ].inlineSize;
+	// 	renderer.setSize( width, window.innerHeight );
+	// 	titlePage.resize( width, window.innerHeight );
+	// 	viewer.onWindowResize( width, window.innerHeight );
 
-		render();
+	// 	render();
 
-	}
+	// }
 
 
 	let downX = 0;
