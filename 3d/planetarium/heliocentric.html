@@ -34,9 +34,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <style>
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
-      margin: 0;
+      margin: 0px;
       overflow: hidden;
       font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
+	  background-color: black;
     }
     div#msg {
       position: absolute;
@@ -60,8 +61,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <table style="padding: 0px; margin: 0px; width: 100%; height: 100%">
 	<tr>
 	  <td style="padding: 0px; margin: 0px; width: 20%; height: 100%;">
-		<div id="controls" class="controls" tabindex="1"
-			 style="width: auto; height: 100%; overflow: auto; scrollbar-width: none">
+		<div id="controls" class="controls" tabindex="1">
 		  <!--<span class="heading">Control Panel</span>-->
 		  <div id="controls-inner">
 			<table style="display: none">
@@ -127,7 +127,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				</td>
 				<td id="float-row" colspan="2"
 					title="Whether location rotates with planet (fixed) or not (floating).">
-				  <input type="button" id="os-float" value="Fixed Position">
+				  <input type="button" id="os-float" value="Fixed Longitude">
 				</td>
 				<td colspan="2" id="decimals-row"
 					title="Number of decimal places in Latitude, Longitude, and Altitude.">
@@ -636,9 +636,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</table>
 	</div>
 </td>
-	  <td style="background-color: yellow; padding: 0px; margin: 0px; width: auto; height: 100%">
+	  <td style="padding: 0px; margin: 0px; width: auto; height: 100%">
 		<!-- Div which will hold the renderer output -->
-		<div id="WebGL-output" style="background-color: lightblue; width:100%; height: 100%; top: 0px; padding: 0px; margin: 0px;">
+		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"></canvas>
 		  <div id="msg"></div>
 		</div>

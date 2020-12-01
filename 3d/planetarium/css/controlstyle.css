@@ -14,10 +14,12 @@ div.controls {
     color: lightblue;
     background-color: midnightblue; //#d8d8ff; //lightblue;
     //border: 1px solid royalblue;
-    padding: 4px 4px 4px 4px;
+    padding: 4px;
 	width: 100%;
 	height: 100%;
-    //display: none;  
+	max-height: 100%;
+	overflow: auto;
+	scrollbar-width: none;
 }
 
 div.controls span {

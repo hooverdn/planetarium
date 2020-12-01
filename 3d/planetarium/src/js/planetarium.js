@@ -424,7 +424,8 @@ function init2( window ) {
 		let height = window.innerHeight;//canvas.clientHeight;
 		if ( controlpanelDiv.style.display !== 'none' ) {
 
-			width -= canvas.parentElement.parentElement.offsetLeft;
+			width -= canvas.offsetLeft + canvas.offsetParent.offsetLeft;
+			controlpanelDiv.style.height = height + 'px';
 
 		}
 
