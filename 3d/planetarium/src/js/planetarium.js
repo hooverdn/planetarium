@@ -134,7 +134,34 @@ function init2( window ) {
 	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 	group.add( solarSystem );
 
-	LabeledStar.initStars( group );
+	// Create a render and set the size.
+	// Use logarithmic depth buffer to fix problem of lines in
+	// front of stars or sun.
+	let renderer = new WebGLRenderer( {
+		canvas: document.getElementById( 'webgl-canvas' ),
+		antialias: true,
+		logarithmicDepthBuffer: true
+	} );
+	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
+	renderer.setSize( window.innerWidth, window.innerHeight );
+	renderer.outputEncoding = GammaEncoding;
+	// so title page can render on top of planetarium
+	renderer.autoClear = false;
+	let titlePage = new TitlePage( renderer );
+	//renderer.physicallyCorrectLights = true;
+
+	//let planetInfoGroup = new Group();
+	//planetInfoGroup.name = 'planetInfoGroup';
+	//planetInfoGroup.visible = false;
+	//solarSystem.add( planetInfoGroup );
+	let pointLight = new PointLight(
+		0xffffff,
+		ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness,
+		distance - unit,
+		0
+	);
+	scene.add( pointLight );
+
 	DecoratedPlanet.init( solarSystem );
 
 	// Planets have to exist before we can create viewer.
@@ -153,31 +180,6 @@ function init2( window ) {
 
 	ShadowStar.init( viewer.camera );
 
-	// Create a render and set the size.
-	// Use logarithmic depth buffer to fix problem of lines in
-	// front of stars or sun.
-	let renderer = new WebGLRenderer(
-		{ antialias: true, logarithmicDepthBuffer: true }
-	);
-	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
-	renderer.setSize( webglDiv.clientWidth, webglDiv.clientHeight );
-	renderer.outputEncoding = GammaEncoding;
-	// so title page can render on top of planetarium
-	renderer.autoClear = false;
-	let titlePage = new TitlePage( renderer );
-	//renderer.physicallyCorrectLights = true;
-
-	//let planetInfoGroup = new Group();
-	//planetInfoGroup.name = 'planetInfoGroup';
-	//planetInfoGroup.visible = false;
-	//solarSystem.add( planetInfoGroup );
-	let pointLight = new PointLight(
-		0xffffff,
-		ssettings.get( 'planets', 'sunbrightness' ) * sunBaseBrightness,
-		distance - unit,
-		0
-	);
-	scene.add( pointLight );
 	// for debugging
 	//const ambientLight = new AmbientLight( 0x404040 );
 	//scene.add( ambientLight );
@@ -202,6 +204,9 @@ function init2( window ) {
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
 
+	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+	LabeledStar.initStars( group, viewer.camera, renderer, render );
+
 	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
@@ -225,9 +230,8 @@ function init2( window ) {
 	// this has to be done *after* render.domElement has been added to the page
 	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
 	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
-	labelManager.updateDisplay( true, true );
+	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
-	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
 	viewer.addViewListener( function () {
 
 		LabeledStar.updateStars( group );
@@ -426,7 +430,7 @@ function init2( window ) {
 
 		render();
 
-	}
+		}
 
 	function onElementResize( entries ) {
 

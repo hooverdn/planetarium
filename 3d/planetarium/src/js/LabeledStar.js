@@ -177,7 +177,7 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static initStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
+	static initStars( group, camera, renderer, render, zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
@@ -194,32 +194,61 @@ class LabeledStar extends DecoratedStar {
 		LabeledStar.infoTextGroup.add( LabeledStar.labelGroup );
 		LabeledStar.infoTextGroup.add( ShadowStar.planetLabelGroup );
 
-		for ( let idx = allStars.length - 1; idx >= 0; idx -- ) {
+		let up = new Vector3();
+		let cameraWPos = new Vector3();
+		function init500( start ) {
 
-			let star = new LabeledStar(
-				allStars[ idx ],
-				zoom,
-				colorLevel,
-				baseBrightness,
-				baseRadius
-			);
-			//star.stardata = allStars[ idx ];
-			//star.index = idx;
-			allStars[ idx ] = star;
+			Utils.findScreenUpDirection( camera, renderer, up );
+			Utils.getCameraFrustum( camera, frustum );
+			camera.getWorldPosition( cameraWPos );
+			let end = Math.max( 0, start - 500 );
+			for ( let idx = start - 1; idx >= end; idx -- ) {
 
-			//if ( star.getBrightness() >= .01 ) {
+				let star = new LabeledStar(
+					allStars[ idx ],
+					zoom,
+					colorLevel,
+					baseBrightness,
+					baseRadius
+				);
+				//star.stardata = allStars[ idx ];
+				//star.index = idx;
+				allStars[ idx ] = star;
 
-			if ( star.label ) {
+				//if ( star.getBrightness() >= .01 ) {
 
-				star.label.setZoom( zoom );
-				star.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
+				if ( star.label ) {
+
+					star.label.setZoom( zoom );
+					star.setLabelPosition( camera.zoom, cameraWPos, up );
+					if ( star.label.degreesDefined() ) {
+
+						star.computeLabelVectorsFromAngle( star.label, star.label.degrees * Math.PI / 180 );
+
+					}
+					if ( frustum.containsPoint( star.mesh.position ) ) {
+
+						star.orientLabel( cameraWPos, up );
+
+					}
+
+				}
+				star.addToGroup( group );
+
+				//}
 
 			}
-			star.addToGroup( group );
 
-			//}
+			if ( end > 0 ) {
+
+				render();
+				setTimeout( () => init500( end ), 100 );
+
+			}
 
 		}
+
+		setTimeout( () => init500( allStars.length ), 100 );
 
 	}
 
@@ -235,22 +264,27 @@ class LabeledStar extends DecoratedStar {
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
-			allStars[ idx ].updateBrightnessAndRadius(
-				zoom,
-				colorLevel,
-				baseBrightness,
-				baseRadius
-			);
+			let star = allStars[ idx ];
+			if ( star.updateBrightnessAndRadius ) {
 
-			// if ( allStars[ idx ].getBrightness() < .01 ) {
+				star.updateBrightnessAndRadius(
+					zoom,
+					colorLevel,
+					baseBrightness,
+					baseRadius
+				);
 
-			// 	allStars[ idx ].removeFromGroup();
+				// if ( allStars[ idx ].getBrightness() < .01 ) {
 
-			// } else {
+				// 	allStars[ idx ].removeFromGroup();
 
-			// 	allStars[ idx ].addToGroup( group );
+				// } else {
 
-			// }
+				// 	allStars[ idx ].addToGroup( group );
+
+				// }
+
+			}
 
 		}
 
@@ -296,12 +330,10 @@ class LabeledStar extends DecoratedStar {
 
 		ShadowStar.orientLabels( v3tmp, frustum, up );
 
-		let starList = allStars;
+		for ( let idx = allStars.length - 1; idx >= 0; idx -- ) {
 
-		for ( let idx = 0; idx < starList.length; idx ++ ) {
-
-			let star = starList[ idx ];
-			if ( frustum.containsPoint( star.mesh.position ) ) {
+			let star = allStars[ idx ];
+			if ( star.mesh && frustum.containsPoint( star.mesh.position ) ) {
 
 				star.orientLabel( v3tmp, up );
 
@@ -431,7 +463,7 @@ LabeledStar.getStarsNearRay = function () {
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
-			if ( //star.getBrightness() > .01 &&
+			if ( star.getPosition && //star.getBrightness() > .01 &&
 				ray.distanceSqToPoint( star.getPosition( pos ) )
 					< star.getRadius() + tol ) {
 
