@@ -201,8 +201,8 @@ class LabeledStar extends DecoratedStar {
 			Utils.findScreenUpDirection( camera, renderer, up );
 			Utils.getCameraFrustum( camera, frustum );
 			camera.getWorldPosition( cameraWPos );
-			let end = Math.max( 0, start - 500 );
-			for ( let idx = start - 1; idx >= end; idx -- ) {
+			let end = Math.min( allStars.length, start + 500 );
+			for ( let idx = start; idx < end; idx ++ ) {
 
 				let star = new LabeledStar(
 					allStars[ idx ],
@@ -248,7 +248,7 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		setTimeout( () => init500( allStars.length ), 100 );
+		init500( 0 );
 
 	}
 

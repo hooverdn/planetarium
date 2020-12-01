@@ -201,6 +201,7 @@ function init2( window ) {
 		LabeledStar.updateStars();
 
 	}
+	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
 
@@ -219,8 +220,8 @@ function init2( window ) {
 	let labelManager
 		= LabelManager.createLabelManager( viewer.camera, renderer );
 	labelManager.addConstellationLabels();
+	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
 
-	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	// HtmlController.InitValues needs to happen *after* a home
 	// planet has been set, as it triggers Viewer actions that assume
 	// that the camera has been attached to a home planet.
@@ -229,7 +230,6 @@ function init2( window ) {
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
 	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
-	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
 	viewer.addViewListener( function () {
@@ -430,7 +430,7 @@ function init2( window ) {
 
 		render();
 
-		}
+	}
 
 	function onElementResize( entries ) {
 
