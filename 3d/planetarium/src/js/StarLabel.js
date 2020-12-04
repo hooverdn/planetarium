@@ -419,12 +419,12 @@ class StarLabel {
 		// change the color of each material in each textureData object.
 		let changed = false;
 
-		if ( cbFriendly && colors !== colorBlindFriendlyColors ) {
+		if ( cbFriendly === 'alternate' && colors !== colorBlindFriendlyColors ) {
 
 			colors = colorBlindFriendlyColors;
 			changed = true;
 
-		} else if ( ! cbFriendly && colors === colorBlindFriendlyColors ) {
+		} else if ( cbFriendly === 'equispaced' && colors === colorBlindFriendlyColors ) {
 
 			colors = naturalColors;
 			changed = true;
@@ -452,7 +452,7 @@ class StarLabel {
 				}
 
 			}
-			ssettings.set( 'decoration', 'colorblind',
+			ssettings.set( 'decoration', 'labelpalette',
 						   colors === colorBlindFriendlyColors );
 
 		}

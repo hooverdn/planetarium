@@ -28,6 +28,7 @@ function deepCopy( obj ) {
 
 }
 
+let saveSettings = true;
 
 class SSettings {
 
@@ -97,6 +98,13 @@ class SSettings {
 				if ( ! defaults.hasOwnProperty( section ) ) {
 
 					// obsolete section
+					// first check for a name change
+					if ( section === 'colorblind' ) {
+
+						settings.labelpalette =
+							settings[ 'colorblind' ] ? 'alternate' : 'equispaced';
+
+					}
 					delete settings[ section ];
 
 				} else {
@@ -114,6 +122,20 @@ class SSettings {
 
 						// type has changed - settings section must be obsolete
 						settings[ section ] = deepCopy( defaultsSection );
+
+					} else if ( settings === 'labels' ) {
+
+						switch ( settings[ section ] ) {
+
+						case 'true':
+							settings[ section ] = 'all';
+							break;
+
+						case 'false':
+							settings[ section ] = 'none';
+							break;
+
+						}
 
 					}
 
@@ -244,7 +266,7 @@ class SSettings {
 			// for an object, should we copy?
 			this.settings[ section ][ item ] = value;
 
-			if ( this.source ) {
+			if ( saveSettings && this.source ) {
 
 				try {
 
@@ -268,10 +290,10 @@ class SSettings {
 
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
-				// Set everything BUT the colorblind palette setting
-				let colorblind = undefined;
+				// Set everything BUT the label palette setting
+				let labelpalette = undefined;
 				if ( section === 'decoration' )
-					colorblind = this.settings[ section ].colorblind;
+					labelpalette = this.settings[ section ].labelpalette;
 
 				// If geolocation doesn't work,  we want lat
 				// and long to stay the same.
@@ -288,7 +310,7 @@ class SSettings {
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
 				if ( section === 'decoration' )
-					this.settings[ section ].colorblind = colorblind;
+					this.settings[ section ].labelpalette = labelpalette;
 
 				if ( section === 'location' ) {
 
@@ -328,13 +350,14 @@ class SSettings {
 
 var defaultSettings = {
 	general: {
-		mode: 'sg',
+		version: '2.0',
+		mode: 'st',
 		kbAccessible: false,
 	},
 	location: {
 		'float': false,
 		planet: 'earth',
-		decimals: '1',
+		decimals: 1,
 		latitude: 500,
 		longitude: 500,
 		'home-planet-rotation': 0,
@@ -353,21 +376,19 @@ var defaultSettings = {
 	},
 	decoration: {
 		lines: true,
-		labels: 'false',
-		colorblind: false,
+		labels: 'none',
+		labelpalette: 'equispaced',
 		//'os-controls-on': true,
 		directions: true,
 	},
 	planets: {
 		planetmag: 40,
 		localsystemmag: 1,
-		planetcolor: 'natural',
 		sunmoonmag: 5,
 		sunbrightness: 3,
 	},
 	stars: {
-		starradius: 0.6,
-		starbrightness: 80,
+		starbrightness: 20,
 		colorlevel: 5,
 	},
 	time: {

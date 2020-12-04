@@ -300,10 +300,10 @@ class HtmlController {
 
 	}
 
-	static updateColorblind( section, item ) {
+	static updateLabelpalette( section, item ) {
 
-		let colorblind = document.getElementById( item ).value === 'true';
-		API.setColorScheme( colorblind );
+		let labelpalette = document.getElementById( item ).value;
+		API.setColorScheme( labelpalette );
 
 	}
 
@@ -314,10 +314,9 @@ class HtmlController {
 
 	}
 
-	static updateLabels( section, item ) {
+	static nextLabelState() {
 
-		let labelState = document.getElementById( item ).value;
-		API.setLabelState( labelState );
+		API.nextLabelState();
 
 	}
 

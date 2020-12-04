@@ -192,15 +192,21 @@ class API {
 
 	}
 
-	static setColorScheme( colorblind ) {
+	static setColorScheme( labelpalette ) {
 
-		StarLabel.setColorScheme( colorblind );
+		StarLabel.setColorScheme( labelpalette );
 
 	}
 
 	static setLabelState( labelState ) {
 
 		ssettings.set( 'decoration', 'labels', labelState );
+
+	}
+
+	static nextLabelState() {
+
+		LabelManager.getLabelManager().nextDisplayMode();
 
 	}
 
@@ -213,10 +219,10 @@ class API {
 	static restoreDecorationDefaults() {
 
 		ssettings.restoreDefaults( 'decoration' );
-		Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
-		LabelManager.getLabelManager()
+		Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) )
+;		LabelManager.getLabelManager()
 			.setLabels( ssettings.get( 'decoration', 'labels' ) );
-		StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+		StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
 		viewer.setDirectionTextVisible();
 
 	}

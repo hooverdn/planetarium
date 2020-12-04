@@ -44,6 +44,12 @@ let baseOpacity = 0.9;
 
 let labelManager = null;
 
+let nextLabel = {
+	all: 'planetsonly',
+	planetsonly: 'none',
+	none: 'all',
+};
+
 class LabelManager {
 
 	constructor( camera, renderer ) {
@@ -60,7 +66,7 @@ class LabelManager {
 		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroup = LabeledStar.labelGroup;
 		this.planetGroup = ShadowStar.planetLabelGroup;
-		this.displayLabels = false;
+		this.displayLabels = 'none';
 		this.enabled = true;
 
 		let self = this;
@@ -87,20 +93,9 @@ class LabelManager {
 
 	nextDisplayMode() {
 
-		switch ( this.displayLabels ) {
-
-		case 'false':
-			ssettings.set( 'decoration', 'labels', 'true' );
-			break;
-
-		case 'true':
-			ssettings.set( 'decoration', 'labels', 'planetsonly' );
-			break;
-
-		default:
-			ssettings.set( 'decoration', 'labels', 'false' );
-
-		}
+		this.displayLabels = nextLabel[ this.displayLabels ];
+		ssettings.set( 'decoration', 'labels', this.displayLabels );
+		return this.displayLabels;
 
 	}
 
@@ -112,7 +107,7 @@ class LabelManager {
 
 		switch ( this.displayLabels ) {
 
-		case 'true':
+		case 'all':
 			ShadowStar.recomputeLabelVectors = true;
 			LabeledStar.setLabelPositionAndVisibility( this.camera, this.up, false );
 			ShadowStar.recomputeLabelVectors = false;
@@ -130,7 +125,7 @@ class LabelManager {
 			this.commonGroup.visible = false;
 			break;
 
-		default:
+		case 'none':
 			this.displayGroup.visible = false;
 			this.planetGroup.visible = false;
 			this.commonGroup.visible = false;
@@ -141,7 +136,7 @@ class LabelManager {
 
 	orientDisplay() {
 
-		if ( this.enabled && this.displayLabels ) {
+		if ( this.enabled && this.displayLabels !== 'none' ) {
 
 			this.setUpDirection();
 			LabeledStar.orientLabels( this.camera, this.up );
@@ -152,7 +147,7 @@ class LabelManager {
 
 	updateDisplay( starLabels, planetLabels ) {
 
-		if ( this.enabled && this.displayLabels ) {
+		if ( this.enabled && this.displayLabels !== 'none' ) {
 
 			this.setUpDirection();
 			if ( starLabels ) {

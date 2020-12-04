@@ -205,7 +205,7 @@ function init2( window ) {
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
 
-	StarLabel.setColorScheme( ssettings.get( 'decoration', 'colorblind' ) );
+	StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
 	LabeledStar.initStars( group, viewer.camera, renderer, render );
 
 	controls = new Controls( viewer, renderer );
@@ -1097,7 +1097,7 @@ function init2( window ) {
 
 	} );
 	// ssettings.addListener( 'decoration', 'labels', render );
-	// ssettings.addListener( 'decoration', 'colorblind', render );
+	// ssettings.addListener( 'decoration', 'labelpalette', render );
 	// ssettings.addListener( 'decoration', 'directions', render );
 
 	// ssettings.addListener( 'view', 'restore', function () {
@@ -1127,7 +1127,6 @@ function init2( window ) {
 
 	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'localsystemmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'planetcolor', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',
 		function ( val ) {

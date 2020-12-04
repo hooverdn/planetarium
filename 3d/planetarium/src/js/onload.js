@@ -61,7 +61,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	//disablePPointerEvents = false;
 
 
-
 	function addListenerById( id, eventType, handler ) {
 
 		let element = document.getElementById( id );
@@ -472,11 +471,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		);
 
 		addListenerById(
-			'planetcolor', 'change',
-			() => HC.updateValue( 'planets', 'planetcolor' )
-		);
-
-		addListenerById(
 			'sunmoonmag-range', 'input',
 			() => HC.updateNumber( 'planets', 'sunmoonmag', 'range', 'number' )
 		);
@@ -529,15 +523,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		//addListenerById( 'lines', 'change',
 		//				 () => HC.updateLines( 'decoration', 'lines' ) );
-		document.getElementById( 'os-lines' )
-			.addEventListener( 'click', HC.toggleLines, { passive: false } );
+		//document.getElementById( 'os-lines' )
+		//	.addEventListener( 'click', HC.toggleLines, { passive: false } );
+		addListenerById( 'os-lines', 'click', HC.toggleLines );
 
-
-		addListenerById( 'labels', 'change',
-						 () => HC.updateLabels( 'decoration', 'labels' ) );
+		addListenerById( 'labels', 'click', HC.nextLabelState );
 		addListenerById(
-			'colorblind', 'change',
-			() => HC.updateColorblind( 'decoration', 'colorblind' )
+			'labelpalette', 'change',
+			() => HC.updateLabelpalette( 'decoration', 'labelpalette' )
 		);
 		// addListenerById(
 		// 	'os-controls-on', 'change',

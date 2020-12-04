@@ -239,7 +239,7 @@ class LabeledStar extends DecoratedStar {
 
 			}
 
-			if ( end > 0 ) {
+			if ( end < allStars.length ) {
 
 				render();
 				setTimeout( () => init500( end ), 100 );

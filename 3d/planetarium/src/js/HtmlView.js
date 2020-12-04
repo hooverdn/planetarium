@@ -222,10 +222,6 @@ class HtmlView {
 			( mag ) => Thizz.setNumber( 'planets', 'localsystemmag', mag )
 		);
 		API.addSettingsListener(
-			'planets', 'planetcolor',
-			( pc ) => Thizz.setValue( 'planets', 'planetcolor', pc )
-		);
-		API.addSettingsListener(
 			'planets', 'sunmoonmag',
 			( mag ) => Thizz.setNumber( 'planets', 'sunmoonmag', mag )
 		);
@@ -309,7 +305,7 @@ class HtmlView {
 
 		case 'float':
 			document.getElementById( 'os-float' ).value =
-				value ? 'Floating Position' : 'Fixed Position';
+				value ? 'Floating Longitude' : 'Fixed Longitude';
 			break;
 
 		case 'lines':
@@ -417,15 +413,15 @@ class HtmlView {
 
 	static setLocationDecimals( num ) {
 
-		let step = decimalsToStep[ num ];
+		// let step = decimalsToStep[ num ];
 
-		document.getElementById( 'location-decimals', num );
-		document.getElementById( 'latitude-range' ).step = step;
-		document.getElementById( 'latitude-number' ).step = step;
-		document.getElementById( 'longitude-range' ).step = step;
-		document.getElementById( 'longitude-number' ).step = step;
-		document.getElementById( 'altitude-range' ).step = step;
-		document.getElementById( 'altitude-number' ).step = step;
+		// document.getElementById( 'decimals' ).value = '' + num;
+		// document.getElementById( 'latitude-range' ).step = step;
+		// document.getElementById( 'latitude-number' ).step = step;
+		// document.getElementById( 'longitude-range' ).step = step;
+		// document.getElementById( 'longitude-number' ).step = step;
+		// document.getElementById( 'altitude-range' ).step = step;
+		// document.getElementById( 'altitude-number' ).step = step;
 
 	}
 
@@ -502,13 +498,22 @@ class HtmlView {
 		}
 		if ( section === 'location' && item === 'decimals' ) {
 
-			let step = decimalsToStep[ value ];
-			document.getElementById( 'latitude-range' ).step = step;
-			document.getElementById( 'latitude-number' ).step = step;
-			document.getElementById( 'longitude-range' ).step = step;
-			document.getElementById( 'longitude-number' ).step = step;
-			document.getElementById( 'altitude-range' ).step = step;
-			document.getElementById( 'altitude-number' ).step = step;
+		// 	let step = decimalsToStep[ value ];
+		// 	document.getElementById( 'latitude-range' ).step = step;
+		// 	document.getElementById( 'latitude-number' ).step = step;
+		// 	document.getElementById( 'longitude-range' ).step = step;
+		// 	document.getElementById( 'longitude-number' ).step = step;
+		// 	document.getElementById( 'altitude-range' ).step = step;
+		// 	document.getElementById( 'altitude-number' ).step = step;
+
+		}
+
+		if ( section === 'decoration' && item === 'labels' ) {
+
+			document.getElementById( 'labels' ).value =
+				value === 'all' ? 'All Labels' :
+					value === 'planetsonly' ? 'Planet Labels' :
+						Labels OFF';
 
 		}
 		return value;
@@ -519,7 +524,6 @@ class HtmlView {
 
 		Thizz.setNumber( 'planets', 'planetmag' );
 		Thizz.setNumber( 'planets', 'localsystemmag' );
-		Thizz.setValue( 'planets', 'planetcolor' );
 		Thizz.setNumber( 'planets', 'sunmoonmag' );
 		Thizz.setNumber( 'planets', 'sunbrightness' );
 
@@ -538,7 +542,7 @@ class HtmlView {
 		//Thizz.setOsControls();
 		Thizz.setBoolean( 'decoration', 'lines' );
 		Thizz.setValue( 'decoration', 'labels' );
-		Thizz.setBoolean( 'decoration', 'colorblind' );
+		Thizz.setValue( 'decoration', 'labelpalette' );
 		Thizz.setBoolean( 'decoration', 'directions' );
 
 	}
