@@ -513,7 +513,7 @@ class HtmlView {
 			document.getElementById( 'labels' ).value =
 				value === 'all' ? 'All Labels' :
 					value === 'planetsonly' ? 'Planet Labels' :
-						Labels OFF';
+						'Labels OFF';
 
 		}
 		return value;

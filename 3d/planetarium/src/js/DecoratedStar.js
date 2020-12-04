@@ -37,6 +37,7 @@ import Utils from './Utils.js';
 
 const starGeom = new CircleBufferGeometry( unit, 32 );
 
+const defaultStarRadius = 0.6;
 
 /**
  *  <code>DecoratedStar</code> gives the three.js representation
@@ -80,7 +81,7 @@ class DecoratedStar extends Star {
 
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
-		baseRadius = baseRadius || ssettings.get( 'stars', 'starradius' );
+		baseRadius = baseRadius || defaultStarRadius;
 		let mode = ssettings.get( 'general', 'mode' );
 		const color = this.getColor( colorLevel, mode, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star

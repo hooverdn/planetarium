@@ -37,8 +37,9 @@ import ShadowStar from './ShadowStar.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
 
-let v3tmp = new Vector3();
-let frustum = new Frustum();
+const v3tmp = new Vector3();
+const frustum = new Frustum();
+const defaultStarRadius = 0.6;
 
 class LabeledStar extends DecoratedStar {
 
@@ -182,7 +183,7 @@ class LabeledStar extends DecoratedStar {
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		// what is this 1000 in terms of distance?
-		baseRadius = baseRadius || 1000 * ssettings.get( 'stars', 'starradius' );
+		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
 		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
@@ -259,7 +260,7 @@ class LabeledStar extends DecoratedStar {
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		// what is this 1000 in terms of distance?
-		baseRadius = baseRadius || 1000 * ssettings.get( 'stars', 'starradius' );
+		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {

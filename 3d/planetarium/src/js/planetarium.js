@@ -1109,7 +1109,7 @@ function init2( window ) {
 	// ssettings.addListener( 'decoration', 'restore', refresh );
 	ssettings.addListener( 'general', 'mode', refreshStars );
 	ssettings.addListener( 'general', 'mode', updateSunColor );
-	ssettings.addListener( 'stars', 'starradius', refreshStars );
+	//ssettings.addListener( 'stars', 'starradius', refreshStars );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
 	ssettings.addListener( 'stars', 'restore', refreshStars );
