@@ -59,13 +59,14 @@ class API {
 
 	}
 
-	static rotateEquatorial( ra, decl ) {
+	static rotateEquatorial( ra, decl, bearing ) {
 
 		ra = ra === undefined ? ssettings.get( 'view', 'rt_ascension' ) : ra;
 		decl = decl === undefined
 			? ssettings.get( 'view', 'declination' )
 			: decl;
-		viewer.rotateEquatorial( ra, decl );
+		bearing = bearing === undefined ? ssettings.get( 'view', 'bearing' ) : bearing;
+		viewer.rotateEquatorial( ra, decl, bearing );
 
 	}
 

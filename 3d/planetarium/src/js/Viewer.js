@@ -180,16 +180,6 @@ class Viewer {
 
 	}
 
-	saveHomePlanetRotation() {
-
-		this.homePlanetRotation =
-			DecoratedPlanet.homePlanet.getRotationDegrees();
-		ssettings.set( 'location', 'home-planet-rotation', this.homePlanetRotation );
-
-		return this.homePlanetRotation;
-
-	}
-
 	getWorldZenith() {
 
 		this.getLocalZenith( this.worldZenith );
@@ -249,14 +239,8 @@ class Viewer {
 		}
 
 		// set lat long
-		this.homePlanetRotation =
-			ssettings.get( 'location', 'home-planet-rotation' );
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
-		if ( this.homePlanetRotation === 0 ) {
-
-			this.saveHomePlanetRotation();
-
-		}
 
 		this.setCameraPosition();
 
@@ -385,7 +369,7 @@ class Viewer {
 
 		}
 
-		this.saveHomePlanetRotation();
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 		this.updatePositionAndView();
 		//this.setCameraPosition();
 		this.camera.updateProjectionMatrix();
@@ -565,9 +549,7 @@ class Viewer {
 		if ( DecoratedPlanet.homePlanet ) {
 
 			let oldRotation = this.homePlanetRotation;
-
-			// sets this.homePlanetRotation
-			this.saveHomePlanetRotation();
+			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 			if ( ssettings.get( 'location', 'float' ) ) {
 
@@ -693,11 +675,16 @@ Viewer.prototype.getLocalZenith = function () {
 Viewer.prototype.rotateEquatorial = function () {
 
 	const wEuler = new Euler( 0, 0, 0, 'YXZ' );
-	return function ( ra, decl ) {
+	return function ( ra, decl, bearing ) {
 
 		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
 		wEuler.x = Utils.radians( decl );
 		wEuler.y = Utils.radians( ra - 90 );
+		if ( bearing !== undefined ) {
+
+			wEuler.z = Utils.radians( bearing );
+
+		}
 		this.cameraWorldQuaternion.setFromEuler( wEuler );
 		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
@@ -904,9 +891,13 @@ Viewer.prototype.saveViewElements = function () {
 		let decl = Utils.degrees( wEuler.x );
 		if ( decl < - 90 ) decl += 180;
 		if ( decl > 90 ) decl -= 180;
+		let bearing = Utils.degrees( wEuler.z );
+		if ( bearing < - 180 ) bearing += 360;
+		if ( bearing > 180 ) bearing -= 360;
 
 		ssettings.set( 'view', 'declination', decl, false );
 		ssettings.set( 'view', 'rt_ascension', ra, false );
+		ssettings.set( 'view', 'bearing', bearing, false );
 
 		ssettings.set(
 			'view', 'cwq',

@@ -122,14 +122,29 @@ class HtmlView {
 
 			Thizz.setNumber( 'view', 'declination', decl );
 			Thizz.setRaAndDecl(
-				API.getSetting( 'view', 'rt_ascension' ), decl );
+				API.getSetting( 'view', 'rt_ascension' ),
+				decl,
+				API.getSetting( 'view', 'bearing' )
+			);
 
 		} );
 		API.addSettingsListener( 'view', 'rt_ascension', function ( ra ) {
 
 			Thizz.setNumber( 'view', 'rt_ascension', ra );
 			Thizz.setRaAndDecl(
-				ra, API.getSetting( 'view', 'declination' )
+				ra,
+				API.getSetting( 'view', 'declination' ),
+				API.getSetting( 'view', 'bearing' )
+			);
+
+		} );
+		API.addSettingsListener( 'view', 'bearing', function ( bearing ) {
+
+			Thizz.setNumber( 'view', 'bearing', bearing );
+			Thizz.setRaAndDecl(
+				API.getSetting( 'view', 'rt_ascension' ),
+				API.getSetting( 'view', 'declination' ),
+				bearing
 			);
 
 		} );
@@ -425,10 +440,11 @@ class HtmlView {
 
 	}
 
-	static setRaAndDecl( ra, decl ) {
+	static setRaAndDecl( ra, decl, bearing ) {
 
 		ra = ra || API.getSetting( 'view', 'rt_ascension' );
 		decl = decl || API.getSetting( 'view', 'declination' );
+		bearing = bearing || API.getSetting( 'view', 'bearing' );
 		let elem = document.getElementById( 'os-RA' );
 		if ( elem ) {
 
@@ -441,6 +457,13 @@ class HtmlView {
 
 			elem.innerHTML =
 				'D: ' + roundToStepAsString( decl, 0.01 );
+
+		}
+		elem = document.getElementById( 'os-B' );
+		if ( elem ) {
+
+			elem.innerHTML =
+				'Bearing: ' + roundToStepAsString( bearing, 0.01 );
 
 		}
 		//Thizz.setNumber( 'view', 'declination' );

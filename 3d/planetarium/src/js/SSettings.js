@@ -360,36 +360,19 @@ var defaultSettings = {
 		decimals: 1,
 		latitude: 500,
 		longitude: 500,
-		'home-planet-rotation': 0,
 		altitude: 1,
 	},
 	view: {
 		tracking: 'none',
 		elevation: 22,
 		rotation: 0,
+		roll: 0,
 		declination: 0,
 		rt_ascension: 0,
-		roll: 0,
+		bearing: 0,
 		zoom: 1,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
-	},
-	decoration: {
-		lines: true,
-		labels: 'none',
-		labelpalette: 'equispaced',
-		//'os-controls-on': true,
-		directions: true,
-	},
-	planets: {
-		planetmag: 40,
-		localsystemmag: 1,
-		sunmoonmag: 5,
-		sunbrightness: 3,
-	},
-	stars: {
-		starbrightness: 20,
-		colorlevel: 5,
 	},
 	time: {
 		realtime: true,
@@ -400,8 +383,26 @@ var defaultSettings = {
 			( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
 		local_time: true,
 	},
+	planets: {
+		planetmag: 40,
+		localsystemmag: 1,
+		sunmoonmag: 5,
+		sunbrightness: 2,
+	},
+	stars: {
+		starbrightness: 20,
+		colorlevel: 5,
+	},
+	decoration: {
+		lines: true,
+		labels: 'none',
+		labelpalette: 'equispaced',
+		//'os-controls-on': true,
+		directions: true,
+	},
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );
 
-export { SSettings, ssettings, defaultSettings };
+export default SSettings;
+export { ssettings, defaultSettings };
