@@ -289,7 +289,7 @@ class Viewer {
 			return;
 
 		}
-		if ( DecoratedPlanet.homePlanet.name = planetName )
+		if ( DecoratedPlanet.homePlanet.name === planetName )
 			return;
 		this.camera.updateWorldMatrix( true );
 		this.getWorldZenith();
