@@ -28,12 +28,12 @@ function deepCopy( obj ) {
 
 }
 
-let saveSettings = true;
 
 class SSettings {
 
 	constructor( defaults, source ) {
 
+		this.saveSettings = true;
 		this.source = source;
 		try {
 
@@ -65,6 +65,23 @@ class SSettings {
 		this.listeners = {};
 		this.callback = null;
 		this.updates = {};
+
+	}
+
+	importSettings( imports ) {
+
+		this.saveSettings = false;
+		for ( let section in imports ) {
+
+			for ( let item in imports[ section ] ) {
+
+				this.set( section, item, imports[ section ][ item ], false );
+
+			}
+
+		}
+
+		this.fireListeners();
 
 	}
 
@@ -102,7 +119,11 @@ class SSettings {
 					if ( section === 'colorblind' ) {
 
 						settings.labelpalette =
-							settings[ 'colorblind' ] ? 'alternate' : 'equispaced';
+							settings.colorblind ? 'alternate' : 'equispaced';
+
+					} else if ( section === 'float' ) {
+
+						settings.floating = settings.float;
 
 					}
 					delete settings[ section ];
@@ -266,7 +287,7 @@ class SSettings {
 			// for an object, should we copy?
 			this.settings[ section ][ item ] = value;
 
-			if ( saveSettings && this.source ) {
+			if ( this.saveSettings && this.source ) {
 
 				try {
 
@@ -355,7 +376,7 @@ var defaultSettings = {
 		kbAccessible: false,
 	},
 	location: {
-		'float': false,
+		'floating': false,
 		planet: 'earth',
 		decimals: 1,
 		latitude: 500,

@@ -302,7 +302,8 @@ class HtmlController {
 
 	static updateLabelpalette( section, item ) {
 
-		let labelpalette = document.getElementById( item ).value;
+		let labelpalette = API.getSetting( section, item );
+		labelpalette = labelpalette === 'equispaced' ? 'alternate' : 'equispaced';
 		API.setColorScheme( labelpalette );
 
 	}
@@ -322,7 +323,7 @@ class HtmlController {
 
 	static updateDirectionMarkers( section, item ) {
 
-		let markersOn = document.getElementById( item ).value === 'true';
+		let markersOn = ! API.getSetting( section, item );
 		API.setDirectionTextVisible( markersOn );
 
 	}
@@ -385,8 +386,6 @@ class HtmlController {
 
 		document.getElementById( 'toggle-clock' ).value =
 			stopped ? 'Start Clock' : 'Stop Clock';
-		document.getElementById( 'clock-state' ).innerHTML =
-			stopped ? 'Clock is Stopped' : 'Clock is Started';
 
 	}
 
@@ -642,6 +641,18 @@ class HtmlController {
 
 		}
 		elem.selectedIndex = index;
+
+	}
+
+	static exportSettings() {
+
+		return API.exportSettings();
+
+	}
+
+	static importSettings( settingsText ) {
+
+		return API.importSettings( settingsText );
 
 	}
 

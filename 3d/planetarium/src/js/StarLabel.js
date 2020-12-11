@@ -452,8 +452,7 @@ class StarLabel {
 				}
 
 			}
-			ssettings.set( 'decoration', 'labelpalette',
-						   colors === colorBlindFriendlyColors );
+			ssettings.set( 'decoration', 'labelpalette', cbFriendly );
 
 		}
 

@@ -1271,12 +1271,19 @@ function moon_getPosition( unixtime, pos ) {
 
 }
 
+function isPlanetOrMoonName( name ) {
+
+	return planetObjects[ name ] || moonObjects[ name ];
+
+}
+
 export {
 	AU,
 	Planet,
 	planetObjects,
 	moonObjects,
 	moonInfo,
+	isPlanetOrMoonName,
 	j2000obliquity,
 	julianCenturiesSinceEpoch,
 };

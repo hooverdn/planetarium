@@ -26,6 +26,7 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 import { ssettings } from './SSettings.js';
+import SettingsXfer from './SettingsXfer.js';
 import { time } from './Time.js';
 import { viewer } from './Viewer.js';
 import Geometry from './Geometry.js';
@@ -35,7 +36,6 @@ import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
 
 let devicePosition = undefined;
-let geolocateDone = true;
 let tmp = new Vector3();
 
 class API {
@@ -162,14 +162,14 @@ class API {
 
 	static setFloat( floatOn, doCallbacks ) {
 
-		ssettings.set( 'location', 'float', floatOn, doCallbacks );
+		ssettings.set( 'location', 'floating', floatOn, doCallbacks );
 
 	}
 
 	static toggleFloat( doCallbacks ) {
 
-		let floatOn = ! ssettings.get( 'location', 'float' );
-		ssettings.set( 'location', 'float', floatOn, doCallbacks );
+		let floatOn = ! ssettings.get( 'location', 'floating' );
+		ssettings.set( 'location', 'floating', floatOn, doCallbacks );
 
 	}
 
@@ -220,8 +220,8 @@ class API {
 	static restoreDecorationDefaults() {
 
 		ssettings.restoreDefaults( 'decoration' );
-		Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) )
-;		LabelManager.getLabelManager()
+		Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+		LabelManager.getLabelManager()
 			.setLabels( ssettings.get( 'decoration', 'labels' ) );
 		StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
 		viewer.setDirectionTextVisible();
@@ -245,7 +245,6 @@ class API {
 
 			}
 
-			geolocateDone = false;
 			navigator.geolocation.getCurrentPosition(
 				API.geolocateSuccess,
 				API.geolocateError
@@ -266,7 +265,6 @@ class API {
 		viewer.setLatLong( latitude, longitude );
 		ssettings.set( 'location', 'latitude', latitude, false );
 		ssettings.set( 'location', 'longitude', longitude );
-		geolocateDone = true;
 
 	}
 
@@ -284,8 +282,6 @@ class API {
 
 		}
 		// otherwise no change
-
-		geolocateDone = true;
 
 	}
 
@@ -469,7 +465,7 @@ class API {
 		if ( mode === 'sg' ) {
 
 			ssettings.set( 'location', 'planet', 'earth' );
-			ssettings.set( 'location', 'float', false );
+			ssettings.set( 'location', 'floating', false );
 			if ( viewer ) {
 
 				viewer.rotateDegrees(
@@ -635,6 +631,18 @@ class API {
 	static dirAndUpToQ( dir, up, q ) {
 
 		return Geometry.dirAndUpToQuaternion( dir, up, q );
+
+	}
+
+	static exportSettings() {
+
+		return SettingsXfer.exportSettings( ssettings );
+
+	}
+
+	static importSettings( settingsText ) {
+
+		return SettingsXfer.importSettings( ssettings, settingsText );
 
 	}
 

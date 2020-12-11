@@ -289,6 +289,8 @@ class Viewer {
 			return;
 
 		}
+		if ( DecoratedPlanet.homePlanet.name = planetName )
+			return;
 		this.camera.updateWorldMatrix( true );
 		this.getWorldZenith();
 		// should be unnecessary - cameraWQ should always be up-to-date
@@ -427,6 +429,14 @@ class Viewer {
 
 	}
 
+	setPlanetCameraQuaternion( obj ) {
+
+		this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
+		this.updatePositionAndView();
+
+	}
+
+
 	updatePositionAndView() {
 
 		// Location and view direction are in terms that don't make
@@ -551,7 +561,7 @@ class Viewer {
 			let oldRotation = this.homePlanetRotation;
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
-			if ( ssettings.get( 'location', 'float' ) ) {
+			if ( ssettings.get( 'location', 'floating' ) ) {
 
 				let delta = this.homePlanetRotation - oldRotation;
 

@@ -50,10 +50,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       padding: 2px 4px 2px 4px;
       pointer-events:none;
     }
+    div#exIm {
+      position: absolute;
+      z-index: 997;
+      opacity: 0;
+      transition:opacity 0.5s ease-out;
+      color: silver;
+      background: midnightblue;
+      border: 1px solid purple;
+      padding: 2px 4px 2px 4px;
+      pointer-events:none;
+    }
     span.explan {
       font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
       padding: 0px 0px 0px 0px;
     }
+	textArea#settingsText {
+		width: 30em;
+		height: 80ex;
+		font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
+	}
   </style>
 </head>
 <body>
@@ -127,7 +143,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				</td>
 				<td id="float-row" colspan="2"
 					title="Whether location rotates with planet (fixed) or not (floating).">
-				  <input type="button" id="os-float" value="Fixed Longitude">
+				  <input type="button" id="floating" value="Fixed Position">
 				</td>
 
 				<!--
@@ -298,9 +314,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<tr>
 		  <td colspan="3"><hr></td>
 		</tr>
-		<tr>
-		  <td colspan="2" title="Look directly at a planet.">
-			View: <select class="cpselect" id="view-planet" tabindex="1">
+		<tr title="Look directly at a planet.">
+		  <td>
+			View:
+		  </td>
+		  <td>
+			<select class="cpselect" id="view-planet" tabindex="1">
 			  <option value="none">None
 			  <option value="sun">Sun</option>
 			  <option value="barycenter">Barycenter</option>
@@ -347,8 +366,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 			</select>
 		  </td>
-          <td colspan="2" title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
-            Track: <select class="cpselect" id="tracking" tabindex="1">
+		</tr>
+		<tr title="Keep stars or selected planet at a fixed position on or off screen." id="tracking-row">
+          <td>
+            Track:
+		  </td>
+		  <td>
+			<select class="cpselect" id="tracking" tabindex="1">
 			  <option value="none">None</option>
 			  <option value="point">Stars</option>
 			  <option value="sun">Sun</option>
@@ -414,28 +438,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <span class="accordion"  tabindex="1"
 		  title="Date/time, timezone, rate of passage of time.">Date and Time</span>
     <div id="time" class="control">
-      <span id="current-time" class="nonoption" title="Time offset from UTC">UTC &plus;
-		<input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">&nbsp;&nbsp;<input type="button" id="localtime"
- 			   title="Use local time as set on the computer."
-			   value="Use Local" tabindex="1">
-	  </span>
-
       <div class="nonoption">
         <table class="timetable">
           <tr>
-            <td colspan="3">
+            <td colspan="6">Date: 
 			  <input type="number" id="datetime-year" class="d4" min="-999" max="9999"
 					 title="Year" tabindex="1">
-              &ndash;
+              -
 			  <input type="number" id="datetime-month" class="d2" min="0" max="13"
 					 title="Month" tabindex="1">
-              &ndash;
+              -
 			  <input type="number" id="datetime-date" class="d2" min="0" max="32"
 					 title="Day of Month" tabindex="1">
 			</td>
 		  </tr>
           <tr>
-            <td colspan="3">
+            <td colspan="6">
+			  Time: 
               <input type="number" id="datetime-hours" class="d2" min="-1" max="24"
 					 title="Hour (0-23)" tabindex="1">
               :
@@ -445,15 +464,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
 					 title="Second" tabindex="1">
 			</td>
+			<td title="Time offset from UTC" colspan="3">
+			  UTC &plus;
+			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+			</td>
           </tr>
 		  <tr>
-			<td colspan="6"><hr></td>
-		  </tr>
-		  <tr>
-			<td colspan="3">
-			  <input type="button" class="centered" id="real-time"
-					 title="Set current time, rate 1, clock started."
-					 value="Use Real Time" tabindex="1">
+            <td colspan="3">
+			  <input type="button" class="nonoption" id="real-time"
+					  title="Set current time, rate 1, clock started." tabindex="1"
+					 value="Use Real Time">
+			</td>
+            <td colspan="3">
+              <input type="button" class="nonoption" id="toggle-clock"
+					 value="Clock Running" tabindex="1">
+			</td>
+            <td colspan="3">
+			  <input type="button" id="localtime" class="nonoption"
+			   title="Use local time as set on the computer."
+			   value="Use Local Time" tabindex="1">
 			</td>
 		  </tr>
 		</table>
@@ -475,26 +504,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    value="Set Rate To 1" tabindex="1">
           </td>
         </tr>
-        <tr>
-          <td id="clock-state" colspan="2">
-            Clock is Started
-          </td>
-          <td>
-            <input type="button" class="nonoption" id="toggle-clock"
-                   value="Stop Clock" tabindex="1">
-          </td>
-        </tr>
       </table>
     </div>
 
     <span class="accordion"  tabindex="1"
-		  title="Size of planets, brightness of Sun.">Planets</span>
+		  title="Size of planets, brightness of Sun.">Planet Magnification</span>
     <div id="planets" class="control">
       <table class="nonoption">
-		<tr><td>Magnification</td></tr>
         <tr>
           <td>
-            Planet
+            Planets
           </td>
           <td>
             <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
@@ -596,31 +615,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <table class="nonoption">
         <tr title="Toggle lines of latitude, longitude, and ecliptic.">
           <td>
-			<input type="button" id="os-lines" value="Lines ON">
+			<input type="button" id="os-lines" value="Lines">
           </td>
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels">
 		  </td>
         </tr>
-        <tr title="Use equally spaced colors or an alternate palette.">
-          <td>
-            Label Colors&nbsp;&nbsp;
+        <tr>
+          <td title="Use equally spaced colors or an alternate palette." colspan="2">
+			<input type="button" id="labelpalette" value="Equi-spaced Label Colors">
           </td>
-          <td>
-            <select class="cpselect" id="labelpalette" tabindex="1">
-			  <option value="equispaced">Equally spaced
-			  <option value="alternate">Alternate</select>
-          </td>
-        </tr>
-        <tr title="Turn <b>NESW</b> indications on or off" id="directions-row">
-          <td>
-            Direction Markings&nbsp;&nbsp;
-          </td>
-          <td>
-            <select class="cpselect" id="directions" tabindex="1">
-			  <option value="true">ON
-			  <option value="false">OFF
-			</select>
+          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
+			<input type="button" id="directions" value="NESW On">
           </td>
         </tr>
 	    <tr>
@@ -639,6 +645,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<td><input type="button" class="centered" id="restoreDefaults"
 				   value="All Defaults"
 				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
+	  <td><input type="button" class="centered" id="exportImport"
+				 value="Export/Import Settings"
+				 tabindex="1"></td>
 	  </tr>
 	</table>
 	</div>
@@ -648,6 +657,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"></canvas>
 		  <div id="msg"></div>
+		  <div id="exIm">
+			To export settings, press "Export" and then copy the text that appears.<br>
+			To import settings, paste the settings text into this window,
+			then press "import".<br>
+			<textarea id="settingsText"></textarea><br>
+			<input type="button" class="centered" id="exportButton"
+				 value="Export"
+				 tabindex="1">
+			<input type="button" class="centered" id="importButton"
+				 value="Import"
+				 tabindex="1">
+			<input type="button" class="centered" id="clearExIm"
+				 value="Clear"
+				 tabindex="1">
+			<input type="button" class="centered" id="dismissExIm"
+				 value="Dismiss"
+				 tabindex="1">
+		  </div>
 		</div>
 	  </td>
 </tr>

@@ -206,7 +206,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 
 		addListenerById(
-			'float', 'change', () => HC.updateBoolean( 'location', 'float' ) );
+			'floating', 'change', () => HC.updateBoolean( 'location', 'floating' ) );
 		addListenerById(
 			'decimals', 'change',
 			() => HC.updateValue( 'location', 'decimals' ) );
@@ -529,7 +529,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'labels', 'click', HC.nextLabelState );
 		addListenerById(
-			'labelpalette', 'change',
+			'labelpalette', 'click',
 			() => HC.updateLabelpalette( 'decoration', 'labelpalette' )
 		);
 		// addListenerById(
@@ -537,7 +537,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	() => HC.updateOsControls( 'decoration', 'os-controls-on' )
 		// );
 		addListenerById(
-			'directions', 'change',
+			'directions', 'click',
 			() => HC.updateDirectionMarkers( 'decoration', 'directions' )
 		);
 
@@ -553,7 +553,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	'click',
 		// 	HC.toggleFloat, { passive: false }
 		// );
-		document.getElementById( 'os-float' )
+		document.getElementById( 'floating' )
 			.addEventListener( 'click', HC.toggleFloat, { passive: false } );
 
 		// document.getElementById( 'os-lines' )
@@ -593,6 +593,53 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		// addListenerById( 'os-tracking', 'change',
 		// 				 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
+
+		addListenerById( 'exportImport', 'click', function () {
+
+			let exIm = document.getElementById( 'exIm' );
+			exIm.style.opacity = 1.0;
+			exIm.style[ 'pointer-events' ] = 'auto';
+		} );
+
+		// Keep double-click on ExIm from changing labels.
+		addListenerById( 'exIm', 'mouseup', dropEvent );
+
+		addListenerById( 'exportButton', 'click', function () {
+
+			const settingsText = HC.exportSettings();
+			document.getElementById( 'settingsText' ).value = settingsText;
+
+		} );
+
+		addListenerById( 'importButton', 'click', function () {
+
+			const settingsElem = document.getElementById( 'settingsText' );
+			const settingsText = settingsElem.value;
+			const errorText = HC.importSettings( settingsText );
+			if ( errorText.length > 0 ) {
+
+				// make a separate error element? a div and set the error as text?
+				settingsElem.value = errorText;
+
+			}
+
+		} );
+
+		addListenerById( 'clearExIm', 'click', function () {
+
+			document.getElementById( 'settingsText' ).value = '';
+
+		} );
+
+
+		addListenerById( 'dismissExIm', 'click', function () {
+
+			let exIm = document.getElementById( 'exIm' );
+			exIm.style.opacity = 0.0;
+			exIm.style[ 'pointer-events' ] = 'none';
+
+		} );
+
 
 		init( window, isMobile, isAndroid, isApple );
 

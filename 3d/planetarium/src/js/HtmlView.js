@@ -81,8 +81,8 @@ class HtmlView {
 
 		// } );
 		API.addSettingsListener(
-			'location', 'float',
-			( floating ) => Thizz.setBoolean( 'location', 'float', floating )
+			'location', 'floating',
+			( floating ) => Thizz.setBoolean( 'location', 'floating', floating )
 		);
 		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
@@ -164,9 +164,14 @@ class HtmlView {
 			Thizz.setValue( 'decoration', 'labels', val );
 
 		} );
+		API.addSettingsListener( 'decoration', 'labelpalette', function ( val ) {
+
+			Thizz.setValue( 'decoration', 'labelpalette', val );
+
+		} );
 		API.addSettingsListener( 'decoration', 'directions', function ( val ) {
 
-			Thizz.setBoolean( 'decoration', 'decorations', val );
+			Thizz.setBoolean( 'decoration', 'directions', val );
 
 		} );
 		// API.addSettingsListener(
@@ -318,16 +323,20 @@ class HtmlView {
 
 		switch ( item ) {
 
-		case 'float':
-			document.getElementById( 'os-float' ).value =
-				value ? 'Floating Longitude' : 'Fixed Longitude';
+		case 'floating':
+			document.getElementById( 'floating' ).value =
+				value ? 'Floating Position' : 'Fixed Position';
 			break;
 
 		case 'lines':
 			document.getElementById( 'os-lines' ).value =
-				value ? 'Lines ON' : 'Lines OFF';
+				value ? 'Lines' : 'No Lines';
 			break;
 
+		case 'directions':
+			document.getElementById( 'directions' ).value =
+				value ? 'NESW On' : 'NESW Off';
+			break;
 
 		}
 
@@ -536,7 +545,13 @@ class HtmlView {
 			document.getElementById( 'labels' ).value =
 				value === 'all' ? 'All Labels' :
 					value === 'planetsonly' ? 'Planet Labels' :
-						'Labels OFF';
+						'No Labels';
+
+		}
+		if ( section === 'decoration' && item === 'labelpalette' ) {
+
+			document.getElementById( 'labelpalette' ).value =
+				value === 'equispaced' ? 'Equi-spaced Label Colors' : 'Alternate Label Colors';
 
 		}
 		return value;
@@ -667,9 +682,7 @@ class HtmlView {
 			document.getElementById( 'datetime-seconds' ).value = seconds;
 
 			document.getElementById( 'toggle-clock' ).value =
-				API.isTimeStopped() ? 'Start Clock' : 'Stop Clock';
-			document.getElementById( 'clock-state' ).innerHTML =
-				API.isTimeStopped() ? 'Clock is Stopped' : 'Clock is Started';
+				API.isTimeStopped() ? 'Clock Stopped' : 'Clock Runnimg';
 
 			document.getElementById( 'time-rate' ).value =
 				'' + API.getTimeRate();
@@ -751,7 +764,7 @@ class HtmlView {
 		if ( document.getElementById( 'home-planet' ) ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude' );
-			Thizz.setBoolean( 'location', 'float' );
+			Thizz.setBoolean( 'location', 'floating' );
 			Thizz.setValue( 'location', 'planet' );
 
 		}
@@ -829,8 +842,7 @@ class HtmlView {
 				document.getElementById( 'screen-decorations' ).title =
 					'Lines, labels, label colors, onscreen controls.';
 				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, ' +
-					'onscreen controls ON.';
+					'Lines on, no labels, equi-spaced colors, NESW on.';
 
 
 				document.getElementById( 'home-planet' ).style.display = '';

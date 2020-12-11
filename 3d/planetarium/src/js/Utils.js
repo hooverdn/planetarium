@@ -268,6 +268,57 @@ Utils.quaternionToEuler = function ( q, order, euler ) {
 
 };
 
+// Return value is supposed to be read-and-release.
+// Too hacky?
+Utils.quaternionToEquatorial = function () {
+
+	const euler = new Euler( 'YXZ' );
+	const equatorial = {};
+	return function ( quaternion ) {
+
+		euler.setFromQuaternion( quaternion );
+		let ra = Utils.degrees( Math.PI / 2 + euler.y );
+		if ( ra < 0 ) ra += 360;
+		if ( ra > 360 ) ra -= 360;
+		let decl = Utils.degrees( euler.x );
+		if ( decl < - 90 ) decl += 180;
+		if ( decl > 90 ) decl -= 180;
+		let bearing = Utils.degrees( euler.z );
+		if ( bearing < - 180 ) bearing += 360;
+		if ( bearing > 180 ) bearing -= 360;
+
+		equatorial.ra = ra;
+		equatorial.decl = decl;
+		equatorial.bearing = bearing;
+
+		return equatorial;
+
+	};
+
+}();
+
+Utils.equatorialToQuaternionObject = function () {
+
+	const euler = new Euler( 'YXZ' );
+	const quaternion = new Quaternion();
+	return function ( ra, decl, bearing, obj ) {
+
+		euler.y = Utils.radians( ra - 90 );
+		euler.x = Utils.radians( decl );
+		euler.z = Utils.radians( bearing );
+
+		quaternion.setFromEuler( euler );
+		obj.x = quaternion.x;
+		obj.y = quaternion.y;
+		obj.z = quaternion.z;
+		obj.w = quaternion.w;
+
+		return quaternion;
+
+	};
+
+}();
+
 Utils.getQuaternion = function () {
 
 	const v1 = new Vector3();
@@ -804,5 +855,51 @@ Utils.getDirectionToWPos = function () {
 	};
 
 }();
+
+Utils.dropOldEvents = function () {
+
+	let time1 = undefined;
+	let ts1 = undefined;
+
+	return function ( handler ) {
+
+		return function ( event, limit ) {
+
+			limit = limit || 250;
+			let now = Date.now();
+			if ( time1 === undefined ) {
+
+				time1 = now;
+				ts1 = event.timeStamp;
+
+			} else {
+
+				if ( ( now - time1 ) - ( event.timeStamp - ts1 ) > limit ) {
+
+					// console.log( 'Drop event', event.type, event.timeStamp, ts1, now, time1,
+					// 			 event.timeStamp - ts1, now - time1, ratio, ratio * ( now - time1 ),
+					// 			 ( event.timeStamp - ts1 ) - ratio * ( now - time1 ), limit );
+					return;
+
+				}
+
+				//ratio = ( event.timeStamp - ts1 ) / ( now - time1 );
+				// console.log( event.type, event.timeStamp, ts1, now, time1,
+				// 			 ( event.timeStamp - ts1 ), ( now - time1 ),
+				// 			 ( event.timeStamp - ts1 ) - ( now - time1 )
+				// 		   );
+
+
+			}
+
+			handler( event );
+
+		};
+
+	};
+
+}();
+
+
 
 export default Utils;
