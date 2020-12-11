@@ -126,12 +126,6 @@ class SettingsXfer {
 					errorStr += '\tgeneral.version must be "2.0" if defined.\n';
 
 				}
-				if ( general.kbAccessible !== undefined &&
-					 typeof general.kbAccessible !== 'boolean' ) {
-
-					errorStr += '\tgeneral.kbAccessible must be true or false if defined.\n';
-
-				}
 
 			}
 

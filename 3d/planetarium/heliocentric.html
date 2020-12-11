@@ -163,7 +163,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		   (at least) uses oninput to for text entered into a number box.
         -->
       <td colspan="2">
-        <input type="range" id="latitude-range" min="-90" max="90" step=".1">
+        <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
       </td>
       <td>
         <input type="number" class="d5" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
@@ -175,7 +175,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         Longitude&nbsp;&nbsp;
       </td>
       <td colspan="2">
-        <input type="range" id="longitude-range" min="-180" max="180" step=".1">
+        <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
       </td>
       <td>
         <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
@@ -186,7 +186,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         Altitude
       </td>
       <td colspan="2">
-        <input type="range" id="altitude-range" min="0" max="5" step=".01">
+        <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
       </td>
       <td>
         <input type="number" class="d5" id="altitude-number"
@@ -223,7 +223,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Elevation
           </td>
           <td>
-            <input type="range" id="elevation-range" min="-90" max="90" step=".1">
+            <input type="range" id="elevation-range" min="-90" max="90" step=".1" tabindex="-1">
           </td>
           <td>
             <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
@@ -234,7 +234,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Rotation
           </td>
           <td>
-            <input type="range" id="rotation-range" min="-180" max="180" step=".1">
+            <input type="range" id="rotation-range" min="-180" max="180" step=".1" tabindex="-1">
           </td>
           <td>
             <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
@@ -245,7 +245,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Roll
           </td>
           <td>
-            <input type="range" id="roll-range" min="-180" max="180" step=".1">
+            <input type="range" id="roll-range" min="-180" max="180" step=".1" tabindex="-1">
           </td>
           <td>
             <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
@@ -256,7 +256,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Zoom
           </td>
           <td>
-            <input type="range" id="zoom-range" min="0" max="5" step=".01">
+            <input type="range" id="zoom-range" min="0" max="5" step=".01" tabindex="-1">
           </td>
           <td>
             <input type="number" class="d5" id="zoom-number"
@@ -275,7 +275,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="range" id="declination-range" min="-90" max="90" step=".1"
                    oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
 																					  onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
-				   >
+				    tabindex="-1">
 		  </td>
           <td>
             <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
@@ -291,7 +291,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
                    oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
 				   onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
-				   >
+				   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
@@ -507,7 +507,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="planetmag-range" min="1" max="1000" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
@@ -520,7 +520,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
@@ -533,7 +533,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="sunmoonmag-range" min="1" max="100" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
@@ -546,7 +546,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="sunbrightness-range" min="0.5" max="20" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="sunbrightness-number" min="1" max="20" step=".1"
@@ -571,7 +571,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
@@ -584,7 +584,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="range" id="colorlevel-range" min="0" max="10" step=".1"
-                  >
+                   tabindex="-1">
           </td>
           <td>
             <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
@@ -646,8 +646,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<!-- Div which will hold the renderer output -->
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"></canvas>
-		  <div id="msg"></div>
-		  <div id="exIm">
+		  <div id="msg" style="display:none"></div>
+		  <div id="exIm" style="display:none">
 			To export settings, press "Export" and then copy the text that appears.<br>
 			To import settings, paste the settings text into this window,
 			then press "import".<br>

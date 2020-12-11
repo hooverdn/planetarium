@@ -597,6 +597,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			let exIm = document.getElementById( 'exIm' );
 			exIm.style.opacity = 1.0;
+			exIm.style.display = '';
 			exIm.style[ 'pointer-events' ] = 'auto';
 		} );
 
@@ -635,6 +636,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			let exIm = document.getElementById( 'exIm' );
 			exIm.style.opacity = 0.0;
+			exIm.style.display = 'none';
 			exIm.style[ 'pointer-events' ] = 'none';
 
 		} );

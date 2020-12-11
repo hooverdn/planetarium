@@ -372,7 +372,6 @@ class SSettings {
 var defaultSettings = {
 	general: {
 		version: '2.0',
-		kbAccessible: false,
 	},
 	location: {
 		'floating': false,
