@@ -372,7 +372,6 @@ class SSettings {
 var defaultSettings = {
 	general: {
 		version: '2.0',
-		mode: 'st',
 		kbAccessible: false,
 	},
 	location: {

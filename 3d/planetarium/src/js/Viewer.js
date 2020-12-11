@@ -390,12 +390,12 @@ class Viewer {
 
 		this.camera.quaternion.multiply( localQ );
 
-		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+		// if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
-			this.camera.rotation.reorder( 'YXZ' );
-			this.camera.rotation.z = 0;
+		// 	this.camera.rotation.reorder( 'YXZ' );
+		// 	this.camera.rotation.z = 0;
 
-		}
+		// }
 
 	}
 
@@ -403,12 +403,12 @@ class Viewer {
 
 		this.camera.quaternion.copy( localQ );
 
-		if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+		// if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
-			this.camera.rotation.reorder( 'YXZ' );
-			this.camera.rotation.z = 0;
+		// 	this.camera.rotation.reorder( 'YXZ' );
+		// 	this.camera.rotation.z = 0;
 
-		}
+		// }
 
 	}
 
@@ -853,7 +853,8 @@ Viewer.prototype.saveViewElements = function () {
 	const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 	return function ( elevationR, rotationR, rollR ) {
 
-		let mode = ssettings.get( 'general', 'mode' );
+		//let mode = ssettings.get( 'general', 'mode' );
+		let mode = 'st';
 
 		if ( elevationR !== undefined ) {
 

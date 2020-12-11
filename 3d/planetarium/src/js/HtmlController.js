@@ -173,14 +173,6 @@ class HtmlController {
 
 	}
 
-	static updateMode() {
-
-		let mode = Thizz.updateValue( 'general', 'mode' );
-		API.applyMode( mode );
-		return mode;
-
-	}
-
 	static viewPlanet( section, item, ev ) {
 
 
@@ -273,14 +265,6 @@ class HtmlController {
 		ev.preventDefault();
 		ev.stopPropagation();
 		API.toggleLines();
-
-	}
-
-	static toggleMode( ev ) {
-
-		ev.preventDefault();
-		ev.stopPropagation();
-		API.toggleMode();
 
 	}
 
@@ -551,13 +535,6 @@ class HtmlController {
 
 	}
 
-	static restoreGeneralDefaults() {
-
-		API.applyMode( 'sg' );
-		//Thizz.setGeneralValues();
-
-	}
-
 	static restoreLocationDefaults() {
 
 		API.restoreLocationDefaults();
@@ -604,7 +581,7 @@ class HtmlController {
 		// The longer timeout below plus saveViewElements with Euler
 		// values seems to fix things, but is a hack.
 		// Need to straighten out the callbacks.
-		Thizz.restoreGeneralDefaults();
+
 		// wait for home planet callback to be processed by Viewer
 		// before geolocating.
 		setTimeout( function () {

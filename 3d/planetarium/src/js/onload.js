@@ -201,7 +201,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'controls-inner', 'dragstart', ev => ev.preventDefault() );
 
-		addListenerById( 'mode', 'click', HC.toggleMode );
 		addListenerById(
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 

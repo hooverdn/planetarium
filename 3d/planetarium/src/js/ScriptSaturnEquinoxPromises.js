@@ -133,7 +133,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.findAscendingNode( planetName, undefined, node );
 	node.multiplyScalar( - 1 ); // descending node
 
-	API.setMode( 'st' );
 	API.setSetting( 'location', 'float', true );
 	let latLong = {};
 

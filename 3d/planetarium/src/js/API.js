@@ -130,23 +130,6 @@ class API {
 
 	}
 
-	static toggleMode() {
-
-		let mode = ssettings.get( 'general', 'mode' );
-		switch ( mode ) {
-
-		case 'sg':
-			API.setMode( 'st' );
-			break;
-
-		case 'st':
-			API.setMode( 'sg' );
-			break;
-
-		}
-
-	}
-
 	static toggleLines( doCallbacks ) {
 
 		let linesOn = ! ssettings.get( 'decoration', 'lines' );
@@ -436,54 +419,6 @@ class API {
 
 		ssettings.restoreDefaults( 'location' );
 		setTimeout( API.geolocate, 250 );
-
-	}
-
-	static getMode() {
-
-		return ssettings.get( 'general', 'mode' );
-
-	}
-
-	static setMode( mode ) {
-
-		API.applyMode( mode );
-
-	}
-
-	static applyMode( mode ) {
-
-		if ( mode !== undefined ) {
-
-			ssettings.set( 'general', 'mode', mode );
-
-		} else {
-
-			mode = ssettings.get( 'general', 'mode' );
-
-		}
-		if ( mode === 'sg' ) {
-
-			ssettings.set( 'location', 'planet', 'earth' );
-			ssettings.set( 'location', 'floating', false );
-			if ( viewer ) {
-
-				viewer.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					0
-				);
-				API.setAltitude( 1 );
-				ssettings.set( 'view', 'tracking', 'none' );
-				viewer.setTracking( 'none' );
-				viewer.setHomePlanet( 'earth' );
-				Bands.bands.setPlanet( 'earth' );
-				viewer.setDirectionTextVisible();
-
-			}
-
-		}
-		viewer.setDirectionTextVisible();
 
 	}
 

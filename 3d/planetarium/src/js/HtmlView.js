@@ -76,10 +76,6 @@ class HtmlView {
 
 	static init() {
 
-		// API.addSettingsListener( 'general', 'mode', function () {
-
-
-		// } );
 		API.addSettingsListener(
 			'location', 'floating',
 			( floating ) => Thizz.setBoolean( 'location', 'floating', floating )
@@ -260,10 +256,6 @@ class HtmlView {
 		API.addSettingsListener(
 			'time', 'timeset',
 			Thizz.setTimeValues
-		);
-		API.addSettingsListener(
-			'general', 'mode',
-			Thizz.applyMode
 		);
 
 	}
@@ -468,13 +460,13 @@ class HtmlView {
 				'D: ' + roundToStepAsString( decl, 0.01 );
 
 		}
-		elem = document.getElementById( 'os-B' );
-		if ( elem ) {
+		// elem = document.getElementById( 'os-B' );
+		// if ( elem ) {
 
-			elem.innerHTML =
-				'Bearing: ' + roundToStepAsString( bearing, 0.01 );
+		// 	elem.innerHTML =
+		// 		'Bearing: ' + roundToStepAsString( bearing, 0.01 );
 
-		}
+		// }
 		//Thizz.setNumber( 'view', 'declination' );
 		//Thizz.setNumber( 'view', 'rt_ascension' );
 
@@ -772,12 +764,7 @@ class HtmlView {
 
 	}
 
-	static setGeneralValues() {
-
-		API.applyMode();
-		Thizz.applyMode();
-
-	}
+	static setGeneralValues() {}
 
 	static enableOptionElement( elem, enabled ) {
 
@@ -816,107 +803,6 @@ class HtmlView {
 	static setTimeRate( rate ) {
 
 		document.getElementById( 'time-rate' ).value = '' + rate;
-
-	}
-
-	static applyMode( mode ) {
-
-		mode = mode || API.getMode();
-
-		switch ( mode ) {
-
-		case 'st':
-			document.getElementById( 'mode' ).value = 'Space Travel';
-			// turn on extra UI
-			if ( document.getElementById( 'home-planet' ) ) {
-
-				document.getElementById( 'viewer-location' ).title =
-					'Latitude, longitude, and ' +
-					'altitude of the viewer and whether ' +
-					'the location is fixed or floating.';
-				document.getElementById( 'view-span' ).title =
-					'Direction of view, roll, zoom, view planet, tracking.';
-				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 22, rotation 90 (due East), ' +
-					'roll 0, zoom 1, no tracking.';
-				document.getElementById( 'screen-decorations' ).title =
-					'Lines, labels, label colors, onscreen controls.';
-				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines on, no labels, equi-spaced colors, NESW on.';
-
-
-				document.getElementById( 'home-planet' ).style.display = '';
-				document.getElementById( 'altitude-row' ).style.display = '';
-				document.getElementById( 'roll-row' ).style.display = '';
-				document.getElementById( 'float-row' ).style.display = '';
-				let homePlanetName = API.getHomePlanet();
-				document.getElementById( 'geolocate' ).style.display =
-					( ! homePlanetName || homePlanetName === 'earth'
-					  ? '' : 'none' );
-
-				document.getElementById( 'localsystemmag-row' ).style.display =
-					API.isSystemPlanet( homePlanetName ) ? '' : 'none';
-
-				document.getElementById( 'tracking-row' ).style.display = '';
-
-				// onscreen
-				// document.getElementById( 'os-float' ).style.display = '';
-				// document.getElementById( 'os-look-down' ).style.display = '';
-				// document.getElementById( 'os-planet-row' ).style.display = '';
-				// document.getElementById( 'os-tracking-row' ).style.display = '';
-
-			}
-			break;
-
-		default:
-			// stargazer mode
-			document.getElementById( 'mode' ).value = 'Stargazing';
-			// turn off unwanted UI and set roll to 0, tracking to off?
-			if ( document.getElementById( 'home-planet' ) ) {
-
-				document.getElementById( 'viewer-location' ).title =
-					'Latitude and longitude of the viewer.';
-				document.getElementById( 'view-span' ).title =
-					'Direction of view, zoom, view planet.';
-				document.getElementById( 'restoreViewDefaults' ).title =
-					'Set elevation 22, rotation 90, zoom 1.';
-				document.getElementById( 'screen-decorations' ).title =
-					'Lines, labels, label colors, onscreen controls, ' +
-					'direction markings.';
-				document.getElementById( 'restoreDecorationDefaults' ).title =
-					'Lines ON, labels OFF, equi-spaced colors, ' +
-					'direction markings ON, onscreen controls ON.';
-
-				document.getElementById( 'home-planet' ).style.display = 'none';
-				document.getElementById( 'altitude-row' ).style.display =
-					'none';
-				document.getElementById( 'roll-row' ).style.display = 'none';
-				document.getElementById( 'float-row' ).style.display = 'none';
-				document.getElementById( 'geolocate' ).style.display = '';
-				document.getElementById( 'tracking-row' ).style.display =
-					'none';
-				document.getElementById( 'localsystemmag-row' ).style.display =
-					'none';
-				//document.getElementById( 'sun_mag_row' ).style.display = '';
-
-				// More trouble about init - setLocationValues is up here
-				// so setHomePlanet doesn't set it from zenith first.
-				Thizz.setLocationValues();
-				Thizz.setViewValues();
-				Thizz.setDecorationValues();
-
-				// onscreen
-				// document.getElementById( 'os-float' ).style.display = 'none';
-				// document.getElementById( 'os-look-down' ).style.display =
-				// 	'none';
-				// document.getElementById( 'os-planet-row' ).style.display = 'none';
-				// document.getElementById( 'os-tracking-row' ).style.display = 'none';
-				// document.getElementById( 'os-tracking' ).value = 'none';
-				API.setSetting( 'view', 'tracking', 'none' );
-
-			}
-
-		}
 
 	}
 

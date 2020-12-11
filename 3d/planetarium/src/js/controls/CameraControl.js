@@ -130,7 +130,7 @@ let CameraControl = function ( viewer, renderer ) {
 								 event.touches[ 0 ].clientY ) )
 				return;
 
-			let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+			let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 			if ( spaceTravel ) {
 
 				startIntersections =
@@ -227,15 +227,15 @@ let CameraControl = function ( viewer, renderer ) {
 
 	function reportChange( x, y ) {
 
-		if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
+		// if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
 
-			return reportChangeST( x, y );
+		return reportChangeST( x, y );
 
-		} else {
+		// } else {
 
-			return reportChangeSG( x, y );
+		// 	return reportChangeSG( x, y );
 
-		}
+		// }
 
 	}
 

@@ -87,7 +87,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	const planetName = 'mercury';
 	API.realTime();
 	API.toggleTimeStopped();
-	API.setMode( 'st' );
 	API.setHomePlanet( planetName );
 	API.setLatLong( 0, 126.5 );
 	API.rotate( 3, 180.0, 0 );

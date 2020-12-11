@@ -126,13 +126,6 @@ class SettingsXfer {
 					errorStr += '\tgeneral.version must be "2.0" if defined.\n';
 
 				}
-				if ( general.mode !== undefined &&
-					 general.mode !== 'sg' &&
-					 general.mode !== 'st' ) {
-
-					errorStr += '\tgeneral.mode must be either "sg" or "st" if defined.\n';
-
-				}
 				if ( general.kbAccessible !== undefined &&
 					 typeof general.kbAccessible !== 'boolean' ) {
 

@@ -108,7 +108,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	const planetName = 'saturn';
 	API.realTime();
 	API.setFloat( true );
-	API.setMode( 'st' );
 	API.setHomePlanet( planetName );
 	API.setLatLong( 90, 0 );
 	API.setAltitude( 5.8 );

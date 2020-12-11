@@ -44,7 +44,9 @@ import {
 	Raycaster
 } from '../../../js/three.js/three.module.js';
 import { ssettings } from '../SSettings.js';
+import Utils from '../Utils.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
+
 
 let ZoomControl = function ( viewer, domElement ) {
 
@@ -131,13 +133,14 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
-		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
 
 			let delta = 2 * zoomDelta.y / window.innerHeight;
 
-			let ratio = delta > 0 ? 1 / ( 1 + delta ) : 1 - delta;
+			let ratio = Math.pow( 2, - delta ); //delta > 0 ? 1 / ( 1 + delta ) : 1 - delta;
 
+			console.log( 'handleMouseMoveZoom', zoomDelta.y, delta, ratio );
 			if ( spaceTravel && inHomePlanet ) {
 
 				let newAltitude = scope.viewer.altitude / ratio;
@@ -159,19 +162,23 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function handleMouseWheel( event ) {
 
-		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
+			let delta = event.deltaY;
+			if ( event.deltaMode === 0 ) delta /= 18; // use font size instead of 18?
+
+			delta = delta > 0 ? Math.min( 8, delta ) : Math.max( - 8, delta );
 			var scale = getZoomScale();
 			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =
-					scope.viewer.altitude * ( event.deltaY < 0 ? 1 / scale : scale );
+					scope.viewer.altitude * Math.pow( scale, 2 * delta );
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
 
 			} else {
 
-				scope.zoomCallback( event.deltaY > 0 ? 1 / scale : scale );
+				scope.zoomCallback( Math.pow( scale, - delta ) );
 
 			}
 
@@ -209,7 +216,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		let ratio = zoomEnd.y / zoomStart.y;
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
-		let spaceTravel = ssettings.get( 'general', 'mode' ) === 'st';
+		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && ratio != 1 ) {
 
 			if ( spaceTravel && inHomePlanet ) {
@@ -292,7 +299,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		handleMouseWheel( event );
+		Utils.dropOldEvents( handleMouseWheel, 500 )( event );
 
 	}
 
