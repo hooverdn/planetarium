@@ -235,6 +235,7 @@ function init2( window ) {
 	viewer.addViewListener( function () {
 
 		LabeledStar.updateStars( group );
+		updateSunColor();
 		labelManager.updateDisplay( true, true );
 		//render();
 

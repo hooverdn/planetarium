@@ -30,9 +30,10 @@ const unit = 100;
 const distance = 500000.0 * unit;
 
 // Crudely derived from list of B - V and corresponding colors.
-function bvToColor( b_v, level, mode, color ) {
+function bvToColor( b_v, level, alt, color ) {
 
-	//if ( mode === 'st' ) b_v -= 0.456;
+	const factor = Math.min( Math.max( alt - 1, 0 ) * 100, 1 );
+	b_v -= factor * 0.456;
 	var min = 1.0 - level / 10;
 	var comin = 1.0 - min;
 	var r, g, b;
