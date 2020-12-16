@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019  Douglas N. Hoover
+ * Copyright © 2017-2021  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -36,9 +36,8 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
-import { distance, unit } from './StarBase.js';
+import { distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
-import { time } from './Time.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
@@ -46,15 +45,16 @@ import Utils from './Utils.js';
 
 let viewer;
 
-let MIN_ALT = 1.00001;
-let MIN_LAT = - 89.99999;
-let MAX_LAT = 89.99999;
+const MIN_ALT = 1.00001;
+const MIN_LAT = - 89.99999;
+const MAX_LAT = 89.99999;
 
 function modLat( lat ) {
 
 	return Math.min( MAX_LAT, Math.max( MIN_LAT, lat ) );
 
 }
+
 
 /**
  *  A class representing the person viewing the stars.  It has a
@@ -89,6 +89,7 @@ class Viewer {
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
+
 		this.setDirectionTextVisible();
 
 		this.isMobile = isMobile;
@@ -113,13 +114,15 @@ class Viewer {
 		this.altitude = ssettings.get( 'location', 'altitude' );
 		this.worldZenith = new Vector3();
 
-		let scope = this;
+		const scope = this;
 
 		ssettings.addListener( 'view', 'tracking', function ( e ) {
 
 			scope.setTracking( e );
 
 		} );
+
+		this.viewListeners = [];
 
 	}
 
@@ -148,16 +151,16 @@ class Viewer {
 
 	setZoom( zoom ) {
 
-		let tracking = ssettings.get( 'view', 'tracking' );
+		const tracking = ssettings.get( 'view', 'tracking' );
 		if ( tracking !== '' && tracking !== 'none' && tracking !== 'point' ) {
 
 			// Keep tracked planet at same place relative to center of screen.
-			let fraction = this.camera.zoom / zoom;
-			let q = this.planetCameraQuaternion;
+			const fraction = this.camera.zoom / zoom;
+			const q = this.planetCameraQuaternion;
 			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 			this.cameraWorldQuaternion.premultiply( q );
-			let angle = 2 * Math.acos( q.w );
-			let axis = new Vector3( q.x, q.y, q.z ).normalize();
+			const angle = 2 * Math.acos( q.w );
+			const axis = new Vector3( q.x, q.y, q.z ).normalize();
 			q.setFromAxisAngle( axis, angle * fraction );
 			this.cameraWorldQuaternion.premultiply( q.conjugate() );
 			q.conjugate();
@@ -175,7 +178,7 @@ class Viewer {
 		this.updateProjectionMatrix();
 		ssettings.set( 'view', 'zoom', zoom );
 
-		if ( this.viewListener ) this.viewListener();
+		this.fireViewListeners();
 		return zoom;
 
 	}
@@ -205,7 +208,7 @@ class Viewer {
 
 	savePlanetCameraQuaternion() {
 
-		let q = this.planetCameraQuaternion;
+		const q = this.planetCameraQuaternion;
 		ssettings.set( 'view', 'pcq', { x: q.x, y: q.y, z: q.z, w: q.w } );
 
 	}
@@ -245,7 +248,7 @@ class Viewer {
 		this.setCameraPosition();
 
 		// set elev and rotation
-		let tracking = ssettings.get( 'view', 'tracking' );
+		const tracking = ssettings.get( 'view', 'tracking' );
 		this.trackedPlanet = undefined;
 
 		switch ( tracking ) {
@@ -382,7 +385,17 @@ class Viewer {
 
 	addViewListener( listener ) {
 
-		this.viewListener = listener;
+		this.viewListeners.push( listener );
+
+	}
+
+	fireViewListeners() {
+
+		for ( let idx = 0; idx < this.viewListeners.length; idx ++ ) {
+
+			this.viewListeners[ idx ]();
+
+		}
 
 	}
 
@@ -392,7 +405,7 @@ class Viewer {
 
 		// if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
 
-		// 	this.camera.rotation.reorder( 'YXZ' );
+		// this.camera.rotation.reorder( 'YXZ' );
 		// 	this.camera.rotation.z = 0;
 
 		// }
@@ -548,7 +561,7 @@ class Viewer {
 			);
 			this.computePlanetToCameraQuaternion();
 			this.updatePositionAndView();
-			if ( this.viewListener ) this.viewListener();
+			this.fireViewListeners();
 
 		}
 
@@ -603,7 +616,7 @@ class Viewer {
 
 		}
 		// causes view to move when changing planets.
-		if ( this.viewListener ) this.viewListener();
+		this.fireViewListeners();
 
 	}
 
@@ -917,7 +930,7 @@ Viewer.prototype.saveViewElements = function () {
 
 		if ( this.trackedPlanet ) this.savePlanetCameraQuaternion();
 
-		if ( this.viewListener ) this.viewListener();
+		this.fireViewListeners();
 
 	};
 
@@ -927,22 +940,24 @@ Viewer.prototype.saveViewElements = function () {
 Viewer.prototype.computePlanetToCameraQuaternion = function () {
 
 	const wPosTmp = new Vector3();
-	return function () {
+	return function ( planet, quaternion ) {
 
-		if ( ! this.trackedPlanet ) return undefined;
+		planet = planet || this.trackedPlanet;
+		if ( ! planet ) return undefined;
 
 		if ( this.planetCameraQuaternion === undefined ) {
 
 			this.planetCameraQuaternion = new Quaternion();
 
 		}
+		quaternion = quaternion || this.planetCameraQuaternion;
 
-		this.trackedPlanet.updateWorldMatrix( true );
-		this.trackedPlanet.getWorldPosition( wPosTmp );
+		planet.updateWorldMatrix( true );
+		planet.getWorldPosition( wPosTmp );
 
 		this.computeWPosToCameraQuaternion(
-			wPosTmp, this.trackedPlanet.northPole,
-			this.planetCameraQuaternion );
+			wPosTmp, planet.northPole,
+			quaternion );
 
 		return this.planetCameraQuaternion;
 

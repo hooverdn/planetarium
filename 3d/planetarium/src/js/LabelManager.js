@@ -52,10 +52,9 @@ let nextLabel = {
 
 class LabelManager {
 
-	constructor( camera, renderer ) {
+	constructor( camera ) {
 
 		this.camera = camera;
-		this.renderer = renderer;
 		this.up = new Vector3();
 
 		this.commonGroup = new Group();
@@ -78,9 +77,9 @@ class LabelManager {
 
 	}
 
-	static createLabelManager( camera, renderer ) {
+	static createLabelManager( camera ) {
 
-		labelManager = new LabelManager( camera, renderer );
+		labelManager = new LabelManager( camera );
 		return labelManager;
 
 	}
@@ -180,7 +179,7 @@ class LabelManager {
 
 	setUpDirection() {
 
-		Utils.findScreenUpDirection( this.camera, this.renderer, this.up );
+		Utils.findScreenUpDirection( this.camera, this.up );
 
 	}
 

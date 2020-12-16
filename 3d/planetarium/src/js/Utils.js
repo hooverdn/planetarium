@@ -599,14 +599,13 @@ Utils.screenCoordinatesToProjected = function ( coords, renderer, vector ) {
  */
 Utils.findScreenUpDirection = function () {
 
-	const start = new Vector3();
-	return function ( camera, renderer, end ) {
+	const wq = new Quaternion();
+	return function ( camera, end ) {
 
-		Utils.screenCoordsToWorld(
-			{ x: 100, y: 200 }, camera, renderer, start );
-		Utils.screenCoordsToWorld( { x: 100, y: 100 }, camera, renderer, end );
-
-		return end.sub( start ).normalize();
+		camera.getWorldQuaternion( wq );
+		// Y-axis, not camera.up.  The latter apparently only for lookAt.
+		end.copy( Utils.yaxis ).applyQuaternion( wq );
+		return end;
 
 	};
 

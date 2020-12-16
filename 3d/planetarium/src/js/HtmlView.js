@@ -93,6 +93,7 @@ class HtmlView {
 		API.addSettingsListener( 'location', 'altitude', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
+			Thizz.setVisibilityByAltitude( val );
 
 		} );
 
@@ -183,10 +184,6 @@ class HtmlView {
 			Thizz.setHomePlanet
 		);
 
-		API.addSettingsListener(
-			'location', 'decimals',
-			Thizz.setLocationDecimals
-		);
 		API.addSettingsListener(
 			'location', 'restore',
 			Thizz.setLocationValues
@@ -427,20 +424,6 @@ class HtmlView {
 
 	}
 
-	static setLocationDecimals( num ) {
-
-		// let step = decimalsToStep[ num ];
-
-		// document.getElementById( 'decimals' ).value = '' + num;
-		// document.getElementById( 'latitude-range' ).step = step;
-		// document.getElementById( 'latitude-number' ).step = step;
-		// document.getElementById( 'longitude-range' ).step = step;
-		// document.getElementById( 'longitude-number' ).step = step;
-		// document.getElementById( 'altitude-range' ).step = step;
-		// document.getElementById( 'altitude-number' ).step = step;
-
-	}
-
 	static setRaAndDecl( ra, decl, bearing ) {
 
 		ra = ra || API.getSetting( 'view', 'rt_ascension' );
@@ -467,8 +450,54 @@ class HtmlView {
 		// 		'Bearing: ' + roundToStepAsString( bearing, 0.01 );
 
 		// }
-		//Thizz.setNumber( 'view', 'declination' );
-		//Thizz.setNumber( 'view', 'rt_ascension' );
+		Thizz.setNumber( 'view', 'declination', decl );
+		Thizz.setNumber( 'view', 'rt_ascension', ra );
+		Thizz.setNumber( 'view', 'bearing', bearing );
+
+	}
+
+	static setDisplayById( id, display ) {
+
+		const elem = document.getElementById( id );
+		if ( elem ) elem.style.display = display;
+
+	}
+
+	static setVisibilityByAltitude( alt ) {
+
+		if ( alt < 1.5 ) {
+
+			Thizz.setDisplayById( 'looking-at-row', '' );
+			Thizz.setDisplayById( 'elevation-row', '' );
+			Thizz.setDisplayById( 'rotation-row', '' );
+			Thizz.setDisplayById( 'roll-row', '' );
+			Thizz.setDisplayById( 'decl-row', 'none' );
+			Thizz.setDisplayById( 'ra-row', 'none' );
+			Thizz.setDisplayById( 'bearing-row', 'none' );
+
+		} else {
+
+			Thizz.setDisplayById( 'looking-at-row', 'none' );
+			Thizz.setDisplayById( 'elevation-row', 'none' );
+			Thizz.setDisplayById( 'rotation-row', 'none' );
+			Thizz.setDisplayById( 'roll-row', 'none' );
+			Thizz.setDisplayById( 'decl-row', '' );
+			Thizz.setDisplayById( 'ra-row', '' );
+			Thizz.setDisplayById( 'bearing-row', '' );
+
+		}
+
+		if ( alt < 2.5 ) {
+
+			Thizz.setDisplayById( 'lat-row', '' );
+			Thizz.setDisplayById( 'long-row', '' );
+
+		} else {
+
+			Thizz.setDisplayById( 'lat-row', 'none' );
+			Thizz.setDisplayById( 'long-row', 'none' );
+
+		}
 
 	}
 
@@ -582,8 +611,12 @@ class HtmlView {
 		Thizz.setNumber( 'view', 'elevation' );
 		Thizz.setNumber( 'view', 'rotation' );
 		Thizz.setNumber( 'view', 'roll' );
+		Thizz.setNumber( 'view', 'declination' );
+		Thizz.setNumber( 'view', 'rt_ascension' );
+		Thizz.setNumber( 'view', 'bearing' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setPlanetOptionVisibility();
+		Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 
 		//Thizz.setRaAndDecl();
 

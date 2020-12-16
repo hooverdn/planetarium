@@ -178,7 +178,7 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static initStars( group, camera, renderer, render, zoom, colorLevel, baseBrightness, baseRadius ) {
+	static initStars( group, camera, render, zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
@@ -199,7 +199,7 @@ class LabeledStar extends DecoratedStar {
 		let cameraWPos = new Vector3();
 		function init500( start ) {
 
-			Utils.findScreenUpDirection( camera, renderer, up );
+			Utils.findScreenUpDirection( camera, up );
 			Utils.getCameraFrustum( camera, frustum );
 			camera.getWorldPosition( cameraWPos );
 			let end = Math.min( allStars.length, start + 500 );

@@ -45,6 +45,7 @@ import Script from './Script.js';
 //import Script from './ScriptMercuryPerihelion.js';
 //import Script from './ScriptLazy.js';
 import TitlePage from './TitlePage.js';
+import Trackball from './Trackball.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
@@ -173,6 +174,7 @@ function init2( window ) {
 		1.1 * Bands.radius,
 		isMobile
 	);
+	let trackball = new Trackball( renderer );
 
 	// We didn't have a home planet when we created planets, so we
 	// have to update radii now.
@@ -206,7 +208,7 @@ function init2( window ) {
 	bands.setZoom( zoom );
 
 	StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
-	LabeledStar.initStars( group, viewer.camera, renderer, render );
+	LabeledStar.initStars( group, viewer.camera, render );
 
 	controls = new Controls( viewer, renderer );
 
@@ -218,7 +220,7 @@ function init2( window ) {
 	webglDiv.appendChild( renderer.domElement );
 
 	let labelManager
-		= LabelManager.createLabelManager( viewer.camera, renderer );
+		= LabelManager.createLabelManager( viewer.camera );
 	labelManager.addConstellationLabels();
 	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
 
@@ -320,7 +322,9 @@ function init2( window ) {
 
 		renderer.clear();
 		renderer.render( scene, viewer.camera );
-		// render title page second so its contents to in front.
+		// Scenes rendered later will be in front.
+		renderer.clearDepth();
+		trackball.render();
 		renderer.clearDepth();
 		titlePage.render();
 
@@ -438,6 +442,7 @@ function init2( window ) {
 			viewer.onWindowResize( width, height );
 
 		}
+		trackball.onWindowResize( width, height );
 		render();
 
 	}

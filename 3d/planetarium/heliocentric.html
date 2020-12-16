@@ -79,6 +79,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <td style="padding: 0px; margin: 0px; width: 20%; height: 100%;">
 		<div id="controls" class="controls">
 		  <!--<span class="heading">Control Panel</span>-->
+		  <input type="button" id="reload" value="Reload" tabindex="1">
+
 		  <div id="controls-inner">
 			<span id="viewer-location" class="accordion"
 				  title="Latitude, longitude, and altitude of the viewer.">
@@ -153,7 +155,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					</td>
 				-->
 	</tr>
-    <tr>
+    <tr id="altitude-row">
+      <td colspan="1">
+        Altitude
+      </td>
+      <td colspan="2">
+        <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
+      </td>
+      <td>
+        <input type="number" class="d5" id="altitude-number"
+			   min="1" max="100000" step=".1" tabindex="1">
+	  </td>
+	</tr>
+    <tr id="lat-row">
       <td colspan="1">
         Latitude
       </td>
@@ -170,7 +184,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                >
       </td>
     </tr>
-    <tr>
+    <tr id="long-row">
       <td colspan="1">
         Longitude&nbsp;&nbsp;
       </td>
@@ -181,18 +195,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
       </td>
     </tr>
-    <tr id="altitude-row">
-      <td colspan="1">
-        Altitude
-      </td>
-      <td colspan="2">
-        <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
-      </td>
-      <td>
-        <input type="number" class="d5" id="altitude-number"
-			   min="1" max="100000" step=".1" tabindex="1">
-	  </td>
-	</tr>
 	<tr>
 	  <td colspan="5">
 		<input type="button"
@@ -251,6 +253,45 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
+		<tr id="decl-row">
+          <td>
+            Decl.
+          </td>
+          <td>
+            <input type="range" id="declination-range" min="-90" max="90" step=".1"
+				    tabindex="-1">
+		  </td>
+          <td>
+            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
+                   tabindex="1">
+          </td>
+        </tr>
+        <tr id="ra-row">
+          <td>
+            Rt. Ascen.
+          </td>
+          <td>
+            <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
+				   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
+				   tabindex="1">
+          </td>
+        </tr>
+        <tr id="bearing-row">
+          <td>
+            Bearing
+          </td>
+          <td>
+            <input type="range" id="bearing-range" min="-180" max="180" step=".1"
+				   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d5" id="bearing-number" min="-180" max="180" step=".1"
+				   tabindex="1">
+          </td>
+        </tr>
         <tr>
           <td>
             Zoom
@@ -263,44 +304,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   min="1", max="100000" step=".1" tabindex="1">
           </td>
         </tr>
-		<!--
-			<tr>
-			  <td colspan="3"><hr></td>
-			</tr>
-		<tr>
-          <td>
-            Declination
-          </td>
-          <td>
-            <input type="range" id="declination-range" min="-90" max="90" step=".1"
-                   oninput="SC.updateNumber('view', 'declination', 'range', 'number')"
-																					  onchange="SC.updateNumber('view', 'declination', 'range', 'number')"
-				    tabindex="-1">
-		  </td>
-          <td>
-            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
-                   onchange="SC.updateNumber('view', 'declination', 'number', 'range')"
-                   >
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Rt. Ascen.
-          </td>
-          <td>
-            <input type="range" id="rt_ascension-range" min="0" max="360" step=".1"
-                   oninput="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
-				   onchange="SC.updateNumber('view', 'rt_ascension', 'range', 'number')"
-				   tabindex="-1">
-          </td>
-          <td>
-            <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
-                   oninput="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
-																					   onchange="SC.updateNumber('view', 'rt_ascension', 'number', 'range')"
-				   >
-          </td>
-        </tr>
-		-->
 		<tr>
 		  <td colspan="3"><hr></td>
 		</tr>
@@ -454,9 +457,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
 					 title="Second" tabindex="1">
 			</td>
+		  </tr>
+		  <tr>
 			<td title="Time offset from UTC" colspan="3">
 			  UTC &plus;
 			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+			</td>
+            <td colspan="3">
+			  <input type="button" id="localtime" class="nonoption"
+			   title="Use local time as set on the computer."
+			   value="Use Local Time" tabindex="1">
 			</td>
           </tr>
 		  <tr>
@@ -468,11 +478,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td colspan="3">
               <input type="button" class="nonoption" id="toggle-clock"
 					 value="Clock Running" tabindex="1">
-			</td>
-            <td colspan="3">
-			  <input type="button" id="localtime" class="nonoption"
-			   title="Use local time as set on the computer."
-			   value="Use Local Time" tabindex="1">
 			</td>
 		  </tr>
 		</table>
@@ -542,7 +547,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
         <tr>
           <td title="Affects brightness of planets">
-            Sun Brightness
+            Sun Bright.
           </td>
           <td>
             <input type="range" id="sunbrightness-range" min="0.5" max="20" step=".1"
@@ -567,7 +572,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <table class="nonoption">
         <tr title="Affects size of bright stars, brightness of dim stars.">
           <td>
-            Brightness Boost&nbsp&nbsp
+            Brightness
           </td>
           <td>
             <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
@@ -594,7 +599,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
 	  <input type="button" class="centered" id="restoreStarDefaults"
              value="Restore Star Defaults"
-			 title="Brightness boost 80, color level 5" tabindex="1">
+			 title="Brightness 80, color level 5" tabindex="1">
     </div>
 
     <span id="screen-decorations" class="accordion" 
@@ -610,13 +615,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels" tabindex="1">
 		  </td>
-        </tr>
-        <tr>
-          <td title="Use equally spaced colors or an alternate palette." colspan="2">
-			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
-          </td>
           <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
 			<input type="button" id="directions" value="NESW On" tabindex="1">
+          </td>
+        </tr>
+        <tr>
+          <td title="Use equally spaced colors or an alternate palette." colspan="3">
+			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
           </td>
         </tr>
 	    <tr>
@@ -635,9 +640,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<td><input type="button" class="centered" id="restoreDefaults"
 				   value="All Defaults"
 				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
-	  <td><input type="button" class="centered" id="exportImport"
-				 value="Export/Import Settings"
-				 tabindex="1"></td>
+	  </tr>
+	  <tr>
+		<td colspan="2"><input type="button" class="centered" id="exportImport"
+				   value="Export/Import Settings"
+				   tabindex="1"></td>
 	  </tr>
 	</table>
 	</div>

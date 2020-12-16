@@ -174,6 +174,13 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	function doOnload() {
 
+
+		addListenerById( 'reload', 'click', function () {
+
+			location.reload();
+
+		} );
+
 		HtmlView.init();
 
 		// places where drop is allowed
@@ -318,6 +325,54 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumber(
 				'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'declination-range', 'input',
+			() => HC.updateNumber( 'view', 'declination', 'range', 'number' ) );
+		addListenerById(
+			'declination-range', 'change',
+			() => HC.updateNumber( 'view', 'declination', 'range', 'number' ) );
+		addListenerById(
+			'declination-number', 'input',
+			() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
+		addListenerById(
+			'declination-number', 'change',
+			() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
+		addListenerById(
+			'declination-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'rt_ascension-range', 'input',
+			() => HC.updateNumber( 'view', 'rt_ascension', 'range', 'number' ) );
+		addListenerById(
+			'rt_ascension-range', 'change',
+			() => HC.updateNumber( 'view', 'rt_ascension', 'range', 'number' ) );
+		addListenerById(
+			'rt_ascension-number', 'input',
+			() => HC.updateNumber(
+				'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
+		addListenerById(
+			'rt_ascension-number', 'change',
+			() => HC.updateNumber(
+				'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
+		addListenerById(
+			'rt_ascension-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'bearing-range', 'input',
+			() => HC.updateNumber( 'view', 'bearing', 'range', 'number' ) );
+		addListenerById(
+			'bearing-range', 'change',
+			() => HC.updateNumber( 'view', 'bearing', 'range', 'number' ) );
+		addListenerById(
+			'bearing-number', 'input',
+			() => HC.updateNumber(
+				'view', 'bearing', 'number', 'range', - 180, 180 ) );
+		addListenerById(
+			'bearing-number', 'change',
+			() => HC.updateNumber(
+				'view', 'bearing', 'number', 'range', - 180, 180 ) );
+		addListenerById( 'bearing-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
 			'zoom-range', 'input',
@@ -599,6 +654,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			exIm.style.opacity = 1.0;
 			exIm.style.display = '';
 			exIm.style[ 'pointer-events' ] = 'auto';
+
 		} );
 
 		// Keep double-click on ExIm from changing labels.
