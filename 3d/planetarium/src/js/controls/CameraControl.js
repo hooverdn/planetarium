@@ -60,31 +60,28 @@ function inControlsElem( pageX, pageY ) {
 
 let CameraControl = function ( viewer, renderer ) {
 
-	let camera = viewer.camera;
+	const camera = viewer.camera;
 	let enabled = true;
-	let mouse = new Vector2();
-	let startCoords = new Vector2();
-	let endCoords = new Vector2();
-	let startNCoords = new Vector2();
-	let endNCoords = new Vector2();
-	let startDir = new Vector3();
-	let endDir = new Vector3();
-	let qxyz = new Vector3();
-	let zenith = new Vector3();
-	let zenithScreen = new Vector2();
-	let cameraParentWqInverse = new Quaternion();
-	let localQ = new Quaternion();
-	let raycaster = new Raycaster();
-	let domElement = renderer.domElement;
+	const mouse = new Vector2();
+	const startCoords = new Vector2();
+	const endCoords = new Vector2();
+	const startNCoords = new Vector2();
+	const endNCoords = new Vector2();
+	const startDir = new Vector3();
+	const endDir = new Vector3();
+	const qxyz = new Vector3();
+	const zenith = new Vector3();
+	const zenithScreen = new Vector2();
+	const cameraParentWqInverse = new Quaternion();
+	const localQ = new Quaternion();
+	const raycaster = new Raycaster();
+	const domElement = renderer.domElement;
 	let inHomePlanet = undefined;
 	let crossedBounds = true;
 	let startIntersections = undefined;
 	let endIntersections = undefined;
 	let changeRoll = false;
-
 	this.callback = null;
-	domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
-	domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
 
 	this.dispose = function () {
 
@@ -146,7 +143,7 @@ let CameraControl = function ( viewer, renderer ) {
 			changeRoll = startNCoords.y < - 0.90;
 
 			domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
-	        domElement.addEventListener( 'touchend', touchend, { passive: false } );
+			domElement.addEventListener( 'touchend', touchend, { passive: false } );
 			crossedBounds = false;
 			inHomePlanet = undefined;
 
@@ -272,9 +269,7 @@ let CameraControl = function ( viewer, renderer ) {
 			Utils.screenCoordsToWorldDirection(
 				camera, renderer, startCoords, startDir, startNCoords
 			);
-			cameraParentWqInverse =
-				camera.parent.getWorldQuaternion( cameraParentWqInverse )
-					.invert();
+			camera.parent.getWorldQuaternion( cameraParentWqInverse ).invert();
 			startDir.applyQuaternion( cameraParentWqInverse );
 
 			Utils.screenCoordsToWorldDirection(
@@ -403,6 +398,7 @@ let CameraControl = function ( viewer, renderer ) {
 		// IE needs the parameter for remove to work.
 		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
 	}
 
@@ -493,6 +489,7 @@ let CameraControl = function ( viewer, renderer ) {
 		enabled = false;
 		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.removeEventListener( 'mouseou', mouseup, { passive: false } );
 		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
 
@@ -501,6 +498,13 @@ let CameraControl = function ( viewer, renderer ) {
 	this.enable = function () {
 
 		enabled = true;
+
+	};
+
+	this.addMouseListeners = function () {
+
+		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
 
 	};
 

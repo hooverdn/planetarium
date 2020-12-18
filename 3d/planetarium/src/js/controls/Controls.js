@@ -68,6 +68,12 @@ class Controls {
 
 	}
 
+	addMouseListeners() {
+
+		this._cameraControl.addMouseListeners();
+
+	}
+
 }
 
 

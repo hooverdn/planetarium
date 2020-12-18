@@ -27,21 +27,26 @@ import {
 	Group,
 	Mesh,
 	MeshBasicMaterial,
+	MOUSE,
 	OrthographicCamera,
+	Quaternion,
 	Scene,
 	SphereBufferGeometry,
+	Vector3,
 } from '../../js/three.js/three.module.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
 
+
 class Trackball {
 
-	constructor( renderer ) {
+	constructor( renderer, controls ) {
 
 		this.width = window.innerWidth;
 		this.height = window.innerHeight;
 
+		this.controls = controls;
 		this.renderer = renderer;
 
 		this.renderer.setViewport( 0, this.height - 200, 200, 200 );
@@ -153,6 +158,106 @@ class Trackball {
 
 		this.width = width;
 		this.height = height;
+
+	}
+
+
+	addMouseListener() {
+
+		const domElement = this.renderer.domElement;
+		const self = this;
+		const start = new Vector3();
+		const end = new Vector3();
+		const mouseq = new Quaternion();
+
+		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+
+
+		/*
+		 *  Listeners to make trackball control viewer camera.
+		 */
+		function mousedown( event ) {
+
+			if ( event.button != MOUSE.LEFT ) return;
+
+			const point = getIntersectionPoint( event.clientX, event.clientY, start );
+
+			if ( point === undefined ) return;
+
+			event.stopPropagation();
+			self.controls.disable();
+
+			domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
+			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
+			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
+
+		}
+
+		function mouseup( event ) {
+
+			if ( event.button != MOUSE.LEFT ) return;
+
+			//event.preventDefault();
+
+			// IE needs the parameter for remove to work.
+			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
+			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
+			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
+			self.controls.enable();
+
+		}
+
+		function mousemove( event ) {
+
+			if ( event.button != MOUSE.LEFT ) return;
+
+			event.preventDefault();
+			event.stopPropagation();
+
+			const point = getIntersectionPoint( event.clientX, event.clientY, end );
+			if ( point === undefined ) {
+
+				mouseup( event );
+				return;
+
+			}
+
+			//console.log( 'move', event.clientX, event.clientY );
+
+			mouseq.setFromUnitVectors( start, end );
+			let angle = start.angleTo( end ) * 180 / Math.PI;
+			console.log( 'axis-angle', start.cross( end ).normalize(), angle );
+			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
+			viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
+			// Make the camera rotation take place immediately.
+			viewer.saveViewElements();
+
+			start.copy( end );
+
+		}
+
+		function getIntersectionPoint( clientX, clientY, point ) {
+
+			let rect = domElement.getBoundingClientRect();
+			let x = clientX - rect.left - 100;
+			let y = clientY - rect.top - 100;
+			let rsq = x * x + y * y;
+			//console.log( 'x', x, 'y', y, 'rsq', rsq );
+			if ( rsq <= 2500 ) {
+
+				point.x = - x;
+				point.y = y;
+				point.z = Math.sqrt( 2500 - rsq );
+
+				return point.normalize();
+
+			} else {
+
+				return undefined;
+
+			}
+
+		}
 
 	}
 

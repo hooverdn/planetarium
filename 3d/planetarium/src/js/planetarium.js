@@ -174,7 +174,11 @@ function init2( window ) {
 		1.1 * Bands.radius,
 		isMobile
 	);
-	let trackball = new Trackball( renderer );
+
+	controls = new Controls( viewer, renderer );
+	let trackball = new Trackball( renderer, controls );
+	trackball.addMouseListener();
+	controls.addMouseListeners();
 
 	// We didn't have a home planet when we created planets, so we
 	// have to update radii now.
@@ -209,8 +213,6 @@ function init2( window ) {
 
 	StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
 	LabeledStar.initStars( group, viewer.camera, render );
-
-	controls = new Controls( viewer, renderer );
 
 	// add the output of the renderer to the html element
 	// this helps with iOS
