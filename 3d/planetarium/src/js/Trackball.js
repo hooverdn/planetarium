@@ -23,7 +23,7 @@
  */
 
 import {
-	ConeBufferGeometry,
+	CircleBufferGeometry,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -49,7 +49,7 @@ class Trackball {
 		this.controls = controls;
 		this.renderer = renderer;
 
-		this.renderer.setViewport( 0, this.height - 200, 200, 200 );
+		this.renderer.setViewport( 0, this.height - 120, 120, 120 );
 		this.scene = new Scene();
 
 		this.trackball =
@@ -57,44 +57,56 @@ class Trackball {
 				new SphereBufferGeometry( 50, 32, 16 ),
 				new MeshBasicMaterial( {
 					color: 0x1f1f1f,
-					transparent: true,
-					opacity: 0.55,
 				} )
 			);
 
-		const pointerGeometry = new ConeBufferGeometry( 10, 6, 16 );
+		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
 		this.northPointer = new Mesh(
 			pointerGeometry,
 			new MeshBasicMaterial( {
 				color: 0xffff00,
-				transparent: true,
-				opacity: 0.55,
+			} )
+		);
+		this.southPointer = new Mesh(
+			pointerGeometry,
+			new MeshBasicMaterial( {
+				color: 0x3f3f00,
 			} )
 		);
 		this.planetPointer = new Mesh(
 			pointerGeometry, new MeshBasicMaterial( {
 				color: 0x00ffff,
-				transparent: true,
-				opacity: 0.55,
+			} )
+		);
+		this.zenithPointer = new Mesh(
+			pointerGeometry, new MeshBasicMaterial( {
+				color: 0x003f3f,
 			} )
 		);
 		this.group = new Group();
 		this.group.add( this.trackball );
 
 		this.group.add( this.northPointer );
-		this.northPointer.position.set( 0, 53, 0 );
+		this.group.add( this.southPointer );
+		this.northPointer.position.set( 0, 50.1, 0 );
+		this.southPointer.position.set( 0, - 50.1, 0 );
+		this.northPointer.rotation.x -= Math.PI / 2;
+		this.southPointer.rotation.x += Math.PI / 2;
 
 		this.planetPointerGroup = new Group();
 		this.planetPointerGroup.add( this.planetPointer );
-		this.planetPointer.position.set( 0, 53, 0 );
+		this.planetPointerGroup.add( this.zenithPointer );
+		this.planetPointer.position.set( 0, 50.1, 0 );
+		this.zenithPointer.position.set( 0, - 50.1, 0 );
+		this.planetPointer.rotation.x -= Math.PI / 2;
+		this.zenithPointer.rotation.x += Math.PI / 2;
 		this.planetPointerGroup.position.set( 0, 0, 0 );
 
 		this.camera = new OrthographicCamera(
-			- 100, 100,
-			100, - 100,
+			- 60, 60,
+			60, - 60,
 			1, 500 ); // near and far
 		this.camera.position.set( 0, 75, 0 );
-		//this.group.add( this.camera );
 
 		this.scene.add( this.camera );
 		this.scene.add( this.group );
@@ -103,7 +115,6 @@ class Trackball {
 		this.camera.lookAt( this.group.position );
 		this.camera.rotation.z = Math.PI / 2;
 
-		//this.positionNorthPointer();
 		const self = this;
 		viewer.addViewListener( function () {
 
@@ -116,7 +127,7 @@ class Trackball {
 
 	render() {
 
-		this.renderer.setViewport( 0, this.height - 200, 200, 200 );
+		this.renderer.setViewport( 0, this.height - 120, 120, 120 );
 		this.renderer.render( this.scene, this.camera );
 		this.renderer.setViewport( 0, 0, this.width, this.height );
 
@@ -197,12 +208,19 @@ class Trackball {
 
 			if ( event.button != MOUSE.LEFT ) return;
 
-			//event.preventDefault();
+			self.positionNorthPointer();
+			self.positionPlanetPointer();
 
 			// IE needs the parameter for remove to work.
 			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
+
+			// Trying to avoid jerk after mouseup, not entirely successful.
+			//self.positionNorthPointer();
+			//self.positionPlanetPointer();
+			//self.render();
+
 			self.controls.enable();
 
 		}
@@ -222,8 +240,6 @@ class Trackball {
 
 			}
 
-			//console.log( 'move', event.clientX, event.clientY );
-
 			mouseq.setFromUnitVectors( start, end );
 			let angle = start.angleTo( end ) * 180 / Math.PI;
 			console.log( 'axis-angle', start.cross( end ).normalize(), angle );
@@ -239,10 +255,10 @@ class Trackball {
 		function getIntersectionPoint( clientX, clientY, point ) {
 
 			let rect = domElement.getBoundingClientRect();
-			let x = clientX - rect.left - 100;
-			let y = clientY - rect.top - 100;
+			let x = clientX - rect.left - 60;
+			let y = clientY - rect.top - 60;
 			let rsq = x * x + y * y;
-			//console.log( 'x', x, 'y', y, 'rsq', rsq );
+
 			if ( rsq <= 2500 ) {
 
 				point.x = - x;
