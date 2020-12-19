@@ -395,14 +395,14 @@ class API {
 		let offsetStr =
 			'' + ( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
 
-		ssettings.set( 'time', 'gmt_offset', offsetStr );
+		ssettings.set( 'time', 'gmt_offset', offsetStr, false );
 		ssettings.set( 'time', 'local_time', true );
 
 	}
 
 	static setTimezoneOffset( value ) {
 
-		ssettings.set( 'time', 'gmt_offset', value );
+		ssettings.set( 'time', 'gmt_offset', value, false );
 		ssettings.set( 'time', 'local_time', false );
 
 	}

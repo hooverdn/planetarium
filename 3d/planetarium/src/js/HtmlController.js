@@ -389,10 +389,23 @@ class HtmlController {
 
 	}
 
-	static setLocalTime() {
+	/**
+	 *  Toggle between local time and UTC.
+	 */
+	static toggleLocalTime() {
 
 		//ev.stopPropagation();
-		API.setLocalTime();
+		let local_time = API.isLocalTime();
+
+		if ( local_time ) {
+
+			API.setTimezoneOffset( 0 );
+
+		} else {
+
+			API.setLocalTime();
+
+		}
 
 	}
 

@@ -648,9 +648,10 @@ class HtmlView {
 				'' +
 				( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
 			offsetElem.value = offsetStr;
-			Thizz.enableOptionElement(
-				document.getElementById( 'localtime' ),
-				! local_time );
+			document.getElementById( 'localtime' ).value =
+				local_time ?
+					'Use UTC Time' :
+					'Use Local Time';
 
 			/*
 			 * We update time elements only if they have changed.  The
