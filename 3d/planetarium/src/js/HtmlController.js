@@ -82,6 +82,10 @@ class HtmlController {
 				API.rotateEquatorial( value, undefined );
 				break;
 
+			case 'view-bearing':
+				API.rotateEquatorial( undefined, undefined, value );
+				break;
+
 			case 'view-roll':
 				API.rotate( undefined, undefined, value );
 				break;

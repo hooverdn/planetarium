@@ -259,7 +259,6 @@ Bands.prototype.setPlanet = function () {
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );
 		this.orientBands( northPole.phi, northPole.theta );
-		this.orientEcliptic( sph.phi, sph.theta );
 		planet.computeOrbitalPole( undefined, sph );
 		if ( planet.parentPlanet ) {
 

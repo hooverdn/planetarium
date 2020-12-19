@@ -698,9 +698,16 @@ Viewer.prototype.getLocalZenith = function () {
 Viewer.prototype.rotateEquatorial = function () {
 
 	const wEuler = new Euler( 0, 0, 0, 'YXZ' );
+	const eqQ = new Quaternion();
+
 	return function ( ra, decl, bearing ) {
 
-		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		eqQ.multiplyQuaternions(
+			DecoratedPlanet.homePlanet.poleQ,
+			this.cameraWorldQuaternion
+		);
+
+		wEuler.setFromQuaternion( eqQ, 'YXZ' );
 		wEuler.x = Utils.radians( decl );
 		wEuler.y = Utils.radians( ra - 90 );
 		if ( bearing !== undefined ) {
@@ -709,6 +716,11 @@ Viewer.prototype.rotateEquatorial = function () {
 
 		}
 		this.cameraWorldQuaternion.setFromEuler( wEuler );
+		this.cameraWorldQuaternion.premultiply(
+			DecoratedPlanet.homePlanet.poleQ.conjugate()
+		);
+		DecoratedPlanet.homePlanet.poleQ.conjugate();
+
 		this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
 		this.saveViewElements();
@@ -864,6 +876,8 @@ Viewer.prototype.saveViewElements = function () {
 
 	const euler = new Euler( 0, 0, 0, 'YXZ' );
 	const wEuler = new Euler( 0, 0, 0, 'YXZ' );
+	const eqQ = new Quaternion();
+
 	return function ( elevationR, rotationR, rollR ) {
 
 		//let mode = ssettings.get( 'general', 'mode' );
@@ -907,8 +921,12 @@ Viewer.prototype.saveViewElements = function () {
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		eqQ.multiplyQuaternions(
+			DecoratedPlanet.homePlanet.poleQ,
+			this.cameraWorldQuaternion
+		);
 
-		wEuler.setFromQuaternion( this.cameraWorldQuaternion, 'YXZ' );
+		wEuler.setFromQuaternion( eqQ, 'YXZ' );
 		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;

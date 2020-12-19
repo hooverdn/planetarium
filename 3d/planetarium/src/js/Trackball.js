@@ -240,7 +240,6 @@ class Trackball {
 
 			mouseq.setFromUnitVectors( start, end );
 			let angle = start.angleTo( end ) * 180 / Math.PI;
-			console.log( 'axis-angle', start.cross( end ).normalize(), angle );
 			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
 			viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
 			// Make the camera rotation take place immediately.
