@@ -176,7 +176,7 @@ function init2( window ) {
 	);
 
 	controls = new Controls( viewer, renderer );
-	let trackball = new Trackball( renderer, controls );
+	let trackball = new Trackball( renderer, controls, render );
 	trackball.addMouseListener();
 	controls.addMouseListeners();
 

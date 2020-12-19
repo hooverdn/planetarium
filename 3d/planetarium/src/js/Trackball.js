@@ -41,15 +41,15 @@ import { ssettings } from './SSettings.js';
 
 class Trackball {
 
-	constructor( renderer, controls ) {
+	constructor( renderer, controls, render ) {
 
 		this.width = window.innerWidth;
 		this.height = window.innerHeight;
 
 		this.controls = controls;
 		this.renderer = renderer;
+		this.globalRender = render;
 
-		this.renderer.setViewport( 0, this.height - 120, 120, 120 );
 		this.scene = new Scene();
 
 		this.trackball =
@@ -216,10 +216,8 @@ class Trackball {
 			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
-			// Trying to avoid jerk after mouseup, not entirely successful.
-			//self.positionNorthPointer();
-			//self.positionPlanetPointer();
-			//self.render();
+			// Avoid jerk after mouseup.
+			self.globalRender();
 
 			self.controls.enable();
 
