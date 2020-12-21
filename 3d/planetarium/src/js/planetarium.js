@@ -64,6 +64,8 @@ import LabeledStar from './LabeledStar.js';
 import ShadowStar from './ShadowStar.js';
 
 import LabelManager from './LabelManager.js';
+import { constellations } from './datalib.js';
+import ConstellationLabel from './ConstellationLabel.js';
 //import { contextMenu, initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
@@ -625,6 +627,26 @@ function init2( window ) {
 			//         msgHTML += '<br>';
 			//     }
 			//     //msgHTML += "other object " + intersections[idx].distance;
+
+		}
+
+		if ( msgHTML === '' ) {
+
+			intersections = raycaster.intersectObjects( ConstellationLabel.labelMeshes );
+			for ( let idx = 0; idx < intersections.length; idx ++ ) {
+
+				let abbr = intersections[ idx ].object.abbr;
+				let constell;
+				if ( abbr && ( constell = constellations[ abbr ] ) && constell.explan ) {
+
+					msgHTML = constell.explan;
+					firstBodyThisTime = intersections[ idx ].object;
+
+					break;
+
+				}
+
+			}
 
 		}
 

@@ -39,11 +39,13 @@ import StarLabel from './StarLabel.js';
  */
 class ConstellationLabel extends StarLabel {
 
-	constructor( colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
+	constructor( abbr, colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
 
 		super( colorIndex, label, labelData, fontSize, opacity, split, fontInfo );
 
 		ConstellationLabel.labels.push( this );
+		ConstellationLabel.labelMeshes.push( this.labelMesh );
+		this.labelMesh.abbr = abbr;
 		this.name = label;
 
 		let width = this.getLabelWidth();
@@ -130,5 +132,6 @@ ConstellationLabel.prototype.getAxis = function () {
 }();
 
 ConstellationLabel.labels = [];
+ConstellationLabel.labelMeshes = [];
 
 export default ConstellationLabel;

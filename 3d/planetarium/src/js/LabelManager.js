@@ -165,7 +165,7 @@ class LabelManager {
 
 				if ( constellations.hasOwnProperty( constell ) ) {
 
-					var constellation = constellations[ constell ];
+					let constellation = constellations[ constell ];
 					this.orientConstellationLabels(
 						constellation, this.camera.zoom );
 
@@ -188,10 +188,10 @@ class LabelManager {
 		zoom = zoom || this.camera.zoom;
 
 		// baseStarScaleFactor / Math.max( 1, 0.55 * Math.pow( zoom, 0.7 ) );
-		var labelObjs = constellation.labelObjs;
+		let labelObjs = constellation.labelObjs;
 		if ( ! labelObjs ) return;
-		var labelObj;
-		for ( var idx = 0; idx < labelObjs.length; idx ++ ) {
+		let labelObj;
+		for ( let idx = 0; idx < labelObjs.length; idx ++ ) {
 
 			labelObj = labelObjs[ idx ];
 
@@ -246,21 +246,22 @@ LabelManager.prototype.addConstellationLabels = function () {
 
 	return function () {
 
-		var constell;
-		var labelObj, labelPos;
-		var split = true;
+		let constell;
+		let labelObj, labelPos;
+		let split = true;
 
-		for ( var cstl in constellations ) {
+		for ( let cstl in constellations ) {
 
 			if ( cstl !== '' && constellations.hasOwnProperty( cstl ) ) {
 
 				constell = constellations[ cstl ];
 				constell.labelObjs = [];
 
-				for ( var idx = 0; idx < constell.labelPos.length; idx ++ ) {
+				for ( let idx = 0; idx < constell.labelPos.length; idx ++ ) {
 
 					labelPos = constell.labelPos[ idx ];
 					labelObj = new ConstellationLabel(
+						cstl,
 						constell.color,
 						constell.nom.toUpperCase(),
 						undefined,

@@ -299,7 +299,7 @@ Star.prototype.starNames = {
 	Cru: {
 		alpha: 'Acrux',
 		beta: 'Mimosa',
-		'gamma^1': 'Gacrux',
+		gamma: 'Gacrux',
 	},
 	Cyg: {
 		alpha: 'Deneb',
@@ -310,7 +310,7 @@ Star.prototype.starNames = {
 		alpha: 'Achernar',
 	},
 	Gem: {
-		'alpha^1': 'Castor',
+		alpha: 'Castor',
 		beta: 'Pollux',
 	},
 	Her: {
@@ -336,9 +336,9 @@ Star.prototype.starNames = {
 		alpha: 'Betelgeuse',
 		beta: 'Rigel',
 		gamma: 'Bellatrix',
-		'delta^1': 'Mintaka',
+		delta: 'Mintaka',
 		epsilon: 'Alnilam',
-		'zeta^1': 'Alnitak',
+		zeta: 'Alnitak',
 	},
 	Peg: {
 		alpha: 'Markab',
@@ -446,7 +446,7 @@ Star.wellKnownStarNames = {
 		alpha: 'Achernar',
 	},
 	Gem: {
-		'alpha^1': 'Castor',
+		'alpha': 'Castor',
 		beta: 'Pollux',
 	},
 	Her: {
