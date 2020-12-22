@@ -72,7 +72,7 @@ class Viewer {
 		this.camera = new PerspectiveCamera( fov, aspect, near, far );
 
 		// CameraControl uses this helper to determine the screen
-		// coordinates of the zenith in stargazer mode.
+		// coordinates of the zenith with noRoll.
 		var cameraHelper = new Object3D();
 		cameraHelper.visible = false;
 		this.camera.helper = cameraHelper;
@@ -403,12 +403,12 @@ class Viewer {
 
 		this.camera.quaternion.multiply( localQ );
 
-		// if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+		if ( this.noRoll() ) {
 
-		// this.camera.rotation.reorder( 'YXZ' );
-		// 	this.camera.rotation.z = 0;
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
 
-		// }
+		}
 
 	}
 
@@ -416,12 +416,12 @@ class Viewer {
 
 		this.camera.quaternion.copy( localQ );
 
-		// if ( ssettings.get( 'general', 'mode' ) === 'sg' ) {
+		if ( this.noRoll() ) {
 
-		// 	this.camera.rotation.reorder( 'YXZ' );
-		// 	this.camera.rotation.z = 0;
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
 
-		// }
+		}
 
 	}
 
@@ -671,6 +671,12 @@ class Viewer {
 
 	}
 
+	noRoll() {
+
+		return ssettings.get( 'view', 'noroll' ) && this.altitude <= 1.2;
+
+	}
+
 }
 
 Viewer.prototype.getLocalZenith = function () {
@@ -880,9 +886,6 @@ Viewer.prototype.saveViewElements = function () {
 
 	return function ( elevationR, rotationR, rollR ) {
 
-		//let mode = ssettings.get( 'general', 'mode' );
-		let mode = 'st';
-
 		if ( elevationR !== undefined ) {
 
 			euler.x = elevationR;
@@ -896,14 +899,14 @@ Viewer.prototype.saveViewElements = function () {
 		}
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y );
-		let roll = mode === 'st' ? Utils.degrees( euler.z ) : 0;
+		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
 
 		if ( elevation > 90 ) elevation -= 180;
 		else if ( elevation < - 90 ) elevation += 180;
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
 
-		if ( mode === 'st' && Math.abs( elevation ) > 89.8 && roll === 0 ) {
+		if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
 
 			// A hack to prevent roll from getting lumped into
 			// rotation in gimbal lock situation.

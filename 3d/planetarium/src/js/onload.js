@@ -326,6 +326,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				'view', 'roll', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
+		addListenerById( 'rollable', 'click', HC.toggleRoll );
+
 		addListenerById(
 			'declination-range', 'input',
 			() => HC.updateNumber( 'view', 'declination', 'range', 'number' ) );

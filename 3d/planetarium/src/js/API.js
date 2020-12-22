@@ -137,6 +137,19 @@ class API {
 
 	}
 
+	static toggleRoll( doCallbacks ) {
+
+		let noRoll = ! ssettings.get( 'view', 'noroll' );
+		ssettings.set( 'view', 'noroll', noRoll, doCallbacks );
+
+	}
+
+	static getNoRoll() {
+
+		return viewer.noRoll();
+
+	}
+
 	// static osControls( on, doCallbacks ) {
 
 	// 	ssettings.set( 'decoration', 'os-controls-on', on, doCallbacks );

@@ -272,6 +272,14 @@ class HtmlController {
 
 	}
 
+	static toggleRoll( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		API.toggleRoll();
+
+	}
+
 	static lookDown( ev ) {
 
 		ev.preventDefault();

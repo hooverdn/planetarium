@@ -32,6 +32,7 @@
  */
 
 import {
+	Euler,
 	MOUSE,
 	Quaternion,
 	Raycaster,
@@ -224,15 +225,15 @@ let CameraControl = function ( viewer, renderer ) {
 
 	function reportChange( x, y ) {
 
-		// if ( ssettings.get( 'general', 'mode' ) === 'st' ) {
+		if ( viewer.noRoll() ) {
 
-		return reportChangeST( x, y );
+			return reportChangeSG( x, y );
 
-		// } else {
+		} else {
 
-		// 	return reportChangeSG( x, y );
+			return reportChangeST( x, y );
 
-		// }
+		}
 
 	}
 

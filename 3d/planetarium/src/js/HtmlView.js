@@ -94,6 +94,7 @@ class HtmlView {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
 			Thizz.setVisibilityByAltitude( val );
+			Thizz.setNoRoll();
 
 		} );
 
@@ -110,6 +111,12 @@ class HtmlView {
 		API.addSettingsListener( 'view', 'roll', function ( roll ) {
 
 			Thizz.setNumber( 'view', 'roll', roll );
+
+		} );
+
+		API.addSettingsListener( 'view', 'noroll', function () {
+
+			Thizz.setNoRoll();
 
 		} );
 
@@ -617,6 +624,7 @@ class HtmlView {
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setPlanetOptionVisibility();
 		Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
+		Thizz.setNoRoll();
 
 		//Thizz.setRaAndDecl();
 
@@ -837,6 +845,16 @@ class HtmlView {
 	static setTimeRate( rate ) {
 
 		document.getElementById( 'time-rate' ).value = '' + rate;
+
+	}
+
+	static setNoRoll() {
+
+		let noRollSet = API.getSetting( 'view', 'noroll' );
+		document.getElementById( 'rollable' ).value =
+			noRollSet ? 'No Roll' : 'Roll';
+		document.getElementById( 'roll-range' ).disabled = API.getNoRoll();
+		document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
 
 	}
 
