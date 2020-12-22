@@ -52,7 +52,7 @@ const planetVisibilityMap = {
 	enceladus: false,
 	// methone: false,
 	// anthe: false,
-	// pallene: false,
+	pallene: false,
 	mimas: false,
 	atlas: false,
 	daphnis: false,

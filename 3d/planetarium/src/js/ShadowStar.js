@@ -59,7 +59,8 @@ const planetPriority = [
 const moonPriority = {
 	Jupiter: [ 'ganymede', 'io', 'europa', 'callisto', ],
 	Saturn: [ 'titan', 'iapetus', 'rhea', 'dione', 'tethys', 'enceladus',
-			  //'methone', 'anthe', 'pallene',
+			  //'methone', 'anthe',
+			  'pallene',
 			  'mimas', 'atlas', 'daphnis', 'pan',
 			  'prometheus', 'pandora', 'janus', 'epimetheus', ],
 	Earth: [ 'moon' ],
