@@ -242,6 +242,8 @@ class Trackball {
 			let angle = start.angleTo( end ) * 180 / Math.PI;
 			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
 			viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
+			viewer.computePlanetToCameraQuaternion();
+
 			// Make the camera rotation take place immediately.
 			viewer.saveViewElements();
 
