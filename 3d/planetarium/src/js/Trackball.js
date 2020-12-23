@@ -182,6 +182,7 @@ class Trackball {
 		const mouseq = new Quaternion();
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
 
 
 		/*
@@ -239,7 +240,6 @@ class Trackball {
 			}
 
 			mouseq.setFromUnitVectors( start, end );
-			let angle = start.angleTo( end ) * 180 / Math.PI;
 			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
 			viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
 			viewer.computePlanetToCameraQuaternion();
@@ -269,6 +269,88 @@ class Trackball {
 			} else {
 
 				return undefined;
+
+			}
+
+		}
+
+		function touchstart( event ) {
+
+			switch ( event.touches.length ) {
+
+			case 1:
+
+				const point = getIntersectionPoint(
+					event.touches[ 0 ].clientX,
+					event.touches[ 0 ].clientY,
+					start
+				);
+				if ( point === undefined ) return;
+
+				event.stopPropagation();
+				self.controls.disable();
+
+				domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
+				domElement.addEventListener( 'touchend', touchend, { passive: false } );
+				break;
+
+			default:
+				break;
+
+			}
+
+		}
+
+		function touchend() {
+
+			self.positionNorthPointer();
+			self.positionPlanetPointer();
+
+			// IE needs the parameter for remove to work.
+			domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
+			domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+
+			// Avoid jerk after mouseup.
+			self.globalRender();
+
+			self.controls.enable();
+
+		}
+
+		function touchmove( event ) {
+
+			switch ( event.touches.length ) {
+
+			case 1:
+
+				const point = getIntersectionPoint(
+					event.touches[ 0 ].clientX,
+					event.touches[ 0 ].clientY,
+					end
+				);
+				if ( point === undefined ) {
+
+					touchend( event );
+					return;
+
+				}
+
+				event.preventDefault();
+				event.stopPropagation();
+
+				mouseq.setFromUnitVectors( start, end );
+				viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
+				viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
+				viewer.computePlanetToCameraQuaternion();
+
+				// Make the camera rotation take place immediately.
+				viewer.saveViewElements();
+
+				start.copy( end );
+				break;
+
+			default:
+				break;
 
 			}
 

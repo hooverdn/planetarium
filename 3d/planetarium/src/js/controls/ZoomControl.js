@@ -140,7 +140,6 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			let ratio = Math.pow( 2, - delta ); //delta > 0 ? 1 / ( 1 + delta ) : 1 - delta;
 
-			console.log( 'handleMouseMoveZoom', zoomDelta.y, delta, ratio );
 			if ( spaceTravel && inHomePlanet ) {
 
 				let newAltitude = scope.viewer.altitude / ratio;
