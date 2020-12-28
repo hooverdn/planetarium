@@ -48,6 +48,9 @@ let viewer;
 const MIN_ALT = 1.00001;
 const MIN_LAT = - 89.99999;
 const MAX_LAT = 89.99999;
+const dirToTracked1 = new Vector3();
+const dirToTracked2 = new Vector3();
+const dirToTrackedChange = new Quaternion();
 
 function modLat( lat ) {
 
@@ -198,7 +201,7 @@ class Viewer {
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		this.getQuaternionToWorldPosition( wPos, upDir, posWQ );
+		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, posWQ );
 
 		posWQ.conjugate().multiply( this.cameraWorldQuaternion );
 
@@ -284,7 +287,12 @@ class Viewer {
 	/**
 	 *
 	 */
-	setHomePlanet( planetName ) {
+	setHomePlanet( planetName, jaunt ) {
+
+		let tracking = ssettings.get( 'view', 'tracking' );
+		if ( jaunt && tracking !== 'none' ) return;
+
+		//jaunt = true;
 
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
@@ -294,17 +302,50 @@ class Viewer {
 		}
 		if ( DecoratedPlanet.homePlanet.name === planetName )
 			return;
+
+		let newHomePlanet = planets[ planetName ] || moons[ planetName ];
+		newHomePlanet = newHomePlanet || planets.earth;
+		let oldHomePlanet = DecoratedPlanet.homePlanet;
+
 		this.camera.updateWorldMatrix( true );
-		this.getWorldZenith();
+		if ( tracking === 'none' && ! jaunt ) {
+
+			this.setTracking( 'sun' );
+
+		}
+		if ( tracking !== 'none' ) {
+
+			jaunt = false;
+
+		}
+
+		// let dirToTracked = new Vector3();
+		switch ( tracking ) {
+
+		case 'point':
+			this.getWorldZenith();
+			break;
+
+		case 'none':
+		default:
+			if ( ! jaunt ) {
+
+				this.getWorldZenith();
+				Utils.getWDirectionToObj( oldHomePlanet, this.trackedPlanet, dirToTracked1 );
+				Utils.getWDirectionToObj( newHomePlanet, this.trackedPlanet, dirToTracked2 );
+				dirToTrackedChange.setFromUnitVectors( dirToTracked1, dirToTracked2 );
+
+			}
+			break;
+
+		}
+
 		// should be unnecessary - cameraWQ should always be up-to-date
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		let planet = planets[ planetName ] || moons[ planetName ];
-		planet = planet || planets.earth;
-		let oldHomePlanet = DecoratedPlanet.homePlanet;
-		DecoratedPlanet.homePlanet = planet;
+		DecoratedPlanet.homePlanet = newHomePlanet;
 
-		let parentPlanet = planet.parentPlanet || planet;
+		let parentPlanet = newHomePlanet.parentPlanet || newHomePlanet;
 		parentPlanet.updateRadius();
 
 		if ( parentPlanet.moons ) {
@@ -317,7 +358,7 @@ class Viewer {
 
 		}
 
-		switch ( planet.name ) {
+		switch ( newHomePlanet.name ) {
 
 		case 'Earth':
 			planets.moon.updateRadius();
@@ -332,8 +373,7 @@ class Viewer {
 
 		}
 
-		planet.group.add( this.cameraGroup );
-		//planet.group.updateMatrixWorld();
+		newHomePlanet.group.add( this.cameraGroup );
 
 		oldHomePlanet.updateRadius();
 		switch ( oldHomePlanet.name ) {
@@ -351,25 +391,46 @@ class Viewer {
 
 		}
 
-		this.setLatLongFromWorldZenith();
-		this.setCameraPosition();
-
 		this.camera.updateWorldMatrix( true );
-		let tracking = ssettings.get( 'view', 'tracking' );
+
+		if ( jaunt ) {
+
+			//this.setTracking( oldHomePlanet.name.toLowerCase() );
+
+		}
 
 		switch ( tracking ) {
 
-		case 'none':
 		case 'point':
+			this.setLatLongFromWorldZenith();
+			this.setCameraPosition();
 			this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 			break;
 
+		case 'none':
 		default:
 			// 'planet'
-			this.rotateCameraByPlanetQuaternion(
-				this.trackedPlanet,
-				this.planetCameraQuaternion
-			);
+			if ( jaunt ) {
+
+				this.worldZenith.multiplyScalar( - 1 );
+				//this.camera.quaternion.conjugate();
+				//planetToZenithQ.conjugate();
+
+			} else {
+
+				this.worldZenith.applyQuaternion( dirToTrackedChange );
+				this.setLatLongFromWorldZenith( this.worldZenith );
+
+			}
+			this.setCameraPosition();
+			if ( this.trackedPlanet ) {
+
+				this.rotateCameraByPlanetQuaternion(
+					this.trackedPlanet,
+					this.planetCameraQuaternion
+				);
+
+			}
 			this.computePlanetToCameraQuaternion();
 
 		}
@@ -380,6 +441,7 @@ class Viewer {
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
+		if ( tracking === 'none' ) this.setTracking( 'none' );
 
 	}
 
@@ -673,7 +735,7 @@ class Viewer {
 
 	noRoll() {
 
-		return ssettings.get( 'view', 'noroll' ) && this.altitude <= 1.2;
+		return ssettings.get( 'view', 'noroll' ) && this.altitude <= 1.05;
 
 	}
 
@@ -778,7 +840,7 @@ Viewer.prototype.viewWPos = function () {
 		if ( wPos instanceof Spherical )
 			wPos = wPosTmp.setFromSpherical( wPos );
 
-		this.getQuaternionToWorldPosition( wPos, upDir, qTmp );
+		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, qTmp );
 		this.rotateCameraByWorldQuaternion( qTmp );
 		this.camera.quaternion.normalize();
 
@@ -815,11 +877,11 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 	const localQ = new Quaternion();
 	const upQ = new Quaternion();
 
-	return function ( wPos, upDir, posQ ) {
+	return function ( obj, wPos, upDir, posQ ) {
 
-		this.camera.updateWorldMatrix( true );
+		obj.updateWorldMatrix( true );
 
-		Utils.getDirectionToWPos( this.camera, wPos, posDir );
+		Utils.getDirectionToWPos( obj, wPos, posDir );
 
 		// In local coordinates, camera looks toward the negative z-axis.
 		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
@@ -837,8 +899,8 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 			upTmp.copy( upDir );
 
 		}
-		Utils.worldDirectionToLocal( this.camera.parent, upTmp );
-		localQ.copy( this.camera.quaternion );
+		Utils.worldDirectionToLocal( obj.parent, upTmp );
+		localQ.copy( obj.quaternion );
 		upTmp.applyQuaternion( localQ.conjugate() );
 		upTmp.applyQuaternion( posQ.conjugate() );
 		posQ.conjugate();
@@ -851,7 +913,7 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 		posQ.multiply( upQ );
 
 		localQ.copy( posQ );
-		Utils.localQuaternionToWorld( this.camera, localQ, posQ );
+		Utils.localQuaternionToWorld( obj, localQ, posQ );
 
 		return posQ;
 
@@ -867,7 +929,7 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 		return this.getQuaternionToWorldPosition(
-			wPosTmp, planet.northPole, planetWQ
+			this.camera, wPosTmp, planet.northPole, planetWQ
 		);
 
 	};

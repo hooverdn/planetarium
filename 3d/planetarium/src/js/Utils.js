@@ -831,12 +831,24 @@ Utils.localQuaternionToWorld = function () {
 Utils.getWDirectionToWPos = function () {
 
 	const worldPos = new Vector3();
-	return function getWDirectionToWPos( obj, wPos, direction ) {
+	return function ( obj, wPos, direction ) {
 
 		obj.getWorldPosition( worldPos );
 		direction.subVectors( wPos, worldPos ).normalize();
 
 		return direction;
+
+	};
+
+}();
+
+Utils.getWDirectionToObj = function () {
+
+	const destWPos = new Vector3();
+	return function ( obj, destObj, direction ) {
+
+		destObj.getWorldPosition( destWPos );
+		return Utils.getWDirectionToWPos( obj, destWPos, direction );
 
 	};
 
@@ -899,6 +911,26 @@ Utils.dropOldEvents = function () {
 
 }();
 
+/**
+ *  Reflect the second unit vector in the first and return it.
+ *
+ *  That actually means rotate the second vector by twice
+ *   the rotation from it to the first.
+ */
+Utils.reflectDirection = function () {
 
+	let q = new Quaternion();
+
+	return function ( dir1, dir2 ) {
+
+		q.setFromUnitVectors( dir2, dir1 );
+		dir2.copy( dir1 );
+		dir2.applyQuaternion( q );
+
+		return dir2;
+
+	};
+
+}();
 
 export default Utils;
