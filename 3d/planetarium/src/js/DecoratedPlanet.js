@@ -1654,7 +1654,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 			 this === planets.sun ) {
 
 			// can't compute for earth and moon, so use the barycenter
-			planet = planetObjects.earth_moon;
+			planet = planetObjects[ 'earth-moon' ];
 
 		} else if ( this === planets.barycenter ) {
 

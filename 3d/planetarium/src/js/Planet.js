@@ -88,10 +88,10 @@ const earth_keplerEclipticCoords = function () {
 	const tmp = new Vector3();
 	return function ( unixtime, T ) {
 
-		planetObjects.earth_moon.keplerEclipticCoords( unixtime, T );
+		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
 
-		this.ecl.copy( planetObjects.earth_moon.ecl );
+		this.ecl.copy( planetObjects[ 'earth-moon' ].ecl );
 		tmp.copy( moon.ecl );
 		this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
 
@@ -117,7 +117,7 @@ class Planet {
 		this.ecl = new Vector3();
 
 		// Special cases - moon orbit is relative to earth and earth is
-		// computed from moon and earth_moon barycenter.
+		// computed from moon and earth-moon barycenter.
 		if ( this.name === 'Moon' ) {
 
 			moon = this;
@@ -510,7 +510,7 @@ const planetInfo = {
 		rotationRate: 'synchronous', //360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
 		rotationAtEpoch: 0,
 	},
-	earth_moon: { // barycenter
+	'earth-moon': { // barycenter
 		pseudoplanet: true,
 		name: 'Earth-Moon',
 		diamKM: 12756, // diameter in km

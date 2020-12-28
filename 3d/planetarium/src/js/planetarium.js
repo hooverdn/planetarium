@@ -567,7 +567,7 @@ function init2( window ) {
 				}
 				let planet = intersections[ idx ].object.planet;
 				if ( planet !== planets.barycenter &&
-					 planet !== planets.earth_moon ) {
+					 planet !== planets[ 'earth-moon' ] ) {
 
 					msgHTML += planet.getDataString( unixtime, pos );
 					firstBodyThisTime = firstBodyThisTime || planet;
@@ -589,7 +589,7 @@ function init2( window ) {
 					}
 					let planet = planetsNearRay[ idx ];
 					if ( planet !== planets.barycenter &&
-						 planet !== planets.earth_moon ) {
+						 planet !== planets[ 'earth-moon' ] ) {
 
 						msgHTML += planet.getDataString( unixtime, pos );
 						firstBodyThisTime = firstBodyThisTime || planet;

@@ -476,10 +476,10 @@ class API {
 
 	static sameSystem( planet1, planet2 ) {
 
-		if ( ( planet1 === 'earth' && ( planet2 === 'earth_moon' || planet2 === 'moon' ) ) ||
-			 ( planet2 === 'earth' && ( planet1 === 'earth_moon' || planet1 === 'moon' ) ) ||
-			 ( planet1 === 'moon' && planet2 === 'earth_moon' ) ||
-			 ( planet2 === 'moon' && planet1 === 'earth_moon' ) ) {
+		if ( ( planet1 === 'earth' && ( planet2 === 'earth-moon' || planet2 === 'moon' ) ) ||
+			 ( planet2 === 'earth' && ( planet1 === 'earth-moon' || planet1 === 'moon' ) ) ||
+			 ( planet1 === 'moon' && planet2 === 'earth-moon' ) ||
+			 ( planet2 === 'moon' && planet1 === 'earth-moon' ) ) {
 
 			return true;
 
@@ -497,7 +497,7 @@ class API {
 
 	static isMoon( planetName ) {
 
-		return planetName === 'moon' || planetName === 'earth_moon' ||
+		return planetName === 'moon' || planetName === 'earth-moon' ||
 			moons[ planetName ];
 
 	}

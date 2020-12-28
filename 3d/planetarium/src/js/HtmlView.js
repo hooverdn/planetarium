@@ -36,7 +36,7 @@ const datetime = new Date();
 // Table of visibility of moons.  Planets not in the table are always
 // visible and listed in drop menus.
 const planetVisibilityMap = {
-	earth_moon: false,
+	'earth-moon': false,
 	moon: false,
 	phobos: false,
 	deimos: false,
@@ -388,7 +388,7 @@ class HtmlView {
 		for ( name in planetVisibilityMap ) {
 
 			// Earth-Moon barycenter should be interesting iff moon is.
-			let name2 = name === 'earth_moon' ? 'moon' : name;
+			let name2 = name === 'earth-moon' ? 'moon' : name;
 			planetVisibilityMap[ name ] =
 				! API.isMoon( name ) ||
 				API.sameSystem( name, homePlanet ) ||
@@ -472,39 +472,39 @@ class HtmlView {
 
 	static setVisibilityByAltitude( alt ) {
 
-		if ( alt < 1.5 ) {
+		// if ( alt < 1.5 ) {
 
-			Thizz.setDisplayById( 'looking-at-row', '' );
-			Thizz.setDisplayById( 'elevation-row', '' );
-			Thizz.setDisplayById( 'rotation-row', '' );
-			Thizz.setDisplayById( 'roll-row', '' );
-			Thizz.setDisplayById( 'decl-row', 'none' );
-			Thizz.setDisplayById( 'ra-row', 'none' );
-			Thizz.setDisplayById( 'bearing-row', 'none' );
+		// 	Thizz.setDisplayById( 'looking-at-row', '' );
+		// 	Thizz.setDisplayById( 'elevation-row', '' );
+		// 	Thizz.setDisplayById( 'rotation-row', '' );
+		// 	Thizz.setDisplayById( 'roll-row', '' );
+		// 	Thizz.setDisplayById( 'decl-row', 'none' );
+		// 	Thizz.setDisplayById( 'ra-row', 'none' );
+		// 	Thizz.setDisplayById( 'bearing-row', 'none' );
 
-		} else {
+		// } else {
 
-			Thizz.setDisplayById( 'looking-at-row', 'none' );
-			Thizz.setDisplayById( 'elevation-row', 'none' );
-			Thizz.setDisplayById( 'rotation-row', 'none' );
-			Thizz.setDisplayById( 'roll-row', 'none' );
-			Thizz.setDisplayById( 'decl-row', '' );
-			Thizz.setDisplayById( 'ra-row', '' );
-			Thizz.setDisplayById( 'bearing-row', '' );
+		// 	Thizz.setDisplayById( 'looking-at-row', 'none' );
+		// 	Thizz.setDisplayById( 'elevation-row', 'none' );
+		// 	Thizz.setDisplayById( 'rotation-row', 'none' );
+		// 	Thizz.setDisplayById( 'roll-row', 'none' );
+		// 	Thizz.setDisplayById( 'decl-row', '' );
+		// 	Thizz.setDisplayById( 'ra-row', '' );
+		// 	Thizz.setDisplayById( 'bearing-row', '' );
 
-		}
+		// }
 
-		if ( alt < 2.5 ) {
+		// if ( alt < 2.5 ) {
 
-			Thizz.setDisplayById( 'lat-row', '' );
-			Thizz.setDisplayById( 'long-row', '' );
+		// 	Thizz.setDisplayById( 'lat-row', '' );
+		// 	Thizz.setDisplayById( 'long-row', '' );
 
-		} else {
+		// } else {
 
-			Thizz.setDisplayById( 'lat-row', 'none' );
-			Thizz.setDisplayById( 'long-row', 'none' );
+		// 	Thizz.setDisplayById( 'lat-row', 'none' );
+		// 	Thizz.setDisplayById( 'long-row', 'none' );
 
-		}
+		// }
 
 	}
 
