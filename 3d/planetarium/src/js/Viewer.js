@@ -51,6 +51,12 @@ const MAX_LAT = 89.99999;
 const dirToTracked1 = new Vector3();
 const dirToTracked2 = new Vector3();
 const dirToTrackedChange = new Quaternion();
+const wPosOld = new Vector3();
+const wPosNew = new Vector3();
+const oldCameraWPos = new Vector3();
+const newCameraWPos = new Vector3();
+const midpoint = new Vector3();
+const jauntCameraQuaternion = new Quaternion();
 
 function modLat( lat ) {
 
@@ -292,7 +298,7 @@ class Viewer {
 		let tracking = ssettings.get( 'view', 'tracking' );
 		if ( jaunt && tracking !== 'none' ) return;
 
-		//jaunt = true;
+		jaunt = true;
 
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
@@ -328,9 +334,24 @@ class Viewer {
 
 		case 'none':
 		default:
-			if ( ! jaunt ) {
+			this.getWorldZenith();
+			if ( jaunt ) {
 
-				this.getWorldZenith();
+				oldHomePlanet.getWorldPosition( wPosOld );
+				newHomePlanet.getWorldPosition( wPosNew );
+				midpoint.subVectors( wPosNew, wPosOld );
+				let fraction =
+					oldHomePlanet.planet.radius / ( oldHomePlanet.planet.radius + newHomePlanet.planet.radius );
+				midpoint.multiplyScalar( fraction );
+				midpoint.add( wPosOld );
+				this.camera.getWorldPosition( oldCameraWPos );
+				newCameraWPos.subVectors( midpoint, oldCameraWPos );
+				newCameraWPos.multiplyScalar( 1 / fraction );
+				newCameraWPos.add( oldCameraWPos );
+				this.computePlanetToCameraQuaternion( newHomePlanet, jauntCameraQuaternion );
+
+			} else {
+
 				Utils.getWDirectionToObj( oldHomePlanet, this.trackedPlanet, dirToTracked1 );
 				Utils.getWDirectionToObj( newHomePlanet, this.trackedPlanet, dirToTracked2 );
 				dirToTrackedChange.setFromUnitVectors( dirToTracked1, dirToTracked2 );
@@ -393,12 +414,6 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 
-		if ( jaunt ) {
-
-			//this.setTracking( oldHomePlanet.name.toLowerCase() );
-
-		}
-
 		switch ( tracking ) {
 
 		case 'point':
@@ -412,22 +427,29 @@ class Viewer {
 			// 'planet'
 			if ( jaunt ) {
 
-				this.worldZenith.multiplyScalar( - 1 );
-				//this.camera.quaternion.conjugate();
-				//planetToZenithQ.conjugate();
+				this.worldZenith.copy( newCameraWPos );
+				this.worldZenith.sub( wPosNew ).normalize();
 
 			} else {
 
 				this.worldZenith.applyQuaternion( dirToTrackedChange );
-				this.setLatLongFromWorldZenith( this.worldZenith );
 
 			}
+			this.setLatLongFromWorldZenith( this.worldZenith );
+
 			this.setCameraPosition();
 			if ( this.trackedPlanet ) {
 
 				this.rotateCameraByPlanetQuaternion(
 					this.trackedPlanet,
 					this.planetCameraQuaternion
+				);
+
+			} else if ( jaunt ) {
+
+				this.rotateCameraByPlanetQuaternion(
+					oldHomePlanet,
+					jauntCameraQuaternion
 				);
 
 			}
