@@ -259,7 +259,7 @@ function init2( window ) {
 	if ( ! disableMouseEvents ) {
 
 		// "options1" is needed for IE.
-		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
+		webglDiv.addEventListener( 'click', onDocumentMouseClick, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		// Mac OS X may be more likely to get the click event, maybe.
@@ -466,7 +466,7 @@ function init2( window ) {
 
 	let downX = 0;
 	let downY = 0;
-	function onDocumentMouseDown( event ) {
+	function onDocumentMouseClick( event ) {
 
 		if ( event.button !== 0 ) return;
 		// if ( isInControlElem( event.clientX, event.clientY ) )
@@ -479,6 +479,14 @@ function init2( window ) {
 
 			downX = event.clientX;
 			downY = event.clientY;
+
+		}
+
+		let planetName = getPlanetAtPointer( event.clientX, event.clientY );
+
+		if ( planetName ) {
+
+			API.setHomePlanet( planetName, true );
 
 		}
 
@@ -520,6 +528,46 @@ function init2( window ) {
 		}, 3000 );
 
 	}
+
+	function getPlanetAtPointer( clientX, clientY ) {
+
+		let rect = renderer.domElement.getBoundingClientRect();
+		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
+		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
+
+		raycaster.setFromCamera( mouse, viewer.camera );
+		let intersections = raycaster.intersectObjects( planetMeshes );
+		for ( let idx = 0; idx < intersections.length; idx ++ ) {
+
+			let planet = intersections[ idx ].object.planet;
+			if ( planet !== planets.barycenter &&
+				 planet !== planets[ 'earth-moon' ] ) {
+
+				return planet.name.toLowerCase();
+
+			}
+
+		}
+
+		let planetsNearRay =
+			ShadowStar.getPlanetsNearRay(
+				raycaster.ray,
+				Math.pow( tolerance / viewer.getZoom(), 2 )
+			);
+		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+
+			let planet = planetsNearRay[ idx ];
+			if ( planet !== planets.barycenter &&
+				 planet !== planets[ 'earth-moon' ] ) {
+
+				return planet.name.toLowerCase();
+
+			}
+
+		}
+
+	}
+
 
 	function showInfo( clientX, clientY ) {
 

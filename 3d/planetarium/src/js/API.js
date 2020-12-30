@@ -86,11 +86,11 @@ class API {
 
 	}
 
-	static setHomePlanet( planetName ) {
+	static setHomePlanet( planetName, jaunt ) {
 
 		planetName = planetName || ssettings.get( 'location', 'planet' );
 		Bands.bands.setPlanet( planetName );
-		viewer.setHomePlanet( planetName );
+		viewer.setHomePlanet( planetName, jaunt );
 		ssettings.set( 'location', 'planet', planetName );
 
 	}

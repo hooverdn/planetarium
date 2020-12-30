@@ -298,15 +298,13 @@ class Viewer {
 		let tracking = ssettings.get( 'view', 'tracking' );
 		if ( jaunt && tracking !== 'none' ) return;
 
-		jaunt = true;
-
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
 			this.setInitialHomePlanet( planetName );
 			return;
 
 		}
-		if ( DecoratedPlanet.homePlanet.name === planetName )
+		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName )
 			return;
 
 		let newHomePlanet = planets[ planetName ] || moons[ planetName ];
