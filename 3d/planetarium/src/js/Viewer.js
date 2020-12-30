@@ -56,7 +56,8 @@ const wPosNew = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
 const midpoint = new Vector3();
-const jauntCameraQuaternion = new Quaternion();
+const midpointQ = new Quaternion();
+const minusYAxis = new Vector3().set( 0, - 1, 0 );
 
 function modLat( lat ) {
 
@@ -323,6 +324,9 @@ class Viewer {
 
 		}
 
+		// should be unnecessary - cameraWQ should always be up-to-date
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+
 		// let dirToTracked = new Vector3();
 		switch ( tracking ) {
 
@@ -346,7 +350,8 @@ class Viewer {
 				newCameraWPos.subVectors( midpoint, oldCameraWPos );
 				newCameraWPos.multiplyScalar( 1 / fraction );
 				newCameraWPos.add( oldCameraWPos );
-				this.computePlanetToCameraQuaternion( newHomePlanet, jauntCameraQuaternion );
+				this.getQuaternionToWorldPosition( this.camera, midpoint, Utils.yaxis, midpointQ );
+				this.cameraWorldQuaternion.multiply( midpointQ.conjugate() );
 
 			} else {
 
@@ -358,9 +363,6 @@ class Viewer {
 			break;
 
 		}
-
-		// should be unnecessary - cameraWQ should always be up-to-date
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		DecoratedPlanet.homePlanet = newHomePlanet;
 
@@ -445,10 +447,9 @@ class Viewer {
 
 			} else if ( jaunt ) {
 
-				this.rotateCameraByPlanetQuaternion(
-					oldHomePlanet,
-					jauntCameraQuaternion
-				);
+				this.getQuaternionToWorldPosition( this.camera, midpoint, Utils.yaxis, midpointQ );
+				this.cameraWorldQuaternion.multiply( midpointQ );
+				this.rotateCameraByWorldQuaternion( this.cameraWorldQuaternion );
 
 			}
 			this.computePlanetToCameraQuaternion();
