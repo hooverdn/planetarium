@@ -254,7 +254,7 @@ class Geometry {
 	}
 
 	/**
-	 *  Find the signed angle from u to v, where u and v are vectors in the plane orthogonal to normal.  Positive if (u x v).normal > 0.
+	 *  Find the signed angle from u to v, where u and v are vectors in the plane orthogonal to normal.  Negative if (u x v).normal > 0.
 	 */
 	static signedAngle( u, v, normal ) {
 
@@ -643,7 +643,7 @@ Geometry.proportionShadowed = function () {
 /**
  *  Project the difference between u and v onto the plane through the
  *  origin that is orthogonal to the unit vector n, and adjust v so
- *  that is the new difference.  u and n are not changed.
+ *  that it has the new difference.  u and n are not changed.
  *
  *  If n is not given, we use the normalization of n.
  */
@@ -662,5 +662,25 @@ Geometry.projectDifference = function () {
 
 }();
 
+/**
+ *  Reflect v in the line containing u1 and u2 and also return the result.
+ */
+Geometry.reflectInLine = function () {
+
+	const line = new Line3();
+	const tmp = new Vector3();
+
+	return function ( u1, u2, v ) {
+
+		line.start.copy( u1 );
+		line.end.copy( u2 );
+		line.nearestPointToPoint( v, false, tmp );
+		v.sub( tmp );
+		v.sub( tmp );
+		return v;
+
+	};
+
+};
 
 export default Geometry;

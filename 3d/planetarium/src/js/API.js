@@ -457,7 +457,7 @@ class API {
 
 	static setViewQuaternion( wq ) {
 
-		viewer.rotateCameraByWorldQuaternion( wq );
+		viewer.setCameraRotationByWorldQuaternion( wq );
 
 	}
 

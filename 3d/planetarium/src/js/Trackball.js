@@ -241,7 +241,7 @@ class Trackball {
 
 			mouseq.setFromUnitVectors( start, end );
 			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
-			viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
+			viewer.setCameraRotationByWorldQuaternion( viewer.cameraWorldQuaternion );
 			viewer.computePlanetToCameraQuaternion();
 
 			// Make the camera rotation take place immediately.
@@ -340,7 +340,7 @@ class Trackball {
 
 				mouseq.setFromUnitVectors( start, end );
 				viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
-				viewer.rotateCameraByWorldQuaternion( viewer.cameraWorldQuaternion );
+				viewer.setCameraRotationByWorldQuaternion( viewer.cameraWorldQuaternion );
 				viewer.computePlanetToCameraQuaternion();
 
 				// Make the camera rotation take place immediately.

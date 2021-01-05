@@ -303,7 +303,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 				camera.updateWorldMatrix( true );
 				if ( ssettings.get( 'view', 'tracking' ) === 'none' )
-					viewer.rotateCameraByWorldQuaternion( wq );
+					viewer.setCameraRotationByWorldQuaternion( wq );
 				camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 				viewer.updatePositionAndView();
 
