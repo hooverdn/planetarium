@@ -678,7 +678,7 @@ function init2( window ) {
 
 		}
 
-		if ( msgHTML === '' ) {
+		if ( msgHTML === '' && ssettings.get( 'decoration', 'labels' ) === 'all' ) {
 
 			intersections = raycaster.intersectObjects( ConstellationLabel.labelMeshes );
 			for ( let idx = 0; idx < intersections.length; idx ++ ) {

@@ -476,7 +476,7 @@ class Viewer {
 					jauntUp,
 					midpointQ
 				);
-				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion ); //, q180 );
+				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 				this.camera.quaternion.multiply( midpointQ );
 				this.camera.updateWorldMatrix( true );
 				this.reflectInMidline( wPosOld, wPosNew );

@@ -1463,12 +1463,6 @@ DecoratedPlanet.prototype.setParent = function () {
 	const tmp = new Vector3();
 	return function ( parent ) {
 
-		if ( this.posGroup.parent ) {
-
-			this.posGroup.parent.remove( this.posGroup );
-
-		}
-
 		parent.add( this.posGroup );
 		this.updateWorldMatrix( true );
 
