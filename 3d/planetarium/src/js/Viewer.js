@@ -371,9 +371,6 @@ class Viewer {
 												   this.trackedPlanet.northPole, qToTracked1 );
 				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
 												   this.trackedPlanet.northPole, qToTracked2 );
-				// Utils.getWDirectionToObj( oldHomePlanet, this.trackedPlanet, dirToTracked1 );
-				// Utils.getWDirectionToObj( newHomePlanet, this.trackedPlanet, dirToTracked2 );
-				// dirToTrackedChange.setFromUnitVectors( dirToTracked1, dirToTracked2 );
 				qToTrackedChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
 
 			}
@@ -452,10 +449,19 @@ class Viewer {
 				this.worldZenith.applyQuaternion( qToTrackedChange );
 
 			}
-			this.setLatLongFromWorldZenith( this.worldZenith );
 
+			this.setLatLongFromWorldZenith( this.worldZenith );
 			this.setCameraPosition();
+
 			if ( this.trackedPlanet ) {
+
+				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+												   this.trackedPlanet.northPole, qToTracked1 );
+				qToTrackedChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+
+				this.worldZenith.applyQuaternion( qToTrackedChange );
+				this.setLatLongFromWorldZenith( this.worldZenith );
+				this.setCameraPosition();
 
 				this.rotateCameraByPlanetQuaternion(
 					this.trackedPlanet,
