@@ -43,6 +43,7 @@ import { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
 import Geometry from './Geometry.js';
+import Triangle from './Triangle.js';
 
 let viewer;
 
@@ -60,10 +61,9 @@ const wPosNew = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
-const midpoint = new Vector3();
 const midpointQ = new Quaternion();
-const jauntUp = new Vector3();
 
+const triangle = new Triangle();
 
 function modLat( lat ) {
 
@@ -347,22 +347,55 @@ class Viewer {
 
 				oldHomePlanet.getWorldPosition( wPosOld );
 				newHomePlanet.getWorldPosition( wPosNew );
-				midpoint.subVectors( wPosNew, wPosOld );
-				newCameraWPos.subVectors( midpoint, oldCameraWPos );
-
-				// Doesn't seem to matter what we use here.
-				jauntUp.copy( Utils.yaxis );
-
-				let fraction =
-					oldHomePlanet.planet.radius / ( oldHomePlanet.planet.radius + newHomePlanet.planet.radius );
-				midpoint.multiplyScalar( fraction );
-				midpoint.add( wPosOld );
 				this.camera.getWorldPosition( oldCameraWPos );
-				newCameraWPos.subVectors( midpoint, oldCameraWPos );
-				newCameraWPos.multiplyScalar( 1 / fraction );
-				newCameraWPos.add( oldCameraWPos );
-				this.getQuaternionToWorldPosition( this.camera, wPosNew, jauntUp, midpointQ );
+				let radius1 = oldCameraWPos.distanceTo( wPosOld );
+
+				// Doesn't seem to matter what we use as jauntUp (reference direction).
+				let oldRadius = oldHomePlanet.planet.radius;
+				// radiusAtLatLong( this.latitude, this.longitude );
+				let newRadius = newHomePlanet.planet.radius;
+				let radius2 = radius1 * newRadius / oldRadius;
+				triangle.init( wPosOld, wPosNew, oldCameraWPos );
+				let theta = triangle.angleC;
+				let alpha = Math.asin( radius2 * Math.sin( theta ) / triangle.sideAB.length() );
+				let coBeta = alpha + theta;
+				qToTrackedChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
+				this.worldZenith.applyQuaternion( qToTrackedChange );
+				newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
+				newCameraWPos.add( wPosNew );
+				console.log( 'radius1', radius1, 'radius2', radius2 );
+				console.log(
+					'triangle angles',
+					triangle.angleA * 180 / Math.PI,
+					triangle.angleB * 180 / Math.PI,
+					triangle.angleC * 180 / Math.PI
+				);
+				console.log(
+					'triangle 2 angles',
+					'beta', 180 - coBeta * 180 / Math.PI,
+					'alpha', alpha * 180 / Math.PI,
+					'theta', theta * 180 / Math.PI,
+					'\n\n'
+				);
+				// let fraction = oldRadius / ( oldRadius + newRadius );
+				// midpoint.subVectors( wPosNew, wPosOld );
+				// midpoint.multiplyScalar( fraction );
+				// midpoint.add( wPosOld );
+				// this.camera.getWorldPosition( oldCameraWPos );
+				// oldDir.subVectors( oldCameraWPos, wPosNew ).normalize();
+				// newCameraWPos.subVectors( midpoint, oldCameraWPos );
+				// newCameraWPos.multiplyScalar( 1 / fraction );
+				// newCameraWPos.add( oldCameraWPos );
+
+				this.getQuaternionToWorldPosition(
+					this.camera, wPosNew, this.worldZenith, midpointQ
+				);
 				this.cameraWorldQuaternion.multiply( midpointQ.conjugate() );
+				//midpointQ.conjugate();
+				//midpointQ.premultiply( qToTrackedChange );
+				//euler.setFromQuaternion( midpointQ, 'YXZ' );
+				//euler.z *= - 1;
+				//midpointQ.setFromEuler( euler );
 
 			} else {
 
@@ -441,8 +474,26 @@ class Viewer {
 			// 'planet'
 			if ( jaunt ) {
 
-				this.worldZenith.copy( newCameraWPos );
-				this.worldZenith.sub( wPosNew ).normalize();
+				// this.worldZenith.copy( newCameraWPos );
+				// this.worldZenith.sub( wPosNew ).normalize();
+				this.setLatLongFromWorldZenith( this.worldZenith );
+				this.setCameraPosition();
+				this.camera.updateWorldMatrix( true );
+
+				// newDir.subVectors( wPosOld, newCameraWPos ).normalize();
+				// qToTrackedChange.setFromUnitVectors( oldDir, newDir );
+				// this.worldZenith.applyQuaternion( qToTrackedChange );
+				// this.setLatLongFromWorldZenith( this.worldZenith );
+				// this.setCameraPosition();
+				// this.camera.updateWorldMatrix( true );
+
+				// this.camera.getWorldPosition( newCameraWPos );
+				// oldDir.copy( newDir );
+				// newDir.subVectors( wPosOld, newCameraWPos ).normalize();
+				// qToTrackedChange.setFromUnitVectors( newDir, oldDir );
+				// this.worldZenith.applyQuaternion( qToTrackedChange );
+				// this.setLatLongFromWorldZenith( this.worldZenith );
+				// this.setCameraPosition();
 
 			} else {
 
@@ -471,16 +522,16 @@ class Viewer {
 			} else if ( jaunt ) {
 
 				this.getQuaternionToWorldPosition(
-					this.camera,
-					wPosOld,
-					jauntUp,
-					midpointQ
+					this.camera, wPosOld, this.worldZenith, midpointQ
 				);
+				//this.cameraWorldQuaternion.multiply( midpointQ );
+				// //this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 				this.camera.quaternion.multiply( midpointQ );
+				// this.setCameraPosition();
 				this.camera.updateWorldMatrix( true );
 				this.reflectInMidline( wPosOld, wPosNew );
-				this.camera.updateWorldMatrix( true );
+				// this.camera.updateWorldMatrix( true );
 
 			}
 			this.computePlanetToCameraQuaternion();
@@ -645,7 +696,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtPosition( this.latitude, this.longitude ) ),
+						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -657,19 +708,19 @@ class Viewer {
 
 	}
 
-	setAltitude( altitude ) {
+	setAltitude( altitude, fireListeners ) {
 
 		this.altitude = altitude;
 		// Catch render triggered by setting altitude.
 		this.setDirectionTextVisible();
-		ssettings.set( 'location', 'altitude', altitude );
+		ssettings.set( 'location', 'altitude', altitude, fireListeners );
 		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtPosition( this.latitude, this.longitude ) ),
+						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
 				0
 			);
 			this.computePlanetToCameraQuaternion();
@@ -1126,24 +1177,6 @@ Viewer.prototype.getLatLongFromLocalZenith = function () {
 }();
 
 
-Viewer.prototype.setLatLongFromLocalZenith = function () {
-
-	const spherical = new Spherical();
-	return function ( up ) {
-
-		spherical.setFromVector3( up );
-		let lat = 90 - Utils.degrees( spherical.phi );
-		let longt = Utils.degrees( spherical.theta ) - 90;
-
-		if ( longt > 180 ) longt -= 360;
-		if ( longt < - 180 ) longt += 360;
-
-		this.setLatLong( lat, longt, false );
-
-	};
-
-}();
-
 Viewer.prototype.setCameraRotationByWorldQuaternion = function () {
 
 	const localQ = new Quaternion();
@@ -1358,6 +1391,24 @@ Viewer.prototype.getLatLongFromWorldZenith = function () {
 		Utils.worldDirectionToLocal( DecoratedPlanet.homePlanet.group, up );
 
 		return this.getLatLongFromLocalZenith( up, latLong );
+
+	};
+
+}();
+
+Viewer.prototype.setLatLongFromLocalZenith = function () {
+
+	const spherical = new Spherical();
+	return function ( up ) {
+
+		spherical.setFromVector3( up );
+		let lat = 90 - Utils.degrees( spherical.phi );
+		let longt = Utils.degrees( spherical.theta ) - 90;
+
+		if ( longt > 180 ) longt -= 360;
+		if ( longt < - 180 ) longt += 360;
+
+		this.setLatLong( lat, longt, false );
 
 	};
 

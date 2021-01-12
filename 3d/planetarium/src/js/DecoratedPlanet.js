@@ -1688,7 +1688,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
 }();
 
-DecoratedPlanet.prototype.radiusAtPosition = function () {
+DecoratedPlanet.prototype.radiusAtLatLong = function () {
 
 	let tmp = new Vector3();
 	return function ( latitude, longitude ) {
@@ -1699,6 +1699,26 @@ DecoratedPlanet.prototype.radiusAtPosition = function () {
 			Math.sin( phi ) * Math.cos( theta ) * this.eqRadius1,
 			Math.sin( phi ) * Math.sin( theta ) * this.eqRadius2,
 			Math.cos( phi ) * this.polarRadius
+		);
+		return tmp.length();
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.radiusAtWorldPosition = function () {
+
+	let tmp = new Vector3();
+	let sph = new Spherical();
+	return function ( wPos ) {
+
+		tmp.copy( wPos );
+		this.mesh.worldToLocal( tmp );
+		sph.setFromVector3( tmp );
+		tmp.set(
+			Math.sin( sph.phi ) * Math.cos( sph.theta ) * this.eqRadius1,
+			Math.sin( sph.phi ) * Math.sin( sph.theta ) * this.eqRadius2,
+			Math.cos( sph.phi ) * this.polarRadius
 		);
 		return tmp.length();
 
