@@ -49,6 +49,8 @@ Utils.origin = new Vector3( 0, 0, 0 );
 Utils.xaxis = new Vector3( 1, 0, 0 );
 Utils.yaxis = new Vector3( 0, 1, 0 );
 Utils.zaxis = new Vector3( 0, 0, 1 );
+// useful because it is default direction of camera.
+Utils.negZaxis = new Vector3( 0, 0, - 1 );
 Utils.xaxis4 = new Vector4( 1, 0, 0, 0 );
 Utils.yaxis4 = new Vector4( 0, 1, 0, 0 );
 Utils.zaxis4 = new Vector4( 0, 0, 1, 0 );

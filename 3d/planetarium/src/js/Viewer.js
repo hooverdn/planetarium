@@ -54,14 +54,12 @@ const MAX_LAT = 89.99999;
 //const dirToTracked2 = new Vector3();
 const qToTracked1 = new Quaternion();
 const qToTracked2 = new Quaternion();
-//const dirToTrackedChange = new Quaternion();
-const qToTrackedChange = new Quaternion();
+const qDirChange = new Quaternion();
 const wPosOld = new Vector3();
 const wPosNew = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
-const midpointQ = new Quaternion();
 
 const triangle = new Triangle();
 
@@ -347,55 +345,35 @@ class Viewer {
 
 				oldHomePlanet.getWorldPosition( wPosOld );
 				newHomePlanet.getWorldPosition( wPosNew );
+
 				this.camera.getWorldPosition( oldCameraWPos );
 				let radius1 = oldCameraWPos.distanceTo( wPosOld );
 
-				// Doesn't seem to matter what we use as jauntUp (reference direction).
 				let oldRadius = oldHomePlanet.planet.radius;
-				// radiusAtLatLong( this.latitude, this.longitude );
 				let newRadius = newHomePlanet.planet.radius;
 				let radius2 = radius1 * newRadius / oldRadius;
+
 				triangle.init( wPosOld, wPosNew, oldCameraWPos );
 				let theta = triangle.angleC;
-				let alpha = Math.asin( radius2 * Math.sin( theta ) / triangle.sideAB.length() );
+				let alpha = Math.asin(
+					Utils.clamp( radius2 * Math.sin( theta ) / triangle.sideAB.length(), - 1, 1 )
+				);
+				if ( isNaN( alpha ) ) {
+
+					console.log(
+						'alpha', alpha, Math.sin( theta ),
+						triangle.sideAB, triangle.sideAB.length(),
+						radius2 * Math.sin( theta ) / triangle.sideAB.length()
+					);
+
+				}
 				let coBeta = alpha + theta;
-				qToTrackedChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
-				this.worldZenith.applyQuaternion( qToTrackedChange );
+				qDirChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
+				this.worldZenith.applyQuaternion( qDirChange );
+
 				newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
 				newCameraWPos.add( wPosNew );
-				console.log( 'radius1', radius1, 'radius2', radius2 );
-				console.log(
-					'triangle angles',
-					triangle.angleA * 180 / Math.PI,
-					triangle.angleB * 180 / Math.PI,
-					triangle.angleC * 180 / Math.PI
-				);
-				console.log(
-					'triangle 2 angles',
-					'beta', 180 - coBeta * 180 / Math.PI,
-					'alpha', alpha * 180 / Math.PI,
-					'theta', theta * 180 / Math.PI,
-					'\n\n'
-				);
-				// let fraction = oldRadius / ( oldRadius + newRadius );
-				// midpoint.subVectors( wPosNew, wPosOld );
-				// midpoint.multiplyScalar( fraction );
-				// midpoint.add( wPosOld );
-				// this.camera.getWorldPosition( oldCameraWPos );
-				// oldDir.subVectors( oldCameraWPos, wPosNew ).normalize();
-				// newCameraWPos.subVectors( midpoint, oldCameraWPos );
-				// newCameraWPos.multiplyScalar( 1 / fraction );
-				// newCameraWPos.add( oldCameraWPos );
-
-				this.getQuaternionToWorldPosition(
-					this.camera, wPosNew, this.worldZenith, midpointQ
-				);
-				this.cameraWorldQuaternion.multiply( midpointQ.conjugate() );
-				//midpointQ.conjugate();
-				//midpointQ.premultiply( qToTrackedChange );
-				//euler.setFromQuaternion( midpointQ, 'YXZ' );
-				//euler.z *= - 1;
-				//midpointQ.setFromEuler( euler );
+				this.cameraWorldQuaternion.premultiply( qDirChange );
 
 			} else {
 
@@ -404,7 +382,7 @@ class Viewer {
 												   this.trackedPlanet.northPole, qToTracked1 );
 				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
 												   this.trackedPlanet.northPole, qToTracked2 );
-				qToTrackedChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
+				qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
 
 			}
 			break;
@@ -474,30 +452,13 @@ class Viewer {
 			// 'planet'
 			if ( jaunt ) {
 
-				// this.worldZenith.copy( newCameraWPos );
-				// this.worldZenith.sub( wPosNew ).normalize();
 				this.setLatLongFromWorldZenith( this.worldZenith );
 				this.setCameraPosition();
 				this.camera.updateWorldMatrix( true );
 
-				// newDir.subVectors( wPosOld, newCameraWPos ).normalize();
-				// qToTrackedChange.setFromUnitVectors( oldDir, newDir );
-				// this.worldZenith.applyQuaternion( qToTrackedChange );
-				// this.setLatLongFromWorldZenith( this.worldZenith );
-				// this.setCameraPosition();
-				// this.camera.updateWorldMatrix( true );
-
-				// this.camera.getWorldPosition( newCameraWPos );
-				// oldDir.copy( newDir );
-				// newDir.subVectors( wPosOld, newCameraWPos ).normalize();
-				// qToTrackedChange.setFromUnitVectors( newDir, oldDir );
-				// this.worldZenith.applyQuaternion( qToTrackedChange );
-				// this.setLatLongFromWorldZenith( this.worldZenith );
-				// this.setCameraPosition();
-
 			} else {
 
-				this.worldZenith.applyQuaternion( qToTrackedChange );
+				this.worldZenith.applyQuaternion( qDirChange );
 
 			}
 
@@ -508,9 +469,9 @@ class Viewer {
 
 				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
 												   this.trackedPlanet.northPole, qToTracked1 );
-				qToTrackedChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+				qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
 
-				this.worldZenith.applyQuaternion( qToTrackedChange );
+				this.worldZenith.applyQuaternion( qDirChange );
 				this.setLatLongFromWorldZenith( this.worldZenith );
 				this.setCameraPosition();
 
@@ -521,17 +482,8 @@ class Viewer {
 
 			} else if ( jaunt ) {
 
-				this.getQuaternionToWorldPosition(
-					this.camera, wPosOld, this.worldZenith, midpointQ
-				);
-				//this.cameraWorldQuaternion.multiply( midpointQ );
-				// //this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-				this.camera.quaternion.multiply( midpointQ );
-				// this.setCameraPosition();
 				this.camera.updateWorldMatrix( true );
-				this.reflectInMidline( wPosOld, wPosNew );
-				// this.camera.updateWorldMatrix( true );
 
 			}
 			this.computePlanetToCameraQuaternion();
