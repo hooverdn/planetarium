@@ -378,11 +378,15 @@ class Viewer {
 			} else {
 
 				this.trackedPlanet.getWorldPosition( wPosTracked );
-				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-												   this.trackedPlanet.northPole, qToTracked1 );
-				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
-												   this.trackedPlanet.northPole, qToTracked2 );
-				qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
+				if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+
+					this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+													   this.trackedPlanet.northPole, qToTracked1 );
+					this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
+													   this.trackedPlanet.northPole, qToTracked2 );
+					qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
+
+				}
 
 			}
 			break;
@@ -458,7 +462,11 @@ class Viewer {
 
 			} else {
 
-				this.worldZenith.applyQuaternion( qDirChange );
+				if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+
+					this.worldZenith.applyQuaternion( qDirChange );
+
+				}
 
 			}
 
@@ -467,14 +475,17 @@ class Viewer {
 
 			if ( this.trackedPlanet ) {
 
-				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+				if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+
+					this.getQuaternionToWorldPosition( this.camera, wPosTracked,
 												   this.trackedPlanet.northPole, qToTracked1 );
-				qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+					qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
 
-				this.worldZenith.applyQuaternion( qDirChange );
-				this.setLatLongFromWorldZenith( this.worldZenith );
-				this.setCameraPosition();
+					this.worldZenith.applyQuaternion( qDirChange );
+					this.setLatLongFromWorldZenith( this.worldZenith );
+					this.setCameraPosition();
 
+				}
 				this.rotateCameraByPlanetQuaternion(
 					this.trackedPlanet,
 					this.planetCameraQuaternion
