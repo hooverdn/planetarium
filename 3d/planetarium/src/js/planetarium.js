@@ -258,13 +258,12 @@ function init2( window ) {
 	disableMouseEvents = isMobile || isAndroid;
 	if ( ! disableMouseEvents ) {
 
-		// "options1" is needed for IE.
-		webglDiv.addEventListener( 'click', onDocumentMouseClick, options1 );
+		// "options1" was needed for IE.  Can we drop now?
+		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
+		webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
-		// Mac OS X may be more likely to get the click event, maybe.
-		//webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
-		webglDiv.addEventListener( 'dblclick', onDocumentMouseUp, options1 );
+		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
 	// } else {
 
@@ -466,27 +465,42 @@ function init2( window ) {
 
 	let downX = 0;
 	let downY = 0;
-	function onDocumentMouseClick( event ) {
+	function onDocumentMouseDown( event ) {
 
 		if ( event.button !== 0 ) return;
-		// if ( isInControlElem( event.clientX, event.clientY ) )
-		// 	return;
 
-		if ( event.button === 0 && event.buttons === 1 ) {
+		downX = event.clientX;
+		downY = event.clientY;
+		console.log( 'mousedown', downX, downY );
 
-			// &&
-			//( !contextMenu || !contextMenu.menuOn() ) ) {
+	}
 
-			downX = event.clientX;
-			downY = event.clientY;
+	let jauntTimeout = undefined;
+	function onDocumentMouseUp( event ) {
 
-		}
+		if ( event.button !== 0 ) return;
+
+		let dist =
+			( downX - event.clientX ) * ( downX - event.clientX ) +
+			( downY - event.clientY ) * ( downY - event.clientY );
+
+		console.log( 'mouseclick', downX, downY, event.clientX, event.clientY );
+		if ( dist > 4 ) return;
 
 		let planetName = getPlanetAtPointer( event.clientX, event.clientY );
 
 		if ( planetName ) {
 
-			API.setHomePlanet( planetName, true );
+			jauntTimeout =	window.setTimeout( function () {
+
+				if ( jauntTimeout !== undefined ) {
+
+					jauntTimeout = undefined;
+					API.setHomePlanet( planetName, true );
+
+				}
+
+			}, 200 );
 
 		}
 
@@ -795,25 +809,20 @@ function init2( window ) {
 
 	}
 
-	function onDocumentMouseUp( event ) {
+	function onDocumentDblClick( event ) {
 
 		if ( event.button !== 0 ) return;
-		// if ( isInControlElem( event.clientX, event.clientY ) )
-		// 	return;
 
+		if ( jauntTimeout !== undefined ) {
+
+			window.clearTimeout( jauntTimeout );
+			jauntTimeout = undefined;
+
+		}
 		event.preventDefault();
 		event.stopPropagation();
-		//let now = Date.now();
-		//if ( now - lastTouch < 500 ) {
 
-		// we assume that this one is called only by doubleclick.
-		mouseUp( event, event.clientX, event.client, true );
-
-		//} else {
-
-		//	lastTouch = now;
-
-		//}
+		labelManager.nextDisplayMode();
 
 	}
 
@@ -1058,11 +1067,10 @@ function init2( window ) {
 
 		if ( ! force ) {
 
-			let dist = Math.sqrt(
+			let dist =
 				( downX - posX ) * ( downX - posX ) +
-					( downY - posY ) * ( downY - posY )
-			);
-			force = dist < 5;
+				( downY - posY ) * ( downY - posY );
+			force = dist < 25;
 
 		}
 

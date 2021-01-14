@@ -44,6 +44,9 @@ import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
 
+
+let mouseMoved = false;
+
 //var document;
 let controlsElem = document ? document.getElementById( 'controls' ) : null;
 function inControlsElem( pageX, pageY ) {
@@ -102,7 +105,8 @@ let CameraControl = function ( viewer, renderer ) {
 		if ( event.button != MOUSE.LEFT ) return;
 
 		//event.preventDefault();
-		event.stopPropagation();
+		// Allow propagation so jaunting can use a no-move click.
+		//event.stopPropagation();
 
 		startCoords.set( event.clientX, event.clientY );
 		Utils.normalizeCoords( startCoords, renderer, startNCoords );
@@ -113,6 +117,7 @@ let CameraControl = function ( viewer, renderer ) {
 	    domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 		crossedBounds = false;
 		inHomePlanet = undefined;
+		mouseMoved = false;
 
 	}
 
@@ -401,6 +406,14 @@ let CameraControl = function ( viewer, renderer ) {
 		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 		domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
+		if ( mouseMoved ) {
+
+			// Prevent jaunt if this was a drag.
+			event.stopPropagation();
+			mouseMoved = false;
+
+		}
+
 	}
 
 	function touchend( event ) {
@@ -423,6 +436,8 @@ let CameraControl = function ( viewer, renderer ) {
 
 		event.preventDefault();
 		event.stopPropagation();
+
+		mouseMoved = true;
 
 		if ( ! crossedBounds )
 			reportChange( event.clientX, event.clientY );
