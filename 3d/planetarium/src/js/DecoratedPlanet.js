@@ -1042,7 +1042,7 @@ const textures = {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
-			'Enceladus', 'Dione', 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
+			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
 		rings: [
 			{
 				map: 'images/saturnringcolor.jpg',
@@ -1065,7 +1065,7 @@ const textures = {
 				dusty: true,
 				innerRadius: 149000,
 				outerRadius: 154000, // Janus-Epimetheus
-				alphaFF: '0.6',
+				alphaFF: '1.5',
 				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
@@ -1078,7 +1078,7 @@ const textures = {
 				innerRadius: 166000,
 				outerRadius: 175000, // G-ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '1.0',
+				alphaFF: '2.5',
 			},
 			{	// Pallene-ring
 				map: 'images/usgs/grey.jpg',
@@ -1090,7 +1090,7 @@ const textures = {
 				innerRadius: 211000,
 				outerRadius: 213000, // Pallene ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '1.0',
+				alphaFF: '2.5',
 			},
 			{	// E-ring
 				map: 'images/usgs/grey.jpg',
@@ -1103,7 +1103,7 @@ const textures = {
 				outerRadius: 480000, // E-ring
 				//thickness: 2000,
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '2.0',
+				alphaFF: '2.5',
 			},
 		],
 	},
@@ -1201,14 +1201,14 @@ const textures = {
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
-	'Dione': {
-		path: 'images/usgs/dione-PIA12814.jpg', // NASA/JPL/SSI
-		rotationDegrees: 0,
-		shadowingPlanets: [ 'Saturn' ],
-		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
-		//albedoAdj: 0.3,
-	},
+	// 'Dione': {
+	// 	path: 'images/usgs/dione-PIA12814.jpg', // NASA/JPL/SSI
+	// 	rotationDegrees: 0,
+	// 	shadowingPlanets: [ 'Saturn' ],
+	// 	shinebackPlanet: 'Saturn',
+	// 	shinebackFF: '25.0',
+	// 	//albedoAdj: 0.3,
+	// },
 	'Tethys': {
 		path: 'images/usgs/tethyscyl1.jpg', // USGS
 		rotationDegrees: 0,
@@ -1840,7 +1840,7 @@ DecoratedPlanet.init = function ( parent ) {
 		titan: moons.titan,
 		iapetus: moons.iapetus,
 		rhea: moons.rhea,
-		dione: moons.dione,
+		//dione: moons.dione,
 		tethys: moons.tethys,
 		enceladus: moons.enceladus,
 		mimas: moons.mimas,

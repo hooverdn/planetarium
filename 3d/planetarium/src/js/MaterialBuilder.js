@@ -384,11 +384,11 @@ IncidentLight directLight;
 #ifdef FWD_SCATTER
 		vec3 diff = pointLight.position - geometry.position;
 		float c = dot( geometry.normal, diff );
+		float d = dot( normalize( geometry.position ), normalize( diff ) );
 		if ( c < 0.0 ) {
 
 			diff = diff - 2.0 * c * geometry.normal;
 			pointLight.position = geometry.position + diff;
-			vec3 lightDir = normalize( diff );
 
 			float scatterCoeff = cosTheta < 0.001
 				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( fwdScatterFF * cosTheta ) );
@@ -454,12 +454,13 @@ IncidentLight directLight;
 		material.diffuseColor *= 0.0;
 		diffuseColor *= 0.0;
 
+	} else {
+		float radius = length( geometry.position - ringCenter );
+		float uu =
+			( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
+		uu -= 0.5;
+		diffuseColor.a = d * ALPHA_FF * ( 0.25 - uu * uu );
 	}
-	float radius = length( geometry.position - ringCenter );
-	float uu =
-		( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
-	uu -= 0.5;
-	diffuseColor.a = ALPHA_FF * ( 0.25 - uu * uu );
 #endif // DUST_RING
 #endif // FWD_SCATTER
 

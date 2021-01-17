@@ -720,27 +720,27 @@ let moonInfo = {
 		rotationRate: 'synchronous', //190.6979109 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
-	dione: {
-		planet: 'saturn',
-		name: 'Dione',
-		diamKM: 561.5 * 2,
-		eqRadius1: 563,
-		eqRadius2: 561,
-		polarRadius: 560,
-		meanDistance: 1433.5, // millions of km
-		color: 0x7f7f7f,
-		epoch: j2000_millis,
-		a_0: 377415 / AU, a_dot: 0,
-		e_0: 0.0022, e_dot: 0,
-		obar_0: 284.315, obar_dot: 36000000 / 5852,
-		M_0: 322.232, M_dot: 131.5349307 * 36525,
-		i_0: 0.028, i_dot: 0,
-		oMega_0: 290.415, oMega_dot: 36000000 / 11709,
-		refPlane: { ra: 40.544, decl: 83.540 },
-		celestialPole: { ra: 40.544, decl: 83.540 },
-		rotationRate: 'synchronous', //131.5349307 / 24, // synchronous
-		rotationAtEpoch: 0,
-	},
+	// dione: {
+	// 	planet: 'saturn',
+	// 	name: 'Dione',
+	// 	diamKM: 561.5 * 2,
+	// 	eqRadius1: 563,
+	// 	eqRadius2: 561,
+	// 	polarRadius: 560,
+	// 	meanDistance: 1433.5, // millions of km
+	// 	color: 0x7f7f7f,
+	// 	epoch: j2000_millis,
+	// 	a_0: 377415 / AU, a_dot: 0,
+	// 	e_0: 0.0022, e_dot: 0,
+	// 	obar_0: 284.315, obar_dot: 36000000 / 5852,
+	// 	M_0: 322.232, M_dot: 131.5349307 * 36525,
+	// 	i_0: 0.028, i_dot: 0,
+	// 	oMega_0: 290.415, oMega_dot: 36000000 / 11709,
+	// 	refPlane: { ra: 40.544, decl: 83.540 },
+	// 	celestialPole: { ra: 40.544, decl: 83.540 },
+	// 	rotationRate: 'synchronous', //131.5349307 / 24, // synchronous
+	// 	rotationAtEpoch: 0,
+	// },
 	iapetus: {
 		planet: 'saturn',
 		name: 'Iapetus',
@@ -1195,7 +1195,7 @@ planetInfo.mars.moonNames = [ 'phobos', 'deimos' ];
 planetInfo.jupiter.moonNames =
 	[ 'io', 'europa', 'ganymede', 'callisto', 'amalthea' ];
 planetInfo.saturn.moonNames =
-	[ 'titan', 'rhea', 'dione', 'tethys', 'iapetus', 'enceladus',
+	[ 'titan', 'rhea', /*'dione',*/ 'tethys', 'iapetus', 'enceladus',
 	  'mimas', 'atlas', 'daphnis', 'pan',
 	  // 'methone', 'anthe',
 	  'pallene',

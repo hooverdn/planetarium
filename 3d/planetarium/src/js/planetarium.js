@@ -471,7 +471,6 @@ function init2( window ) {
 
 		downX = event.clientX;
 		downY = event.clientY;
-		console.log( 'mousedown', downX, downY );
 
 	}
 
@@ -484,7 +483,6 @@ function init2( window ) {
 			( downX - event.clientX ) * ( downX - event.clientX ) +
 			( downY - event.clientY ) * ( downY - event.clientY );
 
-		console.log( 'mouseclick', downX, downY, event.clientX, event.clientY );
 		if ( dist > 4 ) return;
 
 		let planetName = getPlanetAtPointer( event.clientX, event.clientY );
