@@ -26,6 +26,7 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
+import Utils from './Utils.js';
 
 /**
  *  A class representing a triangle formed by three points in space.
@@ -58,6 +59,7 @@ class Triangle {
 		this.sideCA = new Vector3().subVectors( this.A, this.C );
 
 		this.normal = new Vector3().crossVectors( this.sideAB, this.sideCA ).normalize();
+		if ( this.normal.lengthSq() === 0 ) this.normal.copy( Utils.yaxis );
 
 		this.angleB = Math.PI - this.sideAB.angleTo( this.sideBC );
 		this.angleC = Math.PI - this.sideBC.angleTo( this.sideCA );
