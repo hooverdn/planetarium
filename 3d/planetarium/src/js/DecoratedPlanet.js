@@ -530,7 +530,8 @@ class DecoratedPlanet {
 		const ringsMap = loadedTextures[ rings.map ];
 		const ringsAlphaMap = loadedTextures[ rings.alphaMap ];
 		let sameSide = true;
-		const ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
+		const ringsFwdScatterMap =
+			  rings.fwdScatterMap ? loadedTextures[ rings.fwdScatterMap ] : undefined;
 		const ringsFwdScatterAlphaMap =
 			  rings.fwdScatterAlphaMap ? loadedTextures[ rings.fwdScatterAlphaMap ] : undefined;
 		const ringsFwdScatterPremult = rings.fwdScatterPremult;
@@ -628,7 +629,7 @@ class DecoratedPlanet {
 						material.uniforms.sunRadius.value =
 							sunWorldScale.x * sunMesh.geometry.parameters.radius;
 
-						if ( ringsFwdScatterMap ) {
+						if ( rings.fwdScatterFF ) {
 
 							sunMesh.getWorldPosition( sunWorldPosition );
 							camera.getWorldPosition( cameraWorldPosition );
@@ -649,17 +650,21 @@ class DecoratedPlanet {
 							if ( newSameSide !== sameSide ) {
 
 								sameSide = newSameSide;
-								material.uniforms.map.value =
-									sameSide ?
-										ringsMap :
-										ringsFwdScatterMap;
-								material.uniforms.map.value.needsUpdate = true;
+								if ( ringsFwdScatterMap ) {
+
+									material.uniforms.map.value =
+										sameSide ?
+											ringsMap :
+											ringsFwdScatterMap;
+									material.uniforms.map.value.needsUpdate = true;
+
+								}
 								if ( ringsFwdScatterAlphaMap ) {
 
 									material.uniforms.alphaMap.value =
-									sameSide ?
-										ringsAlphaMap :
-										ringsFwdScatterAlphaMap;
+										sameSide ?
+											ringsAlphaMap :
+											ringsFwdScatterAlphaMap;
 									material.uniforms.alphaMap.value.needsUpdate = true;
 
 								}
@@ -1062,7 +1067,6 @@ const textures = {
 			{	// Janus-Epimetheus ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
-				fwdScatterMap: 'images/usgs/grey.jpg',
 				fwdScatterFF: 1.0,
 				shadowingPlanets: [ 'Saturn', ],
 				dusty: true,
@@ -1074,7 +1078,6 @@ const textures = {
 			{	// G-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
-				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
@@ -1086,7 +1089,6 @@ const textures = {
 			{	// Pallene-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
-				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
@@ -1098,7 +1100,6 @@ const textures = {
 			{	// E-ring
 				map: 'images/usgs/grey.jpg',
 				alphaMap: 'images/usgs/grey.jpg',
-				fwdScatterMap: 'images/usgs/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
