@@ -527,14 +527,16 @@ class DecoratedPlanet {
 
 		const self = this;
 
-		let ringsMap = loadedTextures[ rings.map ];
-		let ringsAlphaMap = loadedTextures[ rings.alphaMap ];
+		const ringsMap = loadedTextures[ rings.map ];
+		const ringsAlphaMap = loadedTextures[ rings.alphaMap ];
 		let sameSide = true;
-		let ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
-		let ringsFwdScatterPremult = rings.fwdScatterPremult;
+		const ringsFwdScatterMap = loadedTextures[ rings.fwdScatterMap ];
+		const ringsFwdScatterAlphaMap =
+			  rings.fwdScatterAlphaMap ? loadedTextures[ rings.fwdScatterAlphaMap ] : undefined;
+		const ringsFwdScatterPremult = rings.fwdScatterPremult;
 
-		let builder = new MaterialBuilder();
-		let shadowNames = rings.shadowingPlanets || [];
+		const builder = new MaterialBuilder();
+		const shadowNames = rings.shadowingPlanets || [];
 		for ( let idx = 0; idx < shadowNames.length; idx ++ ) {
 
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
@@ -542,7 +544,6 @@ class DecoratedPlanet {
 		}
 		builder.setRingMaterial(
 			ringsMap, ringsAlphaMap, new Color( 0xffffff ), 5.0,
-			this === planets.uranus
 		);
 		builder.addShadowPlanets( shadowNames.length );
 		if ( rings.oppositionSurge ) {
@@ -653,6 +654,15 @@ class DecoratedPlanet {
 										ringsMap :
 										ringsFwdScatterMap;
 								material.uniforms.map.value.needsUpdate = true;
+								if ( ringsFwdScatterAlphaMap ) {
+
+									material.uniforms.alphaMap.value =
+									sameSide ?
+										ringsAlphaMap :
+										ringsFwdScatterAlphaMap;
+									material.uniforms.alphaMap.value.needsUpdate = true;
+
+								}
 								if ( ringsFwdScatterPremult ) {
 
 									material.uniforms.ringAlphaPremult.value = ! sameSide;
@@ -668,13 +678,6 @@ class DecoratedPlanet {
 								= worldScale.x * ringMesh.geometry.parameters.innerRadius;
 							material.uniforms.ringOuterRadius.value
 								= worldScale.x * ringMesh.geometry.parameters.outerRadius;
-
-							if ( self === planets.uranus ) {
-
-								material.uniforms.ringScaleKM.value = worldScale.x * AU / unit;
-								//console.log( 'ringScaleKM', ringScaleKM );
-
-							}
 
 						}
 
@@ -1113,7 +1116,8 @@ const textures = {
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
 			fwdScatterMap: 'images/uranusringcolour.jpg',
-			alphaMap: 'images/uranusringtrans.gif',
+			alphaMap: 'images/uranus-rings-fwd.png',
+			fwdScatterAlphaMap: 'images/uranusringtrans.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
 			fwdScatterFF: 16.0,
@@ -1791,6 +1795,8 @@ DecoratedPlanet.loadTextures = function ( next ) {
 					loadTexture( textureData.rings[ idx ].alphaMap );
 					if ( textureData.rings[ idx ].fwdScatterMap )
 						loadTexture( textureData.rings[ idx ].fwdScatterMap );
+					if ( textureData.rings[ idx ].fwdScatterAlphaMap )
+						loadTexture( textureData.rings[ idx ].fwdScatterAlphaMap );
 
 				}
 

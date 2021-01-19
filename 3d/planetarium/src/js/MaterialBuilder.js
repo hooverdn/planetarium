@@ -48,9 +48,6 @@ uniform float sunRadius;
 	uniform bool ringAlphaPremult;
 	uniform float cosTheta;
 	uniform float fwdScatterFF;
-#ifdef URANUS_RINGS
-	uniform float ringScaleKM;
-#endif // URANUS_RINGS
 #endif // FWD_SCATTER
 #ifdef HAS_OPP_SURGE
 	uniform float oppSurgeRadians;
@@ -396,58 +393,6 @@ IncidentLight directLight;
 			pointLight.color *= scatterCoeff;
 
 		}
-#ifdef URANUS_RINGS
-		if ( c > 0.0 ) {
-
-			float radiusKM = length( geometry.position - ringCenter ) * ringScaleKM;
-			if ( radiusKM >= 51149.0 - 48.2 && radiusKM <= 51149.0 + 48.2 ) {
-
-				diffuseColor.a =1.0; // eps
-
-			} else if ( radiusKM >= 50023.0 - 1.0 && radiusKM <= 50023.0 + 1.0 ) {
-
-				diffuseColor.a = 0.7; // lambda
-
-			} else if ( radiusKM >= 48300.0 - 3.05 && radiusKM <= 48300.0 + 3.05 ) {
-
-				diffuseColor.a = 1.0; // delta
-
-			} else if ( radiusKM >= 47627.0 - 2.35 && radiusKM <= 47627.0 + 2.35 ) {
-
-				diffuseColor.a = 1.0; // gamma
-
-			} else if ( radiusKM >= 47175.0 - 1.35 && radiusKM <= 47175.0 + 1.35 ) {
-
-				diffuseColor.a = 0.5; // eta
-
-			} else if ( radiusKM >= 45661.0 - 5.7 && radiusKM <= 45661.0 + 5.7 ) {
-
-				diffuseColor.a = 0.55; // beta
-
-			} else if ( radiusKM >= 44718.0 -  5.0 && radiusKM <= 44718.0 + 5.0 ) {
-
-				diffuseColor.a = 0.75; // alpha
-
-			} else if ( radiusKM >= 42570.0 - 2.2 && radiusKM <= 42570.0 + 2.2 ) {
-
-				diffuseColor.a = 0.5; // 4
-
-			} else if ( radiusKM >= 42234.0 - 2.45 && radiusKM <= 42234.0 + 2.45 ) {
-
-				diffuseColor.a = 0.5; // 4
-
-			} else if ( radiusKM >= 41837.0 - 1.1 && radiusKM <= 41837.0 + 1.1 ) {
-
-				diffuseColor.a = 0.5; // 6
-
-			} else {
-
-				material.diffuseColor *= 0.0;
-
-			}
-
-		}
-#endif // URANUS_RINGS
 #ifdef DUST_RING
 	if ( c > 0.0 ) {
 
@@ -772,7 +717,7 @@ class MaterialBuilder {
 
 	}
 
-	setRingMaterial( map, alphaMap, color, brightnessFactor, uranus ) {
+	setRingMaterial( map, alphaMap, color, brightnessFactor ) {
 
 		color = color || Utils.white;
 		this.materialParams.transparent = true;
@@ -797,13 +742,6 @@ class MaterialBuilder {
 		this.myUniforms.ringCenter = { value: new Vector3() };
 		this.myUniforms.ringInnerRadius = { value: 1.0 };
 		this.myUniforms.ringOuterRadius = { value: 1.0 };
-
-		if ( uranus ) {
-
-			this.defines.URANUS_RINGS = '';
-			this.myUniforms.ringScaleKM = { value: 1.0 }; // dummy value
-
-		}
 
 	}
 
