@@ -178,7 +178,7 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	static initStars( group, camera, render, zoom, colorLevel, baseBrightness, baseRadius ) {
+	static initStars( group, camera, render, zoom, colorLevel, baseBrightness, baseRadius, initAll ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
@@ -199,10 +199,21 @@ class LabeledStar extends DecoratedStar {
 		let cameraWPos = new Vector3();
 		function init500( start ) {
 
-			Utils.findScreenUpDirection( camera, up );
-			Utils.getCameraFrustum( camera, frustum );
-			camera.getWorldPosition( cameraWPos );
-			let end = Math.min( allStars.length, start + 500 );
+			if ( camera ) {
+
+				Utils.findScreenUpDirection( camera, up );
+				Utils.getCameraFrustum( camera, frustum );
+				camera.getWorldPosition( cameraWPos );
+				zoom = camera.zoom;
+
+			} else {
+
+				cameraWPos.set( 0, 0, 0 );
+				up.copy( Utils.yaxis );
+
+			}
+			// When generating constellations, we need to init all the stars before returning.
+			let end = initAll ? allStars.length : Math.min( allStars.length, start + 500 );
 			for ( let idx = start; idx < end; idx ++ ) {
 
 				let star = new LabeledStar(
@@ -221,13 +232,13 @@ class LabeledStar extends DecoratedStar {
 				if ( star.label ) {
 
 					star.label.setZoom( zoom );
-					star.setLabelPosition( camera.zoom, cameraWPos, up );
+					star.setLabelPosition( zoom, cameraWPos, up );
 					if ( star.label.degreesDefined() ) {
 
 						star.computeLabelVectorsFromAngle( star.label, star.label.degrees * Math.PI / 180 );
 
 					}
-					if ( frustum.containsPoint( star.mesh.position ) ) {
+					if ( camera && frustum.containsPoint( star.mesh.position ) ) {
 
 						star.orientLabel( cameraWPos, up );
 
@@ -242,7 +253,7 @@ class LabeledStar extends DecoratedStar {
 
 			if ( end < allStars.length ) {
 
-				render();
+				if ( render ) render();
 				setTimeout( () => init500( end ), 100 );
 
 			}

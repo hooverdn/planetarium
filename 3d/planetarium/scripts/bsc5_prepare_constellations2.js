@@ -47,6 +47,7 @@ const fs = require( 'fs' );
 const { createCanvas } = require( 'canvas' );
 StarLabel.createCanvas = createCanvas;
 
+// Make a copy to retain star data after initStars.
 const allStars2 = allStars.slice( 0 );
 
 let zoom = defaultSettings.view.zoom;
@@ -61,6 +62,8 @@ new LabelManager().addConstellationLabels( zoom );
 console.log( 'init stars' );
 LabeledStar.initStars(
 	group,
+	undefined,
+	undefined,
 	zoom,
 	colorlevel,
 	baseBrightness,
