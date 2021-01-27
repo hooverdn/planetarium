@@ -103,7 +103,7 @@ class ShadowStar {
 		const isMoon = !! planet.parentPlanet;
 		const colorCode = isMoon ? moonColorCode : planetColorCode;
 		const fontSize = isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
-		this.label = new StarLabel( colorCode, planet.name, undefined, fontSize );
+		this.label = new StarLabel( colorCode, planet.name, fontSize );
 
 		//this.index = 0;
 
@@ -227,37 +227,6 @@ class ShadowStar {
 			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
-
-	}
-
-
-	// Return a line from the far end of the label, if there is one,
-	// to the opposite side of the star.  Or if there is no label, the
-	// start and end of the line will just be the position of the
-	// star.
-	getAxis( line ) {
-
-		const labelObj = this.label;
-
-		if ( labelObj && labelObj.degreesDefined() ) {
-
-			line = line || new Line3X();
-
-			this.getWorldPosition( line.start );
-			// Position offset and label radius for rectangular label.
-			line.end.copy( labelObj.vtr ).
-				multiplyScalar( this.radius +
-								labelObj.getPositionOffset() +
-								labelObj.getRadiusFrom() );
-			line.end.add( line.start ); // world position // this.position );
-
-			return line;
-
-		} else {
-
-			return undefined;
-
-		}
 
 	}
 
@@ -465,52 +434,27 @@ ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine 
 };
 
 
-ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) {
+ShadowStar.prototype.computeLabelVectors = function () {
 
-	this.prepareOtherShadows();
+	const vtr = new Vector3();
+	const orthogVtr = new Vector3();
+	const tmp = new Vector3();
 
-	const len = shadows.length;
+	return function ( shadows, zoom, minLimit ) {
 
-	let minDistance = 10000000;
-	let useLine = true;
-	let extra = 1;
+		this.prepareOtherShadows();
 
-	if ( this.label.degrees !== undefined ) {
+		const len = shadows.length;
 
-		extra = 0;
+		let minDistance = 10000000;
+		let useLine = true;
+		let extra = 1;
 
-		this.setLine( this.label.degrees * Math.PI / 180 );
+		if ( this.label.degrees !== undefined ) {
 
-		for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
+			extra = 0;
 
-			if ( shadows[ idx ] === this ) {
-
-				useLine = false;
-
-			} else {
-
-				minDistance =
-					Math.min(
-						minDistance,
-						this.distance( shadows[ idx ], zoom, minLimit, useLine )
-					);
-
-			}
-
-		}
-
-	}
-
-	let lastDegrees = undefined;
-	if ( this.label.degrees === undefined || minDistance <= minLimit ) {
-
-		let degrees = this.label.degrees || 0;
-		let lastMinDistance = 0;
-
-		for ( let jdx = 0; jdx < 35 + extra; jdx ++, degrees += 10 ) {
-
-			minDistance = 1000000;
-			this.setLine( degrees * Math.PI / 180 );
+			this.setLine( this.label.degrees * Math.PI / 180 );
 
 			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
 
@@ -530,43 +474,77 @@ ShadowStar.prototype.computeLabelVectors = function ( shadows, zoom, minLimit ) 
 
 			}
 
-			if ( minDistance > lastMinDistance && minDistance > minLimit ) {
+		}
 
-				lastDegrees = degrees;
-				lastMinDistance = minDistance;
+		let lastDegrees = undefined;
+		if ( this.label.degrees === undefined || minDistance <= minLimit ) {
+
+			let degrees = this.label.degrees || 50;
+			let lastMinDistance = 0;
+
+			for ( let jdx = 0; jdx < 35 + extra; jdx ++, degrees += 10 ) {
+
+				minDistance = 1000000;
+				this.setLine( degrees * Math.PI / 180 );
+
+				for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
+
+					if ( shadows[ idx ] === this ) {
+
+						useLine = false;
+
+					} else {
+
+						minDistance =
+							Math.min(
+								minDistance,
+								this.distance( shadows[ idx ], zoom, minLimit, useLine )
+							);
+
+					}
+
+				}
+
+				if ( minDistance > lastMinDistance && minDistance > minLimit ) {
+
+					lastDegrees = degrees;
+					lastMinDistance = minDistance;
+
+				}
 
 			}
 
+		} else {
+
+			// Old degrees were ok, just use them.
+			lastDegrees = this.label.degrees;
+
 		}
 
-	} else {
+		this.label.setVisible( lastDegrees !== undefined, ShadowStar.planetLabelGroup );
+		if ( lastDegrees !== undefined ) {
 
-		// Old degrees were ok, just use them.
-		lastDegrees = this.label.degrees;
+			this.setLine( lastDegrees * Math.PI / 180 );
 
-	}
+			this.label.degrees = lastDegrees;
+			vtr.copy( this.xVtr );
+			vtr.multiplyScalar( Math.cos( this.label.degrees * Math.PI / 180 ) );
 
-	this.label.setVisible( lastDegrees !== undefined, ShadowStar.planetLabelGroup );
-	if ( lastDegrees !== undefined ) {
+			tmp.copy( this.yVtr );
+			tmp.multiplyScalar( Math.sin( this.label.degrees * Math.PI / 180 ) );
 
-		this.setLine( lastDegrees * Math.PI / 180 );
+			vtr.add( tmp );
 
-		this.label.degrees = lastDegrees;
-		this.label.vtr.copy( this.xVtr );
-		this.label.vtr.multiplyScalar( Math.cos( this.label.degrees * Math.PI / 180 ) );
+			orthogVtr.copy( this.label.vtr );
+			orthogVtr.cross( this.normal );
 
-		const tmp = new Vector3();
-		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( this.label.degrees * Math.PI / 180 ) );
+			this.label.setVtrs( vtr, orthogVtr );
 
-		this.label.vtr.add( tmp );
+		}
 
-		this.label.orthogVtr.copy( this.label.vtr );
-		this.label.orthogVtr.cross( this.normal );
+	};
 
-	}
-
-};
+}();
 
 ShadowStar.prototype.setLabelPosition = function () {
 

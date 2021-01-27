@@ -5,5 +5,6 @@ export { default as LabelManager } from './LabelManager.js';
 export { default as Star, unit, distance } from './Star.js';
 export { defaultSettings } from './SSettings.js';
 export { default as Utils } from './Utils.js';
+export { default as Geometry } from './Geometry.js';
 export { default as Line3X } from './util/Line3X.js';
 export { allStars, constellations } from './constellations.js';

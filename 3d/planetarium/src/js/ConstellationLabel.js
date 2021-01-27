@@ -39,9 +39,9 @@ import StarLabel from './StarLabel.js';
  */
 class ConstellationLabel extends StarLabel {
 
-	constructor( abbr, colorIndex, label, labelData, fontSize, opacity, split, fontInfo ) {
+	constructor( abbr, colorIndex, label, fontSize, opacity, split, fontInfo, position ) {
 
-		super( colorIndex, label, labelData, fontSize, opacity, split, fontInfo );
+		super( colorIndex, label, fontSize, opacity, split, fontInfo, position );
 
 		ConstellationLabel.labels.push( this );
 		ConstellationLabel.labelMeshes.push( this.labelMesh );
@@ -100,36 +100,6 @@ class ConstellationLabel extends StarLabel {
 
 }
 
-ConstellationLabel.prototype.getAxis = function () {
-
-	const pos = new Vector3();
-
-	return function ( line ) {
-
-		if ( ! this.degreesDefined() ) {
-
-			return undefined;
-
-		} else {
-
-			// Starting from the far edge of the star prevents putting
-			// labels on the opposite sides of close doubles.
-			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius );
-			line.start.copy( this.vtr ).multiplyScalar( - this.radius );
-			line.end.copy( this.vtr ).multiplyScalar( this.radius );
-			this.getPosition( pos );
-			line.start.add( pos );
-			line.end.add( pos );
-			this.labelMesh.localToWorld( line.start );
-			this.labelMesh.localToWorld( line.end );
-
-			return line;
-
-		}
-
-	};
-
-}();
 
 ConstellationLabel.labels = [];
 ConstellationLabel.labelMeshes = [];

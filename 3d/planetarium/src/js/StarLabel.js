@@ -37,6 +37,8 @@ import { ssettings, } from './SSettings.js';
 import Text from './Text.js';
 import { distance } from './Star.js';
 import StarData from './StarData.js';
+import Geometry from './Geometry.js';
+import Utils from './Utils.js';
 
 let log2 = Math.log2;
 if ( ! log2 ) {
@@ -125,7 +127,8 @@ function createLabelPlane(
 	// dimensions will be rounded down to a power of two, so maybe we
 	// should use those as width and height.
 
-	mesh.radius = width / 2; //Math.sqrt( width * width + height * height * 0.1 ) / 2;
+	//mesh.radius = width / 2; //Math.sqrt( width * width + height * height * 0.1 ) / 2;
+	mesh.radius = Math.sqrt( width * width + height * height * 0.1 ) / 2;
 	mesh.width = width;
 	mesh.height = height;
 	mesh.scale.set( width, height, 1 );
@@ -251,29 +254,58 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 class StarLabel {
 
 	constructor(
-		colorIndex, label, starData, fontSize, opacity, split, fontInfo ) {
+		colorIndex, label, fontSize, opacity, split, fontInfo, position, starData ) {
 
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
 		this.label = label;
 		this.isCircle = label.length <= 1 ||
-			( label.length == 2 && Text.isSuperOrSub( label.charAt( 1 ) ) );
+			( label.length == 2 &&
+			  ( Text.isSuperOrSub( label.charAt( 1 ) ) ||
+				Text.isDigit( label.charAt( 0 ) ) && Text.isDigit( label.charAt( 1 ) ) ) );
 		this.scaleFactor = 1.0;
 
-		this.vtr = new Vector3();
-		this.orthogVtr = new Vector3();
+		this.haveRectangle = false;
+		this._vtr = new Vector3();
+		this._orthogVtr = new Vector3();
+		if ( position ) {
 
+			this.setPosition( position );
+
+		}
 		if ( starData ) {
 
 			this.degrees = starData[ StarData.labelDegrees ];
 			if ( this.degrees !== undefined ) {
 
+				this.setDegrees( this.normal, this.degrees );
 				this.minZoom = starData[ StarData.minZoom ];
 
 			}
 
 		}
 		this.setScaleFactor( StarLabel.baseStarScaleFactor );
+
+	}
+
+
+	setVtrs( vtr, orthogVtr ) {
+
+		if ( vtr ) this._vtr.copy( vtr );
+		if ( orthogVtr ) this._orthogVtr.copy( orthogVtr );
+		this.haveRectangle = false;
+
+	}
+
+	get vtr() {
+
+		return this._vtr;
+
+	}
+
+	get orthogVtr() {
+
+		return this._orthogVtr;
 
 	}
 
@@ -287,6 +319,7 @@ class StarLabel {
 	setZoom( zoom ) {
 
 		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
+		this.haveRectangle = false;
 
 	}
 
@@ -327,6 +360,9 @@ class StarLabel {
 	setPosition( vtr ) {
 
 		this.labelMesh.position.copy( vtr );
+		this.normal = this.normal || new Vector3();
+		this.normal.copy( vtr ).normalize();
+
 		return vtr;
 
 	}
@@ -385,12 +421,12 @@ class StarLabel {
 
 		// XXX: Need to do something to make sure that this.vtr and this.orthogVtr
 		// are defined at this point.
-		if ( ! this.isCircle && this.orthogVtr ) {
+		if ( ! this.isCircle && this._orthogVtr ) {
 
 			// long short name
-			this.labelMesh.up.copy( this.orthogVtr );
+			this.labelMesh.up.copy( this._orthogVtr );
 
-			if ( this.orthogVtr.dot( up ) < 0 ) {
+			if ( this._orthogVtr.dot( up ) < 0 ) {
 
 				this.labelMesh.up.multiplyScalar( - 1 );
 
@@ -467,23 +503,14 @@ class StarLabel {
 
 	}
 
-	// projectOnPlane( pos ) {
-
-	// 	pos.sub( this.labelMesh.position );
-	// 	pos.projectOnPlanet( this.normal );
-	// 	pos.add( this.labelMesh.position );
-
-	// }
-
 }
+
 StarLabel.baseStarScaleFactor = distance / 1000;
 
 /**
  *  Return radius of label from a given point, normally the location of a star.
  *
- *  <p>If no point is given, return half the label width.  For a
- *  rectangular label, that will be the radius from on end,
- *  which is what it would be from the position of the label's star.
+ *  <p>If no point is given, return half the label width or height, whichever is bigger.
  */
 StarLabel.prototype.getRadiusFrom = function () {
 
@@ -499,8 +526,8 @@ StarLabel.prototype.getRadiusFrom = function () {
 		this.getPosition( diff );
 		diff.sub( otherPos ).normalize();
 
-		return 0.5 * ( this.vtr.dot( diff ) * this.getLabelWidth() +
-					   this.orthogVtr.dot( diff ) * this.getLabelHeight() );
+		return 0.5 * ( this._vtr.dot( diff ) * this.getLabelWidth() +
+					   this._orthogVtr.dot( diff ) * this.getLabelHeight() );
 
 	};
 
@@ -515,7 +542,7 @@ StarLabel.prototype.getLine = function () {
 		//if ( this.isCircle ) return undefined;
 
 		// XXX: use "radius from" here.
-		tmp.copy( this.vtr );
+		tmp.copy( this._vtr );
 		tmp.multiplyScalar( this.getLabelWidth() / 2 );
 		this.getPosition( line.start );
 		line.start.sub( tmp );
@@ -523,6 +550,158 @@ StarLabel.prototype.getLine = function () {
 		line.end.add( tmp );
 
 		return line;
+
+	};
+
+}();
+
+StarLabel.prototype.computeRectangle = function () {
+
+	let halfWidth = new Vector3();
+	let halfHeight = new Vector3();
+
+	halfWidth.copy( this._vtr );
+	halfWidth.multiplyScalar( this.getLabelWidth() / 2 );
+
+	halfHeight.copy( this._vtr );
+	halfHeight.multiplyScalar( this.getLabelHeight() / 2 );
+
+	this.r1 = this.r1 || new Vector3();
+	this.r2 = this.r2 || new Vector3();
+	this.r3 = this.r3 || new Vector3();
+	this.r4 = this.r4 || new Vector3();
+
+	this.getPosition( this.r1 );
+	this.r2.copy( this.r1 );
+	this.r1.sub( halfWidth );
+	this.r4.copy( this.r1 );
+	this.r1.add( halfHeight );
+	this.r4.sub( halfHeight );
+
+	this.r2.add( halfWidth );
+	this.r3.copy( this.r2 );
+	this.r2.add( halfHeight );
+	this.r3.sub( halfHeight );
+
+	this.haveRectangle = true;
+
+};
+
+StarLabel.prototype.getR1 = function () {
+
+	if ( ! this.haveRectangle ) this.computeRectangle();
+	return this.r1;
+
+};
+StarLabel.prototype.getR2 = function () {
+
+	if ( ! this.haveRectangle ) this.computeRectangle();
+	return this.r2;
+
+};
+StarLabel.prototype.getR3 = function () {
+
+	if ( ! this.haveRectangle ) this.computeRectangle();
+	return this.r3;
+
+};
+StarLabel.prototype.getR4 = function () {
+
+	if ( ! this.haveRectangle ) this.computeRectangle();
+	return this.r4;
+
+};
+
+StarLabel.prototype.distance = function ( plane, otherLabel ) {
+
+	let preDist = this.labelMesh.position.distanceTo( otherLabel.labelMesh.position ) -
+		this.labelMesh.radius - otherLabel.labelMesh.radius;
+	if ( preDist > 100 ) return preDist;
+
+	if ( this.isCircle ) {
+
+		if ( otherLabel.isCircle ) {
+
+			return preDist;
+
+		} else {
+
+			return Math.max(
+				0,
+				Geometry.distPointToQuadrilateral(
+					plane,
+					this.labelMesh.position,
+					otherLabel.getR1(),
+					otherLabel.getR2(),
+					otherLabel.getR3(),
+					otherLabel.getR4() ) - this.labelMesh.radius
+			);
+
+		}
+
+	} else if ( otherLabel.isCircle ) {
+
+		return this.distanceToCircle(
+			plane,
+			otherLabel.labelMesh.position,
+			otherLabel.labelMesh.radius
+		);
+
+	} else {
+
+		return Geometry.distQuadrilaterals(
+			plane,
+			this.getR1(),
+			this.getR2(),
+			this.getR3(),
+			this.getR4(),
+			otherLabel.getR1(),
+			otherLabel.getR2(),
+			otherLabel.getR3(),
+			otherLabel.getR4() );
+
+	}
+
+};
+
+StarLabel.prototype.distanceToCircle = function ( plane, center, radius ) {
+
+	return Math.max(
+		0,
+		Geometry.distQuadrilateralToPoint(
+			plane,
+			this.getR1(),
+			this.getR2(),
+			this.getR3(),
+			this.getR4(),
+			center ) - radius
+	);
+
+};
+
+StarLabel.prototype.setDegrees = function () {
+
+	// integrate with normal of plane?
+	const vtr = new Vector3();
+	const orthogVtr = new Vector3();
+
+	return function ( normal, degrees ) {
+
+		this.degrees = degrees;
+		orthogVtr.copy( Utils.yaxis );
+		orthogVtr.projectOnPlane( normal );
+		orthogVtr.normalize();
+		if ( orthogVtr.lengthSq() < 0.9 ) {
+
+			orthogVtr.copy( Utils.zaxis );
+			orthogVtr.projectOnPlane( normal );
+			orthogVtr.normalize();
+
+		}
+		orthogVtr.applyAxisAngle( normal, - degrees * Math.PI / 180 );
+		vtr.crossVectors( normal, orthogVtr );
+
+		this.setVtrs( vtr, orthogVtr );
 
 	};
 

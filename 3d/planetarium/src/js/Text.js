@@ -238,6 +238,12 @@ class Text {
 
 	}
 
+	static isDigit( ch ) {
+
+		return '0' <= ch && ch <= '9';
+
+	}
+
 }
 
 

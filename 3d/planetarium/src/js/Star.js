@@ -134,6 +134,7 @@ class Star {
 	getShortName() {
 
 		let shortName = this.getGreekLetter() || this.desigNo;
+		if ( typeof shortName === 'number' ) shortName = '' + shortName;
 		// || ( 'BS' + this.bsNo );
 
 		let starName = this.getWellKnownName();

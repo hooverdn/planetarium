@@ -240,73 +240,59 @@ Object.assign(
 
 LabelManager.prototype.addConstellationLabels = function () {
 
+	let constell;
+	let labelObj, labelPos;
+	let split = true;
 	const spherical = new Spherical();
-	const normal = new Vector3();
 	const pos = new Vector3();
 
-	return function () {
+	for ( let cstl in constellations ) {
 
-		let constell;
-		let labelObj, labelPos;
-		let split = true;
+		if ( cstl !== '' && constellations.hasOwnProperty( cstl ) ) {
 
-		for ( let cstl in constellations ) {
+			constell = constellations[ cstl ];
+			constell.labelObjs = [];
 
-			if ( cstl !== '' && constellations.hasOwnProperty( cstl ) ) {
+			for ( let idx = 0; idx < constell.labelPos.length; idx ++ ) {
 
-				constell = constellations[ cstl ];
-				constell.labelObjs = [];
+				labelPos = constell.labelPos[ idx ];
+				spherical.set(
+					distance * 1.0002,
+					radians( 90 - labelPos.latitude ),
+					radians( 90 + labelPos.longitude )
+				);
 
-				for ( let idx = 0; idx < constell.labelPos.length; idx ++ ) {
+				pos.setFromSpherical( spherical );
 
-					labelPos = constell.labelPos[ idx ];
-					labelObj = new ConstellationLabel(
-						cstl,
-						constell.color,
-						constell.nom.toUpperCase(),
-						undefined,
-						StarLabel.constellationFontSize,
-						baseOpacity - 0.2,
-						split,
-						'italic'
-					);
+				labelObj = new ConstellationLabel(
+					cstl,
+					constell.color,
+					constell.nom.toUpperCase(),
+					StarLabel.constellationFontSize,
+					baseOpacity - 0.2,
+					split,
+					'italic',
+					pos
+				);
 
-					spherical.set(
-						distance * 1.0002,
-						radians( 90 - labelPos.latitude ),
-						radians( 90 + labelPos.longitude )
-					);
+				if ( constell.labelAngles &&
+					 typeof constell.labelAngles[ idx ] === 'number' ) {
 
-					pos.setFromSpherical( spherical );
-					labelObj.setPosition( pos );
-
-					if ( constell.labelAngles &&
-						 typeof constell.labelAngles[ idx ] === 'number' ) {
-
-						let degrees = constell.labelAngles[ idx ];
-						labelObj.degrees = degrees;
-						labelObj.getPosition( normal );
-						normal.normalize();
-						labelObj.orthogVtr.copy( Utils.yaxis );
-						labelObj.orthogVtr.projectOnPlane( normal );
-						labelObj.orthogVtr.normalize();
-						labelObj.orthogVtr.applyAxisAngle(
-							normal, - degrees * Math.PI / 180 );
-						labelObj.vtr.crossVectors( normal, labelObj.orthogVtr );
-
-					}
-					this.commonGroup.add( labelObj.labelMesh );
-
-					constell.labelObjs.push( labelObj );
+					let degrees = constell.labelAngles[ idx ];
+					labelObj.setDegrees( labelObj.normal, degrees );
 
 				}
+				this.commonGroup.add( labelObj.labelMesh );
+
+				constell.labelObjs.push( labelObj );
 
 			}
 
 		}
 
-	};
+	}
 
-}();
+};
+
 
 export default LabelManager;

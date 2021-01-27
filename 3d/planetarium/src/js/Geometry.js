@@ -314,31 +314,6 @@ class Geometry {
 
 	}
 
-	static lineDistanceSquared( line1, line2 ) {
-
-		if ( line1.start.equals( line1.end ) ) {
-
-			return Geometry.pointToLineDistanceSquared( line1.start, line2 );
-
-		} else if ( line2.start.equals( line2.end ) ) {
-
-			return Geometry.pointToLineDistanceSquared( line2.start, line1 );
-
-		} else if ( Geometry.lineSegmentsIntersect(
-			line1.start, line1.end,
-			line2.start, line2.end
-		) ) {
-
-			return 0;
-
-		} else {
-
-			return line1.distanceToLineSq( line2 );
-
-		}
-
-	}
-
 
 	/**
 	 *  Given vectors u and v, v nonzero, find a scalar x such that
@@ -680,6 +655,256 @@ Geometry.reflectInLine = function () {
 		return v;
 
 	};
+
+};
+
+/**
+ *  Given a point p and a strictly convex quadrilateral r1, r2, r3, r4, all
+ *  points lying in a plane, find whether p lies in the quadrilateral,
+ *  including on its boundary.
+ *
+ *  <p>The vertices are assumed to be in eight clockwise or
+ *  counterclockwise order, it doesn't matter which.
+ */
+Geometry.pointInCvxQuad = function () {
+
+	const ptmp = new Vector3();
+	const rtmp1 = new Vector3();
+	const rtmp2 = new Vector3();
+	const prCross = new Vector3();
+	const rCross = new Vector3();
+
+	return function ( p, r1, r2, r3, r4 ) {
+
+		ptmp.subVectors( p, r1 );
+		rtmp1.subVectors( r2, r1 );
+		rtmp2.subVectors( r4, r1 );
+
+		prCross.crossVectors( rtmp1, ptmp );
+		rCross.crossVectors( rtmp1, rtmp2 );
+		if ( prCross.dot( rCross ) < 0 ) {
+
+			// from r1, p is reached from r2 by turning
+			// in the opposite direction from r4
+			return false;
+
+		}
+
+		ptmp.subVectors( p, r2 );
+		rtmp1.subVectors( r3, r2 );
+		rtmp2.subVectors( r1, r2 );
+
+		prCross.crossVectors( rtmp1, ptmp );
+		rCross.crossVectors( rtmp1, rtmp2 );
+		if ( prCross.dot( rCross ) < 0 ) {
+
+			return false;
+
+		}
+
+		ptmp.subVectors( p, r3 );
+		rtmp1.subVectors( r4, r3 );
+		rtmp2.subVectors( r2, r3 );
+
+		prCross.crossVectors( rtmp1, ptmp );
+		rCross.crossVectors( rtmp1, rtmp2 );
+		if ( prCross.dot( rCross ) < 0 ) {
+
+			return false;
+
+		}
+
+		ptmp.subVectors( p, r4 );
+		rtmp1.subVectors( r1, r4 );
+		rtmp2.subVectors( r3, r4 );
+
+		prCross.crossVectors( rtmp1, ptmp );
+		rCross.crossVectors( rtmp1, rtmp2 );
+		if ( prCross.dot( rCross ) < 0 ) {
+
+			return false;
+
+		}
+
+		return true;
+
+	};
+
+}();
+
+Geometry.distPointToQuadrilateralPlanarSq = function ( p, r1, r2, r3, r4 ) {
+
+	if ( Geometry.pointInCvxQuad( p, r1, r2, r3, r4 ) ) return 0;
+
+	return Math.min(
+		Geometry.pointToLineDistanceSquared( p, r1, r2 ),
+		Geometry.pointToLineDistanceSquared( p, r2, r3 ),
+		Geometry.pointToLineDistanceSquared( p, r3, r4 ),
+		Geometry.pointToLineDistanceSquared( p, r4, r1 )
+	);
+
+};
+
+Geometry.distPointToQuadrilateralPlanar = function ( p, r1, r2, r3, r4 ) {
+
+	return Math.sqrt( Geometry.distPointToQuadrilateralPlanarSq( p, r1, r2, r3, r4 ) );
+
+};
+
+
+/**
+ *  Given a plane and a point p in that plane, project four points
+ *  onto that plane and find the distance from p to the quadrilateral formed by
+ *  the projected points.
+ */
+Geometry.distPointToQuadrilateral = function () {
+
+	const rtmp1 = new Vector3();
+	const rtmp2 = new Vector3();
+	const rtmp3 = new Vector3();
+	const rtmp4 = new Vector3();
+
+	return function ( plane, p, r1, r2, r3, r4 ) {
+
+		plane.projectPoint( r1, rtmp1 );
+		plane.projectPoint( r2, rtmp2 );
+		plane.projectPoint( r3, rtmp3 );
+		plane.projectPoint( r4, rtmp4 );
+
+		return Geometry.distPointToQuadrilateralPlanar( p, rtmp1, rtmp2, rtmp3, rtmp4 );
+
+	};
+
+}();
+
+/**
+ *  Given a plane, four points forming a convex quadrilateral in that
+ *  plane, and a point p, project p into that plane and find the
+ *  distance the quadrilateral.
+ */
+Geometry.distQuadrilateralToPoint = function () {
+
+	const ptmp = new Vector3();
+
+	return function ( plane, r1, r2, r3, r4, p ) {
+
+		plane.projectPoint( p, ptmp );
+
+		return Geometry.distPointToQuadrilateralPlanar( ptmp, r1, r2, r3, r4 );
+
+	};
+
+}();
+
+/**
+ *  Determine whether the line segment from p1 to p2 and the line
+ *  segment from q1 to q2 cross, not including collinearity.
+ */
+Geometry.linesApproxCross = function () {
+
+	const o1 = new Vector3();
+	const o2 = new Vector3();
+	const r = new Vector3();
+	const s = new Vector3();
+
+	return function ( p1, p2, q1, q2 ) {
+
+		r.subVectors( p2, p1 );
+		s.subVectors( q1, p1 );
+		o1.crossVectors( r, s );
+
+		s.subVectors( q2, p1 );
+		o2.crossVectors( r, s );
+
+		if ( o1.dot( o2 ) > 0 ) return false;
+
+		r.subVectors( q2, q1 );
+		s.subVectors( p1, q1 );
+		o1.crossVectors( r, s );
+
+		s.subVectors( p2, q1 );
+		o2.crossVectors( r, s );
+
+		if ( o1.dot( o2 ) > 0 ) return false;
+
+		return true;
+
+	};
+
+}();
+
+
+Geometry.lineDistanceSquared = function () {
+
+	return function ( p1, p2, q1, q2 ) {
+
+		if ( Geometry.linesApproxCross( p1, p2, q1, q2 ) ) return 0;
+
+		return Math.min(
+			Geometry.pointToLineDistanceSquared( p1, q1, q2 ),
+			Geometry.pointToLineDistanceSquared( p2, q1, q2 ),
+			Geometry.pointToLineDistanceSquared( q1, p1, p2 ),
+			Geometry.pointToLineDistanceSquared( q2, p1, p2 )
+		);
+
+	};
+
+}();
+
+
+/**
+ *  Given a plane four points forming a convex quadraliteral, in that plane,
+ *  and four other points forming a convex quadrilateral, project the second four
+ *  onto that plane and find the distance between the first quadrilateral and the
+ *  projected quadrilateral.
+ */
+Geometry.distQuadrilateralsSq = function () {
+
+	const r1 = new Vector3();
+	const r2 = new Vector3();
+	const r3 = new Vector3();
+	const r4 = new Vector3();
+
+	return function ( plane, p1, p2, p3, p4, r1in, r2in, r3in, r4in ) {
+
+		plane.projectPoint( r1in, r1 );
+		plane.projectPoint( r2in, r2 );
+		plane.projectPoint( r3in, r3 );
+		plane.projectPoint( r4in, r4 );
+
+		// For the two quadrilaterals to intersect, either one is contained in the other or
+		// else two of their sides will intersect.
+
+		if ( Geometry.pointInCvxQuad( p1, r1, r2, r3, r4 ) ||
+			 Geometry.pointInCvxQuad( r1, p1, p2, p3, p4 ) )
+			return 0;
+
+		return Math.min(
+			Geometry.lineDistanceSquared( p1, p2, r1, r2 ),
+			Geometry.lineDistanceSquared( p2, p3, r1, r2 ),
+			Geometry.lineDistanceSquared( p3, p4, r1, r2 ),
+			Geometry.lineDistanceSquared( p4, p1, r1, r2 ),
+			Geometry.lineDistanceSquared( p1, p2, r2, r3 ),
+			Geometry.lineDistanceSquared( p2, p3, r2, r3 ),
+			Geometry.lineDistanceSquared( p3, p4, r2, r3 ),
+			Geometry.lineDistanceSquared( p4, p1, r2, r3 ),
+			Geometry.lineDistanceSquared( p1, p2, r3, r4 ),
+			Geometry.lineDistanceSquared( p2, p3, r3, r4 ),
+			Geometry.lineDistanceSquared( p3, p4, r3, r4 ),
+			Geometry.lineDistanceSquared( p4, p1, r3, r4 ),
+			Geometry.lineDistanceSquared( p1, p2, r3, r1 ),
+			Geometry.lineDistanceSquared( p2, p3, r3, r1 ),
+			Geometry.lineDistanceSquared( p3, p4, r3, r1 ),
+			Geometry.lineDistanceSquared( p4, p1, r3, r1 ),
+		);
+
+	};
+
+}();
+
+Geometry.distQuadrilaterals = function ( plane, p1, p2, p3, p4, r1, r2, r3, r4 ) {
+
+	return Math.sqrt( Geometry.distQuadrilateralsSq( plane, p1, p2, p3, p4, r1, r2, r3, r4 ) );
 
 };
 

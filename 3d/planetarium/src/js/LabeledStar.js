@@ -34,7 +34,6 @@ import DecoratedStar from './DecoratedStar.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
-import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
 
 const v3tmp = new Vector3();
@@ -47,17 +46,17 @@ class LabeledStar extends DecoratedStar {
 
 		super( starData, zoom, colorLevel, baseBrightness, baseRadius );
 
+		this.normal = this.getPosition( new Vector3() );
+		this.normal.normalize();
 		let letter = this.getLetter();
 		let colorCode = this.getLabelColorCode();
 
-		// normal vector to represent tangent plane at this star
-		this.normal = new Vector3();
-		this.normal.copy( this.mesh.position );
-		this.normal.normalize();
-
 		let shortName = this.getShortName() || letter;
 		if ( shortName )
-			this.label = new StarLabel( colorCode, shortName, starData );
+			this.label = new StarLabel(
+				colorCode, shortName,
+				undefined, undefined, undefined, undefined,
+				this.mesh.position, starData );
 
 		this.name = this.getLongName();
 
@@ -144,27 +143,6 @@ class LabeledStar extends DecoratedStar {
 
 	}
 
-	computeLabelVectorsFromAngle( label, angle ) {
-
-		// XXX: shouldn't we conpute a reference frame for the star
-		// once for all when we find the normal?
-		label.orthogVtr.copy( Utils.yaxis );
-		label.orthogVtr.projectOnPlane( this.normal );
-		label.orthogVtr.normalize();
-		if ( label.orthogVtr.lengthSq() < 0.9 ) {
-
-			label.orthogVtr.copy( Utils.zaxis );
-			label.orthogVtr.projectOnPlane( this.normal );
-			label.orthogVtr.normalize();
-
-		}
-		// Measure angles counterclockwise from East.
-		label.vtr.crossVectors( this.normal, label.orthogVtr );
-		label.vtr.applyAxisAngle( this.normal, - angle );
-		label.orthogVtr.applyAxisAngle( this.normal, - angle );
-
-	}
-
 	setStarLabelVisible( visible ) {
 
 		let starLabel = this.label;
@@ -233,11 +211,7 @@ class LabeledStar extends DecoratedStar {
 
 					star.label.setZoom( zoom );
 					star.setLabelPosition( zoom, cameraWPos, up );
-					if ( star.label.degreesDefined() ) {
 
-						star.computeLabelVectorsFromAngle( star.label, star.label.degrees * Math.PI / 180 );
-
-					}
 					if ( camera && frustum.containsPoint( star.mesh.position ) ) {
 
 						star.orientLabel( cameraWPos, up );
@@ -315,11 +289,7 @@ class LabeledStar extends DecoratedStar {
 			if ( star.label ) {
 
 				star.setLabelPosition( camera.zoom, v3tmp, up );
-				if ( star.label.degreesDefined() ) {
 
-					star.computeLabelVectorsFromAngle( star.label, star.label.degrees * Math.PI / 180 );
-
-				}
 				// we don't need to do this here and if we do do it, it turns off any
 				// stars with visible labels.
 				//star.setLabelVisibility( camera.zoom );
@@ -492,88 +462,16 @@ LabeledStar.getStarsNearRay = function () {
 }();
 
 
-// Return a line from the far end of the label, if there is one,
-// to the opposite side of the star.  Or if there is no label, the
-// start and end of the line will just be the position of the
-// star.
-LabeledStar.prototype.getAxis = function () {
-
-	return function ( line ) {
-
-		const labelObj = this.label;
-
-		if ( labelObj && labelObj.degreesDefined() ) {
-
-			// const labelDiam =
-			// 	  ( 2 * labelObj.labelMesh.radius *
-			// 		StarLabel.getStarScaleFactor( zoom ) )
-			// 	  / labelObj.scaleFactor;
-
-			// Starting from the far edge of the star prevents putting
-			// labels on the opposite sides of close doubles, so we won't do that.
-			//line.start.copy( labelObj.vtr ).multiplyScalar( - this.radius ).add( pos );
-			this.getPosition( line.start );
-			line.end.copy( labelObj.vtr )
-				.multiplyScalar( this.getLabelReach() )
-				.add( line.start );
-
-		} else {
-
-			line = undefined;
-
-		}
-		return line;
-
-
-	};
-
-}();
-
-// LabeledStar.prototype.setLine = function () {
-
-// 	// direction of the line
-// 	const vtr = new Vector3();
-
-// 	const tmp = new Vector3();
-
-// 	return function ( theta ) {
-
-// 		this.line = this.line || new Line3X();
-// 		vtr.copy( this.xVtr );
-// 		vtr.multiplyScalar( Math.cos( theta ) );
-
-// 		tmp.copy( this.yVtr );
-// 		tmp.multiplyScalar( Math.sin( theta ) );
-
-// 		vtr.add( tmp );
-
-// 		// WHERE should radius1 and radius2 come from?  Rename?
-// 		let radius1 = this.radius + this.label.labelMesh.height / 2;
-// 		let radius2 = radius1 + this.label.labelMesh.width;
-// 		this.line.start.copy( vtr ).multiplyScalar( radius1 ).add( this.position );
-// 		this.line.end.copy( vtr ).multiplyScalar( radius2 ).add( this.position );
-
-// 		this.label.vtr.copy( vtr );
-
-// 	};
-
-// }();
-
 LabeledStar.prototype.computeLabelVectors = function () {
 
-	let line = new Line3X();
-	let axis = new Line3X();
-	let otherLine = new Line3X();
-	let otherAxis = new Line3X();
 	let thisPlane = new Plane();
-	let otherPlane = new Plane();
 	let otherPos = new Vector3();
 
 	return function ( zoom ) {
 
+		thisPlane.set( this.normal, this.spherical.radius );
 		if ( this.label.degreesDefined() ) {
 
-			this.computeLabelVectorsFromAngle( this.label, this.label.degrees * Math.PI / 180 );
 			return;
 
 		}
@@ -583,15 +481,12 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 		this.updateBrightnessAndRadius( zoom );
 
-		thisPlane.set( this.normal, - this.spherical.radius );
-
 		let dist;
 
 		// 120 slices
 		for ( let degrees = 0; degrees < 360; degrees += 3 ) {
 
-			let angle = degrees * Math.PI / 180;
-			this.computeLabelVectorsFromAngle( this.label, angle );
+			this.label.setDegrees( this.normal, degrees );
 			this.label.setZoom( zoom );
 			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
 
@@ -600,43 +495,11 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 			for ( let idx = 0; idx < ConstellationLabel.labels.length && dist > bestDistance; idx ++ ) {
 
-				this.label.getLine( line );
 				let cLabel = ConstellationLabel.labels[ idx ];
 				cLabel.setZoom( zoom );
 				cLabel.getPosition( otherPos );
 
-				if ( cLabel.getAxis( otherAxis ) ) {
-
-					otherAxis.projectOnPlane( thisPlane );
-					let distSq = axis.planarDistanceToLineSq( otherAxis, this.label.vtr,
-															  this.label.orthogVtr );
-
-					let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 2;
-
-					let newDist = Math.max( 0, Math.sqrt( distSq ) - margin );
-					// if ( newDist < dist ) {
-
-					// 	console.log( 'new dist constell with angle', this.getShortName(),
-					// 				 this.constell, zoom, degrees,
-					// 				 cLabel.label, newDist );
-
-					// }
-					dist = Math.min( dist, newDist );
-
-				} else {
-
-					let radius = cLabel.getRadiusFrom();
-					let newDist = Math.max( 0, line.distanceToPoint( otherPos )
-											- ( radius + this.label.getLabelHeight() / 2 ) );
-					// if ( newDist < dist ) {
-
-					// 	console.log( 'new dist constell', this.getShortName(), this.constell, zoom, degrees,
-					// 				 cLabel.label, newDist );
-
-					// }
-					dist = Math.min( dist, newDist );
-
-				}
+				dist = Math.min( this.label.distance( thisPlane, cLabel ), dist );
 
 			}
 
@@ -656,63 +519,22 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 				if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
-				if ( star.getAxis( otherAxis ) ) {
+				star.getPosition( otherPos );
+				let newDist = this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
+				if ( star.label ) {
 
-					this.getAxis( axis );
-					this.label.getLine( line );
-					star.getPosition( otherPos );
-					let c = otherPos.length();
-					otherPlane.set( otherPos.normalize(), - c );
-					otherAxis.projectOnPlane( thisPlane );
-					axis.projectOnPlane( otherPlane );
-
-					let distSq1 = line.planarDistanceToLineSq(
-						otherAxis, this.label.vtr, this.label.orthogVtr );
-					let dist1 = Math.sqrt( distSq1 );
-
-					let distSq2 = otherLine.planarDistanceToLineSq(
-						axis, star.label.vtr, star.label.orthogVtr );
-					let dist2 = Math.sqrt( distSq2 );
-
-					let dist3 = Math.min( dist1, dist2 );
-					let newDist = Math.max(
-						0,
-						dist3 - ( this.getLabelHeight() + star.getLabelHeight() ) / 2 );
-					// if ( newDist < dist ) {
-
-					// 	console.log( 'new dist starLabel', this.getShortName(), this.constell, zoom, degrees,
-					// 				 star.getShortName(), star.constell, newDist );
-
-					// }
-					dist = Math.min( dist, newDist );
-
-				} else {
-
-					star.getPosition( otherPos );
-					let radius = star.getRadius();
-
-					let newDist = Math.max(
-						0,
-						line.distanceToPoint( otherPos )
-							- ( radius + this.label.getLabelHeight() / 2 )
-					);
-					// if ( newDist < dist ) {
-
-					// 	console.log( 'new dist star', this.getShortName(), this.constell, zoom, degrees,
-					// 				 star.getShortName(), star.constell, newDist );
-
-					// }
-					dist = Math.min( dist, newDist );
+					newDist = Math.min( newDist, this.label.distance( thisPlane, star.label ) );
 
 				}
+				dist = Math.min( dist, newDist );
 
 			}
 
 			if ( dist > bestDistance ) {
 
 				bestDistance = dist;
-				bestAngle = angle;
 				bestDegrees = degrees;
+				bestAngle = degrees * Math.PI / 180;
 				//console.log( 'new best', this.getShortName(), this.constell, zoom, degrees, dist );
 
 			}
@@ -721,14 +543,12 @@ LabeledStar.prototype.computeLabelVectors = function () {
 
 		if ( bestAngle === undefined ) {
 
-			this.label.vtr.set( 0, 0, 0 );
-			this.label.orthogVtr.set( 0, 0, 0 );
+			this.label.degrees = undefined;
+			this.label.setVtrs( Utils.origin, Utils.origin );
 
 		} else {
 
-			let angle = bestDegrees * Math.PI / 180;
-			this.label.degrees = bestDegrees;
-			this.computeLabelVectorsFromAngle( this.label, angle );
+			this.label.setDegrees( this.normal, bestDegrees );
 			this.label.setZoom( zoom );
 			this.setLabelPosition( zoom, Utils.origin, Utils.yaxis );
 
@@ -752,13 +572,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
  */
 LabeledStar.prototype.setLabelVisibility = function () {
 
-	let line = new Line3X();
-	let axis = new Line3X();
-	let otherLine = new Line3X();
-	let otherAxis = new Line3X();
 	let thisPlane = new Plane();
-	let otherPlane = new Plane();
-	let otherNormal = new Vector3();
 	let otherPos = new Vector3();
 
 	return function ( zoom, limit ) {
@@ -783,36 +597,15 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 		for ( let idx = 0; idx < ConstellationLabel.labels.length && visible; idx ++ ) {
 
-			this.getAxis( axis );
-
 			let cLabel = ConstellationLabel.labels[ idx ];
 			cLabel.setZoom( zoom );
 			cLabel.getPosition( otherPos );
+			let dist = this.label.distance( thisPlane, cLabel );
 
-			if ( cLabel.getAxis( otherAxis ) ) {
+			let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 64;
+			if ( dist <= margin ) {
 
-				otherNormal.copy( otherPos ).normalize();
-				let c = otherPos.length();
-				otherPlane.set( otherNormal, - c );
-				axis.projectOnPlane( otherPlane );
-				let distSq = otherAxis.planarDistanceToLineSq( axis, cLabel.vtr, cLabel.orthogVtr );
-
-				let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 2;
-				if ( distSq <= margin * margin ) {
-
-					visible = false;
-
-				}
-
-			} else {
-
-				let radius = cLabel.getRadiusFrom();
-				let dist = axis.distanceToPoint( otherPos );
-				if ( dist <= radius + this.label.getLabelHeight() / 2 ) {
-
-					visible = false;
-
-				}
+				visible = false;
 
 			}
 
@@ -826,16 +619,6 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			let star = starList[ idx ];
 			if ( ! star.label ) continue;
 
-			// if ( this.desigNo === 20 && this.constell === 'Tau' ) {
-
-			// 	if ( star.letter === 'eta' && star.constell === 'Tau' ) {
-
-			// 		console.log( 'delta^2 and delta^1 Ori, zoom', zoom );
-
-			// 	}
-
-			// }
-
 			// precedence - if no higher priority star prevents it, we are visible.
 			if ( star === this ) break;
 
@@ -844,32 +627,16 @@ LabeledStar.prototype.setLabelVisibility = function () {
 
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
-			this.label.getLine( line );
-			this.getAxis( axis );
-			star.label.getLine( otherLine );
-			star.getAxis( otherAxis );
-			if ( axis.start.dot( otherAxis.start ) <= 0 ) continue;
+			star.getPosition( otherPos );
+			let dist = this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
+			if ( star.label ) {
 
-			star.getPosition( otherNormal );
-			let c = otherNormal.length();
-			otherNormal.normalize();
-			otherPlane.set( otherNormal, - c );
+				dist = Math.min( dist, this.label.distance( thisPlane, star.label ) );
 
+			}
 
-			otherAxis.projectOnPlane( thisPlane );
-			axis.projectOnPlane( otherPlane );
-
-			let distSq1 = line.planarDistanceToLineSq(
-				otherAxis, this.label.vtr, this.label.orthogVtr );
-			let dist1 = Math.sqrt( distSq1 );
-
-			let distSq2 = otherLine.planarDistanceToLineSq(
-				axis, star.label.vtr, star.label.orthogVtr );
-			let dist2 = Math.sqrt( distSq2 );
-
-			let dist = Math.min( dist1, dist2 );
 			visible = visible &&
-				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 2;
+				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 64;
 
 		}
 		this.label.setVisible( visible, LabeledStar.labelGroup );
