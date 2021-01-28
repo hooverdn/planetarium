@@ -216,13 +216,6 @@ function init2( window ) {
 	StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
 	LabeledStar.initStars( group, viewer.camera, render );
 
-	// add the output of the renderer to the html element
-	// this helps with iOS
-	webglDiv.style.width = '100%';
-	webglDiv.style.height = '100%';
-
-	webglDiv.appendChild( renderer.domElement );
-
 	let labelManager
 		= LabelManager.createLabelManager( viewer.camera );
 	labelManager.addConstellationLabels();
@@ -432,7 +425,8 @@ function init2( window ) {
 		let height = window.innerHeight;//canvas.clientHeight;
 		if ( controlpanelDiv.style.display !== 'none' ) {
 
-			width -= canvas.offsetLeft + canvas.offsetParent.offsetLeft;
+			width -= canvas.offsetLeft +
+				canvas.offsetParent ? canvas.offsetParent.offsetLeft : 0;
 			controlpanelDiv.style.height = height + 'px';
 
 		}

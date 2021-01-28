@@ -47,7 +47,7 @@ const planetVisibilityMap = {
 	titan: false,
 	iapetus: false,
 	rhea: false,
-	dione: false,
+	//dione: false,
 	tethys: false,
 	enceladus: false,
 	// methone: false,
@@ -747,6 +747,8 @@ class HtmlView {
 		// }
 		// timeoutFunc();
 		Thizz.initOtherValues();
+
+		if ( HtmlView.initValuesCallback ) HtmlView.initValuesCallback();
 
 	}
 	static initOtherValues() {

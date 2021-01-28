@@ -22,9 +22,6 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import {
-	Vector3,
-} from '../../js/three.js/three.module.js';
 import StarLabel from './StarLabel.js';
 
 

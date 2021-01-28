@@ -96,11 +96,6 @@ class Star {
 
 			}
 
-		} else if ( letter === 'L$_{2}' ) {
-
-			// HACK (special case)
-			letter = 'L' + subscripts[ '2' ];
-
 		} else {
 
 			letter = greekAlpha[ letter ] || letter;

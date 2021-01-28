@@ -124,13 +124,13 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			history.back();
 
 		} );
-		// if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
-		// 	|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
+		if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
+			|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
 
-		// 	sorry.style.display = 'block';
-		// 	return;
+			sorry.style.display = 'block';
+			return;
 
-		// }
+		}
 		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
 			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
 
@@ -701,6 +701,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 
 		init( window, isMobile, isAndroid, isApple );
+
+		HtmlView.initValuesCallback = function () {
+
+			const mainTable = document.getElementById( 'main-table' );
+			mainTable.style.display = '';
+			HtmlView.initValuesCallback = undefined;
+
+		};
 
 	}
 
