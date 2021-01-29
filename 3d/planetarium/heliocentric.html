@@ -109,19 +109,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
   <table id="main-table" style="padding: 0px; margin: 0px; width: 100%; height: 100%; display: none">
 	<tr>
-	  <td style="padding: 0px; margin: 0px; width: 20%; height: 100%;">
+	  <td style="padding: 0px; margin: 0px; width: 15%; height: 100%;">
 		<div id="controls" class="controls">
 		  <!--<span class="heading">Control Panel</span>-->
 		  <input type="button" id="reload" value="Reload" tabindex="1">
 
 		  <div id="controls-inner">
 			<span id="viewer-location" class="accordion"
-				  title="Latitude, longitude, and altitude of the viewer.">
+				  title="Latitude, longitude, and distance of the viewer from center of the planet.">
 			  Viewer Location
 			</span>
 			<div id="location" class="control">
 			  <table class="nonoption">
-				<td id="home-planet" colspan="2"
+				<td id="home-planet" colspan="3"
 					title="Planet or moon where the viewer is located.">
 				  <select class="cpselect" id="planet" tabindex="1">
 					<option value="sun">Sun</option>
@@ -168,11 +168,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					<!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
 					<option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 				  </select>
-				</td>
-				<td id="float-row" colspan="2"
-					title="Whether location rotates with planet (fixed) or not (floating).">
-				  <input type="button" id="floating" value="Fixed Position" tabindex="1">
-				</td>
+				  <input type="button" id="floating" value="Fixed Position" tabindex="1"
+						 title="Whether location rotates with planet (fixed) or not (floating)."
+						 style="float: right">
 
 				<!--
 					<td colspan="2" id="decimals-row"
@@ -188,11 +186,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					</td>
 				-->
 	</tr>
-    <tr id="altitude-row">
+    <tr id="altitude-row" title="Distance from center of planet.">
       <td colspan="1">
-        Altitude
+        Radius
       </td>
-      <td colspan="2">
+      <td colspan="1">
         <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
       </td>
       <td>
@@ -209,7 +207,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
            onchange works as expected for oninput.  Also, Chrome
 		   (at least) uses oninput to for text entered into a number box.
         -->
-      <td colspan="2">
+      <td colspan="1">
         <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
       </td>
       <td>
@@ -221,7 +219,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <td colspan="1">
         Longitude&nbsp;&nbsp;
       </td>
-      <td colspan="2">
+      <td colspan="1">
         <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
       </td>
       <td>
@@ -229,7 +227,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </td>
     </tr>
 	<tr>
-	  <td colspan="5">
+	  <td colspan="3">
 		<input type="button"
 			   id="geolocate"
 			   value="Set From Geolocation" tabindex="1">
