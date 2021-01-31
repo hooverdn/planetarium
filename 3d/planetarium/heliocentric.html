@@ -112,6 +112,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <td style="padding: 0px; margin: 0px; width: 15%; height: 100%;">
 		<div id="controls" class="controls">
 		  <!--<span class="heading">Control Panel</span>-->
+		  <input type="button" class="centered" id="dismiss"
+				   value="Dismiss" tabindex="1">
+		  <input type="button" class="centered" id="restoreDefaults"
+				   value="All Defaults"
+				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1">
 		  <input type="button" id="reload" value="Reload" tabindex="1">
 
 		  <div id="controls-inner">
@@ -171,20 +176,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <input type="button" id="floating" value="Fixed Position" tabindex="1"
 						 title="Whether location rotates with planet (fixed) or not (floating)."
 						 style="float: right">
-
-				<!--
-					<td colspan="2" id="decimals-row"
-						title="Number of decimal places in Latitude, Longitude, and Altitude.">
-					  &nbsp;&nbsp;Decimals&nbsp;
-					  <select class="cpselect" id="decimals" tabindex="1">
-						<option value="0">0
-						<option value="1">1
-						<option value="2">2
-						<option value="3">3
-						<option value="4">4
-					  </select>
-					</td>
-				-->
 	</tr>
     <tr id="altitude-row" title="Distance from center of planet.">
       <td colspan="1">
@@ -242,6 +233,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</span>
     <div id="view" class="control">
       <table class="nonoption">
+		<!--
+		<tr>
+		  <td>
+			<input type="button"
+				   id="viewMode"
+				   value="Alt-Az"
+				   title="Alt-azimuth, equatorial, both, or none." tabindex="1">
+		  </td>
+		  <td>
+			<input type="button"
+				   id="equMode"
+				   value="Planet Equatorial"
+				   title="Whether equatorial coordinates are standard (Earth-centric) or planet-centrice."
+				   tabindex="1">
+		  </td>
+		</tr>
 		<tr id="looking-at-row">
 		  <td>Looking at: </td>
 		  <td id="os-RA">
@@ -284,19 +291,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
-		<tr id="decl-row">
-          <td>
-            Decl.
-          </td>
-          <td>
-            <input type="range" id="declination-range" min="-90" max="90" step=".1"
-				    tabindex="-1">
-		  </td>
-          <td>
-            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
-                   tabindex="1">
-          </td>
-        </tr>
+		-->
         <tr id="ra-row">
           <td>
             Rt. Ascen.
@@ -308,6 +303,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <td>
             <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
 				   tabindex="1">
+          </td>
+        </tr>
+		<tr id="decl-row">
+          <td>
+            Decl.
+          </td>
+          <td>
+            <input type="range" id="declination-range" min="-90" max="90" step=".1"
+				    tabindex="-1">
+		  </td>
+          <td>
+            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
+                   tabindex="1">
           </td>
         </tr>
         <tr id="bearing-row">
@@ -494,18 +502,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
 		  </tr>
 		  <tr>
-			<td title="Time offset from UTC" colspan="3">
-			  UTC &plus;
-			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
-			</td>
-            <td colspan="3">
-			  <input type="button" id="localtime" class="nonoption"
-			   title="Use local time as set on the computer."
-			   value="Use Local Time" tabindex="1">
-			</td>
-          </tr>
-		  <tr>
-            <td colspan="3">
+            <td colspan="2">
 			  <input type="button" class="nonoption" id="real-time"
 					  title="Set current time, rate 1, clock started." tabindex="1"
 					 value="Use Real Time">
@@ -515,26 +512,35 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					 value="Clock Running" tabindex="1">
 			</td>
 		  </tr>
+          <tr>
+			<td style="width:5em;"
+				title="Number of planetarium seconds per real second."
+				>
+              Time Rate
+			</td>
+			<td title="Number of planetarium seconds per real second.">
+              <input type="number" class="d4" id="time-rate" min="-500" max="500"
+					 step=".1" tabindex="1">
+			</td>
+			<td>
+              <input type="button" class="nonoption" id="time-rate-one"
+					 style="align:right;" id="rate-1"
+					 value="Set Rate To 1" tabindex="1">
+			</td>
+          </tr>
+		  <tr>
+			<td title="Time offset from UTC" colspan="2">
+			  UTC &plus;
+			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+			</td>
+            <td colspan="3">
+			  <input type="button" id="localtime" class="nonoption"
+			   title="Use local time as set on the computer."
+			   value="Use Local Time" tabindex="1">
+			</td>
+          </tr>
 		</table>
 	  </div>
-      <table class="nonoption" style="width: 100%;">
-        <tr>
-          <td style="width:5em;"
-			  title="Number of planetarium seconds per real second."
-			  >
-            Time Rate
-          </td>
-          <td title="Number of planetarium seconds per real second.">
-            <input type="number" class="d4" id="time-rate" min="-500" max="500"
-				   step=".1" tabindex="1">
-          </td>
-          <td>
-            <input type="button" class="nonoption" id="time-rate-one"
-				   style="align:right;" id="rate-1"
-                   value="Set Rate To 1" tabindex="1">
-          </td>
-        </tr>
-      </table>
     </div>
 
     <span class="accordion" 
@@ -637,7 +643,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			 title="Brightness 80, color level 5" tabindex="1">
     </div>
 
-    <span id="screen-decorations" class="accordion" 
+    <span id="screen-decorations" class="accordion"
 		  title="Lines, labels, label colors.">
 	  Screen Decorations
 	</span>
@@ -650,41 +656,64 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels" tabindex="1">
 		  </td>
-          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
-			<input type="button" id="directions" value="NESW On" tabindex="1">
-          </td>
         </tr>
-        <tr>
-          <td title="Use equally spaced colors or an alternate palette." colspan="3">
-			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
-          </td>
-        </tr>
-	    <tr>
+	    <!--<tr>
 		  <td colspan="3">
 		    <input type="button" id="restoreDecorationDefaults"
 				   value="Restore Decoration Defaults"
 				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="1">
 		  </td>
-        </tr>
+        </tr>-->
 	  </table>
     </div>
-	<table class="nonoption">
-	  <tr>
-		<td><input type="button" class="centered" id="dismiss"
-				   value="Dismiss" tabindex="1"></td>
-		<td><input type="button" class="centered" id="restoreDefaults"
-				   value="All Defaults"
-				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1"></td>
-	  </tr>
-	  <tr>
-		<td colspan="2"><input type="button" class="centered" id="exportImport"
-				   value="Export/Import Settings"
-				   tabindex="1"></td>
-	  </tr>
-	</table>
+    <span id="options-span" class="accordion"
+		  title="Options are settings that I think you will not change often.  They are not reset by &quot;All Defaults&quot;.">
+	  Options
+	</span>
+    <div id="options" class="control">
+	  <table class="nonoption">
+        <tr>
+          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
+			<input type="button" id="directions" value="NESW On" tabindex="1">
+          </td>
+          <td title="Use equally spaced colors or an alternate palette.">
+			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
+          </td>
+        </tr>
+		<tr id="location-decimals-row">
+		  <td colspan="2" title="Number of decimal places in Latitude, Longitude, and Altitude.">
+			Location Decimals&nbsp;
+			<select class="cpselect" id="location-decimals" tabindex="1">
+			  <option value="0">0
+			  <option value="1">1
+			  <option value="2">2
+			  <option value="3">3
+			  <option value="4">4
+			</select>
+		  </td>
+		</tr>
+		<tr id="view-decimals-row">
+		  <td colspan="2"
+			  title="Number of decimal places in Latitude, Longitude, and Altitude.">
+			View Decimals&nbsp;
+			<select class="cpselect" id="view-decimals" tabindex="1">
+			  <option value="0">0
+			  <option value="1">1
+			  <option value="2">2
+			  <option value="3">3
+			  <option value="4">4
+			</select>
+		  </td>
+		</tr>
+		<tr>
+		  <td colspan="2"><input type="button" class="centered" id="exportImport"
+								 value="Export/Import Settings"
+								 tabindex="1"></td>
+		</tr>
+	  </table>
 	</div>
 </td>
-	  <td style="padding: 0px; margin: 0px; width: auto; height: 100%">
+<td style="padding: 0px; margin: 0px; width: auto; height: 100%">
 		<!-- Div which will hold the renderer output -->
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"></canvas>

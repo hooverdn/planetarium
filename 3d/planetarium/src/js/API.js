@@ -103,9 +103,14 @@ class API {
 
 	}
 
-	static setDecimals( num, doCallbacks ) {
+	static setLocationDecimals( num, doCallbacks ) {
 
-		ssettings.set( 'location', 'decimals', num, doCallbacks );
+		ssettings.set( 'location', 'location-decimals', num, doCallbacks );
+
+	}
+	static setViewDecimals( num, doCallbacks ) {
+
+		ssettings.set( 'view', 'view-decimals', num, doCallbacks );
 
 	}
 	static setZoom( zoom, doCallbacks ) {
@@ -143,6 +148,40 @@ class API {
 		ssettings.set( 'view', 'noroll', noRoll, doCallbacks );
 
 	}
+
+	// static toggleEquMode( doCallbacks ) {
+
+	// 	let equMode = ssettings.get( 'view', 'equMode' );
+	// 	equMode = equMode === 'earth' ? 'planet' : 'earth';
+	// 	ssettings.set( 'view', 'equMode', equMode, doCallbacks );
+
+	// }
+
+	// static cycleViewMode( doCallbacks ) {
+
+	// 	let viewMode = ssettings.get( 'view', 'viewMode' );
+	// 	switch ( viewMode ) {
+
+	// 	case 'alt-az':
+	// 		viewMode = 'equatorial';
+	// 		break;
+
+	// 	case 'equatorial':
+	// 		viewMode = 'both';
+	// 		break;
+
+	// 	case 'both':
+	// 		viewMode = 'none';
+	// 		break;
+
+	// 	case 'none':
+	// 		viewMode = 'alt-az';
+	// 		break;
+
+	// 	}
+	// 	ssettings.set( 'view', 'viewMode', viewMode, doCallbacks );
+
+	// }
 
 	static getNoRoll() {
 

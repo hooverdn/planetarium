@@ -376,13 +376,14 @@ var defaultSettings = {
 	location: {
 		'floating': false,
 		planet: 'earth',
-		decimals: 1,
+		'location-decimals': '1',
 		latitude: 500,
 		longitude: 500,
 		altitude: 1,
 	},
 	view: {
 		tracking: 'none',
+		'view-decimals': '1',
 		elevation: 22,
 		rotation: 0,
 		roll: 0,

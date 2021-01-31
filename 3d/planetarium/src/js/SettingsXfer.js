@@ -160,13 +160,14 @@ class SettingsXfer {
 
 				}
 
-				if ( location.decimals !== undefined &&
-					 ( typeof location.decimals !== 'number' ||
-					   Math.round( location.decimals ) !== location.decimals ||
-					   location.decimals < 0 || location.decimals > 4 ) ) {
+				if ( location[ 'location-decimals' ] !== undefined &&
+					 ( typeof location[ 'location-decimals' ] !== 'string' ||
+					   Math.round( location[ 'location-decimals' ] ) !== location[ 'location-decimals' ] ||
+					   location[ 'location-decimals' ] < '0' ||
+					   location[ 'location-decimals' ] > '4' ) ) {
 
-						 errorStr += '\tlocation.decimals must be an integer ' +
-							 'betweeen 0 and 4 if defined.\n';
+					errorStr += '\tlocation[ \'location-decimals\' ] must be a single ' +
+						'character representing a number between 0 and 4, if defined.\n';
 
 				}
 
@@ -224,6 +225,17 @@ class SettingsXfer {
 
 					errorStr += '\tview.tracking must be "none", "point", or the name of ' +
 						'a planet or moon, if it is defined at all.\n';
+
+				}
+
+				if ( view[ 'view-decimals' ] !== undefined &&
+					 ( typeof view[ 'view-decimals' ] !== 'string' ||
+					   Math.round( view[ 'view-decimals' ] ) !== view[ 'view-decimals' ] ||
+					   view[ 'view-decimals' ] < '0' ||
+					   view[ 'view-decimals' ] > '4' ) ) {
+
+					errorStr += '\tview[ \'view-decimals\' ] must be a single ' +
+						'character representing a number between 0 and 4, if defined.\n';
 
 				}
 

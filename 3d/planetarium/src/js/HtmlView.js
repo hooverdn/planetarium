@@ -97,22 +97,93 @@ class HtmlView {
 			Thizz.setNoRoll();
 
 		} );
+		API.addSettingsListener( 'location', 'location-decimals', function ( decimals ) {
 
-		API.addSettingsListener( 'view', 'elevation', function ( elev ) {
-
-			Thizz.setNumber( 'view', 'elevation', elev );
-
-		} );
-		API.addSettingsListener( 'view', 'rotation', function ( rot ) {
-
-			Thizz.setNumber( 'view', 'rotation', rot );
+			Thizz.setValue( 'location', 'location-decimals', decimals );
 
 		} );
-		API.addSettingsListener( 'view', 'roll', function ( roll ) {
 
-			Thizz.setNumber( 'view', 'roll', roll );
+		// API.addSettingsListener( 'view', 'equMode', function( equMode ) {
 
-		} );
+		// 	switch ( equMode ) {
+
+		// 	case 'earth':
+		// 		Thizz.setValue( 'view', 'equMode', 'Earth-Equatorial' );
+		// 		break;
+
+		// 	case 'planet':
+		// 		Thizz.setValue( 'view', 'equMode', 'Planet-Equatorial' );
+		// 		break;
+
+		// 	}
+
+		// } );
+		// API.addSettingsListener( 'view', 'viewMode', function( viewMode ) {
+
+		// 	switch ( viewMode ) {
+
+		// 	case 'alt-az':
+		// 		Thizz.setValue( 'view', 'viewMode', 'Natural' );
+		// 		document.getElementById( 'looking-at-row' ).style.display = '';
+		// 		document.getElementById( 'elevation-row' ).style.display = '';
+		// 		document.getElementById( 'rotation-row' ).style.display = '';
+		// 		document.getElementById( 'roll-row' ).style.display = '';
+		// 		document.getElementById( 'decl-row' ).style.display = 'none';
+		// 		document.getElementById( 'ra-row' ).style.display = 'none';
+		// 		document.getElementById( 'bearing-row' ).style.display = 'none';
+		// 		break;
+
+		// 	case 'equatorial':
+		// 		Thizz.setValue( 'view', 'viewMode', 'Equatorial' );
+		// 		document.getElementById( 'looking-at-row' ).style.display = 'none';
+		// 		document.getElementById( 'elevation-row' ).style.display = 'none';
+		// 		document.getElementById( 'rotation-row' ).style.display = 'none';
+		// 		document.getElementById( 'roll-row' ).style.display = 'none';
+		// 		document.getElementById( 'decl-row' ).style.display = '';
+		// 		document.getElementById( 'ra-row' ).style.display = '';
+		// 		document.getElementById( 'bearing-row' ).style.display = '';
+		// 		break;
+
+		// 	case 'both':
+		// 		Thizz.setValue( 'view', 'viewMode', 'Both' );
+		// 		document.getElementById( 'looking-at-row' ).style.display = 'none';
+		// 		document.getElementById( 'elevation-row' ).style.display = '';
+		// 		document.getElementById( 'rotation-row' ).style.display = '';
+		// 		document.getElementById( 'roll-row' ).style.display = '';
+		// 		document.getElementById( 'decl-row' ).style.display = '';
+		// 		document.getElementById( 'ra-row' ).style.display = '';
+		// 		document.getElementById( 'bearing-row' ).style.display = '';
+		// 		break;
+
+		// 	case 'none':
+		// 		Thizz.setValue( 'view', 'viewMode', 'None' );
+		// 		document.getElementById( 'looking-at-row' ).style.display = '';
+		// 		document.getElementById( 'elevation-row' ).style.display = 'none';
+		// 		document.getElementById( 'rotation-row' ).style.display = 'none';
+		// 		document.getElementById( 'roll-row' ).style.display = 'none';
+		// 		document.getElementById( 'decl-row' ).style.display = 'none';
+		// 		document.getElementById( 'ra-row' ).style.display = 'none';
+		// 		document.getElementById( 'bearing-row' ).style.display = 'none';
+		// 		break;
+
+		// 	}
+
+		// } );
+		// API.addSettingsListener( 'view', 'elevation', function ( elev ) {
+
+		// 	Thizz.setNumber( 'view', 'elevation', elev );
+
+		// } );
+		// API.addSettingsListener( 'view', 'rotation', function ( rot ) {
+
+		// 	Thizz.setNumber( 'view', 'rotation', rot );
+
+		// } );
+		// API.addSettingsListener( 'view', 'roll', function ( roll ) {
+
+		// 	Thizz.setNumber( 'view', 'roll', roll );
+
+		// } );
 
 		API.addSettingsListener( 'view', 'noroll', function () {
 
@@ -158,6 +229,14 @@ class HtmlView {
 			Thizz.setPlanetOptionVisibility( undefined, val );
 
 		} );
+
+		API.addSettingsListener( 'view', 'view-decimals', function ( decimals ) {
+
+			Thizz.setValue( 'view', 'view-decimals', decimals );
+
+		} );
+
+
 		API.addSettingsListener( 'decoration', 'lines', function ( val ) {
 
 			Thizz.setBoolean( 'decoration', 'lines', val );
@@ -556,15 +635,34 @@ class HtmlView {
 			}
 
 		}
-		if ( section === 'location' && item === 'decimals' ) {
+		if ( section === 'location' && item === 'location-decimals' ) {
 
-		// 	let step = decimalsToStep[ value ];
-		// 	document.getElementById( 'latitude-range' ).step = step;
-		// 	document.getElementById( 'latitude-number' ).step = step;
-		// 	document.getElementById( 'longitude-range' ).step = step;
-		// 	document.getElementById( 'longitude-number' ).step = step;
-		// 	document.getElementById( 'altitude-range' ).step = step;
-		// 	document.getElementById( 'altitude-number' ).step = step;
+			let step = decimalsToStep[ value ];
+			document.getElementById( 'latitude-range' ).step = step;
+			document.getElementById( 'latitude-number' ).step = step;
+			document.getElementById( 'longitude-range' ).step = step;
+			document.getElementById( 'longitude-number' ).step = step;
+			document.getElementById( 'altitude-range' ).step = step;
+			document.getElementById( 'altitude-number' ).step = step;
+
+		}
+		if ( section === 'view' && item === 'view-decimals' ) {
+
+			let step = decimalsToStep[ value ];
+			// document.getElementById( 'elevation-range' ).step = step;
+			// document.getElementById( 'elevation-number' ).step = step;
+			// document.getElementById( 'rotation-range' ).step = step;
+			// document.getElementById( 'rotation-number' ).step = step;
+			// document.getElementById( 'roll-range' ).step = step;
+			// document.getElementById( 'roll-number' ).step = step;
+			document.getElementById( 'declination-range' ).step = step;
+			document.getElementById( 'declination-number' ).step = step;
+			document.getElementById( 'rt_ascension-range' ).step = step;
+			document.getElementById( 'rt_ascension-number' ).step = step;
+			document.getElementById( 'bearing-range' ).step = step;
+			document.getElementById( 'bearing-number' ).step = step;
+			document.getElementById( 'zoom-range' ).step = step;
+			document.getElementById( 'zoom-number' ).step = step;
 
 		}
 
@@ -615,9 +713,10 @@ class HtmlView {
 	static setViewValues() {
 
 		Thizz.setTracking();
-		Thizz.setNumber( 'view', 'elevation' );
-		Thizz.setNumber( 'view', 'rotation' );
-		Thizz.setNumber( 'view', 'roll' );
+		//Thizz.setNumber( 'view', 'elevation' );
+		//Thizz.setNumber( 'view', 'rotation' );
+		//Thizz.setNumber( 'view', 'roll' );
+		Thizz.setValue( 'view', 'view-decimals' );
 		Thizz.setNumber( 'view', 'declination' );
 		Thizz.setNumber( 'view', 'rt_ascension' );
 		Thizz.setNumber( 'view', 'bearing' );
@@ -793,7 +892,7 @@ class HtmlView {
 
 		}
 
-		Thizz.setValue( 'location', 'decimals' );
+		Thizz.setValue( 'location', 'location-decimals' );
 		Thizz.setNumber( 'location', 'latitude' );
 		Thizz.setNumber( 'location', 'longitude' );
 
@@ -852,11 +951,26 @@ class HtmlView {
 
 	static setNoRoll() {
 
-		let noRollSet = API.getSetting( 'view', 'noroll' );
-		document.getElementById( 'rollable' ).value =
-			noRollSet ? 'No Roll' : 'Roll';
-		document.getElementById( 'roll-range' ).disabled = API.getNoRoll();
-		document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
+		const rollable = document.getElementById( 'rollable' );
+
+		const altitude = API.getSetting( 'location', 'altitude' );
+
+		if ( altitude >= 1.2 ) {
+
+			API.setSetting( 'view', 'noroll', false );
+			rollable.style.display = 'none';
+
+		} else {
+
+			rollable.style.display = '';
+
+		}
+		const noRollSet = API.getSetting( 'view', 'noroll' );
+		rollable.value = noRollSet ? 'No Roll' : 'Roll';
+		// document.getElementById( 'roll-range' ).disabled = API.getNoRoll();
+		// document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
+		document.getElementById( 'bearing-range' ).disabled = API.getNoRoll();
+		document.getElementById( 'bearing-number' ).disabled = API.getNoRoll();
 
 	}
 

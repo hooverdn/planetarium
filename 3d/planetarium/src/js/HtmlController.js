@@ -224,8 +224,12 @@ class HtmlController {
 			API.setHomePlanet( value );
 			break;
 
-		case 'location-decimals':
-			API.setDecimals( value );
+		case 'location-location-decimals':
+			API.setLocationDecimals( value );
+			break;
+
+		case 'view-view-decimals':
+			API.setViewDecimals( value );
 			break;
 
 		case 'view-tracking':
@@ -255,6 +259,22 @@ class HtmlController {
 		API.setSetting( section, item, value );
 
 	}
+
+	// static cycleViewMode( ev ) {
+
+	// 	ev.preventDefault();
+	// 	ev.stopPropagation();
+	// 	API.cycleViewMode();
+
+	// }
+
+	// static toggleEquMode( ev ) {
+
+	// 	ev.preventDefault();
+	// 	ev.stopPropagation();
+	// 	API.toggleEquMode();
+
+	// }
 
 	static toggleFloat( ev ) {
 

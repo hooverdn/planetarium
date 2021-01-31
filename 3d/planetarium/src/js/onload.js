@@ -214,8 +214,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'floating', 'change', () => HC.updateBoolean( 'location', 'floating' ) );
 		addListenerById(
-			'decimals', 'change',
-			() => HC.updateValue( 'location', 'decimals' ) );
+			'location-decimals', 'change',
+			() => HC.updateValue( 'location', 'location-decimals' ) );
 
 		addListenerById(
 			'latitude-range', 'input',
@@ -279,52 +279,57 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'geolocate', 'click', HC.geolocate );
 
 		addListenerById(
-			'elevation-range', 'input',
-			() => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
-		addListenerById(
-			'elevation-range', 'change',
-			() => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
-		addListenerById(
-			'elevation-number', 'input',
-			() => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
-		addListenerById(
-			'elevation-number', 'change',
-			() => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
-		addListenerById(
-			'elevation-number', 'mouseup', preventMouseWheelDefault );
+			'view-decimals', 'change',
+			() => HC.updateValue( 'view', 'view-decimals' ) );
+		// addListenerById( 'viewMode', 'click', HC.cycleViewMode );
+		// addListenerById( 'equMode', 'click', HC.toggleEquMode );
+		// addListenerById(
+		// 	'elevation-range', 'input',
+		// 	() => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
+		// addListenerById(
+		// 	'elevation-range', 'change',
+		// 	() => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
+		// addListenerById(
+		// 	'elevation-number', 'input',
+		// 	() => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
+		// addListenerById(
+		// 	'elevation-number', 'change',
+		// 	() => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
+		// addListenerById(
+		// 	'elevation-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById(
-			'rotation-range', 'input',
-			() => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
-		addListenerById(
-			'rotation-range', 'change',
-			() => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
-		addListenerById(
-			'rotation-number', 'input',
-			() => HC.updateNumber(
-				'view', 'rotation', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'rotation-number', 'change',
-			() => HC.updateNumber(
-				'view', 'rotation', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'rotation-number', 'mouseup', preventMouseWheelDefault );
+		// addListenerById(
+		// 	'rotation-range', 'input',
+		// 	() => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
+		// addListenerById(
+		// 	'rotation-range', 'change',
+		// 	() => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
+		// addListenerById(
+		// 	'rotation-number', 'input',
+		// 	() => HC.updateNumber(
+		// 		'view', 'rotation', 'number', 'range', - 180, 180 ) );
+		// addListenerById(
+		// 	'rotation-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'view', 'rotation', 'number', 'range', - 180, 180 ) );
+		// addListenerById(
+		// 	'rotation-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById(
-			'roll-range', 'input',
-			() => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
-		addListenerById(
-			'roll-range', 'change',
-			() => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
-		addListenerById(
-			'roll-number', 'input',
-			() => HC.updateNumber(
-				'view', 'roll', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'roll-number', 'change',
-			() => HC.updateNumber(
-				'view', 'roll', 'number', 'range', - 180, 180 ) );
-		addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
+		// addListenerById(
+		// 	'roll-range', 'input',
+		// 	() => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
+		// addListenerById(
+		// 	'roll-range', 'change',
+		// 	() => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
+		// addListenerById(
+		// 	'roll-number', 'input',
+		// 	() => HC.updateNumber(
+		// 		'view', 'roll', 'number', 'range', - 180, 180 ) );
+		// addListenerById(
+		// 	'roll-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'view', 'roll', 'number', 'range', - 180, 180 ) );
+		// addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'rollable', 'click', HC.toggleRoll );
 
