@@ -24,7 +24,6 @@
 
 import API from './API.js';
 import Utils from './Utils.js';
-import { dismissContextMenu } from './ContextMenu.js';
 import { MOUSE } from '../../js/three.js/three.module.js';
 
 let roundToStepAsString = Utils.roundToStepAsString;
@@ -645,7 +644,7 @@ class HtmlController {
 
 	static dismissContextMenu() {
 
-		dismissContextMenu();
+		if ( document ) document.getElementById( 'controls' ).style.display = 'none';
 
 	}
 
