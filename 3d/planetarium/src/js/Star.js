@@ -32,7 +32,7 @@ import {
 	unit,
 } from './StarBase.js';
 import StarData from './StarData';
-import { greekAlpha, subscripts, superscripts } from './Text.js';
+import { greekAlpha, superscripts } from './Text.js';
 import Utils from './Utils.js';
 import { constellations } from './datalib.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
@@ -52,6 +52,7 @@ class Star {
 			this.constell = values[ StarData.constell ];
 			this.letter = StarData.getCommonId( values );
 			this.desigNo = values[ StarData.flamsteed ];
+			if ( this.desigNo !== undefined ) this.desigNo = '' + this.desigNo;
 			this.bsNo = values[ StarData.hr ];
 			this.b_v = values[ StarData.b_v ];
 			this.main = values[ StarData.main ];
@@ -177,11 +178,12 @@ class Star {
 
 			tmp.applyQuaternion( DecoratedPlanet.homePlanet.poleQ.conjugate() );
 			DecoratedPlanet.homePlanet.poleQ.conjugate();
+			sphTmp.setFromVector3( tmp );
+			ra = Utils.degrees( sphTmp.theta ) + 90;
 			ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
 
 		}
 
-		sphTmp.setFromVector3( tmp );
 		if ( ra < 0 ) ra += 360;
 		else if ( ra > 360 ) ra -= 360;
 

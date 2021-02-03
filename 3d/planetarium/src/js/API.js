@@ -344,11 +344,7 @@ class API {
 
 		let zoom = ssettings.get( 'view', 'zoom' );
 		time.setUpdateInterval( 5000 / zoom );
-		viewer.saveViewElements(
-			ssettings.get( 'view', 'elevation' ) * Math.PI / 180,
-			ssettings.get( 'view', 'rotation' ) * Math.PI / 180,
-			ssettings.get( 'view', 'roll' ) * Math.PI / 180
-		);
+		viewer.saveViewElements();
 
 		//}, 250 ); // 100 ms is not enough
 

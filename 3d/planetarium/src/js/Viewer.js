@@ -754,7 +754,7 @@ class Viewer {
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
 
-		this.saveViewElements( elevation, rotation, roll );
+		this.saveViewElements();
 
 	}
 
@@ -835,6 +835,7 @@ Viewer.prototype.rotateEquatorial = function () {
 
 	return function ( ra, decl, bearing ) {
 
+		ra += DecoratedPlanet.homePlanet.findLocalRAAN();
 		eqQ.multiplyQuaternions(
 			DecoratedPlanet.homePlanet.poleQ,
 			this.cameraWorldQuaternion
@@ -1061,6 +1062,7 @@ Viewer.prototype.saveViewElements = function () {
 
 		wEuler.setFromQuaternion( eqQ, 'YXZ' );
 		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
+		ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;
 		let decl = Utils.degrees( wEuler.x );
