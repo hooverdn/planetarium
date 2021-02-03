@@ -66,7 +66,6 @@ import ShadowStar from './ShadowStar.js';
 import LabelManager from './LabelManager.js';
 import { constellations } from './datalib.js';
 import ConstellationLabel from './ConstellationLabel.js';
-//import { contextMenu, initContextMenu } from './ContextMenu.js';
 import Controls from './controls/Controls.js';
 
 const xaxis = Utils.xaxis;
@@ -838,8 +837,6 @@ function init2( window ) {
 		ev.preventDefault();
 		ev.stopPropagation();
 
-		// Toggle context menu wherever we are.
-		//contextMenu.listener( { x: pageX, y: pageY }, true );
 		toggleControlPanel();
 
 	}
@@ -908,8 +905,6 @@ function init2( window ) {
 			ctxTimeoutId = window.setTimeout( function () {
 
 				ctxTimeoutId = undefined;
-				// ignore contextmenu events while contextMenu is up.
-				//contextMenu.listener( { x: pageX, y: pageY } );
 				toggleControlPanel();
 
 			}, 700 );
@@ -1080,20 +1075,6 @@ function init2( window ) {
 
 	}
 
-	// initContextMenu(
-	// 	function () {
-
-	// 		controls.disable();
-
-	// 	},
-	// 	function () {
-
-	// 		controls.enable();
-
-	// 	}
-	// );
-	// if ( isMobile ) contextMenu.menuOn();
-
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
 		viewer.setCameraPosition();
@@ -1218,6 +1199,3 @@ export {
 	deviceOrientationHandler,
 	orientationChangeHandler,
 } from './Orientation.js';
-export {
-	dismissContextMenu,
-} from './ContextMenu.js';
