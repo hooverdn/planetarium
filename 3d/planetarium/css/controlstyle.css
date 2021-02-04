@@ -12,7 +12,7 @@ div.controls {
 	font-size: 20px;
     //z-index: 999;
     color: lightblue;
-    background-color: midnightblue; //#d8d8ff; //lightblue;
+    background-color: #101050; //#d8d8ff; //lightblue;
     //border: 1px solid royalblue;
     padding: 4px;
 	width: 100%;
@@ -34,14 +34,14 @@ div.controls span {
 div.controls .heading {
     display: block;
     color: white;
-    background-color: midnightblue;
+    background-color: #080840;
 }
 
 .control {
     //display: none;
     //color: blue;
-    background-color: #c0c0ff; //honeydew; //lightgreen;
-    border: 1px solid blue;
+    background-color: #020205; //honeydew; //lightgreen;
+    border: 1px solid #080840;
     padding: 2px 4px 2px 4px;
 }
 
@@ -52,37 +52,26 @@ div.controls .heading {
 .accordion {
     padding: 4px 16px;
     display: block;
-    color: white;
+    color: #eee;
     transition: 0.2s;
     cursor: pointer;
 }
 
-.accordion:active, .accordion:hover, .kbAccessible .accordion:focus {
+.kbAccessible .accordion:focus {
     background-color: #a0a0ff;//mediumblue;
 }
 
 .option, .nonoption {
     padding: 4px 16px;
-    color: black;
+    color: lightblue;
     display: block;
 }
 
 .optionnonblock {
     padding: 4px 16px;
-    color: black;
+    color: lightblue;
 	display: inline;
 }
-
-.option:active, .option:hover, .optionnonblock:active, .optionnonblock:hover {
-    background-color: #7070ff; //limegreen;
-}
-.option:focus {
-    background-color: #7070ff; //limegreen;
-}
-.optionnonblock:focus {
-    background-color: #7070ff; //limegreen;
-}
-
 
 input.option, input.nonoption {
   margin: 0;
@@ -99,9 +88,9 @@ input[type=button] {
   -webkit-appearance: none;
   //margin: 6px;
   width: auto;
-  border: 1px solid #777;
-  color: black;
-  background-color: #a0a0ff;
+  border: 1px solid #444;
+  color: #bbb;
+  background-color: #30307f;
   padding: 2px 2px 2px 2px;
   font-size: 20px;
   font-weight: normal;
@@ -111,20 +100,20 @@ input[type=button] {
 }
 
 input[type=button]:hover {
-  background-color: #8080ff;
+  background-color: #44f;
 }
 input[type=button]:focus {
-  background-color: #8080ff;
+  background-color: #44f;
 }
 input[type=button]:active {
-  background-color: #5050ff;
+  background-color: #55f;
 }
 
 .cpselect {
     margin: 2px 4px 2px auto;
     border: none;
-    color: white;
-    background-color: #7070ff;
+    color: #abc;
+    background-color: #38307f;
     font-size: 20px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
@@ -138,7 +127,8 @@ input[type=button]:active {
 input[type="number"] {
     -moz-appearance: textfield;
 	font-size: 20px;
-	background-color: #cfcfff;
+	color: #ccc;
+	background-color: #50509f;
     text-align: right;
 }
 
