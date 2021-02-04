@@ -182,7 +182,7 @@ const constellations = {
 	Com: { abbr: 'Com', nom: 'Coma Berenices', gen: 'Comae Berenices',
 		   color: 1,
 		   labelPos: [ { latitude: 23, longitude: 195 } ],
-		   explan: 'Hair of Berenice, queen of Egypt',
+		   explan: 'Hair of Berenice, Queen of Egypt',
 		   neighbors: [ 'Boo', 'CVn', 'Leo', 'UMa', 'Vir', ] },
 	CrA: { abbr: 'CrA', nom: 'Corona Australis', gen: 'Coronae Australis',
 		   color: 4,
@@ -247,6 +247,11 @@ const constellations = {
 		   color: 3,
 		   labelPos: [ { latitude: -17, longitude: 65 },
 					   { latitude: -46, longitude: 44 } ],
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon',
+				   'eta', 'chi', 'phi', 'kappa', 'iota', 'theta^1',
+				   'upsilon^1', 'upsilon^2', 'upsilon^3', 'upsilon^4',
+				   'tau^1', 'tau^2', 'tau^3', 'tau^4', 'tau^5',
+				   'tau^6', 'tau^7', 'tau^8', 'tau^9' ],
 		   neighbors: [ 'Cae', 'Cet', 'For', 'Hor', 'Hyi',
 						'Lep', 'Ori', 'Phe', 'Ret', 'Scl', 'Tau', 'Tuc', ],
 		   explan: 'Mythical River of central or northern Europe' },
@@ -263,7 +268,7 @@ const constellations = {
 	Gru: { abbr: 'Gru', nom: 'Grus', gen: 'Gruis',
 		   color: 1,
 		   labelPos: [ { latitude: -49, longitude: -14 } ],
-		   explan: 'Crane',
+		   explan: 'Crane (bird)',
 		   neighbors: [ 'Ind', 'Mic', 'Phe', 'PsA', 'Scl', 'Tuc', ] },
 	Her: { abbr: 'Her', nom: 'Hercules', gen: 'Herculis',
 		   color: 3,
@@ -707,7 +712,7 @@ function setMain( constellations, list ) {
 			if ( main ) {
 
 				star[ StarData.main ] =
-					main.indexOf( StarData.getLetter( star ) ) >= 0 ? 1 : 0;
+					main.indexOf( StarData.getCommonId( star ) ) >= 0 ? 1 : 0;
 
 			} else {
 

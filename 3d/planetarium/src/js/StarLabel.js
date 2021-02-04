@@ -259,7 +259,7 @@ class StarLabel {
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
 										   opacity, split, fontInfo );
 		this.label = label;
-		this.isCircle = label.length <= 1 ||
+		this._isCircle = label.length <= 1 ||
 			( label.length == 2 &&
 			  ( Text.isSuperOrSub( label.charAt( 1 ) ) ||
 				Text.isDigit( label.charAt( 0 ) ) && Text.isDigit( label.charAt( 1 ) ) ) );
@@ -309,9 +309,15 @@ class StarLabel {
 
 	}
 
+	get isCircle() {
+
+		return this._isCircle || this.degrees === undefined;
+
+	}
+
 	degreesDefined() {
 
-		return this.degrees != undefined;
+		return this.degrees !== undefined;
 
 	}
 
@@ -563,7 +569,7 @@ StarLabel.prototype.computeRectangle = function () {
 	halfWidth.copy( this._vtr );
 	halfWidth.multiplyScalar( this.getLabelWidth() / 2 );
 
-	halfHeight.copy( this._vtr );
+	halfHeight.copy( this._orthogVtr );
 	halfHeight.multiplyScalar( this.getLabelHeight() / 2 );
 
 	this.r1 = this.r1 || new Vector3();
@@ -616,7 +622,6 @@ StarLabel.prototype.distance = function ( plane, otherLabel ) {
 
 	let preDist = this.labelMesh.position.distanceTo( otherLabel.labelMesh.position ) -
 		this.labelMesh.radius - otherLabel.labelMesh.radius;
-	if ( preDist > 100 ) return preDist;
 
 	if ( this.isCircle ) {
 

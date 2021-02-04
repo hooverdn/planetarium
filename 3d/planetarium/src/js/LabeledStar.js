@@ -422,9 +422,12 @@ LabeledStar.prototype.setLabelPosition = function () {
 		// rotation (to point up) of the label letter.
 		//const fromPos = labelObj.isCircle ? this.mesh.position : undefined;
 		// on the first try label pos and vtrs are all 0, so internal "get radius from" won't work.
+
+		// The "1.01 *" should actually be addition of a fixed amount,
+		// or perhaps an amount that decreases with zoom.
 		pos.addVectors(
 			this.mesh.position,
-			unitVtr.multiplyScalar( this.radius + 1.1 * labelObj.getPositionOffset( /* fromPos */ ) )
+			unitVtr.multiplyScalar( 1.01 * this.radius + labelObj.getPositionOffset( /* fromPos */ ) )
 		);
 		labelObj.setPosition( pos );
 
@@ -499,7 +502,8 @@ LabeledStar.prototype.computeLabelVectors = function () {
 				cLabel.setZoom( zoom );
 				cLabel.getPosition( otherPos );
 
-				dist = Math.min( this.label.distance( thisPlane, cLabel ), dist );
+				let margin = ( this.label.getLabelHeight() + cLabel.getLabelHeight() ) / 64;
+				dist = Math.min( this.label.distance( thisPlane, cLabel ) - margin, dist );
 
 			}
 
@@ -508,25 +512,31 @@ LabeledStar.prototype.computeLabelVectors = function () {
 				let star = allStars[ idx ];
 				if ( star === this ) continue;
 
-				// if ( this.desigNo === 27 && this.constell === 'Tau' &&
-				// 	 star.letter === 'eta' && star.constell === 'Tau' ) {
-
-				// 	console.log( 'Atlas and Alcyone' );
-
-				// }
 				star.updateBrightnessAndRadius( zoom );
-				if ( star.label ) star.label.setZoom( zoom );
+				if ( star.label && star.label.degreesDefined() ) star.label.setZoom( zoom );
 
 				if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
 				star.getPosition( otherPos );
-				let newDist = this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
-				if ( star.label ) {
+				// Don't set a distance yet if this star is inside another.
+				// if ( 1 + ( otherPos.distanceTo( this.mesh.position ) - star.getRadius() ) / this.radius
+				// 	 > 0.1 ) {
+
+				let newDist =
+					this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
+				if ( star.label && star.label.degreesDefined() ) {
 
 					newDist = Math.min( newDist, this.label.distance( thisPlane, star.label ) );
 
 				}
-				dist = Math.min( dist, newDist );
+				let margin = ( this.label.getLabelHeight() + star.label.getLabelHeight() ) / 64;
+				dist = Math.min( dist, newDist - margin );
+
+				// } else {
+
+				// 	dist = 0;
+
+				// }
 
 			}
 
@@ -628,13 +638,19 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			if ( ! this.isNearbyStar( this.label, star ) ) continue;
 
 			star.getPosition( otherPos );
-			let dist = this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
+			let dist = 0;
+			// if ( 1 + ( otherPos.distanceTo( this.mesh.position ) - star.getRadius() ) / this.radius
+			// 		> 0.1 ) {
+
+			dist = this.label.distanceToCircle( thisPlane, otherPos, star.getRadius() );
+
 			if ( star.label ) {
 
 				dist = Math.min( dist, this.label.distance( thisPlane, star.label ) );
 
 			}
 
+			// }
 			visible = visible &&
 				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 64;
 
