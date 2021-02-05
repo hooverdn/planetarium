@@ -582,7 +582,8 @@ function init2( window ) {
 		let firstBodyThisTime = null;
 		msgHTML = '';
 
-		let rect = renderer.domElement.getBoundingClientRect();
+		let canvas = renderer.domElement;
+		let rect = canvas.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
@@ -705,6 +706,10 @@ function init2( window ) {
 
 		if ( msgHTML !== '' ) {
 
+			// Sorry, HACK.
+			let offsetLeft = canvas.offsetParent.offsetLeft - 2 * canvas.offsetLeft;
+			let canvasWidth = canvas.innerWidth;
+			clientX -= offsetLeft;
 			msg.innerHTML = msgHTML;
 			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
 
@@ -713,9 +718,9 @@ function init2( window ) {
 
 				if ( isMobile ) {
 
-					if ( clientX + msgWidth / 2 > window.innerWidth ) {
+					if ( clientX + msgWidth / 2 > canvasWidth ) {
 
-						let left = Math.max( 0, window.innerWidth - msgWidth );
+						let left = Math.max( 0, canvasWidth - msgWidth );
 						msg.style.left = left + 'px';
 
 					} else if ( clientX - msgWidth / 2 < 0 ) {
@@ -745,13 +750,13 @@ function init2( window ) {
 					if ( firstBodyThisTime !== firstBody ) {
 
 						firstBody = firstBodyThisTime;
-						if ( window.innerWidth - ( clientX + 0 ) < msgWidth ) {
+						if ( canvasWidth - ( clientX + 0 ) < msgWidth ) {
 
-							msg.style.left = ( window.innerWidth - msgWidth ) + 'px';
+							msg.style.left = ( canvasWidth - msgWidth ) + 'px';
 
 						} else {
 
-							msg.style.left = ( clientX + 8 ) + 'px';
+							msg.style.left = ( clientX - + 8 ) + 'px';
 
 						}
 						if ( clientY < msgHeight + 16 ) {
