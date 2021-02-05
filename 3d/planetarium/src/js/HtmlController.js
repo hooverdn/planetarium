@@ -299,6 +299,14 @@ class HtmlController {
 
 	}
 
+	static toggleAnnotate( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		API.toggleAnnotate();
+
+	}
+
 	static lookDown( ev ) {
 
 		ev.preventDefault();

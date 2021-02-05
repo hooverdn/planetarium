@@ -420,6 +420,7 @@ var defaultSettings = {
 		labelpalette: 'equispaced',
 		//'os-controls-on': true,
 		directions: true,
+		annotate: false,
 	},
 };
 

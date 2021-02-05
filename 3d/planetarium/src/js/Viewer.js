@@ -44,6 +44,7 @@ import LabelManager from './LabelManager.js';
 import Utils from './Utils.js';
 import Geometry from './Geometry.js';
 import Triangle from './Triangle.js';
+import Annotation from './Annotation.js';
 
 let viewer;
 
@@ -301,16 +302,20 @@ class Viewer {
 	setHomePlanet( planetName, jaunt ) {
 
 		let tracking = ssettings.get( 'view', 'tracking' );
-		if ( jaunt && tracking !== 'none' ) return;
+		if ( jaunt && tracking !== 'none' ) {
 
+			Annotation.error( 'To Jaunt, first turn off Tracking' );
+			return false;
+
+		}
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
 			this.setInitialHomePlanet( planetName );
-			return;
+			return true;
 
 		}
 		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName )
-			return;
+			return false;
 
 		let newHomePlanet = planets[ planetName ] || moons[ planetName ];
 		newHomePlanet = newHomePlanet || planets.earth;
@@ -320,11 +325,6 @@ class Viewer {
 		if ( tracking === 'none' && ! jaunt ) {
 
 			this.setTracking( 'sun' );
-
-		}
-		if ( tracking !== 'none' ) {
-
-			jaunt = false;
 
 		}
 
@@ -507,6 +507,8 @@ class Viewer {
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		if ( tracking === 'none' ) this.setTracking( 'none' );
+
+		return true;
 
 	}
 

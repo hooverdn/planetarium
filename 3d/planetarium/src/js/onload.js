@@ -587,6 +587,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		//document.getElementById( 'os-lines' )
 		//	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 		addListenerById( 'os-lines', 'click', HC.toggleLines );
+		addListenerById( 'annotate', 'click', HC.toggleAnnotate );
 
 		addListenerById( 'labels', 'click', HC.nextLabelState );
 		addListenerById(

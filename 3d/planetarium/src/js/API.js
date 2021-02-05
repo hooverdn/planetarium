@@ -89,9 +89,12 @@ class API {
 	static setHomePlanet( planetName, jaunt ) {
 
 		planetName = planetName || ssettings.get( 'location', 'planet' );
-		Bands.bands.setPlanet( planetName );
-		viewer.setHomePlanet( planetName, jaunt );
-		ssettings.set( 'location', 'planet', planetName );
+		if ( viewer.setHomePlanet( planetName, jaunt ) ) {
+
+			Bands.bands.setPlanet( planetName );
+			ssettings.set( 'location', 'planet', planetName );
+
+		}
 
 	}
 
@@ -146,6 +149,13 @@ class API {
 
 		let noRoll = ! ssettings.get( 'view', 'noroll' );
 		ssettings.set( 'view', 'noroll', noRoll, doCallbacks );
+
+	}
+
+	static toggleAnnotate( doCallbacks ) {
+
+		let annotation = ! ssettings.get( 'decoration', 'annotate' );
+		ssettings.set( 'decoration', 'annotate', annotation, doCallbacks );
 
 	}
 

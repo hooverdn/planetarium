@@ -191,6 +191,12 @@ class HtmlView {
 
 		} );
 
+		API.addSettingsListener( 'decoration', 'annotate', function ( value ) {
+
+			Thizz.setBoolean( 'decoration', 'annotate', value );
+
+		} );
+
 		API.addSettingsListener( 'view', 'tracking', Thizz.setTracking );
 
 		API.addSettingsListener( 'view', 'declination', function ( decl ) {
@@ -392,7 +398,7 @@ class HtmlView {
 	}
 	static setBoolean( section, item, value ) {
 
-		value = value || API.getSetting( section, item );
+		value = value === undefined ? API.getSetting( section, item ) : value;
 		var elem = document.getElementById( item );
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
@@ -411,6 +417,11 @@ class HtmlView {
 		case 'directions':
 			document.getElementById( 'directions' ).value =
 				value ? 'NESW On' : 'NESW Off';
+			break;
+
+		case 'annotate':
+			document.getElementById( 'annotate' ).value =
+				value ? 'Annotation On' : 'Annotation Off';
 			break;
 
 		}
@@ -708,6 +719,7 @@ class HtmlView {
 		Thizz.setValue( 'decoration', 'labels' );
 		Thizz.setValue( 'decoration', 'labelpalette' );
 		Thizz.setBoolean( 'decoration', 'directions' );
+		Thizz.setBoolean( 'decoration', 'annotate' );
 
 	}
 	static setViewValues() {

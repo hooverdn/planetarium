@@ -12,7 +12,7 @@ div.controls {
 	font-size: 20px;
     //z-index: 999;
     color: lightblue;
-    background-color: #101050; //#d8d8ff; //lightblue;
+    background-color: #080830; //#d8d8ff; //lightblue;
     //border: 1px solid royalblue;
     padding: 4px;
 	width: 100%;
@@ -25,6 +25,23 @@ div.controls {
 div.controls span {
     padding: 4px 16px;
     text-decoration: none;
+}
+
+div.annotation {
+	position: absolute;
+	border: none;
+	left: 0%;
+	width: auto;
+	height: auto;
+	bottom: 0;
+	color: white;
+	background-color: transparent;
+	z-index: 990;
+	pointer-events: none;
+	font: 60px "Lucida Grande", Helvetica, Arial, sans-serif;
+	padding-left: 1%;
+	padding-bottom: 1%;
+
 }
 
 .timetable td {
@@ -92,6 +109,7 @@ input[type=button] {
   color: #bbb;
   background-color: #30307f;
   padding: 2px 2px 2px 2px;
+  margin: 2px 2px;
   font-size: 20px;
   font-weight: normal;
   //cursor: pointer;
@@ -477,4 +495,10 @@ input[type=range]::-ms-thumb {
 
 ::-webkit-scrollbar {
     width: 0px;
+}
+
+.fade {
+
+	transition:opacity 1s ease-out 2s;
+
 }
