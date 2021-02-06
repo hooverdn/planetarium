@@ -95,6 +95,7 @@ let CameraControl = function ( viewer, renderer ) {
 		domElement.removeEventListener( 'touchstart', touchstart, { passive: false } );
 		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.removeEventListener( 'keydown', key, true );
 
 	};
 
@@ -112,8 +113,10 @@ let CameraControl = function ( viewer, renderer ) {
 		changeRoll = startNCoords.y < - 0.90;
 
 		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
-	    domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
-	    domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
+		domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
+		domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
+		domElement.removeEventListener( 'touchstart', touchstart, { passive: false } );
+		domElement.removeEventListener( 'keydown', key, true );
 		crossedBounds = false;
 		inHomePlanet = undefined;
 		mouseMoved = false;
@@ -149,6 +152,8 @@ let CameraControl = function ( viewer, renderer ) {
 
 			domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
 			domElement.addEventListener( 'touchend', touchend, { passive: false } );
+			domElement.removeEventListener( 'mousedown', mousedown, { passive: false } );
+			domElement.removeEventListener( 'keydown', key, true );
 			crossedBounds = false;
 			inHomePlanet = undefined;
 
@@ -404,6 +409,8 @@ let CameraControl = function ( viewer, renderer ) {
 		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 		domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
+		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
+		domElement.addEventListener( 'keydown', key, true );
 
 		if ( mouseMoved ) {
 
@@ -425,6 +432,8 @@ let CameraControl = function ( viewer, renderer ) {
 
 		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+		domElement.addEventListener( 'keydown', key, true );
 
 	}
 
@@ -466,6 +475,48 @@ let CameraControl = function ( viewer, renderer ) {
 
 	}
 
+	function key( keyEvent ) {
+
+		// This doesn't cause any roll, whether roll is on or not.
+
+		switch ( keyEvent.key ) {
+
+		case 'ArrowDown':
+			localQ.setFromAxisAngle( Utils.xaxis, - Math.PI / 180 );
+			break;
+
+		case 'ArrowUp':
+			localQ.setFromAxisAngle( Utils.xaxis, Math.PI / 180 );
+			break;
+
+		case 'ArrowLeft':
+			localQ.setFromAxisAngle( Utils.yaxis, Math.PI / 180 );
+			break;
+
+		case 'ArrowRight':
+			localQ.setFromAxisAngle( Utils.yaxis, - Math.PI / 180 );
+			break;
+
+		default:
+			return;
+
+		}
+
+		keyEvent.preventDefault();
+		keyEvent.stopPropagation();
+
+		// XXX: move this stuff into Viewer.
+		camera.quaternion.multiply( localQ );
+		camera.quaternion.normalize();
+
+		viewer.computePlanetToCameraQuaternion();
+
+		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+		viewer.updatePositionAndView();
+
+
+	}
+
 	function getAngleChange( currX, currY ) {
 
 		// we have camera helper *object* because we need to find its
@@ -504,9 +555,10 @@ let CameraControl = function ( viewer, renderer ) {
 		enabled = false;
 		domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 		domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
-		domElement.removeEventListener( 'mouseou', mouseup, { passive: false } );
+		domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
 		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+		domElement.removeEventListener( 'keydown', key, true );
 
 	};
 
@@ -520,6 +572,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
 		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
+		domElement.addEventListener( 'keydown', key, true );
 
 	};
 
