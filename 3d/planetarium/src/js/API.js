@@ -34,7 +34,7 @@ import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
-import { toggleControlPanel } from './planetarium.js';
+import { initialized, toggleControlPanel } from './planetarium.js';
 
 let devicePosition = undefined;
 let tmp = new Vector3();
@@ -266,11 +266,15 @@ class API {
 	static restoreDecorationDefaults() {
 
 		ssettings.restoreDefaults( 'decoration' );
-		Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
-		LabelManager.getLabelManager()
-			.setLabels( ssettings.get( 'decoration', 'labels' ) );
-		StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
-		viewer.setDirectionTextVisible();
+		if ( initialized ) {
+
+			Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+			LabelManager.getLabelManager()
+				.setLabels( ssettings.get( 'decoration', 'labels' ) );
+			StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
+			viewer.setDirectionTextVisible();
+
+		}
 
 	}
 	static restoreDefaults( section ) {
@@ -341,23 +345,27 @@ class API {
 	static restoreViewDefaults() {
 
 		ssettings.restoreDefaults( 'view', false );
-		viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' ),
-			ssettings.get( 'view', 'roll' )
-		);
+		if ( initialized ) {
 
-		Bands.bands.setZoom( ssettings.get( 'view', 'zoom' ) );
-		viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
-		// Wait for tracking to turn off in Viewer before setting view elements.
-		//setTimeout( function () {
+			viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
+			viewer.rotateDegrees(
+				ssettings.get( 'view', 'elevation' ),
+				ssettings.get( 'view', 'rotation' ),
+				ssettings.get( 'view', 'roll' )
+			);
 
-		let zoom = ssettings.get( 'view', 'zoom' );
-		time.setUpdateInterval( 5000 / zoom );
-		viewer.saveViewElements();
+			Bands.bands.setZoom( ssettings.get( 'view', 'zoom' ) );
+			viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+			// Wait for tracking to turn off in Viewer before setting view elements.
+			//setTimeout( function () {
 
-		//}, 250 ); // 100 ms is not enough
+			let zoom = ssettings.get( 'view', 'zoom' );
+			time.setUpdateInterval( 5000 / zoom );
+			viewer.saveViewElements();
+
+			//}, 250 ); // 100 ms is not enough
+
+		}
 
 	}
 	static isRealTime() {
@@ -468,8 +476,12 @@ class API {
 
 	static restoreTimeDefaults() {
 
-		API.realTime();
-		API.setLocalTime();
+		if ( initialized ) {
+
+			API.realTime();
+			API.setLocalTime();
+
+		}
 		ssettings.restoreDefaults( 'time' );
 
 	}
@@ -477,7 +489,8 @@ class API {
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		setTimeout( API.geolocate, 250 );
+		if ( initialized )
+			setTimeout( API.geolocate, 250 );
 
 	}
 

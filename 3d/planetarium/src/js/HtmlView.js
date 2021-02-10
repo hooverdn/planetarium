@@ -31,6 +31,7 @@ let isMobile = navigator && navigator.userAgent ?
 const roundToStepAsString = Utils.roundToStepAsString;
 
 const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
+const decimalsToWidth = { 0: '3.2em', 1: '4em', 2: '4em', 3: '4.6em', 4: '5.2em' };
 const datetime = new Date();
 
 // Table of visibility of moons.  Planets not in the table are always
@@ -102,6 +103,14 @@ class HtmlView {
 			Thizz.setValue( 'location', 'location-decimals', decimals );
 
 		} );
+
+		API.addSettingsListener( 'view', 'view-decimals', function ( decimals ) {
+
+			Thizz.setValue( 'view', 'view-decimals', decimals );
+
+		} );
+
+
 
 		// API.addSettingsListener( 'view', 'equMode', function( equMode ) {
 
@@ -235,13 +244,6 @@ class HtmlView {
 			Thizz.setPlanetOptionVisibility( undefined, val );
 
 		} );
-
-		API.addSettingsListener( 'view', 'view-decimals', function ( decimals ) {
-
-			Thizz.setValue( 'view', 'view-decimals', decimals );
-
-		} );
-
 
 		API.addSettingsListener( 'decoration', 'lines', function ( val ) {
 
@@ -649,17 +651,25 @@ class HtmlView {
 		if ( section === 'location' && item === 'location-decimals' ) {
 
 			let step = decimalsToStep[ value ];
+			let width = decimalsToWidth[ value ];
 			document.getElementById( 'latitude-range' ).step = step;
-			document.getElementById( 'latitude-number' ).step = step;
+			let latElement = document.getElementById( 'latitude-number' );
+			latElement.step = step;
+			latElement.style.width = width;
 			document.getElementById( 'longitude-range' ).step = step;
-			document.getElementById( 'longitude-number' ).step = step;
+			let longElement = document.getElementById( 'longitude-number' );
+			longElement.step = step;
+			longElement.style.width = width;
 			document.getElementById( 'altitude-range' ).step = step;
-			document.getElementById( 'altitude-number' ).step = step;
+			let altElement = document.getElementById( 'altitude-number' );
+			altElement.step = step;
+			altElement.style.width = width;
 
 		}
 		if ( section === 'view' && item === 'view-decimals' ) {
 
 			let step = decimalsToStep[ value ];
+			let width = decimalsToWidth[ value ];
 			// document.getElementById( 'elevation-range' ).step = step;
 			// document.getElementById( 'elevation-number' ).step = step;
 			// document.getElementById( 'rotation-range' ).step = step;
@@ -667,13 +677,21 @@ class HtmlView {
 			// document.getElementById( 'roll-range' ).step = step;
 			// document.getElementById( 'roll-number' ).step = step;
 			document.getElementById( 'declination-range' ).step = step;
-			document.getElementById( 'declination-number' ).step = step;
+			let declElement = document.getElementById( 'declination-number' );
+			declElement.step = step;
+			declElement.style.width = width;
 			document.getElementById( 'rt_ascension-range' ).step = step;
-			document.getElementById( 'rt_ascension-number' ).step = step;
+			let raElement = document.getElementById( 'rt_ascension-number' );
+			raElement.step = step;
+			raElement.style.width = width;
 			document.getElementById( 'bearing-range' ).step = step;
-			document.getElementById( 'bearing-number' ).step = step;
+			let bearingElement = document.getElementById( 'bearing-number' );
+			bearingElement.step = step;
+			bearingElement.style.width = width;
 			document.getElementById( 'zoom-range' ).step = step;
-			document.getElementById( 'zoom-number' ).step = step;
+			let zoomElement = document.getElementById( 'zoom-number' );
+			zoomElement.step = step;
+			zoomElement.style.width = width;
 
 		}
 

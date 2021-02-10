@@ -1,6 +1,6 @@
 <!--
 (MIT License)
-Copyright © 2017-2019  Douglas N. Hoover
+Copyright © 2017-2021  Douglas N. Hoover
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -82,29 +82,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
   </div>
 
-  <div id="warning" class="controls" style="width: 50%; padding: 2ex 1em; margin: 2% 25%; display: none">
+  <div id="warning" class="controls"
+	   style="width: 50%; padding: 2ex 1em; margin: 10% 25%; display: none;">
 	I must ask you to use the Dogulean Planetarium at your own risk.
-	<ul>
-	  <li style="margin: 1ex 0">If ever you think it is causing problems, try closing the browser tab.
-	  <li style="margin: 1ex 0">If that doesn't seem to fix things try restarting your browser.
-	  <li style="margin: 1ex 0">If <i>that</i> doesn't fix things either, then either your browser
-		isn't cleaning up after itself properly, or you may have
-		some other program that is heavily using either CPU or
-		graphics processor.  Try rebooting your computer if you can't
-		think of anything to do.
-	</ul>
+
+	<p>Please bear in mind these things.
+	  <ul>
+		<li style="margin: 1ex 0">The Planetarium uses a lot of
+		  graphics memory.  Don't run another graphics-intensive page or
+		  program at the same time.
+		<li style="margin: 1ex 0">The Planetarium can use a lot of computing
+		  power, depending on settings, especially high Zoom or Time Rate.
+		  Try resetting default settings if you have a problem.
+		<li style="margin: 1ex 0">Whenever the planetarium starts, you will
+		  have an opportunity to reset default settings or to just leave the page.
+		<li style="margin: 1ex 0">Or you could restart your browser or, if worst
+		  comes to worst, restart your computer.
+		<li style="margin: 1ex 0">If that doesn't help, then thank you for
+		  looking at the Planetarium.
+	  </ul>
 
 	<p>
 	  <div style="float: left">
-		<input type="button" id="back" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
+		<input type="button" id="back2" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
+	  </div>
+	  <div style="float: left">
+		<input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%">
 	  </div>
 	  <div style="float: right">
 		<input type="button" id="continue" value="I agree, continue to the Planetarium" style="padding: .5ex .5em">
-		<p>
+		<p id="warningCheckbox" style="display: none">
 		  <label class="custom_checkbox">
 			<input type="checkbox" id="warningRead">
 			<span class="custom_checkmark" style="border: 1px solid #777;padding: 0"></span>
-			Don't show this message again.
+			Continue automatically from now on.
 		  </label>
 	  </div>
 	</p>
@@ -188,7 +199,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
       </td>
       <td>
-        <input type="number" class="d5" id="altitude-number"
+        <input type="number" class="locationnum" id="altitude-number"
 			   min="1" max="100000" step=".1" tabindex="1">
 	  </td>
 	</tr>
@@ -205,7 +216,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
       </td>
       <td>
-        <input type="number" class="d5" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
+        <input type="number" class="locationnum" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
                >
       </td>
     </tr>
@@ -217,7 +228,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
       </td>
       <td>
-        <input type="number" class="d5" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
+        <input type="number" class="locationnum" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
       </td>
     </tr>
 	<tr>
@@ -295,7 +306,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
         </tr>
 		-->
-        <tr id="ra-row">
+        <tr id="ra-row" title="Sky longitude of center of screen.">
           <td>
             RA
           </td>
@@ -304,11 +315,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="rt_ascension-number" min="0" max="360" step=".1"
+            <input type="number" class="viewnum" id="rt_ascension-number" min="0" max="360" step=".1"
 				   tabindex="1">
           </td>
         </tr>
-		<tr id="decl-row">
+		<tr id="decl-row" title="Sky latitude of center of screen.">
           <td>
             Decl.
           </td>
@@ -317,20 +328,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				    tabindex="-1">
 		  </td>
           <td>
-            <input type="number" class="d5" id="declination-number" min="-90" max="90" step=".1"
+            <input type="number" class="viewnum" id="declination-number" min="-90" max="90" step=".1"
                    tabindex="1">
           </td>
         </tr>
-        <tr id="bearing-row">
+        <tr id="bearing-row" title="Angle of &quot;up&quot; to home planet's &quot;north&quot;.">
           <td>
-            Roll
+            Bearing
           </td>
           <td>
             <input type="range" id="bearing-range" min="-180" max="180" step=".1"
 				   tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="bearing-number" min="-180" max="180" step=".1"
+            <input type="number" class="viewnum" id="bearing-number" min="-180" max="180" step=".1"
 				   tabindex="1">
           </td>
         </tr>
@@ -342,7 +353,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="range" id="zoom-range" min="0" max="5" step=".01" tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="zoom-number"
+            <input type="number" class="viewnum" id="zoom-number"
 				   min="1", max="100000" step=".1" tabindex="1">
           </td>
         </tr>
@@ -676,16 +687,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div id="options" class="control">
 	  <table class="nonoption">
         <tr>
-          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
-			<input type="button" id="directions" value="NESW On" tabindex="1">
-          </td>
-          <td title="Use equally spaced colors or an alternate palette.">
-			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
-		  </td>
 		</tr>
-		<tr id="location-decimals-row">
-		  <td colspan="2" title="Number of decimal places in Latitude, Longitude, and Altitude.">
-			Location Decimals&nbsp;
+		<tr id="location-decimals-row"
+			title="Number of decimal places in Latitude, Longitude, and Altitude.">
+		  <td>
+			Location Decimals
+		  </td>
+		  <td>
 			<select class="cpselect" id="location-decimals" tabindex="1">
 			  <option value="0">0
 			  <option value="1">1
@@ -695,10 +703,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</select>
 		  </td>
 		</tr>
-		<tr id="view-decimals-row">
-		  <td colspan="2"
-			  title="Number of decimal places in Latitude, Longitude, and Altitude.">
-			View Decimals&nbsp;
+		<tr id="view-decimals-row"
+			title="Number of decimal places in Latitude, Longitude, and Altitude.">
+		  <td>
+			View Decimals
+		  </td>
+		  <td>
 			<select class="cpselect" id="view-decimals" tabindex="1">
 			  <option value="0">0
 			  <option value="1">1
@@ -709,8 +719,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
 		<tr>
+          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
+			<input type="button" id="directions" value="NESW On" tabindex="1">
+          </td>
 		  <td title="Whether to show actions at lower left of main screen.">
 			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
+		  </td>
+		</tr>
+		<tr>
+          <td colspan="2" title="Use equally spaced colors or an alternate palette.">
+			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
 		  </td>
 		</tr>
 		<tr>
@@ -721,7 +739,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
 </td>
-<td style="padding: 0px; margin: 0px; width: auto; height: 100%">
+<td style="padding: 0px; margin: 0px; width: auto; height: 100%;">
 		<!-- Div which will hold the renderer output -->
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none; position: relative;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"

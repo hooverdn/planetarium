@@ -106,6 +106,7 @@ let tolerance;
 
 let controls = null;
 let toggleControlPanel = undefined;
+let initialized = false;
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
@@ -118,6 +119,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 	DecoratedPlanet.loadTextures( function () {
 
 		init2( window );
+		initialized = true;
 
 	} );
 
@@ -1177,6 +1179,7 @@ export {
 	controls,
 	disableMouseEvents,
 	getPositionInSolarSystem,
+	initialized,
 	toggleControlPanel,
 };
 export {

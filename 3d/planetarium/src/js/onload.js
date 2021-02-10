@@ -12,45 +12,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	let HC = HtmlController;
 
-	function allowDrop( ev ) {
-
-		ev.preventDefault();
-
-	}
-
-	function drag( ev ) {
-
-		let left = ev.target.style.left;
-		let top = ev.target.style.top;
-		// units have to be px
-		left = left ? left.substr( 0, left.length - 2 ) : 0;
-		top = top ? top.substr( 0, top.length - 2 ) : 0;
-		let dispX = ev.clientX - left;
-		let dispY = ev.clientY - top;
-		ev.dataTransfer.setData(
-			'text', ev.target.id + ',' + dispX + ',' + dispY
-		);
-
-	}
-
-	function drop( ev ) {
-
-		ev.preventDefault();
-		let text = ev.dataTransfer.getData( 'text' );
-		if ( text ) {
-
-			// control panel being dropped
-			let vals = text.split( ',' );
-			// are "units" always 2 chars?
-			//let data = ev.dataTransfer.getData("text");
-			let dragged = document.getElementById( vals[ 0 ] );
-			dragged.style.left = ( ev.clientX - vals[ 1 ] ) + 'px';
-			dragged.style.top = ( ev.clientY - vals[ 2 ] ) + 'px';
-
-		}
-
-	}
-
 	let isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
 	let isAndroid = !! navigator.userAgent && navigator.userAgent.indexOf( 'Android' ) >= 0;
 	let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
@@ -67,6 +28,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		if ( element !== null ) {
 
 			element.addEventListener( eventType, handler, { passive: false } );
+
+		} else {
+
+			console.error( 'No element with id', id );
 
 		}
 
@@ -86,29 +51,29 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	// Prevent drag on onscreen controls from changing view direction.
-	function preventDragAllowSelect( ev ) {
+	// // Prevent drag on onscreen controls from changing view direction.
+	// function preventDragAllowSelect( ev ) {
 
-		if ( ev.buttons && ( ev.buttons & 1 ) ) {
+	// 	if ( ev.buttons && ( ev.buttons & 1 ) ) {
 
-			// Default is to select text, so allow that.
-			//ev.preventDefault();
-			ev.stopPropagation();
+	// 		// Default is to select text, so allow that.
+	// 		//ev.preventDefault();
+	// 		ev.stopPropagation();
 
-		}
+	// 	}
 
-	}
+	// }
 
-	function preventDrag( ev ) {
+	// function preventDrag( ev ) {
 
-		if ( ev.buttons && ( ev.buttons & 1 ) ) {
+	// 	if ( ev.buttons && ( ev.buttons & 1 ) ) {
 
-			ev.preventDefault();
-			ev.stopPropagation();
+	// 		ev.preventDefault();
+	// 		ev.stopPropagation();
 
-		}
+	// 	}
 
-	}
+	// }
 
 	function blurTarget( ev ) {
 
@@ -142,31 +107,52 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
-		if ( ! localStorage.getItem( 'warningRead' ) ) {
+		let warningRead = localStorage.getItem( 'warningRead' );
+		let warning = document.getElementById( 'warning' );
+		let continueElem = document.getElementById( 'continue' );
+		if ( warningRead ) continueElem.value = 'Continue to Planetarium';
+		warning.style.display = 'block';
+		if ( ! warningRead ) {
 
-			let warning = document.getElementById( 'warning' );
-			warning.style.display = 'block';
-			addListenerById( 'back2', function () {
+			let warningCheckbox = document.getElementById( 'warningCheckbox' );
+			warningCheckbox.style.display = '';
 
-				history.back();
+		}
+		addListenerById( 'back2', 'click', function () {
 
-			} );
-			addListenerById( 'continue', 'click', function () {
+			history.back();
 
+		} );
+		addListenerById( 'resetDefaults', 'click', HC.restoreAllDefaults );
+		let timeout = undefined;
+		continueElem.addEventListener( 'click', function () {
+
+			warning.style.display = 'none';
+			let checked = document.getElementById( 'warningRead' ).checked;
+			if ( checked ) {
+
+				localStorage.setItem( 'warningRead', true );
+
+			}
+			if ( timeout != undefined ) {
+
+				window.clearTimeout( timeout );
+				timeout = undefined;
+
+			}
+			doOnload();
+
+		}, true );
+		if ( warningRead ) {
+
+			continueElem.value = 'Continue to Planetarium';
+			timeout = window.setTimeout( function () {
+
+				timeout = undefined;
 				warning.style.display = 'none';
-				let checked = document.getElementById( 'warningRead' ).checked;
-				if ( checked ) {
-
-					localStorage.setItem( 'warningRead', true );
-
-				}
 				doOnload();
 
-			} );
-
-		} else {
-
-			doOnload();
+			}, 4000 );
 
 		}
 
@@ -174,39 +160,19 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	function doOnload() {
 
+		let idx = location.href.indexOf( '?' );
+		if ( idx >= 0 && location.href.substring( idx + 1 ) === 'reset' ) {
+
+			HC.restoreAllDefaults();
+
+		}
 
 		addListenerById( 'reload', 'click', function () {
 
 			location.reload();
 
 		} );
-
 		HtmlView.init();
-
-		// places where drop is allowed
-		addListenerById( 'WebGL-output', 'drop', drop );
-		addListenerById( 'WebGL-output', 'dragover', allowDrop );
-		addListenerById( 'controls', 'drop', drop );
-		addListenerById( 'controls', 'dragover', allowDrop );
-		// addListenerById( 'os-time', 'drop', drop );
-		// addListenerById( 'os-controls', 'drop', drop );
-		// addListenerById( 'os-planets', 'drop', drop );
-		// addListenerById( 'os-equ-pos', 'drop', drop );
-		// addListenerById( 'os-time', 'dragover', allowDrop );
-		// addListenerById( 'os-controls', 'dragover', allowDrop );
-		// addListenerById( 'os-planets', 'dragover', allowDrop );
-		// addListenerById( 'os-equ-pos', 'dragover', allowDrop );
-
-		// addListenerById( 'os-time', 'mousemove', preventDragAllowSelect );
-		// addListenerById( 'os-controls', 'mousemove', preventDrag );
-		// addListenerById( 'os-planets', 'mousemove', preventDrag );
-		// addListenerById( 'os-equ-pos', 'mousemove', preventDrag );
-
-		// What can be dragged - the whole of controls, but not what is
-		// inside it, as then we couldn't use the sliders.
-		addListenerById( 'controls', 'dragstart', drag );
-		addListenerById(
-			'controls-inner', 'dragstart', ev => ev.preventDefault() );
 
 		addListenerById(
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
@@ -603,8 +569,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateDirectionMarkers( 'decoration', 'directions' )
 		);
 
-		addListenerById( 'restoreDecorationDefaults', 'click',
-						 HC.restoreDecorationDefaults );
+		//addListenerById( 'restoreDecorationDefaults', 'click',
+		//				 HC.restoreDecorationDefaults );
 		addListenerById( 'dismiss', 'click',
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
