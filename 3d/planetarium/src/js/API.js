@@ -34,6 +34,7 @@ import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
+import { toggleControlPanel } from './planetarium.js';
 
 let devicePosition = undefined;
 let tmp = new Vector3();
@@ -636,6 +637,12 @@ class API {
 	static importSettings( settingsText ) {
 
 		return SettingsXfer.importSettings( ssettings, settingsText );
+
+	}
+
+	static toggleControlPanel() {
+
+		toggleControlPanel();
 
 	}
 

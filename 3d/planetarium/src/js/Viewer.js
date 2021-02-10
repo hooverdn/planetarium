@@ -781,7 +781,7 @@ class Viewer {
 
 		visible =
 			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
-		this.cameraInnerGroup.visible = visible && this.altitude < 1.1;
+		this.cameraInnerGroup.visible = visible && this.altitude <= 1.01;
 		ssettings.set( 'decoration', 'directions', visible );
 
 	}
@@ -1425,46 +1425,6 @@ Viewer.prototype.isPlanetVisible = function () {
 		}
 
 		return ! ( tooSmall || tooClose );
-
-	};
-
-}();
-
-/**
- *  Change camera view so that world points p1 and p2 appear
- *  to be reflected in the horizontal midline of the screen.
- *
- *  Camera world matrix must be up to date!!!;
- */
-Viewer.prototype.reflectInMidline = function () {
-
-	const u1 = new Vector3();
-	const u2 = new Vector3();
-	const n = new Vector3();
-	const intersection = new Vector3();
-	const q = new Quaternion();
-
-	return function ( p1, p2 ) {
-
-		u1.copy( p1 );
-		u2.copy( p2 );
-		this.camera.worldToLocal( u1 );
-		this.camera.worldToLocal( u2 );
-
-		//u1.normalize();
-		//u2.normalize();
-		n.crossVectors( u1, u2 ); //.normalize();
-		if ( n.lengthSq() < 0.0000000001 ) return;
-		n.normalize();
-
-		intersection.x = Math.sqrt( n.z * n.z / ( n.x * n.x + n.z * n.z ) );
-		intersection.y = 0;
-		intersection.z = - n.x * intersection.x / n.z;
-
-		const angle = Geometry.signedAngle( n, Utils.yaxis, intersection );
-		q.setFromAxisAngle( intersection, 2 * angle );
-
-		this.camera.quaternion.multiply( q );
 
 	};
 

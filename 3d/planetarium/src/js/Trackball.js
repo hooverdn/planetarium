@@ -37,6 +37,7 @@ import {
 import DecoratedPlanet from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
+import Annotation from './Annotation.js';
 
 
 class Trackball {
@@ -183,7 +184,18 @@ class Trackball {
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
 		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
+		//domElement.addEventListener( 'click', dropEvent, { passive: false } );
 
+		// function dropEvent( event ) {
+
+		// 	const point = getIntersectionPoint( event.clientX, event.clientY, start );
+
+		// 	if ( point === undefined ) return;
+
+		// 	event.stopPropagation();
+		// 	self.controls.disable();
+
+		// }
 
 		/*
 		 *  Listeners to make trackball control viewer camera.
@@ -231,6 +243,7 @@ class Trackball {
 			event.preventDefault();
 			event.stopPropagation();
 
+			Annotation.annotate( 'Left mouse drag', 'quickfade' );
 			const point = getIntersectionPoint( event.clientX, event.clientY, end );
 			if ( point === undefined ) {
 

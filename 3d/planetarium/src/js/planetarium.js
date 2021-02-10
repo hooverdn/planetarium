@@ -46,11 +46,13 @@ import Script from './Script.js';
 //import Script from './ScriptLazy.js';
 import TitlePage from './TitlePage.js';
 import Trackball from './Trackball.js';
+import Annotation from './Annotation.js';
 
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	getPositionInSolarSystem,
 	j2000obliquity,
+	moons,
 	planets,
 	planetMeshes,
 	solarSystem,
@@ -103,6 +105,7 @@ let tolerance;
 // }
 
 let controls = null;
+let toggleControlPanel = undefined;
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
@@ -144,6 +147,7 @@ function init2( window ) {
 		antialias: true,
 		logarithmicDepthBuffer: true
 	} );
+	renderer.debug.checkShaderErrors = false;
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.outputEncoding = GammaEncoding;
@@ -227,6 +231,7 @@ function init2( window ) {
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
+	viewer.setDirectionTextVisible();
 	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
@@ -256,19 +261,6 @@ function init2( window ) {
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
 		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
-
-	// } else {
-
-	// 	webglDiv.addEventListener( 'click', function ( ev ) {
-
-	// 		if ( isInControlElem( ev.clientX, ev.clientY ) ) {
-
-	// 			ev.stopPropagation();
-	// 			ev.preventDefault();
-
-	// 		}
-
-	// 	}, options1 );
 
 	}
 
@@ -486,6 +478,11 @@ function init2( window ) {
 
 				if ( jauntTimeout !== undefined ) {
 
+					Annotation.annotate(
+						'Left-click &ndash; jaunt from ' +
+							DecoratedPlanet.homePlanet.name + ' to ' +
+							( planets[ planetName ] || moons[ planetName ] ).name + '.'
+					);
 					jauntTimeout = undefined;
 					API.setHomePlanet( planetName, true );
 
@@ -503,8 +500,6 @@ function init2( window ) {
 		// event.buttons is 1 with no buttons down except when
 		// crossing into the window.
 		if ( event.buttons !== 0 && event.buttons !== 1 ) return;
-		// if ( isInControlElem( event.clientX, event.clientY ) )
-		// 	return;
 
 		showInfo( event.clientX, event.clientY );
 
@@ -818,11 +813,12 @@ function init2( window ) {
 		event.preventDefault();
 		event.stopPropagation();
 
+		Annotation.annotate( 'Left double-click', 'quickfade' );
 		labelManager.nextDisplayMode();
 
 	}
 
-	function toggleControlPanel() {
+	toggleControlPanel = function () {
 
 		if ( controlpanelDiv.style.display === 'none' ) {
 
@@ -835,13 +831,14 @@ function init2( window ) {
 		}
 		onWindowResize();
 
-	}
+	};
 
 	function onDocumentContextEvent( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
 
+		Annotation.annotate( 'Right-click' );
 		toggleControlPanel();
 
 	}
@@ -855,6 +852,7 @@ function init2( window ) {
 			ev.preventDefault();
 			ev.stopPropagation();
 
+			Annotation.annotate( 'Escape key' );
 			toggleControlPanel();
 			break;
 
@@ -878,19 +876,12 @@ function init2( window ) {
 
 	function onDocumentTouchStart( ev ) {
 
-		if ( ctxTimeoutId !== undefined ) {
+		if ( jauntTimeout !== undefined ) {
 
-			window.clearTimeout( ctxTimeoutId );
-			ctxTimeoutId = undefined;
-
-		}
-		if ( infoTimeoutId !== undefined ) {
-
-			window.clearTimeout( infoTimeoutId );
-			infoTimeoutId = undefined;
+			window.clearTimeout( jauntTimeout );
+			jauntTimeout = undefined;
 
 		}
-
 
 		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 
@@ -900,34 +891,42 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			// if ( isInControlElem( pageX, pageY ) )
-			// 	return;
-
 			ev.preventDefault();
 			downX = pageX;
 			downY = pageY;
 
-			ctxTimeoutId = window.setTimeout( function () {
+			let planetName = getPlanetAtPointer( pageX, pageY );
 
-				ctxTimeoutId = undefined;
-				toggleControlPanel();
+			if ( planetName ) {
 
-			}, 700 );
-			infoTimeoutId = window.setTimeout( function () {
+				jauntTimeout = window.setTimeout( function () {
 
-				infoTimeoutId = undefined;
-				showInfo( pageX, pageY );
-				setTimeout( function () {
+					jauntTimeout = undefined;
+					Annotation.annotate(
+						'Long touch &ndash; jaunt from ' +
+							DecoratedPlanet.homePlanet.name + ' to ' +
+							( planets[ planetName ] || moons[ planetName ] ).name + '.'
+					);
+					API.setHomePlanet( planetName, true );
 
-					let msg = document.getElementById( 'msg' );
-					msg.style.opacity = 0;
-					msg.style.display = 'none';
-					//msg.innerHTML = '';
+				}, 700 );
 
-				}, 3000 );
+			}
 
-			}, 400 );
+			showInfo( pageX, pageY );
+			setTimeout( function () {
 
+				let msg = document.getElementById( 'msg' );
+				msg.style.opacity = 0;
+				msg.style.display = 'none';
+				//msg.innerHTML = '';
+
+			}, 3000 );
+			break;
+
+		case 3:
+			Annotation.annotate( 'Three-finger touch' );
+			toggleControlPanel();
 			break;
 
 		default:
@@ -951,17 +950,10 @@ function init2( window ) {
 			if ( Math.abs( downX - pageX ) > 20 ||
 				 Math.abs( downY - pageY ) > 20 ) {
 
-				if ( ctxTimeoutId !== undefined ) {
+				if ( jauntTimeout !== undefined ) {
 
-					window.clearTimeout( ctxTimeoutId );
-					ctxTimeoutId = undefined;
-
-				}
-
-				if ( infoTimeoutId !== undefined ) {
-
-					window.clearTimeout( infoTimeoutId );
-					infoTimeoutId = undefined;
+					window.clearTimeout( jauntTimeout );
+					jauntTimeout = undefined;
 
 				}
 
@@ -970,30 +962,20 @@ function init2( window ) {
 
 		case 2:
 			ev.preventDefault();
-			if ( ctxTimeoutId !== undefined ) {
+			if ( jauntTimeout !== undefined ) {
 
-				window.clearTimeout( ctxTimeoutId );
-				ctxTimeoutId = undefined;
+				window.clearTimeout( jauntTimeout );
+				jauntTimeout = undefined;
 
 			}
-
-			// if ( isInControlElem( pageX, pageY ) )
-			// 	return;
 			break;
 
 		default:
 			ev.preventDefault();
-			if ( ctxTimeoutId !== undefined ) {
+			if ( jauntTimeout !== undefined ) {
 
-				window.clearTimeout( ctxTimeoutId );
-				ctxTimeoutId = undefined;
-
-			}
-
-			if ( infoTimeoutId !== undefined ) {
-
-				window.clearTimeout( infoTimeoutId );
-				infoTimeoutId = undefined;
+				window.clearTimeout( jauntTimeout );
+				jauntTimeout = undefined;
 
 			}
 
@@ -1002,32 +984,31 @@ function init2( window ) {
 	}
 
 	let lastTouch = 0;
-	let ctxTimeoutId = undefined;
-	let infoTimeoutId = undefined;
 	function onDocumentTouchEnd( ev ) {
 
-		if ( ctxTimeoutId !== undefined ) {
+		if ( jauntTimeout !== undefined ) {
 
-			window.clearTimeout( ctxTimeoutId );
-			ctxTimeoutId = undefined;
+			window.clearTimeout( jauntTimeout );
+			jauntTimeout = undefined;
 
 		}
 
 		let touches = ev.changedTouches;
-		//  ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
-		// if ( isInControlElem( pageX, pageY ) )
-		// 	return;
 
 		ev.preventDefault();
 
 		switch ( touches.length ) {
 
 		case 1:
-			if ( Date.now() - lastTouch < 500 ) {
+			if ( Date.now() - lastTouch > 50 && Date.now() - lastTouch < 500 ) {
 
 				lastTouch = 0;
+				let dist =
+					( downX - pageX ) * ( downX - pageX ) +
+					( downY - pageY ) * ( downY - pageY );
+				if ( dist < 25 ) Annotation.annotate( 'Double-touch' );
 				mouseUp( ev, pageX, pageY );
 
 			} else {
@@ -1196,6 +1177,7 @@ export {
 	controls,
 	disableMouseEvents,
 	getPositionInSolarSystem,
+	toggleControlPanel,
 };
 export {
 	setTrueNorth,

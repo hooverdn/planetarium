@@ -629,30 +629,31 @@ class HtmlController {
 		// XXX: Problem here: restoreGeneralDefaults and
 		// restoreViewDefaults both trigger callbacks from setting
 		// viewer values.  Those from restoreGeneralDefaults have the
-		// wrong values and are executed after restoreViewerDefaults.
+		// wrong values and are executed after restoreViewDefaults.
 		// The longer timeout below plus saveViewElements with Euler
 		// values seems to fix things, but is a hack.
 		// Need to straighten out the callbacks.
 
 		// wait for home planet callback to be processed by Viewer
 		// before geolocating.
-		setTimeout( function () {
+		//setTimeout( function () {
 
-			Thizz.restoreTimeDefaults();
-			Thizz.restoreLocationDefaults();
-			setTimeout( Thizz.restoreViewDefaults, 150 );
+		Thizz.restoreTimeDefaults();
+		Thizz.restoreLocationDefaults();
+		setTimeout( Thizz.restoreViewDefaults, 150 );
+		//Thizz.restoreViewDefaults();
 
-			Thizz.restoreStarDefaults();
-			Thizz.restorePlanetDefaults();
-			Thizz.restoreDecorationDefaults();
+		Thizz.restoreStarDefaults();
+		Thizz.restorePlanetDefaults();
+		Thizz.restoreDecorationDefaults();
 
-		}, 500 );
+		//}, 500 );
 
 	}
 
 	static dismissContextMenu() {
 
-		if ( document ) document.getElementById( 'controls' ).style.display = 'none';
+		API.toggleControlPanel();
 
 	}
 

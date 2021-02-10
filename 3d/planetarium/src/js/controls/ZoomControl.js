@@ -46,6 +46,7 @@ import {
 import { ssettings } from '../SSettings.js';
 import Utils from '../Utils.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
+import Annotation from '../Annotation.js';
 
 
 let ZoomControl = function ( viewer, domElement ) {
@@ -268,7 +269,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		event.preventDefault();
 		event.stopPropagation();
-
+		Annotation.annotate( 'Mouse wheel-pressed drag', 'quickfade' );
 		handleMouseMoveZoom( event );
 
 	}
@@ -297,6 +298,10 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		event.preventDefault();
 		event.stopPropagation();
+		Annotation.annotate(
+			'Mouse wheel turn ' + ( event.deltaY < 0 ? 'forward' : 'back' ),
+			'quickfade'
+		);
 
 		Utils.dropOldEvents( handleMouseWheel, 500 )( event );
 
@@ -341,6 +346,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		case 2:
 			event.preventDefault();
 			event.stopPropagation();
+			Annotation.annotate( 'Two-finger pinch', 'quickfade' );
 			handleTouchMoveZoom( event );
 			break;
 

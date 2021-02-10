@@ -42,24 +42,9 @@ import {
 import Utils from '../Utils.js';
 import { ssettings } from '../SSettings.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
-
+import Annotation from '../Annotation.js';
 
 let mouseMoved = false;
-
-//var document;
-let controlsElem = document ? document.getElementById( 'controls' ) : null;
-function inControlsElem( pageX, pageY ) {
-
-	if ( ! controlsElem ) return false;
-
-	let domRect = controlsElem.getBoundingClientRect();
-	let left = domRect.x || domRect.left;
-	let top = domRect.y || domRect.top;
-
-	return left <= pageX && pageX <= left + domRect.width &&
-        top <= pageY && pageY <= top + domRect.height;
-
-}
 
 let CameraControl = function ( viewer, renderer ) {
 
@@ -130,10 +115,6 @@ let CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
-
-			if ( inControlsElem( event.touches[ 0 ].clientX,
-								 event.touches[ 0 ].clientY ) )
-				return;
 
 			let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 			if ( spaceTravel ) {
@@ -424,10 +405,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 	function touchend( event ) {
 
-		if ( inControlsElem( event.changedTouches[ 0 ].clientX,
-							 event.changedTouches[ 0 ].clientY ) )
-			return;
-
 		if ( enabled === false ) return;
 
 		domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
@@ -442,6 +419,7 @@ let CameraControl = function ( viewer, renderer ) {
 		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
+		Annotation.annotate( 'Left mouse drag', 'quickfade' );
 		event.preventDefault();
 		event.stopPropagation();
 
@@ -459,10 +437,8 @@ let CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
-			if ( inControlsElem( event.touches[ 0 ].clientX,
-								 event.touches[ 0 ].clientY ) )
-				return;
 			event.preventDefault();
+			Annotation.annotate( 'One-finger drag', 'quickfade' );
 
 			if ( ! crossedBounds )
 				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );

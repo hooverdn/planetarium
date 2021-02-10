@@ -4,6 +4,7 @@ import { ssettings } from './SSettings.js';
 
 let _element = undefined;
 let _timeoutId = undefined;
+let _fadeClass = undefined;
 
 class Annotation {
 
@@ -27,18 +28,82 @@ class Annotation {
 
 	}
 
-	static error( str ) {
+	static error( str, fadeClass ) {
 
 		let element = Annotation.element;
 		if ( element === null ) return;
 
-		element.classList.remove( 'fade' );
+		if ( _timeoutId ) {
+
+			window.clearTimeout( _timeoutId );
+			_timeoutId = undefined;
+
+		}
+		if ( _fadeClass ) {
+
+			element.classList.remove( _fadeClass );
+			_fadeClass = undefined;
+
+		}
 		element.innerHTML = str;
 		element.style.display = '';
 		element.style.opacity = 1;
 		_timeoutId = window.setTimeout( function () {
 
+			if ( _timeoutId !== undefined ) {
+
+				_timeoutId = undefined;
+				_fadeClass = fadeClass || 'fade';
+				element.classList.add( _fadeClass );
+				element.style.opacity = 0;
+
+			}
+
+		}, 1 );
+
+	}
+
+	static init() {
+
+		if ( ssettings.get( 'decoration', 'annotate' ) ) {
+
+			if ( _timeoutId ) {
+
+				window.clearTimeout( _timeoutId );
+				_timeoutId = undefined;
+
+			}
+			element.classList.remove( 'fade' );
+			let element = Annotation.element;
+			if ( element === null ) return;
+
+			element.classList.remove( 'fade' );
+			element.style.display = '';
+			element.style.opacity = 1;
+
+		}
+
+	}
+
+	static append( str ) {
+
+		if ( ssettings.get( 'decoration', 'annotate' ) ) {
+
+			let element = Annotation.element;
+			if ( element === null ) return;
+
+			element.innerHTML += str;
+
+		}
+
+	}
+
+	static fade() {
+
+		_timeoutId = window.setTimeout( function () {
+
 			_timeoutId = undefined;
+			let element = Annotation.element;
 			element.classList.add( 'fade' );
 			element.style.opacity = 0;
 
@@ -46,11 +111,11 @@ class Annotation {
 
 	}
 
-	static annotate( str ) {
+	static annotate( str, fadeClass ) {
 
 		if ( ssettings.get( 'decoration', 'annotate' ) ) {
 
-			Annotation.error( str );
+			Annotation.error( str, fadeClass );
 
 		}
 

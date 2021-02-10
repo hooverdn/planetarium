@@ -34,11 +34,11 @@ div.annotation {
 	width: auto;
 	height: auto;
 	bottom: 0;
-	color: white;
+	color: #8ff;
 	background-color: transparent;
 	z-index: 990;
 	pointer-events: none;
-	font: 60px "Lucida Grande", Helvetica, Arial, sans-serif;
+	font: 40px "Lucida Grande", Helvetica, Arial, sans-serif;
 	padding-left: 1%;
 	padding-bottom: 1%;
 
@@ -69,7 +69,7 @@ div.controls .heading {
 .accordion {
     padding: 4px 16px;
     display: block;
-    color: #eee;
+    color: #3f3;
     transition: 0.2s;
     cursor: pointer;
 }
@@ -98,7 +98,7 @@ input.option, input.nonoption {
   padding: 0px;
   font-size: 20px;
   font-weight: normal;
-  cursor: pointer;  
+  cursor: pointer;
 }
 
 input[type=button] {
@@ -106,7 +106,7 @@ input[type=button] {
   //margin: 6px;
   width: auto;
   border: 1px solid #444;
-  color: #bbb;
+  color: #ff0;
   background-color: #30307f;
   padding: 2px 2px 2px 2px;
   margin: 2px 2px;
@@ -130,7 +130,7 @@ input[type=button]:active {
 .cpselect {
     margin: 2px 4px 2px auto;
     border: none;
-    color: #abc;
+    color: #ff0;
     background-color: #38307f;
     font-size: 20px;
     -webkit-border-radius: 5px;
@@ -145,8 +145,8 @@ input[type=button]:active {
 input[type="number"] {
     -moz-appearance: textfield;
 	font-size: 20px;
-	color: #ccc;
-	background-color: #50509f;
+	color: #cf0;
+	background-color: #30307f;
     text-align: right;
 }
 
@@ -176,6 +176,15 @@ input[type="number"].d5 {
 	padding-right: 0.25em;
 }
 
+.viewnum  {
+    width: 4em;
+	padding-right: 0.25em;
+}
+
+.locationnum  {
+    width: 4em;
+	padding-right: 0.25em;
+}
 
 // sliders
 input[type=range] {
@@ -283,62 +292,9 @@ input[type=range]::-ms-thumb {
     background: #6060ff;
     cursor: pointer;
 }
-
-.onscreen_controls {
-	color: #777;
-	background-color: rgba(0,0,0,0);
-	font-size: 24px;
-    z-index: 500;
-	height: auto;
-	position: absolute;
-	width: auto;
-	display: none;
-}
-
-.onscreen_controls2 {
-	color: #777;
-	background-color: rgba(0,0,0);
-	font-size: 24px;
-    z-index: 500;
-	//height: auto;
-	position: absolute;
-	//width: auto;
-	//display: none;
-}
-
-.onscreen_controls input[type=number] {
-	font-size: 24px;
-	color: #777;
-	background-color: rgba(11,11,11, 0.6);
-	border: 1px solid #777;
-	margin: .2ex 0px .2ex 0px;
-}
-.onscreen_controls input[type=number]:hover {
-	color: #aaa;
-	background-color: rgba(64,64,64);
-}
-.onscreen_controls input[type=number]:active {
-	color: #aaa;
-	background-color: #7f5050;
-}
-
-.onscreen_controls input[type=button] {
-	font-size: 24px;
-	color: #777;
-	background-color: rgba(11,11,11, 0.6);
-	margin: .2ex 0px .2ex 0px;
-}
-.onscreen_controls input[type=button]:hover {
-	color: #aaa;
-	background-color: rgba(64,64,64);
-}
 .kbAccessible .onscreen_controls input[type=button]:focus {
 	color: #aaa;
 	background-color: rgba(64,64,255);
-}
-.onscreen_controls input[type=button]:active {
-	color: #aaa;
-	background-color: #7f5050;
 }
 
 .top_left {
@@ -365,55 +321,6 @@ input[type=range]::-ms-thumb {
 	padding: .5ex 0 0 .5em;
 }
 
-/* #equ_pos { */
-/* 	position: absolute; */
-/* 	color: #777; */
-/* 	background-color: rgba(0,0,0,0); */
-/* 	font-size: 24px; */
-/*     z-index: 500; */
-/* 	height: 200; */
-/* 	width: auto; */
-/* 	position: absolute; */
-/* } */
-/* #os_controls { */
-/* 	position: absolute; */
-/* 	color: #777; */
-/* 	background-color: rgba(0,0,0,0); */
-/* 	font-size: 24px; */
-/*     z-index: 500; */
-/* 	height: 200; */
-/* 	width: auto; */
-/* 	position: absolute; */
-/* 	margin: 2px auto 2px 4px; */
-/* } */
-/* #os_planets { */
-/* 	position: absolute; */
-/* 	color: #777; */
-/* 	background-color: rgba(0,0,0,0); */
-/* 	font-size: 24px; */
-/*     z-index: 600; */
-/* 	height: 200; */
-/* 	width: auto; */
-/* 	position: absolute; */
-/* 	margin: 2px auto 2px 4px; */
-/* } */
-
-
-.osselect {
-	font-size: 24px;
-	color: #777;
-	background-color: rgba(11,11,11, 0.6);
-	border: 1px solid #777;
-	margin: .2ex 0px .2ex 0px;
-    -webkit-border-radius: 1px;
-    -moz-border-radius: 1px;
-    border-radius: 1px;
-	z-index: 995;
-}
-.osselect:hover {
-	color: #aaa;
-	background-color: rgba(64,64,64);
-}
 .kbAccessible .osselect:focus {
 	color: #aaa;
 	background-color: rgba(64,64,255);
@@ -500,5 +407,15 @@ input[type=range]::-ms-thumb {
 .fade {
 
 	transition:opacity 1s ease-out 2s;
+
+}
+.fade1 {
+
+	transition:opacity 0.5s ease 0.5s;
+
+}
+.quickfade {
+
+	transition:opacity 0.2s ease 0.2s;
 
 }
