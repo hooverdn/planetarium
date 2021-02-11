@@ -518,7 +518,7 @@ function init2( window ) {
 
 	}
 
-	function setMsgTimeout( msg ) {
+	function setMsgTimeout( msg, touch ) {
 
 		clearMsgTimeout();
 		msgTimeout = window.setTimeout( function () {
@@ -527,11 +527,11 @@ function init2( window ) {
 			msg.style.opacity = 0;
 			msg.style.display = 'none';
 
-		}, 3000 );
+		}, touch ? 5000 : 3000 );
 
 	}
 
-	function getPlanetAtPointer( clientX, clientY ) {
+	function getPlanetAtPointer( clientX, clientY, touch ) {
 
 		let rect = renderer.domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -554,7 +554,7 @@ function init2( window ) {
 		let planetsNearRay =
 			ShadowStar.getPlanetsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance / viewer.getZoom(), 2 )
+				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
 			);
 		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
@@ -571,7 +571,7 @@ function init2( window ) {
 	}
 
 
-	function showInfo( clientX, clientY ) {
+	function showInfo( clientX, clientY, touch ) {
 
 		let msg = document.getElementById( 'msg' );
 		if ( msg === null ) return; // nothing to do
@@ -590,7 +590,7 @@ function init2( window ) {
 		let planetsNearRay =
 			ShadowStar.getPlanetsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance / viewer.getZoom(), 2 )
+				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
 			);
 
 		if ( intersections.length || planetsNearRay.length > 0 ) {
@@ -656,7 +656,7 @@ function init2( window ) {
 		let starsNearRay =
 			LabeledStar.getStarsNearRay(
 				raycaster.ray,
-				Math.pow( tolerance / viewer.getZoom(), 2 )
+				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
 			);
 
 		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
@@ -769,7 +769,7 @@ function init2( window ) {
 						msg.style.opacity = 0.8;
 						msg.style.display = '';
 						msg.style[ 'font-size' ] = '22px';
-						setMsgTimeout( msg );
+						setMsgTimeout( msg, true );
 
 					}
 
@@ -897,7 +897,7 @@ function init2( window ) {
 			downX = pageX;
 			downY = pageY;
 
-			let planetName = getPlanetAtPointer( pageX, pageY );
+			let planetName = getPlanetAtPointer( pageX, pageY, true );
 
 			if ( planetName ) {
 
@@ -911,19 +911,11 @@ function init2( window ) {
 					);
 					API.setHomePlanet( planetName, true );
 
-				}, 700 );
+				}, 400 );
 
 			}
 
-			showInfo( pageX, pageY );
-			setTimeout( function () {
-
-				let msg = document.getElementById( 'msg' );
-				msg.style.opacity = 0;
-				msg.style.display = 'none';
-				//msg.innerHTML = '';
-
-			}, 3000 );
+			showInfo( pageX, pageY, true );
 			break;
 
 		case 3:
@@ -1004,14 +996,11 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( Date.now() - lastTouch > 50 && Date.now() - lastTouch < 500 ) {
+			if ( Date.now() - lastTouch < 300 ) {
 
 				lastTouch = 0;
-				let dist =
-					( downX - pageX ) * ( downX - pageX ) +
-					( downY - pageY ) * ( downY - pageY );
-				if ( dist < 25 ) Annotation.annotate( 'Double-touch' );
-				mouseUp( ev, pageX, pageY );
+				Annotation.annotate( 'Double-touch' );
+				mouseUp( ev, pageX, pageY, true );
 
 			} else {
 

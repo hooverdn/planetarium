@@ -242,6 +242,7 @@ let ZoomControl = function ( viewer, domElement ) {
 	// event handlers - FSM: listen for events and reset state
 	//
 
+	let activeTimeout = undefined;
 	function onMouseDown( event ) {
 
 		if ( scope.enabled === false ) return;
@@ -250,6 +251,12 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		event.preventDefault();
 		event.stopPropagation();
+		if ( activeTimeout ) {
+
+			window.clearTimeout( activeTimeout );
+			activeTimeout = undefined;
+
+		}
 
 		handleMouseDownZoom( event );
 		scope.active = true;
@@ -286,15 +293,22 @@ let ZoomControl = function ( viewer, domElement ) {
 		document.removeEventListener( 'mousemove', onMouseMove, false );
 		document.removeEventListener( 'mouseup', onMouseUp, false );
 
-		scope.active = false;
+		// Timeout to ignore accidental mousewheel turn on mouse up.
+		window.setTimeout( function () {
+
+			if ( ! activeTimeout ) return;
+			activeTimeout = undefined;
+			scope.active = false;
+
+		}, 100 );
 
 	}
 
 	function onMouseWheel( event ) {
 
 		if ( scope.enabled === false ||
-             scope.enableZoom === false ||
-             scope.active ) return;
+			 scope.enableZoom === false ||
+			 scope.active ) return;
 
 		event.preventDefault();
 		event.stopPropagation();
