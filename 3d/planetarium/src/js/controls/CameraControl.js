@@ -108,6 +108,8 @@ let CameraControl = function ( viewer, renderer ) {
 
 	}
 
+	let touchX = - 500000;
+	let touchY = - 500000;
 	function touchstart( event ) {
 
 		if ( enabled === false ) return;
@@ -116,14 +118,12 @@ let CameraControl = function ( viewer, renderer ) {
 
 		case 1:
 
-			let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
-			if ( spaceTravel ) {
+			touchX = event.touches[ 0 ].clientX;
+			touchY = event.touches[ 0 ].clientY;
+			startIntersections =
+				getIntersections( event.touches[ 0 ].clientX,
+								  event.touches[ 0 ].clientY );
 
-				startIntersections =
-					getIntersections( event.touches[ 0 ].clientX,
-									  event.touches[ 0 ].clientY );
-
-			}
 			startCoords.set(
 				event.touches[ 0 ].clientX,
 				event.touches[ 0 ].clientY
@@ -438,10 +438,18 @@ let CameraControl = function ( viewer, renderer ) {
 
 		case 1:
 			event.preventDefault();
-			Annotation.annotate( 'One-finger drag', 'quickfade' );
+			if ( Math.abs( touchX - event.touches[ 0 ].clientX ) > 20 &&
+				 Math.abs( touchY - event.touches[ 0 ].clientY ) > 20 ) {
 
-			if ( ! crossedBounds )
-				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
+				touchX = - 500000;
+				touchY = - 500000;
+
+				Annotation.annotate( 'One-finger drag', 'quickfade' );
+
+				if ( ! crossedBounds )
+					reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
+
+			}
 			break;
 
 		default:
