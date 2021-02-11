@@ -175,7 +175,7 @@ class LabeledStar extends DecoratedStar {
 
 		let up = new Vector3();
 		let cameraWPos = new Vector3();
-		function init500( start ) {
+		function init100( start ) {
 
 			if ( camera ) {
 
@@ -191,7 +191,7 @@ class LabeledStar extends DecoratedStar {
 
 			}
 			// When generating constellations, we need to init all the stars before returning.
-			let end = initAll ? allStars.length : Math.min( allStars.length, start + 500 );
+			let end = initAll ? allStars.length : Math.min( allStars.length, start + 100 );
 			for ( let idx = start; idx < end; idx ++ ) {
 
 				let star = new LabeledStar(
@@ -228,13 +228,13 @@ class LabeledStar extends DecoratedStar {
 			if ( end < allStars.length ) {
 
 				if ( render ) render();
-				setTimeout( () => init500( end ), 100 );
+				setTimeout( () => init100( end ), 100 );
 
 			}
 
 		}
 
-		init500( 0 );
+		init100( 0 );
 
 	}
 
