@@ -43,7 +43,6 @@ import {
 	EventDispatcher,
 	Raycaster
 } from '../../../js/three.js/three.module.js';
-import { ssettings } from '../SSettings.js';
 import Utils from '../Utils.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
 import Annotation from '../Annotation.js';
@@ -294,7 +293,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		document.removeEventListener( 'mouseup', onMouseUp, false );
 
 		// Timeout to ignore accidental mousewheel turn on mouse up.
-		window.setTimeout( function () {
+		activeTimeout = window.setTimeout( function () {
 
 			if ( ! activeTimeout ) return;
 			activeTimeout = undefined;
