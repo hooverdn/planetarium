@@ -94,7 +94,7 @@ class HtmlView {
 		API.addSettingsListener( 'location', 'altitude', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
-			Thizz.setVisibilityByAltitude( val );
+			//Thizz.setVisibilityByAltitude( val );
 			Thizz.setNoRoll();
 
 		} );
@@ -374,11 +374,22 @@ class HtmlView {
 			if ( value > 180 ) value -= 360;
 
 		}
-		var range = document.getElementById( item + '-range' );
+		const range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
 
-		var number = document.getElementById( item + '-number' );
-		if ( number ) number.value = roundToStepAsString( value, number.step );
+		const number = document.getElementById( item + '-number' );
+		if ( number ) {
+
+			const roundedString = roundToStepAsString( value, number.step );
+			if ( number !== document.activeElement ||
+						 ( number.value != value && number.value !== roundedString ) ) {
+
+				//console.log( item, number.value, value, roundToStepAsString( value, number.step ) );
+				number.value = roundToStepAsString( value, number.step );
+
+			}
+
+		}
 
 	}
 
@@ -386,18 +397,36 @@ class HtmlView {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
 
-		var range = document.getElementById( item + '-number' );
-		if ( range ) range.value = roundToStepAsString( value, range.step );
-
-		var number = document.getElementById( item + '-range' );
+		var number = document.getElementById( item + '-number' );
 		if ( number ) {
 
-			let exp = Math.log10( value );
-			number.value = roundToStepAsString( exp, number.step );
+			const roundedString = roundToStepAsString( value, number.step );
+			if ( number.value == value || number.value === roundedString )
+				return; // neither number nor range needs update
+
+			//if ( number !== document.activeElement ||
+
+			console.log( item, value, number.value, value, roundToStepAsString( value, number.step ) );
+			number.value = roundToStepAsString( value, number.step );
+
+		}
+		var range = document.getElementById( item + '-range' );
+		if ( range ) {
+
+			const log = Math.log10( value );
+			range.value = roundToStepAsString( log, range.step );
 
 		}
 
 	}
+
+	static blurNumber( blurEvent ) {
+
+		const number = blurEvent.target;
+		number.value = roundToStepAsString( parseFloat( number.value ), number.step );
+
+	}
+
 	static setBoolean( section, item, value ) {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
@@ -562,43 +591,43 @@ class HtmlView {
 
 	}
 
-	static setVisibilityByAltitude( alt ) {
+	//static setVisibilityByAltitude( alt ) {
 
-		// if ( alt < 1.5 ) {
+	// if ( alt < 1.5 ) {
 
-		// 	Thizz.setDisplayById( 'looking-at-row', '' );
-		// 	Thizz.setDisplayById( 'elevation-row', '' );
-		// 	Thizz.setDisplayById( 'rotation-row', '' );
-		// 	Thizz.setDisplayById( 'roll-row', '' );
-		// 	Thizz.setDisplayById( 'decl-row', 'none' );
-		// 	Thizz.setDisplayById( 'ra-row', 'none' );
-		// 	Thizz.setDisplayById( 'bearing-row', 'none' );
+	// 	Thizz.setDisplayById( 'looking-at-row', '' );
+	// 	Thizz.setDisplayById( 'elevation-row', '' );
+	// 	Thizz.setDisplayById( 'rotation-row', '' );
+	// 	Thizz.setDisplayById( 'roll-row', '' );
+	// 	Thizz.setDisplayById( 'decl-row', 'none' );
+	// 	Thizz.setDisplayById( 'ra-row', 'none' );
+	// 	Thizz.setDisplayById( 'bearing-row', 'none' );
 
-		// } else {
+	// } else {
 
-		// 	Thizz.setDisplayById( 'looking-at-row', 'none' );
-		// 	Thizz.setDisplayById( 'elevation-row', 'none' );
-		// 	Thizz.setDisplayById( 'rotation-row', 'none' );
-		// 	Thizz.setDisplayById( 'roll-row', 'none' );
-		// 	Thizz.setDisplayById( 'decl-row', '' );
-		// 	Thizz.setDisplayById( 'ra-row', '' );
-		// 	Thizz.setDisplayById( 'bearing-row', '' );
+	// 	Thizz.setDisplayById( 'looking-at-row', 'none' );
+	// 	Thizz.setDisplayById( 'elevation-row', 'none' );
+	// 	Thizz.setDisplayById( 'rotation-row', 'none' );
+	// 	Thizz.setDisplayById( 'roll-row', 'none' );
+	// 	Thizz.setDisplayById( 'decl-row', '' );
+	// 	Thizz.setDisplayById( 'ra-row', '' );
+	// 	Thizz.setDisplayById( 'bearing-row', '' );
 
-		// }
+	// }
 
-		// if ( alt < 2.5 ) {
+	// if ( alt < 2.5 ) {
 
-		// 	Thizz.setDisplayById( 'lat-row', '' );
-		// 	Thizz.setDisplayById( 'long-row', '' );
+	// 	Thizz.setDisplayById( 'lat-row', '' );
+	// 	Thizz.setDisplayById( 'long-row', '' );
 
-		// } else {
+	// } else {
 
-		// 	Thizz.setDisplayById( 'lat-row', 'none' );
-		// 	Thizz.setDisplayById( 'long-row', 'none' );
+	// 	Thizz.setDisplayById( 'lat-row', 'none' );
+	// 	Thizz.setDisplayById( 'long-row', 'none' );
 
-		// }
+	// }
 
-	}
+	//}
 
 	static setTracking( trackingName ) {
 
@@ -752,7 +781,7 @@ class HtmlView {
 		Thizz.setNumber( 'view', 'bearing' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setPlanetOptionVisibility();
-		Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
+		//Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 		Thizz.setNoRoll();
 
 		//Thizz.setRaAndDecl();

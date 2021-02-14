@@ -9,6 +9,7 @@ div#container {
 
 div.controls {
 	//position: absolute;
+	cursor: grab;
 	font-size: 20px;
     //z-index: 999;
     color: lightblue;

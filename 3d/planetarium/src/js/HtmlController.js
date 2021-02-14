@@ -407,9 +407,6 @@ class HtmlController {
 
 		let stopped = API.toggleTimeStopped();
 
-		document.getElementById( 'toggle-clock' ).value =
-			stopped ? 'Start Clock' : 'Stop Clock';
-
 	}
 
 	static intToString( number, minDigits ) {

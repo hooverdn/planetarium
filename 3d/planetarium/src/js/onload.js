@@ -1,3 +1,4 @@
+import API from './API.js';
 import HtmlController from './HtmlController.js';
 import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
@@ -75,11 +76,73 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	// }
 
-	function blurTarget( ev ) {
+	// function blurTarget( ev ) {
 
-		ev.target.blur();
+	// 	ev.target.blur();
+
+	// }
+
+	function setupControlPanelDrag() {
+
+		let top = undefined;
+		let y = undefined;
+		const controls = document.getElementById( 'controls' );
+		controls.addEventListener( 'mousedown', function ( ev ) {
+
+			controls.style.cursor = 'grabbing';
+			controls.style.userSelect = 'none';
+
+			top = controls.scrollTop;
+			y = ev.clientY;
+			controls.addEventListener( 'mousemove', mouseMoveHandler, true );
+			controls.addEventListener( 'mouseup', mouseUpHandler, true );
+
+		}, true );
+
+		function mouseMoveHandler( ev ) {
+
+			const dy = ev.clientY - y;
+			controls.scrollTop = top - dy;
+			API.annotate( 'Left mouse drag', 'quickfade' );
+
+		}
+
+		function mouseUpHandler() {
+
+			controls.style.cursor = 'grab';
+			controls.removeEventListener( 'mousemove', mouseMoveHandler, true );
+			controls.removeEventListener( 'mouseup', mouseUpHandler, true );
+
+		}
+
+		controls.addEventListener( 'touchstart', function ( ev ) {
+
+			controls.style.userSelect = 'none';
+
+			top = controls.scrollTop;
+			y = ev.touches[ 0 ].clientY;
+			controls.addEventListener( 'touchmove', touchmoveHandler, true );
+			controls.addEventListener( 'touchend', touchendHandler, true );
+
+		}, true );
+
+		function touchmoveHandler( ev ) {
+
+			const dy = ev.touches[ 0 ].clientY - y;
+			controls.scrollTop = top - dy;
+			API.annotate( 'Touch-drag', 'quickfade' );
+
+		}
+
+		function touchendHandler() {
+
+			controls.removeEventListener( 'touchmove', touchmoveHandler, true );
+			controls.removeEventListener( 'touchend', touchendHandler, true );
+
+		}
 
 	}
+
 
 	window.onload = function () {
 
@@ -167,6 +230,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
+		setupControlPanelDrag();
+
 		addListenerById( 'reload', 'click', function () {
 
 			location.reload();
@@ -196,10 +261,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'latitude-number', 'input',
 			() => HC.updateNumber(
 				'location', 'latitude', 'number', 'range' ) );
-		addListenerById(
-			'latitude-number', 'change',
-			() => HC.updateNumber(
-				'location', 'latitude', 'number', 'range' ) );
+		addListenerById( 'latitude-number', 'blur', HtmlView.blurNumber );
+		// addListenerById(
+		// 	'latitude-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'location', 'latitude', 'number', 'range' ) );
 		addListenerById(
 			'latitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -216,10 +282,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'longitude-number', 'input',
 			() => HC.updateNumber(
 				'location', 'longitude', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'longitude-number', 'change',
-			() => HC.updateNumber(
-				'location', 'longitude', 'number', 'range', - 180, 180 ) );
+		//addListenerById(
+		//	'longitude-number', 'change',
+		//	() => HC.updateNumber(
+		//		'location', 'longitude', 'number', 'range', - 180, 180 ) );
+		addListenerById( 'longitude-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'longitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -235,10 +302,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'altitude-number', 'input',
 			() => HC.updateNumberLogarithmic(
 				'location', 'altitude', 'number', 'range' ) );
-		addListenerById(
-			'altitude-number', 'change',
-			() => HC.updateNumberLogarithmic(
-				'location', 'altitude', 'number', 'range' ) );
+		addListenerById( 'altitude-number', 'blur', HtmlView.blurNumber );
+		// addListenerById(
+		// 	'altitude-number', 'change',
+		// 	() => HC.updateNumberLogarithmic(
+		// 		'location', 'altitude', 'number', 'range' ) );
 		addListenerById(
 			'altitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -308,9 +376,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'declination-number', 'input',
 			() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
-		addListenerById(
-			'declination-number', 'change',
-			() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
+		// addListenerById(
+		// 	'declination-number', 'change',
+		// 	() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
+		addListenerById( 'declination-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'declination-number', 'mouseup', preventMouseWheelDefault );
 
@@ -324,10 +393,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'rt_ascension-number', 'input',
 			() => HC.updateNumber(
 				'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'rt_ascension-number', 'change',
-			() => HC.updateNumber(
-				'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
+		// addListenerById(
+		// 	'rt_ascension-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
+		addListenerById( 'rt_ascension-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'rt_ascension-number', 'mouseup', preventMouseWheelDefault );
 
@@ -341,10 +411,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'bearing-number', 'input',
 			() => HC.updateNumber(
 				'view', 'bearing', 'number', 'range', - 180, 180 ) );
-		addListenerById(
-			'bearing-number', 'change',
-			() => HC.updateNumber(
-				'view', 'bearing', 'number', 'range', - 180, 180 ) );
+		// addListenerById(
+		// 	'bearing-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'view', 'bearing', 'number', 'range', - 180, 180 ) );
+		addListenerById( 'bearing-number', 'blur', HtmlView.blurNumber );
 		addListenerById( 'bearing-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
@@ -362,11 +433,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumberLogarithmic(
 				'view', 'zoom', 'number', 'range' )
 		);
-		addListenerById(
-			'zoom-number', 'change',
-			() => HC.updateNumberLogarithmic(
-				'view', 'zoom', 'number', 'range' )
-		);
+		// addListenerById(
+		// 	'zoom-number', 'change',
+		// 	() => HC.updateNumberLogarithmic(
+		// 		'view', 'zoom', 'number', 'range' )
+		// );
+		addListenerById( 'zoom-number', 'blur', HtmlView.blurNumber );
 		addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'view-planet', 'change',
@@ -430,10 +502,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'starbrightness-number', 'input',
 			() => HC.updateNumber(
 				'stars', 'starbrightness', 'number', 'range' ) );
-		addListenerById(
-			'starbrightness-number', 'change',
-			() => HC.updateNumber(
-				'stars', 'starbrightness', 'number', 'range' ) );
+		// addListenerById(
+		// 	'starbrightness-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'stars', 'starbrightness', 'number', 'range' ) );
+		addListenerById( 'starbrightness-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'starbrightness-number', 'mouseup', preventMouseWheelDefault );
 
@@ -446,9 +519,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'colorlevel-number', 'input',
 			() => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
-		addListenerById(
-			'colorlevel-number', 'change',
-			() => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
+		// addListenerById(
+		// 	'colorlevel-number', 'change',
+		// 	() => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
+		addListenerById( 'colorlevel-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'colorlevel-number', 'mouseup', preventMouseWheelDefault );
 
@@ -467,10 +541,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'planetmag-number', 'input',
 			() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
 		);
-		addListenerById(
-			'planetmag-number', 'change',
-			() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
-		);
+		// addListenerById(
+		// 	'planetmag-number', 'change',
+		// 	() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
+		// );
+		addListenerById( 'planetmag-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'planetmag-number', 'mouseup',
 			preventMouseWheelDefault
@@ -488,10 +563,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'localsystemmag-number', 'input',
 			() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
 		);
-		addListenerById(
-			'localsystemmag-number', 'change',
-			() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
-		);
+		// addListenerById(
+		// 	'localsystemmag-number', 'change',
+		// 	() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
+		// );
+		addListenerById( 'localsystemmag-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'localsystemmag-number', 'mouseup',
 			preventMouseWheelDefault
@@ -509,10 +585,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'sunmoonmag-number', 'input',
 			() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
 		);
-		addListenerById(
-			'sunmoonmag-number', 'change',
-			() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
-		);
+		// addListenerById(
+		// 	'sunmoonmag-number', 'change',
+		// 	() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
+		// );
+		addListenerById( 'sunmoonmag-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'sunmoonmag-number', 'mouseup',
 			preventMouseWheelDefault
@@ -533,11 +610,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumber(
 				'planets', 'sunbrightness', 'number', 'range' )
 		);
-		addListenerById(
-			'sunbrightness-number', 'change',
-			() => HC.updateNumber(
-				'planets', 'sunbrightness', 'number', 'range' )
-		);
+		// addListenerById(
+		// 	'sunbrightness-number', 'change',
+		// 	() => HC.updateNumber(
+		// 		'planets', 'sunbrightness', 'number', 'range' )
+		// );
+		addListenerById( 'sunbrightness-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'sunbrightness-number', 'mouseup',
 			preventMouseWheelDefault

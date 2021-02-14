@@ -29,6 +29,7 @@ import { ssettings } from './SSettings.js';
 import SettingsXfer from './SettingsXfer.js';
 import { time } from './Time.js';
 import { viewer } from './Viewer.js';
+import Annotation from './Annotation.js';
 import Geometry from './Geometry.js';
 import Bands from './Bands.js';
 import LabelManager from './LabelManager.js';
@@ -157,6 +158,12 @@ class API {
 
 		let annotation = ! ssettings.get( 'decoration', 'annotate' );
 		ssettings.set( 'decoration', 'annotate', annotation, doCallbacks );
+
+	}
+
+	static annotate( str, fadeClass ) {
+
+		Annotation.annotate( str, fadeClass );
 
 	}
 
