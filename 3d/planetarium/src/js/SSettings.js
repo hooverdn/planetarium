@@ -411,7 +411,7 @@ var defaultSettings = {
 		sunbrightness: 2,
 	},
 	stars: {
-		starbrightness: 20,
+		starbrightness: 60,
 		colorlevel: 5,
 	},
 	decoration: {
