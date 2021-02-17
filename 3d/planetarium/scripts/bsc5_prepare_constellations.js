@@ -100,6 +100,7 @@ const constellations = {
 		   color: 4,
 		   labelPos: [ { latitude: 32, longitude: 212 } ],
 		   explan: 'Ploughman',
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'eta', 'rho', ],
 		   neighbors: [ 'Com', 'CrB', 'CVn', 'Dra', 'Her', 'Ser', 'UMa', 'Vir', ] },
 	Cae: { abbr: 'Cae', nom: 'Caelum', gen: 'Caeli',
 		   color: 2,
