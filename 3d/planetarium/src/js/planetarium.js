@@ -487,6 +487,7 @@ function init2( window ) {
 					);
 					jauntTimeout = undefined;
 					API.setHomePlanet( planetName, true );
+					showInfo( event.clientX, event.clientY );
 
 				}
 
@@ -910,6 +911,7 @@ function init2( window ) {
 							( planets[ planetName ] || moons[ planetName ] ).name + '.'
 					);
 					API.setHomePlanet( planetName, true );
+					showInfo( pageX, pageY );
 
 				}, 400 );
 
@@ -996,7 +998,9 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			if ( Date.now() - lastTouch < 300 ) {
+			let elapsed = Date.now() - lastTouch;
+			// Without lower bound we get spurious double touches after a pinch.
+			if ( elapsed > 50 && elapsed < 300 ) {
 
 				lastTouch = 0;
 				Annotation.annotate( 'Double-touch' );
