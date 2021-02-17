@@ -127,8 +127,8 @@ function createLabelPlane(
 	// dimensions will be rounded down to a power of two, so maybe we
 	// should use those as width and height.
 
-	//mesh.radius = width / 2; //Math.sqrt( width * width + height * height * 0.1 ) / 2;
-	mesh.radius = Math.sqrt( width * width + height * height * 0.1 ) / 2;
+	// Empirically this seems to work best.
+	mesh.radius = Math.max( width, height ) / 2;
 	mesh.width = width;
 	mesh.height = height;
 	mesh.scale.set( width, height, 1 );
@@ -164,13 +164,14 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		let descends = stringDescends( labels );
 
 		//let coascent = ascends ? 0 : fontSize / 8;
-		let codescent = descends ? 0 : fontSize / 4;
+		let codescent = descends ? 0 : fontSize / 8;
 		let ascent = ascends ? fontSize / 4 : 0;
-		let descent = descends ? fontSize / 4 : 0;
+		let descent = descends ? 3 * fontSize / 8 : 0;
 
 		// I don't understand why we need toadd ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
 		// lopped off capital letters.
+		//let lineHeight = fontSize + ascent + descent;
 		let lineHeight = fontSize + ascent - codescent;
 
 		let height = labels.length * lineHeight;
@@ -338,6 +339,7 @@ class StarLabel {
 			this.labelMesh.scale.z = 1;
 			this.labelMesh.width *= scaleFactor / oldFactor;
 			this.labelMesh.height *= scaleFactor / oldFactor;
+			this.labelMesh.radius *= scaleFactor / oldFactor;
 
 			this.scaleFactor = scaleFactor;
 
@@ -347,13 +349,13 @@ class StarLabel {
 
 	getLabelHeight() {
 
-		return this.labelMesh.height;
+		return this.isCircle ? this.labelMesh.radius * 2 : this.labelMesh.height;
 
 	}
 
 	getLabelWidth() {
 
-		return this.labelMesh.width;
+		return this.isCircle ? this.labelMesh.radius * 2 : this.labelMesh.width;
 
 	}
 
@@ -620,36 +622,25 @@ StarLabel.prototype.getR4 = function () {
 
 StarLabel.prototype.distance = function ( plane, otherLabel ) {
 
-	let preDist = this.labelMesh.position.distanceTo( otherLabel.labelMesh.position ) -
-		this.labelMesh.radius - otherLabel.labelMesh.radius;
-
-	if ( this.isCircle ) {
-
-		if ( otherLabel.isCircle ) {
-
-			return preDist;
-
-		} else {
-
-			return Math.max(
-				0,
-				Geometry.distPointToQuadrilateral(
-					plane,
-					this.labelMesh.position,
-					otherLabel.getR1(),
-					otherLabel.getR2(),
-					otherLabel.getR3(),
-					otherLabel.getR4() ) - this.labelMesh.radius
-			);
-
-		}
-
-	} else if ( otherLabel.isCircle ) {
+	if ( otherLabel.isCircle ) {
 
 		return this.distanceToCircle(
 			plane,
 			otherLabel.labelMesh.position,
 			otherLabel.labelMesh.radius
+		);
+
+	} else if ( this.isCircle ) {
+
+		return Math.max(
+			0,
+			Geometry.distPointToQuadrilateral(
+				plane,
+				this.labelMesh.position,
+				otherLabel.getR1(),
+				otherLabel.getR2(),
+				otherLabel.getR3(),
+				otherLabel.getR4() ) - this.labelMesh.radius
 		);
 
 	} else {
@@ -669,20 +660,36 @@ StarLabel.prototype.distance = function ( plane, otherLabel ) {
 
 };
 
-StarLabel.prototype.distanceToCircle = function ( plane, center, radius ) {
+StarLabel.prototype.distanceToCircle = function () {
 
-	return Math.max(
-		0,
-		Geometry.distQuadrilateralToPoint(
-			plane,
-			this.getR1(),
-			this.getR2(),
-			this.getR3(),
-			this.getR4(),
-			center ) - radius
-	);
+	const pctr = new Vector3();
+	return function ( plane, center, radius ) {
 
-};
+		if ( this.isCircle ) {
+
+			plane.projectPoint( center, pctr );
+			return this.labelMesh.position.distanceTo( pctr ) -
+				radius -
+				this.labelMesh.radius;
+
+		} else {
+
+			return Math.max(
+				0,
+				Geometry.distQuadrilateralToPoint(
+					plane,
+					this.getR1(),
+					this.getR2(),
+					this.getR3(),
+					this.getR4(),
+					center ) - radius
+			);
+
+		}
+
+	};
+
+}();
 
 StarLabel.prototype.setDegrees = function () {
 
@@ -698,11 +705,13 @@ StarLabel.prototype.setDegrees = function () {
 		orthogVtr.normalize();
 		if ( orthogVtr.lengthSq() < 0.9 ) {
 
+			console.log( 'orthog vtr from z-axis' );
 			orthogVtr.copy( Utils.zaxis );
 			orthogVtr.projectOnPlane( normal );
 			orthogVtr.normalize();
 
 		}
+
 		orthogVtr.applyAxisAngle( normal, - degrees * Math.PI / 180 );
 		vtr.crossVectors( normal, orthogVtr );
 

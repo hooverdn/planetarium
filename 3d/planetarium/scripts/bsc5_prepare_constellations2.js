@@ -47,6 +47,26 @@ const fs = require( 'fs' );
 const { createCanvas } = require( 'canvas' );
 StarLabel.createCanvas = createCanvas;
 
+
+const presetDegrees = {
+	'1142': 315,  // 17 Tau, Electra
+	'1149': 154,  // 20 Tau, Maia
+	'1151': 86,   // 21 Tau, Asterope
+	'1152': 140,  // 22 Tau, Sterope
+	'1156': 295,  // 23 Tau,  V971, Merope
+	'1165': 295,  // eta Tau, Alcyone
+	'1180': 160,  // 28 Tau, BU, Pleione
+};
+
+for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+	let preset = presetDegrees[ '' + allStars[ idx ][ StarData.hr ] ];
+	if ( preset !== undefined )
+		allStars[ idx ][ StarData.labelDegrees ] = preset;
+
+}
+
+
 // Make a copy to retain star data after initStars.
 const allStars2 = allStars.slice( 0 );
 
@@ -80,15 +100,13 @@ for ( let idx = 0; idx < len; idx ++ ) {
 
 	const label = star.label;
 
-	// Because the stars don't yet have label vectors, this command
-	// will create them.
 	createLabelData( starData, label );
 
 }
 
 function createLabelData( starData, label ) {
 
-	if ( label && label.degrees !== undefined ) {
+	if ( label && label.degreesDefined() ) {
 
 		starData[ StarData.labelDegrees ] = label.degrees; //[ label.vtr.x, label.vtr.y, label.vtr.z ];
 		//starData[ StarData.orthogVtr ] =
@@ -116,17 +134,25 @@ for ( let jdx = 0; jdx < zooms.length; jdx ++ ) {
 	for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 		let star = allStars[ idx ];
-		if ( star.label && ! star.label.degreesDefined() ) {
+		if ( star.label ) {
 
-			star.computeLabelVectors( zoom );
 			if ( ! star.label.degreesDefined() ) {
 
-				found ++;
+				star.computeLabelVectors( zoom );
+				if ( ! star.label.degreesDefined() ) {
 
-			} else {
+					found ++;
 
-				const starData = allStars2[ idx ];
-				starData[ StarData.labelDegrees ] = star.label.degrees;
+				} else {
+
+					const starData = allStars2[ idx ];
+					starData[ StarData.labelDegrees ] = star.label.degrees;
+
+				}
+
+			} else if ( idx === 0 ) {
+
+				console.log( star.label.label + ' has degrees.' );
 
 			}
 
@@ -189,9 +215,10 @@ for ( let tenZoom = 5; tenZoom < 10000 && found; tenZoom ++ ) {
 
 				} else {
 
-					let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
+					//let intensity = Math.pow( 10, - ( star.magnitude + 1.44 ) / 2.5 );
 					starData[ StarData.minZoom ] =
-						Utils.roundTo4( Math.max( 1.5, zoom, 1 / ( 99 * intensity ) ) );
+						Math.max( 1.3, zoom, Utils.roundTo4( star.magnitude / 2.5 ) );
+					//Utils.roundTo4( Math.max( 1.3, zoom, 1 / ( 200 * intensity ) ) );
 					// console.log( 'mag', star.magnitude, 'intensity', intensity,
 					// 			 'minZoom', starData[ StarData.minZoom ] );
 

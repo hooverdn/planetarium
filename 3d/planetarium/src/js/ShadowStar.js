@@ -268,31 +268,6 @@ class ShadowStar {
 
 	}
 
-	findNearbyStars( label, candidates, nearbyStars ) {
-
-		nearbyStars = nearbyStars || [];
-		let labelReach = this.getLabelReach();
-		let len = candidates.length;
-		for ( let idx = 0; idx < len; idx ++ ) {
-
-			let star1 = candidates[ idx ];
-
-			let dist = this.position.distanceToSquared( star1.mesh.position );
-			let maxDist =
-				Math.pow( labelReach + star1.getLabelReach(), 2 ) * 2;
-
-			if ( dist < maxDist ) {
-
-				nearbyStars.push( star1 );
-
-			}
-
-		}
-
-		return nearbyStars;
-
-	}
-
 	// Simpler LabeledStar.prototype.getLabelReach because we can assume
 	// that the star is at one end, width-wise.
 	getLabelReach() {
