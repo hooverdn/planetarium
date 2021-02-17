@@ -124,6 +124,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		inHomePlanet = isInHomePlanet( event.clientX, event.clientY );
 		zoomStart.set( event.clientX, event.clientY );
+		Annotation.annotate( 'Mouse wheel-pressed drag', 'quickfade' );
 
 	}
 
@@ -276,7 +277,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		event.preventDefault();
 		event.stopPropagation();
 		Annotation.annotate( 'Mouse wheel-pressed drag', 'quickfade' );
-		handleMouseMoveZoom( event );
+		window.setTimeout( () => handleMouseMoveZoom( event ), 1 );
 
 	}
 
@@ -316,7 +317,7 @@ let ZoomControl = function ( viewer, domElement ) {
 			'quickfade'
 		);
 
-		Utils.dropOldEvents( handleMouseWheel, 500 )( event );
+		window.setTimeout( () => Utils.dropOldEvents( handleMouseWheel, 500 )( event ), 1 );
 
 	}
 
@@ -335,8 +336,9 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			if ( scope.enableZoom === false ) return;
 
+			Annotation.annotate( 'Two-finger pinch', 'quickfade' );
 			handleTouchStartZoom( event );
-		    scope.active = true;
+			scope.active = true;
 
 			break;
 
