@@ -406,7 +406,6 @@ class HtmlView {
 
 			//if ( number !== document.activeElement ||
 
-			console.log( item, value, number.value, value, roundToStepAsString( value, number.step ) );
 			number.value = roundToStepAsString( value, number.step );
 
 		}

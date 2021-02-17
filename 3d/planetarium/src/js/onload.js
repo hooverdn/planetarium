@@ -96,6 +96,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			y = ev.clientY;
 			controls.addEventListener( 'mousemove', mouseMoveHandler, true );
 			controls.addEventListener( 'mouseup', mouseUpHandler, true );
+			controls.addEventListener( 'mouseleave', mouseUpHandler, false );
 
 		}, true );
 
@@ -112,6 +113,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			controls.style.cursor = 'grab';
 			controls.removeEventListener( 'mousemove', mouseMoveHandler, true );
 			controls.removeEventListener( 'mouseup', mouseUpHandler, true );
+			controls.removeEventListener( 'mouseleave', mouseUpHandler, false );
 
 		}
 
@@ -123,6 +125,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			y = ev.touches[ 0 ].clientY;
 			controls.addEventListener( 'touchmove', touchmoveHandler, true );
 			controls.addEventListener( 'touchend', touchendHandler, true );
+			controls.addEventListener( 'touchcancel', touchendHandler, true );
 
 		}, true );
 
@@ -138,6 +141,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			controls.removeEventListener( 'touchmove', touchmoveHandler, true );
 			controls.removeEventListener( 'touchend', touchendHandler, true );
+			controls.removeEventListener( 'touchcancel', touchendHandler, true );
 
 		}
 
