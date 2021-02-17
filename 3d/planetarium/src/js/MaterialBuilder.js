@@ -194,7 +194,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 	float eclipsed = 0.0;
 
-	// First reduce to a plant orthogonal to the line from pos to sunCenter, with const 1.
+	// First reduce to a plane orthogonal to the line from pos to sunCenter, with const 1.
 	sunCenter = sunCenter - pos;
 	float sunDist = length( sunCenter );
 	sunCenter = sunCenter / sunDist;
@@ -378,9 +378,19 @@ IncidentLight directLight;
 
 		pointLight = pointLights[ i ];
 
+		lightFraction = 1.0;
+
+#if NUM_SHADOW_PLANETS > 0
+		// Must compute light fraction with original pointLight.position.
+		lightFraction -= proportionEclipsed(geometry.position,
+											pointLight.position, sunRadius,
+											sPlanetCenters, sPlanetRadii);
+#endif // NUM_SHADOW_PLANETS;
+
+		float c = 1.0;
 #ifdef FWD_SCATTER
 		vec3 diff = pointLight.position - geometry.position;
-		float c = dot( geometry.normal, diff );
+		c = dot( geometry.normal, diff );
 		float d = dot( normalize( geometry.position ), normalize( diff ) );
 		if ( c < 0.0 ) {
 
@@ -409,14 +419,9 @@ IncidentLight directLight;
 #endif // DUST_RING
 #endif // FWD_SCATTER
 
-		lightFraction = 1.0;
-
-#if NUM_SHADOW_PLANETS > 0
-		lightFraction -= proportionEclipsed(geometry.position,
-											pointLight.position, sunRadius,
-											sPlanetCenters, sPlanetRadii);
-#endif // NUM_SHADOW_PLANETS;
 #ifdef HAS_RINGS
+		// It seems like this should be up with proportionEclipsed(), but if it
+		// is, we don't get any ring shadows on Saturn.
 		lightFraction *= computeLightFraction(ringNormal, ringCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
 		// The division is a hack because I haven't figured out why things come out
@@ -439,13 +444,14 @@ IncidentLight directLight;
 		pointLight.position = com;
 
 #ifdef HAS_OPP_SURGE
-		vec3 incidentDir = normalize( pointLight.position - geometry.position );
-		float angle = acos( dot( geometry.viewDir, incidentDir ) );
-		if ( angle < oppSurgeRadians ) {
-			float proportion = 1.0 - angle / oppSurgeRadians;
-			float boost = proportion * oppSurgeAmount;
-			pointLight.color *= ( 1.0 + boost );
-
+		if ( c > 0.0 ) {  // Rings should have surge only on front side.
+			vec3 incidentDir = normalize( pointLight.position - geometry.position );
+			float angle = acos( dot( geometry.viewDir, incidentDir ) );
+			if ( angle < oppSurgeRadians ) {
+				float proportion = 1.0 - angle / oppSurgeRadians;
+				float boost = proportion * oppSurgeAmount;
+				pointLight.color *= ( 1.0 + boost );
+			}
 		}
 #endif // HAS_OPP_SURGE
 
