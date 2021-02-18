@@ -265,6 +265,8 @@ const constellations = {
 		   color: 4,
 		   labelPos: [ { latitude: 29, longitude: 103 } ],
 		   explan: 'The divine Twins, Castor and Pollux',
+		   main: [ 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta',
+				   'eta', 'mu', 'iota', 'kappa', ],
 		   neighbors: [ 'Aur', 'Cnc', 'CMi', 'Lyn', 'Mon', 'Ori', 'Tau', ] },
 	Gru: { abbr: 'Gru', nom: 'Grus', gen: 'Gruis',
 		   color: 1,

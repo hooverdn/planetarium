@@ -207,7 +207,8 @@ class Star {
 		if ( this.constell ) {
 
 			let constellStars = this.starNames[ this.constell ];
-			return constellStars && constellStars[ letter ];
+			return constellStars &&
+				( constellStars[ letter ] || constellStars[ '' + this.bsNo ] );
 
 		}
 		return undefined;
@@ -220,7 +221,9 @@ class Star {
 		if ( this.constell ) {
 
 			let constellStars = Star.wellKnownStarNames[ this.constell ];
-			return constellStars && constellStars[ letter ];
+			return constellStars &&
+				( constellStars[ letter ] || constellStars[ '' + this.bsNo ] );
+
 
 		}
 
@@ -308,7 +311,8 @@ Star.prototype.starNames = {
 		alpha: 'Achernar',
 	},
 	Gem: {
-		alpha: 'Castor',
+		// Use BSC No so name applies to only one member of double star.
+		'2891': 'Castor',
 		beta: 'Pollux',
 	},
 	Her: {
@@ -444,7 +448,8 @@ Star.wellKnownStarNames = {
 		alpha: 'Achernar',
 	},
 	Gem: {
-		'alpha': 'Castor',
+		// Use BSC No so name applies to only one member of double star.
+		'2891': 'Castor',
 		beta: 'Pollux',
 	},
 	Her: {
