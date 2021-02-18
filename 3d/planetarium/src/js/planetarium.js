@@ -211,7 +211,6 @@ function init2( window ) {
 		// Set without callbacks as otherwise it slows the load a lot.
 		ssettings.set( 'view', 'zoom', zoom, true );
 		viewer.setZoom( zoom );
-		LabeledStar.updateStars();
 
 	}
 	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
@@ -309,6 +308,13 @@ function init2( window ) {
 
 	function render() {
 
+		if ( LabeledStar.updateLabels ) {
+
+			labelManager.updateDisplay( true, true );
+			LabeledStar.updateLabels = false;
+
+		}
+
 		renderer.clear();
 		renderer.render( scene, viewer.camera );
 		// Scenes rendered later will be in front.
@@ -323,9 +329,6 @@ function init2( window ) {
 
 		refreshPlanets();
 		viewer.timeUpdate();
-
-		// LabeledStar.updateStars( group );
-		// labelManager.updateDisplay( true, true );
 
 	}
 

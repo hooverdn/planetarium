@@ -210,6 +210,8 @@ class LabeledStar extends DecoratedStar {
 
 			}
 
+			LabeledStar.updateLabels = true;
+
 		}
 
 		init100( 0 );
