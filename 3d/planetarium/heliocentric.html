@@ -193,7 +193,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</tr>
     <tr id="altitude-row" title="Distance from center of planet.">
       <td colspan="1">
-        Radius
+        Altitude
       </td>
       <td colspan="1">
         <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
@@ -572,7 +572,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="planetmag-number" min="1" max="1000"
+            <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
 				   step=".1" tabindex="1">
           </td>
         </tr>
@@ -585,7 +585,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="localsystemmag-number" min="1" max="100"
+            <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
 				   step=".1" tabindex="1">
           </td>
         </tr>
@@ -598,7 +598,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="sunmoonmag-number" min="1" max="100" step=".1"
+            <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
                    tabindex="1">
           </td>
         </tr>
@@ -636,7 +636,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="starbrightness-number" min="1.0" max="200" step=".1"
+            <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
                    tabindex="1">
           </td>
         </tr>
@@ -649,7 +649,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d5" id="colorlevel-number" min="0" max="10" step=".1"
+            <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
                    tabindex="1">
           </td>
         </tr>
@@ -743,7 +743,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </td>
 <td style="padding: 0px; margin: 0px; width: auto; height: 100%;">
 		<!-- Div which will hold the renderer output -->
-		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none; position: relative;">
+		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none; position: relative; outline: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"
 				  tabIndex="1"></canvas>
 		  <div id="msg" style="display:none"></div>
