@@ -405,7 +405,7 @@ LabeledStar.prototype.setLabelPosition = function () {
 		// or perhaps an amount that decreases with zoom.
 		pos.addVectors(
 			this.mesh.position,
-			unitVtr.multiplyScalar( 1.01 * this.radius + labelObj.getPositionOffset( /* fromPos */ ) )
+			unitVtr.multiplyScalar( 1.05 * this.radius + labelObj.getPositionOffset( /* fromPos */ ) )
 		);
 		labelObj.setPosition( pos );
 

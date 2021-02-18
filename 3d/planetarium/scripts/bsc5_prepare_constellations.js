@@ -714,8 +714,17 @@ function setMain( constellations, list ) {
 			let main = constellations[ constell ].main;
 			if ( main ) {
 
-				star[ StarData.main ] =
-					main.indexOf( StarData.getCommonId( star ) ) >= 0 ? 1 : 0;
+				let mainIdx = main.indexOf( StarData.getCommonId( star ) );
+				if ( mainIdx >= 0 ) {
+
+					star[ StarData.main ] = 1;
+					main[ mainIdx ] = null;
+
+				} else {
+
+					star[ StarData.main ] = 0;
+
+				}
 
 			} else {
 

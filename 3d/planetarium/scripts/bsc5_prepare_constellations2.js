@@ -56,7 +56,8 @@ const presetDegrees = {
 	'1152': 140,  // 22 Tau, Sterope
 	'1156': 295,  // 23 Tau,  V971, Merope
 	'1165': 270,  // eta Tau, Alcyone
-	'1180': 160,  // 28 Tau, BU, Pleione
+	'1180': 110,  // 28 Tau, BU, Pleione
+	'1178': 190,  // 27 Tau, Atlas
 
 	// Orion's shield
 	'1570': 20, // pi^1
@@ -69,7 +70,7 @@ const presetDegrees = {
 	// Orion's belt
 	'1852': 270, // delta
 	'1903': 270, // epsilon
-	'1949': 270, // zeta
+	'1948': 270, // zeta
 
 	// Little Dipper
 	'6789': 190, // delta

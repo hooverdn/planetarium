@@ -164,15 +164,15 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		let descends = stringDescends( labels );
 
 		//let coascent = ascends ? 0 : fontSize / 8;
-		let codescent = descends ? 0 : fontSize / 8;
+		//let codescent = descends ? 0 : fontSize / 8;
 		let ascent = ascends ? fontSize / 4 : 0;
 		let descent = descends ? 3 * fontSize / 8 : 0;
 
 		// I don't understand why we need toadd ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
 		// lopped off capital letters.
-		//let lineHeight = fontSize + ascent + descent;
-		let lineHeight = fontSize + ascent - codescent;
+		let lineHeight = fontSize + ascent + descent;
+		//let lineHeight = fontSize + ascent - codescent;
 
 		let height = labels.length * lineHeight;
 		let width = 0;
