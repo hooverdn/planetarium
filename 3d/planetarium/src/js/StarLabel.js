@@ -166,7 +166,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		//let coascent = ascends ? 0 : fontSize / 8;
 		//let codescent = descends ? 0 : fontSize / 8;
 		let ascent = ascends ? fontSize / 4 : 0;
-		let descent = descends ? 3 * fontSize / 8 : 0;
+		let descent = descends ? 3 * fontSize / 8 : fontSize / 8;
 
 		// I don't understand why we need toadd ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
