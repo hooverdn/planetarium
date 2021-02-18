@@ -771,8 +771,10 @@ if ( found ) {
 
 	// set constellation stars
 
-	setMain( constellations, stars );
 	stars.sort( ( star1, star2 ) => star1[ StarData.mag ] - star2[ StarData.mag ] );
+	// Set main after sort so brightest of two stars with the same
+	// name will be chosen as main.
+	setMain( constellations, stars );
 
 	let fs = require( 'fs' );
 

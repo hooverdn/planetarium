@@ -59,6 +59,8 @@ const presetDegrees = {
 	'1180': 110,  // 28 Tau, BU, Pleione
 	'1178': 190,  // 27 Tau, Atlas
 
+	'1346': 0,    // gamma Tau, tip of Hyades.
+
 	// Orion's shield
 	'1570': 20, // pi^1
 	'1544': 10, // pi^2
@@ -71,6 +73,8 @@ const presetDegrees = {
 	'1852': 270, // delta
 	'1903': 270, // epsilon
 	'1948': 270, // zeta
+
+	'1879': 165, // lambda
 
 	// Little Dipper
 	'6789': 190, // delta
