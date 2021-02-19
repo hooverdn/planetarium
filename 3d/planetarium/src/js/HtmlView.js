@@ -265,6 +265,11 @@ class HtmlView {
 			Thizz.setBoolean( 'decoration', 'directions', val );
 
 		} );
+		API.addSettingsListener( 'decoration', 'trackball', function ( val ) {
+
+			Thizz.setBoolean( 'decoration', 'trackball', val );
+
+		} );
 		// API.addSettingsListener(
 		// 	'decoration', 'os-controls-on',
 		// 	Thizz.setOsControls
@@ -447,6 +452,11 @@ class HtmlView {
 		case 'directions':
 			document.getElementById( 'directions' ).value =
 				value ? 'NESW On' : 'NESW Off';
+			break;
+
+		case 'trackball':
+			document.getElementById( 'trackball' ).value =
+				value ? 'Trackball On' : 'Trackball Off';
 			break;
 
 		case 'annotate':
@@ -765,6 +775,7 @@ class HtmlView {
 		Thizz.setValue( 'decoration', 'labels' );
 		Thizz.setValue( 'decoration', 'labelpalette' );
 		Thizz.setBoolean( 'decoration', 'directions' );
+		Thizz.setBoolean( 'decoration', 'trackball' );
 		Thizz.setBoolean( 'decoration', 'annotate' );
 
 	}

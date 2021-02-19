@@ -344,6 +344,13 @@ class HtmlController {
 
 	}
 
+	static toggleTrackball() {
+
+		let trackballOn = API.getSetting( 'decoration', 'trackball' );
+		API.setSetting( 'decoration', 'trackball', ! trackballOn );
+
+	}
+
 	static updateDirectionMarkers( section, item ) {
 
 		let markersOn = ! API.getSetting( section, item );

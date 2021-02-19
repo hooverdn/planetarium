@@ -421,6 +421,8 @@ var defaultSettings = {
 		//'os-controls-on': true,
 		directions: true,
 		annotate: false,
+		trackball: true,
+		controlpanel: true,
 	},
 };
 

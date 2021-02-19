@@ -193,7 +193,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</tr>
     <tr id="altitude-row" title="Distance from center of planet.">
       <td colspan="1">
-        Altitude
+        Rad.
       </td>
       <td colspan="1">
         <input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
@@ -205,7 +205,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</tr>
     <tr id="lat-row">
       <td colspan="1">
-        Latitude
+        Lat.
       </td>
       <!-- We are duplicating onchange with oninput because IE (11)
            does not support the latter, at least for sliders, but
@@ -222,7 +222,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     </tr>
     <tr id="long-row">
       <td colspan="1">
-        Longitude&nbsp;&nbsp;
+        Long.&nbsp;&nbsp;
       </td>
       <td colspan="1">
         <input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
@@ -321,7 +321,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
 		<tr id="decl-row" title="Sky latitude of center of screen.">
           <td>
-            Decl.
+            Dec.
           </td>
           <td>
             <input type="range" id="declination-range" min="-90" max="90" step=".1"
@@ -672,7 +672,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels" tabindex="1">
 		  </td>
-        </tr>
+		  <td title="Whether to show actions at lower left of main screen.">
+			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
+		  </td>
+		</tr>
 	    <!--<tr>
 		  <td colspan="3">
 		    <input type="button" id="restoreDecorationDefaults"
@@ -721,12 +724,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
 		<tr>
+          <td id="trackball-row">
+			<input type="button" id="trackball" value="Trackball On" tabindex="1">
+          </td>
           <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
 			<input type="button" id="directions" value="NESW On" tabindex="1">
           </td>
-		  <td title="Whether to show actions at lower left of main screen.">
-			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
-		  </td>
 		</tr>
 		<tr>
           <td colspan="2" title="Use equally spaced colors or an alternate palette.">

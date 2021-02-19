@@ -646,6 +646,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	'os-controls-on', 'change',
 		// 	() => HC.updateOsControls( 'decoration', 'os-controls-on' )
 		// );
+		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
 			() => HC.updateDirectionMarkers( 'decoration', 'directions' )

@@ -318,8 +318,12 @@ function init2( window ) {
 		renderer.clear();
 		renderer.render( scene, viewer.camera );
 		// Scenes rendered later will be in front.
-		renderer.clearDepth();
-		trackball.render();
+		if ( ssettings.get( 'decoration', 'trackball' ) ) {
+
+			renderer.clearDepth();
+			trackball.render();
+
+		}
 		renderer.clearDepth();
 		titlePage.render();
 
@@ -824,9 +828,9 @@ function init2( window ) {
 
 	}
 
-	toggleControlPanel = function () {
+	function setControlPanel( cpOn ) {
 
-		if ( controlpanelDiv.style.display === 'none' ) {
+		if ( cpOn ) {
 
 			controlpanelDiv.style.display = 'block';
 
@@ -836,6 +840,15 @@ function init2( window ) {
 
 		}
 		onWindowResize();
+
+	}
+	setControlPanel( ssettings.get( 'decoration', 'controlpanel' ) );
+
+	toggleControlPanel = function () {
+
+		let cpOn = ! ssettings.get( 'decoration', 'controlpanel' );
+		setControlPanel( cpOn );
+		ssettings.set( 'decoration', 'controlpanel', cpOn );
 
 	};
 
