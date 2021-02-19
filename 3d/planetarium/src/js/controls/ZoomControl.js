@@ -242,6 +242,7 @@ let ZoomControl = function ( viewer, domElement ) {
 	// event handlers - FSM: listen for events and reset state
 	//
 
+	let wheelTimeout = undefined;
 	let activeTimeout = undefined;
 	function onMouseDown( event ) {
 
@@ -257,7 +258,12 @@ let ZoomControl = function ( viewer, domElement ) {
 			activeTimeout = undefined;
 
 		}
+		if ( wheelTimeout ) {
 
+			window.clearTimeout( wheelTimeout );
+			wheelTimeout = undefined;
+
+		}
 		handleMouseDownZoom( event );
 		scope.active = true;
 
@@ -312,12 +318,16 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		event.preventDefault();
 		event.stopPropagation();
-		Annotation.annotate(
-			'Mouse wheel turn ' + ( event.deltaY < 0 ? 'forward' : 'back' ),
-			'quickfade'
-		);
 
-		window.setTimeout( () => Utils.dropOldEvents( handleMouseWheel, 500 )( event ), 1 );
+		wheelTimeout = window.setTimeout( function () {
+
+			Annotation.annotate(
+				'Mouse wheel turn ' + ( event.deltaY < 0 ? 'forward' : 'back' ),
+				'quickfade'
+			);
+			Utils.dropOldEvents( handleMouseWheel, 500 )( event );
+
+		}, 100 );
 
 	}
 
