@@ -243,6 +243,32 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		} );
 		HtmlView.init();
 
+		function enableExpandButton( buttonId, rootId ) {
+
+			addListenerById( buttonId, 'click', function () {
+
+				let button = document.getElementById( buttonId );
+				button.value = button.value === '+' ? '-' : '+';
+				let root = document.getElementById( rootId );
+				let hidable = root.getElementsByClassName( 'hidable' );
+				let display = button.value === '+' ? 'none' : 'table-row';
+				for ( let idx = 0; idx < hidable.length; idx ++ ) {
+
+					hidable[ idx ].style.display = display;
+
+				}
+
+			}, false );
+
+		}
+		enableExpandButton( 'location-button', 'location' );
+		enableExpandButton( 'view-button', 'view' );
+		enableExpandButton( 'datetime-button', 'time' );
+		enableExpandButton( 'planets-button', 'planets' );
+		enableExpandButton( 'stars-button', 'stars' );
+		enableExpandButton( 'decorations-button', 'decorations' );
+		enableExpandButton( 'options-button', 'options' );
+
 		addListenerById(
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 

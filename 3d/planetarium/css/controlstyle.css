@@ -24,7 +24,7 @@ div.controls {
 }
 
 div.controls span {
-    padding: 4px 16px;
+    //padding: 4px 16px;
     text-decoration: none;
 }
 
@@ -67,12 +67,24 @@ div.controls .heading {
 	display: block;
 }
 
+.hidable {
+	display: none;
+}
+
 .accordion {
     padding: 4px 16px;
     display: block;
     color: #3f3;
     transition: 0.2s;
     cursor: pointer;
+}
+
+.accordion td {
+	padding-right: 16px;
+}
+
+.accordion .data {
+	color: #8d8;
 }
 
 .kbAccessible .accordion:focus {

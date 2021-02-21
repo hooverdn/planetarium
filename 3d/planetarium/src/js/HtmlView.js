@@ -383,6 +383,7 @@ class HtmlView {
 		if ( range ) range.value = roundToStepAsString( value, range.step );
 
 		const number = document.getElementById( item + '-number' );
+		const span = document.getElementById( item + '-span' );
 		if ( number ) {
 
 			const roundedString = roundToStepAsString( value, number.step );
@@ -393,6 +394,7 @@ class HtmlView {
 				number.value = roundToStepAsString( value, number.step );
 
 			}
+			if ( span ) span.innerHTML = roundedString;
 
 		}
 
@@ -863,6 +865,9 @@ class HtmlView {
 			document.getElementById( 'datetime-date' ).value = date;
 			//document.getElementById( 'os-date' ).value = date;
 
+			document.getElementById( 'date-span' ).innerHTML =
+				year + ', ' + month + ', ' + date;
+
 			let hours = Thizz.intToString(
 				local_time
 					? datetime.getHours()
@@ -888,8 +893,14 @@ class HtmlView {
 
 			document.getElementById( 'time-rate' ).value =
 				'' + API.getTimeRate();
+			offset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value =
-				'' + API.getSetting( 'time', 'gmt_offset' );
+				'' + offset;
+
+			document.getElementById( 'time-span' ).innerHTML =
+				hours + 'h ' + minutes + 'm ' + seconds + 's ' +
+				( local_time ? 'Local' : 'UTC' +
+				  ( offset === 0 ? '' : ' + ' + offset ) );
 
 		}
 
