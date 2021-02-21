@@ -301,10 +301,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td><input type="button" id="location-button" value="&plus;"></td>
 				  <td>Location: </td>
 				  <td colspan="2" class="data">
-					Long. <span id="longitude-span"></span>,
+					<span id="longitude-span"></span>,
 				  </td>
 				  <td colspan="2" class="data location_hidable">
-					Lat. <span id="latitude-span"></span>
+					<span id="latitude-span"></span>
 				  </td>
 				</tr>
 			  </table>
@@ -379,11 +379,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<div id="view-span" class="accordion"
 				 title="Direction of view, zoom, view planet, etc.">
 	  <table>
-		<tr id="lat-row">
+		<tr>
 		  <td><input type="button" id="view-button" value="&plus;"></td>
 
 		  <td>
-			View Direction
+			View
 		  </td>
 		  <td colspan="2" class="data">
 			R.A. <span id="rt_ascension-span"></span>
@@ -551,6 +551,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <table>
 		<tr>
 		  <td><input type="button" id="datetime-button" value="&plus;"></td>
+		  <td>Date and Time</td>
+		</tr>
+	  <!--
 		  <td>Date</td>
 		  <td><span id="date-span"></span></td>
 		</tr>
@@ -559,45 +562,56 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td>Time</td>
 		  <td><span id="time-span"></span></td>
 		</tr>
+		-->
 	  </table>
 	</div>
     <div id="time" class="control">
       <div class="nonoption">
         <table class="timetable">
-		  <tr class="hidable">
-            <td colspan="6">Date:
+		  <tr>
+            <td colspan="5">
 			  <input type="number" id="datetime-year" class="d5" min="-999" max="9999"
-					 title="Year" tabindex="1">
-              -
-			  <input type="number" id="datetime-month" class="d3" min="0" max="13"
-					 title="Month" tabindex="1">
-              -
-			  <input type="number" id="datetime-date" class="d3" min="0" max="32"
+					 title="Year" tabindex="1">,
+			  <select class="cpselect" id="datetime-month"
+					  title="Month" tabindex="1">
+				<option value="1">Jan
+				<option value="2">Feb
+				<option value="3">Mar
+				<option value="4">Apr
+				<option value="5">May
+				<option value="6">Jun
+				<option value="7">Jul
+				<option value="8">Aug
+				<option value="9">Sep
+				<option value="10">Oct
+				<option value="11">Nov
+				<option value="12">Dec
+			  </select>
+              <input type="number" id="datetime-date" class="d3" min="0" max="32"
 					 title="Day of Month" tabindex="1">
 			</td>
 		  </tr>
-		  <tr class="hidable" >
-            <td colspan="6">
-			  Time: 
-					<input type="number" id="datetime-hours" class="d3" min="-1" max="24"
-						   title="Hour (0-23)" tabindex="1">
-              :
-					<input type="number" id="datetime-minutes" class="d3" min="-1" max="60"
-						   title="Minute" tabindex="1">
-              :
-					<input type="number" id="datetime-seconds" class="d3" min="-1" max="60"
-						   title="Second" tabindex="1">
+		  <tr>
+            <td colspan="5">
+					<input type="number" id="datetime-hours" class="d2" min="-1" max="24"
+						   title="Hour (0-23)" tabindex="1">h
+              		<input type="number" id="datetime-minutes" class="d2" min="-1" max="60"
+						   title="Minute" tabindex="1">m
+              		<input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
+						   title="Second" tabindex="1">s
+					<span id="timezone-span">
 			</td>
 		  </tr>
-		  <tr class="hidable">
+		  <tr>
             <td colspan="2">
 			  <input type="button" class="nonoption" id="real-time"
 					  title="Set current time, rate 1, clock started." tabindex="1"
 					 value="Use Real Time">
 			</td>
             <td colspan="3">
-              <input type="button" class="nonoption" id="toggle-clock"
-					 value="Clock Running" tabindex="1">
+			  <input type="button" id="localtime" class="nonoption"
+			   title="Set timezone &ndash; UTC or local time as set on the computer."
+			   value="Set Timezone to UTC" tabindex="1">
 			</td>
 		  </tr>
           <tr class="hidable">
@@ -622,9 +636,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
 			</td>
             <td colspan="3">
-			  <input type="button" id="localtime" class="nonoption"
-			   title="Use local time as set on the computer."
-			   value="Use Local Time" tabindex="1">
+              <input type="button" class="nonoption" id="toggle-clock"
+					 value="Clock Running" tabindex="1">
 			</td>
           </tr>
 		</table>

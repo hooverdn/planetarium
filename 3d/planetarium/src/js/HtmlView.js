@@ -386,7 +386,7 @@ class HtmlView {
 		const span = document.getElementById( item + '-span' );
 		if ( number ) {
 
-			const roundedString = roundToStepAsString( value, number.step );
+			let roundedString = roundToStepAsString( value, number.step );
 			if ( number !== document.activeElement ||
 						 ( number.value != value && number.value !== roundedString ) ) {
 
@@ -394,7 +394,36 @@ class HtmlView {
 				number.value = roundToStepAsString( value, number.step );
 
 			}
-			if ( span ) span.innerHTML = roundedString;
+			if ( span ) {
+
+				if ( item === 'longitude' ) {
+
+					if ( roundedString.charAt( 0 ) === '-' ) {
+
+						roundedString = roundedString.substr( 1 ) + ' W';
+
+					} else {
+
+						roundedString += ' E';
+
+					}
+
+				} else if ( item === 'latitude' ) {
+
+					if ( roundedString.charAt( 0 ) === '-' ) {
+
+						roundedString = roundedString.substr( 1 ) + ' S';
+
+					} else {
+
+						roundedString += ' N';
+
+					}
+
+				}
+				span.innerHTML = roundedString;
+
+			}
 
 		}
 
@@ -847,12 +876,16 @@ class HtmlView {
 			document.getElementById( 'datetime-year' ).value = year;
 			//document.getElementById( 'os-year' ).value = year;
 
-			let month = Thizz.intToString(
-				local_time
-					? datetime.getMonth() + 1
-					: datetime.getUTCMonth() + 1,
-				2
-			);
+			// let month = '' + Thizz.intToString(
+			// 	local_time
+			// 		? datetime.getMonth() + 1
+			// 		: datetime.getUTCMonth() + 1,
+			// 	2
+			// );
+			let month = '' +
+				( local_time
+				  ? datetime.getMonth() + 1
+				  : datetime.getUTCMonth() + 1 );
 			document.getElementById( 'datetime-month' ).value = month;
 			//document.getElementById( 'os-month' ).value = month;
 
@@ -864,9 +897,6 @@ class HtmlView {
 			);
 			document.getElementById( 'datetime-date' ).value = date;
 			//document.getElementById( 'os-date' ).value = date;
-
-			document.getElementById( 'date-span' ).innerHTML =
-				year + ', ' + month + ', ' + date;
 
 			let hours = Thizz.intToString(
 				local_time
@@ -897,10 +927,10 @@ class HtmlView {
 			document.getElementById( 'gmt_offset' ).value =
 				'' + offset;
 
-			document.getElementById( 'time-span' ).innerHTML =
-				hours + 'h ' + minutes + 'm ' + seconds + 's ' +
-				( local_time ? 'Local' : 'UTC' +
-				  ( offset === 0 ? '' : ' + ' + offset ) );
+			document.getElementById( 'timezone-span' ).innerHTML =
+				'(' + ( local_time ?
+					'Local' :
+					'UTC' + ( offset === 0 ? '' : ' + ' + offset ) ) + ')';
 
 		}
 
