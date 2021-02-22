@@ -396,6 +396,7 @@ class HtmlView {
 			}
 			if ( span ) {
 
+				roundedString = roundToStepAsString( value, 0.1 );
 				if ( item === 'longitude' ) {
 
 					if ( roundedString.charAt( 0 ) === '-' ) {

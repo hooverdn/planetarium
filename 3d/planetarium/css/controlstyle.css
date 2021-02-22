@@ -86,12 +86,14 @@ div.controls .heading {
 }
 
 .accordion td {
-	padding-right: 12px;
+	padding-left: 6px;
 }
 
 .accordion .data {
+	width: 6em;
 	font-size: 20px;
 	color: #8d8;
+	text-align: right;
 }
 
 .kbAccessible .accordion:focus {
