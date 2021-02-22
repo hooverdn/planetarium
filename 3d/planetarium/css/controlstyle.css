@@ -49,6 +49,10 @@ div.annotation {
     //text-align: center;
 }
 
+.rowspaced {
+	border-spacing: 0 1ex;
+}
+
 div.controls .heading {
     display: block;
     color: white;
@@ -72,6 +76,8 @@ div.controls .heading {
 }
 
 .accordion {
+	font-size: 26px;
+	margin-top: 1ex;
     padding: 4px 16px;
     display: block;
     color: #3f3;
@@ -80,10 +86,11 @@ div.controls .heading {
 }
 
 .accordion td {
-	padding-right: 16px;
+	padding-right: 12px;
 }
 
 .accordion .data {
+	font-size: 20px;
 	color: #8d8;
 }
 
@@ -174,18 +181,19 @@ input[type="number"]:hover,
 
 input[type="number"].d2 {
     width: 2.2em;
-    text-align: center;
+    text-align: right;
 }
 input[type="number"].d3 {
     width: 2.6em;
-    text-align: center;
+    text-align: right;
 }
 input[type="number"].d4 {
     width: 3.2em;
-    text-align: center;
+    text-align: right;
 }
 input[type="number"].d5 {
     width: 4em;
+    text-align: right;
 	padding-right: 0.25em;
 }
 

@@ -134,7 +134,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="reload" value="Reload" tabindex="1">
 		  </div>
 		  <div id="controls-inner">
-			<table class="nonoption">
+			<table class="nonoption rowspaced">
 			  <tr>
 				<td>Home Planet:</td>
 				<td id="home-planet" colspan="3"
@@ -295,7 +295,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </tr>
 			</table>
 			<div id="viewer-location" class="accordion"
-				  title="Latitude, longitude, and distance of the viewer from center of the planet.">
+				  title="Latitude, longitude, and distance of the viewer from center of home planet.">
 			  <table>
 				<tr>
 				  <td><input type="button" id="location-button" value="&plus;"></td>
@@ -310,24 +310,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  </table>
 			</div>
 			<div id="location" class="control">
-			  <table>
+			  <table class="rowspaced">
 				<tr>
-				  <td colspan="2">
-					<input type="button" id="floating" value="Fixed Position" tabindex="1"
+				  <td>Position:&nbsp;</td>
+				  <td>
+					<input type="button" id="floating" value="Fixed" tabindex="1"
 						   title="Whether location rotates with planet (fixed) or not (floating)."
 						   >
 				  </td>
-				  <td colspan="3">
+				  <td colspan="2">
 					<input type="button"
 						   id="geolocate"
-						   value=" GPS" tabindex="1">
+						   value="Set GPS" tabindex="1">
 				  </td>
 				</tr>
-				<tr id="altitude-row" title="Distance from center of planet.">
+				<tr id="altitude-row" title="Distance from center of home planet.">
 				  <td colspan="1">
 					Rad.
 				  </td>
-				  <td colspan="1">
+				  <td colspan="2">
 					<input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
 				  </td>
 				  <td>
@@ -339,7 +340,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">
 					Long.&nbsp;&nbsp;
 				  </td>
-				  <td colspan="1">
+				  <td colspan="2">
 					<input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
 				  </td>
 				  <td>
@@ -350,7 +351,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">
 					Lat.&nbsp;&nbsp;
 				  </td>
-				  <td colspan="1">
+				  <td colspan="2">
 					<input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
 				  </td>
 				  <td>
@@ -377,51 +378,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</div>
 
 			<div id="view-span" class="accordion"
-				 title="Direction of view, zoom, view planet, etc.">
+				 title="Direction of view, zoom, etc.">
 	  <table>
 		<tr>
 		  <td><input type="button" id="view-button" value="&plus;"></td>
 
 		  <td>
-			View
+			View:
 		  </td>
 		  <td colspan="2" class="data">
-			R.A. <span id="rt_ascension-span"></span>
+			RA <span id="rt_ascension-span"></span>
 		  </td>
 		  <td colspan="2" class="data">
-			Dec. <span id="declination-span"></span>
+			Dec <span id="declination-span"></span>
 		  </td>
 		</tr>
 	  </table>
 	</div>
     <div id="view" class="control">
-      <table class="nonoption">
-		<!--
-		<tr>
-		  <td>
-			<input type="button"
-				   id="viewMode"
-				   value="Alt-Az"
-				   title="Alt-azimuth, equatorial, both, or none." tabindex="1">
-		  </td>
-		  <td>
-			<input type="button"
-				   id="equMode"
-				   value="Planet Equatorial"
-				   title="Whether equatorial coordinates are standard (Earth-centric) or planet-centrice."
-				   tabindex="1">
-		  </td>
-		</tr>
-		<tr id="looking-at-row">
-		  <td>Looking at: </td>
-		  <td id="os-RA">
-			RA: ra
-		  </td>
-		  <td id="os-D">
-			D: dd
-		  </td>
-		</tr>
-		<tr id="elevation-row">
+      <table class="nonoption rowspaced">
+		<tr id="elevation-row" class="hidable">
           <td>
             Elevation
           </td>
@@ -432,7 +408,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
           </td>
         </tr>
-        <tr id="rotation-row">
+        <tr id="rotation-row" class="hidable">
           <td>
             Rotation
           </td>
@@ -443,7 +419,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
-        <tr id="roll-row">
+        <tr id="roll-row" class="hidable">
           <td>
             Roll
           </td>
@@ -454,7 +430,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
-		-->
         <tr id="ra-row" title="Sky longitude of center of screen." class="hidable">
           <td>
             RA
@@ -567,7 +542,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
     <div id="time" class="control">
       <div class="nonoption">
-        <table class="timetable">
+        <table class="timetable rowspaced">
 		  <tr>
             <td colspan="5">
 			  <input type="number" id="datetime-year" class="d5" min="-999" max="9999"
@@ -599,7 +574,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						   title="Minute" tabindex="1">m
               		<input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
 						   title="Second" tabindex="1">s
-					<span id="timezone-span">
+					&nbsp;&nbsp;<span id="timezone-span"></span>
 			</td>
 		  </tr>
 		  <tr>
@@ -611,7 +586,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <td colspan="3">
 			  <input type="button" id="localtime" class="nonoption"
 			   title="Set timezone &ndash; UTC or local time as set on the computer."
-			   value="Set Timezone to UTC" tabindex="1">
+			   value="Toggle UTC" tabindex="1">
 			</td>
 		  </tr>
           <tr class="hidable">
@@ -654,7 +629,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
     <div id="planets" class="control">
-      <table class="nonoption">
+      <table class="nonoption rowspaced">
         <tr>
           <td>
             Planets
@@ -727,7 +702,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
     <div id="stars" class="control">
-      <table class="nonoption">
+      <table class="nonoption rowspaced">
         <tr title="Affects size of bright stars, brightness of dim stars." class="hidable">
           <td>
             Brightness
@@ -774,7 +749,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
     <div id="decorations" class="control">
-	  <table class="nonoption">
+	  <table class="nonoption rowspaced">
         <tr title="Toggle lines of latitude, longitude, and ecliptic." class="hidable">
           <td>
 			<input type="button" id="os-lines" value="Lines" tabindex="1">
@@ -805,7 +780,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
     <div id="options" class="control">
-	  <table class="nonoption">
+	  <table class="nonoption rowspaced">
 		<tr class="hidable">
           <td id="trackball-row">
 			<input type="button" id="trackball" value="Trackball On" tabindex="1">

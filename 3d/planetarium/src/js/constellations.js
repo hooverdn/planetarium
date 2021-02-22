@@ -526,7 +526,7 @@ let constellations =
 				'longitude': 258
 			}
 		],
-		'explan': 'The <it>mighty</it> Hercules, to you'
+		'explan': 'The <i>Mighty</i> Hercules, to you'
 	},
 	'Hor': {
 		'abbr': 'Hor',
