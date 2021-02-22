@@ -1072,7 +1072,7 @@ class HtmlView {
 
 		}
 		const noRollSet = API.getSetting( 'view', 'noroll' );
-		rollable.value = noRollSet ? 'No Roll' : 'Roll';
+		rollable.value = noRollSet ? 'No Roll' : 'Can Roll';
 		// document.getElementById( 'roll-range' ).disabled = API.getNoRoll();
 		// document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
 		document.getElementById( 'bearing-range' ).disabled = API.getNoRoll();
