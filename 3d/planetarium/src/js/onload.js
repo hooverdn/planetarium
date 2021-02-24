@@ -250,11 +250,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				let button = document.getElementById( buttonId );
 				button.value = button.value === '+' ? '-' : '+';
 				let root = document.getElementById( rootId );
-				let hidable = root.getElementsByClassName( 'hidable' );
+				let advanced = root.getElementsByClassName( 'advanced' );
 				let display = button.value === '+' ? 'none' : 'table-row';
-				for ( let idx = 0; idx < hidable.length; idx ++ ) {
+				for ( let idx = 0; idx < advanced.length; idx ++ ) {
 
-					hidable[ idx ].style.display = display;
+					advanced[ idx ].style.display = display;
 
 				}
 

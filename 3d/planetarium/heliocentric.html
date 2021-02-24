@@ -137,7 +137,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  title="Latitude, longitude, and distance of the viewer from center of home planet.">
 			  <table>
 				<tr>
-				  <td><input type="button" id="location-button" value="&plus;"></td>
+				  <td><input type="button" style="width: 1em;" id="location-button" value="&plus;"></td>
 				  <td>Location: </td>
 				  <td class="data" id="longitude-span"></td>
 				  <td class="data" id="latitude-span"></td>
@@ -214,7 +214,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						   min="1" max="100000" step=".1" tabindex="1">
 				  </td>
 				</tr>
-				<tr id="long-row" class="hidable">
+				<tr id="long-row" class="advanced">
 				  <td colspan="1">
 					Long.&nbsp;&nbsp;
 				  </td>
@@ -225,7 +225,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					<input type="number" class="locationnum" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
 				  </td>
 				</tr>
-				<tr id="lat-row" class="hidable">
+				<tr id="lat-row" class="advanced">
 				  <td colspan="1">
 					Lat.&nbsp;&nbsp;
 				  </td>
@@ -237,7 +237,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 						   >
 				  </td>
 				</tr>
-				<tr id="location-decimals-row" class="hidable"
+				<tr id="location-decimals-row" class="advanced"
 					title="Number of decimal places in Latitude, Longitude, and Altitude.">
 				  <td colspan="3">
 					Location Decimals
@@ -252,7 +252,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					</select>
 				  </td>
 				</tr>
-				<tr class="hidable">
+				<tr class="advanced">
 				  <td colspan="4">
 					<input type="button"
 						   id="restoreLocationDefaults"
@@ -272,7 +272,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				 title="Direction of view, zoom, etc.">
 	  <table>
 		<tr>
-		  <td><input type="button" id="view-button" value="&plus;"></td>
+		  <td><input type="button" style="width: 1em;" id="view-button" value="&plus;"></td>
 
 		  <td>
 			View:
@@ -395,8 +395,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</select>
 		  </td>
 		</tr>
-		<tr class="hidable"></tr>
-		<tr id="elevation-row" class="hidable">
+		<tr class="advanced"></tr>
+		<tr id="elevation-row" class="advanced">
 		  <td colspan="2">
             Elevation
           </td>
@@ -407,7 +407,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="elevation-number" min="-90" max="90" step=".1" tabindex="1">
           </td>
         </tr>
-        <tr id="rotation-row" class="hidable">
+        <tr id="rotation-row" class="advanced">
 		  <td colspan="2">
             Rotation
           </td>
@@ -418,7 +418,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="rotation-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
-        <tr id="roll-row" class="hidable">
+        <tr id="roll-row" class="advanced">
 		  <td colspan="2">
             Roll
           </td>
@@ -429,8 +429,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <input type="number" class="d5" id="roll-number" min="-181" max="181" step=".1" tabindex="1">
           </td>
         </tr>
-		<tr class="hidable"></tr>
-        <tr id="ra-row" title="Sky longitude of center of screen." class="hidable">
+		<tr class="advanced"></tr>
+        <tr id="ra-row" title="Sky longitude of center of screen." class="advanced">
 		  <td colspan="2">
             RA
           </td>
@@ -443,7 +443,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   tabindex="1">
           </td>
         </tr>
-		<tr id="decl-row" title="Sky latitude of center of screen." class="hidable">
+		<tr id="decl-row" title="Sky latitude of center of screen." class="advanced">
 		  <td colspan="2">
             Dec.
           </td>
@@ -458,7 +458,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
         <tr id="bearing-row"
 			title="Angle of &quot;up&quot; to home planet's &quot;north&quot;."
-			class="hidable">
+			class="advanced">
 		  <td colspan="2">
             Bearing
           </td>
@@ -471,7 +471,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   tabindex="1">
           </td>
         </tr>
-		<tr class="hidable"></tr>
+		<tr class="advanced"></tr>
         <tr>
 		  <td colspan="2">
             Zoom
@@ -492,7 +492,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="3"><hr></td>
 		</tr>
 		-->
-		<tr class="hidable">
+		<tr class="advanced">
 		  <td colspan="4">
 			<input type="button"
 				   id="restoreViewDefaults"
@@ -504,7 +504,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   title="Toggle whether roll is allowed." tabindex="1">
 		  </td>
 		</tr>
-		<tr id="view-decimals-row" class="hidable"
+		<tr id="view-decimals-row" class="advanced"
 			title="Number of decimal places in Latitude, Longitude, and Altitude.">
 		  <td colspan="4">
 			View Decimals
@@ -526,7 +526,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Date/time, timezone, rate of passage of time.">
 	  <table>
 		<tr>
-		  <td><input type="button" id="datetime-button" value="&plus;"></td>
+		  <td><input type="button" style="width: 1em;" id="datetime-button" value="&plus;"></td>
 		  <td>Date and Time</td>
 		</tr>
 	  <!--
@@ -590,7 +590,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			   value="Toggle UTC" tabindex="1">
 			</td>
 		  </tr>
-          <tr class="hidable">
+          <tr class="advanced">
 			<td style="width:5em;"
 				title="Number of planetarium seconds per real second."
 				>
@@ -606,7 +606,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					 value="Set Rate To 1" tabindex="1">
 			</td>
           </tr>
-		  <tr class="hidable">
+		  <tr class="advanced">
 			<td title="Time offset from UTC" colspan="2">
 			  UTC &plus;
 			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
@@ -624,7 +624,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Size of planets, brightness of Sun.">
 	  	  <table>
 		<tr>
-		  <td><input type="button" id="planets-button" value="&plus;"></td>
+		  <td><input type="button" style="width: 1em;" id="planets-button" value="&plus;"></td>
 		  <td>Planet Magnification</td>
 		</tr>
 	  </table>
@@ -683,7 +683,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="1">
           </td>
         </tr>
-		<tr class="hidable">
+		<tr class="advanced">
 		  <td colspan="2">
 			<input type="button" class="centered" id="restorePlanetDefaults"
 				   value="Restore Planet Defaults"
@@ -697,14 +697,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Size, brightness, and color intensity of stars.">
 	  <table>
 		<tr>
-	  	  <td><input type="button" id="stars-button" value="&plus;"></td>
+		  <td><input type="button" style="width: 1em;" id="stars-button" value="&plus;"></td>
 		  <td>Stars</td>
 		</tr>
 	  </table>
 	</div>
     <div id="stars" class="control">
       <table class="nonoption rowspaced">
-        <tr title="Affects size of bright stars, brightness of dim stars." class="hidable">
+        <tr title="Affects size of bright stars, brightness of dim stars." class="advanced">
           <td>
             Brightness
           </td>
@@ -717,7 +717,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="1">
           </td>
         </tr>
-        <tr title="Color intensity of stars" class="hidable">
+        <tr title="Color intensity of stars" class="advanced">
           <td>
             Color Level
           </td>
@@ -730,8 +730,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="1">
           </td>
         </tr>
-		<tr class="hidable">
-		  <td>
+		<tr class="advanced">
+		  <td colspan="2">
 			<input type="button" class="centered" id="restoreStarDefaults"
 				   value="Restore Star Defaults"
 				   title="Brightness 80, color level 5" tabindex="1">
@@ -744,21 +744,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Lines, labels, label colors.">
 	  <table>
 		<tr>
-		  <td><input type="button" id="decorations-button" value="&plus;"></td>
-		  <td>Screen Decorations</td>
+		  <td><input type="button" style="width: 1em;" id="decorations-button" value="&plus;"></td>
+		  <td>Information</td>
 		</tr>
 	  </table>
 	</div>
     <div id="decorations" class="control">
 	  <table class="nonoption rowspaced">
-        <tr title="Toggle lines of latitude, longitude, and ecliptic.">
-          <td>
+        <tr>
+          <td title="Toggle lines of latitude, longitude, and ecliptic.">
 			<input type="button" id="os-lines" value="Lines" tabindex="1">
           </td>
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels" tabindex="1">
 		  </td>
-		  <td title="Whether to show actions at lower left of main screen.">
+        <tr class="advanced">
+		  <td colspan="2" title="Whether to show actions at lower left of main screen.">
 			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
 		  </td>
 		</tr>
@@ -775,14 +776,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  title="Options are settings that I think you will not change often.  They are not reset by &quot;All Defaults&quot;.">
 	  <table>
 		<tr>
-		  <td><input type="button" id="options-button" value="&plus;"></td>
+		  <td><input type="button" style="width: 1em;" id="options-button" value="&plus;"></td>
 		  <td>Options</td>
 		</tr>
 	  </table>
 	</div>
     <div id="options" class="control">
 	  <table class="nonoption rowspaced">
-		<tr class="hidable">
+		<tr class="advanced">
           <td id="trackball-row">
 			<input type="button" id="trackball" value="Trackball On" tabindex="1">
           </td>
@@ -790,12 +791,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="directions" value="NESW On" tabindex="1">
           </td>
 		</tr>
-		<tr class="hidable">
+		<tr class="advanced">
           <td colspan="2" title="Use equally spaced colors or an alternate palette.">
 			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
 		  </td>
 		</tr>
-		<tr class="hidable">
+		<tr class="advanced">
 		  <td colspan="2"><input type="button" class="centered" id="exportImport"
 								 value="Export/Import Settings"
 								 tabindex="1"></td>
