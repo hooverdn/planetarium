@@ -78,19 +78,20 @@ div.controls .heading {
 .accordion {
 	font-size: 26px;
 	margin-top: 1ex;
-    padding: 4px 16px;
+    padding: 4px 4px;
     display: block;
     color: #3f3;
     transition: 0.2s;
     cursor: pointer;
+	width: auto;
 }
 
 .accordion td {
-	padding-left: 6px;
+	padding-left: 2px;
 }
 
 .accordion .data {
-	width: 6em;
+	width: 4.5em;
 	font-size: 20px;
 	color: #8d8;
 	text-align: right;

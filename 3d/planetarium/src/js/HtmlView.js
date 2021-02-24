@@ -34,6 +34,8 @@ const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 const decimalsToWidth = { 0: '3.2em', 1: '4em', 2: '4em', 3: '4.6em', 4: '5.2em' };
 const datetime = new Date();
 
+const blanks = [ '', '\u00a0', '\u00a0\u00a0', '\u00a0\u00a0\u00a0', '\u00a0\u00a0\u00a0\u00a0' ];
+
 // Table of visibility of moons.  Planets not in the table are always
 // visible and listed in drop menus.
 const planetVisibilityMap = {
@@ -392,7 +394,9 @@ class HtmlView {
 			if ( span ) {
 
 				roundedString = roundToStepAsString( value, 0.1 );
-				if ( item === 'longitude' ) {
+				switch ( item ) {
+
+				case 'longitude':
 
 					if ( roundedString.charAt( 0 ) === '-' ) {
 
@@ -403,9 +407,9 @@ class HtmlView {
 						roundedString += ' E';
 
 					}
+					break;
 
-				} else if ( item === 'latitude' ) {
-
+				case 'latitude':
 					if ( roundedString.charAt( 0 ) === '-' ) {
 
 						roundedString = roundedString.substr( 1 ) + ' S';
@@ -415,8 +419,20 @@ class HtmlView {
 						roundedString += ' N';
 
 					}
+					break;
+
+				case 'rt_ascension':
+				case 'declination':
+
+					if ( roundedString.length < 6 ) {
+
+						roundedString = blanks[ 6 - roundedString.length ] + roundedString;
+
+					}
+					break;
 
 				}
+
 				span.innerHTML = roundedString;
 
 			}
@@ -468,7 +484,7 @@ class HtmlView {
 
 		case 'floating':
 			document.getElementById( 'floating' ).value =
-				value ? 'Floating' : 'Fixed';
+				value ? 'Float' : 'Fixed';
 			break;
 
 		case 'lines':
@@ -975,8 +991,6 @@ class HtmlView {
 
 	static setLocationValues( forceGeolocate ) {
 
-		var latitude = API.getSetting( 'location', 'latitude' );
-		var longitude = API.getSetting( 'location', 'longitude' );
 		if ( forceGeolocate ) {
 
 			API.geolocate();
