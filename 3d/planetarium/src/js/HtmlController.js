@@ -68,8 +68,6 @@ class HtmlController {
 				break;
 
 			case 'view-rotation':
-				value = - value + 90;
-				if ( value > 180 ) value -= 360;
 				API.rotate( undefined, value, undefined );
 				break;
 

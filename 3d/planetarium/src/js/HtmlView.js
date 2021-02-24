@@ -373,12 +373,7 @@ class HtmlView {
 	static setNumber( section, item, value ) {
 
 		value = value || API.getSetting( section, item );
-		if ( section === 'view' && item === 'rotation' ) {
 
-			value = - value + 90;
-			if ( value > 180 ) value -= 360;
-
-		}
 		const range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
 
@@ -985,17 +980,6 @@ class HtmlView {
 		if ( forceGeolocate ) {
 
 			API.geolocate();
-
-		} else if ( latitude == 500 || longitude == 500 ) {
-
-			// geolocate
-			if ( ! API.geolocate() ) {
-
-				// use backup values
-				API.setSetting( 'location', 'latitude', 40.0 );
-				API.setSetting( 'location', 'longitude', - 100.0 );
-
-			}
 
 		}
 

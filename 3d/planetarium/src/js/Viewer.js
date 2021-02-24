@@ -751,7 +751,7 @@ class Viewer {
 
 	rotate( elevation, rotation, roll ) {
 
-		Utils.rotate( this.camera, elevation, rotation, roll );
+		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
@@ -1031,7 +1031,7 @@ Viewer.prototype.saveViewElements = function () {
 
 		}
 		let elevation = Utils.degrees( euler.x );
-		let rotation = Utils.degrees( euler.y );
+		let rotation = Utils.degrees( euler.y ) - 90;
 		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
 
 		if ( elevation > 90 ) elevation -= 180;

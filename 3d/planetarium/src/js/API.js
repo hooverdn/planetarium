@@ -325,22 +325,7 @@ class API {
 
 	}
 
-	static geolocateError() {
-
-		var latitude = ssettings.get( 'location', 'latitude' );
-		var longitude = ssettings.get( 'location', 'longitude' );
-
-		if ( latitude == 500 || longitude == 500 ) {
-
-			// fake values, use backup values
-
-			ssettings.set( 'location', 'latitude', 40.0, false );
-			ssettings.set( 'location', 'longitude', - 100.0 );
-
-		}
-		// otherwise no change
-
-	}
+	static geolocateError() {}
 
 	static setTracking( tracked, doCallbacks ) {
 
@@ -496,8 +481,15 @@ class API {
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		if ( initialized )
-			setTimeout( API.geolocate, 250 );
+		if ( initialized ) {
+
+			viewer.setLatLong(
+				ssettings.get( 'location', 'latitude' ),
+				ssettings.get( 'location', 'longitude' )
+			);
+			viewer.setAltitude( ssettings.get( 'location', 'altitude' ) );
+
+		}
 
 	}
 

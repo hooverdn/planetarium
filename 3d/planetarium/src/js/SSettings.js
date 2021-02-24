@@ -318,27 +318,12 @@ class SSettings {
 
 				// If geolocation doesn't work,  we want lat
 				// and long to stay the same.
-				let latitude = undefined;
-				let longitude = undefined;
-				if ( section === 'location' ) {
-
-					latitude = this.settings[ section ].latitude;
-					longitude = this.settings[ section ].longitude;
-
-
-				}
 
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
 				if ( section === 'decoration' )
 					this.settings[ section ].labelpalette = labelpalette;
 
-				if ( section === 'location' ) {
-
-					this.settings[ section ].latitude = latitude;
-					this.settings[ section ].longitude = longitude;
-
-				}
 				try {
 
 					localStorage.setItem(
@@ -371,20 +356,20 @@ class SSettings {
 
 var defaultSettings = {
 	general: {
-		version: '2.0',
+		version: '3.0',
 	},
 	location: {
 		'floating': false,
 		planet: 'earth',
 		'location-decimals': '1',
-		latitude: 500,
-		longitude: 500,
-		altitude: 1,
+		latitude: 0,
+		longitude: 0,
+		altitude: 4,
 	},
 	view: {
 		tracking: 'none',
 		'view-decimals': '1',
-		elevation: 22,
+		elevation: - 89,
 		rotation: 0,
 		roll: 0,
 		noroll: true,

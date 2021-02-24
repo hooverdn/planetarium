@@ -327,6 +327,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'geolocate', 'click', HC.geolocate );
 
 		addListenerById(
+			'restoreLocationDefaults', 'click',
+			HC.restoreLocationDefaults
+		);
+
+		addListenerById(
 			'view-decimals', 'change',
 			() => HC.updateValue( 'view', 'view-decimals' ) );
 		// addListenerById( 'viewMode', 'click', HC.cycleViewMode );
@@ -350,7 +355,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				'view', 'rotation', 'number', 'range', - 180, 180 ) );
 		addListenerById(
 			'rotation-number', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'roll-rotation', 'blur', HtmlView.blurNumber );
+		addListenerById( 'rotation-number', 'blur', HtmlView.blurNumber );
 
 		addListenerById(
 			'roll-range', 'input',

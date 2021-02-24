@@ -129,8 +129,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" class="centered" id="dismiss"
 				   value="Hide" tabindex="1">
 			<input type="button" class="centered" id="restoreDefaults"
-				   value="All Defaults"
-				   title="Set stargazer mode, location from geolocation, current time and timezone, defaults for view, stars, and planets." tabindex="1">
+				   value="All Defaults" tabindex="1">
 			<input type="button" id="reload" value="Reload" tabindex="1">
 		  </div>
 		  <div id="controls-inner">
@@ -201,18 +200,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 					</select>
 				  </td>
-				</tr>
-				<tr>
-				  <td>Position:&nbsp;</td>
-				  <td colspan="2">
+				  <td>&nbsp;Pos:&nbsp;
 					<input type="button" id="floating" value="Fixed" tabindex="1"
 						   title="Whether location rotates with planet (fixed) or not (floating)."
 						   >
-				  </td>
-				  <td colspan="2">
-					<input type="button"
-						   id="geolocate"
-						   value="Set GPS" tabindex="1">
 				  </td>
 				</tr>
 				<tr id="altitude-row" title="Distance from center of home planet.">
@@ -263,6 +254,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="3">3
 					  <option value="4">4
 					</select>
+				  </td>
+				</tr>
+				<tr class="hidable">
+				  <td colspan="4">
+					<input type="button"
+						   id="restoreLocationDefaults"
+						   value="Restore Location Defaults"
+						   tabindex="1">
+				  </td>
+				  <td colspan="1">
+					<input type="button"
+						   id="geolocate"
+						   value="Set From GPS" tabindex="1">
 				  </td>
 				</tr>
 			  </table>
@@ -497,7 +501,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button"
 				   id="restoreViewDefaults"
 				   value="Restore View Defaults"
-				   title="Set elevation 22, rotation 90 (due East), roll 0, zoom 1, no tracking." tabindex="1">
+				   tabindex="1">
 		  </td>
 		  <td>
 			<input type="button" id="rollable" value="No Roll"
@@ -751,7 +755,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
     <div id="decorations" class="control">
 	  <table class="nonoption rowspaced">
-        <tr title="Toggle lines of latitude, longitude, and ecliptic." class="hidable">
+        <tr title="Toggle lines of latitude, longitude, and ecliptic.">
           <td>
 			<input type="button" id="os-lines" value="Lines" tabindex="1">
           </td>

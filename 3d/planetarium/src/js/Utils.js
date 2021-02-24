@@ -81,13 +81,6 @@ Utils.rotate = function () {
 
 		if ( roll === undefined ) roll = 0;
 
-		// The - is because XYZ forms a left hand system (because the
-		// Z-axis points "in", away from the viewer).  The extra PI/2
-		// is because the "direction" of an object at rest is along
-		// its positive Z-axis.  The PI/2 turns it onto its X-axis.  I
-		// would have thought removint the Math.PI/2 and moving
-		// elevation to the Z value would give the same result, but it
-		// doesn't.
 		euler.set(
 			elevation,
 			rotation,
