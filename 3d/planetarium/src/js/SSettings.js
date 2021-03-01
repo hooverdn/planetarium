@@ -133,6 +133,12 @@ class SSettings {
 					var settingsSection = settings[ section ];
 					var defaultsSection = defaults[ section ];
 
+					if ( section === 'general' ) {
+
+						settingsSection.version = defaultsSection.version;
+						continue;
+
+					}
 					if ( typeof settingsSection === 'object' &&
 						 typeof defaultsSection === 'object' ) {
 
@@ -311,19 +317,24 @@ class SSettings {
 
 			if ( this.defaults.hasOwnProperty( section ) ) {
 
-				// Set everything BUT the label palette setting
-				let labelpalette = undefined;
-				if ( section === 'information' )
-					labelpalette = this.settings[ section ].labelpalette;
+				// Set everything BUT information fields that are listed in options.
+				let values;
+				let options = ssettingsOptions[ section ];
+				if ( options !== undefined ) {
 
-				// If geolocation doesn't work,  we want lat
-				// and long to stay the same.
+					values = [];
+					for ( let idx = 0; idx < options.length; idx ++ )
+						values.push( this.settings[ section ][ options[ idx ] ] );
 
+				}
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
-				if ( section === 'information' )
-					this.settings[ section ].labelpalette = labelpalette;
+				if ( options !== undefined ) {
 
+					for ( let idx = 0; idx < options.length; idx ++ )
+						this.settings[ section ][ options[ idx ] ] = values[ idx ];
+
+				}
 				try {
 
 					localStorage.setItem(
@@ -409,6 +420,10 @@ var defaultSettings = {
 		trackball: true,
 		controlpanel: true,
 	},
+};
+
+let ssettingsOptions = {
+	information: [ 'labelpalette', 'directions', 'trackball' ],
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );

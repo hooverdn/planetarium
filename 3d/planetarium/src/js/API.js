@@ -93,7 +93,6 @@ class API {
 		planetName = planetName || ssettings.get( 'location', 'planet' );
 		if ( viewer.setHomePlanet( planetName, jaunt ) ) {
 
-			Bands.bands.setPlanet( planetName );
 			ssettings.set( 'location', 'planet', planetName );
 
 		}

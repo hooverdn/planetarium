@@ -213,8 +213,9 @@ function init2( window ) {
 		viewer.setZoom( zoom );
 
 	}
-	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
+
 	let bands = new Bands( group, isMobile );
+	viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 	bands.setZoom( zoom );
 
 	StarLabel.setColorScheme( ssettings.get( 'information', 'labelpalette' ) );
@@ -246,7 +247,6 @@ function init2( window ) {
 	} );
 
 	ssettings.setRender( render );
-	bands.setPlanet( DecoratedPlanet.homePlanet );
 	redrawPlanets();
 	render();
 
@@ -1074,11 +1074,11 @@ function init2( window ) {
 
 	ssettings.addListener( 'location', 'restore', function ( /* e */ ) {
 
-		viewer.setCameraPosition();
-		//LabeledStar.updateStars( group );
-		//labelManager.updateDisplay( true, true );
-		//refresh();
-		//render();
+		let lat = ssettings.get( 'location', 'latitude' );
+		let longt = ssettings.get( 'location', 'longitude' );
+		let planetName = ssettings.get( 'location', 'planet' );
+		viewer.setHomePlanet( planetName );
+		viewer.setLatLong( lat, longt );
 
 	} );
 

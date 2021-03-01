@@ -41,6 +41,7 @@ import { ssettings } from './SSettings.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
+import Bands from './Bands.js';
 import Utils from './Utils.js';
 import Geometry from './Geometry.js';
 import Triangle from './Triangle.js';
@@ -292,6 +293,7 @@ class Viewer {
 			break;
 
 		}
+		Bands.bands.setPlanet( planetName );
 		this.updatePositionAndView();
 
 	}
@@ -507,6 +509,7 @@ class Viewer {
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		if ( tracking === 'none' ) this.setTracking( 'none' );
+		Bands.bands.setPlanet( planetName );
 
 		return true;
 
