@@ -492,18 +492,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="3"><hr></td>
 		</tr>
 		-->
-		<tr class="advanced">
-		  <td colspan="4">
-			<input type="button"
-				   id="restoreViewDefaults"
-				   value="Restore View Defaults"
-				   tabindex="1">
-		  </td>
-		  <td>
-			<input type="button" id="rollable" value="No Roll"
-				   title="Toggle whether roll is allowed." tabindex="1">
-		  </td>
-		</tr>
 		<tr id="view-decimals-row" class="advanced"
 			title="Number of decimal places in Latitude, Longitude, and Altitude.">
 		  <td colspan="4">
@@ -517,6 +505,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="3">3
 			  <option value="4">4
 			</select>
+		  </td>
+		</tr>
+		<tr class="advanced">
+		  <td colspan="4">
+			<input type="button"
+				   id="restoreViewDefaults"
+				   value="Restore View Defaults"
+				   tabindex="1">
+		  </td>
+		  <td>
+			<input type="button" id="rollable" value="No Roll"
+				   title="Toggle whether roll is allowed." tabindex="1">
 		  </td>
 		</tr>
 	  </table>
@@ -646,7 +646,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
         <tr id="localsystemmag-row" style="display:none">
           <td>
-            Our Moons&nbsp;&nbsp;
+            Local Moons&nbsp;&nbsp;
           </td>
           <td>
             <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
@@ -687,7 +687,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="2">
 			<input type="button" class="centered" id="restorePlanetDefaults"
 				   value="Restore Planet Defaults"
-				   title="Planet mag. 40, sun mag. 5, sun brightness 3." tabindex="1">
+				   title="Planet mag. 40, local moons mag. to 1, sun mag. 5, sun brightness 3." tabindex="1">
 		  </td>
 		</tr>
       </table>
@@ -734,7 +734,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="2">
 			<input type="button" class="centered" id="restoreStarDefaults"
 				   value="Restore Star Defaults"
-				   title="Brightness 80, color level 5" tabindex="1">
+				   title="Brightness 60, color level 5" tabindex="1">
 		  </td>
 		</tr>
       </table>
@@ -811,11 +811,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  tabIndex="1"></canvas>
 		  <div id="msg" style="display:none"></div>
 		  <div id="annotation" class="annotation" style="display:none"></div>
-		  <div id="exIm" style="display:none">
-			To export settings, press "Export" and then copy the text that appears.<br>
-			To import settings, paste the settings text into this window,
-			then press "import".<br>
-			<textarea id="settingsText" tabindex="1"></textarea><br>
+		  <div id="exIm" style="display:none; height: 90%">
+			<div style="margin: 1ex">
+			  To export settings, press "Export" and then copy the text that appears.<br>
+			  To import settings, paste the settings text into this window,
+			  then press "import".<br>
+			  Reload the planetarium page to revert to your pre-import settings.
+			</div>
+			<textarea id="settingsText" tabindex="1" style="margin-left: 1ex; max-height: 80%"></textarea><br>
 			<input type="button" class="centered" id="exportButton"
 				 value="Export"
 				 tabindex="1">

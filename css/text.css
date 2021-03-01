@@ -42,16 +42,21 @@ h3 {
     margin-top: 3ex;
 }
 
+p {
+	margin-top: 2ex;
+}
+
 table.center {
     margin-left:auto;
     margin-right:auto;
 }
 
-
 table.videolist {
-	margin: 1ex 0 1ex 0;
-	border-spacing: 1em 1ex;
-	//border: 1px solid red;
+    margin-left:auto;
+    margin-right:auto;
+	margin: 5ex auto 5ex auto;
+	border-spacing: 3em 3ex;
+	border: 1px solid red;
 }
 
 table.videolist th {
@@ -70,30 +75,115 @@ table.videolist td img {
 	height: auto;
 }
 
+table.tutorial {
+
+	max-height: 30em;
+	width: 100%;
+	margin: 3ex 0 3ex 0;
+}
+
+.section-heading {
+	background-color: rgb(126,220,263);
+}
+.section-heading:hover {
+	background-color: rgb(240,228,66);
+}
+
+table.tutorial tr {
+	padding: 4em 0 4em 0;
+}
+
+table.tutorial td.text {
+	vertical-align: top;
+	max-height: 30em;
+	width: 30%;
+	overflow: auto;
+}
+
+table.tutorial td.clip {
+	vertical-align: top;
+	align: center;
+	margin: 0ex auto 0ex auto;
+	width: 70%;
+}
+
 button.enterbutton {
 	font-size: 1.1em;
 	padding: 1.2ex;
 	margin-top: 1ex;
 	margin-bottom: 3ex;
 	vertical-align: middle;
-	background-color: rgb(20, 20, 90);
+	background-color: rgb( 106, 99, 91 );//rgb(20, 20, 90);
 
 	color: yellow;
 	border: none;
 	border-radius: 1ex;
-	box-shadow: 0 0.3ex rgb(0, 51, 102);
+	box-shadow: 0 0.3ex 0px hsl(98, 17%, 44.5), 0px 3px 15px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 	-webkit-transition-duration: 0.4s; /* Safari */
 	transition-duration: 0.4s;
 }
 
 button.enterbutton:hover {
-	background-color: #193670;
+	background-color: rgb( 126, 119, 109 );//rgb(40, 40, 180);
 }
 button.enterbutton:active {
 	transform: translateY(4px);
-	box-shadow: 0 0.2ex rgb(0, 51, 102);
+	box-shadow: 0 0.2ex 0px rgb(0, 51, 102);
 }
 
 entertext {
 	font-size: 1.2em;
+}
+
+input[button].playbutton {
+
+}
+
+.alist {
+	list-style-type: lower-alpha;
+}
+
+.rlist {
+	list-style-type: lower-roman;
+}
+
+.summary {
+	margin-top: 2ex;
+	border-collapse: collapse;
+	//border: 2px solid black;
+}
+
+.summary th {
+	font-size: 1.15em;
+	background-color: hsl( 98, 17.2%, 70% );
+}
+
+.advanced th {
+	font-size: 1.15em;
+	background-color: hsl( 32, 7.6%, 70%);
+}
+
+.summary td, th {
+	text-align: center;
+	border: 2px solid black;
+	padding: 5px 10px;
+}
+
+.heading {
+	font-size: 1.3em;
+}
+
+.advanced {
+	display: none;
+}
+
+input[type=button] {
+	border: none;// 2px solid black;
+	color: white;
+	background-color: hsl( 98, 17%, 40% );
+	text-align: center;
+	font-size: 24px;
+	font-weight: bold;
+	padding: 5px 10px;
+	box-shadow: 0.15ex 0.15ex 0px hsl(98, 17%, 20%), 5px 5px 8px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 }

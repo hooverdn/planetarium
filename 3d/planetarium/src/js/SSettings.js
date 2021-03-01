@@ -372,7 +372,7 @@ var defaultSettings = {
 		elevation: - 89,
 		rotation: 0,
 		roll: 0,
-		noroll: true,
+		noroll: false,
 		declination: 0,
 		rt_ascension: 0,
 		bearing: 0,
