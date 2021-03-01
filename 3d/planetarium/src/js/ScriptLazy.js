@@ -102,8 +102,8 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.setSetting( 'planets', 'sunmoonmag', 8 );
 	API.setSetting( 'planets', 'sunbrightness', 3 );
 	API.setSetting( 'stars', 'starbrightness', 30 );
-	API.setSetting( 'decoration', 'lines', false );
-	API.setSetting( 'decoration', 'directions', false );
+	API.setSetting( 'information', 'lines', false );
+	API.setSetting( 'information', 'directions', false );
 
 	const planetName = 'saturn';
 	API.realTime();

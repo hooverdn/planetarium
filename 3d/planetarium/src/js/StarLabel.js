@@ -496,7 +496,7 @@ class StarLabel {
 				}
 
 			}
-			ssettings.set( 'decoration', 'labelpalette', cbFriendly );
+			ssettings.set( 'information', 'labelpalette', cbFriendly );
 
 		}
 

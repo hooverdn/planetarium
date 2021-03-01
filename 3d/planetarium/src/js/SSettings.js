@@ -313,7 +313,7 @@ class SSettings {
 
 				// Set everything BUT the label palette setting
 				let labelpalette = undefined;
-				if ( section === 'decoration' )
+				if ( section === 'information' )
 					labelpalette = this.settings[ section ].labelpalette;
 
 				// If geolocation doesn't work,  we want lat
@@ -321,7 +321,7 @@ class SSettings {
 
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
-				if ( section === 'decoration' )
+				if ( section === 'information' )
 					this.settings[ section ].labelpalette = labelpalette;
 
 				try {
@@ -399,7 +399,7 @@ var defaultSettings = {
 		starbrightness: 60,
 		colorlevel: 5,
 	},
-	decoration: {
+	information: {
 		lines: true,
 		labels: 'none',
 		labelpalette: 'equispaced',

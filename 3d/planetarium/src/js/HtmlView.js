@@ -202,9 +202,9 @@ class HtmlView {
 
 		} );
 
-		API.addSettingsListener( 'decoration', 'annotate', function ( value ) {
+		API.addSettingsListener( 'information', 'annotate', function ( value ) {
 
-			Thizz.setBoolean( 'decoration', 'annotate', value );
+			Thizz.setBoolean( 'information', 'annotate', value );
 
 		} );
 
@@ -247,38 +247,38 @@ class HtmlView {
 
 		} );
 
-		API.addSettingsListener( 'decoration', 'lines', function ( val ) {
+		API.addSettingsListener( 'information', 'lines', function ( val ) {
 
-			Thizz.setBoolean( 'decoration', 'lines', val );
-
-		} );
-		API.addSettingsListener( 'decoration', 'labels', function ( val ) {
-
-			Thizz.setValue( 'decoration', 'labels', val );
+			Thizz.setBoolean( 'information', 'lines', val );
 
 		} );
-		API.addSettingsListener( 'decoration', 'labelpalette', function ( val ) {
+		API.addSettingsListener( 'information', 'labels', function ( val ) {
 
-			Thizz.setValue( 'decoration', 'labelpalette', val );
-
-		} );
-		API.addSettingsListener( 'decoration', 'directions', function ( val ) {
-
-			Thizz.setBoolean( 'decoration', 'directions', val );
+			Thizz.setValue( 'information', 'labels', val );
 
 		} );
-		API.addSettingsListener( 'decoration', 'trackball', function ( val ) {
+		API.addSettingsListener( 'information', 'labelpalette', function ( val ) {
 
-			Thizz.setBoolean( 'decoration', 'trackball', val );
+			Thizz.setValue( 'information', 'labelpalette', val );
+
+		} );
+		API.addSettingsListener( 'information', 'directions', function ( val ) {
+
+			Thizz.setBoolean( 'information', 'directions', val );
+
+		} );
+		API.addSettingsListener( 'information', 'trackball', function ( val ) {
+
+			Thizz.setBoolean( 'information', 'trackball', val );
 
 		} );
 		// API.addSettingsListener(
-		// 	'decoration', 'os-controls-on',
+		// 	'information', 'os-controls-on',
 		// 	Thizz.setOsControls
 		// );
 		API.addSettingsListener(
-			'decoration', 'restore',
-			Thizz.setDecorationValues
+			'information', 'restore',
+			Thizz.setInformationValues
 		);
 		API.addSettingsListener(
 			'location', 'planet',
@@ -361,9 +361,9 @@ class HtmlView {
 	// static setOsControls( osControlsOn ) {
 
 	// 	osControlsOn = osControlsOn === undefined ?
-	// 		API.getSetting( 'decoration', 'os-controls-on' ) :
+	// 		API.getSetting( 'information', 'os-controls-on' ) :
 	// 		osControlsOn;
-	// 	Thizz.setBoolean( 'decoration', 'os-controls-on', osControlsOn );
+	// 	Thizz.setBoolean( 'information', 'os-controls-on', osControlsOn );
 	// 	let display = osControlsOn ? 'block' : 'none';
 	// 	document.getElementById( 'os-time' ).style.display = display;
 	// 	document.getElementById( 'os-controls' ).style.display = display;
@@ -776,7 +776,7 @@ class HtmlView {
 
 		}
 
-		if ( section === 'decoration' && item === 'labels' ) {
+		if ( section === 'information' && item === 'labels' ) {
 
 			document.getElementById( 'labels' ).value =
 				value === 'all' ? 'All Labels' :
@@ -784,7 +784,7 @@ class HtmlView {
 						'No Labels';
 
 		}
-		if ( section === 'decoration' && item === 'labelpalette' ) {
+		if ( section === 'information' && item === 'labelpalette' ) {
 
 			document.getElementById( 'labelpalette' ).value =
 				value === 'equispaced' ? 'Equi-spaced Label Colors' : 'Alternate Label Colors';
@@ -811,15 +811,15 @@ class HtmlView {
 
 	}
 
-	static setDecorationValues() {
+	static setInformationValues() {
 
 		//Thizz.setOsControls();
-		Thizz.setBoolean( 'decoration', 'lines' );
-		Thizz.setValue( 'decoration', 'labels' );
-		Thizz.setValue( 'decoration', 'labelpalette' );
-		Thizz.setBoolean( 'decoration', 'directions' );
-		Thizz.setBoolean( 'decoration', 'trackball' );
-		Thizz.setBoolean( 'decoration', 'annotate' );
+		Thizz.setBoolean( 'information', 'lines' );
+		Thizz.setValue( 'information', 'labels' );
+		Thizz.setValue( 'information', 'labelpalette' );
+		Thizz.setBoolean( 'information', 'directions' );
+		Thizz.setBoolean( 'information', 'trackball' );
+		Thizz.setBoolean( 'information', 'annotate' );
 
 	}
 	static setViewValues() {
@@ -972,13 +972,13 @@ class HtmlView {
 
 		Thizz.setGeneralValues();
 		Thizz.setViewValues();
-		Thizz.setDecorationValues();
+		Thizz.setInformationValues();
 		Thizz.setTimeValues();
 		Thizz.setStarValues();
 		Thizz.setPlanetValues();
 
 		// if ( document.getElementById( 'os-time' )
-		// 	 && API.getSetting( 'decoration', 'os-controls-on' ) ) {
+		// 	 && API.getSetting( 'information', 'os-controls-on' ) ) {
 
 		// 	document.getElementById( 'os-time' ).style.display = 'block';
 		// 	document.getElementById( 'os-controls' ).style.display = 'block';

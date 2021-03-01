@@ -70,7 +70,7 @@ class LabelManager {
 
 		let self = this;
 		ssettings.addListener(
-			'decoration', 'labels',
+			'information', 'labels',
 			labelsOn => self.setLabels( labelsOn )
 		);
 
@@ -93,7 +93,7 @@ class LabelManager {
 	nextDisplayMode() {
 
 		this.displayLabels = nextLabel[ this.displayLabels ];
-		ssettings.set( 'decoration', 'labels', this.displayLabels );
+		ssettings.set( 'information', 'labels', this.displayLabels );
 		return this.displayLabels;
 
 	}

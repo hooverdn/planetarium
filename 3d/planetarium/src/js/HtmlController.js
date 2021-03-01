@@ -332,7 +332,7 @@ class HtmlController {
 	static updateLines( section, item ) {
 
 		let linesOn = document.getElementById( item ).value === 'true';
-		API.setSetting( 'decoration', 'lines', linesOn );
+		API.setSetting( 'information', 'lines', linesOn );
 
 	}
 
@@ -344,8 +344,8 @@ class HtmlController {
 
 	static toggleTrackball() {
 
-		let trackballOn = API.getSetting( 'decoration', 'trackball' );
-		API.setSetting( 'decoration', 'trackball', ! trackballOn );
+		let trackballOn = API.getSetting( 'information', 'trackball' );
+		API.setSetting( 'information', 'trackball', ! trackballOn );
 
 	}
 
@@ -601,9 +601,9 @@ class HtmlController {
 
 	}
 
-	static restoreDecorationDefaults() {
+	static restoreInformationDefaults() {
 
-		API.restoreDecorationDefaults();
+		API.restoreInformationDefaults();
 
 	}
 
@@ -647,7 +647,7 @@ class HtmlController {
 
 		Thizz.restoreStarDefaults();
 		Thizz.restorePlanetDefaults();
-		Thizz.restoreDecorationDefaults();
+		Thizz.restoreInformationDefaults();
 
 		//}, 500 );
 

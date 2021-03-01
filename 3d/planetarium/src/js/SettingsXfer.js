@@ -178,7 +178,7 @@ class SettingsXfer {
 					   location.latitude > 89.9999 ) ) {
 
 					errorStr += '\tlocation.latitude must be an number ' +
-						'between -89.9999 and 89.999 if defined.\n';
+						'between -89.9999 and 89.9999 if defined.\n';
 
 				}
 
@@ -567,45 +567,45 @@ class SettingsXfer {
 
 		}
 
-		if ( settings.decoration !== undefined ) {
+		if ( settings.information !== undefined ) {
 
-			const decoration = settings.decoration;
-			if ( typeof decoration !== 'object' ||
-				 decoration === null ||
-				 Array.isArray( decoration ) ) {
+			const information = settings.information;
+			if ( typeof information !== 'object' ||
+				 information === null ||
+				 Array.isArray( information ) ) {
 
-				errorStr += '\nSection decoration, if defined, must be ' +
+				errorStr += '\nSection information, if defined, must be ' +
 					'a non-null, non-array object.\n';
 
 			} else {
 
-				if ( decoration.lines !== undefined &&
-					 typeof decoration.lines !== 'boolean' ) {
+				if ( information.lines !== undefined &&
+					 typeof information.lines !== 'boolean' ) {
 
-					errorStr += '\tdecoration.lines must be a boolean value.\n';
+					errorStr += '\tinformation.lines must be a boolean value.\n';
 
 				}
-				if ( decoration.labels !== undefined &&
-					 decoration.labels !== 'none' &&
-					 decoration.labels !== 'all' &&
-					 decoration.labels !== 'planetsonly' ) {
+				if ( information.labels !== undefined &&
+					 information.labels !== 'none' &&
+					 information.labels !== 'all' &&
+					 information.labels !== 'planetsonly' ) {
 
-					errorStr += '\tdecoration.labels must be a "none", ' +
+					errorStr += '\tinformation.labels must be a "none", ' +
 						'"all", or "planetsonly".\n';
 
 				}
-				if ( decoration.labelpalette !== undefined &&
-					 decoration.labelpalette !== 'equispaced' &&
-					 decoration.labelpalette !== 'alternate' ) {
+				if ( information.labelpalette !== undefined &&
+					 information.labelpalette !== 'equispaced' &&
+					 information.labelpalette !== 'alternate' ) {
 
-					errorStr += '\tdecoration.labelpalette must be a "equispaced" ' +
+					errorStr += '\tinformation.labelpalette must be a "equispaced" ' +
 						'or "alternate".\n';
 
 				}
-				if ( decoration.directions !== undefined &&
-					 typeof decoration.directions !== 'boolean' ) {
+				if ( information.directions !== undefined &&
+					 typeof information.directions !== 'boolean' ) {
 
-					errorStr += '\tdecoration.directions must be a boolean value.\n';
+					errorStr += '\tinformation.directions must be a boolean value.\n';
 
 				}
 

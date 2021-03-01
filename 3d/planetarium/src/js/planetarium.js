@@ -217,13 +217,13 @@ function init2( window ) {
 	let bands = new Bands( group, isMobile );
 	bands.setZoom( zoom );
 
-	StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
+	StarLabel.setColorScheme( ssettings.get( 'information', 'labelpalette' ) );
 	LabeledStar.initStars( group, viewer.camera, render );
 
 	let labelManager
 		= LabelManager.createLabelManager( viewer.camera );
 	labelManager.addConstellationLabels();
-	labelManager.setLabels( ssettings.get( 'decoration', 'labels' ) );
+	labelManager.setLabels( ssettings.get( 'information', 'labels' ) );
 
 	// HtmlController.InitValues needs to happen *after* a home
 	// planet has been set, as it triggers Viewer actions that assume
@@ -233,7 +233,7 @@ function init2( window ) {
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
 	viewer.setDirectionTextVisible();
-	bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+	bands.setVisible( ssettings.get( 'information', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
 	viewer.addViewListener( function () {
@@ -318,7 +318,7 @@ function init2( window ) {
 		renderer.clear();
 		renderer.render( scene, viewer.camera );
 		// Scenes rendered later will be in front.
-		if ( ssettings.get( 'decoration', 'trackball' ) ) {
+		if ( ssettings.get( 'information', 'trackball' ) ) {
 
 			renderer.clearDepth();
 			trackball.render();
@@ -689,7 +689,7 @@ function init2( window ) {
 
 		}
 
-		if ( msgHTML === '' && ssettings.get( 'decoration', 'labels' ) === 'all' ) {
+		if ( msgHTML === '' && ssettings.get( 'information', 'labels' ) === 'all' ) {
 
 			intersections = raycaster.intersectObjects( ConstellationLabel.labelMeshes );
 			for ( let idx = 0; idx < intersections.length; idx ++ ) {
@@ -842,13 +842,13 @@ function init2( window ) {
 		onWindowResize();
 
 	}
-	setControlPanel( ssettings.get( 'decoration', 'controlpanel' ) );
+	setControlPanel( ssettings.get( 'information', 'controlpanel' ) );
 
 	toggleControlPanel = function () {
 
-		let cpOn = ! ssettings.get( 'decoration', 'controlpanel' );
+		let cpOn = ! ssettings.get( 'information', 'controlpanel' );
 		setControlPanel( cpOn );
-		ssettings.set( 'decoration', 'controlpanel', cpOn );
+		ssettings.set( 'information', 'controlpanel', cpOn );
 
 	};
 
@@ -1103,19 +1103,19 @@ function init2( window ) {
 		redrawPlanets();
 
 	} );
-	ssettings.addListener( 'decoration', 'lines', function ( linesOn ) {
+	ssettings.addListener( 'information', 'lines', function ( linesOn ) {
 
 		Bands.bands.setVisible( linesOn );
 
 	} );
-	ssettings.addListener( 'decoration', 'directions', function ( markersOn ) {
+	ssettings.addListener( 'information', 'directions', function ( markersOn ) {
 
 		viewer.setDirectionTextVisible( markersOn );
 
 	} );
-	// ssettings.addListener( 'decoration', 'labels', render );
-	// ssettings.addListener( 'decoration', 'labelpalette', render );
-	// ssettings.addListener( 'decoration', 'directions', render );
+	// ssettings.addListener( 'information', 'labels', render );
+	// ssettings.addListener( 'information', 'labelpalette', render );
+	// ssettings.addListener( 'information', 'directions', render );
 
 	// ssettings.addListener( 'view', 'restore', function () {
 
@@ -1123,7 +1123,7 @@ function init2( window ) {
 
 	// } );
 
-	// ssettings.addListener( 'decoration', 'restore', refresh );
+	// ssettings.addListener( 'information', 'restore', refresh );
 	//ssettings.addListener( 'stars', 'starradius', refreshStars );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );

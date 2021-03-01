@@ -780,9 +780,9 @@ class Viewer {
 	setDirectionTextVisible( visible ) {
 
 		visible =
-			visible === undefined ? ssettings.get( 'decoration', 'directions' ) : visible;
+			visible === undefined ? ssettings.get( 'information', 'directions' ) : visible;
 		this.cameraInnerGroup.visible = visible && this.altitude <= 1.01;
-		ssettings.set( 'decoration', 'directions', visible );
+		ssettings.set( 'information', 'directions', visible );
 
 	}
 

@@ -202,7 +202,7 @@ class Trackball {
 		 */
 		function mousedown( event ) {
 
-			if ( ! ssettings.get( 'decoration', 'trackball' ) ) return;
+			if ( ! ssettings.get( 'information', 'trackball' ) ) return;
 			if ( event.button != MOUSE.LEFT ) return;
 
 			const point = getIntersectionPoint( event.clientX, event.clientY, start );
@@ -290,7 +290,7 @@ class Trackball {
 
 		function touchstart( event ) {
 
-			if ( ! ssettings.get( 'decoration', 'trackball' ) ) return;
+			if ( ! ssettings.get( 'information', 'trackball' ) ) return;
 
 			switch ( event.touches.length ) {
 

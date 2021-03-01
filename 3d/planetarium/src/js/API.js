@@ -142,8 +142,8 @@ class API {
 
 	static toggleLines( doCallbacks ) {
 
-		let linesOn = ! ssettings.get( 'decoration', 'lines' );
-		ssettings.set( 'decoration', 'lines', linesOn, doCallbacks );
+		let linesOn = ! ssettings.get( 'information', 'lines' );
+		ssettings.set( 'information', 'lines', linesOn, doCallbacks );
 
 	}
 
@@ -156,8 +156,8 @@ class API {
 
 	static toggleAnnotate( doCallbacks ) {
 
-		let annotation = ! ssettings.get( 'decoration', 'annotate' );
-		ssettings.set( 'decoration', 'annotate', annotation, doCallbacks );
+		let annotation = ! ssettings.get( 'information', 'annotate' );
+		ssettings.set( 'information', 'annotate', annotation, doCallbacks );
 
 	}
 
@@ -209,7 +209,7 @@ class API {
 
 	// static osControls( on, doCallbacks ) {
 
-	// 	ssettings.set( 'decoration', 'os-controls-on', on, doCallbacks );
+	// 	ssettings.set( 'information', 'os-controls-on', on, doCallbacks );
 
 	// }
 
@@ -254,7 +254,7 @@ class API {
 
 	static setLabelState( labelState ) {
 
-		ssettings.set( 'decoration', 'labels', labelState );
+		ssettings.set( 'information', 'labels', labelState );
 
 	}
 
@@ -270,15 +270,15 @@ class API {
 
 	}
 
-	static restoreDecorationDefaults() {
+	static restoreInformationDefaults() {
 
-		ssettings.restoreDefaults( 'decoration' );
+		ssettings.restoreDefaults( 'information' );
 		if ( initialized ) {
 
-			Bands.bands.setVisible( ssettings.get( 'decoration', 'lines' ) );
+			Bands.bands.setVisible( ssettings.get( 'information', 'lines' ) );
 			LabelManager.getLabelManager()
-				.setLabels( ssettings.get( 'decoration', 'labels' ) );
-			StarLabel.setColorScheme( ssettings.get( 'decoration', 'labelpalette' ) );
+				.setLabels( ssettings.get( 'information', 'labels' ) );
+			StarLabel.setColorScheme( ssettings.get( 'information', 'labelpalette' ) );
 			viewer.setDirectionTextVisible();
 
 		}

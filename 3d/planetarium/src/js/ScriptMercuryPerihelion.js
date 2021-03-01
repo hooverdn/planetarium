@@ -136,8 +136,8 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.setSetting( 'planets', 'sunmoonmag', 1 );
 	API.setSetting( 'planets', 'sunbrightness', 1 );
 	API.setSetting( 'stars', 'starbrightness', 10 );
-	API.setSetting( 'decoration', 'lines', false );
-	API.setSetting( 'decoration', 'directions', false );
+	API.setSetting( 'information', 'lines', false );
+	API.setSetting( 'information', 'directions', false );
 
 	const chain = new Chain( [] );
 	chain.addStep( 0, noop );

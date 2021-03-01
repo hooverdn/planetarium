@@ -266,7 +266,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		enableExpandButton( 'datetime-button', 'time' );
 		enableExpandButton( 'planets-button', 'planets' );
 		enableExpandButton( 'stars-button', 'stars' );
-		enableExpandButton( 'decorations-button', 'decorations' );
+		enableExpandButton( 'information-button', 'information' );
 		enableExpandButton( 'options-button', 'options' );
 
 		addListenerById(
@@ -623,7 +623,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		);
 
 		//addListenerById( 'lines', 'change',
-		//				 () => HC.updateLines( 'decoration', 'lines' ) );
+		//				 () => HC.updateLines( 'information', 'lines' ) );
 		//document.getElementById( 'os-lines' )
 		//	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 		addListenerById( 'os-lines', 'click', HC.toggleLines );
@@ -632,20 +632,20 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'labels', 'click', HC.nextLabelState );
 		addListenerById(
 			'labelpalette', 'click',
-			() => HC.updateLabelpalette( 'decoration', 'labelpalette' )
+			() => HC.updateLabelpalette( 'information', 'labelpalette' )
 		);
 		// addListenerById(
 		// 	'os-controls-on', 'change',
-		// 	() => HC.updateOsControls( 'decoration', 'os-controls-on' )
+		// 	() => HC.updateOsControls( 'information', 'os-controls-on' )
 		// );
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
-			() => HC.updateDirectionMarkers( 'decoration', 'directions' )
+			() => HC.updateDirectionMarkers( 'information', 'directions' )
 		);
 
-		//addListenerById( 'restoreDecorationDefaults', 'click',
-		//				 HC.restoreDecorationDefaults );
+		//addListenerById( 'restoreInformationDefaults', 'click',
+		//				 HC.restoreInformationDefaults );
 		addListenerById( 'dismiss', 'click',
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );

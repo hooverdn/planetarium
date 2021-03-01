@@ -65,7 +65,7 @@ class Annotation {
 
 	static init() {
 
-		if ( ssettings.get( 'decoration', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) ) {
 
 			if ( _timeoutId ) {
 
@@ -87,7 +87,7 @@ class Annotation {
 
 	static append( str ) {
 
-		if ( ssettings.get( 'decoration', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) ) {
 
 			let element = Annotation.element;
 			if ( element === null ) return;
@@ -113,7 +113,7 @@ class Annotation {
 
 	static annotate( str, fadeClass ) {
 
-		if ( ssettings.get( 'decoration', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) ) {
 
 			Annotation.error( str, fadeClass );
 
