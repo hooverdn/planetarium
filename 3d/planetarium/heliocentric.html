@@ -130,7 +130,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   value="Hide" tabindex="1">
 			<input type="button" class="centered" id="restoreDefaults"
 				   value="All Defaults" tabindex="1">
-			<input type="button" id="reload" value="Reload" tabindex="1">
+			<!--<input type="button" id="reload" value="Reload" tabindex="1">-->
 		  </div>
 		  <div id="controls-inner">
 			<div id="viewer-location" class="accordion"
@@ -196,7 +196,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 					</select>
 				  </td>
-				  <td>&nbsp;Pos:&nbsp;
+				  <td>
 					<input type="button" id="floating" value="Fixed" tabindex="1"
 						   title="Whether location rotates with planet (fixed) or not (floating)."
 						   >
@@ -239,7 +239,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				</tr>
 				<tr id="location-decimals-row" class="advanced"
 					title="Number of decimal places in Latitude, Longitude, and Altitude.">
-				  <td colspan="3">
+				  <td colspan="4">
 					Location Decimals
 				  </td>
 				  <td colspan="2">
@@ -253,13 +253,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  </td>
 				</tr>
 				<tr class="advanced">
-				  <td colspan="4">
+				  <td colspan="6">
 					<input type="button"
 						   id="restoreLocationDefaults"
 						   value="Restore Location Defaults"
 						   tabindex="1">
 				  </td>
-				  <td colspan="1">
+				</tr>
+				<tr class="advanced">
+				  <td colspan="3">
 					<input type="button"
 						   id="geolocate"
 						   value="Set From GPS" tabindex="1">
@@ -522,6 +524,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
     </div>
 
+    <div id="screen-information" class="accordion"
+		 title="Lines, labels, label colors.">
+	  <table>
+		<tr>
+		  <td><input type="button" style="width: 1em;" id="information-button" value="&plus;"></td>
+		  <td>Information</td>
+		</tr>
+	  </table>
+	</div>
+    <div id="information" class="control">
+	  <table class="nonoption rowspaced">
+        <tr>
+          <td title="Toggle lines of latitude, longitude, and ecliptic.">
+			<input type="button" id="os-lines" value="Lines" tabindex="1">
+          </td>
+		  <td title="Star and planet labels.  Same as double click.">
+			<input type="button" id="labels" value="All Labels" tabindex="1">
+		  </td>
+	    <!--<tr>
+		  <td colspan="3">
+		    <input type="button" id="restoreInformationDefaults"
+				   value="Restore Information Defaults"
+				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="1">
+		  </td>
+        </tr>-->
+	  </table>
+    </div>
+
     <div class="accordion"
 		 title="Date/time, timezone, rate of passage of time.">
 	  <table>
@@ -670,7 +700,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                    tabindex="1">
           </td>
         </tr>
-        <tr>
+        <tr class="advanced">
           <td title="Affects brightness of planets">
             Sun Bright.
           </td>
@@ -687,7 +717,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="2">
 			<input type="button" class="centered" id="restorePlanetDefaults"
 				   value="Restore Planet Defaults"
-				   title="Planet mag. 40, local moons mag. to 1, sun mag. 5, sun brightness 3." tabindex="1">
+				   title="Planet mag. 40, local moons mag. to 1, sun mag. 5, sun brightness 2." tabindex="1">
 		  </td>
 		</tr>
       </table>
@@ -740,38 +770,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
     </div>
 
-    <div id="screen-information" class="accordion"
-		 title="Lines, labels, label colors.">
-	  <table>
-		<tr>
-		  <td><input type="button" style="width: 1em;" id="information-button" value="&plus;"></td>
-		  <td>Information</td>
-		</tr>
-	  </table>
-	</div>
-    <div id="information" class="control">
-	  <table class="nonoption rowspaced">
-        <tr>
-          <td title="Toggle lines of latitude, longitude, and ecliptic.">
-			<input type="button" id="os-lines" value="Lines" tabindex="1">
-          </td>
-		  <td title="Star and planet labels.  Same as double click.">
-			<input type="button" id="labels" value="All Labels" tabindex="1">
-		  </td>
-        <tr class="advanced">
-		  <td colspan="2" title="Whether to show actions at lower left of main screen.">
-			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
-		  </td>
-		</tr>
-	    <!--<tr>
-		  <td colspan="3">
-		    <input type="button" id="restoreInformationDefaults"
-				   value="Restore Information Defaults"
-				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="1">
-		  </td>
-        </tr>-->
-	  </table>
-    </div>
     <div id="options-span" class="accordion"
 		  title="Options are settings that I think you will not change often.  They are not reset by &quot;All Defaults&quot;.">
 	  <table>
@@ -796,11 +794,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
 		  </td>
 		</tr>
+        <tr class="advanced">
+		  <td colspan="2" title="Whether to show actions at lower left of main screen.">
+			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
+		  </td>
+		</tr>
+		<!--
 		<tr class="advanced">
 		  <td colspan="2"><input type="button" class="centered" id="exportImport"
 								 value="Export/Import Settings"
 								 tabindex="1"></td>
 		</tr>
+		-->
 	  </table>
 	</div>
 </td>

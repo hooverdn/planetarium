@@ -423,7 +423,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	information: [ 'labelpalette', 'directions', 'trackball' ],
+	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );
