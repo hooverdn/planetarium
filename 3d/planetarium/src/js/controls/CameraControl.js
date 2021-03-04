@@ -157,39 +157,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function canTurn() {
-
-		// same as direction text visible
-		if ( viewer.altitude < 1.01 ) return false;
-
-		mouse.x = - 0.86;
-		mouse.y = 0.86;
-		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
-			return true;
-
-		mouse.x = - 0.86;
-		mouse.y = - 0.86;
-		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
-			return true;
-
-		mouse.x = 0.86;
-		mouse.y = - 0.86;
-		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
-			return true;
-
-		mouse.x = 0.86;
-		mouse.y = 0.86;
-		raycaster.setFromCamera( mouse, camera );
-		if ( raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh ).length === 0 )
-			return true;
-
-		return false;
-
-	}
-
 	const getQuaternionFromIntersections = function () {
 
 		const startPoint = new Vector3();
@@ -239,18 +206,13 @@ let CameraControl = function ( viewer, renderer ) {
 			endCoords.set( x, y );
 			camera.updateWorldMatrix( true );
 
-			// This way, if off the surface, it will drag until you can
-			// see the horizon and then it will turn.
- 			let canTurnPlanet = canTurn();
-
-			// not sure why, but it seems we need to compute both start
-			// and end intersections here
+			// Not sure why, but it seems we need to compute both start
+			// and end intersections here.
 			startIntersections = getIntersections( startCoords.x, startCoords.y );
 			endIntersections = getIntersections( endCoords.x, endCoords.y );
-			if ( canTurnPlanet &&
-				 ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
+			if ( ( ( endIntersections.length > 0 ) !== ( startIntersections.length > 0 ) )
 				   || ( ( inHomePlanet !== undefined ) &&
-						( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) ) {
+						( ( endIntersections.length > 0 ) !== inHomePlanet ) ) ) {
 
 				crossedBounds = true;
 				return;
@@ -271,7 +233,7 @@ let CameraControl = function ( viewer, renderer ) {
 			localQ.setFromUnitVectors( endDir, startDir );
 
 			inHomePlanet = endIntersections.length > 0;
-			if ( inHomePlanet && canTurnPlanet && ! changeRoll ) {
+			if ( inHomePlanet && ! changeRoll ) {
 
 				getQuaternionFromIntersections();
 				viewer.getLocalZenith( zenith1 );
