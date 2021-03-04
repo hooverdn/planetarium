@@ -38,31 +38,10 @@
       </div>
     </div>
 
-    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 2.2</h1>
-	<h1 style="margin-block-start: 0.3em;">Space Traveler Edition</h1>
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 3.0</h1>
 
 	<h2>Technical Details</h2>
-	
-    <h3>Issues and Limitations</h3>
 
-    <ul>
-      <li>
-        Objects are distorted (stretched), especially far from the
-        center of the screen.  This is due to the nature of the
-        projection of the model onto the screen,
-      </li>
-      <li>
-        So far, neither the Milky Way nor Messier objects (nebulae) are represented.
-      </li>
-      <li>
-        Refraction effects near the horizon are not modeled.
-      </li>
-      <li>
-        Oblateness is modeled as far as shape and local diameter of
-        planets goes, but does not affect which way is considered "up".
-      </li>
-    </ul>
-    
     <h3>Methods and Background</h3>
 
     <h4>A Planetarium or Star Map Implemented in WebGL and three.js</h4>
@@ -93,8 +72,11 @@
     <h4>Stars</h4>
 
     <p>
-      Most star data comes from the 2017 US Naval Observatory
-      <a href="http://asa.usno.navy.mil/SecH/BrightStars.html" target="_blank">Table of Bright Stars</a>.
+      Star data comes from version 5 of
+      the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html"
+      target="_blank">Yale Bright Star Catalog</a>.  The Planetarium
+      uses those stars with magnitude less than 6 &mdash; a bit over 5,024
+      stars, somewhat over half of those in the catalog.
     </p>
     <p>
       We convert star magnitudes to brightness according to the
@@ -114,13 +96,26 @@
       way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
       color index, so we could use a method that relies on both.
     </p>
+<p>
+  I read that from space, the Sun looks white.  Going by the RBG color
+  that the Planetarium computes from its <i>B &ndash; V</i> value, about half
+  its blue light is scattered by Earth's atmosphere.  (Hence, the
+  sky is blue.)  Therefore, when the viewer is off the Earth's
+  surface, I have doubled the blue component of a star's RGB color to
+  approximate what its color would be from space.  So the Planetarium
+  makes stars look bluer from space than they do from earth.  This is
+  all rather rough, but compare how the Big Dipper
+  looks from space in the Planetarium with the NASA
+  photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
+  taken from the International Space Station.  I think the Planetarium
+  comes pretty close to the photo.
+</p>
     <p>
       Most common names of stars come from the
       Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
-				   target="_blank">Proper
-        Names of Stars</a> article.
-    <p>
-      
+				   target="_blank">Proper Names of Stars</a> article.
+    </p>
+
       <h4>Planets</h4>
 
     <p>
@@ -161,6 +156,11 @@
       A.D. 8000</i>&thinsp; by Michelle Chapront-Touz&eacute; and Jean
       Chapront.
     </p>
+<p>
+  Orbital elements of other moons are taken from
+  <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary Satellite
+	Mean Orbital Parameters</a> at JPL.
+</p>
     <p>
       Data on radii, oblateness, and rotation rates of planets are taken
       from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
@@ -193,6 +193,28 @@
 	  used 0 as the rotation of the planet at the start of the J2000 Julian
 	  epoch.
 	</p>
+
+	<h3>Issues and Limitations</h3>
+
+    <ul>
+      <li>
+        Objects are distorted (stretched), especially far from the
+        center of the screen.  This is due to the nature of the
+        projection of the model onto the screen,
+      </li>
+      <li>
+        So far, neither the Milky Way nor Messier objects (nebulae) are represented.
+      </li>
+      <li>
+        Refraction effects near the horizon are not modeled.
+      </li>
+      <li>
+        Oblateness is modeled as far as shape and local diameter of
+        planets goes, but does not affect which way is considered "up".
+      </li>
+    </ul>
+
+
     <!--
 		<p>
 		  The diagram of the <a href="images/MilkyWayRev.png"

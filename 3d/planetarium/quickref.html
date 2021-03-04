@@ -83,6 +83,11 @@ dragging on the screen.
 		<th>Hide</th><td>"Hide" button <b>or</b><p>Right mouse click</td>
 	  </tr>
 	  <tr>
+		<th>Restore All Defaults</th>
+		<td>Reset all control settings to their original values,
+		  except for those under "Options".</td>
+	  </tr>
+	  <tr>
 		<th>Expand or shorten a section</th><td>Click on &plus;/&minus; button.</td>
 	  </tr>
 	  <tr>
@@ -92,6 +97,12 @@ dragging on the screen.
 
 <h3>Location</h3>
 
+Location consists of:
+<ul>
+  <li>A Home Planet.
+  <li>Altitude (distance from Home Planet's center), as a number of radii of the planet.
+  <li>The point on the planet below you, given by its longitude and latitude.
+</ul>
 	<table class="summary">
 	  <tr>
 		<th class="heading">Location</th>
@@ -120,7 +131,8 @@ dragging on the screen.
 	  <tr>
 		<th>Point below you on planet</th>
 		<td></td>
-		<td>Left mouse drag on planet.</td>
+		<td>Left mouse drag on planet.  Set altitude &geq; 1.1 first,
+		  or not much will happen.</td>
 		<td>Long (longitude) and Lat (latitude) are shown
 		  beside Location heading.</td>
 	  </tr>
@@ -137,7 +149,9 @@ dragging on the screen.
 		<td></td>
 		<td>"Fixed" means you stay over the same point on the planet.
 		  <p>"Floating" means that you don't go around with the planet as
-		  it turns.  You still go with it as it orbits the Sun.</td>
+			it turns.  You still go with it as it orbits the Sun.
+		  <p>When "floating", your longitude and latitude will change continuously.
+		</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>
@@ -171,15 +185,31 @@ dragging on the screen.
 		</td>
 	</table>
 
-<h3>View</h3>
+<h3><a name="view">View</a></h3>
 
+The View consists of:
+<ul>
+  <li>The View Point (point at the center of the planetarium window),
+	given by its Right Ascension (RA) and Declination (Dec. or just
+	D.), sky versions of longitude and latitude.  (The RA and D of a
+	point depend on the Home Planet.  See
+	the <a href="#information">Information</a> section.)
+  <li>Orientation (roll or bearing), an angle defining what direction is
+	"up" on the Planetarium screen.
+  <li>Zoom, the amount everything in the planetarium window is magnified.
+	(The power of the telescope you are looking through.)
+  <li>What, if anything you are Tracking.  If you are tracking
+	something, then as time goes by it stays at the same place on (or
+	off) screen, with its north pole pointing in the same direction.
+</ul>
 The <b>trackball</b> is the little grey ball at the upper
 left corner of the planetarium window.
 <ul>
-  <li>Turning the trackball changes the view point.
-  <li>The blue-green dot shows where the home planet is.
+  <li>The blue dot shows where the home planet is.
 	The yellow dot shows the direction pointed by the home planet's north pole.
   <li>The greyed-out dots point in the opposite directions.
+  <li>If you are close to the surface of your planet, turn the blue
+	dot to the bottom of the trackball to find the horizon.
 </ul>
 
 <table class="summary">
@@ -305,8 +335,17 @@ left corner of the planetarium window.
 	  </tr>
 	</table>
 
-<h3>Information</h3>
+<h3><a name="information">Information</a></h3>
 How to get information about what you are seeing.
+
+<p>RA and D of a star or planet will depend on your Home Planet.
+  <ul>
+	<li>Points above the planet's equator will have D = 0&deg;.
+	  Its north pole will have D = 90&deg;.
+	<li>Lines of RA that cross the equator at the same points as its
+	  ecliptic have RA 0&deg;
+	  and 180&deg;.
+  </ul>
 	<table class="summary">
 	  <tr>
 		<th class="heading">Information</th>
@@ -326,7 +365,8 @@ How to get information about what you are seeing.
 		  <span style="color:#20c020;">greenish</span>.<p>
 			Other lines of longitude and latitude are <span style="color: #484848;">grey</span>
 			<p>Lines of declination (D or Dec) are spaced by 10&deg;.
-			<p>Lines of right ascension (RA) are spaced by 15&deg; (one hour).
+			<p>Lines of right ascension (RA) are spaced by 15&deg; (the amount
+			  the Earth turns in one hour).
 		</td>
 	  </tr>
 	  <tr>
@@ -364,6 +404,9 @@ How to get information about what you are seeing.
 
 	<h3>Date and Time</h3>
 
+	Date and Time always gives Earth dates and times.  As anything else
+	would be too hard to understand.
+
 	<table class="summary">
 	  <tr>
 		<th class="heading">Date and Time</th>
@@ -375,7 +418,7 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Use Real Time</th>
-		<td>Set planetarium date and timefrom computer's date and time.</td>
+		<td>Set planetarium date and time from computer's date and time.</td>
 	  </tr>
 	  <tr>
 		<th>Toggle UTC</th>
@@ -411,16 +454,17 @@ How to get information about what you are seeing.
 	<h3>Planet Magnification</h3>
 
 	This section mainly covers how much planets larger planets will
-	appear than they should, in different situations.  Reasons:
+	appear than they should, in different situations.
 	<ul>
 	  <li>A planet on a
 		computer screen is nowhere near as bright as a planet in the sky.
 	  <li>At zoom 1, we are cramming a very big piece of sky into the
 		planetarium screen.
-	  <li>Both are reason's why we need to make planets bigger to we can see them well.
 	</ul>
-	As zoom increases, magnifications are all phased out automatically
-	as the stop being needed.
+	For both these reasons, we need to make planets bigger so we can see them well.
+
+<p>As zoom increases, magnifications are all phased out automatically
+	as no longer needed.
 
 	<table class="summary">
 	  <tr>
@@ -518,11 +562,13 @@ How to get information about what you are seeing.
 		  there can be markers for the 8 directions N, NE, E, SE, S, SW, W, NW.<p>
 		  This button turns them on or off.</td>
 	  </tr>
+	  <!--
 	  <tr>
 		<th>Export/Import Settings</th>
 		<td>See the instructions on
 		  <a href="exim.html">Exporting and Importing Settings</a>.</td>
 	  </tr>
+	  -->
 	</table>
 
 	<h3><a name="pointers">Pointers</a></h3>
@@ -592,23 +638,25 @@ How to get information about what you are seeing.
 	  </tr>
 	</table>
 
-	<h3>Greek Alphabet</h3>
+	<h3><a name="greek_alphabet">The Greek Alphabet</a></h3>
 
 	Learn!  Astound your friends!
 
+	<p>The brighter stars in a constellation are usually given Greek
+	letters.  The order of the letters will be roughly the order of their brightness.
 	<table class="summary">
 	  <tr>
-		<th>&alpha;</th>
-		<th>&beta;</th>
-		<th>&gamma;</th>
-		<th>&delta;</th>
-		<th>&epsilon;</th>
-		<th>&zeta;</th>
-		<th>&eta;</th>
-		<th>&theta;</th>
-		<th>&iota;</th>
-		<th>&kappa;</th>
-		<th>&lambda;</th>
+		<th>&Alpha; &alpha;</th>
+		<th>&Beta; &beta;</th>
+		<th>&Gamma; &gamma;</th>
+		<th>&Delta; &delta;</th>
+		<th>&Epsilon; &epsilon;</th>
+		<th>&Zeta; &zeta;</th>
+		<th>&Eta; &eta;</th>
+		<th>&Theta; &theta;</th>
+		<th>&Iota; &iota;</th>
+		<th>&Kappa; &kappa;</th>
+		<th>&Lambda; &lambda;</th>
 	  </tr>
 	  <tr>
 		<td>alpha</td>
@@ -626,19 +674,19 @@ How to get information about what you are seeing.
 	</table>
 	<table class="summary">
 	  <tr>
-		<th>&mu;</th>
-		<th>&nu;</th>
-		<th>&xi;</th>
-		<th>&omicron;</th>
-		<th>&pi;</th>
-		<th>&rho;</th>
-		<th>&sigma;</th>
-		<th>&tau;</th>
-		<th>&upsilon;</th>
-		<th>&phi;</th>
-		<th>&chi;</th>
-		<th>&psi;</th>
-		<th>&omega;</th>
+		<th>&Mu; &mu;</th>
+		<th>&Nu; &nu;</th>
+		<th>&Xi; &xi;</th>
+		<th>&Omicron; &omicron;</th>
+		<th>&Pi; &pi;</th>
+		<th>&Rho; &rho;</th>
+		<th>&Sigma; &sigma;</th>
+		<th>&Tau; &tau;</th>
+		<th>&Upsilon; &upsilon;</th>
+		<th>&Phi; &phi;</th>
+		<th>&Chi; &chi;</th>
+		<th>&Psi; &psi;</th>
+		<th>&Omega; &omega;</th>
 	  </tr>
 	  <tr>
 		<td>mu</td>

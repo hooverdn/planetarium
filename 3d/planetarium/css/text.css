@@ -60,10 +60,19 @@ table.videolist {
 }
 
 table.videolist th {
+	text-align: left;
     margin: 0ex 3em 3ex 3em;
 }
 table.videolist td {
-    margin: 1ex 3em 1ex 3em;
+	width: 10%;
+	height: auto;
+    margin: 1ex 3em 0ex 3em;
+	vertical-align: top;
+}
+
+table.videolist td img {
+	width: 100%;
+	height: auto;
 }
 
 table.tutorial {
@@ -104,22 +113,22 @@ button.enterbutton {
 	margin-top: 1ex;
 	margin-bottom: 3ex;
 	vertical-align: middle;
-	background-color: rgb(20, 20, 90);
+	background-color: rgb( 106, 99, 91 );//rgb(20, 20, 90);
 
 	color: yellow;
 	border: none;
 	border-radius: 1ex;
-	box-shadow: 0 0.3ex rgb(0, 51, 102);
+	box-shadow: 0 0.3ex 0px hsl(98, 17%, 44.5), 0px 3px 15px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 	-webkit-transition-duration: 0.4s; /* Safari */
 	transition-duration: 0.4s;
 }
 
 button.enterbutton:hover {
-	background-color: rgb(40, 40, 180);
+	background-color: rgb( 126, 119, 109 );//rgb(40, 40, 180);
 }
 button.enterbutton:active {
 	transform: translateY(4px);
-	box-shadow: 0 0.2ex rgb(0, 51, 102);
+	box-shadow: 0 0.2ex 0px rgb(0, 51, 102);
 }
 
 entertext {
@@ -127,7 +136,7 @@ entertext {
 }
 
 input[button].playbutton {
-	
+
 }
 
 .alist {
@@ -136,4 +145,54 @@ input[button].playbutton {
 
 .rlist {
 	list-style-type: lower-roman;
+}
+
+.summary {
+	margin-top: 2ex;
+	margin-bottom: 4ex;
+	border-collapse: collapse;
+	//border: 2px solid black;
+}
+
+.summary th {
+	font-size: 1.15em;
+	background-color: hsl( 98, 17.2%, 70% );
+	text-align: center;
+	border: 2px solid black;
+	padding: 5px 10px;
+}
+
+.advanced th {
+	font-size: 1.15em;
+	background-color: hsl( 32, 7.6%, 70%);
+}
+
+.summary td {
+	text-align: left;
+	border: 2px solid black;
+	padding: 5px 10px;
+}
+
+.summary p {
+	margin-top: .5ex;
+	margin-bottom: 0;
+}
+
+.heading {
+	font-size: 1.3em;
+}
+
+.advanced {
+	display: none;
+}
+
+input[type=button] {
+	border: none;// 2px solid black;
+	color: white;
+	background-color: hsl( 98, 17%, 40% );
+	text-align: center;
+	font-size: 24px;
+	font-weight: bold;
+	padding: 5px 10px;
+	box-shadow: 0.15ex 0.15ex 0px hsl(98, 17%, 20%), 5px 5px 8px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 }

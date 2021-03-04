@@ -149,6 +149,7 @@ input[button].playbutton {
 
 .summary {
 	margin-top: 2ex;
+	margin-bottom: 4ex;
 	border-collapse: collapse;
 	//border: 2px solid black;
 }
@@ -156,6 +157,9 @@ input[button].playbutton {
 .summary th {
 	font-size: 1.15em;
 	background-color: hsl( 98, 17.2%, 70% );
+	text-align: center;
+	border: 2px solid black;
+	padding: 5px 10px;
 }
 
 .advanced th {
@@ -163,10 +167,15 @@ input[button].playbutton {
 	background-color: hsl( 32, 7.6%, 70%);
 }
 
-.summary td, th {
-	text-align: center;
+.summary td {
+	text-align: left;
 	border: 2px solid black;
 	padding: 5px 10px;
+}
+
+.summary p {
+	margin-top: .5ex;
+	margin-bottom: 0;
 }
 
 .heading {
