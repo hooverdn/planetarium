@@ -48,14 +48,12 @@
 
 	<div style="font-size: 1.2em; width: 65%; margin: 2em auto 0 auto">
 
-	  You have seen amazing pictures of the solar system on NASA's web
-	  site, on TV shows like Nova, or maybe on YouTube channels like
-	  Astrum.  The Dogulean Planetarium cannot show you better
-	  pictures than they can, but with it you can explore many of the same
-	  places for youself.  You can poke around, looking at them up,
-	  down and from behind, watch the Sun rise and set, watch the
-	  moons go around their planets or plough through gaps in the
-	  rings of Saturn.
+	  There are a lot of beautiful things our there &mdash; planets,
+	  moons, rings, moons in between rings, shadows, eclipses,
+	  conjunctions, stars dusted across the sky.  I
+	  hope the the Dogulean Planetarium can help you both see them and
+	  play with them or watch them in fast motion, understand better
+	  where everything is and how things work.
 
 
 	<h3>Getting Started</h3>
@@ -69,16 +67,51 @@
 	  <li><b>Press</b> the "I agree, continue&hellip;" button.</li>
 	  <li><b>Have</b> at it.</li>
 	  <li><b>Refer</b> to the Quick Reference to
-		  figure out how to <b>do what you want to do</b>.</li>
+		  find how to <b>do what you want to do</b>.</li>
 	</ol>
 
-	<h3>A Caution</h3>
+	<h3>If Your System Has Problems</h3>
 
+	The Planetarium does a lot of heavy lifting in terms of 3-D
+	graphics &ndash; over 5,000 stars, 9 planets (counting the Sun),
+	30 moons, 6 sets of rings.
+
+	<p>I haven't had problems for quite a while (browsers cleaned up
+	  their OpenGL implementations?) but it could overtax the graphics
+	  power and possibly the computing power of your machine,
+	  especially if you use high Zoom or Time Rate in the Planetarium
+	  or if you run another application at the same time that heavily
+	  uses 3-D graphics.
+
+	<p>If that happens, here are some things you can do.
 	
+	<ol>
+	  <li>Reload the Planetarium page.  Click the "Reset to Default
+		Settings" at the bottom of the disclaimer dialog.  If the Zoom
+		or Time Rate was that problem, that should fix it.
+
+	  <li>If reloading doesn't help, create a new browser tab in the same
+		window and close the Planetarium tab.  The Planetarium does
+		essentially nothing if its browser tab is not the one that is
+		selected in its browser window, but its graphics objects won't
+		be released until its tab is closed.
+
+	  <li>If that doesn't help (browser doesn't release graphics
+		resources properly?), restart your browser.  If the
+		Planetarium window comes up click either "Back" or "Reset to Default
+		Settings" on the disclaimer dialog.
+
+	  <li>If even that doesn't work, probably because the browser does
+		not respond to an attempt to exit it, you can either go for a
+		coffee and see if the situation resolves itself (because it
+		was caused thrashing &mdash; your system does not have enough
+		memory for everything you were trying to do).  Or you can
+		reboot you computer.
+	</ol>
 	
 	<h3>Tutorial Video</h3>
 	<p><b>
-		<a href="stargazing-tutorial.html">
+		<a href="intro-3.0.html">
 		  Introduction to the Dogulean Planetarium</a></b>.
 	  Demonstrates everything covered on the Basic level of the
 	  <a href="quickref.html">Quick Reference</a>.
