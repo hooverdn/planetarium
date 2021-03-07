@@ -113,7 +113,7 @@ class Star {
 
 		longName += this.getGreekLetter() ||
 			this.desigNo || ( 'BSC ' + this.bsNo );
-		 // genitive form of constell
+		// This is not actually the genitive any more.
 		longName += ' ' + this.getConstellationName( 'gen' );
 
 		let starName = this.getCommonName();

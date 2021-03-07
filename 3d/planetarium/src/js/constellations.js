@@ -3,7 +3,7 @@ let constellations =
 	'And': {
 		'abbr': 'And',
 		'nom': 'Andromeda',
-		'gen': 'Andromedae',
+		'gen': 'Andromeda',
 		'labelPos': [
 			{
 				'latitude': 36.5,
@@ -16,7 +16,7 @@ let constellations =
 	'Ant': {
 		'abbr': 'Ant',
 		'nom': 'Antlia',
-		'gen': 'Antliae',
+		'gen': 'Antlia',
 		'color': 1,
 		'labelPos': [
 			{
@@ -29,7 +29,7 @@ let constellations =
 	'Aps': {
 		'abbr': 'Aps',
 		'nom': 'Apus',
-		'gen': 'Apodis',
+		'gen': 'Apus',
 		'color': 2,
 		'labelPos': [
 			{
@@ -42,7 +42,7 @@ let constellations =
 	'Aqr': {
 		'abbr': 'Aqr',
 		'nom': 'Aquarius',
-		'gen': 'Aquarii',
+		'gen': 'Aquarius',
 		'color': 5,
 		'labelPos': [
 			{
@@ -55,7 +55,7 @@ let constellations =
 	'Aql': {
 		'abbr': 'Aql',
 		'nom': 'Aquila',
-		'gen': 'Aquilae',
+		'gen': 'Aquila',
 		'color': 4,
 		'labelPos': [
 			{
@@ -68,7 +68,7 @@ let constellations =
 	'Ara': {
 		'abbr': 'Ara',
 		'nom': 'Ara',
-		'gen': 'Arae',
+		'gen': 'Ara',
 		'color': 3,
 		'labelPos': [
 			{
@@ -81,7 +81,7 @@ let constellations =
 	'Ari': {
 		'abbr': 'Ari',
 		'nom': 'Aries',
-		'gen': 'Arietis',
+		'gen': 'Aries',
 		'color': 1,
 		'labelPos': [
 			{
@@ -94,7 +94,7 @@ let constellations =
 	'Aur': {
 		'abbr': 'Aur',
 		'nom': 'Auriga',
-		'gen': 'Aurigae',
+		'gen': 'Auriga',
 		'color': 3,
 		'labelPos': [
 			{
@@ -107,7 +107,7 @@ let constellations =
 	'Boo': {
 		'abbr': 'Boo',
 		'nom': 'Boötes',
-		'gen': 'Boötis',
+		'gen': 'Boötes',
 		'color': 4,
 		'labelPos': [
 			{
@@ -120,7 +120,7 @@ let constellations =
 	'Cae': {
 		'abbr': 'Cae',
 		'nom': 'Caelum',
-		'gen': 'Caeli',
+		'gen': 'Caelum',
 		'color': 2,
 		'labelPos': [
 			{
@@ -146,7 +146,7 @@ let constellations =
 	'Cnc': {
 		'abbr': 'Cnc',
 		'nom': 'Cancer',
-		'gen': 'Cancri',
+		'gen': 'Cancer',
 		'color': 0,
 		'labelPos': [
 			{
@@ -159,7 +159,7 @@ let constellations =
 	'CVn': {
 		'abbr': 'CVn',
 		'nom': 'Canes Venatici',
-		'gen': 'Canum Venaticorum',
+		'gen': 'Canum Venatici',
 		'color': 0,
 		'labelPos': [
 			{
@@ -172,7 +172,7 @@ let constellations =
 	'CMa': {
 		'abbr': 'CMa',
 		'nom': 'Canis Major',
-		'gen': 'Canis Majoris',
+		'gen': 'Canis Major',
 		'color': 2,
 		'labelPos': [
 			{
@@ -185,7 +185,7 @@ let constellations =
 	'CMi': {
 		'abbr': 'CMi',
 		'nom': 'Canis Minor',
-		'gen': 'Canis Minoris',
+		'gen': 'Canis Minor',
 		'color': 5,
 		'labelPos': [
 			{
@@ -198,7 +198,7 @@ let constellations =
 	'Cap': {
 		'abbr': 'Cap',
 		'nom': 'Capri- cornus',
-		'gen': 'Capricorni',
+		'gen': 'Capricornus',
 		'color': 2,
 		'labelPos': [
 			{
@@ -211,7 +211,7 @@ let constellations =
 	'Car': {
 		'abbr': 'Car',
 		'nom': 'Carina',
-		'gen': 'Carinae',
+		'gen': 'Carina',
 		'color': 0,
 		'labelPos': [
 			{
@@ -224,7 +224,7 @@ let constellations =
 	'Cas': {
 		'abbr': 'Cas',
 		'nom': 'Cassiopeia',
-		'gen': 'Cassiopeiae',
+		'gen': 'Cassiopeia',
 		'color': 5,
 		'labelPos': [
 			{
@@ -237,7 +237,7 @@ let constellations =
 	'Cen': {
 		'abbr': 'Cen',
 		'nom': 'Cen- taurus',
-		'gen': 'Centauri',
+		'gen': 'Centaurus',
 		'color': 4,
 		'labelPos': [
 			{
@@ -250,7 +250,7 @@ let constellations =
 	'Cep': {
 		'abbr': 'Cep',
 		'nom': 'Cepheus',
-		'gen': 'Cephei',
+		'gen': 'Cepheus',
 		'color': 3,
 		'labelPos': [
 			{
@@ -263,7 +263,7 @@ let constellations =
 	'Cet': {
 		'abbr': 'Cet',
 		'nom': 'Cetus',
-		'gen': 'Ceti',
+		'gen': 'Cetus',
 		'color': 4,
 		'labelPos': [
 			{
@@ -276,7 +276,7 @@ let constellations =
 	'Cha': {
 		'abbr': 'Cha',
 		'nom': 'Chamae- leon',
-		'gen': 'Chamaeleontis',
+		'gen': 'Chamaeleon',
 		'color': 1,
 		'labelPos': [
 			{
@@ -289,7 +289,7 @@ let constellations =
 	'Cir': {
 		'abbr': 'Cir',
 		'nom': 'Circinus',
-		'gen': 'Circini',
+		'gen': 'Circinus',
 		'color': 0,
 		'labelPos': [
 			{
@@ -302,7 +302,7 @@ let constellations =
 	'Col': {
 		'abbr': 'Col',
 		'nom': 'Columba',
-		'gen': 'Columbae',
+		'gen': 'Columba',
 		'color': 4,
 		'labelPos': [
 			{
@@ -328,7 +328,7 @@ let constellations =
 	'CrA': {
 		'abbr': 'CrA',
 		'nom': 'Corona Australis',
-		'gen': 'Coronae Australis',
+		'gen': 'Corona Australis',
 		'color': 4,
 		'labelPos': [
 			{
@@ -341,7 +341,7 @@ let constellations =
 	'CrB': {
 		'abbr': 'CrB',
 		'nom': 'Corona Borealis',
-		'gen': 'Coronae Borealis',
+		'gen': 'Corona Borealis',
 		'color': 1,
 		'labelPos': [
 			{
@@ -354,7 +354,7 @@ let constellations =
 	'Crv': {
 		'abbr': 'Crv',
 		'nom': 'Corvus',
-		'gen': 'Corvi',
+		'gen': 'Corvus',
 		'color': 0,
 		'labelPos': [
 			{
@@ -367,7 +367,7 @@ let constellations =
 	'Crt': {
 		'abbr': 'Crt',
 		'nom': 'Crater',
-		'gen': 'Crateris',
+		'gen': 'Crater',
 		'color': 5,
 		'labelPos': [
 			{
@@ -380,7 +380,7 @@ let constellations =
 	'Cru': {
 		'abbr': 'Cru',
 		'nom': 'Crux',
-		'gen': 'Crucis',
+		'gen': 'Crux',
 		'color': 1,
 		'labelPos': [
 			{
@@ -393,7 +393,7 @@ let constellations =
 	'Cyg': {
 		'abbr': 'Cyg',
 		'nom': 'Cygnus',
-		'gen': 'Cygni',
+		'gen': 'Cygnus',
 		'color': 1,
 		'labelPos': [
 			{
@@ -406,7 +406,7 @@ let constellations =
 	'Del': {
 		'abbr': 'Del',
 		'nom': 'Delphinus',
-		'gen': 'Delphini',
+		'gen': 'Delphinus',
 		'color': 2,
 		'labelPos': [
 			{
@@ -419,7 +419,7 @@ let constellations =
 	'Dor': {
 		'abbr': 'Dor',
 		'nom': 'Dorado',
-		'gen': 'Doradus',
+		'gen': 'Dorado',
 		'color': 1,
 		'labelPos': [
 			{
@@ -432,7 +432,7 @@ let constellations =
 	'Dra': {
 		'abbr': 'Dra',
 		'nom': 'Draco',
-		'gen': 'Draconis',
+		'gen': 'Draco',
 		'color': 2,
 		'labelPos': [
 			{
@@ -449,7 +449,7 @@ let constellations =
 	'Equ': {
 		'abbr': 'Equ',
 		'nom': 'Equuleus',
-		'gen': 'Equulei',
+		'gen': 'Equuleus',
 		'color': 1,
 		'labelPos': [
 			{
@@ -462,7 +462,7 @@ let constellations =
 	'Eri': {
 		'abbr': 'Eri',
 		'nom': 'Eridanus',
-		'gen': 'Eridani',
+		'gen': 'Eridanus',
 		'color': 3,
 		'labelPos': [
 			{
@@ -479,7 +479,7 @@ let constellations =
 	'For': {
 		'abbr': 'For',
 		'nom': 'Fornax',
-		'gen': 'Fornacis',
+		'gen': 'Fornax',
 		'color': 0,
 		'labelPos': [
 			{
@@ -492,7 +492,7 @@ let constellations =
 	'Gem': {
 		'abbr': 'Gem',
 		'nom': 'Gemini',
-		'gen': 'Geminorum',
+		'gen': 'Gemini',
 		'color': 4,
 		'labelPos': [
 			{
@@ -505,7 +505,7 @@ let constellations =
 	'Gru': {
 		'abbr': 'Gru',
 		'nom': 'Grus',
-		'gen': 'Gruis',
+		'gen': 'Grus',
 		'color': 1,
 		'labelPos': [
 			{
@@ -518,7 +518,7 @@ let constellations =
 	'Her': {
 		'abbr': 'Her',
 		'nom': 'Hercules',
-		'gen': 'Herculis',
+		'gen': 'Hercules',
 		'color': 3,
 		'labelPos': [
 			{
@@ -531,7 +531,7 @@ let constellations =
 	'Hor': {
 		'abbr': 'Hor',
 		'nom': 'Horo- logium',
-		'gen': 'Horologii',
+		'gen': 'Horologium',
 		'color': 4,
 		'labelPos': [
 			{
@@ -544,7 +544,7 @@ let constellations =
 	'Hya': {
 		'abbr': 'Hya',
 		'nom': 'Hydra',
-		'gen': 'Hydrae',
+		'gen': 'Hydra',
 		'color': 2,
 		'labelPos': [
 			{
@@ -561,7 +561,7 @@ let constellations =
 	'Hyi': {
 		'abbr': 'Hyi',
 		'nom': 'Hydrus',
-		'gen': 'Hydri',
+		'gen': 'Hydrus',
 		'color': 2,
 		'labelPos': [
 			{
@@ -574,7 +574,7 @@ let constellations =
 	'Ind': {
 		'abbr': 'Ind',
 		'nom': 'Indus',
-		'gen': 'Indi',
+		'gen': 'Indus',
 		'color': 0,
 		'labelPos': [
 			{
@@ -586,7 +586,7 @@ let constellations =
 	'Lac': {
 		'abbr': 'Lac',
 		'nom': 'Lacerta',
-		'gen': 'Lacertae',
+		'gen': 'Lacerta',
 		'color': 0,
 		'labelPos': [
 			{
@@ -599,7 +599,7 @@ let constellations =
 	'Leo': {
 		'abbr': 'Leo',
 		'nom': 'Leo',
-		'gen': 'Leonis',
+		'gen': 'Leo',
 		'color': 4,
 		'labelPos': [
 			{
@@ -612,7 +612,7 @@ let constellations =
 	'LMi': {
 		'abbr': 'LMi',
 		'nom': 'Leo Minor',
-		'gen': 'Leonis Minoris',
+		'gen': 'Leo Minor',
 		'color': 1,
 		'labelPos': [
 			{
@@ -625,7 +625,7 @@ let constellations =
 	'Lep': {
 		'abbr': 'Lep',
 		'nom': 'Lepus',
-		'gen': 'Leporis',
+		'gen': 'Lepus',
 		'color': 5,
 		'labelPos': [
 			{
@@ -638,7 +638,7 @@ let constellations =
 	'Lib': {
 		'abbr': 'Lib',
 		'nom': 'Libra',
-		'gen': 'Librae',
+		'gen': 'Libra',
 		'color': 5,
 		'labelPos': [
 			{
@@ -651,7 +651,7 @@ let constellations =
 	'Lup': {
 		'abbr': 'Lup',
 		'nom': 'Lupus',
-		'gen': 'Lupi',
+		'gen': 'Lupus',
 		'color': 3,
 		'labelPos': [
 			{
@@ -664,7 +664,7 @@ let constellations =
 	'Lyn': {
 		'abbr': 'Lyn',
 		'nom': 'Lynx',
-		'gen': 'Lyncis',
+		'gen': 'Lynx',
 		'color': 2,
 		'labelPos': [
 			{
@@ -677,7 +677,7 @@ let constellations =
 	'Lyr': {
 		'abbr': 'Lyr',
 		'nom': 'Lyra',
-		'gen': 'Lyrae',
+		'gen': 'Lyra',
 		'color': 0,
 		'labelPos': [
 			{
@@ -690,7 +690,7 @@ let constellations =
 	'Men': {
 		'abbr': 'Men',
 		'nom': 'Mensa',
-		'gen': 'Mensae',
+		'gen': 'Mensa',
 		'color': 5,
 		'labelPos': [
 			{
@@ -703,7 +703,7 @@ let constellations =
 	'Mic': {
 		'abbr': 'Mic',
 		'nom': 'Micro- scopium',
-		'gen': 'Microscopii',
+		'gen': 'Microscopium',
 		'color': 3,
 		'labelPos': [
 			{
@@ -716,7 +716,7 @@ let constellations =
 	'Mon': {
 		'abbr': 'Mon',
 		'nom': 'Mono- ceros',
-		'gen': 'Monocerotis',
+		'gen': 'Monoceros',
 		'color': 3,
 		'labelPos': [
 			{
@@ -729,7 +729,7 @@ let constellations =
 	'Mus': {
 		'abbr': 'Mus',
 		'nom': 'Musca',
-		'gen': 'Muscae',
+		'gen': 'Musca',
 		'color': 3,
 		'labelPos': [
 			{
@@ -742,7 +742,7 @@ let constellations =
 	'Nor': {
 		'abbr': 'Nor',
 		'nom': 'Norma',
-		'gen': 'Normae',
+		'gen': 'Norma',
 		'color': 1,
 		'labelPos': [
 			{
@@ -755,7 +755,7 @@ let constellations =
 	'Oct': {
 		'abbr': 'Oct',
 		'nom': 'Octans',
-		'gen': 'Octantis',
+		'gen': 'Octans',
 		'color': 4,
 		'labelPos': [
 			{
@@ -768,7 +768,7 @@ let constellations =
 	'Oph': {
 		'abbr': 'Oph',
 		'nom': 'Ophiuchus',
-		'gen': 'Ophiuchi',
+		'gen': 'Ophiuchus',
 		'color': 1,
 		'labelPos': [
 			{
@@ -781,7 +781,7 @@ let constellations =
 	'Ori': {
 		'abbr': 'Ori',
 		'nom': 'Orion',
-		'gen': 'Orionis',
+		'gen': 'Orion',
 		'color': 1,
 		'labelPos': [
 			{
@@ -794,7 +794,7 @@ let constellations =
 	'Pav': {
 		'abbr': 'Pav',
 		'nom': 'Pavo',
-		'gen': 'Pavonis',
+		'gen': 'Pavo',
 		'color': 1,
 		'labelPos': [
 			{
@@ -807,7 +807,7 @@ let constellations =
 	'Peg': {
 		'abbr': 'Peg',
 		'nom': 'Pegasus',
-		'gen': 'Pegasi',
+		'gen': 'Pegasus',
 		'color': 3,
 		'labelPos': [
 			{
@@ -820,7 +820,7 @@ let constellations =
 	'Per': {
 		'abbr': 'Per',
 		'nom': 'Perseus',
-		'gen': 'Persei',
+		'gen': 'Perseus',
 		'color': 0,
 		'labelPos': [
 			{
@@ -833,7 +833,7 @@ let constellations =
 	'Phe': {
 		'abbr': 'Phe',
 		'nom': 'Phoenix',
-		'gen': 'Phoenicis',
+		'gen': 'Phoenix',
 		'color': 4,
 		'labelPos': [
 			{
@@ -845,7 +845,7 @@ let constellations =
 	'Pic': {
 		'abbr': 'Pic',
 		'nom': 'Pictor',
-		'gen': 'Pictoris',
+		'gen': 'Pictor',
 		'color': 5,
 		'labelPos': [
 			{
@@ -858,7 +858,7 @@ let constellations =
 	'Psc': {
 		'abbr': 'Psc',
 		'nom': 'Pisces',
-		'gen': 'Piscium',
+		'gen': 'Pisces',
 		'color': 0,
 		'labelPos': [
 			{
@@ -871,7 +871,7 @@ let constellations =
 	'PsA': {
 		'abbr': 'PsA',
 		'nom': 'Piscis Austrinus',
-		'gen': 'Piscis Austrini',
+		'gen': 'Piscis Austrinus',
 		'color': 4,
 		'labelPos': [
 			{
@@ -897,7 +897,7 @@ let constellations =
 	'Pyx': {
 		'abbr': 'Pyx',
 		'nom': 'Pyxis',
-		'gen': 'Pyxidis',
+		'gen': 'Pyxis',
 		'color': 5,
 		'labelPos': [
 			{
@@ -910,7 +910,7 @@ let constellations =
 	'Ret': {
 		'abbr': 'Ret',
 		'nom': 'Reti- culum',
-		'gen': 'Reticuli',
+		'gen': 'Reticulum',
 		'color': 0,
 		'labelPos': [
 			{
@@ -923,7 +923,7 @@ let constellations =
 	'Sge': {
 		'abbr': 'Sge',
 		'nom': 'Sagitta',
-		'gen': 'Sagittae',
+		'gen': 'Sagitta',
 		'color': 5,
 		'labelPos': [
 			{
@@ -936,7 +936,7 @@ let constellations =
 	'Sgr': {
 		'abbr': 'Sgr',
 		'nom': 'Sagit- tarius',
-		'gen': 'Sagittarii',
+		'gen': 'Sagittarius',
 		'color': 5,
 		'labelPos': [
 			{
@@ -949,7 +949,7 @@ let constellations =
 	'Sco': {
 		'abbr': 'Sco',
 		'nom': 'Scorpius',
-		'gen': 'Scorpii',
+		'gen': 'Scorpius',
 		'color': 0,
 		'labelPos': [
 			{
@@ -962,7 +962,7 @@ let constellations =
 	'Scl': {
 		'abbr': 'Scl',
 		'nom': 'Sculptor',
-		'gen': 'Sculptoris',
+		'gen': 'Sculptor',
 		'color': 2,
 		'labelPos': [
 			{
@@ -974,7 +974,7 @@ let constellations =
 	'Sct': {
 		'abbr': 'Sct',
 		'nom': 'Scutum',
-		'gen': 'Scuti',
+		'gen': 'Scutum',
 		'color': 0,
 		'labelPos': [
 			{
@@ -987,7 +987,7 @@ let constellations =
 	'Ser': {
 		'abbr': 'Ser',
 		'nom': 'Serpens',
-		'gen': 'Serpentis',
+		'gen': 'Serpens',
 		'color': 2,
 		'labelPos': [
 			{
@@ -1008,7 +1008,7 @@ let constellations =
 	'Sex': {
 		'abbr': 'Sex',
 		'nom': 'Sextans',
-		'gen': 'Sextantis',
+		'gen': 'Sextans',
 		'color': 0,
 		'labelPos': [
 			{
@@ -1021,7 +1021,7 @@ let constellations =
 	'Tau': {
 		'abbr': 'Tau',
 		'nom': 'Taurus',
-		'gen': 'Tauri',
+		'gen': 'Taurus',
 		'color': 2,
 		'labelPos': [
 			{
@@ -1034,7 +1034,7 @@ let constellations =
 	'Tel': {
 		'abbr': 'Tel',
 		'nom': 'Tele- scopium',
-		'gen': 'Telescopii',
+		'gen': 'Telescopium',
 		'color': 2,
 		'labelPos': [
 			{
@@ -1047,7 +1047,7 @@ let constellations =
 	'Tri': {
 		'abbr': 'Tri',
 		'nom': 'Triangulum',
-		'gen': 'Trianguli',
+		'gen': 'Triangulum',
 		'color': 5,
 		'labelPos': [
 			{
@@ -1060,7 +1060,7 @@ let constellations =
 	'TrA': {
 		'abbr': 'TrA',
 		'nom': 'Triangulum Australe',
-		'gen': 'Trianguli Austalis',
+		'gen': 'Triangulum Australe',
 		'color': 5,
 		'labelPos': [
 			{
@@ -1076,7 +1076,7 @@ let constellations =
 	'Tuc': {
 		'abbr': 'Tuc',
 		'nom': 'Tucana',
-		'gen': 'Tucanae',
+		'gen': 'Tucana',
 		'color': 5,
 		'labelPos': [
 			{
@@ -1089,7 +1089,7 @@ let constellations =
 	'UMa': {
 		'abbr': 'UMa',
 		'nom': 'Ursa Major',
-		'gen': 'Ursae Majoris',
+		'gen': 'Ursa Major',
 		'color': 5,
 		'labelPos': [
 			{
@@ -1102,7 +1102,7 @@ let constellations =
 	'UMi': {
 		'abbr': 'UMi',
 		'nom': 'Ursa Minor',
-		'gen': 'Ursae Minoris',
+		'gen': 'Ursa Minor',
 		'color': 0,
 		'labelPos': [
 			{
@@ -1115,7 +1115,7 @@ let constellations =
 	'Vel': {
 		'abbr': 'Vel',
 		'nom': 'Vela',
-		'gen': 'Velorum',
+		'gen': 'Vela',
 		'color': 3,
 		'labelPos': [
 			{
@@ -1128,7 +1128,7 @@ let constellations =
 	'Vir': {
 		'abbr': 'Vir',
 		'nom': 'Virgo',
-		'gen': 'Virginis',
+		'gen': 'Virgo',
 		'color': 3,
 		'labelPos': [
 			{
@@ -1141,7 +1141,7 @@ let constellations =
 	'Vol': {
 		'abbr': 'Vol',
 		'nom': 'Volans',
-		'gen': 'Volantis',
+		'gen': 'Volans',
 		'color': 3,
 		'labelPos': [
 			{
@@ -1154,7 +1154,7 @@ let constellations =
 	'Vul': {
 		'abbr': 'Vul',
 		'nom': 'Vulpecula',
-		'gen': 'Vulpeculae',
+		'gen': 'Vulpecula',
 		'color': 4,
 		'labelPos': [
 			{
