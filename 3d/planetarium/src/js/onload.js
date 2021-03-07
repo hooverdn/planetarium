@@ -213,13 +213,38 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		if ( warningRead ) {
 
 			continueElem.value = 'Continue to Planetarium';
-			timeout = window.setTimeout( function () {
 
-				timeout = undefined;
-				warning.style.display = 'none';
-				doOnload();
+			if ( document.visibilityState === 'visible' ) {
 
-			}, 4000 );
+				timeout = window.setTimeout( function () {
+
+					timeout = undefined;
+					warning.style.display = 'none';
+					doOnload();
+
+				}, 4000 );
+
+			} else {
+
+				 function listener() {
+
+					if ( document.visibilityState === 'visible' ) {
+
+						timeout = window.setTimeout( function () {
+
+							timeout = undefined;
+							warning.style.display = 'none';
+							doOnload();
+
+						}, 4000 );
+						document.removeEventListener( 'visibilitychange', listener );
+
+					}
+
+				 }
+				document.addEventListener( 'visibilitychange', listener );
+
+			}
 
 		}
 

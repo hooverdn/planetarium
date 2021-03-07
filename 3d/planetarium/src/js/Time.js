@@ -35,9 +35,19 @@ class Time {
 		this.clockStarted = Date.now();
 		this.stopped = !! stopped;
 		this.currentTime = this.baseTime;
+		let self = this;
+
+		document.addEventListener( 'visibilitychange', function () {
+
+			if ( document.visibilityState === 'visible' ) {
+
+				self.setUpdateInterval( self.updateInterval );
+
+			}
+
+		} );
 
 	}
-
 
 	setRate( rate ) {
 
@@ -110,7 +120,7 @@ class Time {
 
 	setUpdateInterval( millis ) {
 
-		if ( this.timeoutId ) clearTimeout( this.timeoutId );
+		if ( this.timeoutId !== undefined ) clearTimeout( this.timeoutId );
 		this._updateTime();
 		this.updateInterval = millis;
 		if ( ! this.stopped ) {
@@ -119,10 +129,14 @@ class Time {
 			let updateFn = function () {
 
 				self._updateTime();
-				self.timeoutId = setTimeout(
-					updateFn,
-					Math.max( 100, millis / self.getRate() )
-				);
+				if ( document.visibilityState === 'visible' ) {
+
+					self.timeoutId = setTimeout(
+						updateFn,
+						Math.max( 100, millis / self.getRate() )
+					);
+
+				}
 
 			};
 			updateFn();
