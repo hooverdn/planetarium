@@ -440,6 +440,6 @@ input[type=range]::-ms-thumb {
 }
 .quickfade {
 
-	transition:opacity 0.2s ease 0.2s;
+	transition:opacity 0.3s ease 0.3s;
 
 }
