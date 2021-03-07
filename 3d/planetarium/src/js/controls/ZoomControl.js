@@ -72,16 +72,11 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	this.dispose = function () {
 
-		scope.domElement.removeEventListener( 'mousedown', onMouseDown, false );
 		scope.domElement.removeEventListener( 'wheel', onMouseWheel, false );
 
 		scope.domElement.removeEventListener( 'touchstart', onTouchStart, false );
 		scope.domElement.removeEventListener( 'touchend', onTouchEnd, false );
 		scope.domElement.removeEventListener( 'touchmove', onTouchMove, false );
-
-		document.removeEventListener( 'mousemove', onMouseMove, false );
-		document.removeEventListener( 'mouseup', onMouseUp, false );
-		document.removeEventListener( 'mouseout', onMouseUp, false );
 
 	};
 
@@ -119,46 +114,6 @@ let ZoomControl = function ( viewer, domElement ) {
 	//
 	// event callbacks - update the object state
 	//
-
-	function handleMouseDownZoom( event ) {
-
-		inHomePlanet = isInHomePlanet( event.clientX, event.clientY );
-		zoomStart.set( event.clientX, event.clientY );
-		Annotation.annotate( 'Mouse wheel-pressed drag', 'quickfade' );
-
-	}
-
-	function handleMouseMoveZoom( event ) {
-
-		zoomEnd.set( event.clientX, event.clientY );
-
-		zoomDelta.subVectors( zoomEnd, zoomStart );
-
-		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
-		if ( scope.zoomCallback && zoomDelta.y !== 0 ) {
-
-			let delta = 2 * zoomDelta.y / window.innerHeight;
-
-			let ratio = Math.pow( 2, - delta ); //delta > 0 ? 1 / ( 1 + delta ) : 1 - delta;
-
-			if ( spaceTravel && inHomePlanet ) {
-
-				let newAltitude = scope.viewer.altitude / ratio;
-				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
-
-			} else {
-
-				scope.zoomCallback( ratio );
-
-			}
-
-		}
-
-		zoomStart.copy( zoomEnd );
-
-	}
-
-	function handleMouseUp( /* event */ ) {}
 
 	function handleMouseWheel( event ) {
 
@@ -242,74 +197,6 @@ let ZoomControl = function ( viewer, domElement ) {
 	// event handlers - FSM: listen for events and reset state
 	//
 
-	let wheelTimeout = undefined;
-	let activeTimeout = undefined;
-	function onMouseDown( event ) {
-
-		if ( scope.enabled === false ) return;
-		if ( scope.enableZoom === false ) return;
-		if ( event.button !== scope.mouseButton ) return;
-
-		event.preventDefault();
-		event.stopPropagation();
-		if ( activeTimeout ) {
-
-			window.clearTimeout( activeTimeout );
-			activeTimeout = undefined;
-
-		}
-		if ( wheelTimeout ) {
-
-			window.clearTimeout( wheelTimeout );
-			wheelTimeout = undefined;
-
-		}
-		handleMouseDownZoom( event );
-		scope.active = true;
-
-		document.addEventListener( 'mousemove', onMouseMove, false );
-		document.addEventListener( 'mouseup', onMouseUp, false );
-		document.addEventListener( 'mouseout', onMouseUp, false );
-
-	}
-
-	function onMouseMove( event ) {
-
-		if ( scope.enabled === false ) return;
-		if ( scope.enableZoom === false ) return;
-		//if ( event.button !== scope.mouseButton ) return;
-		if ( scope.active === false ) return;
-
-		event.preventDefault();
-		event.stopPropagation();
-		Annotation.annotate( 'Mouse wheel-pressed drag', 'quickfade' );
-		window.setTimeout( () => handleMouseMoveZoom( event ), 1 );
-
-	}
-
-	function onMouseUp( event ) {
-
-		if ( scope.enabled === false ) return;
-
-		event.preventDefault();
-		event.stopPropagation();
-
-		handleMouseUp( event );
-
-		document.removeEventListener( 'mousemove', onMouseMove, false );
-		document.removeEventListener( 'mouseup', onMouseUp, false );
-
-		// Timeout to ignore accidental mousewheel turn on mouse up.
-		activeTimeout = window.setTimeout( function () {
-
-			if ( ! activeTimeout ) return;
-			activeTimeout = undefined;
-			scope.active = false;
-
-		}, 100 );
-
-	}
-
 	function onMouseWheel( event ) {
 
 		if ( scope.enabled === false ||
@@ -319,15 +206,11 @@ let ZoomControl = function ( viewer, domElement ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		wheelTimeout = window.setTimeout( function () {
-
-			Annotation.annotate(
-				'Mouse wheel turn ' + ( event.deltaY < 0 ? 'forward' : 'back' ),
-				'quickfade'
-			);
-			Utils.dropOldEvents( handleMouseWheel, 500 )( event );
-
-		}, 100 );
+		Annotation.annotate(
+			'Mouse wheel turn ' + ( event.deltaY < 0 ? 'forward' : 'back' ),
+			'quickfade'
+		);
+		Utils.dropOldEvents( handleMouseWheel, 500 )( event );
 
 	}
 
@@ -395,7 +278,6 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	}
 
-	scope.domElement.addEventListener( 'mousedown', onMouseDown, false );
 	scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
 
 	scope.domElement.addEventListener( 'touchstart', onTouchStart, false );
