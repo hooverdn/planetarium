@@ -151,6 +151,16 @@ class API {
 		let noRoll = ! ssettings.get( 'view', 'noroll' );
 		ssettings.set( 'view', 'noroll', noRoll, doCallbacks );
 
+		if ( noRoll ) {
+
+			viewer.rotateDegrees(
+				ssettings.get( 'view', 'elevation' ),
+				ssettings.get( 'view', 'rotation' ),
+				0
+			);
+
+		}
+
 	}
 
 	static toggleAnnotate( doCallbacks ) {
