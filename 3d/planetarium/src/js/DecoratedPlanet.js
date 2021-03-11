@@ -197,14 +197,14 @@ class DecoratedPlanet {
 		this.polarRadius = this.planet.polarRadius * unit;
 
 		let startRadius = this.eqRadius;
-		let sqrtZoom = Math.sqrt( ssettings.get( 'view', 'zoom' ) );
+		let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
 
 		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
 		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
 		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		// We need mag to be 1.0 when Phobos or Deimos is home planet.
-		let mag = 1.0;
+		this.mag = 1.0;
 		if ( DecoratedPlanet.homePlanet &&
 			 this !== DecoratedPlanet.homePlanet &&
 			 ! this.pseudoplanet ) {
@@ -212,30 +212,18 @@ class DecoratedPlanet {
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.radius *= sunmoonmag;
-				this.eqRadius *= sunmoonmag;
-				this.eqRadius1 *= sunmoonmag;
-				this.eqRadius2 *= sunmoonmag;
-				this.polarRadius *= sunmoonmag;
+				this.mag = sunmoonmag;
 				break;
 
 			case 'Moon':
 				if ( DecoratedPlanet.homePlanet &&
 					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
 
-					this.radius *= sunmoonmag;
-					this.eqRadius *= sunmoonmag;
-					this.eqRadius1 *= sunmoonmag;
-					this.eqRadius2 *= sunmoonmag;
-					this.polarRadius *= sunmoonmag;
+					this.mag = sunmoonmag;
 
 				} else {
 
-					this.radius *= planetmag;
-					this.eqRadius *= planetmag;
-					this.eqRadius1 *= planetmag;
-					this.eqRadius2 *= planetmag;
-					this.polarRadius *= planetmag;
+					this.mag = planetmag;
 
 				}
 				break;
@@ -244,36 +232,28 @@ class DecoratedPlanet {
 				if ( DecoratedPlanet.homePlanet &&
 					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
 
-					this.radius *= sunmoonmag;
-					this.eqRadius *= sunmoonmag;
-					this.eqRadius1 *= sunmoonmag;
-					this.eqRadius2 *= sunmoonmag;
-					this.polarRadius *= sunmoonmag;
+					this.mag = sunmoonmag;
 
 				} else {
 
-					this.radius *= planetmag;
-					this.eqRadius *= planetmag;
-					this.eqRadius1 *= planetmag;
-					this.eqRadius2 *= planetmag;
-					this.polarRadius *= planetmag;
+					this.mag = planetmag;
 
 				}
 				break;
 
 			default:
 
-				mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
+				this.mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
 					1.0 :
 					( this.inSystem( DecoratedPlanet.homePlanet ) ?
 					  localsystemmag : planetmag );
-				this.radius *= mag;
-				this.eqRadius *= mag;
-				this.eqRadius1 *= mag;
-				this.eqRadius2 *= mag;
-				this.polarRadius *= mag;
 
 			}
+			this.radius *= this.mag;
+			this.eqRadius *= this.mag;
+			this.eqRadius1 *= this.mag;
+			this.eqRadius2 *= this.mag;
+			this.polarRadius *= this.mag;
 
 			if ( this.moons ) {
 
@@ -300,7 +280,7 @@ class DecoratedPlanet {
 
 		} else {
 
-			this.mesh.scale.set( mag * unit / AU, mag * unit / AU, mag * unit / AU );
+			this.mesh.scale.set( this.mag * unit / AU, this.mag * unit / AU, this.mag * unit / AU );
 
 		}
 		if ( this.ringMesh ) {
@@ -442,7 +422,7 @@ class DecoratedPlanet {
 
 		return this.name + '; RA: ' + roundTo2( raDeclDist.ra ) +
 			'\u00b0, D: ' + roundTo2( raDeclDist.decl ) +
-			'\u00b0, dist. ' + distanceStr;
+			'\u00b0, dist. ' + distanceStr + ' (' + Utils.roundTo1( this.mag ) + 'x)';
 
 	}
 
