@@ -383,11 +383,17 @@ class HtmlView {
 		const span = document.getElementById( item + '-span' );
 		if ( number ) {
 
+			let numVal = typeof number.value === 'number' ?
+				number.value : parseFloat( number.value );
 			let roundedString = roundToStepAsString( value, number.step );
 			if ( number !== document.activeElement ||
-						 ( number.value != value && number.value !== roundedString ) ) {
+				 Math.abs( numVal - value ) >= number.step / 2 ) {
 
-				//console.log( item, number.value, value, roundToStepAsString( value, number.step ) );
+				// if ( ! [ 'declination', 'rt_ascension', 'bearing' ].includes( item ) ) {
+
+				// 	console.log( item, number.value, value, roundToStepAsString( value, number.step ) );
+
+				// }
 				number.value = roundToStepAsString( value, number.step );
 
 			}
