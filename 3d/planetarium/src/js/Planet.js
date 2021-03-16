@@ -1144,12 +1144,13 @@ let moonInfo = {
 		a_0: 14146700 / AU, a_dot: 0,
 		e_0: 0.6772, e_dot: 0,
 		obar_0: 90.017, obar_dot: 36000000 / 12057739220,
-		M_0: 122.187, M_dot: 0.2167366 * 36525,
+		M_0: 322.187, M_dot: 0.2167366 * 36525,
 		i_0: 57.367, i_dot: 0,
-		oMega_0: 7.067, oMega_dot: 36000000 / 987.080,
+		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
+		// elements referred to ecliptic
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
 		refPlane: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
-		rotationRate: 0, // unknown
+		rotationRate: 'synchronous', // for convenience - actually unknown
 		rotationAtEpoch: 0,
 	},
 	triton: {
