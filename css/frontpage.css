@@ -3,19 +3,22 @@ body {
     margin: 11% 20%;
     font: 28px "Fira Sans", Helvetica, Arial, sans-serif;
 	background-color:  hsl(32,7.6%,15%);//rgb( 106, 99, 91 ); //rgb(12, 12, 56); //midnightblue;
-	color:  hsl( 98, 17.2%, 60% );//yellow;
+	color: hsl(55,80%,75%);
 	text-align: center;
 }
 
 a {
 	text-decoration: none;
-	color:  hsl(98,17%,50%);//yellow;
+	color: hsl(55,80%,65%);
+	//color:  hsl(98,17%,50%);//yellow;
 }
 a:visited {
-	color: hsl(98,17%,50%);//yellow;
+	color: hsl(55,80%,65%);
+	//color: hsl(98,17%,50%);//yellow;
 }
 a:hover {
-	color: hsl( 98, 17.2%, 75% );//lightblue;
+	color: hsl(55,100%,50%);
+	//color: hsl( 98, 17.2%, 75% );//lightblue;
 }
 
 .header {
@@ -49,11 +52,12 @@ li {
 }
 
 h1 {
+	color:  hsl( 98, 17.2%, 70% );//yellow;
     //margin-top: 3ex;
 }
 
 h2 {
-	color: hsl(55,80%,75%);
+
 }
 h3 {
     margin-top: 3ex;

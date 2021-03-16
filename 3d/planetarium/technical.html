@@ -13,7 +13,7 @@
 		  if ( idx === -1 ) return relPath; // or should we throw?
 
 		  return url.substring( 0, idx + 1 ) + relPath;
-		  
+
 	  }
 	</script>
   </head>
@@ -48,7 +48,7 @@
 
     <p>
       The idea of implementing a planetarium using a 3-D graphics system
-      is an obvious one.  We do it this way:
+      is an obvious one.  The basic idea is:
       <ul>
 		<li>Put the "fixed" stars far away at positions given in a star catalog.</li>
 		<li>Put the Sun in the middle.</li>
@@ -74,9 +74,10 @@
     <p>
       Star data comes from version 5 of
       the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html"
-      target="_blank">Yale Bright Star Catalog</a>.  The Planetarium
-      uses those stars with magnitude less than 6 &mdash; a bit over 5,024
-      stars, somewhat over half of those in the catalog.
+      target="_blank">Yale Bright Star Catalog</a>.  (The catalog seems
+      to have been captured by Yale's rival, Harvard.)  The Planetarium
+      uses those stars with magnitude less than 6.  That is 5,024
+      stars, a bit over half of those in the catalog.
     </p>
     <p>
       We convert star magnitudes to brightness according to the
@@ -97,18 +98,21 @@
       color index, so we could use a method that relies on both.
     </p>
 <p>
-  I read that from space, the Sun looks white.  Going by the RBG color
-  that the Planetarium computes from its <i>B &ndash; V</i> value, about half
-  its blue light is scattered by Earth's atmosphere.  (Hence, the
-  sky is blue.)  Therefore, when the viewer is off the Earth's
-  surface, I have doubled the blue component of a star's RGB color to
-  approximate what its color would be from space.  So the Planetarium
-  makes stars look bluer from space than they do from earth.  This is
-  all rather rough, but compare how the Big Dipper
-  looks from space in the Planetarium with the NASA
+  I read that, viewed from space, the Sun looks white.  Going by the
+  RBG color that the Planetarium computes from its <i>B &ndash; V</i>
+  value, about half of the Sun's blue light is scattered by Earth's
+  atmosphere (making the sky blue).  Therefore, when the viewer is off
+  the Earth's surface, I have doubled the blue component of a star's
+  RGB color to approximate what its color would be from space.  So
+  when you are in space the Planetarium makes stars look bluer than
+  the <i>B &ndash; V</i> value in the catalog indicates.  All this is
+  rather rough, but compare how the Big Dipper looks from space in the
+  Planetarium with the NASA
   photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
   taken from the International Space Station.  I think the Planetarium
-  comes pretty close to the photo.
+  comes pretty close to the photo.  In particular, my made-up method
+  for converting <i>B &ndash; V</i> to RBG must be not too bad after
+  all.
 </p>
     <p>
       Most common names of stars come from the
@@ -119,30 +123,16 @@
       <h4>Planets</h4>
 
     <p>
-      For planets other than the Sun (which is at the origin) and Moon,
-      positions are computed from their Keplerian elements as given
-      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf" target="_blank">Keplerian
-        Elements for Approximate Positions of the Major Planets</a> by
-      E. M. Standish.  Thanks to the miracle of the WebGL graphics
-      engine, we only need to compute the heliocentric positions of
-      the planets.  The WebGL engine does the work of converting those
-      to positions in the sky relative to the observer.
-    </p>
-    <p>
-      The main reason for computing planet positions instead of
-      getting them from ephemerides is that we want positions in space
-      rather than in the Earth's sky.  A second is to avoid
-      dependencies on other sites &ndash; the Planetarium is meant to
-      run independently in a browser without needing an internet
-      connection once it is loaded.
-    </p>
-    <p>
-      Although we do compute the right ascension and declination of
-      planets to display in their tooltip description, we actually set
-      their position in the solar system using their
-      heliocentric ecliptic coordinates, then tilt the solar system
-      by the J2000 obliquity of the Earth, then tilt the Earth back
-      so that its north pole points to the celestial north pole.
+      For proper planets (not the Sun, which is at the origin, or
+      moons of various planets), positions are computed from their
+      Keplerian elements as given
+      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf"
+      target="_blank">Keplerian Elements for Approximate Positions of
+      the Major Planets</a> by E. M. Standish.  Thanks to the miracle
+      of the WebGL graphics engine, we only need to compute the
+      heliocentric positions of the planets.  The WebGL engine does
+      the work of converting those to positions in the sky relative to
+      the observer.
     </p>
     <p>
       The orbit of the Moon around the Earth is much more difficult to
@@ -164,35 +154,62 @@
     <p>
       Data on radii, oblateness, and rotation rates of planets are taken
       from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
-        planetary fact sheets</a>.
+        planetary fact sheets</a>.  Information on radii and rotation
+      of their moons is taken from the satellite fact sheets linked to
+      each planet fact sheet.
     </p>
-	<p>
-	  Planet textures come from various sources.
-	  <ul>
-		<li>
-		  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
-		  rings, and Neptune from
-		  <a href="http://planetpixelemporium.com"
-			 target="_blank">JHT's Planetary Pixel Emporium</a>.
-		</li>
-		<li>
-		  The Earth image is the familiar
-		  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
-			 target="_blank">Blue Marble</a> from
-		  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
-			Visible Earth</a>.
-		</li>
-	  </ul>
-	</p>
+<p>Orbital elements for moons other than <i>the</i> Moon come from the
+  NASA/JPL page
+  <a href="https://ssd.jpl.nasa.gov/?sat_elem"
+	 target="_blank">Planetary Satellite Mean Orbital Parameters</a>.
+</p>
+<p>
+  I don't have any information about where longitude zero is for
+  planets other than earth or how rotated they are at any given
+  moment, so I have determined that arbitrarily.  Longitude 0 is
+  the left edge of the image I have used for the planet and I have
+  used 0 as the rotation of the planet at the start of the J2000 Julian
+  epoch.
+</p>
+<p>
+  Each planet has its own ecliptic (purple line), indicating the plane
+  of its orbit around the Sun.  Declination corresponds to latitude on
+  the planet.  The line of right ascension 0 is the line orthogonal to
+  the equator that passes through the planet's spring equinox point,
+  the point where the Sun crosses the planet's celestial equator
+  entering its northern hemisphere.
+</p>
+<p>
+  Each moon has its own ecliptic (green line), showing the plane of its orbit
+  around its planet, and also inherits its parent planet's ecliptic (purple) as
+  the plane of its orbit around the Sun.  As for planets, declination
+  corresponds to latitude.  The line of right ascension 0 is the point
+  where the moon's planet crosses the moon's equator entering the
+  moons northern hemisphere.
+</p>
+<p>
+  Planet textures come from various sources.
+  <ul>
+	<li>
+	  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
+	  rings, and Neptune from
+	  <a href="http://planetpixelemporium.com"
+		 target="_blank">JHT's Planetary Pixel Emporium</a>.
+	</li>
+	<li>
+	  The Earth image is the familiar
+	  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
+		 target="_blank">Blue Marble</a> from
+	  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
+		Visible Earth</a>.
+	</li>
+	<li>
+	  The moon image and an accompanying bump map come from
+	  <a href="https://svs.gsfc.nasa.gov/4720">NASA Scientific
+	  Visualization Studio CGI Moon Kit</a>.  (No CGI here, though.)
+  </ul>
+</p>
 
-	<p>
-	  I don't have any information about where longitude zero is for
-	  planets other than earth or how rotated they are at any given
-	  moment, so I have determined that arbitrarily.  Longitude 0 is
-	  the left edge of the image I have used for the planet and I have
-	  used 0 as the rotation of the planet at the start of the J2000 Julian
-	  epoch.
-	</p>
 
 	<h3>Issues and Limitations</h3>
 
@@ -209,8 +226,8 @@
         Refraction effects near the horizon are not modeled.
       </li>
       <li>
-        Oblateness is modeled as far as shape and local diameter of
-        planets goes, but does not affect which way is considered "up".
+        Oblateness is modeled as far as shape but does not affect
+        which way is considered "up".
       </li>
     </ul>
 
