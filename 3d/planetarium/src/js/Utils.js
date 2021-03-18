@@ -716,6 +716,19 @@ Utils.astroToSpherical = function ( dist, decl, ra, sph ) {
 
 };
 
+Utils.sphericalToAstro = function ( sph, raan, astro ) {
+
+	let ra = Utils.degrees( sph.theta - Math.PI / 2 ) - raan;
+	let decl = 90 - Utils.degrees( sph.phi );
+	if ( ra < 0 ) ra += 360;
+	else if ( ra > 360 ) ra -= 360;
+
+	astro.ra = ra;
+	astro.decl = decl;
+	astro.distance = sph.radius;//distance;
+
+};
+
 Utils.astroApplyQuaternion = function () {
 
 	const sph = new Spherical();

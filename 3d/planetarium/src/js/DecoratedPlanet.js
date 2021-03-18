@@ -1464,12 +1464,13 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		} else {
 
-			// if it depends on time, should we compute it every time
+			// if it depends on time, should we compute it every time?
 			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
 		this.northPoleDir = this.northPoleDir || new Vector3();
 		this.northPoleDir.setFromSpherical( this.northPole );
+		this.orbitQ = this.orbitQ || new Quaternion();
 		if ( this.planet.refPlane ) {
 
 			refPlaneNormal.set(
@@ -1481,11 +1482,13 @@ DecoratedPlanet.prototype.setParent = function () {
 			parent.worldToLocal( tmp );
 			// Quaternion that will turn y-axis of our posGroup to our
 			// actual celestial pole.
-			this.orbitQ = this.orbitQ || new Quaternion();
 			this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
 
-		}
+		} else {
 
+			this.orbitQ.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+
+		}
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
 		tmp.normalize();
@@ -1535,7 +1538,7 @@ DecoratedPlanet.prototype.updatePosition = function () {
 DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
 	const tmp = new Vector3();
-	const stmpRaDecl = new Spherical();
+	const sph = new Spherical();
 	return function ( unixtime, fromPosition, out, refPlanet ) {
 
 		out = out || raDeclDist;
@@ -1543,54 +1546,10 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 		this.updatePositionAndRotation( unixtime );
 		getPositionInSolarSystem( this.mesh, tmp );
 		tmp.sub( fromPosition );
-		//tmp.subVectors( this.posGroup.position, fromPosition );
+		tmp.applyQuaternion( refPlanet.poleQ );
 
-		// We have to undo the permutation of coordinates we did above
-		// for mesh position, but I don't quite understand why the signs
-		// are as they are.
-		let xeq = tmp.x;
-		let yeq = - cosd( j2000obliquity ) * tmp.z -
-			sind( j2000obliquity ) * tmp.y;
-		let zeq = - sind( j2000obliquity ) * tmp.z +
-			cosd( j2000obliquity ) * tmp.y;
-		// tmp.y = yeq;
-		// tmp.z = zeq;
-		// if ( refPlanet && refPlanet !== planets.earth ) {
-
-		// 	//tmp.applyQuaternion( refPlanet.poleQ );
-		// 	tmp.applyQuaternion( refPlanet.poleQ.conjugate() );
-		// 	refPlanet.poleQ.conjugate();
-
-		// }
-
-		let distance = tmp.length();
-		let ra = acosd( xeq / Math.sqrt( xeq * xeq + yeq * yeq ) );
-		if ( yeq < 0 ) ra *= - 1;
-		let decl = 90 - acosd( zeq / tmp.length() );
-		Utils.astroToSpherical( distance, decl, ra, stmpRaDecl );
-		tmp.setFromSpherical( stmpRaDecl );
-
-		if ( refPlanet !== planets.earth ) {
-
-			// same as in Star.getDataString(), but it seems like we
-			// could skip the Earth equatorial coordinages and go
-			// straight here, to the reference planet equatorial
-			// coordinates..
-			tmp.applyQuaternion( refPlanet.poleQ.conjugate() );
-			refPlanet.poleQ.conjugate();
-
-		}
-
-		stmpRaDecl.setFromVector3( tmp );
-		ra = Utils.degrees( stmpRaDecl.theta + Math.PI / 2 ) -
-			refPlanet.findLocalRAAN();
-		decl = 90 - Utils.degrees( stmpRaDecl.phi );
-		if ( ra < 0 ) ra += 360;
-		else if ( ra > 360 ) ra -= 360;
-
-		out.ra = ra;
-		out.decl = decl;
-		out.distance = stmpRaDecl.radius;//distance;
+		sph.setFromVector3( tmp );
+		Utils.sphericalToAstro( sph, refPlanet.findLocalRAAN(), out );
 
 		return out;
 
@@ -1618,6 +1577,7 @@ DecoratedPlanet.prototype.findAscendingNode = function () {
 
 DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
+	const refPlane = new Spherical();
 	const stmpRAAN = new Spherical();
 	const tmp = new Vector3();
 	const tmp2 = new Vector3();
@@ -1661,12 +1621,13 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 		tmp2.copy( Utils.yaxis );
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
 
-		if ( this.orbitQ ) tmp2.applyQuaternion( this.orbitQ );
+		if ( this.orbitQ ) {
 
-		this.posGroup.updateWorldMatrix( true );
-		this.posGroup.parent.getWorldQuaternion( wq );
+			tmp2.applyQuaternion( this.orbitQ );
 
-		sph.setFromVector3( tmp2.applyQuaternion( wq ) );
+		}
+
+		sph.setFromVector3( tmp2 );
 		return sph;
 
 	};

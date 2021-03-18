@@ -51,7 +51,6 @@ import Annotation from './Annotation.js';
 import Utils from './Utils.js';
 import DecoratedPlanet, {
 	getPositionInSolarSystem,
-	j2000obliquity,
 	moons,
 	planets,
 	planetMeshes,
@@ -138,7 +137,6 @@ function init2( window ) {
 	group.name = 'group';
 	scene.add( group );
 
-	solarSystem.rotateOnAxis( xaxis, Utils.radians( j2000obliquity ) );
 	group.add( solarSystem );
 
 	// Create a render and set the size.
