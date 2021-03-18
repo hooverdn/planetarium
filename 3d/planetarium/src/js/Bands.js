@@ -238,11 +238,13 @@ Bands.prototype.setPlanet = function () {
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );
 		this.orientBands( northPole.phi, northPole.theta );
-		planet.computeOrbitalPole( undefined, sph );
 		if ( planet.parentPlanet ) {
 
 			planet.parentPlanet.computeOrbitalPole( undefined, sph );
-			this._isMoon = true;
+
+		} else {
+
+			planet.computeOrbitalPole( undefined, sph );
 
 		}
 		this.orientEcliptic( sph.phi, sph.theta );

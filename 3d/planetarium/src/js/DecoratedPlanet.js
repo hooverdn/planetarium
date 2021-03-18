@@ -1563,7 +1563,8 @@ DecoratedPlanet.prototype.findAscendingNode = function () {
 	const tmp = new Vector3();
 	return function ( normal, node ) {
 
-		this.computeOrbitalPole( undefined, stmpRAAN );
+		let polePlanet = this.parentPlanet || this;
+		polePlanet.computeOrbitalPole( undefined, stmpRAAN );
 		normal = normal || this.northPole || stmpRAAN;
 		let axis = tmp.setFromSpherical( normal );
 		node.setFromSpherical( stmpRAAN );
