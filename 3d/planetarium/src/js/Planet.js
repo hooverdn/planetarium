@@ -545,7 +545,6 @@ let moonInfo = {
 		i_0: 1.075, i_dot: 0,
 		oMega_0: 207.784, oMega_dot: 360000000 / 22617,
 		refPlane: { ra: 317.671, decl: 52.893 },
-		celestialPole: { ra: 317.671, decl: 52.893 },
 		rotationRate: 'synchronous', //1128.8447569 / 24, // synchronous
 		rotationAtEpoch: 270,
 	},
@@ -561,12 +560,11 @@ let moonInfo = {
 		epoch: e1950_01_01_00TT,
 		a_0: 23458 / AU, a_dot: 0,
 		e_0: 0.0002, e_dot: 0,
-		obar_0: 260.729, obar_dot: 36000 / 27.3703,
+		obar_0: 260.729, obar_dot: 360000000 / 273703,
 		M_0: 325.329, M_dot: 285.1618790 * 36525,
 		i_0: 1.788, i_dot: 0,
 		oMega_0: 24.525, oMega_dot: 360000000 / 545367,
 		refPlane: { ra: 316.657, decl: 53.529 },
-		celestialPole: { ra: 317.671, decl: 52.893 },
 		rotationRate: 'synchronous', //285.1618790 / 24, // synchronous
 		rotationAtEpoch: 270, //- 19.41,
 	},
@@ -584,9 +582,8 @@ let moonInfo = {
 		i_0: 0.036, i_dot: 0,
 		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
 		refPlane: { ra: 268.057, decl: 64.495 },
-		celestialPole: { ra: 268.057, decl: 64.495 },
 		rotationRate: 'synchronous', //203.4889583 / 24, // synchronous
-		rotationAtEpoch: 270,
+		rotationAtEpoch: 0,
 	},
 	europa: {
 		planet: 'jupiter',
@@ -602,7 +599,6 @@ let moonInfo = {
 		i_0: 0.466, i_dot: 0,
 		oMega_0: 219.106, oMega_dot: 36000000 / 30184,
 		refPlane: { ra: 268.084, decl: 64.506 },
-		celestialPole: { ra: 268.084, decl: 64.506 },
 		rotationRate: 'synchronous', //101.3747242 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -620,7 +616,6 @@ let moonInfo = {
 		i_0: 0.177, i_dot: 0,
 		oMega_0: 63.552, oMega_dot: 36000000 / 132654,
 		refPlane: { ra: 268.168, decl: 64.543 },
-		celestialPole: { ra: 268.168, decl: 64.543 },
 		rotationRate: 'synchronous', //50.3176072 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -638,7 +633,6 @@ let moonInfo = {
 		i_0: 0.192, i_dot: 0,
 		oMega_0: 298.848, oMega_dot: 36000000 / 338820,
 		refPlane: { ra: 268.639, decl: 64.749 },
-		celestialPole: { ra: 268.639, decl: 64.749 },
 		rotationRate: 'synchronous', //21.5710728 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -674,7 +668,6 @@ let moonInfo = {
 		i_0: 0.306, i_dot: 0,
 		oMega_0: 28.060, oMega_dot: 3600000 / 70460,
 		refPlane: { ra: 36.214, decl: 83.949 },
-		celestialPole: { ra: 36.214, decl: 83.949 },
 		rotationRate: 'synchronous', //22.5769756 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -695,7 +688,6 @@ let moonInfo = {
 		i_0: 0.333, i_dot: 0,
 		oMega_0: 351.042, oMega_dot: 36000000 / 35832,
 		refPlane: { ra: 40.328, decl: 83.559 },
-		celestialPole: { ra: 40.328, decl: 83.559 },
 		rotationRate: 'synchronous', //79.6900459 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -716,7 +708,6 @@ let moonInfo = {
 		i_0: 1.091, i_dot: 0,
 		oMega_0: 259.842, oMega_dot: 36000000 / 4982,
 		refPlane: { ra: 40.578, decl: 83.537 },
-		celestialPole: { ra: 40.578, decl: 83.537 },
 		rotationRate: 'synchronous', //190.6979109 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -757,7 +748,6 @@ let moonInfo = {
 		i_0: 8.298, i_dot: 0,
 		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
 		refPlane: { ra: 284.715, decl: 78.749 },
-		celestialPole: { ra: 284.715, decl: 78.749 },
 		rotationRate: 'synchronous', //4.5379416 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -778,7 +768,6 @@ let moonInfo = {
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 342.507, oMega_dot: 3600000 / 236,
 		refPlane: { ra: 40.586, decl: 83.536 },
-		celestialPole: { ra: 40.586, decl: 83.536 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -796,7 +785,6 @@ let moonInfo = {
 	// 	obar_0: 134.636, obar_dot: 36000000 / 250,
 	// 	oMega_0: 313.562, oMega_dot: 3600000 / 1158,
 	// 	refPlane: { ra: 40.589, decl: 83.536 },
-	// 	celestialPole: { ra: 40.586, decl: 83.536 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 	// 	rotationAtEpoch: 0,
 	// },
@@ -817,7 +805,6 @@ let moonInfo = {
 		i_0: 1.574, i_dot: 0,
 		oMega_0: 173.027, oMega_dot: 36000000 / 986,
 		refPlane: { ra: 40.589, decl: 83.536 },
-		celestialPole: { ra: 40.586, decl: 83.536 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -835,7 +822,6 @@ let moonInfo = {
 	// 	obar_0: 138.902, obar_dot: 36000000 / 942,
 	// 	oMega_0: 287.852, oMega_dot: 3600000 / 1232,
 	// 	refPlane: { ra: 40.583, decl: 83.537 },
-	// 	celestialPole: { ra: 40.583, decl: 83.537 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 	// 	rotationAtEpoch: 0,
 	// },
@@ -856,7 +842,6 @@ let moonInfo = {
 		obar_0: 16.074, obar_dot: 36000000 / 862,
 		oMega_0: 123.180, oMega_dot: 3600000 / 1899,
 		refPlane: { ra: 40.579, decl: 83.537 },
-		celestialPole: { ra: 40.579, decl: 83.537 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -877,7 +862,6 @@ let moonInfo = {
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 236.422, oMega_dot: 36000000 / 344,
 		refPlane: { ra: 40.585, decl: 83.538 },
-		celestialPole: { ra: 40.583, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -898,7 +882,6 @@ let moonInfo = {
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 132.867, oMega_dot: 36000000 / 334,
 		refPlane: { ra: 40.583, decl: 83.538 },
-		celestialPole: { ra: 40.583, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -920,7 +903,6 @@ let moonInfo = {
 		i_0: 0.000, i_dot: 0,
 		oMega_0: 52.076, oMega_dot: 36000000 / 309,
 		refPlane: { ra: 40.583, decl: 83.538 },
-		celestialPole: { ra: 40.583, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -941,7 +923,6 @@ let moonInfo = {
 		i_0: 0.007, i_dot: 0,
 		oMega_0: 319.176, oMega_dot: 36000000 / 359,
 		refPlane: { ra: 40.585, decl: 83.538 },
-		celestialPole: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -962,7 +943,6 @@ let moonInfo = {
 		i_0: 0.000, i_dot: 0,
 		oMega_0: 147.272, oMega_dot: 36000000 / 381,
 		refPlane: { ra: 40.585, decl: 83.538 },
-		celestialPole: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -983,7 +963,6 @@ let moonInfo = {
 		i_0: 0.165, i_dot: 0,
 		oMega_0: 154.175, oMega_dot: 36000000 / 482,
 		refPlane: { ra: 40.585, decl: 83.538 },
-		celestialPole: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1004,7 +983,6 @@ let moonInfo = {
 		i_0: 0.353, i_dot: 0,
 		oMega_0: 192.762, oMega_dot: 36000000 / 482,
 		refPlane: { ra: 40.585, decl: 83.538 },
-		celestialPole: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1024,8 +1002,7 @@ let moonInfo = {
 		M_0: 311.330, M_dot: 254.6906576 * 36525,
 		i_0: 4.338, i_dot: 0,
 		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
-		// refPlane: { ra: 284.715, decl: 78.749 }, // Uranus's equatorial plane
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //254.6906576 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1045,7 +1022,7 @@ let moonInfo = {
 		M_0: 39.481, M_dot: 142.8356579 * 36525,
 		i_0: 0.041, i_dot: 0,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //142.8356579 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1062,7 +1039,7 @@ let moonInfo = {
 		M_0: 12.469, M_dot: 86.8688879 * 36525,
 		i_0: 0.128, i_dot: 0,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //86.8688879 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1079,7 +1056,7 @@ let moonInfo = {
 		M_0: 24.614, M_dot: 41.3514246 * 36525,
 		i_0: 0.079, i_dot: 0,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //41.3514246 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1096,7 +1073,7 @@ let moonInfo = {
 		M_0: 283.088, M_dot: 26.7394888 * 36525,
 		i_0: 0.068, i_dot: 0,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1113,7 +1090,7 @@ let moonInfo = {
 		M_0: 254.805, M_dot: 1074.5183162 * 36525,
 		i_0: 0.085, i_dot: 0,
 		oMega_0: 38.374, oMega_dot: 36000000 / 657,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1130,7 +1107,7 @@ let moonInfo = {
 		M_0: 116.259, M_dot: 956.4283330 * 36525,
 		i_0: 0.104, i_dot: 0,
 		oMega_0: 164.048, oMega_dot: 36000000 / 862,
-		celestialPole: { ra: 257.31, decl: - 15.18 }, // same as Uranus
+		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1148,8 +1125,6 @@ let moonInfo = {
 		i_0: 57.367, i_dot: 0,
 		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
 		// elements referred to ecliptic
-		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
-		refPlane: { ra: 270, decl: 66 + 33 / 60 + 38.84 / 3600 }, // earth's orbital pole
 		rotationRate: 'synchronous', // for convenience - actually unknown
 		rotationAtEpoch: 0,
 	},
@@ -1166,8 +1141,7 @@ let moonInfo = {
 		M_0: 352.257, M_dot: 61.2572638 * 36525,
 		i_0: 156.865, i_dot: 0,
 		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
-		refPlane: { ra: 299.456, decl: 43.414 },
-		celestialPole: { ra: 299.456, decl: 43.414 },
+		refPlane: { ra: 299.456, decl: 43.414 }, // Nepture equatorial plane
 		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},

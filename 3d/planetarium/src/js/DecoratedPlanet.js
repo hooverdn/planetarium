@@ -70,6 +70,7 @@ import {
 const planetGeom = new SphereBufferGeometry( 1, 180, 90 );
 
 const sunBaseBrightness = 2.0;
+const refPlaneNormal = new Spherical();
 
 class DecoratedPlanet {
 
@@ -90,6 +91,27 @@ class DecoratedPlanet {
 		this.spherical = new Spherical();
 
 		this.meanDistance = this.planet.meanDistance * unit;
+
+		this.orbitQPole = new Quaternion();
+		if ( this.planet.refPlane ) {
+
+			refPlaneNormal.set(
+				1.0,
+				Math.PI / 2 - Utils.radians( this.planet.refPlane.decl ),
+				Utils.radians( this.planet.refPlane.ra ) + Math.PI / 2
+			);
+			let tmp = new Vector3();
+			tmp.setFromSpherical( refPlaneNormal );
+			//parent.worldToLocal( tmp );
+			// Quaternion that will turn y-axis of our posGroup to our
+			// actual celestial pole.
+			this.orbitQPole.setFromUnitVectors( Utils.yaxis, tmp );
+
+		} else {
+
+			this.orbitQPole.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+
+		}
 
 	}
 
@@ -1443,7 +1465,6 @@ DecoratedPlanet.prototype.findLocalRAAN = function () {
 
 DecoratedPlanet.prototype.setParent = function () {
 
-	const refPlaneNormal = new Spherical();
 	const pole = new Vector3();
 	const tmp = new Vector3();
 	return function ( parent ) {
@@ -1621,12 +1642,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
 		tmp2.copy( Utils.yaxis );
 		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
-
-		if ( this.orbitQ ) {
-
-			tmp2.applyQuaternion( this.orbitQ );
-
-		}
+		tmp2.applyQuaternion( this.orbitQPole );
 
 		sph.setFromVector3( tmp2 );
 		return sph;
