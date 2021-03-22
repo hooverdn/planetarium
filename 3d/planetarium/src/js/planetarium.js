@@ -919,13 +919,19 @@ function init2( window ) {
 				jauntTimeout = window.setTimeout( function () {
 
 					jauntTimeout = undefined;
-					Annotation.annotate(
-						'Long touch &ndash; jaunt from ' +
-							DecoratedPlanet.homePlanet.name + ' to ' +
-							( planets[ planetName ] || moons[ planetName ] ).name + '.'
-					);
-					API.setHomePlanet( planetName, true );
-					showInfo( pageX, pageY );
+					let fromName = DecoratedPlanet.homePlanet.name;
+					let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
+					if ( fromName !== toName ) {
+
+						Annotation.annotate(
+							'Long touch &ndash; jaunt from ' +
+								DecoratedPlanet.homePlanet.name + ' to ' +
+								( planets[ planetName ] || moons[ planetName ] ).name + '.'
+						);
+						API.setHomePlanet( planetName, true );
+						showInfo( pageX, pageY );
+
+					}
 
 				}, 400 );
 
