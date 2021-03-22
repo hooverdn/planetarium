@@ -174,6 +174,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
+		if ( localStorage.getItem( 'masterMode' ) ) {
+
+			doOnload();
+			return;
+
+		}
 		let warningRead = localStorage.getItem( 'warningRead' );
 		let warning = document.getElementById( 'warning' );
 		let continueElem = document.getElementById( 'continue' );
@@ -261,11 +267,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		setupControlPanelDrag();
 
-		addListenerById( 'reload', 'click', function () {
+		if ( localStorage.getItem( 'masterMode' ) ) {
 
-			location.reload();
+			document.getElementById( 'reload' ).style.display = '';
+			addListenerById( 'reload', 'click', function () {
 
-		} );
+				location.reload();
+
+			} );
+
+		}
 		HtmlView.init();
 
 		function enableExpandButton( buttonId, rootId ) {
