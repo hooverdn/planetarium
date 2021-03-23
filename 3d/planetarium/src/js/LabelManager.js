@@ -52,15 +52,14 @@ let nextLabel = {
 
 class LabelManager {
 
-	constructor( camera ) {
+	constructor( camera, group ) {
 
 		this.camera = camera;
 		this.up = new Vector3();
 
 		this.commonGroup = new Group();
 		this.commonGroup.visible = false;
-		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
-		LabeledStar.infoTextGroup.add( this.commonGroup );
+		group.add( this.commonGroup );
 
 		//this.planetInfoGroup = planetInfoGroup;
 		this.displayGroup = LabeledStar.labelGroup;
@@ -77,9 +76,9 @@ class LabelManager {
 
 	}
 
-	static createLabelManager( camera ) {
+	static createLabelManager( camera, group ) {
 
-		labelManager = new LabelManager( camera );
+		labelManager = new LabelManager( camera, group );
 		return labelManager;
 
 	}

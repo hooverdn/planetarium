@@ -220,7 +220,7 @@ function init2( window ) {
 	LabeledStar.initStars( group, viewer.camera, render );
 
 	let labelManager
-		= LabelManager.createLabelManager( viewer.camera );
+		= LabelManager.createLabelManager( viewer.camera, group );
 	labelManager.addConstellationLabels();
 	labelManager.setLabels( ssettings.get( 'information', 'labels' ) );
 

@@ -142,14 +142,10 @@ class LabeledStar extends DecoratedStar {
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
-		LabeledStar.infoTextGroup = LabeledStar.infoTextGroup || new Group();
-		LabeledStar.infoTextGroup.name = 'infoTextGroup';
-		group.add( LabeledStar.infoTextGroup );
-
 		LabeledStar.labelGroup = new Group();
 		LabeledStar.labelGroup.name = 'labelGroup';
-		LabeledStar.infoTextGroup.add( LabeledStar.labelGroup );
-		LabeledStar.infoTextGroup.add( ShadowStar.planetLabelGroup );
+		group.add( ShadowStar.planetLabelGroup );
+		group.add( LabeledStar.labelGroup );
 
 		let up = new Vector3();
 		let cameraWPos = new Vector3();
