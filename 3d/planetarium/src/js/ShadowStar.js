@@ -219,6 +219,7 @@ class ShadowStar {
 
 		let homePlanet = DecoratedPlanet.homePlanet;
 		let invisible = this.planet === homePlanet ||
+			this.planet === homePlanet.parentPlanet ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
 			( homePlanet === planets.earth && this.planet === planets.moon ) ||
 			( homePlanet === planets.moon && this.planet === planets.earth ) ||
@@ -587,7 +588,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 	planetShadows = planetShadows.filter( function ( shadow ) {
 
-		return shadow.planet === homePlanet.parentPlanet || shadow.setLabelVisibility();
+		return shadow.setLabelVisibility();
 
 	} );
 	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
