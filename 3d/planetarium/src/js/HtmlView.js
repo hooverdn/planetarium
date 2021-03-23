@@ -602,7 +602,9 @@ class HtmlView {
 
 			// Passing zoom to isPlanetVisible is a hack because
 			// camera.zoom doesn't get updated till after this.
-			const visible = planetVisibilityMap[ child.value ];
+			let name = child.value === 'earth-moon' ? 'moon' : child.value;
+
+			const visible = planetVisibilityMap[ name ];
 
 			child.style.display = ( visible === undefined || visible ) ? 'block' : 'none';
 
