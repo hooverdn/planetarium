@@ -497,6 +497,7 @@ class DecoratedPlanet {
 			this.mesh = new Mesh( planetGeom, material );
 			this.mesh.planet = this;
 			this.mesh.name = this.name;
+			this.mesh.visible = false;
 			this.group.add( this.mesh );
 			this.updateRadius();
 			return;
