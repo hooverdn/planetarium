@@ -1775,7 +1775,7 @@ DecoratedPlanet.init = function ( parent ) {
 		planets[ key ].createPlanetMesh();
 		planets[ key ].setParent( parent );
 
-		// Planet meshes are used only for intersections.
+		// planetMeshes is used for raycasting.
 		planetMeshes.push( planets[ key ].mesh );
 
 	}

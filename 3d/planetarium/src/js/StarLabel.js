@@ -97,7 +97,7 @@ let stringDescends = Text.stringDescends;
 // what it really should be.  A bigger number makes the text clearer,
 // but 2 seems to be enough.
 let fontFactor = 2;
-let baseOpacity = 0.9;
+let baseOpacity = 1.0;
 let baseFontSize = 17;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
@@ -119,6 +119,7 @@ function createLabelPlane(
 	// let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
+	mesh.name = label;
 	let width = textureData.width / fontFactor;
 	let height = textureData.height / fontFactor;
 
@@ -191,7 +192,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		// space above or below a label more balanced; I suppose the
 		// "right" thing would be shift a label a bit toward the star
 		// when it is above or below.
-		let htOffset = ( canvas.height - height ); // / 2;
+		let htOffset = 6 * ( canvas.height - height );// / 2;
 
 		// Debugging
 		// context.fillStyle = 'rgb( 80, 80, 80 )';
@@ -204,6 +205,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 			Math.round( 255 * opacity ) + ',' +
 			Math.round( 255 * opacity ) + ',' +
 			Math.round( 255 * opacity ) + ')';
+		context.strokeStyle = 'black';
 
 		for ( idx = 0; idx < labels.length; idx ++ ) {
 
@@ -240,6 +242,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 			{ alphaMap: texture,
 			  transparent: true,
 			  color: color,
+			  fog: false,
 			  side: FrontSide }
 
 		);
@@ -323,9 +326,9 @@ class StarLabel {
 	}
 
 	// Is there a way to take advantage of the fact that it is one zoom for everybody?
-	setZoom( zoom ) {
+	setZoom( zoom, dist ) {
 
-		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom ) );
+		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom, dist ) );
 		this.haveRectangle = false;
 
 	}
@@ -502,12 +505,13 @@ class StarLabel {
 
 	}
 
-	static getStarScaleFactor( zoom ) {
+	static getStarScaleFactor( zoom, dist ) {
+
+		let base = ( dist || distance ) / 1000;
 
 		// The middle term makes labels grow not-too-fast.
 		// The last term limits label size increase to 1.33 times.
-		return StarLabel.baseStarScaleFactor /
-			Math.max( 1, Math.pow( zoom, 0.92 ), zoom * 0.75 );
+		return base / Math.max( 1, Math.pow( zoom, 0.92 ), zoom * 0.75 );
 
 	}
 

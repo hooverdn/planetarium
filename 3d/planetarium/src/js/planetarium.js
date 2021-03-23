@@ -113,7 +113,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 	isMobile = isMobileIn;
 	isApple = isAppleIn;
 	isAndroid = isAndroidIn;
-	tolerance = Math.PI * distance / ( isMobile ? 150 : 360 );
+	tolerance = Math.PI / ( isMobile ? 150 : 360 );
 
 	DecoratedPlanet.loadTextures( function () {
 
@@ -662,7 +662,7 @@ function init2( window ) {
 		let starsNearRay =
 			LabeledStar.getStarsNearRay(
 				raycaster.ray,
-				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
+				Math.pow( ( touch ? 3 * tolerance : tolerance ) * distance / viewer.getZoom(), 2 )
 			);
 
 		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {

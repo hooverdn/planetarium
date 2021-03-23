@@ -29,9 +29,7 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
-import { distance } from './Star.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
-import Geometry from './Geometry.js';
 import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
 //import LabeledStar from './LabeledStar.js';
 //import ConstellationLabel from './ConstellationLabel.js';
@@ -599,7 +597,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 		// Already checked label visibility.
 		//if ( shadow.setLabelVisibility() ) {
 
-		shadow.setLabelPosition( zoom, planetShadows, 500, cameraWPos, up );
+		shadow.setLabelPosition( zoom, planetShadows, - 10, cameraWPos, up );
 
 		//}
 
@@ -621,7 +619,8 @@ ShadowStar.getPlanetsNearRay = function () {
 			let planetName = planetPriority[ idx ];
 			let shadow = shadowMap[ planetName ];
 
-			if ( ray.distanceSqToPoint( shadow.getPosition( tmp ) ) < tol ) {
+			if ( ray.distanceSqToPoint( shadow.getPosition( tmp ) ) <
+				 tol * tmp.distanceToSquared( ray.origin ) ) {
 
 				planetsNearRay.push( shadow.planet );
 
@@ -631,7 +630,8 @@ ShadowStar.getPlanetsNearRay = function () {
 				for ( let idx = 0; idx < moons.length; idx ++ ) {
 
 					let moonShadow = shadowMap[ moons[ idx ] ];
-					if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) < tol ) {
+					if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) <
+						 tol * tmp.distanceToSquared( ray.origin ) ) {
 
 						planetsNearRay.push( moonShadow.planet );
 
@@ -659,20 +659,32 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 	return function ( zoom ) {
 
-		this.label.setZoom( zoom );
-
 		// project a position at distance distance from camera
+		let parent = this.planet.parentPlanet || planets.sun;
+		parent.getWorldPosition( parentWPos );
 		this.planet.getWorldPosition( planetWPos );
 		this.camera.getWorldPosition( cameraWPos );
-		diff.subVectors( planetWPos, cameraWPos );
-		let tooSmall = this.planet.radius * zoom / diff.length() < 0.00075;
-		let tooClose = false;
-		if ( this.planet.parentPlanet ) {
+		// this way, because we use diff later
+		let diffLen = diff.subVectors( planetWPos, cameraWPos ).length();
+		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
 
-			this.planet.parentPlanet.getWorldPosition( parentWPos );
-			tooClose = planetWPos.distanceTo( parentWPos ) < this.planet.parentPlanet.radius;
+		this.label.setZoom(
+			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, 0.5 ) );
 
-		}
+		// let tooSmall = this.planet.radius * zoom / diffLen < 0.00075;
+		// let tooClose =
+		// 	this.planet.parentPlanet &&
+		// 	this.planetParentPlanet === DecoratedPlanet.homePlanet;
+		// if ( this.planet.parentPlanet ) {
+
+		// 	tooClose = planetWPos.distanceTo( parentWPos ) < this.planet.parentPlanet.radius;
+
+		// }
+		// if ( tooSmall || tooClose ) {
+
+		// 	//console.log( this.planet.name, tooSmall, tooClose );
+
+		// }
 
 
 		// Find a point at distance from center along line from camera
@@ -685,24 +697,15 @@ ShadowStar.prototype.updatePositionEtc = function () {
 				( ( this.planet.parentPlanet !== undefined &&
 					this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
 					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet ) ||
-				  this.planet.name === 'Moon' ) &&
-					( tooSmall || tooClose )
+				  this.planet.name === 'Moon' ) // && ( tooSmall || tooClose )
 			)
 			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
 
-		// make planet labels closer than star labels and a bit bigger
-		let factor = this.planet.parentPlanet ? 0.875 : 0.75;
-		let c = Geometry.projectToDistance( cameraWPos, diff, distance * factor );
-		diff.multiplyScalar( c );
-		diff.add( cameraWPos );
-
-		this.position.copy( diff );
-		this.radius = this.planet.radius * c;
-		this.normal.copy( this.position );
-		let wDist = this.position.length();
-		this.normal.divideScalar( wDist );
+		this.position.copy( planetWPos );
+		this.radius = this.planet.radius;
+		this.normal.copy( diff ).normalize();
+		let wDist = this.normal.dot( planetWPos );
 		this.plane.set( this.normal, - wDist );
-		this.labelReach = this.getLabelReach();
 
 		q.setFromUnitVectors( zaxis, this.normal );
 		this.xVtr.copy( xaxis ).applyQuaternion( q );
