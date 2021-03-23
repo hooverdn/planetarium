@@ -222,7 +222,8 @@ class ShadowStar {
 			this.planet === homePlanet.parentPlanet ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
 			( homePlanet === planets.earth && this.planet === planets.moon ) ||
-			( homePlanet === planets.moon && this.planet === planets.earth ) ||
+			( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
+			  && this.planet === planets.earth ) ||
 			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
@@ -670,7 +671,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
 
 		this.label.setZoom(
-			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, 0.5 ) );
+			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, 0.7 ) );
 
 		// let tooSmall = this.planet.radius * zoom / diffLen < 0.00075;
 		// let tooClose =
