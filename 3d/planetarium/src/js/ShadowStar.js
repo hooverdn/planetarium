@@ -24,6 +24,7 @@
 
 import {
 	Group,
+	MathUtils,
 	Plane,
 	Quaternion,
 	Vector3,
@@ -109,12 +110,80 @@ class ShadowStar {
 		this.normal = new Vector3();
 		this.xVtr = new Vector3();
 		this.yVtr = new Vector3();
-		this.plane = new Plane();
-
 
 		this.main = true;
 
 		this.name = this.planet.name;
+
+		this.labelAngle = this.getLabelAngle();
+
+	}
+
+	getLabelAngle() {
+
+		let parent = this.planet.parentPlanet;
+		let ct, num;
+		if ( parent ) {
+
+			ct = Object.keys( parent.moons ).length;
+			switch ( this.name ) {
+
+			case 'Phobos': num = 1; break;
+			case 'Deimos': num = 2; break;
+			case 'Io': num = 1; break;
+			case 'Europa': num = 2; break;
+			case 'Ganymede': num = 3; break;
+			case 'Callisto': num = 4; break;
+
+			case 'Cordelia': num = 1; break;
+			case 'Ophelia': num = 2; break;
+			case 'Miranda': num = 3; break;
+			case 'Ariel': num = 4; break;
+			case 'Umbriel': num = 5; break;
+			case 'Titania': num = 6; break;
+			case 'Oberon': num = 7; break;
+			case 'Margaret': num = 8; break;
+
+			case 'Triton': num = 1; break;
+
+			case 'Pan': num = 1; break;
+			case 'Daphnis': num = 2; break;
+			case 'Atlas': num = 3; break;
+			case 'Prometheus': num = 4; break;
+			case 'Pandora': num = 5; break;
+			case 'Janus': num = 6; break;
+			case 'Epimetheus': num = 7; break;
+			case 'Mimas': num = 8; break;
+			case 'Pallene': num = 9; break;
+			case 'Enceladus': num = 10; break;
+			case 'Tethys': num = 11; break;
+			case 'Rhea': num = 12; break;
+			case 'Titan': num = 13; break;
+			case 'Iapetus': num = 14; break;
+
+			}
+
+		} else {
+
+			ct = 10;
+			switch ( this.name ) {
+
+			case 'Sun': num = 1; break;
+			case 'Mercury': num = 2; break;
+			case 'Venus': num = 3; break;
+			case 'Earth': num = 4; break;
+			case 'Moon': num = 5; break;
+			case 'Mars': num = 6; break;
+			case 'Jupiter': num = 7; break;
+			case 'Saturn': num = 8; break;
+			case 'Uranus': num = 9; break;
+			case 'Neptune': num = 10; break;
+
+			}
+
+		}
+		let sgn = 1; //num % 2 === 0 ? - 1 : 1;
+		return sgn * ( num / ct ) * Math.PI / 2;
 
 	}
 
@@ -332,45 +401,6 @@ ShadowStar.prototype.setLine = function () {
 
 }();
 
-ShadowStar.prototype.prepare = function ( otherShadow, useLine ) {
-
-	if ( useLine && otherShadow.line && otherShadow.label.isVisible() ) {
-
-		otherShadow.projectedLine = otherShadow.projectedLine || new Line3X();
-
-		otherShadow.projectedLine.copy( otherShadow.line );
-		otherShadow.projectedLine.projectOnPlane( this.plane );
-
-	}
-
-	otherShadow.projectedPos = otherShadow.projectedPos || new Vector3();
-	otherShadow.projectedPos.copy( otherShadow.position );
-	otherShadow.projectedPos.sub( this.position ).projectOnPlane( this.normal );
-	otherShadow.projectedPos.add( this.position );
-
-};
-
-ShadowStar.prototype.prepareOtherShadows = function () {
-
-	let useLine = true;
-	const allShadows = ShadowStar.allShadows;
-	const len = allShadows.length;
-	for ( let idx = 0; idx < len; idx ++ ) {
-
-		if ( allShadows[ idx ] === this ) {
-
-			useLine = false;
-
-		} else {
-
-			this.prepare( allShadows[ idx ], useLine );
-
-		}
-
-	}
-
-};
-
 ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
 
 	const closestPoint = new Vector3();
@@ -414,108 +444,38 @@ ShadowStar.prototype.computeLabelVectors = function () {
 	const vtr = new Vector3();
 	const orthogVtr = new Vector3();
 	const tmp = new Vector3();
+	const proj = new Vector3();
 
 	return function ( shadows, zoom, minLimit ) {
 
-		this.prepareOtherShadows();
+		// not used, but keep label from being treated as a circle
+		this.label.degrees = 0;
 
-		const len = shadows.length;
+		// do something about collinearity of xVtr and normal
+		proj.copy( this.xVtr );
+		this.xVtr.projectOnPlane( this.normal ).normalize();
+		let cosVal =
+			MathUtils.clamp(
+				proj.dot( this.xVtr ) * ( 1 - this.normalDotPole * this.normalDotPole ),
+				- 1, 1
+			);
+		this.labelAngle = Math.PI / 2 - Math.acos( cosVal );
+		if ( this.name === 'Pan' )
+			console.log( this.name, this.normalDotPole, Math.round( this.labelAngle * 180 / Math.PI ) );
+		this.yVtr.crossVectors( this.normal, this.xVtr );
 
-		let minDistance = 10000000;
-		let useLine = true;
-		let extra = 1;
+		vtr.copy( this.xVtr );
+		vtr.multiplyScalar( Math.cos( this.labelAngle ) );
 
-		if ( this.label.degrees !== undefined ) {
+		tmp.copy( this.yVtr );
+		tmp.multiplyScalar( Math.sin( this.labelAngle ) );
 
-			extra = 0;
+		vtr.add( tmp );
 
-			this.setLine( this.label.degrees * Math.PI / 180 );
+		orthogVtr.copy( vtr );
+		orthogVtr.cross( this.normal );
 
-			for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
-
-				if ( shadows[ idx ] === this ) {
-
-					useLine = false;
-
-				} else {
-
-					minDistance =
-						Math.min(
-							minDistance,
-							this.distance( shadows[ idx ], zoom, minLimit, useLine )
-						);
-
-				}
-
-			}
-
-		}
-
-		let lastDegrees = undefined;
-		if ( this.label.degrees === undefined || minDistance <= minLimit ) {
-
-			let degrees = this.label.degrees || 50;
-			let lastMinDistance = 0;
-
-			for ( let jdx = 0; jdx < 35 + extra; jdx ++, degrees += 10 ) {
-
-				minDistance = 1000000;
-				this.setLine( degrees * Math.PI / 180 );
-
-				for ( let idx = 0; idx < len && minDistance > minLimit; idx ++ ) {
-
-					if ( shadows[ idx ] === this ) {
-
-						useLine = false;
-
-					} else {
-
-						minDistance =
-							Math.min(
-								minDistance,
-								this.distance( shadows[ idx ], zoom, minLimit, useLine )
-							);
-
-					}
-
-				}
-
-				if ( minDistance > lastMinDistance && minDistance > minLimit ) {
-
-					lastDegrees = degrees;
-					lastMinDistance = minDistance;
-
-				}
-
-			}
-
-		} else {
-
-			// Old degrees were ok, just use them.
-			lastDegrees = this.label.degrees;
-
-		}
-
-		this.label.setVisible( lastDegrees !== undefined, ShadowStar.planetLabelGroup );
-		if ( lastDegrees !== undefined ) {
-
-			this.setLine( lastDegrees * Math.PI / 180 );
-
-			this.label.degrees = lastDegrees;
-			vtr.copy( this.xVtr );
-			vtr.multiplyScalar( Math.cos( this.label.degrees * Math.PI / 180 ) );
-
-			tmp.copy( this.yVtr );
-			tmp.multiplyScalar( Math.sin( this.label.degrees * Math.PI / 180 ) );
-
-			vtr.add( tmp );
-
-			orthogVtr.copy( this.label.vtr );
-			orthogVtr.cross( this.normal );
-
-			this.label.setVtrs( vtr, orthogVtr );
-
-		}
+		this.label.setVtrs( vtr, orthogVtr );
 
 	};
 
@@ -626,7 +586,8 @@ ShadowStar.getPlanetsNearRay = function () {
 
 				planetsNearRay.push( shadow.planet );
 
-			} else {
+			}
+			if ( ( shadow.planet.parent || shadow.planet ) === DecoratedPlanet.homePlanet ) {
 
 				let moons = moonPriority[ shadow.planet.getName() ] || [];
 				for ( let idx = 0; idx < moons.length; idx ++ ) {
@@ -670,8 +631,12 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		let diffLen = diff.subVectors( planetWPos, cameraWPos ).length();
 		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
 
+		let exp =
+			( parent !== planets.sun ) ||
+			( this.planet.isInnerPlanet() && ! DecoratedPlanet.homePlanet.isInnerPlanet() )
+				? 0.1 : 0.7;
 		this.label.setZoom(
-			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, 0.7 ) );
+			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, exp ) );
 
 		// let tooSmall = this.planet.radius * zoom / diffLen < 0.00075;
 		// let tooClose =
@@ -703,15 +668,27 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			)
 			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
 
-		this.position.copy( planetWPos );
-		this.radius = this.planet.radius;
-		this.normal.copy( diff ).normalize();
-		let wDist = this.normal.dot( planetWPos );
-		this.plane.set( this.normal, - wDist );
+		if ( ! this.planetInvisible ) {
 
-		q.setFromUnitVectors( zaxis, this.normal );
-		this.xVtr.copy( xaxis ).applyQuaternion( q );
-		this.yVtr.copy( yaxis ).applyQuaternion( q );
+			this.position.copy( planetWPos );
+			this.radius = this.planet.radius;
+
+			this.normal.copy( diff ).normalize();
+			if ( parent === this.planet ) { // Sun
+
+				this.xVtr.copy( Utils.zaxis );//this.planet.northPoleDir );
+
+			} else {
+
+				this.xVtr.subVectors( planetWPos, parentWPos ).normalize();
+				if ( this.xVtr.dot( this.normal ) > 0.9999 )
+					this.xVtr.copy( this.planet.northPoleDir );
+
+			}
+
+			this.normalDotPole = this.normal.dot( parent.northPoleDir );
+
+		}
 
 	};
 
