@@ -485,14 +485,19 @@ function init2( window ) {
 
 				if ( jauntTimeout !== undefined ) {
 
-					Annotation.annotate(
-						'Left-click &ndash; jaunt from ' +
-							DecoratedPlanet.homePlanet.name + ' to ' +
-							( planets[ planetName ] || moons[ planetName ] ).name + '.'
-					);
-					jauntTimeout = undefined;
-					API.setHomePlanet( planetName, true );
-					showInfo( event.clientX, event.clientY );
+					let fromName = DecoratedPlanet.homePlanet.name;
+					let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
+					if ( fromName !== toName ) {
+
+						Annotation.annotate(
+							'Left-click &ndash; jaunt from ' +
+								fromName + ' to ' + toName + '.'
+						);
+						jauntTimeout = undefined;
+						API.setHomePlanet( planetName, true );
+						showInfo( event.clientX, event.clientY );
+
+					}
 
 				}
 
@@ -925,8 +930,7 @@ function init2( window ) {
 
 						Annotation.annotate(
 							'Long touch &ndash; jaunt from ' +
-								DecoratedPlanet.homePlanet.name + ' to ' +
-								( planets[ planetName ] || moons[ planetName ] ).name + '.'
+								fromName + ' to ' + toName + '.'
 						);
 						API.setHomePlanet( planetName, true );
 						showInfo( pageX, pageY );
