@@ -609,6 +609,7 @@ class DecoratedPlanet {
 
 		}
 		ringMesh.rotation.x = Math.PI / 2;
+		if ( rings.dusty ) ringMesh.visible = ! sameSide;
 		ringMesh.onBeforeRender = function () {
 
 			let planetWorldPosition = new Vector3();
@@ -653,6 +654,7 @@ class DecoratedPlanet {
 							if ( newSameSide !== sameSide ) {
 
 								sameSide = newSameSide;
+								if ( rings.dusty ) ringMesh.visible = ! sameSide;
 								if ( ringsFwdScatterMap ) {
 
 									material.uniforms.map.value =
