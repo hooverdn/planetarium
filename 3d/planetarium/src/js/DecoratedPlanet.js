@@ -1796,39 +1796,39 @@ DecoratedPlanet.init = function ( parent ) {
 		deimos: moons.deimos,
 	};
 	planets.jupiter.moons = {
-		ganymede: moons.ganymede,
 		io: moons.io,
 		europa: moons.europa,
+		ganymede: moons.ganymede,
 		callisto: moons.callisto,
 		//amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
-		titan: moons.titan,
-		iapetus: moons.iapetus,
-		rhea: moons.rhea,
-		//dione: moons.dione,
-		tethys: moons.tethys,
-		enceladus: moons.enceladus,
-		mimas: moons.mimas,
-		// methone: moons.methone,
-		// anthe: moons.anthe,
-		pallene: moons.pallene,
-		atlas: moons.atlas,
-		daphnis: moons.daphnis,
 		pan: moons.pan,
+		daphnis: moons.daphnis,
+		atlas: moons.atlas,
 		prometheus: moons.prometheus,
 		pandora: moons.pandora,
 		janus: moons.janus,
 		epimetheus: moons.epimetheus,
+		mimas: moons.mimas,
+		// methone: moons.methone,
+		// anthe: moons.anthe,
+		pallene: moons.pallene,
+		enceladus: moons.enceladus,
+		//dione: moons.dione,
+		tethys: moons.tethys,
+		rhea: moons.rhea,
+		titan: moons.titan,
+		iapetus: moons.iapetus,
 	};
 	planets.uranus.moons = {
-		titania: moons.titania,
-		oberon: moons.oberon,
-		ariel: moons.ariel,
-		umbriel: moons.umbriel,
-		miranda: moons.miranda,
 		cordelia: moons.cordelia,
 		ophelia: moons.ophelia,
+		miranda: moons.miranda,
+		ariel: moons.ariel,
+		umbriel: moons.umbriel,
+		titania: moons.titania,
+		oberon: moons.oberon,
 		margaret: moons.margaret,
 	};
 	planets.neptune.moons = {
@@ -1856,6 +1856,8 @@ DecoratedPlanet.init = function ( parent ) {
 	innerPlanets.push( planets.earth );
 	innerPlanets.push( planets.moon );
 	innerPlanets.push( planets.mars );
+	innerPlanets.push( moons.phobos );
+	innerPlanets.push( moons.deimos );
 
 };
 
