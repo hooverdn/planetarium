@@ -25,8 +25,6 @@
 import {
 	Group,
 	MathUtils,
-	Plane,
-	Quaternion,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
@@ -36,12 +34,6 @@ import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
 //import ConstellationLabel from './ConstellationLabel.js';
 import Line3X from './util/Line3X.js';
 import Utils from './Utils.js';
-
-//let baseStarScaleFactor = distance / 1000;
-
-const xaxis = Utils.xaxis;
-const yaxis = Utils.yaxis;
-const zaxis = Utils.zaxis;
 
 const planetPriority = [
 	'sun',
@@ -114,76 +106,6 @@ class ShadowStar {
 		this.main = true;
 
 		this.name = this.planet.name;
-
-		this.labelAngle = this.getLabelAngle();
-
-	}
-
-	getLabelAngle() {
-
-		let parent = this.planet.parentPlanet;
-		let ct, num;
-		if ( parent ) {
-
-			ct = Object.keys( parent.moons ).length;
-			switch ( this.name ) {
-
-			case 'Phobos': num = 1; break;
-			case 'Deimos': num = 2; break;
-			case 'Io': num = 1; break;
-			case 'Europa': num = 2; break;
-			case 'Ganymede': num = 3; break;
-			case 'Callisto': num = 4; break;
-
-			case 'Cordelia': num = 1; break;
-			case 'Ophelia': num = 2; break;
-			case 'Miranda': num = 3; break;
-			case 'Ariel': num = 4; break;
-			case 'Umbriel': num = 5; break;
-			case 'Titania': num = 6; break;
-			case 'Oberon': num = 7; break;
-			case 'Margaret': num = 8; break;
-
-			case 'Triton': num = 1; break;
-
-			case 'Pan': num = 1; break;
-			case 'Daphnis': num = 2; break;
-			case 'Atlas': num = 3; break;
-			case 'Prometheus': num = 4; break;
-			case 'Pandora': num = 5; break;
-			case 'Janus': num = 6; break;
-			case 'Epimetheus': num = 7; break;
-			case 'Mimas': num = 8; break;
-			case 'Pallene': num = 9; break;
-			case 'Enceladus': num = 10; break;
-			case 'Tethys': num = 11; break;
-			case 'Rhea': num = 12; break;
-			case 'Titan': num = 13; break;
-			case 'Iapetus': num = 14; break;
-
-			}
-
-		} else {
-
-			ct = 10;
-			switch ( this.name ) {
-
-			case 'Sun': num = 1; break;
-			case 'Mercury': num = 2; break;
-			case 'Venus': num = 3; break;
-			case 'Earth': num = 4; break;
-			case 'Moon': num = 5; break;
-			case 'Mars': num = 6; break;
-			case 'Jupiter': num = 7; break;
-			case 'Saturn': num = 8; break;
-			case 'Uranus': num = 9; break;
-			case 'Neptune': num = 10; break;
-
-			}
-
-		}
-		let sgn = 1; //num % 2 === 0 ? - 1 : 1;
-		return sgn * ( num / ct ) * Math.PI / 2;
 
 	}
 
@@ -459,16 +381,14 @@ ShadowStar.prototype.computeLabelVectors = function () {
 				proj.dot( this.xVtr ) * ( 1 - this.normalDotPole * this.normalDotPole ),
 				- 1, 1
 			);
-		this.labelAngle = Math.PI / 2 - Math.acos( cosVal );
-		if ( this.name === 'Pan' )
-			console.log( this.name, this.normalDotPole, Math.round( this.labelAngle * 180 / Math.PI ) );
+		let labelAngle = Math.PI / 2 - Math.acos( cosVal );
 		this.yVtr.crossVectors( this.normal, this.xVtr );
 
 		vtr.copy( this.xVtr );
-		vtr.multiplyScalar( Math.cos( this.labelAngle ) );
+		vtr.multiplyScalar( Math.cos( labelAngle ) );
 
 		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( this.labelAngle ) );
+		tmp.multiplyScalar( Math.sin( labelAngle ) );
 
 		vtr.add( tmp );
 
@@ -618,7 +538,6 @@ ShadowStar.prototype.updatePositionEtc = function () {
 	const cameraWPos = new Vector3();
 	const parentWPos = new Vector3();
 	const diff = new Vector3();
-	const q = new Quaternion();
 
 	return function ( zoom ) {
 

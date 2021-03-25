@@ -51,9 +51,6 @@ import Geometry from './Geometry.js';
 
 import { phobosModel, deimosModel } from './datalib.js';
 
-const sind = Utils.sind;
-const cosd = Utils.cosd;
-const acosd = Utils.acosd;
 const roundTo2 = Utils.roundTo2;
 const roundTo4 = Utils.roundTo4;
 
@@ -1415,7 +1412,7 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 	const vtrToParent = new Vector3();
 
-	return function ( unixtime ) {
+	return function ( /* unixtime */ ) {
 
 		// HACK: if this planet doesn't have a parent, it must be the Moon.
 		const parentPlanet =
@@ -1602,11 +1599,9 @@ DecoratedPlanet.prototype.findAscendingNode = function () {
 
 DecoratedPlanet.prototype.computeOrbitalPole = function () {
 
-	const refPlane = new Spherical();
 	const stmpRAAN = new Spherical();
 	const tmp = new Vector3();
 	const tmp2 = new Vector3();
-	const wq = new Quaternion();
 
 	return function ( unixtime, sph ) {
 
