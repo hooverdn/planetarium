@@ -323,42 +323,42 @@ ShadowStar.prototype.setLine = function () {
 
 }();
 
-ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
+// ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
 
-	const closestPoint = new Vector3();
-	const max = Math.max;
-	const min = Math.min;
+// 	const closestPoint = new Vector3();
+// 	const max = Math.max;
+// 	const min = Math.min;
 
-	let dist1 = 10000;
-	let dist2 = 10000;
+// 	let dist1 = 10000;
+// 	let dist2 = 10000;
 
-	// Other shadnows that are on the other side of the sky are "far away".
-	// We need to eliminate them lest antipodal shadows project to near this one.
-	if ( this.position.dot( otherShadow.position ) <= 0 ) return 10000;
+// 	// Other shadnows that are on the other side of the sky are "far away".
+// 	// We need to eliminate them lest antipodal shadows project to near this one.
+// 	if ( this.position.dot( otherShadow.position ) <= 0 ) return 10000;
 
-	// line to disk dist
-	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
-	dist1 = closestPoint.distanceTo( otherShadow.projectedPos );
-	dist1 = max( 0, dist1 - this.getRadius( zoom ) - otherShadow.getRadius( zoom ) );
+// 	// line to disk dist
+// 	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
+// 	dist1 = closestPoint.distanceTo( otherShadow.projectedPos );
+// 	dist1 = max( 0, dist1 - this.getRadius( zoom ) - otherShadow.getRadius( zoom ) );
 
-	if ( dist1 <= minLimit ) return dist1;
+// 	if ( dist1 <= minLimit ) return dist1;
 
-	if ( useLine && otherShadow.projectedLine ) {
+// 	if ( useLine && otherShadow.projectedLine ) {
 
-		// line to line dist
-		dist2 =
-			Math.sqrt(
-				this.line.planarDistanceToLineSq(
-					otherShadow.projectedLine,
-					this.xVtr, this.yVtr
-				)
-			) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
+// 		// line to line dist
+// 		dist2 =
+// 			Math.sqrt(
+// 				this.line.planarDistanceToLineSq(
+// 					otherShadow.projectedLine,
+// 					this.xVtr, this.yVtr
+// 				)
+// 			) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
 
-	}
+// 	}
 
-	return min( dist1, dist2 );
+// 	return min( dist1, dist2 );
 
-};
+// };
 
 
 ShadowStar.prototype.computeLabelVectors = function () {
@@ -368,7 +368,7 @@ ShadowStar.prototype.computeLabelVectors = function () {
 	const tmp = new Vector3();
 	const proj = new Vector3();
 
-	return function ( shadows, zoom, minLimit ) {
+	return function () {
 
 		// not used, but keep label from being treated as a circle
 		this.label.degrees = 0;
@@ -405,11 +405,11 @@ ShadowStar.prototype.setLabelPosition = function () {
 
 	const pos = new Vector3();
 
-	return function ( zoom, shadows, minLimit, lookAtPos, up, noVtrs ) {
+	return function ( zoom, shadows, lookAtPos, up, noVtrs ) {
 
 		if ( ! noVtrs ) {
 
-			this.computeLabelVectors( shadows, zoom, minLimit / zoom );
+			this.computeLabelVectors();
 
 		}
 		let unitVtr = new Vector3();
@@ -479,7 +479,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 		// Already checked label visibility.
 		//if ( shadow.setLabelVisibility() ) {
 
-		shadow.setLabelPosition( zoom, planetShadows, - 10, cameraWPos, up );
+		shadow.setLabelPosition( zoom, planetShadows, cameraWPos, up );
 
 		//}
 
@@ -507,7 +507,9 @@ ShadowStar.getPlanetsNearRay = function () {
 				planetsNearRay.push( shadow.planet );
 
 			}
-			if ( ( shadow.planet.parent || shadow.planet ) === DecoratedPlanet.homePlanet ) {
+
+			if ( DecoratedPlanet.homePlanet === shadow.planet ||
+				 DecoratedPlanet.homePlanet.parent === shadow.planet ) {
 
 				let moons = moonPriority[ shadow.planet.getName() ] || [];
 				for ( let idx = 0; idx < moons.length; idx ++ ) {
@@ -551,9 +553,9 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
 
 		let exp =
-			( parent !== planets.sun ) ||
-			( this.planet.isInnerPlanet() && ! DecoratedPlanet.homePlanet.isInnerPlanet() )
-				? 0.1 : 0.7;
+			this.name === 'Margaret' ? 0.85 :
+				( this.planet.isInnerPlanet() && ! DecoratedPlanet.homePlanet.isInnerPlanet() )
+					? 0.1 : ( parent !== planets.sun ? 0.5 : 0.8 );
 		this.label.setZoom(
 			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, exp ) );
 
