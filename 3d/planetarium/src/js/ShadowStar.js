@@ -206,7 +206,7 @@ class ShadowStar {
 
 	}
 
-	setLabelVisibility() {
+	setLabelVisibility( zoom ) {
 
 		let homePlanet = DecoratedPlanet.homePlanet;
 		let invisible = this.planet === homePlanet ||
@@ -215,6 +215,8 @@ class ShadowStar {
 			( homePlanet === planets.earth && this.planet === planets.moon ) ||
 			( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
 			  && this.planet === planets.earth ) ||
+			( homePlanet === planets.uranus && this.planet.isInnerPlanet() && zoom < 1.5 ) ||
+			( homePlanet === planets.neptune && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
 			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
@@ -469,7 +471,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 	planetShadows = planetShadows.filter( function ( shadow ) {
 
-		return shadow.setLabelVisibility();
+		return shadow.setLabelVisibility( zoom );
 
 	} );
 	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
@@ -477,7 +479,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 		let shadow = planetShadows[ idx ];
 
 		// Already checked label visibility.
-		//if ( shadow.setLabelVisibility() ) {
+		//if ( shadow.setLabelVisibility( zoom ) ) {
 
 		shadow.setLabelPosition( zoom, planetShadows, cameraWPos, up );
 
@@ -551,15 +553,29 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// this way, because we use diff later
 		let diffLen = diff.subVectors( planetWPos, cameraWPos ).length();
 		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
+		let homePlanet = DecoratedPlanet.homePlanet;
 
-		let exp =
-			this.name === 'Margaret' ? 0.85 :
-				( this.planet.isInnerPlanet() && ! DecoratedPlanet.homePlanet.isInnerPlanet() )
-					? 0.1 : ( parent !== planets.sun ? 0.5 : 0.8 );
-		this.label.setZoom(
-			zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, exp ) );
+		if ( this.planet.isInnerPlanet() && homePlanet === planets.uranus ) {
 
-		// let tooSmall = this.planet.radius * zoom / diffLen < 0.00075;
+			this.label.setZoom( zoom, diffLen / 1.2 );
+
+		} else if ( this.planet.isInnerPlanet() && homePlanet === planets.neptune ) {
+
+			this.label.setZoom( zoom, diffLen / 1.4 );
+
+		} else {
+
+			let exp =
+				this.name === 'Margaret' ? 0.85 :
+					( this.planet.isInnerPlanet() && ! homePlanet.isInnerPlanet() )
+						? 0.3 : ( parent !== planets.sun ? 0.5 : 0.8 );
+			this.label.setZoom(
+				zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, exp ) );
+
+		}
+		// this.tooSmall = this.planet.radius * zoom / diffLen < 0.00003;
+		// if ( this.tooSmall && this.planet.isInnerPlanet() )
+		// 	console.log( this.name, this.planet.radius * zoom / diffLen );
 		// let tooClose =
 		// 	this.planet.parentPlanet &&
 		// 	this.planetParentPlanet === DecoratedPlanet.homePlanet;
