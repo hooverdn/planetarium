@@ -78,7 +78,7 @@ let disableMouseEvents = false;
 // 	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 let webglDiv = document ? document.getElementById( 'WebGL-output' ) : null;
 let controlpanelDiv = document ? document.getElementById( 'controls' ) : null;
-
+let ctrlTab = document ? document.getElementById( 'ctrlTab' ) : null;
 
 const pos = new Vector3();
 let isApple;
@@ -836,10 +836,12 @@ function init2( window ) {
 		if ( cpOn ) {
 
 			controlpanelDiv.style.display = 'block';
+			ctrlTab.style.display = 'none';
 
 		} else {
 
 			controlpanelDiv.style.display = 'none';
+			ctrlTab.style.display = 'block';
 
 		}
 		onWindowResize();
@@ -864,6 +866,16 @@ function init2( window ) {
 		toggleControlPanel();
 
 	}
+	ctrlTab.addEventListener( 'mousedown', tdHandler, true );
+	ctrlTab.addEventListener( 'touchstart', tdHandler, true );
+	function tdHandler( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		toggleControlPanel();
+
+	}
+
 
 	function onDocumentKeyEvent( ev ) {
 
