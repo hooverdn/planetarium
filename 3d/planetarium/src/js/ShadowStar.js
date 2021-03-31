@@ -215,8 +215,10 @@ class ShadowStar {
 			( homePlanet === planets.earth && this.planet === planets.moon ) ||
 			( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
 			  && this.planet === planets.earth ) ||
-			( homePlanet === planets.uranus && this.planet.isInnerPlanet() && zoom < 1.5 ) ||
-			( homePlanet === planets.neptune && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
+			( ( homePlanet === planets.uranus || homePlanet.parentPlanet === planets.uranus )
+			  && this.planet.isInnerPlanet() && zoom < 1.5 ) ||
+			( ( homePlanet === planets.neptune || homePlanet.parentPlanet === planets.neptune )
+			 && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
 			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
