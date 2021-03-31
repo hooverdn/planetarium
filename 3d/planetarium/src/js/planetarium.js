@@ -268,10 +268,9 @@ function init2( window ) {
 	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	// Not supported by Chrome or Opera on Android.
-	if ( ! isMobile ) {
+	if ( ! ( isAndroid || isMobile ) ) {
 
-		document.addEventListener(
-			'contextmenu', onDocumentContextEvent, true );
+		document.addEventListener( 'contextmenu', onDocumentContextEvent, true );
 		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
 
 	}
