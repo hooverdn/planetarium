@@ -553,7 +553,9 @@ function init2( window ) {
 
 			let planet = intersections[ idx ].object.planet;
 			if ( planet !== planets.barycenter &&
-				 planet !== planets[ 'earth-moon' ] ) {
+				 planet !== planets[ 'earth-moon' ] &&
+				 planet !== DecoratedPlanet.homePlanet
+			   ) {
 
 				return planet.name.toLowerCase();
 
@@ -577,6 +579,8 @@ function init2( window ) {
 			}
 
 		}
+
+		return undefined;
 
 	}
 
@@ -619,6 +623,7 @@ function init2( window ) {
 			// is in front of the planet, only it will be listed, but for
 			// now that seems rather neat.
 
+			let planetsIntersected = [];
 			for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 				if ( msgHTML != '' ) {
@@ -630,32 +635,29 @@ function init2( window ) {
 				if ( planet !== planets.barycenter &&
 					 planet !== planets[ 'earth-moon' ] ) {
 
+					planetsIntersected.push( planet );
 					msgHTML += planet.getDataString( unixtime, pos );
 					firstBodyThisTime = firstBodyThisTime || planet;
-					break;
 
 				}
-				planetsNearRay = planetsNearRay.filter( item => item !== planet );
 
 			}
 
-			if ( firstBodyThisTime === null ) {
+			planetsNearRay = planetsNearRay.filter( item => ! planetsIntersected.includes( item ) );
+			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+				if ( msgHTML != '' ) {
 
-					if ( msgHTML != '' ) {
+					msgHTML += '<br>';
 
-						msgHTML += '<br>';
+				}
+				let planet = planetsNearRay[ idx ];
+				if ( planet !== firstBodyThisTime &&
+					 planet !== planets.barycenter &&
+					 planet !== planets[ 'earth-moon' ] ) {
 
-					}
-					let planet = planetsNearRay[ idx ];
-					if ( planet !== planets.barycenter &&
-						 planet !== planets[ 'earth-moon' ] ) {
-
-						msgHTML += planet.getDataString( unixtime, pos );
-						firstBodyThisTime = firstBodyThisTime || planet;
-
-					}
+					msgHTML += planet.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || planet;
 
 				}
 
