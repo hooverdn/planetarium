@@ -20,7 +20,7 @@ fs.mkdirs( destDir, function ( err ) {
 	}
 
 	var tree = {
-		'.' : [ 'index.html' ],
+		'.' : [ 'index.html', 'favicon.ico' ],
 		'3d': [ 'index.html' ],
 		'css': [ 'text.css', 'text-mobile.css' ],
 		'images': [ 'dogtooth-55-50.png' ],
@@ -29,6 +29,7 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/duality/js/three.js': [ '../../examples/js/three.js/Detector.js' ],
 		'3d/planetarium': [ 'LICENSE', 'heliocentric.html',
 							'index.html',
+							'favicon.ico',
 							'intro-3.0.html',
 							'stargazing-3.0.html',
 							'jaunt-3.0.html',
