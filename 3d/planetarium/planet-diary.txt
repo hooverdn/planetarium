@@ -15286,7 +15286,8 @@ Look at
 Track - preserve position and orientation of thing tracked
 - stars (view point)
 - planets - on or off screen
-- Change planets while tracking
+- Change planets while tracking - tracked planet stays in place
+- No jaunting while tracking
 
 Planet Magnification
 - Needed because computer screen is not very bright
@@ -15339,71 +15340,73 @@ Look at: Star option.
 
 Stargazing with the DP
 
-Sometimes you don't want to go jaunting from planet to planet and moon to moon.
+Usually, in the Planetarium, I like to go jaunting from planet to
+planet and from moon to moon, looking at things up close.  But
+sometimes that's not what I want to do.
 
-You just want to imagine you are in some particular place on Earth's
-surface - probably wherever you actually are - and find out
-what will be in the sky, tonight or tomorrow night, whenever.
+Instead, I just want to be in some particular place on Earth's surface
+- maybe wherever I actually am - at some particular time, and see
+what is in the sky
 
-In the Dogulean Planetarium, we call that Stargazing.
-This video is about how to do it in this Planetarium 3.0.
+We call that Stargazing.
+Let's see how best to do it in Planetarium 3.0.
 
-Let's go into the planetarium now. <click>
+Note that I have annotation on so you can see what I am doing with the mouse.
+You don't need to set that.
 
-I have annotation on and the alternate label colors.  That is
-probably different from what you will have if you follow along, so
-don't be alarmed.
+First, if we want to be on the surface of the Earth, we set our home
+Planet to Earth and our altitude to 1.
 
-First, if we want to be on the surface of the earth, we set our home
-Planet to Earth - it already is Earth - and our altitude to 1.
+To see the sky, the easiest way is to turn the blue dot on the
+trackball to the bottom - or beyond.
 
-If we want to be at a particular position, then our position type needs to
+If we want to be at a particular location, then our location type needs to
 be fixed (not float).
 Now, to *set* that particular location, expand the location section.
 You have a choice.
-Either:
-- Set long and lat manually by entering values in the number boxes.
-Or, if your system supports geolocation and you want your position to
-be where you are now, then:
-- Press "set from gps"
+
+- First, you can set long and lat manually by entering values in the
+  number boxes.  That lets you set your location to anywhere in the
+  world.
+  
+- But if your system supports geolocation and you want your location to
+  be where you are now, then press "set from gps"
   - NOTE THAT: The first time you do this
     - Your system may ask for permission to tell your browser your
-	  position.
+	  location.
 	- Your browser *will* ask for permission to tell the
-	  Planetarium your position.
+	  Planetarium your location.
   - The planetarium will not do *anything* with the information but
     set your longitude and latitude.
 
-We are done with Location now, so You can unexpand the Location section.
+We are done with Location now, so You can unexpand the Location
+section.
 
-Expand the View section and we will look at that.
+If you are now at your actual position, you may want to use Local
+Time.  Press the "Toggle UTC" button, under "Date and Time", if you
+need to.
 
-If you started from the default settings, as I did, you are now
-looking straight down at the Earth.
+If you want to keep the horizon level and the Earth under your feet, 
+that means you don't want to roll. [show]
 
-To find some sky, either:
-- Turn the blue dot on the trackball to the bottom.
-Or:
-- Set Elevation (in the "advanced" stuff under View)
-  to something positive.
+To prevent rolling, expand the "View" section of the control panel and
+click on the "Can Roll" button, at the bottom
+right of the View section.
 
-Finally, you might want to keep the horizon level, under your feet,
-since you are standing on the ground, not flying around in a spacecraft.
-That means you don't want
-to roll. [show]
+It will change to "No Roll".
 
-To prevent rolling, click on the "Can Roll" button, at the bottom
-right of the View section, so that it changes to "No
-Roll".
+Now "up" on the screen will be the same as "up" from the surface of your planet.
+The horizon will stay level and the planetarium's view will not roll.
 
-Now the planetarium will not roll and will not turn the planet when
-you drag on it.  It will just change the direction you are looking,
-the same as if you drag on the sky.
-You cannot look up beyond the zenith, because
-that would put the horizon above you instead of below.
-But you can go around to the other side and look down.
+Dragging on the planet will not change your location either.  It will
+just change the direction you are looking, the same as if you drag on
+the sky.
 
-Please note that:
+You will not be allowed look up beyond the zenith - the point directly
+overhead - because then the horizon will be up, not down.  But you can
+turn around and look down on the other side.
+
+You should note that:
 If your altitude becomes 1.2 or more, the "No Roll" button will
 disappear and roll will be enabled again.  That's because I can't imagine
 why you would want "No Roll" when you are out in space.
@@ -15412,15 +15415,15 @@ If you want "No Roll" again when you go back down to the surface, you
 will need to set it again.
 
 With no-roll, looking at a planet and tracking a planet work a bit
-differently.  Both do a bit less than they do with roll enagled.
-[ USE SUN ]
+differently from when roll is enabled.
 
-- When you look at a planet, it will move to the center of the
-  planetarium window.
-  If roll is enabled,
-  its north pole will point up on screen.  But with no-roll,
-  we can't roll the view to make the north pole point in a particular
-  direction, so it will just point wherever.
+- With roll enabled, let's look at the Sun.
+  It will moves to the center of the
+  planetarium window and its north pole will point up.
+  
+  But with no-roll, "up" is
+  already the direction away from our planet to the planet's north
+  pole will just point wherever it points..
 
 - With roll enabled, if you track a planet, it will stay wherever it is
   on or off screen, and its north pole will always point in the same
@@ -15432,10 +15435,11 @@ differently.  Both do a bit less than they do with roll enagled.
     its orientation will change continuously because we can't roll
 	to keep it constant.
 
-- If you track the stars, then the point at the center of the
-  screen will stay there, but everything else will roll around.  So
-  that is about the same as for tracking a planet.
+If you should track the stars.  Something similar will happen.
 
+I'll just turn tracking off.
+
+XXXXX
 If you want zoom in close to look at a star, probably because it is a
 double or something else interesting, then you need to track stars so
 the star won't sail off the screen as the Earth turns.  [SHOW] (An
@@ -15445,15 +15449,19 @@ the Date and Time section.
 Then go ahead and zoom.  When the star drifts away from center, just drag it
 back.
 
-Zooming back out, we see that there are direction markers near the
-horizon to show us the direction we are looking.
+Zooming back out, we see that
+XXXXXXXXXXXX
+
+There are direction markers near the
+horizon to show us the direction we are looking. NW N NE and so forth.
 If you are watching something that is happening near the horizon and
 want to get rid of the direction markers so you can see it better,
-there is a hidden button under "options" to turn them off or on.
+there is a hidden button under "options" NESW On or Off.  It will turn them off or on.
 
-You can also stargaze from another planet.  [Jupiter]
+You can also stargaze from another planet.  Here's Jupiter.
 
-So far I haven't found any good reason to do that, but maybe you can.
+So far I haven't found any good reason to do that, instead of just
+looking at the sky from near the planet.  Maybe you can think of one.
 
 That's all for now.  Happy stargazing.
 
@@ -15465,66 +15473,72 @@ Mar 12/21
 Jaunt video
 
 The main purpose of the Dogulean Planetarium is to travel around the solar
-system, virtually.  Tthat is what we'll do in this video.
+system, virtually.  In this video, that is what we'll do.
 
 <Enter>
-I suggest that if you want to follow along, you press "All Defaults"
-on the Control Panel.
 
 Note that I have annotations on, to show what I am doing with the
-mouse, and I am using the alternate label color scheme.  You don't
-need to set either of those, just don't be surprised by them.
+mouse, and I am using the alternate star label colors.  You don't
+need to set either of those, just don't be surprised to see them.
 
-First, let's increase our altitude a bit, move the earth a bit off
+I will start from the "All Defaults" settings.
+
+But I will set the timezone to UTC.
+There is a reason for doing that.  You might want to think
+about what it is, but it doesn't apply everywhere, and if it doesn't
+apply where you live, you may not figure it out.
+
+First, let's increase our altitude a bit, and move the earth a bit off
 center so we can see the Sun.
 
 The Planetarium has two ways to change planets.  The one we will look
-at first is to select another planet in the "Home" drop menu on the
+at first is to select another planet on the "Home" drop menu on the
 control panel.  We'll select the Moon.
 
-When we change planets this way, the planetarium chooses your new
-position so that your altitude, measured in home planet radii, is the
-same, the directions to the Sun is about the same, and the direction
-to your new home planet is about the same as the direction to the old
-one was.
+When we change planets this way, your new home planet will be in about
+the same place on screen as your old one was, and the Sun will be in
+about the same place as before.
+Your altitude, measured in home planet radii, will also be the same, so
+the apparent size of your home planet will be the same.
+Approximately the same part of it will be lit.
 
-That means that your new planet looks about the same size as the old
-one, it is in approximately the same place on screen and approximately
-the same part of it is lit.
+We can set our home planet to be the Sun - yes, it counts as a "planet" in
+the planetarium.
 
-We can set our home planet to be the Sun.
-When the Sun *is* our home planet, the direction to the Sun and to our
-home planet cannot both be the same as they were when our home planet
-was something else, so we should shou some information.
+When the Sun *is* our home planet, obviously the direction to the Sun
+and to our home planet cannot both be the same as they were when our
+home planet was something else.
 
-Nevertheless, as long as we haven't changed location or view a lot,
-then when we change home planets again, the direction to the sun and
-to the home planet will be the about same as they used to be.
+Nevertheless, when we change home planets again, the directions to the
+Sun and to the new home planet will be the about same as they were
+before we moved to the Sun.
 
 Anyway, here is the Sun viewed from Mercury.
 
-Note that the Sun is somewhat distorted.  Distance far from center of
-the planetarium screen get stretched when the sky, which is curved
-(sort of), gets projected onto the flat screen.
+Note that the Sun is somewhat distorted.  In areas far from center of
+the planetarium screen, distances get stretched when the sky, which
+wraps around us, gets flattened out onto the screen.
 
-Mercury is probably distorted, too, but it is not obvious because most
+Mercury is probably distorted, too, but that is not so obvious because most
 of it in shadow.
 
 The Sun looks pretty big.  As a reminder, it is now shown 5 times
 bigger than it should look.  When it was our home planet, it was
-actual size.
+actual size, but we were much closer.
 
 Let's go to Venus.  From there, the Sun looks much smaller.
 
-Now Earth.  Smaller yet.  Shockingly smaller.  In fact, the area of
-the Sun in the sky is only about half what is was when we were near
-Venus.  If Earth's temperature is just right, one wonders why isn't
-Venus even hotter than it is.
+Now Earth.
+Smaller yet.  In fact, the area of the Sun in the sky is
+only about half what is was when we were near Venus.  If Earth's
+temperature is just right, one wonders why Venus isn't even hotter
+than it is.
 
-Mars.  Again, the Sun shrinks shockingly.  Its apparent area is less
+Mars.
+Again, the Sun shrinks shockingly.  Its apparent area is less
 than half what it was from Earth, so less than half as much solar
-radiation as reaches Earth must reach Mars.
-One wonders how can Mars even be as warm as it is.
+radiation reaches Mars.
+One wonders, how can Mars even be as warm as it is?
 
 
 Jupiter
@@ -15534,51 +15548,62 @@ magnification or open the Stars section of the Control Panel and turn
 Brightness down.  Increasing Brightness makes dim stars brighter and
 bright stars bigger.
 
-I'll turn brightness down to about 20, since we won't be paying much
-attention to the stars on this trip.  Note that the brightness setting
-is just a number.  Brightness 1 does not mean "true brightness".
+Since we won't be paying much attention to the stars on this trip, I'll
+turn brightness down to about 20.
 
-Lets skip to Neptune.
-From here, it is hard even to find the Sun.  We can increase is
-magnification or we could turn labels on.  If you are interested in
-astrology, we see that, on Neptune, the Sun is currently in Leo.
+The brightness setting is just a number.  Brightness 1 does not mean
+"true brightness".
 
-One moon of Neptune, Triton, is included in the planetarium.  Moons of
-the Home Planet
+Lets skip to Neptune.  From here, it is hard even to find the Sun.  We
+can increase is magnification or we could turn labels on.  If you are
+interested in interplanetary astrology, you can see that, on Neptune,
+the Sun is currently in Leo.
+
+One moon of Neptune, Triton, is included in the planetarium.  In
+real life Neptune has more.
+
+Moons of the current Home Planet
 are listed at the end of the various planet drop menus.
-So we can look at it.  Increasing the "Local Moons"
-magnification will make it easier to see.
+
+So we can look at Triton.  Increasing the "Local Moons"
+magnification will make Triton easier to see, but it is big enough
+that we don't really need to.
 
 And we can travel to Triton.
 
-The light green line shows the plane of Triton's
-orbit around Neptune.  The purple line shows the plane of Neptune's
-orbit around the Sun.  Triton will always be near that plane, too.
-
 Much of the surface of Triton is just grey because the image I have
 for it is only partial.
+
+Triton, like almost all of the moons that we represent in the
+planetarium has almost no tilt relative to the plane of its
+orbit around Neptune, so Neptune will always be found on Triton's
+equator.
+
+The purple line shows the plane of Neptune's orbit around the Sun.
+The Sun and other planets will always be found along that line.
 
 Unlike most moons, Triton goes around Neptune in the opposite
 direction from the way Neptune rotates.  The technical term is
 "widdershins".  If you are as easily entertained as I am, you might
 like to watch that on your own.
 
-Let's quickly go back in through the planets, looking at the lit side
-each.
+Now let's quickly go back in through the planets, looking at the lit
+side of each.
 
-Uranus - the rings to not actually droop.  That is an optical
-illusion.  If we look at the rings edge on, there is no droop.  If we
-back away, the droop seems to lessen.  Uranus is way flopped over on
-its side, with its North Pole currently pointed toward the Sun.
+Uranus
+The rings to not actually droop.  That is an optical illusion.
+If we look at the rings edge on, there is no droop.
+Uranus is way flopped over on its side, with its North Pole currently
+pointed toward the Sun.
 
+Saturn
 The planetarium includes many of the moons of Saturn, because they are
 involved with its rings in interesting ways.  We won't explore them in
-this video.  You will want to discover all that for yourself.
+this video.  You will want to do that for yourself.
 
-Jupiter
-The four largest of Jupiter's moons are represented in the
-Planetarium.  They are another four star tourist destination.
-for you to explore yourself.
+Jupiter The four largest of Jupiter's moons are represented in the
+Planetarium.  They are another destination for you to explore for
+yourself.
 
 Mars
 
@@ -15591,80 +15616,111 @@ And we are back at Mercury.
 
 For most of the rest of this video, we will hop around the Solar
 System using the Planetarium's other way of changing planets,
-jaunting.
-
-It was inspired by the main mode of transportation used in "The Stars
-My Destination", by Alfred Bester, invented by Charles Fort Jaunte
-around the year 2300.  It is fully explained in the preface to that book.
+jaunting.  Jaunting is a mode of transportation fully explained in the
+preface to "The Stars My Destination", by Alfred Bester.  It was
+invented by Charles Fort Jaunte around the year 2300.
 
 To jaunt in the Planetarium, the main thing is to find your
 destination moon or planet.  A good way to do that is to turn on
 planet labels and then look along the Ecliptic.
 
 We will first jaunt to Mars.  To do that, put your mouse over it so
-that the info bar appears.  Then if you left-click,
-you will jaunt to the first planet it lists.
+that the info bar appears.  Then if you left-click, you will jaunt to
+the first planet it lists, unless that is your home planet.  If it is,
+you will jaunt to the second planet it lists, if there is one.
 
 When you click, your old home planet and destination will appear to
 trade places.  The effect is nicest if they are both on screen when
 you jaunt.  Usually, your old home planet will now be under the mouse
 pointer and if you want to go back, just click again.
 
-Usually to look at a planet, we want to set our position type to float
+But we actually want to visit Mars, so we click a third time.
+
+Usually, to look at a planet, we want to set our location type to float
 so we can watch it turn from a place nearby.
 
-Mars has two moons, Phobos and Deimos, both ugly,
+Mars has two famous moons, Phobos and Deimos, both ugly,
 misshapen space rocks.  Let's jaunt to Phobos and turn it so we can
 see Mars.
 
-With a floating position, we get a somewhat odd
+(hours)
+With a floating location, we get a somewhat odd
 experience where Mars floats by periodically.
-With a fixed position type, we can get
+With a fixed location type, we can get
 a view of Mars all the way around Phobos's orbit.
+(minutes)
 
 That works because Phobos, like Earth's Moon, makes 
-one rotation each time it goes around its planet.  That means that it
-keeps (approximately) the same side facing Mars at all times.  If we
-are looking at the other side, then Mars will stay in view.
+one rotation each time it goes around its planet - it rotates synchronously.  
 
-Almost all the moons represented in the Planetarium have rotate once
-each time they go around their planent - they have synchronous
-rotation.  The exceptions are one or two for which I don't have any
-information about how they rotate.
+Almost all the moons represented in the Planetarium
+rotate synchronously.
+The exceptions are five for which I don't have any information about
+how they rotate.  The Planetarium is treating those five moons as
+synchronous, too, until we get better information about their rotation.
 
-You will want to visit Phobos for yourself sometime and get a better
+You will want to visit Phobos for *yourself* sometime and get a better
 look.  It is an interesting, badly battered place.
 
 Now let's jaunt out to Uranus.  The planetarium represents 7 of its
-moons.
+moons.  If we turn up the "local moons" magnification, we can see them
+better.
 
-Note that the "Local Moons"
-magnification applies to *other* moons of your local planet.
-(Of course, Earth's Moon is treated specially.)
+The "Local Moons" magnification applies to *other* moons of
+your local planet - not the current moon or the parent planet.  I find
+that a value of 2 is usually "big enough" to make smaller moons easier
+to see without making bigger ones look silly.
 
-I find jaunting a pleasant way to tour the moons of a planet.
-Again, you may want to make a more thorough tour later.  Cordelia is
-an expecially good destination because it is right in the rings.  Make
-sure you view it from all sides.
+Most
+moons orbit near their parent planet's equatorial plane and have little axial
+tilt.  That means that most of the time other moons will be found along the
+equator of either the parent planet or whichever moon you are
+currently on.
 
-One more topic - pseudoplanets.  Let's go to Earth.  The planetarium
-includes two - the center of mass of the solar system, called
-"Barycenter" and the center of mass of Earth and Moon, called Earth-Moon.
+Here is Ophelia.  It is right outside the rings of Uranus.  Cordelia
+is even more interesting because it is within the rings.  Visit that
+for yourself.
+
+If we look at the Sun, you will see that the labels of the inner
+planets are not shown.
+That is because from Uranus and Neptune the
+inner planets look so close together that their labels would always be
+jammed together.
+But you can
+easily find it by moving the mouse pointer along the ecliptic near the
+Sun.
+And if you zoom in enough the labels will appear.
+
+That ends the jaunt part of our trip, but
+we have one more topic - pseudoplanets.
+Let's go to Earth.
+The planetarium includes two pseudoplanets - the center of mass of the solar system,
+called "Barycenter" and the center of mass of Earth and Moon, called
+"Earth-Moon" or "Earth-Moon Barycenter".
 
 There are a number of things you can do with barycenters.  We will look
-at just one.
+at just one, watching it.
 
 Let's track and look at the Earth-Moon barycenter and then go to Venus.
 
 Note that if we change planets when we are tracking something, the
 tracked planet, instead of the Sun, stays in the same position on (or
-off) screen.  We cannot jaunt while tracking, since we can't usually
+off) screen.  Further, we cannot jaunt while tracking, since we can't usually
 make old and new home planets change position while keeping a third planet
-in the same positon on screen.
+in the same position.
 
-Let's turn off line and labels and zoom way in.  If we advance time by
+Let's turn off line and labels and zoom way in.  Note that the last
+item in the info bar for a planet or moon shows how much it is
+actually being magnified by planet magnification.  Planet
+magnification gets turned down as zoom goes up, so Earth's actual
+magnification, other than by zoom is 1.  That means that it looks as
+big as it should.  It is not getting magnified extra to make it easier
+to see.  The same is true of the moon.
+
+If we advance time by
 days, we can see both Earth and Moon orbit around the Earth-Moon
-barycenter
+barycenter.  The Earth-Moon barycenter is actually inside the Earth,
+so the Earth just wobbles a bit.
 
 That completes today's jaunt around the Solar System.  I hope you
 found it interesting.
@@ -15711,3 +15767,173 @@ Uranus.
 Rate
 345600
 
+4.55
+
+200 after 4 years
+Sat. 	a		e		w		M		 i		node 	n			P 		Pw	 	Pnode 	Ref.
+Oberon	583500.	0.0014 	104.400	283.088	 0.068	279.771 26.7394888	13.46	161.52	195.37 	10
+Marg  14146700.	0.6772 	 90.017	322.187	57.367	  7.067	 0.2167366	1661.00	12057739.22	987.08 	16
+
+
+Mar 16/21
+
+How to determine orbital north pole:
+Position at a given time and at .25 of period P, cross product in
+polar coords.
+
+For Margaret, star coords are off by a few degrees relative to lines,
+but we don't actually know what the equator is.
+Actually, they are fine (now?)  Uranus is just not on the ecliptic.
+Shouldn't it be (almost) the same as orbital pole of rotation is
+synchronous?
+What about all the other moons?
+
+Other moons of Uranus all ok
+Moons of Jupiter all ok
+
+Triton not ok.
+Iapetus not ok
+
+Phobos is ok
+Deimos is not ok - off by 90 degrees?
+Triton - not 90 deg.  70 or 110.
+
+Possibly all are off but it only shows if orbit is significantly inclined.
+
+
+Saturn and Uranus moons on menu should be in order of distance.
+Jupiter and Mars are near-to-far.
+
+
+Pan			133585.
+Daphnis		136504.
+Atlas		137774.
+Prometheus	139429.
+Pandora		141810.
+Janus		151450.
+Epimetheus	151450.
+Mimas		185539.
+Pallene		212282.
+Enceladus	238042.
+Tethys		294672.
+//Dione		377415.
+Rhea		527068.
+Titan	   1221865.
+Iapetus	   3560854.
+
+Could make the desired planet selections come up in Safari by
+rewriting innerHTML when we change planets  (?)
+
+Triton's orbital pole almost the same as rotational pole.
+
+Io ?
+Europa Mean axial tilt 0.1d, precessing several degrees per day?
+Ganymede 0-0.33d.  Caused by changes in eccentricity and inclination.
+Callisto 0
+
+
+Mar 17/20
+
+Nebula.gl
+
+Cesium 3D Tiles
+-----------------
+
+Using ecliptic properly improves Margaret orbit greatly, but both Sun
+and Uranus bounce around a bit off their lines.
+
+
+Mar 18/21
+
+ getPositionInSolarSystem() gives position.
+
+
+Mar 19/21
+
+Planet and moon labels
+
+- Ignore constellation labels
+  - both or just moons?
+  - already are ignoring
+
+- Make closer bigger, brighter, clearer
+
+- No change in angle of labels?
+  Just set it by position rel to sun or parent planet?
+
+
+Mar 20/21
+
+Plan for shadow planets:
+
+- same size and position as planet
+- label angle away from planet (on screen) determined by order from
+  parent.
+- pointing up if above equatorial plane, down if below.
+- if on, up if viewed from above, down if viewed from below?  Size as
+  if camera were a fixed distance from planet, in its direction?
+
+
+Mar 22/21
+
+Various things don't seem to work properly for planet/moon labels.
+
+- A moon can be tooClose even though not overlapping planet.
+- Even without that, moon labels don't appear until moon is pretty far
+  from planet.
+
+- Due mainly to planet brightness, it is hard to see labels over planets.
+  Can we give them a black outline?
+
+
+Mar 23/21
+
+Positioning labels.
+
+xVtr pointing generally away from parent's center, tilting up or
+down.  Yvtr pointing counterclockwise from there?
+
+For moons: Angle steeper for moons near planet, flatter farther away.
+- up or down depending on ...
+  - even or odd in order? 
+  - currently above or below equator? (ringed planets)
+
+
+Mar 24/21
+
+What do we want to do with labels.
+
+1. Make them point out from the planet.
+2. Make them point up or down.
+
+Pointing out is good except that when they are edge on, we would like
+more up or down.  How?
+If line to center is already near orthog to line to camera, weight
+yVtr over xVtr?
+
+
+Sun label on top of sun instead of pointing away. (Collinearity?)
+Near Sun, showInfo catching a lot of moons.
+
+Still need to hide lower priority label in case of overlap.
+
+Adjust label sizes
+- lower exponent for moons, inner planets when on outer planet.
+
+Can we make dust rings just not visible from the top?
+Yes, I think so.
+
+
+Mar 27/21
+
+A tab to drag CP onto screen?
+
+
+April 7/21
+
+Shouldn't UTC be the default time, at least while we are in space?
+
+
+April 8/21
+Mouseover starting around 9:00
+Should we put in zoom earlier?
