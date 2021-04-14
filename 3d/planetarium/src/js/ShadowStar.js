@@ -512,23 +512,23 @@ ShadowStar.getPlanetsNearRay = function () {
 
 			}
 
-			if ( DecoratedPlanet.homePlanet === shadow.planet ||
-				 DecoratedPlanet.homePlanet.parent === shadow.planet ) {
+			//if ( DecoratedPlanet.homePlanet === shadow.planet ||
+			//	 DecoratedPlanet.homePlanet.parentPlanet === shadow.planet ) {
 
-				let moons = moonPriority[ shadow.planet.getName() ] || [];
-				for ( let idx = 0; idx < moons.length; idx ++ ) {
+			let moons = moonPriority[ shadow.planet.getName() ] || [];
+			for ( let idx = 0; idx < moons.length; idx ++ ) {
 
-					let moonShadow = shadowMap[ moons[ idx ] ];
-					if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) <
-						 tol * tmp.distanceToSquared( ray.origin ) ) {
+				let moonShadow = shadowMap[ moons[ idx ] ];
+				if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) <
+					 tol * tmp.distanceToSquared( ray.origin ) ) {
 
-						planetsNearRay.push( moonShadow.planet );
-
-					}
+					planetsNearRay.push( moonShadow.planet );
 
 				}
 
 			}
+
+			//}
 
 		}
 
