@@ -55,11 +55,14 @@
 	  <li>
 		<b>On Linux</b> use the Wayland compositor protocol
 		(XWayland), not X.org (xOrg).  If your system supports
-		Wayland, it is probably the default.  X.org seems to use lot
-		more graphics memory and you may end up needing to reboot, or
-		at least log out and back in.  On Fedora, which I run, there
-		is a little settings icon when you log in.  Selecting that
-		lets you choose either XWayland or xOrg.
+		Wayland, it is probably the default and you don't need to
+		worry about this unless you have had to changed to xOrg for
+		the benefit of some application that does not support Wayland
+		(as I have &ndash; otherwise I would not know about this).
+		X.org seems to use lot more graphics memory and you may end up
+		needing to reboot, or at least log out and back in.  On
+		Fedora, which I run, there is a little settings icon when you
+		log in.  Selecting Gnome or Gnome Classic gives you Wayland.
 	  </li>
 	  <li>
         <b>On Windows or Linux</b>, the browsers Chrome, Firefox, and MS
@@ -67,11 +70,9 @@
         Internet Explorer or Opera.
 	  </li>
 	  <li>
-        <b>On Mac OS X</b>, Safari seems to perform best, though it shows a smaller portion of the sky.
-		Chrome and Firefox should also be ok if your machine is fast enough.
-	  </li>
-	  <li>
-		For now, <b>iOS</b> is not supported.
+        <b>On Mac OS X</b> or <b>iOS</b>, versions 12.5.2 or later of
+		Safari perform well.  Some earlier versions 10.x.x and 11.x.x do not work.
+		Chrome and Firefox should be ok if your devices performs adequately.
 	  </li>
 	  <li>
         A reasonably high-definition monitor should suffice &ndash;

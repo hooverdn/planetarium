@@ -157,19 +157,28 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			history.back();
 
 		} );
-		if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
-			|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
+		// if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
+		// 	|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
 
-			sorry.style.display = 'block';
-			return;
+		// 	sorry.style.display = 'block';
+		// 	return;
 
-		}
+		// }
 		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
 			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
 
 			let sorrySpan = document.getElementById( 'sorry-span' );
 			sorrySpan.innerHTML = 'Sorry, the Planetarium does ' +
 				'not support Microsoft Internet Exporer (MSIE).';
+			sorry.style.display = 'block';
+			return;
+
+		}
+		if ( navigator.userAgent.indexOf( 'OPR' ) >= 0 ) {
+
+			let sorrySpan = document.getElementById( 'sorry-span' );
+			sorrySpan.innerHTML = 'Sorry, the Planetarium does ' +
+				'not support the Opera web browser.';
 			sorry.style.display = 'block';
 			return;
 
@@ -747,7 +756,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			exIm.style[ 'pointer-events' ] = 'none';
 
 		} );
-
 
 		init( window, isMobile, isAndroid, isApple );
 
