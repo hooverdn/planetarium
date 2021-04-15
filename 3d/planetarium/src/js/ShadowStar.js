@@ -505,30 +505,30 @@ ShadowStar.getPlanetsNearRay = function () {
 			let planetName = planetPriority[ idx ];
 			let shadow = shadowMap[ planetName ];
 
-			if ( ray.distanceSqToPoint( shadow.getPosition( tmp ) ) <
+			if ( ray.distanceSqToPoint( shadow.planet.getWorldPosition( tmp ) ) <
 				 tol * tmp.distanceToSquared( ray.origin ) ) {
 
 				planetsNearRay.push( shadow.planet );
 
 			}
 
-			//if ( DecoratedPlanet.homePlanet === shadow.planet ||
-			//	 DecoratedPlanet.homePlanet.parentPlanet === shadow.planet ) {
+			// Don't show all the moons when the planet is just a dot.
+			if ( planetsNearRay.length === 0 ) {
 
-			let moons = moonPriority[ shadow.planet.getName() ] || [];
-			for ( let idx = 0; idx < moons.length; idx ++ ) {
+				let moons = moonPriority[ shadow.planet.getName() ] || [];
+				for ( let idx = 0; idx < moons.length; idx ++ ) {
 
-				let moonShadow = shadowMap[ moons[ idx ] ];
-				if ( ray.distanceSqToPoint( moonShadow.getPosition( tmp ) ) <
-					 tol * tmp.distanceToSquared( ray.origin ) ) {
+					let moonShadow = shadowMap[ moons[ idx ] ];
+					if ( ray.distanceSqToPoint( moonShadow.planet.getWorldPosition( tmp ) ) <
+						 tol * tmp.distanceToSquared( ray.origin ) ) {
 
-					planetsNearRay.push( moonShadow.planet );
+						planetsNearRay.push( moonShadow.planet );
+
+					}
 
 				}
 
 			}
-
-			//}
 
 		}
 
