@@ -529,7 +529,7 @@ class DecoratedPlanet {
 
 		const ringsMap = loadedTextures[ rings.map ];
 		const ringsAlphaMap = loadedTextures[ rings.alphaMap ];
-		let sameSide = true;
+		let sameSide = undefined;
 		const ringsFwdScatterMap =
 			  rings.fwdScatterMap ? loadedTextures[ rings.fwdScatterMap ] : undefined;
 		const ringsFwdScatterAlphaMap =
@@ -606,7 +606,6 @@ class DecoratedPlanet {
 
 		}
 		ringMesh.rotation.x = Math.PI / 2;
-		if ( rings.dusty ) ringMesh.visible = ! sameSide;
 		ringMesh.onBeforeRender = function () {
 
 			let planetWorldPosition = new Vector3();
@@ -651,7 +650,6 @@ class DecoratedPlanet {
 							if ( newSameSide !== sameSide ) {
 
 								sameSide = newSameSide;
-								if ( rings.dusty ) ringMesh.visible = ! sameSide;
 								if ( ringsFwdScatterMap ) {
 
 									material.uniforms.map.value =
@@ -740,6 +738,12 @@ class DecoratedPlanet {
 		}();
 
 		this.group.add( ringMesh );
+		if ( rings.dusty ) {
+
+			this.dusty = this.dusty || [];
+			this.dusty.push( ringMesh );
+
+		}
 		return ringMesh;
 
 	}
@@ -841,13 +845,18 @@ class DecoratedPlanet {
 
 			let worldPosition = new Vector3();
 			let worldScale = new Vector3();
+			let cameraWorldPosition = new Vector3();
+			let planetWorldPosition = new Vector3();
 			let sunWorldPosition = new Vector3();
+			let sunWorldPosition2 = new Vector3();
 			let sunWorldScale = new Vector3();
 			let shinebackWorldScale = new Vector3();
 
 			let ringMeshViewPosition = new Vector3();
 			let ringMeshWorldScale = new Vector3();
 			let tmp = new Vector3();
+			let sameSide = undefined;
+
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -863,6 +872,31 @@ class DecoratedPlanet {
 							( mesh ? mesh.getWorldPosition( new Vector3() ) : null ) );
 					sunMesh.getWorldPosition( sunWorldPosition );
 					sunMesh.getWorldScale( sunWorldScale );
+
+					if ( self.dusty ) {
+
+						camera.getWorldPosition( cameraWorldPosition );
+						self.mesh.getWorldPosition( planetWorldPosition );
+						sunWorldPosition2.subVectors(
+							sunWorldPosition,
+							planetWorldPosition );
+						let newSameSide = Geometry.sameSideOfPlane(
+							self.northPoleDir,
+							sunWorldPosition2,
+							cameraWorldPosition.sub( planetWorldPosition )
+						);
+						if ( newSameSide != sameSide ) {
+
+							sameSide = newSameSide;
+							for ( let idx = 0; idx < self.dusty.length; idx ++ ) {
+
+								self.dusty[ idx ].visible = ! sameSide;
+
+							}
+
+						}
+
+					}
 
 					// If self is, say, Earth and it is magnified,
 					// proportionEclipsed will be high, and the
