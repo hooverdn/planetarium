@@ -24,7 +24,6 @@
 
 import {
 	Group,
-	MathUtils,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
@@ -33,7 +32,6 @@ import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
 //import LabeledStar from './LabeledStar.js';
 //import ConstellationLabel from './ConstellationLabel.js';
 import Line3X from './util/Line3X.js';
-import Utils from './Utils.js';
 
 const planetPriority = [
 	'sun',
@@ -297,36 +295,6 @@ class ShadowStar {
 
 }
 
-ShadowStar.prototype.setLine = function () {
-
-	// direction of the line
-	const vtr = new Vector3();
-
-	const tmp = new Vector3();
-
-	return function ( theta ) {
-
-		this.line = this.line || new Line3X();
-		vtr.copy( this.xVtr );
-		vtr.multiplyScalar( Math.cos( theta ) );
-
-		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( theta ) );
-
-		vtr.add( tmp );
-
-		// WHERE should radius1 and radius2 come from?  Rename?
-		let radius1 = this.radius + this.label.labelMesh.height / 2;
-		let radius2 = radius1 + this.label.labelMesh.width;
-		this.line.start.copy( vtr ).multiplyScalar( radius1 ).add( this.position );
-		this.line.end.copy( vtr ).multiplyScalar( radius2 ).add( this.position );
-
-		this.label.vtr.copy( vtr );
-
-	};
-
-}();
-
 // ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
 
 // 	const closestPoint = new Vector3();
@@ -367,39 +335,12 @@ ShadowStar.prototype.setLine = function () {
 
 ShadowStar.prototype.computeLabelVectors = function () {
 
-	const vtr = new Vector3();
-	const orthogVtr = new Vector3();
-	const tmp = new Vector3();
-	const proj = new Vector3();
-
 	return function () {
 
 		// not used, but keep label from being treated as a circle
 		this.label.degrees = 0;
 
-		// do something about collinearity of xVtr and normal
-		proj.copy( this.xVtr );
-		this.xVtr.projectOnPlane( this.normal ).normalize();
-		let cosVal =
-			MathUtils.clamp(
-				proj.dot( this.xVtr ) * ( 1 - this.normalDotPole * this.normalDotPole ),
-				- 1, 1
-			);
-		let labelAngle = Math.PI / 2 - Math.acos( cosVal );
-		this.yVtr.crossVectors( this.normal, this.xVtr );
-
-		vtr.copy( this.xVtr );
-		vtr.multiplyScalar( Math.cos( labelAngle ) );
-
-		tmp.copy( this.yVtr );
-		tmp.multiplyScalar( Math.sin( labelAngle ) );
-
-		vtr.add( tmp );
-
-		orthogVtr.copy( vtr );
-		orthogVtr.cross( this.normal );
-
-		this.label.setVtrs( vtr, orthogVtr );
+		this.label.setVtrs( this.xVtr, this.yVtr );
 
 	};
 
@@ -426,7 +367,9 @@ ShadowStar.prototype.setLabelPosition = function () {
 		);
 		labelObj.setPosition( pos );
 
-		labelObj.lookAt( lookAtPos, up );
+		// XXX Does not seem necessary
+		// The method as a whole is necessary.
+		//labelObj.lookAt( lookAtPos, up );
 
 	};
 
@@ -544,6 +487,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 	const cameraWPos = new Vector3();
 	const parentWPos = new Vector3();
 	const diff = new Vector3();
+	const parentNPole = new Vector3();
 
 	return function ( zoom ) {
 
@@ -615,17 +559,25 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			this.normal.copy( diff ).normalize();
 			if ( parent === this.planet ) { // Sun
 
-				this.xVtr.copy( Utils.zaxis );//this.planet.northPoleDir );
+				this.xVtr.copy( this.planet.northPoleDir );
 
 			} else {
 
 				this.xVtr.subVectors( planetWPos, parentWPos ).normalize();
-				if ( this.xVtr.dot( this.normal ) > 0.9999 )
-					this.xVtr.copy( this.planet.northPoleDir );
+				this.xVtr.projectOnPlane( this.normal ).normalize();
+				// XXX: should use home planet's ecliptic pole?
+				parentNPole.copy( parent.northPoleDir );
+				if ( parentNPole.dot( this.xVtr ) <= 0 )
+					parentNPole.multiplyScalar( - 1 );
+				parentNPole.projectOnPlane( this.normal );
+				const len = parentNPole.length();
+				this.xVtr.multiplyScalar( 1 - len );
+				this.xVtr.add( parentNPole ).normalize();
 
 			}
 
-			this.normalDotPole = this.normal.dot( parent.northPoleDir );
+			this.xVtr.projectOnPlane( this.normal ).normalize();
+			this.yVtr.crossVectors( this.normal, this.xVtr );
 
 		}
 
