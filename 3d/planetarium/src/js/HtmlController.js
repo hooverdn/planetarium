@@ -26,7 +26,8 @@ import API from './API.js';
 import Utils from './Utils.js';
 import { MOUSE } from '../../js/three.js/three.module.js';
 
-let roundToStepAsString = Utils.roundToStepAsString;
+const roundToStepAsString = Utils.roundToStepAsString;
+let monthInterval = undefined;
 
 class HtmlController {
 
@@ -410,7 +411,7 @@ class HtmlController {
 
 	static toggleTimeStopped() {
 
-		let stopped = API.toggleTimeStopped();
+		return API.toggleTimeStopped();
 
 	}
 
@@ -499,6 +500,64 @@ class HtmlController {
 
 		}
 		API.changeTimeComponent( field, target.value );
+
+	}
+
+	static changeMonth( ch ) {
+
+		let month = parseInt( document.getElementById( 'datetime-month' ).value );
+
+		API.changeTimeComponent( 'month', month + ch );
+
+	}
+
+	static startIncrementMonth( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		HtmlController.changeMonth( 1 );
+
+		monthInterval = window.setInterval( function () {
+
+			HtmlController.changeMonth( 1 );
+
+		}, 100 );
+
+	}
+
+	static startDecrementMonth( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		HtmlController.changeMonth( - 1 );
+
+		monthInterval = window.setInterval( function () {
+
+			HtmlController.changeMonth( - 1 );
+
+		}, 100 );
+
+	}
+
+	static stopIncrementMonth( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		window.clearInterval( monthInterval );
+		monthInterval = undefined;
+
+	}
+
+	static stopDecrementMonth( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		window.clearInterval( monthInterval );
+		monthInterval = undefined;
 
 	}
 

@@ -572,22 +572,32 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
             <td colspan="5">
 			  <input type="number" id="datetime-year" class="d5" min="-999" max="9999"
-					 title="Year" tabindex="1">&nbsp;
-			  <select class="cpselect" id="datetime-month"
-					  title="Month" tabindex="1">
-				<option value="1">Jan
-				<option value="2">Feb
-				<option value="3">Mar
-				<option value="4">Apr
-				<option value="5">May
-				<option value="6">Jun
-				<option value="7">Jul
-				<option value="8">Aug
-				<option value="9">Sep
-				<option value="10">Oct
-				<option value="11">Nov
-				<option value="12">Dec
-			  </select>
+			  title="Year" tabindex="1">&nbsp;
+			  <div style="display: inline-block; background-color: #38307f;">
+		  		<input type="button" id="datetime-month-down"
+					   class="optionnonblock"
+					   style="margin-right: 0; padding: 0;"
+					   value="&#x25bc;" tabindex="1">
+				<select class="cpselect-square" id="datetime-month"
+						title="Month" tabindex="1">
+				  <option value="1">Jan
+				  <option value="2">Feb
+				  <option value="3">Mar
+				  <option value="4">Apr
+				  <option value="5">May
+				  <option value="6">Jun
+				  <option value="7">Jul
+				  <option value="8">Aug
+				  <option value="9">Sep
+				  <option value="10">Oct
+				  <option value="11">Nov
+				  <option value="12">Dec
+				</select>
+		  		<input type="button" id="datetime-month-up" class="optionnonblock"
+					   style="margin-left: 0; padding: 0;"
+					   value="&#x25b2;" tabindex="1">
+				</div>
+			  &nbsp;
               <input type="number" id="datetime-date" class="d3" min="0" max="32"
 					 title="Day of Month" tabindex="1">
 			</td>

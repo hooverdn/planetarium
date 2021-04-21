@@ -178,6 +178,14 @@ input[type=button]:active {
     border-radius: 5px;
 }
 
+.cpselect-square {
+    margin: 2px 0 2px 0;
+    border: none;
+    color: #ff0;
+    background-color: #38307f;
+    font-size: 20px;
+}
+
 .kbAccessible select:focus {
     background-color: #5050ff;
 }

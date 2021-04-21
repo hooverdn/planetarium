@@ -497,6 +497,24 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'datetime-year', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-month', input, HC.changeTimeNumber );
+		addListenerById( 'datetime-month-down',
+						 'mousedown',
+						 HC.startDecrementMonth );
+		addListenerById( 'datetime-month-down',
+						 'mouseup',
+						 HC.stopDecrementMonth );
+		addListenerById( 'datetime-month-down',
+						 'mouseout',
+						 HC.stopDecrementMonth );
+		addListenerById( 'datetime-month-up',
+						 'mousedown',
+						 HC.startIncrementMonth );
+		addListenerById( 'datetime-month-up',
+						 'mouseup',
+						 HC.stopIncrementMonth );
+		addListenerById( 'datetime-month-up',
+						 'mouseout',
+						 HC.stopIncrementMonth );
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', input, HC.changeTimeNumber );
