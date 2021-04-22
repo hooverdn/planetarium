@@ -92,7 +92,11 @@ class ShadowStar {
 		const isMoon = !! planet.parentPlanet;
 		const colorCode = isMoon ? moonColorCode : planetColorCode;
 		const fontSize = isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
-		this.label = new StarLabel( colorCode, planet.name, fontSize );
+		this.label = new StarLabel(
+			colorCode, planet.name, fontSize,
+			undefined, undefined, undefined, undefined, undefined,
+			true
+		);
 
 		//this.index = 0;
 
@@ -438,6 +442,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 ShadowStar.getPlanetsNearRay = function () {
 
 	const tmp = new Vector3();
+
 	return function ( ray, tol, planetsNearRay ) {
 
 		planetsNearRay = planetsNearRay || [];
@@ -472,6 +477,24 @@ ShadowStar.getPlanetsNearRay = function () {
 				}
 
 			}
+
+		}
+		// sort in order of distance from ray.origin
+		if ( planetsNearRay.length > 1 ) {
+
+			let wpos = new Vector3();
+			function compare( sh1, sh2 ) {
+
+				sh1.planet.getWorldPosition( wpos );
+				let d1 = ray.origin.distanceToSquared( wpos );
+
+				sh2.planet.getWorldPosition( wpos );
+				let d2 = ray.origin.distanceToSquared( wpos );
+
+				return d1 < d2;
+
+			}
+			planetsNearRay.sort( compare );
 
 		}
 

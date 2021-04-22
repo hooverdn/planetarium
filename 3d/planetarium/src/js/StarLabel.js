@@ -102,20 +102,20 @@ let baseFontSize = 17;
 
 const geometry = new PlaneBufferGeometry( 1, 1 );
 function createLabelPlane(
-	colorIndex, label, fontSize, opacity, split, fontData ) {
+	colorIndex, label, fontSize, opacity, split, fontData, isPlanetLabel ) {
 
 	if ( ! label ) return null;
 
 	let labels = split ? label.split( ' ' ) : [ label ];
 
 	fontSize = fontSize || baseFontSize;
-	opacity = opacity || baseOpacity;
+	opacity = opacity === undefined ? baseOpacity : opacity;
 	//color.multiplyScalar( opacity );
 
 	let textureData =
 		getTextureData(
 			labels, fontFactor * fontSize,
-			fontData, opacity, colorIndex );
+			fontData, opacity, colorIndex, isPlanetLabel );
 	// let texture = textureData.texture;
 	let material = textureData.materials[ colorIndex ];
 	let mesh = new Mesh( geometry, material );
@@ -142,14 +142,14 @@ function createLabelPlane(
 
 let textureCache = {};
 
-function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
+function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPlanetLabel ) {
 
 	fontStyle = fontStyle || '';
 	if ( fontStyle ) fontStyle += ' ';
 	let font = fontStyle + fontSize + 'px sans-serif';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
-	let textureData = textureCache[ key ];
+	let textureData = isPlanetLabel ? undefined : textureCache[ key ];
 
 	if ( ! textureData ) {
 
@@ -166,8 +166,8 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 		//let coascent = ascends ? 0 : fontSize / 8;
 		//let codescent = descends ? 0 : fontSize / 8;
-		let ascent = ascends ? fontSize / 4 : 0;
-		let descent = descends ? 3 * fontSize / 8 : fontSize / 8;
+		let ascent = ascends ? fontSize / 8 : 0;
+		let descent = descends ? 3 * fontSize / 16 : fontSize / 16;
 
 		// I don't understand why we need toadd ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
@@ -198,13 +198,26 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 		// context.fillStyle = 'rgb( 80, 80, 80 )';
 		// context.fillRect( 0, 0, canvas.width, canvas.height );
 
+		if ( isPlanetLabel ) {
+
+			context.fillStyle = 'black';
+			context.fillRect( 0, 0, canvas.width, canvas.height );
+
+		} else {
+
+			context.fillStyle =
+				'rgb(' +
+				Math.round( 255 * opacity ) + ',' +
+				Math.round( 255 * opacity ) + ',' +
+				Math.round( 255 * opacity ) + ')';
+
+		}
 		// font has to be repeated for some reason
 		context.font = font;
 		context.textAlign = 'center';
-		context.fillStyle = 'rgb(' +
-			Math.round( 255 * opacity ) + ',' +
-			Math.round( 255 * opacity ) + ',' +
-			Math.round( 255 * opacity ) + ')';
+		if ( isPlanetLabel )
+			context.fillStyle = naturalColors[ colorIndex ];
+
 		context.strokeStyle = 'black';
 
 		for ( idx = 0; idx < labels.length; idx ++ ) {
@@ -226,7 +239,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 
 		};
 
-		textureCache[ key ] = textureData;
+		if ( ! isPlanetLabel ) textureCache[ key ] = textureData;
 
 	}
 
@@ -235,17 +248,31 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 	if ( ! material ) {
 
 		let texture = textureData.texture;
-		let color = new Color( colors[ colorIndex ] );
 
-		let material = new MeshBasicMaterial(
+		let material;
+		if ( isPlanetLabel ) {
 
-			{ alphaMap: texture,
-			  transparent: true,
-			  color: color,
-			  fog: false,
-			  side: FrontSide }
+			material =
+				new MeshBasicMaterial(
+					{ map: texture,
+					  transparent: false,
+					  fog: false,
+					  side: FrontSide }
+				);
 
-		);
+		} else {
+
+			let color = new Color( colors[ colorIndex ] );
+			material =
+				new MeshBasicMaterial(
+					{ alphaMap: texture,
+					  transparent: true,
+					  color: color,
+					  fog: false,
+					  side: FrontSide }
+				);
+
+		}
 
 		textureData.materials[ colorIndex ] = material;
 
@@ -258,10 +285,12 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex ) {
 class StarLabel {
 
 	constructor(
-		colorIndex, label, fontSize, opacity, split, fontInfo, position, starData ) {
+		colorIndex, label, fontSize,
+		opacity, split, fontInfo, position, starData,
+		isPlanetLabel ) {
 
 		this.labelMesh = createLabelPlane( colorIndex, label, fontSize,
-										   opacity, split, fontInfo );
+										   opacity, split, fontInfo, isPlanetLabel );
 		this.label = label;
 		this._isCircle = label.length <= 1 ||
 			( label.length == 2 &&
