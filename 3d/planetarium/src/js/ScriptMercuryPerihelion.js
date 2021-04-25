@@ -50,7 +50,7 @@ let worldPos = new Vector3();
 function distanceToSun() {
 
 	API.getWorldPosition( 'mercury', worldPos );
-	let rounded = Math.round( worldPos.length() * AU / 10000 ) / 100 + 0.0001;
+	let rounded = Math.round( worldPos.length() * AU / 1000000 ) / 100 + 0.0001;
 	let str = '' + rounded;
 
 	return str.substr( 0, 5 );
@@ -88,8 +88,8 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.realTime();
 	API.toggleTimeStopped();
 	API.setHomePlanet( planetName );
-	API.setLatLong( 0, 126.5 );
-	API.rotate( 3, 180.0, 0 );
+	API.setLatLong( 0, 128 );
+	API.rotate( 2, 90.0, 0 );
 	API.setZoom( 4 );
 
 	const targetDate = new Date();

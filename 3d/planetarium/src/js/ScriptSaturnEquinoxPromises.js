@@ -123,9 +123,12 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	// const planetName = API.getHomePlanet();
 	const planetName = 'saturn';
+	API.setSetting( 'information', 'trackball', false );
+	API.setSetting( 'information', 'controlpanel', false );
+
 	API.rotate( 6.0 );
 	API.setSetting( 'stars', 'starbrightness', 18 );
-	API.osControls( false );
+	//API.osControls( false );
 	API.realTime();
 	//API.toggleTimeStopped();
 
@@ -133,7 +136,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.findAscendingNode( planetName, undefined, node );
 	node.multiplyScalar( - 1 ); // descending node
 
-	API.setSetting( 'location', 'float', true );
+	API.setSetting( 'location', 'floating', true );
 	let latLong = {};
 
 	titleSprite.writeLines( [[ '', '', 'Earth' ]] );
@@ -316,8 +319,8 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				API.getSetting( 'view', 'zoom' );
 			this.startPlanetMag = API.getSetting(
 				'planets', 'planetmag' );
-			this.startBB = API.getSetting(
-				'stars', 'starbrightness' );
+			// this.startBB = API.getSetting(
+			// 	'stars', 'starbrightness' );
 			this.startLat = API.getSetting(
 				'location', 'latitude' );
 
@@ -339,9 +342,9 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 			}
 			API.setSetting( 'view', 'zoom', zoom );
-			API.setSetting(
-				'stars', 'starbrightness',
-				7 + ( this.startBB - 8 ) / multiple );
+			// API.setSetting(
+			// 	'stars', 'starbrightness',
+			// 	7 + ( this.startBB - 8 ) / multiple );
 			API.setLatLong(
 				Math.min( 3, 2 * this.startLat, decl / 3 )
 			);
