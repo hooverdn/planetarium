@@ -955,8 +955,9 @@ class DecoratedPlanet {
 								let mesh = shadowingMeshes[ idx ];
 								mesh.getWorldScale( worldScale );
 
+								// Should we use planet radius instead of geometry radius?
 								radii[ idx ] = worldScale.x
-									* mesh.planet.getGeometryRadius();
+									* mesh.planet.getGeometryRadius() * camera.zoom;
 
 							}
 
