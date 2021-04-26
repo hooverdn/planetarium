@@ -220,7 +220,7 @@ class DecoratedPlanet {
 
 		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
 		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
-		let localsystemmag = Math.max( ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
+		let localsystemmag = Math.max( 1, ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		// We need mag to be 1.0 when Phobos or Deimos is home planet.
 		this.mag = 1.0;
@@ -957,7 +957,7 @@ class DecoratedPlanet {
 
 								// Should we use planet radius instead of geometry radius?
 								radii[ idx ] = worldScale.x
-									* mesh.planet.getGeometryRadius() * camera.zoom;
+									* mesh.planet.getGeometryRadius();
 
 							}
 
