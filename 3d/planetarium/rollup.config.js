@@ -27,6 +27,15 @@ export default {
 			exclude: [
 				'js/three.js/**',
 				'node_modules/**',
+			],
+			presets: [
+			  [
+				'@babel/preset-env',
+				{
+					modules: false,
+					"targets": "> 0.25%, not dead"
+				}
+			  ]
 			]
 		}),
 		cleanup(),

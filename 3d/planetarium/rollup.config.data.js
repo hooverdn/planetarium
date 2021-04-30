@@ -1,4 +1,3 @@
-import babel from 'rollup-plugin-babel';
 import eslint from 'rollup-plugin-eslint';
 import cleanup from 'rollup-plugin-cleanup';
 import { terser } from 'rollup-plugin-terser';
@@ -24,9 +23,9 @@ export default [
 					'node_modules/**',
 				]
 			}),
-			babel({
-				exclude: 'node_modules/**',
-			}),
+			//babel({
+			//	exclude: 'node_modules/**',
+			//}),
 			terser(),
 			cleanup(),
 		],

@@ -37,15 +37,19 @@ class Time {
 		this.currentTime = this.baseTime;
 		let self = this;
 
-		document.addEventListener( 'visibilitychange', function () {
+		if ( document ) {
 
-			if ( document.visibilityState === 'visible' ) {
+			document.addEventListener( 'visibilitychange', function () {
 
-				self.setUpdateInterval( self.updateInterval );
+				if ( document.visibilityState === 'visible' ) {
 
-			}
+					self.setUpdateInterval( self.updateInterval );
 
-		} );
+				}
+
+			} );
+
+		}
 
 	}
 

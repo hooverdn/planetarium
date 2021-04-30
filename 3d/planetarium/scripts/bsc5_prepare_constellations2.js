@@ -184,7 +184,7 @@ let baseRadius = 1000 * defaultSettings.stars.starradius;
 
 console.log( 'addConstellationLabels' );
 const group = new THREE.Group();
-new LabelManager().addConstellationLabels( zoom );
+new LabelManager( undefined, group ).addConstellationLabels( zoom );
 
 console.log( 'init stars' );
 LabeledStar.initStars(

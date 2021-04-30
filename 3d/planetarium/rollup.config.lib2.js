@@ -1,6 +1,5 @@
 import babel from 'rollup-plugin-babel';
 import eslint from 'rollup-plugin-eslint';
-import uglify from 'rollup-plugin-uglify';
 
 export default {
 	input: 'src/js/planetlib2.js',
@@ -20,7 +19,15 @@ export default {
 		}),
 		babel({
 			exclude: 'node_modules/**',
+			"presets": [
+				[
+					"@babel/preset-env",
+					{
+						"modules": false,
+						"targets": { "node": "current" }
+					}
+				]
+			]
 		}),
-		(process.env.NODE_ENV === 'production' && uglify()),
 	],
 };
