@@ -77,7 +77,7 @@
 	the <a href="requirements.html">Requirements</a> page to find out if
 	your system is supported.
 
-	<h3>If Your System Has Problems</h3>
+	<a name="problems"><h3>If Your System Has Problems</h3></a>
 
 	If the Planetarium just doesn't work, see
 	the <a href="requirements.html">Requirements</a> page to find out if
@@ -94,6 +94,10 @@
 	  settings high or if you run another application at the same time
 	  that heavily uses 3-D graphics.
 
+	<p>You should also be wary of web pages in other tabs that have a
+	  lot of advertisement activity.  I find those can slow down my
+	  machine a lot.
+
 	<p>If that happens, here are some things you can do.
 	
 	<ol>
@@ -101,16 +105,12 @@
 		Settings" at the bottom of the disclaimer dialog.  If the Zoom
 		or Time Rate was that problem, that should fix it.
 
-	  <li>If reloading doesn't help, create a new browser tab in the same
-		window and close the Planetarium tab.  The Planetarium does
-		essentially nothing if its browser tab is not the one that is
-		selected in its browser window, but its graphics objects won't
-		be released until its tab is closed.
+	  <li>If reloading doesn't help, close the Planetarium tab.
 
-	  <li>If that doesn't help (because your browser doesn't release graphics
-		resources properly?), restart your browser.  If the
-		Planetarium window comes up click either "Back" or "Reset to Default
-		Settings" on the disclaimer dialog.
+	  <li>If that doesn't help (because your browser or the underlying
+		graphics system doesn't release graphics resources properly?),
+		restart your browser.  If the Planetarium window comes up,
+		just click either "Back" in the browser or on the Warning dialog.
 
 	  <li>If even that doesn't work, probably because the browser does
 		not respond to an attempt to exit it, you have two choices:
@@ -118,7 +118,13 @@
 		itself (because it was caused by thrashing &mdash; your system
 		does not have enough memory for everything you were trying to
 		do, so contents of memory were frequently being written to
-		disk and later read back in).  Or you can reboot your computer.
+		disk and later read back in).  Or you can restart your
+		computer.
+
+	  <li>If you restart your browser and the Planetarium doesn't
+		perform well, even with the Default Settings, don't use it any
+		more.
+
 	</ol>
 	
 	<h3>Tutorial Video</h3>

@@ -83,40 +83,53 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 
   <div id="warning" class="controls"
-	   style="width: 50%; padding: 2ex 1em; margin: 10% 25%; display: none;">
-	I must ask you to use the Dogulean Planetarium at your own risk.
+	   style="width: 50%; padding: 2ex 1em; margin: 10% 25%;">
+	<h2>Use the Dogulean Planetarium at your own risk!</h2>
 
-	<p>Please bear in mind these things.
+	<ol>
+	<li> Positions, appearance and scale of planets, moons, stars, and
+	  everything else in the Dogulean Planetarium are not guaranteed
+	  to be correct or accurate.  The planetarium is not guaranteed to
+	  be bug free in any other way.<p>
+	  
+	<li>The Planetarium uses a lot of graphics memory and may do
+	  intensive computations.  Don't run another
+	  graphics-intensive page or program at the same time.
+
+	<p>Don't use the planetarium just before you need to use your
+	  device for some critical activity, such as an important Zoom
+	  conference or phone call.
+	  
+	<p>If you think the Planetarium is slowing down your computer:
 	  <ul>
-		<li style="margin: 1ex 0">The Planetarium uses a lot of
-		  graphics memory.  Don't run another graphics-intensive page or
-		  program at the same time.
-		<li style="margin: 1ex 0">The Planetarium can use a lot of computing
-		  power, depending on settings, especially high Zoom or Time Rate.
-		  Try resetting default settings if you have a problem.
-		<li style="margin: 1ex 0">Whenever the planetarium starts, you will
-		  have an opportunity to reset default settings or to just leave the page.
-		<li style="margin: 1ex 0">Or you could restart your browser or, if worst
-		  comes to worst, restart your computer.
-		<li style="margin: 1ex 0">If that doesn't help, then thank you for
-		  looking at the Planetarium.
+		<li style="margin: 1ex 0">Close the Planetarium tab or window.
+		<li style="margin: 1ex 0">If that doesn't help, restart your
+		  browser or restart your computer.
+		<li style="margin: 1ex 0">See the
+		  <a href="index.html#problems">Problems</a> section for more information.<p>
 	  </ul>
-
+	</ol>
+	
 	<p>
-	  <div style="float: left">
-		<input type="button" id="back2" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
-	  </div>
-	  <div style="float: left">
-		<input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%">
-	  </div>
-	  <div style="float: right">
-		<input type="button" id="continue" value="I agree, continue to the Planetarium" style="padding: .5ex .5em">
-		<p id="warningCheckbox" style="display: none">
+	  <div>
+		<p id="warningCheckbox">
 		  <label class="custom_checkbox">
-			<input type="checkbox" id="warningRead">
+			<input type="checkbox" id="warningAccepted">
 			<span class="custom_checkmark" style="border: 1px solid #777;padding: 0"></span>
-			Continue automatically from now on.
+			<b>I have read and understood the text above and agree to use the planetarium at my own risk.</b>
 		  </label>
+	  </div>
+
+	  <div id="warningButtons" style="display: none;">
+		<div style="float: left;">
+		  <input type="button" id="back2" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
+		</div>
+		<div style="float: left">
+		  <input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%">
+		</div>
+		<div style="float: right">
+		  <input type="button" id="continue" value="Continue to the Planetarium" style="padding: .5ex .5em">
+		</div>
 	  </div>
 	</p>
   </div>

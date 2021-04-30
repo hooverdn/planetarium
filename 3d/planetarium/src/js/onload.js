@@ -190,15 +190,19 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			return;
 
 		}
-		let warningRead = localStorage.getItem( 'warningRead' );
+		let warningAccepted = localStorage.getItem( 'warningAccepted' );
 		let warning = document.getElementById( 'warning' );
-		let continueElem = document.getElementById( 'continue' );
-		if ( warningRead ) continueElem.value = 'Continue to Planetarium';
-		warning.style.display = 'block';
-		if ( ! warningRead ) {
+		addListenerById( 'continue', 'click', function () {
 
-			let warningCheckbox = document.getElementById( 'warningCheckbox' );
-			warningCheckbox.style.display = '';
+			warning.style.display = 'none';
+			doOnload();
+
+		} );
+		let warningButtons = document.getElementById( 'warningButtons' );
+
+		if ( warningAccepted ) {
+
+			warningButtons.style.display = 'block';
 
 		}
 		addListenerById( 'back2', 'click', function () {
@@ -207,62 +211,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		} );
 		addListenerById( 'resetDefaults', 'click', HC.restoreAllDefaults );
-		let timeout = undefined;
-		continueElem.addEventListener( 'click', function () {
 
-			warning.style.display = 'none';
-			let checked = document.getElementById( 'warningRead' ).checked;
-			if ( checked ) {
+		let warningChecked = document.getElementById( 'warningAccepted' );
+		warningChecked.checked = warningAccepted;
+		warningChecked.addEventListener( 'click', function () {
 
-				localStorage.setItem( 'warningRead', true );
-
-			}
-			if ( timeout != undefined ) {
-
-				window.clearTimeout( timeout );
-				timeout = undefined;
-
-			}
-			doOnload();
+			let checked = warningChecked.checked;
+			localStorage.setItem( 'warningAccepted', checked );
+			warningButtons.style.display = checked ? 'block' : 'none';
 
 		}, true );
-		if ( warningRead ) {
-
-			continueElem.value = 'Continue to Planetarium';
-
-			if ( document.visibilityState === 'visible' ) {
-
-				timeout = window.setTimeout( function () {
-
-					timeout = undefined;
-					warning.style.display = 'none';
-					doOnload();
-
-				}, 4000 );
-
-			} else {
-
-				 function listener() {
-
-					if ( document.visibilityState === 'visible' ) {
-
-						timeout = window.setTimeout( function () {
-
-							timeout = undefined;
-							warning.style.display = 'none';
-							doOnload();
-
-						}, 4000 );
-						document.removeEventListener( 'visibilitychange', listener );
-
-					}
-
-				 }
-				document.addEventListener( 'visibilitychange', listener );
-
-			}
-
-		}
 
 	};
 
