@@ -3,7 +3,6 @@ import HtmlController from './HtmlController.js';
 import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
 import { WEBGL } from './WebGL';
-
 if ( ! WEBGL.isWebGLAvailable() ) {
 
 	let warning = WEBGL.getWebGLErrorMessage();

@@ -130,7 +130,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 
 	}
 	writeTitle();
-	API.setTime( startTime ),
+	API.setTime( startTime );
 
 	API.setSetting( 'planets', 'planetmag', 10 );
 	API.setSetting( 'planets', 'sunmoonmag', 1 );

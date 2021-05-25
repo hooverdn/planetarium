@@ -31,7 +31,7 @@ const hour = 60 * min;
 const day = 24 * hour;
 const year = 365.2425 * day;
 
-const makeRecording = false;
+const makeRecording = true;//false;
 let canvas;
 let render = undefined;
 let scene = undefined;

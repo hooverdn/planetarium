@@ -15937,3 +15937,78 @@ Shouldn't UTC be the default time, at least while we are in space?
 April 8/21
 Mouseover starting around 9:00
 Should we put in zoom earlier?
+
+
+April 15/21
+
+If I put planet parent, sun, other planets, local moons, maybe, on
+trackball, would it help with touch-only?
+
+Why is sun info bar showing all moons?
+
+
+Apr 19/21
+
+How about prioritizing labels and just show the highest priority label
+wnen there is overlap.
+Maybe have short names to try (for both) before giving up.
+
+Then how do we detect overlap?
+Or just make labels opaque.
+
+But it does seem like we could do abetter about pointing labels in
+different directions when viewing edge on.
+
+Dust rings disappeared. x fixed
+
+
+April 20/21
+
+Planet labels
+- Orient so they turn at the ends of their orbits
+- Invisible if overlapped by a higher priority visible label.
+  - Overlap: project line and scale width?
+
+
+Should I put an onBeforeRender on one of the planet groups and do all
+of the up-down stuff from there?  Or at least set the sameSide
+newSameSide.
+
+Simple would be to make months into a button so that pressing it
+increments the month by 1 and holding repeats.
+Maybe fwd/back depend on which half of the button you hold?
+
+
+April 25/21
+
+Zoom makes jupiter moon shadows fuzz away.  Without it, all are clearly visible.
+Why?
+Increasing sun size also makes them go away, but that is understandable.
+Zoom must not be accounted for properly in my shadow stuff.
+
+
+May 1/21
+
+Make a trial animated gif.
+
+Look around for pretty things.
+
+
+May 6/21
+
+Animated gif from frames example
+
+ffmpeg -framerate 10 -pattern_type glob -i '*.png' -vf scale=512:-1 -loop -1 script-phobos.gif
+
+To .mp4
+
+ffmpeg -r 60 -f image2 -s 1920x1080 -i pic%04d.png -vcodec libx264 -crf 25  -pix_fmt yuv420p test.mp4
+
+ffmpeg -r 20 -f image2 -s 512x288 -pattern_type glob -i '*.png' -vcodec libx264 -pix_fmt yuv444p -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2" ../script-deimos.mp4 
+
+
+May 14/21
+
+"Capture a clip" facility.
+Import source code for a script.
+- Option to capture or not when running it.
