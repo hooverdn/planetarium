@@ -409,9 +409,14 @@ class API {
 
 	}
 
-	static toggleTimeStopped() {
+	static toggleTimeStopped( start ) {
 
-		if ( time.stopped ) {
+		if ( start === undefined ) {
+
+			start = ! time.stopped;
+
+		}
+		if ( start ) {
 
 			time.start();
 
@@ -470,8 +475,8 @@ class API {
 
 	static setTimezoneOffset( value ) {
 
-		ssettings.set( 'time', 'gmt_offset', value, false );
-		ssettings.set( 'time', 'local_time', false );
+		ssettings.set( 'time', 'local_time', false, false );
+		ssettings.set( 'time', 'gmt_offset', '' + value );
 
 	}
 
@@ -691,7 +696,7 @@ API.changeTimeComponent = function () {
 		let local_time = ssettings.get( 'time', 'local_time' );
 		if ( ! local_time ) {
 
-			let gmtOffset = ssettings.get( 'time', 'gmt_offset' );
+			let gmtOffset = parseFloat( ssettings.get( 'time', 'gmt_offset' ) );
 			offset = gmtOffset * 3600 * 1000;
 
 		}

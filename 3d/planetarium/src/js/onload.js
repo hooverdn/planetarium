@@ -183,14 +183,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
+		let warning = document.getElementById( 'warning' );
 		if ( localStorage.getItem( 'masterMode' ) ) {
 
+			warning.style.display = 'none';
 			doOnload();
 			return;
 
 		}
 		let warningAccepted = localStorage.getItem( 'warningAccepted' );
-		let warning = document.getElementById( 'warning' );
 		addListenerById( 'continue', 'click', function () {
 
 			warning.style.display = 'none';

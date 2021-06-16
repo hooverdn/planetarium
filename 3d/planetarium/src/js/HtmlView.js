@@ -867,8 +867,8 @@ class HtmlView {
 			}
 			let gmtOffset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
-			let offset = gmtOffset * 3600 * 1000;
-			API.getDateObject( local_time ? 0 : offset, datetime );
+			let offset = local_time ? 0 : parseFloat( gmtOffset ) * 3600 * 1000;
+			API.getDateObject( offset, datetime );
 
 			let offsetElem = document.getElementById( 'gmt_offset' );
 			let offsetStr =
@@ -940,13 +940,12 @@ class HtmlView {
 			document.getElementById( 'time-rate' ).value =
 				'' + API.getTimeRate();
 			offset = API.getSetting( 'time', 'gmt_offset' );
-			document.getElementById( 'gmt_offset' ).value =
-				'' + offset;
+			document.getElementById( 'gmt_offset' ).value = offset;
 
 			document.getElementById( 'timezone-span' ).innerHTML =
 				local_time ?
 					'Local' :
-					'UTC' + ( offset === 0 ? '' : ' + ' + offset );
+					'UTC' + ( offset === '0' ? '' : ' + ' + offset );
 
 		}
 

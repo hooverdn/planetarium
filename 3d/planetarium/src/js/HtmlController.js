@@ -522,7 +522,7 @@ class HtmlController {
 
 			HtmlController.changeMonth( 1 );
 
-		}, 100 );
+		}, 150 );
 
 	}
 
@@ -537,7 +537,7 @@ class HtmlController {
 
 			HtmlController.changeMonth( - 1 );
 
-		}, 100 );
+		}, 150 );
 
 	}
 
