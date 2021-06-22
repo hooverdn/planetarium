@@ -132,10 +132,11 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	writeTitle();
 	API.setTime( startTime );
 
+	API.setSetting( 'location', 'altitude', 1 );
 	API.setSetting( 'planets', 'planetmag', 10 );
 	API.setSetting( 'planets', 'sunmoonmag', 1 );
-	API.setSetting( 'planets', 'sunbrightness', 1 );
-	API.setSetting( 'stars', 'starbrightness', 10 );
+	API.setSetting( 'planets', 'sunbrightness', 5 );
+	API.setSetting( 'stars', 'starbrightness', 20 );
 	API.setSetting( 'information', 'lines', false );
 	API.setSetting( 'information', 'directions', false );
 

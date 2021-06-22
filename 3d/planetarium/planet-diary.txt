@@ -16012,3 +16012,85 @@ May 14/21
 "Capture a clip" facility.
 Import source code for a script.
 - Option to capture or not when running it.
+
+
+June 14/21
+
+x Transit of
+Mercury May 3, 1615, 630h UTC
+x Transit of Venus Dec 4, 1639, 1430h UTC, end 21:34
+Solar eclipse May 29, 1919, 1318h UTC, from moon with FIXED
+x Transit of Earth and Moon, from Mars, 2084, Nov 10, 225h UTC
+x Transit of Phobos June 18, 2021, 14:55  from near south pole
+x Transit of Deimos 2005 Mar 9, 1505.45h, long 60.4, lat -8.9.
+   (observed by Spirit)
+x Transit of Europa from Jupiter and from beyond Europa.
+Transit of Titan 2025, July 22, 0900h - from beyond Titan
+Uranus 2259, July 29, 1200h
+
+
+June 15/20
+
+Generic script things:
+
+Canvas size relative to window.
+Per line or even per section font, fontsize, fontface.
+Optional initial title, fades to regular title.
+Datestring from
+template.
+Maybe initial fade in, end fade out.  That should do.
+
+
+June 16
+
+Could we do what we need with scripts by reading some config settings,
+which we could change without recompiling.
+
+Can we make the words "IN TRANSIT" cross the face of the sun as intro?
+
+long 34.1
+lat 23.7
+alt 1
+fixed
+maybe 0000 to 0500 UTC
+Zoom 80.
+sunmag 1, planet mag 10
+
+Issues:
+- local time vs utc on reload x
+- skipping months on up and down arrows
+  - lengthened interval to 150 - seems to work x
+- Sun yellow on surface of planets other than earth.  x
+- "clock running" doesn't toggle x
+
+
+June 17/21
+
+Can we track the dot?
+Or stay at a point above the dot?
+
+June 18/21
+Uranus
+2259 July 28
+20:30 Ariel enters
+00:00 Titania
+08:30 Umbriel
+
+To find transits of Titan
+- look at orbital pole, rotate so nearest point on ecliptic of Neptune
+  is below it and track stars.
+- go arount orbit until sun is left or right.
+  how to tell?  try to be behind neptune?
+
+
+June 21/21
+
+Add "absolute" position mode, where you are not in your planet's
+pos group (or rot group), but still associated with planet for
+location.
+
+In abs mode, changing planet wouldn't change position, but then could
+reduce altitude, possibly after going back to float or fixed.
+
+
+"Turn around" button.

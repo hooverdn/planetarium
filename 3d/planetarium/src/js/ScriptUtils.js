@@ -31,7 +31,7 @@ const hour = 60 * min;
 const day = 24 * hour;
 const year = 365.2425 * day;
 
-const makeRecording = true;//false;
+const makeRecording = false;
 let canvas;
 let render = undefined;
 let scene = undefined;
@@ -53,32 +53,83 @@ let months = [
 	'Feb.',
 	'Mar.',
 	'Apr.',
-	'May',
-	'June',
-	'July',
+	'May ',
+	'Jun.',
+	'Jul.',
 	'Aug.',
-	'Sept.',
+	'Sep.',
 	'Oct.',
 	'Nov.',
 	'Dec.'
 ];
 
-function getDateString( dateObj ) {
+function getDateString( dateObj, withTime ) {
 
 	let date = dateObj.getUTCDate();
 	let dayStr = ( date < 10 ? '0' : '' ) + date + ' ';
-	return [ dateObj.getUTCFullYear(),
-			 months[ dateObj.getUTCMonth() ],
-			 dayStr ];
+	let dateStr = [
+		dateObj.getUTCFullYear(),
+		months[ dateObj.getUTCMonth() ],
+		dayStr
+	];
+	if ( withTime ) {
+
+		let hours = dateObj.getUTCHours();
+		hours = hours < 10 ? '0' + hours : hours;
+
+		let min = dateObj.getUTCMinutes();
+		min = min < 10 ? '0' + min : min;
+
+		let sec = dateObj.getUTCSeconds();
+		sec = sec < 10 ? '0' + sec : sec;
+
+		dateStr.push(
+			hours + 'h',
+			min + 'm',
+			sec + 's'
+		);
+
+	}
+	dateStr.push( 'UTC' );
+	return dateStr;
 
 }
 
-const timeDateObj = new Date();
-function getTimeString( timeval ) {
 
-	timeDateObj.setTime( timeval );
 
-	return getDateString( timeDateObj );
+const dateTime = new Date();
+function getDateTimeStringUTC( timeval, template ) {
+
+	if ( typeof timeval === 'object' ) {
+
+		timeval = timeval.getTime();
+
+	}
+	dateTime.setTime( timeval );
+
+	let year = dateTime.getUTCFullYear();
+	template = template.replaceAll( '%YYYY', year );
+
+	let month = months[ dateTime.getUTCMonth() ];
+	template = template.replaceAll( '%MM', month );
+
+	let day = dateTime.getUTCDate();
+	day = day < 10 ? '0' + day : '' + day;
+	template = template.replaceAll( '%DD', day );
+
+	let hour = dateTime.getUTCHours();
+	hour = hour < 10 ? '0' + hour : '' + hour;
+	template = template.replaceAll( '%hh', hour );
+
+	let min = dateTime.getUTCMinutes();
+	min = min < 10 ? '0' + min : '' + min;
+	template = template.replaceAll( '%mm', min );
+
+	let sec = dateTime.getUTCSeconds();
+	sec = sec < 10 ? '0' + sec : '' + sec;
+	template = template.replaceAll( '%ss', sec );
+
+	return template;
 
 }
 
@@ -207,13 +258,14 @@ class Chain {
 		for ( ; idx < this.stepList.length; idx ++ ) {
 
 			let step = this.stepList[ idx ];
-			await doAfter( makeRecording ? 500 : 1000 / fps, function () {
+			await doAfter( makeRecording ? 500 : 6000 / fps, function () {
 
 				step.fn();
 				render();
 				frameCt ++;
 
 			} );
+			//await doAfter( makeRecording ? 500 : 6000 / fps, function () {} );
 
 		}
 
@@ -346,6 +398,6 @@ export {
 	sec, min, hour, day, year,
 	months,
 	getDateString,
-	getTimeString,
+	getDateTimeStringUTC,
 	realTime,
 };

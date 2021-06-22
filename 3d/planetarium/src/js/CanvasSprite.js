@@ -196,17 +196,21 @@ class CanvasSprite {
 
 	}
 
-	writeString( str, align, pos ) {
+	writeString( str, align, pos, font ) {
 
 		if ( ! str ) return;
 
 		align = align || this.ctx.textAlign;
 		pos = pos === undefined ? this.getAlignPos( align ) : pos;
 
+		if ( font ) this.ctx.font = font;
+
 		let savedAlign = this.ctx.textAlign;
 		this.ctx.textAlign = align;
 		this.ctx.fillText( str, pos, this.vOffset );
 		this.ctx.textAlign = savedAlign;
+
+		if ( font ) this._setCtxFont();
 
 	}
 
@@ -227,17 +231,17 @@ class CanvasSprite {
 
 		for ( let idx = 0; idx < lines.length; idx ++ ) {
 
-			this.vOffset += this.fontSize * 1.125;
 			let str = lines[ idx ];
+			this.vOffset += str.length === 0 ? this.fontSize * 0.375 : this.fontSize * 1.125;
 			if ( typeof str === 'string' ) {
 
 				this.writeString( str );
 
 			} else {
 
-				this.writeString( str[ 0 ], 'left' );
-				this.writeString( str[ 1 ], 'center' );
-				this.writeString( str[ 2 ], 'right' );
+				this.writeString( str[ 0 ], 'left', undefined, str[ 3 ] );
+				this.writeString( str[ 1 ], 'center', undefined, str[ 3 ] );
+				this.writeString( str[ 2 ], 'right', undefined, str[ 3 ] );
 
 			}
 
