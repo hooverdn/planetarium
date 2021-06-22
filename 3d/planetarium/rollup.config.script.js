@@ -1,4 +1,4 @@
-import babel from 'rollup-plugin-babel';
+//import babel from 'rollup-plugin-babel';
 import eslint from 'rollup-plugin-eslint';
 import cleanup from 'rollup-plugin-cleanup';
 

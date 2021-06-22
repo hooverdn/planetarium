@@ -409,20 +409,20 @@ class API {
 
 	}
 
-	static toggleTimeStopped( start ) {
+	static toggleTimeStopped( stop ) {
 
-		if ( start === undefined ) {
+		if ( stop === undefined ) {
 
-			start = ! time.stopped;
+			stop = ! time.stopped;
 
 		}
-		if ( start ) {
+		if ( stop ) {
 
-			time.start();
+			time.stop();
 
 		} else {
 
-			time.stop();
+			time.start();
 
 		}
 		return time.stopped;

@@ -485,10 +485,10 @@ ShadowStar.getPlanetsNearRay = function () {
 			let wpos = new Vector3();
 			function compare( sh1, sh2 ) {
 
-				sh1.planet.getWorldPosition( wpos );
+				sh1.getWorldPosition( wpos );
 				let d1 = ray.origin.distanceToSquared( wpos );
 
-				sh2.planet.getWorldPosition( wpos );
+				sh2.getWorldPosition( wpos );
 				let d2 = ray.origin.distanceToSquared( wpos );
 
 				return d1 < d2;
