@@ -277,7 +277,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
 
 		addListenerById(
-			'floating', 'change', () => HC.updateBoolean( 'location', 'floating' ) );
+			'floating', 'change', () => HC.updateValue( 'location', 'floating' ) );
 		addListenerById(
 			'location-decimals', 'change',
 			() => HC.updateValue( 'location', 'location-decimals' ) );
@@ -641,10 +641,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// floatFixed.style.width = '4em';
 		// floatFixed.addEventListener(
 		// 	'click',
-		// 	HC.toggleFloat, { passive: false }
+		// 	HC.cycleFloat, { passive: false }
 		// );
 		document.getElementById( 'floating' )
-			.addEventListener( 'click', HC.toggleFloat, { passive: false } );
+			.addEventListener( 'click', HC.cycleFloat, { passive: false } );
 
 		// document.getElementById( 'os-lines' )
 		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );

@@ -81,7 +81,7 @@ class HtmlView {
 
 		API.addSettingsListener(
 			'location', 'floating',
-			( floating ) => Thizz.setBoolean( 'location', 'floating', floating )
+			( mode ) => Thizz.setValue( 'location', 'floating', mode )
 		);
 		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
@@ -487,11 +487,6 @@ class HtmlView {
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
 		switch ( item ) {
-
-		case 'floating':
-			document.getElementById( 'floating' ).value =
-				value ? 'Float' : 'Fixed';
-			break;
 
 		case 'lines':
 			document.getElementById( 'os-lines' ).value =
@@ -1011,7 +1006,7 @@ class HtmlView {
 		if ( document.getElementById( 'home-planet' ) ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude' );
-			Thizz.setBoolean( 'location', 'floating' );
+			Thizz.setValue( 'location', 'floating' );
 			Thizz.setValue( 'location', 'planet' );
 
 		}

@@ -38,12 +38,11 @@ import {
 
 import { distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
-import DecoratedPlanet from './DecoratedPlanet.js';
-import { planets, moons } from './DecoratedPlanet.js';
+//import from './DecoratedPlanet.js';
+import DecoratedPlanet, { solarSystem, planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
-import Geometry from './Geometry.js';
 import Triangle from './Triangle.js';
 import Annotation from './Annotation.js';
 
@@ -61,7 +60,10 @@ const wPosOld = new Vector3();
 const wPosNew = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
-const newCameraWPos = new Vector3();
+//const newCameraWPos = new Vector3();
+const cameraWPos = new Vector3();
+const localPos = new Vector3();
+const localSpherical = new Spherical();
 
 const triangle = new Triangle();
 
@@ -265,17 +267,26 @@ class Viewer {
 
 		// set elev and rotation
 		const tracking = ssettings.get( 'view', 'tracking' );
+		const floating = ssettings.get( 'location', 'floating' );
 		this.trackedPlanet = undefined;
 
 		switch ( tracking ) {
 
 		case '':
 		case 'none':
-			this.rotateDegrees(
-				ssettings.get( 'view', 'elevation' ),
-				ssettings.get( 'view', 'rotation' ),
-				ssettings.get( 'view', 'roll' )
-			);
+			if ( floating === 'Free' ) {
+
+				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+
+			} else {
+
+				this.rotateDegrees(
+					ssettings.get( 'view', 'elevation' ),
+					ssettings.get( 'view', 'rotation' ),
+					ssettings.get( 'view', 'roll' )
+				);
+
+			}
 			break;
 
 		case 'point':
@@ -373,8 +384,8 @@ class Viewer {
 				qDirChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
 				this.worldZenith.applyQuaternion( qDirChange );
 
-				newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
-				newCameraWPos.add( wPosNew );
+				//newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
+				//newCameraWPos.add( wPosNew );
 				this.cameraWorldQuaternion.premultiply( qDirChange );
 
 			} else {
@@ -592,11 +603,23 @@ class Viewer {
 
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
-		let tracking = ssettings.get( 'view', 'tracking' );
+		const tracking = ssettings.get( 'view', 'tracking' );
+		const floating = ssettings.get( 'location', 'floating' );
+
 		switch ( tracking ) {
 
 		case 'none':
-			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			if ( floating === 'Free' ) {
+
+				this.setCameraRotationByWorldQuaternion(
+					this.cameraWorldQuaternion
+				);
+
+			} else {
+
+				this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+
+			}
 			break;
 
 		case 'point':
@@ -668,6 +691,7 @@ class Viewer {
 				0
 			);
 			this.camera.updateWorldMatrix( true );
+			this.camera.getWorldPosition( cameraWPos );
 			// If we do the following during setInitialHomePlanet, we
 			// end up with 0 for elevation, rotation, and roll.
 			//this.updatePositionAndView();
@@ -706,7 +730,9 @@ class Viewer {
 			let oldRotation = this.homePlanetRotation;
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
-			if ( ssettings.get( 'location', 'floating' ) ) {
+			switch ( ssettings.get( 'location', 'floating' ) ) {
+
+			case 'Floating': {
 
 				let delta = this.homePlanetRotation - oldRotation;
 
@@ -717,16 +743,54 @@ class Viewer {
 					else if ( this.longitude < - 180 ) this.longitude += 360;
 
 					ssettings.set( 'location', 'longitude', this.longitude );
+					this.setCameraPosition();
 
 				}
+				break;
 
 			}
-			this.setCameraPosition();
+
+			case 'Free': {
+
+				// set long, lat, alt from camera world position
+				this.setLatLongAltFromWorldPosition( cameraWPos );
+				this.camera.getWorldPosition( cameraWPos );
+				break;
+
+			}
+
+			}
+			//this.setCameraPosition();
 
 		}
 
 		this.camera.updateWorldMatrix( true );
 		this.updatePositionAndView();
+
+	}
+
+	setFloatingMode( mode, homePlanet ) {
+
+		homePlanet = homePlanet || DecoratedPlanet.homePlanet;
+		switch ( mode ) {
+
+		case 'Fixed':
+			homePlanet.group.attach( this.cameraGroup );
+			break;
+
+		case 'Floating':
+			homePlanet.posGroup.attach( this.cameraGroup );
+			break;
+
+		case 'Free':
+			solarSystem.attach( this.cameraGroup );
+			break;
+
+		default:
+			throw 'Illegal floating mode ' + mode;
+
+		}
+		this.camera.updateWorldMatrix( true );
 
 	}
 
@@ -749,6 +813,24 @@ class Viewer {
 		}
 		// causes view to move when changing planets.
 		this.fireViewListeners();
+
+	}
+
+	setLatLongAltFromWorldPosition( wPos, homePlanet ) {
+
+		homePlanet = homePlanet || DecoratedPlanet.homePlanet;
+		localPos.copy( wPos );
+		homePlanet.group.updateWorldMatrix( true );
+		homePlanet.worldToLocal( localPos );
+		localSpherical.setFromVector3( localPos );
+		//this.setAltitude( localSpherical.radius / homePlanet.radius, false );
+		this.setAltitude( 10, false );
+
+		let lat = 90 - Utils.degrees( localSpherical.phi );
+		let longt = Utils.degrees( localSpherical.theta ) - 90;
+		if ( longt > 180 ) longt -= 360;
+		else if ( longt < - 180 ) longt += 360;
+		this.setLatLong( lat, longt );
 
 	}
 

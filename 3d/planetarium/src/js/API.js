@@ -222,16 +222,34 @@ class API {
 
 	// }
 
-	static setFloat( floatOn, doCallbacks ) {
+	static setFloat( locationMode, doCallbacks ) {
 
-		ssettings.set( 'location', 'floating', floatOn, doCallbacks );
+		ssettings.set( 'location', 'floating', locationMode, doCallbacks );
 
 	}
 
-	static toggleFloat( doCallbacks ) {
+	static cycleFloat( doCallbacks ) {
 
-		let floatOn = ! ssettings.get( 'location', 'floating' );
-		ssettings.set( 'location', 'floating', floatOn, doCallbacks );
+		let locationMode = ssettings.get( 'location', 'floating' );
+		switch ( locationMode ) {
+
+		case 'Fixed':
+			locationMode = 'Floating';
+			break;
+
+		case 'Floating':
+			locationMode = 'Free';
+			break;
+
+		case 'Free':
+			locationMode = 'Fixed';
+			break;
+
+		default:
+			throw 'Illegal location mode *' + locationMode + '* in API.cycleFloat';
+
+		}
+		ssettings.set( 'location', 'floating', locationMode, doCallbacks );
 
 	}
 

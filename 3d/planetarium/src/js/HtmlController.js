@@ -274,11 +274,11 @@ class HtmlController {
 
 	// }
 
-	static toggleFloat( ev ) {
+	static cycleFloat( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		API.toggleFloat();
+		API.cycleFloat( true );
 
 	}
 

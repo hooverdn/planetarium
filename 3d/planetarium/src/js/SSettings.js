@@ -123,7 +123,12 @@ class SSettings {
 
 					} else if ( section === 'float' ) {
 
-						settings.floating = settings.float;
+						settings.floating = settings.float ? 'Floating' : 'Fixed';
+
+					} else if ( section === 'floating' &&
+								typeof settings.floating !== 'string' ) {
+
+						settings.floating = settings.floating ? 'Floating' : 'Fixed';
 
 					}
 					delete settings[ section ];
@@ -370,7 +375,7 @@ var defaultSettings = {
 		version: '3.0',
 	},
 	location: {
-		'floating': false,
+		floating: 'Fixed',
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,
