@@ -173,6 +173,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			return;
 
 		}
+
 		if ( navigator.userAgent.indexOf( 'OPR' ) >= 0 ) {
 
 			let sorrySpan = document.getElementById( 'sorry-span' );
@@ -191,6 +192,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			return;
 
 		}
+
 		let warningAccepted = localStorage.getItem( 'warningAccepted' );
 		addListenerById( 'continue', 'click', function () {
 
@@ -205,6 +207,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			warningButtons.style.display = 'block';
 
 		}
+
 		addListenerById( 'back2', 'click', function () {
 
 			history.back();
@@ -245,6 +248,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			} );
 
 		}
+
 		HtmlView.init();
 
 		function enableExpandButton( buttonId, rootId ) {
@@ -265,6 +269,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			}, false );
 
 		}
+
 		enableExpandButton( 'location-button', 'location' );
 		enableExpandButton( 'view-button', 'view' );
 		enableExpandButton( 'datetime-button', 'time' );

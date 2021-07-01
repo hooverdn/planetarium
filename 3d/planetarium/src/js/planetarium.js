@@ -289,6 +289,7 @@ function init2( window ) {
 		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
 
 	}
+
 	window.addEventListener( 'resize', onWindowResize );
 	onWindowResize();
 	//const resizeObserver = new ResizeObserver( onElementResize );
@@ -336,6 +337,7 @@ function init2( window ) {
 			trackball.render();
 
 		}
+
 		renderer.clearDepth();
 		titlePage.render();
 
@@ -451,6 +453,7 @@ function init2( window ) {
 			viewer.onWindowResize( width, height );
 
 		}
+
 		trackball.onWindowResize( width, height );
 		render();
 
@@ -646,6 +649,7 @@ function init2( window ) {
 					msgHTML += '<br>';
 
 				}
+
 				let planet = intersections[ idx ].object.planet;
 				if ( planet !== planets.barycenter &&
 					 planet !== planets[ 'earth-moon' ] ) {
@@ -666,6 +670,7 @@ function init2( window ) {
 					msgHTML += '<br>';
 
 				}
+
 				let planet = planetsNearRay[ idx ];
 				if ( planet !== firstBodyThisTime &&
 					 planet !== planets.barycenter &&
@@ -693,6 +698,7 @@ function init2( window ) {
 				msgHTML += '<br>';
 
 			}
+
 			let star = starsNearRay[ idx ];
 			msgHTML += star.getDataString();
 			firstBodyThisTime = firstBodyThisTime || star;
@@ -756,6 +762,7 @@ function init2( window ) {
 						msg.style.left = ( clientX - msgWidth / 2 ) + 'px';
 
 					}
+
 					if ( clientY < msgHeight + 16 ) {
 
 						msg.style.top = ( clientY + 16 ) + 'px';
@@ -783,6 +790,7 @@ function init2( window ) {
 							msg.style.left = ( clientX - + 8 ) + 'px';
 
 						}
+
 						if ( clientY < msgHeight + 16 ) {
 
 							msg.style.top = ( clientY + 16 ) + 'px';
@@ -839,6 +847,7 @@ function init2( window ) {
 			jauntTimeout = undefined;
 
 		}
+
 		event.preventDefault();
 		event.stopPropagation();
 
@@ -860,9 +869,11 @@ function init2( window ) {
 			ctrlTab.style.display = 'block';
 
 		}
+
 		onWindowResize();
 
 	}
+
 	setControlPanel( ssettings.get( 'information', 'controlpanel' ) );
 
 	toggleControlPanel = function () {
@@ -882,6 +893,7 @@ function init2( window ) {
 		toggleControlPanel();
 
 	}
+
 	ctrlTab.addEventListener( 'mousedown', tdHandler, true );
 	ctrlTab.addEventListener( 'touchstart', tdHandler, true );
 	function tdHandler( ev ) {
@@ -1006,6 +1018,7 @@ function init2( window ) {
 				}
 
 			}
+
 			break;
 
 		case 2:
@@ -1016,6 +1029,7 @@ function init2( window ) {
 				jauntTimeout = undefined;
 
 			}
+
 			break;
 
 		default:
@@ -1063,6 +1077,7 @@ function init2( window ) {
 				lastTouch = Date.now();
 
 			}
+
 			break;
 
 		default:

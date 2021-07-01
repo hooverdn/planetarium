@@ -182,6 +182,7 @@ class DecoratedPlanet {
 					this.mesh.material.bumpMap = this.textureData.bump;
 
 				}
+
 				this.mesh.material.needsUpdate = true;
 				this.mesh.rotation.y =
 					Utils.radians( this.textureData.rotationDegrees );
@@ -245,6 +246,7 @@ class DecoratedPlanet {
 					this.mag = planetmag;
 
 				}
+
 				break;
 
 			case 'Earth':
@@ -258,6 +260,7 @@ class DecoratedPlanet {
 					this.mag = planetmag;
 
 				}
+
 				break;
 
 			default:
@@ -268,6 +271,7 @@ class DecoratedPlanet {
 					  localsystemmag : planetmag );
 
 			}
+
 			this.radius *= this.mag;
 			this.eqRadius *= this.mag;
 			this.eqRadius1 *= this.mag;
@@ -302,6 +306,7 @@ class DecoratedPlanet {
 			this.mesh.scale.set( this.mag * unit / AU, this.mag * unit / AU, this.mag * unit / AU );
 
 		}
+
 		if ( this.ringMesh ) {
 
 			this.ringMesh.scale.set(
@@ -364,6 +369,7 @@ class DecoratedPlanet {
 			planets[ planetName ].updateRadius();
 
 		}
+
 		for ( let moonName in moons ) {
 
 			moons[ moonName ].updateRadius();
@@ -545,6 +551,7 @@ class DecoratedPlanet {
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
+
 		builder.setRingMaterial(
 			ringsMap, ringsAlphaMap, new Color( 0xffffff ), 5.0,
 		);
@@ -556,6 +563,7 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+
 		builder.setFwdScatter( rings.fwdScatterFF );
 		builder.setDustRing( rings.dusty, rings.alphaFF );
 		let ringMaterial = builder.build();
@@ -607,6 +615,7 @@ class DecoratedPlanet {
 			ringMesh.scale.y = 2.0 * rings.thickness / ( outerRadius - innerRadius );
 
 		}
+
 		ringMesh.rotation.x = Math.PI / 2;
 		ringMesh.onBeforeRender = function () {
 
@@ -661,6 +670,7 @@ class DecoratedPlanet {
 									material.uniforms.map.value.needsUpdate = true;
 
 								}
+
 								if ( ringsFwdScatterAlphaMap ) {
 
 									material.uniforms.alphaMap.value =
@@ -670,6 +680,7 @@ class DecoratedPlanet {
 									material.uniforms.alphaMap.value.needsUpdate = true;
 
 								}
+
 								if ( ringsFwdScatterPremult ) {
 
 									material.uniforms.ringAlphaPremult.value = ! sameSide;
@@ -677,6 +688,7 @@ class DecoratedPlanet {
 								}
 
 							}
+
 							ringMesh.getWorldPosition( ringMeshViewPosition );
 							ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 							ringMesh.getWorldScale( worldScale );
@@ -746,6 +758,7 @@ class DecoratedPlanet {
 			this.dusty.push( ringMesh );
 
 		}
+
 		return ringMesh;
 
 	}
@@ -760,6 +773,7 @@ class DecoratedPlanet {
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
+
 		let sunMesh = planets.sun.mesh;
 		let shinebackName = textureData.shinebackPlanet || '';
 		let shinebackFF = textureData.shinebackFF || '1.0';
@@ -777,11 +791,13 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+
 		if ( shinebackPlanet ) {
 
 			builder.setShineback( shinebackPlanet.planet.color, shinebackFF );
 
 		}
+
 		if ( loadedTextures[ textureData.normal ] ) {
 
 			builder.addNormalMap( loadedTextures[ textureData.normal ] );
@@ -796,10 +812,12 @@ class DecoratedPlanet {
 				this.addRingMesh( textureData.rings[ idx ] );
 
 			}
+
 			// for now, just let first ring shadow the planet.
 			builder.addRing( loadedTextures[ textureData.rings[ 0 ].alphaMap ] );
 
 		}
+
 		let material = builder.build();
 
 		let geometry;
@@ -831,6 +849,7 @@ class DecoratedPlanet {
 				geometry.computeVertexNormals();
 
 			}
+
 			geometry.setAttribute( 'uv', new Float32BufferAttribute( model.uvs, 2 ) );
 
 		} else {
@@ -936,6 +955,7 @@ class DecoratedPlanet {
 							= ssettings.get( 'planets', 'sunbrightness' );
 
 					}
+
 					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
 
 						let radii = material.uniforms.sPlanetRadii.value;
@@ -1020,6 +1040,7 @@ class DecoratedPlanet {
 			properties.normalMap = loadedTextures[ textureData.normal ];
 
 		}
+
 		let material = new MeshStandardMaterial( properties );
 
 		this.mesh = new Mesh( planetGeom, material );
@@ -1526,6 +1547,7 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+
 		this.northPoleDir = this.northPoleDir || new Vector3();
 		this.northPoleDir.setFromSpherical( this.northPole );
 		this.orbitQ = this.orbitQ || new Quaternion();
@@ -1547,6 +1569,7 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.orbitQ.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
 
 		}
+
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
 		tmp.normalize();

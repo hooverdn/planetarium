@@ -158,6 +158,7 @@ class LabelManager {
 				LabeledStar.updatePlanetLabels( this.camera, this.up );
 
 			}
+
 			LabeledStar.orientLabels( this.camera, this.up );
 
 			for ( let constell in constellations ) {
@@ -213,6 +214,7 @@ class LabelManager {
 				labelObj.labelMesh.up.copy( this.up );
 
 			}
+
 			labelObj.labelMesh.lookAt( this.camera.position );
 			labelObj.setZoom( zoom );
 
@@ -281,6 +283,7 @@ LabelManager.prototype.addConstellationLabels = function () {
 					labelObj.setDegrees( labelObj.normal, degrees );
 
 				}
+
 				this.commonGroup.add( labelObj.labelMesh );
 
 				constell.labelObjs.push( labelObj );

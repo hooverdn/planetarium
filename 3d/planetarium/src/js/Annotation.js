@@ -24,6 +24,7 @@ class Annotation {
 			}
 
 		}
+
 		return _element;
 
 	}
@@ -39,12 +40,14 @@ class Annotation {
 			_timeoutId = undefined;
 
 		}
+
 		if ( _fadeClass ) {
 
 			element.classList.remove( _fadeClass );
 			_fadeClass = undefined;
 
 		}
+
 		element.innerHTML = str;
 		element.style.display = '';
 		element.style.opacity = 1;
@@ -73,6 +76,7 @@ class Annotation {
 				_timeoutId = undefined;
 
 			}
+
 			element.classList.remove( 'fade' );
 			let element = Annotation.element;
 			if ( element === null ) return;

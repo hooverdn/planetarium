@@ -63,12 +63,14 @@ class Time {
 			this.currentTime = this.baseTime;
 
 		}
+
 		this.rate = rate;
 		if ( rate != 1 ) {
 
 			ssettings.set( 'time', 'realtime', false, false );
 
 		}
+
 		ssettings.set( 'time', 'rate', rate );
 		this.setUpdateInterval( this.updateInterval );
 
@@ -143,6 +145,7 @@ class Time {
 				}
 
 			};
+
 			updateFn();
 
 		}
@@ -215,6 +218,7 @@ Time.prototype.incrementTime = function () {
 			this.setTime( date.getTime() );
 
 		}
+
 		ssettings.set( 'time', 'realtime', false, false );
 		ssettings.set( 'time', 'timeset', this.currentTime );
 

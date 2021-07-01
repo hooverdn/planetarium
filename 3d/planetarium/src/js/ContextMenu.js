@@ -118,6 +118,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 			menu.style.left = ( clickCoordsX - 15 ) + 'px';
 
 		}
+
 		if ( ( windowHeight - clickCoordsY ) < menuHeight ) {
 
 			menu.style.top = windowHeight - menuHeight + 'px';
@@ -204,6 +205,7 @@ let initContextMenu = function ( onActivate, onDeactivate ) {
 				}
 
 			};
+
 			acc[ i ].addEventListener( 'click', handler, { passive: false } );
 			acc[ i ].addEventListener( 'touchend', handler, { passive: false } );
 			acc[ i ].addEventListener( 'keyup', keyHandler, { passive: false } );

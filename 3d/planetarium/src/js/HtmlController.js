@@ -118,6 +118,7 @@ class HtmlController {
 				disp.value = roundToStepAsString( val, disp.step );
 
 			}
+
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
@@ -152,6 +153,7 @@ class HtmlController {
 				disp.value = roundToStepAsString( log, disp.step );
 
 			}
+
 			let val = parseFloat( input.value );
 			if ( isNaN( val ) ) return;
 
@@ -189,6 +191,7 @@ class HtmlController {
 			planet = document.getElementById( item ).value;
 
 		}
+
 		if ( planet !== 'none' ) {
 
 			API.viewPlanet( planet );
@@ -216,6 +219,7 @@ class HtmlController {
 			value = document.getElementById( item ).value;
 
 		}
+
 		switch ( section + '-' + item ) {
 
 		case 'location-planet':
@@ -242,6 +246,7 @@ class HtmlController {
 			API.setSetting( section, item, value );
 
 		}
+
 		return value;
 
 	}
@@ -383,6 +388,7 @@ class HtmlController {
 			if ( isNaN( val ) ) return;
 
 		}
+
 		if ( typeof val === 'number' && ! isNaN( val ) ) {
 
 			API.setTimeRate( val );
@@ -427,6 +433,7 @@ class HtmlController {
 			}
 
 		}
+
 		return str;
 
 	}
@@ -499,6 +506,7 @@ class HtmlController {
 			break;
 
 		}
+
 		API.changeTimeComponent( field, target.value );
 
 	}
@@ -716,6 +724,7 @@ class HtmlController {
 			index += ( 1 + Math.round( index / len ) ) * len;
 
 		}
+
 		elem.selectedIndex = index;
 
 	}

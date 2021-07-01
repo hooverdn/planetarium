@@ -78,6 +78,7 @@ class Bands {
 			//this.parent.remove( this._earthEcliptic );
 
 		}
+
 		this.visible = visible;
 		ssettings.set( 'information', 'lines', visible );
 
@@ -181,6 +182,7 @@ class Bands {
 			mesh.position.set( 0, 0, 0 );
 
 		}
+
 		return mesh;
 
 	}
@@ -235,6 +237,7 @@ Bands.prototype.setPlanet = function () {
 			planet = planets[ planet ] || moons[ planet ];
 
 		}
+
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );
 		this.orientBands( northPole.phi, northPole.theta );
@@ -247,6 +250,7 @@ Bands.prototype.setPlanet = function () {
 			planet.computeOrbitalPole( undefined, sph );
 
 		}
+
 		this.orientEcliptic( sph.phi, sph.theta );
 		this._bandGroup.worldToLocal( node );
 		sph.setFromVector3( node );

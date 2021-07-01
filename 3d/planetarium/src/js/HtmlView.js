@@ -397,6 +397,7 @@ class HtmlView {
 				number.value = roundToStepAsString( value, number.step );
 
 			}
+
 			if ( span ) {
 
 				roundedString = roundToStepAsString( value, 0.1 );
@@ -413,6 +414,7 @@ class HtmlView {
 						roundedString += ' E';
 
 					}
+
 					break;
 
 				case 'latitude':
@@ -425,6 +427,7 @@ class HtmlView {
 						roundedString += ' N';
 
 					}
+
 					break;
 
 				case 'rt_ascension':
@@ -435,6 +438,7 @@ class HtmlView {
 						roundedString = blanks[ 6 - roundedString.length ] + roundedString;
 
 					}
+
 					break;
 
 				}
@@ -463,6 +467,7 @@ class HtmlView {
 			number.value = roundToStepAsString( value, number.step );
 
 		}
+
 		var range = document.getElementById( item + '-range' );
 		if ( range ) {
 
@@ -624,6 +629,7 @@ class HtmlView {
 				'RA: ' + roundToStepAsString( ra, 0.01 );
 
 		}
+
 		elem = document.getElementById( 'os-D' );
 		if ( elem ) {
 
@@ -713,9 +719,11 @@ class HtmlView {
 				value = roundToStepAsString( value, step );
 
 			}
+
 			elem.value = value;
 
 		}
+
 		if ( section === 'location' && item === 'planet' ) {
 
 			if ( value === 'sun' ) {
@@ -737,6 +745,7 @@ class HtmlView {
 			}
 
 		}
+
 		if ( section === 'location' && item === 'location-decimals' ) {
 
 			let step = decimalsToStep[ value ];
@@ -755,6 +764,7 @@ class HtmlView {
 			altElement.style.width = width;
 
 		}
+
 		if ( section === 'view' && item === 'view-decimals' ) {
 
 			let step = decimalsToStep[ value ];
@@ -792,12 +802,14 @@ class HtmlView {
 						'No Labels';
 
 		}
+
 		if ( section === 'information' && item === 'labelpalette' ) {
 
 			document.getElementById( 'labelpalette' ).value =
 				value === 'equispaced' ? 'Equi-spaced Label Colors' : 'Alternate Label Colors';
 
 		}
+
 		return value;
 
 	}
@@ -865,6 +877,7 @@ class HtmlView {
 				API.setSetting( 'time', 'gmt_offset', offsetStr );
 
 			}
+
 			let gmtOffset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
 			let offset = local_time ? 0 : parseFloat( gmtOffset ) * 3600 * 1000;
@@ -1015,6 +1028,7 @@ class HtmlView {
 			Thizz.setValue( 'location', 'planet' );
 
 		}
+
 		Thizz.setHomePlanet();
 
 	}
@@ -1051,6 +1065,7 @@ class HtmlView {
 			}
 
 		}
+
 		return str;
 
 	}
@@ -1077,6 +1092,7 @@ class HtmlView {
 			rollable.style.display = '';
 
 		}
+
 		const noRollSet = API.getSetting( 'view', 'noroll' );
 		rollable.value = noRollSet ? 'No Roll' : 'Can Roll';
 		// document.getElementById( 'roll-range' ).disabled = API.getNoRoll();

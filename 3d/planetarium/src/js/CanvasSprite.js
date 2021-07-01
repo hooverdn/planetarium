@@ -63,6 +63,7 @@ class CanvasSprite {
 			fontStr = this.fontStyle + ' ' + fontStr;
 
 		}
+
 		this.ctx.font = fontStr;
 
 	}
@@ -113,6 +114,7 @@ class CanvasSprite {
 			this._sprite.position.x = xRelPos * window.innerWidth / 2;
 
 		}
+
 		if ( yRelPos != undefined ) {
 
 			this.yRelPos = yRelPos;
@@ -246,6 +248,7 @@ class CanvasSprite {
 			}
 
 		}
+
 		this.canvasUpdated();
 
 	}
@@ -298,6 +301,7 @@ class CanvasSprite {
 			rtFade = undefined;
 
 		}
+
 		this.fadeStart = rtFade ? realTime() : time.getTime();
 		this.rtFade = rtFade;
 		this.goalOpacity = goalOpacity;

@@ -198,6 +198,7 @@ class Planet {
 			T = julianCenturiesSinceEpoch( unixtime, epochMillis );
 
 		}
+
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
@@ -216,12 +217,14 @@ class Planet {
 			M = l - obar;
 
 		}
+
 		if ( this.b ) {
 
 			M += this.b * T * T +
 				this.c * cosd( this.f * T ) + this.s * sind( this.f * T );
 
 		}
+
 		M %= 360;
 		M = M <= - 180 ? M + 360 : M;
 		M = M > 180 ? M - 360 : M;
@@ -268,6 +271,7 @@ class Planet {
 			pos.copy( this.ecl );
 
 		}
+
 		return pos;
 
 	}

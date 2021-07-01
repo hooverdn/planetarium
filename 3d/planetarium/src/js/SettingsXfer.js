@@ -37,6 +37,7 @@ function deepCopy( obj ) {
 	return JSON.parse( JSON.stringify( obj ) );
 
 }
+
 const quaternion = new Quaternion();
 
 class SettingsXfer {
@@ -89,17 +90,20 @@ class SettingsXfer {
 			exports.time.stopped = undefined;
 
 		}
+
 		if ( exports.time.local_time ) {
 
 			exports.time.gmt_offset = undefined;
 
 		}
+
 		if ( exports.time.timeset ) {
 
 			exports.time.datetime = new Date( exports.time.timeset );
 			exports.time.timeset = undefined;
 
 		}
+
 		return JSON.stringify( exports, null, 2 );
 
 	}
@@ -390,6 +394,7 @@ class SettingsXfer {
 			}
 
 		}
+
 		if ( settings.time !== undefined ) {
 
 			if ( typeof settings.time !== 'object' ||
@@ -416,12 +421,14 @@ class SettingsXfer {
 								'time.rate must not be defined';
 
 						}
+
 						if ( time.timeset !== undefined ) {
 
 							errorStr += '\tIf time.realtime is true, ' +
 								'time.timeset must not be defined';
 
 						}
+
 						if ( time.stopped !== undefined ) {
 
 							errorStr += '\tIf time.realtime is true, ' +
@@ -438,6 +445,7 @@ class SettingsXfer {
 								'time.rate must be a number between -500 and 500.\n';
 
 						}
+
 						try {
 
 							time.timeset = new Date( time.timeset ).getTime();
@@ -449,6 +457,7 @@ class SettingsXfer {
 								'\t' + ex + '\n';
 
 						}
+
 						if ( typeof time.stopped !== 'boolean' ) {
 
 							errorStr += '\tIf time.realtime is , ' +
@@ -492,6 +501,7 @@ class SettingsXfer {
 			}
 
 		}
+
 		if ( settings.planets !== undefined ) {
 
 			const planets = settings.planets;
@@ -510,6 +520,7 @@ class SettingsXfer {
 					errorStr += '\tplanets.planetmag must be a number between 1 and 1000.\n';
 
 				}
+
 				if ( planets.localsystemmag !== undefined &&
 					 typeof planets.localsystemmag !== 'number' &&
 					 ( planets.localsystemmag < 1 || planets.localsystemmag > 1000 ) ) {
@@ -518,6 +529,7 @@ class SettingsXfer {
 						'between 1 and 1000.\n';
 
 				}
+
 				if ( planets.sunmoonmag !== undefined &&
 					 typeof planets.sunmoonmag !== 'number' &&
 					 ( planets.sunmoonmag < 1 || planets.sunmoonmag > 1000 ) ) {
@@ -525,6 +537,7 @@ class SettingsXfer {
 					errorStr += '\tplanets.sunmoonmag must be a number between 1 and 100.\n';
 
 				}
+
 				if ( planets.sunbrightness !== undefined &&
 					 typeof planets.sunbrightness !== 'number' &&
 					 ( planets.sunbrightness < 1 || planets.sunbrightness > 1000 ) ) {
@@ -555,6 +568,7 @@ class SettingsXfer {
 					errorStr += '\tstars.starbrightness must be a number between 1 and 200.\n';
 
 				}
+
 				if ( stars.colorlevel !== undefined &&
 					 typeof stars.colorlevel !== 'number' &&
 					 ( stars.colorlevel < 1 || stars.colorlevel > 1000 ) ) {
@@ -585,6 +599,7 @@ class SettingsXfer {
 					errorStr += '\tinformation.lines must be a boolean value.\n';
 
 				}
+
 				if ( information.labels !== undefined &&
 					 information.labels !== 'none' &&
 					 information.labels !== 'all' &&
@@ -594,6 +609,7 @@ class SettingsXfer {
 						'"all", or "planetsonly".\n';
 
 				}
+
 				if ( information.labelpalette !== undefined &&
 					 information.labelpalette !== 'equispaced' &&
 					 information.labelpalette !== 'alternate' ) {
@@ -602,6 +618,7 @@ class SettingsXfer {
 						'or "alternate".\n';
 
 				}
+
 				if ( information.directions !== undefined &&
 					 typeof information.directions !== 'boolean' ) {
 
@@ -657,6 +674,7 @@ class SettingsXfer {
 			imports.view.rotation = - imports.view.rotation + 90;
 
 		}
+
 		time.stop();
 		settings.importSettings( imports );
 
@@ -668,12 +686,14 @@ class SettingsXfer {
 				viewer.setHomePlanet( imports.location.planet );
 
 			}
+
 			if ( imports.location.latitude !== undefined &&
 				 imports.location.longtude !== undefined ) {
 
 				viewer.setLatLong( imports.location.latitude, imports.location.longitude );
 
 			}
+
 			if ( imports.location.altitude !== undefined ) {
 
 				viewer.setAltitude( imports.location.altitude );
@@ -681,6 +701,7 @@ class SettingsXfer {
 			}
 
 		}
+
 		if ( imports.view ) {
 
 			if ( imports.view.elevation !== undefined &&
@@ -710,11 +731,13 @@ class SettingsXfer {
 			}
 
 		}
+
 		if ( settings.get( 'time', 'stopped' ) === false ) {
 
 			time.start();
 
 		}
+
 		return '';
 
 	}

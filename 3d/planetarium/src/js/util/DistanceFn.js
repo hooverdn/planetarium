@@ -187,6 +187,7 @@ const sumInvDistanceFn = function () {
 					//if ( logs ) console.log( 'val ' + val );
 
 				}
+
 				if ( logs )
 					console.log( Math.round( ( theta * 180 / Math.PI ) * 1000 ) / 1000,
 								 'subtotal ', val1, '\n' );

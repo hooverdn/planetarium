@@ -90,6 +90,7 @@ function getDateString( dateObj, withTime ) {
 		);
 
 	}
+
 	dateStr.push( 'UTC' );
 	return dateStr;
 
@@ -105,6 +106,7 @@ function getDateTimeStringUTC( timeval, template ) {
 		timeval = timeval.getTime();
 
 	}
+
 	dateTime.setTime( timeval );
 
 	let year = dateTime.getUTCFullYear();
@@ -254,6 +256,7 @@ class Chain {
 			};
 
 		}
+
 		// Note that steps may add to stepList.
 		for ( ; idx < this.stepList.length; idx ++ ) {
 
@@ -303,11 +306,13 @@ class SmoothUpdate {
 			this.starts = Array.isArray( starts ) ? starts : [ starts ];
 
 		}
+
 		if ( goals ) {
 
 			this.goals = Array.isArray( goals ) ? goals : [ goals ];
 
 		}
+
 		this.update = update;
 		this.smoothers = smoothers;
 
@@ -326,6 +331,7 @@ class SmoothUpdate {
 			);
 
 		}
+
 		this.update( vals );
 
 	}
@@ -381,6 +387,7 @@ class ChainSection extends SmoothUpdate {
 			);
 
 		}
+
 		super.addToChain( chain );
 
 	}

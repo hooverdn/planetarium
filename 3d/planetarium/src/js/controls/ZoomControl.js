@@ -294,6 +294,7 @@ ZoomControl.prototype.enable = function () {
 	this.enabled = true;
 
 };
+
 ZoomControl.prototype.disable = function () {
 
 	this.enabled = false;

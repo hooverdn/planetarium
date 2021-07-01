@@ -149,6 +149,7 @@ class SmoothUpdate {
 			);
 
 		}
+
 		this.update( vals );
 
 	}
@@ -358,6 +359,7 @@ Script.run = function () {
 								zoom = 47.8 + Math.pow( zoom - 47.8, 0.70 );
 
 							}
+
 							API.setSetting(
 								'view', 'zoom',
 								zoom );

@@ -332,6 +332,7 @@ let CameraControl = function ( viewer, renderer ) {
 			rotation += 360;
 
 		}
+
 		viewer.rotateDegrees( elevation, rotation, 0 );
 
 		viewer.saveViewElements();
@@ -412,6 +413,7 @@ let CameraControl = function ( viewer, renderer ) {
 					reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 
 			}
+
 			break;
 
 		default:

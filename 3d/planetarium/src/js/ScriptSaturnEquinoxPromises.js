@@ -111,6 +111,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 			textSprite.startFade( 1, 20 * day );
 
 		}
+
 		textSprite.writeLines(
 			[
 				getTimeString( time.getTime() ),
@@ -294,6 +295,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				 );
 
 			}
+
 			writeText();
 
 		},
@@ -341,6 +343,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				zoom = 47.8 + Math.pow( zoom - 47.8, 0.75 );
 
 			}
+
 			API.setSetting( 'view', 'zoom', zoom );
 			// API.setSetting(
 			// 	'stars', 'starbrightness',
@@ -366,6 +369,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				 );
 
 			}
+
 			writeText();
 
 		},
@@ -412,6 +416,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 					[[ '', '', '1. Sunset From Above' ]] );
 
 			}
+
 			writeText();
 
 		},
@@ -453,6 +458,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 				);
 
 			}
+
 			writeText();
 
 		},
@@ -492,6 +498,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 					[[ '', '', '3. Sunrise From Below' ]] );
 
 			}
+
 			writeText();
 
 			if ( vals[ 0 ] >= this.goals - 30 * day && ! fading3 ) {
