@@ -1,5 +1,5 @@
 import babel from 'rollup-plugin-babel';
-import eslint from 'rollup-plugin-eslint';
+import { eslint } from 'rollup-plugin-eslint';
 
 export default {
 	input: 'src/js/planetlib2.js',
