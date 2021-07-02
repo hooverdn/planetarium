@@ -94,6 +94,7 @@ let CameraControl = function ( viewer, renderer ) {
 		//event.stopPropagation();
 
 		startCoords.set( event.clientX, event.clientY );
+		Utils.normalizeCoords( startCoords, renderer, startNCoords );
 		changeRoll = startNCoords.y < - 0.90;
 
 		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
