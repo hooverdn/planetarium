@@ -185,7 +185,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		}
 
 		let warning = document.getElementById( 'warning' );
-		if ( localStorage.getItem( 'masterMode' ) ) {
+		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			warning.style.display = 'none';
 			doOnload();

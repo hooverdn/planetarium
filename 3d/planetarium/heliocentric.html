@@ -35,7 +35,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
       margin: 0px;
-      overflow: hidden;
+      overflow: auto;
       font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
 	  background-color: black;
     }
@@ -75,7 +75,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%; display: none">
+  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%; display: none;">
 	<span id="sorry-span" style="padding: 0; display: block;text-align: center">Sorry, the Planetarium does not support iOS devices.</span>
 	<div style="width: 100%">
 	  <input type="button" style="margin: 2ex auto 1ex auto; display: block"  id="back" value="BACK">
@@ -83,7 +83,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 
   <div id="warning" class="controls"
-	   style="width: 50%; padding: 2ex 1em; margin: 10% 25%;">
+	   style="width: auto; height: auto; overflow: auto; scrollbar-width: auto; padding: 2ex 1em; margin: auto 10%;">
 	<h2>Use the Dogulean Planetarium at your own risk!</h2>
 
 	<ol>
