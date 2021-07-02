@@ -43,7 +43,6 @@ import { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
-import Geometry from './Geometry.js';
 import Triangle from './Triangle.js';
 import Annotation from './Annotation.js';
 

@@ -480,7 +480,7 @@ Utils.getWorldCoordinates = function ( obj, vector ) {
 
 Utils.getProjectedCoordinates = function ( obj, camera, vector ) {
 
-	vector = Utils.getWorldCoordinates( obj, vector );
+	Utils.getWorldCoordinates( obj, vector );
 	vector.project( camera );
 
 	return vector;
