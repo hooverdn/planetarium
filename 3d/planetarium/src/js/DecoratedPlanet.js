@@ -1185,14 +1185,14 @@ const textures = {
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
-			fwdScatterMap: 'images/uranusringcolour.jpg',
+			fwdScatterMap: 'images/uranusringcolour1.jpg',
 			alphaMap: 'images/uranus-rings-fwd.png',
-			fwdScatterAlphaMap: 'images/uranusringtrans.gif',
+			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
 			fwdScatterFF: 16.0,
 			innerRadius: 26839.6,
-			outerRadius: 51197.2, /* 51245.4*/ // epsilon
+			outerRadius: 51197.2, /* 52245.4, */ // epsilon
 			// ring + avg(?) width//97700 }, // in KM
 		}, ],
 	},

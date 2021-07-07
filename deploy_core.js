@@ -50,7 +50,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'saturnringcolor.jpg', 'saturnringpattern.gif',
 			'Backlit_Saturn_Ring_Section2.jpg',
 			'uranusmap.jpg',
-			'uranusringcolour.jpg', 'uranusringtrans.gif',
+			'uranusringcolour1.jpg', 'uranusringtrans1.gif',
 			'uranus-rings-fwd.png',
 			'neptunemap.jpg', 'canismajor.png',
 			'dogtooth-55-50.png'
