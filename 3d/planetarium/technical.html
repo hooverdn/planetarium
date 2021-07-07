@@ -45,7 +45,7 @@
 
     <h3>Methods and Background</h3>
 
-    <h4>A Planetarium or Star Map Implemented in WebGL and three.js</h4>
+    <h4>An Interactive 3-D Solar System Model and Star Map Implemented in WebGL and three.js</h4>
 
     <p>
       The idea of implementing a planetarium using a 3-D graphics system
@@ -59,7 +59,7 @@
           the observer point it in the desired direction.</li>
 		<li>Let the 3-D system do the rest.</li>
       </ul>
-      The model must be much the same as Kepler's model of the solar
+      This model will be much the same as Kepler's model of the solar
       system, and the method of computing the positions of the planets
       is just a modernization of his in which the parameters change with
       time.
@@ -67,7 +67,7 @@
     <p>
       With WebGL, this can be done on a web page that anybody can
       access.  With the three.js library, the 3-D part of the
-      programming is relatively easy.
+      programming is <i>relatively</i> easy.
     </p>
 
     <h4>Stars</h4>
@@ -111,7 +111,7 @@
   Planetarium with the NASA
   photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
   taken from the International Space Station.  I think the Planetarium
-  comes pretty close to the photo.  In particular, my made-up method
+  comes pretty close to the photo.  In particular, the made-up method
   for converting <i>B &ndash; V</i> to RBG must be not too bad after
   all.
 </p>
@@ -165,12 +165,13 @@
 	 target="_blank">Planetary Satellite Mean Orbital Parameters</a>.
 </p>
 <p>
-  I don't have any information about where longitude zero is for
+  Originally, I didn't have any information about where longitude zero is for
   planets other than earth or how rotated they are at any given
-  moment, so I have determined that arbitrarily.  Longitude 0 is
+  moment, so I determined that arbitrarily.  Longitude 0 is
   the left edge of the image I have used for the planet and I have
   used 0 as the rotation of the planet at the start of the J2000 Julian
-  epoch.
+  epoch.  (Rotation 0 means that the line of longitude 0 lies directly
+  below the meridian of right ascension 0, described in the next paragraph.)
 </p>
 <p>
   Each planet has its own ecliptic (purple line), indicating the plane
@@ -181,12 +182,42 @@
   entering its northern hemisphere.
 </p>
 <p>
-  Each moon has its own ecliptic (green line), showing the plane of its orbit
-  around its planet, and also inherits its parent planet's ecliptic (purple) as
-  the plane of its orbit around the Sun.  As for planets, declination
-  corresponds to latitude.  The line of right ascension 0 is the point
-  where the moon's planet crosses the moon's equator entering the
-  moons northern hemisphere.
+  For moons, I have used the parent planet's ecliptic, since that is
+  still the approximate plane of the moon's orbit
+  around the Sun.  I have treated latitude, longitude, declination,
+  and right ascension as for planets.  A moon also has a plane of its orbit around its
+  planet, but in most cases this is very close to the moon's equator,
+  so I have not represented it.
+</p>
+<p>
+  Almost all the moons represented rotate synchronously, once for each
+  orbit around its planet.  The Planetarium represents a few moons for
+  which I don't have rotation information (such as Uranus's moons Ophelia, Cordelia,
+  and Margaret).  The Planetarium treats their rotation as
+  synchronous, too.
+</p>
+<p>
+  Many of the moons represented in the Planetarium are not very
+  round.  For all but Phobos and Deimos, the Planetarium represents
+  them as ellipsoids with axes as given in the "Bulk parameters"
+  section of their parent planet's "Satellite Fact Sheet"
+  under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  target="_blank">NASA
+  Planetary Fact Sheets</a> page.  For example, for Jupiter, the
+  satellite fact sheet page is
+  <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+  target="_blank">Jovian Satellite Fact Sheet Page</a>.
+</p>
+<p>
+  For Phobos and Deimos, I have used the original models by Philip
+  Stooke, known as m1phobos.tab and m2deimos.tab on the
+  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
+  Bodies Data Ferret</a>, where I obtained them.  I used these old
+  models rather than newer more detailed ones because they are simple
+  and small.  There are more realistic, more detailed models, but, at
+  least for now, they seem too computationally expensive to use in the
+  planetarium.  Computational expense is also the reason for using 3-D
+  models only for Phobos and Deimos.  For now.
 </p>
 <p>
   Planet textures come from various sources.
@@ -198,6 +229,11 @@
 		 target="_blank">JHT's Planetary Pixel Emporium</a>.
 	</li>
 	<li>
+	  Venus from NASA/JPL/Seal via
+	  <a href="https://solarviews.com/cap/venus/venuscyl4.htm"
+	  target="_blank">Solar Views</a>.
+	</li>
+	<li>
 	  The Earth image is the familiar
 	  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
 		 target="_blank">Blue Marble</a> from
@@ -206,8 +242,16 @@
 	</li>
 	<li>
 	  The moon image and an accompanying bump map come from
-	  <a href="https://svs.gsfc.nasa.gov/4720">NASA Scientific
-	  Visualization Studio CGI Moon Kit</a>.  (No CGI here, though.)
+	  <a href="https://svs.gsfc.nasa.gov/4720" target="_blank">NASA Scientific
+		Visualization Studio CGI Moon Kit</a>.
+	</li>
+	<li>
+	  Images for
+	  Phobos, Deimos, Ganymede, Europa, Callisto, Tethys, Iapetus,
+	  Enceladus, Mimas, Prometheus, Miranda, Titania, Oberon, Triton
+	  from USGS, also via  <a href="https://solarviews.com/cap/index/index.html"
+	  target="_blank">Solar Views</a>.
+	</li>
   </ul>
 </p>
 
@@ -224,7 +268,8 @@
         So far, neither the Milky Way nor Messier objects (nebulae) are represented.
       </li>
       <li>
-        Refraction effects near the horizon are not modeled.
+        Except for the color shift toward blue when going from the
+        surface of the Earth to space, atmospheres are not modeled.
       </li>
       <li>
         Oblateness is modeled as far as shape but does not affect

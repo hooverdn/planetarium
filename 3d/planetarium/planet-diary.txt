@@ -16094,3 +16094,77 @@ reduce altitude, possibly after going back to float or fixed.
 
 
 "Turn around" button.
+
+
+June 22/21
+
+Issues about "Free":
+- altitude
+- look stays on planet.  want fixed on point in sky. x
+- tracking a planet is offcd 
+- when change planet, want to preserve position and direction of look.
+
+
+June 23/21
+
+To do on VR
+- Only one control selected or grabbed at a time.
+- Only one of select or grab at a time.
+- selected like left mouse down
+- grabbed like mouse wheel depressed?
+
+- on each render cycle, look at what is selected or grabbed and position.
+  remember prev selection/grab and position.
+  - if no selection/grab, find things pointed at and show info, as we
+    do now.
+  
+
+- can we do anything with other buttons?
+
+
+June 27/21
+
+To do, or at least start, today:
+
+- Fix warning so it always fits or at least is scrollable. x
+- Find how to get at joystick on controls.
+- And get at orientation to do roll?
+  - rotate around the point pointed at.
+- Other buttons to turn labels on and off?
+- Compare world positions of controls and camera to get at why we
+  can't see them.
+
+
+June 30/21
+
+- scrollable warning x
+- get lint stuff into master x
+  - and scrollable warning x
+- test stereo with glasses
+  - offset re dragging on planet
+  - making rings appear
+- places to present
+- figure out how to get attach to work?
+- turn around x not useful
+- "controls" tab only for touch-only devices
+- planet mag needs to depend on distance (in radii) rather than home planet
+
+- and what is most worthwhile for me to do?
+
+
+July 1/21
+
+- Try Firefox on Oculus. x
+  - need aux arrows for number boxes
+  - bring back onscreen controls?
+    - date-time especially
+	- Look at, track
+	- float-fixed
+
+How should package(-lock).json, other config files, and diary be
+handled, since we want only one version for those.
+
+
+July 2/21
+
+Aux buttons for number inputs.
