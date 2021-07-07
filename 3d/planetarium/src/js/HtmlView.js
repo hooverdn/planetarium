@@ -47,6 +47,7 @@ const planetVisibilityMap = {
 	europa: false,
 	ganymede: false,
 	callisto: false,
+	amalthea: false,
 	titan: false,
 	iapetus: false,
 	rhea: false,
@@ -73,6 +74,7 @@ const planetVisibilityMap = {
 	ophelia: false,
 	margaret: false,
 	triton: false,
+	proteus: false,
 };
 
 class HtmlView {

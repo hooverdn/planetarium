@@ -640,24 +640,24 @@ let moonInfo = {
 		rotationRate: 'synchronous', //21.5710728 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
-	// amalthea: {
-	// 	planet: 'jupiter',
-	// 	name: 'Amalthea',
-	// 	diamKM: 87 * 2,
-	// 	meanDistance: 778.6, // millions of km, same as jupiter
-	// 	color: 0xffff00,
-	// 	epoch: e1997_01_16_00TT,
-	// 	a_0: 181400 / AU, a_dot: 0,
-	// 	e_0: 0.0032, e_dot: 0,
-	// 	i_0: 0.380, i_dot: 0,
-	// 	M_0: 185.194, M_dot: 722.6317143 * 36525,
-	// 	obar_0: 155.873, obar_dot: 36000000 / 196,
-	// 	oMega_0: 108.946, oMega_dot: 36000000 / 393,
-	// 	refPlane: { ra: 268.057, decl: 64.495 },
-	// 	celestialPole: { ra: 268.639, decl: 64.749 },
-	// 	rotationRate: 'synchronous', //15000 / 498, // synchronous
-	// 	rotationAtEpoch: 0,
-	// },
+	amalthea: {
+		planet: 'jupiter',
+		name: 'Amalthea',
+		diamKM: 87 * 2,
+		meanDistance: 778.6, // millions of km, same as jupiter
+		color: 0xffff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 181400 / AU, a_dot: 0,
+		e_0: 0.0032, e_dot: 0,
+		i_0: 0.380, i_dot: 0,
+		M_0: 185.194, M_dot: 722.6317143 * 36525,
+		obar_0: 155.873, obar_dot: 36000000 / 196,
+		oMega_0: 108.946, oMega_dot: 36000000 / 393,
+		refPlane: { ra: 268.057, decl: 64.495 },
+		celestialPole: { ra: 268.639, decl: 64.749 },
+		rotationRate: 'synchronous', //15000 / 498, // synchronous
+		rotationAtEpoch: 0,
+	},
 	titan: {
 		planet: 'saturn',
 		name: 'Titan',
@@ -1149,24 +1149,24 @@ let moonInfo = {
 		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
-	// proteus: {
-	// 	planet: 'neptune',
-	// 	name: 'Proteus',
-	// 	diamKM: 210 * 2,
-	// 	meanDistance: 4495.1, // millions of km
-	// 	color: 0x7f7f7f,
-	// 	epoch: j2000_millis,
-	// 	a_0: 117646 / AU, a_dot: 0,
-	// 	e_0: 0.0005, e_dot: 0,
-	// 	i_0: 0.075, i_dot: 0,
-	// 	M_0: 250.938, M_dot: 320.7656245 * 36525,
-	// 	obar_0: 67.968, obar_dot: 36000000 / 6380,
-	// 	oMega_0: 315.131, oMega_dot: 36000000 / 12727,
-	// 	refPlane: { ra: 299.456, decl: 43.414 },
-	// 	celestialPole: { ra: 299.406, decl: 42.432 },
-	// 	rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
-	// 	rotationAtEpoch: 0,
-	// },
+	proteus: {
+		planet: 'neptune',
+		name: 'Proteus',
+		diamKM: 210 * 2,
+		meanDistance: 4495.1, // millions of km
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 117646 / AU, a_dot: 0,
+		e_0: 0.0005, e_dot: 0,
+		i_0: 0.075, i_dot: 0,
+		M_0: 250.938, M_dot: 320.7656245 * 36525,
+		obar_0: 67.968, obar_dot: 36000000 / 6380,
+		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
+		refPlane: { ra: 299.456, decl: 43.414 },
+		celestialPole: { ra: 299.406, decl: 42.432 },
+		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
+		rotationAtEpoch: 0,
+	},
 };
 
 

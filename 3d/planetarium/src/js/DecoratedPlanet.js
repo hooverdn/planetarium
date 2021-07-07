@@ -49,7 +49,16 @@ import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 
-import { phobosModel, deimosModel } from './datalib.js';
+import {
+	phobosModel,
+	deimosModel,
+	amaltheaModel,
+	janusModel,
+	epimetheusModel,
+	prometheusModel,
+	pandoraModel,
+	proteusModel,
+} from './datalib.js';
 
 const roundTo2 = Utils.roundTo2;
 const roundTo4 = Utils.roundTo4;
@@ -1103,7 +1112,7 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
+			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
 		rotationDegrees: 0,
 	},
 	'Saturn': {
@@ -1189,7 +1198,7 @@ const textures = {
 	},
 	'Neptune': {
 		path: 'images/neptunemap.jpg',
-		shadowingPlanets: [ 'Triton' ],
+		shadowingPlanets: [ 'Triton', 'Proteus' ],
 		rotationDegrees: 0,
 	},
 	'Phobos': {
@@ -1241,15 +1250,16 @@ const textures = {
 		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
-	// 'Amalthea': {
-	// 	path: 'images/usgs/amalthea.jpg',
-	// 	param: amaltheaParam,
-	// 	rotationDegrees: 0,
-	// 	shadowingPlanets: [ 'Jupiter' ],
-	// 	shinebackPlanet: 'Jupiter',
-	// 	shinebackFF: '500000.0',
-	// 	//albedoAdj: 0.3,
-	// },
+	'Amalthea': {
+		path: 'images/usgs/amalthea.jpg',
+		model: amaltheaModel,
+		rotationDegrees: 0,
+		rotationOffset: 90,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
 	'Titan': {
 		path: 'images/usgs/titancyl-yellow.jpg',
 		rotationDegrees: 0,
@@ -1299,7 +1309,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Mimas': {
-		path: 'images/usgs/mimascyl1.jpg',
+		path: 'images/usgs/mimascyl1.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1356,6 +1366,8 @@ const textures = {
 	},
 	'Prometheus': {
 		path: 'images/usgs/prometh2a.jpg',
+		model: prometheusModel,
+		rotationOffset: 90,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1364,6 +1376,8 @@ const textures = {
 	},
 	'Pandora': {
 		path: 'images/usgs/Pandora-PIA07632-color.jpg',
+		model: pandoraModel,
+		rotationOffset: 90,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1372,6 +1386,8 @@ const textures = {
 	},
 	'Janus': {
 		path: 'images/usgs/grey.jpg',
+		model: janusModel,
+		rotationOffset: 90,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1380,6 +1396,8 @@ const textures = {
 	},
 	'Epimetheus': {
 		path: 'images/usgs/grey.jpg',
+		model: epimetheusModel,
+		rotationOffset: 90,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1455,15 +1473,16 @@ const textures = {
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
-	// 'Proteus': {
-	// 	path: 'images/usgs/proteuscyl1.jpg',
-	// 	rotationDegrees: 0,
-	// 	param: proteusParam,
-	// 	shadowingPlanets: [ 'Neptune' ],
-	// 	shinebackPlanet: 'Neptune',
-	// 	shinebackFF: '50.0',
-	// 	//albedoAdj: 0.3,
-	// },
+	'Proteus': {
+		path: 'images/usgs/proteuscyl1.jpg',
+		model: proteusModel,
+		rotationOffset: 90,
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
+		shinebackFF: '50.0',
+		//albedoAdj: 0.3,
+	},
 };
 
 DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
@@ -1487,7 +1506,7 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 		let degrees =
 			Geometry.signedAngle( Utils.xaxis, vtrToParent, Utils.yaxis ) * 180 / Math.PI +
 			this.planet.rotationAtEpoch;
-		degrees = - degrees;
+		degrees = - degrees + ( this.textureData.rotationOffset || 0 );
 		degrees = degrees < 0 ? degrees + 360 : ( degrees >= 360 ? degrees - 360 : degrees );
 
 		return degrees;
@@ -1857,7 +1876,7 @@ DecoratedPlanet.init = function ( parent ) {
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
-		//amalthea: moons.amalthea,
+		amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
 		pan: moons.pan,
@@ -1890,7 +1909,7 @@ DecoratedPlanet.init = function ( parent ) {
 	};
 	planets.neptune.moons = {
 		triton: moons.triton,
-		//proteus: moons.proteus,
+		proteus: moons.proteus,
 	};
 
 	for ( let planetKey in planets ) {
