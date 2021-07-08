@@ -53,11 +53,13 @@ import {
 	phobosModel,
 	deimosModel,
 	amaltheaModel,
+	thebeModel,
 	janusModel,
 	epimetheusModel,
 	prometheusModel,
 	pandoraModel,
 	proteusModel,
+	larissaModel,
 } from './datalib.js';
 
 const roundTo2 = Utils.roundTo2;
@@ -95,8 +97,6 @@ class DecoratedPlanet {
 		this.posGroup.add( this.group );
 
 		this.spherical = new Spherical();
-
-		this.meanDistance = this.planet.meanDistance * unit;
 
 		this.orbitQPole = new Quaternion();
 		if ( this.planet.refPlane ) {
@@ -1119,7 +1119,7 @@ const textures = {
 		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
-			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
+			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus', 'Pandora' ],
 		rings: [
 			{
 				map: 'images/saturnringcolor.jpg',
@@ -1253,6 +1253,16 @@ const textures = {
 	'Amalthea': {
 		path: 'images/usgs/amalthea.jpg',
 		model: amaltheaModel,
+		rotationDegrees: 0,
+		rotationOffset: 90,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Thebe': {
+		path: 'images/usgs/grey.jpg',
+		model: thebeModel,
 		rotationDegrees: 0,
 		rotationOffset: 90,
 		shadowingPlanets: [ 'Jupiter' ],
@@ -1474,8 +1484,18 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Proteus': {
-		path: 'images/usgs/proteuscyl1.jpg',
+		path: 'images/usgs/proteuscyl1a.jpg',
 		model: proteusModel,
+		rotationOffset: 90,
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
+		shinebackFF: '50.0',
+		//albedoAdj: 0.3,
+	},
+	'Larissa': {
+		path: 'images/usgs/grey.jpg',
+		model: larissaModel,
 		rotationOffset: 90,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
@@ -1872,11 +1892,12 @@ DecoratedPlanet.init = function ( parent ) {
 		deimos: moons.deimos,
 	};
 	planets.jupiter.moons = {
+		thebe: moons.thebe,
+		amalthea: moons.amalthea,
 		io: moons.io,
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
-		amalthea: moons.amalthea,
 	};
 	planets.saturn.moons = {
 		pan: moons.pan,
@@ -1908,8 +1929,9 @@ DecoratedPlanet.init = function ( parent ) {
 		margaret: moons.margaret,
 	};
 	planets.neptune.moons = {
-		triton: moons.triton,
+		larissa: moons.larissa,
 		proteus: moons.proteus,
+		triton: moons.triton,
 	};
 
 	for ( let planetKey in planets ) {

@@ -43,11 +43,12 @@ const planetVisibilityMap = {
 	moon: false,
 	phobos: false,
 	deimos: false,
+	thebe: false,
+	amalthea: false,
 	io: false,
 	europa: false,
 	ganymede: false,
 	callisto: false,
-	amalthea: false,
 	titan: false,
 	iapetus: false,
 	rhea: false,
@@ -73,8 +74,9 @@ const planetVisibilityMap = {
 	cordelia: false,
 	ophelia: false,
 	margaret: false,
-	triton: false,
+	larissa: false,
 	proteus: false,
+	triton: false,
 };
 
 class HtmlView {

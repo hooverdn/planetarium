@@ -46,7 +46,7 @@ const planetPriority = [
 ];
 
 const moonPriority = {
-	Jupiter: [ 'ganymede', 'io', 'europa', 'callisto', 'amalthea' ],
+	Jupiter: [ 'thebe', 'amalthea', 'ganymede', 'io', 'europa', 'callisto' ],
 	Saturn: [ 'titan', 'iapetus', 'rhea', /*'dione',*/ 'tethys', 'enceladus',
 			  //'methone', 'anthe',
 			  'pallene',
@@ -56,7 +56,7 @@ const moonPriority = {
 	Mars: [ 'phobos', 'deimos', ],
 	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda',
 			  'cordelia', 'ophelia', 'margaret' ],
-	Neptune: [ 'triton', 'proteus' ],
+	Neptune: [ 'larissa', 'proteus', 'triton' ],
 };
 
 /**
