@@ -200,13 +200,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			doOnload();
 
 		} );
-		let warningButtons = document.getElementById( 'warningButtons' );
 
-		if ( warningAccepted ) {
+		let resetDefaultsBtn = document.getElementById( 'resetDefaults' );
+		let continueBtn = document.getElementById( 'continue' );
 
-			warningButtons.style.display = 'block';
-
-		}
+		resetDefaultsBtn.disabled = ! warningAccepted;
+		continueBtn.disabled = ! warningAccepted;
+		resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+		continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
 		addListenerById( 'back2', 'click', function () {
 
@@ -217,11 +218,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
 		warningChecked.checked = warningAccepted;
-		warningChecked.addEventListener( 'click', function () {
+		warningChecked.addEventListener( 'input', function () {
 
-			let checked = warningChecked.checked;
-			localStorage.setItem( 'warningAccepted', checked );
-			warningButtons.style.display = checked ? 'block' : 'none';
+			let warningAccepted = warningChecked.checked;
+			localStorage.setItem( 'warningAccepted', warningAccepted );
+
+			resetDefaultsBtn.disabled = ! warningAccepted;
+			continueBtn.disabled = ! warningAccepted;
+			resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+			continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
 		}, true );
 

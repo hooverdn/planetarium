@@ -120,15 +120,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </label>
 	  </div>
 
-	  <div id="warningButtons" style="display: none;">
+	  <div id="warningButtons">
 		<div style="float: left;">
 		  <input type="button" id="back2" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
 		</div>
 		<div style="float: left">
-		  <input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%">
+		  <input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%; opacity: 40%">
 		</div>
 		<div style="float: right">
-		  <input type="button" id="continue" value="Continue to the Planetarium" style="padding: .5ex .5em">
+		  <input type="button" id="continue" value="Continue to the Planetarium" style="padding: .5ex .5em; opacity: 40%">
 		</div>
 	  </div>
 	</p>
@@ -595,7 +595,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="timetable rowspaced">
 		  <tr>
             <td colspan="5">
-			  <input type="number" id="datetime-year" class="d5" min="-999" max="9999"
+				<input type="number" id="datetime-year" class="d5" min="-999" max="9999"
 			  title="Year" tabindex="1">&nbsp;
 			  <div style="display: inline-block; background-color: #38307f;">
 		  		<input type="button" id="datetime-month-down"
