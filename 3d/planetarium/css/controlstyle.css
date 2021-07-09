@@ -1,3 +1,7 @@
+.mobile {
+	display: none;
+}
+
 div#container {
     top: 0px;
     left: 0px;

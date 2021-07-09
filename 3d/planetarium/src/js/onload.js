@@ -22,6 +22,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	//disableMouseEvents = isMobile || isAndroid;
 	//disablePPointerEvents = false;
 
+	if ( isAndroid || isMobile ) {
+
+		let mobileOnly = document.getElementsByClassName( 'mobile' );
+		for ( let idx = 0; idx < mobileOnly.length; idx ++ ) {
+
+			mobileOnly[ idx ].style.display = '';
+
+		}
+
+	}
 
 	function addListenerById( id, eventType, handler ) {
 
