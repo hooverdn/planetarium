@@ -1,6 +1,6 @@
 let proteusModel = {
 
-	rotationY: - 90,
+	rotationY: 90,
 
 	vertices: [
 		0, - 200.3, 0, //     0  -90    200.300000

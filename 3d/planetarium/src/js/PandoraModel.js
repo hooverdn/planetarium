@@ -1,6 +1,6 @@
 let pandoraModel = {
 
-	rotationY: 0,
+	rotationY: 180,
 
 	vertices: [
 		0, - 31.5, 0, //     0  -90     31.500000

@@ -1,6 +1,6 @@
 let janusModel = {
 
-	rotationY: 180,
+	rotationY: 45,
 
 	vertices: [
 		0, - 72.5, 0, //     0  -90     72.500000
