@@ -1,5 +1,7 @@
 let prometheusModel = {
 
+	rotationY: 90,
+
 	vertices: [
 		0, - 31.5, 0, //     0  -90     31.500000
 		0, - 31.5, 0, //     5  -90     31.500000
