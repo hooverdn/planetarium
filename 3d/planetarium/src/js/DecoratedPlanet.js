@@ -862,6 +862,7 @@ class DecoratedPlanet {
 			}
 
 			geometry.setAttribute( 'uv', new Float32BufferAttribute( model.uvs, 2 ) );
+			geometry.rotateY( ( ( model.rotationY || 0 ) / 180 ) * Math.PI );
 
 		} else {
 
@@ -871,6 +872,9 @@ class DecoratedPlanet {
 
 		this.mesh = new Mesh( geometry, material );
 		this.mesh.name = this.name;
+		this.mesh.rotation.y =
+			Utils.radians( this.textureData.rotationDegrees );
+
 		const self = this;
 
 		this.mesh.onBeforeRender = function () {
@@ -1112,7 +1116,7 @@ class DecoratedPlanet {
 const textures = {
 	'Mercury': {
 		path: 'images/mercurymap.jpg',
-		rotationDegrees: 0,
+		rotationDegrees: 125,
 	},
 	'Venus': {
 		path: 'images/usgs/venuscyl4.jpg',
@@ -1129,7 +1133,7 @@ const textures = {
 		path: 'images/lroc_color_poles_2k.jpg',
 		//'images/usgs/moonmap1.jpg', // NRL
 		bump: 'images/ldem_3_8bit.jpg',
-		rotationDegrees: 180,
+		rotationDegrees: 0,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
@@ -1139,7 +1143,7 @@ const textures = {
 		path: 'images/mars_1k_color.jpg',
 		normal: 'images/mars_1k_normal.jpg',
 		//shadowingPlanets: [ 'Phobos' ],
-		rotationDegrees: 0,
+		rotationDegrees: - 160,
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
@@ -1236,6 +1240,7 @@ const textures = {
 	'Phobos': {
 		path: 'images/usgs/phoboscyl1a.jpg', // USGS
 		rotationDegrees: 0,
+		rotationOffset: - 90,
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
@@ -1245,6 +1250,7 @@ const textures = {
 	'Deimos': {
 		path: 'images/usgs/deimoscyl2a.jpg', // USGS
 		rotationDegrees: 0,
+		rotationOffset: - 90,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
@@ -1286,7 +1292,6 @@ const textures = {
 		path: 'images/usgs/amalthea.jpg',
 		model: amaltheaModel,
 		rotationDegrees: 0,
-		rotationOffset: 90,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '25.0',
@@ -1409,7 +1414,7 @@ const textures = {
 	'Prometheus': {
 		path: 'images/usgs/prometh2a.jpg',
 		model: prometheusModel,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1419,15 +1424,15 @@ const textures = {
 	'Pandora': {
 		path: 'images/usgs/Pandora-PIA07632-color.jpg',
 		model: pandoraModel,
-		rotationOffset: 90,
-		rotationDegrees: 0,
+		rotationOffset: 0,
+		rotationDegrees: - 90,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
 	'Janus': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/usgs/janus.jpg',
 		model: janusModel,
 		rotationOffset: 90,
 		rotationDegrees: 0,
@@ -1518,7 +1523,7 @@ const textures = {
 	'Proteus': {
 		path: 'images/usgs/proteuscyl1a.jpg',
 		model: proteusModel,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
@@ -1551,7 +1556,8 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 		let degrees =
 			Geometry.signedAngle( Utils.xaxis, vtrToParent, Utils.yaxis ) * 180 / Math.PI +
 			this.planet.rotationAtEpoch;
-		degrees = - degrees + ( this.textureData.rotationOffset || 0 );
+		degrees = - degrees;
+		degrees += this.textureData.rotationOffset || 0;
 		degrees = degrees < 0 ? degrees + 360 : ( degrees >= 360 ? degrees - 360 : degrees );
 
 		return degrees;

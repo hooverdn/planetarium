@@ -1,5 +1,7 @@
 let epimetheusModel = {
 
+	rotationY: - 90,
+
 	vertices: [
 		0, - 44, 0, //     0  -90     44.000000
 		0, - 44, 0, //     5  -90     44.000000
