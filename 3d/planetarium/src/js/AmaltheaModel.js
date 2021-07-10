@@ -1,5 +1,7 @@
 let amaltheaModel = {
 
+	rotationY: 90,
+
 	vertices: [
 		0, - 53, 0, //     0  -90     53.000000
 		0, - 53, 0, //     5  -90     53.000000

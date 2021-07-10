@@ -1301,7 +1301,7 @@ const textures = {
 		path: 'images/usgs/grey.jpg',
 		model: thebeModel,
 		rotationDegrees: 0,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '25.0',
@@ -1434,7 +1434,7 @@ const textures = {
 	'Janus': {
 		path: 'images/usgs/janus.jpg',
 		model: janusModel,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1444,7 +1444,7 @@ const textures = {
 	'Epimetheus': {
 		path: 'images/usgs/grey.jpg',
 		model: epimetheusModel,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1533,7 +1533,7 @@ const textures = {
 	'Larissa': {
 		path: 'images/usgs/grey.jpg',
 		model: larissaModel,
-		rotationOffset: 90,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
