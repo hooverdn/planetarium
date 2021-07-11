@@ -165,13 +165,30 @@
 	 target="_blank">Planetary Satellite Mean Orbital Parameters</a>.
 </p>
 <p>
-  Originally, I didn't have any information about where longitude zero is for
-  planets other than earth or how rotated they are at any given
-  moment, so I determined that arbitrarily.  Longitude 0 is
-  the left edge of the image I have used for the planet and I have
-  used 0 as the rotation of the planet at the start of the J2000 Julian
-  epoch.  (Rotation 0 means that the line of longitude 0 lies directly
-  below the meridian of right ascension 0, described in the next paragraph.)
+  For planets that have an observable longitude &ndash; Mercury,
+  Earth, and Mars &ndash; I have made the line of longitude zero
+  correspond to the proper place on planet's image, which has always
+  been either the left edge or the middle.  I also found a map of Jupiter that
+  gave longitudes and latitudes and followed that for longitude,
+  though I don't know how useful that really is on a planet covered by
+  clouds driven by high winds.  For the other planets &ndash; Venus,
+  Saturn, Uranus, Neptune &ndash; longitude is arbitray.
+</p>
+<p>
+  In any case, except for Earth, I don't have any information giving
+  the rotation of a planet at any given epoch and the rotation rates I
+  have are not especially accurate, so how they are rotated in the
+  planetarium will not correspond to how they are actually rotated, if
+  you have a powerful enough telescope to see that.
+</p>
+<p>
+  Synchronously rotating moons do not have this problem.  The line
+  of longitude zero always points toward the parent planet (at least
+  in the Planetarium).  I have aligned the images of the moons so that
+  their line of longitude zero goes through the point nearest the
+  parent planet.  When a moon is not an oblate spheroid (all the
+  smaller moons), I have also oriented its shape so the longitude 0
+  end is closest to the parent planet.
 </p>
 <p>
   Each planet has its own ecliptic (purple line), indicating the plane
@@ -197,8 +214,21 @@
   synchronous, too.
 </p>
 <p>
-  Many of the moons represented in the Planetarium are not very
-  round.  For all but Phobos and Deimos, the Planetarium represents
+  Many of the moons represented in the Planetarium are not very round.
+  For Phobos and Deimos, Thebe, Amalthea, Larissa, and Proteus there
+  are old, not very detailed 3-D models by Philip Stooke, pioneer of
+  the "geography" of small bodies in the Solar System.  (I found them
+  on the
+  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
+  Bodies Data Ferret</a>.)  I used these models rather than newer,
+  more detailed ones because they are simple, small, and
+  computationally cheap.  When there is a good image of a moon to go
+  with the model (Phobos!), they seem pretty adequate.  Even when
+  there is no image, they seem more realistic that prolate ellipsoids.
+</p>
+
+<p>
+  the Planetarium represents non-spherical moons with no 3-D model
   them as ellipsoids with axes as given in the "Bulk parameters"
   section of their parent planet's "Satellite Fact Sheet"
   under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
@@ -208,19 +238,9 @@
   <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
   target="_blank">Jovian Satellite Fact Sheet Page</a>.
 </p>
+
 <p>
-  For Phobos and Deimos, I have used the original models by Philip
-  Stooke, known as m1phobos.tab and m2deimos.tab on the
-  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
-  Bodies Data Ferret</a>, where I obtained them.  I used these old
-  models rather than newer more detailed ones because they are simple
-  and small.  There are more realistic, more detailed models, but, at
-  least for now, they seem too computationally expensive to use in the
-  planetarium.  Computational expense is also the reason for using 3-D
-  models only for Phobos and Deimos.  For now.
-</p>
-<p>
-  Planet textures come from various sources.
+  Planet images (textures) come from various sources.
   <ul>
 	<li>
 	  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
@@ -247,10 +267,20 @@
 	</li>
 	<li>
 	  Images for
-	  Phobos, Deimos, Ganymede, Europa, Callisto, Tethys, Iapetus,
-	  Enceladus, Mimas, Prometheus, Miranda, Titania, Oberon, Triton
-	  from USGS, also via  <a href="https://solarviews.com/cap/index/index.html"
-	  target="_blank">Solar Views</a>.
+	  Phobos, Deimos, Io, Ganymede, Europa, Callisto,
+	  Prometheus, Miranda, Titania, Oberon, Triton,
+	  and Proteus
+	  from USGS Astropedia Annex, originally from NASA.  I originally
+	  found many of them via the excellent 
+	  <a href="https://solarviews.com/cap/index/index.html"
+		 target="_blank">Solar Views</a> site.
+	</li>
+	<li>
+	  Images for Enceladus, Mimas, Iapetus, Tethys, Mimas, Iapetus,
+	  Tethys, and Rhea are from
+	  <a href="https://solarsystem.nasa.gov" target="_blank">
+		NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary
+		Institute</a>.
 	</li>
   </ul>
 </p>
@@ -258,6 +288,15 @@
 
 	<h3>Issues and Limitations</h3>
 
+	Well, the more the Plantarium does, the more it is not doing
+	perfectly.  On the one hand, don't try to set your watch by it.
+	On the other, when making the "Transits" video, I was very happy
+	to find that all the transits occured on the predicted date,
+	including one that starts on one day and ends on the next.  Even
+	though some of them occur on dates <i>far</i> outside the range in
+	which the Keplerian orbital elements that the plantarium uses are
+	supposed to be correct.
+	<p>Here are <i>some</i> things the Planetarium is not doing right.
     <ul>
       <li>
         Objects are distorted (stretched), especially far from the
@@ -265,7 +304,12 @@
         projection of the model onto the screen,
       </li>
       <li>
-        So far, neither the Milky Way nor Messier objects (nebulae) are represented.
+        So far, neither the Milky Way nor Messier objects (nebulae)
+        are represented.  Will the Kilky way ever be?  If you expect
+        zooming in to resolve individual stars in the Milky Way, then
+        it will not happen until incredible computing power is
+        available on most systems.  Messier objects will have to be
+        treated on an individual basis.  So don't hold your breath.
       </li>
       <li>
         Except for the color shift toward blue when going from the
@@ -275,6 +319,21 @@
         Oblateness is modeled as far as shape but does not affect
         which way is considered "up".
       </li>
+	  <li>
+		Except for Earth and synchronous moons, current rotation of a
+		planet will not correspond to how the planet is actually
+		rotated.
+	  </li>
+	  <li>
+		The Planetarium does not model the precession of the rotational
+		axes of any bodies.
+	  </li>
+	  <li>
+		Chaotic behavior of orbits of moons &ndash; mutual
+		perturbation of nearby moons, swapping of orbits by Janus and
+		Epimetheus &ndash; are not modeled by the Planetarium.  Alas
+		for the imperfections of the sublunary world!
+	  </li>
     </ul>
 
 
