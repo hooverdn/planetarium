@@ -16168,3 +16168,7 @@ handled, since we want only one version for those.
 July 2/21
 
 Aux buttons for number inputs.
+
+
+Do I have celestial pole right for moons and how do I calculate it?
+I think the ones we have are for tilt 0 and are pole of the orbit.

@@ -1259,6 +1259,7 @@ const textures = {
 	},
 	'Io': {
 		path: 'images/usgs/IoColor.jpg', // USGS
+		//path: 'images/usgs/io_usgs.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
