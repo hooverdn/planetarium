@@ -50,7 +50,8 @@ fs.mkdirs( destDir, function ( err ) {
 			'saturnringcolor.jpg', 'saturnringpattern.gif',
 			'Backlit_Saturn_Ring_Section2.jpg',
 			'uranusmap.jpg',
-			'uranusringcolour1.jpg', 'uranusringtrans1.gif',
+			'uranusringcolour.jpg', 'uranusringcolour1.jpg',
+			'uranusringtrans1.gif',
 			'uranus-rings-fwd.png',
 			'neptunemap.jpg', 'canismajor.png',
 			'dogtooth-55-50.png'
@@ -58,12 +59,14 @@ fs.mkdirs( destDir, function ( err ) {
 		'3d/planetarium/images/usgs': [
 			'venuscyl4.jpg', 'moonmap1.jpg',
 			'phoboscyl1a.jpg', 'deimoscyl2a.jpg',
-			'IoColor.jpg', 'ganymedecyl2.jpg', 'europacyl2.jpg', 'callistocyl2.jpg',
+			'amalthea.jpg', 'IoColor.jpg', 'ganymedecyl2.jpg', 'europacyl2.jpg', 'callistocyl2.jpg',
+			'prometh2a.jpg', 'Pandora-PIA07632-color.jpg', 'janus.jpg',
 			'titancyl-yellow.jpg', 'rhea_PIA12803.jpg', 'dione-PIA12814.jpg',
-			'tethyscyl1.jpg', 'iapetuscyl2.jpg', 'enceladuscyl2.jpg',
+			'PIA18435-jplNASA-color-enceladus-1536.jpg',
+			'16126_PIA18439-nasa-tethys.jpg', '16123_PIA18436-nasa-iapetus.jpg',
 			'mirandacyl1a.jpg', 'arielcyl1a.jpg', 'umbrielcyl1a.jpg',
 			'titaniacyl1a.jpg', 'oberoncyl1a.jpg',
-			'tritoncyl1b.jpg', 'grey.jpg', 'prometh2a.jpg',
+			'tritoncyl1b.jpg', 'proteuscyl1a.jpg', 'grey.jpg',
 			'Pandora-PIA07632-color.jpg', 'mimascyl1.jpg',
 		],
 	};
