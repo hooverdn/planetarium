@@ -600,9 +600,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <div style="display: inline-block; background-color: #38307f;">
 		  		<input type="button" id="datetime-month-down"
 					   class="optionnonblock"
-					   style="margin-right: 0; padding: 0;"
+					   style="margin-right: 0; padding: 0; color: #cf0;"
 					   value="&#x25bc;" tabindex="1">
-				<select class="cpselect-square" id="datetime-month"
+				<select class="cpselect-square" id="datetime-month" style="color: #cf0;"
 						title="Month" tabindex="1">
 				  <option value="1">Jan
 				  <option value="2">Feb
@@ -618,7 +618,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <option value="12">Dec
 				</select>
 		  		<input type="button" id="datetime-month-up" class="optionnonblock"
-					   style="margin-left: 0; padding: 0;"
+					   style="margin-left: 0; padding: 0; color: $cf0;"
 					   value="&#x25b2;" tabindex="1">
 				</div>
 			  &nbsp;
@@ -839,6 +839,77 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
 </td>
 <td style="padding: 0px; margin: 0px; width: auto; height: 100%;">
+  <div id="os-time" class="onscreen_controls bottom_right">
+
+	<table>
+	  <tr>
+		<td>
+		  <input type="button" id="os-year-up"
+					   style="width: 2.8em; text-align: center;"
+					   value="&#x25b2;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-month-up"
+				 style="width: 2em;"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-date-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  &nbsp;
+		</td><td>
+		  <input type="button" id="os-hours-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-minutes-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	  <tr>
+		<td>
+		  <input type="text" id="os-year" style="width: 2.8em; text-align: center;" title="Year">
+		</td><td>
+		  <input type="text" id="os-month" style="width: 2em;" title="Month">
+		</td><td>
+		  <input type="text" id="os-date" class="d1" title="Day of Month">
+		</td><td>
+		  &nbsp;
+		</td><td>
+		  <input type="text" id="os-hours" class="d1" title="Hour (0-23)">
+		</td><td>
+		  :
+		</td><td>
+		  <input type="text" id="os-minutes" class="d1" title="Minute">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	  <tr>
+		<td style="text-align: center;">
+		  <input type="button" id="os-year-down"
+				 style="width: 2.8em; text-align: center;"
+					   value="&#x25bc;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-month-down"
+				 style="width: 2em; text-align: center;"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-date-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  &nbsp;
+		</td><td>
+		  <input type="button" id="os-hours-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-minutes-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	</table>
+  </div>
 		<!-- Div which will hold the renderer output -->
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none; position: relative; outline: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"

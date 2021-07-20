@@ -477,22 +477,22 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'datetime-month', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-month-down',
 						 'mousedown',
-						 HC.startDecrementMonth );
+						 HC.startDecrementDateTime );
 		addListenerById( 'datetime-month-down',
 						 'mouseup',
-						 HC.stopDecrementMonth );
+						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-down',
 						 'mouseout',
-						 HC.stopDecrementMonth );
+						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mousedown',
-						 HC.startIncrementMonth );
+						 HC.startIncrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mouseup',
-						 HC.stopIncrementMonth );
+						 HC.stopIncrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mouseout',
-						 HC.stopIncrementMonth );
+						 HC.stopIncrementDateTime );
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', input, HC.changeTimeNumber );
@@ -674,16 +674,34 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// document.getElementById( 'os-look-down' )
 		// 	.addEventListener( 'click', HC.lookDown, { passive: false } );
 
-		// addListenerById( 'os-year', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-month', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-date', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-hours', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-minutes', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-year', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-month', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-date', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-hours', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-minutes', 'input', HC.changeTimeNumber );
+		function addTimeTouchListener( unit ) {
+
+			addListenerById( 'os-' + unit + '-down',
+							 'touchstart',
+							 HC.startDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'touchend',
+							 HC.stopDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'touchcancel',
+							 HC.stopDecrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchstart',
+							 HC.startIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchend',
+							 HC.stopIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchcancel',
+							 HC.stopIncrementDateTime );
+
+		}
+
+		addTimeTouchListener( 'year' );
+		addTimeTouchListener( 'month' );
+		addTimeTouchListener( 'date' );
+		addTimeTouchListener( 'hours' );
+		addTimeTouchListener( 'minutes' );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the

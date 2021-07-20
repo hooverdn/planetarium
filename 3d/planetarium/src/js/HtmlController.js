@@ -27,7 +27,22 @@ import Utils from './Utils.js';
 import { MOUSE } from '../../js/three.js/three.module.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
-let monthInterval = undefined;
+let dateTimeInterval = undefined;
+
+function getTimeUnit( ev ) {
+
+	let id = ev.target.id;
+
+	if ( id.indexOf( 'year' ) >= 0 ) return 'year';
+	if ( id.indexOf( 'month' ) >= 0 ) return 'month';
+	if ( id.indexOf( 'date' ) >= 0 ) return 'date';
+	if ( id.indexOf( 'hours' ) >= 0 ) return 'hours';
+	if ( id.indexOf( 'minutes' >= 0 ) ) return 'minutes';
+	if ( id.indexOf( 'seconds' >= 0 ) ) return 'seconds';
+	return undefined;
+
+}
+
 
 class HtmlController {
 
@@ -511,61 +526,64 @@ class HtmlController {
 
 	}
 
-	static changeMonth( ch ) {
+	static changeDateTime( unit, ch ) {
 
-		let month = parseInt( document.getElementById( 'datetime-month' ).value );
+		let val = parseInt( document.getElementById( 'datetime-' + unit ).value );
 
-		API.changeTimeComponent( 'month', month + ch );
+		API.changeTimeComponent( unit, val + ch );
 
 	}
 
-	static startIncrementMonth( ev ) {
+	static startIncrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
+		let unit = getTimeUnit( ev );
 
-		HtmlController.changeMonth( 1 );
+		HtmlController.changeDateTime( unit, 1 );
 
-		monthInterval = window.setInterval( function () {
+		dateTimeInterval = window.setInterval( function () {
 
-			HtmlController.changeMonth( 1 );
+			HtmlController.changeDateTime( unit, 1 );
 
 		}, 150 );
 
 	}
 
-	static startDecrementMonth( ev ) {
+	static startDecrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
+		let unit = getTimeUnit( ev );
 
-		HtmlController.changeMonth( - 1 );
+		HtmlController.changeDateTime( unit, - 1 );
 
-		monthInterval = window.setInterval( function () {
+		dateTimeInterval = window.setInterval( function () {
 
-			HtmlController.changeMonth( - 1 );
+			HtmlController.changeDateTime( unit, - 1 );
 
 		}, 150 );
 
 	}
 
-	static stopIncrementMonth( ev ) {
+	static stopIncrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
+		ev.target.blur();
 
-		window.clearInterval( monthInterval );
-		monthInterval = undefined;
+		window.clearInterval( dateTimeInterval );
+		dateTimeInterval = undefined;
 
 	}
 
-	static stopDecrementMonth( ev ) {
+	static stopDecrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
 
-		window.clearInterval( monthInterval );
-		monthInterval = undefined;
+		window.clearInterval( dateTimeInterval );
+		dateTimeInterval = undefined;
 
 	}
 

@@ -34,6 +34,9 @@ const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 const decimalsToWidth = { 0: '3.2em', 1: '4em', 2: '4em', 3: '4.6em', 4: '5.2em' };
 const datetime = new Date();
 
+const monthNames = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+					 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ];
+
 const blanks = [ '', '\u00a0', '\u00a0\u00a0', '\u00a0\u00a0\u00a0', '\u00a0\u00a0\u00a0\u00a0' ];
 
 // Table of visibility of moons.  Planets not in the table are always
@@ -907,7 +910,7 @@ class HtmlView {
 				1
 			);
 			document.getElementById( 'datetime-year' ).value = year;
-			//document.getElementById( 'os-year' ).value = year;
+			document.getElementById( 'os-year' ).value = year;
 
 			// let month = '' + Thizz.intToString(
 			// 	local_time
@@ -915,12 +918,12 @@ class HtmlView {
 			// 		: datetime.getUTCMonth() + 1,
 			// 	2
 			// );
-			let month = '' +
-				( local_time
-				  ? datetime.getMonth() + 1
-				  : datetime.getUTCMonth() + 1 );
-			document.getElementById( 'datetime-month' ).value = month;
-			//document.getElementById( 'os-month' ).value = month;
+			let month =
+				local_time
+					? datetime.getMonth()
+					: datetime.getUTCMonth();
+			document.getElementById( 'datetime-month' ).value = '' + ( month + 1 );
+			document.getElementById( 'os-month' ).value = monthNames[ month ];
 
 			let date = Thizz.intToString(
 				local_time
@@ -929,7 +932,7 @@ class HtmlView {
 				2
 			);
 			document.getElementById( 'datetime-date' ).value = date;
-			//document.getElementById( 'os-date' ).value = date;
+			document.getElementById( 'os-date' ).value = date;
 
 			let hours = Thizz.intToString(
 				local_time
@@ -937,7 +940,7 @@ class HtmlView {
 					: datetime.getUTCHours(),
 				2 );
 			document.getElementById( 'datetime-hours' ).value = hours;
-			//document.getElementById( 'os-hours' ).value = hours;
+			document.getElementById( 'os-hours' ).value = hours;
 
 			let minutes = Thizz.intToString(
 				local_time
@@ -945,7 +948,7 @@ class HtmlView {
 					: datetime.getUTCMinutes(),
 				2 );
 			document.getElementById( 'datetime-minutes' ).value = minutes;
-			//document.getElementById( 'os-minutes' ).value = minutes;
+			document.getElementById( 'os-minutes' ).value = minutes;
 
 			// Seconds or millis can't differ between timezones.
 			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );

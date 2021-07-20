@@ -211,6 +211,22 @@ input[type="number"]:hover,
 	margin: 1% 5%;
 }
 
+input.d1 {
+    width: 1.6em;
+    text-align: center;
+}
+input[type="text"].d2 {
+    width: 2.2em;
+    text-align: right;
+}
+input.d3 {
+    width: 2.6em;
+    text-align: right;
+}
+input.d4 {
+    width: 3.2em;
+    text-align: right;
+}
 input[type="number"].d2 {
     width: 2.2em;
     text-align: right;
@@ -350,6 +366,62 @@ input[type=range]::-ms-thumb {
 	background-color: rgba(64,64,255);
 }
 
+.onscreen_controls {
+	color: #cf0;
+	background-color: rgba(0,0,0,0);
+	font-size: 28px;
+    z-index: 500;
+	height: auto;
+	position: absolute;
+	width: auto;
+	//display: none;
+}
+
+.onscreen_controls table {
+	border-spacing: 0px;
+}
+
+.onscreen_controls table td input {
+	display: block;
+	margin: auto;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	padding-left: auto;
+	padding-right: auto;
+}
+
+.onscreen_controls2 {
+	color: #777;
+	background-color: rgba(0,0,0);
+	font-size: 24px;
+    z-index: 500;
+	//height: auto;
+	position: absolute;
+	//width: auto;
+	//display: none;
+}
+
+.onscreen_controls input {
+	font-size: 24px;
+	color: #8ff;
+	background-color: transparent;
+	border: 0px solid #777;
+	margin: 0px;
+}
+.onscreen_controls input[type=number]:hover {
+	color: #aaa;
+	background-color: rgba(64,64,64);
+}
+.onscreen_controls input[type=number]:active {
+	color: #aaa;
+	background-color: #7f5050;
+}
+
+//.onscreen_controls input[type=button]:active {
+//	color: #ccc;
+//	background-color: #255;
+//}
+
 .top_left {
 	left: 0.4ex;
 	top: 0.2ex;
@@ -362,6 +434,12 @@ input[type=range]::-ms-thumb {
 	padding: 0 0 .5ex .5em;
 }
 
+.bottom_center {
+	left: auto;
+	right: auto;
+	bottom: 0.2ex;
+	padding: .5ex .5em 0 0;
+}
 .bottom_left {
 	left: 0.4ex;
 	bottom: 0.2ex;
@@ -392,7 +470,7 @@ input[type=range]::-ms-thumb {
   padding-left: 35px;
   margin-bottom: 12px;
   cursor: pointer;
-  //font-size: 22px;
+  font-size: 24px;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -413,8 +491,8 @@ input[type=range]::-ms-thumb {
   position: absolute;
   top: 0;
   left: 0;
-  height: 25px;
-  width: 25px;
+  height: 1em;
+  width: 1em;
   background-color: #eee;
 }
 
