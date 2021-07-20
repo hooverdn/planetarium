@@ -680,19 +680,38 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 							 'touchstart',
 							 HC.startDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
+							 'mousedown',
+							 HC.startDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
 							 'touchend',
 							 HC.stopDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
 							 'touchcancel',
 							 HC.stopDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'mouseup',
+							 HC.stopDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'mouseout',
+							 HC.stopDecrementDateTime );
+
 			addListenerById( 'os-' + unit + '-up',
 							 'touchstart',
+							 HC.startIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'mousedown',
 							 HC.startIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchend',
 							 HC.stopIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchcancel',
+							 HC.stopIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'mouseup',
+							 HC.stopIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'mouseout',
 							 HC.stopIncrementDateTime );
 
 		}
@@ -702,6 +721,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addTimeTouchListener( 'date' );
 		addTimeTouchListener( 'hours' );
 		addTimeTouchListener( 'minutes' );
+		addTimeTouchListener( 'seconds' );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the

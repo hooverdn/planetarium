@@ -381,13 +381,15 @@ input[type=range]::-ms-thumb {
 	border-spacing: 0px;
 }
 
-.onscreen_controls table td input {
-	display: block;
-	margin: auto;
+.onscreen_controls table td {
 	padding-top: 0px;
 	padding-bottom: 0px;
 	padding-left: auto;
 	padding-right: auto;
+	font-size: 24px;
+	text-align: center;
+	color: #8ff;
+
 }
 
 .onscreen_controls2 {
@@ -402,6 +404,8 @@ input[type=range]::-ms-thumb {
 }
 
 .onscreen_controls input {
+	display: block;
+	margin: auto;
 	font-size: 24px;
 	color: #8ff;
 	background-color: transparent;

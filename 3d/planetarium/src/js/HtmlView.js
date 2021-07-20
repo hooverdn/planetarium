@@ -910,7 +910,7 @@ class HtmlView {
 				1
 			);
 			document.getElementById( 'datetime-year' ).value = year;
-			document.getElementById( 'os-year' ).value = year;
+			document.getElementById( 'os-year' ).innerHTML = year;
 
 			// let month = '' + Thizz.intToString(
 			// 	local_time
@@ -923,7 +923,7 @@ class HtmlView {
 					? datetime.getMonth()
 					: datetime.getUTCMonth();
 			document.getElementById( 'datetime-month' ).value = '' + ( month + 1 );
-			document.getElementById( 'os-month' ).value = monthNames[ month ];
+			document.getElementById( 'os-month' ).innerHTML = monthNames[ month ];
 
 			let date = Thizz.intToString(
 				local_time
@@ -932,7 +932,7 @@ class HtmlView {
 				2
 			);
 			document.getElementById( 'datetime-date' ).value = date;
-			document.getElementById( 'os-date' ).value = date;
+			document.getElementById( 'os-date' ).innerHTML = date;
 
 			let hours = Thizz.intToString(
 				local_time
@@ -940,7 +940,7 @@ class HtmlView {
 					: datetime.getUTCHours(),
 				2 );
 			document.getElementById( 'datetime-hours' ).value = hours;
-			document.getElementById( 'os-hours' ).value = hours;
+			document.getElementById( 'os-hours' ).innerHTML = hours;
 
 			let minutes = Thizz.intToString(
 				local_time
@@ -948,11 +948,12 @@ class HtmlView {
 					: datetime.getUTCMinutes(),
 				2 );
 			document.getElementById( 'datetime-minutes' ).value = minutes;
-			document.getElementById( 'os-minutes' ).value = minutes;
+			document.getElementById( 'os-minutes' ).innerHTML = minutes;
 
 			// Seconds or millis can't differ between timezones.
 			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
 			document.getElementById( 'datetime-seconds' ).value = seconds;
+			document.getElementById( 'os-seconds' ).innerHTML = seconds;
 
 			document.getElementById( 'toggle-clock' ).value =
 				API.isTimeStopped() ? 'Clock Stopped' : 'Clock Runnimg';

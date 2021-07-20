@@ -28,6 +28,7 @@ import { MOUSE } from '../../js/three.js/three.module.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
+let dateTimeTimeout = undefined;
 
 function getTimeUnit( ev ) {
 
@@ -37,8 +38,8 @@ function getTimeUnit( ev ) {
 	if ( id.indexOf( 'month' ) >= 0 ) return 'month';
 	if ( id.indexOf( 'date' ) >= 0 ) return 'date';
 	if ( id.indexOf( 'hours' ) >= 0 ) return 'hours';
-	if ( id.indexOf( 'minutes' >= 0 ) ) return 'minutes';
-	if ( id.indexOf( 'seconds' >= 0 ) ) return 'seconds';
+	if ( id.indexOf( 'minutes' ) >= 0 ) return 'minutes';
+	if ( id.indexOf( 'seconds' ) >= 0 ) return 'seconds';
 	return undefined;
 
 }
@@ -542,9 +543,19 @@ class HtmlController {
 
 		HtmlController.changeDateTime( unit, 1 );
 
-		dateTimeInterval = window.setInterval( function () {
+		dateTimeTimeout = window.setTimeout( function () {
 
-			HtmlController.changeDateTime( unit, 1 );
+			if ( dateTimeTimeout ) {
+
+				dateTimeTimeout = undefined;
+
+				dateTimeInterval = window.setInterval( function () {
+
+					HtmlController.changeDateTime( unit, 1 );
+
+				}, 100 );
+
+			}
 
 		}, 150 );
 
@@ -558,9 +569,17 @@ class HtmlController {
 
 		HtmlController.changeDateTime( unit, - 1 );
 
-		dateTimeInterval = window.setInterval( function () {
+		dateTimeTimeout = window.setTimeout( function () {
 
-			HtmlController.changeDateTime( unit, - 1 );
+			if ( dateTimeTimeout ) {
+
+				dateTimeInterval = window.setInterval( function () {
+
+					HtmlController.changeDateTime( unit, - 1 );
+
+				}, 100 );
+
+			}
 
 		}, 150 );
 
@@ -572,18 +591,16 @@ class HtmlController {
 		ev.stopPropagation();
 		ev.target.blur();
 
-		window.clearInterval( dateTimeInterval );
+		if ( dateTimeTimeout !== undefined ) window.clearTimeout( dateTimeTimeout );
+		if ( dateTimeInterval !== undefined ) window.clearInterval( dateTimeInterval );
+		dateTimeTimeout = undefined;
 		dateTimeInterval = undefined;
 
 	}
 
 	static stopDecrementDateTime( ev ) {
 
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		window.clearInterval( dateTimeInterval );
-		dateTimeInterval = undefined;
+		HtmlController.stopIncrementDateTime( ev );
 
 	}
 
