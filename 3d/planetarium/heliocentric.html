@@ -844,6 +844,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	<table>
 	  <tr>
 		<td>
+		</td><td>
 		  <input type="button" id="os-year-up"
 					   style="width: 2.8em; text-align: center;"
 					   value="&#x25b2;" tabindex="1">
@@ -871,7 +872,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  &nbsp;
 	  </td></tr>
 	  <tr>
-		<td id="os-year" style="width: 2.8em; text-align: center;" title="Year">
+		<td>
+		  <input type="button" id="os-floating" style="width: 4em;"
+				 value="Fixed" tabindex="1"
+				 title="Whether location rotates with planet (fixed) or not (floating).">
+		</td><td id="os-year" style="width: 2.8em; text-align: center;" title="Year">
 		</td><td id="os-month" style="width: 2em;" title="Month">
 		</td><td id="os-date" class="d1" title="Day of Month">
 		</td><td>
@@ -887,7 +892,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  &nbsp;
 	  </td></tr>
 	  <tr>
-		<td style="text-align: center;">
+		<td>
+		</td><td>
 		  <input type="button" id="os-year-down"
 				 style="width: 2.8em; text-align: center;"
 					   value="&#x25bc;" tabindex="1">

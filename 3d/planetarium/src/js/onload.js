@@ -86,11 +86,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	// }
 
-	// function blurTarget( ev ) {
+	function blurTarget( ev ) {
 
-	// 	ev.target.blur();
+		ev.target.blur();
 
-	// }
+	}
 
 	function setupControlPanelDrag() {
 
@@ -253,7 +253,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		setupControlPanelDrag();
 
-		if ( localStorage.getItem( 'masterMode' ) ) {
+		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			document.getElementById( 'reload' ).style.display = '';
 			addListenerById( 'reload', 'click', function () {
@@ -657,14 +657,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
 
-		// let floatFixed = document.getElementById( 'os-float' );
-		// floatFixed.style.width = '4em';
-		// floatFixed.addEventListener(
-		// 	'click',
-		// 	HC.toggleFloat, { passive: false }
-		// );
-		document.getElementById( 'floating' )
-			.addEventListener( 'click', HC.toggleFloat, { passive: false } );
+		addListenerById( 'os-floating', 'click', HC.toggleFloat );
+		addListenerById( 'floating', 'click', HC.toggleFloat );
+		addListenerById( 'os-floating', 'mouseout', blurTarget );
 
 		// document.getElementById( 'os-lines' )
 		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );
@@ -684,16 +679,28 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 							 HC.startDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
 							 'touchend',
-							 HC.stopDecrementDateTime );
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-down',
 							 'touchcancel',
-							 HC.stopDecrementDateTime );
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-down',
 							 'mouseup',
 							 HC.stopDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
 							 'mouseout',
-							 HC.stopDecrementDateTime );
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 
 			addListenerById( 'os-' + unit + '-up',
 							 'touchstart',
@@ -703,16 +710,28 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 							 HC.startIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchend',
-							 HC.stopIncrementDateTime );
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchcancel',
-							 HC.stopIncrementDateTime );
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-up',
 							 'mouseup',
 							 HC.stopIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
 							 'mouseout',
-							 HC.stopIncrementDateTime );
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 
 		}
 

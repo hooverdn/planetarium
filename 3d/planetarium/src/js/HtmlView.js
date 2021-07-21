@@ -503,6 +503,8 @@ class HtmlView {
 		case 'floating':
 			document.getElementById( 'floating' ).value =
 				value ? 'Float' : 'Fixed';
+			document.getElementById( 'os-floating' ).value =
+				value ? 'Float' : 'Fixed';
 			break;
 
 		case 'lines':

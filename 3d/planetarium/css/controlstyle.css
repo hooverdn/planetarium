@@ -388,8 +388,7 @@ input[type=range]::-ms-thumb {
 	padding-right: auto;
 	font-size: 24px;
 	text-align: center;
-	color: #8ff;
-
+	color: hsl(120, 100%, 59%);
 }
 
 .onscreen_controls2 {
@@ -407,23 +406,26 @@ input[type=range]::-ms-thumb {
 	display: block;
 	margin: auto;
 	font-size: 24px;
-	color: #8ff;
+	color: hsl(120, 100%, 59%);
 	background-color: transparent;
 	border: 0px solid #777;
 	margin: 0px;
 }
-.onscreen_controls input[type=number]:hover {
-	color: #aaa;
-	background-color: rgba(64,64,64);
-}
-.onscreen_controls input[type=number]:active {
-	color: #aaa;
-	background-color: #7f5050;
+.onscreen_controls input[type=button]:hover {
+	background-color: hsl(120, 30%, 25%);
+	color: hsl(120, 100%, 80%);
+	//border: 1px solid #6ac;
 }
 
-//.onscreen_controls input[type=button]:active {
-//	color: #ccc;
-//	background-color: #255;
+input[type=button]:focus {
+	background-color: hsl(120, 30%, 25%);
+}
+.onscreen_controls input[type=button]:active {
+	background-color: hsl(120, 30%, 25%);
+}
+
+//.onscreen_controls input[type=button] {
+//	border: 1px solid #48a;
 //}
 
 .top_left {

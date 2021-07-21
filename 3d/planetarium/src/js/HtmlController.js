@@ -589,7 +589,6 @@ class HtmlController {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		ev.target.blur();
 
 		if ( dateTimeTimeout !== undefined ) window.clearTimeout( dateTimeTimeout );
 		if ( dateTimeInterval !== undefined ) window.clearInterval( dateTimeInterval );
