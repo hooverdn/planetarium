@@ -437,6 +437,8 @@ class DecoratedPlanet {
 	 */
 	getDataString( unixtime, fromPosition, refPlanet ) {
 
+		if ( unixtime === undefined ) unixtime = time.getTime();
+
 		// home planet
 		if ( this === DecoratedPlanet.homePlanet &&
 			 ssettings.get( 'location', 'altitude' ) < 1.5 ) {
@@ -1505,20 +1507,36 @@ const textures = {
 	},
 };
 
+DecoratedPlanet.getParentPlanet = function ( planet ) {
+
+	return planet === undefined ? undefined :
+		( planet.name === 'Moon' ? planets.earth :
+		  planets[ planet.planet.planet ] );
+
+};
+
+DecoratedPlanet.getVectorToParent = function ( planet, vtrToParent ) {
+
+	const parentPlanet = DecoratedPlanet.getParentPlanet( planet );
+
+	if ( ! parentPlanet ) return undefined;
+
+	// need versions of the following that have a time
+	parentPlanet.getWorldPosition( vtrToParent );
+	planet.posGroup.updateWorldMatrix( true );
+	planet.posGroup.worldToLocal( vtrToParent );
+
+	return vtrToParent;
+
+};
+
 DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 	const vtrToParent = new Vector3();
 
 	return function ( /* unixtime */ ) {
 
-		// HACK: if this planet doesn't have a parent, it must be the Moon.
-		const parentPlanet =
-			  this.planet.planet ? planets[ this.planet.planet ] : planets.earth;
-
-		// need versions of the following that have a time
-		parentPlanet.getWorldPosition( vtrToParent );
-		this.posGroup.updateWorldMatrix( true );
-		this.posGroup.worldToLocal( vtrToParent );
+		DecoratedPlanet.getVectorToParent( this, vtrToParent );
 
 		// project on equatorial plane; must be near it, so this won't yield a 0 vector
 		vtrToParent.y = 0;
@@ -1648,6 +1666,25 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 }();
 
+DecoratedPlanet.prototype.getSpherical = function () {
+
+	const tmp = new Vector3();
+
+	return function ( unixtime, fromPosition, sph, refPlanet ) {
+
+		this.updatePositionAndRotation( unixtime );
+		getPositionInSolarSystem( this.mesh, tmp );
+		tmp.sub( fromPosition );
+		tmp.applyQuaternion( refPlanet.poleQ );
+
+		sph.setFromVector3( tmp );
+
+		return sph;
+
+	};
+
+}();
+
 /**
  *  Return RA, declination, and distance of this planet relative
  *  to <code>fromPosition</code>, returning them as fields of out.
@@ -1657,18 +1694,13 @@ DecoratedPlanet.prototype.updatePosition = function () {
  */
 DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
-	const tmp = new Vector3();
 	const sph = new Spherical();
+
 	return function ( unixtime, fromPosition, out, refPlanet ) {
 
 		out = out || raDeclDist;
 
-		this.updatePositionAndRotation( unixtime );
-		getPositionInSolarSystem( this.mesh, tmp );
-		tmp.sub( fromPosition );
-		tmp.applyQuaternion( refPlanet.poleQ );
-
-		sph.setFromVector3( tmp );
+		this.getSpherical( unixtime, fromPosition, sph, refPlanet );
 		Utils.sphericalToAstro( sph, refPlanet.findLocalRAAN(), out );
 
 		return out;
