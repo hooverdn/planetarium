@@ -413,17 +413,33 @@ input[type=range]::-ms-thumb {
 }
 .onscreen_controls input[type=button]:hover {
 	background-color: hsl(120, 30%, 25%);
-	color: hsl(120, 100%, 80%);
+	color: hsl(120, 100%, 59%);
 	//border: 1px solid #6ac;
 }
 
-input[type=button]:focus {
+.onscreen_controls input[type=button]:focus {
 	background-color: hsl(120, 30%, 25%);
 }
 .onscreen_controls input[type=button]:active {
 	background-color: hsl(120, 30%, 25%);
 }
 
+#os-floating {
+	margin: 0px 1em;
+	width: 3.5em;
+	color: hsl(60, 100%, 59%);
+	background-color: transparent;
+	border: 1px solid hsl(60, 100%, 59%);
+}
+
+#os-floating:focus {
+	background-color: hsl(60, 30%, 25%);
+}
+#os-floating:hover {
+	background-color: hsl(60, 30%, 25%);
+}#os-floating:active {
+	background-color: hsl(60, 30%, 25%);
+}
 //.onscreen_controls input[type=button] {
 //	border: 1px solid #48a;
 //}
@@ -466,7 +482,6 @@ input[type=button]:focus {
 	color: #aaa;
 	background-color: #7f5050;
 }
-
 
 /* Custom checkbox from W3Schools */
  /* Customize the label (the container) */
