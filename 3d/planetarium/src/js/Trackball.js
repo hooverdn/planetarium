@@ -38,7 +38,9 @@ import DecoratedPlanet from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
 import Annotation from './Annotation.js';
-
+import Utils from './Utils.js';
+const vtrToParent = new Vector3();
+const cameraDir = new Vector3();
 
 class Trackball {
 
@@ -61,7 +63,7 @@ class Trackball {
 				} )
 			);
 
-		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
+		const pointerGeometry = new CircleBufferGeometry( 8, 16 );
 		this.northPointer = new Mesh(
 			pointerGeometry,
 			new MeshBasicMaterial( {
@@ -84,6 +86,16 @@ class Trackball {
 				color: 0x003f3f,
 			} )
 		);
+		this.parentPointer = new Mesh(
+			pointerGeometry, new MeshBasicMaterial( {
+				color: 0xff00ff,
+			} )
+		);
+		this.awayPointer = new Mesh(
+			pointerGeometry, new MeshBasicMaterial( {
+				color: 0x3f003f,
+			} )
+		);
 		this.group = new Group();
 		this.group.add( this.trackball );
 
@@ -103,6 +115,16 @@ class Trackball {
 		this.zenithPointer.rotation.x += Math.PI / 2;
 		this.planetPointerGroup.position.set( 0, 0, 0 );
 
+		this.parentPointerGroup = new Group();
+		this.parentPointerGroup.add( this.parentPointer );
+		this.parentPointerGroup.add( this.awayPointer );
+		this.parentPointer.position.set( 0, 50.1, 0 );
+		this.awayPointer.position.set( 0, - 50.1, 0 );
+		this.parentPointer.rotation.x -= Math.PI / 2;
+		this.awayPointer.rotation.x += Math.PI / 2;
+		this.parentPointerGroup.position.set( 0, 0, 0 );
+
+
 		this.camera = new OrthographicCamera(
 			- 60, 60,
 			60, - 60,
@@ -112,6 +134,7 @@ class Trackball {
 		this.scene.add( this.camera );
 		this.scene.add( this.group );
 		this.scene.add( this.planetPointerGroup );
+		this.scene.add( this.parentPointerGroup );
 		this.group.position.set( 0, 0, 0 );
 		this.camera.lookAt( this.group.position );
 		this.camera.rotation.z = Math.PI / 2;
@@ -121,6 +144,7 @@ class Trackball {
 
 			self.positionNorthPointer();
 			self.positionPlanetPointer();
+			self.positionParentPointer();
 
 		} );
 
@@ -158,9 +182,41 @@ class Trackball {
 			this.planetPointerGroup.rotation.reorder( 'YXZ' );
 			this.planetPointerGroup.rotation.z = 0;
 			this.planetPointerGroup.rotation.x =
-				3 * Math.PI / 2 - ssettings.get( 'view', 'elevation' ) * Math.PI / 180;
+				- Math.PI / 2 - ssettings.get( 'view', 'elevation' ) * Math.PI / 180;
 			this.planetPointerGroup.rotation.y =
 				- Math.PI / 2 - ssettings.get( 'view', 'roll' ) * Math.PI / 180;
+
+		}
+
+	}
+
+	positionParentPointer() {
+
+		const parentPlanet = DecoratedPlanet.getParentPlanet( DecoratedPlanet.homePlanet );
+
+		if ( parentPlanet ) {
+
+			this.scene.add( this.parentPointerGroup );
+
+			parentPlanet.updateWorldMatrix( true );
+			parentPlanet.getWorldPosition( vtrToParent );
+			viewer.camera.updateWorldMatrix( true );
+			viewer.camera.worldToLocal( vtrToParent );
+			vtrToParent.normalize();
+
+			cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
+
+			this.parentPointerGroup.rotation.reorder( 'YXZ' );
+			this.parentPointerGroup.rotation.z = 0;
+
+			this.parentPointerGroup.rotation.x = cameraDir.angleTo( vtrToParent );
+			this.parentPointerGroup.rotation.y =
+				Math.PI +
+				Math.atan2( vtrToParent.dot( Utils.yaxis ), vtrToParent.dot( Utils.xaxis ) );
+
+		} else {
+
+			this.scene.remove( this.parentPointerGroup );
 
 		}
 
@@ -224,6 +280,7 @@ class Trackball {
 
 			self.positionNorthPointer();
 			self.positionPlanetPointer();
+			self.positionParentPointer();
 
 			// IE needs the parameter for remove to work.
 			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
@@ -321,6 +378,7 @@ class Trackball {
 
 			self.positionNorthPointer();
 			self.positionPlanetPointer();
+			self.positionParentPointer();
 
 			// IE needs the parameter for remove to work.
 			domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
