@@ -570,7 +570,8 @@ class HtmlView {
 			API.isSystemPlanet( planet ) ? '' : 'none';
 
 		document.getElementById( 'planet' ).value = planet;
-		//document.getElementById( 'os-planet' ).value = planet;
+		document.getElementById( 'os-planet' ).innerHTML =
+				API.getPlanetOrMoon( planet ).name;
 
 		Thizz.setPlanetOptionVisibility( planet );
 
