@@ -469,6 +469,7 @@ const planetInfo = {
 	},
 	barycenter: { // of solar system
 		pseudoplanet: true,
+		parent: 'sun',
 		name: 'Barycenter',
 		diamKM: 1391400,
 		polarRadius: 695700,
@@ -491,6 +492,7 @@ const planetInfo = {
 	},
 	moon: {
 		name: 'Moon',
+		parent: 'earth',
 		diamKM: 3474,
 		polarRadius: 1736.0,
 		eqRadius: 1738.1,
@@ -506,6 +508,7 @@ const planetInfo = {
 	'earth-moon': { // barycenter
 		pseudoplanet: true,
 		name: 'Earth-Moon',
+		parent: 'earth',
 		diamKM: 12756, // diameter in km
 		color: 0x6b7084, // color in hex; est. albedo 0.30
 		a_0: 1.00000261, a_dot: 0.00000562, // a
@@ -521,7 +524,7 @@ const planetInfo = {
 // https://ssd.jpl.nasa.gov/?sat_elem
 let moonInfo = {
 	phobos: {
-		planet: 'mars',
+		parent: 'mars',
 		name: 'Phobos',
 		diamKM: 10.2 * 2,
 		eqRadius1: 13.0,
@@ -540,7 +543,7 @@ let moonInfo = {
 		rotationAtEpoch: 270,
 	},
 	deimos: {
-		planet: 'mars',
+		parent: 'mars',
 		name: 'Deimos',
 		diamKM: 6.2 * 2,
 		eqRadius1: 7.8,
@@ -559,7 +562,7 @@ let moonInfo = {
 		rotationAtEpoch: 270, //- 19.41,
 	},
 	io: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Io',
 		diamKM: 1821.5 * 2,
 		color: 0xff0000,
@@ -575,7 +578,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	europa: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Europa',
 		diamKM: 1560.8 * 2,
 		color: 0x00ff00,
@@ -591,7 +594,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ganymede: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Ganymede',
 		diamKM: 2631.2 * 2,
 		color: 0x0000ff,
@@ -607,7 +610,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	callisto: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Callisto',
 		diamKM: 2410.3 * 2,
 		color: 0xffff00,
@@ -623,7 +626,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	amalthea: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Amalthea',
 		diamKM: 87 * 2,
 		color: 0xffff00,
@@ -640,7 +643,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	thebe: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Thebe',
 		diamKM: 50 * 2,
 		eqRadius1: 58,
@@ -660,7 +663,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	titan: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Titan',
 		diamKM: 2575 * 2,
 		color: 0x7f7f7f,
@@ -676,7 +679,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	rhea: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Rhea',
 		diamKM: 763 * 2,
 		eqRadius1: 765,
@@ -695,7 +698,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	tethys: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Tethys',
 		diamKM: 530 * 2,
 		eqRadius1: 538,
@@ -714,7 +717,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// dione: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Dione',
 	// 	diamKM: 561.5 * 2,
 	// 	eqRadius1: 563,
@@ -734,7 +737,7 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	iapetus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Iapetus',
 		diamKM: 734 * 2,
 		eqRadius: 746,
@@ -752,7 +755,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	enceladus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Enceladus',
 		diamKM: 252 * 2,
 		eqRadius1: 257,
@@ -771,7 +774,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// methone: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Methone',
 	// 	diamKM: 1.6 * 2,
 	// 	color: 0x7f7f7f,
@@ -787,7 +790,7 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	mimas: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Mimas',
 		diamKM: 197 * 2,
 		eqRadius1: 208,
@@ -806,7 +809,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// anthe: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Anthe',
 	// 	diamKM: 1 * 2,
 	// 	color: 0x7f7f7f,
@@ -822,7 +825,7 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	pallene: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pallene',
 		diamKM: 2.6 * 2,
 		eqRadius1: 2.9,
@@ -841,7 +844,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	atlas: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Atlas',
 		diamKM: 16 * 2,
 		eqRadius1: 20,
@@ -860,7 +863,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	daphnis: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Daphnis',
 		diamKM: 3.8 * 2,
 		eqRadius1: 4.3,
@@ -879,7 +882,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	pan: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pan',
 		diamKM: 14 * 2,
 		eqRadius1: 17,
@@ -899,7 +902,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	prometheus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Prometheus',
 		diamKM: 45 * 2,
 		eqRadius1: 68,
@@ -918,7 +921,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	pandora: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pandora',
 		diamKM: 42 * 2,
 		eqRadius1: 52,
@@ -937,7 +940,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	janus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Janus',
 		diamKM: 87 * 2,
 		eqRadius1: 102,
@@ -956,7 +959,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	epimetheus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Epimetheus',
 		diamKM: 58 * 2,
 		eqRadius1: 65,
@@ -975,7 +978,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	miranda: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Miranda',
 		diamKM: 235 * 2,
 		eqRadius1: 240,
@@ -994,7 +997,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ariel: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Ariel',
 		diamKM: 578 * 2,
 		eqRadius1: 581.1,
@@ -1013,7 +1016,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	umbriel: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Umbriel',
 		diamKM: 584.7 * 2,
 		color: 0x7f7f7f,
@@ -1029,7 +1032,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	titania: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Titania',
 		diamKM: 788.9 * 2,
 		color: 0x7f7f7f,
@@ -1045,7 +1048,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	oberon: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Oberon',
 		diamKM: 761.4 * 2,
 		color: 0x7f7f7f,
@@ -1061,7 +1064,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	cordelia: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Cordelia',
 		diamKM: 20 * 2,
 		color: 0x7f7f7f,
@@ -1077,7 +1080,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ophelia: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Ophelia',
 		diamKM: 21 * 2,
 		color: 0x7f7f7f,
@@ -1093,7 +1096,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	margaret: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Margaret',
 		diamKM: 10 * 2,
 		color: 0x7f7f7f,
@@ -1109,7 +1112,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	triton: {
-		planet: 'neptune',
+		parent: 'neptune',
 		name: 'Triton',
 		diamKM: 1353.4 * 2,
 		color: 0x7f7f7f,
@@ -1125,7 +1128,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	proteus: {
-		planet: 'neptune',
+		parent: 'neptune',
 		name: 'Proteus',
 		diamKM: 210 * 2,
 		eqRadius1: 220,
@@ -1145,7 +1148,7 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	larissa: {
-		planet: 'neptune',
+		parent: 'neptune',
 		name: 'Larissa',
 		diamKM: 100 * 2,
 		eqRadius1: 102,

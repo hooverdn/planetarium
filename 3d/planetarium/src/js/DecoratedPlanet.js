@@ -211,7 +211,7 @@ class DecoratedPlanet {
 		let parentPlanet =
 			homePlanet.parentPlanet ? homePlanet.parentPlanet : homePlanet;
 
-		return parentPlanet === this.parentPlanet || parentPlanet === this;
+		return parentPlanet === this._parentPlanet || parentPlanet === this;
 
 	}
 
@@ -1070,8 +1070,38 @@ class DecoratedPlanet {
 
 	setParentPlanet( planet ) {
 
-		this.parentPlanet = planet;
+		this._parentPlanet = planet;
 		this.setParent( planet.posGroup );
+
+	}
+
+	get parentPlanet() {
+
+		return ( this.name === 'Moon' ? planets.earth :
+				 planets[ this.planet.parent ] );
+
+	}
+
+	get moons() {
+
+		// don't fix "Moon is not Earth's moon" here - it makes moon
+		// disappear.
+		return this._moons;
+
+	}
+
+	getVectorToParent( vtrToParent ) {
+
+		const parentPlanet = this.parentPlanet;
+
+		if ( ! parentPlanet ) return undefined;
+
+		// need versions of the following that have a time
+		parentPlanet.getWorldPosition( vtrToParent );
+		this.posGroup.updateWorldMatrix( true );
+		this.posGroup.worldToLocal( vtrToParent );
+
+		return vtrToParent;
 
 	}
 
@@ -1507,36 +1537,13 @@ const textures = {
 	},
 };
 
-DecoratedPlanet.getParentPlanet = function ( planet ) {
-
-	return planet === undefined ? undefined :
-		( planet.name === 'Moon' ? planets.earth :
-		  planets[ planet.planet.planet ] );
-
-};
-
-DecoratedPlanet.getVectorToParent = function ( planet, vtrToParent ) {
-
-	const parentPlanet = DecoratedPlanet.getParentPlanet( planet );
-
-	if ( ! parentPlanet ) return undefined;
-
-	// need versions of the following that have a time
-	parentPlanet.getWorldPosition( vtrToParent );
-	planet.posGroup.updateWorldMatrix( true );
-	planet.posGroup.worldToLocal( vtrToParent );
-
-	return vtrToParent;
-
-};
-
 DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 	const vtrToParent = new Vector3();
 
 	return function ( /* unixtime */ ) {
 
-		DecoratedPlanet.getVectorToParent( this, vtrToParent );
+		this.getVectorToParent( vtrToParent );
 
 		// project on equatorial plane; must be near it, so this won't yield a 0 vector
 		vtrToParent.y = 0;
@@ -1715,7 +1722,7 @@ DecoratedPlanet.prototype.findAscendingNode = function () {
 	const tmp = new Vector3();
 	return function ( normal, node ) {
 
-		let polePlanet = this.parentPlanet || this;
+		let polePlanet = this._parentPlanet || this;
 		polePlanet.computeOrbitalPole( undefined, stmpRAAN );
 		normal = normal || this.northPole || stmpRAAN;
 		let axis = tmp.setFromSpherical( normal );
@@ -1919,11 +1926,11 @@ DecoratedPlanet.init = function ( parent ) {
 
 	}
 
-	planets.mars.moons = {
+	planets.mars._moons = {
 		phobos: moons.phobos,
 		deimos: moons.deimos,
 	};
-	planets.jupiter.moons = {
+	planets.jupiter._moons = {
 		thebe: moons.thebe,
 		amalthea: moons.amalthea,
 		io: moons.io,
@@ -1931,7 +1938,7 @@ DecoratedPlanet.init = function ( parent ) {
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
 	};
-	planets.saturn.moons = {
+	planets.saturn._moons = {
 		pan: moons.pan,
 		daphnis: moons.daphnis,
 		atlas: moons.atlas,
@@ -1950,7 +1957,7 @@ DecoratedPlanet.init = function ( parent ) {
 		titan: moons.titan,
 		iapetus: moons.iapetus,
 	};
-	planets.uranus.moons = {
+	planets.uranus._moons = {
 		cordelia: moons.cordelia,
 		ophelia: moons.ophelia,
 		miranda: moons.miranda,
@@ -1960,7 +1967,7 @@ DecoratedPlanet.init = function ( parent ) {
 		oberon: moons.oberon,
 		margaret: moons.margaret,
 	};
-	planets.neptune.moons = {
+	planets.neptune._moons = {
 		larissa: moons.larissa,
 		proteus: moons.proteus,
 		triton: moons.triton,

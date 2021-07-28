@@ -34,13 +34,24 @@ import {
 	SphereBufferGeometry,
 	Vector3,
 } from '../../js/three.js/three.module.js';
-import DecoratedPlanet from './DecoratedPlanet.js';
+import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
 import Annotation from './Annotation.js';
 import Utils from './Utils.js';
-const vtrToParent = new Vector3();
+const wPos = new Vector3();
 const cameraDir = new Vector3();
+
+const homePlanetColor = 0x00ffff;
+const homePlanetOppColor = 0x003f3f;
+
+const northPoleColor = 0xffff00;
+const southPoleColor = 0x3f3f00;
+
+const localColor = 0xff00ff;
+const localOppColor = 0x3f003f;
+
+
 
 class Trackball {
 
@@ -63,67 +74,58 @@ class Trackball {
 				} )
 			);
 
-		const pointerGeometry = new CircleBufferGeometry( 8, 16 );
-		this.northPointer = new Mesh(
-			pointerGeometry,
-			new MeshBasicMaterial( {
-				color: 0xffff00,
-			} )
-		);
-		this.southPointer = new Mesh(
-			pointerGeometry,
-			new MeshBasicMaterial( {
-				color: 0x3f3f00,
-			} )
-		);
-		this.planetPointer = new Mesh(
-			pointerGeometry, new MeshBasicMaterial( {
-				color: 0x00ffff,
-			} )
-		);
-		this.zenithPointer = new Mesh(
-			pointerGeometry, new MeshBasicMaterial( {
-				color: 0x003f3f,
-			} )
-		);
-		this.parentPointer = new Mesh(
-			pointerGeometry, new MeshBasicMaterial( {
-				color: 0xff00ff,
-			} )
-		);
-		this.awayPointer = new Mesh(
-			pointerGeometry, new MeshBasicMaterial( {
-				color: 0x3f003f,
-			} )
-		);
-		this.group = new Group();
-		this.group.add( this.trackball );
+		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
 
-		this.group.add( this.northPointer );
-		this.group.add( this.southPointer );
-		this.northPointer.position.set( 0, 50.1, 0 );
-		this.southPointer.position.set( 0, - 50.1, 0 );
-		this.northPointer.rotation.x -= Math.PI / 2;
-		this.southPointer.rotation.x += Math.PI / 2;
+		function createPointerGroup( color, colorDim, scale ) {
 
-		this.planetPointerGroup = new Group();
-		this.planetPointerGroup.add( this.planetPointer );
-		this.planetPointerGroup.add( this.zenithPointer );
-		this.planetPointer.position.set( 0, 50.1, 0 );
-		this.zenithPointer.position.set( 0, - 50.1, 0 );
-		this.planetPointer.rotation.x -= Math.PI / 2;
-		this.zenithPointer.rotation.x += Math.PI / 2;
-		this.planetPointerGroup.position.set( 0, 0, 0 );
+			const pointer = new Mesh(
+				pointerGeometry,
+				new MeshBasicMaterial( {
+					color: color
+				} )
+			);
+			const pointerDim =
+				  colorDim ? new Mesh(
+					  pointerGeometry,
+					  new MeshBasicMaterial( {
+						  color: colorDim
+					  } )
+				  ) :
+				  undefined;
 
-		this.parentPointerGroup = new Group();
-		this.parentPointerGroup.add( this.parentPointer );
-		this.parentPointerGroup.add( this.awayPointer );
-		this.parentPointer.position.set( 0, 50.1, 0 );
-		this.awayPointer.position.set( 0, - 50.1, 0 );
-		this.parentPointer.rotation.x -= Math.PI / 2;
-		this.awayPointer.rotation.x += Math.PI / 2;
-		this.parentPointerGroup.position.set( 0, 0, 0 );
+			const group = new Group();
 
+			group.add( pointer );
+			if ( scale ) pointer.scale.multiplyScalar( scale );
+			pointer.position.set( 0, 50.1, 0 );
+			pointer.rotation.x -= Math.PI / 2;
+
+			if ( pointerDim ) {
+
+				group.add( pointerDim );
+				if ( scale ) pointerDim.scale.multiplyScalar( scale );
+				pointerDim.position.set( 0, - 50.1, 0 );
+				pointerDim.rotation.x += Math.PI / 2;
+
+			}
+
+			return group;
+
+		}
+
+		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor );
+		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor );
+		this.parentGroup = createPointerGroup( localColor, localOppColor, 0.8 );
+
+		this.moonGroups = [];
+		// 14 = max number of moons of a planet (Saturn).
+		for ( let idx = 0; idx < 14; idx ++ ) {
+
+			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4 ) );
+
+		}
+
+		this.poleGroup.add( this.trackball );
 
 		this.camera = new OrthographicCamera(
 			- 60, 60,
@@ -132,25 +134,105 @@ class Trackball {
 		this.camera.position.set( 0, 75, 0 );
 
 		this.scene.add( this.camera );
-		this.scene.add( this.group );
-		this.scene.add( this.planetPointerGroup );
-		this.scene.add( this.parentPointerGroup );
-		this.group.position.set( 0, 0, 0 );
-		this.camera.lookAt( this.group.position );
+		this.scene.add( this.poleGroup );
+		this.scene.add( this.planetGroup );
+
+		this.camera.lookAt( this.poleGroup.position );
 		this.camera.rotation.z = Math.PI / 2;
 
 		const self = this;
+		function setPlanet( planetName ) {
+
+			self.scene.clear();
+			self.scene.add( self.poleGroup );
+			self.scene.add( self.planetGroup );
+
+			const planet = planets[ planetName ] || moons[ planetName ];
+			self.homePlanet = planet;
+			self.parentPlanet = planet.parentPlanet;
+
+			if ( self.parentPlanet ) {
+
+				self.scene.add( self.parentGroup );
+				self.moons =
+					( self.parentPlanet.name === 'Earth' ?
+					  { 'moon': planets.moon } :
+					  ( self.parentPlanet.moons || [] ) );
+
+			} else {
+
+				self.moons =
+					( self.homePlanet.name === 'Earth' ?
+					  { 'moon': planets.moon } :
+					  ( self.homePlanet.moons || [] ) );
+
+			}
+
+			let idx = 0;
+			for ( let moonName in self.moons ) {
+
+				const moon = self.moons[ moonName ];
+				if ( moon !== self.homePlanet ) {
+
+					self.scene.add( self.moonGroups[ idx ++ ] );
+
+				}
+
+			}
+
+		}
+
+		setPlanet( ssettings.get( 'location', 'planet' ) );
+
+		ssettings.addListener( 'location', 'planet', setPlanet );
+
+
 		viewer.addViewListener( function () {
 
-			self.positionNorthPointer();
-			self.positionPlanetPointer();
-			self.positionParentPointer();
+			self.positionPointers();
 
 		} );
 
 	}
 
+	positionPointers() {
+
+		this.positionNorthPointer();
+
+		if ( DecoratedPlanet.homePlanet ) {
+
+			this.positionPlanetGroup( DecoratedPlanet.homePlanet, this.planetGroup );
+
+			const parentPlanet = DecoratedPlanet.homePlanet.parentPlanet;
+			if ( parentPlanet ) {
+
+				this.positionPlanetGroup( parentPlanet, this.parentGroup );
+
+			}
+
+			if ( this.moons ) {
+
+				let idx = 0;
+				for ( let moonName in this.moons ) {
+
+					const moon = this.moons[ moonName ];
+					if ( moon !== this.homePlanet ) {
+
+						this.positionPlanetGroup( moon, this.moonGroups[ idx ++ ] );
+
+					}
+
+				}
+
+			}
+
+		}
+
+	}
+
 	render() {
+
+		viewer.camera.updateWorldMatrix( true );
 
 		this.renderer.setViewport( 0, this.height - 120, 120, 120 );
 		this.renderer.render( this.scene, this.camera );
@@ -164,61 +246,39 @@ class Trackball {
 		// camera location to be the same.
 		if ( viewer && DecoratedPlanet.homePlanet ) {
 
-			this.group.rotation.reorder( 'YXZ' );
-			this.group.rotation.z = 0;
-			this.group.rotation.x =
+			this.poleGroup.rotation.reorder( 'YXZ' );
+			this.poleGroup.rotation.z = 0;
+			this.poleGroup.rotation.x =
 				- Math.PI / 2 + ssettings.get( 'view', 'declination' ) * Math.PI / 180;
-			this.group.rotation.y =
+			this.poleGroup.rotation.y =
 				Math.PI / 2 - ssettings.get( 'view', 'bearing' ) * Math.PI / 180;
 
 		}
 
 	}
 
-	positionPlanetPointer() {
+	positionPointer( pos, group ) {
 
-		if ( viewer && DecoratedPlanet.homePlanet ) {
+		viewer.camera.worldToLocal( pos );
+		pos.normalize();
 
-			this.planetPointerGroup.rotation.reorder( 'YXZ' );
-			this.planetPointerGroup.rotation.z = 0;
-			this.planetPointerGroup.rotation.x =
-				- Math.PI / 2 - ssettings.get( 'view', 'elevation' ) * Math.PI / 180;
-			this.planetPointerGroup.rotation.y =
-				- Math.PI / 2 - ssettings.get( 'view', 'roll' ) * Math.PI / 180;
+		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
 
-		}
+		group.rotation.reorder( 'YXZ' );
+		group.rotation.z = 0;
+
+		group.rotation.x = cameraDir.angleTo( pos );
+		group.rotation.y =
+			Math.PI +
+			Math.atan2( pos.dot( Utils.yaxis ), pos.dot( Utils.xaxis ) );
 
 	}
 
-	positionParentPointer() {
+	positionPlanetGroup( planet, group ) {
 
-		const parentPlanet = DecoratedPlanet.getParentPlanet( DecoratedPlanet.homePlanet );
-
-		if ( parentPlanet ) {
-
-			this.scene.add( this.parentPointerGroup );
-
-			parentPlanet.updateWorldMatrix( true );
-			parentPlanet.getWorldPosition( vtrToParent );
-			viewer.camera.updateWorldMatrix( true );
-			viewer.camera.worldToLocal( vtrToParent );
-			vtrToParent.normalize();
-
-			cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
-
-			this.parentPointerGroup.rotation.reorder( 'YXZ' );
-			this.parentPointerGroup.rotation.z = 0;
-
-			this.parentPointerGroup.rotation.x = cameraDir.angleTo( vtrToParent );
-			this.parentPointerGroup.rotation.y =
-				Math.PI +
-				Math.atan2( vtrToParent.dot( Utils.yaxis ), vtrToParent.dot( Utils.xaxis ) );
-
-		} else {
-
-			this.scene.remove( this.parentPointerGroup );
-
-		}
+		planet.updateWorldMatrix( true );
+		planet.getWorldPosition( wPos );
+		this.positionPointer( wPos, group );
 
 	}
 
@@ -278,9 +338,7 @@ class Trackball {
 
 			if ( event.button != MOUSE.LEFT ) return;
 
-			self.positionNorthPointer();
-			self.positionPlanetPointer();
-			self.positionParentPointer();
+			self.positionPointers();
 
 			// IE needs the parameter for remove to work.
 			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
@@ -376,9 +434,7 @@ class Trackball {
 
 		function touchend() {
 
-			self.positionNorthPointer();
-			self.positionPlanetPointer();
-			self.positionParentPointer();
+			self.positionPointers();
 
 			// IE needs the parameter for remove to work.
 			domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
