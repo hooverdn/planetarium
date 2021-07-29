@@ -469,12 +469,6 @@ input[type=range]::-ms-thumb {
 	padding: 0 0 .5ex .5em;
 }
 
-.bottom_center {
-	left: auto;
-	right: auto;
-	bottom: 0.2ex;
-	padding: .5ex .5em 0 0;
-}
 .bottom_left {
 	left: 0.4ex;
 	bottom: 0.2ex;

@@ -76,7 +76,9 @@ class Trackball {
 
 		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
 
-		function createPointerGroup( color, colorDim, scale ) {
+		function createPointerGroup( color, colorDim, scale, radiusFactor ) {
+
+			radiusFactor = radiusFactor || 1.0;
 
 			const pointer = new Mesh(
 				pointerGeometry,
@@ -97,14 +99,14 @@ class Trackball {
 
 			group.add( pointer );
 			if ( scale ) pointer.scale.multiplyScalar( scale );
-			pointer.position.set( 0, 50.1, 0 );
+			pointer.position.set( 0, 50.01 * radiusFactor, 0 );
 			pointer.rotation.x -= Math.PI / 2;
 
 			if ( pointerDim ) {
 
 				group.add( pointerDim );
 				if ( scale ) pointerDim.scale.multiplyScalar( scale );
-				pointerDim.position.set( 0, - 50.1, 0 );
+				pointerDim.position.set( 0, - 50.01 * radiusFactor, 0 );
 				pointerDim.rotation.x += Math.PI / 2;
 
 			}
@@ -113,15 +115,15 @@ class Trackball {
 
 		}
 
-		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor );
-		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor );
-		this.parentGroup = createPointerGroup( localColor, localOppColor, 0.8 );
+		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, 1.1 );
+		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.05 );
+		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0 );
 
 		this.moonGroups = [];
 		// 14 = max number of moons of a planet (Saturn).
 		for ( let idx = 0; idx < 14; idx ++ ) {
 
-			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4 ) );
+			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4, 1.1 ) );
 
 		}
 
