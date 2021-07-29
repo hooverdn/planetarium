@@ -256,7 +256,8 @@ function init2( window ) {
 		LabeledStar.updateStars( group );
 		updateSunColor();
 		labelManager.updateDisplay( true, true );
-		//render();
+		// Needed to set label sizes on altitude change.
+		render();
 
 	} );
 
@@ -773,6 +774,7 @@ function init2( window ) {
 
 					msg.style.opacity = 0.8;
 					msg.style.display = '';
+					setMsgTimeout( msg, true );
 
 				} else {
 
