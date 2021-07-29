@@ -378,12 +378,28 @@ class HtmlController {
 
 	}
 
-	// static updateOsControls( section, item ) {
+	static updateOsControls() {
 
-	// 	let osControlsOn = document.getElementById( item ).value === 'true';
-	// 	API.setSetting( section, item, osControlsOn );
+		let osControlsState;
+		switch ( document.getElementById( 'os_controls_on' ).value ) {
 
-	// }
+		case 'Yes':
+			osControlsState = 'maybe';
+			break;
+
+		case 'Maybe':
+			osControlsState = 'no';
+			break;
+
+		case 'No':
+			osControlsState = 'yes';
+			break;
+
+		}
+
+		API.setSetting( 'information', 'os_controls_on', osControlsState );
+
+	}
 
 	static geolocate() {
 
@@ -647,17 +663,16 @@ class HtmlController {
 
 	static enableOptionElement( elem, enabled ) {
 
+		elem.disabled = ! enabled;
 		if ( enabled ) {
 
 			elem.style = {};
 			elem.className = 'option';
-			elem.onclick = Thizz.realTime;
 
 		} else {
 
 			elem.style.color = 'grey';
 			elem.className = 'nonoption';
-			elem.onclick = null;
 
 		}
 

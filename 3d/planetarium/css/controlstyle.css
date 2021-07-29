@@ -427,14 +427,22 @@ input[type=range]::-ms-thumb {
 #os-planet {
 	width: auto;
 	color: hsl(60, 100%, 59%);
-	text-align: right;
+	text-align: center;
 }
 #os-floating {
-	margin: 0px 1em;
-	width: 3.5em;
+	margin: 2px 1em;
+	width: 5em;
 	color: hsl(60, 100%, 59%);
 	background-color: transparent;
 	border: 1px solid hsl(60, 100%, 59%);
+}
+#os-real-time {
+	margin: 2px 1em;
+	width: 5em;
+	color: hsl(120, 100%, 59%);
+	background-color: transparent;
+	border: 1px solid hsl(120, 100%, 59%);
+
 }
 
 #os-floating:focus {

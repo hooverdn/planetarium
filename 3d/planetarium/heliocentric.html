@@ -828,6 +828,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
 		  </td>
 		</tr>
+        <tr class="advanced">
+		  <td>Onscreen controls</td>
+		  <td title="Whether onscreen controls show at upper right of main screen.">
+			<input type="button" id="os_controls_on" value="Maybe" tabindex="1">
+		  </td>
+		</tr>
 		<!--
 		<tr class="advanced">
 		  <td colspan="2"><input type="button" class="centered" id="exportImport"
@@ -843,8 +849,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 	<table>
 	  <tr>
-		<td>
-		</td><td>
+		<td id="os-planet">
 		</td><td>
 		  <input type="button" id="os-year-up"
 					   style="width: 2.8em; text-align: center;"
@@ -873,11 +878,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  &nbsp;
 	  </td></tr>
 	  <tr>
-		<td id="os-planet">
-		</td><td>
-		  <input type="button" id="os-floating"
-				 value="Fixed" tabindex="1"
-				 title="Whether location rotates with planet (fixed) or not (floating).">
+		<td>
+		  <input type="button" id="os-real-time"
+				 value="Real Time" tabindex="1"
+				 title="Set current time, rate 1, clock started.">
 		</td><td id="os-year" style="width: 2.8em; text-align: center;" title="Year">
 		</td><td id="os-month" style="width: 2em;" title="Month">
 		</td><td id="os-date" class="d1" title="Day of Month">
@@ -895,7 +899,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </td></tr>
 	  <tr>
 		<td>
-		</td><td>
+		  <input type="button" id="os-floating"
+				 value="Fixed" tabindex="1"
+				 title="Whether location rotates with planet (fixed) or not (floating).">
 		</td><td>
 		  <input type="button" id="os-year-down"
 				 style="width: 2.8em; text-align: center;"

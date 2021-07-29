@@ -421,7 +421,7 @@ var defaultSettings = {
 		lines: true,
 		labels: 'none',
 		labelpalette: 'equispaced',
-		//'os-controls-on': true,
+		os_controls_on: 'maybe',
 		directions: true,
 		annotate: false,
 		trackball: true,

@@ -641,10 +641,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'labelpalette', 'click',
 			() => HC.updateLabelpalette( 'information', 'labelpalette' )
 		);
-		// addListenerById(
-		// 	'os-controls-on', 'change',
-		// 	() => HC.updateOsControls( 'information', 'os-controls-on' )
-		// );
+		addListenerById(
+			'os_controls_on', 'click',
+			() => HC.updateOsControls()
+		);
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
@@ -664,8 +664,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// document.getElementById( 'os-lines' )
 		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 
-		// document.getElementById( 'os-set-real-time' )
-		// 	.addEventListener( 'click', HC.realTime, { passive: false } );
+		document.getElementById( 'os-real-time' )
+			.addEventListener( 'click', HC.realTime, { passive: false } );
 		// document.getElementById( 'os-look-down' )
 		// 	.addEventListener( 'click', HC.lookDown, { passive: false } );
 

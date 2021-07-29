@@ -82,6 +82,12 @@ const planetVisibilityMap = {
 	triton: false,
 };
 
+function capitalize( str ) {
+
+	return str[ 0 ].toUpperCase() + str.substring( 1 );
+
+}
+
 class HtmlView {
 
 	static init() {
@@ -212,6 +218,12 @@ class HtmlView {
 		API.addSettingsListener( 'information', 'annotate', function ( value ) {
 
 			Thizz.setBoolean( 'information', 'annotate', value );
+
+		} );
+
+		API.addSettingsListener( 'information', 'os_controls_on', function ( value ) {
+
+			Thizz.setValue( 'information', 'os_controls_on', value );
 
 		} );
 
@@ -820,6 +832,23 @@ class HtmlView {
 
 		}
 
+		if ( section === 'information' && item === 'os_controls_on' ) {
+
+			document.getElementById( 'os_controls_on' ).value = capitalize( value );
+			if ( value === 'yes' ||
+				 ( value === 'maybe' &&
+				   document.getElementById( 'controls' ).style.display === 'none' ) ) {
+
+				document.getElementById( 'os-time' ).style.display = 'block';
+
+			} else {
+
+				document.getElementById( 'os-time' ).style.display = 'none';
+
+			}
+
+		}
+
 		return value;
 
 	}
@@ -850,6 +879,7 @@ class HtmlView {
 		Thizz.setBoolean( 'information', 'directions' );
 		Thizz.setBoolean( 'information', 'trackball' );
 		Thizz.setBoolean( 'information', 'annotate' );
+		Thizz.setValue( 'information', 'os_controls_on' );
 
 	}
 	static setViewValues() {
@@ -873,9 +903,17 @@ class HtmlView {
 	static setTimeValues() {
 
 		let realTimeButton = document.getElementById( 'real-time' );
+		let osRealTimeButton = document.getElementById( 'os-real-time' );
 		if ( realTimeButton ) {
 
-			Thizz.enableOptionElement( realTimeButton, ! API.isRealTime() );
+			const realTime = API.isRealTime();
+			Thizz.enableOptionElement( realTimeButton, ! realTime );
+			if ( osRealTimeButton ) {
+
+				osRealTimeButton.style.opacity = realTime ? 0.3 : 1.0;
+				osRealTimeButton.disabled = realTime;
+
+			}
 
 			let local_time = API.isLocalTime();
 			// if local_time, need to set gmt_offset to offset for current time.
@@ -1052,13 +1090,13 @@ class HtmlView {
 
 			elem.style = {};
 			elem.className = 'option';
-			elem.onclick = Thizz.realTime;
+			elem.disabled = false;
 
 		} else {
 
 			elem.style.color = 'grey';
 			elem.className = 'nonoption';
-			elem.onclick = null;
+			elem.disabled = true;
 
 		}
 

@@ -93,6 +93,7 @@ let disableMouseEvents = false;
 // 	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 let webglDiv = document ? document.getElementById( 'WebGL-output' ) : null;
 let controlpanelDiv = document ? document.getElementById( 'controls' ) : null;
+let osTimeDiv = document ? document.getElementById( 'os-time' ) : null;
 let ctrlTab = document ? document.getElementById( 'ctrlTab' ) : null;
 
 const pos = new Vector3();
@@ -291,9 +292,6 @@ function init2( window ) {
 	}
 
 	window.addEventListener( 'resize', onWindowResize );
-	onWindowResize();
-	//const resizeObserver = new ResizeObserver( onElementResize );
-	//resizeObserver.observe( webglDiv );
 
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 5000 / viewer.getZoom() );
@@ -863,10 +861,30 @@ function init2( window ) {
 			controlpanelDiv.style.display = 'block';
 			ctrlTab.style.display = 'none';
 
+			if ( ssettings.get( 'information', 'os_controls_on' ) !== 'yes' ) {
+
+				osTimeDiv.style.display = 'none';
+
+			} else {
+
+				osTimeDiv.style.display = 'block';
+
+			}
+
 		} else {
 
 			controlpanelDiv.style.display = 'none';
 			ctrlTab.style.display = 'block';
+
+			if ( ssettings.get( 'information', 'os_controls_on' ) === 'no' ) {
+
+				osTimeDiv.style.display = 'none';
+
+			} else {
+
+				osTimeDiv.style.display = 'block';
+
+			}
 
 		}
 
