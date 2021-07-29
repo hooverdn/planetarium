@@ -450,7 +450,8 @@ input[type=range]::-ms-thumb {
 }
 #os-floating:hover {
 	background-color: hsl(60, 30%, 25%);
-}#os-floating:active {
+}
+#os-floating:active {
 	background-color: hsl(60, 30%, 25%);
 }
 //.onscreen_controls input[type=button] {

@@ -678,6 +678,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 							 'mousedown',
 							 HC.startDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
+							 'keydown', function ( ev ) {
+
+								 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+									 HC.startDecrementDateTime( ev );
+
+								 }
+
+							 } );
+			addListenerById( 'os-' + unit + '-down',
 							 'touchend',
 							 ev => {
 
@@ -701,13 +711,29 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
 
 							 } );
+			addListenerById( 'os-' + unit + '-down',
+							 'keyup', function ( ev ) {
 
+								 if ( ev.code === 'Enter' )
+									 HC.stopIncrementDateTime( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchstart',
 							 HC.startIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
 							 'mousedown',
 							 HC.startIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'keydown', function ( ev ) {
+
+								 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+									 HC.startIncrementDateTime( ev );
+
+								 }
+
+							 } );
 			addListenerById( 'os-' + unit + '-up',
 							 'touchend',
 							 ev => {
@@ -730,6 +756,13 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 							 ev => {
 
 								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'keyup', function ( ev ) {
+
+								 if ( ev.code === 'Enter' )
+									 HC.stopIncrementDateTime( ev );
 
 							 } );
 

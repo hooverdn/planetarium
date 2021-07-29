@@ -84,8 +84,6 @@ import { constellations } from './datalib.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import Controls from './controls/Controls.js';
 
-const xaxis = Utils.xaxis;
-
 let disableMouseEvents = false;
 
 //let controlsElem = document ? document.getElementById( 'controls' ) : null;
@@ -280,9 +278,22 @@ function init2( window ) {
 
 	}
 
+	controlpanelDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+
 	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
 	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
+
+	function dropMultiTouch( ev ) {
+
+		if ( ev.touches.length > 1 ) {
+
+			event.preventDefault();
+
+		}
+
+	}
 
 	// Not supported by Chrome or Opera on Android.
 	if ( ! ( isAndroid || isMobile ) ) {
