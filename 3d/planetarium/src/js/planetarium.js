@@ -748,7 +748,7 @@ function init2( window ) {
 
 			// Sorry, HACK.
 			let offsetLeft = canvas.offsetParent.offsetLeft - 2 * canvas.offsetLeft;
-			let canvasWidth = canvas.innerWidth;
+			let canvasWidth = canvas.width;
 			clientX -= offsetLeft;
 			msg.innerHTML = msgHTML;
 			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
