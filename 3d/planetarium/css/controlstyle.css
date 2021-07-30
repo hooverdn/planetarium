@@ -53,7 +53,7 @@ div.ctrlTab {
 div.annotation {
 	position: absolute;
 	border: none;
-	left: 0%;
+	left: 0;
 	width: auto;
 	height: auto;
 	bottom: 0;

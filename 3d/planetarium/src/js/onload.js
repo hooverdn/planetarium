@@ -198,6 +198,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			warning.style.display = 'none';
+			document.body.style.overflow = 'hidden';
 			doOnload();
 			return;
 
@@ -207,6 +208,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'continue', 'click', function () {
 
 			warning.style.display = 'none';
+			document.body.style.overflow = 'hidden';
 			doOnload();
 
 		} );
