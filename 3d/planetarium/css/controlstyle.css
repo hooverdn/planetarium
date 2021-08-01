@@ -388,7 +388,7 @@ input[type=range]::-ms-thumb {
 	padding-right: auto;
 	font-size: 24px;
 	text-align: center;
-	color: hsl(120, 100%, 59%);
+	color: hsl(200, 43%, 60%);
 }
 
 .onscreen_controls2 {
@@ -406,53 +406,68 @@ input[type=range]::-ms-thumb {
 	display: block;
 	margin: auto;
 	font-size: 24px;
-	color: hsl(120, 100%, 59%);
+	color: hsl(200, 43%, 47%);
 	background-color: transparent;
 	border: 0px solid hsl(0, 0%, 47%);
 	margin: 0px;
 }
 .onscreen_controls input[type=button]:hover {
-	background-color: hsl(120, 30%, 25%);
-	color: hsl(120, 100%, 59%);
+	//background-color: hsl(120, 30%, 25%);
+	background-color: hsl(60, 30%, 25%);
+	color: hsl(200, 43%, 60%);
 	//border: 1px solid hsl(200, 50%, 60%);
 }
 
 .onscreen_controls input[type=button]:focus {
-	background-color: hsl(120, 30%, 25%);
+	color: hsl(200, 43%, 60%);
+	background-color: hsl(60, 30%, 25%);
 }
 .onscreen_controls input[type=button]:active {
-	background-color: hsl(120, 30%, 25%);
+	color: hsl(200, 43%, 70%);
+	background-color: hsl(60, 30%, 40%);
 }
 
 #os-planet {
 	width: auto;
-	color: hsl(60, 100%, 59%);
+	color: hsl(60, 53%, 59%);
 	text-align: center;
 }
 #os-floating {
 	margin: 2px 1em;
 	width: 5em;
-	color: hsl(60, 100%, 59%);
+	color: hsl(60, 53%, 59%);
 	background-color: transparent;
-	border: 1px solid hsl(60, 100%, 59%);
+	border: 1px solid hsl(60, 53%, 59%);
 }
 #os-real-time {
 	margin: 2px 1em;
 	width: 5em;
-	color: hsl(120, 100%, 59%);
+	color: hsl(200, 43%, 60%);
 	background-color: transparent;
-	border: 1px solid hsl(120, 100%, 59%);
+	border: 1px solid hsl(200, 43%, 60%);
+	//color: hsl(120, 70%, 59%);
+	//background-color: transparent;
+	//border: 1px solid hsl(120, 70%, 59%);
 
 }
 
+#os-real-time:focus {
+	background-color: hsl(60, 30%, 25%);
+}
 #os-floating:focus {
+	background-color: hsl(60, 30%, 25%);
+}
+#os-real-time:hover {
 	background-color: hsl(60, 30%, 25%);
 }
 #os-floating:hover {
 	background-color: hsl(60, 30%, 25%);
 }
+#os-real-time:active {
+	background-color: hsl(60, 30%, 40%);
+}
 #os-floating:active {
-	background-color: hsl(60, 30%, 25%);
+	background-color: hsl(60, 30%, 40%);
 }
 //.onscreen_controls input[type=button] {
 //	border: 1px solid #48a;
