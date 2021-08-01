@@ -17,7 +17,7 @@ div.controls {
 	font-size: 20px;
     //z-index: 999;
     color: lightblue;
-    background-color: #080830; //#d8d8ff; //lightblue;
+    background-color: hsl(240, 71%, 11%); //#d8d8ff; //lightblue;
     //border: 1px solid royalblue;
     padding: 4px;
 	width: 100%;
@@ -42,8 +42,8 @@ div.ctrlTab {
 	height: auto;
 	width: auto;
 	padding: 3px;
-	color: #bbb;
-	background-color: #333;
+	color: hsl(0, 0%, 73%);
+	background-color: hsl(0, 0%, 19%);
 	writing-mode: vertical-lr;
 	//text-orientation: upright;
 	font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
@@ -57,7 +57,7 @@ div.annotation {
 	width: auto;
 	height: auto;
 	bottom: 0;
-	color: #8ff;
+	color: hsl(180, 100%, 77%);
 	background-color: transparent;
 	z-index: 990;
 	pointer-events: none;
@@ -77,14 +77,14 @@ div.annotation {
 div.controls .heading {
     display: block;
     color: white;
-    background-color: #080840;
+    background-color: hsl(240, 78%, 14%);
 }
 
 .control {
     //display: none;
     //color: blue;
-    background-color: #020205; //honeydew; //lightgreen;
-    border: 1px solid #080840;
+    background-color: hsl(240, 43%, 1%); //honeydew; //lightgreen;
+    border: 1px solid hsl(240, 78%, 14%);
     padding: 2px 4px 2px 4px;
 }
 
@@ -101,7 +101,7 @@ div.controls .heading {
 	margin-top: 1ex;
     padding: 4px 4px;
     display: block;
-    color: #3f3;
+    color: hsl(120, 100%, 60%);
     transition: 0.2s;
     cursor: pointer;
 	width: auto;
@@ -114,12 +114,12 @@ div.controls .heading {
 .accordion .data {
 	width: 4.5em;
 	font-size: 20px;
-	color: #8d8;
+	color: hsl(120, 56%, 70%);
 	text-align: right;
 }
 
 .kbAccessible .accordion:focus {
-    background-color: #a0a0ff;//mediumblue;
+    background-color: hsl(240, 100%, 81%);//mediumblue;
 }
 
 .option, .nonoption {
@@ -137,8 +137,8 @@ div.controls .heading {
 input.option, input.nonoption {
   margin: 0;
   width: 100%;
-  border: 1px solid #777;
-  background-color: #9090ff;
+  border: 1px solid hsl(0, 0%, 47%);
+  background-color: hsl(240, 100%, 78%);
   padding: 0px;
   font-size: 20px;
   font-weight: normal;
@@ -149,9 +149,9 @@ input[type=button] {
   -webkit-appearance: none;
   //margin: 6px;
   width: auto;
-  border: 1px solid #444;
-  color: #ff0;
-  background-color: #30307f;
+  border: 1px solid hsl(0, 0%, 27%);
+  color: hsl(60, 100%, 50%);
+  background-color: hsl(240, 45%, 34%);
   padding: 2px 2px 2px 2px;
   margin: 2px 2px;
   font-size: 20px;
@@ -162,20 +162,20 @@ input[type=button] {
 }
 
 input[type=button]:hover {
-  background-color: #44f;
+  background-color: hsl(240, 100%, 63%);
 }
 input[type=button]:focus {
-  background-color: #44f;
+  background-color: hsl(240, 100%, 63%);
 }
 input[type=button]:active {
-  background-color: #55f;
+  background-color: hsl(240, 100%, 67%);
 }
 
 .cpselect {
     margin: 2px 4px 2px auto;
     border: none;
-    color: #ff0;
-    background-color: #38307f;
+    color: hsl(60, 100%, 50%);
+    background-color: hsl(246, 45%, 34%);
     font-size: 20px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
@@ -185,20 +185,20 @@ input[type=button]:active {
 .cpselect-square {
     margin: 2px 0 2px 0;
     border: none;
-    color: #ff0;
-    background-color: #38307f;
+    color: hsl(60, 100%, 47%);
+    background-color: hsl(246, 45%, 34%);
     font-size: 20px;
 }
 
 .kbAccessible select:focus {
-    background-color: #5050ff;
+    background-color: hsl(240, 100%, 66%);
 }
 
 input[type="number"] {
     -moz-appearance: textfield;
 	font-size: 20px;
-	color: #cf0;
-	background-color: #30307f;
+	color: hsl(72, 100%, 47%);
+	background-color: hsl(240, 45%, 34%);
     text-align: right;
 }
 
@@ -263,29 +263,29 @@ input[type=range] {
 }
 .kbAccessible input[type=range]:focus {
     outline: none;
-    background: #9090ff;
-    background-color: #9090ff;
+    background: hsl(240, 100%, 78%);
+    background-color: hsl(240, 100%, 78%);
 }
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
     height: 8.4px;
     cursor: pointer;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
-    background: #1010ff;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    background: hsl(240, 100%, 53%);
     border-radius: 1.3px;
-    border: 0.2px solid #010101;
+    border: 0.2px solid hsl(0, 0%, 0%);
 }
 .kbAccessible input[type=range]:focus::-webkit-slider-runnable-track {
-    background: #9030ff;
+    background: hsl(268, 100%, 59%);
 }
 
 input[type=range]::-webkit-slider-thumb {
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
-    border: 1px solid #000000;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    border: 1px solid hsl(0, 0%, 0%);
     height: 16px;
     width: 16px;
     border-radius: 8px;
-    background: #6060ff;
+    background: hsl(240, 100%, 69%);
     cursor: pointer;
     -webkit-appearance: none;
     margin-top: -14px;
@@ -297,21 +297,21 @@ input[type=range]::-moz-range-track {
     width: 100%;
     height: 4px;
     cursor: pointer;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
-    background: #1010ff; //darkblue;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    background: hsl(240, 100%, 53%); //darkblue;
     border-radius: 1.3px;
-    border: 0.2px solid #010101;
+    border: 0.2px solid hsl(0, 0%, 0%);
 }
 .kbAccessible input[type=range]:focus::-moz-range-track {
-    background-color: #9030ff;
+    background-color: rgb(144, 48, 255);
 }
 }input[type=range]::-moz-range-thumb {
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
-    border: 1px solid #000000;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    border: 1px solid hsl(0, 0%, 0%);
     height: 16px;
     width: 16px;
     border-radius: 8px;
-    background: #6060ff;
+    background: hsl(240, 100%, 69%);
     cursor: pointer;
 }
 input[type=range]::-ms-track {
@@ -323,52 +323,52 @@ input[type=range]::-ms-track {
     color: transparent;
 }
 input[type=range]::-ms-fill-lower {
-    background: #1010ff;
-    border: 0.2px solid #010101;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
     border-radius: 2.6px;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
 }
 input[type=range]::-ms-fill-upper {
-    background: #1010ff;
-    border: 0.2px solid #010101;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
     border-radius: 2.6px;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
 }
 input[type=range]input[type=range]::-ms-fill-lower {
-    background: #9030ff;
+    background: hsl(268, 100%, 59%);
 }
 input[type=range]::-ms-fill-upper {
-    background: #9030ff;
+    background: hsl(268, 100%, 59%);
 }
 ::-ms-fill-lower {
-    background: #1010ff;
-    border: 0.2px solid #010101;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
     border-radius: 2.6px;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
 }
 .kbAccessible input[type=range]:focus::-ms-fill-upper {
-    background: #1010ff;
-    border: 0.2px solid #010101;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
     border-radius: 2.6px;
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
 }
 input[type=range]::-ms-thumb {
-    box-shadow: 1px 1px 1px #000000, 0px 0px 1px #0d0d0d;
-    border: 1px solid #000000;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+    border: 1px solid hsl(0, 0%, 0%);
     height: 16px;
     width: 16px;
     border-radius: 8px;
-    background: #6060ff;
+    background: hsl(240, 100%, 69%);
     cursor: pointer;
 }
 .kbAccessible .onscreen_controls input[type=button]:focus {
-	color: #aaa;
-	background-color: rgba(64,64,255);
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(240, 100%, 63%);
 }
 
 .onscreen_controls {
-	color: #cf0;
-	background-color: rgba(0,0,0,0);
+	color: hsl(75, 100%, 50%);
+	background-color: transparent;
 	font-size: 28px;
     z-index: 500;
 	height: auto;
@@ -392,8 +392,8 @@ input[type=range]::-ms-thumb {
 }
 
 .onscreen_controls2 {
-	color: #777;
-	background-color: rgba(0,0,0);
+	color: hsl(0, 0%, 47%);
+	background-color: transparent;
 	font-size: 24px;
     z-index: 500;
 	//height: auto;
@@ -408,13 +408,13 @@ input[type=range]::-ms-thumb {
 	font-size: 24px;
 	color: hsl(120, 100%, 59%);
 	background-color: transparent;
-	border: 0px solid #777;
+	border: 0px solid hsl(0, 0%, 47%);
 	margin: 0px;
 }
 .onscreen_controls input[type=button]:hover {
 	background-color: hsl(120, 30%, 25%);
 	color: hsl(120, 100%, 59%);
-	//border: 1px solid #6ac;
+	//border: 1px solid hsl(200, 50%, 60%);
 }
 
 .onscreen_controls input[type=button]:focus {
@@ -483,12 +483,12 @@ input[type=range]::-ms-thumb {
 }
 
 .kbAccessible .osselect:focus {
-	color: #aaa;
-	background-color: rgba(64,64,255);
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(240, 100%, 63%);
 }
 .osselect:active {
-	color: #aaa;
-	background-color: #7f5050;
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(0, 23%, 41%);
 }
 
 /* Custom checkbox from W3Schools */
@@ -522,17 +522,17 @@ input[type=range]::-ms-thumb {
   left: 0;
   height: 1em;
   width: 1em;
-  background-color: #eee;
+  background-color: hsl(0, 0%, 93%);
 }
 
 /* On mouse-over, add a grey background color */
 .custom_checkbox:hover input ~ .custom_checkmark {
-  background-color: #ccc;
+  background-color: hsl(0, 0%, 80%);
 }
 
 /* When the checkbox is checked, add a blue background */
 .custom_checkbox input:checked ~ .custom_checkmark {
-  background-color: #50507f;
+  background-color: hsl(240, 23%, 41%);
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
