@@ -35,7 +35,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     body {
       /* set margin to 0 and overflow to hidden, to go fullscreen */
       margin: 0px;
-      overflow: hidden;
+      overflow: auto;
       font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
 	  background-color: black;
     }
@@ -75,7 +75,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </style>
 </head>
 <body>
-  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%; display: none">
+  <div id="sorry" class="controls" style="width: auto; padding: 2ex 1em; margin: 20% 25%; display: none;">
 	<span id="sorry-span" style="padding: 0; display: block;text-align: center">Sorry, the Planetarium does not support iOS devices.</span>
 	<div style="width: 100%">
 	  <input type="button" style="margin: 2ex auto 1ex auto; display: block"  id="back" value="BACK">
@@ -83,7 +83,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   </div>
 
   <div id="warning" class="controls"
-	   style="width: 50%; padding: 2ex 1em; margin: 10% 25%;">
+	   style="width: auto; height: auto; overflow: auto; scrollbar-width: auto; padding: 2ex 1em; margin: auto 10%;">
 	<h2>Use the Dogulean Planetarium at your own risk!</h2>
 
 	<ol>
@@ -109,7 +109,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <a href="index.html#problems">Problems</a> section for more information.<p>
 	  </ul>
 	</ol>
-	
+
 	<p>
 	  <div>
 		<p id="warningCheckbox">
@@ -120,20 +120,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </label>
 	  </div>
 
-	  <div id="warningButtons" style="display: none;">
+	  <div id="warningButtons">
 		<div style="float: left;">
 		  <input type="button" id="back2" value="BACK" style="margin-top: auto;float: left; padding: .5ex .5em">
 		</div>
 		<div style="float: left">
-		  <input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%">
+		  <input type="button" id="resetDefaults" value="Reset to Default Settings" style="margin-top: auto;padding: .5ex .5em; margin: auto 25%; opacity: 40%">
 		</div>
 		<div style="float: right">
-		  <input type="button" id="continue" value="Continue to the Planetarium" style="padding: .5ex .5em">
+		  <input type="button" id="continue" value="Continue to the Planetarium" style="padding: .5ex .5em; opacity: 40%">
 		</div>
 	  </div>
 	</p>
   </div>
-  <table id="main-table" style="padding: 0px; margin: 0px; width: 100%; height: 100%; display: none">
+  <table id="main-table" style="padding: 0px; margin: 0px; width: 100%; height: 100%; border-spacing: 0; display: none">
 	<tr>
 	  <td style="padding: 0px; margin: 0px; width: 17%; height: 100%;">
 		<div id="controls" class="controls">
@@ -178,7 +178,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="neptune">Neptune</option>
 					  <option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 					  <option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-					  <!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+					  <option value="thebe" style="display: none">&nbsp;&nbsp;Thebe</option>
+					  <option value="amalthea" style="display: none">&nbsp;&nbsp;Amalthea</option>
 					  <option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 					  <option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 					  <option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -195,7 +196,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
 					  <option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
 					  <option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-					  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>					  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+					  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+					  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
 					  <option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
 					  <option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 					  <option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
@@ -204,7 +206,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
 					  <option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
 					  <option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
-					  <!--<option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>-->
+					  <option value="larissa" style="display: none">&nbsp;&nbsp;Larissa</option>
+					  <option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>
 					  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 					</select>
 				  </td>
@@ -323,7 +326,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="neptune">Neptune</option>
 			  <option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 			  <option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-			  <!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+			  <option value="thebe" style="display: none">&nbsp;&nbsp;Thebe</option>
+			  <option value="amalthea" style="display: none">&nbsp;&nbsp;Amalthea</option>
 			  <option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 			  <option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 			  <option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -340,7 +344,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
 			  <option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
 			  <option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>					  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+			  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
 			  <option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
 			  <option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 			  <option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
@@ -349,6 +354,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
 			  <option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
 			  <option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
+			  <option value="larissa" style="display: none">&nbsp;&nbsp;Larissa</option>
+			  <option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>
 			  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 			</select>
 		  </td>
@@ -375,7 +382,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="neptune">Neptune</option>
 			  <option value="phobos" style="display: none">&nbsp;&nbsp;Phobos</option>
 			  <option value="deimos" style="display: none">&nbsp;&nbsp;Deimos</option>
-			  <!--<option value="amalthea"  style="display: none">&nbsp;&nbsp;Amalthea</option>-->
+			  <option value="thebe" style="display: none">&nbsp;&nbsp;Thebe</option>
+			  <option value="amalthea" style="display: none">&nbsp;&nbsp;Amalthea</option>
 			  <option value="io" style="display: none">&nbsp;&nbsp;Io</option>
 			  <option value="europa" style="display: none">&nbsp;&nbsp;Europa</option>
 			  <option value="ganymede" style="display: none">&nbsp;&nbsp;Ganymede</option>
@@ -392,7 +400,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="enceladus" style="display: none">&nbsp;&nbsp;Enceladus</option>
 			  <option value="tethys" style="display: none">&nbsp;&nbsp;Tethys</option>
 			  <option value="rhea" style="display: none">&nbsp;&nbsp;Rhea</option>
-			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>					  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
+			  <option value="titan" style="display: none">&nbsp;&nbsp;Titan</option>
+			  <option value="iapetus" style="display: none">&nbsp;&nbsp;Iapetus</option>
 			  <option value="cordelia" style="display: none">&nbsp;&nbsp;Cordelia</option>
 			  <option value="ophelia" style="display: none">&nbsp;&nbsp;Ophelia</option>
 			  <option value="miranda" style="display: none">&nbsp;&nbsp;Miranda</option>
@@ -401,6 +410,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="titania" style="display: none">&nbsp;&nbsp;Titania</option>
 			  <option value="oberon" style="display: none">&nbsp;&nbsp;Oberon</option>
 			  <option value="margaret" style="display: none">&nbsp;&nbsp;Margaret</option>
+			  <option value="larissa" style="display: none">&nbsp;&nbsp;Larissa</option>
+			  <option value="proteus" style="display: none">&nbsp;&nbsp;Proteus</option>
 			  <option value="triton" style="display: none">&nbsp;&nbsp;Triton</option>
 			</select>
 		  </td>
@@ -503,7 +514,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		</tr>
 		-->
 		<tr id="view-decimals-row" class="advanced"
-			title="Number of decimal places in Latitude, Longitude, and Altitude.">
+			title="Number of decimal places in View values.">
 		  <td colspan="4">
 			View Decimals
 		  </td>
@@ -584,14 +595,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <table class="timetable rowspaced">
 		  <tr>
             <td colspan="5">
-			  <input type="number" id="datetime-year" class="d5" min="-999" max="9999"
+				<input type="number" id="datetime-year" class="d5" min="-999" max="9999"
 			  title="Year" tabindex="1">&nbsp;
 			  <div style="display: inline-block; background-color: #38307f;">
 		  		<input type="button" id="datetime-month-down"
 					   class="optionnonblock"
-					   style="margin-right: 0; padding: 0;"
+					   style="margin-right: 0; padding: 0; color: #cf0;"
 					   value="&#x25bc;" tabindex="1">
-				<select class="cpselect-square" id="datetime-month"
+				<select class="cpselect-square" id="datetime-month" style="color: #cf0;"
 						title="Month" tabindex="1">
 				  <option value="1">Jan
 				  <option value="2">Feb
@@ -607,7 +618,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <option value="12">Dec
 				</select>
 		  		<input type="button" id="datetime-month-up" class="optionnonblock"
-					   style="margin-left: 0; padding: 0;"
+					   style="margin-left: 0; padding: 0; color: #cf0;"
 					   value="&#x25b2;" tabindex="1">
 				</div>
 			  &nbsp;
@@ -817,6 +828,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
 		  </td>
 		</tr>
+        <tr class="advanced">
+		  <td>Onscreen controls</td>
+		  <td title="Whether onscreen controls show at upper right of main screen.">
+			&nbsp;<input type="button" id="os_controls_on" value="Maybe" tabindex="1">
+		  </td>
+		</tr>
 		<!--
 		<tr class="advanced">
 		  <td colspan="2"><input type="button" class="centered" id="exportImport"
@@ -828,8 +845,94 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
 </td>
 <td style="padding: 0px; margin: 0px; width: auto; height: 100%;">
+  <div id="os-time" class="onscreen_controls top_right">
+
+	<table>
+	  <tr>
+		<td id="os-planet">
+		</td><td>
+		  <input type="button" id="os-year-up"
+					   style="width: 2.8em; text-align: center;"
+					   value="&#x25b2;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-month-up"
+				 style="width: 2em;"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-date-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  &nbsp;
+		</td><td>
+		  <input type="button" id="os-hours-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-minutes-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-seconds-up" class="d1"
+				 value="&#x25b2;" tabindex="1">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	  <tr>
+		<td>
+		  <input type="button" id="os-real-time"
+				 value="Real Time" tabindex="1"
+				 title="Set current time, rate 1, clock started.">
+		</td><td id="os-year" style="width: 2.8em; text-align: center;" title="Year">
+		</td><td id="os-month" style="width: 2em;" title="Month">
+		</td><td id="os-date" class="d1" title="Day of Month">
+		</td><td>
+		  &nbsp;
+		</td><td id="os-hours" class="d1" title="Hour (0-23)">
+		</td><td>
+		  :
+		</td><td id="os-minutes" class="d1" title="Minute">
+		</td><td>
+		  :
+		</td><td id="os-seconds" class="d1" title="Second">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	  <tr>
+		<td>
+		  <input type="button" id="os-floating"
+				 value="Fixed" tabindex="1"
+				 title="Whether location rotates with planet (fixed) or not (floating).">
+		</td><td>
+		  <input type="button" id="os-year-down"
+				 style="width: 2.8em; text-align: center;"
+					   value="&#x25bc;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-month-down"
+				 style="width: 2em; text-align: center;"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  <input type="button" id="os-date-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  &nbsp;
+		</td><td>
+		  <input type="button" id="os-hours-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-minutes-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		</td><td>
+		  <input type="button" id="os-seconds-down" class="d1"
+				 value="&#x25bc;" tabindex="1">
+		</td><td>
+		  &nbsp;
+	  </td></tr>
+	</table>
+  </div>
 		<!-- Div which will hold the renderer output -->
-		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px 0px 0px 5px; margin: 0px; overflow-anchor: none; position: relative; outline: none;">
+		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px; margin: 0px; position: relative; outline: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"
 				  tabIndex="1"></canvas>
 		  <div id="msg" style="display:none"></div>

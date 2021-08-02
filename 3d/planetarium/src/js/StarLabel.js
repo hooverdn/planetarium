@@ -212,6 +212,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 				Math.round( 255 * opacity ) + ')';
 
 		}
+
 		// font has to be repeated for some reason
 		context.font = font;
 		context.textAlign = 'center';
@@ -306,6 +307,7 @@ class StarLabel {
 			this.setPosition( position );
 
 		}
+
 		if ( starData ) {
 
 			this.degrees = starData[ StarData.labelDegrees ];
@@ -317,6 +319,7 @@ class StarLabel {
 			}
 
 		}
+
 		this.setScaleFactor( StarLabel.baseStarScaleFactor );
 
 	}
@@ -477,6 +480,7 @@ class StarLabel {
 			this.labelMesh.up.copy( up );
 
 		}
+
 		this.labelMesh.lookAt( lookAtPos );
 
 	}
@@ -528,6 +532,7 @@ class StarLabel {
 				}
 
 			}
+
 			ssettings.set( 'information', 'labelpalette', cbFriendly );
 
 		}
@@ -634,18 +639,21 @@ StarLabel.prototype.getR1 = function () {
 	return this.r1;
 
 };
+
 StarLabel.prototype.getR2 = function () {
 
 	if ( ! this.haveRectangle ) this.computeRectangle();
 	return this.r2;
 
 };
+
 StarLabel.prototype.getR3 = function () {
 
 	if ( ! this.haveRectangle ) this.computeRectangle();
 	return this.r3;
 
 };
+
 StarLabel.prototype.getR4 = function () {
 
 	if ( ! this.haveRectangle ) this.computeRectangle();

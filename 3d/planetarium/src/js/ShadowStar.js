@@ -46,7 +46,7 @@ const planetPriority = [
 ];
 
 const moonPriority = {
-	Jupiter: [ 'ganymede', 'io', 'europa', 'callisto', ],
+	Jupiter: [ 'thebe', 'amalthea', 'ganymede', 'io', 'europa', 'callisto' ],
 	Saturn: [ 'titan', 'iapetus', 'rhea', /*'dione',*/ 'tethys', 'enceladus',
 			  //'methone', 'anthe',
 			  'pallene',
@@ -56,7 +56,7 @@ const moonPriority = {
 	Mars: [ 'phobos', 'deimos', ],
 	Uranus: [ 'titania', 'oberon', 'ariel', 'umbriel', 'miranda',
 			  'cordelia', 'ophelia', 'margaret' ],
-	Neptune: [ 'triton', ],
+	Neptune: [ 'larissa', 'proteus', 'triton' ],
 };
 
 /**
@@ -152,6 +152,7 @@ class ShadowStar {
 			shadowMap[ planetName ] = shadow;
 
 		}
+
 		for ( let planetName in moonPriority ) {
 
 			let moonNames = moonPriority[ planetName ];
@@ -235,6 +236,7 @@ class ShadowStar {
 			this.planet.mesh.localToWorld( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
@@ -248,6 +250,7 @@ class ShadowStar {
 			this.planet.mesh.worldToLocal( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
@@ -361,6 +364,7 @@ ShadowStar.prototype.setLabelPosition = function () {
 			this.computeLabelVectors();
 
 		}
+
 		let unitVtr = new Vector3();
 		let labelObj = this.label;
 		unitVtr.copy( labelObj.vtr );
@@ -479,6 +483,7 @@ ShadowStar.getPlanetsNearRay = function () {
 			}
 
 		}
+
 		// sort in order of distance from ray.origin
 		if ( planetsNearRay.length > 1 ) {
 
@@ -494,6 +499,7 @@ ShadowStar.getPlanetsNearRay = function () {
 				return d1 < d2;
 
 			}
+
 			planetsNearRay.sort( compare );
 
 		}

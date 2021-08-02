@@ -34,6 +34,9 @@ const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 const decimalsToWidth = { 0: '3.2em', 1: '4em', 2: '4em', 3: '4.6em', 4: '5.2em' };
 const datetime = new Date();
 
+const monthNames = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+					 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ];
+
 const blanks = [ '', '\u00a0', '\u00a0\u00a0', '\u00a0\u00a0\u00a0', '\u00a0\u00a0\u00a0\u00a0' ];
 
 // Table of visibility of moons.  Planets not in the table are always
@@ -43,6 +46,8 @@ const planetVisibilityMap = {
 	moon: false,
 	phobos: false,
 	deimos: false,
+	thebe: false,
+	amalthea: false,
 	io: false,
 	europa: false,
 	ganymede: false,
@@ -72,8 +77,16 @@ const planetVisibilityMap = {
 	cordelia: false,
 	ophelia: false,
 	margaret: false,
+	larissa: false,
+	proteus: false,
 	triton: false,
 };
+
+function capitalize( str ) {
+
+	return str[ 0 ].toUpperCase() + str.substring( 1 );
+
+}
 
 class HtmlView {
 
@@ -205,6 +218,12 @@ class HtmlView {
 		API.addSettingsListener( 'information', 'annotate', function ( value ) {
 
 			Thizz.setBoolean( 'information', 'annotate', value );
+
+		} );
+
+		API.addSettingsListener( 'information', 'os_controls_on', function ( value ) {
+
+			Thizz.setValue( 'information', 'os_controls_on', value );
 
 		} );
 
@@ -397,6 +416,7 @@ class HtmlView {
 				number.value = roundToStepAsString( value, number.step );
 
 			}
+
 			if ( span ) {
 
 				roundedString = roundToStepAsString( value, 0.1 );
@@ -413,6 +433,7 @@ class HtmlView {
 						roundedString += ' E';
 
 					}
+
 					break;
 
 				case 'latitude':
@@ -425,6 +446,7 @@ class HtmlView {
 						roundedString += ' N';
 
 					}
+
 					break;
 
 				case 'rt_ascension':
@@ -435,6 +457,7 @@ class HtmlView {
 						roundedString = blanks[ 6 - roundedString.length ] + roundedString;
 
 					}
+
 					break;
 
 				}
@@ -463,6 +486,7 @@ class HtmlView {
 			number.value = roundToStepAsString( value, number.step );
 
 		}
+
 		var range = document.getElementById( item + '-range' );
 		if ( range ) {
 
@@ -487,6 +511,13 @@ class HtmlView {
 		if ( elem ) elem.value = ( value ? 'true' : 'false' );
 
 		switch ( item ) {
+
+		case 'floating':
+			document.getElementById( 'floating' ).value =
+				value ? 'Float' : 'Fixed';
+			document.getElementById( 'os-floating' ).value =
+				value ? 'Float' : 'Fixed';
+			break;
 
 		case 'lines':
 			document.getElementById( 'os-lines' ).value =
@@ -551,7 +582,8 @@ class HtmlView {
 			API.isSystemPlanet( planet ) ? '' : 'none';
 
 		document.getElementById( 'planet' ).value = planet;
-		//document.getElementById( 'os-planet' ).value = planet;
+		document.getElementById( 'os-planet' ).innerHTML =
+				API.getPlanetOrMoon( planet ).name;
 
 		Thizz.setPlanetOptionVisibility( planet );
 
@@ -619,6 +651,7 @@ class HtmlView {
 				'RA: ' + roundToStepAsString( ra, 0.01 );
 
 		}
+
 		elem = document.getElementById( 'os-D' );
 		if ( elem ) {
 
@@ -708,9 +741,11 @@ class HtmlView {
 				value = roundToStepAsString( value, step );
 
 			}
+
 			elem.value = value;
 
 		}
+
 		if ( section === 'location' && item === 'planet' ) {
 
 			if ( value === 'sun' ) {
@@ -732,6 +767,7 @@ class HtmlView {
 			}
 
 		}
+
 		if ( section === 'location' && item === 'location-decimals' ) {
 
 			let step = decimalsToStep[ value ];
@@ -750,6 +786,7 @@ class HtmlView {
 			altElement.style.width = width;
 
 		}
+
 		if ( section === 'view' && item === 'view-decimals' ) {
 
 			let step = decimalsToStep[ value ];
@@ -787,12 +824,31 @@ class HtmlView {
 						'No Labels';
 
 		}
+
 		if ( section === 'information' && item === 'labelpalette' ) {
 
 			document.getElementById( 'labelpalette' ).value =
 				value === 'equispaced' ? 'Equi-spaced Label Colors' : 'Alternate Label Colors';
 
 		}
+
+		if ( section === 'information' && item === 'os_controls_on' ) {
+
+			document.getElementById( 'os_controls_on' ).value = capitalize( value );
+			if ( value === 'yes' ||
+				 ( value === 'maybe' &&
+				   document.getElementById( 'controls' ).style.display === 'none' ) ) {
+
+				document.getElementById( 'os-time' ).style.display = 'block';
+
+			} else {
+
+				document.getElementById( 'os-time' ).style.display = 'none';
+
+			}
+
+		}
+
 		return value;
 
 	}
@@ -823,6 +879,7 @@ class HtmlView {
 		Thizz.setBoolean( 'information', 'directions' );
 		Thizz.setBoolean( 'information', 'trackball' );
 		Thizz.setBoolean( 'information', 'annotate' );
+		Thizz.setValue( 'information', 'os_controls_on' );
 
 	}
 	static setViewValues() {
@@ -846,9 +903,17 @@ class HtmlView {
 	static setTimeValues() {
 
 		let realTimeButton = document.getElementById( 'real-time' );
+		let osRealTimeButton = document.getElementById( 'os-real-time' );
 		if ( realTimeButton ) {
 
-			Thizz.enableOptionElement( realTimeButton, ! API.isRealTime() );
+			const realTime = API.isRealTime();
+			Thizz.enableOptionElement( realTimeButton, ! realTime );
+			if ( osRealTimeButton ) {
+
+				osRealTimeButton.style.opacity = realTime ? 0.3 : 1.0;
+				osRealTimeButton.disabled = realTime;
+
+			}
 
 			let local_time = API.isLocalTime();
 			// if local_time, need to set gmt_offset to offset for current time.
@@ -860,6 +925,7 @@ class HtmlView {
 				API.setSetting( 'time', 'gmt_offset', offsetStr );
 
 			}
+
 			let gmtOffset = API.getSetting( 'time', 'gmt_offset' );
 			document.getElementById( 'gmt_offset' ).value = gmtOffset;
 			let offset = local_time ? 0 : parseFloat( gmtOffset ) * 3600 * 1000;
@@ -885,7 +951,7 @@ class HtmlView {
 				1
 			);
 			document.getElementById( 'datetime-year' ).value = year;
-			//document.getElementById( 'os-year' ).value = year;
+			document.getElementById( 'os-year' ).innerHTML = year;
 
 			// let month = '' + Thizz.intToString(
 			// 	local_time
@@ -893,12 +959,12 @@ class HtmlView {
 			// 		: datetime.getUTCMonth() + 1,
 			// 	2
 			// );
-			let month = '' +
-				( local_time
-				  ? datetime.getMonth() + 1
-				  : datetime.getUTCMonth() + 1 );
-			document.getElementById( 'datetime-month' ).value = month;
-			//document.getElementById( 'os-month' ).value = month;
+			let month =
+				local_time
+					? datetime.getMonth()
+					: datetime.getUTCMonth();
+			document.getElementById( 'datetime-month' ).value = '' + ( month + 1 );
+			document.getElementById( 'os-month' ).innerHTML = monthNames[ month ];
 
 			let date = Thizz.intToString(
 				local_time
@@ -907,7 +973,7 @@ class HtmlView {
 				2
 			);
 			document.getElementById( 'datetime-date' ).value = date;
-			//document.getElementById( 'os-date' ).value = date;
+			document.getElementById( 'os-date' ).innerHTML = date;
 
 			let hours = Thizz.intToString(
 				local_time
@@ -915,7 +981,7 @@ class HtmlView {
 					: datetime.getUTCHours(),
 				2 );
 			document.getElementById( 'datetime-hours' ).value = hours;
-			//document.getElementById( 'os-hours' ).value = hours;
+			document.getElementById( 'os-hours' ).innerHTML = hours;
 
 			let minutes = Thizz.intToString(
 				local_time
@@ -923,11 +989,12 @@ class HtmlView {
 					: datetime.getUTCMinutes(),
 				2 );
 			document.getElementById( 'datetime-minutes' ).value = minutes;
-			//document.getElementById( 'os-minutes' ).value = minutes;
+			document.getElementById( 'os-minutes' ).innerHTML = minutes;
 
 			// Seconds or millis can't differ between timezones.
 			let seconds = Thizz.intToString( datetime.getUTCSeconds(), 2 );
 			document.getElementById( 'datetime-seconds' ).value = seconds;
+			document.getElementById( 'os-seconds' ).innerHTML = seconds;
 
 			document.getElementById( 'toggle-clock' ).value =
 				API.isTimeStopped() ? 'Clock Stopped' : 'Clock Runnimg';
@@ -1010,6 +1077,7 @@ class HtmlView {
 			Thizz.setValue( 'location', 'planet' );
 
 		}
+
 		Thizz.setHomePlanet();
 
 	}
@@ -1022,13 +1090,13 @@ class HtmlView {
 
 			elem.style = {};
 			elem.className = 'option';
-			elem.onclick = Thizz.realTime;
+			elem.disabled = false;
 
 		} else {
 
 			elem.style.color = 'grey';
 			elem.className = 'nonoption';
-			elem.onclick = null;
+			elem.disabled = true;
 
 		}
 
@@ -1046,6 +1114,7 @@ class HtmlView {
 			}
 
 		}
+
 		return str;
 
 	}
@@ -1072,6 +1141,7 @@ class HtmlView {
 			rollable.style.display = '';
 
 		}
+
 		const noRollSet = API.getSetting( 'view', 'noroll' );
 		rollable.value = noRollSet ? 'No Roll' : 'Can Roll';
 		// document.getElementById( 'roll-range' ).disabled = API.getNoRoll();

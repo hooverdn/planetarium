@@ -90,6 +90,7 @@ Line3X.prototype.clampToLine = function () {
 			return true;
 
 		}
+
 		return false;
 
 	};
@@ -203,6 +204,7 @@ Line3X.prototype.lineClosestPoints = function () {
 				this.closestPointToPoint( thatTarget, clampToThisLine, thisTarget );
 
 			}
+
 			this.pointOnLine( thisTarget, clampToThisLine );
 			that.pointOnLine( thatTarget, clampToThatLine );
 			return;
@@ -249,6 +251,7 @@ Line3X.prototype.lineClosestPoints = function () {
 			that.pointOnLine( thatTarget, clampToThatLine );
 
 		}
+
 		this.pointOnLine( thisTarget, clampToThisLine );
 		that.pointOnLine( thatTarget, clampToThatLine );
 

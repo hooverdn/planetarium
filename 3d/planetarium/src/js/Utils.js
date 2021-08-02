@@ -220,9 +220,11 @@ Utils.toSpherical = function () {
 				theta *= - 1;
 
 			}
+
 			target.set( radius, phi, theta );
 
 		}
+
 		return target;
 
 	};
@@ -478,7 +480,7 @@ Utils.getWorldCoordinates = function ( obj, vector ) {
 
 Utils.getProjectedCoordinates = function ( obj, camera, vector ) {
 
-	vector = Utils.getWorldCoordinates( obj, vector );
+	Utils.getWorldCoordinates( obj, vector );
 	vector.project( camera );
 
 	return vector;
@@ -643,12 +645,14 @@ Utils.vectorToString = function ( v ) {
 		str += Utils.roundTo2( v.z );
 
 	}
+
 	if ( v.w !== undefined ) {
 
 		str += ', ';
 		str += Utils.roundTo2( v.w );
 
 	}
+
 	str += ')';
 
 	return str;
@@ -756,6 +760,7 @@ Utils.localToWorld = function ( obj, vtr ) {
 		obj.localToWorld( vtr );
 
 	}
+
 	// else no change
 	return vtr;
 
@@ -769,6 +774,7 @@ Utils.worldToLocal = function ( obj, vtr ) {
 		obj.worldToLocal( vtr );
 
 	}
+
 	// else no change
 	return vtr;
 
@@ -786,6 +792,7 @@ Utils.applyM4ToDirection = function () {
 			console.log( 'vec4.w unexpectedly nonzero', vec4 );
 
 		}
+
 		dir.set( vec4.x, vec4.y, vec4.z );
 		return dir;
 

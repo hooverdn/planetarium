@@ -69,6 +69,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage, options ) {
 		titlePage.addCanvasSprite( titleSprite );
 
 	}
+
 	function writeTitle() {
 
 		let dateString = getDateTimeStringUTC( API.getTime(), '%YYYY %MM %DD  %hh:%mm:%ss UTC' );
@@ -82,7 +83,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage, options ) {
 
 	API.toggleTimeStopped( true );
 	//API.setTime( new Date( '2021-06-17T09:00:00Z' ).getTime() ); // float
-	API.setTime( new Date( '2021-06-17T08:45:00Z' ).getTime() );  // fixed
+	API.setTime( new Date( '2021-06-17T08:45:00Z' ).getTime() ); // fixed
 	API.setZoom( 7 );
 	API.setTimezoneOffset( 0 );
 

@@ -76,6 +76,7 @@ class TitlePage {
 			}
 
 		}
+
 		this.scene.remove( canvasSprite.sprite );
 
 	}

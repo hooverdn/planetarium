@@ -117,6 +117,7 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
+
 		return this.radius + labelDiam;
 
 	}
@@ -130,6 +131,7 @@ class LabeledStar extends DecoratedStar {
 			starLabel.setVisible( visible, LabeledStar.labelGroup );
 
 		}
+
 		return starLabel && visible;
 
 	}
@@ -164,6 +166,7 @@ class LabeledStar extends DecoratedStar {
 				up.copy( Utils.yaxis );
 
 			}
+
 			// When generating constellations, we need to init all the stars before returning.
 			let end = initAll ? allStars.length : Math.min( allStars.length, start + 100 );
 			for ( let idx = start; idx < end; idx ++ ) {
@@ -193,6 +196,7 @@ class LabeledStar extends DecoratedStar {
 					}
 
 				}
+
 				star.addToGroup( group );
 
 				//}
@@ -347,6 +351,7 @@ class LabeledStar extends DecoratedStar {
 			this.mesh.localToWorld( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
@@ -360,6 +365,7 @@ class LabeledStar extends DecoratedStar {
 			this.mesh.worldToLocal( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
@@ -454,6 +460,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 			return;
 
 		}
+
 		let bestAngle = undefined;
 		let bestDegrees = undefined;
 		let bestDistance = 0;
@@ -504,6 +511,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 					newDist = Math.min( newDist, this.label.distance( thisPlane, star.label ) );
 
 				}
+
 				let margin = ( this.label.getLabelHeight() + star.label.getLabelHeight() ) / 64;
 				dist = Math.min( dist, newDist - margin );
 
@@ -630,6 +638,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 				dist > ( this.getLabelHeight() + star.getLabelHeight() ) / 64;
 
 		}
+
 		this.label.setVisible( visible, LabeledStar.labelGroup );
 
 		return visible;

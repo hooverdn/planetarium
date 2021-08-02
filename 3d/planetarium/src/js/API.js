@@ -434,6 +434,7 @@ class API {
 			stop = ! time.stopped;
 
 		}
+
 		if ( stop ) {
 
 			time.stop();
@@ -443,6 +444,7 @@ class API {
 			time.start();
 
 		}
+
 		return time.stopped;
 
 	}
@@ -506,6 +508,7 @@ class API {
 			API.setLocalTime();
 
 		}
+
 		ssettings.restoreDefaults( 'time' );
 
 	}
@@ -718,6 +721,7 @@ API.changeTimeComponent = function () {
 			offset = gmtOffset * 3600 * 1000;
 
 		}
+
 		API.getDateObject( offset, dateObj );
 
 		switch ( field ) {

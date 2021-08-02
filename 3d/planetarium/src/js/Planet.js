@@ -113,7 +113,6 @@ class Planet {
 		this.eqRadius2 = this.eqRadius2 ? this.eqRadius2 / AU : this.eqRadius;
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
-		this.meanDistance *= 1000000 / AU;
 		this.ecl = new Vector3();
 
 		// Special cases - moon orbit is relative to earth and earth is
@@ -198,6 +197,7 @@ class Planet {
 			T = julianCenturiesSinceEpoch( unixtime, epochMillis );
 
 		}
+
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
@@ -216,12 +216,14 @@ class Planet {
 			M = l - obar;
 
 		}
+
 		if ( this.b ) {
 
 			M += this.b * T * T +
 				this.c * cosd( this.f * T ) + this.s * sind( this.f * T );
 
 		}
+
 		M %= 360;
 		M = M <= - 180 ? M + 360 : M;
 		M = M > 180 ? M - 360 : M;
@@ -268,6 +270,7 @@ class Planet {
 			pos.copy( this.ecl );
 
 		}
+
 		return pos;
 
 	}
@@ -302,7 +305,6 @@ const planetInfo = {
 		diamKM: 1391400,
 		polarRadius: 695700,
 		eqRadius: 695700,
-		meanDistance: 0.0,
 		color: 0xffff00,
 		a_0: 0.0, a_dot: 0.0, // a
 		e_0: 0.0, e_dot: 0.0, // e
@@ -322,7 +324,6 @@ const planetInfo = {
 		diamKM: 4879, // diam in km
 		polarRadius: 2439.7, // km
 		eqRadius: 2439.7, // km
-		meanDistance: 57.9, // millions of km
 		color: 0x635e58, // color in hex; albedo 0.06
 		bondAlbedo: 0.068,
 		// orbital elements
@@ -342,7 +343,6 @@ const planetInfo = {
 		diamKM: 12104, // diam in km
 		polarRadius: 6051.8,
 		eqRadius: 6051.8,
-		meanDistance: 108.2, // millions of km
 		color: 0xf9d77d, // color in hex; albedo 0.75
 		bondAlbedo: 0.77,
 		a_0: 0.72333566, a_dot: 0.00000390, // a
@@ -361,7 +361,6 @@ const planetInfo = {
 		diamKM: 12756, // diameter in km
 		polarRadius: 6356.752,
 		eqRadius: 6378.137,
-		meanDistance: 149.6, // millions of km
 		color: 0x151d65, //0x6b7084, color in hex; est. albedo 0.30
 		bondAlbedo: 0.306,
 		// orbital elements undefined
@@ -376,7 +375,6 @@ const planetInfo = {
 		polarRadius: 3376.2,
 		eqRadius: 3396.2,
 		diamKM: 6792, // diameter in km
-		meanDistance: 227.9, // millions of km
 		color: 0x795b34, // color in hex, albedo 0.12
 		bondAlbedo: 0.250,
 		a_0: 1.52371034, a_dot: 0.00001847, // a
@@ -398,7 +396,6 @@ const planetInfo = {
 		diamKM: 142984, // diameter in km
 		polarRadius: 66854,
 		eqRadius: 71492,
-		meanDistance: 778.6, // millions of km
 		color: 0xc84b90, // color in hex, albedo 0.52
 		bondAlbedo: 0.343,
 		a_0: 5.20288700, a_dot: - 0.00011607, // a
@@ -421,7 +418,6 @@ const planetInfo = {
 		diamKM: 120536, // diameter in km
 		polarRadius: 54364,
 		eqRadius: 60268,
-		meanDistance: 1433.5, // millions of km
 		color: 0xb89f76, // color in hex; albedo 0.47
 		bondAlbedo: 0.342,
 		a_0: 9.53667594, a_dot: - 0.00125060, // a
@@ -440,7 +436,6 @@ const planetInfo = {
 		diamKM: 50724, // volumetric mean diameter in km
 		polarRadius: 24973,
 		eqRadius: 25559,
-		meanDistance: 2872.5, // millions of km
 		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
 		bondAlbedo: 0.300,
 		a_0: 19.18916464, a_dot: - 0.00196176, // a
@@ -459,7 +454,6 @@ const planetInfo = {
 		diamKM: 49266, // volumetric mean diameter in km
 		polarRadius: 24341,
 		eqRadius: 24764,
-		meanDistance: 4495.1, // millions of km
 		color: 0x2fa0ff,
 		bondAlbedo: 0.290,
 		a_0: 30.06992276, a_dot: 0.00026291, // a
@@ -475,6 +469,7 @@ const planetInfo = {
 	},
 	barycenter: { // of solar system
 		pseudoplanet: true,
+		parent: 'sun',
 		name: 'Barycenter',
 		diamKM: 1391400,
 		polarRadius: 695700,
@@ -497,10 +492,10 @@ const planetInfo = {
 	},
 	moon: {
 		name: 'Moon',
+		parent: 'earth',
 		diamKM: 3474,
 		polarRadius: 1736.0,
 		eqRadius: 1738.1,
-		meanDistance: 149.6, // millions of km
 		color: 0x251e25,
 		bondAlbedo: 0.11,
 		// rotation
@@ -513,8 +508,8 @@ const planetInfo = {
 	'earth-moon': { // barycenter
 		pseudoplanet: true,
 		name: 'Earth-Moon',
+		parent: 'earth',
 		diamKM: 12756, // diameter in km
-		meanDistance: 149.6, // millions of km
 		color: 0x6b7084, // color in hex; est. albedo 0.30
 		a_0: 1.00000261, a_dot: 0.00000562, // a
 		e_0: 0.01671123, e_dot: - 0.00004392, // e
@@ -529,13 +524,12 @@ const planetInfo = {
 // https://ssd.jpl.nasa.gov/?sat_elem
 let moonInfo = {
 	phobos: {
-		planet: 'mars',
+		parent: 'mars',
 		name: 'Phobos',
 		diamKM: 10.2 * 2,
 		eqRadius1: 13.0,
 		eqRadius2: 11.4,
 		polarRadius: 9.1,
-		meanDistance: 227.9, // millions of km
 		color: 0xff0000,
 		epoch: e1950_01_01_00TT,
 		a_0: 9376 / AU, a_dot: 0,
@@ -549,13 +543,12 @@ let moonInfo = {
 		rotationAtEpoch: 270,
 	},
 	deimos: {
-		planet: 'mars',
+		parent: 'mars',
 		name: 'Deimos',
 		diamKM: 6.2 * 2,
 		eqRadius1: 7.8,
 		eqRadius2: 6.0,
 		polarRadius: 5.1,
-		meanDistance: 227.9, // millions of km
 		color: 0x00ff00,
 		epoch: e1950_01_01_00TT,
 		a_0: 23458 / AU, a_dot: 0,
@@ -569,10 +562,9 @@ let moonInfo = {
 		rotationAtEpoch: 270, //- 19.41,
 	},
 	io: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Io',
 		diamKM: 1821.5 * 2,
-		meanDistance: 778.6, // millions of km, same as jupiter
 		color: 0xff0000,
 		epoch: e1997_01_16_00TT,
 		a_0: 421800 / AU, a_dot: 0,
@@ -586,10 +578,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	europa: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Europa',
 		diamKM: 1560.8 * 2,
-		meanDistance: 778.6, // millions of km, same as jupiter
 		color: 0x00ff00,
 		epoch: e1997_01_16_00TT,
 		a_0: 671100 / AU, a_dot: 0,
@@ -603,10 +594,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ganymede: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Ganymede',
 		diamKM: 2631.2 * 2,
-		meanDistance: 778.6, // millions of km, same as jupiter
 		color: 0x0000ff,
 		epoch: e1997_01_16_00TT,
 		a_0: 1070400 / AU, a_dot: 0,
@@ -620,10 +610,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	callisto: {
-		planet: 'jupiter',
+		parent: 'jupiter',
 		name: 'Callisto',
 		diamKM: 2410.3 * 2,
-		meanDistance: 778.6, // millions of km, same as jupiter
 		color: 0xffff00,
 		epoch: e1997_01_16_00TT,
 		a_0: 1882700 / AU, a_dot: 0,
@@ -636,29 +625,47 @@ let moonInfo = {
 		rotationRate: 'synchronous', //21.5710728 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
-	// amalthea: {
-	// 	planet: 'jupiter',
-	// 	name: 'Amalthea',
-	// 	diamKM: 87 * 2,
-	// 	meanDistance: 778.6, // millions of km, same as jupiter
-	// 	color: 0xffff00,
-	// 	epoch: e1997_01_16_00TT,
-	// 	a_0: 181400 / AU, a_dot: 0,
-	// 	e_0: 0.0032, e_dot: 0,
-	// 	i_0: 0.380, i_dot: 0,
-	// 	M_0: 185.194, M_dot: 722.6317143 * 36525,
-	// 	obar_0: 155.873, obar_dot: 36000000 / 196,
-	// 	oMega_0: 108.946, oMega_dot: 36000000 / 393,
-	// 	refPlane: { ra: 268.057, decl: 64.495 },
-	// 	celestialPole: { ra: 268.639, decl: 64.749 },
-	// 	rotationRate: 'synchronous', //15000 / 498, // synchronous
-	// 	rotationAtEpoch: 0,
-	// },
+	amalthea: {
+		parent: 'jupiter',
+		name: 'Amalthea',
+		diamKM: 87 * 2,
+		color: 0xffff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 181400 / AU, a_dot: 0,
+		e_0: 0.0032, e_dot: 0,
+		i_0: 0.380, i_dot: 0,
+		M_0: 185.194, M_dot: 722.6317143 * 36525,
+		obar_0: 155.873, obar_dot: 36000000 / 196,
+		oMega_0: 108.946, oMega_dot: 36000000 / 393,
+		refPlane: { ra: 268.057, decl: 64.495 },
+		celestialPole: { ra: 268.639, decl: 64.749 },
+		rotationRate: 'synchronous', //15000 / 498, // synchronous
+		rotationAtEpoch: 0,
+	},
+	thebe: {
+		parent: 'jupiter',
+		name: 'Thebe',
+		diamKM: 50 * 2,
+		eqRadius1: 58,
+		eqRadius2: 49,
+		polarRadius: 42,
+		color: 0xffff00,
+		epoch: e1997_01_16_00TT,
+		a_0: 221900 / AU, a_dot: 0,
+		e_0: 0.0176, e_dot: 0,
+		i_0: 1.080, i_dot: 0,
+		M_0: 135.956, M_dot: 533.7002568 * 36525,
+		obar_0: 234.269, obar_dot: 36000000 / 390,
+		oMega_0: 235.694, oMega_dot: 36000000 / 797,
+		refPlane: { ra: 268.057, decl: 64.495 },
+		//celestialPole: { ra: 268.639, decl: 64.749 },
+		rotationRate: 'synchronous', //15000 / 498, // synchronous
+		rotationAtEpoch: 0,
+	},
 	titan: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Titan',
 		diamKM: 2575 * 2,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 1221865 / AU, a_dot: 0,
@@ -672,13 +679,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	rhea: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Rhea',
 		diamKM: 763 * 2,
 		eqRadius1: 765,
 		eqRadius2: 763,
 		polarRadius: 762,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 527068 / AU, a_dot: 0,
@@ -692,13 +698,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	tethys: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Tethys',
 		diamKM: 530 * 2,
 		eqRadius1: 538,
 		eqRadius2: 528,
 		polarRadius: 526,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 294672 / AU, a_dot: 0,
@@ -712,13 +717,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// dione: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Dione',
 	// 	diamKM: 561.5 * 2,
 	// 	eqRadius1: 563,
 	// 	eqRadius2: 561,
 	// 	polarRadius: 560,
-	// 	meanDistance: 1433.5, // millions of km
 	// 	color: 0x7f7f7f,
 	// 	epoch: j2000_millis,
 	// 	a_0: 377415 / AU, a_dot: 0,
@@ -733,12 +737,11 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	iapetus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Iapetus',
 		diamKM: 734 * 2,
 		eqRadius: 746,
 		polarRadius: 712,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 3560854 / AU, a_dot: 0,
@@ -752,13 +755,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	enceladus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Enceladus',
 		diamKM: 252 * 2,
 		eqRadius1: 257,
 		eqRadius2: 251,
 		polarRadius: 248,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 238042 / AU, a_dot: 0,
@@ -772,10 +774,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// methone: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Methone',
 	// 	diamKM: 1.6 * 2,
-	// 	meanDistance: 1433.5, // millions of km
 	// 	color: 0x7f7f7f,
 	// 	epoch: j2000_millis,
 	// 	a_0: 194402 / AU, a_dot: 0,
@@ -789,13 +790,12 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	mimas: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Mimas',
 		diamKM: 197 * 2,
 		eqRadius1: 208,
 		eqRadius2: 197,
 		polarRadius: 191,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 185539 / AU, a_dot: 0,
@@ -809,10 +809,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	// anthe: {
-	// 	planet: 'saturn',
+	// 	parent: 'saturn',
 	// 	name: 'Anthe',
 	// 	diamKM: 1 * 2,
-	// 	meanDistance: 1433.5, // millions of km
 	// 	color: 0x7f7f7f,
 	// 	epoch: j2000_millis,
 	// 	a_0: 196888 / AU, a_dot: 0,
@@ -826,13 +825,12 @@ let moonInfo = {
 	// 	rotationAtEpoch: 0,
 	// },
 	pallene: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pallene',
 		diamKM: 2.6 * 2,
 		eqRadius1: 2.9,
 		eqRadius2: 2.8,
 		polarRadius: 2.0,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 212282 / AU, a_dot: 0,
@@ -846,13 +844,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	atlas: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Atlas',
 		diamKM: 16 * 2,
 		eqRadius1: 20,
 		eqRadius2: 18,
 		polarRadius: 9,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 137774 / AU, a_dot: 0,
@@ -866,13 +863,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	daphnis: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Daphnis',
 		diamKM: 3.8 * 2,
 		eqRadius1: 4.3,
 		eqRadius2: 4.1,
 		polarRadius: 3.2,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 136504 / AU, a_dot: 0,
@@ -886,13 +882,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	pan: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pan',
 		diamKM: 14 * 2,
 		eqRadius1: 17,
 		eqRadius2: 16,
 		polarRadius: 10,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		//a_0: 133585 / AU, a_dot: 0,
@@ -907,13 +902,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	prometheus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Prometheus',
 		diamKM: 45 * 2,
 		eqRadius1: 68,
 		eqRadius2: 40,
 		polarRadius: 30,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 139429 / AU, a_dot: 0,
@@ -927,13 +921,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	pandora: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Pandora',
 		diamKM: 42 * 2,
 		eqRadius1: 52,
 		eqRadius2: 41,
 		polarRadius: 32,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 141810 / AU, a_dot: 0,
@@ -947,13 +940,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	janus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Janus',
 		diamKM: 87 * 2,
 		eqRadius1: 102,
 		eqRadius2: 93,
 		polarRadius: 76,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 151450 / AU, a_dot: 0,
@@ -967,13 +959,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	epimetheus: {
-		planet: 'saturn',
+		parent: 'saturn',
 		name: 'Epimetheus',
 		diamKM: 58 * 2,
 		eqRadius1: 65,
 		eqRadius2: 57,
 		polarRadius: 53,
-		meanDistance: 1433.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 151450 / AU, a_dot: 0,
@@ -987,13 +978,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	miranda: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Miranda',
 		diamKM: 235 * 2,
 		eqRadius1: 240,
 		eqRadius2: 234.2,
 		polarRadius: 232.9,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
 		a_0: 129900 / AU, a_dot: 0,
@@ -1007,13 +997,12 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ariel: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Ariel',
 		diamKM: 578 * 2,
 		eqRadius1: 581.1,
 		eqRadius2: 577.9,
 		polarRadius: 577.7,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
 		a_0: 190900 / AU, a_dot: 0,
@@ -1027,10 +1016,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	umbriel: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Umbriel',
 		diamKM: 584.7 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
 		a_0: 266000 / AU, a_dot: 0,
@@ -1044,10 +1032,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	titania: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Titania',
 		diamKM: 788.9 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
 		a_0: 436300 / AU, a_dot: 0,
@@ -1061,10 +1048,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	oberon: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Oberon',
 		diamKM: 761.4 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1980_01_01_00TT,
 		a_0: 583500 / AU, a_dot: 0,
@@ -1078,10 +1064,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	cordelia: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Cordelia',
 		diamKM: 20 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1986_01_19_50TT,
 		a_0: 49800 / AU, a_dot: 0,
@@ -1095,10 +1080,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	ophelia: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Ophelia',
 		diamKM: 21 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1986_01_19_50TT,
 		a_0: 53800 / AU, a_dot: 0,
@@ -1112,10 +1096,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	margaret: {
-		planet: 'uranus',
+		parent: 'uranus',
 		name: 'Margaret',
 		diamKM: 10 * 2,
-		meanDistance: 2872.5, // millions of km
 		color: 0x7f7f7f,
 		epoch: e1986_01_19_50TT,
 		a_0: 14146700 / AU, a_dot: 0,
@@ -1129,10 +1112,9 @@ let moonInfo = {
 		rotationAtEpoch: 0,
 	},
 	triton: {
-		planet: 'neptune',
+		parent: 'neptune',
 		name: 'Triton',
 		diamKM: 1353.4 * 2,
-		meanDistance: 4495.1, // millions of km
 		color: 0x7f7f7f,
 		epoch: j2000_millis,
 		a_0: 354759 / AU, a_dot: 0,
@@ -1145,30 +1127,52 @@ let moonInfo = {
 		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
-	// proteus: {
-	// 	planet: 'neptune',
-	// 	name: 'Proteus',
-	// 	diamKM: 210 * 2,
-	// 	meanDistance: 4495.1, // millions of km
-	// 	color: 0x7f7f7f,
-	// 	epoch: j2000_millis,
-	// 	a_0: 117646 / AU, a_dot: 0,
-	// 	e_0: 0.0005, e_dot: 0,
-	// 	i_0: 0.075, i_dot: 0,
-	// 	M_0: 250.938, M_dot: 320.7656245 * 36525,
-	// 	obar_0: 67.968, obar_dot: 36000000 / 6380,
-	// 	oMega_0: 315.131, oMega_dot: 36000000 / 12727,
-	// 	refPlane: { ra: 299.456, decl: 43.414 },
-	// 	celestialPole: { ra: 299.406, decl: 42.432 },
-	// 	rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
-	// 	rotationAtEpoch: 0,
-	// },
+	proteus: {
+		parent: 'neptune',
+		name: 'Proteus',
+		diamKM: 210 * 2,
+		eqRadius1: 220,
+		eqRadius2: 200,
+		polarRadius: 200,
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 117646 / AU, a_dot: 0,
+		e_0: 0.0005, e_dot: 0,
+		i_0: 0.075, i_dot: 0,
+		M_0: 250.938, M_dot: 320.7656245 * 36525,
+		obar_0: 67.968, obar_dot: 36000000 / 6380,
+		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
+		refPlane: { ra: 299.456, decl: 43.414 },
+		celestialPole: { ra: 299.406, decl: 42.432 },
+		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
+		rotationAtEpoch: 0,
+	},
+	larissa: {
+		parent: 'neptune',
+		name: 'Larissa',
+		diamKM: 100 * 2,
+		eqRadius1: 102,
+		eqRadius2: 92,
+		polarRadius: 84,
+		color: 0x7f7f7f,
+		epoch: j2000_millis,
+		a_0: 73548 / AU, a_dot: 0,
+		e_0: 0.0014, e_dot: 0,
+		i_0: 0.205, i_dot: 0,
+		M_0: 166.246, M_dot: 649.0540770 * 36525,
+		obar_0: 249.891, obar_dot: 36000000 / 1257,
+		oMega_0: 308.127, oMega_dot: 36000000 / 2516,
+		refPlane: { ra: 299.456, decl: 43.414 },
+		//celestialPole: { ra: 299.456, decl: 43.414 },
+		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
+		rotationAtEpoch: 0,
+	},
 };
 
 
 planetInfo.mars.moonNames = [ 'phobos', 'deimos' ];
 planetInfo.jupiter.moonNames =
-	[ 'io', 'europa', 'ganymede', 'callisto', 'amalthea' ];
+	[ 'io', 'europa', 'ganymede', 'callisto', 'amalthea', 'thebe' ];
 planetInfo.saturn.moonNames =
 	[ 'titan', 'rhea', /*'dione',*/ 'tethys', 'iapetus', 'enceladus',
 	  'mimas', 'atlas', 'daphnis', 'pan',
@@ -1176,7 +1180,7 @@ planetInfo.saturn.moonNames =
 	  'pallene',
 	  'prometheus', 'pandora', 'janus', 'epimetheus', ];
 planetInfo.neptune.moonNames =
-	[ 'triton', 'proteus' ];
+	[ 'larissa', 'proteus', 'triton' ];
 
 let planetObjects = {};
 for ( let key in planetInfo ) {

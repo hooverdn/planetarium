@@ -27,7 +27,23 @@ import Utils from './Utils.js';
 import { MOUSE } from '../../js/three.js/three.module.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
-let monthInterval = undefined;
+let dateTimeInterval = undefined;
+let dateTimeTimeout = undefined;
+
+function getTimeUnit( ev ) {
+
+	let id = ev.target.id;
+
+	if ( id.indexOf( 'year' ) >= 0 ) return 'year';
+	if ( id.indexOf( 'month' ) >= 0 ) return 'month';
+	if ( id.indexOf( 'date' ) >= 0 ) return 'date';
+	if ( id.indexOf( 'hours' ) >= 0 ) return 'hours';
+	if ( id.indexOf( 'minutes' ) >= 0 ) return 'minutes';
+	if ( id.indexOf( 'seconds' ) >= 0 ) return 'seconds';
+	return undefined;
+
+}
+
 
 class HtmlController {
 
@@ -118,6 +134,7 @@ class HtmlController {
 				disp.value = roundToStepAsString( val, disp.step );
 
 			}
+
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
@@ -152,6 +169,7 @@ class HtmlController {
 				disp.value = roundToStepAsString( log, disp.step );
 
 			}
+
 			let val = parseFloat( input.value );
 			if ( isNaN( val ) ) return;
 
@@ -189,6 +207,7 @@ class HtmlController {
 			planet = document.getElementById( item ).value;
 
 		}
+
 		if ( planet !== 'none' ) {
 
 			API.viewPlanet( planet );
@@ -216,6 +235,7 @@ class HtmlController {
 			value = document.getElementById( item ).value;
 
 		}
+
 		switch ( section + '-' + item ) {
 
 		case 'location-planet':
@@ -242,6 +262,7 @@ class HtmlController {
 			API.setSetting( section, item, value );
 
 		}
+
 		return value;
 
 	}
@@ -357,12 +378,28 @@ class HtmlController {
 
 	}
 
-	// static updateOsControls( section, item ) {
+	static updateOsControls() {
 
-	// 	let osControlsOn = document.getElementById( item ).value === 'true';
-	// 	API.setSetting( section, item, osControlsOn );
+		let osControlsState;
+		switch ( document.getElementById( 'os_controls_on' ).value ) {
 
-	// }
+		case 'Yes':
+			osControlsState = 'maybe';
+			break;
+
+		case 'Maybe':
+			osControlsState = 'no';
+			break;
+
+		case 'No':
+			osControlsState = 'yes';
+			break;
+
+		}
+
+		API.setSetting( 'information', 'os_controls_on', osControlsState );
+
+	}
 
 	static geolocate() {
 
@@ -383,6 +420,7 @@ class HtmlController {
 			if ( isNaN( val ) ) return;
 
 		}
+
 		if ( typeof val === 'number' && ! isNaN( val ) ) {
 
 			API.setTimeRate( val );
@@ -427,6 +465,7 @@ class HtmlController {
 			}
 
 		}
+
 		return str;
 
 	}
@@ -499,65 +538,84 @@ class HtmlController {
 			break;
 
 		}
+
 		API.changeTimeComponent( field, target.value );
 
 	}
 
-	static changeMonth( ch ) {
+	static changeDateTime( unit, ch ) {
 
-		let month = parseInt( document.getElementById( 'datetime-month' ).value );
+		let val = parseInt( document.getElementById( 'datetime-' + unit ).value );
 
-		API.changeTimeComponent( 'month', month + ch );
+		API.changeTimeComponent( unit, val + ch );
 
 	}
 
-	static startIncrementMonth( ev ) {
+	static startIncrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
+		let unit = getTimeUnit( ev );
 
-		HtmlController.changeMonth( 1 );
+		HtmlController.changeDateTime( unit, 1 );
 
-		monthInterval = window.setInterval( function () {
+		dateTimeTimeout = window.setTimeout( function () {
 
-			HtmlController.changeMonth( 1 );
+			if ( dateTimeTimeout ) {
+
+				dateTimeTimeout = undefined;
+
+				dateTimeInterval = window.setInterval( function () {
+
+					HtmlController.changeDateTime( unit, 1 );
+
+				}, 100 );
+
+			}
 
 		}, 150 );
 
 	}
 
-	static startDecrementMonth( ev ) {
+	static startDecrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
+		let unit = getTimeUnit( ev );
 
-		HtmlController.changeMonth( - 1 );
+		HtmlController.changeDateTime( unit, - 1 );
 
-		monthInterval = window.setInterval( function () {
+		dateTimeTimeout = window.setTimeout( function () {
 
-			HtmlController.changeMonth( - 1 );
+			if ( dateTimeTimeout ) {
+
+				dateTimeInterval = window.setInterval( function () {
+
+					HtmlController.changeDateTime( unit, - 1 );
+
+				}, 100 );
+
+			}
 
 		}, 150 );
 
 	}
 
-	static stopIncrementMonth( ev ) {
+	static stopIncrementDateTime( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
 
-		window.clearInterval( monthInterval );
-		monthInterval = undefined;
+		if ( dateTimeTimeout !== undefined ) window.clearTimeout( dateTimeTimeout );
+		if ( dateTimeInterval !== undefined ) window.clearInterval( dateTimeInterval );
+		dateTimeTimeout = undefined;
+		dateTimeInterval = undefined;
 
 	}
 
-	static stopDecrementMonth( ev ) {
+	static stopDecrementDateTime( ev ) {
 
-		ev.preventDefault();
-		ev.stopPropagation();
-
-		window.clearInterval( monthInterval );
-		monthInterval = undefined;
+		HtmlController.stopIncrementDateTime( ev );
 
 	}
 
@@ -605,17 +663,16 @@ class HtmlController {
 
 	static enableOptionElement( elem, enabled ) {
 
+		elem.disabled = ! enabled;
 		if ( enabled ) {
 
 			elem.style = {};
 			elem.className = 'option';
-			elem.onclick = Thizz.realTime;
 
 		} else {
 
 			elem.style.color = 'grey';
 			elem.className = 'nonoption';
-			elem.onclick = null;
 
 		}
 
@@ -716,6 +773,7 @@ class HtmlController {
 			index += ( 1 + Math.round( index / len ) ) * len;
 
 		}
+
 		elem.selectedIndex = index;
 
 	}

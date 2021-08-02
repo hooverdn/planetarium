@@ -127,6 +127,7 @@ class Viewer {
 			this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
 
 		}
+
 		this.latitude = modLat( ssettings.get( 'location', 'latitude' ) );
 		this.longitude = ssettings.get( 'location', 'longitude' );
 		this.altitude = ssettings.get( 'location', 'altitude' );
@@ -151,6 +152,7 @@ class Viewer {
 			viewer = new Viewer( near, far, isMobile );
 
 		}
+
 		return viewer;
 
 	}
@@ -185,6 +187,7 @@ class Viewer {
 			this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 		}
+
 		this.setZoomNoAdjust( zoom );
 
 	}
@@ -304,6 +307,7 @@ class Viewer {
 			break;
 
 		}
+
 		Bands.bands.setPlanet( planetName );
 		this.updatePositionAndView();
 
@@ -321,12 +325,14 @@ class Viewer {
 			return false;
 
 		}
+
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
 			this.setInitialHomePlanet( planetName );
 			return true;
 
 		}
+
 		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName )
 			return false;
 
@@ -380,6 +386,7 @@ class Viewer {
 					);
 
 				}
+
 				let coBeta = alpha + theta;
 				qDirChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
 				this.worldZenith.applyQuaternion( qDirChange );
@@ -402,6 +409,7 @@ class Viewer {
 				}
 
 			}
+
 			break;
 
 		}
@@ -499,6 +507,7 @@ class Viewer {
 					this.setCameraPosition();
 
 				}
+
 				this.rotateCameraByPlanetQuaternion(
 					this.trackedPlanet,
 					this.planetCameraQuaternion
@@ -510,6 +519,7 @@ class Viewer {
 				this.camera.updateWorldMatrix( true );
 
 			}
+
 			this.computePlanetToCameraQuaternion();
 
 		}
@@ -630,6 +640,7 @@ class Viewer {
 				);
 
 			}
+
 			break;
 
 		default:
@@ -651,6 +662,7 @@ class Viewer {
 			}
 
 		}
+
 		this.saveViewElements();
 
 	}
@@ -760,7 +772,8 @@ class Viewer {
 			}
 
 			}
-			//this.setCameraPosition();
+
+			this.setCameraPosition();
 
 		}
 
@@ -811,6 +824,7 @@ class Viewer {
 			this.updatePositionAndView();
 
 		}
+
 		// causes view to move when changing planets.
 		this.fireViewListeners();
 
@@ -936,6 +950,7 @@ Viewer.prototype.rotateEquatorial = function () {
 			wEuler.z = Utils.radians( bearing );
 
 		}
+
 		this.cameraWorldQuaternion.setFromEuler( wEuler );
 		this.cameraWorldQuaternion.premultiply(
 			DecoratedPlanet.homePlanet.poleQ.conjugate()
@@ -1054,6 +1069,7 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 				upTmp.copy( upDir );
 
 			}
+
 			Utils.worldDirectionToLocal( obj.parent, upTmp );
 			localQ.copy( obj.quaternion );
 			upTmp.applyQuaternion( localQ.conjugate() );
@@ -1068,6 +1084,7 @@ Viewer.prototype.getQuaternionToWorldPosition = function () {
 			posQ.multiply( upQ );
 
 		}
+
 		localQ.copy( posQ );
 		Utils.localQuaternionToWorld( obj, localQ, posQ );
 
@@ -1115,6 +1132,7 @@ Viewer.prototype.saveViewElements = function () {
 			euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
 
 		}
+
 		let elevation = Utils.degrees( euler.x );
 		let rotation = Utils.degrees( euler.y ) - 90;
 		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
@@ -1190,6 +1208,7 @@ Viewer.prototype.computePlanetToCameraQuaternion = function () {
 			this.planetCameraQuaternion = new Quaternion();
 
 		}
+
 		quaternion = quaternion || this.planetCameraQuaternion;
 
 		planet.updateWorldMatrix( true );
@@ -1270,6 +1289,7 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 			planetWQ.multiply( postQ );
 
 		}
+
 		this.setCameraRotationByWorldQuaternion( planetWQ );
 		this.camera.quaternion.normalize();
 
@@ -1495,6 +1515,7 @@ Viewer.prototype.isPlanetVisible = function () {
 			zoom = this.camera.zoom;
 
 		}
+
 		planet.getWorldPosition( planetWPos );
 		this.camera.getWorldPosition( cameraWPos );
 		diff.subVectors( planetWPos, cameraWPos );

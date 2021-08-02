@@ -1,14 +1,14 @@
 {
     "env": {
         "browser": true,
-        "es6": true
+        "es2020": true
     },
 	"globals": {
 		"Detector": true
 	},
     "extends": "mdcs",
     "parserOptions": {
-		"ecmaVersion": 8
+		"ecmaVersion": 11
     },
     "rules": {
         "indent": [

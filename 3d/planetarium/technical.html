@@ -45,7 +45,7 @@
 
     <h3>Methods and Background</h3>
 
-    <h4>A Planetarium or Star Map Implemented in WebGL and three.js</h4>
+    <h4>An Interactive 3-D Solar System Model and Star Map Implemented in WebGL and three.js</h4>
 
     <p>
       The idea of implementing a planetarium using a 3-D graphics system
@@ -59,7 +59,7 @@
           the observer point it in the desired direction.</li>
 		<li>Let the 3-D system do the rest.</li>
       </ul>
-      The model must be much the same as Kepler's model of the solar
+      This model will be much the same as Kepler's model of the solar
       system, and the method of computing the positions of the planets
       is just a modernization of his in which the parameters change with
       time.
@@ -67,7 +67,7 @@
     <p>
       With WebGL, this can be done on a web page that anybody can
       access.  With the three.js library, the 3-D part of the
-      programming is relatively easy.
+      programming is <i>relatively</i> easy.
     </p>
 
     <h4>Stars</h4>
@@ -111,7 +111,7 @@
   Planetarium with the NASA
   photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
   taken from the International Space Station.  I think the Planetarium
-  comes pretty close to the photo.  In particular, my made-up method
+  comes pretty close to the photo.  In particular, the made-up method
   for converting <i>B &ndash; V</i> to RBG must be not too bad after
   all.
 </p>
@@ -165,12 +165,32 @@
 	 target="_blank">Planetary Satellite Mean Orbital Parameters</a>.
 </p>
 <p>
-  I don't have any information about where longitude zero is for
-  planets other than earth or how rotated they are at any given
-  moment, so I have determined that arbitrarily.  Longitude 0 is
-  the left edge of the image I have used for the planet and I have
-  used 0 as the rotation of the planet at the start of the J2000 Julian
-  epoch.
+  For planets that have an observable longitude &ndash; Mercury,
+  Earth, and Mars &ndash; I have made the line of longitude zero
+  correspond to the proper place on planet's image, which has always
+  been either the left edge or the middle.  I also found a map of Jupiter that
+  gave longitudes and latitudes and followed that for longitude,
+  though I don't know how useful that really is on a planet covered by
+  clouds driven by high winds.  For the other planets &ndash; Venus,
+  Saturn, Uranus, Neptune &ndash; longitude is arbitray.
+</p>
+<p>
+  In any case, except for Earth, I don't have any information giving
+  the rotation of a planet at any given epoch and the rotation rates I
+  have are not especially accurate, so how they are rotated in the
+  planetarium will not correspond to how they are actually rotated, if
+  you have a powerful enough telescope to see that.
+</p>
+<p>
+  Synchronously rotating moons do not have this problem.  The line
+  of longitude zero always points toward the parent planet (at least
+  in the Planetarium).  I have aligned the images of the moons so that
+  their line of longitude zero goes through the point nearest the
+  parent planet.  When a moon is not an oblate spheroid (all the
+  smaller moons), I have also oriented its shape so the longitude 0
+  end is closest to the parent planet.<br>
+  I have probably got this wrong in a few cases.  Send any corrections
+  to doguleez@gmail.com.
 </p>
 <p>
   Each planet has its own ecliptic (purple line), indicating the plane
@@ -181,21 +201,59 @@
   entering its northern hemisphere.
 </p>
 <p>
-  Each moon has its own ecliptic (green line), showing the plane of its orbit
-  around its planet, and also inherits its parent planet's ecliptic (purple) as
-  the plane of its orbit around the Sun.  As for planets, declination
-  corresponds to latitude.  The line of right ascension 0 is the point
-  where the moon's planet crosses the moon's equator entering the
-  moons northern hemisphere.
+  For moons, I have used the parent planet's ecliptic, since that is
+  still the approximate plane of the moon's orbit around the Sun.  I
+  have treated declination, and right ascension as for planets.  A
+  moon also has a plane of its orbit around its planet, but in most
+  cases this is very close to the moon's equator, so I have not
+  represented it.
 </p>
 <p>
-  Planet textures come from various sources.
+  Almost all the moons represented rotate synchronously, once for each
+  orbit around its planet.  The Planetarium represents a few moons for
+  which I don't have rotation information (such as Uranus's moons Ophelia, Cordelia,
+  and Margaret).  The Planetarium treats their rotation as
+  synchronous, too.
+</p>
+<p>
+  Many of the moons represented in the Planetarium are not very round.
+  For Phobos and Deimos, Thebe, Amalthea, Larissa, and Proteus there
+  are old, not very detailed 3-D models by Philip Stooke, pioneer of
+  the "geography" of small bodies in the Solar System.  (I found them
+  on the
+  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
+  Bodies Data Ferret</a>.)  I used these models rather than newer,
+  more detailed ones because they are simple, small, and
+  computationally cheap.  When there is a good image of a moon to go
+  with the model (Phobos!), they seem pretty adequate.  Even when
+  there is no image, they seem more realistic that prolate ellipsoids.
+</p>
+
+<p>
+  the Planetarium represents non-spherical moons with no 3-D model
+  them as ellipsoids with axes as given in the "Bulk parameters"
+  section of their parent planet's "Satellite Fact Sheet"
+  under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  target="_blank">NASA
+  Planetary Fact Sheets</a> page.  For example, for Jupiter, the
+  satellite fact sheet page is
+  <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+  target="_blank">Jovian Satellite Fact Sheet Page</a>.
+</p>
+
+<p>
+  Planet images (textures) come from various sources.
   <ul>
 	<li>
 	  Mercury, Mars, Jupiter, Saturn and its rings, Uranus and its
 	  rings, and Neptune from
 	  <a href="http://planetpixelemporium.com"
 		 target="_blank">JHT's Planetary Pixel Emporium</a>.
+	</li>
+	<li>
+	  Venus from NASA/JPL/Seal via
+	  <a href="https://solarviews.com/cap/venus/venuscyl4.htm"
+	  target="_blank">Solar Views</a>.
 	</li>
 	<li>
 	  The Earth image is the familiar
@@ -206,14 +264,33 @@
 	</li>
 	<li>
 	  The moon image and an accompanying bump map come from
-	  <a href="https://svs.gsfc.nasa.gov/4720">NASA Scientific
-	  Visualization Studio CGI Moon Kit</a>.  (No CGI here, though.)
+	  <a href="https://svs.gsfc.nasa.gov/4720" target="_blank">NASA Scientific
+		Visualization Studio CGI Moon Kit</a>.
+	</li>
+	<li>
+	  Images for
+	  Phobos, Deimos, Io, Ganymede, Europa, Callisto,
+	  Prometheus, Miranda, Titania, Oberon, Triton,
+	  and Proteus
+	  from USGS Astropedia Annex, originally from NASA.  I originally
+	  found many of them via the excellent 
+	  <a href="https://solarviews.com/cap/index/index.html"
+		 target="_blank">Solar Views</a> site.
+	</li>
+	<li>
+	  Images for Enceladus, Mimas, Iapetus, Tethys, Mimas, Iapetus,
+	  Tethys, and Rhea are from
+	  <a href="https://solarsystem.nasa.gov" target="_blank">
+		NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary
+		Institute</a>.
+	</li>
   </ul>
 </p>
 
 
 	<h3>Issues and Limitations</h3>
 
+	<p>Here are <i>some</i> things the Planetarium is not doing right.
     <ul>
       <li>
         Objects are distorted (stretched), especially far from the
@@ -221,15 +298,36 @@
         projection of the model onto the screen,
       </li>
       <li>
-        So far, neither the Milky Way nor Messier objects (nebulae) are represented.
+        So far, neither the Milky Way nor Messier objects (nebulae)
+        are represented.  Will the Kilky way ever be?  If you expect
+        zooming in to resolve individual stars in the Milky Way, then
+        it will not happen until incredible computing power is
+        available on most systems.  Messier objects will have to be
+        treated on an individual basis.  So don't hold your breath.
       </li>
       <li>
-        Refraction effects near the horizon are not modeled.
+        Except for the color shift toward blue when going from the
+        surface of the Earth to space, atmospheres are not modeled.
       </li>
       <li>
         Oblateness is modeled as far as shape but does not affect
         which way is considered "up".
       </li>
+	  <li>
+		Except for Earth and synchronous moons, current rotation of a
+		planet will not correspond to how the planet is actually
+		rotated.
+	  </li>
+	  <li>
+		The Planetarium does not model the precession of the rotational
+		axes of any bodies.
+	  </li>
+	  <li>
+		Chaotic behavior of orbits of moons &ndash; mutual
+		perturbation of nearby moons, swapping of orbits by Janus and
+		Epimetheus &ndash; are not modeled by the Planetarium.  Alas
+		for the imperfections of the sublunary world!
+	  </li>
     </ul>
 
 

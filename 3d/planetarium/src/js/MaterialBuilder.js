@@ -618,9 +618,11 @@ function vec3Array( len ) {
 		array.push( new Vector3() );
 
 	}
+
 	return array;
 
 }
+
 function scalarArray( len ) {
 
 	return Array( len ).fill( 0 );
@@ -741,6 +743,7 @@ class MaterialBuilder {
 			this.mapUpdatesNeeded.push( 'alphaMap' );
 
 		}
+
 		this.myUniforms.color = { value: color };
 		this.myUniforms.uvTransform = { value: new Matrix3() };
 
@@ -816,6 +819,7 @@ class MaterialBuilder {
 				uniforms[ this.mapUpdatesNeeded[ idx ] ].value.needsUpdate = true;
 
 		}
+
 		this.materialParams.uniforms = uniforms;
 
 		let material = new ShaderMaterial( this.materialParams );

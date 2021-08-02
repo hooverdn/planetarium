@@ -47,6 +47,7 @@ class SSettings {
 			this.settings = {};
 
 		}
+
 		if ( defaults ) {
 
 			this.defaults = deepCopy( defaults );
@@ -62,6 +63,7 @@ class SSettings {
 			}
 
 		}
+
 		this.listeners = {};
 		this.callback = null;
 		this.updates = {};
@@ -131,6 +133,7 @@ class SSettings {
 						settings.floating = settings.floating ? 'Floating' : 'Fixed';
 
 					}
+
 					delete settings[ section ];
 
 				} else {
@@ -144,6 +147,7 @@ class SSettings {
 						continue;
 
 					}
+
 					if ( typeof settingsSection === 'object' &&
 						 typeof defaultsSection === 'object' ) {
 
@@ -273,6 +277,7 @@ class SSettings {
 			}
 
 		}
+
 		if ( ! this.scriptRunning && this.render ) this.render();
 
 	}
@@ -332,6 +337,7 @@ class SSettings {
 						values.push( this.settings[ section ][ options[ idx ] ] );
 
 				}
+
 				this.settings[ section ] = deepCopy( this.defaults[ section ] );
 
 				if ( options !== undefined ) {
@@ -340,6 +346,7 @@ class SSettings {
 						this.settings[ section ][ options[ idx ] ] = values[ idx ];
 
 				}
+
 				try {
 
 					localStorage.setItem(
@@ -419,7 +426,7 @@ var defaultSettings = {
 		lines: true,
 		labels: 'none',
 		labelpalette: 'equispaced',
-		//'os-controls-on': true,
+		os_controls_on: 'maybe',
 		directions: true,
 		annotate: false,
 		trackball: true,

@@ -16094,3 +16094,208 @@ reduce altitude, possibly after going back to float or fixed.
 
 
 "Turn around" button.
+
+
+June 22/21
+
+Issues about "Free":
+- altitude
+- look stays on planet.  want fixed on point in sky. x
+- tracking a planet is offcd 
+- when change planet, want to preserve position and direction of look.
+
+
+June 23/21
+
+To do on VR
+- Only one control selected or grabbed at a time.
+- Only one of select or grab at a time.
+- selected like left mouse down
+- grabbed like mouse wheel depressed?
+
+- on each render cycle, look at what is selected or grabbed and position.
+  remember prev selection/grab and position.
+  - if no selection/grab, find things pointed at and show info, as we
+    do now.
+  
+
+- can we do anything with other buttons?
+
+
+June 27/21
+
+To do, or at least start, today:
+
+- Fix warning so it always fits or at least is scrollable. x
+- Find how to get at joystick on controls.
+- And get at orientation to do roll?
+  - rotate around the point pointed at.
+- Other buttons to turn labels on and off?
+- Compare world positions of controls and camera to get at why we
+  can't see them.
+
+
+June 30/21
+
+- scrollable warning x
+- get lint stuff into master x
+  - and scrollable warning x
+- test stereo with glasses
+  - offset re dragging on planet
+  - making rings appear
+- places to present
+- figure out how to get attach to work?
+- turn around x not useful
+- "controls" tab only for touch-only devices
+- planet mag needs to depend on distance (in radii) rather than home planet
+
+- and what is most worthwhile for me to do?
+
+
+July 1/21
+
+- Try Firefox on Oculus. x
+  - need aux arrows for number boxes
+  - bring back onscreen controls?
+    - date-time especially
+	- Look at, track
+	- float-fixed
+
+How should package(-lock).json, other config files, and diary be
+handled, since we want only one version for those.
+
+
+July 2/21
+
+Aux buttons for number inputs.
+
+Do I have celestial pole right for moons and how do I calculate it?
+I think the ones we have are for tilt 0 and are pole of the orbit.
+
+
+July 11/21
+
+Things to do with planetarium
+
+- precession?
+- more stars
+- star real size and distance
+- better images
+- the other small bodies
+- effective way to let people run scripts themselves
+  - specifying text the main problem?
+- free mode
+- improve touch-only behavior
+  - css for warning
+  - onscreen time
+- zoom, labeling depend on distance/ size rather
+  than/as well as what is home planet.
+
+
+July 16/21
+
+commit b23d227fc36c11a42eb14db4b1c24e42707e6b83
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Sat Nov 28 09:39:22 2020 -0800
+
+    Rough cut at docked control panel with on onscreen controls.
+
+commit f455ab40194f4e4825765b7bccea414565528d2f
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Fri Nov 27 14:10:28 2020 -0800
+
+    Show full info for home planet if alt >= 1.5.
+    Give distances in KM if < 0.01 AU.
+
+
+July 20/21
+
+Things we need for planetarium:
+- onscreen float/fixed
+- home planet, sun on trackball
+- for earth, moon also
+
+
+July 22/21
+
+Fix info bars going off right edge.
+- goes with view ports, maybe
+
+
+How find our long-lat-alt for another planet?
+- Long-lat via zenith, as we did for changing planets when tracking stars.
+
+How find our elevation, rotation, roll for another planet?
+- from RA, Dec, Bearing, which change by pole quaternions.
+
+Why do we need to add 90 or Math.PI / 2 to euler to get ra or rotation?
+Can we clean that out?
+
+Basic issue seems to be that Spherical( 1, PI/2, 0 ) is (0,0,1), not
+(1,0,0)
+- Do I have celestial poles and orbital poles right?
+- Celestial seems ok.
+- So do orbital.
+
+
+July 23/21
+
+To do:
++z is toward user?
+- the basic coords
+- celestial poles
+- orbital poles
+
+
+July 24/21
+
+The poles of Earth's orbit are referred to as the ecliptic poles. For the remaining planets, the orbital pole in ecliptic coordinates is given by the longitude of the ascending node (☊) and inclination (i): l = ☊ - 90°, b = 90° - i.
+Object 	☊[1] 	i[1] 	l 			b 			RA 							Dec
+Mercury 48.331° 7.005° 	318.331° 	82.995° 	18 h 43 m 57.1 s (280.99)	+61° 26′ 52″ (61.45)
+Venus 	76.678° 3.395° 	346.678° 	86.605° 	18 h 32 m 1.8 s  (278.01)	+65° 34′ 1″  (65.57)
+Earth 	[a]140° 0.0001° [a]50°	 	89.9999° 	18 h 0 m 0 s 	 (270.00)	+66° 33′ 38.84″ (66.56)
+Mars 	49.562°	1.850° 	319.562° 	88.150° 	18 h 13 m 29.7 s (273.37) 	+65° 19′ 22″ (65.32)
+Ceres 	80.494°	10.583° 350.494° 	79.417° 	19 h 33 m 33.1 s (293.29) 	+62° 50′ 57″ (62.85)
+Jupiter 100.492° 1.305°  10.492° 	88.695° 	18 h 13 m 0.8 s  (273.25)	+66° 45′ 53″ (66.76)
+Saturn 	113.643° 2.485°  23.643° 	87.515° 	18 h 23 m 46.8 s (275.95) 	+67° 26′ 55″ (67.45)
+Uranus 	73.989°  0.773° 343.989° 	89.227° 	18 h 7 m 24.1 s  (271.85)	+66° 20′ 12″ (66.34)
+Neptune 131.794° 1.768°  41.794° 	88.232° 	18 h 13 m 54.1 s (273.48) 	+67° 42′ 8″  (67.70)
+Pluto 	110.287° 17.151° 20.287° 	72.849° 	20 h 56 m 3.7 s  (314.02)	+66° 32′ 31″ (66.54)
+
+
+July 25/21
+
+Everything about position, rotation, celestial and orbital poles of
+planets should be in Planet.js.  DecoratedPlanet should have
+everything related to the 3D objects - geometries, textures,
+materials, meshes, groups, rendering.
+All translation between three.js coords and math-astro coords should be done in Planet.js.
+Or maybe there should be a layer in between specifically to do this.
+
+Do all Planet.js angles need to be decreased by 90?
+
+
+July 26/21
+
+Should we use our own version of spherical for which z-axis is up (phi
+= 0) and x-axis is phi = pi/2, theta = 0.  And set initial camera
+direction to be positive y-axis?  That would be just a 90d rotation
+from the normal three.js orientation.
+
+
+July 27/21
+
+For trackball:
+- Bipolar Layers for home planet (cyan), poles (yellow), parent (magenta)  planet.  PP scaled 0.8.
+- moon layers for (other) moons in the local system, magenta, scaled 0.6.
+
+- should I use distant CB-friendly colors?  For fixed and time, too?
+
+On changing planet:
+- Add or remove PP, moon groups so those that are needed are in scene.
+
+
+July 29/21
+
+- Margin at bottom of window.
+- Info bars going off RHS, appearing far above where the should first time after that.

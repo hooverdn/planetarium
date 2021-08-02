@@ -129,6 +129,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 		}
 
 	}
+
 	writeTitle();
 	API.setTime( startTime );
 

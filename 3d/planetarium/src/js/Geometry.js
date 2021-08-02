@@ -310,6 +310,7 @@ class Geometry {
 			line.closestPointToPoint( pt, true, v3tmp1 );
 
 		}
+
 		return pt.distanceToSquared( v3tmp1 );
 
 	}
@@ -493,6 +494,7 @@ class Geometry {
 			return 0.0;
 
 		}
+
 		let cos_alpha = - offset / radius;
 		let alpha = Math.acos( cos_alpha );
 		let proportion = ( alpha - cos_alpha * Math.sin( alpha ) ) / Math.PI;

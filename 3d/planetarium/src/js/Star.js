@@ -196,6 +196,7 @@ class Star {
 			data += '; mag: ' + this.magnitude;
 
 		}
+
 		return data;
 
 	}
@@ -211,6 +212,7 @@ class Star {
 				( constellStars[ letter ] || constellStars[ '' + this.bsNo ] );
 
 		}
+
 		return undefined;
 
 	}

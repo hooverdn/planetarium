@@ -22,6 +22,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	//disableMouseEvents = isMobile || isAndroid;
 	//disablePPointerEvents = false;
 
+	if ( isAndroid || isMobile ) {
+
+		let mobileOnly = document.getElementsByClassName( 'mobile' );
+		for ( let idx = 0; idx < mobileOnly.length; idx ++ ) {
+
+			mobileOnly[ idx ].style.display = '';
+
+		}
+
+	}
 
 	function addListenerById( id, eventType, handler ) {
 
@@ -76,11 +86,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	// }
 
-	// function blurTarget( ev ) {
+	function blurTarget( ev ) {
 
-	// 	ev.target.blur();
+		ev.target.blur();
 
-	// }
+	}
 
 	function setupControlPanelDrag() {
 
@@ -173,6 +183,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			return;
 
 		}
+
 		if ( navigator.userAgent.indexOf( 'OPR' ) >= 0 ) {
 
 			let sorrySpan = document.getElementById( 'sorry-span' );
@@ -184,27 +195,32 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		}
 
 		let warning = document.getElementById( 'warning' );
-		if ( localStorage.getItem( 'masterMode' ) ) {
+		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			warning.style.display = 'none';
+			document.body.style.overflow = 'hidden';
 			doOnload();
 			return;
 
 		}
+
 		let warningAccepted = localStorage.getItem( 'warningAccepted' );
 		addListenerById( 'continue', 'click', function () {
 
 			warning.style.display = 'none';
+			document.body.style.overflow = 'hidden';
 			doOnload();
 
 		} );
-		let warningButtons = document.getElementById( 'warningButtons' );
 
-		if ( warningAccepted ) {
+		let resetDefaultsBtn = document.getElementById( 'resetDefaults' );
+		let continueBtn = document.getElementById( 'continue' );
 
-			warningButtons.style.display = 'block';
+		resetDefaultsBtn.disabled = ! warningAccepted;
+		continueBtn.disabled = ! warningAccepted;
+		resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+		continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
-		}
 		addListenerById( 'back2', 'click', function () {
 
 			history.back();
@@ -214,11 +230,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
 		warningChecked.checked = warningAccepted;
-		warningChecked.addEventListener( 'click', function () {
+		warningChecked.addEventListener( 'input', function () {
 
-			let checked = warningChecked.checked;
-			localStorage.setItem( 'warningAccepted', checked );
-			warningButtons.style.display = checked ? 'block' : 'none';
+			let warningAccepted = warningChecked.checked;
+			localStorage.setItem( 'warningAccepted', warningAccepted );
+
+			resetDefaultsBtn.disabled = ! warningAccepted;
+			continueBtn.disabled = ! warningAccepted;
+			resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+			continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
 		}, true );
 
@@ -235,7 +255,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		setupControlPanelDrag();
 
-		if ( localStorage.getItem( 'masterMode' ) ) {
+		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			document.getElementById( 'reload' ).style.display = '';
 			addListenerById( 'reload', 'click', function () {
@@ -245,6 +265,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			} );
 
 		}
+
 		HtmlView.init();
 
 		function enableExpandButton( buttonId, rootId ) {
@@ -265,6 +286,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			}, false );
 
 		}
+
 		enableExpandButton( 'location-button', 'location' );
 		enableExpandButton( 'view-button', 'view' );
 		enableExpandButton( 'datetime-button', 'time' );
@@ -457,22 +479,22 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'datetime-month', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-month-down',
 						 'mousedown',
-						 HC.startDecrementMonth );
+						 HC.startDecrementDateTime );
 		addListenerById( 'datetime-month-down',
 						 'mouseup',
-						 HC.stopDecrementMonth );
+						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-down',
 						 'mouseout',
-						 HC.stopDecrementMonth );
+						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mousedown',
-						 HC.startIncrementMonth );
+						 HC.startIncrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mouseup',
-						 HC.stopIncrementMonth );
+						 HC.stopIncrementDateTime );
 		addListenerById( 'datetime-month-up',
 						 'mouseout',
-						 HC.stopIncrementMonth );
+						 HC.stopIncrementDateTime );
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', input, HC.changeTimeNumber );
@@ -621,10 +643,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'labelpalette', 'click',
 			() => HC.updateLabelpalette( 'information', 'labelpalette' )
 		);
-		// addListenerById(
-		// 	'os-controls-on', 'change',
-		// 	() => HC.updateOsControls( 'information', 'os-controls-on' )
-		// );
+		addListenerById(
+			'os_controls_on', 'click',
+			() => HC.updateOsControls()
+		);
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
@@ -637,33 +659,123 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
 
-		// let floatFixed = document.getElementById( 'os-float' );
-		// floatFixed.style.width = '4em';
-		// floatFixed.addEventListener(
-		// 	'click',
-		// 	HC.cycleFloat, { passive: false }
-		// );
-		document.getElementById( 'floating' )
-			.addEventListener( 'click', HC.cycleFloat, { passive: false } );
+		addListenerById( 'floating', 'click', HC.cycleFloat );
+		addListenerById( 'os-floating', 'click', HC.cycleFloat );
+		addListenerById( 'os-floating', 'mouseout', blurTarget );
 
 		// document.getElementById( 'os-lines' )
 		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 
-		// document.getElementById( 'os-set-real-time' )
-		// 	.addEventListener( 'click', HC.realTime, { passive: false } );
+		document.getElementById( 'os-real-time' )
+			.addEventListener( 'click', HC.realTime, { passive: false } );
 		// document.getElementById( 'os-look-down' )
 		// 	.addEventListener( 'click', HC.lookDown, { passive: false } );
 
-		// addListenerById( 'os-year', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-month', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-date', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-hours', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-minutes', 'change', HC.changeTimeNumber );
-		// addListenerById( 'os-year', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-month', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-date', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-hours', 'input', HC.changeTimeNumber );
-		// addListenerById( 'os-minutes', 'input', HC.changeTimeNumber );
+		function addTimeTouchListener( unit ) {
+
+			addListenerById( 'os-' + unit + '-down',
+							 'touchstart',
+							 HC.startDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'mousedown',
+							 HC.startDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'keydown', function ( ev ) {
+
+								 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+									 HC.startDecrementDateTime( ev );
+
+								 }
+
+							 } );
+			addListenerById( 'os-' + unit + '-down',
+							 'touchend',
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-down',
+							 'touchcancel',
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-down',
+							 'mouseup',
+							 HC.stopDecrementDateTime );
+			addListenerById( 'os-' + unit + '-down',
+							 'mouseout',
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-down',
+							 'keyup', function ( ev ) {
+
+								 if ( ev.code === 'Enter' )
+									 HC.stopIncrementDateTime( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchstart',
+							 HC.startIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'mousedown',
+							 HC.startIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'keydown', function ( ev ) {
+
+								 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+									 HC.startIncrementDateTime( ev );
+
+								 }
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchend',
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'touchcancel',
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'mouseup',
+							 HC.stopIncrementDateTime );
+			addListenerById( 'os-' + unit + '-up',
+							 'mouseout',
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
+			addListenerById( 'os-' + unit + '-up',
+							 'keyup', function ( ev ) {
+
+								 if ( ev.code === 'Enter' )
+									 HC.stopIncrementDateTime( ev );
+
+							 } );
+
+		}
+
+		addTimeTouchListener( 'year' );
+		addTimeTouchListener( 'month' );
+		addTimeTouchListener( 'date' );
+		addTimeTouchListener( 'hours' );
+		addTimeTouchListener( 'minutes' );
+		addTimeTouchListener( 'seconds' );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the

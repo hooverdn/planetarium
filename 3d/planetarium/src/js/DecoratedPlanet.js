@@ -49,7 +49,18 @@ import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 
-import { phobosModel, deimosModel } from './datalib.js';
+import {
+	phobosModel,
+	deimosModel,
+	amaltheaModel,
+	thebeModel,
+	janusModel,
+	epimetheusModel,
+	prometheusModel,
+	pandoraModel,
+	proteusModel,
+	larissaModel,
+} from './datalib.js';
 
 const roundTo2 = Utils.roundTo2;
 const roundTo4 = Utils.roundTo4;
@@ -86,8 +97,6 @@ class DecoratedPlanet {
 		this.posGroup.add( this.group );
 
 		this.spherical = new Spherical();
-
-		this.meanDistance = this.planet.meanDistance * unit;
 
 		this.orbitQPole = new Quaternion();
 		if ( this.planet.refPlane ) {
@@ -182,6 +191,7 @@ class DecoratedPlanet {
 					this.mesh.material.bumpMap = this.textureData.bump;
 
 				}
+
 				this.mesh.material.needsUpdate = true;
 				this.mesh.rotation.y =
 					Utils.radians( this.textureData.rotationDegrees );
@@ -201,7 +211,7 @@ class DecoratedPlanet {
 		let parentPlanet =
 			homePlanet.parentPlanet ? homePlanet.parentPlanet : homePlanet;
 
-		return parentPlanet === this.parentPlanet || parentPlanet === this;
+		return parentPlanet === this._parentPlanet || parentPlanet === this;
 
 	}
 
@@ -245,6 +255,7 @@ class DecoratedPlanet {
 					this.mag = planetmag;
 
 				}
+
 				break;
 
 			case 'Earth':
@@ -258,6 +269,7 @@ class DecoratedPlanet {
 					this.mag = planetmag;
 
 				}
+
 				break;
 
 			default:
@@ -268,6 +280,7 @@ class DecoratedPlanet {
 					  localsystemmag : planetmag );
 
 			}
+
 			this.radius *= this.mag;
 			this.eqRadius *= this.mag;
 			this.eqRadius1 *= this.mag;
@@ -302,6 +315,7 @@ class DecoratedPlanet {
 			this.mesh.scale.set( this.mag * unit / AU, this.mag * unit / AU, this.mag * unit / AU );
 
 		}
+
 		if ( this.ringMesh ) {
 
 			this.ringMesh.scale.set(
@@ -364,6 +378,7 @@ class DecoratedPlanet {
 			planets[ planetName ].updateRadius();
 
 		}
+
 		for ( let moonName in moons ) {
 
 			moons[ moonName ].updateRadius();
@@ -421,6 +436,8 @@ class DecoratedPlanet {
 	 *  coordinates.
 	 */
 	getDataString( unixtime, fromPosition, refPlanet ) {
+
+		if ( unixtime === undefined ) unixtime = time.getTime();
 
 		// home planet
 		if ( this === DecoratedPlanet.homePlanet &&
@@ -545,6 +562,7 @@ class DecoratedPlanet {
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
+
 		builder.setRingMaterial(
 			ringsMap, ringsAlphaMap, new Color( 0xffffff ), 5.0,
 		);
@@ -556,6 +574,7 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+
 		builder.setFwdScatter( rings.fwdScatterFF );
 		builder.setDustRing( rings.dusty, rings.alphaFF );
 		let ringMaterial = builder.build();
@@ -607,6 +626,7 @@ class DecoratedPlanet {
 			ringMesh.scale.y = 2.0 * rings.thickness / ( outerRadius - innerRadius );
 
 		}
+
 		ringMesh.rotation.x = Math.PI / 2;
 		ringMesh.onBeforeRender = function () {
 
@@ -661,6 +681,7 @@ class DecoratedPlanet {
 									material.uniforms.map.value.needsUpdate = true;
 
 								}
+
 								if ( ringsFwdScatterAlphaMap ) {
 
 									material.uniforms.alphaMap.value =
@@ -670,6 +691,7 @@ class DecoratedPlanet {
 									material.uniforms.alphaMap.value.needsUpdate = true;
 
 								}
+
 								if ( ringsFwdScatterPremult ) {
 
 									material.uniforms.ringAlphaPremult.value = ! sameSide;
@@ -677,6 +699,7 @@ class DecoratedPlanet {
 								}
 
 							}
+
 							ringMesh.getWorldPosition( ringMeshViewPosition );
 							ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
 							ringMesh.getWorldScale( worldScale );
@@ -746,6 +769,7 @@ class DecoratedPlanet {
 			this.dusty.push( ringMesh );
 
 		}
+
 		return ringMesh;
 
 	}
@@ -760,6 +784,7 @@ class DecoratedPlanet {
 			shadowNames[ idx ] = shadowNames[ idx ].toLowerCase();
 
 		}
+
 		let sunMesh = planets.sun.mesh;
 		let shinebackName = textureData.shinebackPlanet || '';
 		let shinebackFF = textureData.shinebackFF || '1.0';
@@ -777,11 +802,13 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+
 		if ( shinebackPlanet ) {
 
 			builder.setShineback( shinebackPlanet.planet.color, shinebackFF );
 
 		}
+
 		if ( loadedTextures[ textureData.normal ] ) {
 
 			builder.addNormalMap( loadedTextures[ textureData.normal ] );
@@ -796,10 +823,12 @@ class DecoratedPlanet {
 				this.addRingMesh( textureData.rings[ idx ] );
 
 			}
+
 			// for now, just let first ring shadow the planet.
 			builder.addRing( loadedTextures[ textureData.rings[ 0 ].alphaMap ] );
 
 		}
+
 		let material = builder.build();
 
 		let geometry;
@@ -831,7 +860,9 @@ class DecoratedPlanet {
 				geometry.computeVertexNormals();
 
 			}
+
 			geometry.setAttribute( 'uv', new Float32BufferAttribute( model.uvs, 2 ) );
+			geometry.rotateY( ( ( model.rotationY || 0 ) / 180 ) * Math.PI );
 
 		} else {
 
@@ -841,6 +872,9 @@ class DecoratedPlanet {
 
 		this.mesh = new Mesh( geometry, material );
 		this.mesh.name = this.name;
+		this.mesh.rotation.y =
+			Utils.radians( this.textureData.rotationDegrees );
+
 		const self = this;
 
 		this.mesh.onBeforeRender = function () {
@@ -936,6 +970,7 @@ class DecoratedPlanet {
 							= ssettings.get( 'planets', 'sunbrightness' );
 
 					}
+
 					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
 
 						let radii = material.uniforms.sPlanetRadii.value;
@@ -1020,6 +1055,7 @@ class DecoratedPlanet {
 			properties.normalMap = loadedTextures[ textureData.normal ];
 
 		}
+
 		let material = new MeshStandardMaterial( properties );
 
 		this.mesh = new Mesh( planetGeom, material );
@@ -1038,8 +1074,38 @@ class DecoratedPlanet {
 
 	setParentPlanet( planet ) {
 
-		this.parentPlanet = planet;
+		this._parentPlanet = planet;
 		this.setParent( planet.posGroup );
+
+	}
+
+	get parentPlanet() {
+
+		return ( this.name === 'Moon' ? planets.earth :
+				 planets[ this.planet.parent ] );
+
+	}
+
+	get moons() {
+
+		// don't fix "Moon is not Earth's moon" here - it makes moon
+		// disappear.
+		return this._moons;
+
+	}
+
+	getVectorToParent( vtrToParent ) {
+
+		const parentPlanet = this.parentPlanet;
+
+		if ( ! parentPlanet ) return undefined;
+
+		// need versions of the following that have a time
+		parentPlanet.getWorldPosition( vtrToParent );
+		this.posGroup.updateWorldMatrix( true );
+		this.posGroup.worldToLocal( vtrToParent );
+
+		return vtrToParent;
 
 	}
 
@@ -1050,7 +1116,7 @@ class DecoratedPlanet {
 const textures = {
 	'Mercury': {
 		path: 'images/mercurymap.jpg',
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 	},
 	'Venus': {
 		path: 'images/usgs/venuscyl4.jpg',
@@ -1067,7 +1133,7 @@ const textures = {
 		path: 'images/lroc_color_poles_2k.jpg',
 		//'images/usgs/moonmap1.jpg', // NRL
 		bump: 'images/ldem_3_8bit.jpg',
-		rotationDegrees: 180,
+		rotationDegrees: 0,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
@@ -1077,19 +1143,19 @@ const textures = {
 		path: 'images/mars_1k_color.jpg',
 		normal: 'images/mars_1k_normal.jpg',
 		//shadowingPlanets: [ 'Phobos' ],
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 	},
 	'Jupiter': {
 		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', /* 'Amalthea' */ ],
+			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
 		rotationDegrees: 0,
 	},
 	'Saturn': {
-		path: 'images/saturnmap.jpg', rotationDegrees: 0, albedoAdj: 0.37,
+		path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
-			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus' ],
+			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus', 'Pandora' ],
 		rings: [
 			{
 				map: 'images/saturnringcolor.jpg',
@@ -1151,29 +1217,30 @@ const textures = {
 		],
 	},
 	'Uranus': {
-		path: 'images/uranusmap.jpg', rotationDegrees: 0, albedoAdj: 0.3,
+		path: 'images/uranusmap.jpg', rotationDegrees: 180, albedoAdj: 0.3,
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
-			fwdScatterMap: 'images/uranusringcolour.jpg',
+			fwdScatterMap: 'images/uranusringcolour1.jpg',
 			alphaMap: 'images/uranus-rings-fwd.png',
-			fwdScatterAlphaMap: 'images/uranusringtrans.gif',
+			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
 			oppositionSurge: { angle: 10, amount: 10.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
 			fwdScatterFF: 16.0,
 			innerRadius: 26839.6,
-			outerRadius: 51197.2, /* 51245.4*/ // epsilon
+			outerRadius: 51197.2, /* 52245.4, */ // epsilon
 			// ring + avg(?) width//97700 }, // in KM
 		}, ],
 	},
 	'Neptune': {
 		path: 'images/neptunemap.jpg',
-		shadowingPlanets: [ 'Triton' ],
-		rotationDegrees: 0,
+		shadowingPlanets: [ 'Triton', 'Proteus' ],
+		rotationDegrees: 180,
 	},
 	'Phobos': {
 		path: 'images/usgs/phoboscyl1a.jpg', // USGS
 		rotationDegrees: 0,
+		rotationOffset: - 90,
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
@@ -1183,6 +1250,7 @@ const textures = {
 	'Deimos': {
 		path: 'images/usgs/deimoscyl2a.jpg', // USGS
 		rotationDegrees: 0,
+		rotationOffset: - 90,
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
@@ -1191,6 +1259,7 @@ const textures = {
 	},
 	'Io': {
 		path: 'images/usgs/IoColor.jpg', // USGS
+		//path: 'images/usgs/io_usgs.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
@@ -1214,21 +1283,31 @@ const textures = {
 	},
 	'Callisto': {
 		path: 'images/usgs/callistocyl2.jpg', // USGS
-		rotationDegrees: 0,
+		rotationDegrees: 135,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
-	// 'Amalthea': {
-	// 	path: 'images/usgs/amalthea.jpg',
-	// 	param: amaltheaParam,
-	// 	rotationDegrees: 0,
-	// 	shadowingPlanets: [ 'Jupiter' ],
-	// 	shinebackPlanet: 'Jupiter',
-	// 	shinebackFF: '500000.0',
-	// 	//albedoAdj: 0.3,
-	// },
+	'Amalthea': {
+		path: 'images/usgs/amalthea.jpg',
+		model: amaltheaModel,
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
+	'Thebe': {
+		path: 'images/usgs/grey.jpg',
+		model: thebeModel,
+		rotationDegrees: 0,
+		rotationOffset: 0,
+		shadowingPlanets: [ 'Jupiter' ],
+		shinebackPlanet: 'Jupiter',
+		shinebackFF: '25.0',
+		//albedoAdj: 0.3,
+	},
 	'Titan': {
 		path: 'images/usgs/titancyl-yellow.jpg',
 		rotationDegrees: 0,
@@ -1238,6 +1317,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Rhea': {
+		//path: 'images/usgs/16125_PIA18438-rhea-jplNASA.jpg', // NASA/JPL/SSI
 		path: 'images/usgs/rhea_PIA12803.jpg', // NASA/JPL/SSI
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
@@ -1254,7 +1334,8 @@ const textures = {
 	// 	//albedoAdj: 0.3,
 	// },
 	'Tethys': {
-		path: 'images/usgs/tethyscyl1.jpg', // USGS
+		//path: 'images/usgs/tethyscyl1.jpg', // USGS
+		path: 'images/usgs/16126_PIA18439-nasa-tethys.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1262,15 +1343,15 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Iapetus': {
-		path: 'images/usgs/iapetuscyl2.jpg', // USGS
-		rotationDegrees: 0,
+		path: 'images/usgs/16123_PIA18436-nasa-iapetus.jpg', // USGS
+		rotationDegrees: 180,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
 	'Enceladus': {
-		path: 'images/usgs/enceladuscyl2.jpg', // USGS
+		path: 'images/usgs/PIA18435-jplNASA-color-enceladus-1536.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1278,7 +1359,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Mimas': {
-		path: 'images/usgs/mimascyl1.jpg',
+		path: 'images/usgs/mimascyl1.jpg', // USGS
+		//path: 'images/usgs/16124_PIA18437-mimas.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1335,6 +1417,8 @@ const textures = {
 	},
 	'Prometheus': {
 		path: 'images/usgs/prometh2a.jpg',
+		model: prometheusModel,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1343,14 +1427,18 @@ const textures = {
 	},
 	'Pandora': {
 		path: 'images/usgs/Pandora-PIA07632-color.jpg',
-		rotationDegrees: 0,
+		model: pandoraModel,
+		rotationOffset: 0,
+		rotationDegrees: - 90,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
 	'Janus': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/usgs/janus.jpg',
+		model: janusModel,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1359,6 +1447,8 @@ const textures = {
 	},
 	'Epimetheus': {
 		path: 'images/usgs/grey.jpg',
+		model: epimetheusModel,
+		rotationOffset: 0,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1407,7 +1497,7 @@ const textures = {
 	},
 	'Cordelia': {
 		path: 'images/usgs/grey.jpg',
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
 		shinebackFF: '25.0',
@@ -1415,7 +1505,7 @@ const textures = {
 	},
 	'Ophelia': {
 		path: 'images/usgs/grey.jpg',
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
 		shinebackFF: '25.0',
@@ -1423,26 +1513,37 @@ const textures = {
 	},
 	'Margaret': {
 		path: 'images/usgs/grey.jpg',
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 		//albedoAdj: 0.3,
 	},
 	'Triton': {
 		path: 'images/usgs/tritoncyl1b.jpg', // NASA/USGS
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
 		shinebackFF: '25.0',
 		//albedoAdj: 0.3,
 	},
-	// 'Proteus': {
-	// 	path: 'images/usgs/proteuscyl1.jpg',
-	// 	rotationDegrees: 0,
-	// 	param: proteusParam,
-	// 	shadowingPlanets: [ 'Neptune' ],
-	// 	shinebackPlanet: 'Neptune',
-	// 	shinebackFF: '50.0',
-	// 	//albedoAdj: 0.3,
-	// },
+	'Proteus': {
+		path: 'images/usgs/proteuscyl1a.jpg',
+		model: proteusModel,
+		rotationOffset: 0,
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
+		shinebackFF: '50.0',
+		//albedoAdj: 0.3,
+	},
+	'Larissa': {
+		path: 'images/usgs/grey.jpg',
+		model: larissaModel,
+		rotationOffset: 0,
+		rotationDegrees: 0,
+		shadowingPlanets: [ 'Neptune' ],
+		shinebackPlanet: 'Neptune',
+		shinebackFF: '50.0',
+		//albedoAdj: 0.3,
+	},
 };
 
 DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
@@ -1451,14 +1552,7 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 	return function ( /* unixtime */ ) {
 
-		// HACK: if this planet doesn't have a parent, it must be the Moon.
-		const parentPlanet =
-			  this.planet.planet ? planets[ this.planet.planet ] : planets.earth;
-
-		// need versions of the following that have a time
-		parentPlanet.getWorldPosition( vtrToParent );
-		this.posGroup.updateWorldMatrix( true );
-		this.posGroup.worldToLocal( vtrToParent );
+		this.getVectorToParent( vtrToParent );
 
 		// project on equatorial plane; must be near it, so this won't yield a 0 vector
 		vtrToParent.y = 0;
@@ -1467,6 +1561,7 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 			Geometry.signedAngle( Utils.xaxis, vtrToParent, Utils.yaxis ) * 180 / Math.PI +
 			this.planet.rotationAtEpoch;
 		degrees = - degrees;
+		degrees += this.textureData.rotationOffset || 0;
 		degrees = degrees < 0 ? degrees + 360 : ( degrees >= 360 ? degrees - 360 : degrees );
 
 		return degrees;
@@ -1526,6 +1621,7 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.computeOrbitalPole( undefined, this.northPole );
 
 		}
+
 		this.northPoleDir = this.northPoleDir || new Vector3();
 		this.northPoleDir.setFromSpherical( this.northPole );
 		this.orbitQ = this.orbitQ || new Quaternion();
@@ -1547,6 +1643,7 @@ DecoratedPlanet.prototype.setParent = function () {
 			this.orbitQ.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
 
 		}
+
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
 		tmp.normalize();
@@ -1586,6 +1683,25 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 }();
 
+DecoratedPlanet.prototype.getSpherical = function () {
+
+	const tmp = new Vector3();
+
+	return function ( unixtime, fromPosition, sph, refPlanet ) {
+
+		this.updatePositionAndRotation( unixtime );
+		getPositionInSolarSystem( this.mesh, tmp );
+		tmp.sub( fromPosition );
+		tmp.applyQuaternion( refPlanet.poleQ );
+
+		sph.setFromVector3( tmp );
+
+		return sph;
+
+	};
+
+}();
+
 /**
  *  Return RA, declination, and distance of this planet relative
  *  to <code>fromPosition</code>, returning them as fields of out.
@@ -1595,18 +1711,13 @@ DecoratedPlanet.prototype.updatePosition = function () {
  */
 DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
-	const tmp = new Vector3();
 	const sph = new Spherical();
+
 	return function ( unixtime, fromPosition, out, refPlanet ) {
 
 		out = out || raDeclDist;
 
-		this.updatePositionAndRotation( unixtime );
-		getPositionInSolarSystem( this.mesh, tmp );
-		tmp.sub( fromPosition );
-		tmp.applyQuaternion( refPlanet.poleQ );
-
-		sph.setFromVector3( tmp );
+		this.getSpherical( unixtime, fromPosition, sph, refPlanet );
 		Utils.sphericalToAstro( sph, refPlanet.findLocalRAAN(), out );
 
 		return out;
@@ -1621,7 +1732,7 @@ DecoratedPlanet.prototype.findAscendingNode = function () {
 	const tmp = new Vector3();
 	return function ( normal, node ) {
 
-		let polePlanet = this.parentPlanet || this;
+		let polePlanet = this._parentPlanet || this;
 		polePlanet.computeOrbitalPole( undefined, stmpRAAN );
 		normal = normal || this.northPole || stmpRAAN;
 		let axis = tmp.setFromSpherical( normal );
@@ -1825,18 +1936,19 @@ DecoratedPlanet.init = function ( parent ) {
 
 	}
 
-	planets.mars.moons = {
+	planets.mars._moons = {
 		phobos: moons.phobos,
 		deimos: moons.deimos,
 	};
-	planets.jupiter.moons = {
+	planets.jupiter._moons = {
+		thebe: moons.thebe,
+		amalthea: moons.amalthea,
 		io: moons.io,
 		europa: moons.europa,
 		ganymede: moons.ganymede,
 		callisto: moons.callisto,
-		//amalthea: moons.amalthea,
 	};
-	planets.saturn.moons = {
+	planets.saturn._moons = {
 		pan: moons.pan,
 		daphnis: moons.daphnis,
 		atlas: moons.atlas,
@@ -1855,7 +1967,7 @@ DecoratedPlanet.init = function ( parent ) {
 		titan: moons.titan,
 		iapetus: moons.iapetus,
 	};
-	planets.uranus.moons = {
+	planets.uranus._moons = {
 		cordelia: moons.cordelia,
 		ophelia: moons.ophelia,
 		miranda: moons.miranda,
@@ -1865,9 +1977,10 @@ DecoratedPlanet.init = function ( parent ) {
 		oberon: moons.oberon,
 		margaret: moons.margaret,
 	};
-	planets.neptune.moons = {
+	planets.neptune._moons = {
+		larissa: moons.larissa,
+		proteus: moons.proteus,
 		triton: moons.triton,
-		//proteus: moons.proteus,
 	};
 
 	for ( let planetKey in planets ) {

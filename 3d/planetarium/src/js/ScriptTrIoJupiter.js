@@ -69,6 +69,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage, options ) {
 		titlePage.addCanvasSprite( titleSprite );
 
 	}
+
 	function writeTitle() {
 
 		let dateString = getDateTimeStringUTC( API.getTime(), '%YYYY %MM %DD  %hh:%mm:%ss UTC' );

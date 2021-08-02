@@ -84,8 +84,6 @@ import { constellations } from './datalib.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import Controls from './controls/Controls.js';
 
-const xaxis = Utils.xaxis;
-
 let disableMouseEvents = false;
 
 //let controlsElem = document ? document.getElementById( 'controls' ) : null;
@@ -93,6 +91,7 @@ let disableMouseEvents = false;
 // 	document ? document.getElementsByClassName( 'onscreen_controls' ) : null;
 let webglDiv = document ? document.getElementById( 'WebGL-output' ) : null;
 let controlpanelDiv = document ? document.getElementById( 'controls' ) : null;
+let osTimeDiv = document ? document.getElementById( 'os-time' ) : null;
 let ctrlTab = document ? document.getElementById( 'ctrlTab' ) : null;
 
 const pos = new Vector3();
@@ -255,7 +254,8 @@ function init2( window ) {
 		LabeledStar.updateStars( group );
 		updateSunColor();
 		labelManager.updateDisplay( true, true );
-		//render();
+		// Needed to set label sizes on altitude change.
+		render();
 
 	} );
 
@@ -278,9 +278,22 @@ function init2( window ) {
 
 	}
 
+	controlpanelDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+
 	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
 	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
+
+	function dropMultiTouch( ev ) {
+
+		if ( ev.touches.length > 1 ) {
+
+			event.preventDefault();
+
+		}
+
+	}
 
 	// Not supported by Chrome or Opera on Android.
 	if ( ! ( isAndroid || isMobile ) ) {
@@ -289,10 +302,8 @@ function init2( window ) {
 		document.addEventListener( 'keyup', onDocumentKeyEvent, true );
 
 	}
+
 	window.addEventListener( 'resize', onWindowResize );
-	onWindowResize();
-	//const resizeObserver = new ResizeObserver( onElementResize );
-	//resizeObserver.observe( webglDiv );
 
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 5000 / viewer.getZoom() );
@@ -336,6 +347,7 @@ function init2( window ) {
 			trackball.render();
 
 		}
+
 		renderer.clearDepth();
 		titlePage.render();
 
@@ -451,6 +463,7 @@ function init2( window ) {
 			viewer.onWindowResize( width, height );
 
 		}
+
 		trackball.onWindowResize( width, height );
 		render();
 
@@ -646,6 +659,7 @@ function init2( window ) {
 					msgHTML += '<br>';
 
 				}
+
 				let planet = intersections[ idx ].object.planet;
 				if ( planet !== planets.barycenter &&
 					 planet !== planets[ 'earth-moon' ] ) {
@@ -666,6 +680,7 @@ function init2( window ) {
 					msgHTML += '<br>';
 
 				}
+
 				let planet = planetsNearRay[ idx ];
 				if ( planet !== firstBodyThisTime &&
 					 planet !== planets.barycenter &&
@@ -693,6 +708,7 @@ function init2( window ) {
 				msgHTML += '<br>';
 
 			}
+
 			let star = starsNearRay[ idx ];
 			msgHTML += star.getDataString();
 			firstBodyThisTime = firstBodyThisTime || star;
@@ -732,7 +748,7 @@ function init2( window ) {
 
 			// Sorry, HACK.
 			let offsetLeft = canvas.offsetParent.offsetLeft - 2 * canvas.offsetLeft;
-			let canvasWidth = canvas.innerWidth;
+			let canvasWidth = canvas.width;
 			clientX -= offsetLeft;
 			msg.innerHTML = msgHTML;
 			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
@@ -756,6 +772,7 @@ function init2( window ) {
 						msg.style.left = ( clientX - msgWidth / 2 ) + 'px';
 
 					}
+
 					if ( clientY < msgHeight + 16 ) {
 
 						msg.style.top = ( clientY + 16 ) + 'px';
@@ -768,6 +785,7 @@ function init2( window ) {
 
 					msg.style.opacity = 0.8;
 					msg.style.display = '';
+					setMsgTimeout( msg, true );
 
 				} else {
 
@@ -783,6 +801,7 @@ function init2( window ) {
 							msg.style.left = ( clientX - + 8 ) + 'px';
 
 						}
+
 						if ( clientY < msgHeight + 16 ) {
 
 							msg.style.top = ( clientY + 16 ) + 'px';
@@ -839,6 +858,7 @@ function init2( window ) {
 			jauntTimeout = undefined;
 
 		}
+
 		event.preventDefault();
 		event.stopPropagation();
 
@@ -854,15 +874,37 @@ function init2( window ) {
 			controlpanelDiv.style.display = 'block';
 			ctrlTab.style.display = 'none';
 
+			if ( ssettings.get( 'information', 'os_controls_on' ) !== 'yes' ) {
+
+				osTimeDiv.style.display = 'none';
+
+			} else {
+
+				osTimeDiv.style.display = 'block';
+
+			}
+
 		} else {
 
 			controlpanelDiv.style.display = 'none';
 			ctrlTab.style.display = 'block';
 
+			if ( ssettings.get( 'information', 'os_controls_on' ) === 'no' ) {
+
+				osTimeDiv.style.display = 'none';
+
+			} else {
+
+				osTimeDiv.style.display = 'block';
+
+			}
+
 		}
+
 		onWindowResize();
 
 	}
+
 	setControlPanel( ssettings.get( 'information', 'controlpanel' ) );
 
 	toggleControlPanel = function () {
@@ -882,6 +924,7 @@ function init2( window ) {
 		toggleControlPanel();
 
 	}
+
 	ctrlTab.addEventListener( 'mousedown', tdHandler, true );
 	ctrlTab.addEventListener( 'touchstart', tdHandler, true );
 	function tdHandler( ev ) {
@@ -1006,6 +1049,7 @@ function init2( window ) {
 				}
 
 			}
+
 			break;
 
 		case 2:
@@ -1016,6 +1060,7 @@ function init2( window ) {
 				jauntTimeout = undefined;
 
 			}
+
 			break;
 
 		default:
@@ -1063,6 +1108,7 @@ function init2( window ) {
 				lastTouch = Date.now();
 
 			}
+
 			break;
 
 		default:

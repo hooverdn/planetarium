@@ -71,6 +71,7 @@ class ConstellationLabel extends StarLabel {
 			this.labelMesh.localToWorld( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
@@ -84,6 +85,7 @@ class ConstellationLabel extends StarLabel {
 			this.labelMesh.worldToLocal( vtr );
 
 		}
+
 		// else no change
 		return vtr;
 
