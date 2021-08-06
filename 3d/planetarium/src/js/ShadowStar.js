@@ -29,9 +29,6 @@ import {
 
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
-//import LabeledStar from './LabeledStar.js';
-//import ConstellationLabel from './ConstellationLabel.js';
-import Line3X from './util/Line3X.js';
 
 const planetPriority = [
 	'sun',

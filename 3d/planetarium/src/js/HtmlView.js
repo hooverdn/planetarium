@@ -512,13 +512,6 @@ class HtmlView {
 
 		switch ( item ) {
 
-		case 'floating':
-			document.getElementById( 'floating' ).value =
-				value ? 'Float' : 'Fixed';
-			document.getElementById( 'os-floating' ).value =
-				value ? 'Float' : 'Fixed';
-			break;
-
 		case 'lines':
 			document.getElementById( 'os-lines' ).value =
 				value ? 'Lines' : 'No Lines';
@@ -784,6 +777,13 @@ class HtmlView {
 			let altElement = document.getElementById( 'altitude-number' );
 			altElement.step = step;
 			altElement.style.width = width;
+
+		}
+
+		if ( section === 'location' && 'view' === 'floating' ) {
+
+			document.getElementById( 'floating' ).value = value;
+			document.getElementById( 'os-floating' ).value = value;
 
 		}
 

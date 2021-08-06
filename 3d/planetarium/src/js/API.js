@@ -184,43 +184,11 @@ class API {
 
 	// }
 
-	// static cycleViewMode( doCallbacks ) {
-
-	// 	let viewMode = ssettings.get( 'view', 'viewMode' );
-	// 	switch ( viewMode ) {
-
-	// 	case 'alt-az':
-	// 		viewMode = 'equatorial';
-	// 		break;
-
-	// 	case 'equatorial':
-	// 		viewMode = 'both';
-	// 		break;
-
-	// 	case 'both':
-	// 		viewMode = 'none';
-	// 		break;
-
-	// 	case 'none':
-	// 		viewMode = 'alt-az';
-	// 		break;
-
-	// 	}
-	// 	ssettings.set( 'view', 'viewMode', viewMode, doCallbacks );
-
-	// }
-
 	static getNoRoll() {
 
 		return viewer.noRoll();
 
 	}
-
-	// static osControls( on, doCallbacks ) {
-
-	// 	ssettings.set( 'information', 'os-controls-on', on, doCallbacks );
-
-	// }
 
 	static setFloat( locationMode, doCallbacks ) {
 
@@ -249,6 +217,7 @@ class API {
 			throw 'Illegal location mode *' + locationMode + '* in API.cycleFloat';
 
 		}
+
 		ssettings.set( 'location', 'floating', locationMode, doCallbacks );
 
 	}

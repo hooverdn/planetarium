@@ -213,7 +213,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  </td>
 				  <td>
 					<input type="button" id="floating" value="Fixed" tabindex="1"
-						   title="Whether location rotates with planet (fixed), or not (floating), or if it is a point in space independent of planet (free)."
+						   title="Whether location rotates with planet (fixed), or not (floating), or if it moves independent of planet (free)."
 						   >
 				  </td>
 				</tr>
@@ -222,11 +222,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					Altitude
 				  </td>
 				  <td colspan="3">
-					<input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
+					<input type="range" id="altitude-range" min="0" max="10" step=".01" tabindex="-1">
 				  </td>
 				  <td>
 					<input type="number" class="locationnum" id="altitude-number"
-						   min="1" max="100000" step=".1" tabindex="1">
+						   min="1" max="10000000" step=".1" tabindex="1">
 				  </td>
 				</tr>
 				<tr id="long-row" class="advanced">

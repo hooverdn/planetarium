@@ -856,9 +856,9 @@ Utils.getWDirectionToObj = function () {
 
 }();
 
-Utils.getDirectionToWPos = function () {
+Utils.getLocalDirectionToWPos = function () {
 
-	return function getDirectionToWPos( obj, wPos, direction ) {
+	return function ( obj, wPos, direction ) {
 
 		direction.copy( wPos );
 		obj.worldToLocal( direction );
