@@ -296,14 +296,20 @@ let CameraControl = function ( viewer, renderer ) {
 			}
 
 			// XXX: move this stuff into Viewer.
+			console.log( '\nlocalQ', localQ );
+			viewer.computePlanetToCameraQuaternion();
 			camera.quaternion.premultiply( localQ );
 			camera.quaternion.normalize();
-			viewer.computePlanetToCameraQuaternion();
+			console.log( 'camera.quaternion', camera.quaternion );
+			//console.log( 'planetToCameraQ', viewer.planetCameraQuaternion );
 
 			startCoords.copy( endCoords );
 
 			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-			viewer.updatePositionAndView();
+			console.log( 'cameraWorldQ', viewer.cameraWorldQuaternion );
+			//viewer.updatePositionAndView();
+			console.log( 'cameraWorldQ 2', viewer.cameraWorldQuaternion );
+			viewer.fireViewListeners();
 
 		};
 
@@ -452,12 +458,15 @@ let CameraControl = function ( viewer, renderer ) {
 		keyEvent.stopPropagation();
 
 		// XXX: move this stuff into Viewer.
+		console.log( 'arrow localQ', localQ );
 		camera.quaternion.multiply( localQ );
 		camera.quaternion.normalize();
+		console.log( 'arrow camera Q', localQ );
 
+		camera.updateWorldMatrix( true );
+		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 		viewer.computePlanetToCameraQuaternion();
 
-		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 		viewer.updatePositionAndView();
 
 

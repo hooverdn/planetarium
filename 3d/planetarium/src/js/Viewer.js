@@ -38,7 +38,6 @@ import {
 
 import { distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
-//import from './DecoratedPlanet.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
@@ -218,7 +217,7 @@ class Viewer {
 	computeWPosToCameraQuaternion( wPos, upDir, posWQ ) {
 
 		this.camera.updateWorldMatrix( true );
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		//this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, posWQ );
 
@@ -482,7 +481,7 @@ class Viewer {
 			this.camera.updateWorldMatrix( true );
 			this.setLatLongAltFromWorldPosition( oldCameraWPos );
 			this.camera.getWorldPosition( oldCameraWPos );
-			//this.setCameraPosition();
+			this.setCameraPosition();
 
 			//oldWorldZenith.copy( this.worldZenith );
 			//this.getWorldZenith();
@@ -701,7 +700,8 @@ class Viewer {
 
 				this.trackedPlanet.updateWorldMatrix( true );
 				this.rotateCameraByPlanetQuaternion(
-					this.trackedPlanet
+					this.trackedPlanet,
+					this.planetCameraQuaternion
 				);
 
 			}
@@ -748,6 +748,7 @@ class Viewer {
 				0
 			);
 			this.camera.updateWorldMatrix( true );
+			this.camera.getWorldPosition( cameraWPos );
 			// If we do the following during setInitialHomePlanet, we
 			// end up with 0 for elevation, rotation, and roll.
 			//this.updatePositionAndView();
@@ -771,6 +772,8 @@ class Viewer {
 						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
 				0
 			);
+			this.camera.updateWorldMatrix( true );
+			this.camera.getWorldPosition( cameraWPos );
 			this.computePlanetToCameraQuaternion();
 			if ( fireListeners || fireListeners === undefined ) {
 
@@ -787,6 +790,7 @@ class Viewer {
 
 		if ( DecoratedPlanet.homePlanet ) {
 
+			this.camera.getWorldPosition( cameraWPos );
 			let oldRotation = this.homePlanetRotation;
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
@@ -815,8 +819,8 @@ class Viewer {
 
 				// set long, lat, alt from camera world position
 				this.setLatLongAltFromWorldPosition( cameraWPos );
-				this.camera.getWorldPosition( cameraWPos );
-				console.log( 'timeUpdate', cameraWPos );
+				//this.camera.getWorldPosition( cameraWPos );
+				//console.log( 'timeUpdate', cameraWPos );
 				break;
 
 			}
@@ -855,7 +859,7 @@ class Viewer {
 
 	}
 
-	setLatLongAltFromWorldPosition( wPos, homePlanet ) {
+	setLatLongAltFromWorldPosition( wPos, homePlanet, fireCallbacks ) {
 
 		homePlanet = homePlanet || DecoratedPlanet.homePlanet;
 		homePlanet.getWorldPosition( localPos );
@@ -870,7 +874,7 @@ class Viewer {
 		let longt = Utils.degrees( localSpherical.theta ) - 90;
 		if ( longt > 180 ) longt -= 360;
 		else if ( longt < - 180 ) longt += 360;
-		this.setLatLong( lat, longt );
+		this.setLatLong( lat, longt, fireCallbacks );
 
 	}
 
@@ -879,6 +883,7 @@ class Viewer {
 		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		//console.log( 'rotate - cameraWorldQ', this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
 
 		this.saveViewElements();
@@ -1237,11 +1242,13 @@ Viewer.prototype.computePlanetToCameraQuaternion = function () {
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 
+		//console.log( 'computePlanetToCameraQ wPosTmp', wPosTmp );
+
 		this.computeWPosToCameraQuaternion(
 			wPosTmp, planet.northPole,
 			quaternion );
 
-		console.log( 'computePlanetToCameraQ', quaternion );
+		console.log( 'computePlanetToCameraQ', this.planetCameraQuaternion );
 		return quaternion; //this.planetCameraQuaternion;
 
 	};
@@ -1307,6 +1314,7 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 		planet = planet || this.trackedPlanet;
 		this.getQuaternionToPlanet( planet, planetWQ );
+		console.log( 'rotateCameraByPlanet ..., q to planet pre ', planetWQ );
 
 		if ( postQ ) {
 
@@ -1314,6 +1322,7 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 		}
 
+		console.log( 'rotateCameraByPlanet ..., q to planet post ', planetWQ );
 		this.setCameraRotationByWorldQuaternion( planetWQ );
 		this.camera.quaternion.normalize();
 

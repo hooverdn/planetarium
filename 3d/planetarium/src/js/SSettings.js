@@ -291,6 +291,13 @@ class SSettings {
 
 	set( section, item, value, doCallbacks ) {
 
+		// Interesting, maybe valuable for debugging.
+		if ( item === 'altitude' ) {
+
+			console.log( section, item, value );
+
+		}
+
 		if ( ! this.settings[ section ] ||
 			 this.settings[ section ][ item ] !== value ) {
 
