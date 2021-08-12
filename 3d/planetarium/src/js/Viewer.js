@@ -1437,6 +1437,22 @@ Viewer.prototype.setLatLongFromWorldZenith = function () {
 
 }();
 
+Viewer.prototype.distanceToCamera = function () {
+
+	const planetWPos = new Vector3();
+	const cameraWPos = new Vector3();
+
+	return function ( planet ) {
+
+		planet.getWorldPosition( planetWPos );
+		this.camera.getWorldPosition( cameraWPos );
+
+		return planetWPos.distanceTo( cameraWPos );
+
+	}
+
+}();
+
 Viewer.prototype.isPlanetVisible = function () {
 
 	const planetWPos = new Vector3();

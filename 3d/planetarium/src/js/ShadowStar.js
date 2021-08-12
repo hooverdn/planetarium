@@ -29,6 +29,7 @@ import {
 
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
+import { ssettings } from './SSettings.js';
 
 const planetPriority = [
 	'sun',
@@ -209,8 +210,9 @@ class ShadowStar {
 	setLabelVisibility( zoom ) {
 
 		let homePlanet = DecoratedPlanet.homePlanet;
-		let invisible = this.planet === homePlanet ||
-			this.planet === homePlanet.parentPlanet ||
+		let invisible = ( ( this.planet === homePlanet ||
+							this.planet === homePlanet.parentPlanet ) &&
+						  ssettings.get( 'location', 'altitude' ) / zoom < 100 ) ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
 			( homePlanet === planets.earth && this.planet === planets.moon ) ||
 			( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
@@ -278,8 +280,7 @@ class ShadowStar {
 
 	orientLabel( cameraWPos, frustum, up ) {
 
-		if ( this.planet !== DecoratedPlanet.homePlanet &&
-			 frustum.containsPoint( this.position ) ) {
+		if ( frustum.containsPoint( this.position ) ) {
 
 			this.label.lookAt( cameraWPos, up );
 
@@ -524,6 +525,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// this way, because we use diff later
 		let diffLen = diff.subVectors( planetWPos, cameraWPos ).length();
 		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
+		if ( this.planet === DecoratedPlanet.homePlanet ) parentDiffLen /= 20;
 		let homePlanet = DecoratedPlanet.homePlanet;
 
 		if ( this.planet.isInnerPlanet() && homePlanet === planets.uranus ) {

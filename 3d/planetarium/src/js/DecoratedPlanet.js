@@ -48,6 +48,7 @@ import { time } from './Time.js';
 import Utils from './Utils.js';
 import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
+import Viewer from './Viewer.js';
 
 import {
 	phobosModel,
@@ -211,7 +212,7 @@ class DecoratedPlanet {
 		let parentPlanet =
 			homePlanet.parentPlanet ? homePlanet.parentPlanet : homePlanet;
 
-		return parentPlanet === this._parentPlanet || parentPlanet === this;
+		return parentPlanet === this._parentPlanet;
 
 	}
 
@@ -226,33 +227,26 @@ class DecoratedPlanet {
 		this.polarRadius = this.planet.polarRadius * unit;
 
 		let startRadius = this.eqRadius;
-		let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
-
-		let sunmoonmag = Math.max( 1, ssettings.get( 'planets', 'sunmoonmag' ) / sqrtZoom );
-		let planetmag = Math.max( 1, ssettings.get( 'planets', 'planetmag' ) / sqrtZoom );
-		let localsystemmag = Math.max( 1, ssettings.get( 'planets', 'localsystemmag' ) / sqrtZoom );
 
 		// We need mag to be 1.0 when Phobos or Deimos is home planet.
 		this.mag = 1.0;
-		if ( DecoratedPlanet.homePlanet &&
-			 this !== DecoratedPlanet.homePlanet &&
-			 ! this.pseudoplanet ) {
+		if ( DecoratedPlanet.homePlanet && ! this.pseudoplanet ) {
 
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.mag = sunmoonmag;
+				this.mag = ssettings.get( 'planets', 'sunmoonmag' );
 				break;
 
 			case 'Moon':
 				if ( DecoratedPlanet.homePlanet &&
 					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
 
-					this.mag = sunmoonmag;
+					this.mag = ssettings.get( 'planets', 'sunmoonmag' );
 
 				} else {
 
-					this.mag = planetmag;
+					this.mag = ssettings.get( 'planets', 'planetmag' );
 
 				}
 
@@ -262,11 +256,11 @@ class DecoratedPlanet {
 				if ( DecoratedPlanet.homePlanet &&
 					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
 
-					this.mag = sunmoonmag;
+					this.mag = ssettings.get( 'planets', 'sunmoonmag' );
 
 				} else {
 
-					this.mag = planetmag;
+					this.mag = ssettings.get( 'planets', 'planetmag' );
 
 				}
 
@@ -274,14 +268,36 @@ class DecoratedPlanet {
 
 			default:
 
-				this.mag = this === DecoratedPlanet.homePlanet.parentPlanet ?
-					1.0 :
+				this.mag =
 					( this.inSystem( DecoratedPlanet.homePlanet ) ?
-					  localsystemmag : planetmag );
+					  ssettings.get( 'planets', 'localsystemmag' ) : ssettings.get( 'planets', 'planetmag' ) );
 
 			}
 
-			this.radius *= this.mag;
+			// Adjust by zoom and distance from camera.
+			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
+			let dist = Viewer.createViewer().distanceToCamera( this );
+			this.mag = Math.max( 1, this.mag / sqrtZoom );
+
+			if ( this.name === 'Jupiter' ) {
+
+				console.log( '\nJupiter', dist, this.radius, dist /= this.radius );
+
+			}
+
+			if ( dist <= 120 ) {
+
+				this.mag = 1.0;
+
+			} else if ( dist <= 120 * ( 1 + 2 * this.mag ) ) {
+
+				this.mag = 1.0 + ( this.mag - 1.0 ) * ( dist - 120 ) / ( 120 * 2 * this.mag );
+
+			}
+
+			if ( this.name === 'Jupiter' )
+				console.log( dist, this.mag );
+
 			this.eqRadius *= this.mag;
 			this.eqRadius1 *= this.mag;
 			this.eqRadius2 *= this.mag;
@@ -305,7 +321,7 @@ class DecoratedPlanet {
 
 		// The point of this is to have only one spherical geometry
 		// for all planets.  That isn't relevant if there is a model.
-		// There we just scale to the right units..
+		// There we just scale to the right units.
 		if ( ! this.hasModel ) {
 
 			this.mesh.scale.set( this.eqRadius1, this.polarRadius, this.eqRadius2 );
@@ -398,6 +414,9 @@ class DecoratedPlanet {
 	 *  Return the amount that the planet is magnified according to
 	 *  the Planets section of the Control Panel, as determined by
 	 *  which planet it is and what the home planet is.
+	 *
+	 *  <p>This is currently used only for shineback, but maybe the
+	 *  stuff in updateRadius shoudl be related to this.
 	 */
 	getPlanetMagnification() {
 
