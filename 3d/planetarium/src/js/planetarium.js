@@ -140,6 +140,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
 function init2( window ) {
 
+	API.initTime();
 	let raycaster = new Raycaster();
 	let mouse = new Vector2();
 
@@ -216,7 +217,7 @@ function init2( window ) {
 	// Don't need to adjust position of a tracked planet since we
 	// aren't *changing* the zoom.
 	viewer.setZoomNoAdjust( zoom );
-	if ( zoom > 5 ) {
+	if ( zoom > 5 && localStorage.getItem( 'masterMode' ) != 'true' ) {
 
 		// Reduce zoom to 5 to avoid overheating.
 		zoom = 5;
@@ -249,15 +250,15 @@ function init2( window ) {
 	bands.setVisible( ssettings.get( 'information', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
-	viewer.addViewListener( function () {
+	// viewer.addViewListener( function () {
 
-		LabeledStar.updateStars( group );
-		updateSunColor();
-		labelManager.updateDisplay( true, true );
-		// Needed to set label sizes on altitude change.
-		render();
+	// 	LabeledStar.updateStars( group );
+	// 	updateSunColor();
+	// 	refreshPlanets(); //labelManager.updateDisplay( true, true );
+	// 	// Needed to set label sizes on altitude change.
+	// 	render();
 
-	} );
+	// } );
 
 	ssettings.setRender( render );
 	redrawPlanets();
@@ -306,7 +307,7 @@ function init2( window ) {
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
-	time.setUpdateInterval( 5000 / viewer.getZoom() );
+	time.setUpdateInterval( 1250 / viewer.getZoom() );
 
 	function addPlanets( unixtime ) {
 
@@ -321,6 +322,13 @@ function init2( window ) {
 
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
+
+		// viewer.updateCameraPosition();
+		DecoratedPlanet.updatePlanetRadii();
+		if ( viewer ) viewer.updatePositionAndView();
+
+		updateSunColor();
+		if ( labelManager ) labelManager.updateDisplay( true, true );
 
 		//getPositionInSolarSystem( viewer.camera, pos );
 
@@ -356,14 +364,14 @@ function init2( window ) {
 	function refresh() {
 
 		refreshPlanets();
-		viewer.timeUpdate();
+		//viewer.timeUpdate();
 
 	}
 
 	function refreshStars() {
 
 		LabeledStar.updateStars( group );
-		viewer.timeUpdate();
+		//viewer.timeUpdate();
 
 	}
 
@@ -371,7 +379,7 @@ function init2( window ) {
 
 		if ( ! document.hidden ) {
 
-			time.setUpdateInterval( 5000 / viewer.getZoom() );
+			time.setUpdateInterval( 1250 / viewer.getZoom() );
 
 		} else if ( document.hidden ) {
 
@@ -1179,7 +1187,7 @@ function init2( window ) {
 
 	ssettings.addListener( 'view', 'zoom', function ( zoom ) {
 
-		time.setUpdateInterval( 5000 / zoom );
+		time.setUpdateInterval( 1250 / zoom );
 		Bands.bands.setZoom( zoom );
 		viewer.setZoom( zoom );
 		redrawPlanets();

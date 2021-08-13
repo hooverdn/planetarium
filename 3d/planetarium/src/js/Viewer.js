@@ -192,7 +192,7 @@ class Viewer {
 	setZoomNoAdjust( zoom ) {
 
 		this.camera.zoom = zoom;
-		this.updatePositionAndView();
+		//this.updatePositionAndView();
 		this.updateProjectionMatrix();
 		ssettings.set( 'view', 'zoom', zoom );
 
@@ -297,7 +297,7 @@ class Viewer {
 		}
 
 		Bands.bands.setPlanet( planetName );
-		this.updatePositionAndView();
+		//this.updatePositionAndView();
 
 	}
 
@@ -513,7 +513,7 @@ class Viewer {
 		}
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-		this.updatePositionAndView();
+		//this.updatePositionAndView();
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
@@ -586,7 +586,7 @@ class Viewer {
 	setPlanetCameraQuaternion( obj ) {
 
 		this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-		this.updatePositionAndView();
+		//this.updatePositionAndView();
 
 	}
 
@@ -703,7 +703,7 @@ class Viewer {
 				0
 			);
 			this.computePlanetToCameraQuaternion();
-			this.updatePositionAndView();
+			//this.updatePositionAndView();
 			this.fireViewListeners();
 
 		}
@@ -738,7 +738,7 @@ class Viewer {
 		}
 
 		this.camera.updateWorldMatrix( true );
-		this.updatePositionAndView();
+		//this.updatePositionAndView();
 
 	}
 
@@ -751,14 +751,14 @@ class Viewer {
 		ssettings.set( 'location', 'longitude', longitude );
 		this.setCameraPosition();
 		this.camera.updateWorldMatrix( true );
-		if ( computeQ !== false ) {
+		// if ( computeQ !== false ) {
 
-			// Need to do this to avoid jerk on next update,
-			// but not when setting home planet.
-			//this.computePlanetToCameraQuaternion();
-			this.updatePositionAndView();
+		// 	// Need to do this to avoid jerk on next update,
+		// 	// but not when setting home planet.
+		// 	//this.computePlanetToCameraQuaternion();
+		// 	this.updatePositionAndView();
 
-		}
+		// }
 
 		// causes view to move when changing planets.
 		this.fireViewListeners();
