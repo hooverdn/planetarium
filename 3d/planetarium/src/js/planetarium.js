@@ -260,9 +260,26 @@ function init2( window ) {
 
 	// } );
 
-	ssettings.setRender( render );
-	redrawPlanets();
-	render();
+	viewer.addViewListener( scheduleRefresh );
+	ssettings.setRender( scheduleRefresh );
+
+	let renderTime = undefined;
+	function scheduleRefresh() {
+
+		let now = Date.now();
+		if ( renderTime === undefined || now + 1 < renderTime ) {
+
+			renderTime = now + 1;
+			window.setTimeout( function () {
+
+				refreshPlanets();
+				renderTime = undefined;
+
+			}, 1 );
+
+		}
+
+	}
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
@@ -330,7 +347,7 @@ function init2( window ) {
 		updateSunColor();
 		if ( labelManager ) labelManager.updateDisplay( true, true );
 
-		//getPositionInSolarSystem( viewer.camera, pos );
+		if ( viewer ) render();
 
 	}
 
@@ -402,7 +419,7 @@ function init2( window ) {
 					if ( font ) {
 
 						viewer.displayDirectionText( font );
-						render();
+						scheduleRefresh();
 
 					}
 
@@ -1172,25 +1189,11 @@ function init2( window ) {
 
 	} );
 
-	ssettings.addListener( 'view', 'tracking', function ( tracking ) {
-
-		switch ( tracking ) {
-
-		case 'point':
-		case 'planet':
-			viewer.updatePositionAndView();
-			break;
-
-		}
-
-	} );
-
 	ssettings.addListener( 'view', 'zoom', function ( zoom ) {
 
 		time.setUpdateInterval( 1250 / zoom );
 		Bands.bands.setZoom( zoom );
 		viewer.setZoom( zoom );
-		redrawPlanets();
 
 	} );
 	ssettings.addListener( 'information', 'lines', function ( linesOn ) {
@@ -1219,26 +1222,11 @@ function init2( window ) {
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
 	ssettings.addListener( 'stars', 'restore', refreshStars );
 
-
-	function redrawPlanets() {
-
-		DecoratedPlanet.updatePlanetRadii();
-		// Update labels for planets.  We need to updatePlanetRadii
-		// first for this to reflect changes in magnification.
-		labelManager.updateDisplay( false, true );
-		//refresh();
-
-	}
-
-	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'localsystemmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',
 		function ( val ) {
 
 			pointLight.intensity = val * sunBaseBrightness;
 
-			redrawPlanets();
 
 		} );
 	ssettings.addListener( 'planets', 'restore',
@@ -1246,8 +1234,6 @@ function init2( window ) {
 
 			let brt = ssettings.get( 'planets', 'sunbrightness' );
 			pointLight.intensity = brt * sunBaseBrightness;
-
-			redrawPlanets();
 
 		} );
 

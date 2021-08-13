@@ -256,8 +256,8 @@ let CameraControl = function ( viewer, renderer ) {
 				camera.updateWorldMatrix( true );
 				if ( ssettings.get( 'view', 'tracking' ) === 'none' )
 					viewer.setCameraRotationByWorldQuaternion( wq );
-				camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-				viewer.updatePositionAndView();
+
+				viewer.fireViewListeners();
 
 				startCoords.copy( endCoords );
 				startIntersections = endIntersections;
@@ -298,12 +298,14 @@ let CameraControl = function ( viewer, renderer ) {
 			// XXX: move this stuff into Viewer.
 			camera.quaternion.premultiply( localQ );
 			camera.quaternion.normalize();
+			// needed for planet tracking
 			viewer.computePlanetToCameraQuaternion();
+			// needed for star tracking
+			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
 			startCoords.copy( endCoords );
 
-			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-			viewer.updatePositionAndView();
+			viewer.fireViewListeners();
 
 		};
 
@@ -456,9 +458,9 @@ let CameraControl = function ( viewer, renderer ) {
 		camera.quaternion.normalize();
 
 		viewer.computePlanetToCameraQuaternion();
-
 		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-		viewer.updatePositionAndView();
+
+		viewer.fireViewListeners();
 
 
 	}

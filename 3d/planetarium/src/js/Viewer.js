@@ -710,38 +710,6 @@ class Viewer {
 
 	}
 
-	timeUpdate() {
-
-		if ( DecoratedPlanet.homePlanet ) {
-
-			let oldRotation = this.homePlanetRotation;
-			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-
-			if ( ssettings.get( 'location', 'floating' ) ) {
-
-				let delta = this.homePlanetRotation - oldRotation;
-
-				if ( delta !== 0 ) {
-
-					this.longitude -= delta;
-					if ( this.longitude > 180 ) this.longitude -= 360;
-					else if ( this.longitude < - 180 ) this.longitude += 360;
-
-					ssettings.set( 'location', 'longitude', this.longitude );
-
-				}
-
-			}
-
-			this.setCameraPosition();
-
-		}
-
-		this.camera.updateWorldMatrix( true );
-		//this.updatePositionAndView();
-
-	}
-
 	setLatLong( latitude, longitude, computeQ ) {
 
 		this.latitude = modLat( latitude );
