@@ -205,24 +205,10 @@ class API {
 	static cycleFloat( doCallbacks ) {
 
 		let locationMode = ssettings.get( 'location', 'floating' );
-		switch ( locationMode ) {
+		let modes = ssettings.get( 'location', 'floatModes' );
 
-		case 'Fixed':
-			locationMode = 'Floating';
-			break;
-
-		case 'Floating':
-			locationMode = 'Free';
-			break;
-
-		case 'Free':
-			locationMode = 'Fixed';
-			break;
-
-		default:
-			throw 'Illegal location mode *' + locationMode + '* in API.cycleFloat';
-
-		}
+		locationMode ++;
+		locationMode %= modes.length;
 
 		ssettings.set( 'location', 'floating', locationMode, doCallbacks );
 

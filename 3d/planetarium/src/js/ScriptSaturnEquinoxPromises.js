@@ -137,7 +137,7 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.findAscendingNode( planetName, undefined, node );
 	node.multiplyScalar( - 1 ); // descending node
 
-	API.setSetting( 'location', 'floating', 'Floating' );
+	API.setSetting( 'location', 'floating', 1 /* 'Floating' */ );
 	let latLong = {};
 
 	titleSprite.writeLines( [[ '', '', 'Earth' ]] );

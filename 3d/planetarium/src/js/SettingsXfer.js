@@ -148,9 +148,9 @@ class SettingsXfer {
 				let location = settings.location;
 
 				if ( location.floating !== undefined &&
-					 typeof location.floating !== 'string' ) {
+					 typeof location.floating !== 'number' ) {
 
-					errorStr += '\tlocation.floating must be a string value ' +
+					errorStr += '\tlocation.floating must be a number value ' +
 						'(\'Fixed\', \'Floating\', or \'Free\', capitalized, with single quotes) if defined.\n';
 
 				}

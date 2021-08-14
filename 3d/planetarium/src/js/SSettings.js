@@ -125,12 +125,12 @@ class SSettings {
 
 					} else if ( section === 'float' ) {
 
-						settings.floating = settings.float ? 'Floating' : 'Fixed';
+						settings.floating = settings.float ? 1 : 0;
 
 					} else if ( section === 'floating' &&
-								typeof settings.floating !== 'string' ) {
+								typeof settings.floating !== 'number' ) {
 
-						settings.floating = settings.floating ? 'Floating' : 'Fixed';
+						settings.floating = settings.floating ? 1 : 0;
 
 					}
 
@@ -389,7 +389,8 @@ var defaultSettings = {
 		version: '3.0',
 	},
 	location: {
-		floating: 'Fixed',
+		floating: 0,
+		floatModes: [ 'Fixed', 'Floating', 'Free' ],
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,

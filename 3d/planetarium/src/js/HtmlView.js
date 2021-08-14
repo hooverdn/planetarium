@@ -94,8 +94,13 @@ class HtmlView {
 
 		API.addSettingsListener(
 			'location', 'floating',
-			( mode ) => Thizz.setValue( 'location', 'floating', mode )
-		);
+			function ( mode ) {
+
+				let floatModes = API.getSetting( 'location', 'floatModes' );
+				Thizz.setValue(
+				'location', 'floating', floatModes[ mode ] )
+
+			});
 		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
 			Thizz.setNumber( 'location', 'latitude', lat );
@@ -780,7 +785,14 @@ class HtmlView {
 
 		}
 
-		if ( section === 'location' && 'view' === 'floating' ) {
+		if ( section === 'location' && item === 'floating' ) {
+
+			if ( typeof value === 'number' ) {
+
+				let floatModes = API.getSetting( 'location', 'floatModes' );
+				value = floatModes[ value ];
+
+			}
 
 			document.getElementById( 'floating' ).value = value;
 			document.getElementById( 'os-floating' ).value = value;
