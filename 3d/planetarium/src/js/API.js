@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2020  Douglas N. Hoover
+ * Copyright © 2017-2021  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -27,7 +27,7 @@ import {
 } from '../../js/three.js/three.module.js';
 import { ssettings } from './SSettings.js';
 import SettingsXfer from './SettingsXfer.js';
-import { time } from './Time.js';
+import Time, { time } from './Time.js';
 import { viewer } from './Viewer.js';
 import Annotation from './Annotation.js';
 import Geometry from './Geometry.js';
@@ -41,6 +41,12 @@ let devicePosition = undefined;
 let tmp = new Vector3();
 
 class API {
+
+	static initTime() {
+
+		Time.init();
+
+	}
 
 	static setLatLong( lat, longt ) {
 

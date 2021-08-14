@@ -36,6 +36,7 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
+import CameraWrapper from './CameraWrapper.js';
 import { distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
@@ -67,6 +68,10 @@ const localSpherical = new Spherical();
 const triangle = new Triangle();
 const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 
+let fixedMode = 0;
+let floatingMode = 1;
+let freeMode = 2;
+
 function modLat( lat ) {
 
 	return Math.min( MAX_LAT, Math.max( MIN_LAT, lat ) );
@@ -87,7 +92,8 @@ class Viewer {
 
 		const fov = isMobile ? 45 * window.innerHeight / 1000 : 50;
 		const aspect = window.innerWidth / window.innerHeight;
-		this.camera = new PerspectiveCamera( fov, aspect, near, far );
+		let realCamera = new PerspectiveCamera( fov, aspect, near, far );
+		this.camera = new CameraWrapper( realCamera );
 
 		// CameraControl uses this helper to determine the screen
 		// coordinates of the zenith with noRoll.
@@ -98,7 +104,7 @@ class Viewer {
 
 		// We get snapback problems dragging the view if we don't put the
 		// camera up a bit (!?)
-		this.camera.position.set( 0, this.camera.near, 0 );
+		this.camera.position.set( 0, this.camera.camera.near, 0 );
 
 		this.cameraGroup = new Group();
 		this.cameraGroup.name = 'cameraGroup';
@@ -106,7 +112,7 @@ class Viewer {
 		this.cameraInnerGroup.name = 'cameraInnerGroup';
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
-		this.cameraInnerGroup.add( this.camera.helper );
+		this.cameraInnerGroup.add( this.camera.camera.helper );
 
 		this.setDirectionTextVisible();
 
@@ -195,7 +201,6 @@ class Viewer {
 	setZoomNoAdjust( zoom ) {
 
 		this.camera.zoom = zoom;
-		this.updatePositionAndView();
 		this.updateProjectionMatrix();
 		ssettings.set( 'view', 'zoom', zoom );
 
@@ -273,11 +278,13 @@ class Viewer {
 		const floating = ssettings.get( 'location', 'floating' );
 		this.trackedPlanet = undefined;
 
+		let freeMode = 2;
+
 		switch ( tracking ) {
 
 		case '':
 		case 'none':
-			if ( floating === 'Free' ) {
+			if ( floating === freeMode ) {
 
 				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
@@ -310,7 +317,6 @@ class Viewer {
 		}
 
 		Bands.bands.setPlanet( planetName );
-		this.updatePositionAndView();
 
 	}
 
@@ -320,7 +326,7 @@ class Viewer {
 	setHomePlanet( planetName, jaunt ) {
 
 		let tracking = ssettings.get( 'view', 'tracking' );
-		if ( ssettings.get( 'location', 'floating' ) !== 'Free' &&
+		if ( ssettings.get( 'location', 'floating' ) !== freeMode &&
 			 jaunt && tracking !== 'none' ) {
 
 			Annotation.error( 'To Jaunt, first turn off Tracking' );
@@ -343,7 +349,7 @@ class Viewer {
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 
 		this.camera.updateWorldMatrix( true );
-		if ( ssettings.get( 'location', 'floating' ) !== 'Free' && tracking === 'none' && ! jaunt ) {
+		if ( ssettings.get( 'location', 'floating' ) !== freeMode && tracking === 'none' && ! jaunt ) {
 
 			this.setTracking( 'sun' );
 
@@ -352,7 +358,7 @@ class Viewer {
 		// should be unnecessary - cameraWQ should always be up-to-date
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		if ( ssettings.get( 'location', 'floating' ) === 'Free' ) {
+		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
 
 			// We stay in the same place, looking at the same spot.
 			this.camera.getWorldPosition( oldCameraWPos );
@@ -475,7 +481,7 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 
-		if ( ssettings.get( 'location', 'floating' ) === 'Free' ) {
+		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
 
 			// We stay in the same place, looking at the same spot.
 			this.camera.updateWorldMatrix( true );
@@ -564,7 +570,7 @@ class Viewer {
 		}
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-		if ( ssettings.get( 'location', 'floating' ) !== 'Free' ) this.updatePositionAndView();
+
 		this.camera.updateProjectionMatrix();
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
@@ -594,6 +600,7 @@ class Viewer {
 	rotateCameraByQuaternion( localQ ) {
 
 		this.camera.quaternion.multiply( localQ );
+		this.camera.quaternion.normalize();
 
 		if ( this.noRoll() ) {
 
@@ -601,6 +608,45 @@ class Viewer {
 			this.camera.rotation.z = 0;
 
 		}
+
+		if ( this.tracking === 'point' ) {
+
+			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+
+		} else if ( this.tracking !== 'none' ) {
+
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		viewer.fireViewListeners();
+
+
+	}
+
+	corotateCameraByQuaternion( localQ ) {
+
+		this.camera.quaternion.premultiply( localQ );
+		this.camera.quaternion.normalize();
+
+		if ( this.noRoll() ) {
+
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
+
+		}
+
+		if ( this.tracking === 'point' ) {
+
+			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+
+		} else if ( this.tracking !== 'none' ) {
+
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		viewer.fireViewListeners();
 
 	}
 
@@ -618,6 +664,8 @@ class Viewer {
 	}
 
 	setTracking( tracking ) {
+
+		this.tracking = tracking;
 
 		switch ( tracking ) {
 
@@ -637,7 +685,6 @@ class Viewer {
 	setPlanetCameraQuaternion( obj ) {
 
 		this.planetCameraQuaternion.set( obj.x, obj.y, obj.z, obj.w );
-		this.updatePositionAndView();
 
 	}
 
@@ -659,7 +706,7 @@ class Viewer {
 		switch ( tracking ) {
 
 		case 'none':
-			if ( floating === 'Free' ) {
+			if ( floating === freeMode ) {
 
 				if ( this.cameraWorldQuaternion ) {
 
@@ -749,9 +796,6 @@ class Viewer {
 			);
 			this.camera.updateWorldMatrix( true );
 			this.camera.getWorldPosition( cameraWPos );
-			// If we do the following during setInitialHomePlanet, we
-			// end up with 0 for elevation, rotation, and roll.
-			//this.updatePositionAndView();
 
 		}
 
@@ -775,64 +819,10 @@ class Viewer {
 			this.camera.updateWorldMatrix( true );
 			this.camera.getWorldPosition( cameraWPos );
 			this.computePlanetToCameraQuaternion();
-			if ( fireListeners || fireListeners === undefined ) {
 
-				this.updatePositionAndView();
-				this.fireViewListeners();
-
-			}
+			this.fireViewListeners();
 
 		}
-
-	}
-
-	timeUpdate() {
-
-		if ( DecoratedPlanet.homePlanet ) {
-
-			this.camera.getWorldPosition( cameraWPos );
-			let oldRotation = this.homePlanetRotation;
-			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-
-			switch ( ssettings.get( 'location', 'floating' ) ) {
-
-			case 'Floating': {
-
-				let delta = this.homePlanetRotation - oldRotation;
-
-				if ( delta !== 0 ) {
-
-					this.longitude -= delta;
-					if ( this.longitude > 180 ) this.longitude -= 360;
-					else if ( this.longitude < - 180 ) this.longitude += 360;
-
-					ssettings.set( 'location', 'longitude', this.longitude );
-					//this.setCameraPosition();
-
-				}
-
-				break;
-
-			}
-
-			case 'Free': {
-
-				// set long, lat, alt from camera world position
-				this.setLatLongAltFromWorldPosition( cameraWPos );
-				//this.camera.getWorldPosition( cameraWPos );
-				//console.log( 'timeUpdate', cameraWPos );
-				break;
-
-			}
-
-			}
-
-			this.setCameraPosition();
-
-		}
-
-		this.camera.updateWorldMatrix( true );
-		this.updatePositionAndView();
 
 	}
 
@@ -845,14 +835,6 @@ class Viewer {
 		ssettings.set( 'location', 'longitude', longitude );
 		this.setCameraPosition();
 		this.camera.updateWorldMatrix( true );
-		if ( computeQ !== false ) {
-
-			// Need to do this to avoid jerk on next update,
-			// but not when setting home planet.
-			//this.computePlanetToCameraQuaternion();
-			this.updatePositionAndView();
-
-		}
 
 		// causes view to move when changing planets.
 		this.fireViewListeners();

@@ -152,7 +152,7 @@ let CameraControl = function ( viewer, renderer ) {
 		let rect = domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
-		raycaster.setFromCamera( mouse, camera );
+		raycaster.setFromCamera( mouse, camera.camera );
 		return raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
 
 	}
@@ -220,13 +220,13 @@ let CameraControl = function ( viewer, renderer ) {
 			}
 
 			Utils.screenCoordsToWorldDirection(
-				camera, renderer, startCoords, startDir, startNCoords
+				camera.camera, renderer, startCoords, startDir, startNCoords
 			);
 			camera.parent.getWorldQuaternion( cameraParentWqInverse ).invert();
 			startDir.applyQuaternion( cameraParentWqInverse );
 
 			Utils.screenCoordsToWorldDirection(
-				camera, renderer, endCoords, endDir, endNCoords
+				camera.camera, renderer, endCoords, endDir, endNCoords
 			);
 			endDir.applyQuaternion( cameraParentWqInverse );
 
@@ -256,8 +256,8 @@ let CameraControl = function ( viewer, renderer ) {
 				camera.updateWorldMatrix( true );
 				if ( ssettings.get( 'view', 'tracking' ) === 'none' )
 					viewer.setCameraRotationByWorldQuaternion( wq );
-				camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-				viewer.updatePositionAndView();
+
+				viewer.fireViewListeners();
 
 				startCoords.copy( endCoords );
 				startIntersections = endIntersections;
@@ -295,21 +295,9 @@ let CameraControl = function ( viewer, renderer ) {
 
 			}
 
-			// XXX: move this stuff into Viewer.
-			console.log( '\nlocalQ', localQ );
-			viewer.computePlanetToCameraQuaternion();
-			camera.quaternion.premultiply( localQ );
-			camera.quaternion.normalize();
-			console.log( 'camera.quaternion', camera.quaternion );
-			//console.log( 'planetToCameraQ', viewer.planetCameraQuaternion );
-
 			startCoords.copy( endCoords );
 
-			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-			console.log( 'cameraWorldQ', viewer.cameraWorldQuaternion );
-			//viewer.updatePositionAndView();
-			console.log( 'cameraWorldQ 2', viewer.cameraWorldQuaternion );
-			viewer.fireViewListeners();
+			viewer.corotateCameraByQuaternion( localQ );
 
 		};
 
@@ -457,18 +445,7 @@ let CameraControl = function ( viewer, renderer ) {
 		keyEvent.preventDefault();
 		keyEvent.stopPropagation();
 
-		// XXX: move this stuff into Viewer.
-		console.log( 'arrow localQ', localQ );
-		camera.quaternion.multiply( localQ );
-		camera.quaternion.normalize();
-		console.log( 'arrow camera Q', localQ );
-
-		camera.updateWorldMatrix( true );
-		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-		viewer.computePlanetToCameraQuaternion();
-
-		viewer.updatePositionAndView();
-
+		viewer.rotateCameraByQuaternion( localQ );
 
 	}
 
@@ -481,7 +458,7 @@ let CameraControl = function ( viewer, renderer ) {
 		// helper is positioned high up directly over the camera, approximates the zenith
 		// viewer.camera.helper.position.multiplyScalar( 10000 );
 		Utils.toScreenPosition(
-			viewer.camera.helper, viewer.camera, renderer,
+			camera.helper, camera.camera, renderer,
 			zenith, zenithScreen
 		);
 		let factor = viewer.camera.rotation.x > 0 ? - 1 : 1;

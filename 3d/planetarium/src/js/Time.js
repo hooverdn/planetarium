@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019  Douglas N. Hoover
+ * Copyright © 2017-2021  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -226,25 +226,29 @@ Time.prototype.incrementTime = function () {
 
 }();
 
-let rate = ssettings.get( 'time', 'rate' );
-if ( rate > 1 ) ssettings.set( 'time', 'rate', 1.0 );
-
 let time;
-if ( ssettings.get( 'time', 'realtime' ) ) {
+Time.init = function () {
 
-	time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
+	let rate = ssettings.get( 'time', 'rate' );
 
-} else {
+	if ( localStorage.getItem( 'masterMode' ) !== 'true' && rate > 1 )
+		ssettings.set( 'time', 'rate', 1.0 );
 
-	time = new Time(
-		ssettings.get( 'time', 'timeset' ),
-		ssettings.get( 'time', 'rate' ),
-		ssettings.get( 'time', 'stopped' )
-	);
+	if ( ssettings.get( 'time', 'realtime' ) ) {
 
-}
+		time = new Time( Date.now(), ssettings.get( 'time', 'rate' ) );
 
+	} else {
 
+		time = new Time(
+			ssettings.get( 'time', 'timeset' ),
+			ssettings.get( 'time', 'rate' ),
+			ssettings.get( 'time', 'stopped' )
+		);
+
+	}
+
+};
 
 export default Time;
 export { time };

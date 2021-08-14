@@ -3,7 +3,7 @@
 /*
 The MIT License
 
-Copyright © 2010-2018 three.js authors
+Copyright © 2010-2021 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -105,7 +105,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		let rect = domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
-		raycaster.setFromCamera( mouse, scope.camera );
+		raycaster.setFromCamera( mouse, scope.camera.camera );
 		let intersections = raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
 		return intersections.length > 0;
 

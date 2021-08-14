@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2020  Douglas N. Hoover
+ * Copyright © 2017-2021  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -140,6 +140,7 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
 function init2( window ) {
 
+	API.initTime();
 	let raycaster = new Raycaster();
 	let mouse = new Vector2();
 
@@ -186,13 +187,15 @@ function init2( window ) {
 
 	// Planets have to exist before we can create viewer.
 	let unixtime = time.getTime();
-	addPlanets( unixtime );
 
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
 		1.1 * Bands.radius,
 		isMobile
 	);
+	DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
+	// viewer.updateCameraPosition();
+	DecoratedPlanet.updatePlanetRadii();
 
 	controls = new Controls( viewer, renderer );
 	let trackball = new Trackball( renderer, controls, render );
@@ -216,7 +219,7 @@ function init2( window ) {
 	// Don't need to adjust position of a tracked planet since we
 	// aren't *changing* the zoom.
 	viewer.setZoomNoAdjust( zoom );
-	if ( zoom > 5 ) {
+	if ( zoom > 5 && localStorage.getItem( 'masterMode' ) != 'true' ) {
 
 		// Reduce zoom to 5 to avoid overheating.
 		zoom = 5;
@@ -249,19 +252,27 @@ function init2( window ) {
 	bands.setVisible( ssettings.get( 'information', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
-	viewer.addViewListener( function () {
 
-		LabeledStar.updateStars( group );
-		updateSunColor();
-		labelManager.updateDisplay( true, true );
-		// Needed to set label sizes on altitude change.
-		render();
+	viewer.addViewListener( scheduleRefresh );
+	ssettings.setRender( scheduleRefresh );
 
-	} );
+	let renderTime = undefined;
+	function scheduleRefresh() {
 
-	ssettings.setRender( render );
-	redrawPlanets();
-	render();
+		let now = Date.now();
+		if ( renderTime === undefined || now + 1 < renderTime ) {
+
+			renderTime = now + 1;
+			window.setTimeout( function () {
+
+				refreshPlanets();
+				renderTime = undefined;
+
+			}, 1 );
+
+		}
+
+	}
 
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
@@ -306,14 +317,7 @@ function init2( window ) {
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
-	time.setUpdateInterval( 5000 / viewer.getZoom() );
-
-	function addPlanets( unixtime ) {
-
-		refreshPlanets( unixtime );
-
-	}
-
+	time.setUpdateInterval( 1250 / viewer.getZoom() );
 
 	function refreshPlanets( unixtime ) {
 
@@ -322,7 +326,14 @@ function init2( window ) {
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
-		//getPositionInSolarSystem( viewer.camera, pos );
+		// viewer.updateCameraPosition();
+		DecoratedPlanet.updatePlanetRadii();
+		if ( viewer ) viewer.updatePositionAndView();
+
+		updateSunColor();
+		if ( labelManager ) labelManager.updateDisplay( true, true );
+
+		if ( viewer ) render();
 
 	}
 
@@ -339,7 +350,7 @@ function init2( window ) {
 		}
 
 		renderer.clear();
-		renderer.render( scene, viewer.camera );
+		renderer.render( scene, viewer.camera.camera );
 		// Scenes rendered later will be in front.
 		if ( ssettings.get( 'information', 'trackball' ) ) {
 
@@ -355,15 +366,13 @@ function init2( window ) {
 
 	function refresh() {
 
-		refreshPlanets();
-		viewer.timeUpdate();
+		scheduleRefresh();
 
 	}
 
 	function refreshStars() {
 
 		LabeledStar.updateStars( group );
-		viewer.timeUpdate();
 
 	}
 
@@ -371,7 +380,7 @@ function init2( window ) {
 
 		if ( ! document.hidden ) {
 
-			time.setUpdateInterval( 5000 / viewer.getZoom() );
+			time.setUpdateInterval( 1250 / viewer.getZoom() );
 
 		} else if ( document.hidden ) {
 
@@ -394,7 +403,7 @@ function init2( window ) {
 					if ( font ) {
 
 						viewer.displayDirectionText( font );
-						render();
+						scheduleRefresh();
 
 					}
 
@@ -575,7 +584,7 @@ function init2( window ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( mouse, viewer.camera );
+		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
@@ -626,7 +635,7 @@ function init2( window ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( mouse, viewer.camera );
+		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 
 		let planetsNearRay =
@@ -1144,10 +1153,6 @@ function init2( window ) {
 
 			labelManager.nextDisplayMode();
 
-		} else {
-
-			refresh();
-
 		}
 
 		// }
@@ -1164,25 +1169,11 @@ function init2( window ) {
 
 	} );
 
-	ssettings.addListener( 'view', 'tracking', function ( tracking ) {
-
-		switch ( tracking ) {
-
-		case 'point':
-		case 'planet':
-			viewer.updatePositionAndView();
-			break;
-
-		}
-
-	} );
-
 	ssettings.addListener( 'view', 'zoom', function ( zoom ) {
 
-		time.setUpdateInterval( 5000 / zoom );
+		time.setUpdateInterval( 1250 / zoom );
 		Bands.bands.setZoom( zoom );
 		viewer.setZoom( zoom );
-		redrawPlanets();
 
 	} );
 	ssettings.addListener( 'information', 'lines', function ( linesOn ) {
@@ -1195,42 +1186,16 @@ function init2( window ) {
 		viewer.setDirectionTextVisible( markersOn );
 
 	} );
-	// ssettings.addListener( 'information', 'labels', render );
-	// ssettings.addListener( 'information', 'labelpalette', render );
-	// ssettings.addListener( 'information', 'directions', render );
 
-	// ssettings.addListener( 'view', 'restore', function () {
-
-	// 	refresh();
-
-	// } );
-
-	// ssettings.addListener( 'information', 'restore', refresh );
-	//ssettings.addListener( 'stars', 'starradius', refreshStars );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
 	ssettings.addListener( 'stars', 'restore', refreshStars );
 
-
-	function redrawPlanets() {
-
-		DecoratedPlanet.updatePlanetRadii();
-		// Update labels for planets.  We need to updatePlanetRadii
-		// first for this to reflect changes in magnification.
-		labelManager.updateDisplay( false, true );
-		//refresh();
-
-	}
-
-	ssettings.addListener( 'planets', 'planetmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'localsystemmag', redrawPlanets );
-	ssettings.addListener( 'planets', 'sunmoonmag', redrawPlanets );
 	ssettings.addListener( 'planets', 'sunbrightness',
 		function ( val ) {
 
 			pointLight.intensity = val * sunBaseBrightness;
 
-			redrawPlanets();
 
 		} );
 	ssettings.addListener( 'planets', 'restore',
@@ -1238,8 +1203,6 @@ function init2( window ) {
 
 			let brt = ssettings.get( 'planets', 'sunbrightness' );
 			pointLight.intensity = brt * sunBaseBrightness;
-
-			redrawPlanets();
 
 		} );
 
@@ -1258,7 +1221,6 @@ function init2( window ) {
 	// }
 
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
-	//ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
 
