@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2020  Douglas N. Hoover
+ * Copyright © 2017-2021  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -252,15 +252,6 @@ function init2( window ) {
 	bands.setVisible( ssettings.get( 'information', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
-	// viewer.addViewListener( function () {
-
-	// 	LabeledStar.updateStars( group );
-	// 	updateSunColor();
-	// 	refreshPlanets(); //labelManager.updateDisplay( true, true );
-	// 	// Needed to set label sizes on altitude change.
-	// 	render();
-
-	// } );
 
 	viewer.addViewListener( scheduleRefresh );
 	ssettings.setRender( scheduleRefresh );
@@ -376,15 +367,12 @@ function init2( window ) {
 	function refresh() {
 
 		scheduleRefresh();
-		//refreshPlanets();
-		//viewer.timeUpdate();
 
 	}
 
 	function refreshStars() {
 
 		LabeledStar.updateStars( group );
-		//viewer.timeUpdate();
 
 	}
 

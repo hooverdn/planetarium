@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2019	Douglas N. Hoover
+ * Copyright © 2017-2021	Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -29,9 +29,6 @@ import {
 
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
-//import LabeledStar from './LabeledStar.js';
-//import ConstellationLabel from './ConstellationLabel.js';
-import Line3X from './util/Line3X.js';
 
 const planetPriority = [
 	'sun',
