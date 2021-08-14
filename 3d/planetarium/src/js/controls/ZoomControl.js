@@ -105,7 +105,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		let rect = domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
-		raycaster.setFromCamera( mouse, scope.camera );
+		raycaster.setFromCamera( mouse, scope.camera.camera );
 		let intersections = raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
 		return intersections.length > 0;
 

@@ -36,6 +36,7 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
+import CameraWrapper from './CameraWrapper.js';
 import { distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
@@ -84,7 +85,8 @@ class Viewer {
 
 		const fov = isMobile ? 45 * window.innerHeight / 1000 : 50;
 		const aspect = window.innerWidth / window.innerHeight;
-		this.camera = new PerspectiveCamera( fov, aspect, near, far );
+		let realCamera = new PerspectiveCamera( fov, aspect, near, far );
+		this.camera = new CameraWrapper( realCamera );
 
 		// CameraControl uses this helper to determine the screen
 		// coordinates of the zenith with noRoll.
@@ -95,7 +97,7 @@ class Viewer {
 
 		// We get snapback problems dragging the view if we don't put the
 		// camera up a bit (!?)
-		this.camera.position.set( 0, this.camera.near, 0 );
+		this.camera.position.set( 0, this.camera.camera.near, 0 );
 
 		this.cameraGroup = new Group();
 		this.cameraGroup.name = 'cameraGroup';
@@ -103,7 +105,7 @@ class Viewer {
 		this.cameraInnerGroup.name = 'cameraInnerGroup';
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
-		this.cameraInnerGroup.add( this.camera.helper );
+		this.cameraInnerGroup.add( this.camera.camera.helper );
 
 		this.setDirectionTextVisible();
 

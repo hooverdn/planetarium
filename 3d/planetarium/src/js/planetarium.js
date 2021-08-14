@@ -359,7 +359,7 @@ function init2( window ) {
 		}
 
 		renderer.clear();
-		renderer.render( scene, viewer.camera );
+		renderer.render( scene, viewer.camera.camera );
 		// Scenes rendered later will be in front.
 		if ( ssettings.get( 'information', 'trackball' ) ) {
 
@@ -596,7 +596,7 @@ function init2( window ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( mouse, viewer.camera );
+		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
@@ -647,7 +647,7 @@ function init2( window ) {
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
-		raycaster.setFromCamera( mouse, viewer.camera );
+		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 
 		let planetsNearRay =
