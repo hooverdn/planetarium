@@ -16299,3 +16299,87 @@ July 29/21
 
 - Margin at bottom of window.
 - Info bars going off RHS, appearing far above where the should first time after that.
+
+
+Aug 3/21
+
+Trackball not getting redrawn on planet change.
+- because clock is stopped.
+
+
+Aug 7/21
+
+Dependencies in Planetarium
+
+Time
+
+Planet positions
+
+
+Camera Position (Location)
+
+Camera Orientation  <-- Tracking, Zoom
+
+Planet, star size <- zoom
+Label size <- zoom
+Star label orientation <- camera orientation
+
+
+Camera position issues:
+
+Fixed: fixed lat and long
+Float: fixed lat, long changed on time update according to rotation since last update.
+Free: fixed position in space unless lat, long, or alt changed.
+      How do we know whether to set pos from lat, long, alt or lat, long, alt from position?
+
+What if we do float by attachment:
+
+Fixed: attach camera outer group to planet rotation group.
+
+Float: attach camera outer group to plante position group.
+       - update long in time update.
+	   - change position with lat, long change.
+	     - why is that working well, as is?
+
+Free: attach to solar system.
+      - update lat, long, alt in time update.
+	  - 
+
+Questions
+
+- do we need callbacks at all except to schedule a time update or
+  maybe only refresh or just render, which will do everything from the top.
+
+- Things like star color could use a callback.  Just schedule cb's
+  when we set most settings and trigger them when we refresh.
+
+
+Aug 10/21
+
+Issues re Labeling home planet or parent planet.
+- varying size of label
+- varying position of label
+- when to turn off moon labels
+-
+
+
+Aug 12/21
+
+- Time increms still seem to be 5 sec when time rate is high.
+  Yes - is that ok?
+
+- Is Viewer.timeUpdateStill used?
+- Setting and saving camera world position?
+
+Fixed: position in lat, long, alt.
+Float: position in RA, Decl, Alt. (or changing long) 
+Fixed: world position (or all changing)
+
+
+Aug 13/21
+
+Is the problem that it is taking forever to render/rasterize?
+
+- Call ssettings.fireListeners externally.
+- Organize Viewer values better.  In particular multiple ways to set direction and position.
+- Why is changing view (by dragging) jerky when changing location is very smooth.
