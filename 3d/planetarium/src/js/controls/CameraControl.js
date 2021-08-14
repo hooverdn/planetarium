@@ -295,17 +295,9 @@ let CameraControl = function ( viewer, renderer ) {
 
 			}
 
-			// XXX: move this stuff into Viewer.
-			camera.quaternion.premultiply( localQ );
-			camera.quaternion.normalize();
-			// needed for planet tracking
-			viewer.computePlanetToCameraQuaternion();
-			// needed for star tracking
-			camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-
 			startCoords.copy( endCoords );
 
-			viewer.fireViewListeners();
+			viewer.corotateCameraByQuaternion( localQ );
 
 		};
 
@@ -453,15 +445,7 @@ let CameraControl = function ( viewer, renderer ) {
 		keyEvent.preventDefault();
 		keyEvent.stopPropagation();
 
-		// XXX: move this stuff into Viewer.
-		camera.quaternion.multiply( localQ );
-		camera.quaternion.normalize();
-
-		viewer.computePlanetToCameraQuaternion();
-		camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
-
-		viewer.fireViewListeners();
-
+		viewer.rotateCameraByQuaternion( localQ );
 
 	}
 

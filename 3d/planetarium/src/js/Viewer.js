@@ -543,6 +543,7 @@ class Viewer {
 	rotateCameraByQuaternion( localQ ) {
 
 		this.camera.quaternion.multiply( localQ );
+		this.camera.quaternion.normalize();
 
 		if ( this.noRoll() ) {
 
@@ -550,6 +551,45 @@ class Viewer {
 			this.camera.rotation.z = 0;
 
 		}
+
+		if ( this.tracking === 'point' ) {
+
+			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+
+		} else if ( this.tracking !== 'none' ) {
+
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		viewer.fireViewListeners();
+
+
+	}
+
+	corotateCameraByQuaternion( localQ ) {
+
+		this.camera.quaternion.premultiply( localQ );
+		this.camera.quaternion.normalize();
+
+		if ( this.noRoll() ) {
+
+			this.camera.rotation.reorder( 'YXZ' );
+			this.camera.rotation.z = 0;
+
+		}
+
+		if ( this.tracking === 'point' ) {
+
+			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
+
+		} else if ( this.tracking !== 'none' ) {
+
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		viewer.fireViewListeners();
 
 	}
 
@@ -567,6 +607,8 @@ class Viewer {
 	}
 
 	setTracking( tracking ) {
+
+		this.tracking = tracking;
 
 		switch ( tracking ) {
 
