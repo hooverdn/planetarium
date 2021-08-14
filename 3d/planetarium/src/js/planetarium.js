@@ -187,13 +187,15 @@ function init2( window ) {
 
 	// Planets have to exist before we can create viewer.
 	let unixtime = time.getTime();
-	addPlanets( unixtime );
 
 	let viewer = Viewer.createViewer(
 		0.000000001 * unit,
 		1.1 * Bands.radius,
 		isMobile
 	);
+	DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
+	// viewer.updateCameraPosition();
+	DecoratedPlanet.updatePlanetRadii();
 
 	controls = new Controls( viewer, renderer );
 	let trackball = new Trackball( renderer, controls, render );
@@ -326,13 +328,6 @@ function init2( window ) {
 	// trigger time updates that will invoke update and render
 	time.setUpdateInterval( 1250 / viewer.getZoom() );
 
-	function addPlanets( unixtime ) {
-
-		refreshPlanets( unixtime );
-
-	}
-
-
 	function refreshPlanets( unixtime ) {
 
 		unixtime = unixtime || time.getTime();
@@ -380,7 +375,8 @@ function init2( window ) {
 
 	function refresh() {
 
-		refreshPlanets();
+		scheduleRefresh();
+		//refreshPlanets();
 		//viewer.timeUpdate();
 
 	}
@@ -1169,10 +1165,6 @@ function init2( window ) {
 
 			labelManager.nextDisplayMode();
 
-		} else {
-
-			refresh();
-
 		}
 
 		// }
@@ -1206,18 +1198,7 @@ function init2( window ) {
 		viewer.setDirectionTextVisible( markersOn );
 
 	} );
-	// ssettings.addListener( 'information', 'labels', render );
-	// ssettings.addListener( 'information', 'labelpalette', render );
-	// ssettings.addListener( 'information', 'directions', render );
 
-	// ssettings.addListener( 'view', 'restore', function () {
-
-	// 	refresh();
-
-	// } );
-
-	// ssettings.addListener( 'information', 'restore', refresh );
-	//ssettings.addListener( 'stars', 'starradius', refreshStars );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
 	ssettings.addListener( 'stars', 'restore', refreshStars );
@@ -1252,7 +1233,6 @@ function init2( window ) {
 	// }
 
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
-	//ssettings.addListener( 'time', 'rate', timeRateUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
 
