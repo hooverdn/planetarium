@@ -61,7 +61,6 @@ const wPosNew = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
-const cameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
 
@@ -113,6 +112,9 @@ class Viewer {
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.camera.helper );
+
+		this.cameraWorldPosition = new Vector3();
+		this.camera.getWorldPosition( this.cameraWorldPosition );
 
 		this.setDirectionTextVisible();
 
@@ -222,7 +224,8 @@ class Viewer {
 	computeWPosToCameraQuaternion( wPos, upDir, posWQ ) {
 
 		this.camera.updateWorldMatrix( true );
-		//this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		// not sure why this is needed here, but viewPlanet and tracking need it.
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, posWQ );
 
@@ -380,7 +383,7 @@ class Viewer {
 					oldHomePlanet.getWorldPosition( wPosOld );
 					newHomePlanet.getWorldPosition( wPosNew );
 
-					this.camera.getWorldPosition( oldCameraWPos );
+					oldCameraWPos.copy( this.cameraWorldPosition );
 					let radius1 = oldCameraWPos.distanceTo( wPosOld );
 
 					let oldRadius = oldHomePlanet.planet.radius;
@@ -486,7 +489,6 @@ class Viewer {
 			// We stay in the same place, looking at the same spot.
 			this.camera.updateWorldMatrix( true );
 			this.setLatLongAltFromWorldPosition( oldCameraWPos );
-			this.camera.getWorldPosition( oldCameraWPos );
 			this.setCameraPosition();
 
 			//oldWorldZenith.copy( this.worldZenith );
@@ -688,6 +690,20 @@ class Viewer {
 
 	}
 
+	updateCameraPosition() {
+
+		const floating = ssettings.get( 'location', 'floating' );
+		if ( floating === freeMode ) {
+
+			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
+
+		} else {
+
+			this.camera.getWorldPosition( this.cameraWorldPosition );
+
+		}
+
+	}
 
 	updatePositionAndView() {
 
@@ -696,7 +712,6 @@ class Viewer {
 		if ( ! DecoratedPlanet.homePlanet ) return;
 
 		this.camera.updateWorldMatrix( true );
-		this.camera.getWorldPosition( cameraWPos );
 
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
@@ -795,18 +810,18 @@ class Viewer {
 				0
 			);
 			this.camera.updateWorldMatrix( true );
-			this.camera.getWorldPosition( cameraWPos );
+			this.camera.getWorldPosition( this.cameraWorldPosition );
 
 		}
 
 	}
 
-	setAltitude( altitude, fireListeners ) {
+	setAltitude( altitude, updatePos ) {
 
 		this.altitude = altitude;
 		// Catch render triggered by setting altitude.
 		this.setDirectionTextVisible();
-		ssettings.set( 'location', 'altitude', altitude, fireListeners );
+		ssettings.set( 'location', 'altitude', altitude );
 		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
@@ -816,37 +831,48 @@ class Viewer {
 						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
 				0
 			);
-			this.camera.updateWorldMatrix( true );
-			this.camera.getWorldPosition( cameraWPos );
-			this.computePlanetToCameraQuaternion();
 
-			this.fireViewListeners();
+			if ( updatePos !== false ) {
+
+				this.camera.updateWorldMatrix( true );
+				this.camera.getWorldPosition( this.cameraWorldPosition );
+				this.computePlanetToCameraQuaternion();
+
+				this.fireViewListeners();
+
+			}
 
 		}
 
 	}
 
-	setLatLong( latitude, longitude, computeQ ) {
+	setLatLong( latitude, longitude, updatePos ) {
 
 		this.latitude = modLat( latitude );
 		this.longitude = longitude;
 
 		ssettings.set( 'location', 'latitude', latitude, false );
 		ssettings.set( 'location', 'longitude', longitude );
-		this.setCameraPosition();
-		this.camera.updateWorldMatrix( true );
 
-		// causes view to move when changing planets.
-		this.fireViewListeners();
+		if ( updatePos !== false ) {
+
+			this.setCameraPosition();
+			this.camera.updateWorldMatrix( true );
+
+			// causes view to move when changing planets.
+			this.fireViewListeners();
+
+		}
 
 	}
 
-	setLatLongAltFromWorldPosition( wPos, homePlanet, fireCallbacks ) {
+	setLatLongAltFromWorldPosition( wPos, homePlanet ) {
 
 		homePlanet = homePlanet || DecoratedPlanet.homePlanet;
 		homePlanet.getWorldPosition( localPos );
 		let radius = wPos.distanceTo( localPos );
-		this.setAltitude( radius / homePlanet.radius, false );
+		const alt = radius / homePlanet.radius;
+		this.setAltitude( alt, false );
 		localPos.copy( wPos );
 		homePlanet.worldToLocal( localPos );
 		localSpherical.setFromVector3( localPos );
@@ -856,7 +882,9 @@ class Viewer {
 		let longt = Utils.degrees( localSpherical.theta ) - 90;
 		if ( longt > 180 ) longt -= 360;
 		else if ( longt < - 180 ) longt += 360;
-		this.setLatLong( lat, longt, fireCallbacks );
+
+		console.log( 'setLatLongAlt ...', wPos, '\n\t', lat, longt, alt );
+		this.setLatLong( lat, longt, false );
 
 	}
 
@@ -1519,7 +1547,6 @@ Viewer.prototype.isPlanetVisible = function () {
 
 	const planetWPos = new Vector3();
 	const parentWPos = new Vector3();
-	const cameraWPos = new Vector3();
 	const diff = new Vector3();
 
 	return function ( planet, zoom ) {
@@ -1532,8 +1559,7 @@ Viewer.prototype.isPlanetVisible = function () {
 		}
 
 		planet.getWorldPosition( planetWPos );
-		this.camera.getWorldPosition( cameraWPos );
-		diff.subVectors( planetWPos, cameraWPos );
+		diff.subVectors( planetWPos, this.cameraWorldPosition );
 		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
 		let tooClose = false;
 		const parentPlanet = planet.parentPlanet ||

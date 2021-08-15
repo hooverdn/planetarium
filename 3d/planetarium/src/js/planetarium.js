@@ -326,7 +326,7 @@ function init2( window ) {
 		// planets
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 
-		// viewer.updateCameraPosition();
+		viewer.updateCameraPosition();
 		DecoratedPlanet.updatePlanetRadii();
 		if ( viewer ) viewer.updatePositionAndView();
 
