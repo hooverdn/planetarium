@@ -111,7 +111,7 @@ class Viewer {
 		this.cameraInnerGroup.name = 'cameraInnerGroup';
 		this.cameraGroup.add( this.cameraInnerGroup );
 		this.cameraInnerGroup.add( this.camera );
-		this.cameraInnerGroup.add( this.camera.camera.helper );
+		this.cameraInnerGroup.add( this.camera.helper );
 
 		this.cameraWorldPosition = new Vector3();
 		this.camera.getWorldPosition( this.cameraWorldPosition );
@@ -816,51 +816,53 @@ class Viewer {
 
 	}
 
-	setAltitude( altitude, updatePos ) {
+	setAltitude( alt, updatePos ) {
 
-		this.altitude = altitude;
-		// Catch render triggered by setting altitude.
-		this.setDirectionTextVisible();
-		ssettings.set( 'location', 'altitude', altitude );
+		this.setLatLongAlt( undefined, undefined, alt, updatePos );
+
+	}
+
+	setLatLong( lat, longt, updatePos ) {
+
+		this.setLatLongAlt( lat, longt, undefined, updatePos );
+
+	}
+
+	setLatLongAlt( latitude, longitude, altitude, updatePos ) {
+
+		this.latitude = latitude === undefined ?
+			this.latitude :
+			modLat( latitude );
+		this.longitude = longitude === undefined ?
+			this.longitude :
+			longitude;
+		this.altitude = altitude === undefined ?
+			this.altitude :
+			altitude;
+
+		ssettings.set( 'location', 'latitude', this.latitude );
+		ssettings.set( 'location', 'longitude', this.longitude );
+		ssettings.set( 'location', 'altitude', this.altitude );
+
 		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
-				Math.max( altitude * homePlanet.radius,
+				Math.max( this.altitude * homePlanet.radius,
 						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
 				0
 			);
 
 			if ( updatePos !== false ) {
 
+				this.setCameraPosition();
 				this.camera.updateWorldMatrix( true );
-				this.camera.getWorldPosition( this.cameraWorldPosition );
-				this.computePlanetToCameraQuaternion();
 
+				// causes view to move when changing planets.
 				this.fireViewListeners();
 
 			}
-
-		}
-
-	}
-
-	setLatLong( latitude, longitude, updatePos ) {
-
-		this.latitude = modLat( latitude );
-		this.longitude = longitude;
-
-		ssettings.set( 'location', 'latitude', latitude, false );
-		ssettings.set( 'location', 'longitude', longitude );
-
-		if ( updatePos !== false ) {
-
-			this.setCameraPosition();
-			this.camera.updateWorldMatrix( true );
-
-			// causes view to move when changing planets.
-			this.fireViewListeners();
 
 		}
 
@@ -872,7 +874,7 @@ class Viewer {
 		homePlanet.getWorldPosition( localPos );
 		let radius = wPos.distanceTo( localPos );
 		const alt = radius / homePlanet.radius;
-		this.setAltitude( alt, false );
+
 		localPos.copy( wPos );
 		homePlanet.worldToLocal( localPos );
 		localSpherical.setFromVector3( localPos );
@@ -883,8 +885,8 @@ class Viewer {
 		if ( longt > 180 ) longt -= 360;
 		else if ( longt < - 180 ) longt += 360;
 
-		console.log( 'setLatLongAlt ...', wPos, '\n\t', lat, longt, alt );
-		this.setLatLong( lat, longt, false );
+
+		this.setLatLongAlt( lat, longt, alt, false );
 
 	}
 
