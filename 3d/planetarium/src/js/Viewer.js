@@ -67,9 +67,9 @@ const localSpherical = new Spherical();
 const triangle = new Triangle();
 const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 
-let fixedMode = 0;
-let floatingMode = 1;
-let freeMode = 2;
+const fixedMode = 0;
+const floatingMode = 1;
+const freeMode = 2;
 
 function modLat( lat ) {
 
@@ -280,8 +280,6 @@ class Viewer {
 		const tracking = ssettings.get( 'view', 'tracking' );
 		const floating = ssettings.get( 'location', 'floating' );
 		this.trackedPlanet = undefined;
-
-		let freeMode = 2;
 
 		switch ( tracking ) {
 
@@ -638,7 +636,8 @@ class Viewer {
 
 		}
 
-		if ( this.tracking === 'point' ) {
+		if ( this.tracking === 'point' ||
+			 ssettings.get( 'location', 'floating' ) === freeMode ) {
 
 			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
@@ -895,7 +894,6 @@ class Viewer {
 		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		//console.log( 'rotate - cameraWorldQ', this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
 
 		this.saveViewElements();
@@ -1254,13 +1252,10 @@ Viewer.prototype.computePlanetToCameraQuaternion = function () {
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 
-		//console.log( 'computePlanetToCameraQ wPosTmp', wPosTmp );
-
 		this.computeWPosToCameraQuaternion(
 			wPosTmp, planet.northPole,
 			quaternion );
 
-		console.log( 'computePlanetToCameraQ', this.planetCameraQuaternion );
 		return quaternion; //this.planetCameraQuaternion;
 
 	};
@@ -1326,7 +1321,6 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 		planet = planet || this.trackedPlanet;
 		this.getQuaternionToPlanet( planet, planetWQ );
-		console.log( 'rotateCameraByPlanet ..., q to planet pre ', planetWQ );
 
 		if ( postQ ) {
 
@@ -1334,7 +1328,6 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 		}
 
-		console.log( 'rotateCameraByPlanet ..., q to planet post ', planetWQ );
 		this.setCameraRotationByWorldQuaternion( planetWQ );
 		this.camera.quaternion.normalize();
 

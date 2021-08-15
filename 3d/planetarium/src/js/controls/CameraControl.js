@@ -253,10 +253,6 @@ let CameraControl = function ( viewer, renderer ) {
 				if ( longt <= - 180 ) longt += 360;
 				viewer.setLatLong( lat, longt );
 
-				camera.updateWorldMatrix( true );
-				if ( ssettings.get( 'view', 'tracking' ) === 'none' )
-					viewer.setCameraRotationByWorldQuaternion( wq );
-
 				viewer.fireViewListeners();
 
 				startCoords.copy( endCoords );
@@ -422,11 +418,11 @@ let CameraControl = function ( viewer, renderer ) {
 		switch ( keyEvent.key ) {
 
 		case 'ArrowDown':
-			localQ.setFromAxisAngle( Utils.xaxis, - Math.PI / 180 );
+			localQ.setFromAxisAngle( Utils.xaxis, Math.PI / 180 );
 			break;
 
 		case 'ArrowUp':
-			localQ.setFromAxisAngle( Utils.xaxis, Math.PI / 180 );
+			localQ.setFromAxisAngle( Utils.xaxis, - Math.PI / 180 );
 			break;
 
 		case 'ArrowLeft':
