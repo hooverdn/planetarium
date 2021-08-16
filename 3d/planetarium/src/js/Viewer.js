@@ -1449,7 +1449,7 @@ Viewer.prototype.distanceToCamera = function () {
 
 		return planetWPos.distanceTo( cameraWPos );
 
-	}
+	};
 
 }();
 
