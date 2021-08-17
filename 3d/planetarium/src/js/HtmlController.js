@@ -374,7 +374,7 @@ class HtmlController {
 	static updateDirectionMarkers( section, item ) {
 
 		let markersOn = ! API.getSetting( section, item );
-		API.setDirectionTextVisible( markersOn );
+		API.setSetting( section, item, markersOn );
 
 	}
 

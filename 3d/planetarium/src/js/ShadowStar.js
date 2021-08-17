@@ -372,9 +372,8 @@ ShadowStar.prototype.setLabelPosition = function () {
 		);
 		labelObj.setPosition( pos );
 
-		// XXX Does not seem necessary
-		// The method as a whole is necessary.
-		//labelObj.lookAt( lookAtPos, up );
+		// Face label in the right direction.
+		labelObj.lookAt( lookAtPos, up );
 
 	};
 

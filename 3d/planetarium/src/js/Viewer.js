@@ -26,9 +26,6 @@
 import {
 	Euler,
 	Group,
-	Mesh,
-	MeshBasicMaterial,
-	TextGeometry,
 	PerspectiveCamera,
 	Object3D,
 	Quaternion,
@@ -865,6 +862,8 @@ class Viewer {
 
 		}
 
+		this.setDirectionTextVisible();
+
 	}
 
 	setLatLongAltFromWorldPosition( wPos, homePlanet ) {
@@ -1359,133 +1358,6 @@ Viewer.prototype.getViewEquatorial = function () {
 		equ.decl = decl;
 
 		return equ;
-
-	};
-
-}();
-
-Viewer.prototype.displayDirectionText = function () {
-
-	const material = new MeshBasicMaterial( {
-		color: 0x444444,
-		transparent: true,
-		opacity: 0.5,
-	} );
-
-	return function ( font ) {
-
-		let sqrt2 = Math.sqrt( 2 );
-
-		var tgE = new TextGeometry( 'E', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmE = new Mesh( tgE, material );
-		tmE.position.x = - 0.00035;
-		tmE.position.y = 0.001;
-		tmE.position.z = - 0.05;
-		tmE.lookAt( Utils.origin ); //this.camera.position );
-		this.cameraInnerGroup.add( tmE );
-
-		var tgNE = new TextGeometry( 'NE', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmNE = new Mesh( tgNE, material );
-		// for tmNE, tmNW, tmSE, tmSW, we should probably adjust x and
-		// z together
-		tmNE.position.x = - 0.0515 / sqrt2;
-		tmNE.position.y = - 0.00;
-		tmNE.position.z = - 0.05 / sqrt2;
-		tmNE.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmNE );
-
-		var tgN = new TextGeometry( 'N', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmN = new Mesh( tgN, material );
-		tmN.position.x = - 0.05;
-		tmN.position.y = - 0.00;
-		tmN.position.z = 0.0004;
-		tmN.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmN );
-
-		var tgNW = new TextGeometry( 'NW', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmNW = new Mesh( tgNW, material );
-		tmNW.position.x = - 0.0477 / sqrt2;
-		tmNW.position.y = - 0.00;
-		tmNW.position.z = 0.05 / sqrt2;
-		tmNW.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmNW );
-
-		var tgW = new TextGeometry( 'W', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmW = new Mesh( tgW, material );
-		tmW.position.x = 0.0007;
-		tmW.position.y = - 0.00;
-		tmW.position.z = 0.05;
-		tmW.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmW );
-
-		var tgSW = new TextGeometry( 'SW', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmSW = new Mesh( tgSW, material );
-		tmSW.position.x = 0.05215 / sqrt2;
-		tmSW.position.y = - 0.00;
-		tmSW.position.z = 0.05 / sqrt2;
-		tmSW.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmSW );
-
-		var tgS = new TextGeometry( 'S', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmS = new Mesh( tgS, material );
-		tmS.position.x = 0.05;
-		tmS.position.y = - 0.00;
-		tmS.position.z = - 0.0003;
-		tmS.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmS );
-
-		var tgSE = new TextGeometry( 'SE', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		var tmSE = new Mesh( tgSE, material );
-		tmSE.position.x = 0.0479 / sqrt2;
-		tmSE.position.y = - 0.00;
-		tmSE.position.z = - 0.05 / sqrt2;
-		tmSE.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( tmSE );
-
-		var nameGeom = new TextGeometry(
-			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
-				font: font,
-				size: 0.00065,
-				height: 0.0003,
-			} );
-		var nameMesh = new Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.0024;
-		nameMesh.position.y = - 0.0002;
-		nameMesh.position.z = - 0.05;
-		nameMesh.lookAt( Utils.origin );
-		this.cameraInnerGroup.add( nameMesh );
 
 	};
 

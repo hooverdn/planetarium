@@ -62,6 +62,12 @@ class CameraWrapper extends Group {
 
 	}
 
+	get fov() {
+
+		return this._camera.fov;
+
+	}
+
 	set zoom( z ) {
 
 		this._camera.zoom = z;

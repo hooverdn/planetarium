@@ -40,6 +40,7 @@ import HtmlView from './HtmlView.js';
 import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
+import DirectionText from './DirectionText.js';
 import Script from './Script.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -342,13 +343,6 @@ function init2( window ) {
 
 	function render() {
 
-		if ( LabeledStar.updateLabels ) {
-
-			labelManager.updateDisplay( true, true );
-			LabeledStar.updateLabels = false;
-
-		}
-
 		renderer.clear();
 		renderer.render( scene, viewer.camera.camera );
 		// Scenes rendered later will be in front.
@@ -402,7 +396,7 @@ function init2( window ) {
 
 					if ( font ) {
 
-						viewer.displayDirectionText( font );
+						DirectionText.create( font, viewer.cameraInnerGroup );
 						scheduleRefresh();
 
 					}
