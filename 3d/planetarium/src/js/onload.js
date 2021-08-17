@@ -216,10 +216,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let resetDefaultsBtn = document.getElementById( 'resetDefaults' );
 		let continueBtn = document.getElementById( 'continue' );
 
-		resetDefaultsBtn.disabled = ! warningAccepted;
-		continueBtn.disabled = ! warningAccepted;
-		resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
-		continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
+		resetDefaultsBtn.disabled = warningAccepted !== 'true';
+		continueBtn.disabled = warningAccepted !== 'true';
+		resetDefaultsBtn.style.opacity = warningAccepted === 'true' ? 1 : 0.4;
+		continueBtn.style.opacity = warningAccepted === 'true' ? 1 : 0.4;
 
 		addListenerById( 'back2', 'click', function () {
 
@@ -229,7 +229,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'resetDefaults', 'click', HC.restoreAllDefaults );
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
-		warningChecked.checked = warningAccepted;
+		warningChecked.checked = warningAccepted === 'true';
 		warningChecked.addEventListener( 'input', function () {
 
 			let warningAccepted = warningChecked.checked;
