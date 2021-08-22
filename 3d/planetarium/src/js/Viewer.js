@@ -688,12 +688,46 @@ class Viewer {
 
 	updateCameraPosition() {
 
+		if ( ! DecoratedPlanet.homePlanet ) return;
+
+		let oldRotation = this.homePlanetRotation;
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
 		const floating = ssettings.get( 'location', 'floating' );
 		if ( floating === freeMode ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 
 		} else {
+
+			if ( floating === floatingMode ) {
+
+				// Adjust longitude for rotation.
+				let delta = this.homePlanetRotation - oldRotation;
+
+				if ( delta !== 0 ) {
+
+					this.longitude -= delta;
+					if ( this.longitude > 180 ) this.longitude -= 360;
+					else if ( this.longitude < - 180 ) this.longitude += 360;
+
+					ssettings.set( 'location', 'longitude', this.longitude );
+					Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
+					//this.setCameraPosition();
+
+					if ( this.trackedPlanet ) {
+
+						this.trackedPlanet.updateWorldMatrix( true );
+						this.rotateCameraByPlanetQuaternion(
+							this.trackedPlanet,
+							this.planetCameraQuaternion
+						);
+
+					}
+
+				}
+
+			}
 
 			this.camera.getWorldPosition( this.cameraWorldPosition );
 
@@ -850,15 +884,12 @@ class Viewer {
 				0
 			);
 
-			if ( updatePos !== false ) {
+			if ( updatePos !== false ) this.setCameraPosition();
 
-				this.setCameraPosition();
-				this.camera.updateWorldMatrix( true );
+			this.camera.updateWorldMatrix( true );
 
-				// causes view to move when changing planets.
-				this.fireViewListeners();
-
-			}
+			// causes view to move when changing planets.
+			this.fireViewListeners();
 
 		}
 
@@ -1390,7 +1421,9 @@ Viewer.prototype.setLatLongFromLocalZenith = function () {
 		if ( longt > 180 ) longt -= 360;
 		if ( longt < - 180 ) longt += 360;
 
-		this.setLatLong( lat, longt, false );
+		// We need to update position or else drag on planet gets partly
+		// undone on next time tick.
+		this.setLatLong( lat, longt, true );
 
 	};
 

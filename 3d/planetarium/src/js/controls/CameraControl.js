@@ -196,9 +196,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 	const reportChangeST = function () {
 
-		const zenith1 = new Vector3();
-		const zenith2 = new Vector3();
-		const zenithSph = new Spherical();
 		const wq = new Quaternion();
 
 		return function ( x, y ) {
@@ -236,27 +233,12 @@ let CameraControl = function ( viewer, renderer ) {
 			if ( inHomePlanet && ! changeRoll ) {
 
 				getQuaternionFromIntersections();
-				viewer.getLocalZenith( zenith1 );
+				viewer.getLocalZenith( zenith );
 
-				// Here, we are essentially finding the full rotation of
-				// the cameraGroup and tnen transferring the roll
-				// component to the camera.
-				viewer.cameraGroup.quaternion.premultiply( localQ );
-				zenith2.copy( zenith1 );
-				zenith2.applyQuaternion( localQ );
-				zenithSph.setFromVector3( zenith2 );
-
-				camera.updateWorldMatrix( true );
-				camera.getWorldQuaternion( wq );
-				let lat = 90 - zenithSph.phi * 180 / Math.PI;
-				let longt = zenithSph.theta * 180 / Math.PI - 90;
-				if ( longt <= - 180 ) longt += 360;
-				viewer.setLatLong( lat, longt );
-
-				viewer.fireViewListeners();
+				zenith.applyQuaternion( localQ );
+				viewer.setLatLongFromLocalZenith( zenith );
 
 				startCoords.copy( endCoords );
-				startIntersections = endIntersections;
 				return;
 
 			}
