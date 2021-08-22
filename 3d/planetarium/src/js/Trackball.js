@@ -42,15 +42,14 @@ import Utils from './Utils.js';
 const wPos = new Vector3();
 const cameraDir = new Vector3();
 
-const homePlanetColor = 0x00ffff;
-const homePlanetOppColor = 0x003f3f;
+const homePlanetColor = 'hsl(180, 90%, 50%)';
+const homePlanetOppColor = 'hsl(180, 40%, 50%)';
 
-const northPoleColor = 0xffff00;
-const southPoleColor = 0x3f3f00;
+const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
+const southPoleColor = 'hsl(60, 0%, 40%)'; //0x3f3f00;
 
-const localColor = 0xff00ff;
-const localOppColor = 0x3f003f;
-
+const localColor = 'hsl(60, 80%, 35%)'; //0xffff00;
+const localOppColor = 'hsl(60, 50%, 22%)'; //0x3f3f00;
 
 
 class Trackball {
@@ -115,15 +114,15 @@ class Trackball {
 
 		}
 
-		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, 1.1 );
-		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.05 );
+		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, 0.9 );
+		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.01 );
 		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0 );
 
 		this.moonGroups = [];
 		// 14 = max number of moons of a planet (Saturn).
 		for ( let idx = 0; idx < 14; idx ++ ) {
 
-			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4, 1.1 ) );
+			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4, 1.0 ) );
 
 		}
 
