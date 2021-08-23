@@ -233,10 +233,7 @@ let CameraControl = function ( viewer, renderer ) {
 			if ( inHomePlanet && ! changeRoll ) {
 
 				getQuaternionFromIntersections();
-				viewer.getLocalZenith( zenith );
-
-				zenith.applyQuaternion( localQ );
-				viewer.setLatLongFromLocalZenith( zenith );
+				viewer.rotateCameraPosition( localQ );
 
 				startCoords.copy( endCoords );
 				return;

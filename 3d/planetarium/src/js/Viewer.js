@@ -707,13 +707,15 @@ class Viewer {
 
 				if ( delta !== 0 ) {
 
+					// A substitute for subtracting delta from longitude, but
+					// so far it doesn't work properly.
+					// this.cameraGroup.rotateOnAxis( Utils.yaxis, - Utils.radians( delta ) );
 					this.longitude -= delta;
 					if ( this.longitude > 180 ) this.longitude -= 360;
 					else if ( this.longitude < - 180 ) this.longitude += 360;
 
 					ssettings.set( 'location', 'longitude', this.longitude );
 					Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
-					//this.setCameraPosition();
 
 					if ( this.trackedPlanet ) {
 
@@ -788,7 +790,12 @@ class Viewer {
 
 			// We need to record that when we enter tracking state.
 
-			if ( DecoratedPlanet.homePlanet && this.trackedPlanet ) {
+			// Not updating when tracking home planet is a lazy way to
+			// avoid flopping when dragging on home planet.  Not sure
+			// if it is acturally ok.  It will not be ok with
+			// freeMode.
+			if ( DecoratedPlanet.homePlanet && this.trackedPlanet &&
+				 DecoratedPlanet.homePlanet !== this.trackedPlanet ) {
 
 				this.trackedPlanet.updateWorldMatrix( true );
 				this.rotateCameraByPlanetQuaternion(
@@ -823,9 +830,7 @@ class Viewer {
 	}
 
 	/**
-     *  Set position of group so camera is still on earth, and
-     *  update camera position to take account of rotation of
-     *  earth.
+     *  Set position of group to current lat long alt.
      */
 	setCameraPosition() {
 
@@ -976,29 +981,39 @@ class Viewer {
 
 	}
 
-}
+	rotateCameraPosition( localQ ) {
 
-Viewer.prototype.getLocalZenith = function () {
+		this.cameraGroup.applyQuaternion( localQ );
 
-	const spherical = new Spherical();
-	return function ( zenith ) {
+		// We need to transfer the rotational part of the cameraGroup quaternion to camera.
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		let lat = ssettings.get( 'location', 'latitude' );
-		let longt = ssettings.get( 'location', 'longitude' );
+		// Set lat and long, without rotation.
+		let zenith = Utils.yaxis.clone().applyQuaternion( this.cameraGroup.quaternion );
+		let sph = new Spherical().setFromVector3( zenith );
+		this.longitude = Utils.degrees( sph.theta ) - 90;
+		this.latitude = 90 - Utils.degrees( sph.phi );
+		this.setCameraPosition();
 
-		zenith.setFromSpherical(
-			spherical.set(
-				1,
-				Math.PI / 2 - Utils.radians( lat ),
-				Utils.radians( longt ) + Math.PI / 2
-			)
-		);
+		// Set final camera quaternion.
+		this.camera.updateWorldMatrix( true );
+		this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+
+		ssettings.set( 'location', 'longitude', this.longitude );
+		ssettings.set( 'location', 'latitude', this.latitude );
+
+	}
+
+	getLocalZenith( zenith ) {
+
+		zenith.copy( Utils.yaxis ).applyQuaternion( this.cameraGroup.quaternion );
 
 		return zenith;
 
-	};
+	}
 
-}();
+}
 
 Viewer.prototype.rotateEquatorial = function () {
 
@@ -1187,26 +1202,14 @@ Viewer.prototype.saveViewElements = function () {
 	const euler = new Euler( 0, 0, 0, 'YXZ' );
 	const eqQ = new Quaternion();
 
-	return function ( elevationR, rotationR, rollR ) {
+	return function () {
 
-		if ( elevationR !== undefined ) {
+		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
 
-			euler.x = elevationR;
-			euler.y = rotationR;
-			euler.z = rollR;
-
-		} else {
-
-			euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
-
-		}
-
-		let elevation = Utils.degrees( euler.x );
+		let elevation = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
 		let rotation = Utils.degrees( euler.y ) - 90;
 		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
 
-		if ( elevation > 90 ) elevation -= 180;
-		else if ( elevation < - 90 ) elevation += 180;
 		if ( rotation > 180 ) rotation -= 360;
 		else if ( rotation < - 180 ) rotation += 360;
 
@@ -1238,9 +1241,7 @@ Viewer.prototype.saveViewElements = function () {
 		ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.degrees( wEuler.x );
-		if ( decl < - 90 ) decl += 180;
-		if ( decl > 90 ) decl -= 180;
+		let decl = Utils.clamp( Utils.degrees( wEuler.x ), - 90, 90 );
 		let bearing = Utils.degrees( wEuler.z );
 		if ( bearing < - 180 ) bearing += 360;
 		if ( bearing > 180 ) bearing -= 360;
@@ -1381,9 +1382,7 @@ Viewer.prototype.getViewEquatorial = function () {
 		let ra = Utils.degrees( Math.PI / 2 + euler.y );
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.degrees( euler.x );
-		if ( decl < - 90 ) decl += 180;
-		if ( decl > 90 ) decl -= 180;
+		let decl = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
 
 		equ.ra = ra;
 		equ.decl = decl;

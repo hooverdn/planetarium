@@ -390,7 +390,7 @@ var defaultSettings = {
 	},
 	location: {
 		floating: 0,
-		floatModes: [ 'Fixed', 'Floating', 'Free' ],
+		floatModes: [ 'Fixed', 'Floating' /*, 'Free' */ ],
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,
