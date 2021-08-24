@@ -16383,3 +16383,80 @@ Is the problem that it is taking forever to render/rasterize?
 - Call ssettings.fireListeners externally.
 - Organize Viewer values better.  In particular multiple ways to set direction and position.
 - Why is changing view (by dragging) jerky when changing location is very smooth.
+
+
+Aug 16/21
+
+Star zoom sometimes much higher that it should be. ???
+
+*** Direction text should be in another class.
+
+On initial load, one can check the "accept" box before settings are read in, so
+that it may be cleared again.
+
+
+=====================================
+
+Labels and magnification
+
+- Should be no distinction between home planet (parent) and not.  It should all be
+  based on distance of camera in own radii.
+  Planets: don't show if close enough.
+  Moons: don't show if far enough or if too close to parent planet.
+  Maybe for moons, doo keep the label if home planet, if far enough, as for planets.
+
+
+Aug 17/21
+
+Embed setting raycaster from main camera in Viewer.
+Remove "fireListeners" arg from settings - should always be fired.
+- remove schedule update, too.
+- survey settings for repeats.
+
+
+Label size
+- moon label should also depend on distance of home planet
+- Planet label should point opposite dir. from labels of nearer moons.  (Or vice-versa.)
+
+Issue: if far away from a planet, diffLen / parentDiffLen is about 1, so label stays essentially full sizes from there out.
+
+
+What we want in label size:
+- Moons/planets closer than parent/sun have noticeably bigger labels than those that are farther.
+- But it should probably work off a "natural" size.
+- Labels get smaller with distance.
+- Moon/planet labels should get smaller faster than parent/sun.
+- And when small enough or too close to parent/sun, they should disappear.
+- And should the unit of dist be radius of parent/sun?
+
+Would like getting closer to planet always to make label bigger.
+
+Maybe parent/sun determine base size.
+
+
+Planet spinning much too fast when we drag on it with pole pointing
+generally toward us.
+
+
+Aug 19/21
+
+Moon labels:
+- 
+
+setLabelVisibility and planetInvisible need to be brought into all this.
+
+
+Is ShadowMap needed at all any more, since label is near planet?
+
+
+Planet spinning too fast:
+- fixed when not tracking home planet.
+- what are we doing when tracking that is equiv to updating local position?
+  - with updatePos, we are doing setCameraPosition, updateWorldMatrix, fireViewListeners
+  - just not doing the track update when tracked planet is home seems to work.
+
+
+Aug 21/21
+
+Why does it make any difference that we are looking at the pole?
+- Instability of lat long, I think
