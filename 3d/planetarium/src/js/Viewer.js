@@ -790,12 +790,7 @@ class Viewer {
 
 			// We need to record that when we enter tracking state.
 
-			// Not updating when tracking home planet is a lazy way to
-			// avoid flopping when dragging on home planet.  Not sure
-			// if it is acturally ok.  It will not be ok with
-			// freeMode.
-			if ( DecoratedPlanet.homePlanet && this.trackedPlanet &&
-				 DecoratedPlanet.homePlanet !== this.trackedPlanet ) {
+			if ( DecoratedPlanet.homePlanet && this.trackedPlanet ) {
 
 				this.trackedPlanet.updateWorldMatrix( true );
 				this.rotateCameraByPlanetQuaternion(
