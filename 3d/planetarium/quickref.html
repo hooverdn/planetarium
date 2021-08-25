@@ -53,14 +53,14 @@
   Click the button above to toggle between "Basic" and "Advanced".
 </p>
 <p>
-  "Basic" means using only the things on the Control Panel that are
+  "Basic" describes only the items on the Control Panel that are
   visible by default.  "Advanced" includes the items that appear
   when you click the "&plus;" buttons beside the section headings on
   the Control Panel.
 </p>
 
 <p>
-  These instructions assume that you have a standard 3-button mouse
+  The instructions below assume that you have a standard 3-button mouse
   (two buttons and a mouse wheel) or a touch screen.  If that is not
   what you have, there is a table of equivalents below, under
   <a href="#pointers">Pointers</a>.
@@ -92,7 +92,7 @@ dragging on the screen.
 		<th>Expand or shorten a section</th><td>Click on &plus;/&minus; button.</td>
 	  </tr>
 	  <tr>
-		<th>Scroll up or down</th><td>Left mouse drag on Control Panel.</td>
+		<th>Scroll up or down</th><td>Left mouse drag up or down on Control Panel.</td>
 	  </tr>
 	</table>
 
@@ -154,7 +154,7 @@ Location consists of:
 		<td>"Fixed" means you stay over the same point on the planet.
 		  <p>"Floating" means that you don't go around with the planet as
 			it turns.  You still go with it as it orbits the Sun.
-		  <p>When "floating", your longitude and latitude will change continuously.
+		  <p>When "floating", your longitude will change continuously as time changes.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -209,11 +209,19 @@ The View consists of:
 The <b>trackball</b> is the little grey ball at the upper
 left corner of the planetarium window.
 <ul>
-  <li>The blue dot shows where the home planet is.
-	The yellow dot shows the direction pointed by the home planet's north pole.
-  <li>The greyed-out dots point in the opposite directions.
+  <li>The blue dot shows the direction toward our home planet or
+	moon, "down".  The greyed out blue dot show the opposite direction,
+	"up".
   <li>If you are close to the surface of your planet, turn the blue
 	dot to the bottom of the trackball to find the horizon.
+  <li>A black dot indicates the direction in which the home planet's
+	north pole points.  A dark grey dot shows the direction of the
+	south pole.
+  <li>If your home planet or its parent planet has moons (other than
+	the home planet), small white dots will show where to find them.
+  <li>If your home planet <i>is</i> a moon, a large white dot will show
+	where its parent planet is.  A light grey dot will show the
+	direction away from the parent planet.
 </ul>
 
 <table class="summary">
@@ -563,6 +571,11 @@ How to get information about what you are seeing.
 		  there can be markers for the 8 directions N, NE, E, SE, S, SW, W, NW.<p>
 		  This button turns them on or off.</td>
 	  </tr>
+	  <tr>
+		<th>Onscreen Controls (Yes/No/Maybe)</th>
+		<td>"Yes" means the onscreen controls are always visible;
+		  "No", never visible; "Maybe" means that they are visible
+		  when the Control Panel is closed.
 	  <!--
 	  <tr>
 		<th>Export/Import Settings</th>
@@ -571,6 +584,26 @@ How to get information about what you are seeing.
 	  </tr>
 	  -->
 	</table>
+
+	<h3>Offscreen Controls</h3>
+
+	By default, when the control panel is closed, onscreen controls
+	will appear at the upper right of the planetarium screen.  The
+	onscreen controls show the current home planet, buttons for (Use)
+	Real Time and for Fixed or Floating position mode, and date-time
+	components with arrows to adjust those components.  These controls
+	work about the same as the equivalent ones on the Control Panel,
+	except that home planet is not a drop menu, it is just the name of
+	the current home planet.
+
+	<p>The idea of the Offscreen Controls is that they should be just
+	enough to support a beatific meditative state when you close
+	the control panel and go jaunting around the Solar System.  Let me
+	know if they are not, and say what else you <i>really</i> need.
+
+	<p>If you would rather offscreen controls appear always or never,
+	there is a setting for that under Options (Advanced settings).
+
 
 	<h3><a name="pointers">Pointers</a></h3>
 

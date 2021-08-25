@@ -42,14 +42,14 @@ import Utils from './Utils.js';
 const wPos = new Vector3();
 const cameraDir = new Vector3();
 
-const homePlanetColor = 'hsl(180, 90%, 50%)';
-const homePlanetOppColor = 'hsl(180, 40%, 50%)';
+const homePlanetColor = 'hsl(240, 100%, 45%)';
+const homePlanetOppColor = 'hsl(240, 60%, 45%)';
 
 const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
-const southPoleColor = 'hsl(60, 0%, 40%)'; //0x3f3f00;
+const southPoleColor = 'hsl(60, 0%, 30%)'; //0x3f3f00;
 
-const localColor = 'hsl(60, 80%, 35%)'; //0xffff00;
-const localOppColor = 'hsl(60, 50%, 22%)'; //0x3f3f00;
+const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
+const localOppColor = 'hsl(60, 0%, 60%)'; //0x3f3f00;
 
 
 class Trackball {
