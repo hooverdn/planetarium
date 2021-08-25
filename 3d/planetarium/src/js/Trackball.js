@@ -43,7 +43,7 @@ const wPos = new Vector3();
 const cameraDir = new Vector3();
 
 const homePlanetColor = 'hsl(240, 100%, 45%)';
-const homePlanetOppColor = 'hsl(240, 60%, 45%)';
+const homePlanetOppColor = 'hsl(240, 80%, 35%)';
 
 const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
 const southPoleColor = 'hsl(60, 0%, 30%)'; //0x3f3f00;
@@ -69,7 +69,7 @@ class Trackball {
 			new Mesh(
 				new SphereBufferGeometry( 50, 32, 16 ),
 				new MeshBasicMaterial( {
-					color: 0x1f1f1f,
+					color: 0x2f2f2f,
 				} )
 			);
 
