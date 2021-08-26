@@ -24,6 +24,7 @@
 
 import {
 	CircleBufferGeometry,
+	CylinderBufferGeometry,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -32,6 +33,7 @@ import {
 	Quaternion,
 	Scene,
 	SphereBufferGeometry,
+	Spherical,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
@@ -51,6 +53,9 @@ const southPoleColor = 'hsl(60, 0%, 30%)'; //0x3f3f00;
 const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
 const localOppColor = 'hsl(60, 0%, 60%)'; //0x3f3f00;
 
+const sph = new Spherical();
+const northPole = new Vector3();
+const orbitalPole = new Vector3();
 
 class Trackball {
 
@@ -74,6 +79,7 @@ class Trackball {
 			);
 
 		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
+		const bandGeometry = new CylinderBufferGeometry( 50.1, 50.1, 2, 32, 1, true );
 
 		function createPointerGroup( color, colorDim, scale, radiusFactor ) {
 
@@ -115,6 +121,30 @@ class Trackball {
 		}
 
 		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, 0.9 );
+		let equator = new Mesh(
+			bandGeometry,
+			new MeshBasicMaterial( {
+				color: 0x888800
+			} )
+		);
+		let ecliptic = new Mesh(
+			bandGeometry,
+			new MeshBasicMaterial( {
+				color: 0x880088
+			} )
+		);
+		let prime = new Mesh(
+			bandGeometry,
+			new MeshBasicMaterial( {
+				color: 0x888800
+			} )
+		);
+		prime.rotation.z = Math.PI / 2;
+
+		this.poleGroup.add( equator );
+		this.poleGroup.add( ecliptic );
+		this.poleGroup.add( prime );
+
 		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.01 );
 		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0 );
 
@@ -151,6 +181,21 @@ class Trackball {
 			const planet = planets[ planetName ] || moons[ planetName ];
 			self.homePlanet = planet;
 			self.parentPlanet = planet.parentPlanet;
+
+			if ( planet.parentPlanet ) {
+
+				planet.parentPlanet.computeOrbitalPole( undefined, sph );
+
+			} else {
+
+				planet.computeOrbitalPole( undefined, sph );
+
+			}
+
+			orbitalPole.setFromSpherical( sph );
+			northPole.setFromSpherical( planet.northPole );
+
+			ecliptic.rotation.z = - northPole.angleTo( orbitalPole );
 
 			if ( self.parentPlanet ) {
 
@@ -253,6 +298,8 @@ class Trackball {
 				- Math.PI / 2 + ssettings.get( 'view', 'declination' ) * Math.PI / 180;
 			this.poleGroup.rotation.y =
 				Math.PI / 2 - ssettings.get( 'view', 'bearing' ) * Math.PI / 180;
+
+			this.poleGroup.rotateOnAxis( Utils.yaxis, ssettings.get( 'view', 'rt_ascension' ) * Math.PI / 180 );
 
 		}
 
