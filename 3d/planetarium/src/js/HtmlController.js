@@ -159,8 +159,24 @@ class HtmlController {
 
 
 		var input = document.getElementById( item + '-' + type1 );
+		var step = parseFloat( input.step );
 
 		if ( input ) {
+
+			let valOld = API.getSetting( section, item );
+			let val = parseFloat( input.value );
+
+			if ( Math.abs( val - ( valOld + step ) ) < 0.000001 ) {
+
+				val = valOld * ( 1 + step );
+				input.value = roundToStepAsString( val, step );
+
+			} else if ( Math.abs( val - ( valOld - step ) ) < 0.000001 ) {
+
+				val = valOld * ( 1 - step );
+				input.value = roundToStepAsString( val, step );
+
+			}
 
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
@@ -170,7 +186,6 @@ class HtmlController {
 
 			}
 
-			let val = parseFloat( input.value );
 			if ( isNaN( val ) ) return;
 
 			switch ( section + '-' + item ) {

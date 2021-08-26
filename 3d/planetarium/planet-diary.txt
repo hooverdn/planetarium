@@ -16460,3 +16460,31 @@ Aug 21/21
 
 Why does it make any difference that we are looking at the pole?
 - Instability of lat long, I think
+
+
+Aug 24/21
+
+To do:
+Make +- for logarithmic change number by 10^{-n}% with n decimal places.
+- alt, zoom
+- it does seem to work logarithmically/exponentially, don't understand why.
+  - range mainly
+
+Label sizes
+Moons:
+- rel distance mag up to 10 planet diams? 100?
+- then diminish all by distance beyond that.
+Planets?
+
+
+Aug 25/21
+
+Logarithmic/exponential change
+- if you click on the slider and then up/down, change is exponential.
+- For the dots, we could probably make it exponential if we notice
+  whether the change is exactly one step.  Otherwise we would have to
+  use value boxes with our own arrows, so we could handle them as we
+  wish.
+
+Put ecliptic (equator, prime meridian?) on trackball.
+- In pole group.
