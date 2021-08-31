@@ -87,9 +87,9 @@ class ShadowStar {
 		this.planet = planet;
 		this.camera = camera;
 
-		const isMoon = !! planet.parentPlanet;
-		const colorCode = isMoon ? moonColorCode : planetColorCode;
-		const fontSize = isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
+		this.isMoon = !! planet.parentPlanet || planet.name === 'Moon';
+		const colorCode = this.isMoon ? moonColorCode : planetColorCode;
+		const fontSize = this.isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
 		this.label = new StarLabel(
 			colorCode, planet.name, fontSize,
 			undefined, undefined, undefined, undefined, undefined,
@@ -212,16 +212,22 @@ class ShadowStar {
 		let homePlanet = DecoratedPlanet.homePlanet;
 		let invisible = ( ( this.planet === homePlanet ||
 							this.planet === homePlanet.parentPlanet ) &&
-						  ssettings.get( 'location', 'altitude' ) / zoom < 100 ) ||
+						  ssettings.get( 'location', 'altitude' ) / zoom < 200 ) ||
 			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
-			( homePlanet === planets.earth && this.planet === planets.moon ) ||
-			( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
-			  && this.planet === planets.earth ) ||
+			( homePlanet === planets.earth && this.planet === planets.moon
+			  && ssettings.get( 'location', 'altitude' ) / zoom < 200 ) ||
+			//( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
+			//  && this.planet === planets.earth ) ||
 			( ( homePlanet === planets.uranus || homePlanet.parentPlanet === planets.uranus )
 			  && this.planet.isInnerPlanet() && zoom < 1.5 ) ||
 			( ( homePlanet === planets.neptune || homePlanet.parentPlanet === planets.neptune )
 			 && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
 			this.planetInvisible;
+		if ( homePlanet === planets.moon && this.planet === planets.earth ) {
+
+			console.log( 'this.planetInvisible', this.planetInvisible );
+
+		}
 
 		return this.setStarLabelVisible( ! invisible );
 
@@ -513,6 +519,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 	const cameraWPos = new Vector3();
 	const parentWPos = new Vector3();
 	const diff = new Vector3();
+	const parentDiff0 = new Vector3();
+	const parentDiff1 = new Vector3();
 	const parentNPole = new Vector3();
 
 	return function ( zoom ) {
@@ -522,30 +530,65 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		parent.getWorldPosition( parentWPos );
 		this.planet.getWorldPosition( planetWPos );
 		this.camera.getWorldPosition( cameraWPos );
+
+		let baseLen = 30 * parent.radius;
+		let parentDiffLen0 = parentDiff0.subVectors( parentWPos, cameraWPos ).length();
+		let parentDiffLen1 = 0;
+		let diffLen0 = diff.subVectors( planetWPos, cameraWPos ).length();
+		// if ( parentDiffLen0 > baseLen ) {
+
+		// 	parentDiff0.normalize();
+		// 	parentDiff1.copy( parentDiff0 );
+		// 	parentDiffLen1 = parentDiffLen0 - baseLen;
+		// 	parentDiffLen0 = baseLen;
+		// 	parentDiff0.multiplyScalar( parentDiffLen0 );
+		// 	parentDiff1.multiplyScalar( parentDiffLen1 );
+
+		// 	cameraWPos.sub( parentDiff1 ).multiplyScalar( - 1 );
+
+		// }
+
 		// this way, because we use diff later
-		let diffLen = diff.subVectors( planetWPos, cameraWPos ).length();
-		let parentDiffLen = parentWPos.distanceTo( cameraWPos );
-		if ( this.planet === DecoratedPlanet.homePlanet ) parentDiffLen /= 20;
-		let homePlanet = DecoratedPlanet.homePlanet;
+		//let diffLen1 = diff.subVectors( planetWPos, cameraWPos ).length();
 
-		if ( this.planet.isInnerPlanet() && homePlanet === planets.uranus ) {
+		//if ( this.planet === DecoratedPlanet.homePlanet ) parentDiffLen /= 20;
+		//let homePlanet = DecoratedPlanet.homePlanet;
 
-			this.label.setZoom( zoom, diffLen / 1.2 );
+		// if ( this.planet.isInnerPlanet() && homePlanet === planets.uranus ) {
 
-		} else if ( this.planet.isInnerPlanet() && homePlanet === planets.neptune ) {
+		// 	this.label.setZoom( zoom, diffLen / 1.2 );
 
-			this.label.setZoom( zoom, diffLen / 1.4 );
+		// } else if ( this.planet.isInnerPlanet() && homePlanet === planets.neptune ) {
+
+		// 	this.label.setZoom( zoom, diffLen / 1.4 );
+
+		// } else {
+
+		// let exp =
+		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
+		if ( this.isMoon ) {
+
+			this.label.setZoom( zoom, 40 * parent.radius * Math.max( 0.125, Math.sqrt( diffLen0 ) ) );
+			console.log( this.name, Math.sqrt( diffLen0 / parent.radius ) );
+
+		} else if ( this.planet === planets.sun ) {
+
+			let factor = Math.min( 2 * diffLen0, 70 * Math.pow( diffLen0, 0.7 ) );
+			this.label.setZoom( zoom, factor );
+			console.log( this.name, 2 * diffLen0, 60 * Math.pow( diffLen0, 0.7 ), factor );
 
 		} else {
 
-			let exp =
-				this.name === 'Margaret' ? 0.85 :
-					( this.planet.isInnerPlanet() && ! homePlanet.isInnerPlanet() )
-						? 0.3 : ( parent !== planets.sun ? 0.5 : 0.8 );
-			this.label.setZoom(
-				zoom, 1.1 * parentDiffLen * Math.pow( diffLen / parentDiffLen, exp ) );
+			// The first term is suppose to limit label size close up.
+			// The second slows label shrinkage over distance.
+			let factor = Math.min( 2. * Math.pow( diffLen0, 0.85 ), 65 * Math.pow( diffLen0, 0.4 ) );
+			this.label.setZoom( zoom, factor );
+			//console.log( this.name, diffLen0, 2.5 * Math.pow( diffLen0, 0.85 ), 60 * Math.pow( diffLen0, 0.4 ), factor );
+
+			// zoom, 1 * Math.pow( diffLen1 / parentDiffLen0, exp ) * Math.pow( diffLen0, 0.5 ) );
 
 		}
+
 		// this.tooSmall = this.planet.radius * zoom / diffLen < 0.00003;
 		// if ( this.tooSmall && this.planet.isInnerPlanet() )
 		// 	console.log( this.name, this.planet.radius * zoom / diffLen );
@@ -570,13 +613,9 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// being small compared to distance.
 
 		this.planetInvisible =
-			(
-				( ( this.planet.parentPlanet !== undefined &&
-					this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
-					this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet ) ||
-				  this.planet.name === 'Moon' ) // && ( tooSmall || tooClose )
-			)
-			|| this.planet === DecoratedPlanet.homePlanet.parentPlanet;
+			this.planet.parentPlanet !== undefined &&
+			this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
+			this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet;
 
 		if ( ! this.planetInvisible ) {
 
