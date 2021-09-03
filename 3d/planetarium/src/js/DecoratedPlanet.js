@@ -81,6 +81,33 @@ const planetGeom = new SphereBufferGeometry( 1, 180, 90 );
 const sunBaseBrightness = 2.0;
 const refPlaneNormal = new Spherical();
 
+function adjustMag( dist, mag, start, stop ) {
+
+	start = start === undefined ? 3 : start;
+	stop = stop === undefined ? 26 : stop;
+	if ( dist <= start ) {
+
+		mag = 1.0;
+
+	} else if ( dist <= stop ) {
+
+		mag = 1.0 + ( dist - start ) / ( stop - start ) * ( mag - 1 );
+
+	}
+
+	return mag;
+
+}
+
+
+function adjustMagRate( dist, mag, start, rate ) {
+
+	let stop = ( mag - 1 ) * start / rate;
+
+	return adjustMag( dist, mag, start, stop );
+
+}
+
 class DecoratedPlanet {
 
 	/**
@@ -218,6 +245,8 @@ class DecoratedPlanet {
 
 	updateRadius() {
 
+		const isMoon = !! this.parentPlanet || this.name === 'Moon';
+
 		// We reset these here so multiplication by factors below
 		// does not become cumulative.
 		this.radius = this.planet.radius * unit;
@@ -228,76 +257,81 @@ class DecoratedPlanet {
 
 		let startRadius = this.eqRadius;
 
-		// We need mag to be 1.0 when Phobos or Deimos is home planet.
+		// We need mag to be 1.0 when Phobos or Deimos is home planet
+		// so they don't intersect or come too close to Mars.
 		this.mag = 1.0;
-		if ( DecoratedPlanet.homePlanet && ! this.pseudoplanet ) {
+
+		if ( DecoratedPlanet.homePlanet && ! this.isPseudoplanet ) {
+
+			// There are problems if distanceToCamera is called before there is a homePlanet.
+			let dist = Viewer.createViewer().distanceToCamera( this );
 
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.mag = ssettings.get( 'planets', 'sunmoonmag' );
+				this.mag = adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+										  10 * this.radius, 0.25 );// 100 * this.radius );
 				break;
 
 			case 'Moon':
-				if ( DecoratedPlanet.homePlanet &&
-					 DecoratedPlanet.homePlanet.name === 'Earth' ) {
-
-					this.mag = ssettings.get( 'planets', 'sunmoonmag' );
-
-				} else {
-
-					this.mag = ssettings.get( 'planets', 'planetmag' );
-
-				}
-
+				this.mag = Math.max(
+					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+							   10 * this.radius, 0.25 ),
+					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
+							   120 * planets.earth.radius, 0.25 )
+				);
 				break;
 
 			case 'Earth':
-				if ( DecoratedPlanet.homePlanet &&
-					 DecoratedPlanet.homePlanet.name === 'Moon' ) {
+				this.mag = Math.max(
+					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+								   4 * this.radius, 0.26 ), //0.60 * planets.earth.radius ),
+					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
+								   120 * planets.earth.radius, 0.25 ) //3600 * planets.earth.radius )
+				);
+				break;
 
-					this.mag = ssettings.get( 'planets', 'sunmoonmag' );
-
-				} else {
-
-					this.mag = ssettings.get( 'planets', 'planetmag' );
-
-				}
+			case 'Mercury':
+			case 'Venus':
+				this.mag = adjustMagRate(
+					dist,
+					ssettings.get( 'planets', 'planetmag' ),
+					10 * this.radius, 0.25
+				);
 
 				break;
 
 			default:
+				if ( isMoon ) {
 
-				this.mag =
-					( this.inSystem( DecoratedPlanet.homePlanet ) ?
-					  ssettings.get( 'planets', 'localsystemmag' ) : ssettings.get( 'planets', 'planetmag' ) );
+					this.mag = adjustMagRate(
+						dist,
+						ssettings.get( 'planets', 'localsystemmag' ),
+						3 * this.radius, 0.10
+					);
+					// if ( this.name === 'Phobos' ) {
+
+					// 	console.log( this.name, dist / this.radius, this.mag, this.radius * this.mag / dist );
+
+					// }
+
+				} else {
+
+					this.mag = adjustMagRate(
+						dist,
+						ssettings.get( 'planets', 'planetmag' ),
+						70 * this.radius, 0.33
+					);
+
+				}
 
 			}
 
-			// Adjust by zoom and distance from camera.
+			// Adjust by zoom from camera.
 			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
-			let dist = Viewer.createViewer().distanceToCamera( this );
 			this.mag = Math.max( 1, this.mag / sqrtZoom );
 
-			if ( this.name === 'Jupiter' ) {
-
-				console.log( '\nJupiter', dist, this.radius, dist /= this.radius );
-
-			}
-
-			if ( dist <= 120 ) {
-
-				this.mag = 1.0;
-
-			} else if ( dist <= 120 * ( 1 + 2 * this.mag ) ) {
-
-				this.mag = 1.0 + ( this.mag - 1.0 ) * ( dist - 120 ) / ( 120 * 2 * this.mag );
-
-			}
-
-			if ( this.name === 'Jupiter' )
-				console.log( dist, this.mag );
-
+			this.radius *= this.mag;
 			this.eqRadius *= this.mag;
 			this.eqRadius1 *= this.mag;
 			this.eqRadius2 *= this.mag;
@@ -424,7 +458,7 @@ class DecoratedPlanet {
 
 		if ( this === homePlanet ||
 			 this === homePlanet.parentPlanet ||
-			 this.pseudoplanet ) return 1.0;
+			 this.isPseudoplanet ) return 1.0;
 
 		if ( this === planets.sun
 			 || ( this === planets.moon && homePlanet === planets.earth )

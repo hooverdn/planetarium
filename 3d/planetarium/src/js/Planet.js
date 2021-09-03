@@ -303,7 +303,7 @@ const planetInfo = {
 	sun: {
 		name: 'Sun',
 		diamKM: 1391400,
-		polarRadius: 695700,
+		polarRadius: 695700,  // 0.00465 AU
 		eqRadius: 695700,
 		color: 0xffff00,
 		a_0: 0.0, a_dot: 0.0, // a
@@ -468,7 +468,7 @@ const planetInfo = {
 		rotationAtEpoch: 0,
 	},
 	barycenter: { // of solar system
-		pseudoplanet: true,
+		isPseudoplanet: true,
 		parent: 'sun',
 		name: 'Barycenter',
 		diamKM: 1391400,
@@ -506,7 +506,7 @@ const planetInfo = {
 		rotationAtEpoch: 0,
 	},
 	'earth-moon': { // barycenter
-		pseudoplanet: true,
+		isPseudoplanet: true,
 		name: 'Earth-Moon',
 		parent: 'earth',
 		diamKM: 12756, // diameter in km
