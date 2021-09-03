@@ -400,9 +400,22 @@ class StarLabel {
 
 	}
 
-	setPosition( vtr ) {
+	setPosition( vtr, isPlanet ) {
 
-		this.labelMesh.position.copy( vtr );
+		if ( ! isPlanet ) {
+
+			this.labelMesh.position.copy( vtr );
+
+		} else {
+
+			this.labelMesh.position.copy( this._orthogVtr );
+			// // Empirical.
+			let sgn = - this._orthogVtr.dot( this.labelMesh.up ); // >= 0 ? 1 : - 1;
+			this.labelMesh.position.multiplyScalar( sgn * 200 * this.scaleFactor / StarLabel.baseStarScaleFactor );
+			this.labelMesh.position.add( vtr );
+
+		}
+
 		this.normal = this.normal || new Vector3();
 		this.normal.copy( vtr ).normalize();
 

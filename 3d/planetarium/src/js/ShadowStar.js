@@ -109,13 +109,13 @@ class ShadowStar {
 
 	}
 
-	getLabelHeight( zoom ) {
+	// getLabelHeight( zoom ) {
 
-		zoom = zoom || 1.0;
-		return this.label.labelMesh.height
-			* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
+	// 	zoom = zoom || 1.0;
+	// 	return this.label.labelMesh.height
+	// 		* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
 
-	}
+	// }
 
 	getShortName() {
 
@@ -223,11 +223,6 @@ class ShadowStar {
 			( ( homePlanet === planets.neptune || homePlanet.parentPlanet === planets.neptune )
 			 && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
 			this.planetInvisible;
-		if ( homePlanet === planets.moon && this.planet === planets.earth ) {
-
-			console.log( 'this.planetInvisible', this.planetInvisible );
-
-		}
 
 		return this.setStarLabelVisible( ! invisible );
 
@@ -273,8 +268,8 @@ class ShadowStar {
 
 	}
 
-	// Simpler LabeledStar.prototype.getLabelReach because we can assume
-	// that the star is at one end, width-wise.
+	// Simpler than LabeledStar.prototype.getLabelReach because we can
+	// assume that the planet is at one end, width-wise.
 	getLabelReach() {
 
 		let label = this.label;
@@ -377,7 +372,7 @@ ShadowStar.prototype.setLabelPosition = function () {
 		pos.add(
 			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
 		);
-		labelObj.setPosition( pos );
+		labelObj.setPosition( pos, true );
 
 		// Face label in the right direction.
 		labelObj.lookAt( lookAtPos, up );
@@ -569,13 +564,13 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		if ( this.isMoon ) {
 
 			this.label.setZoom( zoom, 40 * parent.radius * Math.max( 0.125, Math.sqrt( diffLen0 ) ) );
-			console.log( this.name, Math.sqrt( diffLen0 / parent.radius ) );
+			//console.log( this.name, Math.sqrt( diffLen0 / parent.radius ) );
 
 		} else if ( this.planet === planets.sun ) {
 
 			let factor = Math.min( 2 * diffLen0, 70 * Math.pow( diffLen0, 0.7 ) );
 			this.label.setZoom( zoom, factor );
-			console.log( this.name, 2 * diffLen0, 60 * Math.pow( diffLen0, 0.7 ), factor );
+			//console.log( this.name, 2 * diffLen0, 60 * Math.pow( diffLen0, 0.7 ), factor );
 
 		} else {
 
@@ -583,7 +578,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			// The second slows label shrinkage over distance.
 			let factor = Math.min( 2. * Math.pow( diffLen0, 0.85 ), 65 * Math.pow( diffLen0, 0.4 ) );
 			this.label.setZoom( zoom, factor );
-			//console.log( this.name, diffLen0, 2.5 * Math.pow( diffLen0, 0.85 ), 60 * Math.pow( diffLen0, 0.4 ), factor );
+			//console.log( this.name, diffLen0, 2.5 * Math.pow( diffLen0, 0.95 ), 65 * Math.pow( diffLen0, 0.4 ), factor );
 
 			// zoom, 1 * Math.pow( diffLen1 / parentDiffLen0, exp ) * Math.pow( diffLen0, 0.5 ) );
 
