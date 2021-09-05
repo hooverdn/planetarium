@@ -158,22 +158,24 @@ class HtmlController {
 	static updateNumberLogarithmic( section, item, type1, type2 ) {
 
 
-		var input = document.getElementById( item + '-' + type1 );
-		var step = parseFloat( input.step );
+		let input = document.getElementById( item + '-' + type1 );
+		let step = parseFloat( input.step );
+		let min = parseFloat( input.min );
+		let max = parseFloat( input.max );
 
 		if ( input ) {
 
 			let valOld = API.getSetting( section, item );
 			let val = parseFloat( input.value );
 
-			if ( Math.abs( val - ( valOld + step ) ) < 0.000001 ) {
+			if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
 
-				val = valOld * ( 1 + step );
+				val = Math.min( valOld * ( 1 + step ), max );
 				input.value = roundToStepAsString( val, step );
 
-			} else if ( Math.abs( val - ( valOld - step ) ) < 0.000001 ) {
+			} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
 
-				val = valOld * ( 1 - step );
+				val = Math.max( valOld * ( 1 - step ), min );
 				input.value = roundToStepAsString( val, step );
 
 			}
