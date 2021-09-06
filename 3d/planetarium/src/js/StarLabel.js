@@ -410,8 +410,8 @@ class StarLabel {
 
 			this.labelMesh.position.copy( this._orthogVtr );
 			// // Empirical.
-			let sgn = - this._orthogVtr.dot( this.labelMesh.up ); // >= 0 ? 1 : - 1;
-			this.labelMesh.position.multiplyScalar( sgn * 200 * this.scaleFactor / StarLabel.baseStarScaleFactor );
+			let sgn = this._orthogVtr.dot( this.labelMesh.up ); // >= 0 ? 1 : - 1;
+			this.labelMesh.position.multiplyScalar( sgn * 70000 * this.scaleFactor / StarLabel.baseStarScaleFactor );
 			this.labelMesh.position.add( vtr );
 
 		}

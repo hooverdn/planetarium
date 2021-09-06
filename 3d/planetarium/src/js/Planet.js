@@ -303,7 +303,7 @@ const planetInfo = {
 	sun: {
 		name: 'Sun',
 		diamKM: 1391400,
-		polarRadius: 695700,  // 0.00465 AU
+		polarRadius: 695700, // 0.00465 AU
 		eqRadius: 695700,
 		color: 0xffff00,
 		a_0: 0.0, a_dot: 0.0, // a
