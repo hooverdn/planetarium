@@ -1167,6 +1167,7 @@ function init2( window ) {
 
 		time.setUpdateInterval( 1250 / zoom );
 		Bands.bands.setZoom( zoom );
+		refreshStars(); // To adjust star min radius.
 		viewer.setZoom( zoom );
 
 	} );
