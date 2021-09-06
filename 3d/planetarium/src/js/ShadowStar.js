@@ -57,6 +57,8 @@ const moonPriority = {
 	Neptune: [ 'larissa', 'proteus', 'triton' ],
 };
 
+let wPos = new Vector3();
+
 /**
  *	A shadow star is a pretend star located at the point in the sphere
  *	of fixed stars on the line from the camera through an associated
@@ -207,21 +209,10 @@ class ShadowStar {
 
 	}
 
-	setLabelVisibility( zoom ) {
+	setLabelVisibility( zoom, cameraWPos ) {
 
-		let homePlanet = DecoratedPlanet.homePlanet;
-		let invisible = ( ( this.planet === homePlanet ||
-							this.planet === homePlanet.parentPlanet ) &&
-						  ssettings.get( 'location', 'altitude' ) / zoom < 200 ) ||
-			( homePlanet.isInnerPlanet() && this.planet === planets.sun ) ||
-			( homePlanet === planets.earth && this.planet === planets.moon
-			  && ssettings.get( 'location', 'altitude' ) / zoom < 200 ) ||
-			//( ( homePlanet === planets.moon || homePlanet === planets[ 'earth-moon' ] )
-			//  && this.planet === planets.earth ) ||
-			( ( homePlanet === planets.uranus || homePlanet.parentPlanet === planets.uranus )
-			  && this.planet.isInnerPlanet() && zoom < 1.5 ) ||
-			( ( homePlanet === planets.neptune || homePlanet.parentPlanet === planets.neptune )
-			 && this.planet.isInnerPlanet() && zoom < 2.0 ) ||
+		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
+		let invisible = diffLen / ( this.planet.radius * zoom ) < ( this.isMoon ? 100 : 101 ) ||
 			this.planetInvisible;
 
 		return this.setStarLabelVisible( ! invisible );
@@ -422,7 +413,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 	planetShadows = planetShadows.filter( function ( shadow ) {
 
-		return shadow.setLabelVisibility( zoom );
+		return shadow.setLabelVisibility( zoom, cameraWPos );
 
 	} );
 	for ( let idx = 0; idx < planetShadows.length; idx ++ ) {
@@ -563,12 +554,20 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
 		if ( this.isMoon ) {
 
-			this.label.setZoom( zoom, 40 * parent.radius * Math.max( 0.125, Math.sqrt( diffLen0 ) ) );
-			//console.log( this.name, Math.sqrt( diffLen0 / parent.radius ) );
+			let c = 1.25 * 100 * this.radius / ( parent.radius * Math.pow( 100 * this.radius, 0.75 ) );
+			let f1 = 1.5 * diffLen0;
+			let f2 = c * parent.radius * Math.pow( diffLen0, 0.75 );
+			this.label.setZoom( zoom, f2 );
+			if ( parent.name === 'Saturn' ) {
+
+				console.log( this.name, c, f2, f1 );
+
+			}
 
 		} else if ( this.planet === planets.sun ) {
 
-			let factor = Math.min( 2 * diffLen0, 70 * Math.pow( diffLen0, 0.7 ) );
+			let c = 1.5 * 101 * this.radius / Math.pow( 101 * this.radius, 0.7 );
+			let factor = c * Math.pow( diffLen0, 0.7 );
 			this.label.setZoom( zoom, factor );
 			//console.log( this.name, 2 * diffLen0, 60 * Math.pow( diffLen0, 0.7 ), factor );
 
@@ -576,7 +575,13 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 			// The first term is suppose to limit label size close up.
 			// The second slows label shrinkage over distance.
-			let factor = Math.min( 2. * Math.pow( diffLen0, 0.85 ), 65 * Math.pow( diffLen0, 0.4 ) );
+			//let f1 = 2.0 * Math.pow( diffLen0, 0.85 );
+			let c = 1.5 * 101 * this.radius / Math.pow( 101 * this.radius, 0.85 );
+			//let f1 = 1.5 * diffLen0;
+			let f2 = c * Math.pow( diffLen0, 0.85 );
+			//let f3 = 20 * Math.pow( diffLen0, 0.55 );
+			let factor = Math.min( f2 );
+			//console.log( this.name, f1, f2, f3, diffLen0, this.planet.radius );
 			this.label.setZoom( zoom, factor );
 			//console.log( this.name, diffLen0, 2.5 * Math.pow( diffLen0, 0.95 ), 65 * Math.pow( diffLen0, 0.4 ), factor );
 
@@ -615,7 +620,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		if ( ! this.planetInvisible ) {
 
 			this.position.copy( planetWPos );
-			this.radius = this.planet.radius;
+			this.radius = this.planet.eqRadius;
 
 			this.normal.copy( diff ).normalize();
 			if ( parent === this.planet ) { // Sun

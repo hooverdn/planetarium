@@ -331,7 +331,10 @@ class DecoratedPlanet {
 			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
 			this.mag = Math.max( 1, this.mag / sqrtZoom );
 
-			this.radius *= this.mag;
+			// We currently need plain radius for label size in ShadowPlanet.
+			// For now, use eqRadius for label offset in StarLabel.
+			// Maybe make a baseRadius variable?
+			//this.radius *= this.mag;
 			this.eqRadius *= this.mag;
 			this.eqRadius1 *= this.mag;
 			this.eqRadius2 *= this.mag;
