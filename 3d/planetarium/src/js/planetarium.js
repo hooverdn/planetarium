@@ -1182,6 +1182,15 @@ function init2( window ) {
 
 	} );
 
+	let oldAltitude = ssettings.get( 'location', 'altitude' );
+	ssettings.addListener( 'location', 'altitude', function ( newAltitude ) {
+
+		if ( oldAltitude < 1.01 || newAltitude < 1.01 )
+			refreshStars();
+
+		oldAltitude = newAltitude;
+
+	} );
 	ssettings.addListener( 'stars', 'starbrightness', refreshStars );
 	ssettings.addListener( 'stars', 'colorlevel', refreshStars );
 	ssettings.addListener( 'stars', 'restore', refreshStars );
