@@ -159,7 +159,7 @@ class SSettings {
 						// type has changed - settings section must be obsolete
 						settings[ section ] = deepCopy( defaultsSection );
 
-					} else if ( settings === 'labels' ) {
+					} else if ( section === 'labels' ) {
 
 						switch ( settings[ section ] ) {
 
@@ -172,6 +172,11 @@ class SSettings {
 							break;
 
 						}
+
+					} else if ( ( section === 'location-decimals' || section === 'view-decimals' ) &&
+								settings[ section ] === '0' ) {
+
+						settings[ section ] = '1';
 
 					}
 

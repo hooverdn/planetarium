@@ -30,7 +30,7 @@ let isMobile = navigator && navigator.userAgent ?
 
 const roundToStepAsString = Utils.roundToStepAsString;
 
-const decimalsToStep = { 0: '1', 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
+const decimalsToStep = { 1: '.1', 2: '.01', 3: '.001', 4: '.0001' };
 const decimalsToWidth = { 0: '3.2em', 1: '4em', 2: '4em', 3: '4.6em', 4: '5.2em' };
 const datetime = new Date();
 

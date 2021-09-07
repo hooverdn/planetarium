@@ -42,6 +42,12 @@ class Utils {
 
 // Constants
 
+
+Utils.fixedMode = 0;
+Utils.floatingMode = 1;
+Utils.freeMode = 2;
+
+
 Utils.sqrt2 = Math.sqrt( 2 );
 
 Utils.origin = new Vector3( 0, 0, 0 );

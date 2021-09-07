@@ -418,6 +418,29 @@ class HtmlController {
 
 	}
 
+	static updateFreeModeEnabled() {
+
+		let osControlsState;
+		let elem = document.getElementById( 'free_mode_enabled' );
+		if ( elem.value === 'Enabled' ) {
+
+			elem.value = 'Disabled';
+			API.setSetting( 'location', 'floatModes', [ 'Fixed', 'Floating' ] );
+			if ( API.getSetting( 'location', 'floating' ) === Utils.freeMode ) {
+
+				API.setSetting( 'location', 'floating', Utils.floatingMode );
+
+			}
+
+		} else {
+
+			elem.value = 'Enabled';
+			API.setSetting( 'location', 'floatModes', [ 'Fixed', 'Floating', 'Free' ] );
+
+		}
+
+	}
+
 	static geolocate() {
 
 		API.geolocate();

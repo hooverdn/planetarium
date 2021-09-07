@@ -64,9 +64,9 @@ const localSpherical = new Spherical();
 const triangle = new Triangle();
 const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 
-const fixedMode = 0;
-const floatingMode = 1;
-const freeMode = 2;
+const fixedMode = Utils.fixedMode;
+const floatingMode = Utils.floatingMode;
+const freeMode = Utils.freeMode;
 
 function modLat( lat ) {
 
