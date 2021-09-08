@@ -45,7 +45,7 @@ import Annotation from './Annotation.js';
 
 let viewer;
 
-const MIN_ALT = 1.00001;
+const MIN_ALT = 1.001;
 const MIN_LAT = - 89.99999;
 const MAX_LAT = 89.99999;
 //const dirToTracked1 = new Vector3();

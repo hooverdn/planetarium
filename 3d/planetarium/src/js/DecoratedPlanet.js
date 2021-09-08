@@ -1861,9 +1861,9 @@ DecoratedPlanet.prototype.radiusAtLatLong = function () {
 		let theta = longitude * Math.PI / 180;
 		let phi = Math.PI / 2 - latitude * Math.PI / 180;
 		tmp.set(
-			Math.sin( phi ) * Math.cos( theta ) * this.eqRadius1,
-			Math.sin( phi ) * Math.sin( theta ) * this.eqRadius2,
-			Math.cos( phi ) * this.polarRadius
+			Math.sin( phi ) * Math.cos( theta ) * this.planet.eqRadius1 * unit,
+			Math.sin( phi ) * Math.sin( theta ) * this.planet.eqRadius2 * unit,
+			Math.cos( phi ) * this.planet.polarRadius * unit
 		);
 		return tmp.length();
 
