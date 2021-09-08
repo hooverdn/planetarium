@@ -360,8 +360,8 @@ class StarLabel {
 	// Is there a way to take advantage of the fact that it is one zoom for everybody?
 	setZoom( zoom, dist ) {
 
-		this.setScaleFactor( StarLabel.getStarScaleFactor( zoom, dist ) );
 		this.haveRectangle = false;
+		return this.setScaleFactor( StarLabel.getStarScaleFactor( zoom, dist ) );
 
 	}
 
@@ -379,6 +379,8 @@ class StarLabel {
 			this.scaleFactor = scaleFactor;
 
 		}
+
+		return scaleFactor;
 
 	}
 
@@ -409,8 +411,9 @@ class StarLabel {
 		} else {
 
 			this.labelMesh.position.copy( this._orthogVtr );
-			// // Empirical.
-			let sgn = this._orthogVtr.dot( this.labelMesh.up ); // >= 0 ? 1 : - 1;
+
+			let sgn = this._orthogVtr.dot( this.labelMesh.up ) >= 0 ? 1 : - 1;
+			// The 7000 is empirical.
 			this.labelMesh.position.multiplyScalar( sgn * 70000 * this.scaleFactor / StarLabel.baseStarScaleFactor );
 			this.labelMesh.position.add( vtr );
 

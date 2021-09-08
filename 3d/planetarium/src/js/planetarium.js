@@ -1185,6 +1185,7 @@ function init2( window ) {
 	let oldAltitude = ssettings.get( 'location', 'altitude' );
 	ssettings.addListener( 'location', 'altitude', function ( newAltitude ) {
 
+		// Check if color update needed.
 		if ( oldAltitude < 1.01 || newAltitude < 1.01 )
 			refreshStars();
 
