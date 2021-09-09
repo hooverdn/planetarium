@@ -82,7 +82,8 @@ class DecoratedStar extends Star {
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || defaultStarRadius;
-		let alt = ssettings.get( 'location', 'altitude' );
+		let planet = ssettings.get( 'location', 'planet' );
+		let alt = planet === 'earth' ? ssettings.get( 'location', 'altitude' ) : 2.0;
 		const color = this.getColor( colorLevel, alt, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 

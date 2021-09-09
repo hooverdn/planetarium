@@ -1182,13 +1182,17 @@ function init2( window ) {
 
 	} );
 
+	let oldPlanet = DecoratedPlanet.homePlanet;
 	let oldAltitude = ssettings.get( 'location', 'altitude' );
 	ssettings.addListener( 'location', 'altitude', function ( newAltitude ) {
 
 		// Check if color update needed.
-		if ( oldAltitude < 1.01 || newAltitude < 1.01 )
+		if ( oldPlanet != DecoratedPlanet.homePlanet ||
+			 ( DecoratedPlanet.homePlanet === planets.earth &&
+			   ( oldAltitude < 1.01 || newAltitude < 1.01 ) ) )
 			refreshStars();
 
+		oldPlanet = DecoratedPlanet.homePlanet;
 		oldAltitude = newAltitude;
 
 	} );

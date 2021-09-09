@@ -2080,7 +2080,7 @@ function getPositionInSolarSystem( obj, local ) {
 
 function updateSunColor() {
 
-	let alt = DecoratedPlanet.homePlanet && DecoratedPlanet.homePlanet.name === 'Earth' ?
+	let alt = DecoratedPlanet.homePlanet === planets.earth ?
 		ssettings.get( 'location', 'altitude' ) : 2.0;
 	bvToColor( 0.656, 5, alt,
 			   planets.sun.mesh.material.color );
