@@ -168,15 +168,19 @@ class HtmlController {
 			let valOld = API.getSetting( section, item );
 			let val = parseFloat( input.value );
 
-			if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
+			if ( val !== max && val !== min ) {
 
-				val = Math.min( valOld * ( 1 + step ), max );
-				input.value = roundToStepAsString( val, step );
+				if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
 
-			} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
+					val = Math.min( valOld * ( 1 + step ), max );
+					input.value = roundToStepAsString( val, step );
 
-				val = Math.max( valOld * ( 1 - step ), min );
-				input.value = roundToStepAsString( val, step );
+				} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
+
+					val = Math.max( valOld * ( 1 - step ), min );
+					input.value = roundToStepAsString( val, step );
+
+				}
 
 			}
 
