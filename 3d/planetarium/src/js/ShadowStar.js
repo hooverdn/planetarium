@@ -212,8 +212,23 @@ class ShadowStar {
 	setLabelVisibility( zoom, cameraWPos ) {
 
 		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
-		let invisible = diffLen / ( this.planet.radius * zoom ) < ( this.isMoon ? 100 : 101 ) ||
-			this.planetInvisible;
+		let lim = this.planet === planets.moon ? 40 :
+			( this.isMoon ? 50 : ( this.planet === planets.sun ? 1000 : 101 ) );
+
+		let invisible = diffLen / this.radius < lim; // magnified radius
+
+		if ( this.planet === planets.moon ) {
+
+			invisible = zoom * this.label.scaleFactor / diffLen < 0.00065 || invisible;
+
+		} else if ( this.isMoon ) {
+
+			invisible = zoom * this.label.scaleFactor / diffLen < 0.00035 || invisible;
+
+		}
+
+		if ( ( this.isMoon && this.planet.parentPlanet === planets.saturn ) )
+			console.log( 'setLabelVisibility', invisible, this.name, this.label.scaleFactor, diffLen, this.radius, diffLen / this.radius, zoom * this.label.scaleFactor / diffLen );
 
 		return this.setStarLabelVisible( ! invisible );
 
@@ -363,10 +378,11 @@ ShadowStar.prototype.setLabelPosition = function () {
 		pos.add(
 			unitVtr.multiplyScalar( this.radius + labelObj.getPositionOffset() )
 		);
-		labelObj.setPosition( pos, true );
 
 		// Face label in the right direction.
+		// setPosition *after* so we get the right "up".  Maybe split.
 		labelObj.lookAt( lookAtPos, up );
+		labelObj.setPosition( pos, true );
 
 	};
 
@@ -552,40 +568,38 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		// let exp =
 		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
+
 		if ( this.isMoon ) {
 
-			let c = 1.25 * 100 * this.radius / ( parent.radius * Math.pow( 100 * this.radius, 0.75 ) );
+			// This.planet.radius is unmagnified radius.
+			let c = 2.5 * 100 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
 			let f1 = 1.5 * diffLen0;
 			let f2 = c * parent.radius * Math.pow( diffLen0, 0.75 );
 			this.label.setZoom( zoom, f2 );
-			if ( parent.name === 'Saturn' ) {
-
-				console.log( this.name, c, f2, f1 );
-
-			}
 
 		} else if ( this.planet === planets.sun ) {
 
-			let c = 1.5 * 101 * this.radius / Math.pow( 101 * this.radius, 0.7 );
+			let c =
+				3.5 * 151 * this.planet.radius / Math.pow( 200 * this.planet.radius, 0.7 );
 			let factor = c * Math.pow( diffLen0, 0.7 );
 			this.label.setZoom( zoom, factor );
-			//console.log( this.name, 2 * diffLen0, 60 * Math.pow( diffLen0, 0.7 ), factor );
 
 		} else {
 
 			// The first term is suppose to limit label size close up.
 			// The second slows label shrinkage over distance.
 			//let f1 = 2.0 * Math.pow( diffLen0, 0.85 );
-			let c = 1.5 * 101 * this.radius / Math.pow( 101 * this.radius, 0.85 );
+			let c = 3.0 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.85 );
+			//let m1 = Math.min( diffLen0, planets.sun.radius );
+			//let m2 = Math.min( diffLen0, 2 * planets.sun.radius );
+			//let c = 1.5 * 101 * m1 / Math.pow( 101 * m2, 0.85 );
 			//let f1 = 1.5 * diffLen0;
 			let f2 = c * Math.pow( diffLen0, 0.85 );
 			//let f3 = 20 * Math.pow( diffLen0, 0.55 );
-			let factor = Math.min( f2 );
-			//console.log( this.name, f1, f2, f3, diffLen0, this.planet.radius );
-			this.label.setZoom( zoom, factor );
-			//console.log( this.name, diffLen0, 2.5 * Math.pow( diffLen0, 0.95 ), 65 * Math.pow( diffLen0, 0.4 ), factor );
-
-			// zoom, 1 * Math.pow( diffLen1 / parentDiffLen0, exp ) * Math.pow( diffLen0, 0.5 ) );
+			let factor = f2;
+			//console.log( this.name, 3.0 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.9 ),
+			//	3.0 * 101 * planets.sun.radius / Math.pow( 101 * planets.sun.radius, 0.85 ) );
+			let scale = this.label.setZoom( zoom, factor );
 
 		}
 
@@ -612,40 +626,40 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// The following is approximate, based on camera position length
 		// being small compared to distance.
 
-		this.planetInvisible =
-			this.planet.parentPlanet !== undefined &&
-			this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
-			this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet;
+		// this.planetInvisible =
+		// 	this.planet.parentPlanet !== undefined &&
+		// 	this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
+		// 	this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet;
 
-		if ( ! this.planetInvisible ) {
+		// if ( ! this.planetInvisible ) {
 
-			this.position.copy( planetWPos );
-			this.radius = this.planet.eqRadius;
+		this.position.copy( planetWPos );
+		this.radius = this.planet.eqRadius;
 
-			this.normal.copy( diff ).normalize();
-			if ( parent === this.planet ) { // Sun
+		this.normal.copy( diff ).normalize();
+		if ( parent === this.planet ) { // Sun
 
-				this.xVtr.copy( this.planet.northPoleDir );
+			this.xVtr.copy( this.planet.northPoleDir );
 
-			} else {
+		} else {
 
-				this.xVtr.subVectors( planetWPos, parentWPos ).normalize();
-				this.xVtr.projectOnPlane( this.normal ).normalize();
-				// XXX: should use home planet's ecliptic pole?
-				parentNPole.copy( parent.northPoleDir );
-				if ( parentNPole.dot( this.xVtr ) <= 0 )
-					parentNPole.multiplyScalar( - 1 );
-				parentNPole.projectOnPlane( this.normal );
-				const len = parentNPole.length();
-				this.xVtr.multiplyScalar( 1 - len );
-				this.xVtr.add( parentNPole ).normalize();
-
-			}
-
+			this.xVtr.subVectors( planetWPos, parentWPos ).normalize();
 			this.xVtr.projectOnPlane( this.normal ).normalize();
-			this.yVtr.crossVectors( this.normal, this.xVtr );
+			// XXX: should use home planet's ecliptic pole?
+			parentNPole.copy( parent.northPoleDir );
+			if ( parentNPole.dot( this.xVtr ) <= 0 )
+				parentNPole.multiplyScalar( - 1 );
+			parentNPole.projectOnPlane( this.normal );
+			const len = parentNPole.length();
+			this.xVtr.multiplyScalar( 1 - len );
+			this.xVtr.add( parentNPole ).normalize();
 
 		}
+
+		this.xVtr.projectOnPlane( this.normal ).normalize();
+		this.yVtr.crossVectors( this.normal, this.xVtr );
+
+		// }
 
 	};
 
