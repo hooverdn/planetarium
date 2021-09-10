@@ -52,6 +52,10 @@ if ( ! log2 ) {
 
 }
 
+let orthogVtr = new Vector3();
+let halfWidth = new Vector3();
+let halfHeight = new Vector3();
+
 const planetColor = 'green';
 const moonColor = 'hsl(120, 40%, 22%)'; // moon ecliptic color, toned down
 
@@ -358,10 +362,10 @@ class StarLabel {
 	}
 
 	// Is there a way to take advantage of the fact that it is one zoom for everybody?
-	setZoom( zoom, dist ) {
+	setZoom( zoom, dist, isMoon ) {
 
 		this.haveRectangle = false;
-		return this.setScaleFactor( StarLabel.getStarScaleFactor( zoom, dist ) );
+		return this.setScaleFactor( StarLabel.getStarScaleFactor( zoom, dist, isMoon ) );
 
 	}
 
@@ -404,20 +408,7 @@ class StarLabel {
 
 	setPosition( vtr, isPlanet ) {
 
-		if ( ! isPlanet ) {
-
-			this.labelMesh.position.copy( vtr );
-
-		} else {
-
-			this.labelMesh.position.copy( this._orthogVtr );
-
-			let sgn = this._orthogVtr.dot( this.labelMesh.up ) >= 0 ? 1 : - 1;
-			// The 7000 is empirical.
-			this.labelMesh.position.multiplyScalar( sgn * 70000 * this.scaleFactor / StarLabel.baseStarScaleFactor );
-			this.labelMesh.position.add( vtr );
-
-		}
+		this.labelMesh.position.copy( vtr );
 
 		this.normal = this.normal || new Vector3();
 		this.normal.copy( vtr ).normalize();
@@ -425,6 +416,18 @@ class StarLabel {
 		return vtr;
 
 	}
+
+	adjustPosition() {
+
+		orthogVtr.copy( this._orthogVtr );
+
+		let sgn = orthogVtr.dot( this.labelMesh.up ) >= 0 ? 1 : - 1;
+		// The 7000 is empirical.
+		orthogVtr.multiplyScalar( sgn * 70000 * this.scaleFactor / StarLabel.baseStarScaleFactor );
+		this.labelMesh.position.add( orthogVtr );
+
+	}
+
 
 	/**
 	 *  Return what the position offset of the label should be if its
@@ -478,7 +481,7 @@ class StarLabel {
 
 	lookAt( lookAtPos, up ) {
 
-		// XXX: Need to do something to make sure that this.vtr and this.orthogVtr
+		// XXX: Need to do something to make sure that this._vtr and this._orthogVtr
 		// are defined at this point.
 		if ( ! this.isCircle && this._orthogVtr ) {
 
@@ -555,13 +558,14 @@ class StarLabel {
 
 	}
 
-	static getStarScaleFactor( zoom, dist ) {
+	static getStarScaleFactor( zoom, dist, isMoon ) {
 
 		let base = ( dist || distance ) / 1000;
 
 		// The middle term makes labels grow not-too-fast.
 		// The last term limits label size increase to 1.33 times.
-		return base / Math.max( 1, Math.pow( zoom, 0.92 ), zoom * 0.75 );
+		let exp = isMoon ? 0.80 : 0.92;
+		return base / Math.max( 1, Math.pow( zoom, exp ) );
 
 	}
 
@@ -618,9 +622,6 @@ StarLabel.prototype.getLine = function () {
 }();
 
 StarLabel.prototype.computeRectangle = function () {
-
-	let halfWidth = new Vector3();
-	let halfHeight = new Vector3();
 
 	halfWidth.copy( this._vtr );
 	halfWidth.multiplyScalar( this.getLabelWidth() / 2 );

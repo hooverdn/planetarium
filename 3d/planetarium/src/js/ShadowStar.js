@@ -380,9 +380,11 @@ ShadowStar.prototype.setLabelPosition = function () {
 		);
 
 		// Face label in the right direction.
-		// setPosition *after* so we get the right "up".  Maybe split.
+		// setPosition *before* so we get about the right position.
+		// setPosition *after* so we get the right "up" during adjust.
+		labelObj.setPosition( pos );
 		labelObj.lookAt( lookAtPos, up );
-		labelObj.setPosition( pos, true );
+		labelObj.adjustPosition( pos );
 
 	};
 
@@ -575,7 +577,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			let c = 2.5 * 100 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
 			let f1 = 1.5 * diffLen0;
 			let f2 = c * parent.radius * Math.pow( diffLen0, 0.75 );
-			this.label.setZoom( zoom, f2 );
+			this.label.setZoom( zoom, f2, true );
 
 		} else if ( this.planet === planets.sun ) {
 
