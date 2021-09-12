@@ -212,10 +212,10 @@ class ShadowStar {
 	setLabelVisibility( zoom, cameraWPos ) {
 
 		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
-		let lim = this.planet === planets.moon ? 40 :
-			( this.isMoon ? 50 : ( this.planet === planets.sun ? 1000 : 101 ) );
+		let lim = this.planet === planets.moon ? 50 :
+			( this.isMoon ? 50 : ( this.planet === planets.sun ? 200 : 80 ) );
 
-		let invisible = diffLen / this.radius < lim; // magnified radius
+		let invisible = diffLen / ( zoom * this.radius ) < lim; // magnified radius
 
 		if ( this.planet === planets.moon ) {
 
@@ -223,12 +223,13 @@ class ShadowStar {
 
 		} else if ( this.isMoon ) {
 
-			invisible = zoom * this.label.scaleFactor / diffLen < 0.00035 || invisible;
+			let lim2 = this.planet.parentPlanet === planets.mars ? 0.00065 : 0.001;
+			invisible = zoom * this.label.scaleFactor / diffLen < lim2 || invisible;
+			if ( this.planet.parentPlanet === planets.mars )
+				console.log( this.planet.name, zoom * this.label.scaleFactor / diffLen );
 
 		}
 
-		if ( ( this.isMoon && this.planet.parentPlanet === planets.saturn ) )
-			console.log( 'setLabelVisibility', invisible, this.name, this.label.scaleFactor, diffLen, this.radius, diffLen / this.radius, zoom * this.label.scaleFactor / diffLen );
 
 		return this.setStarLabelVisible( ! invisible );
 
@@ -571,35 +572,37 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// let exp =
 		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
 
+		let cSun =
+			151 * planets.sun.radius / Math.pow( 200 * planets.sun.radius, 0.8 );
+		let fSun = cSun * Math.pow( diffLen0, 0.8 );
+
 		if ( this.isMoon ) {
 
 			// This.planet.radius is unmagnified radius.
-			let c = 2.5 * 100 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
-			let f1 = 1.5 * diffLen0;
-			let f2 = c * parent.radius * Math.pow( diffLen0, 0.75 );
-			this.label.setZoom( zoom, f2, true );
+			let c = 1.5 * 40 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
+			let f2 = 2.75 * c * parent.radius * Math.pow( diffLen0, 0.75 );
+			this.label.setZoom( zoom, Math.min( f2 ), true );
 
 		} else if ( this.planet === planets.sun ) {
 
-			let c =
-				3.5 * 151 * this.planet.radius / Math.pow( 200 * this.planet.radius, 0.7 );
-			let factor = c * Math.pow( diffLen0, 0.7 );
-			this.label.setZoom( zoom, factor );
+			this.label.setZoom( zoom, 5 * fSun );
 
 		} else {
 
 			// The first term is suppose to limit label size close up.
 			// The second slows label shrinkage over distance.
 			//let f1 = 2.0 * Math.pow( diffLen0, 0.85 );
-			let c = 3.0 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.85 );
-			//let m1 = Math.min( diffLen0, planets.sun.radius );
-			//let m2 = Math.min( diffLen0, 2 * planets.sun.radius );
-			//let c = 1.5 * 101 * m1 / Math.pow( 101 * m2, 0.85 );
-			//let f1 = 1.5 * diffLen0;
-			let f2 = c * Math.pow( diffLen0, 0.85 );
+			let c1 = 4 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.8 );
+			let f1 = c1 * Math.pow( diffLen0, 0.8 );
+
+			let c2 = 5 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.75 );
+			let f2 = c2 * Math.pow( diffLen0, 0.75 );
+
+			fSun *= 2;
+
 			//let f3 = 20 * Math.pow( diffLen0, 0.55 );
-			let factor = f2;
-			//console.log( this.name, 3.0 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.9 ),
+			let factor = Math.min( f1, 2 * diffLen0 );//Math.min( f1, Math.max( f2, fSun ) );
+			console.log( this.name, f1, this.planet.radius );
 			//	3.0 * 101 * planets.sun.radius / Math.pow( 101 * planets.sun.radius, 0.85 ) );
 			let scale = this.label.setZoom( zoom, factor );
 

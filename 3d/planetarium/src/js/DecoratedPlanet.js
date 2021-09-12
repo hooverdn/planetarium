@@ -309,11 +309,6 @@ class DecoratedPlanet {
 						ssettings.get( 'planets', 'localsystemmag' ),
 						3 * this.radius, 0.10
 					);
-					// if ( this.name === 'Phobos' ) {
-
-					// 	console.log( this.name, dist / this.radius, this.mag, this.radius * this.mag / dist );
-
-					// }
 
 				} else {
 
