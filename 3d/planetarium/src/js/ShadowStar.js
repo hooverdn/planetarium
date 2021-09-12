@@ -213,7 +213,7 @@ class ShadowStar {
 
 		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
 		let lim = this.planet === planets.moon ? 50 :
-			( this.isMoon ? 50 : ( this.planet === planets.sun ? 200 : 80 ) );
+			( this.isMoon ? 50 : ( this.planet === planets.sun ? 100 : 80 ) );
 
 		let invisible = diffLen / ( zoom * this.radius ) < lim; // magnified radius
 
@@ -573,8 +573,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
 
 		let cSun =
-			151 * planets.sun.radius / Math.pow( 200 * planets.sun.radius, 0.8 );
-		let fSun = cSun * Math.pow( diffLen0, 0.8 );
+			70 * planets.sun.radius / Math.pow( 100 * planets.sun.radius, 0.85 );
+		let fSun = cSun * Math.pow( diffLen0, 0.85 );
 
 		if ( this.isMoon ) {
 
