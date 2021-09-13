@@ -122,10 +122,12 @@ class SSettings {
 
 						settings.labelpalette =
 							settings.colorblind ? 'alternate' : 'equispaced';
+						delete settings[ section ];
 
 					} else if ( section === 'float' ) {
 
 						settings.floating = settings.float ? 1 : 0;
+						delete settings[ section ];
 
 					} else if ( section === 'floating' &&
 								typeof settings.floating !== 'number' ) {
@@ -133,8 +135,6 @@ class SSettings {
 						settings.floating = settings.floating ? 1 : 0;
 
 					}
-
-					delete settings[ section ];
 
 				} else {
 
