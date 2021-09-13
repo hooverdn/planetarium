@@ -492,15 +492,6 @@ class Viewer {
 			//this.cameraWorldQuaternion.premultiply( zenithChangeQ );
 
 			//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-			if ( this.trackedPlanet ) {
-
-				this.computePlanetToCameraQuaternion();
-				this.rotateCameraByPlanetQuaternion(
-					this.trackedPlanet,
-					this.planetCameraQuaternion
-				);
-
-			}
 
 		} else {
 
