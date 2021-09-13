@@ -553,31 +553,6 @@ class HtmlView {
 		document.getElementById( 'geolocate' ).style.display =
 			planet === 'earth' ? '' : 'none';
 
-		if ( planet === 'sun' ) {
-
-			document.getElementById( 'sun_mag_row' ).style.display = 'none';
-			document.getElementById( 'restorePlanetDefaults' ).title =
-				'Planet mag. 40, Sun brightness 3.';
-
-		} else {
-
-			document.getElementById( 'sun_mag_row' ).style.display = '';
-			let planetIndicator =
-				planet === 'earth' ? 'Sun/Moon'
-					: ( planet === 'moon' ? 'Sun/Earth' : 'Sun' );
-
-			document.getElementById( 'sun_mag' ).innerHTML =
-				planetIndicator;
-			document.getElementById( 'restorePlanetDefaults' ).title =
-				'Planet mag. 40, ' +
-				planetIndicator +
-				' mag. 5, Sun brightness 3.';
-
-		}
-
-		document.getElementById( 'localsystemmag-row' ).style.display =
-			API.isSystemPlanet( planet ) ? '' : 'none';
-
 		document.getElementById( 'planet' ).value = planet;
 		document.getElementById( 'os-planet' ).innerHTML =
 				API.getPlanetOrMoon( planet ).name;
@@ -740,28 +715,6 @@ class HtmlView {
 			}
 
 			elem.value = value;
-
-		}
-
-		if ( section === 'location' && item === 'planet' ) {
-
-			if ( value === 'sun' ) {
-
-				document.getElementById( 'sun_mag_row' ).style.display = 'none';
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, Sun brightness 3.';
-
-			} else {
-
-				document.getElementById( 'sun_mag_row' ).style.display = '';
-
-				document.getElementById( 'sun_mag' ).innerHTML =
-					( value === 'earth' ? 'Sun/Moon' : 'Sun' );
-
-				document.getElementById( 'restorePlanetDefaults' ).title =
-					'Planet mag. 40, Sun/Moon/Earth mag. 5, Sun brightness 3.';
-
-			}
 
 		}
 

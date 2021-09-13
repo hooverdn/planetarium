@@ -91,7 +91,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  everything else in the Dogulean Planetarium are not guaranteed
 	  to be correct or accurate.  The planetarium is not guaranteed to
 	  be bug free in any other way.<p>
-	  
+
 	<li>The Planetarium uses a lot of graphics memory and may do
 	  intensive computations.  Don't run another
 	  graphics-intensive page or program at the same time.
@@ -99,7 +99,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	<p>Don't use the planetarium just before you need to use your
 	  device for some critical activity, such as an important Zoom
 	  conference or phone call.
-	  
+
 	<p>If you think the Planetarium is slowing down your computer:
 	  <ul>
 		<li style="margin: 1ex 0">Close the Planetarium tab or window.
@@ -701,19 +701,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   step=".1" tabindex="1">
           </td>
         </tr>
-        <tr id="localsystemmag-row" style="display:none">
-          <td>
-            Local Moons&nbsp;&nbsp;
-          </td>
-          <td>
-            <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
-                   tabindex="-1">
-          </td>
-          <td>
-            <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
-				   step=".1" tabindex="1">
-          </td>
-        </tr>
         <tr id="sun_mag_row">
           <td id="sun_mag">
             Sun/Moon
@@ -725,6 +712,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <td>
             <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
                    tabindex="1">
+          </td>
+        </tr>
+        <tr id="localsystemmag-row">
+          <td>
+            Other moons&nbsp;&nbsp;
+          </td>
+          <td>
+            <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
+				   step=".1" tabindex="1">
           </td>
         </tr>
         <tr class="advanced">
@@ -744,7 +744,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="2">
 			<input type="button" class="centered" id="restorePlanetDefaults"
 				   value="Restore Planet Defaults"
-				   title="Planet mag. 40, local moons mag. to 1, sun mag. 5, sun brightness 2." tabindex="1">
+				   title="Planet mag. 40, Sun/Moon mag. 5, other moons mag. 1, Sun brightness 2." tabindex="1">
 		  </td>
 		</tr>
       </table>
