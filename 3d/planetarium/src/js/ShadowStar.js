@@ -213,7 +213,7 @@ class ShadowStar {
 
 		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
 		let lim = this.planet === planets.moon ? 50 :
-			( this.isMoon ? 50 : ( this.planet === planets.sun ? 100 : 80 ) );
+			( this.isMoon ? 15 : ( this.planet === planets.sun ? 100 : 80 ) );
 
 		let invisible = diffLen / ( zoom * this.radius ) < lim; // magnified radius
 
@@ -223,9 +223,27 @@ class ShadowStar {
 
 		} else if ( this.isMoon ) {
 
-			let lim2 = this.planet.parentPlanet === planets.mars ? 0.00065 : 0.001;
+			let lim2 = 0.00085;
+			if ( this.planet.parentPlanet === planets.jupiter ) {
+
+				if ( this.planet === moons.thebe || this.planet === planets.amalthea ) {
+
+					lim2 = 0.0004;
+
+				} else {
+
+					lim2 = 0.0006;
+
+				}
+
+			} else if ( this.planet === moons.margaret ) {
+
+				lim2 = 0.00003;
+
+			}
+
 			invisible = zoom * this.label.scaleFactor / diffLen < lim2 || invisible;
-			if ( this.planet.parentPlanet === planets.mars )
+			if ( this.planet.parentPlanet === planets.uranus )
 				console.log( this.planet.name, zoom * this.label.scaleFactor / diffLen );
 
 		}
@@ -580,8 +598,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 			// This.planet.radius is unmagnified radius.
 			let c = 1.5 * 40 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
-			let f2 = 2.75 * c * parent.radius * Math.pow( diffLen0, 0.75 );
-			this.label.setZoom( zoom, Math.min( f2 ), true );
+			let f2 = 7 * c * parent.radius * Math.pow( diffLen0, 0.75 );
+			this.label.setZoom( zoom, Math.min( 1.4 * diffLen0, f2 ), true );
 
 		} else if ( this.planet === planets.sun ) {
 
