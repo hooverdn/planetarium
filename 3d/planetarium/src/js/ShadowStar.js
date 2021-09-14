@@ -232,7 +232,7 @@ class ShadowStar {
 
 				} else {
 
-					lim2 = 0.0006;
+					lim2 = 0.0009;
 
 				}
 
@@ -243,8 +243,8 @@ class ShadowStar {
 			}
 
 			invisible = zoom * this.label.scaleFactor / diffLen < lim2 || invisible;
-			if ( this.planet.parentPlanet === planets.uranus )
-				console.log( this.planet.name, zoom * this.label.scaleFactor / diffLen );
+			// if ( this.planet.parentPlanet === planets.uranus )
+			// 	console.log( this.planet.name, zoom * this.label.scaleFactor / diffLen );
 
 		}
 
@@ -620,7 +620,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 			//let f3 = 20 * Math.pow( diffLen0, 0.55 );
 			let factor = Math.min( f1, 2 * diffLen0 );//Math.min( f1, Math.max( f2, fSun ) );
-			console.log( this.name, f1, this.planet.radius );
+			//console.log( this.name, f1, this.planet.radius );
 			//	3.0 * 101 * planets.sun.radius / Math.pow( 101 * planets.sun.radius, 0.85 ) );
 			let scale = this.label.setZoom( zoom, factor );
 
