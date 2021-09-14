@@ -219,7 +219,7 @@ class ShadowStar {
 
 		if ( this.planet === planets.moon ) {
 
-			invisible = zoom * this.label.scaleFactor / diffLen < 0.00065 || invisible;
+			invisible = zoom * this.label.scaleFactor / diffLen < 0.00085 || invisible;
 
 		} else if ( this.isMoon ) {
 
