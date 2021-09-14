@@ -625,11 +625,12 @@ class Viewer {
 		}
 
 		if ( this.tracking === 'point' ||
-			 ssettings.get( 'location', 'floating' ) === freeMode ) {
+			 ( this.tracking === 'none' && ssettings.get( 'location', 'floating' ) === freeMode ) ) {
 
 			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
-		} else if ( this.tracking !== 'none' ) {
+		} else if ( this.tracking !== 'none' &&
+					this.trackedPlanet !== DecoratedPlanet.homePlane ) {
 
 			this.computePlanetToCameraQuaternion();
 
@@ -984,7 +985,7 @@ class Viewer {
 
 		// Set final camera quaternion.
 		this.camera.updateWorldMatrix( true );
-		this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+		//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 		ssettings.set( 'location', 'longitude', this.longitude );
 		ssettings.set( 'location', 'latitude', this.latitude );
