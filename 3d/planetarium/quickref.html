@@ -132,6 +132,15 @@ Location consists of:
 		  <p><b>You cannot jaunt while tracking</b>. (Tracking is defined below.)
 		</td>
 	  </tr>
+	  <tr class="advanced">
+		<th></th>
+		<td></td>
+		<td></td>
+		<td>In Free mode, your position and direction of view do not change
+		  when you select a home planet on the control panel
+		  or jaunt.  <b>In Free mode only, jaunting is allowed when tracking</b>.
+		</td>
+	  </tr>
 	  <tr>
 		<th>Longitude and latitude</th>
 		<td></td>
@@ -155,6 +164,20 @@ Location consists of:
 		  <p>"Floating" means that you don't go around with the planet as
 			it turns.  You still go with it as it orbits the Sun.
 		  <p>When "floating", your longitude will change continuously as time changes.
+		</td>
+	  </tr>
+	  <tr class="advanced">
+		<th>Floating, fixed, or <i>free</i> position</th>
+		<td>Third choice for "Floating"/"Free"/"Fixed" toggle button.
+		  <br>Experimental.
+		  <br>Enabled under "Options"</td>
+		<td></td>
+		<td>
+		  In Free mode, you move freely in space.  Your position is
+		  still expressed in latitude, longitude, and altitude on your
+		  home planet, but you do not move with the planet at all.  If
+		  you change planets, your position in space does not change.
+		  You can fly toward your new planet by reducing altitude.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -278,6 +301,15 @@ left corner of the planetarium window.
 			stay in the same place on or off screen.
 		</td>
 	  </tr>
+	  <tr class="advanced">>
+		<th>Track</th>
+		<td></td>
+		<td></td>
+		<td>
+		  In Free mode, jaunting and ordinary planet change are the
+		  same, so you can jaunt while tracking.
+		</td>
+	  </tr>
 	  <tr class="advanced">
 		<th>
 		  Elevation<p>Rotation<p>Roll
@@ -381,9 +413,16 @@ How to get information about what you are seeing.
 		<td>No Labels/All Labels/Planet Labels button.</td>
 		<td>Double-click cycles through labels.</td>
 		<td>Star labels are color-coded by constellation.
-		  More labels will appear with zoom.<p>
-		  Planet labels are <span style="color: green">green</span>.
-		  Moon labels are smaller and <span style="color: hsl(120,40%,32%);">greenish</span>.
+		  More labels will appear with zoom.
+		  <p>Planet labels are <span style="color: green">green</span>.
+			Moon labels are smaller and <span style="color: hsl(120,40%,32%);">greenish</span>.
+		  <p>Planet and moon labels decrease in size with distance and
+			increase in size with zoom, but at a slower rate for both.
+		  <p>Planet and moon labels are meant to appear when they are
+		  needed.  Planet labels should appear when you are too far
+		  away to recognize the planet and moon labels should
+		  disappear when the moon can no longer be distinguished from
+		  its planet.
 		</td>
 	  </tr>
 	  <tr>
@@ -460,24 +499,28 @@ How to get information about what you are seeing.
 	  </tr>
 	</table>
 
-	<h3>Planet Magnification</h3>
+	<h3>Planet Max Magnification</h3>
 
 	This section mainly covers how much planets larger planets will
 	appear than they should, in different situations.
+
+	<p>There are two reasons why we need to magnify planets so we can see them well.
 	<ul>
 	  <li>A planet on a
 		computer screen is nowhere near as bright as a planet in the sky.
 	  <li>At zoom 1, we are cramming a very big piece of sky into the
 		planetarium screen.
 	</ul>
-	For both these reasons, we need to make planets bigger so we can see them well.
 
-<p>As zoom increases, magnifications are all phased out automatically
-	as no longer needed.
+<p>The magnification settings apply when a planet or moon is far away
+  and there is no zoom.  As we approach an object or zoom increases, its
+  magnification is reduced until it reaches 1.0.
+<p>If you put the mouse on a planet or moon, the last item in the info
+bar shows how much it is being magnified <i>now</i>, not counting zoom.
 
 	<table class="summary">
 	  <tr>
-		<th class="heading">Planet Magnification</th>
+		<th class="heading">Planet Max Magnification</th>
 		<th>Comments</th>
 	  </tr>
 	  <tr>
@@ -496,40 +539,39 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>
-		  Sun/Moon<p>
-		  Sun/Earth<p>
-		  Sun
+		  Sun/Moon (and sometimes Earth)
 		</th>
 		<td>
-		  If Home Planet is Earth, Sun and Moon are magnified this much.<p>
-		  If Home Planet is Moon, then Sun and Earth.<p>
-		  Otherwise, just the Sun.
+		  This is the maximum magnification for Sun and Moon.  Earth
+		  should be magnified this much when it is viewed from the
+		  Moon without any Zoom.  From farther away, Earth
+		  magnification will increase to that for planets, if that is bigger.
 		</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Sun Bright(ness)</th>
 		<td>Affects how bright the planets look, not how bright the Sun looks.</td>
 	  </tr>
-	  <tr>
-		<th>
-		  General Comment
-		</th>
-		<td>
-		  <p>The Home Planet is <i>never</i> nagnified.
-		  If the Home Planet is a moon of a planet other than Earth,
-		  its parent planet will not be magnified.
-		</td>
-	  </tr>
 	  <tr class="advanced">
 		<th>
 		  Restore Planet Defaults
 		</th>
 		<td>
-		  Set Planet Magnification to 40, Local Moons to 1, Sun/Moon,
-		  Sun/Earth, Sun magnification to 5, Sun Brightness to 3.
+		  Set Planet Magnification to 40, Local Moons to 1, Sun/Moon
+		  (and Earth) magnification to 5, Sun Brightness to 3.
 		</td>
 	  </tr>
 	</table>
+
+	<h3>Stars</h3>
+
+	There are settings for star brightness and color intensity.  You
+	probably won't want to use them very often, so they are
+	"advanced".
+
+<p>On the surface of the Earth, stars color should be as it appears
+  from Earth.  In space stars appear bluer.  The Earth's atmosphere
+  absorbs about half of their blue light.
 
 	<table class="summary advanced">
 	  <tr>
@@ -538,12 +580,15 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Brightness</th>
-		<td>Increasing this value makes dim stars brighter and bright stars bigger.</td>
+		<td>Increasing this value makes dim stars brighter and bright
+		stars bigger.</td>
 	  </tr>
 	  <tr>
 		<th>Color Level</th>
-		<td>Intensity of star colors.<p>
-		  Try turning it up to 10 to see.</td>
+		<td>
+		  Intensity of star colors.
+		  <p>Try turning it up to 10 to see.  At Color Level 1, stars are all white.
+		</td>
 	  </tr>
 	  <tr>
 		<th>Restore Star Defaults</th>
@@ -551,15 +596,16 @@ How to get information about what you are seeing.
 	  </tr>
 	</table>
 
+
+	<h3>Options</h3>
+
+	Options are permanent configuration settings that are not reset by
+	pressing the "All Defaults" button.
+
 	<table class="summary advanced">
 	  <tr>
 		<th class="heading">Options</th>
 		<th>Comment</th>
-	  </tr>
-	  <tr>
-		<th>General Comment</th>
-		<td>Option settings are not reset by "All Defaults"
-		  button at top of Control Panel.</td>
 	  </tr>
 	  <tr>
 		<th>Trackball On/Off</th>
@@ -576,6 +622,15 @@ How to get information about what you are seeing.
 		<td>"Yes" means the onscreen controls are always visible;
 		  "No", never visible; "Maybe" means that they are visible
 		  when the Control Panel is closed.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Free mode (Enabled/Disabled)</th>
+		<td>
+		  When enabled, "Free" is added as an option to the
+		  "Fixed"/"Floating" toggle button.
+		</td>
+	  </tr>
 	  <!--
 	  <tr>
 		<th>Export/Import Settings</th>
