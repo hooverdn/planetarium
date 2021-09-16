@@ -315,6 +315,16 @@ function init2( window ) {
 
 	}
 
+	document.addEventListener( 'visibilitychange', function () {
+
+		if ( document.visibilityState === 'hidden' ) {
+
+			ssettings.save();
+
+		}
+
+	} );
+
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
@@ -468,7 +478,7 @@ function init2( window ) {
 		}
 
 		trackball.onWindowResize( width, height );
-		render();
+		scheduleRefresh();
 
 	}
 
