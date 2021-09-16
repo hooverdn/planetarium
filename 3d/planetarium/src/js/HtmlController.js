@@ -30,6 +30,8 @@ const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
 
+const floatModeNames = Utils.floatModeNames;
+
 function getTimeUnit( ev ) {
 
 	let id = ev.target.id;
@@ -428,18 +430,16 @@ class HtmlController {
 		let elem = document.getElementById( 'free_mode_enabled' );
 		if ( elem.value === 'Enabled' ) {
 
-			elem.value = 'Disabled';
-			API.setSetting( 'location', 'floatModes', [ 'Fixed', 'Floating' ] );
-			if ( API.getSetting( 'location', 'floating' ) === Utils.freeMode ) {
+			API.setSetting( 'location', 'floatModeCt', 2 );
+			if ( API.getSetting( 'location', 'floating' ) >= 2 ) {
 
-				API.setSetting( 'location', 'floating', Utils.floatingMode );
+				API.setSetting( 'location', 'floating', 1 );
 
 			}
 
 		} else {
 
-			elem.value = 'Enabled';
-			API.setSetting( 'location', 'floatModes', [ 'Fixed', 'Floating', 'Free' ] );
+			API.setSetting( 'location', 'floatModeCt', 3 );
 
 		}
 

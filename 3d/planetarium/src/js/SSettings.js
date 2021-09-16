@@ -134,6 +134,10 @@ class SSettings {
 
 						settings.floating = settings.floating ? 1 : 0;
 
+					} else {
+
+						delete settings[ section ];
+
 					}
 
 				} else {
@@ -148,7 +152,13 @@ class SSettings {
 
 					}
 
-					if ( typeof settingsSection === 'object' &&
+					if ( Array.isArray( settingsSection ) &&
+						 Array.isArray( defaultsSection ) ) {
+
+						// Should do something to avoid mixups with
+						// ordinary objects.
+
+					} else if ( typeof settingsSection === 'object' &&
 						 typeof defaultsSection === 'object' ) {
 
 						// Reconcile common sections.
@@ -294,6 +304,26 @@ class SSettings {
 
 	}
 
+	save() {
+
+		if ( this.saveSettings && this.source ) {
+
+			try {
+
+				localStorage.setItem(
+					this.source,
+					JSON.stringify( this.settings ) );
+
+			} catch ( e ) {
+
+				console.error( e.stack );
+
+			}
+
+		}
+
+	}
+
 	set( section, item, value, doCallbacks ) {
 
 		// Interesting, maybe valuable for debugging.
@@ -312,18 +342,26 @@ class SSettings {
 
 			}
 
-			// for an object, should we copy?
-			this.settings[ section ][ item ] = value;
+			if ( Array.isArray( value ) &&
+				 Array.isArray( this.settings[ section ][ item ] ) ) {
 
-			if ( this.saveSettings && this.source ) {
+					 let settingArray = this.settings[ section ][ item ];
+					 settingArray.length = 0;
+					 for ( let idx = 0; idx < value.length; idx ++ ) {
 
-				try {
+						 settingArray.push( value[ idx ] );
 
-					localStorage.setItem(
-						this.source,
-						JSON.stringify( this.settings ) );
+					 }
 
-				} catch ( e ) {}
+				 } else if ( typeof this.settings[ section ][ item ] === 'object' &&
+				 typeof value === 'object' ) {
+
+				// for an object, should we copy?
+				Object.assign( this.settings[ section ][ item ], value );
+
+			} else {
+
+				this.settings[ section ][ item ] = value;
 
 			}
 
@@ -395,12 +433,13 @@ var defaultSettings = {
 	},
 	location: {
 		floating: 0,
-		floatModes: [ 'Fixed', 'Floating' /*, 'Free' */ ],
+		floatModeCt: 2,
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,
 		longitude: 0,
 		altitude: 4,
+		cwp: { x: 0, y: 0, z: 0 },
 	},
 	view: {
 		tracking: 'none',
@@ -448,6 +487,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
+	location: [ 'floatModes' ],
 	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
 };
 

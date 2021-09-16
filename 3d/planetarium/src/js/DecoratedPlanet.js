@@ -411,6 +411,9 @@ class DecoratedPlanet {
 
 		}
 
+		// This seems to duplicate the update inside
+		// updatePositionAndRotation, but without both, update for
+		// moon and planet fall out of sync.
 		for ( let planetName in moons ) {
 
 			moons[ planetName ].updatePositionAndRotation( unixtime );

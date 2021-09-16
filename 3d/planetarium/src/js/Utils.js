@@ -47,6 +47,7 @@ Utils.fixedMode = 0;
 Utils.floatingMode = 1;
 Utils.freeMode = 2;
 
+Utils.floatModeNames = [ 'Fixed', 'Floating', 'Free' ];
 
 Utils.sqrt2 = Math.sqrt( 2 );
 
@@ -137,9 +138,26 @@ Utils.directionToWorld = function () {
 
 }();
 
+let pObj = {};
+Utils.positionToObject = function ( p ) {
+
+	pObj.x = p.x;
+	pObj.y = p.y;
+	pObj.z = p.z;
+
+	return pObj;
+
+};
+
+let qObj = {};
 Utils.quaternionToObject = function ( q ) {
 
-	return { x: q.x, y: q.y, z: q.z, w: q.w };
+	qObj.x = q.x;
+	qObj.y = q.y;
+	qObj.z = q.z;
+	qObj.w = q.w;
+
+	return qObj;
 
 };
 

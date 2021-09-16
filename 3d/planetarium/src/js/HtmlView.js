@@ -25,6 +25,8 @@
 import Utils from './Utils.js';
 import API from './API.js';
 
+const floatModeNames = Utils.floatModeNames;
+
 let isMobile = navigator && navigator.userAgent ?
 	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 
@@ -92,14 +94,16 @@ class HtmlView {
 
 	static init() {
 
-		API.addSettingsListener(
-			'location', 'floating',
-			function ( mode ) {
+		API.addSettingsListener( 'location', 'floating', function ( mode ) {
 
-				let floatModes = API.getSetting( 'location', 'floatModes' );
-				Thizz.setValue( 'location', 'floating', floatModes[ mode ] );
+			Thizz.setValue( 'location', 'floating', mode );
 
-			} );
+		} );
+		API.addSettingsListener( 'location', 'floatModeCt', function ( modeCt ) {
+
+			Thizz.setValue( 'location', 'floatModeCt', modeCt );
+
+		} );
 		API.addSettingsListener( 'location', 'latitude', function ( lat ) {
 
 			Thizz.setNumber( 'location', 'latitude', lat );
@@ -737,14 +741,16 @@ class HtmlView {
 
 		}
 
+		if ( section === 'location' && item === 'floatModeCt' ) {
+
+			document.getElementById( 'free_mode_enabled' ).value =
+				value === 3 ? 'Enabled' : 'Disabled';
+
+		}
+
 		if ( section === 'location' && item === 'floating' ) {
 
-			if ( typeof value === 'number' ) {
-
-				let floatModes = API.getSetting( 'location', 'floatModes' );
-				value = floatModes[ value ];
-
-			}
+			value = floatModeNames[ value ];
 
 			document.getElementById( 'floating' ).value = value;
 			document.getElementById( 'os-floating' ).value = value;
@@ -1033,6 +1039,7 @@ class HtmlView {
 		Thizz.setValue( 'location', 'location-decimals' );
 		Thizz.setNumber( 'location', 'latitude' );
 		Thizz.setNumber( 'location', 'longitude' );
+		Thizz.setValue( 'location', 'floatModeCt' );
 
 		if ( document.getElementById( 'home-planet' ) ) {
 

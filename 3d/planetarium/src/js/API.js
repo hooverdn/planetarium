@@ -54,7 +54,7 @@ class API {
 		longt = longt === undefined
 			? ssettings.get( 'location', 'longitude' )
 			: longt;
-		viewer.setLatLong( lat, longt );
+		if ( viewer ) viewer.setLatLong( lat, longt );
 
 	}
 
@@ -63,7 +63,7 @@ class API {
 		elev = elev === undefined ? ssettings.get( 'view', 'elevation' ) : elev;
 		rot = rot === undefined ? ssettings.get( 'view', 'rotation' ) : rot;
 		roll = roll === undefined ? ssettings.get( 'view', 'roll' ) : roll;
-		viewer.rotateDegrees( elev, rot, roll );
+		if ( viewer ) viewer.rotateDegrees( elev, rot, roll );
 
 	}
 
@@ -74,20 +74,19 @@ class API {
 			? ssettings.get( 'view', 'declination' )
 			: decl;
 		bearing = bearing === undefined ? ssettings.get( 'view', 'bearing' ) : bearing;
-		viewer.rotateEquatorial( ra, decl, bearing );
+		if ( viewer ) viewer.rotateEquatorial( ra, decl, bearing );
 
 	}
 
 	static setAltitude( alt ) {
 
-		viewer.setAltitude( alt );
+		if ( viewer ) viewer.setAltitude( alt );
 
 	}
 
 	static viewPlanet( planet ) {
 
 		viewer.viewPlanet( planet );
-		ssettings.set( 'view', 'planet', planet );
 		// XXX: How do we trigger viewed planet change?
 		// Or should we not bother?  Harms nothing.
 		// SettingsView.viewPlanet();
@@ -205,10 +204,10 @@ class API {
 	static cycleFloat( doCallbacks ) {
 
 		let locationMode = ssettings.get( 'location', 'floating' );
-		let modes = ssettings.get( 'location', 'floatModes' );
+		let modeCt = ssettings.get( 'location', 'floatModeCt' );
 
 		locationMode ++;
-		locationMode %= modes.length;
+		locationMode %= modeCt;
 
 		ssettings.set( 'location', 'floating', locationMode, doCallbacks );
 
