@@ -30,8 +30,6 @@ const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
 
-const floatModeNames = Utils.floatModeNames;
-
 function getTimeUnit( ev ) {
 
 	let id = ev.target.id;
