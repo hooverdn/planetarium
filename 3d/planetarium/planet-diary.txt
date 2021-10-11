@@ -16488,3 +16488,249 @@ Logarithmic/exponential change
 
 Put ecliptic (equator, prime meridian?) on trackball.
 - In pole group.
+
+
+Aug 28/21
+
+Trackball: include planets when on Sun?
+
+Ok, labels
+
+
+Uranus  20 AU
+Neptune 30 AU
+
+30AU ** exp ~~ 7.5AU  (possibly times unit)   exp ~~ 3/5, perhaps
+20AU ** exp ~~ 10AU
+
+
+Aug 29/21
+
+If we didn't do anything else, labels would shrink linearly as we moved away from them.
+Multiplying by fractional powers of distance is meant to slow that down.
+- would linear do for moons?  with a max to keep them from getting too big?
+
+
+Effective mag must also increase with zoom.
+
+Why is "Mars" still so big?	
+
+
+Aug 31/21
+
+To do on labels
+- probably moon label sizes need to depend on parent planet.
+- planet label sizes stay on "near" factor until U and N.
+  - should we have a middle range that would take effect at more than, say, 1 or 1.5 AU?
+- labels need to back away from planet according to final mag
+- labels need to be redrawn on changing planet, no wait for time refresh.
+- Should the fine details only apply in Free mode?
+  - Then changing modes would change label size.
+- Labels should just disappear when small enough.
+
+Shouldn't need to recompute label sizes unless we change position.
+But then in real life we do that constantly.
+
+On mag:
+- Sun needs to reach mag 5 by Earth, or maybe Venus.
+- Moon needs always to be smaller than Earth.
+- Planet needs to get monotonely larger or smaller with distance.
+
+Should all mag adjustments, planet and label, be put in one class somewhere?
+
+Should there be an option for auto mag adustments versus purely manual mag.
+
+Should earth mag be treated specially?
+- use max of mag for sunmoonmag and planetmag.
+
+Centering of labels needs to be done over when their size changes. x fixed, empirical
+
+Label offset works for zoom, but not for extra mag.
+
+Should mag depend on actual distance, not altitude?
+- Using altitude is causing moon to magnify much faster than earth.
+- Or use parent radius.
+
+
+Requirements:
+- From Venus, Adjusted Sun mag should be sunmoonmag, at least if sunmag is <= 5.
+- From moon, earth mag should be sunmoonmag
+
+I think the non-monotone-ness of adjustMag as function of mag comes
+from dependence of numbers on mag wanted.
+
+
+adjustMag must be:
+- monotone in mag and dist
+- In the "increase mag with dist" part, rate of increase of mag should be uniform?
+- at dist = start adjusted mag is 1
+- at end, adjusted mag is mag.
+
+For label position adjustment, need to flip the adj when we orientation changes.
+- How can we do that?
+
+Would it be all right to consider home planet for small moons?  Since
+we should not see them if we are not in local system.
+
+Do we need another adjust that will (always, strictly) increase adj. value with mag.
+As things are, at a given distance, there is a limit on how much one can magnify.
+
+If we are on/close to a planet, we want all its moons to be magnified
+about the same amount, i.e. just the sunmoon or localmoons value.
+Unless we get quite close to a moon.
+
+Doesn't that just mean that we magnify them with a close starting point?
+
+Magnification seems to speed up (distance shrinkage slows down) as it
+approaches its limit.  Is that real. And why does it happen?
+
+Why is altitude so far off when we change planets?
+
+Do we need to modulate moon mag by distance from planet.  E.g. there
+is an eff. limit on mag of Io and Europa.  It *is* pretty big, but
+other moons don't have that limitation.
+
+
+planetarium.module.min.js:26948 Phobos 7.51466645759729 1.1672098687998997   0.1553242416527824
+planetarium.module.min.js:26948 Phobos 8.414666458234914 1.2005432021568487  0.1426727022533319
+planetarium.module.min.js:26948 Phobos 9.314666457695543 1.2338765354702053  0.13246599232233458
+planetarium.module.min.js:26948 Phobos 10.314666457570809 1.2709135725026226 0.12321421906665643
+planetarium.module.min.js:26948 Phobos 11.414666457991844 1.3116543132589573 0.1149095611410194
+planetarium.module.min.js:26948 Phobos 12.614666457621306 1.356098757689678  0.10750175299881783
+planetarium.module.min.js:26948 Phobos 14.014666458283866 1.4079506095660692 0.10046265558705823
+planetarium.module.min.js:26948 Phobos 16.954666457730728 1.5168394984344715 0.08946442575063732
+planetarium.module.min.js:26948 Phobos 18.714666457665977 1.5820246836172585 0.08453395026814509
+planetarium.module.min.js:26948 Phobos 20.71466645869542 1.6560987577294601  0.07994812569305347
+planetarium.module.min.js:26948 Phobos 22.914666458302058 1.7375802391963726 0.07582830159706914
+planetarium.module.min.js:26948 Phobos 25.3146664575902 1.8264691280588963   0.07215062979868964
+planetarium.module.min.js:26948 Phobos 27.91466645788222 1.9227654243660082  0.06888011459019529
+planetarium.module.min.js:26948 Phobos 30.704666458472616 2                  0.06513667890530438
+planetarium.module.min.js:26948 Phobos 30.81466645837229 2                   0.06490415863179345
+
+
+Sept 3/21
+
+Would like labels to be about the same size when they appear.  For
+that, size needs to depend on their size, not parent size.
+
+Phobos and Deimos labels too small.
+And Uranus's moons.
+Maybe altitude of moon should be used?
+
+Moon label needs to appear sooner.
+Planet labels could start a little smaller.
+
+Does it matter that much if we change label sizes when we change planets?
+
+
+Sept 5/21
+
+Is there a way to make all moon labels the same size when they appear
+and then (immediately) start shrinking depending on planet radius?
+
+At a distance, label size should dep only on distance.  Currently it
+depends on planet size, too, because it starts at xxx * planet radius.
+
+
+Sept 6/21
+
+Let min star size go down with zoom.
+- Since I think we are scaling down BB.
+- Or maybe just scale down min.
+- But that is what is supposed to be happening.
+- Adjusts after some brightness change
+  - another place to trigger a refresh.
+  - a *star* refresh
+
+Changing planets mag is changing planet label size - shouldn't.
+- setScaleFactor is doing that, but should it happen only for zoom, not for planet mag?
+  - Because base increases with dist.  Rewrite that?  How should it work?
+Actually, I don't see why this is happening.
+
+But do use *magnified* size to decide when to show label.
+
+Should we bring back "too close" to get rid of moon labels?
+Or just make "too small" depend on parent planet or even the moon?
+
+Time to change number boxes to string box + arrows?  To make free mode more usable for toush only.
+Or maybe check if it is touch only/if there is a mouse.
+
+
+Sept 7/21
+
+Should label be visible when moon is?
+- If so, label has to be big enough - mag by planet mag.
+
+Is radiusAtLatLong using the right orientation?
+That seems ok, but needs more margin of error.
+Amalthea doesn't have radii, just diam - add radii.
+
+
+Sept 8 / 21
+
+If I were to find actual radius at a point, what would I do?
+- Find its triangle (from lat long) and compute from the model.
+
+
+Setp 9/21
+
+Use space colors except when on surface of *Earth*?
+
+Can we make moon labels appear when we zoom in on a planet?
+
+Label is off when we look at a planet.
+
+Shouldn't we show a label unless:
+- we are too close (recognizable things)
+- it is too small
+- the thing being labeled is not distinguishable from its parent. (Too close.)
+
+We should be able to calculate the middle one.
+
+
+Sept 10/21
+
+For planets, should be able to turn off labels with enough zoom.  (If disk is big enough.)
+
+updateNumberLog needs clauses to put
+
+
+Do we need to resize planets when changing them?  Since we do that on render, anyway.
+
+
+Sept 15/21
+
+Free needs to work from saved position or else update time on reload.
+
+What if we only save settings periodically or on leaving page?
+
+
+cwp: {x: -71.58817553818949, y: -28.255315500894287, z: 65.1838739278629}
+cwp: {x: -71.58817446039622, y: -28.255315588089818, z: 65.18387412809815}
+cwp: {x: -71.58817346281141, y: -28.255315610072284, z: 65.18387417778293}
+cwp: {x: -71.58817008303868, y: -28.255315474591225, z: 65.18387386112462}
+came {x: -71.58816630681535, y: -28.25531509667237, z: 65.18387298401406}
+
+{x: 99.82847953192405, y: -4.733973012914493, z: 10.921272510319216}
+
+{x: 99.83195920150148, y: -4.730208623123299, z: 10.91245925586712}
+
+{x: 99.83221345798312, y: -4.729449539550079, z: 10.910728310841195}
+
+{x: 99.83437216216987, y: -4.724752541852429, z: 10.900043040476952}
+
+x: 99.83463180361747
+y: -4.723993984234071
+z: 10.898306747197458
+
+
+Sept 20/21
+
+Could I drag on any planet/moon and change position, at least in free mode?
+Or do that in a "free travel" planetarium.
+
+
+Oct 8/21
+
+Is mouse wheel drag supposed to have been removed? Looks like it.
+
