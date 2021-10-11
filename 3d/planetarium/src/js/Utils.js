@@ -916,6 +916,7 @@ Utils.dropOldEvents = function () {
 					// console.log( 'Drop event', event.type, event.timeStamp, ts1, now, time1,
 					// 			 event.timeStamp - ts1, now - time1, ratio, ratio * ( now - time1 ),
 					// 			 ( event.timeStamp - ts1 ) - ratio * ( now - time1 ), limit );
+					time1 = now;
 					return;
 
 				}

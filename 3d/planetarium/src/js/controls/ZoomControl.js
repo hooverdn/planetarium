@@ -117,7 +117,6 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function handleMouseWheel( event ) {
 
-		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
 			let delta = event.deltaY;
@@ -125,7 +124,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			delta = delta > 0 ? Math.min( 8, delta ) : Math.max( - 8, delta );
 			var scale = getZoomScale();
-			if ( spaceTravel && isInHomePlanet( event.clientX, event.clientY ) ) {
+			if ( isInHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =
 					scope.viewer.altitude * Math.pow( scale, 2 * delta );
@@ -171,10 +170,9 @@ let ZoomControl = function ( viewer, domElement ) {
 		let ratio = zoomEnd.y / zoomStart.y;
 		zoomDelta.subVectors( zoomEnd, zoomStart );
 
-		let spaceTravel = true; //ssettings.get( 'general', 'mode' ) === 'st';
 		if ( scope.zoomCallback && ratio != 1 ) {
 
-			if ( spaceTravel && inHomePlanet ) {
+			if ( inHomePlanet ) {
 
 				let newAltitude = scope.viewer.altitude / ratio;
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
