@@ -767,7 +767,15 @@ class Viewer {
 	setCameraPosition() {
 
 		Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
+
+		this.setCameraRadius();
+
+	}
+
+	setCameraRadius() {
+
 		const homePlanet = DecoratedPlanet.homePlanet;
+
 		if ( homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
@@ -927,6 +935,14 @@ class Viewer {
 		this.longitude = Utils.degrees( sph.theta ) - 90;
 		this.latitude = 90 - Utils.degrees( sph.phi );
 		this.setCameraPosition();
+
+		// Push rotational part of localQ down to camera, because it
+		// is not represented in lat-long-alt.
+		Utils.worldQuaternionToLocal(
+			this.cameraGroup,
+			this.cameraWorldQuaternion,
+			this.camera.quaternion
+		);
 
 		// Set final camera quaternion.
 		this.camera.updateWorldMatrix( true );

@@ -35,7 +35,6 @@ import {
 	MOUSE,
 	Quaternion,
 	Raycaster,
-	Spherical,
 	Vector2,
 	Vector3,
 } from '../../../js/three.js/three.module.js';
@@ -120,9 +119,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 			touchX = event.touches[ 0 ].clientX;
 			touchY = event.touches[ 0 ].clientY;
-			startIntersections =
-				getIntersections( event.touches[ 0 ].clientX,
-								  event.touches[ 0 ].clientY );
 
 			startCoords.set(
 				event.touches[ 0 ].clientX,
@@ -196,8 +192,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 	const reportChangeST = function () {
 
-		const wq = new Quaternion();
-
 		return function ( x, y ) {
 
 			endCoords.set( x, y );
@@ -216,6 +210,19 @@ let CameraControl = function ( viewer, renderer ) {
 
 			}
 
+			inHomePlanet = endIntersections.length > 0;
+			if ( inHomePlanet && ! changeRoll ) {
+
+				getQuaternionFromIntersections();
+				viewer.rotateCameraPosition( localQ );
+
+				startCoords.copy( endCoords );
+
+				return;
+
+			}
+
+
 			Utils.screenCoordsToWorldDirection(
 				camera.camera, renderer, startCoords, startDir, startNCoords
 			);
@@ -228,17 +235,6 @@ let CameraControl = function ( viewer, renderer ) {
 			endDir.applyQuaternion( cameraParentWqInverse );
 
 			localQ.setFromUnitVectors( endDir, startDir );
-
-			inHomePlanet = endIntersections.length > 0;
-			if ( inHomePlanet && ! changeRoll ) {
-
-				getQuaternionFromIntersections();
-				viewer.rotateCameraPosition( localQ );
-
-				startCoords.copy( endCoords );
-				return;
-
-			}
 
 			if ( changeRoll ) {
 
@@ -273,6 +269,8 @@ let CameraControl = function ( viewer, renderer ) {
 			startCoords.copy( endCoords );
 
 			viewer.corotateCameraByQuaternion( localQ );
+			startIntersections = getIntersections( startCoords.x, startCoords.y );
+
 
 		};
 
@@ -333,7 +331,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	function touchend( event ) {
+	function touchend( /* event */ ) {
 
 		if ( enabled === false ) return;
 
