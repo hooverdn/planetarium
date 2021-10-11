@@ -880,7 +880,7 @@ class HtmlView {
 			Thizz.enableOptionElement( realTimeButton, ! realTime );
 			if ( osRealTimeButton ) {
 
-				osRealTimeButton.style.opacity = realTime ? 0.3 : 1.0;
+				osRealTimeButton.style.opacity = realTime ? 0.5 : 1.0;
 				osRealTimeButton.disabled = realTime;
 
 			}
