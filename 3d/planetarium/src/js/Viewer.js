@@ -939,7 +939,7 @@ class Viewer {
 		// Push rotational part of localQ down to camera, because it
 		// is not represented in lat-long-alt.
 		Utils.worldQuaternionToLocal(
-			this.cameraGroup,
+			this.camera.parent,
 			this.cameraWorldQuaternion,
 			this.camera.quaternion
 		);
