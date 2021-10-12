@@ -107,8 +107,6 @@ let CameraControl = function ( viewer, renderer ) {
 
 	}
 
-	let touchX = - 500000;
-	let touchY = - 500000;
 	function touchstart( event ) {
 
 		if ( enabled === false ) return;
@@ -116,9 +114,6 @@ let CameraControl = function ( viewer, renderer ) {
 		switch ( event.touches.length ) {
 
 		case 1:
-
-			touchX = event.touches[ 0 ].clientX;
-			touchY = event.touches[ 0 ].clientY;
 
 			startCoords.set(
 				event.touches[ 0 ].clientX,
@@ -366,18 +361,11 @@ let CameraControl = function ( viewer, renderer ) {
 
 		case 1:
 			event.preventDefault();
-			if ( Math.abs( touchX - event.touches[ 0 ].clientX ) > 20 &&
-				 Math.abs( touchY - event.touches[ 0 ].clientY ) > 20 ) {
 
-				touchX = - 500000;
-				touchY = - 500000;
+			Annotation.annotate( 'One-finger drag', 'quickfade' );
 
-				Annotation.annotate( 'One-finger drag', 'quickfade' );
-
-				if ( ! crossedBounds )
-					reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
-
-			}
+			if ( ! crossedBounds )
+				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
 
 			break;
 
