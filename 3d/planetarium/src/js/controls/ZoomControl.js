@@ -119,7 +119,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		if ( scope.zoomCallback && event.deltaY !== 0 ) {
 
-			let delta = event.deltaY;
+			let delta = - event.deltaY;
 			if ( event.deltaMode === 0 ) delta /= 18; // use font size instead of 18?
 
 			delta = delta > 0 ? Math.min( 8, delta ) : Math.max( - 8, delta );
