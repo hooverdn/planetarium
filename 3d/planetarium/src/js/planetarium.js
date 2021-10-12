@@ -980,6 +980,7 @@ function init2( window ) {
 
 	}
 
+	let singleTouch = false;
 	function onDocumentTouchStart( ev ) {
 
 		if ( jauntTimeout !== undefined ) {
@@ -998,6 +999,7 @@ function init2( window ) {
 
 		case 1:
 			ev.preventDefault();
+			singleTouch = true;
 			downX = pageX;
 			downY = pageY;
 
@@ -1031,9 +1033,11 @@ function init2( window ) {
 		case 3:
 			Annotation.annotate( 'Three-finger touch' );
 			toggleControlPanel();
+			singleTouch = false;
 			break;
 
 		default:
+			singleTouch = false;
 			break;
 
 		}
@@ -1108,17 +1112,25 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			let elapsed = Date.now() - lastTouch;
-			// Without lower bound we get spurious double touches after a pinch.
-			if ( elapsed > 50 && elapsed < 300 ) {
+			if ( singleTouch ) {
 
-				lastTouch = 0;
-				Annotation.annotate( 'Double-touch' );
-				mouseUp( ev, pageX, pageY, true );
+				let elapsed = Date.now() - lastTouch;
+				// Without lower bound we get spurious double touches after a pinch.
+				if ( elapsed < 300 ) {
+
+					lastTouch = 0;
+					Annotation.annotate( 'Double-touch' );
+					mouseUp( ev, pageX, pageY, true );
+
+				} else {
+
+					lastTouch = Date.now();
+
+				}
 
 			} else {
 
-				lastTouch = Date.now();
+				lastTouch = 0;
 
 			}
 
@@ -1128,6 +1140,8 @@ function init2( window ) {
 			break;
 
 		}
+
+		singleTouch = false;
 
 	}
 
