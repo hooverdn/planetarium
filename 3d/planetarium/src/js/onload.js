@@ -230,7 +230,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
 		warningChecked.checked = warningAccepted === 'true';
-		warningChecked.addEventListener( 'input', function () {
+		warningChecked.addEventListener( 'change', function () {
 
 			let warningAccepted = warningChecked.checked;
 			localStorage.setItem( 'warningAccepted', warningAccepted );
