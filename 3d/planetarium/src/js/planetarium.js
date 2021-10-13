@@ -549,12 +549,28 @@ function init2( window ) {
 
 	function onDocumentMouseMove( event ) {
 
-		// event.buttons !== 1 is a hack because on Fedora 32
-		// event.buttons is 1 with no buttons down except when
-		// crossing into the window.
-		if ( event.buttons !== 0 && event.buttons !== 1 ) return;
+		if ( event.buttons !== 0 ) {
 
-		showInfo( event.clientX, event.clientY );
+			if ( Math.abs( downX - event.clientX ) > 20 ||
+				 Math.abs( downY - event.clientY ) > 20 ) {
+
+				if ( msgTimeout !== undefined ) {
+
+					clearMsgTimeout();
+					let msg = document.getElementById( 'msg' );
+					if ( msg === null ) return; // nothing to do
+					msg.style.opacity = 0;
+					msg.style.display = 'none';
+
+				}
+
+			}
+
+		} else {
+
+			showInfo( event.clientX, event.clientY );
+
+		}
 
 	}
 
