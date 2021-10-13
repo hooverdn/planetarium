@@ -166,13 +166,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			history.back();
 
 		} );
-		// if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
-		// 	|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
 
-		// 	sorry.style.display = 'block';
-		// 	return;
+		if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
+			|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
 
-		// }
+			sorry.style.display = 'block';
+			return;
+
+		}
+
 		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
 			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
 
@@ -194,15 +196,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
-		let warning = document.getElementById( 'warning' );
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
-			warning.style.display = 'none';
 			document.body.style.overflow = 'hidden';
 			doOnload();
 			return;
 
 		}
+
+		let warning = document.getElementById( 'warning' );
+		warning.style.display = 'block';
 
 		let warningAccepted = localStorage.getItem( 'warningAccepted' );
 		addListenerById( 'continue', 'click', function () {
