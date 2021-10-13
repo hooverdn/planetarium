@@ -32,6 +32,11 @@ div.controls span {
     text-decoration: none;
 }
 
+div.controls a {
+	color: #99f;
+}
+
+
 div.ctrlTab {
 	display: none;
 	position: absolute;
