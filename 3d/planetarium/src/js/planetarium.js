@@ -1067,6 +1067,21 @@ function init2( window ) {
 
 			}
 
+			if ( Math.abs( downX - pageX ) > 40 ||
+				 Math.abs( downY - pageY ) > 40 ) {
+
+				if ( msgTimeout !== undefined ) {
+
+					clearMsgTimeout();
+					let msg = document.getElementById( 'msg' );
+					if ( msg === null ) return; // nothing to do
+					msg.style.opacity = 0;
+					msg.style.display = 'none';
+
+				}
+
+			}
+
 			break;
 
 		case 2:
