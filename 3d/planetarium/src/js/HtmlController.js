@@ -29,6 +29,7 @@ import { MOUSE } from '../../js/three.js/three.module.js';
 const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
+let altInterval = undefined;
 
 function getTimeUnit( ev ) {
 
@@ -590,6 +591,59 @@ class HtmlController {
 		let val = parseInt( document.getElementById( 'datetime-' + unit ).value );
 
 		API.changeTimeComponent( unit, val + ch );
+
+	}
+
+
+	static startIncrementAltitude( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let input = document.getElementById( 'altitude-number' );
+		let step = parseFloat( input.step );
+		let max = parseFloat( input.max );
+
+		altInterval = window.setInterval( () => {
+
+			let val = Math.min( API.getAltitude() * ( 1 + step ), max );
+			API.setAltitude( val );
+
+		}, 50 );
+
+	}
+
+	static stopIncrementAltitude( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		if ( altInterval !== undefined ) window.clearInterval( altInterval );
+		altInterval = undefined;
+
+	}
+
+	static startDecrementAltitude( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+
+		let input = document.getElementById( 'altitude-number' );
+		let step = parseFloat( input.step );
+		let min = parseFloat( input.min );
+
+		altInterval = window.setInterval( () => {
+
+			let val = Math.max( API.getAltitude() * ( 1 - step ), min );
+			API.setAltitude( val );
+
+		}, 50 );
+
+	}
+
+	static stopDecrementAltitude( ev ) {
+
+		HtmlController.stopIncrementAltitude( ev );
 
 	}
 

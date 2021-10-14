@@ -78,6 +78,12 @@ class API {
 
 	}
 
+	static getAltitude() {
+
+		return API.getSetting( 'location', 'altitude' );
+
+	}
+
 	static setAltitude( alt ) {
 
 		if ( viewer ) viewer.setAltitude( alt );

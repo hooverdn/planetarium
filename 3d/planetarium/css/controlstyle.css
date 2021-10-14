@@ -437,6 +437,33 @@ input[type=range]::-ms-thumb {
 	color: hsl(60, 53%, 59%);
 	text-align: center;
 }
+#os-planet input[type=button] {
+	font-size: 20px;
+	display: inline;
+	margin: auto;
+	padding: 0;
+	color: hsl(60, 53%, 59%);
+	background-color: transparent;
+	border: 0px solid hsl(60, 53%, 59%);
+	margin: 0px;
+}
+#os-planet input[type=button]:hover {
+	//background-color: hsl(120, 30%, 25%);
+	background-color: hsl(60, 30%, 25%);
+	color: hsl(60, 53%, 69%);
+	//border: 1px solid hsl(60, 53%, 69%);
+}
+
+#os-planet input[type=button]:focus {
+	color: hsl(60, 53%, 69%);
+	background-color: hsl(60, 30%, 25%);
+}
+#os-planet input[type=button]:active {
+	color: hsl(60, 53%, 69%);
+	background-color: hsl(60, 30%, 40%);
+}
+
+
 #os-floating {
 	margin: 2px 1em;
 	width: 5em;

@@ -666,6 +666,96 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
 
+		addListenerById( 'os-alt-down', 'mousedown', HC.startDecrementAltitude );
+		addListenerById( 'os-alt-down', 'touchstart', HC.startDecrementAltitude );
+		addListenerById( 'os-alt-down',
+						 'keydown', ev => {
+
+							 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+								 HC.startDecrementAltitude( ev );
+
+							 }
+
+						 } );
+
+		addListenerById( 'os-alt-down', 'mouseup',
+						 ev => {
+
+							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-down', 'mouseout',
+						 						 ev => {
+
+							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-down', 'touchend',
+						 ev => {
+
+							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-down', 'touchcancel',
+						 ev => {
+
+							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-down', 'keyup',
+						 ev => {
+
+							 if ( ev.code === 'Enter' )
+								 HC.stopDecrementAltitude( ev );
+
+						 } );
+
+		addListenerById( 'os-alt-up', 'mousedown', HC.startIncrementAltitude );
+		addListenerById( 'os-alt-up', 'touchstart', HC.startIncrementAltitude );
+		addListenerById( 'os-alt-up',
+						 'keydown', ev => {
+
+							 if ( ev.code === 'Enter' && ! ev.repeat ) {
+
+								 HC.startIncrementAltitude( ev );
+
+							 }
+
+						 } );
+
+		addListenerById( 'os-alt-up', 'mouseup',
+						 ev => {
+
+							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-up', 'mouseout',
+						 ev => {
+
+							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-up', 'touchend',
+						 ev => {
+
+							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-up', 'touchcancel',
+						 ev => {
+
+							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
+
+						 } );
+		addListenerById( 'os-alt-up', 'keyup',
+						 ev => {
+
+							 if ( ev.code === 'Enter' )
+								 HC.stopIncrementAltitude( ev );
+
+						 } );
+
 		addListenerById( 'floating', 'click', HC.cycleFloat );
 		addListenerById( 'os-floating', 'click', HC.cycleFloat );
 		addListenerById( 'os-floating', 'mouseout', blurTarget );
