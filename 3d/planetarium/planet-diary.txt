@@ -16734,3 +16734,22 @@ Oct 8/21
 
 Is mouse wheel drag supposed to have been removed? Looks like it.
 
+
+Oct 12/21
+
+To help with no control panel/touch-only.
+- Up down with planet, for altitude. x done
+- Could we approach another object, such as a moon?
+- If we pick up two fingers one at a time we get double-touch. x fixed
+
+- Make auto-adjust of planet mag and star bb Optional.
+
+- turn on warning only after initial checks. x done
+
+
+Control panel not showing at all on iOS.
+"Terser" not working at all on iOS.  What about OS X?
+- this is ok for more iPod, so probably just needs more recent iOS.
+
+- Turn off infobars during mouse drag, too. x done
+
