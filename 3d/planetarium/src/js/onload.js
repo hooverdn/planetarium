@@ -167,13 +167,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		} );
 
-		if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
-			|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
+		// Reasonably current iOS seems ok.
+		// if ( navigator.userAgent.indexOf( 'iPhone' ) >= 0
+		// 	|| navigator.userAgent.indexOf( 'iPad' ) >= 0 ) {
 
-			sorry.style.display = 'block';
-			return;
+		// 	sorry.style.display = 'block';
+		// 	return;
 
-		}
+		// }
 
 		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
 			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
