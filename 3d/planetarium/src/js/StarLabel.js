@@ -204,8 +204,18 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 
 		if ( isPlanetLabel ) {
 
-			context.fillStyle = 'black';
-			context.fillRect( 0, 0, canvas.width, canvas.height );
+			// Draw a partly transparent background, with rounded corners.
+			context.beginPath();
+			context.fillStyle = 'rgba(0, 0, 0, 0.77)';
+			let radius = Math.min( canvas.width, canvas.height ) / 4;
+			context.moveTo( 0, canvas.height / 2 );
+			context.arcTo( 0, 0, canvas.width / 2, 0, radius );
+			context.arcTo( canvas.width, 0, canvas.width, canvas.height / 2, radius );
+			context.arcTo( canvas.width, canvas.height,
+						  canvas.width / 2, canvas.height, radius );
+			context.arcTo( 0, canvas.height, 0, canvas.height / 2, radius );
+
+			context.fill();
 
 		} else {
 
@@ -260,7 +270,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 			material =
 				new MeshBasicMaterial(
 					{ map: texture,
-					  transparent: false,
+					  transparent: true,
 					  fog: false,
 					  side: FrontSide }
 				);

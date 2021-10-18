@@ -681,6 +681,9 @@ class DecoratedPlanet {
 
 		}
 
+		// Render rings after so transparent labels behind them will be
+        // rendered and will show through the rings.
+		ringMesh.renderOrder = 1;
 		ringMesh.rotation.x = Math.PI / 2;
 		ringMesh.onBeforeRender = function () {
 
