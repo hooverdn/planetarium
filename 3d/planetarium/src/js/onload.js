@@ -655,6 +655,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'free_mode_enabled', 'click',
 			() => HC.updateFreeModeEnabled()
 		);
+		addListenerById(
+			'audio_enabled', 'click',
+			() => HC.updateAudioEnabled()
+		);
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',

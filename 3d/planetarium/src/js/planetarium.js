@@ -64,7 +64,6 @@ import TitlePage from './TitlePage.js';
 import Trackball from './Trackball.js';
 import Annotation from './Annotation.js';
 
-import Utils from './Utils.js';
 import DecoratedPlanet, {
 	getPositionInSolarSystem,
 	moons,
@@ -865,6 +864,9 @@ function init2( window ) {
 			msg.innerHTML = msgHTML;
 
 		}
+
+		let toneSet = API.getToneSet();
+		if ( toneSet ) toneSet.setActive( starsNearRay );
 
 	}
 

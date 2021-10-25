@@ -425,7 +425,6 @@ class HtmlController {
 
 	static updateFreeModeEnabled() {
 
-		let osControlsState;
 		let elem = document.getElementById( 'free_mode_enabled' );
 		if ( elem.value === 'Enabled' ) {
 
@@ -439,6 +438,36 @@ class HtmlController {
 		} else {
 
 			API.setSetting( 'location', 'floatModeCt', 3 );
+
+		}
+
+	}
+
+	static updateAudioEnabled() {
+
+		let osControlsState;
+		let elem = document.getElementById( 'audio_enabled' );
+		let toneSet = API.getToneSet();
+
+		if ( elem.value === 'Disabled' ) {
+
+			// Resume ToneSet.
+			if ( toneSet ) {
+
+				toneSet.resume();
+
+			} else {
+
+				toneSet = API.createToneSet( 10 );
+
+			}
+			elem.value = 'Enabled';
+
+		} else {
+
+			// Suspend ToneSet if it exists.
+			if (toneSet ) toneSet.suspend();
+			elem.value = 'Disabled';
 
 		}
 
