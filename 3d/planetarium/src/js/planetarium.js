@@ -34,6 +34,7 @@ import {
 	Vector2,
 	Vector3,
 	WebGLRenderer,
+	WebGLRenderTarget,
 } from '../../js/three.js/three.module.js';
 import { ssettings, } from './SSettings.js';
 import HtmlView from './HtmlView.js';
@@ -138,6 +139,8 @@ function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
 
 }
 
+let pixels = new Uint8Array( 4 );
+
 function init2( window ) {
 
 	API.initTime();
@@ -157,11 +160,16 @@ function init2( window ) {
 	// Create a render and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
 	// front of stars or sun.
+
+	let canvas = document.getElementById( 'webgl-canvas' );
 	let renderer = new WebGLRenderer( {
-		canvas: document.getElementById( 'webgl-canvas' ),
+		canvas: canvas,
+		alpha: true,
 		antialias: true,
-		logarithmicDepthBuffer: true
+		logarithmicDepthBuffer: true,
+		stencil: false,
 	} );
+
 	renderer.debug.checkShaderErrors = false;
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
@@ -170,6 +178,13 @@ function init2( window ) {
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
+
+	let renderTarget = new WebGLRenderTarget(
+		window.innerWidth, window.innerHeight,
+		{ encoding: GammaEncoding }
+	);
+	//renderTarget.setSize( window.innerWidth, window.innerHeight );
+	renderer.setRenderTarget( renderTarget );
 
 	//let planetInfoGroup = new Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
@@ -453,10 +468,10 @@ function init2( window ) {
 
 	// }
 
-
 	function onWindowResize() {
 
 		let canvas = renderer.domElement;
+
 		let width = window.innerWidth;
 		let height = window.innerHeight;//canvas.clientHeight;
 		if ( controlpanelDiv.style.display !== 'none' ) {
@@ -471,6 +486,7 @@ function init2( window ) {
 			 canvas.height !== height ) {
 
 			renderer.setSize( width, height );
+			renderTarget.setSize( width, height );
 			titlePage.resize( width, height );
 			viewer.onWindowResize( width, height );
 
@@ -656,6 +672,28 @@ function init2( window ) {
 
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
+
+		let planetChord = API.getPlanetChord();
+		if ( planetChord ) {
+
+			if ( intersections.length > 0 ) {
+
+				renderer.setRenderTarget( renderTarget );
+				renderer.render( scene, viewer.camera.camera );
+				renderer.readRenderTargetPixels(
+					renderTarget, clientX, renderTarget.height - clientY, 1, 1, pixels
+				);
+				renderer.setRenderTarget( null );
+				console.log( pixels );
+				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
+
+			} else {
+
+				planetChord.setInactive( 0.3 );
+
+			}
+
+		}
 
 		let planetsNearRay =
 			ShadowStar.getPlanetsNearRay(

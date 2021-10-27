@@ -36,9 +36,11 @@ import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import { initialized, toggleControlPanel } from './planetarium.js';
-import ToneSet from './ToneSet';
+import ToneSet from './ToneSet.js';
+import Chord from './Chord.js';
 
 let toneSet = null;
+let planetChord = null;
 let devicePosition = undefined;
 let tmp = new Vector3();
 
@@ -661,6 +663,13 @@ class API {
 
 	}
 
+
+	static getPlanetChord() {
+
+		return planetChord;
+
+	}
+
 	static getToneSet() {
 
 		return toneSet;
@@ -672,6 +681,7 @@ class API {
 		// Should we signal an error if existing toneSet has wrong
 		// toneCt?
 		toneSet = toneSet || new ToneSet( toneCt );
+		planetChord = planetChord || new Chord( 3 );
 		return toneSet;
 
 	}
