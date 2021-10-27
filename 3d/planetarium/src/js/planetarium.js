@@ -683,7 +683,6 @@ function init2( window ) {
 				viewer.camera.camera.clearViewOffset();
 				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
 				renderer.setRenderTarget( null );
-				console.log( pixels );
 				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
 
 			} else {
@@ -903,7 +902,7 @@ function init2( window ) {
 		}
 
 		let toneSet = API.getToneSet();
-		if ( toneSet ) toneSet.setActive( starsNearRay );
+		if ( toneSet ) toneSet.setActive( starsNearRay, 0.3 );
 
 	}
 
@@ -913,6 +912,12 @@ function init2( window ) {
 		if ( msg === null ) return;
 		msg.style.opacity = 0.0;
 		msg.style.display = 'none';
+
+		let planetChord = API.getPlanetChord();
+		if ( planetChord ) planetChord.setInactive( 0.3 );
+
+		let toneSet = API.getToneSet();
+		if ( toneSet ) toneSet.setActive( [], 0.3 );
 
 	}
 
@@ -1178,6 +1183,12 @@ function init2( window ) {
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
 		ev.preventDefault();
+
+		let planetChord = API.getPlanetChord();
+		if ( planetChord ) planetChord.setInactive( 0.3 );
+
+		let toneSet = API.getToneSet();
+		if ( toneSet ) toneSet.setActive( [], 0.3 );
 
 		switch ( touches.length ) {
 

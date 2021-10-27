@@ -21,7 +21,7 @@ class ToneSet {
 
 	}
 
-	setActive( stars ) {
+	setActive( stars, after ) {
 
 		this._tonePool.forEach( tone => tone.active = false );
 
@@ -40,7 +40,7 @@ class ToneSet {
 				let star = tone.star;
 				if ( star ) {
 
-					tone.setInactive( 0.5 );
+					tone.setInactive( after );
 					delete starToneMap[ star.bsNo ];
 					tone.star = undefined;
 
@@ -71,8 +71,8 @@ class ToneSet {
 				let tone = tonePool[ ( toneIdx + pos ) % len ];
 				starToneMap[ star.bsNo ] = tone;
 				tone.star = star;
-				tone.setFrequency( Tone.bvToTone( star.b_v ) );
-				tone.setGain( Math.min( star.intensity * zoom, 0.2 ), 0.5 );
+				tone.setFrequency( Tone.bvToTone( star.b_v ), after );
+				tone.setGain( Math.min( star.intensity * zoom, 0.2 ), after );
 
 			}
 
