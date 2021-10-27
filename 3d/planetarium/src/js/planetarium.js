@@ -164,7 +164,6 @@ function init2( window ) {
 	let canvas = document.getElementById( 'webgl-canvas' );
 	let renderer = new WebGLRenderer( {
 		canvas: canvas,
-		alpha: true,
 		antialias: true,
 		logarithmicDepthBuffer: true,
 		stencil: false,
@@ -179,12 +178,7 @@ function init2( window ) {
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
 
-	let renderTarget = new WebGLRenderTarget(
-		window.innerWidth, window.innerHeight,
-		{ encoding: GammaEncoding }
-	);
-	//renderTarget.setSize( window.innerWidth, window.innerHeight );
-	renderer.setRenderTarget( renderTarget );
+	let renderTarget = new WebGLRenderTarget( 1, 1, { encoding: GammaEncoding } );
 
 	//let planetInfoGroup = new Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
@@ -486,7 +480,6 @@ function init2( window ) {
 			 canvas.height !== height ) {
 
 			renderer.setSize( width, height );
-			renderTarget.setSize( width, height );
 			titlePage.resize( width, height );
 			viewer.onWindowResize( width, height );
 
@@ -678,11 +671,17 @@ function init2( window ) {
 
 			if ( intersections.length > 0 ) {
 
+				viewer.camera.camera.setViewOffset(
+					canvas.width, canvas.height,
+					( clientX - window.innerWidth + canvas.width ) *
+						window.devicePixelRatio | 0,
+					clientY * window.devicePixelRatio | 0,
+					1, 1 );
+
 				renderer.setRenderTarget( renderTarget );
 				renderer.render( scene, viewer.camera.camera );
-				renderer.readRenderTargetPixels(
-					renderTarget, clientX, renderTarget.height - clientY, 1, 1, pixels
-				);
+				viewer.camera.camera.clearViewOffset();
+				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
 				renderer.setRenderTarget( null );
 				console.log( pixels );
 				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );

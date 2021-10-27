@@ -149,6 +149,12 @@ class DecoratedPlanet {
 
 	}
 
+	get isPseudoplanet() {
+
+		return !! this.planet.isPseudoplanet;
+
+	}
+
 	isInnerPlanet() {
 
 		return innerPlanets.includes( this );
@@ -682,7 +688,7 @@ class DecoratedPlanet {
 		}
 
 		// Render rings after so transparent labels behind them will be
-        // rendered and will show through the rings.
+		// rendered and will show through the rings.
 		ringMesh.renderOrder = 1;
 		ringMesh.rotation.x = Math.PI / 2;
 		ringMesh.onBeforeRender = function () {
@@ -1979,7 +1985,11 @@ DecoratedPlanet.init = function ( parent ) {
 		planets[ key ].setParent( parent );
 
 		// planetMeshes is used for raycasting.
-		planetMeshes.push( planets[ key ].mesh );
+		if ( ! planets[ key ].isPseudoplanet ) {
+
+			planetMeshes.push( planets[ key ].mesh );
+
+		}
 
 	}
 
