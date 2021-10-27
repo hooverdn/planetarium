@@ -797,6 +797,25 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
     </div>
 
+    <div id="options-span" class="accordion">
+	  <table>
+		<tr>
+		  <td><input type="button" style="width: 1em;" id="options-button" value="&plus;"></td>
+		  <td>Audio</td>
+		</tr>
+	  </table>
+	</div>
+    <div id="options" class="control">
+	  <table class="nonoption rowspaced">
+        <tr>
+		  <td>Audio &ndash; must enable each time you load the Planetarium</td>
+		  <td>
+			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
+		  </td>
+		</tr>
+	  </table>
+	</div>
+	
     <div id="options-span" class="accordion"
 		  title="Options are settings that I think you will not change often.  They are not reset by &quot;All Defaults&quot;.">
 	  <table>
@@ -836,12 +855,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td>Free Mode</td>
 		  <td>
 			&nbsp;<input type="button" id="free_mode_enabled" value="Disabled" tabindex="1">
-		  </td>
-		</tr>
-        <tr class="advanced">
-		  <td>Audio</td>
-		  <td>
-			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
 		  </td>
 		</tr>
 		<!--
