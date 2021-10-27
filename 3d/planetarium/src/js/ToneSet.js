@@ -71,10 +71,6 @@ class ToneSet {
 				let tone = tonePool[ ( toneIdx + pos ) % len ];
 				starToneMap[ star.bsNo ] = tone;
 				tone.star = star;
-				console.log(
-					pos, ( pos + toneIdx ) % len, star.getLongName(),
-					star.b_v, Tone.bvToTone( star.b_v ), star.intensity
-				);
 				tone.setFrequency( Tone.bvToTone( star.b_v ) );
 				tone.setGain( Math.min( star.intensity * zoom, 0.2 ), 0.5 );
 
