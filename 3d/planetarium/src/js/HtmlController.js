@@ -453,7 +453,7 @@ class HtmlController {
 			// Resume ToneSet.
 			if ( toneSet ) {
 
-				toneSet.resume();
+				API.resumeAudio();
 
 			} else {
 
@@ -466,7 +466,7 @@ class HtmlController {
 		} else {
 
 			// Suspend ToneSet if it exists.
-			if ( toneSet ) toneSet.suspend();
+			API.suspendAudio();
 			elem.value = 'Disabled';
 
 		}

@@ -36,6 +36,8 @@ import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import { initialized, toggleControlPanel } from './planetarium.js';
+import Tone from './Tone.js';
+import { audioCtx } from './Tone.js';
 import ToneSet from './ToneSet.js';
 import Chord from './Chord.js';
 
@@ -680,13 +682,28 @@ class API {
 
 		// Should we signal an error if existing toneSet has wrong
 		// toneCt?
+
+		if ( ! audioCtx ) Tone.createAudioContext();
 		toneSet = toneSet || new ToneSet( toneCt );
-		planetChord = planetChord || new Chord( 3 );
+		planetChord = planetChord || new Chord( 6 );
 		return toneSet;
 
 	}
 
+	static suspendAudio() {
+
+		if ( audioCtx ) audioCtx.suspend();
+
+	}
+
+	static resumeAudio() {
+
+		if ( audioCtx ) audioCtx.resume();
+
+	}
+
 }
+
 
 API.getTimezoneOffsetMins = function () {
 

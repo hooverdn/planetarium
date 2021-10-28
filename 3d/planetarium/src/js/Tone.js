@@ -34,9 +34,14 @@ let Ca = B * step;
 
 class Tone {
 
-	constructor() {
+	static createAudioContext() {
 
 		if ( ! audioCtx ) audioCtx = new AudioContext();
+		return audioCtx;
+
+	}
+
+	constructor() {
 
 		this._started = false;
 
@@ -156,4 +161,5 @@ export {
 	Bf,
 	B,
 	Ca,
+	audioCtx,
 };
