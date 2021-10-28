@@ -667,10 +667,12 @@ function init2( window ) {
 		let intersections = raycaster.intersectObjects( planetMeshes );
 
 		let planetChord = API.getPlanetChord();
+		let planetSound = false;
 		if ( planetChord ) {
 
 			if ( intersections.length > 0 ) {
 
+				planetSound = true;
 				viewer.camera.camera.setViewOffset(
 					canvas.width, canvas.height,
 					( clientX - window.innerWidth + canvas.width ) *
@@ -902,7 +904,19 @@ function init2( window ) {
 		}
 
 		let toneSet = API.getToneSet();
-		if ( toneSet ) toneSet.setActive( starsNearRay, 0.3 );
+		if ( toneSet ) {
+
+			if ( ! planetSound ) {
+
+				toneSet.setActive( starsNearRay, 0.3 );
+
+			} else {
+
+				toneSet.setActive( [], 0.3 );
+
+			}
+
+		}
 
 	}
 

@@ -960,4 +960,40 @@ Utils.reflectDirection = function () {
 
 }();
 
+
+Utils.floatRgbToHsl = function ( rr, gg, bb, hsl ) {
+
+	let c_max = Math.max( rr, gg, bb );
+	let c_min = Math.min( rr, gg, bb );
+	let delta = c_max - c_min;
+
+	hsl.lum = ( c_max + c_min ) / 2;
+
+	if ( delta === 0 ) {
+
+		hsl.hue = 0; // doesn't matter
+		hsl.sat = 0;
+
+	} else {
+
+		hsl.hue = 60 *
+			( c_max === rr ? ( ( gg - bb ) / delta ) % 6 :
+			  c_max === gg ? ( bb - rr ) / delta + 2 :
+			  ( rr - gg ) / delta + 4 );
+		if ( hsl.hue < 0 ) hsl.hue += 360;
+
+		hsl.sat = delta / ( 1 - Math.abs( 2 * hsl.lum - 1 ) );
+
+	}
+
+	return hsl;
+
+};
+
+Utils.intRgbToHsl = function ( rr, gg, bb, hsl ) {
+
+	return Utils.floatRgbToHsl( rr / 255, gg / 255, bb / 255, hsl );
+
+};
+
 export default Utils;

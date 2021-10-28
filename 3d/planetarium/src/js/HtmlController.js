@@ -445,7 +445,6 @@ class HtmlController {
 
 	static updateAudioEnabled() {
 
-		let osControlsState;
 		let elem = document.getElementById( 'audio_enabled' );
 		let toneSet = API.getToneSet();
 
@@ -461,12 +460,13 @@ class HtmlController {
 				toneSet = API.createToneSet( 10 );
 
 			}
+
 			elem.value = 'Enabled';
 
 		} else {
 
 			// Suspend ToneSet if it exists.
-			if (toneSet ) toneSet.suspend();
+			if ( toneSet ) toneSet.suspend();
 			elem.value = 'Disabled';
 
 		}
