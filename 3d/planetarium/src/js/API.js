@@ -685,7 +685,7 @@ class API {
 
 		if ( ! audioCtx ) Tone.createAudioContext();
 		toneSet = toneSet || new ToneSet( toneCt );
-		planetChord = planetChord || new Chord( 6 );
+		planetChord = planetChord || new Chord( 2 );
 		return toneSet;
 
 	}

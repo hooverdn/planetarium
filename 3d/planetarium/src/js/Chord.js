@@ -89,23 +89,20 @@ class Chord {
 
 		//this.setChord( Dminor, [ rr / 2040, gg / 2040, bb / 2040 ], after );
 		hsl = Utils.intRgbToHsl( rr, gg, bb, hsl );
-		//console.log( 'setFromRgb', rr, gg, bb, hsl );
+		console.log( 'setFromRgb', rr, gg, bb, hsl );
 		// Rollup problem if we just put RHSs into an array.
 		let f1 = C / 2 * ( 4 * ( 2 - hsl.hue / 360 ) - 3 );
-		let f2 = G / 2;
-		let f3 = 1.5 * f2;
-		let f4 = 2.5 * f2;
-		let f5 = 3.5 * f2;
-		let f6 = 4.5 * f2;
+		let f2 = Ab;
+		//let f2 = f1 / 2;
 
 		//let g1 = Math.min( hsl.sat, 2 * hsl.lum ) / 12;
-		let g1 = Math.min( hsl.sat, 4 * hsl.lum ) / 12;
-		let g2 = Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
-		let g3 = g2 / 3;
-		let g4 = g2 / 5;
-		let g5 = g2 / 7;
-		let g6 = g2 / 9;
-		this.setChord( [ f1, f2, f3, f4, f5, f6 ], [ g1, g2, g3, g4, g5, g6 ], after );
+		// Do we want total energy related to luminance?
+		let g1 = hsl.sat * ( 1 - hsl.lum ) * hsl.lum; //Math.min( hsl.sat, 4 * hsl.lum ) / 12;
+		let g2 = ( 1 - g1 ) * ( hsl.lum * 0.6 ) / 1.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+		g1;
+		g2 *= 1.5;
+		this.setChord( [ f1, f2 ], [ g1, g2 ], after );
+		console.log( f1, f2, g1, g2 );
 
 	}
 
