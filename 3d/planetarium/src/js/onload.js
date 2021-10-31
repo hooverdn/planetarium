@@ -297,6 +297,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		enableExpandButton( 'planets-button', 'planets' );
 		enableExpandButton( 'stars-button', 'stars' );
 		enableExpandButton( 'information-button', 'information' );
+		enableExpandButton( 'audio-button', 'options' );
 		enableExpandButton( 'options-button', 'options' );
 
 		addListenerById(
