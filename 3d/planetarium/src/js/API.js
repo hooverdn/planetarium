@@ -42,9 +42,11 @@ import ToneSet from './ToneSet.js';
 import Chord from './Chord.js';
 
 let toneSet = null;
+let sunTone = null;
 let planetChord = null;
 let devicePosition = undefined;
 let tmp = new Vector3();
+let audioActive = false;
 
 class API {
 
@@ -665,16 +667,21 @@ class API {
 
 	}
 
+	static getSunTone() {
+
+		return audioActive ? sunTone : null;
+
+	}
 
 	static getPlanetChord() {
 
-		return planetChord;
+		return audioActive ? planetChord : null;
 
 	}
 
 	static getToneSet() {
 
-		return toneSet;
+		return audioActive ? toneSet : undefined;
 
 	}
 
@@ -683,7 +690,15 @@ class API {
 		// Should we signal an error if existing toneSet has wrong
 		// toneCt?
 
-		if ( ! audioCtx ) Tone.createAudioContext();
+		if ( ! audioCtx ) {
+
+			Tone.createAudioContext();
+			audioActive = true;
+
+		}
+
+		sunTone = sunTone || new Tone();
+		sunTone.start();
 		toneSet = toneSet || new ToneSet( toneCt );
 		planetChord = planetChord || new Chord( 2 );
 		return toneSet;
@@ -692,13 +707,23 @@ class API {
 
 	static suspendAudio() {
 
-		if ( audioCtx ) audioCtx.suspend();
+		if ( audioCtx ) {
+
+			audioActive = false;
+			audioCtx.suspend();
+
+		}
 
 	}
 
 	static resumeAudio() {
 
-		if ( audioCtx ) audioCtx.resume();
+		if ( audioCtx ) {
+
+			audioActive = true;
+			audioCtx.resume();
+
+		}
 
 	}
 

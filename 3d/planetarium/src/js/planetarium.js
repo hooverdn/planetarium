@@ -42,6 +42,7 @@ import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import DirectionText from './DirectionText.js';
+import Tone from './Tone.js';
 import Script from './Script.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -672,24 +673,36 @@ function init2( window ) {
 
 			if ( intersections.length > 0 ) {
 
-				planetSound = true;
-				viewer.camera.camera.setViewOffset(
-					canvas.width, canvas.height,
-					( clientX - window.innerWidth + canvas.width ) *
-						window.devicePixelRatio | 0,
-					clientY * window.devicePixelRatio | 0,
-					1, 1 );
+				if ( intersections[ 0 ].object.planet === planets.sun ) {
 
-				renderer.setRenderTarget( renderTarget );
-				renderer.render( scene, viewer.camera.camera );
-				viewer.camera.camera.clearViewOffset();
-				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
-				renderer.setRenderTarget( null );
-				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
+					// Treat Sun as a star
+					let tone = API.getSunTone();
+					tone.setFrequency( Tone.bvToTone( 0.656 ), 0.3 );
+					tone.setGain( 0.45, 0.3 );
+
+				} else {
+
+					planetSound = true;
+					viewer.camera.camera.setViewOffset(
+						canvas.width, canvas.height,
+						( clientX - window.innerWidth + canvas.width ) *
+							window.devicePixelRatio | 0,
+						clientY * window.devicePixelRatio | 0,
+						1, 1 );
+
+					renderer.setRenderTarget( renderTarget );
+					renderer.render( scene, viewer.camera.camera );
+					viewer.camera.camera.clearViewOffset();
+					renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
+					renderer.setRenderTarget( null );
+					planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
+
+				}
 
 			} else {
 
 				planetChord.setInactive( 0.3 );
+				API.getSunTone().setInactive( 0.3 );
 
 			}
 
