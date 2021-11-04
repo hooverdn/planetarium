@@ -867,16 +867,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </table>
 	</div>
 </td>
-<td style="padding: 0px; margin: 0px; width: auto; height: 100%;">
+<td style="padding: 0px; margin: 0px; width: auto; height: 100%; display: flex; justify-content: center; align-items: center;">
+  <div id="crosshairs" style="width: auto; height: auto; font-family: arial; font-size: 48px; color: #777; position: absolute; z-index: 500; display: none;">&#xFF0B;</div>
   <div id="os-time" class="onscreen_controls top_right">
 
 	<table>
 	  <tr>
 		<td id="os-planet">
-		  <span id="os-planet-span"></span>
 		  <input type="button" id="os-alt-down"
 				 value="&#x25bc;" tabindex="1"
 				 title="Reduce altitude.">
+		  <span id="os-planet-span"></span>
 		  <input type="button" id="os-alt-up"
 				 value="&#x25b2;" tabindex="1"
 				 title="Increase altitude.">

@@ -105,6 +105,9 @@ let CameraControl = function ( viewer, renderer ) {
 		inHomePlanet = undefined;
 		mouseMoved = false;
 
+		let crosshairs = document.getElementById( 'crosshairs' );
+		if ( crosshairs ) crosshairs.style.display = 'block'
+
 	}
 
 	function touchstart( event ) {
@@ -128,6 +131,9 @@ let CameraControl = function ( viewer, renderer ) {
 			domElement.removeEventListener( 'keydown', key, true );
 			crossedBounds = false;
 			inHomePlanet = undefined;
+
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'block'
 
 			break;
 
@@ -324,6 +330,9 @@ let CameraControl = function ( viewer, renderer ) {
 
 		}
 
+		let crosshairs = document.getElementById( 'crosshairs' );
+		if ( crosshairs ) crosshairs.style.display = 'none'
+
 	}
 
 	function touchend( /* event */ ) {
@@ -334,6 +343,9 @@ let CameraControl = function ( viewer, renderer ) {
 		domElement.removeEventListener( 'touchend', touchend, { passive: false } );
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
 		domElement.addEventListener( 'keydown', key, true );
+
+		let crosshairs = document.getElementById( 'crosshairs' );
+		if ( crosshairs ) crosshairs.style.display = 'none'
 
 	}
 
