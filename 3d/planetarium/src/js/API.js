@@ -38,10 +38,10 @@ import { planets, moons } from './DecoratedPlanet.js';
 import { initialized, toggleControlPanel } from './planetarium.js';
 import Tone from './Tone.js';
 import { audioCtx } from './Tone.js';
-import ToneSet from './ToneSet.js';
+import ChordSet from './ChordSet.js';
 import Chord from './Chord.js';
 
-let toneSet = null;
+let chordSet = null;
 let sunTone = null;
 let planetChord = null;
 let devicePosition = undefined;
@@ -679,16 +679,16 @@ class API {
 
 	}
 
-	static getToneSet() {
+	static getChordSet() {
 
-		return audioActive ? toneSet : undefined;
+		return audioActive ? chordSet : undefined;
 
 	}
 
-	static createToneSet( toneCt ) {
+	static createChordSet( chordCt ) {
 
-		// Should we signal an error if existing toneSet has wrong
-		// toneCt?
+		// Should we signal an error if existing chordSet has wrong
+		// chordCt?
 
 		if ( ! audioCtx ) {
 
@@ -699,9 +699,9 @@ class API {
 
 		sunTone = sunTone || new Tone();
 		sunTone.start();
-		toneSet = toneSet || new ToneSet( toneCt );
+		chordSet = chordSet || new ChordSet( chordCt );
 		planetChord = planetChord || new Chord( 2 );
-		return toneSet;
+		return chordSet;
 
 	}
 

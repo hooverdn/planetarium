@@ -57,6 +57,21 @@ class Chord {
 
 	}
 
+	isActive() {
+
+		let active = false;
+		let len = this._tones.length;
+
+		for ( let idx = 0; idx < len && ! active; idx ++ ) {
+
+			active = this._tones[ idx ].isActive();
+
+		}
+
+		return active;
+
+	}
+
 	setInactive( after ) {
 
 		this._tones.forEach( t => t.setInactive( after ) );
@@ -85,7 +100,7 @@ class Chord {
 
 	}
 
-	setFromRGB( rr, gg, bb, after ) {
+	setFromRGB( rr, gg, bb, after, gain ) {
 
 		//this.setChord( Dminor, [ rr / 2040, gg / 2040, bb / 2040 ], after );
 		hsl = Utils.intRgbToHsl( rr, gg, bb, hsl );
@@ -101,6 +116,15 @@ class Chord {
 		let g2 = ( 1 - g1 ) * ( hsl.lum * 0.6 ); //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 		g1 *= 1.15 * Math.sqrt( C / f1 );
 		g2 *= 1.2 * Math.sqrt( C / f2 ); //1.35; //Math.sqrt( C / f2 );
+
+		if ( gain ) {
+
+			let ff = gain / ( g1 + g2 );
+			g1 *= ff;
+			g2 *= ff;
+
+		}
+
 		this.setChord( [ f1, f2 ], [ g1, g2 ], after );
 		//console.log( hsl, f1, f2, g1, g2 );
 

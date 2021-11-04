@@ -673,7 +673,7 @@ function init2( window ) {
 
 			if ( intersections.length > 0 ) {
 
-				if ( intersections[ 0 ].object.planet === planets.sun ) {
+				if ( false /* intersections[ 0 ].object.planet === planets.sun */ ) {
 
 					// Treat Sun as a star
 					let tone = API.getSunTone();
@@ -702,7 +702,7 @@ function init2( window ) {
 			} else {
 
 				planetChord.setInactive( 0.3 );
-				API.getSunTone().setInactive( 0.3 );
+				//API.getSunTone().setInactive( 0.3 );
 
 			}
 
@@ -916,16 +916,16 @@ function init2( window ) {
 
 		}
 
-		let toneSet = API.getToneSet();
-		if ( toneSet ) {
+		let chordSet = API.getChordSet();
+		if ( chordSet ) {
 
 			if ( ! planetSound ) {
 
-				toneSet.setActive( starsNearRay, 0.3 );
+				chordSet.setActive( starsNearRay, 0.3 );
 
 			} else {
 
-				toneSet.setActive( [], 0.3 );
+				chordSet.setActive( [], 0.3 );
 
 			}
 
@@ -943,8 +943,8 @@ function init2( window ) {
 		let planetChord = API.getPlanetChord();
 		if ( planetChord ) planetChord.setInactive( 0.3 );
 
-		let toneSet = API.getToneSet();
-		if ( toneSet ) toneSet.setActive( [], 0.3 );
+		let chordSet = API.getChordSet();
+		if ( chordSet ) chordSet.setActive( [], 0.3 );
 
 	}
 
@@ -1214,8 +1214,8 @@ function init2( window ) {
 		let planetChord = API.getPlanetChord();
 		if ( planetChord ) planetChord.setInactive( 0.3 );
 
-		let toneSet = API.getToneSet();
-		if ( toneSet ) toneSet.setActive( [], 0.3 );
+		let chordSet = API.getChordSet();
+		if ( chordSet ) chordSet.setActive( [], 0.3 );
 
 		switch ( touches.length ) {
 

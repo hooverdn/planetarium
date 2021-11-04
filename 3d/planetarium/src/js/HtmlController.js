@@ -446,26 +446,30 @@ class HtmlController {
 	static updateAudioEnabled() {
 
 		let elem = document.getElementById( 'audio_enabled' );
-		let toneSet = API.getToneSet();
+		let chordSet = API.getChordSet();
 
 		if ( elem.value === 'Disabled' ) {
 
-			// Resume ToneSet.
-			if ( toneSet ) {
+			// Resume ChordSet.
+			if ( chordSet ) {
 
 				API.resumeAudio();
 
 			} else {
 
-				toneSet = API.createToneSet( 10 );
+				chordSet = API.createChordSet( 10 );
 
 			}
 
-			elem.value = 'Enabled';
+			elem.value = 'Pointer';
+
+		} else if ( elem.value === 'Pointer' ) {
+
+			elem.value = 'Center';
 
 		} else {
 
-			// Suspend ToneSet if it exists.
+			// Suspend ChordSet if it exists.
 			API.suspendAudio();
 			elem.value = 'Disabled';
 
