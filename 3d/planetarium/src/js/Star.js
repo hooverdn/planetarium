@@ -434,7 +434,7 @@ Star.wellKnownStarNames = {
 		alpha: 'Canopus',
 	},
 	Cen: {
-		'alpha^1': 'Rigil Kentaurus',
+		'alpha^1': 'Rigil Kntrus',
 	},
 	Cet: {
 		omicron: 'Mira',
