@@ -30,6 +30,7 @@ import {
 } from '../../js/three.js/three.module.js';
 import { constellations, allStars } from './datalib.js';
 import { ssettings, } from './SSettings.js';
+import { distance } from './Star.js';
 import DecoratedStar from './DecoratedStar.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import ConstellationLabel from './ConstellationLabel.js';
@@ -422,6 +423,7 @@ LabeledStar.prototype.setLabelPosition = function () {
 LabeledStar.getStarsNearRay = function () {
 
 	const pos = new Vector3();
+	const distSq = distance * distance;
 
 	return function ( ray, tol, starsNearRay ) {
 
@@ -430,11 +432,15 @@ LabeledStar.getStarsNearRay = function () {
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
-			if ( star.getPosition && //star.getBrightness() > .01 &&
-				ray.distanceSqToPoint( star.getPosition( pos ) )
-					< star.getRadius() + tol ) {
+			if ( star.getPosition ) { // && star.getBrightness() > .01 &&
 
-				starsNearRay.push( star );
+				star.getPosition( pos );
+				if ( ( ray.distanceSqToPoint( pos ) - Math.pow( star.getRadius(), 2 ) ) / distSq
+					 < tol * tol ) {
+
+					starsNearRay.push( star );
+
+				}
 
 			}
 

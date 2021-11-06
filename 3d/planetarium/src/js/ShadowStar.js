@@ -468,7 +468,7 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 };
 
-// Make tol relative (somehow) and use real planets?
+// Tol relative (an angle) and using real planet.
 ShadowStar.getPlanetsNearRay = function () {
 
 	const tmp = new Vector3();
@@ -476,31 +476,37 @@ ShadowStar.getPlanetsNearRay = function () {
 	return function ( ray, tol, planetsNearRay ) {
 
 		planetsNearRay = planetsNearRay || [];
-		let shadowMap = ShadowStar.shadowMap;
 
 		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
 
 			let planetName = planetPriority[ idx ];
-			let shadow = shadowMap[ planetName ];
+			let planet = planets[ planetName ];
 
-			if ( ray.distanceSqToPoint( shadow.planet.getWorldPosition( tmp ) ) <
-				 tol * tmp.distanceToSquared( ray.origin ) ) {
+			planet.getWorldPosition( tmp );
+			let sinRayAngle =
+				ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
+			if ( sinRayAngle < tol ) {
 
-				planetsNearRay.push( shadow.planet );
+				planet.sinRayAngle = sinRayAngle;
+				planetsNearRay.push( planet );
 
 			}
 
-			// Don't show all the moons when the planet is just a dot.
+			// Shouldn't show the moons when the planet is just a dot?
 			if ( planetsNearRay.length === 0 ) {
 
-				let moons = moonPriority[ shadow.planet.getName() ] || [];
-				for ( let idx = 0; idx < moons.length; idx ++ ) {
+				let moonNames = moonPriority[ planet.getName() ] || [];
+				for ( let idx = 0; idx < moonNames.length; idx ++ ) {
 
-					let moonShadow = shadowMap[ moons[ idx ] ];
-					if ( ray.distanceSqToPoint( moonShadow.planet.getWorldPosition( tmp ) ) <
-						 tol * tmp.distanceToSquared( ray.origin ) ) {
+					let moonName = moonNames[ idx ];
+					let moon = moons[ moonName ] || planets[ moonName ]; // for Moon
+					moon.getWorldPosition( tmp );
+					let sinRayAngle =
+						ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
+					if ( sinRayAngle < tol ) {
 
-						planetsNearRay.push( moonShadow.planet );
+						moon.sinRayAngle = sinRayAngle;
+						planetsNearRay.push( moon );
 
 					}
 

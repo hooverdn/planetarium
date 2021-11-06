@@ -42,11 +42,14 @@ import ChordSet from './ChordSet.js';
 import Chord from './Chord.js';
 
 let chordSet = null;
-let sunTone = null;
 let planetChord = null;
 let devicePosition = undefined;
 let tmp = new Vector3();
-let audioActive = false;
+
+const DISABLED = 0;
+const POINTER = 1;
+const CENTER = 2;
+let audioState = DISABLED;
 
 class API {
 
@@ -667,21 +670,39 @@ class API {
 
 	}
 
-	static getSunTone() {
+	static getPointerPlanetChord() {
 
-		return audioActive ? sunTone : null;
+		return audioState === POINTER ? planetChord : null;
+
+	}
+
+	static getCenterPlanetChord() {
+
+		return audioState === CENTER ? planetChord : null;
 
 	}
 
 	static getPlanetChord() {
 
-		return audioActive ? planetChord : null;
+		return audioState === DISABLED ? null : planetChord;
 
 	}
 
-	static getChordSet() {
+	static getPointerChordSet() {
 
-		return audioActive ? chordSet : undefined;
+		return ( audioState === POINTER ) ? chordSet : undefined;
+
+	}
+
+	static getCenterChordSet() {
+
+		return ( audioState === CENTER ) ? chordSet : undefined;
+
+	}
+
+	static getChordSet( force ) {
+
+		return ( audioState !== DISABLED ) || force ? chordSet : undefined;
 
 	}
 
@@ -693,37 +714,32 @@ class API {
 		if ( ! audioCtx ) {
 
 			Tone.createAudioContext();
-			audioActive = true;
+			audioState = DISABLED;
+			audioCtx.suspend();
 
 		}
 
-		sunTone = sunTone || new Tone();
-		sunTone.start();
 		chordSet = chordSet || new ChordSet( chordCt );
 		planetChord = planetChord || new Chord( 2 );
 		return chordSet;
 
 	}
 
-	static suspendAudio() {
+	static cycleAudio() {
 
-		if ( audioCtx ) {
+		audioState = ( audioState + 1 ) % 3;
 
-			audioActive = false;
+		if ( audioState === DISABLED ) {
+
 			audioCtx.suspend();
 
-		}
+		} else if ( audioState === POINTER ) {
 
-	}
-
-	static resumeAudio() {
-
-		if ( audioCtx ) {
-
-			audioActive = true;
 			audioCtx.resume();
 
 		}
+
+		return audioState;
 
 	}
 
