@@ -659,9 +659,8 @@ function init2( window ) {
 
 				viewer.camera.camera.setViewOffset(
 					canvas.width, canvas.height,
-					( clientX - window.innerWidth + canvas.width ) *
-						window.devicePixelRatio | 0,
-					clientY * window.devicePixelRatio | 0,
+					( clientX - window.innerWidth + canvas.width ) || 0,
+					clientY || 0,
 					1, 1 );
 
 				renderer.setRenderTarget( renderTarget );
