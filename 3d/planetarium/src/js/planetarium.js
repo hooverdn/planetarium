@@ -294,6 +294,7 @@ function init2( window ) {
 		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
+		webglDiv.addEventListener( 'mouseover', onDocumentMouseOver, options1 );
 		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
@@ -701,14 +702,15 @@ function init2( window ) {
 
 	function playCenterSounds() {
 
+		let planetChord = API.getCenterPlanetChord();
+		if ( ! planetChord ) return;
+
 		mouse.x = 0;
 		mouse.y = 0;
 
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 		let planetSound = intersections.length > 0;
-
-		let planetChord = API.getCenterPlanetChord();
 
 		let canvas = renderer.domElement;
 		let rect = canvas.getBoundingClientRect();
@@ -717,8 +719,9 @@ function init2( window ) {
 
 		playPlanetSounds( planetChord, intersections, clientX, clientY );
 
+		// 5 degree tolerance for stars.
 		let starsNearRay =
-			LabeledStar.getStarsNearRay( raycaster.ray, tolerance / viewer.getZoom() );
+			LabeledStar.getStarsNearRay( raycaster.ray, 10 * tolerance / viewer.getZoom() );
 
 		let chordSet = API.getCenterChordSet();
 
@@ -969,11 +972,13 @@ function init2( window ) {
 		msg.style.opacity = 0.0;
 		msg.style.display = 'none';
 
-		let planetChord = API.getPlanetChord();
-		if ( planetChord ) planetChord.setInactive( 0.3 );
+		API.setAudioActive( false );
 
-		let chordSet = API.getChordSet();
-		if ( chordSet ) chordSet.setActive( [], 0.3 );
+	}
+
+	function onDocumentMouseOver() {
+
+		API.setAudioActive( true );
 
 	}
 

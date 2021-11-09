@@ -50,6 +50,7 @@ const DISABLED = 0;
 const POINTER = 1;
 const CENTER = 2;
 let audioState = DISABLED;
+let audioActive = false;
 
 class API {
 
@@ -672,31 +673,43 @@ class API {
 
 	static getPointerPlanetChord() {
 
-		return audioState === POINTER ? planetChord : null;
+		return audioActive && audioState === POINTER ? planetChord : null;
 
 	}
 
 	static getCenterPlanetChord() {
 
-		return audioState === CENTER ? planetChord : null;
+		return audioActive && audioState === CENTER ? planetChord : null;
 
 	}
 
 	static getPlanetChord() {
 
-		return audioState === DISABLED ? null : planetChord;
+		return audioActive && audioState === DISABLED ? null : planetChord;
 
 	}
 
 	static getPointerChordSet() {
 
-		return ( audioState === POINTER ) ? chordSet : undefined;
+		return audioActive && audioState === POINTER ? chordSet : undefined;
 
 	}
 
 	static getCenterChordSet() {
 
-		return ( audioState === CENTER ) ? chordSet : undefined;
+		return audioActive && audioState === CENTER ? chordSet : undefined;
+
+	}
+
+	static setAudioActive( active ) {
+
+		audioActive = active;
+		if ( ! active ) {
+
+			if ( planetChord ) planetChord.setInactive( 0.3 );
+			if ( chordSet ) chordSet.setActive( [], 0.3 );
+
+		}
 
 	}
 
@@ -728,6 +741,7 @@ class API {
 	static cycleAudio() {
 
 		audioState = ( audioState + 1 ) % 3;
+		chordSet.setActive( [], 0.3 );
 
 		if ( audioState === DISABLED ) {
 
