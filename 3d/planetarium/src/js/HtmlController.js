@@ -453,7 +453,7 @@ class HtmlController {
 			// Resume ChordSet.
 			if ( ! chordSet ) {
 
-				chordSet = API.createChordSet( 10 );
+				chordSet = API.createChordSet( 40 );
 
 			}
 

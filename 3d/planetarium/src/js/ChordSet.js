@@ -63,7 +63,7 @@ class ChordSet {
 			if ( star.b_v === undefined ) return;
 
 			while ( chordIdx < chordPool.length &&
-					chordPool[ ( chordIdx + pos ) % len ].isActive() )
+					chordPool[ ( chordIdx + pos ) % len ].active )
 				chordIdx ++;
 
 			if ( chordIdx < chordPool.length ) {
@@ -72,8 +72,12 @@ class ChordSet {
 				starChordMap[ star.bsNo ] = chord;
 				chord.star = star;
 				let color = star.mesh.material.color;
-				chord.setFromRGB( color.r, color.g, color.b, after, Math.min( star.intensity * zoom, 0.2 ) );
-				//chord.setGain( Math.min( star.intensity * zoom, 0.2 ), after );
+				chord.setFromRGB( color.r, color.g, color.b, after, Math.min( star.intensity * zoom, 0.3 ) );
+
+			} else {
+
+				// For debugging.
+				console.log( 'failed', star.getLongName() );
 
 			}
 
