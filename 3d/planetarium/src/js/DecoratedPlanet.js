@@ -124,6 +124,8 @@ class DecoratedPlanet {
 		this.posGroup.name = this.name + '_position_group';
 		this.posGroup.add( this.group );
 
+		this.worldPosition = new Vector3();
+
 		this.spherical = new Spherical();
 
 		this.orbitQPole = new Quaternion();
@@ -161,10 +163,16 @@ class DecoratedPlanet {
 
 	}
 
-	getWorldPosition( vector ) {
+	computeWorldPosition() {
 
 		this.group.updateWorldMatrix( true );
-		return this.group.getWorldPosition( vector );
+		return this.group.getWorldPosition( this.worldPosition );
+
+	}
+
+	getWorldPosition( vector ) {
+
+		return vector.copy( this.worldPosition );
 
 	}
 
@@ -382,6 +390,15 @@ class DecoratedPlanet {
 
 	}
 
+	/**
+	 *  Return apparent radius of this planet as seen from world position fromPos.
+	 */
+	getApparentRadius( fromPos ) {
+
+		return this.radius * this.mag / this.worldPosition.distanceTo( fromPos );
+
+	}
+
 	updatePositionAndRotation( unixtime ) {
 
 		// rotation
@@ -536,8 +553,8 @@ class DecoratedPlanet {
 	 */
 	distance() {
 
-		this.posGroup.position.distanceTo(
-			DecoratedPlanet.homePlanet.posGroup.position );
+		this.worldPosition.distanceTo(
+			DecoratedPlanet.homePlanet.worldPosition );
 
 	}
 
@@ -1742,6 +1759,8 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 		}
 
+		this.computeWorldPosition();
+
 	};
 
 }();
@@ -1893,6 +1912,22 @@ DecoratedPlanet.prototype.radiusAtWorldPosition = function () {
 			Math.cos( sph.phi ) * this.polarRadius
 		);
 		return tmp.length();
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.getProportionIlluminated = function () {
+
+	let sunDir = new Vector3();
+	let fromDir = new Vector3();
+	return function ( fromPos, sunPos ) {
+
+		fromDir.subVectors( fromPos, this.worldPosition ).normalize();
+		planets.sun.getWorldPosition( sunDir );
+		sunDir.subVectors( sunPos, this.worldPosition ).normalize();
+
+		return ( 1 + sunDir.dot( fromDir ) ) / 2;
 
 	};
 

@@ -116,6 +116,12 @@ class DecoratedStar extends Star {
 
 	}
 
+	getApparentRadius() {
+
+		return this.radius / distance;
+
+	}
+
 	getBrightness() {
 
 		let radius =
