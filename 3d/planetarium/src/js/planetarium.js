@@ -95,6 +95,8 @@ let webglDiv = document ? document.getElementById( 'WebGL-output' ) : null;
 let controlpanelDiv = document ? document.getElementById( 'controls' ) : null;
 let osTimeDiv = document ? document.getElementById( 'os-time' ) : null;
 let ctrlTab = document ? document.getElementById( 'ctrlTab' ) : null;
+let mainTable = document ? document.getElementById( 'main-table' ) : null;
+
 
 const pos = new Vector3();
 let isApple;
@@ -294,8 +296,8 @@ function init2( window ) {
 		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
-		webglDiv.addEventListener( 'mouseover', onDocumentMouseOver, options1 );
-		webglDiv.addEventListener( 'mouseout', onDocumentMouseOut, options1 );
+		mainTable.addEventListener( 'mouseenter', onDocumentMouseOver, options1 );
+		mainTable.addEventListener( 'mouseleave', onDocumentMouseOut, options1 );
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
 	}
@@ -671,6 +673,8 @@ function init2( window ) {
 				renderer.setRenderTarget( null );
 				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
 
+				planetChord.setPosition( intersections[ 0 ].point );
+
 			} else {
 
 				planetChord.setInactive( 0.3 );
@@ -688,17 +692,18 @@ function init2( window ) {
 
 			if ( ! planetSound ) {
 
-				chordSet.setActive( starsNearRay, 0.3 );
+				chordSet.setActive( starsNearRay, 0.6 );
 
 			} else {
 
-				chordSet.setActive( [], 0.3 );
+				chordSet.setActive( [], 0.6 );
 
 			}
 
 		}
 
 	}
+
 
 	function playCenterSounds() {
 
@@ -717,6 +722,7 @@ function init2( window ) {
 		let clientX = 0.5 * rect.width + rect.left;
 		let clientY = 0.5 * rect.height + rect.top;
 
+		API.setupAudioListener( viewer.cameraWorldPosition, viewer.cameraWorldQuaternion );
 		playPlanetSounds( planetChord, intersections, clientX, clientY );
 
 		// 5 degree tolerance for stars.
@@ -747,6 +753,8 @@ function init2( window ) {
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
 		let intersections = raycaster.intersectObjects( planetMeshes );
 		let planetSound = intersections.length > 0;
+
+		API.setupAudioListener( viewer.cameraWorldPosition, viewer.cameraWorldQuaternion );
 
 		let planetChord = API.getPointerPlanetChord();
 		playPlanetSounds( planetChord, intersections, clientX, clientY );

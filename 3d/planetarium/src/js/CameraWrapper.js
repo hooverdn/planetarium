@@ -92,6 +92,18 @@ class CameraWrapper extends Group {
 
 	}
 
+	getWorldPosition( wPos ) {
+
+		this._camera.getWorldPosition( wPos );
+
+	}
+
+	getWorldQuaternion( wQ ) {
+
+		this._camera.getWorldQuaternion( wQ );
+
+	}
+
 }
 
 export default CameraWrapper;

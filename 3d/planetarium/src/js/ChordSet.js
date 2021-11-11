@@ -1,5 +1,6 @@
 import Chord from './Chord.js';
 import { ssettings, } from './SSettings.js';
+import { distance, unit } from './StarBase.js';
 
 class ChordSet {
 
@@ -23,6 +24,8 @@ class ChordSet {
 
 	setActive( stars, after ) {
 
+		// First, sort out which chords have
+		// stars that are still in the active list.
 		this._chordPool.forEach( chord => chord.active = false );
 
 		let starChordMap = this._starChordMap;
@@ -71,17 +74,33 @@ class ChordSet {
 				let chord = chordPool[ ( chordIdx + pos ) % len ];
 				starChordMap[ star.bsNo ] = chord;
 				chord.star = star;
-				let color = star.mesh.material.color;
-				chord.setFromRGB( color.r, color.g, color.b, after, Math.min( star.intensity * zoom, 0.3 ) );
+				chord.setPosition( star.mesh.position );
 
 			} else {
 
 				// For debugging.
-				console.log( 'failed', star.getLongName() );
+				console.log( 'Failed to find chord', star.getLongName() );
 
 			}
 
 			pos = ( chordIdx + pos + 1 ) % len;
+
+		} );
+
+		this._chordPool.forEach( chord => {
+
+			if ( chord.star ) {
+
+				let star = chord.star;
+				let color = star.mesh.material.color;
+				chord.setFromRGB( color.r, color.g, color.b, after,
+								  Math.min( star.intensity * zoom, 0.3 ) * distance ) * star.relDist;
+
+			} else {
+
+				chord.setInactive( 0.3 );
+
+			}
 
 		} );
 

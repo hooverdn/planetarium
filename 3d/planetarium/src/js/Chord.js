@@ -23,6 +23,7 @@ import Tone,
 	Bf,
 	B,
 	Ca,
+	audioCtx,
 } from './Tone.js';
 import Utils from './Utils.js';
 
@@ -35,13 +36,19 @@ class Chord {
 
 	constructor( toneCt ) {
 
+		let audioContext = Tone.createAudioContext();
+		this.panner = new PannerNode( audioContext );
+		this.panner.connect( audioContext.destination );
+
 		this._tones = [];
 		for ( let idx = 0; idx < toneCt; idx ++ ) {
 
-			this._tones[ idx ] = new Tone();
+			this._tones[ idx ] = new Tone( this.panner );
 			this._tones[ idx ].start();
 
 		}
+
+		this.gainBoost = 1;
 
 	}
 
@@ -100,6 +107,14 @@ class Chord {
 
 	}
 
+	setPosition( pos ) {
+
+		this.panner.positionX.linearRampToValueAtTime( pos.x, audioCtx.currentTime + 0.3 );
+		this.panner.positionY.linearRampToValueAtTime( pos.y, audioCtx.currentTime + 0.3 );
+		this.panner.positionZ.linearRampToValueAtTime( pos.z, audioCtx.currentTime + 0.3 );
+
+	}
+
 	setFromRGB( rr, gg, bb, after, gain ) {
 
 		//this.setChord( Dminor, [ rr / 2040, gg / 2040, bb / 2040 ], after );
@@ -115,13 +130,13 @@ class Chord {
 		let g1 = hsl.sat * ( 1 - hsl.lum ) * hsl.lum * 0.5; //Math.min( hsl.sat, 4 * hsl.lum ) / 12;
 		let g2 = ( 1 - g1 ) * ( hsl.lum * 0.6 ); //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 		g1 *= 1.15 * Math.sqrt( C / f1 );
-		g2 *= 1.2 * Math.sqrt( C / f2 ); //1.35; //Math.sqrt( C / f2 );
+		g2 *= 1.5 * Math.sqrt( C / f2 ); //1.35; //Math.sqrt( C / f2 );
 
 		if ( gain ) {
 
 			let ff = gain / ( g1 + g2 );
-			g1 *= ff;
-			g2 *= ff;
+			g1 *= ff * this.gainBoost;
+			g2 *= ff * this.gainBoost;
 
 		}
 

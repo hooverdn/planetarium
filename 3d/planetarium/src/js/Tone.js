@@ -41,7 +41,9 @@ class Tone {
 
 	}
 
-	constructor() {
+	constructor( destination ) {
+
+		destination = destination || audioCtx.destination;
 
 		this._started = false;
 
@@ -50,7 +52,9 @@ class Tone {
 		this._gainNode.gain.value = 0;
 
 		this._oscillator.connect( this._gainNode );
-		this._gainNode.connect( audioCtx.destination );
+
+		if ( destination ) 
+		this._gainNode.connect( destination );
 
 	}
 
