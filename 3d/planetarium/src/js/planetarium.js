@@ -714,7 +714,10 @@ function init2( window ) {
 		mouse.y = 0;
 
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
-		let intersections = raycaster.intersectObjects( planetMeshes );
+
+		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
+		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
+
 		let planetSound = intersections.length > 0;
 
 		let canvas = renderer.domElement;
@@ -751,7 +754,12 @@ function init2( window ) {
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
-		let intersections = raycaster.intersectObjects( planetMeshes );
+
+		// We should use only non-dusty ringmeshes when the dusty ones wouldn't be visible.
+		// Make a method in DecoratedPlanet.
+		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
+		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
+
 		let planetSound = intersections.length > 0;
 
 		API.setupAudioListener( viewer.cameraWorldPosition, viewer.cameraWorldQuaternion );
@@ -791,7 +799,8 @@ function init2( window ) {
 				}
 
 				let planet = intersections[ idx ].object.planet;
-				if ( planet !== planets.barycenter &&
+				if ( planet &&
+					 planet !== planets.barycenter &&
 					 planet !== planets[ 'earth-moon' ] ) {
 
 					planetsIntersected.push( planet );

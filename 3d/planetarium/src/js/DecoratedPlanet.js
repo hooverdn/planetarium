@@ -378,13 +378,17 @@ class DecoratedPlanet {
 
 		}
 
-		if ( this.ringMesh ) {
+		if ( this.ringMeshes ) {
 
-			this.ringMesh.scale.set(
-				this.eqRadius / startRadius,
-				this.eqRadius / startRadius,
-				this.eqRadius / startRadius
-			);
+			this.ringMeshes.forEach( ringMesh => {
+
+				ringMesh.scale.set(
+					this.eqRadius / startRadius,
+					this.eqRadius / startRadius,
+					this.eqRadius / startRadius
+				);
+
+			} );
 
 		}
 
@@ -847,6 +851,7 @@ class DecoratedPlanet {
 
 			this.dusty = this.dusty || [];
 			this.dusty.push( ringMesh );
+			ringMesh.dusty = true;
 
 		}
 
@@ -897,10 +902,10 @@ class DecoratedPlanet {
 
 		if ( textureData.rings ) {
 
-			this.ringMesh = this.addRingMesh( textureData.rings[ 0 ] );
-			for ( let idx = 1; idx < textureData.rings.length; idx ++ ) {
+			this.ringMeshes = [];
+			for ( let idx = 0; idx < textureData.rings.length; idx ++ ) {
 
-				this.addRingMesh( textureData.rings[ idx ] );
+				this.ringMeshes.push( this.addRingMesh( textureData.rings[ idx ] ) );
 
 			}
 
@@ -1085,22 +1090,23 @@ class DecoratedPlanet {
 					material.uniforms.sunRadius.value =
 						sunWorldScale.x * sunMesh.geometry.parameters.radius;
 
-					if ( self.ringMesh ) {
+					if ( self.ringMeshes ) {
 
+						let ringMesh = self.ringMeshes[ 0 ];
 						self.worldToLocal( sunWorldPosition );
 						sunWorldPosition.normalize();
 						material.uniforms.cosTheta.value = Math.abs( sunWorldPosition.y );
 
-						self.ringMesh.getWorldPosition( ringMeshViewPosition );
+						ringMesh.getWorldPosition( ringMeshViewPosition );
 						ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-						self.ringMesh.getWorldScale( ringMeshWorldScale );
+						ringMesh.getWorldScale( ringMeshWorldScale );
 						material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 						material.uniforms.ringInnerRadius.value
-							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.innerRadius;
+							= ringMeshWorldScale.x * ringMesh.geometry.parameters.innerRadius;
 						material.uniforms.ringOuterRadius.value
-							= ringMeshWorldScale.x * self.ringMesh.geometry.parameters.outerRadius;
+							= ringMeshWorldScale.x * ringMesh.geometry.parameters.outerRadius;
 
-						self.ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
+						ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
 						material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
 						// Subtract position because ringNormal is a direction.
 						tmp.setFromMatrixPosition( camera.matrixWorldInverse );
@@ -1928,6 +1934,41 @@ DecoratedPlanet.prototype.getProportionIlluminated = function () {
 		sunDir.subVectors( sunPos, this.worldPosition ).normalize();
 
 		return ( 1 + sunDir.dot( fromDir ) ) / 2;
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.getRingMeshes = function () {
+
+	let vtrToSun = new Vector3();
+	let vtrToCamera = new Vector3();
+
+	return function () {
+
+		if ( ! this.ringMeshes ) return [];
+
+		if ( ! this.dusty ) return this.ringMeshes;
+
+		// Unless the camera is on the opposite side of the planet and
+		// of the rings from the sun, filter out the dust rings.
+
+		planets.sun.getWorldPosition( vtrToSun );
+		Viewer.createViewer().camera.getWorldPosition( vtrToCamera );
+
+		vtrToSun.sub( this.worldPosition );
+		vtrToCamera.sub( this.worldPosition );
+
+		if ( vtrToSun.dot( vtrToCamera ) < 0 &&
+			 this.northPoleDir.dot( vtrToCamera ) * this.northPoleDir.dot( vtrToSun ) < 0 ) {
+
+			return this.ringMeshes;
+
+		} else {
+
+			return this.ringMeshes.filter( ringMesh => ! ringMesh.dusty );
+
+		}
 
 	};
 
