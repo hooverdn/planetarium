@@ -660,6 +660,12 @@ function init2( window ) {
 
 			if ( intersections.length > 0 ) {
 
+				// Turn lines and labels off while we get the pixel at ( clientX, clientY ).
+				let visible = bands.visible;
+				if ( visible ) bands.setVisible( ! visible );
+				let labelState = ssettings.get( 'information', 'labels' );
+				labelManager.setLabels( 'none' );
+
 				viewer.camera.camera.setViewOffset(
 					canvas.width, canvas.height,
 					( clientX - window.innerWidth + canvas.width ) || 0,
@@ -671,6 +677,9 @@ function init2( window ) {
 				viewer.camera.camera.clearViewOffset();
 				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
 				renderer.setRenderTarget( null );
+				if ( visible ) bands.setVisible( visible );
+				labelManager.setLabels( labelState );
+
 				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
 
 				planetChord.setPosition( intersections[ 0 ].point );
