@@ -101,7 +101,8 @@ class LabelManager {
 
 		this.displayLabels = labelsOn;
 
-		this.setUpDirection();
+		if ( labelsOn !== 'none' )
+			this.setUpDirection();
 
 		switch ( this.displayLabels ) {
 

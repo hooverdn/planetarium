@@ -542,6 +542,96 @@ ShadowStar.getPlanetsNearRay = function () {
 
 }();
 
+// "Near ray" relative to magnified radius, suitable for choosing planets
+// whose "background" audio we should play.
+ShadowStar.getPlanetsNearRayRel = function () {
+
+	const wPos = new Vector3();
+	const nearestRayPoint = new Vector3();
+
+	return function ( ray, tol, planetsNearRay ) {
+
+		tol *= 50;
+		planetsNearRay = planetsNearRay || [];
+
+		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
+
+			let planetName = planetPriority[ idx ];
+			let planet = planets[ planetName ];
+
+			planet.getWorldPosition( wPos );
+			ray.closestPointToPoint( wPos, nearestRayPoint );
+			let sinRayAngle = nearestRayPoint.distanceTo( wPos );
+			if ( sinRayAngle < ( 1 + tol ) * planet.magnifiedRadius ) {
+
+				planet.sinRayAngle = sinRayAngle;
+				planetsNearRay.push( planet );
+				planet.nearestToRay.copy( nearestRayPoint ).sub( wPos ).normalize();
+				planet.nearestToRay.multiplyScalar( Math.min( sinRayAngle, planet.magnifiedRadius ) ).add( wPos );
+
+			}
+
+			// if ( planet.name === 'Earth' ) {
+
+			// 	console.log( planet.name, planet.magnifiedRadius,
+			// 				 ray.distanceToPoint( wPos ), wPos.distanceTo( ray.origin ),
+			// 				 sinRayAngle, tol, ( 1 + tol ) * planet.magnifiedRadius );
+
+			// }
+
+			// This seems wrong - shouldn't show moon if parent planet
+			// or moon itself it too small.
+			if ( true ) { // planetsNearRay.length === 0 ) {
+
+				let moonNames = moonPriority[ planet.getName() ] || [];
+				for ( let idx = 0; idx < moonNames.length; idx ++ ) {
+
+					let moonName = moonNames[ idx ];
+					let moon = moons[ moonName ] || planets[ moonName ]; // for Moon
+					moon.getWorldPosition( wPos );
+					let sinRayAngle = ray.distanceToPoint( wPos );
+					if ( sinRayAngle < ( 1 + tol ) * moon.magnifiedRadius ) {
+
+						moon.sinRayAngle = sinRayAngle;
+						planetsNearRay.push( moon );
+
+					}
+
+				}
+
+			}
+
+		}
+
+		// sort in order of distance from ray.origin
+		if ( planetsNearRay.length > 1 ) {
+
+			let wpos = new Vector3();
+			function compare( sh1, sh2 ) {
+
+				sh1.getWorldPosition( wpos );
+				let d1 = ray.origin.distanceToSquared( wpos );
+
+				sh2.getWorldPosition( wpos );
+				let d2 = ray.origin.distanceToSquared( wpos );
+
+				return d1 < d2;
+
+			}
+
+			planetsNearRay.sort( compare );
+
+		}
+
+		//if ( planetsNearRay.length > 0 )
+		//console.log( planetsNearRay.map( planet => planet.name ) );
+		return planetsNearRay;
+
+	};
+
+}();
+
+
 ShadowStar.prototype.updatePositionEtc = function () {
 
 	const planetWPos = new Vector3();

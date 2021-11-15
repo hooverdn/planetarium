@@ -446,14 +446,14 @@ class HtmlController {
 	static updateAudioEnabled() {
 
 		let elem = document.getElementById( 'audio_enabled' );
-		let chordSet = API.getChordSet( true );
+		let chordSets = API.getChordSets( true );
 
 		if ( elem.value === 'Disabled' ) {
 
 			// Resume ChordSet.
-			if ( ! chordSet ) {
+			if ( ! chordSets ) {
 
-				chordSet = API.createChordSet( 40 );
+				chordSets = API.createChordSets( 40, 20 );
 
 			}
 

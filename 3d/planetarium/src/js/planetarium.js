@@ -654,9 +654,9 @@ function init2( window ) {
 
 	}
 
-	function playPlanetSounds( planetChord, intersections, clientX, clientY ) {
+	function playPlanetSounds( chordSets, intersections, planetsNearRay, clientX, clientY ) {
 
-		if ( planetChord ) {
+		if ( chordSets ) {
 
 			if ( intersections.length > 0 ) {
 
@@ -680,32 +680,39 @@ function init2( window ) {
 				if ( visible ) bands.setVisible( visible );
 				labelManager.setLabels( labelState );
 
-				planetChord.setFromRGB( pixels[ 0 ], pixels[ 1 ], pixels[ 2 ], 0.3 );
+				chordSets.planetChord.setFromRGB( pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255, 0.3 );
 
-				planetChord.setPosition( intersections[ 0 ].point );
+				chordSets.planetChord.setPosition( intersections[ 0 ].point );
+				planetsNearRay = planetsNearRay.filter(
+					planet => ( planet.mesh !== intersections[ 0 ].object ||
+								( intersections.length > 1 &&
+								  planet.mesh !== intersections[ 1 ].object ) )
+				);
 
 			} else {
 
-				planetChord.setInactive( 0.3 );
+				chordSets.planetChord.setInactive( 0.3 );
 				//API.getSunTone().setInactive( 0.3 );
 
 			}
+
+			chordSets.planets.setActive( planetsNearRay, 0.3 );
 
 		}
 
 	}
 
-	function playStarSounds( chordSet, starsNearRay, planetSound ) {
+	function playStarSounds( chordSets, starsNearRay, planetSound ) {
 
-		if ( chordSet ) {
+		if ( chordSets ) {
 
 			if ( ! planetSound ) {
 
-				chordSet.setActive( starsNearRay, 0.6 );
+				chordSets.stars.setActive( starsNearRay, 0.6 );
 
 			} else {
 
-				chordSet.setActive( [], 0.6 );
+				chordSets.stars.setActive( [], 0.6 );
 
 			}
 
@@ -716,8 +723,8 @@ function init2( window ) {
 
 	function playCenterSounds() {
 
-		let planetChord = API.getCenterPlanetChord();
-		if ( ! planetChord ) return;
+		let chordSets = API.getCenterChordSets();
+		if ( ! chordSets ) return;
 
 		mouse.x = 0;
 		mouse.y = 0;
@@ -735,15 +742,20 @@ function init2( window ) {
 		let clientY = 0.5 * rect.height + rect.top;
 
 		API.setupAudioListener( viewer.cameraWorldPosition, viewer.cameraWorldQuaternion );
-		playPlanetSounds( planetChord, intersections, clientX, clientY );
+
+		let planetsNearRayRel =
+			ShadowStar.getPlanetsNearRayRel(
+				raycaster.ray,
+				tolerance / viewer.getZoom()
+			);
+
+		playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
 
 		// 5 degree tolerance for stars.
 		let starsNearRay =
 			LabeledStar.getStarsNearRay( raycaster.ray, 10 * tolerance / viewer.getZoom() );
 
-		let chordSet = API.getCenterChordSet();
-
-		playStarSounds( chordSet, starsNearRay, planetSound );
+		playStarSounds( chordSets, starsNearRay, planetSound );
 
 
 	}
@@ -773,9 +785,19 @@ function init2( window ) {
 
 		API.setupAudioListener( viewer.cameraWorldPosition, viewer.cameraWorldQuaternion );
 
-		let planetChord = API.getPointerPlanetChord();
-		playPlanetSounds( planetChord, intersections, clientX, clientY );
+		let chordSets = API.getPointerChordSets();
+		if ( chordSets ) {
 
+			let planetsNearRayRel =
+				ShadowStar.getPlanetsNearRayRel(
+					raycaster.ray,
+					( touch ? 3 * tolerance : tolerance ) / viewer.getZoom()
+				);
+			playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
+
+		}
+
+		// XXX: do we need the zoom here?
 		let planetsNearRay =
 			ShadowStar.getPlanetsNearRay(
 				raycaster.ray,
@@ -985,9 +1007,7 @@ function init2( window ) {
 
 		}
 
-		let chordSet = API.getPointerChordSet();
-
-		playStarSounds( chordSet, starsNearRay, planetSound );
+		playStarSounds( chordSets, starsNearRay, planetSound );
 
 	}
 
@@ -1271,11 +1291,14 @@ function init2( window ) {
 
 		ev.preventDefault();
 
-		let planetChord = API.getPlanetChord();
-		if ( planetChord ) planetChord.setInactive( 0.3 );
+		let chordSets = API.getPointerChordSets();
+		if ( chordSets ) {
 
-		let chordSet = API.getChordSet();
-		if ( chordSet ) chordSet.setActive( [], 0.3 );
+			chordSets.planetChord.setInactive( 0.3 );
+			chordSets.stars.setActive( [], 0.3 );
+			chordSets.planets.setActive( [], 0.3 );
+
+		}
 
 		switch ( touches.length ) {
 

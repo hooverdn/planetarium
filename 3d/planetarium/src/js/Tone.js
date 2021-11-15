@@ -53,7 +53,6 @@ class Tone {
 
 		this._oscillator.connect( this._gainNode );
 
-		if ( destination ) 
 		this._gainNode.connect( destination );
 
 	}
@@ -79,7 +78,7 @@ class Tone {
 		after = this._started ? ( after || 0.00001 ) : 0;
 
 		let time = audioCtx.currentTime + after;
-		this._gainNode.gain.linearRampToValueAtTime( gain, time );
+		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.01, time );
 
 	}
 

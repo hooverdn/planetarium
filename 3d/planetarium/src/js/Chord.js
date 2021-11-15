@@ -39,6 +39,11 @@ class Chord {
 		let audioContext = Tone.createAudioContext();
 		this.panner = new PannerNode( audioContext );
 		this.panner.connect( audioContext.destination );
+		this.panner.maxDistance = 100000000;
+		this.panner.rolloffFactor = 1;
+		this.panner.refDistance = 0.1;
+		this.panner.distanceModel = 'inverse';
+		//this.panner.panningModel = 'HRTF';
 
 		this._tones = [];
 		for ( let idx = 0; idx < toneCt; idx ++ ) {
@@ -109,16 +114,16 @@ class Chord {
 
 	setPosition( pos ) {
 
-		this.panner.positionX.linearRampToValueAtTime( pos.x, audioCtx.currentTime + 0.3 );
-		this.panner.positionY.linearRampToValueAtTime( pos.y, audioCtx.currentTime + 0.3 );
-		this.panner.positionZ.linearRampToValueAtTime( pos.z, audioCtx.currentTime + 0.3 );
+		this.panner.positionX.exponentialRampToValueAtTime( pos.x || 0.0001, audioCtx.currentTime + 0.3 );
+		this.panner.positionY.exponentialRampToValueAtTime( pos.y || 0.0001, audioCtx.currentTime + 0.3 );
+		this.panner.positionZ.exponentialRampToValueAtTime( pos.z || 0.0001, audioCtx.currentTime + 0.3 );
 
 	}
 
 	setFromRGB( rr, gg, bb, after, gain ) {
 
 		//this.setChord( Dminor, [ rr / 2040, gg / 2040, bb / 2040 ], after );
-		hsl = Utils.intRgbToHsl( rr, gg, bb, hsl );
+		hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
 		//console.log( 'setFromRgb', rr, gg, bb, hsl );
 		// Rollup problem if we just put RHSs into an array.
 		let f1 = C * ( 3 * ( 1 + hsl.hue / 360 ) - 2 );
@@ -141,7 +146,7 @@ class Chord {
 		}
 
 		this.setChord( [ f1, f2 ], [ g1, g2 ], after );
-		//console.log( hsl, f1, f2, g1, g2 );
+		//console.log( hsl, gain, f1, f2, g1, g2 );
 
 	}
 

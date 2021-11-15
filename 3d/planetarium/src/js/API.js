@@ -39,10 +39,10 @@ import { initialized, toggleControlPanel } from './planetarium.js';
 import Tone from './Tone.js';
 import { audioCtx } from './Tone.js';
 import ChordSet from './ChordSet.js';
+import PlanetChordSet from './PlanetChordSet.js';
 import Chord from './Chord.js';
 
-let chordSet = null;
-let planetChord = null;
+let chordSets = null;
 let devicePosition = undefined;
 let tmp = new Vector3();
 
@@ -673,33 +673,15 @@ class API {
 
 	}
 
-	static getPointerPlanetChord() {
+	static getPointerChordSets() {
 
-		return audioActive && audioState === POINTER ? planetChord : null;
-
-	}
-
-	static getCenterPlanetChord() {
-
-		return audioActive && audioState === CENTER ? planetChord : null;
+		return audioActive && audioState === POINTER ? chordSets : undefined;
 
 	}
 
-	static getPlanetChord() {
+	static getCenterChordSets() {
 
-		return audioActive && audioState === DISABLED ? null : planetChord;
-
-	}
-
-	static getPointerChordSet() {
-
-		return audioActive && audioState === POINTER ? chordSet : undefined;
-
-	}
-
-	static getCenterChordSet() {
-
-		return audioActive && audioState === CENTER ? chordSet : undefined;
+		return audioActive && audioState === CENTER ? chordSets : undefined;
 
 	}
 
@@ -708,23 +690,28 @@ class API {
 		audioActive = active;
 		if ( ! active ) {
 
-			if ( planetChord ) planetChord.setInactive( 0.3 );
-			if ( chordSet ) chordSet.setActive( [], 0.3 );
+			if ( chordSets ) {
+
+				chordSets.stars.setActive( [], 0.3 );
+				chordSets.planets.setActive( [], 0.3 );
+				chordSets.planetChord.setInactive( 0.3 );
+
+			}
 
 		}
 
 	}
 
-	static getChordSet( force ) {
+	static getChordSets( force ) {
 
-		return ( audioState !== DISABLED ) || force ? chordSet : undefined;
+		return ( audioState !== DISABLED ) || force ? chordSets : undefined;
 
 	}
 
-	static createChordSet( chordCt ) {
+	static createChordSets( starChordCt, planetChordCt ) {
 
-		// Should we signal an error if existing chordSet has wrong
-		// chordCt?
+		// Should we signal an error if existing chordSets has wrong
+		// chordCts?
 
 		if ( ! audioCtx ) {
 
@@ -734,16 +721,26 @@ class API {
 
 		}
 
-		chordSet = chordSet || new ChordSet( chordCt );
-		planetChord = planetChord || new Chord( 2 );
-		return chordSet;
+		if ( chordSets === null ) {
+
+			chordSets = {
+				stars: new ChordSet( starChordCt ),
+				planets: new PlanetChordSet( planetChordCt ),
+				planetChord: new Chord( 2 ),
+			};
+
+		}
+
+		return chordSets;
 
 	}
+
 
 	static cycleAudio() {
 
 		audioState = ( audioState + 1 ) % 3;
-		chordSet.setActive( [], 0.3 );
+		chordSets.stars.setActive( [], 0.3 );
+		chordSets.planets.setActive( [], 0.3 );
 
 		if ( audioState === DISABLED ) {
 
