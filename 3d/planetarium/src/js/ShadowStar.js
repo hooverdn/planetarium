@@ -551,7 +551,6 @@ ShadowStar.getPlanetsNearRayRel = function () {
 
 	return function ( ray, tol, planetsNearRay ) {
 
-		tol *= 50;
 		planetsNearRay = planetsNearRay || [];
 
 		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
@@ -560,24 +559,13 @@ ShadowStar.getPlanetsNearRayRel = function () {
 			let planet = planets[ planetName ];
 
 			planet.getWorldPosition( wPos );
-			ray.closestPointToPoint( wPos, nearestRayPoint );
-			let sinRayAngle = nearestRayPoint.distanceTo( wPos );
+			let sinRayAngle = ray.distanceToPoint( wPos );
 			if ( sinRayAngle < ( 1 + tol ) * planet.magnifiedRadius ) {
 
 				planet.sinRayAngle = sinRayAngle;
 				planetsNearRay.push( planet );
-				planet.nearestToRay.copy( nearestRayPoint ).sub( wPos ).normalize();
-				planet.nearestToRay.multiplyScalar( Math.min( sinRayAngle, planet.magnifiedRadius ) ).add( wPos );
 
 			}
-
-			// if ( planet.name === 'Earth' ) {
-
-			// 	console.log( planet.name, planet.magnifiedRadius,
-			// 				 ray.distanceToPoint( wPos ), wPos.distanceTo( ray.origin ),
-			// 				 sinRayAngle, tol, ( 1 + tol ) * planet.magnifiedRadius );
-
-			// }
 
 			// This seems wrong - shouldn't show moon if parent planet
 			// or moon itself it too small.

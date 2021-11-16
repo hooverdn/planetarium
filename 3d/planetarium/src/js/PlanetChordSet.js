@@ -1,0 +1,116 @@
+import Chord from './Chord.js';
+import { ssettings, } from './SSettings.js';
+import { distance, unit } from './StarBase.js';
+import { viewer } from './Viewer.js';
+import Utils from './Utils.js';
+
+class PlanetChordSet {
+
+	constructor( chordCt ) {
+
+		this._chordPool = [];
+		for ( let idx = 0; idx < chordCt; idx ++ ) {
+
+			let chord = new Chord( 2 );
+			//chord.start();
+			this._chordPool.push( chord );
+
+		}
+
+		this._planetChordMap = {};
+
+		this._chordCt = chordCt;
+		this._pos = 0;
+
+	}
+
+	setActive( planets, after ) {
+
+		//console.log( planets.map( planet => planet.name ) );
+		// First, sort out which chords have
+		// planets that are still in the active list.
+		this._chordPool.forEach( chord => chord.active = false );
+
+		let planetChordMap = this._planetChordMap;
+		planets.forEach( planet => {
+
+			let chord = planetChordMap[ planet.name ];
+			if ( chord ) chord.active = true;
+
+		} );
+
+		let chordPool = this._chordPool;
+		let len = chordPool.length;
+
+		chordPool.forEach( chord => {
+
+			if ( ! chord.active ) {
+
+				let planet = chord.planet;
+				if ( planet ) {
+
+					chord.setInactive( after );
+					delete planetChordMap[ planet.name ];
+					chord.planet = undefined;
+
+				}
+
+			}
+
+		} );
+
+		let pos = this._pos;
+		let chordIdx = 0;
+		let zoom = ssettings.get( 'view', 'zoom' );
+
+		planets.forEach( planet => {
+
+			if ( planetChordMap[ planet.name ] ) return;
+
+			while ( chordIdx < chordPool.length &&
+					chordPool[ ( chordIdx + pos ) % len ].active )
+				chordIdx ++;
+
+			if ( chordIdx < chordPool.length ) {
+
+				let chord = chordPool[ ( chordIdx + pos ) % len ];
+				planetChordMap[ planet.name ] = chord;
+				chord.planet = planet;
+				chord.setPan( planet.nearestToRay.project( viewer.camera.camera ).x );
+
+			} else {
+
+				// For debugging.
+				console.log( 'Failed to find chord', planet.getLongName() );
+
+			}
+
+			pos = ( chordIdx + pos + 1 ) % len;
+
+		} );
+
+		chordPool.forEach( chord => {
+
+			if ( chord.planet ) {
+
+				let planet = chord.planet;
+				let color = planet.planet.color;
+				let radius = planet.magnifiedRadius;
+				chord.setFromRGB( color >> 16, 0xFF & ( color >> 8 ), 0xFF & color, after,
+								  Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 ) );
+
+			} else {
+
+				chord.setInactive( 1.3 );
+
+			}
+
+		} );
+
+		this._pos = pos;
+
+	}
+
+}
+
+export default PlanetChordSet;

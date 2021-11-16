@@ -680,7 +680,7 @@ function init2( window ) {
 				if ( visible ) bands.setVisible( visible );
 				labelManager.setLabels( labelState );
 
-				chordSets.planetChord.setFromRGB( pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255, 0.3 );
+				chordSets.planetChord.setFromRGB( pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255, 0.3, 1 );
 
 				pos.copy( intersections[ 0 ].point );
 				chordSets.planetChord.setPan( pos.project( viewer.camera.camera ).x );
@@ -743,10 +743,7 @@ function init2( window ) {
 		let clientY = 0.5 * rect.height + rect.top;
 
 		let planetsNearRayRel =
-			ShadowStar.getPlanetsNearRayRel(
-				raycaster.ray,
-				tolerance / viewer.getZoom()
-			);
+			ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
 
 		playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
 
@@ -785,11 +782,7 @@ function init2( window ) {
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
-			let planetsNearRayRel =
-				ShadowStar.getPlanetsNearRayRel(
-					raycaster.ray,
-					( touch ? 3 * tolerance : tolerance ) / viewer.getZoom()
-				);
+			let planetsNearRayRel = ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
 			playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
 
 		}
