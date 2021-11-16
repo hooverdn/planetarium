@@ -1,6 +1,14 @@
+
+import {
+	Vector3,
+} from '../../js/three.js/three.module.js';
+
 import Chord from './Chord.js';
 import { ssettings, } from './SSettings.js';
 import { distance, unit } from './StarBase.js';
+import { viewer } from './Viewer.js';
+
+let tmp = new Vector3();
 
 class ChordSet {
 
@@ -74,7 +82,8 @@ class ChordSet {
 				let chord = chordPool[ ( chordIdx + pos ) % len ];
 				starChordMap[ star.bsNo ] = chord;
 				chord.star = star;
-				chord.setPosition( star.mesh.position );
+				star.getPosition( tmp );
+				chord.setPan( tmp.project( viewer.camera.camera ).x );
 
 			} else {
 
@@ -94,7 +103,7 @@ class ChordSet {
 				let star = chord.star;
 				let color = star.mesh.material.color;
 				chord.setFromRGB( color.r, color.g, color.b, after,
-								  Math.min( star.intensity * zoom, 0.3 ) * distance ) * star.relDist;
+								  Math.min( star.intensity * zoom, 0.3 ) );
 
 			} else {
 

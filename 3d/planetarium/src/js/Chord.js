@@ -37,13 +37,8 @@ class Chord {
 	constructor( toneCt ) {
 
 		let audioContext = Tone.createAudioContext();
-		this.panner = new PannerNode( audioContext );
+		this.panner = new StereoPannerNode( audioContext );
 		this.panner.connect( audioContext.destination );
-		this.panner.maxDistance = 100000000;
-		this.panner.rolloffFactor = 1;
-		this.panner.refDistance = 0.1;
-		this.panner.distanceModel = 'inverse';
-		//this.panner.panningModel = 'HRTF';
 
 		this._tones = [];
 		for ( let idx = 0; idx < toneCt; idx ++ ) {
@@ -112,11 +107,11 @@ class Chord {
 
 	}
 
-	setPosition( pos ) {
+	setPan( pan ) {
 
-		this.panner.positionX.exponentialRampToValueAtTime( pos.x || 0.0001, audioCtx.currentTime + 0.3 );
-		this.panner.positionY.exponentialRampToValueAtTime( pos.y || 0.0001, audioCtx.currentTime + 0.3 );
-		this.panner.positionZ.exponentialRampToValueAtTime( pos.z || 0.0001, audioCtx.currentTime + 0.3 );
+		if ( pan < - 1 || pan > 1 )
+			console.log( 'setPan', pan );
+		this.panner.pan.linearRampToValueAtTime( pan, audioCtx.currentTime + 0.3 );
 
 	}
 

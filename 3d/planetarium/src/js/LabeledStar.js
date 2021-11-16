@@ -439,13 +439,16 @@ LabeledStar.getStarsNearRay = function () {
 				if ( ( rayDistSq - Math.pow( star.getRadius(), 2 ) ) / distSq
 					 < tol * tol ) {
 
-					star.relDist =
-						1 - Math.sqrt( rayDistSq / ( tol * tol * distSq + star.getRadius() ) );
-					star.relDist = Utils.clamp( 2 * star.relDist, 0, 1 );
+					// star.relDist =
+					// 	1 - Math.sqrt( rayDistSq / ( tol * tol * distSq + star.getRadius() ) );
+					// star.relDist = Utils.clamp( 2 * star.relDist, 0, 1 );
 					starsNearRay.push( star );
 					// if ( star.getCommonName() === 'Sirius' )
-					// 	console.log( 'Sirius', 'tol', tol, 'rayDist', Math.sqrt( rayDistSq ) / distance,
-					// 				 'relDist', star.relDist, star.getRadius() / distance );
+					// console.log( star.getLongName(), 'pos', pos, 'rayDistSq',
+					// 			 rayDistSq, 'star radius', star.getRadius(),
+					// 			 'distSq', distSq,
+					// 			 ( rayDistSq - Math.pow( star.getRadius(), 2 ) ) / distSq,
+					// 			 tol * tol );
 
 				}
 

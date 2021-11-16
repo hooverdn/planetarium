@@ -756,42 +756,6 @@ class API {
 
 	}
 
-	/**
-	 *  FwdDir is optional so we can set "forward" to direction of raycaster ray.
-	 */
-	static setupAudioListener( wPos, wQ, fwdDir ) {
-
-		if ( audioCtx ) {
-
-			let listener = audioCtx.listener;
-
-			listener.positionX.linearRampToValueAtTime( wPos.x, audioCtx.currentTime + 0.3 );
-			listener.positionY.linearRampToValueAtTime( wPos.y, audioCtx.currentTime + 0.3 );
-			listener.positionZ.linearRampToValueAtTime( wPos.z, audioCtx.currentTime + 0.3 );
-
-			if ( fwdDir ) {
-
-				audioForward.copy( fwdDir );
-
-			} else {
-
-				audioForward.set( 0, 0, - 1 ).applyQuaternion( wQ );
-
-			}
-
-			listener.forwardX.linearRampToValueAtTime( audioForward.x, audioCtx.currentTime + 0.3 );
-			listener.forwardY.linearRampToValueAtTime( audioForward.y, audioCtx.currentTime + 0.3 );
-			listener.forwardZ.linearRampToValueAtTime( audioForward.z, audioCtx.currentTime + 0.3 );
-
-			audioUpward.set( 0, 1, 0 ).applyQuaternion( wQ );
-			listener.upX.linearRampToValueAtTime( audioUpward.x, audioCtx.currentTime + 0.3 );
-			listener.upY.linearRampToValueAtTime( audioUpward.y, audioCtx.currentTime + 0.3 );
-			listener.upZ.linearRampToValueAtTime( audioUpward.z, audioCtx.currentTime + 0.3 );
-
-		}
-
-	}
-
 }
 
 
