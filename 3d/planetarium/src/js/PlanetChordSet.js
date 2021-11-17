@@ -96,8 +96,10 @@ class PlanetChordSet {
 				let planet = chord.planet;
 				let color = planet.planet.color;
 				let radius = planet.magnifiedRadius;
-				chord.setFromRGB( color >> 16, 0xFF & ( color >> 8 ), 0xFF & color, after,
-								  Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 ) );
+				chord.setFromRGB(
+					( color >> 16 ) / 255, ( 0xFF & ( color >> 8 ) ) / 255, ( 0xFF & color ) / 255,
+					after, Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
+				);
 
 			} else {
 

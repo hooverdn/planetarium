@@ -971,8 +971,8 @@ Utils.floatRgbToHsl = function ( rr, gg, bb, hsl ) {
 
 	if ( delta === 0 ) {
 
-		hsl.hue = 0; // doesn't matter
 		hsl.sat = 0;
+		hsl.hue = 0; // doesn't matter
 
 	} else {
 
@@ -986,6 +986,13 @@ Utils.floatRgbToHsl = function ( rr, gg, bb, hsl ) {
 
 	}
 
+	if ( hsl.sat < 0 ) {
+
+		// for debugging
+		console.log( 'sat < 0', rr, gg, bb, hsl );
+
+	}
+
 	return hsl;
 
 };
@@ -993,6 +1000,47 @@ Utils.floatRgbToHsl = function ( rr, gg, bb, hsl ) {
 Utils.intRgbToHsl = function ( rr, gg, bb, hsl ) {
 
 	return Utils.floatRgbToHsl( rr / 255, gg / 255, bb / 255, hsl );
+
+};
+
+Utils.floatRgbToHsv = function ( rr, gg, bb, hsv ) {
+
+	let c_max = Math.max( rr, gg, bb );
+	let c_min = Math.min( rr, gg, bb );
+	let delta = c_max - c_min;
+
+	hsv.val = c_max;
+
+	if ( delta === 0 ) {
+
+		hsv.hue = 0;
+
+	} else {
+
+		hsv.hue = 60 *
+			( c_max === rr ? ( ( gg - bb ) / delta ) % 6 :
+			  c_max === gg ? ( bb - rr ) / delta + 2 :
+			  ( rr - gg ) / delta + 4 );
+		if ( hsv.hue < 0 ) hsv.hue += 360;
+
+	}
+
+	hsv.sat = c_max === 0 ? 0 : delta / c_max;
+
+	if ( hsv.sat < 0 ) {
+
+		// for debugging
+		console.log( 'sat < 0', rr, gg, bb, hsv );
+
+	}
+
+	return hsv;
+
+};
+
+Utils.intRgbToHsv = function ( rr, gg, bb, hsl ) {
+
+	return Utils.floatRgbToHsv( rr / 255, gg / 255, bb / 255, hsl );
 
 };
 
