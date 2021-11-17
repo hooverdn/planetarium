@@ -94,12 +94,28 @@ class PlanetChordSet {
 			if ( chord.planet ) {
 
 				let planet = chord.planet;
-				let color = planet.planet.color;
 				let radius = planet.magnifiedRadius;
-				chord.setFromRGB(
-					( color >> 16 ) / 255, ( 0xFF & ( color >> 8 ) ) / 255, ( 0xFF & color ) / 255,
-					after, Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
-				);
+
+				if ( planet.name === 'Sun' ) {
+
+					let color = planet.mesh.material.color;
+					chord.setFromRGB(
+						color.r, color.g, color.b,
+						after, Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
+					);
+
+				} else {
+
+					let color = planet.planet.color;
+					chord.setFromRGB(
+						( color >> 16 ) / 255,
+						( 0xFF & ( color >> 8 ) ) / 255,
+						( 0xFF & color ) / 255,
+						after,
+						Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
+					);
+
+				}
 
 			} else {
 
