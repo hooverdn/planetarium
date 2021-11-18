@@ -559,11 +559,18 @@ ShadowStar.getPlanetsNearRayRel = function () {
 			let planet = planets[ planetName ];
 
 			planet.getWorldPosition( wPos );
-			let sinRayAngle = ray.distanceToPoint( wPos );
-			if ( sinRayAngle < ( 1 + tol ) * planet.magnifiedRadius ) {
+			ray.closestPointToPoint( wPos, nearestRayPoint );
 
-				planet.sinRayAngle = sinRayAngle;
-				planetsNearRay.push( planet );
+			if ( nearestRayPoint.distanceToSquared( ray.origin ) > 0.00001 ) {
+
+				let sinRayAngle = nearestRayPoint.distanceTo( wPos );
+				if ( sinRayAngle < ( 1 + tol ) * planet.magnifiedRadius &&
+					 ray.origin.distanceTo( wPos ) ) {
+
+					planet.sinRayAngle = sinRayAngle;
+					planetsNearRay.push( planet );
+
+				}
 
 			}
 
@@ -577,11 +584,17 @@ ShadowStar.getPlanetsNearRayRel = function () {
 					let moonName = moonNames[ idx ];
 					let moon = moons[ moonName ] || planets[ moonName ]; // for Moon
 					moon.getWorldPosition( wPos );
-					let sinRayAngle = ray.distanceToPoint( wPos );
-					if ( sinRayAngle < ( 1 + tol ) * moon.magnifiedRadius ) {
+					ray.closestPointToPoint( wPos, nearestRayPoint );
 
-						moon.sinRayAngle = sinRayAngle;
-						planetsNearRay.push( moon );
+					if ( nearestRayPoint.distanceToSquared( ray.origin ) > 0.00001 ) {
+
+						let sinRayAngle = nearestRayPoint.distanceTo( wPos );
+						if ( sinRayAngle < ( 1 + tol ) * moon.magnifiedRadius ) {
+
+							moon.sinRayAngle = sinRayAngle;
+							planetsNearRay.push( moon );
+
+						}
 
 					}
 
