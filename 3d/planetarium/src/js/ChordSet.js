@@ -102,8 +102,7 @@ class ChordSet {
 
 				let star = chord.star;
 				let color = star.mesh.material.color;
-				chord.setFromRGB( color.r, color.g, color.b, after,
-								  Math.min( star.intensity * zoom, 0.3 ) );
+				chord.setFromRGB( color.r, color.g, color.b, after, 1 );
 
 			} else {
 
