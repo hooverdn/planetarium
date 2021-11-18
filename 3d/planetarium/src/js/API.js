@@ -694,7 +694,7 @@ class API {
 
 				chordSets.stars.setActive( [], 0.3 );
 				chordSets.planets.setActive( [], 0.3 );
-				chordSets.planetChord.setInactive( 0.3 );
+				chordSets.ringChord.setInactive( 0.3 );
 
 			}
 
@@ -726,7 +726,7 @@ class API {
 			chordSets = {
 				stars: new ChordSet( starChordCt ),
 				planets: new PlanetChordSet( planetChordCt ),
-				planetChord: new Chord( 2 ),
+				ringChord: new Chord( 2 ),
 			};
 
 		}

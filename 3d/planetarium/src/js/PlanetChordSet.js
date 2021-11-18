@@ -106,7 +106,7 @@ class PlanetChordSet {
 
 				} else {
 
-					let color = planet.planet.color;
+					let color = planet.audioColor;
 					chord.setFromRGB(
 						( color >> 16 ) / 255,
 						( 0xFF & ( color >> 8 ) ) / 255,

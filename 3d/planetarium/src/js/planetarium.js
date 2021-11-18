@@ -654,9 +654,11 @@ function init2( window ) {
 
 	}
 
-	function playPlanetSounds( chordSets, intersections, planetsNearRay, clientX, clientY ) {
+	function playPlanetSounds( chordSets, intersections, isRing, planetsNearRay, clientX, clientY ) {
 
 		if ( chordSets ) {
+
+			planetsNearRay.forEach( planet => planet.audioColor = planet.planet.color );
 
 			if ( intersections.length > 0 ) {
 
@@ -677,45 +679,39 @@ function init2( window ) {
 				viewer.camera.camera.clearViewOffset();
 				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
 				renderer.setRenderTarget( null );
+
 				if ( visible ) bands.setVisible( visible );
 				labelManager.setLabels( labelState );
 
-				chordSets.planetChord.setFromRGB( pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255, 0.3, 1 );
+				if ( isRing ) {
 
-				pos.copy( intersections[ 0 ].point );
-				chordSets.planetChord.setPan( pos.project( viewer.camera.camera ).x );
-				planetsNearRay = planetsNearRay.filter(
-					planet => ( planet.mesh !== intersections[ 0 ].object ||
-								( intersections.length > 1 &&
-								  planet.mesh !== intersections[ 1 ].object ) )
-				);
+					chordSets.ringChord.setFromRGB(
+						pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255,
+						0.3, 1 );
+					pos.copy( intersections[ 0 ].point );
+					chordSets.ringChord.setPan( pos.project( viewer.camera.camera ).x );
 
-			} else {
+				} else {
 
-				chordSets.planetChord.setInactive( 0.3 );
-				//API.getSunTone().setInactive( 0.3 );
+					intersections[ 0 ].object.planet.audioColor =
+						( pixels[ 0 ] << 16 ) + ( pixels[ 1 ] << 8 ) + pixels[ 2 ];
+
+				}
 
 			}
 
-			chordSets.planets.setActive( planetsNearRay, 0.3 );
+			if ( ! isRing ) chordSets.ringChord.setInactive( 0.3 );
+			chordSets.planets.setActive( isRing ? [] : planetsNearRay, 0.3 );
 
 		}
 
 	}
 
-	function playStarSounds( chordSets, starsNearRay, planetSound ) {
+	function playStarSounds( chordSets, starsNearRay ) {
 
 		if ( chordSets ) {
 
-			if ( ! planetSound ) {
-
-				chordSets.stars.setActive( starsNearRay, 0.6 );
-
-			} else {
-
-				chordSets.stars.setActive( [], 0.6 );
-
-			}
+			chordSets.stars.setActive( starsNearRay, 0.3 );
 
 		}
 
@@ -737,6 +733,9 @@ function init2( window ) {
 
 		let planetSound = intersections.length > 0;
 
+		// Sorry, hacky - mesh is not a planet mesh..
+		let isRing = planetSound && ! intersections[ 0 ].object.planet;
+
 		let canvas = renderer.domElement;
 		let rect = canvas.getBoundingClientRect();
 		let clientX = 0.5 * rect.width + rect.left;
@@ -745,14 +744,14 @@ function init2( window ) {
 		let planetsNearRayRel =
 			ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
 
-		playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
+		playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		// 5 degree tolerance for stars.
 		let starsNearRay =
-			LabeledStar.getStarsNearRay( raycaster.ray, 10 * tolerance / viewer.getZoom() );
+			planetSound ? [] :
+				LabeledStar.getStarsNearRay( raycaster.ray, 10 * tolerance / viewer.getZoom() );
 
-		playStarSounds( chordSets, starsNearRay, planetSound );
-
+		playStarSounds( chordSets, starsNearRay );
 
 	}
 
@@ -777,13 +776,16 @@ function init2( window ) {
 		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
 		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
 
+		// Sorry, hacky - mesh is not a planet mesh..
+		let isRing = intersections.length > 0 && ! intersections[ 0 ].object.planet;
+
 		let planetSound = intersections.length > 0;
 
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
 			let planetsNearRayRel = ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
-			playPlanetSounds( chordSets, intersections, planetsNearRayRel, clientX, clientY );
+			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		}
 
@@ -997,7 +999,7 @@ function init2( window ) {
 
 		}
 
-		playStarSounds( chordSets, starsNearRay, planetSound );
+		playStarSounds( chordSets, planetSound ? [] : starsNearRay );
 
 	}
 
@@ -1284,9 +1286,8 @@ function init2( window ) {
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
-			chordSets.planetChord.setInactive( 0.3 );
 			chordSets.stars.setActive( [], 0.3 );
-			chordSets.planets.setActive( [], 0.3 );
+			chordSets.planets.setActive( [], 0.3, true );
 
 		}
 
