@@ -324,7 +324,7 @@ const planetInfo = {
 		diamKM: 4879, // diam in km
 		polarRadius: 2439.7, // km
 		eqRadius: 2439.7, // km
-		color: 0x635e58, // color in hex; albedo 0.06
+		color: 0xa78353, // color in hex; albedo 0.06
 		bondAlbedo: 0.068,
 		// orbital elements
 		a_0: 0.38709927, a_dot: 0.00000037, // a
@@ -343,7 +343,7 @@ const planetInfo = {
 		diamKM: 12104, // diam in km
 		polarRadius: 6051.8,
 		eqRadius: 6051.8,
-		color: 0xf9d77d, // color in hex; albedo 0.75
+		color: 0xbfa77b, // color in hex; albedo 0.75
 		bondAlbedo: 0.77,
 		a_0: 0.72333566, a_dot: 0.00000390, // a
 		e_0: 0.00677672, e_dot: - 0.00004107, // e
@@ -361,7 +361,7 @@ const planetInfo = {
 		diamKM: 12756, // diameter in km
 		polarRadius: 6356.752,
 		eqRadius: 6378.137,
-		color: 0x151d65, //0x6b7084, color in hex; est. albedo 0.30
+		color: 0x6b7084, // color in hex; est. albedo 0.30
 		bondAlbedo: 0.306,
 		// orbital elements undefined
 		// rotation
@@ -375,7 +375,7 @@ const planetInfo = {
 		polarRadius: 3376.2,
 		eqRadius: 3396.2,
 		diamKM: 6792, // diameter in km
-		color: 0x795b34, // color in hex, albedo 0.12
+		color: 0x8c5751, // color in hex, albedo 0.12
 		bondAlbedo: 0.250,
 		a_0: 1.52371034, a_dot: 0.00001847, // a
 		e_0: 0.09339410, e_dot: 0.00007882, // e
@@ -396,7 +396,7 @@ const planetInfo = {
 		diamKM: 142984, // diameter in km
 		polarRadius: 66854,
 		eqRadius: 71492,
-		color: 0xc84b90, // color in hex, albedo 0.52
+		color: 0xab9d80, // color in hex, albedo 0.52
 		bondAlbedo: 0.343,
 		a_0: 5.20288700, a_dot: - 0.00011607, // a
 		e_0: 0.04838624, e_dot: - 0.00013253, // e
@@ -436,7 +436,7 @@ const planetInfo = {
 		diamKM: 50724, // volumetric mean diameter in km
 		polarRadius: 24973,
 		eqRadius: 25559,
-		color: 0x0087d5, // from http://maps.jpl.nasa.gov/uranus.html
+		color: 0x9ab6c1, // from http://maps.jpl.nasa.gov/uranus.html
 		bondAlbedo: 0.300,
 		a_0: 19.18916464, a_dot: - 0.00196176, // a
 		e_0: 0.04725744, e_dot: 0.00004397, // e
@@ -454,7 +454,7 @@ const planetInfo = {
 		diamKM: 49266, // volumetric mean diameter in km
 		polarRadius: 24341,
 		eqRadius: 24764,
-		color: 0x2fa0ff,
+		color: 0x5f80df,
 		bondAlbedo: 0.290,
 		a_0: 30.06992276, a_dot: 0.00026291, // a
 		e_0: 0.00859048, e_dot: 0.00005105, // e
@@ -496,7 +496,7 @@ const planetInfo = {
 		diamKM: 3474,
 		polarRadius: 1736.0,
 		eqRadius: 1738.1,
-		color: 0x251e25,
+		color: 0x7e7f7a, //251e25,
 		bondAlbedo: 0.11,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
