@@ -1,8 +1,14 @@
+import {
+	Vector3,
+} from '../../js/three.js/three.module.js';
+
 import Chord from './Chord.js';
 import { ssettings, } from './SSettings.js';
 import { distance, unit } from './StarBase.js';
 import { viewer } from './Viewer.js';
 import Utils from './Utils.js';
+
+let wPos = new Vector3();
 
 class PlanetChordSet {
 
@@ -76,7 +82,8 @@ class PlanetChordSet {
 				let chord = chordPool[ ( chordIdx + pos ) % len ];
 				planetChordMap[ planet.name ] = chord;
 				chord.planet = planet;
-				chord.setPan( planet.nearestToRay.project( viewer.camera.camera ).x );
+				planet.getWorldPosition( wPos );
+				chord.setPan( wPos.project( viewer.camera.camera ).x );
 
 			} else {
 
