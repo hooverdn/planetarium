@@ -424,10 +424,15 @@ LabeledStar.getStarsNearRay = function () {
 
 	const pos = new Vector3();
 	const distSq = distance * distance;
+	const rayPoint = new Vector3();
 
 	return function ( ray, tol, starsNearRay ) {
 
 		starsNearRay = starsNearRay || [];
+
+		// Point on the ray that is near the sphere of fixed stars.
+		rayPoint.copy( ray.direction );
+		rayPoint.multiplyScalar( distance ).add( ray.origin );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
@@ -435,10 +440,13 @@ LabeledStar.getStarsNearRay = function () {
 			if ( star.getPosition ) { // && star.getBrightness() > .01 &&
 
 				star.getPosition( pos );
-				let rayDistSq = ray.distanceSqToPoint( pos );
-				if ( ( rayDistSq - Math.pow( star.getRadius(), 2 ) ) / distSq
-					 < tol * tol ) {
+				let rayDistSq = rayPoint.distanceToSquared( pos );
+				let starRadius = star.getRadius();
+				let limit =
+					Math.max( 0, rayDistSq - starRadius * starRadius ) / distSq;
+				if ( limit < tol * tol ) {
 
+					star.gain = 1 - limit / ( tol * tol );
 					// star.relDist =
 					// 	1 - Math.sqrt( rayDistSq / ( tol * tol * distSq + star.getRadius() ) );
 					// star.relDist = Utils.clamp( 2 * star.relDist, 0, 1 );
