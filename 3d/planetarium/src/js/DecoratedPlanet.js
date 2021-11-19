@@ -128,9 +128,6 @@ class DecoratedPlanet {
 
 		this.spherical = new Spherical();
 
-		// to record point neareast to a ray, for planetsNearRayRel
-		this.nearestToRay = new Vector3();
-
 		this.orbitQPole = new Quaternion();
 		if ( this.planet.refPlane ) {
 
