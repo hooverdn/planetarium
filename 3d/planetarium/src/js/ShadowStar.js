@@ -29,7 +29,6 @@ import {
 
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import StarLabel, { planetColorCode, moonColorCode } from './StarLabel.js';
-import { ssettings } from './SSettings.js';
 
 const planetPriority = [
 	'sun',
@@ -110,14 +109,6 @@ class ShadowStar {
 		this.name = this.planet.name;
 
 	}
-
-	// getLabelHeight( zoom ) {
-
-	// 	zoom = zoom || 1.0;
-	// 	return this.label.labelMesh.height
-	// 		* StarLabel.getStarScaleFactor( zoom ) / this.label.scaleFactor;
-
-	// }
 
 	getShortName() {
 
@@ -243,8 +234,6 @@ class ShadowStar {
 			}
 
 			invisible = zoom * this.label.scaleFactor / diffLen < lim2 || invisible;
-			// if ( this.planet.parentPlanet === planets.uranus )
-			// 	console.log( this.planet.name, zoom * this.label.scaleFactor / diffLen );
 
 		}
 
@@ -487,7 +476,6 @@ ShadowStar.getPlanetsNearRay = function () {
 				ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
 			if ( sinRayAngle < tol ) {
 
-				planet.sinRayAngle = sinRayAngle;
 				planetsNearRay.push( planet );
 
 			}
@@ -505,7 +493,6 @@ ShadowStar.getPlanetsNearRay = function () {
 						ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
 					if ( sinRayAngle < tol ) {
 
-						moon.sinRayAngle = sinRayAngle;
 						planetsNearRay.push( moon );
 
 					}
@@ -561,7 +548,7 @@ ShadowStar.getPlanetsNearRayRel = function () {
 			planet.getWorldPosition( wPos );
 			ray.closestPointToPoint( wPos, nearestRayPoint );
 
-			if ( nearestRayPoint.distanceToSquared( ray.origin ) > 0.00001 ) {
+			if ( nearestRayPoint.distanceToSquared( ray.origin ) > 1e-12 ) {
 
 				let sinRayAngle = nearestRayPoint.distanceTo( wPos );
 				if ( sinRayAngle < ( 1 + tol ) * planet.magnifiedRadius &&
@@ -586,7 +573,7 @@ ShadowStar.getPlanetsNearRayRel = function () {
 					moon.getWorldPosition( wPos );
 					ray.closestPointToPoint( wPos, nearestRayPoint );
 
-					if ( nearestRayPoint.distanceToSquared( ray.origin ) > 0.00001 ) {
+					if ( nearestRayPoint.distanceToSquared( ray.origin ) > 1e-12 ) {
 
 						let sinRayAngle = nearestRayPoint.distanceTo( wPos );
 						if ( sinRayAngle < ( 1 + tol ) * moon.magnifiedRadius ) {
@@ -604,8 +591,6 @@ ShadowStar.getPlanetsNearRayRel = function () {
 
 		}
 
-		//if ( planetsNearRay.length > 0 )
-		//console.log( planetsNearRay.map( planet => planet.name ) );
 		return planetsNearRay;
 
 	};
@@ -619,8 +604,6 @@ ShadowStar.prototype.updatePositionEtc = function () {
 	const cameraWPos = new Vector3();
 	const parentWPos = new Vector3();
 	const diff = new Vector3();
-	const parentDiff0 = new Vector3();
-	const parentDiff1 = new Vector3();
 	const parentNPole = new Vector3();
 
 	return function ( zoom ) {
@@ -631,41 +614,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		this.planet.getWorldPosition( planetWPos );
 		this.camera.getWorldPosition( cameraWPos );
 
-		let baseLen = 30 * parent.radius;
-		let parentDiffLen0 = parentDiff0.subVectors( parentWPos, cameraWPos ).length();
-		let parentDiffLen1 = 0;
 		let diffLen0 = diff.subVectors( planetWPos, cameraWPos ).length();
-		// if ( parentDiffLen0 > baseLen ) {
-
-		// 	parentDiff0.normalize();
-		// 	parentDiff1.copy( parentDiff0 );
-		// 	parentDiffLen1 = parentDiffLen0 - baseLen;
-		// 	parentDiffLen0 = baseLen;
-		// 	parentDiff0.multiplyScalar( parentDiffLen0 );
-		// 	parentDiff1.multiplyScalar( parentDiffLen1 );
-
-		// 	cameraWPos.sub( parentDiff1 ).multiplyScalar( - 1 );
-
-		// }
-
-		// this way, because we use diff later
-		//let diffLen1 = diff.subVectors( planetWPos, cameraWPos ).length();
-
-		//if ( this.planet === DecoratedPlanet.homePlanet ) parentDiffLen /= 20;
-		//let homePlanet = DecoratedPlanet.homePlanet;
-
-		// if ( this.planet.isInnerPlanet() && homePlanet === planets.uranus ) {
-
-		// 	this.label.setZoom( zoom, diffLen / 1.2 );
-
-		// } else if ( this.planet.isInnerPlanet() && homePlanet === planets.neptune ) {
-
-		// 	this.label.setZoom( zoom, diffLen / 1.4 );
-
-		// } else {
-
-		// let exp =
-		// 	this.name === 'Margaret' ? 0.85 : ( parent !== planets.sun ? 0.1 : 0.3 );
 
 		let cSun =
 			70 * planets.sun.radius / Math.pow( 100 * planets.sun.radius, 0.85 );
@@ -684,54 +633,14 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		} else {
 
-			// The first term is suppose to limit label size close up.
-			// The second slows label shrinkage over distance.
-			//let f1 = 2.0 * Math.pow( diffLen0, 0.85 );
-			let c1 = 4 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.8 );
-			let f1 = c1 * Math.pow( diffLen0, 0.8 );
-
-			let c2 = 5 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.75 );
-			let f2 = c2 * Math.pow( diffLen0, 0.75 );
-
 			fSun *= 2;
 
-			//let f3 = 20 * Math.pow( diffLen0, 0.55 );
-			let factor = Math.min( f1, 2 * diffLen0 );//Math.min( f1, Math.max( f2, fSun ) );
-			//console.log( this.name, f1, this.planet.radius );
-			//	3.0 * 101 * planets.sun.radius / Math.pow( 101 * planets.sun.radius, 0.85 ) );
-			let scale = this.label.setZoom( zoom, factor );
-
 		}
-
-		// this.tooSmall = this.planet.radius * zoom / diffLen < 0.00003;
-		// if ( this.tooSmall && this.planet.isInnerPlanet() )
-		// 	console.log( this.name, this.planet.radius * zoom / diffLen );
-		// let tooClose =
-		// 	this.planet.parentPlanet &&
-		// 	this.planetParentPlanet === DecoratedPlanet.homePlanet;
-		// if ( this.planet.parentPlanet ) {
-
-		// 	tooClose = planetWPos.distanceTo( parentWPos ) < this.planet.parentPlanet.radius;
-
-		// }
-		// if ( tooSmall || tooClose ) {
-
-		// 	//console.log( this.planet.name, tooSmall, tooClose );
-
-		// }
-
 
 		// Find a point at distance from center along line from camera
 		// to planet position.
 		// The following is approximate, based on camera position length
 		// being small compared to distance.
-
-		// this.planetInvisible =
-		// 	this.planet.parentPlanet !== undefined &&
-		// 	this.planet.parentPlanet !== DecoratedPlanet.homePlanet &&
-		// 	this.planet.parentPlanet !== DecoratedPlanet.homePlanet.parentPlanet;
-
-		// if ( ! this.planetInvisible ) {
 
 		this.position.copy( planetWPos );
 		this.radius = this.planet.eqRadius;
