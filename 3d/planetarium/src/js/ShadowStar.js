@@ -633,7 +633,15 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		} else {
 
+			// The first term is suppose to limit label size close up.
+			// The second slows label shrinkage over distance.
+			let c1 = 4 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.8 );
+			let f1 = c1 * Math.pow( diffLen0, 0.8 );
+
 			fSun *= 2;
+
+			let factor = Math.min( f1, 2 * diffLen0 );
+			this.label.setZoom( zoom, factor );
 
 		}
 
