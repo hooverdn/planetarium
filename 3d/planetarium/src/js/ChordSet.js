@@ -116,6 +116,25 @@ class ChordSet {
 
 	}
 
+	updatePan() {
+
+		let chordPool = this._chordPool;
+		for ( let idx = 0; idx < chordPool.length; idx ++ ) {
+
+			let chord = chordPool[ idx ];
+			let star = chord.star;
+
+			if ( star ) {
+
+				star.getPosition( tmp );
+				chord.setPan( tmp.project( viewer.camera.camera ).x );
+
+			}
+
+		}
+
+	}
+
 }
 
 export default ChordSet;

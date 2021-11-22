@@ -136,6 +136,25 @@ class PlanetChordSet {
 
 	}
 
+	updatePan() {
+
+		let chordPool = this._chordPool;
+		for ( let idx = 0; idx < chordPool.length; idx ++ ) {
+
+			let chord = chordPool[ idx ];
+			let planet = chord.planet;
+
+			if ( planet ) {
+
+				planet.getWorldPosition( wPos );
+				chord.setPan( wPos.project( viewer.camera.camera ).x );
+
+			}
+
+		}
+
+	}
+
 }
 
 export default PlanetChordSet;
