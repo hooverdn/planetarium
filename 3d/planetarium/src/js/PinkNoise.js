@@ -28,8 +28,7 @@ class PinkNoise {
 
 		//this._gainNode.gain.value = gain;
 
-		let time = audioCtx.currentTime + 0.05;//after;
-		this._gainNode.gain.cancelAndHoldAtTime( audioCtx.currentTime );
+		let time = audioCtx.currentTime + after;
 		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
 
 		if ( gain > 0.01 ) this._audioElement.play();

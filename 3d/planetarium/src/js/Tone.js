@@ -78,7 +78,7 @@ class Tone {
 		after = this._started ? ( after || 0.00001 ) : 0;
 
 		let time = audioCtx.currentTime + after;
-		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.01, time );
+		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
 
 	}
 
@@ -101,7 +101,7 @@ class Tone {
 
 	setInactive( after ) {
 
-		this.setGain( 0.00001, after );
+		this.setGain( 0, after );
 
 	}
 
@@ -110,7 +110,7 @@ class Tone {
 		after = after || 0;
 		let stopTime = audioCtx.currentTime + after;
 
-		this._gainNode.gain.exponentialRampToValueAtTime( 0.00001, stopTime );
+		this.setGain( 0, stopTime );
 		this._oscillator.stop( stopTime );
 		this._started = false;
 

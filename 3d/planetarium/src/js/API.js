@@ -692,9 +692,9 @@ class API {
 
 			if ( chordSets ) {
 
-				chordSets.stars.setActive( [], 0.3 );
-				chordSets.planets.setActive( [], 0.3 );
-				chordSets.ringChord.setInactive( 0.3 );
+				chordSets.stars.setActive( [], 0.05 );
+				chordSets.planets.setActive( [], 0.05 );
+				chordSets.ringChord.setInactive( 0.05 );
 
 			}
 
@@ -739,8 +739,8 @@ class API {
 	static cycleAudio() {
 
 		audioState = ( audioState + 1 ) % 3;
-		chordSets.stars.setActive( [], 0.3 );
-		chordSets.planets.setActive( [], 0.3 );
+		chordSets.stars.setActive( [], 0.05 );
+		chordSets.planets.setActive( [], 0.05 );
 
 		if ( audioState === DISABLED ) {
 

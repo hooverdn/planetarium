@@ -104,30 +104,21 @@ class Chord {
 
 	setPan( pan ) {
 
-		if ( pan < - 1 || pan > 1 )
-			console.log( 'setPan', pan );
-		this.panner.pan.cancelAndHoldAtTime( audioCtx.currentTime );
-		this.panner.pan.linearRampToValueAtTime( pan, audioCtx.currentTime + 0.3 );
+		this.panner.pan.linearRampToValueAtTime( pan, audioCtx.currentTime + 0.05 );
 
 	}
 
 	setFromRGB( rr, gg, bb, after, gain ) {
 
-		//this.setChord( Dminor, [ rr / 2040, gg / 2040, bb / 2040 ], after );
 		hsv = Utils.floatRgbToHsv( rr, gg, bb, hsv );
-		//console.log( 'setFromRgb', rr, gg, bb, hsv );
+
 		// Rollup problem if we just put RHSs into an array.
 		let f1 = C * ( 3 * ( 1 + hsv.hue / 360 ) - 2 );
-		//let f2 = f1 / sol;
-		//let f2 = f1 / 2;
 
-		//let g1 = Math.min( hsv.sat, 2 * hsv.lum ) / 12;
 		// Do we want total energy related to luminance?
 		let g1 = hsv.sat * hsv.val * 0.6;
-		//Math.min( hsv.sat, 4 * hsv.lum ) / 12;
 		let g2 = ( 1 - hsv.sat ) * hsv.val * 0.6; //Math.max( hsv.lum - hsv.sat, 0.001 ) / 3;
 		g1 *= ( C / f1 );
-		//g2 *= 1.5;
 
 		if ( gain ) {
 
@@ -139,7 +130,6 @@ class Chord {
 		}
 
 		this.setChord( f1, g1, g2, after );
-		console.log( hsv, 'freq', f1, 'gain', g1, g2 );
 
 	}
 
