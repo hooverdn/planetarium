@@ -25,7 +25,7 @@ import Tone,
 	Ca,
 	audioCtx,
 } from './Tone.js';
-import PinkNoise from './PinkNoise.js';
+import Noise from './Noise.js';
 import Utils from './Utils.js';
 
 let Aminor = [ A, C, E ];
@@ -44,18 +44,19 @@ class Chord {
 		this._tone = new Tone( this.panner );
 		this._tone.start();
 
-		this._pink = new PinkNoise( this.panner );
+		this._noise = new Noise( this.panner );
+		this._noise.start();
 
 		this.gainBoost = 1;
 
 	}
 
-	setChord( frequency, toneGain, pinkGain, after ) {
+	setChord( frequency, toneGain, noiseGain, after ) {
 
 		//console.log( 'setChord', frequencies, gains );
 		this._tone.setFrequency( frequency, after );
 		this._tone.setGain( toneGain, after );
-		this._pink.setGain( pinkGain, after );
+		this._noise.setGain( noiseGain, after );
 
 	}
 
@@ -64,21 +65,21 @@ class Chord {
 		let active = false;
 		let len = this._tones.length;
 
-		return this._tone.isActive() || this._pink.isActive();
+		return this._tone.isActive() || this._noise.isActive();
 
 	}
 
 	setInactive( after ) {
 
 		this._tone.setInactive( after );
-		this._pink.setInactive( after );
+		this._noise.setInactive( after );
 
 	}
 
 	start( after ) {
 
 		this._tone.start( after );
-		this._pink.start( after );
+		this._noise.start( after );
 
 		this._started = true;
 
@@ -87,7 +88,7 @@ class Chord {
 	stop( after ) {
 
 		this._tone.stop( after );
-		this._pink.stop( after );
+		this._noise.stop( after );
 
 		this._started = false;
 
@@ -98,7 +99,7 @@ class Chord {
 		if ( this._started ) this.stop();
 
 		this._tone.reset();
-		this._pink.reset();
+		this._noise.reset();
 
 	}
 
