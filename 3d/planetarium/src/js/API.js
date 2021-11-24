@@ -729,6 +729,11 @@ class API {
 				ringChord: new Chord( 2 ),
 			};
 
+			let noiseHz = ssettings.get( 'audio', 'noiseHz' );
+			chordSets.stars.setNoiseHz( noiseHz );
+			chordSets.planets.setNoiseHz( noiseHz );
+			chordSets.ringChord.setNoiseHz( noiseHz );
+
 		}
 
 		return chordSets;

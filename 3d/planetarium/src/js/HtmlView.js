@@ -343,6 +343,37 @@ class HtmlView {
 			'stars', 'restore',
 			Thizz.setStarValues
 		);
+
+		API.addSettingsListener(
+			'audio', 'noiseHz',
+			function ( cl ) {
+
+				Thizz.setNumber( 'audio', 'noiseHz', cl );
+
+			}
+
+		);
+
+		API.addSettingsListener(
+			'audio', 'planetMargin',
+			function ( cl ) {
+
+				Thizz.setNumber( 'audio', 'planetMargin', cl );
+
+			}
+
+		);
+
+		API.addSettingsListener(
+			'audio', 'starMargin',
+			function ( cl ) {
+
+				Thizz.setNumber( 'audio', 'starMargin', cl );
+
+			}
+
+		);
+
 		API.addSettingsListener(
 			'planets', 'restore',
 			Thizz.setPlanetValues
@@ -840,6 +871,14 @@ class HtmlView {
 
 	}
 
+	static setAudioValues() {
+
+		Thizz.setNumber( 'audio', 'noiseHz' );
+		Thizz.setNumber( 'audio', 'planetMargin' );
+		Thizz.setNumber( 'audio', 'starMargin' );
+
+	}
+
 	static setInformationValues() {
 
 		//Thizz.setOsControls();
@@ -1015,6 +1054,7 @@ class HtmlView {
 		Thizz.setTimeValues();
 		Thizz.setStarValues();
 		Thizz.setPlanetValues();
+		Thizz.setAudioValues();
 
 		// if ( document.getElementById( 'os-time' )
 		// 	 && API.getSetting( 'information', 'os-controls-on' ) ) {

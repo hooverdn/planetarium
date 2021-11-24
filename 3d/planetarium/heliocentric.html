@@ -797,7 +797,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
     </div>
 
-    <div id="audio-span" class="accordion">
+    <div class="accordion">
 	  <table>
 		<tr>
 		  <td><input type="button" style="width: 1em;" id="audio-button" value="&plus;"></td>
@@ -808,11 +808,50 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div id="audio" class="control">
 	  <table class="nonoption rowspaced">
         <tr>
-		  <td>Audio &ndash; must enable each time you load the Planetarium</td>
+		  <td colspan="2">Audio &ndash; must enable each time you load the Planetarium</td>
 		  <td>
 			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
 		  </td>
 		</tr>
+		<tr class="advanced">
+          <td>
+            Noise pitch
+          </td>
+          <td>
+            <input type="range" id="noiseHz-range" min="10" max="1000" step="1"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d3" id="noiseHz-number" min="10" max="1000"
+				   step="1" tabindex="1">Hz
+          </td>
+        </tr>
+		<tr class="advanced">
+          <td>
+            Planet margin
+          </td>
+          <td>
+            <input type="range" id="planetMargin-range" min="0" max="5" step="0.1"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d3" id="planetMargin-number" min="0" max="5"
+				   step="0.1" tabindex="1">
+          </td>
+        </tr>
+		<tr class="advanced">
+          <td>
+            Star margin
+          </td>
+          <td>
+            <input type="range" id="starMargin-range" min="0" max="10" step="0.1"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d3" id="starMargin-number" min="0" max="10"
+				   step=".1" tabindex="1">&deg;
+          </td>
+        </tr>
 	  </table>
 	</div>
 

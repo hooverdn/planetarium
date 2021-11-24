@@ -155,6 +155,17 @@ class PlanetChordSet {
 
 	}
 
+	setNoiseHz( noiseHz ) {
+
+		let chordPool = this._chordPool;
+		for ( let idx = 0; idx < chordPool.length; idx ++ ) {
+
+			chordPool[ idx ].setNoiseHz( noiseHz );
+
+		}
+
+	}
+
 }
 
 export default PlanetChordSet;

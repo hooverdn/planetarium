@@ -348,7 +348,7 @@ class LabeledStar extends DecoratedStar {
 
 		if ( this.mesh.parent ) {
 
-			this.mesh.parent.updateMatrixWorld();
+			this.mesh.parent.updateWorldMatrix( true );
 			this.mesh.localToWorld( vtr );
 
 		}
@@ -362,7 +362,7 @@ class LabeledStar extends DecoratedStar {
 
 		if ( this.mesh.parent ) {
 
-			this.mesh.parent.updateMatrixWorld();
+			this.mesh.parent.updateWorldMatrix( true );
 			this.mesh.worldToLocal( vtr );
 
 		}

@@ -297,7 +297,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		enableExpandButton( 'planets-button', 'planets' );
 		enableExpandButton( 'stars-button', 'stars' );
 		enableExpandButton( 'information-button', 'information' );
-		enableExpandButton( 'audio-button', 'options' );
+		enableExpandButton( 'audio-button', 'audio' );
 		enableExpandButton( 'options-button', 'options' );
 
 		addListenerById(
@@ -656,10 +656,51 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'free_mode_enabled', 'click',
 			() => HC.updateFreeModeEnabled()
 		);
+
 		addListenerById(
 			'audio_enabled', 'click',
 			() => HC.updateAudioEnabled()
 		);
+
+		addListenerById(
+			'noiseHz-range', input,
+			() => HC.updateNumber( 'audio', 'noiseHz', 'range', 'number' ) );
+		addListenerById(
+			'noiseHz-number', input,
+			() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
+		// addListenerById(
+		// 	'noiseHz-number', 'change',
+		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
+		addListenerById( 'noiseHz-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'noiseHz-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'planetMargin-range', input,
+			() => HC.updateNumber( 'audio', 'planetMargin', 'range', 'number' ) );
+		addListenerById(
+			'planetMargin-number', input,
+			() => HC.updateNumber( 'audio', 'planetMargin', 'number', 'range' ) );
+		// addListenerById(
+		// 	'planetMargin-number', 'change',
+		// 	() => HC.updateNumber( 'audio', 'planetMargin', 'number', 'range' ) );
+		addListenerById( 'planetMargin-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'planetMargin-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'starMargin-range', input,
+			() => HC.updateNumber( 'audio', 'starMargin', 'range', 'number' ) );
+		addListenerById(
+			'starMargin-number', input,
+			() => HC.updateNumber( 'audio', 'starMargin', 'number', 'range' ) );
+		// addListenerById(
+		// 	'starMargin-number', 'change',
+		// 	() => HC.updateNumber( 'audio', 'starMargin', 'number', 'range' ) );
+		addListenerById( 'starMargin-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'starMargin-number', 'mouseup', preventMouseWheelDefault );
+
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',

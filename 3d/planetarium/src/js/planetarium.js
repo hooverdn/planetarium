@@ -751,15 +751,18 @@ function init2( window ) {
 		let clientX = 0.5 * rect.width + rect.left;
 		let clientY = 0.5 * rect.height + rect.top;
 
+		let planetMargin = ssettings.get( 'audio', 'planetMargin' );
 		let planetsNearRayRel =
-			ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
+			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetMargin );
 
 		playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		// 5 degree tolerance for stars.
+		let starMargin = ssettings.get( 'audio', 'starMargin' );
+		starMargin *= Math.PI / 180;
 		let starsNearRay =
 			planetSound ? [] :
-				LabeledStar.getStarsNearRay( raycaster.ray, 10 * tolerance / viewer.getZoom() );
+				LabeledStar.getStarsNearRay( raycaster.ray, starMargin / viewer.getZoom() );
 
 		playStarSounds( chordSets, starsNearRay );
 
@@ -794,7 +797,9 @@ function init2( window ) {
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
-			let planetsNearRayRel = ShadowStar.getPlanetsNearRayRel( raycaster.ray, 0.5 );
+			let planetMargin = ssettings.get( 'audio', 'planetMargin' );
+			let planetsNearRayRel =
+				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetMargin );
 			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		}
@@ -1009,7 +1014,23 @@ function init2( window ) {
 
 		}
 
-		playStarSounds( chordSets, planetSound ? [] : starsNearRay );
+		if ( planetSound ) {
+
+			playStarSounds( chordSets, [] );
+
+		} else {
+
+			let starMargin = ssettings.get( 'audio', 'starMargin' );
+			starMargin *= Math.PI / 180;
+			starsNearRay =
+				LabeledStar.getStarsNearRay(
+					raycaster.ray,
+					( touch ? 3 * starMargin : starMargin ) / viewer.getZoom()
+				);
+
+			playStarSounds( chordSets,starsNearRay );
+
+		}
 
 	}
 
@@ -1438,6 +1459,20 @@ function init2( window ) {
 
 			let brt = ssettings.get( 'planets', 'sunbrightness' );
 			pointLight.intensity = brt * sunBaseBrightness;
+
+		} );
+
+	ssettings.addListener( 'audio', 'noiseHz',
+		function ( noiseHz ) {
+
+			let chordSets = API.getPointerChordSets();
+			if ( chordSets ) {
+
+				chordSets.stars.setNoiseHz( noiseHz );
+				chordSets.planets.setNoiseHz( noiseHz );
+				chordSets.ringChord.setNoiseHz( noiseHz );
+
+			}
 
 		} );
 

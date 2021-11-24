@@ -60,6 +60,12 @@ class Chord {
 
 	}
 
+	setNoiseHz( noiseHz ) {
+
+		this._noise.setHz( noiseHz );
+
+	}
+
 	isActive() {
 
 		let active = false;
