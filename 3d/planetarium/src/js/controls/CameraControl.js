@@ -39,6 +39,7 @@ import {
 	Vector3,
 } from '../../../js/three.js/three.module.js';
 import Utils from '../Utils.js';
+import API from '../API.js';
 import { ssettings } from '../SSettings.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
 import Annotation from '../Annotation.js';
@@ -364,6 +365,20 @@ let CameraControl = function ( viewer, renderer ) {
 		if ( ! crossedBounds )
 			reportChange( event.clientX, event.clientY );
 
+		let chordSets = API.getPointerChordSets();
+		if ( chordSets ) {
+
+			//viewer.camera.updateWorldMatrix( true );
+			chordSets.stars.updatePan();
+			chordSets.planets.updatePan();
+
+			let canvas = renderer.domElement;
+			let rect = canvas.getBoundingClientRect();
+			chordSets.ringChord.setPan(
+				( ( event.clientX - rect.left ) / rect.width ) * 2 - 1 );
+
+		}
+
 	}
 
 	function touchmove( event ) {
@@ -379,6 +394,19 @@ let CameraControl = function ( viewer, renderer ) {
 
 			if ( ! crossedBounds )
 				reportChange( event.touches[ 0 ].clientX, event.touches[ 0 ].clientY );
+
+			let chordSets = API.getPointerChordSets();
+			if ( chordSets ) {
+
+				chordSets.stars.updatePan();
+				chordSets.planets.updatePan();
+
+				let canvas = renderer.domElement;
+				let rect = canvas.getBoundingClientRect();
+				chordSets.ringChord.setPan(
+					( ( event.touches[ 0 ].clientX - rect.left ) / rect.width ) * 2 - 1 );
+
+			}
 
 			break;
 

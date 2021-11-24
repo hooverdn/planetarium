@@ -579,16 +579,6 @@ function init2( window ) {
 
 			}
 
-			let chordSets = API.getPointerChordSets();
-			if ( chordSets ) {
-
-				chordSets.stars.updatePan();
-				chordSets.planets.updatePan();
-				chordSets.ringChord.setPan(
-					event.clientX - 0.5 * renderer.domElement.clientWidth );
-
-			}
-
 		} else {
 
 			showInfo( event.clientX, event.clientY );
@@ -1028,7 +1018,7 @@ function init2( window ) {
 					( touch ? 3 * starMargin : starMargin ) / viewer.getZoom()
 				);
 
-			playStarSounds( chordSets,starsNearRay );
+			playStarSounds( chordSets, starsNearRay );
 
 		}
 
@@ -1269,16 +1259,6 @@ function init2( window ) {
 					msg.style.display = 'none';
 
 				}
-
-			}
-
-			let chordSets = API.getPointerChordSets();
-			if ( chordSets ) {
-
-				chordSets.stars.updatePan();
-				chordSets.planets.updatePan();
-				chordSets.ringChord.setPan(
-					pageX - 0.5 * renderer.domElement.clientWidth );
 
 			}
 
