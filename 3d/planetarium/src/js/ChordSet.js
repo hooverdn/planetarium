@@ -7,6 +7,7 @@ import Chord from './Chord.js';
 import { ssettings, } from './SSettings.js';
 import { distance, unit } from './StarBase.js';
 import { viewer } from './Viewer.js';
+import Utils from './Utils.js';
 
 let tmp = new Vector3();
 
@@ -96,13 +97,29 @@ class ChordSet {
 
 		} );
 
+		let starMargin = ssettings.get( 'audio', 'starMargin' );
 		this._chordPool.forEach( chord => {
 
 			if ( chord.star ) {
 
 				let star = chord.star;
+				let radius = star.radius;
+				let distToRay = star.distToRay;
+				let gain;
+
+				if ( starMargin === 0 ) {
+
+					gain = distToRay <= radius ? 1 : 0;
+
+				} else {
+
+					gain = 1 + ( 1 / starMargin ) * ( 1 - distToRay / radius );
+					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
+
+				}
+
 				let color = star.mesh.material.color;
-				chord.setFromRGB( color.r, color.g, color.b, after, star.gain );
+				chord.setFromRGB( color.r, color.g, color.b, after, gain );
 
 			} else {
 

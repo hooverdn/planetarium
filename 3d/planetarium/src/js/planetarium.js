@@ -752,7 +752,7 @@ function init2( window ) {
 		starMargin *= Math.PI / 180;
 		let starsNearRay =
 			planetSound ? [] :
-				LabeledStar.getStarsNearRay( raycaster.ray, starMargin / viewer.getZoom() );
+				LabeledStar.getStarsNearRayRel( raycaster.ray, starMargin );
 
 		playStarSounds( chordSets, starsNearRay );
 
@@ -1011,11 +1011,10 @@ function init2( window ) {
 		} else {
 
 			let starMargin = ssettings.get( 'audio', 'starMargin' );
-			starMargin *= Math.PI / 180;
 			starsNearRay =
-				LabeledStar.getStarsNearRay(
+				LabeledStar.getStarsNearRayRel(
 					raycaster.ray,
-					( touch ? 3 * starMargin : starMargin ) / viewer.getZoom()
+					touch ? 3 * starMargin : starMargin
 				);
 
 			playStarSounds( chordSets, starsNearRay );

@@ -442,21 +442,50 @@ LabeledStar.getStarsNearRay = function () {
 				star.getPosition( pos );
 				let rayDistSq = rayPoint.distanceToSquared( pos );
 				let starRadius = star.getRadius();
-				let limit =
-					Math.max( 0, rayDistSq - starRadius * starRadius ) / distSq;
-				if ( limit < tol * tol ) {
 
-					star.gain = 1 - limit / ( tol * tol );
-					// star.relDist =
-					// 	1 - Math.sqrt( rayDistSq / ( tol * tol * distSq + star.getRadius() ) );
-					// star.relDist = Utils.clamp( 2 * star.relDist, 0, 1 );
+				if ( rayDistSq < starRadius * starRadius + distSq * tol * tol ) {
+
 					starsNearRay.push( star );
-					// if ( star.getCommonName() === 'Sirius' )
-					// console.log( star.getLongName(), 'pos', pos, 'rayDistSq',
-					// 			 rayDistSq, 'star radius', star.getRadius(),
-					// 			 'distSq', distSq,
-					// 			 ( rayDistSq - Math.pow( star.getRadius(), 2 ) ) / distSq,
-					// 			 tol * tol );
+
+				}
+
+			}
+
+		}
+
+		return starsNearRay;
+
+	};
+
+}();
+
+LabeledStar.getStarsNearRayRel = function () {
+
+	const pos = new Vector3();
+	const distSq = distance * distance;
+	const rayPoint = new Vector3();
+
+	return function ( ray, tol, starsNearRay ) {
+
+		starsNearRay = starsNearRay || [];
+
+		// Point on the ray that is near the sphere of fixed stars.
+		rayPoint.copy( ray.direction );
+		rayPoint.multiplyScalar( distance ).add( ray.origin );
+
+		for ( let idx = 0; idx < allStars.length; idx ++ ) {
+
+			let star = allStars[ idx ];
+			if ( star.getPosition ) {
+
+				star.getPosition( pos );
+				let rayDistSq = rayPoint.distanceToSquared( pos );
+				let starRadius = star.getRadius();
+
+				if ( rayDistSq < starRadius * starRadius * ( 1 + tol ) * ( 1 * tol ) ) {
+
+					star.distToRay = Math.sqrt( rayDistSq );
+					starsNearRay.push( star );
 
 				}
 

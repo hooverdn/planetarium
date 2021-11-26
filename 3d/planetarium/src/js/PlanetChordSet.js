@@ -96,19 +96,33 @@ class PlanetChordSet {
 
 		} );
 
+		let planetMargin = ssettings.get( 'audio', 'planetMargin' );
 		chordPool.forEach( chord => {
 
 			if ( chord.planet ) {
 
 				let planet = chord.planet;
 				let radius = planet.magnifiedRadius;
+				let distToRay = planet.distToRay;
+				let gain;
+
+				if ( planetMargin === 0 ) {
+
+					gain = distToRay <= radius ? 1 : 0;
+
+				} else {
+
+					gain = 1 + ( 1 / planetMargin ) * ( 1 - distToRay / radius );
+					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
+
+				}
 
 				if ( planet.name === 'Sun' ) {
 
 					let color = planet.mesh.material.color;
 					chord.setFromRGB(
 						color.r, color.g, color.b,
-						after, Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
+						after, gain
 					);
 
 				} else {
@@ -118,8 +132,7 @@ class PlanetChordSet {
 						( color >> 16 ) / 255,
 						( 0xFF & ( color >> 8 ) ) / 255,
 						( 0xFF & color ) / 255,
-						after,
-						Utils.clamp( ( 3 - 2 * planet.sinRayAngle / radius ), 0, 1 )
+						after, gain
 					);
 
 				}
