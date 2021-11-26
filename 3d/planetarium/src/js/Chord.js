@@ -119,6 +119,8 @@ class Chord {
 
 		if ( gain ) {
 
+			// HSV gives brighter sound for blue stars than HSI does,
+			// though it may have more clicks.
 			hsv = Utils.floatRgbToHsv( rr, gg, bb, hsv );
 
 			// Rollup problem if we just put RHSs into an array.

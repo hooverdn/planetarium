@@ -1031,6 +1031,7 @@ Utils.floatRgbToHsv = function ( rr, gg, bb, hsv ) {
 
 		// for debugging
 		console.log( 'sat < 0', rr, gg, bb, hsv );
+		hsv.sat = 0;
 
 	}
 
@@ -1041,6 +1042,46 @@ Utils.floatRgbToHsv = function ( rr, gg, bb, hsv ) {
 Utils.intRgbToHsv = function ( rr, gg, bb, hsl ) {
 
 	return Utils.floatRgbToHsv( rr / 255, gg / 255, bb / 255, hsl );
+
+};
+
+Utils.floatRgbToHsi = function ( rr, gg, bb, hsi ) {
+
+	let c_max = Math.max( rr, gg, bb );
+	let c_min = Math.min( rr, gg, bb );
+	let delta = c_max - c_min;
+
+	// val == intensity
+	// Second formula gives a brighter sound.
+	hsi.val = ( rr + gg + bb ) / 3;
+	//hsi.val = 0.2627 * rr + 0.6780 * gg + 0.0593 * bb;
+
+	if ( delta === 0 ) {
+
+		hsi.hue = 0;
+
+	} else {
+
+		hsi.hue = 60 *
+			( c_max === rr ? ( ( gg - bb ) / delta ) % 6 :
+			  c_max === gg ? ( bb - rr ) / delta + 2 :
+			  ( rr - gg ) / delta + 4 );
+		if ( hsi.hue < 0 ) hsi.hue += 360;
+
+	}
+
+	//hsi.sat = c_max === 0 ? 0 : delta / c_max;
+	hsi.sat = 1 - c_min / hsi.val;
+
+	if ( hsi.sat < 0 ) {
+
+		// for debugging
+		console.log( 'sat < 0', rr, gg, bb, hsi );
+		hsi.sat = 0;
+
+	}
+
+	return hsi;
 
 };
 
