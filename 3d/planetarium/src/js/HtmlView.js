@@ -355,23 +355,34 @@ class HtmlView {
 		);
 
 		API.addSettingsListener(
-			'audio', 'planetMargin',
+			'audio', 'planetHalo',
 			function ( cl ) {
 
-				Thizz.setNumber( 'audio', 'planetMargin', cl );
+				Thizz.setNumber( 'audio', 'planetHalo', cl );
 
 			}
 
 		);
 
 		API.addSettingsListener(
-			'audio', 'starMargin',
+			'audio', 'starHalo',
 			function ( cl ) {
 
-				Thizz.setNumber( 'audio', 'starMargin', cl );
+				Thizz.setNumber( 'audio', 'starHalo', cl );
 
 			}
 
+		);
+
+		API.addSettingsListener(
+			'audio', 'restore',
+			() => {
+
+				API.disableAudio();
+				Thizz.setValue( 'audio', 'audio_enabled', 'Disabled' );
+				Thizz.setAudioValues();
+
+			}
 		);
 
 		API.addSettingsListener(
@@ -874,8 +885,8 @@ class HtmlView {
 	static setAudioValues() {
 
 		Thizz.setNumber( 'audio', 'noiseHz' );
-		Thizz.setNumber( 'audio', 'planetMargin' );
-		Thizz.setNumber( 'audio', 'starMargin' );
+		Thizz.setNumber( 'audio', 'planetHalo' );
+		Thizz.setNumber( 'audio', 'starHalo' );
 
 	}
 

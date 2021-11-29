@@ -97,7 +97,7 @@ class ChordSet {
 
 		} );
 
-		let starMargin = ssettings.get( 'audio', 'starMargin' );
+		let starHalo = ssettings.get( 'audio', 'starHalo' );
 		this._chordPool.forEach( chord => {
 
 			if ( chord.star ) {
@@ -107,13 +107,13 @@ class ChordSet {
 				let distToRay = star.distToRay;
 				let gain;
 
-				if ( starMargin === 0 ) {
+				if ( starHalo === 0 ) {
 
 					gain = distToRay <= radius ? 1 : 0;
 
 				} else {
 
-					gain = 1 + ( 1 / starMargin ) * ( 1 - distToRay / radius );
+					gain = 1 + ( 1 / starHalo ) * ( 1 - distToRay / radius );
 					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
 
 				}

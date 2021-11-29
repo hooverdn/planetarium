@@ -486,8 +486,8 @@ var defaultSettings = {
 	},
 	audio: {
 		noiseHz: 200,
-		planetMargin: 0.5,
-		starMargin: 10,
+		planetHalo: 0.5,
+		starHalo: 10,
 	},
 };
 

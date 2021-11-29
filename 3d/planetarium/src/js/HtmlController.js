@@ -105,6 +105,9 @@ class HtmlController {
 				API.rotate( undefined, undefined, value );
 				break;
 
+			case 'audio-noiseHz':
+				API.setNoiseHz( value );
+				break;
 
 			default:
 				API.setSetting( section, item, value );
@@ -865,6 +868,12 @@ class HtmlController {
 	static restorePlanetDefaults() {
 
 		API.restoreDefaults( 'planets' );
+
+	}
+
+	static restoreAudioDefaults() {
+
+		API.restoreDefaults( 'audio' );
 
 	}
 

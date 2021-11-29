@@ -740,6 +740,14 @@ class API {
 
 	}
 
+	static disableAudio() {
+
+		audioState = DISABLED;
+		chordSets.stars.setActive( [], 0.05 );
+		chordSets.planets.setActive( [], 0.05 );
+		audioCtx.suspend();
+
+	}
 
 	static cycleAudio() {
 
@@ -758,6 +766,15 @@ class API {
 		}
 
 		return audioState;
+
+	}
+
+	static setNoiseHz( hz ) {
+
+		chordSets.stars.setNoiseHz( hz );
+		chordSets.planets.setNoiseHz( hz );
+
+		API.setSetting( 'audio', 'noiseHz', hz );
 
 	}
 

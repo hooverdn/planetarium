@@ -96,7 +96,7 @@ class PlanetChordSet {
 
 		} );
 
-		let planetMargin = ssettings.get( 'audio', 'planetMargin' );
+		let planetHalo = ssettings.get( 'audio', 'planetHalo' );
 		chordPool.forEach( chord => {
 
 			if ( chord.planet ) {
@@ -106,13 +106,13 @@ class PlanetChordSet {
 				let distToRay = planet.distToRay;
 				let gain;
 
-				if ( planetMargin === 0 ) {
+				if ( planetHalo === 0 ) {
 
 					gain = distToRay <= radius ? 1 : 0;
 
 				} else {
 
-					gain = 1 + ( 1 / planetMargin ) * ( 1 - distToRay / radius );
+					gain = 1 + ( 1 / planetHalo ) * ( 1 - distToRay / radius );
 					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
 
 				}

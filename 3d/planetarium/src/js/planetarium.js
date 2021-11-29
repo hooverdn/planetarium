@@ -42,7 +42,6 @@ import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import DirectionText from './DirectionText.js';
-import Tone from './Tone.js';
 import Script from './Script.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -607,7 +606,7 @@ function init2( window ) {
 			msg.style.opacity = 0;
 			msg.style.display = 'none';
 
-		}, touch ? 5000 : 3000 );
+		}, touch ? 5000 : 2500 );
 
 	}
 
@@ -741,23 +740,25 @@ function init2( window ) {
 		let clientX = 0.5 * rect.width + rect.left;
 		let clientY = 0.5 * rect.height + rect.top;
 
-		let planetMargin = ssettings.get( 'audio', 'planetMargin' );
+		let planetHalo = ssettings.get( 'audio', 'planetHalo' );
 		let planetsNearRayRel =
-			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetMargin );
+			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo );
 
 		playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		// 5 degree tolerance for stars.
-		let starMargin = ssettings.get( 'audio', 'starMargin' );
-		starMargin *= Math.PI / 180;
+		let starHalo = ssettings.get( 'audio', 'starHalo' );
+		starHalo *= Math.PI / 180;
 		let starsNearRay =
 			planetSound ? [] :
-				LabeledStar.getStarsNearRayRel( raycaster.ray, starMargin );
+				LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo );
 
 		playStarSounds( chordSets, starsNearRay );
 
 	}
 
+
+	let lastFirstPlanet = null;
 
 	function showInfo( clientX, clientY, touch ) {
 
@@ -779,17 +780,28 @@ function init2( window ) {
 		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
 		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
 
-		// Sorry, hacky - mesh is not a planet mesh..
+		// Sorry, hacky - mesh is not a planet mesh.
 		let isRing = intersections.length > 0 && ! intersections[ 0 ].object.planet;
 
-		let planetSound = intersections.length > 0;
+		let noStarSounds = intersections.length > 0;
+		let firstPlanetIntersection =
+			intersections.find( intn => {
+
+				return intn.object.planet &&
+					intn.object.planet !== planets.barycenter &&
+					intn.object.planet !== planets[ 'earth-moon' ];
+
+			} );
+
+		let firstPlanetIntersected =
+			firstPlanetIntersection ? firstPlanetIntersection.object.planet : null;
 
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
-			let planetMargin = ssettings.get( 'audio', 'planetMargin' );
+			let planetHalo = ssettings.get( 'audio', 'planetHalo' );
 			let planetsNearRayRel =
-				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetMargin );
+				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo );
 			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		}
@@ -801,7 +813,7 @@ function init2( window ) {
 				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
 			);
 
-		if ( intersections.length || planetsNearRay.length > 0 ) {
+		if ( firstPlanetIntersected || planetsNearRay.length > 0 ) {
 
 			let unixtime = time.getTime();
 			getPositionInSolarSystem( viewer.camera, pos );
@@ -817,44 +829,34 @@ function init2( window ) {
 			// is in front of the planet, only it will be listed, but for
 			// now that seems rather neat.
 
-			let planetsIntersected = [];
-			for ( let idx = 0; idx < intersections.length; idx ++ ) {
+			if ( firstPlanetIntersected ) {
 
-				if ( msgHTML != '' ) {
+				if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
 
-					msgHTML += '<br>';
-
-				}
-
-				let planet = intersections[ idx ].object.planet;
-				if ( planet &&
-					 planet !== planets.barycenter &&
-					 planet !== planets[ 'earth-moon' ] ) {
-
-					planetsIntersected.push( planet );
-					msgHTML += planet.getDataString( unixtime, pos );
-					firstBodyThisTime = firstBodyThisTime || planet;
+					msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
 
 				}
 
-			}
+			} else {
 
-			planetsNearRay = planetsNearRay.filter( item => ! planetsIntersected.includes( item ) );
-			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-				if ( msgHTML != '' ) {
+					if ( msgHTML != '' ) {
 
-					msgHTML += '<br>';
+						msgHTML += '<br>';
 
-				}
+					}
 
-				let planet = planetsNearRay[ idx ];
-				if ( planet !== firstBodyThisTime &&
-					 planet !== planets.barycenter &&
-					 planet !== planets[ 'earth-moon' ] ) {
+					let planet = planetsNearRay[ idx ];
+					if ( planet !== firstBodyThisTime &&
+						 planet !== planets.barycenter &&
+						 planet !== planets[ 'earth-moon' ] ) {
 
-					msgHTML += planet.getDataString( unixtime, pos );
-					firstBodyThisTime = firstBodyThisTime || planet;
+						msgHTML += planet.getDataString( unixtime, pos );
+						firstBodyThisTime = firstBodyThisTime || planet;
+
+					}
 
 				}
 
@@ -862,52 +864,62 @@ function init2( window ) {
 
 		}
 
-		let starsNearRay =
-			LabeledStar.getStarsNearRay(
-				raycaster.ray,
-				( touch ? 3 * tolerance : tolerance ) / viewer.getZoom()
-			);
+		if ( ! firstPlanetIntersected ) {
 
-		for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
+			let starsNearRay =
+				LabeledStar.getStarsNearRay(
+					raycaster.ray,
+					( touch ? 3 * tolerance : tolerance ) / viewer.getZoom()
+				);
 
-			if ( msgHTML != '' ) {
+			for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
 
-				msgHTML += '<br>';
+				if ( msgHTML != '' ) {
+
+					msgHTML += '<br>';
+
+				}
+
+				let star = starsNearRay[ idx ];
+				msgHTML += star.getDataString();
+				firstBodyThisTime = firstBodyThisTime || star;
+				// for debugging:  + ' ' +  intersections[idx].distance;
+				//displayed[ intersections[ idx ] ] = true;
+
+				// for debugging:
+				// } else {
+				//     if (msgHTML != '') {
+				//         msgHTML += '<br>';
+				//     }
+				//     //msgHTML += "other object " + intersections[idx].distance;
 
 			}
 
-			let star = starsNearRay[ idx ];
-			msgHTML += star.getDataString();
-			firstBodyThisTime = firstBodyThisTime || star;
-			// for debugging:  + ' ' +  intersections[idx].distance;
-			//displayed[ intersections[ idx ] ] = true;
+			if ( msgHTML === '' && ssettings.get( 'information', 'labels' ) === 'all' ) {
 
-			// for debugging:
-			// } else {
-			//     if (msgHTML != '') {
-			//         msgHTML += '<br>';
-			//     }
-			//     //msgHTML += "other object " + intersections[idx].distance;
+				intersections = raycaster.intersectObjects( ConstellationLabel.labelMeshes );
+				for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
-		}
+					let abbr = intersections[ idx ].object.abbr;
+					let constell;
+					if ( abbr && ( constell = constellations[ abbr ] ) && constell.explan ) {
 
-		if ( msgHTML === '' && ssettings.get( 'information', 'labels' ) === 'all' ) {
+						msgHTML = constell.explan;
+						firstBodyThisTime = intersections[ idx ].object;
 
-			intersections = raycaster.intersectObjects( ConstellationLabel.labelMeshes );
-			for ( let idx = 0; idx < intersections.length; idx ++ ) {
+						break;
 
-				let abbr = intersections[ idx ].object.abbr;
-				let constell;
-				if ( abbr && ( constell = constellations[ abbr ] ) && constell.explan ) {
-
-					msgHTML = constell.explan;
-					firstBodyThisTime = intersections[ idx ].object;
-
-					break;
+					}
 
 				}
 
 			}
+
+		}
+
+		if ( ! firstPlanetIntersected || firstPlanetIntersected !== lastFirstPlanet ) {
+
+			lastFirstPlanet = firstPlanetIntersected;
 
 		}
 
@@ -918,6 +930,8 @@ function init2( window ) {
 			let canvasWidth = canvas.width;
 			clientX -= offsetLeft;
 			msg.innerHTML = msgHTML;
+			msg.style.display = 'block';
+
 			if ( msg.offsetWidth !== 0 && msg.offsetHeight !== 0 ) {
 
 				let msgWidth = msg.offsetWidth + 4;
@@ -951,7 +965,6 @@ function init2( window ) {
 					}
 
 					msg.style.opacity = 0.8;
-					msg.style.display = '';
 					setMsgTimeout( msg, true );
 
 				} else {
@@ -980,7 +993,6 @@ function init2( window ) {
 						}
 
 						msg.style.opacity = 0.8;
-						msg.style.display = '';
 						msg.style[ 'font-size' ] = '22px';
 						setMsgTimeout( msg, true );
 
@@ -991,7 +1003,6 @@ function init2( window ) {
 			} else {
 
 				msg.style.opacity = 0.0;
-				msg.style.display = '';
 				firstBody = null;
 
 			}
@@ -1004,20 +1015,20 @@ function init2( window ) {
 
 		}
 
-		if ( planetSound ) {
+		if ( noStarSounds ) {
 
 			playStarSounds( chordSets, [] );
 
 		} else {
 
-			let starMargin = ssettings.get( 'audio', 'starMargin' );
-			starsNearRay =
+			let starHalo = ssettings.get( 'audio', 'starHalo' );
+			let starsNearRay2 =
 				LabeledStar.getStarsNearRayRel(
 					raycaster.ray,
-					touch ? 3 * starMargin : starMargin
+					touch ? 3 * starHalo : starHalo
 				);
 
-			playStarSounds( chordSets, starsNearRay );
+			playStarSounds( chordSets, starsNearRay2 );
 
 		}
 
@@ -1256,6 +1267,7 @@ function init2( window ) {
 					if ( msg === null ) return; // nothing to do
 					msg.style.opacity = 0;
 					msg.style.display = 'none';
+					msg.innerHTML = '';
 
 				}
 

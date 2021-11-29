@@ -676,36 +676,40 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'noiseHz-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
-			'planetMargin-range', input,
-			() => HC.updateNumber( 'audio', 'planetMargin', 'range', 'number' ) );
+			'planetHalo-range', input,
+			() => HC.updateNumber( 'audio', 'planetHalo', 'range', 'number' ) );
 		addListenerById(
-			'planetMargin-number', input,
-			() => HC.updateNumber( 'audio', 'planetMargin', 'number', 'range' ) );
+			'planetHalo-number', input,
+			() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
 		// addListenerById(
-		// 	'planetMargin-number', 'change',
-		// 	() => HC.updateNumber( 'audio', 'planetMargin', 'number', 'range' ) );
-		addListenerById( 'planetMargin-number', 'blur', HtmlView.blurNumber );
+		// 	'planetHalo-number', 'change',
+		// 	() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
+		addListenerById( 'planetHalo-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
-			'planetMargin-number', 'mouseup', preventMouseWheelDefault );
+			'planetHalo-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
-			'starMargin-range', input,
-			() => HC.updateNumber( 'audio', 'starMargin', 'range', 'number' ) );
+			'starHalo-range', input,
+			() => HC.updateNumber( 'audio', 'starHalo', 'range', 'number' ) );
 		addListenerById(
-			'starMargin-number', input,
-			() => HC.updateNumber( 'audio', 'starMargin', 'number', 'range' ) );
+			'starHalo-number', input,
+			() => HC.updateNumber( 'audio', 'starHalo', 'number', 'range' ) );
 		// addListenerById(
-		// 	'starMargin-number', 'change',
-		// 	() => HC.updateNumber( 'audio', 'starMargin', 'number', 'range' ) );
-		addListenerById( 'starMargin-number', 'blur', HtmlView.blurNumber );
+		// 	'starHalo-number', 'change',
+		// 	() => HC.updateNumber( 'audio', 'starHalo', 'number', 'range' ) );
+		addListenerById( 'starHalo-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
-			'starMargin-number', 'mouseup', preventMouseWheelDefault );
+			'starHalo-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
 			() => HC.updateDirectionMarkers( 'information', 'directions' )
 		);
+
+
+		addListenerById(
+			'restoreAudioDefaults', 'click', HC.restoreAudioDefaults );
 
 		//addListenerById( 'restoreInformationDefaults', 'click',
 		//				 HC.restoreInformationDefaults );
