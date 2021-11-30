@@ -485,7 +485,7 @@ var defaultSettings = {
 		controlpanel: true,
 	},
 	audio: {
-		noiseHz: 200,
+		noiseHz: 100,
 		planetHalo: 0.5,
 		starHalo: 10,
 	},
