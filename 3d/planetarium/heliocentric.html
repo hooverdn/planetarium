@@ -818,7 +818,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Noise pitch
           </td>
           <td>
-            <input type="range" id="noiseHz-range" min="10" max="1000" step="1"
+            <input type="range" id="noiseHz-range" min="50" max="1000" step="1"
                    tabindex="-1">
           </td>
           <td>
@@ -831,11 +831,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Planet halo
           </td>
           <td>
-            <input type="range" id="planetMargin-range" min="0" max="5" step="0.1"
+            <input type="range" id="planetHalo-range" min="0" max="5" step="0.1"
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d3" id="planetMargin-number" min="0" max="5"
+            <input type="number" class="d3" id="planetHalo-number" min="0" max="5"
 				   step="0.1" tabindex="1">
           </td>
         </tr>
@@ -844,14 +844,21 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Star halo
           </td>
           <td>
-            <input type="range" id="starMargin-range" min="0" max="20" step="0.2"
+            <input type="range" id="starHalo-range" min="0" max="50" step="0.2"
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d3" id="starMargin-number" min="0" max="20"
+            <input type="number" class="d3" id="starHalo-number" min="0" max="50"
 				   step=".2" tabindex="1">
           </td>
         </tr>
+		<tr class="advanced">
+		  <td colspan="2">
+			<input type="button" class="centered" id="restoreAudioDefaults"
+				   value="Restore Audio Defaults"
+				   title="Noise pitch 100, Planet halo 0.5, Star halo 10.0" tabindex="1">
+		  </td>
+		</tr>
 	  </table>
 	</div>
 
