@@ -289,6 +289,17 @@ class Planet {
 
 	}
 
+	getWeatherRotationDegrees( unixtime ) {
+
+		if ( this.weatherRotationRate === undefined ) return 0;
+
+		const nj = julianDaysSinceEpoch( unixtime, this.epoch );
+		const gmstHours = 24.06570982441908 * nj;
+
+		return ( gmstHours * this.weatherRotationRate ) % 360;
+
+	}
+
 }
 
 Planet.kepler_eq_tol = 0.000001;
@@ -354,6 +365,7 @@ const planetInfo = {
 		// rotation
 		celestialPole: { ra: 272.76, decl: 67.16 },
 		rotationRate: - 360 / 5832.5,
+		weatherRotationRate: - ( 355 / 6051.0 ) * 180 / Math.PI,
 		rotationAtEpoch: 0,
 	},
 	earth: {

@@ -414,8 +414,11 @@ class DecoratedPlanet {
 		// rotation
 		let rotation =
 			Utils.radians( this.getRotationDegrees( unixtime ) );
-		this.group.setRotationFromAxisAngle( Utils.yaxis,
-											 rotation );
+		this.group.setRotationFromAxisAngle( Utils.yaxis, rotation );
+
+		let weatherRotation =
+			Utils.radians( this.planet.getWeatherRotationDegrees( unixtime ) );
+		this.mesh.setRotationFromAxisAngle( Utils.yaxis, weatherRotation );
 
 		this.updatePosition( unixtime );
 
