@@ -1030,7 +1030,8 @@ Utils.floatRgbToHsv = function ( rr, gg, bb, hsv ) {
 	if ( hsv.sat < 0 ) {
 
 		// for debugging
-		console.log( 'sat < 0', rr, gg, bb, hsv );
+		// sat < 0 can happen due to roundoff when exact sat is small.
+		//console.log( 'sat < 0', rr, gg, bb, hsv );
 		hsv.sat = 0;
 
 	}
@@ -1071,12 +1072,12 @@ Utils.floatRgbToHsi = function ( rr, gg, bb, hsi ) {
 	}
 
 	//hsi.sat = c_max === 0 ? 0 : delta / c_max;
-	hsi.sat = 1 - c_min / hsi.val;
+	hsi.sat = c_max === 0 ? 0 : 1 - c_min / hsi.val;
 
 	if ( hsi.sat < 0 ) {
 
 		// for debugging
-		console.log( 'sat < 0', rr, gg, bb, hsi );
+		//console.log( 'sat < 0', rr, gg, bb, hsi );
 		hsi.sat = 0;
 
 	}

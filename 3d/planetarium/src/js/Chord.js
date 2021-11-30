@@ -119,22 +119,23 @@ class Chord {
 
 		if ( gain ) {
 
-			// HSV gives brighter sound for blue stars than HSI does,
-			// though it may have more clicks.
-			hsv = Utils.floatRgbToHsv( rr, gg, bb, hsv );
+			// HSI seems better than HSV for transition to darkness.
+			// Otherwise pretty similar.
+			hsv = Utils.floatRgbToHsi( rr, gg, bb, hsv );
 
 			// Rollup problem if we just put RHSs into an array.
 			let f1 = C * ( 3 * ( 1 + hsv.hue / 360 ) - 2 );
 
 			// Do we want total energy related to luminance?
-			let g1 = hsv.sat * hsv.val * 0.6;
-			let g2 = ( 1 - hsv.sat ) * hsv.val * 0.6; //Math.max( hsv.lum - hsv.sat, 0.001 ) / 3;
+			// Sqrt for equal power split.
+			let g1 = Math.sqrt( hsv.sat ) * hsv.val * 0.6;
+			let g2 = Math.sqrt( 1 - hsv.sat ) * hsv.val * 0.6; //Math.max( hsv.lum - hsv.sat, 0.001 ) / 3;
 			g1 *= ( C / f1 );
 
-			// XXX: do equal power split here, i.e. squares should add up.
-			let ff = gain / ( g1 + g2 );
-			g1 *= 0.3 * ff * this.gainBoost;
-			g2 *= 0.1 * ff * this.gainBoost;
+			let ff = gain * 7; // / ( g1 + g2 );
+			g1 *= 0.25 * ff * this.gainBoost;
+			g2 *= 0.15 * ff * this.gainBoost;
+
 
 			this.setChord( f1, g1, g2, after );
 
