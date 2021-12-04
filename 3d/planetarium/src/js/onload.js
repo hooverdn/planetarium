@@ -658,6 +658,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		);
 
 		addListenerById(
+			'show_audio', 'click',
+			() => HC.updateShowAudio()
+		);
+		addListenerById(
 			'audio_enabled', 'click',
 			() => HC.updateAudioEnabled()
 		);

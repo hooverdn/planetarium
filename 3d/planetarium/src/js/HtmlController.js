@@ -446,6 +446,27 @@ class HtmlController {
 
 	}
 
+	static updateShowAudio() {
+
+		let elem = document.getElementById( 'show_audio' );
+		if ( elem.value === 'Show Audio' ) {
+
+			document.getElementById( 'audio' ).style.display = 'block';
+			document.getElementById( 'audio_heading' ).style.display = 'block';
+			elem.value = 'Hide Audio';
+			API.setSetting( 'audio', 'show_audio', true );
+
+		} else {
+
+			document.getElementById( 'audio' ).style.display = 'none';
+			document.getElementById( 'audio_heading' ).style.display = 'none';
+			elem.value = 'Show Audio';
+			API.setSetting( 'audio', 'show_audio', false );
+
+		}
+
+	}
+
 	static updateAudioEnabled() {
 
 		let elem = document.getElementById( 'audio_enabled' );

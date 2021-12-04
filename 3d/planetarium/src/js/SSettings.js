@@ -485,6 +485,7 @@ var defaultSettings = {
 		controlpanel: true,
 	},
 	audio: {
+		show_audio: false,
 		noiseHz: 100,
 		planetHalo: 0.5,
 		starHalo: 10,
@@ -494,6 +495,7 @@ var defaultSettings = {
 let ssettingsOptions = {
 	location: [ 'floatModes' ],
 	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
+	audio: [ 'show_audio' ],
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );

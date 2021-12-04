@@ -861,6 +861,18 @@ class HtmlView {
 
 		}
 
+		if ( section === 'audio' && item === 'show_audio' ) {
+
+			document.getElementById( 'show_audio' ).value =
+				value ? 'Hide Audio' : 'Show Audio';
+
+			document.getElementById( 'audio' ).style.display =
+				value ? 'block' : 'none';
+			document.getElementById( 'audio_heading' ).style.display =
+				value ? 'block' : 'none';
+
+		}
+
 		return value;
 
 	}
@@ -884,6 +896,7 @@ class HtmlView {
 
 	static setAudioValues() {
 
+		Thizz.setValue( 'audio', 'show_audio' );
 		Thizz.setNumber( 'audio', 'noiseHz' );
 		Thizz.setNumber( 'audio', 'planetHalo' );
 		Thizz.setNumber( 'audio', 'starHalo' );
