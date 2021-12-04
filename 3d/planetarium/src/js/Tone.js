@@ -111,10 +111,9 @@ class Tone {
 	stop( after ) {
 
 		after = after || 0;
-		let stopTime = audioCtx.currentTime + after;
 
-		this.setGain( 0, stopTime );
-		this._oscillator.stop( stopTime );
+		this.setGain( 0, after );
+		this._oscillator.stop( after );
 		this._started = false;
 
 	}
