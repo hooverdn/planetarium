@@ -512,9 +512,7 @@ const planetInfo = {
 		bondAlbedo: 0.11,
 		// rotation
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
-		// added empirical correction term because I can't get actual
-		// synchronous rotation to work
-		rotationRate: 'synchronous', //360 / 655.719864 - 360 / ( 28 * 365.2425 * 24 ),
+		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
 	},
 	'earth-moon': { // barycenter
