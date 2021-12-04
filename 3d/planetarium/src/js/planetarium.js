@@ -533,13 +533,20 @@ function init2( window ) {
 
 		if ( planetName ) {
 
-			jauntTimeout =	window.setTimeout( function () {
+			let fromName = DecoratedPlanet.homePlanet.name;
+			let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
 
-				if ( jauntTimeout !== undefined ) {
+			if ( fromName === toName ) {
 
-					let fromName = DecoratedPlanet.homePlanet.name;
-					let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
-					if ( fromName !== toName ) {
+				Annotation.annotate(
+					'Left-click &ndash; cannot jaunt to current home planet.'
+				);
+
+			} else {
+
+				jauntTimeout =	window.setTimeout( function () {
+
+					if ( jauntTimeout !== undefined ) {
 
 						Annotation.annotate(
 							'Left-click &ndash; jaunt from ' +
@@ -551,9 +558,10 @@ function init2( window ) {
 
 					}
 
-				}
 
-			}, 200 );
+				}, 200 );
+
+			}
 
 		}
 
@@ -622,8 +630,7 @@ function init2( window ) {
 
 			let planet = intersections[ idx ].object.planet;
 			if ( planet !== planets.barycenter &&
-				 planet !== planets[ 'earth-moon' ] &&
-				 planet !== DecoratedPlanet.homePlanet
+				 planet !== planets[ 'earth-moon' ]
 			   ) {
 
 				return planet.name.toLowerCase();
@@ -1197,12 +1204,20 @@ function init2( window ) {
 
 			if ( planetName ) {
 
-				jauntTimeout = window.setTimeout( function () {
+				let fromName = DecoratedPlanet.homePlanet.name;
+				let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
 
-					jauntTimeout = undefined;
-					let fromName = DecoratedPlanet.homePlanet.name;
-					let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
-					if ( fromName !== toName ) {
+				if ( fromName === toName ) {
+
+					Annotation.annotate(
+						'Long touch &ndash; cannot jaunt to current home planet.'
+					);
+
+				} else {
+
+					jauntTimeout = window.setTimeout( function () {
+
+						jauntTimeout = undefined;
 
 						Annotation.annotate(
 							'Long touch &ndash; jaunt from ' +
@@ -1211,9 +1226,9 @@ function init2( window ) {
 						API.setHomePlanet( planetName, true );
 						showInfo( pageX, pageY );
 
-					}
+					}, 400 );
 
-				}, 400 );
+				}
 
 			}
 
