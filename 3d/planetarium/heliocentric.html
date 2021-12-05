@@ -797,7 +797,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
     </div>
 
-    <div class="accordion">
+    <div class="accordion" id="audio_heading" style="display:none">
 	  <table>
 		<tr>
 		  <td><input type="button" style="width: 1em;" id="audio-button" value="&plus;"></td>
@@ -805,15 +805,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		</tr>
 	  </table>
 	</div>
-    <div id="audio" class="control">
+    <div id="audio" class="control" style="display:none">
 	  <table class="nonoption rowspaced">
-        <tr>
+        <tr title="No audio, sound from color at mouse or point touched, or sound from point at center of screen.">
 		  <td colspan="2">Audio &ndash; must enable each time you load the Planetarium</td>
 		  <td>
 			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
 		  </td>
 		</tr>
-		<tr class="advanced">
+		<tr class="advanced" title="Higher for sharper white noise, lower for softer.">
           <td>
             Noise pitch
           </td>
@@ -826,7 +826,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   step="1" tabindex="1">
           </td>
         </tr>
-		<tr class="advanced">
+		<tr class="advanced" title="Width of sound halo around a planet, as a fraction of the radius of the planet.">
           <td>
             Planet halo
           </td>
@@ -839,7 +839,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   step="0.1" tabindex="1">
           </td>
         </tr>
-		<tr class="advanced">
+		<tr class="advanced" title="Width of sound halo around a star, as a fraction of the radius of the star.">
           <td>
             Star halo
           </td>
@@ -901,6 +901,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td>Free Mode</td>
 		  <td>
 			&nbsp;<input type="button" id="free_mode_enabled" value="Disabled" tabindex="1">
+		  </td>
+		</tr>
+		<tr class="advanced">
+		  <td>
+			&nbsp;<input type="button" id="show_audio" value="Show Audio Controls" tabindex="1">
 		  </td>
 		</tr>
 		<!--
