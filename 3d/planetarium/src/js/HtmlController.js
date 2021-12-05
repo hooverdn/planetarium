@@ -570,12 +570,12 @@ class HtmlController {
 	/**
 	 *  Toggle between local time and UTC.
 	 */
-	static toggleLocalTime() {
+	static toggleUTC() {
 
 		//ev.stopPropagation();
-		let local_time = API.isLocalTime();
+		let offset = API.getTimezoneOffset();
 
-		if ( local_time ) {
+		if ( offset ) {
 
 			API.setTimezoneOffset( 0 );
 

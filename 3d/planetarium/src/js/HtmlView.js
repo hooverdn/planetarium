@@ -952,7 +952,7 @@ class HtmlView {
 			// if local_time, need to set gmt_offset to offset for current time.
 			if ( local_time ) {
 
-				let halfHours = API.getTimezoneOffsetMins() / 30;
+				let halfHours = API.getLocalTimeOffsetMins() / 30;
 				let offsetStr
 					= '' + ( - Math.round( halfHours ) / 2 );
 				API.setSetting( 'time', 'gmt_offset', offsetStr );
@@ -967,7 +967,7 @@ class HtmlView {
 			let offsetElem = document.getElementById( 'gmt_offset' );
 			let offsetStr =
 				'' +
-				( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
+				( - Math.round( API.getLocalTimeOffsetMins() / 30 ) / 2 );
 			offsetElem.value = offsetStr;
 
 			/*
@@ -1040,7 +1040,9 @@ class HtmlView {
 			document.getElementById( 'timezone-span' ).innerHTML =
 				local_time ?
 					'Local' :
-					'UTC' + ( offset === '0' ? '' : ' + ' + offset );
+					( offset === '0' ? 'UTC' :
+					  offset > 0 ? 'U +' + offset :
+					  'U ' + offset );
 
 		}
 

@@ -466,17 +466,23 @@ class API {
 	static setLocalTime() {
 
 		let offsetStr =
-			'' + ( - Math.round( API.getTimezoneOffsetMins() / 30 ) / 2 );
+			'' + ( - Math.round( API.getLocalTimeOffsetMins() / 30 ) / 2 );
 
 		ssettings.set( 'time', 'gmt_offset', offsetStr, false );
 		ssettings.set( 'time', 'local_time', true );
 
 	}
 
+	static getTimezoneOffset() {
+
+		return parseFloat( API.getSetting( 'time', 'gmt_offset' ) );
+
+	}
+
 	static setTimezoneOffset( value ) {
 
-		ssettings.set( 'time', 'local_time', false, false );
-		ssettings.set( 'time', 'gmt_offset', '' + value );
+		API.setSetting( 'time', 'local_time', false, false );
+		API.setSetting( 'time', 'gmt_offset', '' + value );
 
 	}
 
@@ -781,7 +787,7 @@ class API {
 }
 
 
-API.getTimezoneOffsetMins = function () {
+API.getLocalTimeOffsetMins = function () {
 
 	const datetime = new Date();
 	return function () {

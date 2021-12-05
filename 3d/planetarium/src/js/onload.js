@@ -512,7 +512,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'datetime-seconds', 'change', HC.changeTimeNumber );
 
 		addListenerById( 'real-time', 'click', HC.realTime );
-		addListenerById( 'localtime', 'click', HC.toggleLocalTime );
+		addListenerById( 'localtime', 'click', HC.toggleUTC );
 
 		addListenerById( 'time-rate', input,
 						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
