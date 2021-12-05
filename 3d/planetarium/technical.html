@@ -35,11 +35,10 @@
 				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
 		      <span>Press Here To</span>
 			  <span style="font-size: 1.5em; display: block">Enter The Planetarium</span></button>
-		</table>
-      </div>
-    </div>
+	  </div>
+	</div>
 
-    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 3.0</h1>
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 3.1</h1>
 
 	<h2>Technical Details</h2>
 
@@ -55,7 +54,7 @@
 		<li>Put the Sun in the middle.</li>
 		<li>Compute the heliocentric positions of the planets and the
           geocentric position of our Moon.</li>
-		<li>Put a "camera" at the observer's location on Earth and let
+		<li>Put a "camera" at the observer's location and let
           the observer point it in the desired direction.</li>
 		<li>Let the 3-D system do the rest.</li>
       </ul>
@@ -90,31 +89,32 @@
       reference brightness.
     </p>
     <p>
-      Star colors are derived from the <i>B &ndash; V</i>&thinsp; color index of
-      the star using a rough method derived from the table in a
+      Star colors are derived from the <i>B &ndash; V</i>&thinsp;
+      color index of the star using a rough method derived from the
+      table in a
       Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate"
-				 target="_blank">Ask
-		an Astronomer</a> answer.  I would be happy to know a better
-      way of doing it.  The Bright Stars Table also contains the <i>V &#45; I</i>&thinsp;
-      color index, so we could use a method that relies on both.
+      target="_blank">Ask an Astronomer</a> answer.  I would be happy
+      to know a better way of doing it.  The Bright Stars Table also
+      contains the <i>V &#45; I</i>&thinsp; color index, so we could
+      use a method that relies on both.
     </p>
-<p>
-  I read that, viewed from space, the Sun looks white.  Going by the
-  RBG color that the Planetarium computes from its <i>B &ndash; V</i>
-  value, about half of the Sun's blue light is scattered by Earth's
-  atmosphere (making the sky blue).  Therefore, when the viewer is off
-  the Earth's surface, I have doubled the blue component of a star's
-  RGB color to approximate what its color would be from space.  So
-  when you are in space the Planetarium makes stars look bluer than
-  the <i>B &ndash; V</i> value in the catalog indicates.  All this is
-  rather rough, but compare how the Big Dipper looks from space in the
-  Planetarium with the NASA
-  photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
-  taken from the International Space Station.  I think the Planetarium
-  comes pretty close to the photo.  In particular, the made-up method
-  for converting <i>B &ndash; V</i> to RBG must be not too bad after
-  all.
-</p>
+	<p>
+	  I read that, viewed from space, the Sun looks white.  Going by the
+	  RBG color that the Planetarium computes from its <i>B &ndash; V</i>
+	  value, about half of the Sun's blue light is scattered by Earth's
+	  atmosphere (making the sky blue).  Therefore, when the viewer is off
+	  the Earth's surface, I have doubled the blue component of a star's
+	  RGB color to approximate what its color would be from space.  So
+	  when you are in space the Planetarium makes stars look bluer than
+	  the <i>B &ndash; V</i> value in the catalog indicates.  All this is
+	  rather rough, but compare how the Big Dipper looks from space in the
+	  Planetarium with the NASA
+	  photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817">ISS006-E-40544</a>,
+	  taken from the International Space Station.  I think the Planetarium
+	  comes pretty close to the photo.  In particular, the made-up method
+	  for converting <i>B &ndash; V</i> to RBG must be not too bad after
+	  all.
+	</p>
     <p>
       Most common names of stars come from the
       Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
@@ -147,33 +147,28 @@
       A.D. 8000</i>&thinsp; by Michelle Chapront-Touz&eacute; and Jean
       Chapront.
     </p>
-<p>
-  Orbital elements of other moons are taken from
-  <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary Satellite
-	Mean Orbital Parameters</a> at JPL.
-</p>
+	<p>
+	  Orbital elements of other moons are taken from
+	  <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary Satellite
+		Mean Orbital Parameters</a> at JPL.
+	</p>
     <p>
       Data on radii, oblateness, and rotation rates of planets are taken
       from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
         planetary fact sheets</a>.  Information on radii and rotation
       of their moons is taken from the satellite fact sheets linked to
-      each planet fact sheet.
+      each planet fact sheet.  But, in fact, 
     </p>
-<p>Orbital elements for moons other than <i>the</i> Moon come from the
-  NASA/JPL page
-  <a href="https://ssd.jpl.nasa.gov/?sat_elem"
-	 target="_blank">Planetary Satellite Mean Orbital Parameters</a>.
-</p>
-<p>
-  For planets that have an observable longitude &ndash; Mercury,
-  Earth, and Mars &ndash; I have made the line of longitude zero
-  correspond to the proper place on planet's image, which has always
-  been either the left edge or the middle.  I also found a map of Jupiter that
-  gave longitudes and latitudes and followed that for longitude,
-  though I don't know how useful that really is on a planet covered by
-  clouds driven by high winds.  For the other planets &ndash; Venus,
-  Saturn, Uranus, Neptune &ndash; longitude is arbitray.
-</p>
+	<p>
+	  For planets that have an observable longitude &ndash; Mercury,
+	  Earth, and Mars &ndash; I have made the line of longitude zero
+	  correspond to the proper place on planet's image, which has always
+	  been either the left edge or the middle.  I also found a map of Jupiter that
+	  gave longitudes and latitudes and followed that for longitude,
+	  though I don't know how useful that really is on a planet covered by
+	  clouds driven by high winds.  For the other planets &ndash; Venus,
+	  Saturn, Uranus, Neptune &ndash; longitude is arbitray.
+	</p>
 <p>
   In any case, except for Earth, I don't have any information giving
   the rotation of a planet at any given epoch and the rotation rates I
@@ -230,8 +225,8 @@
 </p>
 
 <p>
-  the Planetarium represents non-spherical moons with no 3-D model
-  them as ellipsoids with axes as given in the "Bulk parameters"
+  The Planetarium represents non-spherical moons, with no 3-D model,
+  as ellipsoids with axes as given in the "Bulk parameters"
   section of their parent planet's "Satellite Fact Sheet"
   under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
   target="_blank">NASA
@@ -299,7 +294,7 @@
       </li>
       <li>
         So far, neither the Milky Way nor Messier objects (nebulae)
-        are represented.  Will the Kilky way ever be?  If you expect
+        are represented.  Will the Milky way ever be?  If you expect
         zooming in to resolve individual stars in the Milky Way, then
         it will not happen until incredible computing power is
         available on most systems.  Messier objects will have to be
@@ -330,7 +325,36 @@
 	  </li>
     </ul>
 
+	<h3>Audio</h3>
 
+	<p>
+	  The Planetarium can now represent the colors of stars, moons,
+	  and planets, using sound.  There is, of course, no sound in
+	  space, so this is not actual sound coming from the heavenly
+	  bodies, it is just a representation.
+	</p>
+	<p>
+	  To do this, an RGB color is made into a sound by translating it
+	  to HSI (hue, saturation, intensity).  Intensity (a kind of
+	  lightness) gives total volume of the sound.  Hue is translated
+	  into the pitch of a pure tone.  Saturation determines how the
+	  total volume is divided between that tone and "white" noise
+	  (actually brown or red, or pink noise).  High saturation gives a
+	  pure tone; zero saturation (white-grey-black) gives pure white
+	  noise.
+	</p>
+	<p>
+	  My original idea of adding video was to have the Planetarium
+	  itself generate background music, especially for "silent" videos
+	  that are generated from a script.  But I also find audio to be
+	  rather fun, and I hope it may help persons with impaired vision
+	  get more from the planetarium.
+	</p>
+	<p>
+	  For now, audio is experimental.  Its details are likely to
+	  change as my understanding of acoustics, a deeper topic than I
+	  had realized, improves.
+	</p>
     <!--
 		<p>
 		  The diagram of the <a href="images/MilkyWayRev.png"
