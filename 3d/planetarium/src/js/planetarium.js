@@ -755,7 +755,6 @@ function init2( window ) {
 
 		// 5 degree tolerance for stars.
 		let starHalo = ssettings.get( 'audio', 'starHalo' );
-		starHalo *= Math.PI / 180;
 		let starsNearRay =
 			planetSound ? [] :
 				LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo );
@@ -1032,7 +1031,7 @@ function init2( window ) {
 			let starsNearRay2 =
 				LabeledStar.getStarsNearRayRel(
 					raycaster.ray,
-					touch ? 3 * starHalo : starHalo
+					starHalo
 				);
 
 			playStarSounds( chordSets, starsNearRay2 );
