@@ -38,13 +38,19 @@ class Chord {
 	constructor() {
 
 		let audioContext = Tone.createAudioContext();
-		this.panner = new StereoPannerNode( audioContext );
-		this.panner.connect( audioContext.destination );
 
-		this._tone = new Tone( this.panner );
+		// Older (or webkit?) may not have StereoPanner.
+		if ( audioContext.createStereoPanner ) {
+
+			this.panner = audioContext.createStereoPanner();
+			this.panner.connect( audioContext.destination );
+
+		}
+
+		this._tone = new Tone( this.panner ? this.panner : audioContext.destination );
 		this._tone.start();
 
-		this._noise = new Noise( this.panner );
+		this._noise = new Noise( this.panner ? this.panner : audioContext.destination );
 		this._noise.start();
 
 		this.gainBoost = 1;
@@ -111,7 +117,7 @@ class Chord {
 
 	setPan( pan ) {
 
-		this.panner.pan.linearRampToValueAtTime( pan, audioCtx.currentTime + 0.05 );
+		this.panner?.pan.linearRampToValueAtTime( pan, audioCtx.currentTime + 0.05 );
 
 	}
 

@@ -50,7 +50,8 @@ const DISABLED = 0;
 const POINTER = 1;
 const CENTER = 2;
 let audioState = DISABLED;
-let audioActive = false;
+// Must star active for touch-only as there is no enter/leave.
+let audioActive = true;//false;
 let audioForward = new Vector3();
 let audioUpward = new Vector3();
 
