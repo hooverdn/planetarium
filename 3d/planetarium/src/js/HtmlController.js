@@ -449,18 +449,18 @@ class HtmlController {
 	static updateShowAudio() {
 
 		let elem = document.getElementById( 'show_audio' );
-		if ( elem.value === 'Show Audio' ) {
+		if ( elem.value === 'Show Audio Controls' ) {
 
 			document.getElementById( 'audio' ).style.display = 'block';
 			document.getElementById( 'audio_heading' ).style.display = 'block';
-			elem.value = 'Hide Audio';
+			elem.value = 'Hide Audio Controls';
 			API.setSetting( 'audio', 'show_audio', true );
 
 		} else {
 
 			document.getElementById( 'audio' ).style.display = 'none';
 			document.getElementById( 'audio_heading' ).style.display = 'none';
-			elem.value = 'Show Audio';
+			elem.value = 'Show Audio Controls';
 			API.setSetting( 'audio', 'show_audio', false );
 
 		}

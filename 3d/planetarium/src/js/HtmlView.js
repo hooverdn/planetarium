@@ -864,7 +864,7 @@ class HtmlView {
 		if ( section === 'audio' && item === 'show_audio' ) {
 
 			document.getElementById( 'show_audio' ).value =
-				value ? 'Hide Audio' : 'Show Audio';
+				value ? 'Hide Audio Controls' : 'Show Audio Controls';
 
 			document.getElementById( 'audio' ).style.display =
 				value ? 'block' : 'none';
