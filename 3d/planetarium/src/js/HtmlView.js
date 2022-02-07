@@ -603,6 +603,23 @@ class HtmlView {
 		document.getElementById( 'os-planet-span' ).innerHTML =
 				API.getPlanetOrMoon( planet ).name;
 
+		let sunMag = document.getElementById( 'sun_mag' );
+		switch ( planet ) {
+
+		case 'earth':
+			sunMag.innerHTML = 'Sun/Moon';
+			break;
+
+		case 'moon':
+			sunMag.innerHTML = 'Sun/Earth';
+			break;
+
+		default:
+			sunMag.innerHTML = 'Sun';
+			break;
+
+		}
+
 		Thizz.setPlanetOptionVisibility( planet );
 
 	}
