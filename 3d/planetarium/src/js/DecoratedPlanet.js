@@ -486,17 +486,17 @@ class DecoratedPlanet {
 	 *  the Planets section of the Control Panel, as determined by
 	 *  which planet it is and what the home planet is.
 	 *
-	 *  <p>This is currently used only for shineback, but maybe the
-	 *  stuff in updateRadius shoudl be related to this.
+	 *  <p>This is currently used only for shineback, but the same
+	 *   values should be used in updateRadius.
 	 */
 	getPlanetMagnification() {
 
 		let homePlanet = DecoratedPlanet.homePlanet;
 
-		if ( this === homePlanet ||
-			 this === homePlanet.parentPlanet ||
-			 this.isPseudoplanet ) return 1.0;
+		// Correct value for sun.
+		if ( this === homePlanet ) return 1.0;
 
+		// Special cases for sunmoonmag.
 		if ( this === planets.sun
 			 || ( this === planets.moon && homePlanet === planets.earth )
 			 || ( this === planets.earth && homePlanet === planets.moon ) ) {
@@ -504,6 +504,9 @@ class DecoratedPlanet {
 			return ssettings.get( 'planets', 'sunmoonmag' );
 
 		}
+
+		if ( this === homePlanet.parentPlanet ||
+			 this.isPseudoplanet ) return 1.0;
 
 		if ( this.inSystem( homePlanet ) ) {
 
