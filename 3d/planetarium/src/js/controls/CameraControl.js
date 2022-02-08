@@ -355,8 +355,8 @@ let CameraControl = function ( viewer, renderer ) {
 		if ( enabled === false ) return;
 		if ( event.button != MOUSE.LEFT ) return;
 
-		Annotation.annotate( 'Left mouse drag', 'quickfade' );
 		event.preventDefault();
+		Annotation.annotate( 'Left mouse drag', 'quickfade' );
 		// So mousemove can turn off info bar in planetarium.js
 		// event.stopPropagation();
 
