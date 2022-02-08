@@ -20,7 +20,7 @@ fs.mkdirs( destDir, function ( err ) {
 	}
 
 	var tree = {
-		'.' : [ 'index.html', 'favicon.ico' ],
+		'.' : [ 'index.html', 'favicon.ico', 'LICENSE' ],
 		'3d': [ 'index.html' ],
 		'css': [ 'text.css', 'text-mobile.css' ],
 		'images': [ 'dogtooth-55-50.png' ],

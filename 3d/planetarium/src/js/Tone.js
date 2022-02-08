@@ -166,5 +166,6 @@ export {
 	Bf,
 	B,
 	Ca,
+	step,
 	audioCtx,
 };

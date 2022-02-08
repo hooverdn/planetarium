@@ -65,7 +65,7 @@ class Time {
 		}
 
 		this.rate = rate;
-		if ( rate != 1 ) {
+		if ( rate !== 1 ) {
 
 			ssettings.set( 'time', 'realtime', false, false );
 
@@ -139,7 +139,7 @@ class Time {
 
 					self.timeoutId = setTimeout(
 						updateFn,
-						Math.max( 100, millis / self.getRate() )
+						Math.max( 40, millis / self.getRate() )
 					);
 
 				}

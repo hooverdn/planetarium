@@ -149,6 +149,7 @@ function smoother( start, stop ) {
 	return function ( num ) {
 
 		//return num;
+		// Wrong? Should it be start and stop?
 		if ( num === 0.0 || num === 1.0 ) return num;
 
 		num = stopMinusStart * num + start;

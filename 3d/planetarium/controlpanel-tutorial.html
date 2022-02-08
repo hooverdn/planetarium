@@ -171,7 +171,7 @@
 		  updated when planetary positions are updated.  At zoom 1,
 		  that is once every 5 clock seconds.  We update planet positions
 		  proportionally more often as zoom increases, up to at most
-		  10 times a second.  That keeps movement of the sky and planets
+		  25 times a second.  That keeps movement of the sky and planets
 		  reasonably smooth.  But, of course, the seconds field will
 		  never be updated more than once per clock second.
 		<li>You can set the clock's timezone offset from UTC.  You would
@@ -224,9 +224,9 @@
 				  happening, the planetarium refreshes the screen once
 				  every five seconds.  As clock rate or zoom increase,
 				  the planetarium increases the refresh rate
-				  proportional to rate times zoom, up to 10 times per
+				  proportional to rate times zoom, up to 25 times per
 				  second.
-				<li>On some devices, refreshing 10 times per second
+				<li>On some devices, refreshing 25 times per second
 				  may eat up most of the cycles.  The planetarium
 				  doesn't have a good way to detect that problem, but
 				  if you react in the most reasonable way, by leaving

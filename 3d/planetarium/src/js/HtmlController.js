@@ -478,6 +478,7 @@ class HtmlController {
 			if ( ! chordSets ) {
 
 				chordSets = API.createChordSets( 40, 20 );
+				//chordSets = API.createChordSets( 100, 20 );
 
 			}
 
@@ -907,6 +908,7 @@ class HtmlController {
 		Thizz.restoreStarDefaults();
 		Thizz.restorePlanetDefaults();
 		Thizz.restoreInformationDefaults();
+		Thizz.restoreAudioDefaults();
 
 	}
 
