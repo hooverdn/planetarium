@@ -423,11 +423,11 @@ let CameraControl = function ( viewer, renderer ) {
 
 		switch ( keyEvent.key ) {
 
-		case 'ArrowDown':
+		case 'ArrowUp':
 			localQ.setFromAxisAngle( Utils.xaxis, Math.PI / 180 );
 			break;
 
-		case 'ArrowUp':
+		case 'ArrowDown':
 			localQ.setFromAxisAngle( Utils.xaxis, - Math.PI / 180 );
 			break;
 
