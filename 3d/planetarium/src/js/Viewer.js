@@ -454,13 +454,15 @@ class Viewer {
 			case 'none':
 			default:
 				// 'planet'
-				if ( jaunt ) {
+				// if ( jaunt ) {
 
-					this.setLatLongFromWorldZenith( this.worldZenith );
-					this.setCameraPosition();
-					this.camera.updateWorldMatrix( true );
+				// 	this.setLatLongFromWorldZenith( this.worldZenith );
+				// 	this.setCameraPosition();
+				// 	this.camera.updateWorldMatrix( true );
 
-				} else {
+				// } else {
+
+				if ( ! jaunt ) {
 
 					if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
 
@@ -494,7 +496,8 @@ class Viewer {
 
 				} else if ( jaunt ) {
 
-					this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+					this.viewPlanet( planetName );
+					//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 					this.camera.updateWorldMatrix( true );
 
 				}
