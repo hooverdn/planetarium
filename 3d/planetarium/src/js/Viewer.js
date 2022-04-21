@@ -368,6 +368,10 @@ class Viewer {
 				this.getWorldZenith();
 				if ( jaunt ) {
 
+					this.getQuaternionToPlanet( newHomePlanet, qToTracked1 );
+					qToTracked1.premultiply( this.cameraWorldQuaternion.conjugate() );
+					this.cameraWorldQuaternion.conjugate();
+
 					oldHomePlanet.getWorldPosition( wPosOld );
 					newHomePlanet.getWorldPosition( wPosNew );
 
@@ -377,29 +381,23 @@ class Viewer {
 					let oldRadius = oldHomePlanet.planet.radius;
 					let newRadius = newHomePlanet.planet.radius;
 					let radius2 = radius1 * newRadius / oldRadius;
+					newCameraWPos.subVectors( oldCameraWPos, wPosNew );
+					newCameraWPos.normalize();
+					//newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
+					let altRatio = oldRadius / newRadius;
 
-					triangle.init( wPosOld, wPosNew, oldCameraWPos );
-					let theta = triangle.angleC;
-					let alpha = Math.asin(
-						Utils.clamp( radius2 * Math.sin( theta ) / triangle.sideAB.length(), - 1, 1 )
-					);
-					if ( isNaN( alpha ) ) {
+					// if ( this.altitude * altRatio > 200 ) {
 
-						console.log(
-							'alpha', alpha, Math.sin( theta ),
-							triangle.sideAB, triangle.sideAB.length(),
-							radius2 * Math.sin( theta ) / triangle.sideAB.length()
-						);
+					// 	console.log( 'altRatio', altRatio, this.altitude - 1 );
+					// 	altRatio = 200 / this.altitude;
 
-					}
+					// }
 
-					let coBeta = alpha + theta;
-					qDirChange.setFromAxisAngle( triangle.normal, triangle.angleA + coBeta );
-					this.worldZenith.applyQuaternion( qDirChange );
+					this.altitude = ( this.altitude - 1 ) * altRatio + 1;
+					//radius2 / newHomePlanet.planet.radius;
 
-					newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
-					newCameraWPos.add( wPosNew );
-					this.cameraWorldQuaternion.premultiply( qDirChange );
+					this.worldZenith.copy( newCameraWPos );
+					newCameraWPos.multiplyScalar( radius2 ).add( wPosNew );
 
 				} else {
 
@@ -496,8 +494,10 @@ class Viewer {
 
 				} else if ( jaunt ) {
 
-					this.viewPlanet( planetName );
-					//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+					this.rotateCameraByPlanetQuaternion(
+						DecoratedPlanet.homePlanet,
+						qToTracked1.conjugate()
+					);
 					this.camera.updateWorldMatrix( true );
 
 				}
