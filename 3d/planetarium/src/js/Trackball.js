@@ -380,11 +380,17 @@ class Trackball {
 			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'block';
+
 		}
 
 		function mouseup( event ) {
 
 			if ( event.button != MOUSE.LEFT ) return;
+
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'none';
 
 			self.positionPointers();
 
@@ -471,6 +477,10 @@ class Trackball {
 
 				domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
 				domElement.addEventListener( 'touchend', touchend, { passive: false } );
+
+				let crosshairs = document.getElementById( 'crosshairs' );
+				if ( crosshairs ) crosshairs.style.display = 'block';
+
 				break;
 
 			default:
@@ -481,6 +491,9 @@ class Trackball {
 		}
 
 		function touchend() {
+
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'none';
 
 			self.positionPointers();
 
