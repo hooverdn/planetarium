@@ -457,6 +457,22 @@ ShadowStar.setLabelPositions = function ( zoom, cameraWPos, up ) {
 
 };
 
+ShadowStar.isPlanetNearRay = function () {
+
+	const tmp = new Vector3();
+
+	return function ( ray, tol, planet ) {
+
+		planet.getWorldPosition( tmp );
+		let sinRayAngle =
+			ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
+
+		return sinRayAngle < tol;
+
+	};
+
+}();
+
 // Tol relative (an angle) and using real planet.
 ShadowStar.getPlanetsNearRay = function () {
 
@@ -471,10 +487,7 @@ ShadowStar.getPlanetsNearRay = function () {
 			let planetName = planetPriority[ idx ];
 			let planet = planets[ planetName ];
 
-			planet.getWorldPosition( tmp );
-			let sinRayAngle =
-				ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
-			if ( sinRayAngle < tol ) {
+			if ( ShadowStar.isPlanetNearRay( ray, tol, planet ) ) {
 
 				planetsNearRay.push( planet );
 
@@ -488,10 +501,8 @@ ShadowStar.getPlanetsNearRay = function () {
 
 					let moonName = moonNames[ idx ];
 					let moon = moons[ moonName ] || planets[ moonName ]; // for Moon
-					moon.getWorldPosition( tmp );
-					let sinRayAngle =
-						ray.distanceSqToPoint( tmp ) / tmp.distanceToSquared( ray.origin );
-					if ( sinRayAngle < tol ) {
+
+					if ( ShadowStar.isPlanetNearRay( ray, tol, moon ) ) {
 
 						planetsNearRay.push( moon );
 

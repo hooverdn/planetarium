@@ -45,6 +45,7 @@ import {
 } from '../../../js/three.js/three.module.js';
 import Utils from '../Utils.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
+import ShadowStar from '../ShadowStar.js';
 import Annotation from '../Annotation.js';
 
 
@@ -86,7 +87,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	var scope = this;
 
-	var inHomePlanet = false;
+	var nearHomePlanet = false;
 	var raycaster = new Raycaster();
 	var mouse = new Vector2();
 	var zoomStart = new Vector2();
@@ -100,14 +101,26 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	}
 
-	function isInHomePlanet( clientX, clientY ) {
+	// Supposed to be same tolerance as used for infobar in planetarium.js.
+	const tolerance = Math.PI / 360;
+
+	// Same test as in planetarium.js for whether to put planet on infobar.
+	// XXX: Reorg to share info.
+	function isNearHomePlanet( clientX, clientY ) {
 
 		let rect = domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
 		mouse.y = - ( ( clientY - rect.top ) / rect.height ) * 2 + 1;
 		raycaster.setFromCamera( mouse, scope.camera.camera );
-		let intersections = raycaster.intersectObject( DecoratedPlanet.homePlanet.mesh );
-		return intersections.length > 0;
+
+		const homePlanet = DecoratedPlanet.homePlanet;
+
+		// not sure why, but we need actual intersect check when we
+		// are close to home planet.
+		if ( raycaster.intersectObject( homePlanet.mesh ) !== null )
+			return true;
+
+		return ShadowStar.isPlanetNearRay( raycaster.ray, tolerance, homePlanet );
 
 	}
 
@@ -124,7 +137,8 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			delta = delta > 0 ? Math.min( 8, delta ) : Math.max( - 8, delta );
 			var scale = getZoomScale();
-			if ( isInHomePlanet( event.clientX, event.clientY ) ) {
+
+			if ( isNearHomePlanet( event.clientX, event.clientY ) ) {
 
 				let newAltitude =
 					scope.viewer.altitude * Math.pow( scale, 2 * delta );
@@ -143,10 +157,10 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function handleTouchStartZoom( event ) {
 
-		inHomePlanet =
-			isInHomePlanet( event.touches[ 0 ].pageX,
-				event.touches[ 0 ].pageY ) &&
-			isInHomePlanet( event.touches[ 1 ].pageX,
+		nearHomePlanet =
+			isNearHomePlanet( event.touches[ 0 ].pageX,
+				event.touches[ 0 ].pageY ) ||
+			isNearHomePlanet( event.touches[ 1 ].pageX,
 				event.touches[ 1 ].pageY );
 
 		var dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
@@ -172,7 +186,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		if ( scope.zoomCallback && ratio != 1 ) {
 
-			if ( inHomePlanet ) {
+			if ( nearHomePlanet ) {
 
 				let newAltitude = scope.viewer.altitude / ratio;
 				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
