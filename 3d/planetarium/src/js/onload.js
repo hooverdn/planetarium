@@ -272,6 +272,26 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	};
 
+	function drawCrosshairs() {
+
+		let canvas = document.getElementById( 'crosshairs-canvas' );
+		let ctx = canvas.getContext( '2d' );
+		ctx.strokeStyle = '#888';
+		ctx.lineWidth = 2.0;
+
+		ctx.translate( canvas.width / 2, canvas.height / 2 );
+
+		ctx.moveTo( - 10, 0 );
+		ctx.lineTo( 10, 0 );
+		ctx.stroke();
+
+		ctx.beginPath();
+		ctx.moveTo( 0, - 10 );
+		ctx.lineTo( 0, 10 );
+		ctx.stroke();
+
+	}
+
 	function doOnload() {
 
 		let idx = location.href.indexOf( '?' );
@@ -282,6 +302,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		}
 
 		setupControlPanelDrag();
+		drawCrosshairs();
 
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
