@@ -55,9 +55,11 @@ const qToTracked2 = new Quaternion();
 const qDirChange = new Quaternion();
 const wPosOld = new Vector3();
 const wPosNew = new Vector3();
+const wPosCurrent = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
+const curCameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
 
@@ -378,26 +380,69 @@ class Viewer {
 					oldCameraWPos.copy( this.cameraWorldPosition );
 					let radius1 = oldCameraWPos.distanceTo( wPosOld );
 
-					let oldRadius = oldHomePlanet.planet.radius;
-					let newRadius = newHomePlanet.planet.radius;
-					let radius2 = radius1 * newRadius / oldRadius;
-					newCameraWPos.subVectors( oldCameraWPos, wPosNew );
-					newCameraWPos.normalize();
-					//newCameraWPos.copy( this.worldZenith ).multiplyScalar( radius2 );
+					const oldRadius = oldHomePlanet.radius;
+					let newRadius = newHomePlanet.radius;
+					const radius2 = radius1 * newRadius / oldRadius;
+					const distanceFromPlanet = oldRadius * this.altitude;
+
+					curCameraWPos.copy( oldCameraWPos );
+
+					this.worldZenith.subVectors( oldCameraWPos, wPosNew ).normalize();
+
+					newCameraWPos.copy( this.worldZenith )
+						.multiplyScalar( distanceFromPlanet )
+						.add( wPosNew );
+
 					let altRatio = oldRadius / newRadius;
 
-					// if ( this.altitude * altRatio > 200 ) {
+					const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
+					const millis = 5 * distanceToTarget;
+					let elapsed = 0;
+					let startMillis = Date.now();
 
-					// 	console.log( 'altRatio', altRatio, this.altitude - 1 );
-					// 	altRatio = 200 / this.altitude;
+					Bands.bands.setPlanet( planetName );
+					DecoratedPlanet.homePlanet = newHomePlanet;
+					newHomePlanet.group.add( this.cameraGroup );
 
-					// }
+					this.camera.updateWorldMatrix( true );
 
-					this.altitude = ( this.altitude - 1 ) * altRatio + 1;
-					//radius2 / newHomePlanet.planet.radius;
+					this.rotateCameraByPlanetQuaternion(
+						DecoratedPlanet.homePlanet,
+						qToTracked1.conjugate()
+					);
 
-					this.worldZenith.copy( newCameraWPos );
-					newCameraWPos.multiplyScalar( radius2 ).add( wPosNew );
+					this.updateCameraPosition();
+					this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+					LabelManager.getLabelManager().updateDisplay( false, true );
+					this.setLatLongFromWorldZenith();
+
+					let intervalId = setInterval( () => {
+
+						elapsed = Date.now() - startMillis;
+
+						if ( elapsed < millis ) {
+
+							curCameraWPos.lerpVectors(
+								oldCameraWPos, newCameraWPos, elapsed / millis );
+							this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+
+						} else {
+
+							curCameraWPos.copy( newCameraWPos );
+							clearInterval( intervalId );
+							this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+
+						}
+
+						this.cameraWorldPosition.copy( curCameraWPos );
+						this.computePlanetToCameraQuaternion();
+						this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+						this.updateCameraPosition();
+						this.setLatLongFromWorldZenith();
+
+					}, 100 );
+
+					return true;
 
 				} else {
 
@@ -424,6 +469,9 @@ class Viewer {
 
 		newHomePlanet.group.add( this.cameraGroup );
 		this.camera.updateWorldMatrix( true );
+		LabelManager.getLabelManager().updateDisplay( false, true );
+		Bands.bands.setPlanet( planetName );
+
 
 		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
 
@@ -451,15 +499,6 @@ class Viewer {
 
 			case 'none':
 			default:
-				// 'planet'
-				// if ( jaunt ) {
-
-				// 	this.setLatLongFromWorldZenith( this.worldZenith );
-				// 	this.setCameraPosition();
-				// 	this.camera.updateWorldMatrix( true );
-
-				// } else {
-
 				if ( ! jaunt ) {
 
 					if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
@@ -492,14 +531,6 @@ class Viewer {
 						this.planetCameraQuaternion
 					);
 
-				} else if ( jaunt ) {
-
-					this.rotateCameraByPlanetQuaternion(
-						DecoratedPlanet.homePlanet,
-						qToTracked1.conjugate()
-					);
-					this.camera.updateWorldMatrix( true );
-
 				}
 
 				this.computePlanetToCameraQuaternion();
@@ -510,11 +541,7 @@ class Viewer {
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
-		this.camera.updateProjectionMatrix();
-		this.camera.updateWorldMatrix( true );
-		LabelManager.getLabelManager().updateDisplay( false, true );
 		if ( tracking === 'none' ) this.setTracking( 'none' );
-		Bands.bands.setPlanet( planetName );
 
 		return true;
 
