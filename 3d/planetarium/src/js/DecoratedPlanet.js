@@ -298,8 +298,8 @@ class DecoratedPlanet {
 
 			case 'Earth':
 				this.mag = Math.max(
-					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-								   4 * this.radius, 0.26 ), //0.60 * planets.earth.radius ),
+					adjustMag( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+								   10 * this.radius, 60 * planets.earth.radius ),
 					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
 								   120 * planets.earth.radius, 0.25 ) //3600 * planets.earth.radius )
 				);
