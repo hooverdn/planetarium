@@ -556,10 +556,9 @@ class API {
 
 	static sameSystem( planet1, planet2 ) {
 
-		if ( ( planet1 === 'earth' && ( planet2 === 'earth-moon' || planet2 === 'moon' ) ) ||
-			 ( planet2 === 'earth' && ( planet1 === 'earth-moon' || planet1 === 'moon' ) ) ||
-			 ( planet1 === 'moon' && planet2 === 'earth-moon' ) ||
-			 ( planet2 === 'moon' && planet1 === 'earth-moon' ) ) {
+		let earthSystem = [ 'earth', 'moon', 'earth-moon', 'earth_l2' ];
+		if ( planet1 !== planet2 &&
+			 earthSystem.includes( planet1 ) && earthSystem.includes( planet2 ) ) {
 
 			return true;
 
@@ -577,7 +576,7 @@ class API {
 
 	static isMoon( planetName ) {
 
-		return planetName === 'moon' || planetName === 'earth-moon' ||
+		return planetName === 'moon' || planetName === 'earth-moon' || planetName === 'earth_l2' ||
 			moons[ planetName ];
 
 	}

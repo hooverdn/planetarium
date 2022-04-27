@@ -310,7 +310,7 @@ class DecoratedPlanet {
 				this.mag = adjustMagRate(
 					dist,
 					ssettings.get( 'planets', 'planetmag' ),
-					10 * this.radius, 0.25
+					10 * planets.earth.radius, 0.25
 				);
 
 				break;
@@ -595,7 +595,7 @@ class DecoratedPlanet {
 			this.updateRadius();
 			return;
 
-		} else if ( this.name === 'Barycenter' || this.name === 'Earth-Moon' ) {
+		} else if ( this.isPseudoplanet ) {
 
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
@@ -1766,14 +1766,23 @@ DecoratedPlanet.prototype.updatePosition = function () {
 	const tmp = new Vector3();
 	return function ( unixtime ) {
 
-		unixtime = unixtime || time.getTime();
+		if ( this === planets[ 'earth_l2' ] ) {
 
-		this.planet.getPosition( unixtime, tmp );
-		this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
-		this.posGroup.position.multiplyScalar( unit );
-		if ( this.orbitQ ) {
+			this.posGroup.position.copy( planets.earth.posGroup.position );
+			this.posGroup.position.multiplyScalar( 1.01 );
 
-			this.posGroup.position.applyQuaternion( this.orbitQ );
+		} else {
+
+			unixtime = unixtime || time.getTime();
+
+			this.planet.getPosition( unixtime, tmp );
+			this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
+			this.posGroup.position.multiplyScalar( unit );
+			if ( this.orbitQ ) {
+
+				this.posGroup.position.applyQuaternion( this.orbitQ );
+
+			}
 
 		}
 
@@ -1858,7 +1867,8 @@ DecoratedPlanet.prototype.computeOrbitalPole = function () {
 		let planet = this.planet;
 		if ( this === planets.moon ||
 			 this === planets.earth ||
-			 this === planets.sun ) {
+			 this === planets.sun ||
+			 this === planets.earth_l2 ) {
 
 			// can't compute for earth and moon, so use the barycenter
 			planet = planetObjects[ 'earth-moon' ];

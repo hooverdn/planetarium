@@ -629,9 +629,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			let planet = intersections[ idx ].object.planet;
-			if ( planet !== planets.barycenter &&
-				 planet !== planets[ 'earth-moon' ]
-			   ) {
+			if ( ! planet.isPseudoplanet ) {
 
 				return planet.name.toLowerCase();
 
@@ -647,8 +645,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
 			let planet = planetsNearRay[ idx ];
-			if ( planet !== planets.barycenter &&
-				 planet !== planets[ 'earth-moon' ] ) {
+			if ( ! planet.isPseudoplanet ) {
 
 				return planet.name.toLowerCase();
 
@@ -794,8 +791,7 @@ function init2( window ) {
 			intersections.find( intn => {
 
 				return intn.object.planet &&
-					intn.object.planet !== planets.barycenter &&
-					intn.object.planet !== planets[ 'earth-moon' ];
+					! intn.object.planet.isPseudoplanet;
 
 			} );
 
@@ -856,8 +852,7 @@ function init2( window ) {
 
 					let planet = planetsNearRay[ idx ];
 					if ( planet !== firstBodyThisTime &&
-						 planet !== planets.barycenter &&
-						 planet !== planets[ 'earth-moon' ] ) {
+						 ! planet.isPseudoplanet ) {
 
 						msgHTML += planet.getDataString( unixtime, pos );
 						firstBodyThisTime = firstBodyThisTime || planet;

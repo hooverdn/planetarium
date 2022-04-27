@@ -528,6 +528,13 @@ const planetInfo = {
 		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
 		oMega_0: 0.0, oMega_dot: 0.0 // Omega
 	},
+	'earth_l2': { // Earth-Moon Lagrange point 2
+		isPseudoplanet: true,
+		name: 'Earth-L2',
+		parent: 'earth',
+		diamKM: 1,
+		color: 0,
+	},
 
 };
 

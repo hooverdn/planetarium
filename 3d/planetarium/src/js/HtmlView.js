@@ -45,6 +45,7 @@ const blanks = [ '', '\u00a0', '\u00a0\u00a0', '\u00a0\u00a0\u00a0', '\u00a0\u00
 // visible and listed in drop menus.
 const planetVisibilityMap = {
 	'earth-moon': false,
+	earth_l2: false,
 	moon: false,
 	phobos: false,
 	deimos: false,
@@ -629,7 +630,7 @@ class HtmlView {
 		for ( name in planetVisibilityMap ) {
 
 			// Earth-Moon barycenter should be interesting iff moon is.
-			let name2 = name === 'earth-moon' ? 'moon' : name;
+			let name2 = name === 'earth-moon' || name === 'earth_l2' ? 'moon' : name;
 			planetVisibilityMap[ name ] =
 				! API.isMoon( name ) ||
 				API.sameSystem( name, homePlanet ) ||
@@ -664,7 +665,8 @@ class HtmlView {
 
 			// Passing zoom to isPlanetVisible is a hack because
 			// camera.zoom doesn't get updated till after this.
-			let name = child.value === 'earth-moon' ? 'moon' : child.value;
+			let name = child.value === 'earth-moon' || child.value === 'earth_l2' ?
+				'moon' : child.value;
 
 			const visible = planetVisibilityMap[ name ];
 

@@ -383,14 +383,14 @@ class Viewer {
 					const oldRadius = oldHomePlanet.radius;
 					let newRadius = newHomePlanet.radius;
 					const radius2 = radius1 * newRadius / oldRadius;
-					const distanceFromPlanet = oldRadius * this.altitude;
+					const distanceFromPlanet = oldRadius * ( this.altitude - 1 );
 
 					curCameraWPos.copy( oldCameraWPos );
 
 					this.worldZenith.subVectors( oldCameraWPos, wPosNew ).normalize();
 
 					newCameraWPos.copy( this.worldZenith )
-						.multiplyScalar( distanceFromPlanet )
+						.multiplyScalar( distanceFromPlanet + newRadius )
 						.add( wPosNew );
 
 					let altRatio = oldRadius / newRadius;
@@ -413,7 +413,7 @@ class Viewer {
 
 					this.updateCameraPosition();
 					this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-					LabelManager.getLabelManager().updateDisplay( false, true );
+					//LabelManager.getLabelManager().updateDisplay( false, true );
 					this.setLatLongFromWorldZenith();
 
 					let intervalId = setInterval( () => {
@@ -1470,7 +1470,8 @@ Viewer.prototype.isPlanetVisible = function () {
 		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
 		let tooClose = false;
 		const parentPlanet = planet.parentPlanet ||
-			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' ? planets.earth : undefined );
+			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' || planet.name === 'Earth-L2'
+				? planets.earth : undefined );
 		if ( parentPlanet ) {
 
 			parentPlanet.getWorldPosition( parentWPos );
