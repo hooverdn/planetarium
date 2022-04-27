@@ -428,14 +428,17 @@ class Viewer {
 						//LabelManager.getLabelManager().updateDisplay( false, true );
 						this.setLatLongFromWorldZenith();
 
+						const smoother = Utils.smoother( - 6, 6 );
+
 						let intervalId = setInterval( () => {
 
-							elapsed = Date.now() - startMillis;
+							elapsed = Math.round( Date.now() - startMillis );
 
 							if ( elapsed < millis ) {
 
 								curCameraWPos.lerpVectors(
-									oldCameraWPos, newCameraWPos, elapsed / millis );
+									oldCameraWPos, newCameraWPos, smoother( elapsed / millis ) );
+								console.log( 'smoother(', elapsed / millis, ') = ', smoother( elapsed / millis ) );
 								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
 
 							} else {

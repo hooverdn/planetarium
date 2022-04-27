@@ -1086,4 +1086,28 @@ Utils.floatRgbToHsi = function ( rr, gg, bb, hsi ) {
 
 };
 
+/**
+ *  Sigmoid function [0, 1]-> [0, 1].
+ */
+Utils.smoother = function ( start, stop ) {
+
+	const min = 1 / ( 1 + Math.exp( - start ) );
+	const max = 1 / ( 1 + Math.exp( - stop ) );
+	const maxMinusMin = max - min;
+	const stopMinusStart = stop - start;
+
+	return function ( num ) {
+
+		//return num;
+		// Wrong? Should it be start and stop?
+		if ( num === 0.0 || num === 1.0 ) return num;
+
+		num = stopMinusStart * num + start;
+		return ( 1 / ( 1 + Math.exp( - num ) ) - min ) / maxMinusMin;
+
+	};
+
+};
+
+
 export default Utils;
