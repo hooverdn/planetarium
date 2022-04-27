@@ -433,13 +433,14 @@ var defaultSettings = {
 	},
 	location: {
 		floating: 0,
-		floatModeCt: 2,
+		floatModeCt: 2, // number of float modes that are enabled 
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,
 		longitude: 0,
 		altitude: 4,
 		cwp: { x: 0, y: 0, z: 0 },
+		jauntSpeed: 0,
 	},
 	view: {
 		tracking: 'none',
@@ -493,7 +494,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModes' ],
+	location: [ 'floatModes', 'jauntSpeed' ],
 	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
 	audio: [ 'show_audio' ],
 };

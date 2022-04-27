@@ -393,13 +393,6 @@ class Viewer {
 						.multiplyScalar( distanceFromPlanet + newRadius )
 						.add( wPosNew );
 
-					let altRatio = oldRadius / newRadius;
-
-					const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-					const millis = 5 * distanceToTarget;
-					let elapsed = 0;
-					let startMillis = Date.now();
-
 					Bands.bands.setPlanet( planetName );
 					DecoratedPlanet.homePlanet = newHomePlanet;
 					newHomePlanet.group.add( this.cameraGroup );
@@ -411,36 +404,57 @@ class Viewer {
 						qToTracked1.conjugate()
 					);
 
-					this.updateCameraPosition();
-					this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-					//LabelManager.getLabelManager().updateDisplay( false, true );
-					this.setLatLongFromWorldZenith();
+					let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
-					let intervalId = setInterval( () => {
+					if ( jauntSpeed === 0 ) {
 
-						elapsed = Date.now() - startMillis;
+						this.altitude = newCameraWPos.distanceTo( wPosNew ) / newRadius;
 
-						if ( elapsed < millis ) {
-
-							curCameraWPos.lerpVectors(
-								oldCameraWPos, newCameraWPos, elapsed / millis );
-							this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-						} else {
-
-							curCameraWPos.copy( newCameraWPos );
-							clearInterval( intervalId );
-							this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-						}
-
-						this.cameraWorldPosition.copy( curCameraWPos );
+						this.cameraWorldPosition.copy( newCameraWPos );
 						this.computePlanetToCameraQuaternion();
 						this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 						this.updateCameraPosition();
 						this.setLatLongFromWorldZenith();
 
-					}, 100 );
+					} else {
+
+						const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
+						const millis = 499 * distanceToTarget / 200 / jauntSpeed;
+						let elapsed = 0;
+						let startMillis = Date.now();
+
+						this.updateCameraPosition();
+						this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+						//LabelManager.getLabelManager().updateDisplay( false, true );
+						this.setLatLongFromWorldZenith();
+
+						let intervalId = setInterval( () => {
+
+							elapsed = Date.now() - startMillis;
+
+							if ( elapsed < millis ) {
+
+								curCameraWPos.lerpVectors(
+									oldCameraWPos, newCameraWPos, elapsed / millis );
+								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+
+							} else {
+
+								curCameraWPos.copy( newCameraWPos );
+								clearInterval( intervalId );
+								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+
+							}
+
+							this.cameraWorldPosition.copy( curCameraWPos );
+							this.computePlanetToCameraQuaternion();
+							this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+							this.updateCameraPosition();
+							this.setLatLongFromWorldZenith();
+
+						}, 100 );
+
+					}
 
 					return true;
 
@@ -1471,7 +1485,7 @@ Viewer.prototype.isPlanetVisible = function () {
 		let tooClose = false;
 		const parentPlanet = planet.parentPlanet ||
 			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' || planet.name === 'Earth-L2'
-				? planets.earth : undefined );
+						? planets.earth : undefined );
 		if ( parentPlanet ) {
 
 			parentPlanet.getWorldPosition( parentWPos );

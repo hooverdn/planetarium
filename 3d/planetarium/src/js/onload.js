@@ -396,6 +396,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'altitude-number', 'mouseup', preventMouseWheelDefault );
 
+		addListenerById(
+			'jauntSpeed-number', input,
+			() => HC.updateNumber(
+				'location', 'jauntSpeed', 'number', 'range' ) );
+		addListenerById( 'jauntSpeed-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'jauntSpeed-number', 'mouseup', preventMouseWheelDefault );
+
 		addListenerById( 'geolocate', 'click', HC.geolocate );
 
 		addListenerById(
