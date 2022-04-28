@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<meta charset="UTF-8">
+
+<html>	
+<head>
+  <title>Planetarium &ndash; Control Panel</title>
+  <link rel="stylesheet" href="css/text.css">
+</head>
+<script>
+  var media;
+</script>
+<body>
+
+<h1>The Control Panel</h1>
+
+I recommend watching this video <b>full screen</b>.
+
+<p>
+  This video gives a detailed explanation of everything on the control
+  panel.  First, it goes through all the settings in Stargazer Mode.
+  Then it covers the things that are new or different in Space
+  Traveler Mode.
+</p>
+
+<h2>Index</h2>
+
+Since this video is rather long and is intended as a reference rather
+than as a beginner's guide, here is an index.
+
+<p>
+<a onclick="media.currentTime = 0" href="#videodiv">00:00 Intro</a><br>
+
+<h3>Stargazer Mode</h3>
+<a onclick="media.currentTime = 30; return true;" href="#videodiv">00:30 The Mouse in Stargazer Mode</a><br>
+<a onclick="media.currentTime = 1*60 + 51;" href="#videodiv">01:51 Modes</a><br>
+<a onclick="media.currentTime = 2*60 + 10;" href="#videodiv">02:10 Viewer Location</a><br>
+<a onclick="media.currentTime = 2*60 + 58;" href="#videodiv">02:58 View</a><br>
+<a onclick="media.currentTime = 4*60 + 58;" href="#videodiv">04:58 Date and Time</a><br>
+<a onclick="media.currentTime = 8*60 + 43;" href="#videodiv">08:43 Stars</a><br>
+<a onclick="media.currentTime = 13*60 + 31;" href="#videodiv">13:31 Planets</a><br>
+<a onclick="media.currentTime = 17*60 + 48;" href="#videodiv">17:48 Screen Decorations</a><br>
+<a onclick="media.currentTime = 19*60 + 8;" href="#videodiv">19:08 On-Screen Controls</a><br>
+<a onclick="media.currentTime = 21*60 + 32;" href="#videodiv">21:32 Snapshots</a><br>
+
+<h3>Space Traveler Mode</h3>
+
+<a onclick="media.currentTime = 25*60 + 49;" href="#videodiv">25:49 Home Planet</a><br>
+<a onclick="media.currentTime = 26*60 + 55;" href="#videodiv">26:55 Location</a><br>
+<a onclick="media.currentTime = 27*60 + 07;" href="#videodiv">27:07 Altitude</a><br>
+<a onclick="media.currentTime = 27*60 + 40;" href="#videodiv">27:40 Looking Down</a><br>
+<a onclick="media.currentTime = 28*60 + 38;" href="#videodiv">28:38 Turning the Planet</a><br>
+<a onclick="media.currentTime = 29*60 + 25;" href="#videodiv">29:25 Fixed vs. Floating</a><br>
+<a onclick="media.currentTime = 31*60 + 15;" href="#videodiv">31:15 View &ndash; Roll</a><br>
+<a onclick="media.currentTime = 33*60 + 50;" href="#videodiv">33:50 View &ndash; Tracking</a><br>
+<a onclick="media.currentTime = 37*60 + 18;" href="#videodiv">37:18 On-Screen Controls</a><br>
+
+<div id="videodiv" style="margin-top: 3ex">
+  <video controls style="width:1440px; height:810px; margin:12px">
+	<source src="videos/controlpanel.mkv"
+			type="video/ogg" style="width:100%; height: auto;">
+  </video>
+</div>
+  <p>
+
+	<script>
+	  window.onload = function () {
+		  media = document.querySelector('video');
+	  }	  
+	</script>
+</body>

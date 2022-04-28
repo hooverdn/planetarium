@@ -39,7 +39,7 @@
     </div>
 
     <h2 style="font-size: 1.7em; text-align: center;">
-	  The DOGULEAN Planetarium 3.1<br>
+	  The DOGULEAN Planetarium 3.2<br>
 	  <div style="font-size: 0.85em; padding-top: 1ex">
 		Quick Reference
 		</div>
@@ -124,9 +124,14 @@ Location consists of:
 	  <tr>
 		<td></td>
 		<td>Click on another planet or moon ("jaunting").</td>
-		<td>After jaunting, your old and new home planets will have
-		  changed places on screen.  Usually your old home planet will
-		  now be under, or at least near, the mouse pointer.
+		<td>Jaunting will take you along the line to the planet/moon,
+		  to a point the same distance above the surface of new planet
+		  as you now are above this surface of the old one.
+		  <p>By default, jaunting will take you to your destination
+		  instantly.  If you want to get a feel for how far it is
+		  between planets &ndash; and how empty space is &ndash;
+		  Options has a setting that lets you travel to your
+		  destination at only a few thousand times the speed of light.
 		  <p>You will jaunt to the first planet or moon listed in the
 			info bar unless that is your home planet.  If it is, you
 			will not jaunt.
@@ -137,9 +142,9 @@ Location consists of:
 		<th></th>
 		<td></td>
 		<td></td>
-		<td>In Free mode, your position and direction of view do not change
-		  when you select a home planet on the control panel
-		  or jaunt.  <b>In Free mode only, jaunting is allowed when tracking</b>.
+		<td>In Free mode, your position and direction of view do not
+		  change when you select a home planet on the control panel or
+		  jaunt to a new planet .  <b>In Free mode only, jaunting is allowed when tracking</b>.
 		</td>
 	  </tr>
 	  <tr>
@@ -154,7 +159,7 @@ Location consists of:
 	  <tr>
 		<th>Altitude</th>
 		<td>Slider or number box.  The number box has up and down arrows when selected.</td>
-		<td>Turn mouse wheel</td>
+		<td>Turn mouse wheel when info bar listing home planet appears.</td>
 		<td>Distance from Home Planet's center.  Unit is Home Planet's radius.</td>
 	  </tr>
 	  <tr>
@@ -313,7 +318,7 @@ left corner of the planetarium window.
 		<td></td>
 		<td></td>
 		<td>
-		  In Free mode, jaunting and ordinary planet change are the
+		  In Free mode, jaunt and ordinary planet change are the
 		  same, so you can jaunt while tracking.
 		</td>
 	  </tr>
@@ -699,6 +704,15 @@ How to get information about what you are seeing.
 		</td>
 	  </tr>
 	  <tr>
+		<th>Jaunt speed</th>
+		<td>
+		  Average speed during a jaunt, in 1000 &times; c (c = speed
+		  of light).  Jaunt speed is slower near beginning and end,
+		  when there will be something to see.
+		  <p>Jaunt speed 0 means jaunting is instant.
+		</td>
+	  </tr>
+	  <tr>
 		<th>Free mode (Enabled/Disabled)</th>
 		<td>
 		  When enabled, "Free" is added as an option to the
@@ -733,9 +747,9 @@ How to get information about what you are seeing.
 	the current home planet.
 
 	<p>The idea of the Offscreen Controls is that they should be just
-	enough to support a beatific meditative state when you close
-	the control panel and go jaunting around the Solar System.  Let me
-	know if they are not, and say what else you <i>really</i> need.
+	enough to support a beatific meditative state when you close the
+	control panel and go jaunting around the Solar System.  Let
+	me know if they are not, and say what else you <i>really</i> need.
 
 	<p>If you would rather offscreen controls appear always or never,
 	there is a setting for that under Options.
