@@ -106,7 +106,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	// Same test as in planetarium.js for whether to put planet on infobar.
 	// XXX: Reorg to share info.
-	function isNearHomePlanet( clientX, clientY ) {
+	function isNearHomePlanet( clientX, clientY, touch ) {
 
 		let rect = domElement.getBoundingClientRect();
 		mouse.x = ( ( clientX - rect.left ) / rect.width ) * 2 - 1;
@@ -120,7 +120,10 @@ let ZoomControl = function ( viewer, domElement ) {
 		if ( raycaster.intersectObject( homePlanet.mesh ).length > 0 )
 			return true;
 
-		return ShadowStar.isPlanetNearRay( raycaster.ray, tolerance, homePlanet );
+		return ShadowStar.isPlanetNearRay(
+			raycaster.ray,
+			Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 ),
+					  homePlanet );
 
 	}
 
@@ -159,9 +162,9 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		nearHomePlanet =
 			isNearHomePlanet( event.touches[ 0 ].pageX,
-				event.touches[ 0 ].pageY ) ||
+							  event.touches[ 0 ].pageY, true ) ||
 			isNearHomePlanet( event.touches[ 1 ].pageX,
-				event.touches[ 1 ].pageY );
+							  event.touches[ 1 ].pageY, true );
 
 		var dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
 		var dy = event.touches[ 0 ].pageY - event.touches[ 1 ].pageY;
