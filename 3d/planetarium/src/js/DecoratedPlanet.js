@@ -1659,7 +1659,7 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 			Geometry.signedAngle( Utils.xaxis, vtrToParent, Utils.yaxis ) * 180 / Math.PI +
 			this.planet.rotationAtEpoch;
 		degrees = - degrees;
-		degrees += this.textureData.rotationOffset || 0;
+		degrees += this.textureData ? ( this.textureData.rotationOffset || 0 ) : 0;
 		degrees = degrees < 0 ? degrees + 360 : ( degrees >= 360 ? degrees - 360 : degrees );
 
 		return degrees;
