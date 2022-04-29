@@ -534,6 +534,9 @@ const planetInfo = {
 		parent: 'earth',
 		diamKM: 1,
 		color: 0,
+		rotationRate: 'synchronous',
+		rotationAtEpoch: 0,
+		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
 	},
 
 };

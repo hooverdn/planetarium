@@ -617,6 +617,7 @@ class HtmlView {
 			break;
 
 		case 'moon':
+		case 'earth_l2':
 			sunMag.innerHTML = 'Sun/Earth';
 			break;
 

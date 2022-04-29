@@ -433,7 +433,7 @@ var defaultSettings = {
 	},
 	location: {
 		floating: 0,
-		floatModeCt: 2, // number of float modes that are enabled 
+		floatModeCt: 2, // number of float modes that are enabled
 		planet: 'earth',
 		'location-decimals': '1',
 		latitude: 0,

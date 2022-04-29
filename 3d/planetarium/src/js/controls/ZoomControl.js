@@ -117,7 +117,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		// not sure why, but we need actual intersect check when we
 		// are close to home planet.
-		if ( raycaster.intersectObject( homePlanet.mesh ) !== null )
+		if ( raycaster.intersectObject( homePlanet.mesh ).length > 0 )
 			return true;
 
 		return ShadowStar.isPlanetNearRay( raycaster.ray, tolerance, homePlanet );
