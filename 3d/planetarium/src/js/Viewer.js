@@ -34,13 +34,12 @@ import {
 } from '../../js/three.js/three.module.js';
 
 import CameraWrapper from './CameraWrapper.js';
-import { distance } from './StarBase.js';
+import { unit, distance } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
-import Triangle from './Triangle.js';
 import Annotation from './Annotation.js';
 
 let viewer;
@@ -55,7 +54,6 @@ const qToTracked2 = new Quaternion();
 const qDirChange = new Quaternion();
 const wPosOld = new Vector3();
 const wPosNew = new Vector3();
-const wPosCurrent = new Vector3();
 const wPosTracked = new Vector3();
 const oldCameraWPos = new Vector3();
 const newCameraWPos = new Vector3();
@@ -63,10 +61,8 @@ const curCameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
 
-const triangle = new Triangle();
 const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 
-const fixedMode = Utils.fixedMode;
 const floatingMode = Utils.floatingMode;
 const freeMode = Utils.freeMode;
 
@@ -349,7 +345,7 @@ class Viewer {
 		}
 
 		// should be unnecessary - cameraWQ should always be up-to-date
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		//this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
 
@@ -358,7 +354,6 @@ class Viewer {
 
 		} else {
 
-			// let dirToTracked = new Vector3();
 			switch ( tracking ) {
 
 			case 'point':
@@ -378,19 +373,25 @@ class Viewer {
 					newHomePlanet.getWorldPosition( wPosNew );
 
 					oldCameraWPos.copy( this.cameraWorldPosition );
-					let radius1 = oldCameraWPos.distanceTo( wPosOld );
 
 					const oldRadius = oldHomePlanet.radius;
 					let newRadius = newHomePlanet.radius;
-					const radius2 = radius1 * newRadius / oldRadius;
 					const distanceFromPlanet = oldRadius * ( this.altitude - 1 );
+
+					const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
+
+					let newAltitude = distanceFromPlanet / newRadius + 1;
+					newAltitude = Utils.clamp(
+						newAltitude,
+						this.altitude / altFactor,
+						this.altitude * altFactor );
 
 					curCameraWPos.copy( oldCameraWPos );
 
 					this.worldZenith.subVectors( oldCameraWPos, wPosNew ).normalize();
 
 					newCameraWPos.copy( this.worldZenith )
-						.multiplyScalar( distanceFromPlanet + newRadius )
+						.multiplyScalar( newAltitude * newRadius )
 						.add( wPosNew );
 
 					Bands.bands.setPlanet( planetName );
@@ -404,11 +405,11 @@ class Viewer {
 						qToTracked1.conjugate()
 					);
 
-					let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
+					const jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
 					if ( jauntSpeed === 0 ) {
 
-						this.altitude = newCameraWPos.distanceTo( wPosNew ) / newRadius;
+						this.altitude = newAltitude;
 
 						this.cameraWorldPosition.copy( newCameraWPos );
 						this.computePlanetToCameraQuaternion();
@@ -419,16 +420,18 @@ class Viewer {
 					} else {
 
 						const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-						const millis = 499 * distanceToTarget / 200 / jauntSpeed;
+						const millis = 499 * distanceToTarget / unit / jauntSpeed;
 						let elapsed = 0;
-						let startMillis = Date.now();
 
+						curCameraWPos.copy( oldCameraWPos );
 						this.updateCameraPosition();
+
 						this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-						//LabelManager.getLabelManager().updateDisplay( false, true );
+
 						this.setLatLongFromWorldZenith();
 
-						const smoother = Utils.smoother( - 6, 6 );
+						const smoother = Utils.smoother( - 8, 8 );
+						let startMillis = Date.now();
 
 						let intervalId = setInterval( () => {
 
@@ -438,7 +441,6 @@ class Viewer {
 
 								curCameraWPos.lerpVectors(
 									oldCameraWPos, newCameraWPos, smoother( elapsed / millis ) );
-								console.log( 'smoother(', elapsed / millis, ') = ', smoother( elapsed / millis ) );
 								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
 
 							} else {
@@ -455,7 +457,7 @@ class Viewer {
 							this.updateCameraPosition();
 							this.setLatLongFromWorldZenith();
 
-						}, 100 );
+						}, 10 );
 
 					}
 
@@ -496,13 +498,6 @@ class Viewer {
 			this.camera.updateWorldMatrix( true );
 			this.setLatLongAltFromWorldPosition( oldCameraWPos );
 			this.setCameraPosition();
-
-			//oldWorldZenith.copy( this.worldZenith );
-			//this.getWorldZenith();
-			//zenithChangeQ.setFromUnitVectors( oldWorldZenith, this.worldZenith );
-			//this.cameraWorldQuaternion.premultiply( zenithChangeQ );
-
-			//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 		} else {
 
@@ -1487,8 +1482,8 @@ Viewer.prototype.isPlanetVisible = function () {
 		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
 		let tooClose = false;
 		const parentPlanet = planet.parentPlanet ||
-			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' || planet.name === 'Earth-L2'
-						? planets.earth : undefined );
+			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' || planet.name === 'Earth-L2' ?
+						planets.earth : undefined );
 		if ( parentPlanet ) {
 
 			parentPlanet.getWorldPosition( parentWPos );

@@ -120,6 +120,11 @@ class HtmlView {
 			Thizz.setNumber( 'location', 'jauntSpeed', speed );
 
 		} );
+		API.addSettingsListener( 'location', 'jauntAltFactor', function ( speed ) {
+
+			Thizz.setNumber( 'location', 'jauntAltFactor', speed );
+
+		} );
 		API.addSettingsListener( 'location', 'altitude', function ( val ) {
 
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
@@ -1132,6 +1137,7 @@ class HtmlView {
 		Thizz.setNumber( 'location', 'longitude' );
 		Thizz.setValue( 'location', 'floatModeCt' );
 		Thizz.setNumber( 'location', 'jauntSpeed' );
+		Thizz.setNumber( 'location', 'jauntAltFactor' );
 
 		if ( document.getElementById( 'home-planet' ) ) {
 

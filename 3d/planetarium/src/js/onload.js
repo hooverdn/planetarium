@@ -404,6 +404,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'jauntSpeed-number', 'mouseup', preventMouseWheelDefault );
 
+		addListenerById(
+			'jauntAltFactor-number', input,
+			() => HC.updateNumber(
+				'location', 'jauntAltFactor', 'number', 'range' ) );
+		addListenerById( 'jauntAltFactor-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'jauntAltFactor-number', 'mouseup', preventMouseWheelDefault );
+
 		addListenerById( 'geolocate', 'click', HC.geolocate );
 
 		addListenerById(
