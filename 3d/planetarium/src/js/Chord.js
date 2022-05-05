@@ -55,7 +55,7 @@ import Utils from './Utils.js';
 let Aminor = [ A, C, E ];
 let Dminor = [ D, F, A ];
 
-let hsv = {};
+let hsl = {};
 
 class Chord {
 
@@ -71,10 +71,10 @@ class Chord {
 
 		}
 
-		this._tone = new Tone( this.panner ? this.panner : audioContext.destination );
+		this._tone = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
 		this._tone.start();
 
-		this._noise = new Noise( this.panner ? this.panner : audioContext.destination );
+		this._noise = new Noise( this.panner ? this.panner : audioContext.destination, 2 );
 		this._noise.start();
 
 		this.gainBoost = 1;
@@ -85,7 +85,7 @@ class Chord {
 
 		//console.log( 'setChord', frequencies, gains );
 		this._tone.setFrequency( frequency, after );
-		this._tone.setGain( toneGain, after );
+		this._tone.setEnergy( toneGain, after );
 		this._noise.setGain( noiseGain, after );
 
 	}
@@ -151,15 +151,15 @@ class Chord {
 
 			// HSI seems better than HSV for transition to darkness.
 			// Otherwise pretty similar.
-			hsv = Utils.floatRgbToHsi( rr, gg, bb, hsv );
+			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
 
 			// Rollup problem if we just put RHSs into an array.
-			let f1 = C * ( 3 * ( 1 + hsv.hue / 360 ) - 2 );
+			let f1 = Ab * ( 3 * ( 1 + 0.5 * hsl.hue / 360 ) - 2 );
 
 			// Do we want total energy related to luminance?
 			// Sqrt for equal power split.
-			let g1 = Math.sqrt( hsv.sat ) * hsv.val * 0.6;
-			let g2 = Math.sqrt( 1 - hsv.sat ) * hsv.val * 0.6; //Math.max( hsv.lum - hsv.sat, 0.001 ) / 3;
+			let g1 = Math.sqrt( hsl.sat ) * hsl.lum * 0.6;
+			let g2 = Math.sqrt( 1 - hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( C / f1 );
 
 			let ff = gain * 7; // / ( g1 + g2 );
