@@ -295,8 +295,8 @@ function init2( window ) {
 		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
-		document.addEventListener( 'mouseenter', onDocumentMouseOver, options1 );
-		document.addEventListener( 'mouseleave', onDocumentMouseOut, options1 );
+		webglDiv.addEventListener( 'mouseenter', onDocumentMouseOver, options1 );
+		webglDiv.addEventListener( 'mouseleave', onDocumentMouseOut, options1 );
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
 	}
