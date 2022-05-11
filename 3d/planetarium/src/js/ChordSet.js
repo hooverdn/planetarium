@@ -18,7 +18,7 @@ class ChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( 2 );
+			let chord = new Chord( 220, 2 );
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -107,14 +107,16 @@ class ChordSet {
 				let distToRay = star.distToRay;
 				let gain;
 
-				if ( starHalo === 0 ) {
+				if ( ! starHalo ) {
 
+					// starHalo undefined or 0
 					gain = distToRay <= radius ? 1 : 0;
 
 				} else {
 
-					gain = 1 + ( 1 / starHalo ) * ( 1 - distToRay / radius );
-					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
+					gain = 1 - Math.max( distToRay - radius, 0 ) / ( radius * starHalo );
+					// ( 1 / starHalo ) * ( 1 - distToRay / radius );
+					//gain = Utils.clamp( gain, 0, 1 );
 
 				}
 

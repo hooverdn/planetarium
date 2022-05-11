@@ -47,21 +47,41 @@ import Tone,
 	Bf,
 	B,
 	Ca,
+	notes,
 	audioCtx,
 } from './Tone.js';
-import Noise from './Noise.js';
+//import Noise from './Noise.js';
+//import Warble from './Warble.js';
 import Utils from './Utils.js';
 
-let Aminor = [ A, C, E ];
-let Dminor = [ D, F, A ];
+const scale = [
+	doh,
+	re,
+	mi,
+	fa,
+	sol,
+	la,
+	ti,
+];
+
+
+const Aminor = [ A, C, E ];
+const Dminor = [ D, F, A ];
 
 let hsl = {};
 
+const RD_NONE = 0;
+const RD_SEMI = 1;
+const RD_SCALE = 2;
+
 class Chord {
 
-	constructor() {
+	constructor( refTone, rounding ) {
 
-		let audioContext = Tone.createAudioContext();
+		this._refTone = refTone || Ab;
+		this._rounding = rounding || RD_NONE;
+
+		const audioContext = Tone.createAudioContext();
 
 		// Older (or webkit?) may not have StereoPanner.
 		if ( audioContext.createStereoPanner ) {
@@ -74,7 +94,9 @@ class Chord {
 		this._tone = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
 		this._tone.start();
 
-		this._noise = new Noise( this.panner ? this.panner : audioContext.destination, 2 );
+		this._noise = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
+		// new Warble( Ab, 2, this.panner ? this.panner : audioContext.destination );
+		this._noise.setFrequency( this._refTone * la / 2 );
 		this._noise.start();
 
 		this.gainBoost = 1;
@@ -84,15 +106,15 @@ class Chord {
 	setChord( frequency, toneGain, noiseGain, after ) {
 
 		//console.log( 'setChord', frequencies, gains );
-		this._tone.setFrequency( frequency, after );
+		this._tone.setFrequency( this.roundPitch( frequency ), after );
 		this._tone.setEnergy( toneGain, after );
-		this._noise.setGain( noiseGain, after );
+		this._noise.setEnergy( noiseGain, after );
 
 	}
 
 	setNoiseHz( noiseHz ) {
 
-		this._noise.setHz( noiseHz );
+		//this._noise.setHz( noiseHz );
 
 	}
 
@@ -154,7 +176,7 @@ class Chord {
 			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
 
 			// Rollup problem if we just put RHSs into an array.
-			let f1 = Ab * ( 3 * ( 1 + 0.5 * hsl.hue / 360 ) - 2 );
+			let f1 = this._refTone * ( 3 * ( 1 + 0.5 * hsl.hue / 360 ) - 2 );
 
 			// Do we want total energy related to luminance?
 			// Sqrt for equal power split.
@@ -164,7 +186,7 @@ class Chord {
 
 			let ff = gain * 7; // / ( g1 + g2 );
 			g1 *= 0.25 * ff * this.gainBoost;
-			g2 *= 0.15 * ff * this.gainBoost;
+			g2 *= 0.35 * ff * this.gainBoost;
 
 
 			this.setChord( f1, g1, g2, after );
@@ -177,6 +199,54 @@ class Chord {
 
 	}
 
+	roundPitch( pitch ) {
+
+		switch ( this._rounding ) {
+
+		case RD_NONE:
+			return pitch;
+
+		case RD_SEMI:
+			return this.roundToSemitone( pitch );
+
+		case RD_SCALE:
+			return this.roundToScale( pitch );
+
+		default:
+			return pitch;
+
+		}
+
+	}
+
+	roundToSemitone( pitch ) {
+
+		let steps = Math.round( Math.log2( pitch / this._refTone ) * 12 );
+		return this._refTone *
+			notes[ ( steps + 120 ) % 12 ] *
+			Math.pow( 2, Math.floor( steps / 12 ) );
+
+	}
+
+	/** Round pitch to a note in major scale that has refTone as "do". */
+	roundToScale( pitch ) {
+
+		let log = Math.log2( pitch / this._refTone );
+		let octaves = Math.floor( log );
+		let mod = Math.round( ( log - octaves ) * 7 );
+		if ( mod === 7 ) {
+
+			mod = 0;
+			octaves ++;
+
+		}
+
+		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		return Math.pow( 2, octaves ) * scale[ mod ] * this._refTone;
+
+	}
+
 }
 
 export default Chord;
+export { RD_NONE, RD_SEMI, RD_SCALE };

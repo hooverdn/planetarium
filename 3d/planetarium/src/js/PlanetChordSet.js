@@ -17,7 +17,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( 2 );
+			let chord = new Chord( 220, 2 );
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -112,8 +112,9 @@ class PlanetChordSet {
 
 				} else {
 
-					gain = 1 + ( 1 / planetHalo ) * ( 1 - distToRay / radius );
-					gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
+					gain = 1 - Math.max( distToRay - radius, 0 ) / ( radius * planetHalo );
+					// gain = 1 + ( 1 / planetHalo ) * ( 1 - distToRay / radius );
+					//gain = Math.sqrt( Utils.clamp( gain, 0, 1 ) );
 
 				}
 

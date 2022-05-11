@@ -732,7 +732,7 @@ class API {
 			chordSets = {
 				stars: new ChordSet( starChordCt ),
 				planets: new PlanetChordSet( planetChordCt ),
-				ringChord: new Chord( 2 ),
+				ringChord: new Chord( 220, 2 ),
 			};
 
 			let noiseHz = ssettings.get( 'audio', 'noiseHz' );

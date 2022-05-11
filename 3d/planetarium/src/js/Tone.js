@@ -66,16 +66,6 @@ const notes = [
 	B,
 ];
 
-const scale = [
-	Ab,
-	Bb,
-	C,
-	D,
-	E,
-	F,
-	G,
-];
-
 const refTone = Ab;
 
 const doh = 1;
@@ -126,7 +116,7 @@ class Tone {
 	setFrequency( frequency, after ) {
 
 		//frequency = this.roundToSemitone( frequency );
-		frequency = this.roundToScale( frequency );
+		//frequency = this.roundToScale( frequency );
 
 		if ( frequency !== this._frequency ) {
 
@@ -315,27 +305,6 @@ class Tone {
 		this._oscillator.disconnect();
 
 	}
-
-	roundToSemitone( pitch ) {
-
-		let steps = Math.round( Math.log2( pitch / this._refTone ) * 12 );
-		return ( this._refTone / Ab ) *
-			notes[ ( steps + 120 ) % 12 ] *
-			Math.pow( 2, Math.floor( steps / 12 ) );
-
-	}
-
-	/** Round pitch to a note in major scale that has refTone as "do". */
-	roundToScale( pitch ) {
-
-		let log = Math.log2( pitch / this._refTone );
-		let octaves = Math.floor( log );
-		let mod = Math.round( ( log - octaves ) * 7 );
-		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
-		return Math.pow( 2, octaves ) * scale[ mod ];//this._refTone;
-
-	}
-
 
 	static bvToTone( b_v ) {
 

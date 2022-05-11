@@ -1996,6 +1996,12 @@ DecoratedPlanet.prototype.getRingMeshes = function () {
 
 }();
 
+DecoratedPlanet.getAllRingMeshes = function () {
+
+	return planets.saturn.getRingMeshes().concat( planets.uranus.getRingMeshes() );
+
+};
+
 const loadedTextures = {};
 
 const planets = {};
