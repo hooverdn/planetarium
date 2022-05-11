@@ -106,6 +106,10 @@ let firstBody = null;
 let msgHTML = '';
 let msgTimeout = undefined;
 let tolerance;
+const starsNearRay = [];
+const starsNearRayRel = [];
+const planetsNearRay = [];
+const planetsNearRayRel = [];
 
 // function isInElem( elem, pageX, pageY ) {
 
@@ -637,11 +641,12 @@ function init2( window ) {
 
 		}
 
-		let planetsNearRay =
-			ShadowStar.getPlanetsNearRay(
-				raycaster.ray,
-				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
-			);
+		planetsNearRay.length = 0;
+		ShadowStar.getPlanetsNearRay(
+			raycaster.ray,
+			Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 ),
+			planetsNearRay
+		);
 		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
 			let planet = planetsNearRay[ idx ];
@@ -731,12 +736,23 @@ function init2( window ) {
 
 		raycaster.setFromCamera( mouse, viewer.camera.camera );
 
-		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
+		let ringMeshes = DecoratedPlanet.getAllRingMeshes();
 		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
+
+		let firstPlanetIntersection =
+			intersections.find( intn => {
+
+				return intn.object.planet &&
+					! intn.object.planet.isPseudoplanet;
+
+			} );
+
+		let firstPlanetIntersected =
+			firstPlanetIntersection ? firstPlanetIntersection.object.planet : null;
 
 		let planetSound = intersections.length > 0;
 
-		// Sorry, hacky - mesh is not a planet mesh..
+		// Sorry, hacky - mesh is not a planet mesh.
 		let isRing = planetSound && ! intersections[ 0 ].object.planet;
 
 		let canvas = renderer.domElement;
@@ -745,18 +761,28 @@ function init2( window ) {
 		let clientY = 0.5 * rect.height + rect.top;
 
 		let planetHalo = ssettings.get( 'audio', 'planetHalo' );
-		let planetsNearRayRel =
-			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo );
+		planetsNearRayRel.length = 0;
+
+		if ( planetHalo > 0 ) {
+
+			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo, planetsNearRayRel );
+
+		} else if ( firstPlanetIntersected ) {
+
+			firstPlanetIntersected.distToRay = 0;
+			planetsNearRayRel.push( firstPlanetIntersected );
+
+		}
 
 		playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		// 5 degree tolerance for stars.
 		let starHalo = ssettings.get( 'audio', 'starHalo' );
-		let starsNearRay =
-			planetSound ? [] :
-				LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo );
+		starsNearRayRel.length = 0;
+		if ( ! planetSound )
+			LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo, starsNearRayRel );
 
-		playStarSounds( chordSets, starsNearRay );
+		playStarSounds( chordSets, starsNearRayRel );
 
 	}
 
@@ -780,7 +806,7 @@ function init2( window ) {
 
 		// We should use only non-dusty ringmeshes when the dusty ones wouldn't be visible.
 		// Make a method in DecoratedPlanet.
-		let ringMeshes = DecoratedPlanet.homePlanet.getRingMeshes();
+		let ringMeshes = DecoratedPlanet.getAllRingMeshes();
 		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
 
 		// Sorry, hacky - mesh is not a planet mesh.
@@ -802,18 +828,34 @@ function init2( window ) {
 		if ( chordSets ) {
 
 			let planetHalo = ssettings.get( 'audio', 'planetHalo' );
-			let planetsNearRayRel =
-				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo );
+			planetsNearRayRel.length = 0;
+
+			if ( planetHalo > 0 ) {
+
+				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo, planetsNearRayRel );
+
+			} else if ( firstPlanetIntersected ) {
+
+				firstPlanetIntersected.distToRay = 0;
+				planetsNearRayRel.push( firstPlanetIntersected );
+
+			}
+
 			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
+
+		} else {
+
+			planetsNearRayRel.length = 1;
 
 		}
 
 		// XXX: do we need the zoom here?
-		let planetsNearRay =
-			ShadowStar.getPlanetsNearRay(
-				raycaster.ray,
-				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 )
-			);
+		planetsNearRay.length = 0;
+		ShadowStar.getPlanetsNearRay(
+			raycaster.ray,
+			Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 ),
+			planetsNearRay
+		);
 
 		if ( firstPlanetIntersected || planetsNearRay.length > 0 ) {
 
@@ -867,11 +909,12 @@ function init2( window ) {
 
 		if ( ! firstPlanetIntersected ) {
 
-			let starsNearRay =
-				LabeledStar.getStarsNearRay(
-					raycaster.ray,
-					( touch ? 3 * tolerance : tolerance ) / viewer.getZoom()
-				);
+			starsNearRay.length = 0;
+			LabeledStar.getStarsNearRay(
+				raycaster.ray,
+				( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(),
+				starsNearRay
+			);
 
 			for ( let idx = 0; idx < starsNearRay.length; idx ++ ) {
 
@@ -1023,13 +1066,14 @@ function init2( window ) {
 		} else {
 
 			let starHalo = ssettings.get( 'audio', 'starHalo' );
-			let starsNearRay2 =
-				LabeledStar.getStarsNearRayRel(
-					raycaster.ray,
-					starHalo
-				);
+			starsNearRayRel.length = 0;
+			LabeledStar.getStarsNearRayRel(
+				raycaster.ray,
+				starHalo,
+				starsNearRayRel
+			);
 
-			playStarSounds( chordSets, starsNearRay2 );
+			playStarSounds( chordSets, starsNearRayRel );
 
 		}
 
