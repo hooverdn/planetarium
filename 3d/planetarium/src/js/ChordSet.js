@@ -154,16 +154,16 @@ class ChordSet {
 
 	}
 
-	setNoiseHz( noiseHz ) {
+	// setNoiseHz( noiseHz ) {
 
-		let chordPool = this._chordPool;
-		for ( let idx = 0; idx < chordPool.length; idx ++ ) {
+	// 	let chordPool = this._chordPool;
+	// 	for ( let idx = 0; idx < chordPool.length; idx ++ ) {
 
-			chordPool[ idx ].setNoiseHz( noiseHz );
+	// 		chordPool[ idx ].setNoiseHz( noiseHz );
 
-		}
+	// 	}
 
-	}
+	// }
 
 }
 

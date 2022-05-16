@@ -732,13 +732,13 @@ class API {
 			chordSets = {
 				stars: new ChordSet( starChordCt ),
 				planets: new PlanetChordSet( planetChordCt ),
-				ringChord: new Chord( 220, 2 ),
+				ringChord: new Chord( 220, 0 ),
 			};
 
-			let noiseHz = ssettings.get( 'audio', 'noiseHz' );
-			chordSets.stars.setNoiseHz( noiseHz );
-			chordSets.planets.setNoiseHz( noiseHz );
-			chordSets.ringChord.setNoiseHz( noiseHz );
+			// let noiseHz = ssettings.get( 'audio', 'noiseHz' );
+			// chordSets.stars.setNoiseHz( noiseHz );
+			// chordSets.planets.setNoiseHz( noiseHz );
+			// chordSets.ringChord.setNoiseHz( noiseHz );
 
 		}
 
@@ -775,14 +775,14 @@ class API {
 
 	}
 
-	static setNoiseHz( hz ) {
+	// static setNoiseHz( hz ) {
 
-		chordSets.stars.setNoiseHz( hz );
-		chordSets.planets.setNoiseHz( hz );
+	// 	chordSets.stars.setNoiseHz( hz );
+	// 	chordSets.planets.setNoiseHz( hz );
 
-		API.setSetting( 'audio', 'noiseHz', hz );
+	// 	API.setSetting( 'audio', 'noiseHz', hz );
 
-	}
+	// }
 
 }
 

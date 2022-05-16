@@ -727,31 +727,31 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateAudioEnabled()
 		);
 
-		addListenerById(
-			'noiseHz-range', input,
-			() => HC.updateNumber( 'audio', 'noiseHz', 'range', 'number' ) );
-		addListenerById(
-			'noiseHz-number', input,
-			() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
 		// addListenerById(
-		// 	'noiseHz-number', 'change',
+		// 	'noiseHz-range', input,
+		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'range', 'number' ) );
+		// addListenerById(
+		// 	'noiseHz-number', input,
 		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
-		addListenerById( 'noiseHz-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'noiseHz-number', 'mouseup', preventMouseWheelDefault );
-
-		addListenerById(
-			'planetHalo-range', input,
-			() => HC.updateNumber( 'audio', 'planetHalo', 'range', 'number' ) );
-		addListenerById(
-			'planetHalo-number', input,
-			() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
+		// // addListenerById(
+		// // 	'noiseHz-number', 'change',
+		// // 	() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
+		// addListenerById( 'noiseHz-number', 'blur', HtmlView.blurNumber );
 		// addListenerById(
-		// 	'planetHalo-number', 'change',
+		// 	'noiseHz-number', 'mouseup', preventMouseWheelDefault );
+
+		// addListenerById(
+		// 	'planetHalo-range', input,
+		// 	() => HC.updateNumber( 'audio', 'planetHalo', 'range', 'number' ) );
+		// addListenerById(
+		// 	'planetHalo-number', input,
 		// 	() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
-		addListenerById( 'planetHalo-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'planetHalo-number', 'mouseup', preventMouseWheelDefault );
+		// // addListenerById(
+		// // 	'planetHalo-number', 'change',
+		// // 	() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
+		// addListenerById( 'planetHalo-number', 'blur', HtmlView.blurNumber );
+		// addListenerById(
+		// 	'planetHalo-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
 			'starHalo-range', input,
@@ -1009,14 +1009,14 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'os-tracking', 'change',
 		// 				 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
 
-		addListenerById( 'exportImport', 'click', function () {
+		// addListenerById( 'exportImport', 'click', function () {
 
-			let exIm = document.getElementById( 'exIm' );
-			exIm.style.opacity = 1.0;
-			exIm.style.display = '';
-			exIm.style[ 'pointer-events' ] = 'auto';
+		// 	let exIm = document.getElementById( 'exIm' );
+		// 	exIm.style.opacity = 1.0;
+		// 	exIm.style.display = '';
+		// 	exIm.style[ 'pointer-events' ] = 'auto';
 
-		} );
+		// } );
 
 		// Keep double-click on ExIm from changing labels.
 		addListenerById( 'exIm', 'mouseup', dropEvent );

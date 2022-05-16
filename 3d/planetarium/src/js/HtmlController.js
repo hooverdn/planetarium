@@ -106,7 +106,7 @@ class HtmlController {
 				break;
 
 			case 'audio-noiseHz':
-				API.setNoiseHz( value );
+				//API.setNoiseHz( value );
 				break;
 
 			default:

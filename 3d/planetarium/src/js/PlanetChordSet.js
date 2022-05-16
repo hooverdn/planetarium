@@ -17,7 +17,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( 220, 2 );
+			let chord = new Chord( 220, 0 );
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -106,7 +106,7 @@ class PlanetChordSet {
 				let distToRay = planet.distToRay;
 				let gain;
 
-				if ( planetHalo === 0 ) {
+				if ( ! planetHalo ) { //=== 0 ) {
 
 					gain = distToRay <= radius ? 1 : 0;
 
@@ -169,16 +169,16 @@ class PlanetChordSet {
 
 	}
 
-	setNoiseHz( noiseHz ) {
+	// setNoiseHz( noiseHz ) {
 
-		let chordPool = this._chordPool;
-		for ( let idx = 0; idx < chordPool.length; idx ++ ) {
+	// 	let chordPool = this._chordPool;
+	// 	for ( let idx = 0; idx < chordPool.length; idx ++ ) {
 
-			chordPool[ idx ].setNoiseHz( noiseHz );
+	// 		chordPool[ idx ].setNoiseHz( noiseHz );
 
-		}
+	// 	}
 
-	}
+	// }
 
 }
 

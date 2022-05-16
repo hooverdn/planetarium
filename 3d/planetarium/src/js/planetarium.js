@@ -618,7 +618,7 @@ function init2( window ) {
 			msg.style.opacity = 0;
 			msg.style.display = 'none';
 
-		}, touch ? 5000 : 2500 );
+		}, touch ? 5000 : 3000 );
 
 	}
 
@@ -1009,7 +1009,7 @@ function init2( window ) {
 					}
 
 					msg.style.opacity = 0.8;
-					setMsgTimeout( msg, true );
+					setMsgTimeout( msg, touch );
 
 				} else {
 
@@ -1038,7 +1038,7 @@ function init2( window ) {
 
 						msg.style.opacity = 0.8;
 						msg.style[ 'font-size' ] = '22px';
-						setMsgTimeout( msg, true );
+						setMsgTimeout( msg, touch );
 
 					}
 
@@ -1506,19 +1506,19 @@ function init2( window ) {
 
 		} );
 
-	ssettings.addListener( 'audio', 'noiseHz',
-		function ( noiseHz ) {
+	// ssettings.addListener( 'audio', 'noiseHz',
+	// 	function ( noiseHz ) {
 
-			let chordSets = API.getPointerChordSets();
-			if ( chordSets ) {
+	// 		let chordSets = API.getPointerChordSets();
+	// 		if ( chordSets ) {
 
-				chordSets.stars.setNoiseHz( noiseHz );
-				chordSets.planets.setNoiseHz( noiseHz );
-				chordSets.ringChord.setNoiseHz( noiseHz );
+	// 			chordSets.stars.setNoiseHz( noiseHz );
+	// 			chordSets.planets.setNoiseHz( noiseHz );
+	// 			chordSets.ringChord.setNoiseHz( noiseHz );
 
-			}
+	// 		}
 
-		} );
+	// 	} );
 
 	function timeUpdate() {
 

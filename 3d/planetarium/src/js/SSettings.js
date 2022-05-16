@@ -488,8 +488,8 @@ var defaultSettings = {
 	},
 	audio: {
 		show_audio: false,
-		noiseHz: 100,
-		planetHalo: 0.5,
+		//noiseHz: 100,
+		//planetHalo: 0,
 		starHalo: 10,
 	},
 };
