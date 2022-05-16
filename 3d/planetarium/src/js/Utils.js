@@ -993,7 +993,7 @@ Utils.floatRgbToHsl = function ( rr, gg, bb, hsl ) {
 
 	}
 
-	hsl.sat = Utils.clamp( 0, 1, hsl.sat );
+	hsl.sat = Utils.clamp( hsl.sat, 0, 1 );
 
 	return hsl;
 
