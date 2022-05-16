@@ -1217,7 +1217,8 @@ const textures = {
 		rotationDegrees: 180,
 	},
 	'Venus': {
-		path: 'images/usgs/venuscyl4.jpg',
+		path: 'images/jonsson/venus.jpg',
+		//path: 'images/usgs/venuscyl4.jpg',
 		rotationDegrees: 0,
 	},
 	'Earth': {
@@ -1244,13 +1245,17 @@ const textures = {
 		rotationDegrees: 180,
 	},
 	'Jupiter': {
-		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+		path: 'images/jonsson/jupiter_css.jpg',
+		rotationOffset: 180,
+		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
 			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
 		rotationDegrees: 0,
 	},
 	'Saturn': {
-		path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
+		path: 'images/jonsson/saturn.jpg',
+		rotationOffset: 180,
+		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
 			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus', 'Pandora' ],
@@ -1331,7 +1336,9 @@ const textures = {
 		}, ],
 	},
 	'Neptune': {
-		path: 'images/neptunemap.jpg',
+		path: 'images/jonsson/neptune.jpg',
+		rotationOffset: 180,
+		//path: 'images/neptunemap.jpg',
 		shadowingPlanets: [ 'Triton', 'Proteus' ],
 		rotationDegrees: 180,
 	},
@@ -1356,32 +1363,40 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Io': {
-		path: 'images/usgs/IoColor.jpg', // USGS
+		//path: 'images/usgs/IoColor.jpg', // USGS
+		path: 'images/jonsson/io.jpg',
+		//bump: 'images/jonsson/io_dem_4096x2048.png',
 		//path: 'images/usgs/io_usgs.jpg', // USGS
 		rotationDegrees: 0,
+		rotationOffset: 180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Ganymede': {
-		path: 'images/usgs/ganymedecyl2.jpg', // USGS
+		//path: 'images/usgs/ganymedecyl2.jpg', // USGS
+		path: 'images/jonsson/ganymede.jpg',
 		rotationDegrees: 0,
+		rotationOffset: 180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
 	},
 	'Europa': {
-		path: 'images/usgs/europacyl2.jpg', // USGS
+		//path: 'images/usgs/europacyl2.jpg', // USGS
+		path: 'images/jonsson/europa.jpg',
 		rotationDegrees: 0,
+		rotationOffset: 180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Callisto': {
-		path: 'images/usgs/callistocyl2.jpg', // USGS
+		path: 'images/jonsson/callisto.jpg', // USGS
 		rotationDegrees: 135,
+		rotationOffset: 180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
@@ -1416,7 +1431,9 @@ const textures = {
 	},
 	'Rhea': {
 		//path: 'images/usgs/16125_PIA18438-rhea-jplNASA.jpg', // NASA/JPL/SSI
-		path: 'images/usgs/rhea_PIA12803.jpg', // NASA/JPL/SSI
+		//rotationOffset: 180,
+		path: 'images/jonsson/rhea_a_rotated_lightness.jpg', // NASA/JPL/SSI
+		//path: 'images/usgs/rhea_PIA12803.jpg', // NASA/JPL/SSI
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1458,6 +1475,8 @@ const textures = {
 	},
 	'Mimas': {
 		path: 'images/usgs/mimascyl1.jpg', // USGS
+		//bump: 'images/jonsson/mimas_bump.jpg',
+		//rotationOffset: 180,
 		//path: 'images/usgs/16124_PIA18437-mimas.jpg', // USGS
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
