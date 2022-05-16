@@ -57,8 +57,8 @@ class WhiteChord {
 				let gainMod = 1 / 4;
 				data[ 0 ][ idx ] =
 					( sin( t * 2 * PI )
-					  + sin( 2 * t * 2 * PI ) / 8
-					  + sin( 4 * t * 2 * PI ) / 32
+					  //+ sin( 2 * t * 2 * PI ) / 16
+					  + sin( 4 * t * 2 * PI ) / 8
 					) * gainMod;
 
 			}

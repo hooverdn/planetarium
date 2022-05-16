@@ -50,7 +50,8 @@ import Tone,
 	notes,
 	audioCtx,
 } from './Tone.js';
-//import Noise from './Noise.js';
+import WhiteChord from './WhiteChord.js';
+//import ChordReal from './ChordReal.js';
 //import Warble from './Warble.js';
 import Utils from './Utils.js';
 
@@ -78,7 +79,7 @@ class Chord {
 
 	constructor( refTone, rounding ) {
 
-		this._refTone = refTone || Ab;
+		this._refTone = refTone || Ab * la / 2;
 		this._rounding = rounding || RD_NONE;
 
 		const audioContext = Tone.createAudioContext();
@@ -94,9 +95,14 @@ class Chord {
 		this._tone = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
 		this._tone.start();
 
-		this._noise = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
+		WhiteChord.init();
+		this._noise = new WhiteChord( this.panner ? this.panner : audioContext.destination, 2 );
+		// this._noise =
+		// 	new ChordReal( this.panner ? this.panner : audioContext.destination,
+		// 				   [ refTone, refTone * C / Ab, refTone * sol, ] );
+		// refTone * ti, 2 * refTone * re ] );
 		// new Warble( Ab, 2, this.panner ? this.panner : audioContext.destination );
-		this._noise.setFrequency( this._refTone * la / 2 );
+		//this._noise.setFrequency( this._refTone * sol / 2 );
 		this._noise.start();
 
 		this.gainBoost = 1;
@@ -109,12 +115,6 @@ class Chord {
 		this._tone.setFrequency( this.roundPitch( frequency ), after );
 		this._tone.setEnergy( toneGain, after );
 		this._noise.setEnergy( noiseGain, after );
-
-	}
-
-	setNoiseHz( noiseHz ) {
-
-		//this._noise.setHz( noiseHz );
 
 	}
 
@@ -179,14 +179,15 @@ class Chord {
 			let f1 = this._refTone * ( 3 * ( 1 + 0.5 * hsl.hue / 360 ) - 2 );
 
 			// Do we want total energy related to luminance?
-			// Sqrt for equal power split.
-			let g1 = Math.sqrt( hsl.sat ) * hsl.lum * 0.6;
-			let g2 = Math.sqrt( 1 - hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
+			// WhiteChord sounds too loud with sqrt.
+			let g1 = hsl.sat * hsl.lum * 0.6;
+			let g2 = ( 1 - hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( C / f1 );
 
 			let ff = gain * 7; // / ( g1 + g2 );
-			g1 *= 0.25 * ff * this.gainBoost;
-			g2 *= 0.35 * ff * this.gainBoost;
+			g1 *= 0.35 * ff * this.gainBoost;
+			g2 *= 0.15 * ff * this.gainBoost;
 
 
 			this.setChord( f1, g1, g2, after );

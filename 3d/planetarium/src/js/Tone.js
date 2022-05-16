@@ -23,7 +23,6 @@
  */
 
 import Utils from './Utils';
-import Noise from './Noise';
 
 const AudioContext = window.AudioContext || window.webkitAudioContext;
 
@@ -83,7 +82,6 @@ class Tone {
 	static createAudioContext() {
 
 		if ( ! audioCtx ) audioCtx = new AudioContext();
-		Noise.init();
 
 		return audioCtx;
 
