@@ -2,6 +2,26 @@ import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
+
+import {
+	Ab,
+	Bfb,
+	Bb,
+	C,
+	Df,
+	D,
+	Ef,
+	E,
+	F,
+	Gf,
+	G,
+	Af,
+	A,
+	Bf,
+	B,
+	Ca,
+} from './Tone.js';
+
 import Chord from './Chord.js';
 import { ssettings, } from './SSettings.js';
 import { distance, unit } from './StarBase.js';
@@ -17,7 +37,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( 220, 0 );
+			let chord = new Chord( Bb, 0 );
 			//chord.start();
 			this._chordPool.push( chord );
 

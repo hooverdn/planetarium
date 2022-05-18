@@ -87,18 +87,12 @@ class Tone {
 
 	}
 
-	constructor( destination, ratioPower ) {
+	constructor( destination ) {
 
 		destination = destination || audioCtx.destination;
 
-		this._ratioPower = ratioPower === undefined ? 1 : ratioPower;
-		this._toneIdx = toneIdx ++;
 		this._started = false;
 
-		this._frequency = refTone;
-		this._frequencyRatioSquared = 1;
-		this._energy = 0;
-		this._gain = 0;
 		this._oscillator = audioCtx.createOscillator();
 		this._gainNode = audioCtx.createGain();
 		this._gainNode.gain.value = 0;
@@ -107,174 +101,59 @@ class Tone {
 
 		this._gainNode.connect( destination );
 
-		this._refTone = refTone;
-
 	}
 
 	setFrequency( frequency, after ) {
 
-		//frequency = this.roundToSemitone( frequency );
-		//frequency = this.roundToScale( frequency );
+		if ( ! this.active ) {
 
-		if ( frequency !== this._frequency ) {
-
-			if ( frequency > 0 ) {
-
-				const ratio = refTone / frequency;
-				this._frequencyRatioSquared =
-					Math.pow( ratio, this._ratioPower );
-
-			} else {
-
-				this._frequencyRatioSquared = 1;
-
-			}
-
-			if ( ! this.isActive() ) {
-
-				this._oscillator.frequency.value = frequency;
-
-			} else {
-
-				// console.log( this._toneIdx, 'frequency',
-				// 			 this._oscillator.frequency.value.toFixed( 2 ),
-				// 			 frequency.toFixed( 2 ) );
-				const time = audioCtx.currentTime + after;
-				this._oscillator.frequency.exponentialRampToValueAtTime( frequency, time );
-
-			}
-
-			this._frequency = frequency;
-			this.setEnergy( this._energy, after );
-
-		}
-
-	}
-
-	get energy() {
-
-		return this.energy;
-
-	} // _gainNode.gain.value; }
-
-	get frequency() {
-
-		return this._oscillator.frequency.value;
-
-	}
-
-	_energyToGain( energy ) {
-
-		//return energy;
-		return Math.min( 0.8, energy * this._frequencyRatioSquared );
-
-	}
-
-	_setEnergy( energy, after ) {
-
-		this._energy = energy;
-		const gain = this._energyToGain( energy );
-
-		this._setGain( gain, after );
-
-	}
-
-	setEnergy( energy, after ) {
-
-		this._setEnergy( energy, after );
-
-	}
-
-	setEnergyAtTime( energy, time ) {
-
-		if ( energy !== this._energy ) {
-
-			//console.log( 'setEnergyAtTime', this._energy, energy, this._energyToGain( energy ), time );
-			this._energy = energy;
-			const gain = this._energyToGain( energy );
-
-			this._setGain( gain, time );
-			//this._setGainAtTime( gain, time );
-
-		}
-
-	}
-
-	_setGain( gain, after ) {
-
-		// console.log( this._toneIdx, 'gain', gain, this._frequency,
-		// 			 this._frequencyRatioSquared );
-
-		// If gain last set and current actual gain are the same as new gain,
-		// then we shouldn't have to do anything.
-		if ( this._gain === gain ) {
-
-			//&&
-			 //Math.abs( this._gainNode.gain.value - gain ) < 0.00001 )
-			return;
-
-		}
-
-		if ( after === 0 || ! this.isActive() ) {
-
-			//console.log( this._toneIdx, 'gain after', 0, this._gain, gain );
-			this._gainNode.gain.value = gain;
+			this._oscillator.frequency.value = frequency;
 
 		} else {
 
-			if ( gain < 0 ) {
-
-				console.error( 'Negative gain!!' );
-
-			}
-
-			this._setGainAtTime( gain, after * 20 );
+			after = this._started ? after || 0.00001 : 0;
+			let time = audioCtx.currentTime + after;
+			this._oscillator.frequency.exponentialRampToValueAtTime( frequency, time );
 
 		}
-
-		this._gain = gain;
 
 	}
 
-	_setGainAtTime( gain, time ) {
+	setEnergy( gain, after ) {
 
-		// The constant is empirical for "get close enough to 0 within time".
-		if ( time ) {
+		this.setGain( gain, after );
 
-			this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, time / 3.5 );
+	}
 
-		} else {
+	setGain( gain, after ) {
 
-			this._setGain( gain, 0.1 );
+		after = this._started ? ( after || 0.00001 ) : 0;
 
-		}
+		let time = audioCtx.currentTime + after;
+		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
 
 	}
 
 	isActive() {
 
-		return this._energy > 0.000001 || this._gainNode.gain.value > 0.000001;
+		return this._gainNode.gain.value > 0.00001;
 
 	}
 
 	start( after ) {
 
-		if ( ! this._started ) {
+		this._started = true;
 
-			this._started = true;
+		after = after || 0;
+		let startTime = audioCtx.currentTime + after;
 
-			after = after || 0;
-			const startTime = audioCtx.currentTime + after;
-
-			this._oscillator.start( startTime );
-
-		}
+		this._oscillator.start( startTime );
 
 	}
 
 	setInactive( after ) {
 
-		this._setEnergy( 0, after );
+		this.setGain( 0, after );
 
 	}
 
@@ -282,8 +161,8 @@ class Tone {
 
 		after = after || 0;
 
-		this._setEnergy( 0, after );
-		this._oscillator.stop( audioCtx.currentTime + after );
+		this.setGain( 0, after );
+		this._oscillator.stop( after );
 		this._started = false;
 
 	}

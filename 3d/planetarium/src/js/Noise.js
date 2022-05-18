@@ -26,7 +26,7 @@ import { audioCtx } from './Tone.js';
 
 const bufferDuration = 2;
 let buffer = null;
-let bandHz = 200;
+let bandHz = 100;
 
 class Noise {
 

@@ -36,7 +36,25 @@ import LabelManager from './LabelManager.js';
 import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import { initialized, toggleControlPanel } from './planetarium.js';
-import Tone from './Tone.js';
+
+import Tone, {
+	Ab,
+	Bfb,
+	Bb,
+	C,
+	Df,
+	D,
+	Ef,
+	E,
+	F,
+	Gf,
+	G,
+	Af,
+	A,
+	Bf,
+	B,
+	Ca,
+} from './Tone.js';
 import { audioCtx } from './Tone.js';
 import ChordSet from './ChordSet.js';
 import PlanetChordSet from './PlanetChordSet.js';
@@ -732,7 +750,7 @@ class API {
 			chordSets = {
 				stars: new ChordSet( starChordCt ),
 				planets: new PlanetChordSet( planetChordCt ),
-				ringChord: new Chord( 220, 0 ),
+				ringChord: new Chord( Bb, 0 ),
 			};
 
 			// let noiseHz = ssettings.get( 'audio', 'noiseHz' );
