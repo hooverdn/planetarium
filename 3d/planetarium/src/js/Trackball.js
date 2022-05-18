@@ -146,13 +146,21 @@ class Trackball {
 		this.poleGroup.add( prime );
 
 		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.01 );
-		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0 );
+		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0002 );
 
 		this.moonGroups = [];
 		// 14 = max number of moons of a planet (Saturn).
 		for ( let idx = 0; idx < 14; idx ++ ) {
 
-			this.moonGroups.push( createPointerGroup( localColor, undefined, 0.4, 1.0 ) );
+			this.moonGroups.push( createPointerGroup( homePlanetColor, undefined, 0.4, 1.0005 ) );
+
+		}
+
+		this.siblingGroups = [];
+		// 13 = max number of moons of a planet (Saturn), minus one for home planet.
+		for ( let idx = 0; idx < 13; idx ++ ) {
+
+			this.siblingGroups.push( createPointerGroup( localColor, undefined, 0.5, 1.0003 ) );
 
 		}
 
@@ -180,11 +188,16 @@ class Trackball {
 
 			const planet = planets[ planetName ] || moons[ planetName ];
 			self.homePlanet = planet;
-			self.parentPlanet = planet.parentPlanet;
+			let parentPlanet = planet.parentPlanet;
+			if ( planet !== planets.sun && ! parentPlanet ) {
 
-			if ( planet.parentPlanet ) {
+				parentPlanet = planets.sun;
 
-				planet.parentPlanet.computeOrbitalPole( undefined, sph );
+			}
+
+			if ( parentPlanet ) {
+
+				parentPlanet.computeOrbitalPole( undefined, sph );
 
 			} else {
 
@@ -197,29 +210,51 @@ class Trackball {
 
 			ecliptic.rotation.z = - northPole.angleTo( orbitalPole );
 
-			if ( self.parentPlanet ) {
+			if ( parentPlanet ) {
 
 				self.scene.add( self.parentGroup );
-				self.moons =
-					( self.parentPlanet.name === 'Earth' ?
-					  { 'moon': planets.moon } :
-					  ( self.parentPlanet.moons || [] ) );
+				self.siblings =
+					( parentPlanet.name === 'Earth' ?
+					  {} :
+					  parentPlanet.name === 'Sun' ?
+					  planets :
+					  ( parentPlanet.moons || [] ) );
 
 			} else {
 
-				self.moons =
-					( self.homePlanet.name === 'Earth' ?
-					  { 'moon': planets.moon } :
-					  ( self.homePlanet.moons || [] ) );
+				self.siblings = {};
 
 			}
 
+			self.moons =
+				( self.homePlanet.name === 'Earth' ?
+				  { 'moon': planets.moon } :
+				  self.homePlanet.name === 'Sun' ?
+				  planets :
+				  ( self.homePlanet.moons || [] ) );
+
 			let idx = 0;
+			for ( let siblingName in self.siblings ) {
+
+				if ( siblingName !== 'sun' && siblingName !== 'moon' ) {
+
+					const sibling = self.siblings[ siblingName ];
+					if ( sibling !== self.homePlanet ) {
+
+						self.scene.add( self.siblingGroups[ idx ++ ] );
+
+					}
+
+				}
+
+			}
+
+			idx = 0;
 			for ( let moonName in self.moons ) {
 
-				const moon = self.moons[ moonName ];
-				if ( moon !== self.homePlanet ) {
+				if ( moonName !== 'sun' ) {
 
+					const moon = self.moons[ moonName ];
 					self.scene.add( self.moonGroups[ idx ++ ] );
 
 				}
@@ -249,10 +284,36 @@ class Trackball {
 
 			this.positionPlanetGroup( DecoratedPlanet.homePlanet, this.planetGroup );
 
-			const parentPlanet = DecoratedPlanet.homePlanet.parentPlanet;
+			let parentPlanet = DecoratedPlanet.homePlanet.parentPlanet;
+			if ( DecoratedPlanet.homePlanet !== planets.sun && ! parentPlanet ) {
+
+				parentPlanet = planets.sun;
+
+			}
+
 			if ( parentPlanet ) {
 
 				this.positionPlanetGroup( parentPlanet, this.parentGroup );
+
+			}
+
+			if ( this.siblings ) {
+
+				let idx = 0;
+				for ( let siblingName in this.siblings ) {
+
+					if ( siblingName !== 'sun' && siblingName !== 'moon' ) {
+
+						const sibling = this.siblings[ siblingName ];
+						if ( sibling !== this.homePlanet ) {
+
+							this.positionPlanetGroup( sibling, this.siblingGroups[ idx ++ ] );
+
+						}
+
+					}
+
+				}
 
 			}
 
@@ -261,9 +322,9 @@ class Trackball {
 				let idx = 0;
 				for ( let moonName in this.moons ) {
 
-					const moon = this.moons[ moonName ];
-					if ( moon !== this.homePlanet ) {
+					if ( moonName !== 'sun' ) {
 
+						const moon = this.moons[ moonName ];
 						this.positionPlanetGroup( moon, this.moonGroups[ idx ++ ] );
 
 					}
