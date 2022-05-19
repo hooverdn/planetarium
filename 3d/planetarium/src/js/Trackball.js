@@ -48,7 +48,7 @@ const homePlanetColor = 'hsl(240, 100%, 50%)';
 const homePlanetOppColor = 'hsl(240, 75%, 35%)';
 
 const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
-const southPoleColor = 'hsl(60, 0%, 4%)'; //0x3f3f00;
+const southPoleColor = 'hsl(60, 0%, 8%)'; //0x3f3f00;
 
 const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
 const localOppColor = 'hsl(60, 0%, 45%)'; //0x3f3f00;
