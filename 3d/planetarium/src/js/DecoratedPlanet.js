@@ -416,8 +416,10 @@ class DecoratedPlanet {
 			Utils.radians( this.getRotationDegrees( unixtime ) );
 		this.group.setRotationFromAxisAngle( Utils.yaxis, rotation );
 
+		let rotationDegrees =
+			this.textureData ? this.textureData.rotationDegrees : 0;
 		let weatherRotation =
-			Utils.radians( this.planet.getWeatherRotationDegrees( unixtime ) );
+			Utils.radians( this.planet.getWeatherRotationDegrees( unixtime ) + rotationDegrees );
 		this.mesh.setRotationFromAxisAngle( Utils.yaxis, weatherRotation );
 
 		this.updatePosition( unixtime );
@@ -969,8 +971,9 @@ class DecoratedPlanet {
 
 		this.mesh = new Mesh( geometry, material );
 		this.mesh.name = this.name;
-		this.mesh.rotation.y =
-			Utils.radians( this.textureData.rotationDegrees );
+		// Overridden by weather rotation, so add it when that is set.
+		//this.mesh.rotation.y =
+		//	Utils.radians( this.textureData.rotationDegrees );
 
 		const self = this;
 
@@ -1246,15 +1249,14 @@ const textures = {
 	},
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
-		rotationOffset: 180,
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
 			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
-		rotationDegrees: 0,
+		rotationDegrees: 180,
 	},
 	'Saturn': {
 		path: 'images/jonsson/saturn.jpg',
-		rotationOffset: 180,
+		rotationDegrees: 180,
 		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
@@ -1320,7 +1322,9 @@ const textures = {
 		],
 	},
 	'Uranus': {
-		path: 'images/uranusmap.jpg', rotationDegrees: 180, albedoAdj: 0.3,
+		path: 'images/uranusmap.jpg',
+		rotationDegrees: 180,
+		albedoAdj: 0.3,
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
@@ -1337,7 +1341,7 @@ const textures = {
 	},
 	'Neptune': {
 		path: 'images/jonsson/neptune.jpg',
-		rotationOffset: 180,
+		rotationDegrees: 180,
 		//path: 'images/neptunemap.jpg',
 		shadowingPlanets: [ 'Triton', 'Proteus' ],
 		rotationDegrees: 180,
