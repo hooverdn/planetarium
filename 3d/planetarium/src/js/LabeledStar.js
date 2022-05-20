@@ -215,7 +215,8 @@ class LabeledStar extends DecoratedStar {
 
 		}
 
-		init100( 0 );
+		// Load star gradient map before creating stars.
+		DecoratedStar.loadTexture( () => init100( 0 ) );
 
 	}
 

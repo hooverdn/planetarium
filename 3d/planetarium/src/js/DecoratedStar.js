@@ -25,9 +25,11 @@
 import {
 	CircleBufferGeometry,
 	FrontSide,
+	GammaEncoding,
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
+	TextureLoader,
 } from '../../js/three.js/three.module.js';
 
 import { ssettings } from './SSettings.js';
@@ -39,6 +41,8 @@ const starGeom = new CircleBufferGeometry( unit, 32 );
 
 const defaultStarRadius = 0.6;
 
+let gradientTexture = null;
+
 /**
  *  <code>DecoratedStar</code> gives the three.js representation
  *  of an astronomical star.
@@ -49,6 +53,31 @@ const defaultStarRadius = 0.6;
  */
 class DecoratedStar extends Star {
 
+	static loadTexture( cb ) {
+
+		if ( gradientTexture === null ) {
+
+			const loader = new TextureLoader();
+
+			loader.load( 'images/stargradient_200_150.png',
+						 function ( texture ) {
+
+							 gradientTexture = texture;
+							 texture.encoding = GammaEncoding;
+							 cb();
+
+						 }
+
+					   );
+
+		} else {
+
+			cb();
+
+		}
+
+	}
+
 	constructor( starData, zoom, colorLevel, baseBrightness, baseRadius ) {
 
 		super( starData );
@@ -57,6 +86,9 @@ class DecoratedStar extends Star {
 
 		var material = new MeshBasicMaterial( {
 			color: 0xffffff,
+			// In MeshBasicMaterial, alphaMap doesn't work but color is superimposed on map.
+			map: gradientTexture,
+			// for experiments with non-basic materials
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
 			side: FrontSide,
