@@ -482,9 +482,9 @@ class HtmlController {
 
 			}
 
-			elem.value = 'Pointer';
+			elem.value = 'Mouse Only';
 
-		} else if ( elem.value === 'Pointer' ) {
+		} else if ( elem.value === 'Mouse Only' ) {
 
 			elem.value = 'Center';
 

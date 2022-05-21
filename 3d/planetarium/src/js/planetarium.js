@@ -292,6 +292,16 @@ function init2( window ) {
 	let options1 = { passive: false };
 	//let options = { capture: true, passive: false };
 	// XXX: check for mobile
+
+	controlpanelDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
+
+	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
+	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
+	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
+
+
+
 	disableMouseEvents = isMobile || isAndroid;
 	if ( ! disableMouseEvents ) {
 
@@ -304,13 +314,6 @@ function init2( window ) {
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
 	}
-
-	controlpanelDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
-	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
-
-	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
-	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
-	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 	function dropMultiTouch( ev ) {
 
@@ -571,6 +574,18 @@ function init2( window ) {
 
 	}
 
+	let showInfoTimeout = undefined;
+	function clearShowInfoTimeout() {
+
+		if ( showInfoTimeout !== undefined ) {
+
+			window.clearTimeout( showInfoTimeout );
+			showInfoTimeout = undefined;
+
+		}
+
+	}
+
 	function onDocumentMouseMove( event ) {
 
 		if ( event.buttons !== 0 ) {
@@ -592,7 +607,16 @@ function init2( window ) {
 
 		} else {
 
-			showInfo( event.clientX, event.clientY );
+			clearShowInfoTimeout();
+			showInfoTimeout = setTimeout(
+				() => {
+
+					showInfoTimeout = undefined;
+					showInfo( event.clientX, event.clientY );
+
+				},
+				1
+			);
 
 		}
 
@@ -825,7 +849,7 @@ function init2( window ) {
 			firstPlanetIntersection ? firstPlanetIntersection.object.planet : null;
 
 		let chordSets = API.getPointerChordSets();
-		if ( chordSets ) {
+		if ( ! touch && chordSets ) {
 
 			let planetHalo = ssettings.get( 'audio', 'planetHalo' );
 			planetsNearRayRel.length = 0;
@@ -1053,7 +1077,7 @@ function init2( window ) {
 
 		}
 
-		if ( noStarSounds ) {
+		if ( noStarSounds || touch ) {
 
 			playStarSounds( chordSets, [] );
 
@@ -1219,6 +1243,8 @@ function init2( window ) {
 
 		}
 
+		clearShowInfoTimeout();
+
 		let touches = ev.touches; //ev.changedTouches.length > 0 ? ev.changedTouches : ev.touches;
 
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
@@ -1228,6 +1254,7 @@ function init2( window ) {
 
 		case 1:
 			ev.preventDefault();
+			ev.stopPropagation();
 			singleTouch = true;
 			downX = pageX;
 			downY = pageY;
@@ -1291,6 +1318,7 @@ function init2( window ) {
 
 		case 1:
 			ev.preventDefault();
+			ev.stopPropagation();
 
 			if ( Math.abs( downX - pageX ) > 20 ||
 				 Math.abs( downY - pageY ) > 20 ) {
