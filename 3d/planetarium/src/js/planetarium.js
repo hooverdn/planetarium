@@ -633,7 +633,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			let planet = intersections[ idx ].object.planet;
-			if ( ! planet.isPseudoplanet ) {
+			if ( planet !== DecoratedPlanet.homePlanet && ! planet.isPseudoplanet ) {
 
 				return planet.name.toLowerCase();
 
@@ -873,33 +873,27 @@ function init2( window ) {
 			// is in front of the planet, only it will be listed, but for
 			// now that seems rather neat.
 
-			if ( firstPlanetIntersected ) {
+			if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
 
-				if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
+				msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
+				firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
 
-					msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
-					firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
+			}
+
+			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
+
+				if ( msgHTML != '' ) {
+
+					msgHTML += '<br>';
 
 				}
 
-			} else {
+				let planet = planetsNearRay[ idx ];
+				if ( planet !== firstBodyThisTime &&
+					 ! planet.isPseudoplanet ) {
 
-				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
-
-					if ( msgHTML != '' ) {
-
-						msgHTML += '<br>';
-
-					}
-
-					let planet = planetsNearRay[ idx ];
-					if ( planet !== firstBodyThisTime &&
-						 ! planet.isPseudoplanet ) {
-
-						msgHTML += planet.getDataString( unixtime, pos );
-						firstBodyThisTime = firstBodyThisTime || planet;
-
-					}
+					msgHTML += planet.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || planet;
 
 				}
 
@@ -1013,7 +1007,7 @@ function init2( window ) {
 
 				} else {
 
-					if ( firstBodyThisTime !== firstBody ) {
+					if ( firstBodyThisTime !== firstBody || planetsNearRay.length > 0 ) {
 
 						firstBody = firstBodyThisTime;
 						if ( canvasWidth - ( clientX + 0 ) < msgWidth ) {
