@@ -130,7 +130,15 @@ class Tone {
 		after = this._started ? ( after || 0.00001 ) : 0;
 
 		let time = audioCtx.currentTime + after;
-		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
+		try {
+
+			this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
+
+		} catch ( e ) {
+
+			this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, after / 3.5 );
+
+		}
 
 	}
 

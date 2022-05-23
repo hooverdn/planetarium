@@ -88,7 +88,15 @@ class Noise {
 
 		let time = audioCtx.currentTime + 0.05;//after;
 		//this._gainNode.gain.cancelAndHoldAtTime( audioCtx.currentTime );
-		this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
+		try {
+
+			this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
+
+		} catch ( e ) {
+
+			this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, after / 3.5 );
+
+		}
 
 	}
 
