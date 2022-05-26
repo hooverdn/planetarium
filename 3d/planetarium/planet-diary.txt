@@ -16753,3 +16753,1021 @@ Control panel not showing at all on iOS.
 
 - Turn off infobars during mouse drag, too. x done
 
+
+Oct 15/21
+
+Can I make (planet) labels opaque to each other but transparent to other things?
+
+
+Oct 18/21
+
+Sound for videos
+- How would we record sound?
+
+Stars
+- Tone according to (apparent) color.
+- Volume according to apparent size and distance from center.
+  - Or from mouse?
+  For live sound, would need to select stars by region.
+
+Planets
+- Tone by size and rocky vs gas?
+- volume by distance, with some sense of direction?
+- Speed of motion?
+- Doppler effect?
+
+
+Oct 19/21
+
+To do on sound
+- (quickly changeable sound)
+- an audio class that can do that.
+
+
+Oct 20/21
+
+Want:
+- continuous sound or at least no clicks
+- sound should change as we move the cursor
+  - could we do that with multiple gain nodes?
+
+
+Oct 22/21
+
+Sound:
+- need change base and overtones together?  or just set a whole chord?
+
+What are the merits?
+
+
+Should we just make setChord set everything up if there is no oscillators array?
+Make reset into a dispose(), getting rid of the gainNodes?
+
+
+Oct 24/21
+
+What do we want to do with "music of the spheres"?.
+
+First draft: play music for stars that are or would be in the infobar.
+Need:
+- Tone for each star, based on B - V.  Gain based on brightness.
+- Pool of inactive oscillators, list of active oscillators.
+- List of stars currently in infobar, list of stars about to be in infobar.
+- Map from stars in infobar to their oscillators/gain nodes with their tone.
+- On mousemove:
+  - Turn gain to 0 for stars leaving infobar and mark inactive.  (Use Chord of one note?)
+  - For stars joining infobar, make an inactive oscillator active and set its gain to a
+    value dep on brightness (times BB and zoom).
+
+Later:
+- Add stars near cursor, but not in infobar.  Dimish gain using distance from cursor.
+- Indicate distance left or right of cursor using stereo.  Essentially
+  use two points near cursor,  
+
+
+Oct 25/21
+
+Make is so a Tone is not reused until its gain has reached 0.
+Inactive = gain approx 0. (done - good)
+
+What about planet sounds.
+- Gain related to size and brightness on screen.
+- Color - tone?  "Average" color?  Or a chord of various colors?
+  - What about moons for which we don't have a color?
+    - as they are, most are basically grey.
+	- if we are pointing, we could do the color of the point under the
+	  cursor.
+	  Need a special color for black.
+- Can we do rings, too?  
+- What about how lit? - light side, dark side, eclipsed.
+
+So: get color of intersection point.
+- or nearest point or an average for planets near ray.
+
+
+Oct 26/21
+
+Check why b_v for one rho Oph is undefined.
+
+Souunds for rings, too?
+- Issue: making a cecondary sound for stars (etc?), seen through
+  rings.
+
+For planet for now, better to do Chord.
+- Maybe one for each planet?  No.
+
+Do Chord as list of tones.
+
+Oct 27/21
+
+The sound for a color with low saturation should be fuzzy, foggy,
+grey.  How to do that? Add white noise to it??
+
+
+Oct 29/21
+
+What we want for our sigmoid(?) fcn.
+
+- antisymmetric
+- slope 1 at 0
+- f(x) = b for x at least a little greater than b.
+
+exp( - x^2 )
+
+
+Oct 31/21
+
+Should lower frequencies get more gain?  perhaps to equalize energy?
+
+
+According to 
+
+https://opentextbc.ca/universityphysicsv1openstax/chapter/16-4-energy-and-power-of-a-wave/
+
+the energy of a sound wave is proportional to amplitude squared times
+velocity squared.
+
+
+Separate audio stuff out of show info and pass in the mouse point.
+For mouse move, call it using center.  And maybe a radius for "near".
+We have a tolerance.  We could make that be an angle - anyway it is
+equivalent to an angle.
+
+Need a planet chord set like tone set.
+
+If we use "near" while on a planet?
+- We should exclude things that are behind the planet.
+  - And diminish partly behind.
+  - And count only illuminated part of a planet.
+  So we would need to calculate those things.
+
+Can we organize stars by region of sky so we only have to look at
+the ones that are relatively near the point?
+
+
+Nov 1/21
+
+Crosshairs at center of screen, activated when dragging.
+
+What should decrease in audio for angle be?
+Multiply by cos would be obvious, but doesn't fall off fast enough.
+
+If we have a limit, it could be (limit - angle), or maybe square of that.
+
+If we are on a planet.
+- "near stuff" could amplify planet sound.
+- for stars and other planets and their moons, occluded could be
+  whether position is behind disk.
+- For planet's moons, how much they are occluded, as calculated in
+  shader.
+
+Of course this means that any move means adjusting all gains, not just
+adding or removing planets or stars.
+
+
+Nov 2/21
+
+Download default settings.
+It could be a different build with the address in it, or just an
+argument in the url.
+A different URL could just redirect.
+Maybe just a name, so distinct settings for that version could be kept
+separate.
+
+Would it be better to make the + be white with a black border, perhaps by stroking and
+filling a + in a canvas? 
+
+
+Nov 3/21
+
+Problems on Apple.
+- OSX - at least on my old laptop, goes away when I hide the control
+  panel, so probably has to do with the offset working differently.
+- On my new iOS, it doesn't seem to matter if CP is open, but we only
+  get sound when touching certain parts of planet.
+
+So probably this problem can be ignored for now.
+
+But with touch, touching a planet for sound tends to trigger jaunt,
+and that is bad.
+- No jaunting when music is on?
+
+
+Nov 4/21
+
+"Near" a ray should be a matter of angle, so it should be measured
+from the ( ra, decl ) of "point".
+- For stars, we should be able to just dismiss stars that are not close
+  enough in one of these.
+- For planets, could get angle easily from ray dir and vector from
+  planet to here.
+
+What about the size on screen (apparent radius) of the star (or planet)?
+- Can it be delivered as an angle?  Need something to do that.
+- for amall angles, sin( theta ) ~~ theta.
+
+
+Nov 5/21
+
+For stereo - sound sources by (relative?) screen coords of star or
+planet.
+???
+
+What if I organized constellations into a big map or 2d array, essentially
+long/lat to stars within half or 2/3 of a degree.  There would be
+overlap, esp. near poles, but maybe those could be handled specially..
+
+"Near", again.
+Stars: get RA and Decl pointed at by direction of ray.
+- discard stars more than 2d away in Decl, or more than 2d/cos(decl)
+  away in RA.
+  - or, instead 2, we could use tol or some function of it.
+- use sin = sqrt( 1 - cos^2 ) as approx angle
+- ignore zoom about this or not?
+- need angular radius at given zoom and bb
+
+Planets
+- what is there seems ok, except maybe for radius and what is
+happening with moons.
+
+
+Nov 6/21
+
+For scripts, could we just indicate which bodies should make a sound
+and feed them into the fade (?) mix?
+
+
+Nov 7/21
+
+Stars: position (on screen) and apparent radius (base * zoom * bb).
+
+Planets: position (in space, initially), magnified radius (radius *
+planet mag * zoom, distance, bg color, proportion illuminated.
+
+And probably proportion eclipsed by home planet or other local moons.
+That will need to be proportion of illuminated.
+
+
+Nov 8/21
+
+How do disable center audio on mouse out.
+Need also to clear chords on disable.
+
+
+Nov 10/21
+
+Event when leaving browser window?
+Leave a small frame around?
+
+Things Panner/Listener doesn't do:
+- increase volume with zoom and mag or bb
+- take account of partial lighting
+- Planets: Just use average color when far
+  enough away or not directly on?
+
+
+Nov 11/21
+
+To do today:
+- rings
+- planets "near" with bg color
+  - should tolerance for planets depend on size?  and for stars on
+    brightness and boosted size?
+
+- clicking seems to interfere with mouseleave turning off sound x fixed
+
+
+So how are rings listed, or are they?
+- Only first ring is attached to the planet.  How are the others
+  scaled?
+- Do we just not bother because scaling matters only from far away?
+- Should we try using an array of ringmeshes?  Could we handle the
+  "sidedness" of dust rings that way?  And keep them out of
+  intersections when the "wrong" side is facing us?
+- We can see the rings from far, so we should scale them properly.
+
+Skip dust rings?
+- If we only use the attached ring, that is what we get.
+
+Problem: labels go into color of pixel seen through a ring (as do
+stars and moons.
+- Can we turn labels off when we do that render?
+
+Nearby planets:
+- Only planets that are closer than home planet (?)
+- Or order planets by distance and compute occlusion, front to back.
+
+
+Nov 12/21
+
+Nearby planets, cont'd
+- Volume based on unoccluded, lit area, / distance^2.
+- Volume should not decrease when point goes onto the planet and we
+  get color at a point.
+- If point is on dark part of a planet, should we use "nearby" sound
+  for the rest? (yes)
+- How do we get position of nearby sound when part of planet is dark
+  or occluded?
+
+- Track colors requested so we can see if dust rings are working
+  properly. x done
+
+- Maybe stars should use StereoPannerNode instead of PannerNode to
+  simplify control of volume. (Probably not - stereo has only left vs
+  right, not direction in general.)
+
+A first try might be:
+- Only planets and moons with a radius / distance > some value.
+  Probably 0.5 or 0.25 of the value for labels.
+- And with center within radius + some tolerance of ray.  Maybe bigger
+  tolerance than for info bar.
+- "tolerance" should be a fraction of magnifiedRadius.
+
+- only home planet and things nearer than that? (?)
+  or maybe whose center is not occluded.
+
+
+Nov 13/21
+
+Should "acoustically near" a planet be based only on distance and
+radius?
+- Problem: we would get sound from planets that were not even on
+  screen.
+
+Anyway, if "near", then gain should be computed from area.  PannerNode
+should take care of distance.  (Or will it?)
+
+If we intersect a ring, just turn off "nearby" audio for all the other planets
+we intersect, since we get the first one.
+
+Is it worth doing "near" at all, since it only works for planet?
+
+Limit of "near" planet should coincide with gain 0.
+
+Gain on planet.
+
+
+Nov 14/21
+
+Try putting "acoustic center" of a planet at its edge when only near
+the planet and under the point when on it.
+Or maybe adjust a bit toward the center.
+Purpose: to make distance work better.  As is, it isn't working at all
+well.
+
+We could also use the color at that point instead of bg.  That would
+work better for dark side.
+
+We would want to find that point at the time of "near ray".
+
+
+Nov 15/21
+
+New plan:
+
+Use StereoPannerNode instead of PannerNode.
+Because audio system does't need to handle distance.  We are already
+handling light from distance.  Audio system just renders that light
+xlated into sound.
+
+Source should be center of planet or a nearby on-screen point, turned
+into number in [ -1, 1] as with mouse point for raycaster.
+
+Margin around planets as a proportion of radius, in either color of
+nearby point (or avged points) or "avg color" of planet.  Volume falls
+off from full at radius to 0 at limit.
+
+Scripts to have a method to place cursor to create intersecions for
+sound?  Make it visible if required?  Or make a halo around
+stars/planets/moons that are making sound, brightness related to gain
+of sound.
+
+Note that touch devices will still need Center mode.
+
+
+Nov 15/21
+
+Possible plan for sound for "planets near ray":
+- Get nearest point (to planet center) on ray.
+- If near enough (within (1 + tol)*radius of center), raycast from
+  there to planet center.  Use color from where it
+  intersects planet, by projecting point to screen and rendering that
+  point.
+  - At this point, if there is something else in the way, we stop and
+    don't make sound for this planet.  Or do we?  E.g. if point is on
+	a moon in front of Jupiter or Saturn.  What if point is on J or S,
+	or another moon, in front of a second moon?  I think that, for now, we
+	still turn everything else off if point intersects a planet.
+- Problem: intersection point could be behind something.  To get the
+  color, we would need to render with things in front removed,
+  invisible.  I think that would need another raycast.
+  - Note that "use color of nearest point" would have the same
+    problem, besides the problem that "nearest point" may not actually
+	be on or in the planet
+
+So let's continue to use "average color" for now.
+
+When there is an intersection, would it make more sense to use it as
+point from which we listen to nearby planets, rather than nearest
+point on ray?  That way, planet will be quiter when we are listening
+to a moon in front of it.
+
+Or should we use the planet location?
+
+Maybe: Nearest point if it is closer to camera, otherwise intersection
+point.  Because just using intersection point is tantamount to just
+using intersection point.
+
+Should use Sun's star color for intersection, since we are using it
+for nearby and we are not shifting star colors for sound.
+
+
+Nov 17/21
+
+Things to do:
+
+- If there is an intersection, "near" noise from its point?
+
+- If we are on/near a planet, looking away, then we
+  don't want "nearby" sound for the planet if we are not looking
+  toward it.  Especially if there is an intersection, but probably
+  anyway.
+  - We *should* be using an angle instead of distance.
+  - x done, it a somewhat crude way.
+
+- Buffer for pink noise instead of clip, since clip seems slow to
+  start, loop.
+
+- Get rid of clicking.
+  - For planets, keep the same chord when transitioning from "near" to
+    intersecting.
+    How do this?
+	Just set audioColors of planets.
+	Issue: a ring is not a planet and is not in planetsNearRay.  It
+    does not have an "average color".
+	We also want to avoid "near" sounds when point is on a ring.
+
+- Don't assign a chord if gain would be too low.
+
+- Give sun tone of its b_v color. x
+
+- out-of-range pans -- apparently fixed by not using planets behind us
+  for "near".
+
+- make planet labels not hang around when audio is on, or is pointer.
+
+
+Nov 18/21
+
+To handle rings in "same chord for near and on planet".
+- special chord for rings
+- no "near" when on a ring
+- for planets, as above
+x done 
+
+It seems like we are getting mousemove when mouse is over control
+panel.
+- I don't find that, but we still have out-of-range pans, so maybe it
+  happens sometimes.
+- Bad pans happen when we enter a planet. x fixed, except when center
+  of planet is offscreen.
+
+Stars seem much louder when viewed *through* a dust ring.
+- I think that for direct star sound, we aren't taking account of BB.
+  What if we just get star material color, as for sun?
+  - but we are.  Is gain adj off?  Yes.  Set to 1, as for rings x.
+
+    If we want to change gain, we should do it inside setFromRGB so it
+	applies to both planets and stars.
+  
+Should also make star sounds decrease by distance of point from
+star. x one cut done
+
+Another way to avoid double sound of things (stars) seen through rings would
+be just to turn off sound for stars that are intersected when a ring
+is intersected.
+The effect is odd when point goes onto a planet and star chorus turns
+off.
+
+Would it be possible to turn a planet other than our own.
+We could change planets as if in free mode, turn, and change back.
+Or do that mathematically, without the planet changing.
+
+Maybe we should keep "pointNearestRay" and use it to change pan at
+each mouse move.
+
+For center mode, we would need to adjust sound, including pan, on
+change to
+- home planet
+- lat, long, alt
+- view
+- zoom
+- magnifications
+- sun brightness
+- star bb
+- time
+
+Is this unnecessary for center mode since that is handled on render?
+
+Make planet and star tolerances adjustable?
+Separately for pointer and center modes?
+
+
+Nov 19/21
+
+Do we need to adjust pan?  Probably yes, though not urgent.  Should it
+be determined by point (or point nearest ray) instead of planet
+position?
+
+Rings:
+- If second is planet, no nearby, neither stars nor planets..
+- otherwise, remove stars of distance 0 from nearby.
+
+- leave this for now.
+
+Star gain still needs some thought and measurement.
+For dimmer stars, it should at least fall off more
+rapidly as we move away.
+
+Note that changing sun brightness will disturb balance between actual
+planet color and "avg" color.  But we should be able to adjust avg
+color for that.
+
+And turn off  ???
+
+Maybe brightness isn't counting for enough.
+
+
+Nov 21/21
+
+To do:
+
+Crackles x
+Audio margin controls
+Relate "audio near" to brightness.
+Adjust pan while dragging screen.
+- in pointer mode X
+- should we do something about turning planet when there is a ring?
+
+Pink noise from buffer.
+
+Try drawing a circle around audio area esp for videos.
+Or draw a circle around each star we hear, showing its range.
+
+
+Nov 23/21
+
+Should I use HSI instead of HSL or HSV?
+- trying it with 2020 luma instead of I (i.e. slightly different
+  average of R, G, and B).  Seems like I can hear Great Red Spot
+  with it.
+  - Probably need some other changes about saturation as luma = 1
+    means white, not "full color".
+- Should also use luma for star brightness determining size.
+
+To do:
+
+- out of range panning x done
+
+- work star brightness into gain. x
+
+- look at luma/HSI again, as above.
+
+Are we doing star world position wrong?
+
+At high margin, planets seem to have a border of noise before "proper"
+sound. x
+
+
+Nov 26/21
+
+How should we not have info bars when pointer is on a planet.
+
+Idea: if something is big, then we probably know what it
+is, we don't greatly need to know how far away it is, where it is in
+the heavens, and it may not help much to know what is behind it.
+
+- If there is an intersection, then
+  - Show only info for intersected.
+  - After 3 sec, if bar would be the same as what last showed, don't
+    show it.
+
+If there is a first planet, show its info bar.
+
+
+Do we need to filter not-real-planets (barycenters) out of
+near-planets for audio purposes? (yes)
+
+
+Nov 28/21
+
+To do:
+
+Tweaking sound.
+Thinking about ideas for doing sound without white noise
+- B-V and  stuff and chords for green, pale stuff.
+
+"About names" doc - anyway, how to pronounce.
+Audio docs, reset, titles.
+
+"Mouse leave" doesn't seem to signal in full screen mode.
+
+Is lightness -> gain working properly?  Probably should not use the V
+of HSV for that.
+
+
+Nov 30/21
+
+On Prometheus, we are not always getting mouse move.
+- only when planet halo is 0.
+
+
+Dec 5/21
+
+Should double click on home planet not cycle labels?
+Maybe audio should continue until mouse is out of the window, at least
+in "center" mode.
+
+
+Dec 15/21
+
+We could add a low drone for "black" and, when pointing at the dark
+side of a planet, play that.
+For near a planet, mix default color, default + shineback, and black
+according to proportions of each.
+
+
+Dec 17/21
+
+Possibly make it unnecessary to set audio every time, as picture stuff
+gets around it.
+Make a video first and see if it is a nuisance?
+
+
+Dec 26/21
+
+Need a sweeter, less shrill sound.  (Energy balance?)
+Pulsation a problem.
+As is tediousness.
+
+Skip stars and only do home planet?
+Separate volume for planets and stars.
+
+Center the crosshairs properly.
+- would a canvas be easier to center; could draw a circle with that.
+Add a control to turn them on and off.  And maybe small and large crosshairs.
+
+With shorter range, colors for planets not distinct enough.
+
+Print out rgb hsi so we can see what colors really are.
+
+
+Dec 28/21
+
+Point cellphone camera at something and get sound.
+
+Make sound sweeter, more interesting.
+- reverb? distortion?
+
+Round to nearest semitone.
+- Or use a particular key.  Pentatonic?  African?
+
+Make an audio library that both apps can use.
+Will there be some sort of composite sound to use? Noise and random
+chord would need different inputs.
+Should there be a "sound" that has all we might need?
+
+And then, there is the "sound of black" problem.
+And what addition would denote "brightness".
+
+Crackling on planetarium.
+
+
+Dec 29/2021
+
+If load with starlabels on, many labels appear only after drag.
+
+If we do white with a happy and uplifting chord and black with a sad
+or serious chord, I think we would like the chord to be in the key of the
+current hue's tone.  When saturation goes to 0, do we slide to the
+base tone?  But if two nearby stars have low saturation and different
+colors, then what?  Don't we want their "whiteness" to sound the same?
+
+
+Jan 11/22
+
+For video background music, might try:
+Stars:
+- loudness by brightness/intensity (from magnitude)
+- pitch by ? color = B - V ?
+  If B - V, then we can leave off the shift toward blue.
+
+Planets:
+- loudness by brightness (at point)
+- pitch by size
+
+Would have to pass object to sound module so we can tell which it is.
+
+
+Mar 21/22
+
+For planetarium:
+chord for "light".
+Use if sat < 0.9, say, and.
+What do we do about dark??
+Multiply by lum?  gain = (sat - 0.9) * lum 
+
+
+Mar 23/22
+
+Could we do star and planet sounds by temperature red - green - blue,
+white being a combination/average of all three, resembling green.
+It appears some colors would make the same sound.
+
+Bright => loud seems desirable for planets.
+Sat => pitch?
+
+
+April 18/22
+
+Sound possibilities:
+- chord prog or sequence of chord progressions
+- random length warble
+
+Star loudness should really be in proportion to actual brightness.
+
+To try:
+End up looking at new planet after jaunt?
+Altitude same in distance from surface.
+
+
+April 19/22
+
+Try making gain oscillate at a rate related to frequency?
+
+If go back to prev sound:
+- star pitch from B - V?
+- loudness by magnitude?
+
+
+April 20/22
+
+Overtone approach not good for rings.  Going back to original approach.
+
+
+April 22/22
+
+To Do
+
+Continuous motion jaunt
+- Or should we do that with ordinary set home planet
+- Speed? Of light?
+
+Change altitude to show actual altitude - height above surface.
+- maybe in km or AU
+  - or light minutes or seconds
+
+One other?
+
+Adjust audio
+
+Make mouse wheel affect alt for first planet on list.
+
+Should we use a blackboard for info like planets near ray?
+
+
+April 26/22
+
+- different earth size not a bug - happens because of mag adjustment -
+  it has to be mag 5 by the time we get to moon
+  - but can we make it happen a bit later?
+
+- setting roughness and metalness doesn't just work for shadowed planets
+
+
+Should jaunt speed be adjusted in transit?
+- slow down as approach destination
+- show speed in annotation.
+
+
+Turn off onscreen controls for small screens?
+
+CSS so onscreen controls are a good size on small screens?
+
+
+Should planet mag start at an abs distance instead of radii?
+
+
+Apr 27/22
+
+1 AU = 149597871 km
+C = 299,792 km/sec
+
+AU / C = 499.005547179 sec.
+
+
+The following images were made using the Dogulean Planetarium,
+www.dogulean.com.  The Planetarium is a web page where you can explore
+the planets and moons of the Solar System as they move in time.
+
+1. The view from L2, back toward Sun and Earth.  L2 is a point along
+the line from Sun to Earth, about 1% farther from the Sun.  Things
+orbiting near this point, such as JWST, are relatively easy to keep
+there.
+
+The bright ring is the Sun, the dark center is the Earth, the grey
+smudge to the right and a bit below is the Moon, lit by earthshine, as
+we are near a new moon.  I turned the Sun brightness way up in all
+three of these in order to make the Moon more visible.
+
+2. JWST orbits L2 in an oval orbit whose north-south radius is about
+250,000 KM and whose east-west radius is about 832,000 KM. This orbit
+is designed to keep JWST out of Earth's shadow, because it runs on
+solar energy.  On the other hand, it is good for JWST to stay close to
+L2, because then infra-red radiation from Sun, Earth, and Moon can all
+be blocked by its heat shield.  That is good for JWST's sensitive
+infra-red sensing instruments.
+
+The second image is a view from the southernmost point of this orbit.
+The Sun is at bottom center, with nothing blocking it. The grey smudge
+of the moon is visible not far from the top right.  If you download
+the image and look at it in a viewer, you should be able to see a
+faint crescent Earth near the top, just to the left of the vertical
+line through the Sun.
+
+
+3. View from the westernmost point of JWST's orbit (from the point of
+view of someone on Earth).  The Sun is on the left, the smudge of the
+moon is in the middle on the right.  If you look at the image in a
+bigger viewer, there is a crescent Earth above and a bit to the right
+of the Moon.
+
+
+--------------------
+
+Make planet loudness proportional to distance or apparent size?
+
+
+May 1/22
+
+Make wheel control distance to any planet one is on?
+At least in free mode.
+Free not a mode but a "home"?
+Make having a "home" planet something like tracking?  I.e. our
+position is tracking the planet, rather than being left behind as in
+free mode.
+
+
+May 4/22
+
+To do:
+
+Use new Tone and control energy?
+
+Energy depend on size of object onscreen, at least for planets.
+- try bigger star sizes again?
+
+Full textures for all moons? even if "artistic".
+
+Post up L2-JWST images?
+
+Make largest label sizes smaller.
+
+
+May 5/22
+
+Could we get by with only one Noise?
+What about Warble?  Logically, there should be separate warbles for
+each source, but one might sound better.
+
+
+May 6/22
+
+Gmaj13  G B D F# A E
+doh, mi, sol, ti, re, la
+
+Make warble intensity (gain) relate to rate.
+Two tones - set one, turn the other down.
+
+
+May 9/22
+
+What to do about jaunt vs pointer sound on touch.
+- Require extra tap to jaunt? Confusing because no reason for it on
+  non-touch?
+- Pointer sound only with mouse?  Then show pointer/mouse option only
+  if mouse is attached.
+
+Sound
+Planet halo needs to be an absolute amound, not relative to apparent
+size of planet.
+
+Ring sounds are currently only for homw planet.  Will also do parent
+of home planet, if it has one.
+But what about, say, rings of Saturn when seen from elsewhere at high
+zoom?
+
+An advantage of white noise was that it didn't make funny interference
+sounds depending on what else was being played.
+
+Planet sounds continue when over control panel.
+
+
+May 11/22
+
+If no planet halo, then need only one planet chord, and no separate
+ring chord.
+If no star halo either, then can do sound by what is under the mouse,
+with only one chord.
+
+Could we/should we make stars fade toward outer edge?  Wouldn't that
+at least look better?
+How could I do it?  Spheres, lambert as if light from the viewer.
+Or disks with an alpha map fading to the outside.
+
+If want to put other planets on like moons, maybe
+own moons in blue, other planets in white.
+
+Texture that fades near bottom edge as alpha map for stars. x
+
+
+May 16/22
+
+Today
+Finish sound - fade in and out?
+Try on ipad.
+
+Touch devices
+- no pointer sound mode?
+- viewport
+
+Fix dots on trackball.
+Blue dots for moons of blue home planet?
+
+Could/should lightness be pitch for non-sat, as non-sat does as
+volume?
+
+Document use of Jonsson images.
+
+Sound cleanup.
+- only one planet-ring Chord?
+
+Moving mouse with pointer-sound on greatly slows time down.  Too much raycasting?
+
+Make stars fade at outer edge. x
+
+
+May 17/22
+
+When on home planet, don't get moons that are "near".
+
+
+May 19/22
+
+Touch devices. (sort of)
+
+
+May 20/22
+
+Work on CSS relative to device screen dimensions.
+
+
+May 21/22
+
+Account for speed of light.
+Adjust pointer sound on refresh, not just on mousemove.
+
+Ramp issue with FireFox.
+
+
+May 22/22
+
+What do we need to do for finite light speed?
+- Rotation and turning?  Rotation for render always has to use time.
+  Adjust time as we back away or approach.
+  Model vs what we see
+- viewing from vs figuring out where we want to go..
+
+Jaunting:
+- estimate when we will get there
+- where the planet will be then.
+
+
+
+May 23/22
+
+Another option for trackball:
+- Sun white.
+- Planets blue, home planet bigger.
+- moons green, or something.
+
+Issue - colorblindness.
+
+---------------------
+
+Small format:
+
+- Smaller or no trackball.
+- Smaller no onscreen controls.
+
+Can I do something about close doubles - make them as brighter?
