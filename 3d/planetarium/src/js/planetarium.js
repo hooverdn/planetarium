@@ -899,7 +899,8 @@ function init2( window ) {
 
 			if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
 
-				msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
+				if ( firstPlanetIntersected )
+					msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
 				firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
 
 			}
