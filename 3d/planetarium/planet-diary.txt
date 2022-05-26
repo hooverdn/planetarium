@@ -17771,3 +17771,8 @@ Small format:
 - Smaller no onscreen controls.
 
 Can I do something about close doubles - make them as brighter?
+
+
+May 26/22
+
+For small formats - use window size, initially and on window resize.
