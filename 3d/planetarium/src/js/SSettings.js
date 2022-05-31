@@ -33,6 +33,7 @@ class SSettings {
 
 	constructor( defaults, source ) {
 
+		this.callbackDisabling = 0;
 		this.saveSettings = true;
 		this.source = source;
 		try {
@@ -67,6 +68,22 @@ class SSettings {
 		this.listeners = {};
 		this.callback = null;
 		this.updates = {};
+
+	}
+
+	disableCallbacks() {
+
+		this.callbackDisabling ++;
+
+	}
+
+	enableCallbacks() {
+
+		if ( this.callbackDisabling > 0 )
+			this.callbackDisabling --;
+
+		if ( this.callbackDisabling === 0 )
+			this.fireListeners();
 
 	}
 
@@ -242,7 +259,7 @@ class SSettings {
 
 		this.updates[ section ][ item ] = true;
 
-		if ( doCallbacks || doCallbacks === undefined ) {
+		if ( this.callbackDisabling === 0 && ( doCallbacks || doCallbacks === undefined ) ) {
 
 			this.fireListeners();
 
