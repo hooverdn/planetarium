@@ -170,6 +170,12 @@ class DecoratedPlanet {
 
 	}
 
+	millisToPosition( wPos ) {
+
+		return this.worldPosition.distanceTo( wPos ) / unit * 499000;
+
+	}
+
 	getWorldPosition( vector ) {
 
 		return vector.copy( this.worldPosition );
@@ -410,6 +416,11 @@ class DecoratedPlanet {
 	}
 
 	updatePositionAndRotation( unixtime ) {
+
+		unixtime = unixtime || time.getTime();
+
+		const lightOffset = Viewer.createViewer().distanceToCamera( this ) * 499000 / unit;
+		unixtime -= lightOffset;
 
 		// rotation
 		let rotation =
@@ -1791,6 +1802,7 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 		if ( this === planets[ 'earth_l2' ] ) {
 
+			// this needs to be position at unixtime.
 			this.posGroup.position.copy( planets.earth.posGroup.position );
 			this.posGroup.position.multiplyScalar( 1.01 );
 
@@ -1810,6 +1822,55 @@ DecoratedPlanet.prototype.updatePosition = function () {
 		}
 
 		this.computeWorldPosition();
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.getPositionAtTime = function () {
+
+	const tmp = new Vector3();
+	return function ( unixtime, pos ) {
+
+		this.planet.getPosition( unixtime, tmp );
+		pos.set( tmp.x, tmp.z, - tmp.y );
+		pos.multiplyScalar( unit );
+		if ( this.orbitQ ) {
+
+			pos.applyQuaternion( this.orbitQ );
+
+		}
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.getWorldPositionAtTime = function ( unixtime, wPos ) {
+
+	this.getPositionAtTime( unixtime, wPos );
+	this.group.updateWorldMatrix( true );
+	this.group.localToWorld( wPos );
+	return wPos;
+
+};
+
+DecoratedPlanet.prototype.getPositionAtTime = function () {
+
+	const tmp = new Vector3();
+	return function ( unixtime, wPos ) {
+
+		this.planet.getPosition( unixtime, tmp );
+		wPos.set( tmp.x, tmp.z, - tmp.y );
+		wPos.multiplyScalar( unit );
+		if ( this.orbitQ ) {
+
+			wPos.applyQuaternion( this.orbitQ );
+
+		}
+
+		this.group.updateWorldMatrix( true );
+		this.group.localToWorld( wPos );
+		return wPos;
 
 	};
 
