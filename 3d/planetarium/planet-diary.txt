@@ -17776,3 +17776,20 @@ Can I do something about close doubles - make them as brighter?
 May 26/22
 
 For small formats - use window size, initially and on window resize.
+
+
+May 30/22
+
+Old home planet moves when start jaunt.  Twice.
+
+Still getting excess glow on moon when earth magnified.  Name change?
+Excess shine goes away after press jaunt.
+
+
+May 31/22
+
+The complication of finite speed jaunt with finite speed of light is
+that planet position depends on camera position and planet position
+via lat/long/alt depends on planet position.
+
+Label home/close planet if mostly dark.
