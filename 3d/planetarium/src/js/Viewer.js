@@ -40,7 +40,6 @@ import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
-import Annotation from './Annotation.js';
 
 let viewer;
 
@@ -314,14 +313,9 @@ class Viewer {
 	 */
 	setHomePlanet( planetName, jaunt ) {
 
-		let tracking = ssettings.get( 'view', 'tracking' );
-		if ( ssettings.get( 'location', 'floating' ) !== freeMode &&
-			 jaunt && tracking !== 'none' ) {
+		const jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
-			Annotation.error( 'To Jaunt, first turn off Tracking' );
-			return false;
-
-		}
+		const tracking = ssettings.get( 'view', 'tracking' );
 
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
@@ -521,27 +515,31 @@ class Viewer {
 
 				}
 
-				this.setLatLongFromWorldZenith( this.worldZenith );
-				this.setCameraPosition();
+				if ( ! jaunt || jauntSpeed === 0 ) {
 
-				if ( this.trackedPlanet ) {
+					this.setLatLongFromWorldZenith( this.worldZenith );
+					this.setCameraPosition();
 
-					if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+					if ( this.trackedPlanet ) {
 
-						this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-														   this.trackedPlanet.northPole, qToTracked1 );
-						qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+						if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
 
-						this.worldZenith.applyQuaternion( qDirChange );
-						this.setLatLongFromWorldZenith( this.worldZenith );
-						this.setCameraPosition();
+							this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+															   this.trackedPlanet.northPole, qToTracked1 );
+							qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+
+							this.worldZenith.applyQuaternion( qDirChange );
+							this.setLatLongFromWorldZenith( this.worldZenith );
+							this.setCameraPosition();
+
+						}
+
+						this.rotateCameraByPlanetQuaternion(
+							this.trackedPlanet,
+							this.planetCameraQuaternion
+						);
 
 					}
-
-					this.rotateCameraByPlanetQuaternion(
-						this.trackedPlanet,
-						this.planetCameraQuaternion
-					);
 
 				}
 
