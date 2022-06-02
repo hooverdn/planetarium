@@ -499,8 +499,8 @@ class DecoratedPlanet {
 	 *  the Planets section of the Control Panel, as determined by
 	 *  which planet it is and what the home planet is.
 	 *
-	 *  <p>This is currently used only for shineback, but the same
-	 *   values should be used in updateRadius.
+	 *  <p>Not currently used.   Should be used in updateRadius.
+	 *  Shineback needs to use the mag value calculated in updateRadius.
 	 */
 	getPlanetMagnification() {
 
@@ -1075,7 +1075,7 @@ class DecoratedPlanet {
 						material.uniforms.shinebackRadius.value =
 							shinebackWorldScale.x *
 							shinebackPlanet.getGeometryRadius() /
-							shinebackPlanet.getPlanetMagnification();
+							shinebackPlanet.mag; //getPlanetMagnification();
 
 						material.uniforms.sunIntensity.value
 							= ssettings.get( 'planets', 'sunbrightness' );
