@@ -254,7 +254,6 @@ class Trackball {
 
 				if ( moonName !== 'sun' ) {
 
-					const moon = self.moons[ moonName ];
 					self.scene.add( self.moonGroups[ idx ++ ] );
 
 				}
@@ -341,7 +340,8 @@ class Trackball {
 
 		viewer.camera.updateWorldMatrix( true );
 
-		this.renderer.setViewport( 0, this.height - 120, 120, 120 );
+		let dim = Math.min( 110, Math.max( this.width, this.height ) * 0.12 );
+		this.renderer.setViewport( 0, this.height - dim, dim, dim );
 		this.renderer.render( this.scene, this.camera );
 		this.renderer.setViewport( 0, 0, this.width, this.height );
 
