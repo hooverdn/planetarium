@@ -374,7 +374,7 @@ input[type=range]::-ms-thumb {
 .onscreen_controls {
 	color: hsl(75, 100%, 50%);
 	background-color: transparent;
-	font-size: 28px;
+	font-size: min( 24px, 3.3vmin );
     z-index: 500;
 	height: auto;
 	position: absolute;
@@ -391,7 +391,7 @@ input[type=range]::-ms-thumb {
 	padding-bottom: 0px;
 	padding-left: auto;
 	padding-right: auto;
-	font-size: 24px;
+	//font-size: 24px;
 	text-align: center;
 	color: hsl(200, 43%, 60%);
 }
@@ -410,12 +410,17 @@ input[type=range]::-ms-thumb {
 .onscreen_controls input {
 	display: block;
 	margin: auto;
-	font-size: 24px;
+	//font-size: 24px;
 	color: hsl(200, 43%, 47%);
 	background-color: transparent;
 	border: 0px solid hsl(0, 0%, 47%);
 	margin: 0px;
 }
+
+.onscreen_controls input[type=button] {
+	font-size: min( 24px, 3.3vmin );
+}
+
 .onscreen_controls input[type=button]:hover {
 	//background-color: hsl(120, 30%, 25%);
 	background-color: hsl(60, 30%, 25%);
@@ -438,7 +443,7 @@ input[type=range]::-ms-thumb {
 	text-align: center;
 }
 #os-planet input[type=button] {
-	font-size: 20px;
+	//font-size: 20px;
 	display: inline;
 	margin: auto;
 	padding: 0;
@@ -512,9 +517,9 @@ input[type=range]::-ms-thumb {
 }
 
 .top_right {
-	top: 0.2ex;
-	right: 0.4ex;
-	padding: 0 0 .5ex .5em;
+	top: 0.3vw;
+	right: 0.4vw;
+	padding: 0 0 .5vh .5vw ;
 }
 
 .bottom_left {
