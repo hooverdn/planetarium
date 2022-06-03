@@ -458,7 +458,7 @@ var defaultSettings = {
 		altitude: 4,
 		cwp: { x: 0, y: 0, z: 0 },
 		jauntSpeed: 0,
-		jauntAltFactor: 10,
+		jauntAltFactor: 100,
 	},
 	view: {
 		tracking: 'none',
