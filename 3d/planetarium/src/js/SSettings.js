@@ -446,7 +446,7 @@ class SSettings {
 
 var defaultSettings = {
 	general: {
-		version: '3.0',
+		version: '3.3',
 	},
 	location: {
 		floating: 0,
