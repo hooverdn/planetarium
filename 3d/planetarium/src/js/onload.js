@@ -400,7 +400,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'jauntSpeed-number', input,
 			() => HC.updateNumber(
 				'location', 'jauntSpeed', 'number', 'range' ) );
-		addListenerById( 'jauntSpeed-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'jauntSpeed-number', 'mouseup', preventMouseWheelDefault );
 

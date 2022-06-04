@@ -561,7 +561,7 @@ class HtmlView {
 	static blurNumber( blurEvent ) {
 
 		const number = blurEvent.target;
-		number.value = roundToStepAsString( parseFloat( number.value ), number.step );
+		number.value = roundToStepAsString( parseFloat( number.value ), parseFloat( number.step ) );
 
 	}
 
