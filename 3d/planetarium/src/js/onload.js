@@ -397,11 +397,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'altitude-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
-			'jauntSpeed-number', input,
-			() => HC.updateNumber(
-				'location', 'jauntSpeed', 'number', 'range' ) );
-		addListenerById(
-			'jauntSpeed-number', 'mouseup', preventMouseWheelDefault );
+			'jauntSpeed', input,
+			() => HC.updateValue( 'location', 'jauntSpeed' ) );
 
 		addListenerById(
 			'jauntAltFactor-number', input,

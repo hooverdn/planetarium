@@ -457,7 +457,7 @@ var defaultSettings = {
 		longitude: 0,
 		altitude: 4,
 		cwp: { x: 0, y: 0, z: 0 },
-		jauntSpeed: 0,
+		jauntSpeed: "0",
 		jauntAltFactor: 100,
 	},
 	view: {

@@ -900,7 +900,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <tr class="advanced" title="How fast to travel when jaunting, in 1000's of times the speed of light. 0 means infinite speed.">
 		  <td>Jaunt speed</td>
 		  <td>
-			&nbsp;<input type="number" class="d3" id="jauntSpeed-number" min="0" max="10" step=".5" value="0" tabindex="1">
+			<select class="cpselect" id="jauntSpeed" value="1000" tabindex="1">
+			  <option value="500">500c</option>
+			  <option value="1000">1000c</option>
+			  <option value="5000">5000c</option>
+			  <option value="0">Instant</option>
+			  <option value="-1">Adaptive</option>
 		  </td>
 		</tr>
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">

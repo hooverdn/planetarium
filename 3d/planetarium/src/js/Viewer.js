@@ -40,6 +40,7 @@ import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
+import Annotation from './Annotation.js';
 
 let viewer;
 
@@ -64,6 +65,8 @@ const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 
 const floatingMode = Utils.floatingMode;
 const freeMode = Utils.freeMode;
+
+let intervalId = undefined;
 
 function modLat( lat ) {
 
@@ -308,12 +311,57 @@ class Viewer {
 
 	}
 
+	resolveJauntSpeed( jauntSpeed, oldHomePlanet, destPlanet ) {
+
+		if ( jauntSpeed != - 1 )
+			return jauntSpeed;
+
+		// If adaptive, find what the jaunt speed *should* be.
+
+		if ( destPlanet.parentPlanet === oldHomePlanet ||
+			 oldHomePlanet.parentPlanet === destPlanet ||
+			 ( oldHomePlanet.parentPlanet &&
+			   ( oldHomePlanet.parentPlanet === destPlanet.parentPlanet ) ) ) {
+
+			return 0.1;
+
+		}
+
+		const destIsInner = destPlanet === planets.sun || destPlanet.isInnerPlanet();
+		const homeIsInner = oldHomePlanet === planets.sun || oldHomePlanet.isInnerPlanet();
+
+		if ( destIsInner && homeIsInner )
+			return 100;
+
+		if ( destPlanet === planets.uranus ||
+			 destPlanet === planets.neptune ||
+			 oldHomePlanet === planets.uranus ||
+			 oldHomePlanet === planets.neptune ||
+			 destPlanet.parentPlanet === planets.uranus ||
+			 destPlanet.parentPlanet === planets.neptune ||
+			 oldHomePlanet.parentPlanet === planets.uranus ||
+			 oldHomePlanet.parentPlanet === planets.neptune )
+			return 1000;
+
+		if ( destPlanet === planets.jupiter ||
+			 destPlanet === planets.saturn ||
+			 oldHomePlanet === planets.jupiter ||
+			 oldHomePlanet === planets.saturn ||
+			 destPlanet.parentPlanet === planets.jupiter ||
+			 destPlanet.parentPlanet === planets.saturn ||
+			 oldHomePlanet.parentPlanet === planets.jupiter ||
+			 oldHomePlanet.parentPlanet === planets.saturn )
+			return 500;
+
+	}
+
+
 	/**
 	 *
 	 */
 	setHomePlanet( planetName, jaunt ) {
 
-		const jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
+		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
 		const tracking = ssettings.get( 'view', 'tracking' );
 
@@ -359,6 +407,14 @@ class Viewer {
 				this.getWorldZenith();
 				if ( jaunt ) {
 
+					// If slow jaunt is in progress, cancel it.
+					if ( intervalId !== undefined ) {
+
+						clearInterval( intervalId );
+						intervalId = undefined;
+
+					}
+
 					this.getQuaternionToPlanet( newHomePlanet, qToTracked1 );
 					qToTracked1.premultiply( this.cameraWorldQuaternion.conjugate() );
 					this.cameraWorldQuaternion.conjugate();
@@ -399,9 +455,14 @@ class Viewer {
 						qToTracked1.conjugate()
 					);
 
-					const jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
+					let fromName = oldHomePlanet.name;
+					let toName = newHomePlanet.name;
 
-					if ( jauntSpeed === 0 ) {
+					if ( jauntSpeed == 0 ) {
+
+						Annotation.annotate(
+							`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
+						);
 
 						this.altitude = newAltitude;
 
@@ -413,8 +474,16 @@ class Viewer {
 
 					} else {
 
+						jauntSpeed =
+							this.resolveJauntSpeed( jauntSpeed, oldHomePlanet, newHomePlanet );
+
+						Annotation.annotate(
+							`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`
+						);
+
+
 						const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-						const millis = 499 * distanceToTarget / unit / jauntSpeed;
+						const millis = 499000 * distanceToTarget / unit / jauntSpeed;
 						let elapsed = 0;
 
 						curCameraWPos.copy( oldCameraWPos );
@@ -427,7 +496,7 @@ class Viewer {
 						const smoother = Utils.smoother( - 8, 8 );
 						let startMillis = Date.now();
 
-						let intervalId = setInterval( () => {
+						intervalId = setInterval( () => {
 
 							elapsed = Math.round( Date.now() - startMillis );
 
@@ -441,6 +510,7 @@ class Viewer {
 
 								curCameraWPos.copy( newCameraWPos );
 								clearInterval( intervalId );
+								intervalId = undefined;
 								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
 
 							}
@@ -515,7 +585,7 @@ class Viewer {
 
 				}
 
-				if ( ! jaunt || jauntSpeed === 0 ) {
+				if ( ! jaunt || jauntSpeed == 0 ) {
 
 					this.setLatLongFromWorldZenith( this.worldZenith );
 					this.setCameraPosition();

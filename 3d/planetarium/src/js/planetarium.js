@@ -555,10 +555,6 @@ function init2( window ) {
 
 					if ( jauntTimeout !== undefined ) {
 
-						Annotation.annotate(
-							'Left-click &ndash; jaunt from ' +
-								fromName + ' to ' + toName + '.'
-						);
 						jauntTimeout = undefined;
 						API.setHomePlanet( planetName, true );
 						showInfo( event.clientX, event.clientY );
@@ -1279,10 +1275,6 @@ function init2( window ) {
 
 						jauntTimeout = undefined;
 
-						Annotation.annotate(
-							'Long touch &ndash; jaunt from ' +
-								fromName + ' to ' + toName + '.'
-						);
 						API.setHomePlanet( planetName, true );
 						showInfo( pageX, pageY );
 
