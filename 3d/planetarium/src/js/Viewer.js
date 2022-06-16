@@ -426,15 +426,18 @@ class Viewer {
 
 					const oldRadius = oldHomePlanet.radius;
 					let newRadius = newHomePlanet.radius;
-					const distanceFromPlanet = oldRadius * ( this.altitude - 1 );
+					const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
 
 					const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
 
-					let newAltitude = distanceFromPlanet / newRadius + 1;
+					let newAltitude = distanceFromPlanet / newRadius + 1.0;
 					newAltitude = Utils.clamp(
 						newAltitude,
 						this.altitude / altFactor,
 						this.altitude * altFactor );
+
+					const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
+					newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
 
 					curCameraWPos.copy( oldCameraWPos );
 
@@ -483,7 +486,7 @@ class Viewer {
 
 
 						const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-						const millis = 499000 * distanceToTarget / unit / jauntSpeed;
+						const millis = 500000 * distanceToTarget / unit / jauntSpeed;
 						let elapsed = 0;
 
 						curCameraWPos.copy( oldCameraWPos );
