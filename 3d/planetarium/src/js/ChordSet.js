@@ -37,7 +37,7 @@ class ChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Bb, 2 );
+			let chord = new Chord( Ab, 2 );
 			//chord.start();
 			this._chordPool.push( chord );
 

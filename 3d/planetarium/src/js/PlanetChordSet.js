@@ -37,7 +37,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Bb, 0 );
+			let chord = new Chord( Ab, 0 );
 			//chord.start();
 			this._chordPool.push( chord );
 

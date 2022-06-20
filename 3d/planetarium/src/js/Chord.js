@@ -73,11 +73,13 @@ const RD_NONE = 0;
 const RD_SEMI = 1;
 const RD_SCALE = 2;
 
+const octaves = 2.5;
+
 class Chord {
 
 	constructor( refTone, rounding ) {
 
-		this._refTone = Ab; //refTone || Ab * la / 2;
+		this._refTone = refTone || Ab * la / 2;
 		this._rounding = rounding || RD_NONE;
 
 		const audioContext = Tone.createAudioContext();
@@ -175,13 +177,13 @@ class Chord {
 			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
 
 			// Rollup problem if we just put RHSs into an array.
-			let f1 = this._refTone * ( 3 * ( 1 + hsl.hue / 360 ) - 2 );
+			let f1 = this._refTone * Math.pow( 2, octaves * hsl.hue / 360 );
 
 			// Do we want total energy related to luminance?
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
 			// WhiteChord sounds too loud with sqrt.
 			let g1 = Math.sqrt( hsl.sat ) * hsl.lum * 0.6;
-			let g2 = ( 1 - hsl.sat ) * ( 1 - hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( this._refTone / f1 );
 
 			let ff = gain * 7; // / ( g1 + g2 );
