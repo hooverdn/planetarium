@@ -56,7 +56,7 @@ import Tone, {
 	Ca,
 } from './Tone.js';
 import { audioCtx } from './Tone.js';
-import ChordSet from './ChordSet.js';
+import StarChordSet from './StarChordSet.js';
 import PlanetChordSet from './PlanetChordSet.js';
 import Chord from './Chord.js';
 
@@ -748,7 +748,7 @@ class API {
 		if ( chordSets === null ) {
 
 			chordSets = {
-				stars: new ChordSet( starChordCt ),
+				stars: new StarChordSet( starChordCt ),
 				planets: new PlanetChordSet( planetChordCt ),
 				ringChord: new Chord( Bb, 0 ),
 			};

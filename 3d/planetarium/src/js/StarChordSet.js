@@ -30,7 +30,7 @@ import Utils from './Utils.js';
 
 let tmp = new Vector3();
 
-class ChordSet {
+class StarChordSet {
 
 	constructor( chordCt ) {
 
@@ -187,4 +187,4 @@ class ChordSet {
 
 }
 
-export default ChordSet;
+export default StarChordSet;
