@@ -376,6 +376,16 @@ class HtmlView {
 		// );
 
 		API.addSettingsListener(
+			'audio', 'audioVolume',
+			function ( cl ) {
+
+				Thizz.setNumber( 'audio', 'audioVolume', cl );
+
+			}
+
+		);
+
+		API.addSettingsListener(
 			'audio', 'starHalo',
 			function ( cl ) {
 
@@ -929,6 +939,7 @@ class HtmlView {
 		Thizz.setValue( 'audio', 'show_audio' );
 		//Thizz.setNumber( 'audio', 'noiseHz' );
 		//Thizz.setNumber( 'audio', 'planetHalo' );
+		Thizz.setNumber( 'audio', 'audioVolume' );
 		Thizz.setNumber( 'audio', 'starHalo' );
 
 	}

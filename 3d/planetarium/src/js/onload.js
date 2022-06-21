@@ -750,6 +750,17 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	'planetHalo-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
+			'audioVolume-range', input,
+			() => HC.updateNumber( 'audio', 'audioVolume', 'range', 'number' ) );
+		addListenerById(
+			'audioVolume-number', input,
+			() => HC.updateNumber( 'audio', 'audioVolume', 'number', 'range' ) );
+		addListenerById( 'audioVolume-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'audioVolume-number', 'mouseup', preventMouseWheelDefault );
+
+
+		addListenerById(
 			'starHalo-range', input,
 			() => HC.updateNumber( 'audio', 'starHalo', 'range', 'number' ) );
 		addListenerById(
@@ -758,6 +769,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById(
 		// 	'starHalo-number', 'change',
 		// 	() => HC.updateNumber( 'audio', 'starHalo', 'number', 'range' ) );
+
 		addListenerById( 'starHalo-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'starHalo-number', 'mouseup', preventMouseWheelDefault );

@@ -23,6 +23,7 @@
  */
 
 import Utils from './Utils';
+import { ssettings } from './SSettings.js';
 
 const AudioContext = window.AudioContext || window.webkitAudioContext;
 
@@ -202,6 +203,8 @@ class Tone {
 
 	_setGain( gain, after ) {
 
+		gain *= ssettings.get( 'audio', 'audioVolume' );
+
 		// console.log( this._toneIdx, 'gain', gain, this._frequency,
 		// 			 this._frequencyRatioSquared );
 
@@ -301,17 +304,6 @@ class Tone {
 	disconnect() {
 
 		this._oscillator.disconnect();
-
-	}
-
-	static bvToTone( b_v ) {
-
-		// - 0.33 => C * ti
-		// 1.64 => C
-		b_v = Utils.clamp( b_v, - 0.33, 1.64 );
-		let note = C * ( ( 1 - ( b_v + 0.33 ) / ( 1.64 + 0.33 ) ) * ( ti - 1 ) + 1 );
-
-		return note;
 
 	}
 

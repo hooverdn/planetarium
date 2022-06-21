@@ -22,6 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { ssettings } from './SSettings.js';
 import { audioCtx } from './Tone.js';
 
 const bufferDuration = 2;
@@ -82,6 +83,7 @@ class Noise {
 
 	setGain( gain, after ) {
 
+		gain *= ssettings.get( 'audio', 'audioVolume' );
 		after = this._started ? ( after || 0.00001 ) : 0;
 
 		//this._gainNode.gain.value = gain;
