@@ -773,7 +773,8 @@ function init2( window ) {
 		let planetSound = intersections.length > 0;
 
 		// Sorry, hacky - mesh is not a planet mesh.
-		let isRing = planetSound && ! intersections[ 0 ].object.planet;
+		const isRing = planetSound && ! intersections[ 0 ].object.planet;
+		const isSun = planetSound && intersections[ 0 ].object.planet === planets.sun;
 
 		let canvas = renderer.domElement;
 		let rect = canvas.getBoundingClientRect();
@@ -794,13 +795,21 @@ function init2( window ) {
 
 		}
 
-		playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
+		if ( ! isSun ) {
+
+			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel,
+							  clientX, clientY );
+
+		}
 
 		// 5 degree tolerance for stars.
 		let starHalo = ssettings.get( 'audio', 'starHalo' );
 		starsNearRayRel.length = 0;
 		if ( ! planetSound )
 			LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo, starsNearRayRel );
+
+		if ( isSun )
+			starsNearRayRel.push( planets.sun );
 
 		playStarSounds( chordSets, starsNearRayRel );
 
@@ -831,8 +840,9 @@ function init2( window ) {
 
 		// Sorry, hacky - mesh is not a planet mesh.
 		let isRing = intersections.length > 0 && ! intersections[ 0 ].object.planet;
+		let isSun = intersections.length > 0 && intersections[ 0 ].object.planet === planets.sun;
 
-		let noStarSounds = intersections.length > 0;
+		let noStarSounds = intersections.length > 0 && ! isSun;
 		let firstPlanetIntersection =
 			intersections.find( intn => {
 
@@ -861,7 +871,8 @@ function init2( window ) {
 
 			}
 
-			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
+			if ( ! isSun )
+				playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
 
 		} else {
 
@@ -1082,11 +1093,19 @@ function init2( window ) {
 
 			let starHalo = ssettings.get( 'audio', 'starHalo' );
 			starsNearRayRel.length = 0;
-			LabeledStar.getStarsNearRayRel(
-				raycaster.ray,
-				starHalo,
-				starsNearRayRel
-			);
+
+			if ( ! isSun ) {
+
+				LabeledStar.getStarsNearRayRel(
+					raycaster.ray,
+					starHalo,
+					starsNearRayRel
+				);
+
+			}
+
+			if ( isSun )
+				starsNearRayRel.push( planets.sun );
 
 			playStarSounds( chordSets, starsNearRayRel );
 

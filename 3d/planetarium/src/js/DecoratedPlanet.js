@@ -597,6 +597,9 @@ class DecoratedPlanet {
 
 			let alt = DecoratedPlanet.homePlanet && DecoratedPlanet.homePlanet.name === 'Earth' ?
 				ssettings.get( 'location', 'altitude' ) : 2.0;
+			this.brightness = 1.0;
+			this.b_v = 0.656;
+			this.distToRay = 0;
 			let sunColor = bvToColor( 0.656, 5, alt, new Color() );
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
