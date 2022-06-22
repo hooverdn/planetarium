@@ -86,19 +86,7 @@ class Noise {
 		gain *= ssettings.get( 'audio', 'audioVolume' );
 		after = this._started ? ( after || 0.00001 ) : 0;
 
-		//this._gainNode.gain.value = gain;
-
-		let time = audioCtx.currentTime + 0.05;//after;
-		//this._gainNode.gain.cancelAndHoldAtTime( audioCtx.currentTime );
-		try {
-
-			this._gainNode.gain.exponentialRampToValueAtTime( gain || 0.0000000001, time );
-
-		} catch ( e ) {
-
-			this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, after / 3.5 );
-
-		}
+		this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, after / 3.5 );
 
 	}
 

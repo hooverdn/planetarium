@@ -22,7 +22,6 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import Utils from './Utils';
 import { ssettings } from './SSettings.js';
 
 const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -137,11 +136,9 @@ class Tone {
 
 			} else {
 
-				// console.log( this._toneIdx, 'frequency',
-				// 			 this._oscillator.frequency.value.toFixed( 2 ),
-				// 			 frequency.toFixed( 2 ) );
-				const time = audioCtx.currentTime + after;
-				this._oscillator.frequency.exponentialRampToValueAtTime( frequency, time );
+				this._oscillator.frequency.setTargetAtTime(
+					frequency, audioCtx.currentTime, after / 3.5
+				);
 
 			}
 
