@@ -1464,7 +1464,7 @@ function init2( window ) {
 			let dist =
 				( downX - posX ) * ( downX - posX ) +
 				( downY - posY ) * ( downY - posY );
-			force = dist < 25;
+			force = dist < 15;
 
 		}
 
