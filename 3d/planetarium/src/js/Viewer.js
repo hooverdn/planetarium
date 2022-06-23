@@ -554,6 +554,7 @@ class Viewer {
 		DecoratedPlanet.homePlanet = newHomePlanet;
 
 		newHomePlanet.group.add( this.cameraGroup );
+		newHomePlanet.updatePositionAndRotation();
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( planetName );
