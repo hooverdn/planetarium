@@ -188,7 +188,6 @@ class Chord {
 			g1 *= 0.25 * ff * this.gainBoost;
 			g2 *= 0.25 * ff * this.gainBoost;
 
-
 			this.setChord( f1, g1, g2, after );
 
 		} else {
