@@ -239,7 +239,7 @@ class Trackball {
 				if ( siblingName !== 'sun' && siblingName !== 'moon' ) {
 
 					const sibling = self.siblings[ siblingName ];
-					if ( sibling !== self.homePlanet ) {
+					if ( ! sibling.isPseudoplanet && sibling !== self.homePlanet ) {
 
 						self.scene.add( self.siblingGroups[ idx ++ ] );
 
@@ -252,7 +252,9 @@ class Trackball {
 			idx = 0;
 			for ( let moonName in self.moons ) {
 
-				if ( moonName !== 'sun' ) {
+				if ( moonName !== 'sun' &&
+					 moonName !== 'moon' &&
+					 ! self.moons[ moonName ].isPseudoplanet ) {
 
 					self.scene.add( self.moonGroups[ idx ++ ] );
 
