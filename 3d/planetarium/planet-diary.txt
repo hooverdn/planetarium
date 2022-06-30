@@ -17784,6 +17784,7 @@ Old home planet moves when start jaunt.  Twice.
 
 Still getting excess glow on moon when earth magnified.  Name change?
 Excess shine goes away after press jaunt.
+x fixed
 
 
 May 31/22
@@ -17793,3 +17794,204 @@ that planet position depends on camera position and planet position
 via lat/long/alt depends on planet position.
 
 Label home/close planet if mostly dark.
+
+
+June 7/22
+
+Issues:
+Use an explicit button to cancel jaunt, not an ad hoc method.
+Save starting settings and go back to those?
+How keep the button out of the view?  
+
+Jaunt speed: Allow a finite number of speeds, such as 0.0, 1.0, 10,
+100, 500, 1000, 5000?
+Make adjustable during jaunt?
+
+Make sound better on apple by using set at time?
+
+
+Still issue of trackball overlapping onscreen controls.
+When control panel is up, we should subtract its width from screen.
+
+Center sound needs to respond to change of position, not just mouse
+movement.
+
+Should add volume and range for audio, as may not always be able to
+use main.
+
+
+June 8/22
+
+What to do about sound?
+
+What are my aims?
+Make a video, possibly with sounds.
+Jaunting *needs* to be straighened out for the video.
+Speed and cancelling.
+
+Puzzling about jaunting - can dest be farther than start?  I.e. move
+away from an object during jaunt to it?
+
+Jaunt speeds:
+Fixed for various jaunts?
+And always annotate what it is.
+0.1 or 1.0 for to moon
+10 between inner planets
+100 to Jupiter or Saturn from inner.
+
+The 499 should be from surface of Sun to earth, not a whole AU.
+Simple calculation is 500 sec per AU
+Radius of sun is 432,685, about 1.5 sec to traverse.
+
+
+June 9/22
+
+Should adaptive involve actual distance and not just categories of
+start/end?
+
+We move away (forever?) if we begin jaunt closer to dest than start.
+It appears to be the altfactor clamp.
+
+
+June 20/22
+
+Fewer octaves for stars?
+
+Need volume for audio.
+
+Correct non-jaunt channel change.  Planet isn't aligned right.
+
+
+June 22/22
+
+About treating planet colors like stars.
+
+For purposes of sound:
+
+- No green shades beyond yellow, so if green > red, increase red (and
+  blue?) to equal it.  Then we get a yellow whose paleness depends on
+  the amuond of blue.
+
+- no purple/magenta.  Does that actually come up for planets?
+  - no reason *not* to extend through magenta?
+
+- how will brightness matter? volume.
+
+- how about general saturation.  E.g. pink or esp. pale magenta.
+
+Divide up any excess of G over R among all three colors to
+make "green-free" spectrum.  And still has yellow.
+
+Handle low saturation by putting excess white back into green?
+E.g. pink => yellow.
+Light blue is ok.
+Light yellow is ok.
+Light magenta => light blue if b > r
+              => red to yellow if r > b
+			  => white if equal
+
+We could just have a red-blue chord for magenta.
+
+Also try target at time for frequency.  Maybe before
+planets-as-stars. x
+
+When touch-dragging, finger sometimes slips and triggers label
+change. x fixed.
+
+
+June 23/22
+
+Extra planet on trackball sometimes?
+
+Jaunt while tracking doesn't work properly.
+Nothing special for jaunt is being done while tracking point.
+
+Does tracking even make sense while jaunting?
+- Because jaunted-to planet won't end up under the pointer.
+
+Just pretend tracking is off when jaunting?
+
+We could track while jaunting and preserve planet-under-pointer, but
+it would mean instant jaunting while tracking was the same as ordinary planet change
+and slow jaunting would seem complicated.
+
+
+Mouse and touch events on the actual trackball ( not just the dom
+element) should be dropped.  (when trackball is visible)
+
+Maybe an "overview" go with trackball?
+Or display dots as within the trackball, a sort of crystal ball
+containing planets.
+
+
+June 24/22
+
+What we want for plant change is a
+
+1) "Move (from point A?) to point B looking in X direction" function.
+
+2) A "determine point to move to" function.
+
+3) A change planet and set frame for next destination, meaning to take
+   care of time delay.
+
+The difference between jaunt and not is only the destination.
+The bigger difference is between instant and slow travel.
+
+Re light speed, is there anything we should do about the clock?
+
+Patched conic approximation.
+https://en.wikipedia.org/wiki/Patched_conic_approximation 
+
+
+June 25/22
+
+What should happen when we change planets?
+
+0. Change planets.
+
+1. Compute where goal position.
+   - compute distance from new planet.
+   - go to that distance from planet and update position and rotation
+   
+
+2. Compute where to be looking.
+
+
+---------------
+
+Ordinary planet change
+
+Zenith
+Change planets
+Set distance and update
+
+
+Why aren't moon labels smaller when they are far away?
+Do they and planet labels also depend on size?  Looks like it.
+
+
+June 27/22
+
+Fast jaunt or instant change:
+- find where to go
+- find where to point (stars) or angle to a landmark (tracked planet
+  or new planet).
+  Is no tracking the same as tracking new planet?  Center remains in
+  the same place on screen (?)
+
+
+June 28/22
+
+When changing to tracked planet, need some final thing to set altitude
+properly.
+
+Could there be some distant, imaginary planet that we 
+
+
+June 29/22
+
+Initially, new planet is being put in the place of the old planet.
+Otherwise, slow seems to work, at least with no tracking.
+
+Shaking in "fast slow" jaunt app. due to finite speed of light.
