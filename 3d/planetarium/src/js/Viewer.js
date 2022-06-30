@@ -355,15 +355,333 @@ class Viewer {
 
 	}
 
+	setHomePlanetFree( oldHomePlanet, newHomePlanet ) {
+
+		// We stay in the same place, looking at the same spot.
+		this.camera.getWorldPosition( oldCameraWPos );
+
+		DecoratedPlanet.homePlanet = newHomePlanet;
+
+		newHomePlanet.group.add( this.cameraGroup );
+		Bands.bands.setPlanet( newHomePlanet );
+		newHomePlanet.updatePositionAndRotation();
+
+		this.camera.updateWorldMatrix( true );
+		this.setLatLongAltFromWorldPosition( oldCameraWPos );
+
+		return true;
+
+	}
+
+	// Plain planet change, not free, not jaunt
+	setHomePlanetPlain( newHomePlanet ) {
+
+		this.camera.updateWorldMatrix( true );
+
+		const tracking = ssettings.get( 'view', 'tracking' );
+
+		if ( tracking === 'none' ) {
+
+			this.setTracking( 'sun' );
+
+		}
+
+		// should be unnecessary - cameraWQ should always be up-to-date
+		//this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+
+		this.getWorldZenith();
+
+		if ( this.trackedPlanet ) {
+
+			this.trackedPlanet.getWorldPosition( wPosTracked );
+			if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+
+				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+												   this.trackedPlanet.northPole, qToTracked1 );
+				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
+												   this.trackedPlanet.northPole, qToTracked2 );
+				qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
+
+			}
+
+		}
+
+		DecoratedPlanet.homePlanet = newHomePlanet;
+
+		newHomePlanet.group.add( this.cameraGroup );
+		newHomePlanet.updatePositionAndRotation();
+		this.camera.updateWorldMatrix( true );
+		LabelManager.getLabelManager().updateDisplay( false, true );
+		Bands.bands.setPlanet( newHomePlanet );
+
+		switch ( tracking ) {
+
+		case 'point':
+			this.setLatLongFromWorldZenith();
+			this.setCameraPosition();
+			this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+			break;
+
+		case 'none':
+		default:
+
+			if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
+
+				this.worldZenith.applyQuaternion( qDirChange );
+				this.setLatLongFromWorldZenith();
+				this.setCameraPosition();
+
+				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
+												   this.trackedPlanet.northPole, qToTracked1 );
+				qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
+
+				this.worldZenith.applyQuaternion( qDirChange );
+				this.setLatLongFromWorldZenith();
+				this.setCameraPosition();
+
+			}
+
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
+
+			this.computePlanetToCameraQuaternion();
+
+		}
+
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+		if ( tracking === 'none' ) this.setTracking( 'none' );
+
+		return true;
+
+	}
+
 
 	/**
 	 *
 	 */
-	setHomePlanet( planetName, jaunt ) {
+	setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet ) {
 
-		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
+		this.camera.updateWorldMatrix( true );
+
+		const oldRadius = oldHomePlanet.radius;
+		let newRadius = newHomePlanet.radius;
+		const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
+
+		oldHomePlanet.getWorldPosition( wPosOld );
+
+		oldCameraWPos.copy( this.cameraWorldPosition );
+
+		const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
+
+		let newAltitude = distanceFromPlanet / newRadius + 1.0;
+		newAltitude = Utils.clamp(
+			newAltitude,
+			this.altitude / altFactor,
+			this.altitude * altFactor );
+
+		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
+		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
+
+		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		newHomePlanet.getWorldPosition( wPosNew );
+
+		newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+			.multiplyScalar( newAltitude * newRadius )
+			.add( wPosNew );
+
+		DecoratedPlanet.homePlanet = newHomePlanet;
+		newHomePlanet.group.add( this.cameraGroup );
+
+		LabelManager.getLabelManager().updateDisplay( false, true );
+		Bands.bands.setPlanet( newHomePlanet );
+
+		this.setLatLongAltFromWorldPosition( newCameraWPos );
+		this.setCameraPosition();
+		this.camera.updateWorldMatrix( true );
+
+		if ( this.trackedPlanet ) {
+
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
+
+		} else {
+
+			// tracking point or nothing
+			this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+
+		}
+
+		let fromName = oldHomePlanet.name;
+		let toName = newHomePlanet.name;
+
+		Annotation.annotate(
+			`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
+		);
+
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+		return true;
+
+	}
+
+
+	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, jauntSpeed ) {
+
+		jauntSpeed =
+			this.resolveJauntSpeed( jauntSpeed, oldHomePlanet, newHomePlanet );
+
+		let fromName = oldHomePlanet.name;
+		let toName = newHomePlanet.name;
+
+		Annotation.annotate(
+			`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`
+		);
+
+		this.camera.updateWorldMatrix( true );
 
 		const tracking = ssettings.get( 'view', 'tracking' );
+
+		if ( tracking === 'none' ) {
+
+			this.setTracking( newHomePlanet );
+
+		}
+
+
+		const oldRadius = oldHomePlanet.radius;
+		let newRadius = newHomePlanet.radius;
+		const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
+
+		oldHomePlanet.getWorldPosition( wPosOld );
+
+		oldCameraWPos.copy( this.cameraWorldPosition );
+
+		const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
+
+		let newAltitude = distanceFromPlanet / newRadius + 1.0;
+		newAltitude = Utils.clamp(
+			newAltitude,
+			this.altitude / altFactor,
+			this.altitude * altFactor );
+
+		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
+		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
+
+		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		newHomePlanet.getWorldPosition( wPosNew );
+
+		newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+			.multiplyScalar( newAltitude * newRadius )
+			.add( wPosNew );
+
+		DecoratedPlanet.homePlanet = newHomePlanet;
+		newHomePlanet.group.add( this.cameraGroup );
+
+		LabelManager.getLabelManager().updateDisplay( false, true );
+		Bands.bands.setPlanet( newHomePlanet );
+
+		const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
+		const millis = 500000 * distanceToTarget / unit / jauntSpeed;
+		let elapsed = 0;
+
+		newHomePlanet.updatePositionAndRotation();
+		curCameraWPos.copy( oldCameraWPos );
+
+		this.setLatLongAltFromWorldPosition( curCameraWPos );
+		this.setCameraPosition();
+		this.camera.updateWorldMatrix( true );
+
+		if ( this.trackedPlanet ) {
+
+			this.rotateCameraByPlanetQuaternion(
+				this.trackedPlanet,
+				this.planetCameraQuaternion
+			);
+
+		} else {
+
+			// point or nothing tracked
+			this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+
+		}
+
+		//this.updateCameraPosition();
+
+		//this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
+
+		//this.setLatLongFromWorldZenith();
+
+		const smoother = Utils.smoother( - 8, 8 );
+		let startMillis = Date.now();
+
+		intervalId = setInterval( () => {
+
+			elapsed = Math.round( Date.now() - startMillis );
+			//let distance;
+
+			if ( elapsed < millis ) {
+
+				curCameraWPos.lerpVectors(
+					oldCameraWPos, newCameraWPos, smoother( elapsed / millis ) );
+
+			} else {
+
+				curCameraWPos.copy( newCameraWPos );
+				clearInterval( intervalId );
+				intervalId = undefined;
+				this.setTracking( tracking );
+
+			}
+
+			//distance = curCameraWPos.distanceTo( wPosNew );
+			//this.altitude = distance / newRadius;
+
+			//this.cameraWorldPosition.copy( curCameraWPos );
+			//this.computePlanetToCameraQuaternion();
+			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+			//this.updateCameraPosition();
+			//this.setLatLongFromWorldZenith();
+			newHomePlanet.updatePositionAndRotation();
+			this.setLatLongAltFromWorldPosition( curCameraWPos );
+			this.setCameraPosition();
+			this.camera.updateWorldMatrix( true );
+
+
+			// if ( this.trackedPlanet ) {
+
+			// 	this.rotateCameraByPlanetQuaternion(
+			// 		this.trackedPlanet,
+			// 		this.planetCameraQuaternion
+			// 	);
+
+			// } else {
+
+			// 	// point or nothing tracked
+			// 	this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+
+			// }
+
+		}, 10 );
+
+		return true;
+
+	}
+
+
+	setHomePlanet( planetName, jaunt ) {
+
+		// If slow jaunt is in progress, cancel it.
+		if ( intervalId !== undefined ) {
+
+			clearInterval( intervalId );
+			intervalId = undefined;
+
+		}
 
 		if ( DecoratedPlanet.homePlanet === undefined ) {
 
@@ -379,257 +697,25 @@ class Viewer {
 		newHomePlanet = newHomePlanet || planets.earth;
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 
-		this.camera.updateWorldMatrix( true );
-		if ( ssettings.get( 'location', 'floating' ) !== freeMode && tracking === 'none' && ! jaunt ) {
+		if ( ssettings.get( 'location', 'floating' ) === freeMode )
+			return this.setHomePlanetFree( oldHomePlanet, newHomePlanet );
 
-			this.setTracking( 'sun' );
 
-		}
+		if ( ! jaunt )
+			return this.setHomePlanetPlain( newHomePlanet );
 
-		// should be unnecessary - cameraWQ should always be up-to-date
-		//this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
+		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
-			// We stay in the same place, looking at the same spot.
-			this.camera.getWorldPosition( oldCameraWPos );
+		if ( jauntSpeed == 0 )
+			return this.setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet );
+		else
+			return this.setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, jauntSpeed );
 
-		} else {
-
-			switch ( tracking ) {
-
-			case 'point':
-				this.getWorldZenith();
-				break;
-
-			case 'none':
-			default:
-				this.getWorldZenith();
-				if ( jaunt ) {
-
-					// If slow jaunt is in progress, cancel it.
-					if ( intervalId !== undefined ) {
-
-						clearInterval( intervalId );
-						intervalId = undefined;
-
-					}
-
-					this.getQuaternionToPlanet( newHomePlanet, qToTracked1 );
-					qToTracked1.premultiply( this.cameraWorldQuaternion.conjugate() );
-					this.cameraWorldQuaternion.conjugate();
-
-					oldHomePlanet.getWorldPosition( wPosOld );
-					newHomePlanet.getWorldPosition( wPosNew );
-
-					oldCameraWPos.copy( this.cameraWorldPosition );
-
-					const oldRadius = oldHomePlanet.radius;
-					let newRadius = newHomePlanet.radius;
-					const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
-
-					const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
-
-					let newAltitude = distanceFromPlanet / newRadius + 1.0;
-					newAltitude = Utils.clamp(
-						newAltitude,
-						this.altitude / altFactor,
-						this.altitude * altFactor );
-
-					const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
-					newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
-
-					curCameraWPos.copy( oldCameraWPos );
-
-					this.worldZenith.subVectors( oldCameraWPos, wPosNew ).normalize();
-
-					newCameraWPos.copy( this.worldZenith )
-						.multiplyScalar( newAltitude * newRadius )
-						.add( wPosNew );
-
-					Bands.bands.setPlanet( planetName );
-					DecoratedPlanet.homePlanet = newHomePlanet;
-					newHomePlanet.group.add( this.cameraGroup );
-
-					this.camera.updateWorldMatrix( true );
-
-					this.rotateCameraByPlanetQuaternion(
-						DecoratedPlanet.homePlanet,
-						qToTracked1.conjugate()
-					);
-
-					let fromName = oldHomePlanet.name;
-					let toName = newHomePlanet.name;
-
-					if ( jauntSpeed == 0 ) {
-
-						Annotation.annotate(
-							`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
-						);
-
-						this.altitude = newAltitude;
-
-						this.cameraWorldPosition.copy( newCameraWPos );
-						this.computePlanetToCameraQuaternion();
-						this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-						this.updateCameraPosition();
-						this.setLatLongFromWorldZenith();
-
-					} else {
-
-						jauntSpeed =
-							this.resolveJauntSpeed( jauntSpeed, oldHomePlanet, newHomePlanet );
-
-						Annotation.annotate(
-							`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`
-						);
-
-
-						const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-						const millis = 500000 * distanceToTarget / unit / jauntSpeed;
-						let elapsed = 0;
-
-						curCameraWPos.copy( oldCameraWPos );
-						this.updateCameraPosition();
-
-						this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-						this.setLatLongFromWorldZenith();
-
-						const smoother = Utils.smoother( - 8, 8 );
-						let startMillis = Date.now();
-
-						intervalId = setInterval( () => {
-
-							elapsed = Math.round( Date.now() - startMillis );
-
-							if ( elapsed < millis ) {
-
-								curCameraWPos.lerpVectors(
-									oldCameraWPos, newCameraWPos, smoother( elapsed / millis ) );
-								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-							} else {
-
-								curCameraWPos.copy( newCameraWPos );
-								clearInterval( intervalId );
-								intervalId = undefined;
-								this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-							}
-
-							this.cameraWorldPosition.copy( curCameraWPos );
-							this.computePlanetToCameraQuaternion();
-							this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-							this.updateCameraPosition();
-							this.setLatLongFromWorldZenith();
-
-						}, 10 );
-
-					}
-
-					return true;
-
-				} else {
-
-					this.trackedPlanet.getWorldPosition( wPosTracked );
-					if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
-
-						this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-														   this.trackedPlanet.northPole, qToTracked1 );
-						this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
-														   this.trackedPlanet.northPole, qToTracked2 );
-						qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
-
-					}
-
-				}
-
-				break;
-
-			}
-
-		}
-
-		DecoratedPlanet.homePlanet = newHomePlanet;
-
-		newHomePlanet.group.add( this.cameraGroup );
-		newHomePlanet.updatePositionAndRotation();
-		this.camera.updateWorldMatrix( true );
-		LabelManager.getLabelManager().updateDisplay( false, true );
-		Bands.bands.setPlanet( planetName );
-
-
-		if ( ssettings.get( 'location', 'floating' ) === freeMode ) {
-
-			// We stay in the same place, looking at the same spot.
-			this.camera.updateWorldMatrix( true );
-			this.setLatLongAltFromWorldPosition( oldCameraWPos );
-			this.setCameraPosition();
-
-		} else {
-
-			switch ( tracking ) {
-
-			case 'point':
-				this.setLatLongFromWorldZenith();
-				this.setCameraPosition();
-				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-				break;
-
-			case 'none':
-			default:
-				if ( ! jaunt ) {
-
-					if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
-
-						this.worldZenith.applyQuaternion( qDirChange );
-
-					}
-
-				}
-
-				if ( ! jaunt || jauntSpeed == 0 ) {
-
-					this.setLatLongFromWorldZenith( this.worldZenith );
-					this.setCameraPosition();
-
-					if ( this.trackedPlanet ) {
-
-						if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
-
-							this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-															   this.trackedPlanet.northPole, qToTracked1 );
-							qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
-
-							this.worldZenith.applyQuaternion( qDirChange );
-							this.setLatLongFromWorldZenith( this.worldZenith );
-							this.setCameraPosition();
-
-						}
-
-						this.rotateCameraByPlanetQuaternion(
-							this.trackedPlanet,
-							this.planetCameraQuaternion
-						);
-
-					}
-
-				}
-
-				this.computePlanetToCameraQuaternion();
-
-			}
-
-		}
-
-		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-
-		if ( tracking === 'none' ) this.setTracking( 'none' );
-
-		return true;
+		return false;
 
 	}
+
 
 	addViewListener( listener ) {
 

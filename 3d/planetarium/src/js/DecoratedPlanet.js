@@ -415,11 +415,13 @@ class DecoratedPlanet {
 
 	}
 
-	updatePositionAndRotation( unixtime ) {
+	updatePositionAndRotation( unixtime, distance ) {
 
 		unixtime = unixtime || time.getTime();
 
-		const lightOffset = Viewer.createViewer().distanceToCamera( this ) * 499000 / unit;
+		if ( distance === undefined )
+			distance = Viewer.createViewer().distanceToCamera( this );
+		const lightOffset = distance * 499000 / unit;
 		unixtime -= lightOffset;
 
 		// rotation
