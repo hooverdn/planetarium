@@ -589,8 +589,8 @@ class Viewer {
 		const millis = 500000 * distanceToTarget / unit / jauntSpeed;
 		let elapsed = 0;
 
-		newHomePlanet.updatePositionAndRotation();
 		curCameraWPos.copy( oldCameraWPos );
+		newHomePlanet.updatePositionAndRotation( undefined, curCameraWPos.distanceTo( wPosNew ) );
 
 		this.setLatLongAltFromWorldPosition( curCameraWPos );
 		this.setCameraPosition();
@@ -610,11 +610,8 @@ class Viewer {
 
 		}
 
-		//this.updateCameraPosition();
-
-		//this.altitude = curCameraWPos.distanceTo( wPosNew ) / newRadius;
-
-		//this.setLatLongFromWorldZenith();
+		// This is necessary, not sure why.
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		const smoother = Utils.smoother( - 8, 8 );
 		let startMillis = Date.now();
@@ -638,33 +635,13 @@ class Viewer {
 
 			}
 
-			//distance = curCameraWPos.distanceTo( wPosNew );
-			//this.altitude = distance / newRadius;
-
-			//this.cameraWorldPosition.copy( curCameraWPos );
-			//this.computePlanetToCameraQuaternion();
-			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
-			//this.updateCameraPosition();
-			//this.setLatLongFromWorldZenith();
-			newHomePlanet.updatePositionAndRotation();
+			newHomePlanet.updatePositionAndRotation( undefined, curCameraWPos.distanceTo( wPosNew ) );
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
 
-
-			// if ( this.trackedPlanet ) {
-
-			// 	this.rotateCameraByPlanetQuaternion(
-			// 		this.trackedPlanet,
-			// 		this.planetCameraQuaternion
-			// 	);
-
-			// } else {
-
-			// 	// point or nothing tracked
-			// 	this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-
-			// }
+			// This does not seem necessary.
+			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		}, 10 );
 
