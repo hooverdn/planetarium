@@ -640,7 +640,7 @@ class Viewer {
 				this.setTracking( tracking );
 
 				Annotation.annotate(
-					`Jaunt from ${fromName} to ${toName} at ${jauntSpeed} completed.`
+					`Jaunt from ${fromName} to ${toName} at ${jauntSpeed} c completed.`
 				);
 
 			}
@@ -652,6 +652,13 @@ class Viewer {
 
 			// Stops jumps of things near start planet, if jaunt is far.
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+			// Recompute newCameraWPos because home planet will
+			// have moved during jaunt.
+			newHomePlanet.getWorldPosition( wPosNew );
+			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+				.multiplyScalar( newAltitude * newRadius )
+				.add( wPosNew );
 
 		}, 10 );
 
