@@ -121,7 +121,8 @@ class DecoratedStar extends Star {
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
-		brightness *= baseBrightness * Math.log( Math.E + zoom ) / intrinsicBrightness;
+		//brightness *= baseBrightness * Math.log( Math.E + zoom ) / intrinsicBrightness;
+		brightness *= baseBrightness * zoom * zoom / intrinsicBrightness;
 
 		// zoom doesn't increase radius until brightness goes over 1.0
 		let radius = baseRadius / zoom;
@@ -136,9 +137,14 @@ class DecoratedStar extends Star {
 		}
 
 		this.mesh.scale.set( radius, radius, radius );
-		//this.mesh.material.color =
-		color.multiplyScalar( Math.min( brightness, 1.0 ) );
+
+		// Sets mesh material color.  Allow color components to
+		// increase up to 1.
+		const colorMax = Math.max( color.r, color.g, color.b );
+		color.multiplyScalar( Math.min( brightness, 1.0 / colorMax ) );
+
 		this.radius = radius * unit;
+		this.brightness = brightness;
 
 	}
 

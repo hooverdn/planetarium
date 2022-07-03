@@ -139,8 +139,9 @@ class ChordSet {
 
 				}
 
-				let color = star.mesh.material.color;
-				chord.setFromRGB( color.r, color.g, color.b, after, gain );
+				//let color = star.mesh.material.color;
+				//chord.setFromRGB( color.r, color.g, color.b, after, gain );
+				chord.setFromBV( star.b_v, star.brightness, after, gain );
 
 			} else {
 

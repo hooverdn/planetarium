@@ -183,13 +183,15 @@ class Chord {
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
 			// WhiteChord sounds too loud with sqrt.
 			let g1 = Math.sqrt( hsl.sat ) * hsl.lum * 0.6;
-			let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			//let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			let g2 = Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( this._refTone / f1 );
 
 			let ff = gain * 7; // / ( g1 + g2 );
 			g1 *= 0.25 * ff * this.gainBoost;
 			g2 *= 0.25 * ff * this.gainBoost;
 
+			console.log( 'setFromRGB', hsl, f1, g1, g2 );
 			this.setChord( f1, g1, g2, after );
 
 		} else {
@@ -197,6 +199,25 @@ class Chord {
 			this.setChord( C, 0, 0, after );
 
 		}
+
+	}
+
+	static bvToTone( b_v ) {
+
+		// - 0.33 => C * ti
+		// 1.64 => C
+		b_v = Utils.clamp( b_v, - 0.33, 1.64 );
+		let note = C * ( ( 1 - ( b_v + 0.33 ) / ( 1.64 + 0.33 ) ) * ( ti - 1 ) + 1 );
+
+		return note;
+
+	}
+
+	// If we use this, "StarChord" should have no white noise.
+	setFromBV( b_v, brightness, after, gain ) {
+
+		let freq = Chord.bvToTone( b_v );
+		this.setChord( freq, gain * brightness, 0, after );
 
 	}
 
