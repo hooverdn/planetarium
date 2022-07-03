@@ -17958,20 +17958,34 @@ What should happen when we change planets?
 2. Compute where to be looking.
 
 
----------------
+June 30/22
 
 Ordinary planet change
+Should settings have numbers or strings?  And be consistent?
 
 Zenith
 Change planets
 Set distance and update
+Should I use a term other than Jaunt, if it is going, by default, to be slow.
 
+ Do we want to allow more jaunt speeds.
+ Observe jaunt speed change during jaunt?
+ Dispense with only planet change and do jaunt for that, too?
+ - Because it would be nice to jaunt while looking back at origin planet (and tracking).
+ - Or an option to set it.
+ - Double click on a planet to track?
 
 Why aren't moon labels smaller when they are far away?
 Do they and planet labels also depend on size?  Looks like it.
+ What about jaunting and clock rate?
+ Clock rate currently has no effect.  By default it should, but should it really?
+ - multiply speed by clock rate
+ - but don't we want to travel even if clock is stopped?  treat as rate 1?
 
+ Should there be a control to preserve size of origin or dest while jaunting?
 
 June 27/22
+We are sometimes getting altitude < 1 when jaunting.
 
 Fast jaunt or instant change:
 - find where to go
@@ -17980,8 +17994,11 @@ Fast jaunt or instant change:
   Is no tracking the same as tracking new planet?  Center remains in
   the same place on screen (?)
 
+Planets, esp. gas giants, should also be fuzzy around the edges.
+I think it would need some shader work.
 
 June 28/22
+Jump when jaunting under fixed mode - turn off during slow jaunt.
 
 When changing to tracked planet, need some final thing to set altitude
 properly.
@@ -17989,9 +18006,47 @@ properly.
 Could there be some distant, imaginary planet that we 
 
 
-June 29/22
+June 30/22
 
-Initially, new planet is being put in the place of the old planet.
-Otherwise, slow seems to work, at least with no tracking.
+Should settings have numbers or strings?  And be consistent?
 
-Shaking in "fast slow" jaunt app. due to finite speed of light.
+Should I use a term other than Jaunt, if it is going, by default, to be slow.
+
+Do we want to allow more jaunt speeds.
+Observe jaunt speed change during jaunt?
+Dispense with only planet change and do jaunt for that, too?
+- Because it would be nice to jaunt while looking back at origin planet (and tracking).
+- Or an option to set it.
+- Double click on a planet to track?
+
+What about jaunting and clock rate?
+Clock rate currently has no effect.  By default it should, but should it really?
+- multiply speed by clock rate
+- but don't we want to travel even if clock is stopped?  treat as rate 1?
+
+Should there be a control to preserve size of origin or dest while jaunting?
+
+Ge are sometimes getting altitude < 1 when jaunting.
+
+Planets, esp. gas giants, should also be fuzzy around the edges.
+I think it would need some shader work.
+
+
+Jump when jaunting under fixed mode - turn off during slow jaunt.
+
+
+July 1/22
+
+Should I be using a web worker for position, etc. computations?
+
+July 2/22
+
+Do we need to do more with
+- changing mag of planets.
+  - for example, if earth mag is large, we seem to bounce back as we approach.
+-label sizes
+
+For control panel, I could we have three levels
+- section closed
+- open basic
+- open advanced
