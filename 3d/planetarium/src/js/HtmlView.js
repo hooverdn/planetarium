@@ -580,17 +580,17 @@ class HtmlView {
 
 		case 'directions':
 			document.getElementById( 'directions' ).value =
-				value ? 'NESW On' : 'NESW Off';
+				value ? 'On' : 'Off';
 			break;
 
 		case 'trackball':
 			document.getElementById( 'trackball' ).value =
-				value ? 'Trackball On' : 'Trackball Off';
+				value ? 'On' : 'Off';
 			break;
 
 		case 'annotate':
 			document.getElementById( 'annotate' ).value =
-				value ? 'Annotation On' : 'Annotation Off';
+				value ? 'On' : 'Off';
 			break;
 
 		}
@@ -870,7 +870,7 @@ class HtmlView {
 		if ( section === 'information' && item === 'labelpalette' ) {
 
 			document.getElementById( 'labelpalette' ).value =
-				value === 'equispaced' ? 'Equi-spaced Label Colors' : 'Alternate Label Colors';
+				value === 'equispaced' ? 'Equi-spaced' : 'Alternate';
 
 		}
 
@@ -894,7 +894,7 @@ class HtmlView {
 		if ( section === 'audio' && item === 'show_audio' ) {
 
 			document.getElementById( 'show_audio' ).value =
-				value ? 'Hide Audio Controls' : 'Show Audio Controls';
+				value ? 'Enabled' : 'Disabled';
 
 			document.getElementById( 'audio' ).style.display =
 				value ? 'block' : 'none';

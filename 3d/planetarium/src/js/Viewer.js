@@ -66,7 +66,7 @@ const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 const floatingMode = Utils.floatingMode;
 const freeMode = Utils.freeMode;
 
-let intervalId = undefined;
+let slowJauntIntervalId = undefined;
 
 function modLat( lat ) {
 
@@ -311,12 +311,14 @@ class Viewer {
 
 	}
 
-	resolveJauntSpeed( jauntSpeed, oldHomePlanet, destPlanet ) {
+	resolveJauntSpeed( oldHomePlanet, destPlanet ) {
+
+		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
 		if ( jauntSpeed != - 1 )
 			return jauntSpeed;
 
-		// If adaptive, find what the jaunt speed *should* be.
+		// Adaptive - find what the jaunt speed *should* be.
 
 		if ( destPlanet.parentPlanet === oldHomePlanet ||
 			 oldHomePlanet.parentPlanet === destPlanet ||
@@ -530,10 +532,10 @@ class Viewer {
 	}
 
 
-	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, jauntSpeed ) {
+	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet ) {
 
-		jauntSpeed =
-			this.resolveJauntSpeed( jauntSpeed, oldHomePlanet, newHomePlanet );
+		let jauntSpeed =
+			this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
 
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
@@ -585,8 +587,7 @@ class Viewer {
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
 
-		const distanceToTarget = newCameraWPos.distanceTo( oldCameraWPos );
-		const millis = 500000 * distanceToTarget / unit / jauntSpeed;
+		const standardMillis = 500000 * newCameraWPos.distanceTo( oldCameraWPos ) / unit;
 		let elapsed = 0;
 
 		curCameraWPos.copy( oldCameraWPos );
@@ -614,24 +615,35 @@ class Viewer {
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		const smoother = Utils.smoother( - 8, 8 );
-		let startMillis = Date.now();
+		let lastMillis = Date.now();
 
-		intervalId = setInterval( () => {
+		slowJauntIntervalId = setInterval( () => {
 
-			elapsed = Math.round( Date.now() - startMillis );
-			//let distance;
+			let jauntSpeed =
+				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
+			let clockRate =
+				ssettings.get( 'time', 'stopped' ) ? 0 :
+					Math.max( 0, ssettings.get( 'time', 'rate' ) );
+			let now = Date.now();
+			elapsed += Math.round( now - lastMillis ) *
+				jauntSpeed * clockRate;
+			lastMillis = now;
 
-			if ( elapsed < millis ) {
+			if ( elapsed < standardMillis ) {
 
 				curCameraWPos.lerpVectors(
-					oldCameraWPos, newCameraWPos, smoother( elapsed / millis ) );
+					oldCameraWPos, newCameraWPos, smoother( elapsed / standardMillis ) );
 
 			} else {
 
 				curCameraWPos.copy( newCameraWPos );
-				clearInterval( intervalId );
-				intervalId = undefined;
+				clearInterval( slowJauntIntervalId );
+				slowJauntIntervalId = undefined;
 				this.setTracking( tracking );
+
+				Annotation.annotate(
+					`Jaunt from ${fromName} to ${toName} at ${jauntSpeed} c completed.`
+				);
 
 			}
 
@@ -640,8 +652,15 @@ class Viewer {
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
 
-			// This does not seem necessary.
-			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+			// Stops jumps of things near start planet, if jaunt is far.
+			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+			// Recompute newCameraWPos because home planet will
+			// have moved during jaunt.
+			newHomePlanet.getWorldPosition( wPosNew );
+			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+				.multiplyScalar( newAltitude * newRadius )
+				.add( wPosNew );
 
 		}, 10 );
 
@@ -653,10 +672,10 @@ class Viewer {
 	setHomePlanet( planetName, jaunt ) {
 
 		// If slow jaunt is in progress, cancel it.
-		if ( intervalId !== undefined ) {
+		if ( slowJauntIntervalId !== undefined ) {
 
-			clearInterval( intervalId );
-			intervalId = undefined;
+			clearInterval( slowJauntIntervalId );
+			slowJauntIntervalId = undefined;
 
 		}
 
@@ -812,8 +831,10 @@ class Viewer {
 		let oldRotation = this.homePlanetRotation;
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
+		// Can't treat camera mode as *fixed* during slow jaunt.
+		// Free seems to work well.
 		const floating = ssettings.get( 'location', 'floating' );
-		if ( floating === freeMode ) {
+		if ( floating === freeMode || slowJauntIntervalId !== undefined ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 			this.setCameraPosition();

@@ -135,9 +135,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <!--<span class="heading">Control Panel</span>-->
 		  <div class="control">
 			<input type="button" class="centered" id="dismiss"
-				   value="Hide" tabindex="1">
+				   value="Hide Controls" tabindex="1">
 			<input type="button" class="centered" id="restoreDefaults"
-				   value="All Defaults" tabindex="1">
+				   value="Restore All Defaults" tabindex="1">
 			<input type="button" style="display: none;" id="reload" value="Reload" tabindex="1">
 		  </div>
 		  <div id="controls-inner">
@@ -875,20 +875,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <table class="nonoption rowspaced">
 		<tr class="advanced">
           <td id="trackball-row">
-			<input type="button" id="trackball" value="Trackball On" tabindex="1">
+			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="On" tabindex="1">
           </td>
-          <td title="Turn <b>NESW</b> indications on or off" id="directions-row">
-			<input type="button" id="directions" value="NESW On" tabindex="1">
+          <td title="Turn NESW indications on or off" id="directions-row">
+			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="On" tabindex="1">
           </td>
 		</tr>
-		<tr class="advanced">
-          <td colspan="2" title="Use equally spaced colors or an alternate palette.">
-			<input type="button" id="labelpalette" value="Equi-spaced Label Colors" tabindex="1">
+		<tr class="advanced" title="Use equally spaced colors or an alternate palette.">
+		  <td>Label Colors</td>
+          <td>
+			<input type="button" id="labelpalette" value="Equi-spaced" tabindex="1">
 		  </td>
 		</tr>
-        <tr class="advanced">
-		  <td colspan="2" title="Whether to show actions at lower left of main screen.">
-			<input type="button" id="annotate" value="Annotation Off" tabindex="1">
+        <tr class="advanced" title="Whether to show actions at lower left of main screen.">
+		  <td>Annotation</td>
+		  <td>
+			<input type="button" id="annotate" value="Off" tabindex="1">
 		  </td>
 		</tr>
         <tr class="advanced">
@@ -897,15 +899,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			&nbsp;<input type="button" id="os_controls_on" value="Maybe" tabindex="1">
 		  </td>
 		</tr>
-        <tr class="advanced" title="How fast to travel when jaunting, in 1000's of times the speed of light. 0 means infinite speed.">
+        <tr class="advanced" title="How fast to travel when jaunting; c = speed of light.">
 		  <td>Jaunt speed</td>
 		  <td>
 			<select class="cpselect" id="jauntSpeed" value="1000" tabindex="1">
-			  <option value="0">Instant</option>
 			  <option value="-1">Adaptive</option>
-			  <option value="500">500c</option>
-			  <option value="1000">1000c</option>
-			  <option value="5000">5000c</option>
+			  <option value="0.1">0.1 c</option>
+			  <option value="1">1 c</option>
+			  <option value="10">10 c</option>
+			  <option value="50">50 c</option>
+			  <option value="100">100 c</option>
+			  <option value="500">500 c</option>
+			  <option value="1000">1000 c</option>
+			  <option value="5000">5000 c</option>
+			  <option value="0">Instant</option>
 		  </td>
 		</tr>
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">
@@ -921,8 +928,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
 		<tr class="advanced">
+		  <td>Audio Controls</td>
 		  <td>
-			&nbsp;<input type="button" id="show_audio" value="Show Audio Controls" tabindex="1">
+			&nbsp;<input type="button" id="show_audio" value="Disabled" tabindex="1">
 		  </td>
 		</tr>
 		<!--
