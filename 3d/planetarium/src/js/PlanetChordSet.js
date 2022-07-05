@@ -37,7 +37,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Ab, 0 );
+			let chord = new Chord( Ab, 2, 'sine', 2, 2 );
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -140,10 +140,11 @@ class PlanetChordSet {
 
 				if ( planet.name === 'Sun' ) {
 
+					console.error( 'Sun - should be go through StarChordSet.' );
 					let color = planet.mesh.material.color;
 					chord.setFromRGB(
 						color.r, color.g, color.b,
-						after, gain
+						after, gain * ssettings.get( 'audio', 'planetVolume' )
 					);
 
 				} else {
@@ -153,7 +154,7 @@ class PlanetChordSet {
 						( color >> 16 ) / 255,
 						( 0xFF & ( color >> 8 ) ) / 255,
 						( 0xFF & color ) / 255,
-						after, gain
+						after, gain * ssettings.get( 'audio', 'planetVolume' )
 					);
 
 				}

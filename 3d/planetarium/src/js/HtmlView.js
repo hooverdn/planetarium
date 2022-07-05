@@ -376,10 +376,20 @@ class HtmlView {
 		// );
 
 		API.addSettingsListener(
-			'audio', 'audioVolume',
+			'audio', 'planetVolume',
 			function ( cl ) {
 
-				Thizz.setNumber( 'audio', 'audioVolume', cl );
+				Thizz.setNumber( 'audio', 'planetVolume', cl );
+
+			}
+
+		);
+
+		API.addSettingsListener(
+			'audio', 'starVolume',
+			function ( cl ) {
+
+				Thizz.setNumber( 'audio', 'starVolume', cl );
 
 			}
 
@@ -939,7 +949,8 @@ class HtmlView {
 		Thizz.setValue( 'audio', 'show_audio' );
 		//Thizz.setNumber( 'audio', 'noiseHz' );
 		//Thizz.setNumber( 'audio', 'planetHalo' );
-		Thizz.setNumber( 'audio', 'audioVolume' );
+		Thizz.setNumber( 'audio', 'planetVolume' );
+		Thizz.setNumber( 'audio', 'starVolume' );
 		Thizz.setNumber( 'audio', 'starHalo' );
 
 	}

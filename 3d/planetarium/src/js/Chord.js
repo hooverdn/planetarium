@@ -77,7 +77,7 @@ const octaves = 2.5;
 
 class Chord {
 
-	constructor( refTone, rounding ) {
+	constructor( refTone, rounding, type, toneCt, cents ) {
 
 		this._refTone = refTone || Ab * la / 2;
 		this._rounding = rounding || RD_NONE;
@@ -92,7 +92,8 @@ class Chord {
 
 		}
 
-		this._tone = new Tone( this.panner ? this.panner : audioContext.destination, 2 );
+		this._tone = new Tone( this.panner ? this.panner : audioContext.destination, 2,
+							   type, toneCt, cents );
 		this._tone.start();
 
 		Noise.init();
@@ -182,16 +183,15 @@ class Chord {
 			// Do we want total energy related to luminance?
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
 			// WhiteChord sounds too loud with sqrt.
-			let g1 = Math.sqrt( hsl.sat ) * hsl.lum * 0.6;
+			let g1 = Math.sqrt( hsl.sat ) * hsl.lum;
 			//let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
-			let g2 = Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			let g2 = Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( this._refTone / f1 );
 
-			let ff = gain * 7; // / ( g1 + g2 );
-			g1 *= 0.25 * ff * this.gainBoost;
-			g2 *= 0.25 * ff * this.gainBoost;
+			let ff = gain * 2; // / ( g1 + g2 );
+			g1 *= ff * this.gainBoost;
+			g2 *= ff * this.gainBoost;
 
-			console.log( 'setFromRGB', hsl, f1, g1, g2 );
 			this.setChord( f1, g1, g2, after );
 
 		} else {

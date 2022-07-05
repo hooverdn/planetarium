@@ -507,7 +507,8 @@ var defaultSettings = {
 		show_audio: false,
 		//noiseHz: 100,
 		//planetHalo: 0,
-		audioVolume: 0.5,
+		planetVolume: 0.5,
+		starVolume: 0.5,
 		starHalo: 10,
 	},
 };

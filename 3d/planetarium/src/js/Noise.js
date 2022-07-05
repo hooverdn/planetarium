@@ -83,7 +83,6 @@ class Noise {
 
 	setGain( gain, after ) {
 
-		gain *= ssettings.get( 'audio', 'audioVolume' );
 		after = this._started ? ( after || 0.00001 ) : 0;
 
 		this._gainNode.gain.setTargetAtTime( gain, audioCtx.currentTime, after / 3.5 );

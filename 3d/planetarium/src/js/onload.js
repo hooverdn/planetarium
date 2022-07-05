@@ -750,14 +750,24 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	'planetHalo-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
-			'audioVolume-range', input,
-			() => HC.updateNumber( 'audio', 'audioVolume', 'range', 'number' ) );
+			'planetVolume-range', input,
+			() => HC.updateNumber( 'audio', 'planetVolume', 'range', 'number' ) );
 		addListenerById(
-			'audioVolume-number', input,
-			() => HC.updateNumber( 'audio', 'audioVolume', 'number', 'range' ) );
-		addListenerById( 'audioVolume-number', 'blur', HtmlView.blurNumber );
+			'planetVolume-number', input,
+			() => HC.updateNumber( 'audio', 'planetVolume', 'number', 'range' ) );
+		addListenerById( 'planetVolume-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
-			'audioVolume-number', 'mouseup', preventMouseWheelDefault );
+			'planetVolume-number', 'mouseup', preventMouseWheelDefault );
+
+		addListenerById(
+			'starVolume-range', input,
+			() => HC.updateNumber( 'audio', 'starVolume', 'range', 'number' ) );
+		addListenerById(
+			'starVolume-number', input,
+			() => HC.updateNumber( 'audio', 'starVolume', 'number', 'range' ) );
+		addListenerById( 'starVolume-number', 'blur', HtmlView.blurNumber );
+		addListenerById(
+			'starVolume-number', 'mouseup', preventMouseWheelDefault );
 
 
 		addListenerById(

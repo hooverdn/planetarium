@@ -87,7 +87,7 @@ class Tone {
 
 	}
 
-	constructor( destination, ratioPower ) {
+	constructor( destination, ratioPower, type, toneCt, cents ) {
 
 		destination = destination || audioCtx.destination;
 
@@ -95,15 +95,29 @@ class Tone {
 		this._toneIdx = toneIdx ++;
 		this._started = false;
 
+		this._toneCt = toneCt || 1;
+		this._cents = cents || 1;
+		this._type = type || 'sine';
+
 		this._frequency = refTone;
 		this._frequencyRatioSquared = 1;
 		this._energy = 0;
 		this._gain = 0;
-		this._oscillator = audioCtx.createOscillator();
+
+		this._oscillators = [];
+		for ( let idx = 0; idx < this._toneCt; idx ++ ) {
+
+			const oscillator = audioCtx.createOscillator();
+			oscillator.type = this._type;
+			oscillator.detune.value = this._cents * idx;
+			this._oscillators[ idx ] = oscillator;
+
+		}
+
 		this._gainNode = audioCtx.createGain();
 		this._gainNode.gain.value = 0;
 
-		this._oscillator.connect( this._gainNode );
+		this._oscillators.forEach( osc => osc.connect( this._gainNode ) );
 
 		this._gainNode.connect( destination );
 
@@ -132,13 +146,13 @@ class Tone {
 
 			if ( ! this.isActive() ) {
 
-				this._oscillator.frequency.value = frequency;
+				this._oscillators.forEach( osc => osc.frequency.value = frequency );
 
 			} else {
 
-				this._oscillator.frequency.setTargetAtTime(
+				this._oscillators.forEach( osc => osc.frequency.setTargetAtTime(
 					frequency, audioCtx.currentTime, after / 3.5
-				);
+				) );
 
 			}
 
@@ -157,7 +171,7 @@ class Tone {
 
 	get frequency() {
 
-		return this._oscillator.frequency.value;
+		return this._oscillators[ 0 ].frequency.value;
 
 	}
 
@@ -199,11 +213,6 @@ class Tone {
 	}
 
 	_setGain( gain, after ) {
-
-		gain *= ssettings.get( 'audio', 'audioVolume' );
-
-		// console.log( this._toneIdx, 'gain', gain, this._frequency,
-		// 			 this._frequencyRatioSquared );
 
 		// If gain last set and current actual gain are the same as new gain,
 		// then we shouldn't have to do anything.
@@ -266,7 +275,7 @@ class Tone {
 			after = after || 0;
 			const startTime = audioCtx.currentTime + after;
 
-			this._oscillator.start( startTime );
+			this._oscillators.forEach( osc => osc.start( startTime ) );
 
 		}
 
@@ -283,7 +292,7 @@ class Tone {
 		after = after || 0;
 
 		this._setEnergy( 0, after );
-		this._oscillator.stop( audioCtx.currentTime + after );
+		this._oscillators.forEach( osc => osc.stop( audioCtx.currentTime + after ) );
 		this._started = false;
 
 	}
@@ -292,15 +301,21 @@ class Tone {
 
 		if ( this._started ) this.stop();
 
-		this._oscillator.disconnect( this._gainNode );
-		this._oscillator = audioCtx.createOscillator();
-		this._oscillator.connect( this._gainNode );
+		this._oscillators.forEach( ( osc, idx ) => {
+
+			osc.disconnect( this._gainNode );
+			osc = audioCtx.createOscillator();
+			osc.type = this._type;
+			osc.detune.value = this._cents * idx;
+			osc.connect( this._gainNode );
+
+		} );
 
 	}
 
 	disconnect() {
 
-		this._oscillator.disconnect();
+		this._oscillators.forEach( osc => osc.disconnect() );
 
 	}
 

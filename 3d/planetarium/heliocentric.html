@@ -839,16 +839,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
         </tr>
 		-->
-		<tr class="advanced" title="Volume of audio, relative to system volume.">
+		<tr class="advanced" title="Volume of planet audio, relative to system volume.">
           <td>
-            Volume
+            Planet Volume
           </td>
           <td>
-            <input type="range" id="audioVolume-range" min="0" max="1" step="0.01"
+            <input type="range" id="planetVolume-range" min="0" max="1" step="0.01"
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d3" id="audioVolume-number" min="0" max="1"
+            <input type="number" class="d3" id="planetVolume-number" min="0" max="1"
+				   step=".01" tabindex="1">
+          </td>
+        </tr>
+		<tr class="advanced" title="Volume of star audio, relative to system volume.">
+          <td>
+            Star Volume
+          </td>
+          <td>
+            <input type="range" id="starVolume-range" min="0" max="1" step="0.01"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d3" id="starVolume-number" min="0" max="1"
 				   step=".01" tabindex="1">
           </td>
         </tr>
@@ -918,6 +931,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<select class="cpselect" id="jauntSpeed" value="1000" tabindex="1">
 			  <option value="-1">Adaptive</option>
 			  <option value="0.1">0.1 c</option>
+			  <option value="0.5">0.5 c</option>
 			  <option value="1">1 c</option>
 			  <option value="10">10 c</option>
 			  <option value="50">50 c</option>

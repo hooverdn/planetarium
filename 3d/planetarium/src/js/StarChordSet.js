@@ -37,7 +37,7 @@ class StarChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Ab, 2 );
+			let chord = new Chord( Ab, 2, 'square', 2, 1 );
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -141,7 +141,10 @@ class StarChordSet {
 
 				//let color = star.mesh.material.color;
 				//chord.setFromRGB( color.r, color.g, color.b, after, gain );
-				chord.setFromBV( star.b_v, star.brightness, after, gain );
+				chord.setFromBV(
+					star.b_v, star.brightness, after,
+					gain * ssettings.get( 'audio', 'starVolume' ) / 5
+				);
 
 			} else {
 
