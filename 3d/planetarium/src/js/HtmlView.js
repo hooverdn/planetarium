@@ -949,9 +949,17 @@ class HtmlView {
 		Thizz.setValue( 'audio', 'show_audio' );
 		//Thizz.setNumber( 'audio', 'noiseHz' );
 		//Thizz.setNumber( 'audio', 'planetHalo' );
-		Thizz.setNumber( 'audio', 'planetVolume' );
 		Thizz.setNumber( 'audio', 'starVolume' );
 		Thizz.setNumber( 'audio', 'starHalo' );
+		Thizz.setValue( 'audio', 'starWaveType' );
+		Thizz.setValue( 'audio', 'starOscCt' );
+		Thizz.setValue( 'audio', 'starCents' );
+		Thizz.setValue( 'audio', 'starTones' );
+		Thizz.setNumber( 'audio', 'planetVolume' );
+		Thizz.setValue( 'audio', 'planetWaveType' );
+		Thizz.setValue( 'audio', 'planetOscCt' );
+		Thizz.setValue( 'audio', 'planetCents' );
+		Thizz.setValue( 'audio', 'planetTones' );
 
 	}
 

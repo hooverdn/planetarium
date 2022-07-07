@@ -839,19 +839,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
         </tr>
 		-->
-		<tr class="advanced" title="Volume of planet audio, relative to system volume.">
-          <td>
-            Planet Volume
-          </td>
-          <td>
-            <input type="range" id="planetVolume-range" min="0" max="1" step="0.01"
-                   tabindex="-1">
-          </td>
-          <td>
-            <input type="number" class="d3" id="planetVolume-number" min="0" max="1"
-				   step=".01" tabindex="1">
-          </td>
-        </tr>
 		<tr class="advanced" title="Volume of star audio, relative to system volume.">
           <td>
             Star Volume
@@ -879,10 +866,93 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
         </tr>
 		<tr class="advanced">
+		  <td>Star waves</td>
+		  <td colspan="2">
+			<select class="cpselect" id="starWaveType" value="1000" tabindex="1">
+			  <option value="sine">Sine</option>
+			  <option value="square">Square</option>
+			  <option value="triangle">Triangle</option>
+			  <option value="sawtooth">Sawtooth</option>
+			</select>
+			<select class="cpselect" id="starOscCt" value="1000" tabindex="1">
+			  <option value="1">1</option>
+			  <option value="2">2</option>
+			  <option value="3">3</option>
+			  <option value="4">4</option>
+			</select>
+			<select class="cpselect" id="starCents" value="1000" tabindex="1">
+			  <option value="1">1</option>
+			  <option value="2">2</option>
+			  <option value="3">3</option>
+			  <option value="4">4</option>
+			</select>
+		  </td>
+		</tr>
+		<tr class="advanced">
+		  <td>Star tones</td>
+		  <td>
+			<select class="cpselect" id="starTones" value="1000" tabindex="1">
+			  <option value="0">Infinite</option>
+			  <option value="12">12-tone</option>
+			  <option value="-7">Heptatonic</option>
+			  <option value="-5">Pentatonic</option>
+			  <option value="-6">Hex Blues Minor</option>
+			</select>
+		  </td>
+		</tr>
+		<tr class="advanced" title="Volume of planet audio, relative to system volume.">
+          <td>
+            Planet Volume
+          </td>
+          <td>
+            <input type="range" id="planetVolume-range" min="0" max="1" step="0.01"
+                   tabindex="-1">
+          </td>
+          <td>
+            <input type="number" class="d3" id="planetVolume-number" min="0" max="1"
+				   step=".01" tabindex="1">
+          </td>
+        </tr>
+		<tr class="advanced">
+		  <td>Planet waves</td>
+		  <td colspan="2">
+			<select class="cpselect" id="planetWaveType" value="1000" tabindex="1">
+			  <option value="sine">Sine</option>
+			  <option value="square">Square</option>
+			  <option value="triangle">Triangle</option>
+			  <option value="sawtooth">Sawtooth</option>
+			</select>
+			<select class="cpselect" id="planetOscCt" value="1000" tabindex="1">
+			  <option value="1">1</option>
+			  <option value="2">2</option>
+			  <option value="3">3</option>
+			  <option value="4">4</option>
+			</select>
+			<select class="cpselect" id="planetCents" value="1000" tabindex="1">
+			  <option value="1">1</option>
+			  <option value="2">2</option>
+			  <option value="3">3</option>
+			  <option value="4">4</option>
+			</select>
+		  </td>
+		</tr>
+		<tr class="advanced">
+		  <td>Planet tones</td>
+		  <td>
+			<select class="cpselect" id="planetTones" value="1000" tabindex="1">
+			  <option value="0">Infinite</option>
+			  <option value="12">12-tone</option>
+			  <option value="-7">Heptatonic</option>
+			  <option value="-5">Pentatonic</option>
+			  <option value="-6">Hex Blues Minor</option>
+			</select>
+		  </td>
+		</tr>
+		<tr class="advanced">
 		  <td colspan="2">
 			<input type="button" class="centered" id="restoreAudioDefaults"
 				   value="Restore Audio Defaults"
-				   title="Noise pitch 100, Planet halo 0.5, Star halo 10.0" tabindex="1">
+				   title="Planet volume 0.5, Star volume 0.5, Star halo 10.0" tabindex="1">
 		  </td>
 		</tr>
 	  </table>
@@ -940,6 +1010,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="1000">1000 c</option>
 			  <option value="5000">5000 c</option>
 			  <option value="0">Instant</option>
+			</select>
 		  </td>
 		</tr>
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">

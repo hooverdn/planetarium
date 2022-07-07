@@ -63,24 +63,49 @@ const scale = [
 	ti,
 ];
 
+const pentatonic = [
+	doh,
+	re,
+	mi,
+	sol,
+	la,
+];
+
+const bluesMajor = [
+
+	doh,
+	re,
+	Ef / C,
+	mi,
+	sol,
+	la,
+
+];
+
+const bluesMinor = [
+
+	doh,
+	Ef / C,
+	fa,
+	Gf / C,
+	sol,
+	Bf / C,
+
+];
 
 const Aminor = [ A, C, E ];
 const Dminor = [ D, F, A ];
 
 let hsl = {};
 
-const RD_NONE = 0;
-const RD_SEMI = 1;
-const RD_SCALE = 2;
-
 const octaves = 2.5;
 
 class Chord {
 
-	constructor( refTone, rounding, type, toneCt, cents ) {
+	constructor( refTone, tones, type, toneCt, cents ) {
 
 		this._refTone = refTone || Ab * la / 2;
-		this._rounding = rounding || RD_NONE;
+		this._tones = tones || 0;
 
 		const audioContext = Tone.createAudioContext();
 
@@ -107,6 +132,30 @@ class Chord {
 		this._noise.start();
 
 		this.gainBoost = 1;
+
+	}
+
+	setWaveType( waveType ) {
+
+		this._tone.setWaveType( waveType );
+
+	}
+
+	setOscCt( oscCt ) {
+
+		this._tone.setOscCt( oscCt );
+
+	}
+
+	setCents( cents ) {
+
+		this._tone.setCents( cents );
+
+	}
+
+	setTones( tones ) {
+
+		this._tones = tones;
 
 	}
 
@@ -171,11 +220,17 @@ class Chord {
 
 	setFromRGB( rr, gg, bb, after, gain ) {
 
+		//console.log( rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 		if ( gain ) {
 
 			// HSL seems better than HSV for transition to darkness.
 			// Otherwise pretty similar.  Hard to distinguish from HSI.
 			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
+			//if ( hsl.hue > 220 )
+			//	console.log( 'old', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
+			hsl.hue += 80;
+			hsl.hue %= 360;
+			//console.log( 'new', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 
 			// Rollup problem if we just put RHSs into an array.
 			let f1 = this._refTone * Math.pow( 2, octaves * hsl.hue / 360 );
@@ -223,19 +278,22 @@ class Chord {
 
 	roundPitch( pitch ) {
 
-		switch ( this._rounding ) {
+		switch ( this._tones ) {
 
-		case RD_NONE:
+		case '0':
 			return pitch;
 
-		case RD_SEMI:
-			return this.roundToSemitone( pitch );
+		case '-5':
+			return this.roundToPentatonic( pitch );
 
-		case RD_SCALE:
-			return this.roundToScale( pitch );
+		case '-7':
+			return this.roundToHeptatonic( pitch );
+
+		case '-6':
+			return this.roundToBluesMinor( pitch );
 
 		default:
-			return pitch;
+			return this.roundToSemitone( pitch );
 
 		}
 
@@ -244,14 +302,14 @@ class Chord {
 	roundToSemitone( pitch ) {
 
 		let steps = Math.round( Math.log2( pitch / this._refTone ) * 12 );
-		return this._refTone *
-			notes[ ( steps + 120 ) % 12 ] *
+		//return this._refTone *
+		return notes[ ( steps + 120 ) % 12 ] *
 			Math.pow( 2, Math.floor( steps / 12 ) );
 
 	}
 
 	/** Round pitch to a note in major scale that has refTone as "do". */
-	roundToScale( pitch ) {
+	roundToHeptatonic( pitch ) {
 
 		let log = Math.log2( pitch / this._refTone );
 		let octaves = Math.floor( log );
@@ -268,7 +326,57 @@ class Chord {
 
 	}
 
+	roundToPentatonic( pitch ) {
+
+		let log = Math.log2( pitch / this._refTone );
+		let octaves = Math.floor( log );
+		let mod = Math.round( ( log - octaves ) * 5 );
+		if ( mod === 5 ) {
+
+			mod = 0;
+			octaves ++;
+
+		}
+
+		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		return Math.pow( 2, octaves ) * pentatonic[ mod ] * this._refTone;
+
+	}
+
+	roundToBluesMinor( pitch ) {
+
+		let log = Math.log2( pitch / this._refTone );
+		let octaves = Math.floor( log );
+		let mod = Math.round( ( log - octaves ) * 6 );
+		if ( mod === 6 ) {
+
+			mod = 0;
+			octaves ++;
+
+		}
+
+		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		return Math.pow( 2, octaves ) * bluesMinor[ mod ] * this._refTone;
+
+	}
+
+	roundToBluesMajor( pitch ) {
+
+		let log = Math.log2( pitch / this._refTone );
+		let octaves = Math.floor( log );
+		let mod = Math.round( ( log - octaves ) * 6 );
+		if ( mod === 6 ) {
+
+			mod = 0;
+			octaves ++;
+
+		}
+
+		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		return Math.pow( 2, octaves ) * bluesMajor[ mod ] * this._refTone;
+
+	}
+
 }
 
 export default Chord;
-export { RD_NONE, RD_SEMI, RD_SCALE };

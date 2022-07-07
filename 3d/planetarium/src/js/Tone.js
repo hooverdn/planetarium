@@ -22,8 +22,6 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { ssettings } from './SSettings.js';
-
 const AudioContext = window.AudioContext || window.webkitAudioContext;
 
 let audioCtx = undefined;
@@ -87,7 +85,7 @@ class Tone {
 
 	}
 
-	constructor( destination, ratioPower, type, toneCt, cents ) {
+	constructor( destination, ratioPower, type, oscCt, cents ) {
 
 		destination = destination || audioCtx.destination;
 
@@ -95,7 +93,7 @@ class Tone {
 		this._toneIdx = toneIdx ++;
 		this._started = false;
 
-		this._toneCt = toneCt || 1;
+		this._oscCt = oscCt || 1;
 		this._cents = cents || 1;
 		this._type = type || 'sine';
 
@@ -105,7 +103,7 @@ class Tone {
 		this._gain = 0;
 
 		this._oscillators = [];
-		for ( let idx = 0; idx < this._toneCt; idx ++ ) {
+		for ( let idx = 0; idx < this._oscCt; idx ++ ) {
 
 			const oscillator = audioCtx.createOscillator();
 			oscillator.type = this._type;
@@ -122,6 +120,49 @@ class Tone {
 		this._gainNode.connect( destination );
 
 		this._refTone = refTone;
+
+	}
+
+	setWaveType( waveType ) {
+
+		this._type = waveType;
+		this._oscillators.forEach( osc => osc.type = waveType );
+
+	}
+
+	setCents( cents ) {
+
+		this._cents = cents;
+		this._oscillators.forEach( ( osc, idx ) => osc.cents = idx * cents );
+
+	}
+
+	setTones( tones ) { /* nothing till we implement */ }
+
+	setOscCt( ct ) {
+
+		let osc;
+		const oldLen = this._oscillators.length;
+		this._oscillators.length = ct;
+
+		for ( let idx = ct - 1; idx >= oldLen; idx -- ) {
+
+			osc = this._oscillators[ idx ];
+			if ( osc ) {
+
+				osc.type = this._type;
+				osc.detune.value = this._cents * idx;
+
+			} else {
+
+				const osc = audioCtx.createOscillator();
+				osc.type = this._type;
+				osc.detune.value = this._cents * idx;
+				this._oscillators[ idx ] = osc;
+
+			}
+
+		}
 
 	}
 

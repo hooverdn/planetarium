@@ -37,7 +37,13 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Ab, 2, 'sine', 2, 2 );
+			let chord = new Chord( Ab,
+								   ssettings.get( 'audio', 'planetTones' ),
+								   ssettings.get( 'audio', 'planetWaveType' ),
+								   ssettings.get( 'audio', 'planetOscCt' ),
+								   ssettings.get( 'audio', 'planetCents' )
+								 );
+
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -47,6 +53,30 @@ class PlanetChordSet {
 
 		this._chordCt = chordCt;
 		this._pos = 0;
+
+		ssettings.addListener( 'audio', 'planetWaveType', ( waveType ) => {
+
+			this._chordPool.forEach( chord => chord.setWaveType( waveType ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'planetOscCt', ( oscCt ) => {
+
+			this._chordPool.forEach( chord => chord.setOscCt( oscCt ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'planetCents', ( cents ) => {
+
+			this._chordPool.forEach( chord => chord.setCents( cents ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'planetTones', ( tones ) => {
+
+			this._chordPool.forEach( chord => chord.setTones( tones ) );
+
+		} );
 
 	}
 

@@ -37,7 +37,13 @@ class StarChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Ab, 2, 'square', 2, 1 );
+			let chord = new Chord( Ab,
+								   ssettings.get( 'audio', 'starTones' ),
+								   ssettings.get( 'audio', 'starWaveType' ),
+								   ssettings.get( 'audio', 'starOscCt' ),
+								   ssettings.get( 'audio', 'starCents' )
+								 );
+
 			//chord.start();
 			this._chordPool.push( chord );
 
@@ -47,6 +53,30 @@ class StarChordSet {
 
 		this._chordCt = chordCt;
 		this._pos = 0;
+
+		ssettings.addListener( 'audio', 'starWaveType', ( waveType ) => {
+
+			this._chordPool.forEach( chord => chord.setWaveType( waveType ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'starOscCt', ( oscCt ) => {
+
+			this._chordPool.forEach( chord => chord.setOscCt( oscCt ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'starCents', ( cents ) => {
+
+			this._chordPool.forEach( chord => chord.setCents( cents ) );
+
+		} );
+
+		ssettings.addListener( 'audio', 'starTones', ( tones ) => {
+
+			this._chordPool.forEach( chord => chord.setTones( tones ) );
+
+		} );
 
 	}
 
@@ -129,11 +159,12 @@ class StarChordSet {
 				if ( ! starHalo ) {
 
 					// starHalo undefined or 0
-					gain = distToRay <= radius ? 1 : 0;
+					gain = distToRay <= 0.9 * radius ? 1 :
+						distToRay >= radius ? 0 : distToRay / radius - 0.9;
 
 				} else {
 
-					gain = 1 - Math.max( distToRay - radius, 0 ) / ( radius * starHalo );
+					gain = 1 - Math.max( distToRay - 0.9 * radius, 0 ) / ( radius * starHalo );
 					// ( 1 / starHalo ) * ( 1 - distToRay / radius );
 					//gain = Utils.clamp( gain, 0, 1 );
 

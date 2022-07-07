@@ -457,7 +457,7 @@ var defaultSettings = {
 		longitude: 0,
 		altitude: 4,
 		cwp: { x: 0, y: 0, z: 0 },
-		jauntSpeed: '-1',  // adaptive
+		jauntSpeed: '-1', // adaptive
 		jauntAltFactor: 100,
 	},
 	view: {
@@ -508,8 +508,16 @@ var defaultSettings = {
 		//noiseHz: 100,
 		//planetHalo: 0,
 		planetVolume: 0.5,
+		planetWaveType: 'sine',
+		planetOscCt: '3',
+		planetCents: '2',
+		planetTones: '0',
 		starVolume: 0.5,
 		starHalo: 10,
+		starWaveType: 'square',
+		starOscCt: '2',
+		starCents: '1',
+		starTones: '0'
 	},
 };
 

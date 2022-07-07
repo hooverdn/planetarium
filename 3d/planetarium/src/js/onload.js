@@ -784,6 +784,24 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'starHalo-number', 'mouseup', preventMouseWheelDefault );
 
+		addListenerById( 'starWaveType', 'input',
+						 () => HC.updateValue( 'audio', 'starWaveType' ) );
+		addListenerById( 'starOscCt', 'input',
+						 () => HC.updateValue( 'audio', 'starOscCt' ) );
+		addListenerById( 'starCents', 'input',
+						 () => HC.updateValue( 'audio', 'starCents' ) );
+		addListenerById( 'starTones', 'input',
+						 () => HC.updateValue( 'audio', 'starTones' ) );
+
+		addListenerById( 'planetWaveType', 'input',
+						 () => HC.updateValue( 'audio', 'planetWaveType' ) );
+		addListenerById( 'planetOscCt', 'input',
+						 () => HC.updateValue( 'audio', 'planetOscCt' ) );
+		addListenerById( 'planetCents', 'input',
+						 () => HC.updateValue( 'audio', 'planetCents' ) );
+		addListenerById( 'planetTones', 'input',
+						 () => HC.updateValue( 'audio', 'planetTones' ) );
+
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
