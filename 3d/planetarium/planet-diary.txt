@@ -18050,3 +18050,49 @@ For control panel, I could we have three levels
 - section closed
 - open basic
 - open advanced
+
+
+July 3/22
+
+Limit effect of brightness on sound?
+
+Make star gain depend on mag times zoom?
+
+At present, star vol doesn't seem to depend on brightness of any kind,
+only on whether on disk or within halo.
+
+
+July 5/22
+
+Separate star and planet volume?
+And use planet volume (usually louder) for sun?
+
+Try different wave types, number, and detunes again.
+
+See about clicks.
+
+For overlapping doubles:
+- put smaller star in front
+
+Very red stars don't seem to make sound.
+
+
+July 6/22
+Those are stars with undefined b_v, being treated as very red.
+It may be possible to fill in B - V values using star type.
+
+Fix round to semi (12-tone).
+
+How respond to changes to wave type, osc count, cents?
+Need either to re-init chord set or to have at least enough spare oscillators in each Tone.
+
+July 7/22
+
+Aim of pointer seems off to the right.
+Only when control panel is present.
+
+Rotate hue a bit to avoid high pitches on Mars?  some colors are very slightly left of red.
+
+Should we try 3 oscillators with 2 cents then 1?  To break up beating.
+
+Should I have a separate set of settings for each planet, just as I do for paintings?
