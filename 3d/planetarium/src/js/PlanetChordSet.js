@@ -37,7 +37,7 @@ class PlanetChordSet {
 		this._chordPool = [];
 		for ( let idx = 0; idx < chordCt; idx ++ ) {
 
-			let chord = new Chord( Ab,
+			let chord = new Chord( Gf / 2,
 								   ssettings.get( 'audio', 'planetTones' ),
 								   ssettings.get( 'audio', 'planetWaveType' ),
 								   ssettings.get( 'audio', 'planetOscCt' ),
