@@ -804,11 +804,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div id="audio" class="control" style="display:none">
 	  <table class="nonoption rowspaced">
         <tr title="No audio, sound from color at mouse or point touched, or sound from point at center of screen.">
-		  <td colspan="2">Audio &ndash; must enable each time you load the Planetarium</td>
+		  <!-- Force linebreaks do be the same whatever the button says. -->
+		  <td colspan="2">
+			Audio &ndash; must enable <br> each time you load <br> the Planetarium
+		  </td>
 		  <td>
 			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
 		  </td>
 		</tr>
+		</table>
+	  <table class="nonoption rowspaced">
 		<!--
 		<tr class="advanced" title="Higher for sharper white noise, lower for softer.">
           <td>
