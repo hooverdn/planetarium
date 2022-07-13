@@ -766,10 +766,16 @@ class API {
 
 	static disableAudio() {
 
-		audioState = DISABLED;
-		chordSets.stars.setActive( [], 0.05 );
-		chordSets.planets.setActive( [], 0.05 );
-		audioCtx.suspend();
+		if ( audioState !== DISABLED ) {
+
+			audioState = DISABLED;
+
+			chordSets.stars.setActive( [], 0.05 );
+			chordSets.planets.setActive( [], 0.05 );
+
+			audioCtx.suspend();
+
+		}
 
 	}
 

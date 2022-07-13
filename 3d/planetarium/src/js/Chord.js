@@ -22,8 +22,13 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import Tone,
-{
+import { ssettings } from './SSettings.js';
+
+import Tone, {
+	audioCtx,
+} from './Tone.js';
+
+import {
 	doh,
 	re,
 	mi,
@@ -48,64 +53,28 @@ import Tone,
 	B,
 	Ca,
 	notes,
-	audioCtx,
-} from './Tone.js';
-import Noise from './Noise.js';
+	diatonic,
+	pentatonic,
+	bluesMajor,
+	bluesMinor,
+} from './Music.js';
+//import Noise from './Noise.js';
 import Utils from './Utils.js';
 
-const scale = [
-	doh,
-	re,
-	mi,
-	fa,
-	sol,
-	la,
-	ti,
-];
-
-const pentatonic = [
-	doh,
-	re,
-	mi,
-	sol,
-	la,
-];
-
-const bluesMajor = [
-
-	doh,
-	re,
-	Ef / C,
-	mi,
-	sol,
-	la,
-
-];
-
-const bluesMinor = [
-
-	doh,
-	Ef / C,
-	fa,
-	Gf / C,
-	sol,
-	Bf / C,
-
-];
-
-const Aminor = [ A, C, E ];
-const Dminor = [ D, F, A ];
 
 let hsl = {};
 
-const octaves = 2.5;
+const octaves = 1.5;
 
 class Chord {
 
 	constructor( refTone, tones, type, toneCt, cents ) {
 
-		this._refTone = refTone || Ab * la / 2;
+		this._refTone = refTone || Ab;
 		this._tones = tones || 0;
+		this._hueOffset = 0;
+		this._octaves = octaves;
+		this.setTones( '0' );
 
 		const audioContext = Tone.createAudioContext();
 
@@ -121,17 +90,59 @@ class Chord {
 							   type, toneCt, cents );
 		this._tone.start();
 
-		Noise.init();
-		this._noise = new Noise( this.panner ? this.panner : audioContext.destination );
+		//Noise.init();
+		//this._noise = new Noise( this.panner ? this.panner : audioContext.destination );
 		// this._noise =
 		// 	new ChordReal( this.panner ? this.panner : audioContext.destination,
 		// 				   [ refTone, refTone * C / Ab, refTone * sol, ] );
 		// refTone * ti, 2 * refTone * re ] );
 		// new Warble( Ab, 2, this.panner ? this.panner : audioContext.destination );
 		//this._noise.setFrequency( this._refTone * sol / 2 );
-		this._noise.start();
+		//this._noise.start();
 
 		this.gainBoost = 1;
+
+	}
+
+	get planet() {
+
+		return this._planet;
+
+	}
+
+	set planet( newPlanet ) {
+
+		this._planet = newPlanet;
+
+		if ( newPlanet ) {
+
+			let settings = ssettings.get( 'audio', this._planet.name );
+			console.log( settings );
+
+			this._hueOffset = settings?.hueOffset || 0;
+			this._refTone = settings?.refTone || Ab;
+			this._octaves = settings?.octaves || octaves;
+			this._tone.setWaveType( settings?.waveType ||
+									ssettings.get( 'audio', 'planetWaveType' ) );
+			this._tone.setOscCt( settings?.oscCt ||
+								 ssettings.get( 'audio', 'planetOscCt' ) );
+			this._tone.setCents( settings?.cents ||
+								 ssettings.get( 'audio', 'planetCents' ) );
+			this.setTones( settings?.tones ||
+										ssettings.get( 'audio', 'planetTones' ) );
+
+		} else {
+
+			// In case of rings
+			this._hueOffset = 0;
+			this._refTone = Ab;
+			this._octaves = octaves;
+			this._tone.setWaveType( ssettings.get( 'audio', 'planetWaveType' ) );
+			this._tone.setOscCt( ssettings.get( 'audio', 'planetOscCt' ) );
+			this._tone.setCents( ssettings.get( 'audio', 'planetCents' ) );
+			this.setTones( ssettings.get( 'audio', 'planetTones' ) );
+
+		}
 
 	}
 
@@ -159,12 +170,12 @@ class Chord {
 
 	}
 
-	setChord( frequency, toneGain, noiseGain, after ) {
+	setChord( frequency, toneGain, /* noiseGain, */ after ) {
 
 		//console.log( 'setChord', frequencies, gains );
 		this._tone.setFrequency( this.roundPitch( frequency ), after );
 		this._tone.setEnergy( toneGain, after );
-		this._noise.setGain( noiseGain, after );
+		//this._noise.setGain( noiseGain, after );
 		//this._noise.setEnergy( noiseGain, after );
 
 	}
@@ -174,21 +185,21 @@ class Chord {
 		let active = false;
 		let len = this._tones.length;
 
-		return this._tone.isActive() || this._noise.isActive();
+		return this._tone.isActive(); // || this._noise.isActive();
 
 	}
 
 	setInactive( after ) {
 
 		this._tone.setInactive( after );
-		this._noise.setInactive( after );
+		//this._noise.setInactive( after );
 
 	}
 
 	start( after ) {
 
 		this._tone.start( after );
-		this._noise.start( after );
+		//this._noise.start( after );
 
 		this._started = true;
 
@@ -197,7 +208,7 @@ class Chord {
 	stop( after ) {
 
 		this._tone.stop( after );
-		this._noise.stop( after );
+		//this._noise.stop( after );
 
 		this._started = false;
 
@@ -208,7 +219,7 @@ class Chord {
 		if ( this._started ) this.stop();
 
 		this._tone.reset();
-		this._noise.reset();
+		//this._noise.reset();
 
 	}
 
@@ -223,31 +234,49 @@ class Chord {
 		//console.log( rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 		if ( gain ) {
 
+			// Possible way to lend some tone color to grey moons.
+			// const idx = Math.floor( 3 * Math.random() );
+
+			// switch ( idx ) {
+
+			// case 0: rr *= 0.99; break;
+
+			// case 1: gg *= 0.99; break;
+
+			// case 2: bb *= 0.99; break;
+
+			// default: break;
+
+			// }
+
 			// HSL seems better than HSV for transition to darkness.
 			// Otherwise pretty similar.  Hard to distinguish from HSI.
 			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
 			//if ( hsl.hue > 220 )
 			//	console.log( 'old', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
-			hsl.hue += 80;
+			//hsl.hue += 80;
+			hsl.hue += this._hueOffset; //125;
 			hsl.hue %= 360;
 			//console.log( 'new', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 
 			// Rollup problem if we just put RHSs into an array.
-			let f1 = this._refTone * Math.pow( 2, octaves * hsl.hue / 360 );
+			let f1 = this._refTone * Math.pow( 2, this._octaves * hsl.hue / 360 );
+
+			console.log( 'setFromRGB', rr, gg, bb, hsl.hue, hsl.sat, hsl.lum, f1 );
 
 			// Do we want total energy related to luminance?
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
 			// WhiteChord sounds too loud with sqrt.
 			let g1 = Math.sqrt( hsl.sat ) * hsl.lum;
 			//let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
-			let g2 = Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
+			//let g2 = 0;//Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( this._refTone / f1 );
 
 			let ff = gain * 2; // / ( g1 + g2 );
 			g1 *= ff * this.gainBoost;
-			g2 *= ff * this.gainBoost;
+			//g2 *= ff * this.gainBoost;
 
-			this.setChord( f1, g1, g2, after );
+			this.setChord( f1, g1, /* g2, */ after );
 
 		} else {
 
@@ -278,6 +307,7 @@ class Chord {
 
 	roundPitch( pitch ) {
 
+		console.log( 'roundPitch', this._tones, pitch );
 		switch ( this._tones ) {
 
 		case '0':
@@ -287,7 +317,7 @@ class Chord {
 			return this.roundToPentatonic( pitch );
 
 		case '-7':
-			return this.roundToHeptatonic( pitch );
+			return this.roundToDiatonic( pitch );
 
 		case '-6':
 			return this.roundToBluesMinor( pitch );
@@ -301,15 +331,17 @@ class Chord {
 
 	roundToSemitone( pitch ) {
 
-		let steps = Math.round( Math.log2( pitch / this._refTone ) * 12 );
+		let steps = Math.round( Math.log2( pitch / notes[ 0 ] ) * 12 );
 		//return this._refTone *
+		console.log( '12-tone', pitch, notes[ ( steps + 120 ) % 12 ] *
+					 Math.pow( 2, Math.floor( steps / 12 ) ) );
 		return notes[ ( steps + 120 ) % 12 ] *
 			Math.pow( 2, Math.floor( steps / 12 ) );
 
 	}
 
 	/** Round pitch to a note in major scale that has refTone as "do". */
-	roundToHeptatonic( pitch ) {
+	roundToDiatonic( pitch ) {
 
 		let log = Math.log2( pitch / this._refTone );
 		let octaves = Math.floor( log );
@@ -321,8 +353,8 @@ class Chord {
 
 		}
 
-		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
-		return Math.pow( 2, octaves ) * scale[ mod ] * this._refTone;
+		console.log( 'diatonic', pitch, Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		return Math.pow( 2, octaves ) * diatonic[ mod ] * this._refTone;
 
 	}
 
@@ -338,7 +370,7 @@ class Chord {
 
 		}
 
-		//console.log( pitch,  Math.pow( 2, octaves + mod / 7 ) * this._refTone );
+		console.log( 'pentatonic', pitch, Math.pow( 2, octaves + mod / 7 ) * this._refTone );
 		return Math.pow( 2, octaves ) * pentatonic[ mod ] * this._refTone;
 
 	}

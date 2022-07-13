@@ -22,6 +22,33 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import {
+	doh,
+	re,
+	mi,
+	fa,
+	sol,
+	la,
+	ti,
+	Ab,
+	Bfb,
+	Bb,
+	C,
+	Df,
+	D,
+	Ef,
+	E,
+	F,
+	Gf,
+	G,
+	Af,
+	A,
+	Bf,
+	B,
+	Ca,
+	notes,
+} from './Music.js';
+
 function deepCopy( obj ) {
 
 	return JSON.parse( JSON.stringify( obj ) );
@@ -514,11 +541,47 @@ var defaultSettings = {
 		planetTones: '0',
 		starVolume: 0.5,
 		starHalo: 10,
-		starWaveType: 'square',
+		starWaveType: 'triangle',
 		starOscCt: '2',
 		starCents: '1',
-		starTones: '0'
+		starTones: '0',
+		Earth: {
+			tones: '-7',
+		},
+		Mars: {
+			octaves: 1,
+			refTone: E,
+			hueOffset: 125,
+			waveType: 'triangle',
+			oscCt: '3',
+			cents: '1',
+			tones: '-7',
+		},
+		Jupiter: {
+			refTone: C,
+			octaves: 2.5,
+			tones: '1',
+		},
+		Amalthea: {
+			refTone: F,
+		},
+		Callisto: {
+			octaves: 3,
+			refTone: Ab,
+			tones: '1',
+		},
+		Ganymede: {
+			octaves: 3,
+			refTone: Ab,
+			tones: '1',
+		},
+		Io: {
+			//octaves: 3,
+			refTone: E,
+			tones: '1',
+		},
 	},
+
 };
 
 let ssettingsOptions = {
