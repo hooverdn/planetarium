@@ -580,6 +580,9 @@ var defaultSettings = {
 			refTone: E,
 			tones: '1',
 		},
+		Miranda: {
+			hueOffset: 30,
+		},
 	},
 
 };

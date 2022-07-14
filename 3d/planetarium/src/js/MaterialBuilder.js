@@ -674,7 +674,7 @@ class MaterialBuilder {
 		this.myUniforms.map = { value: map };
 		this.mapUpdatesNeeded.push( 'map' );
 
-		this.myUniforms.color = {
+		this.myUniforms.diffuse = {
 			value: color || Utils.white,
 		};
 
@@ -744,7 +744,7 @@ class MaterialBuilder {
 
 		}
 
-		this.myUniforms.color = { value: color };
+		this.myUniforms.diffuse = { value: color };
 		this.myUniforms.uvTransform = { value: new Matrix3() };
 
 		this.myUniforms.brightnessFactor.value = brightnessFactor || 5.0;

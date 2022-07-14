@@ -675,7 +675,7 @@ class DecoratedPlanet {
 		}
 
 		builder.setRingMaterial(
-			ringsMap, ringsAlphaMap, new Color( 0xffffff ), 5.0,
+			ringsMap, ringsAlphaMap, new Color( rings.color || 0xffffff ), 5.0,
 		);
 		builder.addShadowPlanets( shadowNames.length );
 		if ( rings.oppositionSurge ) {
@@ -908,7 +908,7 @@ class DecoratedPlanet {
 			moons[ shinebackName.toLowerCase() ];
 
 		let builder = new MaterialBuilder();
-		builder.addMap( map, new Color( this.planet.color ) );
+		builder.addMap( map, new Color( textureData.color ) );
 		builder.addShadowPlanets( shadowNames.length );
 		if ( textureData.oppositionSurge ) {
 
@@ -1291,8 +1291,8 @@ const textures = {
 				// rings: { innerRadius: 74500, outerRadius: 140220 /* F-ring */}, // in KM
 			},
 			{	// Janus-Epimetheus ring
-				map: 'images/usgs/grey.jpg',
-				alphaMap: 'images/usgs/grey.jpg',
+				map: 'images/grey.jpg',
+				alphaMap: 'images/grey.jpg',
 				fwdScatterFF: 1.0,
 				shadowingPlanets: [ 'Saturn', ],
 				dusty: true,
@@ -1302,8 +1302,9 @@ const textures = {
 				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
-				map: 'images/usgs/grey.jpg',
-				alphaMap: 'images/usgs/grey.jpg',
+				map: 'images/white.jpg',
+				color: 0xA7B3F5, //0x353952,
+				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
@@ -1313,8 +1314,9 @@ const textures = {
 				alphaFF: '2.5',
 			},
 			{	// Pallene-ring
-				map: 'images/usgs/grey.jpg',
-				alphaMap: 'images/usgs/grey.jpg',
+				map: 'images/white.jpg',
+				color: 0xA7B3F5, //0x353952,
+				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
@@ -1324,8 +1326,9 @@ const textures = {
 				alphaFF: '2.5',
 			},
 			{	// E-ring
-				map: 'images/usgs/grey.jpg',
-				alphaMap: 'images/usgs/grey.jpg',
+				map: 'images/white.jpg',
+				color: 0xA7BDF5, // 0x333e5a,
+				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 1.0,
 				dusty: true,
@@ -1364,6 +1367,8 @@ const textures = {
 	},
 	'Phobos': {
 		path: 'images/usgs/phoboscyl1a.jpg', // USGS
+		color: 0xd47a3e,
+		//color: 0xa88770, // orig
 		rotationDegrees: 0,
 		rotationOffset: - 90,
 		model: phobosModel,
@@ -1374,6 +1379,8 @@ const textures = {
 	},
 	'Deimos': {
 		path: 'images/usgs/deimoscyl2a.jpg', // USGS
+		//color: 0x928272, // orig
+		color: 0xcba37a,
 		rotationDegrees: 0,
 		rotationOffset: - 90,
 		model: deimosModel,
@@ -1432,7 +1439,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Thebe': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/grey.jpg',
+		color: 0xfdfffd,
 		model: thebeModel,
 		rotationDegrees: 0,
 		rotationOffset: 0,
@@ -1495,6 +1503,7 @@ const textures = {
 	},
 	'Mimas': {
 		path: 'images/usgs/mimascyl1.jpg', // USGS
+		color: 0xa7a3a1,
 		//bump: 'images/jonsson/mimas_bump.jpg',
 		//rotationOffset: 180,
 		//path: 'images/usgs/16124_PIA18437-mimas.jpg', // USGS
@@ -1505,7 +1514,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	// 'Methone': {
-	// 	path: 'images/usgs/grey.jpg',
+	// 	path: 'images/grey.jpg',
 	// 	rotationDegrees: 0,
 	// 	shadowingPlanets: [ 'Saturn' ],
 	// 	shinebackPlanet: 'Saturn',
@@ -1513,7 +1522,7 @@ const textures = {
 	// 	//albedoAdj: 0.3,
 	// },
 	// 'Anthe': {
-	// 	path: 'images/usgs/grey.jpg',
+	// 	path: 'images/grey.jpg',
 	// 	rotationDegrees: 0,
 	// 	shadowingPlanets: [ 'Saturn' ],
 	// 	shinebackPlanet: 'Saturn',
@@ -1521,7 +1530,8 @@ const textures = {
 	// 	//albedoAdj: 0.3,
 	// },
 	'Pallene': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/white.jpg',
+		color: 0xc5bfbb,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1529,7 +1539,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Atlas': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/white.jpg',
+		color: 0xd2cabf,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1537,7 +1548,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Daphnis': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/white.jpg',
+		color: 0xecf1ea,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1545,7 +1557,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Pan': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/white.jpg',
+		color: 0xd7d5da,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
@@ -1554,6 +1567,7 @@ const textures = {
 	},
 	'Prometheus': {
 		path: 'images/usgs/prometh2a.jpg',
+		color: 0x979177,
 		model: prometheusModel,
 		rotationOffset: 0,
 		rotationDegrees: 0,
@@ -1564,6 +1578,7 @@ const textures = {
 	},
 	'Pandora': {
 		path: 'images/usgs/Pandora-PIA07632-color.jpg',
+		//color: 0xa5a299,
 		model: pandoraModel,
 		rotationOffset: 0,
 		rotationDegrees: - 90,
@@ -1574,6 +1589,7 @@ const textures = {
 	},
 	'Janus': {
 		path: 'images/usgs/janus.jpg',
+		//color: 0xafa38f,
 		model: janusModel,
 		rotationOffset: 0,
 		rotationDegrees: 0,
@@ -1583,7 +1599,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Epimetheus': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/white.jpg',
+		color: 0x827d70,
 		model: epimetheusModel,
 		rotationOffset: 0,
 		rotationDegrees: 0,
@@ -1594,6 +1611,8 @@ const textures = {
 	},
 	'Miranda': {
 		path: 'images/usgs/mirandacyl1a.jpg', // USGS
+		//color: 0xdecacb, // from image
+		color: 0xe8bfc1, // higher saturation
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1602,6 +1621,8 @@ const textures = {
 	},
 	'Ariel': {
 		path: 'images/usgs/arielcyl1a.jpg', // USGS
+		//color: 0x99877d,  // from photo
+		color: 0xda9f80, // higher sat and luma
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1610,6 +1631,7 @@ const textures = {
 	},
 	'Umbriel': {
 		path: 'images/usgs/umbrielcyl1a.jpg', // USGS
+		color: 0xefefff,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1618,6 +1640,7 @@ const textures = {
 	},
 	'Titania': {
 		path: 'images/usgs/titaniacyl1a.jpg', // USGS
+		color: 0xbbafa1,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1626,6 +1649,9 @@ const textures = {
 	},
 	'Oberon': {
 		path: 'images/usgs/oberoncyl1a.jpg', // USGS
+		//color: 0xcdc0ba,
+		//color: 0xdcd3cf,
+		color: 0xb7a39a,
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1633,7 +1659,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Cordelia': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/grey.jpg',
+		color: 0xfaffff,
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1641,7 +1668,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Ophelia': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/grey.jpg',
+		color: 0xfffffa,
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
@@ -1649,12 +1677,14 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Margaret': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/grey.jpg',
+		color: 0xfcffff,
 		rotationDegrees: 180,
 		//albedoAdj: 0.3,
 	},
 	'Triton': {
 		path: 'images/usgs/tritoncyl1b.jpg', // NASA/USGS
+		//color: 0x76685f,
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
@@ -1672,7 +1702,8 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Larissa': {
-		path: 'images/usgs/grey.jpg',
+		path: 'images/grey.jpg',
+		color: 0xfffaff,
 		model: larissaModel,
 		rotationOffset: 0,
 		rotationDegrees: 0,

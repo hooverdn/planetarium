@@ -163,7 +163,7 @@ function init2( window ) {
 
 	group.add( solarSystem );
 
-	// Create a render and set the size.
+	// Create a renderer and set the size.
 	// Use logarithmic depth buffer to fix problem of lines in
 	// front of stars or sun.
 
