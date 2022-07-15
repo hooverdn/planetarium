@@ -175,7 +175,8 @@ class Chord {
 	setChord( frequency, toneGain, /* noiseGain, */ after ) {
 
 		//console.log( 'setChord', frequencies, gains );
-		this._tone.setFrequency( this.roundPitch( frequency ), after );
+		if ( frequency )
+			this._tone.setFrequency( this.roundPitch( frequency ), after );
 		this._tone.setEnergy( toneGain, after );
 		//this._noise.setGain( noiseGain, after );
 		//this._noise.setEnergy( noiseGain, after );
@@ -234,7 +235,7 @@ class Chord {
 	setFromRGB( rr, gg, bb, after, gain ) {
 
 		//console.log( rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
-		if ( gain ) {
+		if ( gain && ( rr || gg || bb ) ) {
 
 			// Possible way to lend some tone color to grey moons.
 			// const idx = Math.floor( 3 * Math.random() );
@@ -263,7 +264,7 @@ class Chord {
 			//console.log( 'new', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 
 			// Rollup problem if we just put RHSs into an array.
-			let f1 = this._refTone * Math.pow( 2, this._octaves * hsl.hue / 360 );
+			const f1 = this._refTone * Math.pow( 2, this._octaves * hsl.hue / 360 );
 
 			console.log( 'setFromRGB', rr, gg, bb, hsl.hue ); //, hsl.sat, hsl.lum, f1 );
 
@@ -283,7 +284,7 @@ class Chord {
 
 		} else {
 
-			this.setChord( C, 0, 0, after );
+			this.setChord( undefined, 0, 0, after );
 
 		}
 
@@ -335,8 +336,6 @@ class Chord {
 
 		let steps = Math.round( Math.log2( pitch / notes[ 0 ] ) * 12 );
 		//return this._refTone *
-		console.log( '12-tone', pitch, notes[ ( steps + 120 ) % 12 ] *
-					 Math.pow( 2, Math.floor( steps / 12 ) ) );
 		return notes[ ( steps + 120 ) % 12 ] *
 			Math.pow( 2, Math.floor( steps / 12 ) );
 
@@ -355,7 +354,6 @@ class Chord {
 
 		}
 
-		console.log( 'diatonic', pitch, Math.pow( 2, octaves + mod / 7 ) * this._refTone );
 		return Math.pow( 2, octaves ) * diatonic[ mod ] * this._refTone;
 
 	}
@@ -372,7 +370,6 @@ class Chord {
 
 		}
 
-		console.log( 'pentatonic', pitch, Math.pow( 2, octaves + mod / 7 ) * this._refTone );
 		return Math.pow( 2, octaves ) * pentatonic[ mod ] * this._refTone;
 
 	}
