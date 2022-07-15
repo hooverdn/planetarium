@@ -56,12 +56,12 @@ import {
 
 const planetAudio = {
 	Mercury: {
-		octaves: 5,
+		octaves: 10,
 		refTone: E,
 		tones: '1',
 	},
 	Venus: {
-		octaves: 5,
+		octaves: 10,
 		refTone: C,
 		tones: '1',
 	},
@@ -70,35 +70,43 @@ const planetAudio = {
 	},
 	Mars: {
 		octaves: 1,
-		refTone: E,
-		hueOffset: 125,
-		waveType: 'triangle',
-		oscCt: '3',
+		refTone: C,
+		hueOffset: 130,
+		//waveType: 'triangle',
+		oscCt: '2',
 		cents: '1',
-		tones: '-7',
+		tones: '1',
 	},
 	Jupiter: {
-		refTone: C,
-		octaves: 2.5,
+		refTone: E / 2,
+		octaves: 5,
 		tones: '1',
 	},
 	Amalthea: {
 		refTone: F,
 	},
-	Callisto: {
-		octaves: 3,
-		refTone: Ab,
-		tones: '1',
-	},
-	Ganymede: {
-		octaves: 3,
-		refTone: Ab,
-		tones: '1',
-	},
 	Io: {
 		//octaves: 3,
 		refTone: E,
-		tones: '1',
+		tones: '0',
+	},
+	Europa: {
+		octaves: 10,
+		hueOffset: - 30,
+		refTone: C,
+		tones: '-5',
+	},
+	Ganymede: {
+		octaves: 10,
+		refTone: Ab,
+		hueOffset: - 7,
+		tones: '-7',
+	},
+	Callisto: {
+		octaves: 10,
+		refTone: Ab,
+		hueOffset: - 15,
+		tones: '-5',
 	},
 	Saturn: {
 		octaves: 5,
@@ -137,11 +145,21 @@ const planetAudio = {
 	Titan: {
 		refTone: C,
 	},
+	Uranus: {
+		hueOffset: - 75,
+		octaves: 5,
+		refTone: G / 2,
+		tones: '- 5',
+	},
 	Miranda: {
 		hueOffset: 30,
 	},
 	Neptune: {
-		refTone: E / 2,
+		hueOffset: - 215,
+		octaves: 10,
+		refTone: G / 2,
+		tones: '1',
+		//refTone: E / 2,
 	},
 	Triton: {
 		hueOffset: - 100,
