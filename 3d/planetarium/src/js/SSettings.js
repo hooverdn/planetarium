@@ -545,44 +545,6 @@ var defaultSettings = {
 		starOscCt: '2',
 		starCents: '1',
 		starTones: '0',
-		Earth: {
-			tones: '-7',
-		},
-		Mars: {
-			octaves: 1,
-			refTone: E,
-			hueOffset: 125,
-			waveType: 'triangle',
-			oscCt: '3',
-			cents: '1',
-			tones: '-7',
-		},
-		Jupiter: {
-			refTone: C,
-			octaves: 2.5,
-			tones: '1',
-		},
-		Amalthea: {
-			refTone: F,
-		},
-		Callisto: {
-			octaves: 3,
-			refTone: Ab,
-			tones: '1',
-		},
-		Ganymede: {
-			octaves: 3,
-			refTone: Ab,
-			tones: '1',
-		},
-		Io: {
-			//octaves: 3,
-			refTone: E,
-			tones: '1',
-		},
-		Miranda: {
-			hueOffset: 30,
-		},
 	},
 
 };

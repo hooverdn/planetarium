@@ -23,6 +23,7 @@
  */
 
 import { ssettings } from './SSettings.js';
+import planetAudio from './PlanetAudio.js';
 
 import Tone, {
 	audioCtx,
@@ -116,10 +117,10 @@ class Chord {
 
 		if ( newPlanet ) {
 
-			let settings = ssettings.get( 'audio', this._planet.name );
-			console.log( settings );
+			let settings = planetAudio[ this._planet.name ];
 
 			this._hueOffset = settings?.hueOffset || 0;
+			this._invertHue = settings?.invertHue;
 			this._refTone = settings?.refTone || Ab;
 			this._octaves = settings?.octaves || octaves;
 			this._tone.setWaveType( settings?.waveType ||
@@ -135,6 +136,7 @@ class Chord {
 
 			// In case of rings
 			this._hueOffset = 0;
+			this._invertHue = false;
 			this._refTone = Ab;
 			this._octaves = octaves;
 			this._tone.setWaveType( ssettings.get( 'audio', 'planetWaveType' ) );
@@ -255,14 +257,15 @@ class Chord {
 			//if ( hsl.hue > 220 )
 			//	console.log( 'old', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 			//hsl.hue += 80;
-			hsl.hue += this._hueOffset; //125;
+			hsl.hue += this._hueOffset + 360; //125;
 			hsl.hue %= 360;
+			if ( this._invertHue ) hsl.hue = 360 - hsl.hue;
 			//console.log( 'new', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 
 			// Rollup problem if we just put RHSs into an array.
 			let f1 = this._refTone * Math.pow( 2, this._octaves * hsl.hue / 360 );
 
-			console.log( 'setFromRGB', rr, gg, bb, hsl.hue, hsl.sat, hsl.lum, f1 );
+			console.log( 'setFromRGB', rr, gg, bb, hsl.hue ); //, hsl.sat, hsl.lum, f1 );
 
 			// Do we want total energy related to luminance?
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
@@ -307,7 +310,6 @@ class Chord {
 
 	roundPitch( pitch ) {
 
-		console.log( 'roundPitch', this._tones, pitch );
 		switch ( this._tones ) {
 
 		case '0':

@@ -1347,6 +1347,7 @@ const textures = {
 		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
+			color: 0xfbfbff,
 			fwdScatterMap: 'images/uranusringcolour1.jpg',
 			alphaMap: 'images/uranus-rings-fwd.png',
 			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
@@ -1703,7 +1704,7 @@ const textures = {
 	},
 	'Larissa': {
 		path: 'images/grey.jpg',
-		color: 0xfffaff,
+		color: 0xfff7ff,
 		model: larissaModel,
 		rotationOffset: 0,
 		rotationDegrees: 0,
