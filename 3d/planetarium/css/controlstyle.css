@@ -187,6 +187,10 @@ input[type=button]:active {
     border-radius: 5px;
 }
 
+.moonItem {
+    color: hsl(75, 100%, 50%);
+}
+
 .cpselect-square {
     margin: 2px 0 2px 0;
     border: none;

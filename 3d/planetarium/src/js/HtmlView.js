@@ -44,6 +44,7 @@ const blanks = [ '', '\u00a0', '\u00a0\u00a0', '\u00a0\u00a0\u00a0', '\u00a0\u00
 // Table of visibility of moons.  Planets not in the table are always
 // visible and listed in drop menus.
 const planetVisibilityMap = {
+	barycenter: false,
 	'earth-moon': false,
 	earth_l2: false,
 	moon: false,
@@ -665,7 +666,7 @@ class HtmlView {
 			planetVisibilityMap[ name ] =
 				! API.isMoon( name ) ||
 				API.sameSystem( name, homePlanet ) ||
-				API.isPlanetVisible( name2, zoom );
+				( name !== 'barycenter' && API.isPlanetVisible( name2, zoom ) );
 
 		}
 

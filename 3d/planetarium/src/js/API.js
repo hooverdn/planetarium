@@ -576,11 +576,12 @@ class API {
 
 		let earthSystem = [ 'earth', 'moon', 'earth-moon', 'earth_l2' ];
 		if ( planet1 !== planet2 &&
-			 earthSystem.includes( planet1 ) && earthSystem.includes( planet2 ) ) {
-
+			 earthSystem.includes( planet1 ) && earthSystem.includes( planet2 ) )
 			return true;
 
-		}
+		if ( ( planet1 === 'sun' && planet2 === 'barycenter' ) ||
+			 ( planet2 === 'sun' && planet1 === 'barycenter' ) )
+			return true;
 
 		planet1 = planets[ planet1 ] || moons[ planet1 ];
 		planet2 = planets[ planet2 ] || moons[ planet2 ];
@@ -594,7 +595,7 @@ class API {
 
 	static isMoon( planetName ) {
 
-		return planetName === 'moon' || planetName === 'earth-moon' || planetName === 'earth_l2' ||
+		return planetName === 'barycenter' || planetName === 'moon' || planetName === 'earth-moon' || planetName === 'earth_l2' ||
 			moons[ planetName ];
 
 	}
