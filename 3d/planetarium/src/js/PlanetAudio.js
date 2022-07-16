@@ -68,6 +68,12 @@ const planetAudio = {
 	Earth: {
 		tones: '-7',
 	},
+	Moon: {
+		octaves: 10,
+		refTone: C,
+		hueOffset: - 25,
+		tones: '-5',
+	},
 	Mars: {
 		octaves: 1,
 		refTone: C,
@@ -77,13 +83,25 @@ const planetAudio = {
 		cents: '1',
 		tones: '1',
 	},
+	Phobos: {
+		jiggle: true,
+	},
+	Deimos: {
+		jiggle: true,
+	},
 	Jupiter: {
 		refTone: E / 2,
 		octaves: 5,
 		tones: '1',
 	},
+	Thebe: {
+		jiggle: true,
+		tones: '-5',
+	},
 	Amalthea: {
+		jiggle: true,
 		refTone: F,
+		tones: '-5',
 	},
 	Io: {
 		//octaves: 3,
@@ -114,20 +132,47 @@ const planetAudio = {
 		tones: '1',
 	},
 	Pan: {
+		jiggle: true,
 		tones: '1',
 	},
 	Daphnis: {
+		jiggle: true,
+		tones: '1',
+	},
+	Atlas: {
+		jiggle: true,
+		tones: '1',
+	},
+	Prometheus: {
+		refTone: C,
+		jiggle: true,
+		tones: '1',
+	},
+	Pandora: {
+		refTone: D,
+		jiggle: true,
 		tones: '1',
 	},
 	Janus: {
 		refTone: E,
+		jiggle: true,
+		tones: '1',
 	},
-	Pandora: {
-		refTone: E,
+	Epimetheus: {
+		jiggle: true,
+		tones: '1',
 	},
-	//Pallene: {
-	//	tones: '1',
-	//},
+	Mimas: {
+		hueOffset: 40,
+		jiggle: true,
+		tones: '1',
+	},
+	Pallene: {
+		refTone: C,
+		hueOffset: 25,
+		jiggle: true,
+		tones: '-5',
+	},
 	Enceladus: {
 		refTone: Gf / 2,
 		hueOffset: 240,
@@ -143,7 +188,9 @@ const planetAudio = {
 		tones: '-7',
 	},
 	Titan: {
+		jiggle: true,
 		refTone: C,
+		tones: '1',
 	},
 	Uranus: {
 		hueOffset: - 75,
@@ -151,8 +198,45 @@ const planetAudio = {
 		refTone: G / 2,
 		tones: '- 5',
 	},
+	Cordelia: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
+	Ophelia: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
 	Miranda: {
+		jiggle: true,
 		hueOffset: 30,
+	},
+	Ariel: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
+	Umbriel: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
+	Titania: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
+	Oberon: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+		hueOffset: 30,
+	},
+	Margaret: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
 	},
 	Neptune: {
 		hueOffset: - 215,
@@ -160,6 +244,16 @@ const planetAudio = {
 		refTone: G / 2,
 		tones: '1',
 		//refTone: E / 2,
+	},
+	Larissa: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
+	},
+	Proteus: {
+		jiggle: true,
+		refTone: C,
+		tones: '1',
 	},
 	Triton: {
 		hueOffset: - 100,

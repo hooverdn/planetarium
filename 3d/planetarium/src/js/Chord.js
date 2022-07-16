@@ -119,6 +119,7 @@ class Chord {
 
 			let settings = planetAudio[ this._planet.name ];
 
+			this._jiggle = settings?.jiggle;
 			this._hueOffset = settings?.hueOffset || 0;
 			this._invertHue = settings?.invertHue;
 			this._refTone = settings?.refTone || Ab;
@@ -237,20 +238,24 @@ class Chord {
 		//console.log( rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 		if ( gain && ( rr || gg || bb ) ) {
 
-			// Possible way to lend some tone color to grey moons.
-			// const idx = Math.floor( 3 * Math.random() );
+			if ( this._jiggle ) {
 
-			// switch ( idx ) {
+				// Possible way to lend some tone variety to monochrome moons.
+				const idx = Math.floor( 3 * Math.random() );
 
-			// case 0: rr *= 0.99; break;
+				switch ( idx ) {
 
-			// case 1: gg *= 0.99; break;
+				case 0: rr *= 0.98; break;
 
-			// case 2: bb *= 0.99; break;
+				case 1: gg *= 0.98; break;
 
-			// default: break;
+				case 2: bb *= 0.98; break;
 
-			// }
+				default: break;
+
+				}
+
+			}
 
 			// HSL seems better than HSV for transition to darkness.
 			// Otherwise pretty similar.  Hard to distinguish from HSI.
