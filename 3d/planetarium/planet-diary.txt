@@ -18096,3 +18096,107 @@ Rotate hue a bit to avoid high pitches on Mars?  some colors are very slightly l
 Should we try 3 oscillators with 2 cents then 1?  To break up beating.
 
 Should I have a separate set of settings for each planet, just as I do for paintings?
+
+
+July 9/22
+
+Sound is too monotonous.  Can it be made more interesting?
+
+If we adjust sound per planet, what do we need to set?
+- "Low" hue
+- And corres reftone.
+  - or are we just deciding where the jump should be?
+- octaves
+
+
+July 10/22
+
+Things to try:
+Variable detune between oscillators.
+Different wave types for different oscillators, with and without detune.
+Shift from one wave type to another.
+
+Is there a way to make the sound more varied, make it evolve over time?
+
+July 11/22
+
+Should volume go down faster with fall in luma, e.g. quadratically?
+
+Should eclipsing be done as if shadowing moon is unmagnified?
+
+Increasing width of CP throws off mouse for sound.  How to fix? (Other than
+just avoiding width change?)
+
+It would be nice if each moon/planet had a distinctive pitch,
+especially if nondescript.
+- Reftone and base hue should be enough for that.  Maybe also wave type.
+
+Mimas optical illusion that its crater changes from in to out.
+Way to fix?  need to model depth?
+
+Why do stars sound sweet and planets harsh?  Just the noise?  Without
+the noise, many planets make little sound.
+
+Smoother for jaunt should depend on distance, so length of time on
+"slow" doesn't depend on how long it will take to get there.
+
+Give gray planets a little color.
+
+Want Mercury, Venus, Saturn to have distinct sounds.
+
+
+July 12/22
+
+Give "color" to grey by randomly, slightly, varying color.
+- problem: stepping over the line red <=> blue.  We want gentle modulations, not jumps.
+  On RGB grey, all color changes are a big jump in hue.
+Base reftone on size of planet? (bigger => lower)
+
+Need "set ring" for ring chord, and maybe settings for rings.
+
+
+July 13/22
+
+Some objects change orientation on reload.  Moons?  We seem to move around them.
+Big change in long. when floating.  Change of about - 15d for Enceladus and Thebe, more like 3 for Callisto, 6 for Io.
+
+
+July 14/22
+
+For uni-tone moons, can we break up the sound?
+
+Planet audio data into code, own file, instead of ssettings.
+
+Try rounding for windy-whiney sound.
+Vary reftones to get variety between planets, a nice tone range on a planet.
+Saturn moons rise a semitone each.
+
+What if we also quantized gain?
+
+Can we limit sound on "very bright"?  (Titan)
+Can we make Rothko-esque single-color textures?
+
+
+July 15/22
+
+Annotations for rings.
+Sound for dust rings?
+
+Could we make intersection with a ring just make sound for the ring,
+with color at that point?
+Then we could separately make sound for anything behind.
+Not change tone on RGB 0,0,0 - just let gain fade. x
+
+We seem to need white.jpg to get sound.
+
+Use targetAtTime for frequency.
+- Already doing that.
+
+Why are we getting noise?
+
+
+July 16/22
+
+Ring settings?
+More work on monochrome moons?
+
