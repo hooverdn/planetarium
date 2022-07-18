@@ -330,7 +330,12 @@ class Viewer {
 			 ( oldHomePlanet.parentPlanet &&
 			   ( oldHomePlanet.parentPlanet === destPlanet.parentPlanet ) ) ) {
 
-			return 0.1;
+			if ( destPlanet === moons.iapetus || oldHomePlanet === moons.iapetus )
+				return 0.5;
+			else if ( destPlanet === moons.margaret || oldHomePlanet === moons.margaret )
+				return 1.0;
+			else
+				return 0.1;
 
 		}
 
@@ -634,7 +639,7 @@ class Viewer {
 				jauntSpeed * clockRate;
 			lastMillis = now;
 
-			if ( elapsed < standardMillis ) {
+			if ( elapsed < standardMillis && this.altitude >= 1.0001 ) {
 
 				curCameraWPos.lerpVectors(
 					oldCameraWPos, newCameraWPos, smoother( elapsed / standardMillis ) );
