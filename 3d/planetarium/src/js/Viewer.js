@@ -258,6 +258,10 @@ class Viewer {
 		DecoratedPlanet.homePlanet.group.add( this.cameraGroup );
 
 		// set lat long
+
+		// Needed for synchronous moons.
+		DecoratedPlanet.homePlanet.updatePositionAndRotation( undefined, 0 );
+
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		const floating = ssettings.get( 'location', 'floating' );
@@ -266,6 +270,7 @@ class Viewer {
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 
 		this.setCameraPosition();
+		DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		// set elev and rotation
 		const tracking = ssettings.get( 'view', 'tracking' );
@@ -622,8 +627,8 @@ class Viewer {
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
 			let clockRate =
-				ssettings.get( 'time', 'stopped' ) ? 0 :
-					Math.max( 0, ssettings.get( 'time', 'rate' ) );
+				ssettings.get( 'time', 'stopped' ) ? 1 :
+					Math.max( 1, ssettings.get( 'time', 'rate' ) );
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) *
 				jauntSpeed * clockRate;
