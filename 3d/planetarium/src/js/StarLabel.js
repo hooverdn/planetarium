@@ -498,7 +498,7 @@ class StarLabel {
 			// long short name
 			this.labelMesh.up.copy( this._orthogVtr );
 
-			if ( this._orthogVtr.dot( up ) < 0 ) {
+			if ( this._orthogVtr.dot( up ) < - 0.1 ) {
 
 				this.labelMesh.up.multiplyScalar( - 1 );
 
