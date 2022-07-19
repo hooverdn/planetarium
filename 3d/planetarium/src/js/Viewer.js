@@ -496,6 +496,9 @@ class Viewer {
 			this.altitude / altFactor,
 			this.altitude * altFactor );
 
+		//newHomePlanet.updatePositionAndRotation( undefined, 0 );
+		newHomePlanet.getWorldPosition( wPosNew );
+
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
 
@@ -584,6 +587,9 @@ class Viewer {
 			newAltitude,
 			this.altitude / altFactor,
 			this.altitude * altFactor );
+
+		//newHomePlanet.updatePositionAndRotation( undefined, 0 );
+		newHomePlanet.getWorldPosition( wPosNew );
 
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
