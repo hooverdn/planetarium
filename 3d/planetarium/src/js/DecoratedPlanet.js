@@ -442,7 +442,7 @@ class DecoratedPlanet {
 			let moons = this.moons;
 			for ( let moonName in moons ) {
 
-				moons[ moonName ].updatePositionAndRotation( unixtime );
+				moons[ moonName ].updatePositionAndRotation( unixtime, distance );
 
 			}
 
