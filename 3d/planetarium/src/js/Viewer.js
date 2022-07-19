@@ -421,7 +421,7 @@ class Viewer {
 		DecoratedPlanet.homePlanet = newHomePlanet;
 
 		newHomePlanet.group.add( this.cameraGroup );
-		newHomePlanet.updatePositionAndRotation();
+		newHomePlanet.updatePositionAndRotation(); // undefined, 0 );
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
@@ -463,6 +463,8 @@ class Viewer {
 		}
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+		//DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		if ( tracking === 'none' ) this.setTracking( 'none' );
 
@@ -569,7 +571,9 @@ class Viewer {
 		let newRadius = newHomePlanet.radius;
 		const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
 
+		oldHomePlanet.updatePositionAndRotation( undefined, 0 );
 		oldHomePlanet.getWorldPosition( wPosOld );
+		oldHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 
 		oldCameraWPos.copy( this.cameraWorldPosition );
 
@@ -597,11 +601,13 @@ class Viewer {
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
 
+		//newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+
 		const standardMillis = 500000 * newCameraWPos.distanceTo( oldCameraWPos ) / unit;
 		let elapsed = 0;
 
 		curCameraWPos.copy( oldCameraWPos );
-		newHomePlanet.updatePositionAndRotation( undefined, curCameraWPos.distanceTo( wPosNew ) );
+		newHomePlanet.updatePositionAndRotation( undefined, 0 ); //curCameraWPos.distanceTo( wPosNew ) );
 
 		this.setLatLongAltFromWorldPosition( curCameraWPos );
 		this.setCameraPosition();
@@ -657,7 +663,7 @@ class Viewer {
 
 			}
 
-			newHomePlanet.updatePositionAndRotation( undefined, curCameraWPos.distanceTo( wPosNew ) );
+			newHomePlanet.updatePositionAndRotation( undefined, 0 ); //curCameraWPos.distanceTo( wPosNew ) );
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
@@ -665,12 +671,20 @@ class Viewer {
 			// Stops jumps of things near start planet, if jaunt is far.
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
+			this.setLatLongAltFromWorldPosition( curCameraWPos );
+			this.setCameraPosition();
+			this.camera.updateWorldMatrix( true );
+
 			// Recompute newCameraWPos because home planet will
 			// have moved during jaunt.
 			newHomePlanet.getWorldPosition( wPosNew );
 			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
 				.multiplyScalar( newAltitude * newRadius )
 				.add( wPosNew );
+
+			newHomePlanet.updatePositionAndRotation(
+				undefined,
+				curCameraWPos.distanceTo( wPosNew ) );
 
 		}, 10 );
 
@@ -838,6 +852,8 @@ class Viewer {
 
 		if ( ! DecoratedPlanet.homePlanet ) return;
 
+		//DecoratedPlanet.homePlanet.updatePositionAndRotation( undefined, 0 );
+
 		let oldRotation = this.homePlanetRotation;
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
@@ -879,6 +895,8 @@ class Viewer {
 			}
 
 		}
+
+		//DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 	}
 
