@@ -149,6 +149,11 @@ let pixels = new Uint8Array( 4 );
 
 function init2( window ) {
 
+	// Make sure free mode is disabled.
+	ssettings.set( 'location', 'floatModeCt', 2 );
+	if ( ssettings.get( 'location', 'floating' ) >= 2 )
+		ssettings.set( 'location', 'floating', 1 );
+
 	API.initTime();
 	let raycaster = new Raycaster();
 	let mouse = new Vector2();
