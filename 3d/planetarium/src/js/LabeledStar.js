@@ -28,7 +28,7 @@ import {
 	Plane,
 	Vector3,
 } from '../../js/three.js/three.module.js';
-import { constellations, allStars as allStarData } from './datalib.js';
+import { constellations, allStars } from './datalib.js';
 import { ssettings, } from './SSettings.js';
 import StarData from './StarData.js';
 import { distance } from './Star.js';
@@ -42,7 +42,6 @@ const v3tmp = new Vector3();
 const frustum = new Frustum();
 const defaultStarRadius = 0.6;
 
-const allStars = [];
 
 class LabeledStar extends DecoratedStar {
 
@@ -156,6 +155,8 @@ class LabeledStar extends DecoratedStar {
 		let up = new Vector3();
 		let cameraWPos = new Vector3();
 
+		let starCt = 0;
+
 		function init100( start ) {
 
 			if ( camera ) {
@@ -173,12 +174,22 @@ class LabeledStar extends DecoratedStar {
 			}
 
 			// When generating constellations, we need to init all the stars before returning.
-			let end = initAll ? allStarData.length : Math.min( allStarData.length, start + 100 );
+			let end = initAll ? allStars.length : Math.min( allStars.length, start + 100 );
 			for ( let idx = start; idx < end; idx ++ ) {
 
-				let starData = allStarData[ idx ];
-				if ( starData[ StarData.b_v ] === undefined )
-					continue;
+				let starData = allStars[ idx ];
+				if ( starData[ StarData.b_v ] === undefined ) {
+
+					starData[ StarData.b_v ] = StarData.getBVUsingType( starData[ StarData.hr ] );
+
+					if ( starData[ StarData.b_v ] === undefined ) {
+
+						console.log( starData[ StarData.hr ] );
+						continue;
+
+					}
+
+				}
 
 				let star = new LabeledStar(
 					starData,
@@ -189,7 +200,7 @@ class LabeledStar extends DecoratedStar {
 				);
 				//star.stardata = allStars[ idx ];
 				//star.index = idx;
-				allStars.push( star );
+				allStars[ starCt ++ ] = star;
 
 				//if ( star.getBrightness() >= .01 ) {
 
@@ -212,10 +223,14 @@ class LabeledStar extends DecoratedStar {
 
 			}
 
-			if ( end < allStarData.length ) {
+			if ( end < allStars.length ) {
 
 				if ( render ) render();
 				setTimeout( () => init100( end ), 100 );
+
+			} else {
+
+				allStars.length = starCt;
 
 			}
 
