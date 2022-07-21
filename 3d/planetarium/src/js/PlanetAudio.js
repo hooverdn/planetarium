@@ -84,9 +84,13 @@ const planetAudio = {
 		tones: '1',
 	},
 	Phobos: {
+		octaves: 15,
+		hueOffset: - 12,
 		jiggle: true,
 	},
 	Deimos: {
+		octaves: 15,
+		hueOffset: - 20,
 		jiggle: true,
 	},
 	Jupiter: {
@@ -95,18 +99,20 @@ const planetAudio = {
 		tones: '1',
 	},
 	Thebe: {
+		octaves: 1,
 		jiggle: true,
-		tones: '-5',
+		tones: '-7',
 	},
 	Amalthea: {
+		octaves: 1,
 		jiggle: true,
 		refTone: F,
-		tones: '-5',
+		tones: '0',
 	},
 	Io: {
 		//octaves: 3,
 		refTone: E,
-		tones: '0',
+		tones: '-7',
 	},
 	Europa: {
 		octaves: 10,
@@ -149,27 +155,31 @@ const planetAudio = {
 		tones: '1',
 	},
 	Pandora: {
-		refTone: D,
-		jiggle: true,
-		tones: '1',
-	},
-	Janus: {
 		refTone: E,
 		jiggle: true,
 		tones: '1',
 	},
+	Janus: {
+		octaves: 6,
+		hueOffset: - 10,
+		refTone: F,
+		//jiggle: true,
+		tones: '-7',
+	},
 	Epimetheus: {
-		jiggle: true,
+		octaves: 5,
+		//jiggle: true,
 		tones: '1',
 	},
 	Mimas: {
+		octaves: 5,
 		hueOffset: 40,
-		jiggle: true,
-		tones: '1',
+		//jiggle: true,
+		tones: '-7',
 	},
 	Pallene: {
 		refTone: C,
-		hueOffset: 25,
+		hueOffset: 20,
 		jiggle: true,
 		tones: '-5',
 	},
@@ -182,15 +192,21 @@ const planetAudio = {
 	Tethys: {
 		refTone: E / 2,
 		hueOffset: - 75,
-		tones: '1',
+		tones: '-71',
 	},
 	Rhea: {
 		tones: '-7',
 	},
 	Titan: {
+		octaves: 8,
 		jiggle: true,
-		refTone: C,
+		refTone: Ab,
 		tones: '1',
+	},
+	Iapetus: {
+		octaves: 5,
+		hueOffset: 25,
+		tones: 1,
 	},
 	Uranus: {
 		hueOffset: - 75,
@@ -199,11 +215,13 @@ const planetAudio = {
 		tones: '- 5',
 	},
 	Cordelia: {
+		octaves: 5,
 		jiggle: true,
 		refTone: C,
 		tones: '1',
 	},
 	Ophelia: {
+		octaves: 0.5,
 		jiggle: true,
 		refTone: C,
 		tones: '1',
@@ -213,13 +231,14 @@ const planetAudio = {
 		hueOffset: 30,
 	},
 	Ariel: {
+		octaves: 5,
 		jiggle: true,
-		refTone: C,
+		refTone: Ab,
 		tones: '1',
 	},
 	Umbriel: {
 		jiggle: true,
-		refTone: C,
+		refTone: E / 2,
 		tones: '1',
 	},
 	Titania: {
@@ -241,22 +260,27 @@ const planetAudio = {
 	Neptune: {
 		hueOffset: - 215,
 		octaves: 10,
-		refTone: G / 2,
+		refTone: Ab,
 		tones: '1',
 		//refTone: E / 2,
 	},
 	Larissa: {
+		octaves: 0.5,
 		jiggle: true,
 		refTone: C,
 		tones: '1',
 	},
 	Proteus: {
+		octaves: 5,
 		jiggle: true,
 		refTone: C,
 		tones: '1',
+		//waveType: 'triangle',
 	},
 	Triton: {
 		hueOffset: - 100,
+		waveType: 'square',
+		tones: 1,
 	},
 };
 
