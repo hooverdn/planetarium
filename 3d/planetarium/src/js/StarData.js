@@ -208,7 +208,6 @@ StarData.getBVUsingType = function ( hrn ) {
 	}
 
 	const starType = StarData.starTypes[ hrn ].substring( 0, 2 ) + 'V';
-	console.log( 'hrn', hrn, 'bv', starType, StarData.starTypeToBV[ starType ] );
 	return StarData.starTypeToBV[ starType ];
 
 };
