@@ -44,7 +44,7 @@ import Utils from './Utils.js';
 const wPos = new Vector3();
 const cameraDir = new Vector3();
 
-const homePlanetColor = 'hsl(240, 100%, 50%)';
+const homePlanetColor = 'hsl(240, 100%, 55%)';
 const homePlanetOppColor = 'hsl(240, 75%, 35%)';
 
 const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
