@@ -18200,3 +18200,82 @@ July 16/22
 Ring settings?
 More work on monochrome moons?
 
+Eliminate no-b_v stars without making another list.  (Does it matter?)
+Or should they all be just white?  (At least some are white dwarfs.)
+No, not all whice, but a B - V value can be estimated from star type.
+
+
+July 17/22
+
+Position of camera should be relative to current position of home
+planet, not light delayed position (?)
+- That would make a difference when far from home planet, e.g. free mode or jaunting.
+
+Refuse jaunt if clock is stopped or if jaunt would take too long given clock rate?
+- Only let clock rate increase jaunt speed, not decrease it. x
+
+
+July 19/22
+
+Stars with no B - V (HR numbers)
+
+
+HR#	  	   Type 	Expected B - V      
+4826
+4058
+1949
+8558
+2949
+5606
+545
+5477
+4374
+5977
+5505
+5894
+4969
+595
+717
+7054
+6407
+2784
+6484
+2092
+4062
+4800
+4502
+6034
+2358
+5514
+7641
+7544
+1683
+2632
+5818
+3686
+4407
+8435
+6750
+457
+6369
+8844
+2402
+2910
+1342
+4859
+6113
+2257
+6733
+8643
+1065
+1589
+2285
+5636
+6655
+
+
+July 20/22
+
+Are we reducing star BB with zoom?  Reduce by square of zoom or only by zoom?
+Will this through off min zooms for stars?
+So maybe not now.
