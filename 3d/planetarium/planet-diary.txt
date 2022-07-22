@@ -18279,3 +18279,30 @@ July 20/22
 Are we reducing star BB with zoom?  Reduce by square of zoom or only by zoom?
 Will this through off min zooms for stars?
 So maybe not now.
+
+
+July 21/22
+
+Adjust jiggle so its effect is independent of underlying color (probably saturation).
+
+Can we make jiggle a warble (bounded brownian, reflected at
+boundaries) so it doesn't sound like a buzzing insect?
+
+Why not just make *no* noise for uninteresting moons, and maybe some
+planets?
+Suspend sound when "doing" anything:
+- jaunting
+- dragging turning wheel on HP
+  - can this help reconcile touch?
+
+For more efficient search for stars near ray.
+- divide sphere into sections - 15d long and 10d lat except at poles,
+  where there will be one disk for each of lat > 80 and lat < - 80.
+- estimated max width based on BB and max radius to search base on max
+  radius and star halo + 1.
+- decide which sections to search based on 
+
+
+July 22/22
+
+Make move off sun sound more gradual.
