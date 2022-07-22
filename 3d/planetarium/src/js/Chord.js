@@ -59,7 +59,6 @@ import {
 	bluesMajor,
 	bluesMinor,
 } from './Music.js';
-//import Noise from './Noise.js';
 import Utils from './Utils.js';
 
 
@@ -91,17 +90,7 @@ class Chord {
 							   type, toneCt, cents );
 		this._tone.start();
 
-		//Noise.init();
-		//this._noise = new Noise( this.panner ? this.panner : audioContext.destination );
-		// this._noise =
-		// 	new ChordReal( this.panner ? this.panner : audioContext.destination,
-		// 				   [ refTone, refTone * C / Ab, refTone * sol, ] );
-		// refTone * ti, 2 * refTone * re ] );
-		// new Warble( Ab, 2, this.panner ? this.panner : audioContext.destination );
-		//this._noise.setFrequency( this._refTone * sol / 2 );
-		//this._noise.start();
-
-		this.gainBoost = 1;
+		this._gainBoost = 1;
 
 	}
 
@@ -120,6 +109,8 @@ class Chord {
 			let settings = planetAudio[ this._planet.name ];
 
 			this._jiggle = settings?.jiggle;
+			this._totalHueJiggle = 10 * ( 2 * Math.random() - 1 );
+			this._totalSatJiggle = ( 1 + 0.02 * ( 2 * Math.random() - 1 ) );
 			this._hueOffset = settings?.hueOffset || 0;
 			this._invertHue = settings?.invertHue;
 			this._refTone = settings?.refTone || Ab;
@@ -131,7 +122,8 @@ class Chord {
 			this._tone.setCents( settings?.cents ||
 								 ssettings.get( 'audio', 'planetCents' ) );
 			this.setTones( settings?.tones ||
-										ssettings.get( 'audio', 'planetTones' ) );
+						   ssettings.get( 'audio', 'planetTones' ) );
+			this._gainBoost = settings?.gainBoost || 1;
 
 		} else {
 
@@ -173,14 +165,11 @@ class Chord {
 
 	}
 
-	setChord( frequency, toneGain, /* noiseGain, */ after ) {
+	setChord( frequency, toneGain, after ) {
 
-		//console.log( 'setChord', frequencies, gains );
 		if ( frequency )
 			this._tone.setFrequency( this.roundPitch( frequency ), after );
 		this._tone.setEnergy( toneGain, after );
-		//this._noise.setGain( noiseGain, after );
-		//this._noise.setEnergy( noiseGain, after );
 
 	}
 
@@ -189,21 +178,19 @@ class Chord {
 		let active = false;
 		let len = this._tones.length;
 
-		return this._tone.isActive(); // || this._noise.isActive();
+		return this._tone.isActive();
 
 	}
 
 	setInactive( after ) {
 
 		this._tone.setInactive( after );
-		//this._noise.setInactive( after );
 
 	}
 
 	start( after ) {
 
 		this._tone.start( after );
-		//this._noise.start( after );
 
 		this._started = true;
 
@@ -212,7 +199,6 @@ class Chord {
 	stop( after ) {
 
 		this._tone.stop( after );
-		//this._noise.stop( after );
 
 		this._started = false;
 
@@ -223,7 +209,6 @@ class Chord {
 		if ( this._started ) this.stop();
 
 		this._tone.reset();
-		//this._noise.reset();
 
 	}
 
@@ -235,57 +220,46 @@ class Chord {
 
 	setFromRGB( rr, gg, bb, after, gain ) {
 
-		//console.log( rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 		if ( gain && ( rr || gg || bb ) ) {
-
-			if ( this._jiggle ) {
-
-				// Possible way to lend some tone variety to monochrome moons.
-				const idx = Math.floor( 3 * Math.random() );
-
-				switch ( idx ) {
-
-				case 0: rr *= 0.98; break;
-
-				case 1: gg *= 0.98; break;
-
-				case 2: bb *= 0.98; break;
-
-				default: break;
-
-				}
-
-			}
 
 			// HSL seems better than HSV for transition to darkness.
 			// Otherwise pretty similar.  Hard to distinguish from HSI.
 			hsl = Utils.floatRgbToHsl( rr, gg, bb, hsl );
-			//if ( hsl.hue > 220 )
-			//	console.log( 'old', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
-			//hsl.hue += 80;
+
+			if ( this._jiggle ) {
+
+				this._totalHueJiggle += ( 2 * Math.random() - 1 );
+				if ( this._totalHueJiggle > 10 ) {
+
+					this._totalHueJiggle = 20 - this._totalHueJiggle;
+
+				} else if ( this._totalHueJiggle < - 10 ) {
+
+					this._totalHueJiggle = - 20 - this._totalHueJiggle;
+
+				}
+
+				hsl.hue += this._jiggle * 10 * ( 2 * Math.random() - 1 );
+
+			}
+
 			hsl.hue += this._hueOffset + 360; //125;
 			hsl.hue %= 360;
 			if ( this._invertHue ) hsl.hue = 360 - hsl.hue;
-			//console.log( 'new', hsl.hue, rr.toFixed( 2 ), gg.toFixed( 2 ), bb.toFixed( 2 ), gain.toFixed( 2 ) );
 
 			// Rollup problem if we just put RHSs into an array.
 			const f1 = this._refTone * Math.pow( 2, this._octaves * hsl.hue / 360 );
-
-			console.log( 'setFromRGB', rr, gg, bb, hsl.hue ); //, hsl.sat, hsl.lum, f1 );
 
 			// Do we want total energy related to luminance?
 			// Do we need Sqrt for equal power split?  I think our gains are actually additive.
 			// WhiteChord sounds too loud with sqrt.
 			let g1 = Math.sqrt( hsl.sat ) * hsl.lum;
-			//let g2 = Math.pow( 1 - hsl.sat, 3 ) * hsl.lum * 0.6; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
-			//let g2 = 0;//Math.max( 0, 1 - 4 * hsl.sat ) * hsl.lum; //Math.max( hsl.lum - hsl.sat, 0.001 ) / 3;
 			g1 *= ( this._refTone / f1 );
 
 			let ff = gain * 2; // / ( g1 + g2 );
-			g1 *= ff * this.gainBoost;
-			//g2 *= ff * this.gainBoost;
+			g1 *= ff * this._gainBoost;
 
-			this.setChord( f1, g1, /* g2, */ after );
+			this.setChord( f1, g1, after );
 
 		} else {
 
@@ -306,7 +280,6 @@ class Chord {
 
 	}
 
-	// If we use this, "StarChord" should have no white noise.
 	setFromBV( b_v, brightness, after, gain ) {
 
 		let freq = Chord.bvToTone( b_v );
