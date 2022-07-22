@@ -252,7 +252,7 @@ class Tone {
 
 		}
 
-		if ( after === 0 || ! this.isActive() ) {
+		if ( after === 0 ) {
 
 			//console.log( this._toneIdx, 'gain after', 0, this._gain, gain );
 			this._gainNode.gain.value = gain;
