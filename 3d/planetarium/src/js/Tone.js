@@ -240,6 +240,8 @@ class Tone {
 
 	_setGain( gain, after ) {
 
+		gain = Math.min( gain, 1 );
+
 		// If gain last set and current actual gain are the same as new gain,
 		// then we shouldn't have to do anything.
 		if ( this._gain === gain ) {
