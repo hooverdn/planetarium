@@ -604,6 +604,7 @@ class DecoratedPlanet {
 			material = new MeshBasicMaterial( {
 				side: FrontSide,
 				color: sunColor,
+				dithering: true,
 			} );
 
 			this.mesh = new Mesh( planetGeom, material );

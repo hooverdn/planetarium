@@ -169,7 +169,7 @@ class Chord {
 
 		if ( frequency )
 			this._tone.setFrequency( this.roundPitch( frequency ), after );
-		this._tone.setEnergy( toneGain, after );
+		this._tone.setEnergy( toneGain, 2 * after );
 
 	}
 

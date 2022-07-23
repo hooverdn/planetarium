@@ -720,7 +720,7 @@ function init2( window ) {
 
 					chordSets.ringChord.setFromRGB(
 						pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255,
-						0.05, 1 );
+						0.1, 1 );
 					pos.copy( intersections[ 0 ].point );
 					chordSets.ringChord.setPan( pos.project( viewer.camera.camera ).x );
 
@@ -734,7 +734,7 @@ function init2( window ) {
 			}
 
 			if ( ! isRing ) chordSets.ringChord.setInactive( 0.05 );
-			chordSets.planets.setActive( isRing ? [] : planetsNearRay, 0.05 );
+			chordSets.planets.setActive( isRing ? [] : planetsNearRay, 0.1 );
 
 		}
 
@@ -744,7 +744,7 @@ function init2( window ) {
 
 		if ( chordSets ) {
 
-			chordSets.stars.setActive( starsNearRay, 0.05 );
+			chordSets.stars.setActive( starsNearRay, 0.1 );
 
 		}
 
@@ -1410,8 +1410,8 @@ function init2( window ) {
 		let chordSets = API.getPointerChordSets();
 		if ( chordSets ) {
 
-			chordSets.stars.setActive( [], 0.05 );
-			chordSets.planets.setActive( [], 0.05, true );
+			chordSets.stars.setActive( [], 0.1 );
+			chordSets.planets.setActive( [], 0.1, true );
 
 		}
 

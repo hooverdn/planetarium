@@ -120,7 +120,7 @@ class StarChordSet {
 		stars.forEach( star => {
 
 			if ( starChordMap[ star.bsNo ] ) return;
-			// A second rho Ophiuchi has this.  A bug?
+			// A second rho Ophiuchi has this.  Not given in BSC.
 			if ( star.b_v === undefined ) return;
 
 			while ( chordIdx < chordPool.length &&
