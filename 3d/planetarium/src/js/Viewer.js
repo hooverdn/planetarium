@@ -563,19 +563,16 @@ class Viewer {
 
 		const tracking = ssettings.get( 'view', 'tracking' );
 
-		if ( tracking === 'none' ) {
-
-			this.setTracking( newHomePlanet );
-
-		}
-
-
 		const oldRadius = oldHomePlanet.radius;
 		let newRadius = newHomePlanet.radius;
 		const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
 
+		if ( oldHomePlanet.parentPlanet )
+			oldHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
 		oldHomePlanet.updatePositionAndRotation( undefined, 0 );
 		oldHomePlanet.getWorldPosition( wPosOld );
+		if ( oldHomePlanet.parentPlanet )
+			oldHomePlanet.parentPlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 		oldHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 
 		oldCameraWPos.copy( this.cameraWorldPosition );
@@ -594,6 +591,8 @@ class Viewer {
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
 
+		if ( newHomePlanet.parentPlanet )
+			newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 		newHomePlanet.getWorldPosition( wPosNew );
 
@@ -613,7 +612,10 @@ class Viewer {
 		let elapsed = 0;
 
 		curCameraWPos.copy( oldCameraWPos );
-		newHomePlanet.updatePositionAndRotation( undefined, 0 ); //curCameraWPos.distanceTo( wPosNew ) );
+
+		if ( newHomePlanet.parentPlanet )
+			newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
+		newHomePlanet.updatePositionAndRotation( undefined, 0 );
 
 		this.setLatLongAltFromWorldPosition( curCameraWPos );
 		this.setCameraPosition();
@@ -669,7 +671,9 @@ class Viewer {
 
 			}
 
-			newHomePlanet.updatePositionAndRotation( undefined, 0 ); //curCameraWPos.distanceTo( wPosNew ) );
+			if ( newHomePlanet.parentPlanet )
+				newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
+			newHomePlanet.updatePositionAndRotation( undefined, 0 );
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
@@ -688,9 +692,10 @@ class Viewer {
 				.multiplyScalar( newAltitude * newRadius )
 				.add( wPosNew );
 
-			newHomePlanet.updatePositionAndRotation(
-				undefined,
-				curCameraWPos.distanceTo( wPosNew ) );
+			let dist = curCameraWPos.distanceTo( wPosNew );
+			if ( newHomePlanet.parentPlanet )
+				newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, dist );
+			newHomePlanet.updatePositionAndRotation( undefined, dist );
 
 		}, 10 );
 
