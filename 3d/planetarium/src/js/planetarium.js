@@ -733,7 +733,7 @@ function init2( window ) {
 
 			}
 
-			if ( ! isRing ) chordSets.ringChord.setInactive( 0.05 );
+			if ( ! isRing ) chordSets.ringChord.setInactive( 0.1 );
 			chordSets.planets.setActive( isRing ? [] : planetsNearRay, 0.1 );
 
 		}
