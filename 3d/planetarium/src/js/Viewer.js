@@ -260,7 +260,7 @@ class Viewer {
 		// set lat long
 
 		// Needed for synchronous moons.
-		DecoratedPlanet.homePlanet.updatePositionAndRotation( undefined, 0 );
+		DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
@@ -421,7 +421,7 @@ class Viewer {
 		DecoratedPlanet.homePlanet = newHomePlanet;
 
 		newHomePlanet.group.add( this.cameraGroup );
-		newHomePlanet.updatePositionAndRotation(); // undefined, 0 );
+		newHomePlanet.updatePositionAndRotation();
 		this.camera.updateWorldMatrix( true );
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
@@ -496,7 +496,6 @@ class Viewer {
 			this.altitude / altFactor,
 			this.altitude * altFactor );
 
-		//newHomePlanet.updatePositionAndRotation( undefined, 0 );
 		newHomePlanet.getWorldPosition( wPosNew );
 
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
@@ -568,12 +567,9 @@ class Viewer {
 		const distanceFromPlanet = oldRadius * ( this.altitude - 1.0 );
 
 		if ( oldHomePlanet.parentPlanet )
-			oldHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
-		oldHomePlanet.updatePositionAndRotation( undefined, 0 );
+			oldHomePlanet.parentPlanet.updatePositionAndRotation();
+		oldHomePlanet.updatePositionAndRotation();
 		oldHomePlanet.getWorldPosition( wPosOld );
-		if ( oldHomePlanet.parentPlanet )
-			oldHomePlanet.parentPlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
-		oldHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 
 		oldCameraWPos.copy( this.cameraWorldPosition );
 
@@ -585,7 +581,6 @@ class Viewer {
 			this.altitude / altFactor,
 			this.altitude * altFactor );
 
-		//newHomePlanet.updatePositionAndRotation( undefined, 0 );
 		newHomePlanet.getWorldPosition( wPosNew );
 
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
@@ -614,8 +609,8 @@ class Viewer {
 		curCameraWPos.copy( oldCameraWPos );
 
 		if ( newHomePlanet.parentPlanet )
-			newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
-		newHomePlanet.updatePositionAndRotation( undefined, 0 );
+			newHomePlanet.parentPlanet.updatePositionAndRotation();
+		newHomePlanet.updatePositionAndRotation();
 
 		this.setLatLongAltFromWorldPosition( curCameraWPos );
 		this.setCameraPosition();
@@ -647,7 +642,7 @@ class Viewer {
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
 			let clockRate =
 				ssettings.get( 'time', 'stopped' ) ? 1 :
-					Math.max( 1, ssettings.get( 'time', 'rate' ) );
+					Math.max( 0.1, ssettings.get( 'time', 'rate' ) );
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) *
 				jauntSpeed * clockRate;
@@ -666,17 +661,14 @@ class Viewer {
 				this.setTracking( tracking );
 
 				Annotation.annotate(
-					`Jaunt from ${fromName} to ${toName} at ${jauntSpeed} c completed.`
+					`Jaunt from ${fromName} to ${toName} completed.`
 				);
 
 			}
 
 			if ( newHomePlanet.parentPlanet )
-				newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, 0 );
-			newHomePlanet.updatePositionAndRotation( undefined, 0 );
-			this.setLatLongAltFromWorldPosition( curCameraWPos );
-			this.setCameraPosition();
-			this.camera.updateWorldMatrix( true );
+				newHomePlanet.parentPlanet.updatePositionAndRotation();
+			newHomePlanet.updatePositionAndRotation();
 
 			// Stops jumps of things near start planet, if jaunt is far.
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
@@ -685,19 +677,14 @@ class Viewer {
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
 
+			this.setLatLongAltFromWorldPosition( curCameraWPos );
+			this.setCameraPosition();
+			this.camera.updateWorldMatrix( true );
+
 			// Recompute newCameraWPos because home planet will
 			// have moved during jaunt.
-			newHomePlanet.getWorldPosition( wPosNew );
-			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
-				.multiplyScalar( newAltitude * newRadius )
-				.add( wPosNew );
 
-			let dist = curCameraWPos.distanceTo( wPosNew );
-			if ( newHomePlanet.parentPlanet )
-				newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, dist );
-			newHomePlanet.updatePositionAndRotation( undefined, dist );
-
-		}, 10 );
+		}, 1 );
 
 		return true;
 
@@ -862,8 +849,6 @@ class Viewer {
 	updateCameraPosition() {
 
 		if ( ! DecoratedPlanet.homePlanet ) return;
-
-		//DecoratedPlanet.homePlanet.updatePositionAndRotation( undefined, 0 );
 
 		let oldRotation = this.homePlanetRotation;
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
