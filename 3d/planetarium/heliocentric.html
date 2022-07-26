@@ -155,7 +155,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<div id="location" class="control">
 			  <table class="rowspaced">
 				<tr>
-				  <td colspan="2">Home</td>
+				  <td colspan="1">Home</td>
 				  <td id="home-planet" colspan="2"
 					  title="Planet or moon where the viewer is located.">
 					<select class="cpselect" id="planet" tabindex="1">
@@ -217,7 +217,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">
 					Altitude
 				  </td>
-				  <td colspan="3">
+				  <td colspan="2">
 					<input type="range" id="altitude-range" min="0" max="5" step=".01" tabindex="-1">
 				  </td>
 				  <td>
@@ -229,7 +229,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">
 					Long.&nbsp;&nbsp;
 				  </td>
-				  <td colspan="3">
+				  <td colspan="2">
 					<input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
 				  </td>
 				  <td>
@@ -240,7 +240,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">
 					Lat.&nbsp;&nbsp;
 				  </td>
-				  <td colspan="3">
+				  <td colspan="2">
 					<input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
 				  </td>
 				  <td>
@@ -250,7 +250,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				</tr>
 				<tr id="location-decimals-row" class="advanced"
 					title="Number of decimal places in Latitude, Longitude, and Altitude.">
-				  <td colspan="4">
+				  <td colspan="3">
 					Location Decimals
 				  </td>
 				  <td colspan="2">
@@ -473,7 +473,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   tabindex="-1">
           </td>
           <td>
-            <input type="number" class="viewnum" id="rt_ascension-number" min="0" max="360" step=".1"
+            <input type="number" class="d5" class="viewnum" id="rt_ascension-number" min="0" max="360" step=".1"
 				   tabindex="1">
           </td>
         </tr>
@@ -486,7 +486,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				    tabindex="-1">
 		  </td>
           <td>
-            <input type="number" class="viewnum" id="declination-number" min="-90" max="90" step=".1"
+            <input type="number" class="d5" class="viewnum" id="declination-number" min="-90" max="90" step=".1"
                    tabindex="1">
           </td>
         </tr>
@@ -501,7 +501,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   tabindex="-1">
           </td>
           <td>
-            <input type="number" class="viewnum" id="bearing-number" min="-180" max="180" step=".1"
+            <input type="number" class="d5" class="viewnum" id="bearing-number" min="-180" max="180" step=".1"
 				   tabindex="1">
           </td>
         </tr>
@@ -897,6 +897,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="triangle">Triangle</option>
 			  <option value="sawtooth">Sawtooth</option>
 			</select>
+			<!--
 			<select class="cpselect" id="starOscCt" value="1000" tabindex="1">
 			  <option value="1">1</option>
 			  <option value="2">2</option>
@@ -909,6 +910,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="3">3</option>
 			  <option value="4">4</option>
 			</select>
+			-->
 		  </td>
 		</tr>
 		<tr class="advanced">
@@ -936,6 +938,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				   step=".01" tabindex="1">
           </td>
         </tr>
+		<!--
 		<tr class="advanced">
 		  <td>Planet waves</td>
 		  <td colspan="2">
@@ -971,6 +974,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</select>
 		  </td>
 		</tr>
+		-->
 		<tr class="advanced">
 		  <td colspan="2">
 			<input type="button" class="centered" id="restoreAudioDefaults"
