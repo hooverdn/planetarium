@@ -640,9 +640,7 @@ class Viewer {
 
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
-			let clockRate =
-				ssettings.get( 'time', 'stopped' ) ? 1 :
-					Math.max( 0.1, ssettings.get( 'time', 'rate' ) );
+			let clockRate = Math.max( 0.1, ssettings.get( 'time', 'rate' ) );
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) *
 				jauntSpeed * clockRate;
