@@ -1662,8 +1662,9 @@ Viewer.prototype.isPlanetVisible = function () {
 		let tooSmall = ( planet.radius * zoom / diff.length() < 0.00075 );
 		let tooClose = false;
 		const parentPlanet = planet.parentPlanet ||
-			  ( planet.name === 'Moon' || planet.name === 'Earth-Moon' || planet.name === 'Earth-L2' ?
-						planets.earth : undefined );
+			  ( ( planet.name === 'Moon' ||
+				  planet.name === 'Earth-Moon' ||
+				  planet.name === 'Earth-L2' ) ? planets.earth : undefined );
 		if ( parentPlanet ) {
 
 			parentPlanet.getWorldPosition( parentWPos );
