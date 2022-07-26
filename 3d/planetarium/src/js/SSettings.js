@@ -550,7 +550,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModes', 'jauntSpeed', 'jauntAltFactor' ],
+	location: [ 'floatModes', 'jauntAltFactor' ],
 	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
 	audio: [ 'show_audio' ],
 };
