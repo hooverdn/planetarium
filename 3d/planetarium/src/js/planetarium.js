@@ -519,8 +519,8 @@ function init2( window ) {
 	// }
 
 
-	let downX = 0;
-	let downY = 0;
+	let downX = - 1000;
+	let downY = - 1000;
 	function onDocumentMouseDown( event ) {
 
 		if ( event.button !== 0 ) return;
@@ -588,6 +588,27 @@ function init2( window ) {
 	}
 
 	function onDocumentMouseMove( event ) {
+
+		/*
+		 * Out-of-bounds check.  This seems to catch *some* cases where
+		 * we miss either MouseOutEvent or MouseOverEvent.
+		 */
+		let tolX = 0.02 * window.innerWidth;
+		let tolY = 0.02 * window.innerHeight;
+
+		if ( event.clientX <= tolX || event.clientX >= window.innerWidth - tolX ||
+			 event.clientY <= tolY || event.clientY >= window.innerHeight - tolY ) {
+
+			downX = - 1000;
+			downY = - 1000;
+			API.setAudioActive( false );
+			return;
+
+		} else {
+
+			API.setAudioActive( true );
+
+		}
 
 		if ( event.buttons !== 0 ) {
 
