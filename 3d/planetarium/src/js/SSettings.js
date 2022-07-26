@@ -538,13 +538,13 @@ var defaultSettings = {
 		planetWaveType: 'sine',
 		planetOscCt: '2',
 		planetCents: '1',
-		planetTones: '0',
+		planetTones: '12', // '0', '12', '7', '5', '6'
 		starVolume: 0.5,
 		starHalo: 10,
 		starWaveType: 'triangle',
 		starOscCt: '2',
 		starCents: '1',
-		starTones: '0',
+		starTones: '7', // '0', '12', '7', '5', '6'
 	},
 
 };
