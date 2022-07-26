@@ -473,9 +473,6 @@ class Viewer {
 	}
 
 
-	/**
-	 *
-	 */
 	setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet ) {
 
 		this.camera.updateWorldMatrix( true );
@@ -658,6 +655,9 @@ class Viewer {
 				slowJauntIntervalId = undefined;
 				this.setTracking( tracking );
 
+				// Force another planet update callback to get
+				// right moons in CP drop menus.
+				ssettings.scheduleUpdate( 'location', 'planet', true );
 				Annotation.annotate(
 					`Jaunt from ${fromName} to ${toName} completed.`
 				);
