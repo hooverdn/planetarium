@@ -330,7 +330,9 @@ class Viewer {
 			 ( oldHomePlanet.parentPlanet &&
 			   ( oldHomePlanet.parentPlanet === destPlanet.parentPlanet ) ) ) {
 
-			if ( destPlanet === moons.iapetus || oldHomePlanet === moons.iapetus )
+			if ( destPlanet === moons.callisto || oldHomePlanet === moons.callisto )
+				return 0.2;
+			else if ( destPlanet === moons.iapetus || oldHomePlanet === moons.iapetus )
 				return 0.5;
 			else if ( destPlanet === moons.margaret || oldHomePlanet === moons.margaret )
 				return 1.0;
@@ -637,10 +639,8 @@ class Viewer {
 
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
-			let clockRate = Math.max( 0.1, ssettings.get( 'time', 'rate' ) );
 			let now = Date.now();
-			elapsed += Math.round( now - lastMillis ) *
-				jauntSpeed * clockRate;
+			elapsed += Math.round( now - lastMillis ) * jauntSpeed;
 			lastMillis = now;
 
 			if ( elapsed < standardMillis && this.altitude >= 1.0001 ) {
