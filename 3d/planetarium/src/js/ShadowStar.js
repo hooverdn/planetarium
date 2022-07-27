@@ -203,8 +203,7 @@ class ShadowStar {
 	setLabelVisibility( zoom, cameraWPos ) {
 
 		let diffLen = this.planet.getWorldPosition( wPos ).distanceTo( cameraWPos );
-		let lim = this.planet === planets.moon ? 50 :
-			( this.isMoon ? 15 : ( this.planet === planets.sun ? 100 : 80 ) );
+		let lim = this.planet === planets.moon ? 50 : ( this.isMoon ? 15 : 100 );
 
 		let invisible = diffLen / ( zoom * this.radius ) < lim; // magnified radius
 
@@ -639,7 +638,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 			// The first term is suppose to limit label size close up.
 			// The second slows label shrinkage over distance.
-			let c1 = 4 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.8 );
+			let c1 = 3 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.82 );
 			let f1 = c1 * Math.pow( diffLen0, 0.8 );
 
 			fSun *= 2;
