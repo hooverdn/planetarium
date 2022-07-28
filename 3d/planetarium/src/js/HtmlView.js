@@ -601,17 +601,17 @@ class HtmlView {
 
 		case 'directions':
 			document.getElementById( 'directions' ).value =
-				value ? 'On' : 'Off';
+				value ? 'ON' : 'OFF';
 			break;
 
 		case 'trackball':
 			document.getElementById( 'trackball' ).value =
-				value ? 'On' : 'Off';
+				value ? 'ON' : 'OFF';
 			break;
 
 		case 'annotate':
 			document.getElementById( 'annotate' ).value =
-				value ? 'On' : 'Off';
+				value ? 'ON' : 'OFF';
 			break;
 
 		}
