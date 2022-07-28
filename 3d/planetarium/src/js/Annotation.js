@@ -115,9 +115,9 @@ class Annotation {
 
 	}
 
-	static annotate( str, fadeClass ) {
+	static annotate( str, fadeClass, force ) {
 
-		if ( ssettings.get( 'information', 'annotate' ) ) {
+		if ( force || ssettings.get( 'information', 'annotate' ) ) {
 
 			Annotation.error( str, fadeClass );
 

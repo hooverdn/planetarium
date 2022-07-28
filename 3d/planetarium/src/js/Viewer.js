@@ -554,7 +554,9 @@ class Viewer {
 		let toName = newHomePlanet.name;
 
 		Annotation.annotate(
-			`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`
+			`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`,
+			undefined,
+			true
 		);
 
 		this.camera.updateWorldMatrix( true );
@@ -659,7 +661,8 @@ class Viewer {
 				// right moons in CP drop menus.
 				ssettings.scheduleUpdate( 'location', 'planet', true );
 				Annotation.annotate(
-					`Jaunt from ${fromName} to ${toName} completed.`
+					`Jaunt from ${fromName} to ${toName} completed.`,
+					undefined, true
 				);
 
 			}
