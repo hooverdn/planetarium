@@ -58,6 +58,12 @@ import {
 	pentatonic,
 	bluesMajor,
 	bluesMinor,
+	NO_SCALE,
+	CHROMATIC,
+	DIATONIC,
+	PENTATONIC,
+	BLUES_MAJOR,
+	BLUES_MINOR,
 } from './Music.js';
 import Utils from './Utils.js';
 
@@ -74,7 +80,7 @@ class Chord {
 		this._tones = tones || 0;
 		this._hueOffset = 0;
 		this._octaves = octaves;
-		this.setTones( '0' );
+		this.setTones( NO_SCALE );
 
 		const audioContext = Tone.createAudioContext();
 
@@ -291,19 +297,22 @@ class Chord {
 
 		switch ( this._tones ) {
 
-		case '0':
+		case NO_SCALE:
 			return pitch;
 
-		case '-5':
+		case PENTATONIC:
 			return this.roundToPentatonic( pitch );
 
-		case '-7':
+		case DIATONIC:
 			return this.roundToDiatonic( pitch );
 
-		case '-6':
+		case BLUES_MAJOR:
+			return this.roundToBluesMajor( pitch );
+
+		case BLUES_MINOR:
 			return this.roundToBluesMinor( pitch );
 
-		default:
+		default: // CHROMATIC
 			return this.roundToSemitone( pitch );
 
 		}
