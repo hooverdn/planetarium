@@ -45,6 +45,8 @@ const Bf = 466.16;
 const B = 493.88;
 const Ca = 523.25;
 
+const NO_SCALE = '0';
+
 const notes = [
 	C,
 	Df,
@@ -59,6 +61,8 @@ const notes = [
 	Bf,
 	B,
 ];
+
+const CHROMATIC = '12';
 
 const doh = 1;
 const re = D / C;
@@ -78,6 +82,8 @@ const diatonic = [
 	ti,
 ];
 
+const DIATONIC = '7';
+
 const pentatonic = [
 	doh,
 	re,
@@ -85,6 +91,8 @@ const pentatonic = [
 	sol,
 	la,
 ];
+
+const PENTATONIC = '5';
 
 const bluesMajor = [
 
@@ -97,6 +105,8 @@ const bluesMajor = [
 
 ];
 
+const BLUES_MAJOR = '6';
+
 const bluesMinor = [
 
 	doh,
@@ -107,6 +117,8 @@ const bluesMinor = [
 	Bf / C,
 
 ];
+
+const BLUES_MINOR = '6m';
 
 const Aminor = [ A, C, E ];
 const Dminor = [ D, F, A ];
@@ -141,4 +153,10 @@ export {
 	pentatonic,
 	bluesMajor,
 	bluesMinor,
+	NO_SCALE,
+	CHROMATIC,
+	DIATONIC,
+	PENTATONIC,
+	BLUES_MAJOR,
+	BLUES_MINOR,
 };
