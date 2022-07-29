@@ -290,24 +290,24 @@ class DecoratedPlanet {
 
 			case 'Sun':
 				this.mag = adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-										  10 * this.radius, 0.25 );// 100 * this.radius );
+										  2 * this.radius, 0.10 );// 100 * this.radius );
 				break;
 
 			case 'Moon':
 				this.mag = Math.max(
 					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-							   10 * this.radius, 0.25 ),
+							   10 * this.radius, 0.15 ),
 					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
-							   120 * planets.earth.radius, 0.25 )
+							   120 * planets.earth.radius, 0.10 )
 				);
 				break;
 
 			case 'Earth':
 				this.mag = Math.max(
 					adjustMag( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-								   10 * this.radius, 60 * planets.earth.radius ),
+								   10 * this.radius, 63 * planets.earth.radius ),
 					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
-								   120 * planets.earth.radius, 0.25 ) //3600 * planets.earth.radius )
+								   70 * planets.earth.radius, 0.10 ) //3600 * planets.earth.radius )
 				);
 				break;
 
@@ -316,7 +316,7 @@ class DecoratedPlanet {
 				this.mag = adjustMagRate(
 					dist,
 					ssettings.get( 'planets', 'planetmag' ),
-					10 * planets.earth.radius, 0.25
+					10 * planets.earth.radius, 0.10
 				);
 
 				break;
@@ -335,7 +335,7 @@ class DecoratedPlanet {
 					this.mag = adjustMagRate(
 						dist,
 						ssettings.get( 'planets', 'planetmag' ),
-						70 * this.radius, 0.33
+						70 * this.radius, 0.10
 					);
 
 				}
