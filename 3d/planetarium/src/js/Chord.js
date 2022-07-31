@@ -269,7 +269,7 @@ class Chord {
 
 		} else {
 
-			this.setChord( undefined, 0, 0, after );
+			this.setChord( undefined, 0, after );
 
 		}
 
@@ -289,7 +289,7 @@ class Chord {
 	setFromBV( b_v, brightness, after, gain ) {
 
 		let freq = Chord.bvToTone( b_v );
-		this.setChord( freq, gain * brightness, 0, after );
+		this.setChord( freq, gain * brightness, after );
 
 	}
 
