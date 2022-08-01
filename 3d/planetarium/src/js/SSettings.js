@@ -471,6 +471,14 @@ class SSettings {
 
 }
 
+// Jaunt speeds
+const SLOW = 0.5;
+const NORMAL = 1;
+const FAST = 2;
+const VERY_FAST = 3;
+const INSTANT = 0;
+
+
 var defaultSettings = {
 	general: {
 		version: '3.3',
@@ -484,7 +492,7 @@ var defaultSettings = {
 		longitude: 0,
 		altitude: 4,
 		cwp: { x: 0, y: 0, z: 0 },
-		jauntSpeed: '-1', // adaptive
+		jauntSpeed: NORMAL,
 		jauntAltFactor: 100,
 	},
 	view: {

@@ -283,6 +283,10 @@ class HtmlController {
 			API.setTimezoneOffset( value );
 			break;
 
+		case 'location-jauntSpeed':
+			API.setSetting( section, item, parseFloat( value ) );
+			break;
+
 		default:
 			API.setSetting( section, item, value );
 

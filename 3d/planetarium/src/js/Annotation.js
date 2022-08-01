@@ -51,18 +51,23 @@ class Annotation {
 		element.innerHTML = str;
 		element.style.display = '';
 		element.style.opacity = 1;
-		_timeoutId = window.setTimeout( function () {
 
-			if ( _timeoutId !== undefined ) {
+		if ( fadeClass !== 'nofade' ) {
 
-				_timeoutId = undefined;
-				_fadeClass = fadeClass || 'fade';
-				element.classList.add( _fadeClass );
-				element.style.opacity = 0;
+			_timeoutId = window.setTimeout( function () {
 
-			}
+				if ( _timeoutId !== undefined ) {
 
-		}, 1 );
+					_timeoutId = undefined;
+					_fadeClass = fadeClass || 'fade';
+					element.classList.add( _fadeClass );
+					element.style.opacity = 0;
+
+				}
+
+			}, 1 );
+
+		}
 
 	}
 
@@ -115,9 +120,9 @@ class Annotation {
 
 	}
 
-	static annotate( str, fadeClass, force ) {
+	static annotate( str, fadeClass ) {
 
-		if ( force || ssettings.get( 'information', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) ) {
 
 			Annotation.error( str, fadeClass );
 

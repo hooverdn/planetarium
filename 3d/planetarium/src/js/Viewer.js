@@ -47,6 +47,7 @@ let viewer;
 const MIN_ALT = 1.001;
 const MIN_LAT = - 89.99999;
 const MAX_LAT = 89.99999;
+
 //const dirToTracked1 = new Vector3();
 //const dirToTracked2 = new Vector3();
 const qToTracked1 = new Quaternion();
@@ -319,11 +320,7 @@ class Viewer {
 	resolveJauntSpeed( oldHomePlanet, destPlanet ) {
 
 		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
-
-		if ( jauntSpeed != - 1 )
-			return jauntSpeed;
-
-		// Adaptive - find what the jaunt speed *should* be.
+		let resolved;
 
 		if ( destPlanet.parentPlanet === oldHomePlanet ||
 			 oldHomePlanet.parentPlanet === destPlanet ||
@@ -331,41 +328,63 @@ class Viewer {
 			   ( oldHomePlanet.parentPlanet === destPlanet.parentPlanet ) ) ) {
 
 			if ( destPlanet === moons.callisto || oldHomePlanet === moons.callisto )
-				return 0.2;
+				resolved = 0.2;
 			else if ( destPlanet === moons.iapetus || oldHomePlanet === moons.iapetus )
-				return 0.5;
+				resolved = 0.5;
 			else if ( destPlanet === moons.margaret || oldHomePlanet === moons.margaret )
-				return 1.0;
+				resolved = 1.0;
 			else
-				return 0.1;
+				resolved = 0.1;
+
+		} else {
+
+			const destIsInner = destPlanet === planets.sun || destPlanet.isInnerPlanet();
+			const homeIsInner = oldHomePlanet === planets.sun || oldHomePlanet.isInnerPlanet();
+
+			if ( destIsInner && homeIsInner )
+				resolved = 100;
+
+			else if ( destPlanet === planets.uranus ||
+				 destPlanet === planets.neptune ||
+				 oldHomePlanet === planets.uranus ||
+				 oldHomePlanet === planets.neptune ||
+				 destPlanet.parentPlanet === planets.uranus ||
+				 destPlanet.parentPlanet === planets.neptune ||
+				 oldHomePlanet.parentPlanet === planets.uranus ||
+				 oldHomePlanet.parentPlanet === planets.neptune )
+				resolved = 1000;
+
+			else if ( destPlanet === planets.jupiter ||
+					  destPlanet === planets.saturn ||
+					  oldHomePlanet === planets.jupiter ||
+					  oldHomePlanet === planets.saturn ||
+					  destPlanet.parentPlanet === planets.jupiter ||
+					  destPlanet.parentPlanet === planets.saturn ||
+					  oldHomePlanet.parentPlanet === planets.jupiter ||
+					  oldHomePlanet.parentPlanet === planets.saturn )
+				resolved = 500;
 
 		}
 
-		const destIsInner = destPlanet === planets.sun || destPlanet.isInnerPlanet();
-		const homeIsInner = oldHomePlanet === planets.sun || oldHomePlanet.isInnerPlanet();
+		return Math.round( 10 * resolved * jauntSpeed ) / 10;
 
-		if ( destIsInner && homeIsInner )
-			return 100;
+	}
 
-		if ( destPlanet === planets.uranus ||
-			 destPlanet === planets.neptune ||
-			 oldHomePlanet === planets.uranus ||
-			 oldHomePlanet === planets.neptune ||
-			 destPlanet.parentPlanet === planets.uranus ||
-			 destPlanet.parentPlanet === planets.neptune ||
-			 oldHomePlanet.parentPlanet === planets.uranus ||
-			 oldHomePlanet.parentPlanet === planets.neptune )
-			return 1000;
+	resolveSmootherParam( jauntSpeed ) {
 
-		if ( destPlanet === planets.jupiter ||
-			 destPlanet === planets.saturn ||
-			 oldHomePlanet === planets.jupiter ||
-			 oldHomePlanet === planets.saturn ||
-			 destPlanet.parentPlanet === planets.jupiter ||
-			 destPlanet.parentPlanet === planets.saturn ||
-			 oldHomePlanet.parentPlanet === planets.jupiter ||
-			 oldHomePlanet.parentPlanet === planets.saturn )
-			return 500;
+		if ( jauntSpeed <= 1 )
+			return 6;
+
+		if ( jauntSpeed <= 10 )
+			return 7;
+
+		if ( jauntSpeed <= 200 )
+			return 8;
+
+		if ( jauntSpeed <= 200 )
+			return 10;
+
+		return 12;
 
 	}
 
@@ -553,10 +572,9 @@ class Viewer {
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
 
-		Annotation.annotate(
-			`Left-click &ndash; jaunt from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`,
-			undefined,
-			true
+		Annotation.error(
+			`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`,
+			'nofade',
 		);
 
 		this.camera.updateWorldMatrix( true );
@@ -634,13 +652,22 @@ class Viewer {
 		// This is necessary, not sure why.
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
-		const smoother = Utils.smoother( - 8, 8 );
+		let smootherParam = 0;
+		let smoother = null;
 		let lastMillis = Date.now();
 
 		slowJauntIntervalId = setInterval( () => {
 
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
+			let newSmootherParam = this.resolveSmootherParam( jauntSpeed );
+			if ( newSmootherParam !== smootherParam ) {
+
+				smootherParam = newSmootherParam;
+				smoother = Utils.smoother( - smootherParam, smootherParam );
+
+			}
+
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) * jauntSpeed;
 			lastMillis = now;
@@ -655,14 +682,15 @@ class Viewer {
 				curCameraWPos.copy( newCameraWPos );
 				clearInterval( slowJauntIntervalId );
 				slowJauntIntervalId = undefined;
+
 				this.setTracking( tracking );
 
 				// Force another planet update callback to get
 				// right moons in CP drop menus.
 				ssettings.scheduleUpdate( 'location', 'planet', true );
-				Annotation.annotate(
+				Annotation.error(
 					`Jaunt from ${fromName} to ${toName} completed.`,
-					undefined, true
+					undefined
 				);
 
 			}
@@ -699,6 +727,7 @@ class Viewer {
 
 			clearInterval( slowJauntIntervalId );
 			slowJauntIntervalId = undefined;
+			Annotation.error( 'Jaunt canceled' );
 
 		}
 
