@@ -18277,7 +18277,7 @@ HR#	  	   Type 	Expected B - V
 July 20/22
 
 Are we reducing star BB with zoom?  Reduce by square of zoom or only by zoom?
-Will this through off min zooms for stars?
+Will this throw off min zooms for stars?
 So maybe not now.
 
 
@@ -18305,4 +18305,55 @@ For more efficient search for stars near ray.
 
 July 22/22
 
-Make move off sun sound more gradual.
+Make move off sun sound more gradual re sound.
+
+
+July 27/22
+
+Slow "look at"?
+
+Compulsory message at end of jaunt, so we know it is done? x
+
+Write a plain "capture" script to try sound capture.
+
+Way to get planet labels withou going through stars.
+
+Label work: don't show labels until further away? x
+
+Am I doing the right thing with ring shineback?
+
+Saturn needs to be not so loud.
+The pure sounds of the stars seem to work better.
+What if I did a tour with only star sounds?
+
+
+July 29/22
+
+Ring settings?
+Am I doing the right thing with ring shineback?
+
+Should reducing mag start farther out?  Shouldn't it depend on amount
+of mag, so we don't get things growing as we move away?
+Space travel with auto-adjusting zoom, keeping planet a fixed size.
+
+
+Sound videos
+
+- no annotations, not even jaunts
+- slower sound decay x
+- can we reduce noise? x
+- need brief showinfo - name only, maybe first only, or else no BSCs.
+- turn off crosshairs
+- need smooth pan
+  - maybe smooth change position during smooth change of view
+  - maybe run a script while using cursor for sound
+
+- We would like free-style change planets
+  - change to saturn without any change of location.
+  - issue is (might be) that alt works logarithmically.
+
+
+What would it be like in free mode?  In free, I could adjust distances
+for myself instead of getting what jaunt computes.
+
+Should jaunt speeds be: slow, normal, fast, very fast, instant?
