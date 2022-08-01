@@ -18356,4 +18356,22 @@ Sound videos
 What would it be like in free mode?  In free, I could adjust distances
 for myself instead of getting what jaunt computes.
 
-Should jaunt speeds be: slow, normal, fast, very fast, instant?
+Should jaunt speeds be: slow, normal, fast, very fast, instant? x
+
+
+Aug 1/22
+
+Should there be a different way to determine jaunt endpoint, at least for slow?
+What if we change jaunt speed to instant?
+
+Should be able to change jaunt speed to instant during jaunt.
+Annotate new speed.
+Should we remember initial or intended final altitude to use in a a planet
+change that interrupts a jaunt?
+
+Could changing height above non-home planets be made do work?  Maybe
+within a certain distance, within a local system.
+
+What about changing planets without changing world position?
+Equiv to: Free mode - change planets - back to prev mode.
+Again, would probably be interesting only withing a local system.

@@ -320,6 +320,9 @@ class Viewer {
 	resolveJauntSpeed( oldHomePlanet, destPlanet ) {
 
 		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
+
+		if ( jauntSpeed == 0 ) return 100000;
+
 		let resolved;
 
 		if ( destPlanet.parentPlanet === oldHomePlanet ||
@@ -381,7 +384,7 @@ class Viewer {
 		if ( jauntSpeed <= 200 )
 			return 8;
 
-		if ( jauntSpeed <= 200 )
+		if ( jauntSpeed <= 500 )
 			return 10;
 
 		return 12;
@@ -566,14 +569,14 @@ class Viewer {
 
 	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet ) {
 
-		let jauntSpeed =
+		let oldJauntSpeed =
 			this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
 
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
 
 		Annotation.error(
-			`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${jauntSpeed} times speed of light.`,
+			`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
 			'nofade',
 		);
 
@@ -660,6 +663,18 @@ class Viewer {
 
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
+			if ( jauntSpeed !== oldJauntSpeed && jauntSpeed < 100000 ) {
+
+				console.log( 'jauntSpeed', jauntSpeed );
+				// changed, not instant
+				oldJauntSpeed = jauntSpeed;
+				Annotation.error(
+					`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
+					'nofade',
+				);
+
+			}
+
 			let newSmootherParam = this.resolveSmootherParam( jauntSpeed );
 			if ( newSmootherParam !== smootherParam ) {
 
@@ -670,6 +685,7 @@ class Viewer {
 
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) * jauntSpeed;
+			if ( jauntSpeed > 10000 ) console.log( 'elapsed', elapsed );
 			lastMillis = now;
 
 			if ( elapsed < standardMillis && this.altitude >= 1.0001 ) {
@@ -689,8 +705,7 @@ class Viewer {
 				// right moons in CP drop menus.
 				ssettings.scheduleUpdate( 'location', 'planet', true );
 				Annotation.error(
-					`Jaunt from ${fromName} to ${toName} completed.`,
-					undefined
+					`Jaunt from ${fromName} to ${toName} completed.`
 				);
 
 			}
