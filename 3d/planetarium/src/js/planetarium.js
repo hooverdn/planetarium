@@ -977,7 +977,7 @@ function init2( window ) {
 				}
 
 				let star = starsNearRay[ idx ];
-				msgHTML += star.getDataString();
+				msgHTML += star.name; // long name //star.getDataString();
 				firstBodyThisTime = firstBodyThisTime || star;
 				// for debugging:  + ' ' +  intersections[idx].distance;
 				//displayed[ intersections[ idx ] ] = true;

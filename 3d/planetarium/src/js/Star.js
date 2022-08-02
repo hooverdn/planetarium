@@ -32,7 +32,7 @@ import {
 	unit,
 } from './StarBase.js';
 import StarData from './StarData';
-import { greekAlpha, superscripts } from './Text.js';
+import Text, { greekAlpha, superscripts } from './Text.js';
 import Utils from './Utils.js';
 import { constellations } from './datalib.js';
 import DecoratedPlanet from './DecoratedPlanet.js';
@@ -77,6 +77,35 @@ class Star {
 
 	}
 
+	getLetterName() {
+
+		//let superscript = '';
+		let letter = this.letter;
+		if ( ! letter ) return undefined;
+
+		letter = Text.capitalizeGreekLetterName( letter );
+
+		let idx = letter.indexOf( '^' );
+		if ( idx !== - 1 ) {
+
+			const superscript = letter.slice( idx + 1 );
+			letter = letter.slice( 0, idx );
+
+			// XXX: can letter be non-greek here?
+			//letter = greekAlpha[ letter ] || letter;
+			if ( ! letter ) return undefined;
+			for ( let jdx = 0; jdx < superscript.length; jdx ++ ) {
+
+				letter += superscripts[ superscript.charAt( jdx ) ];
+
+			}
+
+		}
+
+		return letter;
+
+	}
+
 	getGreekLetter() {
 
 		//let superscript = '';
@@ -111,7 +140,7 @@ class Star {
 
 		let longName = '';
 
-		longName += this.getGreekLetter() ||
+		longName += this.getLetterName() ||
 			this.desigNo || ( 'BSC ' + this.bsNo );
 		// This is not actually the genitive any more.
 		longName += ' ' + this.getConstellationName( 'gen' );

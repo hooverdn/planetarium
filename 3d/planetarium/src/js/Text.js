@@ -209,6 +209,12 @@ class Text {
 
 	}
 
+	static capitalizeGreekLetterName( letterName ) {
+
+		return letterName[ 0 ].toUpperCase() + letterName.slice( 1 );
+
+	}
+
 	static isSuperscript( ch ) {
 
 		switch ( ch ) {
