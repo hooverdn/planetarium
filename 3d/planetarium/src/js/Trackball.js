@@ -253,7 +253,6 @@ class Trackball {
 			for ( let moonName in self.moons ) {
 
 				if ( moonName !== 'sun' &&
-					 moonName !== 'moon' &&
 					 ! self.moons[ moonName ].isPseudoplanet ) {
 
 					self.scene.add( self.moonGroups[ idx ++ ] );
