@@ -213,21 +213,21 @@ class HtmlView {
 		// 	}
 
 		// } );
-		API.addSettingsListener( 'view', 'elevation', function ( elev ) {
+		// API.addSettingsListener( 'view', 'elevation', function ( elev ) {
 
-			Thizz.setNumber( 'view', 'elevation', elev );
+		// 	Thizz.setNumber( 'view', 'elevation', elev );
 
-		} );
-		API.addSettingsListener( 'view', 'rotation', function ( rot ) {
+		// } );
+		// API.addSettingsListener( 'view', 'rotation', function ( rot ) {
 
-			Thizz.setNumber( 'view', 'rotation', rot );
+		// 	Thizz.setNumber( 'view', 'rotation', rot );
 
-		} );
-		API.addSettingsListener( 'view', 'roll', function ( roll ) {
+		// } );
+		// API.addSettingsListener( 'view', 'roll', function ( roll ) {
 
-			Thizz.setNumber( 'view', 'roll', roll );
+		// 	Thizz.setNumber( 'view', 'roll', roll );
 
-		} );
+		// } );
 
 		API.addSettingsListener( 'view', 'noroll', function () {
 
@@ -854,12 +854,12 @@ class HtmlView {
 
 			let step = decimalsToStep[ value ];
 			let width = decimalsToWidth[ value ];
-			document.getElementById( 'elevation-range' ).step = step;
-			document.getElementById( 'elevation-number' ).step = step;
-			document.getElementById( 'rotation-range' ).step = step;
-			document.getElementById( 'rotation-number' ).step = step;
-			document.getElementById( 'roll-range' ).step = step;
-			document.getElementById( 'roll-number' ).step = step;
+			// document.getElementById( 'elevation-range' ).step = step;
+			// document.getElementById( 'elevation-number' ).step = step;
+			// document.getElementById( 'rotation-range' ).step = step;
+			// document.getElementById( 'rotation-number' ).step = step;
+			// document.getElementById( 'roll-range' ).step = step;
+			// document.getElementById( 'roll-number' ).step = step;
 			document.getElementById( 'declination-range' ).step = step;
 			let declElement = document.getElementById( 'declination-number' );
 			declElement.step = step;
@@ -979,9 +979,9 @@ class HtmlView {
 	static setViewValues() {
 
 		Thizz.setTracking();
-		Thizz.setNumber( 'view', 'elevation' );
-		Thizz.setNumber( 'view', 'rotation' );
-		Thizz.setNumber( 'view', 'roll' );
+		//Thizz.setNumber( 'view', 'elevation' );
+		//Thizz.setNumber( 'view', 'rotation' );
+		//Thizz.setNumber( 'view', 'roll' );
 		Thizz.setValue( 'view', 'view-decimals' );
 		Thizz.setNumber( 'view', 'declination' );
 		Thizz.setNumber( 'view', 'rt_ascension' );
