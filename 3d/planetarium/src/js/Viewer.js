@@ -492,6 +492,11 @@ class Viewer {
 
 		if ( tracking === 'none' ) this.setTracking( 'none' );
 
+		// The following is a HACK to get around non-appearance of Sun
+		// after non-tracked change planet to Sun.
+		if ( newHomePlanet.name === 'Sun' )
+			this.setAltitude( this.altitude - 0.000001 );
+
 		return true;
 
 	}
