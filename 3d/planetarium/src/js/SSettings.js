@@ -481,7 +481,7 @@ const INSTANT = 0;
 
 var defaultSettings = {
 	general: {
-		version: '3.3',
+		version: '3.4',
 	},
 	location: {
 		floating: 0,
@@ -520,7 +520,7 @@ var defaultSettings = {
 	},
 	planets: {
 		planetmag: 40,
-		localsystemmag: 1,
+		localsystemmag: 5,
 		sunmoonmag: 5,
 		sunbrightness: 2,
 	},
@@ -536,7 +536,7 @@ var defaultSettings = {
 		directions: true,
 		annotate: false,
 		trackball: true,
-		controlpanel: true,
+		controlpanel: false,
 	},
 	audio: {
 		show_audio: false,
