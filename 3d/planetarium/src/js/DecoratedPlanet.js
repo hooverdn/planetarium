@@ -547,19 +547,11 @@ class DecoratedPlanet {
 
 		if ( unixtime === undefined ) unixtime = time.getTime();
 
-		// home planet
-		if ( this === DecoratedPlanet.homePlanet &&
-			 ssettings.get( 'location', 'altitude' ) < 1.5 ) {
-
-			return this.name;
-
-		}
-
 		refPlanet = refPlanet || DecoratedPlanet.homePlanet;
 		this.getRaDeclDistance(
 			unixtime, fromPosition, raDeclDist, refPlanet );
 
-		const distance = raDeclDist.distance / unit;
+		const distance = ( raDeclDist.distance - this.planet.radius ) / unit;
 		const distanceStr = distance <= 0.01 ?
 			  Utils.formatNumber( Math.round( distance * AU ) ) + ' KM' :
 			  distance.toFixed( 2 ) + ' AU';
