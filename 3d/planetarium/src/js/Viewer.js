@@ -67,7 +67,6 @@ const wEuler = new Euler( 0, 0, 0, 'YXZ' );
 const floatingMode = Utils.floatingMode;
 const freeMode = Utils.freeMode;
 
-let slowJauntIntervalId = undefined;
 
 function modLat( lat ) {
 
@@ -146,6 +145,7 @@ class Viewer {
 		this.longitude = ssettings.get( 'location', 'longitude' );
 		this.altitude = ssettings.get( 'location', 'altitude' );
 		this.worldZenith = new Vector3();
+		this.slowJauntIntervalId = undefined;
 
 		const scope = this;
 
@@ -314,6 +314,12 @@ class Viewer {
 		}
 
 		Bands.bands.setPlanet( planetName );
+
+	}
+
+	get slowJauntInProgress() {
+
+		return this.slowJauntIntervalId !== undefined;
 
 	}
 
@@ -664,7 +670,7 @@ class Viewer {
 		let smoother = null;
 		let lastMillis = Date.now();
 
-		slowJauntIntervalId = setInterval( () => {
+		this.slowJauntIntervalId = setInterval( () => {
 
 			let jauntSpeed =
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
@@ -701,8 +707,8 @@ class Viewer {
 			} else {
 
 				curCameraWPos.copy( newCameraWPos );
-				clearInterval( slowJauntIntervalId );
-				slowJauntIntervalId = undefined;
+				clearInterval( this.slowJauntIntervalId );
+				this.slowJauntIntervalId = undefined;
 
 				this.setTracking( tracking );
 
@@ -743,10 +749,10 @@ class Viewer {
 	setHomePlanet( planetName, jaunt ) {
 
 		// If slow jaunt is in progress, cancel it.
-		if ( slowJauntIntervalId !== undefined ) {
+		if ( this.slowJauntIntervalId !== undefined ) {
 
-			clearInterval( slowJauntIntervalId );
-			slowJauntIntervalId = undefined;
+			clearInterval( this.slowJauntIntervalId );
+			this.slowJauntIntervalId = undefined;
 			Annotation.error( 'Jaunt canceled' );
 
 		}
@@ -906,7 +912,7 @@ class Viewer {
 		// Can't treat camera mode as *fixed* during slow jaunt.
 		// Free seems to work well.
 		const floating = ssettings.get( 'location', 'floating' );
-		if ( floating === freeMode || slowJauntIntervalId !== undefined ) {
+		if ( floating === freeMode || this.slowJauntIntervalId !== undefined ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 			this.setCameraPosition();

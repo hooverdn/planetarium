@@ -215,10 +215,14 @@ let CameraControl = function ( viewer, renderer ) {
 			inHomePlanet = endIntersections.length > 0;
 			if ( inHomePlanet && ! changeRoll ) {
 
-				getQuaternionFromIntersections();
-				viewer.rotateCameraPosition( localQ );
+				if ( ! viewer.slowJauntInProgress ) {
 
-				startCoords.copy( endCoords );
+					getQuaternionFromIntersections();
+					viewer.rotateCameraPosition( localQ );
+
+					startCoords.copy( endCoords );
+
+				}
 
 				return;
 

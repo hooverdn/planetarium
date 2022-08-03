@@ -143,9 +143,13 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			if ( isNearHomePlanet( event.clientX, event.clientY ) ) {
 
-				let newAltitude =
-					scope.viewer.altitude * Math.pow( scale, 2 * delta );
-				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+				if ( ! viewer.slowJauntInProgress ) {
+
+					let newAltitude =
+						scope.viewer.altitude * Math.pow( scale, 2 * delta );
+					scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+				}
 
 			} else {
 
@@ -191,8 +195,12 @@ let ZoomControl = function ( viewer, domElement ) {
 
 			if ( nearHomePlanet ) {
 
-				let newAltitude = scope.viewer.altitude / ratio;
-				scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+				if ( ! viewer.slowJauntInProgress ) {
+
+					let newAltitude = scope.viewer.altitude / ratio;
+					scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
+
+				}
 
 			} else {
 

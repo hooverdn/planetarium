@@ -83,6 +83,9 @@ class API {
 
 	static setLatLong( lat, longt ) {
 
+		if ( viewer.slowJauntInProgress )
+			return;
+
 		lat = lat === undefined ? ssettings.get( 'location', 'latitude' ) : lat;
 		longt = longt === undefined
 			? ssettings.get( 'location', 'longitude' )
@@ -119,7 +122,7 @@ class API {
 
 	static setAltitude( alt ) {
 
-		if ( viewer ) viewer.setAltitude( alt );
+		if ( viewer && ! viewer.slowJauntInProgress ) viewer.setAltitude( alt );
 
 	}
 
