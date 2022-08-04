@@ -1170,7 +1170,7 @@ function init2( window ) {
 		event.preventDefault();
 		event.stopPropagation();
 
-		Annotation.annotate( 'Left double-click', 'quickfade' );
+		Annotation.annotate( 'Double left-click', 'quickfade' );
 		labelManager.nextDisplayMode();
 
 	}
@@ -1223,13 +1223,31 @@ function init2( window ) {
 
 	};
 
+	let contextEventTimeout = undefined;
 	function onDocumentContextEvent( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
 
-		Annotation.annotate( 'Right-click' );
-		toggleControlPanel();
+		if ( contextEventTimeout === undefined ) {
+
+			contextEventTimeout = window.setTimeout( function () {
+
+				contextEventTimeout = undefined;
+				console.log( 'context event timed out' );
+
+			}, 300 );
+
+			Annotation.annotate( 'Right-click' );
+
+		} else {
+
+			window.clearTimeout( contextEventTimeout );
+			contextEventTimeout = undefined;
+			toggleControlPanel();
+			Annotation.annotate( 'Double right-click' );
+
+		}
 
 	}
 
