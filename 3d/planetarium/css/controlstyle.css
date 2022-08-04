@@ -37,7 +37,7 @@ div.controls a {
 }
 
 
-div.ctrlTab {
+input[type=button].ctrlTab {
 	display: none;
 	position: absolute;
 	z-index: 999;
@@ -49,9 +49,9 @@ div.ctrlTab {
 	padding: 3px;
 	color: hsl(0, 0%, 73%);
 	background-color: hsl(0, 0%, 19%);
-	writing-mode: vertical-lr;
-	//text-orientation: upright;
-	font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+	transform: rotate(90deg);
+	transform-origin: bottom left;
+	font: 20px "Lucida Grande", Helvetica, Arial, sans-serif;
 	cursor: default;
 }
 
