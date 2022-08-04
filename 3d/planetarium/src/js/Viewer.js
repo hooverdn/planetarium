@@ -699,6 +699,16 @@ class Viewer {
 			if ( jauntSpeed > 10000 ) console.log( 'elapsed', elapsed );
 			lastMillis = now;
 
+			if ( newHomePlanet.parentPlanet )
+				newHomePlanet.parentPlanet.updatePositionAndRotation();
+			newHomePlanet.updatePositionAndRotation();
+
+			newHomePlanet.getWorldPosition( wPosNew );
+
+			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+				.multiplyScalar( newAltitude * newRadius )
+				.add( wPosNew );
+
 			if ( elapsed < standardMillis && this.altitude >= 1.0001 ) {
 
 				curCameraWPos.lerpVectors(
@@ -720,10 +730,6 @@ class Viewer {
 				);
 
 			}
-
-			if ( newHomePlanet.parentPlanet )
-				newHomePlanet.parentPlanet.updatePositionAndRotation();
-			newHomePlanet.updatePositionAndRotation();
 
 			// Stops jumps of things near start planet, if jaunt is far.
 			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
