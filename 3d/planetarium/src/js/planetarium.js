@@ -1253,6 +1253,12 @@ function init2( window ) {
 
 	ctrlTab.addEventListener( 'mousedown', tdHandler, true );
 	ctrlTab.addEventListener( 'touchstart', tdHandler, true );
+	ctrlTab.addEventListener( 'keydown', ev => {
+
+		if ( ev.code === 'Enter' )
+			tdHandler( ev );
+
+	}, true );
 	function tdHandler( ev ) {
 
 		ev.preventDefault();
