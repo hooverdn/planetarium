@@ -443,6 +443,14 @@ let CameraControl = function ( viewer, renderer ) {
 			localQ.setFromAxisAngle( Utils.yaxis, - Math.PI / 180 );
 			break;
 
+		case 'PageUp':
+			localQ.setFromAxisAngle( Utils.zaxis, Math.PI / 180 );
+			break;
+
+		case 'PageDown':
+			localQ.setFromAxisAngle( Utils.zaxis, - Math.PI / 180 );
+			break;
+
 		default:
 			return;
 
