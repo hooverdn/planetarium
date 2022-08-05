@@ -269,6 +269,23 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
 		}, true );
+		warningChecked.addEventListener( 'keyup', function ( ev ) {
+
+			if ( ev.key === 'Enter' ) {
+
+				warningChecked.checked = ! warningChecked.checked;
+
+				let warningAccepted = warningChecked.checked;
+				localStorage.setItem( 'warningAccepted', warningAccepted );
+
+				resetDefaultsBtn.disabled = ! warningAccepted;
+				continueBtn.disabled = ! warningAccepted;
+				resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+				continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
+
+			}
+
+		}, true );
 
 	};
 
@@ -787,21 +804,21 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'starWaveType', 'input',
 						 () => HC.updateValue( 'audio', 'starWaveType' ) );
-		addListenerById( 'starOscCt', 'input',
-						 () => HC.updateValue( 'audio', 'starOscCt' ) );
-		addListenerById( 'starCents', 'input',
-						 () => HC.updateValue( 'audio', 'starCents' ) );
+		// addListenerById( 'starOscCt', 'input',
+		// 				 () => HC.updateValue( 'audio', 'starOscCt' ) );
+		// addListenerById( 'starCents', 'input',
+		// 				 () => HC.updateValue( 'audio', 'starCents' ) );
 		addListenerById( 'starTones', 'input',
 						 () => HC.updateValue( 'audio', 'starTones' ) );
 
-		addListenerById( 'planetWaveType', 'input',
-						 () => HC.updateValue( 'audio', 'planetWaveType' ) );
-		addListenerById( 'planetOscCt', 'input',
-						 () => HC.updateValue( 'audio', 'planetOscCt' ) );
-		addListenerById( 'planetCents', 'input',
-						 () => HC.updateValue( 'audio', 'planetCents' ) );
-		addListenerById( 'planetTones', 'input',
-						 () => HC.updateValue( 'audio', 'planetTones' ) );
+		// addListenerById( 'planetWaveType', 'input',
+		// 				 () => HC.updateValue( 'audio', 'planetWaveType' ) );
+		// addListenerById( 'planetOscCt', 'input',
+		// 				 () => HC.updateValue( 'audio', 'planetOscCt' ) );
+		// addListenerById( 'planetCents', 'input',
+		// 				 () => HC.updateValue( 'audio', 'planetCents' ) );
+		// addListenerById( 'planetTones', 'input',
+		// 				 () => HC.updateValue( 'audio', 'planetTones' ) );
 
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(

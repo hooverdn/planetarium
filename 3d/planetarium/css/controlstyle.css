@@ -588,7 +588,11 @@ input[type=range]::-ms-thumb {
 
 /* When the checkbox is checked, add a blue background */
 .custom_checkbox input:checked ~ .custom_checkmark {
-  background-color: hsl(240, 23%, 41%);
+	background-color: hsl(240, 45%, 34%);
+}
+
+.custom_checkbox input:focus ~ .custom_checkmark {
+	background-color: hsl(240, 100%, 70%);
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
