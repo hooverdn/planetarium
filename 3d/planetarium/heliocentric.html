@@ -115,7 +115,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <div>
 		<p id="warningCheckbox">
 		  <label class="custom_checkbox">
-			<input type="checkbox" id="warningAccepted">
+			<input type="checkbox" id="warningAccepted" tabindex="0">
 			<span class="custom_checkmark" style="border: 1px solid #777;padding: 0"></span>
 			<b>I have read and understood the text above and agree to use the planetarium at my own risk.</b>
 		  </label>
@@ -135,17 +135,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <!--<span class="heading">Control Panel</span>-->
 		  <div class="control">
 			<input type="button" class="centered" id="dismiss"
-				   value="Hide Controls" tabindex="1">
+				   value="Hide Controls" tabindex="0">
 			<input type="button" class="centered" id="restoreDefaults"
-				   value="Restore All Defaults" tabindex="1">
-			<input type="button" style="display: none;" id="reload" value="Reload" tabindex="1">
+				   value="Restore All Defaults" tabindex="0">
+			<input type="button" style="display: none;" id="reload" value="Reload" tabindex="0">
 		  </div>
 		  <div id="controls-inner">
 			<div id="viewer-location" class="accordion"
 				  title="Latitude, longitude, and distance of the viewer from center of home planet.">
 			  <table>
 				<tr>
-				  <td><input type="button" style="width: 1em;" id="location-button" value="&plus;" tabindex="1"></td>
+				  <td><input type="button" style="width: 1em;" id="location-button" value="&plus;" tabindex="0"></td>
 				  <td>Location: </td>
 				  <td class="data" id="longitude-span"></td>
 				  <td class="data" id="latitude-span"></td>
@@ -158,7 +158,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  <td colspan="1">Home</td>
 				  <td id="home-planet" colspan="2"
 					  title="Planet or moon where the viewer is located.">
-					<select class="cpselect" id="planet" tabindex="1">
+					<select class="cpselect" id="planet" tabindex="0">
 					  <option value="sun">Sun</option>
 					  <option value="barycenter" class="moonItem" style="display: none">&nbsp;&nbsp;Barycenter</option>
 					  <option value="mercury">Mercury</option>
@@ -208,7 +208,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					</select>
 				  </td>
 				  <td>
-					<input type="button" id="floating" value="Fixed" tabindex="1"
+					<input type="button" id="floating" value="Fixed" tabindex="0"
 						   title="Whether location rotates with planet (fixed), or not (floating), or if it moves independent of planet (free)."
 						   >
 				  </td>
@@ -222,7 +222,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				  </td>
 				  <td>
 					<input type="number" class="locationnum" id="altitude-number"
-						   min="1" max="100000" step=".1" tabindex="1">
+						   min="1" max="100000" step=".1" tabindex="0">
 				  </td>
 				</tr>
 				<tr id="long-row" class="advanced">
@@ -233,7 +233,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					<input type="range" id="longitude-range" min="-180" max="180" step=".1" tabindex="-1">
 				  </td>
 				  <td>
-					<input type="number" class="locationnum" id="longitude-number" min="-181" max="181" step=".1" tabindex="1">
+					<input type="number" class="locationnum" id="longitude-number" min="-181" max="181" step=".1" tabindex="0">
 				  </td>
 				</tr>
 				<tr id="lat-row" class="advanced">
@@ -244,7 +244,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					<input type="range" id="latitude-range" min="-90" max="90" step=".1" tabindex="-1">
 				  </td>
 				  <td>
-					<input type="number" class="locationnum" id="latitude-number" min="-90" max="90" step=".1" tabindex="1"
+					<input type="number" class="locationnum" id="latitude-number" min="-90" max="90" step=".1" tabindex="0"
 						   >
 				  </td>
 				</tr>
@@ -254,7 +254,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					Location Decimals
 				  </td>
 				  <td colspan="2">
-					<select class="cpselect" id="location-decimals" tabindex="1">
+					<select class="cpselect" id="location-decimals" tabindex="0">
 					  <option value="1">1
 					  <option value="2">2
 					  <option value="3">3
@@ -265,7 +265,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<tr class="advanced" title="How fast to travel when jaunting; c = speed of light.">
 				  <td colspan="3">Jaunt speed</td>
 				  <td>
-					<select class="cpselect" id="jauntSpeed" value="1000" tabindex="1">
+					<select class="cpselect" id="jauntSpeed" value="1000" tabindex="0">
 					  <option value="0.5">Half</option>
 					  <option value="1">Normal</option>
 					  <option value="2">Double</option>
@@ -279,14 +279,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					<input type="button"
 						   id="restoreLocationDefaults"
 						   value="Restore Location Defaults"
-						   tabindex="1">
+						   tabindex="0">
 				  </td>
 				</tr>
 				<tr class="advanced">
 				  <td colspan="3">
 					<input type="button"
 						   id="geolocate"
-						   value="Set From GPS" tabindex="1">
+						   value="Set From GPS" tabindex="0">
 				  </td>
 				</tr>
 			  </table>
@@ -296,7 +296,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				 title="Direction of view, zoom, etc.">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="view-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="view-button" value="&plus;" tabindex="0"></td>
 
 		  <td>
 			View:
@@ -317,7 +317,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			Look&nbsp;At&nbsp;&nbsp;
 		  </td>
 		  <td colspan="3">
-			<select class="cpselect" id="view-planet" tabindex="1">
+			<select class="cpselect" id="view-planet" tabindex="0">
 			  <option value="none">None
 			  <option value="sun">Sun</option>
 			  <option value="barycenter" class="moonItem" style="display: none">&nbsp;&nbsp;Barycenter</option>
@@ -372,7 +372,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			Track
 		  </td>
 		  <td colspan="3">
-			<select class="cpselect" id="tracking" tabindex="1">
+			<select class="cpselect" id="tracking" tabindex="0">
 			  <option value="none">None</option>
 			  <option value="point">Stars</option>
 			  <option value="sun">Sun</option>
@@ -433,7 +433,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="viewnum" id="zoom-number"
-				   min="1", max="10000" step=".1" tabindex="1">
+				   min="1", max="10000" step=".1" tabindex="0">
           </td>
         </tr>
         <tr id="bearing-row"
@@ -447,7 +447,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d5" class="viewnum" id="bearing-number" min="-180" max="180" step=".1"
-				   tabindex="1">
+				   tabindex="0">
           </td>
         </tr>
 		<tr class="advanced"></tr>
@@ -461,7 +461,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d5" class="viewnum" id="rt_ascension-number" min="0" max="360" step=".1"
-				   tabindex="1">
+				   tabindex="0">
           </td>
         </tr>
 		<tr id="decl-row" title="Sky latitude of center of screen." class="advanced">
@@ -474,7 +474,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
           <td>
             <input type="number" class="d5" class="viewnum" id="declination-number" min="-90" max="90" step=".1"
-                   tabindex="1">
+                   tabindex="0">
           </td>
         </tr>
 		<tr class="advanced"></tr>
@@ -492,7 +492,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			View Decimals
 		  </td>
 		  <td>
-			<select class="cpselect" id="view-decimals" tabindex="1">
+			<select class="cpselect" id="view-decimals" tabindex="0">
 			  <option value="1">1
 			  <option value="2">2
 			  <option value="3">3
@@ -505,11 +505,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button"
 				   id="restoreViewDefaults"
 				   value="Restore View Defaults"
-				   tabindex="1">
+				   tabindex="0">
 		  </td>
 		  <td>
 			<input type="button" id="rollable" value="No Roll"
-				   title="Toggle whether roll is allowed." tabindex="1">
+				   title="Toggle whether roll is allowed." tabindex="0">
 		  </td>
 		</tr>
 	  </table>
@@ -519,7 +519,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Lines, labels, label colors.">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="information-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="information-button" value="&plus;" tabindex="0"></td>
 		  <td>Information</td>
 		</tr>
 	  </table>
@@ -528,16 +528,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <table class="nonoption rowspaced">
         <tr>
           <td title="Toggle lines of latitude, longitude, and ecliptic.">
-			<input type="button" id="os-lines" value="Lines" tabindex="1">
+			<input type="button" id="os-lines" value="Lines" tabindex="0">
           </td>
 		  <td title="Star and planet labels.  Same as double click.">
-			<input type="button" id="labels" value="All Labels" tabindex="1">
+			<input type="button" id="labels" value="All Labels" tabindex="0">
 		  </td>
 	    <!--<tr>
 		  <td colspan="3">
 		    <input type="button" id="restoreInformationDefaults"
 				   value="Restore Information Defaults"
-				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="1">
+				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="0">
 		  </td>
         </tr>-->
 	  </table>
@@ -547,7 +547,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Date/time, timezone, rate of passage of time.">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="datetime-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="datetime-button" value="&plus;" tabindex="0"></td>
 		  <td>Date and Time</td>
 		</tr>
 	  <!--
@@ -568,14 +568,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <tr>
             <td colspan="5">
 				<input type="number" id="datetime-year" class="d5" min="-999" max="9999"
-			  title="Year" tabindex="1">&nbsp;
+			  title="Year" tabindex="0">&nbsp;
 			  <div style="display: inline-block; background-color: #38307f;">
 		  		<input type="button" id="datetime-month-down"
 					   class="optionnonblock"
 					   style="margin-right: 0; padding: 0; color: #cf0;"
-					   value="&#x25bc;" tabindex="1">
+					   value="&#x25bc;" tabindex="0">
 				<select class="cpselect-square" id="datetime-month" style="color: #cf0;"
-						title="Month" tabindex="1">
+						title="Month" tabindex="0">
 				  <option value="1">Jan
 				  <option value="2">Feb
 				  <option value="3">Mar
@@ -591,34 +591,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				</select>
 		  		<input type="button" id="datetime-month-up" class="optionnonblock"
 					   style="margin-left: 0; padding: 0; color: #cf0;"
-					   value="&#x25b2;" tabindex="1">
+					   value="&#x25b2;" tabindex="0">
 				</div>
 			  &nbsp;
               <input type="number" id="datetime-date" class="d3" min="0" max="32"
-					 title="Day of Month" tabindex="1">
+					 title="Day of Month" tabindex="0">
 			</td>
 		  </tr>
 		  <tr>
             <td colspan="5">
 					<input type="number" id="datetime-hours" class="d2" min="-1" max="24"
-						   title="Hour (0-23)" tabindex="1">h
+						   title="Hour (0-23)" tabindex="0">h
               		<input type="number" id="datetime-minutes" class="d2" min="-1" max="60"
-						   title="Minute" tabindex="1">m
+						   title="Minute" tabindex="0">m
               		<input type="number" id="datetime-seconds" class="d2" min="-1" max="60"
-						   title="Second" tabindex="1">s
+						   title="Second" tabindex="0">s
 					&nbsp;&nbsp;<span id="timezone-span"></span>
 			</td>
 		  </tr>
 		  <tr>
             <td colspan="2">
 			  <input type="button" class="nonoption" id="real-time"
-					  title="Set current time, rate 1, clock started." tabindex="1"
+					  title="Set current time, rate 1, clock started." tabindex="0"
 					 value="Use Real Time">
 			</td>
             <td colspan="3">
 			  <input type="button" id="localtime" class="nonoption"
 			   title="Set timezone &ndash; UTC or local time as set on the computer."
-			   value="Toggle UTC" tabindex="1">
+			   value="Toggle UTC" tabindex="0">
 			</td>
 		  </tr>
           <tr class="advanced">
@@ -629,22 +629,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</td>
 			<td title="Number of planetarium seconds per real second.">
               <input type="number" class="d4" id="time-rate" min="-500" max="500"
-					 step=".1" tabindex="1">
+					 step=".1" tabindex="0">
 			</td>
 			<td>
               <input type="button" class="nonoption" id="time-rate-one"
 					 style="align:right;" id="rate-1"
-					 value="Set Rate To 1" tabindex="1">
+					 value="Set Rate To 1" tabindex="0">
 			</td>
           </tr>
 		  <tr class="advanced">
 			<td title="Time offset from UTC" colspan="2">
 			  UTC &plus;
-			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="1">
+			  <input type="number" class="d5" id="gmt_offset" min="-12" max="14" step=".25" tabindex="0">
 			</td>
             <td colspan="3">
               <input type="button" class="nonoption" id="toggle-clock"
-					 value="Clock Running" tabindex="1">
+					 value="Clock Running" tabindex="0">
 			</td>
           </tr>
 		</table>
@@ -655,7 +655,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Size of planets, brightness of Sun.">
 	  	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="planets-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="planets-button" value="&plus;" tabindex="0"></td>
 		  <td>Planet Max Magnification</td>
 		</tr>
 	  </table>
@@ -672,7 +672,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="planetmag-number" min="1" max="1000"
-				   step=".1" tabindex="1">
+				   step=".1" tabindex="0">
           </td>
         </tr>
         <tr id="sun_mag_row">
@@ -685,7 +685,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="sunmoonmag-number" min="1" max="100" step=".1"
-                   tabindex="1">
+                   tabindex="0">
           </td>
         </tr>
         <tr id="localsystemmag-row">
@@ -698,7 +698,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="localsystemmag-number" min="1" max="100"
-				   step=".1" tabindex="1">
+				   step=".1" tabindex="0">
           </td>
         </tr>
         <tr class="advanced">
@@ -711,14 +711,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="sunbrightness-number" min="1" max="20" step=".1"
-                   tabindex="1">
+                   tabindex="0">
           </td>
         </tr>
 		<tr class="advanced">
 		  <td colspan="2">
 			<input type="button" class="centered" id="restorePlanetDefaults"
 				   value="Restore Planet Defaults"
-				   title="Planet mag. 40, Sun/Moon mag. 5, other moons mag. 1, Sun brightness 2." tabindex="1">
+				   title="Planet mag. 40, Sun/Moon mag. 5, other moons mag. 1, Sun brightness 2." tabindex="0">
 		  </td>
 		</tr>
       </table>
@@ -728,7 +728,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		 title="Size, brightness, and color intensity of stars.">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="stars-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="stars-button" value="&plus;" tabindex="0"></td>
 		  <td>Stars</td>
 		</tr>
 	  </table>
@@ -745,7 +745,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
-                   tabindex="1">
+                   tabindex="0">
           </td>
         </tr>
         <tr title="Color intensity of stars" class="advanced">
@@ -758,14 +758,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d4" id="colorlevel-number" min="0" max="10" step=".1"
-                   tabindex="1">
+                   tabindex="0">
           </td>
         </tr>
 		<tr class="advanced">
 		  <td colspan="2">
 			<input type="button" class="centered" id="restoreStarDefaults"
 				   value="Restore Star Defaults"
-				   title="Brightness 60, color level 5" tabindex="1">
+				   title="Brightness 60, color level 5" tabindex="0">
 		  </td>
 		</tr>
       </table>
@@ -774,7 +774,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div class="accordion" id="audio_heading" style="display:none">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="audio-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="audio-button" value="&plus;" tabindex="0"></td>
 		  <td>Audio</td>
 		</tr>
 	  </table>
@@ -787,7 +787,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			Audio &ndash; must enable <br> each time you load <br> the Planetarium
 		  </td>
 		  <td>
-			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="1">
+			&nbsp;<input type="button" id="audio_enabled" value="Disabled" tabindex="0">
 		  </td>
 		</tr>
 		</table>
@@ -803,7 +803,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d3" id="noiseHz-number" min="10" max="1000"
-				   step="1" tabindex="1">
+				   step="1" tabindex="0">
           </td>
         </tr>
 		-->
@@ -818,7 +818,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d3" id="planetHalo-number" min="0" max="5"
-				   step="0.1" tabindex="1">
+				   step="0.1" tabindex="0">
           </td>
         </tr>
 		-->
@@ -832,7 +832,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d3" id="starVolume-number" min="0" max="1"
-				   step=".01" tabindex="1">
+				   step=".01" tabindex="0">
           </td>
         </tr>
 		<tr class="advanced" title="Width of sound halo around a star, as a fraction of the radius of the star.">
@@ -845,26 +845,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d3" id="starHalo-number" min="0" max="50"
-				   step=".2" tabindex="1">
+				   step=".2" tabindex="0">
           </td>
         </tr>
 		<tr class="advanced">
 		  <td>Star waves</td>
 		  <td colspan="2">
-			<select class="cpselect" id="starWaveType" value="1000" tabindex="1">
+			<select class="cpselect" id="starWaveType" value="1000" tabindex="0">
 			  <option value="sine">Sine</option>
 			  <option value="square">Square</option>
 			  <option value="triangle">Triangle</option>
 			  <option value="sawtooth">Sawtooth</option>
 			</select>
 			<!--
-			<select class="cpselect" id="starOscCt" value="1000" tabindex="1">
+			<select class="cpselect" id="starOscCt" value="1000" tabindex="0">
 			  <option value="1">1</option>
 			  <option value="2">2</option>
 			  <option value="3">3</option>
 			  <option value="4">4</option>
 			</select>
-			<select class="cpselect" id="starCents" value="1000" tabindex="1">
+			<select class="cpselect" id="starCents" value="1000" tabindex="0">
 			  <option value="1">1</option>
 			  <option value="2">2</option>
 			  <option value="3">3</option>
@@ -876,7 +876,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<tr class="advanced">
 		  <td>Star tones</td>
 		  <td>
-			<select class="cpselect" id="starTones" value="1000" tabindex="1">
+			<select class="cpselect" id="starTones" value="1000" tabindex="0">
 			  <option value="0">Infinite</option>
 			  <option value="12">12-tone</option>
 			  <option value="7">Diatonic</option>
@@ -895,26 +895,26 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
           <td>
             <input type="number" class="d3" id="planetVolume-number" min="0" max="1"
-				   step=".01" tabindex="1">
+				   step=".01" tabindex="0">
           </td>
         </tr>
 		<!--
 		<tr class="advanced">
 		  <td>Planet waves</td>
 		  <td colspan="2">
-			<select class="cpselect" id="planetWaveType" value="1000" tabindex="1">
+			<select class="cpselect" id="planetWaveType" value="1000" tabindex="0">
 			  <option value="sine">Sine</option>
 			  <option value="square">Square</option>
 			  <option value="triangle">Triangle</option>
 			  <option value="sawtooth">Sawtooth</option>
 			</select>
-			<select class="cpselect" id="planetOscCt" value="1000" tabindex="1">
+			<select class="cpselect" id="planetOscCt" value="1000" tabindex="0">
 			  <option value="1">1</option>
 			  <option value="2">2</option>
 			  <option value="3">3</option>
 			  <option value="4">4</option>
 			</select>
-			<select class="cpselect" id="planetCents" value="1000" tabindex="1">
+			<select class="cpselect" id="planetCents" value="1000" tabindex="0">
 			  <option value="1">1</option>
 			  <option value="2">2</option>
 			  <option value="3">3</option>
@@ -925,7 +925,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<tr class="advanced">
 		  <td>Planet tones</td>
 		  <td>
-			<select class="cpselect" id="planetTones" value="1000" tabindex="1">
+			<select class="cpselect" id="planetTones" value="1000" tabindex="0">
 			  <option value="0">Infinite</option>
 			  <option value="12">12-tone</option>
 			  <option value="-7">Diatonic</option>
@@ -939,7 +939,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td colspan="2">
 			<input type="button" class="centered" id="restoreAudioDefaults"
 				   value="Restore Audio Defaults"
-				   title="Planet volume 0.5, Star volume 0.5, Star halo 10.0" tabindex="1">
+				   title="Planet volume 0.5, Star volume 0.5, Star halo 10.0" tabindex="0">
 		  </td>
 		</tr>
 	  </table>
@@ -949,7 +949,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  title="Options are settings that I think you will not change often.  They are not reset by &quot;All Defaults&quot;.">
 	  <table>
 		<tr>
-		  <td><input type="button" style="width: 1em;" id="options-button" value="&plus;" tabindex="1"></td>
+		  <td><input type="button" style="width: 1em;" id="options-button" value="&plus;" tabindex="0"></td>
 		  <td>Options</td>
 		</tr>
 	  </table>
@@ -958,54 +958,54 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <table class="nonoption rowspaced">
 		<tr class="advanced">
           <td id="trackball-row">
-			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="1">
+			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="0">
           </td>
           <td title="Turn NESW indications on or off" id="directions-row">
-			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="1">
+			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="0">
           </td>
 		</tr>
 		<tr class="advanced" title="Use equally spaced colors or an alternate palette.">
 		  <td>Label Colors</td>
           <td>
-			<input type="button" id="labelpalette" value="Equi-spaced" tabindex="1">
+			<input type="button" id="labelpalette" value="Equi-spaced" tabindex="0">
 		  </td>
 		</tr>
         <tr class="advanced" title="Whether to show actions at lower left of main screen.">
 		  <td>Annotation</td>
 		  <td>
-			<input type="button" id="annotate" value="OFF" tabindex="1">
+			<input type="button" id="annotate" value="OFF" tabindex="0">
 		  </td>
 		</tr>
         <tr class="advanced">
 		  <td>Onscreen controls</td>
 		  <td title="Whether onscreen controls show at upper right of main screen.">
-			&nbsp;<input type="button" id="os_controls_on" value="Maybe" tabindex="1">
+			&nbsp;<input type="button" id="os_controls_on" value="Maybe" tabindex="0">
 		  </td>
 		</tr>
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">
 		  <td>Jaunt alt. factor</td>
 		  <td>
-			&nbsp;<input type="number" class="d4" id="jauntAltFactor-number" min="1" max="10000" step=".1" value="0" tabindex="1">
+			&nbsp;<input type="number" class="d4" id="jauntAltFactor-number" min="1" max="10000" step=".1" value="0" tabindex="0">
 		  </td>
 		</tr>
         <!-- <tr class="advanced"> -->
 		<tr style="display: none">
 		  <td>Free Mode</td>
 		  <td>
-			&nbsp;<input type="button" id="free_mode_enabled" value="Disabled" tabindex="1">
+			&nbsp;<input type="button" id="free_mode_enabled" value="Disabled" tabindex="0">
 		  </td>
 		</tr>
 		<tr class="advanced">
 		  <td>Audio Controls</td>
 		  <td>
-			&nbsp;<input type="button" id="show_audio" value="Disabled" tabindex="1">
+			&nbsp;<input type="button" id="show_audio" value="Disabled" tabindex="0">
 		  </td>
 		</tr>
 		<!--
 		<tr class="advanced">
 		  <td colspan="2"><input type="button" class="centered" id="exportImport"
 								 value="Export/Import Settings"
-								 tabindex="1"></td>
+								 tabindex="0"></td>
 		</tr>
 		-->
 	  </table>
@@ -1016,50 +1016,50 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	<canvas id="crosshairs-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;">
 	</canvas>
   </div>
-  <input type="button" id="ctrlTab" class="ctrlTab" tabIndex="1" value="Controls">
+  <input type="button" id="ctrlTab" class="ctrlTab" tabindex="0" value="Controls">
   <div id="os-time" class="onscreen_controls top_right">
 
 	<table>
 	  <tr>
 		<td id="os-planet">
 		  <input type="button" id="os-alt-down"
-				 value="&#x25bc;" tabindex="1"
+				 value="&#x25bc;" tabindex="0"
 				 title="Reduce altitude.">
 		  <span id="os-planet-span"></span>
 		  <input type="button" id="os-alt-up"
-				 value="&#x25b2;" tabindex="1"
+				 value="&#x25b2;" tabindex="0"
 				 title="Increase altitude.">
 		</td><td>
 		  <input type="button" id="os-year-up"
 					   style="width: 2.8em; text-align: center;"
-					   value="&#x25b2;" tabindex="1">
+					   value="&#x25b2;" tabindex="0">
 		</td><td>
 		  <input type="button" id="os-month-up"
 				 style="width: 2em;"
-				 value="&#x25b2;" tabindex="1">
+				 value="&#x25b2;" tabindex="0">
 		</td><td>
 		  <input type="button" id="os-date-up" class="d1"
-				 value="&#x25b2;" tabindex="1">
+				 value="&#x25b2;" tabindex="0">
 		</td><td>
 		  &nbsp;
 		</td><td>
 		  <input type="button" id="os-hours-up" class="d1"
-				 value="&#x25b2;" tabindex="1">
+				 value="&#x25b2;" tabindex="0">
 		</td><td>
 		</td><td>
 		  <input type="button" id="os-minutes-up" class="d1"
-				 value="&#x25b2;" tabindex="1">
+				 value="&#x25b2;" tabindex="0">
 		</td><td>
 		</td><td>
 		  <input type="button" id="os-seconds-up" class="d1"
-				 value="&#x25b2;" tabindex="1">
+				 value="&#x25b2;" tabindex="0">
 		</td><td>
 		  &nbsp;
 	  </td></tr>
 	  <tr>
 		<td>
 		  <input type="button" id="os-real-time"
-				 value="Real Time" tabindex="1"
+				 value="Real Time" tabindex="0"
 				 title="Set current time, rate 1, clock started.">
 		</td><td id="os-year" style="width: 2.8em; text-align: center;" title="Year">
 		</td><td id="os-month" style="width: 2em;" title="Month">
@@ -1079,32 +1079,32 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  <tr>
 		<td>
 		  <input type="button" id="os-floating"
-				 value="Fixed" tabindex="1"
+				 value="Fixed" tabindex="0"
 				 title="Whether location rotates with planet (fixed) or not (floating).">
 		</td><td>
 		  <input type="button" id="os-year-down"
 				 style="width: 2.8em; text-align: center;"
-					   value="&#x25bc;" tabindex="1">
+					   value="&#x25bc;" tabindex="0">
 		</td><td>
 		  <input type="button" id="os-month-down"
 				 style="width: 2em; text-align: center;"
-				 value="&#x25bc;" tabindex="1">
+				 value="&#x25bc;" tabindex="0">
 		</td><td>
 		  <input type="button" id="os-date-down" class="d1"
-				 value="&#x25bc;" tabindex="1">
+				 value="&#x25bc;" tabindex="0">
 		</td><td>
 		  &nbsp;
 		</td><td>
 		  <input type="button" id="os-hours-down" class="d1"
-				 value="&#x25bc;" tabindex="1">
+				 value="&#x25bc;" tabindex="0">
 		</td><td>
 		</td><td>
 		  <input type="button" id="os-minutes-down" class="d1"
-				 value="&#x25bc;" tabindex="1">
+				 value="&#x25bc;" tabindex="0">
 		</td><td>
 		</td><td>
 		  <input type="button" id="os-seconds-down" class="d1"
-				 value="&#x25bc;" tabindex="1">
+				 value="&#x25bc;" tabindex="0">
 		</td><td>
 		  &nbsp;
 	  </td></tr>
@@ -1113,7 +1113,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<!-- Div which will hold the renderer output -->
 		<div id="WebGL-output" style="width:100%; height: 100%; top: 0px; padding: 0px; margin: 0px; position: relative; outline: none;">
 		  <canvas id="webgl-canvas" style="width: 100%; height: 100%; margin: 0px; padding: 0px;"
-				  tabIndex="1"></canvas>
+				  tabindex="0"></canvas>
 		  <div id="msg" style="display:none"></div>
 		  <div id="annotation" class="annotation" style="display:none"></div>
 		  <div id="exIm" style="display:none; height: 90%">
@@ -1123,19 +1123,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  then press "import".<br>
 			  Reload the planetarium page to revert to your pre-import settings.
 			</div>
-			<textarea id="settingsText" tabindex="1" style="margin-left: 1ex; max-height: 80%"></textarea><br>
+			<textarea id="settingsText" tabindex="0" style="margin-left: 1ex; max-height: 80%"></textarea><br>
 			<input type="button" class="centered" id="exportButton"
 				 value="Export"
-				 tabindex="1">
+				 tabindex="0">
 			<input type="button" class="centered" id="importButton"
 				 value="Import"
-				 tabindex="1">
+				 tabindex="0">
 			<input type="button" class="centered" id="clearExIm"
 				 value="Clear"
-				 tabindex="1">
+				 tabindex="0">
 			<input type="button" class="centered" id="dismissExIm"
 				 value="Dismiss"
-				 tabindex="1">
+				 tabindex="0">
 		  </div>
 		</div>
 	  </td>
