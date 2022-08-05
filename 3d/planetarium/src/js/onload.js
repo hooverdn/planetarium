@@ -232,7 +232,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let warning = document.getElementById( 'warning' );
 		warning.style.display = 'block';
 
-		let warningAccepted = localStorage.getItem( 'warningAccepted' );
+		let warningAccepted = localStorage.getItem( 'warningAccepted' ) === 'true';
 		addListenerById( 'continue', 'click', function () {
 
 			warning.style.display = 'none';
@@ -244,10 +244,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let resetDefaultsBtn = document.getElementById( 'resetDefaults' );
 		let continueBtn = document.getElementById( 'continue' );
 
-		resetDefaultsBtn.disabled = warningAccepted !== 'true';
-		continueBtn.disabled = warningAccepted !== 'true';
-		resetDefaultsBtn.style.opacity = warningAccepted === 'true' ? 1 : 0.4;
-		continueBtn.style.opacity = warningAccepted === 'true' ? 1 : 0.4;
+		resetDefaultsBtn.disabled = ! warningAccepted;
+		continueBtn.disabled = ! warningAccepted;
+		resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
+		continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
 		addListenerById( 'back2', 'click', function () {
 
@@ -257,33 +257,17 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'resetDefaults', 'click', HC.restoreAllDefaults );
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
-		warningChecked.checked = warningAccepted === 'true';
-		warningChecked.addEventListener( 'change', function () {
+		warningChecked.value = warningAccepted ? '\u2713' : '\u25A0';
+		warningChecked.addEventListener( 'click', function () {
 
-			let warningAccepted = warningChecked.checked;
-			localStorage.setItem( 'warningAccepted', warningAccepted );
+			let warningAccepted = warningChecked.value === '\u25A0';
+			localStorage.setItem( 'warningAccepted', warningAccepted ? 'true' : 'false' );
+			warningChecked.value = warningAccepted ? '\u2713' : '\u25A0';
 
 			resetDefaultsBtn.disabled = ! warningAccepted;
 			continueBtn.disabled = ! warningAccepted;
 			resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
 			continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
-
-		}, true );
-		warningChecked.addEventListener( 'keyup', function ( ev ) {
-
-			if ( ev.key === 'Enter' ) {
-
-				warningChecked.checked = ! warningChecked.checked;
-
-				let warningAccepted = warningChecked.checked;
-				localStorage.setItem( 'warningAccepted', warningAccepted );
-
-				resetDefaultsBtn.disabled = ! warningAccepted;
-				continueBtn.disabled = ! warningAccepted;
-				resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
-				continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
-
-			}
 
 		}, true );
 
