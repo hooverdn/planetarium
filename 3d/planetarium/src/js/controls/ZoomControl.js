@@ -78,6 +78,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		scope.domElement.removeEventListener( 'touchstart', onTouchStart, false );
 		scope.domElement.removeEventListener( 'touchend', onTouchEnd, false );
 		scope.domElement.removeEventListener( 'touchmove', onTouchMove, false );
+		scope.domElement.removeEventListener( 'keydown', onKey, false );
 
 	};
 
@@ -301,11 +302,46 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	}
 
+	function onKey( keyEvent ) {
+
+		switch ( keyEvent.key ) {
+
+		case '-':
+		case '_':
+			viewer.zoom = Math.max( 1.0, viewer.zoom * 0.9 );
+			break;
+
+		case '+':
+		case '=':
+			viewer.zoom = viewer.zoom * 1.1;
+			break;
+
+		case 'PageDown':
+			viewer.setAltitude( viewer.altitude * 0.9 );
+			break;
+
+		case 'PageUp':
+			viewer.setAltitude( viewer.altitude * 1.1 );
+			break;
+
+		default:
+			return;
+
+		}
+
+		Annotation.annotate( 'Key ' + keyEvent.key );
+		keyEvent.preventDefault();
+		keyEvent.stopPropagation();
+
+	}
+
 	scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
 
 	scope.domElement.addEventListener( 'touchstart', onTouchStart, false );
 	scope.domElement.addEventListener( 'touchend', onTouchEnd, false );
 	scope.domElement.addEventListener( 'touchmove', onTouchMove, false );
+
+	scope.domElement.addEventListener( 'keydown', onKey, false );
 
 };
 

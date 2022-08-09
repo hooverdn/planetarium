@@ -423,7 +423,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 	function key( keyEvent ) {
 
-		// This doesn't cause any roll, whether roll is on or not.
+		// Note: NoRoll is handled in Viewer.
 
 		switch ( keyEvent.key ) {
 
@@ -443,12 +443,14 @@ let CameraControl = function ( viewer, renderer ) {
 			localQ.setFromAxisAngle( Utils.yaxis, - Math.PI / 180 );
 			break;
 
-		case 'PageUp':
-			localQ.setFromAxisAngle( Utils.zaxis, Math.PI / 180 );
+		case 'r':
+		case 'R':
+			localQ.setFromAxisAngle( Utils.zaxis, - Math.PI / 180 );
 			break;
 
-		case 'PageDown':
-			localQ.setFromAxisAngle( Utils.zaxis, - Math.PI / 180 );
+		case 't':
+		case 'T':
+			localQ.setFromAxisAngle( Utils.zaxis, Math.PI / 180 );
 			break;
 
 		default:
@@ -456,6 +458,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 		}
 
+		Annotation.annotate( 'Key ' + keyEvent.key );
 		keyEvent.preventDefault();
 		keyEvent.stopPropagation();
 

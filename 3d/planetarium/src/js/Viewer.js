@@ -183,6 +183,18 @@ class Viewer {
 
 	}
 
+	get zoom() {
+
+		return this.camera.zoom;
+
+	}
+
+	set zoom( zoom ) {
+
+		this.setZoom( zoom );
+
+	}
+
 	setZoom( zoom ) {
 
 		const tracking = ssettings.get( 'view', 'tracking' );
@@ -578,7 +590,7 @@ class Viewer {
 	}
 
 
-	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet ) {
+	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, touch ) {
 
 		let oldJauntSpeed =
 			this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
@@ -586,10 +598,21 @@ class Viewer {
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
 
-		Annotation.error(
-			`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
-			'nofade',
-		);
+		if ( touch ) {
+
+			Annotation.error(
+				`Long touch&ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
+				'nofade',
+			);
+
+		} else {
+
+			Annotation.error(
+				`Left-click &ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
+				'nofade',
+			);
+
+		}
 
 		this.camera.updateWorldMatrix( true );
 
@@ -752,7 +775,7 @@ class Viewer {
 	}
 
 
-	setHomePlanet( planetName, jaunt ) {
+	setHomePlanet( planetName, jaunt, touch ) {
 
 		// If slow jaunt is in progress, cancel it.
 		if ( this.slowJauntIntervalId !== undefined ) {
@@ -790,7 +813,7 @@ class Viewer {
 		if ( jauntSpeed == 0 )
 			return this.setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet );
 		else
-			return this.setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, jauntSpeed );
+			return this.setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, touch );
 
 		return false;
 

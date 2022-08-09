@@ -345,7 +345,7 @@ class LabeledStar extends DecoratedStar {
 			let starLabel = star.label;
 			if ( ! starLabel ) continue;
 
-			let visible = starLabel.minZoom * starLabel.minZoom <= camera.zoom;
+			let visible = starLabel.minZoom * Math.min( 1.7, starLabel.minZoom ) <= camera.zoom;
 
 			starLabel.setVisible( visible, LabeledStar.labelGroup );
 

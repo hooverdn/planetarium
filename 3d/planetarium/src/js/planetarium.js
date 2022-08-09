@@ -38,6 +38,7 @@ import {
 } from '../../js/three.js/three.module.js';
 import { ssettings, } from './SSettings.js';
 import HtmlView from './HtmlView.js';
+import HtmlController from './HtmlController.js';
 import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
@@ -978,6 +979,12 @@ function init2( window ) {
 
 				let star = starsNearRay[ idx ];
 				msgHTML += star.name; // long name //star.getDataString();
+				if ( star.magnitude ) {
+
+					msgHTML += ' (' + star.magnitude + ')';
+
+				}
+
 				firstBodyThisTime = firstBodyThisTime || star;
 				// for debugging:  + ' ' +  intersections[idx].distance;
 				//displayed[ intersections[ idx ] ] = true;
@@ -1270,23 +1277,33 @@ function init2( window ) {
 
 	function onDocumentKeyEvent( ev ) {
 
-		switch ( ev.code ) {
+		switch ( ev.key ) {
 
 		case 'Escape':
 
 			ev.preventDefault();
 			ev.stopPropagation();
 
-			Annotation.annotate( 'Escape key' );
+			Annotation.annotate( 'Escape' );
 			toggleControlPanel();
 			break;
 
-		case 'KeyL':
-			// toggle labels
+		case 'c':
+		case 'C':
+			// cycle labels
+			Annotation.annotate( 'Key C' );
+			HtmlController.updateLabelpalette( 'information', 'labelpalette' );
+			break;
+
+		case 'l':
+		case 'L':
+			// cycle labels
+			Annotation.annotate( 'Key L' );
 			labelManager.nextDisplayMode();
 			break;
 
-		case 'KeyS':
+		case 's':
+		case 'S':
 			Script.run(
 				renderer.domElement,
 				() => ( refresh(), render() ),
@@ -1344,7 +1361,7 @@ function init2( window ) {
 
 						jauntTimeout = undefined;
 
-						API.setHomePlanet( planetName, true );
+						API.setHomePlanet( planetName, true, true );
 						showInfo( pageX, pageY );
 
 					}, 400 );
