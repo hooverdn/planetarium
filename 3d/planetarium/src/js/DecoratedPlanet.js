@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2021  Douglas N. Hoover
+ * Copyright © 2017-2022  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -62,9 +62,6 @@ import {
 	proteusModel,
 	larissaModel,
 } from './datalib.js';
-
-const roundTo2 = Utils.roundTo2;
-const roundTo4 = Utils.roundTo4;
 
 const raDeclDist = {};
 
@@ -557,9 +554,7 @@ class DecoratedPlanet {
 			  distance.toFixed( 2 ) + ' AU';
 
 		return this.name +
-		//'; RA: ' + roundTo2( raDeclDist.ra ) +
-		//'\u00b0, D: ' + roundTo2( raDeclDist.decl ) + '\u00b0, ' +
-		' ' + distanceStr + ' (' + Utils.roundTo1( this.mag ) + 'x)';
+			' ' + distanceStr + ' (' + Utils.roundTo1( this.mag ) + 'x)';
 
 	}
 
@@ -740,11 +735,9 @@ class DecoratedPlanet {
 
 			let planetWorldPosition = new Vector3();
 			let ringMeshViewPosition = new Vector3();
-			let sunWorldScale = new Vector3();
 			let sunWorldPosition = new Vector3();
 			let sunWorldPosition2 = new Vector3();
 			let cameraWorldPosition = new Vector3();
-			let worldScale = new Vector3();
 
 			return function ( renderer, scene, camera, geometry, material ) {
 
@@ -755,9 +748,7 @@ class DecoratedPlanet {
 					if ( planets.sun && planets.sun.mesh ) {
 
 						let sunMesh = planets.sun.mesh;
-						sunMesh.getWorldScale( sunWorldScale );
-						material.uniforms.sunRadius.value =
-							sunWorldScale.x * sunMesh.geometry.parameters.radius;
+						material.uniforms.sunRadius.value = planets.sun.radius;
 
 						if ( rings.fwdScatterFF ) {
 
@@ -810,12 +801,11 @@ class DecoratedPlanet {
 
 							ringMesh.getWorldPosition( ringMeshViewPosition );
 							ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-							ringMesh.getWorldScale( worldScale );
 							material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 							material.uniforms.ringInnerRadius.value
-								= worldScale.x * ringMesh.geometry.parameters.innerRadius;
+								= ringMesh.geometry.parameters.innerRadius;
 							material.uniforms.ringOuterRadius.value
-								= worldScale.x * ringMesh.geometry.parameters.outerRadius;
+								= ringMesh.geometry.parameters.outerRadius;
 
 						}
 
@@ -849,10 +839,7 @@ class DecoratedPlanet {
 									ctr.applyMatrix4( camera.matrixWorldInverse );
 
 									let mesh = shadowingMeshes[ idx ];
-									mesh.getWorldScale( worldScale );
-
-									radii[ idx ] = worldScale.x
-										* mesh.planet.getGeometryRadius();
+									radii[ idx ] = mesh.planet.radius;
 
 								}
 
@@ -990,16 +977,12 @@ class DecoratedPlanet {
 		this.mesh.onBeforeRender = function () {
 
 			let worldPosition = new Vector3();
-			let worldScale = new Vector3();
 			let cameraWorldPosition = new Vector3();
 			let planetWorldPosition = new Vector3();
 			let sunWorldPosition = new Vector3();
 			let sunWorldPosition2 = new Vector3();
-			let sunWorldScale = new Vector3();
-			let shinebackWorldScale = new Vector3();
 
 			let ringMeshViewPosition = new Vector3();
-			let ringMeshWorldScale = new Vector3();
 			let tmp = new Vector3();
 			let sameSide = undefined;
 
@@ -1009,7 +992,6 @@ class DecoratedPlanet {
 				if ( planets.sun && planets.sun.mesh ) {
 
 					self.mesh.getWorldPosition( worldPosition );
-					self.mesh.getWorldScale( worldScale );
 
 					let shadowingMeshes =
 						shadowNames.map( nm => ( planets[ nm ] || moons[ nm ] ).mesh );
@@ -1017,7 +999,6 @@ class DecoratedPlanet {
 						mesh =>
 							( mesh ? mesh.getWorldPosition( new Vector3() ) : null ) );
 					sunMesh.getWorldPosition( sunWorldPosition );
-					sunMesh.getWorldScale( sunWorldScale );
 
 					if ( self.dusty ) {
 
@@ -1055,26 +1036,21 @@ class DecoratedPlanet {
 						let shinebackCenter =
 							material.uniforms.shinebackCenter.value;
 						shinebackPlanet.getWorldPosition( shinebackCenter );
-						shinebackPlanet.mesh.getWorldScale( shinebackWorldScale );
 						let proportionEclipsed =
 							Geometry.proportionShadowed(
 								sunWorldPosition,
-								sunWorldScale.x * sunMesh.geometry.parameters.radius,
+								planets.sun.radius,
 								worldPosition,
-								worldScale.x * self.getGeometryRadius(),
+								self.radius,
 								shinebackCenter,
-								shinebackWorldScale.x *
-									shinebackPlanet.getGeometryRadius()
+								shinebackPlanet.radius
 							);
 						material.uniforms.shinebackEclipsed.value = proportionEclipsed;
 
 						shinebackCenter.applyMatrix4( camera.matrixWorldInverse );
-						shinebackPlanet.mesh.getWorldScale( worldScale );
 
 						material.uniforms.shinebackRadius.value =
-							shinebackWorldScale.x *
-							shinebackPlanet.getGeometryRadius() /
-							shinebackPlanet.mag; //getPlanetMagnification();
+							shinebackPlanet.radius;
 
 						material.uniforms.sunIntensity.value
 							= ssettings.get( 'planets', 'sunbrightness' );
@@ -1100,11 +1076,7 @@ class DecoratedPlanet {
 								ctr.applyMatrix4( camera.matrixWorldInverse );
 
 								let mesh = shadowingMeshes[ idx ];
-								mesh.getWorldScale( worldScale );
-
-								// Should we use planet radius instead of geometry radius?
-								radii[ idx ] = worldScale.x
-									* mesh.planet.getGeometryRadius();
+								radii[ idx ] = mesh.planet.radius;
 
 							}
 
@@ -1112,8 +1084,7 @@ class DecoratedPlanet {
 
 					}
 
-					material.uniforms.sunRadius.value =
-						sunWorldScale.x * sunMesh.geometry.parameters.radius;
+					material.uniforms.sunRadius.value = planets.sun.radius;
 
 					if ( self.ringMeshes ) {
 
@@ -1124,12 +1095,11 @@ class DecoratedPlanet {
 
 						ringMesh.getWorldPosition( ringMeshViewPosition );
 						ringMeshViewPosition.applyMatrix4( camera.matrixWorldInverse );
-						ringMesh.getWorldScale( ringMeshWorldScale );
 						material.uniforms.ringCenter.value.copy( ringMeshViewPosition );
 						material.uniforms.ringInnerRadius.value
-							= ringMeshWorldScale.x * ringMesh.geometry.parameters.innerRadius;
+							= ringMesh.geometry.parameters.innerRadius;
 						material.uniforms.ringOuterRadius.value
-							= ringMeshWorldScale.x * ringMesh.geometry.parameters.outerRadius;
+							= ringMesh.geometry.parameters.outerRadius;
 
 						ringMesh.getWorldDirection( material.uniforms.ringNormal.value );
 						material.uniforms.ringNormal.value.applyMatrix4( camera.matrixWorldInverse );
