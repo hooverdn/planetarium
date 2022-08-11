@@ -23,7 +23,6 @@
  */
 
 import {
-	CircleBufferGeometry,
 	CylinderBufferGeometry,
 	Group,
 	Mesh,
@@ -78,12 +77,20 @@ class Trackball {
 				} )
 			);
 
-		const pointerGeometry = new CircleBufferGeometry( 10, 16 );
+		const pointerGeometryHome =
+			  new SphereBufferGeometry( 51, 16, 3, 0, Math.PI * 2, 0, Math.PI / 20 );
+		const pointerGeometryMoon =
+			  new SphereBufferGeometry( 51.1, 16, 1, 0, Math.PI * 2, 0, Math.PI / 37 );
+		const pointerGeometryParent =
+			  new SphereBufferGeometry( 50.5, 16, 4, 0, Math.PI * 2, 0, Math.PI / 17 );
+		const pointerGeometrySibling =
+			  new SphereBufferGeometry( 50.7, 16, 3, 0, Math.PI * 2, 0, Math.PI / 35 );
+
+		const pointerGeometryPole = pointerGeometryHome;
+
 		const bandGeometry = new CylinderBufferGeometry( 50.1, 50.1, 2, 32, 1, true );
 
-		function createPointerGroup( color, colorDim, scale, radiusFactor ) {
-
-			radiusFactor = radiusFactor || 1.0;
+		function createPointerGroup( color, colorDim, pointerGeometry ) {
 
 			const pointer = new Mesh(
 				pointerGeometry,
@@ -103,16 +110,13 @@ class Trackball {
 			const group = new Group();
 
 			group.add( pointer );
-			if ( scale ) pointer.scale.multiplyScalar( scale );
-			pointer.position.set( 0, 50.01 * radiusFactor, 0 );
-			pointer.rotation.x -= Math.PI / 2;
+			pointer.position.set( 0, 0, 0 );
 
 			if ( pointerDim ) {
 
 				group.add( pointerDim );
-				if ( scale ) pointerDim.scale.multiplyScalar( scale );
-				pointerDim.position.set( 0, - 50.01 * radiusFactor, 0 );
-				pointerDim.rotation.x += Math.PI / 2;
+				pointerDim.position.set( 0, 0, 0 );
+				pointerDim.rotation.x += Math.PI;
 
 			}
 
@@ -120,7 +124,7 @@ class Trackball {
 
 		}
 
-		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, 0.9 );
+		this.poleGroup = createPointerGroup( northPoleColor, southPoleColor, pointerGeometryPole );
 		let equator = new Mesh(
 			bandGeometry,
 			new MeshBasicMaterial( {
@@ -145,14 +149,16 @@ class Trackball {
 		this.poleGroup.add( ecliptic );
 		this.poleGroup.add( prime );
 
-		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, 0.8, 1.01 );
-		this.parentGroup = createPointerGroup( localColor, localOppColor, 1.0, 1.0002 );
+		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, pointerGeometryHome );
+		this.parentGroup = createPointerGroup( localColor, localOppColor, pointerGeometryParent );
 
 		this.moonGroups = [];
 		// 14 = max number of moons of a planet (Saturn).
 		for ( let idx = 0; idx < 14; idx ++ ) {
 
-			this.moonGroups.push( createPointerGroup( homePlanetColor, undefined, 0.4, 1.0005 ) );
+			this.moonGroups.push(
+				createPointerGroup( homePlanetColor, undefined, pointerGeometryMoon )
+			);
 
 		}
 
@@ -160,7 +166,9 @@ class Trackball {
 		// 13 = max number of moons of a planet (Saturn), minus one for home planet.
 		for ( let idx = 0; idx < 13; idx ++ ) {
 
-			this.siblingGroups.push( createPointerGroup( localColor, undefined, 0.5, 1.0003 ) );
+			this.siblingGroups.push(
+				createPointerGroup( localColor, undefined, pointerGeometrySibling )
+			);
 
 		}
 
