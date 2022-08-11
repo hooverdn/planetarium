@@ -1549,9 +1549,10 @@ function init2( window ) {
 
 		let lat = ssettings.get( 'location', 'latitude' );
 		let longt = ssettings.get( 'location', 'longitude' );
+		let alt = ssettings.get( 'location', 'altitude' );
 		let planetName = ssettings.get( 'location', 'planet' );
 		viewer.setHomePlanet( planetName );
-		viewer.setLatLong( lat, longt );
+		viewer.setLatLongAlt( lat, longt, alt );
 
 	} );
 

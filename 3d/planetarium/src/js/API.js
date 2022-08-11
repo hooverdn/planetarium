@@ -524,15 +524,6 @@ class API {
 	static restoreLocationDefaults() {
 
 		ssettings.restoreDefaults( 'location' );
-		if ( initialized ) {
-
-			viewer.setLatLong(
-				ssettings.get( 'location', 'latitude' ),
-				ssettings.get( 'location', 'longitude' )
-			);
-			viewer.setAltitude( ssettings.get( 'location', 'altitude' ) );
-
-		}
 
 	}
 

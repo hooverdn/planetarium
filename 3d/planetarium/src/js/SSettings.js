@@ -558,7 +558,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModes', 'jauntAltFactor' ],
+	location: [ 'floatModeCt', 'jauntAltFactor' ],
 	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
 	audio: [ 'show_audio' ],
 };
