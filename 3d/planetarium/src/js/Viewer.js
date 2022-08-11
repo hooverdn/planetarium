@@ -520,7 +520,7 @@ class Viewer {
 	}
 
 
-	setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet ) {
+	setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet, touch ) {
 
 		this.camera.updateWorldMatrix( true );
 
@@ -579,9 +579,19 @@ class Viewer {
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
 
-		Annotation.annotate(
-			`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
-		);
+		if ( touch ) {
+
+			Annotation.annotate(
+				`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
+			);
+
+		} else {
+
+			Annotation.annotate(
+				`Long touch &ndash; jaunt from ${fromName} to ${toName}.`
+			);
+
+		}
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
@@ -601,7 +611,7 @@ class Viewer {
 		if ( touch ) {
 
 			Annotation.error(
-				`Long touch&ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
+				`Long touch &ndash; jaunting from ${fromName} to ${toName} at ${oldJauntSpeed} times speed of light.`,
 				'nofade',
 			);
 

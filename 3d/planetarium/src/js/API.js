@@ -135,10 +135,10 @@ class API {
 
 	}
 
-	static setHomePlanet( planetName, jaunt ) {
+	static setHomePlanet( planetName, jaunt, touch ) {
 
 		planetName = planetName || ssettings.get( 'location', 'planet' );
-		if ( viewer.setHomePlanet( planetName, jaunt ) ) {
+		if ( viewer.setHomePlanet( planetName, jaunt, touch ) ) {
 
 			ssettings.set( 'location', 'planet', planetName );
 
