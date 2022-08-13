@@ -43,6 +43,7 @@ import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import DirectionText from './DirectionText.js';
+import TouchCircles from './TouchCircles.js';
 import Script from './Script.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -128,6 +129,8 @@ const planetsNearRayRel = [];
 let controls = null;
 let toggleControlPanel = undefined;
 let initialized = false;
+
+if ( document ) new TouchCircles( webglDiv, 'circle', 4 );
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
@@ -1337,7 +1340,7 @@ function init2( window ) {
 
 		case 1:
 			ev.preventDefault();
-			ev.stopPropagation();
+			//ev.stopPropagation();
 			singleTouch = true;
 			downX = pageX;
 			downY = pageY;
@@ -1397,7 +1400,7 @@ function init2( window ) {
 
 		case 1:
 			ev.preventDefault();
-			ev.stopPropagation();
+			//ev.stopPropagation();
 
 			if ( Math.abs( downX - pageX ) > 20 ||
 				 Math.abs( downY - pageY ) > 20 ) {

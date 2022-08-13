@@ -93,7 +93,6 @@ let ZoomControl = function ( viewer, domElement ) {
 	var mouse = new Vector2();
 	var zoomStart = new Vector2();
 	var zoomEnd = new Vector2();
-	var zoomDelta = new Vector2();
 
 	function getZoomScale( rate ) {
 
@@ -190,7 +189,6 @@ let ZoomControl = function ( viewer, domElement ) {
 		zoomEnd.set( 0, distance );
 
 		let ratio = zoomEnd.y / zoomStart.y;
-		zoomDelta.subVectors( zoomEnd, zoomStart );
 
 		if ( scope.zoomCallback && ratio != 1 ) {
 
@@ -277,7 +275,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		case 2:
 			event.preventDefault();
-			event.stopPropagation();
+			//event.stopPropagation();
 			Annotation.annotate( 'Two-finger pinch', 'quickfade' );
 			handleTouchMoveZoom( event );
 			break;
