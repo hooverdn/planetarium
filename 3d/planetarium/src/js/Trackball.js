@@ -190,6 +190,7 @@ class Trackball {
 		const self = this;
 		function setPlanet( planetName ) {
 
+			planetName = planetName || ssettings.get( 'location', 'planet' );
 			self.scene.clear();
 			self.scene.add( self.poleGroup );
 			self.scene.add( self.planetGroup );
@@ -274,6 +275,7 @@ class Trackball {
 		setPlanet( ssettings.get( 'location', 'planet' ) );
 
 		ssettings.addListener( 'location', 'planet', setPlanet );
+		ssettings.addListener( 'location', 'restore', setPlanet );
 
 
 		viewer.addViewListener( function () {
@@ -584,6 +586,7 @@ class Trackball {
 
 			case 1:
 
+				Annotation.annotate( 'Trackball one-finger drag' );
 				const point = getIntersectionPoint(
 					event.touches[ 0 ].clientX,
 					event.touches[ 0 ].clientY,
