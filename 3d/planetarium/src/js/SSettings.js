@@ -559,7 +559,7 @@ var defaultSettings = {
 
 let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor' ],
-	information: [ 'labelpalette', 'directions', 'trackball', 'annotate' ],
+	information: [ 'labelpalette', 'directions', 'trackball', 'annotate', 'controlpanel' ],
 	audio: [ 'show_audio' ],
 };
 
