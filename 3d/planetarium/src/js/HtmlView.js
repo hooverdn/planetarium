@@ -555,17 +555,18 @@ class HtmlView {
 	static setNumberLogarithmic( section, item, value ) {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
+		let offset = section === 'location' && item === 'altitude' ? 1 : 0;
 
 		var number = document.getElementById( item + '-number' );
 		if ( number ) {
 
-			const roundedString = roundToStepAsString( value, number.step );
-			if ( number.value == value || number.value === roundedString )
+			const roundedString = roundToStepAsString( value - offset, number.step );
+			if ( number.value == value - offset || number.value === roundedString )
 				return; // neither number nor range needs update
 
 			//if ( number !== document.activeElement ||
 
-			number.value = roundToStepAsString( value, number.step );
+			number.value = roundedString;
 
 		}
 

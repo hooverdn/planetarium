@@ -135,7 +135,9 @@ class HtmlController {
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				disp.value = roundToStepAsString( val, disp.step );
+				// This is only used for altitude - subtract 1 so
+				// surface is shown as altitude 0.
+				disp.value = roundToStepAsString( val - 1, disp.step );
 
 			}
 
@@ -171,6 +173,9 @@ class HtmlController {
 
 			let valOld = API.getSetting( section, item );
 			let val = parseFloat( input.value );
+
+			// surface is alt 0 on UI but 1 in settings.
+			if ( section === 'location' && item === 'altitude' ) val += 1;
 
 			if ( val !== max && val !== min ) {
 
@@ -412,16 +417,16 @@ class HtmlController {
 		let osControlsState;
 		switch ( document.getElementById( 'os_controls_on' ).value ) {
 
-		case 'Yes':
-			osControlsState = 'maybe';
+		case 'Maybe':
+			osControlsState = 'yes';
 			break;
 
-		case 'Maybe':
+		case 'Yes':
 			osControlsState = 'no';
 			break;
 
 		case 'No':
-			osControlsState = 'yes';
+			osControlsState = 'maybe';
 			break;
 
 		}
@@ -689,7 +694,8 @@ class HtmlController {
 
 		let input = document.getElementById( 'altitude-number' );
 		let step = parseFloat( input.step );
-		let min = parseFloat( input.min );
+		// For altitude, min is 0 in UI and 1 internally.
+		let min = parseFloat( input.min + 1 );
 
 		altInterval = window.setInterval( () => {
 
