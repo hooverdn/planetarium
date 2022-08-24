@@ -291,12 +291,15 @@ class DecoratedPlanet {
 				break;
 
 			case 'Moon':
-				this.mag = Math.max(
+				this.mag =
 					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-							   10 * this.radius, 0.20 ),
-					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
-							   45 * planets.earth.radius, 0.23 )
-				);
+								   10 * this.radius, 0.20 );
+				// this.mag = Math.max(
+				// 	adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+				// 			   10 * this.radius, 0.20 ),
+				// 	adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
+				// 			   45 * planets.earth.radius, 0.23 )
+				// );
 				break;
 
 			case 'Earth':
