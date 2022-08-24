@@ -524,17 +524,49 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <tr>
           <td title="Toggle lines of latitude, longitude, and ecliptic.">
 			<input type="button" id="os-lines" value="Lines" tabindex="0">
+			&nbsp;&nbsp;
           </td>
 		  <td title="Star and planet labels.  Same as double click.">
 			<input type="button" id="labels" value="All Labels" tabindex="0">
 		  </td>
-	    <!--<tr>
+		</tr>
+		<tr class="advanced">
+          <td id="trackball-row">
+			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="0">
+          </td>
+          <td title="Turn NESW indications on or off" id="directions-row">
+			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="0">
+          </td>
+		</tr>
+        <tr class="advanced" title="Whether to show actions at lower left of main screen.">
+		  <td>Annotations</td>
+		  <td>
+			<input type="button" id="annotate" value="Errors only" tabindex="0">
+		  </td>
+		</tr>
+		<tr class="advanced">
+          <td id="infobar-row">
+			Info bars
+		  </td>
+		  <td>
+			<input type="button" id="infobars" value="ON" tabindex="0">
+          </td>
+		</tr>
+		<tr class="advanced">
+          <td id="crosshairs-row">Crosshairs</td>
+		  <td><input type="button" id="crosshairs-button" value="ON" tabindex="0"></td>
+		</tr>
+		<tr class="advanced">
+          <td id="controlsab-row">Controls Tab&nbsp;&nbsp;</td>
+		  <td><input type="button" id="controlstab" value="ON" tabindex="0"></td>
+		</tr>
+		<tr class="advanced">
 		  <td colspan="3">
 		    <input type="button" id="restoreInformationDefaults"
 				   value="Restore Information Defaults"
 				   title="Lines ON, labels OFF, equi-spaced colors." tabindex="0">
 		  </td>
-        </tr>-->
+        </tr>
 	  </table>
     </div>
 
@@ -951,24 +983,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</div>
     <div id="options" class="control">
 	  <table class="nonoption rowspaced">
-		<tr class="advanced">
-          <td id="trackball-row">
-			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="0">
-          </td>
-          <td title="Turn NESW indications on or off" id="directions-row">
-			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="0">
-          </td>
-		</tr>
 		<tr class="advanced" title="Use equally spaced colors or an alternate palette.">
 		  <td>Label Colors</td>
           <td>
 			<input type="button" id="labelpalette" value="Equi-spaced" tabindex="0">
-		  </td>
-		</tr>
-        <tr class="advanced" title="Whether to show actions at lower left of main screen.">
-		  <td>Annotation</td>
-		  <td>
-			<input type="button" id="annotate" value="OFF" tabindex="0">
 		  </td>
 		</tr>
         <tr class="advanced">
@@ -980,7 +998,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">
 		  <td>Jaunt alt. factor</td>
 		  <td>
-			&nbsp;<input type="number" class="d4" id="jauntAltFactor-number" min="1" max="10000" step=".1" value="0" tabindex="0">
+			&nbsp;<input type="number" class="d5" id="jauntAltFactor-number" min="1" max="10000" step=".1" value="0" tabindex="0">
 		  </td>
 		</tr>
         <!-- <tr class="advanced"> -->

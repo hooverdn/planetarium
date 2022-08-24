@@ -165,7 +165,7 @@ class HtmlController {
 
 
 		let input = document.getElementById( item + '-' + type1 );
-		let step = parseFloat( input.step );
+		let step = Math.min( parseFloat( input.step ), 0.033 );
 		let min = parseFloat( input.min );
 		let max = parseFloat( input.max );
 
@@ -353,11 +353,19 @@ class HtmlController {
 
 	}
 
-	static toggleAnnotate( ev ) {
+	static cycleAnnotate( ev ) {
 
 		ev.preventDefault();
 		ev.stopPropagation();
-		API.toggleAnnotate();
+		API.cycleAnnotate();
+
+	}
+
+	static cycleInfoBars( ev ) {
+
+		ev.preventDefault();
+		ev.stopPropagation();
+		API.cycleInfoBars();
 
 	}
 
@@ -402,6 +410,20 @@ class HtmlController {
 
 		let trackballOn = API.getSetting( 'information', 'trackball' );
 		API.setSetting( 'information', 'trackball', ! trackballOn );
+
+	}
+
+	static toggleCrosshairs() {
+
+		let on = API.getSetting( 'information', 'crosshairs' );
+		API.setSetting( 'information', 'crosshairs', ! on );
+
+	}
+
+	static toggleControlsTab() {
+
+		let on = API.getSetting( 'information', 'controlstab' );
+		API.setSetting( 'information', 'controlstab', ! on );
 
 	}
 

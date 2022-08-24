@@ -24,6 +24,7 @@
 
 import Utils from './Utils.js';
 import API from './API.js';
+import Annotation from './Annotation.js';
 
 const floatModeNames = Utils.floatModeNames;
 
@@ -237,7 +238,7 @@ class HtmlView {
 
 		API.addSettingsListener( 'information', 'annotate', function ( value ) {
 
-			Thizz.setBoolean( 'information', 'annotate', value );
+			Thizz.setValue( 'information', 'annotate', value );
 
 		} );
 
@@ -309,6 +310,21 @@ class HtmlView {
 		API.addSettingsListener( 'information', 'trackball', function ( val ) {
 
 			Thizz.setBoolean( 'information', 'trackball', val );
+
+		} );
+		API.addSettingsListener( 'information', 'infobars', function ( val ) {
+
+			Thizz.setValue( 'information', 'infobars', val );
+
+		} );
+		API.addSettingsListener( 'information', 'crosshairs', function ( val ) {
+
+			Thizz.setBoolean( 'information', 'crosshairs', val );
+
+		} );
+		API.addSettingsListener( 'information', 'controlstab', function ( val ) {
+
+			Thizz.setBoolean( 'information', 'controlstab', val );
 
 		} );
 		// API.addSettingsListener(
@@ -601,17 +617,13 @@ class HtmlView {
 			break;
 
 		case 'directions':
-			document.getElementById( 'directions' ).value =
-				value ? 'ON' : 'OFF';
-			break;
-
 		case 'trackball':
-			document.getElementById( 'trackball' ).value =
-				value ? 'ON' : 'OFF';
+		case 'controlstab':
+			document.getElementById( item ).value = value ? 'ON' : 'OFF';
 			break;
 
-		case 'annotate':
-			document.getElementById( 'annotate' ).value =
+		case 'crosshairs':
+			document.getElementById( 'crosshairs-button' ).value =
 				value ? 'ON' : 'OFF';
 			break;
 
@@ -925,6 +937,54 @@ class HtmlView {
 
 		}
 
+		if ( section === 'information' && item === 'annotate' ) {
+
+			let valStr;
+
+			switch ( value ) {
+
+			case Annotation.ERRORS:
+				valStr = 'Warn';
+				break;
+
+			case Annotation.ALL:
+				valStr = 'All';
+				break;
+
+			case Annotation.NONE:
+				valStr = 'None';
+				break;
+
+			}
+
+			document.getElementById( 'annotate' ).value = valStr;
+
+		}
+
+		if ( section === 'information' && item === 'infobars' ) {
+
+			let valStr;
+
+			switch ( value ) {
+
+			case 'all':
+				valStr = 'All';
+				break;
+
+			case 'planets':
+				valStr = 'Planets';
+				break;
+
+			case 'none':
+				valStr = 'None';
+				break;
+
+			}
+
+			document.getElementById( 'infobars' ).value = valStr;
+
+		}
+
 		return value;
 
 	}
@@ -973,7 +1033,10 @@ class HtmlView {
 		Thizz.setValue( 'information', 'labelpalette' );
 		Thizz.setBoolean( 'information', 'directions' );
 		Thizz.setBoolean( 'information', 'trackball' );
-		Thizz.setBoolean( 'information', 'annotate' );
+		Thizz.setValue( 'information', 'infobars' );
+		Thizz.setBoolean( 'information', 'crosshairs' );
+		Thizz.setBoolean( 'information', 'constrolstab' );
+		Thizz.setValue( 'information', 'annotate' );
 		Thizz.setValue( 'information', 'os_controls_on' );
 
 	}

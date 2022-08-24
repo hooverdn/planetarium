@@ -910,52 +910,56 @@ function init2( window ) {
 
 		}
 
-		// XXX: do we need the zoom here?
-		planetsNearRay.length = 0;
-		ShadowStar.getPlanetsNearRay(
-			raycaster.ray,
-			Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 ),
-			planetsNearRay
-		);
+		if ( ssettings.get( 'information', 'infobars' ) !== 'none' ) {
 
-		if ( firstPlanetIntersected || planetsNearRay.length > 0 ) {
+			// XXX: do we need the zoom here?
+			planetsNearRay.length = 0;
+			ShadowStar.getPlanetsNearRay(
+				raycaster.ray,
+				Math.pow( ( touch ? 3 * tolerance : tolerance ) / viewer.getZoom(), 2 ),
+				planetsNearRay
+			);
 
-			let unixtime = time.getTime();
-			getPositionInSolarSystem( viewer.camera, pos );
+			if ( firstPlanetIntersected || planetsNearRay.length > 0 ) {
 
-			// We are keeping intersections and not just using
-			// planetsNearRay, because planetsNearRay finds only
-			// planets whose *center* is within a few degrees of the ray,
-			// whereas intersections can find objects whose disk is bigger
-			// than that.
-			// If the raycaster finds any planets, we only show the first
-			// one, and not any from planetsNearRay.  That is to avoid
-			// listing a planet and moons that can't be seen.  If a moon
-			// is in front of the planet, only it will be listed, but for
-			// now that seems rather neat.
+				let unixtime = time.getTime();
+				getPositionInSolarSystem( viewer.camera, pos );
 
-			if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
+				// We are keeping intersections and not just using
+				// planetsNearRay, because planetsNearRay finds only
+				// planets whose *center* is within a few degrees of the ray,
+				// whereas intersections can find objects whose disk is bigger
+				// than that.
+				// If the raycaster finds any planets, we only show the first
+				// one, and not any from planetsNearRay.  That is to avoid
+				// listing a planet and moons that can't be seen.  If a moon
+				// is in front of the planet, only it will be listed, but for
+				// now that seems rather neat.
 
-				if ( firstPlanetIntersected )
-					msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
-				firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
+				if ( firstPlanetIntersected !== lastFirstPlanet || msg.innerHTML !== '' ) {
 
-			}
-
-			for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
-
-				if ( msgHTML != '' ) {
-
-					msgHTML += '<br>';
+					if ( firstPlanetIntersected )
+						msgHTML += firstPlanetIntersected.getDataString( unixtime, pos );
+					firstBodyThisTime = firstBodyThisTime || firstPlanetIntersected;
 
 				}
 
-				let planet = planetsNearRay[ idx ];
-				if ( planet !== firstBodyThisTime &&
-					 ! planet.isPseudoplanet ) {
+				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-					msgHTML += planet.getDataString( unixtime, pos );
-					firstBodyThisTime = firstBodyThisTime || planet;
+					if ( msgHTML != '' ) {
+
+						msgHTML += '<br>';
+
+					}
+
+					let planet = planetsNearRay[ idx ];
+					if ( planet !== firstBodyThisTime &&
+						 ! planet.isPseudoplanet ) {
+
+						msgHTML += planet.getDataString( unixtime, pos );
+						firstBodyThisTime = firstBodyThisTime || planet;
+
+					}
 
 				}
 
@@ -963,7 +967,7 @@ function init2( window ) {
 
 		}
 
-		if ( ! firstPlanetIntersected ) {
+		if ( ! firstPlanetIntersected && ssettings.get( 'information', 'infobars' ) === 'all' ) {
 
 			starsNearRay.length = 0;
 			LabeledStar.getStarsNearRay(
@@ -1205,7 +1209,11 @@ function init2( window ) {
 		} else {
 
 			controlpanelDiv.style.display = 'none';
-			ctrlTab.style.display = 'block';
+			if ( ssettings.get( 'information', 'controlstab' ) ) {
+
+				ctrlTab.style.display = 'block';
+
+			}
 
 			if ( ssettings.get( 'information', 'os_controls_on' ) === 'no' ) {
 

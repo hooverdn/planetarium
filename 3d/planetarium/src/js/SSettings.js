@@ -531,12 +531,15 @@ var defaultSettings = {
 	information: {
 		lines: true,
 		labels: 'none',
+		infobars: 'all',
 		labelpalette: 'equispaced',
 		os_controls_on: 'maybe',
 		directions: true,
-		annotate: false,
+		annotate: 0,
 		trackball: true,
 		controlpanel: false,
+		crosshairs: true,
+		controlstab: true,
 	},
 	audio: {
 		show_audio: false,
@@ -559,7 +562,7 @@ var defaultSettings = {
 
 let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor' ],
-	information: [ 'labelpalette', 'directions', 'trackball', 'annotate', 'controlpanel' ],
+	information: [ 'labelpalette', 'controlpanel', ],
 	audio: [ 'show_audio' ],
 };
 

@@ -55,6 +55,9 @@ class Annotation {
 
 	static error( str, fadeClass ) {
 
+		if ( ssettings.get( 'information', 'annotate' ) === Annotation.NONE )
+			return;
+
 		let element = Annotation.element;
 		if ( element === null ) return;
 
@@ -97,30 +100,26 @@ class Annotation {
 
 	static init() {
 
-		if ( ssettings.get( 'information', 'annotate' ) ) {
+		if ( _timeoutId ) {
 
-			if ( _timeoutId ) {
-
-				window.clearTimeout( _timeoutId );
-				_timeoutId = undefined;
-
-			}
-
-			element.classList.remove( 'fade' );
-			let element = Annotation.element;
-			if ( element === null ) return;
-
-			element.classList.remove( 'fade' );
-			element.style.display = '';
-			element.style.opacity = 1;
+			window.clearTimeout( _timeoutId );
+			_timeoutId = undefined;
 
 		}
+
+		element.classList.remove( 'fade' );
+		let element = Annotation.element;
+		if ( element === null ) return;
+
+		element.classList.remove( 'fade' );
+		element.style.display = '';
+		element.style.opacity = 1;
 
 	}
 
 	static append( str ) {
 
-		if ( ssettings.get( 'information', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) === Annotation.ALL ) {
 
 			let element = Annotation.element;
 			if ( element === null ) return;
@@ -146,11 +145,29 @@ class Annotation {
 
 	static annotate( str, fadeClass ) {
 
-		if ( ssettings.get( 'information', 'annotate' ) ) {
+		if ( ssettings.get( 'information', 'annotate' ) === Annotation.ALL ) {
 
 			Annotation.error( str, fadeClass );
 
 		}
+
+	}
+
+	static get ERRORS() {
+
+		return 0;
+
+	}
+
+	static get ALL() {
+
+		return 1;
+
+	}
+
+	static get NONE() {
+
+		return 2;
 
 	}
 

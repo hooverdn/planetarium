@@ -700,7 +700,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		//document.getElementById( 'os-lines' )
 		//	.addEventListener( 'click', HC.toggleLines, { passive: false } );
 		addListenerById( 'os-lines', 'click', HC.toggleLines );
-		addListenerById( 'annotate', 'click', HC.toggleAnnotate );
+		addListenerById( 'annotate', 'click', HC.cycleAnnotate );
 
 		addListenerById( 'labels', 'click', HC.nextLabelState );
 		addListenerById(
@@ -809,13 +809,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'directions', 'click',
 			() => HC.updateDirectionMarkers( 'information', 'directions' )
 		);
+		addListenerById( 'infobars', 'click', HC.cycleInfoBars );
+		addListenerById( 'crosshairs-button', 'click', HC.toggleCrosshairs );
+		addListenerById( 'controlstab', 'click', HC.toggleControlsTab );
 
 
 		addListenerById(
 			'restoreAudioDefaults', 'click', HC.restoreAudioDefaults );
 
-		//addListenerById( 'restoreInformationDefaults', 'click',
-		//				 HC.restoreInformationDefaults );
+		addListenerById( 'restoreInformationDefaults', 'click',
+						 HC.restoreInformationDefaults );
 		addListenerById( 'dismiss', 'click',
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );

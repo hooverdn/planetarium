@@ -210,10 +210,34 @@ class API {
 
 	}
 
-	static toggleAnnotate( doCallbacks ) {
+	static cycleAnnotate( doCallbacks ) {
 
-		let annotation = ! ssettings.get( 'information', 'annotate' );
+		let annotation = ( ssettings.get( 'information', 'annotate' ) + 1 ) % 3 || 0;
+
 		ssettings.set( 'information', 'annotate', annotation, doCallbacks );
+
+	}
+
+	static cycleInfoBars( doCallbacks ) {
+
+		let state = ssettings.get( 'information', 'infobars' );
+		switch ( state ) {
+
+		case 'all':
+			state = 'planets';
+			break;
+
+		case 'planets':
+			state = 'none';
+			break;
+
+		default:
+			state = 'all';
+			break;
+
+		}
+
+		ssettings.set( 'information', 'infobars', state, doCallbacks );
 
 	}
 
