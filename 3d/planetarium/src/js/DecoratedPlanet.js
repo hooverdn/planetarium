@@ -146,6 +146,8 @@ class DecoratedPlanet {
 
 		}
 
+		this.rotationOffset = 0;
+
 	}
 
 	get isPseudoplanet() {
@@ -281,7 +283,9 @@ class DecoratedPlanet {
 		if ( DecoratedPlanet.homePlanet && ! this.isPseudoplanet ) {
 
 			// There are problems if distanceToCamera is called before there is a homePlanet.
-			let dist = Viewer.createViewer().distanceToCamera( this );
+			// Adjust by zoom from camera.
+			//let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
+			let dist = Viewer.createViewer().distanceToCamera( this ) / ssettings.get( 'view', 'zoom' ); //sqrtZoom;
 
 			switch ( this.name ) {
 
@@ -343,8 +347,8 @@ class DecoratedPlanet {
 			}
 
 			// Adjust by zoom from camera.
-			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
-			this.mag = Math.max( 1, this.mag / sqrtZoom );
+			// let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
+			// this.mag = Math.max( 1, this.mag / sqrtZoom );
 
 			// We currently need plain radius for label size in ShadowPlanet.
 			// For now, use eqRadius for label offset in StarLabel.
@@ -415,13 +419,38 @@ class DecoratedPlanet {
 
 	}
 
+	computeLightAndRotationOffsets( distance ) {
+
+		const lightOffset = ( distance / unit ) * 499000;
+		if ( this === DecoratedPlanet.homePlanet ) {
+
+			this.rotationOffset = this.planet.getRotationInTime( lightOffset );
+
+		}
+
+		return lightOffset;
+
+	}
+
 	updatePositionAndRotation( unixtime, distance ) {
 
 		unixtime = unixtime || time.getTime();
 
-		if ( distance === undefined )
+		if ( distance === undefined ) {
+
 			distance = Viewer.createViewer().distanceToCamera( this );
-		const lightOffset = distance * 499000 / unit;
+
+			if ( this === DecoratedPlanet.homePlanet )
+				console.log( this.name, 'distance computed', distance.toFixed( 1 ) );
+
+		} else if ( this === DecoratedPlanet.homePlanet ) {
+
+			console.log( this.name, 'distance given', distance.toFixed( 1 ),
+						 Viewer.createViewer().distanceToCamera( this ).toFixed( 1 ) );
+
+		}
+
+		const lightOffset = this.computeLightAndRotationOffsets( distance );
 		unixtime -= lightOffset;
 
 		// rotation

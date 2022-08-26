@@ -275,6 +275,16 @@ class Planet {
 
 	}
 
+
+	getRotationInTime( millis ) {
+
+		const nj = millis / millisPerDay;
+		const gmstHours = 24.06570982441908 * nj;
+		return this.rotationRate === 'synchronous' ? 0 : gmstHours * this.rotationRate;
+
+	}
+
+
 	getRotationDegrees( unixtime ) {
 
 		if ( this.rotationRate === undefined ) return 0;
