@@ -534,12 +534,11 @@ class Viewer {
 
 		const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
 
-		let newAltitude = distanceFromPlanet / newRadius + 1.0;
+		let newAltitude = distanceFromPlanet / newRadius;
 		newAltitude = Utils.clamp(
 			newAltitude,
-			this.altitude / altFactor,
-			this.altitude * altFactor );
-
+			( this.altitude - 1 ) / altFactor,
+			( this.altitude - 1 ) * altFactor ) + 1;
 		newHomePlanet.getWorldPosition( wPosNew );
 
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
@@ -641,11 +640,11 @@ class Viewer {
 
 		const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
 
-		let newAltitude = distanceFromPlanet / newRadius + 1.0;
+		let newAltitude = distanceFromPlanet / newRadius;
 		newAltitude = Utils.clamp(
 			newAltitude,
-			this.altitude / altFactor,
-			this.altitude * altFactor );
+			( this.altitude - 1 ) / altFactor,
+			( this.altitude - 1 ) * altFactor ) + 1;
 
 		newHomePlanet.getWorldPosition( wPosNew );
 
@@ -697,7 +696,7 @@ class Viewer {
 		}
 
 		// This is necessary, not sure why.
-		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+		//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		let smootherParam = 0;
 		let smoother = null;
@@ -765,7 +764,7 @@ class Viewer {
 			}
 
 			// Stops jumps of things near start planet, if jaunt is far.
-			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
@@ -971,7 +970,7 @@ class Viewer {
 				else if ( this.longitude < - 180 ) this.longitude += 360;
 
 				ssettings.set( 'location', 'longitude', this.longitude );
-				Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
+				this.setCameraPosition();
 
 				if ( this.trackedPlanet ) {
 
@@ -1083,13 +1082,31 @@ class Viewer {
      */
 	setCameraPosition() {
 
-		Utils.setLatLong( this.cameraGroup, this.latitude, this.longitude );
+		let longitude = this.longitude;
 
-		this.setCameraRadius();
+		const homePlanet = DecoratedPlanet.homePlanet;
+		if ( homePlanet ) {
+
+			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
+			// Compensate for planet appearing lightOffset behind in time.
+			longitude += homePlanet.rotationOffset;
+
+			console.log(
+				homePlanet.name,
+				this.longitude.toFixed( 1 ),
+				longitude.toFixed( 1 ),
+				homePlanet.rotationOffset.toFixed( 2 )
+			);
+
+		}
+
+		Utils.setLatLong( this.cameraGroup, this.latitude, longitude );
+
+		this.setCameraRadius( this.latitude, longitude );
 
 	}
 
-	setCameraRadius() {
+	setCameraRadius( latitude, longitude ) {
 
 		const homePlanet = DecoratedPlanet.homePlanet;
 
@@ -1098,7 +1115,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
+						  MIN_ALT * homePlanet.radiusAtLatLong( latitude, longitude ) ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -1122,27 +1139,35 @@ class Viewer {
 
 	setLatLongAlt( latitude, longitude, altitude, updatePos ) {
 
+		this.altitude = altitude === undefined ?
+			this.altitude :
+			altitude;
+
 		this.latitude = latitude === undefined ?
 			this.latitude :
 			modLat( latitude );
 		this.longitude = longitude === undefined ?
 			this.longitude :
 			longitude;
-		this.altitude = altitude === undefined ?
-			this.altitude :
-			altitude;
+
+		const homePlanet = DecoratedPlanet.homePlanet;
+		if ( homePlanet ) {
+
+			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
+			longitude += homePlanet.rotationOffset;
+
+		}
 
 		ssettings.set( 'location', 'latitude', this.latitude );
 		ssettings.set( 'location', 'longitude', this.longitude );
 		ssettings.set( 'location', 'altitude', this.altitude );
 
-		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, this.longitude ) ),
+						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, longitude ) ),
 				0
 			);
 
@@ -1165,13 +1190,14 @@ class Viewer {
 		homePlanet.getWorldPosition( localPos );
 		let radius = wPos.distanceTo( localPos );
 		const alt = radius / homePlanet.radius;
+		homePlanet.computeLightAndRotationOffsets( radius );
 
 		localPos.copy( wPos );
 		homePlanet.worldToLocal( localPos );
 		localSpherical.setFromVector3( localPos );
 
 		let lat = 90 - Utils.degrees( localSpherical.phi );
-		let longt = Utils.degrees( localSpherical.theta ) - 90;
+		let longt = Utils.degrees( localSpherical.theta ) - 90 - homePlanet.rotationOffset;
 		if ( longt > 180 ) longt -= 360;
 		else if ( longt < - 180 ) longt += 360;
 
@@ -1251,6 +1277,15 @@ class Viewer {
 		let sph = new Spherical().setFromVector3( zenith );
 		this.longitude = Utils.degrees( sph.theta ) - 90;
 		this.latitude = 90 - Utils.degrees( sph.phi );
+
+		const homePlanet = DecoratedPlanet.homePlanet;
+		if ( homePlanet ) {
+
+			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
+			this.longitude -= homePlanet.rotationOffset;
+
+		}
+
 		this.setCameraPosition();
 
 		// Push rotational part of localQ down to camera, because it
@@ -1580,8 +1615,9 @@ Viewer.prototype.getLatLongFromLocalZenith = function () {
 		spherical.setFromVector3( up );
 		let lat = 90 - Utils.degrees( spherical.phi );
 		// I don't understand why rotation isn't in planet group.
+		const homePlanet = DecoratedPlanet.homePlanet;
 		let longt = Utils.degrees( spherical.theta ) - 90 -
-			DecoratedPlanet.homePlanet.getRotationDegrees();
+			homePlanet.getRotationDegrees() - homePlanet.rotationOffset;
 
 		if ( longt > 180 ) longt -= 360;
 		if ( longt < - 180 ) longt += 360;
