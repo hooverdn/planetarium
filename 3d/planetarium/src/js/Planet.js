@@ -280,7 +280,17 @@ class Planet {
 
 		const nj = millis / millisPerDay;
 		const gmstHours = 24.06570982441908 * nj;
-		return this.rotationRate === 'synchronous' ? 0 : gmstHours * this.rotationRate;
+
+		if ( this.rotationRate === 'synchronous' ) {
+
+			// Rough measure - difference in mean anomaly.
+			return ( gmstHours * this.M_dot / 36525 ) % 360;
+
+		} else {
+
+			return gmstHours * this.rotationRate;
+
+		}
 
 	}
 
