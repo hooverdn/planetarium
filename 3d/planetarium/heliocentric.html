@@ -530,6 +530,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			<input type="button" id="labels" value="All Labels" tabindex="0">
 		  </td>
 		</tr>
+        <tr class="advanced" title="Whether to show actions at lower left of main screen.">
+		  <td>Annotations</td>
+		  <td>
+			<input type="button" id="annotate" value="Errors only" tabindex="0">
+		  </td>
+		</tr>
 		<tr class="advanced">
           <td id="trackball-row">
 			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="0">
@@ -537,12 +543,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <td title="Turn NESW indications on or off" id="directions-row">
 			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="0">
           </td>
-		</tr>
-        <tr class="advanced" title="Whether to show actions at lower left of main screen.">
-		  <td>Annotations</td>
-		  <td>
-			<input type="button" id="annotate" value="Errors only" tabindex="0">
-		  </td>
 		</tr>
 		<tr class="advanced">
           <td id="infobar-row">
@@ -717,7 +717,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
         <tr id="localsystemmag-row">
           <td>
-            Other moons&nbsp;&nbsp;
+            Other Moons&nbsp;&nbsp;
           </td>
           <td>
             <input type="range" id="localsystemmag-range" min="1" max="100" step=".1"
@@ -837,7 +837,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		<!--
 		<tr class="advanced" title="Width of sound halo around a planet, as a fraction of the radius of the planet.">
           <td>
-            Planet halo
+            Planet Halo
           </td>
           <td>
             <input type="range" id="planetHalo-range" min="0" max="5" step="0.1"
@@ -864,7 +864,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </tr>
 		<tr class="advanced" title="Width of sound halo around a star, as a fraction of the radius of the star.">
           <td>
-            Star halo
+            Star Halo
           </td>
           <td>
             <input type="range" id="starHalo-range" min="0" max="50" step="0.2"
@@ -876,7 +876,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </td>
         </tr>
 		<tr class="advanced">
-		  <td>Star waves</td>
+		  <td>Star Waves</td>
 		  <td colspan="2">
 			<select class="cpselect" id="starWaveType" value="1000" tabindex="0">
 			  <option value="sine">Sine</option>
@@ -901,7 +901,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
 		<tr class="advanced">
-		  <td>Star tones</td>
+		  <td>Star Tones</td>
 		  <td>
 			<select class="cpselect" id="starTones" value="1000" tabindex="0">
 			  <option value="0">Infinite</option>
@@ -990,13 +990,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
         <tr class="advanced">
-		  <td>Onscreen controls</td>
+		  <td>Onscreen Controls</td>
 		  <td title="Whether onscreen controls show at upper right of main screen.">
 			&nbsp;<input type="button" id="os_controls_on" value="Maybe" tabindex="0">
 		  </td>
 		</tr>
         <tr class="advanced" title="When jaunting, altitude can change by at most this factor.">
-		  <td>Jaunt alt. factor</td>
+		  <td>Jaunt Alt. Factor</td>
 		  <td>
 			&nbsp;<input type="number" class="d5" id="jauntAltFactor-number" min="1" max="10000" step=".1" value="0" tabindex="0">
 		  </td>
