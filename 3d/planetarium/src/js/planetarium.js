@@ -1209,9 +1209,15 @@ function init2( window ) {
 		} else {
 
 			controlpanelDiv.style.display = 'none';
+			ctrlTab.style.display = 'block';
+
 			if ( ssettings.get( 'information', 'controlstab' ) ) {
 
-				ctrlTab.style.display = 'block';
+				ctrlTab.style.opacity = '1.0';
+
+			} else {
+
+				ctrlTab.style.opacity = '0.0';
 
 			}
 
