@@ -666,7 +666,7 @@ class Viewer {
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
 
-		//newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
 
 		const standardMillis = 500000 * newCameraWPos.distanceTo( oldCameraWPos ) / unit;
 		let elapsed = 0;
@@ -696,7 +696,7 @@ class Viewer {
 		}
 
 		// This is necessary, not sure why.
-		//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 		let smootherParam = 0;
 		let smoother = null;
@@ -764,7 +764,7 @@ class Viewer {
 			}
 
 			// Stops jumps of things near start planet, if jaunt is far.
-			//this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+			this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
 
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
@@ -868,7 +868,6 @@ class Viewer {
 		}
 
 		viewer.fireViewListeners();
-
 
 	}
 
@@ -1091,12 +1090,12 @@ class Viewer {
 			// Compensate for planet appearing lightOffset behind in time.
 			longitude += homePlanet.rotationOffset;
 
-			console.log(
-				homePlanet.name,
-				this.longitude.toFixed( 1 ),
-				longitude.toFixed( 1 ),
-				homePlanet.rotationOffset.toFixed( 2 )
-			);
+			// console.log(
+			// 	homePlanet.name,
+			// 	this.longitude.toFixed( 1 ),
+			// 	longitude.toFixed( 1 ),
+			// 	homePlanet.rotationOffset.toFixed( 2 )
+			// );
 
 		}
 

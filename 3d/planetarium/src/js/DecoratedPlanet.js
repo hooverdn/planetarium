@@ -440,13 +440,13 @@ class DecoratedPlanet {
 
 			distance = Viewer.createViewer().distanceToCamera( this );
 
-			if ( this === DecoratedPlanet.homePlanet )
-				console.log( this.name, 'distance computed', distance.toFixed( 1 ) );
+			// 	if ( this === DecoratedPlanet.homePlanet )
+			// 		console.log( this.name, 'distance computed', distance.toFixed( 1 ) );
 
-		} else if ( this === DecoratedPlanet.homePlanet ) {
+			// } else if ( this === DecoratedPlanet.homePlanet ) {
 
-			console.log( this.name, 'distance given', distance.toFixed( 1 ),
-						 Viewer.createViewer().distanceToCamera( this ).toFixed( 1 ) );
+			// 	console.log( this.name, 'distance given', distance.toFixed( 1 ),
+			// 				 Viewer.createViewer().distanceToCamera( this ).toFixed( 1 ) );
 
 		}
 
