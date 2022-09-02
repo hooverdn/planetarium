@@ -110,9 +110,6 @@ class Viewer {
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
 
-		this.cameraWorldPosition = new Vector3();
-		this.camera.getWorldPosition( this.cameraWorldPosition );
-
 		this.setDirectionTextVisible();
 
 		this.isMobile = isMobile;
@@ -138,6 +135,10 @@ class Viewer {
 		if ( typeof pObj === 'object' ) {
 
 			this.cameraWorldPosition.set( pObj.x, pObj.y, pObj.z );
+
+		} else {
+
+			this.camera.getWorldPosition( this.cameraWorldPosition );
 
 		}
 
