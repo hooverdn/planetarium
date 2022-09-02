@@ -534,6 +534,7 @@ const planetInfo = {
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
+		M_dot: 477198.86753,
 	},
 	'earth-moon': { // barycenter
 		isPseudoplanet: true,
@@ -546,7 +547,10 @@ const planetInfo = {
 		i_0: - 0.00001531, i_dot: - 0.01294668, // I
 		l_0: 100.46457166, l_dot: 35999.37244981, // L
 		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
-		oMega_0: 0.0, oMega_dot: 0.0 // Omega
+		oMega_0: 0.0, oMega_dot: 0.0, // Omega
+		rotationRate: 'synchronous',
+		rotationAtEpoch: 0,
+		M_dot: 477198.86753, // same as moon
 	},
 	'earth_l2': { // Earth-Moon Lagrange point 2
 		isPseudoplanet: true,
@@ -557,6 +561,7 @@ const planetInfo = {
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
 		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		M_dot: 0,
 	},
 
 };
