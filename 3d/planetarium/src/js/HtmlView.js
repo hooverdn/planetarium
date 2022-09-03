@@ -1035,7 +1035,7 @@ class HtmlView {
 		Thizz.setBoolean( 'information', 'trackball' );
 		Thizz.setValue( 'information', 'infobars' );
 		Thizz.setBoolean( 'information', 'crosshairs' );
-		Thizz.setBoolean( 'information', 'constrolstab' );
+		Thizz.setBoolean( 'information', 'controlstab' );
 		Thizz.setValue( 'information', 'annotate' );
 		Thizz.setValue( 'information', 'os_controls_on' );
 
