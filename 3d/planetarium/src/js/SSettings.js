@@ -562,7 +562,7 @@ var defaultSettings = {
 
 let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor' ],
-	information: [ 'labelpalette', 'controlpanel', ],
+	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 	audio: [ 'show_audio' ],
 };
 
