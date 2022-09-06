@@ -1288,6 +1288,19 @@ function init2( window ) {
 		ev.preventDefault();
 		ev.stopPropagation();
 		toggleControlPanel();
+		if ( ev instanceof MouseEvent ) {
+
+			Annotation.annotate( 'Left  mouse click', 'quickfade' );
+
+		} else if ( ev instanceof TouchEvent ) {
+
+			Annotation.annotate( 'Touch', 'quickfade' );
+
+		} else if ( ev instanceof KeyboardEvent ) {
+
+			Annotation.annotate( 'Enter', 'quickfade' );
+
+		}
 
 	}
 
