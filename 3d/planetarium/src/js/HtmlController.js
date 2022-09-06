@@ -165,7 +165,7 @@ class HtmlController {
 
 
 		let input = document.getElementById( item + '-' + type1 );
-		let step = Math.min( parseFloat( input.step ), 0.033 );
+		let step = Math.min( parseFloat( input.step ), 0.07 );
 		let min = parseFloat( input.min );
 		let max = parseFloat( input.max );
 
