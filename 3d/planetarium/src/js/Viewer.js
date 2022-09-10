@@ -388,7 +388,7 @@ class Viewer {
 
 		}
 
-		return Math.round( 10 * resolved * jauntSpeed ) / 10;
+		return Math.round( 100 * resolved * jauntSpeed ) / 100;
 
 	}
 
@@ -803,8 +803,14 @@ class Viewer {
 
 		}
 
-		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName )
+		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName ) {
+
+			if ( jaunt )
+				Annotation.error( 'Cannot jaunt to current Home Planet' );
+
 			return false;
+
+		}
 
 		let newHomePlanet = planets[ planetName ] || moons[ planetName ];
 		newHomePlanet = newHomePlanet || planets.earth;
