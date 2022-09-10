@@ -78,32 +78,6 @@ const planetGeom = new SphereBufferGeometry( 1, 180, 90 );
 const sunBaseBrightness = 2.0;
 const refPlaneNormal = new Spherical();
 
-function adjustMag( dist, mag, start, stop ) {
-
-	start = start === undefined ? 3 : start;
-	stop = stop === undefined ? 26 : stop;
-	if ( dist <= start ) {
-
-		mag = 1.0;
-
-	} else if ( dist <= stop ) {
-
-		mag = 1.0 + ( dist - start ) / ( stop - start ) * ( mag - 1 );
-
-	}
-
-	return mag;
-
-}
-
-
-function adjustMagRate( dist, mag, start, rate ) {
-
-	let stop = ( mag - 1 ) * start / rate;
-
-	return adjustMag( dist, mag, start, stop );
-
-}
 
 class DecoratedPlanet {
 
@@ -262,6 +236,77 @@ class DecoratedPlanet {
 
 	}
 
+	spline( x1, x2, y1, y2, k1, k2, x ) {
+
+		const a = k1 * ( x2 - x1 ) - ( y2 - y1 );
+		const b = - k2 * ( x2 - x1 ) + ( y2 - y1 );
+
+		let t = ( x - x1 ) / ( x2 - x1 );
+
+		let z = ( 1 - t ) * y1 + t * y2 + t * ( 1 - t ) * ( ( 1 - t ) * a + t * b );
+
+		if ( this.name === 'Venus' ) console.log( x1, x2, y1, y2, k1, k2, x, z );
+
+		return z;
+
+	}
+
+
+	adjustMag( dist, minMag, maxMag, start, stop ) {
+
+		start = start === undefined ? 3 : start;
+		stop = stop === undefined ? 26 : stop;
+		if ( dist <= start ) {
+
+			let mag = minMag;
+			if ( this.name === 'Earth' )
+				console.log( 'done', dist / this.radius, start / this.radius,
+							 stop / this.radius, mag, mag / dist );
+
+			return mag;
+
+		} else if ( dist <= stop ) {
+
+			start -= this.radius;
+			stop -= this.radius;
+			dist -= this.radius;
+
+			// mag = ( dist + this.radius ) / this.spline(
+			// 	start, stop,
+			// 	start / minMag, stop / mag,
+			// 	1 / minMag,
+			// 	1 / mag,
+			// 	dist );
+
+			let t = ( dist - start ) / ( stop - start );
+			//t *= t * t * t * t;
+
+			let mag = ( 1 - t ) * start / minMag + t * stop / maxMag;
+			if ( this.name === 'Sun' )
+				console.log( minMag, maxMag, dist, start,
+							 stop, t, dist / mag, mag, start / minMag, stop / maxMag );
+			mag = dist / mag;
+
+			return mag;
+
+		} else {
+
+			return maxMag;
+
+		}
+
+	}
+
+
+	adjustMagRate( dist, minMag, mag, start, rate ) {
+
+		let stop = ( mag - minMag ) * start / rate;
+
+		return this.adjustMag( dist, minMag, mag, start, stop );
+
+	}
+
+
 	updateRadius() {
 
 		const isMoon = !! this.parentPlanet || this.name === 'Moon';
@@ -290,55 +335,67 @@ class DecoratedPlanet {
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.mag = adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+				this.mag = this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
 										  2 * this.radius, 0.10 );// 100 * this.radius );
 				break;
 
 			case 'Moon':
 				this.mag =
-					adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-								   10 * this.radius, 0.20 );
+					this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+								   10 * this.radius, 0.25 );
 				// this.mag = Math.max(
-				// 	adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
+				// 	this.adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
 				// 			   10 * this.radius, 0.20 ),
-				// 	adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
+				// 	this.adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
 				// 			   45 * planets.earth.radius, 0.23 )
 				// );
 				break;
 
 			case 'Earth':
-				this.mag = Math.max(
-					adjustMag( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-								   10 * this.radius, 63 * planets.earth.radius ),
-					adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
-								   45 * planets.earth.radius, 0.23 ) //3600 * planets.earth.radius )
-				);
+				this.mag =
+					dist < 50 * planets.earth.radius ?
+						this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+								   5 * this.radius, 50 * planets.earth.radius ) :
+						this.adjustMagRate( dist,
+									   ssettings.get( 'planets', 'sunmoonmag' ),
+									   ssettings.get( 'planets', 'planetmag' ),
+									   50 * planets.earth.radius, 0.23 );
+				// console.log( dist < 45 * planets.earth.radius,
+				// 	//dist, 45 * planets.earth.radius,
+				// 	//this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+				// 	//			10 * this.radius, 45 * planets.earth.radius ),
+				// 	//this.adjustMagRate( dist,
+				// 	//				ssettings.get( 'planets', 'sunmoonmag' ),
+				// 	//				ssettings.get( 'planets', 'planetmag' ),
+				// 	//				45 * planets.earth.radius, 0.23 ),
+				// 			 dist - this.radius, this.mag, this.mag / ( dist - this.radius ) );
 				break;
 
-			case 'Mercury':
-			case 'Venus':
-				this.mag = adjustMagRate(
-					dist,
-					ssettings.get( 'planets', 'planetmag' ),
-					10 * planets.earth.radius, 0.10
-				);
+				// case 'Mercury':
+				// case 'Venus':
+				// 	this.mag = this.adjustMagRate(
+				// 		dist,
+				// 		1.0,
+				// 		ssettings.get( 'planets', 'planetmag' ),
+				// 		10 * planets.earth.radius, 0.10
+				// 	);
 
-				break;
+				// 	break;
 
 			default:
 				if ( isMoon ) {
 
-					this.mag = adjustMagRate(
+					this.mag = this.adjustMagRate(
 						dist,
-						ssettings.get( 'planets', 'localsystemmag' ),
+						1.0, ssettings.get( 'planets', 'localsystemmag' ),
 						45 * this.radius, 0.23
 					);
 
 				} else {
 
-					this.mag = adjustMagRate(
+					this.mag = this.adjustMagRate(
 						dist,
-						ssettings.get( 'planets', 'planetmag' ),
+						1.0, ssettings.get( 'planets', 'planetmag' ),
 						45 * this.radius, 0.23
 					);
 
