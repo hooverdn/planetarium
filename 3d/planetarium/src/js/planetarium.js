@@ -554,7 +554,7 @@ function init2( window ) {
 
 			if ( fromName === toName ) {
 
-				Annotation.annotate(
+				Annotation.error(
 					'Left-click &ndash; cannot jaunt to current home planet.'
 				);
 
@@ -683,7 +683,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			let planet = intersections[ idx ].object.planet;
-			if ( planet !== DecoratedPlanet.homePlanet && ! planet.isPseudoplanet ) {
+			if ( ! planet.isPseudoplanet ) {
 
 				return planet.name.toLowerCase();
 
@@ -1381,7 +1381,7 @@ function init2( window ) {
 
 				if ( fromName === toName ) {
 
-					Annotation.annotate(
+					Annotation.error(
 						'Long touch &ndash; cannot jaunt to current home planet.'
 					);
 
