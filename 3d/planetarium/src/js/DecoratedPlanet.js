@@ -236,56 +236,20 @@ class DecoratedPlanet {
 
 	}
 
-	spline( x1, x2, y1, y2, k1, k2, x ) {
-
-		const a = k1 * ( x2 - x1 ) - ( y2 - y1 );
-		const b = - k2 * ( x2 - x1 ) + ( y2 - y1 );
-
-		let t = ( x - x1 ) / ( x2 - x1 );
-
-		let z = ( 1 - t ) * y1 + t * y2 + t * ( 1 - t ) * ( ( 1 - t ) * a + t * b );
-
-		if ( this.name === 'Venus' ) console.log( x1, x2, y1, y2, k1, k2, x, z );
-
-		return z;
-
-	}
-
-
 	adjustMag( dist, minMag, maxMag, start, stop ) {
 
 		start = start === undefined ? 3 : start;
 		stop = stop === undefined ? 26 : stop;
 		if ( dist <= start ) {
 
-			let mag = minMag;
-			if ( this.name === 'Earth' )
-				console.log( 'done', dist / this.radius, start / this.radius,
-							 stop / this.radius, mag, mag / dist );
-
-			return mag;
+			return minMag;
 
 		} else if ( dist <= stop ) {
 
-			start -= this.radius;
-			stop -= this.radius;
-			dist -= this.radius;
-
-			// mag = ( dist + this.radius ) / this.spline(
-			// 	start, stop,
-			// 	start / minMag, stop / mag,
-			// 	1 / minMag,
-			// 	1 / mag,
-			// 	dist );
-
 			let t = ( dist - start ) / ( stop - start );
-			//t *= t * t * t * t;
 
-			let mag = ( 1 - t ) * start / minMag + t * stop / maxMag;
-			if ( this.name === 'Sun' )
-				console.log( minMag, maxMag, dist, start,
-							 stop, t, dist / mag, mag, start / minMag, stop / maxMag );
-			mag = dist / mag;
+			// This simple interpolation seems best.
+			let mag = ( 1 - t ) * minMag + t * maxMag;
 
 			return mag;
 
@@ -330,36 +294,42 @@ class DecoratedPlanet {
 			// There are problems if distanceToCamera is called before there is a homePlanet.
 			// Adjust by zoom from camera.
 			//let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
-			let dist = Viewer.createViewer().distanceToCamera( this ) / ssettings.get( 'view', 'zoom' ); //sqrtZoom;
+			let dist = Viewer.createViewer().distanceToCamera( this ); //sqrtZoom;
+			dist = dist / this.radius - 1;
 
 			switch ( this.name ) {
 
 			case 'Sun':
 				this.mag = this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-										  2 * this.radius, 0.10 );// 100 * this.radius );
+											   2, 0.10 );// 100 * this.radius );
 				break;
 
 			case 'Moon':
+				//this.mag =
+				//	this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+				//				   10, 0.25 );
 				this.mag =
-					this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-								   10 * this.radius, 0.25 );
-				// this.mag = Math.max(
-				// 	this.adjustMagRate( dist, ssettings.get( 'planets', 'sunmoonmag' ),
-				// 			   10 * this.radius, 0.20 ),
-				// 	this.adjustMagRate( dist, ssettings.get( 'planets', 'planetmag' ),
-				// 			   45 * planets.earth.radius, 0.23 )
-				// );
+					dist < 210 ?
+						this.adjustMag(
+							dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+							50 / ssettings.get( 'planets', 'sunmoonmag' ),
+							210 ) :
+						this.adjustMagRate(
+							dist, ssettings.get( 'planets', 'sunmoonmag' ),
+							ssettings.get( 'planets', 'planetmag' ),
+							210, 0.23 );
 				break;
 
 			case 'Earth':
 				this.mag =
-					dist < 50 * planets.earth.radius ?
-						this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-								   5 * this.radius, 50 * planets.earth.radius ) :
+					dist < 70 ?
+						this.adjustMag(
+							dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
+							70 / ( 2 * ssettings.get( 'planets', 'sunmoonmag' ) ), 70 ) :
 						this.adjustMagRate( dist,
 									   ssettings.get( 'planets', 'sunmoonmag' ),
 									   ssettings.get( 'planets', 'planetmag' ),
-									   50 * planets.earth.radius, 0.23 );
+									   70, 0.23 );
 				// console.log( dist < 45 * planets.earth.radius,
 				// 	//dist, 45 * planets.earth.radius,
 				// 	//this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
@@ -388,7 +358,7 @@ class DecoratedPlanet {
 					this.mag = this.adjustMagRate(
 						dist,
 						1.0, ssettings.get( 'planets', 'localsystemmag' ),
-						45 * this.radius, 0.23
+						45, 0.23
 					);
 
 				} else {
@@ -396,7 +366,7 @@ class DecoratedPlanet {
 					this.mag = this.adjustMagRate(
 						dist,
 						1.0, ssettings.get( 'planets', 'planetmag' ),
-						45 * this.radius, 0.23
+						45, 0.23
 					);
 
 				}
@@ -404,8 +374,8 @@ class DecoratedPlanet {
 			}
 
 			// Adjust by zoom from camera.
-			// let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
-			// this.mag = Math.max( 1, this.mag / sqrtZoom );
+			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
+			this.mag = Math.max( 1, this.mag / sqrtZoom );
 
 			// We currently need plain radius for label size in ShadowPlanet.
 			// For now, use eqRadius for label offset in StarLabel.
