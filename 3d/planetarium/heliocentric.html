@@ -159,8 +159,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					  <option value="mercury">Mercury</option>
 					  <option value="venus">Venus</option>
 					  <option value="earth">Earth</option>
-					  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 					  <option value="moon" class="moonItem" style="display: none">&nbsp;&nbsp;Moon</option>
+					  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 					  <option value="earth_l2" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-L2</option>
 					  <option value="mars">Mars</option>
 					  <option value="phobos" class="moonItem" style="display: none">&nbsp;&nbsp;Phobos</option>
@@ -257,7 +257,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 					</select>
 				  </td>
 				</tr>
-				<tr class="advanced" title="How fast to travel when jaunting; c = speed of light.">
+				<tr class="advanced" title="Jaunt speed as a multiple of the default speed.">
 				  <td colspan="3">Jaunt speed</td>
 				  <td>
 					<select class="cpselect" id="jauntSpeed" value="1000" tabindex="0">
@@ -319,8 +319,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="mercury">Mercury</option>
 			  <option value="venus">Venus</option>
 			  <option value="earth">Earth</option>
-			  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 			  <option value="moon" class="moonItem" style="display: none">&nbsp;&nbsp;Moon</option>
+			  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 			  <option value="mars">Mars</option>
 			  <option value="phobos" class="moonItem" style="display: none">&nbsp;&nbsp;Phobos</option>
 			  <option value="deimos" class="moonItem" style="display: none">&nbsp;&nbsp;Deimos</option>
@@ -375,8 +375,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			  <option value="mercury">Mercury</option>
 			  <option value="venus">Venus</option>
 			  <option value="earth">Earth</option>
-			  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 			  <option value="moon" class="moonItem" style="display: none">&nbsp;&nbsp;Moon</option>
+			  <option value="earth-moon" class="moonItem" style="display: none">&nbsp;&nbsp;Earth-Moon</option>
 			  <option value="mars">Mars</option>
 			  <option value="phobos" class="moonItem" style="display: none">&nbsp;&nbsp;Phobos</option>
 			  <option value="deimos" class="moonItem" style="display: none">&nbsp;&nbsp;Deimos</option>
@@ -538,15 +538,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		</tr>
 		<tr class="advanced">
           <td id="trackball-row">
-			Trackball&nbsp;&nbsp;<input type="button" id="trackball" value="ON" tabindex="0">
+			Trackball
+		  </td>
+		  <td>
+			<input type="button" id="trackball" value="ON" tabindex="0">
           </td>
-          <td title="Turn NESW indications on or off" id="directions-row">
-			<b>NESW</b>&nbsp;&nbsp; <input type="button" id="directions" value="ON" tabindex="0">
+		</tr>
+		<tr class="advanced" title="Turn NESW indications on or off" id="directions-row">
+          <td>
+			<b>NESW</b>
+		  </td>
+		  <td>
+			<input type="button" id="directions" value="ON" tabindex="0">
           </td>
 		</tr>
 		<tr class="advanced">
           <td id="infobar-row">
-			Info bars
+			Info Bars
 		  </td>
 		  <td>
 			<input type="button" id="infobars" value="ON" tabindex="0">
