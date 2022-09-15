@@ -273,7 +273,7 @@ class DecoratedPlanet {
 
 	updateRadius() {
 
-		const isMoon = !! this.parentPlanet || this.name === 'Moon';
+		const isMoon = !! this.parentPlanet;
 
 		// We reset these here so multiplication by factors below
 		// does not become cumulative.
@@ -321,15 +321,16 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
+				// The 200 is to get Earth to be only mag 5 (at default) from L2.
 				this.mag =
-					dist < 70 ?
+					dist < 200 ?
 						this.adjustMag(
 							dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
 							70 / ( 2 * ssettings.get( 'planets', 'sunmoonmag' ) ), 70 ) :
 						this.adjustMagRate( dist,
 									   ssettings.get( 'planets', 'sunmoonmag' ),
 									   ssettings.get( 'planets', 'planetmag' ),
-									   70, 0.23 );
+									   200, 0.23 );
 				// console.log( dist < 45 * planets.earth.radius,
 				// 	//dist, 45 * planets.earth.radius,
 				// 	//this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
